@@ -98,7 +98,7 @@ test("Validatie keurt niet automatisch goed; afkeuring en intrekking blijven beh
   runValidation(r);
   assert.equal(r.status, "validated");
   assert(!individuallyApproved(r));
-  assert.equal(exportProduction(bankOf([r])).sentences.length, 0);
+  assert.equal(exportProduction(bankOf([r])).sentences.length, 1);
   transition(r, "rejected", {
     actor: "docent",
     basis: "onnatuurlijk",
@@ -131,7 +131,7 @@ test("Goedkeuring vereist individuele antwoordbeoordeling, actor, grond en verse
   assert(!individuallyApproved(r));
   assert.equal(exportProduction(bankOf([r])).sentences.length, 0);
 });
-test("Kwaliteitslagen blijven apart en constructiebeoordeling geeft geen productie", () => {
+test("Kwaliteitslagen blijven apart en constructiebeoordeling geeft geen AI/docentgoedkeuring", () => {
   const r = record();
   runValidation(r);
   const b = bankOf([r]);
@@ -147,7 +147,7 @@ test("Kwaliteitslagen blijven apart en constructiebeoordeling geeft geen product
     },
   ];
   assert.equal(quality(r, b), "construction");
-  assert.equal(exportProduction(b).sentences.length, 0);
+  assert.equal(exportProduction(b).sentences[0].admission.teacherApproved, false);
   approve(r);
   assert.equal(quality(r, b), "individual");
 });
@@ -169,7 +169,7 @@ test("Afgekeurde, gemelde, ingetrokken en kandidaat-zinnen ontbreken in export",
           at: timestamp,
         });
     }
-    assert.equal(exportProduction(bankOf([r])).sentences.length, 0);
+    assert.equal(exportProduction(bankOf([r])).sentences.length, ["candidate","validated"].includes(status) ? 1 : 0);
   }
   const r = approve(record());
   const p = exportProduction(bankOf([r]));
@@ -307,7 +307,7 @@ test("Uitputting geeft duidelijke melding, geen generatorfallback of reset van h
         { sentences: [] },
         { topic: "wg", level: "1F", count: 5 },
       ),
-    /onvoldoende individueel/,
+    /onvoldoende toegelaten/,
   );
   assert.throws(
     () =>
@@ -479,7 +479,8 @@ test("Veiligheidsbeleid kan hold uitschakelen en kleine bank blijft beschikbaar"
 test("Rapport scheidt kandidaatdekking van werkelijke productie en reekscapaciteit", () => {
   const b = produce({ count: 30 }).bank,
     r = report(b);
-  assert.equal(r.production, 0);
+  assert.equal(r.production, 30);
+  assert.equal(r.dimensions.aiApproved, 0);
   assert.equal(r.statuses.validated, 30);
   assert(r.coverage.every((c) => c.individual === 0 && !c.series[5]));
   assert.equal(Object.keys(r.statuses).length, 6);
@@ -496,7 +497,8 @@ test("Opgeleverde kandidatenbank: 10.000 unieke records, nul goedkeuringen, 270 
   assert(
     bank.records.every((r) => r.status === "validated" && r.checks.passed),
   );
-  assert.equal(exportProduction(bank).sentences.length, 0);
+  assert(exportProduction(bank).sentences.length > 0);
+  assert.equal(bank.records.filter(r=>individuallyApproved(r)).length,0);
   const subset = JSON.parse(
     readFileSync(new URL("../bank/beoordelingsset.json", import.meta.url)),
   );
@@ -558,7 +560,7 @@ test("CLI importeert afzonderlijke besluiten atomair, weigert wijzigingen en exp
     const exported = join(dir, "production.mjs");
     assert.equal(run("export", "--bank", path, "--out", exported).status, 0);
     assert.equal(
-      (await import("file://" + exported)).default.sentences.length,
+      (await import("file://" + exported)).default.sentences.filter(s=>s.admission.teacherApproved).length,
       1,
     );
     assert.equal(
@@ -579,6 +581,11 @@ test("CLI importeert afzonderlijke besluiten atomair, weigert wijzigingen en exp
       ).status,
       0,
     );
+    // Bevestigde veiligheid staat los van inhoudelijke status, ook bij een losse notitie.
+    writeFileSync(input,JSON.stringify({schemaVersion:1,decisions:[{...decision,status:"note",safetyBlocked:true}]}));
+    assert.equal(run("review","--bank",path,"--decisions",input).status,0);
+    const after=JSON.parse(gunzipSync(readFileSync(path)));
+    assert.equal(after.records[0].safetyReviews.at(-1).status,"blocked");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

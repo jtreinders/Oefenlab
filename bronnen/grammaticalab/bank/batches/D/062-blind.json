@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-220d010f8a6948107b6af4e4eb8fdfbc",
+    "text": "De agent kocht de dunne roman.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b25a3c7acfb8a3498ea5cd7970b55fdb",
+    "text": "Hebben zij gedanst?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-276350adfd90e2dea6b2f0baa3c2afe9",
+    "text": "Jullie zingen.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-bc97c45fc12940eb7f61d2258cb3b6b0",
+    "text": "Wil jij wandelen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-adb35e857c67f5ca120486e75a72fbb8",
+    "text": "Eet hij de lekkere pannenkoek?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-90f26b1285452ae7e430217015686939",
+    "text": "Jullie willen ons vertrouwen nadat de ijverige slager heeft gespeeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b0c3f2dc1ad70536752e874d2cd2956e",
+    "text": "Morgen lees jij het nieuwe waardevolle rapport.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ae48aaa6b7bfb4cec4a214858ebcbaea",
+    "text": "Vaak heeft hij een grijze kroon bewaard.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-95f99d86df0cf798ef61ec13379c4c4a",
+    "text": "Nadat zij heeft gerend, hebben de opa’s gedanst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a23fdbe6837f18063a5395a46772e01e",
+    "text": "De buurmannen willen zingen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-9c9862f2c4751082cfb93a5c59e27e69",
+    "text": "Meestal lachten zij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-96ba72f9bd2e1a6978fb21f06d32f76d",
+    "text": "Gisteren bracht jij de onderzoeker een mooie robot.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8af94008a36c21f6a486087c16e9d865",
+    "text": "Zij heeft gelachen terwijl ik wandelde.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-9fad5e0134308d275622e6f204949471",
+    "text": "Danst een buurman?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8e96c1dcd0a823d644b0f1b845dc2b6f",
+    "text": "Ik wil rennen nadat ik heb geslapen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-993097740e15a3acc0d3527d57aa77d7",
+    "text": "De vriendelijke zussen willen hem informeren terwijl de onderzoekers werken.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-956e3946e7f1904f7ac160205aaa2e25",
+    "text": "Nadat de rustige mentor heeft geslapen, hebben zij de vierkante kwetsbare boot gerepareerd.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2bdf728cc87c9fd3aae5221ef2a78433",
+    "text": "Jij deelt de peer.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2ea72c6bfac9f584948511e9b233a9dc",
+    "text": "De opa geeft hun jullie kaart.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a0b7076583951bb621ac903d3210dfca",
+    "text": "Soms is de tak gegroeid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-9d3dbc65e96f7d54cecabf57ce7be1ba",
+    "text": "Sliep zij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8cafc28c0863a95b4ab0c38de7d4908c",
+    "text": "Ik wil haar informeren en de buurmannen zingen in het strand.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-860888452690a534e88b73efd7730cc9",
+    "text": "Jullie hebben gezongen en de scheidsrechter speelt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b608f9c2281c792f15935be574e122d6",
+    "text": "Overmorgen wil jij ons steunen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c7fda9b61b9c5d0e587acecc4237f7bc",
+    "text": "Zij hebben een goedkope vaas getekend.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

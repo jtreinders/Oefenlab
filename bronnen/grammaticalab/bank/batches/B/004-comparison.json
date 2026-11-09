@@ -1,0 +1,2382 @@
+[
+  {
+    "id": "gl-06e86e60ca0379f9dee8fdb286db9540",
+    "contentHash": "a98a3415b4512a6f0541ab8a759823e13cb67a6e10528518228e7654b177d85c",
+    "tokens": [
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:0",
+        "text": "Wil"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:1",
+        "text": "ik"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:2",
+        "text": "de"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:3",
+        "text": "rector"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:4",
+        "text": "de"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:5",
+        "text": "mooie"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:6",
+        "text": "koffer"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:7",
+        "text": "lenen"
+      },
+      {
+        "id": "gl-06e86e60ca0379f9dee8fdb286db9540:8",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:0",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:7"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:3",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:6"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:2",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:4"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:5"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:1"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:1"
+        ],
+        "gezegde": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:0",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:7"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:0"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:4",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:5",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:6"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-06e86e60ca0379f9dee8fdb286db9540:2",
+          "gl-06e86e60ca0379f9dee8fdb286db9540:3"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0bacbf5580c420070134d8c16c07fb93",
+    "contentHash": "d46fd518c2a01fb54a9ac80457cb9358dc4377241fda1621133fe806ab0cae8c",
+    "tokens": [
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:0",
+        "text": "De"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:1",
+        "text": "boeren"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:2",
+        "text": "hebben"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:3",
+        "text": "ons"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:4",
+        "text": "gehoord"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:5",
+        "text": "nadat"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:6",
+        "text": "de"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:7",
+        "text": "hardloper"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:8",
+        "text": "heeft"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:9",
+        "text": "gerend"
+      },
+      {
+        "id": "gl-0bacbf5580c420070134d8c16c07fb93:10",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:2",
+          "gl-0bacbf5580c420070134d8c16c07fb93:4"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:1",
+          "gl-0bacbf5580c420070134d8c16c07fb93:7"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:0",
+          "gl-0bacbf5580c420070134d8c16c07fb93:6"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:3"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:0",
+          "gl-0bacbf5580c420070134d8c16c07fb93:1"
+        ],
+        "gezegde": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:2",
+          "gl-0bacbf5580c420070134d8c16c07fb93:4"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:2"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-0bacbf5580c420070134d8c16c07fb93:3"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07f74191a288c55dc76192cef353d2f8",
+    "contentHash": "fe3223781c15794b72a94e6706a1712734e707ee3532565cf5ef11ed3f22593d",
+    "tokens": [
+      {
+        "id": "gl-07f74191a288c55dc76192cef353d2f8:0",
+        "text": "Dagelijks"
+      },
+      {
+        "id": "gl-07f74191a288c55dc76192cef353d2f8:1",
+        "text": "groeit"
+      },
+      {
+        "id": "gl-07f74191a288c55dc76192cef353d2f8:2",
+        "text": "de"
+      },
+      {
+        "id": "gl-07f74191a288c55dc76192cef353d2f8:3",
+        "text": "bloem"
+      },
+      {
+        "id": "gl-07f74191a288c55dc76192cef353d2f8:4",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07f74191a288c55dc76192cef353d2f8:1"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-07f74191a288c55dc76192cef353d2f8:3"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-07f74191a288c55dc76192cef353d2f8:2"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": []
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07f74191a288c55dc76192cef353d2f8:2",
+          "gl-07f74191a288c55dc76192cef353d2f8:3"
+        ],
+        "gezegde": [
+          "gl-07f74191a288c55dc76192cef353d2f8:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07f74191a288c55dc76192cef353d2f8:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": false,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-06c46cfbcc01baf09f047fa4a0372eca",
+    "contentHash": "593d0cd41f873c2104a5d9701094c3952c03ae91d50b33b7ea24ab31a98c790e",
+    "tokens": [
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:0",
+        "text": "De"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:1",
+        "text": "dappere"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:2",
+        "text": "postbode"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:3",
+        "text": "heeft"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:4",
+        "text": "hun"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:5",
+        "text": "de"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:6",
+        "text": "paarse"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:7",
+        "text": "vlag"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:8",
+        "text": "gebracht"
+      },
+      {
+        "id": "gl-06c46cfbcc01baf09f047fa4a0372eca:9",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:3",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:8"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:2",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:7"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:0",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:5"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:1",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:6"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:0",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:1",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:2"
+        ],
+        "gezegde": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:3",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:8"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:3"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:5",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:6",
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:7"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-06c46cfbcc01baf09f047fa4a0372eca:4"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-05e2d502faaa15695fbc309377f471ae",
+    "contentHash": "e2b1a01fecba201afee2a912f7d1c574716c21add638fc80c5f2b7182a7e0665",
+    "tokens": [
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:0",
+        "text": "Ik"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:1",
+        "text": "wil"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:2",
+        "text": "ons"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:3",
+        "text": "haar"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:4",
+        "text": "dure"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:5",
+        "text": "kleine"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:6",
+        "text": "dagboek"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:7",
+        "text": "geven"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:8",
+        "text": "nadat"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:9",
+        "text": "jij"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:10",
+        "text": "hebt"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:11",
+        "text": "gedanst"
+      },
+      {
+        "id": "gl-05e2d502faaa15695fbc309377f471ae:12",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:1",
+          "gl-05e2d502faaa15695fbc309377f471ae:7"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:6"
+        ]
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:4",
+          "gl-05e2d502faaa15695fbc309377f471ae:5"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:0",
+          "gl-05e2d502faaa15695fbc309377f471ae:2",
+          "gl-05e2d502faaa15695fbc309377f471ae:3",
+          "gl-05e2d502faaa15695fbc309377f471ae:9"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-05e2d502faaa15695fbc309377f471ae:0"
+        ],
+        "gezegde": [
+          "gl-05e2d502faaa15695fbc309377f471ae:1",
+          "gl-05e2d502faaa15695fbc309377f471ae:7"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:3",
+          "gl-05e2d502faaa15695fbc309377f471ae:4",
+          "gl-05e2d502faaa15695fbc309377f471ae:5",
+          "gl-05e2d502faaa15695fbc309377f471ae:6"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-05e2d502faaa15695fbc309377f471ae:2"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-069c1e01e8657ac994d3475c52dc5a61",
+    "contentHash": "da89aba69590b28a25b12395e9d8e70a29c343a11b8be117a4b305c561adcfe7",
+    "tokens": [
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:0",
+        "text": "Zij"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:1",
+        "text": "bracht"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:2",
+        "text": "de"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:3",
+        "text": "buurvrouw"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:4",
+        "text": "de"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:5",
+        "text": "krant"
+      },
+      {
+        "id": "gl-069c1e01e8657ac994d3475c52dc5a61:6",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:1"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:3",
+          "gl-069c1e01e8657ac994d3475c52dc5a61:5"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:2",
+          "gl-069c1e01e8657ac994d3475c52dc5a61:4"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:0"
+        ],
+        "gezegde": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:4",
+          "gl-069c1e01e8657ac994d3475c52dc5a61:5"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-069c1e01e8657ac994d3475c52dc5a61:2",
+          "gl-069c1e01e8657ac994d3475c52dc5a61:3"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-079ba3cf279b632e3ceed2e2ba657192",
+    "contentHash": "66beddb4c3f110d2d531c491ebc1404ecd267fd499c3f4ddbe2a9d4cf8332b33",
+    "tokens": [
+      {
+        "id": "gl-079ba3cf279b632e3ceed2e2ba657192:0",
+        "text": "Jij"
+      },
+      {
+        "id": "gl-079ba3cf279b632e3ceed2e2ba657192:1",
+        "text": "hebt"
+      },
+      {
+        "id": "gl-079ba3cf279b632e3ceed2e2ba657192:2",
+        "text": "geslapen"
+      },
+      {
+        "id": "gl-079ba3cf279b632e3ceed2e2ba657192:3",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-079ba3cf279b632e3ceed2e2ba657192:1",
+          "gl-079ba3cf279b632e3ceed2e2ba657192:2"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-079ba3cf279b632e3ceed2e2ba657192:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-079ba3cf279b632e3ceed2e2ba657192:0"
+        ],
+        "gezegde": [
+          "gl-079ba3cf279b632e3ceed2e2ba657192:1",
+          "gl-079ba3cf279b632e3ceed2e2ba657192:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-079ba3cf279b632e3ceed2e2ba657192:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07c6e2f443a4ba83b4da534894575f05",
+    "contentHash": "cd1911b694df64802df1e97fae6fe8ec7227aa38f6cd095d8df79c8dbc9bb43b",
+    "tokens": [
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:0",
+        "text": "Hebben"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:1",
+        "text": "de"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:2",
+        "text": "leerlingen"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:3",
+        "text": "ons"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:4",
+        "text": "het"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:5",
+        "text": "korte"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:6",
+        "text": "boek"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:7",
+        "text": "geschonken"
+      },
+      {
+        "id": "gl-07c6e2f443a4ba83b4da534894575f05:8",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:0",
+          "gl-07c6e2f443a4ba83b4da534894575f05:7"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:2",
+          "gl-07c6e2f443a4ba83b4da534894575f05:6"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:1",
+          "gl-07c6e2f443a4ba83b4da534894575f05:4"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:5"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:3"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:1",
+          "gl-07c6e2f443a4ba83b4da534894575f05:2"
+        ],
+        "gezegde": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:0",
+          "gl-07c6e2f443a4ba83b4da534894575f05:7"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:0"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:4",
+          "gl-07c6e2f443a4ba83b4da534894575f05:5",
+          "gl-07c6e2f443a4ba83b4da534894575f05:6"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-07c6e2f443a4ba83b4da534894575f05:3"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0922057fc50884a88b6c8a1c0a83990f",
+    "contentHash": "a81d439bb8e13ee70e73daefc80d6d23e26730cadc68aa270581aefe63d73aed",
+    "tokens": [
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:0",
+        "text": "Jullie"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:1",
+        "text": "willen"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:2",
+        "text": "werken"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:3",
+        "text": "terwijl"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:4",
+        "text": "hij"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:5",
+        "text": "praat"
+      },
+      {
+        "id": "gl-0922057fc50884a88b6c8a1c0a83990f:6",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0922057fc50884a88b6c8a1c0a83990f:1",
+          "gl-0922057fc50884a88b6c8a1c0a83990f:2"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-0922057fc50884a88b6c8a1c0a83990f:0",
+          "gl-0922057fc50884a88b6c8a1c0a83990f:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0922057fc50884a88b6c8a1c0a83990f:0"
+        ],
+        "gezegde": [
+          "gl-0922057fc50884a88b6c8a1c0a83990f:1",
+          "gl-0922057fc50884a88b6c8a1c0a83990f:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0922057fc50884a88b6c8a1c0a83990f:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07e296df28eef33c65b7d273f2fa3d3f",
+    "contentHash": "04483b4e7dfa26f7cc50ec7ac68d2694d2a3db14b55d85aedc305513f4828cec",
+    "tokens": [
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:0",
+        "text": "Soms"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:1",
+        "text": "heeft"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:2",
+        "text": "een"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:3",
+        "text": "keeper"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:4",
+        "text": "jou"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:5",
+        "text": "een"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:6",
+        "text": "oranje"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:7",
+        "text": "nieuwe"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:8",
+        "text": "printer"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:9",
+        "text": "geleend"
+      },
+      {
+        "id": "gl-07e296df28eef33c65b7d273f2fa3d3f:10",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:1",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:9"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:3",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:8"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:2",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:5"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:6",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:7"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:2",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:3"
+        ],
+        "gezegde": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:1",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:9"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:5",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:6",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:7",
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:8"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-07e296df28eef33c65b7d273f2fa3d3f:4"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-06d30cb4d0ee511f8359918c28ae3255",
+    "contentHash": "3fed0ce4275cbeeac50da5651affcbec00a11de9ad0b09686f81fc6afb5fdb59",
+    "tokens": [
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:0",
+        "text": "Wij"
+      },
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:1",
+        "text": "aten"
+      },
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:2",
+        "text": "een"
+      },
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:3",
+        "text": "rijp"
+      },
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:4",
+        "text": "koekje"
+      },
+      {
+        "id": "gl-06d30cb4d0ee511f8359918c28ae3255:5",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:1"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:4"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:2"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:3"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:0"
+        ],
+        "gezegde": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-06d30cb4d0ee511f8359918c28ae3255:2",
+          "gl-06d30cb4d0ee511f8359918c28ae3255:3",
+          "gl-06d30cb4d0ee511f8359918c28ae3255:4"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": false
+    }
+  },
+  {
+    "id": "gl-0af8afbdea5693c4e241ff79e1ca297b",
+    "contentHash": "fcf35cb7683cff3b0ec038fdbf68ecdbe4474b7d433a38a6738962ec90f071cf",
+    "tokens": [
+      {
+        "id": "gl-0af8afbdea5693c4e241ff79e1ca297b:0",
+        "text": "Zijn"
+      },
+      {
+        "id": "gl-0af8afbdea5693c4e241ff79e1ca297b:1",
+        "text": "de"
+      },
+      {
+        "id": "gl-0af8afbdea5693c4e241ff79e1ca297b:2",
+        "text": "rozen"
+      },
+      {
+        "id": "gl-0af8afbdea5693c4e241ff79e1ca297b:3",
+        "text": "gegroeid"
+      },
+      {
+        "id": "gl-0af8afbdea5693c4e241ff79e1ca297b:4",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:0",
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:3"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:2"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:1"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": []
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:1",
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:2"
+        ],
+        "gezegde": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:0",
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:3"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0af8afbdea5693c4e241ff79e1ca297b:0"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": false,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07eb56678bfad36496494befc60e61f6",
+    "contentHash": "fbfce0a07023ec0307c5e0856d9160658543a915cbf6032ec9c03342ffb63085",
+    "tokens": [
+      {
+        "id": "gl-07eb56678bfad36496494befc60e61f6:0",
+        "text": "Een"
+      },
+      {
+        "id": "gl-07eb56678bfad36496494befc60e61f6:1",
+        "text": "moeder"
+      },
+      {
+        "id": "gl-07eb56678bfad36496494befc60e61f6:2",
+        "text": "danst"
+      },
+      {
+        "id": "gl-07eb56678bfad36496494befc60e61f6:3",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07eb56678bfad36496494befc60e61f6:2"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-07eb56678bfad36496494befc60e61f6:1"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-07eb56678bfad36496494befc60e61f6:0"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": []
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07eb56678bfad36496494befc60e61f6:0",
+          "gl-07eb56678bfad36496494befc60e61f6:1"
+        ],
+        "gezegde": [
+          "gl-07eb56678bfad36496494befc60e61f6:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07eb56678bfad36496494befc60e61f6:2"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": false,
+      "og": true,
+      "pv": true,
+      "lv": false,
+      "mv": false
+    }
+  },
+  {
+    "id": "gl-07e1c3652b221ef02032d5abd5245cb6",
+    "contentHash": "169c55918788b2f8adbceea3ec2c54aa4d1eb4323faa269933e30eabfacac78f",
+    "tokens": [
+      {
+        "id": "gl-07e1c3652b221ef02032d5abd5245cb6:0",
+        "text": "Willen"
+      },
+      {
+        "id": "gl-07e1c3652b221ef02032d5abd5245cb6:1",
+        "text": "zij"
+      },
+      {
+        "id": "gl-07e1c3652b221ef02032d5abd5245cb6:2",
+        "text": "lachen"
+      },
+      {
+        "id": "gl-07e1c3652b221ef02032d5abd5245cb6:3",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07e1c3652b221ef02032d5abd5245cb6:0",
+          "gl-07e1c3652b221ef02032d5abd5245cb6:2"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-07e1c3652b221ef02032d5abd5245cb6:1"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07e1c3652b221ef02032d5abd5245cb6:1"
+        ],
+        "gezegde": [
+          "gl-07e1c3652b221ef02032d5abd5245cb6:0",
+          "gl-07e1c3652b221ef02032d5abd5245cb6:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07e1c3652b221ef02032d5abd5245cb6:0"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07786e3fa201773a1532f3ccdda2c1b4",
+    "contentHash": "f7cbdc153481194d84a98e8089358799275086134811c2fbfe9386d06f8da086",
+    "tokens": [
+      {
+        "id": "gl-07786e3fa201773a1532f3ccdda2c1b4:0",
+        "text": "Troost"
+      },
+      {
+        "id": "gl-07786e3fa201773a1532f3ccdda2c1b4:1",
+        "text": "hij"
+      },
+      {
+        "id": "gl-07786e3fa201773a1532f3ccdda2c1b4:2",
+        "text": "ons"
+      },
+      {
+        "id": "gl-07786e3fa201773a1532f3ccdda2c1b4:3",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:0"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:1",
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:2"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:1"
+        ],
+        "gezegde": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:0"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:0"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-07786e3fa201773a1532f3ccdda2c1b4:2"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-07e5fcad47e05c52254c5e19f121923f",
+    "contentHash": "8d144f4b80f0b6c95b04537d76d0d2070d6c194079beb37db97bad6bd0ae291c",
+    "tokens": [
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:0",
+        "text": "Jullie"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:1",
+        "text": "willen"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:2",
+        "text": "een"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:3",
+        "text": "brede"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:4",
+        "text": "schone"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:5",
+        "text": "trein"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:6",
+        "text": "controleren"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:7",
+        "text": "nadat"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:8",
+        "text": "een"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:9",
+        "text": "slaperige"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:10",
+        "text": "haas"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:11",
+        "text": "heeft"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:12",
+        "text": "gerend"
+      },
+      {
+        "id": "gl-07e5fcad47e05c52254c5e19f121923f:13",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:1",
+          "gl-07e5fcad47e05c52254c5e19f121923f:6"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:5",
+          "gl-07e5fcad47e05c52254c5e19f121923f:10"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:2",
+          "gl-07e5fcad47e05c52254c5e19f121923f:8"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:3",
+          "gl-07e5fcad47e05c52254c5e19f121923f:4",
+          "gl-07e5fcad47e05c52254c5e19f121923f:9"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:0"
+        ],
+        "gezegde": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:1",
+          "gl-07e5fcad47e05c52254c5e19f121923f:6"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-07e5fcad47e05c52254c5e19f121923f:2",
+          "gl-07e5fcad47e05c52254c5e19f121923f:3",
+          "gl-07e5fcad47e05c52254c5e19f121923f:4",
+          "gl-07e5fcad47e05c52254c5e19f121923f:5"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0fdd5960214ebbae7850588dacb03e5b",
+    "contentHash": "d6be0a03a51cd093f4fadb427364d46dc5274331a4c39fdaadbcbb110064d74c",
+    "tokens": [
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:0",
+        "text": "Binnenkort"
+      },
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:1",
+        "text": "bedankt"
+      },
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:2",
+        "text": "een"
+      },
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:3",
+        "text": "buurman"
+      },
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:4",
+        "text": "hem"
+      },
+      {
+        "id": "gl-0fdd5960214ebbae7850588dacb03e5b:5",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:1"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:3"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:2"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:2",
+          "gl-0fdd5960214ebbae7850588dacb03e5b:3"
+        ],
+        "gezegde": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-0fdd5960214ebbae7850588dacb03e5b:4"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0831e48465fabcd1ccb24ce56d70295d",
+    "contentHash": "9896b90e4e0bc65041f9b551bda4616cbbd3048b0044e0075cd13e6921987d76",
+    "tokens": [
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:0",
+        "text": "Vandaag"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:1",
+        "text": "heeft"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:2",
+        "text": "een"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:3",
+        "text": "buurvrouw"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:4",
+        "text": "hem"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:5",
+        "text": "geholpen"
+      },
+      {
+        "id": "gl-0831e48465fabcd1ccb24ce56d70295d:6",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:1",
+          "gl-0831e48465fabcd1ccb24ce56d70295d:5"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:3"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:2"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:2",
+          "gl-0831e48465fabcd1ccb24ce56d70295d:3"
+        ],
+        "gezegde": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:1",
+          "gl-0831e48465fabcd1ccb24ce56d70295d:5"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-0831e48465fabcd1ccb24ce56d70295d:4"
+        ]
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-16028838e965a2d02d683ab09f4a3111",
+    "contentHash": "854a9a3e7b998fdcef211a317ba6ca3e37b51da63fd966927b7b35d5f915f838",
+    "tokens": [
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:0",
+        "text": "Nadat"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:1",
+        "text": "jullie"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:2",
+        "text": "hebben"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:3",
+        "text": "gerend"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:4",
+        "text": ","
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:5",
+        "text": "hebben"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:6",
+        "text": "wij"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:7",
+        "text": "gespeeld"
+      },
+      {
+        "id": "gl-16028838e965a2d02d683ab09f4a3111:8",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-16028838e965a2d02d683ab09f4a3111:5",
+          "gl-16028838e965a2d02d683ab09f4a3111:7"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-16028838e965a2d02d683ab09f4a3111:1",
+          "gl-16028838e965a2d02d683ab09f4a3111:6"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-16028838e965a2d02d683ab09f4a3111:6"
+        ],
+        "gezegde": [
+          "gl-16028838e965a2d02d683ab09f4a3111:5",
+          "gl-16028838e965a2d02d683ab09f4a3111:7"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-16028838e965a2d02d683ab09f4a3111:5"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-08aa43e15bfc19b0a2744875f4129803",
+    "contentHash": "56092a841c808e6c5987846a199baf31710d6ac61e013b218b1da21cfeb16d1b",
+    "tokens": [
+      {
+        "id": "gl-08aa43e15bfc19b0a2744875f4129803:0",
+        "text": "Jij"
+      },
+      {
+        "id": "gl-08aa43e15bfc19b0a2744875f4129803:1",
+        "text": "wil"
+      },
+      {
+        "id": "gl-08aa43e15bfc19b0a2744875f4129803:2",
+        "text": "praten"
+      },
+      {
+        "id": "gl-08aa43e15bfc19b0a2744875f4129803:3",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-08aa43e15bfc19b0a2744875f4129803:1",
+          "gl-08aa43e15bfc19b0a2744875f4129803:2"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-08aa43e15bfc19b0a2744875f4129803:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-08aa43e15bfc19b0a2744875f4129803:0"
+        ],
+        "gezegde": [
+          "gl-08aa43e15bfc19b0a2744875f4129803:1",
+          "gl-08aa43e15bfc19b0a2744875f4129803:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-08aa43e15bfc19b0a2744875f4129803:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-098dece42a7a6e08f90bc57ce8a52475",
+    "contentHash": "df658b290e9671223a0660efe0cf62d65b79eca17a958ce059992278899bc8af",
+    "tokens": [
+      {
+        "id": "gl-098dece42a7a6e08f90bc57ce8a52475:0",
+        "text": "Vandaag"
+      },
+      {
+        "id": "gl-098dece42a7a6e08f90bc57ce8a52475:1",
+        "text": "sliepen"
+      },
+      {
+        "id": "gl-098dece42a7a6e08f90bc57ce8a52475:2",
+        "text": "zij"
+      },
+      {
+        "id": "gl-098dece42a7a6e08f90bc57ce8a52475:3",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-098dece42a7a6e08f90bc57ce8a52475:1"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-098dece42a7a6e08f90bc57ce8a52475:2"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-098dece42a7a6e08f90bc57ce8a52475:2"
+        ],
+        "gezegde": [
+          "gl-098dece42a7a6e08f90bc57ce8a52475:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-098dece42a7a6e08f90bc57ce8a52475:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-08d1f0de083c95e8480477fd32cab0ae",
+    "contentHash": "19bcb3e60af9cbd3d620018727b3018dd098e637b5f0e6b2ee251ecbbfe9e882",
+    "tokens": [
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:0",
+        "text": "Regelmatig"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:1",
+        "text": "bracht"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:2",
+        "text": "het"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:3",
+        "text": "creatieve"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:4",
+        "text": "jongetje"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:5",
+        "text": "ons"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:6",
+        "text": "een"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:7",
+        "text": "zwarte"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:8",
+        "text": "ronde"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:9",
+        "text": "helm"
+      },
+      {
+        "id": "gl-08d1f0de083c95e8480477fd32cab0ae:10",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:1"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:4",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:9"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:2",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:6"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:3",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:7",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:8"
+        ]
+      },
+      "vn": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:5"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:2",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:3",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:4"
+        ],
+        "gezegde": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:1"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:1"
+        ]
+      },
+      "lv": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:6",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:7",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:8",
+          "gl-08d1f0de083c95e8480477fd32cab0ae:9"
+        ]
+      },
+      "mv": {
+        "woorden": [
+          "gl-08d1f0de083c95e8480477fd32cab0ae:5"
+        ]
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-09a42a6a96f630b8dde030980615de13",
+    "contentHash": "bdde4112587feff3d5b068329266bfa24cac1f765d1580573be1e00a69e71eb2",
+    "tokens": [
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:0",
+        "text": "Jullie"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:1",
+        "text": "hebben"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:2",
+        "text": "gelachen"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:3",
+        "text": "terwijl"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:4",
+        "text": "de"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:5",
+        "text": "conciërge"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:6",
+        "text": "rende"
+      },
+      {
+        "id": "gl-09a42a6a96f630b8dde030980615de13:7",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-09a42a6a96f630b8dde030980615de13:1",
+          "gl-09a42a6a96f630b8dde030980615de13:2"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-09a42a6a96f630b8dde030980615de13:5"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-09a42a6a96f630b8dde030980615de13:4"
+        ]
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-09a42a6a96f630b8dde030980615de13:0"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-09a42a6a96f630b8dde030980615de13:0"
+        ],
+        "gezegde": [
+          "gl-09a42a6a96f630b8dde030980615de13:1",
+          "gl-09a42a6a96f630b8dde030980615de13:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-09a42a6a96f630b8dde030980615de13:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0b536816c3964e8bb6c7bbb7b7110804",
+    "contentHash": "5e8507f0d0b7bccf2091a0b397e6b52af257cfbbb7de0a4b82ef6dbd5c5ff6eb",
+    "tokens": [
+      {
+        "id": "gl-0b536816c3964e8bb6c7bbb7b7110804:0",
+        "text": "Danst"
+      },
+      {
+        "id": "gl-0b536816c3964e8bb6c7bbb7b7110804:1",
+        "text": "een"
+      },
+      {
+        "id": "gl-0b536816c3964e8bb6c7bbb7b7110804:2",
+        "text": "rustige"
+      },
+      {
+        "id": "gl-0b536816c3964e8bb6c7bbb7b7110804:3",
+        "text": "docent"
+      },
+      {
+        "id": "gl-0b536816c3964e8bb6c7bbb7b7110804:4",
+        "text": "?"
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:0"
+        ]
+      },
+      "zn": {
+        "woorden": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:3"
+        ]
+      },
+      "lw": {
+        "woorden": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:1"
+        ]
+      },
+      "bn": {
+        "woorden": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:2"
+        ]
+      },
+      "vn": {
+        "woorden": []
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:1",
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:2",
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:3"
+        ],
+        "gezegde": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:0"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0b536816c3964e8bb6c7bbb7b7110804:0"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": true,
+      "vn": false,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  },
+  {
+    "id": "gl-0a21313b9eba463f181d6a7eca5fc96e",
+    "contentHash": "cd8c5a21afd0351751bce22f68f7d01cb9a0ad92124e6a41fcce13ff2afd591f",
+    "tokens": [
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:0",
+        "text": "Zij"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:1",
+        "text": "wil"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:2",
+        "text": "spelen"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:3",
+        "text": "nadat"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:4",
+        "text": "zij"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:5",
+        "text": "hebben"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:6",
+        "text": "gewerkt"
+      },
+      {
+        "id": "gl-0a21313b9eba463f181d6a7eca5fc96e:7",
+        "text": "."
+      }
+    ],
+    "answers": {
+      "wg": {
+        "woorden": [
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:1",
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:2"
+        ]
+      },
+      "zn": {
+        "woorden": []
+      },
+      "lw": {
+        "woorden": []
+      },
+      "bn": {
+        "woorden": []
+      },
+      "vn": {
+        "woorden": [
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:0",
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:4"
+        ]
+      },
+      "og": {
+        "onderwerp": [
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:0"
+        ],
+        "gezegde": [
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:1",
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:2"
+        ]
+      },
+      "pv": {
+        "woorden": [
+          "gl-0a21313b9eba463f181d6a7eca5fc96e:1"
+        ]
+      },
+      "lv": {
+        "woorden": []
+      },
+      "mv": {
+        "woorden": []
+      }
+    },
+    "supported": {
+      "wg": true,
+      "zn": true,
+      "lw": true,
+      "bn": false,
+      "vn": true,
+      "og": true,
+      "pv": true,
+      "lv": true,
+      "mv": true
+    }
+  }
+]

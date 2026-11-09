@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-2c3ab42c91f6eb15c11367549cd0c1db",
+    "text": "Jullie bereidden de aardappel.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e07fba3d2241d50d228b9c2ef7d00850",
+    "text": "Heeft de kat geslapen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2e5242035d97ebeac7fd37db58b65b13",
+    "text": "De opgewekte mentor wandelt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e5a18021f37570ea7880df56ec8cf989",
+    "text": "Wil jij praten?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d9a7a9c5ef2d15afc051847b42ddc193",
+    "text": "Ontmoet ik mij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-adebc8d82f264d826b043f2dd5f389b3",
+    "text": "Zij wil mij helpen nadat de leerling in het ziekenhuis heeft gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-db1999b2eebd38d7c411b790144605f5",
+    "text": "Overmorgen pakt de kapper de nieuwe foto.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e61f29588c868615757444c1f2862e00",
+    "text": "Vaak hebben wij het persoonlijke hoofdstuk gelezen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-bddd0e5ec7a86975d68b749017afdfd0",
+    "text": "Nadat zij hebben geslapen, heeft een dappere zoon gezongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-da53b6e3fc660f9ae7e2f6a2f7075449",
+    "text": "Een vader wil dansen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ccb06b3fbdebb38fe4a0e451df38ff19",
+    "text": "Regelmatig werkten jullie.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-cf12dc859945ae0c9fa27c1e8a595c3d",
+    "text": "Meestal toonde de zwemmer mij zijn goedkope standbeeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-bd62fc32a101be476ca4ef492064f6b6",
+    "text": "De vos heeft gerend terwijl de groene rozen groeiden.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e03d5629b98a05e4292c560e14af2d15",
+    "text": "Werk ik in de boerderij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b4e75639bf6575f4d3941e6f96c3f1fe",
+    "text": "Zij wil wandelen nadat wij hebben gewandeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c197476922a96a8a258a13e029e5e0b7",
+    "text": "Zij willen het nuttige artikel herlezen terwijl de olifant slaapt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b4fb82100ece2c26b7189f7463d1a047",
+    "text": "Nadat ik heb gelachen, heeft de arts jou getroost.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3397cb4c208a13d1a3abccad918afa15",
+    "text": "Zij dragen het dure toetsenbord.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-37999773fbc00d299cd3e19985d79df1",
+    "text": "Wij sturen ons een tijdschrift.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d8c62444316b50ca3bcd8fbc852ce348",
+    "text": "Regelmatig is de plant gegroeid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-cb9d77486a12ef0d4e14eda04e83f66e",
+    "text": "Praatte zij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b5c42c166a63962a6a84125989b316b3",
+    "text": "Jullie willen hun spannende uitnodiging kopen en zij speelt in het station.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ac836613d1cf84579c6be1cc7de4c699",
+    "text": "Een opgewekte schilder heeft gepraat en de haas rent.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ddce2975775b0e6ff118e393eaff237e",
+    "text": "Vanochtend willen zij hen volgen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-eaff6d1bc434450de945058315567b16",
+    "text": "Ik heb een brede tram gebruikt.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-1194c570a26c61a82ae544e5cefddea8",
+    "text": "Hij wil ons de rode platte rugzak sturen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-11e4112ce4517583a19576b99418aa9a",
+    "text": "Heb jij ons ontmoet?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1350e5d905733d92991d96cc0b2b0714",
+    "text": "Overmorgen stuur jij de kok de bijzondere oranje poster.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-12247330ebfa10bd84582979d49da7b7",
+    "text": "Zij heeft een prachtig klein bos bezocht en de zonen spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-16def581f334f9f1dacac7613d530ceb",
+    "text": "Nadat de schilder heeft gespeeld, heb jij jou de mooie prent gestuurd.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0aaf600674e73a6263e96082e5bcadfd",
+    "text": "De brandweermannen willen jou een roze potlood sturen en hij slaapt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0fc8ae5a07ed8647a86e2f6404b16353",
+    "text": "De leraressen hebben een mooie roman herlezen terwijl zij wandelde.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0d0675f7fc5dbd0982b342679901a938",
+    "text": "Zij wil ons een lange brief tonen terwijl de bloemen in de tuin groeien.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0fb59af6a35708af8bf86d656c199f3b",
+    "text": "Nadat de rector heeft gespeeld, willen de buurmannen haar het nuttige schrift schenken.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-04cf8d097d69dacdb80f8efdc1e68283",
+    "text": "Jullie hebben haar de bruine computer getoond en de kok zingt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0b2aaf9ff4aa43c1e62f8dbbe8e59ce7",
+    "text": "Hij wil de nauwkeurige postbode bezoeken.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-08dacf5a666f069a5b9a4e99bb7fd298",
+    "text": "Wij hebben mij de bruine kast gebracht terwijl de acteur speelde.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-08bcaeeff2ccd4070ea2ac2579ee2f6b",
+    "text": "Willen de trainers ons begeleiden?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0f4ab32f2ca175afe9f8ce4d8825fd40",
+    "text": "Vandaag wil ik dansen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0734322e34302db19e135a3916524dfe",
+    "text": "Hij wandelde.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0c824199c686eb0a97b60de2feae92f3",
+    "text": "Lenen de creatieve dansers hem hun platte kroon?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1200b22e93da889f6186851444df4a46",
+    "text": "Nadat de broer heeft gedanst, willen jullie hem vertrouwen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-07b02e0365f51925f170aaa5c74959aa",
+    "text": "Jullie hebben jou mijn roze stoel gegeven nadat de boer heeft gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0c6a6f596c544135d7d5949046a9aa70",
+    "text": "Stuurden wij de conciërge een brede helm?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-083cd7ef84cf9e9c0b20fcf58539b014",
+    "text": "Zij hebben in het park gewerkt nadat zij hebben gedanst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-09c5e64d88e88a672c537f0d850d0227",
+    "text": "Willen de zangers hun ons kleine standbeeld tonen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0d6fb6950462907e2b15415100e054cf",
+    "text": "Een verdrietige zanger heeft hen gefeliciteerd nadat de aardige meisjes hebben gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0c883002ea478f36bfa6ee3192178ac6",
+    "text": "Straks slaapt een slaperige koe.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0faa4794d3dbe47df2dfb7c4c3ebc565",
+    "text": "Een kok heeft ons jouw kleurrijke boek geschonken.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-066c7d66410650111481377435fe7e8a",
+    "text": "De zanger wil hun een origineel glas lenen nadat de tijger heeft gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  }
+]

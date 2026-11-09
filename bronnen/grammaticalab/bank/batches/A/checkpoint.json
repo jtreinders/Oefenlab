@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "batchId": "A-270-v1",
+  "completed": 270,
+  "pending": [],
+  "invocations": [
+    {
+      "kind": "agent",
+      "count": 1,
+      "reference": "/root/independent_review"
+    }
+  ]
+}

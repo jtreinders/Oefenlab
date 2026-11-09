@@ -53,7 +53,7 @@ await $("#quality-file").onchange({
   target: { files: [{ size: quality.length, text: async () => quality }] },
 });
 assert.equal(document.querySelectorAll("#dashboard tbody tr").length, 27);
-assert($("#dashboard").textContent.includes("Productie: 0"));
+assert($("#dashboard").textContent.includes("Productie:"));
 await $("#file").onchange({
   target: { files: [{ size: 1, text: async () => "{broken" }] },
 });

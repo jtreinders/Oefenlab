@@ -1,3 +1,112 @@
+# Actueel: Grammaticlab fase 4
+
+De oudere fasebeschrijvingen hieronder zijn historisch. De huidige toepassing heeft
+**drie kwaliteitskeuzes** en kan weer oefenen met toegelaten experimentele en werkelijk
+AI-beoordeelde zinnen. Zie [fase-4-rapport](../../overdracht/GRAMMATICALAB-FASE4.md)
+voor de werkelijke aantallen en beperkingen. Geen docentgoedkeuringen verzonnen.
+
+## Huidig beleid en bestanden
+
+- `safety.mjs` controleert iedere zin met een vastgelegde woordenbank en combinatieregels;
+  `quality.mjs` combineert technische validatie, inhoudelijk oordeel en veiligheid.
+  Onbekende woorden of risicoconstructies worden niet toegelaten. Regelcontrole
+  levert status `unreviewed`, nooit een verzonnen onafhankelijke veiligheidsgoedkeuring.
+- `teacher`: uitsluitend docentgoedgekeurd; `ai`: onafhankelijk AI- of docentgoedgekeurd;
+  `experimental`: technisch geldig, veiligheidsregels geslaagd, geen afkeur of blokkade.
+  Twijfelgevallen blijven uit de leerlingexport tot herbeoordeling. De keuze geldt
+  voor beide werkvormen, wordt lokaal bewaard en kent geen automatische terugval.
+- Nieuwe sessies kiezen `ai` zodra elk onderwerp/niveau tien unieke fingerprints
+  beschikbaar heeft; anders `experimental` met de expliciete foutwaarschuwing.
+  Een al opgeslagen bewuste keuze blijft staan. Bestaande antwoorden/resultaten blijven
+  bewaard; nieuwe/onbeantwoorde vragen worden aan de actuele keuze getoetst.
+- `aiReviews`, `teacherReviews`, `safetyReviews` en de bestaande technische `checks`
+  staan afzonderlijk in de bank. SHA-256 bindt een inhoudelijke goedkeuring aan de
+  volledige zin, annotaties, antwoorden, niveaus en engine-/lexiconversies. De
+  website-export heeft daarnaast een payloadhash en wordt bij laden én selecteren
+  gecontroleerd. Die hashes zijn integriteitscontroles, geen digitale handtekeningen.
+- Een afgekeurde AI-/docentzin komt ook experimenteel niet terug. Alleen expliciete
+  nieuwe inhoudelijke beoordeling kan dat oordeel vervangen. Een vastgelegde
+  veiligheidsblokkade blijft staan na een latere inhoudelijke goedkeuring.
+- De compacte export bewaart alle toegelaten inhoudelijk goedgekeurde zinnen en
+  maximaal 30 extra experimentele zinnen per constructie. De volledige 10.000-bank
+  en beoordelingspakketten blijven buiten `site/`. Rapportage telt **werkelijk
+  geëxporteerde** beschikbaarheid, niet alleen theoretische kandidaatcapaciteit.
+
+## Onafhankelijke batches uitvoeren en hervatten
+
+```sh
+# A=270 bestaand, B=1000, C=2000, D=6730; deterministisch, geen overlap.
+node bronnen/grammaticalab/bank/cli.mjs ai-packages
+# Per deel maximaal 25 blinde teksten; vergelijkingsbestand pas daarna lezen.
+# Concrete externe agentopdracht: bank/AGENT-BEOORDELING.md.
+node bronnen/grammaticalab/bank/cli.mjs ai-import --input /pad/echt-agentresultaat.json --manifest bronnen/grammaticalab/bank/batches/A/manifest.json
+# Na onderbreking checkpoint opnieuw uit de opgeslagen bank berekenen:
+node bronnen/grammaticalab/bank/cli.mjs ai-checkpoint --manifest bronnen/grammaticalab/bank/batches/A/manifest.json --out bronnen/grammaticalab/bank/batches/A/checkpoint.json
+node bronnen/grammaticalab/bank/cli.mjs validate
+node bronnen/grammaticalab/bank/cli.mjs export
+node bronnen/grammaticalab/bank/cli.mjs report
+node bronnen/grammaticalab/tests/production-capacity.mjs bronnen/grammaticalab/bank/bruikbaarheid.json
+node --test bronnen/grammaticalab/tests/model.test.mjs bronnen/grammaticalab/tests/bank.test.mjs bronnen/grammaticalab/tests/phase4.test.mjs
+python3 tools/controleer.py
+```
+
+Bestaande manifesten mogen niet ongemerkt van inhoud veranderen. Gebruik bij een
+gewijzigde kandidaatselectie een nieuwe `--out` map en `--revision 2` (of hoger);
+bewaar de oude pakketten en besluiten.
+
+Import weigert onbekende zinnen, gewijzigde hashes, ontbrekende eigen analyses,
+ontbrekende antwoordsets, ongekende token-ID's, dubbele/conflicterende besluiten,
+goedkeuring met verschillen of twijfel, onveilige goedkeuringen en onbekende versies.
+Een fout weigert het hele bestand voordat de bank wordt aangepast. Identieke
+herimport verandert niets. Bank en checkpoint worden afzonderlijk atomair geschreven;
+na een crash tussen die twee is de bank leidend. `ai-checkpoint` herstelt de afgeleide
+voortgang. `invocations` registreert echte herkomst per agenttaak/modelaanroep;
+regelwerk en geëxporteerde pakketten tellen niet als modelaanroep.
+
+## Docentcontrole en meldingen
+
+Open de bestaande lokale reviewer zoals hieronder beschreven. Filters tonen AI-goed,
+AI-afkeur, twijfel, veiligheid, antwoordverschillen, leerlingmeldingen en een gerichte
+steekproef van maximaal 100 AI-goedgekeurde zinnen. De steekproef spreidt niveau,
+onderwerp, constructie, werkwoord, semantische categorie en AI-batch. Het dashboard
+toont steekproefomvang en gevonden fouten; zonder docentbesluiten staat het percentage
+op `null`, nooit op een misleidende 0%. Gerichte steekproeven zijn geen aselecte schatting.
+
+Alt+G = goedkeuren; Alt+A = afkeuren; Alt+O = onderzoek; Alt+N = volgende.
+Individuele antwoordvinkjes en motivering blijven verplicht. Een aanpassing maakt
+expliciet een **wijzigingsvoorstel** en zet de oorspronkelijke zin op nader onderzoek.
+Het voorstel staat in `amendments`; een ontwikkelaar levert de nieuwe zin met volledige
+annotaties aan `cli.mjs amend --input /pad/correctie.json`. Het formaat is
+`{id,contentHash,actor,reason,at,sentence}`: de oorspronkelijke ID/hash en een volledig
+geannoteerd sentence-object zoals de engine levert. `amend.mjs` maakt een nieuwe
+stabiele ID, controleert techniek en veiligheidsregels, bewaart `correctionOf` en
+kopieert geen goedkeuring. De oude zin blijft uitgesloten. Het nieuwe record moet
+opnieuw onafhankelijk inhoudelijk worden beoordeeld. Vrije tekst wordt niet stilzwijgend
+geparseerd of in een oud antwoordmodel gezet. Het oorspronkelijke model blijft intact.
+Een docent kan een ernstige veiligheidsfout expliciet bevestigen: dat schrijft een
+permanente `safetyReviews`-blokkade, onafhankelijk van het contentbesluit.
+
+De leerling kan ook **Ongepaste of kwetsende inhoud** melden. Meldingen blijven lokaal,
+krijgen het juiste zins-ID en leveren scorevrije vervanging binnen dezelfde kwaliteit.
+Import markeert ernstige meldingen voor onderzoek en gebruikt de bestaande begrensde
+hold tegen leegmelding. Dat plafond geldt uitsluitend voor onbevestigde leerlingclaims,
+nooit voor daadwerkelijk bevestigde veiligheidsblokkades. Er worden geen accounts,
+namen, IP-adressen of apparaatkenmerken verzameld; vrije toelichting moet zonder
+persoonsgegevens worden ingevuld. Er is geen automatische verzending.
+
+`review-risks.mjs` markeert verwante combinaties uit echte AI-bevindingen voor gerichte
+herbeoordeling. Dat is geen zelfstandig AI-oordeel en verandert geen antwoorden.
+Generator/lexiconversie is bewust behouden om bestaande ID's en beoordelingen te
+bewaren. Een volgende generatorwijziging vraagt expliciete versie/migratie en nieuwe
+beoordeling; oude goedkeuringen mogen niet worden meegenomen.
+
+Geen browser uitvoeren zonder expliciete toestemming conform AGENTS.md. De DOM-tests
+controleren bediening/voortgang, de capaciteitsmeting draait in Node; geen claim over
+echte telefoonlayout, Safari, schermlezers of mobiel geheugengebruik. Geen merge,
+publicatie of nieuwe runtime-afhankelijkheden.
+
+---
+
 # Grammaticlab: snelle ontwikkelcontroles
 
 De applicatie heeft geen packages of bouwstap nodig. Alles onder

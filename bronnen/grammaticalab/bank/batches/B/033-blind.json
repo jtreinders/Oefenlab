@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-0d1e2337ed515839c2a5d0a028f67c7f",
+    "text": "Zij bracht ons de fles.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1b60cd1dace7d75e94066ad21a766844",
+    "text": "Wij hebben gerend.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2b1a337aa0d6853c910c183017da0c94",
+    "text": "Heeft de opa een timmerman een rode brede munt gebracht?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1e3a269cb5700b936d52688cc7b9c672",
+    "text": "Ik wil wandelen terwijl hij werkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1a7969fecf670afee48c0a90f535eabb",
+    "text": "Vandaag heb ik ons de originele roze kast gestuurd.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0bccd2daaf0528bc002c0141328f4151",
+    "text": "Wij deelden de taart.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2b2c3168d7e3f39ff70e74d2e3af708a",
+    "text": "Heeft de vos geslapen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0e9523b019da5dc7871c92fd45a6066a",
+    "text": "De bakker wandelt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1b7d6f9a7363fa6e78dca8abc108a339",
+    "text": "Wil zij wandelen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-31cbd5d9635f37d28a0898ae0c466f4c",
+    "text": "Troost zij de trouwe oma?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1cfe128301002dccc478d6b570c43bc4",
+    "text": "Wij willen hen adviseren nadat het rustige jongetje heeft gewandeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-24ebbcf505049952ca1b34f70acc8952",
+    "text": "Morgen sorteren zij het mooie toetsenbord.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-229a0259f599c2a41330deba4743289b",
+    "text": "Dagelijks heeft hij de zoete verse koek bereid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-28832e582fc30752060cb8e1193c8c44",
+    "text": "Nadat jij hebt gespeeld, hebben zij gelachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2af4a8c24717d94d0ae811503bc2ef3d",
+    "text": "Jullie willen praten.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1d1d0188e2056ce1b04c8ae94e1e6b62",
+    "text": "Regelmatig wandelde hij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-21ef4c171d3f499f9455be485602a8c9",
+    "text": "Eergisteren gaf de jongen mij zijn goedkope printer.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-20c6b3341be0ed401f32921f4a640399",
+    "text": "Ik heb gezongen terwijl de chauffeur lachte.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-30c171dfdd30625624d4fafe36f59d27",
+    "text": "Werkt de vader?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2695378e49ff7680c8e80c346c1ecac7",
+    "text": "Jij wil in de boerderij zingen nadat een wetenschapper heeft gezongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-20d85d8b675b1ad4fbd860b05276b68d",
+    "text": "De danser wil mij horen terwijl de zussen spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1d490b39838bfcf1934b9d925c615b49",
+    "text": "Nadat de mentor heeft gewandeld, heeft een mentor haar bedankt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-116159a87d353c9844d7a7ea0c8c8a27",
+    "text": "Wij zoeken ons horloge.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-11bd01710fc98b9864a0ce8e3b44d5c8",
+    "text": "Jullie lenen mij het verslag.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1df70f473b56651f1fbdc1232732f4a0",
+    "text": "Regelmatig hebben de ratten geslapen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

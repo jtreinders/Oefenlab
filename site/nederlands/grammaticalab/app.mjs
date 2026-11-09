@@ -1,3 +1,4 @@
+import { admitted, qualityLevels, qualityDescriptions, defaultQuality } from "./quality.mjs";
 import { topics } from "./catalog.mjs";
 import { answer, check, words } from "./answers.mjs";
 import production from "./production.mjs";
@@ -30,6 +31,8 @@ const defaults = () => ({
   vrij: { settings: { topic: "wg", level: "1F", count: 10 }, round: null },
   oefen: { settings: { topic: "wg", level: "1F", count: 10 }, round: null },
   uitleg: { topic: "wg", revealed: false, step: 0 },
+  quality: defaultQuality(production),
+  qualityExplicit: false,
   progress: {},
 });
 let storage;
@@ -48,23 +51,12 @@ try {
 const reports = reportStore(storage);
 let state = load(storage, defaults());
 state.history ||= [];
-const allowed = new Set(production.sentences.map((s) => s.id));
-// Oude generatorreeksen blijven als snapshot opgeslagen, maar worden niet meer
-// aan leerlingen aangeboden. Voortgangslabels en instellingen blijven bestaan.
+if (!state.qualityExplicit || !Object.hasOwn(qualityLevels, state.quality)) state.quality = defaultQuality(production);
+// Alleen actuele exportdata mogen actieve vragen leveren; reeds behaalde resultaten blijven bewaard.
 for (const mode of ["vrij", "oefen"])
   for (const key of ["round", "paused"]) {
-    const r = state[mode][key];
-    if (r && !r.sentences.every((s) => allowed.has(s.id))) {
-      state[mode].legacySnapshot = r;
-      state[mode][key] = null;
-      state[mode].notice =
-        "Je eerdere reeks is bewaard. Nieuwe oefeningen wachten op individueel goedgekeurde zinnen.";
-    } else if (r) {
-      // Lees hervatte oefeningen opnieuw uit de actuele toegelaten bank.
-      r.sentences = r.sentences.map((s) =>
-        structuredClone(production.sentences.find((x) => x.id === s.id)),
-      );
-    }
+    const r=state[mode][key];
+    if(r) refreshPending(r);
   }
 const explicit = new URLSearchParams(location.search).get("tab");
 if (["vrij", "oefen", "uitleg"].includes(explicit)) state.tab = explicit;
@@ -96,7 +88,7 @@ function settings(mode) {
           s.count,
         )}</select></label>`
       : ""
-  }<div class="actions"><button class="btn" data-action="start">${state[mode].round ? "Start een nieuwe reeks" : "Start oefenreeks"}</button>${state[mode].paused ? '<button class="btn sec" data-action="resume">Hervat gestopte reeks</button>' : ""}${state[mode].round ? '<span class="small">Een nieuwe reeks vervangt de lopende reeks in deze werkvorm.</span>' : ""}</div></div>${
+  }<label>Welke zinnen wil je gebruiken?<select data-quality>${opts(Object.entries(qualityLevels), state.quality)}</select></label><p class="small">${qualityDescriptions[state.quality]}</p><div class="actions"><button class="btn" data-action="start">${state[mode].round ? "Start een nieuwe reeks" : "Start oefenreeks"}</button>${state[mode].paused ? '<button class="btn sec" data-action="resume">Hervat gestopte reeks</button>' : ""}${state[mode].round ? '<span class="small">Een nieuwe reeks vervangt de lopende reeks in deze werkvorm.</span>' : ""}</div></div>${
     mode === "oefen"
       ? `<p class="small">Gehaald in deze browser: ${
           Object.keys(state.progress)
@@ -108,7 +100,7 @@ function settings(mode) {
             .join(", ") || "nog geen onderdelen"
         }.</p>`
       : ""
-  }${state[mode].notice || bankError ? `<p role="status">${esc(state[mode].notice || bankError)}</p>` : ""}<p class="small">Deze oefenomgeving gebruikt alleen afzonderlijk inhoudelijk goedgekeurde zinnen. Beschikbaar voor deze keuze: ${production.sentences.filter((x) => x.level === s.level && x.supportedTopics.includes(s.topic)).length}.</p></section>`;
+  }${state[mode].notice || bankError ? `<p role="status">${esc(state[mode].notice || bankError)}</p>` : ""}<p class="small">Beschikbaar binnen jouw kwaliteitskeuze: ${production.sentences.filter((x) => admitted(x, state.quality) && x.level === s.level && x.supportedTopics.includes(s.topic)).length}.</p></section>`;
 }
 function route(r) {
   const t = r.topic;
@@ -196,7 +188,7 @@ function question(mode) {
 function summary(r) {
   const correct = r.results.filter((x) => x.correct).length,
     clean = r.results.filter((x) => x.clean).length;
-  return `<section class="card"><h2>Reeks afgerond</h2><p>${correct} van ${r.sentences.length} eindantwoorden goed.</p>${r.mode === "oefen" ? `<div class="fb ${clean >= 8 ? "good" : "info"}"><b>${clean >= 8 ? "Onderdeel gehaald in deze ronde." : "Oefen dit onderdeel nog een keer."}</b> ${clean} van 10 opgaven volledig foutloos en zonder opgevraagde hint; voor gehaald zijn er 8 nodig.</div>` : "<p>Dit is een oefenteller, geen beheersingsdiagnose.</p>"}<ol class="summary-list">${r.results.map((x, i) => `<li>${x.correct ? "✓" : "✗"} ${esc(r.sentences[i].text)}${r.mode === "oefen" && !x.clean ? " — met fout of extra hulp" : ""}</li>`).join("")}</ol><button class="btn" data-action="start">Nieuwe reeks</button></section>`;
+  return `<section class="card"><h2>Reeks afgerond</h2><p>${correct} van ${r.sentences.length} eindantwoorden goed.</p>${r.mode === "oefen" ? `<div class="fb ${clean >= 8 ? "good" : "info"}"><b>${clean >= 8 ? "Onderdeel gehaald in deze ronde." : "Oefen dit onderdeel nog een keer."}</b> ${clean} van 10 opgaven volledig foutloos en zonder opgevraagde hint; voor gehaald zijn er 8 nodig.</div>` : "<p>Dit is een oefenteller, geen beheersingsdiagnose.</p>"}<ol class="summary-list">${r.results.map((x, i) => `<li>${x.correct ? "✓" : "✗"} ${esc(production.sentences.find(s=>s.id===r.sentences[i].id) ? production.sentences.find(s=>s.id===r.sentences[i].id).text : "Deze zin is niet meer beschikbaar.")}${r.mode === "oefen" && !x.clean ? " — met fout of extra hulp" : ""}</li>`).join("")}</ol><button class="btn" data-action="start">Nieuwe reeks</button></section>`;
 }
 function renderTheory() {
   const u = state.uitleg,
@@ -217,6 +209,26 @@ function renderTheory() {
           .join("<br>")}</p>`
       : ""
   }<h3>Veelgemaakte fouten</h3><p>${esc(t.mistakes)}</p><h3>Let ook hierop</h3><p>${esc(t.exceptions)}</p></section>`;
+}
+function refreshPending(r) {
+  if (!r || r.index >= r.sentences.length) return;
+  r.quality = state.quality;
+  // Afgeronde vragen blijven staan. De huidige beantwoorde vraag blijft tot Volgende.
+  const current = new Map(production.sentences.map(s=>[s.id,s]));
+  const active=current.get(r.sentences[r.index].id);
+  if (r.question?.checked && active && admitted(active,"experimental")) r.sentences[r.index]=structuredClone(active);
+  const from = r.index + (r.question?.checked && active && admitted(active,"experimental") ? 1 : 0);
+  for (let i=from;i<r.sentences.length;i++) {
+    const fresh=current.get(r.sentences[i].id);
+    if (fresh && admitted(fresh,state.quality)) { r.sentences[i]=structuredClone(fresh); continue; }
+    try {
+      const replacement=selectSentences(production,{topic:r.topic,level:r.level,count:1,quality:state.quality,
+        seed:r.seed+i,exclude:[...r.sentences.map(s=>s.id),...reports.reports.map(m=>m.sentenceId)],history:state.history})[0];
+      r.sentences[i]=replacement;
+      if(i===r.index) initQuestion(r);
+    } catch(e) { r.waitingReplacement=e.message; return; }
+  }
+  r.waitingReplacement=null;
 }
 function render() {
   for (const mode of ["vrij", "oefen"]) {
@@ -260,6 +272,7 @@ function start(mode) {
   try {
     sentences = selectSentences(production, {
       seed,
+      quality: state.quality,
       level: s.level,
       topic: s.topic,
       count: mode === "oefen" ? 10 : Number(s.count),
@@ -273,6 +286,7 @@ function start(mode) {
   }
   const r = {
     mode,
+    quality: state.quality,
     topic: s.topic,
     level: s.level,
     seed,
@@ -281,6 +295,7 @@ function start(mode) {
     support: 0,
     streak: 0,
     results: [],
+    waitingReplacement: null,
   };
   state[mode].notice = "";
   state.history = [
@@ -324,6 +339,7 @@ function action(a, button) {
   if (a === "resume") {
     state[mode].round = state[mode].paused;
     state[mode].paused = null;
+    refreshPending(state[mode].round);
     render();
     return;
   }
@@ -429,6 +445,7 @@ function action(a, button) {
         state.progress[`${r.topic}:${r.level}`] = true;
     }
   }
+  if (a === "next") refreshPending(r);
   render();
   const focusTarget =
     a === "check"
@@ -500,11 +517,19 @@ document.addEventListener("click", (e) => {
   }
 });
 document.addEventListener("change", (e) => {
+  if (e.target.hasAttribute("data-quality")) {
+    if (!Object.hasOwn(qualityLevels,e.target.value)) return;
+    state.quality=e.target.value;
+    state.qualityExplicit=true;
+    for(const mode of ["vrij","oefen"]) {state[mode].notice="";for(const key of ["round","paused"]) refreshPending(state[mode][key]);}
+    render(); return;
+  }
   if (e.target.dataset.setting) {
     const k = e.target.dataset.setting;
     state[state.tab].settings[k] =
       k === "count" ? Number(e.target.value) : e.target.value;
-    persist();
+    state[state.tab].notice="";
+    render();
   }
   if (e.target.id === "theory-topic") {
     state.uitleg = { topic: e.target.value, revealed: false, step: 0 };

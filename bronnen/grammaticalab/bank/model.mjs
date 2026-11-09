@@ -1,3 +1,6 @@
+import { reviewRisks } from "./review-risks.mjs";
+import { inspectSafety } from "../../../site/nederlands/grammaticalab/safety.mjs";
+import { payloadHash, freezeSentence } from "../../../site/nederlands/grammaticalab/quality.mjs";
 import { createHash } from "node:crypto";
 import {
   generate,
@@ -117,6 +120,10 @@ export function transition(r, to, { actor, basis, at, reviewedTopics } = {}) {
         "Individuele beoordeling van alle ondersteunde antwoorden vereist",
       );
   }
+  if (["approved", "rejected", "flagged"].includes(to) && !actor.startsWith("validator:") && actor !== "reports-import") {
+    if (actor.startsWith("ai:") || actor.startsWith("agent:")) throw Error("AI-besluiten vereisen afzonderlijke AI-import");
+    (r.teacherReviews ||= []).push({status:to,actor,basis,at,contentHash:contentHash(r),reviewedTopics:reviewedTopics || []});
+  }
   r.audit.push({
     from: r.status,
     to,
@@ -130,6 +137,8 @@ export function transition(r, to, { actor, basis, at, reviewedTopics } = {}) {
   r.rejectionReason = to === "rejected" ? basis : null;
 }
 export function runValidation(r, at = timestamp) {
+  r.reviewRisks = reviewRisks(r.sentence);
+  if (r.reviewRisks.length) r.needsReview = true;
   r.checks = { ...validate(r.sentence), at, contentHash: contentHash(r) };
   if (r.status === "candidate" && r.checks.passed)
     transition(r, "validated", {
@@ -228,6 +237,7 @@ export function assertBank(bank) {
   return bank;
 }
 export function individuallyApproved(r) {
+  if (r.status !== "approved") return false;
   const e = r.audit.at(-1),
     checks = validate(r.sentence);
   return (
@@ -263,15 +273,40 @@ export function quality(r, bank) {
     ? "automatic"
     : "unavailable";
 }
-export function exportProduction(bank) {
+export function currentAI(r) {
+  return (r.aiReviews || []).filter(x => x.contentHash === contentHash(r)).at(-1);
+}
+export function admission(r) {
+  const ai = currentAI(r), scan = inspectSafety(r.sentence.text);
+  const latestAI = (r.aiReviews || []).at(-1);
+  const blocked = (r.safetyReviews || []).some(x => ["blocked", "risk"].includes(x.status)) || latestAI?.safety === "blocked";
+  return {
+    technical: validate(r.sentence).passed,
+    status: r.status,
+    teacherApproved: individuallyApproved(r),
+    teacherRejected: r.status === "rejected" || r.teacherReviews?.at(-1)?.status === "rejected",
+    aiApproved: ai?.verdict === "approved",
+    aiRejected: ["rejected", "doubtful"].includes(latestAI?.verdict) && !(individuallyApproved(r) && Date.parse(r.audit.at(-1).at) >= Date.parse(latestAI.at)),
+    safety: { ...scan, ...(ai ? { status: ai.safety, independent: true } : {}),
+      ...(blocked ? { status: "blocked" } : {}) },
+  };
+}
+export function exportProduction(bank, { compact = true } = {}) {
   assertBank(bank);
+  const quota = new Map();
   return {
     schemaVersion: 1,
-    policy: "individual-only",
+    policy: "quality-safety-v1",
     sentences: bank.records
-      .filter(individuallyApproved)
+      .filter(r => { const a=admission(r); return a.technical && !a.aiRejected && !a.teacherRejected && !["flagged","retired"].includes(r.status) && a.safety.rulesPassed && !["blocked","risk"].includes(a.safety.status); })
       .sort((a, b) => a.id.localeCompare(b.id))
-      .map((r) => ({
+      .filter(r => {
+        // Beperkte mobiele download: alle inhoudelijk goedgekeurde zinnen plus
+        // maximaal 30 experimentele zinnen per constructie. Volledige bank blijft buiten site.
+        if (!compact || individuallyApproved(r) || currentAI(r)?.verdict === "approved") return true;
+        const n=quota.get(r.constructionId)||0; quota.set(r.constructionId,n+1); return n<30;
+      })
+      .map((r) => { const supported = validate(r.sentence).supported; const s = {
         id: r.id,
         text: r.sentence.text,
         level: r.sentence.level,
@@ -296,9 +331,9 @@ export function exportProduction(bank) {
         ),
         answers: r.sentence.answers,
         generatorVersion: r.generatorVersion,
-        quality: "individual",
-        supportedTopics: Object.keys(validate(r.sentence).supported).filter(
-          (t) => validate(r.sentence).supported[t],
+        quality: individuallyApproved(r) ? "individual" : currentAI(r)?.verdict === "approved" ? "ai" : "experimental",
+        supportedTopics: Object.keys(supported).filter(
+          (t) => supported[t],
         ),
         fingerprint: fingerprint(r.sentence),
         mainVerb: r.sentence.clauses.find(
@@ -307,7 +342,7 @@ export function exportProduction(bank) {
         domains: [
           ...new Set(r.sentence.tokens.map((t) => t.domain).filter(Boolean)),
         ],
-      })),
+      }; s.admission = { ...admission(r), payloadHash: payloadHash(s) }; return freezeSentence(structuredClone(s)); }),
   };
 }
 export function produce({

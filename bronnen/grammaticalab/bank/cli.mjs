@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { amend } from "./amend.mjs";
+import { importAI, packageBatch, planBatches, checkpoint } from "./ai-review.mjs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import {
   readFileSync,
@@ -19,6 +21,7 @@ import {
   contentHash,
   exportProduction,
   timestamp,
+  hash,
 } from "./model.mjs";
 import { processReports } from "./reports.mjs";
 import { report } from "./report.mjs";
@@ -90,10 +93,14 @@ function decide(bank, decisions) {
       d.contentHash !== contentHash(r) ||
       !["approved", "rejected", "flagged", "note"].includes(d.status) ||
       typeof d.note !== "string" ||
-      d.note.length > 1000
+      d.note.length > 1000 ||
+      (d.safetyBlocked !== undefined && typeof d.safetyBlocked !== "boolean") ||
+      (d.sample !== undefined && (!/^sample-[a-f0-9]{16}$/.test(d.sample.id) || d.sample.strategy!=="coverage-v1" || !Number.isInteger(d.sample.size) || d.sample.size<1 || d.sample.size>100 || typeof d.sample.aiBatchId!=="string" || d.sample.aiBatchId.length>100)) ||
+      (d.proposedText !== undefined && (d.status !== "flagged" || typeof d.proposedText !== "string" || !d.proposedText.trim() || d.proposedText.length>1000))
     )
       throw Error("Onbekend, dubbel of gewijzigd beoordelingsrecord");
     seen.add(d.id);
+    if(d.safetyBlocked) (r.safetyReviews ||= []).push({status:"blocked",actor:d.actor,at:d.at,basis:d.note,contentHash:d.contentHash});
     if (d.status === "note") {
       if (
         !d.actor?.trim() ||
@@ -105,12 +112,14 @@ function decide(bank, decisions) {
       r.notes.push({ actor: d.actor, note: d.note, at: d.at });
       continue;
     }
+    if(d.proposedText) (r.amendments ||= []).push({text:d.proposedText,actor:d.actor,at:d.at,originalHash:d.contentHash,status:"requires-new-record-validation-and-review"});
     transition(r, d.status, {
       actor: d.actor,
       basis: d.note,
       at: d.at,
       reviewedTopics: d.reviewedTopics,
     });
+    if(d.sample && r.teacherReviews?.length) r.teacherReviews.at(-1).sample=d.sample;
   }
 }
 try {
@@ -135,7 +144,40 @@ try {
     console.log(stats);
   } else {
     const bank = assertBank(read(bankPath));
-    if (command === "validate") {
+    if (command === "amend") {
+      const result=amend(bank,read(options.input));
+      write(bankPath,bank); console.log(result);
+    } else if (command === "ai-packages") {
+      const first = assertBank(read(options.first || "bronnen/grammaticalab/bank/beoordelingsset.json"));
+      const folder = options.out || "bronnen/grammaticalab/bank/batches";
+      for (const [letter, records] of planBatches(bank, first)) {
+        const revision=Number(options.revision || 1);
+        if(!Number.isInteger(revision)||revision<1||revision>1000) throw Error("Ongeldige batchrevisie");
+        const batchId = `${letter}-${records.length}-v${revision}`, packed = packageBatch(records, batchId);
+        const manifestPath=`${folder}/${letter}/manifest.json`;
+        if(existsSync(local(manifestPath))) {
+          const previous=read(manifestPath);
+          if(previous.batchId!==batchId || hash(previous.items)!==hash(packed.items))
+            throw Error("Bestaand batchpakket wijkt af. Bewaar het en kies nieuwe --out map en --revision.");
+        }
+        write(`${folder}/${letter}/manifest.json`, {schemaVersion:1,batchId,reviewVersion:packed.reviewVersion,items:packed.items,procedure:packed.procedure});
+        // Kleine pakketten: maximaal 25 zinnen per onafhankelijke lees-/modelaanroep.
+        for(let i=0;i<records.length;i+=25) {
+          const part=String(Math.floor(i/25)+1).padStart(3,'0');
+          write(`${folder}/${letter}/${part}-blind.json`, packed.blind.slice(i,i+25));
+          write(`${folder}/${letter}/${part}-comparison.json`, packed.comparison.slice(i,i+25));
+        }
+        write(`${folder}/${letter}/checkpoint.json`, checkpoint(bank,packed));
+      }
+    } else if (command === "ai-import") {
+      const manifest=read(options.manifest), input=read(options.input);
+      const result=importAI(bank,input,manifest);
+      write(bankPath,bank);
+      write(options.out || options.manifest.replace(/manifest\.json$/, "checkpoint.json"),checkpoint(bank,manifest));
+      console.log(result);
+    } else if (command === "ai-checkpoint") {
+      write(options.out || "bronnen/grammaticalab/bank/checkpoint.json",checkpoint(bank,read(options.manifest)));
+    } else if (command === "validate") {
       for (const r of bank.records) runValidation(r, at);
       write(bankPath, bank);
     } else if (command === "review") {
@@ -167,7 +209,7 @@ try {
       const out = exportProduction(bank);
       write(
         options.out || "site/nederlands/grammaticalab/production.mjs",
-        "// Alleen individueel goedgekeurde zinnen. Gegenereerd met bank/cli.mjs.\nexport default " +
+        "// Technisch gevalideerd; verplichte veiligheid en kwaliteitsselectie. Gegenereerd met bank/cli.mjs.\nexport default " +
           JSON.stringify(out) +
           ";\n",
       );
@@ -211,7 +253,7 @@ try {
       );
     } else
       throw Error(
-        "Opdrachten: generate, validate, review, reports, report, export, maintain",
+        "Opdrachten: generate, validate, review, amend, ai-packages, ai-import, ai-checkpoint, reports, report, export, maintain",
       );
   }
 } catch (e) {

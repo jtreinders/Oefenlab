@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-11f2a17b54028610f0882936fd7ff2e7",
+    "text": "Zij pakten hun kapotte potlood.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5b1b34097066bd69f062527e893a490d",
+    "text": "Hebben jullie gezongen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-13adb70e71a7f8dbbdded2b570b69b5b",
+    "text": "Jij lacht.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-37a40e460fd6ee819f09b03619b507d0",
+    "text": "Willen de schapen slapen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4e07f4bf2c7a368cc54b89734b406784",
+    "text": "Feliciteren jullie de geduldige coach?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-33ff0cbb83bb6a0fcd7ee66a8932c8d9",
+    "text": "De vriendin wil ons helpen nadat jij hebt gelachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-50c3f542cb72b8fa2a5b17f94e61acc7",
+    "text": "Vanmiddag bekijk jij het zwarte portret.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4c2771fc6b6e5b097ec1bc125fa46ad6",
+    "text": "Vaak heeft hij een oude slimme dichter getroost.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-47b1ddc0d6662c1ab1f547422fca866e",
+    "text": "Nadat de tulpen zijn gegroeid, hebben jullie gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-48c76bd638e1b1bf4f682dab646f487c",
+    "text": "Hij wil in de haven slapen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3cdcf0cc6cad5895b75d0f95baa42be1",
+    "text": "Meestal groeide de boom.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-43f8b48654b2fd55168a1f04a783d7a7",
+    "text": "Vaak toonde hij jou onze oude vuile kroon.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-37d7f5a80d1132b3e2fe76513db25438",
+    "text": "De roos is gegroeid terwijl jij lachte.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4e51658079c094802d341c1d339ef97a",
+    "text": "Wandelen jullie?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3d2814ffca35b029eee1fe8bf7f166f4",
+    "text": "De brandweerman wil werken nadat zij hebben geslapen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4b72128720f7fe66ca0b0a73ee97dce3",
+    "text": "Zij wil de beleefde blije dochter volgen terwijl ik zing.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4e1e72a4f7fb32264ed822dbe2daa58a",
+    "text": "Nadat zij in de straat heeft gerend, heeft een creatieve hardloper de smalle auto gerepareerd.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-190260afd8bd375c5091e07eaf6ccbb6",
+    "text": "Zij vinden het verslag.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1a1c04d0462dd782ac36b5ce7d9062fa",
+    "text": "Zij stuurt de opa een schrift.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-521dba76ee1ad439ac706a5612fb1333",
+    "text": "Meestal hebben jullie gedanst.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-494462184036391a4ba84d67bfedf452",
+    "text": "Groeiden de oude struiken?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3522f7c665d4b3d573963df3cda60241",
+    "text": "Wij willen de goedkope fiets verplaatsen en hij zingt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-418f4a3a7bf61ff0668b64317c6eb965",
+    "text": "Zij heeft gewandeld en jij lacht in de straat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3ebc92ca8fd0d4fecc2e91faeec2e815",
+    "text": "Soms willen de meisjes jou steunen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-60e7d622d2e565ade7a2313bcf4ce4c1",
+    "text": "Jullie hebben een kwetsbaar instrument gemaakt.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

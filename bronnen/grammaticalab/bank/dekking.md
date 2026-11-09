@@ -1,23 +1,34 @@
-# Dekkingscontrole fase 3
+# Grammaticlab — werkelijke website-dekking fase 4
 
-Alle aantallen zijn kandidaten; individueel goedgekeurd en productie zijn in iedere cel **0**.
+Per cel: aantal toegelaten unieke zinsrecords. Eenzelfde zin kan meerdere onderwerpen ondersteunen.
+Kwaliteitsselectie gebruikt tevens unieke fingerprints binnen een reeks; lokale historie kan beschikbaarheid verkleinen.
 
-| Onderwerp | 1F kandidaten | 2F kandidaten | 3F kandidaten | Reviewset 1F / 2F / 3F |
-| --- | ---: | ---: | ---: | --- |
-| wg | 3334 | 3333 | 3333 | 90 / 90 / 90 |
-| zn | 3334 | 3333 | 3333 | 90 / 90 / 90 |
-| lw | 3334 | 3333 | 3333 | 90 / 90 / 90 |
-| bn | 872 | 1854 | 2054 | 26 / 54 / 55 |
-| vn | 2230 | 2933 | 3245 | 60 / 81 / 89 |
-| og | 3334 | 3333 | 3333 | 90 / 90 / 90 |
-| pv | 3334 | 3333 | 3333 | 90 / 90 / 90 |
-| lv | 2224 | 3333 | 3333 | 60 / 90 / 90 |
-| mv | 1112 | 3333 | 3333 | 30 / 90 / 90 |
-
-Beoordelingsset: 270 unieke zinnen, 90 per niveau. Eén zin telt mee voor meerdere
-onderwerpen wanneer het afzonderlijke antwoordmodel wordt ondersteund. Geen
-kandidaatdekkingsgaten bij het streefgetal van tien. Alle 27 productiecellen
-hebben nog een beoordelingsgat; er is nergens een toegelaten reeks van 5, 10,
-15, 20 of 30. Een mens moet eerst afzonderlijke zinnen en antwoorden beoordelen.
-
-Het volledige machineleesbare overzicht staat in `kwaliteit.json`.
+| Onderwerp | Niveau | Experimenteel | AI/docent | Docent | AI-reeksen 5/10/15/20/30 |
+| --- | --- | ---: | ---: | ---: | --- |
+| wg | 1F | 272 | 92 | 0 | ja / ja / ja / ja / ja |
+| zn | 1F | 272 | 92 | 0 | ja / ja / ja / ja / ja |
+| lw | 1F | 272 | 92 | 0 | ja / ja / ja / ja / ja |
+| bn | 1F | 69 | 25 | 0 | ja / ja / ja / ja / nee |
+| vn | 1F | 185 | 58 | 0 | ja / ja / ja / ja / ja |
+| og | 1F | 272 | 92 | 0 | ja / ja / ja / ja / ja |
+| pv | 1F | 272 | 92 | 0 | ja / ja / ja / ja / ja |
+| lv | 1F | 178 | 58 | 0 | ja / ja / ja / ja / ja |
+| mv | 1F | 90 | 30 | 0 | ja / ja / ja / ja / ja |
+| wg | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| zn | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| lw | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| bn | 2F | 580 | 62 | 0 | ja / ja / ja / ja / ja |
+| vn | 2F | 898 | 109 | 0 | ja / ja / ja / ja / ja |
+| og | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| pv | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| lv | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| mv | 2F | 1020 | 120 | 0 | ja / ja / ja / ja / ja |
+| wg | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| zn | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| lw | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| bn | 3F | 484 | 54 | 0 | ja / ja / ja / ja / ja |
+| vn | 3F | 805 | 99 | 0 | ja / ja / ja / ja / ja |
+| og | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| pv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| lv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |
+| mv | 3F | 820 | 100 | 0 | ja / ja / ja / ja / ja |

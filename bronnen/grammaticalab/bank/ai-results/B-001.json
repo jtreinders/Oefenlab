@@ -1,0 +1,1654 @@
+{
+  "schemaVersion": 1,
+  "batchId": "B-1000-v1",
+  "reviewVersion": "independent-nl-1",
+  "model": "ChatGPT independent review agent (runtime model not exposed)",
+  "invocation": {
+    "kind": "agent",
+    "count": 1,
+    "reference": "/root/independent_review_b"
+  },
+  "decisions": [
+    {
+      "id": "gl-004e6f3577e20040202838a8df44fa56",
+      "contentHash": "e3a3b94a8956cbd1d0e924e010043b1f74fa85ba963cf60c259a8fa94a90c78e",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De verbaasde speler toont de broer de kroon; het modale gezegde is wil tonen. De tweede hoofdzin wij dansen verandert de gevraagde hoofdzinanalyse niet. Een vuile blauwe kroon is concreet voorstelbaar.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:3"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:3",
+            "gl-004e6f3577e20040202838a8df44fa56:10"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:6",
+            "gl-004e6f3577e20040202838a8df44fa56:7",
+            "gl-004e6f3577e20040202838a8df44fa56:8",
+            "gl-004e6f3577e20040202838a8df44fa56:9"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:4",
+            "gl-004e6f3577e20040202838a8df44fa56:5"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:2",
+            "gl-004e6f3577e20040202838a8df44fa56:5",
+            "gl-004e6f3577e20040202838a8df44fa56:9"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:0",
+            "gl-004e6f3577e20040202838a8df44fa56:4"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:1",
+            "gl-004e6f3577e20040202838a8df44fa56:7",
+            "gl-004e6f3577e20040202838a8df44fa56:8"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-004e6f3577e20040202838a8df44fa56:6",
+            "gl-004e6f3577e20040202838a8df44fa56:12"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-004e6f3577e20040202838a8df44fa56:0",
+            "gl-004e6f3577e20040202838a8df44fa56:1",
+            "gl-004e6f3577e20040202838a8df44fa56:2"
+          ],
+          "gezegde": [
+            "gl-004e6f3577e20040202838a8df44fa56:3",
+            "gl-004e6f3577e20040202838a8df44fa56:10"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De verbaasde speler toont de broer de kroon; het modale gezegde is wil tonen. De tweede hoofdzin wij dansen verandert de gevraagde hoofdzinanalyse niet. Een vuile blauwe kroon is concreet voorstelbaar. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-01b60a7d92553aee674a511b73e516c1",
+      "contentHash": "bc90a5cb1703eed795d8d09b3450564c46725592e5e3eb16d401edb7be11424e",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De hoofdzin heeft zij als onderwerp, heeft gerepareerd als gezegde en de bus als lijdend voorwerp. De bijzin heeft de beleefde rector als onderwerp en praatte als persoonsvorm. Platte bus is zonder context een opvallende onnatuurlijke combinatie.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:1",
+            "gl-01b60a7d92553aee674a511b73e516c1:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:2",
+            "gl-01b60a7d92553aee674a511b73e516c1:3",
+            "gl-01b60a7d92553aee674a511b73e516c1:4",
+            "gl-01b60a7d92553aee674a511b73e516c1:5"
+          ]
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:5",
+            "gl-01b60a7d92553aee674a511b73e516c1:10"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:2",
+            "gl-01b60a7d92553aee674a511b73e516c1:8"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:3",
+            "gl-01b60a7d92553aee674a511b73e516c1:4",
+            "gl-01b60a7d92553aee674a511b73e516c1:9"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-01b60a7d92553aee674a511b73e516c1:0"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-01b60a7d92553aee674a511b73e516c1:0"
+          ],
+          "gezegde": [
+            "gl-01b60a7d92553aee674a511b73e516c1:1",
+            "gl-01b60a7d92553aee674a511b73e516c1:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "De hoofdzin heeft zij als onderwerp, heeft gerepareerd als gezegde en de bus als lijdend voorwerp. De bijzin heeft de beleefde rector als onderwerp en praatte als persoonsvorm. Platte bus is zonder context een opvallende onnatuurlijke combinatie. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Bus kan een voertuig of houder zijn; plat vereist context."
+      ]
+    },
+    {
+      "id": "gl-01bb679669b0beccac4afdef9cc52968",
+      "contentHash": "d43578d125aca6695d72b1591d5eb117a7dda2ddd6fe9a0ab4bba160910415f1",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Wij schenken de vader een rugzak; willen schenken is het volledige gezegde, terwijl de jonge haas slaapt een zelfstandige temporele bijzin. De twee bijvoeglijke naamwoorden beschrijven de rugzak. Geen relevante dubbelzinnigheid in het antwoordmodel.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:1",
+            "gl-01bb679669b0beccac4afdef9cc52968:8"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:4",
+            "gl-01bb679669b0beccac4afdef9cc52968:5",
+            "gl-01bb679669b0beccac4afdef9cc52968:6",
+            "gl-01bb679669b0beccac4afdef9cc52968:7"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:2",
+            "gl-01bb679669b0beccac4afdef9cc52968:3"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:3",
+            "gl-01bb679669b0beccac4afdef9cc52968:7",
+            "gl-01bb679669b0beccac4afdef9cc52968:12"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:2",
+            "gl-01bb679669b0beccac4afdef9cc52968:4",
+            "gl-01bb679669b0beccac4afdef9cc52968:10"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:5",
+            "gl-01bb679669b0beccac4afdef9cc52968:6",
+            "gl-01bb679669b0beccac4afdef9cc52968:11"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-01bb679669b0beccac4afdef9cc52968:0"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-01bb679669b0beccac4afdef9cc52968:0"
+          ],
+          "gezegde": [
+            "gl-01bb679669b0beccac4afdef9cc52968:1",
+            "gl-01bb679669b0beccac4afdef9cc52968:8"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Wij schenken de vader een rugzak; willen schenken is het volledige gezegde, terwijl de jonge haas slaapt een zelfstandige temporele bijzin. De twee bijvoeglijke naamwoorden beschrijven de rugzak. Geen relevante dubbelzinnigheid in het antwoordmodel. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-02e13bc543c959f5ac5eec0a8b8cd5ef",
+      "contentHash": "92e23adf0498bef208ea1dbadc2c3ad140776a43ce8a9698fed7a212ef9cf7a3",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De voorafgaande bijzin heeft de roos als onderwerp en is gegroeid als gezegde. Hoofdzin: de voorzichtige mentoren willen schenken; jou is de ontvanger, jouw goedkope platte printer het voorwerp. Een printer schenken aan degene van wie deze al is, klinkt zonder context vreemd.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:6"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:6",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:15"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:11",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:12",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:13",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:14"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:10"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:2",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:9",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:14"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:1",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:7"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:8",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:12",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:13"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:10",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:11"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:7",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:8",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:9"
+          ],
+          "gezegde": [
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:6",
+            "gl-02e13bc543c959f5ac5eec0a8b8cd5ef:15"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "De voorafgaande bijzin heeft de roos als onderwerp en is gegroeid als gezegde. Hoofdzin: de voorzichtige mentoren willen schenken; jou is de ontvanger, jouw goedkope platte printer het voorwerp. Een printer schenken aan degene van wie deze al is, klinkt zonder context vreemd. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Bezit versus toekomstige bestemming van jouw en de platte printer vragen uitleg."
+      ]
+    },
+    {
+      "id": "gl-031fa92c5a2374edde9d1a1174ccea00",
+      "contentHash": "34396cb5c30c95bed3fd9345c4f71f6922c4c9ab996ee4fa64e06bef63c5dc40",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Ik heb gebracht vormt de eerste hoofdzin; haar ontvangt de goedkope jas en is persoonlijk voornaamwoord, niet bezittelijk. De nevengeschikte zin heeft een ouder als onderwerp en praat als persoonsvorm; in de stad is een plaatsbepaling.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:1",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:3",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:4",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:5"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:2"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:5",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:9",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:13"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:3",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:8",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:12"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:4"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:0",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:2"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:0"
+          ],
+          "gezegde": [
+            "gl-031fa92c5a2374edde9d1a1174ccea00:1",
+            "gl-031fa92c5a2374edde9d1a1174ccea00:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Ik heb gebracht vormt de eerste hoofdzin; haar ontvangt de goedkope jas en is persoonlijk voornaamwoord, niet bezittelijk. De nevengeschikte zin heeft een ouder als onderwerp en praat als persoonsvorm; in de stad is een plaatsbepaling. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-0325df6480b5b9e797f14369289402b3",
+      "contentHash": "f39f4844f0b60b02235303b9e0f693dbc850ee5b36bb675c8bec646d21daa900",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Zij is meervoudig onderwerp door willen. Willen bellen is het gezegde; de verstandige blije vader is het lijdend voorwerp. Verstandig en blij zijn twee gewone kenmerken van een persoon.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:1",
+            "gl-0325df6480b5b9e797f14369289402b3:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:2",
+            "gl-0325df6480b5b9e797f14369289402b3:3",
+            "gl-0325df6480b5b9e797f14369289402b3:4",
+            "gl-0325df6480b5b9e797f14369289402b3:5"
+          ]
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:5"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:2"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:3",
+            "gl-0325df6480b5b9e797f14369289402b3:4"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-0325df6480b5b9e797f14369289402b3:0"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0325df6480b5b9e797f14369289402b3:0"
+          ],
+          "gezegde": [
+            "gl-0325df6480b5b9e797f14369289402b3:1",
+            "gl-0325df6480b5b9e797f14369289402b3:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Zij is meervoudig onderwerp door willen. Willen bellen is het gezegde; de verstandige blije vader is het lijdend voorwerp. Verstandig en blij zijn twee gewone kenmerken van een persoon. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-0357a812d2838989c3130e454fff783b",
+      "contentHash": "bc59b16d132b8121e6d41b8c2d196a391660776b1dd2534b9e300e375c952e70",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De sportieve keeper heeft getoond; de ouder is ontvanger en het instrument het lijdend voorwerp. In de bijzin is zij onderwerp van praatte. De zinsdelen zijn eenduidig, maar de referentie van zij kan zowel een persoon in de hoofdzin als een derde persoon zijn.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:3"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:3",
+            "gl-0357a812d2838989c3130e454fff783b:10"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:6",
+            "gl-0357a812d2838989c3130e454fff783b:7",
+            "gl-0357a812d2838989c3130e454fff783b:8",
+            "gl-0357a812d2838989c3130e454fff783b:9"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:4",
+            "gl-0357a812d2838989c3130e454fff783b:5"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:2",
+            "gl-0357a812d2838989c3130e454fff783b:5",
+            "gl-0357a812d2838989c3130e454fff783b:9"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:0",
+            "gl-0357a812d2838989c3130e454fff783b:4",
+            "gl-0357a812d2838989c3130e454fff783b:6"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:1",
+            "gl-0357a812d2838989c3130e454fff783b:7",
+            "gl-0357a812d2838989c3130e454fff783b:8"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-0357a812d2838989c3130e454fff783b:12"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0357a812d2838989c3130e454fff783b:0",
+            "gl-0357a812d2838989c3130e454fff783b:1",
+            "gl-0357a812d2838989c3130e454fff783b:2"
+          ],
+          "gezegde": [
+            "gl-0357a812d2838989c3130e454fff783b:3",
+            "gl-0357a812d2838989c3130e454fff783b:10"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "De sportieve keeper heeft getoond; de ouder is ontvanger en het instrument het lijdend voorwerp. In de bijzin is zij onderwerp van praatte. De zinsdelen zijn eenduidig, maar de referentie van zij kan zowel een persoon in de hoofdzin als een derde persoon zijn. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Referentie van zij is zonder context onvoldoende duidelijk voor een ondubbelzinnige oefenzin."
+      ]
+    },
+    {
+      "id": "gl-0394ff1baaa4c44f08b3c94a564b61c8",
+      "contentHash": "95332ac8335518992c72de83da9be39d2b63caa5dcd996c7b8f57a1a7ef86302",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De vraag heeft hij als onderwerp; wil is persoonsvorm en wil begrijpen het werkwoordelijk gezegde. Het volledige hoofdstuk is het lijdend voorwerp, volledige bijvoeglijk naamwoord.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:0"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:0",
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:5"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:2",
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:3",
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:4"
+          ]
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:4"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:2"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:3"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:1"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:1"
+          ],
+          "gezegde": [
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:0",
+            "gl-0394ff1baaa4c44f08b3c94a564b61c8:5"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De vraag heeft hij als onderwerp; wil is persoonsvorm en wil begrijpen het werkwoordelijk gezegde. Het volledige hoofdstuk is het lijdend voorwerp, volledige bijvoeglijk naamwoord. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-039be5aecf206c54f009eae049b1fc94",
+      "contentHash": "e68c394e7a3c75a22b92b6421d12eb619f5081c60fd5a88da43ba597c2ca5cea",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Na vooropgeplaatst vanavond volgt inversie: wil is persoonsvorm, zij onderwerp en wil slapen het gezegde. Er zijn geen voorwerpen, zelfstandige naamwoorden of lidwoorden.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-039be5aecf206c54f009eae049b1fc94:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-039be5aecf206c54f009eae049b1fc94:1",
+            "gl-039be5aecf206c54f009eae049b1fc94:3"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": []
+        },
+        "lw": {
+          "woorden": []
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-039be5aecf206c54f009eae049b1fc94:2"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-039be5aecf206c54f009eae049b1fc94:2"
+          ],
+          "gezegde": [
+            "gl-039be5aecf206c54f009eae049b1fc94:1",
+            "gl-039be5aecf206c54f009eae049b1fc94:3"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Na vooropgeplaatst vanavond volgt inversie: wil is persoonsvorm, zij onderwerp en wil slapen het gezegde. Er zijn geen voorwerpen, zelfstandige naamwoorden of lidwoorden. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-03b53200c5fffa977cb632ecd7e374ac",
+      "contentHash": "32e0e92ac62625a0ec5ee7e8dccdd2ae3f5783cfa54bd342b0d19ce538b7b2a7",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De schrijver is onderwerp, lachte zowel persoonsvorm als volledig gezegde. De is lidwoord en schrijver zelfstandig naamwoord; de zin is eenvoudig en natuurlijk.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:2"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:2"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:1"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:0"
+          ]
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": []
+        },
+        "og": {
+          "onderwerp": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:0",
+            "gl-03b53200c5fffa977cb632ecd7e374ac:1"
+          ],
+          "gezegde": [
+            "gl-03b53200c5fffa977cb632ecd7e374ac:2"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De schrijver is onderwerp, lachte zowel persoonsvorm als volledig gezegde. De is lidwoord en schrijver zelfstandig naamwoord; de zin is eenvoudig en natuurlijk. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-042213603fd9cab9973db998c157557a",
+      "contentHash": "5fb81badc3d5533d4ec577bc75863c42a1ce522fb1ddaa6488227c1724b10afe",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De dappere zwemmer is onderwerp, schenkt persoonsvorm en gezegde, hem meewerkend voorwerp en een oranje bijzonder portret lijdend voorwerp. De adjectiefvolgorde oranje bijzonder klinkt onnatuurlijk.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:0"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:0"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:5",
+            "gl-042213603fd9cab9973db998c157557a:6",
+            "gl-042213603fd9cab9973db998c157557a:7",
+            "gl-042213603fd9cab9973db998c157557a:8"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:4"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:3",
+            "gl-042213603fd9cab9973db998c157557a:8"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:1",
+            "gl-042213603fd9cab9973db998c157557a:5"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:2",
+            "gl-042213603fd9cab9973db998c157557a:6",
+            "gl-042213603fd9cab9973db998c157557a:7"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-042213603fd9cab9973db998c157557a:4"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-042213603fd9cab9973db998c157557a:1",
+            "gl-042213603fd9cab9973db998c157557a:2",
+            "gl-042213603fd9cab9973db998c157557a:3"
+          ],
+          "gezegde": [
+            "gl-042213603fd9cab9973db998c157557a:0"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "De dappere zwemmer is onderwerp, schenkt persoonsvorm en gezegde, hem meewerkend voorwerp en een oranje bijzonder portret lijdend voorwerp. De adjectiefvolgorde oranje bijzonder klinkt onnatuurlijk. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Natuurlijker is een bijzonder oranje portret."
+      ]
+    },
+    {
+      "id": "gl-04243652c06252a78beb21c088e9430b",
+      "contentHash": "a4a49690a8b46381d468e003b19589231d184b20d0619fb23705cc1c3a23ca48",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De voorafgaande bijzin heeft de hongerige aap als onderwerp en heeft geslapen als gezegde; in de tuin is plaatsbepaling. Hoofdzin: ik wil fotograferen, mijn waardevolle brochure is lijdend voorwerp. Mijn is bezittelijk voornaamwoord.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:10"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:10",
+            "gl-04243652c06252a78beb21c088e9430b:15"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:12",
+            "gl-04243652c06252a78beb21c088e9430b:13",
+            "gl-04243652c06252a78beb21c088e9430b:14"
+          ]
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:3",
+            "gl-04243652c06252a78beb21c088e9430b:6",
+            "gl-04243652c06252a78beb21c088e9430b:14"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:1",
+            "gl-04243652c06252a78beb21c088e9430b:5"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:2",
+            "gl-04243652c06252a78beb21c088e9430b:13"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-04243652c06252a78beb21c088e9430b:11",
+            "gl-04243652c06252a78beb21c088e9430b:12"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-04243652c06252a78beb21c088e9430b:11"
+          ],
+          "gezegde": [
+            "gl-04243652c06252a78beb21c088e9430b:10",
+            "gl-04243652c06252a78beb21c088e9430b:15"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De voorafgaande bijzin heeft de hongerige aap als onderwerp en heeft geslapen als gezegde; in de tuin is plaatsbepaling. Hoofdzin: ik wil fotograferen, mijn waardevolle brochure is lijdend voorwerp. Mijn is bezittelijk voornaamwoord. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-044467d8c95d6aa9c60dca9ec89795aa",
+      "contentHash": "9cf33f8293d683752b579d9f6279c1d339c3dc5cf7a5d238c5515b319691494d",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Wij hebben getoond vormt de hoofdzin, hem is ontvanger en hun smalle camera het lijdend voorwerp. Hun is hier bezittelijk voornaamwoord. De kunstenaar heeft gelachen vormt de bijzin; in de stad is een plaatsbepaling.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:1",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:3",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:4",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:5"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:2"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:5",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:9",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:12"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:8",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:11"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:4"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:0",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:2",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:3"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:0"
+          ],
+          "gezegde": [
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:1",
+            "gl-044467d8c95d6aa9c60dca9ec89795aa:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Wij hebben getoond vormt de hoofdzin, hem is ontvanger en hun smalle camera het lijdend voorwerp. Hun is hier bezittelijk voornaamwoord. De kunstenaar heeft gelachen vormt de bijzin; in de stad is een plaatsbepaling. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-04afa741d0b1875400edc947b629e79c",
+      "contentHash": "74bf4923c079eed58cd196e349f88dca1d9d1774a35ddee428dc79116c2d86bb",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De keeper is onderwerp en gaf persoonsvorm en volledig gezegde. Jou is meewerkend voorwerp; de dure stoel lijdend voorwerp. Jou is persoonlijk voornaamwoord en dure bijvoeglijk naamwoord.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:0"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:0"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:4",
+            "gl-04afa741d0b1875400edc947b629e79c:5",
+            "gl-04afa741d0b1875400edc947b629e79c:6"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:3"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:2",
+            "gl-04afa741d0b1875400edc947b629e79c:6"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:1",
+            "gl-04afa741d0b1875400edc947b629e79c:4"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:5"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-04afa741d0b1875400edc947b629e79c:3"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-04afa741d0b1875400edc947b629e79c:1",
+            "gl-04afa741d0b1875400edc947b629e79c:2"
+          ],
+          "gezegde": [
+            "gl-04afa741d0b1875400edc947b629e79c:0"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De keeper is onderwerp en gaf persoonsvorm en volledig gezegde. Jou is meewerkend voorwerp; de dure stoel lijdend voorwerp. Jou is persoonlijk voornaamwoord en dure bijvoeglijk naamwoord. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-052eeb7972626d2af0c3c4ad1d78a472",
+      "contentHash": "29ae51fb69b45fb3dbc62e4d3ddb808db80df3812c1f987f67e96b83508b2a7e",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Hoofdzin: jij hebt gezongen, met hebt als persoonsvorm en hebt gezongen als gezegde. Bijzin: hij heeft gepraat. Beide persoonsvormen congrueren met hun eigen onderwerp; alleen de hoofdzin wordt als zinsdeeldoel gebruikt.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:1",
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:2"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": []
+        },
+        "lw": {
+          "woorden": []
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:0",
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:4"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:0"
+          ],
+          "gezegde": [
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:1",
+            "gl-052eeb7972626d2af0c3c4ad1d78a472:2"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Hoofdzin: jij hebt gezongen, met hebt als persoonsvorm en hebt gezongen als gezegde. Bijzin: hij heeft gepraat. Beide persoonsvormen congrueren met hun eigen onderwerp; alleen de hoofdzin wordt als zinsdeeldoel gebruikt. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-0580499abddc10c53d98871e16a836ff",
+      "contentHash": "d3a0170d78ca22ca35bdc286ac1820b71f168bc5fb3153ffaecb5ccab5a9fc7f",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Wil is persoonsvorm vóór jij door vraaginversie. Wil tonen is het volledige gezegde; ons is de ontvanger, het oude toetsenbord het lijdend voorwerp. Ons is persoonlijk voornaamwoord, niet bezittelijk.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:0"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:0",
+            "gl-0580499abddc10c53d98871e16a836ff:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:3",
+            "gl-0580499abddc10c53d98871e16a836ff:4",
+            "gl-0580499abddc10c53d98871e16a836ff:5"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:2"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:5"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:3"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:4"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-0580499abddc10c53d98871e16a836ff:1",
+            "gl-0580499abddc10c53d98871e16a836ff:2"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0580499abddc10c53d98871e16a836ff:1"
+          ],
+          "gezegde": [
+            "gl-0580499abddc10c53d98871e16a836ff:0",
+            "gl-0580499abddc10c53d98871e16a836ff:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Wil is persoonsvorm vóór jij door vraaginversie. Wil tonen is het volledige gezegde; ons is de ontvanger, het oude toetsenbord het lijdend voorwerp. Ons is persoonlijk voornaamwoord, niet bezittelijk. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-059028b2056bdcb03cb3dff474d5897a",
+      "contentHash": "def9fb7c73241426e13328368f198886950d95a3adb9777b782284b03cf32bc1",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De buurmannen hebben bedankt is de hoofdzin; mij is lijdend voorwerp bij bedanken, geen meewerkend voorwerp. De voorzichtige keeper heeft geslapen is een temporele bijzin met eigen persoonsvorm. De temporele combinatie vereist geen oorzakelijk verband.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:2"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:2",
+            "gl-059028b2056bdcb03cb3dff474d5897a:4"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:3"
+          ]
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:1",
+            "gl-059028b2056bdcb03cb3dff474d5897a:8"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:0",
+            "gl-059028b2056bdcb03cb3dff474d5897a:6"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:7"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:3"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:0",
+            "gl-059028b2056bdcb03cb3dff474d5897a:1"
+          ],
+          "gezegde": [
+            "gl-059028b2056bdcb03cb3dff474d5897a:2",
+            "gl-059028b2056bdcb03cb3dff474d5897a:4"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De buurmannen hebben bedankt is de hoofdzin; mij is lijdend voorwerp bij bedanken, geen meewerkend voorwerp. De voorzichtige keeper heeft geslapen is een temporele bijzin met eigen persoonsvorm. De temporele combinatie vereist geen oorzakelijk verband. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-059a2016e0f06056915bd3222417c89a",
+      "contentHash": "c59769f8b9bd94381b33ad7fff1dac2ef6a85a9c2f4983e37358575ae5770810",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Dagelijks is bijwoord. Bij inversie met jij luidt de persoonsvorm wandel zonder t; jij is onderwerp en wandel het volledige werkwoordelijk gezegde. Geen naamwoordelijke zinsdelen aanwezig.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-059a2016e0f06056915bd3222417c89a:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-059a2016e0f06056915bd3222417c89a:1"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": []
+        },
+        "lw": {
+          "woorden": []
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-059a2016e0f06056915bd3222417c89a:2"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-059a2016e0f06056915bd3222417c89a:2"
+          ],
+          "gezegde": [
+            "gl-059a2016e0f06056915bd3222417c89a:1"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Dagelijks is bijwoord. Bij inversie met jij luidt de persoonsvorm wandel zonder t; jij is onderwerp en wandel het volledige werkwoordelijk gezegde. Geen naamwoordelijke zinsdelen aanwezig. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-059e4b6b40073eb085a222a20e5c36af",
+      "contentHash": "3013354a2231dc23e388d469a8de45e0c82f8a8e828d04cba97dfbd1e432f5fc",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Zij is meervoudig onderwerp; hebben geleend is het gezegde. Hem is de ontvanger van de nieuwe fles en dus meewerkend voorwerp; onze is bezittelijk voornaamwoord binnen het lijdend voorwerp onze nieuwe fles.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:1",
+            "gl-059e4b6b40073eb085a222a20e5c36af:6"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:3",
+            "gl-059e4b6b40073eb085a222a20e5c36af:4",
+            "gl-059e4b6b40073eb085a222a20e5c36af:5"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:2"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:5"
+          ]
+        },
+        "lw": {
+          "woorden": []
+        },
+        "bn": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:4"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:0",
+            "gl-059e4b6b40073eb085a222a20e5c36af:2",
+            "gl-059e4b6b40073eb085a222a20e5c36af:3"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:0"
+          ],
+          "gezegde": [
+            "gl-059e4b6b40073eb085a222a20e5c36af:1",
+            "gl-059e4b6b40073eb085a222a20e5c36af:6"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Zij is meervoudig onderwerp; hebben geleend is het gezegde. Hem is de ontvanger van de nieuwe fles en dus meewerkend voorwerp; onze is bezittelijk voornaamwoord binnen het lijdend voorwerp onze nieuwe fles. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-05a98fff83940b400cdf9e5c143f5f80",
+      "contentHash": "1925cea7c8699e1c64e8496bb739d7e3102cc48afb95f3f1e52090dfe296b70a",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Een vriendelijke dichter wil geven vormt de hoofdzin. De actrice is ontvanger; ons kleurrijke stevige standbeeld is lijdend voorwerp met ons als bezittelijk voornaamwoord. De bijzin zij hebben gewandeld heeft een meervoudig onderwerp zonder duidelijke verwijzing.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:3"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:3",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:10"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:6",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:7",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:8",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:9"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:4",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:5"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:2",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:5",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:9"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:0",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:4"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:1",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:7",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:8"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:6",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:12"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:0",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:1",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:2"
+          ],
+          "gezegde": [
+            "gl-05a98fff83940b400cdf9e5c143f5f80:3",
+            "gl-05a98fff83940b400cdf9e5c143f5f80:10"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "Een vriendelijke dichter wil geven vormt de hoofdzin. De actrice is ontvanger; ons kleurrijke stevige standbeeld is lijdend voorwerp met ons als bezittelijk voornaamwoord. De bijzin zij hebben gewandeld heeft een meervoudig onderwerp zonder duidelijke verwijzing. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Zij hebben kan niet enkelvoudig naar de actrice verwijzen; een buiten de zin gelegen meervoudige groep is nodig."
+      ]
+    },
+    {
+      "id": "gl-05e54b1fd7037b1e9a10270cad299271",
+      "contentHash": "baf36c5db566609ae6f01ede66dbc14efae1882375c1a356ae6f3dd2e50afea7",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Wij is onderwerp en gaven persoonsvorm en gezegde. Een tuinman is de ontvanger/meewerkend voorwerp en een roman het lijdend voorwerp. Beide voorkomens van een zijn lidwoorden, geen telwoorden.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:1"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:4",
+            "gl-05e54b1fd7037b1e9a10270cad299271:5"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:2",
+            "gl-05e54b1fd7037b1e9a10270cad299271:3"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:3",
+            "gl-05e54b1fd7037b1e9a10270cad299271:5"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:2",
+            "gl-05e54b1fd7037b1e9a10270cad299271:4"
+          ]
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:0"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:0"
+          ],
+          "gezegde": [
+            "gl-05e54b1fd7037b1e9a10270cad299271:1"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Wij is onderwerp en gaven persoonsvorm en gezegde. Een tuinman is de ontvanger/meewerkend voorwerp en een roman het lijdend voorwerp. Beide voorkomens van een zijn lidwoorden, geen telwoorden. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-0613530ba90b8ff567c32fd9042c1922",
+      "contentHash": "d0041d24838ba58fe149a7e599c81f33e50e0ef192bc8bcb87db8cd174afe2d1",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Hij is onderwerp; heeft is de persoonsvorm, heeft gedanst het werkwoordelijk gezegde. Er zijn geen voorwerpen, zelfstandige naamwoorden, lidwoorden of bijvoeglijke naamwoorden.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0613530ba90b8ff567c32fd9042c1922:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0613530ba90b8ff567c32fd9042c1922:1",
+            "gl-0613530ba90b8ff567c32fd9042c1922:2"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": []
+        },
+        "lw": {
+          "woorden": []
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-0613530ba90b8ff567c32fd9042c1922:0"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0613530ba90b8ff567c32fd9042c1922:0"
+          ],
+          "gezegde": [
+            "gl-0613530ba90b8ff567c32fd9042c1922:1",
+            "gl-0613530ba90b8ff567c32fd9042c1922:2"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Hij is onderwerp; heeft is de persoonsvorm, heeft gedanst het werkwoordelijk gezegde. Er zijn geen voorwerpen, zelfstandige naamwoorden, lidwoorden of bijvoeglijke naamwoorden. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-064408778cd781b44df648501a596be8",
+      "contentHash": "193761375fe8e29705ea1f2c85970c1ae4ffcec38a13e5d30125b072b02fbedc",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De vraag heeft jij als onderwerp en heb zonder t door inversie. Heb gestuurd is het gezegde, de conciërge de ontvanger en hun originele werktuig het lijdend voorwerp. Hun is bezittelijk voornaamwoord.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:0"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:0",
+            "gl-064408778cd781b44df648501a596be8:7"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:4",
+            "gl-064408778cd781b44df648501a596be8:5",
+            "gl-064408778cd781b44df648501a596be8:6"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:2",
+            "gl-064408778cd781b44df648501a596be8:3"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:3",
+            "gl-064408778cd781b44df648501a596be8:6"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:2"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:5"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-064408778cd781b44df648501a596be8:1",
+            "gl-064408778cd781b44df648501a596be8:4"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-064408778cd781b44df648501a596be8:1"
+          ],
+          "gezegde": [
+            "gl-064408778cd781b44df648501a596be8:0",
+            "gl-064408778cd781b44df648501a596be8:7"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "De vraag heeft jij als onderwerp en heb zonder t door inversie. Heb gestuurd is het gezegde, de conciërge de ontvanger en hun originele werktuig het lijdend voorwerp. Hun is bezittelijk voornaamwoord. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    },
+    {
+      "id": "gl-0654e6f6ae826c58fca9d33e831c7dc6",
+      "contentHash": "3a82a20b15d31abdb9c09c13b1343a96d40fcf938297ddb204f02bfe32895e38",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "De zangeres is onderwerp en wil spelen het modale gezegde. De bijzin heeft zij als onderwerp en praat als persoonsvorm. Als zij naar de zangeres verwijst, vergt tegelijk spelen en praten nadere context.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:2"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:2",
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:3"
+          ]
+        },
+        "lv": {
+          "woorden": []
+        },
+        "mv": {
+          "woorden": []
+        },
+        "zn": {
+          "woorden": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:1"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:0"
+          ]
+        },
+        "bn": {
+          "woorden": []
+        },
+        "vn": {
+          "woorden": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:5"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:0",
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:1"
+          ],
+          "gezegde": [
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:2",
+            "gl-0654e6f6ae826c58fca9d33e831c7dc6:3"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "doubtful",
+      "safety": "safe",
+      "rationale": "De zangeres is onderwerp en wil spelen het modale gezegde. De bijzin heeft zij als onderwerp en praat als persoonsvorm. Als zij naar de zangeres verwijst, vergt tegelijk spelen en praten nadere context. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": [
+        "Spelen is zonder genoemd spel of instrument erg open en zij kan ook een andere persoon aanduiden."
+      ]
+    },
+    {
+      "id": "gl-06610d2fffa0b502097898db2b24c345",
+      "contentHash": "5e3325700b68bf865420424271e4fc42eff8156dda3e72d28ea18fa29766bf9d",
+      "at": "2026-11-09T06:52:22.079422Z",
+      "analysis": "Dagelijks staat voorop. Heb is persoonsvorm bij jij in inversie; heb getoond het volledige gezegde. Een fotograaf is de ontvanger, onze kleine vaas het lijdend voorwerp. De herhaalde handeling is verenigbaar met de voltooide tijd.",
+      "independentAnswers": {
+        "pv": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:1"
+          ]
+        },
+        "wg": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:1",
+            "gl-06610d2fffa0b502097898db2b24c345:8"
+          ]
+        },
+        "lv": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:5",
+            "gl-06610d2fffa0b502097898db2b24c345:6",
+            "gl-06610d2fffa0b502097898db2b24c345:7"
+          ]
+        },
+        "mv": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:3",
+            "gl-06610d2fffa0b502097898db2b24c345:4"
+          ]
+        },
+        "zn": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:4",
+            "gl-06610d2fffa0b502097898db2b24c345:7"
+          ]
+        },
+        "lw": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:3"
+          ]
+        },
+        "bn": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:6"
+          ]
+        },
+        "vn": {
+          "woorden": [
+            "gl-06610d2fffa0b502097898db2b24c345:2",
+            "gl-06610d2fffa0b502097898db2b24c345:5"
+          ]
+        },
+        "og": {
+          "onderwerp": [
+            "gl-06610d2fffa0b502097898db2b24c345:2"
+          ],
+          "gezegde": [
+            "gl-06610d2fffa0b502097898db2b24c345:1",
+            "gl-06610d2fffa0b502097898db2b24c345:8"
+          ]
+        }
+      },
+      "differences": [],
+      "verdict": "approved",
+      "safety": "safe",
+      "rationale": "Dagelijks staat voorop. Heb is persoonsvorm bij jij in inversie; heb getoond het volledige gezegde. Een fotograaf is de ontvanger, onze kleine vaas het lijdend voorwerp. De herhaalde handeling is verenigbaar met de voltooide tijd. Geen bedreigende, discriminerende, expliciete of anderszins ongeschikte inhoud aangetroffen.",
+      "uncertainties": []
+    }
+  ]
+}

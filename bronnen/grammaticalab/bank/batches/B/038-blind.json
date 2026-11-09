@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-0bf6def773e09c13d9657251b99ad4ae",
+    "text": "Jij droeg de schone rugzak.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-307d0ee115d2780668b821292e3adc93",
+    "text": "Heb jij gerend?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0eb771b2345465387b862b7ea4df91ec",
+    "text": "De leraar wandelt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1cfcf928f905f83231b6fbf13b47fd50",
+    "text": "Willen jullie lachen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-34287ab22f2aca750e60aded8cffeddf",
+    "text": "Vertrouw jij een enthousiaste ouder?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-21893de7183f3c3978b9fad4c492a5a0",
+    "text": "Zij wil jou begeleiden nadat jij in het kasteel hebt gedanst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2f4efe7ffb49e119a9dd65ce4ece4aef",
+    "text": "Dagelijks bekijkt hij een schone vaas.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2689917e6030f2b5558e568c5e2e799c",
+    "text": "Vaak hebben jullie de vuile trein gebruikt.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2a5488a976dd3db4bb163a3de93ff138",
+    "text": "Nadat ik heb gelachen, heeft de mentor gezongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2d1f534a555982f69aec99012f0fe0b0",
+    "text": "Jullie willen slapen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2129f71ff7993251cdb25fbc065927ce",
+    "text": "Vaak groeide een gezonde bloem.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-285992b363a03dff3febcd7ecda73100",
+    "text": "Gisteren brachten zij een jongen de gele schoen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-238b28cbfb36679f726f299e62e07def",
+    "text": "Zij heeft in het kasteel gezongen terwijl zij zongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-32cb68cf0a00b5022156ae969a24287c",
+    "text": "Werk ik?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2a3f0b04347dddb0ea8e6de47efce2fb",
+    "text": "Jij wil werken nadat ik heb geslapen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-23e69efdba35a6f8e3d325140cd456b2",
+    "text": "Zij willen een geduldige speler bedanken terwijl hij danst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-226b86d04d725c0b0276b86a9d2ab60d",
+    "text": "Nadat jullie in het strand hebben gedanst, heeft hij de goedkope handleiding geschreven.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1224800b4d8da5665816af3bbc2e92a3",
+    "text": "Ik gebruik de telefoon.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-126156aa1e693c89120d58d4cc4a379e",
+    "text": "Zij schenken hun de witte roman.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2b55adfdb186d91bf2d92082d836e220",
+    "text": "Regelmatig heb ik gedanst.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-245dacbf1d22d7ad5e5cbd8126bc241b",
+    "text": "Zong jij in het station?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-239c2d9d52248442a95e15c31b7dcb72",
+    "text": "De tuinman wil hem bellen en de tulpen groeien.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-20e1f278df2f3a40346f8c95559651b7",
+    "text": "Hij heeft gewerkt en de vader slaapt in het kasteel.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-245b4476fb885396e757bbe3fb0b6e5b",
+    "text": "Soms willen wij de nauwkeurige bezorgde chauffeur bellen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-40150db7e82f9681ffe60d01d8ea570c",
+    "text": "Zij heeft jullie vrolijke chauffeur herkend.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

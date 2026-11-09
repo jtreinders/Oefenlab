@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-382b398a17a84efc4ccf8576b88e6791",
+    "text": "Zij willen hen adviseren nadat zij in het kasteel hebben gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-53703ca7ed8ce58d5c6b06c571862ade",
+    "text": "Vandaag adviseert hij mij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4f63a7fa666dfdef197598bd22bec1af",
+    "text": "Vaak heeft hij een zoete tomaat bereid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-49e0e9d246258695274a4fc5f7f466d4",
+    "text": "Nadat de muzikant heeft gewerkt, heeft zij gewandeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4a474f0031c4a9882a54f272eb5a00e0",
+    "text": "De hazen willen rennen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3f5d68f006ca148dd6d81a2e7db1883e",
+    "text": "Meestal praatte de speler.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-47c6e4b298bcb27a97fd5553b7ee0795",
+    "text": "Vaak leende ik de acteur de paarse originele rugzak.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-39009100cfe90f867023d8f70e395c5c",
+    "text": "Hij heeft gerend terwijl ik rende.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4f493382161b8c24c085ff74e1933412",
+    "text": "Werk ik in het veld?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3e4ea83b0db0e6461d3318ab71ce9e5b",
+    "text": "Jij wil zingen nadat jij hebt gepraat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4fdefabcdfab50c4bc102ef33e8f86fa",
+    "text": "Zij wil haar troosten terwijl een wielrenner in het bos lacht.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-52bf4db7de4f80c0862923d33ce6083a",
+    "text": "Nadat een kind heeft gewerkt, hebben jullie ons ontmoet.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-196abc4bb0a5698bdf597802ff88e13c",
+    "text": "Zij verkopen een beker.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1b4560845049100b2dc89729ba74a957",
+    "text": "Wij geven een zangeres de trui.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-553d217d6e1a082ef8c1d1e06d7c7f3a",
+    "text": "Vanochtend hebben wij gepraat.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4febea11c34a54676d45ea0e0d2acd79",
+    "text": "Wandelden jullie?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-38d3e68ba00006ddf2a971ef86b96f76",
+    "text": "Hij wil jou helpen en de leeuwen rennen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-45d61f44eed1562b5ce42a969affd8c2",
+    "text": "Jullie hebben gewerkt en jullie wandelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-463c8fa15012da2445be9232be539ad2",
+    "text": "Vanochtend wil de student ons informeren.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-65f879c1a1be6bc4b191968bdac04b27",
+    "text": "Jij hebt haar geïnformeerd.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-50fdc24772089a2ab4e6783b2b100b8e",
+    "text": "Binnenkort wil ik haar het goedkope scherm brengen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-55c0f56329fd06b6e06396a61e92030b",
+    "text": "Vandaag bezocht een brandweerman hem.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-52ec1dafeacccbe208799a49db6a9653",
+    "text": "Een speler wil praten en wij praten.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-564e1e3c062f946108f39e07886084a2",
+    "text": "Nadat wij hebben gewandeld, willen zij spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-650572e598fbbfb3b83b8d7b038c08d1",
+    "text": "Zagen zij jullie verdrietige jongetje?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

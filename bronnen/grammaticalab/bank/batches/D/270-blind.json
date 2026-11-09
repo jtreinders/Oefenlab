@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gl-ffd0efa0ec3726af56e354b54f10939b",
+    "text": "Zij schenkt de trainer onze koffer.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ff35f1ff430bb34b8fc108602531dd66",
+    "text": "De rector leende jou hun bijzondere bal.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fe97fa4036ad7d368bab32de3ec26169",
+    "text": "Zij at een zure tomaat.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-feedd2035951079e99ade96513f18d97",
+    "text": "Hij maakt de ronde stoel.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fffc07d12c70ced643a1ca364e79e583",
+    "text": "Zij geeft mij zijn scherm.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  }
+]

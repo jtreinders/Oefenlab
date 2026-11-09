@@ -1,9 +1,13 @@
+import { admitted } from "../../../site/nederlands/grammaticalab/quality.mjs";
 import { topics } from "../../../site/nederlands/grammaticalab/catalog.mjs";
 import { fingerprint } from "../../../site/nederlands/grammaticalab/engine.mjs";
 import { lexicon } from "../../../site/nederlands/grammaticalab/lexicon/index.mjs";
 import { selectSentences } from "../../../site/nederlands/grammaticalab/bank-runtime.mjs";
-import { statuses, levels, quality, exportProduction } from "./model.mjs";
+import { statuses, levels, quality, exportProduction, admission, currentAI } from "./model.mjs";
 export function report(bank) {
+  const admissions=new Map(bank.records.map(r=>[r,admission(r)]));
+  const getAdmission=r=>admissions.get(r);
+  const qualities=new Map(bank.records.map(r=>[r,quality(r,bank)]));
   const production = exportProduction(bank),
     counts = Object.fromEntries(statuses.map((s) => [s, 0])),
     coverage = [],
@@ -52,20 +56,24 @@ export function report(bank) {
         topic: t.id,
         level,
         candidates: suitable.length,
-        individual: suitable.filter((r) => quality(r, bank) === "individual")
+        individual: suitable.filter((r) => qualities.get(r) === "individual")
           .length,
         construction: suitable.filter(
-          (r) => quality(r, bank) === "construction",
+          (r) => qualities.get(r) === "construction",
         ).length,
-        automatic: suitable.filter((r) => quality(r, bank) === "automatic")
+        automatic: suitable.filter((r) => qualities.get(r) === "automatic")
           .length,
         production: production.sentences.filter(
           (s) => s.level === level && s.supportedTopics.includes(t.id),
         ).length,
         reviewGap: Math.max(
           0,
-          10 - suitable.filter((r) => quality(r, bank) === "individual").length,
+          10 - suitable.filter((r) => qualities.get(r) === "individual").length,
         ),
+        qualities: Object.fromEntries(["teacher","ai","experimental"].map(q=>[q,{
+          available: production.sentences.filter(s=>s.level===level && s.supportedTopics.includes(t.id) && admitted(s,q)).length,
+          series: Object.fromEntries([5,10,15,20,30].map(count=>{try{selectSentences(production,{level,topic:t.id,count,quality:q});return [count,true];}catch{return [count,false];}}))
+        }])),
         series: Object.fromEntries(
           [5, 10, 15, 20, 30].map((count) => {
             try {
@@ -81,6 +89,49 @@ export function report(bank) {
   return {
     schemaVersion: 1,
     statuses: counts,
+    dimensions: {
+      generated: bank.records.length,
+      technicallyValidated: bank.records.filter(r=>getAdmission(r).technical).length,
+      aiReviewed: bank.records.filter(r=>currentAI(r)).length,
+      aiApproved: bank.records.filter(r=>currentAI(r)?.verdict === "approved").length,
+      aiRejected: bank.records.filter(r=>currentAI(r)?.verdict === "rejected").length,
+      doubtful: bank.records.filter(r=>currentAI(r)?.verdict === "doubtful").length,
+      teacherApproved: bank.records.filter(r=>getAdmission(r).teacherApproved).length,
+      teacherRejected: bank.records.filter(r=>getAdmission(r).teacherRejected).length,
+      safetyBlocked: bank.records.filter(r=>["risk","blocked"].includes(getAdmission(r).safety.status)).length,
+      safetySafe: bank.records.filter(r=>getAdmission(r).safety.independent && getAdmission(r).safety.status === "safe").length,
+      safetyUnreviewed: bank.records.filter(r=>!getAdmission(r).safety.independent).length,
+      studentReports: bank.records.reduce((n,r)=>n+r.reports.length,0),
+      available: Object.fromEntries(["teacher","ai","experimental"].map(q=>[q,production.sentences.filter(s=>admitted(s,q)).length])),
+    },
+    reviewInvocations: [...new Set(bank.records.flatMap(r=>(r.aiReviews||[]).map(d=>JSON.stringify(d.invocation))))].map(JSON.parse),
+    targetedReviewCategories: Object.fromEntries([...new Set(bank.records.flatMap(r=>r.reviewRisks||[]))].map(k=>[k,bank.records.filter(r=>r.reviewRisks?.includes(k)).length])),
+    aiErrorCategories: (()=>{
+      const counts={};
+      for(const r of bank.records) {
+        const a=currentAI(r);if(!a || a.verdict==="approved")continue;
+        const text=a.rationale.toLowerCase(), keys=[];
+        if(a.differences.length)keys.push("antwoordmodelverschil");
+        if(/voornaamwoord|verwijz|zichzelf|zelfde persoon/.test(text))keys.push("voornaamwoord-verwijzing");
+        if(/voorzetsel|in de brug|in het plein|in het strand/.test(text))keys.push("plaats-voorzetsel");
+        if(/rijp|adjectief|bijvoeglijk/.test(text))keys.push("adjectief-betekenis-of-volgorde");
+        if(/object|valentie|monument|vergelijken/.test(text))keys.push("werkwoord-objectbetekenis");
+        if(!keys.length)keys.push("natuurlijkheid-of-context");
+        for(const k of keys)counts[k]=(counts[k]||0)+1;
+      }
+      return counts;
+    })(),
+    aiTeacherComparison: (()=>{
+      const rows=bank.records.filter(r=>currentAI(r) && r.teacherReviews?.some(d=>["approved","rejected"].includes(d.status) && d.contentHash===currentAI(r).contentHash));
+      return {size:rows.length,disagreements:rows.filter(r=>(currentAI(r).verdict==="approved")!==getAdmission(r).teacherApproved).length,
+        note:rows.length?"Individuele huidige oordelen; geen automatische antwoordwijziging.":"Nog geen vergelijkbare docentbesluiten beschikbaar."};
+    })(),
+    teacherSample: (()=>{
+      const sample=bank.records.filter(r=>currentAI(r)?.verdict==="approved" && r.teacherReviews?.some(d=>d.sample && ["approved","rejected"].includes(d.status) && d.contentHash===currentAI(r).contentHash));
+      const errors=sample.filter(r=>getAdmission(r).teacherRejected).length;
+      return {size:sample.length,errors,errorPercentage:sample.length?100*errors/sample.length:null,
+        note:"Gerichte steekproef; geen schatting voor de hele bank. Zonder docentbesluiten geen gemeten foutpercentage."};
+    })(),
     total: bank.records.length,
     reportedSentences: bank.records.filter((r) => r.reports.length).length,
     individual: counts.approved,

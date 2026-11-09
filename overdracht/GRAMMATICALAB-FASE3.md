@@ -1,3 +1,5 @@
+> Actuele vervolgoplevering: [fase 4 — drie kwaliteitsniveaus, veiligheid en onafhankelijke AI-beoordeling](GRAMMATICALAB-FASE4.md). Nul-productieclaims hieronder beschrijven de historische fase-3-situatie.
+
 # Grammaticlab fase 3 — zinnenbank en meldsysteem
 
 Opgeleverd op de bestaande branch `feat/nederlands-grammaticalab`, bij concept-PR

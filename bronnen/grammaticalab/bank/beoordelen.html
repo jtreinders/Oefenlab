@@ -85,6 +85,9 @@
           </select></label
         >
       </div>
+      <label>Risicofilter<select id="risk-filter">
+      <option value="">Alle zinnen</option><option value="ai-approved">AI-goedgekeurd</option><option value="ai-rejected">AI-afgekeurd</option><option value="doubtful">Twijfelgevallen</option><option value="safety">Veiligheidsmeldingen</option><option value="differences">Afwijkende analyse</option><option value="reports">Leerlingmeldingen</option><option value="sample">Gerichte steekproef</option></select></label>
+      <p class="small">Snel beoordelen: Alt+G goedkeuren, Alt+A afkeuren, Alt+O onderzoek, Alt+N volgende. Bekijk ieder antwoord zelf; vinkjes worden nooit automatisch gezet.</p>
       <p id="message" role="status"></p>
       <section class="card" id="review">
         <p>Laad een bestand om te beginnen.</p>
@@ -109,8 +112,7 @@
         <summary>Beoordeling op constructieniveau</summary>
         <p>
           Een beoordeelde constructie bewijst geen natuurlijke woordcombinatie.
-          Het model kent de lagen individual, construction en automatic. De
-          productie-export laat uitsluitend individual toe. Deze interface heeft
+          De leerling kiest docent, AI/docent of experimenteel. Veiligheid blijft bij iedere keuze verplicht. Deze interface heeft
           bewust geen bulkgoedkeuring. Constructiebesluiten worden door
           ontwikkelaars apart in de bank vastgelegd met id, status reviewed,
           generatorVersion, lexiconVersion, actor en basis.

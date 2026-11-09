@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-21449b4ee9cd76b3d51525f3263bb898",
+    "text": "Zij schonken een jongetje het bord.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5e57ffb42ff30fbe0395e04c2fc61cf9",
+    "text": "Wij hebben gelachen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6dd4b2a96a90f9952294c1d6b65e8c9d",
+    "text": "Hebben de opa’s mij de bijzondere brief gestuurd?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5abf4522d1595af47c5261cf73d7a633",
+    "text": "Hij wil slapen terwijl een schilder zingt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7463651573bed159ea276700d4535d1e",
+    "text": "Soms heb jij hun de smalle grote vaas gegeven.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-169fe0afffa87fdc85b8fb1be4a478df",
+    "text": "Hij schreef het grappige recept.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7ab53a2cecc20ba47da27df21f4931a0",
+    "text": "Hebben wij gespeeld?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1ac0b7e96d22c1cee8cc5634d9f25575",
+    "text": "De muzikale actrice lacht.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5afe3d9701cf07ae76d063f267cf7c42",
+    "text": "Wil hij in de stad spelen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7b9ee6e9535a2fb969a592d348d432d9",
+    "text": "Koop ik het oude standbeeld?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5a0f2a328d0361c2fde25492a5ef1789",
+    "text": "De slimme muzikanten willen ons bellen nadat hij heeft gespeeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-72f2dc50c25f979c75ac9aac345ec302",
+    "text": "Soms bel ik hen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6c1039d082ac19143bb5cc8c39552611",
+    "text": "Vanochtend heeft de behulpzame zangeres ons gebeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-65f9e7fc5bb58f3ac49d3103b03d3c00",
+    "text": "Nadat ik heb gerend, heeft een postbode gespeeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-61206797c3edd1c5708b8e90bd683340",
+    "text": "Jij wil in het museum spelen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5abf5aac60b786418b9d9e624cde6cb0",
+    "text": "Soms wandelde zij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6539e4ad04132c5e553cefb1ab1f2b0d",
+    "text": "Gisteren toonde de bakker hun het platte monument.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-54e31e5ffb1d9ade69969c491ed7b900",
+    "text": "De wetenschapper heeft gezongen terwijl hij lachte.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6b34ab49faae76c70426d52862adcfee",
+    "text": "Zingt zij in het kasteel?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-55cd1d13cfa30e73fd6fa300390db36a",
+    "text": "Jij wil in het kasteel slapen nadat ik heb gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6bf85df3a3777ec3033237a117589163",
+    "text": "Hij wil jou bedanken terwijl de beleefde zus werkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-736a8015df54b3c18b34f5ba44845762",
+    "text": "Nadat jij in het ziekenhuis hebt gespeeld, hebben zij hem bedankt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1ed67e86ac50434d6cd3322a98d44cd9",
+    "text": "Jullie fotograferen de leerzame handleiding.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-21d4614ff720b459b277fc0aedf112b0",
+    "text": "Zij tonen de keeper de kwetsbare lamp.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-754428c01ff94f62fc76d7ea1992859c",
+    "text": "Eergisteren heb ik gewandeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

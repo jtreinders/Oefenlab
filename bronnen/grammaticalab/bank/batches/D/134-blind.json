@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-3122927922f9bf4ee4c2c14bcaac3128",
+    "text": "Het jongetje gebruikte de radio.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ef99d4c25f1b643ea938a54b833dc180",
+    "text": "Heeft hij gezongen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-348fd6a31ed16aeabf7c2d81ad813bc0",
+    "text": "De zanger slaapt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f4035e723ea53b05cd7c61ff9d9bb66d",
+    "text": "Wil ik spelen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ed44c4d59384038a27205c5139b73f0f",
+    "text": "Herleest de zwemmer een interessant kort artikel?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-be3331c0f70bb5c74c3871b55f5d2e9e",
+    "text": "Zij wil de stevige auto gebruiken nadat jullie in het veld hebben gelachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f84bfb599ebcb6c8d65d7a6529141ab9",
+    "text": "Vanavond bedank ik de aardige onderzoeker.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fd4af80532d8778618f3894b8c5942f8",
+    "text": "Gisteren hebben de acteurs haar geïnformeerd.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d8f4585bacdf80a91f025507d0d2410c",
+    "text": "Nadat de timmerman heeft gewerkt, hebben jullie gewandeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f90de31b4dff21fa3ff3376e2dfd5f85",
+    "text": "Hij wil in het park zingen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fabd550d218ede5d6c0f25d8c376aae0",
+    "text": "Eergisteren werkten jullie.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fc0218c4f8ad26afccde9947fbae4c2e",
+    "text": "Dagelijks gaf ik de agent het kapotte bruine apparaat.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c925657e9462a6bc7618402c679e53af",
+    "text": "Wij hebben gedanst terwijl jullie sliepen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f81f51962547d6a9470aa5676f95d7e3",
+    "text": "Groeien de planten?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c45ab654846ddea7c264e50e92d4903c",
+    "text": "Een muzikale tandarts wil spelen nadat jij hebt gelachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ccab7b2d013659271c30c6a7cfb86ecd",
+    "text": "Zij willen hem waarschuwen terwijl de jonge wortelstok groeit.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c855f7eb184791ab16bd493e9f272b74",
+    "text": "Nadat de verbaasde verkoper heeft gewerkt, hebben jullie een kleine kroon vergeleken.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-35bc2745318f48627e7e99e44cea0b98",
+    "text": "Ik bekijk mijn zoete wortel.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3d7ac39e8bc8d1f791caac6dae97cb90",
+    "text": "Ik leen hem een kaart.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f3bababb23c9690e43b94c3c495c0fe3",
+    "text": "Vanochtend heeft hij gedanst.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f68d5bc43c6551b28f2c1cd841d650be",
+    "text": "Zong de dichter?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c6ec67d1b476a1c5dc59a804df23d1db",
+    "text": "De vrolijke moeder wil haar bedanken en de ratten slapen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-bd64d6674dd540dd0e5ce5dbdfcf071f",
+    "text": "Zij hebben gepraat en de moeder slaapt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-fa7584c6787980732ae3cabe1e30a395",
+    "text": "Meestal wil jij de gezonde pittige boterham eten.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-f7933b7b99ea12e8ce150d22871c04e4",
+    "text": "De docent heeft jou gevolgd.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

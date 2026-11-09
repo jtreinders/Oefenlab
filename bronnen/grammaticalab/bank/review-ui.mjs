@@ -1,3 +1,5 @@
+import { digest } from "../../../site/nederlands/grammaticalab/quality.mjs";
+import { inspectSafety } from "../../../site/nederlands/grammaticalab/safety.mjs";
 import { topics } from "../../../site/nederlands/grammaticalab/catalog.mjs";
 const $ = (s) => document.querySelector(s),
   esc = (x) =>
@@ -12,6 +14,7 @@ const $ = (s) => document.querySelector(s),
           "'": "&#39;",
         })[c],
     );
+let sampled = new Set(), sampleId="";
 let bank = null,
   index = 0,
   decisions = [];
@@ -29,10 +32,30 @@ $("#status").innerHTML = opts([
   "flagged",
   "retired",
 ]);
+const ai = r => (r.aiReviews || []).filter(x=>x.contentHash===r.checks?.contentHash).at(-1);
+function riskMatch(r) {
+  const f=$("#risk-filter").value, a=ai(r);
+  return !f || (f==="ai-approved" && a?.verdict==="approved") || (f==="ai-rejected" && a?.verdict==="rejected") ||
+    (f==="doubtful" && a?.verdict==="doubtful") || (f==="safety" && (r.reports.some(m=>m.type==="safety") || !inspectSafety(r.sentence.text).rulesPassed || ["risk","blocked"].includes(a?.safety))) ||
+    (f==="differences" && (a?.differences.length || r.reviewRisks?.length)) || (f==="reports" && r.reports.length) || (f==="sample" && sampled.has(r.id));
+}
+function makeSample() {
+  const used=new Set(),chosen=[];
+  const rows=bank.records.filter(r=>ai(r)?.verdict==="approved");
+  const keys=r=>[r.sentence.level,r.constructionId,...Object.keys(r.checks.supported).filter(t=>r.checks.supported[t]),
+    ...r.sentence.clauses.map(c=>c.verb),...r.categories,...r.sentence.tokens.map(t=>t.domain).filter(Boolean),ai(r).batchId];
+  const target=Math.min(100,rows.length);
+  while(chosen.length<target) {
+    rows.sort((a,b)=>keys(b).filter(k=>!used.has(k)).length-keys(a).filter(k=>!used.has(k)).length || a.id.localeCompare(b.id));
+    const next=rows.shift();chosen.push(next.id);keys(next).forEach(k=>used.add(k));
+  }
+  sampled=new Set(chosen);sampleId="sample-"+digest(chosen).slice(0,16);
+}
 function filtered() {
   return (
     bank?.records.filter(
       (r) =>
+        riskMatch(r) &&
         (!$("#level").value || r.sentence.level === $("#level").value) &&
         (!$("#topic").value || r.checks?.supported[$("#topic").value]) &&
         (!$("#construction").value ||
@@ -51,7 +74,7 @@ function render() {
   const s = r.sentence,
     available = topics.filter((t) => r.checks?.supported[t.id]);
   $("#review").innerHTML =
-    `<p>${index + 1} van ${rows.length} · ${esc(s.level)} · ${esc(r.constructionId)} · ${esc(r.status)}</p><h2>${esc(s.text)}</h2><p>${esc(JSON.stringify(s.construction))}</p><p>Stabiel ID: ${esc(r.id)}</p><p>Woordsoorten: hele zin. Zinsdelen: uitsluitend de deelzin ${esc(s.targetClause)}.</p><h3>Controleer ieder ondersteund antwoord</h3>${available
+    `<p>${index + 1} van ${rows.length} · ${esc(s.level)} · ${esc(r.constructionId)} · ${esc(r.status)}</p><h2>${esc(s.text)}</h2><p>${esc(JSON.stringify(s.construction))}</p><p>Stabiel ID: ${esc(r.id)}</p><p>Woordsoorten: hele zin. Zinsdelen: uitsluitend de deelzin ${esc(s.targetClause)}.</p><h3>Onafhankelijke AI-beoordeling naast het oorspronkelijke model</h3><pre>${esc(JSON.stringify(ai(r) || {status:"Nog niet onafhankelijk beoordeeld"}, null, 2))}</pre><p>Gerichte herbeoordeling (geen inhoudelijk oordeel): ${esc((r.reviewRisks || []).join(", ") || "geen extra signaal")}</p><p>Veiligheidsregels: ${esc(JSON.stringify(inspectSafety(s.text)))}. Regelcontrole is geen volledige semantische beoordeling.</p><h3>Controleer ieder ondersteund antwoord</h3>${available
       .map(
         (t) =>
           `<section><h3>${esc(t.name)}</h3>${Object.entries(s.answers[t.id])
@@ -65,7 +88,7 @@ function render() {
       )
       .join(
         "",
-      )}<details open><summary>Automatische controles en risicosignalen</summary><pre>${esc(JSON.stringify(r.checks, null, 2))}</pre></details><label>Opmerking / reden (verplicht bij een besluit)<textarea id="note" maxlength="1000" rows="3"></textarea></label><div class="actions">${[
+      )}<details open><summary>Automatische controles en risicosignalen</summary><pre>${esc(JSON.stringify(r.checks, null, 2))}</pre></details><label>Aangepaste zin (alleen voorstel; nieuwe validatie en beoordeling vereist)<textarea id="proposed-text" maxlength="1000" rows="2">${esc(s.text)}</textarea></label><button class="btn sec" data-decision="edit">Aanpassen en opnieuw laten controleren</button><label><input id="confirm-safety" type="checkbox"> Ernstige veiligheidsfout inhoudelijk bevestigd: definitief blokkeren</label><label>Opmerking / reden (verplicht bij een besluit)<textarea id="note" maxlength="1000" rows="3"></textarea></label><div class="actions">${[
       ["approved", "Goedkeuren"],
       ["rejected", "Afkeuren"],
       ["flagged", "Nader onderzoek"],
@@ -87,10 +110,11 @@ $("#file").onchange = async (e) => {
       b.schemaVersion !== 1 ||
       !Array.isArray(b.records) ||
       b.records.length > 50000 ||
-      b.records.some((r) => !r.sentence || !Array.isArray(r.sentence.tokens))
+      b.records.some((r) => !r.sentence || !Array.isArray(r.sentence.tokens) || !Array.isArray(r.reports) || (r.aiReviews && (!Array.isArray(r.aiReviews) || r.aiReviews.some(a=>!Array.isArray(a.differences)))))
     )
       throw Error("Ongeldige bank");
     bank = b;
+    makeSample();
     index = 0;
     decisions = [];
     $("#construction").innerHTML = opts(
@@ -101,6 +125,7 @@ $("#file").onchange = async (e) => {
     $("#message").textContent = e.message;
   }
 };
+$("#risk-filter").onchange = () => {index=0;render();};
 $("#filters").onchange = () => {
   index = 0;
   render();
@@ -135,7 +160,10 @@ $("#review").onclick = (e) => {
     decisions.push({
       id: r.id,
       contentHash: r.checks.contentHash,
-      status,
+      status: status === "edit" ? "flagged" : status,
+      ...(status === "edit" ? {proposedText:$("#proposed-text").value.trim()} : {}),
+      safetyBlocked: $("#confirm-safety").checked,
+      ...($("#risk-filter").value==="sample" ? {sample:{id:sampleId,strategy:"coverage-v1",size:sampled.size,aiBatchId:ai(r).batchId}} : {}),
       note,
       actor,
       reviewedTopics,
@@ -160,6 +188,12 @@ $("#download").onclick = () => {
   a.click();
   URL.revokeObjectURL(url);
 };
+document.addEventListener("keydown", e=>{
+  if(!e.altKey || e.ctrlKey || e.metaKey) return;
+  const key=e.key.toLowerCase(), code={g:"approved",a:"rejected",o:"flagged"}[key];
+  if(key==="n") {e.preventDefault();$("#next").click();}
+  else if(code) {e.preventDefault();document.querySelector(`[data-decision="${code}"]`)?.click();}
+});
 $("#quality-file").onchange = async (e) => {
   try {
     const f = e.target.files[0];
@@ -168,10 +202,10 @@ $("#quality-file").onchange = async (e) => {
     if (r.schemaVersion !== 1 || !Array.isArray(r.coverage) || !r.statuses)
       throw Error("Ongeldig rapport");
     $("#dashboard").innerHTML =
-      `<h2>Aantallen per status</h2><pre>${esc(JSON.stringify(r.statuses, null, 2))}</pre><p>Gemelde zinnen: ${esc(r.reportedSentences)}. Productie: ${esc(r.production)}.</p><div class="scroll"><table><thead><tr><th>Onderwerp/niveau</th><th>Kandidaten</th><th>Individueel</th><th>Constructie</th><th>Automatisch</th><th>Productie</th><th>Reeksen 5/10/15/20/30</th></tr></thead><tbody>${r.coverage
+      `<h2>Drie kwaliteitsdimensies</h2><pre>${esc(JSON.stringify(r.dimensions, null, 2))}</pre><h3>Steekproef en verschillen AI/docent</h3><pre>${esc(JSON.stringify({sample:r.teacherSample,comparison:r.aiTeacherComparison}, null, 2))}</pre><h3>Gerichte herbeoordeling</h3><pre>${esc(JSON.stringify(r.targetedReviewCategories, null, 2))}</pre><h3>Foutcategorieën AI</h3><pre>${esc(JSON.stringify(r.aiErrorCategories, null, 2))}</pre><h2>Aantallen per status</h2><pre>${esc(JSON.stringify(r.statuses, null, 2))}</pre><p>Gemelde zinnen: ${esc(r.reportedSentences)}. Productie: ${esc(r.production)}.</p><div class="scroll"><table><thead><tr><th>Onderwerp/niveau</th><th>Kandidaten</th><th>Individueel</th><th>Constructie</th><th>Automatisch</th><th>Productie</th><th>Reeksen 5/10/15/20/30</th></tr></thead><tbody>${r.coverage
         .map(
           (c) =>
-            `<tr><th>${esc(c.topic)} ${esc(c.level)}</th>${["candidates", "individual", "construction", "automatic", "production"].map((k) => `<td>${esc(c[k])}</td>`).join("")}<td>${Object.entries(
+            `<tr><th>${esc(c.topic)} ${esc(c.level)}</th>${["candidates", "individual", "construction", "automatic", "production"].map((k) => `<td>${esc(c[k])}</td>`).join("")}<td>${esc(JSON.stringify(c.qualities || {}))}<br>${Object.entries(
               c.series,
             )
               .map(([n, ok]) => `${esc(n)}: ${ok ? "ja" : "nee"}`)

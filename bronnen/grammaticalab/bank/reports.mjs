@@ -18,7 +18,7 @@ export function processReports(
     pending: [],
     related: [],
   };
-  const serious = new Set(["grammar", "answer"]);
+  const serious = new Set(["grammar", "answer", "safety"]);
   let held = bank.records.filter(
     (r) => r.status === "flagged" && r.audit.at(-1)?.actor === "reports-import",
   ).length;

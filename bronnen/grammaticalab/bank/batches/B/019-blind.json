@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-1313e61a92b9110cd208c8a7fb4aba7b",
+    "text": "Jullie willen haar bedanken nadat de schilder in het veld heeft gelachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-19e422ed24e03f088deadb46763960ae",
+    "text": "Dagelijks volgt een moeder jou.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-180e76a5d7597b119e22498bf7ab74f6",
+    "text": "Vanmiddag heb jij ons getroost.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-208805a494eab49afd47031f0b6d53df",
+    "text": "Nadat de sportieve dansers hebben gewerkt, heb jij gespeeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-18e4813fd820acf1df7337c40732c77e",
+    "text": "Wij willen slapen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1070d3f00d6ac1288b6d2c3aa2e0bc5f",
+    "text": "Gisteren zongen jullie.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1572efb4f5544bd6090269c011940cca",
+    "text": "Eergisteren stuurden wij een acteur een oranje rugzak.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1a6375f8b34d5f80721c95193c43118f",
+    "text": "Jullie hebben gepraat terwijl zij wandelden.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1afae9db993e02ac9f45325af41efc5c",
+    "text": "Lachen zij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1424ebde8c542a415b23b9604ad824c2",
+    "text": "Hij wil werken nadat hij heeft gedanst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1651e00d47e0ba915badf8797bf0e34a",
+    "text": "Ik wil mij adviseren terwijl de slimme verpleegkundige praat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-15e89d0269c240366b816c657c4f2041",
+    "text": "Nadat zij heeft gezongen, heeft hij hun oude fiets gekocht.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0d275e1bcb10ffe6cb668c10f8a457af",
+    "text": "Jullie maken de fiets.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0e4876e04b6c4de43347a5ee3e1b66c0",
+    "text": "Zij schenkt jou het woordenboek.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-14db937f79ee8005a3013302766cdef8",
+    "text": "Eergisteren heeft hij gespeeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-15ce3cc8e5645828b2f8a25ed64cdd7c",
+    "text": "Lachte zij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-17806b3c2045636c19bee979f7dd86d8",
+    "text": "Hij wil de gele uitnodiging vergelijken en jij wandelt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-18b34695f6643d0bad6e75055451bccc",
+    "text": "Een dochter heeft geslapen en zij praten.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-158a66039d52b131cda63af54681f248",
+    "text": "Soms willen jullie het bittere rijpe broodje proeven.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-22dfc9618f3de320b7f9da74e0b2a435",
+    "text": "Een student heeft mij gebeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1ac5a78120d88423ecf83179840db73a",
+    "text": "Straks wil ik de kok het vuile werktuig tonen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1d1988363e6cfc5aa1793d452e7c7ffb",
+    "text": "Meestal begeleidden jullie haar.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-245b69146ad59c30c1a917d1ebb11bb6",
+    "text": "De vriend wil wandelen en zij lachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1f163fdd005a66e20d422b5b452091f6",
+    "text": "Nadat zij in de tuin hebben gewerkt, wil het jongetje spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-206f698c8a8113c5a2590ab32d2e81a7",
+    "text": "Bereidden zij de smakelijke salade?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

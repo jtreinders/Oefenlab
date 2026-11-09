@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-00070c145ac67f7a32e01f18ea29f1ca",
+    "text": "Jij leest het korte artikel.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0022d26b9017246a660056e112ad5fbe",
+    "text": "De behulpzame zoon danst.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0026c274214b41f39b5168566fd2d728",
+    "text": "Hij sorteerde de schone trui.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-002aca608a660ca5afb82fc5e899f921",
+    "text": "De beleefde actrice zingt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0032ea73bb437d21b756d90f944d345f",
+    "text": "Een bezorgde speler praat.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0041c33335db08141920bdd03bab656e",
+    "text": "Een coach lachte.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0042beb2ed0e16aaa07cb6f49fb5e8ca",
+    "text": "Zij verplaatsen de pen.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0091b29b365bd23176be480f7c25264a",
+    "text": "De ouder brengt haar jullie horloge.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-009d327ba014c52c36a3f1449789d351",
+    "text": "Jij leende de trainer de heldere strip.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-009d8d1e86db3320978ad29e4c52bfac",
+    "text": "Een jonge tulp groeide.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-00a98bc1534659f0cf0af28db7aab40b",
+    "text": "Hij controleerde mijn rode laptop.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-00e690fc85230892cae02bdc82b8392b",
+    "text": "Zij fotograferen een persoonlijke brief.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-01967c3f6b5739357973af104ab4ba39",
+    "text": "Een gezonde struik groeide.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-00b24994583361ea9f4dfc17c98f9e00",
+    "text": "De slager bracht mij een bal.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-00c3255ea4fa465b56600246d2189801",
+    "text": "Zij leende de hardloper de brief.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-00e3aee2bc674bd769ce0461966bbd08",
+    "text": "Zij leenden de schrijver de tablet.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0139994a8a5e393a1ed13b1e33e3041c",
+    "text": "Ik leende de kok het rapport.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-019bdf821727d17faee1d226acce020a",
+    "text": "Ik stuur de brandweerman het potlood.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0206c7741515c54919f4dba63b617899",
+    "text": "De postbode geeft hun het verslag.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0277e80727c03903c30224d1894564d6",
+    "text": "Jij stuurde mij een fiets.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-028773d57b943afbd71f5678ac131c19",
+    "text": "Een bezorgde trainer schenkt jou de laptop.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-001458103778e7c3331e46c7930b257d",
+    "text": "Jij hebt gelachen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-0015c44e666c0b6c3a34d73520476b84",
+    "text": "Dagelijks vertrouwde ik de blije zoon.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-004a3899ef86a1d350690d50d0dd9077",
+    "text": "Willen jullie jou een beroemde oranje brief schenken?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-006d9875e5d28a5cc6b5956cf4d174c6",
+    "text": "Heeft de keeper hem jouw witte foto gestuurd?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

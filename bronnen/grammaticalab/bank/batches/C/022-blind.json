@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-0f93ffc4bc7e8b4be05de30423982906",
+    "text": "Jij gebruikte de witte tablet.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4c8a71b42d065550dab2f6ee4fa476cc",
+    "text": "Heeft de aap geslapen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-127de01ee47ffc58a17681fe4d3b46bf",
+    "text": "Het meisje wandelt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2ef879b067fffb0733772dd98eb51131",
+    "text": "Wil zij in de haven lachen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-46ac3d423143c513e312f25d873b8a8e",
+    "text": "Deelt een lerares een zure aardappel?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3041d542ebe7aec0d511e093a302c94f",
+    "text": "Ik wil mijn boeiende nieuwe schrift bewaren nadat de gezonde takken zijn gegroeid.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-447455ce2c0783707cab0707a67c6267",
+    "text": "Vandaag tellen wij de goedkope tekening.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4076c0f5e47a76a40b94b12796d91131",
+    "text": "Regelmatig heb jij de bittere gezonde maaltijd bereid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3ff627a9e932955b112879c08b3502a9",
+    "text": "Nadat zij hebben gelachen, heeft hij in de straat gezongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3f312d370aea6429e95d28171e502105",
+    "text": "Zij wil wandelen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-33f859077dddb7f12ebf478f712296c6",
+    "text": "Eergisteren wandelde hij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-37397e14931722eb1fcb5b12bc731d7f",
+    "text": "Meestal leenden wij de vriend een blauw monument.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-320b4bfd6198e14280e57cf67074abe6",
+    "text": "Een roos is gegroeid terwijl zij lachte.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-46c42e53fca69a6c05c4c38c4705fc5f",
+    "text": "Speel jij in de boerderij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-363c54dd17bc6060f6cf2a91dc250221",
+    "text": "Ik wil zingen nadat jij hebt gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-467a70229e763a0118ab699c3fde4f87",
+    "text": "De trouwe speler wil de oranje afbeelding fotograferen terwijl jullie dansen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4351c6ad83c3c425992ded6673a004a3",
+    "text": "Nadat een fotograaf heeft gepraat, heeft hij de grote tulp geplant.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-179c81b073e893e1bb675f41325eb3e7",
+    "text": "Hij verzamelt de brochure.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-18c7b92d57266faf4b72f168c5506d4b",
+    "text": "De fotograaf toont mij jouw roze woordenboek.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4c50617eab14e8a44453ba450eb48125",
+    "text": "Dagelijks hebben wij gepraat.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-38f02de0c7d83c55abb02bb0eb3f449d",
+    "text": "Dansten wij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2f67d55f65ad14a970770382123bf20c",
+    "text": "Ik wil de opgewekte ijverige postbode horen en jij praat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-35acb16177d86d22054b1d6a493f4568",
+    "text": "Jij hebt gepraat en een postbode speelt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-357a17600faae4951490d51e70eb8263",
+    "text": "Vanavond wil zij mij verstaan.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4f57528bbcc71f0e9ad7b0922ce2a8d0",
+    "text": "Jij hebt het dure eenvoudige rapport verkocht.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

@@ -28,7 +28,7 @@ for (const r of fixture.records)
       (t) => r.checks.supported[t],
     ),
   });
-production.sentences.push(...exportProduction(fixture).sentences);
+production.sentences = exportProduction(fixture).sentences;
 let memory = null;
 const localData = new Map();
 async function boot(suffix, { blocked = false } = {}) {
@@ -175,6 +175,9 @@ click('[data-action="start"]');
 click('[data-action="check"]');
 const beforeReport = state().oefen.round,
   reportButton = panel().querySelector('[data-action="report"]');
+for(const o of panel().querySelector("[data-report-type]").querySelectorAll("option")) {
+  o.removeAttribute("selected");if(o.value==="safety")o.setAttribute("selected","");
+}
 panel().querySelector("[data-report-note]").value = "test";
 click(reportButton);
 const afterReport = state().oefen.round;
@@ -212,6 +215,27 @@ assert.equal(
   JSON.parse(await exported.text()).reports[0].sentenceId,
   beforeReport.sentences[0].id,
 );
+// Kwaliteitswisseling geldt voor beide werkvormen, bewaart resultaten en valt nooit terug.
+function chooseQuality(value) {
+  const select=panel().querySelector("[data-quality]");
+  for(const o of select.querySelectorAll("option")) {o.removeAttribute("selected");if(o.value===value)o.setAttribute("selected","");}
+  select.dispatchEvent(new win.Event("change",{bubbles:true}));
+}
+const preservedProgress=structuredClone(state().progress), preservedResults=structuredClone(state().oefen.round.results);
+production.sentences=production.sentences.map(s=>{const x=structuredClone(s);x.admission.teacherApproved=false;x.admission.aiApproved=false;return x;});
+chooseQuality("teacher");
+assert.equal(state().quality,"teacher");
+assert(state().oefen.round.waitingReplacement);
+assert.deepEqual(state().oefen.round.results,preservedResults);
+assert.deepEqual(state().progress,preservedProgress);
+chooseQuality("experimental");
+assert.equal(state().quality,"experimental");
+assert(!state().oefen.round.waitingReplacement);
+win=await boot("quality-reload");
+assert.equal(state().quality,"experimental");
+assert.deepEqual(state().progress,preservedProgress);
+console.log("Kwaliteitswisseling, weigeren van terugval, voortgang en herladen geslaagd.");
+assert.equal(JSON.parse(await exported.text()).reports[0].type,"safety");
 win = await boot("blocked", { blocked: true });
 tab("vrij");
 click('[data-action="start"]');
@@ -231,10 +255,10 @@ production.sentences.length = 0;
 win = await boot("empty-bank");
 tab("vrij");
 click('[data-action="start"]');
-assert(panel().textContent.includes("onvoldoende individueel goedgekeurde"));
-assert.equal(state().vrij.round, null);
+assert(panel().textContent.includes("onvoldoende toegelaten"));
+assert(state().vrij.round.waitingReplacement);
 assert.deepEqual(state().progress, finalSnapshot.progress);
-assert(state().vrij.legacySnapshot);
+assert(state().vrij.round.results);
 console.log(
   "Meldknop, export, herladen, scorebehoud en lege productiebank geslaagd.",
 );

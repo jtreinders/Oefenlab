@@ -1,3 +1,4 @@
+import { admitted, qualityLevels, freezeSentence } from './quality.mjs';
 import { topics, random } from "./catalog.mjs";
 import { answer } from "./answers.mjs";
 export const reportTypes = {
@@ -5,12 +6,13 @@ export const reportTypes = {
   grammar: "De zin bevat een taalfout.",
   answer: "Het juiste antwoord klopt niet.",
   instruction: "De opdracht is onduidelijk.",
+  safety: "Ongepaste of kwetsende inhoud.",
   other: "Anders.",
 };
 export function assertProduction(bank) {
   if (
     bank?.schemaVersion !== 1 ||
-    bank.policy !== "individual-only" ||
+    bank.policy !== "quality-safety-v1" ||
     !Array.isArray(bank.sentences) ||
     bank.sentences.length > 50000
   )
@@ -22,7 +24,7 @@ export function assertProduction(bank) {
       !/^gl-[a-f0-9]{32}$/.test(s.id) ||
       seen.has(s.id) ||
       texts.has(s.text) ||
-      s.quality !== "individual" ||
+      !["individual", "ai", "experimental"].includes(s.quality) ||
       !s.generatorVersion ||
       typeof s.text !== "string" ||
       typeof s.pattern !== "string" ||
@@ -74,13 +76,15 @@ export function assertProduction(bank) {
         throw Error("Ongeldig productieantwoord");
     }
   }
+  bank.sentences = bank.sentences.filter(s => admitted(s, "experimental")).map(freezeSentence);
   return bank;
 }
 export function selectSentences(
   bank,
-  { topic, level, count = 10, seed = 1, exclude = [], history = [] } = {},
+  { topic, level, count = 10, seed = 1, exclude = [], history = [], quality = "ai" } = {},
 ) {
   if (
+    !Object.hasOwn(qualityLevels, quality) ||
     !topics.some((t) => t.id === topic) ||
     !["1F", "2F", "3F"].includes(level) ||
     !Number.isInteger(count) ||
@@ -100,6 +104,7 @@ export function selectSentences(
   const r = random(seed);
   let pool = bank.sentences.filter(
     (s) =>
+      admitted(s, quality) &&
       s.level === level &&
       s.supportedTopics.includes(topic) &&
       !denied.has(s.id),
@@ -125,7 +130,7 @@ export function selectSentences(
     }
     if (best < 0)
       throw Error(
-        `Er zijn onvoldoende individueel goedgekeurde, nog niet gebruikte zinnen voor ${topic} op ${level}. Kies een kortere reeks of wacht op aanvulling.`,
+        `Er zijn onvoldoende toegelaten, nog niet gebruikte zinnen voor dit kwaliteitsniveau voor ${topic} op ${level}. Kies bewust een ander kwaliteitsniveau, een kortere reeks of wacht op aanvulling.`,
       );
     const s = pool.splice(best, 1)[0].s;
     out.push(structuredClone(s));
@@ -245,6 +250,7 @@ export function replaceReported(bank, round, denied, history = []) {
       "Je hebt in deze reeks 30 zinnen overgeslagen. Stop deze reeks en probeer later opnieuw.",
     );
   const s = selectSentences(bank, {
+    quality: round.quality || "ai",
     topic: round.topic,
     level: round.level,
     count: 1,

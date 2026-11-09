@@ -8,10 +8,65 @@
     "flagged": 0,
     "retired": 0
   },
+  "dimensions": {
+    "generated": 10000,
+    "technicallyValidated": 10000,
+    "aiReviewed": 370,
+    "aiApproved": 312,
+    "aiRejected": 10,
+    "doubtful": 48,
+    "teacherApproved": 0,
+    "teacherRejected": 0,
+    "safetyBlocked": 0,
+    "safetySafe": 370,
+    "safetyUnreviewed": 9630,
+    "studentReports": 0,
+    "available": {
+      "teacher": 0,
+      "ai": 312,
+      "experimental": 2112
+    }
+  },
+  "reviewInvocations": [
+    {
+      "kind": "agent",
+      "count": 1,
+      "reference": "/root/independent_review"
+    },
+    {
+      "kind": "agent",
+      "count": 1,
+      "reference": "/root/independent_review_b"
+    }
+  ],
+  "targetedReviewCategories": {
+    "plaats-voorzetsel": 121,
+    "voornaamwoord-verwijzing": 242,
+    "adjectief-objectbetekenis": 3,
+    "werkwoord-objectbetekenis": 3
+  },
+  "aiErrorCategories": {
+    "adjectief-betekenis-of-volgorde": 10,
+    "voornaamwoord-verwijzing": 9,
+    "plaats-voorzetsel": 4,
+    "werkwoord-objectbetekenis": 6,
+    "natuurlijkheid-of-context": 29
+  },
+  "aiTeacherComparison": {
+    "size": 0,
+    "disagreements": 0,
+    "note": "Nog geen vergelijkbare docentbesluiten beschikbaar."
+  },
+  "teacherSample": {
+    "size": 0,
+    "errors": 0,
+    "errorPercentage": null,
+    "note": "Gerichte steekproef; geen schatting voor de hele bank. Zonder docentbesluiten geen gemeten foutpercentage."
+  },
   "total": 10000,
   "reportedSentences": 0,
   "individual": 0,
-  "production": 0,
+  "production": 2112,
   "lexicon": {
     "nouns": {
       "records": 223,
@@ -57,14 +112,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3334,
-      "production": 0,
+      "production": 272,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 92,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 272,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -74,14 +161,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3334,
-      "production": 0,
+      "production": 272,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 92,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 272,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -91,14 +210,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3334,
-      "production": 0,
+      "production": 272,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 92,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 272,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -108,13 +259,45 @@
       "individual": 0,
       "construction": 0,
       "automatic": 872,
-      "production": 0,
+      "production": 69,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 25,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": false
+          }
+        },
+        "experimental": {
+          "available": 69,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
         "30": false
       }
     },
@@ -125,14 +308,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 2230,
-      "production": 0,
+      "production": 185,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 58,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 185,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -142,14 +357,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3334,
-      "production": 0,
+      "production": 272,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 92,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 272,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -159,14 +406,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3334,
-      "production": 0,
+      "production": 272,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 92,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 272,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -176,14 +455,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 2224,
-      "production": 0,
+      "production": 178,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 58,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 178,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -193,14 +504,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 1112,
-      "production": 0,
+      "production": 90,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 30,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 90,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -210,14 +553,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -227,14 +602,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -244,14 +651,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -261,14 +700,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 1854,
-      "production": 0,
+      "production": 580,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 62,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 580,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -278,14 +749,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 2933,
-      "production": 0,
+      "production": 898,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 109,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 898,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -295,14 +798,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -312,14 +847,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -329,14 +896,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -346,14 +945,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 1020,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 120,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 1020,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -363,14 +994,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -380,14 +1043,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -397,14 +1092,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -414,14 +1141,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 2054,
-      "production": 0,
+      "production": 484,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 54,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 484,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -431,14 +1190,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3245,
-      "production": 0,
+      "production": 805,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 99,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 805,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -448,14 +1239,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -465,14 +1288,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -482,14 +1337,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     },
     {
@@ -499,14 +1386,46 @@
       "individual": 0,
       "construction": 0,
       "automatic": 3333,
-      "production": 0,
+      "production": 820,
       "reviewGap": 10,
+      "qualities": {
+        "teacher": {
+          "available": 0,
+          "series": {
+            "5": false,
+            "10": false,
+            "15": false,
+            "20": false,
+            "30": false
+          }
+        },
+        "ai": {
+          "available": 100,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        },
+        "experimental": {
+          "available": 820,
+          "series": {
+            "5": true,
+            "10": true,
+            "15": true,
+            "20": true,
+            "30": true
+          }
+        }
+      },
       "series": {
-        "5": false,
-        "10": false,
-        "15": false,
-        "20": false,
-        "30": false
+        "5": true,
+        "10": true,
+        "15": true,
+        "20": true,
+        "30": true
       }
     }
   ],

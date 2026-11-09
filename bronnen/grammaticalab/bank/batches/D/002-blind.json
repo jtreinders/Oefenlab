@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-17126a3af129a407835964fca4437b0d",
+    "text": "Hij bereidde mijn gerecht.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7d08310e90309d7b614bbdb6dee4c755",
+    "text": "Heeft zij gedanst?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1d0d04a3ec2933cdbd2ffa463dbfe3e0",
+    "text": "De zus rent.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-62b84923a901af74b018fe01f4ee74ce",
+    "text": "Wil hij dansen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7dec6fbe51051ea1a925fe1b96e6b709",
+    "text": "Waarschuwt hij jou?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5bfd6a0c302fac21c48a722f242b0b9a",
+    "text": "De nauwkeurige leerlingen willen het kapotte platte vliegtuig repareren nadat zij hebben gedanst.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-746a9af10e963700483dc33d73014029",
+    "text": "Vandaag waarschuwt hij een muzikale scheidsrechter.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-70e6fa1b475b3cd705bbf8aee25559ab",
+    "text": "Soms heeft de oma mij ontmoet.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-67e90bbe32955ea73705c1384f1a4250",
+    "text": "Nadat jij hebt gewerkt, hebben wij gepraat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6c85fbf190b29199538f093248f6736c",
+    "text": "De hond wil rennen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6020999ccdd4c6d9053f2c86c12f0616",
+    "text": "Meestal groeide de bloeiende roos.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-65724bf55c15c6c785e3988dfb2476b0",
+    "text": "Vandaag stuurden wij het meisje onze gele ronde bal.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-57aca4724743217a1f1fe8db7affe338",
+    "text": "De planten zijn gegroeid terwijl hij in het station lachte.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6df315e6d2aac39d3fde98ca9feacd4d",
+    "text": "Dansen zij in de haven?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-576f71193e589fd264d8ef293c00ce37",
+    "text": "Jullie willen praten nadat de leraren hebben gespeeld.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6f2214f05c0a0424e28f979f9ab605cb",
+    "text": "De eerlijke wielrenners willen een smalle bus gebruiken terwijl jullie dansen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-73980aee11a93b38a56925cb87e837d2",
+    "text": "Nadat een moeder heeft gerend, heeft de broer hem begroet.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1f570b3001228c767d4ca3c352a82681",
+    "text": "Jij draagt het toetsenbord.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-22c21c0c2a650e2f8b3c2f051caa83f0",
+    "text": "De zus toont haar een fles.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-75d204db89ab2cf58b6629ad6cbc8ac4",
+    "text": "Vanochtend is de tak in de weg gegroeid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6f41272b9c774c5f7e9b4248c42b34f1",
+    "text": "Wandelde hij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-565af154e72c40207c0d6b8aa56d183d",
+    "text": "Jullie willen hen waarschuwen en ik praat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5d6417e3e5b48c471448225ab21c2c4f",
+    "text": "Hij heeft gezongen en de trainers dansen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-71c1062610132801d300a2d6ff1cac66",
+    "text": "Vanavond wil zij hen ondervragen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-94d38dfde3f939df5a48e5f5b0e3b0b1",
+    "text": "Zij heeft hen gezien.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

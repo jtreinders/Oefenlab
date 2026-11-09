@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-a9b44b90249c1328a495a03dee38902f",
+    "text": "De coach wil mij troosten nadat zij heeft gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d3947d47e703e6ae59b4fda5d3cf186d",
+    "text": "Vanmiddag gebruik jij de grijze printer.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-de73c0b773a023df689241fa4248e0c3",
+    "text": "Dagelijks heeft de actrice hem ontmoet.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b28bb07bfb1a0838328e1ba96a074ba6",
+    "text": "Nadat ik heb gezongen, hebben jullie geslapen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d1585cbd614949f4e7319d5a9736f728",
+    "text": "De coach wil zingen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c301b3ea11121d05368f860a724c426f",
+    "text": "Meestal speelde hij.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c7fcbd2c188497da55b2f223c1bd4d6e",
+    "text": "Regelmatig stuurde zij ons de roze tafel.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b49a3e0ab2d17d12e9fc7a1a8637033a",
+    "text": "Zij hebben gelachen terwijl de zus in de brug rende.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c71a9255f48fe1868a72111beb09761a",
+    "text": "Dansen wij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b2acb0877a4eb04b2bf381cc42562643",
+    "text": "Hij wil wandelen nadat een wetenschapper heeft gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b926425314a93b9d6510b14890e0e7df",
+    "text": "Jullie willen de behulpzame kok helpen terwijl zij werken.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-aec94cd0f0eedaef5cd54588164c62bd",
+    "text": "Nadat jij hebt gespeeld, heb jij haar getroost.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-31e0c84630e5974dde5d5fd2c6caf4a5",
+    "text": "Jij deelt de banaan.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-36fc640d056483064160b2045a21f747",
+    "text": "Een keeper geeft hem de stevige fiets.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d2572f79a33b7c4aa68dbe2b2e9f5afb",
+    "text": "Meestal heb ik gepraat.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c5bc91e1da9f1c6bb592f68919cbcbbe",
+    "text": "Sliep een beer?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-ae23fd74398d31956fc05b8d0dfc3474",
+    "text": "Ik wil haar adviseren en de kunstenaar lacht in de school.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a2a304a642f178d584767e95863ada3a",
+    "text": "Ik heb in het plein gezongen en een rector slaapt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d8e3da71334087023f0838cc94fdbd3d",
+    "text": "Binnenkort willen wij hen horen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e82dc2f0b87ea7d55df8594b54b2abd2",
+    "text": "Wij hebben mij getroost.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-d9119ed3bfd14178464dac88495ba5bf",
+    "text": "Vaak willen zij de kapper het actuele schrift sturen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-df9f667aa20391920799f4f85dca2239",
+    "text": "Meestal vertrouwde de sportieve wielrenner haar.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-b1e4ee3d517846b0646f27ea280556f6",
+    "text": "De tandarts wil wandelen en wij spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-c11b113f03527e491aa18be75ea2f2c1",
+    "text": "Nadat jij in de winkel hebt gepraat, wil jij spelen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-e3d9320753153bd588df0937319eeec2",
+    "text": "Ondervroegen zij ons?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

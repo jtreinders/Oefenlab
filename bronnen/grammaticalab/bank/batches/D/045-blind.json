@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-294d45a8054a2c2131dbe1869de26585",
+    "text": "Wij schonken hun het dagboek.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8c2406c11b9c2b6d6e51e7282d26eb96",
+    "text": "Jij hebt in het kasteel gezongen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-96ae4c97888aa30ef38c668b8992b4fb",
+    "text": "Heeft het sportieve jongetje jou een schone vaas getoond?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-81aaa26eb21009b0bc06cf2c01167cf5",
+    "text": "Het jonge paard wil slapen terwijl zij lacht.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a59142afd504dbd64d5781736fdef965",
+    "text": "Vandaag heeft de schilder mij een nieuw bord getoond.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1f9f8bb613b986b3421f18a4184aa849",
+    "text": "Zij vond het toetsenbord.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a6ba667d19fc042eb10ffc726b330dc9",
+    "text": "Heb ik gewerkt?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-249264e458e89c4df10d620819acbb7c",
+    "text": "Jij slaapt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-9befe687b3baa3700a16694ed75ea53a",
+    "text": "Wil zij slapen?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a1fd87a11212ffc4d0d0886708c665d1",
+    "text": "Informeren jullie jou?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7e39af3aaba0844c15d9f0c273eec766",
+    "text": "Ik wil de gezonde peer eten nadat ik heb gezongen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-a47ae4fc3b11cbd2948a83bba2bcfb06",
+    "text": "Binnenkort zoekt hij ons witte toetsenbord.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-9a32d81a3a342e9bd690d3cff8674dd2",
+    "text": "Vanochtend heeft een vriendelijke arts ons verstaan.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8d4d8f2b7a0debd03c9d159f5f1b3fe8",
+    "text": "Nadat hij in de haven heeft gewandeld, heeft de zus in de weg gewerkt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-96a154cafe22cc151667014d1f43afcc",
+    "text": "Zij willen praten.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-90a721b1594c976168262ef9ac66888b",
+    "text": "Dagelijks werkte ik.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-84c43e9f83ef8276ab690c5cf2e306d5",
+    "text": "Gisteren gaf een actrice haar een zwarte telefoon.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-7c541a5c1056cc5d811b31c0676647f9",
+    "text": "Een ouder heeft gewandeld terwijl hij rende.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-96cd053fe26db75e156748e5ce243dbe",
+    "text": "Praten wij in de tuin?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-77368a6a209f426151151b63499cfb55",
+    "text": "Het meisje wil in de winkel lachen nadat jullie hebben gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8a476e6cf9a459105942a69009b640c9",
+    "text": "Jij wil hem begroeten terwijl jij speelt.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-8b981bc236592cb3f2cd152caff5555c",
+    "text": "Nadat hij in de winkel heeft gerend, heb jij jullie beroemde korte tekst begrepen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-2a08248346bda9df9876f6e8ae3c4159",
+    "text": "Jij schrijft een hoofdstuk.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-29f919265b6b4ea7fa50326107d2082c",
+    "text": "Hij toont de leerling onze beker.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-94f35a66977dc0afb39f7fd52f749c0f",
+    "text": "Meestal is de bloem gegroeid.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]

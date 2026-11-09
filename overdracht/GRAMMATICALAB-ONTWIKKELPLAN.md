@@ -1,3 +1,5 @@
+> Actuele vervolgoplevering: [fase 4 — drie kwaliteitsniveaus, veiligheid en onafhankelijke AI-beoordeling](GRAMMATICALAB-FASE4.md). Nul-productieclaims hieronder beschrijven de historische fase-3-situatie.
+
 # Grammaticlab Nederlands — implementatieplan
 
 Status: uitgebreide proefversie; de actuele aantallen, architectuur, testresultaten en beperkingen staan bij **Ontwikkelronde 2** onderaan. Ontwikkelfase 1 blijft als historie bewaard. De oorspronkelijke specificatie hieronder blijft als uitgangspunt bewaard.

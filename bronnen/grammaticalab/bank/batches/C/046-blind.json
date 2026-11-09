@@ -1,0 +1,152 @@
+[
+  {
+    "id": "gl-13b70a645c3cd1888f6c452157178ce2",
+    "text": "Wij aten onze zure banaan.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-603754d3f339a4a4b57f642ff7add1fa",
+    "text": "Hebben de hardlopers gewerkt?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-16a771705670e3bb3d16a0e523f550f4",
+    "text": "Een buurman zingt.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4701949d52e728c28c7466528b6a3c06",
+    "text": "Wil een student werken?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5476ad664817287599c50a3f2d0c13fd",
+    "text": "Volgen de behulpzame studenten mij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3afa1797b2827961a95eb6d4cce75104",
+    "text": "Een nieuwsgierige monteur wil hen waarschuwen nadat de kok heeft gerend.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-59f62abdb3da6c8b84b6ad9dbb28befc",
+    "text": "Regelmatig tellen jullie de beschadigde tablet.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-51a2f4ce314e487606b2090b132f341c",
+    "text": "Gisteren hebben zij mij herkend.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4f0d0a52f367b9587b3ebf3aad6eef9b",
+    "text": "Nadat zij heeft gedanst, heb jij in de boerderij gepraat.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4b3e118dff681807d49ea6429b986e4c",
+    "text": "Jullie willen lachen.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-452706a43280d0091d1fb45b03d1770d",
+    "text": "Dagelijks groeide de boom.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4fd5f91ac0f3858706ecb54323d142d4",
+    "text": "Regelmatig brachten jullie ons zijn vuile potlood.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-40f6867b9f7db94e326f8483c49e32bf",
+    "text": "Een leerling heeft gedanst terwijl zij wandelde.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-535ab5ad23e812a3b63ff10a7428ee54",
+    "text": "Wandelen de wielrenners?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-41bba32af1d2bb831d0690cd80974850",
+    "text": "Zij wil rennen nadat de rozen zijn gegroeid.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5789cc866dfd320eaed9e4782ffbb83f",
+    "text": "De jongetjes willen hen zien terwijl de artsen werken.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5664c999f2ec20ac5c6b3fdcc62ad8f1",
+    "text": "Nadat wij hebben gedanst, heeft zij het bijzondere eenvoudige tijdschrift gelezen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1ad76c58cff3103a4d9fde2ab54cdf60",
+    "text": "Jij tekent de trui.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-1c0197f5d60f621a4d8fa2430708dbe0",
+    "text": "Jij leent hem het originele toetsenbord.",
+    "level": "1F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-59e43fbb7fe9c3b8bf1ffdf8a7cb8dc3",
+    "text": "Vanmiddag heeft hij gewandeld.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-5a31423b52bfb7a2689d2a432e934686",
+    "text": "Speelden wij?",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-3ac38ca5a4e755984b7fc7e120edc423",
+    "text": "Jij wil een oude zwemmer vertrouwen en de kunstenaars zingen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-48453824e6719fc76859d9430da6ac81",
+    "text": "De buurvrouw heeft gezongen en jullie lachen.",
+    "level": "3F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-4c5c2b00dba9f9f2d994d2fc00cdf873",
+    "text": "Vandaag wil hij ons adviseren.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  },
+  {
+    "id": "gl-6b2485c351e2360cecee49012d904f05",
+    "text": "De zoon heeft mij gevolgd.",
+    "level": "2F",
+    "targetClause": "hoofdzin"
+  }
+]
