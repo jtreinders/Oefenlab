@@ -1,4 +1,4 @@
-import { semanticPlan, semanticQuality, adjectiveFits, SEMANTIC_VERSION } from "./scenarios.mjs";
+import { semanticPlan, semanticQuality, adjectiveFits, usefulAdjective, objectAntecedent, SEMANTIC_VERSION } from "./scenarios.mjs";
 import { topics, random } from "./catalog.mjs";
 export { topics, random } from "./catalog.mjs";
 import {
@@ -93,9 +93,7 @@ export function generate({
       throw Error("Ongeldige determinator");
     if (!poss && det !== "een" && det !== (number === "pl" ? "de" : n.article))
       throw Error("Onjuist lidwoord");
-    const options = adjectives.filter((a) => adjectiveFits(a, n) && (!plan ||
-      (n.categories.includes("person") ? ["vriendelijk","geduldig","behulpzaam"].includes(a.lemma) :
-       !(a.dimension==="colour" && n.categories.includes("readable") && !n.categories.includes("boundText")) && !["shape","taste","cost"].includes(a.dimension) && !["origineel","persoonlijk","actueel","beroemd","kwetsbaar","kapot"].includes(a.lemma))));
+    const options = adjectives.filter((a) => adjectiveFits(a, n) && (!plan || usefulAdjective(a,n)));
     let chosen = [];
     if (lexemes.adjectives && role === "lv") {
       chosen = lexemes.adjectives.map((lemma) =>
@@ -141,7 +139,7 @@ export function generate({
     id,
     v,
     frame,
-    { sub = false, order = "normal", tense = p.tense, forced = false } = {},
+    { sub = false, order = "normal", tense = p.tense, forced = false, frontAdverb } = {},
   ) {
     const c = {
       id,
@@ -239,7 +237,11 @@ export function generate({
               : undefined,
           adjectiveCount: lexemes.plain || (plan && !forced) ? 0 : r() < 0.25 ? 1 : 0,
         });
-    const objectPronoun =
+    const objectLemma=forced?lexemes.object:lexemes.dependentObject;
+    const objectNumber=forced?lexemes.objectNumber||"sg":plan?.subject===plan?.dependentObject?plan?.subjectNumber||"sg":"sg";
+    const antecedent=plan?objectAntecedent(tokens,objectLemma,objectNumber):null;
+    const demonstrative=antecedent?{lemma:objectNumber==='pl'||nouns.find(n=>n.lemma===objectLemma).article==='de'?'die':'dat',subtype:'aanwijzend',person:3,number:objectNumber,antecedent:antecedent.id}:null;
+    const objectPronoun = demonstrative || (
       !forced && plan && lexemes.pronoun && plan.subject === plan.dependentObject
         ? pronouns.find(x=>x.lemma===(lexemes.pronoun==="ik"?"mij":"jou") && x.function==="lv")
         : forced && lexemes.objectPronoun
@@ -249,9 +251,9 @@ export function generate({
         : !plan && !lexemes.plain && v.objects.includes("person") && r() < 0.3
           ? pick(
               r,
-              pronouns.filter((x) => x.function === "lv"),
+              pronouns.filter((x) => x.function === "lv" && x.subtype === "persoonlijk"),
             )
-          : null;
+          : null);
     if (
       forced &&
       lexemes.objectPronoun &&
@@ -264,7 +266,8 @@ export function generate({
         : objectPronoun
           ? [
               w(objectPronoun.lemma, "vn", {
-                subtype: "persoonlijk",
+                subtype: objectPronoun.subtype || "persoonlijk",
+                ...(objectPronoun.antecedent?{antecedent:objectPronoun.antecedent}:{}),
                 function: "lv",
                 person: objectPronoun.person,
                 number: objectPronoun.number,
@@ -379,12 +382,12 @@ export function generate({
       );
     if (order === "inversion") {
       const temporal =
-        forced && lexemes.frontAdverb
+        frontAdverb ? frontAdverb : forced && lexemes.frontAdverb
           ? lexemes.frontAdverb
           : pick(
               r,
               adverbs.filter(
-                (a) =>
+                (a) => a.kind!=="sequence" && (
                   (!plan || !["geven","schenken","tonen","lenen"].includes(v.lemma)) && a.kind === "frequency" ||
                   (tense === "past"
                     ? ["gisteren", "eergisteren", "vandaag"].includes(a.lemma)
@@ -396,7 +399,7 @@ export function generate({
                           "vanochtend",
                           "vanmiddag",
                         ].includes(a.lemma)
-                      : !["gisteren", "eergisteren"].includes(a.lemma)),
+                      : !["gisteren", "eergisteren"].includes(a.lemma))),
               ),
             ).lemma;
       if (!adverbs.some((a) => a.lemma === temporal))
@@ -499,7 +502,8 @@ export function generate({
           verbs.filter((v) => v.frames.includes("intransitive")),
         );
     if (!other) throw Error("Onverenigbaar tweede werkwoord");
-    build("tweede-hoofdzin", other, plan?.dependentFrame || "intransitive", { tense: plan ? p.tense : "present" });
+    build("tweede-hoofdzin", other, plan?.dependentFrame || "intransitive", { tense: plan ? p.tense : "present",
+      ...(plan?{order:'inversion',frontAdverb:'daarna'}:{}) });
   }
   punct(p.order === "question" ? "?" : ".");
   tokens[0].text = tokens[0].text[0].toUpperCase() + tokens[0].text.slice(1);
@@ -564,7 +568,7 @@ export function series({
     attempts: 0,
     rejected: { target: 0, duplicate: 0, near: 0, balance: 0 },
   };
-  const candidates = patterns.filter((p) => p.level === level),
+  const candidates = patterns.filter((p) => p.level === level && (topic!=="bn" || p.frame!=="intransitive")),
     r = random(seed);
   // Kies telkens uit de minst gebruikte geschikte constructies.
   while (out.length < count && report.attempts < count * 500) {

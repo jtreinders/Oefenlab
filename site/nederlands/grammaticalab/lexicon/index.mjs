@@ -121,14 +121,14 @@ export function validateLexicon(bank = lexicon) {
       }
       if (
         key === "pronouns" &&
-        e.subtype === "persoonlijk" &&
+        ["persoonlijk", "aanwijzend"].includes(e.subtype) &&
         (![1, 2, 3].includes(e.person) || !["sg", "pl"].includes(e.number))
       )
         errors.push(`${e.lemma}: ongeldige congruentie`);
       if (
         key === "pronouns" &&
         (!["subject", "lv", "mv", "determiner"].includes(e.function) ||
-          !["persoonlijk", "bezittelijk"].includes(e.subtype))
+          !["persoonlijk", "bezittelijk", "aanwijzend"].includes(e.subtype))
       )
         errors.push(`${e.lemma}: ongeldige voornaamwoordfunctie`);
     }

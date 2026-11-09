@@ -11,7 +11,7 @@ const records=[], seen=new Set(), counts=new Map(), patternUsage=new Map();
 // Round-robin over 27 onderwerp/niveaucellen; alle constructies binnen niveau rouleren.
 for(let i=0;i<100;i++) {
   const level=['1F','2F','3F'][i%3], topic=topics[Math.floor(i/3)%9].id;
-  const pool=patterns.filter(p=>p.level===level && (topic!=='mv'||p.frame==='ditransitive') && (topic!=='lv'||p.frame!=='intransitive'));
+  const pool=patterns.filter(p=>p.level===level && (topic!=='mv'||p.frame==='ditransitive') && (topic!=='lv'||p.frame!=='intransitive') && (topic!=='bn'||p.frame!=='intransitive'));
   let record;
   for(let attempt=0;attempt<2000;attempt++) {
     const index=counts.get(level+topic)||0;

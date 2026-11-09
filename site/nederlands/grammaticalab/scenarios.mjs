@@ -2,7 +2,27 @@ import nouns from "./lexicon/nouns.mjs";
 import adjectives from "./lexicon/adjectives.mjs";
 // Een gebeurtenis specificeert deelnemers en voorwerpen binnen één situatie.
 // Geen runtimebeoordeling: deze gegevens zijn schrijfregels, geen onafhankelijke review.
-export const SEMANTIC_VERSION = 'scenario-nl-2';
+export const SEMANTIC_VERSION = 'scenario-nl-3';
+// Alleen kenmerken die in deze kleine situaties iets concreets toevoegen.
+// Geen willekeurige karaktereigenschappen bij personen of kleur bij teksten.
+const usefulAdjectives = {
+  verhaal:['spannend','kort'], artikel:['helder','kort'], hoofdstuk:['kort'],
+  boek:['dik','spannend'], schrift:['nieuw'], brief:['kort'], uitnodiging:['duidelijk'],
+  boterham:['vers'], pannenkoek:['vers'], gerecht:['vers'], maaltijd:['vers'],
+  plant:['jong'], roos:['bloeiend'], tulp:['bloeiend'],
+  jas:['nieuw'], tas:['stevig'], rugzak:['stevig'], werktuig:['stevig'],
+  tafel:['stevig'], kast:['stevig'], auto:['groot'], bus:['groot'],
+};
+export const usefulAdjective = (a,n) => (usefulAdjectives[n.lemma]||[]).includes(a.lemma);
+// Bewaar de verwijzing naar één eerder genoemde niet-persoon. Twee mogelijke
+// antecedenten van hetzelfde getal/lidwoord betekenen: naamwoord herhalen.
+export function objectAntecedent(tokens, lemma, number) {
+  const noun=nouns.find(n=>n.lemma===lemma);
+  if(!noun||noun.categories.includes('person'))return null;
+  const candidates=tokens.filter(t=>t.pos==='zn'&&!t.categories?.includes('person')&&
+    t.number===number&&(number==='pl'||nouns.find(n=>n.lemma===t.lemma)?.article===noun.article));
+  return new Set(candidates.map(t=>t.lemma)).size===1&&candidates[0]?.lemma===lemma?candidates.at(-1):null;
+}
 const list = s => s.split('|');
 const events = [];
 function roleNames(verb) {
@@ -105,7 +125,7 @@ export function semanticQuality(s) {
   const errors=[];
   const plan=s.semanticPlan;
   const fail=code=>errors.push(code);
-  if (!plan || plan.version!==SEMANTIC_VERSION) fail('missing-situation');
+  if (!plan || !['scenario-nl-2',SEMANTIC_VERSION].includes(plan.version)) fail('missing-situation');
   const story=storylines.find(e=>`story:${e.scenario}:${e.main[0]}`===plan?.event);
   const event=events.find(e=>e.id===plan?.event);
   const relation=s.construction.link?.startsWith('nadat')?'before':s.construction.link==='terwijl'?'overlap':s.construction.link?'next':'same-situation';
@@ -125,6 +145,13 @@ export function semanticQuality(s) {
       const heads=s.tokens.filter(t=>c[role].includes(t.id)&&['zn','vn'].includes(t.pos));
       if ((expected[key].length>0)!==(heads.length>0)) fail('missing-role:'+role);
       for (const t of heads) {
+        if(t.pos==='vn'&&t.subtype==='aanwijzend') {
+          const prior=s.tokens.slice(0,s.tokens.indexOf(t)).filter(x=>x.clause!==c.id);
+          const antecedent=objectAntecedent(prior,expected[key][0],t.number);
+          const noun=nouns.find(n=>n.lemma===expected[key][0]);
+          if(role!=='lv'||!antecedent||t.antecedent!==antecedent.id||t.text.toLowerCase()!==(t.number==='pl'||noun?.article==='de'?'die':'dat'))fail('unbound-object-reference');
+          continue;
+        }
         if(t.pos==='zn'&&!expected[key].includes(t.lemma)) fail('selection:'+role);
         if(t.pos==='vn' && ['hij','zij'].includes(t.text.toLowerCase())) {
           const prior=s.tokens.slice(0,s.tokens.indexOf(t)).filter(t=>t.pos==='zn'&&t.categories?.includes('person'));

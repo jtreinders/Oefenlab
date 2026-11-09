@@ -20,6 +20,7 @@ export const hash = (x) =>
     .update(typeof x === "string" ? x : JSON.stringify(x))
     .digest("hex");
 export const LEXICON = hash(lexicon).slice(0, 16);
+const supportedLexicons = new Set([LEXICON, "6e8905d757c03a13"]); // Ongewijzigde historische banken.
 export const levels = ["1F", "2F", "3F"];
 export const statuses = [
   "candidate",
@@ -44,7 +45,7 @@ export function makeRecord(sentence, at = timestamp) {
     "gl-" +
     hash([SCHEMA, generator, LEXICON, s.text.normalize("NFC")]).slice(0, 32);
   const mapping = new Map(s.tokens.map((t, i) => [t.id, `${id}:${i}`]));
-  for (const t of s.tokens) t.id = mapping.get(t.id);
+  for (const t of s.tokens) {t.id = mapping.get(t.id);if(t.antecedent)t.antecedent=mapping.get(t.antecedent);}
   for (const c of s.clauses) {
     for (const k of ["subject", "pv", "wg", "lv", "mv", "tokens"])
       c[k] = c[k].map((id) => mapping.get(id));
@@ -167,7 +168,7 @@ export function assertBank(bank) {
     (bank?.annotationVersion && bank.annotationVersion !== "grammar-inventory-1") ||
     bank?.schemaVersion !== SCHEMA ||
     bank.generatorVersion !== GENERATOR ||
-    bank.lexiconVersion !== LEXICON ||
+    !supportedLexicons.has(bank.lexiconVersion) ||
     !Array.isArray(bank.records) ||
     bank.records.length > 50000 ||
     !Array.isArray(bank.constructions)
@@ -179,8 +180,8 @@ export function assertBank(bank) {
     if (
       !r ||
       r.schemaVersion !== SCHEMA ||
-      ![GENERATOR, "grammaticalab-4.0-scenario-nl-1", "grammaticalab-4.0-scenario-nl-2"].includes(r.generatorVersion) ||
-      r.lexiconVersion !== LEXICON ||
+      ![GENERATOR, "grammaticalab-4.0-scenario-nl-1", "grammaticalab-4.0-scenario-nl-2", "grammaticalab-4.0-scenario-nl-3"].includes(r.generatorVersion) ||
+      !supportedLexicons.has(r.lexiconVersion) ||
       (bank.annotationVersion && r.annotations?.version !== bank.annotationVersion) ||
       !statuses.includes(r.status) ||
       r.id !== r.sentence?.id ||
@@ -195,7 +196,7 @@ export function assertBank(bank) {
       hash([
         SCHEMA,
         r.generatorVersion,
-        LEXICON,
+        r.lexiconVersion,
         r.sentence.text.normalize("NFC"),
       ]).slice(0, 32);
     if (r.id !== expected || seen.has(r.id) || texts.has(r.sentence.text))

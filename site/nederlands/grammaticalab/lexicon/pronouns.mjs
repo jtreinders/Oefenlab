@@ -1,5 +1,8 @@
 // Expliciete lokale taalgegevens; geen afleiding van onregelmatige vormen.
 export default [
+  {lemma:'die',pos:'vn',subtype:'aanwijzend',function:'lv',person:3,number:'sg'},
+  {lemma:'die',pos:'vn',subtype:'aanwijzend',function:'lv',person:3,number:'pl'},
+  {lemma:'dat',pos:'vn',subtype:'aanwijzend',function:'lv',person:3,number:'sg'},
   {
     lemma: "ik",
     pos: "vn",

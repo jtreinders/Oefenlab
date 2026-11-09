@@ -15,11 +15,16 @@ export function component(s,ids,{applicable=true,uncertain=false}={}) {
   for(const p of ps){if(!segments.length || p.index!==segments.at(-1).at(-1).index+1)segments.push([]);segments.at(-1).push(p);}
   return {state:!applicable?'not-applicable':uncertain?'uncertain':ids.length?'present':'absent',tokenIds:ids,positions:ps,segments:segments.map(a=>a.map(p=>p.id)),discontinuous:segments.length>1};
 }
-export function inventory(s) {
+export function inventory(s, { subordinateAdverbials = s.semanticPlan?.version === "scenario-nl-3" } = {}) {
   const wordClasses=Object.fromEntries(['zn','lw','bn','ww','vn','bw','vz','vw'].map(pos=>[pos,component(s,s.tokens.filter(t=>t.pos===pos).map(t=>t.id))]));
   const clauses=s.clauses.map(c=>({id:c.id,type:c.type||'uncertain',boundary:component(s,c.tokens),
     roles:Object.fromEntries(['subject','pv','wg','lv','mv','bwb'].map(role=>{
-      const ids=role==='bwb'?(c.groups||[]).filter(g=>g.role==='bwb').flatMap(g=>g.ids):(c[role]||[]);
+      const ids=role==='bwb'?(c.groups||[]).filter(g=>g.role==='bwb').flatMap(g=>g.ids):([...(c[role]||[])]);
+      // Opt-in voor de volledige zinsdeelfunctie; historische inventarissen
+      // blijven reproduceerbaar. De lokale hoofdzinbegrenzing verandert niet.
+      if(subordinateAdverbials && role==='bwb' && c.id==='hoofdzin')
+        ids.push(...s.clauses.filter(d=>d.type==='bijzin').flatMap(d=>d.tokens));
+      ids.sort((a,b)=>s.tokens.findIndex(t=>t.id===a)-s.tokens.findIndex(t=>t.id===b));
       return [role,component(s,ids,{uncertain:role==='bwb'&&!c.groups})];
     }))}));
   return {version:ANNOTATION_VERSION,source:'generator',independentlyApproved:false,textHash:sentenceHash(s),

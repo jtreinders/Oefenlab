@@ -1,5 +1,6 @@
 // Expliciete lokale taalgegevens; geen afleiding van onregelmatige vormen.
 export default [
+  {lemma:'daarna',pos:'bw',kind:'sequence'},
   {
     lemma: "vandaag",
     pos: "bw",

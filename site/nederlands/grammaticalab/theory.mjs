@@ -96,7 +96,7 @@ export const theory = {
     mistakes:
       "Zijn is in “zijn boek” bezittelijk voornaamwoord, maar in “wij zijn thuis” een werkwoord. Het zelfstandig naamwoord na mijn hoort niet bij het antwoord.",
     exceptions:
-      "Er zijn ook aanwijzende (dit), vragende (wie), betrekkelijke (die), wederkerende (zich), wederkerige (elkaar) en onbepaalde (iemand) voornaamwoorden. Deze generator oefent alleen ondubbelzinnige persoonlijke en bezittelijke vormen.",
+      "Er zijn ook aanwijzende (dit), vragende (wie), betrekkelijke (die), wederkerende (zich), wederkerige (elkaar) en onbepaalde (iemand) voornaamwoorden. De generator oefent persoonlijke en bezittelijke vormen, en die/dat als zelfstandig aanwijzend voornaamwoord met één duidelijk eerder genoemd voorwerp.",
     hint: "Kijk of een woord naar een persoon verwijst of bezit aangeeft.",
     steps: ["vn"],
   },

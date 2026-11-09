@@ -90,6 +90,14 @@ export function validate(s) {
         fail("valentie", "onvoldoende-ondersteund");
         continue;
       }
+      for(const t of get(c.lv).filter(t=>t.subtype==='aanwijzend')) {
+        const antecedent=byId.get(t.antecedent),entry=lexicon.nouns.find(n=>n.lemma===antecedent?.lemma);
+        const prior=ts.slice(0,ts.indexOf(t)).filter(x=>x.clause!==c.id&&x.pos==='zn'&&!x.categories?.includes('person')&&x.number===t.number&&
+          (t.number==='pl'||lexicon.nouns.find(n=>n.lemma===x.lemma)?.article===entry?.article));
+        if(!antecedent||!prior.includes(antecedent)||new Set(prior.map(x=>x.lemma)).size!==1||
+          !entry||!accepts(entry,v.objects)||entry.categories.includes('person')||
+          t.text.toLowerCase()!==(t.number==='pl'||entry.article==='de'?'die':'dat'))fail('aanwijzende-verwijzing');
+      }
       for (const role of ["subject", "pv", "wg", "lv", "mv"]) {
         const words = get(c[role]);
         if (words.some((t) => t.clause !== c.id || !t.roles.includes(role)))
@@ -245,7 +253,7 @@ export function validate(s) {
       if (pron && !v.subjects.includes("person"))
         fail("persoonlijk-onderwerp", "semantisch-onlogisch");
       if (
-        c.lv.some((id) => byId.get(id).function === "lv") &&
+        c.lv.some((id) => byId.get(id).function === "lv" && byId.get(id).subtype==='persoonlijk') &&
         !v.objects.includes("person")
       )
         fail("persoonlijk-voorwerp", "semantisch-onlogisch");

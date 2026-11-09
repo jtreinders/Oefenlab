@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "sentences": 100,
+  "counts": {
+    "word:zn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:lw": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:bn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:ww": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:vn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:bw": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:vz": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "word:vw": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:boundary": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:type": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:subject": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:pv": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:wg": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:lv": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:mv": {
+      "checked": 133,
+      "correct": 133,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "clause:bwb": {
+      "checked": 133,
+      "correct": 108,
+      "corrected": 25,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "token:forms": {
+      "checked": 916,
+      "correct": 916,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "structure:coordination": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "structure:boundaries": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:pv": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:wg": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:og": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:lv": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:mv": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:zn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:lw": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:bn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    },
+    "topic:vn": {
+      "checked": 100,
+      "correct": 100,
+      "corrected": 0,
+      "uncertain": 0,
+      "unreleased": 0
+    }
+  },
+  "preserved": [
+    {
+      "path": "../kandidaten.json.gz",
+      "sha256": "f6dcda2c721876c01053712abb8eab204bf711a365a9994d23c4d7c2a70b8d1c"
+    },
+    {
+      "path": "../semantic-review-v3/candidates.json.gz",
+      "sha256": "4937856d5903743c507fa291ad7015a8ec1565bcecbf6bc59c2b15c06d65a3f1"
+    },
+    {
+      "path": "../semantic-review-v3/teacher-decisions.json",
+      "sha256": "72cc8563e89e8d6107c4e4af9cc65ac883b415196057903d36b1219f1b4e95fb"
+    },
+    {
+      "path": "../../../../site/nederlands/grammaticalab/production.mjs",
+      "sha256": "6dd798fee6b4f18612d8690b60554f7c125524d61c0c37d8da5f20162e2ec3b0"
+    },
+    {
+      "path": "../kwaliteit.json",
+      "sha256": "a18ae3811fc18ad239c58d5764b13174d2d90a5f049452ad70c12a096cd4ea67"
+    },
+    {
+      "path": "../bruikbaarheid.json",
+      "sha256": "38a0df40e25a69d0ff5e8a1ee9a8644decd51dfa9bcad4e414e18c3024d41353"
+    },
+    {
+      "path": "../ai-review-a.json",
+      "sha256": "6ba93d5d1b851cc7f749744cff7277ea7c35c0c365af170be9b2b96cc668bebc"
+    },
+    {
+      "path": "../semantic-review-v3/independent-a.json",
+      "sha256": "65fd075513a2a0a3454767f2504bc5a7a5c035cd23655fe3ed59641d6efe3413"
+    },
+    {
+      "path": "../semantic-review-v3/independent-b.json",
+      "sha256": "283e7c2b964e83c13b647ba727de98db8fddbc28d82ae674d023bcdda1590308"
+    },
+    {
+      "path": "../semantic-review-v3/history-audit.json",
+      "sha256": "34f0478a6af22dc0e9f4294f6a26aa9c698b206826f7e608f715ee0f41aa9b69"
+    }
+  ]
+}

@@ -56,5 +56,5 @@ test('Voorlopige docentfeedback is atomair, idempotent en geeft geen formele goe
 test('Bestaande 10000-bank blijft leesbaar en beoordelingen worden niet meegenomen naar nieuwe versies',()=>{
   const bank=JSON.parse(gunzipSync(readFileSync(new URL('kandidaten.json.gz',root))));assertBank(bank);
   assert.equal(bank.records.length,10000);assert.equal(bank.records.reduce((n,r)=>n+(r.aiReviews?.length||0),0),370);
-  const next=makeRecord(generate({seed:420,patternId:'p1'}));assert.equal(next.generatorVersion,'grammaticalab-4.0-scenario-nl-2');assert.equal(next.teacherReviews,undefined);delete next.sentence.semanticPlan;assert.equal(admission(next).semantic.status,'rejected');
+  const next=makeRecord(generate({seed:420,patternId:'p1'}));assert.equal(next.generatorVersion,'grammaticalab-4.0-scenario-nl-3');assert.equal(next.teacherReviews,undefined);delete next.sentence.semanticPlan;assert.equal(admission(next).semantic.status,'rejected');
 });
