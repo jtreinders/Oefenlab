@@ -1,0 +1,16 @@
+{
+  "source": "Gebruikersopdracht, 9 november 2026",
+  "reportedTotal": 25,
+  "reportedProvisionalApproved": 8,
+  "reportedRejected": 17,
+  "resolvedFullIds": [],
+  "formalTeacherApprovalsAdded": 0,
+  "status": "awaiting-original-feedback-with-full-ids",
+  "searched": [
+    "PR conversation comments",
+    "PR review comments",
+    "PR reviews",
+    "repository handover and review files"
+  ],
+  "note": "Geen individuele docentbesluiten verzonnen of aan gegiste IDs gekoppeld. Bestaande volledige bank en export bytegelijk behouden."
+}

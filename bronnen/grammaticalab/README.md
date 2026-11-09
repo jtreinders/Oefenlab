@@ -1,3 +1,29 @@
+# Actueel: semantische generator
+
+De nieuwe generator gebruikt scenario's, gekoppelde verhaalschema's en afzonderlijke
+semantische kwaliteitscontrole. De eindset bevat 100 zinnen over alle negen onderwerpen,
+drie niveaus en 60 constructies. Twee onafhankelijke beoordelaars vinden 88–91 zinnen
+natuurlijk; 12 hebben bij minstens één beoordelaar nog twijfel. Er zijn geen formele
+docent- of nieuwe antwoordgoedkeuringen toegekend. Oude bank en leerlingexport blijven
+bytegelijk behouden.
+
+Begin bij [de semantiekoverdracht](../../overdracht/GRAMMATICALAB-SEMANTIEK.md),
+[de eerste 25 beoordelingszinnen](bank/semantic-review-v3/EERSTE-25.md) en
+[het onafhankelijke rapport](bank/semantic-review-v3/RAPPORT.md).
+De oorspronkelijke 25 docentbesluiten met volledige IDs ontbreken nog; de 17 echte
+negatieve docentvoorbeelden kunnen pas met die bron worden geregistreerd.
+
+```sh
+node bronnen/grammaticalab/bank/semantic-set.mjs
+node bronnen/grammaticalab/bank/semantic-report.mjs
+node --test bronnen/grammaticalab/tests/semantics.test.mjs
+```
+
+De oudere secties hieronder blijven behouden als geschiedenis en documentatie van
+de bestaande bank. Voor nieuwe generatie geldt versie `grammaticalab-4.0-scenario-nl-2`.
+
+---
+
 # Aanvullende annotatiearchitectuur (actueel)
 
 De fase-4-basissectie hieronder bewaart de voorafgaande v1-werkwijze. Gebruik voor

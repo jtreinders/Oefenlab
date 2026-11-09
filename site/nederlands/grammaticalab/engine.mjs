@@ -1,3 +1,4 @@
+import { semanticPlan, semanticQuality, adjectiveFits, SEMANTIC_VERSION } from "./scenarios.mjs";
 import { topics, random } from "./catalog.mjs";
 export { topics, random } from "./catalog.mjs";
 import {
@@ -36,6 +37,11 @@ export function generate({
           patterns.filter((p) => p.level === level),
         );
   if (!p) throw Error("Onbekend patroon");
+  const plan = Object.keys(lexemes).length ? null : semanticPlan(p, r, verbs);
+  if (plan) lexemes = {...plan, dependentSubject: plan.dependentSubject,
+    subjectDeterminer: undefined, determiner: undefined, recipientDeterminer: undefined,
+    pronoun: plan.agent.some(x => nouns.find(n => n.lemma === x)?.categories.includes("person")) && r()<0.3 ? pick(r,["ik","jij"]) : undefined};
+  if (plan) plan.subjectNumber = p.level !== "1F" && p.frame === "intransitive" && !lexemes.pronoun && r() < 0.25 ? "pl" : "sg";
   const chooseNoun = (categories, role, lemma) => {
     const pool = nouns.filter(
       (n) =>
@@ -57,6 +63,7 @@ export function generate({
     ? verbPool.find((v) => v.lemma === lexemes.verb)
     : pick(r, verbPool);
   if (!verb) throw Error("Onverenigbaar werkwoord");
+  const adjectiveCache = new Map();
   const tokens = [],
     clauses = [];
   function nounGroup(
@@ -66,7 +73,7 @@ export function generate({
   ) {
     let det =
       determiner ||
-      (role === "lv" && !lexemes.plain && r() < 0.2
+      (plan ? number === "pl" ? "de" : n.article : role === "lv" && !lexemes.plain && r() < 0.2
         ? pick(
             r,
             pronouns.filter((x) => x.function === "determiner"),
@@ -86,7 +93,9 @@ export function generate({
       throw Error("Ongeldige determinator");
     if (!poss && det !== "een" && det !== (number === "pl" ? "de" : n.article))
       throw Error("Onjuist lidwoord");
-    const options = adjectives.filter((a) => accepts(n, a.categories));
+    const options = adjectives.filter((a) => adjectiveFits(a, n) && (!plan ||
+      (n.categories.includes("person") ? ["vriendelijk","geduldig","behulpzaam"].includes(a.lemma) :
+       !(a.dimension==="colour" && n.categories.includes("readable") && !n.categories.includes("boundText")) && !["shape","taste","cost"].includes(a.dimension) && !["origineel","persoonlijk","actueel","beroemd","kwetsbaar","kapot"].includes(a.lemma))));
     let chosen = [];
     if (lexemes.adjectives && role === "lv") {
       chosen = lexemes.adjectives.map((lemma) =>
@@ -103,6 +112,11 @@ export function generate({
         for (let j = available.length - 1; j >= 0; j--)
           if (available[j].dimension === a.dimension) available.splice(j, 1);
       }
+    }
+    if (plan && tokens.some(t=>t.pos==="zn" && t.lemma===n.lemma)) chosen=[];
+    if (plan && chosen.length) {
+      if (adjectiveCache.has(n.lemma)) chosen = adjectiveCache.get(n.lemma);
+      else adjectiveCache.set(n.lemma, chosen);
     }
     if (new Set(chosen.map((a) => a.dimension)).size !== chosen.length)
       throw Error("Onverenigbare adjectiefdimensies");
@@ -164,7 +178,9 @@ export function generate({
       forced ? lexemes.subject : lexemes.dependentSubject,
     );
     let number =
-      !forced && lexemes.dependentSubject
+      plan
+        ? forced || plan.subject === plan.dependentSubject ? plan.subjectNumber : "sg"
+        : !forced && lexemes.dependentSubject
         ? "sg"
         : forced && lexemes.number
           ? lexemes.number
@@ -172,8 +188,15 @@ export function generate({
             ? "pl"
             : "sg";
     let person = 3;
+    const mentioned = plan && tokens.some(t=>t.pos==="zn" && t.lemma===n.lemma && t.roles.includes("subject"));
+    const priorHumans = new Set(tokens.filter(t=>t.pos==="zn" && t.categories?.includes("person")).map(t=>t.lemma));
+    const referBack = mentioned && priorHumans.size===1 && n.article==="de" && number==="sg" && !lexemes.pronoun;
+    const thirdPerson = ["moeder","buurvrouw","oma"].includes(n.lemma) ? "zij" : "hij";
     const subjectPronoun =
-      forced && lexemes.pronoun
+      referBack ? pronouns.find(x=>x.lemma===thirdPerson && x.function==="subject" && x.number==="sg") :
+      !forced && plan && lexemes.pronoun && plan.subject === plan.dependentSubject
+        ? pronouns.find(x=>x.lemma===lexemes.pronoun && x.function==="subject" && x.number==="sg")
+        : forced && lexemes.pronoun
         ? pronouns.find(
             (x) =>
               x.lemma === lexemes.pronoun &&
@@ -212,16 +235,18 @@ export function generate({
           determiner: forced
             ? lexemes.subjectDeterminer
             : lexemes.dependentSubject
-              ? "de"
+              ? number === "pl" ? "de" : n.article
               : undefined,
-          adjectiveCount: lexemes.plain ? 0 : r() < 0.25 ? 1 : 0,
+          adjectiveCount: lexemes.plain || (plan && !forced) ? 0 : r() < 0.25 ? 1 : 0,
         });
     const objectPronoun =
-      forced && lexemes.objectPronoun
+      !forced && plan && lexemes.pronoun && plan.subject === plan.dependentObject
+        ? pronouns.find(x=>x.lemma===(lexemes.pronoun==="ik"?"mij":"jou") && x.function==="lv")
+        : forced && lexemes.objectPronoun
         ? pronouns.find(
             (x) => x.lemma === lexemes.objectPronoun && x.function === "lv",
           )
-        : !lexemes.plain && v.objects.includes("person") && r() < 0.3
+        : !plan && !lexemes.plain && v.objects.includes("person") && r() < 0.3
           ? pick(
               r,
               pronouns.filter((x) => x.function === "lv"),
@@ -246,9 +271,10 @@ export function generate({
               }),
             ]
           : nounGroup(
-              chooseNoun(v.objects, "lv", forced ? lexemes.object : undefined),
+              chooseNoun(v.objects, "lv", forced ? lexemes.object : lexemes.dependentObject),
               "lv",
               {
+                number: forced ? lexemes.objectNumber || "sg" : plan?.subject === plan?.dependentObject ? plan?.subjectNumber || "sg" : "sg",
                 determiner: forced ? lexemes.determiner : undefined,
                 adjectiveCount: lexemes.plain
                   ? 0
@@ -257,19 +283,21 @@ export function generate({
                       ? 1
                       : 0
                     : r() < 0.35
-                      ? 2
+                      ? plan ? 1 : 2
                       : 1,
               },
             );
     let recipient = [];
     if (frame === "ditransitive") {
       const recPron =
-        forced && lexemes.recipientPronoun
+        !forced && plan && lexemes.pronoun && plan.subject === plan.dependentRecipient
+          ? pronouns.find(x=>x.lemma===(lexemes.pronoun==="ik"?"mij":"jou") && x.function==="mv")
+          : forced && lexemes.recipientPronoun
           ? pronouns.find(
               (x) =>
                 x.lemma === lexemes.recipientPronoun && x.function === "mv",
             )
-          : !lexemes.plain && r() < 0.25
+          : !plan && !lexemes.plain && r() < 0.25
             ? pick(
                 r,
                 pronouns.filter((x) => x.function === "mv"),
@@ -290,10 +318,11 @@ export function generate({
             chooseNoun(
               v.recipients,
               "mv",
-              forced ? lexemes.recipient : undefined,
+              forced ? lexemes.recipient : lexemes.dependentRecipient,
             ),
             "mv",
-            { determiner: forced ? lexemes.recipientDeterminer : undefined },
+            { determiner: forced ? lexemes.recipientDeterminer : undefined,
+              number: !forced && plan?.subject === plan?.dependentRecipient ? plan?.subjectNumber || "sg" : "sg" },
           );
     }
     const inv = order !== "normal";
@@ -356,7 +385,7 @@ export function generate({
               r,
               adverbs.filter(
                 (a) =>
-                  a.kind === "frequency" ||
+                  (!plan || !["geven","schenken","tonen","lenen"].includes(v.lemma)) && a.kind === "frequency" ||
                   (tense === "past"
                     ? ["gisteren", "eergisteren", "vandaag"].includes(a.lemma)
                     : tense === "perfect"
@@ -382,7 +411,7 @@ export function generate({
     if (
       frame === "intransitive" &&
       ((forced && lexemes.place) ||
-        (!lexemes.plain && p.level !== "1F" && r() < 0.3))
+        (!plan && !lexemes.plain && p.level !== "1F" && r() < 0.3))
     ) {
       const place = chooseNoun(
         ["place"],
@@ -425,14 +454,14 @@ export function generate({
       ? verbs.find(
           (v) =>
             v.lemma === lexemes.dependentVerb &&
-            v.frames.includes("intransitive"),
+            v.frames.includes(plan?.dependentFrame || "intransitive"),
         )
       : pick(
           r,
           verbs.filter((v) => v.frames.includes("intransitive")),
         );
     if (!v) throw Error("Onverenigbaar bijzinwerkwoord");
-    build("bijzin", v, "intransitive", {
+    build("bijzin", v, plan?.dependentFrame || "intransitive", {
       sub: true,
       tense: p.link.startsWith("nadat")
         ? "perfect"
@@ -463,14 +492,14 @@ export function generate({
       ? verbs.find(
           (v) =>
             v.lemma === lexemes.dependentVerb &&
-            v.frames.includes("intransitive"),
+            v.frames.includes(plan?.dependentFrame || "intransitive"),
         )
       : pick(
           r,
           verbs.filter((v) => v.frames.includes("intransitive")),
         );
     if (!other) throw Error("Onverenigbaar tweede werkwoord");
-    build("tweede-hoofdzin", other, "intransitive", { tense: "present" });
+    build("tweede-hoofdzin", other, plan?.dependentFrame || "intransitive", { tense: plan ? p.tense : "present" });
   }
   punct(p.order === "question" ? "?" : ".");
   tokens[0].text = tokens[0].text[0].toUpperCase() + tokens[0].text.slice(1);
@@ -490,6 +519,10 @@ export function generate({
     text,
     targetClause: "hoofdzin",
   };
+  if (plan) result.semanticPlan = {version: SEMANTIC_VERSION, event:plan.id,
+    scenario:plan.scenario, relation:plan.relation || "single",
+    causalClaim:false};
+  result.semanticQuality = semanticQuality(result);
   result.difficulty = difficulty(result);
   result.answers = Object.fromEntries(
     topics.map((t) => [t.id, answer(result, t.id)]),

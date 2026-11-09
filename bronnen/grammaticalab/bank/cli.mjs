@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {importTeacherFeedback} from "./teacher-feedback.mjs";
 import { migrateAnnotations, assertAnnotations, reviewAnnotation, correctTopic } from "./annotation-review.mjs";
 import { amend } from "./amend.mjs";
 import { importAI, packageBatch, planBatches, checkpoint } from "./ai-review.mjs";
@@ -159,6 +160,9 @@ try {
         else if(d.action==="review")reviewAnnotation(r,{...d,kind:"teacher"});
         else throw Error("Onbekende annotatieactie");
       }
+      write(bankPath,bank);
+    } else if (command === "teacher-feedback") {
+      console.log(importTeacherFeedback(bank,read(options.input)));
       write(bankPath,bank);
     } else if (command === "amend") {
       const result=amend(bank,read(options.input));

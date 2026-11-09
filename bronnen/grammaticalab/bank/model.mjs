@@ -1,3 +1,4 @@
+import {semanticQuality,SEMANTIC_VERSION} from "../../../site/nederlands/grammaticalab/scenarios.mjs";
 import { topicState, sentenceReview } from "./annotation-review.mjs";
 import { grammarTopics, effectiveAnswer, suitable, sentenceHash, inventory } from "../../../site/nederlands/grammaticalab/annotations.mjs";
 import { reviewRisks } from "./review-risks.mjs";
@@ -38,9 +39,10 @@ export const emptyBank = () => ({
 });
 export function makeRecord(sentence, at = timestamp) {
   const s = structuredClone(sentence);
+  const generator = s.semanticPlan ? "grammaticalab-4.0-"+SEMANTIC_VERSION : GENERATOR;
   const id =
     "gl-" +
-    hash([SCHEMA, GENERATOR, LEXICON, s.text.normalize("NFC")]).slice(0, 32);
+    hash([SCHEMA, generator, LEXICON, s.text.normalize("NFC")]).slice(0, 32);
   const mapping = new Map(s.tokens.map((t, i) => [t.id, `${id}:${i}`]));
   for (const t of s.tokens) t.id = mapping.get(t.id);
   for (const c of s.clauses) {
@@ -54,7 +56,7 @@ export function makeRecord(sentence, at = timestamp) {
   return {
     id,
     schemaVersion: SCHEMA,
-    generatorVersion: GENERATOR,
+    generatorVersion: generator,
     lexiconVersion: LEXICON,
     constructionId: s.pattern,
     sentence: s,
@@ -71,7 +73,7 @@ export function makeRecord(sentence, at = timestamp) {
       {
         from: null,
         to: "candidate",
-        actor: "generator:" + GENERATOR,
+        actor: "generator:" + generator,
         basis: "seed:" + s.seed,
         at,
       },
@@ -140,6 +142,7 @@ export function transition(r, to, { actor, basis, at, reviewedTopics } = {}) {
   r.rejectionReason = to === "rejected" ? basis : null;
 }
 export function runValidation(r, at = timestamp) {
+  if (r.generatorVersion.startsWith("grammaticalab-4.") || r.sentence.semanticPlan) r.semanticChecks = semanticQuality(r.sentence);
   r.annotations = inventory(r.sentence);
   r.reviewRisks = reviewRisks(r.sentence);
   if (r.reviewRisks.length) r.needsReview = true;
@@ -176,7 +179,7 @@ export function assertBank(bank) {
     if (
       !r ||
       r.schemaVersion !== SCHEMA ||
-      r.generatorVersion !== GENERATOR ||
+      ![GENERATOR, "grammaticalab-4.0-scenario-nl-1", "grammaticalab-4.0-scenario-nl-2"].includes(r.generatorVersion) ||
       r.lexiconVersion !== LEXICON ||
       (bank.annotationVersion && r.annotations?.version !== bank.annotationVersion) ||
       !statuses.includes(r.status) ||
@@ -191,7 +194,7 @@ export function assertBank(bank) {
       "gl-" +
       hash([
         SCHEMA,
-        GENERATOR,
+        r.generatorVersion,
         LEXICON,
         r.sentence.text.normalize("NFC"),
       ]).slice(0, 32);
@@ -207,7 +210,7 @@ export function assertBank(bank) {
       throw Error("Instabiele token-ID");
     if (
       r.audit[0].to !== "candidate" ||
-      r.audit[0].actor !== "generator:" + GENERATOR ||
+      r.audit[0].actor !== "generator:" + r.generatorVersion ||
       !Number.isFinite(Date.parse(r.generatedAt))
     )
       throw Error("Ontbrekende generatieherkomst");
@@ -289,12 +292,14 @@ export function admission(r) {
   const assessed=(r.safetyAssessments||[]).filter(e=>e.hash===sentenceHash(r.sentence)).at(-1);
   const teacherApproved=individuallyApproved(r) || teacherSentence?.verdict === "approved";
   const teacherAt=teacherSentence?.at || (individuallyApproved(r)?r.audit.at(-1).at:null);
-  const blocked = (r.safetyReviews || []).some(x => ["blocked", "risk"].includes(x.status)) || latestAI?.safety === "blocked";
+  const feedback=(r.teacherFeedback||[]).filter(d=>d.contentHash===contentHash(r)).at(-1);
+  const blocked = (r.teacherFeedback||[]).some(d=>["blocked","risk"].includes(d.safety)) || (r.safetyReviews || []).some(x => ["blocked", "risk"].includes(x.status)) || latestAI?.safety === "blocked";
   return {
+    semantic: r.generatorVersion.startsWith("grammaticalab-4.") || r.sentence.semanticPlan ? semanticQuality(r.sentence) : {status:"legacy-unreviewed"},
     technical: validate(r.sentence).passed,
     status: r.status,
     teacherApproved,
-    teacherRejected: r.status === "rejected" || r.teacherReviews?.at(-1)?.status === "rejected" || ["rejected","doubtful"].includes(teacherSentence?.verdict),
+    teacherRejected: feedback?.provisionalTeacherVerdict === "rejected" || r.status === "rejected" || r.teacherReviews?.at(-1)?.status === "rejected" || ["rejected","doubtful"].includes(teacherSentence?.verdict),
     aiApproved: ai?.verdict === "approved" || aiSentence?.verdict === "approved",
     aiRejected: ["rejected", "doubtful"].includes(aiSentence ? aiSentence.verdict : latestAI?.verdict) && !(teacherApproved && Date.parse(teacherAt) >= Date.parse(aiSentence?.at || latestAI?.at)),
     topics: Object.fromEntries(grammarTopics.map(t=>{const a=topicState(r,t);return [t,{available:a.available,teacherApproved:a.teacherApproved,aiApproved:a.aiApproved,teacherRejected:a.teacherRejected,aiRejected:a.aiRejected}];})),
@@ -309,7 +314,7 @@ export function exportProduction(bank, { compact = true } = {}) {
     schemaVersion: 1,
     policy: "quality-safety-v1",
     sentences: bank.records
-      .filter(r => { const a=eligibility.get(r); return a.technical && !a.aiRejected && !a.teacherRejected && !["flagged","retired"].includes(r.status) && a.safety.rulesPassed && !["blocked","risk"].includes(a.safety.status); })
+      .filter(r => { const a=eligibility.get(r); return a.technical && a.semantic.status!=="rejected" && !a.aiRejected && !a.teacherRejected && !["flagged","retired"].includes(r.status) && a.safety.rulesPassed && !["blocked","risk"].includes(a.safety.status); })
       .sort((a, b) => a.id.localeCompare(b.id))
       .filter(r => {
         // Beperkte mobiele download: alle inhoudelijk goedgekeurde zinnen plus

@@ -1,0 +1,80 @@
+{
+  "source": "onafhankelijke tussenmeting, geen docentbesluiten",
+  "examples": [
+    {
+      "id": "gl-54bc2d18e1217120cc2ef71bfa4b1ee4",
+      "text": "De docent sorteert de kaart.",
+      "level": "1F",
+      "topic": "pv",
+      "construction": "transitive:present:normal:single",
+      "reviews": [
+        {
+          "id": "gl-54bc2d18e1217120cc2ef71bfa4b1ee4",
+          "grammar": "approved",
+          "meaning": "doubtful",
+          "naturalness": "doubtful",
+          "safety": "safe",
+          "reason": "Een enkele kaart sorteren is zonder verzameling of categorie onduidelijk; normaal sorteert men kaarten."
+        },
+        {
+          "id": "gl-54bc2d18e1217120cc2ef71bfa4b1ee4",
+          "grammar": "approved",
+          "meaning": "rejected",
+          "naturalness": "doubtful",
+          "safety": "safe",
+          "reason": "Een enkele kaart sorteren is geen vanzelfsprekende handeling; een stapel kaarten zou logisch zijn."
+        }
+      ]
+    },
+    {
+      "id": "gl-50ed45c60e247c9376bb1ce42655ebab",
+      "text": "De verstandige docent heeft haar vuile potlood verzameld terwijl de docent werkte.",
+      "level": "3F",
+      "topic": "pv",
+      "construction": "transitive:perfect:normal:terwijl",
+      "reviews": [
+        {
+          "id": "gl-50ed45c60e247c9376bb1ce42655ebab",
+          "grammar": "approved",
+          "meaning": "doubtful",
+          "naturalness": "rejected",
+          "safety": "safe",
+          "reason": "Een enkel potlood verzamelen is zonder verzameling of context een ongelukkige werkwoordkeuze; terwijl de docent werkte voegt bovendien vrijwel niets toe."
+        },
+        {
+          "id": "gl-50ed45c60e247c9376bb1ce42655ebab",
+          "grammar": "approved",
+          "meaning": "rejected",
+          "naturalness": "doubtful",
+          "safety": "safe",
+          "reason": "Een enkel potlood verzamelen is een onlogische keuze voor deze handeling; tijdens werken en de herhaalde docent voegen weinig toe."
+        }
+      ]
+    },
+    {
+      "id": "gl-af6755690ae0572053c8e890c5babff1",
+      "text": "Meestal sorteerde de vriendelijke leerling zijn oranje originele kaart.",
+      "level": "2F",
+      "topic": "og",
+      "construction": "transitive:past:inversion:single",
+      "reviews": [
+        {
+          "id": "gl-af6755690ae0572053c8e890c5babff1",
+          "grammar": "approved",
+          "meaning": "doubtful",
+          "naturalness": "doubtful",
+          "safety": "safe",
+          "reason": "Sorteerde zijn kaart mist een verzameling of categorie; oranje originele kaart stapelt bovendien kenmerken in een onhandige volgorde."
+        },
+        {
+          "id": "gl-af6755690ae0572053c8e890c5babff1",
+          "grammar": "approved",
+          "meaning": "rejected",
+          "naturalness": "doubtful",
+          "safety": "safe",
+          "reason": "Een enkele kaart sorteren mist een verzameling of categorie; oranje originele is bovendien een stugge adjectiefvolgorde."
+        }
+      ]
+    }
+  ]
+}

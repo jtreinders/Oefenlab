@@ -1,0 +1,810 @@
+{
+  "reviewer": "independent-agent-a",
+  "provenance": {
+    "kind": "agent",
+    "reference": "/root/semantic_review_a:v2",
+    "generatorAuthor": false
+  },
+  "decisions": [
+    {
+      "id": "gl-2d73d2384faee8e9c29ca42aede14a04",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Gebruiken past bij bus; schoon beschrijft het voertuig op een gewone manier."
+    },
+    {
+      "id": "gl-b5819a01224ce9a36ef127627ac070a1",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De inversie na soms klopt en een vriendelijke chauffeur helpen is begrijpelijk."
+    },
+    {
+      "id": "gl-1a0be36408358d16d5e3855364ef97b7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Tonen vóór kopen heeft een helder verband; de volledige herhaling van de zwarte jas maakt de zin wel stroef."
+    },
+    {
+      "id": "gl-f9e87b00c595541b0ee6e4b57df348c0",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Bereidde is correct gespeld en een vers gerecht bereiden is inhoudelijk passend."
+    },
+    {
+      "id": "gl-9686b84db26e43a20348dac7b54ea508",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De vraag heeft correcte inversie; geduldig en ondervragen zijn zonder conflict te combineren."
+    },
+    {
+      "id": "gl-f68dfe4e019458772ff0baf7a4dd9ff3",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Verzorging tijdens groei is een logisch gelijktijdig proces; de twee gebeurtenissen blijven onderscheiden."
+    },
+    {
+      "id": "gl-fbfa197eb09a6a521cb8b9ca989043f8",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De leerling is helder de ontvanger en het schrift het gebrachte voorwerp."
+    },
+    {
+      "id": "gl-c3c11787dfbdc059326b3181d2b8f486",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vandaag kan verwijzen naar een aankoop eerder op deze dag; rood past bij tas."
+    },
+    {
+      "id": "gl-f20b4c681dfc24f887ff03836ea76445",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Planten gevolgd door verzorgen is logisch; de dubbele herhaling van tuinman en bloeiende plant leest omslachtig."
+    },
+    {
+      "id": "gl-07772a0c2cbd61f5bd0c1fa428f20068",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Geduldig is een mogelijk kenmerk van een werkende timmerman; de verleden tijd klopt."
+    },
+    {
+      "id": "gl-9b8e6919940e361dec2b94c0b82d6e77",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De verleden-tijdsvraag is correct en bezoek aan een behulpzame oma is begrijpelijk."
+    },
+    {
+      "id": "gl-eaf1717efa27cbf2789121c87e6d7c94",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een gekochte jas vervolgens dragen is samenhangend; de tweevoudige benoeming van moeder en zwarte jas klinkt mechanisch."
+    },
+    {
+      "id": "gl-5ca454115c1beeaf2139bc16900df8c5",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Schonk drukt correct een gift aan het kind uit; beide objectrollen zijn helder."
+    },
+    {
+      "id": "gl-07a6627a09407c2b8fe0651e366f3589",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Dagelijks hetzelfde bepaalde grote cadeau schenken vraagt een bijzondere herhaalde situatie; zonder context klinkt deze gewoonte onwaarschijnlijk."
+    },
+    {
+      "id": "gl-29315ba7880f787d8fd1e9d2ffdf6e1d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Lachen en opa bedanken zijn verenigbaar, maar de aanleiding tot lachen en het verband met de dank blijven onbenoemd."
+    },
+    {
+      "id": "gl-d7ff430c08ab3b6f3965e6e37e7cc4d1",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De korte intransitieve zin beschrijft een gewone beroepshandeling."
+    },
+    {
+      "id": "gl-3febd15bd3b9270c9b6153211689bd7c",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Meervoudig onderwerp en hebben komen overeen; een standbeeld fotograferen is vanzelfsprekend."
+    },
+    {
+      "id": "gl-d62221bf75552f9e5732789648a37fbe",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een schrift pakken vóór het weggeven is logisch; leraar en rode schrift worden onnodig voluit herhaald."
+    },
+    {
+      "id": "gl-1bfc4d8967780d5746688e9862cf68da",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Het meervoud kaarten past natuurlijk bij sorteren; de handeling is duidelijk."
+    },
+    {
+      "id": "gl-17cfff0c99a026641e144eeee6544ad6",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Meestal bij heeft bezocht is mogelijk bij herhaalde gelegenheden, maar zonder zo'n kader leest de voltooide tijd wat stroef."
+    },
+    {
+      "id": "gl-c62b438d83abaabdac670f0ec18f92bb",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De student kan praten terwijl de leraar het schrift geeft; de gelijktijdigheid en verwijzing zijn duidelijk."
+    },
+    {
+      "id": "gl-a21be0b2570aec3df9c996de0e39a9c8",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een foto bekijken is normaal; bekeek is de correcte verleden tijd."
+    },
+    {
+      "id": "gl-3ebe3488abc9d87d4b26d09bc04e4424",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De voltooide vraag is correct opgebouwd en behulpzaam past bij docent."
+    },
+    {
+      "id": "gl-370cdc045e5269254240d6b7024be6d0",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Pakken en vervolgens tonen sluiten aan; het tweemaal voluit noemen van jij en grote boek maakt het omslachtig."
+    },
+    {
+      "id": "gl-118404b4c3cccd19d75378018742b553",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een dik schrift kan veel bladzijden bevatten; lenen met een ontvanger betekent begrijpelijk uitlenen."
+    },
+    {
+      "id": "gl-82469124dd87442d4da89f8c5ce9378f",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Toon jij is correct bij inversie; vanmiddag ondersteunt een toekomstige handeling."
+    },
+    {
+      "id": "gl-b5c979fbe6d8fdaed82c9f6397ba94dc",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De leerling leest het getoonde boek, een duidelijk verband; de herhaling van het prachtige boek leest onnatuurlijk zwaar."
+    },
+    {
+      "id": "gl-9e04bdc761346ed82212e9952bc36f13",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Praten heeft hier geen noodzakelijk object nodig en jij praat is correct."
+    },
+    {
+      "id": "gl-ee522a247913c8f4a2587ea6d2202dbc",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De dagelijkse wens is mogelijk, maar vriendelijke wordt zonder duidelijke functie bij zowel leerling als docent herhaald."
+    },
+    {
+      "id": "gl-8825d32a1da3f8b549b1fadfe7becff6",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Hulp van de timmerman tijdens mijn werk vormt een concrete samenhangende gelijktijdigheid."
+    },
+    {
+      "id": "gl-94855d2fed447a7746e6ded6a633d871",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Praatte is correct vervoegd en de zelfstandige handeling is begrijpelijk."
+    },
+    {
+      "id": "gl-fdfdcaf5ad8a6f8bdb6d06c0c2f5282e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een spreker kan zichzelf naar zijn wens vragen; de modale vraagbouw klopt."
+    },
+    {
+      "id": "gl-e62f226a9df1388f3b0367a1b39d17e4",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Het brengen van gereedschap vóór het werken is logisch; monteurs wordt omslachtig opnieuw benoemd met een extra eigenschap."
+    },
+    {
+      "id": "gl-d686f20cef0e035b9c992c87d62b4817",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Jij toonde heeft correcte verleden tijd; leerling en boek hebben duidelijke objectrollen."
+    },
+    {
+      "id": "gl-88a8ecc9e21658c7b2a862559148ccea",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een brief kan leerzaam zijn, maar leerzame brief is hier zonder informatie over de inhoud een wat ongebruikelijke keuze."
+    },
+    {
+      "id": "gl-4dc07884f85b30fc46adde1c8cc773cc",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Bereiden vóór eten is samenhangend en de voltooide bijzin kan toekomstige voltooiing aangeven; gezonde boterham wordt zwaar herhaald."
+    },
+    {
+      "id": "gl-815e51469640a56e1f48612274143d6f",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een vriendelijke leerling kan een afbeelding van de tafel tekenen; geen betekenisconflict."
+    },
+    {
+      "id": "gl-de96cedfb5ed146e59d0fe84400531bb",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Zwarte brief is zonder context onduidelijk: een zwart vel, zwarte tekst of een figuurlijke betekenis; daardoor klinkt de combinatie vreemd."
+    },
+    {
+      "id": "gl-66d198b7c318bad3a559aa96a84660df",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een kind kan alvast een boterham willen eten tijdens de bereiding van een maaltijd; de gebeurtenissen zijn verenigbaar."
+    },
+    {
+      "id": "gl-0b886026c0bc08ec9ae8d8a2c7927f03",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Bracht is correct en de leerling ontvangt het schrift; een gewone overdracht."
+    },
+    {
+      "id": "gl-ebe5bd6cfc4c90e29e101a09c47e8a67",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De vraag naar een eerdere schenking is grammaticaal helder; rood kan het cadeau of de verpakking beschrijven."
+    },
+    {
+      "id": "gl-5cd68521f2e7bec4fb168395d28c2ea0",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Het nieuwe werktuig ontvangen vóór het werken vormt een begrijpelijke voorwaarde; nadat past bij die volgorde."
+    },
+    {
+      "id": "gl-cedae25ed43300f44eb5609acbd00f40",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een mooi schrift aan een student tonen heeft duidelijke handelings- en objectrollen."
+    },
+    {
+      "id": "gl-b58e31782420748b92029272137ff235",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Het geven van een schrift aan de student is gewoon; de voltooide tijd is correct gevormd."
+    },
+    {
+      "id": "gl-6eec1ab3469d294bcf2e516d5723cebf",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Na planten willen verzorgen is inhoudelijk passend; tuinmannen en grote plant worden onnodig volledig herhaald."
+    },
+    {
+      "id": "gl-99d0457159a533ba0667c8eb9561e84a",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Lacht is correct bij jij en lachen is zelfstandig begrijpelijk."
+    },
+    {
+      "id": "gl-6f1e86f92f315fe38676c6374a62f274",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Meestal hetzelfde bijzondere schrift geven veronderstelt meerdere vergelijkbare gelegenheden of teruggave; dat kader ontbreekt en de voltooide tijd leest stroef."
+    },
+    {
+      "id": "gl-7059065300c731d5c19038bd9a857922",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Beide wensen kunnen naast elkaar bestaan, maar het kind wil wordt omslachtig herhaald en de tweede wens blijft weinig verbonden."
+    },
+    {
+      "id": "gl-36145b3638568855755ae8562ae628f9",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een artikel lezen is een gewone leerlinghandeling; leest is correct vervoegd."
+    },
+    {
+      "id": "gl-04e61c2f53a7f032b52cef0f43e173a2",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Meervoudig docenten willen klopt; een uitnodiging kan op grijs papier staan en aan een ouder worden gestuurd."
+    },
+    {
+      "id": "gl-0e8c1c6868f57d91e21519eb34fab830",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Jij wil is een toegestane vorm; het geven kan tijdens het praten van de student plaatsvinden en interessant kan op de schriftinhoud slaan."
+    },
+    {
+      "id": "gl-a9eb636de310120a84cd3fca8a839cba",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De verleden tijd en de twee objectrollen zijn duidelijk: de student ziet het boek."
+    },
+    {
+      "id": "gl-aaeb444b1a489fc5ad6b3c6867a7bdcf",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Meervoudige leraren kunnen samen een schrift geven; de vraagbouw en roze als kleur zijn correct."
+    },
+    {
+      "id": "gl-256ca2873f4ebe7a69e52d369eab83a3",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Eerst pakken en dan willen geven is logisch, maar ik en paarse schrift worden omslachtig herhaald."
+    },
+    {
+      "id": "gl-f532d82c0eefc10ae7c0601a9c790ddf",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een boom groeit; de verleden tijd groeide is correct en inhoudelijk eenvoudig."
+    },
+    {
+      "id": "gl-e610aae054e853f027a54b2c560e7d36",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vanmiddag kan een toekomstige praatgelegenheid aangeven; de inversie klopt."
+    },
+    {
+      "id": "gl-4b138fabb9d5f649f101e71ae8751897",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De meervoudsvorm opa’s is correct; schenken en bedanken hebben een duidelijke onderlinge relatie."
+    },
+    {
+      "id": "gl-ec694c68b257f8c6af3a071b82186bcf",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Leen met student als ontvanger is begrijpelijk uitlenen; de zin is natuurlijk."
+    },
+    {
+      "id": "gl-87c9410b7051dace8e11fdb9dc6ba15a",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De korte vraag heeft correcte inversie en kan een vraag naar het eigen gedrag zijn."
+    },
+    {
+      "id": "gl-be94d010bbd9c9b3bc485f92116a7706",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een trainer die een rennende speler volgt is logisch; behulpzaam wordt zonder duidelijke reden pas bij de tweede vermelding toegevoegd."
+    },
+    {
+      "id": "gl-0908f2b7d95e1caa8998d1ffd9cfc35a",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Lacht past bij het enkelvoudige onderwerp; de handeling is volledig zonder object."
+    },
+    {
+      "id": "gl-5985cc7c241c884abe7016b05c6c2655",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Dagelijks ondersteunt een gewoonte in het verleden; vriendelijk past bij het zingende kind."
+    },
+    {
+      "id": "gl-68dee5fdfa67a2875842dad46ec36789",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Willen lachen na een cadeau kan een wens zijn, maar lachen is doorgaans spontaan; zonder aanleiding klinkt de expliciet geplande reactie gekunsteld."
+    },
+    {
+      "id": "gl-93b3c93f2c1a0b0282f180535c35691e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Droeg is correct; een bruine jas dragen is alledaags."
+    },
+    {
+      "id": "gl-980936d28f9a0023147de38d8f1fdeac",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Hebben sluit aan bij de leerlingen en vandaag kan afgerond praten aanduiden; geduldig is verenigbaar."
+    },
+    {
+      "id": "gl-b0f815abfeffa2aa2497a130ada7c99d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Werken en de timmerman bedanken kunnen samenhangen, maar diens hulp wordt niet genoemd en monteur wordt omslachtig herhaald."
+    },
+    {
+      "id": "gl-df95b8dc87e6bc505f72819fb5f810b7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een tas verkopen is een duidelijke transactie; de werkwoordsvorm klopt."
+    },
+    {
+      "id": "gl-c9234480627497ad95412235b8c85510",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Wil met infinitief dansen vormt een correct en natuurlijk modaal gezegde."
+    },
+    {
+      "id": "gl-8fec86f12ecdcce6e7badc378742a8ab",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Pakken vóór geven is logisch; de volledige herhaling van roze schrift maakt de zin wat mechanisch."
+    },
+    {
+      "id": "gl-42f1411f2285b369f54b485ee2afa08e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Groeide is een correcte verleden tijd en groei past vanzelfsprekend bij een plant."
+    },
+    {
+      "id": "gl-a3cbd047ce7df3e0a3a806bf6e23a7ea",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Werkten past bij monteurs en de verleden-tijdsvraag is correct opgebouwd."
+    },
+    {
+      "id": "gl-b1997aff6ef5827a1baaf71ccec8dd06",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Het werktuig brengen geeft het werk een aannemelijke aanleiding; de monteurs worden echter omslachtig opnieuw genoemd."
+    },
+    {
+      "id": "gl-1f156ee431bc790393624bddbe1207a8",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Het geven van een schrift aan een student heeft duidelijke objectrollen en gewone woordvolgorde."
+    },
+    {
+      "id": "gl-b93fd6f831c2c9fac64277a39c1b63a9",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Heeft gezongen is correct gevormd en zingen is een complete zelfstandige handeling."
+    },
+    {
+      "id": "gl-0d9333820c9cbfd61cd8a10d62ebe0a4",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Bellen vóór hulp ontvangen is een helder verband; de geduldige monteur is redelijkerwijs dezelfde eerder genoemde monteur."
+    },
+    {
+      "id": "gl-5771d5bfe00c473241f1f6ebc08b8754",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Gaf is correct en de ontvanger van het schrift is eenduidig."
+    },
+    {
+      "id": "gl-df876b96876149dffd089210591a1a04",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Meerdere meisjes kunnen één jas willen dragen, bijvoorbeeld om beurten, maar dat blijft impliciet; de vuile jas als gezamenlijke wens vraagt context."
+    },
+    {
+      "id": "gl-1f561f5dbb05c89beabdf7031e5d196e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Controle na reparatie is logisch; ik heb en de vuile auto worden onnodig herhaald in plaats van vloeiend verbonden."
+    },
+    {
+      "id": "gl-02f3474da4c4f9e2c4a9dc513cdb5ee7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Tonen past bij schrift en leerling; de twee objectrollen zijn helder."
+    },
+    {
+      "id": "gl-408f15e4f2fa4590688bd0dc46902f9d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vanavond en de wens om een boek te tonen passen samen; de modale inversie klopt."
+    },
+    {
+      "id": "gl-13eea94871bbf660e1949757d7571e43",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Pakken vóór tonen is samenhangend, maar het tweemaal voluit noemen van witte boek maakt de zin stroef."
+    },
+    {
+      "id": "gl-a2286037d2102a94bb75c7239142a285",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Werkte is correct en past vanzelfsprekend bij monteur."
+    },
+    {
+      "id": "gl-27cc043a99629e049ea2bc70a43bd764",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Geslapen is het juiste deelwoord en de voltooide vraag is correct."
+    },
+    {
+      "id": "gl-234ec8b5d3845f732b5a04adfc5448ca",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Schenken tijdens lachen is logisch; schoon cadeau klinkt als eigenschap zonder nadere context wat ongebruikelijk."
+    },
+    {
+      "id": "gl-6dcda0bdb9da15791f127fe3ff5fab88",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vriendelijk kan de vader typeren; pannenkoek eten is een gewone handeling."
+    },
+    {
+      "id": "gl-c4344a936c305ed14709e0a7e6234ec3",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Wil met zingen vormt een correcte modale vraag."
+    },
+    {
+      "id": "gl-14d886ddc6391ea01fae2f28f0b864c6",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een kind dat opa na een cadeau bedankt heeft een helder motief; de verwijzing naar dezelfde opa is begrijpelijk."
+    },
+    {
+      "id": "gl-a5f846ae121bd0286189348eb60e59ab",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Wandelt is correct vervoegd en de intransitieve zin is compleet."
+    },
+    {
+      "id": "gl-137eb41adcb6b2ef505ea5870332ad11",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Morgen willen lachen kan bij een voornemen passen, maar klinkt zonder situatie gekunsteld; behulpzaam verklaart de geplande lach niet."
+    },
+    {
+      "id": "gl-26783be5b7b11f95f5beb42049688196",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een werktuig ontvangen vóór het werken geeft concrete samenhang; de monteur wordt wel onnodig voluit herhaald."
+    },
+    {
+      "id": "gl-93123c0a7507a140f36d841ff792319d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een bijzondere tas kopen is begrijpelijk; kocht is correct."
+    },
+    {
+      "id": "gl-65c83b8983485c0e051334596ce46d3b",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Ondervroeg is correct bij jij in deze verleden-tijdsvraag; geduldig past bij chauffeur."
+    },
+    {
+      "id": "gl-26f7952cac903610a73ff665e32fa78a",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De plant groeit na het planten, een helder tijdsverband; is gegroeid heeft het juiste hulpwerkwoord."
+    },
+    {
+      "id": "gl-d6e18022ca2b98d79d2b55435f7533d7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Zing is de juiste eerste persoonsvorm en de handeling is zelfstandig begrijpelijk."
+    },
+    {
+      "id": "gl-8b655e5b7867b368fe87e16806b6c45b",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een oranje sleutel kan een gekleurde kop hebben; gevonden is correct gevormd."
+    },
+    {
+      "id": "gl-36015f071c66a427f26602fa819a18fa",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Kopen vóór schenken is logisch en jij wil is toegestaan; de herhaling van jij en oranje cadeau maakt de zin stroef."
+    },
+    {
+      "id": "gl-5f1e94ad3a9272d128ce450af8e77668",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Lachte is correct vervoegd en lachen heeft geen noodzakelijk object."
+    },
+    {
+      "id": "gl-a564c23c5bc28ee1b7065ad19f6c581b",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vaak kan herhaalde afgeronde waarschuwingen aanduiden; een geduldige speler kan een waarschuwing nodig hebben."
+    },
+    {
+      "id": "gl-61b34dd88490380f8ca2992952cdddf9",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De trainer volgt de rennende spelers in dezelfde periode; meervoud en tijdsrelatie zijn helder en behulpzaam is verenigbaar."
+    },
+    {
+      "id": "gl-f75dd8ff0381912959dbf29a3ae1e278",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een rugzak dragen is alledaags en draagt is correct bij de jongen."
+    }
+  ]
+}

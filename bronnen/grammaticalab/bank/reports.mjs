@@ -1,5 +1,5 @@
 import { parseReports } from "../../../site/nederlands/grammaticalab/bank-runtime.mjs";
-import { runValidation, transition, GENERATOR } from "./model.mjs";
+import { runValidation, transition } from "./model.mjs";
 export function processReports(
   bank,
   input,
@@ -35,8 +35,7 @@ export function processReports(
       continue;
     }
     if (
-      m.generatorVersion !== r.generatorVersion ||
-      m.generatorVersion !== GENERATOR
+      m.generatorVersion !== r.generatorVersion
     ) {
       result.versionMismatch.push(m.id);
       continue;

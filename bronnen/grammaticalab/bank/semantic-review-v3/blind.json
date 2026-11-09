@@ -1,0 +1,702 @@
+[
+  {
+    "id": "gl-43525d3244d86f242f0840a402a4dd38",
+    "text": "De monteur gebruikt de schone bus.",
+    "level": "1F",
+    "topic": "wg",
+    "construction": "transitive:present:normal:single"
+  },
+  {
+    "id": "gl-8dd3b0bec7bd178d49c2354d7cd7521e",
+    "text": "Soms help jij de vriendelijke chauffeur.",
+    "level": "2F",
+    "topic": "wg",
+    "construction": "transitive:present:inversion:single"
+  },
+  {
+    "id": "gl-339b06467e00edb6507cebe518880168",
+    "text": "Jij hebt de zwarte jas gekocht nadat de verkoper jou de jas heeft getoond.",
+    "level": "3F",
+    "topic": "wg",
+    "construction": "transitive:perfect:normal:nadat"
+  },
+  {
+    "id": "gl-45abc0916e4438a1aca7280a3a863382",
+    "text": "De vader bereidde het verse gerecht.",
+    "level": "1F",
+    "topic": "zn",
+    "construction": "transitive:past:normal:single"
+  },
+  {
+    "id": "gl-055d8a879ae8d2e2c90861bf64e4a329",
+    "text": "Ondervraag ik de geduldige chauffeur?",
+    "level": "2F",
+    "topic": "zn",
+    "construction": "transitive:present:question:single"
+  },
+  {
+    "id": "gl-46331b2f9fdf8fa8f62d2dacc0d36bf9",
+    "text": "Jij hebt de sterke plant verzorgd terwijl de plant groeide.",
+    "level": "3F",
+    "topic": "zn",
+    "construction": "transitive:perfect:normal:terwijl"
+  },
+  {
+    "id": "gl-6c8577891d47bc8c3246c77a95c5aaf8",
+    "text": "Ik breng de leerling het schrift.",
+    "level": "1F",
+    "topic": "lw",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-04c6f65f6f26f0b29af48205bdd7a6a3",
+    "text": "Eergisteren kocht de vader de witte tas.",
+    "level": "2F",
+    "topic": "lw",
+    "construction": "transitive:past:inversion:single"
+  },
+  {
+    "id": "gl-edfa836c1f9cba3bf36976169cd8b5db",
+    "text": "Nadat de tuinman de sterke plant heeft geplant, heeft hij de plant verzorgd.",
+    "level": "3F",
+    "topic": "lw",
+    "construction": "transitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-2e804265e4b0fe4a45c775c7e8477641",
+    "text": "De geduldige timmerman werkte.",
+    "level": "1F",
+    "topic": "bn",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-952f8384432b64ab3f262c7b8d65ac3d",
+    "text": "Bezocht het kind de behulpzame oma?",
+    "level": "2F",
+    "topic": "bn",
+    "construction": "transitive:past:question:single"
+  },
+  {
+    "id": "gl-1d57ecc9a5b8eae951b1125f0aa3a617",
+    "text": "De moeder heeft de kleine jas gekocht en zij heeft de jas gedragen.",
+    "level": "3F",
+    "topic": "bn",
+    "construction": "transitive:perfect:normal:coordination"
+  },
+  {
+    "id": "gl-c618862857d0f29f1e54777cd43883ac",
+    "text": "Ik schonk het kind het cadeau.",
+    "level": "1F",
+    "topic": "vn",
+    "construction": "ditransitive:past:normal:single"
+  },
+  {
+    "id": "gl-2ed2992e5514ef5e28a161ee2965aac5",
+    "text": "Eergisteren schonk jij de jongen het grote cadeau.",
+    "level": "2F",
+    "topic": "vn",
+    "construction": "ditransitive:past:inversion:single"
+  },
+  {
+    "id": "gl-036ef9f11bfde251de78e250e552b082",
+    "text": "Nadat de leraar het bruine schrift heeft gepakt, heeft hij de student het schrift gegeven.",
+    "level": "3F",
+    "topic": "vn",
+    "construction": "ditransitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-9661765d3b3996604b44e6d710f655ad",
+    "text": "De timmerman werkt.",
+    "level": "1F",
+    "topic": "og",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-2f5bf76b0d8ca2ff165f21d849c82026",
+    "text": "De behulpzame fotograaf heeft het witte standbeeld gefotografeerd.",
+    "level": "2F",
+    "topic": "og",
+    "construction": "transitive:perfect:normal:single"
+  },
+  {
+    "id": "gl-c466aa20f6c4d7c55040389303aa650e",
+    "text": "De leraar heeft de student het kleurrijke schrift gegeven nadat de leraar het schrift heeft gepakt.",
+    "level": "3F",
+    "topic": "og",
+    "construction": "ditransitive:perfect:normal:nadat"
+  },
+  {
+    "id": "gl-442b6d1defe667b2bba4b793f20ab2c1",
+    "text": "De docent sorteert de kaarten.",
+    "level": "1F",
+    "topic": "pv",
+    "construction": "transitive:present:normal:single"
+  },
+  {
+    "id": "gl-d94f85dbff8df5230849a9f3d872c03c",
+    "text": "Dagelijks heeft het kind de geduldige oma bezocht.",
+    "level": "2F",
+    "topic": "pv",
+    "construction": "transitive:perfect:inversion:single"
+  },
+  {
+    "id": "gl-4807c4015ad58dcb40a0141bdcf6c7c9",
+    "text": "De leraar heeft de student het oude schrift gegeven terwijl de student praatte.",
+    "level": "3F",
+    "topic": "pv",
+    "construction": "ditransitive:perfect:normal:terwijl"
+  },
+  {
+    "id": "gl-8759b204e8eb66d656ec612479ebd5fd",
+    "text": "De docent bekeek de foto.",
+    "level": "1F",
+    "topic": "lv",
+    "construction": "transitive:past:normal:single"
+  },
+  {
+    "id": "gl-0713277fcc338ca6734f222a64861b7f",
+    "text": "Heb jij de behulpzame docent ontmoet?",
+    "level": "2F",
+    "topic": "lv",
+    "construction": "transitive:perfect:question:single"
+  },
+  {
+    "id": "gl-f69d7d1c620532d5edaf6039ccc21b12",
+    "text": "Jij hebt de leerling het grote boek getoond en de leerling heeft het boek gelezen.",
+    "level": "3F",
+    "topic": "lv",
+    "construction": "ditransitive:perfect:normal:coordination"
+  },
+  {
+    "id": "gl-8864e5f8414a5cfd82ae01527438412d",
+    "text": "De leraar leent de leerling het dikke schrift.",
+    "level": "1F",
+    "topic": "mv",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-b6eaf8bb24a4ce1f6f0ff08ef5aa1a93",
+    "text": "Vanmiddag toon jij de student het zwarte schrift.",
+    "level": "2F",
+    "topic": "mv",
+    "construction": "ditransitive:present:inversion:single"
+  },
+  {
+    "id": "gl-f103ce85e7cdb9e5aba6d9fb2620088d",
+    "text": "De docent wil de leerling het eenvoudige boek tonen nadat de docent het boek heeft gepakt.",
+    "level": "3F",
+    "topic": "mv",
+    "construction": "ditransitive:modal:normal:nadat"
+  },
+  {
+    "id": "gl-46f1595409fc2068acef5a0fb4f5a97c",
+    "text": "Jij praat.",
+    "level": "1F",
+    "topic": "wg",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-e4e6294533b6ac6c17e338fa16e190b6",
+    "text": "Straks wil de leerling de vriendelijke docent volgen.",
+    "level": "2F",
+    "topic": "wg",
+    "construction": "transitive:modal:inversion:single"
+  },
+  {
+    "id": "gl-ecb0d56c4b6ad769c732398d988f5039",
+    "text": "Ik heb gewerkt terwijl de timmerman mij hielp.",
+    "level": "3F",
+    "topic": "wg",
+    "construction": "intransitive:perfect:normal:terwijl"
+  },
+  {
+    "id": "gl-717a8b1a375119072653fb2103ebd0cd",
+    "text": "Ik praatte.",
+    "level": "1F",
+    "topic": "zn",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-4723b459d49689c7fa844c4d2aa3a810",
+    "text": "Wil ik de vriendelijke docent zien?",
+    "level": "2F",
+    "topic": "zn",
+    "construction": "transitive:modal:question:single"
+  },
+  {
+    "id": "gl-817287b21430616b9f9ea7f921cb08b2",
+    "text": "Nadat de timmerman de monteurs het schone werktuig heeft gebracht, hebben de monteurs gewerkt.",
+    "level": "3F",
+    "topic": "zn",
+    "construction": "intransitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-e5f55c7655bf2d8824fc600990b3f04b",
+    "text": "Jij toonde de leerling het boek.",
+    "level": "1F",
+    "topic": "lw",
+    "construction": "ditransitive:past:normal:single"
+  },
+  {
+    "id": "gl-7e116945814bed53388bbf91b0b41c5a",
+    "text": "Stuur ik de ouder de korte brief?",
+    "level": "2F",
+    "topic": "lw",
+    "construction": "ditransitive:present:question:single"
+  },
+  {
+    "id": "gl-3aeee6bc921ea862dceea102ba4094c7",
+    "text": "De plant is gegroeid en de tuinman heeft de plant verzorgd.",
+    "level": "3F",
+    "topic": "lw",
+    "construction": "intransitive:perfect:normal:coordination"
+  },
+  {
+    "id": "gl-07af19962fdcd096ce6199d5897f5da9",
+    "text": "De vriendelijke leerling tekende de tafel.",
+    "level": "1F",
+    "topic": "bn",
+    "construction": "transitive:past:normal:single"
+  },
+  {
+    "id": "gl-efa299fc4eff54ba8f0efbad1d7ed7ac",
+    "text": "Stuurde de docent de ouder de kleine brief?",
+    "level": "2F",
+    "topic": "bn",
+    "construction": "ditransitive:past:question:single"
+  },
+  {
+    "id": "gl-1792dc6df0c169f4954daef827af754d",
+    "text": "Het kind wil de gezonde boterham eten nadat de moeder de boterham heeft bereid.",
+    "level": "3F",
+    "topic": "bn",
+    "construction": "transitive:modal:normal:nadat"
+  },
+  {
+    "id": "gl-05c877591c20e41a49d7698f4b72f07b",
+    "text": "Jij bracht de leerling het schrift.",
+    "level": "1F",
+    "topic": "vn",
+    "construction": "ditransitive:past:normal:single"
+  },
+  {
+    "id": "gl-e9f545c2759eea1ef65c1db77a114de3",
+    "text": "Heb ik de jongen het rode cadeau geschonken?",
+    "level": "2F",
+    "topic": "vn",
+    "construction": "ditransitive:perfect:question:single"
+  },
+  {
+    "id": "gl-b8e6f5aac7e6fae803d7ebcaa380eb8a",
+    "text": "Nadat de student het heldere artikel heeft gelezen, wil hij het artikel herlezen.",
+    "level": "3F",
+    "topic": "vn",
+    "construction": "transitive:modal:normal:nadat-first"
+  },
+  {
+    "id": "gl-27d5aa99f001883cb63f21f3dca694fa",
+    "text": "Ik toon de student het mooie schrift.",
+    "level": "1F",
+    "topic": "og",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-80fff96949c4d19d48f22d89d8a2c654",
+    "text": "Jij hebt de student het zwarte schrift gegeven.",
+    "level": "2F",
+    "topic": "og",
+    "construction": "ditransitive:perfect:normal:single"
+  },
+  {
+    "id": "gl-4a14050c427c9ca704647fb1a8afb989",
+    "text": "De behulpzame tuinman wil de gezonde plant verzorgen terwijl de plant groeit.",
+    "level": "3F",
+    "topic": "og",
+    "construction": "transitive:modal:normal:terwijl"
+  },
+  {
+    "id": "gl-7cb349bf383e68e0711389dab6fdf0bb",
+    "text": "Jij lacht.",
+    "level": "1F",
+    "topic": "pv",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-a07f4b8da0b3acead77adee0a387c228",
+    "text": "Gisteren heeft de leraar de leerling het rode schrift gegeven.",
+    "level": "2F",
+    "topic": "pv",
+    "construction": "ditransitive:perfect:inversion:single"
+  },
+  {
+    "id": "gl-1f496158f6f574236c5d8792313fa863",
+    "text": "Het kind wil de verse boterham eten en het kind wil praten.",
+    "level": "3F",
+    "topic": "pv",
+    "construction": "transitive:modal:normal:coordination"
+  },
+  {
+    "id": "gl-b2f0fa18427c52e063cf4071e3e1dbaf",
+    "text": "De leerling leest het artikel.",
+    "level": "1F",
+    "topic": "lv",
+    "construction": "transitive:present:normal:single"
+  },
+  {
+    "id": "gl-62bceec4975518a249f291871d00b5f2",
+    "text": "De behulpzame docent wil de ouder de ingewikkelde uitnodiging sturen.",
+    "level": "2F",
+    "topic": "lv",
+    "construction": "ditransitive:modal:normal:single"
+  },
+  {
+    "id": "gl-1617133098928d48d6229599e12e8bd5",
+    "text": "Nadat jij het interessante schrift hebt gepakt, wil jij de student het schrift geven.",
+    "level": "3F",
+    "topic": "lv",
+    "construction": "ditransitive:modal:normal:nadat-first"
+  },
+  {
+    "id": "gl-1ed9f4b3dd38bbe368f438c7e044373a",
+    "text": "De docent toonde de student het boek.",
+    "level": "1F",
+    "topic": "mv",
+    "construction": "ditransitive:past:normal:single"
+  },
+  {
+    "id": "gl-913d87927a9f8889e888bb19e1614569",
+    "text": "Wil de vriendelijke leraar de student het zwarte schrift geven?",
+    "level": "2F",
+    "topic": "mv",
+    "construction": "ditransitive:modal:question:single"
+  },
+  {
+    "id": "gl-047cb12876990947756498312cae1414",
+    "text": "Ik wil de student het paarse schrift geven en de student wil het schrift bekijken.",
+    "level": "3F",
+    "topic": "mv",
+    "construction": "ditransitive:modal:normal:coordination"
+  },
+  {
+    "id": "gl-afa6beca0d6b34aa1ef09815db875df8",
+    "text": "De boom groeide.",
+    "level": "1F",
+    "topic": "wg",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-f2414ae7d85f60e90c171c73da1e4cbc",
+    "text": "Vanmiddag praat de docent.",
+    "level": "2F",
+    "topic": "wg",
+    "construction": "intransitive:present:inversion:single"
+  },
+  {
+    "id": "gl-153edcb173bc83548407fc8f81c56ba9",
+    "text": "De monteurs willen werken nadat de timmerman de monteurs het bruine werktuig heeft gebracht.",
+    "level": "3F",
+    "topic": "wg",
+    "construction": "intransitive:modal:normal:nadat"
+  },
+  {
+    "id": "gl-2cc7d7525e7a0fb96eb60f2d028e673f",
+    "text": "Ik leen de student het schrift.",
+    "level": "1F",
+    "topic": "zn",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-3c9adabe76d2661a6c7d5fe9b8d82dae",
+    "text": "Lach ik?",
+    "level": "2F",
+    "topic": "zn",
+    "construction": "intransitive:present:question:single"
+  },
+  {
+    "id": "gl-6144b3b3ea597b8091cb20d9ca55bdea",
+    "text": "De speler wil rennen terwijl de trainer de speler volgt.",
+    "level": "3F",
+    "topic": "zn",
+    "construction": "intransitive:modal:normal:terwijl"
+  },
+  {
+    "id": "gl-f23f04c9b3f08e3c76465c54ff339f3a",
+    "text": "De jongen lacht.",
+    "level": "1F",
+    "topic": "lw",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-7ac07674dd9deb46decebf6d028ce10c",
+    "text": "Dagelijks zong het vriendelijke kind.",
+    "level": "2F",
+    "topic": "lw",
+    "construction": "intransitive:past:inversion:single"
+  },
+  {
+    "id": "gl-821ebffddf6821444731e6412bd6a961",
+    "text": "Nadat de timmerman de monteur het grijze werktuig heeft gebracht, wil de monteur werken.",
+    "level": "3F",
+    "topic": "lw",
+    "construction": "intransitive:modal:normal:nadat-first"
+  },
+  {
+    "id": "gl-c714fdf57a3799537f9d69d73ada3d49",
+    "text": "De jongen droeg de bruine jas.",
+    "level": "1F",
+    "topic": "bn",
+    "construction": "transitive:past:normal:single"
+  },
+  {
+    "id": "gl-d18ce797efd89096864aa8e169a2477d",
+    "text": "Vandaag hebben de geduldige leerlingen gepraat.",
+    "level": "2F",
+    "topic": "bn",
+    "construction": "intransitive:perfect:inversion:single"
+  },
+  {
+    "id": "gl-c5c23b689bbef427da6e1362428729a5",
+    "text": "De geduldige speler wil rennen en hij wil wandelen.",
+    "level": "3F",
+    "topic": "bn",
+    "construction": "intransitive:modal:normal:coordination"
+  },
+  {
+    "id": "gl-ea8a5457e407378cc7f500e45a8dc742",
+    "text": "Ik verkoop de tas.",
+    "level": "1F",
+    "topic": "vn",
+    "construction": "transitive:present:normal:single"
+  },
+  {
+    "id": "gl-8b346432c12d2cce610b3efdd28f7e02",
+    "text": "Ik wil spelen.",
+    "level": "2F",
+    "topic": "vn",
+    "construction": "intransitive:modal:normal:single"
+  },
+  {
+    "id": "gl-82436e67fcc7ed22af75942a9293690c",
+    "text": "Ik wil de student het roze schrift geven terwijl de student praat.",
+    "level": "3F",
+    "topic": "vn",
+    "construction": "ditransitive:modal:normal:terwijl"
+  },
+  {
+    "id": "gl-e1019c991d6f5c363b2aa0daa8444e82",
+    "text": "De plant groeide.",
+    "level": "1F",
+    "topic": "og",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-039338cfde76f777e12c35e20c0292dd",
+    "text": "Werkten de monteurs?",
+    "level": "2F",
+    "topic": "og",
+    "construction": "intransitive:past:question:single"
+  },
+  {
+    "id": "gl-2eb9ca590bb76e6579bb2a384912aeec",
+    "text": "De vriendelijke monteurs hebben gewerkt nadat de timmerman de monteurs het bijzondere werktuig heeft gebracht.",
+    "level": "3F",
+    "topic": "og",
+    "construction": "intransitive:perfect:normal:nadat"
+  },
+  {
+    "id": "gl-4560440fbf9645c82de3e23ff02121bf",
+    "text": "De docent geeft de student het schrift.",
+    "level": "1F",
+    "topic": "pv",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-c882b3dade806c1fb9dbedbe6847dec0",
+    "text": "Het kind heeft gezongen.",
+    "level": "2F",
+    "topic": "pv",
+    "construction": "intransitive:perfect:normal:single"
+  },
+  {
+    "id": "gl-e75c73c59e45b86e05530823b6dbaa8c",
+    "text": "Nadat de monteur mij heeft gebeld, heb ik de monteur geholpen.",
+    "level": "3F",
+    "topic": "pv",
+    "construction": "transitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-cba04570ace4df125d2d5ed39391cbb3",
+    "text": "Ik gaf de leerling het schrift.",
+    "level": "1F",
+    "topic": "lv",
+    "construction": "ditransitive:past:normal:single"
+  },
+  {
+    "id": "gl-00155dedcc98f3fc20126c71d9bca63d",
+    "text": "Het vriendelijke meisje wil de vuile jas dragen.",
+    "level": "2F",
+    "topic": "lv",
+    "construction": "transitive:modal:normal:single"
+  },
+  {
+    "id": "gl-675f9e6b452e2d4677f8e8f40d41a900",
+    "text": "Ik heb de vuile auto gerepareerd en ik heb de auto gecontroleerd.",
+    "level": "3F",
+    "topic": "lv",
+    "construction": "transitive:perfect:normal:coordination"
+  },
+  {
+    "id": "gl-328db6dfc5d376ed88d2500322420d66",
+    "text": "De docent toont de leerling het schrift.",
+    "level": "1F",
+    "topic": "mv",
+    "construction": "ditransitive:present:normal:single"
+  },
+  {
+    "id": "gl-b64389971839a0f76636ce38957264dd",
+    "text": "Overmorgen wil de docent de student het grote boek tonen.",
+    "level": "2F",
+    "topic": "mv",
+    "construction": "ditransitive:modal:inversion:single"
+  },
+  {
+    "id": "gl-f22f13afc8f424f7f69223c2ab9d4671",
+    "text": "Nadat ik het witte boek heb gepakt, heb ik de leerling het boek getoond.",
+    "level": "3F",
+    "topic": "mv",
+    "construction": "ditransitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-259cbfbbb5ba8fbe64e494a5ba739ab8",
+    "text": "De monteur werkte.",
+    "level": "1F",
+    "topic": "wg",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-7b2707cf3f382d835c8de8dd176ef954",
+    "text": "Heeft het kind geslapen?",
+    "level": "2F",
+    "topic": "wg",
+    "construction": "intransitive:perfect:question:single"
+  },
+  {
+    "id": "gl-38c8c70c46fecde532a6a434b244fbe1",
+    "text": "De opa heeft het kind het beschadigde cadeau geschonken terwijl het kind lachte.",
+    "level": "3F",
+    "topic": "wg",
+    "construction": "ditransitive:perfect:normal:terwijl"
+  },
+  {
+    "id": "gl-83d945b0492cf7eda9bcb55e911e992b",
+    "text": "De vriendelijke vader eet de pannenkoek.",
+    "level": "1F",
+    "topic": "zn",
+    "construction": "transitive:present:normal:single"
+  },
+  {
+    "id": "gl-b213c0dc6682c835f7916290cd6a119a",
+    "text": "Wil het kind dansen?",
+    "level": "2F",
+    "topic": "zn",
+    "construction": "intransitive:modal:question:single"
+  },
+  {
+    "id": "gl-7275f91a5c048393dd0a492f27cb3310",
+    "text": "De opa heeft het kind het kleine cadeau geschonken en het kind heeft de opa bedankt.",
+    "level": "3F",
+    "topic": "zn",
+    "construction": "ditransitive:perfect:normal:coordination"
+  },
+  {
+    "id": "gl-298e07c002de425b8c6811149928e092",
+    "text": "De moeder wandelt.",
+    "level": "1F",
+    "topic": "lw",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-ec0158dde4cea78590689835886be232",
+    "text": "Morgen wil het behulpzame meisje slapen.",
+    "level": "2F",
+    "topic": "lw",
+    "construction": "intransitive:modal:inversion:single"
+  },
+  {
+    "id": "gl-d6bdec07f219a819c33c347094b35a5f",
+    "text": "De monteur heeft gewerkt nadat de timmerman de monteur het grijze werktuig heeft gebracht.",
+    "level": "3F",
+    "topic": "lw",
+    "construction": "intransitive:perfect:normal:nadat"
+  },
+  {
+    "id": "gl-1da1bad75275dcd85827656573f07845",
+    "text": "De vader kocht de grote tas.",
+    "level": "1F",
+    "topic": "bn",
+    "construction": "transitive:past:normal:single"
+  },
+  {
+    "id": "gl-043538764b3c9ba2a1afb0bffe9b1c49",
+    "text": "Ondervroeg jij de geduldige chauffeur?",
+    "level": "2F",
+    "topic": "bn",
+    "construction": "transitive:past:question:single"
+  },
+  {
+    "id": "gl-2ae4539099353a77e667d63890ea5e3e",
+    "text": "Nadat de tuinman de grote plant heeft geplant, is de plant gegroeid.",
+    "level": "3F",
+    "topic": "bn",
+    "construction": "intransitive:perfect:normal:nadat-first"
+  },
+  {
+    "id": "gl-279b8ff9123bb0850c89ac350643b791",
+    "text": "Ik zing.",
+    "level": "1F",
+    "topic": "vn",
+    "construction": "intransitive:present:normal:single"
+  },
+  {
+    "id": "gl-4bcb0996eb1ced76b0cc4374f426fe8c",
+    "text": "Ik heb de paarse sleutel gevonden.",
+    "level": "2F",
+    "topic": "vn",
+    "construction": "transitive:perfect:normal:single"
+  },
+  {
+    "id": "gl-219ef9f24d8e0fcb6ea4e67dea5a212e",
+    "text": "Nadat de student het ingewikkelde artikel heeft gelezen, wil hij het artikel herlezen.",
+    "level": "3F",
+    "topic": "vn",
+    "construction": "transitive:modal:normal:nadat-first"
+  },
+  {
+    "id": "gl-77d3e6be95f22206db97dd42eb4e6caf",
+    "text": "Jij lachte.",
+    "level": "1F",
+    "topic": "og",
+    "construction": "intransitive:past:normal:single"
+  },
+  {
+    "id": "gl-343437fb7e275ae4d4aeec9b4dbb0e9b",
+    "text": "Regelmatig heeft de trainer de geduldige speler gewaarschuwd.",
+    "level": "2F",
+    "topic": "og",
+    "construction": "transitive:perfect:inversion:single"
+  },
+  {
+    "id": "gl-010e50e67f6c39608a940835876eec3c",
+    "text": "De spelers hebben gerend terwijl de trainer de spelers volgde.",
+    "level": "3F",
+    "topic": "og",
+    "construction": "intransitive:perfect:normal:terwijl"
+  },
+  {
+    "id": "gl-7d965c79f7f8cb4412dd3f8b59fb2fbf",
+    "text": "De jongen draagt de rugzak.",
+    "level": "1F",
+    "topic": "pv",
+    "construction": "transitive:present:normal:single"
+  }
+]

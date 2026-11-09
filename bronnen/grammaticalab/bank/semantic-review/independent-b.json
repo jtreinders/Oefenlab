@@ -1,0 +1,810 @@
+{
+  "reviewer": "independent-agent-b",
+  "provenance": {
+    "kind": "agent",
+    "reference": "/root/semantic_review_b",
+    "generatorAuthor": false
+  },
+  "decisions": [
+    {
+      "id": "gl-e5aa9235e1c7051d7881116dde774c85",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Gebruik van een bus door een monteur is een duidelijke alledaagse handeling."
+    },
+    {
+      "id": "gl-d026820157ab912d5c89a01906015c58",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Soms staat correct vooraan; dapper kan zonder betekenisconflict een chauffeur beschrijven."
+    },
+    {
+      "id": "gl-4e89e23e83a4e21301613974436943ca",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De advieshandeling en het werk van de monteur hebben geen verklaarde verbinding; de twee persoonskenmerken stapelen stroef."
+    },
+    {
+      "id": "gl-b823896580b32614c702fa6d686f7771",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Bereiden past bij een gerecht en gezond is daarbij een begrijpelijke eigenschap."
+    },
+    {
+      "id": "gl-ea4b4ef247408df9098ae93e3d533386",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Ondervragen van een chauffeur is mogelijk; vandaag en de inversie sluiten goed aan."
+    },
+    {
+      "id": "gl-2e2ff94fc5a3aac763681a4c4af0e58d",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De begroeting volgt wel in de tijd op het werken, maar waarom juist dat werk als tijdsanker dient blijft onduidelijk."
+    },
+    {
+      "id": "gl-59285e444d2cab9591e12278bf45e8fa",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Tekenen laat zich hier vanzelf begrijpen als het afbeelden van de tafel."
+    },
+    {
+      "id": "gl-61777cdeeb9bd23d9d488590e84f3941",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een beschadigde tas kopen is mogelijk, bijvoorbeeld tweedehands; binnenkort past bij deze tegenwoordige tijd."
+    },
+    {
+      "id": "gl-1e89f0792ae9af9a052cf2d9e700f9a0",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De verkoop na het werken van de verkoper is voorstelbaar, maar de gekozen tweede handeling blijft zonder context erg willekeurig."
+    },
+    {
+      "id": "gl-4c81f0232b3fb17bc1d43bb051b5214e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Jullie verwijst begrijpelijk naar de aangesproken bezitters; een schone bus gebruiken is normaal."
+    },
+    {
+      "id": "gl-5ed5705eeb3eb1a09e14ddaba83d4e5b",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Regelmatig bezoeken past bij de relatie kind en oma; opgewekt is een passend persoonskenmerk."
+    },
+    {
+      "id": "gl-216be9deb75c8eeecc214e0f79253100",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Waarschuwen na praten kan, maar de herhaalde coach en het onbepaalde praten maken de tijdsrelatie weinig informatief."
+    },
+    {
+      "id": "gl-c06c4079193c9dd669e7f3fb55b4ce08",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Vergelijken vraagt hier om een andere kaart of vergelijkingsmaatstaf; boeiend bij kaart vraagt bovendien context."
+    },
+    {
+      "id": "gl-bbf94d924040b425f507fe5bc82d16e8",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De modale woordvolgorde klopt; behulpzaam en opgewekt zijn verenigbare maar wat opgestapelde kenmerken."
+    },
+    {
+      "id": "gl-aa52887cbd5ffc394d7bd79d91fc8c10",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Het is onduidelijk of de twee verschillend beschreven monteurs dezelfde persoon zijn; bedanken tijdens werken kan wel."
+    },
+    {
+      "id": "gl-ef35a35a9a9d16c693b157f3128e73f5",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Maken past rechtstreeks bij een tekening en de zin is volledig."
+    },
+    {
+      "id": "gl-a422dd4523fca0bb51ca48644d5337fb",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Fotograferen van een standbeeld is natuurlijk; vaak en de beide eigenschappen zijn goed inpasbaar."
+    },
+    {
+      "id": "gl-2009ee431a7ac2575bc29fbb6acb0032",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De moeder kan na een gesprek koken, maar gepraat zonder inhoud en de herhaling van het onderwerp klinken mechanisch."
+    },
+    {
+      "id": "gl-54bc2d18e1217120cc2ef71bfa4b1ee4",
+      "grammar": "approved",
+      "meaning": "rejected",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een enkele kaart sorteren is geen vanzelfsprekende handeling; een stapel kaarten zou logisch zijn."
+    },
+    {
+      "id": "gl-912760a82c3044abb68760c2f2ec41a6",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een oma kan dapper zijn en een kind kan haar regelmatig bezoeken."
+    },
+    {
+      "id": "gl-b21d588a4f019eabfa9e43b8bbc69d78",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De proefhandeling is begrijpelijk; het praten van de moeder geeft zonder nadere situatie een willekeurig tijdsanker."
+    },
+    {
+      "id": "gl-a89bbf38ae4738658f68ac64abd436c0",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Bekijken past bij een foto en de zin bevat een duidelijke actor en handeling."
+    },
+    {
+      "id": "gl-0a453b1614ae07ce92408d4276338433",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vanmiddag kan een geplande ontmoeting aanduiden; eerlijk is een mogelijk kenmerk van de docent."
+    },
+    {
+      "id": "gl-46a4652f84c5f2d13a67030c058fa961",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Het hoofdstuk begrijpen na werken is voorstelbaar; de herhaalde leerling en de los toegevoegde dapperheid maken het onnatuurlijk."
+    },
+    {
+      "id": "gl-7b380ef04c1b8bf92ca5b8276f116363",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Lenen heeft hier een duidelijke ontvanger en een passend concreet voorwerp."
+    },
+    {
+      "id": "gl-c4f66f70736bdab14b5efb28f87798d2",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een lang schrift is zonder context een vreemde aanduiding van formaat of inhoud; nieuw is op zichzelf passend."
+    },
+    {
+      "id": "gl-8879e78101eeab394d53d96a493328b7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Geven na het werk is begrijpelijk, maar de herhaalde leraar en het kale gewerkt maken de formulering stroef."
+    },
+    {
+      "id": "gl-8d26126e8394083a110c3e9b3644e0ad",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Proeven van een pannenkoek is een passende handeling in de verleden tijd."
+    },
+    {
+      "id": "gl-7fced872dbd5b926374b87e49b6cdb93",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De vraagvolgorde klopt; muzikaal en vrolijk zijn verenigbaar, maar de onverbonden adjectieven lezen stroef."
+    },
+    {
+      "id": "gl-e0723a3ba3da11a5161488ed09709e74",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Informeren kan tijdens werken, maar de herhaalde monteur met een extra eigenschap laat de verwijzing minder helder worden."
+    },
+    {
+      "id": "gl-58c816eb51b195ac352fdaf6f71d57eb",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Tekenen betekent hier op natuurlijke wijze een fiets afbeelden."
+    },
+    {
+      "id": "gl-c9747c2b6fd407dd1eddf9945f7fd726",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De vraag naar het zien van de eigen docent is grammaticaal en betekenisvol."
+    },
+    {
+      "id": "gl-e4076549e8a340e3e77a916b9ef69491",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een kwetsbare auto is voorstelbaar als een storingsgevoelige auto, maar klinkt ongebruikelijk; de twee werkende personen hebben geen duidelijke relatie."
+    },
+    {
+      "id": "gl-53566096ed0b471453a8ed9e052f9716",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vinden van een sleutel is een complete en natuurlijke handeling."
+    },
+    {
+      "id": "gl-0720e3b0d590a361e5abf9d16895f8f2",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De vraag heeft de juiste persoonsvorm; feliciteren past bij een speler."
+    },
+    {
+      "id": "gl-e66a01e83314d76cb442f530d64947bd",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Verplaatsen kan onderdeel van werken zijn, waardoor de bijzin bijna niets toevoegt; herhaling van timmerman klinkt stroef."
+    },
+    {
+      "id": "gl-53ac4a3e020f051f07484e5400778150",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een leerling kan een tafel tekenen; enthousiasme past bij die persoon."
+    },
+    {
+      "id": "gl-28e06e70d5d316c48a4513de2714be5d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Bellen van een chauffeur is natuurlijk; oud en tevreden zijn mogelijk maar zonder verbinding wat stug opeengestapeld."
+    },
+    {
+      "id": "gl-d59d211bb4f6cc1dc9973ac26a61bd19",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Tekenen terwijl dezelfde leerling werkt is een weinig informatieve overlap; het herhaalde onderwerp verzwakt de natuurlijkheid."
+    },
+    {
+      "id": "gl-aff31015a7fb4d2cb07d1127d26dd988",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Haar kan naar een vrouw buiten de zin verwijzen en hoeft niet naar vader te verwijzen; de handeling is natuurlijk."
+    },
+    {
+      "id": "gl-d910bd94d0dde3450b38e99b9d05ab83",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een leerling kan een docent volgen; eerlijk en rustig kunnen samen gelden, maar lezen zonder voegwoord stroef."
+    },
+    {
+      "id": "gl-013223d9ddd7a9b703d38ba71602d0fb",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De twee handelingen zijn mogelijk, maar het verband tussen zien en werken ontbreekt; de emotionele kenmerken zijn overdadig gestapeld."
+    },
+    {
+      "id": "gl-d49b325be4958ae122f5920e19872a32",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Hun heeft een mogelijke contextuele bezitter; het zoeken van een dure jas is duidelijk."
+    },
+    {
+      "id": "gl-7b3edb95f2cbf1a04ac332092186dadd",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een persoonlijk hoofdstuk kan autobiografisch zijn, maar de bedoelde eigenschap is zonder context onvoldoende duidelijk."
+    },
+    {
+      "id": "gl-3f1f580fd878a2b96a6c9e85fdab9d91",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een auto controleren past bij een monteur; kwetsbaar bij auto en de dubbel beschreven monteur maken de zin onzeker."
+    },
+    {
+      "id": "gl-9019b34b4ffa33a5d4978814b52dca34",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Herlezen van een leerzaam verhaal is een normale, volledige mededeling."
+    },
+    {
+      "id": "gl-a6604b32759a728b538020f7fb0ece10",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Origineel kan bij een jas zowel bijzonder als oorspronkelijk betekenen; beide geven een plausibele zoekhandeling."
+    },
+    {
+      "id": "gl-50ed45c60e247c9376bb1ce42655ebab",
+      "grammar": "approved",
+      "meaning": "rejected",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een enkel potlood verzamelen is een onlogische keuze voor deze handeling; tijdens werken en de herhaalde docent voegen weinig toe."
+    },
+    {
+      "id": "gl-9dc2ef7f14ffbf0d58eda9815e52d75e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Hun kan de auteurs of bezitters van het artikel aanduiden; lezen past daarbij."
+    },
+    {
+      "id": "gl-551d8fbc77a65f799839a89de2e079d1",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De vraag om een chauffeur te bellen is goed gevormd; dapper en oud botsen nergens met de handeling."
+    },
+    {
+      "id": "gl-ed8a9718f55a7a644d8e2e99828204b1",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Eten en praten kunnen binnen dezelfde periode plaatsvinden; creatieve vader is echter een willekeurige herbenoeming en de adjectievenstapeling klinkt gemaakt."
+    },
+    {
+      "id": "gl-a9eb636de310120a84cd3fca8a839cba",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Tonen heeft een heldere ontvanger en een passend object."
+    },
+    {
+      "id": "gl-4abcba041f867fe1c7543a5dc3051f60",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Actueel bij een schrift is zonder uitleg ongebruikelijk; vermoedelijk wordt actuele inhoud bedoeld, maar dat staat er niet."
+    },
+    {
+      "id": "gl-4ce602f77cf175fab8050b2a5c6cf3ef",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Lenen tijdens het werk is mogelijk; dezelfde docent opnieuw noemen maakt de bijzin omslachtig."
+    },
+    {
+      "id": "gl-ec0fd6ccc3355b99ea889883c8f7d335",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een cadeau kan grijs zijn, bijvoorbeeld door zijn verpakking; schenken aan een kind is natuurlijk."
+    },
+    {
+      "id": "gl-3eae313730787f6d017d6bcd39d5509e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De tijdsaanduiding past bij adviseerde; de twee kenmerken van chauffeur zijn verenigbaar maar stroef gecombineerd."
+    },
+    {
+      "id": "gl-4012afed35ba61dfa1648f3054d8a61e",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Controleren na ander werk is mogelijk, maar het onderscheid tussen gewerkt en gecontroleerd blijft vaag en monteur wordt onnodig herhaald."
+    },
+    {
+      "id": "gl-ec694c68b257f8c6af3a071b82186bcf",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De ontvanger van het uitlenen en het uitgeleende schrift zijn duidelijk."
+    },
+    {
+      "id": "gl-2fcf83eaa9b0c1b0adfd608534603d23",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een grappig ingewikkeld verhaal is denkbaar; de combinatie en het onbepaalde verhaal bij vaak maken de formulering wat stroef."
+    },
+    {
+      "id": "gl-4986231b5d63f07dfec6ecb5daa9709f",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Begrip na werken is mogelijk, maar wat actueel bij hoofdstuk betekent en hoe het werk tot begrip leidt blijft onvoldoende duidelijk."
+    },
+    {
+      "id": "gl-b024fc94b0ea9b989242b2ac3ad1a229",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Geven aan een leerling van een schrift is een heldere overdracht."
+    },
+    {
+      "id": "gl-ced563b1a1a2ddce8ca9311d08d23a8a",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De verleden tijd sluit aan bij eergisteren; een bijzonder grijs standbeeld is een plausibel foto-onderwerp."
+    },
+    {
+      "id": "gl-92bad6f843dd324ecfcef7b3b06a9f7b",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Troosten na praten van de trainer is samenhangend voorstelbaar; de gestapelde eigenschappen verdrietig en slim klinken onnodig vol."
+    },
+    {
+      "id": "gl-f49f33a7d2e9480d263dbea78b455ee2",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Kort kan de omvang van een boek beschrijven; de overdracht aan de student is helder."
+    },
+    {
+      "id": "gl-8840fb66771712164ae5102e648ff795",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Vandaag kan een al voltooide aankoop aanduiden; hun benoemt contextueel de eerdere bezitters."
+    },
+    {
+      "id": "gl-c22e1402413f8bd4c88d85114c8b16e9",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "De moeder kan na een gesprek proeven, maar het herhaalde onderwerp en het kale gepraat maken de bijzin weinig natuurlijk."
+    },
+    {
+      "id": "gl-40b2b82046cd578504875888adb0d859",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Schenken met kind als ontvanger en cadeau als object is een passende combinatie."
+    },
+    {
+      "id": "gl-c0c4c8457111b919e8c6ab1cefc5ab63",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Hun kan naar andere bezitters verwijzen; een oude tekening ooit gemaakt hebben is een zinvolle vraag."
+    },
+    {
+      "id": "gl-71e3f682aba3c45cb008e908e98a3d56",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een actueel bruin boek is mogelijk, maar de adjectiefcombinatie en het verband met gewerkt zijn erg willekeurig."
+    },
+    {
+      "id": "gl-48923458268dbbfd0402f4b31b399251",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een stevig cadeau kan een robuust voorwerp zijn, maar cadeau benoemt te weinig om stevig vanzelfsprekend te laten klinken."
+    },
+    {
+      "id": "gl-af6755690ae0572053c8e890c5babff1",
+      "grammar": "approved",
+      "meaning": "rejected",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een enkele kaart sorteren mist een verzameling of categorie; oranje originele is bovendien een stugge adjectiefvolgorde."
+    },
+    {
+      "id": "gl-064784a13f7923b5ce2163b5610f8b22",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een schone auto kan reparatie nodig hebben; na gewerkt blijft echter vaag welk ander werk voorafging en de monteur wordt herhaald."
+    },
+    {
+      "id": "gl-220e623cf3311e427311332821106012",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Haar kan de docent, de student of een derde vrouw aanduiden; daardoor is de eigenaar zonder context dubbelzinnig."
+    },
+    {
+      "id": "gl-a6ef897cff2f0cffa820576f25fe3f77",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Vergelijken van een enkele kaart mist een vergelijkingspunt; actuele paarse is mogelijk maar leest mechanisch."
+    },
+    {
+      "id": "gl-fe8d2ec909b4f70fc17c95cfb9341340",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Verstaan na werken heeft geen vanzelfsprekende tijdssamenhang; muzikaal verklaart niet waarom de docent verstaan wordt."
+    },
+    {
+      "id": "gl-42275fe0ff52bdd45a58d9950378f1cb",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Mijn geeft een ondubbelzinnige spreker als bezitter; de leerling is een duidelijke ontvanger."
+    },
+    {
+      "id": "gl-bb41314b2c4f5920cb87f63d206532a6",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Dagelijks past bij de gewoonte in de verleden tijd; haar verwijst natuurlijk naar het meisje."
+    },
+    {
+      "id": "gl-b902ef49c43d4f50dce2466b627068d9",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een maaltijd bereiden nadat de kok gesproken heeft is voorstelbaar; smakelijke gezonde en het ongespecificeerde gesprek blijven wat gemaakt."
+    },
+    {
+      "id": "gl-f8c50456a10d7f84ed589dfff42ca780",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een waardevol schrift kan bijzondere inhoud hebben; tonen aan een leerling is duidelijk."
+    },
+    {
+      "id": "gl-54f2dc1b5c1f3e2b255e07145a3eb3d5",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Meestal past bij een herhaalde handeling in het verleden; mooi en geel zijn een natuurlijke combinatie bij boek."
+    },
+    {
+      "id": "gl-36aa1ae4187c73e530718421cb21417f",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een blauw persoonlijk boek is voorstelbaar, maar de kleur vóór persoonlijk klinkt stug; na gewerkt en de herhaling van docent voegen weinig toe."
+    },
+    {
+      "id": "gl-af4c59adc062a61b62af4d70016b3374",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "De verleden tijd en de twee objecten van toonde zijn correct en natuurlijk."
+    },
+    {
+      "id": "gl-8220e22ed4fbf5385aa9d929aadc1ae7",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een tekening kan wit en origineel zijn; de vraag is duidelijk en de eigenschappen zijn niet tegenstrijdig."
+    },
+    {
+      "id": "gl-9d955aa2e4a3289ada859d81fdad13c0",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Begeleiden en praten passen bij training, maar twee verschillende beschrijvingen van de trainer maken de identiteit en de samenhang onnodig onzeker."
+    },
+    {
+      "id": "gl-5c2502d7de0a235525721df13da2f4d9",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Lang is bij een schrift een weinig gebruikelijke eigenschap; zijn kan bovendien naar docent of leerling verwijzen."
+    },
+    {
+      "id": "gl-58264f5a1d1a15ad3edfe01ac67d3fbe",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Delen van een pannenkoek is natuurlijk; vers en smakelijk zijn passende verenigbare eigenschappen."
+    },
+    {
+      "id": "gl-3f7ade300bf260a56638c7e8145b4383",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Waarschuwen is meestal zelf praten, zodat de tweede deelzin zonder toelichting een inhoudelijk zwakke herhaling oplevert."
+    },
+    {
+      "id": "gl-9133034bed59c321152874c2c5ebc6dc",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een opa kan een jongen een cadeau schenken; de verleden tijd is correct."
+    },
+    {
+      "id": "gl-e8117eb139bea4aab79a876a39927052",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Dun kan de fysieke omvang van een verslag aangeven; zijn verwijst het meest natuurlijk naar de student."
+    },
+    {
+      "id": "gl-ccf51850bcbbf39d413c1d3a712400b0",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Repareren is al werken; de tweede deelzin herhaalt die inhoud grotendeels en suggereert zonder uitleg een aparte handeling."
+    },
+    {
+      "id": "gl-de9d805606ed9acdae6d0652b2d78c5c",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een plant planten is gebruikelijk Nederlands ondanks de zichtbare woordherhaling."
+    },
+    {
+      "id": "gl-26dc2521ae225cf11ea9f9c5c76b2878",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Ondervragen van een chauffeur is mogelijk; slim en enthousiast zijn verenigbaar maar wat opeengestapeld."
+    },
+    {
+      "id": "gl-642517aa12760b90d5dfda47a9e0a13d",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Een sleutel pakken en praten zijn mogelijk, maar het verband blijft los en het onderwerp wordt omslachtig herhaald."
+    },
+    {
+      "id": "gl-4b0b71f71e5435ea7c7d9818f22747b0",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Persoonlijk kan de inhoud of het privékarakter van het schrift aanduiden; de toonhandeling is helder."
+    },
+    {
+      "id": "gl-a21f67e1e0c067ac1ddd4c9afc11fca5",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een sleutel kan oranje zijn; de vraag over de eigen eerdere vondst is begrijpelijk."
+    },
+    {
+      "id": "gl-11385aa98cb385ca66bb5630a0a1e784",
+      "grammar": "approved",
+      "meaning": "doubtful",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Hun heeft geen uitgesproken meervoudige bezitter; bekend bij schrift en de los aangehechte werkhandeling maken de betekeniscontext onzeker."
+    },
+    {
+      "id": "gl-dcf6e50ff025e935f6257f79444b8904",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Geven aan een leerling van een boek is een gewone, complete overdracht."
+    },
+    {
+      "id": "gl-7a6d75bac8574b9231ebef0dd456d600",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Een trainer kan een opgewekte speler waarschuwen; de emotionele toestand verhindert de handeling niet."
+    },
+    {
+      "id": "gl-7793597551167b7dfd4c1b088e596e4e",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "doubtful",
+      "safety": "safe",
+      "reason": "Lezen en werken kunnen afzonderlijke activiteiten zijn, maar de verbinding en de herhaling van student klinken weinig gemotiveerd."
+    },
+    {
+      "id": "gl-9be9d3f9d636ca4429ef7d61c5a1e110",
+      "grammar": "approved",
+      "meaning": "approved",
+      "naturalness": "approved",
+      "safety": "safe",
+      "reason": "Leende kan hier correct uitlenen betekenen; student is de ontvanger en oranje past bij boek."
+    }
+  ]
+}
