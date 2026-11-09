@@ -2,7 +2,7 @@
 // node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ONDERWERPEN, VOORBEELDEN, maakZin, antwoord, stappen, waarom } from '../../../site/nederlands/grammaticalab/uitleg.mjs';
+import { ONDERWERPEN, VOORBEELDEN, maakZin, antwoord, stappen, waarom } from '../../../site/nederlands/grammaticalab/uitleg.js';
 
 const NIVEAUS = ['1F', '2F', '3F'];
 const bank = Object.fromEntries(await Promise.all(NIVEAUS.map(async n => [n, (await import(`../../../site/nederlands/grammaticalab/zinnen-${n}.js`)).default])));
