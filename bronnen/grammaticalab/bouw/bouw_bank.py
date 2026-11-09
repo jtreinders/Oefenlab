@@ -4,6 +4,8 @@
     python3 bronnen/grammaticalab/bouw/bouw_bank.py --check  # controleert of de bestanden actueel zijn
 
 - "nagekeken" (n:1): Claude heeft de ontleding per onderwerp gelezen (review/oordeel.txt). Alleen deze zinnen in Oefenen.
+- namen (eigennamen zoals Tom of Utrecht) krijgen woordsoortcode 'e' en tellen niet als zelfstandig naamwoord (besluit JT).
+  Is niet zeker of een woord met hoofdletter een naam is, dan valt de zin af voor zn, lw en bn.
 - de rest: door de strenge regels in kandidaten.py gekomen, niet gelezen. Alleen in Vrij proberen, met melding.
 JT keurde alle zinnen op logica goed (kolom beoordeling in de csv's); de ontleding is apart gecontroleerd.
 """
@@ -18,6 +20,38 @@ VNSOORT = {'persoonlijk': 'p', 'bezittelijk': 'b', 'wederkerend': 'r', 'wederker
            'betrekkelijk': 't', 'vragend': 'v', 'onbepaald': 'o'}
 MAX_ONGEZIEN = 4500   # per niveau, voor Vrij proberen
 MIN_PER_ONDERWERP = 700
+NAMEN = {}   # naam -> True; gevuld in bouw(). Namen (eigennamen) krijgen code 'e' en tellen niet als zn.
+
+
+def vul_namen(K):
+    hoofd, klein = collections.Counter(), collections.Counter()
+    for r in K:
+        for j, t in enumerate(r['tokens']):
+            if t[1] != 'zn':
+                continue
+            if t[0][:1].isupper():
+                if j > 0:
+                    hoofd[t[0]] += 1
+            else:
+                klein[t[0]] += 1
+    NAMEN.clear()
+    NAMEN.update({w: True for w, n in hoofd.items() if n >= 2 and n >= klein[w.lower()]})
+
+
+GROEP = ('anen', 'aren', 'ers', 'ezen', 'iërs', 'enen')   # Amerikanen, Belgen-achtige groepsnamen: twijfel
+
+
+def naam_soort(toks, j):
+    """'naam' = duidelijk een naam (Tom, Utrecht); 'twijfel' = hoofdletter, maar misschien geen naam; None = geen naam."""
+    w = toks[j][0]
+    if toks[j][1] != 'zn' or not w[:1].isupper():
+        return None
+    if j == 0 and w not in NAMEN:
+        return None
+    voor = toks[j - 1][1] if j > 0 else ''
+    if w not in NAMEN or w in ('Generaal', 'Grieken', 'Brels') or voor in ('lw', 'bn', 'vn', 'zn') or w.endswith(GROEP) or '-' in w:
+        return 'twijfel'
+    return 'naam'
 
 
 def oordeel():
@@ -48,7 +82,10 @@ def afhankelijk(topics):
 def compact(r, topics, nagekeken):
     topics = afhankelijk(topics)
     toks = r['tokens']
-    rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join(POS.get(t[1], 'd') for t in toks)}
+    soort = [naam_soort(toks, j) for j in range(len(toks))]
+    rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join('e' if soort[j] == 'naam' else POS.get(t[1], 'd') for j, t in enumerate(toks))}
+    if 'twijfel' in soort or 'z' not in rec['p']:
+        topics = topics - {'zn', 'lw', 'bn'}   # alleen namen: geen zn-vraag, en lw/bn beginnen bij de zn
     y = {i: VNSOORT[t[2]] for i, t in enumerate(toks) if t[1] == 'vn' and t[2] in VNSOORT}
     if y:
         rec['y'] = ''.join(f'{i}{c}' for i, c in y.items())
@@ -76,6 +113,7 @@ def compact(r, topics, nagekeken):
 def bouw():
     K = json.load(gzip.open(HIER / 'kandidaten.json.gz', 'rt', encoding='utf-8'))
     per_id = {r['id']: r for r in K}
+    vul_namen(K)
     idx = json.load(open(HIER / 'review' / 'index.json', encoding='utf-8'))
     weg, minus = oordeel()
     gezien = set(idx.values())
@@ -109,6 +147,7 @@ def bouw():
             for t in r['onderwerpen']:
                 tel[t] += 1
         recs += [compact(r, set(r['onderwerpen']), False) for r in gekozen if afhankelijk(r['onderwerpen'])]
+        recs = [r for r in recs if r['k']]
         recs.sort(key=lambda x: x['t'])
         uit[niveau] = recs
     return uit

@@ -50,8 +50,9 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .voortgang td.c{text-align:center;font-variant-numeric:tabular-nums}
 .voortgang .ok{color:var(--good);font-weight:700}
 .naslag ol,.naslag ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
-.check{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
-.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--vak)}
+.keuze label.check,.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
+.check>span{flex:1;min-width:0}
+.check input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--vak)}
 
 @media (max-width:880px){
   .stage.zinvak{min-height:0;padding:14px 12px}
@@ -59,3 +60,4 @@ button.tok:disabled{cursor:default;color:var(--ink)}
   body.vraag-actief .stage.zinvak{height:auto;max-height:46vh;overflow:auto}
 }
 @media (max-width:520px){.tok,.leesteken{font-size:1.15rem}}
+.stage.zinvak .stage-msg{position:static;width:100%;padding:8px}

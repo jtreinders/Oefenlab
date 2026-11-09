@@ -20,6 +20,8 @@ test('elke zin is intern consistent', () => {
     if (k.includes('lv')) assert.ok(Array.isArray(s.l) && geldig(s.l) && !s.l.some(i => s.o.includes(i) || s.w.includes(i)), `lv: ${r.t}`);
     if (k.includes('mv')) assert.ok(Array.isArray(s.m) && geldig(s.m) && !s.m.some(i => s.l.includes(i)), `mv: ${r.t}`);
     for (const d of ['zn', 'lw', 'bn', 'vn']) if (k.includes(d)) assert.ok(antwoord(s, d).length, `${d} leeg: ${r.t}`);
+    // namen tellen niet als zn (besluit JT): geen woord met hoofdletter midden in de zin als zn-antwoord
+    if (k.includes('zn')) assert.ok(!antwoord(s, 'zn').some(i => i > 0 && /^\p{Lu}/u.test(s.t[i])), `naam als zn: ${r.t}`);
     // afhankelijkheid: lv vraagt eerst gezegde en onderwerp
     if (k.includes('lv')) assert.ok(k.includes('og') && k.includes('wg'));
     if (k.includes('mv')) assert.ok(k.includes('lv'));

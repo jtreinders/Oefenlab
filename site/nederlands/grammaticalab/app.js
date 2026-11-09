@@ -16,9 +16,10 @@ const ROLNAAM = { pv: 'persoonsvorm', wg: 'werkwoordelijk gezegde', og: 'onderwe
   zn: 'zelfstandig naamwoord', lw: 'lidwoord', bn: 'bijvoeglijk naamwoord', vn: 'voornaamwoord', ww: 'werkwoord' };
 
 // ---------- toestand ----------
-const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: true },
+const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: false },
   uitleg: { onderwerp: 'zn', vb: 0, stap: 0 }, voortgang: {}, gezien: [], ronde: { oefen: null, vrij: null } });
 let S = Object.assign(standaard(), lees('staat', {}));
+S.vrij = { ...S.vrij, ongezien: false };   // ongeziene zinnen staan bij elk bezoek eerst uit
 for (const k of ['oefen', 'vrij', 'uitleg']) S[k] = Object.assign(standaard()[k], S[k]);
 S.ronde = Object.assign({ oefen: null, vrij: null }, S.ronde);
 const tabUitUrl = new URLSearchParams(location.search).get('tab');
@@ -100,6 +101,12 @@ function render() {
   opslaan();
   if (focusId && document.getElementById(focusId) && document.activeElement === document.body) document.getElementById(focusId).focus();
 }
+// Keuzelijst: eerst het menu sluiten (blur), dan pas opnieuw tekenen. Anders blijft op een iPhone het menu open staan.
+function kiesUit(e, zet) {
+  const id = e.target.id;
+  zet(); e.target.blur();
+  setTimeout(() => { render(); const nw = document.getElementById(id); if (nw && !matchMedia('(pointer: coarse)').matches) nw.focus(); }, 0);
+}
 function scoreRegel() {
   const R = S.ronde[S.tab];
   $('#score').textContent = R && !R.klaar && S.tab !== 'uitleg' && R.res.length
@@ -130,7 +137,7 @@ function renderOefen() {
     <table class="voortgang"><thead><tr><th>Onderwerp</th>${NIVEAUS.map(n => `<th class="c">${n}</th>`).join('')}</tr></thead><tbody>
     ${ONDERWERPEN.map(x => `<tr><td>${x.naam}</td>${NIVEAUS.map(n => { const p = vg[`${x.id}:${n}`]; return `<td class="c">${p?.gehaald ? '<span class="ok">✓ gehaald</span>' : p ? `${p.best} van ${RONDE}` : '–'}</td>`; }).join('')}</tr>`).join('')}
     </tbody></table><p class="small">Gehaald = 8 van de 10 zinnen zonder fout. Je voortgang blijft in deze browser.${opslagWerkt ? '' : ' <b>Let op: deze browser bewaart niets. Je voortgang verdwijnt als je de pagina sluit.</b>'}</p></section>`;
-  $('#o-ond').onchange = e => { S.oefen.onderwerp = e.target.value; render(); };
+  $('#o-ond').onchange = e => kiesUit(e, () => { S.oefen.onderwerp = e.target.value; });
   $('#o-niv').querySelectorAll('button').forEach(b => b.onclick = () => { S.oefen.niveau = b.dataset.niv; render(); $(`#o-niv [data-niv="${b.dataset.niv}"]`)?.focus(); });
   $('#o-start').onclick = () => start('oefen');
   $('#o-demo').onclick = () => startDemo();
@@ -354,7 +361,7 @@ function renderVrij() {
       <label class="check"><input type="checkbox" id="v-ongezien" ${c.ongezien ? 'checked' : ''}><span>Ook nieuwe zinnen die nog niet zijn nagekeken<br><span class="small">Daarin kan af en toe een fout zitten. Meld die dan.</span></span></label></div>
     <div class="actions"><button type="button" class="btn" id="v-start">Start</button></div>
     <p class="small" id="v-info"></p></section>`;
-  $('#v-ond').onchange = e => { c.onderwerp = e.target.value; render(); };
+  $('#v-ond').onchange = e => kiesUit(e, () => { c.onderwerp = e.target.value; });
   $('#v-niv').querySelectorAll('button').forEach(b => b.onclick = () => { c.niveau = b.dataset.niv; render(); $(`#v-niv [data-niv="${b.dataset.niv}"]`)?.focus(); });
   $('#v-aantal').onchange = e => { c.aantal = +e.target.value; opslaan(); };
   $('#v-ongezien').onchange = e => { c.ongezien = e.target.checked; opslaan(); };
@@ -376,7 +383,7 @@ function renderUitleg() {
     <section class="card naslag"><h2>Zo herken je het</h2><ol>${o.stappen.map(x => `<li>${x}</li>`).join('')}</ol>
       <h3>Let op</h3><ul>${o.letop.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Oefen ${o.naam.toLowerCase()} →</button></div></section>`;
-  $('#u-ond').onchange = e => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; render(); };
+  $('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; });
   document.querySelectorAll('[data-vb]').forEach(b => b.onclick = () => { stopSpeel(); u.vb = +b.dataset.vb; u.stap = 0; render(); $(`[data-vb="${u.vb}"]`)?.focus(); });
   bindWalk(st, () => u.stap, v => { u.stap = v; });
   $('#u-oefen').onclick = () => { S.oefen.onderwerp = o.id; S.ronde.oefen = null; demo = null; kiesTab('oefen'); };
