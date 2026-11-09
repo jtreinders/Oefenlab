@@ -1,0 +1,75 @@
+1F.76	Hij vertelt ons nooit iets. | O=Hij | WG=vertelt | LV=iets | MV=ons | vn=Hij,ons,iets
+1F.77	Dat doet mij niets. | O=Dat | WG=doet | LV=niets | MV=mij
+1F.78	Dat zegt me niets. | O=Dat | WG=zegt | LV=niets | MV=me
+1F.79	Dat deed me niet veel. | O=Dat | WG=deed | LV=veel | MV=me
+1F.80	Ik wil een nieuwe hond. | O=Ik | WG=wil | LV=een nieuwe hond | zn=hond | lw=een | bn=nieuwe | vn=Ik
+1F.81	We hadden een moeilijke tijd. | O=We | WG=hadden | LV=een moeilijke tijd | zn=tijd | lw=een | bn=moeilijke | vn=We
+1F.82	Hij nam een groot risico. | O=Hij | WG=nam | LV=een groot risico | zn=risico | lw=een | bn=groot | vn=Hij
+1F.83	Hij bezit een groot stuk grond. | O=Hij | WG=bezit | LV=een groot stuk grond | zn=stuk,grond | lw=een | bn=groot | vn=Hij
+1F.84	Ik zoek een bepaald product. | O=Ik | WG=zoek | LV=een bepaald product | zn=product | lw=een | bn=bepaald | vn=Ik
+1F.85	Robert hoorde een raar geluid achter zich. | O=Robert | WG=hoorde | LV=een raar geluid | zn=Robert,geluid | lw=een | bn=raar | vn=zich
+1F.86	Ik zag een vreselijk ongeluk. | O=Ik | WG=zag | LV=een vreselijk ongeluk | zn=ongeluk | lw=een | bn=vreselijk | vn=Ik
+1F.87	Ik las de oude documenten. | O=Ik | WG=las | LV=de oude documenten | zn=documenten | lw=de | bn=oude | vn=Ik
+1F.88	Hij schrijft een lange brief. | O=Hij | WG=schrijft | LV=een lange brief | zn=brief | lw=een | bn=lange | vn=Hij
+1F.89	Hij begrijpt de moderne technologie niet. | O=Hij | WG=begrijpt | LV=de moderne technologie | zn=technologie | lw=de | bn=moderne | vn=Hij
+1F.90	Ze kende een mogelijke oplossing. | O=Ze | WG=kende | LV=een mogelijke oplossing | zn=oplossing | lw=een | bn=mogelijke | vn=Ze
+1F.91	Hij bedacht een goede oplossing. | O=Hij | WG=bedacht | LV=een goede oplossing | zn=oplossing | lw=een | bn=goede | vn=Hij
+1F.92	We vonden de goede plek. | O=We | WG=vonden | LV=de goede plek | zn=plek | lw=de | bn=goede | vn=We
+1F.93	Ik koop een nieuwe auto. | O=Ik | WG=koop | LV=een nieuwe auto | zn=auto | lw=een | bn=nieuwe | vn=Ik
+1F.94	Je maakte een juiste beslissing. | O=Je | WG=maakte | LV=een juiste beslissing | zn=beslissing | lw=een | bn=juiste | vn=Je
+1F.95	Ik breng jullie naar een veilige plek. | O=Ik | WG=breng | LV=jullie | zn=plek | lw=een | bn=veilige | vn=Ik,jullie
+1F.96	Ik kreeg een paar nieuwe schoenen. | O=Ik | WG=kreeg | LV=een paar nieuwe schoenen | zn=paar,schoenen | lw=een | bn=nieuwe | vn=Ik
+1F.97	Ze bedacht een goede oplossing. | O=Ze | WG=bedacht | LV=een goede oplossing | zn=oplossing | lw=een | bn=goede | vn=Ze
+1F.98	Hij draagt altijd een blauw shirt. | O=Hij | WG=draagt | LV=een blauw shirt | zn=shirt | lw=een | bn=blauw | vn=Hij
+1F.99	We hadden een goed gesprek. | O=We | WG=hadden | LV=een goed gesprek | zn=gesprek | lw=een | bn=goed | vn=We
+1F.100	Ik bezocht Parijs een lange tijd geleden. | O=Ik | WG=bezocht | LV=Parijs | zn=Parijs,tijd | lw=een | bn=lange | vn=Ik
+1F.101	Ik wilde een oudere broer. | O=Ik | WG=wilde | LV=een oudere broer | zn=broer | lw=een | bn=oudere | vn=Ik
+1F.102	Hij nam een belangrijk besluit. | O=Hij | WG=nam | LV=een belangrijk besluit | zn=besluit | lw=een | bn=belangrijk | vn=Hij
+1F.103	U stelt de juiste vragen. | O=U | WG=stelt | LV=de juiste vragen | zn=vragen | lw=de | bn=juiste | vn=U
+1F.104	We geven een klein feestje vanavond. | O=We | WG=geven | LV=een klein feestje | zn=feestje | lw=een | bn=klein | vn=We
+1F.105	Ik leer een nieuwe taal. | O=Ik | WG=leer | LV=een nieuwe taal | zn=taal | lw=een | bn=nieuwe | vn=Ik
+1F.106	Ik zie dit als een goede optie. | O=Ik | WG=zie | LV=dit | zn=optie | lw=een | bn=goede | vn=Ik,dit
+1F.107	Een goed woord kost niets. | O=Een goed woord | WG=kost | LV=niets | zn=woord | lw=Een | bn=goed | vn=niets
+1F.108	Deze actie haalde de nationale pers. | O=Deze actie | WG=haalde | LV=de nationale pers. | zn=actie,pers. | lw=de | bn=nationale | vn=Deze
+1F.109	Hij houdt hem voor een eerlijk man. | O=Hij | WG=houdt | LV=hem | zn=man | lw=een | bn=eerlijk | vn=Hij,hem
+1F.110	Een nieuw jaar brengt altijd hoop. | O=Een nieuw jaar | WG=brengt | LV=hoop | zn=jaar,hoop | lw=Een | bn=nieuw
+1F.111	Tom werkt de hele tijd. | O=Tom | WG=werkt | LV=de hele tijd | zn=Tom,tijd | lw=de | bn=hele
+1F.112	Mannen praten de hele tijd over vrouwen. | O=Mannen | WG=praten | LV=de hele tijd | zn=Mannen,tijd,vrouwen | lw=de | bn=hele
+1F.113	Tom koos het verkeerde pad. | O=Tom | WG=koos | LV=het verkeerde pad | zn=Tom,pad | lw=het | bn=verkeerde
+1F.114	Slecht nieuws doet de snelle ronde. | O=Slecht nieuws | WG=doet | LV=de snelle ronde | zn=nieuws,ronde | lw=de | bn=Slecht,snelle
+1F.115	Tom draagt een leren jack. | O=Tom | WG=draagt | LV=een leren jack | zn=Tom,jack | lw=een | bn=leren
+1F.116	Veel Europeanen kennen het moderne Japan niet. | O=Veel Europeanen | WG=kennen | LV=het moderne Japan | zn=Europeanen,Japan | lw=het | bn=moderne
+1F.117	Veel mensen willen een goede partner. | O=Veel mensen | WG=willen | LV=een goede partner | zn=mensen,partner | lw=een | bn=goede
+1F.118	De grote vis eet de kleine vis. | O=De grote vis | WG=eet | LV=de kleine vis | zn=vis,vis | lw=De,de | bn=grote,kleine
+1F.119	Een vriendelijk gezicht brengt overal licht. | O=Een vriendelijk gezicht | WG=brengt | LV=licht | zn=gezicht,licht | lw=Een | bn=vriendelijk
+1F.120	De zwarte hond ziet de witte kat. | O=De zwarte hond | WG=ziet | LV=de witte kat | zn=hond,kat | lw=De,de | bn=zwarte,witte
+1F.121	Heerenveen kende een goede start. | O=Heerenveen | WG=kende | LV=een goede start | zn=Heerenveen,start | lw=een | bn=goede
+1F.122	Het stel leidde een gelukkig leven. | O=Het stel | WG=leidde | LV=een gelukkig leven | zn=stel,leven | lw=Het,een | bn=gelukkig
+1F.123	Dat weet een klein kind. | O=Dat | WG=weet | LV=een klein kind | lw=een | bn=klein
+1F.124	Dat gebeurt de hele tijd. | O=Dat | WG=gebeurt | LV=de hele tijd | lw=de | bn=hele
+1F.125	We vragen niet echt geld. | O=We | WG=vragen | LV=echt geld | zn=geld | bn=echt | vn=We
+1F.126	Niemand kent zijn echte naam. | O=Niemand | WG=kent | LV=zijn echte naam | zn=naam | bn=echte | vn=Niemand,zijn
+1F.127	Ik ken verschillende goocheltrucs. | O=Ik | WG=ken | LV=verschillende goocheltrucs | zn=goocheltrucs | bn=verschillende | vn=Ik
+1F.128	Ik ken zijn echte naam niet. | O=Ik | WG=ken | LV=zijn echte naam | zn=naam | bn=echte | vn=Ik,zijn
+1F.129	Ik doe niet graag half werk. | O=Ik | WG=doe | LV=half werk | zn=werk | bn=half | vn=Ik
+1F.130	Moderne kunst betekent niets voor mij. | O=Moderne kunst | WG=betekent | LV=niets | zn=kunst | bn=Moderne | vn=niets,mij
+1F.131	Ik haal goede cijfers. | O=Ik | WG=haal | LV=goede cijfers | zn=cijfers | bn=goede | vn=Ik
+1F.132	Ik ontmoet graag nieuwe mensen. | O=Ik | WG=ontmoet | LV=nieuwe mensen | zn=mensen | bn=nieuwe | vn=Ik
+1F.133	Ik verkoop online kleding. | O=Ik | WG=verkoop | LV=online kleding | zn=kleding | bn=online | vn=Ik
+1F.134	Ik wilde rode schoenen. | O=Ik | WG=wilde | LV=rode schoenen | zn=schoenen | bn=rode | vn=Ik
+1F.135	Ik leer graag oude talen. | O=Ik | WG=leer | LV=oude talen | zn=talen | bn=oude | vn=Ik
+1F.136	Ik lees korte verhalen. | O=Ik | WG=lees | LV=korte verhalen | zn=verhalen | bn=korte | vn=Ik
+1F.137	Ik mis mijn kleine zus. | O=Ik | WG=mis | LV=mijn kleine zus | zn=zus | bn=kleine | vn=Ik,mijn
+1F.138	Ik voelde zijn sterke handen. | O=Ik | WG=voelde | LV=zijn sterke handen | zn=handen | bn=sterke | vn=Ik,zijn
+1F.139	Ik leer twee vreemde talen. | O=Ik | WG=leer | LV=twee vreemde talen | zn=talen | bn=vreemde | vn=Ik
+1F.140	U spreekt goed Engels. | O=U | WG=spreekt | LV=goed Engels | zn=Engels | bn=goed | vn=U
+1F.141	Ze doen fantastisch werk. | O=Ze | WG=doen | LV=fantastisch werk | zn=werk | bn=fantastisch | vn=Ze
+1F.142	Ik leer graag nieuwe dingen. | O=Ik | WG=leer | LV=nieuwe dingen | zn=dingen | bn=nieuwe | vn=Ik
+1F.143	Ik verloor mijn hele familie. | O=Ik | WG=verloor | LV=mijn hele familie | zn=familie | bn=hele | vn=Ik,mijn
+1F.144	Ik begrijp deze nieuwe regels niet. | O=Ik | WG=begrijp | LV=deze nieuwe regels | zn=regels | bn=nieuwe | vn=Ik,deze
+1F.145	Ze verdient goed geld. | O=Ze | WG=verdient | LV=goed geld | zn=geld | bn=goed | vn=Ze
+1F.146	Ik bezoek niet graag grote steden. | O=Ik | WG=bezoek | LV=grote steden | zn=steden | bn=grote | vn=Ik
+1F.147	Ze draagt mooie kleren. | O=Ze | WG=draagt | LV=mooie kleren | zn=kleren | bn=mooie | vn=Ze
+1F.148	Ik wist dat al sinds lange tijd. | O=Ik | WG=wist | LV=dat | zn=tijd | bn=lange
+1F.149	Grote vissen eten kleine vissen. | O=Grote vissen | WG=eten | LV=kleine vissen | zn=vissen,vissen | bn=Grote,kleine
+1F.150	We doen geen halve zaken. | O=We | WG=doen | LV=geen halve zaken | zn=zaken | bn=halve

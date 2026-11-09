@@ -1,0 +1,75 @@
+1F.1	Hij gaf mij een goede raad. | O=Hij | WG=gaf | LV=een goede raad | MV=mij | zn=raad | lw=een | bn=goede | vn=Hij,mij
+1F.2	Ik wens u een goede nacht. | O=Ik | WG=wens | LV=een goede nacht | MV=u | zn=nacht | lw=een | bn=goede | vn=Ik,u
+1F.3	Ik wens je een fijne verjaardag. | O=Ik | WG=wens | LV=een fijne verjaardag | MV=je | zn=verjaardag | lw=een | bn=fijne | vn=Ik,je
+1F.4	Tom vertelde me een grappig verhaal. | O=Tom | WG=vertelde | LV=een grappig verhaal | MV=me | zn=Tom,verhaal | lw=een | bn=grappig | vn=me
+1F.5	Tom vertelde ons een vreemd verhaal. | O=Tom | WG=vertelde | LV=een vreemd verhaal | MV=ons | zn=Tom,verhaal | lw=een | bn=vreemd | vn=ons
+1F.6	Ik wens u een goede reis. | O=Ik | WG=wens | LV=een goede reis | MV=u | zn=reis | lw=een | bn=goede | vn=Ik,u
+1F.7	Ze gaf hem een harde trap. | O=Ze | WG=gaf | LV=een harde trap | MV=hem | zn=trap | lw=een | bn=harde | vn=Ze,hem
+1F.8	Ik wens je een goede morgen. | O=Ik | WG=wens | LV=een goede morgen | MV=je | zn=morgen | lw=een | bn=goede | vn=Ik,je
+1F.9	Ik gaf haar mijn hele hart. | O=Ik | WG=gaf | LV=mijn hele hart | MV=haar | zn=hart | bn=hele | vn=Ik,haar,mijn
+1F.10	Hij gaf haar een boek. | O=Hij | WG=gaf | LV=een boek | MV=haar | zn=boek | lw=een | vn=Hij,haar
+1F.11	Ze brengt me het nieuws. | O=Ze | WG=brengt | LV=het nieuws | MV=me | zn=nieuws | lw=het | vn=Ze,me
+1F.12	Ik geef u morgen het geld. | O=Ik | WG=geef | LV=het geld | MV=u | zn=geld | lw=het | vn=Ik,u
+1F.13	Hij schrijft mij iedere week een brief. | O=Hij | WG=schrijft | LV=een brief | MV=mij | zn=week,brief | lw=een | vn=Hij,mij,iedere
+1F.14	Het tijdschrift doet mij niets. | O=Het tijdschrift | WG=doet | LV=niets | MV=mij | zn=tijdschrift | lw=Het | vn=mij,niets
+1F.15	De hond bracht hem zijn krant. | O=De hond | WG=bracht | LV=zijn krant | MV=hem | zn=hond,krant | lw=De | vn=hem,zijn
+1F.16	Toms moeder vertelde hem een verhaal. | O=Toms moeder | WG=vertelde | LV=een verhaal | MV=hem | zn=Toms,moeder,verhaal | lw=een | vn=hem
+1F.17	Ik vertelde je de waarheid. | O=Ik | WG=vertelde | LV=de waarheid | MV=je | zn=waarheid | lw=de | vn=Ik,je
+1F.18	Ik vertel je de rest morgen. | O=Ik | WG=vertel | LV=de rest | MV=je | zn=rest | lw=de | vn=Ik,je
+1F.19	Maria schreef me een brief. | O=Maria | WG=schreef | LV=een brief | MV=me | zn=Maria,brief | lw=een | vn=me
+1F.20	Ze bracht mij een kop thee. | O=Ze | WG=bracht | LV=een kop thee | MV=mij | zn=kop,thee | lw=een | vn=Ze,mij
+1F.21	We maken het vrouwen moeilijk. | O=We | WG=maken | LV=het | MV=vrouwen | zn=vrouwen | vn=We,het
+1F.22	Ik vraag je dezelfde vraag. | O=Ik | WG=vraag | LV=dezelfde vraag | MV=je | zn=vraag | vn=Ik,je,dezelfde
+1F.23	Tom vertelt me niets. | O=Tom | WG=vertelt | LV=niets | MV=me | zn=Tom | vn=me,niets
+1F.24	Pétain stuurt Estienne een brief. | O=Pétain | WG=stuurt | LV=een brief | MV=Estienne | zn=Pétain,Estienne,brief | lw=een
+1F.25	Tom stelde me allerlei vragen. | O=Tom | WG=stelde | LV=allerlei vragen | MV=me | zn=Tom,vragen | vn=me,allerlei
+1F.26	Iedereen had een goed jaar. | O=Iedereen | WG=had | LV=een goed jaar | zn=jaar | lw=een | bn=goed | vn=Iedereen
+1F.27	Hij heeft een goede naam. | O=Hij | WG=heeft | LV=een goede naam | zn=naam | lw=een | bn=goede | vn=Hij
+1F.28	Je hebt zo een mooi huis. | O=Je | WG=hebt | LV=een mooi huis | zn=huis | lw=een | bn=mooi | vn=Je
+1F.29	Jullie hebben een mooi huis. | O=Jullie | WG=hebben | LV=een mooi huis | zn=huis | lw=een | bn=mooi | vn=Jullie
+1F.30	Ik heb een groot huis. | O=Ik | WG=heb | LV=een groot huis | zn=huis | lw=een | bn=groot | vn=Ik
+1F.31	We hadden samen een goede tijd. | O=We | WG=hadden | LV=een goede tijd | zn=tijd | lw=een | bn=goede | vn=We
+1F.32	Ze hebben een groot huis. | O=Ze | WG=hebben | LV=een groot huis | zn=huis | lw=een | bn=groot | vn=Ze
+1F.33	Hij heeft een grote familie. | O=Hij | WG=heeft | LV=een grote familie | zn=familie | lw=een | bn=grote | vn=Hij
+1F.34	Ik werk de hele dag. | O=Ik | WG=werk | LV=de hele dag | zn=dag | lw=de | bn=hele | vn=Ik
+1F.35	Ik denk de hele tijd aan je. | O=Ik | WG=denk | LV=de hele tijd | zn=tijd | lw=de | bn=hele | vn=Ik,je
+1F.36	We hadden een goede dag. | O=We | WG=hadden | LV=een goede dag | zn=dag | lw=een | bn=goede | vn=We
+1F.37	U heeft een mooi huis. | O=U | WG=heeft | LV=een mooi huis | zn=huis | lw=een | bn=mooi | vn=U
+1F.38	Ik denk de hele tijd aan jullie. | O=Ik | WG=denk | LV=de hele tijd | zn=tijd | lw=de | bn=hele | vn=Ik,jullie
+1F.39	We hebben een goed huis. | O=We | WG=hebben | LV=een goed huis | zn=huis | lw=een | bn=goed | vn=We
+1F.40	Je hebt een mooi huis. | O=Je | WG=hebt | LV=een mooi huis | zn=huis | lw=een | bn=mooi | vn=Je
+1F.41	Ik heb een grote familie. | O=Ik | WG=heb | LV=een grote familie | zn=familie | lw=een | bn=grote | vn=Ik
+1F.42	Ik zei het je toch. | O=Ik | WG=zei | LV=het | MV=je | vn=Ik,het,je
+1F.43	Zij heeft een nieuwe auto. | O=Zij | WG=heeft | LV=een nieuwe auto | zn=auto | lw=een | bn=nieuwe | vn=Zij
+1F.44	Ik heb nu een beter idee. | O=Ik | WG=heb | LV=een beter idee | zn=idee | lw=een | bn=beter | vn=Ik
+1F.45	We hebben een prachtig land. | O=We | WG=hebben | LV=een prachtig land | zn=land | lw=een | bn=prachtig | vn=We
+1F.46	Ik heb een nieuwe vriend. | O=Ik | WG=heb | LV=een nieuwe vriend | zn=vriend | lw=een | bn=nieuwe | vn=Ik
+1F.47	Ik zoek een oude man. | O=Ik | WG=zoek | LV=een oude man | zn=man | lw=een | bn=oude | vn=Ik
+1F.48	Hij wil een rode auto. | O=Hij | WG=wil | LV=een rode auto | zn=auto | lw=een | bn=rode | vn=Hij
+1F.49	Je hebt een mooie stem. | O=Je | WG=hebt | LV=een mooie stem | zn=stem | lw=een | bn=mooie | vn=Je
+1F.50	We praten de hele tijd. | O=We | WG=praten | LV=de hele tijd | zn=tijd | lw=de | bn=hele | vn=We
+1F.51	Jullie vormen een prachtig team. | O=Jullie | WG=vormen | LV=een prachtig team | zn=team | lw=een | bn=prachtig | vn=Jullie
+1F.52	Ze denkt de hele tijd aan hem. | O=Ze | WG=denkt | LV=de hele tijd | zn=tijd | lw=de | bn=hele | vn=Ze,hem
+1F.53	Je hebt een prachtige stem. | O=Je | WG=hebt | LV=een prachtige stem | zn=stem | lw=een | bn=prachtige | vn=Je
+1F.54	Ik weet het juiste antwoord. | O=Ik | WG=weet | LV=het juiste antwoord | zn=antwoord | lw=het | bn=juiste | vn=Ik
+1F.55	Ik vind het een mooi verhaal. | O=Ik | WG=vind | LV=een mooi verhaal | zn=verhaal | lw=een | bn=mooi | vn=Ik,het
+1F.56	Ze had een mooie vrouw. | O=Ze | WG=had | LV=een mooie vrouw | zn=vrouw | lw=een | bn=mooie | vn=Ze
+1F.57	Hij had een gelukkig leven. | O=Hij | WG=had | LV=een gelukkig leven | zn=leven | lw=een | bn=gelukkig | vn=Hij
+1F.58	Ik wil een nieuwe auto. | O=Ik | WG=wil | LV=een nieuwe auto | zn=auto | lw=een | bn=nieuwe | vn=Ik
+1F.59	Hij had een nieuw idee. | O=Hij | WG=had | LV=een nieuw idee | zn=idee | lw=een | bn=nieuw | vn=Hij
+1F.60	Ik maakte een goede keuze. | O=Ik | WG=maakte | LV=een goede keuze | zn=keuze | lw=een | bn=goede | vn=Ik
+1F.61	Ik ken het hele verhaal. | O=Ik | WG=ken | LV=het hele verhaal | zn=verhaal | lw=het | bn=hele | vn=Ik
+1F.62	Zelfs een klein kind kent zijn naam. | O=Zelfs een klein kind | WG=kent | LV=zijn naam | zn=kind,naam | lw=een | bn=klein | vn=zijn
+1F.63	Hij wil een nieuwe auto. | O=Hij | WG=wil | LV=een nieuwe auto | zn=auto | lw=een | bn=nieuwe | vn=Hij
+1F.64	Hij werkt de hele nacht. | O=Hij | WG=werkt | LV=de hele nacht | zn=nacht | lw=de | bn=hele | vn=Hij
+1F.65	Ik vind drie jaar een lange tijd. | O=Ik | WG=vind | LV=een lange tijd | zn=jaar,tijd | lw=een | bn=lange | vn=Ik
+1F.66	Ik vraag je hetzelfde. | O=Ik | WG=vraag | LV=hetzelfde | MV=je | vn=Ik,je
+1F.67	Het geeft deze kinderen hoop. | O=Het | WG=geeft | LV=hoop | MV=deze kinderen | vn=Het,deze
+1F.68	Ik geef het je morgen weer. | O=Ik | WG=geef | LV=het | MV=je | vn=Ik,het,je
+1F.69	Hij nam per ongeluk de verkeerde trein. | O=Hij | WG=nam | LV=de verkeerde trein | zn=ongeluk,trein | lw=de | bn=verkeerde | vn=Hij
+1F.70	Ik verkoop een nieuwe auto. | O=Ik | WG=verkoop | LV=een nieuwe auto | zn=auto | lw=een | bn=nieuwe | vn=Ik
+1F.71	Ze stelde een goede vraag. | O=Ze | WG=stelde | LV=een goede vraag | zn=vraag | lw=een | bn=goede | vn=Ze
+1F.72	Ze maakt een grote fout. | O=Ze | WG=maakt | LV=een grote fout | zn=fout | lw=een | bn=grote | vn=Ze
+1F.73	Ik ken een goede winkel. | O=Ik | WG=ken | LV=een goede winkel | zn=winkel | lw=een | bn=goede | vn=Ik
+1F.74	Ik breng je naar een mooie plek. | O=Ik | WG=breng | LV=je | zn=plek | lw=een | bn=mooie | vn=Ik,je
+1F.75	Ik vertel het je later wel. | O=Ik | WG=vertel | LV=het | MV=je | vn=Ik,het,je

@@ -1,0 +1,61 @@
+/* Grammaticalab: alleen wat bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* kleuren per zinsdeel en woordsoort; altijd met een label eronder, dus kleur is nooit de enige drager */
+.zinvak{--pv:#92400e;--pv-bg:#fef3c7;--wg:var(--vak);--wg-bg:var(--vak-soft);--og:#1d4ed8;--og-bg:#dbeafe;--lv:#166534;--lv-bg:#dcfce7;
+  --mv:#6d28d9;--mv-bg:#ede9fe;--zn:#075985;--zn-bg:#e0f2fe;--lw:#6d28d9;--lw-bg:#ede9fe;--bn:#166534;--bn-bg:#dcfce7;--vn:#92400e;--vn-bg:#fef3c7;--ww:#3f3f46;--ww-bg:#f4f4f5}
+.stage.zinvak{height:auto;min-height:220px;touch-action:auto;display:flex;align-items:center;padding:22px 18px}
+.zin{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 8px;line-height:1.2;width:100%}
+.tokw{display:inline-grid;justify-items:center;gap:4px}
+.tok{min-height:48px;min-width:44px;padding:6px 10px;font-size:1.55rem;font-weight:400;border:2px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-family:var(--font-body)}
+button.tok{border-color:var(--line);background:var(--card);cursor:pointer}
+button.tok:hover:not(:disabled){border-color:var(--vak)}
+button.tok[aria-pressed="true"]{background:var(--wash);border-color:var(--vak);box-shadow:inset 0 -4px 0 var(--vak);font-weight:700}
+button.tok:disabled{cursor:default;color:var(--ink)}
+.tokrij{display:inline-flex;align-items:flex-end}
+.leesteken{font-size:1.55rem;padding:0 0 8px 2px}
+.vraagtekst{font-size:1.3rem!important}
+.tok.ok{border-style:dashed;border-color:var(--good);background:var(--ol-good-bg);font-weight:700}
+.tok.no{border-color:var(--bad);background:var(--badwash)}
+.tok.hintzone{border-style:dotted;border-color:var(--ol-hint)}
+.lab{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-height:1.1em;color:var(--muted);white-space:nowrap}
+.lab .x{color:var(--bad)}.lab .v{color:var(--good)}
+.tok[data-rol]{border-color:var(--rk);background:var(--rbg);font-weight:700}
+.lab[data-rol]{color:var(--rk)}
+[data-rol="pv"]{--rk:var(--pv);--rbg:var(--pv-bg)}[data-rol="wg"]{--rk:var(--wg);--rbg:var(--wg-bg)}[data-rol="og"]{--rk:var(--og);--rbg:var(--og-bg)}
+[data-rol="lv"]{--rk:var(--lv);--rbg:var(--lv-bg)}[data-rol="mv"]{--rk:var(--mv);--rbg:var(--mv-bg)}[data-rol="zn"]{--rk:var(--zn);--rbg:var(--zn-bg)}
+[data-rol="lw"]{--rk:var(--lw);--rbg:var(--lw-bg)}[data-rol="bn"]{--rk:var(--bn);--rbg:var(--bn-bg)}[data-rol="vn"]{--rk:var(--vn);--rbg:var(--vn-bg)}
+[data-rol="ww"]{--rk:var(--ww);--rbg:var(--ww-bg)}
+.legend .sw{display:inline-block;width:1em;height:1em;border-radius:4px;border:2px solid var(--rk);background:var(--rbg);vertical-align:-.15em;margin-right:4px}
+.caption .bron{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.caption .tag{margin-left:6px}
+
+/* werkblad */
+.keuze{display:grid;gap:10px}
+.keuze label{display:grid;gap:4px;font-weight:700}
+.nivseg{justify-self:start}
+.stappenlijst{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.95rem}
+.stappenlijst li{display:flex;gap:8px;align-items:baseline}
+.stappenlijst .num{font-size:.75rem}
+.stappenlijst li.done .num{background:var(--good)}
+.stappenlijst li.nu{font-weight:700}
+.keuzeregel{font-size:1.05rem;min-height:1.5em}
+.keuzeregel b{color:var(--vak)}
+.melden summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted);text-decoration:underline}
+.melden label{display:grid;gap:4px;margin-top:6px}
+.melden textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:10px;padding:.4em .6em}
+.voortgang{border-collapse:collapse;width:100%;font-size:.95rem}
+.voortgang th,.voortgang td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.voortgang th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.voortgang td.c{text-align:center;font-variant-numeric:tabular-nums}
+.voortgang .ok{color:var(--good);font-weight:700}
+.naslag ol,.naslag ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400!important}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--vak)}
+
+@media (max-width:880px){
+  .stage.zinvak{min-height:0;padding:14px 12px}
+  .tok{font-size:1.3rem;min-height:44px;padding:5px 8px}
+  body.vraag-actief .stage.zinvak{height:auto;max-height:46vh;overflow:auto}
+}
+@media (max-width:520px){.tok,.leesteken{font-size:1.15rem}}

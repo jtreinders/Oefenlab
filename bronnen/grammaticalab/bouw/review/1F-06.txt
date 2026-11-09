@@ -1,0 +1,45 @@
+1F.376	Ik volg een vrouw. | O=Ik | WG=volg | LV=een vrouw | zn=vrouw | lw=een | vn=Ik
+1F.377	Jullie zien een boom. | O=Jullie | WG=zien | LV=een boom | zn=boom | lw=een | vn=Jullie
+1F.378	We wilden het geld niet. | O=We | WG=wilden | LV=het geld | zn=geld | lw=het | vn=We
+1F.379	Ik houd hem voor een vriend. | O=Ik | WG=houd | LV=hem | zn=vriend | lw=een | vn=Ik,hem
+1F.380	Ik hoorde de bel. | O=Ik | WG=hoorde | LV=de bel | zn=bel | lw=de | vn=Ik
+1F.381	Hij verdient de straf. | O=Hij | WG=verdient | LV=de straf | zn=straf | lw=de | vn=Hij
+1F.382	Hij draagt de verantwoordelijkheid. | O=Hij | WG=draagt | LV=de verantwoordelijkheid | zn=verantwoordelijkheid | lw=de | vn=Hij
+1F.383	We verkopen de auto. | O=We | WG=verkopen | LV=de auto | zn=auto | lw=de | vn=We
+1F.384	Een hond volgt ons. | O=Een hond | WG=volgt | LV=ons | zn=hond | lw=Een | vn=ons
+1F.385	Ze kopen ze waarschijnlijk in het buitenland. | O=Ze | WG=kopen | LV=ze | zn=buitenland | lw=het | vn=Ze,ze
+1F.386	De hond vindt jou leuk. | O=De hond | WG=vindt | LV=jou | zn=hond | lw=De | vn=jou
+1F.387	Wij geven geld aan de armen. | O=Wij | WG=geven | LV=geld | zn=geld,armen | lw=de | vn=Wij
+1F.388	Ik krijg de deur niet goed dicht. | O=Ik | WG=krijg | LV=de deur | zn=deur | lw=de | vn=Ik
+1F.389	Ik eet een peer. | O=Ik | WG=eet | LV=een peer | zn=peer | lw=een | vn=Ik
+1F.390	Hij won de eerste prijs. | O=Hij | WG=won | LV=de eerste prijs | zn=prijs | lw=de | vn=Hij
+1F.391	Jij verdient de prijs. | O=Jij | WG=verdient | LV=de prijs | zn=prijs | lw=de | vn=Jij
+1F.392	Ik verkocht de auto. | O=Ik | WG=verkocht | LV=de auto | zn=auto | lw=de | vn=Ik
+1F.393	Ik vergeet nooit een gezicht. | O=Ik | WG=vergeet | LV=een gezicht | zn=gezicht | lw=een | vn=Ik
+1F.394	De vader slaat zijn zoon niet. | O=De vader | WG=slaat | LV=zijn zoon | zn=vader,zoon | lw=De | vn=zijn
+1F.395	De drie kinderen kregen ieder één prijs. | O=De drie kinderen | WG=kregen | LV=één prijs | zn=kinderen,prijs | lw=De | vn=ieder
+1F.396	Ik volg een meisje. | O=Ik | WG=volg | LV=een meisje | zn=meisje | lw=een | vn=Ik
+1F.397	Hij won vorige week de prijs. | O=Hij | WG=won | LV=de prijs | zn=week,prijs | lw=de | vn=Hij
+1F.398	Ik schrijf een brief. | O=Ik | WG=schrijf | LV=een brief | zn=brief | lw=een | vn=Ik
+1F.399	Ik haal het boek morgen wel. | O=Ik | WG=haal | LV=het boek | zn=boek | lw=het | vn=Ik
+1F.400	Jij ziet een boom. | O=Jij | WG=ziet | LV=een boom | zn=boom | lw=een | vn=Jij
+1F.401	Hij vertelt waarschijnlijk de waarheid. | O=Hij | WG=vertelt | LV=de waarheid | zn=waarheid | lw=de | vn=Hij
+1F.402	Hij raakte het water met zijn voet. | O=Hij | WG=raakte | LV=het water | zn=water,voet | lw=het | vn=Hij,zijn
+1F.403	Ik bracht een boek. | O=Ik | WG=bracht | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.404	We zagen een hond. | O=We | WG=zagen | LV=een hond | zn=hond | lw=een | vn=We
+1F.405	Hij hoorde het geluid. | O=Hij | WG=hoorde | LV=het geluid | zn=geluid | lw=het | vn=Hij
+1F.406	Ik zoek het toilet. | O=Ik | WG=zoek | LV=het toilet | zn=toilet | lw=het | vn=Ik
+1F.407	Zij onderzoeken het probleem. | O=Zij | WG=onderzoeken | LV=het probleem | zn=probleem | lw=het | vn=Zij
+1F.408	Hij koos uiteindelijk de rode auto. | O=Hij | WG=koos | LV=de rode auto | zn=auto | lw=de | vn=Hij
+1F.409	Zij openen de deur. | O=Zij | WG=openen | LV=de deur | zn=deur | lw=de | vn=Zij
+1F.410	We eten het vlees. | O=We | WG=eten | LV=het vlees | zn=vlees | lw=het | vn=We
+1F.411	Hij zoekt nu al maanden een baan. | O=Hij | WG=zoekt | LV=een baan | zn=maanden,baan | lw=een | vn=Hij
+1F.412	Ze kende niemand in het dorp. | O=Ze | WG=kende | LV=niemand | zn=dorp | lw=het | vn=Ze,niemand
+1F.413	Hij kreeg de bal. | O=Hij | WG=kreeg | LV=de bal | zn=bal | lw=de | vn=Hij
+1F.414	Ik koop een auto volgende maand. | O=Ik | WG=koop | LV=een auto | zn=auto,maand | lw=een | vn=Ik
+1F.415	Hij verloor een boek. | O=Hij | WG=verloor | LV=een boek | zn=boek | lw=een | vn=Hij
+1F.416	Ze houden het geheim. | O=Ze | WG=houden | LV=het geheim | zn=geheim | lw=het | vn=Ze
+1F.417	Mijn vrouw kreeg vorige week een baby. | O=Mijn vrouw | WG=kreeg | LV=een baby | zn=vrouw,week,baby | lw=een | vn=Mijn
+1F.418	Ik vertel de waarheid. | O=Ik | WG=vertel | LV=de waarheid | zn=waarheid | lw=de | vn=Ik
+1F.419	Ik volg een man. | O=Ik | WG=volg | LV=een man | zn=man | lw=een | vn=Ik
+1F.420	Je zei dat al een uur geleden. | O=Je | WG=zei | LV=dat | zn=uur | lw=een

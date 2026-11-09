@@ -1,0 +1,130 @@
+M1F.1	Hij gaf hem een boek. | O=Hij | WG=gaf | LV=een boek | MV=hem | zn=boek | lw=een | vn=Hij,hem
+M1F.2	Hij gaf me dit boek. | O=Hij | WG=gaf | LV=dit boek | MV=me | zn=boek | vn=Hij,me,dit
+M1F.3	Ik gaf hem het boek. | O=Ik | WG=gaf | LV=het boek | MV=hem | zn=boek | lw=het | vn=Ik,hem
+M1F.4	Tom gaf me zijn nummer. | O=Tom | WG=gaf | LV=zijn nummer | MV=me | zn=Tom,nummer | vn=me,zijn
+M1F.5	Ze gaf hem het geld. | O=Ze | WG=gaf | LV=het geld | MV=hem | zn=geld | lw=het | vn=Ze,hem
+M1F.6	Ik gaf Tom een beetje water. | O=Ik | WG=gaf | LV=een beetje water | MV=Tom | zn=Tom,beetje,water | lw=een | vn=Ik
+M1F.7	Mijn vader gaf me veel geld. | O=Mijn vader | WG=gaf | LV=veel geld | MV=me | zn=vader,geld | vn=Mijn,me
+M1F.8	Ik gaf Tom al mijn geld. | O=Ik | WG=gaf | LV=mijn geld | MV=Tom | zn=Tom,geld
+M1F.9	Maria gaf hem tien euro. | O=Maria | WG=gaf | LV=tien euro | MV=hem | zn=Maria,euro | vn=hem
+M1F.10	Hij gaf zijn ouders antwoord. | O=Hij | WG=gaf | LV=antwoord | MV=zijn ouders | zn=ouders,antwoord | vn=Hij,zijn
+M1F.11	Hij gaf me een paar boeken. | O=Hij | WG=gaf | LV=een paar boeken | MV=me | zn=paar,boeken | lw=een | vn=Hij,me
+M1F.12	Tom gaf me veel raad. | O=Tom | WG=gaf | LV=veel raad | MV=me | zn=Tom,raad | vn=me
+M1F.13	Tom gaf me een baan. | O=Tom | WG=gaf | LV=een baan | MV=me | zn=Tom,baan | lw=een | vn=me
+M1F.14	Hij gaf me een voorbeeld. | O=Hij | WG=gaf | LV=een voorbeeld | MV=me | zn=voorbeeld | lw=een | vn=Hij,me
+M1F.15	Ik stuur u dit. | O=Ik | WG=stuur | LV=dit | MV=u | vn=Ik,u,dit
+M1F.16	Hij vertelde me de waarheid. | O=Hij | WG=vertelde | LV=de waarheid | MV=me | zn=waarheid | lw=de | vn=Hij,me
+M1F.17	Ik gaf hem wat advies. | O=Ik | WG=gaf | LV=wat advies | MV=hem | zn=advies
+M1F.18	Ik vertelde Tom een verhaal. | O=Ik | WG=vertelde | LV=een verhaal | MV=Tom | zn=Tom,verhaal | lw=een | vn=Ik
+M1F.19	Thomas vertelde me zijn plan. | O=Thomas | WG=vertelde | LV=zijn plan | MV=me | zn=Thomas,plan | vn=me,zijn
+M1F.20	Tom vertelde me het verhaal. | O=Tom | WG=vertelde | LV=het verhaal | MV=me | zn=Tom,verhaal | lw=het | vn=me
+M1F.21	Hij gaf hen ieder vijf dollar. | O=Hij | WG=gaf | LV=ieder vijf dollar | MV=hen | zn=dollar | vn=Hij,hen,ieder
+M1F.22	Tom gaf me een fiets. | O=Tom | WG=gaf | LV=een fiets | MV=me | zn=Tom,fiets | lw=een | vn=me
+M1F.23	Hij gaf haar geen verklaring. | O=Hij | WG=gaf | LV=geen verklaring | MV=haar | zn=verklaring
+M1F.24	Ik wens je veel geluk. | O=Ik | WG=wens | LV=veel geluk | MV=je | zn=geluk | vn=Ik,je
+M1F.25	Ik wens je veel succes. | O=Ik | WG=wens | LV=veel succes | MV=je | zn=succes | vn=Ik,je
+M1F.26	Ik gaf hem mijn adres. | O=Ik | WG=gaf | LV=mijn adres | MV=hem | zn=adres | vn=Ik,hem,mijn
+M1F.27	Mijn broer gaf mij een broek. | O=Mijn broer | WG=gaf | LV=een broek | MV=mij | zn=broer,broek | lw=een | vn=Mijn,mij
+M1F.28	Hij vertelde mij zijn geheim. | O=Hij | WG=vertelde | LV=zijn geheim | MV=mij | zn=geheim | vn=Hij,mij,zijn
+M1F.29	Ze vertelde me haar geheim niet. | O=Ze | WG=vertelde | LV=haar geheim | MV=me | zn=geheim | vn=Ze,me,haar
+M1F.30	Tom gaf me dertig dollar. | O=Tom | WG=gaf | LV=dertig dollar | MV=me | zn=Tom,dollar | vn=me
+M1F.31	Ze gaf hem zijn jas. | O=Ze | WG=gaf | LV=zijn jas | MV=hem | zn=jas | vn=Ze,hem,zijn
+M1F.32	Hij gaf haar een pop. | O=Hij | WG=gaf | LV=een pop | MV=haar | zn=pop | lw=een | vn=Hij,haar
+M1F.33	Ik gaf hem vijftig euro. | O=Ik | WG=gaf | LV=vijftig euro | MV=hem | zn=euro | vn=Ik,hem
+M1F.34	Hij leert ons Engels. | O=Hij | WG=leert | LV=Engels | MV=ons | zn=Engels | vn=Hij,ons
+M1F.35	Tom leert ons Frans. | O=Tom | WG=leert | LV=Frans | MV=ons | zn=Tom,Frans | vn=ons
+M1F.36	Uw vrouw leert me Italiaans. | O=Uw vrouw | WG=leert | LV=Italiaans | MV=me | zn=vrouw,Italiaans | vn=Uw,me
+M1F.37	Hij gaf me een cadeau. | O=Hij | WG=gaf | LV=een cadeau | MV=me | zn=cadeau | lw=een | vn=Hij,me
+M1F.38	Hij stuurde me zijn foto. | O=Hij | WG=stuurde | LV=zijn foto | MV=me | zn=foto | vn=Hij,me,zijn
+M1F.39	Ik stuurde hem een e-mail. | O=Ik | WG=stuurde | LV=een e-mail | MV=hem | zn=e-mail | lw=een | vn=Ik,hem
+M1F.40	Ik stuurde hem mijn foto. | O=Ik | WG=stuurde | LV=mijn foto | MV=hem | zn=foto | vn=Ik,hem,mijn
+M1F.41	Je stuurde me je foto. | O=Je | WG=stuurde | LV=je foto | MV=me | zn=foto | vn=Je,me,je
+M1F.42	Tom stuurde me een bericht. | O=Tom | WG=stuurde | LV=een bericht | MV=me | zn=Tom,bericht | lw=een | vn=me
+M1F.43	Tom stuurde me een sms. | O=Tom | WG=stuurde | LV=een sms | MV=me | zn=Tom,sms | lw=een | vn=me
+M1F.44	Hij gaf me een leuk cadeau. | O=Hij | WG=gaf | LV=een leuk cadeau | MV=me | zn=cadeau | lw=een | bn=leuk | vn=Hij,me
+M1F.45	Hij stuurde mij een korte boodschap. | O=Hij | WG=stuurde | LV=een korte boodschap | MV=mij | zn=boodschap | lw=een | bn=korte | vn=Hij,mij
+M1F.46	Ze gaf me een prachtig cadeau. | O=Ze | WG=gaf | LV=een prachtig cadeau | MV=me | zn=cadeau | lw=een | bn=prachtig | vn=Ze,me
+M1F.47	Zij stuurde hem een lange brief. | O=Zij | WG=stuurde | LV=een lange brief | MV=hem | zn=brief | lw=een | bn=lange | vn=Zij,hem
+M1F.48	Ze gaf hem een klok. | O=Ze | WG=gaf | LV=een klok | MV=hem | zn=klok | lw=een | vn=Ze,hem
+M1F.49	Ik gaf hem de sleutel. | O=Ik | WG=gaf | LV=de sleutel | MV=hem | zn=sleutel | lw=de | vn=Ik,hem
+M1F.50	Tom gaf me zijn sleutel. | O=Tom | WG=gaf | LV=zijn sleutel | MV=me | zn=Tom,sleutel | vn=me,zijn
+M1F.51	Hij gaf de kat wat melk. | O=Hij | WG=gaf | LV=wat melk | MV=de kat | zn=kat,melk | lw=de
+M1F.52	Dat geeft hem zoveel zekerheid. | O=Dat | WG=geeft | LV=zoveel zekerheid | MV=hem
+M1F.53	Mijn oom gaf me een cadeau. | O=Mijn oom | WG=gaf | LV=een cadeau | MV=me | zn=oom,cadeau | lw=een | vn=Mijn,me
+M1F.54	Hij vertelde haar veel leugens. | O=Hij | WG=vertelde | LV=veel leugens | MV=haar | zn=leugens | vn=Hij,haar
+M1F.55	Hij gaf haar een doos. | O=Hij | WG=gaf | LV=een doos | MV=haar | zn=doos | lw=een | vn=Hij,haar
+M1F.56	Ik gaf Tom een lift. | O=Ik | WG=gaf | LV=een lift | MV=Tom | zn=Tom,lift | lw=een | vn=Ik
+M1F.57	Tom gaf me een pen. | O=Tom | WG=gaf | LV=een pen | MV=me | zn=Tom,pen | lw=een | vn=me
+M1F.58	Tom gaf me geen keus. | O=Tom | WG=gaf | LV=geen keus | MV=me | zn=Tom,keus
+M1F.59	Ze gaven Tom een stuk taart. | PV=gaven | LV=een stuk taart | MV=Tom | zn=Tom,stuk,taart | lw=een | vn=Ze
+M1F.60	Ze gaf me het boze oog. | O=Ze | WG=gaf | LV=het boze oog | MV=me | zn=oog | lw=het | bn=boze | vn=Ze,me
+M1F.61	De ambtenaar weigerde ons een interview. | O=De ambtenaar | WG=weigerde | LV=een interview | MV=ons | zn=ambtenaar,interview | lw=De,een | vn=ons
+M1F.62	Zij vertelde hem heel haar avontuur. | O=Zij | WG=vertelde | LV=heel haar avontuur | MV=hem | zn=avontuur | vn=Zij,hem,haar
+M1F.63	Ze kocht hem een drankje. | O=Ze | WG=kocht | LV=een drankje | MV=hem | zn=drankje | lw=een | vn=Ze,hem
+M1F.64	Hij gaf de hond een bot. | O=Hij | WG=gaf | LV=een bot | MV=de hond | zn=hond,bot | lw=de,een | vn=Hij
+M1F.65	Hij gaf me een horloge. | O=Hij | WG=gaf | LV=een horloge | MV=me | zn=horloge | lw=een | vn=Hij,me
+M1F.66	Hij toonde me haar foto. | O=Hij | WG=toonde | LV=haar foto | MV=me | zn=foto | vn=Hij,me,haar
+M1F.67	Hij toonde me zijn foto. | O=Hij | WG=toonde | LV=zijn foto | MV=me | zn=foto | vn=Hij,me,zijn
+M1F.68	Ik toonde hem de weg. | PV=toonde | LV=de weg | MV=hem | zn=weg | lw=de | vn=Ik,hem
+M1F.69	Mary toonde hem de wereld. | O=Mary | WG=toonde | LV=de wereld | MV=hem | zn=Mary,wereld | lw=de | vn=hem
+M1F.70	Ze toonde mij haar kamer. | O=Ze | WG=toonde | LV=haar kamer | MV=mij | zn=kamer | vn=Ze,mij,haar
+M1F.71	Ik gaf hem een gouden horloge. | O=Ik | WG=gaf | LV=een gouden horloge | MV=hem | zn=horloge | lw=een | bn=gouden | vn=Ik,hem
+M1F.72	Mijn oom gaf me dit horloge. | O=Mijn oom | WG=gaf | LV=dit horloge | MV=me | zn=oom,horloge | vn=Mijn,me,dit
+M1F.73	Het werk kostte hem zijn leven. | O=Het werk | WG=kostte | LV=zijn leven | MV=hem | zn=werk,leven | lw=Het | vn=hem,zijn
+M1F.74	Ik wens u een aangenaam verblijf. | O=Ik | WG=wens | LV=een aangenaam verblijf | MV=u | zn=verblijf | lw=een | bn=aangenaam | vn=Ik,u
+M1F.75	Tom stuurde me een grappige sms. | O=Tom | WG=stuurde | LV=een grappige sms | MV=me | zn=Tom,sms | lw=een | bn=grappige | vn=me
+M1F.76	Hij gaf mij een appel. | O=Hij | WG=gaf | LV=een appel | MV=mij | zn=appel | lw=een | vn=Hij,mij
+M1F.77	Ik gaf Sarah de appel. | O=Ik | WG=gaf | LV=de appel | MV=Sarah | zn=Sarah,appel | lw=de | vn=Ik
+M1F.78	Ik gaf haar een deken. | O=Ik | WG=gaf | LV=een deken | MV=haar | zn=deken | lw=een | vn=Ik,haar
+M1F.79	We gaven hem een appel. | O=We | WG=gaven | LV=een appel | MV=hem | zn=appel | lw=een | vn=We,hem
+M1F.80	We geven hem de appel. | O=We | WG=geven | LV=de appel | MV=hem | zn=appel | lw=de | vn=We,hem
+M1F.81	Mijn dochter geeft me zoveel vreugde. | O=Mijn dochter | WG=geeft | LV=zoveel vreugde | MV=me | zn=dochter,vreugde | vn=Mijn,me
+M1F.82	Mijn grootvader gaf mij zijn oude auto. | O=Mijn grootvader | WG=gaf | LV=zijn oude auto | MV=mij | zn=grootvader,auto | bn=oude | vn=Mijn,mij,zijn
+M1F.83	Ik geef hem mijn telefoonnummer. | O=Ik | WG=geef | LV=mijn telefoonnummer | MV=hem | zn=telefoonnummer | vn=Ik,hem,mijn
+M1F.84	Tom vroeg me mijn telefoonnummer. | O=Tom | WG=vroeg | LV=mijn telefoonnummer | MV=me | zn=Tom,telefoonnummer | vn=me,mijn
+M1F.85	Onze koe geeft ons geen melk. | O=Onze koe | WG=geeft | LV=geen melk | MV=ons | zn=koe,melk
+M1F.86	Ik gaf Mina een knuffel. | O=Ik | WG=gaf | LV=een knuffel | MV=Mina | zn=Mina,knuffel | lw=een | vn=Ik
+M1F.87	Mary gaf hem een grote knuffel. | O=Mary | WG=gaf | LV=een grote knuffel | MV=hem | zn=Mary,knuffel | lw=een | bn=grote | vn=hem
+M1F.88	Toms moeder gaf hem een knuffel. | O=Toms moeder | WG=gaf | LV=een knuffel | MV=hem | zn=Toms,moeder,knuffel | lw=een | vn=hem
+M1F.89	Ze maakten ons het leven zuur. | O=Ze | WG=maakten | LV=het leven | MV=ons | zn=leven | lw=het | vn=Ze,ons
+M1F.90	Dat verbaast me niets. | O=Dat | WG=verbaast | LV=niets | MV=me
+M2F.1	Ik zal het je geven. | O=Ik | WG=zal geven | LV=het | MV=je | vn=Ik,het,je
+M2F.2	Ik kan het jullie niet geven. | O=Ik | WG=kan geven | LV=het | MV=jullie | vn=Ik,het,jullie
+M2F.3	Dat kan ik hun niet geven. | O=ik | WG=kan geven | LV=Dat | MV=hun
+M2F.4	Kan je me wat meer tijd geven? | O=je | WG=Kan geven | LV=wat meer tijd | MV=me | zn=tijd
+M2F.5	Ik zal je dat geld geven. | O=Ik | WG=zal geven | LV=dat geld | MV=je | zn=geld
+M2F.6	Kan ik je wat geld geven? | O=ik | WG=Kan geven | LV=wat geld | MV=je | zn=geld
+M2F.7	Kan je me wat geld geven? | O=je | WG=Kan geven | LV=wat geld | MV=me | zn=geld
+M2F.8	Kan jij mij wat geld geven? | O=jij | WG=Kan geven | LV=wat geld | MV=mij | zn=geld
+M2F.9	Kan ik je wat water geven? | O=ik | WG=Kan geven | LV=wat water | MV=je | zn=water
+M2F.10	Kunnen jullie me het leren? | O=jullie | WG=Kunnen leren | LV=het | MV=me | vn=jullie,me,het
+M2F.11	Ik zal jou dit boek geven. | O=Ik | WG=zal geven | LV=dit boek | MV=jou | zn=boek | vn=Ik,jou,dit
+M2F.12	Ik zal jullie het boek geven. | O=Ik | WG=zal geven | LV=het boek | MV=jullie | zn=boek | lw=het | vn=Ik,jullie
+M2F.13	Ik zal u morgen het geld geven. | O=Ik | WG=zal geven | LV=het geld | MV=u | zn=geld | lw=het | vn=Ik,u
+M2F.14	Tom heeft ons niets gegeven. | O=Tom | WG=heeft gegeven | LV=niets | MV=ons | zn=Tom | vn=ons,niets
+M2F.15	Tom heeft me zijn nummer gegeven. | O=Tom | WG=heeft gegeven | LV=zijn nummer | MV=me | zn=Tom,nummer | vn=me,zijn
+M2F.16	Wie heeft Griekenland zoveel geld gegeven? | O=Wie | WG=heeft gegeven | LV=zoveel geld | MV=Griekenland | zn=Griekenland,geld | vn=Wie
+M2F.17	Wat heb je hun gegeven? | O=je | WG=heb gegeven | LV=Wat | MV=hun
+M2F.18	Wanneer heb ik je dat gegeven? | O=ik | WG=heb gegeven | LV=dat | MV=je
+M2F.19	Heb je het haar gegeven? | O=je | WG=Heb gegeven | LV=het | MV=haar
+M2F.20	Iemand heeft mij dat gezegd. | O=Iemand | WG=heeft gezegd | LV=dat | MV=mij
+M2F.21	Ik heb het je toch gezegd. | O=Ik | WG=heb gezegd | LV=het | MV=je | vn=Ik,het,je
+M2F.22	Heb je hem niks gezegd? | O=je | WG=Heb gezegd | LV=niks | MV=hem | vn=je,hem,niks
+M2F.23	Hebben ze het hem gezegd? | O=ze | WG=Hebben gezegd | LV=het | MV=hem | vn=ze,het,hem
+M2F.24	Waarom heeft niemand mij daar iets over gezegd? | O=niemand | WG=heeft gezegd | LV=iets | MV=mij | vn=niemand,mij,iets
+M2F.25	Wat heeft Tom je gezegd? | O=Tom | WG=heeft gezegd | LV=Wat | MV=je
+M2F.26	Ik moet het hem vertellen. | O=Ik | WG=moet vertellen | LV=het | MV=hem | vn=Ik,het,hem
+M2F.27	Ik moet jullie iets vertellen. | O=Ik | WG=moet vertellen | LV=iets | MV=jullie | vn=Ik,jullie,iets
+M2F.28	Tom zal ons niets vertellen. | O=Tom | WG=zal vertellen | LV=niets | MV=ons | zn=Tom | vn=ons,niets
+M2F.29	Ik ga je iets nieuws vertellen. | O=Ik | WG=ga vertellen | LV=iets nieuws | MV=je | vn=Ik,je,iets
+M2F.30	Ik zal je nooit iets vertellen. | O=Ik | WG=zal vertellen | LV=iets | MV=je | vn=Ik,je,iets
+M2F.31	Ik zal je zijn naam vertellen. | O=Ik | WG=zal vertellen | LV=zijn naam | MV=je | zn=naam | vn=Ik,je,zijn
+M2F.32	Ik wilde het je nog niet vertellen. | O=Ik | WG=wilde vertellen | LV=het | MV=je | vn=Ik,het,je
+M2F.33	Kunnen jullie ons niets vertellen? | O=jullie | WG=Kunnen vertellen | LV=niets | MV=ons | vn=jullie,ons,niets
+M2F.34	Kunt u ons niets vertellen? | O=u | WG=Kunt vertellen | LV=niets | MV=ons | vn=u,ons,niets
+M2F.35	Daar zullen ze jullie alles vertellen. | O=ze | WG=zullen vertellen | LV=alles | MV=jullie | vn=ze,jullie,alles
+M2F.36	Misschien zou je het me beter niet vertellen. | O=je | WG=zou vertellen | LV=het | MV=me | vn=je,het,me
+M2F.37	Vroeg of laat zal hij me alles vertellen. | O=hij | WG=zal vertellen | LV=alles | MV=me | vn=hij,me,alles
+M2F.38	Hij heeft mij nog geen antwoord gegeven. | O=Hij | WG=heeft gegeven | LV=geen antwoord | MV=mij | zn=antwoord
+M2F.39	Ik heb je mijn antwoord al gegeven. | O=Ik | WG=heb gegeven | LV=mijn antwoord | MV=je | zn=antwoord | vn=Ik,je,mijn
+M2F.40	Ik kan je nog geen antwoord geven. | O=Ik | WG=kan geven | LV=geen antwoord | MV=je | zn=antwoord

@@ -1,0 +1,75 @@
+2F.76	Kan ik jullie iets vragen? | O=ik | WG=Kan vragen | LV=iets | MV=jullie | vn=ik,jullie,iets
+2F.77	Kan ik jullie wat geld geven? | O=ik | WG=Kan geven | LV=wat geld | MV=jullie | zn=geld
+2F.78	Ik kan het hun niet geven. | O=Ik | WG=kan geven | LV=het | MV=hun | vn=Ik,het,hun
+2F.79	Ik kan het jullie niet zeggen. | O=Ik | WG=kan zeggen | LV=het | MV=jullie | vn=Ik,het,jullie
+2F.80	Kun je het me zeggen? | O=je | WG=Kun zeggen | LV=het | MV=me | vn=je,het,me
+2F.81	Ik wil haar dit geven. | O=Ik | WG=wil geven | LV=dit | MV=haar | vn=Ik,haar,dit
+2F.82	Ik zal het u zeggen. | O=Ik | WG=zal zeggen | LV=het | MV=u | vn=Ik,het,u
+2F.83	Mag ik hem iets vragen? | O=ik | WG=Mag vragen | LV=iets | MV=hem | vn=ik,hem,iets
+2F.84	Hoe vaak moet ik het je zeggen? | O=ik | WG=moet zeggen | LV=het | MV=je | vn=ik,het,je
+2F.85	Mag ik u iets vragen? | O=ik | WG=Mag vragen | LV=iets | MV=u | vn=ik,u,iets
+2F.86	Laten we haar wat meer tijd geven. | O=we | WG=Laten geven | LV=wat meer tijd | MV=haar | zn=tijd
+2F.87	Ik zal het hem vragen. | O=Ik | WG=zal vragen | LV=het | MV=hem | vn=Ik,het,hem
+2F.88	Ik kan het ze nu niet vragen. | O=Ik | WG=kan vragen | LV=het | MV=ze | vn=Ik,het,ze
+2F.89	Ik ga je iets vragen. | O=Ik | WG=ga vragen | LV=iets | MV=je | vn=Ik,je,iets
+2F.90	Ik zal het hem zeggen. | O=Ik | WG=zal zeggen | LV=het | MV=hem | vn=Ik,het,hem
+2F.91	Ik wil je iets geven. | O=Ik | WG=wil geven | LV=iets | MV=je | vn=Ik,je,iets
+2F.92	Ik zei het je toch! | O=Ik | WG=zei | LV=het | MV=je | vn=Ik,het,je
+2F.93	Je kunt het hem beter eerst vragen. | O=Je | WG=kunt vragen | LV=het | MV=hem | vn=Je,het,hem
+2F.94	We zullen het u zeggen. | O=We | WG=zullen zeggen | LV=het | MV=u | vn=We,het,u
+2F.95	Mag ik jullie iets vragen? | O=ik | WG=Mag vragen | LV=iets | MV=jullie | vn=ik,jullie,iets
+2F.96	Kun je mij een van deze geven? | O=je | WG=Kun geven | LV=een | MV=mij | vn=je,mij,deze
+2F.97	Mag ik je iets vragen? | O=ik | WG=Mag vragen | LV=iets | MV=je | vn=ik,je,iets
+2F.98	Ik wil hun dit geven. | O=Ik | WG=wil geven | LV=dit | MV=hun | vn=Ik,hun,dit
+2F.99	Ik zal je vandaag verder niets vragen. | O=Ik | WG=zal vragen | LV=niets | MV=je | vn=Ik,je,niets
+2F.100	Tom en Mary leiden samen een gelukkig leven. | O=Tom en Mary | WG=leiden | LV=een gelukkig leven | MV=∅ | zn=Tom,Mary,leven | lw=een | bn=gelukkig
+2F.101	Ik heb Bill voor een lange tijd niet gezien. | O=Ik | WG=heb gezien | LV=Bill | zn=Bill,tijd | lw=een | bn=lange | vn=Ik
+2F.102	Wat een mooie naam heb je. | O=je | WG=heb | LV=Wat een mooie naam | MV=∅ | zn=naam | lw=een | bn=mooie
+2F.103	Jij hebt nooit tijd voor de belangrijke dingen! | O=Jij | WG=hebt | LV=tijd | zn=tijd,dingen | lw=de | bn=belangrijke | vn=Jij
+2F.104	Tom wilde een nieuwe auto kopen. | O=Tom | WG=wilde kopen | LV=een nieuwe auto | MV=∅ | zn=Tom,auto | lw=een | bn=nieuwe
+2F.105	Jij hebt nooit tijd voor de belangrijke dingen. | O=Jij | WG=hebt | LV=tijd | zn=tijd,dingen | lw=de | bn=belangrijke | vn=Jij
+2F.106	Tom heeft een gratis auto gewonnen. | O=Tom | WG=heeft gewonnen | LV=een gratis auto | MV=∅ | zn=Tom,auto | lw=een | bn=gratis
+2F.107	Ze hebben het je gegeven. | O=Ze | WG=hebben gegeven | LV=het | MV=je | vn=Ze,het,je
+2F.108	Ik wil het jullie niet vertellen. | O=Ik | WG=wil vertellen | LV=het | MV=jullie | vn=Ik,het,jullie
+2F.109	Ik kan het je nog niet vertellen. | O=Ik | WG=kan vertellen | LV=het | MV=je | vn=Ik,het,je
+2F.110	Ik moest het haar vertellen. | O=Ik | WG=moest vertellen | LV=het | MV=haar | vn=Ik,het,haar
+2F.111	We moeten het hem vertellen. | O=We | WG=moeten vertellen | LV=het | MV=hem | vn=We,het,hem
+2F.112	Heb je hem niets gezegd? | O=je | WG=Heb gezegd | LV=niets | MV=hem | vn=je,hem,niets
+2F.113	Ik heb het je toch gezegd! | O=Ik | WG=heb gezegd | LV=het | MV=je | vn=Ik,het,je
+2F.114	Ik kon hen niets vertellen. | O=Ik | WG=kon vertellen | LV=niets | MV=hen | vn=Ik,hen,niets
+2F.115	Je moet het me vertellen. | O=Je | WG=moet vertellen | LV=het | MV=me | vn=Je,het,me
+2F.116	Ik zal het je morgen brengen. | O=Ik | WG=zal brengen | LV=het | MV=je | vn=Ik,het,je
+2F.117	Ik moet je iets vertellen. | O=Ik | WG=moet vertellen | LV=iets | MV=je | vn=Ik,je,iets
+2F.118	Misschien moet jij het hun vertellen. | O=jij | WG=moet vertellen | LV=het | MV=hun | vn=jij,het,hun
+2F.119	Kunt u mij nog iets anders vertellen? | O=u | WG=Kunt vertellen | LV=iets anders | MV=mij | vn=u,mij,iets
+2F.120	Kan u me het leren? | O=u | WG=Kan leren | LV=het | MV=me | vn=u,me,het
+2F.121	Kun je ons niets vertellen? | O=je | WG=Kun vertellen | LV=niets | MV=ons | vn=je,ons,niets
+2F.122	Je hebt me nog steeds geen antwoord gegeven. | O=Je | WG=hebt gegeven | LV=geen antwoord | MV=me | zn=antwoord
+2F.123	Verder kan ik je niets vertellen. | O=ik | WG=kan vertellen | LV=niets | MV=je | vn=ik,je,niets
+2F.124	We moeten hen iets geven. | O=We | WG=moeten geven | LV=iets | MV=hen | vn=We,hen,iets
+2F.125	Ik moet je wat vragen. | O=Ik | WG=moet vragen | LV=wat | MV=je
+2F.126	We moeten hun toch iets geven. | O=We | WG=moeten geven | LV=iets | MV=hun
+2F.127	Hoe kun je me dat vragen? | O=je | WG=kun vragen | LV=dat | MV=me
+2F.128	Kun je me dat even geven? | O=je | WG=Kun geven | LV=dat | MV=me
+2F.129	Moet ik je dat geven? | O=ik | WG=Moet geven | LV=dat | MV=je
+2F.130	Dat moet je mij niet zeggen. | O=je | WG=moet zeggen | LV=Dat | MV=mij
+2F.131	Dat maakt mij niets uit. | O=Dat | WG=maakt uit | LV=niets | MV=mij
+2F.132	Wat gaat het hem aan? | O=het | WG=gaat aan | LV=Wat | MV=hem
+2F.133	Hij heeft geen geld voor een nieuwe auto. | O=Hij | WG=heeft | LV=geen geld | zn=geld,auto | lw=een | bn=nieuwe
+2F.134	Ze heeft geen geld voor een nieuwe auto. | O=Ze | WG=heeft | LV=geen geld | zn=geld,auto | lw=een | bn=nieuwe
+2F.135	Ik kom uit een kleine stad in Australië. | O=Ik | WG=kom | LV=∅ | MV=∅ | zn=stad,Australië | lw=een | bn=kleine | vn=Ik
+2F.136	Hij heeft de hele dag liggen slapen. | O=Hij | WG=heeft liggen | LV=∅ | MV=∅ | zn=dag | lw=de | bn=hele | vn=Hij
+2F.137	Waarom zoek je naar een nieuwe baan? | O=je | WG=zoek | LV=∅ | MV=∅ | zn=baan | lw=een | bn=nieuwe | vn=je
+2F.138	Onze echte vrienden vergeten we nooit. | O=we | WG=vergeten | LV=Onze echte vrienden | MV=∅ | zn=vrienden | bn=echte | vn=Onze,we
+2F.139	Had ik maar meer vrije tijd! | O=ik | WG=Had | LV=maar meer vrije tijd | MV=∅ | zn=tijd | bn=vrije | vn=ik
+2F.140	Ze liet me haar nieuwe auto zien. | O=Ze | WG=liet zien | LV=haar nieuwe auto | MV=∅ | zn=auto | bn=nieuwe | vn=Ze,me,haar
+2F.141	Haar echte naam ken ik niet. | O=ik | WG=ken | LV=Haar echte naam | MV=∅ | zn=naam | bn=echte | vn=Haar,ik
+2F.142	Zijn echte naam ken ik niet. | O=ik | WG=ken | LV=Zijn echte naam | MV=∅ | zn=naam | bn=echte | vn=Zijn,ik
+2F.143	Hoeveel vrije tijd heb je? | O=je | WG=heb | LV=Hoeveel vrije tijd | MV=∅ | zn=tijd | bn=vrije | vn=je
+2F.144	Ik geef mijn oude boeken weg. | O=Ik | WG=geef weg | LV=mijn oude boeken | MV=∅ | zn=boeken | bn=oude | vn=Ik,mijn
+2F.145	Ik heb dit jaar veel nieuwe vrienden gemaakt. | O=Ik | WG=heb gemaakt | LV=veel nieuwe vrienden | MV=∅ | zn=jaar,vrienden | bn=nieuwe | vn=Ik,dit
+2F.146	Tom wilde onze oude auto niet kopen. | O=Tom | WG=wilde kopen | LV=onze oude auto | MV=∅ | zn=Tom,auto | bn=oude | vn=onze
+2F.147	Ze heeft verschillende boeken geschreven. | O=Ze | WG=heeft geschreven | LV=verschillende boeken | MV=∅ | zn=boeken | bn=verschillende | vn=Ze
+2F.148	Heeft u dit nieuw boek? | O=u | WG=Heeft | LV=dit nieuw boek | MV=∅ | zn=boek | bn=nieuw | vn=u,dit
+2F.149	Je mag mijn nieuwe auto gebruiken. | O=Je | WG=mag gebruiken | LV=mijn nieuwe auto | MV=∅ | zn=auto | bn=nieuwe | vn=Je,mijn
+2F.150	Hij heeft hen lange tijd niet geschreven. | O=Hij | WG=heeft geschreven | LV=hen | MV=∅ | zn=tijd | bn=lange | vn=Hij,hen

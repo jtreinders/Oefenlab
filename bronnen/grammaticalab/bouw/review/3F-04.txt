@@ -1,0 +1,75 @@
+3F.226	Deze kwam in de negentiende eeuw tot haar grootste bloei. | WG=kwam | zn=eeuw,bloei | lw=de | bn=negentiende,grootste | vn=Deze,haar
+3F.227	Ik moest me concentreren op de komende ontmoeting. | WG=moest me concentreren | zn=ontmoeting | lw=de | bn=komende | vn=Ik,me
+3F.228	Dylans teksten onttrekken zich hierdoor veelal aan een eenvoudige omschrijving of uitleg. | WG=onttrekken zich | zn=Dylans,teksten,omschrijving,uitleg | lw=een | bn=eenvoudige | vn=zich
+3F.229	Met name ziet hij weinig in de voorgestelde binding tussen buitenlandse werknemers en ontwikkelingshulp. | WG=ziet | zn=name,binding,werknemers,ontwikkelingshulp | lw=de | bn=voorgestelde,buitenlandse | vn=hij
+3F.230	Hoe moeten we de waardevolle paradox van de onzinnige paradox onderscheiden? | WG=moeten onderscheiden | zn=paradox,paradox | lw=de,de | bn=waardevolle,onzinnige | vn=we
+3F.231	Veel van de grootste sluizen van de wereld bevinden zich in Nederland. | WG=bevinden zich | zn=sluizen,wereld,Nederland | lw=de,de | bn=grootste | vn=zich
+3F.232	De bouw van deze voor het Noorden unieke sportaccommodatie verkeert al in een gevorderd stadium. | WG=verkeert | zn=bouw,Noorden,sportaccommodatie,stadium | lw=De,het,een | bn=unieke,gevorderd | vn=deze
+3F.233	Welk metaal zorgt voor het gele licht in lampen langs autowegen? | WG=zorgt | zn=metaal,licht,lampen,autowegen | lw=het | bn=gele | vn=Welk
+3F.234	De opstelling van de Nederlandse ploeg vraagt wel menige toelichting. | WG=vraagt | zn=opstelling,ploeg,toelichting | lw=De,de | bn=Nederlandse | vn=menige
+3F.235	Een van de verantwoordelijke mannen had zich verslapen. | WG=had zich verslapen | zn=mannen | lw=de | bn=verantwoordelijke | vn=zich
+3F.236	Door zijn stijl en eindeloos repertoire heeft Dylan een grote schare trouwe fans aan zich gebonden. | WG=heeft gebonden | zn=stijl,repertoire,Dylan,schare,fans | lw=een | bn=eindeloos,grote,trouwe | vn=zijn,zich
+3F.237	Nasser wendde zich derhalve tot de Sowjetunie voor militaire steun. | WG=wendde zich | zn=Nasser,Sowjetunie,steun | lw=de | bn=militaire | vn=zich
+3F.238	Hij speelde een belangrijke rol in alle grote stakingen tijdens het interbellum. | WG=speelde | zn=rol,stakingen,interbellum | lw=een,het | bn=belangrijke,grote | vn=Hij,alle
+3F.239	Welke Romeinse dichter schreef een epos over de stamvader van de Romeinen? | WG=schreef | zn=dichter,epos,stamvader,Romeinen | lw=een,de,de | bn=Romeinse | vn=Welke
+3F.240	Door de dreunende slag sneuvelden alle ruiten in het gebouw. | WG=sneuvelden | zn=slag,ruiten,gebouw | lw=de,het | bn=dreunende | vn=alle
+3F.241	Voor Nederland boven de grote rivieren veroorzaakte deze vertraging van de bevrijding een hongerwinter. | WG=veroorzaakte | zn=Nederland,rivieren,vertraging,bevrijding,hongerwinter | lw=de,de,een | bn=grote | vn=deze
+3F.242	De top van Laurus beraadt zich op de nieuwe situatie. | WG=beraadt zich | zn=top,Laurus,situatie | lw=De,de | bn=nieuwe | vn=zich
+3F.243	Terwijl in het oorspronkelijke ontwerp deze engelen het baldakijn droegen. | WG=droegen | zn=ontwerp,engelen,baldakijn | lw=het,het | bn=oorspronkelijke | vn=deze
+3F.244	Deze verwerping door het salon en door de kunstkritiek betekent een grote ontgoocheling voor Ensor. | WG=betekent | zn=verwerping,salon,kunstkritiek,ontgoocheling,Ensor | lw=het,de,een | bn=grote | vn=Deze
+3F.245	Men prefereerde het gezag van het Ottomaanse kalifaat boven het gezag van de Britten en Fransen. | WG=prefereerde | zn=gezag,kalifaat,gezag,Britten,Fransen | lw=het,het,het,de | bn=Ottomaanse | vn=Men
+3F.246	Met welke Palestijnse organisatie heeft het Vaticaan officiële relaties aangeknoopt? | WG=heeft aangeknoopt | zn=organisatie,Vaticaan,relaties | lw=het | bn=Palestijnse,officiële | vn=welke
+3F.247	Tot die tijd zorgde met name het voortdurende waardeverlies van de frank voor economische malaise. | WG=zorgde | zn=tijd,name,waardeverlies,frank,malaise | lw=het,de | bn=voortdurende,economische | vn=die
+3F.248	In Duitsland hebben diverse carrosseriebedrijven zich op de produktie van deze vervoermiddelen toegelegd. | WG=hebben zich toegelegd | zn=Duitsland,carrosseriebedrijven,produktie,vervoermiddelen | lw=de | bn=diverse | vn=zich,deze
+3F.249	In welke televisiequiz moeten kandidaten voor elke vraag negen items met de juiste hint linken? | WG=moeten linken | zn=televisiequiz,kandidaten,vraag,items,hint | lw=de | bn=juiste | vn=welke,elke
+3F.250	Welke kleur hebben de eieren van de meeste holenbroedende vogels? | WG=hebben | zn=kleur,eieren,vogels | lw=de,de | bn=holenbroedende | vn=Welke
+3F.251	Eerst moet de volledige bisschoppenvergadering zich over deze zaak beraden hebben. | WG=moet zich beraden hebben | zn=bisschoppenvergadering,zaak | lw=de | bn=volledige | vn=zich,deze
+3F.252	Op deze wijze wilden ze protesteren tegen opheffing van de plaatselijke eenmansschool. | WG=wilden protesteren | zn=wijze,opheffing,eenmansschool | lw=de | bn=plaatselijke | vn=deze,ze
+3F.253	Men moest zich op de nieuwe oppositietaak gaan instellen. | WG=moest zich gaan instellen | zn=oppositietaak | lw=de | bn=nieuwe | vn=Men,zich
+3F.254	Tom zit de hele dag in zijn kamer niks te doen. | PV=zit | zn=Tom,dag,kamer | lw=de | bn=hele | vn=zijn,niks
+3F.255	Ze hebben de hele dag zitten te slapen. | PV=hebben | zn=dag | lw=de | bn=hele | vn=Ze
+3F.256	Ik werd gevraagd naar mijn persoonlijke mening over de kwestie. | PV=werd | zn=mening,kwestie | lw=de | bn=persoonlijke | vn=Ik,mijn
+3F.257	Welke moderne Franse stad werd door de Romeinen Autricum genoemd? | PV=werd | zn=stad,Romeinen,Autricum | lw=de | bn=moderne,Franse | vn=Welke
+3F.258	In mijn bedrijf zijn er ook een aantal buitenlandse werknemers. | PV=zijn | zn=bedrijf,aantal,werknemers | lw=een | bn=buitenlandse | vn=mijn
+3F.259	De oude man stond met zijn rug naar me toe. | PV=stond | zn=man,rug | lw=De | bn=oude | vn=zijn,me
+3F.260	Door de harde regen zijn we niet gaan vissen. | PV=zijn | zn=regen | lw=de | bn=harde | vn=we
+3F.261	Hij is de hele dag thuis gebleven in plaats van uit te gaan. | PV=is | zn=dag,plaats | lw=de | bn=hele | vn=Hij
+3F.262	We zouden de hele zomer in Boston moeten blijven. | PV=zouden | zn=zomer,Boston | lw=de | bn=hele | vn=We
+3F.263	Een nieuwe leraar zal de klas voor zijn rekening nemen. | PV=zal | zn=leraar,klas,rekening | lw=Een,de | bn=nieuwe | vn=zijn
+3F.264	Ik bracht het grootste deel van mijn leven hier in Boston door. | PV=bracht | zn=deel,leven,Boston | lw=het | bn=grootste | vn=Ik,mijn
+3F.265	In welk land in Afrika is een nieuwe grondwet aangenomen? | PV=is | zn=land,Afrika,grondwet | lw=een | bn=nieuwe | vn=welk
+3F.266	Hij bracht tevens zijn beste wensen over voor het welzijn van de hele koninklijke familie. | PV=bracht | zn=wensen,welzijn,familie | lw=het,de | bn=beste,hele,koninklijke | vn=Hij,zijn
+3F.267	In welke stad werd de Internationale Conferentie over Bevolking en Ontwikkeling gehouden? | PV=werd | zn=stad,Conferentie,Bevolking,Ontwikkeling | lw=de | bn=Internationale | vn=welke
+3F.268	De afgelopen week werden er in de Utrechtse Camera-bioscoop elke dag Tarzanfilms gedraaid. | PV=werden | zn=week,Camera-bioscoop,dag,Tarzanfilms | lw=De,de | bn=afgelopen,Utrechtse | vn=elke
+3F.269	Hij had de eer voorgesteld te worden aan een groot schrijver. | PV=had | zn=eer,schrijver | lw=de,een | bn=groot | vn=Hij
+3F.270	Ons bedrijf is van plan een nieuwe chemische fabriek te bouwen in Rusland. | PV=is | zn=bedrijf,plan,fabriek,Rusland | lw=een | bn=nieuwe,chemische | vn=Ons
+3F.271	Er is een grote supermarkt bij mij in de buurt. | PV=is | zn=supermarkt,buurt | lw=een,de | bn=grote | vn=mij
+3F.272	Deze berg is het hele jaar door bedekt met sneeuw. | PV=is | zn=berg,jaar,sneeuw | lw=het | bn=hele | vn=Deze
+3F.273	Ik ga graag naar de bioscoop om buitenlandse films te zien. | PV=ga | zn=bioscoop,films | lw=de | bn=buitenlandse | vn=Ik
+3F.274	Hij woonde het grootste deel van zijn leven in het buitenland. | PV=woonde | zn=deel,leven,buitenland | lw=het,het | bn=grootste | vn=Hij,zijn
+3F.275	Zou jij een vertrouwde gebruiker willen worden? | PV=Zou | zn=gebruiker | lw=een | bn=vertrouwde | vn=jij
+3F.276	De studenten moeten elke zin in drie vreemde talen vertalen. | PV=moeten | zn=studenten,zin,talen | lw=De | bn=vreemde | vn=elke
+3F.277	Ik zou hem niet willen ontmoeten in een donkere plaats. | PV=zou | zn=plaats | lw=een | bn=donkere | vn=Ik,hem
+3F.278	In de vroege geschiedenis van Bazel worden die gebieden mee beschreven. | PV=worden | zn=geschiedenis,Bazel,gebieden | lw=de | bn=vroege | vn=die
+3F.279	Er stond hem een schitterende carrière te wachten. | PV=stond | zn=carrière | lw=een | bn=schitterende | vn=hem
+3F.280	Er is een zwart gat in het centrum van onze Melkweg. | PV=is | zn=gat,centrum,Melkweg | lw=een,het | bn=zwart | vn=onze
+3F.281	Ik wil graag op de hoogte blijven van nieuwe vacatures. | PV=wil | zn=hoogte,vacatures | lw=de | bn=nieuwe | vn=Ik
+3F.282	Sinds die tijd is er in het Russische elftal dan ook veel veranderd. | PV=is | zn=tijd,elftal | lw=het | bn=Russische | vn=die
+3F.283	Met die kennis zou je een wijs besluit moeten kunnen maken. | PV=zou | zn=kennis,besluit | lw=een | bn=wijs | vn=die,je
+3F.284	De dierentuin bevindt zich in het oostelijke deel van de stad. | PV=bevindt | zn=dierentuin,deel,stad | lw=De,het,de | bn=oostelijke | vn=zich
+3F.285	In het ideale scenario hoeft niemand zijn baan te verliezen. | PV=hoeft | zn=scenario,baan | lw=het | bn=ideale | vn=niemand,zijn
+3F.286	Ik zou graag een bekende voetballer willen worden. | PV=zou | zn=voetballer | lw=een | bn=bekende | vn=Ik
+3F.287	Volgend jaar is er een groot festival in deze stad. | PV=is | zn=jaar,festival,stad | lw=een | bn=Volgend,groot | vn=deze
+3F.288	Op de middelbare school stond ik iedere ochtend om zes uur op. | PV=stond | zn=school,ochtend,uur | lw=de | bn=middelbare | vn=ik,iedere
+3F.289	Met moeite wisten de Duitsers een volledige vernietiging van hun centrale front te voorkomen. | PV=wisten | zn=moeite,Duitsers,vernietiging,front | lw=de,een | bn=volledige,centrale | vn=hun
+3F.290	Op welke datum nam het Spaanse parlement een wet ter bestrijding van corruptie aan? | PV=nam | zn=datum,parlement,wet,bestrijding,corruptie | lw=het,een | bn=Spaanse | vn=welke
+3F.291	De vergadering wordt iedere maand gehouden in de kleine zaal. | PV=wordt | zn=vergadering,maand,zaal | lw=De,de | bn=kleine | vn=iedere
+3F.292	Ik heb al een groot deel van mijn leven geleefd. | PV=heb | zn=deel,leven | lw=een | bn=groot | vn=Ik,mijn
+3F.293	Tot nog toe konden in principe alle gemeenten een dergelijke uitkering verstrekken. | PV=konden | zn=principe,gemeenten,uitkering | lw=een | bn=dergelijke | vn=alle
+3F.294	Hij wordt tot de grootste wetenschappers van de wereld gerekend. | PV=wordt | zn=wetenschappers,wereld | lw=de,de | bn=grootste | vn=Hij
+3F.295	Pas na een lang geschil kwamen ze tot een conclusie. | PV=kwamen | zn=geschil,conclusie | lw=een,een | bn=lang | vn=ze
+3F.296	Ik geef ook les in de Portugese taal van Brazilië. | PV=geef | zn=les,taal,Brazilië | lw=de | bn=Portugese | vn=Ik
+3F.297	Men kent nog maar een klein deel van het heelal. | PV=kent | zn=deel,heelal | lw=een,het | bn=klein | vn=Men
+3F.298	We kwamen overeen het huishoudelijk werk te verdelen. | PV=kwamen | zn=werk | lw=het | bn=huishoudelijk | vn=We
+3F.299	Een van zijn grootste talenten was schrijven met een pen tussen zijn tenen. | PV=was | zn=talenten,pen,tenen | lw=een | bn=grootste | vn=zijn,zijn
+3F.300	Hun auto nam deel aan een van de zwaarste races ter wereld. | PV=nam | zn=auto,deel,races,wereld | lw=de | bn=zwaarste | vn=Hun

@@ -1,0 +1,75 @@
+2F.1	Mijn beste vriend geeft me altijd goede raad. | O=Mijn beste vriend | WG=geeft | LV=goede raad | MV=me | zn=vriend,raad | bn=beste,goede | vn=Mijn,me
+2F.2	Hij heeft me zijn echte naam niet gegeven. | O=Hij | WG=heeft gegeven | LV=zijn echte naam | MV=me | zn=naam | bn=echte | vn=Hij,me,zijn
+2F.3	Kun je me een huis geven? | O=je | WG=Kun geven | LV=een huis | MV=me | zn=huis | lw=een | vn=je,me
+2F.4	Mag ik u een vraag stellen? | O=ik | WG=Mag stellen | LV=een vraag | MV=u | zn=vraag | lw=een | vn=ik,u
+2F.5	Ik zal hem het boek morgen geven. | O=Ik | WG=zal geven | LV=het boek | MV=hem | zn=boek | lw=het | vn=Ik,hem
+2F.6	Ik zal u het boek geven. | O=Ik | WG=zal geven | LV=het boek | MV=u | zn=boek | lw=het | vn=Ik,u
+2F.7	Ik zal je het boek geven. | O=Ik | WG=zal geven | LV=het boek | MV=je | zn=boek | lw=het | vn=Ik,je
+2F.8	Ik heb hem een paar boeken gegeven. | O=Ik | WG=heb gegeven | LV=een paar boeken | MV=hem | zn=paar,boeken | lw=een | vn=Ik,hem
+2F.9	Ik zal u morgen een antwoord geven. | O=Ik | WG=zal geven | LV=een antwoord | MV=u | zn=antwoord | lw=een | vn=Ik,u
+2F.10	Mag ik u een bezoek brengen? | O=ik | WG=Mag brengen | LV=een bezoek | MV=u | zn=bezoek | lw=een | vn=ik,u
+2F.11	Willen jullie me een plezier doen? | O=jullie | WG=Willen doen | LV=een plezier | MV=me | zn=plezier | lw=een | vn=jullie,me
+2F.12	Ik heb hem het geld gegeven. | O=Ik | WG=heb gegeven | LV=het geld | MV=hem | zn=geld | lw=het | vn=Ik,hem
+2F.13	Mag ik u een aantal vragen stellen? | O=ik | WG=Mag stellen | LV=een aantal vragen | MV=u | zn=aantal,vragen | lw=een | vn=ik,u
+2F.14	Kan je me een voorbeeld geven? | O=je | WG=Kan geven | LV=een voorbeeld | MV=me | zn=voorbeeld | lw=een | vn=je,me
+2F.15	Kunt u me een foto sturen? | O=u | WG=Kunt sturen | LV=een foto | MV=me | zn=foto | lw=een | vn=u,me
+2F.16	Kan iemand me de tijd vertellen? | O=iemand | WG=Kan vertellen | LV=de tijd | MV=me | zn=tijd | lw=de | vn=iemand,me
+2F.17	Ze heeft mij gisteren een bezoek gebracht. | O=Ze | WG=heeft gebracht | LV=een bezoek | MV=mij | zn=bezoek | lw=een | vn=Ze,mij
+2F.18	Ik moet je een vraag stellen. | O=Ik | WG=moet stellen | LV=een vraag | MV=je | zn=vraag | lw=een | vn=Ik,je
+2F.19	Ik heb je een boek gegeven. | O=Ik | WG=heb gegeven | LV=een boek | MV=je | zn=boek | lw=een | vn=Ik,je
+2F.20	Hij gaf me het geld terug. | O=Hij | WG=gaf terug | LV=het geld | MV=me | zn=geld | lw=het | vn=Hij,me
+2F.21	Hij heeft mij een hand gegeven. | O=Hij | WG=heeft gegeven | LV=een hand | MV=mij | zn=hand | lw=een | vn=Hij,mij
+2F.22	Wie wil mij een bericht sturen? | O=Wie | WG=wil sturen | LV=een bericht | MV=mij | zn=bericht | lw=een | vn=Wie,mij
+2F.23	Tom heeft me een boek gegeven. | O=Tom | WG=heeft gegeven | LV=een boek | MV=me | zn=Tom,boek | lw=een | vn=me
+2F.24	Ik zal u het geld betalen. | O=Ik | WG=zal betalen | LV=het geld | MV=u | zn=geld | lw=het | vn=Ik,u
+2F.25	Ik heb je al de helft gegeven. | O=Ik | WG=heb gegeven | LV=de helft | MV=je | zn=helft | lw=de | vn=Ik,je
+2F.26	Kun je ons een voorbeeld geven? | O=je | WG=Kun geven | LV=een voorbeeld | MV=ons | zn=voorbeeld | lw=een | vn=je,ons
+2F.27	Ik ging het oude huis in. | O=Ik | WG=ging in | LV=het oude huis | MV=∅ | zn=huis | lw=het | bn=oude | vn=Ik
+2F.28	Ik heb het de hele dag gedaan. | O=Ik | WG=heb gedaan | LV=het | MV=∅ | zn=dag | lw=de | bn=hele | vn=Ik,het
+2F.29	Ik kwam een oude vrouw tegen. | O=Ik | WG=kwam tegen | LV=een oude vrouw | MV=∅ | zn=vrouw | lw=een | bn=oude | vn=Ik
+2F.30	We hebben een goed leven samen. | O=We | WG=hebben samen | LV=een goed leven | MV=∅ | zn=leven | lw=een | bn=goed | vn=We
+2F.31	Kan je me iets meer tijd geven? | O=je | WG=Kan geven | LV=iets meer tijd | MV=me | zn=tijd | vn=je,me,iets
+2F.32	Waarom zou ik jou mijn geld geven? | O=ik | WG=zou geven | LV=mijn geld | MV=jou | zn=geld | vn=ik,jou,mijn
+2F.33	Waarom zou ik jullie mijn geld geven? | O=ik | WG=zou geven | LV=mijn geld | MV=jullie | zn=geld | vn=ik,jullie,mijn
+2F.34	Heeft u een leuke reis gehad? | O=u | WG=Heeft gehad | LV=een leuke reis | MV=∅ | zn=reis | lw=een | bn=leuke | vn=u
+2F.35	Laten we een nieuw leven beginnen. | O=we | WG=Laten beginnen | LV=een nieuw leven | MV=∅ | zn=leven | lw=een | bn=nieuw | vn=we
+2F.36	Ik heb een moeilijk leven gehad. | O=Ik | WG=heb gehad | LV=een moeilijk leven | MV=∅ | zn=leven | lw=een | bn=moeilijk | vn=Ik
+2F.37	Gisteren heeft hij een grote man gezien. | O=hij | WG=heeft gezien | LV=een grote man | MV=∅ | zn=man | lw=een | bn=grote | vn=hij
+2F.38	Toen kreeg ik een goed idee. | O=ik | WG=kreeg | LV=een goed idee | MV=∅ | zn=idee | lw=een | bn=goed | vn=ik
+2F.39	Heb je een goede Thanksgiving gehad? | O=je | WG=Heb gehad | LV=een goede Thanksgiving | MV=∅ | zn=Thanksgiving | lw=een | bn=goede | vn=je
+2F.40	Ik wil een nieuwe auto kopen. | O=Ik | WG=wil kopen | LV=een nieuwe auto | MV=∅ | zn=auto | lw=een | bn=nieuwe | vn=Ik
+2F.41	Ik wil een nieuwe taal leren. | O=Ik | WG=wil leren | LV=een nieuwe taal | MV=∅ | zn=taal | lw=een | bn=nieuwe | vn=Ik
+2F.42	In hem heb ik een goede vriend gevonden. | O=ik | WG=heb gevonden | LV=een goede vriend | MV=∅ | zn=vriend | lw=een | bn=goede | vn=hem,ik
+2F.43	Ze heeft een nieuw boek geschreven. | O=Ze | WG=heeft geschreven | LV=een nieuw boek | MV=∅ | zn=boek | lw=een | bn=nieuw | vn=Ze
+2F.44	Ik ga een nieuwe auto kopen. | O=Ik | WG=ga kopen | LV=een nieuwe auto | MV=∅ | zn=auto | lw=een | bn=nieuwe | vn=Ik
+2F.45	Ik wil mijn werk tot een goed einde brengen. | O=Ik | WG=wil brengen | LV=mijn werk | MV=∅ | zn=werk,einde | lw=een | bn=goed | vn=Ik,mijn
+2F.46	Ik heb maar een paar hele goede vrienden. | O=Ik | WG=heb | LV=een paar hele goede vrienden | MV=∅ | zn=paar,vrienden | lw=een | bn=hele,goede | vn=Ik
+2F.47	Heb je een mooie reis gemaakt? | O=je | WG=Heb gemaakt | LV=een mooie reis | MV=∅ | zn=reis | lw=een | bn=mooie | vn=je
+2F.48	Je gaat niet de goede kant op. | O=Je | WG=gaat op | LV=de goede kant | MV=∅ | zn=kant | lw=de | bn=goede | vn=Je
+2F.49	Een echte vriend zou me nooit vergeten. | O=Een echte vriend | WG=zou vergeten | LV=me | MV=∅ | zn=vriend | lw=Een | bn=echte | vn=me
+2F.50	Tot nu toe heb ik een goede dag gehad. | O=ik | WG=heb gehad | LV=een goede dag | MV=∅ | zn=dag | lw=een | bn=goede | vn=ik
+2F.51	We moeten een goed voorbeeld geven. | O=We | WG=moeten geven | LV=een goed voorbeeld | MV=∅ | zn=voorbeeld | lw=een | bn=goed | vn=We
+2F.52	Ik moet een nieuwe telefoon kopen. | O=Ik | WG=moet kopen | LV=een nieuwe telefoon | MV=∅ | zn=telefoon | lw=een | bn=nieuwe | vn=Ik
+2F.53	Vandaag heb ik een nieuwe vriend gemaakt. | O=ik | WG=heb gemaakt | LV=een nieuwe vriend | MV=∅ | zn=vriend | lw=een | bn=nieuwe | vn=ik
+2F.54	Gisteren zag ze een grote man. | O=ze | WG=zag | LV=een grote man | MV=∅ | zn=man | lw=een | bn=grote | vn=ze
+2F.55	Gisteren had ik een vrije dag. | O=ik | WG=had | LV=een vrije dag | MV=∅ | zn=dag | lw=een | bn=vrije | vn=ik
+2F.56	Kunnen we een nieuwe auto kopen? | O=we | WG=Kunnen kopen | LV=een nieuwe auto | MV=∅ | zn=auto | lw=een | bn=nieuwe | vn=we
+2F.57	Zien jullie het witte huis? | O=jullie | WG=Zien | LV=het witte huis | MV=∅ | zn=huis | lw=het | bn=witte | vn=jullie
+2F.58	Ik ga een groot huis kopen. | O=Ik | WG=ga kopen | LV=een groot huis | MV=∅ | zn=huis | lw=een | bn=groot | vn=Ik
+2F.59	Met het geld kon hij een nieuwe auto kopen. | O=hij | WG=kon kopen | LV=een nieuwe auto | MV=∅ | zn=geld,auto | lw=het,een | bn=nieuwe | vn=hij
+2F.60	Niemand kon het juiste antwoord geven. | O=Niemand | WG=kon geven | LV=het juiste antwoord | MV=∅ | zn=antwoord | lw=het | bn=juiste | vn=Niemand
+2F.61	Hij heeft me zijn woord gegeven. | O=Hij | WG=heeft gegeven | LV=zijn woord | MV=me | zn=woord | vn=Hij,me,zijn
+2F.62	Ik zal jou mijn verhaal vertellen. | O=Ik | WG=zal vertellen | LV=mijn verhaal | MV=jou | zn=verhaal | vn=Ik,jou,mijn
+2F.63	Waarom heb je het haar niet gezegd? | O=je | WG=heb gezegd | LV=het | MV=haar | zn=haar | vn=je,het
+2F.64	Waarom heeft Tom het ons niet gewoon gezegd? | O=Tom | WG=heeft gezegd | LV=het | MV=ons | zn=Tom | vn=het,ons
+2F.65	Ik moet je iets vertellen over Tom. | O=Ik | WG=moet vertellen | LV=iets | MV=je | zn=Tom | vn=Ik,je,iets
+2F.66	Ik zal je mijn naam vertellen. | O=Ik | WG=zal vertellen | LV=mijn naam | MV=je | zn=naam | vn=Ik,je,mijn
+2F.67	Ik zal u mijn verhaal vertellen. | O=Ik | WG=zal vertellen | LV=mijn verhaal | MV=u | zn=verhaal | vn=Ik,u,mijn
+2F.68	Ik zal je hun namen vertellen. | O=Ik | WG=zal vertellen | LV=hun namen | MV=je | zn=namen | vn=Ik,je,hun
+2F.69	Tom wilde je iets vertellen. | O=Tom | WG=wilde vertellen | LV=iets | MV=je | zn=Tom | vn=je,iets
+2F.70	Zij had mij niet haar naam genoemd. | O=Zij | WG=had genoemd | LV=haar naam | MV=mij | zn=naam | vn=Zij,mij,haar
+2F.71	Hij heeft me zijn naam niet gezegd. | O=Hij | WG=heeft gezegd | LV=zijn naam | MV=me | zn=naam | vn=Hij,me,zijn
+2F.72	Ik kan het mijn vader niet vertellen. | O=Ik | WG=kan vertellen | LV=het | MV=mijn vader | zn=vader | vn=Ik,het,mijn
+2F.73	Wat zou je zeggen van een goede massage? | O=je | WG=zou zeggen | LV=Wat | MV=∅ | zn=massage | lw=een | bn=goede
+2F.74	Wat een groot huis heb je! | O=je | WG=heb | LV=Wat een groot huis | MV=∅ | zn=huis | lw=een | bn=groot
+2F.75	Je hebt toch nog een heel leven voor je. | O=Je | WG=hebt | LV=een heel leven | zn=leven | lw=een | bn=heel | vn=Je,je

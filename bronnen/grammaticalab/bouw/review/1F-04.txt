@@ -1,0 +1,75 @@
+1F.226	Ik werk niet op vrije dagen. | O=Ik | WG=werk | zn=dagen | bn=vrije | vn=Ik
+1F.227	We willen beter onderwijs voor onze kinderen. | O=We | WG=willen | zn=onderwijs,kinderen | bn=beter | vn=We,onze
+1F.228	Ik hou van oude boeken. | O=Ik | WG=hou | zn=boeken | bn=oude | vn=Ik
+1F.229	We gingen naar zijn nieuwe huis. | O=We | WG=gingen | zn=huis | bn=nieuwe | vn=We,zijn
+1F.230	Hij kent Frans en natuurlijk ook Engels. | O=Hij | WG=kent | zn=Frans,Engels | bn=natuurlijk | vn=Hij
+1F.231	Ik hou van mooie dingen. | O=Ik | WG=hou | zn=dingen | bn=mooie | vn=Ik
+1F.232	Hij zoekt naar goed werk. | O=Hij | WG=zoekt | zn=werk | bn=goed | vn=Hij
+1F.233	Ze haalt prachtige kleuren uit kurkuma. | O=Ze | WG=haalt | zn=kleuren,kurkuma | bn=prachtige | vn=Ze
+1F.234	Hij stond daar met gesloten ogen. | O=Hij | WG=stond | zn=ogen | bn=gesloten | vn=Hij
+1F.235	Hij volgt op grote afstand. | O=Hij | WG=volgt | zn=afstand | bn=grote | vn=Hij
+1F.236	Onze leraar houdt van zijn nieuwe auto. | O=Onze leraar | WG=houdt | zn=leraar,auto | bn=nieuwe | vn=Onze,zijn
+1F.237	Ik houd van rood vlees. | O=Ik | WG=houd | zn=vlees | bn=rood | vn=Ik
+1F.238	Ik antwoord graag op dergelijke vragen. | O=Ik | WG=antwoord | zn=vragen | bn=dergelijke | vn=Ik
+1F.239	Sommige mensen houden alleen van grote honden. | O=Sommige mensen | WG=houden | zn=mensen,honden | bn=grote | vn=Sommige
+1F.240	Ik luister graag naar klassieke muziek. | O=Ik | WG=luister | zn=muziek | bn=klassieke | vn=Ik
+1F.241	Ze kwamen met volle kracht. | O=Ze | WG=kwamen | zn=kracht | bn=volle | vn=Ze
+1F.242	Hij praat onzin van hoog niveau. | O=Hij | WG=praat | zn=onzin,niveau | bn=hoog | vn=Hij
+1F.243	Veel mensen schrijven over hun dagelijks leven. | O=Veel mensen | WG=schrijven | zn=mensen,leven | bn=dagelijks | vn=hun
+1F.244	Zijn oude kat leeft nog. | O=Zijn oude kat | WG=leeft | zn=kat | bn=oude | vn=Zijn
+1F.245	Ik at met mijn kleine broer. | O=Ik | WG=at | zn=broer | bn=kleine | vn=Ik,mijn
+1F.246	Ik maak me nog steeds grote zorgen. | PV=maak | zn=zorgen | bn=grote | vn=Ik,me
+1F.247	Veel jonge Romeinen gingen naar Griekenland. | O=Veel jonge Romeinen | WG=gingen | zn=Romeinen,Griekenland | bn=jonge
+1F.248	Ik zie haar een keer per week. | O=Ik | WG=zie | LV=haar | zn=keer,week | lw=een | vn=Ik,haar
+1F.249	Ik zie een huis. | O=Ik | WG=zie | LV=een huis | zn=huis | lw=een | vn=Ik
+1F.250	Ze weet de weg. | O=Ze | WG=weet | LV=de weg | zn=weg | lw=de | vn=Ze
+1F.251	Ik zie het huis. | O=Ik | WG=zie | LV=het huis | zn=huis | lw=het | vn=Ik
+1F.252	Ik doe dit niet voor het geld. | O=Ik | WG=doe | LV=dit | zn=geld | lw=het | vn=Ik,dit
+1F.253	Ik weet hier de weg niet. | O=Ik | WG=weet | LV=de weg | zn=weg | lw=de | vn=Ik
+1F.254	Hij doet alles op het laatste moment. | O=Hij | WG=doet | LV=alles | zn=moment | lw=het | vn=Hij,alles
+1F.255	Hij zag het meisje. | O=Hij | WG=zag | LV=het meisje | zn=meisje | lw=het | vn=Hij
+1F.256	Ik zag de video. | O=Ik | WG=zag | LV=de video | zn=video | lw=de | vn=Ik
+1F.257	Ze verwacht een kind. | O=Ze | WG=verwacht | LV=een kind | zn=kind | lw=een | vn=Ze
+1F.258	Ik voel de energie. | O=Ik | WG=voel | LV=de energie | zn=energie | lw=de | vn=Ik
+1F.259	Ik maak van jou een man. | O=Ik | WG=maak | LV=een man | zn=man | lw=een | vn=Ik,jou
+1F.260	Ik zag het meisje. | O=Ik | WG=zag | LV=het meisje | zn=meisje | lw=het | vn=Ik
+1F.261	Niemand kent de toekomst. | O=Niemand | WG=kent | LV=de toekomst | zn=toekomst | lw=de | vn=Niemand
+1F.262	Jullie verloren de hoop. | O=Jullie | WG=verloren | LV=de hoop | zn=hoop | lw=de | vn=Jullie
+1F.263	Het leven betekent niets zonder vrienden. | O=Het leven | WG=betekent | LV=niets | zn=leven,vrienden | lw=Het | vn=niets
+1F.264	Ik kreeg een idee. | O=Ik | WG=kreeg | LV=een idee | zn=idee | lw=een | vn=Ik
+1F.265	De twee vrouwen kennen elkaar. | O=De twee vrouwen | WG=kennen | LV=elkaar | zn=vrouwen | lw=De | vn=elkaar
+1F.266	Ze kijken een film. | O=Ze | WG=kijken | LV=een film | zn=film | lw=een | vn=Ze
+1F.267	Ik schreef een boek. | O=Ik | WG=schreef | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.268	De man helpt zijn vrouw. | O=De man | WG=helpt | LV=zijn vrouw | zn=man,vrouw | lw=De | vn=zijn
+1F.269	Ik doe het werk morgen wel. | O=Ik | WG=doe | LV=het werk | zn=werk | lw=het | vn=Ik
+1F.270	Ik deed het voor het geld. | O=Ik | WG=deed | LV=het | zn=geld | lw=het | vn=Ik,het
+1F.271	We kennen het verhaal. | O=We | WG=kennen | LV=het verhaal | zn=verhaal | lw=het | vn=We
+1F.272	Ze verwacht een kind in juni. | O=Ze | WG=verwacht | LV=een kind | zn=kind,juni | lw=een | vn=Ze
+1F.273	Ik doe het later op de dag. | O=Ik | WG=doe | LV=het | zn=dag | lw=de | vn=Ik,het
+1F.274	Ik lees een boek. | O=Ik | WG=lees | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.275	Ze lezen een boek. | O=Ze | WG=lezen | LV=een boek | zn=boek | lw=een | vn=Ze
+1F.276	We kijken een film. | O=We | WG=kijken | LV=een film | zn=film | lw=een | vn=We
+1F.277	Ik neem een tweede baan. | O=Ik | WG=neem | LV=een tweede baan | zn=baan | lw=een | vn=Ik
+1F.278	Het nieuws maakte hem blij. | O=Het nieuws | WG=maakte | LV=hem | zn=nieuws | lw=Het | vn=hem
+1F.279	Hij wist het vanaf het begin. | O=Hij | WG=wist | LV=het | zn=begin | lw=het | vn=Hij,het
+1F.280	Ik kijk een film. | O=Ik | WG=kijk | LV=een film | zn=film | lw=een | vn=Ik
+1F.281	Wij delen een Netflix-account. | O=Wij | WG=delen | LV=een Netflix-account | zn=Netflix-account | lw=een | vn=Wij
+1F.282	Ik zoek een baan. | O=Ik | WG=zoek | LV=een baan | zn=baan | lw=een | vn=Ik
+1F.283	Ik vond dit op de grond. | O=Ik | WG=vond | LV=dit | zn=grond | lw=de | vn=Ik,dit
+1F.284	We kopen een auto. | O=We | WG=kopen | LV=een auto | zn=auto | lw=een | vn=We
+1F.285	De telefoon deed het weer niet. | O=De telefoon | WG=deed | LV=het | zn=telefoon | lw=De | vn=het
+1F.286	Hij wilde een auto. | O=Hij | WG=wilde | LV=een auto | zn=auto | lw=een | vn=Hij
+1F.287	Ik nam een foto. | O=Ik | WG=nam | LV=een foto | zn=foto | lw=een | vn=Ik
+1F.288	Je leest een boek. | O=Je | WG=leest | LV=een boek | zn=boek | lw=een | vn=Je
+1F.289	Ik schrijf een boek. | O=Ik | WG=schrijf | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.290	Ik vergeet nooit een naam. | O=Ik | WG=vergeet | LV=een naam | zn=naam | lw=een | vn=Ik
+1F.291	Ik zette de eerste stap. | O=Ik | WG=zette | LV=de eerste stap | zn=stap | lw=de | vn=Ik
+1F.292	Ze krijgen een baby. | O=Ze | WG=krijgen | LV=een baby | zn=baby | lw=een | vn=Ze
+1F.293	Ik begrijp de vraag echt niet. | O=Ik | WG=begrijp | LV=de vraag | zn=vraag | lw=de | vn=Ik
+1F.294	Ik neem bijna elke dag een bad. | O=Ik | WG=neem | LV=een bad | zn=dag,bad | lw=een | vn=Ik,elke
+1F.295	Ik neem elke avond een bad. | O=Ik | WG=neem | LV=een bad | zn=avond,bad | lw=een | vn=Ik,elke
+1F.296	Je ziet een boom. | O=Je | WG=ziet | LV=een boom | zn=boom | lw=een | vn=Je
+1F.297	Ik kende de waarheid al. | O=Ik | WG=kende | LV=de waarheid | zn=waarheid | lw=de | vn=Ik
+1F.298	Ik wist de waarheid al. | O=Ik | WG=wist | LV=de waarheid | zn=waarheid | lw=de | vn=Ik
+1F.299	Mevrouw Klein geeft elke vrijdag een test. | O=Mevrouw Klein | WG=geeft | LV=een test | zn=Mevrouw,vrijdag,test | lw=een | vn=elke
+1F.300	Ik vind het boek heel interessant. | O=Ik | WG=vind | LV=het boek | zn=boek | lw=het | vn=Ik

@@ -1,0 +1,75 @@
+1F.301	Ik neem een bus. | O=Ik | WG=neem | LV=een bus | zn=bus | lw=een | vn=Ik
+1F.302	Hij las een krant. | O=Hij | WG=las | LV=een krant | zn=krant | lw=een | vn=Hij
+1F.303	Ik bel u namens de heer Simon. | O=Ik | WG=bel | LV=u | zn=heer,Simon | lw=de | vn=Ik,u
+1F.304	Ik las het bericht opnieuw. | O=Ik | WG=las | LV=het bericht | zn=bericht | lw=het | vn=Ik
+1F.305	Ik begrijp de muziek niet. | O=Ik | WG=begrijp | LV=de muziek | zn=muziek | lw=de | vn=Ik
+1F.306	Ze eet een peer. | O=Ze | WG=eet | LV=een peer | zn=peer | lw=een | vn=Ze
+1F.307	We willen een kat. | O=We | WG=willen | LV=een kat | zn=kat | lw=een | vn=We
+1F.308	We zien elkaar in het vliegtuig. | O=We | WG=zien | LV=elkaar | zn=vliegtuig | lw=het | vn=We,elkaar
+1F.309	Ik schrijf een vertaling. | O=Ik | WG=schrijf | LV=een vertaling | zn=vertaling | lw=een | vn=Ik
+1F.310	Ik vond dit in de keuken. | O=Ik | WG=vond | LV=dit | zn=keuken | lw=de | vn=Ik,dit
+1F.311	Hij bezit een eigen vliegtuig. | O=Hij | WG=bezit | LV=een eigen vliegtuig | zn=vliegtuig | lw=een | vn=Hij
+1F.312	Ze ontmoeten de leraar. | O=Ze | WG=ontmoeten | LV=de leraar | zn=leraar | lw=de | vn=Ze
+1F.313	We kopen een cd. | O=We | WG=kopen | LV=een cd | zn=cd | lw=een | vn=We
+1F.314	Ik vond het idee vreselijk. | O=Ik | WG=vond | LV=het idee | zn=idee | lw=het | vn=Ik
+1F.315	Ze schrijft nu een boek. | O=Ze | WG=schrijft | LV=een boek | zn=boek | lw=een | vn=Ze
+1F.316	Ik schreef een brief aan mijn leraar. | O=Ik | WG=schreef | LV=een brief | zn=brief,leraar | lw=een | vn=Ik,mijn
+1F.317	Ik maak de regels niet. | O=Ik | WG=maak | LV=de regels | zn=regels | lw=de | vn=Ik
+1F.318	Ik reed de auto naar buiten. | O=Ik | WG=reed | LV=de auto | zn=auto | lw=de | vn=Ik
+1F.319	Zij leest een boek. | O=Zij | WG=leest | LV=een boek | zn=boek | lw=een | vn=Zij
+1F.320	Ze kregen ieder een dollar. | O=Ze | WG=kregen | LV=een dollar | zn=dollar | lw=een | vn=Ze,ieder
+1F.321	Jullie kennen de regels. | O=Jullie | WG=kennen | LV=de regels | zn=regels | lw=de | vn=Jullie
+1F.322	De meisjes bekijken elkaar. | O=De meisjes | WG=bekijken | LV=elkaar | zn=meisjes | lw=De | vn=elkaar
+1F.323	Ik schrijf de brief niet. | O=Ik | WG=schrijf | LV=de brief | zn=brief | lw=de | vn=Ik
+1F.324	Hij wou onmiddellijk een antwoord. | O=Hij | WG=wou | LV=een antwoord | zn=antwoord | lw=een | vn=Hij
+1F.325	Ik hoor de vogels. | O=Ik | WG=hoor | LV=de vogels | zn=vogels | lw=de | vn=Ik
+1F.326	Zij verwacht deze maand een baby. | O=Zij | WG=verwacht | LV=een baby | zn=maand,baby | lw=een | vn=Zij,deze
+1F.327	Ik las een boek. | O=Ik | WG=las | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.328	Ik bel je over een paar dagen. | O=Ik | WG=bel | LV=je | zn=paar,dagen | lw=een | vn=Ik,je
+1F.329	We kopen een hotel. | O=We | WG=kopen | LV=een hotel | zn=hotel | lw=een | vn=We
+1F.330	Ze bespreken het probleem. | O=Ze | WG=bespreken | LV=het probleem | zn=probleem | lw=het | vn=Ze
+1F.331	Ze sluit de deur. | O=Ze | WG=sluit | LV=de deur | zn=deur | lw=de | vn=Ze
+1F.332	Niemand bezit de maan. | O=Niemand | WG=bezit | LV=de maan | zn=maan | lw=de | vn=Niemand
+1F.333	Ze vonden de film niet goed. | O=Ze | WG=vonden | LV=de film | zn=film | lw=de | vn=Ze
+1F.334	Hij ziet het kantoor. | O=Hij | WG=ziet | LV=het kantoor | zn=kantoor | lw=het | vn=Hij
+1F.335	Hij geeft vlees aan de hond. | O=Hij | WG=geeft | LV=vlees | zn=vlees,hond | lw=de | vn=Hij
+1F.336	De film bracht haar aan het wenen. | O=De film | WG=bracht | LV=haar | zn=film,wenen | lw=De,het | vn=haar
+1F.337	De kinderen begrijpen alles. | O=De kinderen | WG=begrijpen | LV=alles | zn=kinderen | lw=De | vn=alles
+1F.338	Ik keek een film met hem. | O=Ik | WG=keek | LV=een film | zn=film | lw=een | vn=Ik,hem
+1F.339	Je helpt de armen niet. | O=Je | WG=helpt | LV=de armen | zn=armen | lw=de | vn=Je
+1F.340	Ze maakten het huis schoon. | O=Ze | WG=maakten | LV=het huis | zn=huis | lw=het | vn=Ze
+1F.341	Ik wou niet het geld. | O=Ik | WG=wou | LV=het geld | zn=geld | lw=het | vn=Ik
+1F.342	We weten de waarheid nog niet. | O=We | WG=weten | LV=de waarheid | zn=waarheid | lw=de | vn=We
+1F.343	Hij schrijft een brief. | O=Hij | WG=schrijft | LV=een brief | zn=brief | lw=een | vn=Hij
+1F.344	De hond volgde mij. | O=De hond | WG=volgde | LV=mij | zn=hond | lw=De | vn=mij
+1F.345	Ik bel je binnen een week. | O=Ik | WG=bel | LV=je | zn=week | lw=een | vn=Ik,je
+1F.346	Ik lees een tijdschrift. | O=Ik | WG=lees | LV=een tijdschrift | zn=tijdschrift | lw=een | vn=Ik
+1F.347	Ik breng je naar het station. | O=Ik | WG=breng | LV=je | zn=station | lw=het | vn=Ik,je
+1F.348	Hij hoorde het nieuws op de radio. | O=Hij | WG=hoorde | LV=het nieuws | zn=nieuws,radio | lw=het,de | vn=Hij
+1F.349	We krijgen een baby. | O=We | WG=krijgen | LV=een baby | zn=baby | lw=een | vn=We
+1F.350	Ik krijg de deur niet open. | O=Ik | WG=krijg | LV=de deur | zn=deur | lw=de | vn=Ik
+1F.351	Ze ontmoeten de professor. | O=Ze | WG=ontmoeten | LV=de professor | zn=professor | lw=de | vn=Ze
+1F.352	U verloor de hoop. | O=U | WG=verloor | LV=de hoop | zn=hoop | lw=de | vn=U
+1F.353	Jullie verdienen de prijs. | O=Jullie | WG=verdienen | LV=de prijs | zn=prijs | lw=de | vn=Jullie
+1F.354	Hij zette zijn huis in de verkoop. | O=Hij | WG=zette | LV=zijn huis | zn=huis,verkoop | lw=de | vn=Hij,zijn
+1F.355	Ze rijdt een BMW. | O=Ze | WG=rijdt | LV=een BMW | zn=BMW | lw=een | vn=Ze
+1F.356	Hij verdient de prijs. | O=Hij | WG=verdient | LV=de prijs | zn=prijs | lw=de | vn=Hij
+1F.357	Hij volgt je op de voet. | O=Hij | WG=volgt | LV=je | zn=voet | lw=de | vn=Hij,je
+1F.358	Hij zoekt een baan. | O=Hij | WG=zoekt | LV=een baan | zn=baan | lw=een | vn=Hij
+1F.359	Hij vertelt altijd de waarheid. | O=Hij | WG=vertelt | LV=de waarheid | zn=waarheid | lw=de | vn=Hij
+1F.360	Ik snap het verband niet. | O=Ik | WG=snap | LV=het verband | zn=verband | lw=het | vn=Ik
+1F.361	Mijn moeder maakt het ontbijt klaar. | O=Mijn moeder | WG=maakt | LV=het ontbijt | zn=moeder,ontbijt | lw=het | vn=Mijn
+1F.362	Hij leest een boek. | O=Hij | WG=leest | LV=een boek | zn=boek | lw=een | vn=Hij
+1F.363	Hij krijgt de zak. | O=Hij | WG=krijgt | LV=de zak | zn=zak | lw=de | vn=Hij
+1F.364	Ze tekenen een hond en een huis. | O=Ze | WG=tekenen | LV=een hond en een huis | zn=hond,huis | lw=een,een | vn=Ze
+1F.365	Ik volg een jongen. | O=Ik | WG=volg | LV=een jongen | zn=jongen | lw=een | vn=Ik
+1F.366	Hij zette zijn auto voor het gebouw. | O=Hij | WG=zette | LV=zijn auto | zn=auto,gebouw | lw=het | vn=Hij,zijn
+1F.367	We nemen elke dag een bad. | O=We | WG=nemen | LV=een bad | zn=dag,bad | lw=een | vn=We,elke
+1F.368	Ik verkocht een boek. | O=Ik | WG=verkocht | LV=een boek | zn=boek | lw=een | vn=Ik
+1F.369	Ze verloor een boek. | O=Ze | WG=verloor | LV=een boek | zn=boek | lw=een | vn=Ze
+1F.370	Hij eet het dier. | O=Hij | WG=eet | LV=het dier | zn=dier | lw=het | vn=Hij
+1F.371	Ik bel je over een week. | O=Ik | WG=bel | LV=je | zn=week | lw=een | vn=Ik,je
+1F.372	Ze gooien olie op het vuur. | O=Ze | WG=gooien | LV=olie | zn=olie,vuur | lw=het | vn=Ze
+1F.373	Mijn broer kijkt thuis een film. | O=Mijn broer | WG=kijkt | LV=een film | zn=broer,film | lw=een | vn=Mijn
+1F.374	Hij won de race opnieuw. | O=Hij | WG=won | LV=de race | zn=race | lw=de | vn=Hij
+1F.375	We zien elkaar op het schip. | O=We | WG=zien | LV=elkaar | zn=schip | lw=het | vn=We,elkaar
