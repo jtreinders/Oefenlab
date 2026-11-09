@@ -26,9 +26,9 @@ node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
    tijdsbepalingen, rangtelwoorden en graadwoorden als bijvoeglijk naamwoord, enzovoort).
    Ook een inhoudsfilter (geweld, ziekte, politiek, religie, alcohol, relaties, scheldwoorden).
    Eigen niveau-indeling: 1F kort en eenvoudig, 2F vragen/inversie/meer werkwoorden, 3F lang.
-3. **Nagekeken** (`bouw/review/`): Claude heeft 1.420 zinnen met hun ontleding gelezen
+3. **Nagekeken** (`bouw/review/`): Claude heeft (stand 9-11-2026) 1.960 zinnen met hun ontleding gelezen, in twee rondes
    (`review/*.txt`) en per zin een oordeel gegeven in `review/oordeel.txt`
-   (`x` = weg, `-lv` = alleen dat onderwerp weg). 1.057 zinnen bleven over. Alleen deze komen in Oefenen.
+   (`x` = weg, `-lv` = alleen dat onderwerp weg). Ruim 1.300 zinnen bleven over. Alleen deze komen in Oefenen. Nieuwe rondes maak je met `nieuwe_ronde.py`.
 4. **Vrij proberen** krijgt daarnaast per niveau ruim 3.500 zinnen die de filters doorkomen maar niet
    één voor één zijn gelezen (veld `n` ontbreekt). In steekproeven zat daarin ongeveer 1 fout op 15 à 20.
    De app toont het label *nog niet nagekeken* en een meldknop.

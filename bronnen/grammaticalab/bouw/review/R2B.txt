@@ -1,0 +1,90 @@
+R2B.1	Je hebt toch nog je heel leven voor je. | O=Je | WG=hebt | zn=leven | bn=heel | vn=Je,je,je
+R2B.2	Ze ziet er als een oude vrouw uit. | PV=ziet | zn=vrouw | lw=een | bn=oude | vn=Ze
+R2B.3	Dat zeg ik de hele tijd. | O=ik | WG=zeg | lw=de | bn=hele
+R2B.4	Er is een groot probleem. | PV=is | zn=probleem | lw=een | bn=groot
+R2B.5	Er kwam bij mij een goed idee naar boven. | WG=kwam | zn=idee | lw=een | bn=goed | vn=mij
+R2B.6	Het heeft niets te maken met het echte leven. | PV=heeft | lw=het | bn=echte | vn=Het,niets
+R2B.7	Het hele team moet er zijn. | PV=moet | zn=team | lw=Het | bn=hele
+R2B.8	Ik wil u graag en gratis Duits leren. | O=Ik | WG=wil leren | zn=Duits | bn=gratis | vn=Ik,u
+R2B.9	Ik zal morgen de hele dag hier zijn. | PV=zal | zn=dag | lw=de | bn=hele | vn=Ik
+R2B.10	Er zijn vele oude gebruiken in Japan. | PV=zijn | zn=gebruiken,Japan | bn=oude
+R2B.11	Er was eens een klein meisje. | PV=was | zn=meisje | lw=een | bn=klein
+R2B.12	Ik wilde de hele tijd bij hem zijn. | PV=wilde | zn=tijd | lw=de | bn=hele | vn=Ik,hem
+R2B.13	Wat stond er op het grote boek? | WG=stond | zn=boek | lw=het | bn=grote
+R2B.14	Wat voor mooie ogen heb jij! | O=jij | WG=heb | zn=ogen | bn=mooie
+R2B.15	Je hebt nooit tijd voor belangrijke dingen! | O=Je | WG=hebt | LV=tijd | zn=tijd,dingen | bn=belangrijke | vn=Je
+R2B.16	Hij ziet er een goed mens uit. | PV=ziet | zn=mens | lw=een | bn=goed | vn=Hij
+R2B.17	Ik ga je een extra kans geven. | PV=ga | zn=kans | lw=een | bn=extra | vn=Ik,je
+R2B.18	Er bestaat geen goed antwoord. | WG=bestaat | zn=antwoord | bn=goed
+R2B.19	Ze is afgelopen jaar geboren. | PV=is | zn=jaar | bn=afgelopen | vn=Ze
+R2B.20	Ik ben gisteren aan een nieuw boek begonnen. | PV=ben | zn=boek | lw=een | bn=nieuw | vn=Ik
+R2B.21	Ik stel me veel mooie dingen voor. | O=Ik | WG=stel voor | zn=dingen | bn=mooie | vn=Ik,me
+R2B.22	Hij kreeg van zijn ouders veel goede raad mee. | PV=kreeg | zn=ouders,raad | bn=goede | vn=Hij,zijn
+R2B.23	Hij zal over een half uur hier zijn. | PV=zal | zn=uur | lw=een | bn=half | vn=Hij
+R2B.24	Zet ze op de juiste plaats! | PV=Zet | zn=plaats | lw=de | bn=juiste | vn=ze
+R2B.25	Ik ben de juiste naam vergeten. | PV=ben | zn=naam | lw=de | bn=juiste | vn=Ik
+R2B.26	Er gebeuren goede dingen. | WG=gebeuren | zn=dingen | bn=goede
+R2B.27	Ik heb een kleine blog over de Nederlandse taal. | O=Ik | WG=heb | zn=blog,taal | lw=een,de | bn=kleine,Nederlandse | vn=Ik
+R2B.28	Waar is een goed hotel? | PV=is | zn=hotel | lw=een | bn=goed
+R2B.29	Schildpadden kunnen een hoge leeftijd bereiken. | O=Schildpadden | WG=kunnen bereiken | LV=een hoge leeftijd | MV=∅ | zn=Schildpadden,leeftijd | lw=een | bn=hoge
+R2B.30	Afgelopen zondag ben ik naar het park gegaan. | O=ik | WG=ben gegaan | LV=∅ | MV=∅ | zn=zondag,park | lw=het | bn=Afgelopen | vn=ik
+R2B.31	Afgelopen zaterdag ging ik naar het park. | O=ik | WG=ging | LV=∅ | MV=∅ | zn=zaterdag,park | lw=het | bn=Afgelopen | vn=ik
+R2B.32	Waarom hou je van zwarte koffie? | O=je | WG=hou | LV=∅ | MV=∅ | zn=koffie | bn=zwarte | vn=je
+R2B.33	We hebben er afgelopen week over gesproken. | WG=hebben gesproken | zn=week | bn=afgelopen | vn=We
+R2B.34	Weinig mensen begrijpen de echte zin van het leven. | PV=begrijpen | zn=mensen,zin,leven | lw=de,het | bn=echte
+R2B.35	Ik heb nog nooit een betere stereo gehad. | O=Ik | WG=heb gehad | LV=een betere stereo | MV=∅ | zn=stereo | lw=een | bn=betere | vn=Ik
+R2B.36	Ze hebben betere dagen gezien. | O=Ze | WG=hebben gezien | LV=∅ | MV=∅ | zn=dagen | bn=betere | vn=Ze
+R2B.37	Laten we genieten van de lange vakantie! | O=we | WG=Laten genieten | LV=∅ | MV=∅ | zn=vakantie | lw=de | bn=lange | vn=we
+R2B.38	Ik heb een witte hond en een zwarte hond. | O=Ik | WG=heb | LV=een witte hond en een zwarte hond | MV=∅ | zn=hond,hond | lw=een,een | bn=witte,zwarte | vn=Ik
+R2B.39	In februari hadden we een korte vakantie. | O=we | WG=hadden | LV=een korte vakantie | MV=∅ | zn=februari,vakantie | lw=een | bn=korte | vn=we
+R2B.40	Ik heb een zwarte hond en een witte hond. | O=Ik | WG=heb | LV=een zwarte hond en een witte hond | MV=∅ | zn=hond,hond | lw=een,een | bn=zwarte,witte | vn=Ik
+R2B.41	Er is veel gebeurd sinds vorig jaar. | WG=is gebeurd | zn=jaar | bn=vorig
+R2B.42	Geen van de studenten heeft het juiste antwoord. | WG=heeft | zn=studenten,antwoord | lw=de,het | bn=juiste
+R2B.43	Vorig jaar ging ik naar Boston. | O=ik | WG=ging | LV=∅ | MV=∅ | zn=jaar,Boston | bn=Vorig | vn=ik
+R2B.44	Vorig jaar ben ik naar Boston geweest. | O=ik | WG=ben geweest | LV=∅ | MV=∅ | zn=jaar,Boston | bn=Vorig | vn=ik
+R2B.45	Ik heb dat sinds vorig jaar niet meer gedaan. | O=Ik | WG=heb gedaan | LV=dat | MV=∅ | zn=jaar | bn=vorig
+R2B.46	Vorig jaar zijn we naar Londen geweest. | O=we | WG=zijn geweest | LV=∅ | MV=∅ | zn=jaar,Londen | bn=Vorig | vn=we
+R2B.47	Ik laat me een nieuw huis bouwen. | O=Ik | WG=laat bouwen | LV=een nieuw huis | MV=∅ | zn=huis | lw=een | bn=nieuw | vn=Ik,me
+R2B.48	Vorig jaar ben ik naar Boston gegaan. | O=ik | WG=ben gegaan | LV=∅ | MV=∅ | zn=jaar,Boston | bn=Vorig | vn=ik
+R2B.49	We hebben geen nieuws over hem sinds vorig jaar. | O=We | WG=hebben | LV=geen nieuws | MV=∅ | zn=nieuws,jaar | bn=vorig
+R2B.50	Heb je dat vorig jaar aan hem gegeven? | O=je | WG=Heb gegeven | LV=dat | zn=jaar | bn=vorig
+R2B.51	We hebben vorig seizoen maar één wedstrijd gewonnen. | O=We | WG=hebben gewonnen | LV=één wedstrijd | MV=∅ | zn=seizoen,wedstrijd | bn=vorig | vn=We
+R2B.52	Vorig jaar reden zij naar Kyoto. | O=zij | WG=reden | LV=∅ | MV=∅ | zn=jaar,Kyoto | bn=Vorig | vn=zij
+R2B.53	Die studenten komen van een hele goede school. | O=Die studenten | WG=komen | LV=∅ | MV=∅ | zn=studenten,school | lw=een | bn=hele,goede | vn=Die
+R2B.54	Wat is er afgelopen nacht gebeurd? | WG=is gebeurd | zn=nacht | bn=afgelopen
+R2B.55	Tom heeft vorig jaar de wedstrijd gewonnen. | O=Tom | WG=heeft gewonnen | LV=de wedstrijd | MV=∅ | zn=Tom,jaar,wedstrijd | lw=de | bn=vorig
+R2B.56	Waarom wilt u uw huidige baan verlaten? | O=u | WG=wilt verlaten | LV=uw huidige baan | MV=∅ | zn=baan | bn=huidige | vn=u,uw
+R2B.57	Waarom willen jullie je huidige baan verlaten? | O=jullie | WG=willen verlaten | LV=je huidige baan | MV=∅ | zn=baan | bn=huidige | vn=jullie,je
+R2B.58	Elke oplossing brengt nieuwe problemen met zich. | O=Elke oplossing | WG=brengt zich | LV=nieuwe problemen | MV=∅ | zn=oplossing,problemen | bn=nieuwe | vn=Elke,zich
+R2B.59	Waarom wil je je huidige baan verlaten? | O=je | WG=wil verlaten | LV=je huidige baan | MV=∅ | zn=baan | bn=huidige | vn=je,je
+R2B.60	Oude mensen denken te veel aan het verleden. | PV=denken | zn=mensen,verleden | lw=het | bn=Oude
+R2B.61	Tom bleef de hele nacht praten. | PV=bleef | zn=Tom,nacht | lw=de | bn=hele
+R2B.62	Ga je komende week naar Boston? | O=je | WG=Ga | LV=∅ | MV=∅ | zn=week,Boston | bn=komende | vn=je
+R2B.63	Ik bleef de hele dag thuis. | PV=bleef | zn=dag | lw=de | bn=hele | vn=Ik
+R2B.64	Ze bleef de hele dag thuis. | PV=bleef | zn=dag | lw=de | bn=hele | vn=Ze
+R2B.65	Ik kan het komende uur niet eten. | O=Ik | WG=kan eten | LV=∅ | MV=∅ | zn=uur | lw=het | bn=komende | vn=Ik
+R2B.66	Een kleine stad ligt tussen de grote steden. | O=Een kleine stad | WG=ligt | LV=∅ | MV=∅ | zn=stad,steden | lw=Een,de | bn=kleine,grote
+R2B.67	Ik praat graag over de goede oude tijd. | O=Ik | WG=praat | LV=∅ | MV=∅ | zn=tijd | lw=de | bn=goede,oude | vn=Ik
+R2B.68	Waarom houd je van zwarte koffie? | O=je | WG=houd | LV=∅ | MV=∅ | zn=koffie | bn=zwarte | vn=je
+R2B.69	De hele wereld kijkt toe. | O=De hele wereld | WG=kijkt toe | LV=∅ | MV=∅ | zn=wereld | lw=De | bn=hele
+R2B.70	Hier staat een oud museum. | O=een oud museum | WG=staat | LV=∅ | MV=∅ | zn=museum | lw=een | bn=oud
+R2B.71	Hij heeft een belangrijke positie binnen het bedrijf. | O=Hij | WG=heeft | zn=positie,bedrijf | lw=een,het | bn=belangrijke | vn=Hij
+R2B.72	Ik kan niet slapen met een gesloten deur. | O=Ik | WG=kan slapen | LV=∅ | MV=∅ | zn=deur | lw=een | bn=gesloten | vn=Ik
+R2B.73	Uw brief heb ik in goede orde ontvangen. | O=ik | WG=heb ontvangen | LV=Uw brief | MV=∅ | zn=brief,orde | bn=goede | vn=Uw,ik
+R2B.74	Je moet naar je oude moeder luisteren. | O=Je | WG=moet luisteren | LV=∅ | MV=∅ | zn=moeder | bn=oude | vn=Je,je
+R2B.75	Het nieuwe plan is gebaseerd op ons idee. | PV=is | zn=plan,idee | lw=Het | bn=nieuwe | vn=ons
+R2B.76	In welke Russische steden ben je nog niet geweest? | O=je | WG=ben geweest | LV=∅ | MV=∅ | zn=steden | bn=Russische | vn=welke,je
+R2B.77	Fred schreef aan zijn moeder een lange brief. | O=Fred | WG=schreef | LV=een lange brief | zn=Fred,moeder,brief | lw=een | bn=lange | vn=zijn
+R2B.78	Afgelopen nacht was er een brand in de wijk. | PV=was | zn=nacht,brand,wijk | lw=een,de | bn=Afgelopen
+R2B.79	Er stond een lange rij voor de winkel. | WG=stond | zn=rij,winkel | lw=een,de | bn=lange
+R2B.80	De meeste mensen schrijven over hun dagelijks leven. | O=De meeste mensen | WG=schrijven | LV=∅ | MV=∅ | zn=mensen,leven | lw=De | bn=dagelijks | vn=hun
+R2B.81	We hebben een interessant boek in het Duits. | O=We | WG=hebben | zn=boek,Duits | lw=een,het | bn=interessant | vn=We
+R2B.82	Ik ging vorig weekend uit eten. | O=Ik | WG=ging eten | LV=∅ | MV=∅ | zn=weekend | bn=vorig | vn=Ik
+R2B.83	We moeten een echt resultaat hebben. | O=We | WG=moeten hebben | LV=een echt resultaat | MV=∅ | zn=resultaat | lw=een | bn=echt | vn=We
+R2B.84	Wat heb je vorig weekend gedaan? | O=je | WG=heb gedaan | LV=Wat | MV=∅ | zn=weekend | bn=vorig
+R2B.85	Heb je mijn groene boek gezien? | O=je | WG=Heb gezien | LV=mijn groene boek | MV=∅ | zn=boek | bn=groene | vn=je,mijn
+R2B.86	U moet een officiële brief schrijven aan de directeur. | O=U | WG=moet schrijven | LV=een officiële brief | zn=brief,directeur | lw=een,de | bn=officiële | vn=U
+R2B.87	Ik heb mijn oude auto op het internet verkocht. | O=Ik | WG=heb verkocht | LV=mijn oude auto | MV=∅ | zn=auto,internet | lw=het | bn=oude | vn=Ik,mijn
+R2B.88	Maria woont helemaal alleen in een groot huis. | O=Maria | WG=woont | LV=∅ | MV=∅ | zn=Maria,huis | lw=een | bn=groot
+R2B.89	Ze lag op de bank met gesloten ogen. | O=Ze | WG=lag | LV=∅ | MV=∅ | zn=bank,ogen | lw=de | bn=gesloten | vn=Ze
+R2B.90	Waarom is er geen warm water? | PV=is | zn=water | bn=warm

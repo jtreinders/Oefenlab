@@ -89,6 +89,12 @@ def bouw():
     uit = {}
     for niveau in ('1F', '2F', '3F'):
         recs = [compact(per_id[i], t, True) for i, t in nagekeken.items() if per_id[i]['niveau'] == niveau]
+        if niveau == '3F':
+            # Op 3F zijn weinig zinnen met een meewerkend voorwerp. Lange 2F-zinnen met mv tellen hier ook mee.
+            for i, t in nagekeken.items():
+                r = per_id[i]
+                if r['niveau'] == '2F' and 'mv' in afhankelijk(t) and r['mv'] and sum(x[1] != 'lt' for x in r['tokens']) >= 8:
+                    recs.append(compact(r, afhankelijk(t) & {'pv', 'wg', 'og', 'lv', 'mv'}, True))
         # Ongeziene zinnen voor Vrij proberen: eenvoudige woorden eerst, geen dubbele tekst.
         pool = sorted((r for r in K if r['niveau'] == niveau and r['id'] not in gezien),
                       key=lambda r: (-(r['freq'] or 0), r['id']))

@@ -1,0 +1,120 @@
+R3F.1	Ik moet het kunnen doen! | O=Ik | WG=moet kunnen doen | LV=het | MV=∅ | vn=Ik,het
+R3F.2	Zou je het kunnen doen? | O=je | WG=Zou kunnen doen | LV=het | MV=∅ | vn=je,het
+R3F.3	Ik heb het niet kunnen doen. | O=Ik | WG=heb kunnen doen | LV=het | MV=∅ | vn=Ik,het
+R3F.4	Ik heb dat ook niet kunnen doen. | O=Ik | WG=heb kunnen doen | LV=dat | MV=∅
+R3F.5	Hij zou het kunnen doen. | O=Hij | WG=zou kunnen doen | LV=het | MV=∅ | vn=Hij,het
+R3F.6	Ze had het niet kunnen doen. | O=Ze | WG=had kunnen doen | LV=het | MV=∅ | vn=Ze,het
+R3F.7	Je had het kunnen doen. | O=Je | WG=had kunnen doen | LV=het | MV=∅ | vn=Je,het
+R3F.8	U had het kunnen doen. | O=U | WG=had kunnen doen | LV=het | MV=∅ | vn=U,het
+R3F.9	Wat had ik kunnen doen? | O=ik | WG=had kunnen doen | LV=Wat | MV=∅
+R3F.10	Ik had dat kunnen doen. | O=Ik | WG=had kunnen doen | LV=dat | MV=∅
+R3F.11	Dat had ik niet kunnen doen. | O=ik | WG=had kunnen doen | LV=Dat | MV=∅
+R3F.12	Ik zal het niet gaan zien. | O=Ik | WG=zal gaan zien | LV=het | MV=∅ | vn=Ik,het
+R3F.13	Tom gaat het moeten doen. | O=Tom | WG=gaat moeten doen | LV=het | MV=∅ | vn=het
+R3F.14	Dat zou je wel moeten doen. | O=je | WG=zou moeten doen | LV=Dat | MV=∅
+R3F.15	Dat had ik moeten kunnen doen. | O=ik | WG=had moeten kunnen doen | LV=Dat | MV=∅
+R3F.16	Ik had dat niet moeten doen. | O=Ik | WG=had moeten doen | LV=dat | MV=∅
+R3F.17	Hij had dat niet moeten doen. | O=Hij | WG=had moeten doen | LV=dat | MV=∅
+R3F.18	Je had dat niet moeten doen. | O=Je | WG=had moeten doen | LV=dat | MV=∅
+R3F.19	Wat had ik moeten doen? | O=ik | WG=had moeten doen | LV=Wat | MV=∅
+R3F.20	Je zou het uit moeten doen. | O=Je | WG=zou uit moeten doen | LV=het | MV=∅ | vn=Je,het
+R3F.21	Je zou dat nu moeten doen. | O=Je | WG=zou moeten doen | LV=dat | MV=∅
+R3F.22	Zou jij het kunnen doen? | O=jij | WG=Zou kunnen doen | LV=het | MV=∅ | vn=jij,het
+R3F.23	Zij had dat niet moeten doen. | O=Zij | WG=had moeten doen | LV=dat | MV=∅
+R3F.24	Hij zou iets voor haar moeten doen. | O=Hij | WG=zou moeten doen | LV=iets | vn=Hij,iets,haar
+R3F.25	Jullie had het kunnen doen. | O=Jullie | WG=had kunnen doen | LV=het | MV=∅ | vn=Jullie,het
+R3F.26	Jullie moeten iets gaan doen. | O=Jullie | WG=moeten gaan doen | LV=iets | MV=∅ | vn=Jullie,iets
+R3F.27	Waarom heeft ze Yidir laten gaan? | O=ze | WG=heeft laten gaan | LV=Yidir | MV=∅ | zn=Yidir | vn=ze
+R3F.28	Zou je ons alleen kunnen laten? | O=je | WG=Zou kunnen laten | LV=ons | MV=∅ | vn=je,ons
+R3F.29	Kunnen jullie het me laten zien? | O=jullie | WG=Kunnen laten zien | LV=het | MV=∅ | vn=jullie,het,me
+R3F.30	Ik had je niet alleen moeten laten. | O=Ik | WG=had moeten laten | LV=je | MV=∅ | vn=Ik,je
+R3F.31	Ik kan hem dat niet laten doen. | O=Ik | WG=kan laten doen | LV=dat | MV=∅
+R3F.32	Ze heeft alles kunnen zien. | O=Ze | WG=heeft kunnen zien | LV=alles | MV=∅ | vn=Ze,alles
+R3F.33	Zonder u had ik het niet kunnen doen. | O=ik | WG=had kunnen doen | LV=het | MV=∅ | vn=u,ik,het
+R3F.34	Je zou het af moeten doen. | O=Je | WG=zou af moeten doen | LV=het | MV=∅ | vn=Je,het
+R3F.35	Ik zou het willen zien. | O=Ik | WG=zou willen zien | LV=het | MV=∅ | vn=Ik,het
+R3F.36	Ik zou haar willen zien. | O=Ik | WG=zou willen zien | LV=haar | MV=∅ | vn=Ik,haar
+R3F.37	Zou u een ufo willen zien? | O=u | WG=Zou willen zien | LV=een ufo | MV=∅ | zn=ufo | lw=een | vn=u
+R3F.38	Zou je dat met mij willen doen? | O=je | WG=Zou willen doen | LV=dat | MV=∅
+R3F.39	Dat heb ik niet willen doen. | O=ik | WG=heb willen doen | LV=Dat | MV=∅
+R3F.40	Zou u iets voor mij willen doen? | O=u | WG=Zou willen doen | LV=iets | vn=u,iets,mij
+R3F.41	Zou je een ufo willen zien? | O=je | WG=Zou willen zien | LV=een ufo | MV=∅ | zn=ufo | lw=een | vn=je
+R3F.42	Ik zou wel een Toyota willen hebben. | O=Ik | WG=zou willen hebben | LV=een Toyota | MV=∅ | zn=Toyota | lw=een | vn=Ik
+R3F.43	Ik zou dat wel eens willen zien. | O=Ik | WG=zou willen zien | LV=dat | MV=∅
+R3F.44	Iedereen zou dat moeten doen. | O=Iedereen | WG=zou moeten doen | LV=dat | MV=∅
+R3F.45	Je zou dit werk willen doen. | O=Je | WG=zou willen doen | LV=dit werk | MV=∅ | zn=werk | vn=Je,dit
+R3F.46	Hij zal het werk niet kunnen doen. | O=Hij | WG=zal kunnen doen | LV=het werk | MV=∅ | zn=werk | lw=het | vn=Hij
+R3F.47	Ik had het nooit moeten doen. | O=Ik | WG=had moeten doen | LV=het | MV=∅ | vn=Ik,het
+R3F.48	Dat zal je zelf moeten doen. | O=je | WG=zal moeten doen | LV=Dat | MV=∅
+R3F.49	Dat zou je ook zelf kunnen doen. | O=je | WG=zou kunnen doen | LV=Dat | MV=∅
+R3F.50	Ik had het toch niet kunnen weten. | O=Ik | WG=had kunnen weten | LV=het | MV=∅ | vn=Ik,het
+R3F.51	Hoe had ik dat moeten weten? | O=ik | WG=had moeten weten | LV=dat | MV=∅
+R3F.52	Ik had het moeten weten! | O=Ik | WG=had moeten weten | LV=het | MV=∅ | vn=Ik,het
+R3F.53	Zij zou dat moeten weten. | O=Zij | WG=zou moeten weten | LV=dat | MV=∅
+R3F.54	Dat had ik niet kunnen weten. | O=ik | WG=had kunnen weten | LV=Dat | MV=∅
+R3F.55	Iedereen zou dat moeten weten. | O=Iedereen | WG=zou moeten weten | LV=dat | MV=∅
+R3F.56	Dat zou ze moeten weten. | O=ze | WG=zou moeten weten | LV=Dat | MV=∅
+R3F.57	Dat had je moeten weten. | O=je | WG=had moeten weten | LV=Dat | MV=∅
+R3F.58	Hoe had je het kunnen weten? | O=je | WG=had kunnen weten | LV=het | MV=∅ | vn=je,het
+R3F.59	Had ik dat moeten weten? | O=ik | WG=Had moeten weten | LV=dat | MV=∅
+R3F.60	Ik heb altijd al je huis willen zien. | O=Ik | WG=heb willen zien | LV=al je huis | MV=∅ | zn=huis | vn=Ik,je
+R3F.61	Ik zou dat moeten weten. | O=Ik | WG=zou moeten weten | LV=dat | MV=∅
+R3F.62	Ik had nooit iets moeten zeggen. | O=Ik | WG=had moeten zeggen | LV=iets | MV=∅ | vn=Ik,iets
+R3F.63	Ik had dat niet moeten zeggen. | O=Ik | WG=had moeten zeggen | LV=dat | MV=∅
+R3F.64	Had ik u moeten zeggen? | O=ik | WG=Had moeten zeggen | LV=u | MV=∅ | vn=ik,u
+R3F.65	Dat had je moeten zeggen. | O=je | WG=had moeten zeggen | LV=Dat | MV=∅
+R3F.66	Ik had het zelf niet beter kunnen zeggen. | O=Ik | WG=had kunnen zeggen | LV=het | MV=∅ | vn=Ik,het
+R3F.67	Dat zullen jullie zelf moeten doen. | O=jullie | WG=zullen moeten doen | LV=Dat | MV=∅
+R3F.68	We zullen dat niet voor u kunnen doen. | O=We | WG=zullen kunnen doen | LV=dat
+R3F.69	Dat zou ik zeker willen doen. | O=ik | WG=zou willen doen | LV=Dat | MV=∅
+R3F.70	Misschien had ik dat niet moeten doen. | O=ik | WG=had moeten doen | LV=dat | MV=∅
+R3F.71	Wat zou je graag willen doen? | O=je | WG=zou willen doen | LV=Wat | MV=∅
+R3F.72	Ik zou iets willen vragen. | O=Ik | WG=zou willen vragen | LV=iets | MV=∅ | vn=Ik,iets
+R3F.73	Tom had het moeten vragen. | O=Tom | WG=had moeten vragen | LV=het | MV=∅ | vn=het
+R3F.74	Ze zou dat kunnen gezien hebben. | O=Ze | WG=zou kunnen gezien hebben | LV=dat | MV=∅
+R3F.75	Hij heeft hem nooit terug gezien. | O=Hij | WG=heeft terug gezien | LV=hem | MV=∅ | vn=Hij,hem
+R3F.76	Zou je graag veel geld willen hebben? | O=je | WG=Zou willen hebben | LV=veel geld | MV=∅ | zn=geld | vn=je
+R3F.77	Waarom zou ik mijn geld terug willen? | O=ik | WG=zou terug willen | LV=mijn geld | MV=∅ | zn=geld | vn=ik,mijn
+R3F.78	Je had een foto moeten nemen. | O=Je | WG=had moeten nemen | LV=een foto | MV=∅ | zn=foto | lw=een | vn=Je
+R3F.79	Tom zou dat anders gedaan hebben. | O=Tom | WG=zou gedaan hebben | LV=dat | MV=∅ | zn=Tom
+R3F.80	Ik zou het anders gedaan hebben. | O=Ik | WG=zou gedaan hebben | LV=het | MV=∅ | vn=Ik,het
+R3F.81	Hoe zou je dat anders gedaan hebben? | O=je | WG=zou gedaan hebben | LV=dat | MV=∅
+R3F.82	Zo zou ik het gedaan hebben. | O=ik | WG=zou gedaan hebben | LV=het | MV=∅ | vn=ik,het
+R3F.83	Kan je het werk over twee dagen gedaan hebben? | O=je | WG=Kan gedaan hebben | LV=het werk | MV=∅ | zn=werk,dagen | lw=het | vn=je
+R3F.84	Dat kan hij niet gedaan hebben. | O=hij | WG=kan gedaan hebben | LV=Dat | MV=∅
+R3F.85	Tom zou het nooit gedaan hebben. | O=Tom | WG=zou gedaan hebben | LV=het | MV=∅ | zn=Tom | vn=het
+R3F.86	Ik zou het hebben gedaan. | O=Ik | WG=zou hebben gedaan | LV=het | MV=∅ | vn=Ik,het
+R3F.87	Ik zou dat niet hebben gedaan. | O=Ik | WG=zou hebben gedaan | LV=dat | MV=∅
+R3F.88	Wat zou u gedaan hebben? | O=u | WG=zou gedaan hebben | LV=Wat | MV=∅
+R3F.89	Wat zou je kunnen hebben gedaan? | O=je | WG=zou kunnen hebben gedaan | LV=Wat | MV=∅
+R3F.90	We hadden dat niet moeten doen. | O=We | WG=hadden moeten doen | LV=dat | MV=∅
+R3F.91	Die vrouw kon het niet hebben gezien. | O=Die vrouw | WG=kon hebben gezien | LV=het | MV=∅ | zn=vrouw | vn=Die,het
+R3F.92	Die vrouw kon het niet gezien hebben. | O=Die vrouw | WG=kon gezien hebben | LV=het | MV=∅ | zn=vrouw | vn=Die,het
+R3F.93	Zou u hem buiten kunnen laten? | O=u | WG=Zou buiten kunnen laten | LV=hem | MV=∅ | vn=u,hem
+R3F.94	Ik had dat niet moeten eten. | O=Ik | WG=had moeten eten | LV=dat | MV=∅
+R3F.95	Ik had het werk in minder dan een uur klaar. | PV=had | LV=het werk | MV=∅ | zn=werk,uur | lw=het,een | vn=Ik
+R3F.96	Zou u me kunnen helpen? | O=u | WG=Zou kunnen helpen | LV=me | MV=∅ | vn=u,me
+R3F.97	Alleen jij zou me kunnen helpen. | O=Alleen jij | WG=zou kunnen helpen | LV=me | MV=∅ | vn=jij,me
+R3F.98	Jij alleen zou me kunnen helpen. | O=Jij | WG=zou kunnen helpen | LV=me | MV=∅ | vn=Jij,me
+R3F.99	Laten we haar gaan helpen! | O=we | WG=Laten gaan helpen | LV=haar | MV=∅ | vn=we,haar
+R3F.100	Zou u mij kunnen helpen? | O=u | WG=Zou kunnen helpen | LV=mij | MV=∅ | vn=u,mij
+R3F.101	Ik zou je graag willen helpen. | O=Ik | WG=zou willen helpen | LV=je | MV=∅ | vn=Ik,je
+R3F.102	Zou u me willen helpen? | O=u | WG=Zou willen helpen | LV=me | MV=∅ | vn=u,me
+R3F.103	Je zou haar moeten helpen. | O=Je | WG=zou moeten helpen | LV=haar | MV=∅ | vn=Je,haar
+R3F.104	Je had hem met zijn werk moeten helpen. | O=Je | WG=had moeten helpen | LV=hem | MV=∅ | zn=werk | vn=Je,hem,zijn
+R3F.105	Zou ik u kunnen helpen? | O=ik | WG=Zou kunnen helpen | LV=u | MV=∅ | vn=ik,u
+R3F.106	Laten we hem gaan helpen! | O=we | WG=Laten gaan helpen | LV=hem | MV=∅ | vn=we,hem
+R3F.107	Ik zal jou niet kunnen helpen. | O=Ik | WG=zal kunnen helpen | LV=jou | MV=∅ | vn=Ik,jou
+R3F.108	U zou ons kunnen helpen. | O=U | WG=zou kunnen helpen | LV=ons | MV=∅ | vn=U,ons
+R3F.109	Waarom zou u ons willen helpen? | O=u | WG=zou willen helpen | LV=ons | MV=∅ | vn=u,ons
+R3F.110	Je zou me kunnen helpen. | O=Je | WG=zou kunnen helpen | LV=me | MV=∅ | vn=Je,me
+R3F.111	Je zou hem moeten helpen. | O=Je | WG=zou moeten helpen | LV=hem | MV=∅ | vn=Je,hem
+R3F.112	Ik zou je kunnen helpen. | O=Ik | WG=zou kunnen helpen | LV=je | MV=∅ | vn=Ik,je
+R3F.113	Zou je me kunnen helpen? | O=je | WG=Zou kunnen helpen | LV=me | MV=∅ | vn=je,me
+R3F.114	Ik had haar kunnen helpen. | O=Ik | WG=had kunnen helpen | LV=haar | MV=∅ | vn=Ik,haar
+R3F.115	Zou u ons kunnen helpen na school? | O=u | WG=Zou kunnen helpen | LV=ons | MV=∅ | zn=school | vn=u,ons
+R3F.116	We willen het thuis doen. | O=We | WG=willen thuis doen | LV=het | MV=∅ | vn=We,het
+R3F.117	Op de één of andere manier krijgt men het voor elkaar. | O=men | WG=krijgt | LV=het | zn=manier | lw=de | vn=men,het,elkaar
+R3F.118	Laten we een film gaan kijken. | O=we | WG=Laten gaan kijken | LV=een film | MV=∅ | zn=film | lw=een | vn=we
+R3F.119	Ik moet het werk af hebben tegen vier uur. | O=Ik | WG=moet af hebben | LV=het werk | MV=∅ | zn=werk,uur | lw=het | vn=Ik
+R3F.120	Ik zou hen misschien moeten helpen. | O=Ik | WG=zou moeten helpen | LV=hen | MV=∅ | vn=Ik,hen
