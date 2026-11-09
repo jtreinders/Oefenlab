@@ -8,17 +8,29 @@ const appRoot = new URL(
   import.meta.url,
 );
 import assert from "node:assert/strict";
-import { answer } from "../../../site/nederlands/grammaticalab/engine.mjs";
+import {topics} from "../../../site/nederlands/grammaticalab/catalog.mjs";
+import {extensionTheory} from "../../../site/nederlands/grammaticalab/theory-modules.mjs";
+import { answer, generate, patterns } from "../../../site/nederlands/grammaticalab/engine.mjs";
 // Synthetische goedkeuringen bestaan uitsluitend in het testproces, nooit
 // in de opgeleverde productiebank of kandidatenbestanden.
 import production from "../../../site/nederlands/grammaticalab/production.mjs";
 import {
-  produce,
+  emptyBank,
+  makeRecord,
+  runValidation,
   transition,
   exportProduction,
   timestamp,
 } from "../bank/model.mjs";
-const fixture = produce({ count: 2400 }).bank;
+// Directe, deterministische testfixtures: geen volumegeneratie met spreidingsquotum.
+const fixture = emptyBank(), unique=new Set();
+for(const p of patterns) for(let i=0;i<40;i++) {
+  const sentence=generate({seed:700000+i*patterns.length+Number(p.id.slice(1)),patternId:p.id});
+  if(unique.has(sentence.text))continue;
+  unique.add(sentence.text);
+  const record=makeRecord(sentence);runValidation(record,timestamp);
+  assert(record.checks.passed);fixture.records.push(record);
+}
 for (const r of fixture.records)
   transition(r, "approved", {
     actor: "DOM-testfixture",
@@ -100,7 +112,7 @@ for (const id of ["vrij", "oefen"])
       .length,
     9,
   );
-assert.equal(document.querySelector("#theory-topic").options.length, 9);
+assert.equal(document.querySelector("#theory-topic").options.length, topics.length + Object.keys(extensionTheory).length);
 set("topic", "og");
 set("level", "3F");
 set("count", 5);
@@ -112,6 +124,21 @@ click("#reveal");
 tab("oefen");
 tab("vrij");
 assert.deepEqual(state().vrij.round.question.selections, selected);
+// Fase 6: alle uitlegmodules renderen; fout, goed en tabwissel bewaren controlefeedback.
+for (const topic of [...topics.map(t=>t.id), ...Object.keys(extensionTheory)]) {
+  tab("uitleg");
+  const e=panel().querySelector("#theory-topic");
+  for(const o of e.options) {o.removeAttribute("selected");if(o.value===topic)o.setAttribute("selected","");}
+  e.dispatchEvent(new win.Event("change",{bubbles:true}));
+  assert(panel().querySelectorAll("mark").length>=2);
+  click('[data-control="1"]');
+  assert(panel().querySelector('.fb.bad').textContent.includes('Probeer opnieuw'));
+  click('[data-control="0"]');
+  assert(panel().querySelector('.fb.good').textContent.includes('Goed'));
+  tab("vrij");tab("uitleg");
+  assert.equal(state().uitleg.controlChoice,0);
+}
+tab("vrij");
 // Deselectie en twee aparte selecties, inclusief niet-aaneengesloten werkwoorden.
 click("[data-token]");
 for (let i = 0; i < 5; i++) solve();

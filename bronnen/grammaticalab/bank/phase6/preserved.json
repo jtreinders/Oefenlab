@@ -1,0 +1,10 @@
+[
+  {
+    "path": "site/nederlands/grammaticalab/production.mjs",
+    "sha256": "6dd798fee6b4f18612d8690b60554f7c125524d61c0c37d8da5f20162e2ec3b0"
+  },
+  {
+    "path": "bronnen/grammaticalab/bank/kandidaten.json.gz",
+    "sha256": "f6dcda2c721876c01053712abb8eab204bf711a365a9994d23c4d7c2a70b8d1c"
+  }
+]

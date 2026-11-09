@@ -1,0 +1,30 @@
+{
+  "total": 200,
+  "existing": 80,
+  "extensions": 120,
+  "selected": 50,
+  "contentAccepted": 164,
+  "doubt": 36,
+  "axes": {
+    "grammar": {
+      "pass": 200,
+      "doubt": 0
+    },
+    "meaning": {
+      "pass": 175,
+      "doubt": 25
+    },
+    "naturalness": {
+      "pass": 164,
+      "doubt": 36
+    },
+    "answerModels": {
+      "pass": 200,
+      "doubt": 0
+    },
+    "safety": {
+      "pass": 200,
+      "doubt": 0
+    }
+  }
+}

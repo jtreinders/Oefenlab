@@ -1,3 +1,4 @@
+import {lessonAdditions} from './theory-modules.mjs';
 // Vakinhoud los van generatie en bediening, uitbreidbaar per onderwerp.
 export const theory = {
   wg: {
@@ -185,3 +186,5 @@ export const theory = {
     steps: ["pv", "subject", "wg", "lv", "mv"],
   },
 };
+
+for (const [id, addition] of Object.entries(lessonAdditions)) Object.assign(theory[id], addition);
