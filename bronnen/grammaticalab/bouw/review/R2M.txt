@@ -1,0 +1,150 @@
+R2M.1	Ik kan het je nu niet geven. | O=Ik | WG=kan geven | LV=het | MV=je | vn=Ik,het,je
+R2M.2	Ik zal het u geven. | O=Ik | WG=zal geven | LV=het | MV=u | vn=Ik,het,u
+R2M.3	Kan je mij wat geld geven? | O=je | WG=Kan geven | LV=wat geld | MV=mij | zn=geld
+R2M.4	Ik zal haar het boek morgen geven. | O=Ik | WG=zal geven | LV=het boek | MV=haar | zn=boek | lw=het | vn=Ik,haar
+R2M.5	Waarom heeft ze hem dat gezegd? | O=ze | WG=heeft gezegd | LV=dat | MV=hem
+R2M.6	Dat heb ik je toch gezegd! | O=ik | WG=heb gezegd | LV=Dat | MV=je
+R2M.7	Je kan het me wel vertellen. | O=Je | WG=kan vertellen | LV=het | MV=me | vn=Je,het,me
+R2M.8	Ik moet je ook iets vertellen. | O=Ik | WG=moet vertellen | LV=iets | MV=je | vn=Ik,je,iets
+R2M.9	Ik kan haar dat niet vertellen. | O=Ik | WG=kan vertellen | LV=dat | MV=haar
+R2M.10	Ik zal het u vertellen. | O=Ik | WG=zal vertellen | LV=het | MV=u | vn=Ik,het,u
+R2M.11	Kun je het mij vertellen? | O=je | WG=Kun vertellen | LV=het | MV=mij | vn=je,het,mij
+R2M.12	Ik zal u nooit iets vertellen. | O=Ik | WG=zal vertellen | LV=iets | MV=u | vn=Ik,u,iets
+R2M.13	Ik kan u nog geen antwoord geven. | O=Ik | WG=kan geven | LV=geen antwoord | MV=u | zn=antwoord
+R2M.14	Kun je me iets over jezelf vertellen? | O=je | WG=Kun vertellen | LV=iets | MV=me | vn=je,me,iets,jezelf
+R2M.15	Ik kan je dat helaas niet zeggen. | O=Ik | WG=kan zeggen | LV=dat | MV=je
+R2M.16	Mag ik je een persoonlijke vraag stellen? | O=ik | WG=Mag stellen | LV=een persoonlijke vraag | MV=je | zn=vraag | lw=een | bn=persoonlijke | vn=ik,je
+R2M.17	U moet haar de waarheid vertellen! | O=U | WG=moet vertellen | LV=de waarheid | MV=haar | zn=waarheid | lw=de | vn=U,haar
+R2M.18	Morgen moet ik haar de waarheid vertellen. | O=ik | WG=moet vertellen | LV=de waarheid | MV=haar | zn=waarheid | lw=de | vn=ik,haar
+R2M.19	Waarom wil je ons de waarheid niet vertellen? | O=je | WG=wil vertellen | LV=de waarheid | MV=ons | zn=waarheid | lw=de | vn=je,ons
+R2M.20	Heeft hij je de waarheid gezegd? | O=hij | WG=Heeft gezegd | LV=de waarheid | MV=je | zn=waarheid | lw=de | vn=hij,je
+R2M.21	Ik kan haar de waarheid niet vertellen. | O=Ik | WG=kan vertellen | LV=de waarheid | MV=haar | zn=waarheid | lw=de | vn=Ik,haar
+R2M.22	Hebben ze hun de waarheid gezegd? | O=ze | WG=Hebben gezegd | LV=de waarheid | MV=hun | zn=waarheid | lw=de | vn=ze,hun
+R2M.23	Zullen zij me de waarheid vertellen? | O=zij | WG=Zullen vertellen | LV=de waarheid | MV=me | zn=waarheid | lw=de | vn=zij,me
+R2M.24	Waarom wilt u ons de waarheid niet vertellen? | O=u | WG=wilt vertellen | LV=de waarheid | MV=ons | zn=waarheid | lw=de | vn=u,ons
+R2M.25	Waarom willen jullie ons de waarheid niet vertellen? | O=jullie | WG=willen vertellen | LV=de waarheid | MV=ons | zn=waarheid | lw=de | vn=jullie,ons
+R2M.26	De vakantie heeft me rust gegeven. | O=De vakantie | WG=heeft gegeven | LV=rust | MV=me | zn=vakantie,rust | lw=De | vn=me
+R2M.27	Je kunt me de waarheid vertellen. | O=Je | WG=kunt vertellen | LV=de waarheid | MV=me | zn=waarheid | lw=de | vn=Je,me
+R2M.28	Hij kon haar de waarheid niet vertellen. | O=Hij | WG=kon vertellen | LV=de waarheid | MV=haar | zn=waarheid | lw=de | vn=Hij,haar
+R2M.29	Je moet hem de waarheid vertellen! | O=Je | WG=moet vertellen | LV=de waarheid | MV=hem | zn=waarheid | lw=de | vn=Je,hem
+R2M.30	Jullie moeten hem de waarheid vertellen! | O=Jullie | WG=moeten vertellen | LV=de waarheid | MV=hem | zn=waarheid | lw=de | vn=Jullie,hem
+R2M.31	Heeft Tom je dat gevraagd? | O=Tom | WG=Heeft gevraagd | LV=dat | MV=je
+R2M.32	Ik heb het hem gevraagd. | O=Ik | WG=heb gevraagd | LV=het | MV=hem | vn=Ik,het,hem
+R2M.33	Ik moet je de waarheid vertellen. | O=Ik | WG=moet vertellen | LV=de waarheid | MV=je | zn=waarheid | lw=de | vn=Ik,je
+R2M.34	Zal je me de waarheid vertellen? | O=je | WG=Zal vertellen | LV=de waarheid | MV=me | zn=waarheid | lw=de | vn=je,me
+R2M.35	Ik heb je je opdracht gegeven. | O=Ik | WG=heb gegeven | LV=je opdracht | MV=je | zn=opdracht
+R2M.36	Nu vertelt hij mij de waarheid. | O=hij | WG=vertelt | LV=de waarheid | MV=mij | zn=waarheid | lw=de | vn=hij,mij
+R2M.37	Heb je hem geen brief geschreven? | O=je | WG=Heb geschreven | LV=geen brief | MV=hem | zn=brief
+R2M.38	Ik ga hem dit boek verkopen. | O=Ik | WG=ga verkopen | LV=dit boek | MV=hem | zn=boek | vn=Ik,hem,dit
+R2M.39	Mag ik je een advies geven? | O=ik | WG=Mag geven | LV=een advies | MV=je | zn=advies | lw=een | vn=ik,je
+R2M.40	Ik zal je een goed advies geven. | O=Ik | WG=zal geven | LV=een goed advies | MV=je | zn=advies | lw=een | bn=goed | vn=Ik,je
+R2M.41	Mag ik u een gratis advies geven? | O=ik | WG=Mag geven | LV=een gratis advies | MV=u | zn=advies | lw=een | bn=gratis | vn=ik,u
+R2M.42	Ik heb hen geen vragen gesteld. | O=Ik | WG=heb gesteld | LV=geen vragen | MV=hen | zn=vragen
+R2M.43	Jullie hebben me goed advies gegeven. | O=Jullie | WG=hebben gegeven | LV=advies | MV=me | zn=advies | vn=Jullie,me
+R2M.44	Emilie heeft me een vraag gesteld. | O=Emilie | WG=heeft gesteld | LV=een vraag | MV=me | zn=Emilie,vraag | lw=een | vn=me
+R2M.45	De vader vertelde de kinderen een mooi verhaal. | O=De vader | WG=vertelde | LV=een mooi verhaal | MV=de kinderen | zn=vader,kinderen,verhaal | lw=De,de,een | bn=mooi
+R2M.46	Waarom vertelde hij haar dit? | O=hij | WG=vertelde | LV=dit | MV=haar | vn=hij,haar,dit
+R2M.47	Ik had u graag een vraag gesteld. | O=Ik | WG=had gesteld | LV=een vraag | MV=u | zn=vraag | lw=een | vn=Ik,u
+R2M.48	Je hebt me goed advies gegeven. | O=Je | WG=hebt gegeven | LV=advies | MV=me | zn=advies | vn=Je,me
+R2M.49	Zij heeft hem een paar vragen gesteld. | O=Zij | WG=heeft gesteld | LV=een paar vragen | MV=hem | zn=paar,vragen | lw=een | vn=Zij,hem
+R2M.50	Waarom vertelde men ons de waarheid niet? | O=men | WG=vertelde | LV=de waarheid | MV=ons | zn=waarheid | lw=de | vn=men,ons
+R2M.51	Ik heb hem een brief gestuurd. | O=Ik | WG=heb gestuurd | LV=een brief | MV=hem | zn=brief | lw=een | vn=Ik,hem
+R2M.52	Hij heeft hen een brief gestuurd. | O=Hij | WG=heeft gestuurd | LV=een brief | MV=hen | zn=brief | lw=een | vn=Hij,hen
+R2M.53	Ze heeft me een brief gestuurd. | O=Ze | WG=heeft gestuurd | LV=een brief | MV=me | zn=brief | lw=een | vn=Ze,me
+R2M.54	Ik wou het je nog niet vertellen. | O=Ik | WG=wou vertellen | LV=het | MV=je | vn=Ik,het,je
+R2M.55	Ik wou je de waarheid vertellen. | O=Ik | WG=wou vertellen | LV=de waarheid | MV=je | zn=waarheid | lw=de | vn=Ik,je
+R2M.56	Kun je mij een betere prijs voorstellen? | O=je | WG=Kun voorstellen | LV=een betere prijs | MV=mij | zn=prijs | lw=een | bn=betere | vn=je,mij
+R2M.57	Zo hebben ze het ons geleerd. | O=ze | WG=hebben geleerd | LV=het | MV=ons | vn=ze,het,ons
+R2M.58	Niemand heeft het me geleerd. | O=Niemand | WG=heeft geleerd | LV=het | MV=me | vn=Niemand,het,me
+R2M.59	Kunt u ons een paar voorbeelden geven? | O=u | WG=Kunt geven | LV=een paar voorbeelden | MV=ons | zn=paar,voorbeelden | lw=een | vn=u,ons
+R2M.60	Ik wens uw zoon een goede reis! | O=Ik | WG=wens | LV=een goede reis | MV=uw zoon | zn=zoon,reis | lw=een | bn=goede | vn=Ik,uw
+R2M.61	Mag ik je iets tonen? | O=ik | WG=Mag tonen | LV=iets | MV=je | vn=ik,je,iets
+R2M.62	Ik wil je iets tonen. | O=Ik | WG=wil tonen | LV=iets | MV=je | vn=Ik,je,iets
+R2M.63	Ik zal u mijn nieuwe auto tonen. | O=Ik | WG=zal tonen | LV=mijn nieuwe auto | MV=u | zn=auto | bn=nieuwe | vn=Ik,u,mijn
+R2M.64	Ik zal het je tonen. | O=Ik | WG=zal tonen | LV=het | MV=je | vn=Ik,het,je
+R2M.65	Ik zal u de weg tonen. | PV=zal | LV=de weg | MV=u | zn=weg | lw=de | vn=Ik,u
+R2M.66	Kun je mij je mobiele nummer geven? | O=je | WG=Kun geven | LV=je mobiele nummer | MV=mij | zn=nummer | bn=mobiele
+R2M.67	Waarom heb je hem niet gewoon de waarheid verteld? | O=je | WG=heb verteld | LV=de waarheid | MV=hem | zn=waarheid | lw=de | vn=je,hem
+R2M.68	Helaas heeft niemand ons dat verteld. | O=niemand | WG=heeft verteld | LV=dat | MV=ons
+R2M.69	Je hebt het me zelf verteld. | O=Je | WG=hebt verteld | LV=het | MV=me | vn=Je,het,me
+R2M.70	Ik heb het haar nog niet verteld. | O=Ik | WG=heb verteld | LV=het | MV=haar | zn=haar | vn=Ik,het
+R2M.71	Ik heb jullie de waarheid al verteld. | O=Ik | WG=heb verteld | LV=de waarheid | MV=jullie | zn=waarheid | lw=de | vn=Ik,jullie
+R2M.72	Ze hebben me alles verteld. | O=Ze | WG=hebben verteld | LV=alles | MV=me | vn=Ze,me,alles
+R2M.73	Hij heeft het hem verteld. | O=Hij | WG=heeft verteld | LV=het | MV=hem | vn=Hij,het,hem
+R2M.74	Waarom heb je het me niet eerder verteld? | O=je | WG=heb verteld | LV=het | MV=me | vn=je,het,me
+R2M.75	Ze heeft me veel over jou verteld. | O=Ze | WG=heeft verteld | LV=veel | MV=me | vn=Ze,me,jou
+R2M.76	Ze hebben het me verteld. | O=Ze | WG=hebben verteld | LV=het | MV=me | vn=Ze,het,me
+R2M.77	Heeft u het haar nog niet verteld? | O=u | WG=Heeft verteld | LV=het | MV=haar | zn=haar | vn=u,het
+R2M.78	Niemand heeft me dat verteld. | O=Niemand | WG=heeft verteld | LV=dat | MV=me
+R2M.79	Dat heeft ze me gisteren verteld. | O=ze | WG=heeft verteld | LV=Dat | MV=me
+R2M.80	Heb je het hem nog niet verteld? | O=je | WG=Heb verteld | LV=het | MV=hem | vn=je,het,hem
+R2M.81	Hebben ze hun de waarheid verteld? | O=ze | WG=Hebben verteld | LV=de waarheid | MV=hun | zn=waarheid | lw=de | vn=ze,hun
+R2M.82	Hebben jullie het hem nog niet verteld? | O=jullie | WG=Hebben verteld | LV=het | MV=hem | vn=jullie,het,hem
+R2M.83	Heb ik jullie dat niet verteld? | O=ik | WG=Heb verteld | LV=dat | MV=jullie
+R2M.84	Dat hebben jullie me nooit verteld. | O=jullie | WG=hebben verteld | LV=Dat | MV=me
+R2M.85	Hoeveel heb je hem verteld? | O=je | WG=heb verteld | LV=Hoeveel | MV=hem | vn=je,hem
+R2M.86	Mijn broer heeft me een broek gegeven. | O=Mijn broer | WG=heeft gegeven | LV=een broek | MV=me | zn=broer,broek | lw=een | vn=Mijn,me
+R2M.87	Ze heeft het me gisteren verteld. | O=Ze | WG=heeft verteld | LV=het | MV=me | vn=Ze,het,me
+R2M.88	Wanneer heeft hij het hem verteld? | O=hij | WG=heeft verteld | LV=het | MV=hem | vn=hij,het,hem
+R2M.89	Wie heeft hun dat verteld? | O=Wie | WG=heeft verteld | LV=dat | MV=hun
+R2M.90	Hij heeft mij alles verteld. | O=Hij | WG=heeft verteld | LV=alles | MV=mij | vn=Hij,mij,alles
+R2M.91	Heb je hun dat echt verteld? | O=je | WG=Heb verteld | LV=dat | MV=hun
+R2M.92	Wat heeft hij je over mij verteld? | O=hij | WG=heeft verteld | LV=Wat | MV=je
+R2M.93	Daarom hebben we het haar niet verteld. | O=we | WG=hebben verteld | LV=het | MV=haar | zn=haar | vn=we,het
+R2M.94	Wat hebben jullie hem nog meer verteld? | O=jullie | WG=hebben verteld | LV=Wat | MV=hem
+R2M.95	Ik heb je alles verteld. | O=Ik | WG=heb verteld | LV=alles | MV=je | vn=Ik,je,alles
+R2M.96	Wat heb je ons niet verteld? | O=je | WG=heb verteld | LV=Wat | MV=ons
+R2M.97	Hoe heeft ze het hun verteld? | O=ze | WG=heeft verteld | LV=het | MV=hun | vn=ze,het,hun
+R2M.98	Kunt u me een grote dienst bewijzen? | O=u | WG=Kunt bewijzen | LV=een grote dienst | MV=me | zn=dienst | lw=een | bn=grote | vn=u,me
+R2M.99	Ik zal het hem bewijzen. | O=Ik | WG=zal bewijzen | LV=het | MV=hem | vn=Ik,het,hem
+R2M.100	Mag ik u een voorstel doen? | O=ik | WG=Mag doen | LV=een voorstel | MV=u | zn=voorstel | lw=een | vn=ik,u
+R2M.101	Kan ik jullie een voorstel doen? | O=ik | WG=Kan doen | LV=een voorstel | MV=jullie | zn=voorstel | lw=een | vn=ik,jullie
+R2M.102	Zal ik je een kaart tekenen? | O=ik | WG=Zal tekenen | LV=een kaart | MV=je | zn=kaart | lw=een | vn=ik,je
+R2M.103	Waarom vertel je me dit allemaal? | O=je | WG=vertel | LV=dit | MV=me | vn=je,me,dit
+R2M.104	Zij heeft mij een shirt gegeven. | O=Zij | WG=heeft gegeven | LV=een shirt | MV=mij | zn=shirt | lw=een | vn=Zij,mij
+R2M.105	Kun je mij wat korting geven? | O=je | WG=Kun geven | LV=wat korting | MV=mij | zn=korting
+R2M.106	Kan je me de weg wijzen? | PV=Kan | LV=de weg | MV=me | zn=weg | lw=de | vn=je,me
+R2M.107	Kunt u mij de weg naar het station wijzen? | PV=Kunt | LV=de weg | MV=mij | zn=weg,station | lw=de,het | vn=u,mij
+R2M.108	Waarom heeft ze Yidir ons geheim verteld? | O=ze | WG=heeft verteld | LV=ons geheim | MV=Yidir | zn=Yidir,geheim | vn=ze,ons
+R2M.109	Haar man heeft me een geheim verteld. | O=Haar man | WG=heeft verteld | LV=een geheim | MV=me | zn=man,geheim | lw=een | vn=Haar,me
+R2M.110	Mijn baas heeft mij die moeilijke opdracht gegeven. | O=Mijn baas | WG=heeft gegeven | LV=die moeilijke opdracht | MV=mij | zn=baas,opdracht | bn=moeilijke | vn=Mijn,mij,die
+R2M.111	De leraar heeft het kind een boek gegeven. | O=De leraar | WG=heeft gegeven | LV=een boek | MV=het kind | zn=leraar,kind,boek | lw=De,het,een
+R2M.112	De leraar heeft John een prijs gegeven. | O=De leraar | WG=heeft gegeven | LV=een prijs | MV=John | zn=leraar,John,prijs | lw=De,een
+R2M.113	Ik zal je dertig dollar geven. | O=Ik | WG=zal geven | LV=dertig dollar | MV=je | zn=dollar | vn=Ik,je
+R2M.114	Ik heb hem vijftig euro gegeven. | O=Ik | WG=heb gegeven | LV=vijftig euro | MV=hem | zn=euro | vn=Ik,hem
+R2M.115	U kunt me geen enkel bevel geven. | O=U | WG=kunt geven | LV=geen enkel bevel | MV=me | zn=bevel
+R2M.116	Ik zal je een laptop geven. | O=Ik | WG=zal geven | LV=een laptop | MV=je | zn=laptop | lw=een | vn=Ik,je
+R2M.117	Ik zal je een cadeau geven. | O=Ik | WG=zal geven | LV=een cadeau | MV=je | zn=cadeau | lw=een | vn=Ik,je
+R2M.118	Hij heeft me een leuk cadeau gegeven. | O=Hij | WG=heeft gegeven | LV=een leuk cadeau | MV=me | zn=cadeau | lw=een | bn=leuk | vn=Hij,me
+R2M.119	Ik moet haar beter mijn excuses aanbieden. | O=Ik | WG=moet aanbieden | LV=mijn excuses | MV=haar | zn=excuses | vn=Ik,haar,mijn
+R2M.120	Hoe moet ik u dat uitleggen? | O=ik | WG=moet uitleggen | LV=dat | MV=u
+R2M.121	Ik moet hem dit uitleggen. | O=Ik | WG=moet uitleggen | LV=dit | MV=hem | vn=Ik,hem,dit
+R2M.122	Kun je me dat uitleggen? | O=je | WG=Kun uitleggen | LV=dat | MV=me
+R2M.123	Wie kan mij dit uitleggen? | O=Wie | WG=kan uitleggen | LV=dit | MV=mij | vn=Wie,mij,dit
+R2M.124	Ik kan het je nog niet uitleggen. | O=Ik | WG=kan uitleggen | LV=het | MV=je | vn=Ik,het,je
+R2M.125	Ik kan u de regel niet uitleggen. | O=Ik | WG=kan uitleggen | LV=de regel | MV=u | zn=regel | lw=de | vn=Ik,u
+R2M.126	Kun je me de regels uitleggen? | O=je | WG=Kun uitleggen | LV=de regels | MV=me | zn=regels | lw=de | vn=je,me
+R2M.127	Mary heeft me haar sleutel gegeven. | O=Mary | WG=heeft gegeven | LV=haar sleutel | MV=me | zn=Mary,sleutel | vn=me,haar
+R2M.128	Moet ik u dit uitleggen? | O=ik | WG=Moet uitleggen | LV=dit | MV=u | vn=ik,u,dit
+R2M.129	Kan je me iets uitleggen? | O=je | WG=Kan uitleggen | LV=iets | MV=me | vn=je,me,iets
+R2M.130	Kan je me een alternatief geven? | O=je | WG=Kan geven | LV=een alternatief | MV=me | zn=alternatief | lw=een | vn=je,me
+R2M.131	Mijn oom heeft mij een boek gegeven. | O=Mijn oom | WG=heeft gegeven | LV=een boek | MV=mij | zn=oom,boek | lw=een | vn=Mijn,mij
+R2M.132	Mijn oom heeft me een camera gegeven. | O=Mijn oom | WG=heeft gegeven | LV=een camera | MV=me | zn=oom,camera | lw=een | vn=Mijn,me
+R2M.133	U hebt het me beloofd. | O=U | WG=hebt beloofd | LV=het | MV=me | vn=U,het,me
+R2M.134	Persoonlijk heb ik je niets beloofd. | O=ik | WG=heb beloofd | LV=niets | MV=je | vn=ik,je,niets
+R2M.135	Ik heb het hem beloofd. | O=Ik | WG=heb beloofd | LV=het | MV=hem | vn=Ik,het,hem
+R2M.136	Wat heb je haar beloofd? | O=je | WG=heb beloofd | LV=Wat | MV=haar
+R2M.137	Ik zal je morgen het vervolg vertellen. | O=Ik | WG=zal vertellen | LV=het vervolg | MV=je | zn=vervolg | lw=het | vn=Ik,je
+R2M.138	Ik zal u een recept geven. | O=Ik | WG=zal geven | LV=een recept | MV=u | zn=recept | lw=een | vn=Ik,u
+R2M.139	Tom heeft me de stad getoond. | O=Tom | WG=heeft getoond | LV=de stad | MV=me | zn=Tom,stad | lw=de | vn=me
+R2M.140	Zij heeft het me getoond. | O=Zij | WG=heeft getoond | LV=het | MV=me | vn=Zij,het,me
+R2M.141	Heeft zij u de afbeelding getoond? | O=zij | WG=Heeft getoond | LV=de afbeelding | MV=u | zn=afbeelding | lw=de | vn=zij,u
+R2M.142	Waarom stelt ze me voortdurend dezelfde vraag? | O=ze | WG=stelt | LV=dezelfde vraag | MV=me | zn=vraag | vn=ze,me,dezelfde
+R2M.143	Kan je ons een lift naar huis geven? | O=je | WG=Kan geven | LV=een lift | MV=ons | zn=lift,huis | lw=een | vn=je,ons
+R2M.144	Kun je hun een lift naar huis geven? | O=je | WG=Kun geven | LV=een lift | MV=hun | zn=lift,huis | lw=een | vn=je,hun
+R2M.145	Kan ik je een lift naar huis geven? | O=ik | WG=Kan geven | LV=een lift | MV=je | zn=lift,huis | lw=een | vn=ik,je
+R2M.146	Waar heb je hun de borst gegeven? | O=je | WG=heb gegeven | LV=de borst | MV=hun | zn=borst | lw=de | vn=je,hun
+R2M.147	Kan iemand ons een lift geven? | O=iemand | WG=Kan geven | LV=een lift | MV=ons | zn=lift | lw=een | vn=iemand,ons
+R2M.148	Niemand heeft me daarover iets gezegd. | O=Niemand | WG=heeft gezegd | LV=iets | MV=me | vn=Niemand,me,iets
+R2M.149	Kun je me jouw fiets lenen? | O=je | WG=Kun lenen | LV=jouw fiets | MV=me | zn=fiets | vn=je,me,jouw
+R2M.150	Mag ik je een andere strategie voorstellen? | O=ik | WG=Mag voorstellen | LV=een andere strategie | MV=je | zn=strategie | lw=een | vn=ik,je

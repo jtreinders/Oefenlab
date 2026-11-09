@@ -1,0 +1,70 @@
+R1M.1	Tom gaf me een boek. | O=Tom | WG=gaf | LV=een boek | MV=me | zn=Tom,boek | lw=een | vn=me
+R1M.2	Ik gaf hem een boek. | O=Ik | WG=gaf | LV=een boek | MV=hem | zn=boek | lw=een | vn=Ik,hem
+R1M.3	Ze gaf me een paar boeken. | O=Ze | WG=gaf | LV=een paar boeken | MV=me | zn=paar,boeken | lw=een | vn=Ze,me
+R1M.4	Ik wens jullie veel succes. | O=Ik | WG=wens | LV=veel succes | MV=jullie | zn=succes | vn=Ik,jullie
+R1M.5	Ze gaf hem geen verklaring. | O=Ze | WG=gaf | LV=geen verklaring | MV=hem | zn=verklaring
+R1M.6	Ze gaf me een pop. | O=Ze | WG=gaf | LV=een pop | MV=me | zn=pop | lw=een | vn=Ze,me
+R1M.7	Zijn vrouw leert me Italiaans. | O=Zijn vrouw | WG=leert | LV=Italiaans | MV=me | zn=vrouw,Italiaans | vn=Zijn,me
+R1M.8	Zij stuurde hem een bericht. | O=Zij | WG=stuurde | LV=een bericht | MV=hem | zn=bericht | lw=een | vn=Zij,hem
+R1M.9	Ze gaf ons een cadeau. | O=Ze | WG=gaf | LV=een cadeau | MV=ons | zn=cadeau | lw=een | vn=Ze,ons
+R1M.10	Ze vertelde hem veel leugens. | O=Ze | WG=vertelde | LV=veel leugens | MV=hem | zn=leugens | vn=Ze,hem
+R1M.11	Ze gaf hem een horloge. | O=Ze | WG=gaf | LV=een horloge | MV=hem | zn=horloge | lw=een | vn=Ze,hem
+R1M.12	Ze toonde mij vriendelijk de weg. | PV=toonde | LV=de weg | MV=mij | zn=weg | lw=de | vn=Ze,mij
+R1M.13	Ik gaf elke jongen een appel. | O=Ik | WG=gaf | LV=een appel | MV=elke jongen | zn=jongen,appel | lw=een | vn=Ik,elke
+R1M.14	Ze gaf mij een appel. | O=Ze | WG=gaf | LV=een appel | MV=mij | zn=appel | lw=een | vn=Ze,mij
+R1M.15	Dit verbaast me niets. | O=Dit | WG=verbaast | LV=niets | MV=me | vn=Dit,me,niets
+R1M.16	Welvaart brengt ons niet altijd vreugde. | O=Welvaart | WG=brengt | LV=vreugde | MV=ons | zn=Welvaart,vreugde | vn=ons
+R1M.17	Mijn grootmoeder maakte me een nieuwe jurk. | O=Mijn grootmoeder | WG=maakte | LV=een nieuwe jurk | MV=me | zn=grootmoeder,jurk | lw=een | bn=nieuwe | vn=Mijn,me
+R1M.18	Ik gaf hem snoep. | O=Ik | WG=gaf | LV=snoep | MV=hem | zn=snoep | vn=Ik,hem
+R1M.19	Ik gaf hen wat snoep. | O=Ik | WG=gaf | LV=wat snoep | MV=hen | zn=snoep
+R1M.20	Ze gaf me een cadeautje. | O=Ze | WG=gaf | LV=een cadeautje | MV=me | zn=cadeautje | lw=een | vn=Ze,me
+R1M.21	Mijn oom gaf me een cadeautje. | O=Mijn oom | WG=gaf | LV=een cadeautje | MV=me | zn=oom,cadeautje | lw=een | vn=Mijn,me
+R1M.22	Ze gaf me een prachtig cadeautje. | O=Ze | WG=gaf | LV=een prachtig cadeautje | MV=me | zn=cadeautje | lw=een | bn=prachtig | vn=Ze,me
+R1M.23	Hij gaf me een vaag antwoord. | O=Hij | WG=gaf | LV=een vaag antwoord | MV=me | zn=antwoord | lw=een | bn=vaag | vn=Hij,me
+R1M.24	Ann gaf mij dit geschenk. | O=Ann | WG=gaf | LV=dit geschenk | MV=mij | zn=Ann,geschenk | vn=mij,dit
+R1M.25	Mijn oom gaf hem een geschenk. | O=Mijn oom | WG=gaf | LV=een geschenk | MV=hem | zn=oom,geschenk | lw=een | vn=Mijn,hem
+R1M.26	Zij gaf ons een geschenk. | O=Zij | WG=gaf | LV=een geschenk | MV=ons | zn=geschenk | lw=een | vn=Zij,ons
+R1M.27	Hij stuurde me een geschenk. | O=Hij | WG=stuurde | LV=een geschenk | MV=me | zn=geschenk | lw=een | vn=Hij,me
+R1M.28	Ze gaf me deze oude munten. | O=Ze | WG=gaf | LV=deze oude munten | MV=me | zn=munten | bn=oude | vn=Ze,me,deze
+R1M.29	Sally gaf mij genoeg inlichtingen. | O=Sally | WG=gaf | LV=inlichtingen | MV=mij | zn=Sally,inlichtingen | vn=mij
+R1M.30	Hij gaf mij een compliment. | O=Hij | WG=gaf | LV=een compliment | MV=mij | zn=compliment | lw=een | vn=Hij,mij
+R1M.31	Zij gaf hun een paar appels. | O=Zij | WG=gaf | LV=een paar appels | MV=hun | zn=paar,appels | lw=een | vn=Zij,hun
+R1M.32	Ik bezorgde hem veel problemen. | O=Ik | WG=bezorgde | LV=veel problemen | MV=hem | zn=problemen | vn=Ik,hem
+R1M.33	Ik wens je een gelukkig nieuwjaar. | O=Ik | WG=wens | LV=een gelukkig nieuwjaar | MV=je | zn=nieuwjaar | lw=een | bn=gelukkig | vn=Ik,je
+R1M.34	Mijn vergissing kostte mij mijn rijkdom. | O=Mijn vergissing | WG=kostte | LV=mijn rijkdom | MV=mij | zn=vergissing,rijkdom | vn=Mijn,mij,mijn
+R1M.35	Het lawaai bezorgt mij hoofdpijn. | O=Het lawaai | WG=bezorgt | LV=hoofdpijn | MV=mij | zn=lawaai,hoofdpijn | lw=Het | vn=mij
+R1M.36	Hij kocht mij een woordenboek. | O=Hij | WG=kocht | LV=een woordenboek | MV=mij | zn=woordenboek | lw=een | vn=Hij,mij
+R1M.37	Tom gaf Maria een Frans woordenboek. | O=Tom | WG=gaf | LV=een Frans woordenboek | MV=Maria | zn=Tom,Maria,woordenboek | lw=een | bn=Frans
+R1M.38	Ik gaf mijn broer een woordenboek. | O=Ik | WG=gaf | LV=een woordenboek | MV=mijn broer | zn=broer,woordenboek | lw=een | vn=Ik,mijn
+R1M.39	Ik beloof je mijn steun. | O=Ik | WG=beloof | LV=mijn steun | MV=je | zn=steun | vn=Ik,je,mijn
+R1M.40	Ik breng u het dessert. | O=Ik | WG=breng | LV=het dessert | MV=u | zn=dessert | lw=het | vn=Ik,u
+R1M.41	Ik verwijt u dat niet. | O=Ik | WG=verwijt | LV=dat | MV=u
+R1M.42	Ik verwijt je daarom niks. | O=Ik | WG=verwijt | LV=niks | MV=je | vn=Ik,je,niks
+R1M.43	De verpleegster gaf me een injectie. | O=De verpleegster | WG=gaf | LV=een injectie | MV=me | zn=verpleegster,injectie | lw=De,een | vn=me
+R1M.44	Zij gaf me een gesloten envelop. | O=Zij | WG=gaf | LV=een gesloten envelop | MV=me | zn=envelop | lw=een | bn=gesloten | vn=Zij,me
+R1M.45	Mijn grootmoeder vertelde me haar levensverhaal. | O=Mijn grootmoeder | WG=vertelde | LV=haar levensverhaal | MV=me | zn=grootmoeder,levensverhaal | vn=Mijn,me,haar
+R1M.46	Hij gaf hem een flinke duw. | O=Hij | WG=gaf | LV=een flinke duw | MV=hem | zn=duw | lw=een | bn=flinke | vn=Hij,hem
+R1M.47	Hij vertelde me zijn levensverhaal. | O=Hij | WG=vertelde | LV=zijn levensverhaal | MV=me | zn=levensverhaal | vn=Hij,me,zijn
+R1M.48	Ze gaf me een potlood. | O=Ze | WG=gaf | LV=een potlood | MV=me | zn=potlood | lw=een | vn=Ze,me
+R1M.49	Hij gaf iedereen een potlood. | O=Hij | WG=gaf | LV=een potlood | MV=iedereen | zn=potlood | lw=een | vn=Hij,iedereen
+R1M.50	Hij leende me twee boeken. | O=Hij | WG=leende | LV=twee boeken | MV=me | zn=boeken | vn=Hij,me
+R1M.51	Hij gaf mij een knipoog. | O=Hij | WG=gaf | LV=een knipoog | MV=mij | zn=knipoog | lw=een | vn=Hij,mij
+R1M.52	Hij gaf hem een vette knipoog. | O=Hij | WG=gaf | LV=een vette knipoog | MV=hem | zn=knipoog | lw=een | bn=vette | vn=Hij,hem
+R1M.53	Die vrouw gaf me een folder. | O=Die vrouw | WG=gaf | LV=een folder | MV=me | zn=vrouw,folder | lw=een | vn=Die,me
+R1M.54	Ik zend je een berichtje. | O=Ik | WG=zend | LV=een berichtje | MV=je | zn=berichtje | lw=een | vn=Ik,je
+R1M.55	Mijn schoonmoeder geeft me de kriebels. | O=Mijn schoonmoeder | WG=geeft | LV=de kriebels | MV=me | zn=schoonmoeder,kriebels | lw=de | vn=Mijn,me
+R1M.56	Zij gaf hem een uurwerk. | O=Zij | WG=gaf | LV=een uurwerk | MV=hem | zn=uurwerk | lw=een | vn=Zij,hem
+R1M.57	Ik wens jullie een vrolijk kerstfeest. | O=Ik | WG=wens | LV=een vrolijk kerstfeest | MV=jullie | zn=kerstfeest | lw=een | bn=vrolijk | vn=Ik,jullie
+R1M.58	Ik wens je een zalig kerstfeest. | O=Ik | WG=wens | LV=een zalig kerstfeest | MV=je | zn=kerstfeest | lw=een | bn=zalig | vn=Ik,je
+R1M.59	Mijn tante stuurde me een verjaardagscadeau. | O=Mijn tante | WG=stuurde | LV=een verjaardagscadeau | MV=me | zn=tante,verjaardagscadeau | lw=een | vn=Mijn,me
+R1M.60	Mijn grootvader gaf me een verjaardagscadeau. | O=Mijn grootvader | WG=gaf | LV=een verjaardagscadeau | MV=me | zn=grootvader,verjaardagscadeau | lw=een | vn=Mijn,me
+R1M.61	Tom gaf me eens schouderklopje. | O=Tom | WG=gaf | LV=schouderklopje | MV=me | zn=Tom,schouderklopje | vn=me
+R1M.62	De oude man gaf haar een popje. | O=De oude man | WG=gaf | LV=een popje | MV=haar | zn=man,popje | lw=De,een | bn=oude | vn=haar
+R1M.63	Ze gaven elkaar een stevige omhelzing. | O=Ze | WG=gaven | LV=een stevige omhelzing | MV=elkaar | zn=omhelzing | lw=een | bn=stevige | vn=Ze,elkaar
+R1M.64	Ze overhandigde hem het geld. | O=Ze | WG=overhandigde | LV=het geld | MV=hem | zn=geld | lw=het | vn=Ze,hem
+R1M.65	Sinaasappelsap geeft mij diarree. | O=Sinaasappelsap | WG=geeft | LV=diarree | MV=mij | vn=mij
+R1M.66	Hij gaf me tienduizend yen. | O=Hij | WG=gaf | LV=tienduizend yen | MV=me | zn=yen | vn=Hij,me
+R1M.67	Hij gaf me een ansichtkaart. | O=Hij | WG=gaf | LV=een ansichtkaart | MV=me | zn=ansichtkaart | lw=een | vn=Hij,me
+R1M.68	Mijn zus leende me een tiara. | O=Mijn zus | WG=leende | LV=een tiara | MV=me | zn=zus,tiara | lw=een | vn=Mijn,me
+R1M.69	Hij gaf ons een peptalk. | O=Hij | WG=gaf | LV=een peptalk | MV=ons | zn=peptalk | lw=een | vn=Hij,ons
+R1M.70	Mijn moeder gaf me een naaimachine. | O=Mijn moeder | WG=gaf | LV=een naaimachine | MV=me | zn=moeder,naaimachine | lw=een | vn=Mijn,me
