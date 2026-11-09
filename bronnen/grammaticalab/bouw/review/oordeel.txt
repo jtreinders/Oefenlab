@@ -1,0 +1,467 @@
+# Oordeel Claude over de ontleding. "x" = hele zin weg; "-lv" = alleen dat onderwerp weg.
+1F.3 x dubbel
+1F.5 x dubbel
+1F.6 x dubbel
+1F.7 x inhoud
+1F.8 x dubbel
+1F.14 x uitdrukking
+1F.21 x bepaling van gesteldheid
+1F.24 x onbekende namen
+1F.25 -vn
+1F.29 x dubbel
+1F.32 x dubbel
+1F.34 -lv -mv tijdsbepaling
+1F.35 -lv -mv tijdsbepaling
+1F.36 x dubbel
+1F.37 x dubbel
+1F.38 x dubbel
+1F.39 x dubbel
+1F.40 x dubbel
+1F.41 x dubbel
+1F.45 x dubbel
+1F.50 -lv -mv tijdsbepaling
+1F.52 -lv -mv tijdsbepaling
+1F.53 x dubbel
+1F.55 -lv -mv bepaling van gesteldheid
+1F.56 x onnatuurlijk
+1F.58 x dubbel
+1F.62 -og -lv -mv zelfs
+1F.63 x dubbel
+1F.64 -lv -mv tijdsbepaling
+1F.65 -lv -mv bepaling van gesteldheid
+1F.70 x dubbel
+1F.77 x uitdrukking
+1F.79 x uitdrukking
+1F.86 x inhoud
+1F.93 x dubbel
+1F.97 x dubbel
+1F.108 x tokenfout
+1F.109 x grammatica
+1F.111 -lv -mv tijdsbepaling
+1F.112 -lv -mv tijdsbepaling
+1F.114 -og -wg -pv -lv -mv uitdrukking
+1F.123 -og -lv -mv onderwerp is een klein kind
+1F.124 -lv -mv tijdsbepaling
+1F.125 -lv -mv -bn bijwoord echt
+1F.133 -bn -lv bijwoord online
+1F.140 -lv -mv -bn bijwoord goed
+1F.153 x dubbel
+1F.157 x dubbel
+1F.161 x dubbel
+1F.163 -wg -og uitdrukking
+1F.166 x dubbel
+1F.170 x dubbel
+1F.178 x grammatica
+1F.182 x dubbel
+1F.188 x dubbel
+1F.190 x dubbel
+1F.192 -wg -og uitdrukking
+1F.195 x dubbel
+1F.196 x dubbel
+1F.197 x dubbel
+1F.198 -wg -og uitdrukking
+1F.201 x dubbel
+1F.202 x dubbel
+1F.207 x dubbel
+1F.211 -wg -og koppelwerkwoord
+1F.219 -wg -og eraan
+1F.220 x dubbel
+1F.224 x naam
+1F.230 -bn bijwoord
+1F.259 x onnatuurlijk
+1F.260 x dubbel
+1F.272 x dubbel
+1F.275 x dubbel
+1F.276 x dubbel
+1F.280 x dubbel
+1F.285 -lv -wg -og uitdrukking
+1F.286 x dubbel
+1F.288 x dubbel
+1F.289 x dubbel
+1F.294 -lv -wg -og uitdrukking
+1F.295 x dubbel
+1F.298 x dubbel
+1F.299 -zn naam
+1F.328 x dubbel
+1F.319 x dubbel
+1F.327 x dubbel
+1F.336 x onnatuurlijk
+1F.340 -wg -og schoonmaken
+1F.341 x onnatuurlijk
+1F.349 x dubbel
+1F.350 -wg -og openkrijgen
+1F.351 x dubbel
+1F.354 -wg -og uitdrukking
+1F.356 x dubbel
+1F.357 -wg -og -lv uitdrukking
+1F.361 -wg -og klaarmaken
+1F.362 x dubbel
+1F.363 x uitdrukking
+1F.367 x dubbel
+1F.371 x dubbel
+1F.372 x uitdrukking
+1F.376 x dubbel
+1F.377 x dubbel
+1F.379 x onnatuurlijk
+1F.388 -wg -og dichtkrijgen
+1F.389 x dubbel
+1F.391 x dubbel
+1F.392 x dubbel
+1F.394 x inhoud
+1F.396 x dubbel
+1F.397 x dubbel
+1F.398 x dubbel
+1F.400 x dubbel
+1F.401 x dubbel
+1F.415 x dubbel
+1F.418 x dubbel
+1F.419 x dubbel
+2F.7 x dubbel
+2F.16 x onnatuurlijk
+2F.27 -lv -mv -wg -og omzetting
+2F.30 -wg -og -lv -mv samen in gezegde
+2F.31 -vn iets als bijwoord
+2F.33 x dubbel
+2F.44 x dubbel
+2F.45 -wg -og uitdrukking
+2F.46 -bn hele als bijwoord
+2F.48 -lv -mv -wg -og omzetting
+2F.54 x dubbel
+2F.56 x dubbel
+2F.63 -zn -vn haar
+2F.67 x dubbel
+2F.73 x onnatuurlijk
+2F.76 x dubbel
+2F.83 x dubbel
+2F.87 x dubbel
+2F.90 x dubbel
+2F.94 x dubbel
+2F.96 -lv -mv een van deze
+2F.97 x dubbel
+2F.103 x dubbel
+2F.104 x dubbel
+2F.105 -lv -mv
+2F.109 x dubbel
+2F.111 x dubbel
+2F.115 x dubbel
+2F.117 x dubbel
+2F.126 x dubbel
+2F.131 x uitdrukking
+2F.132 x uitdrukking
+2F.134 x dubbel
+2F.136 -wg -og -lv -mv gezegde onvolledig
+2F.139 -lv -mv maar
+2F.140 -mv me is mv
+2F.142 x dubbel
+2F.148 x grammatica
+2F.150 -lv -mv hen is mv
+2F.160 x dubbel
+2F.161 x onnatuurlijk
+2F.162 x dubbel
+2F.165 x dubbel
+2F.166 -lv -mv vinden van
+2F.167 x dubbel
+2F.169 x dubbel
+2F.170 -lv -mv vinden van
+2F.173 -lv -mv me is lv
+2F.174 -lv -mv gemist lv
+2F.175 -lv -mv gemist lv
+2F.178 x onvolledig
+2F.181 -wg -og uitdrukking
+2F.190 x dubbel
+2F.194 -wg -og -lv -mv weg willen
+2F.195 -bn mogelijk
+2F.207 -lv -mv uitdrukking
+2F.209 x dubbel
+2F.210 -zn naam
+2F.212 -lv -mv
+2F.219 -lv -mv -wg -og omzetting
+2F.220 -lv -mv -wg -og omzetting
+2F.222 x dubbel
+2F.225 x dubbel
+2F.232 x dubbel
+2F.235 x dubbel
+2F.236 x dubbel
+2F.240 x dubbel
+2F.255 -wg -og uitdrukking
+2F.258 x XXX
+2F.261 -lv -mv uitdrukking
+2F.269 -lv -mv -wg -og omzetting
+2F.271 x dubbel
+2F.286 -wg -og terug willen
+2F.288 x dubbel
+2F.290 x dubbel
+2F.297 x onderwerp
+2F.303 x onnatuurlijk
+2F.306 -lv -mv -wg -og omzetting
+2F.307 x dubbel
+2F.310 -wg -og in elkaar zetten
+2F.312 -lv -mv -wg -og omzetting
+2F.316 x dubbel
+2F.319 x dubbel
+2F.321 -lv -mv -wg -og omzetting
+2F.322 x dubbel
+2F.323 x dubbel
+2F.325 x dubbel
+2F.330 -wg -og door elkaar halen
+2F.332 x dubbel
+2F.334 x onnatuurlijk
+2F.336 x onnatuurlijk
+2F.337 x dubbel
+2F.338 x dubbel
+2F.339 x dubbel
+2F.340 x lv fout
+2F.345 x XXX
+2F.346 x Vlaams
+2F.347 -lv -mv
+2F.348 x dubbel
+2F.355 x dubbel
+2F.356 x dubbel
+2F.359 x dubbel
+2F.365 -lv -mv -wg -og binnenvallen
+2F.366 x dubbel
+2F.367 -lv -mv -wg -og omzetting
+2F.370 x inhoud
+2F.376 x dubbel
+2F.378 -mv hem is mv
+2F.380 x dubbel
+2F.389 x dubbel
+2F.390 x dubbel
+2F.392 x dubbel
+2F.402 x dubbel
+2F.410 -wg -og -lv -mv uitdrukking
+2F.413 x dubbel
+2F.415 x dubbel
+2F.419 x dubbel
+2F.420 x dubbel
+2F.421 x dubbelzinnig
+2F.422 x onvolledig
+2F.423 x dubbel
+2F.426 -lv -mv -wg -og omzetting
+2F.427 -lv -mv -wg -og omzetting
+2F.428 -lv -mv tijdsbepaling
+2F.432 x dubbel
+2F.437 x dubbel
+2F.438 -lv -mv vinden van
+2F.439 -og -lv -mv onderwerp is het meisje
+2F.440 x dubbel
+2F.442 -wg -og -lv -mv onvolledig gezegde
+2F.443 -lv -mv -wg -og omzetting
+2F.444 x inhoud
+2F.449 x onbekende naam
+3F.1 x inhoud
+3F.2 x uitdrukking
+3F.17 x grammatica
+3F.22 x inhoud
+3F.27 -wg -og uitdrukking
+3F.28 x uitdrukking
+3F.32 x inhoud
+3F.39 x onnatuurlijk
+3F.40 x inhoud
+3F.43 x inhoud
+3F.44 x grammatica
+3F.46 x uitdrukking
+3F.52 -wg -og -lv -mv zich
+3F.54 x onnatuurlijk
+3F.57 x Vlaams
+3F.60 x onbekend
+3F.61 x inhoud
+3F.62 x onbekend
+3F.63 x onbekend
+3F.64 x onnatuurlijk
+3F.65 x onnatuurlijk
+3F.66 -lv -mv -wg -og zich
+3F.70 -lv -mv mij is lv
+3F.80 x onnatuurlijk
+3F.81 x onnatuurlijk
+3F.82 x uitdrukking
+3F.84 x Vlaams
+3F.86 x onbekend
+3F.89 x inhoud
+3F.90 -lv -mv lv onvolledig
+3F.91 -lv -mv lv onvolledig
+3F.93 -bn rangtelwoord
+3F.96 -zn -bn naam
+3F.101 x inhoud
+3F.102 x onbekend
+3F.103 x uitdrukking
+3F.109 x onbekend
+3F.110 x naamwoordelijk
+3F.113 -og -lv -mv zelfs
+3F.117 -wg -og uit elkaar houden
+3F.124 -lv -mv
+3F.129 x dubbel
+3F.130 x naamwoordelijk
+3F.135 x uitdrukking
+3F.138 x onnatuurlijk
+3F.141 x dubbel
+3F.154 x onbekend/onnatuurlijk
+3F.157 x onbekend/onnatuurlijk
+3F.158 x onbekend/onnatuurlijk
+3F.159 x onbekend/onnatuurlijk
+3F.160 x onbekend/onnatuurlijk
+3F.161 x onbekend/onnatuurlijk
+3F.162 x onbekend/onnatuurlijk
+3F.163 x onbekend/onnatuurlijk
+3F.167 x onbekend/onnatuurlijk
+3F.169 x onbekend/onnatuurlijk
+3F.180 x onbekend/onnatuurlijk
+3F.195 x onbekend/onnatuurlijk
+3F.201 x onbekend/onnatuurlijk
+3F.202 x onbekend/onnatuurlijk
+3F.203 x onbekend/onnatuurlijk
+3F.204 x onbekend/onnatuurlijk
+3F.205 x onbekend/onnatuurlijk
+3F.206 x onbekend/onnatuurlijk
+3F.207 x onbekend/onnatuurlijk
+3F.209 x onbekend/onnatuurlijk
+3F.214 x onbekend/onnatuurlijk
+3F.215 x onbekend/onnatuurlijk
+3F.216 x onbekend/onnatuurlijk
+3F.217 x onbekend/onnatuurlijk
+3F.218 x onbekend/onnatuurlijk
+3F.221 x onbekend/onnatuurlijk
+3F.223 x onbekend/onnatuurlijk
+3F.224 x onbekend/onnatuurlijk
+3F.228 x onbekend/onnatuurlijk
+3F.229 x onbekend/onnatuurlijk
+3F.230 x onbekend/onnatuurlijk
+3F.232 x onbekend/onnatuurlijk
+3F.236 x onbekend/onnatuurlijk
+3F.237 x onbekend/onnatuurlijk
+3F.241 x onbekend/onnatuurlijk
+3F.242 x onbekend/onnatuurlijk
+3F.243 x onbekend/onnatuurlijk
+3F.244 x onbekend/onnatuurlijk
+3F.245 x onbekend/onnatuurlijk
+3F.246 x onbekend/onnatuurlijk
+3F.247 x onbekend/onnatuurlijk
+3F.248 x onbekend/onnatuurlijk
+3F.249 x onbekend/onnatuurlijk
+3F.251 x onbekend/onnatuurlijk
+3F.252 x onbekend/onnatuurlijk
+3F.253 x onbekend/onnatuurlijk
+3F.257 x onbekend/onnatuurlijk
+3F.267 x onbekend/onnatuurlijk
+3F.268 x onbekend/onnatuurlijk
+3F.269 x onbekend/onnatuurlijk
+3F.278 x onbekend/onnatuurlijk
+3F.289 x onbekend/onnatuurlijk
+3F.290 x onbekend/onnatuurlijk
+3F.293 x onbekend/onnatuurlijk
+3F.299 x onbekend/onnatuurlijk
+3F.151 -lv -mv elke ochtend is lv
+3F.152 -wg -og gelegen
+3F.156 -wg -og -lv -mv onvolledig gezegde
+3F.164 -wg -og uitdrukking
+3F.168 -bn laatst
+3F.170 -wg -og uitdrukking
+3F.199 -wg -og zich veroorloven
+3F.226 -bn rangtelwoord
+3F.302 x onbekend/onnatuurlijk
+3F.305 x onbekend/onnatuurlijk
+3F.306 x onbekend/onnatuurlijk
+3F.307 x onbekend/onnatuurlijk
+3F.309 x onbekend/onnatuurlijk
+3F.310 x onbekend/onnatuurlijk
+3F.312 x onbekend/onnatuurlijk
+3F.313 x onbekend/onnatuurlijk
+3F.314 x onbekend/onnatuurlijk
+3F.316 x onbekend/onnatuurlijk
+3F.318 x onbekend/onnatuurlijk
+3F.319 x onbekend/onnatuurlijk
+3F.320 x onbekend/onnatuurlijk
+3F.321 x onbekend/onnatuurlijk
+3F.322 x onbekend/onnatuurlijk
+3F.323 x onbekend/onnatuurlijk
+3F.324 x onbekend/onnatuurlijk
+3F.325 x onbekend/onnatuurlijk
+3F.326 x onbekend/onnatuurlijk
+3F.327 x onbekend/onnatuurlijk
+3F.329 x onbekend/onnatuurlijk
+3F.330 x onbekend/onnatuurlijk
+3F.332 x onbekend/onnatuurlijk
+3F.333 x onbekend/onnatuurlijk
+3F.334 x onbekend/onnatuurlijk
+3F.336 x onbekend/onnatuurlijk
+3F.337 x onbekend/onnatuurlijk
+3F.338 x onbekend/onnatuurlijk
+3F.340 x onbekend/onnatuurlijk
+3F.341 x onbekend/onnatuurlijk
+3F.342 x onbekend/onnatuurlijk
+3F.343 x onbekend/onnatuurlijk
+3F.344 x onbekend/onnatuurlijk
+3F.345 x onbekend/onnatuurlijk
+3F.346 x onbekend/onnatuurlijk
+3F.347 x onbekend/onnatuurlijk
+3F.348 x onbekend/onnatuurlijk
+3F.349 x onbekend/onnatuurlijk
+3F.351 x onbekend/onnatuurlijk
+3F.352 x onbekend/onnatuurlijk
+3F.353 x onbekend/onnatuurlijk
+3F.354 x onbekend/onnatuurlijk
+3F.355 x onbekend/onnatuurlijk
+3F.356 x onbekend/onnatuurlijk
+3F.357 x onbekend/onnatuurlijk
+3F.358 x onbekend/onnatuurlijk
+3F.359 x onbekend/onnatuurlijk
+3F.360 x onbekend/onnatuurlijk
+3F.361 x onbekend/onnatuurlijk
+3F.362 x onbekend/onnatuurlijk
+3F.363 x onbekend/onnatuurlijk
+3F.364 x onbekend/onnatuurlijk
+3F.365 x onbekend/onnatuurlijk
+3F.366 x onbekend/onnatuurlijk
+3F.367 x onbekend/onnatuurlijk
+3F.368 x onbekend/onnatuurlijk
+3F.369 x onbekend/onnatuurlijk
+3F.370 x onbekend/onnatuurlijk
+3F.371 x onbekend/onnatuurlijk
+3F.372 x onbekend/onnatuurlijk
+3F.373 x onbekend/onnatuurlijk
+3F.374 x onbekend/onnatuurlijk
+3F.375 x onbekend/onnatuurlijk
+3F.376 x onbekend/onnatuurlijk
+3F.377 x onbekend/onnatuurlijk
+3F.378 x onbekend/onnatuurlijk
+3F.379 x onbekend/onnatuurlijk
+3F.380 x onbekend/onnatuurlijk
+3F.381 x onbekend/onnatuurlijk
+3F.382 x onbekend/onnatuurlijk
+3F.383 x onbekend/onnatuurlijk
+3F.384 x onbekend/onnatuurlijk
+3F.385 x onbekend/onnatuurlijk
+3F.386 x onbekend/onnatuurlijk
+3F.387 x onbekend/onnatuurlijk
+3F.388 x onbekend/onnatuurlijk
+3F.389 x onbekend/onnatuurlijk
+3F.390 x onbekend/onnatuurlijk
+3F.401 x onbekend/onnatuurlijk
+3F.405 x onbekend/onnatuurlijk
+3F.406 x onbekend/onnatuurlijk
+3F.408 x onbekend/onnatuurlijk
+3F.409 x onbekend/onnatuurlijk
+3F.410 x onbekend/onnatuurlijk
+3F.411 x onbekend/onnatuurlijk
+3F.412 x onbekend/onnatuurlijk
+3F.413 x onbekend/onnatuurlijk
+3F.414 x onbekend/onnatuurlijk
+3F.415 x onbekend/onnatuurlijk
+3F.416 x onbekend/onnatuurlijk
+3F.397 -wg -og doorrijden
+3F.400 -wg -og lag begraven
+3F.407 -wg -og heen en weer
+M1F.8 -lv -mv al ontbreekt
+M1F.21 -lv -mv ieder
+M1F.35 x dubbel
+M1F.60 x uitdrukking
+M1F.67 x dubbel
+M1F.73 x inhoud
+M1F.80 x dubbel
+M1F.87 x dubbel
+M1F.89 x uitdrukking
+M1F.90 x me is lv
+M2F.7 x dubbel
+M2F.8 x dubbel
+M2F.16 x inhoud
+M2F.34 x dubbel

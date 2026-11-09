@@ -1,0 +1,75 @@
+2F.226	Laten we hier een foto maken. | O=we | WG=Laten maken | LV=een foto | MV=∅ | zn=foto | lw=een | vn=we
+2F.227	Ik weet de weg naar je huis niet. | O=Ik | WG=weet | LV=de weg | MV=∅ | zn=weg,huis | lw=de | vn=Ik,je
+2F.228	Op een dag kwam ik hem tegen. | O=ik | WG=kwam tegen | LV=hem | MV=∅ | zn=dag | lw=een | vn=ik,hem
+2F.229	Hij heeft het geld goed gebruikt. | O=Hij | WG=heeft gebruikt | LV=het geld | MV=∅ | zn=geld | lw=het | vn=Hij
+2F.230	Ik kan dit niet nog een keer doen. | O=Ik | WG=kan doen | LV=dit | MV=∅ | zn=keer | lw=een | vn=Ik,dit
+2F.231	Je mag het huis houden. | O=Je | WG=mag houden | LV=het huis | MV=∅ | zn=huis | lw=het | vn=Je
+2F.232	Heeft u het werk af? | O=u | WG=Heeft af | LV=het werk | MV=∅ | zn=werk | lw=het | vn=u
+2F.233	We gaan het eten maken. | O=We | WG=gaan maken | LV=het eten | MV=∅ | zn=eten | lw=het | vn=We
+2F.234	De volgende keer zal ik het alleen doen. | O=ik | WG=zal doen | LV=het | MV=∅ | zn=keer | lw=De | vn=ik,het
+2F.235	Mag ik een foto nemen? | O=ik | WG=Mag nemen | LV=een foto | MV=∅ | zn=foto | lw=een | vn=ik
+2F.236	Zullen we hier een foto maken? | O=we | WG=Zullen maken | LV=een foto | MV=∅ | zn=foto | lw=een | vn=we
+2F.237	Hij laat alles tot het laatste moment over. | O=Hij | WG=laat over | LV=alles | MV=∅ | zn=moment | lw=het | vn=Hij,alles
+2F.238	We moeten het werk binnen een dag doen. | O=We | WG=moeten doen | LV=het werk | MV=∅ | zn=werk,dag | lw=het,een | vn=We
+2F.239	Zij kon de weg terug niet vinden. | O=Zij | WG=kon vinden | LV=de weg | MV=∅ | zn=weg | lw=de | vn=Zij
+2F.240	We hebben een ufo gezien. | O=We | WG=hebben gezien | LV=een ufo | MV=∅ | zn=ufo | lw=een | vn=We
+2F.241	Zie ik je na het werk? | O=ik | WG=Zie | LV=je | MV=∅ | zn=werk | lw=het | vn=ik,je
+2F.242	Heeft u de film al gezien? | O=u | WG=Heeft gezien | LV=de film | MV=∅ | zn=film | lw=de | vn=u
+2F.243	Hij wil gewoon een leuke tijd hebben. | O=Hij | WG=wil hebben | LV=een leuke tijd | MV=∅ | zn=tijd | lw=een | vn=Hij
+2F.244	Zij kan het antwoord weten. | O=Zij | WG=kan weten | LV=het antwoord | MV=∅ | zn=antwoord | lw=het | vn=Zij
+2F.245	Hebben jullie een auto? | O=jullie | WG=Hebben | LV=een auto | MV=∅ | zn=auto | lw=een | vn=jullie
+2F.246	Ik wil graag een vraag stellen. | O=Ik | WG=wil stellen | LV=een vraag | MV=∅ | zn=vraag | lw=een | vn=Ik
+2F.247	Tom heeft onze namen op de lijst gezet. | O=Tom | WG=heeft gezet | LV=onze namen | MV=∅ | zn=Tom,namen,lijst | lw=de | vn=onze
+2F.248	Mijn vader moet het werk doen. | O=Mijn vader | WG=moet doen | LV=het werk | MV=∅ | zn=vader,werk | lw=het | vn=Mijn
+2F.249	Ken je de man? | O=je | WG=Ken | LV=de man | MV=∅ | zn=man | lw=de | vn=je
+2F.250	De rest los ik in tien jaar af. | O=ik | WG=los af | LV=De rest | MV=∅ | zn=rest,jaar | lw=De | vn=ik
+2F.251	Hij moest een kamer delen met zijn broer. | O=Hij | WG=moest delen | LV=een kamer | MV=∅ | zn=kamer,broer | lw=een | vn=Hij,zijn
+2F.252	We hebben het boek eindelijk gepubliceerd. | O=We | WG=hebben gepubliceerd | LV=het boek | MV=∅ | zn=boek | lw=het | vn=We
+2F.253	Ik wil die film nog een keer zien. | O=Ik | WG=wil zien | LV=die film | MV=∅ | zn=film,keer | lw=een | vn=Ik,die
+2F.254	Hij heeft een boek geschreven. | O=Hij | WG=heeft geschreven | LV=een boek | MV=∅ | zn=boek | lw=een | vn=Hij
+2F.255	We moeten de zaak tot een einde brengen. | O=We | WG=moeten brengen | LV=de zaak | MV=∅ | zn=zaak,einde | lw=de,een | vn=We
+2F.256	Zoek je een baan? | O=je | WG=Zoek | LV=een baan | MV=∅ | zn=baan | lw=een | vn=je
+2F.257	Daar hebben ze een kind. | O=ze | WG=hebben | LV=een kind | MV=∅ | zn=kind | lw=een | vn=ze
+2F.258	Hoe zeg je XXX in het Engels? | O=je | WG=zeg | LV=XXX | MV=∅ | zn=XXX,Engels | lw=het | vn=je
+2F.259	Ik heb het gebouw gevonden. | O=Ik | WG=heb gevonden | LV=het gebouw | MV=∅ | zn=gebouw | lw=het | vn=Ik
+2F.260	Dit jaar moet ik een auto kopen. | O=ik | WG=moet kopen | LV=een auto | MV=∅ | zn=jaar,auto | lw=een | vn=Dit,ik
+2F.261	De radio zal het niet doen. | O=De radio | WG=zal doen | LV=het | MV=∅ | zn=radio | lw=De | vn=het
+2F.262	Heb je ooit een kind gehad? | O=je | WG=Heb gehad | LV=een kind | MV=∅ | zn=kind | lw=een | vn=je
+2F.263	Wie heeft de wedstrijd gewonnen? | O=Wie | WG=heeft gewonnen | LV=de wedstrijd | MV=∅ | zn=wedstrijd | lw=de | vn=Wie
+2F.264	Hoeveel geld geef je zo in een maand uit? | O=je | WG=geef uit | LV=Hoeveel geld | MV=∅ | zn=geld,maand | lw=een | vn=je
+2F.265	Zij zal waarschijnlijk de prijs niet krijgen. | O=Zij | WG=zal krijgen | LV=de prijs | MV=∅ | zn=prijs | lw=de | vn=Zij
+2F.266	Ons team heeft de wedstrijd gewonnen. | O=Ons team | WG=heeft gewonnen | LV=de wedstrijd | MV=∅ | zn=team,wedstrijd | lw=de | vn=Ons
+2F.267	Ik zal een boek lezen. | O=Ik | WG=zal lezen | LV=een boek | MV=∅ | zn=boek | lw=een | vn=Ik
+2F.268	Heb je het nieuws niet gehoord? | O=je | WG=Heb gehoord | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=je
+2F.269	Hij gaat de kamer in. | O=Hij | WG=gaat in | LV=de kamer | MV=∅ | zn=kamer | lw=de | vn=Hij
+2F.270	Zegt de wet daar iets over? | O=de wet | WG=Zegt | LV=iets | MV=∅ | zn=wet | lw=de | vn=iets
+2F.271	Tom moet een kamer delen met zijn broer. | O=Tom | WG=moet delen | LV=een kamer | MV=∅ | zn=Tom,kamer,broer | lw=een | vn=zijn
+2F.272	Volgens mij hebben we het probleem gevonden. | O=we | WG=hebben gevonden | LV=het probleem | MV=∅ | zn=probleem | lw=het | vn=mij,we
+2F.273	Ze brengen samen de nacht door. | O=Ze | WG=brengen door | LV=de nacht | MV=∅ | zn=nacht | lw=de | vn=Ze
+2F.274	Heeft u ooit de Alpen gezien? | O=u | WG=Heeft gezien | LV=de Alpen | MV=∅ | zn=Alpen | lw=de | vn=u
+2F.275	Zie jij de weg op de kaart? | O=jij | WG=Zie | LV=de weg | MV=∅ | zn=weg,kaart | lw=de,de | vn=jij
+2F.276	Waar heeft u de jongen gezien? | O=u | WG=heeft gezien | LV=de jongen | MV=∅ | zn=jongen | lw=de | vn=u
+2F.277	We willen in Boston een huis kopen. | O=We | WG=willen kopen | LV=een huis | MV=∅ | zn=Boston,huis | lw=een | vn=We
+2F.278	Ik heb dit op de grond gevonden. | O=Ik | WG=heb gevonden | LV=dit | MV=∅ | zn=grond | lw=de | vn=Ik,dit
+2F.279	Kent u de heer Takahashi? | O=u | WG=Kent | LV=de heer Takahashi | MV=∅ | zn=heer,Takahashi | lw=de | vn=u
+2F.280	Ik ga de auto nemen. | O=Ik | WG=ga nemen | LV=de auto | MV=∅ | zn=auto | lw=de | vn=Ik
+2F.281	Tom brengt elke dag de kinderen naar school. | O=Tom | WG=brengt | LV=de kinderen | MV=∅ | zn=Tom,dag,kinderen,school | lw=de | vn=elke
+2F.282	Ik moest het plan veranderen. | O=Ik | WG=moest veranderen | LV=het plan | MV=∅ | zn=plan | lw=het | vn=Ik
+2F.283	Ze hebben het op de radio gehoord. | O=Ze | WG=hebben gehoord | LV=het | MV=∅ | zn=radio | lw=de | vn=Ze,het
+2F.284	Heb je het nieuws al gehoord? | O=je | WG=Heb gehoord | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=je
+2F.285	Hoe zeg je dit in het Frans? | O=je | WG=zeg | LV=dit | MV=∅ | zn=Frans | lw=het | vn=je,dit
+2F.286	De bank wil haar geld terug. | O=De bank | WG=wil terug | LV=haar geld | MV=∅ | zn=bank,geld | lw=De | vn=haar
+2F.287	Ik zou graag een Picasso kopen. | O=Ik | WG=zou kopen | LV=een Picasso | MV=∅ | zn=Picasso | lw=een | vn=Ik
+2F.288	We hebben de wedstrijd gewonnen. | O=We | WG=hebben gewonnen | LV=de wedstrijd | MV=∅ | zn=wedstrijd | lw=de | vn=We
+2F.289	Ik zal het nog een keer proberen. | O=Ik | WG=zal proberen | LV=het | MV=∅ | zn=keer | lw=een | vn=Ik,het
+2F.290	Heb je het nieuws gehoord? | O=je | WG=Heb gehoord | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=je
+2F.291	We moeten een plan hebben. | O=We | WG=moeten hebben | LV=een plan | MV=∅ | zn=plan | lw=een | vn=We
+2F.292	Op een dag zal je me vergeten. | O=je | WG=zal vergeten | LV=me | MV=∅ | zn=dag | lw=een | vn=je,me
+2F.293	Ik zet het water op. | O=Ik | WG=zet op | LV=het water | MV=∅ | zn=water | lw=het | vn=Ik
+2F.294	Vervolgens zal ik een film kijken met mijn vrienden. | O=ik | WG=zal kijken | LV=een film | MV=∅ | zn=film,vrienden | lw=een | vn=ik,mijn
+2F.295	Kan ik een MasterCard gebruiken? | O=ik | WG=Kan gebruiken | LV=een MasterCard | MV=∅ | zn=MasterCard | lw=een | vn=ik
+2F.296	Ze wilde echt het verhaal vertellen. | O=Ze | WG=wilde vertellen | LV=het verhaal | MV=∅ | zn=verhaal | lw=het | vn=Ze
+2F.297	Laat niemand de kamer in. | O=niemand | WG=Laat in | LV=de kamer | MV=∅ | zn=kamer | lw=de | vn=niemand
+2F.298	Had ik maar een auto. | O=ik | WG=Had | LV=een auto | MV=∅ | zn=auto | lw=een | vn=ik
+2F.299	Mijn zoon moet een boek kopen. | O=Mijn zoon | WG=moet kopen | LV=een boek | MV=∅ | zn=zoon,boek | lw=een | vn=Mijn
+2F.300	Hij heeft de reden niet gezegd. | O=Hij | WG=heeft gezegd | LV=de reden | MV=∅ | zn=reden | lw=de | vn=Hij

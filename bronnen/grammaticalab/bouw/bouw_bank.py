@@ -1,0 +1,134 @@
+"""Stap 3: bouw de zinnenbank voor de website uit de kandidaten en het oordeel van de nakijker.
+
+    python3 bronnen/grammaticalab/bouw/bouw_bank.py          # schrijft site/nederlands/grammaticalab/zinnen-*.js
+    python3 bronnen/grammaticalab/bouw/bouw_bank.py --check  # controleert of de bestanden actueel zijn
+
+- "nagekeken" (n:1): Claude heeft de ontleding per onderwerp gelezen (review/oordeel.txt). Alleen deze zinnen in Oefenen.
+- de rest: door de strenge regels in kandidaten.py gekomen, niet gelezen. Alleen in Vrij proberen, met melding.
+JT keurde alle zinnen op logica goed (kolom beoordeling in de csv's); de ontleding is apart gecontroleerd.
+"""
+import gzip, json, sys, collections
+from pathlib import Path
+
+HIER = Path(__file__).resolve().parent
+SITE = HIER.parents[2] / 'site' / 'nederlands' / 'grammaticalab'
+TOPICS = ('pv', 'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn', 'vn')
+POS = {'zn': 'z', 'lw': 'l', 'bn': 'b', 'vn': 'v', 'ww': 'w', 'bw': 'd', 'vz': 'p', 'vw': 'c', 'tw': 't', 'tsw': 'i', 'lt': '.', 'bn?': 'd'}
+VNSOORT = {'persoonlijk': 'p', 'bezittelijk': 'b', 'wederkerend': 'r', 'wederkerig': 'g', 'aanwijzend': 'a',
+           'betrekkelijk': 't', 'vragend': 'v', 'onbepaald': 'o'}
+MAX_ONGEZIEN = 4500   # per niveau, voor Vrij proberen
+MIN_PER_ONDERWERP = 700
+
+
+def oordeel():
+    weg, minus = set(), collections.defaultdict(set)
+    for regel in open(HIER / 'review' / 'oordeel.txt', encoding='utf-8'):
+        d = regel.split()
+        if not d or d[0].startswith('#'):
+            continue
+        if d[1] == 'x':
+            weg.add(d[0]); continue
+        for p in d[1:]:
+            if not p.startswith('-'):
+                break
+            minus[d[0]].add(p[1:])
+    return weg, minus
+
+
+def afhankelijk(topics):
+    """Een onderwerp kan alleen als de stappen ervoor ook kloppen (lv vraagt eerst gezegde en onderwerp)."""
+    t = set(topics)
+    if 'pv' not in t: t -= {'wg', 'og', 'lv', 'mv'}
+    if 'wg' not in t: t -= {'og', 'lv', 'mv'}
+    if 'og' not in t: t -= {'lv', 'mv'}
+    if 'lv' not in t: t -= {'mv'}
+    return t
+
+
+def compact(r, topics, nagekeken):
+    topics = afhankelijk(topics)
+    toks = r['tokens']
+    rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join(POS.get(t[1], 'd') for t in toks)}
+    y = {i: VNSOORT[t[2]] for i, t in enumerate(toks) if t[1] == 'vn' and t[2] in VNSOORT}
+    if y:
+        rec['y'] = ''.join(f'{i}{c}' for i, c in y.items())
+    i0 = lambda ids: [i - 1 for i in ids]
+    if {'og', 'lv', 'mv'} & topics:
+        rec['o'] = i0(r['o'])
+    if topics & {'pv', 'wg', 'og', 'lv', 'mv'}:
+        rec['v'] = r['pv'][0] - 1
+    if topics & {'wg', 'og', 'lv', 'mv'}:
+        rec['w'] = i0(r['wg'])
+    if topics & {'lv', 'mv'}:
+        rec['l'] = i0(r['lv'])
+    if 'mv' in topics:
+        rec['m'] = i0(r['mv'])
+    rec['k'] = ' '.join(t for t in TOPICS if t in topics)
+    if nagekeken:
+        rec['n'] = 1
+    if r.get('tatoeba'):
+        rec['b'] = f"t{r['tatoeba']['id']}~{r['tatoeba']['bijdrager']}"
+    else:
+        rec['b'] = 'a' if 'Alpino' in r['herkomst'] or 'alpino' in r['herkomst'] else 'l'
+    return rec
+
+
+def bouw():
+    K = json.load(gzip.open(HIER / 'kandidaten.json.gz', 'rt', encoding='utf-8'))
+    per_id = {r['id']: r for r in K}
+    idx = json.load(open(HIER / 'review' / 'index.json', encoding='utf-8'))
+    weg, minus = oordeel()
+    gezien = set(idx.values())
+    nagekeken = {}
+    for sleutel, ident in idx.items():
+        if sleutel in weg or ident not in per_id:
+            continue
+        t = afhankelijk(set(per_id[ident]['onderwerpen']) - minus[sleutel])
+        if t:
+            nagekeken[ident] = t
+    uit = {}
+    for niveau in ('1F', '2F', '3F'):
+        recs = [compact(per_id[i], t, True) for i, t in nagekeken.items() if per_id[i]['niveau'] == niveau]
+        # Ongeziene zinnen voor Vrij proberen: eenvoudige woorden eerst, geen dubbele tekst.
+        pool = sorted((r for r in K if r['niveau'] == niveau and r['id'] not in gezien),
+                      key=lambda r: (-(r['freq'] or 0), r['id']))
+        gekozen, tel = [], collections.Counter()
+        for r in pool:
+            if len(gekozen) >= MAX_ONGEZIEN:
+                break
+            nodig = [t for t in r['onderwerpen'] if tel[t] < MIN_PER_ONDERWERP]
+            if not nodig and len(gekozen) > MAX_ONGEZIEN * 0.8:
+                continue
+            gekozen.append(r)
+            for t in r['onderwerpen']:
+                tel[t] += 1
+        recs += [compact(r, set(r['onderwerpen']), False) for r in gekozen if afhankelijk(r['onderwerpen'])]
+        recs.sort(key=lambda x: x['t'])
+        uit[niveau] = recs
+    return uit
+
+
+def schrijf(uit, check=False):
+    fout = False
+    for niveau, recs in uit.items():
+        tekst = ('// Gegenereerd door bronnen/grammaticalab/bouw/bouw_bank.py. Niet met de hand aanpassen.\n'
+                 '// Zinnen: Tatoeba (CC BY 2.0 FR) en UD Alpino/Lassy Small (CC BY-SA 4.0). Deze lijst valt onder CC BY-SA 4.0.\n'
+                 f'export default {json.dumps(recs, ensure_ascii=False, separators=(",", ":"))};\n')
+        p = SITE / f'zinnen-{niveau}.js'
+        if check:
+            if not p.exists() or p.read_text(encoding='utf-8') != tekst:
+                print('Verouderd:', p); fout = True
+        else:
+            p.write_text(tekst, encoding='utf-8')
+        tel = collections.Counter()
+        for r in recs:
+            for t in r['k'].split():
+                tel[(t, 'n' in r)] += 1
+        print(niveau, len(recs), 'zinnen, nagekeken:', sum('n' in r for r in recs), '|',
+              ' '.join(f"{t}:{tel[(t, True)]}+{tel[(t, False)]}" for t in TOPICS), f'| {len(tekst) // 1024} kB')
+    return not fout
+
+
+if __name__ == '__main__':
+    ok = schrijf(bouw(), check='--check' in sys.argv)
+    sys.exit(0 if ok else 1)

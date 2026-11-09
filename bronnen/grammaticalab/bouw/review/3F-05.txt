@@ -1,0 +1,75 @@
+3F.301	Gisteren heb ik kennis gemaakt met een van de beroemdste acteurs van de wereld. | PV=heb | zn=kennis,acteurs,wereld | lw=de,de | bn=beroemdste | vn=ik
+3F.302	De Braziliaanse voetbalbond stelde zich donderdag kandidaat voor de organisatie van het toernooi. | PV=stelde | zn=voetbalbond,donderdag,kandidaat,organisatie,toernooi | lw=De,de,het | bn=Braziliaanse | vn=zich
+3F.303	Tom heeft het grootste deel van zijn leven in Australië doorgebracht. | PV=heeft | zn=Tom,deel,leven,Australië | lw=het | bn=grootste | vn=zijn
+3F.304	Die problemen zullen in de nabije toekomst opgelost worden. | PV=zullen | zn=problemen,toekomst | lw=de | bn=nabije | vn=Die
+3F.305	Op één punt vlogen de kogels van een Duitse patrouille ons om de oren. | PV=vlogen | zn=punt,kogels,patrouille,oren | lw=de,een,de | bn=Duitse | vn=ons
+3F.306	Deze zaken kunnen alleen uit de wereld worden geholpen door een steeds grotere bewustwording. | PV=kunnen | zn=zaken,wereld,bewustwording | lw=de,een | bn=grotere | vn=Deze
+3F.307	Sinds de oudheid komen aardbevingen in ons land met grote regelmaat en intensiteit voor. | PV=komen | zn=oudheid,aardbevingen,land,regelmaat,intensiteit | lw=de | bn=grote | vn=ons
+3F.308	Hij heeft het grootste deel van zijn leven in het buitenland doorgebracht. | PV=heeft | zn=deel,leven,buitenland | lw=het,het | bn=grootste | vn=Hij,zijn
+3F.309	Op een zekere dag was ze door een vreemdeling aangesproken. | PV=was | zn=dag,vreemdeling | lw=een,een | bn=zekere | vn=ze
+3F.310	Hun auto nam deel aan een van de moeilijkste races ter wereld. | PV=nam | zn=auto,deel,races,wereld | lw=de | bn=moeilijkste | vn=Hun
+3F.311	Dit plein werd ooit beschouwd als het drukste plein van Europa. | PV=werd | zn=plein,plein,Europa | lw=het | bn=drukste | vn=Dit
+3F.312	Volgens een eeuwenoude traditie heeft het in de zomer plaats. | PV=heeft | zn=traditie,zomer,plaats | lw=een,de | bn=eeuwenoude | vn=het
+3F.313	Ze kon zich slechts met veel moeite neerleggen bij de genomen beslissing. | PV=kon | zn=moeite,beslissing | lw=de | bn=genomen | vn=Ze,zich
+3F.314	Acht jaar geleden diende hij bij het Amsterdamse gemeentebestuur een plan in voor de verbetering SchipholLeidseplein. | PV=diende | zn=jaar,gemeentebestuur,plan,verbetering,SchipholLeidseplein | lw=het,een,de | bn=Amsterdamse | vn=hij
+3F.315	Brazilië voorziet ons van een groot deel van onze koffie. | PV=voorziet | zn=Brazilië,deel,koffie | lw=een | bn=groot | vn=ons,onze
+3F.316	In zijn lezing afgelopen zaterdag in Dublin ging hij in op de bezwaren. | PV=ging | zn=lezing,zaterdag,Dublin,bezwaren | lw=de | bn=afgelopen | vn=zijn,hij
+3F.317	Dit plan zal in de nabije toekomst worden geïmplementeerd. | PV=zal | zn=plan,toekomst | lw=de | bn=nabije | vn=Dit
+3F.318	De muziek van zijn verzen wordt gegenereerd in de subtiele sferen van het hart. | PV=wordt | zn=muziek,verzen,sferen,hart | lw=De,de,het | bn=subtiele | vn=zijn
+3F.319	In voorbije tijden kreeg meestal het zoontje van een van de schutters deze functie toebedeeld. | PV=kreeg | zn=tijden,zoontje,schutters,functie | lw=het,de | bn=voorbije | vn=deze
+3F.320	Zijn aanleg voor de wiskunde bleef onopgemerkt tot zijn veertiende jaar. | PV=bleef | zn=aanleg,wiskunde,jaar | lw=de | bn=veertiende | vn=Zijn,zijn
+3F.321	Ze hebben hun leven te danken aan een geïmproviseerde oplossing. | PV=hebben | zn=leven,oplossing | lw=een | bn=geïmproviseerde | vn=Ze,hun
+3F.322	Welk land ligt in het oostelijk deel van het eiland Hispaniola? | PV=ligt | zn=land,deel,eiland,Hispaniola | lw=het,het | bn=oostelijk | vn=Welk
+3F.323	Vlakbij hun ouderlijke woningen aan de Landschapsweg werden de kinderen aangereden. | PV=werden | zn=woningen,Landschapsweg,kinderen | lw=de,de | bn=ouderlijke | vn=hun
+3F.324	In zijn visie was er immers een nieuw West-Romeins Rijk ontstaan. | PV=was | zn=visie,Rijk | lw=een | bn=nieuw,West-Romeins | vn=zijn
+3F.325	Met haar klein inkomen kan ze de eindjes nauwelijks aan elkaar knopen. | PV=kan | zn=inkomen,eindjes | lw=de | bn=klein | vn=haar,ze,elkaar
+3F.326	Naar welke Franse natuurkundige uit de achttiende eeuw is de eenheid van elektrische lading genoemd? | PV=is | zn=natuurkundige,eeuw,eenheid,lading | lw=de,de | bn=Franse,achttiende,elektrische | vn=welke
+3F.327	Zij voelden zich bedreigd door de voortdurende botsingen tussen protestanten en katholieken in Ierland. | PV=voelden | zn=botsingen,protestanten,katholieken,Ierland | lw=de | bn=voortdurende | vn=Zij,zich
+3F.328	De rest van zijn zin werd verdrongen door het plotselinge lawaai. | PV=werd | zn=rest,zin,lawaai | lw=De,het | bn=plotselinge | vn=zijn
+3F.329	Swinton hoopte eerst alle tanks te kunnen concentreren voor een beslissend offensief. | PV=hoopte | zn=Swinton,tanks,offensief | lw=een | bn=beslissend | vn=alle
+3F.330	Welke representatieve gebouwen worden er in het moderne Berlijn gebouwd? | PV=worden | zn=gebouwen,Berlijn | lw=het | bn=representatieve,moderne | vn=Welke
+3F.331	Op een dag ondernam hij een lange wandeling om het dorp heen. | PV=ondernam | zn=dag,wandeling,dorp | lw=een,een,het | bn=lange | vn=hij
+3F.332	Ook zijn echtgenote werd tot een gelijkaardige straf veroordeeld wegens heling. | PV=werd | zn=echtgenote,straf,heling | lw=een | bn=gelijkaardige | vn=zijn
+3F.333	Door de storm zijn we niet op de voorziene tijd kunnen aankomen. | PV=zijn | zn=storm,tijd | lw=de,de | bn=voorziene | vn=we
+3F.334	In de Egyptische militaire kringen werden deze ontwikkelingen met lede ogen aangezien. | PV=werden | zn=kringen,ontwikkelingen,ogen | lw=de | bn=Egyptische,militaire,lede | vn=deze
+3F.335	Alle huizen in onze straat zijn versierd met oranje vlaggetjes vanwege het WK. | PV=zijn | zn=huizen,straat,vlaggetjes,WK | lw=het | bn=oranje | vn=Alle,onze
+3F.336	De financiele middelen hiervoor zullen op zijn begroting moeten worden gevonden. | PV=zullen | zn=middelen,begroting | lw=De | bn=financiele | vn=zijn
+3F.337	Aan het begin van het schooljaar wordt hij herenigd met zijn beste vrienden Harry en Hermelien. | PV=wordt | zn=begin,schooljaar,vrienden,Harry,Hermelien | lw=het,het | bn=beste | vn=hij,zijn
+3F.338	De Parijse crack Marty wordt vergezeld door zijn landgenoot Dufetedde. | PV=wordt | zn=crack,Marty,landgenoot,Dufetedde | lw=De | bn=Parijse | vn=zijn
+3F.339	Ik werd verblind door de koplampen van een naderende auto. | PV=werd | zn=koplampen,auto | lw=de,een | bn=naderende | vn=Ik
+3F.340	Alle series zijn geschreven vanuit een ideologisch beeld van de wereld. | PV=zijn | zn=series,beeld,wereld | lw=een,de | bn=ideologisch | vn=Alle
+3F.341	Ze maakt sindsdien deel uit van het Europese continentale circuit. | PV=maakt | zn=deel,circuit | lw=het | bn=Europese,continentale | vn=Ze
+3F.342	Zij kunnen iedere lastige leerling op een subtiele geestige manier voor schut zetten. | PV=kunnen | zn=leerling,manier,schut | lw=een | bn=lastige,subtiele,geestige | vn=Zij,iedere
+3F.343	Daarnaast hechtte hij een groot belang aan reclame en technische documentatie. | PV=hechtte | zn=belang,reclame,documentatie | lw=een | bn=groot,technische | vn=hij
+3F.344	Men wilde dus de aandacht trekken op de tombe van Petrus en het pauselijke altaar. | PV=wilde | zn=aandacht,tombe,Petrus,altaar | lw=de,de,het | bn=pauselijke | vn=Men
+3F.345	Vlaanderen blijkt ook over weinig autonomie te beschikken inzake de feitelijke keuze van haar regeringscoalitie. | PV=blijkt | zn=Vlaanderen,autonomie,keuze,regeringscoalitie | lw=de | bn=feitelijke | vn=haar
+3F.346	In Dublin was dit weekeinde een internationale bijeenkomst over vrouwelijk priesterschap. | PV=was | zn=Dublin,weekeinde,bijeenkomst,priesterschap | lw=een | bn=internationale,vrouwelijk | vn=dit
+3F.347	De nieuwe regeling beoogt met dezelfde uitgaven een veel groter effect te bereiken. | PV=beoogt | zn=regeling,uitgaven,effect | lw=De,een | bn=nieuwe,groter | vn=dezelfde
+3F.348	Na aanvankelijk succes werd deze coalitie echter in de verdediging gedrongen. | PV=werd | zn=succes,coalitie,verdediging | lw=de | bn=aanvankelijk | vn=deze
+3F.349	Met het oog op het grote brandgevaar moesten ze ter beschikking blijven. | PV=moesten | zn=oog,brandgevaar,beschikking | lw=het,het | bn=grote | vn=ze
+3F.350	Welke Britse vorstin woonde de opening van de Kanaaltunnel bij? | PV=woonde | zn=vorstin,opening,Kanaaltunnel | lw=de,de | bn=Britse | vn=Welke
+3F.351	Vandaag de dag wordt deze specialiteit over heel België geapprecieerd. | PV=wordt | zn=dag,specialiteit,België | lw=de | bn=heel | vn=deze
+3F.352	In plaats daarvan concentreerde hij zich op een versterking van zijn binnenlandse positie. | PV=concentreerde | zn=plaats,versterking,positie | lw=een | bn=binnenlandse | vn=hij,zich,zijn
+3F.353	Dit wassen model wordt dan omhuld met een mal van keramisch materiaal. | PV=wordt | zn=model,mal,materiaal | lw=een | bn=wassen,keramisch | vn=Dit
+3F.354	Er werd voor elk figuur een aantal koppen met verschillende gezichtsuitdrukkingen gemaakt. | PV=werd | zn=figuur,aantal,koppen,gezichtsuitdrukkingen | lw=een | bn=verschillende | vn=elk
+3F.355	Op korte termijn wordt alleen al uit dien hoofde een sterke expansie verwacht. | PV=wordt | zn=termijn,hoofde,expansie | lw=een | bn=korte,sterke | vn=dien
+3F.356	De werkende gehuwde vrouw gaat in ons land een steeds belangrijker plaats innemen. | PV=gaat | zn=vrouw,land,plaats | lw=De,een | bn=werkende,gehuwde,belangrijker | vn=ons
+3F.357	In die tijd werd het westelijke deel van de stad via een luchtbrug verzorgd. | PV=werd | zn=tijd,deel,stad,luchtbrug | lw=het,de,een | bn=westelijke | vn=die
+3F.358	Hij wordt gezien als belangrijkste schilder van het Vlaamse expressionisme. | PV=wordt | zn=schilder,expressionisme | lw=het | bn=belangrijkste,Vlaamse | vn=Hij
+3F.359	Eerst en vooral dienen ze een voldoende hoge marktkapitalisatie te bezitten. | PV=dienen | zn=marktkapitalisatie | lw=een | bn=voldoende,hoge | vn=ze
+3F.360	Wij lijden allemaal met betrekking tot de sluipende inflatie aan een soort gewenning. | PV=lijden | zn=betrekking,inflatie,soort,gewenning | lw=de | bn=sluipende | vn=Wij
+3F.361	De Israelische kranten beperken zich ertoe in grote opmaak de internationale persbureaus te citeren. | PV=beperken | zn=kranten,opmaak,persbureaus | lw=De,de | bn=Israelische,grote,internationale | vn=zich
+3F.362	De uitdroging van het meer wordt beschouwd als een van de grootste milieurampen van onze tijd. | PV=wordt | zn=uitdroging,meer,milieurampen,tijd | lw=De,het,de | bn=grootste | vn=onze
+3F.363	Deze tentoonstelling kon mede gerealiseerd worden door bijdragen van het comite kulturele betrekkingen Nederland-Tsjechoslowakije. | PV=kon | zn=tentoonstelling,bijdragen,comite,betrekkingen,Nederland-Tsjechoslowakije | lw=het | bn=kulturele | vn=Deze
+3F.364	Welke plaats in Frankrijk bezit een openbare school voor alpinisme? | PV=bezit | zn=plaats,Frankrijk,school,alpinisme | lw=een | bn=openbare | vn=Welke
+3F.365	Maar de beloofde volksstemming miste elke kans tot een vrije keuze. | PV=miste | zn=volksstemming,kans,keuze | lw=de,een | bn=beloofde,vrije | vn=elke
+3F.366	Ze arriveerden op de dag van de opening van deze internationale landbouwtentoonstelling om vijf uur. | PV=arriveerden | zn=dag,opening,landbouwtentoonstelling,uur | lw=de,de | bn=internationale | vn=Ze,deze
+3F.367	Ook het Parthische rijk ontsnapte maar ternauwernood aan vernietiging door deze invasie. | PV=ontsnapte | zn=rijk,vernietiging,invasie | lw=het | bn=Parthische | vn=deze
+3F.368	Uiteraard is dit type ook uitgerust met de bekende hydropneumatische vering. | PV=is | zn=type,vering | lw=de | bn=bekende,hydropneumatische | vn=dit
+3F.369	Hun belangstelling ging vooral uit naar de invloedrijke benedictijnerabdij Cluny. | PV=ging | zn=belangstelling,benedictijnerabdij,Cluny | lw=de | bn=invloedrijke | vn=Hun
+3F.370	In de staatshervormingen van die periode werden door de belgische wetgever autonomie gewesten en gemeenschappen voorzien. | PV=werden | zn=staatshervormingen,periode,wetgever,autonomie,gewesten,gemeenschappen | lw=de,de | bn=belgische | vn=die
+3F.371	Hij zou hier worden begeleid door de best studiomuzikanten van het land. | PV=zou | zn=studiomuzikanten,land | lw=de,het | bn=best | vn=Hij
+3F.372	Door die dwingende conceptualisering werd ieder nieuw zwaar tankproject voor lange tijd de pas afgesneden. | PV=werd | zn=conceptualisering,tankproject,tijd,pas | lw=de | bn=dwingende,nieuw,zwaar,lange | vn=die,ieder
+3F.373	Een bronzen plaquette van de kinderzegelactie zal een plaats krijgen in dit gebouw. | PV=zal | zn=plaquette,kinderzegelactie,plaats,gebouw | lw=Een,de,een | bn=bronzen | vn=dit
+3F.374	Met welke historische gebeurtenis wordt het kledingstuk jakobijnenmuts of frygische muts geassocieerd? | PV=wordt | zn=gebeurtenis,kledingstuk,jakobijnenmuts,muts | lw=het | bn=historische,frygische | vn=welke
+3F.375	Ook de conventionele orde en de plaatsing van de dingen wordt op die wijze geïroniseerd. | PV=wordt | zn=orde,plaatsing,dingen,wijze | lw=de,de,de | bn=conventionele | vn=die

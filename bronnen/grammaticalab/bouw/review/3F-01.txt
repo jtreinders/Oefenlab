@@ -1,0 +1,75 @@
+3F.1	Met dit apparaat kon men de man op de stoel elektrische schokken toedienen. | O=men | WG=kon toedienen | LV=elektrische schokken | MV=de man op de stoel | zn=apparaat,man,stoel,schokken | lw=de,de | bn=elektrische | vn=dit,men
+3F.2	Verschillende opeenvolgende Duitse regeringen konden de problemen geen halt toe roepen. | O=Verschillende opeenvolgende Duitse regeringen | WG=konden toe roepen | LV=geen halt | MV=de problemen | zn=regeringen,problemen,halt | lw=de | bn=Verschillende,opeenvolgende,Duitse
+3F.3	Zou je me een voorbeeld kunnen geven? | O=je | WG=Zou kunnen geven | LV=een voorbeeld | MV=me | zn=voorbeeld | lw=een | vn=je,me
+3F.4	Zou je me een foto kunnen sturen? | O=je | WG=Zou kunnen sturen | LV=een foto | MV=me | zn=foto | lw=een | vn=je,me
+3F.5	Zou je me alsjeblieft een plezier kunnen doen? | O=je | WG=Zou kunnen doen | LV=een plezier | MV=me | zn=plezier | lw=een | vn=je,me
+3F.6	Zou u mij de weg naar het station kunnen vertellen? | O=u | WG=Zou kunnen vertellen | LV=de weg | MV=mij | zn=weg,station | lw=de,het | vn=u,mij
+3F.7	Kun je me het verschil uitleggen tussen zwarte en groene thee? | O=je | WG=Kun uitleggen | LV=het verschil | MV=me | zn=verschil,thee | lw=het | vn=je,me
+3F.8	Zou je mij de hamer kunnen geven? | O=je | WG=Zou kunnen geven | LV=de hamer | MV=mij | zn=hamer | lw=de | vn=je,mij
+3F.9	Ik gaf haar een boeket als dank voor haar gastvrijheid. | O=Ik | WG=gaf | LV=een boeket | MV=haar | zn=boeket,dank,gastvrijheid | lw=een | vn=Ik,haar,haar
+3F.10	Tom zal ons niets kunnen zeggen. | O=Tom | WG=zal kunnen zeggen | LV=niets | MV=ons | zn=Tom | vn=ons,niets
+3F.11	Je zou een nieuwe auto moeten kopen. | O=Je | WG=zou moeten kopen | LV=een nieuwe auto | MV=∅ | zn=auto | lw=een | bn=nieuwe | vn=Je
+3F.12	Ik zou af en toe een nieuw boek moeten lezen. | O=Ik | WG=zou moeten lezen | LV=een nieuw boek | MV=∅ | zn=boek | lw=een | bn=nieuw | vn=Ik
+3F.13	Ik heb de afgelopen tijd niet veel vrije tijd gehad. | O=Ik | WG=heb gehad | LV=veel vrije tijd | MV=∅ | zn=tijd,tijd | lw=de | bn=afgelopen,vrije | vn=Ik
+3F.14	Heb je een goede oplossing kunnen vinden? | O=je | WG=Heb kunnen vinden | LV=een goede oplossing | MV=∅ | zn=oplossing | lw=een | bn=goede | vn=je
+3F.15	Tom kan het op een betere manier doen dan ik. | O=Tom | WG=kan doen | LV=het | MV=∅ | zn=Tom,manier | lw=een | bn=betere | vn=het,ik
+3F.16	Ik las het in de uitgebreide editie van de krant. | O=Ik | WG=las | LV=het | MV=∅ | zn=editie,krant | lw=de,de | bn=uitgebreide | vn=Ik,het
+3F.17	Ik zou kunnen een grote fout gemaakt hebben. | O=Ik | WG=zou kunnen gemaakt hebben | LV=een grote fout | MV=∅ | zn=fout | lw=een | bn=grote | vn=Ik
+3F.18	Ik weet niets over hun vlucht naar een vreemd land. | O=Ik | WG=weet | LV=niets | MV=∅ | zn=vlucht,land | lw=een | bn=vreemd | vn=Ik,niets,hun
+3F.19	Uit de natuur kun je alleen maar goede dingen leren. | O=je | WG=kun leren | LV=goede dingen | MV=∅ | zn=natuur,dingen | lw=de | bn=goede | vn=je
+3F.20	Hij zou me respect moeten tonen. | O=Hij | WG=zou moeten tonen | LV=respect | MV=me | zn=respect | vn=Hij,me
+3F.21	Tot nu toe heb ik nog nooit een echte koe gezien. | O=ik | WG=heb gezien | LV=een echte koe | MV=∅ | zn=koe | lw=een | bn=echte | vn=ik
+3F.22	We moeten het militaire budget ook met drie procent per jaar verminderen. | O=We | WG=moeten verminderen | LV=het militaire budget | MV=∅ | zn=budget,procent,jaar | lw=het | bn=militaire | vn=We
+3F.23	Door de storm konden we het vermiste kind niet zoeken. | O=we | WG=konden zoeken | LV=het vermiste kind | MV=∅ | zn=storm,kind | lw=de,het | bn=vermiste | vn=we
+3F.24	De hele wereld zou haar schoonheid moeten waarderen. | O=De hele wereld | WG=zou moeten waarderen | LV=haar schoonheid | MV=∅ | zn=wereld,schoonheid | lw=De | bn=hele | vn=haar
+3F.25	Mijn vader en mijn moeder hebben daar een groot landgoed. | O=Mijn vader en mijn moeder | WG=hebben | LV=een groot landgoed | MV=∅ | zn=vader,moeder,landgoed | lw=een | bn=groot | vn=Mijn,mijn
+3F.26	Heeft u hier ergens in de buurt een bruine portemonnee gezien? | O=u | WG=Heeft gezien | LV=een bruine portemonnee | MV=∅ | zn=buurt,portemonnee | lw=de,een | bn=bruine | vn=u
+3F.27	Hij haalt altijd voordeel uit de gemaakte fouten van zijn tegenstanders. | O=Hij | WG=haalt | LV=voordeel | MV=∅ | zn=voordeel,fouten,tegenstanders | lw=de | bn=gemaakte | vn=Hij,zijn
+3F.28	Toch bracht dit Prince nog meer in de belangstelling van een groter publiek. | O=dit | WG=bracht | LV=Prince | MV=∅ | zn=Prince,belangstelling,publiek | lw=de,een | bn=groter | vn=dit
+3F.29	Zijn bekendste werken heeft hij uitgebracht in de jaren zestig en zeventig. | O=hij | WG=heeft uitgebracht | LV=Zijn bekendste werken | MV=∅ | zn=werken,jaren | lw=de | bn=bekendste | vn=Zijn,hij
+3F.30	Naar aanleiding van een recente klacht zullen we onze regels aanpassen. | O=we | WG=zullen aanpassen | LV=onze regels | MV=∅ | zn=aanleiding,klacht,regels | lw=een | bn=recente | vn=we,onze
+3F.31	In deze wedstrijd heeft de nieuwe kampioen toch nog eens zijn klasse getoond. | O=de nieuwe kampioen | WG=heeft getoond | LV=zijn klasse | MV=∅ | zn=wedstrijd,kampioen,klasse | lw=de | bn=nieuwe | vn=deze,zijn
+3F.32	Ik had hem door een hoger raam moeten gooien. | O=Ik | WG=had moeten gooien | LV=hem | MV=∅ | zn=raam | lw=een | bn=hoger | vn=Ik,hem
+3F.33	Ik heb zojuist twee aangename dagen doorgebracht op het platteland. | O=Ik | WG=heb doorgebracht | LV=twee aangename dagen | MV=∅ | zn=dagen,platteland | lw=het | bn=aangename | vn=Ik
+3F.34	Ik zou graag een houten lepel willen kopen. | O=Ik | WG=zou willen kopen | LV=een houten lepel | MV=∅ | zn=lepel | lw=een | bn=houten | vn=Ik
+3F.35	De Italiaan betaalde zijn koffie in Duitsland met Europese munten van Griekenland. | O=De Italiaan | WG=betaalde | LV=zijn koffie | MV=∅ | zn=Italiaan,koffie,Duitsland,munten,Griekenland | lw=De | bn=Europese | vn=zijn
+3F.36	Hij verliet de middelbare school op de leeftijd van zeventien jaar. | O=Hij | WG=verliet | LV=de middelbare school | MV=∅ | zn=school,leeftijd,jaar | lw=de,de | bn=middelbare | vn=Hij
+3F.37	Na twee weken zonder antwoord heb ik de voorgestelde correctie uitgevoerd. | O=ik | WG=heb uitgevoerd | LV=de voorgestelde correctie | MV=∅ | zn=weken,antwoord,correctie | lw=de | bn=voorgestelde | vn=ik
+3F.38	We hebben zaterdagavond in deze bioscoop een Chinese film gezien. | O=We | WG=hebben gezien | LV=een Chinese film | MV=∅ | zn=zaterdagavond,bioscoop,film | lw=een | bn=Chinese | vn=We,deze
+3F.39	We bestuderen een soort giftige kikker met veel gelijkenis tot een steen. | O=We | WG=bestuderen | LV=een soort giftige kikker | MV=∅ | zn=soort,kikker,gelijkenis,steen | lw=een,een | bn=giftige | vn=We
+3F.40	Hij redde het kleine meisje ten koste van zijn leven. | O=Hij | WG=redde | LV=het kleine meisje | MV=∅ | zn=meisje,koste,leven | lw=het | bn=kleine | vn=Hij,zijn
+3F.41	De buitenlandse investeerders trokken hun geld uit de VS terug. | O=De buitenlandse investeerders | WG=trokken terug | LV=hun geld | MV=∅ | zn=investeerders,geld,VS | lw=De,de | bn=buitenlandse | vn=hun
+3F.42	Heeft u het afgelopen jaar een grondige medische controle gehad? | O=u | WG=Heeft gehad | LV=een grondige medische controle | MV=∅ | zn=jaar,controle | lw=het,een | bn=afgelopen,grondige,medische | vn=u
+3F.43	Ik heb een grove fout gemaakt bij de keuze van mijn vrouw. | O=Ik | WG=heb gemaakt | LV=een grove fout | MV=∅ | zn=fout,keuze,vrouw | lw=een,de | bn=grove | vn=Ik,mijn
+3F.44	Jane heeft me dit boek van haar vorige week geleend. | O=Jane | WG=heeft geleend | LV=dit boek | MV=me | zn=Jane,boek,week | vn=me,dit,haar
+3F.45	Ik heb de diamant weer teruggebracht naar de rechtmatige eigenaar. | O=Ik | WG=heb teruggebracht | LV=de diamant | MV=∅ | zn=diamant,eigenaar | lw=de,de | bn=rechtmatige | vn=Ik
+3F.46	Naar het einde van de Oostenrijkse tijd kreeg het de overhand. | O=het | WG=kreeg | LV=de overhand | MV=∅ | zn=einde,tijd,overhand | lw=het,de,de | bn=Oostenrijkse | vn=het
+3F.47	Ik heb nog nooit van mijn leven een gele onderzeeër gezien. | O=Ik | WG=heb gezien | LV=een gele onderzeeër | MV=∅ | zn=leven,onderzeeër | lw=een | bn=gele | vn=Ik,mijn
+3F.48	Zou je een goed restaurant kunnen aanbevelen? | O=je | WG=Zou kunnen aanbevelen | LV=een goed restaurant | MV=∅ | zn=restaurant | lw=een | bn=goed | vn=je
+3F.49	Alleen in de wedstrijd tegen Psv heb ik een tactische fout gemaakt. | O=ik | WG=heb gemaakt | LV=een tactische fout | MV=∅ | zn=wedstrijd,Psv,fout | lw=de,een | bn=tactische | vn=ik
+3F.50	In het voorwoord heb ik enkel de belangrijkste punten vermeld. | O=ik | WG=heb vermeld | LV=de belangrijkste punten | MV=∅ | zn=voorwoord,punten | lw=het,de | bn=belangrijkste | vn=ik
+3F.51	Over het bedrag van die toeslag zal de Europese commissie nog een voorstel doen. | O=de Europese commissie | WG=zal doen | LV=een voorstel | MV=∅ | zn=bedrag,toeslag,commissie,voorstel | lw=het,de,een | bn=Europese | vn=die
+3F.52	Hij wil zich een nieuw woordenboek aanschaffen. | O=Hij | WG=wil zich aanschaffen | LV=een nieuw woordenboek | MV=∅ | zn=woordenboek | lw=een | bn=nieuw | vn=Hij,zich
+3F.53	Vanaf het hoge duin kon ik het gehele eiland overzien. | O=ik | WG=kon overzien | LV=het gehele eiland | MV=∅ | zn=duin,eiland | lw=het,het | bn=hoge,gehele | vn=ik
+3F.54	Hij beschreef haar gedachten in een periode met veel holle retoriek. | O=Hij | WG=beschreef | LV=haar gedachten | MV=∅ | zn=gedachten,periode,retoriek | lw=een | bn=holle | vn=Hij,haar
+3F.55	Tijdens deze cursus heb ik veel geleerd over de Roemeense taal. | O=ik | WG=heb geleerd | LV=veel | MV=∅ | zn=cursus,taal | lw=de | bn=Roemeense | vn=deze,ik
+3F.56	Hij schildert zijn zuster in een heldere wereld van kleur en licht. | O=Hij | WG=schildert | LV=zijn zuster | MV=∅ | zn=zuster,wereld,kleur,licht | lw=een | bn=heldere | vn=Hij,zijn
+3F.57	De gemeenschap heeft de nieuwelingen op korte tijd in zich opgenomen. | O=De gemeenschap | WG=heeft opgenomen | LV=de nieuwelingen | MV=∅ | zn=gemeenschap,nieuwelingen,tijd | lw=De,de | bn=korte | vn=zich
+3F.58	Welke rol vervulde Brady bij het Amerikaanse ministerie van financiën? | O=Brady | WG=vervulde | LV=Welke rol | MV=∅ | zn=rol,Brady,ministerie,financiën | lw=het | bn=Amerikaanse | vn=Welke
+3F.59	De godin gaf de krijger een zwaard en een schild. | O=De godin | WG=gaf | LV=een zwaard en een schild | MV=de krijger | zn=godin,krijger,zwaard,schild | lw=De,de,een,een
+3F.60	De nieuwe koepels vinden hun bestemming in de Marethlinie in Tunesië. | O=De nieuwe koepels | WG=vinden | LV=hun bestemming | MV=∅ | zn=koepels,bestemming,Marethlinie,Tunesië | lw=De,de | bn=nieuwe | vn=hun
+3F.61	Het Duitse militaire apparaat had in de rampzalige Russische campagne zijn krachten opgebruikt. | O=Het Duitse militaire apparaat | WG=had opgebruikt | LV=zijn krachten | MV=∅ | zn=apparaat,campagne,krachten | lw=Het,de | bn=Duitse,militaire,rampzalige,Russische | vn=zijn
+3F.62	Aandelen Erdal hebben gisteren op de Amsterdamse effectenbeurs hun zegetocht voortgezet. | O=Aandelen Erdal | WG=hebben voortgezet | LV=hun zegetocht | MV=∅ | zn=Aandelen,Erdal,effectenbeurs,zegetocht | lw=de | bn=Amsterdamse | vn=hun
+3F.63	Onze Britse verbindingsofficier Overste Stevens en ik kregen een plekje achterin. | O=Onze Britse verbindingsofficier Overste Stevens en ik | WG=kregen | LV=een plekje achterin | MV=∅ | zn=verbindingsofficier,Overste,Stevens,plekje | lw=een | bn=Britse | vn=Onze,ik
+3F.64	De nog kaarsrechte oude Phil weet alles over en van de draver af. | O=De nog kaarsrechte oude Phil | WG=weet | LV=alles | MV=∅ | zn=Phil,draver | lw=De,de | bn=kaarsrechte,oude | vn=alles
+3F.65	Hij wil de stadsmens weer tot de natuur brengen op vrije kampeerplaatsen bij Nederlandse boeren. | O=Hij | WG=wil brengen | LV=de stadsmens | MV=∅ | zn=stadsmens,natuur,kampeerplaatsen,boeren | lw=de,de | bn=vrije,Nederlandse | vn=Hij
+3F.66	De drie opperbevelhebbers installeerden zich daarna in het presidentiele paleis. | O=De drie opperbevelhebbers | WG=installeerden | LV=zich | MV=∅ | zn=opperbevelhebbers,paleis | lw=De,het | bn=presidentiele | vn=zich
+3F.67	De jonge koninginnen zoeken al in augustus hun winterverblijfplaats op. | O=De jonge koninginnen | WG=zoeken op | LV=hun winterverblijfplaats | MV=∅ | zn=koninginnen,augustus,winterverblijfplaats | lw=De | bn=jonge | vn=hun
+3F.68	Je zou het me moeten zeggen. | O=Je | WG=zou moeten zeggen | LV=het | MV=me | vn=Je,het,me
+3F.69	Zou je het mij kunnen geven? | O=je | WG=Zou kunnen geven | LV=het | MV=mij | vn=je,het,mij
+3F.70	Ze heeft mij een half uur laten wachten. | O=Ze | WG=heeft laten wachten | LV=∅ | MV=∅ | zn=uur | lw=een | bn=half | vn=Ze,mij
+3F.71	Je zou het goede voorbeeld moeten geven aan je kinderen. | O=Je | WG=zou moeten geven | LV=het goede voorbeeld | zn=voorbeeld,kinderen | lw=het | bn=goede | vn=Je,je
+3F.72	Hij gaf al zijn geld weg voor het goede doel. | O=Hij | WG=gaf weg | LV=zijn geld | zn=geld,doel | lw=het | bn=goede | vn=Hij,zijn
+3F.73	Wie neemt nog tijd voor een lange brief aan een vriend? | O=Wie | WG=neemt | LV=tijd | zn=tijd,brief,vriend | lw=een,een | bn=lange | vn=Wie
+3F.74	Ik heb enorm plezier gehad aan het gesprek met Tom. | O=Ik | WG=heb gehad | LV=enorm plezier | zn=plezier,gesprek,Tom | lw=het | bn=enorm | vn=Ik
+3F.75	Mijn vader gaat morgen een lekkere maaltijd voor mij bereiden. | O=Mijn vader | WG=gaat bereiden | LV=een lekkere maaltijd | zn=vader,maaltijd | lw=een | bn=lekkere | vn=Mijn,mij

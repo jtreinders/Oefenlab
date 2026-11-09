@@ -1,0 +1,45 @@
+3F.376	Anderzijds trachten ze de gemeenschapsgerichte zelfontplooiing en de basisdemocratie te bevorderen. | PV=trachten | zn=zelfontplooiing,basisdemocratie | lw=de,de | bn=gemeenschapsgerichte | vn=ze
+3F.377	De kunstenaar was namelijk lange tijd in gebreke gebleven zijn huurpenningen te betalen. | PV=was | zn=kunstenaar,tijd,gebreke,huurpenningen | lw=De | bn=lange | vn=zijn
+3F.378	De Europacupzorgen van Feijenoord zullen volgens mij van doorslaggevende aard zijn in het voordeel van Ajax. | PV=zullen | zn=Europacupzorgen,Feijenoord,aard,voordeel,Ajax | lw=De,het | bn=doorslaggevende | vn=mij
+3F.379	En dan moet iedereen nog rekening houden met een natte broek en modderspatten. | PV=moet | zn=rekening,broek,modderspatten | lw=een | bn=natte | vn=iedereen
+3F.380	In deze film werd op humoristische wijze de hippiegemeenschap geparodieerd. | PV=werd | zn=film,wijze,hippiegemeenschap | lw=de | bn=humoristische | vn=deze
+3F.381	Vlaanderen verwierf haar huidige autonomie pas na een lange ontvoogdingsstrijd. | PV=verwierf | zn=Vlaanderen,autonomie,ontvoogdingsstrijd | lw=een | bn=huidige,lange | vn=haar
+3F.382	Uit welke plant van de nachtschadefamilie wordt het pupilvergrotende atropine gewonnen? | PV=wordt | zn=plant,nachtschadefamilie,atropine | lw=de,het | bn=pupilvergrotende | vn=welke
+3F.383	Daarna streefde de Westmachten ernaar in hun zones een West-Duitse staat op te richten. | PV=streefde | zn=Westmachten,zones,staat | lw=de,een | bn=West-Duitse | vn=hun
+3F.384	Deze eclectiek zou het grootste deel van zijn carrière kenmerken. | PV=zou | zn=eclectiek,deel,carrière | lw=het | bn=grootste | vn=Deze,zijn
+3F.385	Dit product wordt dan ook tot het uniform deel van het Basistakenpakket Jeugdgezondheidszorg gerekend. | PV=wordt | zn=product,deel,Basistakenpakket,Jeugdgezondheidszorg | lw=het,het | bn=uniform | vn=Dit
+3F.386	Desondanks wisten zij een Russisch winteroffensief met weinig terreinverlies te doorstaan. | PV=wisten | zn=winteroffensief,terreinverlies | lw=een | bn=Russisch | vn=zij
+3F.387	De onafhankelijkheid van onze Brigade was het meest gevoelige punt voor Sosabowski. | zn=onafhankelijkheid,Brigade,punt,Sosabowski | lw=De,het | bn=gevoelige | vn=onze
+3F.388	Onder alle aanwezige generaals was hij veruit de meest ervaren commandant. | zn=generaals,commandant | lw=de | bn=aanwezige,ervaren | vn=alle,hij
+3F.389	Welke kleinzoon van de Britse koningin Victoria werd keizer van het Duitse Rijk? | zn=kleinzoon,koningin,Victoria,keizer,Rijk | lw=de,het | bn=Britse,Duitse | vn=Welke
+3F.390	Welke moedige Romein werd een symbool voor het republikeinse verzet tegen Caesar? | zn=Romein,symbool,verzet,Caesar | lw=een,het | bn=moedige,republikeinse | vn=Welke
+3F.391	Hij moet daar de hele nacht in hebben gelegen. | O=Hij | WG=moet hebben gelegen | LV=∅ | MV=∅ | lw=de | bn=hele | vn=Hij
+3F.392	De kat zit in de zomer op het warme dak. | O=De kat | WG=zit | LV=∅ | MV=∅ | zn=kat,zomer,dak | lw=De,de,het | bn=warme
+3F.393	Het jongetje keek met grote ogen naar de enorme olifant. | O=Het jongetje | WG=keek | LV=∅ | MV=∅ | zn=jongetje,ogen,olifant | lw=Het,de | bn=grote,enorme
+3F.394	De grote tafel stond op de vloer naast het raam. | O=De grote tafel | WG=stond | LV=∅ | MV=∅ | zn=tafel,vloer,raam | lw=De,de,het | bn=grote
+3F.395	Meer mensen wonen in het noordelijke gedeelte van de stad. | O=Meer mensen | WG=wonen | LV=∅ | MV=∅ | zn=mensen,gedeelte,stad | lw=het,de | bn=noordelijke
+3F.396	De vogels vliegen over het huis naar een hoge toren. | O=De vogels | WG=vliegen | LV=∅ | MV=∅ | zn=vogels,huis,toren | lw=De,het,een | bn=hoge
+3F.397	In het nieuwe jaar zullen de treinen de hele nacht door rijden. | O=de treinen | WG=zullen rijden | LV=∅ | MV=∅ | zn=jaar,treinen,nacht | lw=het,de,de | bn=nieuwe,hele
+3F.398	Het hele gezin woont daar in een klein vuil appartement. | O=Het hele gezin | WG=woont | LV=∅ | MV=∅ | zn=gezin,appartement | lw=Het,een | bn=hele,klein,vuil
+3F.399	Tom had niet moeten stoppen met de middelbare school. | O=Tom | WG=had moeten stoppen | LV=∅ | MV=∅ | zn=Tom,school | lw=de | bn=middelbare
+3F.400	Het geheim lag begraven in het graf van de beroemde filosoof. | O=Het geheim | WG=lag | LV=∅ | MV=∅ | zn=geheim,graf,filosoof | lw=Het,het,de | bn=beroemde
+3F.401	De mens als een biologisch wezen hoort tot de dierenwereld. | O=De mens als een biologisch wezen | WG=hoort | LV=∅ | MV=∅ | zn=mens,wezen,dierenwereld | lw=De,een,de | bn=biologisch
+3F.402	Na het concert trok de menigte naar de dichtstbijzijnde deur. | O=de menigte | WG=trok | LV=∅ | MV=∅ | zn=concert,menigte,deur | lw=het,de,de | bn=dichtstbijzijnde
+3F.403	En op zonnige dagen vlogen de duiven terug naar huis. | O=de duiven | WG=vlogen terug | LV=∅ | MV=∅ | zn=dagen,duiven,huis | lw=de | bn=zonnige
+3F.404	De kat keek door het raam naar de mooie duiven. | O=De kat | WG=keek | LV=∅ | MV=∅ | zn=kat,raam,duiven | lw=De,het,de | bn=mooie
+3F.405	De meeste Roma staan niet ingeschreven in het gemeentelijk register. | O=De meeste Roma | WG=staan | LV=∅ | MV=∅ | zn=Roma,register | lw=De,het | bn=gemeentelijk
+3F.406	De Israëlische strijdkrachten trokken samen bij de grens met Egypte. | O=De Israëlische strijdkrachten | WG=trokken samen | LV=∅ | MV=∅ | zn=strijdkrachten,grens,Egypte | lw=De,de | bn=Israëlische
+3F.407	Een vreemde man liep heen en weer over het trottoir. | O=Een vreemde man | WG=liep heen | LV=∅ | MV=∅ | zn=man,trottoir | lw=Een,het | bn=vreemde
+3F.408	Een onbekende man stapte op het voetpad heen en weer. | O=Een onbekende man | WG=stapte heen | LV=∅ | MV=∅ | zn=man,voetpad | lw=Een,het | bn=onbekende
+3F.409	Een serieuze scholier ontbreekt niet in de klas zonder motief. | O=Een serieuze scholier | WG=ontbreekt | LV=∅ | MV=∅ | zn=scholier,klas,motief | lw=Een,de | bn=serieuze
+3F.410	De grote herleving kwam met de opkomst van het fascisme. | O=De grote herleving | WG=kwam | LV=∅ | MV=∅ | zn=herleving,opkomst,fascisme | lw=De,de,het | bn=grote
+3F.411	Een bijkomende herverdeling steunt op de intra-gewestelijke solidariteit tussen de gemeenten. | O=Een bijkomende herverdeling | WG=steunt | LV=∅ | MV=∅ | zn=herverdeling,solidariteit,gemeenten | lw=Een,de,de | bn=bijkomende,intra-gewestelijke
+3F.412	Met een ritzege in de Vuelta vorig jaar veranderde dat. | O=dat | WG=veranderde | LV=∅ | MV=∅ | zn=ritzege,Vuelta,jaar | lw=een,de | bn=vorig
+3F.413	In de werkplaats stond een groot aantal al of niet nieuwe tractoren. | O=een groot aantal al of niet nieuwe tractoren | WG=stond | LV=∅ | MV=∅ | zn=werkplaats,aantal,tractoren | lw=de,een | bn=groot,nieuwe
+3F.414	De strafzaak is daarna geeindigd door een kennisgeving van niet verdere vervolging. | O=De strafzaak | WG=is geeindigd | LV=∅ | MV=∅ | zn=strafzaak,kennisgeving,vervolging | lw=De,een | bn=verdere
+3F.415	Hier stroomt het gerstenat per strekkende meter uit de tap. | O=het gerstenat | WG=stroomt | LV=∅ | MV=∅ | zn=gerstenat,meter,tap | lw=het,de | bn=strekkende
+3F.416	De primitieve nederzetting ontstond in het zadel tussen de twee hoogtes van de Groenberg-heuvel. | O=De primitieve nederzetting | WG=ontstond | LV=∅ | MV=∅ | zn=nederzetting,zadel,hoogtes,Groenberg-heuvel | lw=De,het,de,de | bn=primitieve
+3F.417	Het nieuwe kantoor ligt aan de overkant van de straat. | O=Het nieuwe kantoor | WG=ligt | LV=∅ | zn=kantoor,overkant,straat | lw=Het,de,de | bn=nieuwe
+3F.418	Aan de rand van het ravijn bloeien de mooiste bloemen. | O=de mooiste bloemen | WG=bloeien | LV=∅ | zn=rand,ravijn,bloemen | lw=de,het,de | bn=mooiste
+3F.419	Tom en Maria zitten aan een tafeltje in een rustige hoek. | O=Tom en Maria | WG=zitten | LV=∅ | zn=Tom,Maria,tafeltje,hoek | lw=een,een | bn=rustige
+3F.420	De meeste mensen houden van vredige nachten met sterren aan de hemel. | O=De meeste mensen | WG=houden | LV=∅ | zn=mensen,nachten,sterren,hemel | lw=De,de | bn=vredige

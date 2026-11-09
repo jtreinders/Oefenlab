@@ -1,0 +1,298 @@
+// Grammaticalab — vakinhoud: onderwerpen, uitleg, voorbeeldzinnen en de stappen die het beeld laat zien.
+// Eigen tekst en eigen voorbeelden. De stappenplannen volgen de gangbare schoolgrammatica
+// (tijdproef, "wie of wat + gezegde", "aan of voor ervoor denken").
+
+// Woordsoortcodes in een zin: z = zelfstandig naamwoord, l = lidwoord, b = bijvoeglijk naamwoord,
+// v = voornaamwoord, w = werkwoord, d = bijwoord of ander woord, p = voorzetsel, c = voegwoord,
+// t = telwoord, i = tussenwerpsel, . = leesteken.
+export const VNSOORT = { p: 'persoonlijk', b: 'bezittelijk', r: 'wederkerend', g: 'wederkerig', a: 'aanwijzend', t: 'betrekkelijk', v: 'vragend', o: 'onbepaald' };
+
+export const ONDERWERPEN = [
+  { id: 'zn', naam: 'Zelfstandig naamwoord', groep: 'Woordsoorten', kort: 'zn', soort: 'woordsoort',
+    vraag: 'Klik alle zelfstandige naamwoorden aan.',
+    def: 'Een zelfstandig naamwoord noemt een mens, dier, ding, plaats of begrip. Ook een naam (Emma, Utrecht) is een zelfstandig naamwoord.',
+    stappen: [
+      'Zoek woorden waar je <b>de</b>, <b>het</b> of <b>een</b> voor kunt zetten.',
+      'Twijfel je? Zet er <b>die</b> of <b>dat</b> voor, of maak er een meervoud of verkleinwoord van.',
+      'Namen van mensen, plaatsen en landen zijn ook zelfstandige naamwoorden.'
+    ],
+    letop: [
+      'Klik alleen het zelfstandig naamwoord zelf aan, niet het lidwoord of het bijvoeglijk naamwoord ervoor.',
+      'Een werkwoord kan een zelfstandig naamwoord worden: <i>het zwemmen</i>, <i>dat lezen</i>.',
+      'Niet elk zelfstandig naamwoord heeft een meervoud: <i>melk</i>, <i>geluk</i>.'
+    ],
+    hint: ['Voor welke woorden kun je de, het of een zetten?', 'Zelfstandige naamwoorden noemen iemand of iets: een persoon, dier, ding, plaats of begrip.'] },
+  { id: 'lw', naam: 'Lidwoord', groep: 'Woordsoorten', kort: 'lw', soort: 'woordsoort',
+    vraag: 'Klik alle lidwoorden aan.',
+    def: 'Er zijn drie lidwoorden: <b>de</b>, <b>het</b> en <b>een</b>. Ze staan voor een zelfstandig naamwoord. De en het zijn bepaalde lidwoorden; een is een onbepaald lidwoord.',
+    stappen: [
+      'Zoek eerst de zelfstandige naamwoorden.',
+      'Kijk of er <b>de</b>, <b>het</b> of <b>een</b> bij hoort. Er kan een bijvoeglijk naamwoord tussen staan: <i>het oude huis</i>.',
+      'Klik alleen de lidwoorden aan.'
+    ],
+    letop: [
+      '<i>Het</i> is niet altijd een lidwoord. In <i>Het regent</i> hoort het niet bij een zelfstandig naamwoord. Dan is het een voornaamwoord.',
+      '<i>Mijn</i>, <i>deze</i> en <i>die</i> zijn geen lidwoorden, maar voornaamwoorden.',
+      '<i>Eén</i> met streepjes is een telwoord, geen lidwoord.'
+    ],
+    hint: ['Zoek de, het en een.', 'Hoort het woord bij een zelfstandig naamwoord? Dan is het een lidwoord.'] },
+  { id: 'bn', naam: 'Bijvoeglijk naamwoord', groep: 'Woordsoorten', kort: 'bn', soort: 'woordsoort',
+    vraag: 'Klik alle bijvoeglijke naamwoorden aan.',
+    def: 'Een bijvoeglijk naamwoord zegt iets over hoe iemand of iets is: <i>een <b>grote</b> hond</i>, <i>de <b>rode</b> bel</i>.',
+    stappen: [
+      'Zoek de zelfstandige naamwoorden.',
+      'Kijk welk woord iets zegt over hoe dat ding of die persoon is. Vaak staat het tussen het lidwoord en het zelfstandig naamwoord.',
+      'Controleer: kun je vragen <i>hoe is de …?</i> Dan is het een bijvoeglijk naamwoord.'
+    ],
+    letop: [
+      'Een bijvoeglijk naamwoord kan ook na <i>is</i> of <i>zijn</i> staan: <i>De soep is <b>heet</b></i>.',
+      'Zegt het woord iets over het werkwoord, dan is het een bijwoord: <i>Hij fietst <b>snel</b></i>.',
+      'Woorden als <i>heel</i>, <i>erg</i> en <i>zeer</i> zijn bijwoorden: <i>een <b>heel</b> grote hond</i>.',
+      'In de oefeningen staan de bijvoeglijke naamwoorden altijd vóór een zelfstandig naamwoord.'
+    ],
+    hint: ['Zoek eerst de zelfstandige naamwoorden.', 'Welk woord zegt hoe dat ding of die persoon is?'] },
+  { id: 'vn', naam: 'Voornaamwoord', groep: 'Woordsoorten', kort: 'vn', soort: 'woordsoort',
+    vraag: 'Klik alle voornaamwoorden aan.',
+    def: 'Een voornaamwoord staat in de plaats van een zelfstandig naamwoord, of wijst iets aan. Er zijn verschillende soorten.',
+    stappen: [
+      '<b>Persoonlijk</b>: ik, jij, je, hij, zij, ze, het, wij, we, jullie, u, me, mij, hem, haar, ons, hen, hun.',
+      '<b>Bezittelijk</b>: mijn, jouw, je, zijn, haar, ons, onze, jullie, hun, uw.',
+      '<b>Aanwijzend</b>: deze, die, dit, dat. <b>Vragend</b>: wie, wat, welke.',
+      '<b>Wederkerend</b>: zich, me, je, ons. <b>Wederkerig</b>: elkaar. <b>Onbepaald</b>: iemand, niemand, iets, niets, alles, iedereen, elk, ieder, alle, sommige, men.'
+    ],
+    letop: [
+      'Hetzelfde woord kan verschillend zijn. In <i><b>haar</b> fiets</i> is haar bezittelijk; in <i>Ik zie <b>haar</b></i> is het persoonlijk.',
+      '<i>De</i>, <i>het</i> en <i>een</i> voor een zelfstandig naamwoord zijn lidwoorden, geen voornaamwoorden.'
+    ],
+    hint: ['Zoek woorden die naar iemand of iets verwijzen zonder het te noemen: ik, hem, mijn, dit, wie, iemand.', 'Kijk ook naar woorden voor een zelfstandig naamwoord die geen lidwoord zijn: mijn, deze, elke.'] },
+  { id: 'pv', naam: 'Persoonsvorm', groep: 'Zinsdelen', kort: 'pv', soort: 'zinsdeel',
+    vraag: 'Klik de persoonsvorm aan.',
+    def: 'De persoonsvorm is het werkwoord dat verandert als je de tijd of het onderwerp verandert. Elke zin heeft één persoonsvorm.',
+    stappen: [
+      '<b>Tijdproef:</b> zet de zin in een andere tijd (nu ↔ vroeger). Het werkwoord dat verandert, is de persoonsvorm.',
+      '<b>Getalproef:</b> maak het onderwerp enkelvoud of meervoud. Het werkwoord dat meeverandert, is de persoonsvorm.',
+      '<b>Vraagproef:</b> maak er een ja/nee-vraag van. De persoonsvorm komt vooraan.'
+    ],
+    letop: [
+      'In een gewone zin staat de persoonsvorm op de tweede plaats. In een vraag staat hij vaak vooraan.',
+      'Staan er meer werkwoorden in de zin? Er is er maar één de persoonsvorm.'
+    ],
+    hint: ['Zet de zin in een andere tijd. Welk werkwoord verandert?', 'In een gewone zin staat de persoonsvorm op de tweede plaats. In een vraag vaak vooraan.'] },
+  { id: 'wg', naam: 'Werkwoordelijk gezegde', groep: 'Zinsdelen', kort: 'wg', soort: 'zinsdeel',
+    vraag: 'Klik het hele werkwoordelijk gezegde aan.',
+    def: 'Het werkwoordelijk gezegde zegt wat het onderwerp doet. Het bestaat uit alle werkwoorden in de zin, samen met de persoonsvorm.',
+    stappen: [
+      'Zoek de persoonsvorm.',
+      'Zoek de andere werkwoorden in de zin.',
+      'Kijk of er nog iets bij hoort: een los deel van het werkwoord (<i>belt … <b>op</b></i>), <b>te</b> voor een werkwoord, of <b>zich</b>, <b>me</b>, <b>ons</b> bij een werkwoord als <i>zich haasten</i>.'
+    ],
+    letop: [
+      'Bij een zin met <i>is</i> of <i>wordt</i> en een eigenschap (<i>Zij is moe</i>) heb je een naamwoordelijk gezegde. Die zinnen oefen je hier niet.',
+      'Een vaste uitdrukking hoort helemaal bij het gezegde: <i>de benen nemen</i>. Die zinnen oefen je hier niet.'
+    ],
+    hint: ['Zoek eerst de persoonsvorm. Zoek daarna de andere werkwoorden.', 'Hoort er nog een los deel bij, zoals op, uit, af of mee? Of te, of zich?'] },
+  { id: 'og', naam: 'Onderwerp', groep: 'Zinsdelen', kort: 'ond', soort: 'zinsdeel',
+    vraag: 'Klik het hele onderwerp aan.',
+    def: 'Het onderwerp is wie of wat iets doet in de zin. Het onderwerp en de persoonsvorm horen bij elkaar.',
+    stappen: [
+      'Zoek het werkwoordelijk gezegde.',
+      'Vraag: <b>wie of wat</b> + gezegde? Het antwoord is het onderwerp.',
+      'Controleer met de getalproef: maak het onderwerp meervoud of enkelvoud. De persoonsvorm verandert mee.'
+    ],
+    letop: [
+      'Het onderwerp staat vlak voor of vlak na de persoonsvorm.',
+      'Het onderwerp kan uit één woord bestaan (<i>ik</i>) of uit een groep woorden (<i>mijn oudste broer</i>). Klik de hele groep aan.'
+    ],
+    hint: ['Vraag: wie of wat + gezegde?', 'Het onderwerp staat vlak voor of vlak na de persoonsvorm.'] },
+  { id: 'lv', naam: 'Lijdend voorwerp', groep: 'Zinsdelen', kort: 'lv', soort: 'zinsdeel',
+    vraag: 'Klik het lijdend voorwerp aan.', geen: 'Staat het er niet? Klik op <b>Er is geen lijdend voorwerp</b>.',
+    def: 'Het lijdend voorwerp is wie of wat de handeling ondergaat. Bij <i>iemand iets geven</i> is <i>iets</i> het lijdend voorwerp.',
+    stappen: [
+      'Zoek het werkwoordelijk gezegde en het onderwerp.',
+      'Vraag: <b>wie of wat</b> + gezegde + onderwerp? Het antwoord is het lijdend voorwerp.',
+      'Komt er geen antwoord? Dan is er geen lijdend voorwerp.'
+    ],
+    letop: [
+      'Een tijd (<i>de hele dag</i>) of een plaats (<i>in de keuken</i>) is geen lijdend voorwerp.',
+      'Niet elke zin heeft een lijdend voorwerp: <i>De hond slaapt.</i>'
+    ],
+    hint: ['Vraag: wie of wat + gezegde + onderwerp?', 'Kun je zeggen: iemand iets …? Dat iets is het lijdend voorwerp.'] },
+  { id: 'mv', naam: 'Meewerkend voorwerp', groep: 'Zinsdelen', kort: 'mv', soort: 'zinsdeel',
+    vraag: 'Klik het meewerkend voorwerp aan.', geen: 'Staat het er niet? Klik op <b>Er is geen meewerkend voorwerp</b>.',
+    def: 'Het meewerkend voorwerp is wie iets krijgt of ontvangt. Je kunt er <b>aan</b> of <b>voor</b> voor denken: <i>Ik geef (aan) mijn moeder bloemen.</i>',
+    stappen: [
+      'Zoek eerst het gezegde, het onderwerp en het lijdend voorwerp.',
+      'Kijk of er nog iemand is die iets krijgt.',
+      'Kun je er <b>aan</b> of <b>voor</b> voor zetten? Dan is het het meewerkend voorwerp.'
+    ],
+    letop: [
+      'Een zin met een meewerkend voorwerp heeft bijna altijd ook een lijdend voorwerp.',
+      'Staat <i>aan</i> er al echt: <i>Ik geef bloemen aan mijn moeder</i>? Dan hoort <i>aan</i> bij het meewerkend voorwerp. Die zinnen oefen je hier niet.'
+    ],
+    hint: ['Wie krijgt iets? Kun je aan of voor ervoor zetten?', 'Zoek eerst het lijdend voorwerp: wat wordt er gegeven, verteld of gestuurd?'] }
+];
+export const PER_ID = Object.fromEntries(ONDERWERPEN.map(o => [o.id, o]));
+
+// Eigen voorbeeldzinnen voor Uitleg. p = woordsoorten per woord, y = soorten voornaamwoord (index + letter).
+const v = (zin, p, rest = {}) => ({ zin, p, ...rest });
+export const VOORBEELDEN = {
+  pv: [
+    v('Mijn zus fietst elke dag naar school.', 'vzwvzpz.', { y: '0b3o', v: 2, w: [2], o: [0, 1], tijd: 'Mijn zus fietste elke dag naar school.' }),
+    v('Vandaag gaan wij naar de film.', 'dwvplz.', { y: '2p', v: 1, w: [1], o: [2], tijd: 'Vandaag gingen wij naar de film.' }),
+    v('Heeft de bakker het brood al gebakken?', 'wlzlzdw.', { v: 0, w: [0, 6], o: [1, 2], l: [3, 4], tijd: 'Had de bakker het brood al gebakken?' })
+  ],
+  wg: [
+    v('De kat heeft de hele nacht geslapen.', 'lzwlbzw.', { v: 2, w: [2, 6], o: [0, 1] }),
+    v('Jasper belt zijn oma vanavond op.', 'zwvzdd.', { y: '2b', v: 1, w: [1, 5], o: [0], l: [2, 3] }),
+    v('Ik zit te wachten.', 'vwdw.', { y: '0p', v: 1, w: [1, 2, 3], o: [0] })
+  ],
+  og: [
+    v('De leerlingen maken een toets.', 'lzwlz.', { v: 2, w: [2], o: [0, 1], l: [3, 4], getal: 'De leerling maakt een toets.' }),
+    v('Gisteren heeft mijn broer een taart gebakken.', 'dwvzlzw.', { y: '2b', v: 1, w: [1, 6], o: [2, 3], l: [4, 5], getal: 'Gisteren hebben mijn broers een taart gebakken.' }),
+    v('Lopen jullie mee naar huis?', 'wvdpz.', { y: '1p', v: 0, w: [0, 2], o: [1], getal: 'Loop jij mee naar huis?' })
+  ],
+  lv: [
+    v('Sanne eet een appel.', 'zwlz.', { v: 1, w: [1], o: [0], l: [2, 3] }),
+    v('Wij hebben de film al gezien.', 'vwlzdw.', { y: '0p', v: 1, w: [1, 5], o: [0], l: [2, 3] }),
+    v('De hond slaapt in zijn mand.', 'lzwpvz.', { y: '4b', v: 2, w: [2], o: [0, 1], l: [] })
+  ],
+  mv: [
+    v('Ik geef mijn moeder een bos bloemen.', 'vwvzlzz.', { y: '0p2b', v: 1, w: [1], o: [0], l: [4, 5, 6], m: [2, 3] }),
+    v('De juf heeft ons een verhaal verteld.', 'lzwvlzw.', { y: '3p', v: 2, w: [2, 6], o: [0, 1], l: [4, 5], m: [3] }),
+    v('Tim stuurt een berichtje.', 'zwlz.', { v: 1, w: [1], o: [0], l: [2, 3], m: [] })
+  ],
+  zn: [
+    v('De boer melkt elke ochtend zijn koeien.', 'lzwvzvz.', { y: '3o5b' }),
+    v('Emma woont in Utrecht.', 'zwpz.'),
+    v('Het zwemmen kost veel energie.', 'lzwtz.')
+  ],
+  lw: [
+    v('De jongen leest een boek.', 'lzwlz.'),
+    v('Het oude huis staat aan de rand van het dorp.', 'lbzwplzplz.'),
+    v('Het regent al een uur.', 'vwdlz.', { y: '0p' })
+  ],
+  bn: [
+    v('Een grote hond blaft.', 'lbzw.'),
+    v('Mijn nieuwe fiets heeft een rode bel.', 'vbzwlbz.', { y: '0b' }),
+    v('De soep is heet.', 'lzwb.')
+  ],
+  vn: [
+    v('Hij geeft haar zijn telefoon.', 'vwvvz.', { y: '0p2p3b' }),
+    v('Wie heeft dit gemaakt?', 'vwvw.', { y: '0v2a' }),
+    v('Iedereen vergist zich weleens.', 'vwvd.', { y: '0o2r' })
+  ]
+};
+
+// ---------- zinnen omzetten naar één vorm ----------
+export function tokens(tekst) {
+  // "Ik zie je." -> ["Ik","zie","je","."]
+  return tekst.replace(/([.?!])$/, ' $1').split(' ');
+}
+export function maakZin(r) {
+  const t = Array.isArray(r.t) ? r.t : (r.t ? r.t.split('|') : tokens(r.zin));
+  const y = {};
+  for (const [, i, c] of (r.y || '').matchAll(/(\d+)([a-z])/g)) y[+i] = c;
+  return { t, p: [...r.p], y, v: r.v, w: r.w || [], o: r.o || [], l: r.l, m: r.m, k: r.k ? new Set(r.k.split(' ')) : null,
+    n: !!r.n, b: r.b || '', tijd: r.tijd, getal: r.getal, id: r.t ? (typeof r.t === 'string' ? r.t : r.t.join('|')) : r.zin };
+}
+export function antwoord(s, doel) {
+  switch (doel) {
+    case 'pv': return [s.v];
+    case 'wg': return s.w;
+    case 'og': return s.o;
+    case 'lv': return s.l || [];
+    case 'mv': return s.m || [];
+    default: { const c = { zn: 'z', lw: 'l', bn: 'b', vn: 'v' }[doel]; return s.p.map((x, i) => x === c ? i : -1).filter(i => i >= 0); }
+  }
+}
+export const woorden = (s, ids) => [...ids].sort((a, b) => a - b).map(i => s.t[i]).join(' ');
+const klein = (s, ids) => ids.map(i => (i === 0 && s.p[i] !== 'z') ? s.t[i].toLowerCase() : s.t[i]);
+
+// Vraagzinnen voor onderwerp, lijdend voorwerp en meewerkend voorwerp, gemaakt uit de zin zelf.
+const PERSOON12 = new Set(['ik', 'jij', 'je', 'wij', 'we', 'jullie', 'u', 'gij']);
+export function vraagOnderwerp(s) {
+  const gez = klein(s, [...s.w].sort((a, b) => a - b)).join(' ');
+  // Bij ik/jij/wij past "wie of wat + gezegde" niet goed ("wie geef?"). Vraag dan wie het doet.
+  if (s.o.length === 1 && PERSOON12.has(s.t[s.o[0]].toLowerCase())) return `Wie doet dit: ‘${gez}’?`;
+  return `Wie of wat ${gez}?`;
+}
+export const kleinWoorden = (s, ids) => klein(s, [...ids].sort((a, b) => a - b)).join(' ');
+function gezegdeMet(s, midden) {
+  const pv = klein(s, [s.v]).join(' '), rest = [...s.w].filter(i => i !== s.v).sort((a, b) => a - b);
+  return [pv, ...midden, ...klein(s, rest)].filter(Boolean).join(' ');
+}
+export function vraagLv(s) { return `Wie of wat ${gezegdeMet(s, [klein(s, s.o).join(' ')])}?`; }
+export function vraagMv(s) { return `Aan of voor wie ${gezegdeMet(s, [klein(s, s.o).join(' '), klein(s, s.l || []).join(' ')])}?`; }
+
+// Volgorde van de stappen per onderwerp (met de meeste hulp).
+export const ROUTE = { pv: ['pv'], wg: ['pv', 'wg'], og: ['wg', 'og'], lv: ['wg', 'og', 'lv'], mv: ['wg', 'og', 'lv', 'mv'],
+  zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'] };
+
+// Uitleg bij een antwoord, voor deze ene zin.
+export function waarom(s, doel) {
+  const a = antwoord(s, doel), lijst = woorden(s, a);
+  switch (doel) {
+    case 'pv': return `<b>${lijst}</b> is de persoonsvorm. Zet je de zin in een andere tijd, dan verandert dit werkwoord.`;
+    case 'wg': return `Het werkwoordelijk gezegde is <b>${lijst}</b>: alle werkwoorden van de zin samen${a.some(i => s.p[i] !== 'w') ? ', met het deel dat erbij hoort' : ''}.`;
+    case 'og': return `Vraag: <i>${vraagOnderwerp(s)}</i> Antwoord: <b>${kleinWoorden(s, a)}</b>. Dat is het onderwerp.`;
+    case 'lv': return a.length ? `Vraag: <i>${vraagLv(s)}</i> Antwoord: <b>${kleinWoorden(s, a)}</b>. Dat is het lijdend voorwerp.`
+      : `Vraag: <i>${vraagLv(s)}</i> Daar komt in deze zin geen antwoord op. Er is <b>geen lijdend voorwerp</b>.`;
+    case 'mv': return a.length ? `Je kunt er <i>aan</i> of <i>voor</i> voor zetten: <i>aan ${lijst}</i>. <b>${lijst}</b> krijgt iets: dat is het meewerkend voorwerp.`
+      : `Niemand in deze zin krijgt iets. Er is <b>geen meewerkend voorwerp</b>.`;
+    case 'zn': return `Zelfstandige naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Je kunt er de, het of een voor zetten, of het is een naam.`;
+    case 'lw': return a.length ? `Lidwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>.` : 'Er staat geen lidwoord in deze zin.';
+    case 'bn': return `Bijvoeglijke naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze zeggen hoe iets of iemand is.`;
+    case 'vn': return `Voornaamwoorden: ${a.map(i => `<b>${s.t[i]}</b>${s.y[i] ? ` (${VNSOORT[s.y[i]]})` : ''}`).join(', ')}.`;
+  }
+  return '';
+}
+
+// Stap voor stap: wat het beeld per stap laat zien. markeer = { rol: [indexen] }.
+export function stappen(s, doel) {
+  const ww = s.p.map((x, i) => x === 'w' ? i : -1).filter(i => i >= 0);
+  const st = [];
+  const pvStap = () => st.push({ titel: 'Zoek de persoonsvorm', tekst: s.tijd
+      ? `Zet de zin in een andere tijd: <i>${s.tijd}</i> Het werkwoord dat verandert, is de persoonsvorm: <b>${s.t[s.v]}</b>.`
+      : `Zet de zin in een andere tijd. Het werkwoord dat verandert, is de persoonsvorm: <b>${s.t[s.v]}</b>.`, markeer: { pv: [s.v] } });
+  const wgStap = () => st.push({ titel: 'Zoek het werkwoordelijk gezegde', tekst: `Zoek alle werkwoorden en wat erbij hoort. Samen met de persoonsvorm vormen ze het gezegde: <b>${woorden(s, s.w)}</b>.`, markeer: { pv: [s.v], wg: s.w } });
+  const ondStap = () => st.push({ titel: 'Zoek het onderwerp', tekst: `Vraag: <i>${vraagOnderwerp(s)}</i> Het antwoord is <b>${kleinWoorden(s, s.o)}</b>.${s.getal ? ` Controle met de getalproef: <i>${s.getal}</i> De persoonsvorm verandert mee.` : ''}`, markeer: { wg: s.w, og: s.o } });
+  const lvStap = () => st.push({ titel: 'Zoek het lijdend voorwerp', tekst: (s.l || []).length
+      ? `Vraag: <i>${vraagLv(s)}</i> Het antwoord is <b>${kleinWoorden(s, s.l)}</b>. Dat is het lijdend voorwerp.`
+      : `Vraag: <i>${vraagLv(s)}</i> Daar komt geen antwoord op. Deze zin heeft geen lijdend voorwerp.`, markeer: { wg: s.w, og: s.o, lv: s.l || [] } });
+  switch (doel) {
+    case 'pv':
+      st.push({ titel: 'Zoek de werkwoorden', tekst: `In deze zin ${ww.length === 1 ? 'staat één werkwoord' : `staan ${ww.length} werkwoorden`}: <b>${ww.map(i => s.t[i]).join(', ')}</b>.`, markeer: { ww } });
+      pvStap();
+      st.push({ titel: 'Controleer', tekst: s.v === 0 ? 'Dit is een vraag. De persoonsvorm staat vooraan.' : 'De persoonsvorm staat direct na het eerste zinsdeel: op de tweede plaats, zoals in een gewone zin.', markeer: { pv: [s.v] } });
+      break;
+    case 'wg': pvStap(); wgStap(); break;
+    case 'og': pvStap(); wgStap(); ondStap(); break;
+    case 'lv': wgStap(); ondStap(); lvStap(); break;
+    case 'mv': wgStap(); ondStap(); lvStap();
+      st.push({ titel: 'Zoek het meewerkend voorwerp', tekst: (s.m || []).length
+        ? `Wie krijgt iets? Vraag: <i>${vraagMv(s)}</i> Het antwoord is <b>${woorden(s, s.m)}</b>. Daar kun je aan of voor voor zetten.`
+        : 'Krijgt er iemand iets? Nee. Deze zin heeft geen meewerkend voorwerp.', markeer: { wg: s.w, og: s.o, lv: s.l || [], mv: s.m || [] } });
+      break;
+    case 'zn': {
+      const z = antwoord(s, 'zn');
+      st.push({ titel: 'Zet er de, het of een voor', tekst: `Bij deze woorden kan dat: <b>${z.map(i => s.t[i]).join(', ')}</b>${z.some(i => /^[A-Z]/.test(s.t[i]) && i > 0) ? '. Een naam is ook een zelfstandig naamwoord' : ''}.`, markeer: { zn: z } });
+      st.push({ titel: 'Controleer', tekst: 'Twijfel je bij een woord? Zet er <i>die</i> of <i>dat</i> voor, of maak er een meervoud of verkleinwoord van. Lukt dat, dan is het een zelfstandig naamwoord.', markeer: { zn: z } });
+      break; }
+    case 'lw': {
+      st.push({ titel: 'Zoek de zelfstandige naamwoorden', tekst: `De zelfstandige naamwoorden zijn: <b>${antwoord(s, 'zn').map(i => s.t[i]).join(', ')}</b>.`, markeer: { zn: antwoord(s, 'zn') } });
+      const l = antwoord(s, 'lw');
+      st.push({ titel: 'Zoek de lidwoorden', tekst: l.length ? `Kijk wat ervoor staat: <b>${l.map(i => s.t[i]).join(', ')}</b>. Dat zijn de lidwoorden.${s.p.some((x, i) => x === 'v' && /^het$/i.test(s.t[i])) ? ' Let op: het woord <i>het</i> dat niet bij een zelfstandig naamwoord hoort, is hier een voornaamwoord.' : ''}` : 'Er staat geen de, het of een voor de zelfstandige naamwoorden.', markeer: { zn: antwoord(s, 'zn'), lw: l } });
+      break; }
+    case 'bn': {
+      st.push({ titel: 'Zoek de zelfstandige naamwoorden', tekst: `De zelfstandige naamwoorden zijn: <b>${antwoord(s, 'zn').map(i => s.t[i]).join(', ')}</b>.`, markeer: { zn: antwoord(s, 'zn') } });
+      const b = antwoord(s, 'bn');
+      st.push({ titel: 'Welk woord zegt hoe het is?', tekst: `<b>${b.map(i => s.t[i]).join(', ')}</b> ${b.length === 1 ? 'zegt' : 'zeggen'} hoe iets of iemand is. ${b.length === 1 ? 'Dat is een bijvoeglijk naamwoord' : 'Dat zijn bijvoeglijke naamwoorden'}.`, markeer: { zn: antwoord(s, 'zn'), bn: b } });
+      break; }
+    case 'vn': {
+      const a = antwoord(s, 'vn');
+      st.push({ titel: 'Zoek de voornaamwoorden', tekst: `Deze woorden verwijzen naar iemand of iets zonder het te noemen: ${a.map(i => `<b>${s.t[i]}</b>`).join(', ')}.`, markeer: { vn: a } });
+      st.push({ titel: 'Welke soort?', tekst: a.map(i => `<b>${s.t[i]}</b>: ${VNSOORT[s.y[i]] || 'voornaamwoord'}`).join(' · '), markeer: { vn: a }, soorten: true });
+      break; }
+  }
+  return st;
+}

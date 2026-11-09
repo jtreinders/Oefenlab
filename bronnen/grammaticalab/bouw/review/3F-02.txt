@@ -1,0 +1,75 @@
+3F.76	Je zou het hem echt moeten vertellen. | O=Je | WG=zou moeten vertellen | LV=het | MV=hem | vn=Je,het,hem
+3F.77	Ik had het je moeten vertellen. | O=Ik | WG=had moeten vertellen | LV=het | MV=je | vn=Ik,het,je
+3F.78	Zou ik het hem moeten vertellen? | O=ik | WG=Zou moeten vertellen | LV=het | MV=hem | vn=ik,het,hem
+3F.79	Ik zal het je later laten weten. | O=Ik | WG=zal laten weten | LV=het | MV=je | vn=Ik,het,je
+3F.80	Je hebt me dat niet moeten vertellen. | O=Je | WG=hebt moeten vertellen | LV=dat | MV=me
+3F.81	Maar waarom kregen we nu kwart voor tien niet nog een korte film na? | O=we | WG=kregen | LV=een korte film | zn=kwart,film | lw=een | bn=korte | vn=we
+3F.82	Door het boekhouden houdt men oog voor de financiële toestand van het bedrijf. | O=men | WG=houdt | LV=oog | zn=boekhouden,oog,toestand,bedrijf | lw=het,de,het | bn=financiële | vn=men
+3F.83	Hij heeft daar voor zijn gevoel de meest onrechtvaardige behandeling gehad. | O=Hij | WG=heeft gehad | LV=de meest onrechtvaardige behandeling | zn=gevoel,behandeling | lw=de | bn=onrechtvaardige | vn=Hij,zijn
+3F.84	Met fijne penselen bracht men de doorschijnende verflaag één na één aan. | O=men | WG=bracht aan | LV=de doorschijnende verflaag | zn=penselen,verflaag | lw=de | bn=fijne,doorschijnende | vn=men
+3F.85	Ze leveren volgens hem vooral een spirituele bijdrage aan de protestbeweging. | O=Ze | WG=leveren | LV=een spirituele bijdrage | zn=bijdrage,protestbeweging | lw=een,de | bn=spirituele | vn=Ze,hem
+3F.86	Het puin gebruikte men in het onlangs gerestaureerde militair arsenaal aan de Bierenpoort. | O=men | WG=gebruikte | LV=Het puin | zn=puin,arsenaal,Bierenpoort | lw=Het,het,de | bn=militair | vn=men
+3F.87	Tom zou een grotere auto willen hebben. | O=Tom | WG=zou willen hebben | LV=een grotere auto | MV=∅ | zn=Tom,auto | lw=een | bn=grotere
+3F.88	Tom en Mary hebben de hele avond samen muziek gespeeld. | O=Tom en Mary | WG=hebben gespeeld | LV=muziek | MV=∅ | zn=Tom,Mary,avond,muziek | lw=de | bn=hele
+3F.89	Al met al kreeg Nasser steeds meer vijanden in de Arabische wereld. | O=Nasser | WG=kreeg | LV=steeds meer vijanden | MV=∅ | zn=Nasser,vijanden,wereld | lw=de | bn=Arabische
+3F.90	De fabrikant geeft vijf jaar garantie op de nieuwe machine. | O=De fabrikant | WG=geeft | LV=garantie | MV=∅ | zn=fabrikant,jaar,garantie,machine | lw=De,de | bn=nieuwe
+3F.91	Het vliegtuig had drie uur vertraging vanwege het slechte weer. | O=Het vliegtuig | WG=had | LV=vertraging | MV=∅ | zn=vliegtuig,uur,vertraging,weer | lw=Het,het | bn=slechte
+3F.92	Ik verdien grof geld sinds de start van dat project. | O=Ik | WG=verdien | LV=grof geld | MV=∅ | zn=geld,start,project | lw=de | bn=grof
+3F.93	In de negentiende eeuw kende Brussel ook een sterke industriële ontwikkeling. | O=Brussel | WG=kende | LV=een sterke industriële ontwikkeling | MV=∅ | zn=eeuw,Brussel,ontwikkeling | lw=de,een | bn=negentiende,sterke,industriële
+3F.94	Maria leidde de buitenlandse gasten door de ruïnes van het kasteel. | O=Maria | WG=leidde | LV=de buitenlandse gasten | MV=∅ | zn=Maria,gasten,ruïnes,kasteel | lw=de,de,het | bn=buitenlandse
+3F.95	De zon geeft een ongelooflijke hoeveelheid hitte en licht af. | O=De zon | WG=geeft af | LV=een ongelooflijke hoeveelheid hitte en licht | MV=∅ | zn=zon,hoeveelheid,hitte,licht | lw=De,een | bn=ongelooflijke
+3F.96	Van de Grote Mogendheden kreeg hij hiervoor echter geen toestemming. | O=hij | WG=kreeg | LV=geen toestemming | MV=∅ | zn=Mogendheden,toestemming | lw=de | bn=Grote
+3F.97	De moedige brandweerman redde een jongen uit het brandende huis. | O=De moedige brandweerman | WG=redde | LV=een jongen | MV=∅ | zn=brandweerman,jongen,huis | lw=De,een,het | bn=moedige,brandende
+3F.98	Bij de totstandkoming van het moderne Saoedi-Arabië speelden westerse machten slechts een bescheiden rol. | O=westerse machten | WG=speelden | LV=een bescheiden rol | MV=∅ | zn=totstandkoming,Saoedi-Arabië,machten,rol | lw=de,het,een | bn=moderne,westerse,bescheiden
+3F.99	Vorig jaar heeft geen enkele Nederlandse scheidsrechter een belangrijke internationale wedstrijd gefloten. | O=geen enkele Nederlandse scheidsrechter | WG=heeft gefloten | LV=een belangrijke internationale wedstrijd | MV=∅ | zn=jaar,scheidsrechter,wedstrijd | lw=een | bn=Vorig,Nederlandse,belangrijke,internationale
+3F.100	Veel renners beschouwen Parijs-Roubaix als de belangrijkste eendaagse wedstrijd van het jaar. | O=Veel renners | WG=beschouwen | LV=Parijs-Roubaix | MV=∅ | zn=renners,Parijs-Roubaix,wedstrijd,jaar | lw=de,het | bn=belangrijkste,eendaagse
+3F.101	Bij de daaropvolgende parlementsverkiezingen in november lijden de regeringspartijen een zware nederlaag. | O=de regeringspartijen | WG=lijden | LV=een zware nederlaag | MV=∅ | zn=parlementsverkiezingen,november,regeringspartijen,nederlaag | lw=de,de,een | bn=daaropvolgende,zware
+3F.102	Beelden en documenten beschrijven het baldakijn met houten planken ondersteund door staande engelen. | O=Beelden en documenten | WG=beschrijven | LV=het baldakijn | MV=∅ | zn=Beelden,documenten,baldakijn,planken,engelen | lw=het | bn=houten,staande
+3F.103	De commandant zet het hele geval meestal op een kiertje. | O=De commandant | WG=zet | LV=het hele geval | MV=∅ | zn=commandant,geval,kiertje | lw=De,het,een | bn=hele
+3F.104	Binnen hoeveel seconden moet een basketbalploeg na verkregen balbezit een doelpoging ondernemen? | O=een basketbalploeg | WG=moet ondernemen | LV=een doelpoging | MV=∅ | zn=seconden,basketbalploeg,balbezit,doelpoging | lw=een,een | bn=verkregen
+3F.105	Naast het simpele verhaal bewandelt de film ook nog eens vele zijpaden. | O=de film | WG=bewandelt | LV=vele zijpaden | MV=∅ | zn=verhaal,film,zijpaden | lw=het,de | bn=simpele
+3F.106	Met venijnige demarrages matte de talentvolle Kaagman de concurrentie af. | O=de talentvolle Kaagman | WG=matte af | LV=de concurrentie | MV=∅ | zn=demarrages,Kaagman,concurrentie | lw=de,de | bn=venijnige,talentvolle
+3F.107	Na de hervatting dirigeerden de Amsterdammers met groot machtsvertoon de wedstrijd. | O=de Amsterdammers | WG=dirigeerden | LV=de wedstrijd | MV=∅ | zn=hervatting,Amsterdammers,machtsvertoon,wedstrijd | lw=de,de,de | bn=groot
+3F.108	De werkloze regisseur leidde een kluizenaarsbestaan op een zolderkamer nabij het Vondelpark. | O=De werkloze regisseur | WG=leidde | LV=een kluizenaarsbestaan | MV=∅ | zn=regisseur,kluizenaarsbestaan,zolderkamer,Vondelpark | lw=De,een,een,het | bn=werkloze
+3F.109	Wolvega zet morgen de reeks avondkoersen voort met een interessant programma van acht nummers. | O=Wolvega | WG=zet voort | LV=de reeks avondkoersen | MV=∅ | zn=Wolvega,reeks,avondkoersen,programma,nummers | lw=de,een | bn=interessant
+3F.110	Een uitzondering hierop vormen de eenjarige halfparasieten zoals de ratelaar. | O=de eenjarige halfparasieten zoals de ratelaar | WG=vormen | LV=Een uitzondering hierop | MV=∅ | zn=uitzondering,halfparasieten,ratelaar | lw=Een,de,de | bn=eenjarige
+3F.111	John had nog steeds geen geld voor een nieuwe fiets. | O=John | WG=had | LV=geen geld | zn=John,geld,fiets | lw=een | bn=nieuwe
+3F.112	De moeder maakte soep in een grote pot voor het hele gezin. | O=De moeder | WG=maakte | LV=soep | zn=moeder,soep,pot,gezin | lw=De,een,het | bn=grote,hele
+3F.113	Zelfs een kapotte klok geeft tweemaal per dag de juiste tijd aan. | O=Zelfs een kapotte klok | WG=geeft aan | LV=de juiste tijd | zn=klok,dag,tijd | lw=een,de | bn=kapotte,juiste
+3F.114	Ik kan dit hele boek niet in één dag lezen. | O=Ik | WG=kan lezen | LV=dit hele boek | MV=∅ | zn=boek,dag | bn=hele | vn=Ik,dit
+3F.115	Ik zou graag duizend nieuwe Duitse woorden willen leren in één maand. | O=Ik | WG=zou willen leren | LV=duizend nieuwe Duitse woorden | MV=∅ | zn=woorden,maand | bn=nieuwe,Duitse | vn=Ik
+3F.116	Ik zou mijn Engelse uitspraak willen verbeteren. | O=Ik | WG=zou willen verbeteren | LV=mijn Engelse uitspraak | MV=∅ | zn=uitspraak | bn=Engelse | vn=Ik,mijn
+3F.117	We kunnen haar en haar jongere zus niet uit elkaar houden. | O=We | WG=kunnen houden | LV=haar en haar jongere zus | MV=∅ | zn=zus | bn=jongere | vn=We,haar,haar,elkaar
+3F.118	Zal ik mijn Duits huiswerk eerst maken of mijn Frans huiswerk? | O=ik | WG=Zal maken | LV=mijn Duits huiswerk | MV=∅ | zn=huiswerk,huiswerk | bn=Duits,Frans | vn=ik,mijn,mijn
+3F.119	In die Franse tijd kenden we in deze streken bloei en welvaart. | O=we | WG=kenden | LV=bloei en welvaart | MV=∅ | zn=tijd,streken,bloei,welvaart | bn=Franse | vn=die,we,deze
+3F.120	Ondanks zijn jonge leeftijd heeft hij zeer goed werk afgeleverd. | O=hij | WG=heeft afgeleverd | LV=zeer goed werk | MV=∅ | zn=leeftijd,werk | bn=jonge,goed | vn=zijn,hij
+3F.121	Bij deze benoeming had hij echter zijn persoonlijke condities gesteld. | O=hij | WG=had gesteld | LV=zijn persoonlijke condities | MV=∅ | zn=benoeming,condities | bn=persoonlijke | vn=deze,hij,zijn
+3F.122	Voor Auwera hebben deze zaken extra dimensie gekregen door persoonlijke omstandigheden. | O=deze zaken | WG=hebben gekregen | LV=extra dimensie | zn=Auwera,zaken,dimensie,omstandigheden | bn=extra,persoonlijke | vn=deze
+3F.123	Ik heb een oudere heer geholpen bij het oversteken van de straat. | O=Ik | WG=heb geholpen | LV=een oudere heer | MV=∅ | bn=oudere | vn=Ik
+3F.124	Ik laat mijn kinderen op doordeweekse avonden geen televisie kijken. | O=Ik | WG=laat kijken | LV=geen televisie | MV=∅ | zn=kinderen,avonden,televisie | bn=doordeweekse
+3F.125	Ze besteedt haar vrije tijd aan het maken van poppen. | O=Ze | WG=besteedt | LV=haar vrije tijd | bn=vrije | vn=Ze,haar
+3F.126	Hoe ga ik naar mijn werk met het openbaar vervoer? | O=ik | WG=ga | LV=∅ | MV=∅ | zn=werk,vervoer | lw=het | bn=openbaar | vn=ik,mijn
+3F.127	Ik ben de hele dag thuis gebleven. | O=Ik | WG=ben thuis gebleven | LV=∅ | MV=∅ | zn=dag | lw=de | bn=hele | vn=Ik
+3F.128	Je zult de hele dag moeten werken. | O=Je | WG=zult moeten werken | LV=∅ | MV=∅ | zn=dag | lw=de | bn=hele | vn=Je
+3F.129	Ik ben de hele zomer thuis gebleven. | O=Ik | WG=ben thuis gebleven | LV=∅ | MV=∅ | zn=zomer | lw=de | bn=hele | vn=Ik
+3F.130	Deze zal gelegen zijn tegenover de Grenslandhallen en langs de Japanse Tuin. | O=Deze | WG=zal gelegen zijn | LV=∅ | MV=∅ | zn=Grenslandhallen,Tuin | lw=de,de | bn=Japanse | vn=Deze
+3F.131	Het komende jaar ga ik naar Mainz en dan naar Keulen. | O=ik | WG=ga | LV=∅ | MV=∅ | zn=jaar,Mainz,Keulen | lw=Het | bn=komende | vn=ik
+3F.132	In de tuin van mijn vader staan veel mooie bloemen. | O=veel mooie bloemen | WG=staan | LV=∅ | MV=∅ | zn=tuin,vader,bloemen | lw=de | bn=mooie | vn=mijn
+3F.133	Mijn kat is de hele nacht buiten gebleven. | O=Mijn kat | WG=is buiten gebleven | LV=∅ | MV=∅ | zn=kat,nacht | lw=de | bn=hele | vn=Mijn
+3F.134	De kleine jongen zat op de schouders van zijn vader. | O=De kleine jongen | WG=zat | LV=∅ | MV=∅ | zn=jongen,schouders,vader | lw=De,de | bn=kleine | vn=zijn
+3F.135	Een uitgesproken favoriet is er in het begin van dit seizoen nog niet naar voren gekomen. | O=Een uitgesproken favoriet | WG=is gekomen | LV=∅ | MV=∅ | zn=favoriet,begin,seizoen | lw=Een,het | bn=uitgesproken | vn=dit
+3F.136	Over de hele wereld breiden steden zich in een snel tempo uit. | O=steden | WG=breiden zich uit | LV=∅ | MV=∅ | zn=wereld,steden,tempo | lw=de,een | bn=hele,snel | vn=zich
+3F.137	Het kleine meisje had zich in de kast verborgen. | O=Het kleine meisje | WG=had zich verborgen | LV=∅ | MV=∅ | zn=meisje,kast | lw=Het,de | bn=kleine | vn=zich
+3F.138	Tien mensen stonden op elkaar gepakt in de kleine kamer. | O=Tien mensen | WG=stonden | LV=∅ | MV=∅ | zn=mensen,kamer | lw=de | bn=kleine | vn=elkaar
+3F.139	Door de verbouwing konden we daar de hele maand niet werken. | O=we | WG=konden werken | LV=∅ | MV=∅ | zn=verbouwing,maand | lw=de,de | bn=hele | vn=we
+3F.140	We hebben het hele jaar door sneeuw op de berg. | O=We | WG=hebben | LV=∅ | MV=∅ | zn=jaar,sneeuw,berg | lw=het,de | bn=hele | vn=We
+3F.141	Het kleine meisje had zich in de kast verstopt. | O=Het kleine meisje | WG=had zich verstopt | LV=∅ | MV=∅ | zn=meisje,kast | lw=Het,de | bn=kleine | vn=zich
+3F.142	Heb je ooit naar de Franse versie van deze opera geluisterd? | O=je | WG=Heb geluisterd | LV=∅ | MV=∅ | zn=versie,opera | lw=de | bn=Franse | vn=je,deze
+3F.143	De beschaving bloeit al honderden jaren in dit verborgen land. | O=De beschaving | WG=bloeit | LV=∅ | MV=∅ | zn=beschaving,jaren,land | lw=De | bn=verborgen | vn=dit
+3F.144	Tom luisterde op zijn kamer naar muziek tot in de diepe nacht. | O=Tom | WG=luisterde | LV=∅ | MV=∅ | zn=Tom,kamer,muziek,nacht | lw=de | bn=diepe | vn=zijn
+3F.145	Het blok viel vanaf een redelijke hoogte op zijn teen. | O=Het blok | WG=viel | LV=∅ | MV=∅ | zn=blok,hoogte,teen | lw=Het,een | bn=redelijke | vn=zijn
+3F.146	Ik ga niet graag met de auto vanwege de lange files. | O=Ik | WG=ga | LV=∅ | MV=∅ | zn=auto,files | lw=de,de | bn=lange | vn=Ik
+3F.147	Door deze opgelopen blessure zal ze niet meer op het terrein verschijnen. | O=ze | WG=zal verschijnen | LV=∅ | MV=∅ | zn=blessure,terrein | lw=het | bn=opgelopen | vn=deze,ze
+3F.148	Donkere wolken trokken zich samen over de horizon. | O=Donkere wolken | WG=trokken zich samen | LV=∅ | MV=∅ | zn=wolken,horizon | lw=de | bn=Donkere | vn=zich
+3F.149	Ik heb het hele weekend gewacht op een belangrijk telefoontje. | O=Ik | WG=heb gewacht | LV=∅ | MV=∅ | zn=weekend,telefoontje | lw=het,een | bn=hele,belangrijk | vn=Ik
+3F.150	Ik lag in mijn bed onder de aangename warmte van de dekens. | O=Ik | WG=lag | LV=∅ | MV=∅ | zn=bed,warmte,dekens | lw=de,de | bn=aangename | vn=Ik,mijn

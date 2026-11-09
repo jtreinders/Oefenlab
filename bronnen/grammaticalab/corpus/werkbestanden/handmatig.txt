@@ -1,0 +1,332 @@
+# Handmatige ontleding van de hoofdzin (Claude, 9-11-2026) — door een docent te controleren.
+# zin | onderwerp | persoonsvorm | werkwoordelijk gezegde | naamwoordelijk deel | lijdend voorwerp | meewerkend voorwerp
+# '-' = afwezig. Bij een naamwoordelijk gezegde staat in kolom 4 het werkwoordelijk deel.
+# Kolom 8 (optioneel): NG = naamwoordelijk gezegde; BZ = analyse geldt voor de hoofdzin; X = niet gebruiken voor zinsdelen.
+Bram bewondert Sanne. | Bram | bewondert | bewondert | - | Sanne | -
+Sanne bewondert Bram. | Sanne | bewondert | bewondert | - | Bram | -
+De storm heeft vannacht in de hele provincie grote schade aangericht. | De storm | heeft | heeft aangericht | - | grote schade | -
+Wij krijgen in het voorjaar een hond. | Wij | krijgen | krijgen | - | een hond | -
+Tja, we krijgen nou eenmaal in het voorjaar een hond. | we | krijgen | krijgen | - | een hond | -
+Je mag daar even plaatsnemen. | Je | mag | mag plaatsnemen | - | - | -
+Ik zou dit jaar eigenlijk toch best nog weleens willen kunnen schaatsen. | Ik | zou | zou willen kunnen schaatsen | - | - | -
+Morgen regent het. | het | regent | regent | - | - | -
+Morgen regent het toch. | het | regent | regent | - | - | -
+Morgen regent het helaas. | het | regent | regent | - | - | -
+Morgen lijkt het te regenen. | het | lijkt | lijkt te regenen | - | - | -
+Morgen moet het regenen. | het | moet | moet regenen | - | - | -
+Morgen mag het weleens regenen. | het | mag | mag regenen | - | - | -
+Opa lacht. | Opa | lacht | lacht | - | - | -
+De tafel is leeg. | De tafel | is | is | leeg | - | - | NG
+We hopen het allemaal. | We | hopen | hopen | - | het | - |
+Eva droomt. | Eva | droomt | droomt | - | - | -
+De baby huilt. | De baby | huilt | huilt | - | - | -
+Mijn vader kookt. | Mijn vader | kookt | kookt | - | - | -
+Het water kookt. | Het water | kookt | kookt | - | - | -
+De motor draait. | De motor | draait | draait | - | - | -
+De tulpen bloeien. | De tulpen | bloeien | bloeien | - | - | -
+Eva is lief. | Eva | is | is | lief | - | - | NG
+Mounir is intelligent. | Mounir | is | is | intelligent | - | - | NG
+Het cadeau is een verrassing. | Het cadeau | is | is | een verrassing | - | - | NG
+Het cadeau is prachtig. | Het cadeau | is | is | prachtig | - | - | NG
+Ik ben vrolijk. | Ik | ben | ben | vrolijk | - | - | NG
+Hun zus is slim. | Hun zus | is | is | slim | - | - | NG
+Het videospel is moeilijk. | Het videospel | is | is | moeilijk | - | - | NG
+Die apps zijn gratis. | Die apps | zijn | zijn | gratis | - | - | NG
+Papa gaat slapen. | Papa | gaat | gaat slapen | - | - | -
+Papa wil slapen. | Papa | wil | wil slapen | - | - | -
+Papa moet slapen. | Papa | moet | moet slapen | - | - | -
+Mama is lief. | Mama | is | is | lief | - | - | NG
+Papa slaapt. | Papa | slaapt | slaapt | - | - | -
+De leerlingen studeren. | De leerlingen | studeren | studeren | - | - | -
+De leerling studeerde. | De leerling | studeerde | studeerde | - | - | -
+Johan schoot die bal per ongeluk in het eigen doel. | Johan | schoot | schoot | - | die bal | -
+Die bal schoot Johan per ongeluk in het eigen doel. | Johan | schoot | schoot | - | Die bal | -
+Per ongeluk schoot Johan die bal in het eigen doel. | Johan | schoot | schoot | - | die bal | -
+In het eigen doel schoot Johan die bal per ongeluk. | Johan | schoot | schoot | - | die bal | -
+Schoot Johan die bal per ongeluk in het eigen doel? | Johan | Schoot | Schoot | - | die bal | -
+De hond blaft. | De hond | blaft | blaft | - | - | -
+Bas stuurt zijn neef een appje. | Bas | stuurt | stuurt | - | een appje | zijn neef
+Bas heeft zijn neef een appje gestuurd. | Bas | heeft | heeft gestuurd | - | een appje | zijn neef
+Sam belde mij gisteren nog heel laat op. | Sam | belde | belde op | - | mij | -
+Eva kan alleen maar aan de vakantie denken. | Eva | kan | kan denken | - | - | -
+Mounir zou graag gitaar hebben willen kunnen spelen. | Mounir | zou | zou hebben willen kunnen spelen | - | gitaar | -
+Sam loopt zijn vriendin te bellen. | Sam | loopt | loopt te bellen | - | zijn vriendin | -
+Kim vergiste zich voortdurend. | Kim | vergiste | vergiste zich | - | - | -
+Ik zit me te vervelen. | Ik | zit | zit me te vervelen | - | - | -
+Hij heeft de benen genomen. | Hij | heeft | heeft de benen genomen | - | - | -
+Je bent tegen de lamp gelopen. | Je | bent | bent tegen de lamp gelopen | - | - | -
+Zij stak de draak met haar leraren. | Zij | stak | stak de draak | - | - | -
+Lydia is van slag. | Lydia | is | is | van slag | - | - | NG
+Dave is lief. | Dave | is | is | lief | - | - | NG
+Dave is heel erg lief. | Dave | is | is | heel erg lief | - | - | NG
+Tobias is voetballer. | Tobias | is | is | voetballer | - | - | NG
+Het werk is af. | Het werk | is | is | af | - | - | NG
+Ik ben een beetje ontevreden. | Ik | ben | ben | een beetje ontevreden | - | - | NG
+Simon is soldaat geweest. | Simon | is | is geweest | soldaat | - | - | NG
+Kim blijft bezig. | Kim | blijft | blijft | bezig | - | - | NG
+Nikkie wordt een beetje moe. | Nikkie | wordt | wordt | een beetje moe | - | - | NG
+Sietze lijkt blij te zijn. | Sietze | lijkt | lijkt te zijn | blij | - | - | NG
+Sietze lijkt niet blij. | Sietze | lijkt | lijkt | blij | - | - | NG
+Mo is op zijn kamer. | Mo | is | is | - | - | -
+De training blijft om acht uur. | De training | blijft | blijft | - | - | -
+Kai zal erg tevreden zijn. | Kai | zal | zal zijn | erg tevreden | - | - | NG
+Thomas geeft zijn oma een bos bloemen. | Thomas | geeft | geeft | - | een bos bloemen | zijn oma
+Hij vertelde me het goede nieuws. | Hij | vertelde | vertelde | - | het goede nieuws | me
+Fleur is mij nog een antwoord schuldig. | Fleur | is | is | schuldig | een antwoord | mij | NG
+Ik eet. | Ik | eet | eet | - | - | -
+Sara bewondert haar zus. | Sara | bewondert | bewondert | - | haar zus | -
+Ik kam mijn haar. | Ik | kam | kam | - | mijn haar | -
+Ze verrast Elout. | Ze | verrast | verrast | - | Elout | -
+Ik heb hem mijn fiets geleend. | Ik | heb | heb geleend | - | mijn fiets | hem
+De postbode overhandigt aan Jim het pakketje. | De postbode | overhandigt | overhandigt | - | het pakketje | aan Jim
+De minister legde ons de maatregelen uit. | De minister | legde | legde uit | - | de maatregelen | ons
+Hij schreef een liefdesbrief aan haar. | Hij | schreef | schreef | - | een liefdesbrief | aan haar
+Ik sta in de winkel. | Ik | sta | sta | - | - | -
+Mijn zusje gelooft in Sinterklaas. | Mijn zusje | gelooft | gelooft | - | - | -
+Thomas geeft zijn oma in het ziekenhuis een bos bloemen. | Thomas | geeft | geeft | - | een bos bloemen | zijn oma
+Thomas geeft zijn oma vanmiddag een bos bloemen. | Thomas | geeft | geeft | - | een bos bloemen | zijn oma
+Mijn boek ligt op school. | Mijn boek | ligt | ligt | - | - | -
+We vertrekken vanaf school. | We | vertrekken | vertrekken | - | - | -
+Het is drie kilometer fietsen. | Het | is | is | - | - | - | X
+We fietsen door het bos. | We | fietsen | fietsen | - | - | -
+We gaan naar het museum. | We | gaan | gaan | - | - | -
+Eten doe je maar in de pauze. | je | doe | doe | - | Eten | - | X
+Van nu af aan let je op. | je | let | let op | - | - | -
+Hij lachte de hele film. | Hij | lachte | lachte | - | - | -
+Je moet even wachten tot na de lunch. | Je | moet | moet wachten | - | - | -
+Door de wind zijn drie bomen omgevallen. | drie bomen | zijn | zijn omgevallen | - | - | -
+Soep eet je met een lepel. | je | eet | eet | - | Soep | -
+Hij werkte hard voor een goed cijfer. | Hij | werkte | werkte | - | - | -
+De kerkklokken slaan driemaal. | De kerkklokken | slaan | slaan | - | - | -
+Zijn koffer weegt twintig kilo. | Zijn koffer | weegt | weegt | - | - | -
+Haar reactie verbaasde mij enorm. | Haar reactie | verbaasde | verbaasde | - | mij | -
+Het regende hard. | Het | regende | regende | - | - | -
+Ze maaide het gras snel. | Ze | maaide | maaide | - | het gras | -
+Het gaat niet regenen. | Het | gaat | gaat regenen | - | - | -
+Het waait wel. | Het | waait | waait | - | - | -
+In geval van regen gaat de excursie niet door. | de excursie | gaat | gaat door | - | - | -
+Barend geeft volgende week misschien een feestje. | Barend | geeft | geeft | - | een feestje | -
+Hopelijk stoppen de buren snel met boren. | de buren | stoppen | stoppen | - | - | -
+Waarom wil je niet mee naar de stad? | je | wil | wil mee | - | - | - | X
+Hoe laat gaat de trein? | de trein | gaat | gaat | - | - | -
+Vanwege een stroomstoring was 112 dinsdag korte tijd onbereikbaar. | 112 | was | was | onbereikbaar | - | - | NG
+De ijzersterke voetballer schoot gemakkelijk de oude bal lek. | De ijzersterke voetballer | schoot | schoot | - | de oude bal | -
+De leraar kwam vrolijk binnen. | De leraar | kwam | kwam binnen | - | - | -
+De pasta smaakt heerlijk. | De pasta | smaakt | smaakt | - | - | -
+De vaas viel in scherven. | De vaas | viel | viel | - | - | -
+Lachend vertelde hij ons het goede nieuws. | hij | vertelde | vertelde | - | het goede nieuws | ons
+Klagend over de hoeveelheid huiswerk verlieten de leerlingen het klaslokaal. | de leerlingen | verlieten | verlieten | - | het klaslokaal | -
+Als tiener verfde ik mijn haar jarenlang paars. | ik | verfde | verfde | - | mijn haar | -
+De nieuwe telefoon van Sam oogstte veel bewondering. | De nieuwe telefoon van Sam | oogstte | oogstte | - | veel bewondering | -
+We liepen voorzichtig over de krakende vloer. | We | liepen | liepen | - | - | -
+Ze wonen in het huis tegenover die hoge flat. | Ze | wonen | wonen | - | - | -
+Hij was in de klas hinderlijk aanwezig. | Hij | was | was | hinderlijk aanwezig | - | - | NG
+Zij rijdt altijd te hard. | Zij | rijdt | rijdt | - | - | -
+Zij rijdt altijd veel te hard. | Zij | rijdt | rijdt | - | - | -
+Ze moest bijzonder hard lachen om die verschrikkelijk kinderachtige grap. | Ze | moest | moest lachen | - | - | -
+De bakker ontving een nogal aparte bestelling. | De bakker | ontving | ontving | - | een nogal aparte bestelling | -
+Als je dat doelpunt zou hebben kunnen scoren, had je de held kunnen zijn geweest. | je | had | had kunnen zijn geweest | de held | - | - | NG BZ
+We hopen dat je snel beter wordt. | We | hopen | hopen | - | dat je snel beter wordt | - | BZ
+Ik ga er snel vandoor want ik heb zo een afspraak bij de tandarts. | Ik | ga | ga er vandoor | - | - | - | BZ
+Ik denk dat we de wedstrijd kunnen winnen als we ons best doen. | Ik | denk | denk | - | dat we de wedstrijd kunnen winnen als we ons best doen | - | BZ
+Ik denk dat we beter zijn en dat we de wedstrijd kunnen winnen. | Ik | denk | denk | - | dat we beter zijn en dat we de wedstrijd kunnen winnen | - | BZ
+Ik moet nu gaan, maar ik bel je later. | Ik | moet | moet gaan | - | - | - | BZ
+We willen gaan verhuizen, want ons huis wordt te klein. | We | willen | willen gaan verhuizen | - | - | - | BZ
+Het is een wonder dat je je arm niet hebt gebroken. | dat je je arm niet hebt gebroken | is | is | een wonder | - | - | NG BZ
+Als we opnieuw te laat zijn, moeten we nablijven. | we | moeten | moeten nablijven | - | - | - | BZ
+Hoewel het brandalarm afging, bleef iedereen zitten. | iedereen | bleef | bleef zitten | - | - | - | BZ
+Dat het regent stelt mij teleur. | Dat het regent | stelt | stelt teleur | - | mij | - | BZ
+Hij wordt wat hij altijd al had willen worden. | Hij | wordt | wordt | wat hij altijd al had willen worden | - | - | NG BZ
+Ik denk dat het gaat regenen. | Ik | denk | denk | - | dat het gaat regenen | - | BZ
+Je moet goed opletten om dit te kunnen begrijpen. | Je | moet | moet opletten | - | - | - | BZ
+Ik ga naar de stad om een nieuwe bril te kopen. | Ik | ga | ga | - | - | - | BZ
+Ik stel voor om samen naar de film te gaan. | Ik | stel | stel voor | - | om samen naar de film te gaan | - | BZ
+We proberen om op tijd te komen. | We | proberen | proberen | - | om op tijd te komen | - | BZ
+We proberen op tijd te komen. | We | proberen | proberen | - | op tijd te komen | - | BZ
+Eindelijk neergestreken op zijn vakantiebestemming, voelde hij hoe moe hij was. | hij | voelde | voelde | - | hoe moe hij was | - | BZ
+Al pratend liepen we naar de uitgang. | we | liepen | liepen | - | - | -
+Dat appje werd jou gisteren gestuurd. | Dat appje | werd | werd gestuurd | - | - | jou
+Die appjes werden jou gisteren gestuurd. | Die appjes | werden | werden gestuurd | - | - | jou
+Je wordt ontslagen. | Je | wordt | wordt ontslagen | - | - | -
+Iemand pest mij. | Iemand | pest | pest | - | mij | -
+Ik word gepest. | Ik | word | word gepest | - | - | -
+Iemand heeft mij gepest. | Iemand | heeft | heeft gepest | - | mij | -
+Ik ben gepest. | Ik | ben | ben gepest | - | - | -
+Ik word gepest door iemand. | Ik | word | word gepest | - | - | -
+Iemand huilt. | Iemand | huilt | huilt | - | - | -
+Er wordt gehuild. | Er | wordt | wordt gehuild | - | - | -
+Wij bakken een taart. | Wij | bakken | bakken | - | een taart | -
+Dat bakken ligt hem wel. | Dat bakken | ligt | ligt | - | - | hem | X
+De muur is blauw. | De muur | is | is | blauw | - | - | NG
+Daar loopt een koe. | een koe | loopt | loopt | - | - | -
+Daar liep een dodo. | een dodo | liep | liep | - | - | -
+Daar heeft een koe gelopen. | een koe | heeft | heeft gelopen | - | - | -
+Daar had een dodo gelopen. | een dodo | had | had gelopen | - | - | -
+Daar zal een koe lopen. | een koe | zal | zal lopen | - | - | -
+Daar zou een dodo lopen. | een dodo | zou | zou lopen | - | - | -
+Daar zal een koe gelopen hebben. | een koe | zal | zal gelopen hebben | - | - | -
+Daar zou een dodo gelopen hebben. | een dodo | zou | zou gelopen hebben | - | - | -
+We konden samen spelen. | We | konden | konden spelen | - | - | -
+De wind waait door de bomen. | De wind | waait | waait | - | - | -
+Je bent bijzonder. | Je | bent | bent | bijzonder | - | - | NG
+Je wordt bijzonder. | Je | wordt | wordt | bijzonder | - | - | NG
+Je blijft bijzonder. | Je | blijft | blijft | bijzonder | - | - | NG
+Noa en Bram vervelen elkaar. | Noa en Bram | vervelen | vervelen | - | elkaar | -
+Ze groeten elkaar. | Ze | groeten | groeten | - | elkaar | -
+Ze zijn blij met elkaar. | Ze | zijn | zijn | blij | - | - | NG
+Dit moet je zien! | je | moet | moet zien | - | Dit | -
+Hij weet uit welke hoek de wind waait. | Hij | weet | weet | - | uit welke hoek de wind waait | - | BZ
+Elke gek heeft zijn gebrek. | Elke gek | heeft | heeft | - | zijn gebrek | -
+Ik ben niet bang. | Ik | ben | ben | bang | - | - | NG
+Waarom zijn bananen krom? | bananen | zijn | zijn | krom | - | - | NG
+Vele handen maken licht werk. | Vele handen | maken | maken | - | licht werk | -
+Ik denk, dus ik besta. | Ik | denk | denk | - | - | - | BZ
+Ik zou willen dat ik het begreep. | Ik | zou | zou willen | - | dat ik het begreep | - | BZ
+Ik wil weten of je komt eten. | Ik | wil | wil weten | - | of je komt eten | - | BZ
+De muur is groen. | De muur | is | is | groen | - | - | NG
+Hoe intelligent zijn dolfijnen? | dolfijnen | zijn | zijn | Hoe intelligent | - | - | NG
+Kunnen deze dieren in een eigen taal met elkaar communiceren? | deze dieren | Kunnen | Kunnen communiceren | - | - | -
+Die vraag houdt veel wetenschappers bezig. | Die vraag | houdt | houdt bezig | - | veel wetenschappers | -
+Dolfijnen lijken zich bewust van hun eigen identiteit. | Dolfijnen | lijken | lijken | zich bewust van hun eigen identiteit | - | - | NG
+Ze lijken ook steeds hetzelfde geluid te gebruiken als hun eigen naam. | Ze | lijken | lijken te gebruiken | - | hetzelfde geluid | -
+Toch blijkt het trekken van een duidelijke conclusie op basis hiervan ingewikkeld. | het trekken van een duidelijke conclusie op basis hiervan | blijkt | blijkt | ingewikkeld | - | - | NG
+De structuur van de hersenen van een pasgeboren baby is wetenschappers altijd een raadsel geweest. | De structuur van de hersenen van een pasgeboren baby | is | is geweest | een raadsel | - | wetenschappers | NG
+Bevat het babybrein al aangeboren kennis van de ouders, bijvoorbeeld over hun taal? | het babybrein | Bevat | Bevat | - | al aangeboren kennis van de ouders, bijvoorbeeld over hun taal | - | X
+Taalwetenschappers vinden dat onwaarschijnlijk. | Taalwetenschappers | vinden | vinden | - | dat | -
+Immers, mensen hebben eeuwenlang pasgeboren baby's van anderstalige ouders geadopteerd. | mensen | hebben | hebben geadopteerd | - | pasgeboren baby's van anderstalige ouders | -
+Die baby's bleken zich zonder uitzondering te kunnen ontwikkelen tot accentloze sprekers van de taal van hun adoptieouders. | Die baby's | bleken | bleken zich te kunnen ontwikkelen | - | - | -
+Ze hadden geen enkele kennis van de taal van hun biologische ouders. | Ze | hadden | hadden | - | geen enkele kennis van de taal van hun biologische ouders | -
+Opgegroeid in hun nieuwe omgeving zouden ze alles pas na hun geboorte geleerd moeten hebben. | ze | zouden | zouden geleerd moeten hebben | - | alles | -
+Toch kwam die zekerheid aan het eind van de vorige eeuw enigszins op losse schroeven te staan. | die zekerheid | kwam | kwam op losse schroeven te staan | - | - | -
+Taalwetenschappers bedachten toen enkele ingenieuze experimenten. | Taalwetenschappers | bedachten | bedachten | - | enkele ingenieuze experimenten | -
+Ze voorzagen baby's van een speen met elektronische sensoren. | Ze | voorzagen | voorzagen | - | baby's | -
+Die sensoren konden subtiele veranderingen in het zuiggedrag van de baby vastleggen. | Die sensoren | konden | konden vastleggen | - | subtiele veranderingen in het zuiggedrag van de baby | -
+Dat zuigen blijkt anders te worden bij toenemende interesse van de baby voor bepaalde klanken. | Dat zuigen | blijkt | blijkt te worden | anders | - | - | NG
+Baby's blijken vlak na de geboorte al het klankpatroon van de taal van de moeder te kunnen herkennen. | Baby's | blijken | blijken te kunnen herkennen | - | het klankpatroon van de taal van de moeder | -
+Zou het taalvermogen dan toch in de hersenen al aangeboren zijn? | het taalvermogen | Zou | Zou zijn | aangeboren | - | - | NG
+Onlangs hebben taalwetenschappers een andere verklaring voor deze opmerkelijke prestatie bedacht. | taalwetenschappers | hebben | hebben bedacht | - | een andere verklaring voor deze opmerkelijke prestatie | -
+De hersenen van de baby zouden zich volgens hen al in de baarmoeder ontwikkelen. | De hersenen van de baby | zouden | zouden zich ontwikkelen | - | - | -
+Vanaf een bepaald moment kan de foetus ook al klanken waarnemen. | de foetus | kan | kan waarnemen | - | klanken | -
+Zo raakt de baby vertrouwd met het klankpatroon van de taal van de moeder. | de baby | raakt | raakt | vertrouwd met het klankpatroon van de taal van de moeder | - | - | NG
+Onze moeder blijkt ons dus al voor onze geboorte de eerste taallessen te hebben gegeven. | Onze moeder | blijkt | blijkt te hebben gegeven | - | de eerste taallessen | ons
+In het Verenigd Koninkrijk zijn velen in de ban van een heel mysterieuze rapper. | velen | zijn | zijn | in de ban van een heel mysterieuze rapper | - | - | NG
+Al maanden speculeren fans massaal over zijn ware identiteit. | fans | speculeren | speculeren | - | - | -
+Zijn veelbekeken videoclip Thriller heeft inmiddels ruim twee miljoen views op YouTube. | Zijn veelbekeken videoclip Thriller | heeft | heeft | - | ruim twee miljoen views op YouTube | -
+In de clip draagt hij een behoorlijk dikke jas, een zwart masker met zilveren bloemen en zwarte handschoenen. | hij | draagt | draagt | - | een behoorlijk dikke jas, een zwart masker met zilveren bloemen en zwarte handschoenen | -
+Hij zou een voetballer in de Britse Premier League zijn. | Hij | zou | zou zijn | een voetballer in de Britse Premier League | - | - | NG
+Misschien onthult de rapper zijn identiteit in de toekomst. | de rapper | onthult | onthult | - | zijn identiteit | -
+Noodgedwongen wonen steeds meer jongeren langer bij hun ouders. | steeds meer jongeren | wonen | wonen | - | - | -
+In Italië hielden twee mannen dit wel heel lang vol. | twee mannen | hielden | hielden vol | - | dit | -
+Luierend woonden ze als veertigers namelijk nog steeds bij hun moeder. | ze | woonden | woonden | - | - | -
+Ondanks aandringen van hun moeder verhuisden de mannen niet. | de mannen | verhuisden | verhuisden | - | - | -
+Ze hielden het huis ook niet netjes. | Ze | hielden | hielden | - | het huis | -
+Geïrriteerd spande de vrouw vanwege dit gedrag uiteindelijk een rechtszaak aan. | de vrouw | spande | spande aan | - | een rechtszaak | -
+De rechter vaardigde begripvol een uitzettingsbevel uit tegen haar zoons. | De rechter | vaardigde | vaardigde uit | - | een uitzettingsbevel | -
+Teleurgesteld moesten de mannen vervolgens op zoek naar een eigen woning. | de mannen | moesten | moesten op zoek | - | - | - | X
+Op het podium staat weer een vrolijke Frans. | een vrolijke Frans | staat | staat | - | - | -
+Frans komt altijd vrolijk het podium oplopen. | Frans | komt | komt oplopen | - | - | -
+Frans zingt altijd vrolijk op het podium. | Frans | zingt | zingt | - | - | -
+De minister besloot iets. | De minister | besloot | besloot | - | iets | -
+De maatregel zou voorlopig van kracht blijven. | De maatregel | zou | zou blijven | van kracht | - | - | NG
+Het kabinet staat onder druk sinds het in alle media over de misstanden gaat. | Het kabinet | staat | staat onder druk | - | - | - | BZ
+Verschillende media gaan ervan uit dat de oppositie een motie van wantrouwen indient. | Verschillende media | gaan | gaan uit | - | - | - | BZ
+Degenen die de dupe zijn van de misstanden gunt vrijwel iedereen een schadevergoeding. | vrijwel iedereen | gunt | gunt | - | een schadevergoeding | Degenen die de dupe zijn van de misstanden | BZ
+Er is veel onrust in het land doordat er een groot schandaal aan het licht gekomen is. | veel onrust | is | is | - | - | - | BZ
+Er is daardoor veel onrust in het land. | veel onrust | is | is | - | - | -
+Nadat je in het bos gewandeld hebt, moet je goed checken op tekenbeten. | je | moet | moet checken | - | - | - | BZ
+Het wordt vanavond slecht weer, dus we komen waarschijnlijk met de auto. | Het | wordt | wordt | slecht weer | - | - | NG BZ
+Geef je een seintje als je klaar bent? | je | Geef | Geef | - | een seintje | - | BZ
+Ik luister graag naar muziek terwijl ik mijn huiswerk maak. | Ik | luister | luister | - | - | - | BZ
+Niemand had gedacht dat de underdog daadwerkelijk zou winnen. | Niemand | had | had gedacht | - | dat de underdog daadwerkelijk zou winnen | - | BZ
+Ik hoorde je net niet, want ik had mijn koptelefoon op. | Ik | hoorde | hoorde | - | je | - | BZ
+Je weet vaak niet of een zin grammaticaal of ongrammaticaal is. | Je | weet | weet | - | of een zin grammaticaal of ongrammaticaal is | - | BZ
+Dat mensen nu eenmaal fouten maken, is wel duidelijk. | Dat mensen nu eenmaal fouten maken | is | is | duidelijk | - | - | NG BZ
+Veel mensen zijn er bang voor dat ze een fout maken. | Veel mensen | zijn | zijn | bang | - | - | NG BZ
+Zodra ze een officiële brief moeten schrijven, schieten ze meteen in de stress. | ze | schieten | schieten in de stress | - | - | - | BZ
+Onderzoek heeft uitgewezen dat je minder aantrekkelijk gevonden wordt als je grammaticale fouten maakt. | Onderzoek | heeft | heeft uitgewezen | - | dat je minder aantrekkelijk gevonden wordt als je grammaticale fouten maakt | - | BZ
+Daarom vinden veel mensen het belangrijk dat ze foutloos schrijven. | veel mensen | vinden | vinden | - | dat ze foutloos schrijven | - | BZ
+Spelfouten zijn gemakkelijk te controleren, maar waar kun je nazoeken of je een grammaticale fout gemaakt hebt? | Spelfouten | zijn | zijn te controleren | - | - | - | BZ X
+Experts zijn er zeker van dat je allereerst je taalgevoel moet raadplegen. | Experts | zijn | zijn | zeker | - | - | NG BZ
+In een experiment dat een paar jaren geleden is uitgevoerd, hebben taalwetenschappers het effect van taalfouten vastgesteld. | taalwetenschappers | hebben | hebben vastgesteld | - | het effect van taalfouten | - | BZ
+Het onderzoek werd gedaan onder jongeren, die in twee vergelijkbare groepen verdeeld werden. | Het onderzoek | werd | werd gedaan | - | - | - | BZ
+Beide groepen moesten een profiel lezen dat van een datingsite gekopieerd was. | Beide groepen | moesten | moesten lezen | - | een profiel dat van een datingsite gekopieerd was | - | BZ
+Het profiel was van dezelfde persoon, maar sommige proefpersonen kregen een profiel waarin een opzettelijke wijziging was aangebracht. | Het profiel | was | was | van dezelfde persoon | - | - | NG BZ
+In het ene profiel was de persoon die beschreven werd bijvoorbeeld rijker, of sportiever, of spontaner. | de persoon die beschreven werd | was | was | rijker, of sportiever, of spontaner | - | - | NG BZ
+Maar er was ook een variant waarbij in de tekst alleen een paar taalfouten stonden. | een variant waarbij in de tekst alleen een paar taalfouten stonden | was | was | - | - | - | BZ
+De proefpersonen moesten vervolgens aangeven hoe graag ze een date wilden met de persoon die in het profiel beschreven werd. | De proefpersonen | moesten | moesten aangeven | - | hoe graag ze een date wilden met de persoon die in het profiel beschreven werd | - | BZ
+De taalfouten vormden op een na de factor die de meest negatieve impact op de score had. | De taalfouten | vormden | vormden | - | op een na de factor die de meest negatieve impact op de score had | - | BZ
+Als je een taalfout in je datingprofiel maakt, verkleint dit dus aanmerkelijk de kans dat iemand een date met je wil. | dit | verkleint | verkleint | - | de kans dat iemand een date met je wil | - | BZ
+Alleen een slechte persoonlijke hygiëne was een factor die een nog negatievere impact had. | Alleen een slechte persoonlijke hygiëne | was | was | een factor die een nog negatievere impact had | - | - | NG BZ
+Voordat je op vakantie gaat, moet je goed controleren of je al je belangrijke spullen bij je hebt. | je | moet | moet controleren | - | of je al je belangrijke spullen bij je hebt | - | BZ
+De naam Barbapapa, die afkomstig is van de gelijknamige animatieserie uit de jaren '70, krijgt een vermelding in het woordenboek. | - | krijgt | krijgt | - | een vermelding | - | BZ X
+Hij vond het leuk dat ze hem voor zijn verjaardag verrasten. | Hij | vond | vond | - | dat ze hem voor zijn verjaardag verrasten | - | BZ
+We konden een mooie rondreis maken doordat we lang hadden gespaard. | We | konden | konden maken | - | een mooie rondreis | - | BZ
+Dat de televisie zo hard staat, leidt mij gelukkig nauwelijks af. | Dat de televisie zo hard staat | leidt | leidt af | - | mij | - | BZ
+Hij maakt er geen geheim van dat hij die filmster in het echt gezien heeft. | Hij | maakt | maakt geen geheim | - | - | - | BZ
+Hij baalde ervan dat hij zo lang in de rij moest staan. | Hij | baalde | baalde | - | - | - | BZ
+Alle mensen die zich hebben aangemeld, krijgen na afloop van het evenement een goedgevulde goodiebag. | Alle mensen die zich hebben aangemeld | krijgen | krijgen | - | een goedgevulde goodiebag | - | BZ
+Ik wil kunnen zijn wie ik ben. | Ik | wil | wil kunnen zijn | wie ik ben | - | - | NG BZ
+De journalist vroeg of de minister een besluit genomen had. | De journalist | vroeg | vroeg | - | of de minister een besluit genomen had | - | BZ
+De journalist vroeg welk besluit de minister genomen had. | De journalist | vroeg | vroeg | - | welk besluit de minister genomen had | - | BZ
+Dit is het besluit dat de minister genomen had. | Dit | is | is | het besluit dat de minister genomen had | - | - | NG BZ
+De leerlingen hebben de bus genomen om op tijd te kunnen zijn voor de training. | De leerlingen | hebben | hebben genomen | - | de bus | - | BZ
+De leerlingen hebben de bus genomen zodat ze op tijd kunnen zijn voor de training. | De leerlingen | hebben | hebben genomen | - | de bus | - | BZ
+Het is niet zo moeilijk om een beknopte bijzin te benoemen. | om een beknopte bijzin te benoemen | is | is | zo moeilijk | - | - | NG BZ
+Sommige mensen haten het om een beknopte bijzin tegen te komen. | Sommige mensen | haten | haten | - | om een beknopte bijzin tegen te komen | - | BZ
+Ze schrikken ervoor terug om de functie van een beknopte bijzin te bepalen. | Ze | schrikken | schrikken terug | - | - | - | BZ
+Gewapend met het theorieboek gaan ze de bijzin te lijf. | ze | gaan | gaan te lijf | - | - | de bijzin | BZ
+Ze onderstrepen bibberend van onzekerheid willekeurige woorden in de zin. | Ze | onderstrepen | onderstrepen | - | willekeurige woorden in de zin | -
+Zo'n slim verborgen bijzin te ontdekken valt ook niet mee. | Zo'n slim verborgen bijzin te ontdekken | valt | valt mee | - | - | - | BZ
+Mensen hebben vaak geen zin om lange teksten te moeten lezen. | Mensen | hebben | hebben geen zin | - | - | - | BZ X
+Het kost natuurlijk ook een heleboel tijd om door vele pagina's heen te ploeteren. | om door vele pagina's heen te ploeteren | kost | kost | - | een heleboel tijd | - | BZ
+Door veel te lezen kun je er echter wel een stuk handiger in worden. | je | kun | kun worden | handiger | - | - | NG BZ
+Dat in aanmerking genomen, is het lezen van lange teksten dus wel voordelig. | het lezen van lange teksten | is | is | voordelig | - | - | NG BZ
+Toch raden taaladviseurs je altijd aan zo beknopt mogelijk te schrijven. | taaladviseurs | raden | raden aan | - | zo beknopt mogelijk te schrijven | je | BZ
+Om een duidelijke brief te schrijven zou je overbodige informatie moeten weglaten. | je | zou | zou moeten weglaten | - | overbodige informatie | - | BZ
+De ontvanger van zo'n brief zal dan niet al worstelend met de ingewikkelde formulering de draad kwijtraken. | De ontvanger van zo'n brief | zal | zal de draad kwijtraken | - | - | - | X
+Toch heeft de raadgeving om beknopt te schrijven ook iets tegenstrijdigs. | de raadgeving om beknopt te schrijven | heeft | heeft | - | iets tegenstrijdigs | - | BZ
+Met allemaal korte teksten kom je er natuurlijk nooit toe om veel te lezen. | je | kom | kom toe | - | - | - | BZ X
+En alleen door veel te lezen kan je taalvaardigheid toenemen. | je taalvaardigheid | kan | kan toenemen | - | - | - | BZ
+Ik adviseer jou om het gras te maaien. | Ik | adviseer | adviseer | - | om het gras te maaien | jou | BZ
+Ik beloof jou om het gras te maaien. | Ik | beloof | beloof | - | om het gras te maaien | jou | BZ
+Na te lang in de broodrooster gezeten te hebben, lustten we het verbrande brood niet meer. | we | lustten | lustten | - | het verbrande brood | - | BZ X
+De KNVB straft drie Nederlandse clubs wegens supportersrellen. | De KNVB | straft | straft | - | drie Nederlandse clubs | -
+Het familieportret werd prachtig bewerkt door de fotograaf. | Het familieportret | werd | werd bewerkt | - | - | -
+In het begin van de herfst word ik bijna altijd verkouden. | ik | word | word | verkouden | - | - | NG
+Haar schitterende debuutroman is bekroond met een belangrijke literaire prijs. | Haar schitterende debuutroman | is | is bekroond | - | - | -
+Direct na het zien van je bericht ben ik gekomen. | ik | ben | ben gekomen | - | - | -
+De komende jaren moeten er nog een hoop huizen bijgebouwd worden. | een hoop huizen | moeten | moeten bijgebouwd worden | - | - | -
+We zijn net op tijd ontvangen door de organisator. | We | zijn | zijn ontvangen | - | - | -
+Passieve zinnen worden door taaladviseurs vaak afgekeurd. | Passieve zinnen | worden | worden afgekeurd | - | - | -
+Ze zouden een voorbeeld zijn van een slechte en onduidelijke stijl. | Ze | zouden | zouden zijn | een voorbeeld van een slechte en onduidelijke stijl | - | - | NG
+Toch kan hier wel het een en ander op aangemerkt worden. | het een en ander | kan | kan aangemerkt worden | - | - | -
+Het is nog maar de vraag of actieve zinnen in alle gevallen wel zo hoog gewaardeerd zouden moeten worden. | of actieve zinnen in alle gevallen wel zo hoog gewaardeerd zouden moeten worden | is | is | de vraag | - | - | NG BZ
+Zo is het vaak overbodig om te vermelden wie er iets gedaan heeft. | om te vermelden wie er iets gedaan heeft | is | is | overbodig | - | - | NG BZ
+Toch is de weerstand tegen passieve zinnen wel begrijpelijk. | de weerstand tegen passieve zinnen | is | is | begrijpelijk | - | - | NG
+Ten eerste is uit onderzoek gebleken dat passieve zinnen inderdaad soms minder goed begrepen worden. | dat passieve zinnen inderdaad soms minder goed begrepen worden | is | is gebleken | - | - | - | BZ
+Vooral beginnende taalleerders kunnen vaak het onderscheid niet maken tussen een actieve en een passieve zin. | Vooral beginnende taalleerders | kunnen | kunnen maken | - | het onderscheid | -
+Zij interpreteren het eerste zinsdeel altijd als de doener. | Zij | interpreteren | interpreteren | - | het eerste zinsdeel | -
+Een deel van het slechte imago van de passieve zin is ongetwijfeld afkomstig uit het zogeheten ambtenarenproza. | Een deel van het slechte imago van de passieve zin | is | is | afkomstig uit het zogeheten ambtenarenproza | - | - | NG
+Teksten van gemeenten en overheden zijn vaak geschreven door ambtenaren die er belang bij hebben om vaag te zijn. | Teksten van gemeenten en overheden | zijn | zijn geschreven | - | - | - | BZ
+U wordt binnenkort teruggebeld. | U | wordt | wordt teruggebeld | - | - | -
+De brief of e-mail wordt waarschijnlijk niet geschreven door de persoon die het telefoontje zal plegen. | De brief of e-mail | wordt | wordt geschreven | - | - | - | BZ
+Het gaat morgen sneeuwen. | Het | gaat | gaat sneeuwen | - | - | -
+Het is gelukkig weer bijna vakantie. | Het | is | is | vakantie | - | - | NG
+Het lijkt weer bijna vakantie te zijn. | Het | lijkt | lijkt te zijn | vakantie | - | - | NG
+Het is jammer genoeg weer bijna vakantie. | Het | is | is | vakantie | - | - | NG
+Hoera, het is weer bijna vakantie! | het | is | is | vakantie | - | - | NG
+Het mag wel weer eens bijna vakantie zijn. | Het | mag | mag zijn | vakantie | - | - | NG
+Het kan wel weer eens bijna vakantie zijn. | Het | kan | kan zijn | vakantie | - | - | NG
+Het is heel misschien weer bijna vakantie. | Het | is | is | vakantie | - | - | NG
+Is het weer bijna vakantie? | het | Is | Is | vakantie | - | - | NG
+Kim en Chris zitten op de bank naar een film te kijken. | Kim en Chris | zitten | zitten te kijken | - | - | -
+Ik houd nu eenmaal van actiefilms. | Ik | houd | houd | - | - | -
+Ze zullen natuurlijk naar de stad zijn gegaan. | Ze | zullen | zullen zijn gegaan | - | - | -
+Ze kunnen natuurlijk naar de stad zijn gegaan. | Ze | kunnen | kunnen zijn gegaan | - | - | -
+Ze moeten natuurlijk naar de stad zijn gegaan. | Ze | moeten | moeten zijn gegaan | - | - | -
+Ze lijken natuurlijk naar de stad te zijn gegaan. | Ze | lijken | lijken te zijn gegaan | - | - | -
+Ze blijken natuurlijk naar de stad te zijn gegaan. | Ze | blijken | blijken te zijn gegaan | - | - | -
+We mogen natuurlijk naar de stad gaan. | We | mogen | mogen gaan | - | - | -
+We willen natuurlijk naar de stad gaan. | We | willen | willen gaan | - | - | -
+We hoeven natuurlijk niet naar de stad te gaan. | We | hoeven | hoeven te gaan | - | - | -
+Kun je mij het zout aangeven? | je | Kun | Kun aangeven | - | het zout | mij

@@ -1,0 +1,75 @@
+2F.151	Hij zal geen lang leven hebben. | O=Hij | WG=zal hebben | LV=geen lang leven | MV=∅ | zn=leven | bn=lang
+2F.152	Je hebt nog je hele leven voor je. | O=Je | WG=hebt | LV=je hele leven | zn=leven | bn=hele | vn=Je,je,je
+2F.153	Wat doe je in je vrije tijd? | O=je | WG=doe | LV=Wat | MV=∅ | zn=tijd | bn=vrije
+2F.154	Wat doet u graag in uw vrije tijd? | O=u | WG=doet | LV=Wat | MV=∅ | zn=tijd | bn=vrije
+2F.155	Mensen willen graag nieuwe dingen kopen. | O=Mensen | WG=willen kopen | LV=nieuwe dingen | MV=∅ | zn=Mensen,dingen | bn=nieuwe
+2F.156	Opnieuw hebben we geen enkele officiële informatie. | O=we | WG=hebben | LV=geen enkele officiële informatie | MV=∅ | zn=informatie | bn=officiële
+2F.157	Waarom neem je geen vrije dag? | O=je | WG=neem | LV=geen vrije dag | MV=∅ | zn=dag | bn=vrije
+2F.158	Wat heb je afgelopen zondag gedaan? | O=je | WG=heb gedaan | LV=Wat | MV=∅ | zn=zondag | bn=afgelopen
+2F.159	Ik kan geen goede baan vinden. | O=Ik | WG=kan vinden | LV=geen goede baan | MV=∅ | zn=baan | bn=goede
+2F.160	Wat doe je graag in je vrije tijd? | O=je | WG=doe | LV=Wat | MV=∅ | zn=tijd | bn=vrije
+2F.161	Wat doen jullie in je vrije tijd? | O=jullie | WG=doen | LV=Wat | MV=∅ | zn=tijd | bn=vrije
+2F.162	Wat doe jij graag in je vrije tijd? | O=jij | WG=doe | LV=Wat | MV=∅ | zn=tijd | bn=vrije
+2F.163	Moet je dat hoge gebouw zien. | O=je | WG=Moet zien | LV=dat hoge gebouw | MV=∅ | zn=gebouw | bn=hoge
+2F.164	Tom gaat geen nieuwe auto kopen. | O=Tom | WG=gaat kopen | LV=geen nieuwe auto | MV=∅ | zn=Tom,auto | bn=nieuwe
+2F.165	Waarom kopen jullie geen nieuwe auto? | O=jullie | WG=kopen | LV=geen nieuwe auto | MV=∅ | zn=auto | bn=nieuwe
+2F.166	Wat vind je van mijn nieuwe auto? | O=je | WG=vind | LV=Wat | MV=∅ | zn=auto | bn=nieuwe
+2F.167	Moet je dat grote gebouw zien. | O=je | WG=Moet zien | LV=dat grote gebouw | MV=∅ | zn=gebouw | bn=grote
+2F.168	Wat heb je afgelopen nacht gedaan? | O=je | WG=heb gedaan | LV=Wat | MV=∅ | zn=nacht | bn=afgelopen
+2F.169	Ik kan geen nieuwe auto kopen. | O=Ik | WG=kan kopen | LV=geen nieuwe auto | MV=∅ | zn=auto | bn=nieuwe
+2F.170	Wat vind je van je nieuwe school? | O=je | WG=vind | LV=Wat | MV=∅ | zn=school | bn=nieuwe
+2F.171	Vandaag hou ik van de hele wereld. | O=ik | WG=hou | LV=∅ | MV=∅ | zn=wereld | lw=de | bn=hele | vn=ik
+2F.172	Ga ik in de juiste richting? | O=ik | WG=Ga | LV=∅ | MV=∅ | zn=richting | lw=de | bn=juiste | vn=ik
+2F.173	Tom liet me een half uur wachten. | O=Tom | WG=liet wachten | LV=∅ | MV=∅ | zn=Tom,uur | lw=een | bn=half | vn=me
+2F.174	Je hebt een vrije dag genomen. | O=Je | WG=hebt genomen | LV=∅ | MV=∅ | zn=dag | lw=een | bn=vrije | vn=Je
+2F.175	De jonge man weet weinig over zijn land. | O=De jonge man | WG=weet | LV=∅ | MV=∅ | zn=man,land | lw=De | bn=jonge | vn=zijn
+2F.176	Elke grote reis begint met een kleine stap. | O=Elke grote reis | WG=begint | LV=∅ | MV=∅ | zn=reis,stap | lw=een | bn=grote,kleine | vn=Elke
+2F.177	We wachten al een half uur op u. | O=We | WG=wachten | LV=∅ | MV=∅ | zn=uur | lw=een | bn=half | vn=We,u
+2F.178	Ik kon de hele week niet naar school. | O=Ik | WG=kon | LV=∅ | MV=∅ | zn=week,school | lw=de | bn=hele | vn=Ik
+2F.179	De oude man ging zitten. | O=De oude man | WG=ging zitten | LV=∅ | MV=∅ | zn=man | lw=De | bn=oude
+2F.180	Het slechte einde moet nog komen. | O=Het slechte einde | WG=moet komen | LV=∅ | MV=∅ | zn=einde | lw=Het | bn=slechte
+2F.181	We staan voor een groot probleem! | O=We | WG=staan | LV=∅ | zn=probleem | lw=een | bn=groot | vn=We
+2F.182	De oude man is op de grond gevallen. | O=De oude man | WG=is gevallen | LV=∅ | MV=∅ | zn=man,grond | lw=De,de | bn=oude
+2F.183	Je moet hem maar een klein beetje helpen. | O=Je | WG=moet helpen | zn=beetje | lw=een | bn=klein | vn=Je,hem
+2F.184	Ze heeft afgelopen maand een reis naar Europa gemaakt. | O=Ze | WG=heeft gemaakt | zn=maand,reis,Europa | lw=een | bn=afgelopen | vn=Ze
+2F.185	Ze liet hem een half uur wachten. | O=Ze | WG=liet wachten | zn=uur | lw=een | bn=half | vn=Ze,hem
+2F.186	De tv staat de hele dag aan. | O=De tv | WG=staat aan | LV=∅ | zn=tv,dag | lw=De,de | bn=hele
+2F.187	Wat hebben jullie de hele tijd gedaan? | O=jullie | WG=hebben gedaan | zn=tijd | lw=de | bn=hele
+2F.188	Dit vind ik een leuke vraag. | O=ik | WG=vind | lw=een | bn=leuke | vn=Dit,ik
+2F.189	Ik moet hier de hele dag zijn. | PV=moet | zn=dag | lw=de | bn=hele | vn=Ik
+2F.190	Ik zal de hele dag hier zijn. | PV=zal | zn=dag | lw=de | bn=hele | vn=Ik
+2F.191	Waar is het nieuwe werk van Tom? | PV=is | zn=werk,Tom | lw=het | bn=nieuwe
+2F.192	Er zijn goede mensen op de wereld. | PV=zijn | zn=mensen,wereld | lw=de | bn=goede
+2F.193	Ik wil niet met deze oude auto rijden. | O=Ik | WG=wil rijden | LV=∅ | MV=∅ | zn=auto | bn=oude | vn=Ik,deze
+2F.194	Waarom willen jullie bij je huidige werk weg? | O=jullie | WG=willen | LV=∅ | MV=∅ | zn=werk | bn=huidige | vn=jullie,je
+2F.195	Ik wil praten met zoveel mogelijk mensen. | O=Ik | WG=wil praten | LV=∅ | MV=∅ | zn=mensen | bn=mogelijk | vn=Ik
+2F.196	Mijn grote broer kan rijden. | O=Mijn grote broer | WG=kan rijden | LV=∅ | MV=∅ | zn=broer | bn=grote | vn=Mijn
+2F.197	Hij is afgelopen week naar Amerika gegaan. | O=Hij | WG=is gegaan | LV=∅ | MV=∅ | zn=week,Amerika | bn=afgelopen | vn=Hij
+2F.198	Waarom kon je afgelopen nacht niet slapen? | O=je | WG=kon slapen | LV=∅ | MV=∅ | zn=nacht | bn=afgelopen | vn=je
+2F.199	Bij slecht weer ga ik niet naar buiten. | O=ik | WG=ga | LV=∅ | MV=∅ | zn=weer | bn=slecht | vn=ik
+2F.200	Denkt ze nog steeds aan deze oude vriend? | O=ze | WG=Denkt | LV=∅ | zn=vriend | bn=oude | vn=ze,deze
+2F.201	Kleine kinderen zitten graag overal aan. | O=Kleine kinderen | WG=zitten aan | LV=∅ | zn=kinderen | bn=Kleine
+2F.202	Ik ben afgelopen Kerstmis niet naar Australië geweest. | O=Ik | WG=ben geweest | zn=Kerstmis,Australië | bn=afgelopen | vn=Ik
+2F.203	Wij zullen de weg vinden. | O=Wij | WG=zullen vinden | LV=de weg | MV=∅ | zn=weg | lw=de | vn=Wij
+2F.204	Hebben jullie een website? | O=jullie | WG=Hebben | LV=een website | MV=∅ | zn=website | lw=een | vn=jullie
+2F.205	Heb je echt een ufo gezien? | O=je | WG=Heb gezien | LV=een ufo | MV=∅ | zn=ufo | lw=een | vn=je
+2F.206	Ik weet niets over de familie van Mary. | O=Ik | WG=weet | LV=niets | MV=∅ | zn=familie,Mary | lw=de | vn=Ik,niets
+2F.207	We hadden het onder andere over het weer. | O=We | WG=hadden | LV=het | MV=∅ | zn=weer | lw=het | vn=We,het
+2F.208	Mag ik een foto maken? | O=ik | WG=Mag maken | LV=een foto | MV=∅ | zn=foto | lw=een | vn=ik
+2F.209	Heb je al een ufo gezien? | O=je | WG=Heb gezien | LV=een ufo | MV=∅ | zn=ufo | lw=een | vn=je
+2F.210	Heb je de Grote Beer in de noordhemel gezien? | O=je | WG=Heb gezien | LV=de Grote Beer | MV=∅ | zn=Grote,Beer,noordhemel | lw=de,de | vn=je
+2F.211	Hebben jullie het nieuws gezien? | O=jullie | WG=Hebben gezien | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=jullie
+2F.212	De volgende keer zal ik er meer maken. | O=ik | WG=zal maken | LV=meer | MV=∅ | zn=keer | lw=De | vn=ik
+2F.213	Misschien zien we elkaar nog een keer. | O=we | WG=zien | LV=elkaar | MV=∅ | zn=keer | lw=een | vn=we,elkaar
+2F.214	Laten we het in het Frans zeggen! | O=we | WG=Laten zeggen | LV=het | MV=∅ | zn=Frans | lw=het | vn=we,het
+2F.215	Kan u nog een foto maken? | O=u | WG=Kan maken | LV=een foto | MV=∅ | zn=foto | lw=een | vn=u
+2F.216	De volgende keer doe ik het zelf. | O=ik | WG=doe | LV=het | MV=∅ | zn=keer | lw=De | vn=ik,het
+2F.217	Doet u het werk graag? | O=u | WG=Doet | LV=het werk | MV=∅ | zn=werk | lw=het | vn=u
+2F.218	Vind je het werk leuk? | O=je | WG=Vind | LV=het werk | MV=∅ | zn=werk | lw=het | vn=je
+2F.219	Ze kwam nooit meer het huis naar binnen. | O=Ze | WG=kwam | LV=het huis | MV=∅ | zn=huis | lw=het | vn=Ze
+2F.220	Waarom ga je het huis niet uit? | O=je | WG=ga uit | LV=het huis | MV=∅ | zn=huis | lw=het | vn=je
+2F.221	Ik heb het werk nog niet af. | O=Ik | WG=heb af | LV=het werk | MV=∅ | zn=werk | lw=het | vn=Ik
+2F.222	Tom weet niets over de familie van Maria. | O=Tom | WG=weet | LV=niets | MV=∅ | zn=Tom,familie,Maria | lw=de | vn=niets
+2F.223	Heeft u ook een naam? | O=u | WG=Heeft | LV=een naam | MV=∅ | zn=naam | lw=een | vn=u
+2F.224	Mag ik hier een foto nemen? | O=ik | WG=Mag nemen | LV=een foto | MV=∅ | zn=foto | lw=een | vn=ik
+2F.225	Kun je nog een foto maken? | O=je | WG=Kun maken | LV=een foto | MV=∅ | zn=foto | lw=een | vn=je

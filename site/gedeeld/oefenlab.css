@@ -5,7 +5,7 @@
 
    Gebruik in een app:
      <link rel="stylesheet" href="../gedeeld/oefenlab.css">
-     <body data-vak="wiskunde">   (wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | engels)
+     <body data-vak="wiskunde">   (wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | engels | nederlands)
 
    - Lopende tekst 17 px, regelafstand 1,5, tekstblokken max. 68 tekens.
    - Atkinson Hyperlegible voor tekst en knoppen; een eigen letter alleen voor de titel.
@@ -39,6 +39,7 @@ body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
 body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#e3f3e8}
 body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
 body[data-vak="engels"]{--vak:#be185d;--vak-soft:#fbe7f0}
+body[data-vak="nederlands"]{--vak:#9f1239;--vak-soft:#fce7ec}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}

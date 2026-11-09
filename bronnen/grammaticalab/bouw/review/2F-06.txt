@@ -1,0 +1,75 @@
+2F.376	Ik ga een huis kopen. | O=Ik | WG=ga kopen | LV=een huis | MV=∅ | zn=huis | lw=een | vn=Ik
+2F.377	Ik wil de kamer zien. | O=Ik | WG=wil zien | LV=de kamer | MV=∅ | zn=kamer | lw=de | vn=Ik
+2F.378	Mary liet hem de wereld zien. | O=Mary | WG=liet zien | LV=de wereld | MV=∅ | zn=Mary,wereld | lw=de | vn=hem
+2F.379	Ons team heeft de eerste wedstrijd verloren. | O=Ons team | WG=heeft verloren | LV=de eerste wedstrijd | MV=∅ | zn=team,wedstrijd | lw=de | vn=Ons
+2F.380	Ik heb het boek uit. | O=Ik | WG=heb uit | LV=het boek | MV=∅ | zn=boek | lw=het | vn=Ik
+2F.381	Ik heb de eerste stap gezet. | O=Ik | WG=heb gezet | LV=de eerste stap | MV=∅ | zn=stap | lw=de | vn=Ik
+2F.382	We hebben het meisje niet gevonden. | O=We | WG=hebben gevonden | LV=het meisje | MV=∅ | zn=meisje | lw=het | vn=We
+2F.383	Ik moest een keuze maken. | O=Ik | WG=moest maken | LV=een keuze | MV=∅ | zn=keuze | lw=een | vn=Ik
+2F.384	Had je de wedstrijd gezien? | O=je | WG=Had gezien | LV=de wedstrijd | MV=∅ | zn=wedstrijd | lw=de | vn=je
+2F.385	Ik wil hier een paar dingen kopen. | O=Ik | WG=wil kopen | LV=een paar dingen | MV=∅ | zn=paar,dingen | lw=een | vn=Ik
+2F.386	Wij gaan volgende week een nieuwe auto kopen. | O=Wij | WG=gaan kopen | LV=een nieuwe auto | MV=∅ | zn=week,auto | lw=een | vn=Wij
+2F.387	We nemen nooit de telefoon op. | O=We | WG=nemen op | LV=de telefoon | MV=∅ | zn=telefoon | lw=de | vn=We
+2F.388	Zij heeft een prijs gewonnen. | O=Zij | WG=heeft gewonnen | LV=een prijs | MV=∅ | zn=prijs | lw=een | vn=Zij
+2F.389	Ik zal u met de auto naar huis brengen. | O=Ik | WG=zal brengen | LV=u | MV=∅ | zn=auto,huis | lw=de | vn=Ik,u
+2F.390	Waarom neem je de telefoon niet op? | O=je | WG=neem op | LV=de telefoon | MV=∅ | zn=telefoon | lw=de | vn=je
+2F.391	Wil je een voorbeeld? | O=je | WG=Wil | LV=een voorbeeld | MV=∅ | zn=voorbeeld | lw=een | vn=je
+2F.392	Hij neemt de telefoon op. | O=Hij | WG=neemt op | LV=de telefoon | MV=∅ | zn=telefoon | lw=de | vn=Hij
+2F.393	Vanavond lees ik een boek. | O=ik | WG=lees | LV=een boek | MV=∅ | zn=boek | lw=een | vn=ik
+2F.394	Laten we een boek schrijven. | O=we | WG=Laten schrijven | LV=een boek | MV=∅ | zn=boek | lw=een | vn=we
+2F.395	Ik ga dit nog een keer lezen. | O=Ik | WG=ga lezen | LV=dit | MV=∅ | zn=keer | lw=een | vn=Ik,dit
+2F.396	Ik ga het boek morgen halen. | O=Ik | WG=ga halen | LV=het boek | MV=∅ | zn=boek | lw=het | vn=Ik
+2F.397	Wie nam de foto? | O=Wie | WG=nam | LV=de foto | MV=∅ | zn=foto | lw=de | vn=Wie
+2F.398	Hij gaf het project niet op. | O=Hij | WG=gaf op | LV=het project | MV=∅ | zn=project | lw=het | vn=Hij
+2F.399	Ik stel hier de vragen! | O=Ik | WG=stel | LV=de vragen | MV=∅ | zn=vragen | lw=de | vn=Ik
+2F.400	Ze heeft het nieuws nog niet gehoord. | O=Ze | WG=heeft gehoord | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=Ze
+2F.401	Heb je de zaak gewonnen? | O=je | WG=Heb gewonnen | LV=de zaak | MV=∅ | zn=zaak | lw=de | vn=je
+2F.402	Heeft u het nieuws niet gehoord? | O=u | WG=Heeft gehoord | LV=het nieuws | MV=∅ | zn=nieuws | lw=het | vn=u
+2F.403	Laten we de tekst lezen. | O=we | WG=Laten lezen | LV=de tekst | MV=∅ | zn=tekst | lw=de | vn=we
+2F.404	Zie je de vader en moeder? | O=je | WG=Zie | LV=de vader en moeder | MV=∅ | zn=vader,moeder | lw=de | vn=je
+2F.405	Hoe zegt men dat in het Duits? | O=men | WG=zegt | LV=dat | MV=∅ | zn=Duits | lw=het | vn=men
+2F.406	Ze nam de foto weer in haar handen. | O=Ze | WG=nam | LV=de foto | MV=∅ | zn=foto,handen | lw=de | vn=Ze,haar
+2F.407	Ik wil de wereld veranderen. | O=Ik | WG=wil veranderen | LV=de wereld | MV=∅ | zn=wereld | lw=de | vn=Ik
+2F.408	Je kunt het land niet veranderen. | O=Je | WG=kunt veranderen | LV=het land | MV=∅ | zn=land | lw=het | vn=Je
+2F.409	Hij heeft mij naar school in een auto gebracht. | O=Hij | WG=heeft gebracht | LV=mij | MV=∅ | zn=school,auto | lw=een | vn=Hij,mij
+2F.410	Hij wil altijd het laatste woord hebben. | O=Hij | WG=wil hebben | LV=het laatste woord | MV=∅ | zn=woord | lw=het | vn=Hij
+2F.411	Waar vond hij het geld? | O=hij | WG=vond | LV=het geld | MV=∅ | zn=geld | lw=het | vn=hij
+2F.412	Waar hebben jullie de jongen gezien? | O=jullie | WG=hebben gezien | LV=de jongen | MV=∅ | zn=jongen | lw=de | vn=jullie
+2F.413	Nu lees ik een boek. | O=ik | WG=lees | LV=een boek | MV=∅ | zn=boek | lw=een | vn=ik
+2F.414	Hij maakt het boek af. | O=Hij | WG=maakt af | LV=het boek | MV=∅ | zn=boek | lw=het | vn=Hij
+2F.415	Mag ik een vraag stellen? | O=ik | WG=Mag stellen | LV=een vraag | MV=∅ | zn=vraag | lw=een | vn=ik
+2F.416	Je hebt het probleem gevonden. | O=Je | WG=hebt gevonden | LV=het probleem | MV=∅ | zn=probleem | lw=het | vn=Je
+2F.417	Ik wil een artikel schrijven. | O=Ik | WG=wil schrijven | LV=een artikel | MV=∅ | zn=artikel | lw=een | vn=Ik
+2F.418	Ik wil de film zien. | O=Ik | WG=wil zien | LV=de film | MV=∅ | zn=film | lw=de | vn=Ik
+2F.419	Wie heeft de foto genomen? | O=Wie | WG=heeft genomen | LV=de foto | MV=∅ | zn=foto | lw=de | vn=Wie
+2F.420	Hij wilde het boek kopen. | O=Hij | WG=wilde kopen | LV=het boek | MV=∅ | zn=boek | lw=het | vn=Hij
+2F.421	Tom heeft het net gemaakt. | O=Tom | WG=heeft gemaakt | LV=het | MV=∅ | zn=Tom | lw=het
+2F.422	Mag ik daar een paar van hebben? | O=ik | WG=Mag hebben | LV=een paar | MV=∅ | lw=een | vn=ik
+2F.423	Tom heeft het niet voor het geld gedaan. | O=Tom | WG=heeft gedaan | LV=het | zn=Tom,geld | lw=het | vn=het
+2F.424	Wat zie je op de foto? | O=je | WG=zie | LV=Wat | MV=∅ | zn=foto | lw=de
+2F.425	Ik heb het voor het geld gedaan. | O=Ik | WG=heb gedaan | LV=het | zn=geld | lw=het | vn=Ik,het
+2F.426	Tom komt niet vaak de stad uit. | O=Tom | WG=komt uit | LV=de stad | MV=∅ | zn=Tom,stad | lw=de
+2F.427	Hij ging voor mij het water in. | O=Hij | WG=ging in | LV=het water | zn=water | lw=het | vn=Hij,mij
+2F.428	Ik denk de laatste tijd veel aan Tom. | O=Ik | WG=denk | LV=de laatste tijd | zn=tijd,Tom | lw=de | vn=Ik
+2F.429	De tijd zal het zeggen. | O=De tijd | WG=zal zeggen | LV=het | MV=∅ | lw=De | vn=het
+2F.430	Tom nam de telefoon op. | O=Tom | WG=nam op | LV=de telefoon | MV=∅ | zn=Tom,telefoon | lw=de
+2F.431	Aan zijn vrienden kent men de man. | O=men | WG=kent | LV=de man | zn=vrienden,man | lw=de | vn=zijn,men
+2F.432	De tijd zal het leren. | O=De tijd | WG=zal leren | LV=het | MV=∅ | lw=De | vn=het
+2F.433	Tom wilde een bericht sturen. | O=Tom | WG=wilde sturen | LV=een bericht | MV=∅ | zn=Tom,bericht | lw=een
+2F.434	Hij deed de radio aan. | O=Hij | WG=deed aan | LV=de radio | zn=radio | lw=de | vn=Hij
+2F.435	Doe je het licht even aan? | O=je | WG=Doe aan | LV=het licht | zn=licht | lw=het | vn=je
+2F.436	Wat willen jullie in de toekomst doen? | O=jullie | WG=willen doen | LV=Wat | MV=∅ | zn=toekomst | lw=de
+2F.437	Tom deed het licht uit. | O=Tom | WG=deed uit | LV=het licht | MV=∅ | zn=Tom,licht | lw=het
+2F.438	Wat vond je van de film? | O=je | WG=vond | LV=Wat | MV=∅ | zn=film | lw=de
+2F.439	Wat wil het meisje weten? | O=Wat | WG=wil weten | LV=het meisje | MV=∅ | zn=meisje | lw=het
+2F.440	Ze deed het licht aan. | O=Ze | WG=deed aan | LV=het licht | zn=licht | lw=het | vn=Ze
+2F.441	Tom heeft het probleem gevonden. | O=Tom | WG=heeft gevonden | LV=het probleem | MV=∅ | zn=Tom,probleem | lw=het
+2F.442	Ik kan dat niet zonder een beetje hulp. | O=Ik | WG=kan | LV=dat | MV=∅ | zn=beetje,hulp | lw=een
+2F.443	Mayuko ging de kamer uit. | O=Mayuko | WG=ging uit | LV=de kamer | MV=∅ | zn=Mayuko,kamer | lw=de
+2F.444	Maciek heeft in december het leven verloren. | O=Maciek | WG=heeft verloren | LV=het leven | MV=∅ | zn=Maciek,december,leven | lw=het
+2F.445	Kunnen zij de druk aan? | O=zij | WG=Kunnen aan | LV=de druk | zn=druk | lw=de | vn=zij
+2F.446	Ik moet wat geld van de bank halen. | O=Ik | WG=moet halen | LV=wat geld | MV=∅ | zn=geld,bank | lw=de
+2F.447	Dit zal een probleem vormen. | O=Dit | WG=zal vormen | LV=een probleem | MV=∅ | lw=een | vn=Dit
+2F.448	Bell vond de telefoon uit. | O=Bell | WG=vond uit | LV=de telefoon | MV=∅ | zn=Bell,telefoon | lw=de
+2F.449	Wat maakt het bedrijf Victorinox? | O=het bedrijf Victorinox | WG=maakt | LV=Wat | MV=∅ | zn=bedrijf,Victorinox | lw=het
+2F.450	Wat zei de jongen? | O=de jongen | WG=zei | LV=Wat | MV=∅ | zn=jongen | lw=de

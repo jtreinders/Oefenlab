@@ -1,0 +1,329 @@
+bron	pagina	zin	context	opmerking
+theorie	1	Bram bewondert Sanne.	ontleden: woordvolgorde
+theorie	1	Sanne bewondert Bram.	ontleden: woordvolgorde
+theorie	2	De storm heeft vannacht in de hele provincie grote schade aangericht.	overzicht zinsdelen en woordsoorten	boek geeft volledige ontleding
+theorie	7	Wij krijgen in het voorjaar een hond.	modaliteit
+theorie	7	Tja, we krijgen nou eenmaal in het voorjaar een hond.	modaliteit	tussenwerpsel vooraan
+theorie	7	Je mag daar even plaatsnemen.	modaliteit
+theorie	7	Ik zou dit jaar eigenlijk toch best nog weleens willen kunnen schaatsen.	modaliteit	OCR hersteld (weleenswitten)
+theorie	8	Morgen regent het.	modaliteit
+theorie	8	Morgen regent het toch.	modaliteit
+theorie	8	Morgen regent het helaas.	modaliteit
+theorie	8	Morgen lijkt het te regenen.	modaliteit
+theorie	8	Morgen moet het regenen.	modaliteit
+theorie	8	Morgen mag het weleens regenen.	modaliteit
+theorie	9	Opa lacht.	onderwerp en gezegde
+theorie	9	De tafel is leeg.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	9	We hopen het allemaal.	onderwerp en gezegde
+theorie	10	Eva droomt.	onderwerp en gezegde
+theorie	10	De baby huilt.	onderwerp en gezegde
+theorie	10	Mijn vader kookt.	onderwerp en gezegde
+theorie	10	Het water kookt.	onderwerp en gezegde
+theorie	10	De motor draait.	onderwerp en gezegde
+theorie	10	De tulpen bloeien.	onderwerp en gezegde
+theorie	10	Eva is lief.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Mounir is intelligent.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Het cadeau is een verrassing.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Het cadeau is prachtig.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Ik ben vrolijk.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Hun zus is slim.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Het videospel is moeilijk.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	10	Die apps zijn gratis.	onderwerp en gezegde	naamwoordelijk gezegde
+theorie	11	Papa gaat slapen.	persoonsvorm
+theorie	11	Papa wil slapen.	persoonsvorm
+theorie	11	Papa moet slapen.	persoonsvorm
+theorie	11	Mama is lief.	persoonsvorm	naamwoordelijk gezegde
+theorie	11	Papa slaapt.	persoonsvorm
+theorie	11	De leerlingen studeren.	persoonsvorm	getalsproef
+theorie	11	De leerling studeerde.	persoonsvorm	tijdproef
+theorie	12	Johan schoot die bal per ongeluk in het eigen doel.	persoonsvorm: plaats
+theorie	12	Die bal schoot Johan per ongeluk in het eigen doel.	persoonsvorm: plaats	inversie, LV vooraan
+theorie	12	Per ongeluk schoot Johan die bal in het eigen doel.	persoonsvorm: plaats	inversie
+theorie	12	In het eigen doel schoot Johan die bal per ongeluk.	persoonsvorm: plaats	inversie
+theorie	12	Schoot Johan die bal per ongeluk in het eigen doel?	persoonsvorm: vraagzin
+theorie	13	De hond blaft.	werkwoordelijk gezegde
+theorie	13	Bas stuurt zijn neef een appje.	werkwoordelijk gezegde	MV en LV
+theorie	13	Bas heeft zijn neef een appje gestuurd.	werkwoordelijk gezegde	MV en LV, voltooide tijd
+theorie	13	Sam belde mij gisteren nog heel laat op.	werkwoordelijk gezegde	scheidbaar werkwoord; zin deels uit OCR afgeleid
+theorie	13	Eva kan alleen maar aan de vakantie denken.	werkwoordelijk gezegde	voorzetselvoorwerp
+theorie	13	Mounir zou graag gitaar hebben willen kunnen spelen.	werkwoordelijk gezegde	vier hulpwerkwoorden; volgorde uit OCR afgeleid
+theorie	14	Sam loopt zijn vriendin te bellen.	werkwoordelijk gezegde: te
+theorie	14	Kim vergiste zich voortdurend.	werkwoordelijk gezegde: wederkerend
+theorie	14	Ik zit me te vervelen.	werkwoordelijk gezegde: te + wederkerend
+theorie	14	Hij heeft de benen genomen.	werkwoordelijk gezegde: uitdrukking	vaste uitdrukking hoort bij WG
+theorie	14	Je bent tegen de lamp gelopen.	werkwoordelijk gezegde: uitdrukking	vaste uitdrukking hoort bij WG
+theorie	14	Zij stak de draak met haar leraren.	werkwoordelijk gezegde: uitdrukking	vaste uitdrukking hoort bij WG
+theorie	15	Lydia is van slag.	naamwoordelijk gezegde
+theorie	15	Dave is lief.	naamwoordelijk gezegde
+theorie	15	Dave is heel erg lief.	naamwoordelijk gezegde
+theorie	15	Tobias is voetballer.	naamwoordelijk gezegde
+theorie	15	Het werk is af.	naamwoordelijk gezegde
+theorie	17	Ik ben een beetje ontevreden.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Simon is soldaat geweest.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Kim blijft bezig.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Nikkie wordt een beetje moe.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Sietze lijkt blij te zijn.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Sietze lijkt niet blij.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	17	Mo is op zijn kamer.	naamwoordelijk gezegde: let op	is = zelfstandig ww (WG)
+theorie	17	De training blijft om acht uur.	naamwoordelijk gezegde: let op	blijft = zelfstandig ww (WG)
+theorie	17	Kai zal erg tevreden zijn.	naamwoordelijk gezegde: koppelwerkwoord
+theorie	18	Thomas geeft zijn oma een bos bloemen.	voorwerpen	MV en LV
+theorie	18	Hij vertelde me het goede nieuws.	voorwerpen	MV en LV
+theorie	18	Fleur is mij nog een antwoord schuldig.	voorwerpen	voorwerpen bij naamwoordelijk gezegde
+theorie	18	Ik eet.	voorwerpen	geen voorwerp
+theorie	19	Sara bewondert haar zus.	lijdend voorwerp
+theorie	19	Ik kam mijn haar.	lijdend voorwerp
+theorie	19	Ze verrast Elout.	lijdend voorwerp
+theorie	19	Ik heb hem mijn fiets geleend.	lijdend voorwerp	MV en LV
+theorie	21	De postbode overhandigt aan Jim het pakketje.	meewerkend voorwerp	MV met aan
+theorie	21	De minister legde ons de maatregelen uit.	meewerkend voorwerp	scheidbaar werkwoord
+theorie	21	Hij schreef een liefdesbrief aan haar.	meewerkend voorwerp	MV met aan achteraan
+theorie	22	Ik sta in de winkel.	voorzetselvoorwerp	in = gewoon voorzetsel (BWB)
+theorie	22	Mijn zusje gelooft in Sinterklaas.	voorzetselvoorwerp
+theorie	23	Thomas geeft zijn oma in het ziekenhuis een bos bloemen.	bijwoordelijke bepaling	OCR: volgorde bwb onzeker
+theorie	23	Thomas geeft zijn oma vanmiddag een bos bloemen.	bijwoordelijke bepaling
+theorie	24	Mijn boek ligt op school.	bijwoordelijke bepaling: plaats
+theorie	24	We vertrekken vanaf school.	bijwoordelijke bepaling: startpunt
+theorie	24	Het is drie kilometer fietsen.	bijwoordelijke bepaling: afstand
+theorie	24	We fietsen door het bos.	bijwoordelijke bepaling: route
+theorie	24	We gaan naar het museum.	bijwoordelijke bepaling: eindpunt
+theorie	24	Eten doe je maar in de pauze.	bijwoordelijke bepaling: tijdstip
+theorie	24	Van nu af aan let je op.	bijwoordelijke bepaling: begin
+theorie	24	Hij lachte de hele film.	bijwoordelijke bepaling: duur
+theorie	24	Je moet even wachten tot na de lunch.	bijwoordelijke bepaling: eind
+theorie	24	Door de wind zijn drie bomen omgevallen.	bijwoordelijke bepaling: oorzaak
+theorie	24	Soep eet je met een lepel.	bijwoordelijke bepaling: instrument	ingekort uit grap op de pagina
+theorie	24	Hij werkte hard voor een goed cijfer.	bijwoordelijke bepaling: doel
+theorie	24	De kerkklokken slaan driemaal.	bijwoordelijke bepaling: frequentie
+theorie	24	Zijn koffer weegt twintig kilo.	bijwoordelijke bepaling: maat
+theorie	24	Haar reactie verbaasde mij enorm.	bijwoordelijke bepaling: graad
+theorie	24	Het regende hard.	bijwoordelijke bepaling: wijze
+theorie	24	Ze maaide het gras snel.	bijwoordelijke bepaling: wijze
+theorie	24	Het gaat niet regenen.	bijwoordelijke bepaling: ontkenning
+theorie	24	Het waait wel.	bijwoordelijke bepaling: bevestiging
+theorie	24	In geval van regen gaat de excursie niet door.	bijwoordelijke bepaling: voorwaarde
+theorie	24	Barend geeft volgende week misschien een feestje.	bijwoordelijke bepaling: waarschijnlijkheid
+theorie	24	Hopelijk stoppen de buren snel met boren.	bijwoordelijke bepaling: wenselijkheid
+theorie	24	Waarom wil je niet mee naar de stad?	bijwoordelijke bepaling: vraag
+theorie	24	Hoe laat gaat de trein?	bijwoordelijke bepaling: vraag
+theorie	24	Vanwege een stroomstoring was 112 dinsdag korte tijd onbereikbaar.	bijwoordelijke bepaling	bevat getal 112
+theorie	25	De ijzersterke voetballer schoot gemakkelijk de oude bal lek.	bepaling van gesteldheid
+theorie	26	De leraar kwam vrolijk binnen.	bepaling van gesteldheid
+theorie	26	De pasta smaakt heerlijk.	bepaling van gesteldheid
+theorie	26	De vaas viel in scherven.	bepaling van gesteldheid
+theorie	26	Lachend vertelde hij ons het goede nieuws.	bepaling van gesteldheid
+theorie	26	Klagend over de hoeveelheid huiswerk verlieten de leerlingen het klaslokaal.	bepaling van gesteldheid
+theorie	26	Als tiener verfde ik mijn haar jarenlang paars.	bepaling van gesteldheid
+theorie	27	De nieuwe telefoon van Sam oogstte veel bewondering.	bijvoeglijke bepaling
+theorie	27	We liepen voorzichtig over de krakende vloer.	bijvoeglijke bepaling
+theorie	27	Ze wonen in het huis tegenover die hoge flat.	bijvoeglijke bepaling
+theorie	28	Hij was in de klas hinderlijk aanwezig.	ondergeschikte bijwoordelijke bepaling
+theorie	28	Zij rijdt altijd te hard.	ondergeschikte bijwoordelijke bepaling
+theorie	28	Zij rijdt altijd veel te hard.	ondergeschikte bijwoordelijke bepaling
+theorie	28	Ze moest bijzonder hard lachen om die verschrikkelijk kinderachtige grap.	ondergeschikte bijwoordelijke bepaling
+theorie	28	De bakker ontving een nogal aparte bestelling.	ondergeschikte bijwoordelijke bepaling
+theorie	29	Als je dat doelpunt zou hebben kunnen scoren, had je de held kunnen zijn geweest.	hoofdzin en bijzin	bewust zware werkwoordsgroep
+theorie	29	We hopen dat je snel beter wordt.	hoofdzin en bijzin
+theorie	29	Ik ga er snel vandoor want ik heb zo een afspraak bij de tandarts.	hoofdzin en bijzin: nevenschikking
+theorie	29	Ik denk dat we de wedstrijd kunnen winnen als we ons best doen.	hoofdzin en bijzin
+theorie	29	Ik denk dat we beter zijn en dat we de wedstrijd kunnen winnen.	hoofdzin en bijzin
+theorie	30	Ik moet nu gaan, maar ik bel je later.	hoofdzin en bijzin: nevenschikking
+theorie	30	We willen gaan verhuizen, want ons huis wordt te klein.	hoofdzin en bijzin: nevenschikking
+theorie	30	Het is een wonder dat je je arm niet hebt gebroken.	hoofdzin en bijzin
+theorie	30	Als we opnieuw te laat zijn, moeten we nablijven.	hoofdzin en bijzin
+theorie	30	Hoewel het brandalarm afging, bleef iedereen zitten.	hoofdzin en bijzin
+theorie	31	Dat het regent stelt mij teleur.	functie van bijzinnen: onderwerpszin
+theorie	31	Hij wordt wat hij altijd al had willen worden.	functie van bijzinnen: naamwoordelijk deel
+theorie	31	Ik denk dat het gaat regenen.	functie van bijzinnen: lijdendvoorwerpszin
+theorie	32	Je moet goed opletten om dit te kunnen begrijpen.	beknopte bijzin
+theorie	32	Ik ga naar de stad om een nieuwe bril te kopen.	beknopte bijzin
+theorie	32	Ik stel voor om samen naar de film te gaan.	beknopte bijzin
+theorie	32	We proberen om op tijd te komen.	beknopte bijzin
+theorie	32	We proberen op tijd te komen.	beknopte bijzin
+theorie	32	Eindelijk neergestreken op zijn vakantiebestemming, voelde hij hoe moe hij was.	beknopte bijzin
+theorie	32	Al pratend liepen we naar de uitgang.	beknopte bijzin
+theorie	33	Dat appje werd jou gisteren gestuurd.	passieve zin
+theorie	33	Die appjes werden jou gisteren gestuurd.	passieve zin
+theorie	33	Je wordt ontslagen.	passieve zin
+theorie	34	Iemand pest mij.	passieve zin	thema pesten: controleren
+theorie	34	Ik word gepest.	passieve zin	thema pesten: controleren
+theorie	34	Iemand heeft mij gepest.	passieve zin	thema pesten: controleren
+theorie	34	Ik ben gepest.	passieve zin	thema pesten: controleren
+theorie	34	Ik word gepest door iemand.	passieve zin	thema pesten: controleren
+theorie	34	Iemand huilt.	passieve zin
+theorie	34	Er wordt gehuild.	passieve zin	onderwerp er
+theorie	35	Wij bakken een taart.	zelfstandig naamwoord
+theorie	35	Dat bakken ligt hem wel.	zelfstandig naamwoord	werkwoord als zelfstandig naamwoord
+theorie	36	De muur is blauw.	bijvoeglijk naamwoord
+theorie	37	Daar loopt een koe.	werkwoordstijden
+theorie	37	Daar liep een dodo.	werkwoordstijden
+theorie	37	Daar heeft een koe gelopen.	werkwoordstijden
+theorie	37	Daar had een dodo gelopen.	werkwoordstijden
+theorie	37	Daar zal een koe lopen.	werkwoordstijden
+theorie	37	Daar zou een dodo lopen.	werkwoordstijden
+theorie	37	Daar zal een koe gelopen hebben.	werkwoordstijden
+theorie	37	Daar zou een dodo gelopen hebben.	werkwoordstijden
+theorie	37	We konden samen spelen.	werkwoord: infinitief
+theorie	38	De wind waait door de bomen.	zelfstandig werkwoord
+theorie	38	Je bent bijzonder.	koppelwerkwoord
+theorie	38	Je wordt bijzonder.	koppelwerkwoord
+theorie	38	Je blijft bijzonder.	koppelwerkwoord
+theorie	40	Noa en Bram vervelen elkaar.	wederkerig voornaamwoord
+theorie	40	Ze groeten elkaar.	wederkerig voornaamwoord
+theorie	40	Ze zijn blij met elkaar.	wederkerig voornaamwoord
+theorie	40	Dit moet je zien!	aanwijzend voornaamwoord
+theorie	40	Hij weet uit welke hoek de wind waait.	vragend voornaamwoord	uitdrukking
+theorie	40	Elke gek heeft zijn gebrek.	onbepaald voornaamwoord	spreekwoord
+theorie	41	Ik ben niet bang.	bijwoord
+theorie	41	Waarom zijn bananen krom?	bijwoord
+theorie	42	Vele handen maken licht werk.	telwoord	spreekwoord
+theorie	42	Ik denk, dus ik besta.	voegwoord	citaat (Descartes)
+theorie	42	Ik zou willen dat ik het begreep.	voegwoord
+theorie	42	Ik wil weten of je komt eten.	voegwoord
+opdrachten	3	De muur is groen.	gezegde
+opdrachten	3	Hoe intelligent zijn dolfijnen?	tekst dolfijnen
+opdrachten	3	Kunnen deze dieren in een eigen taal met elkaar communiceren?	tekst dolfijnen
+opdrachten	3	Die vraag houdt veel wetenschappers bezig.	tekst dolfijnen
+opdrachten	3	Dolfijnen lijken zich bewust van hun eigen identiteit.	tekst dolfijnen
+opdrachten	3	Ze lijken ook steeds hetzelfde geluid te gebruiken als hun eigen naam.	tekst dolfijnen
+opdrachten	3	Toch blijkt het trekken van een duidelijke conclusie op basis hiervan ingewikkeld.	tekst dolfijnen
+opdrachten	4	De structuur van de hersenen van een pasgeboren baby is wetenschappers altijd een raadsel geweest.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Bevat het babybrein al aangeboren kennis van de ouders, bijvoorbeeld over hun taal?	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Taalwetenschappers vinden dat onwaarschijnlijk.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Immers, mensen hebben eeuwenlang pasgeboren baby's van anderstalige ouders geadopteerd.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Die baby's bleken zich zonder uitzondering te kunnen ontwikkelen tot accentloze sprekers van de taal van hun adoptieouders.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Ze hadden geen enkele kennis van de taal van hun biologische ouders.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Opgegroeid in hun nieuwe omgeving zouden ze alles pas na hun geboorte geleerd moeten hebben.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Toch kwam die zekerheid aan het eind van de vorige eeuw enigszins op losse schroeven te staan.	onderwerp en gezegde (opdracht 6)
+opdrachten	4	Taalwetenschappers bedachten toen enkele ingenieuze experimenten.	voorwerpen (opdracht 8)
+opdrachten	4	Ze voorzagen baby's van een speen met elektronische sensoren.	voorwerpen (opdracht 8)
+opdrachten	4	Die sensoren konden subtiele veranderingen in het zuiggedrag van de baby vastleggen.	voorwerpen (opdracht 8)
+opdrachten	4	Dat zuigen blijkt anders te worden bij toenemende interesse van de baby voor bepaalde klanken.	voorwerpen (opdracht 8)
+opdrachten	4	Baby's blijken vlak na de geboorte al het klankpatroon van de taal van de moeder te kunnen herkennen.	voorwerpen (opdracht 8)
+opdrachten	4	Zou het taalvermogen dan toch in de hersenen al aangeboren zijn?	voorwerpen (opdracht 8)
+opdrachten	4	Onlangs hebben taalwetenschappers een andere verklaring voor deze opmerkelijke prestatie bedacht.	voorwerpen (opdracht 8)
+opdrachten	4	De hersenen van de baby zouden zich volgens hen al in de baarmoeder ontwikkelen.	voorwerpen (opdracht 8)
+opdrachten	4	Vanaf een bepaald moment kan de foetus ook al klanken waarnemen.	voorwerpen (opdracht 8)
+opdrachten	4	Zo raakt de baby vertrouwd met het klankpatroon van de taal van de moeder.	voorwerpen (opdracht 8)
+opdrachten	4	Onze moeder blijkt ons dus al voor onze geboorte de eerste taallessen te hebben gegeven.	voorwerpen (opdracht 8)
+opdrachten	5	In het Verenigd Koninkrijk zijn velen in de ban van een heel mysterieuze rapper.	bepalingen (opdracht 10)
+opdrachten	5	Al maanden speculeren fans massaal over zijn ware identiteit.	bepalingen (opdracht 10)
+opdrachten	5	Zijn veelbekeken videoclip Thriller heeft inmiddels ruim twee miljoen views op YouTube.	bepalingen (opdracht 10)
+opdrachten	5	In de clip draagt hij een behoorlijk dikke jas, een zwart masker met zilveren bloemen en zwarte handschoenen.	bepalingen (opdracht 10)
+opdrachten	5	Hij zou een voetballer in de Britse Premier League zijn.	bepalingen (opdracht 10)	OCR: eerste woord onzeker ('Dide')
+opdrachten	5	Misschien onthult de rapper zijn identiteit in de toekomst.	bepalingen (opdracht 10)
+opdrachten	5	Noodgedwongen wonen steeds meer jongeren langer bij hun ouders.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	In Italië hielden twee mannen dit wel heel lang vol.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Luierend woonden ze als veertigers namelijk nog steeds bij hun moeder.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Ondanks aandringen van hun moeder verhuisden de mannen niet.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Ze hielden het huis ook niet netjes.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Geïrriteerd spande de vrouw vanwege dit gedrag uiteindelijk een rechtszaak aan.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	De rechter vaardigde begripvol een uitzettingsbevel uit tegen haar zoons.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Teleurgesteld moesten de mannen vervolgens op zoek naar een eigen woning.	bepaling van gesteldheid (opdracht 14)
+opdrachten	5	Op het podium staat weer een vrolijke Frans.	woordsoort vrolijk (opdracht 15)
+opdrachten	5	Frans komt altijd vrolijk het podium oplopen.	woordsoort vrolijk (opdracht 15)
+opdrachten	5	Frans zingt altijd vrolijk op het podium.	woordsoort vrolijk (opdracht 15)
+opdrachten	7	De minister besloot iets.	samengestelde zin
+opdrachten	7	De maatregel zou voorlopig van kracht blijven.	samengestelde zin
+opdrachten	7	Het kabinet staat onder druk sinds het in alle media over de misstanden gaat.	bijzinnen (opdracht 2)
+opdrachten	7	Verschillende media gaan ervan uit dat de oppositie een motie van wantrouwen indient.	bijzinnen (opdracht 2)
+opdrachten	7	Degenen die de dupe zijn van de misstanden gunt vrijwel iedereen een schadevergoeding.	bijzinnen (opdracht 2)
+opdrachten	7	Er is veel onrust in het land doordat er een groot schandaal aan het licht gekomen is.	bijzinnen (voorbeeld)
+opdrachten	7	Er is daardoor veel onrust in het land.	bijzinnen (voorbeeld)
+opdrachten	8	Nadat je in het bos gewandeld hebt, moet je goed checken op tekenbeten.	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Het wordt vanavond slecht weer, dus we komen waarschijnlijk met de auto.	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Geef je een seintje als je klaar bent?	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Ik luister graag naar muziek terwijl ik mijn huiswerk maak.	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Niemand had gedacht dat de underdog daadwerkelijk zou winnen.	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Ik hoorde je net niet, want ik had mijn koptelefoon op.	onder- of nevenschikkend (opdracht 6)
+opdrachten	8	Je weet vaak niet of een zin grammaticaal of ongrammaticaal is.	bijzinnen (opdracht 7)
+opdrachten	8	Dat mensen nu eenmaal fouten maken, is wel duidelijk.	bijzinnen (opdracht 7)
+opdrachten	8	Veel mensen zijn er bang voor dat ze een fout maken.	bijzinnen (opdracht 7)
+opdrachten	8	Zodra ze een officiële brief moeten schrijven, schieten ze meteen in de stress.	bijzinnen (opdracht 7)
+opdrachten	8	Onderzoek heeft uitgewezen dat je minder aantrekkelijk gevonden wordt als je grammaticale fouten maakt.	bijzinnen (opdracht 7)
+opdrachten	8	Daarom vinden veel mensen het belangrijk dat ze foutloos schrijven.	bijzinnen (opdracht 7)
+opdrachten	8	Spelfouten zijn gemakkelijk te controleren, maar waar kun je nazoeken of je een grammaticale fout gemaakt hebt?	bijzinnen (opdracht 7)
+opdrachten	8	Experts zijn er zeker van dat je allereerst je taalgevoel moet raadplegen.	bijzinnen (opdracht 7)
+opdrachten	9	In een experiment dat een paar jaren geleden is uitgevoerd, hebben taalwetenschappers het effect van taalfouten vastgesteld.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	Het onderzoek werd gedaan onder jongeren, die in twee vergelijkbare groepen verdeeld werden.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	Beide groepen moesten een profiel lezen dat van een datingsite gekopieerd was.	bijvoeglijke bijzinnen (opdracht 11)	thema dating
+opdrachten	9	Het profiel was van dezelfde persoon, maar sommige proefpersonen kregen een profiel waarin een opzettelijke wijziging was aangebracht.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	In het ene profiel was de persoon die beschreven werd bijvoorbeeld rijker, of sportiever, of spontaner.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	Maar er was ook een variant waarbij in de tekst alleen een paar taalfouten stonden.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	De proefpersonen moesten vervolgens aangeven hoe graag ze een date wilden met de persoon die in het profiel beschreven werd.	bijvoeglijke bijzinnen (opdracht 11)	thema dating
+opdrachten	9	De taalfouten vormden op een na de factor die de meest negatieve impact op de score had.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	Als je een taalfout in je datingprofiel maakt, verkleint dit dus aanmerkelijk de kans dat iemand een date met je wil.	bijvoeglijke bijzinnen (opdracht 11)	thema dating
+opdrachten	9	Alleen een slechte persoonlijke hygiëne was een factor die een nog negatievere impact had.	bijvoeglijke bijzinnen (opdracht 11)
+opdrachten	9	Voordat je op vakantie gaat, moet je goed controleren of je al je belangrijke spullen bij je hebt.	functie bijzin (opdracht 13)
+opdrachten	9	De naam Barbapapa, die afkomstig is van de gelijknamige animatieserie uit de jaren '70, krijgt een vermelding in het woordenboek.	functie bijzin (opdracht 13)
+opdrachten	9	Hij vond het leuk dat ze hem voor zijn verjaardag verrasten.	functie bijzin (opdracht 13)
+opdrachten	9	We konden een mooie rondreis maken doordat we lang hadden gespaard.	functie bijzin (opdracht 13)
+opdrachten	9	Dat de televisie zo hard staat, leidt mij gelukkig nauwelijks af.	functie bijzin (opdracht 13)
+opdrachten	9	Hij maakt er geen geheim van dat hij die filmster in het echt gezien heeft.	functie bijzin (opdracht 13)
+opdrachten	9	Hij baalde ervan dat hij zo lang in de rij moest staan.	functie bijzin (opdracht 14)
+opdrachten	9	Alle mensen die zich hebben aangemeld, krijgen na afloop van het evenement een goedgevulde goodiebag.	functie bijzin (opdracht 14)
+opdrachten	9	Ik wil kunnen zijn wie ik ben.	functie bijzin (opdracht 14)
+opdrachten	10	De journalist vroeg of de minister een besluit genomen had.	bijzinnen (opdracht 15)
+opdrachten	10	De journalist vroeg welk besluit de minister genomen had.	bijzinnen (opdracht 15)
+opdrachten	10	Dit is het besluit dat de minister genomen had.	bijzinnen (opdracht 15)
+opdrachten	11	De leerlingen hebben de bus genomen om op tijd te kunnen zijn voor de training.	beknopte bijzin
+opdrachten	11	De leerlingen hebben de bus genomen zodat ze op tijd kunnen zijn voor de training.	beknopte bijzin
+opdrachten	11	Het is niet zo moeilijk om een beknopte bijzin te benoemen.	beknopte bijzin (opdracht 4)
+opdrachten	11	Sommige mensen haten het om een beknopte bijzin tegen te komen.	beknopte bijzin (opdracht 4)
+opdrachten	11	Ze schrikken ervoor terug om de functie van een beknopte bijzin te bepalen.	beknopte bijzin (opdracht 4)
+opdrachten	11	Gewapend met het theorieboek gaan ze de bijzin te lijf.	beknopte bijzin (opdracht 4)
+opdrachten	11	Ze onderstrepen bibberend van onzekerheid willekeurige woorden in de zin.	beknopte bijzin (opdracht 4)
+opdrachten	11	Zo'n slim verborgen bijzin te ontdekken valt ook niet mee.	beknopte bijzin (opdracht 4)
+opdrachten	12	Mensen hebben vaak geen zin om lange teksten te moeten lezen.	beknopte bijzin (opdracht 7)
+opdrachten	12	Het kost natuurlijk ook een heleboel tijd om door vele pagina's heen te ploeteren.	beknopte bijzin (opdracht 7)
+opdrachten	12	Door veel te lezen kun je er echter wel een stuk handiger in worden.	beknopte bijzin (opdracht 7)
+opdrachten	12	Dat in aanmerking genomen, is het lezen van lange teksten dus wel voordelig.	beknopte bijzin (opdracht 7)
+opdrachten	12	Toch raden taaladviseurs je altijd aan zo beknopt mogelijk te schrijven.	beknopte bijzin (opdracht 7)
+opdrachten	12	Om een duidelijke brief te schrijven zou je overbodige informatie moeten weglaten.	beknopte bijzin (opdracht 7)
+opdrachten	12	De ontvanger van zo'n brief zal dan niet al worstelend met de ingewikkelde formulering de draad kwijtraken.	beknopte bijzin (opdracht 7)	OCR: 'met de' afgeleid
+opdrachten	12	Toch heeft de raadgeving om beknopt te schrijven ook iets tegenstrijdigs.	beknopte bijzin (opdracht 7)
+opdrachten	12	Met allemaal korte teksten kom je er natuurlijk nooit toe om veel te lezen.	beknopte bijzin (opdracht 7)
+opdrachten	12	En alleen door veel te lezen kan je taalvaardigheid toenemen.	beknopte bijzin (opdracht 7)
+opdrachten	12	Ik adviseer jou om het gras te maaien.	beknopte bijzin (opdracht 9)
+opdrachten	12	Ik beloof jou om het gras te maaien.	beknopte bijzin (opdracht 9)
+opdrachten	12	Na te lang in de broodrooster gezeten te hebben, lustten we het verbrande brood niet meer.	beknopte bijzin (opdracht 10)	BEWUST FOUTE ZIN (dubbelzinnig): niet als correcte voorbeeldzin gebruiken
+opdrachten	13	De KNVB straft drie Nederlandse clubs wegens supportersrellen.	passieve zin (krantenkop)	punt toegevoegd
+opdrachten	13	Het familieportret werd prachtig bewerkt door de fotograaf.	actief of passief (opdracht 5)
+opdrachten	13	In het begin van de herfst word ik bijna altijd verkouden.	actief of passief (opdracht 5)
+opdrachten	13	Haar schitterende debuutroman is bekroond met een belangrijke literaire prijs.	actief of passief (opdracht 5)
+opdrachten	13	Direct na het zien van je bericht ben ik gekomen.	actief of passief (opdracht 5)
+opdrachten	13	De komende jaren moeten er nog een hoop huizen bijgebouwd worden.	actief of passief (opdracht 5)
+opdrachten	13	We zijn net op tijd ontvangen door de organisator.	actief of passief (opdracht 5)
+opdrachten	14	Passieve zinnen worden door taaladviseurs vaak afgekeurd.	passieve zin (opdracht 7)
+opdrachten	14	Ze zouden een voorbeeld zijn van een slechte en onduidelijke stijl.	passieve zin (opdracht 7)
+opdrachten	14	Toch kan hier wel het een en ander op aangemerkt worden.	passieve zin (opdracht 7)
+opdrachten	14	Het is nog maar de vraag of actieve zinnen in alle gevallen wel zo hoog gewaardeerd zouden moeten worden.	passieve zin (opdracht 7)
+opdrachten	14	Zo is het vaak overbodig om te vermelden wie er iets gedaan heeft.	passieve zin (opdracht 7)
+opdrachten	14	Toch is de weerstand tegen passieve zinnen wel begrijpelijk.	passieve zin (opdracht 7)
+opdrachten	14	Ten eerste is uit onderzoek gebleken dat passieve zinnen inderdaad soms minder goed begrepen worden.	passieve zin (opdracht 7)
+opdrachten	14	Vooral beginnende taalleerders kunnen vaak het onderscheid niet maken tussen een actieve en een passieve zin.	passieve zin (opdracht 7)
+opdrachten	14	Zij interpreteren het eerste zinsdeel altijd als de doener.	passieve zin (opdracht 7)
+opdrachten	14	Een deel van het slechte imago van de passieve zin is ongetwijfeld afkomstig uit het zogeheten ambtenarenproza.	passieve zin (opdracht 7)
+opdrachten	14	Teksten van gemeenten en overheden zijn vaak geschreven door ambtenaren die er belang bij hebben om vaag te zijn.	passieve zin (opdracht 7)
+opdrachten	14	U wordt binnenkort teruggebeld.	passieve zin (opdracht 7)
+opdrachten	14	De brief of e-mail wordt waarschijnlijk niet geschreven door de persoon die het telefoontje zal plegen.	passieve zin (opdracht 7)
+opdrachten	15	Het gaat morgen sneeuwen.	modaliteit
+opdrachten	15	Het is gelukkig weer bijna vakantie.	modaliteit (opdracht 5)
+opdrachten	15	Het lijkt weer bijna vakantie te zijn.	modaliteit (opdracht 5)
+opdrachten	15	Het is jammer genoeg weer bijna vakantie.	modaliteit (opdracht 5)
+opdrachten	15	Hoera, het is weer bijna vakantie!	modaliteit (opdracht 5)
+opdrachten	15	Het mag wel weer eens bijna vakantie zijn.	modaliteit (opdracht 5)
+opdrachten	15	Het kan wel weer eens bijna vakantie zijn.	modaliteit (opdracht 5)
+opdrachten	15	Het is heel misschien weer bijna vakantie.	modaliteit (opdracht 5)
+opdrachten	15	Is het weer bijna vakantie?	modaliteit (opdracht 5)
+opdrachten	16	Kim en Chris zitten op de bank naar een film te kijken.	modaliteit (opdracht 8)
+opdrachten	16	Ik houd nu eenmaal van actiefilms.	modaliteit (opdracht 8)
+opdrachten	16	Ze zullen natuurlijk naar de stad zijn gegaan.	modaliteit (opdracht 7)
+opdrachten	16	Ze kunnen natuurlijk naar de stad zijn gegaan.	modaliteit (opdracht 7)	OCR: afgeleid
+opdrachten	16	Ze moeten natuurlijk naar de stad zijn gegaan.	modaliteit (opdracht 7)
+opdrachten	16	Ze lijken natuurlijk naar de stad te zijn gegaan.	modaliteit (opdracht 7)
+opdrachten	16	Ze blijken natuurlijk naar de stad te zijn gegaan.	modaliteit (opdracht 7)
+opdrachten	16	We mogen natuurlijk naar de stad gaan.	modaliteit (opdracht 7)
+opdrachten	16	We willen natuurlijk naar de stad gaan.	modaliteit (opdracht 7)
+opdrachten	16	We hoeven natuurlijk niet naar de stad te gaan.	modaliteit (opdracht 7)
+opdrachten	16	Kun je mij het zout aangeven?	modaliteit (opdracht 9)

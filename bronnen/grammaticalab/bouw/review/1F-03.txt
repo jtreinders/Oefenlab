@@ -1,0 +1,75 @@
+1F.151	Je zit op de goede weg. | O=Je | WG=zit | zn=weg | lw=de | bn=goede | vn=Je
+1F.152	Hij komt uit een kleine stad. | O=Hij | WG=komt | zn=stad | lw=een | bn=kleine | vn=Hij
+1F.153	Ik kom uit een kleine familie. | O=Ik | WG=kom | zn=familie | lw=een | bn=kleine | vn=Ik
+1F.154	We gaan de hele week naar Boston. | O=We | WG=gaan | zn=week,Boston | lw=de | bn=hele | vn=We
+1F.155	We leven in de echte wereld. | O=We | WG=leven | zn=wereld | lw=de | bn=echte | vn=We
+1F.156	We wonen in een groot huis. | O=We | WG=wonen | zn=huis | lw=een | bn=groot | vn=We
+1F.157	Ze wonen in een groot huis. | O=Ze | WG=wonen | zn=huis | lw=een | bn=groot | vn=Ze
+1F.158	Ze praten de hele tijd Engels. | O=Ze | WG=praten | zn=tijd,Engels | lw=de | bn=hele | vn=Ze
+1F.159	Hij houdt van het nieuwe huis. | O=Hij | WG=houdt | zn=huis | lw=het | bn=nieuwe | vn=Hij
+1F.160	Ze wonen in een mooie omgeving. | O=Ze | WG=wonen | zn=omgeving | lw=een | bn=mooie | vn=Ze
+1F.161	Zij wonen in een klein huis. | O=Zij | WG=wonen | zn=huis | lw=een | bn=klein | vn=Zij
+1F.162	Hij vond dit een slecht idee. | O=Hij | WG=vond | zn=idee | lw=een | bn=slecht | vn=Hij,dit
+1F.163	De hele wereld staat op zijn kop. | O=De hele wereld | WG=staat | zn=wereld,kop | lw=De | bn=hele | vn=zijn
+1F.164	Ik dacht net aan een nieuwe baan. | O=Ik | WG=dacht | zn=baan | lw=een | bn=nieuwe | vn=Ik
+1F.165	We wachten op het juiste moment. | O=We | WG=wachten | zn=moment | lw=het | bn=juiste | vn=We
+1F.166	Jullie zitten op de juiste weg. | O=Jullie | WG=zitten | zn=weg | lw=de | bn=juiste | vn=Jullie
+1F.167	Ik werk voor een internationale organisatie. | O=Ik | WG=werk | zn=organisatie | lw=een | bn=internationale | vn=Ik
+1F.168	We gebruiken het internet de hele tijd. | O=We | WG=gebruiken | zn=internet,tijd | lw=het,de | bn=hele | vn=We
+1F.169	Een betere wereld begint bij jezelf. | O=Een betere wereld | WG=begint | zn=wereld | lw=Een | bn=betere | vn=jezelf
+1F.170	Ik woon in een groot huis. | O=Ik | WG=woon | zn=huis | lw=een | bn=groot | vn=Ik
+1F.171	Hij woont op een verlaten plek. | O=Hij | WG=woont | zn=plek | lw=een | bn=verlaten | vn=Hij
+1F.172	We wisten het de hele tijd al. | O=We | WG=wisten | zn=tijd | lw=de | bn=hele | vn=We,het
+1F.173	Ze werkt voor de Franse geheime dienst. | O=Ze | WG=werkt | zn=dienst | lw=de | bn=Franse,geheime | vn=Ze
+1F.174	Ik woon in een Europees land. | O=Ik | WG=woon | zn=land | lw=een | bn=Europees | vn=Ik
+1F.175	Ik woon op een klein eiland. | O=Ik | WG=woon | zn=eiland | lw=een | bn=klein | vn=Ik
+1F.176	Hij stond in een verlaten appartement. | O=Hij | WG=stond | zn=appartement | lw=een | bn=verlaten | vn=Hij
+1F.177	Hij koos voor de rode auto. | O=Hij | WG=koos | zn=auto | lw=de | bn=rode | vn=Hij
+1F.178	De schrijver werkt aan zijn nieuw boek. | O=De schrijver | WG=werkt | zn=schrijver,boek | lw=De | bn=nieuw | vn=zijn
+1F.179	Jullie gaan in de verkeerde richting. | O=Jullie | WG=gaan | zn=richting | lw=de | bn=verkeerde | vn=Jullie
+1F.180	Ze kwam met een mogelijke oplossing. | O=Ze | WG=kwam | zn=oplossing | lw=een | bn=mogelijke | vn=Ze
+1F.181	Ik kom uit een groot gezin. | O=Ik | WG=kom | zn=gezin | lw=een | bn=groot | vn=Ik
+1F.182	Ik woon in een oud huis. | O=Ik | WG=woon | zn=huis | lw=een | bn=oud | vn=Ik
+1F.183	Jullie zitten op de verkeerde trein. | O=Jullie | WG=zitten | zn=trein | lw=de | bn=verkeerde | vn=Jullie
+1F.184	Mijn grote zus gaat naar de universiteit. | O=Mijn grote zus | WG=gaat | zn=zus,universiteit | lw=de | bn=grote | vn=Mijn
+1F.185	Zijn geluk duurde slechts een korte tijd. | O=Zijn geluk | WG=duurde | zn=geluk,tijd | lw=een | bn=korte | vn=Zijn
+1F.186	Hij kwam met een grote bos bloemen. | O=Hij | WG=kwam | zn=bos,bloemen | lw=een | bn=grote | vn=Hij
+1F.187	Hij rijdt in een elektrische auto. | O=Hij | WG=rijdt | zn=auto | lw=een | bn=elektrische | vn=Hij
+1F.188	Mijn oudere zus gaat naar de universiteit. | O=Mijn oudere zus | WG=gaat | zn=zus,universiteit | lw=de | bn=oudere | vn=Mijn
+1F.189	Ik zit op een openbare school. | O=Ik | WG=zit | zn=school | lw=een | bn=openbare | vn=Ik
+1F.190	Hij woont in een enorm huis. | O=Hij | WG=woont | zn=huis | lw=een | bn=enorm | vn=Hij
+1F.191	We zitten in een moeilijke situatie. | O=We | WG=zitten | zn=situatie | lw=een | bn=moeilijke | vn=We
+1F.192	Hij zit in de financiële problemen. | O=Hij | WG=zit | zn=problemen | lw=de | bn=financiële | vn=Hij
+1F.193	Ik zit op een houten bank. | O=Ik | WG=zit | zn=bank | lw=een | bn=houten | vn=Ik
+1F.194	Ze staat naast het gele huis. | O=Ze | WG=staat | zn=huis | lw=het | bn=gele | vn=Ze
+1F.195	Ik kom uit een klein gezin. | O=Ik | WG=kom | zn=gezin | lw=een | bn=klein | vn=Ik
+1F.196	Hij woont alleen in een enorm huis. | O=Hij | WG=woont | zn=huis | lw=een | bn=enorm | vn=Hij
+1F.197	Zij woont in een enorm huis. | O=Zij | WG=woont | zn=huis | lw=een | bn=enorm | vn=Zij
+1F.198	Een goede gezondheid gaat boven alles. | O=Een goede gezondheid | WG=gaat | zn=gezondheid | lw=Een | bn=goede | vn=alles
+1F.199	Wij vinden Venetië een fantastische stad. | O=Wij | WG=vinden | zn=Venetië,stad | lw=een | bn=fantastische | vn=Wij
+1F.200	Hij houdt van de Italiaanse keuken. | O=Hij | WG=houdt | zn=keuken | lw=de | bn=Italiaanse | vn=Hij
+1F.201	Ik hou niet van de Franse keuken. | O=Ik | WG=hou | zn=keuken | lw=de | bn=Franse | vn=Ik
+1F.202	Je gaat in de verkeerde richting. | O=Je | WG=gaat | zn=richting | lw=de | bn=verkeerde | vn=Je
+1F.203	Ik hield van de oude man. | O=Ik | WG=hield | zn=man | lw=de | bn=oude | vn=Ik
+1F.204	Hij stond voor een gesloten deur. | O=Hij | WG=stond | zn=deur | lw=een | bn=gesloten | vn=Hij
+1F.205	We genieten van een vrije dag. | O=We | WG=genieten | zn=dag | lw=een | bn=vrije | vn=We
+1F.206	Hij werkte voor een rijke man. | O=Hij | WG=werkte | zn=man | lw=een | bn=rijke | vn=Hij
+1F.207	Jullie zitten in de verkeerde trein. | O=Jullie | WG=zitten | zn=trein | lw=de | bn=verkeerde | vn=Jullie
+1F.208	Ik hou van de Franse taal. | O=Ik | WG=hou | zn=taal | lw=de | bn=Franse | vn=Ik
+1F.209	Ik vind Frans een moeilijke taal. | O=Ik | WG=vind | zn=Frans,taal | lw=een | bn=moeilijke | vn=Ik
+1F.210	Ik slaap graag in een groot bed. | O=Ik | WG=slaap | zn=bed | lw=een | bn=groot | vn=Ik
+1F.211	Je moeder klinkt als een aardig persoon. | O=Je moeder | WG=klinkt | zn=moeder,persoon | lw=een | bn=aardig | vn=Je
+1F.212	Ik schreef haar een lange brief. | O=Ik | WG=schreef | zn=brief | lw=een | bn=lange | vn=Ik,haar
+1F.213	De hele familie kwam uit de auto. | O=De hele familie | WG=kwam | zn=familie,auto | lw=De,de | bn=hele
+1F.214	De oude man zat helemaal alleen. | O=De oude man | WG=zat | zn=man | lw=De | bn=oude
+1F.215	Veel Engelse woorden komen uit het Latijn. | O=Veel Engelse woorden | WG=komen | zn=woorden,Latijn | lw=het | bn=Engelse
+1F.216	De oude dame leeft nu alleen. | O=De oude dame | WG=leeft | zn=dame | lw=De | bn=oude
+1F.217	John maakte de hele tijd fouten. | O=John | WG=maakte | zn=John,tijd,fouten | lw=de | bn=hele
+1F.218	De hele familie ging naar het strand. | O=De hele familie | WG=ging | zn=familie,strand | lw=De,het | bn=hele
+1F.219	Het nieuwe jaar komt eraan. | O=Het nieuwe jaar | WG=komt | zn=jaar | lw=Het | bn=nieuwe
+1F.220	De oude man leeft alleen. | O=De oude man | WG=leeft | zn=man | lw=De | bn=oude
+1F.221	Een kleine kop koffie kost twee euro. | O=Een kleine kop koffie | WG=kost | zn=kop,koffie,euro | lw=Een | bn=kleine
+1F.222	Het hele land praat erover. | O=Het hele land | WG=praat | zn=land | lw=Het | bn=hele
+1F.223	Dat gebeurt me de hele tijd. | O=Dat | WG=gebeurt | lw=de | bn=hele
+1F.224	Ik kom uit Nieuw Zeeland. | O=Ik | WG=kom | zn=Zeeland | bn=Nieuw | vn=Ik
+1F.225	Alle goede dingen bestaan uit drie. | O=Alle goede dingen | WG=bestaan | zn=dingen | bn=goede | vn=Alle

@@ -1,0 +1,75 @@
+3F.151	Het jongste kind bracht elke ochtend in een crèche door. | O=Het jongste kind | WG=bracht door | LV=∅ | MV=∅ | zn=kind,ochtend,crèche | lw=Het,een | bn=jongste | vn=elke
+3F.152	Haar huis was gelegen in een echte oase van rust. | O=Haar huis | WG=was gelegen | LV=∅ | MV=∅ | zn=huis,oase,rust | lw=een | bn=echte | vn=Haar
+3F.153	We klaagden tegen de manager over het lawaai in de aangrenzende kamer. | O=We | WG=klaagden | LV=∅ | MV=∅ | zn=manager,lawaai,kamer | lw=de,het,de | bn=aangrenzende | vn=We
+3F.154	Naar ons gevoel begeeft men zich hiermee op het gebied van de pure theorie. | O=men | WG=begeeft zich | LV=∅ | MV=∅ | zn=gevoel,gebied,theorie | lw=het,de | bn=pure | vn=ons,men,zich
+3F.155	Het vergif heeft zich door het hele lichaam verspreid. | O=Het vergif | WG=heeft zich verspreid | LV=∅ | MV=∅ | zn=vergif,lichaam | lw=Het,het | bn=hele | vn=zich
+3F.156	Door een lichte verkoudheid kon ik niet met mijn gezin naar Ibusuki. | O=ik | WG=kon | LV=∅ | MV=∅ | zn=verkoudheid,gezin,Ibusuki | lw=een | bn=lichte | vn=ik,mijn
+3F.157	Zijn huis was gelegen in een echte oase van rust. | O=Zijn huis | WG=was gelegen | LV=∅ | MV=∅ | zn=huis,oase,rust | lw=een | bn=echte | vn=Zijn
+3F.158	Ze kijken naar de Eiffeltoren vanop het terras van het beroemde paleis. | O=Ze | WG=kijken | LV=∅ | MV=∅ | zn=Eiffeltoren,terras,paleis | lw=de,het,het | bn=beroemde | vn=Ze
+3F.159	Zelfs een goede computer kan van u niet winnen met schaak. | O=Zelfs een goede computer | WG=kan winnen | LV=∅ | MV=∅ | zn=computer,schaak | lw=een | bn=goede | vn=u
+3F.160	Het vrije beroep en ook de makelaardij zal zich hieraan niet kunnen onttrekken. | O=Het vrije beroep en ook de makelaardij | WG=zal zich kunnen onttrekken | LV=∅ | MV=∅ | zn=beroep,makelaardij | lw=Het,de | bn=vrije | vn=zich
+3F.161	Na de Middeleeuwen verkeerde deze basiliek in een bouwvallige staat. | O=deze basiliek | WG=verkeerde | LV=∅ | MV=∅ | zn=Middeleeuwen,basiliek,staat | lw=de,een | bn=bouwvallige | vn=deze
+3F.162	De Tervurense meesters zonderden zich niet af. | O=De Tervurense meesters | WG=zonderden zich af | LV=∅ | MV=∅ | zn=meesters | lw=De | bn=Tervurense | vn=zich
+3F.163	Hij heeft hiermee gewacht tot na de bindende arbitrale uitspraak in de Cofinindus-zaak. | O=Hij | WG=heeft gewacht | LV=∅ | MV=∅ | zn=uitspraak,Cofinindus-zaak | lw=de,de | bn=bindende,arbitrale | vn=Hij
+3F.164	De komende week gaan we aan de slag met dit onderwerp. | O=we | WG=gaan | LV=∅ | zn=week,slag,onderwerp | lw=De,de | bn=komende | vn=we,dit
+3F.165	Mijn huis staat aan de westelijke kant van de weg. | O=Mijn huis | WG=staat | LV=∅ | zn=huis,kant,weg | lw=de,de | bn=westelijke | vn=Mijn
+3F.166	Mark woont samen met zijn kleinere zus in een huis aan het strand. | O=Mark | WG=woont samen | LV=∅ | zn=Mark,zus,huis,strand | lw=een,het | bn=kleinere | vn=zijn
+3F.167	Wanneer hebben jullie voor het laatst Kerstmis gevierd met jullie hele familie? | O=jullie | WG=hebben gevierd | LV=∅ | zn=Kerstmis,familie | lw=het | bn=laatst,hele | vn=jullie,jullie
+3F.168	Wanneer heb je voor het laatst Kerstmis gevierd met je hele familie? | O=je | WG=heb gevierd | LV=∅ | zn=Kerstmis,familie | lw=het | bn=laatst,hele | vn=je,je
+3F.169	Wanneer hebt u voor het laatst Kerstmis gevierd met uw hele familie? | O=u | WG=hebt gevierd | LV=∅ | zn=Kerstmis,familie | lw=het | bn=laatst,hele | vn=u,uw
+3F.170	Je moet niet de hele dag voor de buis zitten. | O=Je | WG=moet zitten | LV=∅ | zn=dag,buis | lw=de,de | bn=hele | vn=Je
+3F.171	Hij werkt voor een grote krant met een grote oplage. | O=Hij | WG=werkt | LV=∅ | zn=krant,oplage | lw=een,een | bn=grote,grote | vn=Hij
+3F.172	Ik zal Tom het goede nieuws gaan vertellen. | O=Ik | WG=zal gaan vertellen | zn=Tom,nieuws | lw=het | bn=goede | vn=Ik
+3F.173	Ik zou graag willen lopen als een normaal mens. | O=Ik | WG=zou willen lopen | zn=mens | lw=een | bn=normaal | vn=Ik
+3F.174	Tom rijdt zijn auto van Boston naar Chicago via de normale route. | O=Tom | WG=rijdt | zn=Tom,auto,Boston,Chicago,route | lw=de | bn=normale | vn=zijn
+3F.175	Ik kan u het nummer van zijn mobiele telefoon geven. | O=Ik | WG=kan geven | zn=nummer,telefoon | lw=het | bn=mobiele | vn=Ik,u,zijn
+3F.176	De politici zien alleen hun persoonlijke belang en niet het belang van het volk. | O=De politici | WG=zien | zn=politici,belang,belang,volk | lw=De,het,het | bn=persoonlijke | vn=hun
+3F.177	Tom en Maria hebben een kleine tuin achter hun huis. | O=Tom en Maria | WG=hebben | zn=Tom,Maria,tuin,huis | lw=een | bn=kleine | vn=hun
+3F.178	Gisteren heb ik een brief ontvangen van een oude vriend. | O=ik | WG=heb ontvangen | zn=brief,vriend | lw=een,een | bn=oude | vn=ik
+3F.179	Hij kon me veel vertellen over de financiële situatie in de VS. | O=Hij | WG=kon vertellen | zn=situatie,VS | lw=de,de | bn=financiële | vn=Hij,me
+3F.180	Weet u hoe men daar met het openbaar vervoer geraakt? | O=u | WG=Weet | zn=vervoer | lw=het | bn=openbaar | vn=u,men
+3F.181	Die brug heeft een vrije hoogte van slechts twee meter. | O=Die brug | WG=heeft | zn=brug,hoogte,meter | lw=een | bn=vrije | vn=Die
+3F.182	Eerst zal ik een schema van mijn nieuwe website maken. | O=ik | WG=zal maken | zn=schema,website | lw=een | bn=nieuwe | vn=ik,mijn
+3F.183	Tom en Mary hebben de hele tijd met elkaar gepraat. | O=Tom en Mary | WG=hebben gepraat | zn=Tom,Mary,tijd | lw=de | bn=hele | vn=elkaar
+3F.184	Wij drinken graag een kop koffie na de warme maaltijd. | O=Wij | WG=drinken | zn=kop,koffie,maaltijd | lw=een,de | bn=warme | vn=Wij
+3F.185	Nog steeds begreep ik de reden van een dergelijke ontvangst niet. | O=ik | WG=begreep | zn=reden,ontvangst | lw=de,een | bn=dergelijke | vn=ik
+3F.186	Tom woont in een klein appartement met zijn ouders en drie jongere broers. | O=Tom | WG=woont | zn=Tom,appartement,ouders,broers | lw=een | bn=klein,jongere | vn=zijn
+3F.187	Gisteren ontmoette ik een van de grootste acteurs van onze generatie. | O=ik | WG=ontmoette | zn=acteurs,generatie | lw=de | bn=grootste | vn=ik,onze
+3F.188	Mijn vader gaf me een kleine lening van drie miljoen dollar. | O=Mijn vader | WG=gaf | zn=vader,lening,miljoen,dollar | lw=een | bn=kleine | vn=Mijn,me
+3F.189	Kunnen wij met een halve tank benzine naar Miami rijden? | O=wij | WG=Kunnen rijden | zn=tank,benzine,Miami | lw=een | bn=halve | vn=wij
+3F.190	Ken je de namen van de belangrijkste planeten uit het hoofd? | O=je | WG=Ken | zn=namen,planeten,hoofd | lw=de,de,het | bn=belangrijkste | vn=je
+3F.191	Ik heb bij de grote schoonmaak een oude brief van mijn opa gevonden. | O=Ik | WG=heb gevonden | zn=schoonmaak,brief,opa | lw=de,een | bn=grote,oude | vn=Ik,mijn
+3F.192	Heb je ooit gehoord van de Canadese gitarist Tom Jackson? | O=je | WG=Heb gehoord | zn=gitarist,Tom,Jackson | lw=de | bn=Canadese | vn=je
+3F.193	Ik wil graag een leuk weekendje met de familie doorbrengen. | O=Ik | WG=wil doorbrengen | zn=weekendje,familie | lw=een,de | bn=leuk | vn=Ik
+3F.194	Na een korte onderbreking heeft hij zijn functie in het instituut hervat. | O=hij | WG=heeft hervat | zn=onderbreking,functie,instituut | lw=een,het | bn=korte | vn=hij,zijn
+3F.195	Deze voorlichting gebeurt meestal door de organisatie en niet door de uitvoerende artsen en verpleegkundigen. | O=Deze voorlichting | WG=gebeurt | zn=voorlichting,organisatie,artsen,verpleegkundigen | lw=de,de | bn=uitvoerende | vn=Deze
+3F.196	Bernini heeft in het bouwwerk diverse verwijzingen naar zijn opdrachtgever gemaakt. | O=Bernini | WG=heeft gemaakt | zn=Bernini,bouwwerk,verwijzingen,opdrachtgever | lw=het | bn=diverse | vn=zijn
+3F.197	Het gerucht verspreidde zich als een lopend vuurtje door de school. | O=Het gerucht | WG=verspreidde zich | zn=gerucht,vuurtje,school | lw=Het,een,de | bn=lopend | vn=zich
+3F.198	Hoe noemt men een inwoner van de Italiaanse stad Parma? | O=men | WG=noemt | zn=inwoner,stad,Parma | lw=een,de | bn=Italiaanse | vn=men
+3F.199	Ik kon mij de aankoop van een nieuwe auto niet veroorloven. | O=Ik | WG=kon veroorloven | zn=aankoop,auto | lw=de,een | bn=nieuwe | vn=Ik,mij
+3F.200	Hij zond haar een paar bloemen met een mooie kaart erbij. | O=Hij | WG=zond | zn=paar,bloemen,kaart | lw=een,een | bn=mooie | vn=Hij,haar
+3F.201	Voorts zag men een zwarte schijf met enkele nummers erop. | O=men | WG=zag | zn=schijf,nummers | lw=een | bn=zwarte | vn=men
+3F.202	Hoe noemt men de spreiding en verdeling van bepaalde functies over een aantal personen of instellingen? | O=men | WG=noemt | zn=spreiding,verdeling,functies,aantal,personen,instellingen | lw=de,een | bn=bepaalde | vn=men
+3F.203	Die regelt de verhouding tussen het machtige Servië en kleine buur Montenegro. | O=Die | WG=regelt | zn=verhouding,Servië,buur,Montenegro | lw=de,het | bn=machtige,kleine | vn=Die
+3F.204	Ook had Amerika al een Turks-Pakistaans verdrag gesloten met dezelfde doelstelling. | O=Amerika | WG=had gesloten | zn=Amerika,verdrag,doelstelling | lw=een | bn=Turks-Pakistaans | vn=dezelfde
+3F.205	Hoe noemt men een bekken voor urine en ontlasting bedoeld voor een liggende patiënt? | O=men | WG=noemt | zn=bekken,urine,ontlasting,patiënt | lw=een,een | bn=liggende | vn=men
+3F.206	De film en de bijpassende soundtrack zal Prince zijn internationale doorbraak tot superster geven. | O=De film en de bijpassende soundtrack | WG=zal geven | zn=film,soundtrack,Prince,doorbraak,superster | lw=De,de | bn=bijpassende,internationale | vn=zijn
+3F.207	Voor de hertog begaf hij zich zelfs op het diplomatieke pad naar Spanje en Portugal. | O=hij | WG=begaf zich | zn=hertog,pad,Spanje,Portugal | lw=de,het | bn=diplomatieke | vn=hij,zich
+3F.208	Deze winkel heeft de beste keuze in hoeden van de stad. | O=Deze winkel | WG=heeft | zn=winkel,keuze,hoeden,stad | lw=de,de | bn=beste | vn=Deze
+3F.209	Boogerd zelf voelde na een korte rustperiode wel weer kruit in zijn kuiten. | O=Boogerd zelf | WG=voelde | zn=Boogerd,rustperiode,kruit,kuiten | lw=een | bn=korte | vn=zijn
+3F.210	In het centrum van deze stad vindt men ook enkele muurschilderingen van bekende stripfiguren. | O=men | WG=vindt | zn=centrum,stad,muurschilderingen,stripfiguren | lw=het | bn=bekende | vn=deze,men
+3F.211	Elke geurende bloem vertelt ons de geheimen van het universum. | O=Elke geurende bloem | WG=vertelt | zn=bloem,geheimen,universum | lw=de,het | bn=geurende | vn=Elke,ons
+3F.212	Dit artikel geeft een beknopt overzicht van de geschiedenis van Duitsland. | O=Dit artikel | WG=geeft | zn=artikel,overzicht,geschiedenis,Duitsland | lw=een,de | bn=beknopt | vn=Dit
+3F.213	Vanuit de toren krijgt men een panoramisch zicht over Hasselt. | O=men | WG=krijgt | zn=toren,zicht,Hasselt | lw=de,een | bn=panoramisch | vn=men
+3F.214	Hoe noemt men dieren en mensen met een totaal gebrek aan het pigment melanine? | O=men | WG=noemt | zn=dieren,mensen,gebrek,pigment,melanine | lw=een,het | bn=totaal | vn=men
+3F.215	Zij vormden een buffer in het constante strijdgewoel tussen de Germanen en de Kelten. | O=Zij | WG=vormden | zn=buffer,strijdgewoel,Germanen,Kelten | lw=een,het,de,de | bn=constante | vn=Zij
+3F.216	Welke Zweedse diplomaat had een liefdesverhouding met de Franse koningin Marie-Antoinette? | O=Welke Zweedse diplomaat | WG=had | zn=diplomaat,liefdesverhouding,koningin,Marie-Antoinette | lw=een,de | bn=Zweedse,Franse | vn=Welke
+3F.217	Daar maken ze een grote zaak van en met succes. | WG=maken | zn=zaak,succes | lw=een | bn=grote | vn=ze
+3F.218	De verspreiding van deze foto door de jaren heen heeft voor een enorme bekendheid gezorgd. | WG=heeft gezorgd | zn=verspreiding,foto,jaren,bekendheid | lw=De,de,een | bn=enorme | vn=deze
+3F.219	In welke Italiaanse stad ligt één van de oudste universiteiten ter wereld? | WG=ligt | zn=stad,universiteiten,wereld | lw=de | bn=Italiaanse,oudste | vn=welke
+3F.220	Iets in zijn gezicht herinnerde mij aan een oude vriend van mij. | WG=herinnerde | zn=gezicht,vriend | lw=een | bn=oude | vn=Iets,zijn,mij,mij
+3F.221	Welke Duitse dichter uit de negentiende eeuw schreef vele gedichten in het Middel-Nederlands? | WG=schreef | zn=dichter,eeuw,gedichten,Middel-Nederlands | lw=de,het | bn=Duitse,negentiende | vn=Welke
+3F.222	Ik heb er de beste avonden van mijn leven doorgebracht! | WG=heb doorgebracht | zn=avonden,leven | lw=de | bn=beste | vn=Ik,mijn
+3F.223	Daarover moeten vervolgens de bevoegde parlementaire commissies en daarna het parlement zelf zich uitspreken. | WG=moeten zich uitspreken | zn=commissies,parlement | lw=de,het | bn=bevoegde,parlementaire | vn=zich
+3F.224	Een jaar daarvoor had de Amerikaanse vereniging van psychologen het aan de leden gevraagd. | WG=had gevraagd | zn=jaar,vereniging,psychologen,leden | lw=Een,de,de | bn=Amerikaanse | vn=het
+3F.225	De meeste gerenommeerde universiteiten van Japan bevinden zich in Tokio. | WG=bevinden zich | zn=universiteiten,Japan,Tokio | lw=De | bn=gerenommeerde | vn=zich
