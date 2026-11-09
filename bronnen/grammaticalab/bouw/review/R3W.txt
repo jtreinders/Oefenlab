@@ -1,0 +1,100 @@
+R3W.1	Heb je het al aan Tom laten zien? | O=je | WG=Heb laten zien | zn=Tom | vn=je,het
+R3W.2	Hij zou voor de Europese Commissie moeten werken. | O=Hij | WG=zou moeten werken | zn=Europese,Commissie | lw=de | vn=Hij
+R3W.3	Zou je mij misschien een beetje kunnen helpen? | O=je | WG=Zou kunnen helpen | zn=beetje | lw=een | vn=je,mij
+R3W.4	Je zou ook naar de film moeten kijken. | O=Je | WG=zou moeten kijken | LV=∅ | MV=∅ | zn=film | lw=de | vn=Je
+R3W.5	Zonder dat boek zou ik niet kunnen leren. | O=ik | WG=zou kunnen leren | LV=∅ | MV=∅ | zn=boek
+R3W.6	Ik hou meer van jou dan van wat dan ook. | O=Ik | WG=hou | LV=∅ | MV=∅
+R3W.7	Vind je het belangrijk wat andere mensen over ons denken? | O=je | WG=Vind | zn=mensen
+R3W.8	Ik kan het werk van een jaar niet in drie weken doen. | O=Ik | WG=kan doen | zn=werk,jaar,weken | lw=het,een | vn=Ik
+R3W.9	Zonder jouw hulp had ik dat niet kunnen doen. | O=ik | WG=had kunnen doen | LV=dat | MV=∅ | zn=hulp
+R3W.10	We kunnen altijd na het eten in je kamer praten. | O=We | WG=kunnen praten | LV=∅ | MV=∅ | vn=We,je
+R3W.11	Je gaat toch niet nu alles laten liggen? | O=Je | WG=gaat laten liggen | vn=Je,alles
+R3W.12	Waarom ga je niet naar boven en een beetje liggen? | O=je | WG=ga liggen | zn=beetje | lw=een | vn=je
+R3W.13	Ik kan vanwege mijn werk niet vaak naar Algiers komen. | O=Ik | WG=kan komen | LV=∅ | MV=∅ | zn=werk,Algiers | vn=Ik,mijn
+R3W.14	Ik ga nog steeds elk jaar met Kerstmis naar Australië. | O=Ik | WG=ga | LV=∅ | MV=∅ | zn=jaar,Kerstmis,Australië | vn=Ik,elk
+R3W.15	Kansas ligt precies in het midden van de Verenigde Staten. | O=Kansas | WG=ligt | zn=Kansas,midden,Verenigde,Staten | lw=het,de
+R3W.16	We hebben hem al in geen tien jaar meer gezien. | O=We | WG=hebben gezien | LV=hem | MV=∅ | zn=jaar
+R3W.17	Ik zal nooit vergeten wat jullie voor mijn familie gedaan hebben. | O=Ik | WG=zal vergeten | zn=familie
+R3W.18	Tokio heeft meer inwoners dan elke andere stad in Japan. | O=Tokio | WG=heeft | zn=Tokio,inwoners,stad,Japan | vn=elke
+R3W.19	Ik geloof niets van wat de mensen over haar vertellen. | O=Ik | WG=geloof | zn=mensen | lw=de
+R3W.20	Ze hebben zich niet aan hun woord gehouden. | O=Ze | WG=hebben zich gehouden | LV=∅ | zn=woord | vn=Ze,zich,hun
+R3W.21	Ik zou ooit op een dag in Europa willen wonen. | O=Ik | WG=zou willen wonen | LV=∅ | MV=∅ | zn=dag,Europa | lw=een | vn=Ik
+R3W.22	Jullie zullen daar iedere dag aan moeten werken. | O=Jullie | WG=zullen moeten werken | LV=∅ | zn=dag | vn=Jullie,iedere
+R3W.23	Ik heb hem na de vorige zondag niet meer gezien. | O=Ik | WG=heb gezien | LV=hem | MV=∅ | zn=zondag | lw=de | vn=Ik,hem
+R3W.24	Ze liet hem hoe dan ook niet in de kamer komen. | O=Ze | WG=liet | zn=kamer | lw=de | vn=Ze,hem
+R3W.25	Ik kan Bill en zijn broer nooit uit elkaar houden. | O=Ik | WG=kan houden | LV=Bill en zijn broer | MV=∅ | zn=Bill,broer | vn=Ik,zijn,elkaar
+R3W.26	Ik heb de laatste tijd niet goed kunnen slapen. | O=Ik | WG=heb kunnen slapen | zn=tijd | lw=de | vn=Ik
+R3W.27	Ze zou de raad van haar moeder in acht moeten nemen. | O=Ze | WG=zou moeten nemen | zn=raad,moeder | lw=de | vn=Ze,haar
+R3W.28	U moet niet naar buiten gaan in dit slechte weer. | O=U | WG=moet gaan | LV=∅ | MV=∅ | zn=weer | bn=slechte | vn=U,dit
+R3W.29	Ik kan nog steeds het gezicht van mijn moeder zien. | O=Ik | WG=kan zien | zn=gezicht,moeder | lw=het | vn=Ik,mijn
+R3W.30	Je moet niet alles geloven wat de mensen je vertellen. | O=Je | WG=moet geloven | zn=mensen | lw=de
+R3W.31	Tom kent het verschil niet tussen een Japanner en een Chinees. | O=Tom | WG=kent | LV=het verschil | MV=∅ | zn=Tom,verschil,Japanner,Chinees | lw=het,een,een
+R3W.32	Zijn huis is gelegen in het midden van een park. | O=Zijn huis | WG=is gelegen | LV=∅ | MV=∅ | zn=huis,midden,park | lw=het,een | vn=Zijn
+R3W.33	Hij kon op geen enkele manier naar dat feest gaan. | O=Hij | WG=kon gaan | LV=∅ | MV=∅ | zn=manier,feest
+R3W.34	Ik houd het al een week helemaal zonder internet uit. | O=Ik | WG=houd uit | zn=week,internet | lw=een | vn=Ik,het
+R3W.35	Je vindt de winkel tussen een bank en een school. | O=Je | WG=vindt | zn=winkel,bank,school | lw=de,een,een | vn=Je
+R3W.36	Reis je liever met de bus of met de trein? | O=je | WG=Reis | LV=∅ | MV=∅ | zn=bus,trein | lw=de,de | vn=je
+R3W.37	Tom woont in een kleine stad niet ver van Boston. | O=Tom | WG=woont | LV=∅ | MV=∅ | zn=Tom,stad,Boston | lw=een
+R3W.38	Ik ben met de trein van Arnhem naar Keulen gegaan. | O=Ik | WG=ben gegaan | LV=∅ | MV=∅ | zn=trein,Arnhem,Keulen | lw=de | vn=Ik
+R3W.39	Ik zou niet graag in jouw schoenen willen staan. | O=Ik | WG=zou willen staan | LV=∅ | MV=∅ | zn=schoenen | vn=Ik,jouw
+R3W.40	Mijn school ligt op ongeveer tien minuten van het station. | O=Mijn school | WG=ligt | LV=∅ | MV=∅ | zn=school,minuten,station | lw=het | vn=Mijn
+R3W.41	Ik heb in mijn hele leven nog nooit zo hard gewerkt. | O=Ik | WG=heb gewerkt | LV=∅ | MV=∅ | zn=leven | vn=Ik,mijn
+R3W.42	Hun financiële problemen begonnen in de tweede helft van het jaar. | O=Hun financiële problemen | WG=begonnen | LV=∅ | MV=∅ | zn=problemen,helft,jaar | lw=de,het | vn=Hun
+R3W.43	Tom kent de hoofdstad van elke staat in de Verenigde Staten. | O=Tom | WG=kent | zn=Tom,hoofdstad,staat,Verenigde,Staten | lw=de,de | vn=elke
+R3W.44	Zou je liever met de bus of met de trein reizen? | O=je | WG=Zou reizen | LV=∅ | MV=∅ | zn=bus,trein | lw=de,de | vn=je
+R3W.45	Heeft u al eens een boek in het Frans gelezen? | O=u | WG=Heeft gelezen | zn=boek,Frans | lw=een,het | vn=u
+R3W.46	Met haar wil ik naar het einde van de wereld reizen. | O=ik | WG=wil reizen | LV=∅ | MV=∅ | zn=einde,wereld | lw=het,de | vn=haar,ik
+R3W.47	Laten we een foto van ons nemen met de zee op de achtergrond. | O=we | WG=Laten nemen | zn=foto,zee,achtergrond | lw=een,de,de | vn=we,ons
+R3W.48	Ik heb het boek van het begin tot het einde gelezen. | O=Ik | WG=heb gelezen | zn=boek,begin,einde | lw=het,het,het | vn=Ik
+R3W.49	We hebben de heer Grey voorzitter van de commissie gemaakt. | O=We | WG=hebben gemaakt | zn=heer,Grey,voorzitter,commissie | lw=de,de | vn=We
+R3W.50	Kunt u me later nog een koffie brengen voor mijn zus? | O=u | WG=Kunt brengen | zn=koffie,zus | lw=een | vn=u,me,mijn
+R3W.51	Mijn zus gaat vaak met de bus van Nijmegen naar Kleef. | O=Mijn zus | WG=gaat | LV=∅ | MV=∅ | zn=zus,bus,Nijmegen,Kleef | lw=de | vn=Mijn
+R3W.52	Nu begrijp ik waarom ze jullie minder geld willen geven! | O=ik | WG=begrijp | zn=geld | vn=ik,ze,jullie
+R3W.53	De volgende keer ga ik er met de fiets heen. | O=ik | WG=ga | LV=∅ | MV=∅ | zn=keer,fiets | lw=De,de | vn=ik
+R3W.54	Mijn huis staat aan de andere kant van deze brug. | O=Mijn huis | WG=staat | LV=∅ | zn=huis,kant,brug | lw=de | vn=Mijn,deze
+R3W.55	Ik zou graag een boek willen lezen over de geschiedenis van het lachen. | O=Ik | WG=zou willen lezen | LV=een boek | MV=∅ | vn=Ik
+R3W.56	Zijn huis staat aan de andere kant van de brug. | O=Zijn huis | WG=staat | LV=∅ | zn=huis,kant,brug | lw=de,de | vn=Zijn
+R3W.57	Hoe ben je in het bezit geraakt van zoveel geld? | O=je | WG=ben geraakt | LV=∅ | MV=∅ | zn=bezit,geld | lw=het | vn=je
+R3W.58	Je kunt maar beter een tijdje gaan slapen. | O=Je | WG=kunt gaan slapen | LV=∅ | MV=∅ | zn=tijdje | lw=een | vn=Je
+R3W.59	Wij hebben wat nieuwe producten die wij aan jou willen tonen. | O=Wij | WG=hebben | zn=producten | bn=nieuwe
+R3W.60	Hij schreef een boek over de vrouw van zijn dromen. | O=Hij | WG=schreef | zn=boek,vrouw,dromen | lw=een,de | vn=Hij,zijn
+R3W.61	We kijken iedere avond naar het nieuws op de televisie. | O=We | WG=kijken | LV=∅ | MV=∅ | zn=avond,nieuws,televisie | lw=het,de | vn=We,iedere
+R3W.62	Ik geniet van het eten van veel verschillende soorten voedsel. | O=Ik | WG=geniet | bn=verschillende | vn=Ik
+R3W.63	Ik koop bijna al het voedsel dat we hier eten. | O=Ik | WG=koop | zn=voedsel | lw=het
+R3W.64	Hij schreef dat boek op de leeftijd van twintig jaar. | O=Hij | WG=schreef | zn=boek,leeftijd,jaar | lw=de
+R3W.65	Ik heb hem elke maand een keer geschreven gedurende bijna twintig jaar. | O=Ik | WG=heb geschreven | zn=maand,keer,jaar | lw=een | vn=Ik,hem,elke
+R3W.66	Zaterdag zijn we naar de film geweest en daarna naar het restaurant. | O=we | WG=zijn geweest | LV=∅ | MV=∅ | zn=Zaterdag,film,restaurant | lw=de,het | vn=we
+R3W.67	De aarde draait één keer per jaar rond de zon. | O=De aarde | WG=draait | LV=∅ | MV=∅ | zn=aarde,keer,jaar,zon | lw=De,de
+R3W.68	Zijn woning bevindt zich aan de andere kant van onze straat. | O=Zijn woning | WG=bevindt zich | LV=∅ | zn=woning,kant,straat | lw=de | vn=Zijn,zich,onze
+R3W.69	Onze school bevindt zich in het zuiden van de stad. | O=Onze school | WG=bevindt zich | LV=∅ | MV=∅ | zn=school,zuiden,stad | lw=het,de | vn=Onze,zich
+R3W.70	Waarom gaan we voor de verandering niet eens uit eten? | O=we | WG=gaan eten | LV=∅ | zn=verandering | lw=de | vn=we
+R3W.71	De reis duurt twee dagen met de trein en twee uur met het vliegtuig. | O=De reis | WG=duurt | LV=∅ | MV=∅ | zn=reis,dagen,trein,uur,vliegtuig | lw=De,de,het
+R3W.72	Ik ben tot nu toe nog nooit in een vliegtuig geweest. | O=Ik | WG=ben geweest | LV=∅ | MV=∅ | zn=vliegtuig | lw=een | vn=Ik
+R3W.73	Waarom ga je voor de verandering niet eens met mij uit eten? | O=je | WG=ga eten | LV=∅ | zn=verandering | lw=de | vn=je,mij
+R3W.74	Ik reis liever met de trein dan met het vliegtuig. | O=Ik | WG=reis | LV=∅ | MV=∅ | zn=trein,vliegtuig | lw=de,het | vn=Ik
+R3W.75	Ik geef de bloemen in de tuin elke dag water. | O=Ik | WG=geef | zn=bloemen,tuin,dag,water | lw=de,de | vn=Ik,elke
+R3W.76	We gingen uit eten en daarna naar een concert van Lady Gaga. | O=We | WG=gingen | zn=concert,Lady,Gaga | lw=een | vn=We
+R3W.77	Mijn zus rijdt vaak met de bus van Nijmegen naar Kleef. | O=Mijn zus | WG=rijdt | LV=∅ | MV=∅ | zn=zus,bus,Nijmegen,Kleef | lw=de | vn=Mijn
+R3W.78	Ik woon in een stad in de buurt van Boston. | O=Ik | WG=woon | LV=∅ | MV=∅ | zn=stad,buurt,Boston | lw=een,de | vn=Ik
+R3W.79	Ik kon me de naam van die plek niet meer herinneren. | O=Ik | WG=kon herinneren | zn=naam,plek | lw=de | vn=Ik,me,die
+R3W.80	Waarom herinneren we ons de eerste jaren van ons leven niet? | O=we | WG=herinneren | zn=jaren,leven | lw=de | vn=we,ons,ons
+R3W.81	Kan je naar de andere kant van de rivier zwemmen? | O=je | WG=Kan zwemmen | LV=∅ | MV=∅ | zn=kant,rivier | lw=de,de | vn=je
+R3W.82	Hij kan sneller zwemmen dan elke andere jongen in zijn klas. | O=Hij | WG=kan zwemmen | zn=jongen,klas | vn=Hij,elke,zijn
+R3W.83	Europese talen hebben veel woorden uit het Latijn en Grieks. | O=Europese talen | WG=hebben | zn=talen,woorden,Latijn,Grieks | lw=het | bn=Europese
+R3W.84	Vroeger gingen we minstens een keer per maand naar Boston. | O=we | WG=gingen | LV=∅ | MV=∅ | zn=keer,maand,Boston | lw=een | vn=we
+R3W.85	Mijn zus en mijn broer zitten allebei op de universiteit. | O=Mijn zus en mijn broer | WG=zitten | zn=zus,broer,universiteit | lw=de | vn=Mijn,mijn,allebei
+R3W.86	Kun je me een voorbeeld geven van een dubbele standaard. | O=je | WG=Kun geven | zn=voorbeeld | lw=een,een | vn=je,me
+R3W.87	Door de vele regen was hun vakantie letterlijk in het water gevallen. | O=hun vakantie | WG=was gevallen | LV=∅ | MV=∅ | zn=regen,vakantie,water | lw=de,het | vn=hun
+R3W.88	Hij schrijft zijn ouders in ieder geval minstens een brief per maand. | O=Hij | WG=schrijft | zn=ouders,geval,brief,maand | lw=een | vn=Hij,zijn,ieder
+R3W.89	Vroeger reden ze naar de Haven van Nagoya voor het weekend. | O=ze | WG=reden | LV=∅ | zn=Haven,Nagoya,weekend | lw=de,het | vn=ze
+R3W.90	Vandaag voel ik me veel beter in vergelijking met gisteren. | O=ik | WG=voel | zn=vergelijking | vn=ik,me
+R3W.91	De jongens mochten van hun moeder niet naar dat soort muziek luisteren. | O=De jongens | WG=mochten luisteren | zn=jongens,moeder,soort,muziek | lw=De
+R3W.92	Iraniërs wijzen naar de Verenigde Staten als het Rijk van Satan. | O=Iraniërs | WG=wijzen | zn=Iraniërs,Verenigde,Staten,Rijk,Satan | lw=de,het
+R3W.93	Onlangs ging ik vissen voor de eerste keer in mijn leven. | O=ik | WG=ging vissen | LV=∅ | zn=keer,leven | lw=de | vn=ik,mijn
+R3W.94	Deze strijd heeft geleid tot het ontslag van de voorzitter. | O=Deze strijd | WG=heeft geleid | LV=∅ | MV=∅ | zn=strijd,ontslag,voorzitter | lw=het,de | vn=Deze
+R3W.95	Ik zou dat een geheim hebben moeten laten. | O=Ik | WG=zou hebben moeten laten | zn=geheim | lw=een
+R3W.96	Heb jij nog herinneringen aan je tijd op de universiteit? | O=jij | WG=Heb | zn=herinneringen,tijd,universiteit | lw=de | vn=jij,je
+R3W.97	Tot onze verrassing kwam Tom met Mary naar ons feestje. | O=Tom | WG=kwam | LV=∅ | MV=∅ | zn=verrassing,Tom,Mary,feestje | vn=onze,ons
+R3W.98	Hij heeft zich snel aan de nieuwe situatie aangepast. | O=Hij | WG=heeft zich aangepast | LV=∅ | zn=situatie | lw=de | vn=Hij,zich
+R3W.99	We hebben gegeten met twee Amerikanen en twee Duitse vrouwen. | O=We | WG=hebben gegeten | zn=Amerikanen,vrouwen | bn=Duitse | vn=We
+R3W.100	Wat voor een invloed heeft de volle maan op jou? | O=de volle maan | WG=heeft | zn=invloed,maan | lw=een,de | bn=volle

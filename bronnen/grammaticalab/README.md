@@ -23,12 +23,13 @@ node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
 2. **Filters** (`bouw/kandidaten.py`): alleen enkelvoudige zinnen; per onderwerp wordt een zin
    weggelaten als de ontleding foutgevoelig is (er-zinnen, te + werkwoord, koppelwerkwoorden,
    vaste uitdrukkingen, omzettingen als *de kamer uit*, voorzetsels in onderwerp of lijdend voorwerp,
-   tijdsbepalingen, rangtelwoorden en graadwoorden als bijvoeglijk naamwoord, enzovoort).
+   tijdsbepalingen, rangtelwoorden en graadwoorden als bijvoeglijk naamwoord, een verborgen bijzin
+   of tweede hoofdzin, enzovoort).
    Ook een inhoudsfilter (geweld, ziekte, politiek, religie, alcohol, relaties, scheldwoorden).
    Eigen niveau-indeling: 1F kort en eenvoudig, 2F vragen/inversie/meer werkwoorden, 3F lang.
-3. **Nagekeken** (`bouw/review/`): Claude heeft (stand 9-11-2026) 1.960 zinnen met hun ontleding gelezen, in twee rondes
+3. **Nagekeken** (`bouw/review/`): Claude heeft (stand 9-11-2026) 2.160 zinnen met hun ontleding gelezen, in drie rondes
    (`review/*.txt`) en per zin een oordeel gegeven in `review/oordeel.txt`
-   (`x` = weg, `-lv` = alleen dat onderwerp weg). Ruim 1.300 zinnen bleven over. Alleen deze komen in Oefenen. Nieuwe rondes maak je met `nieuwe_ronde.py`.
+   (`x` = weg, `-lv` = alleen dat onderwerp weg). Ruim 1.500 zinnen bleven over. Alleen deze komen in Oefenen. Nieuwe rondes maak je met `nieuwe_ronde.py`.
 4. **Vrij proberen** krijgt daarnaast per niveau ruim 3.500 zinnen die de filters doorkomen maar niet
    één voor één zijn gelezen (veld `n` ontbreekt). In steekproeven zat daarin ongeveer 1 fout op 15 à 20.
    De app toont het label *nog niet nagekeken* en een meldknop.

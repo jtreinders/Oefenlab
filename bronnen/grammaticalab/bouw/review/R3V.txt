@@ -1,0 +1,100 @@
+R3V.1	Tom en Mary hebben dit niet allemaal alleen kunnen doen. | O=Tom en Mary | WG=hebben kunnen doen | LV=dit | MV=∅ | zn=Tom,Mary | vn=dit
+R3V.2	Zonder jou had ik het niet kunnen doen. | O=ik | WG=had kunnen doen | LV=het | MV=∅ | vn=jou,ik,het
+R3V.3	Je kunt niet altijd je hand boven zijn hoofd houden. | O=Je | WG=kunt houden | LV=je hand | MV=∅ | zn=hand,hoofd | vn=Je,je,zijn
+R3V.4	Wat zou ik toch moeten beginnen zonder jou? | O=ik | WG=zou moeten beginnen | LV=Wat | MV=∅
+R3V.5	Ik heb dat boek altijd al willen lezen. | O=Ik | WG=heb willen lezen | LV=dat boek | MV=∅ | zn=boek
+R3V.6	Ik zal je volgen tot het einde van de wereld. | O=Ik | WG=zal volgen | LV=je | MV=∅ | zn=einde,wereld | lw=het,de | vn=Ik,je
+R3V.7	In elk geval heb ik hem hier nog nooit gezien. | O=ik | WG=heb gezien | LV=hem | MV=∅ | zn=geval | vn=elk,ik,hem
+R3V.8	Ik heb nog nooit zoveel mensen op één plek gezien. | O=Ik | WG=heb gezien | LV=zoveel mensen | MV=∅ | zn=mensen,plek | vn=Ik
+R3V.9	Je zou dit woord eens op moeten zoeken. | O=Je | WG=zou op moeten zoeken | LV=dit woord | MV=∅ | zn=woord | vn=Je,dit
+R3V.10	Ik zou vandaag waarschijnlijk niets anders moeten kopen. | O=Ik | WG=zou moeten kopen | LV=niets | MV=∅ | vn=Ik,niets
+R3V.11	Jij had me eerder van het probleem vertellen moeten. | O=Jij | WG=had vertellen moeten | LV=me | MV=∅ | zn=probleem | lw=het | vn=Jij,me
+R3V.12	Je had me eerder moeten vertellen over het probleem. | O=Je | WG=had moeten vertellen | LV=me | MV=∅ | zn=probleem | lw=het | vn=Je,me
+R3V.13	Ik zou graag boeken willen lezen over de Beatles. | O=Ik | WG=zou willen lezen | LV=boeken | MV=∅ | zn=boeken,Beatles | lw=de | vn=Ik
+R3V.14	Ik zie het leven door het licht van jouw ogen. | O=Ik | WG=zie | LV=het leven | MV=∅ | zn=leven,licht,ogen | lw=het,het | vn=Ik,jouw
+R3V.15	Ik kan hem en zijn broer niet uit elkaar houden. | O=Ik | WG=kan houden | LV=hem en zijn broer | MV=∅ | zn=broer | vn=Ik,hem,zijn,elkaar
+R3V.16	Ik zou iets moeten eten voor het schrijven. | O=Ik | WG=zou moeten eten | LV=iets | vn=Ik,iets
+R3V.17	Zou je me even met rust kunnen laten? | O=je | WG=Zou kunnen laten | LV=me | MV=∅ | zn=rust | vn=je,me
+R3V.18	U zou ze tegen het einde van de week moeten ontvangen. | O=U | WG=zou moeten ontvangen | LV=ze | MV=∅ | zn=einde,week | lw=het,de | vn=U,ze
+R3V.19	Je zou ze tegen het einde van de week moeten ontvangen. | O=Je | WG=zou moeten ontvangen | LV=ze | MV=∅ | zn=einde,week | lw=het,de | vn=Je,ze
+R3V.20	Gedurende de week lees ik het nieuws in het Frans. | O=ik | WG=lees | LV=het nieuws | MV=∅ | zn=week,nieuws,Frans | lw=de,het,het | vn=ik
+R3V.21	Zonder het licht van de zon konden we niets zien. | O=we | WG=konden zien | LV=niets | MV=∅ | zn=licht,zon | lw=het,de | vn=we,niets
+R3V.22	Je zou niet achter mensen hun rug moeten praten. | O=Je | WG=zou moeten praten | LV=hun rug | MV=∅ | zn=mensen,rug | vn=Je,hun
+R3V.23	Waar kan ik de bus naar het station van Tokio nemen? | O=ik | WG=kan nemen | LV=de bus | MV=∅ | zn=bus,station,Tokio | lw=de,het | vn=ik
+R3V.24	De Cardinals hebben nog maar één keer de Super Bowl bereikt. | O=De Cardinals | WG=hebben bereikt | LV=de Super Bowl | MV=∅ | zn=Cardinals,keer,Super,Bowl | lw=De,de
+R3V.25	De burgers kiezen de burgemeester voor een periode van vier jaar. | O=De burgers | WG=kiezen | LV=de burgemeester | zn=burgers,burgemeester,periode,jaar | lw=De,de,een
+R3V.26	Hij heeft dat gedaan voor het goed van de maatschappij. | O=Hij | WG=heeft gedaan | LV=dat | lw=het,de
+R3V.27	Die dag op het strand zag ik haar met mijn eigen ogen. | O=ik | WG=zag | LV=haar | MV=∅ | zn=dag,strand,ogen | lw=het | vn=Die,ik,haar,mijn
+R3V.28	Ik kon mijn vader niet vinden in het huis of in de tuin. | O=Ik | WG=kon vinden | LV=mijn vader | MV=∅ | zn=vader,huis,tuin | lw=het,de | vn=Ik,mijn
+R3V.29	Dat kan hij niet in zijn eentje gedaan hebben. | O=hij | WG=kan gedaan hebben | LV=Dat | MV=∅
+R3V.30	Ik laat je hier niet helemaal in je eentje achter. | O=Ik | WG=laat achter | LV=je | MV=∅ | vn=Ik,je,je
+R3V.31	Tegenwoordig kan niemand zich een leven zonder televisie voorstellen. | O=niemand | WG=kan zich voorstellen | LV=een leven | MV=∅ | zn=leven,televisie | lw=een | vn=niemand,zich
+R3V.32	Je zou dat in je eentje moeten proberen. | O=Je | WG=zou moeten proberen | LV=dat | MV=∅
+R3V.33	Ik zou graag een verzoek in willen dienen. | O=Ik | WG=zou willen dienen | LV=een verzoek | MV=∅ | lw=een | vn=Ik
+R3V.34	Voor de eerste keer in zijn leven las Yuka een Engels boek uit. | O=Yuka | WG=las uit | LV=een Engels boek | lw=de,een | vn=zijn
+R3V.35	Ik zie een vrouw en twee honden in de auto. | O=Ik | WG=zie | LV=een vrouw en twee honden | MV=∅ | zn=vrouw,honden,auto | lw=een,de | vn=Ik
+R3V.36	Ik zou graag iets met u willen bespreken. | O=Ik | WG=zou willen bespreken | LV=iets | MV=∅ | vn=Ik,iets,u
+R3V.37	Ik heb tot nu toe meer dan negen landen bezocht. | O=Ik | WG=heb bezocht | LV=meer dan negen landen | MV=∅ | zn=landen | vn=Ik
+R3V.38	Voor de eerste keer in mijn leven heb ik Rome bezocht. | O=ik | WG=heb bezocht | LV=Rome | zn=keer,leven,Rome | lw=de | vn=mijn,ik
+R3V.39	Wat dacht je van een hotel midden op de oceaan? | O=je | WG=dacht | LV=Wat | MV=∅ | zn=hotel,oceaan | lw=een,de
+R3V.40	Van de ene op de andere dag heb ik al mijn geld uitgegeven. | O=ik | WG=heb uitgegeven | LV=mijn geld | MV=∅ | vn=ene,ik,mijn
+R3V.41	In dit café heb ik mijn vrouw voor het eerst ontmoet. | O=ik | WG=heb ontmoet | LV=mijn vrouw | zn=café,vrouw | lw=het | vn=dit,ik,mijn
+R3V.42	We kennen de smaak niet van het eten van de arme. | O=We | WG=kennen | LV=de smaak | MV=∅ | vn=We
+R3V.43	We zullen dat bedrag betalen tegen dertig juni ten laatste. | O=We | WG=zullen betalen | LV=dat bedrag | MV=∅ | zn=bedrag,juni
+R3V.44	We geven de voorkeur aan een hotel in de buurt van het vliegveld. | O=We | WG=geven | LV=de voorkeur | zn=voorkeur,hotel,buurt,vliegveld | lw=de,een,de,het | vn=We
+R3V.45	Deze winkel verkoopt kleding en schoenen voor zowel mannen als vrouwen. | O=Deze winkel | WG=verkoopt | LV=kleding en schoenen | zn=winkel,kleding,schoenen,mannen,vrouwen | vn=Deze
+R3V.46	Zou je de poort voor me kunnen openen? | O=je | WG=Zou kunnen openen | LV=de poort | zn=poort | lw=de | vn=je,me
+R3V.47	Ik heb hem gefeliciteerd met de geboorte van zijn zoon. | O=Ik | WG=heb gefeliciteerd | LV=hem | MV=∅ | zn=geboorte,zoon | lw=de | vn=Ik,hem,zijn
+R3V.48	Zonder haar hulp zou u het nooit gered hebben. | O=u | WG=zou gered hebben | LV=het | MV=∅ | zn=hulp | vn=haar,u,het
+R3V.49	Ik heb zijn roman niet gelezen en mijn broer ook niet. | O=Ik | WG=heb gelezen | LV=zijn roman | MV=∅ | zn=roman,broer | vn=Ik,zijn,mijn
+R3V.50	Hij heeft zijn vriend gered met gevaar voor eigen leven. | O=Hij | WG=heeft gered | LV=zijn vriend | zn=vriend,gevaar,leven | vn=Hij,zijn
+R3V.51	Ik moet mijn sleutel wel onderweg hebben verloren. | O=Ik | WG=moet hebben verloren | LV=mijn sleutel | MV=∅ | zn=sleutel | vn=Ik,mijn
+R3V.52	We zullen de deur niet zonder sleutel kunnen openen. | O=We | WG=zullen kunnen openen | LV=de deur | MV=∅ | zn=deur,sleutel | lw=de | vn=We
+R3V.53	Hij zou uw belangstelling daarvoor misschien niet moeten hebben genoemd. | O=Hij | WG=zou moeten hebben genoemd | LV=uw belangstelling | MV=∅ | zn=belangstelling | vn=Hij,uw
+R3V.54	Ik kocht dit boek in een winkel op Park Street. | O=Ik | WG=kocht | LV=dit boek | MV=∅ | zn=boek,winkel,Park,Street | lw=een | vn=Ik,dit
+R3V.55	Hoe dan ook zou ik jullie willen bedanken. | O=ik | WG=zou willen bedanken | LV=jullie | MV=∅ | vn=ik,jullie
+R3V.56	Ik zou jullie nogmaals willen bedanken voor alles. | O=Ik | WG=zou willen bedanken | LV=jullie | vn=Ik,jullie,alles
+R3V.57	Ik heb altijd al een andere planeet willen bezoeken. | O=Ik | WG=heb willen bezoeken | LV=een andere planeet | MV=∅ | zn=planeet | lw=een | vn=Ik
+R3V.58	Ik laat de dingen niet graag aan het toeval over. | O=Ik | WG=laat over | LV=de dingen | zn=dingen,toeval | lw=de,het | vn=Ik
+R3V.59	Mijn moeder kocht vorige zondag een mooie jurk voor me. | O=Mijn moeder | WG=kocht | LV=een mooie jurk | zn=moeder,zondag,jurk | lw=een | vn=Mijn,me
+R3V.60	Ik zou voor kerst graag een jurk als cadeau willen. | O=Ik | WG=zou willen | LV=een jurk | zn=kerst,jurk,cadeau | lw=een | vn=Ik
+R3V.61	Ik wil wel die ene jurk maar echt niet die andere. | O=Ik | WG=wil | LV=die ene jurk maar echt niet die andere | MV=∅ | zn=jurk | vn=Ik,die,die
+R3V.62	De jongen zocht vaak zijn vrienden in zijn vrije tijd. | O=De jongen | WG=zocht | LV=zijn vrienden | MV=∅ | zn=jongen,vrienden,tijd | lw=De | vn=zijn,zijn
+R3V.63	Ik ontmoette mijn leraar per toeval in het restaurant gisteravond. | O=Ik | WG=ontmoette | LV=mijn leraar | MV=∅ | zn=leraar,toeval,restaurant | lw=het | vn=Ik,mijn
+R3V.64	Geheel toevallig ontmoette ik mijn oude vriend in de luchthaven. | O=ik | WG=ontmoette | LV=mijn oude vriend | MV=∅ | zn=vriend,luchthaven | lw=de | vn=ik,mijn
+R3V.65	Ze hielp haar vader bij het werk in de tuin. | O=Ze | WG=hielp | LV=haar vader | MV=∅ | zn=vader,werk,tuin | lw=het,de | vn=Ze,haar
+R3V.66	Ik zag een licht aan het einde van de tunnel. | O=Ik | WG=zag | LV=een licht | zn=licht,einde,tunnel | lw=een,het,de | vn=Ik
+R3V.67	Wanneer heb je voor de laatste keer een check-up gehad? | O=je | WG=heb gehad | LV=een check-up | zn=keer,check-up | lw=de,een | vn=je
+R3V.68	Wanneer heb je voor de laatste keer een volledige check-up gehad? | O=je | WG=heb gehad | LV=een volledige check-up | zn=keer,check-up | lw=de,een | vn=je
+R3V.69	De meeste Japanners eten ten minste één keer per dag rijst. | O=De meeste Japanners | WG=eten | LV=rijst | MV=∅ | zn=Japanners,keer,dag,rijst | lw=De
+R3V.70	Hij heeft haar gered ten koste van zijn eigen leven. | O=Hij | WG=heeft gered | LV=haar | MV=∅ | zn=koste,leven | vn=Hij,haar,zijn
+R3V.71	Ik moet mijn horloge twee minuten vooruit zetten. | O=Ik | WG=moet vooruit zetten | LV=mijn horloge | MV=∅ | zn=horloge,minuten | vn=Ik,mijn
+R3V.72	De commissie startte een onderzoek naar de oorzaken van het ongeluk. | O=De commissie | WG=startte | LV=een onderzoek | MV=∅ | zn=commissie,onderzoek,oorzaken,ongeluk | lw=De,een,de,het
+R3V.73	Ik heb het nog niet allemaal van mijn hart af gepraat. | O=Ik | WG=heb gepraat | LV=het | MV=∅ | zn=hart | vn=Ik,het,mijn
+R3V.74	Ik heb gisteravond toevallig mijn leerkracht ontmoet in een restaurant. | O=Ik | WG=heb ontmoet | LV=mijn leerkracht | MV=∅ | zn=leerkracht,restaurant | lw=een | vn=Ik,mijn
+R3V.75	Je kan het krijgen voor een appel en een ei. | O=Je | WG=kan krijgen | LV=het | lw=een,een | vn=Je,het
+R3V.76	Na aankomst op het vliegveld belde hij direct zijn echtgenote. | O=hij | WG=belde | LV=zijn echtgenote | MV=∅ | zn=aankomst,vliegveld,echtgenote | lw=het | vn=hij,zijn
+R3V.77	Wij hebben veel tijd besteed aan het zoeken naar een parkeerplaats. | O=Wij | WG=hebben besteed | LV=veel tijd | vn=Wij
+R3V.78	Computers kunnen een heel ingewikkeld werk uitvoeren in een fractie van een seconde. | O=Computers | WG=kunnen uitvoeren | LV=een heel ingewikkeld werk | MV=∅
+R3V.79	Je moet ondanks alle moeilijkheden de dingen op jouw manier aanpakken. | O=Je | WG=moet aanpakken | LV=de dingen | MV=∅ | zn=moeilijkheden,dingen,manier | lw=de | vn=Je,alle,jouw
+R3V.80	Hoe zou je dat in het Frans kunnen vertalen? | O=je | WG=zou kunnen vertalen | LV=dat | MV=∅ | zn=Frans | lw=het
+R3V.81	Op het strand kan ik tijd doorbrengen met mijn vrienden. | O=ik | WG=kan doorbrengen | LV=tijd | MV=∅ | zn=strand,tijd,vrienden | lw=het | vn=ik,mijn
+R3V.82	Je zou wat geld opzij moeten leggen voor jouw bruiloft. | O=Je | WG=zou moeten leggen | LV=wat geld | zn=geld,bruiloft
+R3V.83	We gaan dat boek verder bestuderen tegen het einde van het jaar. | O=We | WG=gaan bestuderen | LV=dat boek | MV=∅ | zn=boek,einde,jaar | lw=het,het
+R3V.84	Heeft uw oom u zijn auto laten besturen? | O=uw oom | WG=Heeft laten besturen | LV=zijn auto | MV=∅ | zn=oom,auto | vn=uw,u,zijn
+R3V.85	Op dit moment kunnen we het niet met zekerheid beweren. | O=we | WG=kunnen beweren | LV=het | MV=∅ | zn=moment,zekerheid | vn=dit,we,het
+R3V.86	De buis voert water uit het meer naar de fabriek. | O=De buis | WG=voert | LV=water | MV=∅ | zn=buis,water,fabriek | lw=De,het,de
+R3V.87	Aan het einde van hun studie zochten ze een baan. | O=ze | WG=zochten | LV=een baan | zn=einde,studie,baan | lw=het,een | vn=hun,ze
+R3V.88	Die projecten bieden veel nieuwe en innovatieve inhoud en ideeën. | O=Die projecten | WG=bieden | LV=veel nieuwe en innovatieve inhoud en ideeën | MV=∅ | zn=projecten,inhoud,ideeën | vn=Die
+R3V.89	Ons team kan jouw team makkelijk in het eerste potje verslaan. | O=Ons team | WG=kan verslaan | LV=jouw team | MV=∅ | zn=team,team,potje | lw=het | vn=Ons,jouw
+R3V.90	Vanaf het balkon van mijn huis kun je de zee zien. | O=je | WG=kun zien | LV=de zee | MV=∅ | zn=balkon,huis,zee | lw=het,de | vn=mijn,je
+R3V.91	In de laatste jaren heeft de wetenschap een opmerkelijke vooruitgang geboekt. | O=de wetenschap | WG=heeft geboekt | LV=een opmerkelijke vooruitgang | MV=∅ | zn=jaren,wetenschap,vooruitgang | lw=de,de,een
+R3V.92	Je zou een kamer moeten klaarmaken voor de bezoeker. | O=Je | WG=zou moeten klaarmaken | LV=een kamer | zn=kamer,bezoeker | lw=een,de | vn=Je
+R3V.93	Heb je iets gemerkt van het feest van de buren? | O=je | WG=Heb gemerkt | LV=iets | MV=∅ | zn=feest,buren | lw=het,de | vn=je,iets
+R3V.94	Ik heb een tent geleend van één van mijn vrienden. | O=Ik | WG=heb geleend | LV=een tent | MV=∅ | zn=tent,vrienden | lw=een | vn=Ik,mijn
+R3V.95	Ik heb het nog niet eens kunnen uitproberen. | O=Ik | WG=heb kunnen uitproberen | LV=het | MV=∅ | vn=Ik,het
+R3V.96	Laten we het glas heffen op de gezondheid van onze grootvader! | O=we | WG=Laten heffen | LV=het glas | MV=∅ | zn=glas,gezondheid,grootvader | lw=het,de | vn=we,onze
+R3V.97	Tom weet het verschil niet tussen een huis en een hut. | O=Tom | WG=weet | LV=het verschil | MV=∅ | zn=Tom,verschil,huis,hut | lw=het,een,een
+R3V.98	Tot nu toe heb ik nog nooit een bijl gebruikt. | O=ik | WG=heb gebruikt | LV=een bijl | MV=∅ | zn=bijl | lw=een | vn=ik
+R3V.99	Je kunt een Esperanto woordenboek vinden van en naar een enorme hoeveelheid nationale talen. | O=Je | WG=kunt vinden | LV=een Esperanto woordenboek | MV=∅ | lw=een,een | vn=Je
+R3V.100	In Parijs heb ik voor een maand een kamer gehuurd. | O=ik | WG=heb gehuurd | LV=een kamer | zn=Parijs,maand,kamer | lw=een,een | vn=ik

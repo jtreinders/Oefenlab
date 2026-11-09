@@ -90,6 +90,15 @@ def beoordeel(r):
         return None, set(), ['vorm']
     if k['bijzin'] or k['nevenschikking'] or k['persoonsvormen'] != 1:
         return None, set(), ['samengesteld']
+    # Het corpus mist soms een bijzin of tweede hoofdzin ("Ik geloof niets van wat de mensen vertellen").
+    # Staat er na een voegwoord of betrekkelijk woord nog een werkwoord buiten het gezegde: niet gebruiken.
+    VERBIND = {'dat', 'wat', 'waarom', 'omdat', 'toen', 'terwijl', 'zodat', 'voordat', 'nadat', 'als', 'wanneer', 'hoe',
+               'waar', 'wie', 'die', 'en', 'maar', 'of', 'want', 'dan', 'tot', 'zodra', 'hoewel', 'welke'}
+    wg_set = set(a.get('werkwoordelijk_gezegde') or [])
+    pv0 = (a.get('persoonsvorm') or [0])[0]
+    for i, t in enumerate(toks):
+        if lower[i] in VERBIND and t['i'] > pv0 and any(u['woordsoort'] == 'ww' and u['i'] not in wg_set for u in toks[i + 1:]):
+            return None, set(), ['bijzin of tweede zin']
     if 'bn?' in pos:
         ok.discard('bn')
     # Zinsdelen
