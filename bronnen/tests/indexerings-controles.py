@@ -52,7 +52,13 @@ urls = [n.text for n in ET.parse(SITE/'sitemap.xml').iter('{http://www.sitemaps.
 for rel in PAGES:
     assert Links((SITE/rel).read_text()).canonicals == [ORIGIN+rel], rel
     assert ORIGIN+rel in urls, rel
-assert all(valid_href(u) and not urlsplit(u).query and urlsplit(u).hostname == 'jtreinders.nl' for u in urls)
+assert len(urls) == len(set(urls)), 'Dubbele sitemap-URL'
+for u in urls:
+    parsed = urlsplit(u)
+    assert (valid_href(u) and parsed.scheme == 'https' and parsed.netloc == 'jtreinders.nl'
+            and not parsed.query and not parsed.fragment and not re.search(r'\s', u)), u
+    target = SITE / unquote(parsed.path).lstrip('/')
+    assert (target / 'index.html').is_file() if parsed.path.endswith('/') else target.is_file(), u
 # De bronmetadata mag bij opnieuw bouwen niet verdwijnen.
 assert ORIGIN+'aardrijkskunde/boerenlab-sahel.html' in (ROOT/'bronnen/boerenlab/shell.html').read_text()
 sys.path.insert(0, str(ROOT/'bronnen/vergelijkingen'))

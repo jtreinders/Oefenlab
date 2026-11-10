@@ -73,3 +73,45 @@ Alle 101 Rekenhuis-modeltests slagen (57 seconden). Relevante browsercontrole na
 ## Samenloop met ander werk
 
 Open PR **#434** onderzoekt crawlerbereikbaarheid en voegt andere openbare bestemmingen toe aan de sitemap. Deze PR neemt dat werk niet over en heeft er geen functionele afhankelijkheid van. Bij samenvoegen de unie van beide sitemapaanvullingen behouden, dubbelen verwijderen en SEO-tests opnieuw uitvoeren. Andere open Rekenhuis-PR's bevatten productie-/ontwerpproeven; hier alleen metadata, geen overname van hun spel- of beeldwijzigingen. PR blijft afzonderlijk en ongemergd voor review.
+
+
+## Actualisatie op main na #434 — 10 november 2026
+
+PR #435 bijgewerkt met mergecommit van actuele main `37d9d44d4b1159f1c18786e3e72b8ce3c9ec4b89`.
+Alleen sitemap.xml conflicteerde. De oplossing is de exacte unie: 56 oorspronkelijke,
+17 nieuwe bestemmingen uit #434 en de twee zelfstandige bestemmingen uit #435:
+75 unieke URL's. De overige wijzigingen uit beide PR's zijn bytegelijk behouden;
+alleen de bestaande indexeringscontrole is uitgebreid met expliciete uniciteit,
+HTTPS/non-www, geen query/fragment/witruimte en het bestaan van ieder doelbestand.
+Zes canonicals, beide bouwbronnen, proefparameters, tests en eerdere rapportages blijven behouden.
+
+Geslaagd: tools/controleer.py, audit-controles.py, seo-controles.py,
+crawler-diagnose.py, indexerings-controles.py (ook --live), beide bouwcontroles
+van Rekenhuis en Rekenlab met --check, alle 101 Rekenhuis-modeltests (54 seconden),
+exacte sitemapunie en behoud van bestanden uit beide PR's, git diff --check.
+Geen browsertests uitgevoerd, conform AGENTS.md; de opdracht noemt geen expliciete browsermatrix.
+
+Nieuwe live GET-meting via de beheerde proxy: de sitemap bevat nog 56 URL's;
+alle 17 aanvullingen uit de reeds gemergde #434 en beide uit #435 ontbreken.
+De zes inhoudspagina's missen nog hun nieuwe canonical; het Rekenhuis-proefscript
+is nog niet gepubliceerd. HTTPS-www blijft 200 zonder Location. De ongeldige
+routes blijven 404. De --live-test rapporteert observaties, en garandeert dus
+geen geslaagde publicatie wanneer zijn lokale regressies slagen.
+
+Publicatieworkflows gecontroleerd: de cron in publiceer-automatisch.yml is
+uitgeschakeld sinds 27 oktober; een merge publiceert niet automatisch.
+De laatste handmatige proefrun, Actions 42379441238 van 7 november, faalde bij
+SFTP-verbinding na vier TimeoutError-pogingen; de uploadstap werd overgeslagen.
+Tag gepubliceerd wijst nog naar e4c6416e058fae0b54fc7db55e71974ebadfdbe3.
+Er is geen bewijs dat #434 live is; de ontbrekende sitemapregels bewijzen dat
+die sitemapwijziging niet op de opgehaalde live versie staat.
+
+Hosting: in site/ staat geen .htaccess. Geen toegang tot Plesk/serverconfiguratie
+of serverlogs in deze omgeving; de achterliggende oorzaak van de ontbrekende
+redirect/header is daarmee niet vastgesteld. Geen hosting-, secret-, workflow-
+of publicatiewijzigingen uitgevoerd. Eerst in Plesk de effectieve voorkeursdomein-,
+TLS-, webserver- en cacheregels verifiëren. Daarna uitsluitend met een gecontroleerde
+proef permanente www→non-www met behoud van pad/query en conditionele X-Robots-Tag
+voor de zeven bekende proefparameters op beide Rekenhuis-routes instellen.
+Gewone routes en onbekende parameters moeten zonder noindex blijven; controleer
+beide hosts, slash/index.html, elke proefparameter en cachevarianten vóór vrijgave.
