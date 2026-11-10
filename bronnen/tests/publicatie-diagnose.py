@@ -20,6 +20,7 @@ def laad(naam):
 
 d = laad('sftp_diagnose')
 p = laad('sftp_publiceer_site')
+l = laad('sftp_publish_leesmij')
 
 class Veiligheid(unittest.TestCase):
     def test_publicatie_stopt_voor_iedere_remote_operatie(self):
@@ -28,6 +29,11 @@ class Veiligheid(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 p.publiceer(remote, '/httpdocs', modus)
             self.assertEqual(remote.mock_calls, [])
+
+    def test_leesmij_stopt_zonder_netwerk(self):
+        with patch.object(d.socket, 'socket') as netwerk, self.assertRaises(SystemExit):
+            l.main()
+        netwerk.assert_not_called()
 
     def test_gelijke_lengte_en_manifestclaim_verbergen_geen_andere_bytes(self):
         remote = Mock()

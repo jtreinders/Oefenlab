@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Alleen lezen; JSON bevat geen host, IP, gebruikersnaam, sleutels of foutteksten."""
 import concurrent.futures
+import errno
 import json
 import logging
 import os
@@ -13,6 +14,7 @@ import paramiko
 
 logging.getLogger('paramiko').setLevel(logging.CRITICAL)
 TIMEOUT = 8
+TCP_TIMEOUT = 30
 
 
 def meet(result, fase, actie):
@@ -22,6 +24,8 @@ def meet(result, fase, actie):
     except Exception as fout:
         result[fase] = {'status': 'fout', 'type': type(fout).__name__,
                         'seconden': round(time.monotonic() - start, 2)}
+        if isinstance(fout, OSError) and isinstance(fout.errno, int):
+            result[fase]['code'] = errno.errorcode.get(fout.errno, 'OS_FOUT')
         return False, None
     result[fase] = {'status': 'ok', 'seconden': round(time.monotonic() - start, 2)}
     return True, waarde
@@ -38,22 +42,27 @@ def test_adres(familie, adres, host, port, hostkeys, sleutel, gebruiker):
     result = {'familie': 'IPv4' if familie == socket.AF_INET else 'IPv6'}
     for fase in ('tcp', 'ssh_handshake', 'hostkey', 'authenticatie', 'sftp', 'doelmap', 'manifest_lezen'):
         result[fase] = {'status': 'niet_getest'}
+    result["tcp_timeout_seconden"] = TCP_TIMEOUT
     sock = socket.socket(familie, socket.SOCK_STREAM)
     transport = None
     try:
-        sock.settimeout(TIMEOUT)
+        sock.settimeout(TCP_TIMEOUT)
         ok, _ = meet(result, 'tcp', lambda: sock.connect(adres))
         if not ok:
             return result
+        sock.settimeout(TIMEOUT)
         transport = paramiko.Transport(sock)
         transport.banner_timeout = TIMEOUT
         transport.auth_timeout = TIMEOUT
         transport.channel_timeout = TIMEOUT
-        ok, _ = meet(result, 'ssh_handshake', lambda: transport.start_client(timeout=TIMEOUT))
+        def handshake():
+            transport.start_client(timeout=TIMEOUT)
+            return transport.get_remote_server_key()
+        ok, serversleutel = meet(result, 'ssh_handshake', handshake)
         if not ok:
             return result
         ok, _ = meet(result, 'hostkey', lambda: controleer_hostkey(
-            hostkeys, host, port, transport.get_remote_server_key()))
+            hostkeys, host, port, serversleutel))
         if not ok:
             return result
         def authenticeer():
