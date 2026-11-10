@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heelallab – zon, aarde en maan</title>
+<meta name="description" content="Bekijk zon, aarde en maan in 3D: dag en nacht, seizoenen, schijngestalten en zons- en maansverduisteringen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}</script>
+<style>
+/* Beeldvak donker (ruimte), net als in Schaal van het universum; de rest van de pagina blijft licht. */
+.stage{background:#05070f;outline:none;overflow:hidden}
+.stage:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.stage .stage-msg{color:#c9d2e6}
+.cv3d{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.lbl3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb3{position:absolute;left:0;top:0;font:600 13px/1.2 var(--font-body);color:#e7ecf7;background:rgba(5,7,15,.6);border:1px solid rgba(160,180,230,.35);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.lb3.jij{color:#ffd479;border-color:#ffd479}
+.lb3.sch{color:#c6d2f0;background:none;border:0;font-style:italic}
+.inzet{position:absolute;border:2px solid #ffd479;border-radius:8px;pointer-events:none;box-sizing:content-box}
+.inzet-t{position:absolute;left:0;right:0;bottom:100%;transform:translateY(100%);font:700 12px/1.2 var(--font-body);color:#fff;background:rgba(5,7,15,.7);padding:3px 6px;border-radius:6px 6px 0 0}
+.inzet-t{top:0;bottom:auto;transform:none}
+.inzet-m{position:absolute;left:6px;right:6px;bottom:6px;font:600 12px/1.3 var(--font-body);color:#e7ecf7;text-align:center}
+.laden{position:absolute;left:12px;bottom:10px;font-size:.85rem;color:#c9d2e6}
+.legend .lk{display:inline-block;width:1.4em;height:3px;vertical-align:.25em;margin-right:5px;border-radius:2px}
+.legend .vk{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-right:5px;border-radius:3px;border:1px solid #6a7690}
+.lees{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.lees div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lees b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.lees span{font-size:.85rem;color:var(--muted)}
+.uitkomst{font-weight:700}
+.snel{display:flex;flex-wrap:wrap;gap:6px}
+.snel .btn{flex:1 1 auto}
+.schuif{display:grid;gap:2px}
+.schuif label{font-weight:700}
+.schuif .eind{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.feiten{margin:0;padding-left:1.2em}
+#bed{display:grid;gap:10px}
+#bed>.small{margin-bottom:-6px}
+.lb3.rand{background:rgba(40,30,10,.8);border-color:#ffd27a;color:#ffe2a6}
+@media (max-width:880px){.viewer-card .stage{height:330px}body.vraag-actief .stage{height:230px}}
+</style>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Heelallab <small>zon, aarde en maan</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Zon, aarde en maan in 3D">
+      <div class="stage" id="stage" tabindex="0">
+        <div class="stage-msg" id="stagemsg" hidden></div>
+        <span class="laden" id="laden">Beelden laden…</span>
+      </div>
+      <div class="vbar">
+        <span class="seg" role="group" aria-label="Schaal"><button type="button" data-schaal="0" aria-pressed="true">Vergroot</button><button type="button" data-schaal="1" aria-pressed="false">Echte schaal</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="namen" aria-pressed="true">Namen</button>
+        <button type="button" class="chipbtn" id="begin">Beginbeeld</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, getallen en bronnen</summary>
+    <p><b>Wat het beeld laat zien.</b> Zon, aarde en maan in 3D. De schaduwen worden per beeldpunt uitgerekend: welk deel van de zonneschijf ziet dit stukje aarde (of maan) nog? Daardoor ontstaan kernschaduw, halfschaduw, de bewegende schaduwvlek en de rode maan vanzelf uit de stand van de drie hemellichamen. De kegels zijn een hulpmiddel en kunnen uit.</p>
+    <p><b>Vergroot en echte schaal.</b> Bij <i>Vergroot</i> staan maan en zon veel dichterbij (maan op 12, zon op 240 aardstralen) en is de zon kleiner gemaakt. Zon en maan hebben vanaf de aarde wel dezelfde schijngrootte als in het echt; daarom klopt de vorm van de schaduw. De baan van de maan is bij <i>Vergroot</i> schuiner getekend (ongeveer 23° in plaats van 5,1°), zodat de schaduw op dezelfde plekken valt als op echte schaal. Bij <i>Echte schaal</i>: aarde 12 742 km, maan 3474 km op 363 000 km, zon 1,39 miljoen km op 149,6 miljoen km. De maan staat dicht bij de aarde, zoals bij een totale zonsverduistering; op de gemiddelde afstand (384 400 km) is de maan iets te klein en wordt een centrale verduistering ringvormig.</p>
+    <p><b>Vereenvoudigd.</b> Cirkelbanen. De stand van de maan volgt uit de gemiddelde maanmaand (29,53 dagen); de echte maan wijkt daar tot ruim een halve dag van af. Bij de verduisteringen ligt de knoop van de maanbaan vast: het verschuiven van de knopen (eens per 18,6 jaar) en de verduisteringsseizoenen om de 173 dagen zitten er dus niet precies in. De verduisteringen zijn nagebootst, geen voorspelling van echte datums. In de standen Seizoenen en Schijngestalten draait de aarde niet mee (Nederland staat steeds naar de zon). Bij <i>Vergroot</i> draait de aarde tijdens een verduistering even ver als op echte schaal. Halfschaduw van de aarde op de maan (een vage grauwe maan) telt niet als verduistering.</p>
+    <p><b>Getallen.</b> Zon: middellijn ±1,4 miljoen km (109 × de aarde), kern ±15 miljoen °C, oppervlak ±5500 °C (5772 K). Sommige lesboeken noemen 5800 °C; dat is de temperatuur in kelvin. Aardas 23,4° scheef. Daglengte berekend uit de declinatie van de zon, zonder breking van het licht in de dampkring (in het echt is de dag een paar minuten langer). Maanmaand (nieuwe maan tot nieuwe maan) 29,5 dagen; één omloop ten opzichte van de sterren 27,3 dagen.</p>
+    <p><b>Bronnen.</b> Texturen van zon, aarde, wolken, maan en sterrenhemel: Solar System Scope (CC BY 4.0), gedeeld met <a href="../schaal-universum/index.html">Schaal van het universum</a>. Formules voor de stand van de zon en de draaiing van de aarde: Astronomical Almanac (benaderingen met lage nauwkeurigheid). Het lab volgt de leerdoelen voor de onderbouw over zon, aarde en maan; de zonnestelsel- en heelalonderdelen volgen later.</p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module">
+import {maakHemel, jdVan, datumVan, zonLengte, maanFase, daglengte, nieuweMaan} from './hemel3d.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='heelallab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const RM_RED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TZ={timeZone:'Europe/Amsterdam'};
+const fDatum=jd=>datumVan(jd).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',...TZ});
+const fDag=jd=>datumVan(jd).toLocaleDateString('nl-NL',{day:'numeric',month:'long',...TZ});
+const fKlok=jd=>datumVan(jd).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',...TZ});
+const fUren=h=>{const u=Math.floor(h+1e-9),m=Math.round((h-u)*60);return m===60?`${u+1} uur`:m?`${u} uur ${m} min`:`${u} uur`;};
+const komma=(x,n=0)=>x.toLocaleString('nl-NL',{minimumFractionDigits:n,maximumFractionDigits:n});
+const NU=jdVan(new Date());
+const JAAR=new Date().getFullYear();
+const jdDatum=(m,d,u=12)=>jdVan(new Date(Date.UTC(JAAR,m-1,d,u-1)));   // u = uur in Nederland (wintertijd)
+const FASEN=['nieuwe maan','wassende maan (sikkel)','eerste kwartier','wassende maan (bijna vol)','volle maan','afnemende maan (bijna vol)','laatste kwartier','afnemende maan (sikkel)'];
+const faseNaam=f=>FASEN[Math.round(f/(Math.PI/4))%8];
+const verlicht=f=>(1-Math.cos(f))/2;
+
+/* ---------- het beeld ---------- */
+let H=null;
+const V={stand:'verduistering',speelt:false,
+  dn:{uur:14},
+  sz:{jd:jdDatum(6,21)},
+  fa:{x:0,nm0:0},
+  ve:{soort:'zon',sit:'totaal',schuin:true,kegels:true,plek:'midden',f:-1,jd0:0,voorspel:'',klaar:false,lat:52.1,lon:5.3}};
+V.fa.nm0=nieuweMaan(NU)>NU?nieuweMaan(NU)-29.530589:nieuweMaan(NU);V.fa.x=NU-V.fa.nm0;
+const SIT={zon:{totaal:.25,gedeeltelijk:1.2,geen:2.4},maan:{totaal:.15,gedeeltelijk:.75,geen:2.4}};
+const SITNAAM={totaal:'Totale verduistering',gedeeltelijk:'Gedeeltelijke verduistering',geen:'De maan gaat er net langs'};
+const caption=(f,t)=>{$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;};
+const legenda=html=>{$('#legenda').innerHTML=html;};
+const LEG={
+  dagnacht:`<span><i class="dot" style="background:#ffd479"></i>Nederland</span><span><i class="lk" style="background:#6b7280"></i>aardas</span>`,
+  seizoenen:`<span><i class="lk" style="background:#ffa45c"></i>Nederland draait rond</span><span><i class="lk" style="background:#8fd3ff"></i>Noordkaap draait rond</span><span><i class="lk" style="background:#6b7280"></i>aardas</span><span><i class="lk" style="background:#7fb2ff"></i>baan van de aarde</span>`,
+  fasen:`<span><i class="lk" style="background:#9aa3b8"></i>baan van de maan</span><span>Kader linksonder: zo zie je de maan vanaf de aarde</span>`,
+  verduistering:`<span><i class="vk" style="background:#4a5677"></i>kernschaduw</span><span><i class="vk" style="background:#232a3d"></i>halfschaduw</span><span><i class="dot" style="background:#ffd479"></i>jij</span><span><i class="vk" style="background:#4a4027"></i>vlak van de aardbaan</span>`
+};
+
+async function startBeeld(){
+  try{
+    H=await maakHemel($('#stage'),{
+      opLaden:f=>{$('#laden').textContent=f<1?`Beelden laden… ${Math.round(f*100)}%`:'';if(f>=1)$('#laden').hidden=true;},
+      opFrame:dt=>stap(dt),
+      opPlek:(lat,lon)=>{if(TAB==='vrij'&&V.stand==='verduistering'){V.ve.plek='zelf';V.ve.lat=lat;V.ve.lon=lon;H.plek(lat,lon);document.querySelectorAll('[data-plek]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plek==='zelf')));werkBij(true);}}
+    });
+  }catch(e){
+    $('#laden').hidden=true;const m=$('#stagemsg');m.hidden=false;
+    m.innerHTML='<div><b>?</b>Je browser kan geen 3D-beelden tonen (WebGL staat uit). De rest van het lab werkt wel.</div>';
+  }
+  render();
+}
+document.querySelectorAll('[data-schaal]').forEach(b=>b.onclick=()=>{H&&H.echt(b.dataset.schaal==='1');
+  document.querySelectorAll('[data-schaal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);};
+$('#begin').onclick=()=>H&&H.beginbeeld();
+
+/* ---------- tijd laten lopen ---------- */
+const SNEL={dagnacht:1/24,seizoenen:6,fasen:1.2};       // dagen per seconde
+let laatsteBij=0;
+function stap(dt){
+  if(!H)return;
+  if(V.speelt&&TAB==='vrij'){
+    if(V.stand==='verduistering'){V.ve.f+=dt/6;if(V.ve.f>=1){V.ve.f=1;zetSpelen(false);V.ve.klaar=true;}zetVeTijd();}
+    else if(V.stand==='dagnacht'){V.dn.uur=(V.dn.uur+dt*SNEL.dagnacht*24)%24;H.tijd(jdDn());}
+    else if(V.stand==='seizoenen'){V.sz.jd+=dt*SNEL.seizoenen;if(V.sz.jd>jdDatum(12,31))V.sz.jd=jdDatum(1,1);H.tijd(V.sz.jd);}
+    else if(V.stand==='fasen'){V.fa.x=(V.fa.x+dt*SNEL.fasen)%29.530589;H.tijd(V.fa.nm0+V.fa.x);}
+  }
+  if(UW&&UW.stap)UW.stap(dt);
+  const nu=performance.now();if(nu-laatsteBij>120){laatsteBij=nu;werkBij();}
+}
+function zetSpelen(aan){V.speelt=aan;const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}
+const jdDn=()=>{const d=new Date();return jdVan(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())))+(V.dn.uur-offsetNL())/24;};
+function offsetNL(){const d=new Date();const h=+new Intl.DateTimeFormat('nl-NL',{hour:'numeric',hourCycle:'h23',...TZ}).format(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12)));return h-12;}
+const hw=()=>2.0/((H?H.S.C.Dm:12)*2*Math.PI/29.530589);   // halve duur van de animatie, in dagen
+function zetVeTijd(){if(H)H.tijd(V.ve.jd0+V.ve.f*hw());}
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const tabKnoppen=[...document.querySelectorAll('nav.tabs button')];
+tabKnoppen.forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const i=tabKnoppen.indexOf(b);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabKnoppen[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();kiesTab(n.dataset.tab);}};});
+let nieuwTab=false;
+function kiesTab(t){if(t===TAB)return;stopUitleg();zetSpelen(false);TAB=t;nieuwTab=true;tabKnoppen.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='oefen'&&Q&&Q.zet&&H){Q.zet();if(Q.stap>=Q.stappen.length&&Q.na)Q.na();}
+  if(t!=='oefen'&&H)H.toonStip(false);
+  render();}
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   Vrij proberen
+   ===================================================================== */
+const STANDEN=[['verduistering','Zons- en maansverduistering'],['fasen','Schijngestalten van de maan'],['seizoenen','Seizoenen'],['dagnacht','Dag en nacht']];
+function renderVrij(){
+  const s=V.stand,i=STANDEN.findIndex(x=>x[0]===s);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies wat je wilt bekijken. Laat de tijd lopen of schuif zelf. Sleep in het beeld om te draaien; knijp of scroll om in en uit te zoomen.</p><p>Met <b>Echte schaal</b> (onder het beeld) zie je hoe ver alles echt uit elkaar staat.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies wat je wilt bekijken.</p>
+    <div class="pick"><div class="picklabel">Kies wat je bekijkt <span>(${STANDEN.length} onderdelen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="svor" aria-label="Vorig onderdeel">←</button>
+        <select id="skies" aria-label="Onderdeel">${STANDEN.map(([k,t])=>`<option value="${k}" ${k===s?'selected':''}>${t}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="svol" aria-label="Volgend onderdeel">→</button></div></div>
+    <div id="bed"></div></section>`;
+  const zetStand=k=>{zetSpelen(false);V.stand=k;renderVrij();};
+  $('#skies').onchange=e=>zetStand(e.target.value);
+  $('#svor').onclick=()=>zetStand(STANDEN[(i+STANDEN.length-1)%STANDEN.length][0]);
+  $('#svol').onclick=()=>zetStand(STANDEN[(i+1)%STANDEN.length][0]);
+  legenda(LEG[s]);
+  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn})[s]();stipNaam();
+  werkBij(true);
+}
+const speelKnop=()=>`<button type="button" class="btn" id="speel" aria-pressed="${V.speelt}">${V.speelt?'⏸ Pauzeren':'▶ Afspelen'}</button>`;
+function koppelSpeel(opStart){$('#speel').onclick=()=>{const aan=!V.speelt;if(aan&&opStart)opStart();zetSpelen(aan);};}
+
+/* --- verduistering --- */
+function bedVe(){
+  const v=V.ve;
+  $('#bed').innerHTML=`
+    <span class="seg" role="group" aria-label="Soort verduistering"><button type="button" data-soort="zon" aria-pressed="${v.soort==='zon'}">Zonsverduistering</button><button type="button" data-soort="maan" aria-pressed="${v.soort==='maan'}">Maansverduistering</button></span>
+    <label class="small" for="vsit">Situatie</label>
+    <select id="vsit">${Object.keys(SITNAAM).map(k=>`<option value="${k}" ${k===v.sit?'selected':''}>${SITNAAM[k]}</option>`).join('')}</select>
+    <div class="kop"><span class="small"><b>Baan van de maan</b></span>
+      <details class="info"><summary aria-label="Uitleg: baan van de maan"><span aria-hidden="true">?</span></summary><div><p>De baan van de maan ligt een beetje schuin ten opzichte van de baan van de aarde om de zon. Zet de baan op <b>plat</b> en klik een paar keer op <i>Volgende ${v.soort==='zon'?'nieuwe':'volle'} maan</i>. Doe hetzelfde met <b>schuin</b>. Wat merk je?</p></div></details></div>
+    <span class="seg" role="group" aria-label="Baan van de maan"><button type="button" data-schuin="1" aria-pressed="${v.schuin}">Schuin (echt)</button><button type="button" data-schuin="0" aria-pressed="${!v.schuin}">Plat</button></span>
+    ${v.soort==='zon'?`<span class="small"><b>Jouw plek op aarde</b> (of klik op de aarde)</span>
+    <span class="seg" role="group" aria-label="Jouw plek op aarde"><button type="button" data-plek="midden" aria-pressed="${v.plek==='midden'}">Midden van de schaduw</button><button type="button" data-plek="nl" aria-pressed="${v.plek==='nl'}">Nederland</button><button type="button" data-plek="zelf" aria-pressed="${v.plek==='zelf'}">Zelf gekozen</button></span>`:''}
+    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">${v.soort==='zon'?'Wat zie je vanaf jouw plek?':'Wat zie je van de maan?'}</option>${v.soort==='zon'?'<option value="totaal">Een totale zonsverduistering</option><option value="gedeeltelijk">Een gedeeltelijke zonsverduistering</option><option value="geen">Geen verduistering</option>':'<option value="totaal">De hele maan wordt rood-donker</option><option value="gedeeltelijk">Een deel van de maan wordt donker</option><option value="geen">De maan blijft helemaal licht</option>'}</select>
+    <div class="schuif"><label for="vtijd">Tijd</label><input type="range" id="vtijd" min="-1" max="1" step="0.005" value="${v.f}"><div class="eind"><span>begin</span><span>midden</span><span>einde</span></div></div>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="vvol">Volgende ${v.soort==='zon'?'nieuwe':'volle'} maan →</button><button type="button" class="btn sec" id="vkeg" aria-pressed="${v.kegels}">${v.kegels?'Kegels uit':'Kegels aan'}</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <div class="lees"><div><b id="ldatum">–</b><span id="ldatumt">nagebootst rond</span></div><div><b id="lbedekt">–</b><span id="lbedektt">${v.soort==='zon'?'van de zon bedekt (vanaf jouw plek)':'van de maan in de kernschaduw'}</span></div></div>
+    <p class="uitkomst" id="vuit" aria-live="polite"></p>`;
+  document.querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{v.soort=b.dataset.soort;v.plek=v.soort==='zon'?'midden':v.plek;nieuwVe();bedVe();werkBij(true);});
+  $('#vsit').onchange=e=>{v.sit=e.target.value;nieuwVe();werkBij(true);};
+  document.querySelectorAll('[data-schuin]').forEach(b=>b.onclick=()=>{v.schuin=b.dataset.schuin==='1';H&&H.schuin(v.schuin);
+    document.querySelectorAll('[data-schuin]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));plekVe();v.f=-1;v.klaar=false;zetVeTijd();$('#vfb').className='fb';$('#vfb').textContent='';werkBij(true);});
+  document.querySelectorAll('[data-plek]').forEach(b=>b.onclick=()=>{v.plek=b.dataset.plek;if(v.plek==='nl'){v.lat=52.1;v.lon=5.3;}
+    document.querySelectorAll('[data-plek]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));plekVe();werkBij(true);});
+  $('#vtijd').oninput=e=>{zetSpelen(false);v.f=+e.target.value;zetVeTijd();if(v.f>=.98)v.klaar=true;werkBij(true);};
+  $('#vvol').onclick=()=>{zetSpelen(false);v.jd0+=29.530589;v.f=-1;v.klaar=false;zetVeTijd();plekVe();$('#vfb').className='fb';$('#vfb').textContent='';werkBij(true);};
+  $('#vkeg').onclick=()=>{v.kegels=!v.kegels;H&&H.kegels(v.kegels);$('#vkeg').textContent=v.kegels?'Kegels uit':'Kegels aan';$('#vkeg').setAttribute('aria-pressed',String(v.kegels));};
+  $('#vpred').onchange=e=>{v.voorspel=e.target.value;};
+  koppelSpeel(()=>{if(v.f>=1){v.f=-1;v.klaar=false;}$('#vfb').className='fb';$('#vfb').textContent='';});
+  if(!H)return;
+  H.stand('verduistering');H.soort(v.soort);H.schuin(v.schuin);H.kegels(v.kegels);
+  if(!v.jd0)nieuwVe();else{zetVeTijd();plekVe();}
+  H.beginbeeld();
+}
+function nieuwVe(){
+  const v=V.ve;if(!H)return;
+  H.stand('verduistering');H.soort(v.soort);H.schuin(v.schuin);
+  v.jd0=H.scenario(v.soort,SIT[v.soort][v.sit],NU);
+  v.f=-1;v.klaar=false;zetVeTijd();plekVe();H.beginbeeld();
+  const fb=$('#vfb');if(fb){fb.className='fb';fb.textContent='';}
+}
+function plekVe(){
+  const v=V.ve;if(!H)return;
+  H.inzet(v.soort,v.soort==='zon'?'Zo zie jij de zon':'Zo zie jij de maan');
+  if(v.soort==='maan'){const t=H.tijd();H.tijd(v.jd0);const [la,lo]=H.middenSchaduw('maan');H.tijd(t);H.plek(la,lo);return;}
+  if(v.plek==='midden'){const t=H.tijd();H.tijd(v.jd0);const [la,lo]=H.middenSchaduw('zon');H.tijd(t);v.lat=la;v.lon=lo;}
+  H.plek(v.lat,v.lon);
+}
+/* uitkomst in het midden van de verduistering, voor de feedback op de voorspelling */
+function uitkomstVe(){
+  const v=V.ve,t=H.tijd();H.tijd(v.jd0);
+  let uit;
+  let max=0;
+  for(let k=-400;k<=400;k++){H.tijd(v.jd0+k/400*hw());if(v.soort==='zon'){const L=H.licht();if(L.hoogte>-.01)max=Math.max(max,L.bedekt);}else max=Math.max(max,H.maanInSchaduw());}
+  uit=max>=.999?'totaal':max>.001?'gedeeltelijk':'geen';
+  H.tijd(t);return uit;
+}
+
+/* --- schijngestalten --- */
+function bedFa(){
+  const f=V.fa;
+  $('#bed').innerHTML=`
+    <div class="schuif"><label for="ftijd">Dagen na nieuwe maan</label><input type="range" id="ftijd" min="0" max="29.5" step="0.05" value="${f.x}"><div class="eind"><span>0</span><span>7</span><span>15</span><span>22</span><span>29,5</span></div></div>
+    <div class="snel">${[['Nieuwe maan',0],['Eerste kwartier',7.38],['Volle maan',14.77],['Laatste kwartier',22.15]].map(([t,x])=>`<button type="button" class="btn sec" data-fx="${x}">${t}</button>`).join('')}<button type="button" class="btn sec" id="fnu">Vandaag</button></div>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="fboven">Van boven</button><button type="button" class="btn sec" id="fopzij">Van opzij</button></div>
+    <div class="lees"><div><b id="fdatum">–</b><span>datum</span></div><div><b id="ffase">–</b><span>schijngestalte</span></div><div><b id="fverl">–</b><span>van de schijf verlicht</span></div></div>
+    <p class="small">De maan draait tegen de klok in om de aarde, als je van boven (vanaf de noordpool) kijkt. Het kader linksonder laat zien hoe je de maan vanaf de aarde ziet.</p>`;
+  const zet=x=>{f.x=x;H&&H.tijd(f.nm0+x);werkBij(true);};
+  $('#ftijd').oninput=e=>{zetSpelen(false);zet(+e.target.value);};
+  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{zetSpelen(false);zet(+b.dataset.fx);});
+  $('#fnu').onclick=()=>{zetSpelen(false);f.nm0=nieuweMaan(NU)>NU?nieuweMaan(NU)-29.530589:nieuweMaan(NU);zet(NU-f.nm0);};
+  $('#fboven').onclick=()=>H&&H.beginbeeld();
+  $('#fopzij').onclick=()=>H&&H.vanOpzij();
+  koppelSpeel();
+  if(!H)return;
+  H.stand('fasen');H.inzet('maan','Zo zie je de maan');H.tijd(f.nm0+f.x);
+}
+
+/* --- seizoenen --- */
+function bedSz(){
+  const z=V.sz;
+  const dag=Math.round(z.jd-jdDatum(1,1))+1;
+  $('#bed').innerHTML=`
+    <div class="schuif"><label for="ztijd">Datum</label><input type="range" id="ztijd" min="1" max="365" step="1" value="${dag}"><div class="eind"><span>januari</span><span>juli</span><span>december</span></div></div>
+    <div class="snel">${[['21 maart',3,21],['21 juni',6,21],['23 september',9,23],['21 december',12,21]].map(([t,m,d])=>`<button type="button" class="btn sec" data-zm="${m}" data-zd="${d}">${t}</button>`).join('')}</div>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="zopzij">Van opzij</button><button type="button" class="btn sec" id="znp">Boven de noordpool</button></div>
+    <div class="lees"><div><b id="zdatum">–</b><span>datum</span></div><div><b id="zdag">–</b><span>daglengte in Nederland</span></div><div><b id="znk">–</b><span>daglengte op de Noordkaap</span></div></div>
+    <p class="uitkomst" id="zuit" aria-live="polite"></p>`;
+  const zet=jd=>{z.jd=jd;H&&H.tijd(jd);werkBij(true);};
+  $('#ztijd').oninput=e=>{zetSpelen(false);zet(jdDatum(1,1)+(+e.target.value-1));};
+  document.querySelectorAll('[data-zm]').forEach(b=>b.onclick=()=>{zetSpelen(false);zet(jdDatum(+b.dataset.zm,+b.dataset.zd));});
+  $('#zopzij').onclick=()=>H&&H.beginbeeld();
+  $('#znp').onclick=()=>H&&H.bovenNoordpool();
+  koppelSpeel();
+  if(!H)return;
+  H.stand('seizoenen');H.tijd(z.jd);
+}
+
+/* --- dag en nacht --- */
+function bedDn(){
+  const d=V.dn;
+  $('#bed').innerHTML=`
+    <div class="schuif"><label for="dtijd">Klok in Nederland</label><input type="range" id="dtijd" min="0" max="24" step="0.05" value="${d.uur}"><div class="eind"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
+    <div class="actions">${speelKnop()}</div>
+    <div class="lees"><div><b id="dklok">–</b><span>klok in Nederland</span></div><div><b id="dzon">–</b><span>hoogte van de zon in Nederland</span></div></div>
+    <p class="uitkomst" id="duit" aria-live="polite"></p>
+    <p class="small">De gele stip is Nederland. De aarde draait in 24 uur één keer om haar as: van west naar oost.</p>`;
+  $('#dtijd').oninput=e=>{zetSpelen(false);d.uur=+e.target.value;H&&H.tijd(jdDn());werkBij(true);};
+  koppelSpeel();
+  if(!H)return;
+  H.stand('dagnacht');H.plek(52.1,5.3);H.tijd(jdDn());
+}
+/* naam bij de gele stip */
+const stipNaam=()=>H&&H.plekNaam(H.S.stand==='dagnacht'?'Nederland':'Jij');
+
+/* --- uitlezingen bijwerken --- */
+function werkBij(nu){
+  if(TAB!=='vrij'||!H)return;
+  const s=V.stand,txt=(id,t)=>{const e=$('#'+id);if(e&&e.textContent!==t)e.textContent=t;};
+  if(s==='verduistering'){
+    const v=V.ve;const sl=$('#vtijd');if(sl&&V.speelt)sl.value=v.f;
+    txt('ldatum',fDag(v.jd0));
+    if(v.soort==='zon'){
+      const L=H.licht();const p=L.hoogte<0?'zon onder':komma(L.bedekt*100)+' %';txt('lbedekt',p);
+      caption(v.soort==='zon'?'Zonsverduistering':'Maansverduistering',
+        L.hoogte<0?'Op jouw plek staat de zon onder de horizon. Kies een andere plek.':L.bedekt>=.999?'Jij staat in de kernschaduw van de maan: de zon is helemaal bedekt.':L.bedekt>0?'Jij staat in de halfschaduw van de maan: een deel van de zon is bedekt.':'Op jouw plek valt geen schaduw van de maan.');
+    }else{
+      const m=H.maanInSchaduw();txt('lbedekt',komma(m*100)+' %');
+      caption('Maansverduistering',m>=.999?'De maan staat helemaal in de kernschaduw van de aarde. Hij wordt donker en rood.':m>0?'Een deel van de maan staat in de kernschaduw van de aarde.':'De maan staat niet in de kernschaduw van de aarde.');
+    }
+    if(v.klaar&&!$('#vfb').textContent){
+      const uit=uitkomstVe(),zon=v.soort==='zon';
+      const zin={totaal:zon?'Er was een totale zonsverduistering te zien.':'De maan stond helemaal in de kernschaduw: een totale maansverduistering.',gedeeltelijk:zon?'Er was een gedeeltelijke zonsverduistering te zien.':'Een deel van de maan kwam in de kernschaduw: een gedeeltelijke maansverduistering.',geen:zon?'Vanaf deze plek was er geen verduistering.':'De maan kwam niet in de kernschaduw: geen maansverduistering.'}[uit];
+      const fb=$('#vfb');
+      if(v.voorspel){fb.className=v.voorspel===uit?'fb good':'fb bad';fb.innerHTML=`<b>${v.voorspel===uit?'Je voorspelling klopt.':'Je voorspelling klopte niet.'}</b> ${zin}`;}
+      else{fb.className='fb info';fb.textContent=zin;}
+      const vu=$('#vuit');if(vu)vu.textContent=!v.schuin?`De baan van de maan is plat. Dan is er bij elke ${zon?'nieuwe':'volle'} maan een verduistering.`:'';
+    }
+  }else if(s==='fasen'){
+    const f=V.fa,sl=$('#ftijd');if(sl&&V.speelt)sl.value=f.x;
+    const jd=f.nm0+f.x,fa=maanFase(jd);
+    txt('fdatum',fDag(jd));txt('ffase',faseNaam(fa));txt('fverl',komma(verlicht(fa)*100)+' %');
+    caption(faseNaam(fa)[0].toUpperCase()+faseNaam(fa).slice(1),`${komma(f.x,1)} dagen na nieuwe maan. De zon verlicht altijd de helft van de maan; jij ziet ${verlicht(fa)>.97?'die hele verlichte helft':verlicht(fa)<.03?'alleen de donkere kant':'een deel van de verlichte helft'}.`);
+  }else if(s==='seizoenen'){
+    const z=V.sz,sl=$('#ztijd');if(sl&&V.speelt)sl.value=Math.round(z.jd-jdDatum(1,1))+1;
+    const nl=daglengte(z.jd,52.1),nk=daglengte(z.jd,71.2),dec=Math.asin(Math.sin(23.44*Math.PI/180)*Math.sin(zonLengte(z.jd)))*180/Math.PI;
+    txt('zdatum',fDag(z.jd));txt('zdag',fUren(nl));txt('znk',nk>=23.99?'24 uur (middernachtzon)':nk<=.01?'0 uur (poolnacht)':fUren(nk));
+    const t=Math.abs(dec)<1.5?'De aardas staat niet naar de zon toe en niet ervan af. Overal op aarde zijn dag en nacht ongeveer even lang.':dec>0?'Het noordelijk halfrond is naar de zon toe gekeerd. In Nederland is het dan zomer: lange dagen.':'Het noordelijk halfrond is van de zon af gekeerd. In Nederland is het dan winter: korte dagen.';
+    txt('zuit',t);caption('Seizoenen',t);
+  }else if(s==='dagnacht'){
+    const d=V.dn,sl=$('#dtijd');if(sl&&V.speelt)sl.value=d.uur;
+    const h=H.zonHoogte(52.1,5.3);txt('dklok',fKlok(jdDn()));txt('dzon',komma(h)+'°');
+    const t=h>0?'Het is dag in Nederland: Nederland staat aan de kant van de zon.':h>-6?'De zon staat net onder de horizon: het schemert.':'Het is nacht in Nederland: Nederland staat aan de kant die van de zon af gekeerd is.';
+    txt('duit',t);caption('Dag en nacht',t);
+  }
+}
+
+/* =====================================================================
+   Uitleg: stap voor stap (het beeld loopt mee)
+   ===================================================================== */
+const WALK=[
+  {t:'1. De zon',p:'De zon is een heel grote, hete bol gas: een <b>ster</b>. De middellijn is ongeveer 1,4 miljoen km. Dat is ruim <b>100 keer</b> zo groot als de aarde. Binnenin is het ongeveer 15 miljoen °C, aan de buitenkant ongeveer 5500 °C.',
+   zet:()=>{H.stand('seizoenen');H.tijd(NU);H.zonBeeld();},cap:['De zon','Zelfs in dit beeld (niet op schaal) is de zon veel groter dan de aarde. In het echt is de zon nog veel groter: kies Echte schaal.']},
+  {t:'2. Dag en nacht',p:'De aarde draait om een denkbeeldige lijn van de noordpool naar de zuidpool: de <b>aardas</b>. Die draaiing heet de <b>aswenteling</b>. Eén rondje duurt <b>24 uur</b>. De kant naar de zon heeft dag, de andere kant nacht.',
+   zet:()=>{H.stand('dagnacht');H.plek(52.1,5.3);H.tijd(NU);stipNaam();},speel:dt=>H.tijd(H.tijd()+dt/24),cap:['Dag en nacht','De gele stip is Nederland. Kijk hoe Nederland van de nacht naar de dag draait.']},
+  {t:'3. Baan en omlooptijd',p:'De aarde beweegt ook om de zon. De weg die ze aflegt heet de <b>baan</b>: bijna een cirkel, gemiddeld 150 miljoen km van de zon. Eén ronde duurt <b>één jaar</b>: de <b>omlooptijd</b>.',
+   zet:()=>{H.stand('seizoenen');H.tijd(jdDatum(1,1));},speel:dt=>H.tijd(H.tijd()+dt*30),cap:['Baan en omlooptijd','Hier gaat een jaar voorbij in ongeveer 12 seconden.']},
+  {t:'4. Seizoenen',p:'De aardas staat <b>scheef</b> (23°) en wijst steeds dezelfde kant op. Rond <b>21 juni</b> is het noordelijk halfrond naar de zon gekeerd: zomer in Nederland, lange dagen. Rond <b>21 december</b> is het van de zon af gekeerd: winter, korte dagen.',
+   zet:()=>{H.stand('seizoenen');H.tijd(jdDatum(6,21));H.bovenNoordpool();},cap:['21 juni, gezien boven de noordpool','De oranje cirkel is de weg van Nederland in 24 uur. Het grootste deel ligt in het licht: een lange dag.']},
+  {t:'5. Schijngestalten',p:'De maan geeft zelf geen licht. De zon verlicht steeds de helft van de maan. Hoeveel van die helft jij ziet, hangt af van waar de maan staat. Zo zie je <b>nieuwe maan</b>, <b>eerste kwartier</b>, <b>volle maan</b> en <b>laatste kwartier</b>. Van nieuwe maan tot nieuwe maan duurt ongeveer <b>29,5 dagen</b>.',
+   zet:()=>{H.stand('fasen');H.inzet('maan','Zo zie je de maan');H.tijd(nieuweMaan(NU));},speel:dt=>H.tijd(H.tijd()+dt*3),cap:['Schijngestalten','Het kader linksonder laat zien hoe je de maan vanaf de aarde ziet.']},
+  {t:'6. Zonsverduistering',p:'Soms schuift de maan precies voor de zon. Dat kan alleen bij <b>nieuwe maan</b>. De maan maakt een kegelvormige schaduw. Waar de <b>kernschaduw</b> op de aarde valt, is de zon helemaal bedekt: een <b>totale zonsverduistering</b>. Dat gebied is klein.',
+   zet:()=>{zetUitlegVe('zon',.25,'midden');},speel:dt=>uitlegVeTijd(dt),cap:['Totale zonsverduistering','De gele stip staat in de kernschaduw. Linksonder zie je wat je daar ziet.']},
+  {t:'7. Kernschaduw en halfschaduw',p:'Rond de kernschaduw ligt de <b>halfschaduw</b>. Daar bedekt de maan maar een deel van de zon: een <b>gedeeltelijke zonsverduistering</b>. Vaak mist de kernschaduw de aarde helemaal. Dan is de verduistering overal gedeeltelijk.',
+   zet:()=>{zetUitlegVe('zon',1.2,'midden');},speel:dt=>uitlegVeTijd(dt),cap:['Gedeeltelijke zonsverduistering','De kernschaduw gaat langs de aarde. Alleen de halfschaduw raakt de aarde.']},
+  {t:'8. Maansverduistering',p:'Bij <b>volle maan</b> kan de maan door de schaduw van de <b>aarde</b> gaan. Dat is een <b>maansverduistering</b>. De maan wordt dan niet zwart, maar <b>donker rood</b>: een beetje zonlicht buigt door de lucht om de aarde heen.',
+   zet:()=>{zetUitlegVe('maan',.15,'midden');},speel:dt=>uitlegVeTijd(dt),cap:['Maansverduistering','De maan schuift door de kernschaduw van de aarde en kleurt rood.']},
+  {t:'9. Waarom niet elke maand?',p:'De baan van de maan ligt <b>schuin</b> (ongeveer 5°) ten opzichte van de baan van de aarde (het gele vlak). Meestal gaat de maan bij nieuwe maan net <b>boven of onder</b> de zon langs. Alleen als de maan bij nieuwe of volle maan precies door het vlak gaat, is er een verduistering.',
+   zet:()=>{zetUitlegVe('zon',2.4,'midden');H.kegels(true);},speel:dt=>uitlegVeTijd(dt),cap:['De maan gaat erlangs','Kijk naar het gele vlak: de maan staat erboven. De schaduw mist de aarde.']}
+];
+let W=0,UW=null,speelAlles=null;
+const UV={f:-1,jd0:0};
+function zetUitlegVe(soort,g,plek){
+  H.stand('verduistering');H.soort(soort);H.schuin(true);H.kegels(true);
+  UV.jd0=H.scenario(soort,g,NU);UV.f=-.9;H.tijd(UV.jd0+UV.f*hw());
+  H.inzet(soort,soort==='zon'?'Zo zie jij de zon':'Zo zie jij de maan');
+  const [la,lo]=(H.tijd(UV.jd0),H.middenSchaduw(soort));H.plek(la,lo);H.tijd(UV.jd0+UV.f*hw());H.beginbeeld();
+}
+function uitlegVeTijd(dt){UV.f+=dt/6;if(UV.f>1)UV.f=-.9;H.tijd(UV.jd0+UV.f*hw());}
+function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speelAlles}">${speelAlles?'⏸ Stop':'▶ Speel alles af'}</button><button type="button" class="btn sec" id="wanim" aria-pressed="${!!UW}" ${w.speel?'':'hidden'}>${UW?'⏸ Pauzeren':'▶ Beweging'}</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <ul class="feiten">
+        <li><b>Dag en nacht</b>: de aarde draait in 24 uur om haar as.</li>
+        <li><b>Jaar</b>: de aarde draait in één jaar om de zon (omlooptijd).</li>
+        <li><b>Seizoenen</b>: de aardas staat scheef. Is het noordelijk halfrond naar de zon gekeerd, dan is het zomer in Nederland.</li>
+        <li><b>Schijngestalten</b>: je ziet steeds een ander deel van de verlichte helft van de maan. Eén ronde duurt ongeveer 29,5 dagen.</li>
+      </ul>
+      <div class="decide"><div class="a"><b>Zonsverduistering</b><br>zon – <u>maan</u> – aarde<br>bij nieuwe maan</div><div class="b"><b>Maansverduistering</b><br>zon – <u>aarde</u> – maan<br>bij volle maan</div></div>
+      <p class="small">Hoe groot is het heelal eigenlijk? Kijk in <a href="../schaal-universum/index.html">Schaal van het universum</a>.</p></section>`;
+  const ga=(i,auto)=>{if(!auto&&speelAlles){clearTimeout(speelAlles);speelAlles=null;}W=i;const x=WALK[W];
+    UW=null;if(H){x.zet();caption(x.cap[0],x.cap[1]);legenda(LEG[H.S.stand]||'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
+    renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wanim').onclick=()=>{UW=UW?null:{stap:WALK[W].speel};renderUitleg();};
+  $('#wspeel').onclick=()=>{if(speelAlles){clearTimeout(speelAlles);speelAlles=null;UW=null;renderUitleg();return;}
+    ga(0,true);const door=()=>{speelAlles=setTimeout(()=>{if(W<WALK.length-1){ga(W+1,true);door();}else{speelAlles=null;UW=null;renderUitleg();}},9000);};door();renderUitleg();};
+  if(H&&nieuwTab){nieuwTab=false;w.zet();caption(w.cap[0],w.cap[1]);legenda(LEG[H.S.stand]||'');if(w.speel&&!RM_RED&&!UW){UW={stap:w.speel};renderUitleg();}}
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* =====================================================================
+   Oefenen
+   ===================================================================== */
+const LEVELS=[
+  {id:1,title:'Dag, nacht en jaar',ex:'aswenteling · omlooptijd',desc:'Hoe ontstaan dag en nacht? Hoelang duurt een dag en een jaar?'},
+  {id:2,title:'Seizoenen',ex:'21 juni · 21 december',desc:'Waarom is het zomer of winter? Hoe lang is de dag?'},
+  {id:3,title:'Schijngestalten',ex:'nieuwe maan → volle maan',desc:'Welke schijngestalte zie je bij een stand van de maan?'},
+  {id:4,title:'Verduisteringen',ex:'kernschaduw · halfschaduw',desc:'Zons- of maansverduistering? Wat zie je in de schaduw?'},
+  {id:5,title:'Alles door elkaar',ex:'mix',desc:'Vragen over alle onderdelen.'}
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+
+/* vragen uit een lijst: [vraag, goed, fout1, fout2, ..., uitleg, hint] */
+const MC=(vraag,goed,fout,uitleg,hint)=>({vraag,keuzes:schud([goed,...fout]),goed,uitleg,hint});
+const BANK={
+ 1:[
+  ()=>MC('Hoelang duurt het voordat de aarde één keer om haar as gedraaid is?','24 uur',['1 week','1 maand','1 jaar'],'Eén aswenteling duurt 24 uur: één dag en één nacht samen.','Denk aan één dag én één nacht.'),
+  ()=>MC('Hoelang doet de aarde over één ronde om de zon?','1 jaar',['24 uur','1 maand','29,5 dagen'],'De omlooptijd van de aarde is één jaar.','Na één ronde is het weer dezelfde datum.'),
+  ()=>MC('Hoe heet de denkbeeldige lijn door de aarde van de noordpool naar de zuidpool?','aardas',['evenaar','baan','omlooptijd'],'De aarde draait om de aardas.','De aarde draait eromheen.'),
+  ()=>MC('Hoe heet de weg die de aarde om de zon aflegt?','baan',['aardas','aswenteling','omlooptijd'],'De weg om de zon heet de baan. Die is bijna een cirkel.','Een weg in de ruimte.'),
+  ()=>MC('Hoe heet de tijd die de aarde nodig heeft voor één ronde om de zon?','omlooptijd',['aswenteling','daglengte','schijngestalte'],'De tijd voor één ronde heet de omlooptijd.','Om-loop-tijd.'),
+  ()=>MC('Hoe heet het draaien van de aarde om haar eigen as?','aswenteling',['omlooptijd','baan','schijngestalte'],'Het draaien om de as heet aswenteling. Daardoor krijg je dag en nacht.','As + wentelen (draaien).'),
+  ()=>MC('Hoeveel keer zo groot is de middellijn van de zon ongeveer, vergeleken met de aarde?','ruim 100 keer',['2 keer','10 keer','1 miljoen keer'],'De zon is ongeveer 1,4 miljoen km breed; de aarde 12 742 km. Dat is ruim 100 keer zo groot.','1 400 000 km tegenover 12 742 km.'),
+  ()=>MC('Waar is de zon het heetst?','binnenin: ongeveer 15 miljoen °C',['aan de buitenkant: ongeveer 15 miljoen °C','overal even heet','binnenin: ongeveer 100 °C'],'Binnenin is de zon ongeveer 15 miljoen °C. Aan de buitenkant ongeveer 5500 °C.','Het hart van de zon is het heetst.'),
+  ()=>MC('Waardoor wisselen dag en nacht elkaar af?','De aarde draait om haar as.',['De zon draait om de aarde.','De maan schuift voor de zon.','De aarde draait om de zon.'],'Door de aswenteling draait jouw plek steeds van de zon af en weer ernaartoe.','Wat duurt 24 uur?')
+ ],
+ 2:[
+  ()=>MC('Waarom is het in juli zomer in Nederland?','Het noordelijk halfrond is dan naar de zon toe gekeerd.',['De aarde staat dan dichter bij de zon.','De zon is in juli heter.','De aarde draait in juli sneller om haar as.'],'De aardas staat scheef. In juli is het noordelijk halfrond naar de zon gekeerd: de zon staat hoog en de dagen zijn lang.','Denk aan de scheve aardas.'),
+  ()=>MC('Wat is 21 december in Nederland?','de kortste dag van het jaar',['de langste dag van het jaar','de dag waarop dag en nacht even lang zijn','de warmste dag van het jaar'],'Op 21 december is het noordelijk halfrond het verst van de zon af gekeerd: de kortste dag.','Begin van de winter.'),
+  ()=>MC('Hoe lang is het licht op de noordpool op 21 december?','0 uur: het is de hele dag donker',['12 uur','24 uur','6 uur'],'Op 21 december is de noordpool van de zon af gekeerd. Het blijft 24 uur donker.','De noordpool is dan van de zon af gekeerd.'),
+  ()=>MC('Welk seizoen is het in Australië (zuidelijk halfrond) in juli?','winter',['zomer','lente','herfst'],'In juli is het zuidelijk halfrond van de zon af gekeerd. Daar is het dan winter.','Juli: welk halfrond is van de zon af gekeerd?'),
+  ()=>MC('Hoe groot is ongeveer de hoek tussen de aardas en de loodlijn op het vlak van de aardbaan?','23°',['0°','45°','90°'],'De aardas staat ongeveer 23° scheef.','Iets meer dan 20°.'),
+  ()=>MC('Hoelang duurt de nacht op de Noordkaap op 21 juni?','0 uur: de zon gaat niet onder',['12 uur','24 uur','8 uur'],'Op 21 juni is het noorden naar de zon gekeerd. Op de Noordkaap gaat de zon niet onder: middernachtzon.','De Noordkaap ligt heel ver in het noorden.'),
+  ()=>MC('Op welke andere dag wordt de aarde net zo door de zon beschenen als op 21 maart?','23 september',['21 juni','21 december','21 juli'],'Op 21 maart en 23 september staat de aardas niet naar de zon toe en niet ervan af. Dag en nacht zijn overal ongeveer even lang.','Begin van de herfst.')
+ ],
+ 3:[
+  ()=>MC('Waardoor kun je de maan zien?','De maan weerkaatst het licht van de zon.',['De maan geeft zelf licht.','De maan weerkaatst het licht van de sterren.','De maan is heet en gloeit.'],'De maan geeft zelf geen licht. Je ziet hem doordat de zon hem verlicht.','Geeft de maan zelf licht?'),
+  ()=>MC('Hoeveel dagen duurt het ongeveer van nieuwe maan tot de volgende nieuwe maan?','ongeveer 29,5 dagen',['7 dagen','ongeveer 14 dagen','365 dagen'],'Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen.','Ongeveer een maand.'),
+  ()=>MC('Bij welke schijngestalte kun je de maan niet zien?','nieuwe maan',['volle maan','eerste kwartier','laatste kwartier'],'Bij nieuwe maan staat de maan tussen aarde en zon. De donkere kant is naar jou gekeerd.','De maan staat dan tussen de aarde en de zon.'),
+  ()=>MC('Hoe ziet de maan eruit bij volle maan?','een grote, ronde, verlichte schijf',['helemaal donker','een smal sikkeltje','een halve schijf'],'Bij volle maan kijk je recht tegen de verlichte helft aan.','Je kijkt tegen de hele verlichte helft aan.'),
+  ()=>{const nm=jdDatum(rnd(1,11),rnd(1,28));return MC(`Op ${fDag(nm)} is het nieuwe maan. Wanneer is het ongeveer volle maan?`,fDag(nm+15),[fDag(nm+7),fDag(nm+22),fDag(nm+29)],'Van nieuwe maan tot volle maan duurt ruim 14 dagen.','De helft van 29,5 dagen.');},
+  ()=>{const nm=jdDatum(rnd(1,11),rnd(1,28));return MC(`Op ${fDag(nm)} is het nieuwe maan. Wanneer is het weer nieuwe maan?`,fDag(nm+29.5),[fDag(nm+15),fDag(nm+7),fDag(nm+22)],'Van nieuwe maan tot nieuwe maan duurt ongeveer 29,5 dagen.','Eén hele ronde van de maan.');}
+ ],
+ 4:[
+  ()=>MC('Bij welke schijngestalte kan er een zonsverduistering zijn?','nieuwe maan',['volle maan','eerste kwartier','laatste kwartier'],'De maan moet tussen de zon en de aarde staan. Dat is bij nieuwe maan.','Waar staat de maan bij een zonsverduistering?'),
+  ()=>MC('Bij welke schijngestalte kan er een maansverduistering zijn?','volle maan',['nieuwe maan','eerste kwartier','laatste kwartier'],'Bij een maansverduistering staat de aarde tussen zon en maan. Dat is bij volle maan.','De maan staat dan aan de andere kant van de aarde.'),
+  ()=>MC('Waarom is er niet bij elke nieuwe maan een zonsverduistering?','De baan van de maan ligt schuin ten opzichte van de baan van de aarde.',['De maan is te klein om de zon te bedekken.','De zon is dan te fel.','De maan draait de andere kant op.'],'Meestal gaat de maan net boven of onder de zon langs. Alleen als de maan bij nieuwe maan door het vlak van de aardbaan gaat, is er een verduistering.','Denk aan het gele vlak in het beeld.'),
+  ()=>MC('Waarom is een totale zonsverduistering maar in een klein gebied op aarde te zien?','De kernschaduw van de maan is op aarde maar klein.',['De maan is groter dan de aarde.','Het is dan bijna overal nacht.','Er zijn dan wolken.'],'De kernschaduw wordt naar de aarde toe steeds smaller. Alleen in die kleine vlek is de zon helemaal bedekt.','Kijk naar de vorm van de kernschaduw.'),
+  ()=>MC('Welke kleur heeft de maan bij een totale maansverduistering?','donker rood-oranje',['helemaal zwart','felwit','blauw'],'Een beetje zonlicht buigt door de lucht rond de aarde. Dat licht is rood. Daardoor wordt de maan donkerrood.','Denk aan de kleur van een zonsondergang.'),
+  ()=>MC('Wat zien mensen die in de halfschaduw van de maan staan?','een gedeeltelijke zonsverduistering',['een totale zonsverduistering','een maansverduistering','volle maan'],'In de halfschaduw is maar een deel van de zon bedekt.','Half-schaduw: een deel van de zon is bedekt.')
+ ]
+};
+
+/* vragen met het beeld */
+function beeldVraag(level){
+  if(!H)return null;
+  if(level===1){
+    const dag=Math.random()<.5;let uur=dag?rnd(10,16):kies([0,1,2,3,22,23]);
+    return {tag:'kijk naar het beeld',vraag:'De gele stip is Nederland. Is het daar nu dag of nacht?',
+      zet:()=>{H.stand('dagnacht');H.plek(52.1,5.3);V.dn.uur=uur;H.tijd(jdDn());stipNaam();caption('Dag of nacht?','Kijk waar de gele stip staat.');legenda(LEG.dagnacht);},
+      stappen:[{titel:'Dag of nacht?',keuzes:['dag','nacht'],goed:dag?'dag':'nacht',hint:'Staat de stip aan de kant van de zon (licht) of aan de donkere kant?',uitleg:dag?'De stip staat aan de verlichte kant: dag.':'De stip staat aan de donkere kant: nacht.'},
+        {titel:'Waardoor verandert dat?',keuzes:schud(['De aarde draait om haar as.','De zon draait om de aarde.','De aarde draait om de zon.','De maan schuift voor de zon.']),goed:'De aarde draait om haar as.',hint:'Wat duurt precies 24 uur?',uitleg:'Door de aswenteling draait Nederland in 24 uur van dag naar nacht en terug.'}],
+      res:dag?'Nederland: dag':'Nederland: nacht'};
+  }
+  if(level===2){
+    const k=kies([['21 juni',6,21,'n'],['21 december',12,21,'z'],['21 maart',3,21,'e'],['23 september',9,23,'e']]);
+    const stap2=k[3]==='e'
+      ?{titel:'Hoe lang is de dag dan in Nederland?',keuzes:schud(['ongeveer 12 uur','ongeveer 16 uur','ongeveer 8 uur','24 uur']),goed:'ongeveer 12 uur',hint:'Als geen van beide halfronden naar de zon gekeerd is, zijn dag en nacht even lang.',uitleg:'Dag en nacht zijn dan overal ongeveer even lang: 12 uur.'}
+      :{titel:'Welk seizoen begint dan in Nederland?',keuzes:schud(['zomer','winter','lente','herfst']),goed:k[3]==='n'?'zomer':'winter',hint:'Nederland ligt op het noordelijk halfrond.',uitleg:k[3]==='n'?'Het noordelijk halfrond is naar de zon gekeerd: de zomer begint.':'Het noordelijk halfrond is van de zon af gekeerd: de winter begint.'};
+    return {tag:'kijk naar het beeld',vraag:'Bekijk de stand van de aardas ten opzichte van de zon.',
+      zet:()=>{H.stand('seizoenen');H.tijd(jdDatum(k[1],k[2]));H.beginbeeld();caption('Welke stand is dit?','De witte lijn is de aardas. De oranje cirkel is de weg van Nederland in 24 uur.');legenda(LEG.seizoenen);},
+      stappen:[{titel:'Welk halfrond is naar de zon gekeerd?',keuzes:['het noordelijk halfrond','het zuidelijk halfrond','geen van beide'],goed:k[3]==='n'?'het noordelijk halfrond':k[3]==='z'?'het zuidelijk halfrond':'geen van beide',hint:'Kijk naar de bovenkant van de aardas (de noordpool): wijst die naar de zon toe of ervan af? Draai het beeld als dat helpt.',uitleg:k[3]==='e'?'De aardas wijst niet naar de zon toe en niet ervan af.':`De noordpool wijst ${k[3]==='n'?'naar de zon toe':'van de zon af'}.`},stap2],
+      res:`stand op ${k[0]}`};
+  }
+  if(level===3){
+    const fi=kies([0,2,4,6]),namen=['nieuwe maan','eerste kwartier','volle maan','laatste kwartier'],naam=FASEN[fi];
+    const kant={0:'vooral de donkere kant',2:'half de verlichte, half de donkere kant',4:'vooral de verlichte kant',6:'half de verlichte, half de donkere kant'}[fi];
+    return {tag:'kijk naar het beeld',vraag:'Je kijkt van boven (vanaf de noordpool) naar de aarde en de maan. De maan draait tegen de klok in.',
+      zet:()=>{H.stand('fasen');H.inzet(null);const nm=nieuweMaan(NU);H.tijd(nm+fi/8*29.530589);H.beginbeeld();caption('Welke schijngestalte?','Het licht komt van de zon. Kijk waar de maan staat.');legenda(LEG.fasen);},
+      na:()=>{H.inzet('maan','Zo zie je de maan');},
+      stappen:[{titel:'Welk deel van de maan zie je vanaf de aarde?',hulp:true,keuzes:['vooral de verlichte kant','vooral de donkere kant','half de verlichte, half de donkere kant'],goed:kant,hint:'Stel je voor dat je op de aarde staat en naar de maan kijkt. Welke kant van de maan is naar jou toe gekeerd?',uitleg:`Je ziet ${kant}.`},
+        {titel:'Welke schijngestalte zie je?',keuzes:namen,goed:naam,hint:fi===2||fi===6?'Eerste kwartier komt ongeveer een week ná nieuwe maan. Volg de draairichting van de maan vanaf nieuwe maan (tussen aarde en zon).':'Staat de maan tussen de aarde en de zon, of aan de andere kant?',uitleg:`Dit is ${naam}. Het kader linksonder laat zien hoe je de maan dan ziet.`}],
+      res:naam};
+  }
+  if(level===4){
+    const soort=Math.random()<.5?'plek':'welke';
+    if(soort==='welke'){
+      const zon=Math.random()<.5;
+      return {tag:'kijk naar het beeld',vraag:'Bekijk de stand van zon, aarde en maan en de schaduwkegels.',
+        zet:()=>{H.stand('verduistering');H.soort(zon?'zon':'maan');H.schuin(true);H.kegels(true);const j=H.scenario(zon?'zon':'maan',.2,NU);H.tijd(j);H.inzet(null);H.beginbeeld();caption('Welke verduistering is dit?','Gebruik de namen bij de hemellichamen.');legenda(LEG.verduistering);},
+        stappen:[{titel:'Wat staat er in het midden?',hulp:true,keuzes:['de maan','de aarde','de zon'],goed:zon?'de maan':'de aarde',hint:'Zoek de zon. Welk hemellichaam staat ertussen en maakt de schaduw?',uitleg:zon?'De maan staat tussen de zon en de aarde.':'De aarde staat tussen de zon en de maan.'},
+          {titel:'Welke verduistering is dit?',keuzes:['zonsverduistering','maansverduistering'],goed:zon?'zonsverduistering':'maansverduistering',hint:'De schaduw van de maan op de aarde: dan wordt de zon bedekt.',uitleg:zon?'De schaduw van de maan valt op de aarde: een zonsverduistering.':'De maan staat in de schaduw van de aarde: een maansverduistering.'}],
+        res:zon?'zonsverduistering':'maansverduistering'};
+    }
+    let doel=kies(['kern','half','geen']);
+    /* plek zoeken die echt in de gekozen schaduw ligt (in het midden van de verduistering) */
+    const zetScene=()=>{H.stand('verduistering');H.soort('zon');H.schuin(true);H.kegels(true);const j=H.scenario('zon',.25,NU);H.tijd(j);H.inzet(null);H.toonStip(true);return j;};
+    zetScene();const [la,lo]=H.middenSchaduw('zon');let p=[la,lo];
+    if(doel!=='kern'){let gevonden=false;
+      for(let t=0;t<800&&!gevonden;t++){const q=[Math.max(-80,Math.min(80,la+(Math.random()-.5)*(doel==='half'?50:160))),lo+(Math.random()-.5)*(doel==='half'?60:180)];H.plek(q[0],q[1]);const L=H.licht();
+        if(L.hoogte>.12&&(doel==='half'?(L.bedekt>.25&&L.bedekt<.9):L.bedekt===0)){p=q;gevonden=true;}}
+      if(!gevonden)doel='kern';}
+    H.plek(p[0],p[1]);
+    return {tag:'kijk naar het beeld',vraag:'Jij staat op de gele stip. Kijk naar de schaduw van de maan.',
+      zet:()=>{zetScene();H.plek(p[0],p[1]);H.beginbeeld();caption('Wat zie jij?','De gele stip is jouw plek. Je kunt het beeld draaien en inzoomen.');legenda(LEG.verduistering);},
+      na:()=>{H.toonStip(false);H.inzet('zon','Zo zie jij de zon');},
+      stappen:[{titel:'In welke schaduw sta jij?',hulp:true,keuzes:['in de kernschaduw','in de halfschaduw','niet in de schaduw'],goed:{kern:'in de kernschaduw',half:'in de halfschaduw',geen:'niet in de schaduw'}[doel],hint:'De kernschaduw is de kleine, donkere vlek. De halfschaduw is het grotere, grijze gebied eromheen.',uitleg:{kern:'Je staat in de kernschaduw.',half:'Je staat in de halfschaduw.',geen:'Je staat buiten de schaduw van de maan.'}[doel]},
+        {titel:'Wat zie jij?',keuzes:['een totale zonsverduistering','een gedeeltelijke zonsverduistering','geen zonsverduistering'],goed:{kern:'een totale zonsverduistering',half:'een gedeeltelijke zonsverduistering',geen:'geen zonsverduistering'}[doel],hint:'Kernschaduw: de zon is helemaal bedekt. Halfschaduw: een deel.',uitleg:'Linksonder zie je nu hoe jij de zon ziet.'}],
+      res:{kern:'kernschaduw: totaal',half:'halfschaduw: gedeeltelijk',geen:'geen schaduw'}[doel]};
+  }
+  return null;
+}
+function maakVraag(level){
+  const lv=level===5?rnd(1,4):level;
+  let q=null;
+  if(Math.random()<.5)q=beeldVraag(lv);
+  if(!q){const b=kies(BANK[lv])();q={tag:'kennis',vraag:'',stappen:[{titel:b.vraag,keuzes:b.keuzes,goed:b.goed,hint:b.hint,uitleg:b.uitleg}],res:b.goed};}
+  return q;
+}
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  if(H){H.stand('verduistering');H.soort('zon');H.kegels(true);H.schuin(true);const j=H.scenario('zon',.25,NU);H.tijd(j-.05);H.inzet(null);H.toonStip(false);H.beginbeeld();legenda(LEG.verduistering);}
+  caption('Zon, aarde en maan','Kies een onderdeel. Bij sommige vragen gebruik je het beeld.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  Q=maakVraag(R.level);Q.stap=0;Q.fout=false;
+  if(Q.stappen.length>1&&R.support==='none'){const s=Q.stappen.filter(x=>!x.hulp);if(s.length)Q.stappen=s;}
+  render();
+  if(H&&Q.zet)Q.zet();
+  else if(H){H.inzet(null);H.toonStip(false);}
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(!tekst||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  const kaarten=Q.stappen.map((s,i)=>{if(i>Q.stap)return '';const klaar=i<Q.stap;
+    return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.titel)}</h3>
+      ${!klaar?hint(s.hint):''}
+      <div class="choices">${s.keuzes.map(k=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${esc(k)}" ${klaar?'disabled':''}>${esc(k)}</button>`).join('')}</div>
+      ${!klaar?`<div class="actions"><button type="button" class="link" data-voor="${i}">Doe voor</button></div>`:''}
+      <div class="fb ${klaar?'good':''}" id="fb${i}" aria-live="polite">${klaar?`<b>Goed!</b> ${esc(s.uitleg)}`:''}</div></section>`;}).join('');
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    ${Q.vraag?`<div class="prompt"><div class="ask">${esc(Q.vraag)}</div></div>`:''}${kaarten}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;H&&H.toonStip(false);render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{Q.fout=true;const i=+b.dataset.voor;const k=[...$('#left').querySelectorAll(`.choice[data-s="${i}"]`)].find(x=>x.dataset.k===Q.stappen[i].goed);kiesAntwoord(i,k,true);});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>kiesAntwoord(+b.dataset.s,b,false));
+}
+function kiesAntwoord(i,b,voor){
+  const s=Q.stappen[i],goed=b.dataset.k===s.goed;
+  if(!goed){b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.hint||'Kijk nog eens goed.')} Kies een ander antwoord.`;return;}
+  Q.stap=i+1;
+  if(Q.stap<Q.stappen.length){renderVraag();const fb=$('#fb'+i);fb.innerHTML=`<b>${voor?'Zo moet het.':'Goed!'}</b> ${esc(s.uitleg)}`;return;}
+  if(Q.na&&H)Q.na();
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+i);if(voor){fb.className='fb info';fb.innerHTML=`<b>Zo moet het.</b> ${esc(s.uitleg)}`;}
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;H&&H.toonStip(false);if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+startBeeld();
+</script>
+</body>
+</html>

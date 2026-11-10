@@ -345,6 +345,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/schaal-universum/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Heelallab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Zon, aarde en maan in 3D: dag en nacht, seizoenen, schijngestalten en zons- en maansverduisteringen. Zie wat jij vanaf jouw plek op aarde ziet.",
+    plaatje: "img/heelallab.jpg",
+    bestand: "natuurkunde/heelallab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "gravitatie",
     titel: "Gravitatielab",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
