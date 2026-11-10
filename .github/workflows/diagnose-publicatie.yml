@@ -1,0 +1,65 @@
+name: Diagnose SSH en SFTP (alleen lezen)
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      SSH_HOST:
+        required: true
+      SSH_USER:
+        required: true
+      SSH_PRIVATE_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SFTP-bibliotheek installeren
+        run: pip install 'paramiko==3.5.1'
+      - name: Veiligheidsregressies testen
+        run: python3 bronnen/tests/publicatie-diagnose.py
+      - name: Vertrouwde SSH-configuratie klaarzetten
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          umask 077
+          mkdir -p ~/.ssh
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: DNS, IPv4 en IPv6, TCP, SSH, authenticatie en SFTP
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+        run: python3 .github/scripts/sftp_diagnose.py > diagnose.json
+      - name: Alleen gesaneerde meetresultaten tonen
+        if: always()
+        run: |
+          if [ -f diagnose.json ]; then
+            cat diagnose.json
+            cat diagnose.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Meetresultaten bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publicatie-diagnose
+          path: diagnose.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Sleutel opruimen
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts

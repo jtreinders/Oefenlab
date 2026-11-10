@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "alleen_lezen": true,
+  "poort": 22,
+  "adressen": [
+    {
+      "familie": "IPv4",
+      "tcp": {
+        "status": "fout",
+        "type": "TimeoutError",
+        "seconden": 8
+      },
+      "ssh_handshake": {
+        "status": "niet_getest"
+      },
+      "hostkey": {
+        "status": "niet_getest"
+      },
+      "authenticatie": {
+        "status": "niet_getest"
+      },
+      "sftp": {
+        "status": "niet_getest"
+      },
+      "doelmap": {
+        "status": "niet_getest"
+      },
+      "manifest_lezen": {
+        "status": "niet_getest"
+      }
+    }
+  ],
+  "configuratie": {
+    "status": "ok"
+  },
+  "dns": {
+    "status": "ok",
+    "seconden": 0,
+    "IPv4": 1,
+    "IPv6": 0
+  }
+}
