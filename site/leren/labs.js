@@ -55,6 +55,9 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
+  { id: 'heelallab', titel: 'Heelallab', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
+    banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
+
   { id: 'waterlab', titel: 'Waterlab', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
     banken: [{ bank: 'water', ld: ['fasen', 'kristal', 'drijf', 'neerslag', 'thermo', 'soorten', 'ijken', 'overgang', 'koken', 'punten', 'zout', 'diagram'] }] },
 

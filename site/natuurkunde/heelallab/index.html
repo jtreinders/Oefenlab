@@ -38,6 +38,8 @@
 .schuif .eind{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 .feiten{margin:0;padding-left:1.2em}
 #bed{display:grid;gap:10px}
+.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}
+.leren-link:hover{border-color:currentColor}
 .laag{position:absolute;inset:0;outline:none}
 .laag:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .lbl3d button.lb3{pointer-events:auto;cursor:pointer;min-height:28px}
@@ -72,6 +74,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=heelallab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -82,6 +85,7 @@
         <div class="laag" id="bzs" tabindex="0" hidden></div>
         <div class="laag" id="bsh" tabindex="0" hidden></div>
         <div class="laag" id="bhe" tabindex="0" hidden></div>
+        <div class="laag" id="bpl" tabindex="0" hidden></div>
         <div class="stage-msg" id="stagemsg" hidden></div>
         <span class="laden" id="laden">Beelden laden…</span>
       </div>
@@ -106,12 +110,14 @@
     <p><b>Sterrenhemel.</b> Ruim 60 heldere sterren met echte posities (afgerond, epoch 2000) en de lijnen van een paar bekende sterrenbeelden. Zwakkere sterren en de maan staan er niet in. Je kijkt vanaf het midden van Nederland (52° N); de hemel is plat getekend, zodat noord, oost, zuid en west naast elkaar passen. Planeten: posities uit de baangegevens van JPL (geldig 1800–2050), op enkele boogminuten nauwkeurig. In de periode vanaf november 2026 maakt Mars een lus in de Leeuw (tegenstand februari 2027): mooi om te laten zien dat planeten tussen de sterren bewegen.</p>
     <p><b>Sterren en sterrenbeelden.</b> Grootte, temperatuur en afstand van de sterren zijn afgeronde waarden uit de vakliteratuur; voor verre sterren lopen de schattingen flink uiteen (bijvoorbeeld de Poolster 320–430 lichtjaar, Alnilam 1300–2000 lichtjaar). Betelgeuze: straal ongeveer 750 × de zon en afstand ongeveer 550 lichtjaar (Joyce e.a., 2020); oudere boeken noemen "meer dan 1000 keer". De kleur bij een temperatuur is een benadering. In <i>Een sterrenbeeld in 3D</i> staan de sterren in hun echte richting en op hun geschatte afstand.</p>
     <p><b>De Melkweg.</b> De Melkweg in 3D is een <i>model</i>: een spiraal met ongeveer 60 000 puntjes, geen echte posities van sterren. Wel kloppen de doorsnede (ongeveer 100 000 lichtjaar), de plek van de zon (ongeveer 26 000 lichtjaar van het centrum, in het vlak) en de richting en afstand van de buren (Magelhaense Wolken 160 000 en 200 000 lichtjaar, Andromedastelsel 2,5 miljoen, Driehoekstelsel 2,7 miljoen lichtjaar). Aantal sterren in de Melkweg: schattingen 100 tot 400 miljard. Aantal sterrenstelsels in het waarneembare heelal: honderden miljarden (bijgesteld na metingen van New Horizons, 2021); oudere boeken noemen "meer dan 2000 miljard". Proxima Centauri staat op 4,2 lichtjaar (40 biljoen km); met de snelheid van Voyager 1 (17 km/s) doe je daar ruim 70 000 jaar over.</p>
+    <p><b>Extra: kometen, satellieten en exoplaneten.</b> Komeet Halley: baan met a = 17,8 AE en e = 0,967, omlooptijd ongeveer 76 jaar (door het punt het dichtst bij de zon in 1986, de volgende keer in 2061). De staart is schematisch: hij groeit binnen ongeveer 3 AE en wijst van de zon af. Meteoor: schematische hoogtes (oplichten vanaf ongeveer 120 km). Satellieten: de aarde is dezelfde foto als in het 3D-beeld, omgerekend naar een bol gezien van boven de noordpool; ze draait mee (1 seconde in de animatie = 46 minuten), zodat een satelliet op 36 000 km boven dezelfde plek blijft. Omlooptijd en snelheid berekend uit de baanhoogte; de levensduur zonder bijsturen (300 km: maanden, 400 km: ongeveer een jaar, 800 km: honderden jaren) is een ruwe waarde, want die hangt sterk af van de zonneactiviteit. Exoplaneten: de dip in de helderheid is (straal planeet / straal ster)²: ongeveer 1 % voor een planeet zo groot als Jupiter voor een ster als de zon, 0,01 % voor een planeet zo groot als de aarde. Aantal bevestigde exoplaneten: meer dan 6000 (NASA, september 2025); oudere boeken noemen "meer dan vierduizend" (eind 2020).</p>
     <p><b>Zonnestelsel.</b> Het 3D-zonnestelsel is hetzelfde als in <a href="../schaal-universum/index.html">Schaal van het universum</a> (het lab laadt dat bestand). Afstanden, omlooptijden en snelheden in de kaartjes: NASA Planetary Fact Sheet, afgerond zoals in lesboeken (1 AE = 150 miljoen km). Een omlooptijd in "dagen" telt 365 dagen per jaar bij het rekenen; een week 7 dagen, een jaar 52 weken.</p>
   </details>
 </div>
 <script src="../../terug.js" defer></script>
 <script type="module">
 import {maakHemel, jdVan, datumVan, zonLengte, maanFase, daglengte, nieuweMaan} from './hemel3d.js';
+import {maakPlus, omloopMin, snelheid, levensduur, EXO} from './plus2d.js';
 import {maakSterrenhemel, PLANEET, planeetRaDec, STERDATA, sterKleur, zonHoogte as zonHoogteNL} from './sterrenhemel.js';
 
 /* ---------- hulpjes ---------- */
@@ -149,7 +155,7 @@ const V={stand:'verduistering',speelt:false,
   sh:{richting:180,uur:21,datum:'',sporen:false},
   pb:{planeet:'mars',dag:0,jd0:0},
   zs:{snel:7,ringen:false},
-  st:{tot:6},sb:{beeld:'Orion',zicht:true},sk:{datum:'',uur:22,melkweg:true},mw:{aanzicht:'boven',draai:false}};
+  st:{tot:6},sb:{beeld:'Orion',zicht:true},ko:{deel:'komeet'},sk:{datum:'',uur:22,melkweg:true},mw:{aanzicht:'boven',draai:false}};
 V.sh.datum=V.sk.datum=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'});V.pb.jd0=Math.floor(NU-.5)+.5+19/24;
 V.fa.nm0=nieuweMaan(NU)>NU?nieuweMaan(NU)-29.530589:nieuweMaan(NU);V.fa.x=NU-V.fa.nm0;
 const SIT={zon:{totaal:.25,gedeeltelijk:1.2,geen:2.4},maan:{totaal:.15,gedeeltelijk:.75,geen:2.4}};
@@ -164,11 +170,12 @@ const LEG={
 };
 
 /* drie beeldlagen: 3D zon-aarde-maan, 3D zonnestelsel, sterrenhemel (2D) */
-let SH=null,Z=null,Zbezig=null,HE=null,HEbezig=null,BLD='3d',ZI=null,schaalEcht=false,namenAan=true;
+let PL=null,SH=null,Z=null,Zbezig=null,HE=null,HEbezig=null,BLD='3d',ZI=null,schaalEcht=false,namenAan=true;
 function bld(n){
-  BLD=n;$('#b3d').hidden=n!=='3d';$('#bzs').hidden=n!=='zs';$('#bsh').hidden=n!=='sh';$('#bhe').hidden=n!=='he';
+  BLD=n;$('#b3d').hidden=n!=='3d';$('#bzs').hidden=n!=='zs';$('#bsh').hidden=n!=='sh';$('#bhe').hidden=n!=='he';$('#bpl').hidden=n!=='pl';
   H&&H.actief(n==='3d');if(Z){n==='zs'?Z.start():Z.stop();}SH&&SH.actief(n==='sh');HE&&HE.actief(n==='he');
-  $('#schaalseg').hidden=n==='sh'||n==='he';
+  if(PL){PL.actief(n==='pl');if(n!=='pl')PL.speel(false);}
+  $('#schaalseg').hidden=n==='sh'||n==='he'||n==='pl';
 }
 function zorgHE(){
   if(HE)return Promise.resolve(HE);
@@ -193,6 +200,7 @@ function toonSH(){bld('sh');SH.namen(namenAan);}
 async function startBeeld(){
   SH=maakSterrenhemel($('#bsh'),{opRichting:r=>{V.sh.richting=Math.round(r*180/Math.PI);document.querySelectorAll('[data-rich]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(((V.sh.richting-+b.dataset.rich+540)%360)-180)<23)));}});
   SH.actief(false);
+  PL=maakPlus($('#bpl'),{opSpeel:aan=>{if(V.speelt!==aan&&PLUSSTAND.includes(V.stand)&&TAB==='vrij'){V.speelt=aan;const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}}});
   try{
     H=await maakHemel($('#b3d'),{
       opLaden:f=>{$('#laden').textContent=f<1?`Beelden laden… ${Math.round(f*100)}%`:'';if(f>=1)$('#laden').hidden=true;},
@@ -203,12 +211,18 @@ async function startBeeld(){
     m.innerHTML='<div><b>?</b>Je browser kan geen 3D-beelden tonen (WebGL staat uit). De rest van het lab werkt wel.</div>';
   }
   if(H){const st=H.stand;H.stand=x=>{bld('3d');st(x);};}
+  /* link met ?tab=oefen|vrij|uitleg, &onderwerp=z|s|h|p, &stap=1.., &onderdeel=<naam> (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) */
+  try{const q=new URLSearchParams(location.search),t=q.get('tab'),o=q.get('onderwerp'),st=+q.get('stap'),od=q.get('onderdeel');
+    if(od&&STANDEN.some(x=>x[0]===od))V.stand=od;
+    if(o&&WALKS[o]){UT=o;W=Math.max(0,Math.min(WALKS[o].stappen.length-1,(st||1)-1));}
+    if(['oefen','vrij','uitleg'].includes(t)&&t!==TAB){TAB=t;nieuwTab=true;tabKnoppen.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));}
+  }catch(e){}
   render();
   let vt=performance.now();const lus=t=>{requestAnimationFrame(lus);const dt=Math.min(.1,(t-vt)/1000);vt=t;stap(dt);};requestAnimationFrame(lus);
 }
 document.querySelectorAll('[data-schaal]').forEach(b=>b.onclick=()=>{schaalEcht=b.dataset.schaal==='1';H&&H.echt(schaalEcht);Z&&Z.zetEcht(schaalEcht);
   document.querySelectorAll('[data-schaal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
-$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';namenAan=aan;$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);Z&&Z.zetNamen(aan);SH&&SH.namen(aan);HE&&HE.namen(aan);};
+$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';namenAan=aan;$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);Z&&Z.zetNamen(aan);SH&&SH.namen(aan);HE&&HE.namen(aan);PL&&PL.namen(aan);};
 $('#begin').onclick=()=>{if(BLD==='3d')H&&H.beginbeeld();else if(BLD==='zs')Z&&Z.beginbeeld();else if(BLD==='he')HE&&HE.beginbeeld();else if(SH){SH.richting(V.stand==='sterrenhemel'?V.sh.richting:180);}};
 
 /* ---------- tijd laten lopen ---------- */
@@ -229,7 +243,9 @@ function stap(dt){
   }
   const nu=performance.now();if(nu-laatsteBij>120){laatsteBij=nu;werkBij();}
 }
-function zetSpelen(aan){V.speelt=aan;if(Z)Z.zetSpelen(aan&&V.stand==='zonnestelsel'&&TAB==='vrij');const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}
+const PLUSSTAND=['kometen','satellieten','exoplaneten'];
+function toonPL(modus){bld('pl');PL.modus(modus);PL.namen(namenAan);}
+function zetSpelen(aan){V.speelt=aan;if(PL&&PLUSSTAND.includes(V.stand)&&TAB==='vrij')PL.speel(aan);else if(PL&&!aan)PL.speel(false);if(Z)Z.zetSpelen(aan&&V.stand==='zonnestelsel'&&TAB==='vrij');const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}
 const jdDn=()=>{const d=new Date();return jdVan(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())))+(V.dn.uur-offsetNL())/24;};
 /* tijdzoneverschil van Nederland met UTC op een datum (uur) */
 function offsetOp(y,m,d){return +new Intl.DateTimeFormat('nl-NL',{hour:'numeric',hourCycle:'h23',...TZ}).format(new Date(Date.UTC(y,m-1,d,12)))-12;}
@@ -257,8 +273,9 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
    ===================================================================== */
 const STANDEN=[['verduistering','Zons- en maansverduistering','z'],['fasen','Schijngestalten van de maan','z'],['seizoenen','Seizoenen','z'],['dagnacht','Dag en nacht','z'],
   ['sterrenhemel','De sterrenhemel vanaf Nederland','s'],['planeetbaan','Een planeet tussen de sterren','s'],['zonnestelsel','Het zonnestelsel in 3D','s'],
-  ['sterren','Sterren vergelijken','h'],['sterrenbeeld','Een sterrenbeeld in 3D','h'],['sterrenkaart','De sterrenkaart','h'],['melkweg','De Melkweg en andere sterrenstelsels','h']];
-const GROEP={z:'Zon, aarde en maan',s:'Sterrenhemel en zonnestelsel',h:'De bouw van het heelal'};
+  ['sterren','Sterren vergelijken','h'],['sterrenbeeld','Een sterrenbeeld in 3D','h'],['sterrenkaart','De sterrenkaart','h'],['melkweg','De Melkweg en andere sterrenstelsels','h'],
+  ['kometen','Kometen en meteoren','p'],['satellieten','Satellieten','p'],['exoplaneten','Exoplaneten','p']];
+const GROEP={z:'Zon, aarde en maan',s:'Sterrenhemel en zonnestelsel',h:'De bouw van het heelal',p:'Extra: kometen, satellieten en exoplaneten'};
 function renderVrij(){
   const s=V.stand,i=STANDEN.findIndex(x=>x[0]===s);
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
@@ -274,7 +291,7 @@ function renderVrij(){
   $('#svor').onclick=()=>zetStand(STANDEN[(i+STANDEN.length-1)%STANDEN.length][0]);
   $('#svol').onclick=()=>zetStand(STANDEN[(i+1)%STANDEN.length][0]);
   legenda(LEG[s]);
-  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn,sterrenhemel:bedSh,planeetbaan:bedPb,zonnestelsel:bedZs,sterren:bedSt,sterrenbeeld:bedSb,sterrenkaart:bedSk,melkweg:bedMw})[s]();if(STANDEN[i][2]==='z')stipNaam();
+  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn,sterrenhemel:bedSh,planeetbaan:bedPb,zonnestelsel:bedZs,sterren:bedSt,sterrenbeeld:bedSb,sterrenkaart:bedSk,melkweg:bedMw,kometen:bedKo,satellieten:bedSa,exoplaneten:bedEx})[s]();if(STANDEN[i][2]==='z')stipNaam();
   werkBij(true);
 }
 const speelKnop=()=>`<button type="button" class="btn" id="speel" aria-pressed="${V.speelt}">${V.speelt?'⏸ Pauzeren':'▶ Afspelen'}</button>`;
@@ -538,6 +555,66 @@ const MWTEKST={boven:'De Melkweg van boven: een spiraal van ongeveer 100 000 lic
   opzij:'Van opzij is de Melkweg een platte schijf met een verdikking in het midden.',
   zon:'Vanaf de zon kijk je langs de schijf. Je ziet een band van licht: zo zie je de Melkweg aan de hemel.',
   buren:'De Melkweg is maar één van de sterrenstelsels. Het Andromedastelsel staat 2,5 miljoen lichtjaar verderop.'};
+
+/* --- kometen en meteoren --- */
+function bedKo(){
+  const k=V.ko,K=PL.S.komeet,M=PL.S.meteoor;
+  $('#bed').innerHTML=`
+    <span class="seg" role="group" aria-label="Wat bekijk je?"><button type="button" data-ko="komeet" aria-pressed="${k.deel==='komeet'}">Komeet</button><button type="button" data-ko="meteoor" aria-pressed="${k.deel==='meteoor'}">Meteoor</button></span>
+    ${k.deel==='komeet'?`
+    <span class="seg" role="group" aria-label="Zoom"><button type="button" data-kz="heel" aria-pressed="${K.zoom==='heel'}">Hele baan</button><button type="button" data-kz="dicht" aria-pressed="${K.zoom==='dicht'}">Dicht bij de zon</button></span>
+    <div class="schuif"><label for="kojaar">Jaar</label><input type="range" id="kojaar" min="1986" max="2062" step="0.05" value="${K.jaar}"><div class="eind"><span>1986</span><span>2024</span><span>2062</span></div></div>
+    <div class="actions">${speelKnop()}</div>
+    <p class="small">Een <b>komeet</b> is een brok ijs met stof en gruis. Hij draait in een erg uitgerekte baan om de zon. Komt hij dicht bij de zon, dan verdampt een deel van het ijs. Er ontstaat een wolk en een lange <b>staart</b>, die van de zon af wijst. De komeet Halley was in 1986 te zien en komt in 2061 terug.</p>`:`
+    <span class="seg" role="group" aria-label="Grootte">${[['korrel','zandkorrel'],['kiezel','kiezelsteen'],['rots','rotsblok']].map(([v,t])=>`<button type="button" data-mt="${v}" aria-pressed="${M.soort===v}">${t}</button>`).join('')}</span>
+    <div class="actions"><button type="button" class="btn" id="mval">Laat vallen</button></div>
+    <p class="small">Een <b>meteoroïde</b> is een stukje steen of gruis in de ruimte. Komt het in de dampkring, dan remt de lucht het af. Het wordt zo heet dat het gaat gloeien: een <b>meteoor</b> of "vallende ster". Bereikt een stuk de grond, dan heet het een <b>meteoriet</b>.</p>`}
+    <p class="uitkomst" id="kouit" aria-live="polite"></p>`;
+  document.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{zetSpelen(false);k.deel=b.dataset.ko;bedKo();werkBij(true);});
+  if(k.deel==='komeet'){
+    document.querySelectorAll('[data-kz]').forEach(b=>b.onclick=()=>{K.zoom=b.dataset.kz;if(K.zoom==='dicht'&&PL.komeetPos(K.jaar).r>3)K.jaar=2060.6;document.querySelectorAll('[data-kz]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+    $('#kojaar').oninput=e=>{zetSpelen(false);K.jaar=+e.target.value;werkBij(true);};
+    koppelSpeel(()=>{if(K.jaar>=2062)K.jaar=1986;});
+  }else{
+    document.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{M.soort=b.dataset.mt;M.t=0;PL.speel(false);document.querySelectorAll('[data-mt]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+    $('#mval').onclick=()=>{M.t=0;PL.speel(true);};
+  }
+  toonPL(k.deel);
+}
+/* --- satellieten --- */
+const SATH=[[300,'300 km'],[400,'400 km'],[800,'800 km'],[1200,'1200 km'],[35786,'36 000 km']];
+function bedSa(){
+  const s=PL.S.satelliet;
+  $('#bed').innerHTML=`
+    <span class="small"><b>Hoogte boven de aarde</b></span>
+    <span class="seg" role="group" aria-label="Hoogte">${SATH.map(([h,t])=>`<button type="button" data-sh="${h}" aria-pressed="${s.h0===h}">${t}</button>`).join('')}</span>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="sajaren">Laat jaren voorbijgaan</button><button type="button" class="btn sec" id="saopn">Opnieuw</button></div>
+    <div class="lees"><div><b id="saom">–</b><span>één rondje</span></div><div><b id="sav">–</b><span>snelheid</span></div><div><b id="sald">–</b><span>valt terug na</span></div><div><b id="sanu">–</b><span>hoogte nu</span></div></div>
+    <p class="small">Boven de dampkring is bijna geen lucht. Daar houdt een satelliet zijn snelheid en draait hij jarenlang rond, net als de maan. Maar onder 1000 km zit nog een heel klein beetje lucht. Die remt de satelliet langzaam af. Hij zakt en verbrandt ten slotte in de dampkring.</p>`;
+  document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{s.h0=+b.dataset.sh;s.jaren=0;s.versnel=false;document.querySelectorAll('[data-sh]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+  $('#sajaren').onclick=()=>{s.versnel=true;zetSpelen(true);};
+  $('#saopn').onclick=()=>{s.jaren=0;s.versnel=false;werkBij(true);};
+  koppelSpeel();
+  toonPL('satelliet');
+}
+/* --- exoplaneten --- */
+function bedEx(){
+  const e=PL.S.exo;
+  $('#bed').innerHTML=`
+    <span class="small"><b>Grootte van de planeet</b></span>
+    <span class="seg" role="group" aria-label="Grootte van de planeet">${Object.keys(EXO).map(k=>`<button type="button" data-ep="${k}" aria-pressed="${e.planeet===k}">${{aarde:'als de aarde',neptunus:'als Neptunus',jupiter:'als Jupiter'}[k]}</button>`).join('')}</span>
+    <label class="small" for="exP">Omlooptijd van de planeet</label>
+    <select id="exP">${[2,4,8].map(v=>`<option value="${v}" ${v===e.P?'selected':''}>${v} dagen</option>`).join('')}</select>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="exopn">Opnieuw meten</button><button type="button" class="btn sec" id="exzoom" aria-pressed="${e.inzoom}">${e.inzoom?'Grafiek normaal':'Grafiek inzoomen'}</button></div>
+    <div class="lees"><div><b id="exdip">–</b><span>dipje in de helderheid</span></div></div>
+    <p class="small">Een <b>exoplaneet</b> draait om een andere ster dan de zon. Je kunt hem niet zien. Maar schuift hij voor zijn ster langs, dan wordt de ster heel even een beetje minder helder: een <b>dipje</b>. Komt het dipje steeds na dezelfde tijd terug, dan draait er een planeet om de ster. Er zijn er nu meer dan 6000 bekend.</p>`;
+  document.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{e.planeet=b.dataset.ep;e.t=0;document.querySelectorAll('[data-ep]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+  $('#exP').onchange=x=>{e.P=+x.target.value;e.t=0;werkBij(true);};
+  $('#exopn').onclick=()=>{e.t=0;zetSpelen(true);};
+  $('#exzoom').onclick=()=>{e.inzoom=!e.inzoom;$('#exzoom').textContent=e.inzoom?'Grafiek normaal':'Grafiek inzoomen';$('#exzoom').setAttribute('aria-pressed',String(e.inzoom));};
+  koppelSpeel(()=>{if(e.t>=e.P*3.2)e.t=0;});
+  e.vast=null;toonPL('exoplaneet');
+}
 /* --- uitlezingen bijwerken --- */
 function werkBij(nu){
   if(TAB!=='vrij')return;
@@ -558,6 +635,16 @@ function werkBij(nu){
     legenda('<span><i class="dot" style="background:#ff9a6a"></i>planeet (één punt per dag)</span><span><i class="lk" style="background:#ffd27a"></i>weg van de zon langs de sterren</span>');
     return;
   }
+  if(s==='kometen'){
+    if(V.ko.deel==='komeet'){const K=PL.S.komeet,p=PL.komeetPos(K.jaar),sl=$('#kojaar');if(sl&&V.speelt)sl.value=K.jaar;if(K.jaar>2062)K.jaar=1986;
+      const t=p.r<3?'De komeet is dicht bij de zon: het ijs verdampt en er groeit een staart, van de zon af.':'De komeet is ver van de zon: hij is een koude brok ijs zonder staart.';txt('kouit',t);caption('De komeet Halley',t);}
+    else{const n=PL.S._meteoor||'meteoroïde';const t={'meteoroïde':'Een meteoroïde in de ruimte, op weg naar de aarde.','meteoor ("vallende ster")':'In de dampkring gloeit hij op: een meteoor.','meteoriet':'Een stuk heeft de grond bereikt: een meteoriet. Er ontstaat een krater.','opgebrand':'Hij is helemaal verdampt voordat hij de grond bereikte.'}[n]||'';txt('kouit',t);caption('Meteoroïde, meteoor, meteoriet',t);}
+    legenda('');return;}
+  if(s==='satellieten'){const S2=PL.S.satelliet,h=PL.satHoogte(),om=omloopMin(S2.h0),ld=levensduur(S2.h0);
+    txt('saom',om>200?komma(om/60,1)+' uur':komma(om)+' minuten');txt('sav',komma(snelheid(S2.h0),1)+' km/s');txt('sald',ld>1e4?'blijft rond draaien':ld<1?'een paar maanden':ld<=1?'ongeveer een jaar':'een paar honderd jaar');
+    txt('sanu',PL.S._sat&&PL.S._sat.op?'verbrand':komma(h)+' km');
+    caption('Een satelliet op '+komma(S2.h0)+' km',S2.h0>30000?'Op 36 000 km duurt één rondje precies een dag: de satelliet staat dan steeds boven dezelfde plek.':ld>1e4?'Zo hoog is geen lucht meer: de satelliet blijft eeuwenlang rond draaien.':'Hier is nog een klein beetje lucht. Kies "Laat jaren voorbijgaan".');legenda('');return;}
+  if(s==='exoplaneten'){const e=PL.S.exo,r=EXO[e.planeet].r;txt('exdip',komma(r*r*100,r*r*100<.1?3:1)+' %');caption('Een planeet voor een ster','De grafiek tekent de helderheid van de ster. '+(e.planeet==='aarde'?'Een planeet zo groot als de aarde geeft maar een heel klein dipje: zoom de grafiek in.':'Elke keer dat de planeet voor de ster langs gaat, is er een dipje.'));legenda('');return;}
   if(s==='sterren'){caption('Sterren op schaal','Elke ster in zijn eigen kleur. '+(V.st.tot>=7?'De zon is hier bijna niet meer te zien.':'De zon staat links.'));legenda('');return;}
   if(s==='sterrenbeeld'){caption(V.sb.beeld+' in 3D','De gele stippellijnen lopen van de aarde naar elke ster. Bij elke ster staat de afstand in lichtjaar (lj).');legenda('<span><i class="dot" style="background:#8fc0ff"></i>aarde</span><span><i class="lk" style="background:#96b4ff"></i>lijnen van het sterrenbeeld</span><span><i class="lk" style="background:#ffd479"></i>zichtlijn</span>');return;}
   if(s==='sterrenkaart'){const jd=jdSk();txt('skklok',fDag(jd)+', '+fKlok(jd));caption('Sterrenkaart','De hemel boven Nederland op '+fDag(jd)+' om '+fKlok(jd)+'.');legenda('<span><i class="lk" style="background:#96b4ff"></i>sterrenbeeld</span><span><i class="lk" style="background:#ffd27a"></i>weg van de zon (ecliptica)</span><span><i class="vk" style="background:#3a4466"></i>Melkweg</span>');return;}
@@ -677,7 +764,22 @@ const WALK3=[
   {t:'9. Andere sterrenstelsels',p:'Er zijn nog veel meer sterrenstelsels. Sommige hebben spiraalarmen, andere zijn meer bolvormig. Onze grote buur is het <b>Andromedastelsel</b>, op 2,5 miljoen lichtjaar. Het stelsel <b>M81</b> zie je met een kleine telescoop bij de Grote Beer. In het hele heelal zijn er <b>honderden miljarden</b> sterrenstelsels. (Oudere boeken noemen "2000 miljard"; nieuwe metingen geven minder.) Hoe groot het heelal is, zie je in <a href="../schaal-universum/index.html">Schaal van het universum</a>.',
    zet:()=>{toonHE('melkweg',h=>{h.draai(false);h.aanzicht('buren');});},cap:['De buren','De Melkweg, de Magelhaense Wolken, Andromeda en Driehoek.']}
 ];
-const WALKS={z:{titel:'Zon, aarde en maan',stappen:WALK},s:{titel:'Sterrenhemel en zonnestelsel',stappen:WALK2},h:{titel:'De bouw van het heelal',stappen:WALK3}};
+/* vierde onderwerp: extra */
+const WALK4=[
+  {t:'1. Kometen',p:'Een <b>komeet</b> is een brok <b>ijs</b> met stof en gruis. Hij draait in een erg <b>uitgerekte baan</b> om de zon. Ver van de zon is hij koud en klein. Dicht bij de zon verdampt een deel van het ijs. Dan ontstaat er een wolk rond de komeet en een miljoenen kilometers lange <b>staart</b>. De staart wijst altijd van de zon af.',
+   zet:()=>{toonPL('komeet');PL.S.komeet.zoom='heel';PL.S.komeet.jaar=2040;PL.speel(true);},cap:['De komeet Halley','Ver weg gaat hij langzaam, dicht bij de zon snel.']},
+  {t:'2. Elke 76 jaar',p:'De komeet <b>Halley</b> was in 1986 goed te zien vanaf de aarde. Rond <b>2061</b> komt hij terug. Zijn omlooptijd is dus ongeveer 2061 − 1986 = <b>75 à 76 jaar</b>.',
+   zet:()=>{toonPL('komeet');PL.S.komeet.zoom='dicht';PL.S.komeet.jaar=2060.9;PL.speel(true);},cap:['Halley dicht bij de zon','In 2061 staat Halley weer dicht bij de zon.']},
+  {t:'3. Meteoroïde, meteoor, meteoriet',p:'In het zonnestelsel zweven ontelbare stukjes steen en gruis: <b>meteoroïden</b>. Komt er een in de dampkring, dan remt de lucht hem af. Hij wordt heet en gaat gloeien: een <b>meteoor</b> of vallende ster. Een groot stuk kan de grond bereiken: een <b>meteoriet</b>. Bij een inslag kan een krater ontstaan.',
+   zet:()=>{toonPL('meteoor');PL.S.meteoor.soort='rots';PL.S.meteoor.t=0;PL.speel(true);},cap:['Een rotsblok valt','Het gloeit op in de dampkring en slaat in: een meteoriet.']},
+  {t:'4. Satellieten',p:'Om de aarde draaien veel <b>satellieten</b>. Een raket brengt ze in hun baan. Boven de dampkring is bijna geen lucht. Niets remt de satelliet af, dus hij houdt zijn snelheid en blijft jaren rondjes draaien, net als de maan.',
+   zet:()=>{toonPL('satelliet');const s2=PL.S.satelliet;s2.h0=800;s2.jaren=0;s2.versnel=false;PL.speel(true);},cap:['Een satelliet op 800 km','Eén rondje duurt ongeveer 100 minuten.']},
+  {t:'5. Terugvallen',p:'Onder <b>1000 km</b> zit nog een heel klein beetje lucht. Die remt de satelliet langzaam af. Hij zakt en <b>verbrandt</b> in de dampkring. Op 800 km duurt dat een paar honderd jaar, op 400 km ongeveer een jaar en op 300 km een paar maanden. Oude satellieten worden daarom vaak bewust naar een veilige baan gestuurd of in de dampkring gestuurd.',
+   zet:()=>{toonPL('satelliet');const s2=PL.S.satelliet;s2.h0=300;s2.jaren=0;s2.versnel=true;PL.speel(true);},cap:['Een satelliet op 300 km','De tijd gaat hier heel snel: na een paar maanden verbrandt hij.']},
+  {t:'6. Exoplaneten',p:'Ook andere sterren hebben planeten: <b>exoplaneten</b> (exo = buiten). Je kunt ze niet zien: ze weerkaatsen te weinig licht. Sterrenkundigen meten daarom het licht van de ster. Schuift een planeet voor de ster langs, dan is de ster even iets minder helder: een <b>dipje</b>. Komt het dipje steeds na dezelfde tijd terug, dan is dat het bewijs. Er zijn er nu meer dan 6000 bekend.',
+   zet:()=>{toonPL('exoplaneet');const e=PL.S.exo;e.planeet='jupiter';e.P=4;e.t=0;e.inzoom=false;e.vast=null;PL.speel(true);},cap:['Een planeet zo groot als Jupiter','Elke 4 dagen een dipje van ongeveer 1 %.']}
+];
+const WALKS={z:{titel:'Zon, aarde en maan',stappen:WALK},s:{titel:'Sterrenhemel en zonnestelsel',stappen:WALK2},h:{titel:'De bouw van het heelal',stappen:WALK3},p:{titel:'Extra: kometen, satellieten en exoplaneten',stappen:WALK4}};
 let UT='z';
 let W=0,UW=null,speelAlles=null;
 const UV={f:-1,jd0:0};
@@ -688,7 +790,7 @@ function zetUitlegVe(soort,g,plek){
   const [la,lo]=(H.tijd(UV.jd0),H.middenSchaduw(soort));H.plek(la,lo);H.tijd(UV.jd0+UV.f*hw());H.beginbeeld();
 }
 function uitlegVeTijd(dt){UV.f+=dt/6;if(UV.f>1)UV.f=-.9;H.tijd(UV.jd0+UV.f*hw());}
-function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);}
+function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);PL&&PL.speel(false);}
 const SAMEN={
  z:`<ul class="feiten">
         <li><b>Dag en nacht</b>: de aarde draait in 24 uur om haar as.</li>
@@ -711,6 +813,12 @@ const SAMEN={
         <li>Op een <b>sterrenkaart</b> betekent een groter rondje een helderdere ster. De kaart geldt voor één moment en één plek.</li>
         <li>Een <b>sterrenstelsel</b> is een enorme groep sterren. Ons sterrenstelsel, de <b>Melkweg</b>, is spiraalvormig; de band aan de hemel is het deel dat we van binnenuit zien.</li>
         <li><b>Lichtjaar</b>: de afstand die licht in een jaar aflegt, ongeveer 9,5 biljoen km.</li>
+      </ul>`,
+ p:`<ul class="feiten">
+        <li><b>Komeet</b>: brok ijs met stof en gruis in een uitgerekte baan. Dicht bij de zon: wolk en staart, van de zon af.</li>
+        <li><b>Meteoroïde</b>: stukje steen in de ruimte. <b>Meteoor</b>: gloeit op in de dampkring (vallende ster). <b>Meteoriet</b>: bereikt de grond.</li>
+        <li><b>Satelliet</b>: blijft rond draaien omdat er boven de dampkring niets is dat hem afremt. Onder 1000 km valt hij na verloop van tijd terug en verbrandt.</li>
+        <li><b>Exoplaneet</b>: planeet om een andere ster. Gevonden door steeds terugkerende dipjes in het licht van de ster.</li>
       </ul>`};
 function renderUitleg(){
   const WALK=WALKS[UT].stappen,w=WALK[W];
@@ -724,7 +832,7 @@ function renderUitleg(){
       ${SAMEN[UT]}
       <p class="small">Hoe groot is het heelal eigenlijk? Kijk in <a href="../schaal-universum/index.html">Schaal van het universum</a>.</p></section>`;
   const ga=(i,auto)=>{if(!auto&&speelAlles){clearTimeout(speelAlles);speelAlles=null;}W=i;const x=WALK[W];
-    UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);if(H||UT!=='z'){x.zet();caption(x.cap[0],x.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
+    UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);PL&&PL.speel(false);if(H||UT!=='z'){x.zet();caption(x.cap[0],x.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
     renderUitleg();};
   $('#uonderw').onchange=e=>{stopUitleg();UT=e.target.value;ga(0);};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
@@ -752,6 +860,7 @@ const LEVELS=[
   {id:10,title:'Sterren',ex:'grootte · kleur · lichtjaar',desc:'Wat is een ster? Hoe verschillen sterren van elkaar?'},
   {id:11,title:'Sterrenbeelden en sterrenkaart',ex:'Orion · Grote Beer',desc:'Sterrenbeelden herkennen en een sterrenkaart lezen.'},
   {id:12,title:'Melkweg en sterrenstelsels',ex:'spiraal · Andromeda',desc:'De Melkweg aan de hemel en als sterrenstelsel. Andere sterrenstelsels.'},
+  {id:13,title:'Extra: kometen, satellieten en exoplaneten',ex:'staart · terugvallen · dipje',desc:'Kometen en meteoren, satellieten en hoe je exoplaneten vindt.'},
   {id:5,title:'Alles door elkaar',ex:'mix',desc:'Vragen over alle onderdelen.'}
 ];
 const NR=id=>LEVELS.findIndex(l=>l.id===id)+1;
@@ -871,6 +980,23 @@ BANK[12]=[
   ()=>MC('Op een foto van de Hubble-telescoop zie je duizenden stipjes. Wat zijn dat?','sterrenstelsels, elk met miljarden sterren',['losse sterren in de Melkweg','planeten','stofjes op de lens'],'De stipjes zijn sterrenstelsels. Elk stelsel bestaat uit miljarden sterren.','Ze staan nog veel verder weg dan sterren.'),
   ()=>MC('Hoeveel sterrenstelsels zijn er ongeveer in het heelal?','honderden miljarden',['88','ongeveer 1000','precies één: de Melkweg'],'Volgens nieuwe metingen zijn het er honderden miljarden. Oudere boeken noemen 2000 miljard.','Heel veel, maar het precieze getal is onzeker.'),
   ()=>MC('Waarom zie je de Melkweg aan de hemel als een band?','We kijken van binnenuit langs de platte schijf.',['De Melkweg is een smalle streep.','De maan verlicht een strook.','De band is een wolk in de dampkring.'],'De Melkweg is een platte schijf. Wij staan erin en kijken langs de schijf: dan zie je een band.','Kijk naar het model "vanaf de zon".')
+];
+
+BANK[13]=[
+  ()=>MC('Waaruit bestaat een komeet?','ijs, gemengd met stof en gruis',['gloeiend gas','vooral ijzer','alleen stof'],'Een komeet is een brok ijs met stof en gruis.','Denk aan een vuile sneeuwbal.'),
+  ()=>MC('Wanneer krijgt een komeet een staart?','als hij dicht bij de zon komt',['als hij ver van de zon is','als hij langs de maan gaat','altijd'],'Dicht bij de zon verdampt een deel van het ijs. Het gas vormt een wolk en een staart.','Waardoor verdampt ijs?'),
+  ()=>MC('Welke kant wijst de staart van een komeet op?','van de zon af',['naar de zon toe','altijd naar de aarde','altijd achter de komeet aan'],'De staart wijst van de zon af, ook als de komeet al van de zon weg beweegt.','Kijk in het beeld bij Kometen.'),
+  ()=>MC('De komeet Halley was in 1986 te zien en komt rond 2061 terug. Hoe groot is zijn omlooptijd ongeveer?','75 jaar',['25 jaar','150 jaar','2061 jaar'],'2061 − 1986 = 75 jaar.','Trek de jaartallen van elkaar af.'),
+  ()=>MC('Hoe heet een stukje steen dat door de ruimte zweeft?','meteoroïde',['meteoor','meteoriet','komeet'],'In de ruimte heet het een meteoroïde.','Nog niet in de dampkring.'),
+  ()=>MC('Hoe heet een "vallende ster"?','meteoor',['meteoriet','meteoroïde','komeet'],'Een meteoroïde die in de dampkring gloeit, heet een meteoor.','Hij gloeit in de lucht.'),
+  ()=>MC('Hoe heet een stuk steen uit de ruimte dat op de grond terechtkomt?','meteoriet',['meteoor','meteoroïde','planetoïde'],'Bereikt een stuk de grond, dan heet het een meteoriet.','Het ligt op de grond.'),
+  ()=>MC('Waarom gaat een meteoor gloeien?','De lucht remt hem af; daarbij komt veel warmte vrij.',['Hij weerkaatst het licht van de maan.','Hij botst tegen een satelliet.','Hij bestaat uit gloeiend gas.'],'Door de grote snelheid komt bij het afremmen door de lucht veel warmte vrij.','Wat doet de lucht met hem?'),
+  ()=>MC('Waarom kan een satelliet jarenlang rond de aarde blijven draaien?','Boven de dampkring is geen lucht die hem afremt.',['Hij heeft een motor die steeds aan staat.','De maan trekt hem mee.','Hij is heel licht.'],'Zonder lucht is er niets dat hem afremt. Hij houdt de snelheid die hij bij de lancering kreeg.','Wat remt hem af?'),
+  ()=>MC('Wat gebeurt er met een satelliet die lager dan 1000 km rond de aarde draait?','Hij valt na verloop van tijd terug en verbrandt.',['Hij draait voor altijd door.','Hij vliegt de ruimte in.','Hij landt vanzelf heel.'],'Er zit nog een heel klein beetje lucht. Die remt hem langzaam af.','Denk aan het beeld bij Satellieten.'),
+  ()=>{const o=kies([[300,'een paar maanden'],[400,'ongeveer een jaar'],[800,'een paar honderd jaar']]);return MC(`Een satelliet draait op ${o[0]} km hoogte en wordt niet bijgestuurd. Hoelang duurt het ongeveer voordat hij terugvalt?`,o[1],['een paar maanden','ongeveer een jaar','een paar honderd jaar'].filter(x=>x!==o[1]),'Hoe hoger de baan, hoe minder lucht en hoe langer het duurt.','Hoe hoger, hoe langer.');},
+  ()=>MC('Wat is een exoplaneet?','een planeet die om een andere ster dan de zon draait',['een planeet buiten de dampkring','een dwergplaneet','een planeet zonder maan'],'Exo betekent buiten: een planeet buiten ons zonnestelsel.','Exo = buiten.'),
+  ()=>MC('Hoe vinden sterrenkundigen een exoplaneet meestal?','Ze meten kleine dipjes in het licht van de ster.',['Ze maken een foto van de planeet.','Ze sturen er een lander naartoe.','Ze tellen zijn manen.'],'De planeet schuift voor de ster langs. Dan is de ster even iets minder helder.','Kijk naar de grafiek bij Exoplaneten.'),
+  ()=>MC('Waarom zijn dipjes van een planeet zo groot als de aarde moeilijk te meten?','Het dipje is heel klein: ongeveer 0,01 %.',['De aarde is te snel.','Zulke planeten bestaan niet.','Ze geven zelf licht.'],'Een kleine planeet bedekt maar een heel klein stukje van de ster.','Vergelijk de grootte van de planeet met die van de ster.')
 ];
 
 /* rekenen met AE: invulvragen */
@@ -1003,6 +1129,24 @@ function beeldVraag(level){
         {titel:'Wat leer je hieruit?',keuzes:['De sterren van een sterrenbeeld staan verschillend ver weg.','Alle sterren van een sterrenbeeld staan even ver.','Orion is een sterrenstelsel.'],goed:'De sterren van een sterrenbeeld staan verschillend ver weg.',hint:'Vergelijk de afstanden.',uitleg:'De figuur van een sterrenbeeld zie je alleen vanaf de aarde.'}],
       res:'Orion in 3D'};
   }
+  if(level===13&&PL&&Math.random()<.5){
+    if(Math.random()<.5){
+      /* omlooptijd aflezen uit de grafiek */
+      const P=kies([2,4,8]);
+      return {tag:'kijk naar het beeld',vraag:'Een telescoop meet de helderheid van een ster. Je ziet de grafiek onder de ster.',
+        zet:()=>{toonPL('exoplaneet');const e=PL.S.exo;e.planeet='jupiter';e.P=P;e.t=P*3.2;e.inzoom=false;e.vast=1;PL.namen(false);PL.speel(false);caption('Dipjes in het licht','Lees de tijd tussen twee dipjes af.');legenda('');},
+        na:()=>{PL.namen(namenAan);PL.S.exo.vast=null;},
+        stappen:[{titel:'Wat veroorzaakt de dipjes?',hulp:true,keuzes:['Een planeet schuift steeds voor de ster langs.','De ster gaat steeds even uit.','Er trekt een wolk voor de telescoop.'],goed:'Een planeet schuift steeds voor de ster langs.',hint:'Ze komen steeds na dezelfde tijd terug.',uitleg:'Steeds na dezelfde tijd een dipje: er draait een planeet om de ster.'},
+          {titel:'Hoeveel dagen zitten er tussen twee dipjes? Dat is de omlooptijd.',soort:'getal',goed:P,tol:.3,eenheid:'dagen',hint:'Lees de tijd af bij het eerste en het tweede dipje en trek ze van elkaar af.',uitleg:`De dipjes liggen ${P} dagen uit elkaar. De omlooptijd is ${P} dagen.`}],
+        res:`omlooptijd ${P} dagen`};
+    }
+    const soort=kies(['korrel','rots']);
+    return {tag:'kijk naar het beeld',vraag:'Een stuk steen uit de ruimte komt in de dampkring van de aarde.',
+      zet:()=>{toonPL('meteoor');const M=PL.S.meteoor;M.soort=soort;M.t=soort==='rots'?1.04:.5;PL.namen(false);PL.speel(false);caption('Wat zie je?','Kijk waar het steentje is en of het gloeit.');legenda('');},
+      na:()=>{PL.namen(namenAan);},
+      stappen:[{titel:'Hoe heet wat je ziet?',keuzes:['meteoor','meteoriet','meteoroïde','komeet'],goed:soort==='rots'?'meteoriet':'meteoor',hint:'Gloeit hij in de lucht, of ligt hij op de grond?',uitleg:soort==='rots'?'Hij heeft de grond bereikt: een meteoriet.':'Hij gloeit in de dampkring: een meteoor (vallende ster).'}],
+      res:soort==='rots'?'meteoriet':'meteoor'};
+  }
   if(level===12&&Math.random()<.5){
     return {tag:'kijk naar het beeld',vraag:'Je ziet een model van ons sterrenstelsel. Je kijkt vanaf de plek van de zon.',
       zet:()=>{toonHE('melkweg',h=>{h.draai(false);h.aanzicht('zon');});caption('Wat zie je?','Kijk naar de band van licht.');legenda('');},
@@ -1014,7 +1158,7 @@ function beeldVraag(level){
   return null;
 }
 function maakVraag(level){
-  const lv=level===5?kies([1,2,3,4,6,7,8,9,10,11,12]):level;
+  const lv=level===5?kies([1,2,3,4,6,7,8,9,10,11,12,13]):level;
   if(lv===9)return rekenVraag();
   let q=null;
   if(Math.random()<.5)q=beeldVraag(lv);
