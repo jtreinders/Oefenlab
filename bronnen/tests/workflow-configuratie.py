@@ -89,6 +89,50 @@ class Configuratie(unittest.TestCase):
                 else:
                     self.assertTrue(all(v == 'true' for v in flags.values()))
 
+    def test_pr_detectie_met_meerdere_commits_en_vooruitgelopen_doelbranch(self):
+        stappen = WORKFLOWS['controle-en-zip.yml']['jobs']['controle']['steps']
+        self.assertEqual(stappen[0]['with']['fetch-depth'], '0')
+        stap = next(s for s in stappen if s.get('id') == 'wijzigingen')
+        self.assertEqual(stap['env']['PR_BASE_SHA'], '${{ github.event.pull_request.base.sha }}')
+        self.assertEqual(stap['env']['PR_HEAD_SHA'], '${{ github.event.pull_request.head.sha }}')
+        for eerder, verwacht in (('.github/scripts/sftp_publiceer_site.py', True),
+                                 ('site/favicon.ico', True),
+                                 ('bronnen/tests/sftp-publicatie.py', True),
+                                 ('README.md', False)):
+            with self.subTest(eerder=eerder), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                def git(*args):
+                    return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+                def commit(pad):
+                    p = root / pad
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(pad)
+                    git('add', '.')
+                    git('commit', '-qm', pad)
+                git('init', '-q', '-b', 'main')
+                git('config', 'user.email', 'test@example.invalid')
+                git('config', 'user.name', 'Regressietest')
+                commit('basis.txt')
+                git('checkout', '-qb', 'pr')
+                commit(eerder)
+                commit('laatste-documentatie.md')
+                head = git('rev-parse', 'HEAD')
+                git('checkout', '-q', 'main')
+                # Publicatiebestand alleen op main mag geen PR-selectie veroorzaken.
+                commit('.github/workflows/alleen-main.yml')
+                base = git('rev-parse', 'HEAD')
+                git('merge', '--no-ff', '-qm', 'Synthetische PR-merge', 'pr')
+                output = root / 'outputs'
+                output.touch()
+                env = dict(os.environ, PR_BASE_SHA=base, PR_HEAD_SHA=head,
+                           GITHUB_OUTPUT=str(output))
+                result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', stap['run']],
+                                        cwd=root, env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(output.read_text(), 'publicatie=true\n' if verwacht else '')
+                self.assertEqual(set((root / 'gewijzigd.txt').read_text().splitlines()),
+                                 {eerder, 'laatste-documentatie.md'})
+
     def test_resultaatmelding_bij_succes_en_mislukking(self):
         script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['resultaat']['steps'][0]['run']
         for resultaat in ('success', 'failure', 'cancelled', 'skipped'):
