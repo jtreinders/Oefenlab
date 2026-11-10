@@ -122,16 +122,20 @@ class Configuratie(unittest.TestCase):
                 commit('.github/workflows/alleen-main.yml')
                 base = git('rev-parse', 'HEAD')
                 git('merge', '--no-ff', '-qm', 'Synthetische PR-merge', 'pr')
-                output = root / 'outputs'
-                output.touch()
-                env = dict(os.environ, PR_BASE_SHA=base, PR_HEAD_SHA=head,
-                           GITHUB_OUTPUT=str(output))
-                result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', stap['run']],
-                                        cwd=root, env=env, capture_output=True, text=True)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(output.read_text(), 'publicatie=true\n' if verwacht else '')
-                self.assertEqual(set((root / 'gewijzigd.txt').read_text().splitlines()),
-                                 {eerder, 'laatste-documentatie.md'})
+                merge = git('rev-parse', 'HEAD')
+                # Zowel een checkout van de echte PR-head als GitHubs merge-ref.
+                for checkout in (head, merge):
+                    git('checkout', '-q', '--detach', checkout)
+                    output = root / 'outputs'
+                    output.write_text('')
+                    env = dict(os.environ, PR_BASE_SHA=base, PR_HEAD_SHA=head,
+                               GITHUB_OUTPUT=str(output))
+                    result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', stap['run']],
+                                            cwd=root, env=env, capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(output.read_text(), 'publicatie=true\n' if verwacht else '')
+                    self.assertEqual(set((root / 'gewijzigd.txt').read_text().splitlines()),
+                                     {eerder, 'laatste-documentatie.md'})
 
     def test_resultaatmelding_bij_succes_en_mislukking(self):
         script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['resultaat']['steps'][0]['run']
