@@ -1,0 +1,266 @@
+[
+  {
+    "url": "https://jtreinders.nl/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [
+      "https://jtreinders.nl/"
+    ],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/;$1stroke=",
+    "status": 404,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/%3E",
+    "status": 404,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/geodriehoek.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/reflections-kleur.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/natuurkunde/krachten/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/rekenhuis/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/aardrijkskunde/boerenlab-sahel.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/rekenhuis/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/wiskunde/rekenhuis/?tuinproef=1",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/sitemap.xml",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://jtreinders.nl/robots.txt",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [
+      "https://jtreinders.nl/"
+    ],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/;$1stroke=",
+    "status": 404,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/%3E",
+    "status": 404,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/wiskunde/geodriehoek.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/natuurkunde/reflections-kleur.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/natuurkunde/krachten/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/wiskunde/rekenhuis/index.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/aardrijkskunde/boerenlab-sahel.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/wiskunde/vergelijkingen/lijnen.html",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/wiskunde/rekenhuis/",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/wiskunde/rekenhuis/?tuinproef=1",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/sitemap.xml",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  },
+  {
+    "url": "https://www.jtreinders.nl/robots.txt",
+    "status": 200,
+    "location": null,
+    "x_robots_tag": null,
+    "canonical": [],
+    "robots": [],
+    "proefscript": false,
+    "ongeldige_hrefs": []
+  }
+]

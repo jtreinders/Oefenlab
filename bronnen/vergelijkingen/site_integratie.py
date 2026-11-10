@@ -34,4 +34,6 @@ def maak_site(html):
 </style>
 </head>''')
     html = html.replace('</body>', '<script src="../../gedeeld/uitleg-animatie.js"></script>\n<script src="../../terug.js" defer></script>\n</body>')
+    if titel == 'Vergelijkingen · Formules en lijnen':
+        html = html.replace('</head>', '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n</head>')
     return html
