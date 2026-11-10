@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heelallab – zon, maan, sterren en planeten</title>
-<meta name="description" content="Bekijk zon, aarde en maan in 3D, de sterrenhemel vanaf Nederland en het zonnestelsel: van verduisteringen tot planeten en de AE.">
+<meta name="description" content="Bekijk zon, aarde en maan in 3D, de sterrenhemel vanaf Nederland, het zonnestelsel, sterren, sterrenbeelden en de Melkweg.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -53,6 +53,10 @@
 .infokaart dt{color:var(--muted)}
 .infokaart dd{margin:0;font-weight:700}
 .maten{width:100%;height:auto;max-width:420px}
+.stertab{width:100%;border-collapse:collapse;font-size:.92rem}
+.stertab th,.stertab td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.stertab td.n{text-align:right;font-variant-numeric:tabular-nums}
+.stertab .kl{display:inline-block;width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:5px;border:1px solid #6a7690}
 #bed>.small{margin-bottom:-6px}
 .lb3.rand{background:rgba(40,30,10,.8);border-color:#ffd27a;color:#ffe2a6}
 @media (max-width:880px){.viewer-card .stage{height:330px}body.vraag-actief .stage{height:230px}}
@@ -77,6 +81,7 @@
         <div class="laag" id="b3d" tabindex="0"></div>
         <div class="laag" id="bzs" tabindex="0" hidden></div>
         <div class="laag" id="bsh" tabindex="0" hidden></div>
+        <div class="laag" id="bhe" tabindex="0" hidden></div>
         <div class="stage-msg" id="stagemsg" hidden></div>
         <span class="laden" id="laden">Beelden laden…</span>
       </div>
@@ -99,13 +104,15 @@
     <p><b>Getallen.</b> Zon: middellijn ±1,4 miljoen km (109 × de aarde), kern ±15 miljoen °C, oppervlak ±5500 °C (5772 K). Sommige lesboeken noemen 5800 °C; dat is de temperatuur in kelvin. Aardas 23,4° scheef. Daglengte berekend uit de declinatie van de zon, zonder breking van het licht in de dampkring (in het echt is de dag een paar minuten langer). Maanmaand (nieuwe maan tot nieuwe maan) 29,5 dagen; één omloop ten opzichte van de sterren 27,3 dagen.</p>
     <p><b>Bronnen.</b> Texturen van zon, aarde, wolken, maan en sterrenhemel: Solar System Scope (CC BY 4.0), gedeeld met <a href="../schaal-universum/index.html">Schaal van het universum</a>. Formules voor de stand van de zon en de draaiing van de aarde: Astronomical Almanac (benaderingen met lage nauwkeurigheid). Het lab volgt de leerdoelen voor de onderbouw over zon, aarde en maan, de sterrenhemel en het zonnestelsel; de bouw van het heelal volgt later.</p>
     <p><b>Sterrenhemel.</b> Ruim 60 heldere sterren met echte posities (afgerond, epoch 2000) en de lijnen van een paar bekende sterrenbeelden. Zwakkere sterren en de maan staan er niet in. Je kijkt vanaf het midden van Nederland (52° N); de hemel is plat getekend, zodat noord, oost, zuid en west naast elkaar passen. Planeten: posities uit de baangegevens van JPL (geldig 1800–2050), op enkele boogminuten nauwkeurig. In de periode vanaf november 2026 maakt Mars een lus in de Leeuw (tegenstand februari 2027): mooi om te laten zien dat planeten tussen de sterren bewegen.</p>
+    <p><b>Sterren en sterrenbeelden.</b> Grootte, temperatuur en afstand van de sterren zijn afgeronde waarden uit de vakliteratuur; voor verre sterren lopen de schattingen flink uiteen (bijvoorbeeld de Poolster 320–430 lichtjaar, Alnilam 1300–2000 lichtjaar). Betelgeuze: straal ongeveer 750 × de zon en afstand ongeveer 550 lichtjaar (Joyce e.a., 2020); oudere boeken noemen "meer dan 1000 keer". De kleur bij een temperatuur is een benadering. In <i>Een sterrenbeeld in 3D</i> staan de sterren in hun echte richting en op hun geschatte afstand.</p>
+    <p><b>De Melkweg.</b> De Melkweg in 3D is een <i>model</i>: een spiraal met ongeveer 60 000 puntjes, geen echte posities van sterren. Wel kloppen de doorsnede (ongeveer 100 000 lichtjaar), de plek van de zon (ongeveer 26 000 lichtjaar van het centrum, in het vlak) en de richting en afstand van de buren (Magelhaense Wolken 160 000 en 200 000 lichtjaar, Andromedastelsel 2,5 miljoen, Driehoekstelsel 2,7 miljoen lichtjaar). Aantal sterren in de Melkweg: schattingen 100 tot 400 miljard. Aantal sterrenstelsels in het waarneembare heelal: honderden miljarden (bijgesteld na metingen van New Horizons, 2021); oudere boeken noemen "meer dan 2000 miljard". Proxima Centauri staat op 4,2 lichtjaar (40 biljoen km); met de snelheid van Voyager 1 (17 km/s) doe je daar ruim 70 000 jaar over.</p>
     <p><b>Zonnestelsel.</b> Het 3D-zonnestelsel is hetzelfde als in <a href="../schaal-universum/index.html">Schaal van het universum</a> (het lab laadt dat bestand). Afstanden, omlooptijden en snelheden in de kaartjes: NASA Planetary Fact Sheet, afgerond zoals in lesboeken (1 AE = 150 miljoen km). Een omlooptijd in "dagen" telt 365 dagen per jaar bij het rekenen; een week 7 dagen, een jaar 52 weken.</p>
   </details>
 </div>
 <script src="../../terug.js" defer></script>
 <script type="module">
 import {maakHemel, jdVan, datumVan, zonLengte, maanFase, daglengte, nieuweMaan} from './hemel3d.js';
-import {maakSterrenhemel, PLANEET, planeetRaDec, zonHoogte as zonHoogteNL} from './sterrenhemel.js';
+import {maakSterrenhemel, PLANEET, planeetRaDec, STERDATA, sterKleur, zonHoogte as zonHoogteNL} from './sterrenhemel.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -141,8 +148,9 @@ const V={stand:'verduistering',speelt:false,
   ve:{soort:'zon',sit:'totaal',schuin:true,kegels:true,plek:'midden',f:-1,jd0:0,voorspel:'',klaar:false,lat:52.1,lon:5.3},
   sh:{richting:180,uur:21,datum:'',sporen:false},
   pb:{planeet:'mars',dag:0,jd0:0},
-  zs:{snel:7,ringen:false}};
-V.sh.datum=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'});V.pb.jd0=Math.floor(NU-.5)+.5+19/24;
+  zs:{snel:7,ringen:false},
+  st:{tot:6},sb:{beeld:'Orion',zicht:true},sk:{datum:'',uur:22,melkweg:true},mw:{aanzicht:'boven',draai:false}};
+V.sh.datum=V.sk.datum=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'});V.pb.jd0=Math.floor(NU-.5)+.5+19/24;
 V.fa.nm0=nieuweMaan(NU)>NU?nieuweMaan(NU)-29.530589:nieuweMaan(NU);V.fa.x=NU-V.fa.nm0;
 const SIT={zon:{totaal:.25,gedeeltelijk:1.2,geen:2.4},maan:{totaal:.15,gedeeltelijk:.75,geen:2.4}};
 const SITNAAM={totaal:'Totale verduistering',gedeeltelijk:'Gedeeltelijke verduistering',geen:'De maan gaat er net langs'};
@@ -156,12 +164,18 @@ const LEG={
 };
 
 /* drie beeldlagen: 3D zon-aarde-maan, 3D zonnestelsel, sterrenhemel (2D) */
-let SH=null,Z=null,Zbezig=null,BLD='3d',ZI=null,schaalEcht=false,namenAan=true;
+let SH=null,Z=null,Zbezig=null,HE=null,HEbezig=null,BLD='3d',ZI=null,schaalEcht=false,namenAan=true;
 function bld(n){
-  BLD=n;$('#b3d').hidden=n!=='3d';$('#bzs').hidden=n!=='zs';$('#bsh').hidden=n!=='sh';
-  H&&H.actief(n==='3d');if(Z){n==='zs'?Z.start():Z.stop();}SH&&SH.actief(n==='sh');
-  $('#schaalseg').hidden=n==='sh';
+  BLD=n;$('#b3d').hidden=n!=='3d';$('#bzs').hidden=n!=='zs';$('#bsh').hidden=n!=='sh';$('#bhe').hidden=n!=='he';
+  H&&H.actief(n==='3d');if(Z){n==='zs'?Z.start():Z.stop();}SH&&SH.actief(n==='sh');HE&&HE.actief(n==='he');
+  $('#schaalseg').hidden=n==='sh'||n==='he';
 }
+function zorgHE(){
+  if(HE)return Promise.resolve(HE);
+  if(!HEbezig)HEbezig=import('./heelal3d.js').then(m=>{HE=m.maakHeelal($('#bhe'));HE.namen(namenAan);return HE;}).catch(()=>{const m=$('#stagemsg');m.hidden=false;m.innerHTML='<div><b>?</b>Dit 3D-beeld kan hier niet getoond worden.</div>';return null;});
+  return HEbezig;
+}
+async function toonHE(modus,fn){bld('he');const h=await zorgHE();if(!h||BLD!=='he')return;h.actief(true);h.modus(modus);fn&&fn(h);}
 function zorgZ(){
   if(Z)return Promise.resolve(Z);
   if(!Zbezig)Zbezig=(async()=>{
@@ -194,8 +208,8 @@ async function startBeeld(){
 }
 document.querySelectorAll('[data-schaal]').forEach(b=>b.onclick=()=>{schaalEcht=b.dataset.schaal==='1';H&&H.echt(schaalEcht);Z&&Z.zetEcht(schaalEcht);
   document.querySelectorAll('[data-schaal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
-$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';namenAan=aan;$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);Z&&Z.zetNamen(aan);SH&&SH.namen(aan);};
-$('#begin').onclick=()=>{if(BLD==='3d')H&&H.beginbeeld();else if(BLD==='zs')Z&&Z.beginbeeld();else if(SH){SH.richting(V.stand==='sterrenhemel'?V.sh.richting:180);}};
+$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';namenAan=aan;$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);Z&&Z.zetNamen(aan);SH&&SH.namen(aan);HE&&HE.namen(aan);};
+$('#begin').onclick=()=>{if(BLD==='3d')H&&H.beginbeeld();else if(BLD==='zs')Z&&Z.beginbeeld();else if(BLD==='he')HE&&HE.beginbeeld();else if(SH){SH.richting(V.stand==='sterrenhemel'?V.sh.richting:180);}};
 
 /* ---------- tijd laten lopen ---------- */
 const SNEL={dagnacht:1/24,seizoenen:6,fasen:1.2};       // dagen per seconde
@@ -242,8 +256,9 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
    Vrij proberen
    ===================================================================== */
 const STANDEN=[['verduistering','Zons- en maansverduistering','z'],['fasen','Schijngestalten van de maan','z'],['seizoenen','Seizoenen','z'],['dagnacht','Dag en nacht','z'],
-  ['sterrenhemel','De sterrenhemel vanaf Nederland','s'],['planeetbaan','Een planeet tussen de sterren','s'],['zonnestelsel','Het zonnestelsel in 3D','s']];
-const GROEP={z:'Zon, aarde en maan',s:'Sterrenhemel en zonnestelsel'};
+  ['sterrenhemel','De sterrenhemel vanaf Nederland','s'],['planeetbaan','Een planeet tussen de sterren','s'],['zonnestelsel','Het zonnestelsel in 3D','s'],
+  ['sterren','Sterren vergelijken','h'],['sterrenbeeld','Een sterrenbeeld in 3D','h'],['sterrenkaart','De sterrenkaart','h'],['melkweg','De Melkweg en andere sterrenstelsels','h']];
+const GROEP={z:'Zon, aarde en maan',s:'Sterrenhemel en zonnestelsel',h:'De bouw van het heelal'};
 function renderVrij(){
   const s=V.stand,i=STANDEN.findIndex(x=>x[0]===s);
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
@@ -259,7 +274,7 @@ function renderVrij(){
   $('#svor').onclick=()=>zetStand(STANDEN[(i+STANDEN.length-1)%STANDEN.length][0]);
   $('#svol').onclick=()=>zetStand(STANDEN[(i+1)%STANDEN.length][0]);
   legenda(LEG[s]);
-  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn,sterrenhemel:bedSh,planeetbaan:bedPb,zonnestelsel:bedZs})[s]();if(STANDEN[i][2]==='z')stipNaam();
+  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn,sterrenhemel:bedSh,planeetbaan:bedPb,zonnestelsel:bedZs,sterren:bedSt,sterrenbeeld:bedSb,sterrenkaart:bedSk,melkweg:bedMw})[s]();if(STANDEN[i][2]==='z')stipNaam();
   werkBij(true);
 }
 const speelKnop=()=>`<button type="button" class="btn" id="speel" aria-pressed="${V.speelt}">${V.speelt?'⏸ Pauzeren':'▶ Afspelen'}</button>`;
@@ -461,6 +476,68 @@ function zsInfo(){
   caption(ZI.naam,d.soort?d.soort[0].toUpperCase()+d.soort.slice(1)+'.':'');
 }
 
+
+/* --- sterren vergelijken --- */
+const graadC=t=>Math.round((t-273)/100)*100;
+function bedSt(){
+  const st=V.st;
+  $('#bed').innerHTML=`
+    <div class="schuif"><label for="sttot">Laat sterren zien tot en met</label><input type="range" id="sttot" min="1" max="${STERDATA.length-1}" step="1" value="${st.tot}"><div class="eind"><span>${STERDATA[1].naam}</span><span>${STERDATA.at(-1).naam}</span></div></div>
+    <p class="uitkomst" id="stuit"></p>
+    <table class="stertab"><thead><tr><th>Ster</th><th>Kleur</th><th class="n">Buitenkant</th><th class="n">Grootte</th><th class="n">Afstand</th></tr></thead><tbody id="sttab"></tbody></table>
+    <p class="small">Grootte: de middellijn vergeleken met die van de zon. Afstand in <b>lichtjaar</b> (lj): de afstand die licht in één jaar aflegt, ongeveer 9,5 biljoen km.</p>`;
+  const vul=()=>{
+    $('#sttab').innerHTML=STERDATA.slice(0,st.tot+1).map(x=>`<tr><td>${x.naam}</td><td><i class="kl" style="background:${sterKleur(x.t)}"></i>${x.kleur}</td><td class="n">±${komma(graadC(x.t))} °C</td><td class="n">${x.r<1?komma(x.r,2):komma(x.r)} ×</td><td class="n">${x.lj?komma(x.lj,x.lj<10?1:0)+' lj':'8 lichtminuten'}</td></tr>`).join('');
+    const g=STERDATA[st.tot];$('#stuit').textContent=st.tot<=2?'De zon is een heel gewone ster. Er zijn kleinere en grotere sterren.':`${g.naam} is ongeveer ${komma(g.r)} keer zo groot als de zon.`;
+    SH.tot(st.tot);
+  };
+  $('#sttot').oninput=e=>{st.tot=+e.target.value;vul();werkBij(true);};
+  toonSH();SH.modus('sterren');vul();
+}
+/* --- sterrenbeeld in 3D --- */
+function bedSb(){
+  const sb=V.sb;
+  $('#bed').innerHTML=`
+    <span class="seg" role="group" aria-label="Sterrenbeeld">${['Orion','Grote Beer','Cassiopeia'].map(n=>`<button type="button" data-sb="${n}" aria-pressed="${n===sb.beeld}">${n}</button>`).join('')}</span>
+    <div class="actions"><button type="button" class="btn" id="sbopzij">Bekijk van opzij</button><button type="button" class="btn sec" id="sbaarde">Bekijk vanaf de aarde</button><button type="button" class="btn sec" id="sbzicht" aria-pressed="${sb.zicht}">${sb.zicht?'Zichtlijnen uit':'Zichtlijnen aan'}</button></div>
+    <p class="small">Vanaf de aarde zie je de bekende figuur. Kies <b>Bekijk van opzij</b> of sleep in het beeld. Dan zie je dat de sterren heel verschillend ver weg staan. Ze horen niet echt bij elkaar.</p>`;
+  document.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{sb.beeld=b.dataset.sb;HE&&HE.beeld(sb.beeld);document.querySelectorAll('[data-sb]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+  $('#sbopzij').onclick=()=>HE&&HE.vanOpzij();$('#sbaarde').onclick=()=>HE&&HE.vanAarde();
+  $('#sbzicht').onclick=()=>{sb.zicht=!sb.zicht;HE&&HE.zichtlijnen(sb.zicht);$('#sbzicht').textContent=sb.zicht?'Zichtlijnen uit':'Zichtlijnen aan';$('#sbzicht').setAttribute('aria-pressed',String(sb.zicht));};
+  toonHE('beeld',h=>{h.beeld(sb.beeld);h.zichtlijnen(sb.zicht);});
+}
+/* --- sterrenkaart --- */
+const jdSk=()=>jdLokaal(V.sk.datum,V.sk.uur);
+function bedSk(){
+  const k=V.sk;
+  $('#bed').innerHTML=`
+    <label class="small" for="skdat">Datum</label><input type="date" id="skdat" value="${k.datum}">
+    <div class="schuif"><label for="sktijd">Klok in Nederland</label><input type="range" id="sktijd" min="17" max="31" step="0.25" value="${k.uur}"><div class="eind"><span>17:00</span><span>21:00</span><span>01:00</span><span>05:00</span><span>07:00</span></div></div>
+    <div class="actions"><button type="button" class="btn sec" id="skmw" aria-pressed="${k.melkweg}">${k.melkweg?'Melkweg uit':'Melkweg aan'}</button></div>
+    <div class="lees"><div><b id="skklok">–</b><span>tijd van de kaart</span></div></div>
+    <p class="small">Zo lees je de kaart: houd hem boven je hoofd, met <b>noord</b> naar het noorden. Daarom staat oost links. Het midden is het punt recht boven je. De rand is de horizon. Een <b>groter rondje</b> betekent een <b>helderdere</b> ster, niet een grotere ster. Schuif de klok: de kaart klopt maar voor één moment.</p>`;
+  $('#skdat').onchange=e=>{if(e.target.value){k.datum=e.target.value;SH.tijd(jdSk());werkBij(true);}};
+  $('#sktijd').oninput=e=>{k.uur=+e.target.value;SH.tijd(jdSk());werkBij(true);};
+  $('#skmw').onclick=()=>{k.melkweg=!k.melkweg;SH.melkweg(k.melkweg);$('#skmw').textContent=k.melkweg?'Melkweg uit':'Melkweg aan';$('#skmw').setAttribute('aria-pressed',String(k.melkweg));};
+  toonSH();SH.modus('sterrenkaart');SH.kaartMarkeer(null);SH.verbergRichting(false);SH.planeten(true);SH.melkweg(k.melkweg);SH.verberg(null);SH.tijd(jdSk());
+}
+/* --- Melkweg --- */
+const MWZICHT=[['boven','Van boven'],['opzij','Van opzij'],['zon','Vanaf de zon'],['buren','De buren']];
+function bedMw(){
+  const m=V.mw;
+  $('#bed').innerHTML=`
+    <span class="seg" role="group" aria-label="Aanzicht">${MWZICHT.map(([k,t])=>`<button type="button" data-mw="${k}" aria-pressed="${k===m.aanzicht}">${t}</button>`).join('')}</span>
+    <div class="actions"><button type="button" class="btn sec" id="mwdraai" aria-pressed="${m.draai}">${m.draai?'Stop het draaien':'Laat draaien'}</button></div>
+    <p class="uitkomst" id="mwuit"></p>
+    <p class="small">Dit is een <b>model</b>: de puntjes zijn geen echte sterren. De grootte, de vorm en de plek van de zon kloppen wel ongeveer.</p>`;
+  document.querySelectorAll('[data-mw]').forEach(b=>b.onclick=()=>{m.aanzicht=b.dataset.mw;HE&&HE.aanzicht(m.aanzicht);document.querySelectorAll('[data-mw]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
+  $('#mwdraai').onclick=()=>{m.draai=!m.draai;HE&&HE.draai(m.draai);$('#mwdraai').textContent=m.draai?'Stop het draaien':'Laat draaien';$('#mwdraai').setAttribute('aria-pressed',String(m.draai));};
+  toonHE('melkweg',h=>{h.aanzicht(m.aanzicht);h.draai(m.draai);});
+}
+const MWTEKST={boven:'De Melkweg van boven: een spiraal van ongeveer 100 000 lichtjaar doorsnede, met 100 tot 400 miljard sterren. De zon staat in een spiraalarm, ver van het centrum.',
+  opzij:'Van opzij is de Melkweg een platte schijf met een verdikking in het midden.',
+  zon:'Vanaf de zon kijk je langs de schijf. Je ziet een band van licht: zo zie je de Melkweg aan de hemel.',
+  buren:'De Melkweg is maar één van de sterrenstelsels. Het Andromedastelsel staat 2,5 miljoen lichtjaar verderop.'};
 /* --- uitlezingen bijwerken --- */
 function werkBij(nu){
   if(TAB!=='vrij')return;
@@ -481,6 +558,10 @@ function werkBij(nu){
     legenda('<span><i class="dot" style="background:#ff9a6a"></i>planeet (één punt per dag)</span><span><i class="lk" style="background:#ffd27a"></i>weg van de zon langs de sterren</span>');
     return;
   }
+  if(s==='sterren'){caption('Sterren op schaal','Elke ster in zijn eigen kleur. '+(V.st.tot>=7?'De zon is hier bijna niet meer te zien.':'De zon staat links.'));legenda('');return;}
+  if(s==='sterrenbeeld'){caption(V.sb.beeld+' in 3D','De gele stippellijnen lopen van de aarde naar elke ster. Bij elke ster staat de afstand in lichtjaar (lj).');legenda('<span><i class="dot" style="background:#8fc0ff"></i>aarde</span><span><i class="lk" style="background:#96b4ff"></i>lijnen van het sterrenbeeld</span><span><i class="lk" style="background:#ffd479"></i>zichtlijn</span>');return;}
+  if(s==='sterrenkaart'){const jd=jdSk();txt('skklok',fDag(jd)+', '+fKlok(jd));caption('Sterrenkaart','De hemel boven Nederland op '+fDag(jd)+' om '+fKlok(jd)+'.');legenda('<span><i class="lk" style="background:#96b4ff"></i>sterrenbeeld</span><span><i class="lk" style="background:#ffd27a"></i>weg van de zon (ecliptica)</span><span><i class="vk" style="background:#3a4466"></i>Melkweg</span>');return;}
+  if(s==='melkweg'){const t=MWTEKST[V.mw.aanzicht];txt('mwuit',t);caption('De Melkweg',t);legenda('<span><i class="dot" style="background:#ffd479"></i>zon</span>');return;}
   if(s==='zonnestelsel'){
     if(Z)txt('zsdatum',fDatum(Z.jd));
     legenda('<span><i class="lk" style="background:#7a86a8"></i>baan van een planeet</span><span><i class="lk" style="background:#7fb2ff"></i>baan van de aarde</span><span><i class="dot" style="background:#9fb2d6"></i>Kuipergordel</span>');
@@ -574,7 +655,29 @@ const WALK2=[
   {t:'10. Planeten onderzoeken',p:'Met een <b>telescoop</b> zie je planeten als schijfjes. Van dichtbij gaat het met ruimtevaartuigen. Een <b>flyby</b> (scheervlucht) vliegt er één keer langs: snel, maar weinig tijd. Een <b>orbiter</b> draait lang om de planeet en verzamelt veel informatie. Een <b>lander</b> landt op de planeet en onderzoekt één plek heel precies.',
    zet:()=>toonZ(z=>{z.zetSpelen(false);z.kies('venus');}),cap:['Venus','Op Venus landden de Venera-landers. Door de hitte hielden ze het maar kort vol.']}
 ];
-const WALKS={z:{titel:'Zon, aarde en maan',stappen:WALK},s:{titel:'Sterrenhemel en zonnestelsel',stappen:WALK2}};
+/* derde onderwerp: de bouw van het heelal */
+let sbTimer=null;
+const WALK3=[
+  {t:'1. Wat is een ster?',p:'Een <b>ster</b> is een bol heet gas die zelf licht geeft. De <b>zon</b> is ook een ster, en eigenlijk een heel gewone. De ster die het dichtst bij de zon staat, is <b>Proxima Centauri</b>: 40 biljoen km ver. Het licht doet daar ruim 4 jaar over. Daarom zeggen we: 4,2 <b>lichtjaar</b>. Met de snelheid van de Voyager 1 zou je er ruim 70 000 jaar over doen.',
+   zet:()=>{toonSH();SH.modus('sterren');SH.tot(2);},cap:['Drie sterren op schaal','Proxima Centauri is kleiner dan de zon, Sirius iets groter.']},
+  {t:'2. Groot en klein',p:'Sterren zijn niet allemaal even groot. Er zijn sterren die kleiner zijn dan de zon. Er zijn ook <b>reuzen</b>. <b>Betelgeuze</b> in Orion is ongeveer <b>750 keer</b> zo groot als de zon. Als Betelgeuze op de plek van de zon stond, zou hij voorbij de baan van Mars reiken.',
+   zet:()=>{toonSH();SH.modus('sterren');US.tot=1;SH.tot(1);},speel:dt=>{US.t2=(US.t2||0)+dt;if(US.t2>1.4){US.t2=0;US.tot=US.tot>=STERDATA.length-1?1:US.tot+1;SH.tot(US.tot);}},cap:['Steeds grotere sterren','Kijk hoe klein de zon wordt naast de reuzen.']},
+  {t:'3. Kleur',p:'Sterren hebben verschillende kleuren. <b>Betelgeuze</b> is <b>rood</b>, <b>Rigel</b> is <b>blauwwit</b>. Je ziet het verschil in de winter in Orion. De kleur hangt af van de temperatuur van de buitenkant: rode sterren zijn koeler (ongeveer 3300 °C), blauwwitte sterren zijn heter (meer dan 10 000 °C). De zon zit ertussen: ongeveer 5500 °C.',
+   zet:()=>{toonSH();SH.modus('sterren');SH.tot(6);},cap:['Kleuren van sterren','Rood is koeler, blauwwit is heter.']},
+  {t:'4. Sterrenbeelden',p:'Groepjes sterren vormen figuren die altijd dezelfde vorm hebben: <b>sterrenbeelden</b>. Sterrenkundigen gebruiken er <b>88</b>, elk met een eigen naam. <b>Orion</b> herken je aan de drie sterren van zijn riem.',
+   zet:()=>{toonSH();SH.modus('hemel');SH.markeer(null);SH.verberg(null);SH.planeten(true);SH.sporen(false);SH.richting(120);SH.tijd(jdLokaal(VANDAAG,23.5));},cap:['Orion komt op','Om half twaalf \'s avonds staat Orion in het zuidoosten.']},
+  {t:'5. Niet even ver weg',p:'De sterren van een sterrenbeeld lijken dicht bij elkaar te staan. Maar dat is <b>schijn</b>. Ze staan heel verschillend ver weg. Bellatrix staat op 250 lichtjaar, Alnilam op ongeveer 1300 lichtjaar. Van opzij bekeken valt Orion helemaal uit elkaar.',
+   zet:()=>{clearTimeout(sbTimer);toonHE('beeld',h=>{h.beeld('Orion');h.zichtlijnen(true);sbTimer=setTimeout(()=>{if(TAB==='uitleg'&&BLD==='he')h.vanOpzij();},2500);});},cap:['Orion in 3D','Eerst vanaf de aarde, daarna van opzij.']},
+  {t:'6. De sterrenkaart',p:'Een <b>sterrenkaart</b> laat de sterrenhemel zien op één moment en vanaf één plek. Een <b>groter rondje</b> betekent een <b>helderdere</b> ster, niet een grotere ster. Een uur later klopt de kaart al niet meer: alle sterren zijn dan verschoven. Apps maken daarom een kaart voor elk moment.',
+   zet:()=>{toonSH();SH.modus('sterrenkaart');SH.kaartMarkeer(null);SH.verbergRichting(false);SH.planeten(true);SH.melkweg(true);SH.verberg(null);SH.tijd(jdLokaal(VANDAAG,22));},cap:['Sterrenkaart van vanavond','Noord boven, oost links: je houdt de kaart boven je hoofd.']},
+  {t:'7. De Melkweg aan de hemel',p:'Als het echt donker is, zie je een vage band van licht aan de hemel: de <b>Melkweg</b>. Door een telescoop zie je dat die band bestaat uit talloze zwakke sterren. Ze staan zo ver weg dat je ze los niet kunt zien.',
+   zet:()=>{clearTimeout(sbTimer);toonHE('melkweg',h=>{h.draai(false);h.aanzicht('zon');});},cap:['Vanaf de zon','Je kijkt langs de schijf: een band van sterren.']},
+  {t:'8. Ons sterrenstelsel',p:'Van heel ver weg zie je dat de zon bij een enorme verzameling sterren hoort: een <b>sterrenstelsel</b>. Ons sterrenstelsel heet ook de <b>Melkweg</b>. Het is <b>spiraalvormig</b>, ongeveer 100 000 lichtjaar breed, en heeft 100 tot 400 miljard sterren. De zon staat in een spiraalarm, ver van het centrum.',
+   zet:()=>{toonHE('melkweg',h=>{h.aanzicht('boven');h.draai(true);});},cap:['De Melkweg van boven (model)','De gele stip is de zon.']},
+  {t:'9. Andere sterrenstelsels',p:'Er zijn nog veel meer sterrenstelsels. Sommige hebben spiraalarmen, andere zijn meer bolvormig. Onze grote buur is het <b>Andromedastelsel</b>, op 2,5 miljoen lichtjaar. Het stelsel <b>M81</b> zie je met een kleine telescoop bij de Grote Beer. In het hele heelal zijn er <b>honderden miljarden</b> sterrenstelsels. (Oudere boeken noemen "2000 miljard"; nieuwe metingen geven minder.) Hoe groot het heelal is, zie je in <a href="../schaal-universum/index.html">Schaal van het universum</a>.',
+   zet:()=>{toonHE('melkweg',h=>{h.draai(false);h.aanzicht('buren');});},cap:['De buren','De Melkweg, de Magelhaense Wolken, Andromeda en Driehoek.']}
+];
+const WALKS={z:{titel:'Zon, aarde en maan',stappen:WALK},s:{titel:'Sterrenhemel en zonnestelsel',stappen:WALK2},h:{titel:'De bouw van het heelal',stappen:WALK3}};
 let UT='z';
 let W=0,UW=null,speelAlles=null;
 const UV={f:-1,jd0:0};
@@ -585,7 +688,7 @@ function zetUitlegVe(soort,g,plek){
   const [la,lo]=(H.tijd(UV.jd0),H.middenSchaduw(soort));H.plek(la,lo);H.tijd(UV.jd0+UV.f*hw());H.beginbeeld();
 }
 function uitlegVeTijd(dt){UV.f+=dt/6;if(UV.f>1)UV.f=-.9;H.tijd(UV.jd0+UV.f*hw());}
-function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;Z&&Z.zetSpelen(false);}
+function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);}
 const SAMEN={
  z:`<ul class="feiten">
         <li><b>Dag en nacht</b>: de aarde draait in 24 uur om haar as.</li>
@@ -600,6 +703,14 @@ const SAMEN={
         <li>De acht planeten: Mercurius, Venus, aarde, Mars (aardse planeten), Jupiter, Saturnus, Uranus, Neptunus (reuzenplaneten).</li>
         <li><b>1 AE = 150 miljoen km</b>. Van km naar AE: delen door 150 miljoen. Van AE naar km: keer 150 miljoen.</li>
         <li><b>Dwergplaneet</b>: rond, maar klein (Pluto). <b>Planetoïde</b>: rotsblok, vaak tussen Mars en Jupiter. <b>Maan</b>: draait om een planeet.</li>
+      </ul>`,
+ h:`<ul class="feiten">
+        <li>Een <b>ster</b> is een hete bol gas die zelf licht geeft. De zon is een gewone ster.</li>
+        <li>Sterren verschillen in <b>grootte</b> en <b>kleur</b>: rood is koeler, blauwwit is heter.</li>
+        <li>Een <b>sterrenbeeld</b> is een vaste figuur van sterren (88 in totaal). De sterren ervan staan verschillend ver weg.</li>
+        <li>Op een <b>sterrenkaart</b> betekent een groter rondje een helderdere ster. De kaart geldt voor één moment en één plek.</li>
+        <li>Een <b>sterrenstelsel</b> is een enorme groep sterren. Ons sterrenstelsel, de <b>Melkweg</b>, is spiraalvormig; de band aan de hemel is het deel dat we van binnenuit zien.</li>
+        <li><b>Lichtjaar</b>: de afstand die licht in een jaar aflegt, ongeveer 9,5 biljoen km.</li>
       </ul>`};
 function renderUitleg(){
   const WALK=WALKS[UT].stappen,w=WALK[W];
@@ -613,7 +724,7 @@ function renderUitleg(){
       ${SAMEN[UT]}
       <p class="small">Hoe groot is het heelal eigenlijk? Kijk in <a href="../schaal-universum/index.html">Schaal van het universum</a>.</p></section>`;
   const ga=(i,auto)=>{if(!auto&&speelAlles){clearTimeout(speelAlles);speelAlles=null;}W=i;const x=WALK[W];
-    UW=null;Z&&Z.zetSpelen(false);if(H||UT==='s'){x.zet();caption(x.cap[0],x.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
+    UW=null;Z&&Z.zetSpelen(false);clearTimeout(sbTimer);HE&&HE.draai(false);if(H||UT!=='z'){x.zet();caption(x.cap[0],x.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
     renderUitleg();};
   $('#uonderw').onchange=e=>{stopUitleg();UT=e.target.value;ga(0);};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
@@ -621,7 +732,7 @@ function renderUitleg(){
   $('#wanim').onclick=()=>{UW=UW?null:{stap:WALK[W].speel};renderUitleg();};
   $('#wspeel').onclick=()=>{if(speelAlles){clearTimeout(speelAlles);speelAlles=null;UW=null;renderUitleg();return;}
     ga(0,true);const door=()=>{speelAlles=setTimeout(()=>{if(W<WALK.length-1){ga(W+1,true);door();}else{speelAlles=null;UW=null;renderUitleg();}},9000);};door();renderUitleg();};
-  if((H||UT==='s')&&nieuwTab){nieuwTab=false;w.zet();caption(w.cap[0],w.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(w.speel&&!RM_RED&&!UW){UW={stap:w.speel};renderUitleg();}}
+  if((H||UT!=='z')&&nieuwTab){nieuwTab=false;w.zet();caption(w.cap[0],w.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(w.speel&&!RM_RED&&!UW){UW={stap:w.speel};renderUitleg();}}
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage'))return;
   if(e.key==='ArrowRight'&&W<WALKS[UT].stappen.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
@@ -638,6 +749,9 @@ const LEVELS=[
   {id:7,title:'Het zonnestelsel',ex:'Mercurius … Neptunus',desc:'De planeten op volgorde. Dwergplaneten, planetoïden en manen.'},
   {id:8,title:'Planeten',ex:'aards · reus · atmosfeer',desc:'Aardse planeten en reuzenplaneten, atmosfeer en onderzoek.'},
   {id:9,title:'Rekenen met AE',ex:'1 AE = 150 miljoen km',desc:'Omrekenen tussen km en AE, verhoudingen en tijd.'},
+  {id:10,title:'Sterren',ex:'grootte · kleur · lichtjaar',desc:'Wat is een ster? Hoe verschillen sterren van elkaar?'},
+  {id:11,title:'Sterrenbeelden en sterrenkaart',ex:'Orion · Grote Beer',desc:'Sterrenbeelden herkennen en een sterrenkaart lezen.'},
+  {id:12,title:'Melkweg en sterrenstelsels',ex:'spiraal · Andromeda',desc:'De Melkweg aan de hemel en als sterrenstelsel. Andere sterrenstelsels.'},
   {id:5,title:'Alles door elkaar',ex:'mix',desc:'Vragen over alle onderdelen.'}
 ];
 const NR=id=>LEVELS.findIndex(l=>l.id===id)+1;
@@ -726,6 +840,39 @@ BANK[8]=[
   ()=>MC('Wat is het voordeel van een lander?','Hij kan één plek op de planeet heel nauwkeurig onderzoeken.',['Hij kan de hele planeet tegelijk fotograferen.','Hij is het makkelijkst te maken.','Hij hoeft niet door de atmosfeer.'],'Een lander staat op de planeet. Hij kan de bodem op die plek heel precies onderzoeken.','Hij staat op de grond.'),
   ()=>MC('Waarom is Venus zo helder aan de hemel?','Het witte wolkendek weerkaatst veel zonlicht.',['Venus geeft zelf licht.','Venus is de grootste planeet.','Venus staat het dichtst bij de zon.'],'Venus staat dichtbij en het witte wolkendek weerkaatst veel zonlicht. Alleen de zon en de maan zijn helderder.','Welke kleur hebben de wolken van Venus?')
 ];
+BANK[10]=[
+  ()=>MC('Wat is een ster?','een bol heet gas die zelf licht geeft',['een hemellichaam dat het licht van de zon weerkaatst','een rotsblok in de ruimte','een planeet ver weg'],'Een ster geeft zelf licht doordat er binnenin heel veel warmte en straling ontstaat.','Geeft hij zelf licht?'),
+  ()=>MC('Is de zon een ster?','Ja, een heel gewone ster.',['Nee, de zon is een planeet.','Ja, de grootste ster die er is.','Nee, de zon is een sterrenstelsel.'],'De zon is een ster, en eigenlijk een heel gewone. Er zijn veel grotere en ook kleinere sterren.','Er zijn veel sterren die groter zijn.'),
+  ()=>MC('Welke ster staat het dichtst bij de zon?','Proxima Centauri',['Sirius','de Poolster','Betelgeuze'],'Proxima Centauri staat op 4,2 lichtjaar (40 biljoen km).','Hij staat op ruim 4 lichtjaar.'),
+  ()=>MC('Wat is een lichtjaar?','de afstand die licht in één jaar aflegt',['de tijd die licht nodig heeft om de aarde rond te gaan','een jaar op een andere planeet','de afstand van de aarde tot de zon'],'Een lichtjaar is een afstand: ongeveer 9,5 biljoen km.','Let op: een lichtjaar is geen tijd.'),
+  ()=>MC('Welke kleur heeft Betelgeuze?','rood',['blauwwit','geel','groen'],'Betelgeuze, in Orion, is een rode reuzenster.','Kijk in de winter naar Orion.'),
+  ()=>MC('Welke kleur heeft Rigel?','blauwwit',['rood','oranje','geel'],'Rigel, ook in Orion, is blauwwit.','Het andere uiterste van Orion.'),
+  ()=>{let a=rnd(0,STERDATA.length-1),b=rnd(0,STERDATA.length-1);while(b===a||STERDATA[a].t===STERDATA[b].t)b=rnd(0,STERDATA.length-1);const A=STERDATA[a],B=STERDATA[b],heet=A.t>B.t?A:B;
+    return MC(`${A.naam[0].toUpperCase()+A.naam.slice(1)} is ${A.kleur}, ${B.naam} is ${B.kleur}. Welke heeft de heetste buitenkant?`,heet.naam,[(heet===A?B:A).naam],`Hoe blauwer een ster, hoe heter de buitenkant. ${heet.naam[0].toUpperCase()+heet.naam.slice(1)}: ongeveer ${komma(graadC(heet.t))} °C.`,'Rood is koeler, blauwwit is heter.');},
+  ()=>{const s2=kies(STERDATA.filter(x=>x.r>30));const k=[komma(s2.r)+' keer'],f=[s2.r<100?'2 keer':'10 keer',komma(s2.r*10)+' keer','even groot'];return MC(`Hoeveel keer zo groot als de zon is ${s2.naam} ongeveer?`,k[0],f,`${s2.naam} is ongeveer ${komma(s2.r)} keer zo groot als de zon.`,'Kijk bij Sterren vergelijken.');},
+  ()=>MC('Hoe lang doet het licht van Proxima Centauri er ongeveer over om bij ons te komen?','ruim 4 jaar',['8 minuten','1 dag','400 jaar'],'Proxima Centauri staat op 4,2 lichtjaar: het licht is ruim 4 jaar onderweg.','4,2 lichtjaar.')
+];
+BANK[11]=[
+  ()=>MC('Wat is een sterrenbeeld?','een groepje sterren dat een vaste figuur vormt',['een tekening van een ster','een groep planeten','een sterrenstelsel'],'Een sterrenbeeld is een herkenbare figuur van sterren die altijd dezelfde vorm heeft.','Denk aan Orion of de Grote Beer.'),
+  ()=>MC('Hoeveel sterrenbeelden gebruiken sterrenkundigen?','88',['12','8','2000'],'Er is een lijst met 88 sterrenbeelden, elk met een eigen naam.','Iets minder dan 100.'),
+  ()=>MC('Waaraan herken je het sterrenbeeld Orion?','aan de drie sterren van zijn riem',['aan de Poolster in het midden','aan zijn W-vorm','aan zijn steelpan-vorm'],'Orion herken je aan drie heldere sterren op een rij: de riem.','Drie sterren op een rij.'),
+  ()=>MC('Wat betekent een groter rondje op een sterrenkaart?','De ster is helderder.',['De ster is groter.','De ster staat dichterbij.','De ster is heter.'],'De grootte van het rondje laat de helderheid zien. Een heldere ster hoeft niet echt groot te zijn.','Grootte op de kaart ≠ grootte van de ster.'),
+  ()=>MC('Waarom klopt een sterrenkaart een uur later niet meer?','De sterren zijn langs de hemel verschoven.',['De sterren zijn uitgegaan.','De kaart is gedrukt voor een andere plek.','De sterrenbeelden veranderen van vorm.'],'Door het draaien van de aarde schuiven alle sterren langs de hemel. Een kaart is een momentopname.','Wat doet de aarde de hele tijd?'),
+  ()=>MC('Waarom staat op een sterrenkaart het oosten links?','Je houdt de kaart boven je hoofd, met noord naar het noorden.',['Dat is een fout op de kaart.','Omdat de zon links opkomt.','Omdat de kaart vanuit de ruimte is getekend.'],'Kijk je omhoog met je hoofd naar het noorden, dan ligt het oosten aan je linkerkant.','Houd de kaart boven je hoofd.'),
+  ()=>MC('Staan de sterren van één sterrenbeeld even ver van ons af?','Nee, ze staan heel verschillend ver weg.',['Ja, ze staan allemaal even ver.','Ja, ze horen bij één groep.','Nee, maar het verschil is maar een paar km.'],'De sterren lijken bij elkaar te staan, maar dat is schijn. Bij Orion loopt de afstand van 250 tot ongeveer 1300 lichtjaar.','Kijk naar Orion in 3D.')
+];
+BANK[12]=[
+  ()=>MC('Wat is de Melkweg aan de hemel?','een band van licht van talloze zwakke sterren',['een lange wolk in de lucht','het spoor van een komeet','licht van de maan'],'De band bestaat uit ontelbaar veel sterren die zo ver weg staan dat je ze los niet ziet.','Bekijk hem door een telescoop.'),
+  ()=>MC('Wat is een sterrenstelsel?','een enorm grote groep sterren in het heelal',['een sterrenbeeld','een ster met planeten','een groep van acht planeten'],'Een sterrenstelsel is een gebied waar heel veel sterren bij elkaar staan, vaak miljarden.','Denk aan de Melkweg.'),
+  ()=>MC('Welke vorm heeft de Melkweg?','spiraalvormig',['bolvormig','vierkant','als een ring'],'De Melkweg is een spiraalvormig sterrenstelsel.','Denk aan armen die ronddraaien.'),
+  ()=>MC('Waar staat de zon in de Melkweg?','in een van de spiraalarmen, ver van het centrum',['precies in het centrum','helemaal buiten de Melkweg','aan de bovenkant van de Melkweg'],'De zon staat in een spiraalarm, ongeveer 26 000 lichtjaar van het centrum.','Kijk naar de gele stip in het model.'),
+  ()=>MC('Hoeveel sterren heeft de Melkweg ongeveer?','100 tot 400 miljard',['ongeveer 8','ongeveer 2000','ongeveer 1 miljoen'],'De schattingen lopen van 100 tot 400 miljard sterren.','Heel veel: miljarden.'),
+  ()=>MC('Welk sterrenstelsel is onze grote buur?','het Andromedastelsel',['Orion','de Grote Beer','Proxima Centauri'],'Het Andromedastelsel staat op 2,5 miljoen lichtjaar. Het is ook een spiraalstelsel.','Het heet naar een sterrenbeeld.'),
+  ()=>MC('Op een foto van de Hubble-telescoop zie je duizenden stipjes. Wat zijn dat?','sterrenstelsels, elk met miljarden sterren',['losse sterren in de Melkweg','planeten','stofjes op de lens'],'De stipjes zijn sterrenstelsels. Elk stelsel bestaat uit miljarden sterren.','Ze staan nog veel verder weg dan sterren.'),
+  ()=>MC('Hoeveel sterrenstelsels zijn er ongeveer in het heelal?','honderden miljarden',['88','ongeveer 1000','precies één: de Melkweg'],'Volgens nieuwe metingen zijn het er honderden miljarden. Oudere boeken noemen 2000 miljard.','Heel veel, maar het precieze getal is onzeker.'),
+  ()=>MC('Waarom zie je de Melkweg aan de hemel als een band?','We kijken van binnenuit langs de platte schijf.',['De Melkweg is een smalle streep.','De maan verlicht een strook.','De band is een wolk in de dampkring.'],'De Melkweg is een platte schijf. Wij staan erin en kijken langs de schijf: dan zie je een band.','Kijk naar het model "vanaf de zon".')
+];
+
 /* rekenen met AE: invulvragen */
 const getal=(x,n)=>komma(x,n);
 function rekenVraag(){
@@ -838,10 +985,36 @@ function beeldVraag(level){
       stappen:[{titel:'Welke letter hoort bij een planeet?',keuzes:['A','B','C','D'],goed:'A',hint:'Een ster staat op elke foto op dezelfde plek. Een planeet verschuift.',uitleg:'Bij die letter staan drie puntjes naast elkaar: het lichtpuntje is verschoven. Dat is een planeet.'}],
       res:'planeet tussen de sterren'};
   }
+  if(level===11&&SH){
+    if(Math.random()<.6){
+      const jd=jdLokaal(VANDAAG,22);toonSH();SH.modus('sterrenkaart');SH.tijd(jd);
+      const zicht=SH.zichtbareBeelden().filter(n=>!['Stier','Tweelingen','Ossenhoeder','Andromeda'].includes(n));
+      const doel=kies(zicht.length?zicht:['Grote Beer']);
+      const anders=schud(['Grote Beer','Kleine Beer','Cassiopeia','Orion','Zwaan','Pegasus','Leeuw','Maagd'].filter(n=>n!==doel)).slice(0,3);
+      return {tag:'kijk naar het beeld',vraag:'Dit is de sterrenkaart van vanavond, 22:00 uur. De namen staan er niet bij.',
+        zet:()=>{toonSH();SH.modus('sterrenkaart');SH.namen(false);SH.verbergRichting(false);SH.planeten(true);SH.melkweg(true);SH.tijd(jd);SH.kaartMarkeer([[doel,'A']]);caption('Welk sterrenbeeld?','Kijk naar de vorm in de cirkel A.');legenda('');},
+        na:()=>{SH.namen(namenAan);},
+        stappen:[{titel:'Welk sterrenbeeld staat in cirkel A?',keuzes:schud([doel,...anders]),goed:doel,hint:{'Grote Beer':'Zoek de steelpan.','Kleine Beer':'Hij hangt aan de Poolster.','Cassiopeia':'Zoek een W (of M).','Orion':'Drie sterren op een rij: de riem.','Zwaan':'Een kruis.','Pegasus':'Een groot vierkant.','Leeuw':'Een vierhoek met de heldere ster Regulus.','Maagd':'Met de heldere ster Spica.'}[doel]||'Kijk naar de vorm.',uitleg:`Dit is ${doel}.`}],
+        res:doel};
+    }
+    return {tag:'kijk naar het beeld',vraag:'Je ziet het sterrenbeeld Orion. Bekijk het eerst vanaf de aarde en daarna van opzij.',
+      zet:()=>{clearTimeout(sbTimer);toonHE('beeld',h=>{h.beeld('Orion');h.zichtlijnen(true);sbTimer=setTimeout(()=>{if(TAB==='oefen'&&BLD==='he')h.vanOpzij();},2000);});caption('Orion in 3D','Bij elke ster staat de afstand in lichtjaar.');legenda('');},
+      stappen:[{titel:'Welke ster van Orion staat het dichtst bij de aarde?',keuzes:['Bellatrix','Alnilam','Rigel','Betelgeuze'],goed:'Bellatrix',hint:'Lees de afstanden bij de sterren af.',uitleg:'Bellatrix staat op 250 lichtjaar, de andere sterren veel verder.'},
+        {titel:'Wat leer je hieruit?',keuzes:['De sterren van een sterrenbeeld staan verschillend ver weg.','Alle sterren van een sterrenbeeld staan even ver.','Orion is een sterrenstelsel.'],goed:'De sterren van een sterrenbeeld staan verschillend ver weg.',hint:'Vergelijk de afstanden.',uitleg:'De figuur van een sterrenbeeld zie je alleen vanaf de aarde.'}],
+      res:'Orion in 3D'};
+  }
+  if(level===12&&Math.random()<.5){
+    return {tag:'kijk naar het beeld',vraag:'Je ziet een model van ons sterrenstelsel. Je kijkt vanaf de plek van de zon.',
+      zet:()=>{toonHE('melkweg',h=>{h.draai(false);h.aanzicht('zon');});caption('Wat zie je?','Kijk naar de band van licht.');legenda('');},
+      stappen:[{titel:'Wat is de band van licht die je ziet?',keuzes:['de Melkweg: talloze sterren van ons sterrenstelsel','een wolk in de dampkring','de baan van de planeten'],goed:'de Melkweg: talloze sterren van ons sterrenstelsel',hint:'Waar sta je? Midden in de schijf.',uitleg:'Je kijkt langs de schijf van de Melkweg. Daardoor zie je een band.'},
+        {titel:'Welke vorm heeft de Melkweg van boven gezien?',keuzes:['een spiraal','een bol','een rechte streep'],goed:'een spiraal',hint:'Denk aan de armen.',uitleg:'Van boven is de Melkweg een spiraal met armen.'}],
+      na:()=>{HE&&HE.aanzicht('boven');},
+      res:'de Melkweg'};
+  }
   return null;
 }
 function maakVraag(level){
-  const lv=level===5?kies([1,2,3,4,6,7,8,9]):level;
+  const lv=level===5?kies([1,2,3,4,6,7,8,9,10,11,12]):level;
   if(lv===9)return rekenVraag();
   let q=null;
   if(Math.random()<.5)q=beeldVraag(lv);
@@ -868,6 +1041,7 @@ function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',str
 function nieuweVraag(){
   Q=maakVraag(R.level);Q.stap=0;Q.fout=false;
   if(Q.stappen.length>1&&R.support==='none'){const s=Q.stappen.filter(x=>!x.hulp);if(s.length)Q.stappen=s;}
+  clearTimeout(sbTimer);
   render();
   if(Q.zet){Q.zet();if(Q.planeetLetter)renderVraag();}
   else if(H){H.inzet(null);H.toonStip(false);}

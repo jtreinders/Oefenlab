@@ -41,6 +41,36 @@ const BEELDEN = [
   ['Maagd', [['Spica', 58], [58, 59], [58, 60]]], ['Ossenhoeder', [['Arcturus', 61]]]
 ].map(([naam, l]) => ({naam, lijnen: l.map(p => p.map(x => typeof x === 'number' ? x : S_(x)))}));
 
+/* sterren vergelijken: straal (× zon), temperatuur buitenkant (K), afstand (lichtjaar), kleur */
+export const STERDATA = [
+  {naam: 'Proxima Centauri', r: 0.15, t: 3000, lj: 4.2, kleur: 'rood'},
+  {naam: 'zon', r: 1, t: 5800, lj: 0, kleur: 'geelwit'},
+  {naam: 'Sirius', r: 1.7, t: 9900, lj: 8.6, kleur: 'wit'},
+  {naam: 'Bellatrix', r: 5.8, t: 22000, lj: 250, kleur: 'blauwwit'},
+  {naam: 'Poolster', r: 37, t: 6000, lj: 430, kleur: 'geelwit'},
+  {naam: 'Aldebaran', r: 44, t: 3900, lj: 65, kleur: 'oranje'},
+  {naam: 'Rigel', r: 79, t: 12000, lj: 860, kleur: 'blauwwit'},
+  {naam: 'Suhail', r: 210, t: 4000, lj: 545, kleur: 'oranje'},
+  {naam: 'Antares', r: 680, t: 3600, lj: 550, kleur: 'rood'},
+  {naam: 'Betelgeuze', r: 750, t: 3600, lj: 550, kleur: 'rood'}
+];
+/* kleur bij een temperatuur (benadering van de kleur die je ziet) */
+const TK = [[3000, [255, 170, 100]], [3600, [255, 190, 125]], [4000, [255, 205, 150]], [5000, [255, 228, 196]], [5800, [255, 243, 228]], [7000, [248, 247, 255]], [9500, [222, 231, 255]], [12000, [200, 215, 255]], [22000, [170, 192, 255]], [40000, [155, 180, 255]]];
+export function sterKleur(t) {
+  let i = 0; while (i < TK.length - 2 && t > TK[i + 1][0]) i++;
+  const [t0, a] = TK[i], [t1, b] = TK[i + 1], f = Math.max(0, Math.min(1, (t - t0) / (t1 - t0)));
+  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',')})`;
+}
+/* galactische coördinaten → equatoriaal (voor de band van de Melkweg) */
+const AG = 192.85948 * D2R, DG = 27.12825 * D2R, LNCP = 122.93192 * D2R;
+export function galNaarEq(l, b) {
+  const sd = Math.sin(b) * Math.sin(DG) + Math.cos(b) * Math.cos(DG) * Math.cos(LNCP - l);
+  const ra = AG + Math.atan2(Math.cos(b) * Math.sin(LNCP - l), Math.sin(b) * Math.cos(DG) - Math.cos(b) * Math.sin(DG) * Math.cos(LNCP - l));
+  return {ra: (ra + 4 * Math.PI) % (2 * Math.PI), dec: Math.asin(sd)};
+}
+const BAND = [];
+for (let l = 0; l < 360; l += 2.5) for (const b of [-9, -5, -1.5, 1.5, 5, 9]) BAND.push({...galNaarEq(l * D2R, b * D2R), w: (.45 + .55 * Math.pow(Math.cos(l * D2R / 2), 2)) * (1 - Math.abs(b) / 14)});
+
 /* planeten */
 const ELEM = {
   mercurius: [0.38709927, 0.20563593, 7.00497902, 252.25032350, 77.45779628, 48.33076593, 149472.67411175],
@@ -82,7 +112,8 @@ export function maakSterrenhemel(houder, opties = {}) {
   canvas.setAttribute('role', 'img'); houder.append(canvas);
   const g = canvas.getContext('2d');
   const S = {modus: 'hemel', richting: 0, jd: 2461355, jdStart: null, sporen: false, namen: true, beelden: true, planeten: true,
-    kaart: {planeet: 'mars', jd0: 2461355, dagen: 180, dag: 0, vast: null}, markeer: null, verberg: null, vuil: true, actief: true};
+    kaart: {planeet: 'mars', jd0: 2461355, dagen: 180, dag: 0, vast: null}, markeer: null, verberg: null, vuil: true, actief: true,
+    melkweg: true, kaartMarkeer: null, verbergRichting: false, tot: 6, kaartMidden: {}};
   let W = 1, H = 1, dpr = 1;
   function maat() { const r = houder.getBoundingClientRect(); W = Math.max(10, r.width); H = Math.max(10, r.height); dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); S.vuil = true; }
@@ -231,7 +262,60 @@ export function maakSterrenhemel(houder, opties = {}) {
     tekst('oost', 10, H - 10, '#9fb2d6', 12); tekst('west', W - 10, H - 10, '#9fb2d6', 12, false, 'right');
   }
 
-  function teken() { if (!S.actief) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); S.modus === 'hemel' ? tekenHemel() : tekenKaart(); S.vuil = false; }
+  /* ---------- ronde sterrenkaart (zoals in een boek of app) ---------- */
+  function tekenSterrenkaart() {
+    g.fillStyle = '#f4f6fb'; g.fillRect(0, 0, W, H);
+    const R = Math.max(5, Math.min(W / 2 - 50, H / 2 - 30)), cx = W / 2, cy = H / 2 + 2;
+    const P = (alt, az) => { const r = R * (Math.PI / 2 - alt) / (Math.PI / 2); return [cx - r * Math.sin(az), cy - r * Math.cos(az)]; };   // noord boven, oost links
+    g.fillStyle = '#0a1028'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    if (S.melkweg) for (const p of BAND) { const h = horizon(p.ra, p.dec, S.jd); if (h.alt < -.1) continue; const [x, y] = P(h.alt, h.az);
+      g.fillStyle = `rgba(190,205,255,${.07 * p.w})`; g.beginPath(); g.arc(x, y, R * .06, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(255,210,122,.45)'; g.setLineDash([5, 5]); g.lineWidth = 1.2; g.beginPath(); let eerst = true;
+    for (let l = 0; l <= 360; l += 2) { const q = eclNaarEq([Math.cos(l * D2R), Math.sin(l * D2R), 0]), h = horizon(q.ra, q.dec, S.jd);
+      if (h.alt < 0) { eerst = true; continue; } const xy = P(h.alt, h.az); eerst ? g.moveTo(...xy) : g.lineTo(...xy); eerst = false; }
+    g.stroke(); g.setLineDash([]);
+    const pos = STERREN.map(s => horizon(s.ra, s.dec, S.jd));
+    const midden = {};
+    for (const b of BEELDEN) { let n = 0, sx = 0, sy = 0;
+      for (const [i, j] of b.lijnen) { const a = pos[i], c = pos[j]; if (a.alt < 0 || c.alt < 0) continue; const p1 = P(a.alt, a.az), p2 = P(c.alt, c.az);
+        if (S.beelden) { g.strokeStyle = 'rgba(150,180,255,.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(...p1); g.lineTo(...p2); g.stroke(); }
+        n++; sx += p1[0] + p2[0]; sy += p1[1] + p2[1]; }
+      if (n) { midden[b.naam] = [sx / (2 * n), sy / (2 * n)]; if (S.namen && S.beelden) tekst(b.naam, sx / (2 * n), sy / (2 * n) + 16, 'rgba(175,198,255,1)', 12, false, 'center'); } }
+    S.kaartMidden = midden;
+    STERREN.forEach((s, i) => { const h = pos[i]; if (h.alt < 0) return; const [x, y] = P(h.alt, h.az);
+      ster(x, y, grootte(s.mag) * .9, '#fff'); if (S.namen && s.toon && S.verberg !== s.naam) tekst(s.naam, x + 5, y - 5, '#e7ecf7', 11); });
+    if (S.planeten) for (const id in PLANEET) { const q = planeetRaDec(id, S.jd), h = horizon(q.ra, q.dec, S.jd); if (h.alt < 0) continue; const [x, y] = P(h.alt, h.az);
+      ster(x, y, 3, PLANEET[id][1], true); if (S.namen) tekst(PLANEET[id][0], x + 6, y + 13, PLANEET[id][1], 11, true); }
+    if (S.kaartMarkeer) for (const [naam, letter] of S.kaartMarkeer) { const m = midden[naam]; if (!m) continue;
+      g.strokeStyle = '#ffd479'; g.lineWidth = 2.5; g.setLineDash([6, 4]); g.beginPath(); g.arc(m[0], m[1], R * .17, 0, 7); g.stroke(); g.setLineDash([]);
+      tekst(letter, m[0] + R * .17, m[1] - R * .15, '#ffd479', 18, true, 'center'); }
+    g.restore();
+    g.strokeStyle = '#1f2937'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    const rand = (t, x, y) => { g.font = '700 14px "Atkinson Hyperlegible", system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#1f2937'; g.fillText(t, x, y); };
+    if (!S.verbergRichting) { rand('NOORD', cx, cy - R - 10); rand('ZUID', cx, cy + R + 22); rand('OOST', Math.max(24, cx - R - 26), cy + 5); rand('WEST', Math.min(W - 24, cx + R + 26), cy + 5); }
+  }
+  /* ---------- sterren naast elkaar op schaal ---------- */
+  function tekenSterren() {
+    g.fillStyle = '#05070f'; g.fillRect(0, 0, W, H);
+    const lijst = STERDATA.slice(0, S.tot + 1), grootst = lijst[lijst.length - 1].r;
+    const gap = 14, basis = Math.max(40, H - 70), som = lijst.reduce((a, s) => a + 2 * Math.max(s.r, 0), 0);
+    const k = Math.min((basis - 30) / (2 * grootst), (W - 50 - gap * (lijst.length - 1)) / som);
+    let x = 30;
+    lijst.forEach((s, i) => {
+      const r = s.r * k, zicht = Math.max(r, 1.6), mx = x + Math.max(r, 2);
+      const gr = g.createRadialGradient(mx - zicht * .25, basis - zicht - zicht * .25, zicht * .1, mx, basis - zicht, zicht);
+      gr.addColorStop(0, '#fff'); gr.addColorStop(.6, sterKleur(s.t)); gr.addColorStop(1, sterKleur(s.t * .85));
+      g.fillStyle = gr; g.beginPath(); g.arc(mx, basis - zicht, zicht, 0, 7); g.fill();
+      const rij = r < 9 ? (i % 3) * 14 : 0;
+      tekst(s.naam === 'Proxima Centauri' ? 'Proxima' : s.naam, mx, basis + 18 + rij, s.naam === 'zon' ? '#ffd479' : '#e7ecf7', 12, s.naam === 'zon', 'center');
+      x = mx + Math.max(r, 2) + gap;
+    });
+    if (lijst.length > 1 && lijst[1].r * k < 1.5) tekst('De zon is hier kleiner dan één beeldpuntje.', 12, 22, '#ffd479', 13, true);
+    g.strokeStyle = 'rgba(160,180,230,.25)'; g.beginPath(); g.moveTo(0, basis + .5); g.lineTo(W, basis + .5); g.stroke();
+  }
+  function teken() { if (!S.actief) return; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    ({hemel: tekenHemel, kaart: tekenKaart, sterrenkaart: tekenSterrenkaart, sterren: tekenSterren})[S.modus](); S.vuil = false; }
   function lus() { requestAnimationFrame(lus); if (S.vuil && !document.hidden) teken(); }
   requestAnimationFrame(lus);
   /* slepen = rondkijken */
@@ -244,7 +328,14 @@ export function maakSterrenhemel(houder, opties = {}) {
 
   const api = {
     S, STERREN,
-    modus(m) { S.modus = m; canvas.setAttribute('aria-label', m === 'hemel' ? 'De sterrenhemel vanaf Nederland. Sleep of gebruik de pijltjestoetsen om rond te kijken.' : 'Een stuk sterrenhemel met de weg van een planeet tussen de sterren.'); S.vuil = true; },
+    modus(m) { S.modus = m; canvas.setAttribute('aria-label', {hemel: 'De sterrenhemel vanaf Nederland. Sleep of gebruik de pijltjestoetsen om rond te kijken.', kaart: 'Een stuk sterrenhemel met de weg van een planeet tussen de sterren.',
+      sterrenkaart: 'Een ronde sterrenkaart van de hemel boven Nederland. Noord boven, oost links.', sterren: 'Sterren naast elkaar op schaal, in hun eigen kleur.'}[m]); S.vuil = true; },
+    melkweg(aan) { S.melkweg = aan; S.vuil = true; },
+    kaartMarkeer(l) { S.kaartMarkeer = l; S.vuil = true; },
+    zichtbareBeelden() { teken(); return Object.keys(S.kaartMidden); },
+    verbergRichting(aan) { S.verbergRichting = aan; S.vuil = true; },
+    tot(n) { S.tot = n; S.vuil = true; },
+    BEELDEN,
     richting(graden) { S.richting = graden * D2R; S.vuil = true; },
     tijd(jd) { if (jd === undefined) return S.jd; S.jd = jd; S.vuil = true; },
     begin(jd) { S.jdStart = jd; S.vuil = true; },
