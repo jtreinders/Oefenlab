@@ -40,7 +40,7 @@ def controleer_hostkey(hostkeys, host, port, sleutel):
 
 def test_adres(familie, adres, host, port, hostkeys, sleutel, gebruiker):
     result = {'familie': 'IPv4' if familie == socket.AF_INET else 'IPv6'}
-    for fase in ('tcp', 'ssh_handshake', 'hostkey', 'authenticatie', 'sftp', 'doelmap', 'manifest_lezen'):
+    for fase in ('tcp', 'ssh_handshake', 'hostkey', 'authenticatie', 'sftp', 'doelmap', 'manifest_lezen', 'http_bestandsrechten'):
         result[fase] = {'status': 'niet_getest'}
     result["tcp_timeout_seconden"] = TCP_TIMEOUT
     sock = socket.socket(familie, socket.SOCK_STREAM)
@@ -87,6 +87,18 @@ def test_adres(familie, adres, host, port, hostkeys, sleutel, gebruiker):
                 if not isinstance(data, dict) or not isinstance(data.get('sha256'), dict):
                     raise ValueError('Ongeldig manifest')
             meet(result, 'manifest_lezen', manifest)
+            def bestandsrechten():
+                # Alleen mode/type; geen eigenaar, padinhoud of configuratie uitlezen.
+                modes = {}
+                for naam in ('versie.json', 'index.html'):
+                    attrs = sftp.lstat('/httpdocs/' + naam)
+                    if not stat.S_ISREG(attrs.st_mode):
+                        raise ValueError('Geen gewoon bestand')
+                    modes[naam] = format(stat.S_IMODE(attrs.st_mode), '04o')
+                return modes
+            ok, modes = meet(result, 'http_bestandsrechten', bestandsrechten)
+            if ok:
+                result['http_bestandsrechten']['modes'] = modes
         finally:
             sftp.close()
     finally:

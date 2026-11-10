@@ -69,7 +69,8 @@ class Veiligheid(unittest.TestCase):
         sock = Mock()
         trans = Mock()
         sftp = Mock()
-        sftp.lstat.return_value = types.SimpleNamespace(st_mode=stat.S_IFDIR)
+        sftp.lstat.side_effect = lambda path: types.SimpleNamespace(
+            st_mode=stat.S_IFDIR if path == '/httpdocs' else stat.S_IFREG | 0o644)
         sftp.open.return_value = io.BytesIO(b'{"sha256":{}}')
         trans.is_authenticated.return_value = True
         acties = {'tcp': sock.connect, 'ssh_handshake': trans.start_client,
@@ -99,6 +100,8 @@ class Veiligheid(unittest.TestCase):
         result = self.doorloop()
         self.assertTrue(d.geslaagd({'adressen': [result]}))
         self.assertEqual(result['manifest_lezen']['status'], 'ok')
+        self.assertEqual(result['http_bestandsrechten']['modes'],
+                         {'versie.json': '0644', 'index.html': '0644'})
 
     def test_dns_beide_families_en_geen_geheime_waarden(self):
         with patch.dict(d.os.environ, {'SSH_HOST': 'SECRET', 'SSH_USER': 'SECRET'}), \
