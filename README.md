@@ -13,32 +13,24 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 | `CLAUDE.md` | Verwijst Claude naar `AGENTS.md`. |
 | `tools/` | Controles: `controleer.py` (afspraken) en `browsertest.py` (elke pagina openen in een browser). |
 | `bronnen/` | Broncode waaruit een app gebouwd wordt (nu: het Ecosysteemlab). Komt niet online. |
-| `.github/workflows/` | Wat GitHub automatisch doet: controleren, 's nachts publiceren en de zip maken. |
+| `.github/workflows/` | Wat GitHub automatisch doet: controleren, na merge publiceren (na eenmalige activering) en handmatig een zip maken. |
 
 ## De site online zetten
 
-1. Ga in deze repository naar **Releases** → **Laatste versie van de site**.
-2. Download `oefenlab-site.zip`. GitHub maakt die vanzelf opnieuw na elke geslaagde nachtpublicatie.
-   Nu meteen een zip nodig? **Actions** → **Controle en zip** → **Run workflow** (vanaf `main`).
-3. Plesk bij Mijndomein → **Bestanden** → map `httpdocs` → zip uploaden → **Bestanden uitpakken**.
-4. Ga naar jtreinders.nl en ververs met Ctrl+F5.
+Na expliciete goedkeuring van de eerste ingebruikname zet de eigenaar repositoryvariabele `SFTP_PUBLICATIE_ACTIEF` op `true`. Daarna publiceert GitHub iedere merge naar `main` automatisch, na de bestaande snelle bouw- en modelcontroles. Handmatig herhalen: **Actions → Site publiceren via SFTP → Run workflow → main**.
 
-### Of: automatisch publiceren vanuit GitHub
+Een korte onderbreking of tijdelijk gemengde versie tijdens upload is acceptabel. Opnieuw uitvoeren herstelt een onderbroken upload. Er wordt niets verwijderd; onbekende hostingbestanden blijven staan. De workflow controleert na afloop homepage, sitemap, versie en enkele labs via HTTP.
 
-- Zeg in Claude: **"publiceer de site"**. Claude start dan de publicatie en meldt het resultaat.
-- Zelf: **Actions** → **Publicatie Mijndomein** → **Run workflow**.
-  - `proefrun-site`: laat alleen zien wat er zou veranderen. Er wordt niets geüpload.
-  - `publiceer-site` met bevestiging `PUBLICEREN`: zet nieuwe en gewijzigde bestanden online.
-- Er wordt nooit iets verwijderd. Overschreven bestanden staan 7 dagen als reservekopie bij de run (`reservekopie-site`).
-- Een merge publiceert niet meteen. Elke avond om 23:00 publiceert GitHub vanzelf, maar alleen als alle controles slagen.
+Eerste activering, instellingen en rollback via **Re-run all jobs** van een eerdere geslaagde publicatierun: zie [publicatieprocedure](overdracht/eenvoudige-sftp-publicatie/README.md). **Publicatie Mijndomein** biedt alleen nog diagnose en proefrun. De oude nachtcron blijft uit.
+
+Een losse zip maken kan via **Actions → Controle en zip → Run workflow → main**. De releasezip wordt niet meer na iedere publicatie vernieuwd; controleer de commit voordat je een zip gebruikt.
 
 ## Zo werk je eraan
 
 - Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
 - GitHub controleert elk voorstel automatisch met de lichte controles (zonder browser). Een groen vinkje betekent:
-  geen fouten in de afspraken en de rekenmodellen. De browsertests draaien 's nachts, vóór het publiceren.
-- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. 's Nachts volgen de browsertests,
-  de publicatie en een nieuwe zip.
+  geen fouten in de uitgevoerde afspraken- en modelcontroles. Browsercontroles starten alleen afzonderlijk met de hand.
+- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. Na de eenmalige activering volgen de snelle controles en SFTP-publicatie automatisch.
 - Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
 
 Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,

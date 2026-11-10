@@ -23,8 +23,8 @@ p = laad('sftp_publiceer_site')
 l = laad('sftp_publish_leesmij')
 
 class Veiligheid(unittest.TestCase):
-    def test_publicatie_stopt_voor_iedere_remote_operatie(self):
-        for modus in ('publiceren', 'typfout'):
+    def test_ongeldige_modus_stopt_voor_iedere_remote_operatie(self):
+        for modus in ('', 'typfout'):
             remote = Mock()
             with self.assertRaises(SystemExit):
                 p.publiceer(remote, '/httpdocs', modus)
