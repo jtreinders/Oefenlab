@@ -1,0 +1,96 @@
+[
+  {
+    "time": "2026-11-10T20:38:08.764972+00:00",
+    "url": "https://jtreinders.nl/versie.json",
+    "final_url": "https://jtreinders.nl/versie.json",
+    "status": 403,
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 10 Nov 2026 20:38:08 GMT",
+      "content-type": "text/html",
+      "content-length": "146",
+      "x-envoy-upstream-service-time": "502",
+      "connection": "close"
+    },
+    "bytes": 146,
+    "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+    "nginx_error_body": true
+  },
+  {
+    "time": "2026-11-10T20:38:09.671186+00:00",
+    "url": "https://www.jtreinders.nl/versie.json",
+    "final_url": "https://www.jtreinders.nl/versie.json",
+    "status": 403,
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 10 Nov 2026 20:38:09 GMT",
+      "content-type": "text/html",
+      "content-length": "146",
+      "x-envoy-upstream-service-time": "538",
+      "connection": "close"
+    },
+    "bytes": 146,
+    "sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+    "nginx_error_body": true
+  },
+  {
+    "time": "2026-11-10T20:38:10.197115+00:00",
+    "url": "https://jtreinders.nl/favicon.ico",
+    "final_url": "https://jtreinders.nl/favicon.ico",
+    "status": 404,
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 10 Nov 2026 20:38:10 GMT",
+      "content-type": "text/html",
+      "content-length": "808",
+      "last-modified": "Sat, 10 Oct 2026 21:51:03 GMT",
+      "etag": "\"328-65d83760e97af\"",
+      "accept-ranges": "bytes",
+      "x-envoy-upstream-service-time": "178",
+      "connection": "close"
+    },
+    "bytes": 808,
+    "sha256": "b9347f234dc3c8d56e015e86d88a1400415db8f7a5ad91f02b6a2323c10a4187",
+    "nginx_error_body": false
+  },
+  {
+    "time": "2026-11-10T20:38:10.551786+00:00",
+    "url": "https://jtreinders.nl/index.html",
+    "final_url": "https://jtreinders.nl/index.html",
+    "status": 200,
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 10 Nov 2026 20:38:10 GMT",
+      "content-type": "text/html",
+      "content-length": "3523",
+      "last-modified": "Tue, 10 Nov 2026 11:29:28 GMT",
+      "etag": "\"6af30018-dc3\"",
+      "accept-ranges": "bytes",
+      "x-envoy-upstream-service-time": "173",
+      "connection": "close"
+    },
+    "bytes": 3523,
+    "sha256": "8373fbc013d9dc694964285259c93452633e450579ec211909b49e6cacfdda43",
+    "nginx_error_body": null
+  },
+  {
+    "time": "2026-11-10T20:38:11.073408+00:00",
+    "url": "https://jtreinders.nl/sitemap.xml",
+    "final_url": "https://jtreinders.nl/sitemap.xml",
+    "status": 200,
+    "headers": {
+      "server": "envoy",
+      "date": "Tue, 10 Nov 2026 20:38:10 GMT",
+      "content-type": "text/xml",
+      "content-length": "4822",
+      "last-modified": "Tue, 10 Nov 2026 11:29:28 GMT",
+      "etag": "\"6af30018-12d6\"",
+      "accept-ranges": "bytes",
+      "x-envoy-upstream-service-time": "178",
+      "connection": "close"
+    },
+    "bytes": 4822,
+    "sha256": "0d2884ef6883571aaa1d41178ca7a7dd7e61e760204f34be556c30df0b6af521",
+    "nginx_error_body": null
+  }
+]

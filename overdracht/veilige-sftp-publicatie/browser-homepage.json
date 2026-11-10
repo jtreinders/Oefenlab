@@ -1,0 +1,47 @@
+{
+  "time": "2026-11-10T20:33:28.118Z",
+  "browser": "156.0.8078.79",
+  "viewport": {
+    "width": 1280,
+    "height": 850
+  },
+  "filters": [
+    "all",
+    "wiskunde",
+    "natuurkunde",
+    "scheikunde",
+    "biologie",
+    "aardrijkskunde",
+    "toetslab",
+    "presentatielab",
+    "nederlands",
+    "engels"
+  ],
+  "responses": [
+    {
+      "url": "https://jtreinders.nl/versie.json",
+      "status": 403,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "br",
+        "content-type": "text/html",
+        "date": "Tue, 10 Nov 2026 20:33:06 GMT",
+        "server": "envoy",
+        "x-envoy-upstream-service-time": "192"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 ()",
+      "location": {
+        "url": "https://jtreinders.nl/versie.json",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "request_count": 66
+}

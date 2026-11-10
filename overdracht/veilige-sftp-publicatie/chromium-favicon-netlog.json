@@ -1,0 +1,67 @@
+{
+  "description": "Selectie uit echte Chromium NetLog; geen volledige NetLog opgeslagen in repo.",
+  "events": [
+    {
+      "event": "URL_REQUEST_START_JOB",
+      "source_id": 220,
+      "time": "436911",
+      "params": {
+        "initiator": "https://jtreinders.nl",
+        "load_flags": 204800,
+        "method": "GET",
+        "network_isolation_key": "https://jtreinders.nl https://jtreinders.nl",
+        "request_type": "other",
+        "site_for_cookies": "SiteForCookies: {site=https://jtreinders.nl; schemefully_same=true}",
+        "url": "https://jtreinders.nl/favicon.ico"
+      }
+    },
+    {
+      "event": "HTTP_TRANSACTION_HTTP2_SEND_REQUEST_HEADERS",
+      "source_id": 220,
+      "time": "436911",
+      "params": {
+        "headers": [
+          ":method: GET",
+          ":authority: jtreinders.nl",
+          ":scheme: https",
+          ":path: /favicon.ico",
+          "sec-ch-ua-platform: \"Linux\"",
+          "user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "sec-ch-ua: \"Not:A-Brand\";v=\"8\", \"Chromium\";v=\"156\"",
+          "sec-ch-ua-mobile: ?0",
+          "accept: image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+          "sec-fetch-site: same-origin",
+          "sec-fetch-mode: no-cors",
+          "sec-fetch-dest: image",
+          "referer: https://jtreinders.nl/rekenen/start/index.html",
+          "accept-encoding: gzip, deflate, br, zstd",
+          "accept-language: en-US,en;q=0.9",
+          "priority: u=1, i"
+        ]
+      }
+    },
+    {
+      "event": "HTTP_TRANSACTION_READ_RESPONSE_HEADERS",
+      "source_id": 220,
+      "time": "437106",
+      "params": {
+        "headers": [
+          "HTTP/1.1 404",
+          "server: envoy",
+          "date: Tue, 10 Nov 2026 20:34:19 GMT",
+          "content-type: text/html",
+          "last-modified: Sat, 10 Oct 2026 21:51:03 GMT",
+          "etag: W/\"328-65d83760e97af\"",
+          "content-encoding: br",
+          "x-envoy-upstream-service-time: 181"
+        ]
+      }
+    },
+    {
+      "event": "URL_REQUEST_START_JOB",
+      "source_id": 220,
+      "time": "437106",
+      "params": {}
+    }
+  ]
+}

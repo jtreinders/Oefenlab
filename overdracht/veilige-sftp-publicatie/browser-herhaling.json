@@ -1,0 +1,56 @@
+{
+  "time": "2026-11-10T20:40:35.442Z",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "url": "https://jtreinders.nl/",
+      "bad": [
+        {
+          "url": "https://jtreinders.nl/versie.json",
+          "status": 403,
+          "type": "fetch"
+        }
+      ],
+      "errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 403 ()",
+          "location": {
+            "url": "https://jtreinders.nl/versie.json",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "filters": [
+        "all",
+        "wiskunde",
+        "natuurkunde",
+        "scheikunde",
+        "biologie",
+        "aardrijkskunde",
+        "toetslab",
+        "presentatielab",
+        "nederlands",
+        "engels"
+      ]
+    },
+    {
+      "url": "https://jtreinders.nl/rekenen/start/index.html",
+      "bad": [],
+      "errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": {
+            "url": "https://jtreinders.nl/favicon.ico",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ]
+    }
+  ]
+}

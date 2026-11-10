@@ -1,0 +1,342 @@
+{
+  "time": "2026-11-10T20:37:00.223Z",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "url": "https://jtreinders.nl/rekenen/start/index.html",
+      "bad": [],
+      "errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": {
+            "url": "https://jtreinders.nl/favicon.ico",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/vergelijkingen/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/vergelijkingen/balansmethode.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/kwadratische-vergelijkingen/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/geodriehoek.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/koershoekmeter.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/vlakke-figuren/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/rekenen/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/wiskunde/rekenmachine.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/waterlab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/nask-startlab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/schakelingenlab/schakelingenlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/schakelingenlab/practicum.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/bewegingslab/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/verkeerslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/kracht-en-beweging/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/krachten/krachten-tekenen.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/krachten/veren-krachtmeters.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/krachten/krachten-samenstellen.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/hefbomen-katrollen.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/druk.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/reflections.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/reflections-en.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/reflections-kleur.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/reflections-kleur-en.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/straling/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/gaslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/materialenlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/gravitatielab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/schaal-universum/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/natuurkunde/heelallab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/stoffenlab.html?niveau=onder",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/stoffenlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/scheidingslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/deeltjeslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/formulelab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/reactielab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/reactiesnelheid/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/verbranding/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/meetlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/massalab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/titreerlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/buffers/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/amfolyten/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/elektrochemielab/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/scheikunde/enzymen/",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/biologie/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/biologie/spijsvertering/spijsverteringslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/biologie/bloedsomloop/bloedsomlooplab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/biologie/ecosysteemlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/aardrijkskunde/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/aardrijkskunde/boerenlab-sahel.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/aardrijkskunde/boerenlab-groningen.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/aardrijkskunde/weerlab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/toetslab/toetslab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/presentatielab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/nederlands/grammaticalab/index.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/engels/info.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/engels/engelse-literatuur.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/over-oefenlab.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/voor-docenten.html",
+      "bad": [],
+      "errors": []
+    },
+    {
+      "url": "https://jtreinders.nl/disclaimer.html",
+      "bad": [],
+      "errors": []
+    }
+  ]
+}

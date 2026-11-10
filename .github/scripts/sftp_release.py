@@ -21,6 +21,22 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def file_digest(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        while chunk := f.read(1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def child(root, name):
     if not name or name in ('.', '..') or '/' in name or '\\' in name or '\x00' in name:
         raise SafetyError('Ongeldige SFTP-bestandsnaam')
@@ -92,7 +108,7 @@ def backup(sftp, root, target):
                 h.update(chunk)
             dst.flush()
             os.fsync(dst.fileno())
-        if h.hexdigest() != item['sha256'] or digest(obj.read_bytes()) != item['sha256']:
+        if h.hexdigest() != item['sha256'] or file_digest(obj) != item['sha256']:
             raise SafetyError('Back-uphash wijkt af')
     if inventory(sftp, root) != before:
         raise SafetyError('Live inhoud veranderde tijdens back-up')
@@ -101,7 +117,13 @@ def backup(sftp, root, target):
         f.write(payload)
         f.flush()
         os.fsync(f.fileno())
-    (target / 'COMPLETE').write_text(digest(payload) + '\n')
+    sync_directory(objects)
+    with (target / 'COMPLETE').open('x') as f:
+        f.write(digest(payload) + '\n')
+        f.flush()
+        os.fsync(f.fileno())
+    sync_directory(target)
+    sync_directory(target.parent)
     return before
 
 
@@ -119,8 +141,8 @@ def load_backup(target):
             sha = item['sha256']
             if len(sha) != 64 or any(c not in '0123456789abcdef' for c in sha):
                 raise SafetyError('Ongeldige objecthash')
-            content = (target / 'objects' / sha).read_bytes()
-            if digest(content) != sha or len(content) != item['size']:
+            obj = target / 'objects' / sha
+            if file_digest(obj) != sha or obj.stat().st_size != item['size']:
                 raise SafetyError('Beschadigd back-upobject')
         elif item['type'] != 'dir':
             raise SafetyError('Onbekend back-uptype')
@@ -129,12 +151,15 @@ def load_backup(target):
     return entries
 
 
-def stage(sftp, target, stage_root, local=None):
+def stage(sftp, target, stage_root, local=None, commit=None):
     """Herstel volledige back-up naar een NIEUWE geïsoleerde directory.
 
     Behoud eigenaar, groep, mode, mtime en extra bestanden. Ontbrekende rechten
     stoppen de bouw. Geen chmod op de actieve site; geen verwijderoperaties.
     """
+    if local is not None and (not isinstance(commit, str) or len(commit) != 40 or
+                              any(c not in '0123456789abcdef' for c in commit)):
+        raise SafetyError('Volledige kandidaatcommit vereist')
     if (pp.normpath(stage_root) != stage_root or
             pp.dirname(stage_root) != '/oefenlab-release-test'):
         raise SafetyError('Staging uitsluitend onder geïsoleerde testroot')
@@ -158,10 +183,13 @@ def stage(sftp, target, stage_root, local=None):
         local = Path(local)
         if local.is_symlink() or not (local / 'index.html').is_file():
             raise SafetyError('Ongeldige kandidaat')
+        hashes = {}
         for p in sorted(local.rglob('*')):
             if p.is_symlink():
                 raise SafetyError('Lokale symlink')
             rel = p.relative_to(local).as_posix()
+            if rel == 'versie.json':
+                continue
             old = expected.get(rel)
             kind = 'dir' if p.is_dir() else 'file' if p.is_file() else None
             if kind is None or (old and old['type'] != kind):
@@ -178,7 +206,19 @@ def stage(sftp, target, stage_root, local=None):
                 with sftp.open(remote, 'wb' if old else 'wx') as f:
                     f.write(data)
                 item.update(size=len(data), sha256=digest(data))
+                hashes[rel] = item['sha256']
             expected[rel] = item
+        # Alleen repo-hashes in publiek manifest; geen namen van providerbestanden.
+        old = expected.get('versie.json')
+        if old and old['type'] != 'file':
+            raise SafetyError('Manifest is geen bestand')
+        data = (json.dumps({'commit': commit, 'sha256': hashes}, sort_keys=True) + '\n').encode()
+        with sftp.open(pp.join(stage_root, 'versie.json'), 'wb' if old else 'wx') as f:
+            f.write(data)
+        expected['versie.json'] = {
+            'type': 'file', 'uid': entries['']['uid'], 'gid': entries['']['gid'],
+            'mode': 0o644, 'mtime': int(local.stat().st_mtime),
+            'size': len(data), 'sha256': digest(data)}
     # Metadata na alle writes, directories van onder naar boven.
     for rel in sorted(expected, key=lambda r: (r.count('/'), len(r)), reverse=True):
         item = expected[rel]
@@ -195,25 +235,27 @@ def controlled_switch(provider, old, candidate, live_check):
     """Providercontract, uitsluitend voor geïsoleerde tests totdat host bewezen is.
 
     provider moet vóór aanroep een exclusieve lease houden; durable_exchange
-    schrijft eerst een duurzaam recoveryrecord en wisselt dan atomair op hetzelfde
+    schrijft eerst een duurzaam recoveryrecord met rollback_to als hersteldoel en wisselt dan atomair op hetzelfde
     filesystem. Bij verloren antwoord resolve() gebruiken, NOOIT blind herhalen.
     Een onafhankelijk recoveryproces moet ook werken als deze client verdwijnt.
     live_check controleert HTTP-bytes/routes; identiteit alleen is onvoldoende.
+    accept() bevestigt de geverifieerde release duurzaam aan het recoveryproces.
     """
-    if not provider.isolated_test:
+    if provider.isolated_test is not True:
         raise SafetyError('Productieadapter ontbreekt; veiligheidsstop PR #436')
     if provider.current() != old:
         raise SafetyError('Actieve release veranderde')
     try:
-        provider.durable_exchange(old, candidate)
+        provider.durable_exchange(old, candidate, rollback_to=old)
         if provider.resolve() != candidate:
             raise SafetyError('Promotie niet bevestigd')
         if live_check(candidate) is not True:
             raise SafetyError('Live verificatie mislukt')
+        provider.accept(candidate)  # Duurzaam afronden; recovery mag nu niet terugschakelen.
     except Exception:
         current = provider.resolve()  # Onbekende status: stoppen, recovery blijft actief.
         if current == candidate:
-            provider.durable_exchange(candidate, old)
+            provider.durable_exchange(candidate, old, rollback_to=old)
         elif current != old:
             raise SafetyError('Onbekende toestand; onafhankelijke recovery vereist') from None
         if provider.resolve() != old or live_check(old) is not True:

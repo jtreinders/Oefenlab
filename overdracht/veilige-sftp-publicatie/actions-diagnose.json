@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "alleen_lezen": true,
+  "poort": 22,
+  "adressen": [
+    {
+      "familie": "IPv4",
+      "tcp": {
+        "status": "ok",
+        "seconden": 0.14
+      },
+      "ssh_handshake": {
+        "status": "ok",
+        "seconden": 0.48
+      },
+      "hostkey": {
+        "status": "ok",
+        "seconden": 0.0
+      },
+      "authenticatie": {
+        "status": "ok",
+        "seconden": 0.48
+      },
+      "sftp": {
+        "status": "ok",
+        "seconden": 0.6
+      },
+      "doelmap": {
+        "status": "ok",
+        "seconden": 0.14
+      },
+      "manifest_lezen": {
+        "status": "ok",
+        "seconden": 1.26
+      },
+      "http_bestandsrechten": {
+        "status": "ok",
+        "seconden": 0.28,
+        "modes": {
+          "versie.json": "0600",
+          "index.html": "0644"
+        }
+      },
+      "tcp_timeout_seconden": 30
+    }
+  ],
+  "configuratie": {
+    "status": "ok"
+  },
+  "dns": {
+    "status": "ok",
+    "seconden": 0.0,
+    "IPv4": 1,
+    "IPv6": 0
+  }
+}
