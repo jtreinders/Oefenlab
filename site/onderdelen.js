@@ -349,7 +349,7 @@ window.ONDERDELEN = [
     titel: "Heelallab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-    tekst: "Zon, aarde en maan in 3D: dag en nacht, seizoenen, schijngestalten en zons- en maansverduisteringen. Zie wat jij vanaf jouw plek op aarde ziet.",
+    tekst: "Zon, aarde en maan in 3D met zons- en maansverduisteringen, de sterrenhemel vanaf Nederland en het zonnestelsel. Reken ook met de AE.",
     plaatje: "img/heelallab.jpg",
     bestand: "natuurkunde/heelallab/index.html"
   },

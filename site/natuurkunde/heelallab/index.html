@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heelallab – zon, aarde en maan</title>
-<meta name="description" content="Bekijk zon, aarde en maan in 3D: dag en nacht, seizoenen, schijngestalten en zons- en maansverduisteringen.">
+<title>Heelallab – zon, maan, sterren en planeten</title>
+<meta name="description" content="Bekijk zon, aarde en maan in 3D, de sterrenhemel vanaf Nederland en het zonnestelsel: van verduisteringen tot planeten en de AE.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -38,6 +38,21 @@
 .schuif .eind{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 .feiten{margin:0;padding-left:1.2em}
 #bed{display:grid;gap:10px}
+.laag{position:absolute;inset:0;outline:none}
+.laag:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.lbl3d button.lb3{pointer-events:auto;cursor:pointer;min-height:28px}
+.lb3.aan,.lbl3d button.lb3:hover{border-color:#ffd27a;color:#fff;background:rgba(40,30,10,.75)}
+.lbl3d button.lb3:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb3.afst{pointer-events:none;color:#8fa3c9;background:none;border:0}
+.plknop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.plknop .btn{min-height:44px;padding:6px 8px}
+.plknop .btn[aria-pressed=true]{background:var(--vak-soft);border-color:var(--vak)}
+.infokaart{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.infokaart h3{margin:0 0 4px}
+.infokaart dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0}
+.infokaart dt{color:var(--muted)}
+.infokaart dd{margin:0;font-weight:700}
+.maten{width:100%;height:auto;max-width:420px}
 #bed>.small{margin-bottom:-6px}
 .lb3.rand{background:rgba(40,30,10,.8);border-color:#ffd27a;color:#ffe2a6}
 @media (max-width:880px){.viewer-card .stage{height:330px}body.vraag-actief .stage{height:230px}}
@@ -46,7 +61,7 @@
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
-    <h1 class="logo">Heelallab <small>zon, aarde en maan</small></h1>
+    <h1 class="logo">Heelallab <small>zon, maan, sterren en planeten</small></h1>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -58,12 +73,15 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Zon, aarde en maan in 3D">
-      <div class="stage" id="stage" tabindex="0">
+      <div class="stage" id="stage">
+        <div class="laag" id="b3d" tabindex="0"></div>
+        <div class="laag" id="bzs" tabindex="0" hidden></div>
+        <div class="laag" id="bsh" tabindex="0" hidden></div>
         <div class="stage-msg" id="stagemsg" hidden></div>
         <span class="laden" id="laden">Beelden laden…</span>
       </div>
       <div class="vbar">
-        <span class="seg" role="group" aria-label="Schaal"><button type="button" data-schaal="0" aria-pressed="true">Vergroot</button><button type="button" data-schaal="1" aria-pressed="false">Echte schaal</button></span>
+        <span class="seg" role="group" aria-label="Schaal" id="schaalseg"><button type="button" data-schaal="0" aria-pressed="true">Vergroot</button><button type="button" data-schaal="1" aria-pressed="false">Echte schaal</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="namen" aria-pressed="true">Namen</button>
         <button type="button" class="chipbtn" id="begin">Beginbeeld</button>
@@ -79,12 +97,15 @@
     <p><b>Vergroot en echte schaal.</b> Bij <i>Vergroot</i> staan maan en zon veel dichterbij (maan op 12, zon op 240 aardstralen) en is de zon kleiner gemaakt. Zon en maan hebben vanaf de aarde wel dezelfde schijngrootte als in het echt; daarom klopt de vorm van de schaduw. De baan van de maan is bij <i>Vergroot</i> schuiner getekend (ongeveer 23° in plaats van 5,1°), zodat de schaduw op dezelfde plekken valt als op echte schaal. Bij <i>Echte schaal</i>: aarde 12 742 km, maan 3474 km op 363 000 km, zon 1,39 miljoen km op 149,6 miljoen km. De maan staat dicht bij de aarde, zoals bij een totale zonsverduistering; op de gemiddelde afstand (384 400 km) is de maan iets te klein en wordt een centrale verduistering ringvormig.</p>
     <p><b>Vereenvoudigd.</b> Cirkelbanen. De stand van de maan volgt uit de gemiddelde maanmaand (29,53 dagen); de echte maan wijkt daar tot ruim een halve dag van af. Bij de verduisteringen ligt de knoop van de maanbaan vast: het verschuiven van de knopen (eens per 18,6 jaar) en de verduisteringsseizoenen om de 173 dagen zitten er dus niet precies in. De verduisteringen zijn nagebootst, geen voorspelling van echte datums. In de standen Seizoenen en Schijngestalten draait de aarde niet mee (Nederland staat steeds naar de zon). Bij <i>Vergroot</i> draait de aarde tijdens een verduistering even ver als op echte schaal. Halfschaduw van de aarde op de maan (een vage grauwe maan) telt niet als verduistering.</p>
     <p><b>Getallen.</b> Zon: middellijn ±1,4 miljoen km (109 × de aarde), kern ±15 miljoen °C, oppervlak ±5500 °C (5772 K). Sommige lesboeken noemen 5800 °C; dat is de temperatuur in kelvin. Aardas 23,4° scheef. Daglengte berekend uit de declinatie van de zon, zonder breking van het licht in de dampkring (in het echt is de dag een paar minuten langer). Maanmaand (nieuwe maan tot nieuwe maan) 29,5 dagen; één omloop ten opzichte van de sterren 27,3 dagen.</p>
-    <p><b>Bronnen.</b> Texturen van zon, aarde, wolken, maan en sterrenhemel: Solar System Scope (CC BY 4.0), gedeeld met <a href="../schaal-universum/index.html">Schaal van het universum</a>. Formules voor de stand van de zon en de draaiing van de aarde: Astronomical Almanac (benaderingen met lage nauwkeurigheid). Het lab volgt de leerdoelen voor de onderbouw over zon, aarde en maan; de zonnestelsel- en heelalonderdelen volgen later.</p>
+    <p><b>Bronnen.</b> Texturen van zon, aarde, wolken, maan en sterrenhemel: Solar System Scope (CC BY 4.0), gedeeld met <a href="../schaal-universum/index.html">Schaal van het universum</a>. Formules voor de stand van de zon en de draaiing van de aarde: Astronomical Almanac (benaderingen met lage nauwkeurigheid). Het lab volgt de leerdoelen voor de onderbouw over zon, aarde en maan, de sterrenhemel en het zonnestelsel; de bouw van het heelal volgt later.</p>
+    <p><b>Sterrenhemel.</b> Ruim 60 heldere sterren met echte posities (afgerond, epoch 2000) en de lijnen van een paar bekende sterrenbeelden. Zwakkere sterren en de maan staan er niet in. Je kijkt vanaf het midden van Nederland (52° N); de hemel is plat getekend, zodat noord, oost, zuid en west naast elkaar passen. Planeten: posities uit de baangegevens van JPL (geldig 1800–2050), op enkele boogminuten nauwkeurig. In de periode vanaf november 2026 maakt Mars een lus in de Leeuw (tegenstand februari 2027): mooi om te laten zien dat planeten tussen de sterren bewegen.</p>
+    <p><b>Zonnestelsel.</b> Het 3D-zonnestelsel is hetzelfde als in <a href="../schaal-universum/index.html">Schaal van het universum</a> (het lab laadt dat bestand). Afstanden, omlooptijden en snelheden in de kaartjes: NASA Planetary Fact Sheet, afgerond zoals in lesboeken (1 AE = 150 miljoen km). Een omlooptijd in "dagen" telt 365 dagen per jaar bij het rekenen; een week 7 dagen, een jaar 52 weken.</p>
   </details>
 </div>
 <script src="../../terug.js" defer></script>
 <script type="module">
 import {maakHemel, jdVan, datumVan, zonLengte, maanFase, daglengte, nieuweMaan} from './hemel3d.js';
+import {maakSterrenhemel, PLANEET, planeetRaDec, zonHoogte as zonHoogteNL} from './sterrenhemel.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -101,7 +122,9 @@ const fDatum=jd=>datumVan(jd).toLocaleDateString('nl-NL',{day:'numeric',month:'l
 const fDag=jd=>datumVan(jd).toLocaleDateString('nl-NL',{day:'numeric',month:'long',...TZ});
 const fKlok=jd=>datumVan(jd).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',...TZ});
 const fUren=h=>{const u=Math.floor(h+1e-9),m=Math.round((h-u)*60);return m===60?`${u+1} uur`:m?`${u} uur ${m} min`:`${u} uur`;};
-const komma=(x,n=0)=>x.toLocaleString('nl-NL',{minimumFractionDigits:n,maximumFractionDigits:n});
+/* getal met komma; geen punt als duizendtal-teken (1434), vanaf 10 000 met spaties (116 460), zoals in lesboeken */
+const komma=(x,n=0)=>{const t=x.toLocaleString('nl-NL',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});const [h,d]=t.split(',');
+  const hh=h.replace('-','').length>4?h.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):h;return d?hh+','+d:hh;};
 const NU=jdVan(new Date());
 const JAAR=new Date().getFullYear();
 const jdDatum=(m,d,u=12)=>jdVan(new Date(Date.UTC(JAAR,m-1,d,u-1)));   // u = uur in Nederland (wintertijd)
@@ -115,7 +138,11 @@ const V={stand:'verduistering',speelt:false,
   dn:{uur:14},
   sz:{jd:jdDatum(6,21)},
   fa:{x:0,nm0:0},
-  ve:{soort:'zon',sit:'totaal',schuin:true,kegels:true,plek:'midden',f:-1,jd0:0,voorspel:'',klaar:false,lat:52.1,lon:5.3}};
+  ve:{soort:'zon',sit:'totaal',schuin:true,kegels:true,plek:'midden',f:-1,jd0:0,voorspel:'',klaar:false,lat:52.1,lon:5.3},
+  sh:{richting:180,uur:21,datum:'',sporen:false},
+  pb:{planeet:'mars',dag:0,jd0:0},
+  zs:{snel:7,ringen:false}};
+V.sh.datum=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'});V.pb.jd0=Math.floor(NU-.5)+.5+19/24;
 V.fa.nm0=nieuweMaan(NU)>NU?nieuweMaan(NU)-29.530589:nieuweMaan(NU);V.fa.x=NU-V.fa.nm0;
 const SIT={zon:{totaal:.25,gedeeltelijk:1.2,geen:2.4},maan:{totaal:.15,gedeeltelijk:.75,geen:2.4}};
 const SITNAAM={totaal:'Totale verduistering',gedeeltelijk:'Gedeeltelijke verduistering',geen:'De maan gaat er net langs'};
@@ -128,40 +155,73 @@ const LEG={
   verduistering:`<span><i class="vk" style="background:#4a5677"></i>kernschaduw</span><span><i class="vk" style="background:#232a3d"></i>halfschaduw</span><span><i class="dot" style="background:#ffd479"></i>jij</span><span><i class="vk" style="background:#4a4027"></i>vlak van de aardbaan</span>`
 };
 
+/* drie beeldlagen: 3D zon-aarde-maan, 3D zonnestelsel, sterrenhemel (2D) */
+let SH=null,Z=null,Zbezig=null,BLD='3d',ZI=null,schaalEcht=false,namenAan=true;
+function bld(n){
+  BLD=n;$('#b3d').hidden=n!=='3d';$('#bzs').hidden=n!=='zs';$('#bsh').hidden=n!=='sh';
+  H&&H.actief(n==='3d');if(Z){n==='zs'?Z.start():Z.stop();}SH&&SH.actief(n==='sh');
+  $('#schaalseg').hidden=n==='sh';
+}
+function zorgZ(){
+  if(Z)return Promise.resolve(Z);
+  if(!Zbezig)Zbezig=(async()=>{
+    const lad=$('#laden');lad.hidden=false;lad.textContent='Zonnestelsel laden…';
+    try{const m=await import('../schaal-universum/zonnestelsel3d.js');
+      Z=await m.maakZonnestelsel($('#bzs'),{map:'../schaal-universum/texturen/',opKeuze:i=>{ZI=i;zsInfo();},
+        opLaden:f=>{lad.textContent=`Zonnestelsel laden… ${Math.round(f*100)}%`;}});
+      Z.zetEcht(schaalEcht);Z.zetNamen(namenAan);
+    }catch(e){const m=$('#stagemsg');m.hidden=false;m.innerHTML='<div><b>?</b>Het 3D-zonnestelsel kan hier niet getoond worden.</div>';}
+    lad.hidden=true;return Z;})();
+  return Zbezig;
+}
+async function toonZ(fn){bld('zs');const z=await zorgZ();if(!z||BLD!=='zs')return;z.start();fn&&fn(z);}
+function toonSH(){bld('sh');SH.namen(namenAan);}
 async function startBeeld(){
+  SH=maakSterrenhemel($('#bsh'),{opRichting:r=>{V.sh.richting=Math.round(r*180/Math.PI);document.querySelectorAll('[data-rich]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(((V.sh.richting-+b.dataset.rich+540)%360)-180)<23)));}});
+  SH.actief(false);
   try{
-    H=await maakHemel($('#stage'),{
+    H=await maakHemel($('#b3d'),{
       opLaden:f=>{$('#laden').textContent=f<1?`Beelden laden… ${Math.round(f*100)}%`:'';if(f>=1)$('#laden').hidden=true;},
-      opFrame:dt=>stap(dt),
       opPlek:(lat,lon)=>{if(TAB==='vrij'&&V.stand==='verduistering'){V.ve.plek='zelf';V.ve.lat=lat;V.ve.lon=lon;H.plek(lat,lon);document.querySelectorAll('[data-plek]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plek==='zelf')));werkBij(true);}}
     });
   }catch(e){
     $('#laden').hidden=true;const m=$('#stagemsg');m.hidden=false;
     m.innerHTML='<div><b>?</b>Je browser kan geen 3D-beelden tonen (WebGL staat uit). De rest van het lab werkt wel.</div>';
   }
+  if(H){const st=H.stand;H.stand=x=>{bld('3d');st(x);};}
   render();
+  let vt=performance.now();const lus=t=>{requestAnimationFrame(lus);const dt=Math.min(.1,(t-vt)/1000);vt=t;stap(dt);};requestAnimationFrame(lus);
 }
-document.querySelectorAll('[data-schaal]').forEach(b=>b.onclick=()=>{H&&H.echt(b.dataset.schaal==='1');
+document.querySelectorAll('[data-schaal]').forEach(b=>b.onclick=()=>{schaalEcht=b.dataset.schaal==='1';H&&H.echt(schaalEcht);Z&&Z.zetEcht(schaalEcht);
   document.querySelectorAll('[data-schaal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));werkBij(true);});
-$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);};
-$('#begin').onclick=()=>H&&H.beginbeeld();
+$('#namen').onclick=()=>{const aan=$('#namen').getAttribute('aria-pressed')!=='true';namenAan=aan;$('#namen').setAttribute('aria-pressed',String(aan));H&&H.namen(aan);Z&&Z.zetNamen(aan);SH&&SH.namen(aan);};
+$('#begin').onclick=()=>{if(BLD==='3d')H&&H.beginbeeld();else if(BLD==='zs')Z&&Z.beginbeeld();else if(SH){SH.richting(V.stand==='sterrenhemel'?V.sh.richting:180);}};
 
 /* ---------- tijd laten lopen ---------- */
 const SNEL={dagnacht:1/24,seizoenen:6,fasen:1.2};       // dagen per seconde
 let laatsteBij=0;
 function stap(dt){
-  if(!H)return;
+  if(V.speelt&&TAB==='vrij'&&SH){
+    if(V.stand==='sterrenhemel'){V.sh.uur+=dt/1.5;if(V.sh.uur>=31){V.sh.uur=31;zetSpelen(false);}SH.tijd(jdSh());}
+    else if(V.stand==='planeetbaan'){V.pb.dag=Math.min(180,V.pb.dag+dt*15);if(V.pb.dag>=180)zetSpelen(false);SH.kaart({dag:Math.floor(V.pb.dag)});}
+  }
+  if(UW&&UW.stap)UW.stap(dt);
+  if(!H){return;}
   if(V.speelt&&TAB==='vrij'){
     if(V.stand==='verduistering'){V.ve.f+=dt/6;if(V.ve.f>=1){V.ve.f=1;zetSpelen(false);V.ve.klaar=true;}zetVeTijd();}
     else if(V.stand==='dagnacht'){V.dn.uur=(V.dn.uur+dt*SNEL.dagnacht*24)%24;H.tijd(jdDn());}
     else if(V.stand==='seizoenen'){V.sz.jd+=dt*SNEL.seizoenen;if(V.sz.jd>jdDatum(12,31))V.sz.jd=jdDatum(1,1);H.tijd(V.sz.jd);}
     else if(V.stand==='fasen'){V.fa.x=(V.fa.x+dt*SNEL.fasen)%29.530589;H.tijd(V.fa.nm0+V.fa.x);}
   }
-  if(UW&&UW.stap)UW.stap(dt);
   const nu=performance.now();if(nu-laatsteBij>120){laatsteBij=nu;werkBij();}
 }
-function zetSpelen(aan){V.speelt=aan;const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}
+function zetSpelen(aan){V.speelt=aan;if(Z)Z.zetSpelen(aan&&V.stand==='zonnestelsel'&&TAB==='vrij');const b=$('#speel');if(b){b.textContent=aan?'⏸ Pauzeren':'▶ Afspelen';b.setAttribute('aria-pressed',String(aan));}}
 const jdDn=()=>{const d=new Date();return jdVan(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())))+(V.dn.uur-offsetNL())/24;};
+/* tijdzoneverschil van Nederland met UTC op een datum (uur) */
+function offsetOp(y,m,d){return +new Intl.DateTimeFormat('nl-NL',{hour:'numeric',hourCycle:'h23',...TZ}).format(new Date(Date.UTC(y,m-1,d,12)))-12;}
+const VANDAAG=new Date().toLocaleDateString('sv-SE',TZ);   // jjjj-mm-dd
+function jdLokaal(datum,uur){const [y,m,d]=datum.split('-').map(Number);return jdVan(new Date(Date.UTC(y,m-1,d)))+(uur-offsetOp(y,m,d))/24;}
+const jdSh=()=>jdLokaal(V.sh.datum,V.sh.uur);
 function offsetNL(){const d=new Date();const h=+new Intl.DateTimeFormat('nl-NL',{hour:'numeric',hourCycle:'h23',...TZ}).format(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12)));return h-12;}
 const hw=()=>2.0/((H?H.S.C.Dm:12)*2*Math.PI/29.530589);   // halve duur van de animatie, in dagen
 function zetVeTijd(){if(H)H.tijd(V.ve.jd0+V.ve.f*hw());}
@@ -172,7 +232,7 @@ const tabKnoppen=[...document.querySelectorAll('nav.tabs button')];
 tabKnoppen.forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
   b.onkeydown=e=>{const i=tabKnoppen.indexOf(b);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabKnoppen[(i+(e.key==='ArrowRight'?1:2))%3];n.focus();kiesTab(n.dataset.tab);}};});
 let nieuwTab=false;
-function kiesTab(t){if(t===TAB)return;stopUitleg();zetSpelen(false);TAB=t;nieuwTab=true;tabKnoppen.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+function kiesTab(t){if(t===TAB)return;stopUitleg();Z&&Z.zetSpelen(false);zetSpelen(false);TAB=t;nieuwTab=true;tabKnoppen.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
   if(t==='oefen'&&Q&&Q.zet&&H){Q.zet();if(Q.stap>=Q.stappen.length&&Q.na)Q.na();}
   if(t!=='oefen'&&H)H.toonStip(false);
   render();}
@@ -181,15 +241,17 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
 /* =====================================================================
    Vrij proberen
    ===================================================================== */
-const STANDEN=[['verduistering','Zons- en maansverduistering'],['fasen','Schijngestalten van de maan'],['seizoenen','Seizoenen'],['dagnacht','Dag en nacht']];
+const STANDEN=[['verduistering','Zons- en maansverduistering','z'],['fasen','Schijngestalten van de maan','z'],['seizoenen','Seizoenen','z'],['dagnacht','Dag en nacht','z'],
+  ['sterrenhemel','De sterrenhemel vanaf Nederland','s'],['planeetbaan','Een planeet tussen de sterren','s'],['zonnestelsel','Het zonnestelsel in 3D','s']];
+const GROEP={z:'Zon, aarde en maan',s:'Sterrenhemel en zonnestelsel'};
 function renderVrij(){
   const s=V.stand,i=STANDEN.findIndex(x=>x[0]===s);
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies wat je wilt bekijken. Laat de tijd lopen of schuif zelf. Sleep in het beeld om te draaien; knijp of scroll om in en uit te zoomen.</p><p>Met <b>Echte schaal</b> (onder het beeld) zie je hoe ver alles echt uit elkaar staat.</p></div></details></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies wat je wilt bekijken. Laat de tijd lopen of schuif zelf. Sleep in het beeld om te draaien (bij de sterrenhemel: om rond te kijken); knijp of scroll om in en uit te zoomen.</p><p>Met <b>Echte schaal</b> (onder het beeld) zie je hoe ver alles echt uit elkaar staat.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies wat je wilt bekijken.</p>
     <div class="pick"><div class="picklabel">Kies wat je bekijkt <span>(${STANDEN.length} onderdelen)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="svor" aria-label="Vorig onderdeel">←</button>
-        <select id="skies" aria-label="Onderdeel">${STANDEN.map(([k,t])=>`<option value="${k}" ${k===s?'selected':''}>${t}</option>`).join('')}</select>
+        <select id="skies" aria-label="Onderdeel">${Object.keys(GROEP).map(gk=>`<optgroup label="${GROEP[gk]}">${STANDEN.filter(x=>x[2]===gk).map(([k,t])=>`<option value="${k}" ${k===s?'selected':''}>${t}</option>`).join('')}</optgroup>`).join('')}</select>
         <button type="button" class="btn sec" id="svol" aria-label="Volgend onderdeel">→</button></div></div>
     <div id="bed"></div></section>`;
   const zetStand=k=>{zetSpelen(false);V.stand=k;renderVrij();};
@@ -197,7 +259,7 @@ function renderVrij(){
   $('#svor').onclick=()=>zetStand(STANDEN[(i+STANDEN.length-1)%STANDEN.length][0]);
   $('#svol').onclick=()=>zetStand(STANDEN[(i+1)%STANDEN.length][0]);
   legenda(LEG[s]);
-  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn})[s]();stipNaam();
+  ({verduistering:bedVe,fasen:bedFa,seizoenen:bedSz,dagnacht:bedDn,sterrenhemel:bedSh,planeetbaan:bedPb,zonnestelsel:bedZs})[s]();if(STANDEN[i][2]==='z')stipNaam();
   werkBij(true);
 }
 const speelKnop=()=>`<button type="button" class="btn" id="speel" aria-pressed="${V.speelt}">${V.speelt?'⏸ Pauzeren':'▶ Afspelen'}</button>`;
@@ -319,10 +381,112 @@ function bedDn(){
 /* naam bij de gele stip */
 const stipNaam=()=>H&&H.plekNaam(H.S.stand==='dagnacht'?'Nederland':'Jij');
 
+
+/* --- sterrenhemel vanaf Nederland --- */
+const RICHT=[['Noord',0],['Oost',90],['Zuid',180],['West',270]];
+function bedSh(){
+  const h=V.sh;
+  $('#bed').innerHTML=`
+    <span class="seg" role="group" aria-label="Kijkrichting">${RICHT.map(([t,a])=>`<button type="button" data-rich="${a}" aria-pressed="${h.richting===a}">${t}</button>`).join('')}</span>
+    <label class="small" for="shdat">Datum</label><input type="date" id="shdat" value="${h.datum}">
+    <div class="schuif"><label for="shtijd">Klok in Nederland</label><input type="range" id="shtijd" min="17" max="31" step="0.05" value="${h.uur}"><div class="eind"><span>17:00</span><span>21:00</span><span>01:00</span><span>05:00</span><span>07:00</span></div></div>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="shspoor" aria-pressed="${h.sporen}">${h.sporen?'Sporen uit':'Sporen aan'}</button></div>
+    <div class="lees"><div><b id="shklok">–</b><span>klok in Nederland</span></div><div><b id="shzon">–</b><span>de zon</span></div></div>
+    <p class="small">Sleep in het beeld om rond te kijken. Zet <b>Sporen aan</b> en laat de tijd lopen: dan zie je hoe de sterren bewegen, zoals op een foto met een lange sluitertijd.</p>`;
+  document.querySelectorAll('[data-rich]').forEach(b=>b.onclick=()=>{h.richting=+b.dataset.rich;SH.richting(h.richting);document.querySelectorAll('[data-rich]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  $('#shdat').onchange=e=>{if(e.target.value){h.datum=e.target.value;SH.tijd(jdSh());if(h.sporen)SH.begin(jdSh());werkBij(true);}};
+  $('#shtijd').oninput=e=>{zetSpelen(false);h.uur=+e.target.value;SH.tijd(jdSh());werkBij(true);};
+  $('#shspoor').onclick=()=>{h.sporen=!h.sporen;SH.sporen(h.sporen);if(h.sporen)SH.begin(jdSh());$('#shspoor').textContent=h.sporen?'Sporen uit':'Sporen aan';$('#shspoor').setAttribute('aria-pressed',String(h.sporen));};
+  koppelSpeel(()=>{if(h.uur>=31)h.uur=17;if(h.sporen)SH.begin(jdSh());});
+  toonSH();SH.modus('hemel');SH.markeer(null);SH.verberg(null);SH.planeten(true);SH.richting(h.richting);SH.sporen(h.sporen);SH.tijd(jdSh());
+}
+/* --- planeet tussen de sterren --- */
+function bedPb(){
+  const b=V.pb;
+  $('#bed').innerHTML=`
+    <label class="small" for="pbpl">Planeet</label>
+    <select id="pbpl">${Object.keys(PLANEET).map(k=>`<option value="${k}" ${k===b.planeet?'selected':''}>${PLANEET[k][0]}</option>`).join('')}</select>
+    <div class="schuif"><label for="pbdag">Dagen vanaf vandaag</label><input type="range" id="pbdag" min="0" max="180" step="1" value="${Math.floor(b.dag)}"><div class="eind"><span>vandaag</span><span>+90 dagen</span><span>+180 dagen</span></div></div>
+    <div class="actions">${speelKnop()}</div>
+    <div class="lees"><div><b id="pbdatum">–</b><span>datum</span></div></div>
+    <p class="small">Elk puntje is de plaats van de planeet op één avond. De sterren blijven op hun plek; de planeet schuift ertussen. De stippellijn is de weg die de zon in een jaar langs de sterren lijkt te gaan. Daar blijven de planeten dichtbij.</p>`;
+  $('#pbpl').onchange=e=>{b.planeet=e.target.value;b.dag=0;SH.kaart({planeet:b.planeet,dag:0});$('#pbdag').value=0;werkBij(true);};
+  $('#pbdag').oninput=e=>{zetSpelen(false);b.dag=+e.target.value;SH.kaart({dag:b.dag});werkBij(true);};
+  koppelSpeel(()=>{if(b.dag>=180)b.dag=0;});
+  toonSH();SH.modus('kaart');SH.letters(null);SH.kaart({planeet:b.planeet,jd0:b.jd0,dagen:180,dag:Math.floor(b.dag),vast:null});
+}
+/* --- zonnestelsel in 3D --- */
+const PLDATA={
+  zon:{soort:'ster'},maan:{soort:'maan van de aarde',atm:'Geen atmosfeer.'},voyager:{soort:'ruimtevaartuig (gemaakt door mensen)'},
+  mercurius:{km:58,ae:.39,omloop:'88 dagen',v:47,soort:'aardse planeet',atm:'Bijna geen atmosfeer.'},
+  venus:{km:108,ae:.73,omloop:'225 dagen',v:35,soort:'aardse planeet',atm:'Dikke atmosfeer, vooral koolstofdioxide (96,5 %). Een dicht wolkendek.'},
+  aarde:{km:150,ae:1,omloop:'365 dagen (1 jaar)',v:30,soort:'aardse planeet',atm:'Vooral stikstof (78 %) en zuurstof (21 %).'},
+  mars:{km:228,ae:1.5,omloop:'1,88 jaar',v:24,soort:'aardse planeet',atm:'Dunne atmosfeer, vooral koolstofdioxide (95 %).'},
+  jupiter:{km:778,ae:5.2,omloop:'11,9 jaar',v:13,soort:'reuzenplaneet',atm:'Vooral gas. Onder de wolken is geen vast oppervlak.'},
+  saturnus:{km:1434,ae:9.6,omloop:'29,4 jaar',v:9.7,soort:'reuzenplaneet',atm:'Vooral gas. Onder de wolken is geen vast oppervlak.'},
+  uranus:{km:2870,ae:19,omloop:'83,8 jaar',v:6.8,soort:'reuzenplaneet',atm:'Vooral gas en ijs. Geen vast oppervlak.'},
+  neptunus:{km:4500,ae:30,omloop:'164 jaar',v:5.4,soort:'reuzenplaneet',atm:'Vooral gas en ijs. Geen vast oppervlak.'},
+  pluto:{km:5900,ae:39.5,omloop:'248 jaar',v:4.7,soort:'dwergplaneet',atm:'Een heel dunne atmosfeer.'}
+};
+const ZSKNOP=[['zon','Zon'],['mercurius','Mercurius'],['venus','Venus'],['aarde','Aarde'],['mars','Mars'],['jupiter','Jupiter'],['saturnus','Saturnus'],['uranus','Uranus'],['neptunus','Neptunus'],['pluto','Pluto']];
+function bedZs(){
+  $('#bed').innerHTML=`
+    <span class="small"><b>Kies een hemellichaam</b> (of klik in het beeld)</span>
+    <div class="plknop">${ZSKNOP.map(([k,t])=>`<button type="button" class="btn sec" data-pl="${k}" aria-pressed="${ZI&&ZI.id===k}">${t}</button>`).join('')}</div>
+    <div class="infokaart" id="zsinfo" aria-live="polite"></div>
+    <label class="small" for="zssnel">Snelheid</label>
+    <select id="zssnel">${[[1,'1 dag per seconde'],[7,'1 week per seconde'],[30,'1 maand per seconde'],[365,'1 jaar per seconde']].map(([v,t])=>`<option value="${v}" ${v===V.zs.snel?'selected':''}>${t}</option>`).join('')}</select>
+    <div class="actions">${speelKnop()}<button type="button" class="btn sec" id="zsnu">Vandaag</button><button type="button" class="btn sec" id="zsring" aria-pressed="${V.zs.ringen}">${V.zs.ringen?'Afstanden uit':'Afstanden in AE'}</button><button type="button" class="btn sec" id="zsbegin">Hele zonnestelsel</button></div>
+    <div class="lees"><div><b id="zsdatum">–</b><span>datum</span></div></div>`;
+  document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{Z&&Z.kies(b.dataset.pl);});
+  $('#zssnel').onchange=e=>{V.zs.snel=+e.target.value;Z&&Z.zetSnelheid(V.zs.snel);};
+  $('#zsnu').onclick=()=>{zetSpelen(false);Z&&Z.zetJd(NU);werkBij(true);zsInfo();};
+  $('#zsring').onclick=()=>{V.zs.ringen=!V.zs.ringen;Z&&Z.zetRingen(V.zs.ringen);$('#zsring').textContent=V.zs.ringen?'Afstanden uit':'Afstanden in AE';$('#zsring').setAttribute('aria-pressed',String(V.zs.ringen));};
+  $('#zsbegin').onclick=()=>{Z&&Z.beginbeeld();};
+  koppelSpeel();
+  zsInfo();
+  toonZ(z=>{z.zetSnelheid(V.zs.snel);z.zetRingen(V.zs.ringen);z.zetSpelen(V.speelt);zsInfo();});
+}
+function zsInfo(){
+  document.querySelectorAll('[data-pl]').forEach(b=>b.setAttribute('aria-pressed',String(!!ZI&&ZI.id===b.dataset.pl)));
+  const el=$('#zsinfo');if(!el)return;
+  if(!ZI){el.innerHTML='<p class="small">Kies een planeet. Dan zie je hier hoe ver hij van de zon staat, hoelang een rondje duurt en wat voor planeet het is.</p>';caption('Het zonnestelsel','De zon met acht planeten en de dwergplaneet Pluto. Kies een planeet.');return;}
+  const d=PLDATA[ZI.id]||{},nu=ZI.rZon;
+  el.innerHTML=`<h3>${esc(ZI.naam)}</h3><dl>
+    <dt>Soort</dt><dd>${d.soort||''}</dd>
+    ${d.km?`<dt>Gemiddelde afstand tot de zon</dt><dd>${komma(d.km)} miljoen km = ${komma(d.ae,d.ae<1?2:d.ae<10?1:0)} AE</dd><dt>Nu</dt><dd>${komma(nu,nu<2?2:1)} AE van de zon</dd>`:''}
+    ${d.omloop?`<dt>Omlooptijd</dt><dd>${d.omloop}</dd><dt>Snelheid in de baan</dt><dd>${komma(d.v,d.v<10?1:0)} km/s</dd>`:''}
+    ${ZI.d>1?`<dt>Middellijn</dt><dd>${komma(ZI.d)} km</dd>`:''}
+    ${d.atm?`<dt>Atmosfeer</dt><dd>${d.atm}</dd>`:''}</dl><p class="small">${esc(ZI.tekst||'')}</p>`;
+  caption(ZI.naam,d.soort?d.soort[0].toUpperCase()+d.soort.slice(1)+'.':'');
+}
+
 /* --- uitlezingen bijwerken --- */
 function werkBij(nu){
-  if(TAB!=='vrij'||!H)return;
+  if(TAB!=='vrij')return;
   const s=V.stand,txt=(id,t)=>{const e=$('#'+id);if(e&&e.textContent!==t)e.textContent=t;};
+  if(s==='sterrenhemel'){
+    const sl=$('#shtijd');if(sl&&V.speelt)sl.value=V.sh.uur;
+    const jd=jdSh(),zh=zonHoogteNL(jd);txt('shklok',fKlok(jd));
+    txt('shzon',zh>0?'boven de horizon':zh>-6?'net onder (schemering)':zh>-12?'onder (nog wat licht)':'onder: donker');
+    const r=RICHT.find(([,a])=>a===V.sh.richting);
+    caption('De sterrenhemel'+(r?' – kijkrichting '+r[0].toLowerCase():''),zh>-6?'Het is nog te licht om sterren te zien. Schuif de klok naar later.':V.sh.richting===0?'In het noorden draaien de sterren in cirkels rond de Poolster. Sommige gaan nooit onder.':'Sterren komen op in het oosten, staan het hoogst in het zuiden en gaan onder in het westen.');
+    legenda('<span><i class="lk" style="background:#96b4ff"></i>sterrenbeeld</span><span><i class="dot" style="background:#ffe6bf"></i>planeet</span><span>N O Z W: windrichtingen</span>');
+    return;
+  }
+  if(s==='planeetbaan'){
+    const sl=$('#pbdag');if(sl&&V.speelt)sl.value=Math.floor(V.pb.dag);
+    txt('pbdatum',fDatum(V.pb.jd0+Math.floor(V.pb.dag)));
+    caption(PLANEET[V.pb.planeet][0]+' tussen de sterren','Een planeet verschuift elke nacht een beetje ten opzichte van de sterren. Soms lijkt hij even terug te gaan.');
+    legenda('<span><i class="dot" style="background:#ff9a6a"></i>planeet (één punt per dag)</span><span><i class="lk" style="background:#ffd27a"></i>weg van de zon langs de sterren</span>');
+    return;
+  }
+  if(s==='zonnestelsel'){
+    if(Z)txt('zsdatum',fDatum(Z.jd));
+    legenda('<span><i class="lk" style="background:#7a86a8"></i>baan van een planeet</span><span><i class="lk" style="background:#7fb2ff"></i>baan van de aarde</span><span><i class="dot" style="background:#9fb2d6"></i>Kuipergordel</span>');
+    return;
+  }
+  if(!H)return;
   if(s==='verduistering'){
     const v=V.ve;const sl=$('#vtijd');if(sl&&V.speelt)sl.value=v.f;
     txt('ldatum',fDag(v.jd0));
@@ -384,6 +548,34 @@ const WALK=[
   {t:'9. Waarom niet elke maand?',p:'De baan van de maan ligt <b>schuin</b> (ongeveer 5°) ten opzichte van de baan van de aarde (het gele vlak). Meestal gaat de maan bij nieuwe maan net <b>boven of onder</b> de zon langs. Alleen als de maan bij nieuwe of volle maan precies door het vlak gaat, is er een verduistering.',
    zet:()=>{zetUitlegVe('zon',2.4,'midden');H.kegels(true);},speel:dt=>uitlegVeTijd(dt),cap:['De maan gaat erlangs','Kijk naar het gele vlak: de maan staat erboven. De schaduw mist de aarde.']}
 ];
+/* tweede onderwerp: sterrenhemel en zonnestelsel */
+const US={j0:0,t:0,dag:0};
+function uitlegHemel(richting,uur0){toonSH();SH.modus('hemel');SH.markeer(null);SH.verberg(null);SH.planeten(true);SH.richting(richting);US.j0=jdLokaal(VANDAAG,uur0);US.t=0;SH.begin(US.j0);SH.sporen(true);SH.tijd(US.j0);}
+function uitlegHemelTijd(dt){US.t+=dt*1.1;if(US.t>11){US.t=0;SH.begin(US.j0);}SH.tijd(US.j0+US.t/24);}
+const WALK2=[
+  {t:'1. De sterrenhemel',p:'Sterren staan zo ver weg dat ze op een grote halve bol lijken te staan: de <b>sterrenhemel</b>. Volg je ze een tijdje, dan zie je ze bewegen. Ze komen op in het <b>oosten</b>, staan het hoogst in het <b>zuiden</b> en gaan onder in het <b>westen</b>. Dat komt doordat de aarde draait, van west naar oost.',
+   zet:()=>uitlegHemel(180,19),speel:uitlegHemelTijd,cap:['Kijkrichting zuid','De lijntjes zijn de sporen van de sterren in de loop van de nacht.']},
+  {t:'2. De noordelijke hemelpool',p:'In het noorden draaien de sterren in cirkels rond één punt: de <b>noordelijke hemelpool</b>. Daar staat de <b>Poolster</b>. Die staat bijna stil. Sterren dicht bij de Poolster gaan nooit onder.',
+   zet:()=>uitlegHemel(0,18),speel:uitlegHemelTijd,cap:['Kijkrichting noord','Alle sterren draaien om de Poolster, tegen de klok in.']},
+  {t:'3. Ster of planeet?',p:'Een planeet lijkt op een ster: een lichtpuntje. Maar een planeet <b>verschuift</b> elke nacht een beetje tussen de sterren. Daarom heette een planeet vroeger een <b>dwaalster</b>. Door een telescoop zie je nog een verschil: een ster blijft een puntje, een planeet wordt een <b>schijfje</b>. Een planeet geeft zelf geen licht; hij weerkaatst het licht van de zon.',
+   zet:()=>{toonSH();SH.modus('kaart');SH.letters(null);US.dag=0;SH.kaart({planeet:'mars',jd0:V.pb.jd0,dagen:180,dag:0,vast:null});},speel:dt=>{US.dag+=dt*15;if(US.dag>180)US.dag=0;SH.kaart({dag:Math.floor(US.dag)});},cap:['Mars tussen de sterren','Elk puntje is de plaats van Mars op één avond. Soms lijkt Mars even terug te gaan.']},
+  {t:'4. Het zonnestelsel',p:'De zon met de planeten die eromheen draaien heet het <b>zonnestelsel</b>. Er zijn <b>acht planeten</b>. Vanaf de zon: <b>Mercurius, Venus, aarde, Mars, Jupiter, Saturnus, Uranus en Neptunus</b>. Ze draaien in bijna ronde banen om de zon.',
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.zetRingen(false);z.beginbeeld();}),cap:['Het zonnestelsel','Niet op schaal: in het echt zijn de planeten veel kleiner en de afstanden veel groter.']},
+  {t:'5. De astronomische eenheid',p:'Afstanden in het zonnestelsel zijn enorm. Daarom is er een eigen eenheid: de <b>astronomische eenheid (AE)</b>. 1 AE is de afstand van de aarde tot de zon: <b>150 miljoen km</b>. Saturnus staat 1434 miljoen km van de zon. Dat is 1434 : 150 = <b>9,6 AE</b>.',
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.zetRingen(true);z.beginbeeld();}),cap:['Afstanden in AE','De cirkels liggen op 1, 5, 10 en 30 AE van de zon.']},
+  {t:'6. Omlooptijd en snelheid',p:'Elke planeet heeft een eigen <b>omlooptijd</b>. Hoe verder van de zon, hoe langer een rondje duurt. Mercurius doet er 88 dagen over, Neptunus 164 jaar. Planeten ver van de zon bewegen ook <b>langzamer</b>: Mercurius 47 km/s, de aarde 30 km/s, Neptunus 5,4 km/s.',
+   zet:()=>toonZ(z=>{z.zetRingen(false);z.beginbeeld();z.zetSnelheid(30);z.zetSpelen(true);}),cap:['Een maand per seconde','Kijk hoe snel Mercurius rondgaat en hoe langzaam Jupiter.']},
+  {t:'7. Aardse planeten',p:'<b>Mercurius, Venus, aarde en Mars</b> heten <b>aardse planeten</b>. Ze hebben een hard, rotsachtig oppervlak. De ruimte ertussen is bijna helemaal leeg: een <b>vacuüm</b>. Om een planeet heen kan een laag gassen zitten: de <b>atmosfeer</b>. Op Venus en Mars is dat vooral koolstofdioxide; daar kun je niet ademen.',
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.zetRingen(false);z.kies('mars');}),cap:['Mars','Een aardse planeet met een rode, rotsachtige bodem.']},
+  {t:'8. Reuzenplaneten',p:'<b>Jupiter, Saturnus, Uranus en Neptunus</b> heten <b>reuzenplaneten</b>. Ze zijn veel groter en bestaan vooral uit <b>gas</b>. Onder de wolken is geen vast oppervlak: een ruimtevaartuig kan er niet landen.<br>'+`<svg class="maten" viewBox="0 0 420 132" role="img" aria-label="De planeten op schaal naast elkaar: Jupiter en Saturnus zijn veel groter dan Uranus en Neptunus, en die zijn weer veel groter dan Mercurius, Venus, de aarde en Mars.">${(()=>{const P=[['Mercurius',4879,'#a39588'],['Venus',12104,'#e6c27c'],['aarde',12742,'#3d7fd6'],['Mars',6779,'#c8552a'],['Jupiter',139820,'#d6ad83'],['Saturnus',116460,'#e2c78f'],['Uranus',50724,'#9fdbe2'],['Neptunus',49244,'#4c72e6']];let x=4,svg='',xs=[];P.forEach(([n,d,k],i)=>{const r=Math.max(1,d/139820*46);x+=r+(i===0?0:i<4?4:12);xs.push(x);svg+=`<circle cx="${x.toFixed(1)}" cy="52" r="${r.toFixed(1)}" fill="${k}" stroke="#1f2937" stroke-width=".6"/>`;if(i>=4)svg+=`<text x="${x.toFixed(1)}" y="${i===7?124:110}" font-size="12" text-anchor="middle" fill="#1f2937">${n}</text>`;x+=r;});svg+=`<text x="${((xs[0]+xs[3])/2).toFixed(1)}" y="72" font-size="11" text-anchor="middle" fill="#1f2937">aardse</text><text x="${((xs[0]+xs[3])/2).toFixed(1)}" y="85" font-size="11" text-anchor="middle" fill="#1f2937">planeten</text>`;return svg;})()}</svg>`,
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.kies('jupiter');}),cap:['Jupiter','De grootste planeet. Het tekeningetje links laat de planeten op schaal zien.']},
+  {t:'9. Dwergplaneten, planetoïden en manen',p:'<b>Dwergplaneten</b> zijn rond, maar veel kleiner dan planeten. De bekendste is <b>Pluto</b>; sinds 2006 telt hij niet meer als planeet. <b>Planetoïden</b> zijn rotsblokken met een onregelmatige vorm. De meeste draaien tussen Mars en Jupiter: de <b>planetoïdengordel</b>. Een <b>maan</b> draait om een planeet. De grootste maan, Ganymedes (van Jupiter), is groter dan Mercurius.',
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.kies('pluto');}),cap:['Pluto','Een dwergplaneet, ver voorbij Neptunus.']},
+  {t:'10. Planeten onderzoeken',p:'Met een <b>telescoop</b> zie je planeten als schijfjes. Van dichtbij gaat het met ruimtevaartuigen. Een <b>flyby</b> (scheervlucht) vliegt er één keer langs: snel, maar weinig tijd. Een <b>orbiter</b> draait lang om de planeet en verzamelt veel informatie. Een <b>lander</b> landt op de planeet en onderzoekt één plek heel precies.',
+   zet:()=>toonZ(z=>{z.zetSpelen(false);z.kies('venus');}),cap:['Venus','Op Venus landden de Venera-landers. Door de hitte hielden ze het maar kort vol.']}
+];
+const WALKS={z:{titel:'Zon, aarde en maan',stappen:WALK},s:{titel:'Sterrenhemel en zonnestelsel',stappen:WALK2}};
+let UT='z';
 let W=0,UW=null,speelAlles=null;
 const UV={f:-1,jd0:0};
 function zetUitlegVe(soort,g,plek){
@@ -393,34 +585,46 @@ function zetUitlegVe(soort,g,plek){
   const [la,lo]=(H.tijd(UV.jd0),H.middenSchaduw(soort));H.plek(la,lo);H.tijd(UV.jd0+UV.f*hw());H.beginbeeld();
 }
 function uitlegVeTijd(dt){UV.f+=dt/6;if(UV.f>1)UV.f=-.9;H.tijd(UV.jd0+UV.f*hw());}
-function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;}
-function renderUitleg(){
-  const w=WALK[W];
-  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speelAlles}">${speelAlles?'⏸ Stop':'▶ Speel alles af'}</button><button type="button" class="btn sec" id="wanim" aria-pressed="${!!UW}" ${w.speel?'':'hidden'}>${UW?'⏸ Pauzeren':'▶ Beweging'}</button></div></section>
-    <section class="card"><h2>Samengevat</h2>
-      <ul class="feiten">
+function stopUitleg(){if(speelAlles){clearTimeout(speelAlles);speelAlles=null;}UW=null;Z&&Z.zetSpelen(false);}
+const SAMEN={
+ z:`<ul class="feiten">
         <li><b>Dag en nacht</b>: de aarde draait in 24 uur om haar as.</li>
         <li><b>Jaar</b>: de aarde draait in één jaar om de zon (omlooptijd).</li>
         <li><b>Seizoenen</b>: de aardas staat scheef. Is het noordelijk halfrond naar de zon gekeerd, dan is het zomer in Nederland.</li>
         <li><b>Schijngestalten</b>: je ziet steeds een ander deel van de verlichte helft van de maan. Eén ronde duurt ongeveer 29,5 dagen.</li>
       </ul>
-      <div class="decide"><div class="a"><b>Zonsverduistering</b><br>zon – <u>maan</u> – aarde<br>bij nieuwe maan</div><div class="b"><b>Maansverduistering</b><br>zon – <u>aarde</u> – maan<br>bij volle maan</div></div>
+      <div class="decide"><div class="a"><b>Zonsverduistering</b><br>zon – <u>maan</u> – aarde<br>bij nieuwe maan</div><div class="b"><b>Maansverduistering</b><br>zon – <u>aarde</u> – maan<br>bij volle maan</div></div>`,
+ s:`<ul class="feiten">
+        <li><b>Sterren</b> lijken van oost naar west te bewegen, omdat de aarde van west naar oost draait. In het noorden draaien ze om de <b>Poolster</b>.</li>
+        <li>Een <b>planeet</b> verschuift tussen de sterren en is door een telescoop een schijfje.</li>
+        <li>De acht planeten: Mercurius, Venus, aarde, Mars (aardse planeten), Jupiter, Saturnus, Uranus, Neptunus (reuzenplaneten).</li>
+        <li><b>1 AE = 150 miljoen km</b>. Van km naar AE: delen door 150 miljoen. Van AE naar km: keer 150 miljoen.</li>
+        <li><b>Dwergplaneet</b>: rond, maar klein (Pluto). <b>Planetoïde</b>: rotsblok, vaak tussen Mars en Jupiter. <b>Maan</b>: draait om een planeet.</li>
+      </ul>`};
+function renderUitleg(){
+  const WALK=WALKS[UT].stappen,w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <label class="small" for="uonderw">Onderwerp</label>
+    <select id="uonderw">${Object.keys(WALKS).map(k=>`<option value="${k}" ${k===UT?'selected':''}>${WALKS[k].titel}</option>`).join('')}</select>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speelAlles}">${speelAlles?'⏸ Stop':'▶ Speel alles af'}</button><button type="button" class="btn sec" id="wanim" aria-pressed="${!!UW}" ${w.speel?'':'hidden'}>${UW?'⏸ Pauzeren':'▶ Beweging'}</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      ${SAMEN[UT]}
       <p class="small">Hoe groot is het heelal eigenlijk? Kijk in <a href="../schaal-universum/index.html">Schaal van het universum</a>.</p></section>`;
   const ga=(i,auto)=>{if(!auto&&speelAlles){clearTimeout(speelAlles);speelAlles=null;}W=i;const x=WALK[W];
-    UW=null;if(H){x.zet();caption(x.cap[0],x.cap[1]);legenda(LEG[H.S.stand]||'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
+    UW=null;Z&&Z.zetSpelen(false);if(H||UT==='s'){x.zet();caption(x.cap[0],x.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(x.speel&&!RM_RED)UW={stap:x.speel};}
     renderUitleg();};
+  $('#uonderw').onchange=e=>{stopUitleg();UT=e.target.value;ga(0);};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wanim').onclick=()=>{UW=UW?null:{stap:WALK[W].speel};renderUitleg();};
   $('#wspeel').onclick=()=>{if(speelAlles){clearTimeout(speelAlles);speelAlles=null;UW=null;renderUitleg();return;}
     ga(0,true);const door=()=>{speelAlles=setTimeout(()=>{if(W<WALK.length-1){ga(W+1,true);door();}else{speelAlles=null;UW=null;renderUitleg();}},9000);};door();renderUitleg();};
-  if(H&&nieuwTab){nieuwTab=false;w.zet();caption(w.cap[0],w.cap[1]);legenda(LEG[H.S.stand]||'');if(w.speel&&!RM_RED&&!UW){UW={stap:w.speel};renderUitleg();}}
+  if((H||UT==='s')&&nieuwTab){nieuwTab=false;w.zet();caption(w.cap[0],w.cap[1]);legenda(UT==='z'&&H?LEG[H.S.stand]||'':'');if(w.speel&&!RM_RED&&!UW){UW={stap:w.speel};renderUitleg();}}
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage'))return;
-  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+  if(e.key==='ArrowRight'&&W<WALKS[UT].stappen.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
 
 /* =====================================================================
    Oefenen
@@ -430,8 +634,13 @@ const LEVELS=[
   {id:2,title:'Seizoenen',ex:'21 juni · 21 december',desc:'Waarom is het zomer of winter? Hoe lang is de dag?'},
   {id:3,title:'Schijngestalten',ex:'nieuwe maan → volle maan',desc:'Welke schijngestalte zie je bij een stand van de maan?'},
   {id:4,title:'Verduisteringen',ex:'kernschaduw · halfschaduw',desc:'Zons- of maansverduistering? Wat zie je in de schaduw?'},
+  {id:6,title:'De sterrenhemel',ex:'Poolster · dwaalster',desc:'Hoe bewegen de sterren? Hoe herken je een planeet?'},
+  {id:7,title:'Het zonnestelsel',ex:'Mercurius … Neptunus',desc:'De planeten op volgorde. Dwergplaneten, planetoïden en manen.'},
+  {id:8,title:'Planeten',ex:'aards · reus · atmosfeer',desc:'Aardse planeten en reuzenplaneten, atmosfeer en onderzoek.'},
+  {id:9,title:'Rekenen met AE',ex:'1 AE = 150 miljoen km',desc:'Omrekenen tussen km en AE, verhoudingen en tijd.'},
   {id:5,title:'Alles door elkaar',ex:'mix',desc:'Vragen over alle onderdelen.'}
 ];
+const NR=id=>LEVELS.findIndex(l=>l.id===id)+1;
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
 
@@ -475,6 +684,77 @@ const BANK={
   ()=>MC('Wat zien mensen die in de halfschaduw van de maan staan?','een gedeeltelijke zonsverduistering',['een totale zonsverduistering','een maansverduistering','volle maan'],'In de halfschaduw is maar een deel van de zon bedekt.','Half-schaduw: een deel van de zon is bedekt.')
  ]
 };
+
+/* deel 2: gegevens */
+const PL8=['Mercurius','Venus','aarde','Mars','Jupiter','Saturnus','Uranus','Neptunus'];
+const PLKM=[58,108,150,228,778,1434,2870,4500],PLOM=['88 dagen','225 dagen','1 jaar','1,88 jaar','11,9 jaar','29,4 jaar','83,8 jaar','164 jaar'],PLV=[47,35,30,24,13,9.7,6.8,5.4];
+const RANG=['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste'];
+BANK[6]=[
+  ()=>MC('In welke richting komen de sterren op?','in het oosten',['in het westen','in het noorden','in het zuiden'],'Sterren komen op in het oosten en gaan onder in het westen, net als de zon.','Net als de zon.'),
+  ()=>MC('Waar staan sterren (vanuit Nederland) op hun hoogste punt?','in het zuiden',['in het oosten','in het westen','in het noorden'],'Sterren gaan in een boog van oost via zuid naar west. In het zuiden staan ze het hoogst.','Ook de zon staat het hoogst in het zuiden.'),
+  ()=>MC('Waardoor lijken de sterren langs de hemel te bewegen?','De aarde draait om haar as.',['De sterren draaien om de aarde.','De sterren draaien om de zon.','De maan trekt aan de sterren.'],'De sterren staan stil. Jij draait mee met de aarde, van west naar oost. Daardoor lijken de sterren van oost naar west te gaan.','Wie beweegt er echt?'),
+  ()=>MC('Welke ster staat bijna precies bij de noordelijke hemelpool?','de Poolster',['Sirius','Vega','de zon'],'De Poolster staat bijna precies bij de noordelijke hemelpool. Daardoor lijkt hij stil te staan.','Haar naam zegt het al.'),
+  ()=>MC('Hoe zie je door een telescoop het verschil tussen een ster en een planeet?','Een planeet wordt een schijfje, een ster blijft een puntje.',['Een ster wordt een schijfje, een planeet blijft een puntje.','Een planeet knippert, een ster niet.','Er is geen verschil.'],'Sterren staan zo ver weg dat ze altijd puntjes blijven. Een planeet is dichtbij en wordt een schijfje.','Wat staat er dichterbij?'),
+  ()=>MC('Waarom noemde men een planeet vroeger een dwaalster?','Hij verschuift elke nacht een beetje tussen de sterren.',['Hij knippert heel fel.','Hij is alleen in de winter te zien.','Hij staat altijd in het noorden.'],'Sterren staan vast ten opzichte van elkaar. Een planeet verschuift tussen de sterren: hij "dwaalt".','Dwalen = rondzwerven.'),
+  ()=>MC('Geeft een planeet zelf licht?','Nee, hij weerkaatst het licht van de zon.',['Ja, net als een ster.','Ja, maar alleen \'s nachts.','Nee, hij weerkaatst het licht van de sterren.'],'Een planeet geeft geen licht. Je ziet hem doordat hij zonlicht weerkaatst, net als de maan.','Denk aan de maan.'),
+  ()=>MC('Waarom zie je in Nederland maar weinig sterren?','Er is te veel licht van lampen en steden.',['Er zijn boven Nederland minder sterren.','De sterren staan in Nederland te laag.','De maan schijnt altijd.'],'Op een donkere plek zie je meer dan tweeduizend sterren. In Nederland is het \'s nachts te licht.','Wat maakt de nacht in Nederland licht?')
+];
+BANK[7]=[
+  ()=>{const i=rnd(0,6);return MC(`Welke planeet komt na ${PL8[i]}, als je vanaf de zon telt?`,PL8[i+1],schud(PL8.filter((_,k)=>k!==i+1&&k!==i)).slice(0,3),`De volgorde vanaf de zon: ${PL8.join(', ')}.`,`Mercurius, Venus, aarde, Mars, Jupiter, …`);},
+  ()=>{const i=rnd(0,7);return MC(`Hoeveelste planeet vanaf de zon is ${PL8[i]}?`,`de ${RANG[i]}`,schud(RANG.filter((_,k)=>k!==i)).slice(0,3).map(r=>'de '+r),`De volgorde vanaf de zon: ${PL8.join(', ')}. ${PL8[i][0].toUpperCase()+PL8[i].slice(1)} is de ${RANG[i]}.`,'Tel vanaf Mercurius.');},
+  ()=>MC('Welke planeet staat het dichtst bij de zon?','Mercurius',['Venus','Mars','Neptunus'],'Mercurius staat het dichtst bij de zon, Neptunus het verst.','Begint met een M, maar is niet Mars.'),
+  ()=>MC('Welke planeet staat het verst van de zon?','Neptunus',['Uranus','Saturnus','Pluto'],'Neptunus is de verste planeet. Pluto staat verder, maar is een dwergplaneet.','Pluto telt niet meer als planeet.'),
+  ()=>{const goed=PL8.join(', '),fout=[schud(PL8).join(', '),['Mercurius','Venus','aarde','Mars','Saturnus','Jupiter','Uranus','Neptunus'].join(', '),['Venus','Mercurius','aarde','Mars','Jupiter','Saturnus','Neptunus','Uranus'].join(', ')];return MC('Welke volgorde (vanaf de zon) is goed?',goed,fout,'Mercurius, Venus, aarde, Mars, Jupiter, Saturnus, Uranus, Neptunus.','Eerst de vier kleine, dan de vier reuzen.');},
+  ()=>MC('Wat is een dwergplaneet?','een rond hemellichaam om de zon, veel kleiner dan een planeet',['een rotsblok met een onregelmatige vorm','een hemellichaam dat om een planeet draait','een kleine ster'],'Een dwergplaneet is rond, draait om de zon en is veel kleiner dan een planeet. Pluto is de bekendste.','Denk aan Pluto.'),
+  ()=>MC('Wat is een planetoïde?','een rotsblok met een onregelmatige vorm dat om de zon draait',['een kleine planeet die rond is','een maan van Jupiter','een ster die bijna uit is'],'Planetoïden zijn grote en kleine rotsblokken. De meeste draaien tussen Mars en Jupiter.','Rotsblokken in de planetoïdengordel.'),
+  ()=>MC('Waar draaien de meeste planetoïden?','tussen Mars en Jupiter',['tussen de aarde en Mars','voorbij Neptunus','tussen Venus en de aarde'],'De meeste planetoïden zitten in de planetoïdengordel, tussen Mars en Jupiter.','Tussen de aardse planeten en de reuzenplaneten.'),
+  ()=>MC('Wat is een maan?','een hemellichaam dat om een planeet draait',['een hemellichaam dat zelf licht geeft','een kleine planeet','een rotsblok tussen Mars en Jupiter'],'Een maan draait om een planeet. De aarde heeft één maan; Jupiter heeft er veel.','Onze maan draait om de aarde.'),
+  ()=>MC('Sinds wanneer telt Pluto niet meer als planeet?','sinds 2006',['sinds 1930','sinds 1781','Pluto is nog steeds een planeet'],'Pluto werd in 1930 ontdekt. In 2006 besloten sterrenkundigen dat Pluto een dwergplaneet is.','Het is nog niet zo lang geleden.'),
+  ()=>MC('Welke maan is groter dan de planeet Mercurius?','Ganymedes (een maan van Jupiter)',['de maan van de aarde','Phobos (een maan van Mars)','geen enkele maan'],'Ganymedes, een maan van Jupiter, is de grootste maan. Hij is groter dan Mercurius.','Een maan van de grootste planeet.')
+];
+BANK[8]=[
+  ()=>{const i=rnd(0,7);return MC(`Is ${PL8[i]} een aardse planeet of een reuzenplaneet?`,i<4?'een aardse planeet':'een reuzenplaneet',[i<4?'een reuzenplaneet':'een aardse planeet','een dwergplaneet'],i<4?'Mercurius, Venus, aarde en Mars zijn aardse planeten: klein en rotsachtig.':'Jupiter, Saturnus, Uranus en Neptunus zijn reuzenplaneten: groot en vooral gas.','De eerste vier vanaf de zon zijn aardse planeten.');},
+  ()=>{let i=rnd(0,7),j=rnd(0,7);while(j===i)j=rnd(0,7);const ver=i>j?i:j;return MC(`Welke planeet heeft de langste omlooptijd: ${PL8[i]} of ${PL8[j]}?`,PL8[ver],[PL8[ver===i?j:i],'Ze zijn even lang.'],`Hoe verder van de zon, hoe langer de omlooptijd. ${PL8[ver][0].toUpperCase()+PL8[ver].slice(1)}: ${PLOM[ver]}; ${PL8[ver===i?j:i]}: ${PLOM[ver===i?j:i]}.`,'Welke staat verder van de zon?');},
+  ()=>{let i=rnd(0,7),j=rnd(0,7);while(j===i)j=rnd(0,7);const dicht=i<j?i:j;return MC(`Welke planeet beweegt sneller in zijn baan: ${PL8[i]} of ${PL8[j]}?`,PL8[dicht],[PL8[dicht===i?j:i],'Ze gaan even snel.'],`Planeten dicht bij de zon bewegen sneller. ${PL8[dicht][0].toUpperCase()+PL8[dicht].slice(1)}: ${komma(PLV[dicht],PLV[dicht]<10?1:0)} km/s; ${PL8[dicht===i?j:i]}: ${komma(PLV[dicht===i?j:i],PLV[dicht===i?j:i]<10?1:0)} km/s.`,'Dichter bij de zon = sneller.');},
+  ()=>MC('Wat is een vacuüm?','een ruimte waarin helemaal niets is, ook geen lucht',['een laag gassen rond een planeet','een gat in de atmosfeer','een ruimte vol stof'],'In een vacuüm is niets: geen lucht en geen andere gasdeeltjes. Het heelal is grotendeels vacuüm.','Leeg.'),
+  ()=>MC('Wat is de atmosfeer van een planeet?','het mengsel van gassen rond de planeet',['de harde buitenkant van de planeet','de baan van de planeet','het binnenste van de planeet'],'De atmosfeer is de laag gassen die de buitenkant van een planeet vormt.','Bij de aarde: de lucht.'),
+  ()=>MC('Welk gas zit het meest in de atmosfeer van Venus en Mars?','koolstofdioxide',['zuurstof','stikstof','waterstof'],'Op Venus (96,5 %) en Mars (95 %) is het vooral koolstofdioxide. Daar kun je niet ademen.','Hetzelfde gas dat jij uitademt.'),
+  ()=>MC('Welk gas zit het meest in de atmosfeer van de aarde?','stikstof',['zuurstof','koolstofdioxide','argon'],'De lucht op aarde is voor 78 % stikstof en 21 % zuurstof.','Niet het gas dat je nodig hebt om te ademen.'),
+  ()=>MC('Waarom kan een ruimtevaartuig niet landen op Jupiter?','Jupiter heeft geen vast oppervlak: het is vooral gas.',['Jupiter is te heet.','Jupiter draait te snel.','Jupiter heeft geen atmosfeer.'],'Reuzenplaneten bestaan vooral uit gas. Onder de wolken is geen stevige bodem.','Wat voor soort planeet is Jupiter?'),
+  ()=>MC('Hoe heet een ruimtevaartuig dat lange tijd in een baan om een planeet draait?','een orbiter',['een flyby','een lander','een telescoop'],'Een orbiter draait lang om een planeet en kan veel informatie verzamelen.','Orbit = baan.'),
+  ()=>MC('Hoe heet een vlucht waarbij een ruimtevaartuig één keer langs een planeet vliegt?','een flyby (scheervlucht)',['een orbiter','een lander','een omloop'],'Bij een flyby scheert het ruimtevaartuig langs de planeet. Het is de eenvoudigste manier, maar er is weinig tijd.','Fly by = langsvliegen.'),
+  ()=>MC('Wat is het voordeel van een lander?','Hij kan één plek op de planeet heel nauwkeurig onderzoeken.',['Hij kan de hele planeet tegelijk fotograferen.','Hij is het makkelijkst te maken.','Hij hoeft niet door de atmosfeer.'],'Een lander staat op de planeet. Hij kan de bodem op die plek heel precies onderzoeken.','Hij staat op de grond.'),
+  ()=>MC('Waarom is Venus zo helder aan de hemel?','Het witte wolkendek weerkaatst veel zonlicht.',['Venus geeft zelf licht.','Venus is de grootste planeet.','Venus staat het dichtst bij de zon.'],'Venus staat dichtbij en het witte wolkendek weerkaatst veel zonlicht. Alleen de zon en de maan zijn helderder.','Welke kleur hebben de wolken van Venus?')
+];
+/* rekenen met AE: invulvragen */
+const getal=(x,n)=>komma(x,n);
+function rekenVraag(){
+  const soort=kies(['km-ae','ae-km','verhouding','tijd']);
+  if(soort==='km-ae'){
+    const o=kies([['Saturnus',1434],['Jupiter',778],['Mars',228],['Uranus',2870],['Neptunus',4500],['de planetoïde Ceres',420],['de planetoïde Aten',145.05],['Venus',108]]);
+    const ae=o[1]/150,n=ae<1.5?2:1,ant=Math.round(ae*10**n)/10**n;
+    return {tag:'rekenen',vraag:`${o[0][0].toUpperCase()+o[0].slice(1)} staat gemiddeld ${getal(o[1],o[1]%1?2:0)} miljoen km van de zon. Hoeveel AE is dat?`,res:`${o[0]}: ${getal(ant,n)} AE`,
+      stappen:[{titel:'Welke berekening hoort hierbij?',hulp:true,keuzes:schud([`${getal(o[1],o[1]%1?2:0)} : 150`,`${getal(o[1],o[1]%1?2:0)} × 150`,`150 : ${getal(o[1],o[1]%1?2:0)}`]),goed:`${getal(o[1],o[1]%1?2:0)} : 150`,hint:'1 AE = 150 miljoen km. Hoe vaak past 150 miljoen in deze afstand?',uitleg:'Van km naar AE: delen door 150 miljoen.'},
+        {titel:`Afstand in AE (rond af op ${n===2?'twee decimalen':'één decimaal'})`,soort:'getal',goed:ant,tol:n===2?.011:.051,eenheid:'AE',hint:`Reken ${getal(o[1],o[1]%1?2:0)} : 150.`,uitleg:`${getal(o[1],o[1]%1?2:0)} : 150 = ${getal(ant,n)} AE.`}]};
+  }
+  if(soort==='ae-km'){
+    const o=kies([['Mercurius',.39],['Venus',.72],['Mars',1.5],['Jupiter',5.2],['Saturnus',9.6],['Uranus',19],['Neptunus',30],['Pluto',39.5]]);
+    const km=Math.round(o[1]*150*10)/10;
+    return {tag:'rekenen',vraag:`${o[0]} staat ${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} AE van de zon. Hoeveel miljoen km is dat?`,res:`${o[0]}: ${getal(km,km%1?1:0)} miljoen km`,
+      stappen:[{titel:'Welke berekening hoort hierbij?',hulp:true,keuzes:schud([`${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} × 150`,`${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} : 150`,`150 : ${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)}`]),goed:`${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} × 150`,hint:'Elke AE is 150 miljoen km.',uitleg:'Van AE naar km: keer 150 miljoen.'},
+        {titel:'Afstand in miljoen km',soort:'getal',goed:km,tol:.6,eenheid:'miljoen km',hint:`Reken ${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} × 150.`,uitleg:`${getal(o[1],o[1]%1?(o[1]*100%10?2:1):0)} × 150 = ${getal(km,km%1?1:0)} miljoen km.`}]};
+  }
+  if(soort==='verhouding'){
+    let i=rnd(0,6),j=rnd(i+1,7);const a=PLKM[i],b=PLKM[j],x=Math.round(b/a*10)/10;
+    return {tag:'rekenen',vraag:`${PL8[i][0].toUpperCase()+PL8[i].slice(1)} staat ${a} miljoen km van de zon. ${PL8[j]} staat ${b} miljoen km van de zon. Hoeveel keer zo ver van de zon staat ${PL8[j]}?`,res:`${PL8[j]}: ${getal(x,1)} keer zo ver`,
+      stappen:[{titel:'Welke berekening hoort hierbij?',hulp:true,keuzes:schud([`${b} : ${a}`,`${a} : ${b}`,`${b} − ${a}`]),goed:`${b} : ${a}`,hint:'Hoeveel keer past de kleine afstand in de grote afstand?',uitleg:'Hoeveel keer zo ver: grote afstand delen door kleine afstand.'},
+        {titel:'Hoeveel keer zo ver? (één decimaal)',soort:'getal',goed:x,tol:.051,eenheid:'keer',hint:`Reken ${b} : ${a}.`,uitleg:`${b} : ${a} = ${getal(x,1)}. ${PL8[j][0].toUpperCase()+PL8[j].slice(1)} staat ${getal(x,1)} keer zo ver van de zon.`}]};
+  }
+  const t=kies([['dagen','uur',24,[2,3.5,5,10]],['weken','dagen',7,[2,4,6,52]],['jaar','dagen',365,[1.6,2,1.88,11.9]],['jaar','weken',52,[2,2.5,4,1.5]]]);
+  const w=kies(t[3]),ant=Math.round(w*t[2]*10)/10;
+  return {tag:'rekenen',vraag:`Reken om: ${getal(w,w%1?(w*100%10?2:1):0)} ${t[0]} = … ${t[1]}`,res:`${getal(w,w%1?(w*100%10?2:1):0)} ${t[0]} = ${getal(ant,ant%1?1:0)} ${t[1]}`,
+    stappen:[{titel:`Hoeveel ${t[1]} in ${getal(w,w%1?(w*100%10?2:1):0)} ${t[0]}?`,soort:'getal',goed:ant,tol:Math.max(.051,ant*.003),eenheid:t[1],hint:`1 ${t[0]==='dagen'?'dag':t[0]==='weken'?'week':'jaar'} = ${t[2]} ${t[1]}. Vermenigvuldig.`,uitleg:`${getal(w,w%1?(w*100%10?2:1):0)} × ${t[2]} = ${getal(ant,ant%1?1:0)} ${t[1]}.`}]};
+}
 
 /* vragen met het beeld */
 function beeldVraag(level){
@@ -533,10 +813,36 @@ function beeldVraag(level){
         {titel:'Wat zie jij?',keuzes:['een totale zonsverduistering','een gedeeltelijke zonsverduistering','geen zonsverduistering'],goed:{kern:'een totale zonsverduistering',half:'een gedeeltelijke zonsverduistering',geen:'geen zonsverduistering'}[doel],hint:'Kernschaduw: de zon is helemaal bedekt. Halfschaduw: een deel.',uitleg:'Linksonder zie je nu hoe jij de zon ziet.'}],
       res:{kern:'kernschaduw: totaal',half:'halfschaduw: gedeeltelijk',geen:'geen schaduw'}[doel]};
   }
+  if(level===6&&SH){
+    if(Math.random()<.5){
+      return {tag:'kijk naar het beeld',vraag:'Je kijkt naar het noorden. De lijntjes zijn de sporen van sterren in een paar uur tijd.',
+        zet:()=>{toonSH();SH.modus('hemel');SH.planeten(false);SH.namen(false);SH.richting(0);const j=jdLokaal(VANDAAG,19);SH.begin(j);SH.sporen(true);SH.tijd(j+5/24);SH.markeer('Poolster');caption('Sterrensporen','De omcirkelde ster lijkt stil te staan.');legenda('');},
+        na:()=>{SH.namen(namenAan);SH.planeten(true);},
+        stappen:[{titel:'Welke ster is omcirkeld?',keuzes:['de Poolster','Vega','Sirius','Betelgeuze'],goed:'de Poolster',hint:'Om welke ster draaien alle andere sterren in het noorden?',uitleg:'Dat is de Poolster. Alle sterren lijken eromheen te draaien.'},
+          {titel:'Hoe heet het punt waar deze ster bijna precies staat?',keuzes:['de noordelijke hemelpool','het zenit','het zuidpunt','de horizon'],goed:'de noordelijke hemelpool',hint:'Een pool ligt in het noorden of het zuiden.',uitleg:'De Poolster staat bij de noordelijke hemelpool.'}],
+        res:'de Poolster'};
+    }
+    /* drie foto's: welk lichtpuntje is een planeet? */
+    /* kies een planeet en periode waarin hij in 28 dagen minstens 4° verschuift */
+    let pl='mars',jd0=NU;
+    for(let t=0;t<60;t++){const p2=kies(['mars','jupiter']),j=NU+rnd(0,300),a=planeetRaDec(p2,j),b=planeetRaDec(p2,j+28);
+      const d=Math.acos(Math.min(1,Math.sin(a.dec)*Math.sin(b.dec)+Math.cos(a.dec)*Math.cos(b.dec)*Math.cos(a.ra-b.ra)));if(d>4*Math.PI/180){pl=p2;jd0=j;break;}}
+    return {tag:'kijk naar het beeld',vraag:'Iemand fotografeert drie keer hetzelfde stuk sterrenhemel, met twee weken ertussen. Alle foto\'s zijn over elkaar gelegd.',
+      zet:()=>{toonSH();SH.modus('kaart');SH.namen(false);SH.kaart({planeet:pl,jd0,dagen:28,dag:28,vast:[0,14,28]});
+        const mid=SH.kaartPunt(14);const kand=SH.STERREN.filter(x=>x.mag<3.2).map(x=>({x,d:Math.acos(Math.min(1,Math.sin(x.dec)*Math.sin(mid.dec)+Math.cos(x.dec)*Math.cos(mid.dec)*Math.cos(x.ra-mid.ra)))})).filter(o=>Math.abs(o.x.dec-mid.dec)<.28&&o.d<.4&&o.d>.04).sort((a,b)=>a.x.mag-b.x.mag).slice(0,3).map(o=>o.x);
+        const L=['A','B','C','D'],plek=rnd(0,Math.min(3,kand.length));const lt=[];let k=0;
+        for(let n=0;n<=kand.length;n++){if(n===plek)lt.push([L[n],mid.ra,mid.dec]);else{lt.push([L[n],kand[k].ra,kand[k].dec]);k++;}}
+        Q.planeetLetter=L[plek];Q.stappen[0].keuzes=L.slice(0,kand.length+1);Q.stappen[0].goed=L[plek];SH.letters(lt);
+        caption('Drie foto\'s over elkaar','Sterren staan op alle drie de foto\'s op dezelfde plek.');legenda('');},
+      na:()=>{SH.namen(namenAan);SH.letters(null);SH.kaart({vast:null,dag:28});},
+      stappen:[{titel:'Welke letter hoort bij een planeet?',keuzes:['A','B','C','D'],goed:'A',hint:'Een ster staat op elke foto op dezelfde plek. Een planeet verschuift.',uitleg:'Bij die letter staan drie puntjes naast elkaar: het lichtpuntje is verschoven. Dat is een planeet.'}],
+      res:'planeet tussen de sterren'};
+  }
   return null;
 }
 function maakVraag(level){
-  const lv=level===5?rnd(1,4):level;
+  const lv=level===5?kies([1,2,3,4,6,7,8,9]):level;
+  if(lv===9)return rekenVraag();
   let q=null;
   if(Math.random()<.5)q=beeldVraag(lv);
   if(!q){const b=kies(BANK[lv])();q={tag:'kennis',vraag:'',stappen:[{titel:b.vraag,keuzes:b.keuzes,goed:b.goed,hint:b.hint,uitleg:b.uitleg}],res:b.goed};}
@@ -548,11 +854,11 @@ function renderOefen(){
   if(Q)return renderVraag();
   const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
   if(H){H.stand('verduistering');H.soort('zon');H.kegels(true);H.schuin(true);const j=H.scenario('zon',.25,NU);H.tijd(j-.05);H.inzet(null);H.toonStip(false);H.beginbeeld();legenda(LEG.verduistering);}
-  caption('Zon, aarde en maan','Kies een onderdeel. Bij sommige vragen gebruik je het beeld.');
+  caption('Zon, maan, sterren en planeten','Kies een onderdeel. Bij sommige vragen gebruik je het beeld.');
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
-      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <span class="lvnum">${p.mastered?'✓':NR(l.id)}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
@@ -563,7 +869,7 @@ function nieuweVraag(){
   Q=maakVraag(R.level);Q.stap=0;Q.fout=false;
   if(Q.stappen.length>1&&R.support==='none'){const s=Q.stappen.filter(x=>!x.hulp);if(s.length)Q.stappen=s;}
   render();
-  if(H&&Q.zet)Q.zet();
+  if(Q.zet){Q.zet();if(Q.planeetLetter)renderVraag();}
   else if(H){H.inzet(null);H.toonStip(false);}
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
@@ -577,19 +883,38 @@ function renderVraag(){
   const kaarten=Q.stappen.map((s,i)=>{if(i>Q.stap)return '';const klaar=i<Q.stap;
     return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.titel)}</h3>
       ${!klaar?hint(s.hint):''}
-      <div class="choices">${s.keuzes.map(k=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${esc(k)}" ${klaar?'disabled':''}>${esc(k)}</button>`).join('')}</div>
-      ${!klaar?`<div class="actions"><button type="button" class="link" data-voor="${i}">Doe voor</button></div>`:''}
+      ${s.soort==='getal'
+        ?`<div class="inrow"><input id="in${i}" inputmode="decimal" autocomplete="off" aria-label="${esc(s.titel)}" ${klaar?`value="${esc(getal(s.goed,String(s.goed).split('.')[1]?.length||0))}" disabled`:''}><span class="small" style="align-self:center">${esc(s.eenheid||'')}</span></div>
+          ${!klaar?`<div class="actions"><button type="button" class="btn" data-ctl="${i}">Controleer</button><button type="button" class="link" data-voor="${i}">Doe voor</button></div>`:''}`
+        :`<div class="choices">${s.keuzes.map(k=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${esc(k)}" ${klaar?'disabled':''}>${esc(k)}</button>`).join('')}</div>
+      ${!klaar?`<div class="actions"><button type="button" class="link" data-voor="${i}">Doe voor</button></div>`:''}`}
       <div class="fb ${klaar?'good':''}" id="fb${i}" aria-live="polite">${klaar?`<b>Goed!</b> ${esc(s.uitleg)}`:''}</div></section>`;}).join('');
-  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML=`<div class="qhead"><span>${NR(L.id)}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     ${Q.vraag?`<div class="prompt"><div class="ask">${esc(Q.vraag)}</div></div>`:''}${kaarten}<div id="nextwrap"></div>`;
   $('#stop').onclick=()=>{R=null;Q=null;H&&H.toonStip(false);render();};
   $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
-  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{Q.fout=true;const i=+b.dataset.voor;const k=[...$('#left').querySelectorAll(`.choice[data-s="${i}"]`)].find(x=>x.dataset.k===Q.stappen[i].goed);kiesAntwoord(i,k,true);});
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{Q.fout=true;const i=+b.dataset.voor;
+    if(Q.stappen[i].soort==='getal'){naGoed(i,true);return;}
+    const k=[...$('#left').querySelectorAll(`.choice[data-s="${i}"]`)].find(x=>x.dataset.k===Q.stappen[i].goed);kiesAntwoord(i,k,true);});
+  $('#left').querySelectorAll('[data-ctl]').forEach(b=>{const i=+b.dataset.ctl,inp=$('#in'+i);
+    const ctl=()=>{const s=Q.stappen[i],x=leesGetal(inp.value),fb=$('#fb'+i);
+      if(x===null){fb.className='fb info';fb.innerHTML='<b>!</b> Vul een getal in.';inp.focus();return;}
+      if(Math.abs(x-s.goed)<=s.tol){naGoed(i,false);return;}
+      Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.hint)} Probeer het opnieuw.`;inp.focus();inp.select();};
+    b.onclick=ctl;inp.onkeydown=e=>{if(e.key==='Enter')ctl();};});
+  const eerste=$('#left').querySelector('input:not([disabled])');if(eerste)eerste.focus();
   $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>kiesAntwoord(+b.dataset.s,b,false));
 }
+/* getal lezen: komma of punt als decimaalteken, spaties weg */
+function leesGetal(t){t=String(t).trim().replace(/\s/g,'');if(!t)return null;
+  if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'');t=t.replace(',','.');const x=Number(t);return isFinite(x)?x:null;}
 function kiesAntwoord(i,b,voor){
   const s=Q.stappen[i],goed=b.dataset.k===s.goed;
   if(!goed){b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.hint||'Kijk nog eens goed.')} Kies een ander antwoord.`;return;}
+  naGoed(i,voor);
+}
+function naGoed(i,voor){
+  const s=Q.stappen[i];
   Q.stap=i+1;
   if(Q.stap<Q.stappen.length){renderVraag();const fb=$('#fb'+i);fb.innerHTML=`<b>${voor?'Zo moet het.':'Goed!'}</b> ${esc(s.uitleg)}`;return;}
   if(Q.na&&H)Q.na();
