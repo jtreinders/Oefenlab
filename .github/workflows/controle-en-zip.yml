@@ -1,14 +1,7 @@
-name: Controle en zip
+name: Basiscontrole en downloadpakket
 
-# Zuinig met minuten:
-# - Pull request (niet als concept): alleen de lichte controle (seconden). Geen browsertests.
-# - Merge naar main: niets. De pull request is al gecontroleerd; de nachtcontrole doet de rest.
-# - De browsertests draaien elke avond in "Nachtcontrole en publicatie", vóór het publiceren.
-#   De zip maakt de nachtcontrole ná een geslaagde publicatie (dat is de gecontroleerde versie).
-# - Met de hand via "Run workflow": lichte controle, desgewenst browsertests, en een zip als je
-#   hem vanaf main start.
-# - Een nieuwe commit stopt een controle die voor dezelfde pull request nog loopt.
-
+# PR: lichte controles; optioneel handmatig browser en downloadpakket.
+# Herbruikbaar vóór publicatie; deze workflow schrijft nooit naar de hosting.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -18,14 +11,18 @@ on:
         description: 'Ook de browsertests draaien (kost ongeveer 8 minuten)'
         type: boolean
         default: false
+      pakket:
+        description: 'Ook een site-ZIP als downloadbaar artifact maken (geen publicatie)'
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       browsertests:
         type: boolean
-        default: true
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 # Alleen bij pull requests: een nieuwe commit stopt de oude controle. Andere runs hebben elk een eigen groep.
 concurrency:
@@ -37,8 +34,19 @@ jobs:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      publicatie: ${{ steps.wijzigingen.outputs.publicatie }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Publicatiewijzigingen herkennen
+        if: github.event_name == 'pull_request'
+        id: wijzigingen
+        run: |
+          if git diff --name-only HEAD^ HEAD | grep -qE '^(\.github/|bronnen/tests/(sftp-publicatie|publicatie-diagnose|workflow-configuratie)\.py$|site/favicon\.ico$)'; then
+            echo 'publicatie=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Afspraken controleren
         run: python3 tools/controleer.py --rapport controlerapport.json
       - name: Controlerapport bewaren
@@ -48,12 +56,32 @@ jobs:
           name: controlerapport
           path: controlerapport.json
           retention-days: 7
-      - name: Controleregels testen
-        run: python3 bronnen/tests/audit-controles.py
+      - name: Controleregels, SEO en indexering testen
+        run: |
+          python3 bronnen/tests/audit-controles.py
+          python3 bronnen/tests/seo-controles.py
+          python3 bronnen/tests/indexerings-controles.py
+          python3 bronnen/tests/crawler-diagnose.py
+
+  publicatietests:
+    needs: controle
+    if: github.event_name == 'pull_request' && needs.controle.outputs.publicatie == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'paramiko==3.5.1' 'PyYAML==6.0.2'
+      - run: |
+          python3 bronnen/tests/publicatie-diagnose.py
+          python3 bronnen/tests/sftp-publicatie.py
+          python3 bronnen/tests/workflow-configuratie.py
 
   browser:
     needs: controle
-    if: inputs.browsertests == true
+    if: github.event_name != 'pull_request' && inputs.browsertests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -78,22 +106,15 @@ jobs:
 
   zip:
     needs: controle
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.pakket
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - name: Zip maken van site/
         run: python3 tools/maak-site-zip.py
-      - name: Zip klaarzetten bij Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')
-          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Met de hand gemaakt op $DATUM uit commit ${GITHUB_SHA::7}. Let op: deze zip is niet met de browsertests gecontroleerd, tenzij je die bij het starten aanzette."
-          if gh release view laatste >/dev/null 2>&1; then
-            gh release edit laatste --title "Laatste versie van de site" --notes "$NOTES"
-          else
-            gh release create laatste --title "Laatste versie van de site" --notes "$NOTES" --latest
-          fi
-          gh release upload laatste oefenlab-site.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oefenlab-site-${{ github.sha }}
+          path: oefenlab-site.zip
+          retention-days: 7

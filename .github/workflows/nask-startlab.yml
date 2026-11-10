@@ -1,9 +1,6 @@
 name: NaSk Startlab
-# Zuinig met minuten:
-# - Pull request (niet als concept) die het NaSk Startlab verandert: alleen leerdoelen en
-#   overeenstemming bron/site controleren, zonder browser.
-# - De browsertest draait in "Nachtcontrole en publicatie", alleen als het NaSk Startlab sinds de
-#   vorige publicatie veranderd is. Met de hand kan ook via "Run workflow".
+# PR: snelle appcontroles. Aanroep door publicatie: browsers alleen indien relevant.
+# Handmatig: browserkeuze blijft beschikbaar; geen van deze workflows publiceert.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -12,7 +9,16 @@ on:
       - 'site/natuurkunde/nask-startlab/**'
       - '.github/workflows/nask-startlab.yml'
   workflow_dispatch:
+    inputs:
+      browsertests:
+        description: 'Ook de zwaardere browsercontroles uitvoeren'
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      browsertests:
+        type: boolean
+        default: false
 concurrency:
   group: nask-startlab-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -29,13 +35,13 @@ jobs:
         timeout-minutes: 3
         run: python3 bronnen/nask-startlab/build.py --check
       - name: Browser klaarzetten
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         uses: ./.github/actions/browser
         with:
           versie: 1.47.0
           python: 'true'
       - name: App en 2D/3D in de browser testen
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 8
         run: |
           python3 -m http.server 8770 --bind 127.0.0.1 --directory site >/tmp/nask-http.log 2>&1 &
@@ -43,7 +49,7 @@ jobs:
           trap 'kill "$SERVER_PID"' EXIT
           python3 bronnen/nask-startlab/tests/browser.py
       - name: Schermafbeeldingen bewaren
-        if: failure() && github.event_name != 'pull_request'
+        if: failure() && github.event_name != 'pull_request' && inputs.browsertests
         uses: actions/upload-artifact@v4
         with:
           name: nask-startlab-beelden

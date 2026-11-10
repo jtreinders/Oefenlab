@@ -1,12 +1,6 @@
 name: Rekenlab proefversie
-# Zuinig met minuten:
-# - Pull request (niet als concept) die Rekenlab of iets gedeelds verandert: de SNELLE rekenmodellen
-#   (tests/snel.sh, doel 2 minuten, grens 4 minuten) en de bronnen controleren, zonder browser.
-# - 's Nachts (en met "Run workflow"): alle rekenmodellen, ook de zware historische en volumetests,
-#   plus de browsertests (Chromium en WebKit, alle schermbreedtes). Alleen als Rekenlab sinds de
-#   vorige publicatie veranderd is.
-# - Testtijd is een grens, geen streefwaarde: wordt een grens gehaald, maak de tests dan lichter
-#   (minder seeds of gevallen). Verhoog de timeout niet zonder akkoord van JT.
+# PR: snelle appcontroles. Aanroep door publicatie: browsers alleen indien relevant.
+# Handmatig: browserkeuze blijft beschikbaar; geen van deze workflows publiceert.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -17,7 +11,16 @@ on:
       - 'site/terug.js'
       - '.github/workflows/rekenlab.yml'
   workflow_dispatch:
+    inputs:
+      browsertests:
+        description: 'Ook de zwaardere browsercontroles uitvoeren'
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      browsertests:
+        type: boolean
+        default: false
 concurrency:
   group: rekenlab-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -33,12 +36,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Snelle rekenmodellen (pull request)
-        if: github.event_name == 'pull_request'
+      - name: Snelle rekenmodellen
+        if: github.event_name == 'pull_request' || !inputs.browsertests
         timeout-minutes: 4
         run: sh bronnen/rekenlab/tests/snel.sh
-      - name: Alle rekenmodellen, ook historie en volume (nacht)
-        if: github.event_name != 'pull_request'
+      - name: Alle rekenmodellen, ook historie en volume
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 10
         run: node --test bronnen/rekenlab/tests/model.test.mjs
       - name: Statische Rekenlab-bronnen controleren
@@ -47,26 +50,26 @@ jobs:
           python3 bronnen/rekenlab/bouwronde1a/bouw.py --check
           python3 bronnen/rekenlab/bouw-browser.py --check
       - name: Browser klaarzetten
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         uses: ./.github/actions/browser
         with:
           versie: 1.47.0
           browsers: chromium webkit
           node: 'true'
       - name: Vier modules en bediening testen
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 10
         env:
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser.cjs
       - name: Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 10
         env:
           PYTHON: python3
         run: node bronnen/rekenlab/tests/browser-mobile.cjs
       - name: Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 10
         env:
           PYTHON: python3

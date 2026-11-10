@@ -17,20 +17,20 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 
 ## De site online zetten
 
-Na expliciete goedkeuring van de eerste ingebruikname zet de eigenaar repositoryvariabele `SFTP_PUBLICATIE_ACTIEF` op `true`. Daarna publiceert GitHub iedere merge naar `main` automatisch, na de bestaande snelle bouw- en modelcontroles. Handmatig herhalen: **Actions → Site publiceren via SFTP → Run workflow → main**.
+Na expliciete goedkeuring van de eerste ingebruikname zet de eigenaar repositoryvariabele `SFTP_PUBLICATIE_ACTIEF` op `true`. Daarna publiceert GitHub iedere merge naar `main` automatisch, na de basiscontrole en relevante appcontroles (inclusief browsers waar relevant). Handmatig herhalen: **Actions → Site publiceren via SFTP → Run workflow → main**.
 
 Een korte onderbreking of tijdelijk gemengde versie tijdens upload is acceptabel. Opnieuw uitvoeren herstelt een onderbroken upload. Er wordt niets verwijderd; onbekende hostingbestanden blijven staan. De workflow controleert na afloop homepage, sitemap, versie en enkele labs via HTTP.
 
-Eerste activering, instellingen en rollback via **Re-run all jobs** van een eerdere geslaagde publicatierun: zie [publicatieprocedure](overdracht/eenvoudige-sftp-publicatie/README.md). **Publicatie Mijndomein** biedt alleen nog diagnose en proefrun. De oude nachtcron blijft uit.
+Eerste activering, instellingen en rollback via **Re-run all jobs** van een eerdere geslaagde publicatierun: zie [publicatieprocedure](overdracht/eenvoudige-sftp-publicatie/README.md). **SFTP-proefrun en diagnose** biedt alleen lezen. Zie ook [de workflowinventaris](overdracht/eenvoudige-sftp-publicatie/WORKFLOWS.md).
 
-Een losse zip maken kan via **Actions → Controle en zip → Run workflow → main**. De releasezip wordt niet meer na iedere publicatie vernieuwd; controleer de commit voordat je een zip gebruikt.
+Een optioneel downloadpakket maak je via **Actions → Basiscontrole en downloadpakket → Run workflow → pakket**. Dit is een artifact van de gekozen commit en publiceert niets.
 
 ## Zo werk je eraan
 
 - Elke wijziging komt binnen als een **pull request**: een voorstel met precies de gewijzigde bestanden en een uitleg.
 - GitHub controleert elk voorstel automatisch met de lichte controles (zonder browser). Een groen vinkje betekent:
-  geen fouten in de uitgevoerde afspraken- en modelcontroles. Browsercontroles starten alleen afzonderlijk met de hand.
-- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. Na de eenmalige activering volgen de snelle controles en SFTP-publicatie automatisch.
+  geen fouten in de uitgevoerde afspraken- en modelcontroles. Relevante browsercontroles volgen na merge; de appworkflows zijn ook afzonderlijk handmatig te starten.
+- Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. Na de eenmalige activering volgen de geselecteerde controles en SFTP-publicatie automatisch.
 - Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
 
 Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,
@@ -46,11 +46,6 @@ Zie `AGENTS.md` voor alles. De belangrijkste punten:
 - Bestaande bestanden niet hernoemen of verplaatsen: er zijn links naar gedeeld.
 - Oefentoetsen komen in het Toetslab, niet als losse tegel.
 
-### Site-ZIP met versienummer
+### Downloadpakket
 
-Maak lokaal het volledige Plesk-pakket met `python3 tools/maak-site-zip.py --uit /tmp/oefenlab-site.zip`.
-De ZIP bevat direct `index.html`, de vakmappen en `versie.json`; upload dus de inhoud rechtstreeks naar `httpdocs`.
-`versie.json` vermeldt de Git-commit, eventuele lokale wijzigingen en een SHA-256-controlegetal per sitebestand.
-Na uitpakken kun je `versie.json` op de website vergelijken met die uit de ZIP. Dat controleert de pakketversie;
-voor zekerheid over alle bestanden moet ook de bestandsinhoud overeenkomen met de controlegetallen.
-Het maken of downloaden van dit pakket publiceert niets. GitHub bouwt de release uitsluitend vanaf `main` na geslaagde controles.
+`python3 tools/maak-site-zip.py --uit /tmp/oefenlab-site.zip` maakt lokaal een pakket met commit en bestandscontrolegetallen. Actions kan dit als downloadbaar artifact bewaren. Het pakket is geen publicatiemethode en bewijst niet wat er online staat; de SFTP-publicatierun en HTTP-rooktest geven het publicatieresultaat.

@@ -4,44 +4,95 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - '.github/scripts/sftp_publiceer_site.py'
-      - '.github/scripts/rooktest_publicatie.py'
-      - '.github/scripts/controleer-publicatie.sh'
-      - '.github/workflows/publiceer*.yml'
-      - 'bronnen/tests/sftp-publicatie.py'
-      - 'bronnen/tests/publicatie-diagnose.py'
-      - 'site/favicon.ico'
+    inputs:
+      browsertests:
+        description: 'Ook browsers uitvoeren bij handmatig herpubliceren'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
 
-# Ook gedeeld met de historische handmatige route. Een upload nooit afbreken
-# omdat een nieuwere merge binnenkomt; die wacht en publiceert daarna.
+# Handmatig starten, herhalen van een eerdere commit en push delen deze groep.
+# Een volgende merge mag een lopende upload niet afbreken.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('publicatietests-{0}', github.event.pull_request.number) || 'mijndomein-handmatig' }}
+  group: mijndomein-handmatig
   cancel-in-progress: false
 
 jobs:
-  publicatietests:
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+  wijzigingen:
+    if: github.ref == 'refs/heads/main' && vars.SFTP_PUBLICATIE_ACTIEF == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
+    outputs:
+      basisbrowser: ${{ steps.selectie.outputs.basisbrowser }}
+      rekenlab: ${{ steps.selectie.outputs.rekenlab }}
+      rekenhuis: ${{ steps.selectie.outputs.rekenhuis }}
+      nask: ${{ steps.selectie.outputs.nask }}
+      leerinhoud: ${{ steps.selectie.outputs.leerinhoud }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install 'paramiko==3.5.1'
-      - run: |
-          python3 bronnen/tests/publicatie-diagnose.py
-          python3 bronnen/tests/sftp-publicatie.py
+      - name: Relevante controles selecteren
+        id: selectie
+        env:
+          VORIGE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ] && [[ "$VORIGE" =~ ^[0-9a-f]{40}$ ]] && [ "$VORIGE" != 0000000000000000000000000000000000000000 ]; then
+            # Alleen beperken als de vorige push echt gepubliceerd is. Na een
+            # mislukte/overgeslagen run ook eerder ongepubliceerd werk controleren.
+            if RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publiceer-automatisch.yml/runs?head_sha=$VORIGE&event=push&status=success&per_page=1" --jq '.workflow_runs[0].id // empty') && [ -n "$RUN" ] &&
+               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq 'any(.jobs[]; .name == "publiceren" and .conclusion == "success")' | grep -qx true; then
+              if git fetch --depth=1 origin "$VORIGE" && git diff --no-renames --name-only "$VORIGE" HEAD > gewijzigd.txt; then
+                python3 .github/scripts/selecteer_publicatiecontroles.py < gewijzigd.txt >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+          python3 .github/scripts/selecteer_publicatiecontroles.py --alles >> "$GITHUB_OUTPUT"
+
+  basiscontrole:
+    needs: wijzigingen
+    uses: ./.github/workflows/controle-en-zip.yml
+    with:
+      browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name == 'push' || inputs.browsertests == true) }}
+
+  rekenlab:
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.rekenlab == 'true'
+    uses: ./.github/workflows/rekenlab.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+
+  rekenhuis:
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.rekenhuis == 'true'
+    uses: ./.github/workflows/rekenhuis.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+
+  nask:
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.nask == 'true'
+    uses: ./.github/workflows/nask-startlab.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+
+  leerinhoud:
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.leerinhoud == 'true'
+    uses: ./.github/workflows/kwaliteitscontrole.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
 
   publiceren:
-    # Eenmalig door de eigenaar activeren NA goedkeuring eerste ingebruikname.
-    if: github.ref == 'refs/heads/main' && vars.SFTP_PUBLICATIE_ACTIEF == 'true'
+    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud]
+    if: >-
+      always() && needs.wijzigingen.result == 'success' &&
+      needs.basiscontrole.result == 'success' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,32 +100,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Bestaande bouw en snelle tests vóór upload
-        timeout-minutes: 10
-        run: |
-          bash .github/scripts/controleer-publicatie.sh
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
-      - name: Publicatietests
-        run: |
-          python3 bronnen/tests/publicatie-diagnose.py
-          python3 bronnen/tests/sftp-publicatie.py
       - name: SSH configureren met vertrouwde hostkey
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
         run: |
           set -eu
+          umask 077
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           test -n "$SSH_PRIVATE_KEY"
           test -n "$SSH_KNOWN_HOSTS"
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
       - name: Volledige actuele site publiceren
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -89,3 +129,28 @@ jobs:
       - name: SSH-sleutel opruimen
         if: always()
         run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+  resultaat:
+    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud, publiceren]
+    if: always() && needs.wijzigingen.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publicatieresultaat en herstelopdracht melden
+        env:
+          RESULTAAT: ${{ needs.publiceren.result }}
+          RESULTATEN: ${{ toJSON(needs) }}
+        run: |
+          if [ "$RESULTAAT" = success ]; then
+            echo "Site gepubliceerd en HTTP-rooktest geslaagd: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '::error::Publicatie of voorafgaande controle mislukt/afgebroken. Bekijk de run en kies Re-run all jobs.'
+            {
+              echo '## Publicatie niet voltooid'
+              echo "Commit: $GITHUB_SHA"
+              echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo 'De site kan gedeeltelijk bijgewerkt zijn. Herstel de fout en kies Re-run all jobs; voor rollback herhaal een eerdere geslaagde publicatierun.'
+              printf '\n```json\n%s\n```\n' "$RESULTATEN"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

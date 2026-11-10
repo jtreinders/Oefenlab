@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Controleer workflowaanroepen, publicatiepad en selectie zonder Actions/hosting."""
+import fnmatch
+import importlib.util
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+import unittest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+MAP = ROOT / '.github/workflows'
+# BaseLoader houdt onder meer de sleutel 'on' en Actions-booleans intact.
+WORKFLOWS = {p.name: yaml.load(p.read_text(), Loader=yaml.BaseLoader) for p in MAP.glob('*.yml')}
+spec = importlib.util.spec_from_file_location('selectie', ROOT / '.github/scripts/selecteer_publicatiecontroles.py')
+selectie = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(selectie)
+
+
+class Configuratie(unittest.TestCase):
+    def test_alle_lokale_aanroepen_bestaan_en_hebben_juiste_inputs(self):
+        graph = {}
+        for naam, workflow in WORKFLOWS.items():
+            graph[naam] = []
+            for job in workflow['jobs'].values():
+                ref = job.get('uses', '')
+                if not ref.startswith('./.github/workflows/'):
+                    continue
+                doel = ref.rsplit('/', 1)[1]
+                self.assertIn(doel, WORKFLOWS)
+                aanroep = WORKFLOWS[doel]['on']['workflow_call'] or {}
+                self.assertLessEqual(set(job.get('with', {})), set(aanroep.get('inputs', {})))
+                graph[naam].append(doel)
+        def bezoek(naam, stack):
+            self.assertNotIn(naam, stack, 'Cyclische workflowaanroep')
+            for doel in graph[naam]:
+                bezoek(doel, stack + [naam])
+        for naam in graph:
+            bezoek(naam, [])
+
+    def test_een_publicatiejob_en_gedeelde_groep(self):
+        writers = []
+        for naam, workflow in WORKFLOWS.items():
+            for jobnaam, job in workflow['jobs'].items():
+                for step in job.get('steps', []):
+                    if step.get('env', {}).get('PUBLICATIE_MODUS') == 'publiceren':
+                        writers.append((naam, jobnaam))
+        self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren')])
+        w = WORKFLOWS['publiceer-automatisch.yml']
+        self.assertEqual(w['on']['push']['branches'], ['main'])
+        self.assertIn('workflow_dispatch', w['on'])
+        self.assertNotIn('pull_request', w['on'])
+        self.assertEqual(w['concurrency']['cancel-in-progress'], 'false')
+        self.assertEqual(w['concurrency']['group'], WORKFLOWS['publiceer.yml']['concurrency']['group'])
+        job = w['jobs']['publiceren']
+        self.assertIn('basiscontrole', job['needs'])
+        self.assertIn("needs.basiscontrole.result == 'success'", job['if'])
+        self.assertIn("contains(needs.*.result, 'failure')", job['if'])
+        self.assertIn("contains(needs.*.result, 'cancelled')", job['if'])
+        self.assertIn('publiceren', w['jobs']['resultaat']['needs'])
+        self.assertIn('always()', w['jobs']['resultaat']['if'])
+
+    def test_selectiestap_na_geslaagde_mislukte_en_onbekende_vorige_publicatie(self):
+        script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['wijzigingen']['steps'][1]['run']
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            helper = root / '.github/scripts/selecteer_publicatiecontroles.py'
+            helper.parent.mkdir(parents=True)
+            helper.write_bytes((ROOT / '.github/scripts/selecteer_publicatiecontroles.py').read_bytes())
+            binmap = root / 'bin'
+            binmap.mkdir()
+            (binmap / 'gh').write_text('#!/bin/bash\n[ "$METADATA" = error ] && exit 1\nif [[ "$*" == *"/jobs"* ]]; then echo "$METADATA"; else echo 123; fi\n')
+            (binmap / 'git').write_text('#!/bin/bash\nif [ "$1" = diff ]; then echo site/wiskunde/rekenhuis/app.js; fi\n')
+            for tool in binmap.iterdir():
+                tool.chmod(0o755)
+            for metadata in ('true', 'false', 'error'):
+                output = root / 'outputs'
+                output.write_text('')
+                env = dict(os.environ, GITHUB_EVENT_NAME='push', VORIGE='b' * 40,
+                           GITHUB_REPOSITORY='jtreinders/Oefenlab', GITHUB_OUTPUT=str(output),
+                           METADATA=metadata, PATH=str(binmap) + os.pathsep + os.environ['PATH'])
+                result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', script],
+                                        cwd=root, env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                flags = dict(line.split('=') for line in output.read_text().splitlines())
+                if metadata == 'true':
+                    self.assertEqual({k for k, v in flags.items() if v == 'true'}, {'rekenhuis'})
+                else:
+                    self.assertTrue(all(v == 'true' for v in flags.values()))
+
+    def test_resultaatmelding_bij_succes_en_mislukking(self):
+        script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['resultaat']['steps'][0]['run']
+        for resultaat in ('success', 'failure', 'cancelled', 'skipped'):
+            with self.subTest(resultaat=resultaat), tempfile.TemporaryDirectory() as tmp:
+                summary = Path(tmp) / 'summary.md'
+                env = dict(os.environ, RESULTAAT=resultaat, RESULTATEN='{}',
+                           GITHUB_SHA='a' * 40, GITHUB_REPOSITORY='jtreinders/Oefenlab',
+                           GITHUB_SERVER_URL='https://github.com', GITHUB_RUN_ID='123',
+                           GITHUB_STEP_SUMMARY=str(summary))
+                result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', script],
+                                        env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, resultaat == 'success')
+                if resultaat != 'success':
+                    self.assertIn('Re-run all jobs', summary.read_text())
+                    self.assertIn('gedeeltelijk bijgewerkt', summary.read_text())
+                    self.assertIn('::error::', result.stdout)
+
+    def test_appworkflows_blijven_beschikbaar_en_browserkeuze_is_expliciet(self):
+        for naam in ('rekenlab.yml', 'rekenhuis.yml', 'nask-startlab.yml', 'kwaliteitscontrole.yml'):
+            w = WORKFLOWS[naam]
+            self.assertIn('pull_request', w['on'])
+            self.assertIn('workflow_dispatch', w['on'])
+            self.assertEqual(w['on']['workflow_call']['inputs']['browsertests']['default'], 'false')
+            for job in w['jobs'].values():
+                self.assertIn('draft', job['if'])
+                for step in job.get('steps', []):
+                    if step.get('uses') == './.github/actions/browser':
+                        self.assertIn("github.event_name != 'pull_request'", step['if'])
+                        self.assertIn('inputs.browsertests', step['if'])
+            self.assertTrue(any(p.startswith('site/') for p in w['on']['pull_request']['paths']))
+        # De twee afzonderlijke hulpmiddelen blijven handmatig en buiten de hostingroute.
+        for naam in ('weerlab-referentiearchief.yml', 'rekenhuis-4d-beoordeling.yml'):
+            self.assertEqual(set(WORKFLOWS[naam]['on']), {'workflow_dispatch'})
+        self.assertIn('workflow_call', WORKFLOWS['diagnose-publicatie.yml']['on'])
+
+    def test_geen_dubbele_snellere_bouwchecks_in_main_aanroepen(self):
+        commands = []
+        for naam in ('controle-en-zip.yml', 'rekenlab.yml', 'rekenhuis.yml', 'nask-startlab.yml', 'kwaliteitscontrole.yml'):
+            for job in WORKFLOWS[naam]['jobs'].values():
+                for step in job.get('steps', []):
+                    for line in step.get('run', '').splitlines():
+                        if line.strip().startswith('python3 ') and ('--check' in line or 'tools/controleer.py' in line):
+                            commands.append(line.strip().split(' --rapport')[0])
+        self.assertEqual(len(commands), len(set(commands)))
+        self.assertFalse((ROOT / '.github/scripts/controleer-publicatie.sh').exists())
+
+    def test_pr_filters_behouden_voor_iedere_app(self):
+        cases = {
+            'rekenlab.yml': 'site/wiskunde/rekenlab/index.html',
+            'rekenhuis.yml': 'bronnen/rekenhuis/model.mjs',
+            'nask-startlab.yml': 'site/natuurkunde/nask-startlab/index.html',
+            'kwaliteitscontrole.yml': 'site/scheikunde/stoffenlab.html',
+        }
+        for naam, pad in cases.items():
+            filters = WORKFLOWS[naam]['on']['pull_request']['paths']
+            self.assertTrue(any(fnmatch.fnmatchcase(pad, f) for f in filters))
+            self.assertFalse(any(fnmatch.fnmatchcase('README.md', f) for f in filters))
+
+    def test_selectie_documentatie_en_uploader_geen_onverwante_browsers(self):
+        for paden in (['README.md', 'AGENTS.md'], ['.github/scripts/sftp_publiceer_site.py']):
+            self.assertFalse(any(selectie.selecteer(paden).values()))
+
+    def test_selectie_rekenlab_koppeling_en_nask_zonder_algemene_browser(self):
+        r = selectie.selecteer(['site/wiskunde/rekenlab/app.js'])
+        self.assertEqual({k for k, v in r.items() if v}, {'rekenlab', 'rekenhuis'})
+        n = selectie.selecteer(['bronnen/nask-startlab/build.py'])
+        self.assertEqual({k for k, v in n.items() if v}, {'nask', 'leerinhoud'})
+        n = selectie.selecteer(['site/natuurkunde/nask-startlab/index.html'])
+        self.assertFalse(n['basisbrowser'])
+
+    def test_selectie_gedeeld_en_herstel_en_meerdere_commits(self):
+        for pad in ('site/gedeeld/lab.css', 'site/terug.js', '.github/workflows/publiceer-automatisch.yml'):
+            self.assertTrue(all(selectie.selecteer([pad]).values()))
+        self.assertTrue(all(selectie.selecteer().values()))
+        r = selectie.selecteer(['README.md', 'site/wiskunde/rekenhuis/app.js', 'site/img/voorbeeld.webp'])
+        self.assertTrue(r['rekenhuis'] and r['leerinhoud'])
+        self.assertFalse(r['rekenlab'] or r['nask'])
+        self.assertTrue(selectie.selecteer(['site/wiskunde/geodriehoek.html'])['basisbrowser'])
+
+
+if __name__ == '__main__':
+    unittest.main()

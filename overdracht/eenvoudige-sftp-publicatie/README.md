@@ -14,7 +14,7 @@ Noodstop: variabele op `false`; een al gestarte run stopt daarmee niet. Annuleer
 
 ## Werking en grenzen
 
-`publiceer-automatisch.yml` start op push naar main en handmatig. Vóór SSH-configuratie/upload draait `controleer-publicatie.sh`: bestaande lichte audit-, SEO-, indexerings-, crawler-, NaSk-, afbeelding-, Rekenlab- en Rekenhuis-bouw/modelcontroles, zonder browsers. De nieuwe publicatieregressies draaien ook. Een fout stopt vóór upload. Op PR's draaien de publicatietests afzonderlijk; de publicatiejob kan daar niet starten. De normale lichte PR-controle blijft bestaan.
+`publiceer-automatisch.yml` start op push naar main en handmatig. Vóór upload draaien de herbruikbare basiscontrole en de relevante appworkflows. PR's hebben alleen snelle appgerichte checks; na merge draaien browsers waar relevant. De uploadjob herhaalt deze controles niet. De tien workflows, hun aanroepen, selectie en foutmelding staan in [de korte workflowinventaris](WORKFLOWS.md).
 
 De uploader loopt alle gewone bestanden onder `site/` langs, ook verborgen bestanden. `versie.json` wordt gegenereerd met commit en sitehashes. Bij gelijke grootte worden echte serverbytes gehasht; het oude manifest is geen bewijs. Alleen afwijkende of ontbrekende bestanden worden overgedragen. Ieder bestand krijgt een exclusief aangemaakte willekeurige `.oefenlab-<uuid>.upload` in dezelfde directory. Na sluiten en SHA256-herlezing volgt chmod 0644 en SFTP `posix_rename`; er is geen delete/rename-fallback. De host moet deze gebruikelijke OpenSSH-extensie ondersteunen; bij ontbreken stopt de run. Geen directorywisseling of serverbuild.
 
@@ -22,11 +22,11 @@ Alle actuele sitebestanden, ook ongewijzigde, krijgen 0644; benodigde directorie
 
 SSH/SFTP krijgt maximaal vier verse verbindingspogingen met 5/15/30 seconden tussenpauze bij tijdelijke netwerk-/transportfouten. Connect, banner, auth en SFTP-kanaal hebben elk 30 seconden timeout; de job maximaal 30 minuten. Authenticatie, afwijkende hostkey, permissies en inhoudsfouten worden niet als netwerkherstel behandeld. `known_hosts`, RejectPolicy en de bestaande Ed25519-secret blijven verplicht; geen keyscan of automatische sleutelacceptatie. SSH-bestanden worden altijd opgeruimd.
 
-De workflow gebruikt concurrencygroep `mijndomein-handmatig`, `cancel-in-progress: false`. De oude handmatige workflow biedt alleen diagnose en proefrun; alle schrijvende Actions-publicaties lopen via de nieuwe route. GitHub kan bij meerdere snelle pushes een wachtende run vervangen door de nieuwste. Dit serialiseert Actions, geen handmatige Plesk-/SFTP-sessies: voer zulke writes niet tegelijk uit.
+De workflow gebruikt concurrencygroep `mijndomein-handmatig`, `cancel-in-progress: false`. **SFTP-proefrun en diagnose** biedt alleen lezen; alle schrijvende Actions-publicaties lopen via de nieuwe route. GitHub kan bij meerdere snelle pushes een wachtende run vervangen door de nieuwste. Dit serialiseert Actions, geen handmatige Plesk-/SFTP-sessies: voer zulke writes niet tegelijk uit.
 
 **Er wordt niets verwijderd.** Ook oude sitebestanden blijven staan; een bestandsnaam in het oude publieke manifest is onvoldoende bewijs om hostinginhoud automatisch te verwijderen. Er is geen betrouwbare eigendomsadministratie nodig en geen risicovolle opruimfase. Een afgebroken overdracht kan een tijdelijke `.upload` achterlaten; volgende runs gebruiken nieuwe exclusieve namen en herstellen de definitieve site. Eventueel opruimen gebeurt afzonderlijk, alleen na vaststellen van herkomst. Onbekende/providerbestanden worden niet geïnventariseerd, gekopieerd of verwijderd. Er wordt geen nieuwe volledige back-up of schijnbaar gegarandeerd herstelpunt gemaakt; de eigenaar heeft externe back-ups.
 
-De rootfavicon is een echt 32×32 ICO-bestand en verhelpt de browserfallback naar `/favicon.ico`. Geen lab-HTML hoeft daarvoor aangepast te worden. De oude nachtcron blijft uit. De nieuwe route schrijft geen publicatietag of releasezip; een oude releasezip bewijst niet wat nu online staat. **Controle en zip** blijft handmatig bruikbaar.
+De rootfavicon is een echt 32×32 ICO-bestand en verhelpt de browserfallback naar `/favicon.ico`. Geen lab-HTML hoeft daarvoor aangepast te worden. De nieuwe route schrijft geen publicatietag of releasezip; een oude releasezip bewijst niet wat nu online staat. **Basiscontrole en downloadpakket** kan handmatig een ZIP-artifact maken zonder te publiceren.
 
 ## Rollback door herpublicatie
 
@@ -39,9 +39,13 @@ Voor een commit van vóór deze route (of een verlopen/verwijderde Actions-run):
 
 ## Validatie bij oplevering
 
-- Lokale `bash .github/scripts/controleer-publicatie.sh`: geslaagd; 123 HTML-bestanden, audit/SEO/indexering/crawler, NaSk/afbeeldingen en distributiebouw; snelle Rekenlab-set 216 tests en Rekenhuis 101 tests geslaagd.
+- Eerste PR-versie: lokale bestaande snelle controleketen geslaagd; 123 HTML-bestanden, audit/SEO/indexering/crawler, NaSk/afbeeldingen en distributiebouw; snelle Rekenlab-set 216 tests en Rekenhuis 101 tests geslaagd.
 - `bronnen/tests/sftp-publicatie.py`: 13 tests geslaagd, waaronder echte lokale Paramiko-client/server, uploadfout, verloren renameantwoord, corrupte tijdelijke bytes, herhalen/rechten, symlinks, onbekende/verdwenen bestanden, retrygrens en lokale HTTP-rooktest met ontbrekend favicon.
 - `bronnen/tests/publicatie-diagnose.py`: 9 tests geslaagd. De historische schrijfstoptest controleert nu ongeldige modi; LEESMIJ-overschrijving blijft geblokkeerd. De site wordt volledig via de nieuwe route gepubliceerd.
 - Alleen-lezen productiediagnose [42899706450](https://github.com/jtreinders/Oefenlab/actions/runs/42899706450): geslaagd op main a5f2717; DNS, IPv4 TCP, SSH, vertrouwde hostkey, authenticatie, SFTP, doelmap en manifest lezen. Geen uploads, chmod of andere hostingwrites. Dit bewijst geen schrijfrechten, permanente netwerkstabiliteit of live herstel van favicon/versie.json.
 - `actionlint` 1.7.7 op beide gewijzigde workflows, Python-compile, Bash-syntax en `git diff --check`: geslaagd.
 - Geen browsermatrix uitgevoerd (repositoryafspraak); de HTTP-test is lokaal getest, nog niet na een productiepublicatie. Hostingsecrets zijn niet lokaal beschikbaar. Repositoryvariabelen uitlezen geeft 403 via de integratie; geen instellingen of secrets gewijzigd.
+
+Opschoning in dezelfde PR: tien configuratie-/selectietests controleren alle workflowaanroepen, één schrijver, concurrency, apptriggers, browserkeuze, dubbele bouwchecks en selectie voor documentatie, apps, gedeelde bestanden en herstel. `actionlint` controleert alle tien workflows. De drie uitsluitend handmatige diagnose-/beoordelings-/Weerlab-hulpmiddelen zijn inhoudelijk behouden.
+
+Na de opschoning opnieuw geslaagd: bestaande basis-/bouwcontroles, 216 snelle Rekenlab-tests, 101 Rekenhuis-tests, 13 publicatietests en 9 diagnosetests. De configuratietests voeren de selectiestap uit met geslaagde, mislukte en ontbrekende vorige publicatiemetadata en controleren de werkelijke Bash-resultaatmelding. Geen productiepublicatie of lokale browsermatrix uitgevoerd.
