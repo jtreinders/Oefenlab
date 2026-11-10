@@ -18,13 +18,40 @@ export const HALLEY = {a: 17.8, e: .967, T: 75.5, t0: 1986.11};
 const PLANEETBANEN = [['Mercurius', .39], ['Venus', .72], ['aarde', 1], ['Mars', 1.52], ['Jupiter', 5.2], ['Saturnus', 9.6], ['Uranus', 19.2], ['Neptunus', 30]];
 export const EXO = {aarde: {naam: 'zo groot als de aarde', r: .0092}, neptunus: {naam: 'zo groot als Neptunus', r: .036}, jupiter: {naam: 'zo groot als Jupiter', r: .10}};
 
+/* ---------- de aarde als 2D-bol, gemaakt van dezelfde foto als in het 3D-beeld ---------- */
+function laadPixels(src) {
+  return new Promise(ok => { const im = new Image(); im.onload = () => { try { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0); ok({w: im.width, h: im.height, d: x.getImageData(0, 0, im.width, im.height).data}); } catch (e) { ok(null); } };
+    im.onerror = () => ok(null); im.src = src; });
+}
+/* gezien van boven de noordpool; de zon staat links (in het vlak van de evenaar); lon0 = lengte die naar rechts wijst */
+function tekenBol(T, Wk, R, lon0) {
+  const n = Math.max(2, Math.round(2 * R)), c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d'), img = x.createImageData(n, n), d = img.data, A = T.aarde, Wl = T.wolken;
+  const Lx = -.96, Lz = .28;                                     // richting naar de zon
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const nx = (i + .5) / n * 2 - 1, ny = 1 - (j + .5) / n * 2, rr = nx * nx + ny * ny; if (rr > 1) continue;
+    const nz = Math.sqrt(1 - rr), lat = Math.asin(nz), lon = lon0 + Math.atan2(ny, nx);
+    let u = (lon / (2 * Math.PI) + .5) % 1; if (u < 0) u += 1; const v = .5 - lat / Math.PI;
+    const ai = (Math.min(A.h - 1, Math.floor(v * A.h)) * A.w + Math.floor(u * A.w)) * 4;
+    let r = A.d[ai], g2 = A.d[ai + 1], b = A.d[ai + 2];
+    if (Wl) { const wi = (Math.min(Wl.h - 1, Math.floor(v * Wl.h)) * Wl.w + Math.floor(u * Wl.w)) * 4, w = Wl.d[wi] / 255 * .85; r += (255 - r) * w; g2 += (255 - g2) * w; b += (255 - b) * w; }
+    const licht = Math.max(0, nx * Lx + nz * Lz), f = .07 + .93 * Math.min(1, licht * 1.25), rand = .75 + .25 * nz;
+    const k = (j * n + i) * 4; d[k] = r * f * rand; d[k + 1] = g2 * f * rand; d[k + 2] = b * f * rand; d[k + 3] = rr > .985 ? 255 * (1 - (rr - .985) / .015) : 255;
+  }
+  x.putImageData(img, 0, 0); return c;
+}
+
 export function maakPlus(houder, opties = {}) {
+  const map = opties.map || '../schaal-universum/texturen/';
+  const T = {aarde: null, wolken: null}, bol2 = {c: null, R: 0, lon: 0, t: 0};
+  Promise.all([laadPixels(map + 'aarde.jpg'), laadPixels(map + 'aarde-wolken.jpg')]).then(([a, w]) => { T.aarde = a; T.wolken = w; bol2.c = null; });
   const canvas = document.createElement('canvas'); canvas.className = 'cv3d'; canvas.setAttribute('role', 'img'); houder.append(canvas);
   const g = canvas.getContext('2d');
   const S = {modus: 'komeet', speelt: false, actief: false, namen: true,
     komeet: {jaar: 1980, zoom: 'heel'},
     meteoor: {soort: 'korrel', t: 0},
-    satelliet: {h0: 400, t: 0, hoek: 0, jaren: 0},
+    satelliet: {h0: 400, t: 0, hoek: Math.PI / 2, jaren: 0, lon: 0.35},
     exo: {planeet: 'jupiter', P: 4, t: 0, punten: [], inzoom: false, vast: null}};
   let W = 1, H = 1, dpr = 1;
   function maat() { const r = houder.getBoundingClientRect(); W = Math.max(10, r.width); H = Math.max(10, r.height); dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
@@ -109,21 +136,28 @@ export function maakPlus(houder, opties = {}) {
   }
   function tekenSatelliet() {
     g.fillStyle = '#05070f'; g.fillRect(0, 0, W, H);
-    const s = S.satelliet, cx = W / 2, cy = H / 2, Rp = Math.min(W, H) * .22;
-    /* niet op schaal: hoogte zo getekend dat zowel 300 km als 36 000 km passen */
-    const hPx = h => Rp * (Math.log10(1 + h / 40) / Math.log10(1 + 36000 / 40)) * 1.15;
-    const ag = g.createRadialGradient(cx, cy, Rp, cx, cy, Rp + hPx(100)); ag.addColorStop(0, 'rgba(110,170,255,.55)'); ag.addColorStop(1, 'rgba(110,170,255,0)');
-    g.fillStyle = ag; g.beginPath(); g.arc(cx, cy, Rp + hPx(100), 0, 7); g.fill();
-    const eg = g.createRadialGradient(cx - Rp * .3, cy - Rp * .3, Rp * .1, cx, cy, Rp); eg.addColorStop(0, '#5aa0e6'); eg.addColorStop(1, '#1d4f8a'); g.fillStyle = eg; g.beginPath(); g.arc(cx, cy, Rp, 0, 7); g.fill();
-    if (S.namen) tekst('aarde', cx, cy + 4, '#fff', 13, true, 'center');
-    for (const [hh, t] of [[100, 'rand van de dampkring (±100 km)'], [36000, '36 000 km']]) { if (hh === 36000 && s.h0 < 30000) continue; g.strokeStyle = 'rgba(160,180,230,.25)'; g.setLineDash([3, 5]); g.beginPath(); g.arc(cx, cy, Rp + hPx(hh), 0, 7); g.stroke(); g.setLineDash([]); }
+    const s = S.satelliet, cx = W / 2, cy = H / 2, Rp = Math.min(W, H) * .24;
+    /* niet op schaal: tot 100 km zoals het is (dunne dampkring), daarboven ingekort zodat ook 36 000 km past */
+    const hPx = h => h <= 100 ? Rp * .03 * h / 100 : Rp * (.03 + .92 * Math.log10(h / 100) / Math.log10(360));
+    /* dunne dampkring */
+    const ag = g.createRadialGradient(cx, cy, Rp * .97, cx, cy, Rp + hPx(100) + Rp * .03); ag.addColorStop(0, 'rgba(120,180,255,.55)'); ag.addColorStop(1, 'rgba(120,180,255,0)');
+    g.fillStyle = ag; g.beginPath(); g.arc(cx, cy, Rp + hPx(100) + Rp * .03, 0, 7); g.fill();
+    /* de aarde: foto op een bol, draait mee met de tijd */
+    if (T.aarde) {
+      const nu = performance.now(), Rd = Math.round(Rp * dpr);
+      if (!bol2.c || bol2.R !== Rd || (Math.abs(bol2.lon - s.lon) > .01 && nu - bol2.t > 90)) { bol2.c = tekenBol(T, W, Rd, s.lon); bol2.R = Rd; bol2.lon = s.lon; bol2.t = nu; }
+      g.drawImage(bol2.c, cx - Rp, cy - Rp, 2 * Rp, 2 * Rp);
+    } else { const eg = g.createRadialGradient(cx - Rp * .3, cy - Rp * .3, Rp * .1, cx, cy, Rp); eg.addColorStop(0, '#5aa0e6'); eg.addColorStop(1, '#1d4f8a'); g.fillStyle = eg; g.beginPath(); g.arc(cx, cy, Rp, 0, 7); g.fill(); }
+    if (S.namen) { tekst('aarde', cx, cy + Rp + 18, '#e7ecf7', 13, true, 'center'); tekst('noordpool', cx, cy - 6, '#ffffff', 11, false, 'center'); }
+    if (s.h0 > 30000) { g.strokeStyle = 'rgba(160,180,230,.25)'; g.setLineDash([3, 5]); g.beginPath(); g.arc(cx, cy, Rp + hPx(36000), 0, 7); g.stroke(); g.setLineDash([]); }
     const h = satHoogte(), r = Rp + hPx(h);
     g.strokeStyle = 'rgba(255,214,140,.45)'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
     const x = cx + r * Math.cos(s.hoek), y = cy - r * Math.sin(s.hoek);
     const brandt = h < 120;
     if (h > 92) { bol(x, y, brandt ? 3 : 3.5, brandt ? '#ffcf7a' : '#e7ecf7', brandt ? 5 : 0); g.fillStyle = '#9fb2d6'; if (!brandt) { g.fillRect(x - 9, y - 1.5, 6, 3); g.fillRect(x + 3, y - 1.5, 6, 3); } }
     if (S.namen) tekst(h <= 92 ? 'verbrand in de dampkring' : brandt ? 'verbrandt!' : 'satelliet', x + 10, y - 10, brandt || h <= 92 ? '#ffcf7a' : '#e7ecf7', 12, true);
-    tekst('niet op schaal', W - 10, H - 10, '#9fb2d6', 11, false, 'right');
+    tekst('gezien van boven de noordpool · hoogtes niet op schaal', W - 10, H - 10, '#9fb2d6', 11, false, 'right');
+    if (S.namen) tekst('← zon', 10, cy + 4, '#ffd479', 12, true);
     S._sat = {h, brandt, op: h <= 92};
   }
   /* ---------- exoplaneet ---------- */
@@ -178,7 +212,7 @@ export function maakPlus(houder, opties = {}) {
     if (S.speelt) {
       if (S.modus === 'komeet') { const p = komeetPos(S.komeet.jaar); S.komeet.jaar += dt * (S.komeet.zoom === 'heel' ? 3 : .25) * Math.min(1, .25 + p.r / 8); }
       else if (S.modus === 'meteoor') { S.meteoor.t = Math.min(1.05, S.meteoor.t + dt / 4); if (S.meteoor.t >= 1.05) api.speel(false); }
-      else if (S.modus === 'satelliet') { const s = S.satelliet, h = satHoogte(); s.hoek += dt * 2 * Math.PI / (omloopMin(h) / 46); if (s.versnel) s.jaren += dt * levensduur(s.h0) / 10; if (h <= 92) { s.versnel = false; } }
+      else if (S.modus === 'satelliet') { const s = S.satelliet, h = satHoogte(); s.hoek += dt * 2 * Math.PI / (omloopMin(h) / 46); s.lon -= dt * 2 * Math.PI * 46 / 1436; if (s.versnel) s.jaren += dt * levensduur(s.h0) / 10; if (h <= 92) { s.versnel = false; } }
       else if (S.modus === 'exoplaneet') { S.exo.t += dt * S.exo.P / 3.5; if (S.exo.t > S.exo.P * 3.2) S.exo.t = S.exo.P * 3.2, api.speel(false); }
       opties.opTik && opties.opTik();
     }
