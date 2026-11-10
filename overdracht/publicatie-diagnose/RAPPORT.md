@@ -1,5 +1,7 @@
 # Publicatieonderzoek — 10 november 2026
 
+> **Later besluit eigenaar (10 november 2026):** de onvoorwaardelijke publicatiestop en zware vrijgavevoorwaarden in dit historische rapport zijn voor de eenvoudige route vervangen door [de actuele publicatieafspraak](../eenvoudige-sftp-publicatie/README.md). Eerste ingebruikname vereist nog expliciete goedkeuring.
+
 Basis: actuele main `35744fb1bbc4ab72bcea7da78d551840107dba0c`, inclusief #434 en #435. Geen sitebestanden, publicatiebestemming, hostinginstellingen, secrets of cron gewijzigd. Er is uitsluitend gelezen op de productieserver. Deze PR blijft afzonderlijk open; geen productiepublicatie uitgevoerd.
 
 ## Uitkomst en bewijs

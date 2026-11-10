@@ -1,6 +1,8 @@
 # AGENTS.md — Oefenlab (jtreinders.nl)
 
-**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. De huidige knopvolgorde **Oefenen · Vrij proberen · Uitleg** blijft voorlopig; een herordening is nog niet vastgesteld. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`. De eerdere beschrijving van automatische nachtpublicatie hieronder is historisch: volgens PR #272 is deze uitgeschakeld; ga **niet** uit van automatische publicatie of nachtelijke browsertests, controleer de actuele workflows voordat je zulke claims doet.
+**Publicatiebesluit 10-11-2026:** deze implementatie-PR blijft open tot de eigenaar de eerste ingebruikname expliciet goedkeurt; niet zelf mergen of publiceren. Daarna activeert de eigenaar eenmalig `SFTP_PUBLICATIE_ACTIEF=true`. Na iedere toegestane merge naar main controleert en publiceert GitHub automatisch, zonder afzonderlijke publicatietoestemming. Een korte onderbreking of tijdelijk gemengde versie is acceptabel. De eerdere zware vrijgavevoorwaarden uit #436/#438 gelden niet voor deze route. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
+
+**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. De huidige knopvolgorde **Oefenen · Vrij proberen · Uitleg** blijft voorlopig; een herordening is nog niet vastgesteld. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`.
 
 
 Instructies voor ChatGPT, Codex en andere AI-assistenten die aan deze site werken.
@@ -10,17 +12,11 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 
 - Oefenlab is een **statische site** met zelfgemaakte oefenapps voor het voortgezet onderwijs (vooral vmbo, deels havo/vwo).
   De eigenaar is docent Jan Tiemen Reinders (JT).
-- Hosting: Mijndomein/Plesk. JT uploadt een zip in `httpdocs` en pakt die daar uit. **Er is geen bouwstap op de server**:
-  geen npm, geen framework, geen PHP, geen database. Wat in de zip staat, is wat online komt.
-- **Deze repository:** de map `site/` is precies wat in `httpdocs` staat. Alles daarbuiten (`tools/`, `bronnen/`,
-  dit bestand, `README.md`) komt niet online.
-  - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent elke pagina in een browser.
-  - Elke avond om 23:00 draait "Nachtcontrole en publicatie": als `main` veranderd is, draaien de lichte controle
-    en de browsertests van de apps die sinds de vorige publicatie veranderd zijn (bij gedeelde bestanden of workflows: alle).
-    Alleen als alles slaagt, gaat de site automatisch naar Mijndomein en zet GitHub `oefenlab-site.zip` klaar
-    (Releases → "Laatste versie van de site"). Wat je merget, staat dus de volgende ochtend online, niet meteen.
-  - `bronnen/` bevat broncode waaruit een app gebouwd wordt (bijvoorbeeld het Ecosysteemlab). Pas je zo'n app aan,
-    pas dan de bron aan en bouw het html-bestand in `site/` opnieuw.
+- Hosting: Mijndomein/Plesk. GitHub Actions publiceert via SFTP naar `httpdocs`. **Er is geen bouwstap op de server**: geen npm, framework, PHP of database.
+- **Deze repository:** `site/` bevat de publieke websitebestanden. Alles daarbuiten (`tools/`, `bronnen/`, dit bestand en `README.md`) komt niet online. Extra hostingbestanden blijven staan.
+  - `tools/controleer.py` controleert de afspraken hieronder; `tools/browsertest.py` opent pagina's in een browser.
+  - `publiceer-automatisch.yml` is de enige schrijvende sitepublicatieroute. Dezelfde workflow verwerkt merges naar main, handmatig opnieuw starten en herpublicatie van een eerdere run. Voor upload moeten de basiscontrole en relevante appcontroles slagen.
+  - `bronnen/` bevat broncode waaruit een app gebouwd wordt. Pas bij zo'n app de bron aan en bouw het bestand in `site/` opnieuw.
 - Elke app is een los html-bestand (of een map met bestanden) dat zonder installatie in de browser werkt.
 
 ## 2. Wie is leidend
@@ -37,46 +33,18 @@ Lees dit helemaal voordat je iets verandert. Bij twijfel: niet raden, maar vrage
 
 ## 3. Werkwijze en opleveren
 
-- Werk op een **eigen branch** en open een **pull request** naar `main`. Push nooit direct naar `main`:
-  `main` wordt automatisch gepubliceerd via de bestaande nachtworkflow. **Agents mogen goedgekeurde wijzigingen zelfstandig mergen** volgens de voorwaarden hieronder; JT hoeft niet iedere merge afzonderlijk te bevestigen.
-- **Autonoom mergebeleid:** toestemming voor de inhoudelijke scope blijft vereist, maar een afzonderlijk merge-akkoord niet. Een agent mag een PR zelfstandig mergen wanneer (1) de scope vooraf is goedgekeurd of het uitsluitend onderhoud/documentatie binnen bestaande afspraken betreft, (2) de PR niet meer draft is, (3) alle vereiste CI- en relevante regressietests groen zijn, (4) de diff en actuele `main` opnieuw zijn gecontroleerd, (5) er geen onopgeloste conflicten, regressies of afhankelijkheden zijn en (6) de wijziging geen nieuwe expliciet voorbehouden beslissing vergt. Een ontbrekende test, onduidelijke scope of onbekend risico betekent: niet mergen, eerst melden.
-- **Volgorde en parallel werk:** inventariseer vóór de merge openstaande PR's en afhankelijkheden van Codex, Claude en andere agents; merge eerst noodzakelijke voorgangers. Werk verouderde branches bij, herhaal tests na conflictoplossing, controleer dat eerder gemergede functionaliteit behouden blijft en voorkom dubbel uitgevoerde wijzigingen. Force-push nooit over andermans werk. Laat bij twijfel de PR open met een concrete blokkade.
-- **Na elke merge:** controleer mergecommit en relevante bestanden op `main` (een merge start zelf geen controles meer; de pull request is al gecontroleerd); leg PR-nummer, resultaat en eventuele open punten vast. De bestaande nachtpublicatie kan door een merge automatisch starten: een merge is daarom ook toestemming om deze bestaande publicatieroute te laten lopen, niet om handmatig of versneld te publiceren. Wijzigingen aan hosting, secrets, beveiliging of publicatieworkflows vereisen apart expliciet akkoord.
-- Eén pull request per app of per onderwerp. Titel en beschrijving in het Nederlands, voor een docent zonder programmeerkennis:
-  - wat er nieuw of veranderd is, per bestand in een paar zinnen;
-  - wat je hebt getest (zie §9) en wat je níet kon testen;
-  - voorstellen voor de rest van de site (los van je wijzigingen).
-- Draai vóór je pull request `python3 tools/controleer.py` (moet "geen fouten" geven) en de snelle controles zonder browser
-  die bij je app horen (bouwcontroles met `--check`, modeltests met `node --test`).
-- **Draai zelf geen browsertests** (Playwright, `*-browser.py`, `browser*.cjs`, `tools/browsertest.py`), tenzij JT daar
-  in die opdracht expliciet om vraagt. Dat kost JT veel agentbudget. Zet in je pull request welke browsertests bij je
-  wijziging horen; die draaien 's nachts.
-- **Testtijd Rekenlab en Rekenhuis** (afspraak JT, 29-10-2026):
-  - Tijdens het werk en vóór een pull request draai je alleen `sh bronnen/rekenlab/tests/snel.sh`
-    (doel 2 minuten) en de bouwcontroles met `--check`. Rekenhuis: alleen `node --test bronnen/rekenhuis/tests/model.test.mjs`.
-  - De volledige set (`model.test.mjs`, met historie en volumetests) en alle browsermatrices draaien alleen 's nachts.
-    Draai ze niet zelf, ook niet "voor de zekerheid", tenzij JT erom vraagt.
-  - Een nieuwe test die langer duurt dan ongeveer 3 seconden krijgt `(volledig)` in de naam. Dan draait hij alleen 's nachts.
-  - Grenzen: snelle set 4 minuten bij een pull request, volledige rekenmodellen 10 minuten, de hele nachtelijke
-    Rekenlab-controle 35 minuten. Raakt een test een grens, maak hem dan lichter (minder seeds of gevallen).
-    Verhoog geen timeout zonder akkoord van JT.
-  - Geen bewijsverzamelingen in `overdracht/` (honderden screenshots, logs van miljoenen gevallen).
-    Een pull request noemt in een paar zinnen wat getest is.
-- GitHub draait bij een pull request alleen de lichte controle en de snelle controles (zonder browser) van de app die je verandert.
-  De browsertests draaien 's avonds in de nachtcontrole. Een fout die daar pas naar boven komt, blokkeert de publicatie
-  van álle wijzigingen van die dag. Wil JT eerder zekerheid, dan start hij de workflow van die app met de hand
-  (Actions → workflow → Run workflow → branch kiezen).
-- **Zuinig met GitHub Actions-minuten** (die kosten geld):
-  - Open een pull request eerst als **concept (draft)** en zet hem pas op "Ready for review" als hij af is.
-    Zolang hij een concept is, draaien er geen controles.
-  - Werk lokaal af en push in zo weinig mogelijk keren; elke push naar een open pull request start de controles opnieuw.
-  - Voeg geen nieuwe workflows toe en verander bestaande niet, tenzij JT erom vraagt. Een nieuwe controle voor één app
-    draait alleen bij wijzigingen aan die app (`paths:`), niet bij concepten, en zonder browser bij een pull request;
-    de browsertest gaat in de nachtcontrole (`publiceer-automatisch.yml`), alleen als die app veranderd is.
-- Schrijf tests niet met vaste aantallen van de hele site (bijvoorbeeld "precies 22 kaarten"):
-  dan faalt de controle bij elke nieuwe app. Vergelijk liever met `onderdelen.js`.
-- Werk je níet in deze repository (bijvoorbeeld in een losse chat)? Lever dan alleen de gewijzigde en nieuwe bestanden als zip,
-  in dezelfde mappen als in `site/`, met een `WIJZIGINGEN.md` met dezelfde inhoud als hierboven.
+Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte assistent verandert de bevoegdheden niet.
+
+- Werk op een **eigen branch** en open een **pull request** naar `main`. Push nooit direct naar main. Eén PR per app of onderwerp; titel en beschrijving in begrijpelijk Nederlands, met wat is veranderd, testresultaten en eventuele beperkingen.
+- **Mergebeleid:** een agent mag zelfstandig mergen als (1) de inhoudelijke scope vooraf is goedgekeurd of het onderhoud/documentatie binnen bestaande afspraken betreft, (2) de PR klaar is voor review, (3) vereiste CI en relevante regressietests groen zijn, (4) diff en actuele main opnieuw zijn gecontroleerd, (5) geen conflicten, regressies of onopgeloste afhankelijkheden bestaan en (6) geen expliciet voorbehouden besluit nodig is. Een uitdrukkelijk verbod op mergen of publiceren in de opdracht blijft leidend. Deze publicatie-implementatie wacht op de eerste goedkeuring van de eigenaar.
+- **Volgorde en parallel werk:** inventariseer vóór merge open PR's en afhankelijkheden van alle agents. Merge noodzakelijke voorgangers eerst, werk verouderde branches bij en test na conflictoplossing. Force-push nooit over andermans werk. Bij een concrete blokkade blijft de PR open.
+- **Na een toegestane merge** volgt publicatie automatisch via **Site publiceren via SFTP**, na de eenmalige activering. Geen apart publicatie-akkoord per merge. Controleer mergecommit, relevante bestanden en de publicatierun; meld resultaat en open punten. Hosting-, secret- en beveiligingswijzigingen vragen een eigen inhoudelijke opdracht.
+- **Herstel:** een mislukte run krijgt een foutstatus en een samenvatting met herstelopdracht. Kies **Re-run all jobs** om dezelfde commit opnieuw te publiceren. Voor rollback kies je een eerdere geslaagde run van deze route en herhaal je alle jobs; daarna herstel je zo nodig main met een Revert-PR. Nieuwe merges kunnen anders de fout terugbrengen. Zie de [procedure](overdracht/eenvoudige-sftp-publicatie/README.md).
+- **Lokaal vóór oplevering:** draai altijd `python3 tools/controleer.py` en de snelle controles van de gewijzigde app, inclusief bouwcontroles met `--check`. Voer zelf alleen browsertests uit als JT daar expliciet om vraagt. Vermeld welke browsersuites relevant zijn; Actions voert ze na merge uit voor de betrokken onderdelen. Een browserjob voor een ongewijzigde app wordt overgeslagen. Handmatig kan een appworkflow ook met of zonder browsers worden gestart.
+- **Testtijd Rekenlab en Rekenhuis:** lokaal en op PR's alleen `sh bronnen/rekenlab/tests/snel.sh` (doel 2 minuten, grens 4 minuten), de bouwcontroles met `--check` en voor Rekenhuis `node --test bronnen/rekenhuis/tests/model.test.mjs`. De volledige Rekenlab-modellen (maximaal 10 minuten) en browsermatrices draaien bij relevante main-wijzigingen of een expliciet gekozen handmatige browsercontrole. Draai deze lokaal niet voor de zekerheid. Een test boven ongeveer 3 seconden krijgt `(volledig)` in de naam en blijft buiten de snelle set. De volledige Rekenlab-workflow heeft maximaal 35 minuten. Verhoog geen timeout zonder akkoord; maak een te zware test lichter.
+- **Zuinig met Actions-minuten:** begin een PR als concept en zet hem klaar voor review zodra het lokale werk af is. Push in zo weinig mogelijk rondes. PR's krijgen lichte en appgerichte snelle controles, zonder browsers. Gebruik dezelfde herbruikbare appworkflow voor main; maak geen tweede publicatiejob of kopie van dezelfde tests in de uploader. De basiscontrole controleert algemene afspraken één keer; NaSk-bouw staat bij NaSk, Rekenlab-bouw bij Rekenlab en Rekenhuis-bouw bij Rekenhuis.
+- Verander workflows alleen als JT daarom vraagt. Nieuwe appcontroles hebben gerichte `paths`, slaan concept-PR's over en gebruiken bij hergebruik een expliciete browserkeuze. De workflows voor het Weerlab-referentiearchief en het Rekenhuis-beoordelingspakket zijn afzonderlijke handmatige hulpmiddelen; zij publiceren de website niet.
+- Schrijf geen tests met vaste aantallen van de hele site; vergelijk met `onderdelen.js`. Voeg geen grote bewijsverzamelingen, screenshots of uitvoerlogs toe aan `overdracht/`; beschrijf testresultaten kort in de PR.
 
 ## 4. Mappen
 
@@ -188,8 +156,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 
 ## 9. Testen voor je oplevert
 
-Voor agents (Claude, Codex): stap 2 t/m 7 vragen een browser. Doe die alleen als JT er in de opdracht expliciet om vraagt;
-anders controleert de nachtcontrole de browserkant (zie §3). Draai wel altijd `python3 tools/controleer.py`.
+Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Voer die lokaal alleen uit als JT dit expliciet vraagt. Anders draaien relevante browsercontroles via Actions na merge of handmatig (zie §3). Draai altijd `python3 tools/controleer.py`.
 
 1. Start een lokale server in de map `site/`: `python3 -m http.server 8000` en open `http://localhost:8000/`.
    (Niet openen via `file://`; dan werken sommige paden anders.)

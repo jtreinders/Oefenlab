@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Vergelijk site/ met Mijndomein via één SFTP-verbinding, uitsluitend lezen.
+"""Eenvoudige, hervatbare publicatie per bestand; een gemengde versie is acceptabel.
 
-PUBLICATIE_MODUS=proefrun leest de echte inhoud (geen vertrouwen op manifestclaims).
-PUBLICATIE_MODUS=publiceren is geblokkeerd: een per-bestand-rename biedt geen
-atomaire sitewisseling. Zie overdracht/publicatie-diagnose/RAPPORT.md.
+Proefrun leest uitsluitend. Publiceren controleert bytes, gebruikt tijdelijke
+bestanden en stelt publieke modes expliciet in. Onbekende bestanden blijven staan.
 """
+import errno
+import json
+import socket
+import time
+import uuid
 import hashlib
 import os
 import posixpath
@@ -22,6 +26,8 @@ def sha256_bytes(data):
 
 
 def lokale_bestanden():
+    if LOCAL.is_symlink() or not LOCAL.is_dir():
+        raise ValueError("Lokale site is geen gewone directory")
     bestanden = {}
     for p in sorted(LOCAL.rglob("*")):
         if p.is_symlink():
@@ -67,27 +73,109 @@ def vergelijk(sftp, dest, lokaal):
     return nieuw, gewijzigd, gelijk
 
 
+def controleer_map(sftp, pad, schrijven=False):
+    attrs = sftp.lstat(pad)  # Geen symlinks volgen, ook niet in bovenliggende mappen.
+    if not stat.S_ISDIR(attrs.st_mode):
+        raise ValueError("Doelpad is geen gewone directory")
+    if schrijven and stat.S_IMODE(attrs.st_mode) != 0o755:
+        sftp.chmod(pad, 0o755)
+
+
+def ouders(sftp, dest, rel, schrijven=False):
+    pad = dest
+    controleer_map(sftp, pad, schrijven)
+    for deel in rel.split('/')[:-1]:
+        pad = posixpath.join(pad, deel)
+        try:
+            controleer_map(sftp, pad, schrijven)
+        except FileNotFoundError:
+            if not schrijven:
+                return False
+            sftp.mkdir(pad, 0o755)
+            controleer_map(sftp, pad, True)
+    return True
+
+
+def remote_hash(sftp, pad):
+    h = hashlib.sha256()
+    with sftp.open(pad, 'rb') as f:
+        while chunk := f.read(1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def schrijf_veilig(sftp, pad, data):
+    # Exclusieve willekeurige naam: nooit een onbekend hostingbestand overschrijven.
+    tijdelijk = posixpath.join(posixpath.dirname(pad), '.oefenlab-' + uuid.uuid4().hex + '.upload')
+    with sftp.open(tijdelijk, 'wx') as f:
+        f.write(data)
+    if remote_hash(sftp, tijdelijk) != sha256_bytes(data):
+        raise ValueError("Uploadhash wijkt af; definitief bestand niet vervangen")
+    sftp.chmod(tijdelijk, 0o644)  # Vóór rename, onafhankelijk van server-umask.
+    sftp.posix_rename(tijdelijk, pad)  # Geen remove+rename-fallback.
+    sftp.chmod(pad, 0o644)
+
+
 def publiceer(sftp, dest, modus, commit="onbekend"):
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
-    if modus == 'publiceren':
-        raise SystemExit("Publicatie geblokkeerd: per-bestand-SFTP biedt geen atomaire sitewisseling. "
-                         "Zie overdracht/publicatie-diagnose/RAPPORT.md.")
     if dest != TOEGESTANE_DOELMAP:
         raise SystemExit("Onverwachte doelmap; publicatie geblokkeerd.")
-    if not stat.S_ISDIR(sftp.stat(dest).st_mode):
-        raise SystemExit("Publicatiemap is geen map.")
+    schrijven = modus == 'publiceren'
+    if schrijven and (len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit)):
+        raise ValueError("Volledige commit-SHA vereist")
+    controleer_map(sftp, dest, schrijven)
     lokaal = lokale_bestanden()
-    nieuw, gewijzigd, gelijk = vergelijk(sftp, dest, lokaal)
-    for rel in nieuw:
-        print(f"NIEUW       {rel}")
-    for rel in gewijzigd:
-        print(f"GEWIJZIGD   {rel}")
+    nieuw, gewijzigd, gelijk = [], [], 0
+    for rel, info in lokaal.items():
+        pad = posixpath.join(dest, rel)
+        bestaat = ouders(sftp, dest, rel, schrijven)
+        attrs = None
+        if bestaat:
+            try:
+                attrs = sftp.lstat(pad)
+            except FileNotFoundError:
+                pass
+        if attrs and not stat.S_ISREG(attrs.st_mode):
+            raise ValueError("Doelbestand is geen gewoon bestand")
+        zelfde = (attrs is not None and attrs.st_size == info['grootte'] and
+                  remote_hash(sftp, pad) == info['sha256'])
+        if zelfde:
+            gelijk += 1
+            if schrijven:
+                sftp.chmod(pad, 0o644)  # Herstel ook rechten van ongewijzigde inhoud.
+        else:
+            (gewijzigd if attrs else nieuw).append(rel)
+            if schrijven:
+                schrijf_veilig(sftp, pad, info['pad'].read_bytes())
+    if schrijven:
+        manifest = posixpath.join(dest, MANIFEST)
+        try:
+            attrs = sftp.lstat(manifest)
+        except FileNotFoundError:
+            attrs = None
+        if attrs and not stat.S_ISREG(attrs.st_mode):
+            raise ValueError("Manifest is geen gewoon bestand")
+        data = (json.dumps({'commit': commit, 'sha256': {
+            rel: info['sha256'] for rel, info in lokaal.items()}}, sort_keys=True) + '\n').encode()
+        schrijf_veilig(sftp, manifest, data)  # Alleen na een volledige geslaagde pass.
     print(f"Ongewijzigd: {gelijk}; nieuw: {len(nieuw)}; gewijzigd: {len(gewijzigd)}")
+    if not schrijven:
+        print("PROEFRUN: niets gewijzigd of verwijderd.")
+    return nieuw, gewijzigd
 
-    if modus != "publiceren":
-        print("PROEFRUN: er is niets geüpload, gewijzigd of verwijderd.")
-        return nieuw, gewijzigd
+
+def tijdelijk_netwerkprobleem(fout, paramiko):
+    if isinstance(fout, (paramiko.AuthenticationException, paramiko.BadHostKeyException)):
+        return False
+    if isinstance(fout, paramiko.ssh_exception.NoValidConnectionsError):
+        return bool(fout.errors) and all(tijdelijk_netwerkprobleem(e, paramiko) for e in fout.errors.values())
+    if isinstance(fout, (EOFError, socket.timeout, ConnectionError)):
+        return True
+    if isinstance(fout, OSError):
+        return fout.errno in {errno.ECONNRESET, errno.ECONNREFUSED, errno.ETIMEDOUT,
+                              errno.EPIPE, errno.ENETUNREACH, errno.EHOSTUNREACH}
+    return isinstance(fout, paramiko.SSHException) and not isinstance(fout, paramiko.SFTPError)
 
 
 
@@ -99,18 +187,21 @@ def main():
         raise SystemExit("Publicatie niet bevestigd: vul PUBLICEREN in.")
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
-    if modus == 'publiceren':
-        raise SystemExit("Publicatie geblokkeerd: eerst een atomaire sitewisseling ontwerpen en toetsen.")
     dest = os.environ["DEPLOY_PATH"].rstrip("/")
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     except Exception:
         commit = "onbekend"
 
-    try:
-        verbind_en_publiceer(paramiko, dest, modus, commit)
-    except (paramiko.SSHException, OSError, EOFError) as fout:
-        raise SystemExit(f"Proefrun mislukt: {type(fout).__name__}; gebruik de diagnoseworkflow.") from None
+    for poging in range(4):
+        try:
+            verbind_en_publiceer(paramiko, dest, modus, commit)
+            return
+        except (paramiko.SSHException, OSError, EOFError) as fout:
+            if poging == 3 or not tijdelijk_netwerkprobleem(fout, paramiko):
+                raise SystemExit(f"SFTP mislukt: {type(fout).__name__}; zie diagnoseworkflow.") from None
+            print(f"Tijdelijke verbindingsfout; nieuwe poging {poging + 2}/4.")
+            time.sleep((5, 15, 30)[poging])
 
 
 def verbind_en_publiceer(paramiko, dest, modus, commit):

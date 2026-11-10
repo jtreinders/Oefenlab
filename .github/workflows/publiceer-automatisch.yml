@@ -1,168 +1,121 @@
-name: Nachtcontrole en publicatie
-
-# Elke avond om 23:00 (Nederlandse tijd):
-# 1. Is main veranderd sinds de vorige publicatie? Zo niet, dan stopt alles meteen (kost bijna niets).
-# 2. De lichte controle, en de browsertests van de apps die sinds de vorige publicatie veranderd zijn.
-#    Is er iets gedeelds of aan de workflows veranderd (of is het onduidelijk), dan draaien alle browsertests.
-# 3. Alleen als álles slaagt: publiceren naar Mijndomein (nieuwe en gewijzigde bestanden, nooit iets verwijderen),
-#    en daarna de zip klaarzetten bij Releases ("Laatste versie van de site").
-# 4. Mislukt er iets, dan komt er een issue in de repository (je krijgt daar een melding van) en blijft de site zoals hij was.
-# Met de hand starten kan ook: Actions → "Nachtcontrole en publicatie" → Run workflow
-# (zet 'alles' aan om alle browsertests te draaien, ook van apps die niet veranderd zijn).
-# Snel iets online zetten zonder alle controles kan nog steeds via "Publicatie Mijndomein".
+name: Site publiceren via SFTP
 
 on:
-  # TIJDELIJK UIT (27 oktober 2026): Mijndomein laat GitHub niet binnen via SSH (time-out op poort 22).
-  # Elke nacht mislukte de publicatie en dat kostte Actions-minuten. Zet de twee cron-regels terug
-  # (zonder het # ervoor) zodra Mijndomein SSH vanaf GitHub toelaat.
-  # schedule:
-  #   # GitHub rekent in UTC. 21:00 UTC = 23:00 zomertijd, 22:00 UTC = 23:00 wintertijd.
-  #   # De stap 'Tijd en wijzigingen' laat alleen de juiste van de twee doorgaan.
-  #   - cron: '0 21 * * *'
-  #   - cron: '0 22 * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
-      forceren:
-        description: 'Ook publiceren als main niet veranderd is'
-        type: boolean
-        default: false
-      alles:
-        description: 'Alle browsertests draaien, ook van apps die niet veranderd zijn'
+      browsertests:
+        description: 'Ook browsers uitvoeren bij handmatig herpubliceren'
         type: boolean
         default: false
 
 permissions:
-  contents: write
-  issues: write
+  contents: read
+  actions: read
+
+# Handmatig starten, herhalen van een eerdere commit en push delen deze groep.
+# Een volgende merge mag een lopende upload niet afbreken.
+concurrency:
+  group: mijndomein-handmatig
+  cancel-in-progress: false
 
 jobs:
-  tijd:
-    name: Tijd en wijzigingen
+  wijzigingen:
+    if: github.ref == 'refs/heads/main' && vars.SFTP_PUBLICATIE_ACTIEF == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
-      doorgaan: ${{ steps.besluit.outputs.doorgaan }}
-      browser: ${{ steps.welke.outputs.browser }}
-      leerinhoud: ${{ steps.welke.outputs.leerinhoud }}
-      rekenlab: ${{ steps.welke.outputs.rekenlab }}
-      rekenhuis: ${{ steps.welke.outputs.rekenhuis }}
-      nask: ${{ steps.welke.outputs.nask }}
+      basisbrowser: ${{ steps.selectie.outputs.basisbrowser }}
+      rekenlab: ${{ steps.selectie.outputs.rekenlab }}
+      rekenhuis: ${{ steps.selectie.outputs.rekenhuis }}
+      nask: ${{ steps.selectie.outputs.nask }}
+      leerinhoud: ${{ steps.selectie.outputs.leerinhoud }}
     steps:
-      - id: besluit
+      - uses: actions/checkout@v4
+      - name: Relevante controles selecteren
+        id: selectie
         env:
+          VORIGE: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
-          SCHEMA: ${{ github.event.schedule }}
-          FORCEREN: ${{ inputs.forceren }}
         run: |
-          set -eu
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            if [ "$(TZ=Europe/Amsterdam date +%z)" = "+0200" ]; then JUIST='0 21 * * *'; else JUIST='0 22 * * *'; fi
-            if [ "$SCHEMA" != "$JUIST" ]; then
-              echo "Dit is niet 23:00 Nederlandse tijd; de andere geplande run doet het werk."
-              echo "doorgaan=nee" >> "$GITHUB_OUTPUT"; exit 0
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ] && [[ "$VORIGE" =~ ^[0-9a-f]{40}$ ]] && [ "$VORIGE" != 0000000000000000000000000000000000000000 ]; then
+            # Alleen beperken als de vorige push echt gepubliceerd is. Na een
+            # mislukte/overgeslagen run ook eerder ongepubliceerd werk controleren.
+            if RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publiceer-automatisch.yml/runs?head_sha=$VORIGE&event=push&status=success&per_page=1" --jq '.workflow_runs[0].id // empty') && [ -n "$RUN" ] &&
+               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq 'any(.jobs[]; .name == "publiceren" and .conclusion == "success")' | grep -qx true; then
+              if git fetch --depth=1 origin "$VORIGE" && git diff --no-renames --name-only "$VORIGE" HEAD > gewijzigd.txt; then
+                python3 .github/scripts/selecteer_publicatiecontroles.py < gewijzigd.txt >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
             fi
           fi
-          VORIGE=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/gepubliceerd" --jq .object.sha 2>/dev/null || echo geen)
-          if [ "$VORIGE" = "$GITHUB_SHA" ] && [ "$FORCEREN" != "true" ]; then
-            echo "Main is niet veranderd sinds de vorige publicatie (${GITHUB_SHA::7}). Niets te doen."
-            echo "doorgaan=nee" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          echo "Vorige publicatie: ${VORIGE::7}. Nu: ${GITHUB_SHA::7}. Controleren en publiceren."
-          echo "doorgaan=ja" >> "$GITHUB_OUTPUT"
-          echo "vorige=$VORIGE" >> "$GITHUB_OUTPUT"
+          python3 .github/scripts/selecteer_publicatiecontroles.py --alles >> "$GITHUB_OUTPUT"
 
-      - id: welke
-        name: Welke browsertests zijn nodig?
-        if: steps.besluit.outputs.doorgaan == 'ja'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VORIGE: ${{ steps.besluit.outputs.vorige }}
-          ALLES: ${{ inputs.alles }}
-        run: |
-          set -u
-          alles() { echo "$1 Alle browsertests draaien."; for G in browser leerinhoud rekenlab rekenhuis nask; do echo "$G=ja" >> "$GITHUB_OUTPUT"; done; exit 0; }
-          [ "$ALLES" = "true" ] && alles "Met de hand gekozen voor alles."
-          [ "$VORIGE" = "geen" ] && alles "Geen vorige publicatie gevonden."
-          [ "$VORIGE" = "$GITHUB_SHA" ] && alles "Geforceerde publicatie zonder wijzigingen."
-          if ! gh api "repos/$GITHUB_REPOSITORY/compare/$VORIGE...$GITHUB_SHA" --jq '.files[].filename' > gewijzigd.txt; then
-            alles "Kon de wijzigingen niet opvragen."
-          fi
-          AANTAL=$(wc -l < gewijzigd.txt)
-          # GitHub geeft maximaal 300 bestanden terug; bij zoveel wijzigingen weten we het niet zeker.
-          [ "$AANTAL" -ge 300 ] && alles "$AANTAL of meer gewijzigde bestanden."
-          echo "$AANTAL gewijzigde bestanden sinds de vorige publicatie."
-          grep -qE '^(\.github/|site/gedeeld/|site/terug\.js$)' gewijzigd.txt && alles "Er is iets gedeelds of aan de workflows veranderd."
-          past() { if grep -qE "$2" gewijzigd.txt; then echo "$1=ja" >> "$GITHUB_OUTPUT"; echo "- $1: ja"; else echo "- $1: niet nodig"; fi; }
-          past browser    '^(site/|tools/|bronnen/tests/)'
-          past leerinhoud '^(bronnen/nask-startlab/|site/natuurkunde/nask-startlab/|controles/afbeeldingen/|site/img/|site/scheikunde/stoffenlab\.html$|bronnen/tests/kooktraject-browser\.py$|tools/controleer\.py$)'
-          past rekenlab   '^(bronnen/rekenlab/|site/wiskunde/rekenlab/)'
-          past rekenhuis  '^(bronnen/rekenhuis/|site/wiskunde/rekenhuis/|bronnen/rekenlab/|site/wiskunde/rekenlab/)'
-          past nask       '^(bronnen/nask-startlab/|site/natuurkunde/nask-startlab/)'
-
-  controle:
-    needs: tijd
-    if: needs.tijd.outputs.doorgaan == 'ja'
+  basiscontrole:
+    needs: wijzigingen
     uses: ./.github/workflows/controle-en-zip.yml
     with:
-      browsertests: ${{ needs.tijd.outputs.browser == 'ja' }}
-
-  leerinhoud:
-    needs: tijd
-    if: needs.tijd.outputs.doorgaan == 'ja' && needs.tijd.outputs.leerinhoud == 'ja'
-    uses: ./.github/workflows/kwaliteitscontrole.yml
+      browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name == 'push' || inputs.browsertests == true) }}
 
   rekenlab:
-    needs: tijd
-    if: needs.tijd.outputs.doorgaan == 'ja' && needs.tijd.outputs.rekenlab == 'ja'
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.rekenlab == 'true'
     uses: ./.github/workflows/rekenlab.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
 
   rekenhuis:
-    needs: tijd
-    if: needs.tijd.outputs.doorgaan == 'ja' && needs.tijd.outputs.rekenhuis == 'ja'
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.rekenhuis == 'true'
     uses: ./.github/workflows/rekenhuis.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
 
   nask:
-    needs: tijd
-    if: needs.tijd.outputs.doorgaan == 'ja' && needs.tijd.outputs.nask == 'ja'
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.nask == 'true'
     uses: ./.github/workflows/nask-startlab.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+
+  leerinhoud:
+    needs: wijzigingen
+    if: needs.wijzigingen.outputs.leerinhoud == 'true'
+    uses: ./.github/workflows/kwaliteitscontrole.yml
+    with:
+      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
 
   publiceren:
-    needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis, nask]
-    # Overgeslagen controles (app niet veranderd) tellen als goed; mislukt of afgebroken niet.
+    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud]
     if: >-
-      always() && needs.tijd.outputs.doorgaan == 'ja' &&
-      needs.controle.result == 'success' &&
+      always() && needs.wijzigingen.result == 'success' &&
+      needs.basiscontrole.result == 'success' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    # Zelfde groep als de handmatige publicatie: er loopt nooit meer dan één publicatie tegelijk.
-    concurrency:
-      group: mijndomein-handmatig
-      cancel-in-progress: false
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Afspraken controleren
-        run: python3 tools/controleer.py
-      - name: SSH configureren
+      - name: SFTP-bibliotheek installeren
+        run: pip install 'paramiko==3.5.1'
+      - name: SSH configureren met vertrouwde hostkey
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
         run: |
           set -eu
+          umask 077
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           test -n "$SSH_PRIVATE_KEY"
           test -n "$SSH_KNOWN_HOSTS"
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/known_hosts
-      - name: SFTP-bibliotheek installeren
-        run: pip install 'paramiko==3.5.1'
-      - name: Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)
+      - name: Volledige actuele site publiceren
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -171,55 +124,33 @@ jobs:
           DEPLOY_CONFIRM: PUBLICEREN
           PUBLICATIE_MODUS: publiceren
         run: python3 .github/scripts/sftp_publiceer_site.py
-      - name: Reservekopie van overschreven bestanden bewaren
+      - name: Beperkte HTTP-rooktest
+        run: python3 .github/scripts/rooktest_publicatie.py
+      - name: SSH-sleutel opruimen
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: reservekopie-site
-          path: deploy-backup/
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Gepubliceerde versie markeren
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/gepubliceerd" >/dev/null 2>&1; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/gepubliceerd" -f sha="$GITHUB_SHA" -F force=true >/dev/null
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/gepubliceerd -f sha="$GITHUB_SHA" >/dev/null
-          fi
-          echo "Online staat nu ${GITHUB_SHA::7}."
-      - name: Zip maken van site/
-        run: python3 tools/maak-site-zip.py
-      - name: Zip klaarzetten bij Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y %H:%M')
-          NOTES="Zip voor upload naar httpdocs bij Mijndomein. Gemaakt op $DATUM uit commit ${GITHUB_SHA::7}, na de geslaagde nachtcontrole. Dit is precies wat online staat."
-          if gh release view laatste >/dev/null 2>&1; then
-            gh release edit laatste --title "Laatste versie van de site" --notes "$NOTES"
-          else
-            gh release create laatste --title "Laatste versie van de site" --notes "$NOTES" --latest
-          fi
-          gh release upload laatste oefenlab-site.zip --clobber
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
-  melding:
-    needs: [tijd, controle, leerinhoud, rekenlab, rekenhuis, nask, publiceren]
-    # Ook een melding als een controle door de tijdslimiet is afgebroken (dat telt niet als 'failure').
-    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+  resultaat:
+    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud, publiceren]
+    if: always() && needs.wijzigingen.result != 'skipped'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 2
     steps:
-      - name: Issue maken
+      - name: Publicatieresultaat en herstelopdracht melden
         env:
-          GH_TOKEN: ${{ github.token }}
+          RESULTAAT: ${{ needs.publiceren.result }}
+          RESULTATEN: ${{ toJSON(needs) }}
         run: |
-          DATUM=$(TZ=Europe/Amsterdam date '+%d-%m-%Y')
-          gh issue create -R "$GITHUB_REPOSITORY" \
-            --title "Nachtcontrole of publicatie mislukt ($DATUM)" \
-            --body "De nachtelijke controle of publicatie is niet gelukt. De site online is niet veranderd.
-
-          Bekijk wat er misging: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
-
-          Commit: ${GITHUB_SHA::7}"
+          if [ "$RESULTAAT" = success ]; then
+            echo "Site gepubliceerd en HTTP-rooktest geslaagd: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '::error::Publicatie of voorafgaande controle mislukt/afgebroken. Bekijk de run en kies Re-run all jobs.'
+            {
+              echo '## Publicatie niet voltooid'
+              echo "Commit: $GITHUB_SHA"
+              echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              echo 'De site kan gedeeltelijk bijgewerkt zijn. Herstel de fout en kies Re-run all jobs; voor rollback herhaal een eerdere geslaagde publicatierun.'
+              printf '\n```json\n%s\n```\n' "$RESULTATEN"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

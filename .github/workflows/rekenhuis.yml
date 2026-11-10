@@ -1,10 +1,6 @@
 name: Rekenhuis en echte Rekenlab-koppeling 5A–5B
-# Zuinig met minuten:
-# - Pull request (niet als concept) die Rekenhuis of iets gedeelds verandert: alleen de modellen en
-#   browserdistributies controleren, zonder browser. Een wijziging die alleen Rekenlab raakt, start
-#   deze workflow niet meer (dat doet de Rekenlab-workflow).
-# - De browsertests draaien in "Nachtcontrole en publicatie", alleen als Rekenhuis of Rekenlab sinds
-#   de vorige publicatie veranderd is. Met de hand kan ook via "Run workflow".
+# PR: snelle appcontroles. Aanroep door publicatie: browsers alleen indien relevant.
+# Handmatig: browserkeuze blijft beschikbaar; geen van deze workflows publiceert.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -15,7 +11,16 @@ on:
       - 'site/terug.js'
       - '.github/workflows/rekenhuis.yml'
   workflow_dispatch:
+    inputs:
+      browsertests:
+        description: 'Ook de zwaardere browsercontroles uitvoeren'
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      browsertests:
+        type: boolean
+        default: false
 concurrency:
   group: rekenhuis-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -31,22 +36,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Browserdistributies controleren
+      - name: Browserdistributie controleren
         timeout-minutes: 3
-        run: |
-          python3 bronnen/rekenhuis/bouw-browser.py --check
-          python3 bronnen/rekenlab/bouw-browser.py --check
+        run: python3 bronnen/rekenhuis/bouw-browser.py --check
       - name: Munten, boosters, huis, landgoed, bouwfasen, visuele proef en migratie
         timeout-minutes: 6
         run: node --test bronnen/rekenhuis/tests/model.test.mjs
       - name: Browser klaarzetten
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         uses: ./.github/actions/browser
         with:
           versie: 1.47.0
           node: 'true'
       - name: Muis, touch, toetsenbord en herstel
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && inputs.browsertests
         timeout-minutes: 15
         env:
           PYTHON: python3

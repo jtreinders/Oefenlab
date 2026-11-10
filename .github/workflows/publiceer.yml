@@ -1,4 +1,4 @@
-name: Publicatie Mijndomein
+name: SFTP-proefrun en diagnose
 
 on:
   workflow_dispatch:
@@ -11,18 +11,9 @@ on:
         options:
           - diagnose
           - proefrun-site
-          - publiceer-site
-          - vergelijken
-          - publiceer-leesmij
-      bevestiging:
-        description: 'Voor publicatie exact PUBLICEREN invullen'
-        type: string
-        required: false
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: read
 
 concurrency:
   group: mijndomein-handmatig
@@ -46,7 +37,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Afspraken controleren
-        if: ${{ inputs.actie == 'publiceer-site' || inputs.actie == 'proefrun-site' }}
+        if: inputs.actie == 'proefrun-site'
         run: python3 tools/controleer.py
       - name: SSH configureren
         env:
@@ -54,6 +45,7 @@ jobs:
           SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
         run: |
           set -eu
+          umask 077
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
           test -n "$SSH_PRIVATE_KEY"
@@ -64,30 +56,8 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
-      - name: Websitebestanden vergelijken (alleen lezen)
-        if: ${{ inputs.actie == 'vergelijken' }}
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ vars.SSH_PORT }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-        run: python3 .github/scripts/sftp_dry_run.py
-      - name: Bevestiging controleren
-        if: ${{ inputs.actie == 'publiceer-leesmij' }}
-        env:
-          DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
-        run: test "$DEPLOY_CONFIRM" = "PUBLICEREN"
-      - name: Alleen LEESMIJ.txt publiceren
-        if: ${{ inputs.actie == 'publiceer-leesmij' }}
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ vars.SSH_PORT }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
-        run: python3 .github/scripts/sftp_publish_leesmij.py
-      - name: Site vergelijken (proefrun, er wordt niets geüpload)
-        if: ${{ inputs.actie == 'proefrun-site' }}
+      - name: Site vergelijken (uitsluitend lezen)
+        if: inputs.actie == 'proefrun-site'
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -95,35 +65,6 @@ jobs:
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           PUBLICATIE_MODUS: proefrun
         run: python3 .github/scripts/sftp_publiceer_site.py
-      - name: Site publiceren (nieuwe en gewijzigde bestanden, niets verwijderen)
-        if: ${{ inputs.actie == 'publiceer-site' }}
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ vars.SSH_PORT }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          DEPLOY_CONFIRM: ${{ inputs.bevestiging }}
-          PUBLICATIE_MODUS: publiceren
-        run: python3 .github/scripts/sftp_publiceer_site.py
-      - name: Controleer versiemijlpaal na geslaagde sitepublicatie
-        if: ${{ success() && inputs.actie == 'publiceer-site' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python3 .github/scripts/controleer_versiemijlpaal.py
-      - name: Reservekopie van overschreven bestanden bewaren
-        if: ${{ always() && inputs.actie == 'publiceer-site' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: reservekopie-site
-          path: deploy-backup/
-          if-no-files-found: ignore
-          retention-days: 7
-      - name: Back-up beschikbaar maken
-        if: ${{ always() && inputs.actie == 'publiceer-leesmij' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: leesmij-backup
-          path: deploy-backup/LEESMIJ.txt
-          if-no-files-found: ignore
-          retention-days: 7
+      - name: SSH-sleutel opruimen
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
