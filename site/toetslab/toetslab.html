@@ -395,7 +395,7 @@ SCORE.koppel=(q,v)=>{ const A=v||{}; const g=q.paren.filter((p,k)=>A[k]===p[1]).
 RENDER.volgorde=(q,el,v,set,done)=>{ let o=v||q._ord.slice(); const draw=()=>{ el.innerHTML=`<ol class="volg">${o.map((i,k)=>`<li class="${done?(i===k?'ok':'no'):''}"><span>${q.items[i]}</span>${done?'':`<span class="pijlen"><button type="button" class="ol-btn-ghost" data-u="${k}" ${k===0?'disabled':''} aria-label="omhoog">↑</button><button type="button" class="ol-btn-ghost" data-d="${k}" ${k===o.length-1?'disabled':''} aria-label="omlaag">↓</button></span>`}</li>`).join('')}</ol>`;
     el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.u; [o[k-1],o[k]]=[o[k],o[k-1]]; set(o.slice()); draw(); });
     el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.d; [o[k+1],o[k]]=[o[k],o[k+1]]; set(o.slice()); draw(); }); }; draw(); if(!v) set(o.slice()); };
-SCORE.volgorde=(q,v)=>{ const o=v||[]; const g=o.filter((i,k)=>i===k).length; return {pt:g===o.length?maxP(q):Math.round(g/o.length*maxP(q)*2)/2*(o.length>2?1:0)}; };
+SCORE.volgorde=(q,v)=>{ const o=Array.isArray(v)?v:[]; if(o.length!==q.items.length||new Set(o).size!==o.length||o.some(i=>!Number.isInteger(i)||i<0||i>=q.items.length)) return {pt:0}; const g=o.filter((i,k)=>i===k).length; return {pt:g===o.length?maxP(q):Math.round(g/o.length*maxP(q)*2)/2*(o.length>2?1:0)}; };
 /* open vraag: model = antwoordmodel, punten = [[omschrijving, punten]] — de leerling kijkt zelf na */
 RENDER.open=(q,el,v,set,done)=>{ el.innerHTML=`<textarea class="ol-input open" id="oin" rows="4" ${done?'disabled':''} aria-label="jouw antwoord">${esc(v??'')}</textarea>`; const t=$('#oin'); t.oninput=()=>set(t.value.trim()?t.value:null); };
 COLLECT.open=()=>{ const t=$('#oin'); return t&&t.value.trim()?t.value:null; };
@@ -1018,7 +1018,7 @@ A.maak=(id,seed)=>{
     case 'p01':{
       const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-2,2),bb=r.int(-3,3),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,v);}
     case 'p02':{
-      const aa=r.int(3,6),cc=aa-r.int(1,2),xx=r.int(2,6),bb=r.int(1,8),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,'n',{eenheid:'maanden',q:`Twee abonnementen hebben totale kosten <span class="alg-eq">K = ${lin(aa,bb,'n')}</span> en <span class="alg-eq">K = ${lin(cc,dd,'n')}</span>, in euro, met n in maanden. Bij welk punt zijn de kosten gelijk? Geef (maanden; euro).`});}
+      const aa=r.int(3,6),cc=aa-r.int(1,2),xx=r.int(2,6),bb=r.int(1,8),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,'n',{eenheid:'maanden',eenheidAliassen:['maand'],eenheidConversies:{maanden:1,maand:1,jaar:12,jaren:12},q:`Twee abonnementen hebben totale kosten <span class="alg-eq">K = ${lin(aa,bb,'n')}</span> en <span class="alg-eq">K = ${lin(cc,dd,'n')}</span>, in euro, met n in maanden. Bij welk punt zijn de kosten gelijk? Geef (maanden; euro).`});}
     case 'p03':{
       const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-4,4)/2,bb=r.int(-3,3),dd=(aa-cc)*xx+bb,d=intersect(aa,bb,cc,dd,xx,v,{aflezen:true,tol:.15});
       d.fig=A.plot(d.grenzen,{lijnen:[[aa,bb],[cc,dd]]});d.q='Lees het snijpunt van de twee getekende lijnen af. Geef beide coördinaten.';return d;}

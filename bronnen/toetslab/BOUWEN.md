@@ -1,5 +1,25 @@
 # Zo bouw je het Toetslab opnieuw
 
+## Acceptatie vergelijkingen en krachten (11 november 2026)
+
+Hergebruik eerst de onderstaande onafhankelijke modeltests voor beide banken.
+De lichte aanvullingen controleren 96 families zonder de grote seedtests of
+vierbreedtesuites opnieuw vanuit een andere test te starten:
+
+```sh
+node bronnen/toetslab/tests/acceptatie.cjs
+python3 bronnen/toetslab/tests/acceptatie-browser.py
+```
+
+De eerste test controleert aanvullende fout-/deelantwoorden en toleranties;
+de tweede bewaart oudere geschiedenis, controleert toetsmodus en herhaald
+inleveren en voert de tijdseenhedenregressie via de interface uit. De bestaande
+vierbreedtesuites blijven nodig voor bediening en mobiele weergave.
+Zie [acceptatiematrix, foutenrapport en testverslag](../../overdracht/toetslab-acceptatie/README.md).
+Er zijn geen extra Actions-jobs toegevoegd. `build.py` ondersteunt geen
+`--check`: vergelijk na bouwen alle geproduceerde bestanden bytegewijs met
+`site/toetslab/`; behoud het niet-gegenereerde `index.html`.
+
 ## Onderbouw: Stoffen en Water (8 november 2026)
 
 `stoffen-onderbouw.vragen.js` (36 vragen) en `water.vragen.js` (42 vragen) horen bij het Stoffenlab

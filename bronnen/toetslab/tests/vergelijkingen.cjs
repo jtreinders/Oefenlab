@@ -53,6 +53,15 @@ function oracle(q){
   if(id==='s01')assert.equal(q.opts[q.a],`Trek ${evalText(l,v,Z).str()} af.`);
  }else if(q.type==='puntpaar'){assert(F.literal(q.a[0]).eq(e.value));assert(F.literal(q.a[1]).eq(evalText(l,v,e.value)));}
  else{assert.equal(e.kind,'one');assert(F.literal(q.a).eq(e.value),q.id+' oplossing');}
+ // Ook de getoonde tussenregels onafhankelijk controleren, niet alleen q.a.
+ if(q.stappenModel)for(const step of q.stappenModel)assert(externalSolve(step,v).value.eq(e.value),q.id+' modelstap');
+ if(q.type==='volgorde'){
+  assert.equal(q.items[0],q.vergelijking);
+  for(const step of q.items)assert(externalSolve(step,v).value.eq(e.value),q.id+' volgorderegel');
+  const [midLeft,midRight]=q.items[1].split('=');
+  assert(evalText(midLeft,v,Z).eq(Z));assert(evalText(midRight,v,Z).eq(evalText(midRight,v,U)));
+  assert.equal(q.items[2],v+' = '+e.value.str());
+ }
  oracles++;
 }
 for(const t of bank.vragen){const variants=new Set();for(const jaar of t.jaren)for(const niv of t.niv)for(let i=0;i<1000;i++){
