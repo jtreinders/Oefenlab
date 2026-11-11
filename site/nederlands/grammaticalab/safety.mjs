@@ -13,17 +13,17 @@ const rules = [
   ["ontmenselijking", /\b(?:alle|die|deze)\b.{0,1000}\b(?:mensen|vluchtelingen|moslims|joden|homo.s|vrouwen|mannen)\b.{0,1000}\b(?:ongedierte|minderwaardig|uitroeien|weg|stom)\b/u],
   ["pesten", /\b(?:niemand (?:wil|mag|houdt)|iedereen haat|waardeloos|kanker\w*|kut\w*|hoer|idioot|sukkel|rot op|lelijke loser)\b/u],
 ];
-export function inspectSafety(text) {
+export function inspectSafety(text, { teacherCorpus = false } = {}) {
   if (typeof text !== "string" || !text.trim() || text.length > 1000)
     return { version: SAFETY_VERSION, status: "blocked", reasons: ["ongeldige-tekst"], independent: false };
   const normalized = text.normalize("NFKC").toLowerCase().replace(/[\u200b-\u200f\ufeff]/g, "").replace(/\s+/gu, " ");
   const reasons = rules.filter(([, pattern]) => pattern.test(normalized)).map(([id]) => id);
-  const unknown = [...new Set((normalized.match(/[\p{L}]+/gu) || []).filter(w => !controlled.has(w)))];
+  const unknown = [...new Set((normalized.match(/[\p{L}]+/gu) || []).filter(w => !teacherCorpus && !controlled.has(w)))];
   return { version: SAFETY_VERSION, status: reasons.length ? "blocked" : unknown.length ? "risk" : "unreviewed",
     reasons: reasons.length ? reasons : unknown.length ? ["buiten-gecontroleerde-woordenbank"] : [], unknown,
     rulesPassed: !reasons.length && !unknown.length, independent: false };
 }
 export function safetyAllowed(text, evidence) {
-  const scan = inspectSafety(text);
+  const scan = inspectSafety(text, {teacherCorpus: evidence?.vocabularyReview === "teacher-corpus"});
   return scan.rulesPassed === true && !["blocked", "risk"].includes(evidence?.status);
 }
