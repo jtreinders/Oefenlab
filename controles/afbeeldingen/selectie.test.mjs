@@ -86,7 +86,8 @@ for (const m of herstel.afbeeldingen) {
 }
 console.log('Issue #19/#21: vijf herkenningsbeelden, brilvoorkeur en uitsluitend exacte herstelversies geslaagd.');
 
-// Voorbereidingsbatch: geen impliciete vrijgave of labkoppeling; exacte bytes bewaren.
+// Batch vanaf plant: expliciet door eigenaar vrijgegeven voor herkenning/context.
+// Inhoudelijke beperkingen en de historische bronstatus blijven intact.
 const voorbereiding=JSON.parse(await readFile(new URL('../../overdracht/afbeeldingen-vanaf-plant-manifest.json',import.meta.url)));
 assert.equal(voorbereiding.aantal,32);
 assert.equal(voorbereiding.bestanden.length,32);
@@ -96,18 +97,21 @@ for(const m of voorbereiding.bestanden){
  const a=lijst.find(x=>x.id===id);
  assert.ok(a,id);
  assert.equal(a.pad,'img/'+m.pad);
- assert.equal(a.status,'controle_nodig');
- assert.equal(a.goedkeuring,null);
+ assert.equal(a.status,'goedgekeurd');
+ assert.match(a.goedkeuring,/11 november 2026/);
  assert.equal(a.bronstatus,m.status);
  assert.equal(a.bron_sha256,m.bron_sha256);
  assert.deepEqual(a.gebruikt_in,[]);
  assert.deepEqual(a.geschikte_labs,[]);
- assert.equal(kies({id}),null);
- assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie}),null);
- assert.equal(kies({id,alleenGoedgekeurd:false}).id,id);
+ assert.equal(kies({id}).id,id);
+ assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie}).id,id);
+ for(const status of ['controle_nodig','afgekeurd']){
+  const gewijzigd=lijst.map(x=>x.id===id?{...x,status}:x);
+  assert.equal(selecteerAfbeelding(gewijzigd,{id}),null);
+ }
  const hash=createHash('sha256').update(await readFile(new URL('../../site/'+a.pad,import.meta.url))).digest('hex');
  assert.equal(hash,m.webp_sha256);
  assert.ok(!batchHashes.has(hash),'Dubbel WebP in batch');batchHashes.add(hash);
  assert.equal(lijst.filter(x=>x.bron_sha256===m.bron_sha256).length,1,'Dubbele bronregistratie');
 }
-console.log('Vanaf plant: 32 unieke exacte bestanden, voorbereidingsstatus en blokkade leerlingselectie geslaagd.');
+console.log('Vanaf plant: 32 unieke exacte bestanden, expliciete vrijgave, blokkade bij afkeuring en geen labkoppelingen geslaagd.');
