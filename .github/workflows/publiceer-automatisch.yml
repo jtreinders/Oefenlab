@@ -1,8 +1,9 @@
 name: Site publiceren via SFTP
 
+# Automatisch publiceren na een merge staat uit (besluit JT 11-11-2026).
+# Publiceren gebeurt alleen nog als iemand deze workflow handmatig start
+# (Actions → Site publiceren via SFTP → Run workflow).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       browsertests:
