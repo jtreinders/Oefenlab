@@ -97,9 +97,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Geschiedenis zonder bestandsinhoud: genoeg voor lastmod per pagina.
+          fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Sitemap voorzien van datum per pagina
+        run: python3 .github/scripts/vindbaarheid.py lastmod
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
       - name: SSH configureren met vertrouwde hostkey
@@ -123,9 +129,14 @@ jobs:
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           DEPLOY_CONFIRM: PUBLICEREN
           PUBLICATIE_MODUS: publiceren
+          GEWIJZIGD_UITVOER: gewijzigd.txt
         run: python3 .github/scripts/sftp_publiceer_site.py
       - name: Beperkte HTTP-rooktest
         run: python3 .github/scripts/rooktest_publicatie.py
+      - name: Gewijzigde pagina's melden bij Bing (IndexNow)
+        # Een fout hier maakt de publicatie niet ongedaan en blokkeert niets.
+        continue-on-error: true
+        run: python3 .github/scripts/vindbaarheid.py indexnow gewijzigd.txt
       - name: SSH-sleutel opruimen
         if: always()
         run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts

@@ -112,6 +112,17 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.publish()
         self.assertEqual(live.read_bytes(), b'old')
+    def test_written_files_collected_across_interrupted_attempt(self):
+        verzameld = set()
+        self.disk.fail = 'rename'
+        with self.assertRaises(EOFError):
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld)
+        self.disk.fail = None
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld)
+        self.assertEqual(verzameld, {'index.html', 'lab/a.js'})
+        nogmaals = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, nogmaals)
+        self.assertEqual(nogmaals, set())  # Ongewijzigd: niets te melden.
     def test_stale_site_files_are_retained(self):
         self.publish()
         (self.local / 'lab/a.js').unlink()
