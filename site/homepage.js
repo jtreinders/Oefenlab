@@ -17,6 +17,7 @@ function mountHome(){
  const visibleSubjects=original.filter(s=>catalog.some(x=>x.vak===s.id));
  const subjectNav=$("subject-nav");
  if(subjectNav){
+  subjectNav.replaceChildren(); // Statische crawlerlinks uit index.html vervangen.
   for(const s of [{id:"all",naam:"Alles",kleur:"#16233b"},...visibleSubjects]){
    const a=el("a","tile",s.naam);a.href=s.id==="all"?"#":"#vak-"+encodeURIComponent(s.id);a.setAttribute("aria-label",s.id==="all"?"Toon alle vakken":"Toon vak "+s.naam);if(s.id==="rekenen"){a.href="rekenen/start/index.html";a.setAttribute("aria-label","Open Reken & Bouw")}else a.dataset.filterVak=s.id;a.style.setProperty("--accent",s.kleur);subjectNav.append(a);
   }

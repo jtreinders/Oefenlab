@@ -50,7 +50,7 @@ jobs:
           # De volledige PR vanaf de gemeenschappelijke voorouder; HEAD kan de
           # synthetische mergecommit van GitHub zijn. Geen laatste-commitdiff.
           git diff --no-renames --name-only "$PR_BASE_SHA...$PR_HEAD_SHA" > gewijzigd.txt
-          if grep -qE '^(\.github/|bronnen/tests/(sftp-publicatie|publicatie-diagnose|workflow-configuratie)\.py$|site/favicon\.ico$)' gewijzigd.txt; then
+          if grep -qE '^(\.github/|bronnen/tests/(sftp-publicatie|publicatie-diagnose|workflow-configuratie|vindbaarheid)\.py$|site/favicon\.ico$)' gewijzigd.txt; then
             echo 'publicatie=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Afspraken controleren
@@ -84,6 +84,7 @@ jobs:
           python3 bronnen/tests/publicatie-diagnose.py
           python3 bronnen/tests/sftp-publicatie.py
           python3 bronnen/tests/workflow-configuratie.py
+          python3 bronnen/tests/vindbaarheid.py
 
   browser:
     needs: controle

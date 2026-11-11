@@ -116,7 +116,7 @@ def schrijf_veilig(sftp, pad, data):
     sftp.chmod(pad, 0o644)
 
 
-def publiceer(sftp, dest, modus, commit="onbekend"):
+def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None):
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
     if dest != TOEGESTANE_DOELMAP:
@@ -147,6 +147,10 @@ def publiceer(sftp, dest, modus, commit="onbekend"):
         else:
             (gewijzigd if attrs else nieuw).append(rel)
             if schrijven:
+                if verzamel is not None:
+                    # Vóór het schrijven: na een verloren renameantwoord ziet een
+                    # volgende poging het bestand als gelijk, maar het is wél vervangen.
+                    verzamel.add(rel)
                 schrijf_veilig(sftp, pad, info['pad'].read_bytes())
     if schrijven:
         manifest = posixpath.join(dest, MANIFEST)
@@ -193,9 +197,14 @@ def main():
     except Exception:
         commit = "onbekend"
 
+    geschreven = set()
+    uitvoer = os.environ.get("GEWIJZIGD_UITVOER")
     for poging in range(4):
         try:
-            verbind_en_publiceer(paramiko, dest, modus, commit)
+            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven)
+            if uitvoer:
+                # Voor IndexNow: alleen bestanden die deze run echt heeft vervangen.
+                Path(uitvoer).write_text(''.join(rel + '\n' for rel in sorted(geschreven)))
             return
         except (paramiko.SSHException, OSError, EOFError) as fout:
             if poging == 3 or not tijdelijk_netwerkprobleem(fout, paramiko):
@@ -204,7 +213,7 @@ def main():
             time.sleep((5, 15, 30)[poging])
 
 
-def verbind_en_publiceer(paramiko, dest, modus, commit):
+def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / ".ssh" / "known_hosts"))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -218,7 +227,7 @@ def verbind_en_publiceer(paramiko, dest, modus, commit):
         sftp = client.open_sftp()
         sftp.get_channel().settimeout(30)
         try:
-            publiceer(sftp, dest, modus, commit)
+            publiceer(sftp, dest, modus, commit, verzamel)
         finally:
             sftp.close()
     finally:

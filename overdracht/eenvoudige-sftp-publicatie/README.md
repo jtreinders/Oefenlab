@@ -49,3 +49,9 @@ Voor een commit van vóór deze route (of een verlopen/verwijderde Actions-run):
 Opschoning in dezelfde PR: tien configuratie-/selectietests controleren alle workflowaanroepen, één schrijver, concurrency, apptriggers, browserkeuze, dubbele bouwchecks en selectie voor documentatie, apps, gedeelde bestanden en herstel. `actionlint` controleert alle tien workflows. De drie uitsluitend handmatige diagnose-/beoordelings-/Weerlab-hulpmiddelen zijn inhoudelijk behouden.
 
 Na de opschoning opnieuw geslaagd: bestaande basis-/bouwcontroles, 216 snelle Rekenlab-tests, 101 Rekenhuis-tests, 13 publicatietests en 9 diagnosetests. De configuratietests voeren de selectiestap uit met geslaagde, mislukte en ontbrekende vorige publicatiemetadata en controleren de werkelijke Bash-resultaatmelding. Geen productiepublicatie of lokale browsermatrix uitgevoerd.
+
+## Vindbaarheid: lastmod en IndexNow
+
+- Vóór de upload zet `.github/scripts/vindbaarheid.py lastmod` bij elke sitemap-URL de datum van de laatste commit die die pagina raakte (map-apps: elk bestand in de map; homepage: ook `onderdelen.js` en `homepage*`). Daarvoor checkt de publicatiejob de geschiedenis uit zonder bestandsinhoud. De online `sitemap.xml` wijkt dus alleen in deze datums af van `site/sitemap.xml`; een proefrun meldt hem daarom als gewijzigd.
+- Na de HTTP-rooktest meldt dezelfde job de sitemap-URL's waarvan deze run bestanden heeft vervangen bij IndexNow (Bing en anderen). Een fout daar maakt de run niet rood.
+- `site/021e8979cf8911e1fc578ea769d02519.txt` is de openbare IndexNow-sleutel. Niet hernoemen of verwijderen; een nieuwe sleutel vraagt een nieuw bestand en geen tweede.
