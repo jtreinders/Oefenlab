@@ -19,6 +19,22 @@ spec.loader.exec_module(selectie)
 
 
 class Configuratie(unittest.TestCase):
+    def test_indexnow_alleen_na_upload_en_rooktest_en_nooit_blokkerend(self):
+        steps = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren']['steps']
+        upload = next(i for i, s in enumerate(steps) if s.get('env', {}).get('PUBLICATIE_MODUS') == 'publiceren')
+        rooktest = next(i for i, s in enumerate(steps) if 'rooktest_publicatie.py' in s.get('run', ''))
+        melding = next(i for i, s in enumerate(steps) if 'vindbaarheid.py indexnow' in s.get('run', ''))
+        key = next(i for i, s in enumerate(steps) if s.get('id') == 'indexnow_sleutel')
+        self.assertLess(key, upload)
+        self.assertLess(upload, rooktest)
+        self.assertLess(rooktest, melding)
+        self.assertIn('success()', steps[melding]['if'])
+        self.assertIn("steps.indexnow_sleutel.outcome == 'success'", steps[melding]['if'])
+        for i in (key, melding):
+            self.assertEqual(steps[i]['continue-on-error'], 'true')
+            self.assertEqual(steps[i]['env']['INDEXNOW_KEY'], '${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}')
+        self.assertEqual(steps[0]['with']['fetch-depth'], '0')
+
     def test_alle_lokale_aanroepen_bestaan_en_hebben_juiste_inputs(self):
         graph = {}
         for naam, workflow in WORKFLOWS.items():
