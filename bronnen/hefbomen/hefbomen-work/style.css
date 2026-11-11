@@ -9,3 +9,13 @@ p{max-width:68ch;margin:0 0 12px}header p{margin:0}.eyebrow{font-weight:700;colo
 body.leerpad-actief #feedback,body.leerpad-actief #progress{display:none}
 .panel .kop h2{margin-bottom:0!important}
 .ol-card.stage{height:auto;min-height:0;touch-action:auto}.wrap.ol-wrap{max-width:1240px}
+
+/* Afzonderlijke fotovragen: geen wijziging van de bestaande leerpadscore. */
+.foto-praktijk{border:1px solid var(--ol-line);border-radius:12px;padding:14px;margin-top:14px;background:var(--ol-bg)}
+.foto-praktijk[hidden]{display:none}
+.foto-praktijk h3{font-size:1.1rem;margin:0 0 8px}
+.foto-praktijk img{display:block;width:100%;max-height:280px;object-fit:contain;border-radius:8px;background:#fff}
+.foto-praktijk label{display:block;margin-top:10px;font-weight:700}
+.foto-praktijk select{width:100%;max-width:100%;min-height:42px;margin:6px 0 10px}
+.foto-praktijk .ol-row{display:flex;flex-wrap:wrap;gap:8px}
+.foto-praktijk [role=status]{margin-top:10px;min-height:1.4em}

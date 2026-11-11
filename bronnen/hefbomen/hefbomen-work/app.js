@@ -43,7 +43,7 @@ if(topic===3)s+='<label for="tool">Werktuig</label><select id="tool">'+toolsData
 if(topic===5)s+='<label for="kind">Opstelling</label><select id="kind">'+Object.entries(pulleyKinds).map(([id,k])=>'<option value="'+id+'" '+(c.kind===id?'selected':'')+'>'+k.name+'</option>').join('')+'</select>'+range('load','Massa van de last',5,100,5,c.load,'kg')+range('pull','Getrokken touwlengte',0,1,.01,c.pull,'m')+'<button id="countRopes" class="ol-btn-ghost">Markeer dragende touwdelen</button>'+pulleyWorkshopControls();
 if(topic===6&&mode==='free')s+='<label for="vrijScene">Situatie</label><select id="vrijScene">'+Object.keys(VRIJ).map(k=>'<option value="'+k+'"'+(c.vs===k?' selected':'')+'>'+PR_SCENES[k]+'</option>').join('')+'</select>'+VRIJ[c.vs].map(r=>range(r[0],r[1],r[2],r[3],r[4],c[r[0]],r[5])).join('');$('controls').innerHTML=s;$('controls').querySelectorAll('[data-setting]').forEach(el=>el.oninput=()=>{invalidate();c[el.id]=Number(el.value);if(el.id!=='pull')c.pull=0;armDraw=null;$(el.id+'Out').textContent=num(c[el.id],2)+' '+el.dataset.unit;document.querySelector('[data-numeric="'+el.id+'"]').value=num(c[el.id],2);render();});if($('workshopToggle'))$('workshopToggle').onchange=()=>{invalidate();c.workshop=$('workshopToggle').checked;buildControls();render();};if(isWorkshop())wireWorkshop();if($('couple'))$('couple').onchange=()=>{c.couple=$('couple').checked;render();};if($('tool'))$('tool').onchange=()=>{c.tool=Number($('tool').value);render();};if($('kind'))$('kind').onchange=()=>{stop();c.kind=$('kind').value;c.pull=0;buildControls();render();};if(topic===5)wirePulleyWorkshop();if($('countRopes'))$('countRopes').onclick=()=>{c.highlight=!c.highlight;render();};
 if($('vrijScene'))$('vrijScene').onchange=()=>{invalidate();c.vs=$('vrijScene').value;buildControls();render();};wireNumbers();$('inquiry').innerHTML='<p><b>Onderzoek</b></p><p>'+['Houd F gelijk en draai de kracht. Wanneer is de arm het grootst? Wanneer wordt hij nul?','Wat gebeurt er met het moment als je de kracht verdubbelt? En als je de arm verdubbelt?','Maak evenwicht met twee verschillende massa’s. Wil je ook tegengestelde krachten onderzoeken? Schakel Werkplaats met gewichten uit en kies F₂ omhoog.','Vergelijk een steeksleutel en een snoeischaar. Welke delen kunnen ten opzichte van elkaar draaien?','Zet D eerst onder Z en daarna ernaast. Verander de balkmassa. Wanneer verandert het draaiende effect?','Vergelijk een losse katrol met één vaste + één losse. Verandert de krachtwinst? Vergelijk daarna met vier dragende touwdelen.','Rijd de last verder van de toren. Hoe zwaar moet het contragewicht dan zijn? Zoek drie combinaties die in evenwicht zijn.'][topic]+'</p>';}
-function renderUI(){if(mode==='practice'&&task?.interactive){$('practiceValue').disabled=solved;document.querySelector('[data-numeric="practiceValue"]').disabled=solved;}$('showGuides').checked=c.guides;$('theory').innerHTML=theory()+lessonExtension();$('checkUnderstanding').onclick=()=>{const d=lessonContexts[topic],answer=$('understanding').value;$('understandingResult').textContent=answer?(answer===d[3]?'✓ Goed. ':'✗ Kijk nog eens. ')+d[4]:'Kies eerst juist of onjuist.';};$('tryLesson').onclick=()=>setMode('free');$('explainStep').hidden=mode!=='explain';$('explainStep').textContent=(step+1)+'/4 · '+steps()[step];$('measureTools').hidden=topic!==0&&!isWorkshop();$('drawArm').hidden=topic!==0;$('clearArm').hidden=topic!==0;$('geoControls').hidden=!geo.show||(topic!==0&&!isWorkshop());$('keyboardArm').hidden=!drawingArm||topic!==0;$('motionControls').hidden=topic===3;$('animate').disabled=mode==='practice'&&!solved;buildControls();progress();if(window.OefenlabUitleg&&mode==='explain')OefenlabUitleg.wissel($('drawing'),render,topic+'/'+step);else render();}
+function renderUI(){if(mode==='practice'&&task?.interactive){$('practiceValue').disabled=solved;document.querySelector('[data-numeric="practiceValue"]').disabled=solved;}$('showGuides').checked=c.guides;$('theory').innerHTML=theory()+lessonExtension();$('checkUnderstanding').onclick=()=>{const d=lessonContexts[topic],answer=$('understanding').value;$('understandingResult').textContent=answer?(answer===d[3]?'✓ Goed. ':'✗ Kijk nog eens. ')+d[4]:'Kies eerst juist of onjuist.';};$('tryLesson').onclick=()=>setMode('free');$('explainStep').hidden=mode!=='explain';$('explainStep').textContent=(step+1)+'/4 · '+steps()[step];$('measureTools').hidden=topic!==0&&!isWorkshop();$('drawArm').hidden=topic!==0;$('clearArm').hidden=topic!==0;$('geoControls').hidden=!geo.show||(topic!==0&&!isWorkshop());$('keyboardArm').hidden=!drawingArm||topic!==0;$('motionControls').hidden=topic===3;$('animate').disabled=mode==='practice'&&!solved;buildControls();progress();toonFotoPraktijk();if(window.OefenlabUitleg&&mode==='explain')OefenlabUitleg.wissel($('drawing'),render,topic+'/'+step);else render();}
 const sx=x=>100+x*200,sy=y=>240-y*200;
 function txt(x,y,text,cls='',anchor='start'){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+text+'</text>';}
 function line(x1,y1,x2,y2,attr=''){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attr+'/>';}
@@ -235,6 +235,68 @@ function setupRopePointer(){
  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();stop();let value=c.pull;
  if(e.key==='Home')value=0;else if(e.key==='End')value=1;else value+=((e.key==='ArrowDown'?dir:e.key==='ArrowUp'?-dir:e.key==='ArrowRight'?1:-1))*(e.shiftKey?.1:.01);
  apply(value);$('ropeHandle').focus();});
+}
+
+
+/* Fotopraktijk gebruikt uitsluitend vrijgegeven WebP's uit de centrale catalogus.
+   De vragen dienen voor herkennen en redeneren, niet om krachtarmen uit foto's te meten. */
+const fotoVragen={
+ 3:[
+ ['hefboom-wipwap','Waarom is dit één hefboom?',['De balk is één doorgaand deel','Er zijn twee zitplaatsen','Het draaipunt zit in het midden'],'De balk is één doorgaand deel','Twee armen aan één balk maken geen dubbele hefboom.'],
+ ['hefboom-schaar','Waar draaien de twee delen ten opzichte van elkaar?',['Bij het scharnier','Aan de handgrepen','Bij de punten'],'Bij het scharnier','Een schaar heeft twee verbonden hefbomen.'],
+ ['hefboom-tang','Wat is het draaipunt van de tang?',['Het scharnier','Het uiteinde van de bek','Het uiteinde van een handvat'],'Het scharnier','Beide delen draaien om het scharnier.'],
+ ['hefboom-koevoet','Waar zit het steunpunt bij het loswrikken?',['Bij het contact tussen de kromming en de ondergrond','Bij de hand','Bij de punt onder het hout'],'Bij het contact tussen de kromming en de ondergrond','Het werkelijke contactpunt kan tijdens de beweging verschuiven.'],
+ ['hefboom-hamer-spijker-uittrekken','Welk deel werkt als steun bij het lostrekken?',['De afgeronde kop op het hout','Het uiteinde van de steel','De spijkerkop'],'De afgeronde kop op het hout','Controleer het steuncontact; uit de foto zijn geen exacte armen te meten.'],
+ ['hefboom-kruiwagen','Wat is bij een opgetilde kruiwagen het draaipunt?',['De wielas','De handvatten','Het midden van de bak'],'De wielas','Dit geldt wanneer de steunpoten los zijn van de grond.'],
+ ['hefboom-notenkraker','Waar zit de noot ten opzichte van het scharnier?',['Tussen scharnier en handkracht','Voorbij de handkracht','Precies in het scharnier'],'Tussen scharnier en handkracht','Zo kun je met een relatief lange werkarm kracht vergroten.'],
+ ['hefboom-pincet','Wat moet je vaststellen om de pincet als hefboom te beschrijven?',['Het verbonden uiteinde en de aangrijpingspunten','Alleen de lengte van de pincet','Alleen het materiaal'],'Het verbonden uiteinde en de aangrijpingspunten','Het verbonden uiteinde is op deze foto niet volledig zichtbaar.'],
+ ['hefboom-onderarm-halter','Welk gewricht vormt het draaipunt bij het buigen van de onderarm?',['De elleboog','De pols','De schouder'],'De elleboog','De spierkracht grijpt niet aan op de plek van de halter.'],
+ ['hefboom-bezem','Wat is bij deze bezemfoto een juiste conclusie?',['Je moet eerst een gekozen draaipunt vastleggen','De bovenste hand is altijd een vast draaipunt','De borstel raakt nooit de vloer'],'Je moet eerst een gekozen draaipunt vastleggen','Beide handen en de bezem kunnen tijdens het vegen bewegen.'],
+ ['hefboom-flessenopener','Waar bevindt zich het steuncontact bij het openen?',['Op de kroonkurk','Midden in de handgreep','In de flesbodem'],'Op de kroonkurk','Het daadwerkelijke steuncontact moet per stand worden vastgesteld.']
+ ],
+ 5:[
+ ['katrol-vlaggenmast','Wat doet de vaste katrol bovenaan vooral?',['De trekrichting veranderen','De kracht vier keer kleiner maken','De vlag zwaarder maken'],'De trekrichting veranderen','Een enkele vaste katrol geeft idealiter geen krachtwinst.'],
+ ['katrol-waterput','Welke beweging maakt de emmer met de vaste katrol?',['Omhoog wanneer je het touw omlaag trekt','Altijd naar beneden','Even ver horizontaal'],'Omhoog wanneer je het touw omlaag trekt','De vaste katrol verandert de trekrichting.'],
+ ['katrol-blok-en-takel','Wat moet je tellen om de ideale krachtwinst te bepalen?',['De touwdelen die de bewegende last dragen','Alle zichtbare touwlussen','De lengte van de balk'],'De touwdelen die de bewegende last dragen','De volledige touwroute moet daarvoor controleerbaar zijn; deze foto is alleen een herkenningscontext.'],
+ ['katrol-blok-en-takel-variant','Welke informatie ontbreekt voor een exacte krachtberekening?',['Het volledige verloop van het dragende touw','De kleur van de katrollen','Het merk van de takel'],'Het volledige verloop van het dragende touw','Gebruik de schematische modeltekening voor getalsmatige opgaven.'],
+ ['katrol-bouwtakel','Wat is hier werkelijk afgebeeld?',['Een emmer aan één vaste katrol','Een betonblok met vier dragende touwdelen','Een losse katrol onder een betonplaat'],'Een emmer aan één vaste katrol','De oorspronkelijke manifesttekst was onjuist; de foto toont een emmer.'],
+ ['katrol-fitness-kabelmachine','Waarom zie je meerdere schijven in de kabelmachine?',['Om de kabel te geleiden en mogelijk de krachtverhouding te veranderen','Om de massa van gewichten te verminderen','Omdat alle schijven vanzelf krachtwinst geven'],'Om de kabel te geleiden en mogelijk de krachtverhouding te veranderen','De exacte verhouding volgt niet uit deze foto zonder de hele kabelroute.'],
+ ['katrol-waslijn','Wat maakt het katrolwiel bij een waslijn mogelijk?',['De lijn over het wiel laten bewegen','De was automatisch drogen','Het gewicht van de was wegnemen'],'De lijn over het wiel laten bewegen','De foto is een herkenningsbeeld, geen uitgewerkt takelmodel.'],
+ ['katrol-kraan-hijsblok','Wat kun je niet betrouwbaar uit deze foto berekenen?',['De exacte krachtwinst zonder volledig kabelverloop','Dat een last wordt gehesen','Dat er een hijsblok hangt'],'De exacte krachtwinst zonder volledig kabelverloop','Daarvoor moet je de dragende kabeldelen kunnen volgen.'],
+ ['katrol-zeilboot','Waarvoor worden katrollen op een zeilboot gebruikt?',['Touwen geleiden en de bediening van zeilen vergemakkelijken','De zwaartekracht uitschakelen','De windrichting vastzetten'],'Touwen geleiden en de bediening van zeilen vergemakkelijken','Niet iedere katrol op een zeilboot levert krachtwinst.']
+ ]
+};
+const fotoIndex={3:0,5:0};
+let fotoCatalogus=null,fotoRequest=null,fotoGeneratie=0;
+async function toonFotoPraktijk(){
+ const id=++fotoGeneratie;
+ const uitleg=$('fotoLes'),oefenen=$('fotoOefening');
+ const host=mode==='explain'?uitleg:mode==='practice'?oefenen:null;
+ for(const el of [uitleg,oefenen]){el.hidden=true;el.replaceChildren();}
+ if(!host||!fotoVragen[topic])return;
+ try{
+  fotoRequest ||= fetch('../img/catalogus/afbeeldingen.json').then(r=>{if(!r.ok)throw Error('catalogus');return r.json();}).then(rows=>{fotoCatalogus=rows;return rows;});
+  const catalogus=fotoCatalogus||await fotoRequest;
+  if(id!==fotoGeneratie)return;
+  const lijst=fotoVragen[topic].filter(v=>catalogus.some(a=>a.id===v[0]&&a.status==='goedgekeurd'));
+  if(!lijst.length)return;
+  const index=fotoIndex[topic]%lijst.length, v=lijst[index],a=catalogus.find(a=>a.id===v[0]);
+  host.hidden=false;
+  const h=document.createElement('h3');h.textContent=(mode==='practice'?'Extra foto-oefening':'Bekijk de praktijkfoto')+' · '+(index+1)+' / '+lijst.length;host.append(h);
+  const img=document.createElement('img');img.loading='lazy';img.src='../'+a.pad;img.alt=a.beschrijving||a.onderwerp;host.append(img);
+  const caption=document.createElement('p');caption.className='small';caption.textContent='Herkenningsfoto: gebruik de interactieve tekening voor exacte armen en krachten.';host.append(caption);
+  const label=document.createElement('label');label.textContent=v[1];const select=document.createElement('select');select.setAttribute('aria-label',v[1]);select.className='ol-input';
+  select.add(new Option('Kies een antwoord…',''));
+  for(const choice of v[2])select.add(new Option(choice,choice));
+  label.append(select);host.append(label);
+  const actions=document.createElement('div');actions.className='ol-row';
+  const check=document.createElement('button');check.type='button';check.className='ol-btn';check.textContent='Controleer fotoantwoord';
+  const next=document.createElement('button');next.type='button';next.className='ol-btn-ghost';next.textContent='Volgende foto';
+  const result=document.createElement('p');result.setAttribute('role','status');
+  check.onclick=()=>{if(!select.value){result.textContent='Kies eerst een antwoord.';return;}const goed=select.value===v[3];result.textContent=(goed?'Goed. ':'Nog niet juist. ')+v[4];if(goed){check.disabled=true;select.disabled=true;}};
+  next.onclick=()=>{fotoIndex[topic]=(index+1)%lijst.length;toonFotoPraktijk();};
+  actions.append(check,next);host.append(actions,result);
+ }catch{if(id===fotoGeneratie)host.hidden=true;}
 }
 
 const lessonContexts=[
