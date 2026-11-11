@@ -1,4 +1,4 @@
-/* Waterlab — ijs, water en waterdamp (Nova NaSk 1-2 vmbo-KGT, hoofdstuk 3 Water).
+/* Waterlab — ijs, water en waterdamp.
    Eén module: beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk),
    het temperatuur-tijddiagram, het vergrootglas, en de drie werkvormen Oefenen, Vrij proberen en Uitleg.
    Het warmtemodel staat in warmte.js (met tests in bronnen/waterlab/tests/). */
