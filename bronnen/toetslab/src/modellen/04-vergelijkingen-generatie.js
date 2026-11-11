@@ -78,7 +78,7 @@ A.maak=(id,seed)=>{
     case 'p01':{
       const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-2,2),bb=r.int(-3,3),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,v);}
     case 'p02':{
-      const aa=r.int(3,6),cc=aa-r.int(1,2),xx=r.int(2,6),bb=r.int(1,8),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,'n',{eenheid:'maanden',q:`Twee abonnementen hebben totale kosten <span class="alg-eq">K = ${lin(aa,bb,'n')}</span> en <span class="alg-eq">K = ${lin(cc,dd,'n')}</span>, in euro, met n in maanden. Bij welk punt zijn de kosten gelijk? Geef (maanden; euro).`});}
+      const aa=r.int(3,6),cc=aa-r.int(1,2),xx=r.int(2,6),bb=r.int(1,8),dd=(aa-cc)*xx+bb;return intersect(aa,bb,cc,dd,xx,'n',{eenheid:'maanden',eenheidAliassen:['maand'],eenheidConversies:{maanden:1,maand:1,jaar:12,jaren:12},q:`Twee abonnementen hebben totale kosten <span class="alg-eq">K = ${lin(aa,bb,'n')}</span> en <span class="alg-eq">K = ${lin(cc,dd,'n')}</span>, in euro, met n in maanden. Bij welk punt zijn de kosten gelijk? Geef (maanden; euro).`});}
     case 'p03':{
       const aa=r.kies([-2,-1,1,2]),cc=aa+r.kies([1,2]),xx=r.int(-4,4)/2,bb=r.int(-3,3),dd=(aa-cc)*xx+bb,d=intersect(aa,bb,cc,dd,xx,v,{aflezen:true,tol:.15});
       d.fig=A.plot(d.grenzen,{lijnen:[[aa,bb],[cc,dd]]});d.q='Lees het snijpunt van de twee getekende lijnen af. Geef beide coördinaten.';return d;}
