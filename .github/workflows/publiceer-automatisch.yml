@@ -106,6 +106,12 @@ jobs:
           python-version: '3.12'
       - name: Sitemap voorzien van datum per pagina
         run: python3 .github/scripts/vindbaarheid.py lastmod
+      - name: IndexNow-verificatiebestand klaarzetten
+        id: indexnow_sleutel
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}
+        run: python3 .github/scripts/vindbaarheid.py sleutel
       - name: SFTP-bibliotheek installeren
         run: pip install 'paramiko==3.5.1'
       - name: SSH configureren met vertrouwde hostkey
@@ -135,7 +141,10 @@ jobs:
         run: python3 .github/scripts/rooktest_publicatie.py
       - name: Gewijzigde pagina's melden bij Bing (IndexNow)
         # Een fout hier maakt de publicatie niet ongedaan en blokkeert niets.
+        if: success() && steps.indexnow_sleutel.outcome == 'success'
         continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}
         run: python3 .github/scripts/vindbaarheid.py indexnow gewijzigd.txt
       - name: SSH-sleutel opruimen
         if: always()
