@@ -10,6 +10,7 @@ import {tekenRegio,tekenJaar,zetJaarstand,zetLagen,aanwezigeLagen} from './beeld
 import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.js';
 import {NORMALEN} from './klimaatnormalen.js';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.js';
+import {koppelMoleculen} from './moleculair.js';
 const $=s=>document.querySelector(s);
 const waterproef=new URLSearchParams(location.search).get('proef')==='waterbalans';
 let stopOnderzoek=null,waterVergelijking=null;
@@ -98,6 +99,7 @@ const getal=(v,d=0)=>(Math.abs(v)<.5*10**-d?0:v).toLocaleString('nl-NL',{maximum
 let speler=null;
 function stopSpeler(){if(speler){clearInterval(speler);speler=null;}const b=$('#jaar-speel');if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Speel het jaar af';}const st2=$('#jaar-status');if(st2)st2.setAttribute('aria-live','polite');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeler();});
+let stopMoleculen=null;
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
  const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
@@ -113,6 +115,7 @@ function regioHTML(p){
  <div class="atlas-grens"><strong>${waterproef?'Het landschap is schematisch. De afzonderlijke waterbalans rekent met onderwijskeuzes; wolken en stroomroutes zijn getekend.':GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>
  <h3>De waterkringloop hier</h3><table class="atlas-processen"><thead><tr><th scope="col">Proces</th><th scope="col">In dit landschap</th></tr></thead><tbody id="regio-processen"></tbody></table><p class="atlas-bron">${soort('Schematisch')} Wat je hier kunt verwachten. Niet berekend.</p>`:''}
+ <section id="regio-moleculen" class="mol" aria-label="Watermoleculen"></section>
  <h3>Wat ga je onderzoeken?</h3><p>${p.water}</p><p>${p.wind}</p><p>${p.seizoen}</p><dl><dt>Voorbeeldklimaat</dt><dd>${p.type} · ${p.kenmerken}</dd><dt>Ligging</dt><dd>${Math.abs(p.coord[1]).toLocaleString('nl-NL')}° ${p.coord[1]>0?'N':'Z'}, ${Math.abs(p.coord[0]).toLocaleString('nl-NL')}° ${p.coord[0]>0?'O':'W'}</dd><dt>Klimaatgemiddelde</dt><dd>Circa ${regenTekst(p).toLocaleString('nl-NL')} mm neerslag per jaar, GPCP 1991–2020, cel van 2,5°.</dd></dl>
  <h3>Vergelijk met een andere regio</h3><label class="atlas-vergelijkkeuze">Vergelijk ${p.naam} met <select id="regio-vergelijk"><option value="">Kies een regio</option>${andere.map(l=>`<option value="${l.id}" ${st.vergelijk===l.id?'selected':''}>${l.groep} · ${l.naam}</option>`).join('')}</select></label><div id="regio-vergelijking" aria-live="polite"></div>
  <p>Wil je zelf rekenen aan opstijgende lucht boven een berg? Open het <a href="index.html?proef=landschap&van=wereld&regio=${p.id}">gematigde voorbeeldlandschap</a>. Daar rekent het model wel, maar voor een algemeen voorbeeld, niet voor ${p.naam}.</p>`;
@@ -216,6 +219,7 @@ function vulVergelijking(p){
 }
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
+ stopMoleculen?.();stopMoleculen=koppelMoleculen($('#regio-moleculen'),p);
  if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();toonWaterSneeuw(p);waterVergelijking?.ververs();},seizoen=>{const ander=sceneVan(p.id)?.geo.seizoen!==seizoen;st.seizoen[p.id]=seizoen;if(!jaarModus(p.id)&&scenesVoor(p.id).length>1&&ander)vulScene(p);if(ander&&st.vergelijk)vulVergelijking(p);},id=>{st.vergelijk=id;st.water[id]=herstelOnderzoek(id);$('#regio-vergelijk').value=id;bewaar();vulVergelijking(p);},id=>({actief:st.vergelijk===id,toestand:st.water[id]}));
  werkvormRegio();
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});

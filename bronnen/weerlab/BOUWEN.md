@@ -1,5 +1,13 @@
 # Weerlab — bron, bouwen en controleren
 
+## A5 — moleculair beeld (eerste stap)
+
+Op de regiopagina (`wereld.html#regio=<id>`) staat *Zoom in: wat doen de watermoleculen?*: zes overgangen
+(verdamping, condensatie, smelten, bevriezen, sublimatie, rijpen) als deeltjesmodel met een temperatuurschuif.
+`kern/moleculen.mjs` rekent (zonder document), `beeld/moleculen.mjs` tekent, `didactiek/moleculen.mjs` bevat de
+teksten en per regio waar het proces voorkomt, `moleculair.mjs` verbindt. Schematisch: geen echte aantallen of tijdschaal.
+`node --test bronnen/weerlab/tests/moleculen.mjs` controleert richting, tempo, grenzen en teksten.
+
 ## A4f — regionale validatie en gevoeligheid
 
 `node --test bronnen/weerlab/tests/a4f-gevoeligheid.mjs` controleert de acht
