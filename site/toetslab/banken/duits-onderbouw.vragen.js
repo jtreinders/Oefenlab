@@ -1,0 +1,53 @@
+/* Eigen zinnen voor beginnend Duits; vaste context en expliciete antwoordruimte. */
+(()=>{
+'use strict';
+const vragen=[],tekens=['ä','ö','ü','ß'];
+const basis=(id,jaar,ld,type,q,uitleg,rtti='T1',p=1)=>({id:'de'+id,jaren:[jaar],niv:['vmbo-gt'],ld,type,q,uitleg,rtti,p,ftag:ld,vaard:'kennen'});
+const woord=(id,jaar,ld,q,a,uitleg,hoofdletters=false)=>vragen.push({...basis(id,jaar,ld,'woord',q,uitleg,ld==='woordenschat'?'R':'T1'),a:Array.isArray(a)?a:[a],exact:'taal',hoofdletters,taal:'de',tekens});
+const keuze=(id,jaar,ld,q,opts,uitleg,rtti='T1')=>vragen.push({...basis(id,jaar,ld,'mc',q,uitleg,rtti),opts,a:0});
+const koppel=(id,jaar,ld,q,paren,uitleg)=>vragen.push({...basis(id,jaar,ld,'koppel',q,uitleg,['woordenschat','voornaamwoorden'].includes(ld)?'R':'T1',paren.length),paren});
+const volgorde=(id,jaar,ld,q,items,uitleg)=>vragen.push({...basis(id,jaar,ld,'volgorde',q,uitleg),items});
+woord('01',1,'voornaamwoorden','Vervang Anna und Mia door één Duits persoonlijk voornaamwoord: “Anna und Mia spielen.”','sie','Voor meerdere personen gebruik je sie: zij.');
+woord('02',1,'voornaamwoorden','Vervang Lukas door één Duits persoonlijk voornaamwoord: “Lukas wohnt in Berlin.”','er','Lukas is één jongen. Gebruik er: hij.');
+woord('03',1,'voornaamwoorden','Vervang Tom und ich door één Duits persoonlijk voornaamwoord: “Tom und ich lernen Deutsch.”','wir','Tom en ik zijn samen wij: wir.');
+koppel('04',1,'voornaamwoorden','Koppel het Duitse voornaamwoord aan de Nederlandse betekenis.',[['ich','ik'],['du','jij'],['wir','wij']],'Ich = ik; du = jij; wir = wij.');
+woord('05',1,'sein-haben','Vul alleen de vorm van sein in: “Ich … zwölf Jahre alt.”','bin','Sein bij ich wordt bin: ich bin.');
+woord('06',1,'sein-haben','Vul alleen de vorm van sein in: “Du … mein Freund.”','bist','Sein bij du wordt bist: du bist.');
+woord('07',1,'sein-haben','Vul alleen de vorm van haben in: “Wir … heute Deutsch.”','haben','Haben bij wir is haben.');
+woord('08',1,'sein-haben','Vul alleen de vorm van haben in: “Er … einen Bruder.”','hat','Haben bij er wordt hat.');
+woord('09',1,'regelmatig','Vul alleen de werkwoordsvorm in: “Ich … Deutsch.” (lernen, tegenwoordige tijd)','lerne','Neem de stam lern en voeg bij ich -e toe: lerne.');
+woord('10',1,'regelmatig','Vul alleen de werkwoordsvorm in: “Wir … im Garten.” (spielen, tegenwoordige tijd)','spielen','Bij wir gebruik je spielen.');
+woord('11',1,'regelmatig','Vul alleen de werkwoordsvorm in: “Er … in Bonn.” (wohnen, tegenwoordige tijd)','wohnt','De stam is wohn. Bij er komt -t: wohnt.');
+woord('12',1,'lidwoorden','Vul alleen het bepaalde lidwoord in: “… Tisch” (de tafel, onderwerp van de zin).','der','Tisch is mannelijk. Als onderwerp krijgt het der: der Tisch.');
+woord('13',1,'lidwoorden','Vul alleen het bepaalde lidwoord in: “… Schule” (de school, onderwerp van de zin).','die','Schule is vrouwelijk: die Schule.');
+woord('14',1,'lidwoorden','Vul alleen het bepaalde lidwoord in: “… Buch” (het boek, onderwerp van de zin).','das','Buch is onzijdig: das Buch.');
+woord('15',1,'lidwoorden','Vul alleen het onbepaalde lidwoord in: “Das ist … Buch.” (een boek)','ein','Bij het onzijdige Buch is het hier ein: ein Buch.');
+woord('16',1,'woordenschat','Vertaal school naar het Duits. Schrijf alleen het zelfstandig naamwoord, met hoofdletter.','Schule','School is Schule. Duitse zelfstandige naamwoorden krijgen een hoofdletter.',true);
+woord('17',1,'woordenschat','Vertaal ontbijt naar het Duits. Schrijf alleen het zelfstandig naamwoord, met hoofdletter.','Frühstück','Ontbijt is Frühstück. Let op de hoofdletter en de ü.',true);
+koppel('18',1,'woordenschat','Koppel het Duitse woord aan de Nederlandse betekenis.',[['Vater','vader'],['Apfel','appel'],['Schwimmen','zwemmen (als hobby)']],'Vater is vader; Apfel is appel; Schwimmen noemt de hobby zwemmen.');
+volgorde('19',1,'zinsbouw','Maak een mededelende zin. Begin met Ich. Zet am Samstag vóór de sport.',['Ich','spiele','am Samstag','Fußball.'],'Ich spiele am Samstag Fußball. De persoonsvorm spiele staat op de tweede plaats.');
+volgorde('20',1,'zinsbouw','Maak een ja/nee-vraag. Begin met de persoonsvorm.',['Wohnst','du','in Berlin?'],'Wohnst du in Berlin? Een ja/nee-vraag begint hier met de persoonsvorm.');
+woord('21',2,'onregelmatig','Vul alleen de werkwoordsvorm in: “Er … ein Buch.” (lesen, tegenwoordige tijd)','liest','Bij er verandert lezen in het Duits: er liest.');
+woord('22',2,'onregelmatig','Vul alleen de werkwoordsvorm in: “Du … mit dem Bus.” (fahren, tegenwoordige tijd)','fährst','Bij du verandert a in ä: du fährst.');
+woord('23',2,'onregelmatig','Vul alleen de werkwoordsvorm in: “Du … den Hund.” (sehen, tegenwoordige tijd)','siehst','Bij du wordt sehen: du siehst.');
+woord('24',2,'modaal','Vul alleen de vorm van können in: “Ich … gut schwimmen.”','kann','Können bij ich wordt kann. Schwimmen blijft het hele werkwoord.');
+woord('25',2,'modaal','Vul alleen de vorm van müssen in: “Wir … Hausaufgaben machen.”','müssen','Bij wir gebruik je müssen, met ü.');
+woord('26',2,'modaal','Vul alleen de vorm van wollen in: “Sie … Fußball spielen.” (sie is één meisje)','will','Bij sie voor één persoon gebruik je will.');
+volgorde('27',2,'modaal','Maak een mededelende zin. Begin met Wir en zet heute direct na de persoonsvorm.',['Wir','wollen','heute','Fußball spielen.'],'Wir wollen heute Fußball spielen. Het modale werkwoord wollen is de persoonsvorm.');
+woord('28',2,'ontkenning','Vul één ontkennend woord in: “Ich habe … Geld.” (Ik heb geen geld.)','kein','Geen bij het onzijdige Geld wordt hier kein.');
+woord('29',2,'ontkenning','Vul één ontkennend woord in: “Ich komme heute …” (Ik kom vandaag niet.)','nicht','Niet wordt hier nicht. Je ontkent hier de handeling, niet een zelfstandig naamwoord met geen.');
+woord('30',2,'ontkenning','Vul één ontkennend woord in: “Ich habe … Schwester.” (Ik heb geen zus.)','keine','Schwester is vrouwelijk. Gebruik keine Schwester.');
+woord('31',2,'naamvallen','Vul het bepaalde lidwoord in: “… Hund schläft.” (De hond slaapt; Hund is mannelijk.)','der','De hond is onderwerp: eerste naamval, der Hund.');
+woord('32',2,'naamvallen','Vul het bepaalde lidwoord in: “Ich sehe … Hund.” (Ik zie de hond; Hund is mannelijk.)','den','De hond is lijdend voorwerp: vierde naamval, den Hund.');
+woord('33',2,'naamvallen','Vul het onbepaalde lidwoord in: “Ich esse … Apfel.” (Ik eet een appel; Apfel is mannelijk.)','einen','Een mannelijk lijdend voorwerp krijgt einen: einen Apfel.');
+woord('34',2,'naamvallen','Vul het onbepaalde lidwoord in: “Ich sehe … Katze.” (Ik zie een kat; Katze is vrouwelijk.)','eine','Bij een vrouwelijk lijdend voorwerp blijft het eine: eine Katze.');
+woord('35',2,'lidwoorden','Vul het Duitse woord voor mijn in: “Das ist … Bruder.”','mein','Bij het mannelijke Bruder is het hier mein Bruder.');
+woord('36',2,'woordenschat','Vertaal brood naar het Duits. Schrijf alleen het zelfstandig naamwoord, met hoofdletter.','Brot','Brood is Brot. Duitse zelfstandige naamwoorden krijgen een hoofdletter.',true);
+woord('37',2,'woordenschat','Vertaal vrije tijd naar het Duits. Schrijf alleen het zelfstandig naamwoord, met hoofdletter.','Freizeit','Vrije tijd is Freizeit: één woord, met een hoofdletter.',true);
+koppel('38',2,'naamvallen','Koppel de zin aan de ontbrekende vorm van het bepaalde lidwoord.',[['… Lehrer kommt. (mannelijk onderwerp)','der'],['Ich sehe … Lehrer. (mannelijk lijdend voorwerp)','den'],['… Kind spielt. (onzijdig onderwerp)','das']],'Mannelijk onderwerp: der. Mannelijk lijdend voorwerp: den. Onzijdig onderwerp: das.');
+keuze('39',2,'zinsbouw','Welke zin is een correcte ja/nee-vraag?',['Spielst du heute Tennis?','Du spielst heute Tennis.','Spielen du heute Tennis?','Heute du spielst Tennis?'],'Bij deze ja/nee-vraag staat de persoonsvorm vooraan: Spielst du …?');
+keuze('40',2,'naamvallen','Waarom staat er den in “Ich sehe den Lehrer”?',['Lehrer is mannelijk en lijdend voorwerp.','Elk mannelijk zelfstandig naamwoord krijgt altijd den.','Lehrer is hier het onderwerp.','Na ich staat altijd den.'],'Wie ziet? Ich. Wie zie ik? Den Lehrer. Het mannelijke lijdend voorwerp staat in de vierde naamval.','I');
+TOETSLAB.add({id:'duits-onderbouw',vak:'duits',titel:'Duits: grammatica en woordenschat',omschrijving:'Beginnend Duits voor TL klas 1–2. School, familie, hobby’s en eten; 20 vaste vragen per leerjaar.',jaren:[1,2],niveaus:['vmbo-gt'],jaarKeuze:true,
+leerdoelen:[['voornaamwoorden','Je kunt persoonlijke voornaamwoorden kiezen.'],['sein-haben','Je kunt sein en haben in de tegenwoordige tijd gebruiken.'],['regelmatig','Je kunt regelmatige werkwoorden vervoegen.'],['lidwoorden','Je kunt basislidwoorden en mein gebruiken.'],['woordenschat','Je kent woorden over school, familie, hobby’s en eten.'],['zinsbouw','Je kunt eenvoudige zinnen en vragen bouwen.'],['onregelmatig','Je kunt enkele onregelmatige werkwoorden vervoegen.'],['modaal','Je kunt modale werkwoorden gebruiken.'],['ontkenning','Je kunt nicht en kein gebruiken.'],['naamvallen','Je kunt eenvoudige onderwerpen en lijdende voorwerpen onderscheiden.']].map(([id,t])=>({id,t})),
+foutsoorten:Object.fromEntries([['voornaamwoorden','Persoonlijke voornaamwoorden','Bepaal wie je bedoelt en of het om één of meer personen gaat.'],['sein-haben','Sein en haben','Leer de vormen per persoon: ich bin, du bist, er ist; ich habe, du hast, er hat.'],['regelmatig','Regelmatige werkwoorden','Zoek het onderwerp en kies de uitgang bij de stam.'],['lidwoorden','Lidwoorden','Leer een zelfstandig naamwoord samen met der, die of das.'],['woordenschat','Woordenschat en spelling','Oefen de woorden in een korte zin. Let op hoofdletters en umlauten.'],['zinsbouw','Zinsbouw','In een mededelende zin staat de persoonsvorm op de tweede plaats; in een ja/nee-vraag vooraan.'],['onregelmatig','Onregelmatige werkwoorden','Let bij du en er/sie/es op veranderingen in de klinker.'],['modaal','Modale werkwoorden','Vervoeg het modale werkwoord; het andere werkwoord blijft een heel werkwoord.'],['ontkenning','Ontkenning','Gebruik kein voor geen bij een zelfstandig naamwoord en nicht waar je niet bedoelt.'],['naamvallen','Onderwerp en lijdend voorwerp','Zoek wie iets doet en wie of wat direct bij de handeling hoort. Mannelijk: der wordt den bij het lijdend voorwerp.']].map(([k,t,tip])=>[k,{t,tip}])),vragen});
+})();

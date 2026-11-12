@@ -1,0 +1,53 @@
+/* Eigen zinnen voor beginnend Frans. Accenten blijven onderdeel van spelling. */
+(()=>{
+'use strict';
+const vragen=[],tekens=['é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','œ'];
+const basis=(id,jaar,ld,type,q,uitleg,rtti='T1',p=1)=>({id:'fr'+id,jaren:[jaar],niv:['vmbo-gt'],ld,type,q,uitleg,rtti,p,ftag:ld,vaard:'kennen'});
+const woord=(id,jaar,ld,q,a,uitleg)=>vragen.push({...basis(id,jaar,ld,'woord',q,uitleg,ld==='woordenschat'?'R':'T1'),a:Array.isArray(a)?a:[a],exact:'taal',hoofdletters:false,taal:'fr',tekens});
+const keuze=(id,jaar,ld,q,opts,uitleg,rtti='T1')=>vragen.push({...basis(id,jaar,ld,'mc',q,uitleg,rtti),opts,a:0});
+const koppel=(id,jaar,ld,q,paren,uitleg)=>vragen.push({...basis(id,jaar,ld,'koppel',q,uitleg,['woordenschat','voornaamwoorden'].includes(ld)?'R':'T1',paren.length),paren});
+const volgorde=(id,jaar,ld,q,items,uitleg)=>vragen.push({...basis(id,jaar,ld,'volgorde',q,uitleg),items});
+woord('01',1,'voornaamwoorden','Vervang Marie door één Frans persoonlijk voornaamwoord: “Marie parle français.”','elle','Voor Marie gebruik je elle: zij.');
+woord('02',1,'voornaamwoorden','Vervang Luc door één Frans persoonlijk voornaamwoord: “Luc joue au football.”','il','Voor Luc gebruik je il: hij.');
+woord('03',1,'voornaamwoorden','Vervang Marc et moi door één Frans persoonlijk voornaamwoord: “Marc et moi habitons à Lyon.”','nous','Marc en ik zijn samen wij: nous.');
+koppel('04',1,'voornaamwoorden','Koppel het Franse voornaamwoord aan de Nederlandse betekenis.',[['je','ik'],['tu','jij'],['nous','wij']],'Je = ik; tu = jij; nous = wij.');
+woord('05',1,'etre-avoir','Vul alleen de vorm van être in: “Je … à la maison.”','suis','Être bij je wordt suis: je suis.');
+woord('06',1,'etre-avoir','Vul alleen de vorm van être in: “Tu … mon ami.”','es','Être bij tu wordt es: tu es.');
+woord('07',1,'etre-avoir','Vul alleen de vorm van avoir in: “Nous … un chien.”','avons','Avoir bij nous wordt avons.');
+woord('08',1,'etre-avoir','Vul alleen de vorm van avoir in: “Elle … douze ans.”','a','Avoir bij elle wordt a, zonder accent. In het Frans heb je twaalf jaar.');
+woord('09',1,'er-werkwoorden','Vul alleen de werkwoordsvorm in: “Je … français.” (parler, tegenwoordige tijd)','parle','Neem parl en voeg bij je -e toe: parle.');
+woord('10',1,'er-werkwoorden','Vul alleen de werkwoordsvorm in: “Tu … au tennis.” (jouer, tegenwoordige tijd)','joues','Neem jou en voeg bij tu -es toe: joues.');
+woord('11',1,'er-werkwoorden','Vul alleen de werkwoordsvorm in: “Nous … à Lille.” (habiter, tegenwoordige tijd)','habitons','Neem habit en voeg bij nous -ons toe: habitons.');
+woord('12',1,'lidwoorden','Vul alleen het bepaalde lidwoord in: “… livre” (het boek; livre is mannelijk enkelvoud).','le','Bij een mannelijk woord dat met deze medeklinker begint, hoort le: le livre.');
+woord('13',1,'lidwoorden','Vul alleen het bepaalde lidwoord in: “… table” (de tafel; table is vrouwelijk enkelvoud).','la','Table is vrouwelijk: la table.');
+woord('14',1,'lidwoorden','Vul alleen het onbepaalde lidwoord in: “… cahier” (een schrift; cahier is mannelijk).','un','Een mannelijk woord krijgt un: un cahier.');
+woord('15',1,'lidwoorden','Vul alleen het onbepaalde lidwoord in: “… sœur” (een zus; sœur is vrouwelijk).','une','Een vrouwelijk woord krijgt une: une sœur.');
+woord('16',1,'meervoud','Maak het meervoud van “un livre”. Schrijf lidwoord én zelfstandig naamwoord.','des livres','Un wordt des en livre krijgt een s: des livres.');
+woord('17',1,'meervoud','Maak het meervoud van “le chat”. Schrijf lidwoord én zelfstandig naamwoord.','les chats','Le wordt les en chat krijgt een s: les chats.');
+woord('18',1,'woordenschat','Vertaal school naar het Frans. Schrijf alleen het zelfstandig naamwoord, zonder lidwoord.','école','School is école. Het accent op de eerste é hoort bij de spelling.');
+woord('19',1,'woordenschat','Vertaal broer naar het Frans. Schrijf alleen het zelfstandig naamwoord, zonder lidwoord.','frère','Broer is frère. Let op het accent grave: è.');
+koppel('20',1,'woordenschat','Koppel het Franse woord aan de Nederlandse betekenis.',[['père','vader'],['manger','eten (werkwoord)'],['football','voetbal']],'Père is vader; manger is het werkwoord eten; football is voetbal.');
+woord('21',2,'aller-faire','Vul alleen de vorm van aller in: “Je … à Paris.”','vais','Aller bij je wordt vais.');
+woord('22',2,'aller-faire','Vul alleen de vorm van aller in: “Tu … à vélo.”','vas','Aller bij tu wordt vas.');
+woord('23',2,'aller-faire','Vul alleen de vorm van faire in: “Nous … nos devoirs.”','faisons','Faire bij nous wordt faisons.');
+woord('24',2,'aller-faire','Vul alleen de vorm van faire in: “Vous … du sport.”','faites','Faire bij vous wordt faites, niet faisez.');
+woord('25',2,'bijvoeglijk','Vul de passende vorm van petit in: “une … maison”.','petite','Maison is vrouwelijk enkelvoud. Petit krijgt een e: petite.');
+woord('26',2,'bijvoeglijk','Vul de passende vorm van grand in: “des garçons …”.','grands','Garçons is mannelijk meervoud. Grand krijgt een s: grands.');
+woord('27',2,'bijvoeglijk','Vul de passende vorm van petit in: “des … filles”.','petites','Filles is vrouwelijk meervoud. Petit krijgt -es: petites.');
+volgorde('28',2,'bijvoeglijk','Maak een mededelende zin. Begin met Marie en zet de kleur direct achter het zelfstandig naamwoord.',['Marie','porte','une robe','rouge.'],'Marie porte une robe rouge. De kleur rouge staat hier achter robe.');
+woord('29',2,'ontkenning-vragen','Vul alleen het ontbrekende ontkenningswoord in: “Je … parle pas allemand.”','ne','In deze geschreven ontkenning staan ne en pas om de persoonsvorm: ne parle pas.');
+woord('30',2,'ontkenning-vragen','Vervang de puntjes door twee woorden met een apostrof: “Je … pas le lait.” Gebruik aimer in de tegenwoordige tijd en maak de zin ontkennend.',"n'aime","Vóór de klinker van aime wordt ne verkort tot n’. Je n’aime pas le lait.");
+volgorde('31',2,'ontkenning-vragen','Maak een volledige geschreven ontkenning. Begin met Nous.',['Nous','ne','jouons','pas.'],'Nous ne jouons pas. Ne staat vóór de persoonsvorm en pas erachter.');
+volgorde('32',2,'ontkenning-vragen','Maak een vraag die begint met Est-ce que.',['Est-ce que','tu','aimes','le sport ?'],'Est-ce que tu aimes le sport ? Na Est-ce que blijft de volgorde onderwerp + persoonsvorm.');
+woord('33',2,'bezittelijk','Vul alleen het Franse woord voor mijn in: “C’est … livre.” (livre is mannelijk enkelvoud)','mon','Bij het mannelijke livre hoort mon. Het geslacht van het boek bepaalt de vorm.');
+woord('34',2,'bezittelijk','Vul alleen het Franse woord voor mijn in: “C’est … sœur.” (sœur is vrouwelijk enkelvoud)','ma','Bij het vrouwelijke sœur hoort ma.');
+woord('35',2,'bezittelijk','Vul alleen het Franse woord voor mijn in: “Ce sont … amis.” (amis is meervoud)','mes','Bij meervoud gebruik je mes: mes amis.');
+woord('36',2,'futur-proche','Vul alleen de vorm van aller in: “Ce soir, je … jouer au tennis.”','vais','De futur proche is een vorm van aller + het hele werkwoord: je vais jouer.');
+woord('37',2,'futur-proche','Vul alleen de vorm van aller in: “Demain, nous … visiter Paris.”','allons','Bij nous gebruik je allons: nous allons visiter.');
+woord('38',2,'woordenschat','Vertaal kantine (op school) naar het Frans. Schrijf alleen het zelfstandig naamwoord, zonder lidwoord.',['cantine','réfectoire'],'Cantine is de gewone vertaling. Réfectoire, de eetzaal op school, rekenen we hier ook goed.');
+woord('39',2,'woordenschat','Vertaal vrije tijd naar het Frans. Schrijf zonder lidwoord.',['temps libre','loisirs'],'Temps libre betekent vrije tijd. Loisirs is in deze context ook een passende vertaling.');
+keuze('40',2,'futur-proche','Wat zegt “Ce soir, je vais préparer le dîner” over het eten?',['De spreker gaat vanavond het avondeten klaarmaken.','De spreker heeft gisteren het avondeten klaargemaakt.','De spreker maakt nooit eten klaar.','De spreker gaat naar een restaurant.'],'Vais préparer is futur proche: gaat klaarmaken. Ce soir betekent vanavond.','T2');
+TOETSLAB.add({id:'frans-onderbouw',vak:'frans',titel:'Frans: grammatica en woordenschat',omschrijving:'Beginnend Frans voor TL klas 1–2. School, familie, hobby’s en eten; 20 vaste vragen per leerjaar.',jaren:[1,2],niveaus:['vmbo-gt'],jaarKeuze:true,
+leerdoelen:[['voornaamwoorden','Je kunt persoonlijke voornaamwoorden kiezen.'],['etre-avoir','Je kunt être en avoir in de tegenwoordige tijd gebruiken.'],['er-werkwoorden','Je kunt regelmatige werkwoorden op -er vervoegen.'],['lidwoorden','Je kunt bepaalde en onbepaalde lidwoorden gebruiken.'],['meervoud','Je kunt eenvoudige meervouden maken.'],['woordenschat','Je kent woorden over school, familie, hobby’s en eten.'],['aller-faire','Je kunt aller en faire in de tegenwoordige tijd gebruiken.'],['bijvoeglijk','Je kunt bijvoeglijke naamwoorden aanpassen.'],['ontkenning-vragen','Je kunt geschreven ontkenningen en vragen maken.'],['bezittelijk','Je kunt mon, ma en mes gebruiken.'],['futur-proche','Je kunt de futur proche vormen en begrijpen.']].map(([id,t])=>({id,t})),
+foutsoorten:Object.fromEntries([['voornaamwoorden','Persoonlijke voornaamwoorden','Zoek wie je bedoelt: il, elle, nous of een andere persoon.'],['etre-avoir','Être en avoir','Leer de vormen met het onderwerp: je suis, tu es; j’ai, tu as.'],['er-werkwoorden','Werkwoorden op -er','Neem de stam en kies de uitgang bij je, tu, il/elle of nous.'],['lidwoorden','Lidwoorden','Leer een zelfstandig naamwoord samen met zijn lidwoord. Let op mannelijk, vrouwelijk en meervoud.'],['meervoud','Meervoud','Controleer het lidwoord én de uitgang van het zelfstandig naamwoord.'],['woordenschat','Woordenschat en accenten','Oefen woorden in korte zinnen. Schrijf het juiste accent mee.'],['aller-faire','Aller en faire','Leer de onregelmatige vormen per persoon.'],['bijvoeglijk','Bijvoeglijke naamwoorden','Kijk naar het geslacht en aantal van het zelfstandig naamwoord.'],['ontkenning-vragen','Ontkenningen en vragen','Schrijf in een volledige ontkenning ne … pas. Let op n’ vóór een klinker.'],['bezittelijk','Bezittelijke voornaamwoorden','Mon, ma en mes passen zich aan aan het bezit, niet aan de bezitter.'],['futur-proche','Futur proche','Vervoeg aller en zet daarna het hele werkwoord.']].map(([k,t,tip])=>[k,{t,tip}])),vragen});
+})();
