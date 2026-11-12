@@ -1,0 +1,906 @@
+{
+  "sourceCommit": "7cb40347",
+  "version": "2.8.0",
+  "traces": [
+    {
+      "skillId": "a.mul",
+      "profile": "strong",
+      "sha256": "78809076afac16e42b82056e39924a1728d183526f39d4a5cba4d007f95cd456"
+    },
+    {
+      "skillId": "a.mul",
+      "profile": "helped",
+      "sha256": "ab685e1c02295340bcfcc7bd9ac7db7137bac13dc7a116fedb120066a244f3d5"
+    },
+    {
+      "skillId": "a.mul",
+      "profile": "relearn",
+      "sha256": "f5b2f5770f5a899a9d35f8f12f5df24f97d3620b886955a97e852b6d14bfd3d6"
+    },
+    {
+      "skillId": "a.divide",
+      "profile": "strong",
+      "sha256": "eb68b8789694fbc1591ed6e5eeadad118b77f46463538c9f9a39ee8b3c94bdb8"
+    },
+    {
+      "skillId": "a.divide",
+      "profile": "helped",
+      "sha256": "b1185c023e6638d195cdb3236f9088ca6a9c0a3cf1923d87d16eb53c65eee999"
+    },
+    {
+      "skillId": "a.divide",
+      "profile": "relearn",
+      "sha256": "fc15e3045fe62cf15933831552709b5f3b93472af3ef88921b643e2a557bcf5e"
+    },
+    {
+      "skillId": "a.missing",
+      "profile": "strong",
+      "sha256": "574d645663716eaeedc679a853d8b56c11ae2048d89bd57cbbb2913760b3b3de"
+    },
+    {
+      "skillId": "a.missing",
+      "profile": "helped",
+      "sha256": "b0f6b8d1c722102f6e4b21a7c9035a55ee1708ad2d573697231f036b4511339a"
+    },
+    {
+      "skillId": "a.missing",
+      "profile": "relearn",
+      "sha256": "cb8e7f12fd5dc56af95c616cfa34af6bc2e936de4f7f68e799bf18f5d48c3246"
+    },
+    {
+      "skillId": "a.remainder",
+      "profile": "strong",
+      "sha256": "a1b4ac33830cac4fc511d2aecc750a0d8c638da8870706da4a296027b06ddc11"
+    },
+    {
+      "skillId": "a.remainder",
+      "profile": "helped",
+      "sha256": "7b7375288f11f4cf94d3b0a0b849614a646da4d23ff2c7577bb7e0425ef1bc4e"
+    },
+    {
+      "skillId": "a.remainder",
+      "profile": "relearn",
+      "sha256": "cacc76f16b8fb0a52b07cfb163a2173dc06439abae6fc6b86b9ad2336834ae55"
+    },
+    {
+      "skillId": "a.context",
+      "profile": "strong",
+      "sha256": "7118dfa6db87de23c9947420a57504da8fcc0f5f6d1948268bc5e32a28552d19"
+    },
+    {
+      "skillId": "a.context",
+      "profile": "helped",
+      "sha256": "5321d0d518ea430ac1d07240ddd4e1e8345542ed35b6978aef26484095a57079"
+    },
+    {
+      "skillId": "a.context",
+      "profile": "relearn",
+      "sha256": "5fb90a526b3954a14ecab100ef4bf8bc92dae5b4a1e7673242fd632c41b5cfee"
+    },
+    {
+      "skillId": "a.order",
+      "profile": "strong",
+      "sha256": "f19a573ad7a504fb85b9dc4294b246edc412f5f220664b99c738dbcdb5f74393"
+    },
+    {
+      "skillId": "a.order",
+      "profile": "helped",
+      "sha256": "9e7119664e32af063fbfb97b753c5fe5b1952ecd78bd5d2fc3b2e03642d30a89"
+    },
+    {
+      "skillId": "a.order",
+      "profile": "relearn",
+      "sha256": "bdad24a362177cf529ae72cb4bc08cb3ff4c08c31b92fce5d4d00d4aa6a98aae"
+    },
+    {
+      "skillId": "b.recognize",
+      "profile": "strong",
+      "sha256": "0e05e62482de202070bfaccbffb90aa515533ea2452c215e3726ebcf5699cdeb"
+    },
+    {
+      "skillId": "b.recognize",
+      "profile": "helped",
+      "sha256": "1992f4024b875cc11d7930edee210b613a23345a03efb6add0d837ca7843411d"
+    },
+    {
+      "skillId": "b.recognize",
+      "profile": "relearn",
+      "sha256": "e5e2843d0e5e7466b29863cbd54ae4646299369a56846ffef05be38f1c809055"
+    },
+    {
+      "skillId": "b.equivalent",
+      "profile": "strong",
+      "sha256": "ce30f28b90a49121513e100f3d617e92b451e435a20dee98314749f34cc770fc"
+    },
+    {
+      "skillId": "b.equivalent",
+      "profile": "helped",
+      "sha256": "306a5962210d1b2cf055095ef2550f69dd2e5a5fff1f8b1df38c2f369bfeb7b2"
+    },
+    {
+      "skillId": "b.equivalent",
+      "profile": "relearn",
+      "sha256": "3621e7da58cb8e3047db8033c8191cb0cbfbc495298fae2d367440abf89cc8b6"
+    },
+    {
+      "skillId": "b.simplify",
+      "profile": "strong",
+      "sha256": "2b15b563ff266a37fa35f580c82270fb5cd0610f25652ee3c640763ff09eddde"
+    },
+    {
+      "skillId": "b.simplify",
+      "profile": "helped",
+      "sha256": "b42fbebba9c4099e321f9fc5a7e3456e628db5f3e063c6f50f4abe81e0a3d7ea"
+    },
+    {
+      "skillId": "b.simplify",
+      "profile": "relearn",
+      "sha256": "c27b8a726f40188e124e4c868865edc40532b504f80eaa5106ecb9ab01128074"
+    },
+    {
+      "skillId": "b.compare",
+      "profile": "strong",
+      "sha256": "e5ca3b6ca7262211810491c023cba7349db7d6e972a5f86f11a91fbe9c54fd7f"
+    },
+    {
+      "skillId": "b.compare",
+      "profile": "helped",
+      "sha256": "b78f05cf8ab8d97c420361fe1c4a1b52b94c4b2e330f2b3cd4250f7ecc0cceed"
+    },
+    {
+      "skillId": "b.compare",
+      "profile": "relearn",
+      "sha256": "7b73b17e4c5dfe2f9f05ba6c267b997f28bcb86d70e683c016a70d5590e342c1"
+    },
+    {
+      "skillId": "b.order",
+      "profile": "strong",
+      "sha256": "686bb226a825cb8ca46ccde7f06fa420e67b5422ef2bbdfd6dca329a7519dfe4"
+    },
+    {
+      "skillId": "b.order",
+      "profile": "helped",
+      "sha256": "c0ebb092bb04bea0764ed08b14c553400fde96d3290dfd8c92935e0cde9f0b66"
+    },
+    {
+      "skillId": "b.order",
+      "profile": "relearn",
+      "sha256": "479dfe2ffe6390b0bd5f37c97c3ac22f8cc4d7cd345d936afd24c8e638bf3cea"
+    },
+    {
+      "skillId": "b.add",
+      "profile": "strong",
+      "sha256": "7c2d5555e3baca3cfb643a2a5eb4afb4883d36ab8e071af077d8dacfc58187da"
+    },
+    {
+      "skillId": "b.add",
+      "profile": "helped",
+      "sha256": "e37b38aff4eb47bace52c85ebf129e690952f57796ff8a31de3e4d74e18a756f"
+    },
+    {
+      "skillId": "b.add",
+      "profile": "relearn",
+      "sha256": "979c99a551aba5727d430f4b69b23617171082321a8b25559caee4afc556b053"
+    },
+    {
+      "skillId": "b.subtract",
+      "profile": "strong",
+      "sha256": "adb149e2aa56ef432c714a6da793801811f307b812d28105ed58daecc09fc9c3"
+    },
+    {
+      "skillId": "b.subtract",
+      "profile": "helped",
+      "sha256": "0036f7d20e82f0a5b6bd5a237eca1abcc916247d65a56df36ee2f58531b6a1a7"
+    },
+    {
+      "skillId": "b.subtract",
+      "profile": "relearn",
+      "sha256": "e34c7e57c1d9c945d3cc6d9d266aa357f3f6c963bc8f890d5245e64a0571de62"
+    },
+    {
+      "skillId": "b.quantity",
+      "profile": "strong",
+      "sha256": "c10fb620e9c91a324ecc91cceafb4dd7354e63e07f66638bd777a4e14c617789"
+    },
+    {
+      "skillId": "b.quantity",
+      "profile": "helped",
+      "sha256": "1c5c4a045573201263437d57bfebce37b1fb6e61b0183013a54f3af0c539c550"
+    },
+    {
+      "skillId": "b.quantity",
+      "profile": "relearn",
+      "sha256": "c60630e6e15ebdb1b637d6d8f986625ba0ec7378923e60d444233752af79a016"
+    },
+    {
+      "skillId": "c.read",
+      "profile": "strong",
+      "sha256": "f7c5cf352376de6a5895cb0d466dded4ba9df65cbaafa8459ae0d1840fcbfc32"
+    },
+    {
+      "skillId": "c.read",
+      "profile": "helped",
+      "sha256": "8f9b0a6f95b3b1598caeeb4bfc184d78dfa9e9ad40123d03dd80904b7bd8656b"
+    },
+    {
+      "skillId": "c.read",
+      "profile": "relearn",
+      "sha256": "7ad4fc949b1ec0f09a6ce47be0c32021b657e3ebaf8a0881c66fe16578f6d406"
+    },
+    {
+      "skillId": "c.fill",
+      "profile": "strong",
+      "sha256": "892b5a2dc49c12dc6dc7412e6a0a6bdf333b7e9826b4869843df41f8de6d3be3"
+    },
+    {
+      "skillId": "c.fill",
+      "profile": "helped",
+      "sha256": "eee86b3568a329010172fc14746e3fb6ffa38609842c783d0ee9ad617e86438d"
+    },
+    {
+      "skillId": "c.fill",
+      "profile": "relearn",
+      "sha256": "1424a247d7c9b222ea5f7fcf291d1937a0251963798219b03d63e7e7caf003cd"
+    },
+    {
+      "skillId": "c.point",
+      "profile": "strong",
+      "sha256": "eec643ddad83e3f76b5ac152b4eacba0339e480ce59b6ef34db5e47c5d0c8a85"
+    },
+    {
+      "skillId": "c.point",
+      "profile": "helped",
+      "sha256": "ded20289fdde057f2d5555c4786b9cecefbc7c88be4cde9f55d36f75e1901900"
+    },
+    {
+      "skillId": "c.point",
+      "profile": "relearn",
+      "sha256": "987e3361f9351dd1bce7bf142f77b64520b46c9b1ca0295d58b70ee56fa18455"
+    },
+    {
+      "skillId": "c.formula",
+      "profile": "strong",
+      "sha256": "937d992ecadee12718239530fa402c4f05ee54bedbce35297fb18296811b9374"
+    },
+    {
+      "skillId": "c.formula",
+      "profile": "helped",
+      "sha256": "3fdeb3d2d3df4bb4ca4537c367b22cce3a3feeee4a72c26569277ea1aa810741"
+    },
+    {
+      "skillId": "c.formula",
+      "profile": "relearn",
+      "sha256": "636f2cf0dbc36a94cb18a36b7c37e66310005114b9220da8868372097321f8a8"
+    },
+    {
+      "skillId": "c.graph",
+      "profile": "strong",
+      "sha256": "524a8d2a2958d35f6040e902f3ce9eb1c8033054c9865da0c4ebdcfd54085a7f"
+    },
+    {
+      "skillId": "c.graph",
+      "profile": "helped",
+      "sha256": "a91d1f44f5d3f3de674955b3306eb5e3a74f87283936b15e6eb2b28558f82868"
+    },
+    {
+      "skillId": "c.graph",
+      "profile": "relearn",
+      "sha256": "5f494165247b7e3bbc75e19ac88c375ca644ca315cd7d5187a03c6aed241a8b8"
+    },
+    {
+      "skillId": "c.interpret",
+      "profile": "strong",
+      "sha256": "fc12a681ef6adc5a72362d1c209e2bf22eef2573b80a56d7531369a80be5dc29"
+    },
+    {
+      "skillId": "c.interpret",
+      "profile": "helped",
+      "sha256": "156760207c2b030a6201dcdb2e873be5bb9aeb901ea1736c189582a002c92af0"
+    },
+    {
+      "skillId": "c.interpret",
+      "profile": "relearn",
+      "sha256": "9ac3564b1072f5d0b9aa4d37737bce49c63b21602a6035c5f838d43a7a18c13f"
+    },
+    {
+      "skillId": "rk.g.003",
+      "profile": "strong",
+      "sha256": "a13b4429739d6ad926996d408b73fa1d4d37ab563c00ddc9c6abe033eeed23e9"
+    },
+    {
+      "skillId": "rk.g.003",
+      "profile": "helped",
+      "sha256": "1cf480b1fe54ac6b3c5c86a245e80e3eea5378f41db0def929561605b9261703"
+    },
+    {
+      "skillId": "rk.g.003",
+      "profile": "relearn",
+      "sha256": "28d762a05c9074a98969f881e01f27b81d9e656a22611e258bd33f1701657017"
+    },
+    {
+      "skillId": "rk.g.004",
+      "profile": "strong",
+      "sha256": "7417fbefb407d8972dd503a90dec282c4f9f874bba2e12c5550ad75d3b170942"
+    },
+    {
+      "skillId": "rk.g.004",
+      "profile": "helped",
+      "sha256": "e74ec27043ecd67309d2ea92fd7e56134a0f4473d6bb458401f25b1914faffb9"
+    },
+    {
+      "skillId": "rk.g.004",
+      "profile": "relearn",
+      "sha256": "61be1bae24c13f95fe23e2f45f1fb224d5fac22240c7246cf79825afc839c386"
+    },
+    {
+      "skillId": "rk.g.006",
+      "profile": "strong",
+      "sha256": "39a07eb55e3c5f15207da42656aa9bba2513d869ccb9bbbe379abddb36de7a1d"
+    },
+    {
+      "skillId": "rk.g.006",
+      "profile": "helped",
+      "sha256": "5ddb4b43dad0e64a2ef6799d4132f2d6f0e4f5c4a891c5330384a87004c92f63"
+    },
+    {
+      "skillId": "rk.g.006",
+      "profile": "relearn",
+      "sha256": "94d77db56222ea4b04f39b26b59e29842ef44eef68b8748dfd24c12f15b7ea19"
+    },
+    {
+      "skillId": "rk.g.007",
+      "profile": "strong",
+      "sha256": "403d7abea86ebae8ca3f72de7d6aaabf034d1e025b3f897061e2effa561b68c9"
+    },
+    {
+      "skillId": "rk.g.007",
+      "profile": "helped",
+      "sha256": "ef535ac20f31717a61667dcf315f8b61ffbc8297f0c4cf6de8d727ae4515cd96"
+    },
+    {
+      "skillId": "rk.g.007",
+      "profile": "relearn",
+      "sha256": "197819db14d98ccab3bdb6080e409acd51953d43a2361a39c02515fdfdf66424"
+    },
+    {
+      "skillId": "rk.g.008",
+      "profile": "strong",
+      "sha256": "0e5116f9cdcf34a005501f58f3ac93b168e45d2aefbb2df73d90835f59889c8e"
+    },
+    {
+      "skillId": "rk.g.008",
+      "profile": "helped",
+      "sha256": "70e709f10583c4d7d03563ccdf273f439dcbed28a7cfa965101d3ec274357fb0"
+    },
+    {
+      "skillId": "rk.g.008",
+      "profile": "relearn",
+      "sha256": "88a9365d8ed3aa594a727de33a9657e46cabb234c2e2c9d6b4e1698d43139617"
+    },
+    {
+      "skillId": "rk.g.009",
+      "profile": "strong",
+      "sha256": "13aa48344bbd4cf0b1c438db81428f26203cbd6ef8627015d92b4226a8c335f3"
+    },
+    {
+      "skillId": "rk.g.009",
+      "profile": "helped",
+      "sha256": "caa8940a00af1d71106bbf3f80349b53cdc1e5a532b0f264df5a8cdf48124621"
+    },
+    {
+      "skillId": "rk.g.009",
+      "profile": "relearn",
+      "sha256": "7138d5b52c149f259457675c0b7b10a3d86ac89cc084ad8dcf00b23b5733202f"
+    },
+    {
+      "skillId": "rk.g.002",
+      "profile": "strong",
+      "sha256": "1c95f0f7a15ba1b2027dda01ac3c484fd1567c4f3be8d7616f4d703b1a69eb85"
+    },
+    {
+      "skillId": "rk.g.002",
+      "profile": "helped",
+      "sha256": "21beb661adc40e84eaae1622dc58899f08da1b52feed3b504a5319d39e8574dd"
+    },
+    {
+      "skillId": "rk.g.002",
+      "profile": "relearn",
+      "sha256": "138933a2b95ac549e834a5552c78f7208062f6443d4494daf949df03a658df42"
+    },
+    {
+      "skillId": "rk.g.005",
+      "profile": "strong",
+      "sha256": "9aedc4385130d503458cfe2e3b73890121aa2f98c661171258f606b2d2688b8a"
+    },
+    {
+      "skillId": "rk.g.005",
+      "profile": "helped",
+      "sha256": "1e65f2a3561b399aed7f7c9b2b44e08213f1585c0903fa994270aeeaa05429a5"
+    },
+    {
+      "skillId": "rk.g.005",
+      "profile": "relearn",
+      "sha256": "26a9bb863272fdeb4db08938bb4cdac2226fdd1ac8dd216896ec5052ce0d9210"
+    },
+    {
+      "skillId": "rk.g.036",
+      "profile": "strong",
+      "sha256": "bc06055e24205ffd213bcec7178987de8828fd6b4391aed369a215202faa5537"
+    },
+    {
+      "skillId": "rk.g.036",
+      "profile": "helped",
+      "sha256": "971f499f7748e43b2e1f1135c2c45572fe8c5bf5742a6363db553ecb8402cc46"
+    },
+    {
+      "skillId": "rk.g.036",
+      "profile": "relearn",
+      "sha256": "1f9891dccd3d5bbbed467e7d1015a8333adc562d2c2df08f01c1a0b8534f5b03"
+    },
+    {
+      "skillId": "rk.g.037",
+      "profile": "strong",
+      "sha256": "ec9cf07a504b59120a7683d32d4d61bf5eee3e02dc37c262f12b4b8ad462c9a5"
+    },
+    {
+      "skillId": "rk.g.037",
+      "profile": "helped",
+      "sha256": "89854ff3d1e095cd6fe23c2850a8264bc6ed5a97dbb722e22d65bd0b692698c6"
+    },
+    {
+      "skillId": "rk.g.037",
+      "profile": "relearn",
+      "sha256": "318bde17a293d3ad630beb8a7be59bd4d7fefeb63a56e60b2464e7a239839a41"
+    },
+    {
+      "skillId": "rk.g.038",
+      "profile": "strong",
+      "sha256": "511d9a7f197ac57fad9764d7603480ed3f8a3706a1c38bec370e4ce6f512b3ee"
+    },
+    {
+      "skillId": "rk.g.038",
+      "profile": "helped",
+      "sha256": "c26b58c3cb6317e791625bd4f834727a42958f0a8d240a21ad37f30e55d1fe2c"
+    },
+    {
+      "skillId": "rk.g.038",
+      "profile": "relearn",
+      "sha256": "ddb9ab1a1481aef7d5dc0412c141fbf84812b24a3edbf74eb2cff6727e502d71"
+    },
+    {
+      "skillId": "rk.g.039",
+      "profile": "strong",
+      "sha256": "e5e381ee3fc2a1c859c3a68fa9cbb1198c99d09b5c376d7cb97a8370108d9761"
+    },
+    {
+      "skillId": "rk.g.039",
+      "profile": "helped",
+      "sha256": "de547f241820a7d8dbbdd3933fd8649e5dd6ef85609be483b9ae87eb60c6b0de"
+    },
+    {
+      "skillId": "rk.g.039",
+      "profile": "relearn",
+      "sha256": "57c5f172312825d9d18fd428580a1babb639ff96d905083e0491b1830e455b64"
+    },
+    {
+      "skillId": "rk.g.042",
+      "profile": "strong",
+      "sha256": "d5544ffa3545d4d6b0268d602966067ccf9eb68092be3c6f8594e8f5a8e68470"
+    },
+    {
+      "skillId": "rk.g.042",
+      "profile": "helped",
+      "sha256": "ab361ac131ed89b272f1342b8ebb714a888fa63dd044ef349d3b8ae187a0c5d3"
+    },
+    {
+      "skillId": "rk.g.042",
+      "profile": "relearn",
+      "sha256": "b1c47380cd292e7af2bae7532782b378fe46d182b29c6875672965489bd0af8f"
+    },
+    {
+      "skillId": "rk.g.040",
+      "profile": "strong",
+      "sha256": "7b255b9d9c9859a047f578e2f6bd98698e50cab7915f6ea48f7c09cdc9235178"
+    },
+    {
+      "skillId": "rk.g.040",
+      "profile": "helped",
+      "sha256": "867442c333e6eb5bd19fb4490af018b212b28bcffed66120ad82c4623fba448e"
+    },
+    {
+      "skillId": "rk.g.040",
+      "profile": "relearn",
+      "sha256": "1f25f19cd8070745d1f738a8017fd6634d951989f54115a3769d465ccf51586a"
+    },
+    {
+      "skillId": "rk.g.041",
+      "profile": "strong",
+      "sha256": "c79e4c5d6194b8daf9f8dcfd62c845d7c09465f354dda3bc06a9684ee06efa20"
+    },
+    {
+      "skillId": "rk.g.041",
+      "profile": "helped",
+      "sha256": "6b44e1597cac5a100c88f6714985ea60945f3c166d4ff7a8bb5871905ab7d558"
+    },
+    {
+      "skillId": "rk.g.041",
+      "profile": "relearn",
+      "sha256": "c6d19e846e7c859265922da1b43436e899c70a6e18437785634b50cd01eb0642"
+    },
+    {
+      "skillId": "rk.g.043",
+      "profile": "strong",
+      "sha256": "388b2777bda023a713f677864801ca1157c22c1eba5e44c8201643571b7acc61"
+    },
+    {
+      "skillId": "rk.g.043",
+      "profile": "helped",
+      "sha256": "4f8394776b3b65d6cddfb9af5d44655118600aeb8e756dbcfbd6d94355856d57"
+    },
+    {
+      "skillId": "rk.g.043",
+      "profile": "relearn",
+      "sha256": "2e17ca3e8b6ec8c25a37ea5c3d4a0866f74e0f56b28bb7278bd8e1a0cd078af2"
+    },
+    {
+      "skillId": "rk.v.001",
+      "profile": "strong",
+      "sha256": "0ba4e371d4abf1863664364f504762c35fb4252c626207311eee300422a9a8a2"
+    },
+    {
+      "skillId": "rk.v.001",
+      "profile": "helped",
+      "sha256": "e76a3c96c557dd03c6a411aaae1ae8ec0c35ce5de5c5b6232cede392b59fd526"
+    },
+    {
+      "skillId": "rk.v.001",
+      "profile": "relearn",
+      "sha256": "c834b57af717d7eb8bb7dc4df3b2248b6ce65210776d59aacf1e99ffe08cbb0f"
+    },
+    {
+      "skillId": "rk.v.002",
+      "profile": "strong",
+      "sha256": "96cdab707fc63a90fb0b723b4bc88f98804738dc638b7ab736be03c8cdab813b"
+    },
+    {
+      "skillId": "rk.v.002",
+      "profile": "helped",
+      "sha256": "245422dfad7b3da3ddaafbf436c1ded085ac80175b42e914da1c6b2329c0ef05"
+    },
+    {
+      "skillId": "rk.v.002",
+      "profile": "relearn",
+      "sha256": "350856b799aa009f931ca0cd84501f61cd79d2e651d4d1d320a5ac3c2b2aea43"
+    },
+    {
+      "skillId": "rk.v.003",
+      "profile": "strong",
+      "sha256": "5a49da92a554857cb53150e683f151074d7e5c5e3c7fc791eec08a6a403747df"
+    },
+    {
+      "skillId": "rk.v.003",
+      "profile": "helped",
+      "sha256": "132b60970313b8493c3f46ba16830066655fee22068d7329628c675c792085bc"
+    },
+    {
+      "skillId": "rk.v.003",
+      "profile": "relearn",
+      "sha256": "c4218d788521a405f75d2b17a9a92c4c6804354ac352bd7fec95b1bb21e3a11b"
+    },
+    {
+      "skillId": "rk.v.004",
+      "profile": "strong",
+      "sha256": "1f9ab71b806e789407daa5bd4f2a0774d41857031e841c6d4483226de72a8fd5"
+    },
+    {
+      "skillId": "rk.v.004",
+      "profile": "helped",
+      "sha256": "854f42090695b2c1047112275ad9aec4786b04361ff6b8f6e4f652a57fcac805"
+    },
+    {
+      "skillId": "rk.v.004",
+      "profile": "relearn",
+      "sha256": "1b9586278e0181079a1d02f1989de2adaffe4351a67095459f604b4ed48081e2"
+    },
+    {
+      "skillId": "rk.v.005",
+      "profile": "strong",
+      "sha256": "d87368a6cf854f3479d366e175054c57d1a33eb35ba66743cc39bd3ad93524dc"
+    },
+    {
+      "skillId": "rk.v.005",
+      "profile": "helped",
+      "sha256": "b85de14fecf2e271f6403b9072262f6102d8790c256163b42aee2630617fcae0"
+    },
+    {
+      "skillId": "rk.v.005",
+      "profile": "relearn",
+      "sha256": "e34b0e6b0534d7ecdce8da8ad8a7c51b9d5cb52cff6521d8272f948b0b190fcf"
+    },
+    {
+      "skillId": "rk.v.007",
+      "profile": "strong",
+      "sha256": "bf5b7b8e40f3f790507ddfaac67dd52273940f5cc5c8137a6f9d90ba1576f9be"
+    },
+    {
+      "skillId": "rk.v.007",
+      "profile": "helped",
+      "sha256": "01d6ffded40a27c222a7569a9b05757dbd45ee74c797d188ed439d2d8470c270"
+    },
+    {
+      "skillId": "rk.v.007",
+      "profile": "relearn",
+      "sha256": "e37d95c5ad15b428d16a1e8abb31f3dabfbfc02c217feb93254d1afd34c1cc73"
+    },
+    {
+      "skillId": "rk.v.009",
+      "profile": "strong",
+      "sha256": "6054f48210f733b60c5ddd09fde8ebe178ab9fbf3e69a7ff84f8fa0ab55d6609"
+    },
+    {
+      "skillId": "rk.v.009",
+      "profile": "helped",
+      "sha256": "6feac59968ecbbd7f603e321cb28965a564c45c5455216c01302e3f7ccf2b686"
+    },
+    {
+      "skillId": "rk.v.009",
+      "profile": "relearn",
+      "sha256": "84d72ccb6a8c605d2f643a2d1584a579f542f74207c724607a2d173dd0a1efb0"
+    },
+    {
+      "skillId": "rk.v.010",
+      "profile": "strong",
+      "sha256": "80b5cf7e7350d8191b3c0d10a37b9a7dcbd005332fa2cb6faa392a0c82b721df"
+    },
+    {
+      "skillId": "rk.v.010",
+      "profile": "helped",
+      "sha256": "bebeaf507b74b98be5494aaecb4ca4c3abf0589f2405195d131a6364539102cb"
+    },
+    {
+      "skillId": "rk.v.010",
+      "profile": "relearn",
+      "sha256": "6a8a44c5fabe5971f54590f696904fd768a74e2888b6a0a0faec15b5b3dc2534"
+    },
+    {
+      "skillId": "rk.v.011",
+      "profile": "strong",
+      "sha256": "b87a033de162f5d6b0688e6ef4a59f58b1d7218f55ff8c272470af8a7741e583"
+    },
+    {
+      "skillId": "rk.v.011",
+      "profile": "helped",
+      "sha256": "02c34199ae65fc36aedbad19941da131cad10c2f901744d65a72b1c4e5d397d4"
+    },
+    {
+      "skillId": "rk.v.011",
+      "profile": "relearn",
+      "sha256": "86682efb73167d005cccd68e408a6ff85966e00b8fa10bcd596b540d7f08b845"
+    },
+    {
+      "skillId": "rk.v.012",
+      "profile": "strong",
+      "sha256": "c8bbd6480afb93c4ceda0f3bac5737f6962b8e3dcca0da3808b8f8771e53d36d"
+    },
+    {
+      "skillId": "rk.v.012",
+      "profile": "helped",
+      "sha256": "37adf0e5566b18c465c7cd673b3bbe1bae1d6a231c456fd1430b463fdb2e1224"
+    },
+    {
+      "skillId": "rk.v.012",
+      "profile": "relearn",
+      "sha256": "59e0ce33c5b309a89e72fa3545c53ea2e97ac5f202d180801ca698abc4406496"
+    },
+    {
+      "skillId": "rk.v.013",
+      "profile": "strong",
+      "sha256": "f1e260b121edd6bb7f47660bc03ad96969c782c7927bf6fdab7e5a9cdecda040"
+    },
+    {
+      "skillId": "rk.v.013",
+      "profile": "helped",
+      "sha256": "4bfa7e11d9fd3fe6e38a241ffd711c5a875a743543c7b61f6ff7ee632443362e"
+    },
+    {
+      "skillId": "rk.v.013",
+      "profile": "relearn",
+      "sha256": "7ab941e1bce68f7e12a9fd241e203c0f2d1b0255b5bfd924740e23cbb4c427eb"
+    },
+    {
+      "skillId": "rk.v.014",
+      "profile": "strong",
+      "sha256": "899818e398a059574bab042139339bcfd715520347f66c9f31303d79f9474b7a"
+    },
+    {
+      "skillId": "rk.v.014",
+      "profile": "helped",
+      "sha256": "4b65558f05b5552db4ecba42096b3705a71072ecebd2d6279657a0e3c44ae944"
+    },
+    {
+      "skillId": "rk.v.014",
+      "profile": "relearn",
+      "sha256": "1bc4a4ece1606d915db93693a870d03e3f7fb78dcd3a5de743d915d058bfc246"
+    },
+    {
+      "skillId": "rk.v.015",
+      "profile": "strong",
+      "sha256": "27d6ead0708a821ed59c73a49fadc467fb910c1b08b04f2275e1c97197c482b8"
+    },
+    {
+      "skillId": "rk.v.015",
+      "profile": "helped",
+      "sha256": "8d1c7533815fb5fd154440468d7431012e0d5b4f1bcfc4ba2840f58804e3d2bc"
+    },
+    {
+      "skillId": "rk.v.015",
+      "profile": "relearn",
+      "sha256": "545bbf4a24815b2ef771d299bc7992d1da4ea60fbd1f8d845b5ca9cda9ac556a"
+    },
+    {
+      "skillId": "rk.v.016",
+      "profile": "strong",
+      "sha256": "da53c7d1477f3982300afab6f252d4582ac329aeb9f86a1215c8be5e65ca64cf"
+    },
+    {
+      "skillId": "rk.v.016",
+      "profile": "helped",
+      "sha256": "7b760d43a1f156887d24c112d18954e3a91f55b3df6c7f9383d6090efb25f85b"
+    },
+    {
+      "skillId": "rk.v.016",
+      "profile": "relearn",
+      "sha256": "1b460d4ed4080292812a63a0e00ea26202225de23b9c8a4d7f8c14bb29de81a6"
+    },
+    {
+      "skillId": "rk.v.017",
+      "profile": "strong",
+      "sha256": "1e21bda46b0c80cb9d5c6b43514bbda720e2f9e6856ffc0e7a7e7e44f4c17f23"
+    },
+    {
+      "skillId": "rk.v.017",
+      "profile": "helped",
+      "sha256": "5b98b343a7267269e48d8256f7c6412ebb6a8ecf9d7342ec3103afb546fc7a8b"
+    },
+    {
+      "skillId": "rk.v.017",
+      "profile": "relearn",
+      "sha256": "8836d9cbcaeebfe5908fea876f0bef5fedce0793acb280b3c75382ba69fccbdf"
+    },
+    {
+      "skillId": "rk.v.018",
+      "profile": "strong",
+      "sha256": "5f45917769d8a5cf598e6dc3266ea215033e1dbc8664f4aae2c9095607c9851a"
+    },
+    {
+      "skillId": "rk.v.018",
+      "profile": "helped",
+      "sha256": "32f1f7d13a78bbe42102e77d5a290eae3a6c2e01dca0c34d4f13b8577e20b1e3"
+    },
+    {
+      "skillId": "rk.v.018",
+      "profile": "relearn",
+      "sha256": "36397bff33d8a2dcd7c29ea18ccb1a22a7c249e13e90e45195744cd5520cf8cf"
+    },
+    {
+      "skillId": "rk.m.003",
+      "profile": "strong",
+      "sha256": "25f78cee6d1d73ee2bfb464591267ddae1c6c2c5230f48b1a990fbd1d275e0bf"
+    },
+    {
+      "skillId": "rk.m.003",
+      "profile": "helped",
+      "sha256": "15f917f470572e0b3510434f1bcfea6aea74d73eda57043e746465adb2871f0a"
+    },
+    {
+      "skillId": "rk.m.003",
+      "profile": "relearn",
+      "sha256": "5ffebdd6be860d067099a1bb6ad52a8690c1a20e6bb96d4be416cb410a535b6e"
+    },
+    {
+      "skillId": "rk.m.004",
+      "profile": "strong",
+      "sha256": "3f3fe346df6b6b46140d233613ca4bc156e4b27a9f68e285532c68afa3b6f0e2"
+    },
+    {
+      "skillId": "rk.m.004",
+      "profile": "helped",
+      "sha256": "ae72bb02294178282dca3ca85c524bcd470f2d872f70cee632406a9986f98f69"
+    },
+    {
+      "skillId": "rk.m.004",
+      "profile": "relearn",
+      "sha256": "9c9dcf5a6d5699a5f0bb6d5869214d624ebe5d601ca7585235f528a8c4155432"
+    },
+    {
+      "skillId": "rk.m.005",
+      "profile": "strong",
+      "sha256": "ebefdfcf4a29fa58f62ac993bb36ad9358e6522dfec24bae78d75c1fd5e50205"
+    },
+    {
+      "skillId": "rk.m.005",
+      "profile": "helped",
+      "sha256": "b34f6c23f063e3225158d47294e63a8ff5f4663529ff6199b56d4a54f436bd35"
+    },
+    {
+      "skillId": "rk.m.005",
+      "profile": "relearn",
+      "sha256": "8616aa327d6a06a5130f71ae9b5770a9f1921dd9b24d14488b87c79b6becdea0"
+    },
+    {
+      "skillId": "rk.m.006",
+      "profile": "strong",
+      "sha256": "8ffd2d02c34f1b9d4342c5ea0a71df9eab2e890a5c02fc3834a74c624ce73f47"
+    },
+    {
+      "skillId": "rk.m.006",
+      "profile": "helped",
+      "sha256": "98f2e7e9a66259347b717a5f37630237bf350831d973693ff1644fe7e38395eb"
+    },
+    {
+      "skillId": "rk.m.006",
+      "profile": "relearn",
+      "sha256": "ae52398c20c04ef31ffd15a788605264849f11c350d063d24a43469b6aa0757f"
+    },
+    {
+      "skillId": "rk.m.007",
+      "profile": "strong",
+      "sha256": "287e627dbda5b1f17bd609bb2b009f455e48d9cc0adc08107fa74a860a599f8a"
+    },
+    {
+      "skillId": "rk.m.007",
+      "profile": "helped",
+      "sha256": "b08785c167253402088322456477345fee5c2c9d3dabbcf6b42efaa8d12c87f9"
+    },
+    {
+      "skillId": "rk.m.007",
+      "profile": "relearn",
+      "sha256": "41fc5c01873a029d5d306188d3776a5aebfd2d5ba2a751e18b1517b980b4c9c4"
+    },
+    {
+      "skillId": "rk.m.021",
+      "profile": "strong",
+      "sha256": "43d9525121ddf6ec6c3f370813717343d08eb3d1b44f02862593640ec96245d0"
+    },
+    {
+      "skillId": "rk.m.021",
+      "profile": "helped",
+      "sha256": "5bb83438cca6bacbb726f1632920fbce8226b39e5039ec329e4229bacafa682d"
+    },
+    {
+      "skillId": "rk.m.021",
+      "profile": "relearn",
+      "sha256": "e1b2459bb7050820501e0ef1bcd444c52b80ba755f26411ef8699a24f049a6bd"
+    },
+    {
+      "skillId": "rk.v.024",
+      "profile": "strong",
+      "sha256": "cd051924ca80f51fef4dd33158a1bf3aa12fcbb0722fafbee83f5323a178afe0"
+    },
+    {
+      "skillId": "rk.v.024",
+      "profile": "helped",
+      "sha256": "7c4e70b068574eba1ba31027b719dce62fa4faf5b2f341752b7e220951de0ca2"
+    },
+    {
+      "skillId": "rk.v.024",
+      "profile": "relearn",
+      "sha256": "7aa6a932e1e54c67bf78013b3d70a5e39d4813ba1dae4f5d433b4e6f4dfaf421"
+    },
+    {
+      "skillId": "rk.v.025",
+      "profile": "strong",
+      "sha256": "8886cd65a44e3d957947087ad37773044e9aa91b87bd7beb484a44078de06797"
+    },
+    {
+      "skillId": "rk.v.025",
+      "profile": "helped",
+      "sha256": "075867d56c75b28c8d5f69c7ad24c87f378bdb6f7615b19f22b322d43a05de35"
+    },
+    {
+      "skillId": "rk.v.025",
+      "profile": "relearn",
+      "sha256": "59120a18067827e1b6eaff40c1e7b47355ec23f1983b6c441d0e77722d49c919"
+    }
+  ]
+}

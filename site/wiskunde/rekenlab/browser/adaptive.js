@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {signalEvidence,rememberSignals} from './evidence.js';
 import {calibratedVersion} from './versions.js';
 import {skills,defaults,legacyVariants} from './skills.js';
 import {reviewDefaults,reviewDue,beginReview,recordReview} from './review.js';
@@ -6,19 +7,20 @@ export {beginReview};
 export function newLearner(){return {schema:1,skills:{},firstMastery:{}};}
 export function skillState(learner,id){if(!Object.hasOwn(skills,id))throw Error('Onbekende vaardigheid');return learner.skills[id]??=( {tier:1,streak:0,errors:0,history:[],skillId:id,mastered:false,lastPractice:null,reviewPassedAt:null} );}
 export function due(state,now,config=defaults){return reviewDue(state,now,{...reviewDefaults,...config});}
-export function mastery(state,config=defaults){
+export function mastery(state,config=defaults,now=state.lastPractice){
  const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window),n=recent.length;
  const numeric=state.tier>=3&&n>=config.minAnswers&&recent.filter(h=>h.correct).length*100>=config.correctPercent*n&&recent.filter(h=>h.correct&&!h.helped).length*100>=config.independentPercent*n&&new Set(recent.filter(h=>h.correct&&!h.helped).map(h=>h.variant)).size>=config.minVariants;
- if(!numeric||state.evidenceVersion!==2)return numeric;
+ const cumulative=(config.coveragePolicies?.[state.skillId]??defaults.coveragePolicies[state.skillId])?.signalPolicy;
+ if(!numeric||state.evidenceVersion!==2)return numeric&&!cumulative;
  if(Object.values(state.tableEvidence||{}).some(e=>e.suspected))return false;
- if(state.legacyBridge&&recent.filter(h=>calibratedVersion(h.generatorVersion)).length<config.minAnswers)return true;
- return coverageSatisfied(state,config);
+ if(!cumulative&&state.legacyBridge&&recent.filter(h=>calibratedVersion(h.generatorVersion)).length<config.minAnswers)return true;
+ return coverageSatisfied(state,config,now);
 }
-export function coverageSatisfied(state,config=defaults){
+export function coverageSatisfied(state,config=defaults,now=state.lastPractice){
  const policy=(config.coveragePolicies||defaults.coveragePolicies)[state.skillId]||defaults.coveragePolicies[state.skillId];
  const recent=state.history.filter(h=>h.tier>=state.tier).slice(-config.window).filter(h=>h.correct&&!h.helped&&h.contentKey&&h.coverageKey&&(!policy?.allowedStructures||policy.allowedStructures.includes(h.coverageKey)));
  const signals=new Set(recent.flatMap(h=>Array.isArray(h.coverageSignals)?h.coverageSignals:[]));
- return !!policy&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&(!policy.requiredSignals||policy.requiredSignals.every(key=>signals.has(key)))&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
+ return !!policy&&(!policy.signalPolicy||signalEvidence(state,config,now)?.complete)&&new Set(recent.map(h=>h.contentKey)).size>=policy.minContents&&new Set(recent.map(h=>h.coverageKey)).size>=policy.minStructures&&(!policy.requiredSignals||policy.requiredSignals.every(key=>signals.has(key)))&&!Object.values(state.tableEvidence||{}).some(e=>e.suspected);
 }
 export function focusedTable(state){
  if((state.tableTurn||0)%2!==0)return null;
@@ -45,7 +47,8 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  // opleveren. Alleen een reeds bestaand historisch feit krijgt de overgang.
  if(s.evidenceVersion!==2){s.legacyBridge=!!(s.mastered&&learner.firstMastery[q.skillId]);s.evidenceVersion=2;}
  s.skillId=q.skillId;
- s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey,...(Array.isArray(q.features.coverageSignals)?{coverageSignals:[...q.features.coverageSignals]}:{})}:{})});s.history=s.history.slice(-100);
+ if(config.coveragePolicies[q.skillId]?.signalPolicy)s.signalTurn=(s.signalTurn??s.history.length)+1;
+ s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(config.coveragePolicies[q.skillId]?.signalPolicy?{first:true,primaryEvidenceEligible:q.features.primaryEvidenceEligible===true,representations:issued.representations||[]}:{}),...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey,...(Array.isArray(q.features.coverageSignals)?{coverageSignals:[...q.features.coverageSignals]}:{})}:{})});rememberSignals(s,s.history.at(-1),config);s.history=s.history.slice(-100);
  const variants=calibrated?skills[q.skillId].variants:legacyVariants[q.skillId];s.nextVariant=(variants.indexOf(q.variant)+1)%variants.length;
  if(calibrated&&q.skillId==='a.mul')tableRecord(s,q,result,helped,config);
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;
@@ -55,7 +58,7 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  if(s.errors>=config.errorStreak){s.tier=Math.max(1,s.tier-1);s.errors=0;decision='support';}
  let firstMastery=null;
  if(s.history.filter(h=>h.tier>=s.tier&&calibratedVersion(h.generatorVersion)).length>=config.minAnswers)s.legacyBridge=false;
- const qualifies=mastery(s,config);if(s.mastered&&!qualifies)s.mastered=false;
+ const qualifies=mastery(s,config,now);if(s.mastered&&!qualifies)s.mastered=false;
  if(qualifies){
   if(!s.mastered)s.masteredAt=now;s.mastered=true;
   if(!learner.firstMastery[q.skillId]&&!s.firstMasteryUnknown){firstMastery={eventId:`mastery:${q.skillId}:${q.questionId}`,skillId:q.skillId,at:now};learner.firstMastery[q.skillId]=firstMastery;}

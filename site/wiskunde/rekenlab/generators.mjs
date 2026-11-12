@@ -1,3 +1,4 @@
+import {makePrecisionQuestion} from './meetprecisie/runtime.mjs';
 import {makeMeasureQuestion} from './meten4e/runtime.mjs';
 import {makePercentChangeQuestion} from './procentverandering4d/runtime.mjs';
 import {makePercentQuestion} from './procenten4c/runtime.mjs';
@@ -5,7 +6,7 @@ import {makeRatio4bQuestion} from './verhoudingen4b/runtime.mjs';
 import {makeRatioQuestion} from './verhoudingen/runtime.mjs';
 import {makeDecimalQuestion,decimalIds as decimalA,foutpatronen as feedbackA} from './kommagetallen/bouwronde2a/index.mjs';
 import {makeProductQuestion,foutpatronen as feedbackB} from './kommagetallen/bouwronde2b/runtime.mjs';
-import {skills,tableBands,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,measureIds,percentChangeIds,percentIds,ratio4bIds,readingIds} from './skills.mjs';
+import {skills,tableBands,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,measureIds,percentChangeIds,percentIds,ratio4bIds,readingIds} from './skills.mjs';
 import {generate as legacyGenerate,random} from './generators-v1.mjs';
 import {makeQuestion} from './generators-v2.mjs';
 import {parse,equal} from './rational.mjs';
@@ -21,14 +22,14 @@ export function generate(options){
  if(version==='1.0.0')return legacyGenerate(options);
  if(!['2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0',generatorVersion].includes(version))throw Error('Deze generatorversie wordt niet ondersteund');
  const registered=Object.hasOwn(skills,skillId)?skills[skillId]:null;
- const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:version==='2.2.0'?v22Variants:version==='2.3.0'?v23Variants:version==='2.4.0'?v24Variants:version==='2.5.0'?v25Variants:version==='2.6.0'?v26Variants:version==='2.7.0'?v27Variants:null;
+ const historical=version==='2.0.0'?v2Variants:version==='2.1.0'?v21Variants:version==='2.2.0'?v22Variants:version==='2.3.0'?v23Variants:version==='2.4.0'?v24Variants:version==='2.5.0'?v25Variants:version==='2.6.0'?v26Variants:version==='2.7.0'?v27Variants:version==='2.8.0'?v28Variants:null;
  const skill=registered&&(historical?(historical[skillId]?{...registered,variants:historical[skillId]}:null):registered);if(!skill||!Number.isInteger(tier)||tier<1||tier>5||!Number.isInteger(seed))throw Error('Ongeldige opgaveparameters');
  const variant=options.variant??skill.variants[(seed>>>0)%skill.variants.length];if(!skill.variants.includes(variant))throw Error('Onbekende variant');
  const focusTable=options.focusTable??options.features?.focusTable??undefined;
  if(focusTable!==undefined&&(skillId!=='a.mul'||!Number.isInteger(focusTable)||!tableBands[tier-1].includes(focusTable)))throw Error('Ongeldige gerichte tafel');
  // Versie 2 spreidt ook opeenvolgende seeds; versie 1 blijft bit-voor-bit gelijk.
  let mixed=seed>>>0;mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed=Math.imul(mixed^(mixed>>>16),0x45d9f3b);mixed^=mixed>>>16;
- const q=measureIds.includes(skillId)?makeMeasureQuestion(skillId,tier,variant,random(mixed)):percentChangeIds.includes(skillId)?makePercentChangeQuestion(skillId,tier,variant,random(mixed)):percentIds.includes(skillId)?makePercentQuestion(skillId,tier,variant,random(mixed)):ratio4bIds.includes(skillId)?makeRatio4bQuestion(skillId,tier,variant,random(mixed)):skill.module==='V'?makeRatioQuestion(skillId,tier,variant,random(mixed)):skill.module==='D'?(decimalA.includes(skillId)?makeDecimalQuestion(skillId,tier,variant,random(mixed),{independentPlacement:true}):makeProductQuestion(skillId,tier,variant,random(mixed))):readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
+ const q=skillId==='rk.m.010'?makePrecisionQuestion(tier,variant,seed):measureIds.includes(skillId)?makeMeasureQuestion(skillId,tier,variant,random(mixed)):percentChangeIds.includes(skillId)?makePercentChangeQuestion(skillId,tier,variant,random(mixed)):percentIds.includes(skillId)?makePercentQuestion(skillId,tier,variant,random(mixed)):ratio4bIds.includes(skillId)?makeRatio4bQuestion(skillId,tier,variant,random(mixed)):skill.module==='V'?makeRatioQuestion(skillId,tier,variant,random(mixed)):skill.module==='D'?(decimalA.includes(skillId)?makeDecimalQuestion(skillId,tier,variant,random(mixed),{independentPlacement:true}):makeProductQuestion(skillId,tier,variant,random(mixed))):readingIds.includes(skillId)?makeReadingQuestion(skillId,tier,variant,random(mixed)):skill.module==='G'?makeIntegerQuestion(skillId,tier,variant,random(mixed)):makeQuestion(skill,tier,variant,random(mixed),{focusTable});
  if(skill.module==='D'){
   q.answer.hints??=q.hints;delete q.hints;
   q.feedbackPatterns=decimalA.includes(skillId)?feedbackA:feedbackB;
@@ -44,7 +45,7 @@ export function generate(options){
  // alleen kandidaatfouten; leerlingantwoorden blijven via check.mjs lopen.
  q.patterns=(q.patterns||[]).filter(p=>q.answer.kind==='choice'?p.value!==q.answer.value:!equal(parse(p.value),parse(q.answer.value)));
  const numbers=[];function collect(x){if(typeof x==='number')numbers.push(x);else if(x&&typeof x==='object')Object.values(x).forEach(collect);}collect(q.data);
- return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:measureIds.includes(skillId)?'rekenlab.meten4e':skill.module==='V'?'rekenlab.verhoudingen':['G','D'].includes(skill.module)?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
+ return {...q,questionId:questionId||`${skillId}:${version}:${tier}:${variant}:${seed>>>0}${focusTable===undefined?'':':table'+focusTable}`,generatorId:skillId==='rk.m.010'?'rekenlab.meetprecisie':measureIds.includes(skillId)?'rekenlab.meten4e':skill.module==='V'?'rekenlab.verhoudingen':['G','D'].includes(skill.module)?'rekenlab.getallen':`prototype.${skill.module}`,generatorVersion:version,skillId,variant,tier,seed:seed>>>0,
   prerequisites:skill.prerequisites,features:{numberRange:numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[0,0],...q.features,contentKey:skillId+':'+q.features.contentKey,representation:q.presentation,variant,prerequisiteSkills:q.features.prerequisiteSkills??skill.prerequisites,priorKnowledge:[...(q.features.priorKnowledge??skill.prerequisites),...(skill.module==='C'&&tier>=3?['negatieve getallen']:[]),...(skill.module==='C'&&tier===5?['halve eenheden']:[])],tierBasis:'vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau'},rules:{numeric:'exact-rational',geometricTolerance:0.12}};
 }
-export function publicQuestion(q){const {answer,patterns,feedbackPatterns,...p}=q;if(q.generatorId==='rekenlab.meten4e'){delete p.features;delete p.hint;return structuredClone({...p,...learnerText(q)});}return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}
+export function publicQuestion(q){const {answer,patterns,feedbackPatterns,...p}=q;if(['rekenlab.meten4e','rekenlab.meetprecisie'].includes(q.generatorId)){delete p.features;delete p.hint;return structuredClone({...p,...learnerText(q)});}return structuredClone({...p,...learnerText(q),hint:learnerHint(q)});}

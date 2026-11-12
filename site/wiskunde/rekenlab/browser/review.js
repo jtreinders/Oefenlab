@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {signalEvidence} from './evidence.js';
 // Herhaling is een eigen controle; een oude promotiereeks is geen nieuw bewijs.
 export const reviewDefaults={reviewSuccesses:3,reviewMinContents:3,reviewMinStructures:2,reviewIntervals:{}};
 export function reviewInterval(state,config){return (config.reviewIntervals?.[state.skillId]??config.reviewAfterDays)*86400000;}
@@ -32,7 +33,7 @@ export function recordReview(state,q,result,helped,now,config,issued){
  }
  review.lastOutcome=!eligible?'below-reference':helped?'helped':result.correct?'correct':'incorrect';
  review.evidence.push({questionId:q.questionId,at:now,tier:q.tier,eligible,correct:result.correct,helped});review.evidence=review.evidence.slice(-20);
- if(review.consecutive>=config.reviewSuccesses&&review.contents.length>=config.reviewMinContents&&review.structures.length>=config.reviewMinStructures&&state.mastered){
+ if(review.consecutive>=config.reviewSuccesses&&review.contents.length>=config.reviewMinContents&&review.structures.length>=config.reviewMinStructures&&state.mastered&&(!config.coveragePolicies?.[state.skillId]?.signalPolicy||signalEvidence(state,config,now,review.startedAt)?.complete)){
   review.status='passed';review.passedAt=now;state.reviewPassedAt=now;
   state.reviewHistory??=[];state.reviewHistory.push(structuredClone(review));state.reviewHistory=state.reviewHistory.slice(-10);
  }

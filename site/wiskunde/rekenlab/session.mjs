@@ -1,8 +1,9 @@
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
 import {calibratedVersion} from './versions.mjs';
+import {signalEvidence} from './evidence.mjs';
 import {reviewDefaults} from './review.mjs';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
 export class Practice {
@@ -57,12 +58,12 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:s.generatorVersion==='2.8.0'?v28Variants[id]:skills[id].variants,last=state.history.at(-1);
   let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -88,7 +89,7 @@ export class Practice {
   }
   // Nieuwe meettaken gebruiken dezelfde planner en drempels. Zoek binnen de
   // werkelijke tier zowel ontbrekende handelingen als concrete eenheidsrelaties.
-  if(measureIds.includes(id)&&s.generatorVersion==='2.8.0'&&tier>=3){
+  if(measureIds.includes(id)&&['2.8.0','2.9.0'].includes(s.generatorVersion)&&tier>=3){
    const policy=this.config.coveragePolicies[id],recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window).filter(h=>h.correct&&!h.helped);
    const structures=policy.allowedStructures.filter(key=>key.startsWith(variant+':'));
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -103,8 +104,29 @@ export class Practice {
    }
    if(best===null)throw Error('Meetstructuur niet bereikbaar op dit niveau');seed=best;
   }
+  // Cumulatieve signalen: één gerichte consolidatiebeurt per vier eigen
+  // antwoorden; drie gewone doelvragen blijven bereikbaar voor G1/G3.
+  // Geen voorvaardigheidshercheck vervangen, ook niet in een gemengde selectie.
+  const signalPolicy=this.config.coveragePolicies[id]?.signalPolicy;
+  const signalStatus=signalEvidence(state,this.config,now,review?.status==='pending'?review.startedAt:null);
+  if(signalPolicy&&!route&&(state.signalTurn??state.history.length)%4===3){
+   const wanted=signalStatus.missing.map(key=>signalPolicy.signals[key]).find(rule=>rule.tier<=state.tier);
+   if(wanted){tier=wanted.tier;variant=wanted.variant;}
+  }
+  if(signalPolicy){
+   const used=new Set(state.history.map(h=>h.contentKey));
+   for(let i=0;i<128;i++){
+    const candidate=(seed+Math.imul(i,2654435761))>>>0;
+    if(!used.has(generate({skillId:id,tier,variant,seed:candidate,generatorVersion:s.generatorVersion}).features.contentKey)){seed=candidate;break;}
+   }
+  }
   s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};
   this.internal=null;return this.question();
+ }
+ representation(value){
+  const p=this.session?.pending;
+  if(!p||p.skillId!=='rk.m.010'||p.tier!==1||!['visual','sequential'].includes(value))throw Error('Ongeldige schaalrepresentatie');
+  p.representations??=[];if(!p.representations.includes(value))p.representations.push(value);p.scaleRepresentation=value;return true;
  }
  help(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return true;}
  hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return q.answer.hints[index];}
@@ -113,7 +135,9 @@ export class Practice {
   const s=this.session;if(!s)throw Error('Geen sessie');const previous=s.results.find(x=>x.questionId===questionId);if(previous)return structuredClone(previous);
   if(s.status!=='active'||s.pending?.questionId!==questionId)throw Error('Deze opgave is niet actief');
   const q=this.internal??generate(s.pending),p=s.pending,result=check(q,answer);
-  const adaptation=record(this.learner,q,result,p.helped,now,this.config,{issuedAt:p.issuedAt,reviewId:p.reviewId});
+  if(q.data?.scale&&!p.representations?.length)throw Error('Kies eerst een schaalrepresentatie');
+  if(q.skillId==='rk.m.010')q.features={...q.features,representations:[...(p.representations||[])],representation:q.data.scale?'scale-'+(p.representations.length===1?p.representations[0]:'mixed'):'text'};
+  const adaptation=record(this.learner,q,result,p.helped,now,this.config,{issuedAt:p.issuedAt,reviewId:p.reviewId,representations:p.representations});
   const entry={eventId:`${s.sessionId}:answer:${questionId}`,questionId,skillId:q.skillId,generatorId:q.generatorId,generatorVersion:q.generatorVersion,seed:q.seed,tier:q.tier,variant:q.variant,features:q.features,difficultyRelation:p.difficultyRelation,helped:p.helped,...result,adaptation,at:now};
   s.results.push(entry);
   if(adaptation.firstMastery)s.events.push(adaptation.firstMastery);
@@ -153,7 +177,7 @@ export class Practice {
   s.improvements??=[];const previous=s.improvements.find(r=>r.attemptId===attemptId);
   if(previous){if(previous.questionId!==row.questionId)throw Error('Verbeterpoging hoort bij een andere vraag');return structuredClone(previous.result);}
   const result=check(generate(row),answer);
-  s.improvements.push({eventId:`${s.sessionId}:improvement:${s.improvements.length+1}`,attemptId,questionId:row.questionId,skillId:row.skillId,at:now,result:structuredClone(result)});
+  s.improvements.push({eventId:`${s.sessionId}:improvement:${s.improvements.length+1}`,attemptId,questionId:row.questionId,skillId:row.skillId,at:now,helped:true,first:false,result:structuredClone(result)});
   return result;
  }
  abort(){if(this.session?.status==='active'){this.session.status='aborted';this.session.pending=null;this.internal=null;}return this.summary();}
