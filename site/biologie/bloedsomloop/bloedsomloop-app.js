@@ -125,6 +125,7 @@ function tekenUitlegChips() {
 function stopFig() { if (uStop) { try { uStop(); } catch (e) {} uStop = null; } }
 function toonFig(doos, naam, o, extra) {
   doos.innerHTML = '';
+  if (naam === 'linie1' && window.AFWEER_ZOOM) return window.AFWEER_ZOOM.toon(doos);
   if (naam === 'plaat') {
     var knop = document.createElement('button'); knop.className = 'speel'; knop.type = 'button';
     var p = maakPlaat(doos, {niv: niv, namen: o.namen !== false, hl: o.hl, knop: knop});
