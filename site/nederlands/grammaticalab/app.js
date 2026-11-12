@@ -211,7 +211,7 @@ function renderVraag(R) {
   const laatsteStap = q.stap === q.route.length - 1, laatsteZin = !R.onbeperkt && R.i === R.zinnen.length - 1;
   const volgende = beantwoord ? `<button type="button" class="btn" id="q-verder">${!laatsteStap ? 'Volgende stap →' : laatsteZin ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>` : '';
   const stappenLijst = q.route.length > 1 ? `<ol class="stappenlijst">${q.route.map((d, k) => `<li class="${k < q.stap || (k === q.stap && beantwoord) ? 'done' : ''} ${k === q.stap ? 'nu' : ''}"><span class="num">${k < q.stap || (k === q.stap && beantwoord) ? '✓' : k + 1}</span>${PER_ID[d].naam}${k < q.stap ? `: <b>${esc(woorden(s, antwoord(s, d)) || 'geen')}</b>` : ''}</li>`).join('')}</ol>` : '';
-  $('#left').innerHTML = `<div class="qhead"><span>${hoofd.naam} · ${R.niveau} · zin ${R.i + 1}${totaal}</span>${dots}${s.n ? '' : '<span class="tag" title="Deze zin is automatisch gecontroleerd, maar niet één voor één nagekeken.">nog niet nagekeken</span>'}<span class="grow"></span><button type="button" class="link" id="q-stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${hoofd.naam} · ${R.niveau} · zin ${R.i + 1}${totaal}</span>${dots}${s.n ? '' : '<span class="tag" title="Deze zin is automatisch gecontroleerd, maar niet één voor één nagekeken.">nog niet nagekeken</span>'}<span class="grow"></span><button type="button" class="link" id="q-stop">${VAST && R.modus === 'vrij' ? 'Ander niveau of stoppen' : 'Stoppen'}</button></div>
     <section class="card step">
       <div class="prompt" tabindex="-1"><div class="ask">${stapTekst}${o.naam}</div><div class="big vraagtekst">${o.vraag}</div>${o.geen && !beantwoord ? `<div class="small">${o.geen}</div>` : ''}</div>
       ${stappenLijst}
@@ -439,3 +439,5 @@ function confirmVraag(t) {
 }
 
 render();
+// Deellab: Vrij proberen begint meteen met een zin op het laatst gekozen niveau. Via "Ander niveau of stoppen" kom je bij de keuzes.
+if (VAST && S.tab === 'vrij' && !S.ronde.vrij && !tabUitUrl) start('vrij');
