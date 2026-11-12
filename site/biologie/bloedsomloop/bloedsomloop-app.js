@@ -653,6 +653,6 @@ opNiveau.push(function () {
 
 /* ================= start ================= */
 tekenUitlegChips();
-var eerste = lees('tab', null);
-zetTab(eerste && TABS.indexOf(eerste) >= 0 ? eerste : 'uitleg');
+var eerste = new URLSearchParams(location.search).get('tab') || lees('tab', null);
+zetTab(eerste && TABS.indexOf(eerste) >= 0 ? eerste : 'vrij');
 })();
