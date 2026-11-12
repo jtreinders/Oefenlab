@@ -129,7 +129,11 @@ const getal=(v,d=0)=>(Math.abs(v)<.5*10**-d?0:v).toLocaleString('nl-NL',{maximum
 let speler=null;
 function stopSpeler(){if(speler){clearInterval(speler);speler=null;}const b=$('#jaar-speel');if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Speel het jaar af';}const st2=$('#jaar-status');if(st2)st2.setAttribute('aria-live','polite');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeler();});
-let stopMoleculen=null;
+let stopMoleculen=null,moleculen=null;
+// Bij deze processen in de tabel hoort een faseovergang: de knop opent het moleculaire beeld daarvan.
+const MOLECUULPROCES={verdamping:'verdamping',transpiratie:'verdamping',condensatie:'condensatie'};
+const molKnop=id=>MOLECUULPROCES[id]?` <button type="button" class="mol-open" data-mol-open="${MOLECUULPROCES[id]}">Zoom in op de moleculen</button>`:'';
+function koppelMolKnoppen(){document.querySelectorAll('[data-mol-open]').forEach(k=>k.onclick=()=>{moleculen?.kies(k.dataset.molOpen);$('#regio-moleculen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
  const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
@@ -200,7 +204,7 @@ function vulScene(p){
  $('#regio-scene-titel').textContent=`${sc.didactiek.titel}. ${sc.didactiek.begroeiing.split('. ')[0]}.`;
  $('#regio-onderschrift').textContent=sc.didactiek.afbakening;
  $('#regio-begroeiing').textContent=sc.didactiek.begroeiing;
- $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[sc.animatie.processen[id].status]}</td></tr>`).join('');
+ $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[sc.animatie.processen[id].status]}${molKnop(id)}</td></tr>`).join('');koppelMolKnoppen();
  $('#regio-lagen').innerHTML=aanwezigeLagen(sc).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
  werkvormRegio();
@@ -213,7 +217,7 @@ function vulJaarScene(p){
  $('#regio-scene-titel').textContent=`${p.naam} door het jaar. ${zomer.didactiek.begroeiing.split('. ')[0]}.`;
  $('#regio-onderschrift').textContent='Het zomer- en het winterbeeld vloeien in elkaar over. Of er sneeuw ligt, volgt uit het sneeuwmodel hieronder (berekend). Het landschap zelf is getekend (schematisch).';
  $('#regio-begroeiing').textContent=zomer.didactiek.begroeiing;
- $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[zomer.animatie.processen[id].status]}</td></tr>`).join('');
+ $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[zomer.animatie.processen[id].status]}${molKnop(id)}</td></tr>`).join('');koppelMolKnoppen();
  $('#regio-lagen').innerHTML=aanwezigeLagen(zomer).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
  const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
@@ -250,7 +254,7 @@ function vulVergelijking(p){
 }
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
- stopMoleculen?.();stopMoleculen=koppelMoleculen($('#regio-moleculen'),p);
+ stopMoleculen?.();moleculen=koppelMoleculen($('#regio-moleculen'),p);stopMoleculen=moleculen.stop;
  if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();toonWaterSneeuw(p);waterVergelijking?.ververs();},seizoen=>{const ander=sceneVan(p.id)?.geo.seizoen!==seizoen;st.seizoen[p.id]=seizoen;if(!jaarModus(p.id)&&scenesVoor(p.id).length>1&&ander)vulScene(p);if(ander&&st.vergelijk)vulVergelijking(p);},id=>{st.vergelijk=id;st.water[id]=herstelOnderzoek(id);$('#regio-vergelijk').value=id;bewaar();vulVergelijking(p);},id=>({actief:st.vergelijk===id,toestand:st.water[id]}));
  werkvormRegio();
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});

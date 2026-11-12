@@ -6,7 +6,7 @@ import { MOLECUULTEKST, WAAR, VOORKOMEN, STARTPROCES } from './didactiek/molecul
 const STANDNAAM = ['', 'veel kouder', 'kouder', 'gewoon', 'warmer', 'veel warmer'];
 const FASENAAM = { gas: 'als gas in de lucht', vloeibaar: 'in vloeibaar water', vast: 'in ijs' };
 
-// el: lege sectie. regio: {id, naam}. Geeft een functie terug die de animatie stopt.
+// el: lege sectie. regio: {id, naam}. Geeft {kies(proces), stop()} terug.
 export function koppelMoleculen(el, regio) {
   const stil = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
   const waar = WAAR[regio.id] || {};
@@ -70,5 +70,5 @@ export function koppelMoleculen(el, regio) {
   $('#mol-opnieuw').onclick = () => { t = maakToestand(proces, { stand }); teken(); };
   kies(proces, true); zetStand(3); zetKnop();
   raf = requestAnimationFrame(ronde);
-  return () => { gestopt = true; cancelAnimationFrame(raf); };
+  return { kies: k => { if (PROCESSEN[k]) kies(k); }, stop: () => { gestopt = true; cancelAnimationFrame(raf); } };
 }

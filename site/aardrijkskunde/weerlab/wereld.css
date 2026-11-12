@@ -145,3 +145,6 @@
 .atlas-onderzoeklink a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--vak);color:#fff;font-weight:700;text-decoration:none}
 .atlas-onderzoeklink span{display:block;margin-top:6px;font-size:15px;color:var(--ol-soft)}
 @media(max-width:540px){.atlas-beeldkeuze{justify-content:flex-start;margin-top:10px}}
+.mol-open{margin-left:10px;min-height:44px;padding:6px 12px;border:2px solid var(--vak);border-radius:10px;background:#fff;color:var(--vak);font:inherit;font-weight:700;cursor:pointer}
+.mol-open:focus-visible{outline:3px solid var(--vak);outline-offset:3px}
+@media(max-width:540px){.mol-open{display:block;margin:6px 0 0}}
