@@ -157,6 +157,16 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .vraagfig.smal{max-width:420px}
 .beste{color:var(--ol-soft);font-size:.95rem}
 .ol-feedback{max-width:68ch}
+
+/* Detailzoom eerste verdedigingslinie (8.6, uitleg stap 2) */
+.afweer-overzicht{position:relative;width:100%}
+.afweer-overzicht>img,.afweer-detail>img{display:block;width:100%;height:auto;border-radius:8px}
+.afweer-punt{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,4vw,42px);height:clamp(24px,4vw,42px);min-width:24px;min-height:24px;border:3px solid #fff;border-radius:50%;background:rgba(21,128,61,.72);box-shadow:0 0 0 2px #15803d;cursor:zoom-in}
+.afweer-punt:hover,.afweer-punt:focus-visible{background:#15803d;outline:3px solid #0b3b1d;outline-offset:3px}
+.afweer-instructie{font-size:.9rem;margin:8px 0 0}
+.afweer-detail{display:grid;gap:10px;margin-top:12px}
+.afweer-detail p{margin:0}
+.afweer-detail .ol-muted{font-size:.85rem}
 </style>
 </head>
 <body data-vak="biologie">
@@ -369,6 +379,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 <script src="bloedsomloop-tekeningen.js"></script>
 <script src="bloedsomloop-uitleg.js"></script>
 <script src="bloedsomloop-vragen.js"></script>
+<script src="afweer-zoom.js"></script>
 <script src="bloedsomloop-app.js"></script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
 <script src="../../terug.js" defer></script>
