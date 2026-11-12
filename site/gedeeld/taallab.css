@@ -52,3 +52,5 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .vertaling{margin:.2rem 0 .6rem;padding:.45rem .7rem;border-left:4px solid var(--vak);background:var(--vak-soft);border-radius:0 8px 8px 0}
 .vertaling .vlabel{font-weight:700}
 .bronregel{margin:.8rem 0 0;font-size:.85rem;color:var(--ol-soft)}
+.vertknop{margin:.2rem 0 .6rem}
+.vertaling:focus-visible{outline:3px solid var(--vak);outline-offset:2px}

@@ -121,7 +121,7 @@ function renderVraag(r) {
   const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>`
     : `${stap.vorm === 'klik' || stap.vorm === 'orden' ? '<button type="button" class="btn" id="q-check">Controleer</button>' : ''}${stap.vorm === 'orden' && q.volg.length ? '<button type="button" class="btn sec" id="q-leeg">Opnieuw</button>' : ''}${q.hint < h.length ? `<button type="button" class="btn sec hintbtn" id="q-hint">${q.hint ? 'Meer hulp' : 'Hint'}</button>` : ''}`;
   $('#left').innerHTML = `<div class="qhead"><span>${oef ? `${stap.nr}. ${esc(stap.naam)} · zin ${r.i + 1} van ${r.items.length}` : `Vrij proberen · zin ${r.res.length + 1}`}</span><span class="tag">${VORMNAAM[stap.vorm]}</span><span class="grow"></span>${oef ? '<button type="button" class="link" id="q-stop">Stoppen</button>' : ''}</div>
-    <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(LAB.titel)}</div><div class="big vraagtekst">${stap.vraag}</div></div>${item.nl ? `<p class="vertaling"><span class="vlabel">Nederlands:</span> ${esc(item.nl)}</p>` : ''}
+    <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(LAB.titel)}</div><div class="big vraagtekst">${stap.vraag}</div></div>${item.nl ? (q.vert ? `<p class="vertaling" id="q-vertaling" tabindex="-1"><span class="vlabel">Nederlands:</span> ${esc(item.nl)}</p>` : '<p class="vertknop"><button type="button" class="btn sec" id="q-vert">Toon de vertaling</button></p>') : ''}
     ${invoer}${toonHint}<div class="fb ${q.fb?.soort || ''}" id="q-fb">${q.fb?.html || ''}</div><div class="actions">${knoppen}</div>${klaar && item.bron ? `<p class="bronregel">${bronRegel(item.bron)}</p>` : ''}</section>`;
   document.querySelectorAll('#stage button.tok').forEach(b => b.onclick = () => { const i = +b.dataset.i, k = q.keuze.indexOf(i); if (k >= 0) q.keuze.splice(k, 1); else q.keuze.push(i); q.foutKeuze = []; render(); document.querySelector(`#stage button[data-i="${i}"]`)?.focus(); });
   document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => controleer(r, stap, b.dataset.opt));
@@ -134,6 +134,7 @@ function renderVraag(r) {
     const el = $('#q-in'), a = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? a;
     el.value = el.value.slice(0, a) + b.dataset.teken + el.value.slice(e); q.tekst = el.value; el.focus(); el.setSelectionRange(a + 1, a + 1);
   });
+  $('#q-vert') && ($('#q-vert').onclick = () => { q.vert = true; render(); $('#q-vertaling')?.focus(); meld(`Nederlands: ${esc(item.nl)}`); });
   $('#q-hint') && ($('#q-hint').onclick = () => { q.hint++; r.hints++; render(); ($('#q-hint') || $('#q-in') || $('#q-check'))?.focus(); meld(h[q.hint - 1]); });
   $('#q-verder') && ($('#q-verder').onclick = () => verder(r));
   $('#q-stop') && ($('#q-stop').onclick = () => { R.oefen = null; render(); });
@@ -217,7 +218,7 @@ function renderUitleg() {
       <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === vb.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card naslag"><h2>Zo doe je het</h2><ol>${u.stappen.map(x => `<li>${x}</li>`).join('')}</ol><h3>Let op</h3><ul>${u.letop.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat een Nederlandse vertaling. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
+      <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat de knop <b>Toon de vertaling</b>. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
   const ga = i => { S.uitleg = Math.max(0, Math.min(vb.length - 1, i)); render(); };
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); }; $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
