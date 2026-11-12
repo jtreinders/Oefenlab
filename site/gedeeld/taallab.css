@@ -45,3 +45,5 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .tabelrol{overflow-x:auto;max-width:100%}
 .tabelrol:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
 .taaltabel{white-space:nowrap}
+.leeg{color:var(--muted);font-size:1.05rem}
+.blokjes .opt{font-size:1.2rem;min-width:0;padding:.35em .8em}

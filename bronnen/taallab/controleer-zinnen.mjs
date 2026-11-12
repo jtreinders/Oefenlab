@@ -34,9 +34,9 @@ const VERWACHT = {
 for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new URL(`${vak}/grammatica/`, SITE)).filter(n => n.endsWith('.js'))) {
   const id = `${vak}/${f.slice(0, -3)}`, L = (await import(new URL(`${vak}/grammatica/${f}`, SITE))).default;
   for (const veld of ['wat', 'stappen', 'letop', 'voorbeelden']) if (!L.uitleg?.[veld]?.length) zeg(`${id}: uitleg.${veld} ontbreekt`);
-  if (L.stappen.map(s => s.vorm).join() !== 'klik,kies,vul') zeg(`${id}: stappen`);
+  if (L.stappen.length !== 3 || L.stappen.some(s => !['klik', 'kies', 'vul', 'orden'].includes(s.vorm)) || new Set(L.stappen.map(s => s.id)).size !== 3) zeg(`${id}: stappen`);
   for (const s of L.stappen) {
-    if (s.zinnen.length !== 30) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen`);
+    if (s.zinnen.length < 20) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen (minstens 20)`);
     if (new Set(s.zinnen).size !== s.zinnen.length) zeg(`${id}/${s.id}: dubbele zin`);
     for (const z of s.zinnen) {
       totaal++;
@@ -44,6 +44,7 @@ for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new 
       if (!L.regels[r]) zeg(`${id}/${s.id}: regel '${r}' in: ${z}`);
       if (/\s[?!.,]/.test(zin) || /  /.test(zin)) zeg(`${id}: spatie voor leesteken of dubbele spatie: ${z}`);
       if (s.vorm === 'klik') { if (!zin.includes('[') || a) zeg(`${id}: klik ${z}`); continue; }
+      if (s.vorm === 'orden') { if (zin.split(' ').length < 3 || zin.includes('___') || zin.includes('[')) zeg(`${id}: orden ${z}`); for (const alt of (a ? a.split('/') : [])) if (alt.trim().split(' ').sort().join() !== zin.split(' ').sort().join()) zeg(`${id}: andere volgorde gebruikt andere woorden: ${z}`); continue; }
       const gaten = (zin.match(/___/g) || []).length, delen = (a || '').split('/')[0].split('+').length;
       if (!a || gaten !== delen) zeg(`${id}: gaten ${z}`);
       const op = o ? o.split(',') : s.opties;

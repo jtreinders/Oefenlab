@@ -7,14 +7,21 @@ const labId = document.body.dataset.lab, vak = document.body.dataset.vak, taal =
 const LAB = (await import(new URL(`${labId}.js`, location.href).href)).default;      // het databestand staat naast de pagina
 const SLEUTEL = `taallab_${vak}_${labId}`;
 const RONDE = 10, GEHAALD = 8;
-const VORMNAAM = { klik: 'aanklikken', kies: 'kiezen', vul: 'invullen' };
+const VORMNAAM = { klik: 'aanklikken', kies: 'kiezen', vul: 'invullen', orden: 'volgorde' };
 
 // ---------- zinnen ontleden ----------
 // klik: "She [is] my sister."   kies en vul: "I ___ from Spain.|am|regel|optie1,optie2"
 // Een gat mag aan een woord vastzitten ("J'___ un chien.") en er mogen twee gaten zijn ("Ich ___ früh ___.|stehe+auf").
 // Meer goede antwoorden: "a/b".
+// orden (zet in volgorde): "She often plays tennis.||regel". Elk woord is een blokje; "in~the~park" blijft één blokje.
+// Een tweede goede volgorde staat in het tweede veld: "Zin één.|Zin twee.|regel".
 function maakItem(stap, ruw, nr) {
   const [zin, antwoord, regel, opties] = ruw.split('|');
+  if (stap.vorm === 'orden') {
+    // Het leesteken aan het einde hoort niet bij een blokje: anders verraadt het welk blokje achteraan moet.
+    const eind = (zin.match(/[.?!]$/) || [''])[0], kaal = t => t.trim().replace(/[.?!]$/, ''), los = t => kaal(t).split(' ').map(c => c.replace(/~/g, ' '));
+    return { id: `${stap.id}:${nr}`, woorden: [], doel: [], gaten: 0, eind, stukken: los(zin), antwoord: [zin, ...(antwoord ? antwoord.split('/') : [])].map(a => [los(a).join(' ')]), regel };
+  }
   const woorden = [], doel = []; let gaten = 0;
   for (const deel of zin.split(' ')) {
     const m = deel.match(/^\[(.+?)\]([.,!?]*)$/);
@@ -45,7 +52,11 @@ function kiesItems(stap, aantal) {
   S.gezien = [...S.gezien, ...pool.map(i => i.id)].slice(-150);
   return pool;
 }
-function nieuweVraag(r) { r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: 0, goed: null, fout: false, fb: null }; }
+function nieuweVraag(r) {
+  r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: 0, goed: null, fout: false, fb: null, volg: [] };
+  const st = r.q.item.stukken;
+  if (st) { let p; do { p = schud(st.map((_, i) => i)); } while (st.length > 1 && p.every((v, i) => v === i)); r.q.pool = p; }
+}
 function startOefen(nr) { const stap = STAPPEN[nr - 1]; R.oefen = { modus: 'oefen', stap, items: kiesItems(stap, RONDE), i: 0, res: [], hints: 0 }; nieuweVraag(R.oefen); render(); $('#left .prompt')?.focus(); }
 function startVrij() {
   const items = schud(STAPPEN.flatMap(st => kiesItems(st, 4).map(item => ({ item, stap: st }))));
@@ -57,6 +68,15 @@ function startVrij() {
 function tekenZin(item, stap, q) {
   if (!item) { $('#stage').innerHTML = '<div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div>'; $('#caption').innerHTML = ''; return; }
   const klaar = q.goed !== null, toon = klaar, keuze = new Set(q.keuze);
+  if (stap.vorm === 'orden') {
+    const punt = `<span class="leesteken" aria-hidden="true">${esc(item.eind)}</span>`;
+    const rij = klaar ? item.antwoord[0][0].split(' ').map(w => `<span class="tokw"><span class="tokrij"><span class="tok ok">${esc(w)}</span></span><span class="lab"></span></span>`).join('') + punt
+      : q.volg.length ? q.volg.map(i => `<span class="tokw"><span class="tokrij"><button type="button" class="tok" data-weg="${i}" aria-label="${esc(item.stukken[i])}: haal weg">${esc(item.stukken[i])}</button></span><span class="lab"></span></span>`).join('') + punt
+      : '<span class="leeg">Klik hieronder de woorden aan, in de goede volgorde.</span>';
+    $('#stage').innerHTML = `<div class="zin" lang="${taal}" role="group" aria-label="Jouw zin">${rij}</div>`;
+    $('#caption').innerHTML = klaar && LAB.regels[item.regel] ? `<div class="f">Regel</div><div class="hand">${LAB.regels[item.regel]}</div>` : '';
+    return;
+  }
   const html = item.woorden.map((x, i) => {
     const na = x.na ? `<span class="leesteken" aria-hidden="true">${esc(x.na)}</span>` : '';
     if (x.gat) {
@@ -74,7 +94,7 @@ function tekenZin(item, stap, q) {
   $('#caption').innerHTML = klaar && LAB.regels[item.regel] ? `<div class="f">Regel</div><div class="hand">${LAB.regels[item.regel]}</div>` : '';
 }
 const hoofd = (t, i, x) => i === 0 && !x?.voor ? t[0].toUpperCase() + t.slice(1) : t;      // een antwoord vooraan in de zin krijgt een hoofdletter
-const zinTekst = (item, metAntwoord) => item.woorden.map((x, i) => (x.gat ? (x.voor || '') + (metAntwoord ? hoofd(item.antwoord[0][x.gi], i, x) : '…') + (x.achter || '') : x.w) + x.na).join(' ');
+const zinTekst = (item, metAntwoord) => item.stukken ? (metAntwoord ? item.antwoord[0][0] + item.eind : [...item.stukken].sort((a, b) => a.localeCompare(b)).join(' · ')) : item.woorden.map((x, i) => (x.gat ? (x.voor || '') + (metAntwoord ? hoofd(item.antwoord[0][x.gi], i, x) : '…') + (x.achter || '') : x.w) + x.na).join(' ');
 const toonAntwoord = a => a.join(' … ');
 function meld(t) { const m = $('#melding'); m.textContent = ''; setTimeout(() => { m.textContent = t.replace(/<[^>]+>/g, ''); }, 30); }
 
@@ -89,16 +109,20 @@ function renderVraag(r) {
   let invoer = '';
   if (stap.vorm === 'kies') invoer = `<div class="opts" role="group" aria-label="Kies">${item.opties.map(o => `<button type="button" class="opt ${klaar && isGoed(item, o) ? 'ok' : ''} ${q.gekozen === o && !isGoed(item, o) ? 'no' : ''}" data-opt="${esc(o)}" lang="${taal}" ${klaar || (q.fouteOpties || []).includes(o) ? 'disabled' : ''}>${esc(o.replace('+', ' … '))}</button>`).join('')}</div>`;
   if (stap.vorm === 'vul') invoer = `<form id="q-form" class="inrow" autocomplete="off"><label class="sr-only" for="q-in">Jouw antwoord</label><input id="q-in" lang="${taal}" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.tekst)}" ${klaar ? 'disabled' : ''}>${klaar ? '' : '<button class="btn" id="q-check">Controleer</button>'}</form>${item.gaten > 1 && !klaar ? '<p class="small">Typ de twee woorden achter elkaar, met een spatie ertussen.</p>' : ''}${TEKENS.length && !klaar ? `<div class="tekens" role="group" aria-label="Bijzondere tekens">${TEKENS.map(c => `<button type="button" class="teken" data-teken="${c}" lang="${taal}" aria-label="Teken ${c}">${c}</button>`).join('')}</div>` : ''}`;
+  if (stap.vorm === 'orden') invoer = klaar ? '' : `<div class="opts blokjes" role="group" aria-label="Woorden om te plaatsen">${q.pool.filter(i => !q.volg.includes(i)).map(i => `<button type="button" class="opt" data-stuk="${i}" lang="${taal}">${esc(item.stukken[i])}</button>`).join('') || '<span class="small">Alle woorden staan in de zin. Klik in de zin op een woord om het terug te zetten.</span>'}</div>`;
   if (stap.vorm === 'klik') invoer = `<p class="keuzeregel">Jouw keuze: <b lang="${taal}">${esc(q.keuze.map(i => item.woorden[i].w).join(', ')) || '–'}</b></p>`;
   const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>`
-    : `${stap.vorm === 'klik' ? '<button type="button" class="btn" id="q-check">Controleer</button>' : ''}${q.hint < h.length ? `<button type="button" class="btn sec hintbtn" id="q-hint">${q.hint ? 'Meer hulp' : 'Hint'}</button>` : ''}`;
+    : `${stap.vorm === 'klik' || stap.vorm === 'orden' ? '<button type="button" class="btn" id="q-check">Controleer</button>' : ''}${stap.vorm === 'orden' && q.volg.length ? '<button type="button" class="btn sec" id="q-leeg">Opnieuw</button>' : ''}${q.hint < h.length ? `<button type="button" class="btn sec hintbtn" id="q-hint">${q.hint ? 'Meer hulp' : 'Hint'}</button>` : ''}`;
   $('#left').innerHTML = `<div class="qhead"><span>${oef ? `${stap.nr}. ${esc(stap.naam)} · zin ${r.i + 1} van ${r.items.length}` : `Vrij proberen · zin ${r.res.length + 1}`}</span><span class="tag">${VORMNAAM[stap.vorm]}</span><span class="grow"></span>${oef ? '<button type="button" class="link" id="q-stop">Stoppen</button>' : ''}</div>
     <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(LAB.titel)}</div><div class="big vraagtekst">${stap.vraag}</div></div>
     ${invoer}${toonHint}<div class="fb ${q.fb?.soort || ''}" id="q-fb">${q.fb?.html || ''}</div><div class="actions">${knoppen}</div></section>`;
   document.querySelectorAll('#stage button.tok').forEach(b => b.onclick = () => { const i = +b.dataset.i, k = q.keuze.indexOf(i); if (k >= 0) q.keuze.splice(k, 1); else q.keuze.push(i); q.foutKeuze = []; render(); document.querySelector(`#stage button[data-i="${i}"]`)?.focus(); });
   document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => controleer(r, stap, b.dataset.opt));
   if ($('#q-form')) { $('#q-form').onsubmit = e => { e.preventDefault(); q.tekst = $('#q-in').value; controleer(r, stap, q.tekst); }; $('#q-in').oninput = e => { q.tekst = e.target.value; }; }
-  else if ($('#q-check')) $('#q-check').onclick = () => controleer(r, stap, q.keuze);
+  else if ($('#q-check')) $('#q-check').onclick = () => controleer(r, stap, stap.vorm === 'orden' ? q.volg : q.keuze);
+  document.querySelectorAll('[data-stuk]').forEach(b => b.onclick = () => { q.volg.push(+b.dataset.stuk); q.fb = null; render(); (document.querySelector('[data-stuk]') || $('#q-check'))?.focus(); });
+  document.querySelectorAll('[data-weg]').forEach(b => b.onclick = () => { q.volg = q.volg.filter(i => i !== +b.dataset.weg); q.fb = null; render(); (document.querySelector('[data-stuk]') || $('#q-check'))?.focus(); });
+  $('#q-leeg') && ($('#q-leeg').onclick = () => { q.volg = []; q.fb = null; render(); document.querySelector('[data-stuk]')?.focus(); });
   document.querySelectorAll('[data-teken]').forEach(b => b.onclick = () => {
     const el = $('#q-in'), a = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? a;
     el.value = el.value.slice(0, a) + b.dataset.teken + el.value.slice(e); q.tekst = el.value; el.focus(); el.setSelectionRange(a + 1, a + 1);
@@ -110,7 +134,11 @@ function renderVraag(r) {
 function controleer(r, stap, invoer) {
   const q = r.q, item = q.item, h = hints(item, stap);
   let goed, wat = '';
-  if (stap.vorm === 'klik') {
+  if (stap.vorm === 'orden') {
+    if (invoer.length < item.stukken.length) { q.fb = { soort: 'info', html: 'Gebruik eerst alle woorden.' }; render(); document.querySelector('[data-stuk]')?.focus(); return; }
+    goed = item.antwoord.some(a => a[0] === invoer.map(i => item.stukken[i]).join(' '));
+    wat = 'De volgorde klopt nog niet.';
+  } else if (stap.vorm === 'klik') {
     const mist = item.doel.filter(i => !invoer.includes(i)), teveel = invoer.filter(i => !item.doel.includes(i));
     goed = !mist.length && !teveel.length; q.foutKeuze = teveel;
     wat = [mist.length ? `Je mist ${mist.length} ${mist.length === 1 ? 'woord' : 'woorden'}.` : '', teveel.length ? `Dit hoort er niet bij: <span lang="${taal}">${esc(teveel.map(i => item.woorden[i].w).join(', '))}</span>.` : ''].join(' ');
@@ -128,12 +156,12 @@ function controleer(r, stap, invoer) {
   if (goed) { q.goed = true; q.fb = { soort: 'good', html: `<b>Goed!</b> ${regel}` }; }
   else if (q.poging < 2 && !(stap.vorm === 'kies' && item.opties.length <= 2)) {
     q.fout = true; q.hint = Math.max(q.hint, 1);
-    q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${wat} Kijk naar de hint en probeer het nog een keer.` };
+    q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${wat} Kijk naar de hint en probeer het nog een keer.${stap.vorm === 'orden' ? ' Klik in de zin op een woord om het terug te zetten.' : ''}` };
   } else {
     q.fout = true; q.goed = false;
-    q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${wat} Goed is: <b lang="${taal}">${esc(stap.vorm === 'klik' ? item.doel.map(i => item.woorden[i].w).join(', ') : toonAntwoord(item.antwoord[0]))}</b>. ${regel}` };
+    q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${wat} Goed is: <b lang="${taal}">${esc(stap.vorm === 'klik' ? item.doel.map(i => item.woorden[i].w).join(', ') : toonAntwoord(item.antwoord[0]) + (item.eind || ''))}</b>. ${regel}` };
   }
-  render(); ($('#q-verder') || $('#q-in') || $('#q-check') || document.querySelector('[data-opt]:not(:disabled)'))?.focus(); meld(q.fb.html);
+  render(); ($('#q-verder') || $('#q-in') || document.querySelector('[data-weg]') || $('#q-check') || document.querySelector('[data-opt]:not(:disabled)'))?.focus(); meld(q.fb.html);
 }
 function verder(r) {
   const q = r.q; r.res.push({ zin: zinTekst(q.item, true), schoon: !q.fout });
@@ -165,7 +193,7 @@ function renderOefen() {
   if (r) return renderVraag(r);
   tekenZin(null);
   const eerste = STAPPEN.find(s => !S.voortgang[s.id]?.gehaald);
-  $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2><p>Drie stappen, van makkelijk naar moeilijk. Een ronde is ${RONDE} zinnen. Met ${GEHAALD} zinnen zonder fout heb je de stap gehaald.</p>
+  $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2><p>${STAPPEN.length === 3 ? 'Drie' : STAPPEN.length} stappen, van makkelijk naar moeilijk. Een ronde is ${RONDE} zinnen. Met ${GEHAALD} zinnen zonder fout heb je de stap gehaald.</p>
     <ol class="path">${STAPPEN.map(s => { const p = S.voortgang[s.id]; return `<li class="${s === eerste ? 'next' : ''} ${p?.gehaald ? 'mastered' : ''}"><span class="lvnum">${p?.gehaald ? '✓' : s.nr}</span><span class="lvtxt"><b>${esc(s.naam)}</b><span>${s.kort}</span><span class="ex" lang="${taal}">${esc(zinTekst(s.items[0], false))}</span></span><span class="lvact"><button type="button" class="btn sec" data-start="${s.nr}">Start</button><span class="small">${p?.gehaald ? 'gehaald' : p ? `beste: ${p.best} van ${RONDE}` : 'nog niet gedaan'}</span></span></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft in deze browser.${opslagWerkt ? '' : ' <b>Let op: deze browser bewaart niets.</b>'}</p></section>`;
   document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => startOefen(+b.dataset.start));
