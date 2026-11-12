@@ -4,7 +4,7 @@ export default {
   klik: [
     ["Je [ne] veux [pas] regarder la télé.||ne", "Ik wil niet tv-kijken.", 4624840, "sacredceltic", 4927380],
     ["Nous [ne] pouvons [pas] vivre sans air.||ne", "We kunnen niet leven zonder lucht.", 482128, "mamat", 2095222],
-    ["Je [ne] comprends [pas] ta question.||ne", "Ik begrijp je vraag niet.", 1060607, "sacredceltic", 1060635],
+    ["Je [ne] parle [pas] le japonais.||ne", "Ik spreek geen Japans.", 793279, "Cocorico", 377766],
     ["Je [ne] sais [pas] si c'est vrai.||ne", "Ik weet niet of het waar is.", 7089, "Quazel", 646231],
     ["Ils [ne] sont [pas] là.||ne", "Ze zijn daar niet.", 8703537, "Julien_PDC", 9666347],
     ["Vous [ne] parlez [pas] anglais.||ne", "U spreekt geen Engels.", 2336995, "Amastan", 2823334],
@@ -15,7 +15,7 @@ export default {
   kies: [
     ["Elles ___ parlent pas anglais.|ne|ne", "Ze spreken geen Engels.", 2337001, "Amastan", 4722799],
     ["Je ___ lis pas ses romans.|ne|ne", "Ik lees zijn romans niet.", 130333, "Scott", 844974],
-    ["Je ___ parle pas le japonais.|ne|ne", "Ik spreek geen Japans.", 793279, "Cocorico", 377766],
+    ["Je ___ comprends pas ça.|ne|ne", "Dat versta ik niet.", 2336826, "Amastan", 940592],
     ["Je ___ mange pas de fromage.|ne|ne", "Ik eet geen kaas.", 8281240, "felix63", 12176650],
     ["Je ___ regarde pas la télé.|ne|ne", "Ik kijk niet naar de televisie.", 3364168, "Blabla", 1866494],
     ["Elle ___ peut pas conduire.|ne|ne", "Zij kan niet rijden.", 2723530, "Micsmithel", 12109657],
