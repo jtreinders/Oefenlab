@@ -1,3 +1,19 @@
+# Rekenlab 4K — integratiekandidaat met 61 vaardigheden
+
+Versie **2.9.0** voegt rk.m.010 toe met de inhoudelijk vrijgegeven 4H-maker.
+De recente G2-prestatie blijft op de actuele tier; een afzonderlijk opt-in
+signaalregister bewaart de tien verplichte denkhandelingen. G3 vraagt verse
+signalen. De bestaande 60 policies blijven ongewijzigd. Versie **2.8.0** en het
+bijbehorende cohort zijn expliciet bevroren voor historische sessies.
+
+Zie [integratie en bewijsgrenzen](meetprecisie-integratie/LEESMIJ.md) en de
+[afzonderlijke technische 4J-planning](meetprecisie-integratie/planning-4j.md).
+De acht 4J-kandidaten zijn niet geactiveerd. De PR en werkelijk geslaagde CI
+bepalen de vrijgavestatus; bron-GO alleen is geen productieacceptatie.
+Geen handmatige publicatie of wijziging aan Rekenhuis/economie.
+
+De oudere bouwoverdrachten hieronder blijven als historische documentatie staan.
+
 # Testen (afspraak 29-10-2026)
 
 | Wanneer | Wat | Tijd |

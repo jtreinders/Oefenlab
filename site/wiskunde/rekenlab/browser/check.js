@@ -28,7 +28,9 @@ export function check(q,raw){
   numericCorrect=!!m&&components.groups&&components.rest;notationCorrect=!!m;
  }
  else if(a.kind==='choice'){const s=String(raw).trim();numericCorrect=s===a.value||(/^[+-]?\d+$/.test(a.value)&&/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(s)&&numeric(s,a.value));}
- else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));}
+ else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));
+  if(q.data?.measurementPrecision)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
+ }
  else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
  else if(a.kind==='coordinates')numericCorrect=matchPoints(raw,a.points,tol);
  else if(a.kind==='graph'){
@@ -107,6 +109,10 @@ function diagnose(q,raw,r){
  const a=q.answer,s=String(raw??'').trim();
  const result=(category,message)=>({category,feedback:(r.correct?'✓ ':'! ')+message,hint:message});
  if(r.correct)return result('correct','Goed. Je kunt verder.'+(a.explanation?' Uitleg: '+a.explanation:''));
+ if(q.data?.measurementPrecision){
+  const fields=q.data.fields.filter(f=>!r.components[f.id]);
+  return result('measurement-fields',fields.length?fields.map(f=>`Controleer ${f.label}. ${f.feedback}`).join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
+ }
  if(a.kind==='remainder'){
   if(!s)return result('incomplete','Vul het aantal hele groepen en de rest in. Schrijf ook de rest als er niets overblijft.');
   const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(s),n=a.quotient*a.divisor+a.remainder;

@@ -17,3 +17,8 @@
 .percent-reference{border-left:4px solid var(--vak);background:var(--vak-soft);padding:12px 16px;border-radius:8px;margin-block:12px}.percent-reference dl{margin:0}.percent-reference dt{font-weight:700}.percent-reference dd{margin:0 0 8px;max-width:62ch}.percent-reference dd:last-child{margin-bottom:0}
 
 .measurement-answer{display:flex;align-items:center;gap:.75rem;max-width:28rem;margin:.5rem 0}.measurement-answer input{min-width:0;flex:1}.measurement-unit{font-size:1.3rem;font-weight:700;white-space:nowrap}
+/* De oorspronkelijke schaal behoudt leesbare labels op telefoon en digibord. */
+.precision-scale { max-width: 32rem; }
+.precision-scale svg { display:block; width:100%; max-height:24rem; }
+.precision-scale ul { padding-left:1.5rem; }
+.ratio-value[aria-invalid="true"] { border:2px solid var(--ol-bad); }

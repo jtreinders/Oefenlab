@@ -223,6 +223,9 @@ for(const s of percentChangeRows){skills[s.id]=s;coveragePolicies[s.id]=percentC
 export const v27Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 export const measureIds=measureRows.map(s=>s.id);
 for(const s of measureRows){skills[s.id]=s;coveragePolicies[s.id]=measurePolicies[s.id];}
+export const v28Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+skills['rk.m.010']={id:'rk.m.010',module:'M',label:'Meetprecisie en begrensde meetfouten',prerequisites:['rk.g.038'],variants:['vorm-a','vorm-b'],tiers:['Schaalstap en wijzerwaarde, visueel of serieel','Afronden en bekende afwijking corrigeren','Gesloten meetinterval, breedte en toetswaarde','Begrensde fouten combineren en resolutiebudget','Meetverschillen en instrumentbudgetten numeriek onderbouwen']};
+coveragePolicies['rk.m.010']={minContents:4,minStructures:2,allowedStructures:['vorm-a','vorm-b'],signalPolicy:{minContents:2,maxAgeDays:7,signals:Object.fromEntries(Array.from({length:5},(_,i)=>['vorm-a','vorm-b'].map(variant=>[`meetprecisie:t${i+1}:${variant}`,{minTier:i+1,tier:i+1,variant,separateRepresentations:i===0}])).flat())}};
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

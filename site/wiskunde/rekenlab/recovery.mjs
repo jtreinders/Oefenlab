@@ -35,6 +35,8 @@ export function recover(saved){
    if(s.review&&!validReview(s.review)){delete s.review;warnings.push('herhalingsgegevens');}
    if(s.reviewHistory&&(!Array.isArray(s.reviewHistory)||s.reviewHistory.some(r=>!validReview(r)))){delete s.reviewHistory;warnings.push('herhalingshistorie');}
    if(s.tableEvidence&&(!object(s.tableEvidence)||Object.values(s.tableEvidence).some(e=>!object(e)||!Array.isArray(e.recent)||!Array.isArray(e.facts)||!count(e.successes)||typeof e.suspected!=='boolean'||!tier(e.tier)))){delete s.tableEvidence;s.mastered=false;warnings.push('tafelbewijs');}
+   if(s.signalLedger&&(!object(s.signalLedger)||Object.values(s.signalLedger).some(xs=>!Array.isArray(xs)||xs.length>100||xs.some(h=>!object(h)||!tier(h.tier)||h.first!==true||h.primaryEvidenceEligible!==true||!id(h.questionId)||typeof h.contentKey!=='string'||!Number.isFinite(h.at)||!Array.isArray(h.coverageSignals))))){delete s.signalLedger;s.mastered=false;warnings.push('signaalbewijs');}
+   if(s.signalTurn!==undefined&&!count(s.signalTurn)){delete s.signalTurn;warnings.push('signaalplanning');}
    if(s.nextVariant!==undefined&&!count(s.nextVariant)){delete s.nextVariant;warnings.push('variantteller');}
   }
   if(learner.planner){

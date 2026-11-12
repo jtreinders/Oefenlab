@@ -53,3 +53,6 @@ import '../fase1-review/risicos.test.mjs';
 import '../bouwronde4j-review/review.test.mjs';
 // Inactieve getallen-/breukkandidaten; geen activering.
 import "../bouwronde4j/tests/model.test.mjs";
+
+// Integratie 4K: dezelfde runtime, historisch cohort en onafhankelijke orakels.
+import '../meetprecisie-integratie/integration.test.mjs';
