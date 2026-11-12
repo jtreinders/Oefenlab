@@ -29,8 +29,19 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .vbzin{font-size:1.25rem;font-weight:700}
 .naslag ol,.naslag ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .andere{margin-top:16px}
-.andere ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.anderegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px}
+.andere ul{list-style:none;margin:0;padding:0;display:grid}
 .andere li a{display:flex;align-items:center;min-height:44px;color:var(--vak)}
 .andere a[aria-current="page"]{font-weight:700;text-decoration:none;color:var(--ink)}
 @media (max-width:880px){.stage.zinvak{min-height:0;padding:14px 12px}.tok{font-size:1.3rem;min-height:44px;padding:5px 8px}}
 @media (max-width:520px){.tok,.leesteken{font-size:1.15rem}}
+.vast{font-size:1.55rem;align-self:center;padding:0 1px}
+.tekens{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.teken{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-size:1.15rem;cursor:pointer}
+.teken:hover{border-color:var(--vak)}
+.andere h3{margin:8px 0 0;font-size:1rem}
+@media (max-width:880px){.vast{font-size:1.3rem}}
+@media (max-width:520px){.vast{font-size:1.15rem}}
+.tabelrol{overflow-x:auto;max-width:100%}
+.tabelrol:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
+.taaltabel{white-space:nowrap}

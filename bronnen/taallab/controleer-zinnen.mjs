@@ -1,23 +1,63 @@
 // node bronnen/taallab/controleer-zinnen.mjs
-// Controle van de zinnen: elk item heeft een geldig antwoord, een bestaande regel en precies één gat of doel.
+// Controleert alle taallabs: per stap 30 unieke zinnen, een bestaande regel, één gat (of twee bij tweedelige antwoorden),
+// kloppende keuzes, en per lab of het antwoord bij de regel en het werkwoord past (vervoegingstabellen hieronder).
+import { readdirSync } from 'node:fs';
+const SITE = new URL('../../site/', import.meta.url);
+let fout = 0, totaal = 0; const zeg = t => { console.log('FOUT', t); fout++; };
+const tabel = (vormen, volgorde) => Object.fromEntries(volgorde.map((p, i) => [p, vormen.split(' ')[i]]));
+const FR = ['je', 'tu', 'il', 'nous', 'vous', 'ils'], DE = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
+const fr = v => tabel(v, FR), de = v => tabel(v, DE);
+const klinkerFr = w => /^[aeiouhéèêâîôûœ]/i.test(w);
+const STERK = { fahren: 'fährst fährt', schlafen: 'schläfst schläft', tragen: 'trägst trägt', waschen: 'wäschst wäscht', fallen: 'fällst fällt', laufen: 'läufst läuft', essen: 'isst isst', geben: 'gibst gibt', nehmen: 'nimmst nimmt', sprechen: 'sprichst spricht', helfen: 'hilfst hilft', treffen: 'triffst trifft', vergessen: 'vergisst vergisst', werfen: 'wirfst wirft', lesen: 'liest liest', sehen: 'siehst sieht' };
+const STERKREGEL = { fahren: 'a', schlafen: 'a', tragen: 'a', waschen: 'a', fallen: 'a', laufen: 'au', essen: 'ei', geben: 'ei', nehmen: 'ei', sprechen: 'ei', helfen: 'ei', treffen: 'ei', vergessen: 'ei', werfen: 'ei', lesen: 'eie', sehen: 'eie' };
+const MODAAL = { können: de('kann kannst kann können könnt können'), müssen: de('muss musst muss müssen müsst müssen'), wollen: de('will willst will wollen wollt wollen'), dürfen: de('darf darfst darf dürfen dürft dürfen'), sollen: de('soll sollst soll sollen sollt sollen') };
+const inf = zin => (zin.match(/\(([^)]+)\)/) || [])[1];
 
-let fout = 0; const zeg = t => { console.log('FOUT', t); fout++; };
-for (const id of ['to-be', 'present-simple-s', 'a-an']) {
-  const L = (await import(`../../site/engels/grammatica/${id}.js`)).default;
+// Per lab: geeft het verwachte antwoord (of undefined als er niets te controleren is).
+const VERWACHT = {
+  'engels/to-be': (z, r) => ({ i: 'am', ev: 'is', mv: 'are' })[r],
+  'engels/a-an': (z, r) => r.endsWith('an') ? 'an' : 'a',
+  'frans/lidwoorden': (z, r, s) => s.id === 'kies' ? { m: 'le', v: 'la', kl: "l'", mv: 'les' }[r] : { m: 'un', v: 'une', mv: 'des' }[r],
+  'frans/etre': (z, r) => fr('suis es est sommes êtes sont')[r],
+  'frans/avoir': (z, r) => fr('ai as a avons avez ont')[r],
+  'frans/werkwoorden-er': (z, r, s) => s.id === 'vul' ? inf(z).slice(0, -2) + fr('e es e ons ez ent')[r] : undefined,
+  'frans/aller-faire': (z, r) => (inf(z) === 'aller' ? fr('vais vas va allons allez vont') : fr('fais fais fait faisons faites font'))[r],
+  'frans/ontkenning': (z, r, s) => s.id === 'kies' ? (klinkerFr(z.split('___ ')[1]) ? "n'" : 'ne') : (klinkerFr(inf(z)) ? `n'${inf(z)} pas` : `ne ${inf(z)} pas`),
+  'duits/lidwoorden': (z, r, s) => s.id === 'kies' ? { m: 'der', v: 'die', o: 'das', mv: 'die' }[r] : { m: 'ein', v: 'eine', o: 'ein' }[r],
+  'duits/sein-haben': (z, r) => (inf(z) === 'sein' ? de('bin bist ist sind seid sind') : de('habe hast hat haben habt haben'))[r],
+  'duits/praesens': (z, r, s) => { if (s.id !== 'vul') return undefined; const st = inf(z).slice(0, -2), p = r.split('_')[0], e = /[td]$/.test(st) && ['du', 'er', 'ihr'].includes(p); if (e !== r.endsWith('_e')) return '(regel -e klopt niet)'; return st + (e ? 'e' : '') + de('e st t en t en')[p]; },
+  'duits/sterke-werkwoorden': (z, r, s, a) => { if (s.id !== 'vul') return undefined; const v = inf(z), [du, er] = STERK[v].split(' '); if (r === 'geen') return [v.slice(0, -2) + 'e', v, v.slice(0, -2) + 't'].includes(a) ? a : '(geen wissel verwacht)'; if (r !== STERKREGEL[v]) return '(regel past niet bij werkwoord)'; return /^Du /.test(z) ? du : er; },
+  'duits/modale-werkwoorden': (z, r, s) => s.id === 'klik' ? undefined : MODAAL[inf(z)][r],
+  'duits/scheidbare-werkwoorden': (z, r, s, a) => { if (s.id === 'klik') return undefined; const v = inf(z), voor = a.split('+').pop(); return v.startsWith(voor) ? a : '(voorvoegsel past niet)'; }
+};
+
+for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new URL(`${vak}/grammatica/`, SITE)).filter(n => n.endsWith('.js'))) {
+  const id = `${vak}/${f.slice(0, -3)}`, L = (await import(new URL(`${vak}/grammatica/${f}`, SITE))).default;
+  for (const veld of ['wat', 'stappen', 'letop', 'voorbeelden']) if (!L.uitleg?.[veld]?.length) zeg(`${id}: uitleg.${veld} ontbreekt`);
+  if (L.stappen.map(s => s.vorm).join() !== 'klik,kies,vul') zeg(`${id}: stappen`);
   for (const s of L.stappen) {
     if (s.zinnen.length !== 30) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen`);
     if (new Set(s.zinnen).size !== s.zinnen.length) zeg(`${id}/${s.id}: dubbele zin`);
     for (const z of s.zinnen) {
+      totaal++;
       const [zin, a, r, o] = z.split('|');
       if (!L.regels[r]) zeg(`${id}/${s.id}: regel '${r}' in: ${z}`);
-      if (s.vorm === 'klik') { if ((zin.match(/\[/g) || []).length < 1 || a) zeg(`${id}: klik ${z}`); }
-      else { if ((zin.match(/___/g) || []).length !== 1 || !a) zeg(`${id}: gat ${z}`); const op = o ? o.split(',') : s.opties; if (s.vorm === 'kies' && (!op || !op.includes(a))) zeg(`${id}: optie ${z}`); }
-      if (id === 'to-be' && s.vorm !== 'klik') { const verw = { i: 'am', ev: 'is', mv: 'are' }[r]; if (a !== verw) zeg(`to-be regel/antwoord: ${z}`); }
-      if (id === 'to-be' && s.vorm === 'klik') { const w = zin.match(/\[(.+?)\]/)[1].toLowerCase(); if (w !== { i: 'am', ev: 'is', mv: 'are' }[r]) zeg(`to-be klik: ${z}`); }
-      if (id === 'a-an' && s.vorm !== 'klik') { if ((r.endsWith('an') ? 'an' : 'a') !== a) zeg(`a-an: ${z}`); const na = zin.split('___ ')[1][0].toLowerCase(); const kl = 'aeiou'.includes(na); if (!r.startsWith('klank') && kl !== (a === 'an')) zeg(`a-an klank: ${z}`); }
-      if (id === 'a-an' && s.vorm === 'klik') { const m = zin.match(/\b(an?) \[(.)/); if (!m) zeg(`a-an klik: ${z}`); else { if ((r.endsWith('an') ? 'an' : 'a') !== m[1]) zeg(`a-an klik regel: ${z}`); if (!r.startsWith('klank') && 'aeiou'.includes(m[2].toLowerCase()) !== (m[1] === 'an')) zeg(`a-an klik klank: ${z}`); } }
-      if (id === 'present-simple-s' && s.vorm !== 'klik') { const g = r === 'geen'; if (g === /(s)$/.test(a) && !['miss'].includes(a)) zeg(`ps: ${z}`); if (r === 'es' && !a.endsWith('es')) zeg(`ps es: ${z}`); if (r === 'ies' && !a.endsWith('ies')) zeg(`ps ies: ${z}`); }
+      if (/\s[?!.,]/.test(zin) || /  /.test(zin)) zeg(`${id}: spatie voor leesteken of dubbele spatie: ${z}`);
+      if (s.vorm === 'klik') { if (!zin.includes('[') || a) zeg(`${id}: klik ${z}`); continue; }
+      const gaten = (zin.match(/___/g) || []).length, delen = (a || '').split('/')[0].split('+').length;
+      if (!a || gaten !== delen) zeg(`${id}: gaten ${z}`);
+      const op = o ? o.split(',') : s.opties;
+      if (s.vorm === 'kies' && (!op || !op.includes(a) || new Set(op).size !== op.length)) zeg(`${id}: keuzes ${z}`);
+      const verw = VERWACHT[id]?.(zin, r, s, a);
+      if (verw !== undefined && verw !== a) zeg(`${id}/${s.id}: verwacht '${verw}', staat '${a}': ${z}`);
     }
   }
 }
-console.log(fout ? `${fout} fouten` : 'Zinnen in orde (270)');
+// Engels present simple: -s, -es, -ies of geen uitgang
+{
+  const L = (await import(new URL('engels/grammatica/present-simple-s.js', SITE))).default;
+  for (const s of L.stappen.filter(x => x.vorm !== 'klik')) for (const z of s.zinnen) { const [, a, r] = z.split('|');
+    if ((r === 'geen') === /s$/.test(a) && a !== 'miss') zeg(`present simple: ${z}`); if (r === 'es' && !a.endsWith('es')) zeg(`present simple -es: ${z}`); if (r === 'ies' && !a.endsWith('ies')) zeg(`present simple -ies: ${z}`); }
+}
+console.log(fout ? `${fout} fouten` : `Zinnen in orde (${totaal})`);
+process.exit(fout ? 1 : 0);

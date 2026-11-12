@@ -77,6 +77,16 @@ window.VAKKEN = [
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
+  ]},
+  { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
+  ]},
+  { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
   ]}
 ];
 
@@ -615,6 +625,102 @@ window.ONDERDELEN = [
     tekst: "Is het a of an? Let op de klank van het volgende woord.",
     plaatje: "img/engels-a-an.jpg",
     bestand: "engels/grammatica/a-an.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Lidwoorden: le, la, les, un, une, des", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
+    plaatje: "img/frans-lidwoorden.jpg",
+    bestand: "frans/grammatica/lidwoorden.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "être", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Je suis, tu es, il est … Klik aan, kies en typ de goede vorm van être.",
+    plaatje: "img/frans-etre.jpg",
+    bestand: "frans/grammatica/etre.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "avoir", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "J’ai, tu as, il a … Klik aan, kies en typ de goede vorm van avoir.",
+    plaatje: "img/frans-avoir.jpg",
+    bestand: "frans/grammatica/avoir.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Werkwoorden op -er", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Parler, jouer, aimer: welke uitgang hoort bij het onderwerp? Oefen in drie stappen.",
+    plaatje: "img/frans-werkwoorden-er.jpg",
+    bestand: "frans/grammatica/werkwoorden-er.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "aller en faire", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Je vais, nous faisons … Oefen de vormen van aller en faire.",
+    plaatje: "img/frans-aller-faire.jpg",
+    bestand: "frans/grammatica/aller-faire.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Ontkenning: ne … pas", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ne … pas: waar staan de twee woorden, en wanneer wordt het n’?",
+    plaatje: "img/frans-ontkenning.jpg",
+    bestand: "frans/grammatica/ontkenning.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Lidwoorden: der, die, das, ein, eine", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Der, die of das? Ein of eine? Oefen de Duitse lidwoorden in drie stappen.",
+    plaatje: "img/duits-lidwoorden.jpg",
+    bestand: "duits/grammatica/lidwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "sein en haben", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ich bin, du hast, ihr seid … Oefen de vormen van sein en haben.",
+    plaatje: "img/duits-sein-haben.jpg",
+    bestand: "duits/grammatica/sein-haben.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Präsens: regelmatige werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ich spiele, du spielst, er spielt: welke uitgang hoort bij het onderwerp?",
+    plaatje: "img/duits-praesens.jpg",
+    bestand: "duits/grammatica/praesens.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Sterke werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Fahren wordt er fährt, geben wordt du gibst. Oefen de klinkerwissel.",
+    plaatje: "img/duits-sterke-werkwoorden.jpg",
+    bestand: "duits/grammatica/sterke-werkwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Modale werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Können, müssen, wollen, dürfen en sollen: kies en typ de goede vorm.",
+    plaatje: "img/duits-modale-werkwoorden.jpg",
+    bestand: "duits/grammatica/modale-werkwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "zinsbouw",
+    titel: "Scheidbare werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Aufstehen: ich stehe … auf. Zet de twee delen op de goede plek.",
+    plaatje: "img/duits-scheidbare-werkwoorden.jpg",
+    bestand: "duits/grammatica/scheidbare-werkwoorden.html"
   }
 
 

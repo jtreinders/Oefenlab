@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>être oefenen · Franse grammatica</title>
+<meta name="description" content="Oefen het Franse werkwoord être: suis, es, est, sommes, êtes en sont. Met uitleg en drie stappen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/taallab.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="frans" data-lab="etre" data-taal="fr">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">être <small>Franse grammatica · je suis, tu es, il est</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
+    <aside class="viewer-card" aria-label="De zin">
+      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
+
+  <nav class="card andere" aria-label="Andere onderdelen van de Franse grammatica">
+    <h2>Ander onderdeel oefenen</h2>
+    <div class="anderegrid"><div><h3>Werkwoorden</h3><ul><li><a href="etre.html" aria-current="page">être</a></li><li><a href="avoir.html">avoir</a></li><li><a href="werkwoorden-er.html">Werkwoorden op -er</a></li><li><a href="aller-faire.html">aller en faire</a></li></ul></div><div><h3>Woordsoorten</h3><ul><li><a href="lidwoorden.html">Lidwoorden</a></li></ul></div><div><h3>Zinsbouw</h3><ul><li><a href="ontkenning.html">Ontkenning</a></li></ul></div></div>
+  </nav>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
+    <p><b>Opbouw.</b> Eén onderdeel van de grammatica, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent Frans nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
+    <p><b>Invullen.</b> Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.</p>
+    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
+    <p class="small" id="docent-status" role="status"></p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="../../gedeeld/taallab.js"></script>
+</body>
+</html>
