@@ -23,6 +23,15 @@ const VERWACHT = {
   'frans/werkwoorden-er': (z, r, s) => s.id === 'vul' ? inf(z).slice(0, -2) + fr('e es e ons ez ent')[r] : undefined,
   'frans/aller-faire': (z, r) => (inf(z) === 'aller' ? fr('vais vas va allons allez vont') : fr('fais fais fait faisons faites font'))[r],
   'frans/ontkenning': (z, r, s) => s.id === 'kies' ? (klinkerFr(z.split('___ ')[1]) ? "n'" : 'ne') : (klinkerFr(inf(z)) ? `n'${inf(z)} pas` : `ne ${inf(z)} pas`),
+  'frans/futur-proche': (z, r, s) => s.id === 'klik' ? undefined : fr('vais vas va allons allez vont')[r] + (s.id === 'vul' ? ' ' + inf(z) : ''),
+  'frans/bijvoeglijk-naamwoord': (z, r, s) => { if (s.id === 'klik') return undefined; const b = inf(z); if (r === 'gelijk') return b.endsWith('e') ? b : '(gelijk past niet)'; return b.endsWith('e') ? '(eindigt op -e)' : b + { m: '', v: 'e', mmv: 's', vmv: 'es' }[r]; },
+  'frans/bezittelijk': (z, r, s) => { if (s.id === 'klik') return undefined; const c = z.match(/\((mijn|jouw|zijn|haar|onze|jullie|hun)\)/)[1], T = { mijn: ['mon', 'ma', 'mes'], jouw: ['ton', 'ta', 'tes'], zijn: ['son', 'sa', 'ses'], haar: ['son', 'sa', 'ses'], onze: ['notre', 'notre', 'nos'], jullie: ['votre', 'votre', 'vos'], hun: ['leur', 'leur', 'leurs'] }[c]; const lang = ['onze', 'jullie', 'hun'].includes(c); if (lang !== (r === 'ev' || (lang && r === 'mv'))) return '(regel past niet bij het woord)'; return { m: T[0], kl: T[0], v: T[1], ev: T[0], mv: T[2] }[r]; },
+  'frans/meervoud': (z, r, s) => { if (s.id !== 'vul') return undefined; const b = inf(z); return r === 's' ? b + 's' : r === 'x' ? (/(eau|eu)$/.test(b) ? b + 'x' : '(geen -eau/-eu)') : r === 'aux' ? (b.endsWith('al') ? b.slice(0, -2) + 'aux' : '(geen -al)') : (/[sxz]$/.test(b) ? b : '(eindigt niet op s/x/z)'); },
+  'frans/passe-compose-avoir': (z, r, s) => { if (s.id === 'klik') return undefined; if (s.id === 'kies') return fr('ai as a avons avez ont')[r]; const v = inf(z), O = { faire: 'fait', prendre: 'pris', voir: 'vu', avoir: 'eu', 'être': 'été', boire: 'bu', lire: 'lu', mettre: 'mis', dire: 'dit', 'écrire': 'écrit' }; return O[v] ? (r === 'onr' ? O[v] : '(onregelmatig)') : v.endsWith('er') ? (r === 'er' ? v.slice(0, -2) + 'é' : '(regel er)') : (r === 'ir' ? v.slice(0, -1) : '(regel ir)'); },
+  'frans/passe-compose-etre': (z, r, s) => { if (s.id === 'klik') return undefined; const P = { aller: 'allé', venir: 'venu', arriver: 'arrivé', partir: 'parti', entrer: 'entré', sortir: 'sorti', monter: 'monté', descendre: 'descendu', rester: 'resté', tomber: 'tombé', rentrer: 'rentré', retourner: 'retourné' }; return P[inf(z)] + { m: '', v: 'e', mmv: 's', vmv: 'es' }[r]; },
+  'frans/delend-lidwoord': (z, r, s) => s.id === 'klik' ? undefined : { m: 'du', v: 'de la', kl: "de l'", mv: 'des' }[r],
+  'frans/a-de-lidwoord': (z, r, s) => s.id === 'klik' ? undefined : s.id === 'kies' ? { m: 'au', v: 'à la', kl: "à l'", mv: 'aux' }[r] : { m: 'du', v: 'de la', kl: "de l'", mv: 'des' }[r],
+  'frans/wederkerend': (z, r, s) => { if (s.id === 'klik') return undefined; const pr = fr('me te se nous vous se')[r]; if (s.id === 'kies') return pr; const v = inf(z).replace(/^s(e |')/, ''), vorm = v.slice(0, -2) + fr('e es e ons ez ent')[r]; return (klinkerFr(v) && pr.length === 2 ? pr[0] + "'" : pr + ' ') + vorm; },
   'duits/lidwoorden': (z, r, s) => s.id === 'kies' ? { m: 'der', v: 'die', o: 'das', mv: 'die' }[r] : { m: 'ein', v: 'eine', o: 'ein' }[r],
   'duits/sein-haben': (z, r) => (inf(z) === 'sein' ? de('bin bist ist sind seid sind') : de('habe hast hat haben habt haben'))[r],
   'duits/praesens': (z, r, s) => { if (s.id !== 'vul') return undefined; const st = inf(z).slice(0, -2), p = r.split('_')[0], e = /[td]$/.test(st) && ['du', 'er', 'ihr'].includes(p); if (e !== r.endsWith('_e')) return '(regel -e klopt niet)'; return st + (e ? 'e' : '') + de('e st t en t en')[p]; },
@@ -49,6 +58,7 @@ for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new 
       if (!a || gaten !== delen) zeg(`${id}: gaten ${z}`);
       const op = o ? o.split(',') : s.opties;
       if (s.vorm === 'kies' && (!op || !op.includes(a) || new Set(op).size !== op.length)) zeg(`${id}: keuzes ${z}`);
+      if (['frans/delend-lidwoord', 'frans/a-de-lidwoord', 'frans/lidwoorden'].includes(id)) { const m = (zin.match(/\((m|v|mv)\)/) || [])[1], na = zin.split('___ ')[1] || ''; if (m && ((m === 'mv') !== (r === 'mv') || (!(id === 'frans/lidwoorden' && s.id === 'vul') && (r === 'kl') !== (m !== 'mv' && klinkerFr(na))) || (r === 'm' && m !== 'm') || (r === 'v' && m !== 'v'))) zeg(`${id}: (m)/(v)/(mv) past niet bij regel of beginletter: ${z}`); }
       const verw = VERWACHT[id]?.(zin, r, s, a);
       if (verw !== undefined && verw !== a) zeg(`${id}/${s.id}: verwacht '${verw}', staat '${a}': ${z}`);
     }
