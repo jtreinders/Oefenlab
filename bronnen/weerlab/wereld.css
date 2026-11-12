@@ -131,3 +131,17 @@
 .mol-doekvak{position:relative}
 .mol-laag{position:absolute;left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--ol-line);font-size:13px;font-weight:700;color:var(--ol-ink)}
 .mol-laag-boven{top:8px}.mol-laag-onder{bottom:8px}
+/* A6 — schakelaar Plat (2D) / Bol (3D) */
+.atlas-beeldkeuze{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-end}
+.atlas-beeldkeuze button{min-height:44px}
+.atlas-viewport[hidden]{display:none}
+.atlas-bol{position:relative;background:radial-gradient(circle at 50% 45%,#1b2c4a 0,#0b1526 70%);overflow:hidden;touch-action:none;cursor:grab}
+.atlas-bol:focus-visible{outline:3px solid var(--vak);outline-offset:-3px}
+.atlas-bol canvas{display:block;width:100%;height:100%}
+.bol-markers{position:absolute;inset:0;pointer-events:none}
+.atlas .atlas-bol .bol-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--vak);color:#fff;font:700 18px var(--font-body,inherit);cursor:pointer;box-shadow:0 0 0 2px var(--vak)}
+.atlas .atlas-bol .bol-marker[aria-pressed=true]{background:#fff;color:var(--vak);box-shadow:0 0 0 3px var(--vak),0 0 0 6px #fff}
+.bol-marker:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.atlas-onderzoeklink a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--vak);color:#fff;font-weight:700;text-decoration:none}
+.atlas-onderzoeklink span{display:block;margin-top:6px;font-size:15px;color:var(--ol-soft)}
+@media(max-width:540px){.atlas-beeldkeuze{justify-content:flex-start;margin-top:10px}}
