@@ -1,0 +1,36 @@
+/* Taallab: alleen wat bij de kleine grammaticalabs hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.stage.zinvak{height:auto;min-height:220px;touch-action:auto;display:flex;align-items:center;padding:22px 18px}
+.zin{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 8px;line-height:1.2;width:100%}
+.tokw{display:inline-grid;justify-items:center;gap:4px}
+.tokrij{display:inline-flex;align-items:flex-end}
+.tok{min-height:48px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;font-size:1.55rem;border:2px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-family:var(--font-body)}
+button.tok{border-color:var(--line);background:var(--card);cursor:pointer}
+button.tok:hover:not(:disabled){border-color:var(--vak)}
+button.tok[aria-pressed="true"]{background:var(--wash);border-color:var(--vak);box-shadow:inset 0 -4px 0 var(--vak);font-weight:700}
+button.tok:disabled{cursor:default;color:var(--ink)}
+.tok.gat{min-width:4.5em;border:2px dashed var(--vak);background:var(--wash);font-weight:700}
+.tok.ok{border-style:dashed;border-color:var(--good);background:var(--ol-good-bg);font-weight:700}
+.tok.no{border-color:var(--bad);background:var(--badwash)}
+.leesteken{font-size:1.55rem;padding:0 0 8px 2px}
+.lab{font-size:.8rem;font-weight:700;min-height:1.1em}
+.lab .x{color:var(--bad)}.lab .v{color:var(--good)}
+.vraagtekst{font-size:1.3rem!important}
+.keuzeregel{font-size:1.05rem;min-height:1.5em}
+.keuzeregel b{color:var(--vak)}
+.opt{font-size:1.3rem;padding:.35em 1.1em;min-width:4.5em}
+.opt.ok{border-color:var(--good);background:var(--ol-good-bg)}
+.opt.no{border-color:var(--bad);background:var(--badwash)}
+.qhead .grow{flex:1}
+.taaltabel{border-collapse:collapse;font-size:1.05rem}
+.taaltabel th,.taaltabel td{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:left}
+.taaltabel th{font-weight:400;color:var(--muted)}
+.taaltabel td b{color:var(--vak)}
+.vbzin{font-size:1.25rem;font-weight:700}
+.naslag ol,.naslag ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.andere{margin-top:16px}
+.andere ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.andere li a{display:flex;align-items:center;min-height:44px;color:var(--vak)}
+.andere a[aria-current="page"]{font-weight:700;text-decoration:none;color:var(--ink)}
+@media (max-width:880px){.stage.zinvak{min-height:0;padding:14px 12px}.tok{font-size:1.3rem;min-height:44px;padding:5px 8px}}
+@media (max-width:520px){.tok,.leesteken{font-size:1.15rem}}
