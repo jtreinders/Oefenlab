@@ -1,7 +1,7 @@
 // node bronnen/taallab/controleer-zinnen.mjs
 // Controleert alle taallabs: per stap 30 unieke zinnen, een bestaande regel, één gat (of twee bij tweedelige antwoorden),
 // kloppende keuzes, en per lab of het antwoord bij de regel en het werkwoord past (vervoegingstabellen hieronder).
-import { readdirSync } from 'node:fs';
+import { readdirSync, existsSync } from 'node:fs';
 const SITE = new URL('../../site/', import.meta.url);
 let fout = 0, totaal = 0; const zeg = t => { console.log('FOUT', t); fout++; };
 const tabel = (vormen, volgorde) => Object.fromEntries(volgorde.map((p, i) => [p, vormen.split(' ')[i]]));
@@ -50,12 +50,16 @@ const VERWACHT = {
   'duits/scheidbare-werkwoorden': (z, r, s, a) => { if (s.id === 'klik') return undefined; const v = inf(z), voor = a.split('+').pop(); return v.startsWith(voor) ? a : '(voorvoegsel past niet)'; }
 };
 
-for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new URL(`${vak}/grammatica/`, SITE)).filter(n => n.endsWith('.js'))) {
+for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new URL(`${vak}/grammatica/`, SITE)).filter(n => n.endsWith('.js') && !n.endsWith('.tatoeba.js'))) {
   const id = `${vak}/${f.slice(0, -3)}`, L = (await import(new URL(`${vak}/grammatica/${f}`, SITE))).default;
   for (const veld of ['wat', 'stappen', 'letop', 'voorbeelden']) if (!L.uitleg?.[veld]?.length) zeg(`${id}: uitleg.${veld} ontbreekt`);
   if (L.stappen.length !== 3 || L.stappen.some(s => !['klik', 'kies', 'vul', 'orden'].includes(s.vorm)) || new Set(L.stappen.map(s => s.id)).size !== 3) zeg(`${id}: stappen`);
+  // Zinnen uit Tatoeba (<lab>.tatoeba.js) gaan door dezelfde controles; ze tellen niet mee voor het minimum van eigen zinnen.
+  const X = existsSync(new URL(`${vak}/grammatica/${f.slice(0, -3)}.tatoeba.js`, SITE)) ? (await import(new URL(`${vak}/grammatica/${f.slice(0, -3)}.tatoeba.js`, SITE))).default : {};
+  for (const [sid, rij] of Object.entries(X)) { if (!L.stappen.some(s => s.id === sid)) zeg(`${id}: Tatoeba-stap '${sid}' bestaat niet`); for (const t of rij) if (t.length !== 5 || !t[1] || !Number.isInteger(t[2]) || !Number.isInteger(t[4]) || /[<>|]/.test(t[1] + t[3])) zeg(`${id}: Tatoeba-zin onvolledig: ${t}`); }
   for (const s of L.stappen) {
-    if (s.zinnen.length < 20) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen (minstens 20)`);
+    if (s.zinnen.length < 20 && (s.eigen ??= s.zinnen.length) < 20) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen (minstens 20)`);
+    s.zinnen = [...s.zinnen, ...(X[s.id] || []).map(t => t[0])];
     if (new Set(s.zinnen).size !== s.zinnen.length) zeg(`${id}/${s.id}: dubbele zin`);
     for (const z of s.zinnen) {
       totaal++;

@@ -78,6 +78,8 @@ GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw']
 
 def pagina(vak, lab, kop, onder, beschrijving):
     t = TALEN[vak]
+    # Staat er <lab>.tatoeba.js naast het lab (zie bronnen/taallab/tatoeba/)? Dan laadt de motor die zinnen erbij.
+    extra = ' data-extra="tatoeba"' if (SITE / vak / 'grammatica' / f'{lab}.tatoeba.js').exists() else ''
     delen = []
     for groep in GROEPEN:
         items = ''.join(f'<li><a href="{l}.html"{" aria-current=\"page\"" if l == lab else ""}>{k}</a></li>'
@@ -97,7 +99,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
 <link rel="icon" href="data:,">
 </head>
-<body data-vak="{vak}" data-lab="{lab}" data-taal="{t['taal']}">
+<body data-vak="{vak}" data-lab="{lab}" data-taal="{t['taal']}"{extra}>
 <div class="wrap">
   <header class="top">
     <h1 class="logo">{kop} <small>{t['bijv']} grammatica · {onder}</small></h1>

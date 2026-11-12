@@ -1,0 +1,71 @@
+# Zinnen uit Tatoeba die na lezen niet geschikt zijn voor een oefenlab in de onderbouw.
+# Een nummer per regel, daarachter de reden. kies.py slaat deze zinnen over.
+273773 uitdrukking (all ears)
+671753 vreemde zin
+388870 vreemde zin
+7106617 onaardig
+1164098 vertaling krom
+317049 over uiterlijk
+17453 vertaling niet letterlijk
+9698475 moeilijk woord
+8749145 over een beperking
+22003 vertaling Vlaams
+6550178 ongeluk
+12430170 moeilijk woord
+4655548 over uiterlijk
+575784 over uiterlijk
+4580969 over een beperking
+9155355 moeilijk woord
+1193502 onaardig
+8637746 vertaling klopt niet
+8620065 somber
+13300223 vreemde zin
+8724344 afkomst
+13768250 vertaling niet letterlijk
+1053588 advocaat
+7553562 vreemde zin
+1200919 moeilijk
+1898979 over uiterlijk
+11121023 ziekte
+4765163 relatie
+1074496 voltooide tijd, geen vorm van avoir als hoofdwerkwoord
+7481587 vreemde zin
+2042001 klachten
+5396474 bijna gelijk aan 5396473
+2366400 jaloers
+9132851 moeilijke uitdrukking
+1704642 moeilijk woord
+12440947 moeilijke constructie
+2169729 vertaling klopt niet
+11824926 te moeilijk
+7823043 ziekte
+8244891 moeilijke constructie
+2366417 jaloers
+8172809 scheidbaar werkwoord (anhaben)
+292777 Engelse maat (feet)
+566390 vreemde zin
+3388202 past niet bij leerlingen
+1895822 onaardig
+6121122 vreemde zin
+575788 over uiterlijk
+4655364 over uiterlijk
+1506775 relatie
+1121175 vreemde zin
+1342216 vertaling niet letterlijk
+3671102 uitdrukking
+4898425 voltooide tijd
+1126925 boosheid
+7481582 vreemde zin
+11510480 te moeilijk
+16305 Engels niet goed
+4655368 over leeftijd
+4655365 over leeftijd
+3923956 typfout in de vertaling
+1200918 moeilijk
+1121174 vreemde zin
+2842038 voltooide tijd
+5381213 onaardig
+7581906 vertaling misleidend (professeur is leraar)
+7610007 vertaling onduidelijk
+381433 vertaling niet letterlijk
+4654087 bijna gelijk aan 4654088
