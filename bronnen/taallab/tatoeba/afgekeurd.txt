@@ -69,3 +69,100 @@
 7610007 vertaling onduidelijk
 381433 vertaling niet letterlijk
 4654087 bijna gelijk aan 4654088
+256407 moeilijke constructie
+293248 uitdrukking
+10790149 moeilijke constructie
+3123369 moeilijke constructie
+13474915 vertaling ouderwets
+3347144 verleden tijd in de zin
+2354230 uitdrukking
+7011743 vertaling niet letterlijk
+9052059 bijna gelijk aan 9052058
+1383037 toekomende tijd in de zin
+2340718 negatief
+5975429 politie
+1578675 uitdrukking
+14113141 vertaling niet letterlijk
+8436850 moeilijke constructie
+431068 vertaling niet letterlijk
+8578937 relatie
+8742206 negatief
+8666843 voltooide tijd
+7774687 uitdrukking
+12119304 advocaat
+5400275 over uiterlijk
+3547062 moeilijke constructie
+4922623 politiek
+4855421 vertaling klopt niet
+4855483 over leeftijd
+1348285 onaardig
+1760110 relatie
+965413 vertaling niet letterlijk
+1301361 moeilijk
+1260363 relatie
+11219385 somber
+2513650 somber
+755722 onaardig
+457212 vertaling niet letterlijk
+6294100 alcohol
+13064286 vreemde zin
+1548901 moeilijk
+3074985 vertaling niet letterlijk
+6134726 uitdrukking
+13199489 moeilijk
+360630 vertaling niet letterlijk
+5970509 onderwerp es
+1315707 vertaling niet letterlijk
+7024191 moeilijk woord
+1953657 vertaling niet letterlijk
+1616967 alcohol
+8110011 te lang
+1967509 moeilijk woord
+2802415 moeilijk
+3531338 relatie
+1606153 moeilijk
+1768939 onduidelijk
+373110 moeilijke woordvolgorde
+3521531 moeilijk
+2408605 negatief
+8472051 somber
+1521417 moeilijke constructie
+7296500 vertaling niet letterlijk
+1021053 moeilijke constructie
+4693213 voltooide tijd
+13044583 onaardig
+11810741 over uiterlijk
+133766 relatie
+942350 te moeilijk
+1997603 uitdrukking
+5412373 futur proche
+330967 moeilijk
+2284177 negatief
+5525627 moeilijk
+6688943 vreemde zin
+4411083 onaardig
+3944656 vertaling niet letterlijk
+1600399 vertaling niet letterlijk
+3449642 uitdrukking
+8297671 uitdrukking
+612844 moeilijk
+3525896 moeilijk
+1800053 vertaling krom
+352780 somber
+1765607 onvolledige zin
+296464 ziekte
+499180 onaardig
+499183 onaardig
+1842805 uitdrukking
+5702645 negatief
+429184 moeilijk
+394564 relatie
+2774305 moeilijke constructie
+2322658 moeilijk woord
+1002807 alcohol
+2030597 relatie
+3272694 onduidelijk
+2334534 vertaling niet letterlijk
+3715 moeilijke constructie
+296383 over uiterlijk
+2239230 uitdrukking

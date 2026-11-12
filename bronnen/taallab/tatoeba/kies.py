@@ -29,7 +29,7 @@ GEVOELIG_DOEL = re.compile(r"\b(love|kill\w*|dead|die|death|drunk|sex\w*|naked|h
 # De Nederlandse vertaling moet het werkwoord letterlijk hebben; anders helpt ze niet.
 # Ook het onderwerp moet in de vertaling terugkomen.
 NL_OND = {'ich': r'\bik\b', 'je': r'\bik\b', 'i': r'\bik\b', 'du': r'\b(je|jij)\b', 'tu': r'\b(je|jij)\b', 'er': r'\b(hij|het)\b', 'il': r'\b(hij|zij|ze|het)\b', 'ev': r'\b(hij|zij|ze|het)\b', 'wir': r'\b(we|wij)\b', 'nous': r'\b(we|wij)\b', 'ihr': r'\bjullie\b', 'vous': r'\b(u|jullie)\b', 'ils': r'\b(ze|zij)\b', 'mv': r'\b(je|jij|u|jullie|we|wij|ze|zij)\b'}
-NL_WW = {'zijn': r'\b(ben|bent|is|zijn)\b', 'hebben': r'\b(heb|hebt|heeft|hebben)\b', 'was': r'\b(was|waren)\b', 'had': r'\b(had|hadden)\b'}
+NL_WW = {'gaan': r'\b(ga|gaat|gaan)\b', 'doen': r'\b(doe|doet|doen|maak|maakt|maken)\b', 'zijn': r'\b(ben|bent|is|zijn)\b', 'hebben': r'\b(heb|hebt|heeft|hebben)\b', 'was': r'\b(was|waren)\b', 'had': r'\b(had|hadden)\b'}
 
 # Per lab: taal, [(onderwerpen, vorm, regel, werkwoord tussen haakjes of '')], extra eis aan de rest van de zin.
 PART_DE = re.compile(r'\b(ge\w+(t|en)|\w+iert)\b')
@@ -39,6 +39,95 @@ def geen_hulpww_de(rest):
 def de_tabel(sein, haben, nl1, nl2):
     P = [('Ich', 'ich'), ('Du', 'du'), ('Er|Es', 'er'), ('Wir', 'wir'), ('Ihr', 'ihr')]
     return [(o, v, r, inf, nl) for vormen, inf, nl in ((sein, 'sein', nl1), (haben, 'haben', nl2)) for (o, r), v in zip(P, vormen.split())]
+
+# ---------- labs met veel werkwoorden: een functie zoekt de vorm en maakt de drie notaties ----------
+def drie(goed, alle, nr):
+    """Drie keuzeknoppen: de goede vorm en twee andere vormen van hetzelfde werkwoord, in vaste volgorde."""
+    rest = [v for v in dict.fromkeys(alle) if v != goed]
+    start = zlib.crc32(str(nr).encode()) % len(rest)
+    kies = {goed, rest[start], rest[(start + 1) % len(rest)]}
+    return ','.join(v for v in dict.fromkeys(alle) if v in kies)
+
+FR_ER = 'parler jouer aimer habiter regarder écouter chanter danser travailler chercher trouver donner penser rester arriver marcher porter demander adorer détester étudier visiter préparer fermer montrer passer rentrer téléphoner dessiner cuisiner parler acheter'.split()[:-1]
+FR_PERS = [("Je |J'", 'je'), ('Tu ', 'tu'), ('Il |Elle ', 'il'), ('Nous ', 'nous'), ('Vous ', 'vous'), ('Ils |Elles ', 'ils')]
+def zoek_fr_er(zin, nr):
+    m = re.match(r"(Je |J'|Tu |Il |Elle |Nous |Vous |Ils |Elles )(\S+) (.+)$", zin)
+    if not m: return None
+    ond, w, rest = m.groups()
+    i = next(k for k, (o, _) in enumerate(FR_PERS) if ond in o.split('|'))
+    for inf in FR_ER:
+        vormen = [inf[:-2] + u for u in ('e', 'es', 'e', 'ons', 'ez', 'ent')]
+        if vormen[i] != w: continue
+        if (ond == "J'") != bool(re.match(r'[aeiouhéèê]', w)): return None
+        if re.match(r"\w+(er|ir|re)\b", rest): return None                      # twee werkwoorden achter elkaar: te lastig
+        regel = FR_PERS[i][1]
+        return dict(regel=regel, inf=inf, rest=rest, vorm=w, klik=f"[J'{w}] {rest}" if ond == "J'" else f"{ond}[{w}] {rest}",
+                    kies=f"{ond}___ {rest}|{w}|{regel}|{drie(w, vormen, nr)}", vul=f"{ond}___ ({inf}) {rest}|{w}|{regel}")
+    return None
+
+DE_ZWAK = 'spielen wohnen lernen machen kochen kaufen trinken singen kommen gehen hören fragen suchen brauchen leben lachen sagen zeigen schreiben schwimmen bleiben stehen liegen kennen denken glauben holen bringen bezahlen besuchen verstehen studieren arbeiten warten finden'.split()
+DE_PERS = [('Ich', 'ich', 'e'), ('Du', 'du', 'st'), ('Er', 'er', 't'), ('Es', 'er', 't'), ('Wir', 'wir', 'en'), ('Ihr', 'ihr', 't')]
+DE_VOORV = {'auf', 'an', 'aus', 'ein', 'mit', 'zu', 'ab', 'vor', 'zurück', 'weg', 'los', 'her', 'hin', 'um', 'fest', 'nach', 'weiter', 'teil', 'statt', 'vorbei', 'zusammen'}
+def zoek_de_praesens(zin, nr):
+    m = re.match(r"(Ich|Du|Er|Es|Wir|Ihr) (\S+) (.+)$", zin)
+    if not m: return None
+    ond, w, rest = m.groups()
+    laatste = rest.rstrip('.').split()[-1]
+    if laatste in DE_VOORV or (laatste.islower() and re.search(r'en$', laatste)): return None        # scheidbaar werkwoord of tweede werkwoord
+    _, pers, uit = next(p for p in DE_PERS if p[0] == ond)
+    for inf in DE_ZWAK:
+        st = inf[:-2]; e = bool(re.search(r'[td]$', st))
+        vorm = lambda u: st + ('e' if e and u in ('st', 't') else '') + u
+        if vorm(uit) != w: continue
+        regel = pers + ('_e' if e and uit in ('st', 't') else '')
+        alle = [vorm(u) for u in ('e', 'st', 't', 'en')]
+        return dict(regel=regel, inf=inf, rest=rest, vorm=w, klik=f"{ond} [{w}] {rest}", kies=f"{ond} ___ {rest}|{w}|{regel}|{drie(w, alle, nr)}", vul=f"{ond} ___ ({inf}) {rest}|{w}|{regel}")
+    return None
+
+DE_MODAAL = {'können': 'kann kannst kann können könnt', 'müssen': 'muss musst muss müssen müsst', 'wollen': 'will willst will wollen wollt', 'dürfen': 'darf darfst darf dürfen dürft', 'sollen': 'soll sollst soll sollen sollt'}
+def zoek_de_modaal(zin, nr):
+    m = re.match(r"(Ich|Du|Er|Es|Wir|Ihr) (\S+) (.+)$", zin)
+    if not m: return None
+    ond, w, rest = m.groups()
+    i = ['Ich', 'Du', 'Er', 'Wir', 'Ihr'].index('Er' if ond == 'Es' else ond); regel = ['ich', 'du', 'er', 'wir', 'ihr'][i]
+    for inf, rij in DE_MODAAL.items():
+        vormen = rij.split()
+        if vormen[i] != w: continue
+        if re.search(r'\b(haben|sein|werden|worden)\.$', rest): return None                # voltooide of lijdende vorm: te lastig
+        return dict(regel=regel, inf=inf, rest=rest, vorm=w, klik=f"{ond} [{w}] {rest}", kies=f"{ond} ___ ({inf}) {rest}|{w}|{regel}|{drie(w, vormen, nr)}", vul=f"{ond} ___ ({inf}) {rest}|{w}|{regel}")
+    return None
+
+EN_WW = {'play': 's', 'like': 's', 'live': 's', 'work': 's', 'walk': 's', 'want': 's', 'need': 's', 'know': 's', 'speak': 's', 'eat': 's', 'drink': 's', 'write': 's', 'love': 's', 'help': 's', 'visit': 's', 'cook': 's', 'sleep': 's', 'run': 's', 'swim': 's', 'sing': 's', 'buy': 's', 'come': 's', 'make': 's', 'take': 's', 'get': 's', 'see': 's', 'think': 's', 'learn': 's', 'listen': 's', 'look': 's', 'open': 's', 'clean': 's', 'travel': 's', 'collect': 's',
+         'go': 'es', 'watch': 'es', 'teach': 'es', 'wash': 'es', 'do': 'es', 'miss': 'es', 'finish': 'es', 'study': 'ies', 'try': 'ies', 'carry': 'ies', 'cry': 'ies', 'fly': 'ies', 'have': 'has'}
+def en_derde(w): r = EN_WW[w]; return 'has' if r == 'has' else w[:-1] + 'ies' if r == 'ies' else w + r
+def zoek_en_ps(zin, nr):
+    m = re.match(r"(I|You|We|They|He|She|It) (\S+) (.+)$", zin)
+    if not m: return None
+    ond, w, rest = m.groups(); derde = ond in ('He', 'She', 'It')
+    for inf in EN_WW:
+        if w != (en_derde(inf) if derde else inf): continue
+        if inf in ('have', 'do', 'get', 'need') and not re.match(r"(a|an|the|two|three|four|five|my|your|his|her|our|their|no|some|many|lots|blue|brown|long|short)\b", rest): return None      # hulpwerkwoord of vaste verbinding
+        if re.search(r"\b(to|\w+ing|not|n't|yesterday|ago)\b", rest) and inf in ('want', 'like', 'love', 'try', 'go', 'come', 'help', 'learn', 'need'): return None
+        regel = EN_WW[inf] if derde else 'geen'
+        return dict(regel=regel, inf=inf, rest=rest, vorm=w, klik=f"{ond} [{w}] {rest}", kies=f"{ond} ___ {rest}|{w}|{regel}|{inf},{en_derde(inf)}", vul=f"{ond} ___ ({inf}) {rest}|{w}|{regel}")
+    return None
+EN_PS_OND = {'geen': r'\b(ik|je|jij|u|jullie|we|wij|ze|zij)\b', 's': r'\b(hij|zij|ze|het)\b', 'es': r'\b(hij|zij|ze|het)\b', 'ies': r'\b(hij|zij|ze|het)\b', 'has': r'\b(hij|zij|ze|het)\b'}
+
+FR_TT = set('suis es est sommes êtes sont ai as a avons avez ont vais vas va allons allez vont fais fait faisons faites font veux veut voulons voulez peux peut pouvons pouvez sais sait savons savez comprends comprend vois voit prends prend viens vient dors dort lis lit bois boit mange manges mangeons mangez mangent'.split()) | {inf[:-2] + u for inf in FR_ER for u in ('e', 'es', 'ons', 'ez', 'ent')}
+def zoek_fr_ontkenning(zin, nr):
+    m = re.match(r"(Je|Tu|Il|Elle|Nous|Vous|Ils|Elles) (ne |n')(\S+) pas (.+)$", zin)
+    if not m: return None
+    ond, ne, w, rest = m.groups()
+    if (ne == "n'") != bool(re.match(r'[aeiouhéèêy]', w)) or re.search(r"\b(ne|n'|pas|jamais|rien|plus|personne)\b", rest): return None
+    if w in ('ai', 'as', 'a', 'avons', 'avez', 'ont') and not re.match(r"(de |d'|faim|soif|raison|peur|sommeil|froid|chaud|le temps|cours)", rest): return None      # anders vaak voltooide tijd
+    if re.search(r"\b\w{3,}(er|ir|re)\b", rest) and w not in ('peux', 'peut', 'pouvons', 'pouvez', 'veux', 'veut', 'voulons', 'voulez'): return None
+    if w not in FR_TT: return None                                               # alleen de tegenwoordige tijd van bekende werkwoorden
+    regel = 'kl' if ne == "n'" else 'ne'
+    return dict(regel=regel, inf=w, rest=rest, vorm=w, klik=(f"{ond} [n'{w}] [pas] {rest}" if regel == 'kl' else f"{ond} [ne] {w} [pas] {rest}"),
+                kies=f"{ond} ___ {w} pas {rest}|{ne.strip()}|{regel}", vul=f"{ond} ___ {rest} ({w})|{ne}{w} pas|{regel}", extra_tokens=[w])
+FR_ONTK_OND = {'ne': r'\b(niet|geen)\b', 'kl': r'\b(niet|geen)\b'}
+
+FR_GEEN_WW = set('mère père frère soir hiver cher chère livre heure théâtre centre libre notre votre autre quatre propre fenêtre lettre chambre septembre octobre novembre décembre dernier premier première mer hier fier légère guitare gare sucre beurre histoire voiture nature culture peinture lecture'.split())
 LABS = {
     'engels/to-be': dict(vormen=[('I', 'am', 'i', '', 'zijn'), ('He|She|It', 'is', 'ev', '', 'zijn'), ('You|We|They', 'are', 'mv', '', 'zijn')],
                          eis=lambda rest: not re.search(r'\b(\w+ing|going|been|am|is|are|was|were)\b', rest)),
@@ -46,6 +135,13 @@ LABS = {
                        eis=lambda rest: not re.match(r"(en train|\w+é(e|s|es)?\b|all\w+|ven\w+|part\w+|sort\w+|n[ée]e?s?\b|mort\w*|rest\w+|tomb\w+|arriv\w+|entr\w+|mont\w+|descend\w+|devenu\w*|retourn\w+|rentr\w+)", rest)),
     'frans/avoir': dict(vormen=[("J'", 'ai', 'je', '', 'hebben'), ('Tu', 'as', 'tu', '', 'hebben'), ('Il|Elle', 'a', 'il', '', 'hebben'), ('Nous', 'avons', 'nous', '', 'hebben'), ('Vous', 'avez', 'vous', '', 'hebben'), ('Ils|Elles', 'ont', 'ils', '', 'hebben')],
                         eis=lambda rest: bool(re.match(r"(un|une|des|le|la|les|l'|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|deux|trois|quatre|cinq|six|dix|faim|soif|raison|tort|froid|chaud|sommeil|beaucoup de|beaucoup d'|besoin|envie|assez de|assez d'|du|de la|quelques|plusieurs|cours|rendez-vous)(\b|(?<='))", rest))),
+    'frans/aller-faire': dict(vormen=[(o, v, r, inf, nl) for vv, inf, nl in (('vais vas va allons allez vont', 'aller', 'gaan'), ('fais fais fait faisons faites font', 'faire', 'doen')) for (o, r), v in zip([('Je', 'je'), ('Tu', 'tu'), ('Il|Elle', 'il'), ('Nous', 'nous'), ('Vous', 'vous'), ('Ils|Elles', 'ils')], vv.split())],
+                              eis=lambda rest: not any(re.fullmatch(r"\w{2,}(er|ir|re)", w) and w not in FR_GEEN_WW for w in re.findall(r"[^\W\d_]+", rest.lower())), opties={'aller': 'vais,vas,va,allons,allez,vont', 'faire': 'fais,fait,faisons,faites,font'}),
+    'frans/werkwoorden-er': dict(zoek=zoek_fr_er, regels=['je', 'tu', 'il', 'nous', 'vous', 'ils']),
+    'frans/ontkenning': dict(zoek=zoek_fr_ontkenning, regels=['ne', 'kl'], nl_ond=FR_ONTK_OND),
+    'engels/present-simple-s': dict(zoek=zoek_en_ps, regels=['geen', 's', 'es', 'ies', 'has'], nl_ond=EN_PS_OND),
+    'duits/praesens': dict(zoek=zoek_de_praesens, regels=['ich', 'du', 'er', 'wir', 'ihr', 'du_e', 'er_e', 'ihr_e']),
+    'duits/modale-werkwoorden': dict(zoek=zoek_de_modaal, regels=['ich', 'du', 'er', 'wir', 'ihr']),
     'duits/sein-haben': dict(vormen=de_tabel('bin bist ist sind seid', 'habe hast hat haben habt', 'zijn', 'hebben'), eis=geen_hulpww_de, opties={'sein': 'bin,bist,ist,sind,seid', 'haben': 'habe,hast,hat,haben,habt'}),
     'duits/praeteritum-sein-haben': dict(vormen=de_tabel('war warst war waren wart', 'hatte hattest hatte hatten hattet', 'was', 'had'), eis=geen_hulpww_de, opties={'sein': 'war,warst,waren,wart', 'haben': 'hatte,hattest,hatten,hattet'}),
 }
@@ -55,7 +151,9 @@ def vind(map_, patroon):
     if not f: sys.exit(f'Niet gevonden in {map_}: {patroon}')
     return f[0]
 
-def kaal(z): return re.sub(r'[\[\]]', '', z.split('|')[0]).replace('___', '').replace('  ', ' ').strip().lower()
+def kaal(z):
+    """De zin zonder het woord waar het om gaat: zo herkennen we een zin die het lab zelf al heeft, in welke notatie ook."""
+    return ' '.join(re.sub(r"\[[^\]]*\]|\S*___\S*|\([^)]*\)", ' ', z.split('|')[0]).lower().split())
 
 def main():
     map_ = sys.argv[1]; kandidaten = '--kandidaten' in sys.argv
@@ -76,13 +174,22 @@ def main():
         gekozen = {}
         for lab, cfg in labs.items():
             eigen = {kaal(z) for z in re.findall(r"'((?:[^'\\]|\\.)*)'", (SITE / f'{lab.replace("/", "/grammatica/")}.js').read_text(encoding='utf-8'))}
-            alle_vormen = {v for _, v, *_ in cfg['vormen']}
+            alle_vormen = {v for _, v, *_ in cfg.get('vormen', [])}
             per_regel = defaultdict(list)
             for nr, (zin, nlnr, nl) in paren.items():
                 if nr in afgekeurd or '|' in zin or not zin.endswith('.') or re.search(r'[,;:"“”«»()\d!?…–-]', zin[:-1]) or zin.count('.') > 1: continue
                 woorden = zin.split()
                 if not 3 <= len(woorden) <= 7 or len(nl.split()) > 9 or not nl[-1] in '.': continue
                 if GEVOELIG.search(nl) or GEVOELIG_DOEL.search(zin) or re.search(r'\b(Tom|Mary|Maria|Marie|Jesus|Gott|Dieu|God)\b', zin): continue
+                if 'zoek' in cfg:
+                    hit = cfg['zoek'](zin, nr)
+                    if not hit: continue
+                    regel, rest = hit['regel'], hit['rest']
+                    tokens = re.findall(r"[^\W\d_]+", rest.lower()) + hit.get('extra_tokens', [])
+                    if any(rang.get(w, 99999) > 2000 for w in tokens) or not any(len(w) >= 4 for w in tokens): continue
+                    if not re.search(cfg.get('nl_ond', NL_OND)[regel.split('_')[0] if 'nl_ond' not in cfg else regel], nl.lower()) or kaal(hit['klik']) in eigen: continue
+                    per_regel[regel].append((zlib.crc32(str(nr).encode()), nr, {'klik': f"{hit['klik']}||{regel}", 'kies': hit['kies'], 'vul': hit['vul'], 'nl': nl, 'nlnr': nlnr, 'slot': tokens[-1], 'inf': hit['inf']}))
+                    continue
                 for onderw, vorm, regel, inf, nlww in cfg['vormen']:
                     m = re.match(rf"({onderw})( ?){re.escape(vorm)} (.+)$", zin)
                     if not m or (m.group(2) == '') != onderw.endswith("'"): continue
@@ -96,10 +203,11 @@ def main():
                     gat = f"{m.group(1)}{plak}___{haak} {rest}|{vorm}|{regel}"
                     if kaal(klik) in eigen: break
                     score = zlib.crc32(str(nr).encode())                # vaste, willekeurige volgorde: afwisseling in plaats van steeds de kortste zinnen
-                    per_regel[regel].append((score, nr, {'klik': f'{klik}||{regel}', 'gat': gat, 'nl': nl, 'nlnr': nlnr, 'slot': tokens[-1] if tokens else '', 'inf': inf}))
+                    keuzes = '|' + cfg['opties'][inf] if 'opties' in cfg else ''      # zelfde knoppen als de eigen zinnen van het lab
+                    per_regel[regel].append((score, nr, {'klik': f'{klik}||{regel}', 'kies': gat + keuzes, 'vul': gat, 'nl': nl, 'nlnr': nlnr, 'slot': tokens[-1] if tokens else '', 'inf': inf}))
                     break
-            regels = list(dict.fromkeys(v[2] for v in cfg['vormen']))
-            per = PER_STAP // len(regels) or 1
+            regels = cfg.get('regels') or list(dict.fromkeys(v[2] for v in cfg['vormen']))
+            per = max(1, round(PER_STAP / len(regels)))
             uit = {s: [] for s in STAPPEN}; slot_gebruikt = set()
             for regel in regels:
                 rij = sorted(per_regel[regel], key=lambda t: t[:2]); k = 0; tel = Counter()
@@ -108,8 +216,7 @@ def main():
                     if it['slot'] in slot_gebruikt or (it['inf'] and tel[it['inf']] >= (per * len(STAPPEN) + 1) // 2): continue
                     slot_gebruikt.add(it['slot']); tel[it['inf']] += 1
                     stap = STAPPEN[k % len(STAPPEN)]; k += 1
-                    keuzes = '|' + cfg['opties'][it['inf']] if stap == 'kies' and 'opties' in cfg else ''      # zelfde knoppen als de eigen zinnen van het lab
-                    uit[stap].append([it['klik'] if stap == 'klik' else it['gat'] + keuzes, it['nl'], nr, '', it['nlnr']])
+                    uit[stap].append([it[stap], it['nl'], nr, '', it['nlnr']])
                 if k < per * len(STAPPEN): print(f'LET OP {lab}: regel {regel} heeft maar {k} zinnen')
             gekozen[lab] = uit
         nodig = {t[2] for uit in gekozen.values() for rij in uit.values() for t in rij}
