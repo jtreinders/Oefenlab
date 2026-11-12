@@ -24,7 +24,7 @@ python3 tools/controleer.py
 - Een gat mag aan een woord vastzitten: `J'___ un chien.|ai|je`.
 - Twee gaten: `Ich ___ um sieben Uhr ___. (aufstehen)|stehe+auf|split`. De leerling typt de twee woorden met een spatie.
 - Meer goede antwoorden: `a/b`.
-- Elke stap heeft 30 zinnen. De `regel` verwijst naar `regels` in hetzelfde bestand; die tekst staat in de feedback.
+- Elke stap heeft minstens 20 zinnen (de eerste vijftien labs 30). De `regel` verwijst naar `regels` in hetzelfde bestand; die tekst staat in de feedback.
 
 ## Een lab toevoegen
 

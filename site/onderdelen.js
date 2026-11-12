@@ -75,7 +75,9 @@ window.VAKKEN = [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
-    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
@@ -604,7 +606,7 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "engels", onderwerp: "grammatica",
+    vak: "engels", onderwerp: "werkwoorden",
     titel: "to be: am, is, are", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
     plaatje: "img/engels-to-be.jpg",
@@ -612,7 +614,7 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "engels", onderwerp: "grammatica",
+    vak: "engels", onderwerp: "werkwoorden",
     titel: "Present simple: he, she, it + s", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     tekst: "Wanneer krijgt het werkwoord een -s, -es of -ies? Oefen in drie stappen.",
     plaatje: "img/engels-present-simple-s.jpg",
@@ -620,11 +622,131 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "engels", onderwerp: "grammatica",
+    vak: "engels", onderwerp: "woordsoorten",
     titel: "a of an", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     tekst: "Is het a of an? Let op de klank van het volgende woord.",
     plaatje: "img/engels-a-an.jpg",
     bestand: "engels/grammatica/a-an.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "have got / has got", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Have got of has got? Oefen ook de vraag en de ontkenning.",
+    plaatje: "img/engels-have-got.jpg",
+    bestand: "engels/grammatica/have-got.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Present simple: do en does", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Do of does? Don’t of doesn’t? Maak vragen en ontkenningen.",
+    plaatje: "img/engels-present-simple-vragen.jpg",
+    bestand: "engels/grammatica/present-simple-vragen.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Present continuous", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Wat gebeurt er nu? Oefen am, is, are met een werkwoord op -ing.",
+    plaatje: "img/engels-present-continuous.jpg",
+    bestand: "engels/grammatica/present-continuous.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Present simple of continuous?", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Is het een gewoonte of gebeurt het nu? Kies de goede tijd.",
+    plaatje: "img/engels-simple-of-continuous.jpg",
+    bestand: "engels/grammatica/simple-of-continuous.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Past simple: regelmatig (-ed)", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Verleden tijd met -ed. Let op de spelling: played, lived, tried.",
+    plaatje: "img/engels-past-simple-regelmatig.jpg",
+    bestand: "engels/grammatica/past-simple-regelmatig.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Past simple: onregelmatig", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Went, saw, had: oefen de onregelmatige verleden tijd.",
+    plaatje: "img/engels-past-simple-onregelmatig.jpg",
+    bestand: "engels/grammatica/past-simple-onregelmatig.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Present perfect", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Have of has met het voltooid deelwoord: I have seen, she has gone.",
+    plaatje: "img/engels-present-perfect.jpg",
+    bestand: "engels/grammatica/present-perfect.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "Toekomst: will en going to", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Voorspelling of plan? Kies will of going to.",
+    plaatje: "img/engels-toekomst.jpg",
+    bestand: "engels/grammatica/toekomst.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "werkwoorden",
+    titel: "can, must, should", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Kunnen, moeten of een advies? Kies het goede hulpwerkwoord.",
+    plaatje: "img/engels-can-must-should.jpg",
+    bestand: "engels/grammatica/can-must-should.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "woordsoorten",
+    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Boxes, babies, children: oefen het Engelse meervoud.",
+    plaatje: "img/engels-meervoud.jpg",
+    bestand: "engels/grammatica/meervoud.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "woordsoorten",
+    titel: "some en any", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Some of any? Kijk of het een gewone zin, een vraag of een ontkenning is.",
+    plaatje: "img/engels-some-any.jpg",
+    bestand: "engels/grammatica/some-any.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "woordsoorten",
+    titel: "much en many", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Veel: much of many? Kijk of je het woord kunt tellen.",
+    plaatje: "img/engels-much-many.jpg",
+    bestand: "engels/grammatica/much-many.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "woordsoorten",
+    titel: "Voornaamwoorden: I, me, my", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "I, me of my? He, him of his? Kies het goede voornaamwoord.",
+    plaatje: "img/engels-voornaamwoorden.jpg",
+    bestand: "engels/grammatica/voornaamwoorden.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "woordsoorten",
+    titel: "Trappen van vergelijking", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Bigger of more big? Oefen de vergrotende en overtreffende trap.",
+    plaatje: "img/engels-trappen.jpg",
+    bestand: "engels/grammatica/trappen.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "zinsbouw",
+    titel: "Woordvolgorde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Zet de woorden in de goede volgorde: wie, doet, wat, waar, wanneer.",
+    plaatje: "img/engels-woordvolgorde.jpg",
+    bestand: "engels/grammatica/woordvolgorde.html"
   },
 
   {
@@ -676,6 +798,86 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Futur proche", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Je vais manger: zeg wat je gaat doen met aller en een werkwoord.",
+    plaatje: "img/frans-futur-proche.jpg",
+    bestand: "frans/grammatica/futur-proche.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Passé composé met avoir", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "J’ai mangé, tu as fini: oefen de verleden tijd met avoir.",
+    plaatje: "img/frans-passe-compose-avoir.jpg",
+    bestand: "frans/grammatica/passe-compose-avoir.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Passé composé met être", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Je suis allé, elle est arrivée: oefen de verleden tijd met être.",
+    plaatje: "img/frans-passe-compose-etre.jpg",
+    bestand: "frans/grammatica/passe-compose-etre.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "werkwoorden",
+    titel: "Wederkerende werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Je me lave, tu t’appelles: kies me, te, se, nous of vous.",
+    plaatje: "img/frans-wederkerend.jpg",
+    bestand: "frans/grammatica/wederkerend.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Bijvoeglijk naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Petit, petite of petits? Pas het bijvoeglijk naamwoord aan.",
+    plaatje: "img/frans-bijvoeglijk-naamwoord.jpg",
+    bestand: "frans/grammatica/bijvoeglijk-naamwoord.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Bezittelijk: mon, ma, mes", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Mon, ma of mes? Kijk naar het woord dat erachter staat.",
+    plaatje: "img/frans-bezittelijk.jpg",
+    bestand: "frans/grammatica/bezittelijk.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Les livres, les gâteaux, les animaux: oefen het Franse meervoud.",
+    plaatje: "img/frans-meervoud.jpg",
+    bestand: "frans/grammatica/meervoud.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "Delend lidwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Du pain, de la salade: oefen het lidwoord voor een hoeveelheid.",
+    plaatje: "img/frans-delend-lidwoord.jpg",
+    bestand: "frans/grammatica/delend-lidwoord.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "woordsoorten",
+    titel: "au, aux, du, des", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "À + le wordt au, de + le wordt du. Oefen het samentrekken.",
+    plaatje: "img/frans-a-de-lidwoord.jpg",
+    bestand: "frans/grammatica/a-de-lidwoord.html"
+  },
+
+  {
+    vak: "frans", onderwerp: "zinsbouw",
+    titel: "Vragen stellen: est-ce que", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Maak een vraag met est-ce que en een vraagwoord.",
+    plaatje: "img/frans-vragen.jpg",
+    bestand: "frans/grammatica/vragen.html"
+  },
+
+  {
     vak: "duits", onderwerp: "woordsoorten",
     titel: "Lidwoorden: der, die, das, ein, eine", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     tekst: "Der, die of das? Ein of eine? Oefen de Duitse lidwoorden in drie stappen.",
@@ -721,6 +923,94 @@ window.ONDERDELEN = [
     tekst: "Aufstehen: ich stehe … auf. Zet de twee delen op de goede plek.",
     plaatje: "img/duits-scheidbare-werkwoorden.jpg",
     bestand: "duits/grammatica/scheidbare-werkwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Perfekt", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ich habe gespielt, ich bin gegangen: oefen de voltooide tijd.",
+    plaatje: "img/duits-perfekt.jpg",
+    bestand: "duits/grammatica/perfekt.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "werkwoorden",
+    titel: "Präteritum: war en hatte", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ich war, du hattest: oefen de verleden tijd van sein en haben.",
+    plaatje: "img/duits-praeteritum-sein-haben.jpg",
+    bestand: "duits/grammatica/praeteritum-sein-haben.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Nominativ en Akkusativ", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Der of den? Zoek het onderwerp en het lijdend voorwerp.",
+    plaatje: "img/duits-nominativ-akkusativ.jpg",
+    bestand: "duits/grammatica/nominativ-akkusativ.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Dativ: dem, der, den", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Aan wie of voor wie? Oefen de derde naamval.",
+    plaatje: "img/duits-dativ.jpg",
+    bestand: "duits/grammatica/dativ.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Voorzetsels met een vaste naamval", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Für, ohne, mit, bei: welke naamval hoort erbij?",
+    plaatje: "img/duits-voorzetsels-vaste-naamval.jpg",
+    bestand: "duits/grammatica/voorzetsels-vaste-naamval.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Keuzevoorzetsels: wo of wohin?", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "In dem of in den? Vraag: waar of waarheen?",
+    plaatje: "img/duits-keuzevoorzetsels.jpg",
+    bestand: "duits/grammatica/keuzevoorzetsels.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Bezittelijk: mein, dein, sein", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Mein of meine? Sein of ihr? Kies het goede woord.",
+    plaatje: "img/duits-bezittelijk.jpg",
+    bestand: "duits/grammatica/bezittelijk.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Persoonlijke voornaamwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Ich, mich of mir? Kies de goede naamval.",
+    plaatje: "img/duits-persoonlijke-voornaamwoorden.jpg",
+    bestand: "duits/grammatica/persoonlijke-voornaamwoorden.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "woordsoorten",
+    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Hunde, Kinder, Lampen, Autos: oefen het Duitse meervoud.",
+    plaatje: "img/duits-meervoud.jpg",
+    bestand: "duits/grammatica/meervoud.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "zinsbouw",
+    titel: "Woordvolgorde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Heute gehe ich: zet het werkwoord op de goede plaats.",
+    plaatje: "img/duits-woordvolgorde.jpg",
+    bestand: "duits/grammatica/woordvolgorde.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "zinsbouw",
+    titel: "nicht of kein", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Niet of geen? Kies nicht, kein of keine.",
+    plaatje: "img/duits-nicht-kein.jpg",
+    bestand: "duits/grammatica/nicht-kein.html"
   }
 
 
