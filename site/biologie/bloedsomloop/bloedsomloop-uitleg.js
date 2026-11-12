@@ -104,7 +104,7 @@ window.UITLEG = [
     {titel: 'Ziekteverwekkers', fig: 'verwekkers',
       tekst: '<p><b>Bacteriën</b>, <b>virussen</b> en <b>schimmels</b> kunnen je ziek maken. Het zijn ziekteverwekkers. Komen ze in je lichaam, dan heb je een <b>infectie</b>.</p><ul><li>longontsteking: door bacteriën</li><li>griep: door een virus</li><li>zwemmerseczeem: door schimmels</li></ul><p>Je lichaam beschermt je op verschillende manieren. Samen heet dat het <b>afweersysteem</b>. Het heeft drie <b>verdedigingslinies</b>.</p>'},
     {titel: 'Eerste verdedigingslinie', fig: 'linie1',
-      tekst: '<p>De eerste linie zit aan de <b>buitenkant</b> van je lichaam: je <b>huid</b>, <b>slijmvliezen</b>, <b>maagzuur</b>, <b>traanvocht</b> en <b>speeksel</b>.</p><p>Ze houden alle soorten ziekteverwekkers tegen. Je hebt ze al vanaf je geboorte.</p>'},
+      tekst: '<p>De eerste linie zit aan de <b>buitenkant</b> van je lichaam: je <b>huid</b>, <b>slijmvliezen</b>, <b>maagzuur</b>, <b>traanvocht</b> en <b>speeksel</b>.</p><p>Ze werken tegen veel verschillende ziekteverwekkers, maar houden niet alles tegen. Je hebt deze aangeboren bescherming al vanaf je geboorte.</p>'},
     {titel: 'Tweede verdedigingslinie', fig: 'vreetcel',
       tekst: '<p>Heb je een wondje? Dan komen ziekteverwekkers toch naar binnen. Dan komt de tweede linie in actie: <b>witte bloedcellen</b>.</p><ul><li>Sommige witte bloedcellen sluiten ziekteverwekkers in en eten ze op.</li><li>Andere herkennen cellen waar een virus in zit. Ze doden die besmette cellen.</li></ul><p>Ook de tweede linie heb je vanaf je geboorte. Hij werkt tegen alle soorten ziekteverwekkers.</p>'},
     {titel: 'Derde verdedigingslinie', fig: 'antistoffen',

@@ -157,6 +157,22 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .vraagfig.smal{max-width:420px}
 .beste{color:var(--ol-soft);font-size:.95rem}
 .ol-feedback{max-width:68ch}
+
+/* Detailzoom eerste verdedigingslinie (8.6, uitleg stap 2) */
+.afweer-overzicht{position:relative;width:100%}
+.afweer-overzicht>img,.afweer-detail>img{display:block;width:100%;height:auto;border-radius:8px}
+.afweer-punt{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;border:2px solid var(--vak);border-radius:10px;background:#fff;color:var(--ol-ink);font:inherit;font-size:clamp(.65rem,1.5vw,.95rem);line-height:1.1;padding:2px;cursor:pointer}
+.afweer-punt:hover{background:var(--vak-soft)}
+.afweer-punt:focus-visible{outline:3px solid var(--ol-ink);outline-offset:3px;z-index:1}
+@media(max-width:600px){
+ .afweer-overzicht{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .afweer-overzicht>img{grid-column:1/-1}
+ .afweer-overzicht .afweer-punt{position:static;transform:none;width:auto!important;height:auto!important;min-height:44px;font-size:1rem;line-height:1.3;padding:6px}
+}
+.afweer-instructie{font-size:.9rem;margin:8px 0 0}
+.afweer-detail{display:grid;gap:10px;margin-top:12px}
+.afweer-detail p{margin:0}
+.afweer-detail .ol-muted{font-size:.85rem}
 </style>
 </head>
 <body data-vak="biologie">
@@ -369,8 +385,9 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 <script src="bloedsomloop-tekeningen.js"></script>
 <script src="bloedsomloop-uitleg.js"></script>
 <script src="bloedsomloop-vragen.js"></script>
+<script src="afweer-zoom.js"></script>
 <script src="bloedsomloop-app.js"></script>
-<script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
+
 <script src="../../terug.js" defer></script>
 </body>
 </html>
