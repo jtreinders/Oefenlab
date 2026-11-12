@@ -75,6 +75,7 @@ window.VAKKEN = [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]}
 ];
@@ -590,6 +591,30 @@ window.ONDERDELEN = [
     tekst: "Voor vwo 6: van de Angelsaksen tot het postmodernisme. Met een overzicht, begrippen, open vragen en een quiz.",
     plaatje: "img/engelse-literatuur.jpg",
     bestand: "engels/engelse-literatuur.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "to be: am, is, are", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
+    plaatje: "img/engels-to-be.jpg",
+    bestand: "engels/grammatica/to-be.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "Present simple: he, she, it + s", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Wanneer krijgt het werkwoord een -s, -es of -ies? Oefen in drie stappen.",
+    plaatje: "img/engels-present-simple-s.jpg",
+    bestand: "engels/grammatica/present-simple-s.html"
+  },
+
+  {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "a of an", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    tekst: "Is het a of an? Let op de klank van het volgende woord.",
+    plaatje: "img/engels-a-an.jpg",
+    bestand: "engels/grammatica/a-an.html"
   }
 
 
