@@ -1,4 +1,29 @@
-# 4K — integratie van meetprecisie
+# 4K — integratie van meetprecisie: productie-NO-GO
+
+**Vrijgavestatus 12 november 2026:** concept-PR [#456](https://github.com/jtreinders/Oefenlab/pull/456)
+blijft open, niet Ready, niet gemergd en niet geactiveerd. Main blijft 60 / 2.8.0.
+De kandidaat bevat 61 / 2.9.0, maar die versie is niet vrijgegeven.
+
+De echte [volledige workflow](https://github.com/jtreinders/Oefenlab/actions/runs/43287676695)
+op codecommit `34863289b7e744020a2f8881427b5339d10f9a7a` bevestigt **358/358** modellen
+groen in 238,51 s, inclusief historie/volume. Alle **352.500** 2.8.0-vraagmodellen
+zijn exact gelijk; alle **60** historische 2.8.0-sessies zijn hervat en afgerond
+met de ongewijzigde technische resultaatontvanger. Ook beide bouwcontroles groen.
+
+Daarna faalt **Browser klaarzetten**. De bestaande `ubuntu-latest` is Ubuntu
+26.04 (resolute); Playwright 1.47.0 vraagt onder meer `libicu74`, `libvpx9`,
+`libxml2` en `libx264-164`, die daar niet beschikbaar zijn. Installatie eindigt
+met apt-exit 100 / workflow-exit 1. De drie browserstappen zijn daardoor **skipped**,
+geen groene historische browseracceptatie. Een herhaling op dezelfde runner-
+configuratie lost deze pakketmismatch niet op. Geen inhoudelijke modeltest faalde.
+
+De opdracht verbiedt workflowwijzigingen. Daarom geen runner-/Playwright-
+wijziging, geen timeoutverhoging, geen merge en geen handmatige publicatie.
+Een afzonderlijk toegestaan herstel van de browserinfrastructuur en daarna een
+werkelijk groene volledige bestaande workflow zijn nodig vóór vrijgave.
+De 4J-planning is voorbereid, maar de volgende integratie kan nog niet op een
+vrijgegeven 4K-basis starten. De laatste documentatieaanvulling verandert geen
+code van de geteste kandidaat.
 
 Kandidaat vanaf main `7cb40347071de158d399756fd01ffe659860c83f`.
 De inhoudelijk vrijgegeven maker en schaalrenderer uit #348 zijn ongewijzigd.

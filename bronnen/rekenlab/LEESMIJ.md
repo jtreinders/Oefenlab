@@ -1,6 +1,10 @@
-# Rekenlab 4K — integratiekandidaat met 61 vaardigheden
+# Rekenlab 4K — integratiekandidaat met 61 vaardigheden, nog NO-GO
 
-Versie **2.9.0** voegt rk.m.010 toe met de inhoudelijk vrijgegeven 4H-maker.
+**PR #456 blijft concept:** volledige modellen 358/358 groen, maar de bestaande
+GitHub-browserinstallatie faalt op Ubuntu 26.04 / Playwright 1.47.0. Geen merge
+of activering. Productie blijft 60 / 2.8.0; zie de integratieoverdracht.
+
+Kandidaatversie **2.9.0** voegt rk.m.010 toe met de inhoudelijk vrijgegeven 4H-maker.
 De recente G2-prestatie blijft op de actuele tier; een afzonderlijk opt-in
 signaalregister bewaart de tien verplichte denkhandelingen. G3 vraagt verse
 signalen. De bestaande 60 policies blijven ongewijzigd. Versie **2.8.0** en het
