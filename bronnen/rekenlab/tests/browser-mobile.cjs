@@ -111,7 +111,6 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  async function run(){while(true){const i=index++;if(i>=tasks.length)return;try{await tasks[i]();outcomes[i]={status:'fulfilled'};}catch(reason){outcomes[i]={status:'rejected',reason};}}}
  await Promise.allSettled([run(),run()]);
  const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
- await require('./browser-precision.cjs')({base});
  console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await answerStates;await browser?.close();server?.kill();});

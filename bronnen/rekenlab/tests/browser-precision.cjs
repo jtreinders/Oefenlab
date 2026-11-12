@@ -1,4 +1,4 @@
-// Gerichte runtimeacceptatie. Ook aangeroepen vanuit de bestaande mobiele matrix.
+// Gerichte runtimeacceptatie. Verplicht vanuit de bestaande eerste bedieningssuite.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');

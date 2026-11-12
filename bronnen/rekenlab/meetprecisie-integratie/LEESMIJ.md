@@ -135,8 +135,13 @@ vóórvergelijking van echte implementaties, geen zelfverzonnen normoracle.
 De volledige bevroren 2.8.0-proef is toegevoegd aan de bestaande modelingang.
 
 Gerichte browserproef: `NODE_PATH=... node bronnen/rekenlab/tests/browser-precision.cjs`.
-Deze draait ook vanuit de bestaande mobiele browsermatrix, zonder workflow- of
-timeoutwijziging. Lokaal Chromium met Playwright 1.56.1: twintig gevallen, alle
+Deze draait verplicht vanuit de eerste bestaande bedieningssuite, zonder
+workflow- of timeoutwijziging. De proef is uit de mobiele keten verplaatst nadat
+run 43296833237 op haar ongewijzigde tienminutenlimiet eindigde: navigatie en
+4B/4C/4D waren groen, maar de aansluitende meetprecisieproef was niet afgerond.
+Alle veertig meetprecisiegevallen en assertions blijven gelijk; de eerste suite
+heeft hiervoor ruimte binnen haar bestaande eigen limiet. De definitieve nieuwe
+workflow op deze indeling moet volledig groen zijn vóór vrijgave. Lokaal Chromium met Playwright 1.56.1: twintig gevallen, alle
 tiers/vormen en 390/1280, herstel, drie hints, verbeteringen, representaties,
 veldfeedback, geen paginafouten, HTTP-fouten, externe verzoeken of overloop.
 Vier schaalbeelden daadwerkelijk bekeken. Lokaal WebKit geprobeerd maar niet
