@@ -1,8 +1,24 @@
-# 4K — integratie van meetprecisie: productie-NO-GO
+# 4K — integratie van meetprecisie: 61 vaardigheden / 2.9.0
 
-**Vrijgavestatus 12 november 2026:** concept-PR [#456](https://github.com/jtreinders/Oefenlab/pull/456)
-blijft open, niet Ready, niet gemergd en niet geactiveerd. Main blijft 60 / 2.8.0.
-De kandidaat bevat 61 / 2.9.0, maar die versie is niet vrijgegeven.
+Deze integratie voegt rk.m.010 als 61e vaardigheid toe. De actuele vrijgave en
+de exacte volledige acceptatierun staan op [PR #456](https://github.com/jtreinders/Oefenlab/pull/456).
+Vrijgave vereist geslaagde model-, historie-, bouw- en browsercontroles op de
+definitieve kandidaat. Overgeslagen verplichte browsercontroles tellen niet als bewijs.
+
+## Browserinfrastructuur en eerdere blokkade
+
+De zelfstandige [herstel-PR #458](https://github.com/jtreinders/Oefenlab/pull/458)
+staat op main via commit `c33e45a722d851dcb401ca1ee586f44ab5d891c3`. Alleen de Rekenlab-runner
+is vastgezet op Ubuntu 24.04, ondersteund door de bestaande Playwright 1.47.0.
+[Infrastructuurrun 43290524831, poging 2](https://github.com/jtreinders/Oefenlab/actions/runs/43290524831/attempts/2)
+slaagt volledig op het bestaande 60-cohort: 349/349 modellen, beide bouwcontroles
+en alle drie verplichte browsersuites met echte Chromium- en WebKit-uitvoering.
+Een WebKit-enginefout bij teruglinknavigatie uit poging 1 kwam in de volledige
+herhaling niet terug. Beide pogingen blijven als bewijs beschikbaar. Geen
+assertion, testselectie, Playwright-versie of timeout is veranderd.
+Dit infrastructuurbewijs vervangt niet de volledige acceptatie van de 61-kandidaat.
+
+De oorspronkelijke blokkade hieronder is historisch:
 
 De echte [volledige workflow](https://github.com/jtreinders/Oefenlab/actions/runs/43287676695)
 op codecommit `34863289b7e744020a2f8881427b5339d10f9a7a` bevestigt **358/358** modellen
@@ -17,19 +33,21 @@ met apt-exit 100 / workflow-exit 1. De drie browserstappen zijn daardoor **skipp
 geen groene historische browseracceptatie. Een herhaling op dezelfde runner-
 configuratie lost deze pakketmismatch niet op. Geen inhoudelijke modeltest faalde.
 
-De opdracht verbiedt workflowwijzigingen. Daarom geen runner-/Playwright-
-wijziging, geen timeoutverhoging, geen merge en geen handmatige publicatie.
-Een afzonderlijk toegestaan herstel van de browserinfrastructuur en daarna een
-werkelijk groene volledige bestaande workflow zijn nodig vóór vrijgave.
-De 4J-planning is voorbereid, maar de volgende integratie kan nog niet op een
-vrijgegeven 4K-basis starten. De laatste documentatieaanvulling verandert geen
-code van de geteste kandidaat.
+De oorspronkelijke opdracht verbood workflowwijzigingen. Daarom bleef de
+kandidaat toen concept. De latere herstelopdracht stond het afzonderlijke
+infrastructuurherstel via #458 en conditionele vrijgave expliciet toe. Na het
+bijwerken vanaf main draait de volledige bestaande workflow opnieuw op de
+definitieve kandidaat. Geen handmatige publicatie. De 4J-planning blijft een
+afzonderlijke volgende integratie en activeert geen extra vaardigheden.
 
-Kandidaat vanaf main `7cb40347071de158d399756fd01ffe659860c83f`.
+De oorspronkelijke kandidaat vertrok vanaf main `7cb40347071de158d399756fd01ffe659860c83f`;
+de definitieve kandidaat bevat ook de infrastructuurmerge `c33e45a7`.
 De inhoudelijk vrijgegeven maker en schaalrenderer uit #348 zijn ongewijzigd.
 `runtime.mjs` neemt de sequence-adapter van #418 over; de oude ongeactiveerde
 prototypecorrector en poort worden niet als tweede productieroute meegenomen.
-De oorspronkelijke #418 blijft als historische concept-PR bestaan.
+PR #418 is inhoudelijk vervangen door deze integratie; zij kan zonder merge
+worden gesloten zodra de noodzakelijke overname is gecontroleerd. De oude PR
+bewaart de historische prototypepoort en de reden voor de vervanging.
 
 ## G2 en G3
 
@@ -94,8 +112,9 @@ worden geregenereerd. Onbekende versies blijven afgewezen. De bestaande
 `bouwronde4f/v28-baseline.json` is niet herschreven.
 
 Resultaatcontract 1.0 en de technische Rekenhuis-validator blijven ongewijzigd.
-Representaties staan binnen `features`. Er zijn geen spel-, economie-, workflow-,
-timeout-, hosting-, secret- of handmatige publicatiewijzigingen.
+Representaties staan binnen `features`. De browserinfrastructuurwijziging staat
+afzonderlijk in #458. Er zijn geen spel-, economie-, timeout-, hosting-, secret-
+of handmatige publicatiewijzigingen.
 
 ## Onafhankelijke controle en grenzen
 
