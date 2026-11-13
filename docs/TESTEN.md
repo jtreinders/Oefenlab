@@ -23,7 +23,10 @@ bestanden op `main` op 13 november 2026.
 | Grammaticalab | `node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs` | `python3 bronnen/grammaticalab/bouw/bouw_bank.py --check` controleert gegenereerde zinnenbanken | Browsercontrole: Onbekend in de huidige `bronnen/grammaticalab/README.md`. |
 | Amfolyten | `node --test bronnen/amfolyten/*.test.mjs`; aanvullend `python3 bronnen/amfolyten/controleer.py` en `python3 bronnen/amfolyten/test_build.py` | `python3 bronnen/amfolyten/build.py --check` | Browserregressie en visuele controle staan in [`README.md`](../bronnen/amfolyten/README.md). |
 | Buffers | `node --test --test-isolation=none bronnen/buffers/*.test.mjs` (README: Node 24; met Node 20 kan standaard `node --test`) | `python3 bronnen/buffers/build.py --check` | `python3 bronnen/buffers/browser.py` met lokale HTTP-server; zie [`README.md`](../bronnen/buffers/README.md). |
+| Enzymlab | `node --test bronnen/enzymen/*.test.mjs` | Geen appbuilder of `--check` vastgesteld; vijf modelmodules staan ook in `site/` | Playwright-suite niet vastgesteld. |
+| Elektrochemielab | `node --test bronnen/elektrochemielab/*.test.mjs` | Zeven bronmodules zijn gelijk aan de siteversies; geen complete builder/`--check` vastgesteld | Browsercontroles en prototypes staan in de bronmap; niet lokaal uitgevoerd. |
 | NaSk-startlab | `node bronnen/nask-startlab/tests/dekking.mjs` | `python3 bronnen/nask-startlab/build.py --check` | `python3 bronnen/nask-startlab/tests/browser.py` met Playwright; zie [`BOUWEN.md`](../bronnen/nask-startlab/BOUWEN.md). |
+| Schaal van het universum | Geen modeltest aangetroffen | Generatoren maken JSON-datasets uit externe bronbestanden; geen `--check` | Invoerbestanden en optionele Python-dependency staan in de scripts. |
 | Stoffenonderzoekslab | De modelcommando's staan in [`BOUWEN.md`](../bronnen/stoffenonderzoekslab/BOUWEN.md) | `python3 bronnen/stoffenonderzoekslab/build.py`; geen `--check` aangetroffen | Playwright-browsercommando's staan in BOUWEN.md. |
 | Ecosysteemlab | `node bronnen/ecosysteemlab/bron/test-meadow.cjs` | `python3 bronnen/bouw-overdracht.py ecosysteemlab --uit /tmp/oefenlab-bouw`; er is geen builder-`--check` beschreven | Oude aanvullende DOM-tests hebben historische paden; zie [`README.md`](../bronnen/ecosysteemlab/README.md). |
 | Waterlab | `node --test bronnen/waterlab/tests/warmte.test.mjs` | Geen bouwstap; de sitebestanden zijn de bron | `node bronnen/waterlab/tests/browser.cjs` is volgens BOUWEN.md alleen op verzoek van JT of vóór een merge. |
@@ -33,6 +36,26 @@ bestanden op `main` op 13 november 2026.
 De `bouw_deellabs.py --check`-builder voor de negen Grammaticalab-deellabs
 staat in open [PR #450](https://github.com/jtreinders/Oefenlab/pull/450), niet
 in de actuele `main`. Voer dit commando pas uit nadat de builder in main staat.
+
+## Verificatie van deze documentatie-PR
+
+Uitgevoerd op 13 november 2026 in de checkout van PR #468. Dit zijn
+repositorycontroles; de site- en bronbestanden zijn niet gewijzigd.
+
+| Status | Commando of controle | Resultaat |
+|---|---|---|
+| Uitgevoerd | `python3 tools/controleer.py` | Geslaagd: 125 HTML-bestanden, 53 catalogusvermeldingen in 10 vakken. |
+| Uitgevoerd | `sh bronnen/rekenlab/tests/snel.sh` | Geslaagd: 224 tests, 0 mislukt; 1 min 41 s. |
+| Uitgevoerd | `node --test bronnen/rekenhuis/tests/model.test.mjs` | Geslaagd: 101 tests, 0 mislukt; 1 min 50 s. |
+| Uitgevoerd | `node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs` | Geslaagd: 5 tests, 0 mislukt. |
+| Uitgevoerd | `node --test bronnen/waterlab/tests/warmte.test.mjs` | Geslaagd: 7 tests, 0 mislukt. |
+| Uitgevoerd | `node --test bronnen/enzymen/*.test.mjs` | Geslaagd: 26 tests, 0 mislukt. |
+| Uitgevoerd | `node --test bronnen/elektrochemielab/*.test.mjs` | Geslaagd: 75 tests, 0 mislukt. |
+| Uitgevoerd | De `--check`-bouwers van Amfolyten, Buffers, Rekenlab (beide), Rekenhuis, Grammaticalab en NaSk-startlab | Alle 7 commando's slaagden. |
+| Uitgevoerd in `/tmp` | Stoffenlab-, Schakelingenlab-, Vergelijkingen- en Vlakke-figuren-builds | Alle vier builders startten succesvol. Stoffenlab: 6/6 HTML-uitvoeren gelijk aan `site/`; Schakelingenlab: 3/3 bestanden gelijk. Vergelijkingen is alleen als build uitgevoerd; site-integratie niet. |
+| Uitgevoerd in `/tmp` | Vergelijking Vlakke figuren | 7/8 HTML-bestanden en het instrumentbestand zijn gelijk aan `site/`. `index.html` wijkt af: de site bevat een canonical-link en een link naar Zo leer je dit die de builderuitvoer niet bevat. Niet overschrijven zonder inhoudelijke integratie. |
+| Statisch gecontroleerd | De overige genoemde scriptpaden, bouwinstructies en `--check`-claims | Bestandspaden en de genoemde opties zijn tegen de bronbestanden/BOUWEN-instructies nagezien; dit is geen uitvoeringstest. Toetslab heeft geen `--check`. |
+| Niet geverifieerd | Overige appmodellen, browser-/Playwright-tests en appworkflows | Niet lokaal uitgevoerd; historische tests met oude paden en tests die browser/dependencies vragen vereisen aparte voorbereiding. De huidige Actions-status staat niet gelijk aan een geslaagde CI-test. |
 
 ## Snelle en volledige controles
 
