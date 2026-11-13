@@ -1,5 +1,24 @@
 # Zo bouw je het Toetslab opnieuw
 
+## Taalbanken klas 1–2 (12 november 2026)
+
+Drie vaste banken: Nederlands, Duits en Frans, elk 40 vragen. De optionele
+woordinstelling `exact:'taal'` beoordeelt spelling/accents strikt; bestaande
+woordvragen houden hun eerdere gedrag. `jaarKeuze:true` geeft vaste banken
+leerjaarfilters zonder generatorcontract.
+
+```sh
+node bronnen/toetslab/tests/talen.cjs
+python3 bronnen/toetslab/tests/talen-browser.py --browser /usr/bin/chromium
+```
+
+`talen-antwoorden.cjs` is de apart geredigeerde referentielijst. Voor een
+scorevergelijking met de motor vóór deze uitbreiding: schrijf die motor uit
+Git naar een tijdelijk bestand en geef `TOETSLAB_TALEN_BASIS_ENGINE=/tmp/...`
+mee aan `talen.cjs`. De browsercontrole gebruikt de referentielijst, vier
+breedtes, echte invoer/keuzeknoppen, accentknoppen en geblokkeerde opslag.
+Touch is emulatie. Zie [inhoud, rubrics en testresultaten](../../overdracht/toetslab-talen-onderbouw.md).
+
 ## Acceptatie vergelijkingen en krachten (11 november 2026)
 
 Hergebruik eerst de onderstaande onafhankelijke modeltests voor beide banken.

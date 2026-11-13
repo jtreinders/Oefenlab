@@ -122,3 +122,9 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .fy-zoom select{min-height:44px;font:inherit;border:2px solid var(--ol-line);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ol-ink)}
 .fy-pan{overflow:auto;max-width:100%;border:1px solid var(--ol-line);border-radius:8px;margin-block:10px}.fy-pan .fy-plot{max-width:none;margin:0;touch-action:pan-x pan-y}
 .fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}
+
+/* Taalbanken blijven binnen de bestaande taalvakkleuren; geen gedeelde stijlwijziging. */
+:root{--vak-nederlands:#9f1239;--vak-duits:#be185d;--vak-frans:#be185d}
+body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
+.taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
+.taal-tekens button{min-width:44px}

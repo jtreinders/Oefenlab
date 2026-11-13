@@ -12,7 +12,7 @@ const num=s=>{ if(s==null) return NaN; let t=String(s).trim().replace(/\s+/g,'')
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
 
-const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde'};
+const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',duits:'Duits',frans:'Frans'};
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const TOETSLAB={banken:[],add(b){ this.banken.push(b); }};
@@ -114,10 +114,10 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
 function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); const b=TOETSLAB.banken.find(x=>x.id===id); if(!b) return renderHome(); setVak(b.vak);
   const pref=loadJ('toetslab-pref-'+id,{}); const niv=pref.niv&&b.niveaus.includes(pref.niv)?pref.niv:(SEL.niv&&b.niveaus.includes(SEL.niv)?SEL.niv:b.niveaus[0]);
   const st={niv,mode:pref.mode||'oefen',n:pref.n||15,soort:pref.soort||'alle',lds:pref.lds&&pref.lds.length?pref.lds:b.leerdoelen.map(l=>l.id)};
-  if(b.generatief){
+  if(b.generatief||b.jaarKeuze){
     st.n=[0,10,15,25].includes(pref.n)?pref.n:15;
     st.jaar=b.jaren.includes(SEL.jaar)?SEL.jaar:(b.jaren.includes(pref.jaar)?pref.jaar:0);
-    st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
+    if(b.generatief) st.moeilijkheid=[1,2,3].includes(pref.moeilijkheid)?pref.moeilijkheid:0;
   }
   const H=loadJ('toetslab-hist-'+id,[]);
   const draw=()=>{ const lds=b.leerdoelen.filter(l=>b.vragen.some(q=>q.ld===l.id&&forKeuze(q,st)&&forSoort(q,st.soort)));
@@ -126,8 +126,8 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
     <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
       <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${NIVNAAM[n]||n}</button>`).join('')}</div></div>
-      ${b.generatief?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>
-      <div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
+      ${b.generatief||b.jaarKeuze?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>`:''}
+      ${b.generatief?`<div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
       <div><span class="ol-label">Soort</span><div class="ol-seg" id="tmode"><button type="button" data-v="oefen" aria-pressed="${st.mode==='oefen'}">Oefentoets: na elke vraag nakijken</button><button type="button" data-v="toets" aria-pressed="${st.mode==='toets'}">Toets: alles aan het eind nakijken</button></div></div>
       <div><span class="ol-label">Vragen</span><div class="ol-seg" id="tsoort"><button type="button" data-v="alle" aria-pressed="${st.soort==='alle'}">open en gesloten</button><button type="button" data-v="gesloten" aria-pressed="${st.soort==='gesloten'}">alleen gesloten (kiezen)</button><button type="button" data-v="open" aria-pressed="${st.soort==='open'}">alleen open (schrijven en rekenen)</button></div></div>
       <div><span class="ol-label">Aantal vragen</span><div class="ol-seg" id="tn">${[10,15,25,0].map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.n}">${n||'alle ('+avail+')'}</button>`).join('')}</div></div>
@@ -140,7 +140,8 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
     $('#home').onclick=renderHome;
     const seg=(id,key,cast)=>view.querySelectorAll('#'+id+' button').forEach(x=>x.onclick=()=>{ st[key]=cast(x.dataset.v); if(key==='niv') st.lds=b.leerdoelen.map(l=>l.id); draw(); });
     seg('tniv','niv',String); seg('tmode','mode',String); seg('tn','n',Number); seg('tsoort','soort',String);
-    if(b.generatief){ seg('tjaar','jaar',Number); seg('tmoeilijk','moeilijkheid',Number); }
+    if(b.generatief||b.jaarKeuze) seg('tjaar','jaar',Number);
+    if(b.generatief) seg('tmoeilijk','moeilijkheid',Number);
     view.querySelectorAll('[data-ld]').forEach(c=>c.onchange=()=>{ st.lds=[...view.querySelectorAll('[data-ld]:checked')].map(x=>x.dataset.ld); draw(); });
     $('#ldall').onclick=()=>{ st.lds=b.leerdoelen.map(l=>l.id); draw(); }; $('#ldnone').onclick=()=>{ st.lds=[]; draw(); };
     if($('#wis')) $('#wis').onclick=()=>{ saveJ('toetslab-hist-'+id,[]); renderToets(id); };
@@ -236,12 +237,21 @@ SCORE.getal=(q,v)=>{ const x=maatGetal(q,v); const tol=q.tol!=null?q.tol:Math.ab
   return {pt:ok?maxP(q):0,msg}; };
 /* woord: a = [goede antwoorden]; kleine typfouten mogen */
 RENDER.woord=(q,el,v,set,done)=>{ el.innerHTML=`<input class="ol-input woordin" id="win" autocomplete="off" spellcheck="false" value="${esc(v??'')}" ${done?'disabled':''} aria-label="antwoord">`;
-  const i=$('#win'); i.oninput=()=>set(i.value.trim()?i.value:null); i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ($('#chk')||$('#next'))?.click(); } }; if(!done) setTimeout(()=>i.focus({preventScroll:true}),60); };
+  const i=$('#win');
+  if(q.exact==='taal'){
+    i.maxLength=200;i.setAttribute('autocapitalize','none');
+    if(q.taal)i.lang=q.taal;
+    el.insertAdjacentHTML('beforeend',`<p class="ol-muted small">Accenten en spelling tellen mee. ${q.hoofdletters?'Hoofdletters tellen ook mee.':'Hoofdletters maken hier niet uit.'} Spaties aan het begin of einde maken niet uit.</p>${q.tekens?.length?`<div class="taal-tekens" role="group" aria-label="Letters met accent invoegen">${q.tekens.map(t=>`<button type="button" class="ol-btn-ghost" data-teken="${esc(t)}" ${done?'disabled':''}>${esc(t)}</button>`).join('')}</div>`:''}`);
+    el.querySelectorAll('[data-teken]').forEach(b=>b.onclick=()=>{i.setRangeText(b.dataset.teken,i.selectionStart,i.selectionEnd,'end');i.dispatchEvent(new Event('input',{bubbles:true}));i.focus({preventScroll:true});});
+  }
+  i.oninput=()=>set(i.value.trim()?i.value:null); i.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); ($('#chk')||$('#next'))?.click(); } }; if(!done) setTimeout(()=>i.focus({preventScroll:true}),60); };
 COLLECT.woord=()=>{ const i=$('#win'); return i&&i.value.trim()?i.value:null; };
 /* exact:'formule' = hoofdletters tellen, geen typfouten (Co ≠ CO); exact:'naam' = geen typfouten (ijzer(II) ≠ ijzer(III)) */
 const SUBN=s=>String(s||'').replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).replace(/[⁰¹²³⁴-⁹⁺⁻]/g,'');
 const exactKey=(s,m)=>{ s=SUBN(s).replace(/[\s\-–]/g,''); return m==='formule'?s:s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); };
-SCORE.woord=(q,v)=>{ if(q.exact){ const x=exactKey(v,q.exact); return {pt:q.a.some(a=>exactKey(a,q.exact)===x)?maxP(q):0}; } const x=norm(v); const ok=q.a.some(a=>{ const y=norm(a); return x===y||(y.length>=6&&lev(x,y)<=1)||(y.length>=10&&lev(x,y)<=2); }); return {pt:ok?maxP(q):0}; };
+// Alleen taalvragen kiezen deze strikte sleutel: accenten/woordgrenzen blijven staan.
+const taalKey=(s,hoofdletters)=>{const t=String(s??'').normalize('NFC').replace(/[’‘]/g,"'").trim().replace(/\s+/g,' ');return hoofdletters?t:t.toLocaleLowerCase();};
+SCORE.woord=(q,v)=>{ if(q.exact==='taal'){const x=taalKey(v,q.hoofdletters);return {pt:q.a.some(a=>taalKey(a,q.hoofdletters)===x)?maxP(q):0};} if(q.exact){ const x=exactKey(v,q.exact); return {pt:q.a.some(a=>exactKey(a,q.exact)===x)?maxP(q):0}; } const x=norm(v); const ok=q.a.some(a=>{ const y=norm(a); return x===y||(y.length>=6&&lev(x,y)<=1)||(y.length>=10&&lev(x,y)<=2); }); return {pt:ok?maxP(q):0}; };
 /* koppelen: paren = [[links, rechts]], extra = afleiders */
 RENDER.koppel=(q,el,v,set,done)=>{ const A=v||{}; el.innerHTML=`<div class="rijen">${q.paren.map((p,k)=>`<div class="rij"><span>${p[0]}</span><select data-k="${k}" ${done?'disabled':''} aria-label="kies bij ${esc(p[0])}"><option value="">kies …</option>${q._right.map(r=>`<option ${A[k]===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>`).join('')}</div>`;
   el.querySelectorAll('select').forEach(s=>s.onchange=()=>{ A[s.dataset.k]=s.value||undefined; if(!s.value) delete A[s.dataset.k]; set(Object.keys(A).length?Object.assign({},A):null); });

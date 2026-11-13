@@ -163,3 +163,28 @@ Elke instantie bewaart brongegevens voor onafhankelijke controle; het antwoord
 is geen eigen bewijs. Bij takels staat de touwgeometrie centraal, niet een los n.
 De optionele TOETSLAB.ruimInvoerOp-hook ruimt actieve pointer/listenerstaat op bij
 navigeren, nakijken, stoppen en resultaat. Oude renderers gebruiken deze hook niet.
+
+TAALBANKEN — onderbouw (12 november 2026)
+----------------------------------------
+Nederlands, Duits en Frans: elk 40 vaste vragen, 20 met jaren:[1] en
+20 met jaren:[2], niveau vmbo-gt. jaarKeuze:true toont de bestaande
+leerjaarselectie ook bij deze vaste banken, zonder generatief:true.
+Kies alle leerjaren voor alle 40 vragen; klas 2 bevat de vervolgvragen.
+
+Gebruik type:'woord', exact:'taal' voor strikt nagekeken taalantwoorden:
+- a: expliciete lijst goede antwoorden, geen automatische typfoutmarge;
+- hoofdletters:true voor spelling van eigennamen, volledige zinnen en
+  Duitse zelfstandige naamwoorden; anders wordt alleen letterkast genegeerd;
+- Unicode NFC en rechte/typografische apostrof zijn gelijkwaardig;
+- randspaties en meerdere opeenvolgende spaties zijn onbelangrijk;
+- accenten, umlauten, ß, woordgrenzen, koppeltekens en leestekens blijven staan;
+- taal:'nl'|'de'|'fr' stelt de invoertaal in; tekens:[...] geeft optionele
+  invoegknoppen voor letters met accent. Invoerlengte maximaal 200 tekens.
+De bestaande woord-, naam- en scheikundige formulecontrole blijft intact.
+Andere typen gebruiken de bestaande regels; koppelvragen geven 1 punt per
+koppel, volgordevragen maximaal 1 punt met de bestaande halve deelpunten.
+
+Eigen voorbeelden; geen geïmporteerde grammatica-annotaties of methodevragen.
+Nederlands gebruikt de schoolgrammatica van Grammaticalab en linkt ernaar.
+Duits en Frans staan als vakken binnen het Toetslab; er zijn geen nieuwe
+losse taalapps of homepagekaarten toegevoegd. Zie overdracht/toetslab-talen-onderbouw.md.
