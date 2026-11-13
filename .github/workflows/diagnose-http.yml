@@ -1,0 +1,32 @@
+name: Diagnose HTTP en crawlers (alleen lezen)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnose-http
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnoseregressies testen zonder extern verkeer
+        run: python3 bronnen/tests/http-diagnose.py
+      - name: GET, HEAD, user-agents, DNS en IP-families meten
+        run: python3 .github/scripts/http_diagnose.py
+      - name: Meetresultaten bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-diagnose
+          path: |
+            http-diagnose.json
+            http-diagnose.md
+          if-no-files-found: error
+          retention-days: 7
