@@ -45,11 +45,14 @@ var D = {
   'wand':          {naam: 'wand van de linkerkamer', soort: 'hartonderdeel', niv: '', tekst: 'De kamers hebben een dikke, gespierde wand. De wand van de linkerkamer is het dikst: de linkerkamer pompt het bloed door je hele lichaam. De rechterkamer pompt het alleen naar de longen, vlakbij.'}
 };
 Object.keys(D).forEach(function (k) { D[k].id = k; });
-function heeft(id, niv) { return D[id].niv.split(' ').indexOf(niv) >= 0; }
+/* het schema voor vwo is hetzelfde als dat voor tl */
+function N(niv) { return niv === 'vwo' ? 'tl' : niv; }
+function heeft(id, niv) { return D[id].niv.split(' ').indexOf(N(niv)) >= 0; }
 function delen(niv) { return Object.keys(D).filter(function (id) { return heeft(id, niv); }); }
 
 /* waar kan het bloed heen? */
 function volgt(niv) {
+  niv = N(niv);
   var v = {
     'rechterboezem': ['rechterkamer'], 'rechterkamer': ['longslagader'], 'longslagader': ['longen'], 'longen': ['longader'],
     'longader': ['linkerboezem'], 'linkerboezem': ['linkerkamer'], 'linkerkamer': ['aorta'],
@@ -124,6 +127,7 @@ function orgaanBox(id) {
   var y = Y(id); return [OX1, y - 23, OX2, y + 23];
 }
 function pts(id, vorige, niv, spoor) {
+  niv = N(niv);
   var d = D[id], y = d.y != null ? Y(id) : 0, py = vorige ? vorige[1] : 0, E = echt(), DB = darmBox(), yd = 523 + dy(), yl = 433 + dy();
   switch (id) {
     case 'rechterboezem':
@@ -241,6 +245,7 @@ function label(x, y, s, anker, draai) {
 }
 /* plek van het nummer en de naam bij elk bloedvat */
 function labels(niv) {
+  niv = N(niv);
   var s = dy(), E = echt();
   /* per bloedvat: [plek van het nummer], [plek van de naam, uitlijning, draaiing]. Het nummer staat naast de lijn. */
   var L = {
@@ -256,12 +261,12 @@ function labels(niv) {
   if (niv === 'bb') L['holle-ader'] = [[88, 380], [88, 380, 'middle', -90]];
   return L;
 }
-function grenzen(niv) { var s = dy(); return niv === 'tl' ? [20, 18, 560, 750 + s] : niv === 'k' ? [20, 112, 560, 656 + s] : [20, 112, 560, 400 + s]; }
+function grenzen(niv) { niv = N(niv); var s = dy(); return niv === 'tl' ? [20, 18, 560, 750 + s] : niv === 'k' ? [20, 112, 560, 656 + s] : [20, 112, 560, 400 + s]; }
 
 function svg(opt) {
   opt = opt || {};
   zetHart(opt.hart);
-  var niv = opt.niv || 'tl', g = grenzen(niv), E = echt(), s0 = dy(), ya = YA();
+  var niv = N(opt.niv || 'tl'), g = grenzen(niv), E = echt(), s0 = dy(), ya = YA();
   var hartAlt = E ? 'In het midden het hart als doorsnede: links in de tekening de rechterboezem en de rechterkamer, rechts de linkerboezem en de linkerkamer met een dikke wand. Tussen boezems en kamers zitten hartkleppen.' : 'In het midden het hart met vier vakjes: RB en RK links, LB en LK rechts.';
   var s = '<svg class="plaat' + (E ? ' hart-echt' : '') + (opt.cls ? ' ' + opt.cls : '') + '" viewBox="' + g.join(' ') + '" role="img" aria-label="' + (opt.alt || 'Schema van de dubbele bloedsomloop. ' + hartAlt + ' Boven het hart de longen' + (niv === 'tl' ? ', daarboven het hoofd' : '') + '. ' + (niv === 'bb' ? 'Onder het hart het lichaam.' : 'Onder het hart de lever, de darm, de nieren en de benen.') + ' Links lopen de aders terug naar het hart, rechts de slagaders van het hart af.') + '">' +
     '<defs><linearGradient id="pl-grad-rl" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="var(--rijk)"/><stop offset="1" stop-color="var(--arm)"/></linearGradient>' +
@@ -309,6 +314,7 @@ function svg(opt) {
 
 /* pijltjes langs de bloedvaten, in de stroomrichting */
 function pijlen(svgEl, niv) {
+  niv = N(niv);
   var g = svgEl.querySelector('.pl-pijlen'); if (!g) return;
   var h = '';
   delen(niv).forEach(function (id) {
@@ -356,6 +362,7 @@ function routePunten(ids, niv, spoor) {
 
 var KLEIN = ['rechterkamer', 'longslagader', 'longen', 'longader', 'linkerboezem'];
 function grote(niv) {
+  niv = N(niv);
   if (niv === 'bb') return {lichaam: ['linkerkamer', 'aorta', 'lichaam', 'holle-ader', 'rechterboezem']};
   var r = {
     lever: ['linkerkamer', 'aorta', 'leverslagader', 'lever', 'leverader', 'holle-ader', 'rechterboezem'],

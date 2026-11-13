@@ -118,7 +118,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'ehbo', nr: '8.7', kort: 'EHBO', titel: 'Extra: Eerste hulp bij ongelukken',
+  id: 'ehbo', nr: '8.7', nrVwo: '', kort: 'EHBO', titel: 'Extra: Eerste hulp bij ongelukken',
   leerdoelen: ['uitleggen hoe je kleine ongevallen (zelf) behandelt.', 'uitleggen hoe je moet handelen bij een ongeval.', 'uitleggen welke hulpmiddelen je gebruikt bij een ongeval.'],
   stappen: [
     {titel: 'Kleine ongelukjes', fig: 'bloedneus',

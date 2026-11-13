@@ -13,7 +13,12 @@ function fb(soort, oordeel, tekst) {
   var ic = {goed: '✓', fout: '✗', hint: '!', info: 'i'}[soort];
   return '<div class="ol-feedback is-' + soort + '" role="status"><span class="ol-fb-icon" aria-hidden="true">' + ic + '</span><p><b>' + oordeel + '</b>' + (tekst ? ' ' + tekst : '') + '</p></div>';
 }
-var NIVNAAM = {bb: 'BB', k: 'Kader', tl: 'TL'};
+var NIVNAAM = {bb: 'BB', k: 'Kader', tl: 'TL', vwo: 'vwo'};
+/* past iets bij het gekozen niveau? lijst = 'k tl' enzovoort (leeg = altijd). Vwo krijgt alles van tl, plus wat alleen voor vwo is. */
+function pastLijst(lijst) { if (!lijst) return true; var a = lijst.split(' '); return a.indexOf(niv) >= 0 || (niv === 'vwo' && a.indexOf('tl') >= 0); }
+/* paragraafnummer: het kgt-boek heeft hoofdstuk 8, het vwo-boek hoofdstuk 9 */
+function nrVan(o) { return niv === 'vwo' ? (o.nrVwo != null ? o.nrVwo : o.nr.replace(/^8\./, '9.')) : o.nr; }
+function ondZichtbaar(o) { return pastLijst(o.niv); }
 
 /* ================= niveau ================= */
 var niv = lees('niveau', 'tl');
@@ -117,10 +122,12 @@ function maakPlaat(doos, opt) {
 
 /* ================= UITLEG ================= */
 var uOnd = lees('u_ond', 0), uStap = 0, uStop = null;
-function stappenVan(o) { return o.stappen.filter(function (s) { return !s.niv || s.niv.split(' ').indexOf(niv) >= 0; }); }
+function stappenVan(o) { return o.stappen.filter(function (s) { return pastLijst(s.niv); }); }
 function tekenUitlegChips() {
+  if (!U[uOnd] || !ondZichtbaar(U[uOnd])) { uOnd = 0; uStap = 0; }
   $('#u-onderwerpen').innerHTML = U.map(function (o, i) {
-    return '<button aria-pressed="' + (i === uOnd) + '" data-i="' + i + '"><span class="nr">' + o.nr + '</span>' + o.kort + '</button>';
+    if (!ondZichtbaar(o)) return '';
+    return '<button aria-pressed="' + (i === uOnd) + '" data-i="' + i + '"><span class="nr">' + nrVan(o) + '</span>' + o.kort + '</button>';
   }).join('');
   $$('#u-onderwerpen button').forEach(function (b) { b.addEventListener('click', function () { uOnd = +b.dataset.i; uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); tekenStap(); }); });
 }
@@ -141,16 +148,18 @@ function toonFig(doos, naam, o, extra) {
   doos.innerHTML = TK.uniek(fig.svg);
   return fig.start ? fig.start(doos) : null;
 }
+function volgendOnd() { for (var i = uOnd + 1; i < U.length; i++) if (ondZichtbaar(U[i])) return i; return -1; }
 function tekenStap() {
-  var o = U[uOnd], st = stappenVan(o);
+  if (!U[uOnd] || !ondZichtbaar(U[uOnd])) tekenUitlegChips();
+  var o = U[uOnd], st = stappenVan(o), ld = (niv === 'vwo' && o.leerdoelenVwo) || o.leerdoelen;
   if (uStap >= st.length) uStap = st.length - 1;
   var s = st[uStap];
-  $('#u-ld').innerHTML = '<li class="ld-kop">' + o.nr + ' ' + esc(o.titel) + ' · aan het eind kun je:</li>' + o.leerdoelen.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+  $('#u-ld').innerHTML = '<li class="ld-kop">' + nrVan(o) + ' ' + esc(o.titel) + ' · aan het eind kun je:</li>' + ld.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
   $('#u-stapnr').textContent = 'Stap ' + (uStap + 1) + ' van ' + st.length;
   $('#u-titel').textContent = s.titel;
   $('#u-tekst').innerHTML = (s.ttekst && s.ttekst[niv]) || s.tekst;
   $('#u-vorige').disabled = uStap === 0;
-  var laatste = uStap === st.length - 1 && uOnd === U.length - 1;
+  var laatste = uStap === st.length - 1 && volgendOnd() < 0;
   $('#u-volgende').disabled = laatste;
   $('#u-volgende').textContent = uStap === st.length - 1 && !laatste ? 'Volgende onderwerp →' : 'Volgende →';
   $('#u-bol').innerHTML = st.map(function (x, i) { return '<button' + (i === uStap ? ' aria-current="step"' : '') + ' aria-label="Stap ' + (i + 1) + ': ' + esc(x.titel) + '">' + (i + 1) + '</button>'; }).join('');
@@ -181,7 +190,7 @@ $('#u-vorige').addEventListener('click', function () { if (uStap > 0) { uStap--;
 $('#u-volgende').addEventListener('click', function () {
   var st = stappenVan(U[uOnd]);
   if (uStap < st.length - 1) uStap++;
-  else if (uOnd < U.length - 1) { uOnd++; uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); }
+  else if (volgendOnd() >= 0) { uOnd = volgendOnd(); uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); }
   tekenStap(); $('#u-titel').focus();
 });
 opTab.uitleg = function () { tekenStap(); };
@@ -477,15 +486,16 @@ var afweerLab = (function () {
 })();
 
 /* ================= OEFENEN ================= */
-var OND = [{id: 'alles', kort: 'Alles door elkaar'}].concat(U.map(function (o) { return {id: o.id, kort: o.nr + ' ' + o.kort}; }));
 var oKeuze = lees('o_keuze', 'alles'), ronde = null;
 function tekenOefenChips() {
+  var OND = [{id: 'alles', kort: 'Alles door elkaar'}].concat(U.filter(ondZichtbaar).map(function (o) { return {id: o.id, kort: (nrVan(o) + ' ' + o.kort).trim()}; }));
+  if (!OND.some(function (o) { return o.id === oKeuze; })) oKeuze = 'alles';
   $('#o-kies').innerHTML = OND.map(function (o) { return '<button aria-pressed="' + (o.id === oKeuze) + '" data-o="' + o.id + '">' + o.kort + '</button>'; }).join('');
   $$('#o-kies button').forEach(function (b) { b.addEventListener('click', function () { oKeuze = b.dataset.o; bewaar('o_keuze', oKeuze); tekenOefenChips(); nieuweRonde(); }); });
   var best = lees('beste', {}), k = best[oKeuze + '_' + niv];
   $('#o-beste').textContent = k ? 'Jouw beste ronde hier (' + NIVNAAM[niv] + '): ' + k + ' van de 10.' : 'Een ronde heeft 10 vragen. Bij 8 goed heb je hem gehaald.';
 }
-function pastNiv(v) { return !v.niv || v.niv.split(' ').indexOf(niv) >= 0; }
+function pastNiv(v) { return pastLijst(v.niv); }
 /* vragen bij het schema, gemaakt uit de gegevens */
 function plaatVragen() {
   var uit = [], ids = PL.delen(niv);
@@ -645,7 +655,7 @@ function eindRonde() {
     ronde.fouten.forEach(function (v) { onderw[v.o] = (onderw[v.o] || 0) + 1; });
     h += '<p style="margin:0">Fout gegaan:</p><ul style="margin:0;padding-left:1.2em">' + ronde.fouten.map(function (v) { return '<li>' + esc(v.q) + '</li>'; }).join('') + '</ul>';
     var meest = Object.keys(onderw).sort(function (a, b) { return onderw[b] - onderw[a]; })[0], ond = U.filter(function (o) { return o.id === meest; })[0];
-    if (ond) h += '<p style="margin:0">Tip: lees de uitleg van <b>' + ond.nr + ' ' + esc(ond.kort) + '</b> nog eens.</p><div class="ol-row"><button class="ol-btn-ghost" id="o-naaruitleg">Naar de uitleg van ' + ond.nr + '</button></div>';
+    if (ond) h += '<p style="margin:0">Tip: lees de uitleg van <b>' + nrVan(ond) + ' ' + esc(ond.kort) + '</b> nog eens.</p><div class="ol-row"><button class="ol-btn-ghost" id="o-naaruitleg">Naar de uitleg van ' + ond.nr + '</button></div>';
   }
   h += '<div class="ol-row"><button class="ol-btn" id="o-nieuw">Nog een ronde</button></div>';
   $('#o-kaart').innerHTML = h; $('#o-eind').focus();
@@ -657,7 +667,7 @@ function eindRonde() {
 opTab.oefenen = function () { if (!ronde) { tekenOefenChips(); nieuweRonde(); } };
 opNiveau.push(function () {
   tekenOefenChips(); if (!$('#p-oefenen').hidden) nieuweRonde(); else ronde = null;
-  if (!$('#p-uitleg').hidden) tekenStap();
+  tekenUitlegChips(); if (!$('#p-uitleg').hidden) tekenStap();
 });
 
 /* ================= start ================= */
