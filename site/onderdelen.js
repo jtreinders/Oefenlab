@@ -31,7 +31,8 @@ window.VAKKEN = [
   { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
     { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
-    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" }
+    { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
+    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
@@ -162,6 +163,15 @@ window.ONDERDELEN = [
     tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
     plaatje: "img/kwadratische-vergelijkingen.jpg",
     bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Procentenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "beta",
+    soort: "Oefenen",
+    tekst: "Reken met procentuele veranderingen en vermenigvuldigingsfactoren. Reken terug naar de oude waarde, schat waarden in een tabel en doorzie misleidende diagrammen.",
+    plaatje: "img/procentenlab.jpg",
+    bestand: "wiskunde/procentenlab/index.html"
   },
   {
     vak: "rekenen", onderwerp: "rekenen",

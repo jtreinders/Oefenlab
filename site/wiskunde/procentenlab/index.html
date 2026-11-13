@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procentenlab</title>
+<meta name="description" content="Oefen rekenen met procenten: procentuele verandering, vermenigvuldigingsfactor, terugrekenen, procentpunt, interpoleren en misleidende diagrammen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px;touch-action:auto}
+.stage>svg{height:auto;max-height:min(62vh,520px)}
+@media (max-width:880px){.stage{height:auto}body.vraag-actief .stage{height:auto}body.vraag-actief .stage>svg{max-height:170px}}
+.tabelwrap{overflow-x:auto;margin:0 auto 10px}
+.gegevens{border-collapse:collapse;margin:0 auto;background:var(--card);font-variant-numeric:tabular-nums}
+.gegevens th,.gegevens td{border:1px solid var(--line);padding:4px 10px}
+.gegevens th{text-align:left;font-size:.85rem;color:var(--muted)}
+.gegevens tr:first-child td{font-weight:700}
+@media (max-width:480px){.gegevens th,.gegevens td{padding:4px 6px;font-size:.92rem}}
+.prompt .ask{font-weight:400;color:var(--ink);max-width:60ch;margin:0 auto 8px}
+.prompt .big{font-size:clamp(1.25rem,3vw,1.6rem)}
+.antw{display:flex;gap:8px;align-items:center;flex:1 1 220px;min-width:0}
+.antw input{flex:1 1 60px;width:60px}
+.antw span{font-weight:700;white-space:nowrap}
+.schuif{display:grid;gap:2px}
+.schuif label{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.schuif output{color:var(--vak);font-variant-numeric:tabular-nums}
+.telling td:last-child,.telling th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.uitleg td:last-child{font-weight:700;white-space:nowrap}
+@media (max-width:520px){.uitleg td:last-child{white-space:normal}}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Procentenlab <small>rekenen met procenten</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld bij de som">
+      <div class="stage" id="stage"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, nakijken en grenzen</summary>
+    <p>Dit lab sluit aan bij hoofdstuk 4 <em>Statistiek en procenten</em> van 3 vwo: de voorkennis (deel en geheel, grote getallen), rekenen met procenten (procentuele verandering, vermenigvuldigingsfactor, OUD berekenen, van deel naar totaal, procentpunt), interpoleren en extrapoleren, en misleidende diagrammen. De opgaven zijn eigen opgaven met willekeurige getallen; er staan geen opgaven uit het boek in.</p>
+    <p>Niet in dit lab: rekenen met Excel, informatie uit een krantenartikel halen en het kiezen of aflezen van samengestelde diagrammen. In de Uitleg staat alleen een kort overzicht van diagramsoorten.</p>
+    <p>Nakijken: percentages worden goed gerekend als ze op één decimaal kloppen (ook met meer decimalen). Aantallen op gehelen. Komma en punt mogen allebei; een %-teken of €-teken mag erbij. Bij een afname telt het getal zonder minteken, behalve bij <em>Twee veranderingen na elkaar</em>: daar hoort het minteken bij het antwoord.</p>
+    <p>Bekende denkfouten krijgen eigen feedback, zoals delen door NIEUW, percentages optellen, het percentage van de nieuwe waarde afhalen, en procent verwarren met procentpunt. Dezelfde foutpatronen gebruikt het Rekenlab bij procenten.</p>
+    <p>Interpoleren en extrapoleren gaan hier altijd lineair, met de twee omliggende of de laatste twee waarnemingen. De getallen in de tabellen zijn verzonnen. De strook is op schaal; een onbekende waarde is een gestippelde strook met een vraagteken, zodat het beeld het antwoord niet verklapt.</p>
+    <p>Een ronde is 6 vragen; 5 foutloos is beheerst. Voortgang staat alleen in deze browser.</p>
+  </details>
+</div>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script>
+<script src="kern.js"></script>
+<script src="beeld.js"></script>
+<script>
+'use strict';
+const K=ProcentenKern, fmt=K.fmt;
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='procentenlab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const klok=window.OefenlabAnimatie;
+
+/* ---------- het beeld ---------- */
+function beeld(spec,f,t){$('#stage').innerHTML=ProcentenBeeld.teken(spec);$('#caption').innerHTML=`<div class="f">${esc(f)}</div><div class="hand">${esc(t)}</div>`;}
+const VOORBEELD={type:'strook',ref:0,rijen:[{naam:'OUD',waarde:80,tekst:'€ 80'},{naam:'NIEUW',waarde:92,tekst:'€ 92'}],verschil:'+ 15,0%',factor:'× 1,15'};
+
+/* ---------- tabbladen ---------- */
+const TABS=['oefen','vrij','uitleg'];
+let TAB=(()=>{const u=new URLSearchParams(location.search).get('tab'),h=location.hash.slice(1);return TABS.includes(u)?u:TABS.includes(h)?h:'vrij';})();
+function kiesTab(t,focus){TAB=t;stopSpeel();document.querySelectorAll('nav.tabs button').forEach(x=>{const aan=x.dataset.tab===t;x.setAttribute('aria-selected',String(aan));x.tabIndex=aan?0:-1;if(aan&&focus)x.focus();});render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>kiesTab(b.dataset.tab));
+$('nav.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+  kiesTab(TABS[(TABS.indexOf(TAB)+(e.key==='ArrowRight'?1:2))%3],true);});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ---------- */
+const LEVELS=K.LEVELS, ROUND_LEN=6, MASTER=5, SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}), R=null, Q=null;
+
+function renderOefen(){
+  if(R&&R.klaar) return renderResultaat();
+  if(Q) return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  beeld(VOORBEELD,'OUD is 100%','Kies een onderdeel. In het beeld zie je de som als stroken.');
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>
+      <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Een ronde heeft ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos? Dan beheers je het onderdeel.</p><p>Elke vraag heeft twee stappen: eerst kies je de aanpak, dan reken je. Bij <b>Zelfstandig</b> reken je meteen.</p></div></details></div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `${l.groep?`<li class="groep">${l.groep}</li>`:''}<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.title}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Gebruik gerust een rekenmachine.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function nieuweVraag(){
+  let q=K.maak(R.level);
+  for(let n=0;n<6&&R.vorige&&q.tag===R.vorige;n++)q=K.maak(R.level);   // niet twee keer dezelfde soort achter elkaar
+  R.vorige=q.tag;
+  Q=Object.assign(q,{stap:R.support==='none'?1:0,metStap1:R.support!=='none',fout:false,pogingen:0,invoer:'',fb1:'',fb2:null,klaar:false});
+  render();window.scrollTo(0,0);
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(tekst)}</p></div>`;
+  return `<p class="hand">${esc(tekst)}</p>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),s=Q.stap1,klaar=Q.stap===2,nr=Q.metStap1?2:1;
+  beeld(klaar?Q.beeldNa:Q.beeld,klaar?'Zo zit het':'Wat weet je?',klaar?Q.uit+'.':'Een gestippelde strook met een vraagteken is nog onbekend.');
+  const stap1=!Q.metStap1?'':`<section class="card step ${Q.stap>0?'done':''}"><h3><span class="num">1</span>${esc(s.titel)}</h3>
+      <p><b>${esc(s.vraag)}</b></p>${Q.stap===0?hint(s.hint):''}
+      <div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${Q.stap>0&&o.ok?'ok':''}" data-k="${i}" ${Q.stap>0?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+      <div class="fb ${Q.fb1?'bad':''}" id="fb1" aria-live="polite">${Q.fb1}</div></section>`;
+  const stap2=Q.stap<1?'':`<section class="card step ${klaar?'done':''}"><h3><span class="num">${nr}</span>Reken het uit</h3>
+      ${Q.stap===1?hint(Q.hint2):''}
+      <form class="inrow" id="f2"><label class="small" for="in2" style="width:100%">${esc(Q.big)} <b>${esc(Q.opdracht)}.</b></label>
+        <span class="antw"><input id="in2" inputmode="decimal" autocomplete="off" value="${esc(Q.invoer)}" ${klaar?'disabled':''}>${Q.eenheid&&Q.eenheid!=='€'?`<span>${Q.eenheid}</span>`:''}</span>
+        <button class="btn" ${klaar?'disabled':''}>Controleer</button></form>
+      <div class="fb ${Q.fb2?Q.fb2.k:''}" id="fb2" aria-live="polite">${Q.fb2?Q.fb2.h:''}</div><div id="nextwrap"></div></section>`;
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div>${Q.tabel?`<div class="tabelwrap"><table class="gegevens"><tbody><tr><th scope="row">jaar</th>${Q.tabel.punten.map(p=>`<td>${p[0]}</td>`).join('')}</tr><tr><th scope="row">waarde</th>${Q.tabel.punten.map(p=>`<td>${fmt(p[1],Q.tabel.dec)}</td>`).join('')}</tr></tbody></table></div>`:''}<div class="big">${esc(Q.big)}</div><div class="kind">${esc(Q.opdracht)}</div></div>${stap1}${stap2}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const o=s.opties[+b.dataset.k];
+    if(o.ok){Q.stap=1;Q.fb1='';renderVraag();$('#in2')?.focus();}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;Q.fb1=`<b>Niet goed.</b> ${esc(o.fb||'')} Kies opnieuw.`;const fb=$('#fb1');fb.className='fb bad';fb.innerHTML=Q.fb1;}
+  });
+  $('#in2')?.addEventListener('input',e=>{Q.invoer=e.target.value;});
+  $('#f2')?.addEventListener('submit',e=>{e.preventDefault();if(klaar)return;
+    const uit=K.beoordeel(Q,$('#in2').value),fb=$('#fb2');
+    if(uit.status==='leeg'||uit.status==='ongeldig'){Q.fb2={k:'hint',h:esc(uit.msg)};fb.className='fb hint';fb.innerHTML=Q.fb2.h;return;}
+    if(uit.status==='fout'){Q.fout=true;Q.pogingen++;Q.fb2={k:'bad',h:`<b>Niet goed.</b> ${esc(uit.msg)} Probeer het nog eens.`};fb.className='fb bad';fb.innerHTML=Q.fb2.h;
+      if(Q.pogingen>=2){$('#nextwrap').innerHTML='<button type="button" class="link" id="toon">Laat de uitwerking zien</button>';$('#toon').onclick=()=>rondAf(false);}
+      return;}
+    rondAf(true);
+  });
+  if(klaar)toonVerder();
+  else if(Q.pogingen>=2&&Q.stap===1){$('#nextwrap').innerHTML='<button type="button" class="link" id="toon">Laat de uitwerking zien</button>';$('#toon').onclick=()=>rondAf(false);}
+}
+function rondAf(zelf){
+  const schoon=zelf&&!Q.fout;Q.stap=2;if(!zelf)Q.fout=true;
+  R.res.push({ok:schoon,t:`${Q.kort}: ${Q.uit}`});schoon?R.goed++:R.fout++;
+  Q.melding=adapt(schoon);
+  Q.fb2=zelf?{k:'good',h:`<b>Goed!</b> ${esc(Q.uit)}.`}:{k:'info',h:`<b>Zo reken je het uit:</b> ${esc(Q.uit)}.`};
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  renderVraag();$('#verder')?.focus();
+}
+function toonVerder(){
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${Q.melding||''}<div class="actions" style="margin-top:10px"><button type="button" class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';beeld(VOORBEELD,'Ronde klaar','Bekijk per vraag de uitwerking.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span><span>${esc(r.t)}</span></li>`).join('')}</ul>
+    <div class="actions"><button type="button" class="btn" id="terug">Naar het leerpad</button><button type="button" class="btn sec" id="nogeens">Opnieuw</button></div></section>`;
+  const lv=R.level;$('#terug').onclick=()=>{R=null;render();};$('#nogeens').onclick=()=>startRonde(lv);
+}
+
+/* ---------- Vrij proberen ---------- */
+const SITUATIES=[
+  {n:'Fiets: eerst duurder, dan korting',oud:480,p1:25,p2:-20,e:'€'},
+  {n:'Twee keer 10% erbij',oud:200,p1:10,p2:10,e:'€'},
+  {n:'Uitverkoop: 30% korting en nog eens 20%',oud:120,p1:-30,p2:-20,e:'€'},
+  {n:'Verdubbelen en daarna halveren',oud:640,p1:100,p2:-50,e:''},
+  {n:'Eén verandering: 12% erbij',oud:250,p1:12,p2:0,e:''},
+  {n:'Btw: 21% erbij',oud:100,p1:21,p2:0,e:'€'}];
+const TABELLEN=[
+  {n:'Leden van een club',dec:0,p:[[2005,42],[2010,50],[2018,66],[2022,70]]},
+  {n:'Prijs van een brood in euro',dec:2,p:[[2000,1.10],[2008,1.45],[2015,1.80],[2023,2.60]]},
+  {n:'Bezoekers van een zwembad (× 1000)',dec:0,p:[[1998,84],[2004,96],[2011,90],[2019,71]]}];
+const DIAGRAMMEN=[
+  {n:'Verkochte kaartjes',st:[{naam:'vrijdag',waarde:520},{naam:'zaterdag',waarde:560}],start:500,stap:20},
+  {n:'Leerlingen per school',st:[{naam:'het Huygens',waarde:1240},{naam:'het Lorentz',waarde:1330}],start:1200,stap:100},
+  {n:'Zakgeld per maand in euro',st:[{naam:'klas 2',waarde:22},{naam:'klas 3',waarde:28}],start:20,stap:2}];
+const ONDERDELEN=[['factor','Veranderen met een factor'],['tabel','Schatten in een tabel'],['diagram','Misleidend diagram']];
+let V=Object.assign({deel:'factor',i:0,oud:480,p1:25,p2:-20,toon:false,ti:0,jaar:2013,di:0,start:500},lees('vrij',{}));
+const teken=p=>(p>0?'+':p<0?'−':'')+fmt(Math.abs(p))+'%', factor=p=>1+p/100;
+function pickHTML(label,lijst,i){return `<div class="pick"><div class="picklabel">${label} <span>(${lijst.length})</span></div>
+  <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige">←</button>
+    <select id="vkies" aria-label="${label}">${lijst.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+    <button type="button" class="btn sec" id="vvol" aria-label="Volgende">→</button></div></div>`;}
+function pickActie(lijst,i,kies){$('#vkies').onchange=e=>kies(+e.target.value);$('#vvor').onclick=()=>kies((i-1+lijst.length)%lijst.length);$('#vvol').onclick=()=>kies((i+1)%lijst.length);}
+function renderVrij(){
+  bewaar('vrij',V);
+  const kop=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Verander de getallen en kijk wat er in het beeld gebeurt. Zo zie je hoe procenten en factoren werken.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies wat je wilt onderzoeken.</p>
+    <label class="small" for="vdeel">Onderdeel</label>
+    <select id="vdeel">${ONDERDELEN.map(([k,t])=>`<option value="${k}" ${k===V.deel?'selected':''}>${t}</option>`).join('')}</select>`;
+  ({factor:vrijFactor,tabel:vrijTabel,diagram:vrijDiagram})[V.deel](kop);
+  $('#vdeel').onchange=e=>{V.deel=e.target.value;renderVrij();$('#vdeel').focus();};
+}
+function schuif(id,label,val,min,max,stap,toon){return `<div class="schuif"><label for="${id}"><span>${label}</span><output id="${id}o">${toon(val)}</output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${val}"></div>`;}
+function vrijFactor(kop){
+  const T=x=>(SITUATIES[V.i].e?'€ ':'')+fmt(x,Number.isInteger(K.rond(x,2))?0:2);
+  $('#left').innerHTML=kop+pickHTML('Kies een situatie',SITUATIES,V.i)+`
+    <label class="small" for="voud">Beginwaarde (OUD)</label><div class="inrow"><input id="voud" inputmode="decimal" autocomplete="off" value="${fmt(V.oud)}"></div>
+    ${schuif('vp1','Eerste verandering',V.p1,-90,150,1,teken)}${schuif('vp2','Tweede verandering (0% = geen)',V.p2,-90,150,1,teken)}
+    <div id="vuit"></div></section>`;
+  const teken2=()=>{
+    const f1=factor(V.p1),f2=factor(V.p2),twee=V.p2!==0,eind=V.oud*f1*f2,tot=(f1*f2-1)*100,som=V.p1+V.p2,verborgen=twee&&!V.toon;
+    const rijen=[{naam:'begin',waarde:V.oud,tekst:T(V.oud)},{naam:'na stap 1',waarde:V.oud*f1,tekst:T(V.oud*f1)}];
+    if(twee)rijen.push({naam:'na stap 2',waarde:eind,tekst:T(eind)});
+    beeld({type:'strook',ref:0,rijen,factor:twee?(verborgen?'× ?':'× '+fmt(f1*f2)):'× '+fmt(f1)},
+      twee?`× ${fmt(f1)} en dan × ${fmt(f2)}`:`${teken(V.p1)} is × ${fmt(f1)}`,
+      twee?(verborgen?'Voorspel eerst het totaal. Of klik op “Laat het totaal zien”.':`Samen: × ${fmt(f1*f2)}. Dat is ${teken(K.rond(tot,1))}`+(Math.abs(tot-som)<1e-9?'.':`, niet ${teken(som)}.`))
+          :`Terug naar het begin? Deel door ${fmt(f1)}. Dat is ${teken(K.rond((1/f1-1)*100,1))}, niet ${teken(-V.p1)}.`);
+    $('#vuit').innerHTML=`${twee?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+      <select id="vpred"><option value="">Is het totaal gelijk aan ${teken(som)} (de percentages opgeteld)?</option><option value="gelijk">Ja, precies ${teken(som)}</option><option value="meer">Nee, het totaal is hoger</option><option value="minder">Nee, het totaal is lager</option></select>
+      <div class="actions"><button type="button" class="btn sec" id="vtoon">${V.toon?'Verberg het totaal':'Laat het totaal zien'}</button></div><div class="fb" id="vfb" aria-live="polite"></div>`:''}
+      <table class="telling"><thead><tr><th>Stap</th><th>Factor</th><th>Waarde</th></tr></thead><tbody>
+        <tr><td>Begin</td><td></td><td>${T(V.oud)}</td></tr>
+        <tr><td>Stap 1: ${teken(V.p1)}</td><td>× ${fmt(f1)}</td><td>${T(V.oud*f1)}</td></tr>
+        ${twee?`<tr><td>Stap 2: ${teken(V.p2)}</td><td>× ${fmt(f2)}</td><td>${T(eind)}</td></tr>
+        <tr><td><b>Totaal</b></td><td><b>${verborgen?'× ?':'× '+fmt(f1*f2)}</b></td><td><b>${verborgen?'?':teken(K.rond(tot,1))}</b></td></tr>`:''}</tbody></table>`;
+    if(twee)$('#vtoon').onclick=()=>{const p=$('#vpred').value,echt=Math.abs(tot-som)<1e-9?'gelijk':tot>som?'meer':'minder';V.toon=!V.toon;teken2();
+      if(V.toon&&p){const fb=$('#vfb');fb.className='fb info';fb.innerHTML=(p===echt?'<b>Je voorspelling klopt.</b> ':'<b>Je voorspelling klopte niet.</b> ')+`De tweede verandering hoort bij de tussenwaarde. Daarom vermenigvuldig je de factoren: ${fmt(f1)} × ${fmt(f2)} = ${fmt(f1*f2)}.`;}
+      $('#vtoon').focus();};
+  };
+  const kies=i=>{const s=SITUATIES[i];Object.assign(V,{i,oud:s.oud,p1:s.p1,p2:s.p2,toon:false});renderVrij();$('#vkies').focus();};
+  pickActie(SITUATIES,V.i,kies);
+  $('#voud').oninput=e=>{const v=K.lees(e.target.value);if(Number.isFinite(v)&&v>0&&v<1e9){V.oud=v;bewaar('vrij',V);teken2();}};
+  [['vp1','p1'],['vp2','p2']].forEach(([id,k])=>$('#'+id).oninput=e=>{V[k]=+e.target.value;V.toon=false;$('#'+id+'o').textContent=teken(V[k]);bewaar('vrij',V);teken2();});
+  teken2();
+}
+function vrijTabel(kop){
+  const t=TABELLEN[V.ti],P=t.p,n=P.length,min=P[0][0]+1,max=P[n-1][0]+12;
+  V.jaar=Math.min(max,Math.max(min,V.jaar));
+  $('#left').innerHTML=kop+pickHTML('Kies een tabel',TABELLEN,V.ti)+schuif('vjaar','Welk jaar wil je schatten?',V.jaar,min,max,1,x=>x)+'<div id="vuit"></div></section>';
+  const teken2=()=>{
+    const j=V.jaar,staat=P.findIndex(p=>p[0]===j);
+    let i=P.findIndex((p,x)=>x<n-1&&j>p[0]&&j<P[x+1][0]);const extra=i<0;if(extra)i=n-2;
+    if(staat>=0){beeld({type:'lijn',titel:t.n,punten:P,dec:t.dec,doel:j,schatting:P[staat][1]},`${j} staat in de tabel`,'Je hoeft niets te schatten. Kies een ander jaar.');$('#vuit').innerHTML='<div class="fb info">Dit jaar staat in de tabel. Schuif naar een jaar dat er niet in staat.</div>';return;}
+    const a=P[i],b=P[i+1],d=b[1]-a[1],dj=b[0]-a[0],basis=extra?b:a,m=j-basis[0],s=K.schat(P,i,i+1,j);
+    beeld({type:'lijn',titel:t.n,punten:P,dec:t.dec,doel:j,paar:[i,i+1],schatting:s},extra?'Extrapoleren':'Interpoleren',
+      extra?`${j} ligt buiten de tabel. Je gebruikt de laatste twee waarnemingen.`:`${j} ligt tussen ${a[0]} en ${b[0]}. Je gebruikt die twee waarnemingen.`);
+    $('#vuit').innerHTML=`<table class="telling"><thead><tr><th>Stap</th><th>Berekening</th></tr></thead><tbody>
+      <tr><td>Van ${a[0]} naar ${b[0]}</td><td>${fmt(b[1],t.dec)} − ${fmt(a[1],t.dec)} = ${fmt(d,t.dec)} in ${dj} jaar</td></tr>
+      <tr><td>Per jaar</td><td>${fmt(Math.abs(d),t.dec)} : ${dj} ${K.perJaar(d,dj)}</td></tr>
+      <tr><td>${j} is ${m} jaar na ${basis[0]}</td><td>${fmt(basis[1],t.dec)} ${d<0?'−':'+'} ${m} × ${fmt(K.rond(Math.abs(d/dj),3))} ≈ <b>${fmt(s,t.dec)}</b></td></tr></tbody></table>
+      ${extra&&m>6?'<div class="fb warn">Dit jaar ligt ver buiten de tabel. Je weet niet of het zo doorgaat. De schatting is dus onzeker.</div>':''}`;
+  };
+  pickActie(TABELLEN,V.ti,i=>{V.ti=i;V.jaar=TABELLEN[i].p[1][0]+2;renderVrij();$('#vkies').focus();});
+  $('#vjaar').oninput=e=>{V.jaar=+e.target.value;$('#vjaaro').textContent=V.jaar;bewaar('vrij',V);teken2();};
+  teken2();
+}
+function vrijDiagram(kop){
+  const d=DIAGRAMMEN[V.di],[b,a]=d.st,max=Math.floor((b.waarde-1)/d.stap)*d.stap;
+  V.start=Math.min(max,Math.max(0,Math.round(V.start/d.stap)*d.stap));
+  $('#left').innerHTML=kop+pickHTML('Kies een diagram',DIAGRAMMEN,V.di)+schuif('vstart','De verticale as begint bij',V.start,0,max,d.stap,x=>fmt(x))+'<div id="vuit"></div></section>';
+  const teken2=()=>{
+    const keer=(a.waarde-V.start)/(b.waarde-V.start),echt=(a.waarde-b.waarde)/b.waarde*100;
+    beeld({type:'staaf',titel:d.n,staven:d.st,start:V.start},V.start?`De as begint bij ${fmt(V.start)}`:'De as begint bij 0',
+      V.start?'Het stuk onder de as is weggelaten. Daardoor lijkt het verschil groter.':'Nu zie je de echte verhouding tussen de staven.');
+    $('#vuit').innerHTML=`<table class="telling"><thead><tr><th>Wat</th><th>Uitkomst</th></tr></thead><tbody>
+      <tr><td>Hoogte van de staven in het diagram</td><td>${fmt(b.waarde-V.start)} en ${fmt(a.waarde-V.start)}</td></tr>
+      <tr><td>De staaf van ${esc(a.naam)} lijkt</td><td><b>${fmt(keer,1)} keer zo hoog</b></td></tr>
+      <tr><td>Echt verschil: (${fmt(a.waarde)} − ${fmt(b.waarde)}) : ${fmt(b.waarde)} × 100%</td><td><b>${fmt(echt,1)}% meer</b></td></tr></tbody></table>
+      <p class="small">Het echte verschil verandert niet. Alleen het plaatje verandert.</p>`;
+  };
+  pickActie(DIAGRAMMEN,V.di,i=>{V.di=i;V.start=DIAGRAMMEN[i].start;renderVrij();$('#vkies').focus();});
+  $('#vstart').oninput=e=>{V.start=+e.target.value;$('#vstarto').textContent=fmt(V.start);bewaar('vrij',V);teken2();};
+  teken2();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const rij=(naam,waarde,tekst)=>({naam,waarde,tekst});
+const CLUB=[[2005,42],[2010,50],[2018,66],[2022,70]], lijn=x=>Object.assign({type:'lijn',titel:'Leden van een club',punten:CLUB,dec:0},x);
+const VOORBEELDEN=[
+  {n:'Procentuele verandering',w:[
+    {t:'1. OUD is 100%',p:'Een jas kostte € 80. Nu kost hij € 92. De prijs van het begin heet <b>OUD</b>. OUD is altijd 100%. De prijs van nu heet <b>NIEUW</b>.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')]}},
+    {t:'2. Het verschil',p:'Reken eerst het verschil uit: NIEUW − OUD = 92 − 80 = 12. De jas is € 12 duurder. In het beeld is dat het gele stuk.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'€ 12'}},
+    {t:'3. Deel door OUD',p:'Je vergelijkt met de oude prijs. Deel het verschil daarom door <b>OUD</b>: 12 : 80 = 0,15.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'12 : 80 = 0,15'}},
+    {t:'4. Maal 100%',p:'0,15 × 100% = 15%. De prijs is <b>15,0%</b> gestegen. In één regel: (NIEUW − OUD) : OUD × 100%.',b:{type:'strook',rijen:[rij('OUD',80,'€ 80'),rij('NIEUW',92,'€ 92')],verschil:'+ 15,0%'}},
+    {t:'5. Een afname',p:'Een trui gaat van € 50 naar € 42. (42 − 50) : 50 × 100% = −16%. Het minteken betekent: afname. Je zegt: de prijs is <b>16,0% gedaald</b>.',b:{type:'strook',rijen:[rij('OUD',50,'€ 50'),rij('NIEUW',42,'€ 42')],verschil:'− 16,0%'}}]},
+  {n:'Factor en terugrekenen',w:[
+    {t:'1. Van procent naar factor',p:'Een prijs stijgt 12%. Je had 100%. Er komt 12% bij. Samen is dat 112%. Dat is × 1,12. Dit getal heet de <b>vermenigvuldigingsfactor</b>.',b:{type:'strook',rijen:[rij('OUD',100,'100%'),rij('NIEUW',112,'112%')],factor:'× 1,12'}},
+    {t:'2. NIEUW uitrekenen',p:'Een fiets kost € 250 en wordt 12% duurder. NIEUW = factor × OUD = 1,12 × 250 = <b>€ 280</b>.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
+    {t:'3. Een afname',p:'Bij 8% eraf houd je 100% − 8% = 92% over. De factor is 0,92. Een factor <b>kleiner dan 1</b> is een afname. 0,92 × 250 = € 230.',b:{type:'strook',rijen:[rij('OUD',250,'€ 250'),rij('NIEUW',230,'€ 230')],factor:'× 0,92'}},
+    {t:'4. Terug naar OUD',p:'Je weet NIEUW (€ 280) en de toename (12%). Deel dan door de factor: OUD = 280 : 1,12 = <b>€ 250</b>. Haal er niet 12% van 280 af. Die 12% hoort bij OUD.',b:{type:'strook',rijen:[rij('OUD',null),rij('NIEUW',280,'€ 280')],factor:'× 1,12'}},
+    {t:'5. Twee veranderingen',p:'Eerst 20% erbij, daarna 50% erbij. Vermenigvuldig de factoren: 1,2 × 1,5 = 1,8. Samen is dat <b>80%</b> erbij, niet 70%.',b:{type:'strook',rijen:[rij('begin',100,'100%'),rij('na stap 1',120,'120%'),rij('na stap 2',180,'180%')],factor:'× 1,8'}}]},
+  {n:'Schatten in een tabel',w:[
+    {t:'1. Wat staat er in de tabel?',p:'De tabel geeft het aantal leden van een club in vier jaren. Het jaar 2013 staat er niet in. Je kunt wel een schatting maken.',b:lijn({doel:2013})},
+    {t:'2. Kies twee waarnemingen',p:'2013 ligt tussen 2010 en 2018. Gebruik die twee jaren. In 8 jaar komen er 66 − 50 = 16 leden bij. Per jaar is dat 16 : 8 = 2.',b:lijn({doel:2013,paar:[1,2]})},
+    {t:'3. Interpoleren',p:'2013 is 3 jaar na 2010. De schatting is 50 + 3 × 2 = <b>56 leden</b>. Een waarde tussen twee waarnemingen schatten heet <b>interpoleren</b>.',b:lijn({doel:2013,paar:[1,2],schatting:56})},
+    {t:'4. Extrapoleren',p:'2026 ligt buiten de tabel. Gebruik de laatste twee waarnemingen: 2018 en 2022. Per jaar komt er (70 − 66) : 4 = 1 lid bij. Schatting: 70 + 4 × 1 = <b>74</b>. Dit heet <b>extrapoleren</b>.',b:lijn({doel:2026,paar:[2,3],schatting:74})},
+    {t:'5. Wees voorzichtig',p:'Een schatting is geen meting. Je weet niet of het na 2022 zo doorgaat. Ook tussen twee waarnemingen kan het aantal op en neer gaan.',b:lijn({doel:2026,paar:[2,3],schatting:74})}]}];
+let U={v:0,s:0},speel=null;
+function stopSpeel(){if(speel!==null){klok?klok.clear(speel):clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  const vb=VOORBEELDEN[U.v],w=vb.w[U.s],n=vb.w.length;
+  beeld(w.b,w.t,vb.n);
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>
+      <details class="info"><summary aria-label="Hoe werkt de uitleg?"><span aria-hidden="true">?</span></summary><div><p>Kies een voorbeeld. Loop de stappen door met de knoppen of met de pijltjestoetsen. Het beeld loopt mee.</p></div></details></div>
+    <div class="wex" role="group" aria-label="Voorbeeld">${VOORBEELDEN.map((x,i)=>`<button type="button" class="chipbtn" data-vb="${i}" aria-pressed="${i===U.v}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${U.s+1} van ${n}<span class="wdots">${vb.w.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<U.s?'done':''} ${i===U.s?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.s===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.s===n-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card uitleg"><h2>Formules op een rij</h2>
+      <table><thead><tr><th>Vraag</th><th>Berekening</th></tr></thead><tbody>
+        <tr><td>Hoeveel is 35% van een getal?</td><td>0,35 × getal</td></tr>
+        <tr><td>Hoeveel procent is het deel van het geheel?</td><td>deel : geheel × 100%</td></tr>
+        <tr><td>Hoeveel procent is de verandering?</td><td>(NIEUW − OUD) : OUD × 100%</td></tr>
+        <tr><td>Hoeveel procent is A meer of minder dan B?</td><td>(A − B) : B × 100%</td></tr>
+        <tr><td>Je weet OUD en zoekt NIEUW</td><td>NIEUW = factor × OUD</td></tr>
+        <tr><td>Je weet NIEUW en zoekt OUD</td><td>OUD = NIEUW : factor</td></tr>
+        <tr><td>40% van het totaal is het deel</td><td>TOTAAL = DEEL : 0,4</td></tr></tbody></table></section>
+    <section class="card"><h2>Toename of afname?</h2>
+      <div class="decide"><div class="a"><b>Toename</b><br>100% + het percentage.<br>6,5% erbij → × 1,065<br>De factor is groter dan 1.</div><div class="b"><b>Afname</b><br>100% − het percentage.<br>3,4% eraf → × 0,966<br>De factor is kleiner dan 1.</div></div></section>
+    <section class="card"><div class="kop"><h2>Procent of procentpunt?</h2>
+      <details class="info"><summary aria-label="Waarom twee woorden?"><span aria-hidden="true">?</span></summary><div><p>Zegt iemand “het aandeel steeg met 5%”, dan weet je niet wat hij bedoelt. Met het woord procentpunt is het duidelijk.</p></div></details></div>
+      <p>Een aandeel gaat van 20% naar 25%. Het verschil tussen de percentages is 5. Dat is <b>5 procentpunt</b>.</p>
+      <p>In procenten is de toename groter: 5 : 20 × 100% = <b>25%</b>. Je deelt door het oude percentage.</p></section>
+    <section class="card uitleg"><h2>Vuistregels</h2>
+      <ol><li>Geef procenten op één decimaal.</li><li>Rond tussendoor niet af. Rond alleen je eindantwoord af.</li><li>Kijk bij een tabel naar de getallen. Rond je schatting net zo af.</li></ol>
+      <h3>Welk diagram past?</h3>
+      <table><thead><tr><th>Diagram</th><th>Goed voor</th></tr></thead><tbody>
+        <tr><td>Staafdiagram</td><td>resultaten vergelijken</td></tr><tr><td>Lijndiagram</td><td>het verloop in de tijd</td></tr>
+        <tr><td>Cirkeldiagram</td><td>een verdeling in procenten</td></tr><tr><td>Beelddiagram</td><td>hoeveelheden met figuurtjes</td></tr></tbody></table>
+      <p>Controleer bij elk diagram: staat er een opschrift? Staat er genoeg bij de assen? Begint de verticale as bij 0?</p></section>`;
+  const ga=(v,s,door)=>{if(!door)stopSpeel();U={v,s};renderUitleg();};
+  $('#wvor').onclick=()=>ga(U.v,U.s-1);$('#wvol').onclick=()=>ga(U.v,U.s+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ga(U.v,+b.dataset.w);$(`[data-w="${U.s}"]`).focus();});
+  $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{ga(+b.dataset.vb,0);$(`[data-vb="${U.v}"]`).focus();});
+  $('#wspeel').onclick=()=>{stopSpeel();ga(U.v,0);const door=()=>{if(U.s<VOORBEELDEN[U.v].w.length-1)speel=(klok?klok.timeout:setTimeout)(()=>{speel=null;ga(U.v,U.s+1,true);door();},4500);};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&U.s<VOORBEELDEN[U.v].w.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&U.s>0)$('#wvor').click();});
+if(klok)klok.restart=()=>{if(TAB==='uitleg')$('#wspeel')?.click();};
+
+kiesTab(TAB);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
