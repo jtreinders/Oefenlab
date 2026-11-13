@@ -64,7 +64,7 @@ class Configuratie(unittest.TestCase):
                         writers.append((naam, jobnaam))
         self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren')])
         w = WORKFLOWS['publiceer-automatisch.yml']
-        self.assertEqual(w['on']['push']['branches'], ['main'])
+        self.assertNotIn('push', w['on'])  # automatisch publiceren staat uit
         self.assertIn('workflow_dispatch', w['on'])
         self.assertNotIn('pull_request', w['on'])
         self.assertEqual(w['concurrency']['cancel-in-progress'], 'false')
