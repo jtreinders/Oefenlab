@@ -121,7 +121,7 @@ bevat.
 | [AFBEELDINGENBANK-VOORBEREIDING-2026-10-18.md](../overdracht/AFBEELDINGENBANK-VOORBEREIDING-2026-10-18.md) | Historisch | Voorbereidend verslag | Afbeeldingen. |
 | [AUDIT-PUBLICATIEBETROUWBAARHEID-20261027.md](../overdracht/AUDIT-PUBLICATIEBETROUWBAARHEID-20261027.md) | Historisch | Audit op datum in bestandsnaam; niet actuele publicatiestatus | Publicatie. |
 | [HOMEPAGE-B2-STATUS-EN-ACCEPTATIE-20261024.md](../overdracht/HOMEPAGE-B2-STATUS-EN-ACCEPTATIE-20261024.md) | Historisch | Gedateerde acceptatie | Homepage. |
-| [HOMEPAGE-B2-STEP9-ACCEPTATIE-20261025.md](../overdracht/HOMEPAGE-B2-STAP9-ACCEPTATIE-20261025.md) | Historisch | Gedateerd resultaat; link gebruikt de echte bestandsnaam | Homepage. |
+| [HOMEPAGE-B2-STAP9-ACCEPTATIE-20261025.md](../overdracht/HOMEPAGE-B2-STAP9-ACCEPTATIE-20261025.md) | Historisch | Gedateerd resultaat | Homepage. |
 | [KWALITEITSSTATUS-ONDERDELEN.md](../overdracht/KWALITEITSSTATUS-ONDERDELEN.md) | Ondersteunend | Momentopname; niet verwarren met live catalogusstatus | Kaarten. |
 | [LABINVENTARISATIE-DIDACTISCHE-NAVIGATIE-20261027.md](../overdracht/LABINVENTARISATIE-DIDACTISCHE-NAVIGATIE-20261027.md) | Ondersteunend | Gedateerde inventarisatie | Labs en navigatie. |
 | [ONTWIKKELAFSPRAKEN.md](../overdracht/ONTWIKKELAFSPRAKEN.md) | Status onduidelijk | Lees eerst actuele AGENTS.md; mogelijke oudere afspraken | Ontwikkelproces. |
