@@ -55,7 +55,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .plaat .pl-klein{font-size:12px}
 .plaat .pl-onaam{font-weight:700;font-size:14px}
 .pl-box{fill:#fff;stroke:#b8c3d6;stroke-width:1.5}
-.pl-net{fill:none;stroke-width:2.5;opacity:.9}.pl-net.dun{stroke-width:1.5}
+.pl-net{fill:none;stroke-width:2.5;opacity:.9;stroke-linecap:round}.pl-net.dun{stroke-width:1.5}.pl-net.stam{stroke-width:6;opacity:1;stroke-linecap:butt}
 .plaat:not(.met-nummers) .pl-nummers{display:none}
 .plaat.met-nummers .pl-namen{display:none}
 .pl-kort{font-weight:700;font-size:15px!important}
@@ -64,8 +64,17 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-hartlijn{fill:none;stroke:#7c2430;stroke-width:2;pointer-events:none}
 .pl-hartlijn.dik{stroke-width:5}
 .pl-hartlijn.wand{stroke-width:9}
-.pl-brug{fill:none;stroke:#fbfcfe;stroke-width:17;stroke-linejoin:round;pointer-events:none}
-.pl-lijn{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.pl-brug{fill:none;stroke:#fbfcfe;stroke-width:19;stroke-linejoin:round;pointer-events:none}
+.pl-spier{fill:#d98a7e;stroke:#7c2430;stroke-width:2.5;stroke-linejoin:round}
+.pl-echt .pl-kamer{stroke:#7c2430;stroke-width:1.5;stroke-linejoin:round}
+.pl-echt .pl-kort{font-size:13px!important}
+.pl-klepje{fill:none;stroke:#7c2430;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pl-klepje.licht{stroke:#fff;stroke-width:2.5}
+.pl-hit.smal{stroke-width:15}
+.pl-onderdeel.gekozen .pl-klepje{stroke:var(--ol-ink);stroke-width:4.5}
+.plaat.grijs .pl-net.stam{stroke:var(--grijs)}
+.pl-lijn{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.pl-groot .pl-lijn{stroke-width:11}
 .pl-vat[data-o2="rijk"] .pl-lijn{stroke:var(--rijk)}
 .pl-vat[data-o2="arm"] .pl-lijn{stroke:var(--arm)}
 .pl-hit{fill:none;stroke:transparent;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
@@ -186,6 +195,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
       <button data-niv="bb" aria-pressed="false">BB</button>
       <button data-niv="k" aria-pressed="false">Kader</button>
       <button data-niv="tl" aria-pressed="true">TL</button>
+      <button data-niv="vwo" aria-pressed="false">vwo</button>
     </div>
     <div class="ol-tabs" role="tablist" aria-label="Onderdelen">
       <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="false">Oefenen</button>
@@ -232,6 +242,10 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
             <button id="k-2d" aria-pressed="true">2D-schema</button>
             <button id="k-3d" aria-pressed="false">3D-lichaam</button>
           </div>
+          <div class="ol-seg" role="group" aria-label="Vorm van het hart" id="k-hartvorm">
+            <button data-h="schema" aria-pressed="true">Hart als schema</button>
+            <button data-h="echt" aria-pressed="false">Hart als doorsnede</button>
+          </div>
           <button class="speel" id="k-speel" aria-label="Pauze">❚❚</button>
         </div>
         <div id="k-2dwrap"><div class="figuur" id="k-plaat"></div></div>
@@ -258,6 +272,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
               <button class="ol-btn-ghost" data-s="klein" aria-pressed="false">kleine bloedsomloop</button>
               <button class="ol-btn-ghost" data-s="groot" aria-pressed="false">grote bloedsomloop</button>
             </div>
+            <p class="ol-muted" id="k-harttip" style="margin:0;font-size:.95rem" hidden>In de doorsnede kun je ook de kleppen, het tussenschot en de dikke wand van de linkerkamer aanklikken.</p>
             <div class="info" id="k-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een bloedvat, een orgaan of een deel van het hart. Of gebruik Tab en Enter.</p></div>
           </div>
           <div id="k-stuur" hidden>
@@ -379,12 +394,13 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
     <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
   </section>
 
-  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 Hart en bloedvaten · alle tekeningen eigen werk · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 Hart en bloedvaten, en (niveau vwo) Vivo Biologie 2 vwo, hoofdstuk 9 · alle tekeningen eigen werk · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
 </main>
 <script src="bloedsomloop-plaat.js"></script>
 <script src="bloedsomloop-tekeningen.js"></script>
 <script src="bloedsomloop-uitleg.js"></script>
 <script src="bloedsomloop-vragen.js"></script>
+<script src="bloedsomloop-vwo.js"></script>
 <script src="afweer-zoom.js"></script>
 <script src="bloedsomloop-app.js"></script>
 
