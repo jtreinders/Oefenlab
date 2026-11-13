@@ -1,0 +1,48 @@
+URL/bestand,element,probleem,classificatie,advies,alt
+afbeeldingenbibliotheek.html,"img, regel 26",Verborgen dialoog zonder src bij start,A,Geen ontbrekend bestand: src en alt volgen selectie.,
+wiskunde/rekenmachine.html,"img, regel 14",Geen ontbrekend alt,C,Benoemde HTML-toetsen controleren; de achtergrond is geen vervanging van bediening.,"CASIO fx-82NL+, klik op een toets"
+natuurkunde/materialenlab.html,"img, regel 1349",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+natuurkunde/materialenlab.html,"img, regel 2742",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+natuurkunde/materialenlab.html,"img, regel 2770",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+natuurkunde/materialenlab.html,"img, regel 2947",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+natuurkunde/materialenlab.html,"img, regel 3050",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+natuurkunde/materialenlab.html,"img, regel 3076",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+natuurkunde/gaslab.html,"img, regel 1349",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+natuurkunde/gaslab.html,"img, regel 2742",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+natuurkunde/gaslab.html,"img, regel 2770",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+natuurkunde/gaslab.html,"img, regel 2947",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+natuurkunde/gaslab.html,"img, regel 3050",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+natuurkunde/gaslab.html,"img, regel 3076",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+toetslab/toetslab.html,"img, regel 199",Generieke img-renderer met leeg alt; geen actuele img:-bankreferenties gevonden,D,Latent risico; bij nieuwe informatieve img:-vraag tekstalternatief verplicht stellen.,
+leren/leren.js,"img, regel 381",Generieke img-renderer met leeg alt; geen actuele img:-bankreferenties gevonden,D,Latent risico; bij nieuwe informatieve img:-vraag tekstalternatief verplicht stellen.,
+scheikunde/scheidingslab.html,"img, regel 1352",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+scheikunde/scheidingslab.html,"img, regel 2745",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+scheikunde/scheidingslab.html,"img, regel 2773",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/scheidingslab.html,"img, regel 2950",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+scheikunde/scheidingslab.html,"img, regel 3053",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+scheikunde/scheidingslab.html,"img, regel 3079",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/deeltjeslab.html,"img, regel 1352",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+scheikunde/deeltjeslab.html,"img, regel 2745",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+scheikunde/deeltjeslab.html,"img, regel 2773",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/deeltjeslab.html,"img, regel 2950",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+scheikunde/deeltjeslab.html,"img, regel 3053",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+scheikunde/deeltjeslab.html,"img, regel 3079",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/stoffenlab.html,"img, regel 1358",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+scheikunde/stoffenlab.html,"img, regel 2751",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+scheikunde/stoffenlab.html,"img, regel 2779",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/stoffenlab.html,"img, regel 2956",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+scheikunde/stoffenlab.html,"img, regel 3059",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+scheikunde/stoffenlab.html,"img, regel 3085",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/meetlab.html,"img, regel 1349",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,foto van ${esc(s.n)}
+scheikunde/meetlab.html,"img, regel 2742",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,suikerklontje en suikerpoeder
+scheikunde/meetlab.html,"img, regel 2770",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+scheikunde/meetlab.html,"img, regel 2947",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,gevarensymbool ${esc(symAny(k).n)}
+scheikunde/meetlab.html,"img, regel 3050",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${esc(BORD[k].t)}
+scheikunde/meetlab.html,"img, regel 3076",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,leerling met veiligheidsbril en opgebonden haar
+rekenen/start/index.html,"img, regel 19",Geen ontbrekend alt,B,Sfeerbeeld; beschrijving niet verplicht verwijderen.,"Een zonnig huis met een ingerichte kamer, houten vloer en groene tuin."
+natuurkunde/stoffenonderzoekslab/app.js,"img, regel 44",Geen ontbrekend alt,C,Radio-optie heeft zichtbare tekst Vlam/Doodskop/Uitroepteken; leeg alt voorkomt herhaling.,
+natuurkunde/stoffenonderzoekslab/app.js,"img, regel 76",Geen ontbrekend alt,A,Betekenisvolle contexttekst aanwezig; controleer inhoud bij wijziging.,${l}
+toetslab/banken/_beelden.js,"img, regel 3","Alt alleen gevarensymbool; 7 vragen, 5 unieke symbolen",A,Beschrijf zichtbare vorm zonder antwoord voor te zeggen; vakinhoudelijk toetsen.,gevarensymbool
+scheikunde/enzymen/index.html,"img, regel 511",Geen ontbrekend alt,D,Beschrijft open/gesloten vorm of remmer; bijschrift en legenda aanwezig.,Adenylaatkinase in de open vorm: het gele en het rode deel staan van de kern af.
+scheikunde/enzymen/index.html,"img, regel 512",Geen ontbrekend alt,D,Beschrijft open/gesloten vorm of remmer; bijschrift en legenda aanwezig.,Adenylaatkinase in de gesloten vorm: het gele en het rode deel zijn over het actieve centrum gevouwen.
+scheikunde/enzymen/index.html,"img, regel 513",Geen ontbrekend alt,D,Beschrijft open/gesloten vorm of remmer; bijschrift en legenda aanwezig.,Doorsnede van HIV-protease: twee blauwe eiwitketens met in het midden een gele remmer in het actieve centrum.

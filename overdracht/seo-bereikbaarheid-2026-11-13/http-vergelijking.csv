@@ -1,0 +1,81 @@
+URL,methode,user_agent,IP_familie,oud_status,nieuw_status,oud_content_type,nieuw_content_type,redirects,remote_IP
+https://jtreinders.nl/,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,GET,ChatGPT-User,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,GET,OAI-SearchBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,GET,PerplexityBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,GET,bingbot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,HEAD,ChatGPT-User,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,HEAD,OAI-SearchBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,HEAD,PerplexityBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/,HEAD,bingbot,4,200,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,GET,ChatGPT-User,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,GET,OAI-SearchBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,GET,PerplexityBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,GET,bingbot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,HEAD,ChatGPT-User,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,HEAD,OAI-SearchBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,HEAD,PerplexityBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/robots.txt,HEAD,bingbot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,GET,ChatGPT-User,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,GET,OAI-SearchBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,GET,PerplexityBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,GET,bingbot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,HEAD,ChatGPT-User,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,HEAD,OAI-SearchBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,HEAD,PerplexityBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/sitemap.xml,HEAD,bingbot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,GET,ChatGPT-User,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,GET,OAI-SearchBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,GET,PerplexityBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,GET,bingbot,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,HEAD,ChatGPT-User,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,HEAD,OAI-SearchBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,HEAD,PerplexityBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://jtreinders.nl/versie.json,HEAD,bingbot,4,429,200,text/html; charset=iso-8859-1,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,GET,ChatGPT-User,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,GET,OAI-SearchBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,GET,PerplexityBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,GET,bingbot,4,429,200,text/html; charset=iso-8859-1,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,HEAD,ChatGPT-User,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,HEAD,OAI-SearchBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,HEAD,PerplexityBot,4,200,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/,HEAD,bingbot,4,429,200,text/html; charset=iso-8859-1,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,GET,ChatGPT-User,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,GET,OAI-SearchBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,GET,PerplexityBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,GET,bingbot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,HEAD,ChatGPT-User,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,HEAD,OAI-SearchBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,HEAD,PerplexityBot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/robots.txt,HEAD,bingbot,4,200,200,text/plain,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,GET,ChatGPT-User,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,GET,OAI-SearchBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,GET,PerplexityBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,GET,bingbot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,HEAD,ChatGPT-User,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,HEAD,OAI-SearchBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,HEAD,PerplexityBot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/sitemap.xml,HEAD,bingbot,4,200,200,text/xml,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,GET,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,GET,ChatGPT-User,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,GET,OAI-SearchBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,GET,PerplexityBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,GET,bingbot,4,429,200,text/html; charset=iso-8859-1,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,HEAD,Mozilla/5.0 (compatible; Oefenlab-diagnose/1.0),4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,HEAD,ChatGPT-User,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,HEAD,OAI-SearchBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,HEAD,PerplexityBot,4,403,200,text/html,text/html,0,213.249.67.30
+https://www.jtreinders.nl/versie.json,HEAD,bingbot,4,429,200,text/html; charset=iso-8859-1,text/html,0,213.249.67.30
