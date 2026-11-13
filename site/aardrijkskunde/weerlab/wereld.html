@@ -18,11 +18,13 @@
 <div class="atlas-intro" id="leerinhoud"></div>
 <div class="atlas-werkplek">
 <section class="atlas-kaart ol-card" aria-labelledby="kaart-titel">
-<div class="atlas-kaartkop"><div><p class="atlas-boven">01 / De klimaatatlas</p><h2 id="kaart-titel">Waar wil je op onderzoek?</h2></div><span id="zoom-status" role="status">Wereldbeeld</span></div>
+<div class="atlas-kaartkop"><div><p class="atlas-boven">01 / De klimaatatlas</p><h2 id="kaart-titel">Waar wil je op onderzoek?</h2></div><div class="atlas-beeldkeuze"><div class="ol-seg" role="group" aria-label="Kaartbeeld"><button type="button" data-beeld="2d" aria-pressed="true">Plat (2D)</button><button type="button" data-beeld="3d" aria-pressed="false">Bol (3D)</button></div><span id="zoom-status" role="status">Wereldbeeld</span></div></div>
 <fieldset class="atlas-lagen"><legend>Kaartlagen · onafhankelijk te combineren</legend><label><input type="checkbox" data-layer="klimaat" checked> Köppen-klimaten</label><label><input type="checkbox" data-layer="wind"> Mondiale winden</label><label><input type="checkbox" data-layer="regen"> Gemiddelde neerslag</label></fieldset>
 <div id="wereldkaart" class="atlas-viewport"></div>
+<div id="wereldbol" class="atlas-viewport atlas-bol" hidden></div>
+<p id="beeld-status" class="atlas-bron" role="status"></p>
 <div class="atlas-bediening" role="group" aria-label="Kaartnavigatie"><button data-map="in" aria-label="Inzoomen">+</button><button data-map="uit" aria-label="Uitzoomen">−</button><button data-map="links" aria-label="Kaart naar het westen">←</button><button data-map="rechts" aria-label="Kaart naar het oosten">→</button><button data-map="boven" aria-label="Kaart naar het noorden">↑</button><button data-map="onder" aria-label="Kaart naar het zuiden">↓</button><button data-map="reset">Hele wereld</button></div>
-<p class="atlas-tip">Sleep om te verplaatsen. Zoom met + en − of met twee vingers. Toetsenbord: focus op de kaart, dan pijltjes, +, − of Home. Kies een letter op de kaart of een locatie hieronder. Een verbindingslijntje wijst naar de exacte plek.</p>
+<p class="atlas-tip" id="kaart-tip">Sleep om te verplaatsen. Zoom met + en − of met twee vingers. Toetsenbord: focus op de kaart, dan pijltjes, +, − of Home. Kies een letter op de kaart of een locatie hieronder. Een verbindingslijntje wijst naar de exacte plek.</p>
 <div id="legenda" class="atlas-legenda"></div>
 <p id="laag-info" class="atlas-bron" aria-live="polite"></p>
 <div id="locatiekeuzes" class="atlas-locaties" role="group" aria-label="Vijf onderzoekslocaties"></div>

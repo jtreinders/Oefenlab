@@ -10,16 +10,21 @@ import {tekenRegio,tekenJaar,zetJaarstand,zetLagen,aanwezigeLagen} from './beeld
 import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.mjs';
 import {NORMALEN} from './klimaatnormalen.mjs';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.mjs';
+import {koppelMoleculen} from './moleculair.mjs';
 const $=s=>document.querySelector(s);
-const waterproef=new URLSearchParams(location.search).get('proef')==='waterbalans';
+// Regionaal onderzoek met variabelen. Besluit JT 12-11-2026: gewoon aanbieden als onderwijsmodel met zichtbare grenzen
+// (?onderzoek=regio). De oude proef-URL (?proef=waterbalans) blijft werken en doet hetzelfde.
+const zoekdeel=new URLSearchParams(location.search);
+const waterproef=zoekdeel.get('proef')==='waterbalans'||zoekdeel.get('onderzoek')==='regio';
 let stopOnderzoek=null,waterVergelijking=null;
-const st={water:{},tab:'vrij',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
+const st={beeld:'2d',water:{},tab:'vrij',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
 // Zelfde opslagcontract als het lokale Weerlab; onbekende/ongeldige waarden worden genegeerd.
 try {
  const a=JSON.parse(localStorage.getItem('weerlab_v1')||'null')?.atlas;
  if(a && typeof a==='object') {
   if(a.water&&typeof a.water==='object'&&!Array.isArray(a.water))for(const id of Object.keys(WATERPROFIELEN))if(a.water[id]&&typeof a.water[id]==='object')st.water[id]=a.water[id];
   if(['uitleg','oefenen','vrij'].includes(a.tab))st.tab=a.tab;
+  if(['2d','3d'].includes(a.beeld))st.beeld=a.beeld;
   if(locatie(a.gekozen))st.gekozen=a.gekozen;
   if(a.lagen)for(const k of Object.keys(st.lagen))if(typeof a.lagen[k]==='boolean')st.lagen[k]=a.lagen[k];
   if(Object.keys(NIVEAUS).includes(a.niveau))st.niveau=a.niveau;
@@ -39,12 +44,38 @@ function meldOpslag(gelukt){
 function bewaar(){
  let oud={};
  try { const o=JSON.parse(localStorage.getItem('weerlab_v1')||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))oud=o; } catch {}
- try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar,water:st.water}}));meldOpslag(true); } catch {meldOpslag(false);}
+ try { localStorage.setItem('weerlab_v1',JSON.stringify({...oud,atlas:{tab:st.tab,beeld:st.beeld,gekozen:st.gekozen,lagen:st.lagen,niveau:st.niveau,vraag:st.vraag,antwoorden:st.antwoorden,seizoen:st.seizoen,vergelijk:st.vergelijk,regioLagen:st.regioLagen,jaar:st.jaar,water:st.water}}));meldOpslag(true); } catch {meldOpslag(false);}
 }
-let kaart;
+let kaart,bol=null,bolBezig=false;
+const actief=()=>st.beeld==='3d'&&bol?bol:kaart;
+const TIP={'2d':'Sleep om te verplaatsen. Zoom met + en − of met twee vingers. Toetsenbord: focus op de kaart, dan pijltjes, +, − of Home. Kies een letter op de kaart of een locatie hieronder. Een verbindingslijntje wijst naar de exacte plek.',
+ '3d':'Sleep om de bol te draaien. Zoom met + en −. Toetsenbord: focus op de bol, dan pijltjes, +, − of Home. Kies een letter op de bol of een locatie hieronder. Op een bol zie je de echte vorm en grootte van de werelddelen.'};
+// Plat (2D) of bol (3D): zelfde lagen en locaties. De bol laadt pas bij de eerste keuze; zonder WebGL blijft de kaart staan.
+async function zetBeeld(b){
+ if(b==='3d'&&!bol){
+  if(bolBezig)return;bolBezig=true;$('#beeld-status').textContent='De bol wordt geladen…';
+  try{
+   const {maakWereldbol}=await import('./beeld/wereldbol.mjs');
+   $('#wereldbol').hidden=false;$('#wereldkaart').hidden=true;
+   bol=await maakWereldbol($('#wereldbol'),{onSelect:selecteer});
+   for(const k of Object.keys(st.lagen))bol.laag(k,st.lagen[k]);
+   bol.select(st.gekozen);$('#beeld-status').textContent='';
+  }catch(e){
+   console.warn(e);b='2d';$('#beeld-status').textContent='De bol (3D) werkt niet in deze browser. Je ziet de platte kaart.';
+  }
+  bolBezig=false;
+ }else $('#beeld-status').textContent='';
+ st.beeld=b;
+ $('#wereldbol').hidden=b!=='3d';$('#wereldkaart').hidden=b==='3d';
+ document.querySelectorAll('[data-beeld]').forEach(k=>k.setAttribute('aria-pressed',String(k.dataset.beeld===b)));
+ $('#kaart-tip').textContent=TIP[b];
+ for(const [a,t] of Object.entries(b==='3d'?{links:'Bol naar links draaien',rechts:'Bol naar rechts draaien',boven:'Bol omhoog draaien',onder:'Bol omlaag draaien',reset:'Beginstand'}:{links:'Kaart naar het westen',rechts:'Kaart naar het oosten',boven:'Kaart naar het noorden',onder:'Kaart naar het zuiden',reset:'Hele wereld'})){const k=document.querySelector(`[data-map="${a}"]`);if(k){k.setAttribute('aria-label',t);if(a==='reset')k.textContent=t;}}
+ if(b==='3d')bol?.ververs();else requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+ bewaar();
+}
 const regenTekst=p=>Math.round(neerslagBij(p.coord)/10)*10;
 function selecteer(id){
- const p=locatie(id);if(!p)return;st.gekozen=id;kaart?.select(id);
+ const p=locatie(id);if(!p)return;st.gekozen=id;kaart?.select(id);bol?.select(id);
  document.querySelectorAll('[data-kies-locatie]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kiesLocatie===id));
  const g=GROEPEN.find(g=>g.id===p.groep);
  $('#locatie-info').innerHTML=`<p class="atlas-boven">02 / Jouw onderzoekslocatie</p><span class="atlas-klimaatletter" style="background:${g.kleur}">${p.groep}</span><h2>${p.naam}</h2><p class="atlas-boven">${p.land} · <span class="atlas-type">${p.type}</span></p><p><strong>${p.thema}</strong></p><p>${p.kenmerken}</p><p><strong>Neerslag</strong><br>Circa ${regenTekst(p).toLocaleString('nl-NL')} mm/jaar in de GPCP-cel (1991–2020). Dit is een grof gebiedsgemiddelde.</p><details><summary>Water en wind</summary><p>${p.water}</p><p>${p.wind}</p><p>${p.seizoen}</p></details><p><a class="atlas-actie" href="#regio=${p.id}">Onderzoek deze regio →</a></p><p class="atlas-tip">Bekijk een getekend landschap en het klimaatprofiel.</p>`;
@@ -82,7 +113,7 @@ function route(){
  stopSpeler();
  const id=new URLSearchParams(location.hash.slice(1)).get('regio'),p=locatie(id),regio=$('#regio-route');
  $('#wereld-route').hidden=!!p;regio.hidden=!p;
- if(!p){if(id){history.replaceState(null,'',location.pathname+location.search);$('#data-status').textContent='Onbekende regio. Kies een van de vijf locaties op de kaart.';}if(kaart)requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));return;}
+ if(!p){if(id){history.replaceState(null,'',location.pathname+location.search);$('#data-status').textContent='Onbekende regio. Kies een van de vijf locaties op de kaart.';}if(kaart)requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));bol?.ververs();});return;}
  selecteer(id);
  regio.innerHTML=regioHTML(p);
  koppelRegio(p);
@@ -98,6 +129,11 @@ const getal=(v,d=0)=>(Math.abs(v)<.5*10**-d?0:v).toLocaleString('nl-NL',{maximum
 let speler=null;
 function stopSpeler(){if(speler){clearInterval(speler);speler=null;}const b=$('#jaar-speel');if(b){b.setAttribute('aria-pressed','false');b.textContent='▶ Speel het jaar af';}const st2=$('#jaar-status');if(st2)st2.setAttribute('aria-live','polite');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeler();});
+let stopMoleculen=null,moleculen=null;
+// Bij deze processen in de tabel hoort een faseovergang: de knop opent het moleculaire beeld daarvan.
+const MOLECUULPROCES={verdamping:'verdamping',transpiratie:'verdamping',condensatie:'condensatie'};
+const molKnop=id=>MOLECUULPROCES[id]?` <button type="button" class="mol-open" data-mol-open="${MOLECUULPROCES[id]}">Zoom in op de moleculen</button>`:'';
+function koppelMolKnoppen(){document.querySelectorAll('[data-mol-open]').forEach(k=>k.onclick=()=>{moleculen?.kies(k.dataset.molOpen);$('#regio-moleculen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
  const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
@@ -107,12 +143,14 @@ function regioHTML(p){
  <div class="atlas-scenevak"><svg id="regio-scene" viewBox="0 0 1600 900" role="img" aria-labelledby="regio-scene-titel"><title id="regio-scene-titel"></title></svg><p class="atlas-laden" id="regio-laden" role="status">Het landschap wordt getekend…</p></div>
  <figcaption id="regio-onderschrift"></figcaption></figure>
  ${waterproef&&WATERPROFIELEN[p.id]?'<section id="water-onderzoek" class="water-onderzoek"></section>':''}
- ${!waterproef&&WATERPROFIELEN[p.id]?`<p><a href="?proef=waterbalans#regio=${p.id}">Probeer de regionale waterbalans (onderwijsmodel) →</a></p>`:''}
+ ${!waterproef&&WATERPROFIELEN[p.id]?`<p class="atlas-onderzoeklink"><a href="?onderzoek=regio#regio=${p.id}">Onderzoek dit landschap: verander zelf de variabelen →</a> <span>${soort('Berekend onderwijsmodel')} Regen, verdamping, bodemwater en afvoer over 30 dagen.</span></p>`:''}
+ ${waterproef?`<p><a href="wereld.html#regio=${p.id}">← Alleen het getekende landschap, zonder model</a></p>`:''}
  ${jaarModus(p.id)&&!waterproef?jaarHTML(p):''}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
  <div class="atlas-grens"><strong>${waterproef?'Het landschap is schematisch. De afzonderlijke waterbalans rekent met onderwijskeuzes; wolken en stroomroutes zijn getekend.':GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>
  <h3>De waterkringloop hier</h3><table class="atlas-processen"><thead><tr><th scope="col">Proces</th><th scope="col">In dit landschap</th></tr></thead><tbody id="regio-processen"></tbody></table><p class="atlas-bron">${soort('Schematisch')} Wat je hier kunt verwachten. Niet berekend.</p>`:''}
+ <section id="regio-moleculen" class="mol" aria-label="Watermoleculen"></section>
  <h3>Wat ga je onderzoeken?</h3><p>${p.water}</p><p>${p.wind}</p><p>${p.seizoen}</p><dl><dt>Voorbeeldklimaat</dt><dd>${p.type} · ${p.kenmerken}</dd><dt>Ligging</dt><dd>${Math.abs(p.coord[1]).toLocaleString('nl-NL')}° ${p.coord[1]>0?'N':'Z'}, ${Math.abs(p.coord[0]).toLocaleString('nl-NL')}° ${p.coord[0]>0?'O':'W'}</dd><dt>Klimaatgemiddelde</dt><dd>Circa ${regenTekst(p).toLocaleString('nl-NL')} mm neerslag per jaar, GPCP 1991–2020, cel van 2,5°.</dd></dl>
  <h3>Vergelijk met een andere regio</h3><label class="atlas-vergelijkkeuze">Vergelijk ${p.naam} met <select id="regio-vergelijk"><option value="">Kies een regio</option>${andere.map(l=>`<option value="${l.id}" ${st.vergelijk===l.id?'selected':''}>${l.groep} · ${l.naam}</option>`).join('')}</select></label><div id="regio-vergelijking" aria-live="polite"></div>
  <p>Wil je zelf rekenen aan opstijgende lucht boven een berg? Open het <a href="index.html?proef=landschap&van=wereld&regio=${p.id}">gematigde voorbeeldlandschap</a>. Daar rekent het model wel, maar voor een algemeen voorbeeld, niet voor ${p.naam}.</p>`;
@@ -166,7 +204,7 @@ function vulScene(p){
  $('#regio-scene-titel').textContent=`${sc.didactiek.titel}. ${sc.didactiek.begroeiing.split('. ')[0]}.`;
  $('#regio-onderschrift').textContent=sc.didactiek.afbakening;
  $('#regio-begroeiing').textContent=sc.didactiek.begroeiing;
- $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[sc.animatie.processen[id].status]}</td></tr>`).join('');
+ $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[sc.animatie.processen[id].status]}${molKnop(id)}</td></tr>`).join('');koppelMolKnoppen();
  $('#regio-lagen').innerHTML=aanwezigeLagen(sc).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
  werkvormRegio();
@@ -179,7 +217,7 @@ function vulJaarScene(p){
  $('#regio-scene-titel').textContent=`${p.naam} door het jaar. ${zomer.didactiek.begroeiing.split('. ')[0]}.`;
  $('#regio-onderschrift').textContent='Het zomer- en het winterbeeld vloeien in elkaar over. Of er sneeuw ligt, volgt uit het sneeuwmodel hieronder (berekend). Het landschap zelf is getekend (schematisch).';
  $('#regio-begroeiing').textContent=zomer.didactiek.begroeiing;
- $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[zomer.animatie.processen[id].status]}</td></tr>`).join('');
+ $('#regio-processen').innerHTML=Object.entries(PROCESNAMEN).map(([id,naam])=>`<tr><th scope="row">${naam}</th><td>${STATUSTEKST[zomer.animatie.processen[id].status]}${molKnop(id)}</td></tr>`).join('');koppelMolKnoppen();
  $('#regio-lagen').innerHTML=aanwezigeLagen(zomer).map(l=>`<label class="ol-check"><input type="checkbox" data-regiolaag="${l.id}" ${st.regioLagen[l.id]===false?'':'checked'}> ${l.naam}</label>`).join('');
  document.querySelectorAll('[data-regiolaag]').forEach(c=>c.onchange=()=>{st.regioLagen[c.dataset.regiolaag]=c.checked;zetLagen(svg,st.regioLagen);});
  const laden=$('#regio-laden');laden.hidden=false;laden.textContent='Het landschap wordt getekend…';
@@ -216,6 +254,7 @@ function vulVergelijking(p){
 }
 function koppelRegio(p){
  stopSpeler();vulScene(p);vulVergelijking(p);
+ stopMoleculen?.();moleculen=koppelMoleculen($('#regio-moleculen'),p);stopMoleculen=moleculen.stop;
  if(waterproef&&WATERPROFIELEN[p.id])stopOnderzoek=koppelOnderzoek($('#water-onderzoek'),document.querySelector('.atlas-scenevak'),p.id,st.water[p.id],s=>{st.water[p.id]=s;bewaar();toonWaterSneeuw(p);waterVergelijking?.ververs();},seizoen=>{const ander=sceneVan(p.id)?.geo.seizoen!==seizoen;st.seizoen[p.id]=seizoen;if(!jaarModus(p.id)&&scenesVoor(p.id).length>1&&ander)vulScene(p);if(ander&&st.vergelijk)vulVergelijking(p);},id=>{st.vergelijk=id;st.water[id]=herstelOnderzoek(id);$('#regio-vergelijk').value=id;bewaar();vulVergelijking(p);},id=>({actief:st.vergelijk===id,toestand:st.water[id]}));
  werkvormRegio();
  document.querySelectorAll('[data-seizoen]').forEach(b=>b.onclick=()=>{st.seizoen[p.id]=b.dataset.seizoen;vulScene(p);});
@@ -226,12 +265,13 @@ try{
  kaart=maakWereldkaart($('#wereldkaart'),{onSelect:selecteer});
  $('#locatiekeuzes').innerHTML=LOCATIES.map(p=>`<button data-kies-locatie="${p.id}" aria-pressed="false">${p.groep} · ${p.naam}</button>`).join('');
  document.querySelectorAll('[data-kies-locatie]').forEach(b=>b.onclick=()=>selecteer(b.dataset.kiesLocatie));
- document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=()=>{st.lagen[b.dataset.layer]=b.checked;kaart.laag(b.dataset.layer,b.checked);legenda();});
- document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>kaart.actie(b.dataset.map));
- $('#wereldkaart').addEventListener('kaartzoom',e=>{$('#zoom-status').textContent=e.detail<=1.01?'Wereldbeeld':`${e.detail.toFixed(1).replace('.',',')}× ingezoomd`;});
+ document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=()=>{st.lagen[b.dataset.layer]=b.checked;kaart.laag(b.dataset.layer,b.checked);bol?.laag(b.dataset.layer,b.checked);legenda();});
+ document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>actief().actie(b.dataset.map));
+ for(const gastheer of ['#wereldkaart','#wereldbol'])$(gastheer).addEventListener('kaartzoom',e=>{if($(gastheer).hidden)return;$('#zoom-status').textContent=e.detail<=1.01?'Wereldbeeld':`${e.detail.toFixed(1).replace('.',',')}× ingezoomd`;});
  document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>{st.tab=b.dataset.tab;leerinhoud();if(!waterproef&&$('#wereld-route').hidden)location.hash='';bewaar();};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(b),next=tabs[(i+(e.key==='ArrowRight'?1:2))%3];next.click();next.focus();}};});
  for(const k of Object.keys(st.lagen)){document.querySelector(`[data-layer="${k}"]`).checked=st.lagen[k];kaart.laag(k,st.lagen[k]);}
- selecteer(st.gekozen);legenda();leerinhoud();route();window.addEventListener('hashchange',()=>{route();bewaar();});
+ document.querySelectorAll('[data-beeld]').forEach(k=>k.onclick=()=>zetBeeld(k.dataset.beeld));
+ selecteer(st.gekozen);legenda();leerinhoud();route();if(st.beeld==='3d'){st.beeld='2d';zetBeeld('3d');}window.addEventListener('hashchange',()=>{route();bewaar();});
  // Microtaak bewaart nadat de specifieke bedieningshandler zijn toestand heeft bijgewerkt.
  for(const event of ['click','change','keydown'])document.querySelector('main').addEventListener(event,()=>queueMicrotask(bewaar));
  $('#data-status').textContent='Alle geografische gegevens staan lokaal. Geen live weerdata en geen leerlinggegevens naar een server.';

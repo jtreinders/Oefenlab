@@ -1,5 +1,23 @@
 # Weerlab — bron, bouwen en controleren
 
+## A6 — Plat (2D) of Bol (3D), en regionaal onderzoek voor iedereen (besluiten JT 12-11-2026)
+
+- `wereld.html` heeft een schakelaar **Plat (2D) · Bol (3D)**. De bol staat in `beeld/wereldbol.mjs`: zelfde kaartlagen,
+  zelfde vijf locaties, three.js uit `gedeeld/three/` (pas geladen bij de eerste keuze). Zonder WebGL blijft de platte kaart staan,
+  met een melding. De keuze wordt bewaard in `weerlab_v1.atlas.beeld`. Het beeldvak van de bol is donker (zoals bij Gravitatie en
+  Schaal van het universum); de rest blijft licht. Geen doorlopende animatie: er wordt alleen getekend na een handeling.
+- Het regionale onderzoek met variabelen is de gewone route geworden: `wereld.html?onderzoek=regio#regio=<id>`, met een
+  knop op elke regiopagina. `?proef=waterbalans` blijft werken en doet hetzelfde. De grenzen uit A4e/A4f blijven in beeld
+  (*Berekend onderwijsmodel*); de inhoudelijke NO-GO van Codex is door JT bewust overruled.
+
+## A5 — moleculair beeld (eerste stap)
+
+Op de regiopagina (`wereld.html#regio=<id>`) staat *Zoom in: wat doen de watermoleculen?*: zes overgangen
+(verdamping, condensatie, smelten, bevriezen, sublimatie, rijpen) als deeltjesmodel met een temperatuurschuif.
+`kern/moleculen.mjs` rekent (zonder document), `beeld/moleculen.mjs` tekent, `didactiek/moleculen.mjs` bevat de
+teksten en per regio waar het proces voorkomt, `moleculair.mjs` verbindt. Schematisch: geen echte aantallen of tijdschaal.
+`node --test bronnen/weerlab/tests/moleculen.mjs` controleert richting, tempo, grenzen en teksten.
+
 ## A4f — regionale validatie en gevoeligheid
 
 `node --test bronnen/weerlab/tests/a4f-gevoeligheid.mjs` controleert de acht

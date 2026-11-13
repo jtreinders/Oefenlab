@@ -105,3 +105,46 @@
 .water-onderzoek summary{min-height:44px;padding-block:.5rem;cursor:pointer}
 .water-onderzoek button{min-height:44px}
 @media(prefers-reduced-motion:reduce){.wl-jaarlaag{transition:none}}
+/* A5 — moleculair beeld op de regiopagina */
+.mol{margin:28px 0 8px;padding-top:8px;border-top:1px solid var(--ol-line)}
+.mol-keuze{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.mol-keuze button,.mol-knoppen button{min-height:44px;padding:8px 14px;border:2px solid var(--ol-line);border-radius:10px;background:#fff;color:var(--ol-ink);font:inherit;font-weight:700;cursor:pointer}
+.mol-keuze button[aria-pressed=true]{background:var(--vak);border-color:var(--vak);color:#fff}
+.mol :is(button,input):focus-visible{outline:3px solid var(--vak);outline-offset:3px}
+.mol-werk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.mol-beeld{margin:0;border:1px solid var(--ol-line);border-radius:12px;overflow:hidden;background:#fff;position:sticky;top:12px}
+.mol-kop{padding:8px 12px;font-weight:700}
+.mol-beeld canvas{display:block;width:100%;height:auto;aspect-ratio:520/300}
+.mol-beeld figcaption{display:grid;gap:4px;padding:8px 12px;font-size:14px;color:var(--ol-soft)}
+.mol-legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px;border:1.5px solid #475569;background:#fff}
+.mol-legenda i:first-child{margin-left:0}.mol-legenda i.mol-o{background:#d63a31;border-color:#7f1d1d}
+.mol-legenda i.mol-b{width:18px;height:0;border:0;border-top:2px dashed #8fb4d0;border-radius:0;vertical-align:4px}
+.mol-telling{font-variant-numeric:tabular-nums}
+.mol-tekst h4{margin:0 0 8px;font-size:19px}.mol-tekst p{max-width:68ch}
+.mol-schuif{display:grid;gap:2px;font-weight:700;margin-top:14px}
+.mol-schuif output{font-weight:400}
+.mol-schuif input{width:min(320px,100%);min-height:44px;accent-color:var(--vak)}
+.mol-schaal{display:flex;justify-content:space-between;width:min(320px,100%);font-size:13px;font-weight:400;color:var(--ol-soft)}
+.mol-effect{margin-top:6px}
+.mol-knoppen{display:flex;gap:8px;margin:12px 0}
+@media(max-width:860px){.mol-werk{grid-template-columns:minmax(0,1fr)}.mol-beeld{position:static}}
+.mol-doekvak{position:relative}
+.mol-laag{position:absolute;left:8px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid var(--ol-line);font-size:13px;font-weight:700;color:var(--ol-ink)}
+.mol-laag-boven{top:8px}.mol-laag-onder{bottom:8px}
+/* A6 — schakelaar Plat (2D) / Bol (3D) */
+.atlas-beeldkeuze{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-end}
+.atlas-beeldkeuze button{min-height:44px}
+.atlas-viewport[hidden]{display:none}
+.atlas-bol{position:relative;background:radial-gradient(circle at 50% 45%,#1b2c4a 0,#0b1526 70%);overflow:hidden;touch-action:none;cursor:grab}
+.atlas-bol:focus-visible{outline:3px solid var(--vak);outline-offset:-3px}
+.atlas-bol canvas{display:block;width:100%;height:100%}
+.bol-markers{position:absolute;inset:0;pointer-events:none}
+.atlas .atlas-bol .bol-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--vak);color:#fff;font:700 18px var(--font-body,inherit);cursor:pointer;box-shadow:0 0 0 2px var(--vak)}
+.atlas .atlas-bol .bol-marker[aria-pressed=true]{background:#fff;color:var(--vak);box-shadow:0 0 0 3px var(--vak),0 0 0 6px #fff}
+.bol-marker:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.atlas-onderzoeklink a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--vak);color:#fff;font-weight:700;text-decoration:none}
+.atlas-onderzoeklink span{display:block;margin-top:6px;font-size:15px;color:var(--ol-soft)}
+@media(max-width:540px){.atlas-beeldkeuze{justify-content:flex-start;margin-top:10px}}
+.mol-open{margin-left:10px;min-height:44px;padding:6px 12px;border:2px solid var(--vak);border-radius:10px;background:#fff;color:var(--vak);font:inherit;font-weight:700;cursor:pointer}
+.mol-open:focus-visible{outline:3px solid var(--vak);outline-offset:3px}
+@media(max-width:540px){.mol-open{display:block;margin:6px 0 0}}
