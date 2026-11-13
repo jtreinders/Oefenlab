@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Beperkte, alleen-lezen HTTP-matrix voor handmatige Actions-diagnose."""
 import datetime
+import hashlib
+import sys
+from urllib.parse import urlsplit
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
 import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_inhoud import MAX_BYTES, valideer
 
 HOSTS = ('jtreinders.nl', 'www.jtreinders.nl')
 PATHS = ('/', '/robots.txt', '/sitemap.xml', '/versie.json')
@@ -47,10 +54,13 @@ def hops(raw):
 def request(url, agent, method, family):
     with tempfile.TemporaryDirectory() as tmp:
         head = Path(tmp) / 'headers'
+        body = Path(tmp) / 'body'
+        timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
         cmd = ['curl', '--silent', '--show-error', '--noproxy', '*', f'-{family}',
                '--connect-timeout', '4', '--max-time', '8', '--location',
                '--max-redirs', '3', '--proto', '=https', '--proto-redir', '=https',
-               '--user-agent', agent, '--dump-header', str(head), '--output', os.devnull,
+               '--user-agent', agent, '--dump-header', str(head), '--output', str(body),
+               '--max-filesize', str(MAX_BYTES),
                '--write-out', '%{json}']
         if method == 'HEAD':
             cmd.append('--head')
@@ -60,9 +70,21 @@ def request(url, agent, method, family):
         except ValueError:
             meta = {}
         status = int(meta.get('http_code', 0))
-        return dict(url=url, agent=agent, method=method, family=family,
+        data = body.read_bytes() if method == 'GET' and body.exists() else b''
+        title = re.search(r'<title\b[^>]*>(.*?)</title\s*>', data.decode('utf-8', errors='replace'), re.I | re.S)
+        inhoud = valideer(urlsplit(url).path, meta.get('content_type'), data, method)
+        outcome = classify(run.returncode, status)
+        if not run.returncode and status == 200:
+            outcome = ('inhoud correct (structuur)' if inhoud['ok'] is True else
+                       'inhoudfout' if inhoud['ok'] is False else 'HEAD: inhoud niet getest')
+        return dict(timestamp=timestamp, inhoud=inhoud,
+                    body_title=title.group(1)[:256] if title else None,
+                    body_bytes=len(data) if method == 'GET' else None,
+                    body_sha256=hashlib.sha256(data).hexdigest() if method == 'GET' else None,
+                    body_prefix=data[:256].decode('utf-8', errors='replace') if method == 'GET' else None,
+                    url=url, agent=agent, method=method, family=family,
                     status=status, curl_code=run.returncode, error=run.stderr.strip(),
-                    outcome=classify(run.returncode, status),
+                    outcome=outcome,
                     content_type=meta.get('content_type'), final_url=meta.get('url_effective'),
                     redirects=meta.get('num_redirects'), remote_ip=meta.get('remote_ip'),
                     seconds=meta.get('time_total'),
@@ -96,7 +118,9 @@ def summary(report):
     lines = ['## HTTP- en crawlerdiagnose', '', CAVEAT, '',
              f"Meetmoment: {report['timestamp']} · commit: {report['commit']}", '',
              'HTTP-blokkade/limiet = 401/403/429; netwerkfout = DNS/connectie/TLS/timeout; '
-             'onduidelijk = overige status, protocolfout of overgeslagen IP-familie.', '']
+             'onduidelijk = overige status, protocolfout of overgeslagen IP-familie. '
+             'Alleen GET met correcte structuur telt als inhoudelijk geslaagd; HEAD bewijst geen body. '
+             'Diagnose vergelijkt geen publicatiecommit of lokale bytes; daarvoor is de rooktest.', '']
     for family, info in report['routes'].items():
         lines.append(f"- IPv{family}: {info['note']}")
     lines += ['', '| Host/pad · IP · methode | Gewoon | ChatGPT-User | OAI-SearchBot | PerplexityBot | Bingbot |',
@@ -107,7 +131,7 @@ def summary(report):
         rows.setdefault(key, []).append(f"{r['status'] or '—'} · {r['outcome']} · ↪{r['redirects'] or 0}")
     for (url, family, method), values in rows.items():
         lines.append('| ' + ' | '.join([cell(f'{url} · IPv{family} · {method}'), *map(cell, values)]) + ' |')
-    lines += ['', 'Content-type, redirectketens, geselecteerde headers, curlcodes, remote-IP en fouten staan in het JSON-artifact.', '',
+    lines += ['', 'Content-type, eerste 256 bodybytes, SHA256, inhoudsvalidatie, redirectketens, geselecteerde headers, curlcodes, remote-IP en fouten staan in het JSON-artifact.', '',
               '### DNS', '']
     for host, records in report['dns'].items():
         for kind, data in records.items():

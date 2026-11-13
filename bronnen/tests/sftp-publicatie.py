@@ -217,9 +217,16 @@ class Tests(unittest.TestCase):
                 continue
             dest = self.local / route
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(b'test')
+            dest.write_bytes(
+                b'User-agent: *\nDisallow:\n' if route == 'robots.txt' else
+                b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jtreinders.nl/</loc></url></urlset>' if route == 'sitemap.xml' else
+                b'<html><title>Lab</title></html>' if route.endswith('.html') else b'test')
+        (self.local / 'index.html').write_bytes(b'<html><title>Oefenlab</title><script src="homepage.js"></script><script src="onderdelen.js"></script></html>')
         self.publish()
         class Quiet(SimpleHTTPRequestHandler):
+            wrong_type = False
+            def guess_type(self, path):
+                return 'text/html' if self.wrong_type else super().guess_type(path)
             def log_message(self, *args):
                 pass
         server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(self.root / 'httpdocs')))
@@ -228,6 +235,20 @@ class Tests(unittest.TestCase):
         try:
             base = f'http://127.0.0.1:{server.server_port}'
             h.controleer(base, self.local, SHA)
+            live = self.root / 'httpdocs'
+            for route, bad in [('robots.txt', b'<html><title>Challenge</title></html>'),
+                               ('sitemap.xml', b'<html/>'), ('versie.json', b'{}')]:
+                original = (live / route).read_bytes()
+                (live / route).write_bytes(bad)
+                with self.subTest(route=route), patch.object(h.time, 'sleep'), self.assertRaises(SystemExit):
+                    h.controleer(base, self.local, SHA)
+                (live / route).write_bytes(original)
+            with patch.object(h.time, 'sleep'), self.assertRaises(SystemExit):
+                h.controleer(base, self.local, 'b' * 40)
+            Quiet.wrong_type = True
+            with patch.object(h.time, 'sleep'), self.assertRaises(SystemExit):
+                h.controleer(base, self.local, SHA)
+            Quiet.wrong_type = False
             (self.root / 'httpdocs/favicon.ico').unlink()
             with patch.object(h.time, 'sleep'), self.assertRaises(SystemExit):
                 h.controleer(base, self.local, SHA)
