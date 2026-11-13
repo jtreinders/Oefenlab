@@ -92,12 +92,13 @@ function contrast(foreground, background) {
       assert.deepEqual(group.titles.sort(), expectedTitles(catalog.filter(x=>subjectOf(x)===id)));
     }
   });
-  await test('Vakfilter: alle vakken, Rekenen apart, geen leeg Nederlands', async () => {
+  await test('Vakfilter: precies de vakken met catalogusonderdelen', async () => {
     for (const id of new Set(catalog.map(subjectOf))) {
       await selectFilter('subject',id);
       await checkTitles(catalog.filter(x=>subjectOf(x)===id));
     }
-    assert.equal(await page.locator('#subject option[value="nederlands"]').count(),0);
+    const options = await page.locator('#subject option').evaluateAll(items => items.map(item => item.value).filter(value => value !== 'all'));
+    assert.deepEqual(options.sort(), [...new Set(catalog.map(subjectOf))].sort());
     await reset();
   });
   await test('B2-vaktegels: zichtbare selectie, toegankelijke naam en vinkje', async () => {

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Lokale HTTP-fixture en matrixregressies; geen productieverbindingen."""
 import importlib.util
+import hashlib
+import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
@@ -86,6 +88,60 @@ class Diagnose(unittest.TestCase):
         self.assertEqual(req.call_count, 80)
         self.assertEqual(len({call.args for call in req.call_args_list}), 80)
         self.assertTrue(all(call.args[-1] == 4 for call in req.call_args_list))
+
+    def test_inhoudscontract_positief_en_negatief(self):
+        from http_inhoud import valideer
+        home = b'<html><title>Oefenlab</title><script src="homepage.js"></script><script src="onderdelen.js"></script></html>'
+        robots = b'User-agent: *\nDisallow:\n'
+        sitemap = b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jtreinders.nl/</loc></url></urlset>'
+        versie = json.dumps({'commit': 'a' * 40, 'sha256': {'index.html': hashlib.sha256(home).hexdigest()}}).encode()
+        fixtures = [('/', 'text/html', home), ('/robots.txt', 'text/plain', robots),
+                    ('/sitemap.xml', 'text/xml', sitemap), ('/versie.json', 'application/json', versie)]
+        for route, mime, data in fixtures:
+            with self.subTest(route=route):
+                self.assertIs(valideer(route, mime, data)['ok'], True)
+                self.assertIs(valideer(route, mime, b'')['ok'], False)
+                self.assertIsNone(valideer(route, mime, b'', 'HEAD')['ok'])
+        for route, mime, data in fixtures[1:]:
+            self.assertIs(valideer(route, 'text/html', home)['ok'], False)
+            self.assertIs(valideer(route, mime, home)['ok'], False)
+        for route, mime, data in [('/robots.txt', 'text/plain', b'geen robots'),
+                                 ('/sitemap.xml', 'text/xml', b'<html/>'),
+                                 ('/sitemap.xml', 'text/xml', b'<urlset>'),
+                                 ('/sitemap.xml', 'text/xml', b'<urlset/>'),
+                                 ('/versie.json', 'application/json', b'{}'),
+                                 ('/versie.json', 'application/json', b'[]'),
+                                 ('/versie.json', 'application/json', b'{'),
+                                 ('/', 'text/html', b'<html><title>Challenge</title></html>')]:
+            self.assertIs(valideer(route, mime, data)['ok'], False)
+        self.assertIs(valideer('/versie.json', 'application/json', versie, commit='b' * 40)['ok'], False)
+        with tempfile.TemporaryDirectory() as tmp:
+            local = Path(tmp)
+            (local / 'index.html').write_bytes(home)
+            self.assertIs(valideer('/versie.json', 'application/json', versie, local=local, commit='a' * 40)['ok'], True)
+            (local / 'asset.js').write_bytes(b'nieuw')
+            self.assertIs(valideer('/versie.json', 'application/json', versie, local=local)['ok'], False)
+            self.assertIs(valideer('/', 'text/html', home + b'anders', local=local)['ok'], False)
+
+    def test_http_200_html_is_inhoudfout_en_head_geen_bodybewijs(self):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        real_run = d.subprocess.run
+        def local_run(cmd, **kwargs):
+            return real_run([v.replace('=https', '=http') for v in cmd], **kwargs)
+        try:
+            with patch.object(d.subprocess, 'run', side_effect=local_run):
+                get = d.request(f'http://127.0.0.1:{server.server_port}/robots.txt', 'test', 'GET', 4)
+                head = d.request(f'http://127.0.0.1:{server.server_port}/robots.txt', 'test', 'HEAD', 4)
+            self.assertEqual(get['status'], 200)
+            self.assertEqual(get['outcome'], 'inhoudfout')
+            self.assertEqual(get['body_prefix'], 'ok')
+            self.assertEqual(get['body_sha256'], hashlib.sha256(b'ok').hexdigest())
+            self.assertIsNone(head['body_sha256'])
+            self.assertIsNone(head['inhoud']['ok'])
+        finally:
+            server.shutdown()
+            server.server_close()
 
     def test_workflow_alleen_handmatig_en_niet_in_publicatie(self):
         workflows = {p.name: p.read_text() for p in (ROOT / '.github/workflows').glob('*.yml')}

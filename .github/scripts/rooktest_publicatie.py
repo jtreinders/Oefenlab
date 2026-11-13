@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Beperkte HTTP-controle van echte bytes na publicatie, geen browsermatrix."""
-import hashlib
-import json
+import sys
 import subprocess
 import time
 from pathlib import Path
@@ -9,7 +8,10 @@ from urllib.parse import quote
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 
-PADEN = ('', 'sitemap.xml', 'versie.json', 'favicon.ico',
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from http_inhoud import MAX_BYTES, valideer
+
+PADEN = ('', 'robots.txt', 'sitemap.xml', 'versie.json', 'favicon.ico',
          'wiskunde/geodriehoek.html', 'wiskunde/rekenhuis/index.html',
          'scheikunde/stoffenlab.html')
 
@@ -29,29 +31,21 @@ def controleer(base='https://jtreinders.nl', local=Path('site'), commit=None):
                 req = Request(url, headers={'Cache-Control': 'no-cache',
                                             'User-Agent': 'Oefenlab-publicatierooktest/1.0'})
                 with opener.open(req, timeout=20) as response:
-                    data = response.read()
+                    data = response.read(MAX_BYTES + 1)
+                    content_type = response.headers.get('Content-Type')
                     if response.status != 200:
                         raise ValueError('HTTP-status is geen 200')
-                if pad == 'versie.json':
-                    versie = json.loads(data)
-                    if versie['commit'] != commit:
-                        raise ValueError('Onverwachte live commit')
-                    # Manifest moet ook bij lokale site horen.
-                    for route in PADEN:
-                        if route == 'versie.json':
-                            continue
-                        naam = route or 'index.html'
-                        if versie['sha256'][naam] != hashlib.sha256((local / naam).read_bytes()).hexdigest():
-                            raise ValueError('Manifesthash wijkt af')
-                elif data != (local / (pad or 'index.html')).read_bytes():
-                    raise ValueError('HTTP-bytes wijken af')
+                inhoud = valideer('/' + pad, content_type, data, local=local, commit=commit)
+                if inhoud['ok'] is not True:
+                    raise ValueError(inhoud['reden'])
                 print(f'OK /{pad}')
                 break
-            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError):
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
                 if poging == 2:
-                    raise SystemExit(f'HTTP-rooktest mislukt: /{pad}') from None
+                    raise SystemExit(f'HTTP-rooktest mislukt: {url}: {exc}') from None
                 time.sleep((3, 6)[poging])
 
 
 if __name__ == '__main__':
-    controleer()
+    for host in ('https://jtreinders.nl', 'https://www.jtreinders.nl'):
+        controleer(host)
