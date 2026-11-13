@@ -1,0 +1,356 @@
+{
+  "output": "site/wiskunde/rekenhuis/assets/urban-production",
+  "module": "site/wiskunde/rekenhuis/production-urban-street.mjs",
+  "export": "assets",
+  "limitations": "Twee bronaanzichten plus spiegelingen; grafisch kleed, skateboard en poster behouden uit ronde 5.",
+  "items": {
+    "urban-desk": {
+      "width": 128,
+      "material": "verweerd hout/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            0,
+            0,
+            362,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            0,
+            362,
+            362,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "urban-shelf": {
+      "width": 107,
+      "material": "verweerd hout/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            362,
+            0,
+            724,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            362,
+            362,
+            724,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "urban-sofa": {
+      "width": 138,
+      "material": "petrolweefsel/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            724,
+            0,
+            1086,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            724,
+            362,
+            1086,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "urban-bed": {
+      "width": 112,
+      "material": "linnen/hout/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1086,
+            0,
+            1448,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1086,
+            0,
+            1448,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1086,
+            362,
+            1448,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "urban-chair": {
+      "width": 65,
+      "material": "petrolweefsel/staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1448,
+            0,
+            1810,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1448,
+            0,
+            1810,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1448,
+            362,
+            1810,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    },
+    "urban-floor-lamp": {
+      "width": 42,
+      "material": "staal",
+      "views": [
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1810,
+            0,
+            2172,
+            362
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1810,
+            0,
+            2172,
+            362
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "mirror": true,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        },
+        {
+          "source": "bronnen/rekenhuis/productie/urban-street/voor-achter-alpha.png",
+          "crop": [
+            1810,
+            362,
+            2172,
+            724
+          ],
+          "mirror": false,
+          "alphaLow": 120,
+          "alphaHigh": 240,
+          "erode": 1
+        }
+      ]
+    }
+  }
+}
