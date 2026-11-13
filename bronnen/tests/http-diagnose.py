@@ -23,12 +23,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.calls.append((self.command, self.path, self.headers['User-Agent']))
         self.send_response(403 if self.path == '/blocked' else 200)
-        self.send_header('Content-Type', 'text/plain')
+        self.send_header('Content-Type', 'text/html' if self.path == '/robots.txt' else 'text/plain')
         self.send_header('X-Robots-Tag', 'noindex')
         self.send_header('Set-Cookie', 'niet-bewaren')
         self.end_headers()
         if self.command != 'HEAD':
-            self.wfile.write(b'ok')
+            self.wfile.write(b'<html><title>Challenge</title><body>Enable JavaScript</body></html>' if self.path == '/robots.txt' else b'ok')
 
     do_HEAD = do_GET
 
@@ -111,6 +111,7 @@ class Diagnose(unittest.TestCase):
                                  ('/sitemap.xml', 'text/xml', b'<urlset/>'),
                                  ('/versie.json', 'application/json', b'{}'),
                                  ('/versie.json', 'application/json', b'[]'),
+                                 ('/versie.json', 'application/json', json.dumps({'commit': 10**39, 'sha256': {'index.html': 'a' * 64}}).encode()),
                                  ('/versie.json', 'application/json', b'{'),
                                  ('/', 'text/html', b'<html><title>Challenge</title></html>')]:
             self.assertIs(valideer(route, mime, data)['ok'], False)
@@ -135,10 +136,12 @@ class Diagnose(unittest.TestCase):
                 head = d.request(f'http://127.0.0.1:{server.server_port}/robots.txt', 'test', 'HEAD', 4)
             self.assertEqual(get['status'], 200)
             self.assertEqual(get['outcome'], 'inhoudfout')
-            self.assertEqual(get['body_prefix'], 'ok')
-            self.assertEqual(get['body_sha256'], hashlib.sha256(b'ok').hexdigest())
+            body = b'<html><title>Challenge</title><body>Enable JavaScript</body></html>'
+            self.assertEqual(get['body_prefix'], body.decode())
+            self.assertEqual(get['body_title'], 'Challenge')
+            self.assertEqual(get['body_sha256'], hashlib.sha256(body).hexdigest())
             self.assertIsNone(head['body_sha256'])
-            self.assertIsNone(head['inhoud']['ok'])
+            self.assertIs(head['inhoud']['ok'], False)  # Verkeerd type is ook bij HEAD bewijs van een fout.
         finally:
             server.shutdown()
             server.server_close()

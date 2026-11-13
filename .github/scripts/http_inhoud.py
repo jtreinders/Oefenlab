@@ -59,7 +59,8 @@ def valideer(pad, content_type, data, method='GET', local=None, commit=None):
                     raise ValueError('Ongeldige sitemaplocatie')
         elif pad == '/versie.json':
             versie = json.loads(text)
-            if not isinstance(versie, dict) or not re.fullmatch('[0-9a-f]{40}', str(versie.get('commit', ''))):
+            if (not isinstance(versie, dict) or not isinstance(versie.get('commit'), str)
+                    or not re.fullmatch('[0-9a-f]{40}', versie['commit'])):
                 raise ValueError('Manifest mist volledige commit-SHA')
             hashes = versie.get('sha256')
             if not isinstance(hashes, dict) or not hashes or 'index.html' not in hashes:
