@@ -84,6 +84,7 @@ jobs:
           python3 bronnen/tests/publicatie-diagnose.py
           python3 bronnen/tests/sftp-publicatie.py
           python3 bronnen/tests/workflow-configuratie.py
+          python3 bronnen/tests/http-diagnose.py
           python3 bronnen/tests/vindbaarheid.py
 
   browser:
