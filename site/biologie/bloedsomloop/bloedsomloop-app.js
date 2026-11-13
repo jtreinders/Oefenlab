@@ -50,8 +50,8 @@ TABS.forEach(function (x, i) {
 /* opt: niv, klik(id), namen, nummers, stroom ('alles'|'klein'|'groot'|null), hl:[ids], knop (afspeelknop) */
 function maakPlaat(doos, opt) {
   opt = opt || {};
-  var n = opt.niv || niv;
-  doos.innerHTML = TK.uniek(PL.svg({niv: n}));
+  var n = opt.niv || niv, hv = opt.hart === 'echt' ? 'echt' : 'schema';
+  doos.innerHTML = TK.uniek(PL.svg({niv: n, hart: hv}));
   var svg = $('svg', doos);
   PL.pijlen(svg, n);
   svg.classList.toggle('zonder-namen', opt.namen === false);
@@ -76,15 +76,17 @@ function maakPlaat(doos, opt) {
   var cellen = $('.pl-cellen', svg), deeltjes = [], routes = [];
   function bouwRoutes(soort) {
     routes = []; deeltjes = [];
+    PL.zetHart(hv);
     var G = PL.grote(n);
-    if (soort === 'klein') routes.push(PL.routePunten(PL.KLEIN, n));
-    else Object.keys(G).forEach(function (k) { routes.push(PL.routePunten(soort === 'groot' ? G[k] : G[k].concat(PL.KLEIN), n)); });
+    /* elke route krijgt een eigen haarvaatje (spoor), zodat de bloedcellen in een orgaan naast elkaar stromen */
+    if (soort === 'klein') [0, 1, 2].forEach(function (sp) { routes.push(PL.routePunten(PL.KLEIN, n, sp)); });
+    else Object.keys(G).forEach(function (k, ki) { routes.push(PL.routePunten(soort === 'groot' ? G[k] : G[k].concat(PL.KLEIN), n, ki)); });
     routes.forEach(function (r, ri) {
       var tot = 0; r[0].d = 0;
       for (var i = 1; i < r.length; i++) { tot += Math.hypot(r[i].x - r[i - 1].x, r[i].y - r[i - 1].y); r[i].d = tot; }
       r.tot = tot;
-      var aantal = Math.max(3, Math.round(tot / 150));
-      for (var k = 0; k < aantal; k++) deeltjes.push({r: ri, f: k / aantal + ri * 0.037});
+      var aantal = soort === 'klein' ? 2 : Math.max(3, Math.round(tot / 150));
+      for (var k = 0; k < aantal; k++) deeltjes.push({r: ri, f: k / aantal + ri * (soort === 'klein' ? 0.17 : 0.037)});
     });
     cellen.innerHTML = deeltjes.map(function () { return '<circle class="pl-cel" r="5"/>'; }).join('');
     if (soort === 'klein') api.markeer(['rechterkamer', 'longslagader', 'longen', 'longader', 'linkerboezem']);
@@ -97,7 +99,7 @@ function maakPlaat(doos, opt) {
       var r = routes[p.r], d = ((p.f + t * 55 / r.tot) % 1) * r.tot, j = 1;
       while (j < r.length - 1 && r[j].d < d) j++;
       var a = r[j - 1], b = r[j], u = b.d > a.d ? (d - a.d) / (b.d - a.d) : 0;
-      var o2 = b.o2;
+      var o2 = u < 0.5 ? a.o2 : b.o2;
       els[i].setAttribute('cx', (a.x + (b.x - a.x) * u).toFixed(1)); els[i].setAttribute('cy', (a.y + (b.y - a.y) * u).toFixed(1));
       els[i].setAttribute('fill', o2 === 'rijk' ? 'var(--rijk)' : 'var(--arm)');
     });
@@ -200,7 +202,7 @@ opTab.vrij = function () { zetDeel(vDeel); };
 
 /* ---------- bloedsomloop ---------- */
 var kaart = (function () {
-  var p = null, modus = 'bekijk', stroom = 'alles', drie = false, d3 = null;
+  var p = null, modus = 'bekijk', stroom = 'alles', drie = false, d3 = null, hartvorm = lees('hartvorm', 'schema') === 'echt' ? 'echt' : 'schema';
   var cel = null, route = [], kleur = {};
   function info(id) {
     var d = PL.D[id], h = '<h3>' + esc(d.naam.charAt(0).toUpperCase() + d.naam.slice(1)) + (d.nr && niv !== 'bb' ? ' <span class="ol-muted">(' + d.nr + ')</span>' : '') + '</h3>';
@@ -210,6 +212,7 @@ var kaart = (function () {
       if (d.extra) h += '<p style="margin:0">' + esc(d.extra) + '</p>';
     } else {
       if (d.soort === 'hartdeel') h += '<p style="margin:6px 0"><span class="soort">deel van het hart</span><span class="soort ' + d.o2 + '">' + (d.o2 === 'rijk' ? 'zuurstofrijk' : 'zuurstofarm') + '</span></p>';
+      else if (d.soort === 'hartonderdeel') h += '<p style="margin:6px 0"><span class="soort">onderdeel van het hart</span></p>';
       else h += '<p style="margin:6px 0"><span class="soort">orgaan met haarvaten</span></p>';
       h += '<p style="margin:0">' + esc(d.tekst) + '</p>';
     }
@@ -232,7 +235,10 @@ var kaart = (function () {
   }
   function teken() {
     if (p) p.stop();
-    p = maakPlaat($('#k-plaat'), {niv: niv, klik: klik, namen: $('#k-namen').checked || modus !== 'bekijk', knop: $('#k-speel'), knopDoos: $('#k-speel').parentNode});
+    PL.zetHart(hartvorm);
+    $$('#k-hartvorm button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.h === hartvorm ? 'true' : 'false'); });
+    $('#k-harttip').hidden = hartvorm !== 'echt' || modus !== 'bekijk';
+    p = maakPlaat($('#k-plaat'), {niv: niv, hart: hartvorm, klik: klik, namen: $('#k-namen').checked || modus !== 'bekijk', knop: $('#k-speel'), knopDoos: $('#k-speel').parentNode});
     if (modus === 'kleur') { p.svg.classList.add('grijs', 'zonder-namen'); p.svg.classList.remove('zonder-namen'); Object.keys(kleur).forEach(function (id) { var g = $('.pl-deel[data-id="' + id + '"]', p.svg); if (g && kleur[id]) g.classList.add('kleur-' + kleur[id]); }); }
     if (modus === 'bekijk') p.stroom(stroom);
     if (modus === 'stuur') { tekenCel(); }
@@ -242,6 +248,7 @@ var kaart = (function () {
   function startStuur() { cel = 'rechterboezem'; route = [cel]; $('#k-stuurfb').innerHTML = ''; tekenCel(); }
   function tekenCel() {
     if (!p || !cel) return;
+    PL.zetHart(hartvorm);
     var vg = PL.volgt(niv)[cel] || [];
     $$('.pl-deel', p.svg).forEach(function (g) { g.classList.toggle('gekozen', g.dataset.id === cel); g.classList.toggle('pl-volgt', vg.indexOf(g.dataset.id) >= 0); });
     var pt = PL.pts(cel, null, niv), m = pt[Math.floor(pt.length / 2)];
@@ -267,6 +274,7 @@ var kaart = (function () {
     stap(id);
   }
   function stap(id) {
+    PL.zetHart(hartvorm);
     var van = PL.pts(cel, null, niv), vorige = van[van.length - 1];
     cel = id; route.push(id);
     var langs = route.indexOf('longen') >= 0, orgaan = route.some(function (r) { return PL.D[r].soort === 'orgaan' && r !== 'longen'; });
@@ -319,6 +327,7 @@ var kaart = (function () {
       if (drie && d3) d3.stroom(stroom); else if (p) p.stroom(stroom);
     });
   });
+  $$('#k-hartvorm button').forEach(function (b) { b.addEventListener('click', function () { hartvorm = b.dataset.h === 'echt' ? 'echt' : 'schema'; bewaar('hartvorm', hartvorm); if (!drie) teken(); }); });
   $('#k-opnieuw').addEventListener('click', function () { startStuur(); });
   $('#k-kcontrole').addEventListener('click', controleerKleur);
   $('#k-khint').addEventListener('click', hintKleur);
@@ -328,7 +337,7 @@ var kaart = (function () {
     drie = aan;
     $('#k-2d').setAttribute('aria-pressed', aan ? 'false' : 'true'); $('#k-3d').setAttribute('aria-pressed', aan ? 'true' : 'false');
     $('#k-2dwrap').hidden = aan; $('#k-3dwrap').hidden = !aan;
-    $('#k-modus').hidden = aan; if (aan && modus !== 'bekijk') zetModus('bekijk');
+    $('#k-modus').hidden = aan; $('#k-hartvorm').hidden = aan; if (aan && modus !== 'bekijk') zetModus('bekijk');
     if (aan) {
       if (p) p.stop();
       if (!d3) laad3D(); else d3.start(stroom);
