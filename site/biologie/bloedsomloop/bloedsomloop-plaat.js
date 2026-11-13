@@ -242,17 +242,18 @@ function label(x, y, s, anker, draai) {
 /* plek van het nummer en de naam bij elk bloedvat */
 function labels(niv) {
   var s = dy(), E = echt();
+  /* per bloedvat: [plek van het nummer], [plek van de naam, uitlijning, draaiing]. Het nummer staat naast de lijn. */
   var L = {
-    'aorta': E ? [[462, YB], [400, YB - 9, 'middle']] : [[455, 330], [450, 316, 'middle']],
-    'leverslagader': [[430, 433 + s], [430, 421 + s, 'middle']], 'darmslagader': [[440, 523 + s], [440, 511 + s, 'middle']],
-    'nierslagader': [[430, 613 + s], [430, 601 + s, 'middle']], 'beenslagader': [[430, 713 + s], [430, 701 + s, 'middle']],
-    'leverader': [[170, 433 + s], [170, 421 + s, 'middle']], 'nierader': [[170, 613 + s], [170, 601 + s, 'middle']], 'beenader': [[170, 713 + s], [170, 701 + s, 'middle']],
-    'hoofdslagader': [[XA, 140], [512, 140, 'middle', 90]], 'hoofdader': [[XV, 140], [88, 140, 'middle', -90]],
-    'holle-ader': [[XV, 480 + s], [88, 480 + s, 'middle', -90]],
-    'longslagader': [[XL, E ? 189 : 210], [214, 158, 'end']], 'longader': [[XR, 215], [386, 158, 'start']],
-    'poortader': [[270, 478 + s], [258, 484 + s, 'end']]
+    'aorta': E ? [[455, YB + 22], [400, YB - 9, 'middle']] : [[455, 316], [450, 316, 'middle']],
+    'leverslagader': [[430, 421 + s], [430, 421 + s, 'middle']], 'darmslagader': [[440, 511 + s], [440, 511 + s, 'middle']],
+    'nierslagader': [[430, 601 + s], [430, 601 + s, 'middle']], 'beenslagader': [[430, 701 + s], [430, 701 + s, 'middle']],
+    'leverader': [[170, 421 + s], [170, 421 + s, 'middle']], 'nierader': [[170, 601 + s], [170, 601 + s, 'middle']], 'beenader': [[170, 701 + s], [170, 701 + s, 'middle']],
+    'hoofdslagader': [[512, 140], [512, 140, 'middle', 90]], 'hoofdader': [[88, 140], [88, 140, 'middle', -90]],
+    'holle-ader': [[88, 480 + s], [88, 480 + s, 'middle', -90]],
+    'longslagader': [[XL + 22, E ? 189 : 215], [214, 158, 'end']], 'longader': [[XR + 22, 190], [386, 158, 'start']],
+    'poortader': [[292, 478 + s], [258, 484 + s, 'end']]
   };
-  if (niv === 'bb') L['holle-ader'] = [[XV, 380], [88, 380, 'middle', -90]];
+  if (niv === 'bb') L['holle-ader'] = [[88, 380], [88, 380, 'middle', -90]];
   return L;
 }
 function grenzen(niv) { var s = dy(); return niv === 'tl' ? [20, 18, 560, 750 + s] : niv === 'k' ? [20, 112, 560, 656 + s] : [20, 112, 560, 400 + s]; }

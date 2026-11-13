@@ -48,10 +48,17 @@ const EXTRA = [
 /* stroomroutes voor de bloedcellen: [punten, zuurstofrijk-vanaf (0..1), zuurstofarm-vanaf] */
 const RA = V(-0.012, 0.44, 0.045), RV = V(0.005, 0.405, 0.066), LA = V(0.036, 0.455, 0.02), LV = V(0.045, 0.4, 0.05);
 const PT = V(0.034, 0.47, 0.065), ASC = V(0.02, 0.485, 0.045), ARCH = V(0.032, 0.51, 0.03), DESC = V(0.036, 0.48, 0.005);
-const KLEIN = [
-  [RA, RV, PT, V(0.05, 0.478, 0.045), V(0.09, 0.46, 0.0), V(0.08, 0.43, -0.01), V(0.05, 0.45, 0.012), LA, LV],
-  [RA, RV, PT, V(0.0, 0.478, 0.04), V(-0.05, 0.47, 0.02), V(-0.09, 0.44, 0.0), V(-0.06, 0.45, 0.01), V(-0.005, 0.447, 0.015), LA, LV]
+/* de kleine bloedsomloop: per long drie wegen (boven, midden, onder). LONGDEEL = het stuk in de long zelf:
+   [heen, terug]; heen is zuurstofarm (longslagader → haarvaten), terug zuurstofrijk (haarvaten → longader). */
+const LONGDEEL = [
+  [[V(0.05, 0.478, 0.045), V(0.09, 0.46, 0.0)], [V(0.08, 0.43, -0.01), V(0.05, 0.45, 0.012)]],
+  [[V(0.055, 0.49, 0.04), V(0.085, 0.52, 0.005)], [V(0.1, 0.5, -0.012), V(0.06, 0.462, 0.01)]],
+  [[V(0.055, 0.468, 0.045), V(0.1, 0.4, 0.01)], [V(0.085, 0.385, -0.012), V(0.055, 0.44, 0.012)]],
+  [[V(0.0, 0.478, 0.04), V(-0.05, 0.47, 0.02), V(-0.09, 0.44, 0.0)], [V(-0.06, 0.45, 0.01), V(-0.005, 0.447, 0.015)]],
+  [[V(0.0, 0.48, 0.04), V(-0.05, 0.49, 0.02), V(-0.085, 0.52, 0.005)], [V(-0.1, 0.5, -0.012), V(-0.055, 0.462, 0.01), V(-0.005, 0.45, 0.015)]],
+  [[V(0.0, 0.476, 0.04), V(-0.05, 0.455, 0.022), V(-0.1, 0.4, 0.01)], [V(-0.085, 0.385, -0.012), V(-0.055, 0.44, 0.01), V(-0.005, 0.445, 0.015)]]
 ];
+const KLEIN = LONGDEEL.map(([heen, terug]) => [RA, RV, PT].concat(heen, terug, [LA, LV]));
 const NAAR_ORGAAN = {
   hoofd: [[LV, ASC, ARCH, V(0.026, 0.517, 0.042), V(0.026, 0.6, 0.04), V(0.025, 0.69, 0.03)], [V(-0.034, 0.69, 0.025), V(-0.03, 0.56, 0.036), V(-0.016, 0.5, 0.032), V(-0.015, 0.47, 0.03), RA]],
   lever: [[LV, ASC, ARCH, DESC, V(0.014, 0.31, -0.012), V(-0.01, 0.3, 0.0), V(-0.04, 0.29, 0.01)], [V(-0.045, 0.32, 0.0), V(-0.021, 0.35, 0.0), V(-0.02, 0.4, 0.015), RA]],
@@ -92,11 +99,11 @@ export function maak(stage, opt) {
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf6f8fc);
   const cam = new THREE.PerspectiveCamera(32, W() / H(), 0.01, 10);
-  cam.position.set(0.18, 0.42, 1.05);
+  cam.position.set(0.16, 0.44, 1.22);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8890a0, 1.4));
   const zon = new THREE.DirectionalLight(0xffffff, 1.3); zon.position.set(0.6, 1.2, 1.4); scene.add(zon);
   const controls = new OrbitControls(cam, renderer.domElement);
-  controls.target.set(0, 0.33, 0); controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 2.2; controls.update();
+  controls.target.set(0, 0.32, 0); controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 2.2; controls.update();
 
   const kiesbaar = [];
   const materialen = {};
@@ -115,12 +122,18 @@ export function maak(stage, opt) {
     const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, e.r, 10, false), mat(e.soort));
     mesh.userData.id = e.id; scene.add(mesh); kiesbaar.push(mesh);
   }
-  /* uitgangen: korte doorzichtige kegels bij hoofd en benen */
+  /* dunne vaatjes in de longen, zodat je ziet dat het bloed ook daar door bloedvaten stroomt */
+  LONGDEEL.forEach(([heen, terug]) => {
+    [[[PT].concat(heen, [terug[0]]), 'longslagader'], [[heen[heen.length - 1]].concat(terug, [LA]), 'longader']].forEach(([p, soort]) => {
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 40, 0.0022, 8, false), mat(soort));
+      mesh.userData.id = soort; scene.add(mesh); kiesbaar.push(mesh);
+    });
+  });
   /* bloedcellen */
   const routes = [];
   function bouwRoutes(soort) {
     routes.length = 0;
-    const klein = KLEIN.map(p => ({pts: p, o2: [[0, 'arm'], [0.45, 'rijk']]}));
+    const klein = KLEIN.map((p, i) => ({pts: p, o2: [[0, 'arm'], [(3 + LONGDEEL[i][0].length) / p.length, 'rijk']]}));
     const groot = Object.keys(NAAR_ORGAAN).map(k => {
       const [heen, terug] = NAAR_ORGAAN[k];
       return {pts: heen.concat(terug), o2: [[0, 'rijk'], [heen.length / (heen.length + terug.length), 'arm']]};
@@ -129,23 +142,28 @@ export function maak(stage, opt) {
       r.curve = new THREE.CatmullRomCurve3(r.pts); r.len = r.curve.getLength(); routes.push(r);
     });
   }
-  const celGeo = new THREE.SphereGeometry(0.0042, 10, 8);
-  const celMat = {rijk: new THREE.MeshBasicMaterial({color: RIJK}), arm: new THREE.MeshBasicMaterial({color: ARM})};
+  /* de bloedcellen stromen ín de bloedvaten; ze worden over de vaten heen getekend, anders zie je ze niet */
+  const celGeo = new THREE.SphereGeometry(0.0034, 12, 10), randGeo = new THREE.SphereGeometry(0.0046, 12, 10);
+  const celMat = {rijk: new THREE.MeshBasicMaterial({color: 0xff6b6b, depthTest: false, transparent: true}), arm: new THREE.MeshBasicMaterial({color: 0x6ea8ff, depthTest: false, transparent: true})};
+  const randMat = new THREE.MeshBasicMaterial({color: 0xffffff, depthTest: false, transparent: true});
   const cellen = new THREE.Group(); scene.add(cellen);
   let deeltjes = [];
   function zetStroom(soort) {
     bouwRoutes(soort);
     cellen.clear(); deeltjes = [];
     routes.forEach((r, ri) => {
-      const n = Math.max(4, Math.round(r.len / 0.05));
-      for (let k = 0; k < n; k++) { const m = new THREE.Mesh(celGeo, celMat.arm); m.renderOrder = 20; cellen.add(m); deeltjes.push({r: ri, f: k / n, m}); }
+      const n = soort === 'klein' ? 5 : ri < (soort === 'groot' ? 0 : KLEIN.length) ? 2 : Math.max(4, Math.round(r.len / 0.05));
+      for (let k = 0; k < n; k++) {
+        const rand = new THREE.Mesh(randGeo, randMat); rand.renderOrder = 20; cellen.add(rand);
+        const m = new THREE.Mesh(celGeo, celMat.arm); m.renderOrder = 21; cellen.add(m); deeltjes.push({r: ri, f: k / n + ri * 0.071, m, rand});
+      }
     });
   }
   let draait = false, t = 0, loopt = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), actief = true, laatst = performance.now();
   function plaats() {
     deeltjes.forEach(d => {
       const r = routes[d.r], f = (((d.f + t * 0.06 / r.len) % 1) + 1) % 1;
-      r.curve.getPointAt(f, d.m.position);
+      r.curve.getPointAt(f, d.m.position); d.rand.position.copy(d.m.position);
       let o2 = r.o2[0][1]; r.o2.forEach(([v, s]) => { if (f >= v) o2 = s; });
       d.m.material = celMat[o2];
     });
@@ -154,12 +172,19 @@ export function maak(stage, opt) {
   const lbls = LABELS.map(([id, p]) => { const e = document.createElement('div'); e.className = 'lbl3d'; e.textContent = NAMEN[id]; stage.appendChild(e); return {e, p, id}; });
   let namenAan = opt.namen !== false;
   function plaatsNamen() {
-    const w = W(), h = H(), v = new THREE.Vector3();
+    const w = W(), h = H(), v = new THREE.Vector3(), gezet = [];
     lbls.forEach(l => {
       if (!namenAan || (opt.niv === 'bb' && /hoofd|been|poort|lever|darm|nieren/.test(l.id)) || (opt.niv === 'k' && /hoofd/.test(l.id))) { l.e.style.display = 'none'; return; }
       v.copy(l.p).project(cam);
-      l.e.style.display = v.z < 1 ? '' : 'none';
-      l.e.style.left = ((v.x + 1) / 2 * w).toFixed(0) + 'px'; l.e.style.top = ((1 - v.y) / 2 * h).toFixed(0) + 'px';
+      if (v.z >= 1) { l.e.style.display = 'none'; return; }
+      l.e.style.display = '';
+      if (!l.b) l.b = l.e.offsetWidth || 70;
+      const x = (v.x + 1) / 2 * w; let y = (1 - v.y) / 2 * h;
+      /* namen die over elkaar vallen, schuiven uit elkaar (om en om omhoog en omlaag) */
+      const botst = yy => gezet.some(g => Math.abs(g.x - x) < (g.b + l.b) / 2 + 4 && Math.abs(g.y - yy) < 24);
+      for (let k = 1; k <= 6 && botst(y); k++) { const yy = (1 - v.y) / 2 * h + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 25; if (!botst(yy)) y = yy; }
+      gezet.push({x, y, b: l.b});
+      l.e.style.left = x.toFixed(0) + 'px'; l.e.style.top = y.toFixed(0) + 'px';
     });
   }
   /* kiezen */
@@ -211,10 +236,16 @@ export function maak(stage, opt) {
   function klik() { if (actief) { loopt = !loopt; zetKnop(); } }
   if (knop) knop.addEventListener('click', klik);
 
+  /* het hart klopt: 70 slagen per minuut, twee keer zo traag getoond als in het echt */
+  const hartDelen = kiesbaar.filter(m => m.userData.id === 'hart' || m.userData.id === 'krans'), HC = V(0.028, 0.42, 0.05);
+  function klop() {
+    const f = (t * 70 / 60 / 2) % 1, s = 1 - 0.045 * (f < 0.35 ? Math.sin(f / 0.35 * Math.PI) : 0);
+    hartDelen.forEach(m => { m.scale.setScalar(s); m.position.copy(HC).multiplyScalar(1 - s); });
+  }
   function frame(nu) {
     if (!actief) { draait = false; return; }
     const dt = Math.max(0, Math.min(0.1, (nu - laatst) / 1000)); laatst = nu;
-    if (loopt) t += dt;
+    if (loopt) { t += dt; klop(); }
     plaats(); controls.update(); renderer.render(scene, cam); plaatsNamen();
     requestAnimationFrame(frame);
   }
