@@ -1,6 +1,6 @@
 """Bouwt de publicatiekopie in site/aardrijkskunde/weerlab/.
 Kopieert html, css en de modules; .mjs wordt .js (Plesk geeft .mjs het verkeerde type).
-Tests en documentatie gaan niet mee. Geen npm, geen bundel: wat hier staat, komt zo online.
+Tests en documentatie gaan niet mee (tijdelijke triggertest). Geen npm, geen bundel: wat hier staat, komt zo online.
 
 Gebruik: python3 build.py [--check]
 --check bouwt in een tijdelijke map, vergelijkt bytegewijs met site/ en schrijft niets."""
