@@ -70,6 +70,10 @@ repositorycontroles; de site- en bronbestanden zijn niet gewijzigd.
   bouwinstructies. “Volledig” betekent hier niet automatisch dat een test
   geschikt is om lokaal of op iedere PR te draaien.
 
+## Praktijkvalidatie en vrijgave
+
+**Besluit 14 november 2026:** het ontbreken van een praktijk- of leerlingtest is geen merge- of publicatieblokkade. Deze tests kunnen juist na handmatige publicatie op de online proef- of bètaversie worden uitgevoerd. Vermeld ontbrekende praktijkvalidatie als vervolgwerk en registreer gevonden problemen als issues. De toepasselijke automatische tests, inhoudelijke controles en het mergebeleid uit [`AGENTS.md`](../AGENTS.md) blijven van kracht; bekende kritieke fouten mogen niet worden genegeerd. Expliciet voorbehouden ontwerp-/beeldgoedkeuringen blijven gelden.
+
 ## Python, Node en Playwright
 
 - De repositorybrede controles gebruiken Python (`tools/controleer.py`).
