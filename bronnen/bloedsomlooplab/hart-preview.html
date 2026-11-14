@@ -12,18 +12,32 @@
 <svg id="ecg" viewBox="0 0 440 180" role="img" aria-label="Schematisch ECG met bewegende tijdcursor">
 <path d="M10 100 H42 Q52 100 59 82 Q66 100 76 100 H164 L171 109 L182 22 L194 123 L206 100 H300 Q325 100 337 80 Q348 64 362 81 Q374 100 392 100 H430" stroke="#b02c3d" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <g font-size="14" fill="#263548" text-anchor="middle"><text x="60" y="146">P</text><text x="183" y="146">QRS</text><text x="346" y="146">T</text></g><line id="cursor" x1="10" x2="10" y1="10" y2="130"/></svg>
-<p id="phase" aria-live="polite">Algemene diastole</p><p id="event">Elektrische en mechanische activiteit zijn niet hetzelfde.</p>
+<p id="phase" aria-live="polite">Algemene diastole</p><label for="route">Controleer een bloedstroomverbinding</label><select id="route" style="width:100%"></select><p id="route-detail"></p><p id="event">Elektrische en mechanische activiteit zijn niet hetzelfde.</p>
 <p><small>Concepttijdlijn van 800 ms bij 75 slagen/minuut. De P-top, het QRS-complex en de T-top zijn schematisch geplaatst; timing is niet klinisch gekalibreerd.</small></p>
 </section></main>
 <script src="./hart-cyclus.js"></script>
+<script src="./hart-anatomie.js"></script>
 <script>
 'use strict';
 const groups=[['bloedvaten','Bloedvaten'],['hartwand','Hartwand'],['holtes','Hartruimten'],['kleppen','Kleppen'],['peesdraden','Peesdraden'],['papillairspieren','Papillaire spieren'],['stromingspijlen','Stromingspijlen'],['labels','Labels']];
 const host=document.querySelector('#heart'), layers=document.querySelector('#layers');
+const routeSelect=document.querySelector('#route'),routeDetail=document.querySelector('#route-detail');
+HartAnatomie.edges.forEach((e,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=e.van+' → '+e.naar;routeSelect.append(opt)});
+function showRoute(){
+ const edge=HartAnatomie.edges[Number(routeSelect.value)||0];
+ routeDetail.textContent=edge.bloed+' bloed'+(edge.via?' via '+edge.via:' (geen hartklep)');
+ if(!heartSvg)return;
+ heartSvg.querySelectorAll('[data-route-selected]').forEach(el=>{el.removeAttribute('data-route-selected');el.style.filter=''});
+ for(const id of [edge.van,edge.naar,edge.via].filter(Boolean)){
+  const el=heartSvg.querySelector('#'+id);
+  if(el){el.setAttribute('data-route-selected','true');el.style.filter='drop-shadow(0 0 7px #e4a317)'}
+ }
+}
+routeSelect.addEventListener('change',showRoute);showRoute();
 fetch('./concept-hartdoorsnede.svg').then(r=>{if(!r.ok)throw Error('SVG niet beschikbaar');return r.text()}).then(s=>{
  const doc=new DOMParser().parseFromString(s,'image/svg+xml');
  if(doc.querySelector('parsererror'))throw Error('Ongeldige SVG');
- const svg=doc.documentElement;svg.removeAttribute('role');svg.setAttribute('aria-label','Schematische doorsnede, nog niet anatomisch goedgekeurd');host.replaceChildren(document.importNode(svg,true));heartSvg=host.querySelector('svg');update(ms);
+ const svg=doc.documentElement;svg.removeAttribute('role');svg.setAttribute('aria-label','Schematische doorsnede, nog niet anatomisch goedgekeurd');host.replaceChildren(document.importNode(svg,true));heartSvg=host.querySelector('svg');update(ms);showRoute();
  groups.forEach(([id,label])=>{const el=host.querySelector('#'+id);if(!el)return;const row=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.addEventListener('change',()=>el.style.display=cb.checked?'':'none');row.append(cb,' '+label);layers.append(row)});
 }).catch(e=>host.textContent='SVG kan niet geladen worden. Start de preview via een lokale webserver. '+e.message);
 let heartSvg=null;
