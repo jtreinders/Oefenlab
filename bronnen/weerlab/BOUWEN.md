@@ -44,6 +44,8 @@ node bronnen/weerlab/tests/regio.mjs         # A4b-regio's: contract, plausibili
 node bronnen/weerlab/tests/sneeuw.mjs        # sneeuwmodel Canada, getoetst aan stationsnormalen
 node bronnen/weerlab/tests/fase.mjs          # A4c-faseovergangsenergie (nog niet in beeld)
 python3 bronnen/weerlab/build.py              # kopieert naar site/aardrijkskunde/weerlab/ (.mjs → .js)
+python3 bronnen/weerlab/build.py --check      # alleen controleren: bytegewijs bron-output tegen site/, schrijft niets
+python3 bronnen/weerlab/tests/build-check.py  # tests van die controle
 python3 bronnen/weerlab/tests/structure.py    # bron = site, niets van buiten, tegel en kaartplaatje aanwezig
 python3 bronnen/weerlab/tests/run-browser.py  # echte browser op 1280 en 390 px; schermafbeeldingen in overdracht/weerlab/fase2/
 python3 bronnen/weerlab/tests/proef-browser.py # proefmatrix 1280/768/390, vier scenario’s
@@ -55,6 +57,8 @@ python3 tools/controleer.py && python3 tools/browsertest.py
 ```
 
 Pas altijd de bron aan, nooit de kopie in `site/`. Daarna `build.py` draaien.
+
+`build.py --check` bouwt in een tijdelijke map en vergelijkt alle gegenereerde bestanden (html, css en `.mjs`→`.js` uit de hoofdmap, `kern/`, `beeld/` en `didactiek/`, plus `beeld/assets/`) bytegewijs met `site/aardrijkskunde/weerlab/`. Ontbrekende (`ONTBREEKT`) en afwijkende (`AFWIJKEND`) bestanden geven foutstatus 1. Bestanden in `site/` die de bouw niet genereert vallen buiten de controle. Bij een afwijking: onderzoek eerst of bron of site is gewijzigd; pas de gepubliceerde bestanden niet aan om de controle groen te krijgen. Let op: de gewone build wist de doelmap eerst.
 
 ## Rekenkern (`kern/`)
 
