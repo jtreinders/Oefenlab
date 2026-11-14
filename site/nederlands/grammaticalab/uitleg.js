@@ -272,7 +272,7 @@ export function stappen(s, doel) {
     case 'pv':
       st.push({ titel: 'Zoek de werkwoorden', tekst: `In deze zin ${ww.length === 1 ? 'staat één werkwoord' : `staan ${ww.length} werkwoorden`}: <b>${ww.map(i => s.t[i]).join(', ')}</b>.`, markeer: { ww } });
       pvStap();
-      st.push({ titel: 'Controleer', tekst: s.v === 0 ? 'Dit is een vraag. De persoonsvorm staat vooraan.' : 'De persoonsvorm staat direct na het eerste zinsdeel: op de tweede plaats, zoals in een gewone zin.', markeer: { pv: [s.v] } });
+      st.push({ titel: 'Controleer', tekst: s.v === 0 ? (s.t[s.t.length - 1] === '?' ? 'Dit is een vraag. De persoonsvorm staat vooraan.' : 'Dit is een opdracht. De persoonsvorm staat vooraan.') : 'De persoonsvorm staat direct na het eerste zinsdeel: op de tweede plaats, zoals in een gewone zin.', markeer: { pv: [s.v] } });
       break;
     case 'wg': pvStap(); wgStap(); break;
     case 'og': pvStap(); wgStap(); ondStap(); break;
