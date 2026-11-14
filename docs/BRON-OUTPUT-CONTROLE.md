@@ -24,6 +24,7 @@ details zie de [applicatie-index](APPLICATIE-INDEX.md) en gelinkte
 | `bronnen/stoffenlab/` | `build.py` maakt uitvoer in `out/`, die volgens BOUWEN.md naar `site/` gaat | Nee | Geen volledige bron/site-check vastgesteld. |
 | `bronnen/stoffenonderzoekslab/` | `build.py` kopieert naar `site/natuurkunde/stoffenonderzoekslab/` | Nee | BOUWEN.md documenteert ook handmatige publicatiestappen. |
 | `bronnen/toetslab/` | `build.py --check` bouwt in een tijdelijke map en vergelijkt `toetslab.html` en `banken/*` bytegewijs met `site/toetslab/` | Ja | Schrijft niets. Handmatig beheerd en uitgesloten: `index.html`. Detecteert ontbrekende, afwijkende en onverwachte bestanden. Normale build (`out/`, daarna handmatig overnemen) blijft ongewijzigd. |
+| `bronnen/vlakke-figuren/` | `build_vf.py <map>` → acht HTML-bestanden onder `wiskunde/vlakke-figuren/` plus `wiskunde/koershoekmeter-instrument.js` | Ja | Vergelijkt alle gegenereerde bestanden bytegewijs met `site/`, schrijft niets. `info.html` is handmatig beheerd en niet gecontroleerd. |
 | `bronnen/weerlab/` | `build.py` kopieert naar `site/aardrijkskunde/weerlab/` | Nee | Structurele test bestaat, maar buildscript heeft geen `--check`. |
 | `bronnen/rekenmachine/` | `build.py` | Nee | Uitvoerpad is in de builder genoemd; geen check-optie vastgesteld. |
 

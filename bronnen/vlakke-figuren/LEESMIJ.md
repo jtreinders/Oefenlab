@@ -37,7 +37,16 @@ De uitvoer komt onder `wiskunde/vlakke-figuren/` in de opgegeven map. Zonder
 argument is de uitvoermap `out/site/` naast de bronnen. Het script maakt daar ook
 een lege `gedeeld/`-map aan, maar schrijft geen gedeelde sitebestanden.
 
-**Controle (16-10-2026):** alle acht gebouwde HTML-bestanden zijn byte voor byte
-gelijk aan de bestaande site. De leerlingpagina’s zijn daarom niet vervangen.
+**Controle:** `python3 bronnen/vlakke-figuren/build_vf.py --check` bouwt in het
+geheugen en vergelijkt alle gegenereerde bestanden bytegewijs met `site/` (acht
+HTML-bestanden en `wiskunde/koershoekmeter-instrument.js`). De modus schrijft niets
+en geeft exitcode 1 bij een afwijking of ontbrekend bestand. Een optioneel pad
+vergelijkt met een andere sitemap.
+
+**Herstel 14-11-2026:** `index.html` in `site/` had een canonical-link en een
+knop *Zo leer je dit* die in de bron (`index_vf.tpl`) ontbraken; een normale
+build gaf daardoor een afwijkende index. Beide staan nu in de template, zodat
+build en site weer gelijk zijn. `info.html` wordt niet gegenereerd en blijft
+handmatig beheerd; `--check` controleert dat bestand niet.
 
 **Testen:** de pagina's gebruiken `../../gedeeld/oefenlab.css` en `../../terug.js`. Test ze daarom binnen de sitemap.
