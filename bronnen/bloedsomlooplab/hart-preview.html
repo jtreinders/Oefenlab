@@ -5,7 +5,7 @@
 :root{font-family:system-ui,sans-serif;color:#182b40;background:#f4f6f9}*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:20px}h1{font-size:1.55rem}.note{background:#fff4db;border-left:5px solid #a66d00;padding:12px}main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px}@media(max-width:740px){main{grid-template-columns:1fr}}.panel{background:white;border:1px solid #ccd4e0;border-radius:12px;padding:14px}#heart{width:100%;aspect-ratio:1000/760;display:block}button,select,input{font:inherit}button{padding:10px 14px;border:1px solid #7e93ad;border-radius:8px;background:white;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #126cbb}button[aria-pressed=true]{background:#195c91;color:white}fieldset{border:0;padding:0}label{display:block;margin:9px 0}#ecg{width:100%;height:auto;background:#fcfcfd;border:1px solid #dde2e9;border-radius:8px}#cursor{stroke:#007c66;stroke-width:2;stroke-dasharray:5 4}#phase{font-weight:700}small{color:#46566a}.controls{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <h1>Hartdoorsnede — interactieve ontwerpstudie</h1>
-<p class="note"><strong>Niet publiceren als lesmateriaal.</strong> De SVG is nog niet anatomisch gevalideerd. Deze preview demonstreert de afzonderlijke lagen, een gezamenlijke tijdlijn en het verschil tussen elektrische en mechanische gebeurtenissen. De kleppen krijgen voorlopig alleen een kleurindicatie; de holtes ondergaan een vereenvoudigde schaaltransformatie.</p>
+<p class="note"><strong>Niet publiceren als lesmateriaal.</strong> De SVG is nog niet anatomisch gevalideerd. Deze preview demonstreert de afzonderlijke lagen, een gezamenlijke tijdlijn en het verschil tussen elektrische en mechanische gebeurtenissen. De klepbladen roteren nu afzonderlijk, maar hun beweging is nog niet anatomisch gevalideerd; de holtes ondergaan een vereenvoudigde schaaltransformatie.</p>
 <main><section class="panel"><div id="heart" role="img" aria-label="Schematisch hartmodel"></div><fieldset><legend><strong>Toon onderdelen</strong></legend><div id="layers"></div></fieldset></section>
 <section class="panel"><h2>Hartslag en ECG</h2><div class="controls"><button id="play" aria-pressed="false">Afspelen</button><button id="reset">Begin</button></div>
 <label for="time">Tijdpositie: <output id="value">0 ms</output></label><input id="time" type="range" min="0" max="800" step="1" value="0" style="width:100%">
@@ -36,7 +36,11 @@ if(heartSvg){
   const elements=[['rechterboezem',atrial,315,315],['linkerboezem',atrial,618,315],['rechterkamer',ventricular,370,490],['linkerkamer',ventricular,600,490]];
   elements.forEach(([id,on,cx,cy])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;const scale=on?(atrial?0.965:0.94):1;el.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`)});
   const valveStates=[['tricuspidalis',ms<300||ms>=685],['mitralis',ms<300||ms>=685],['pulmonalisklep',ventricular&&ms>=385],['aortaklep',ventricular&&ms>=385]];
-  valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#126f53':'#76243b';el.style.strokeWidth=open?'5':'4';el.style.opacity=open?'0.7':'1';});
+  valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#13664c':'#763f43';el.style.strokeWidth=open?'3':'4';el.setAttribute('data-state',open?'open':'closed');
+    const blades=[...el.querySelectorAll('path')];
+    const pivots={tricuspidalis:[[310,375],[365,375]],mitralis:[[585,375],[644,375]],pulmonalisklep:[[400,369],[420,369]],aortaklep:[[559,352],[581,352]]};
+    blades.forEach((blade,i)=>{const [cx,cy]=pivots[id][i];const angle=open?(i===0?-16:16):0;blade.setAttribute('transform',`rotate(${angle} ${cx} ${cy})`)});
+  });
   const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=(ms>=300&&ms<385)||(ms>=585&&ms<685)?'0.25':'1';
 }
 document.querySelector('#event').textContent=ms>=60&&ms<130?'P-top: elektrische activatie boezems':ms>=295&&ms<380?'QRS: elektrische activatie kamers':ms>=590&&ms<710?'T-top: elektrische repolarisatie kamers':'Mechanische gebeurtenis volgt op elektrische activatie; schematische timing';
