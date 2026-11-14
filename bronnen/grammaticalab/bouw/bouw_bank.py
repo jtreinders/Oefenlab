@@ -103,7 +103,7 @@ def compact(r, topics, nagekeken):
         if 'e' not in rec['p']:
             topics = topics - {'zn'}
     for j, t in enumerate(toks):
-        if t[1] == 'ww' and j + 1 not in r['wg'] and (j == 0 or toks[j - 1][0].lower() not in NOEM):
+        if t[1] == 'ww' and r['wg'] and j + 1 not in r['wg'] and (j == 0 or toks[j - 1][0].lower() not in NOEM):
             topics = topics - {'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn'}   # werkwoord buiten het gezegde: antwoorden kloppen niet
             break
     for j in range(1, len(toks)):
