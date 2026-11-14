@@ -1,0 +1,532 @@
+{
+ "cellen": {
+  "bn|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 190,
+   "ongezien": 684,
+   "totaal": 874,
+   "twijfel": 6
+  },
+  "bn|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 169,
+   "ongezien": 321,
+   "totaal": 490,
+   "twijfel": 4
+  },
+  "bn|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 203,
+   "ongezien": 252,
+   "totaal": 455,
+   "twijfel": 9
+  },
+  "lv|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 354,
+   "ongezien": 1843,
+   "totaal": 2197,
+   "twijfel": 10
+  },
+  "lv|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 462,
+   "ongezien": 2994,
+   "totaal": 3456,
+   "twijfel": 34
+  },
+  "lv|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 356,
+   "ongezien": 1057,
+   "totaal": 1413,
+   "twijfel": 27
+  },
+  "lw|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 353,
+   "ongezien": 1013,
+   "totaal": 1366,
+   "twijfel": 12
+  },
+  "lw|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 353,
+   "ongezien": 784,
+   "totaal": 1137,
+   "twijfel": 12
+  },
+  "lw|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 289,
+   "ongezien": 1271,
+   "totaal": 1560,
+   "twijfel": 77
+  },
+  "mv|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 160,
+   "ongezien": 68,
+   "totaal": 228,
+   "twijfel": 0
+  },
+  "mv|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 446,
+   "ongezien": 2833,
+   "totaal": 3279,
+   "twijfel": 19
+  },
+  "mv|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 311,
+   "ongezien": 960,
+   "totaal": 1271,
+   "twijfel": 16
+  },
+  "og|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 453,
+   "ongezien": 3722,
+   "totaal": 4175,
+   "twijfel": 42
+  },
+  "og|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 498,
+   "ongezien": 3208,
+   "totaal": 3706,
+   "twijfel": 43
+  },
+  "og|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 415,
+   "ongezien": 1315,
+   "totaal": 1730,
+   "twijfel": 43
+  },
+  "pv|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 477,
+   "ongezien": 4481,
+   "totaal": 4958,
+   "twijfel": 50
+  },
+  "pv|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 569,
+   "ongezien": 4448,
+   "totaal": 5017,
+   "twijfel": 65
+  },
+  "pv|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 498,
+   "ongezien": 3318,
+   "totaal": 3816,
+   "twijfel": 107
+  },
+  "vn|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 435,
+   "ongezien": 3362,
+   "totaal": 3797,
+   "twijfel": 41
+  },
+  "vn|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 454,
+   "ongezien": 3137,
+   "totaal": 3591,
+   "twijfel": 32
+  },
+  "vn|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 396,
+   "ongezien": 2187,
+   "totaal": 2583,
+   "twijfel": 68
+  },
+  "wg|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 455,
+   "ongezien": 3824,
+   "totaal": 4279,
+   "twijfel": 49
+  },
+  "wg|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 506,
+   "ongezien": 3330,
+   "totaal": 3836,
+   "twijfel": 48
+  },
+  "wg|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 430,
+   "ongezien": 1565,
+   "totaal": 1995,
+   "twijfel": 61
+  },
+  "zn|1F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 413,
+   "ongezien": 1909,
+   "totaal": 2322,
+   "twijfel": 14
+  },
+  "zn|2F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 448,
+   "ongezien": 1828,
+   "totaal": 2276,
+   "twijfel": 54
+  },
+  "zn|3F": {
+   "hard": 0,
+   "hard_nagekeken": 0,
+   "nagekeken": 338,
+   "ongezien": 1885,
+   "totaal": 2223,
+   "twijfel": 92
+  }
+ },
+ "codes": {
+  "bezittelijk_zonder_zn": {
+   "3F|ongezien": 1
+  },
+  "feestdag_als_eigennaam": {
+   "1F|ongezien": 17,
+   "2F|ongezien": 47,
+   "3F|nagekeken": 1,
+   "3F|ongezien": 12
+  },
+  "lidwoord_niet_lw": {
+   "1F|ongezien": 7,
+   "2F|nagekeken": 1,
+   "2F|ongezien": 5,
+   "3F|nagekeken": 4,
+   "3F|ongezien": 23
+  },
+  "lw_zonder_zn_erachter": {
+   "1F|ongezien": 6,
+   "2F|ongezien": 6,
+   "3F|nagekeken": 2,
+   "3F|ongezien": 57
+  },
+  "naam_aan_zinsbegin_als_soortnaam": {
+   "1F|nagekeken": 1,
+   "1F|ongezien": 1,
+   "2F|nagekeken": 1,
+   "2F|ongezien": 1,
+   "3F|ongezien": 7
+  },
+  "naam_in_lw_bn_route_zonder_zn": {
+   "1F|nagekeken": 24,
+   "1F|ongezien": 281,
+   "3F|ongezien": 4
+  },
+  "opdracht_pv_vooraan": {
+   "2F|nagekeken": 12,
+   "2F|ongezien": 111,
+   "3F|nagekeken": 6,
+   "3F|ongezien": 18
+  },
+  "taalnaam_als_eigennaam": {
+   "1F|nagekeken": 2,
+   "1F|ongezien": 16,
+   "2F|ongezien": 6,
+   "3F|nagekeken": 2,
+   "3F|ongezien": 5
+  }
+ },
+ "dubbele_zinnen": 28,
+ "nagekeken": {
+  "1F": 478,
+  "2F": 569,
+  "3F": 498
+ },
+ "totaal": {
+  "1F": 4959,
+  "2F": 5039,
+  "3F": 3901
+ },
+ "voorbeelden": {
+  "bezittelijk_zonder_zn": [
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "3F",
+    "zin": "Op zijn zevende leerde Prince zichzelf piano spelen op de door zijn vader achtergelaten piano ."
+   }
+  ],
+  "feestdag_als_eigennaam": [
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik ga naar Australië voor Kerstmis ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik hou echt van Kerstmis ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik hou eigenlijk van Kerstmis ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik hou van Kerstmis ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": true,
+    "niveau": "3F",
+    "zin": "Ik ga nog steeds elk jaar met Kerstmis naar Australië ."
+   }
+  ],
+  "lidwoord_niet_lw": [
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Een van hen ging naar binnen ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Hij heeft er ook een ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik neem er een ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik zag er een ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": true,
+    "niveau": "2F",
+    "zin": "Kun je mij een van deze geven ?"
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": true,
+    "niveau": "3F",
+    "zin": "Een van de verantwoordelijke mannen had zich verslapen ."
+   }
+  ],
+  "lw_zonder_zn_erachter": [
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Hij vond het een zeer saai onderwerp ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik geloof in het goede van mensen ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik had een nogal drukke dag vandaag ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik heb een zeer mooie hond ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": true,
+    "niveau": "3F",
+    "zin": "In dit café heb ik mijn vrouw voor het eerst ontmoet ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": true,
+    "niveau": "3F",
+    "zin": "Kun je me een voorbeeld geven van een dubbele standaard ."
+   }
+  ],
+  "naam_aan_zinsbegin_als_soortnaam": [
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Eekhoorns leren snel ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": true,
+    "niveau": "1F",
+    "zin": "Mevrouw Klein geeft elke vrijdag een test ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": false,
+    "niveau": "2F",
+    "zin": "Dames gaan voor ."
+   },
+   {
+    "ernst": "vermoed",
+    "nagekeken": true,
+    "niveau": "2F",
+    "zin": "Schildpadden kunnen een hoge leeftijd bereiken ."
+   }
+  ],
+  "naam_in_lw_bn_route_zonder_zn": [
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Antwerpen heeft een lange geschiedenis ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Azië heeft veel landelijke dorpen ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Bill gaat vaak naar het park ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Bill heeft veel originele ideeën ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": true,
+    "niveau": "1F",
+    "zin": "Ik bezocht Parijs een lange tijd geleden ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": true,
+    "niveau": "1F",
+    "zin": "Ik gaf Sarah de appel ."
+   }
+  ],
+  "opdracht_pv_vooraan": [
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "2F",
+    "zin": "Gaat u verder !"
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "2F",
+    "zin": "Ga jij maar ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "2F",
+    "zin": "Ga jij maar eerst ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": false,
+    "niveau": "2F",
+    "zin": "Gebruik ze allemaal ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": true,
+    "niveau": "2F",
+    "zin": "Had ik maar een auto ."
+   },
+   {
+    "ernst": "info",
+    "nagekeken": true,
+    "niveau": "2F",
+    "zin": "Had ik maar meer vrije tijd !"
+   }
+  ],
+  "taalnaam_als_eigennaam": [
+   {
+    "ernst": "twijfel",
+    "nagekeken": true,
+    "niveau": "1F",
+    "zin": "Hij kent Frans en natuurlijk ook Engels ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik gaf graag Frans ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik geef Frans ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": false,
+    "niveau": "1F",
+    "zin": "Ik heb het niet voor Engels ."
+   },
+   {
+    "ernst": "twijfel",
+    "nagekeken": true,
+    "niveau": "1F",
+    "zin": "Ik vind Frans een moeilijke taal ."
+   }
+  ]
+ }
+}
