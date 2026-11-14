@@ -44,3 +44,10 @@ Anatomische beoordeling, correctie van deze vectorbasis en daarna pas een lossta
 10. Controle in browser op desktop en mobiel, met toetsenbordbediening en `prefers-reduced-motion`.
 
 **Blokkerend:** punten 1–7 zijn nog niet aangetoond; concept niet mergen of publiceren als lesmateriaal.
+
+## Visuele correctieronde — uitstroomkanalen
+- `rechterkamer-uitstroom`: blauw kanaal vanuit de rechterkamer richting pulmonalisklep.
+- `linkerkamer-uitstroom`: rood kanaal vanuit de linkerkamer richting aortaklep.
+- Beide liggen in een afzonderlijke schakelbare laag `uitstroombanen`.
+- **Nog niet gevalideerd:** de ruimtelijke projectie van de aortawortel, de kruising van de grote vaten en de exacte oorsprong van beide uitstroomkanalen. Dit is een schematische verbetering, geen medisch geverifieerde anatomische tekening.
+- De geautomatiseerde test controleert aanwezigheid en structuur, niet of getekende paden anatomisch aansluiten. Visuele review blijft verplicht.
