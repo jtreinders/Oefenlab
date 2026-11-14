@@ -19,7 +19,7 @@
 <script src="./hart-anatomie.js"></script>
 <script>
 'use strict';
-const groups=[['bloedvaten','Bloedvaten'],['hartwand','Hartwand'],['holtes','Hartruimten'],['instroombanen','Instroomkanalen (concept)'],['vaatopeningen','Vaatopeningen met diepte'],['uitstroombanen','Uitstroomkanalen (concept)'],['kleppen','Kleppen'],['peesdraden','Peesdraden'],['papillairspieren','Papillaire spieren'],['stromingspijlen','Stromingspijlen'],['labels','Labels']];
+const groups=[['bloedvaten','Bloedvaten'],['hartwand','Hartwand'],['holtes','Hartruimten'],['instroombanen','Instroomkanalen (concept)'],['vaatopeningen','Vaatopeningen met diepte'],['uitstroombanen','Uitstroomkanalen (concept)'],['slagaderopeningen','Slagaderopeningen met diepte'],['kleppen','Kleppen'],['peesdraden','Peesdraden'],['papillairspieren','Papillaire spieren'],['stromingspijlen','Stromingspijlen'],['labels','Labels']];
 const host=document.querySelector('#heart'), layers=document.querySelector('#layers');
 const routeSelect=document.querySelector('#route'),routeDetail=document.querySelector('#route-detail');
 HartAnatomie.edges.forEach((e,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=e.van+' → '+e.naar;routeSelect.append(opt)});
