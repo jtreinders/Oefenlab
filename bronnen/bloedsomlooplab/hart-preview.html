@@ -29,6 +29,8 @@ fetch('./concept-hartdoorsnede.svg').then(r=>{if(!r.ok)throw Error('SVG niet bes
 let heartSvg=null;
 const slider=document.querySelector('#time'),play=document.querySelector('#play'),cursor=document.querySelector('#cursor');
 let ms=0,running=false,last=null,raf=null;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(reducedMotion.matches){play.disabled=true;play.title='Automatisch afspelen uitgeschakeld wegens verminderde beweging';play.textContent='Afspelen uitgeschakeld';}
 function update(v){ms=Number(v);slider.value=String(ms);document.querySelector('#value').textContent=ms+' ms';const x=10+420*ms/800;cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
 const state=HartCyclus.toestand(ms);const phase=state.fase;
 document.querySelector('#phase').textContent=phase;
@@ -48,7 +50,8 @@ document.querySelector('#event').textContent=state.elektrisch;
 }
 function stop(){running=false;play.textContent='Afspelen';play.setAttribute('aria-pressed','false');if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null}
 function tick(t){if(!running)return;if(last!==null)update((ms+t-last)%800);last=t;raf=requestAnimationFrame(tick)}
-play.addEventListener('click',()=>{if(running){stop();return}running=true;play.textContent='Pauzeren';play.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)});
+play.addEventListener('click',()=>{if(reducedMotion.matches)return;if(running){stop();return}running=true;play.textContent='Pauzeren';play.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick)});
+reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){stop();play.disabled=true;play.textContent='Afspelen uitgeschakeld'}else{play.disabled=false;play.textContent='Afspelen'}});
 document.querySelector('#reset').addEventListener('click',()=>{stop();update(0)});
 slider.addEventListener('input',()=>{stop();update(slider.value)});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});update(0);
 </script></body></html>
