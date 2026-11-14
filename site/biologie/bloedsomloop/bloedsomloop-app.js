@@ -383,7 +383,7 @@ var hartLab = (function () {
   };
   function start() {
     if (api) { if (api.speler && !api.speler.speelt() && !TK.MINDER) {} return; }
-    var fig = F.hart({cyclus: true, namen: $('#h-namen').checked, bpm: function () { return bpm; }, traag: function () { return bpm > 0 ? 70 / Math.min(bpm, 70) * 3 / 1 : 1; },
+    var fig = F.hart({cyclus: true, letters: niv === 'vwo', namen: $('#h-namen').checked, bpm: function () { return bpm; }, traag: function () { return bpm > 0 ? 70 / Math.min(bpm, 70) * 3 / 1 : 1; },
       opFase: function (f) { $('#h-fase').textContent = {A: 'Fase A: de boezems trekken samen', B: 'Fase B: de kamers trekken samen', C: 'Fase C: het hart ontspant'}[f]; $('#h-fasetekst').innerHTML = FT[f]; }});
     doos.innerHTML = TK.uniek(fig.svg); fig.start(doos); api = doos._hart;
     api.speler.knop.hidden = true;
@@ -392,6 +392,7 @@ var hartLab = (function () {
     zetBpm(bpm);
   }
   function zetKnop() { $('#h-speel').textContent = api && api.speler.speelt() ? 'Pauze' : 'Afspelen'; }
+  opNiveau.push(function () { var e = $('#h-fig .hv-ecg'); if (e) e.classList.toggle('letters', niv === 'vwo'); });   // P, QRS en T alleen bij vwo
   $('#h-speel').addEventListener('click', function () { if (!api) return; if (api.speler.speelt()) api.speler.pauze(); else api.speler.speel(); zetKnop(); });
   $('#h-stap').addEventListener('click', function () {
     if (!api) return; api.speler.pauze(); zetKnop();

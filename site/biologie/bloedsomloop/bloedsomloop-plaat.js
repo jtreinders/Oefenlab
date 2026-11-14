@@ -68,7 +68,7 @@ function volgt(niv) {
 }
 
 /* ---------- maten ---------- */
-var XA = 490, XV = 110, OX1 = 230, OX2 = 370;
+var XA = 490, XV = 110, OX1 = 230, OX2 = 370, XP = 270;   // XP: de poortader
 /* schematisch hart: vier vakken, boezems boven, kamers onder, het tussenschot in het midden */
 var RB = [190, 236, 300, 296], LB = [300, 236, 410, 296], RK = [190, 296, 300, 356], LK = [300, 296, 410, 356];
 var XL = 160, YL = 336, XR = 440;  // de longslagader gaat links langs het hart omhoog, de longader komt rechts omlaag
@@ -147,9 +147,12 @@ function pts(id, vorige, niv, spoor) {
     case 'aorta':
       var a0 = E ? [HP().aok, [HP().aok[0], YB], [XA, YB]] : [[LK[2], 330], [XA, 330]];
       return rond(niv === 'bb' ? a0.concat([[XA, 465 + dy()], [OX2, 465 + dy()]]) : a0);
-    case 'poortader':     return [[270, DB[1]], [270, yl + 23]];
-    case 'darm':          var h = haarvat(DB, spoor); return h.slice(0, 5).concat([[270, DB[1]]]);
-    case 'lever':         return vorige && Math.abs(vorige[0] - 270) < 3 ? [[270, yl + 23], [250, yl + 7], [OX1, yl]] : haarvat(orgaanBox('lever'), spoor);
+    case 'poortader':     return [[XP, DB[1]], [XP, yl + 23]];
+    case 'darm':          var h = haarvat(DB, spoor); return h.slice(0, 6).concat([[DB[0] + 12, yd - 12], [XP, DB[1]]]);
+    case 'lever':
+      /* bloed uit de poortader komt onderin de lever binnen, bij het onderste haarvat, en gaat dan naar de leverader */
+      if (vorige && Math.abs(vorige[0] - XP) < 3) { var LV = orgaanBox('lever'), ys = strengY(LV, 2); return [[XP, yl + 23], [XP, ys], [OX1 + 22, ys - 4], [OX1 + 10, yl], [OX1, yl]]; }
+      return haarvat(orgaanBox('lever'), spoor);
     case 'hoofdader':     return rond(E ? [[OX1, 60], [XV, 60], [XV, 232], [HP().bha[0], 232], HP().bha] : [[OX1, 60], [XV, 60], [XV, YHO], [RB[0], YHO]]);
     case 'hoofdslagader': return rond([[XA, YA()], [XA, 60], [OX2, 60]]);
     case 'holle-ader':
@@ -179,7 +182,11 @@ function orgaan(id, r, rechtsLinks) {
   var x1 = r[0], y1 = r[1], x2 = r[2], y2 = r[3], y = (y1 + y2) / 2, rl = rechtsLinks !== false, k = rl ? 'pl-grad-rl' : 'pl-grad-lr', net = '';
   var xa = x1 + 10, xb = x2 - 10;
   // het stukje bloedvat het orgaan in en uit (in elk orgaan zit het zuurstofarme bloed links, het zuurstofrijke rechts)
-  net += '<path class="pl-net stam" stroke="var(--arm)" d="M' + x1 + ' ' + y + ' H' + xa + '"/><path class="pl-net stam" stroke="var(--rijk)" d="M' + xb + ' ' + y + ' H' + x2 + '"/>';
+  var dik = id === 'longen' || id === 'lichaam' ? ' groot' : '';
+  if (id === 'darm') net += '<path class="pl-net stam" stroke="var(--arm)" d="M' + xa + ' ' + y + ' C' + xa + ' ' + (y - 9) + ' ' + XP + ' ' + (y - 9) + ' ' + XP + ' ' + y1 + '"/>';   // de darm loost in de poortader, niet in de holle ader
+  else net += '<path class="pl-net stam' + dik + '" stroke="var(--arm)" d="M' + x1 + ' ' + y + ' H' + xa + '"/>';
+  if (id === 'lever') net += '<path class="pl-net stam" stroke="var(--arm)" d="M' + XP + ' ' + y2 + ' V' + strengY(r, 2) + '"/>';   // hier komt de poortader binnen
+  net += '<path class="pl-net stam' + dik + '" stroke="var(--rijk)" d="M' + xb + ' ' + y + ' H' + x2 + '"/>';
   for (var i = 0; i < 3; i++) {
     var yy = strengY(r, i);
     net += '<path class="pl-net" stroke="url(#' + k + ')" d="M' + xa + ' ' + y + ' Q' + (xa + 12) + ' ' + yy + ' ' + (xa + 30) + ' ' + yy + ' H' + (xb - 30) + ' Q' + (xb - 12) + ' ' + yy + ' ' + xb + ' ' + y + '"/>';
@@ -197,10 +204,10 @@ function kamer(id, r) {
 }
 function hart() {
   var s = '<clipPath id="pl-hartvorm"><rect x="' + RB[0] + '" y="' + RB[1] + '" width="' + (LB[2] - RB[0]) + '" height="' + (RK[3] - RB[1]) + '" rx="16"/></clipPath>';
-  s += '<g class="pl-hart"><g clip-path="url(#pl-hartvorm)">' + kamer('rechterboezem', RB) + kamer('linkerboezem', LB) + kamer('rechterkamer', RK) + kamer('linkerkamer', LK) + '</g>';
+  s += '<g class="pl-hart"><g clip-path="url(#pl-hartvorm)">' + kamer('rechterboezem', RB) + kamer('linkerboezem', LB) + kamer('rechterkamer', RK) + kamer('linkerkamer', LK) +
+    '<path class="pl-hartlijn wand" d="M' + LK[2] + ' ' + LK[1] + ' V' + LK[3] + ' H300"/></g>';   // dikke wand van de linkerkamer, binnen de hartvorm
   s += '<path class="pl-hartlijn" d="M' + RB[0] + ' ' + RB[3] + ' H' + LB[2] + '"/>';           // tussen boezems en kamers: de hartkleppen
   s += '<path class="pl-hartlijn dik" d="M300 ' + RB[1] + ' V' + RK[3] + '"/>';                     // tussenschot
-  s += '<path class="pl-hartlijn wand" d="M' + LK[2] + ' ' + (LK[1] + 4) + ' V' + (LK[3] - 14) + ' Q' + LK[2] + ' ' + LK[3] + ' ' + (LK[2] - 14) + ' ' + LK[3] + ' H304"/>'; // dikke wand linkerkamer
   s += '<rect class="pl-hartrand" x="' + RB[0] + '" y="' + RB[1] + '" width="' + (LB[2] - RB[0]) + '" height="' + (RK[3] - RB[1]) + '" rx="16"/></g>';
   return s;
 }
@@ -277,7 +284,7 @@ function svg(opt) {
   if (niv === 'bb') s += orgaan('lichaam', orgaanBox('lichaam'));
   else s += orgaan('lever', orgaanBox('lever')) + orgaan('darm', darmBox()) + orgaan('nieren', orgaanBox('nieren')) + orgaan('benen', orgaanBox('benen'));
   // hart
-  s += E ? hartEcht() : hart();
+  if (E) s += hartEcht();
   s += '<text class="pl-klein pl-hartnaam" x="' + (E ? hp(372, 0)[0] : 300) + '" y="' + (E ? hp(0, 500)[1] : 376) + '" text-anchor="middle">hart</text>';
   // slagaders
   var onder = 713 + s0, yl = 433 + s0, yd = 523 + s0, yn = 613 + s0, DB = darmBox();
@@ -289,7 +296,7 @@ function svg(opt) {
   }
   // aders
   if (niv === 'tl') s += vat('hoofdader', P(pts('hoofdader', null, niv)));
-  if (niv !== 'bb') s += vat('leverader', 'M' + OX1 + ' ' + yl + ' H' + XV) + vat('nierader', 'M' + OX1 + ' ' + yn + ' H' + XV) + vat('beenader', 'M' + OX1 + ' ' + onder + ' H' + XV) + vat('poortader', 'M270 ' + DB[1] + ' V' + (yl + 23));
+  if (niv !== 'bb') s += vat('leverader', 'M' + OX1 + ' ' + yl + ' H' + XV) + vat('nierader', 'M' + OX1 + ' ' + yn + ' H' + XV) + vat('beenader', 'M' + OX1 + ' ' + onder + ' H' + XV) + vat('poortader', 'M' + XP + ' ' + DB[1] + ' V' + (yl + 23));
   s += vat('holle-ader', P(pts('holle-ader', null, niv)));
   var la = P(pts('longader', null, niv)), ls = P(pts('longslagader', null, niv));
   if (E) {
@@ -297,7 +304,7 @@ function svg(opt) {
     s += vat('longslagader', ls) + '<path class="pl-brug" d="M' + XR + ' ' + (YB - 16) + ' V' + (YB + 16) + '"/>' + vat('longader', la) + kleppenEcht();
   } else {
     // vier vakken: de longslagader kruist de aders naar de rechterboezem (wit randje, als een brug)
-    s += vat('longader', la) + '<path class="pl-brug" d="M' + XL + ' ' + (YHA + 16) + ' V' + ((niv === 'tl' ? YHO : YHA) - 16) + '"/>' + vat('longslagader', ls);
+    s += vat('longader', la) + '<path class="pl-brug" d="M' + XL + ' ' + (YHA + 16) + ' V' + ((niv === 'tl' ? YHO : YHA) - 16) + '"/>' + vat('longslagader', ls) + hart();
   }
   // namen en nummers
   var nm = '', nr = '', LBL = labels(niv);
