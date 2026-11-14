@@ -5,6 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const svg=fs.readFileSync(path.join(__dirname,'concept-hartdoorsnede.svg'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'hart-preview.html'),'utf8');
+const {toestand,PERIOD}=require('./hart-cyclus.js');
 const groups=['bloedvaten','hartwand','holtes','kleppen','peesdraden','papillairspieren','stromingspijlen','labels'];
 const vessels=['bovenste-holle-ader','onderste-holle-ader','aorta','longslagader','longaders'];
 const cavities=['rechterboezem','rechterkamer','linkerboezem','linkerkamer'];
@@ -19,6 +20,18 @@ assert.equal((svg.match(/marker-end="url\(#arrow-(?:blue|red)\)"/g)||[]).length,
 for(const id of [...groups,...cavities,...valves])assert.ok(html.includes(id),'Preview mist '+id);
 for(const label of ['P-top','QRS','T-top','Boezemsystole','Isovolumetrische kamercontractie','Kameruitdrijving','Isovolumetrische kamerrelaxatie'])assert.ok(html.includes(label),'Tijdlijn mist '+label);
 assert.ok(html.includes('blade.setAttribute'),'Klepbladen moeten afzonderlijk kunnen bewegen');
-assert.ok(html.includes('ms<300||ms>=685'),'AV-kleppen moeten dicht blijven tijdens isovolumetrische ontspanning');
+assert.ok(html.includes('HartCyclus.toestand(ms)'),'Preview moet gedeelde fysiologische tijdlijn gebruiken');
+assert.equal(PERIOD,800);
+for(let t=0;t<PERIOD;t++){
+ const x=toestand(t);
+ assert.equal(x.avOpen&&x.slagaderOpen,false,'AV- en slagaderkleppen mogen nooit tegelijk openstaan: '+t);
+ if(x.isovolumetrischContractie||x.isovolumetrischRelaxatie){
+  assert.equal(x.avOpen,false,'AV-kleppen dicht in isovolumetrische fase: '+t);
+  assert.equal(x.slagaderOpen,false,'Slagaderkleppen dicht in isovolumetrische fase: '+t);
+ }
+ assert.equal(x.slagaderOpen,x.uitdrijving,'Uitdrijving vereist open slagaderkleppen: '+t);
+}
+assert.equal(toestand(800).fase,toestand(0).fase);
+assert.throws(()=>toestand(NaN),TypeError);
 assert.ok(!html.includes('innerHTML'),'Geen ongecontroleerde HTML-injectie');
 console.log('Hartconcept: SVG-structuur, pijlen, lagen en tijdlijn: OK');
