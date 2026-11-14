@@ -55,7 +55,7 @@ if(heartSvg){
   const valveStates=[['tricuspidalis',state.avOpen],['mitralis',state.avOpen],['pulmonalisklep',state.slagaderOpen],['aortaklep',state.slagaderOpen]];
   valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#13664c':'#763f43';el.style.strokeWidth=open?'3':'4';el.setAttribute('data-state',open?'open':'closed');
     const blades=[...el.querySelectorAll('path')];
-    const pivots={tricuspidalis:[[310,375],[365,375]],mitralis:[[585,375],[644,375]],pulmonalisklep:[[400,369],[420,369]],aortaklep:[[559,352],[581,352]]};
+    const pivots={tricuspidalis:[[310,381],[353,381]],mitralis:[[586,381],[631,381]],pulmonalisklep:[[400,369],[420,369]],aortaklep:[[559,352],[581,352]]};
     blades.forEach((blade,i)=>{const [cx,cy]=pivots[id][i];const angle=open?(i===0?-16:16):0;blade.setAttribute('transform',`rotate(${angle} ${cx} ${cy})`)});
   });
   const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=state.isovolumetrischContractie||state.isovolumetrischRelaxatie?'0.25':'1';
