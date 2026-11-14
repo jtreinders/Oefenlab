@@ -28,7 +28,7 @@ fetch('./concept-hartdoorsnede.svg').then(r=>{if(!r.ok)throw Error('SVG niet bes
 const slider=document.querySelector('#time'),play=document.querySelector('#play'),cursor=document.querySelector('#cursor');
 let ms=0,running=false,last=null,raf=null;
 function update(v){ms=Number(v);slider.value=String(ms);document.querySelector('#value').textContent=ms+' ms';const x=10+420*ms/800;cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
-const phase=ms<110?'Algemene diastole':ms<225?'Boezemsystole':ms<310?'Isovolumetrische kamercontractie':ms<525?'Kameruitdrijving':ms<625?'Isovolumetrische kamerrelaxatie':'Algemene diastole';
+const phase=ms<130?'Algemene diastole':ms<300?'Boezemsystole':ms<385?'Isovolumetrische kamercontractie':ms<585?'Kameruitdrijving':ms<685?'Isovolumetrische kamerrelaxatie':'Algemene diastole';
 document.querySelector('#phase').textContent=phase;
 document.querySelector('#event').textContent=ms>=60&&ms<130?'P-top: elektrische activatie boezems':ms>=295&&ms<380?'QRS: elektrische activatie kamers':ms>=590&&ms<710?'T-top: elektrische repolarisatie kamers':'Mechanische gebeurtenis volgt op elektrische activatie; schematische timing';
 }
