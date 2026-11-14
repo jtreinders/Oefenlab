@@ -17,6 +17,12 @@
 <path id="linkerboezem" d="M562 271 Q616 226 669 274 Q695 304 676 369 L556 370 Q538 312 562 271Z" fill="url(#red)"/>
 <path id="linkerkamer" d="M544 399 Q608 383 671 398 Q670 537 529 637 Q515 518 544 399Z" fill="url(#red)"/>
 </g>
+<g id="instroombanen" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- Overgangen worden vóór de hartholten getekend om schijnbaar losliggende vaten te vermijden. -->
+<path id="bovenste-holle-ader-instroom" d="M278 256 Q281 270 304 289" stroke="#397eaf" stroke-width="29"/>
+<path id="onderste-holle-ader-instroom" d="M270 388 Q269 365 294 345" stroke="#397eaf" stroke-width="27"/>
+<path id="longaders-instroom" d="M685 303 Q664 306 648 315 M685 350 Q668 349 652 339" stroke="#cb4852" stroke-width="18"/>
+</g>
 <g id="uitstroombanen" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <!-- Schematische uitstroomkanalen, geen anatomisch exacte driedimensionale projectie. -->
 <path id="rechterkamer-uitstroom" d="M431 425 Q437 397 414 371" stroke="#3278b0" stroke-width="19"/>
