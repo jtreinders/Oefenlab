@@ -1,8 +1,14 @@
+# Gebruik: build_vf.py [uitvoermap]   bouwt naar de uitvoermap (standaard out/site/)
+#          build_vf.py --check [sitemap]  schrijft niets; vergelijkt de bouw bytegewijs met
+#                                         site/ (of de opgegeven sitemap) en geeft 1 bij afwijking
 import json,os,re,shutil,sys
 SRC=os.path.dirname(os.path.abspath(__file__))+'/'
-ROOT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else SRC+'out/site')+'/'
+args=[a for a in sys.argv[1:] if a!='--check']
+CHECK='--check' in sys.argv[1:]
+if CHECK: ROOT=os.path.abspath(args[0] if args else SRC+'../../site')+'/'
+else: ROOT=os.path.abspath(args[0] if args else SRC+'out/site')+'/'
 OUT=ROOT+'wiskunde/vlakke-figuren/'
-os.makedirs(OUT,exist_ok=True)
+BOUW={}  # relatief pad onder ROOT -> bytes
 def rd(f): return open(SRC+f).read()
 css=rd('base.css')+rd('extra.css')+rd('fig.css')
 lib=rd('lib.js')+rd('fig.js')+rd('tools.js')+rd('shapes.js')+rd('vf1.js')+rd('vf2.js')+rd('vf3.js')+rd('vf4.js')
@@ -106,12 +112,24 @@ var SITE={NAV}, THIS='{p['id']}';
 </body>
 </html>
 '''
-for p in SITE: open(OUT+p['f'],'w').write(page(p))
+for p in SITE: BOUW['wiskunde/vlakke-figuren/'+p['f']]=page(p).encode('utf-8')
 meta=[dict(f=p['f'],t=p['t'],k=p['k'],id=p['id'],lv=p['lv'],extra=False,parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
 idx=rd('index_vf.tpl').replace('/*CSS*/',css).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
-open(OUT+'index.html','w').write(idx)
-# lokaal testen: gedeelde bestanden
-os.makedirs(ROOT+'gedeeld',exist_ok=True)
-print('ok',len(SITE))
-
-shutil.copy(SRC+'koershoekmeter-instrument.js',ROOT+'wiskunde/koershoekmeter-instrument.js')
+BOUW['wiskunde/vlakke-figuren/index.html']=idx.encode('utf-8')
+BOUW['wiskunde/koershoekmeter-instrument.js']=open(SRC+'koershoekmeter-instrument.js','rb').read()
+# Niet gegenereerd en dus niet gecontroleerd: wiskunde/vlakke-figuren/info.html (handmatig beheerd).
+if CHECK:
+    fout=[]
+    for rel,data in sorted(BOUW.items()):
+        try: cur=open(ROOT+rel,'rb').read()
+        except OSError: fout.append('ontbreekt: '+rel); continue
+        if cur!=data: fout.append('wijkt af: '+rel)
+    if fout:
+        print('\n'.join(fout)); print('Vlakke figuren: bron en output komen niet overeen'); sys.exit(1)
+    print('ok: %d bestanden bytegelijk aan de bron'%len(BOUW))
+else:
+    for rel,data in BOUW.items():
+        os.makedirs(os.path.dirname(ROOT+rel),exist_ok=True)
+        open(ROOT+rel,'wb').write(data)
+    os.makedirs(ROOT+'gedeeld',exist_ok=True)
+    print('ok',len(SITE))
