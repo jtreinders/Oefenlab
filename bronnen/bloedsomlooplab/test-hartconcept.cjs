@@ -32,6 +32,28 @@ for(let t=0;t<PERIOD;t++){
  }
  assert.equal(x.slagaderOpen,x.uitdrijving,'Uitdrijving vereist open slagaderkleppen: '+t);
 }
+const boundaries=[
+ [0,'Algemene diastole',true,false],
+ [129,'Algemene diastole',true,false],
+ [130,'Boezemsystole',true,false],
+ [299,'Boezemsystole',true,false],
+ [300,'Isovolumetrische kamercontractie',false,false],
+ [384,'Isovolumetrische kamercontractie',false,false],
+ [385,'Kameruitdrijving',false,true],
+ [584,'Kameruitdrijving',false,true],
+ [585,'Isovolumetrische kamerrelaxatie',false,false],
+ [684,'Isovolumetrische kamerrelaxatie',false,false],
+ [685,'Algemene diastole',true,false],
+ [799,'Algemene diastole',true,false]
+];
+for(const [t,fase,av,arterial] of boundaries){
+ const x=toestand(t);
+ assert.equal(x.fase,fase,'Fasegrens '+t);
+ assert.equal(x.avOpen,av,'AV-klepgrens '+t);
+ assert.equal(x.slagaderOpen,arterial,'Slagaderklepgrens '+t);
+}
+assert.equal(toestand(-1).t,799);
+assert.equal(toestand(1600).t,0);
 assert.equal(toestand(800).fase,toestand(0).fase);
 assert.throws(()=>toestand(NaN),TypeError);
 assert.ok(!html.includes('innerHTML'),'Geen ongecontroleerde HTML-injectie');
