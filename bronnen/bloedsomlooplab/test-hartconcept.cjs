@@ -40,7 +40,7 @@ for(const [van,naar,via,bloed] of expected){
  assert.ok(edges.some(e=>e.van===van&&e.naar===naar&&e.via===via&&e.bloed===bloed),'Onjuiste anatomische route '+van+' → '+naar);
 }
 for(const e of edges){
- for(const id of [e.van,e.naar,e.via,e.kanaal].filter(Boolean))assert.ok(svg.includes('id="'+id+'"'),'Anatomisch knooppunt ontbreekt in SVG: '+id);
+ for(const id of [e.van,e.naar,e.via,e.kanaal,e.pijl].filter(Boolean))assert.ok(svg.includes('id="'+id+'"'),'Anatomisch knooppunt ontbreekt in SVG: '+id);
 }
 const channelMap={
  'bovenste-holle-ader':'bovenste-holle-ader-instroom',
@@ -54,6 +54,9 @@ for(const edge of edges){
  else assert.equal(edge.kanaal,null,'Onverwacht verbindingskanaal voor '+edge.van);
 }
 assert.ok(html.includes('edge.kanaal'),'Preview moet verbindingskanaal markeren');
+assert.ok(html.includes('edge.pijl'),'Preview moet stromingspijl markeren');
+assert.equal(new Set(edges.map(e=>e.pijl)).size,7,'Elke route moet een unieke stromingspijl hebben');
+for(const edge of edges)assert.match(svg,new RegExp('<path id="'+edge.pijl+'"[^>]*marker-end="url\\(#arrow-(?:blue|red)\\)"'),'Pijl moet een zichtbare pijlpunt hebben: '+edge.pijl);
 assert.equal(ingangen('rechterboezem').length,2);
 assert.equal(uitgangen('linkerkamer').length,1);
 for(let t=0;t<PERIOD;t++){
