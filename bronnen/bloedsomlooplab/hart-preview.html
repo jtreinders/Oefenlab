@@ -5,7 +5,7 @@
 :root{font-family:system-ui,sans-serif;color:#182b40;background:#f4f6f9}*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:20px}h1{font-size:1.55rem}.note{background:#fff4db;border-left:5px solid #a66d00;padding:12px}main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px}@media(max-width:740px){main{grid-template-columns:1fr}}.panel{background:white;border:1px solid #ccd4e0;border-radius:12px;padding:14px}#heart{width:100%;aspect-ratio:1000/760;display:block}button,select,input{font:inherit}button{padding:10px 14px;border:1px solid #7e93ad;border-radius:8px;background:white;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #126cbb}button[aria-pressed=true]{background:#195c91;color:white}fieldset{border:0;padding:0}label{display:block;margin:9px 0}#ecg{width:100%;height:auto;background:#fcfcfd;border:1px solid #dde2e9;border-radius:8px}#cursor{stroke:#007c66;stroke-width:2;stroke-dasharray:5 4}#phase{font-weight:700}small{color:#46566a}.controls{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <h1>Hartdoorsnede — interactieve ontwerpstudie</h1>
-<p class="note"><strong>Niet publiceren als lesmateriaal.</strong> De SVG is nog niet anatomisch gevalideerd. Deze preview demonstreert de afzonderlijke lagen, een gezamenlijke tijdlijn en het verschil tussen elektrische en mechanische gebeurtenissen. De hartspier en kleppen bewegen nog niet.</p>
+<p class="note"><strong>Niet publiceren als lesmateriaal.</strong> De SVG is nog niet anatomisch gevalideerd. Deze preview demonstreert de afzonderlijke lagen, een gezamenlijke tijdlijn en het verschil tussen elektrische en mechanische gebeurtenissen. De kleppen krijgen voorlopig alleen een kleurindicatie; de holtes ondergaan een vereenvoudigde schaaltransformatie.</p>
 <main><section class="panel"><div id="heart" role="img" aria-label="Schematisch hartmodel"></div><fieldset><legend><strong>Toon onderdelen</strong></legend><div id="layers"></div></fieldset></section>
 <section class="panel"><h2>Hartslag en ECG</h2><div class="controls"><button id="play" aria-pressed="false">Afspelen</button><button id="reset">Begin</button></div>
 <label for="time">Tijdpositie: <output id="value">0 ms</output></label><input id="time" type="range" min="0" max="800" step="1" value="0" style="width:100%">
@@ -22,14 +22,23 @@ const host=document.querySelector('#heart'), layers=document.querySelector('#lay
 fetch('./concept-hartdoorsnede.svg').then(r=>{if(!r.ok)throw Error('SVG niet beschikbaar');return r.text()}).then(s=>{
  const doc=new DOMParser().parseFromString(s,'image/svg+xml');
  if(doc.querySelector('parsererror'))throw Error('Ongeldige SVG');
- const svg=doc.documentElement;svg.removeAttribute('role');svg.setAttribute('aria-label','Schematische doorsnede, nog niet anatomisch goedgekeurd');host.replaceChildren(document.importNode(svg,true));
+ const svg=doc.documentElement;svg.removeAttribute('role');svg.setAttribute('aria-label','Schematische doorsnede, nog niet anatomisch goedgekeurd');host.replaceChildren(document.importNode(svg,true));heartSvg=host.querySelector('svg');update(ms);
  groups.forEach(([id,label])=>{const el=host.querySelector('#'+id);if(!el)return;const row=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.addEventListener('change',()=>el.style.display=cb.checked?'':'none');row.append(cb,' '+label);layers.append(row)});
 }).catch(e=>host.textContent='SVG kan niet geladen worden. Start de preview via een lokale webserver. '+e.message);
+let heartSvg=null;
 const slider=document.querySelector('#time'),play=document.querySelector('#play'),cursor=document.querySelector('#cursor');
 let ms=0,running=false,last=null,raf=null;
 function update(v){ms=Number(v);slider.value=String(ms);document.querySelector('#value').textContent=ms+' ms';const x=10+420*ms/800;cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
 const phase=ms<130?'Algemene diastole':ms<300?'Boezemsystole':ms<385?'Isovolumetrische kamercontractie':ms<585?'Kameruitdrijving':ms<685?'Isovolumetrische kamerrelaxatie':'Algemene diastole';
 document.querySelector('#phase').textContent=phase;
+if(heartSvg){
+  const atrial=ms>=130&&ms<300,ventricular=ms>=300&&ms<585;
+  const elements=[['rechterboezem',atrial,315,315],['linkerboezem',atrial,618,315],['rechterkamer',ventricular,370,490],['linkerkamer',ventricular,600,490]];
+  elements.forEach(([id,on,cx,cy])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;const scale=on?(atrial?0.965:0.94):1;el.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`)});
+  const valveStates=[['tricuspidalis',!ventricular],['mitralis',!ventricular],['pulmonalisklep',ventricular&&ms>=385],['aortaklep',ventricular&&ms>=385]];
+  valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#126f53':'#76243b';el.style.strokeWidth=open?'5':'4';el.style.opacity=open?'0.7':'1';});
+  const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=(ms>=300&&ms<385)||(ms>=585&&ms<685)?'0.25':'1';
+}
 document.querySelector('#event').textContent=ms>=60&&ms<130?'P-top: elektrische activatie boezems':ms>=295&&ms<380?'QRS: elektrische activatie kamers':ms>=590&&ms<710?'T-top: elektrische repolarisatie kamers':'Mechanische gebeurtenis volgt op elektrische activatie; schematische timing';
 }
 function stop(){running=false;play.textContent='Afspelen';play.setAttribute('aria-pressed','false');if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null}
