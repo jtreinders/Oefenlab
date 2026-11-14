@@ -22,3 +22,6 @@ Het ZIP-bestand staat **niet in deze repository**. De PNG kan niet betrouwbaar a
 
 ## Beperkingen
 De HTML-segmentatie is een klikbare selectieproef, **geen** anatomisch juiste animatie of nauwkeurige uitsnede. De oorspronkelijke labels zitten nog in de PNG. De afbeelding is nog niet anatomisch onafhankelijk gevalideerd.
+
+## Interactieve lokale hartslagproef (14 november 2026)
+Er is een lokaal ZIP-prototype `hart-v3-hartslag-prototype.zip` gemaakt met `hartslag-prototype.html` naast de goedgekeurde PNG. Het bevat een fasegestuurde 800 ms-cyclus, markering van boezems en kamers, indicatie van klepstanden, pauze/afspelen, tijdschuif, snelheidskeuze en selectie van vier hartholten. **Geen** myocardvervorming, fysieke klepbeweging of bloedstroom. Dit ZIP-bestand is nog niet aan GitHub toegevoegd en is niet gepubliceerd. De site blijft ongewijzigd.
