@@ -71,7 +71,7 @@ const arrowDirections={
  'stroom-aorta':'omhoog'
 };
 function pijlDelta(id){
- const escaped=id.replace(/[.*+?^$\u007b\u007d()|[\]\\]/g,'\\assert.equal(new Set(edges.map(e=>e.pijl)).size,7,'Elke route moet een unieke stromingspijl hebben');');
+ const escaped=id; // Route-ID's bevatten uitsluitend vaste letters en koppeltekens.
  const match=svg.match(new RegExp('<path id="'+escaped+'" d="([^"]+)"'));
  assert.ok(match,'Geen pijlpad: '+id);
  const d=match[1];
