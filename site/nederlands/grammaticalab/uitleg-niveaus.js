@@ -1,0 +1,586 @@
+// Grammaticalab — uitleg per niveau (1F, 2F, 3F): twee eigen voorbeelden met ontleding en een controlevraag per onderwerp.
+// Eigen tekst, geen boekcitaten. [[...]] markeert het woord of de woordgroep waar het om gaat.
+// Afkomstig uit de brongeïnformeerde uitleg van PR #420; handmatig onderhouden bron (niet gegenereerd).
+// De niveaus 1F, 2F en 3F beschrijven de opbouw van de uitleg; het zijn geen leerjaren.
+export const NIVEAU_BESCHRIJVING = { '1F': 'Herkennen met een korte zin', '2F': 'Toepassen bij een andere volgorde of vorm', '3F': 'Beredeneren met deelzinnen en uitzonderingen' };
+export const UITLEG_NIVEAUS = {
+ "zn": {
+  "fouten": "Het lidwoord en het bijvoeglijk naamwoord horen bij de woordgroep, maar zijn zelf geen zelfstandig naamwoord.",
+  "let_op": "Niet elk zelfstandig naamwoord heeft een meervoud of lidwoord: denk aan melk en Amsterdam. Een werkwoord kan zelfstandig gebruikt worden: het zwemmen.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De [[hond]] zoekt een [[bal]].",
+     "Een [[schip]] verlaat de [[haven]]."
+    ],
+    "reden": "Hond, bal, schip en haven zijn soortnamen: ze noemen een dier, ding of plaats. Lidwoorden horen niet bij de selectie.",
+    "vraag": "Welk woord is een zelfstandig naamwoord in: Het water stroomt?",
+    "opties": [
+     "water",
+     "Het",
+     "stroomt"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Water noemt een stof. Het is het lidwoord en stroomt het werkwoord.",
+     "Water noemt een stof. Het is het lidwoord en stroomt het werkwoord.",
+     "Water noemt een stof. Het is het lidwoord en stroomt het werkwoord."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "[[Lotte]] voelt [[opluchting]].",
+     "Het [[zwemmen]] kost [[energie]]."
+    ],
+    "reden": "Lotte is een eigennaam (zelfstandig naamwoord), opluchting een soortnaam. Ook woorden voor gevoelens of begrippen zijn zelfstandige naamwoorden. Zwemmen is hier zelfstandig gebruikt.",
+    "vraag": "Welke selectie past bij zelfstandige naamwoorden in: Lotte voelt opluchting.",
+    "opties": [
+     "Er zijn geen passende woorden.",
+     "Lotte · opluchting",
+     "Lotte voelt opluchting"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Er zijn hier wel passende woorden. Lotte is een eigennaam (zelfstandig naamwoord), opluchting een soortnaam. Ook woorden voor gevoelens of begrippen zijn zelfstandige naamwoorden. Zwemmen is hier zelfstandig gebruikt.",
+     "Lotte is een eigennaam (zelfstandig naamwoord), opluchting een soortnaam. Ook woorden voor gevoelens of begrippen zijn zelfstandige naamwoorden. Zwemmen is hier zelfstandig gebruikt.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Lotte is een eigennaam (zelfstandig naamwoord), opluchting een soortnaam. Ook woorden voor gevoelens of begrippen zijn zelfstandige naamwoorden. Zwemmen is hier zelfstandig gebruikt."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Omdat de [[brug]] dicht is, kiest de [[chauffeur]] een andere [[route]].",
+     "Het [[lezen]] van de [[brief]] gaf [[Noor]] [[hoop]]."
+    ],
+    "reden": "Benoem de woorden in de hele zin. Een infinitief kan zelfstandig gebruikt worden. Noor is een eigennaam, de andere gemarkeerde woorden zijn soortnamen; in het tweede voorbeeld is hoop ook een zelfstandig naamwoord. Hoofdletters zeggen niet alles: Nederlandse is een bijvoeglijk naamwoord.",
+    "vraag": "Waarom is lezen in het tweede voorbeeld een zelfstandig naamwoord?",
+    "opties": [
+     "Elke infinitief is altijd een zelfstandig naamwoord.",
+     "Na het staat altijd een bijvoeglijk naamwoord.",
+     "Het woord noemt hier de activiteit en wordt zelfstandig gebruikt."
+    ],
+    "goed": 2,
+    "feedback": [
+     "Deze algemene regel klopt hier niet. Het woord noemt hier de activiteit en wordt zelfstandig gebruikt.",
+     "Deze aanpak leidt tot een verkeerde ontleding. Het woord noemt hier de activiteit en wordt zelfstandig gebruikt.",
+     "Het woord noemt hier de activiteit en wordt zelfstandig gebruikt. Benoem de woorden in de hele zin. Een infinitief kan zelfstandig gebruikt worden. Noor is een eigennaam, de andere gemarkeerde woorden zijn soortnamen; in het tweede voorbeeld is hoop ook een zelfstandig naamwoord. Hoofdletters zeggen niet alles: Nederlandse is een bijvoeglijk naamwoord."
+    ]
+   }
+  }
+ },
+ "lw": {
+  "fouten": "Mijn is een bezittelijk voornaamwoord, geen lidwoord. Selecteer niet de hele naamwoordgroep.",
+  "let_op": "Het is niet altijd een lidwoord: in “Het regent” is het een voornaamwoord. Eén kan een telwoord zijn. De functie in de zin bepaalt de woordsoort.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "[[De]] boot ligt bij [[een]] steiger.",
+     "[[Het]] kind tekent [[een]] huis."
+    ],
+    "reden": "De, het en een horen hier bij zelfstandige naamwoorden.",
+    "vraag": "Welk woord is een lidwoord in: Zij vindt een munt?",
+    "opties": [
+     "munt",
+     "een",
+     "Zij"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Een hoort hier bij het zelfstandig naamwoord munt.",
+     "Een hoort hier bij het zelfstandig naamwoord munt.",
+     "Een hoort hier bij het zelfstandig naamwoord munt."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "[[De]] smalle straat leidt naar [[het]] plein.",
+     "Mijn broer koopt [[een]] kaart."
+    ],
+    "reden": "Een kenmerk kan tussen lidwoord en zelfstandig naamwoord staan. Mijn is een bezittelijk voornaamwoord.",
+    "vraag": "Welke selectie past bij lidwoorden in: De smalle straat leidt naar het plein.",
+    "opties": [
+     "De smalle straat leidt naar het plein",
+     "Er zijn geen passende woorden.",
+     "De · het"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Een kenmerk kan tussen lidwoord en zelfstandig naamwoord staan. Mijn is een bezittelijk voornaamwoord.",
+     "Er zijn hier wel passende woorden. Een kenmerk kan tussen lidwoord en zelfstandig naamwoord staan. Mijn is een bezittelijk voornaamwoord.",
+     "Een kenmerk kan tussen lidwoord en zelfstandig naamwoord staan. Mijn is een bezittelijk voornaamwoord."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Het waait langs [[de]] kust.",
+     "Zij heeft één kaart en [[een]] pen."
+    ],
+    "reden": "Het in Het waait is een voornaamwoord; één geeft hier een aantal aan. Alleen de gemarkeerde woorden zijn lidwoorden.",
+    "vraag": "Waarom is Het aan het begin van Het waait niet gemarkeerd?",
+    "opties": [
+     "Het hoort hier niet als lidwoord bij een zelfstandig naamwoord.",
+     "Een lidwoord mag nooit aan het begin van een zin staan.",
+     "Het kan nooit een lidwoord zijn."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Het hoort hier niet als lidwoord bij een zelfstandig naamwoord. Het in Het waait is een voornaamwoord; één geeft hier een aantal aan. Alleen de gemarkeerde woorden zijn lidwoorden.",
+     "Deze algemene regel klopt hier niet. Het hoort hier niet als lidwoord bij een zelfstandig naamwoord.",
+     "Deze aanpak leidt tot een verkeerde ontleding. Het hoort hier niet als lidwoord bij een zelfstandig naamwoord."
+    ]
+   }
+  }
+ },
+ "bn": {
+  "fouten": "Een zelfstandig naamwoord noemt het ding; een bijvoeglijk naamwoord beschrijft het. In “zij loopt snel” zegt snel iets over lopen en is het een bijwoord.",
+  "let_op": "Een bijvoeglijk naamwoord staat niet altijd vóór een zelfstandig naamwoord: de fiets is nieuw. Stoffelijke bijvoeglijke naamwoorden, zoals houten, verbuigen anders. In dit lab staan bijvoeglijke naamwoorden vóór het zelfstandig naamwoord.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De [[lege]] doos staat klaar.",
+     "Een [[smalle]] gang leidt naar de tuin."
+    ],
+    "reden": "De gemarkeerde woorden noemen kenmerken van de doos en de gang.",
+    "vraag": "Welk woord is een bijvoeglijk naamwoord in: De rijpe peer valt?",
+    "opties": [
+     "peer",
+     "valt",
+     "rijpe"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Rijpe noemt een kenmerk van de peer.",
+     "Rijpe noemt een kenmerk van de peer.",
+     "Rijpe noemt een kenmerk van de peer."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "De [[warme]] soep staat op de [[houten]] tafel.",
+     "De [[ronde]] klok hangt naast het [[open]] raam."
+    ],
+    "reden": "Een bijvoeglijk naamwoord noemt een kenmerk van een zelfstandig naamwoord. Houten is een stoffelijk bijvoeglijk naamwoord.",
+    "vraag": "Welke selectie past bij bijvoeglijke naamwoorden in: De warme soep staat op de houten tafel.",
+    "opties": [
+     "warme · houten",
+     "De warme soep staat op de houten tafel",
+     "Er zijn geen passende woorden."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Een bijvoeglijk naamwoord noemt een kenmerk van een zelfstandig naamwoord. Houten is een stoffelijk bijvoeglijk naamwoord.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Een bijvoeglijk naamwoord noemt een kenmerk van een zelfstandig naamwoord. Houten is een stoffelijk bijvoeglijk naamwoord.",
+     "Er zijn hier wel passende woorden. Een bijvoeglijk naamwoord noemt een kenmerk van een zelfstandig naamwoord. Houten is een stoffelijk bijvoeglijk naamwoord."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "De [[nieuwe]] brug is [[stevig]].",
+     "De [[snelle]] fietser rijdt snel."
+    ],
+    "reden": "Ook stevig na een koppelwerkwoord is een bijvoeglijk naamwoord. Snel bij rijdt zegt iets over de handeling en is een bijwoord. In de oefenzinnen staat het bijvoeglijk naamwoord altijd vóór een zelfstandig naamwoord.",
+    "vraag": "Waarom is stevig wel en het laatste snel niet gemarkeerd?",
+    "opties": [
+     "Een bijvoeglijk naamwoord staat altijd vlak vóór een zelfstandig naamwoord.",
+     "Stevig noemt een kenmerk van de brug; snel bij rijdt zegt iets over de handeling.",
+     "Alle woorden na een werkwoord zijn bijvoeglijke naamwoorden."
+    ],
+    "goed": 1,
+    "feedback": [
+     "Deze aanpak leidt tot een verkeerde ontleding. Stevig noemt een kenmerk van de brug; snel bij rijdt zegt iets over de handeling.",
+     "Stevig noemt een kenmerk van de brug; snel bij rijdt zegt iets over de handeling. Ook stevig na een koppelwerkwoord is een bijvoeglijk naamwoord. Snel bij rijdt zegt iets over de handeling en is een bijwoord. In de oefenzinnen staat het bijvoeglijk naamwoord altijd vóór een zelfstandig naamwoord.",
+     "Deze algemene regel klopt hier niet. Stevig noemt een kenmerk van de brug; snel bij rijdt zegt iets over de handeling."
+    ]
+   }
+  }
+ },
+ "vn": {
+  "fouten": "Zijn is in “zijn boek” bezittelijk voornaamwoord, maar in “wij zijn thuis” een werkwoord. Het zelfstandig naamwoord na mijn hoort niet bij het antwoord.",
+  "let_op": "Er zijn ook aanwijzende (dit), vragende (wie), betrekkelijke (die), wederkerende (zich), wederkerige (elkaar) en onbepaalde (iemand) voornaamwoorden. Bij elk antwoord in de oefening zie je welke soort het is.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "[[Ik]] geef [[jou]] de sleutel.",
+     "[[Mijn]] fiets staat naast [[jouw]] tas."
+    ],
+    "reden": "Ik en jou zijn persoonlijke voornaamwoorden; mijn en jouw geven bezit aan.",
+    "vraag": "Wat is haar in: Haar jas hangt daar?",
+    "opties": [
+     "bezittelijk voornaamwoord",
+     "lidwoord",
+     "zelfstandig naamwoord"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Haar geeft aan van wie de jas is.",
+     "Haar geeft aan van wie de jas is.",
+     "Haar geeft aan van wie de jas is."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "[[Zijn]] broer wacht; [[hij]] heeft haast.",
+     "[[Wij]] laten [[onze]] kaarten zien."
+    ],
+    "reden": "Bepaal de woordsoort uit de context. Zijn vóór broer is bezittelijk; een vorm van het werkwoord zijn heeft een andere functie.",
+    "vraag": "Welke selectie past bij voornaamwoorden in: Zijn broer wacht; hij heeft haast.",
+    "opties": [
+     "Er zijn geen passende woorden.",
+     "Zijn · hij",
+     "Zijn broer wacht; hij heeft haast"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Er zijn hier wel passende woorden. Bepaal de woordsoort uit de context. Zijn vóór broer is bezittelijk; een vorm van het werkwoord zijn heeft een andere functie.",
+     "Bepaal de woordsoort uit de context. Zijn vóór broer is bezittelijk; een vorm van het werkwoord zijn heeft een andere functie.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Bepaal de woordsoort uit de context. Zijn vóór broer is bezittelijk; een vorm van het werkwoord zijn heeft een andere functie."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "De brief ligt klaar; [[die]] gaat morgen op de post.",
+     "Het pakket is ingepakt; [[dat]] mag mee."
+    ],
+    "reden": "Die verwijst naar de brief en dat naar het pakket. Hier staan ze zelfstandig als aanwijzend voornaamwoord; zij leiden geen betrekkelijke bijzin in.",
+    "vraag": "Waarom is die in het eerste voorbeeld aanwijzend?",
+    "opties": [
+     "Die is altijd betrekkelijk, ongeacht de zin.",
+     "Die is een lidwoord omdat brief een de-woord is.",
+     "Die staat hier zelfstandig en verwijst terug naar de brief."
+    ],
+    "goed": 2,
+    "feedback": [
+     "Deze algemene regel klopt hier niet. Die staat hier zelfstandig en verwijst terug naar de brief.",
+     "Deze aanpak leidt tot een verkeerde ontleding. Die staat hier zelfstandig en verwijst terug naar de brief.",
+     "Die staat hier zelfstandig en verwijst terug naar de brief. Die verwijst naar de brief en dat naar het pakket. Hier staan ze zelfstandig als aanwijzend voornaamwoord; zij leiden geen betrekkelijke bijzin in."
+    ]
+   }
+  }
+ },
+ "pv": {
+  "fouten": "Niet ieder werkwoord is een persoonsvorm. In “heeft gelezen” is gelezen een voltooid deelwoord. Neem slechts de persoonsvorm van de gevraagde deelzin.",
+  "let_op": "De vraagproef is vooral bruikbaar bij een gewone hoofdzin. Bij bijzinnen staat de persoonsvorm vaak achteraan. De tijdproef kan bij onregelmatige werkwoorden een andere stam opleveren.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De hond [[blaft]] bij het hek.",
+     "De klok [[loopt]] achter."
+    ],
+    "reden": "Verander de tijd: blaft wordt blafte, loopt wordt liep.",
+    "vraag": "Wat is de persoonsvorm in: Zij heeft lang gewacht?",
+    "opties": [
+     "Zij",
+     "heeft",
+     "gewacht"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Verander de tijd: zij had lang gewacht. Heeft verandert.",
+     "Verander de tijd: zij had lang gewacht. Heeft verandert.",
+     "Verander de tijd: zij had lang gewacht. Heeft verandert."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Gisteren [[heeft]] de bakker brood gebakken.",
+     "Morgen [[willen]] wij vertrekken."
+    ],
+    "reden": "De persoonsvorm verandert bij de tijdproef; het deelwoord of de infinitief blijft staan.",
+    "vraag": "Welke selectie past bij de persoonsvorm in: Gisteren heeft de bakker brood gebakken.",
+    "opties": [
+     "Gisteren heeft de bakker brood gebakken",
+     "Er zijn geen passende woorden.",
+     "heeft"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. De persoonsvorm verandert bij de tijdproef; het deelwoord of de infinitief blijft staan.",
+     "Er zijn hier wel passende woorden. De persoonsvorm verandert bij de tijdproef; het deelwoord of de infinitief blijft staan.",
+     "De persoonsvorm verandert bij de tijdproef; het deelwoord of de infinitief blijft staan."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Terwijl de regen viel, [[zocht]] de wandelaar een schuilplaats.",
+     "Nadat de zaal was gesloten, [[gingen]] de bezoekers naar huis."
+    ],
+    "reden": "Zoek eerst de deelzinnen. Alleen de persoonsvorm van de hoofdzin is gemarkeerd; de bijzin heeft een eigen persoonsvorm.",
+    "vraag": "Waarom is alleen zocht in het eerste voorbeeld gemarkeerd?",
+    "opties": [
+     "De hoofdzin en de bijzin hebben elk een eigen persoonsvorm.",
+     "Een zin kan maar één persoonsvorm hebben.",
+     "Alle werkwoorden zijn samen één persoonsvorm."
+    ],
+    "goed": 0,
+    "feedback": [
+     "De hoofdzin en de bijzin hebben elk een eigen persoonsvorm. Zoek eerst de deelzinnen. Alleen de persoonsvorm van de hoofdzin is gemarkeerd; de bijzin heeft een eigen persoonsvorm.",
+     "Deze algemene regel klopt hier niet. De hoofdzin en de bijzin hebben elk een eigen persoonsvorm.",
+     "Deze aanpak leidt tot een verkeerde ontleding. De hoofdzin en de bijzin hebben elk een eigen persoonsvorm."
+    ]
+   }
+  }
+ },
+ "wg": {
+  "fouten": "Alleen de persoonsvorm kiezen is bij meerdere werkwoorden niet genoeg. Neem het lijdend voorwerp niet mee.",
+  "let_op": "Bij een naamwoordelijk gezegde benoemt een naamwoordelijk deel een eigenschap of toestand: zij is docent. Dat is een andere soort gezegde. Scheidbare werkwoorden en vaste werkwoordelijke uitdrukkingen vragen extra aandacht en komen hier nog niet voor.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De verpleegkundige [[helpt]] de patiënt.",
+     "De bus [[stopt]] bij het plein."
+    ],
+    "reden": "In deze enkelvoudige zinnen is de persoonsvorm ook het hele werkwoordelijk gezegde.",
+    "vraag": "Welke woorden vormen het werkwoordelijk gezegde in: De hond heeft geblaft?",
+    "opties": [
+     "heeft",
+     "hond heeft",
+     "heeft geblaft"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Neem alle werkwoorden in deze deelzin: heeft en geblaft.",
+     "Neem alle werkwoorden in deze deelzin: heeft en geblaft.",
+     "Neem alle werkwoorden in deze deelzin: heeft en geblaft."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "De mus [[heeft]] een nest [[gebouwd]].",
+     "Wij [[zullen]] de route [[verkennen]]."
+    ],
+    "reden": "Hulpwerkwoord en hoofdwerkwoord horen samen bij het werkwoordelijk gezegde, ook als ze uit elkaar staan.",
+    "vraag": "Welke selectie past bij het werkwoordelijk gezegde in: De mus heeft een nest gebouwd.",
+    "opties": [
+     "heeft · gebouwd",
+     "De mus heeft een nest gebouwd",
+     "Er zijn geen passende woorden."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Hulpwerkwoord en hoofdwerkwoord horen samen bij het werkwoordelijk gezegde, ook als ze uit elkaar staan.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Hulpwerkwoord en hoofdwerkwoord horen samen bij het werkwoordelijk gezegde, ook als ze uit elkaar staan.",
+     "Er zijn hier wel passende woorden. Hulpwerkwoord en hoofdwerkwoord horen samen bij het werkwoordelijk gezegde, ook als ze uit elkaar staan."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Omdat het koud was, [[heeft]] de buurman het raam [[gesloten]].",
+     "De reiziger [[wil]] zijn koffer [[pakken]] voordat de taxi komt."
+    ],
+    "reden": "Neem alleen de werkwoorden uit de hoofdzin mee. Het gezegde van de bijzin hoort bij een andere deelzin.",
+    "vraag": "Waarom hoort was uit de bijzin niet bij het gemarkeerde gezegde?",
+    "opties": [
+     "Alleen het laatste werkwoord hoort bij het gezegde.",
+     "Een gezegde hoort bij één deelzin; de hoofdzin wordt apart ontleed.",
+     "Was is nooit een werkwoord."
+    ],
+    "goed": 1,
+    "feedback": [
+     "Deze aanpak leidt tot een verkeerde ontleding. Een gezegde hoort bij één deelzin; de hoofdzin wordt apart ontleed.",
+     "Een gezegde hoort bij één deelzin; de hoofdzin wordt apart ontleed. Neem alleen de werkwoorden uit de hoofdzin mee. Het gezegde van de bijzin hoort bij een andere deelzin.",
+     "Deze algemene regel klopt hier niet. Een gezegde hoort bij één deelzin; de hoofdzin wordt apart ontleed."
+    ]
+   }
+  }
+ },
+ "og": {
+  "fouten": "Het onderwerp staat niet altijd vooraan. In “De leerling krijgt een boek” is de ontvanger het onderwerp. Gebruik betekenis dus niet als enige proef.",
+  "let_op": "Een zin kan een naamwoordelijk gezegde hebben; die zinnen oefent dit lab nog niet. Een gebiedende wijs heeft vaak geen uitgedrukt onderwerp. Ontleed iedere deelzin apart.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "[[De bakker]] [[kneedt]] het deeg.",
+     "[[Een vogel]] [[zingt]] in de tuin."
+    ],
+    "reden": "De eerste markering is het onderwerp, de tweede het gezegde. Verander het onderwerp van enkelvoud naar meervoud om de overeenkomst te horen.",
+    "vraag": "Wat is het onderwerp in: Morgen komen de gasten?",
+    "opties": [
+     "de gasten",
+     "Morgen",
+     "komen"
+    ],
+    "goed": 0,
+    "feedback": [
+     "De gasten past bij komen. In het enkelvoud: de gast komt.",
+     "De gasten past bij komen. In het enkelvoud: de gast komt.",
+     "De gasten past bij komen. In het enkelvoud: de gast komt."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Vandaag [[hebben]] [[de vrijwilligers]] het plein [[geveegd]].",
+     "Morgen [[zal]] [[mijn zus]] naar huis [[reizen]]."
+    ],
+    "reden": "Het onderwerp hoeft niet vooraan te staan. Het gezegde kan uit losse delen bestaan.",
+    "vraag": "Welke selectie past bij onderwerp en gezegde in: Vandaag hebben de vrijwilligers het plein geveegd.",
+    "opties": [
+     "Er zijn geen passende woorden.",
+     "hebben · de vrijwilligers · geveegd",
+     "Vandaag hebben de vrijwilligers het plein geveegd"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Er zijn hier wel passende woorden. Het onderwerp hoeft niet vooraan te staan. Het gezegde kan uit losse delen bestaan.",
+     "Het onderwerp hoeft niet vooraan te staan. Het gezegde kan uit losse delen bestaan.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Het onderwerp hoeft niet vooraan te staan. Het gezegde kan uit losse delen bestaan."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Terwijl de bezoekers wachten, [[heeft]] [[de gids]] de kaart [[gepakt]].",
+     "Nadat de storm was gaan liggen, [[verliet]] [[de veerboot]] de haven."
+    ],
+    "reden": "Ontleed elke deelzin apart. Hier zijn alleen onderwerp en gezegde van de hoofdzin gemarkeerd.",
+    "vraag": "Waarom horen de bezoekers niet bij het gemarkeerde onderwerp?",
+    "opties": [
+     "Een onderwerp mag nooit uit meer woorden bestaan.",
+     "Het onderwerp is altijd het eerste zinsdeel van de hele zin.",
+     "De bezoekers is onderwerp van de bijzin; de gids hoort bij de hoofdzin."
+    ],
+    "goed": 2,
+    "feedback": [
+     "Deze algemene regel klopt hier niet. De bezoekers is onderwerp van de bijzin; de gids hoort bij de hoofdzin.",
+     "Deze aanpak leidt tot een verkeerde ontleding. De bezoekers is onderwerp van de bijzin; de gids hoort bij de hoofdzin.",
+     "De bezoekers is onderwerp van de bijzin; de gids hoort bij de hoofdzin. Ontleed elke deelzin apart. Hier zijn alleen onderwerp en gezegde van de hoofdzin gemarkeerd."
+    ]
+   }
+  }
+ },
+ "lv": {
+  "fouten": "Verwar het lijdend voorwerp niet met het onderwerp. In “De brief verrast de leerling” is De brief het onderwerp. Een losse wie/wat-vraag zonder ontleding kan misleiden.",
+  "let_op": "Een tijdsduur zoals “een uur” is niet automatisch een lijdend voorwerp. Bij een naamwoordelijk gezegde is er geen lijdend voorwerp. Een lijdend voorwerp begint normaal niet met een voorzetsel.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De hond pakt [[de bal]].",
+     "De schilder opent [[het raam]]."
+    ],
+    "reden": "Zoek eerst onderwerp en gezegde. De gemarkeerde groep noemt wat wordt gepakt of geopend.",
+    "vraag": "Wat is het lijdend voorwerp in: De kok snijdt de ui?",
+    "opties": [
+     "snijdt",
+     "de ui",
+     "De kok"
+    ],
+    "goed": 1,
+    "feedback": [
+     "De kok is het onderwerp. Wat snijdt de kok? De ui.",
+     "De kok is het onderwerp. Wat snijdt de kok? De ui.",
+     "De kok is het onderwerp. Wat snijdt de kok? De ui."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Gisteren heeft de kok [[een maaltijd]] bereid.",
+     "De toerist wil [[het museum]] bezoeken."
+    ],
+    "reden": "Selecteer de hele aanvulling bij het werkwoord, inclusief het lidwoord. De vooropstaande tijd is geen lijdend voorwerp.",
+    "vraag": "Welke selectie past bij het lijdend voorwerp in: Gisteren heeft de kok een maaltijd bereid.",
+    "opties": [
+     "Gisteren heeft de kok een maaltijd bereid",
+     "Er zijn geen passende woorden.",
+     "een maaltijd"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Selecteer de hele aanvulling bij het werkwoord, inclusief het lidwoord. De vooropstaande tijd is geen lijdend voorwerp.",
+     "Er zijn hier wel passende woorden. Selecteer de hele aanvulling bij het werkwoord, inclusief het lidwoord. De vooropstaande tijd is geen lijdend voorwerp.",
+     "Selecteer de hele aanvulling bij het werkwoord, inclusief het lidwoord. De vooropstaande tijd is geen lijdend voorwerp."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Nadat de fotograaf de camera pakte, maakte zij [[een portret]].",
+     "Hoewel de wind toenam, sloot de conciërge [[de deur]]."
+    ],
+    "reden": "De voorwerpen van de bijzinnen horen niet bij het antwoord voor de hoofdzin. De volledige groep in de hoofdzin wel.",
+    "vraag": "Waarom is de camera in het eerste voorbeeld niet gemarkeerd?",
+    "opties": [
+     "De camera hoort als voorwerp bij de bijzin; de vraag gaat over de hoofdzin.",
+     "Een camera kan nooit lijdend voorwerp zijn.",
+     "Alle groepen met een lidwoord zijn samen één lijdend voorwerp."
+    ],
+    "goed": 0,
+    "feedback": [
+     "De camera hoort als voorwerp bij de bijzin; de vraag gaat over de hoofdzin. De voorwerpen van de bijzinnen horen niet bij het antwoord voor de hoofdzin. De volledige groep in de hoofdzin wel.",
+     "Deze algemene regel klopt hier niet. De camera hoort als voorwerp bij de bijzin; de vraag gaat over de hoofdzin.",
+     "Deze aanpak leidt tot een verkeerde ontleding. De camera hoort als voorwerp bij de bijzin; de vraag gaat over de hoofdzin."
+    ]
+   }
+  }
+ },
+ "mv": {
+  "fouten": "In “De leerling krijgt een boek” is De leerling onderwerp, geen meewerkend voorwerp. Een plaatsbepaling met aan is geen meewerkend voorwerp.",
+  "let_op": "Een aan- of voor-groep is niet vanzelf een meewerkend voorwerp. Vooral voor-constructies verschillen per betekenis en schoolmethode. Dit lab gebruikt duidelijke ontvangers zonder voorzetsel bij geven, tonen, sturen, lenen, schenken en brengen. Een plaatsgroep met in is een bepaling, geen ontvanger.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De postbode geeft [[de buurman]] een pakket.",
+     "De kok toont [[de gasten]] het menu."
+    ],
+    "reden": "De gemarkeerde persoon of groep ontvangt iets of krijgt iets te zien.",
+    "vraag": "Wat is het meewerkend voorwerp in: Noor geeft haar broer een pen?",
+    "opties": [
+     "een pen",
+     "Noor",
+     "haar broer"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Haar broer is de ontvanger van de pen. Noor is het onderwerp.",
+     "Haar broer is de ontvanger van de pen. Noor is het onderwerp.",
+     "Haar broer is de ontvanger van de pen. Noor is het onderwerp."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Gisteren heeft de tante [[haar neef]] een kaart gestuurd.",
+     "De muzikant wil [[zijn vriend]] een instrument lenen."
+    ],
+    "reden": "Het voorwerp dat wordt verstuurd of uitgeleend is het lijdend voorwerp. De ontvanger is het meewerkend voorwerp.",
+    "vraag": "Welke selectie past bij het meewerkend voorwerp in: Gisteren heeft de tante haar neef een kaart gestuurd.",
+    "opties": [
+     "haar neef",
+     "Gisteren heeft de tante haar neef een kaart gestuurd",
+     "Er zijn geen passende woorden."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Het voorwerp dat wordt verstuurd of uitgeleend is het lijdend voorwerp. De ontvanger is het meewerkend voorwerp.",
+     "Je koos de hele zin. Neem alleen de gevraagde woorden of woordgroepen mee. Het voorwerp dat wordt verstuurd of uitgeleend is het lijdend voorwerp. De ontvanger is het meewerkend voorwerp.",
+     "Er zijn hier wel passende woorden. Het voorwerp dat wordt verstuurd of uitgeleend is het lijdend voorwerp. De ontvanger is het meewerkend voorwerp."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Terwijl de klas wacht, geeft de mentor [[de leerling]] een brief.",
+     "Nadat de pakjes waren gesorteerd, bracht de postbode [[de bewoner]] een doos."
+    ],
+    "reden": "De ontvanger staat in de gevraagde hoofdzin. Een persoon in een andere deelzin is niet automatisch meewerkend voorwerp.",
+    "vraag": "Waarom is de leerling in het eerste voorbeeld gemarkeerd?",
+    "opties": [
+     "Een ontvanger is altijd het onderwerp.",
+     "De leerling ontvangt de brief in de hoofdzin.",
+     "Elke persoon na een werkwoord is meewerkend voorwerp."
+    ],
+    "goed": 1,
+    "feedback": [
+     "Deze aanpak leidt tot een verkeerde ontleding. De leerling ontvangt de brief in de hoofdzin.",
+     "De leerling ontvangt de brief in de hoofdzin. De ontvanger staat in de gevraagde hoofdzin. Een persoon in een andere deelzin is niet automatisch meewerkend voorwerp.",
+     "Deze algemene regel klopt hier niet. De leerling ontvangt de brief in de hoofdzin."
+    ]
+   }
+  }
+ }
+};
+
+// Zet "[[woord]]" om in een gemarkeerde (veilige) HTML-tekst.
+export function markeerHtml(tekst, esc) {
+  return tekst.split(/(\[\[.*?\]\])/g).map(x => x.startsWith('[[') ? `<mark>${esc(x.slice(2, -2))}</mark>` : esc(x)).join('');
+}
+export const zonderMarkering = tekst => tekst.replace(/\[\[|\]\]/g, '');
+// Controle van een gekozen antwoord op de controlevraag.
+export function controleVraag(onderwerp, niveau, keuze) {
+  const n = UITLEG_NIVEAUS[onderwerp].niveaus[niveau];
+  if (!Number.isInteger(keuze) || keuze < 0 || keuze >= n.opties.length) return null;
+  return { goed: keuze === n.goed, feedback: n.feedback[keuze] };
+}
