@@ -12,17 +12,17 @@
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 169,
-   "ongezien": 321,
-   "totaal": 490,
+   "ongezien": 339,
+   "totaal": 508,
    "twijfel": 4
   },
   "bn|3F": {
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 203,
-   "ongezien": 252,
-   "totaal": 455,
-   "twijfel": 9
+   "ongezien": 291,
+   "totaal": 494,
+   "twijfel": 12
   },
   "lv|1F": {
    "hard": 0,
@@ -60,17 +60,17 @@
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 353,
-   "ongezien": 784,
-   "totaal": 1137,
+   "ongezien": 812,
+   "totaal": 1165,
    "twijfel": 12
   },
   "lw|3F": {
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 289,
-   "ongezien": 1271,
-   "totaal": 1560,
-   "twijfel": 77
+   "ongezien": 1396,
+   "totaal": 1685,
+   "twijfel": 96
   },
   "mv|1F": {
    "hard": 0,
@@ -166,7 +166,7 @@
    "nagekeken": 396,
    "ongezien": 2187,
    "totaal": 2583,
-   "twijfel": 68
+   "twijfel": 72
   },
   "wg|1F": {
    "hard": 0,
@@ -204,17 +204,17 @@
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 448,
-   "ongezien": 1828,
-   "totaal": 2276,
+   "ongezien": 1858,
+   "totaal": 2306,
    "twijfel": 54
   },
   "zn|3F": {
    "hard": 0,
    "hard_nagekeken": 0,
    "nagekeken": 338,
-   "ongezien": 1885,
-   "totaal": 2223,
-   "twijfel": 92
+   "ongezien": 2015,
+   "totaal": 2353,
+   "twijfel": 111
   }
  },
  "codes": {
@@ -232,13 +232,13 @@
    "2F|nagekeken": 1,
    "2F|ongezien": 5,
    "3F|nagekeken": 4,
-   "3F|ongezien": 23
+   "3F|ongezien": 25
   },
   "lw_zonder_zn_erachter": {
    "1F|ongezien": 6,
    "2F|ongezien": 6,
    "3F|nagekeken": 2,
-   "3F|ongezien": 57
+   "3F|ongezien": 74
   },
   "naam_aan_zinsbegin_als_soortnaam": {
    "1F|nagekeken": 1,
@@ -250,7 +250,8 @@
   "naam_in_lw_bn_route_zonder_zn": {
    "1F|nagekeken": 24,
    "1F|ongezien": 281,
-   "3F|ongezien": 4
+   "2F|ongezien": 1,
+   "3F|ongezien": 7
   },
   "opdracht_pv_vooraan": {
    "2F|nagekeken": 12,
@@ -274,8 +275,8 @@
  },
  "totaal": {
   "1F": 4959,
-  "2F": 5039,
-  "3F": 3901
+  "2F": 5058,
+  "3F": 3991
  },
  "voorbeelden": {
   "bezittelijk_zonder_zn": [

@@ -28,3 +28,10 @@ Geen kritieke fout in de bank door het nieuwe corpus, want er is niets geactivee
 - 1 zin in het corpus staat ook in de auteursrechtelijk beschermde lesmethode-csv (`zc-38ae11b304`, "Dit moet je zien."); die mag nooit mee.
 - 355 zinnen staan dubbel in het corpus.
 - 452 zinnen met een harde fout (zie `CORPUSRAPPORT.md`). Geen daarvan mag zonder beoordeling naar de bank.
+
+## Status na afronding
+
+- #480 is gemerged: de 115 verdwenen zinnen (voor de laatste verfijning) waren allemaal niet-nagekeken (alleen Vrij proberen); geen nagekeken Oefenen-zin verdween. De wg-regel geldt nu alleen als er een gezegde is gemarkeerd.
+- Punt 1-3 hierboven zijn ontwerpbesluiten voor de docent, geen aantoonbare codefouten; er is niets aan de code veranderd.
+- De ontleding van de 1.545 nagekeken zinnen is door AI gecontroleerd, niet door de docent. `LICENTIES.md` is hierop gecorrigeerd.
+- CC0: 50 (bronbestand) tegen 33 (`data/`) is niet individueel nagegaan; zie `corpus/LICENTIES.md`.
