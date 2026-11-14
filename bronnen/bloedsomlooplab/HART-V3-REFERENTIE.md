@@ -25,3 +25,6 @@ De HTML-segmentatie is een klikbare selectieproef, **geen** anatomisch juiste an
 
 ## Interactieve lokale hartslagproef (14 november 2026)
 Er is een lokaal ZIP-prototype `hart-v3-hartslag-prototype.zip` gemaakt met `hartslag-prototype.html` naast de goedgekeurde PNG. Het bevat een fasegestuurde 800 ms-cyclus, markering van boezems en kamers, indicatie van klepstanden, pauze/afspelen, tijdschuif, snelheidskeuze en selectie van vier hartholten. **Geen** myocardvervorming, fysieke klepbeweging of bloedstroom. Dit ZIP-bestand is nog niet aan GitHub toegevoegd en is niet gepubliceerd. De site blijft ongewijzigd.
+
+## Uitgebreide zelfstandige V3-compatibiliteitsproef
+Lokale oplevering: `Hart-V3-uitgebreide-proef-iPhone.html` (afbeelding ingesloten) en ZIP. Toegevoegd: 12 voorlopige interactieve zones, instelbare hartslag 40–190 bpm, volgende-fase-knop, 8-staps schematische bloedcelroute met pauze en schuifregelaar, plus eerdere fase-indicatie. JavaScript-syntaxis is gecontroleerd met Node. **Geen** bewijs van browsertest of exacte anatomische uitlijning. De route is een demonstratie, geen volledige aansluiting op de site-API. De originele PNG-labels kunnen nog niet verborgen worden. De eigenlijke contractie, klepbeweging en integratie in `site/` ontbreken. Geen merge of publicatie.
