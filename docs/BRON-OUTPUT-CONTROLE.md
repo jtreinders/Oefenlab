@@ -21,7 +21,7 @@ details zie de [applicatie-index](APPLICATIE-INDEX.md) en gelinkte
 | `bronnen/rekenlab/` | `bouw-browser.py` maakt `.js`-browserkopieën uit de canonieke `.mjs`-modules in de site-app | Ja | Tweede, afzonderlijke check naast de bron/distributiecontrole hierboven. |
 | `bronnen/boerenlab/` | `build.py` maakt twee HTML-spellen; BOUWEN.md beschrijft daarna handmatige sitevoorbereiding en kopie | Nee | De volledige publicatiestap is niet één geautomatiseerde bytevergelijking. |
 | `bronnen/bouw-overdracht.py` | Bouwt gearchiveerde bronpakketten voor Druk, Hefbomen, Ecosysteemlab, Verkeerslab, Rekenmachine, Boerenlab en Spijsverteringslab buiten `site/` | Nee | Vergelijk de losse uitvoer zelf; deze route bewaart bronpakketten en is niet automatisch bewijs dat elk pakket de actuele gepubliceerde app weergeeft. |
-| `bronnen/stoffenlab/` | `build.py` maakt uitvoer in `out/`, die volgens BOUWEN.md naar `site/` gaat | Nee | Geen volledige bron/site-check vastgesteld. |
+| `bronnen/stoffenlab/` | `build.py` maakt uitvoer in `out/`, die volgens BOUWEN.md naar `site/` gaat | Ja | `build.py --check` bouwt in een tijdelijke map en vergelijkt de zes gegenereerde html-bestanden (Stoffenlab, Scheidingslab, Meetlab, Deeltjeslab, Gaslab, Materialenlab) bytegewijs met `site/`; schrijft niets en geeft foutstatus bij ontbrekende of afwijkende bestanden. Niet gecontroleerd: `out/los/*.html` (losse versies, niet voor de site) en alle andere, handmatig beheerde bestanden in `site/scheikunde/` en `site/natuurkunde/`. Tests: `python3 bronnen/stoffenlab/tests/build-check.py`. |
 | `bronnen/stoffenonderzoekslab/` | `build.py` kopieert naar `site/natuurkunde/stoffenonderzoekslab/` | Nee | BOUWEN.md documenteert ook handmatige publicatiestappen. |
 | `bronnen/toetslab/` | `build.py --check` bouwt in een tijdelijke map en vergelijkt `toetslab.html` en `banken/*` bytegewijs met `site/toetslab/` | Ja | Schrijft niets. Handmatig beheerd en uitgesloten: `index.html`. Detecteert ontbrekende, afwijkende en onverwachte bestanden. Normale build (`out/`, daarna handmatig overnemen) blijft ongewijzigd. |
 | `bronnen/vlakke-figuren/` | `build_vf.py <map>` → acht HTML-bestanden onder `wiskunde/vlakke-figuren/` plus `wiskunde/koershoekmeter-instrument.js` | Ja | Vergelijkt alle gegenereerde bestanden bytegewijs met `site/`, schrijft niets. `info.html` is handmatig beheerd en niet gecontroleerd. |
@@ -57,8 +57,8 @@ worden gegenereerd of gecontroleerd.
   tijdelijke uitvoermap; het is geen `--check` en de oude bouwbestanden voor
   Druk en Verkeerslab mogen niet zonder vergelijking over de huidige siteversie
   heen worden gekopieerd.
-- **Stoffenlab:** `out/` is tussenuitvoer; controleer welke
-  bestanden naar `site/` zijn overgenomen.
+- **Stoffenlab:** `out/` is tussenuitvoer; `build.py --check` controleert de
+  zes `out/site/`-bestanden tegen `site/`. Het overnemen blijft handmatig.
 - **Toetslab:** heeft nu `build.py --check`; het overnemen naar
   `site/toetslab/` blijft handmatig, `index.html` blijft behouden.
 - **Rekenlab:** broncode is verdeeld over fases en er zijn prototypes en
