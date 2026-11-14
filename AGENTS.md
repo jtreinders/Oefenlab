@@ -48,6 +48,14 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 - Verander workflows alleen als JT daarom vraagt. Nieuwe appcontroles hebben gerichte `paths`, slaan concept-PR's over en gebruiken bij hergebruik een expliciete browserkeuze. De workflows voor het Weerlab-referentiearchief en het Rekenhuis-beoordelingspakket zijn afzonderlijke handmatige hulpmiddelen; zij publiceren de website niet.
 - Schrijf geen tests met vaste aantallen van de hele site; vergelijk met `onderdelen.js`. Voeg geen grote bewijsverzamelingen, screenshots of uitvoerlogs toe aan `overdracht/`; beschrijf testresultaten kort in de PR.
 
+## Praktijkvalidatie is geen vrijgavevoorwaarde (besluit 14-11-2026)
+
+- **Een nog niet uitgevoerde praktijktest met leerlingen of docenten blokkeert nooit op zichzelf een PR-merge of publicatie.** De gepubliceerde proef- of bètaversie mag juist worden gebruikt voor praktijkvalidatie.
+- Voor merge blijven de toepasselijke technische controles, bron-outputcontroles, relevante regressietests, inhoudelijke controles en het bestaande scope-/mergebeleid gelden. Leg ontbrekende praktijkvalidatie vast als vervolgstap, **niet** als blokkade.
+- Na publicatie registreer je praktijkbevindingen als issues en herstel je ze in afzonderlijke PR's. Behoud waar passend het kwaliteitslabel Proefversie of Bèta totdat voldoende validatie is uitgevoerd.
+- **Bekende kritieke vakinhoudelijke fouten, ernstige regressies, beveiligings- of veiligheidsproblemen** blijven wel een reden om merge of publicatie tegen te houden. Een niet-uitgevoerde praktijktest is op zichzelf geen aanwijzing voor zo'n fout.
+- Dit besluit heft expliciet voorbehouden ontwerpkeuzes, afzonderlijk vereiste visuele goedkeuring of de handmatige publicatietoestemming niet op. Een agent mag niet zelfstandig publiceren.
+
 ## 4. Mappen
 
 Alles hieronder staat in `site/`.
