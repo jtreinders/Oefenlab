@@ -35,9 +35,9 @@ de tweede bewaart oudere geschiedenis, controleert toetsmodus en herhaald
 inleveren en voert de tijdseenhedenregressie via de interface uit. De bestaande
 vierbreedtesuites blijven nodig voor bediening en mobiele weergave.
 Zie [acceptatiematrix, foutenrapport en testverslag](../../overdracht/toetslab-acceptatie/README.md).
-Er zijn geen extra Actions-jobs toegevoegd. `build.py` ondersteunt geen
-`--check`: vergelijk na bouwen alle geproduceerde bestanden bytegewijs met
-`site/toetslab/`; behoud het niet-gegenereerde `index.html`.
+Er zijn geen extra Actions-jobs toegevoegd. Controleer de overeenkomst met
+`site/toetslab/` met `python3 bronnen/toetslab/build.py --check` (zie
+[Controleren](#controleren-met---check)).
 
 ## Onderbouw: Stoffen en Water (8 november 2026)
 
@@ -163,16 +163,45 @@ Het resultaat:
 - `out/site/toetslab/toetslab.html` en `out/site/toetslab/banken/*`: dit gaat naar `site/toetslab/`.
 - `out/toetslab.html`: de losse versie, met alles in één bestand. Die laadt Google Fonts.
 
+Je kunt het ook vanuit de repositoryroot starten (`python3 bronnen/toetslab/build.py`);
+de paden hangen af van de plaats van het script, niet van de huidige map.
+
 Bij het bouwen toont het script per bank:
 - het aantal vragen;
 - de RTTI-verdeling;
 - hoeveel meerkeuzevragen een foutsoort hebben.
 
+## Controleren met --check
+
+```bash
+python3 bronnen/toetslab/build.py --check
+python3 bronnen/toetslab/tests/build-check.py   # regressietests van de controle
+```
+
+`--check` bouwt in een tijdelijke map (die daarna verdwijnt) en vergelijkt de
+siteversie bytegewijs met `site/toetslab/`. Er wordt niets geschreven in
+`site/`, `out/` of `src/`. Exitcode 0 = volledige overeenkomst; 1 = afwijking.
+Per afwijking staat de naam relatief aan `site/toetslab/` in de melding:
+`ONTBREEKT` (gegenereerd, maar niet op de site), `AFWIJKEND` (andere bytes) of
+`ONVERWACHT` (staat in de gegenereerde set op de site, maar de bron maakt het niet meer).
+
+De gegenereerde set is:
+- `toetslab.html`;
+- alles in `banken/`: `_beelden.js`, elke `src/banken/*.vragen.js` en `LEESMIJ.txt`.
+
+Handmatig beheerd en dus uitgesloten: `index.html`. Andere bestanden direct in
+`site/toetslab/` worden niet beoordeeld. `out/toetslab.html` (de losse versie)
+hoort niet bij de site en wordt niet vergeleken. Bestanden worden als UTF-8 met
+`\n` geschreven, zodat de uitkomst op Linux en in GitHub Actions gelijk is.
+Bij een afwijking: bouw gewoon, neem `out/site/toetslab/` over (behoud `index.html`)
+en draai `--check` opnieuw.
+
 ## Een nieuwe bank toevoegen
 
 1. Maak `src/banken/<onderwerp>.vragen.js` volgens `LEESMIJ.txt`. Je kunt een bestaande bank als voorbeeld nemen.
 2. Bouw opnieuw. `build.py` neemt alle `*.vragen.js` vanzelf mee, ook in `toetslab.html`.
-3. Draai de tests.
+3. Neem de uitvoer over en draai `build.py --check`.
+4. Draai de tests.
 
 ## Testen
 
