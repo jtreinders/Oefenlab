@@ -146,3 +146,27 @@ De paden in de scripts wijzen nu naar `/home/claude/...`; pas ze aan.
 - Woordsoorten in de bronzinnen zijn automatisch; per zin nakijken.
 - **Wikiwijs** (lesmateriaal van docenten met CC BY-licentie, met antwoorden) kon ik niet ophalen. Lever je die bestanden
   (docx/pdf) aan, dan verwerk ik ze ook; per arrangement moet de licentie gecheckt worden.
+
+## Uitbreiding: `data/` (zinnencorpus uit PR #421)
+
+De map `data/` bevat een nieuwere opbouw van dezelfde bronnen (Alpino, Lassy Small, Tatoeba), met per zin de woordsoort per
+woord en de ontleding van de hoofdzin: 152.829 zinnen in vier sets (`open-aanbevolen` 1832, `open-overig` 4463,
+`tatoeba-aanbevolen` 68.165, `tatoeba-overig` 78.369). De 328 zinnen uit de lesmethode staan hier niet in.
+
+- **Status:** niet-beoordeeld. In `data/` is de kolom `beoordeling` overal leeg en dat blijft zo tot een docent iets invult. Dat
+  is dus niet hetzelfde als de `goed` in `2-` tot `5-` hierboven: die gaat over de logica van de zin, de ontleding in `data/` is
+  nooit door een mens bekeken. Er is geen enkele automatische promotie naar docentgoedgekeurd.
+- **Geen verbinding met de app.** `bouw/bouw_bank.py` leest `bouw/kandidaten.json.gz` en `review/`, niet `data/`. De zinnen in
+  `zinnen-1F/2F/3F.js` veranderen er dus niet door.
+- **Overlap:** de zinnen uit de drie `aanbevolen`-sets en bijna alle `open-overig`-zinnen staan ook in `2-` tot `4-`; `data/` voegt
+  de betere ontleding toe, niet nieuwe zinnen. Eén Tatoeba-zin is gelijk aan een lesmethode-zin.
+- **Markeringen:** `python3 corpus/scripts/markeer_corpus.py` schrijft `markeringen.csv` (naast dit bestand) met 6700 zinnen die extra aandacht
+  nodig hebben: dubbele zinnen (352), lesmethode-overlap, mogelijk ongeschikte of beladen inhoud (zelfde lijst als `bouw/kandidaten.py`),
+  twee gelijke woorden achter elkaar (soms terecht) en vormfouten. Een markering is een signaal, geen oordeel; niets is verwijderd.
+- **Controle:** `python3 corpus/scripts/controleer_corpus.py` (velden, licenties, unieke id's, tokens, csv ↔ jsonl).
+- **Opnieuw opbouwen:** `scripts/bouw.py`, `ontleed.py`, `tatoeba.py`, `exporteer.py` (zie de kop van elk script voor invoer).
+- **Licenties en naamsvermelding:** `LICENTIES.md`. Lees die vóór er iets online komt. Deze map komt niet online.
+
+Aanbevolen volgorde om te beoordelen: de e-ANS-zinnen bovenaan `data/treebanks-aanbevolen.csv`, dan `data/meewerkend-voorwerp.csv`
+(1023 zinnen), daarna een steekproef uit Tatoeba per onderwerp en niveau. Een steekproef van 50 zinnen toonde nog kleine
+oneffenheden in de treebankzinnen (bijvoorbeeld "Het zelfde geldt voor de faculteit." en een bijzin die niet bij de hoofdzin past).

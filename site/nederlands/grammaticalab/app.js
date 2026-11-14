@@ -426,7 +426,7 @@ function renderUitleg() {
     u.open[sl] = [...lijst]; opslaan();
   }));
   document.querySelectorAll('[data-un-keuze]').forEach(b => b.onclick = () => { u.antw[`${o.id}:${u.niveau}`] = +b.dataset.unKeuze; render(); $(`[data-un-keuze="${b.dataset.unKeuze}"]`)?.focus(); meld($('#un-fb').textContent); });
-  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; }));
+  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { ...S.uitleg, onderwerp: e.target.value, vb: 0, stap: 0 }; }));
   document.querySelectorAll('[data-vb]').forEach(b => b.onclick = () => { stopSpeel(); u.vb = +b.dataset.vb; u.stap = 0; render(); $(`[data-vb="${u.vb}"]`)?.focus(); });
   bindWalk(st, () => u.stap, v => { u.stap = v; });
   $('#u-oefen').onclick = () => { S.oefen.onderwerp = o.id; S.ronde.oefen = null; demo = null; kiesTab('oefen'); };
