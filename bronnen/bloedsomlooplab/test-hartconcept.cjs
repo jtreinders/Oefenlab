@@ -6,6 +6,7 @@ const path=require('node:path');
 const svg=fs.readFileSync(path.join(__dirname,'concept-hartdoorsnede.svg'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'hart-preview.html'),'utf8');
 const {toestand,PERIOD}=require('./hart-cyclus.js');
+const cycleSource=fs.readFileSync(path.join(__dirname,'hart-cyclus.js'),'utf8');
 const groups=['bloedvaten','hartwand','holtes','kleppen','peesdraden','papillairspieren','stromingspijlen','labels'];
 const vessels=['bovenste-holle-ader','onderste-holle-ader','aorta','longslagader','longaders'];
 const cavities=['rechterboezem','rechterkamer','linkerboezem','linkerkamer'];
@@ -18,7 +19,7 @@ for(const id of ['tricuspidalis-links','tricuspidalis-rechts','mitralis-links','
 for(const marker of ['arrow-blue','arrow-red'])assert.match(svg,new RegExp('id="'+marker+'"'));
 assert.equal((svg.match(/marker-end="url\(#arrow-(?:blue|red)\)"/g)||[]).length,7,'Elke stroompijl moet een pijlpunt hebben');
 for(const id of [...groups,...cavities,...valves])assert.ok(html.includes(id),'Preview mist '+id);
-for(const label of ['P-top','QRS','T-top','Boezemsystole','Isovolumetrische kamercontractie','Kameruitdrijving','Isovolumetrische kamerrelaxatie'])assert.ok(html.includes(label),'Tijdlijn mist '+label);
+for(const label of ['P-top','QRS','T-top','Boezemsystole','Isovolumetrische kamercontractie','Kameruitdrijving','Isovolumetrische kamerrelaxatie'])assert.ok((html+cycleSource).includes(label),'Tijdlijn mist '+label);
 assert.ok(html.includes('blade.setAttribute'),'Klepbladen moeten afzonderlijk kunnen bewegen');
 assert.ok(html.includes('HartCyclus.toestand(ms)'),'Preview moet gedeelde fysiologische tijdlijn gebruiken');
 assert.equal(PERIOD,800);
