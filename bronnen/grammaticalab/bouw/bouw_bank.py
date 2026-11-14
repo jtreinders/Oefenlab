@@ -26,10 +26,18 @@ NAMEN = {}   # naam -> True; gevuld in bouw(). Eigennamen krijgen code 'e' (subt
 EIGENNAAM_1F = 7   # op 1F krijgt 1 op 7 zinnen met een eigennaam de zn-vraag
 
 
+LAGER = set()   # alle woordvormen die ergens met kleine letter voorkomen
+NOEM = {'het', 'de', 'dat', 'dit', 'in', 'met', 'van', 'bij', 'zonder', 'na'}   # ervoor mag een zelfstandig gebruikte infinitief staan
+AMBIG_BEZ = {'haar', 'hun', 'zijn', 'ons', 'je', 'jullie'}
+
+
 def vul_namen(K):
     hoofd, klein = collections.Counter(), collections.Counter()
+    LAGER.clear()
     for r in K:
         for j, t in enumerate(r['tokens']):
+            if not t[0][:1].isupper():
+                LAGER.add(t[0])
             if t[1] != 'zn':
                 continue
             if t[0][:1].isupper():
@@ -50,7 +58,8 @@ def naam_soort(toks, j):
     if toks[j][1] != 'zn' or not w[:1].isupper():
         return None
     if j == 0 and w not in NAMEN:
-        return None
+        # zinsbegin: alleen een soortnaam als het woord ook met kleine letter voorkomt, anders twijfel
+        return None if w.lower() in LAGER else 'twijfel'
     voor = toks[j - 1][1] if j > 0 else ''
     if w not in NAMEN or w in ('Generaal', 'Grieken', 'Brels') or voor in ('lw', 'bn', 'vn', 'zn') or w.endswith(GROEP) or '-' in w:
         return 'twijfel'
@@ -93,7 +102,24 @@ def compact(r, topics, nagekeken):
         topics = topics - {'lw', 'bn'}   # alleen eigennamen: lw/bn beginnen bij een soortnaam
         if 'e' not in rec['p']:
             topics = topics - {'zn'}
-    y = {i: VNSOORT[t[2]] for i, t in enumerate(toks) if t[1] == 'vn' and t[2] in VNSOORT}
+    for j, t in enumerate(toks):
+        if t[1] == 'ww' and j + 1 not in r['wg'] and (j == 0 or toks[j - 1][0].lower() not in NOEM):
+            topics = topics - {'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn'}   # werkwoord buiten het gezegde: antwoorden kloppen niet
+            break
+    for j in range(1, len(toks)):
+        if toks[j][0].lower() == 'meer' and toks[j][1] == 'tw' and toks[j - 1][1] == 'lw':
+            topics = topics - {'zn', 'lw', 'bn'}   # 'het meer' (water) is als telwoord gelabeld: zn/lw-antwoorden missen het zelfstandig naamwoord
+    y = {}
+    for i, t in enumerate(toks):
+        if t[1] == 'vn' and t[2] in VNSOORT:
+            c = VNSOORT[t[2]]
+            if c == 'b' and t[0].lower() in AMBIG_BEZ:
+                k = i + 1
+                while k < len(toks) and POS.get(toks[k][1]) in ('b', 't'):
+                    k += 1
+                if k >= len(toks) or POS.get(toks[k][1]) not in ('z', 'e'):
+                    continue   # geen zelfstandig naamwoord erachter: geen bezittelijk voornaamwoord
+            y[i] = c
     if y:
         rec['y'] = ''.join(f'{i}{c}' for i, c in y.items())
     i0 = lambda ids: [i - 1 for i in ids]
