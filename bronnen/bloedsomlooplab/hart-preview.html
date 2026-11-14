@@ -35,7 +35,7 @@ if(heartSvg){
   const atrial=ms>=130&&ms<300,ventricular=ms>=300&&ms<585;
   const elements=[['rechterboezem',atrial,315,315],['linkerboezem',atrial,618,315],['rechterkamer',ventricular,370,490],['linkerkamer',ventricular,600,490]];
   elements.forEach(([id,on,cx,cy])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;const scale=on?(atrial?0.965:0.94):1;el.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`)});
-  const valveStates=[['tricuspidalis',!ventricular],['mitralis',!ventricular],['pulmonalisklep',ventricular&&ms>=385],['aortaklep',ventricular&&ms>=385]];
+  const valveStates=[['tricuspidalis',ms<300||ms>=685],['mitralis',ms<300||ms>=685],['pulmonalisklep',ventricular&&ms>=385],['aortaklep',ventricular&&ms>=385]];
   valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#126f53':'#76243b';el.style.strokeWidth=open?'5':'4';el.style.opacity=open?'0.7':'1';});
   const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=(ms>=300&&ms<385)||(ms>=585&&ms<685)?'0.25':'1';
 }
