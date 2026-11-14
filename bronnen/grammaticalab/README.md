@@ -47,6 +47,10 @@ node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
 3. **Nagekeken** (`bouw/review/`): Claude heeft (stand 9-11-2026) 2.160 zinnen met hun ontleding gelezen, in drie rondes
    (`review/*.txt`) en per zin een oordeel gegeven in `review/oordeel.txt`
    (`x` = weg, `-lv` = alleen dat onderwerp weg). Ruim 1.500 zinnen bleven over. Alleen deze komen in Oefenen. Nieuwe rondes maak je met `nieuwe_ronde.py`.
+   **Eigennamen** zijn zelfstandige naamwoorden van het subtype *eigennaam* (besluit JT, issue #457). Codes in `p`:
+   `e` = eigennaam, `z` = soortnaam; de zn-vraag telt beide mee en de uitleg noemt het subtype
+   (*Emma: eigennaam (zelfstandig naamwoord)*, *fiets: soortnaam*). Een hoofdletter alleen is geen bewijs:
+   bij twijfel (`naam_soort()` geeft `twijfel`) vervalt de zin voor zn, lw en bn. Op 1F krijgt 1 op 7 zinnen met een naam de zn-vraag.
 4. **Vrij proberen** krijgt daarnaast per niveau ruim 3.500 zinnen die de filters doorkomen maar niet
    één voor één zijn gelezen (veld `n` ontbreekt). In steekproeven zat daarin ongeveer 1 fout op 15 à 20.
    De app toont het label *nog niet nagekeken* en een meldknop.

@@ -2,26 +2,27 @@
 // Eigen tekst en eigen voorbeelden. De stappenplannen volgen de gangbare schoolgrammatica
 // (tijdproef, "wie of wat + gezegde", "aan of voor ervoor denken").
 
-// Woordsoortcodes in een zin: z = zelfstandig naamwoord, l = lidwoord, b = bijvoeglijk naamwoord,
-// e = naam (telt niet als zelfstandig naamwoord), v = voornaamwoord, w = werkwoord, d = bijwoord of ander woord, p = voorzetsel, c = voegwoord,
+// Woordsoortcodes in een zin: z = zelfstandig naamwoord (soortnaam), l = lidwoord, b = bijvoeglijk naamwoord,
+// e = eigennaam (subtype van zelfstandig naamwoord, naast z = soortnaam), v = voornaamwoord, w = werkwoord, d = bijwoord of ander woord, p = voorzetsel, c = voegwoord,
 // t = telwoord, i = tussenwerpsel, . = leesteken.
 export const VNSOORT = { p: 'persoonlijk', b: 'bezittelijk', r: 'wederkerend', g: 'wederkerig', a: 'aanwijzend', t: 'betrekkelijk', v: 'vragend', o: 'onbepaald' };
 
 export const ONDERWERPEN = [
   { id: 'zn', naam: 'Zelfstandig naamwoord', groep: 'Woordsoorten', kort: 'zn', soort: 'woordsoort',
     vraag: 'Klik alle zelfstandige naamwoorden aan.',
-    def: 'Een zelfstandig naamwoord noemt een mens, dier, ding, plaats of begrip. Namen (Emma, Utrecht) tellen we in dit lab niet mee.',
+    def: 'Een zelfstandig naamwoord noemt een mens, dier, ding, plaats of begrip. Er zijn twee soorten: een <b>soortnaam</b> (<i>fiets</i>, <i>hond</i>) en een <b>eigennaam</b> (<i>Emma</i>, <i>Groningen</i>). Beide zijn zelfstandige naamwoorden.',
     stappen: [
-      'Zoek woorden waar je <b>de</b>, <b>het</b> of <b>een</b> voor kunt zetten.',
+      'Zoek eerst de soortnamen: woorden waar je <b>de</b>, <b>het</b> of <b>een</b> voor kunt zetten.',
       'Twijfel je? Zet er <b>die</b> of <b>dat</b> voor, of maak er een meervoud of verkleinwoord van.',
-      'Namen van mensen, plaatsen en landen klik je niet aan. Je herkent ze aan de hoofdletter.'
+      'Zoek ook de eigennamen: de naam van één bepaalde persoon, plaats of land. Die klik je ook aan. Een eigennaam heeft meestal geen lidwoord.'
     ],
     letop: [
+      'Een hoofdletter alleen is geen bewijs: aan het begin van een zin begint elk woord met een hoofdletter, en <i>Nederlandse</i> is een bijvoeglijk naamwoord.',
       'Klik alleen het zelfstandig naamwoord zelf aan, niet het lidwoord of het bijvoeglijk naamwoord ervoor.',
       'Een werkwoord kan een zelfstandig naamwoord worden: <i>het zwemmen</i>, <i>dat lezen</i>.',
       'Niet elk zelfstandig naamwoord heeft een meervoud: <i>melk</i>, <i>geluk</i>.'
     ],
-    hint: ['Voor welke woorden kun je de, het of een zetten?', 'Zelfstandige naamwoorden noemen iemand of iets: een persoon, dier, ding, plaats of begrip.'] },
+    hint: ['Voor welke woorden kun je de, het of een zetten? Denk ook aan namen van personen en plaatsen.', 'Zelfstandige naamwoorden noemen iemand of iets: een persoon, dier, ding, plaats of begrip. Eigennamen horen erbij.'] },
   { id: 'lw', naam: 'Lidwoord', groep: 'Woordsoorten', kort: 'lw', soort: 'woordsoort',
     vraag: 'Klik alle lidwoorden aan.',
     def: 'Er zijn drie lidwoorden: <b>de</b>, <b>het</b> en <b>een</b>. Ze staan voor een zelfstandig naamwoord. De en het zijn bepaalde lidwoorden; een is een onbepaald lidwoord.',
@@ -202,7 +203,7 @@ export function antwoord(s, doel) {
     case 'og': return s.o;
     case 'lv': return s.l || [];
     case 'mv': return s.m || [];
-    default: { const c = { zn: 'z', lw: 'l', bn: 'b', vn: 'v' }[doel]; return s.p.map((x, i) => x === c ? i : -1).filter(i => i >= 0); }
+    default: { const c = { zn: 'ze', lw: 'l', bn: 'b', vn: 'v' }[doel]; return s.p.map((x, i) => c.includes(x) ? i : -1).filter(i => i >= 0); }
   }
 }
 export const woorden = (s, ids) => [...ids].sort((a, b) => a - b).map(i => s.t[i]).join(' ');
@@ -228,10 +229,12 @@ export function vraagMv(s) { return `Aan of voor wie ${gezegdeMet(s, [klein(s, s
 export const ROUTE = { pv: ['pv'], wg: ['pv', 'wg'], og: ['wg', 'og'], lv: ['wg', 'og', 'lv'], mv: ['wg', 'og', 'lv', 'mv'],
   zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'] };
 
-// Namen in de zin: die tellen niet als zelfstandig naamwoord.
-function namen(s) {
-  const n = s.p.map((x, i) => x === 'e' ? s.t[i] : null).filter(Boolean);
-  return n.length ? ` <b>${n.join(', ')}</b> ${n.length === 1 ? 'is een naam' : 'zijn namen'}. Namen klik je hier niet aan.` : '';
+// Subtype van een zelfstandig naamwoord: e = eigennaam, z = soortnaam.
+export const SUBTYPE = { e: 'eigennaam', z: 'soortnaam' };
+export const subtype = (s, i) => SUBTYPE[s.p[i]] || '';
+// "Emma: eigennaam (zelfstandig naamwoord) · fiets: soortnaam"
+export function subtypeLijst(s, ids) {
+  return ids.map(i => `<b>${s.t[i]}</b>: ${s.p[i] === 'e' ? 'eigennaam (zelfstandig naamwoord)' : 'soortnaam'}`).join(' · ');
 }
 
 // Uitleg bij een antwoord, voor deze ene zin.
@@ -245,7 +248,7 @@ export function waarom(s, doel) {
       : `Vraag: <i>${vraagLv(s)}</i> Daar komt in deze zin geen antwoord op. Er is <b>geen lijdend voorwerp</b>.`;
     case 'mv': return a.length ? `Je kunt er <i>aan</i> of <i>voor</i> voor zetten: <i>aan ${lijst}</i>. <b>${lijst}</b> krijgt iets: dat is het meewerkend voorwerp.`
       : `Niemand in deze zin krijgt iets. Er is <b>geen meewerkend voorwerp</b>.`;
-    case 'zn': return `Zelfstandige naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Je kunt er de, het of een voor zetten.${namen(s)}`;
+    case 'zn': return `Zelfstandige naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. ${subtypeLijst(s, a)}.`;
     case 'lw': return a.length ? `Lidwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>.` : 'Er staat geen lidwoord in deze zin.';
     case 'bn': return `Bijvoeglijke naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze zeggen hoe iets of iemand is.`;
     case 'vn': return `Voornaamwoorden: ${a.map(i => `<b>${s.t[i]}</b>${s.y[i] ? ` (${VNSOORT[s.y[i]]})` : ''}`).join(', ')}.`;
@@ -281,8 +284,10 @@ export function stappen(s, doel) {
       break;
     case 'zn': {
       const z = antwoord(s, 'zn');
-      st.push({ titel: 'Zet er de, het of een voor', tekst: `Bij deze woorden kan dat: <b>${z.map(i => s.t[i]).join(', ')}</b>.${namen(s)}`, markeer: { zn: z } });
-      st.push({ titel: 'Controleer', tekst: 'Twijfel je bij een woord? Zet er <i>die</i> of <i>dat</i> voor, of maak er een meervoud of verkleinwoord van. Lukt dat, dan is het een zelfstandig naamwoord.', markeer: { zn: z } });
+      const soort = z.filter(i => s.p[i] === 'z'), eigen = z.filter(i => s.p[i] === 'e');
+      if (soort.length) st.push({ titel: 'Zoek de soortnamen', tekst: `Zet er de, het of een voor: dat kan bij <b>${soort.map(i => s.t[i]).join(', ')}</b>. Dat zijn soortnamen.`, markeer: { zn: soort } });
+      if (eigen.length) st.push({ titel: 'Zoek de eigennamen', tekst: `<b>${eigen.map(i => s.t[i]).join(', ')}</b> ${eigen.length === 1 ? 'is de naam' : 'zijn de namen'} van één bepaalde persoon, plaats of land: ${eigen.length === 1 ? 'een eigennaam' : 'eigennamen'}. ${eigen.length === 1 ? 'Die is' : 'Die zijn'} ook ${eigen.length === 1 ? 'een zelfstandig naamwoord' : 'zelfstandige naamwoorden'}.`, markeer: { zn: z }, soorten: true });
+      st.push({ titel: 'Controleer', tekst: `Alle zelfstandige naamwoorden: ${subtypeLijst(s, z)}. Twijfel je bij een soortnaam? Zet er <i>die</i> of <i>dat</i> voor, of maak er een meervoud of verkleinwoord van.`, markeer: { zn: z }, soorten: true });
       break; }
     case 'lw': {
       st.push({ titel: 'Zoek de zelfstandige naamwoorden', tekst: `De zelfstandige naamwoorden zijn: <b>${antwoord(s, 'zn').map(i => s.t[i]).join(', ')}</b>.`, markeer: { zn: antwoord(s, 'zn') } });

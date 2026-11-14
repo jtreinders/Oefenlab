@@ -1,6 +1,6 @@
 // Grammaticalab — bediening. Inhoud staat in uitleg.js, de zinnen in zinnen-<niveau>.js.
 import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, woorden, waarom, stappen,
-  vraagOnderwerp, vraagLv, vraagMv } from './uitleg.js';
+  vraagOnderwerp, vraagLv, vraagMv, subtype } from './uitleg.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -81,7 +81,7 @@ function tekenZin(s, { klikbaar = false, keuze = new Set(), markeer = {}, ok = n
     if (s.p[i] === '.') return '';
     const r = rollen.filter(x => markeer[x]?.includes(i));
     const hoofd = r.at(-1);
-    const lab = r.map(x => ROLLAB[x]).join(' + ') + (soorten && s.y[i] && r.includes('vn') ? ` · ${VNKORT[s.y[i]]}` : '');
+    const lab = r.map(x => ROLLAB[x]).join(' + ') + (soorten && s.y[i] && r.includes('vn') ? ` · ${VNKORT[s.y[i]]}` : '') + (soorten && r.includes('zn') && subtype(s, i) ? ` · ${subtype(s, i)}` : '');
     const merk = fout.has(i) ? '<span class="x">✗</span>' : ok.has(i) ? '<span class="v">✓</span>' : '';
     const cls = ['tok', ok.has(i) ? 'ok' : '', fout.has(i) ? 'no' : '', zone.has(i) ? 'hintzone' : ''].filter(Boolean).join(' ');
     const rol = hoofd && !ok.has(i) && !fout.has(i) ? ` data-rol="${hoofd}"` : '';
@@ -199,7 +199,7 @@ function renderVraag(R) {
   const beantwoord = q.goed !== null;
   const markeer = beantwoord ? { ...klaarMark, ...(q.goed || q.toon ? { [doel]: ans } : {}) } : klaarMark;
   const fout = new Set(beantwoord && !q.goed ? q.keuze.filter(i => !ans.includes(i)) : (q.poging && !beantwoord ? q.foutKeuze || [] : []));
-  tekenZin(s, { klikbaar: true, keuze, markeer, ok: new Set(q.toon || q.goed ? ans : []), fout, zone, slot: beantwoord, soorten: doel === 'vn' && beantwoord });
+  tekenZin(s, { klikbaar: true, keuze, markeer, ok: new Set(q.toon || q.goed ? ans : []), fout, zone, slot: beantwoord, soorten: ['vn', 'zn'].includes(doel) && beantwoord });
   bijschrift(o.naam, beantwoord ? waarom(s, doel) : '', s);
   const stapTekst = q.route.length > 1 ? `Stap ${q.stap + 1} van ${q.route.length} · ` : '';
   const dots = R.modus === 'oefen' ? `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k >= R.hulp ? 'on' : ''}"></i>`).join('')} ${HULP[R.hulp]}</span>` : '';
@@ -265,13 +265,15 @@ function controleer(R, keuze) {
   } else {
     q.fout = true;
     const wat = [mist.length ? `Je mist ${mist.length} ${mist.length === 1 ? 'woord' : 'woorden'}.` : '', teveel.length ? `Je koos ${teveel.length} ${teveel.length === 1 ? 'woord' : 'woorden'} te veel${teveel.length ? `: ${esc(woorden(s, teveel))}` : ''}.` : ''].join(' ');
+    const mistNaam = doel === 'zn' ? mist.filter(i => s.p[i] === 'e') : [];
+    const naamTip = mistNaam.length ? ` ${esc(woorden(s, mistNaam))}: ${mistNaam.length === 1 ? 'een eigennaam is' : 'eigennamen zijn'} ook ${mistNaam.length === 1 ? 'een zelfstandig naamwoord' : 'zelfstandige naamwoorden'}.` : '';
     const leegFout = !keuze.length && ans.length ? `Er is wel een ${PER_ID[doel].naam.toLowerCase()}.` : (!ans.length && keuze.length ? `Er is in deze zin geen ${PER_ID[doel].naam.toLowerCase()}.` : '');
     if (q.poging < 2) {
       q.foutKeuze = teveel; q.hint = Math.max(q.hint, 1);
-      q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${leegFout || wat} Kijk naar de hint en probeer het nog een keer.` };
+      q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${leegFout || wat}${naamTip} Kijk naar de hint en probeer het nog een keer.` };
     } else {
       q.goed = false; q.toon = true; q.keuze = [...keuze];
-      q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${leegFout || wat} Het goede antwoord staat nu in de zin. ${waarom(s, doel)}` };
+      q.fb = { soort: 'bad', html: `<b>Niet goed.</b> ${leegFout || wat}${naamTip} Het goede antwoord staat nu in de zin. ${waarom(s, doel)}` };
     }
   }
   render();

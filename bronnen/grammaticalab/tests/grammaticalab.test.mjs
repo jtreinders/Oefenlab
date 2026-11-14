@@ -2,7 +2,7 @@
 // node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ONDERWERPEN, VOORBEELDEN, maakZin, antwoord, stappen, waarom } from '../../../site/nederlands/grammaticalab/uitleg.js';
+import { ONDERWERPEN, VOORBEELDEN, maakZin, antwoord, stappen, waarom, subtype } from '../../../site/nederlands/grammaticalab/uitleg.js';
 
 const NIVEAUS = ['1F', '2F', '3F'];
 const bank = Object.fromEntries(await Promise.all(NIVEAUS.map(async n => [n, (await import(`../../../site/nederlands/grammaticalab/zinnen-${n}.js`)).default])));
@@ -20,8 +20,16 @@ test('elke zin is intern consistent', () => {
     if (k.includes('lv')) assert.ok(Array.isArray(s.l) && geldig(s.l) && !s.l.some(i => s.o.includes(i) || s.w.includes(i)), `lv: ${r.t}`);
     if (k.includes('mv')) assert.ok(Array.isArray(s.m) && geldig(s.m) && !s.m.some(i => s.l.includes(i)), `mv: ${r.t}`);
     for (const d of ['zn', 'lw', 'bn', 'vn']) if (k.includes(d)) assert.ok(antwoord(s, d).length, `${d} leeg: ${r.t}`);
-    // namen tellen niet als zn (besluit JT): geen woord met hoofdletter midden in de zin als zn-antwoord
-    if (k.includes('zn')) assert.ok(!antwoord(s, 'zn').some(i => i > 0 && /^\p{Lu}/u.test(s.t[i])), `naam als zn: ${r.t}`);
+    // eigennamen zijn zn (subtype, issue #457): e en z tellen allebei mee; een hoofdletter alleen is geen bewijs,
+    // dus een woord met hoofdletter midden in de zin dat niet als naam is herkend, mag niet als zn-antwoord meetellen
+    if (k.includes('zn')) {
+      const zn = antwoord(s, 'zn');
+      assert.deepEqual(zn, s.p.map((x, i) => 'ze'.includes(x) ? i : -1).filter(i => i >= 0), r.t);
+      assert.ok(zn.length, `zn leeg: ${r.t}`);
+      assert.ok(!zn.some(i => s.p[i] === 'z' && i > 0 && /^\p{Lu}/u.test(s.t[i])), `onzekere naam als zn: ${r.t}`);
+    }
+    for (const i of s.p.keys()) if (s.p[i] === 'e') assert.ok(/^\p{Lu}/u.test(s.t[i]), `eigennaam zonder hoofdletter: ${r.t}`);
+    if (k.includes('lw') || k.includes('bn')) assert.ok(s.p.includes('z'), `lw/bn zonder soortnaam: ${r.t}`);
     // afhankelijkheid: lv vraagt eerst gezegde en onderwerp
     if (k.includes('lv')) assert.ok(k.includes('og') && k.includes('wg'));
     if (k.includes('mv')) assert.ok(k.includes('lv'));
@@ -40,6 +48,33 @@ test('Oefenen heeft per onderwerp en niveau genoeg nagekeken zinnen', () => {
 test('Vrij proberen heeft een grotere voorraad', () => {
   for (const n of NIVEAUS) for (const o of ONDERWERPEN)
     assert.ok(bank[n].filter(r => r.k.split(' ').includes(o.id)).length >= 150, `${o.id} ${n}`);
+});
+
+test('eigennamen: subtype van zelfstandig naamwoord, met eigen uitleg en feedback', () => {
+  const s = maakZin({ zin: 'Emma koopt een fiets in Groningen.', p: 'ewlzpe.' });
+  assert.deepEqual(antwoord(s, 'zn'), [0, 3, 5]);
+  assert.deepEqual([0, 3, 5].map(i => subtype(s, i)), ['eigennaam', 'soortnaam', 'eigennaam']);
+  assert.equal(subtype(s, 1), '');
+  const w = waarom(s, 'zn');
+  assert.match(w, /<b>Emma<\/b>: eigennaam \(zelfstandig naamwoord\)/);
+  assert.match(w, /<b>fiets<\/b>: soortnaam/);
+  assert.match(w, /<b>Groningen<\/b>: eigennaam/);
+  const st = stappen(s, 'zn');
+  assert.ok(st.some(x => x.titel === 'Zoek de eigennamen' && x.markeer.zn.includes(5) && x.soorten));
+  assert.deepEqual(antwoord(s, 'lw'), [2]);
+  // zinsbegin kan een soortnaam zijn; een bijvoeglijk naamwoord met hoofdletter is geen zn
+  const z = maakZin({ zin: 'Fietsen is gezond.', p: 'zwb.' });
+  assert.equal(subtype(z, 0), 'soortnaam');
+  assert.deepEqual(antwoord(maakZin({ zin: 'Hij spreekt Nederlands.', p: 'vwb.' }), 'zn'), []);
+});
+
+test('1F: eigennamen zijn een korte introductie, vooral soortnamen', () => {
+  for (const n of NIVEAUS) {
+    const zn = bank[n].filter(r => r.k.split(' ').includes('zn'));
+    const naam = zn.filter(r => r.p.includes('e')).length;
+    assert.ok(naam > 0, `${n}: geen eigennamen`);
+    if (n === '1F') assert.ok(naam / zn.length < 0.2, `1F te veel eigennamen: ${naam}/${zn.length}`);
+  }
 });
 
 test('uitleg: voorbeelden kloppen en elke stap heeft tekst', () => {
