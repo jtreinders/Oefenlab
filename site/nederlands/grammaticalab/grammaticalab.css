@@ -61,3 +61,12 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 }
 @media (max-width:520px){.tok,.leesteken{font-size:1.15rem}}
 .stage.zinvak .stage-msg{position:static;width:100%;padding:8px}
+
+/* deellabs (één onderwerp per pagina): links naar de andere onderdelen */
+.andere{margin-top:16px}
+.andere h3{margin:0 0 4px;font-size:1rem}
+.anderegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px}
+.andere ul{list-style:none;margin:0;padding:0;display:grid}
+.andere li a{display:flex;align-items:center;min-height:44px}
+.andere a[aria-current="page"]{font-weight:700;text-decoration:none;color:var(--ink)}
+.andere a{color:var(--vak)}

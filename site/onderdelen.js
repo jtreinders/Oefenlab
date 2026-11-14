@@ -73,7 +73,9 @@ window.VAKKEN = [
     { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
-    { id: "grammatica", naam: "Grammatica", icoon: "boek" }
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
+    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
@@ -105,6 +107,78 @@ window.ONDERDELEN = [
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",
     plaatje: "img/grammaticalab.jpg",
     bestand: "nederlands/grammaticalab/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Zelfstandig naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Klik de zelfstandige naamwoorden aan in echte zinnen. Met uitleg, hints en drie niveaus.",
+    plaatje: "img/grammatica-zelfstandig-naamwoord.jpg",
+    bestand: "nederlands/grammaticalab/zelfstandig-naamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Lidwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Zoek de, het en een in echte zinnen. Met uitleg, hints en drie niveaus.",
+    plaatje: "img/grammatica-lidwoord.jpg",
+    bestand: "nederlands/grammaticalab/lidwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Bijvoeglijk naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Welk woord zegt hoe iets is? Klik de bijvoeglijke naamwoorden aan in echte zinnen.",
+    plaatje: "img/grammatica-bijvoeglijk-naamwoord.jpg",
+    bestand: "nederlands/grammaticalab/bijvoeglijk-naamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Voornaamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Klik de voornaamwoorden aan in echte zinnen en zie welke soort het is.",
+    plaatje: "img/grammatica-voornaamwoord.jpg",
+    bestand: "nederlands/grammaticalab/voornaamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Persoonsvorm", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
+    plaatje: "img/grammatica-persoonsvorm.jpg",
+    bestand: "nederlands/grammaticalab/persoonsvorm.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Werkwoordelijk gezegde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Klik alle werkwoorden van het gezegde aan. Je oefent stap voor stap, met steeds minder hulp.",
+    plaatje: "img/grammatica-werkwoordelijk-gezegde.jpg",
+    bestand: "nederlands/grammaticalab/werkwoordelijk-gezegde.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Onderwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Wie of wat doet het? Zoek het onderwerp in echte zinnen, stap voor stap.",
+    plaatje: "img/grammatica-onderwerp.jpg",
+    bestand: "nederlands/grammaticalab/onderwerp.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Lijdend voorwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Zoek het lijdend voorwerp in echte zinnen. Je oefent stap voor stap, met steeds minder hulp.",
+    plaatje: "img/grammatica-lijdend-voorwerp.jpg",
+    bestand: "nederlands/grammaticalab/lijdend-voorwerp.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Meewerkend voorwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Wie krijgt iets? Zoek het meewerkend voorwerp in echte zinnen, stap voor stap.",
+    plaatje: "img/grammatica-meewerkend-voorwerp.jpg",
+    bestand: "nederlands/grammaticalab/meewerkend-voorwerp.html"
   },
 
   {

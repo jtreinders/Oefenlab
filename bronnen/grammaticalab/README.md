@@ -9,6 +9,23 @@ De app staat in `site/nederlands/grammaticalab/`:
 | `uitleg.js` | vakinhoud: onderwerpen, stappenplannen, eigen voorbeeldzinnen, stap-voor-stap-teksten |
 | `zinnen-1F.js`, `zinnen-2F.js`, `zinnen-3F.js` | de zinnenbank, **gebouwd**; niet met de hand aanpassen |
 
+## Kleine labs per onderwerp (deellabs)
+
+Naast het hele lab (`index.html`) is er per onderwerp een kleine pagina: `zelfstandig-naamwoord.html`,
+`lidwoord.html`, `bijvoeglijk-naamwoord.html`, `voornaamwoord.html`, `persoonsvorm.html`,
+`werkwoordelijk-gezegde.html`, `onderwerp.html`, `lijdend-voorwerp.html` en `meewerkend-voorwerp.html`.
+Het is dezelfde app met `<body data-onderwerp="…">`: het onderwerp staat vast en de keuzelijst is weg.
+
+```sh
+python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # bouwt de negen pagina's uit index.html
+python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check
+```
+
+- Verander je `index.html`, bouw dan de deellabs opnieuw. Pas de deellabs niet met de hand aan.
+- Opslag: het hele lab gebruikt `grammaticalab-staat`, een deellab `grammaticalab-staat-<id>`.
+  De voortgang (gehaald, beste score) wordt bij het openen samengevoegd, in beide richtingen.
+- Elk deellab heeft een eigen tegel (onderwerp *Woordsoorten* of *Zinsdelen*) en kaartplaatje `img/grammatica-<naam>.jpg`.
+
 ## Zinnenbank bouwen
 
 ```sh

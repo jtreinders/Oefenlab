@@ -18,14 +18,32 @@ const ROLNAAM = { pv: 'persoonsvorm', wg: 'werkwoordelijk gezegde', og: 'onderwe
 // ---------- toestand ----------
 const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: false },
   uitleg: { onderwerp: 'zn', vb: 0, stap: 0 }, voortgang: {}, gezien: [], ronde: { oefen: null, vrij: null } });
-let S = Object.assign(standaard(), lees('staat', {}));
+// Deellab: <body data-onderwerp="zn"> zet één onderwerp vast. Het hele Grammaticalab heeft dat attribuut niet.
+const VAST = PER_ID[document.body.dataset.onderwerp] ? document.body.dataset.onderwerp : null;
+const STAAT = VAST ? `staat-${VAST}` : 'staat';
+let S = Object.assign(standaard(), lees(STAAT, {}));
 S.vrij = { ...S.vrij, ongezien: false };   // ongeziene zinnen staan bij elk bezoek eerst uit
 for (const k of ['oefen', 'vrij', 'uitleg']) S[k] = Object.assign(standaard()[k], S[k]);
 S.ronde = Object.assign({ oefen: null, vrij: null }, S.ronde);
 const tabUitUrl = new URLSearchParams(location.search).get('tab');
 if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+if (VAST) {
+  for (const k of ['oefen', 'vrij', 'uitleg']) if (S[k].onderwerp !== VAST) S[k] = { ...standaard()[k], onderwerp: VAST };
+  for (const k of ['oefen', 'vrij']) if (S.ronde[k] && S.ronde[k].onderwerp !== VAST) S.ronde[k] = null;
+  // Voortgang is gedeeld met het hele Grammaticalab: wat daar gehaald is, telt hier ook, en andersom.
+  for (const [k, p] of Object.entries(lees('staat', {}).voortgang || {})) if (k.startsWith(VAST + ':')) S.voortgang[k] = voegSamen(S.voortgang[k], p);
+} else {
+  for (const o of ONDERWERPEN) for (const [k, p] of Object.entries(lees(`staat-${o.id}`, {}).voortgang || {})) if (k.startsWith(o.id + ':')) S.voortgang[k] = voegSamen(S.voortgang[k], p);
+}
+function voegSamen(a, b) {
+  if (!a) return b; if (!b) return a;
+  const uit = { best: Math.max(a.best || 0, b.best || 0) };
+  if (a.gehaald || b.gehaald) uit.gehaald = true;
+  return uit;
+}
+const mijnOnderwerpen = () => VAST ? [PER_ID[VAST]] : ONDERWERPEN;
 let opslagWerkt = bewaar('test', 1);
-const opslaan = () => { opslagWerkt = bewaar('staat', S); };
+const opslaan = () => { opslagWerkt = bewaar(STAAT, S); };
 let demo = null, speel = null;
 
 // ---------- zinnen laden (per niveau, pas als het nodig is) ----------
@@ -125,19 +143,19 @@ function renderOefen() {
   if (R && R.klaar) return renderResultaat(R);
   if (R) return renderVraag(R);
   const o = PER_ID[S.oefen.onderwerp], vg = S.voortgang;
-  tekenZin(null); bijschrift('', 'Kies een onderwerp en een niveau. Bekijk eerst een voorbeeld, of begin meteen.');
+  tekenZin(null); bijschrift('', VAST ? 'Kies een niveau. Bekijk eerst een voorbeeld, of begin meteen.' : 'Kies een onderwerp en een niveau. Bekijk eerst een voorbeeld, of begin meteen.');
   $('#legenda').innerHTML = '';
   $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2>
     <p>Je oefent tien zinnen. Je begint met veel hulp: je zoekt het antwoord in kleine stappen. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <div class="pick keuze"><label for="o-ond">Onderwerp<select id="o-ond">${opties(o.id)}</select></label>
+    <div class="pick keuze">${VAST ? '' : `<label for="o-ond">Onderwerp<select id="o-ond">${opties(o.id)}</select></label>`}
       <div><span class="picklabel">Niveau</span> <span class="small">(${NIVEAU_UITLEG[S.oefen.niveau]})</span><br>${nivKnoppen('o-niv', S.oefen.niveau)}</div></div>
     <div class="actions"><button type="button" class="btn sec" id="o-demo">▶ Eerst voordoen</button><button type="button" class="btn" id="o-start">Start oefenen</button></div>
     <p class="small" id="o-info"></p></section>
     <section class="card"><h2>Jouw voortgang</h2>
     <table class="voortgang"><thead><tr><th>Onderwerp</th>${NIVEAUS.map(n => `<th class="c">${n}</th>`).join('')}</tr></thead><tbody>
-    ${ONDERWERPEN.map(x => `<tr><td>${x.naam}</td>${NIVEAUS.map(n => { const p = vg[`${x.id}:${n}`]; return `<td class="c">${p?.gehaald ? '<span class="ok">✓ gehaald</span>' : p ? `${p.best} van ${RONDE}` : '–'}</td>`; }).join('')}</tr>`).join('')}
+    ${mijnOnderwerpen().map(x => `<tr><td>${x.naam}</td>${NIVEAUS.map(n => { const p = vg[`${x.id}:${n}`]; return `<td class="c">${p?.gehaald ? '<span class="ok">✓ gehaald</span>' : p ? `${p.best} van ${RONDE}` : '–'}</td>`; }).join('')}</tr>`).join('')}
     </tbody></table><p class="small">Gehaald = 8 van de 10 zinnen zonder fout. Je voortgang blijft in deze browser.${opslagWerkt ? '' : ' <b>Let op: deze browser bewaart niets. Je voortgang verdwijnt als je de pagina sluit.</b>'}</p></section>`;
-  $('#o-ond').onchange = e => kiesUit(e, () => { S.oefen.onderwerp = e.target.value; });
+  $('#o-ond') && ($('#o-ond').onchange = e => kiesUit(e, () => { S.oefen.onderwerp = e.target.value; }));
   $('#o-niv').querySelectorAll('button').forEach(b => b.onclick = () => { S.oefen.niveau = b.dataset.niv; render(); $(`#o-niv [data-niv="${b.dataset.niv}"]`)?.focus(); });
   $('#o-start').onclick = () => start('oefen');
   $('#o-demo').onclick = () => startDemo();
@@ -193,7 +211,7 @@ function renderVraag(R) {
   const laatsteStap = q.stap === q.route.length - 1, laatsteZin = !R.onbeperkt && R.i === R.zinnen.length - 1;
   const volgende = beantwoord ? `<button type="button" class="btn" id="q-verder">${!laatsteStap ? 'Volgende stap →' : laatsteZin ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>` : '';
   const stappenLijst = q.route.length > 1 ? `<ol class="stappenlijst">${q.route.map((d, k) => `<li class="${k < q.stap || (k === q.stap && beantwoord) ? 'done' : ''} ${k === q.stap ? 'nu' : ''}"><span class="num">${k < q.stap || (k === q.stap && beantwoord) ? '✓' : k + 1}</span>${PER_ID[d].naam}${k < q.stap ? `: <b>${esc(woorden(s, antwoord(s, d)) || 'geen')}</b>` : ''}</li>`).join('')}</ol>` : '';
-  $('#left').innerHTML = `<div class="qhead"><span>${hoofd.naam} · ${R.niveau} · zin ${R.i + 1}${totaal}</span>${dots}${s.n ? '' : '<span class="tag" title="Deze zin is automatisch gecontroleerd, maar niet één voor één nagekeken.">nog niet nagekeken</span>'}<span class="grow"></span><button type="button" class="link" id="q-stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${hoofd.naam} · ${R.niveau} · zin ${R.i + 1}${totaal}</span>${dots}${s.n ? '' : '<span class="tag" title="Deze zin is automatisch gecontroleerd, maar niet één voor één nagekeken.">nog niet nagekeken</span>'}<span class="grow"></span><button type="button" class="link" id="q-stop">${VAST && R.modus === 'vrij' ? 'Ander niveau of stoppen' : 'Stoppen'}</button></div>
     <section class="card step">
       <div class="prompt" tabindex="-1"><div class="ask">${stapTekst}${o.naam}</div><div class="big vraagtekst">${o.vraag}</div>${o.geen && !beantwoord ? `<div class="small">${o.geen}</div>` : ''}</div>
       ${stappenLijst}
@@ -298,9 +316,9 @@ function renderResultaat(R) {
   $('#left').innerHTML = `<section class="card"><h2 tabindex="-1">Resultaat</h2>
     <p>${PER_ID[R.onderwerp].naam} · ${R.niveau}</p>
     <div class="sumgrid"><div><b>${oef ? schoon : goed}</b>${oef ? 'zonder fout' : 'goed'}</div><div><b>${R.res.length - (oef ? schoon : goed)}</b>${oef ? 'met een fout' : 'niet goed'}</div><div><b>${R.hints}</b>hints</div></div>
-    ${oef ? (schoon >= GEHAALD ? '<div class="fb good"><b>Gehaald!</b> Kies een volgend onderwerp of een hoger niveau.</div>' : `<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${GEHAALD} van de ${RONDE} zinnen zonder fout nodig. Oefen dit onderwerp nog een keer.</div>`) : ''}
+    ${oef ? (schoon >= GEHAALD ? `<div class="fb good"><b>Gehaald!</b> ${VAST ? 'Kies een hoger niveau, of oefen een ander onderdeel.' : 'Kies een volgend onderwerp of een hoger niveau.'}</div>` : `<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${GEHAALD} van de ${RONDE} zinnen zonder fout nodig. Oefen dit onderwerp nog een keer.</div>`) : ''}
     <ul class="reslist">${R.res.map(r => `<li><span class="mk ${(oef ? r.schoon : r.goed) ? 'ok' : 'no'}">${(oef ? r.schoon : r.goed) ? '✓' : '✗'}</span>${esc(r.zin)}</li>`).join('')}</ul>
-    <div class="actions"><button type="button" class="btn" id="r-opnieuw">Nog een ronde</button><button type="button" class="btn sec" id="r-terug">Ander onderwerp kiezen</button></div></section>`;
+    <div class="actions"><button type="button" class="btn" id="r-opnieuw">Nog een ronde</button><button type="button" class="btn sec" id="r-terug">${VAST ? 'Ander niveau kiezen' : 'Ander onderwerp kiezen'}</button></div></section>`;
   $('#r-opnieuw').onclick = () => { S.ronde[R.modus] = null; start(R.modus); };
   $('#r-terug').onclick = () => { S.ronde[R.modus] = null; render(); };
 }
@@ -351,17 +369,17 @@ function renderVrij() {
   if (R && R.klaar) return renderResultaat(R);
   if (R) return renderVraag(R);
   const c = S.vrij;
-  tekenZin(null); bijschrift('', 'Kies een onderwerp. Je krijgt zinnen die je zelf ontleedt.'); $('#legenda').innerHTML = '';
+  tekenZin(null); bijschrift('', VAST ? 'Kies een niveau. Je krijgt zinnen die je zelf ontleedt.' : 'Kies een onderwerp. Je krijgt zinnen die je zelf ontleedt.'); $('#legenda').innerHTML = '';
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Je krijgt telkens een nieuwe zin. Klik de woorden aan en controleer. Lukt het niet? Vraag een hint: elke hint helpt een stap verder.</p></div></details></div>
-    <p>Hier krijg je geen beoordeling. Kies een onderwerp en oefen zo veel zinnen als je wilt.</p>
-    <div class="pick keuze"><label for="v-ond">Onderwerp<select id="v-ond">${opties(c.onderwerp)}</select></label>
+    <p>Hier krijg je geen beoordeling. ${VAST ? 'Kies een niveau' : 'Kies een onderwerp'} en oefen zo veel zinnen als je wilt.</p>
+    <div class="pick keuze">${VAST ? '' : `<label for="v-ond">Onderwerp<select id="v-ond">${opties(c.onderwerp)}</select></label>`}
       <div><span class="picklabel">Niveau</span> <span class="small">(${NIVEAU_UITLEG[c.niveau]})</span><br>${nivKnoppen('v-niv', c.niveau)}</div>
       <label for="v-aantal">Aantal zinnen<select id="v-aantal">${[5, 10, 20, 0].map(n => `<option value="${n}" ${n === c.aantal ? 'selected' : ''}>${n || 'Onbeperkt'}</option>`).join('')}</select></label>
       <label class="check"><input type="checkbox" id="v-ongezien" ${c.ongezien ? 'checked' : ''}><span>Ook nieuwe zinnen die nog niet zijn nagekeken<br><span class="small">Daarin kan af en toe een fout zitten. Meld die dan.</span></span></label></div>
     <div class="actions"><button type="button" class="btn" id="v-start">Start</button></div>
     <p class="small" id="v-info"></p></section>`;
-  $('#v-ond').onchange = e => kiesUit(e, () => { c.onderwerp = e.target.value; });
+  $('#v-ond') && ($('#v-ond').onchange = e => kiesUit(e, () => { c.onderwerp = e.target.value; }));
   $('#v-niv').querySelectorAll('button').forEach(b => b.onclick = () => { c.niveau = b.dataset.niv; render(); $(`#v-niv [data-niv="${b.dataset.niv}"]`)?.focus(); });
   $('#v-aantal').onchange = e => { c.aantal = +e.target.value; opslaan(); };
   $('#v-ongezien').onchange = e => { c.ongezien = e.target.checked; opslaan(); };
@@ -374,7 +392,7 @@ function renderUitleg() {
   const s = maakZin(vb[Math.min(u.vb, vb.length - 1)]), st = stappen(s, o.id), k = Math.min(u.stap, st.length - 1);
   tekenZin(s, { markeer: st[k].markeer, soorten: st[k].soorten }); bijschrift(st[k].titel, '');
   $('#left').innerHTML = `<section class="card"><h2>Uitleg</h2>
-      <div class="pick keuze"><label for="u-ond">Welk onderwerp wil je uitgelegd krijgen?<select id="u-ond">${opties(o.id)}</select></label></div>
+      ${VAST ? '' : `<div class="pick keuze"><label for="u-ond">Welk onderwerp wil je uitgelegd krijgen?<select id="u-ond">${opties(o.id)}</select></label></div>`}
       <span class="tag" style="justify-self:start">${o.soort === 'woordsoort' ? 'Woordsoort: je benoemt losse woorden' : 'Zinsdeel: je benoemt een woord of een groep woorden'}</span>
       <h3>${o.naam}</h3><p>${o.def}</p></section>
     <section class="card walk"><h2>Stap voor stap</h2>
@@ -383,7 +401,7 @@ function renderUitleg() {
     <section class="card naslag"><h2>Zo herken je het</h2><ol>${o.stappen.map(x => `<li>${x}</li>`).join('')}</ol>
       <h3>Let op</h3><ul>${o.letop.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Oefen ${o.naam.toLowerCase()} →</button></div></section>`;
-  $('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; });
+  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; }));
   document.querySelectorAll('[data-vb]').forEach(b => b.onclick = () => { stopSpeel(); u.vb = +b.dataset.vb; u.stap = 0; render(); $(`[data-vb="${u.vb}"]`)?.focus(); });
   bindWalk(st, () => u.stap, v => { u.stap = v; });
   $('#u-oefen').onclick = () => { S.oefen.onderwerp = o.id; S.ronde.oefen = null; demo = null; kiesTab('oefen'); };
@@ -405,7 +423,14 @@ $('#export-meldingen').onclick = () => {
   $('#docent-status').textContent = `${lijst.length} melding(en) geëxporteerd.`;
 };
 $('#wis-meldingen').onclick = () => { if (confirmVraag('Alle meldingen in deze browser wissen?')) { bewaar('meldingen', []); $('#docent-status').textContent = 'Meldingen gewist.'; } };
-$('#wis-voortgang').onclick = () => { if (confirmVraag('Je voortgang en lopende rondes wissen?')) { S = standaard(); demo = null; render(); $('#docent-status').textContent = 'Voortgang gewist.'; } };
+$('#wis-voortgang').onclick = () => { if (confirmVraag('Je voortgang en lopende rondes wissen?')) { wisGedeeld(); S = standaard(); if (VAST) for (const k of ['oefen', 'vrij', 'uitleg']) S[k].onderwerp = VAST; demo = null; render(); $('#docent-status').textContent = 'Voortgang gewist.'; } };
+// Voortgang staat ook bij de deellabs (of, vanuit een deellab, bij het hele lab). Wis die mee, anders komt ze terug.
+function wisGedeeld() {
+  const leeg = (sleutel, begin) => { const st = lees(sleutel, null); if (!st?.voortgang) return;
+    for (const k of Object.keys(st.voortgang)) if (!begin || k.startsWith(begin)) delete st.voortgang[k];
+    bewaar(sleutel, st); };
+  if (VAST) leeg('staat', VAST + ':'); else for (const o of ONDERWERPEN) leeg(`staat-${o.id}`, '');
+}
 function confirmVraag(t) {
   // Geen pop-up: tweemaal klikken binnen vijf seconden bevestigt.
   const nu = Date.now();
@@ -414,3 +439,5 @@ function confirmVraag(t) {
 }
 
 render();
+// Deellab: Vrij proberen begint meteen met een zin op het laatst gekozen niveau. Via "Ander niveau of stoppen" kom je bij de keuzes.
+if (VAST && S.tab === 'vrij' && !S.ronde.vrij && !tabUitUrl) start('vrij');

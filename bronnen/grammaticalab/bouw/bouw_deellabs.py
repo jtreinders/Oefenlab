@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Bouwt de negen kleine grammaticalabs (één onderwerp per pagina) uit index.html van het Grammaticalab.
+
+    python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # schrijft de pagina's
+    python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check   # controleert of ze actueel zijn
+
+Een deellab is dezelfde app (app.js, uitleg.js, zinnen-*.js) met <body data-onderwerp="...">.
+Pas dus index.html of app.js aan, en bouw daarna opnieuw. De pagina's zelf niet met de hand wijzigen.
+"""
+import sys
+from pathlib import Path
+
+MAP = Path(__file__).resolve().parents[3] / 'site' / 'nederlands' / 'grammaticalab'
+
+# id, bestandsnaam, titel, groep, ondertitel, beschrijving (ook voor zoekmachines)
+DEELLABS = [
+    ('zn', 'zelfstandig-naamwoord', 'Zelfstandig naamwoord', 'Woordsoorten', 'woordsoort',
+     'Oefen het zelfstandig naamwoord: klik de zelfstandige naamwoorden aan in echte zinnen, met uitleg en hints op drie niveaus.'),
+    ('lw', 'lidwoord', 'Lidwoord', 'Woordsoorten', 'woordsoort',
+     'Oefen het lidwoord: klik de lidwoorden aan in echte zinnen, met uitleg en hints op drie niveaus.'),
+    ('bn', 'bijvoeglijk-naamwoord', 'Bijvoeglijk naamwoord', 'Woordsoorten', 'woordsoort',
+     'Oefen het bijvoeglijk naamwoord: klik de bijvoeglijke naamwoorden aan in echte zinnen, met uitleg en hints op drie niveaus.'),
+    ('vn', 'voornaamwoord', 'Voornaamwoord', 'Woordsoorten', 'woordsoort',
+     'Oefen het voornaamwoord: klik de voornaamwoorden aan in echte zinnen en zie welke soort het is, met uitleg en hints op drie niveaus.'),
+    ('pv', 'persoonsvorm', 'Persoonsvorm', 'Zinsdelen', 'zinsdeel',
+     'Oefen de persoonsvorm: zoek de persoonsvorm in echte zinnen met de tijdproef, met uitleg en hints op drie niveaus.'),
+    ('wg', 'werkwoordelijk-gezegde', 'Werkwoordelijk gezegde', 'Zinsdelen', 'zinsdeel',
+     'Oefen het werkwoordelijk gezegde: klik alle werkwoorden van het gezegde aan in echte zinnen, stap voor stap op drie niveaus.'),
+    ('og', 'onderwerp', 'Onderwerp', 'Zinsdelen', 'zinsdeel',
+     'Oefen het onderwerp: zoek het onderwerp in echte zinnen met de vraag wie of wat, stap voor stap op drie niveaus.'),
+    ('lv', 'lijdend-voorwerp', 'Lijdend voorwerp', 'Zinsdelen', 'zinsdeel',
+     'Oefen het lijdend voorwerp: zoek het lijdend voorwerp in echte zinnen, stap voor stap op drie niveaus.'),
+    ('mv', 'meewerkend-voorwerp', 'Meewerkend voorwerp', 'Zinsdelen', 'zinsdeel',
+     'Oefen het meewerkend voorwerp: zoek het meewerkend voorwerp in echte zinnen, stap voor stap op drie niveaus.'),
+]
+
+
+def vervang(tekst, oud, nieuw):
+    if tekst.count(oud) != 1:
+        sys.exit(f'bouw_deellabs: verwacht precies één keer in index.html: {oud!r}')
+    return tekst.replace(oud, nieuw)
+
+
+def maak(basis, lab):
+    oid, _, titel, _, soort, beschrijving = lab
+    t = basis
+    t = vervang(t, '<title>Grammaticalab</title>', f'<title>{titel} oefenen · Grammaticalab</title>')
+    start = t.index('<meta name="description" content="')
+    einde = t.index('">', start)
+    t = t[:start] + f'<meta name="description" content="{beschrijving}' + t[einde:]
+    t = vervang(t, '<body data-vak="nederlands">', f'<body data-vak="nederlands" data-onderwerp="{oid}">')
+    t = vervang(t, '<h1 class="logo">Grammaticalab <small>woordsoorten en zinsdelen</small></h1>',
+                f'<h1 class="logo">{titel} <small>Grammaticalab · {soort}</small></h1>')
+    groepen = []
+    for groep in ('Woordsoorten', 'Zinsdelen'):
+        items = ''.join(
+            f'<li><a href="{naam}.html"{" aria-current=\"page\"" if i == oid else ""}>{tt}</a></li>'
+            for i, naam, tt, g, _, _ in DEELLABS if g == groep)
+        groepen.append(f'<div><h3>{groep}</h3><ul>{items}</ul></div>')
+    nav = ('  <nav class="card andere" aria-label="Andere onderdelen van de grammatica">\n'
+           '    <h2>Ander onderdeel oefenen</h2>\n'
+           f'    <div class="anderegrid">{"".join(groepen)}</div>\n'
+           '    <p><a href="index.html">Alles in één lab: Grammaticalab →</a></p>\n'
+           '  </nav>\n\n')
+    t = vervang(t, '  <details class="card docent uitklap">', nav + '  <details class="card docent uitklap">')
+    t = vervang(t, '<p><b>Opbouw.</b>',
+                f'<p><b>Dit is een klein lab.</b> Het is hetzelfde als het <a href="index.html">Grammaticalab</a>, maar met alleen het onderwerp <i>{titel.lower()}</i>. De voortgang telt in beide mee.</p>\n    <p><b>Opbouw.</b>')
+    kop = '<!-- Gebouwd door bronnen/grammaticalab/bouw/bouw_deellabs.py uit index.html. Niet met de hand aanpassen. -->'
+    return vervang(t, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + kop + '\n')
+
+
+def main():
+    check = '--check' in sys.argv
+    basis = (MAP / 'index.html').read_text(encoding='utf-8')
+    fout = 0
+    for lab in DEELLABS:
+        pad = MAP / f'{lab[1]}.html'
+        nieuw = maak(basis, lab)
+        if check:
+            if not pad.exists() or pad.read_text(encoding='utf-8') != nieuw:
+                print(f'niet actueel: {pad.name}')
+                fout += 1
+        else:
+            pad.write_text(nieuw, encoding='utf-8')
+            print(f'geschreven: {pad.name}')
+    if check:
+        print('Deellabs actueel.' if not fout else 'Draai bouw_deellabs.py opnieuw.')
+    sys.exit(1 if fout else 0)
+
+
+if __name__ == '__main__':
+    main()
