@@ -58,3 +58,8 @@ Anatomische beoordeling, correctie van deze vectorbasis en daarna pas een lossta
 - Dit corrigeert de **visuele continuïteit**, maar bewijst nog niet dat de voor-/achterligging en anatomische richting kloppen.
 - Bij medische review extra controleren: instroom onderste holle ader aan caudale zijde rechterboezem; aansluiting longaders aan achterzijde linkerboezem; juiste perspectiefwerking.
 - Geometrische, browser- en anatomische acceptatie blijven open; geen productie-integratie.
+
+## Controle van route-kanaalkoppelingen
+Het anatomiemodel benoemt per bloedstroomroute nu ook het eventuele verbindingskanaal in de SVG. De preview markeert bij een routekeuze zowel begin- en eindonderdeel, de hartklep als het kanaal. Regressietests controleren de vijf koppelingen en de aanwezigheid van de SVG-elementen.
+
+**Beperking:** deze checks bewijzen de semantische koppeling, niet dat de getekende lijnen elkaar werkelijk raken of anatomisch plausibel over elkaar heen liggen. Visuele review blijft noodzakelijk.
