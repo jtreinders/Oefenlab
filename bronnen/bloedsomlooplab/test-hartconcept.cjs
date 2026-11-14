@@ -56,5 +56,7 @@ assert.equal(toestand(-1).t,799);
 assert.equal(toestand(1600).t,0);
 assert.equal(toestand(800).fase,toestand(0).fase);
 assert.throws(()=>toestand(NaN),TypeError);
+assert.ok(html.includes('prefers-reduced-motion'),'Preview moet verminderde beweging respecteren');
+assert.ok(html.includes("slider.addEventListener('input'"),'Handmatige bediening moet beschikbaar blijven');
 assert.ok(!html.includes('innerHTML'),'Geen ongecontroleerde HTML-injectie');
 console.log('Hartconcept: SVG-structuur, pijlen, lagen en tijdlijn: OK');
