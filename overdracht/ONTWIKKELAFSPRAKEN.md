@@ -32,6 +32,10 @@ De bestaande afbeeldingen in Toetslab hebben **geen prioriteit** voor verbeterin
 
 Dit geldt ook voor AI-assistenten, waaronder ChatGPT, Codex en Claude. Het nieuwe mergebeleid vervangt uitsluitend de afzonderlijke mergegoedkeuring, niet het voorafgaande scope-akkoord. Geen brede sitebrede refactor of autonome aanpassing van meerdere labs tegelijk zonder aparte toestemming.
 
+## 3b. Zelfstandig uitvoeren (besluit 14 november 2026)
+
+De stappen 1–3 hierboven gelden volledig voor de referentielabs en voor wijzigingen die een expliciet voorbehouden besluit vragen. Voor reguliere technische wijzigingen, onderhoud, bouw- en testcontroles en documentatie geldt: de opdracht van JT is het scope-akkoord, agents voeren uit, mergen zelfstandig wanneer de vereiste controles slagen en vragen niet om afzonderlijke goedkeuring. De volledige lijst van zelfstandige handelingen, de gevallen waarin toestemming van JT nodig blijft (workflows, beveiliging en instellingen, publicatie, grote ontwerpwijzigingen, voorbehouden goedkeuringen), de veiligheidsvoorwaarden en de route bij geblokkeerde workflowruns staan in `AGENTS.md` (*Werkafspraken 14-11-2026*).
+
 ## 3a. Praktijkvalidatie na publicatie (besluit 14 november 2026)
 
 Een praktijk- of leerlingtest is **geen verplichte voorwaarde** voor merge of publicatie. Juist de online proef- of bètaversie kan worden gebruikt om met leerlingen en docenten te testen. Agents ronden een PR af op basis van de toepasselijke technische, inhoudelijke en regressiecontroles en de bestaande scope-/mergeafspraken; ze laten een PR niet openstaan uitsluitend omdat praktijkfeedback ontbreekt.

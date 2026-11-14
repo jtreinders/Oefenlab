@@ -94,6 +94,12 @@ handmatig worden gestart; de publicatieworkflow is sinds 11-11-2026 alleen
 handmatig. Raadpleeg de actuele workflow om triggers en paden te verifiëren.
 Een workflow die wordt overgeslagen is geen testresultaat voor die app.
 
+PR's van agents blijven bij `pull_request` soms op `action_required` staan (geen jobs, geen
+testresultaat). Een agent start dan uitsluitend een al op `main` staande, alleen-lezen workflow
+zonder secrets handmatig op de PR-branch (`gh workflow run <workflow> --ref <branch>`), en alleen
+als de PR niets onder `.github/` wijzigt; zie `AGENTS.md` (*Werkafspraken 14-11-2026*). Een
+`workflow_dispatch`-run op de PR-commit telt dan als uitslag voor die workflow.
+
 ## Bijwerken
 
 Pas dit overzicht aan wanneer een testscript, workflowtrigger, buildcontrole of
