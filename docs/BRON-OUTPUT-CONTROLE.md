@@ -23,7 +23,7 @@ details zie de [applicatie-index](APPLICATIE-INDEX.md) en gelinkte
 | `bronnen/bouw-overdracht.py` | Bouwt gearchiveerde bronpakketten voor Druk, Hefbomen, Ecosysteemlab, Verkeerslab, Rekenmachine, Boerenlab en Spijsverteringslab buiten `site/` | Nee | Vergelijk de losse uitvoer zelf; deze route bewaart bronpakketten en is niet automatisch bewijs dat elk pakket de actuele gepubliceerde app weergeeft. |
 | `bronnen/stoffenlab/` | `build.py` maakt uitvoer in `out/`, die volgens BOUWEN.md naar `site/` gaat | Nee | Geen volledige bron/site-check vastgesteld. |
 | `bronnen/stoffenonderzoekslab/` | `build.py` kopieert naar `site/natuurkunde/stoffenonderzoekslab/` | Nee | BOUWEN.md documenteert ook handmatige publicatiestappen. |
-| `bronnen/toetslab/` | `build.py` maakt `out/site/toetslab/`, daarna bestanden overnemen naar `site/toetslab/` | **Nee** | BOUWEN.md vraagt om bytevergelijking; `index.html` blijft behouden. |
+| `bronnen/toetslab/` | `build.py --check` bouwt in een tijdelijke map en vergelijkt `toetslab.html` en `banken/*` bytegewijs met `site/toetslab/` | Ja | Schrijft niets. Handmatig beheerd en uitgesloten: `index.html`. Detecteert ontbrekende, afwijkende en onverwachte bestanden. Normale build (`out/`, daarna handmatig overnemen) blijft ongewijzigd. |
 | `bronnen/vlakke-figuren/` | `build_vf.py <map>` → acht HTML-bestanden onder `wiskunde/vlakke-figuren/` plus `wiskunde/koershoekmeter-instrument.js` | Ja | Vergelijkt alle gegenereerde bestanden bytegewijs met `site/`, schrijft niets. `info.html` is handmatig beheerd en niet gecontroleerd. |
 | `bronnen/weerlab/` | `build.py` kopieert naar `site/aardrijkskunde/weerlab/` | Nee | Structurele test bestaat, maar buildscript heeft geen `--check`. |
 | `bronnen/rekenmachine/` | `build.py` | Nee | Uitvoerpad is in de builder genoemd; geen check-optie vastgesteld. |
@@ -57,9 +57,10 @@ worden gegenereerd of gecontroleerd.
   tijdelijke uitvoermap; het is geen `--check` en de oude bouwbestanden voor
   Druk en Verkeerslab mogen niet zonder vergelijking over de huidige siteversie
   heen worden gekopieerd.
-- **Toetslab en Stoffenlab:** `out/` is tussenuitvoer; controleer welke
-  bestanden naar `site/` zijn overgenomen en behoud de handmatig beheerde
-  `index.html` waar de bouwinstructie dat zegt.
+- **Stoffenlab:** `out/` is tussenuitvoer; controleer welke
+  bestanden naar `site/` zijn overgenomen.
+- **Toetslab:** heeft nu `build.py --check`; het overnemen naar
+  `site/toetslab/` blijft handmatig, `index.html` blijft behouden.
 - **Rekenlab:** broncode is verdeeld over fases en er zijn prototypes en
   historische tests. De `--check` van één builder dekt niet automatisch alle
   appbestanden.
@@ -71,13 +72,11 @@ worden gegenereerd of gecontroleerd.
 
 ## Prioriteiten voor later
 
-1. Voeg op een afzonderlijk goedgekeurde taak een niet-schrijvende
-   `--check`-modus toe aan Toetslab, met vergelijking van alle gegenereerde
-   bestanden en expliciete uitsluiting van handmatig beheerde bestanden.
+1. *(Uitgevoerd voor Toetslab: `build.py --check`.)*
 2. Documenteer voor Elektrochemielab en andere apps met zowel `bronnen/` als
    `site/` welke bestanden leidend zijn; maak geen bronrelatie op basis van
    alleen mapnamen.
-3. Maak handmatige kopie-/sitevoorbereidingsstappen bij Boerenlab, Toetslab en
+3. Maak handmatige kopie-/sitevoorbereidingsstappen bij Boerenlab en
    Stoffenlab zichtbaar in hun bestaande bouwinstructies of een vervolgticket.
 4. Leg de dekking en grenzen van gedeeltelijke checks (zoals Rekenlab en
    Rekenhuis) vast bij hun bestaande buildcommando's.
