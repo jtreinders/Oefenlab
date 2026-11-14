@@ -36,6 +36,12 @@
 <path id="rechterkamer-uitstroom" d="M431 425 Q437 397 414 371" stroke="#3278b0" stroke-width="19"/>
 <path id="linkerkamer-uitstroom" d="M532 438 Q527 399 537 368 Q548 340 570 333" stroke="#cb4750" stroke-width="18"/>
 </g>
+<g id="slagaderopeningen" aria-label="Diepte-effect bij de uitstroomopeningen van de kamers">
+<!-- Deze ellipsen simuleren een zichtbare vaatlumen met een donkere binnenwand.
+     De precieze anatomische positie moet nog visueel worden goedgekeurd. -->
+<ellipse id="opening-longslagader" cx="410" cy="362" rx="25" ry="13" transform="rotate(-8 410 362)" fill="url(#opening-diepte)" stroke="#c8a6a0" stroke-width="5"/>
+<ellipse id="opening-aorta" cx="570" cy="349" rx="24" ry="13" transform="rotate(-7 570 349)" fill="url(#opening-rood)" stroke="#e3aaa0" stroke-width="5"/>
+</g>
 <g id="kleppen" fill="#fff1c8" stroke="#754b48" stroke-width="3" stroke-linejoin="round">
 <g id="tricuspidalis"><path id="tricuspidalis-links" d="M280 375 Q311 368 338 375 L340 414 Q318 391 280 375Z"/><path id="tricuspidalis-rechts" d="M340 375 Q363 369 387 375 Q366 394 340 414Z"/></g>
 <g id="mitralis"><path id="mitralis-links" d="M551 375 Q585 369 613 375 L615 414 Q587 388 551 375Z"/><path id="mitralis-rechts" d="M615 375 Q643 368 677 375 Q640 390 615 414Z"/></g>
