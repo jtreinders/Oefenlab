@@ -1,0 +1,40 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hart V2 laagproef</title><style>body{margin:0;background:#111827;color:white;font:16px system-ui}main{max-width:1000px;margin:auto;padding:20px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}#drawing svg{width:100%;height:auto}button,input{accent-color:#76b6ff}button{padding:9px 18px}label{display:block;margin:15px 0}small{color:#bcc6d5}@media(max-width:700px){.layout{grid-template-columns:1fr}}</style></head><body><main><h1>Hartdoorsnede V2 — laagproef</h1><p>Test of vier afzonderlijke hartholten kunnen vervormen terwijl de grote bloedvaten statisch blijven. De vormgeving is nog geen reconstructie van het gedetailleerde referentiebeeld.</p><div class="layout"><div id="drawing" aria-label="Animatie hartdoorsnede"></div><aside><button id="play">Afspelen</button><label for="time">Hartcyclus: <output id="ms">0 ms</output></label><input id="time" type="range" min="0" max="799" value="0" style="width:100%"><p id="phase" aria-live="polite"></p><label><input type="checkbox" id="vessels" checked> Toon grote bloedvaten</label><label><input type="checkbox" id="chordae" checked> Toon peesdraden en spieren</label><small>Demonstratie van technische vervormbaarheid. Geen exacte spiermechanica, klepbeweging of klinisch ECG.</small></aside></div></main><script src="./hart-cyclus.js"></script><script>
+'use strict';
+const host=document.querySelector('#drawing'),slider=document.querySelector('#time'),button=document.querySelector('#play'),phase=document.querySelector('#phase'),msOutput=document.querySelector('#ms');
+let svg=null,t=0,playing=false,raf=0,last=null;
+const specs=[
+ ['rechterboezem',320,450,'boezemcontractie',0.89,0.91],
+ ['linkerboezem',606,445,'boezemcontractie',0.89,0.91],
+ ['rechterkamer',372,694,'kamercontractie',0.88,0.90],
+ ['linkerkamer',599,710,'kamercontractie',0.86,0.89]
+];
+const smooth=x=>x*x*(3-2*x);
+function contraction(time,start,end){if(time<start||time>=end)return 0;const u=(time-start)/(end-start);return Math.sin(Math.PI*smooth(u))}
+function render(v){
+ t=Number(v);slider.value=t;msOutput.value=t+' ms';
+ const state=HartCyclus.toestand(t);phase.textContent=state.fase;
+ if(!svg)return;
+ for(const [id,cx,cy,kind,sx,sy] of specs){
+  const el=svg.querySelector('#'+id),a=kind==='boezemcontractie'?contraction(t,130,300):contraction(t,300,585);
+  const x=1-(1-sx)*a,y=1-(1-sy)*a;
+  el.setAttribute('transform','translate('+cx+' '+cy+') scale('+x+' '+y+') translate('+-cx+' '+-cy+')');
+ }
+ // Papillairspieren en peesdraden volgen de kamers op deze laagproef als groep.
+ const muscle=svg.querySelector('#papillairspieren'),chordae=svg.querySelector('#peesdraden');
+ const a=contraction(t,300,585),shift=10*a;
+ muscle.setAttribute('transform','translate(0 '+(-shift)+')');
+ chordae.setAttribute('transform','translate(0 '+(-shift/2)+')');
+ for(const [id,open] of [['tricuspidalis',state.avOpen],['mitralis',state.avOpen],['pulmonalisklep',state.slagaderOpen],['aortaklep',state.slagaderOpen]]){
+  svg.querySelector('#'+id).setAttribute('opacity',open?'0.8':'1');
+ }
+}
+fetch('./hart-v2-laagproef.svg').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(s=>{const doc=new DOMParser().parseFromString(s,'image/svg+xml');if(doc.querySelector('parsererror'))throw Error('Ongeldige SVG');svg=document.importNode(doc.documentElement,true);host.replaceChildren(svg);render(t)}).catch(e=>host.textContent='Laad via een lokale webserver: '+e.message);
+slider.addEventListener('input',v=>render(v.target.value));
+document.querySelector('#vessels').addEventListener('change',e=>{if(!svg)return;for(const id of ['vaten-voor','vaten-achter'])svg.querySelector('#'+id).style.display=e.target.checked?'':'none'});
+document.querySelector('#chordae').addEventListener('change',e=>{if(!svg)return;for(const id of ['peesdraden','papillairspieren'])svg.querySelector('#'+id).style.display=e.target.checked?'':'none'});
+function stop(){playing=false;button.textContent='Afspelen';cancelAnimationFrame(raf);last=null}
+function frame(now){if(!playing)return;if(last!==null)render((t+now-last)%800);last=now;raf=requestAnimationFrame(frame)}
+button.addEventListener('click',()=>{if(playing){stop();return}playing=true;button.textContent='Pauzeren';raf=requestAnimationFrame(frame)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches){button.disabled=true;button.title='Automatisch afspelen uitgeschakeld wegens verminderde beweging'}reduce.addEventListener('change',e=>{if(e.matches){stop();button.disabled=true}else button.disabled=false});
+render(0);
+</script></body></html>
