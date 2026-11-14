@@ -70,6 +70,29 @@ worden gegenereerd of gecontroleerd.
   gepubliceerde output zonder expliciete aanwijzing in een actuele
   bouwinstructie.
 
+## Eindcontrole 14-11-2026 (main `30122742`)
+
+| Controle | Resultaat | Gecontroleerd | Afwijkingen | Automatisch (GitHub Actions)? |
+|---|---|---|---|---|
+| `python3 tools/controleer.py` | Geslaagd | 125 html-bestanden, 53 onderdelen | Geen | Ja: `controle-en-zip.yml` (pull request) en `publiceer.yml` |
+| `bronnen/toetslab/build.py --check` | Geslaagd | `toetslab.html` + 18 bankbestanden (`index.html` handmatig, uitgesloten) | Geen | Nee, alleen handmatig |
+| `bronnen/vlakke-figuren/build_vf.py --check` | Geslaagd | 9 bestanden | Geen | Nee, alleen handmatig |
+| `bronnen/stoffenlab/build.py --check` | Geslaagd | 6 html-bestanden | Geen | Nee, alleen handmatig |
+| `bronnen/weerlab/build.py --check` | Geslaagd | 68 bestanden | Geen | Nee, alleen handmatig |
+
+Unit-/regressietests van de checks zelf (`tests/build-check.py` voor Toetslab,
+Stoffenlab en Weerlab) en `weerlab/tests/structure.py` slagen. Niet lokaal
+gedraaid: browsertests en `vlakke-figuren/tests/*` (vragen een browser of
+Playwright; `vs1.js`/`vt1.js` zijn geen zelfstandige Node-tests).
+
+**Voorstel automatisering (niet doorgevoerd; `.github/workflows/` vraagt
+afzonderlijke toestemming).** Geen workflow draait de vier `--check`-opdrachten.
+Voeg aan `controle-en-zip.yml` (of een nieuwe lichte workflow met `paths:`
+`bronnen/{toetslab,vlakke-figuren,stoffenlab,weerlab}/**` en de bijbehorende
+`site/`-mappen op `pull_request`) een stap toe met de vier opdrachten en de
+`build-check.py`-tests. Ze hebben alleen Python 3 nodig, geen browser en geen
+netwerk; looptijd enkele seconden.
+
 ## Prioriteiten voor later
 
 1. *(Uitgevoerd voor Toetslab: `build.py --check`.)*
