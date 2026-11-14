@@ -8,12 +8,13 @@ const html=fs.readFileSync(path.join(__dirname,'hart-preview.html'),'utf8');
 const {toestand,PERIOD}=require('./hart-cyclus.js');
 const {edges,uitgangen,ingangen}=require('./hart-anatomie.js');
 const cycleSource=fs.readFileSync(path.join(__dirname,'hart-cyclus.js'),'utf8');
-const groups=['bloedvaten','hartwand','holtes','uitstroombanen','kleppen','peesdraden','papillairspieren','stromingspijlen','labels'];
+const groups=['bloedvaten','hartwand','holtes','instroombanen','uitstroombanen','kleppen','peesdraden','papillairspieren','stromingspijlen','labels'];
 const vessels=['bovenste-holle-ader','onderste-holle-ader','aorta','longslagader','longaders'];
 const cavities=['rechterboezem','rechterkamer','linkerboezem','linkerkamer'];
 const valves=['tricuspidalis','mitralis','pulmonalisklep','aortaklep'];
 const outflows=['rechterkamer-uitstroom','linkerkamer-uitstroom'];
-for(const id of [...groups,...vessels,...cavities,...valves,...outflows]){
+const inflows=['bovenste-holle-ader-instroom','onderste-holle-ader-instroom','longaders-instroom'];
+for(const id of [...groups,...vessels,...cavities,...valves,...outflows,...inflows]){
  const count=(svg.match(new RegExp('id="'+id+'"','g'))||[]).length;
  assert.equal(count,1,'SVG moet exact één element met id '+id+' bevatten');
 }
