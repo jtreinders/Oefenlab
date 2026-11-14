@@ -1,0 +1,67 @@
+name: Bron-outputcontrole
+# Alleen controleren: bouwt in een tijdelijke map en vergelijkt bytegewijs met site/.
+# Geen browser, geen netwerk, geen schrijfrechten, geen publicatie. Een afwijking laat de job van die app mislukken.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'bronnen/toetslab/**'
+      - 'site/toetslab/**'
+      - 'bronnen/vlakke-figuren/**'
+      - 'site/wiskunde/vlakke-figuren/**'
+      - 'site/wiskunde/koershoekmeter-instrument.js'
+      - 'bronnen/stoffenlab/**'
+      - 'site/scheikunde/stoffenlab.html'
+      - 'site/scheikunde/scheidingslab.html'
+      - 'site/scheikunde/meetlab.html'
+      - 'site/scheikunde/deeltjeslab.html'
+      - 'site/natuurkunde/gaslab.html'
+      - 'site/natuurkunde/materialenlab.html'
+      - 'bronnen/weerlab/**'
+      - 'site/aardrijkskunde/weerlab/**'
+      - '.github/workflows/bron-output-controle.yml'
+  workflow_dispatch:
+concurrency:
+  group: bron-output-controle-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  toetslab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron en site vergelijken
+        run: python3 bronnen/toetslab/build.py --check
+      - name: Tests van de controle
+        run: python3 bronnen/toetslab/tests/build-check.py
+  vlakke-figuren:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron en site vergelijken
+        run: python3 bronnen/vlakke-figuren/build_vf.py --check
+  stoffenlab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron en site vergelijken
+        run: python3 bronnen/stoffenlab/build.py --check
+      - name: Tests van de controle
+        run: python3 bronnen/stoffenlab/tests/build-check.py
+  weerlab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron en site vergelijken
+        run: python3 bronnen/weerlab/build.py --check
+      - name: Tests van de controle
+        run: python3 bronnen/weerlab/tests/build-check.py
