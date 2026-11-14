@@ -33,7 +33,7 @@ function showRoute(){
   if(el){el.setAttribute('data-route-selected','true');el.style.filter='drop-shadow(0 0 7px #e4a317)'}
  }
 }
-routeSelect.addEventListener('change',showRoute);showRoute();
+routeSelect.addEventListener('change',showRoute);
 fetch('./concept-hartdoorsnede.svg').then(r=>{if(!r.ok)throw Error('SVG niet beschikbaar');return r.text()}).then(s=>{
  const doc=new DOMParser().parseFromString(s,'image/svg+xml');
  if(doc.querySelector('parsererror'))throw Error('Ongeldige SVG');
