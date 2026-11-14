@@ -22,3 +22,25 @@ Bestaande `F.hart(opt)`, `opt.hl`, `opt.klik`, `opt.cyclus`, `opt.route`, `data-
 
 ## Volgende stap
 Anatomische beoordeling, correctie van deze vectorbasis en daarna pas een losstaande animatieprototype met één gemeenschappelijke tijdlijn voor ECG en mechanische hartslag.
+
+## Voortgang concept-PR #483
+- Een afzonderlijke `hart-preview.html` kan het SVG-model laden en lagen tonen/verbergen.
+- `hart-cyclus.js` is de enige bron voor fasen en klepstanden (schematische cyclus van 800 ms).
+- De kleppen bestaan uit afzonderlijke bladen die in de preview roteren; dit is uitsluitend een visueel prototype.
+- De ECG-cursor en fase-indicator gebruiken dezelfde tijdpositie.
+- `test-hartconcept.cjs` bevat structurele controles, 800 tijdstappen en expliciete fasegrenzen.
+- `.github/workflows/hartconcept-tests.yml` is toegevoegd; de CI-uitslag moet nog worden vastgesteld.
+
+## Anatomische acceptatiecriteria voor integratie
+1. Beide holle aders monden aantoonbaar uit in de rechterboezem, zonder schijnbare aansluiting op de longslagader.
+2. De longslagader ontspringt uit de rechterkamer; de aorta uit de linkerkamer; de longaders monden uit in de linkerboezem.
+3. Kruisingen van grote vaten hebben een ondubbelzinnige voor-/achtergrondweergave.
+4. De linker ventrikelwand is aantoonbaar dikker dan de rechter ventrikelwand; het tussenschot is anatomisch plausibel.
+5. Tricuspidalis en mitralis hebben peesdraden en papillaire spieren; de halvemaanvormige kleppen hebben die niet.
+6. Klepbladen bewegen zichtbaar in de juiste richting zonder de anatomische aansluiting te verbreken.
+7. Bloedstroom en pijlpunten volgen de vier hartkamers, kleppen en vaten in de juiste richting.
+8. De ECG-fasen blijven elektrisch correct benoemd en worden niet gelijkgesteld aan de mechanische contractie.
+9. Interactieve delen behouden de bestaande `data-id`-contracten, routeoefening en toetsen.
+10. Controle in browser op desktop en mobiel, met toetsenbordbediening en `prefers-reduced-motion`.
+
+**Blokkerend:** punten 1–7 zijn nog niet aangetoond; concept niet mergen of publiceren als lesmateriaal.
