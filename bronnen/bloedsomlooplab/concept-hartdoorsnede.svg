@@ -17,11 +17,11 @@
 <path id="linkerboezem" d="M562 271 Q616 226 669 274 Q695 304 676 369 L556 370 Q538 312 562 271Z" fill="url(#red)"/>
 <path id="linkerkamer" d="M544 399 Q608 383 671 398 Q670 537 529 637 Q515 518 544 399Z" fill="url(#red)"/>
 </g>
-<g id="kleppen" fill="#f9e9cf" stroke="#bfa88b" stroke-width="2">
-<path id="tricuspidalis" d="M278 375 Q326 385 343 416 Q359 388 388 376 Q341 368 278 375Z"/>
-<path id="mitralis" d="M550 374 Q589 384 612 411 Q632 387 678 375 Q621 367 550 374Z"/>
-<path id="pulmonalisklep" d="M390 370 Q410 343 430 370 Q413 381 390 370Z"/>
-<path id="aortaklep" d="M548 353 Q571 331 592 353 Q572 367 548 353Z"/>
+<g id="kleppen" fill="#fff1c8" stroke="#754b48" stroke-width="3" stroke-linejoin="round">
+<g id="tricuspidalis"><path id="tricuspidalis-links" d="M280 375 Q311 368 338 375 L340 414 Q318 391 280 375Z"/><path id="tricuspidalis-rechts" d="M340 375 Q363 369 387 375 Q366 394 340 414Z"/></g>
+<g id="mitralis"><path id="mitralis-links" d="M551 375 Q585 369 613 375 L615 414 Q587 388 551 375Z"/><path id="mitralis-rechts" d="M615 375 Q643 368 677 375 Q640 390 615 414Z"/></g>
+<g id="pulmonalisklep"><path id="pulmonalis-links" d="M390 369 Q401 348 411 358 L410 374Z"/><path id="pulmonalis-rechts" d="M410 358 Q420 347 430 369 L410 374Z"/></g>
+<g id="aortaklep"><path id="aorta-links" d="M548 352 Q559 332 570 344 L570 358Z"/><path id="aorta-rechts" d="M570 344 Q582 332 592 352 L570 358Z"/></g>
 </g>
 <g id="peesdraden" stroke="#f4e3cc" stroke-width="3" fill="none"><path d="M305 387 L327 475 M344 409 L327 475 M370 388 L327 475 M579 389 L586 486 M612 410 L586 486 M656 386 L586 486"/></g>
 <g id="papillairspieren" fill="#ad5057"><ellipse cx="327" cy="479" rx="13" ry="24"/><ellipse cx="586" cy="490" rx="14" ry="26"/></g>
