@@ -75,3 +75,10 @@ De concept-SVG bevat nu vier instroomopeningen (beide holle aders en twee zichtb
 5. Is de gekozen stijl met lichte schaduw en diepte een geschikte basis, of moet eerst de volledige anatomische vormgeving opnieuw worden opgebouwd?
 
 **Geen anatomische goedkeuring op basis van regressietests.** De huidige SVG is een experimenteel concept en blijft buiten `site/`.
+
+## Feedback op referentiebeelden — revisie vaatopeningen en kleppen
+De gebruiker heeft een verfijnd hartmodel en een geannoteerde concepttekening aangeleverd. De eerste ronde met ellipsvormige openingen was te kunstmatig en de atrioventriculaire kleppen waren te groot.
+
+In deze revisie zijn zes uniforme ellipsen vervangen door onregelmatige, afgeronde lumencontouren met een lichte asymmetrische binnenrand en donkere kern. De twee AV-kleppen zijn aanzienlijk kleiner getekend, de peesdraden zijn daarop aangepast en de draaipunten in de preview zijn bijgewerkt. De semilunaire kleppen zijn nog niet inhoudelijk herontworpen.
+
+**Visuele review vereist:** beoordelen of openingen echt als holle vaatmondingen worden gelezen, of de kleppen anatomisch herkenbaar en voldoende klein zijn, en of de achterliggende vaatloop plausibel blijft. Geen automatische anatomische goedkeuring.
