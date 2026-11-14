@@ -94,7 +94,11 @@ for(const [id,richting] of Object.entries(arrowDirections)){
  assert.ok(valid,'Verkeerde stromingsrichting '+id+' (dx='+dx+', dy='+dy+')');
 }
 
-for(const edge of edges)assert.match(svg,new RegExp('<path id="'+edge.pijl+'"[^>]*marker-end="url\\(#arrow-(?:blue|red)\\)"'),'Pijl moet een zichtbare pijlpunt hebben: '+edge.pijl);
+for(const edge of edges){
+ const pathTag=svg.match(new RegExp('<path id="'+edge.pijl+'"[^>]*>'));
+ assert.ok(pathTag,'Pijlpad ontbreekt: '+edge.pijl);
+ assert.ok(/marker-end="url\(#arrow-(?:blue|red)\)"/.test(pathTag[0]),'Pijl moet een zichtbare pijlpunt hebben: '+edge.pijl);
+}
 assert.equal(ingangen('rechterboezem').length,2);
 assert.equal(uitgangen('linkerkamer').length,1);
 for(let t=0;t<PERIOD;t++){
