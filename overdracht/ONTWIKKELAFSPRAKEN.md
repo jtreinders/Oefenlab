@@ -32,6 +32,14 @@ De bestaande afbeeldingen in Toetslab hebben **geen prioriteit** voor verbeterin
 
 Dit geldt ook voor AI-assistenten, waaronder ChatGPT, Codex en Claude. Het nieuwe mergebeleid vervangt uitsluitend de afzonderlijke mergegoedkeuring, niet het voorafgaande scope-akkoord. Geen brede sitebrede refactor of autonome aanpassing van meerdere labs tegelijk zonder aparte toestemming.
 
+## 3a. Praktijkvalidatie na publicatie (besluit 14 november 2026)
+
+Een praktijk- of leerlingtest is **geen verplichte voorwaarde** voor merge of publicatie. Juist de online proef- of bètaversie kan worden gebruikt om met leerlingen en docenten te testen. Agents ronden een PR af op basis van de toepasselijke technische, inhoudelijke en regressiecontroles en de bestaande scope-/mergeafspraken; ze laten een PR niet openstaan uitsluitend omdat praktijkfeedback ontbreekt.
+
+Leg nog uit te voeren praktijkvalidatie vast als niet-blokkerend vervolgwerk. Verwerk bevindingen na publicatie via issues en afzonderlijke PR's. Bekende kritieke inhoudelijke fouten, ernstige regressies en veiligheids- of beveiligingsproblemen blijven blokkades. Deze afspraak vervangt geen expliciet voorbehouden inhoudelijke of visuele goedkeuring.
+
+**Actualisatie publicatiebeleid:** de verwijzing naar automatische nachtpublicatie in stap 6 hierboven is achterhaald. Sinds 11 november 2026 is publicatie uitsluitend handmatig en alleen op uitdrukkelijk verzoek van JT, zoals vastgelegd in `AGENTS.md`. Mergen start geen publicatie.
+
 ## 4. Werkvoorraad en volgorde
 
 - **Eerst:** NaSk Startlab; eerst analyse en voorstel, niet implementeren.
