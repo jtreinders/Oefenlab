@@ -1,0 +1,1415 @@
+{
+ "duplicaten_in_corpus": 355,
+ "ernst": {
+  "geen_signaal": 104782,
+  "handmatig": 21004,
+  "hard": 452,
+  "vermoed": 26591
+ },
+ "ernst_per_set": {
+  "open-aanbevolen": {
+   "geen_signaal": 1023,
+   "handmatig": 421,
+   "hard": 1,
+   "vermoed": 387
+  },
+  "open-overig": {
+   "geen_signaal": 1083,
+   "handmatig": 492,
+   "hard": 2,
+   "vermoed": 2886
+  },
+  "tatoeba-aanbevolen": {
+   "geen_signaal": 49510,
+   "handmatig": 13986,
+   "hard": 175,
+   "vermoed": 4494
+  },
+  "tatoeba-overig": {
+   "geen_signaal": 53166,
+   "handmatig": 6105,
+   "hard": 274,
+   "vermoed": 18824
+  }
+ },
+ "geschikt_voor_per_onderwerp_niveau": {
+  "bn|1F": {
+   "geen_signaal": 14827,
+   "handmatig": 1051,
+   "hard": 83,
+   "totaal": 18521,
+   "vermoed": 2560
+  },
+  "bn|2F": {
+   "geen_signaal": 7047,
+   "handmatig": 607,
+   "hard": 10,
+   "totaal": 10014,
+   "vermoed": 2350
+  },
+  "bn|3F": {
+   "geen_signaal": 4286,
+   "handmatig": 3089,
+   "hard": 20,
+   "totaal": 9769,
+   "vermoed": 2374
+  },
+  "lv|1F": {
+   "geen_signaal": 33898,
+   "handmatig": 1732,
+   "hard": 113,
+   "totaal": 41457,
+   "vermoed": 5714
+  },
+  "lv|2F": {
+   "geen_signaal": 19454,
+   "handmatig": 918,
+   "hard": 66,
+   "totaal": 24615,
+   "vermoed": 4177
+  },
+  "lv|3F": {
+   "geen_signaal": 1994,
+   "handmatig": 4324,
+   "hard": 21,
+   "totaal": 8727,
+   "vermoed": 2388
+  },
+  "lw|1F": {
+   "geen_signaal": 18966,
+   "handmatig": 1739,
+   "hard": 45,
+   "totaal": 25342,
+   "vermoed": 4592
+  },
+  "lw|2F": {
+   "geen_signaal": 13264,
+   "handmatig": 1243,
+   "hard": 23,
+   "totaal": 19101,
+   "vermoed": 4571
+  },
+  "lw|3F": {
+   "geen_signaal": 4099,
+   "handmatig": 4203,
+   "hard": 26,
+   "totaal": 11910,
+   "vermoed": 3582
+  },
+  "mv|1F": {
+   "geen_signaal": 32883,
+   "handmatig": 1668,
+   "hard": 110,
+   "totaal": 40249,
+   "vermoed": 5588
+  },
+  "mv|2F": {
+   "geen_signaal": 18554,
+   "handmatig": 846,
+   "hard": 63,
+   "totaal": 23413,
+   "vermoed": 3950
+  },
+  "mv|3F": {
+   "geen_signaal": 1948,
+   "handmatig": 4202,
+   "hard": 20,
+   "totaal": 8437,
+   "vermoed": 2267
+  },
+  "og|1F": {
+   "geen_signaal": 37100,
+   "handmatig": 1953,
+   "hard": 131,
+   "totaal": 45582,
+   "vermoed": 6398
+  },
+  "og|2F": {
+   "geen_signaal": 21345,
+   "handmatig": 1064,
+   "hard": 71,
+   "totaal": 27243,
+   "vermoed": 4763
+  },
+  "og|3F": {
+   "geen_signaal": 2683,
+   "handmatig": 14639,
+   "hard": 30,
+   "totaal": 21829,
+   "vermoed": 4477
+  },
+  "pv|1F": {
+   "geen_signaal": 60048,
+   "handmatig": 3887,
+   "hard": 275,
+   "totaal": 75569,
+   "vermoed": 11359
+  },
+  "pv|2F": {
+   "geen_signaal": 32232,
+   "handmatig": 1824,
+   "hard": 114,
+   "totaal": 42185,
+   "vermoed": 8015
+  },
+  "pv|3F": {
+   "geen_signaal": 10193,
+   "handmatig": 15145,
+   "hard": 54,
+   "totaal": 32031,
+   "vermoed": 6639
+  },
+  "vn|1F": {
+   "geen_signaal": 47994,
+   "handmatig": 1427,
+   "hard": 245,
+   "totaal": 56959,
+   "vermoed": 7293
+  },
+  "vn|2F": {
+   "geen_signaal": 26020,
+   "handmatig": 985,
+   "hard": 104,
+   "totaal": 32675,
+   "vermoed": 5566
+  },
+  "vn|3F": {
+   "geen_signaal": 9590,
+   "handmatig": 13927,
+   "hard": 53,
+   "totaal": 29036,
+   "vermoed": 5466
+  },
+  "wg|1F": {
+   "geen_signaal": 37100,
+   "handmatig": 1953,
+   "hard": 131,
+   "totaal": 45582,
+   "vermoed": 6398
+  },
+  "wg|2F": {
+   "geen_signaal": 21345,
+   "handmatig": 1064,
+   "hard": 71,
+   "totaal": 27243,
+   "vermoed": 4763
+  },
+  "wg|3F": {
+   "geen_signaal": 2683,
+   "handmatig": 14639,
+   "hard": 30,
+   "totaal": 21829,
+   "vermoed": 4477
+  },
+  "zn|1F": {
+   "geen_signaal": 42669,
+   "handmatig": 3790,
+   "hard": 96,
+   "totaal": 55761,
+   "vermoed": 9206
+  },
+  "zn|2F": {
+   "geen_signaal": 23707,
+   "handmatig": 1776,
+   "hard": 48,
+   "totaal": 32361,
+   "vermoed": 6830
+  },
+  "zn|3F": {
+   "geen_signaal": 7849,
+   "handmatig": 10046,
+   "hard": 34,
+   "totaal": 23445,
+   "vermoed": 5516
+  }
+ },
+ "geschikt_voor_per_onderwerp_niveau_set": {
+  "bn|1F|open-aanbevolen": {
+   "geen_signaal": 44,
+   "handmatig": 13,
+   "hard": 1,
+   "totaal": 75,
+   "vermoed": 17
+  },
+  "bn|1F|open-overig": {
+   "geen_signaal": 70,
+   "handmatig": 15,
+   "hard": 0,
+   "totaal": 188,
+   "vermoed": 103
+  },
+  "bn|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 3930,
+   "handmatig": 218,
+   "hard": 5,
+   "totaal": 4503,
+   "vermoed": 350
+  },
+  "bn|1F|tatoeba-overig": {
+   "geen_signaal": 10783,
+   "handmatig": 805,
+   "hard": 77,
+   "totaal": 13755,
+   "vermoed": 2090
+  },
+  "bn|2F|open-aanbevolen": {
+   "geen_signaal": 240,
+   "handmatig": 53,
+   "hard": 0,
+   "totaal": 367,
+   "vermoed": 74
+  },
+  "bn|2F|open-overig": {
+   "geen_signaal": 247,
+   "handmatig": 70,
+   "hard": 0,
+   "totaal": 916,
+   "vermoed": 599
+  },
+  "bn|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 2366,
+   "handmatig": 126,
+   "hard": 3,
+   "totaal": 2724,
+   "vermoed": 229
+  },
+  "bn|2F|tatoeba-overig": {
+   "geen_signaal": 4194,
+   "handmatig": 358,
+   "hard": 7,
+   "totaal": 6007,
+   "vermoed": 1448
+  },
+  "bn|3F|open-aanbevolen": {
+   "geen_signaal": 40,
+   "handmatig": 60,
+   "hard": 0,
+   "totaal": 162,
+   "vermoed": 62
+  },
+  "bn|3F|open-overig": {
+   "geen_signaal": 216,
+   "handmatig": 154,
+   "hard": 0,
+   "totaal": 1172,
+   "vermoed": 802
+  },
+  "bn|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 365,
+   "handmatig": 2220,
+   "hard": 7,
+   "totaal": 2928,
+   "vermoed": 336
+  },
+  "bn|3F|tatoeba-overig": {
+   "geen_signaal": 3665,
+   "handmatig": 655,
+   "hard": 13,
+   "totaal": 5507,
+   "vermoed": 1174
+  },
+  "lv|1F|open-aanbevolen": {
+   "geen_signaal": 250,
+   "handmatig": 57,
+   "hard": 1,
+   "totaal": 371,
+   "vermoed": 63
+  },
+  "lv|1F|open-overig": {
+   "geen_signaal": 28,
+   "handmatig": 10,
+   "hard": 0,
+   "totaal": 170,
+   "vermoed": 132
+  },
+  "lv|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 30009,
+   "handmatig": 1425,
+   "hard": 95,
+   "totaal": 33473,
+   "vermoed": 1944
+  },
+  "lv|1F|tatoeba-overig": {
+   "geen_signaal": 3611,
+   "handmatig": 240,
+   "hard": 17,
+   "totaal": 7443,
+   "vermoed": 3575
+  },
+  "lv|2F|open-aanbevolen": {
+   "geen_signaal": 677,
+   "handmatig": 146,
+   "hard": 0,
+   "totaal": 1005,
+   "vermoed": 182
+  },
+  "lv|2F|open-overig": {
+   "geen_signaal": 139,
+   "handmatig": 43,
+   "hard": 0,
+   "totaal": 946,
+   "vermoed": 764
+  },
+  "lv|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 16627,
+   "handmatig": 636,
+   "hard": 57,
+   "totaal": 18326,
+   "vermoed": 1006
+  },
+  "lv|2F|tatoeba-overig": {
+   "geen_signaal": 2011,
+   "handmatig": 93,
+   "hard": 9,
+   "totaal": 4338,
+   "vermoed": 2225
+  },
+  "lv|3F|open-aanbevolen": {
+   "geen_signaal": 87,
+   "handmatig": 164,
+   "hard": 0,
+   "totaal": 365,
+   "vermoed": 114
+  },
+  "lv|3F|open-overig": {
+   "geen_signaal": 107,
+   "handmatig": 196,
+   "hard": 2,
+   "totaal": 1162,
+   "vermoed": 857
+  },
+  "lv|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1560,
+   "handmatig": 3317,
+   "hard": 16,
+   "totaal": 5420,
+   "vermoed": 527
+  },
+  "lv|3F|tatoeba-overig": {
+   "geen_signaal": 240,
+   "handmatig": 647,
+   "hard": 3,
+   "totaal": 1780,
+   "vermoed": 890
+  },
+  "lw|1F|open-aanbevolen": {
+   "geen_signaal": 103,
+   "handmatig": 36,
+   "hard": 0,
+   "totaal": 167,
+   "vermoed": 28
+  },
+  "lw|1F|open-overig": {
+   "geen_signaal": 104,
+   "handmatig": 22,
+   "hard": 0,
+   "totaal": 290,
+   "vermoed": 164
+  },
+  "lw|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 9142,
+   "handmatig": 536,
+   "hard": 11,
+   "totaal": 10386,
+   "vermoed": 697
+  },
+  "lw|1F|tatoeba-overig": {
+   "geen_signaal": 9617,
+   "handmatig": 1145,
+   "hard": 34,
+   "totaal": 14499,
+   "vermoed": 3703
+  },
+  "lw|2F|open-aanbevolen": {
+   "geen_signaal": 419,
+   "handmatig": 129,
+   "hard": 0,
+   "totaal": 683,
+   "vermoed": 135
+  },
+  "lw|2F|open-overig": {
+   "geen_signaal": 396,
+   "handmatig": 125,
+   "hard": 0,
+   "totaal": 1442,
+   "vermoed": 921
+  },
+  "lw|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 6185,
+   "handmatig": 404,
+   "hard": 4,
+   "totaal": 7111,
+   "vermoed": 518
+  },
+  "lw|2F|tatoeba-overig": {
+   "geen_signaal": 6264,
+   "handmatig": 585,
+   "hard": 19,
+   "totaal": 9865,
+   "vermoed": 2997
+  },
+  "lw|3F|open-aanbevolen": {
+   "geen_signaal": 49,
+   "handmatig": 129,
+   "hard": 0,
+   "totaal": 284,
+   "vermoed": 106
+  },
+  "lw|3F|open-overig": {
+   "geen_signaal": 316,
+   "handmatig": 264,
+   "hard": 2,
+   "totaal": 1879,
+   "vermoed": 1297
+  },
+  "lw|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 581,
+   "handmatig": 2869,
+   "hard": 8,
+   "totaal": 3860,
+   "vermoed": 402
+  },
+  "lw|3F|tatoeba-overig": {
+   "geen_signaal": 3153,
+   "handmatig": 941,
+   "hard": 16,
+   "totaal": 5887,
+   "vermoed": 1777
+  },
+  "mv|1F|open-aanbevolen": {
+   "geen_signaal": 239,
+   "handmatig": 53,
+   "hard": 1,
+   "totaal": 355,
+   "vermoed": 62
+  },
+  "mv|1F|open-overig": {
+   "geen_signaal": 28,
+   "handmatig": 10,
+   "hard": 0,
+   "totaal": 167,
+   "vermoed": 129
+  },
+  "mv|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 29122,
+   "handmatig": 1370,
+   "hard": 92,
+   "totaal": 32491,
+   "vermoed": 1907
+  },
+  "mv|1F|tatoeba-overig": {
+   "geen_signaal": 3494,
+   "handmatig": 235,
+   "hard": 17,
+   "totaal": 7236,
+   "vermoed": 3490
+  },
+  "mv|2F|open-aanbevolen": {
+   "geen_signaal": 627,
+   "handmatig": 137,
+   "hard": 0,
+   "totaal": 933,
+   "vermoed": 169
+  },
+  "mv|2F|open-overig": {
+   "geen_signaal": 129,
+   "handmatig": 39,
+   "hard": 0,
+   "totaal": 875,
+   "vermoed": 707
+  },
+  "mv|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 15910,
+   "handmatig": 586,
+   "hard": 55,
+   "totaal": 17514,
+   "vermoed": 963
+  },
+  "mv|2F|tatoeba-overig": {
+   "geen_signaal": 1888,
+   "handmatig": 84,
+   "hard": 8,
+   "totaal": 4091,
+   "vermoed": 2111
+  },
+  "mv|3F|open-aanbevolen": {
+   "geen_signaal": 82,
+   "handmatig": 161,
+   "hard": 0,
+   "totaal": 352,
+   "vermoed": 109
+  },
+  "mv|3F|open-overig": {
+   "geen_signaal": 92,
+   "handmatig": 188,
+   "hard": 2,
+   "totaal": 1069,
+   "vermoed": 787
+  },
+  "mv|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1539,
+   "handmatig": 3233,
+   "hard": 15,
+   "totaal": 5305,
+   "vermoed": 518
+  },
+  "mv|3F|tatoeba-overig": {
+   "geen_signaal": 235,
+   "handmatig": 620,
+   "hard": 3,
+   "totaal": 1711,
+   "vermoed": 853
+  },
+  "og|1F|open-aanbevolen": {
+   "geen_signaal": 254,
+   "handmatig": 57,
+   "hard": 1,
+   "totaal": 377,
+   "vermoed": 65
+  },
+  "og|1F|open-overig": {
+   "geen_signaal": 28,
+   "handmatig": 10,
+   "hard": 0,
+   "totaal": 171,
+   "vermoed": 133
+  },
+  "og|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 30661,
+   "handmatig": 1453,
+   "hard": 97,
+   "totaal": 34237,
+   "vermoed": 2026
+  },
+  "og|1F|tatoeba-overig": {
+   "geen_signaal": 6157,
+   "handmatig": 433,
+   "hard": 33,
+   "totaal": 10797,
+   "vermoed": 4174
+  },
+  "og|2F|open-aanbevolen": {
+   "geen_signaal": 678,
+   "handmatig": 146,
+   "hard": 0,
+   "totaal": 1009,
+   "vermoed": 185
+  },
+  "og|2F|open-overig": {
+   "geen_signaal": 139,
+   "handmatig": 43,
+   "hard": 0,
+   "totaal": 952,
+   "vermoed": 770
+  },
+  "og|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 16991,
+   "handmatig": 665,
+   "hard": 57,
+   "totaal": 18813,
+   "vermoed": 1100
+  },
+  "og|2F|tatoeba-overig": {
+   "geen_signaal": 3537,
+   "handmatig": 210,
+   "hard": 14,
+   "totaal": 6469,
+   "vermoed": 2708
+  },
+  "og|3F|open-aanbevolen": {
+   "geen_signaal": 91,
+   "handmatig": 218,
+   "hard": 0,
+   "totaal": 446,
+   "vermoed": 137
+  },
+  "og|3F|open-overig": {
+   "geen_signaal": 114,
+   "handmatig": 250,
+   "hard": 2,
+   "totaal": 1341,
+   "vermoed": 975
+  },
+  "og|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1858,
+   "handmatig": 11868,
+   "hard": 21,
+   "totaal": 15115,
+   "vermoed": 1368
+  },
+  "og|3F|tatoeba-overig": {
+   "geen_signaal": 620,
+   "handmatig": 2303,
+   "hard": 7,
+   "totaal": 4927,
+   "vermoed": 1997
+  },
+  "pv|1F|open-aanbevolen": {
+   "geen_signaal": 254,
+   "handmatig": 57,
+   "hard": 1,
+   "totaal": 377,
+   "vermoed": 65
+  },
+  "pv|1F|open-overig": {
+   "geen_signaal": 171,
+   "handmatig": 38,
+   "hard": 0,
+   "totaal": 459,
+   "vermoed": 250
+  },
+  "pv|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 30661,
+   "handmatig": 1453,
+   "hard": 97,
+   "totaal": 34237,
+   "vermoed": 2026
+  },
+  "pv|1F|tatoeba-overig": {
+   "geen_signaal": 28962,
+   "handmatig": 2339,
+   "hard": 177,
+   "totaal": 40496,
+   "vermoed": 9018
+  },
+  "pv|2F|open-aanbevolen": {
+   "geen_signaal": 678,
+   "handmatig": 146,
+   "hard": 0,
+   "totaal": 1009,
+   "vermoed": 185
+  },
+  "pv|2F|open-overig": {
+   "geen_signaal": 526,
+   "handmatig": 132,
+   "hard": 0,
+   "totaal": 1821,
+   "vermoed": 1163
+  },
+  "pv|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 16991,
+   "handmatig": 665,
+   "hard": 57,
+   "totaal": 18813,
+   "vermoed": 1100
+  },
+  "pv|2F|tatoeba-overig": {
+   "geen_signaal": 14037,
+   "handmatig": 881,
+   "hard": 57,
+   "totaal": 20542,
+   "vermoed": 5567
+  },
+  "pv|3F|open-aanbevolen": {
+   "geen_signaal": 91,
+   "handmatig": 218,
+   "hard": 0,
+   "totaal": 446,
+   "vermoed": 137
+  },
+  "pv|3F|open-overig": {
+   "geen_signaal": 386,
+   "handmatig": 322,
+   "hard": 2,
+   "totaal": 2183,
+   "vermoed": 1473
+  },
+  "pv|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1858,
+   "handmatig": 11868,
+   "hard": 21,
+   "totaal": 15115,
+   "vermoed": 1368
+  },
+  "pv|3F|tatoeba-overig": {
+   "geen_signaal": 7858,
+   "handmatig": 2737,
+   "hard": 31,
+   "totaal": 14287,
+   "vermoed": 3661
+  },
+  "vn|1F|open-aanbevolen": {
+   "geen_signaal": 191,
+   "handmatig": 25,
+   "hard": 1,
+   "totaal": 254,
+   "vermoed": 37
+  },
+  "vn|1F|open-overig": {
+   "geen_signaal": 115,
+   "handmatig": 16,
+   "hard": 0,
+   "totaal": 273,
+   "vermoed": 142
+  },
+  "vn|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 25523,
+   "handmatig": 648,
+   "hard": 91,
+   "totaal": 27520,
+   "vermoed": 1258
+  },
+  "vn|1F|tatoeba-overig": {
+   "geen_signaal": 22165,
+   "handmatig": 738,
+   "hard": 153,
+   "totaal": 28912,
+   "vermoed": 5856
+  },
+  "vn|2F|open-aanbevolen": {
+   "geen_signaal": 432,
+   "handmatig": 63,
+   "hard": 0,
+   "totaal": 621,
+   "vermoed": 126
+  },
+  "vn|2F|open-overig": {
+   "geen_signaal": 314,
+   "handmatig": 66,
+   "hard": 0,
+   "totaal": 1000,
+   "vermoed": 620
+  },
+  "vn|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 14062,
+   "handmatig": 413,
+   "hard": 56,
+   "totaal": 15313,
+   "vermoed": 782
+  },
+  "vn|2F|tatoeba-overig": {
+   "geen_signaal": 11212,
+   "handmatig": 443,
+   "hard": 48,
+   "totaal": 15741,
+   "vermoed": 4038
+  },
+  "vn|3F|open-aanbevolen": {
+   "geen_signaal": 70,
+   "handmatig": 192,
+   "hard": 0,
+   "totaal": 364,
+   "vermoed": 102
+  },
+  "vn|3F|open-overig": {
+   "geen_signaal": 294,
+   "handmatig": 241,
+   "hard": 2,
+   "totaal": 1537,
+   "vermoed": 1000
+  },
+  "vn|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1653,
+   "handmatig": 11318,
+   "hard": 21,
+   "totaal": 14224,
+   "vermoed": 1232
+  },
+  "vn|3F|tatoeba-overig": {
+   "geen_signaal": 7573,
+   "handmatig": 2176,
+   "hard": 30,
+   "totaal": 12911,
+   "vermoed": 3132
+  },
+  "wg|1F|open-aanbevolen": {
+   "geen_signaal": 254,
+   "handmatig": 57,
+   "hard": 1,
+   "totaal": 377,
+   "vermoed": 65
+  },
+  "wg|1F|open-overig": {
+   "geen_signaal": 28,
+   "handmatig": 10,
+   "hard": 0,
+   "totaal": 171,
+   "vermoed": 133
+  },
+  "wg|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 30661,
+   "handmatig": 1453,
+   "hard": 97,
+   "totaal": 34237,
+   "vermoed": 2026
+  },
+  "wg|1F|tatoeba-overig": {
+   "geen_signaal": 6157,
+   "handmatig": 433,
+   "hard": 33,
+   "totaal": 10797,
+   "vermoed": 4174
+  },
+  "wg|2F|open-aanbevolen": {
+   "geen_signaal": 678,
+   "handmatig": 146,
+   "hard": 0,
+   "totaal": 1009,
+   "vermoed": 185
+  },
+  "wg|2F|open-overig": {
+   "geen_signaal": 139,
+   "handmatig": 43,
+   "hard": 0,
+   "totaal": 952,
+   "vermoed": 770
+  },
+  "wg|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 16991,
+   "handmatig": 665,
+   "hard": 57,
+   "totaal": 18813,
+   "vermoed": 1100
+  },
+  "wg|2F|tatoeba-overig": {
+   "geen_signaal": 3537,
+   "handmatig": 210,
+   "hard": 14,
+   "totaal": 6469,
+   "vermoed": 2708
+  },
+  "wg|3F|open-aanbevolen": {
+   "geen_signaal": 91,
+   "handmatig": 218,
+   "hard": 0,
+   "totaal": 446,
+   "vermoed": 137
+  },
+  "wg|3F|open-overig": {
+   "geen_signaal": 114,
+   "handmatig": 250,
+   "hard": 2,
+   "totaal": 1341,
+   "vermoed": 975
+  },
+  "wg|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1858,
+   "handmatig": 11868,
+   "hard": 21,
+   "totaal": 15115,
+   "vermoed": 1368
+  },
+  "wg|3F|tatoeba-overig": {
+   "geen_signaal": 620,
+   "handmatig": 2303,
+   "hard": 7,
+   "totaal": 4927,
+   "vermoed": 1997
+  },
+  "zn|1F|open-aanbevolen": {
+   "geen_signaal": 198,
+   "handmatig": 57,
+   "hard": 0,
+   "totaal": 317,
+   "vermoed": 62
+  },
+  "zn|1F|open-overig": {
+   "geen_signaal": 157,
+   "handmatig": 38,
+   "hard": 0,
+   "totaal": 432,
+   "vermoed": 237
+  },
+  "zn|1F|tatoeba-aanbevolen": {
+   "geen_signaal": 21565,
+   "handmatig": 1447,
+   "hard": 22,
+   "totaal": 24757,
+   "vermoed": 1723
+  },
+  "zn|1F|tatoeba-overig": {
+   "geen_signaal": 20749,
+   "handmatig": 2248,
+   "hard": 74,
+   "totaal": 30255,
+   "vermoed": 7184
+  },
+  "zn|2F|open-aanbevolen": {
+   "geen_signaal": 628,
+   "handmatig": 146,
+   "hard": 0,
+   "totaal": 950,
+   "vermoed": 176
+  },
+  "zn|2F|open-overig": {
+   "geen_signaal": 505,
+   "handmatig": 132,
+   "hard": 0,
+   "totaal": 1790,
+   "vermoed": 1153
+  },
+  "zn|2F|tatoeba-aanbevolen": {
+   "geen_signaal": 11771,
+   "handmatig": 662,
+   "hard": 15,
+   "totaal": 13377,
+   "vermoed": 929
+  },
+  "zn|2F|tatoeba-overig": {
+   "geen_signaal": 10803,
+   "handmatig": 836,
+   "hard": 33,
+   "totaal": 16244,
+   "vermoed": 4572
+  },
+  "zn|3F|open-aanbevolen": {
+   "geen_signaal": 75,
+   "handmatig": 184,
+   "hard": 0,
+   "totaal": 387,
+   "vermoed": 128
+  },
+  "zn|3F|open-overig": {
+   "geen_signaal": 367,
+   "handmatig": 314,
+   "hard": 2,
+   "totaal": 2144,
+   "vermoed": 1461
+  },
+  "zn|3F|tatoeba-aanbevolen": {
+   "geen_signaal": 1412,
+   "handmatig": 7772,
+   "hard": 9,
+   "totaal": 10231,
+   "vermoed": 1038
+  },
+  "zn|3F|tatoeba-overig": {
+   "geen_signaal": 5995,
+   "handmatig": 1776,
+   "hard": 23,
+   "totaal": 10683,
+   "vermoed": 2889
+  }
+ },
+ "herkomst_licentie": [
+  {
+   "aantal": 848,
+   "bron": "Alpino Treebank (krantentekst), Universal Dependencies v2",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-aanbevolen"
+  },
+  {
+   "aantal": 662,
+   "bron": "Lassy Small (Wikipedia), Universal Dependencies v2",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-aanbevolen"
+  },
+  {
+   "aantal": 322,
+   "bron": "e-ANS-voorbeeldzin (Algemene Nederlandse Spraakkunst), opgen",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-aanbevolen"
+  },
+  {
+   "aantal": 2217,
+   "bron": "Alpino Treebank (krantentekst), Universal Dependencies v2",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-overig"
+  },
+  {
+   "aantal": 2150,
+   "bron": "Lassy Small (Wikipedia), Universal Dependencies v2",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-overig"
+  },
+  {
+   "aantal": 96,
+   "bron": "e-ANS-voorbeeldzin (Algemene Nederlandse Spraakkunst), opgen",
+   "licentie": "CC BY-SA 4.0",
+   "set": "open-overig"
+  },
+  {
+   "aantal": 68142,
+   "bron": "Tatoeba",
+   "licentie": "CC BY 2.0 FR",
+   "set": "tatoeba-aanbevolen"
+  },
+  {
+   "aantal": 23,
+   "bron": "Tatoeba",
+   "licentie": "CC0 1.0",
+   "set": "tatoeba-aanbevolen"
+  },
+  {
+   "aantal": 78359,
+   "bron": "Tatoeba",
+   "licentie": "CC BY 2.0 FR",
+   "set": "tatoeba-overig"
+  },
+  {
+   "aantal": 10,
+   "bron": "Tatoeba",
+   "licentie": "CC0 1.0",
+   "set": "tatoeba-overig"
+  }
+ ],
+ "lesmethode_zinnen_in_csv": 328,
+ "niveau_indicatie": {
+  "1F": 76659,
+  "2F": 43063,
+  "3F": 33107
+ },
+ "overlap_live_bank_exact": 14020,
+ "overlap_uitleg_voorbeelden_exact": 0,
+ "sets": {
+  "open-aanbevolen": 1832,
+  "open-overig": 4463,
+  "tatoeba-aanbevolen": 68165,
+  "tatoeba-overig": 78369
+ },
+ "signalen_per_code": {
+  "dubbel:zin_staat_al_eerder_in_corpus": 355,
+  "eigennaam:hoofdletter_na_lidwoord_of_bijvoeglijk": 2472,
+  "eigennaam:onbekend_woord_aan_zinsbegin": 7165,
+  "eigennaam:taalnaam": 2593,
+  "inhoud:feestdag_religie": 498,
+  "inhoud:onafhankelijke_lijst": 1012,
+  "inhoud:thema_politiek_religie_nieuws": 6116,
+  "inhoud:woordenlijst_bouw_kandidaten": 5749,
+  "licentie:zin_staat_in_lesmethode_csv": 1,
+  "ontleding:aandachtspunt_in_bron": 95438,
+  "ontleding:bezittelijk_zonder_zn": 425,
+  "ontleding:bijwoord_anders_gelabeld": 10,
+  "ontleding:het_meer_als_telwoord": 63,
+  "ontleding:lidwoord_niet_als_lw": 139,
+  "ontleding:persoonlijk_vnw_niet_als_vn": 19,
+  "ontleding:samengestelde_zin_alleen_hoofdzin": 17110,
+  "ontleding:werkwoord_buiten_gezegde": 3958,
+  "taal:dubbel_woord": 619,
+  "taal:woord_komt_maar_een_keer_voor_in_corpus": 11959
+ },
+ "totaal_zinnen": 152829,
+ "voorbeelden_per_code": {
+  "dubbel:zin_staat_al_eerder_in_corpus": [
+   {
+    "id": "zc-4bedb5c802",
+    "zin": "Het ga je goed!"
+   },
+   {
+    "id": "zc-477d500835",
+    "zin": "Dat gaat niet."
+   },
+   {
+    "id": "zc-06847c338d",
+    "zin": "Dat gebeurt niet."
+   },
+   {
+    "id": "zc-7fa8c8149e",
+    "zin": "Dat ging snel."
+   }
+  ],
+  "eigennaam:hoofdletter_na_lidwoord_of_bijvoeglijk": [
+   {
+    "id": "zc-884ffa77b3",
+    "zin": "John fietste in het Vondelpark."
+   },
+   {
+    "id": "zc-77a576cd1f",
+    "zin": "Gisteren kom ik in de Kerkstraat Linda tegen."
+   },
+   {
+    "id": "zc-1f5fc68fc3",
+    "zin": "Wie schilderde de Guernica?"
+   },
+   {
+    "id": "zc-46a9f2683d",
+    "zin": "Wie heeft de Beatles opgericht?"
+   }
+  ],
+  "eigennaam:onbekend_woord_aan_zinsbegin": [
+   {
+    "id": "zc-82638505ac",
+    "zin": "Erika leest een artikel."
+   },
+   {
+    "id": "zc-94d006d717",
+    "zin": "Frans wil dokter worden."
+   },
+   {
+    "id": "zc-31563e4040",
+    "zin": "Karel liep lachend weg."
+   },
+   {
+    "id": "zc-863368277d",
+    "zin": "Karin wast de baby."
+   }
+  ],
+  "eigennaam:taalnaam": [
+   {
+    "id": "zc-94d006d717",
+    "zin": "Frans wil dokter worden."
+   },
+   {
+    "id": "zc-2cc5c2d290",
+    "zin": "Frans heeft altijd al dokter willen worden."
+   },
+   {
+    "id": "zc-ac34b9231e",
+    "zin": "Honderdduizend Belgen vluchtten naar Nederlands Limburg."
+   },
+   {
+    "id": "zc-25596f50c5",
+    "zin": "De verhalen werden door Casterman in het Frans vertaald."
+   }
+  ],
+  "inhoud:feestdag_religie": [
+   {
+    "id": "zc-2d9e507b03",
+    "zin": "Ook Halloween, tegenwoordig concurrent van Allerzielen, heeft dezelfde oorsprong."
+   },
+   {
+    "id": "zc-fcdc0dee15",
+    "zin": "Welk ballet van Tsjaikovski is gesitueerd tijdens Kerstmis?"
+   },
+   {
+    "id": "zc-57c874ac06",
+    "zin": "Kerstmis komt dichterbij."
+   },
+   {
+    "id": "zc-9295b770cf",
+    "zin": "Kerstmis komt eraan!"
+   }
+  ],
+  "inhoud:onafhankelijke_lijst": [
+   {
+    "id": "zc-f098bbf880",
+    "zin": "Hoeveel Palestijnse vluchtelingen zijn er in Libanon?"
+   },
+   {
+    "id": "zc-42a9baa8d3",
+    "zin": "Persoonlijke ongelukken hebben zich echter niet voorgedaan."
+   },
+   {
+    "id": "zc-55157b96b9",
+    "zin": "Welk land pleegde een invasie in Haïti?"
+   },
+   {
+    "id": "zc-71200265e0",
+    "zin": "Wanneer vond de ramp in Tsjernobyl plaats?"
+   }
+  ],
+  "inhoud:thema_politiek_religie_nieuws": [
+   {
+    "id": "zc-9dd6c51e11",
+    "zin": "Jan had de spreker aandachtig gevolgd."
+   },
+   {
+    "id": "zc-0929e9dd57",
+    "zin": "Moge Gods koninkrijk komen."
+   },
+   {
+    "id": "zc-effbe6c902",
+    "zin": "Zo waarlijk helpe mij God almachtig."
+   },
+   {
+    "id": "zc-df33aeb4ed",
+    "zin": "Hopelijk neemt het nieuwe kabinet doeltreffende maatregelen."
+   }
+  ],
+  "inhoud:woordenlijst_bouw_kandidaten": [
+   {
+    "id": "zc-3c81b025ef",
+    "zin": "Oude liefde roest niet."
+   },
+   {
+    "id": "zc-002d4f3f43",
+    "zin": "De pastoor heeft ons getrouwd."
+   },
+   {
+    "id": "zc-cb07e83924",
+    "zin": "We zijn in december getrouwd."
+   },
+   {
+    "id": "zc-5aebe94bfc",
+    "zin": "Opa is vorige week zaterdag gestorven."
+   }
+  ],
+  "licentie:zin_staat_in_lesmethode_csv": [
+   {
+    "id": "zc-38ae11b304",
+    "zin": "Dit moet je zien."
+   }
+  ],
+  "ontleding:aandachtspunt_in_bron": [
+   {
+    "id": "zc-f6a0ace1a7",
+    "zin": "Hij verdient veel geld."
+   },
+   {
+    "id": "zc-b1b9d7c906",
+    "zin": "Ik fietste vroeger veel."
+   },
+   {
+    "id": "zc-50c74b386f",
+    "zin": "Het pakje woog niet veel."
+   },
+   {
+    "id": "zc-a4e76552bd",
+    "zin": "Ik heb vroeger veel gefietst."
+   }
+  ],
+  "ontleding:bezittelijk_zonder_zn": [
+   {
+    "id": "zc-7f8db9c8f6",
+    "zin": "Op haar elfde werd ze ontdekt."
+   },
+   {
+    "id": "zc-4859c97925",
+    "zin": "De Belgische keuken staat bekend om zijn lekkere eten."
+   },
+   {
+    "id": "zc-3a35d39e03",
+    "zin": "Alleen de koning en keizer hoeven niet te buigen voor hun gelijken."
+   },
+   {
+    "id": "zc-714abb1d58",
+    "zin": "Niemand valt iets te verwijten, iedereen heeft zijn best gedaan."
+   }
+  ],
+  "ontleding:bijwoord_anders_gelabeld": [
+   {
+    "id": "zc-00381f7e6f",
+    "zin": "Niet iedereen had het door."
+   },
+   {
+    "id": "zc-e11c88f8a1",
+    "zin": "Niet iedereen merkte het op."
+   },
+   {
+    "id": "zc-bb2b5f4592",
+    "zin": "M'n broertje deed het, niet ik."
+   },
+   {
+    "id": "zc-2a5d403c89",
+    "zin": "Waarom kunnen we niet meer tijd samen doorbrengen?"
+   }
+  ],
+  "ontleding:het_meer_als_telwoord": [
+   {
+    "id": "zc-9c56b6ae92",
+    "zin": "Na een meer dan uur kwam Sosabowski in een nieuwe stafauto terug."
+   },
+   {
+    "id": "zc-72438a8cff",
+    "zin": "Het meer zit vol vissen."
+   },
+   {
+    "id": "zc-0f43ba04c4",
+    "zin": "Ik verdronk in het meer."
+   },
+   {
+    "id": "zc-55a9248b34",
+    "zin": "Tom wil naar het meer."
+   }
+  ],
+  "ontleding:lidwoord_niet_als_lw": [
+   {
+    "id": "zc-470db8d1c5",
+    "zin": "Het was gebleken dat niet al het geld goed terecht kwam."
+   },
+   {
+    "id": "zc-2601fc127c",
+    "zin": "Een stilstand van een paar jaar kan geen kwaad."
+   },
+   {
+    "id": "zc-54c3b6726f",
+    "zin": "Hiervoor zal de stichting een paar honderdduizend gulden beschikbaar stellen."
+   },
+   {
+    "id": "zc-70af0ab2ee",
+    "zin": "Op meer dan een grond kan men deze bewering baseren."
+   }
+  ],
+  "ontleding:persoonlijk_vnw_niet_als_vn": [
+   {
+    "id": "zc-676c6df83b",
+    "zin": "Hij is God zij dank veilig aangekomen."
+   },
+   {
+    "id": "zc-7a94c6a097",
+    "zin": "Hoe het ook zij, ze heeft er hard voor gewerkt."
+   },
+   {
+    "id": "zc-0238925242",
+    "zin": "Hij heeft alle kansen gehad, hij schijnt zelf niet te willen, het zij zo."
+   },
+   {
+    "id": "zc-551f141ea8",
+    "zin": "Dank zij het voortdurende goede weer konden alle openluchtvoorstellingen doorgaan."
+   }
+  ],
+  "ontleding:samengestelde_zin_alleen_hoofdzin": [
+   {
+    "id": "zc-7959e30eca",
+    "zin": "Rij jij of rij ik?"
+   },
+   {
+    "id": "zc-002425fe5d",
+    "zin": "Als ik jou was, deed ik het."
+   },
+   {
+    "id": "zc-676c6df83b",
+    "zin": "Hij is God zij dank veilig aangekomen."
+   },
+   {
+    "id": "zc-d7e467be73",
+    "zin": "U zegt dat u veel ervaring hebt."
+   }
+  ],
+  "ontleding:werkwoord_buiten_gezegde": [
+   {
+    "id": "zc-31563e4040",
+    "zin": "Karel liep lachend weg."
+   },
+   {
+    "id": "zc-61bc3584c8",
+    "zin": "Vader gaat uit vissen."
+   },
+   {
+    "id": "zc-4a0c76c28f",
+    "zin": "Zijn vrouw ligt hier begraven."
+   },
+   {
+    "id": "zc-6483029d53",
+    "zin": "Erika had liever willen blijven zitten lezen."
+   }
+  ],
+  "taal:dubbel_woord": [
+   {
+    "id": "zc-ba0eeffd23",
+    "zin": "Waar heb je je horloge verloren?"
+   },
+   {
+    "id": "zc-2a8399b6e3",
+    "zin": "Van dat hoofdstuk heb je je wel een beetje afgemaakt."
+   },
+   {
+    "id": "zc-5fa6514a98",
+    "zin": "Je gaat niet weg voor je je excuses hebt aangeboden."
+   },
+   {
+    "id": "zc-056fe056c6",
+    "zin": "Pas nu begrijp ik dat dat belachelijk is."
+   }
+  ],
+  "taal:woord_komt_maar_een_keer_voor_in_corpus": [
+   {
+    "id": "zc-105594ed75",
+    "zin": "Het heeft flink gewaaid."
+   },
+   {
+    "id": "zc-3cd78bf11b",
+    "zin": "Hij smeedde de kandelaar."
+   },
+   {
+    "id": "zc-05ce6696ea",
+    "zin": "De luitenant snauwde een bevel."
+   },
+   {
+    "id": "zc-4c0538b00d",
+    "zin": "Hij beheerste die techniek volledig."
+   }
+  ]
+ },
+ "zinnen_met_ingevulde_beoordeling": 0
+}
