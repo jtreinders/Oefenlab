@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="titel beschrijving">
 <title id="titel">Concept anatomische doorsnede hart – nog te beoordelen</title>
 <desc id="beschrijving">Schematische vooraanzichtdoorsnede van het menselijke hart. Links in beeld de rechterharthelft met zuurstofarm bloed, rechts de linkerharthelft met zuurstofrijk bloed. De aansluitingen en uitstroomkanalen zijn schematisch en niet bedoeld als exacte ruimtelijke anatomie; de uitstroomkanalen vereisen medische review.</desc>
-<defs><linearGradient id="myocard" x2="0.9" y2="1"><stop stop-color="#efb4a7"/><stop offset=".5" stop-color="#d46c65"/><stop offset="1" stop-color="#a63744"/></linearGradient><linearGradient id="blue"><stop stop-color="#7db8e0"/><stop offset="1" stop-color="#255f9b"/></linearGradient><linearGradient id="red"><stop stop-color="#fa8a83"/><stop offset="1" stop-color="#b52c42"/></linearGradient><marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6Z" fill="#ecf8ff"/></marker><marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6Z" fill="#fff2ed"/></marker></defs>
+<defs><linearGradient id="myocard" x2="0.9" y2="1"><stop stop-color="#efb4a7"/><stop offset=".5" stop-color="#d46c65"/><stop offset="1" stop-color="#a63744"/></linearGradient><linearGradient id="blue"><stop stop-color="#7db8e0"/><stop offset="1" stop-color="#255f9b"/></linearGradient><linearGradient id="red"><stop stop-color="#fa8a83"/><stop offset="1" stop-color="#b52c42"/></linearGradient><marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6Z" fill="#ecf8ff"/></marker><marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6Z" fill="#fff2ed"/></marker><radialGradient id="opening-diepte" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#17273b"/><stop offset=".55" stop-color="#27445d"/><stop offset=".83" stop-color="#6f8aa0"/><stop offset="1" stop-color="#e9c5b6"/></radialGradient><radialGradient id="opening-rood" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#3d1624"/><stop offset=".58" stop-color="#7b2b39"/><stop offset=".84" stop-color="#b76667"/><stop offset="1" stop-color="#efc0ac"/></radialGradient></defs>
 <rect width="1000" height="760" fill="#fcfbf9"/><text x="500" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#263341">Hartdoorsnede — anatomisch concept</text><text x="500" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#576474">Schematisch vooraanzicht · nog niet anatomisch goedgekeurd</text>
 <g id="bloedvaten" fill="none" stroke-linejoin="round" stroke-linecap="round">
 <path id="bovenste-holle-ader" d="M278 100 L278 279" stroke="#2c75ae" stroke-width="67"/>
@@ -22,6 +22,14 @@
 <path id="bovenste-holle-ader-instroom" d="M278 256 Q281 270 304 289" stroke="#397eaf" stroke-width="29"/>
 <path id="onderste-holle-ader-instroom" d="M270 388 Q269 365 294 345" stroke="#397eaf" stroke-width="27"/>
 <path id="longaders-instroom" d="M685 303 Q664 306 648 315 M685 350 Q668 349 652 339" stroke="#cb4852" stroke-width="18"/>
+</g>
+<g id="vaatopeningen" aria-label="Schematische openingen en schaduwranden bij bloedvataansluitingen">
+<!-- Openingen liggen binnen de hartholtes en worden vóór de aansluitende kanalen getekend.
+     Ellipsen zijn een diepte-effect; exacte anatomische positie nog te beoordelen. -->
+<ellipse id="opening-bovenste-holle-ader" cx="295" cy="287" rx="21" ry="15" transform="rotate(25 295 287)" fill="url(#opening-diepte)" stroke="#d5b0a6" stroke-width="5"/>
+<ellipse id="opening-onderste-holle-ader" cx="290" cy="346" rx="22" ry="15" transform="rotate(-38 290 346)" fill="url(#opening-diepte)" stroke="#d5b0a6" stroke-width="5"/>
+<ellipse id="opening-longaders-boven" cx="655" cy="313" rx="17" ry="11" transform="rotate(-20 655 313)" fill="url(#opening-rood)" stroke="#efb6a5" stroke-width="4"/>
+<ellipse id="opening-longaders-onder" cx="657" cy="345" rx="17" ry="11" transform="rotate(15 657 345)" fill="url(#opening-rood)" stroke="#efb6a5" stroke-width="4"/>
 </g>
 <g id="uitstroombanen" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <!-- Schematische uitstroomkanalen, geen anatomisch exacte driedimensionale projectie. -->
