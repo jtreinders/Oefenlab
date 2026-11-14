@@ -26,10 +26,10 @@
 <g id="vaatopeningen" aria-label="Schematische openingen en schaduwranden bij bloedvataansluitingen">
 <!-- Openingen liggen binnen de hartholtes en worden vóór de aansluitende kanalen getekend.
      Ellipsen zijn een diepte-effect; exacte anatomische positie nog te beoordelen. -->
-<ellipse id="opening-bovenste-holle-ader" cx="295" cy="287" rx="21" ry="15" transform="rotate(25 295 287)" fill="url(#opening-diepte)" stroke="#d5b0a6" stroke-width="5"/>
-<ellipse id="opening-onderste-holle-ader" cx="290" cy="346" rx="22" ry="15" transform="rotate(-38 290 346)" fill="url(#opening-diepte)" stroke="#d5b0a6" stroke-width="5"/>
-<ellipse id="opening-longaders-boven" cx="655" cy="313" rx="17" ry="11" transform="rotate(-20 655 313)" fill="url(#opening-rood)" stroke="#efb6a5" stroke-width="4"/>
-<ellipse id="opening-longaders-onder" cx="657" cy="345" rx="17" ry="11" transform="rotate(15 657 345)" fill="url(#opening-rood)" stroke="#efb6a5" stroke-width="4"/>
+<path id="opening-bovenste-holle-ader" d="M279 272 C289 262 311 270 315 284 C320 300 299 308 286 300 C273 292 272 282 279 272Z" fill="url(#opening-diepte)" stroke="#b97b79" stroke-width="6"/><path d="M281 277 C287 267 304 271 311 281" fill="none" stroke="#f6d0c1" stroke-width="3" opacity=".75"/>
+<path id="opening-onderste-holle-ader" d="M274 358 C268 343 276 327 289 325 C304 323 312 337 307 351 C303 365 284 370 274 358Z" fill="url(#opening-diepte)" stroke="#b97b79" stroke-width="6"/><path d="M277 347 Q279 332 291 330" fill="none" stroke="#f6d0c1" stroke-width="3" opacity=".75"/>
+<path id="opening-longaders-boven" d="M638 308 Q644 299 657 302 Q673 304 673 314 Q671 327 655 326 Q639 324 638 308Z" fill="url(#opening-rood)" stroke="#c67d7b" stroke-width="4"/><path d="M641 308 Q653 300 666 308" fill="none" stroke="#f6c7b4" stroke-width="2.5"/>
+<path id="opening-longaders-onder" d="M640 343 Q643 331 658 332 Q673 335 675 346 Q671 359 657 358 Q642 357 640 343Z" fill="url(#opening-rood)" stroke="#c67d7b" stroke-width="4"/><path d="M645 339 Q655 332 667 341" fill="none" stroke="#f6c7b4" stroke-width="2.5"/>
 </g>
 <g id="uitstroombanen" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <!-- Schematische uitstroomkanalen, geen anatomisch exacte driedimensionale projectie. -->
@@ -39,16 +39,16 @@
 <g id="slagaderopeningen" aria-label="Diepte-effect bij de uitstroomopeningen van de kamers">
 <!-- Deze ellipsen simuleren een zichtbare vaatlumen met een donkere binnenwand.
      De precieze anatomische positie moet nog visueel worden goedgekeurd. -->
-<ellipse id="opening-longslagader" cx="410" cy="362" rx="25" ry="13" transform="rotate(-8 410 362)" fill="url(#opening-diepte)" stroke="#c8a6a0" stroke-width="5"/>
-<ellipse id="opening-aorta" cx="570" cy="349" rx="24" ry="13" transform="rotate(-7 570 349)" fill="url(#opening-rood)" stroke="#e3aaa0" stroke-width="5"/>
+<path id="opening-longslagader" d="M389 358 C391 348 406 345 420 348 C432 350 437 359 431 368 Q421 377 402 373 Q388 369 389 358Z" fill="url(#opening-diepte)" stroke="#bc7d78" stroke-width="5"/><path d="M394 355 Q409 346 425 354" fill="none" stroke="#f4c4b3" stroke-width="3"/>
+<path id="opening-aorta" d="M549 345 Q557 335 572 337 Q590 339 593 350 Q590 361 574 364 Q555 363 549 354Z" fill="url(#opening-rood)" stroke="#c17c77" stroke-width="5"/><path d="M555 345 Q571 337 586 345" fill="none" stroke="#f4c4b3" stroke-width="3"/>
 </g>
 <g id="kleppen" fill="#fff1c8" stroke="#754b48" stroke-width="3" stroke-linejoin="round">
-<g id="tricuspidalis"><path id="tricuspidalis-links" d="M280 375 Q311 368 338 375 L340 414 Q318 391 280 375Z"/><path id="tricuspidalis-rechts" d="M340 375 Q363 369 387 375 Q366 394 340 414Z"/></g>
-<g id="mitralis"><path id="mitralis-links" d="M551 375 Q585 369 613 375 L615 414 Q587 388 551 375Z"/><path id="mitralis-rechts" d="M615 375 Q643 368 677 375 Q640 390 615 414Z"/></g>
+<g id="tricuspidalis"><path id="tricuspidalis-links" d="M301 380 Q318 375 331 381 Q325 390 317 394 Q307 390 301 380Z"/><path id="tricuspidalis-rechts" d="M332 381 Q345 375 362 381 Q353 391 342 394 Q336 390 332 381Z"/></g>
+<g id="mitralis"><path id="mitralis-links" d="M577 380 Q593 375 608 381 Q603 391 595 394 Q585 391 577 380Z"/><path id="mitralis-rechts" d="M609 381 Q624 375 640 380 Q632 392 621 394 Q614 390 609 381Z"/></g>
 <g id="pulmonalisklep"><path id="pulmonalis-links" d="M390 369 Q401 348 411 358 L410 374Z"/><path id="pulmonalis-rechts" d="M410 358 Q420 347 430 369 L410 374Z"/></g>
 <g id="aortaklep"><path id="aorta-links" d="M548 352 Q559 332 570 344 L570 358Z"/><path id="aorta-rechts" d="M570 344 Q582 332 592 352 L570 358Z"/></g>
 </g>
-<g id="peesdraden" stroke="#f4e3cc" stroke-width="3" fill="none"><path d="M305 387 L327 475 M344 409 L327 475 M370 388 L327 475 M579 389 L586 486 M612 410 L586 486 M656 386 L586 486"/></g>
+<g id="peesdraden" stroke="#f4e3cc" stroke-width="2.5" fill="none"><path d="M310 388 L327 475 M319 394 L327 475 M344 392 L327 475 M353 385 L327 475 M584 387 L586 486 M596 394 L586 486 M622 394 L586 486 M633 386 L586 486"/></g>
 <g id="papillairspieren" fill="#ad5057"><ellipse cx="327" cy="479" rx="13" ry="24"/><ellipse cx="586" cy="490" rx="14" ry="26"/></g>
 <g id="stromingspijlen" fill="none" stroke-width="5" stroke-linecap="round"><path id="stroom-bovenste-holle-ader" d="M278 135 V212" stroke="#ecf8ff" marker-end="url(#arrow-blue)"/><path id="stroom-onderste-holle-ader" d="M245 619 L257 545" stroke="#ecf8ff" marker-end="url(#arrow-blue)"/><path id="stroom-tricuspidalis" d="M355 304 L352 341" stroke="#ecf8ff" marker-end="url(#arrow-blue)"/><path id="stroom-pulmonalis" d="M423 326 L429 247" stroke="#ecf8ff" marker-end="url(#arrow-blue)"/><path id="stroom-longaders" d="M782 304 H721" stroke="#fff2ed" marker-end="url(#arrow-red)"/><path id="stroom-mitralis" d="M620 301 L620 340" stroke="#fff2ed" marker-end="url(#arrow-red)"/><path id="stroom-aorta" d="M572 321 L572 222" stroke="#fff2ed" marker-end="url(#arrow-red)"/></g>
 <g id="labels" font-family="Arial,sans-serif" font-size="17" fill="#243242">
