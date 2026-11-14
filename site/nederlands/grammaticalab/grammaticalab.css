@@ -49,6 +49,9 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .voortgang th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .voortgang td.c{text-align:center;font-variant-numeric:tabular-nums}
 .voortgang .ok{color:var(--good);font-weight:700}
+.niveaukaart mark{background:var(--ol-hint-bg,#fef3c7);color:var(--ink);font-weight:700;padding:0 .2em;border-radius:4px;box-shadow:inset 0 -2px 0 var(--vak)}
+.vbnlijst{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.niveaukaart .actions .btn[aria-pressed="true"]{background:var(--wash);border-color:var(--vak);box-shadow:inset 0 -4px 0 var(--vak)}
 .naslag ol,.naslag ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .keuze label.check,.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}
 .check>span{flex:1;min-width:0}

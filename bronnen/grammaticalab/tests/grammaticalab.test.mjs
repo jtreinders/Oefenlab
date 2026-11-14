@@ -2,6 +2,7 @@
 // node --test bronnen/grammaticalab/tests/grammaticalab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { UITLEG_NIVEAUS, markeerHtml, zonderMarkering, controleVraag } from '../../../site/nederlands/grammaticalab/uitleg-niveaus.js';
 import { ONDERWERPEN, VOORBEELDEN, maakZin, antwoord, stappen, waarom, subtype } from '../../../site/nederlands/grammaticalab/uitleg.js';
 
 const NIVEAUS = ['1F', '2F', '3F'];
@@ -93,4 +94,35 @@ test('geen zinnen uit de lesmethode', async () => {
   const bron = readFileSync(new URL('../corpus/1-zinnen-uit-bron.csv', import.meta.url), 'utf8').split('\n').slice(1).map(r => r.split(';')[7]).filter(Boolean);
   const alle = new Set(NIVEAUS.flatMap(n => bank[n].map(r => r.t.split('|').join(' ').replace(/ ([.?!])$/, '$1'))));
   for (const z of bron) assert.ok(!alle.has(z), z);
+});
+
+test('uitleg per niveau: negen onderwerpen x 1F/2F/3F, elk met twee voorbeelden en een controlevraag', () => {
+  const goed = new Set();
+  for (const o of ONDERWERPEN) {
+    const L = UITLEG_NIVEAUS[o.id];
+    assert.ok(L && L.fouten && L.let_op, o.id);
+    for (const n of NIVEAUS) {
+      const x = L.niveaus[n], k = `${o.id} ${n}`;
+      assert.equal(x.voorbeelden.length, 2, k);
+      for (const t of x.voorbeelden) assert.ok(/\[\[[^\]]+\]\]/.test(t) && !/\[\[|\]\]/.test(zonderMarkering(t)), `${k}: ${t}`);
+      assert.ok(x.reden && x.vraag, k);
+      assert.equal(x.opties.length, 3, k);
+      assert.equal(new Set(x.opties).size, 3, `${k}: dubbele opties`);
+      assert.equal(x.feedback.length, 3, k);
+      assert.ok(Number.isInteger(x.goed) && x.goed >= 0 && x.goed < 3, k);
+      for (let i = 0; i < 3; i++) assert.deepEqual(controleVraag(o.id, n, i), { goed: i === x.goed, feedback: x.feedback[i] });
+      goed.add(x.goed);
+      assert.ok(!/undefined|NaN|generator|oefenbank/i.test(JSON.stringify(x) + L.fouten + L.let_op), k);
+    }
+  }
+  assert.equal(goed.size, 3, 'het goede antwoord staat niet altijd op dezelfde plek');
+  assert.equal(controleVraag('zn', '1F', 7), null);
+});
+
+test('uitleg per niveau: markering is veilig en eigennamen zijn zn', () => {
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  assert.equal(markeerHtml('Een [[<b>]] zin', esc), 'Een <mark>&lt;b&gt;</mark> zin');
+  const zn = JSON.stringify(UITLEG_NIVEAUS.zn);
+  assert.match(zn, /eigennaam/);
+  assert.ok(!/(eigennam|namen)\w*[^.]{0,30}(tellen niet|klik je niet|geen zelfstandig)/i.test(zn));
 });

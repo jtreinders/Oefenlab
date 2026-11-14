@@ -7,6 +7,7 @@ De app staat in `site/nederlands/grammaticalab/`:
 | `index.html`, `grammaticalab.css` | pagina en lab-eigen opmaak (verder `gedeeld/lab.css`) |
 | `app.js` | bediening: Oefenen, Vrij proberen, Uitleg, voortgang, meldingen |
 | `uitleg.js` | vakinhoud: onderwerpen, stappenplannen, eigen voorbeeldzinnen, stap-voor-stap-teksten |
+| `uitleg-niveaus.js` | uitleg per onderwerp en niveau (1F/2F/3F): twee voorbeelden met markering, veelgemaakte fouten, controlevraag. **Met de hand onderhouden**; de tests bewaken dat alle 27 cellen compleet zijn |
 | `zinnen-1F.js`, `zinnen-2F.js`, `zinnen-3F.js` | de zinnenbank, **gebouwd**; niet met de hand aanpassen |
 
 ## Kleine labs per onderwerp (deellabs)
@@ -65,5 +66,13 @@ Meldingen van leerlingen (export in *Voor de docent*) kun je zo ook verwerken: z
 er `x` bij.
 
 ## Geschiedenis
-De eerste versies (generator, kwaliteitslagen, audit fase 8) staan op de branches van PR #420–#423.
-Die code is niet meegenomen: de app gebruikt nu alleen het nagekeken corpus.
+De eerste versies (generator, kwaliteitslagen, audit fase 8) stonden op de branches van PR #420–#423. Die zijn samengevoegd op
+de huidige app (zie `docs/KWALITEITSAUDIT-INTEGRATIE.md`):
+
+- **Overgenomen uit #420:** de uitleg per niveau (`uitleg-niveaus.js`), aangepast aan de eigennaam-regel en aan de bediening van
+  deze app.
+- **Overgenomen uit #421:** het zinnencorpus als losse map `corpus/data/` (niet-beoordeeld, niet gekoppeld aan de app).
+- **Overgenomen uit #423:** de bevindingen van de audit, opnieuw gecontroleerd op de huidige app.
+- **Niet overgenomen:** de generator-engine, de lexicons, de 10.000 historische oefenrecords en de 100 voorlopig
+  goedgekeurde zinnen. Ze passen niet bij de bank van deze app (die uit het nagekeken corpus komt). Ze blijven te vinden via de
+  tag `archief/grammaticalab-engine-420`.

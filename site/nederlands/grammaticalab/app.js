@@ -1,6 +1,7 @@
 // Grammaticalab — bediening. Inhoud staat in uitleg.js, de zinnen in zinnen-<niveau>.js.
 import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, woorden, waarom, stappen,
   vraagOnderwerp, vraagLv, vraagMv, subtype } from './uitleg.js';
+import { UITLEG_NIVEAUS, NIVEAU_BESCHRIJVING, markeerHtml, zonderMarkering, controleVraag } from './uitleg-niveaus.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,7 +18,7 @@ const ROLNAAM = { pv: 'persoonsvorm', wg: 'werkwoordelijk gezegde', og: 'onderwe
 
 // ---------- toestand ----------
 const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: false },
-  uitleg: { onderwerp: 'zn', vb: 0, stap: 0 }, voortgang: {}, gezien: [], ronde: { oefen: null, vrij: null } });
+  uitleg: { onderwerp: 'zn', vb: 0, stap: 0, niveau: '1F', open: {}, antw: {} }, voortgang: {}, gezien: [], ronde: { oefen: null, vrij: null } });
 // Deellab: <body data-onderwerp="zn"> zet één onderwerp vast. Het hele Grammaticalab heeft dat attribuut niet.
 const VAST = PER_ID[document.body.dataset.onderwerp] ? document.body.dataset.onderwerp : null;
 const STAAT = VAST ? `staat-${VAST}` : 'staat';
@@ -389,6 +390,20 @@ function renderVrij() {
 }
 
 // ---------- Uitleg ----------
+// Uitleg per niveau: twee eigen voorbeelden met ontleding en een controlevraag. Niveau, geopende voorbeelden en antwoorden blijven bewaard.
+function niveauKaart(o) {
+  const u = S.uitleg, L = UITLEG_NIVEAUS[o.id], n = L.niveaus[u.niveau] || L.niveaus['1F'], sl = `${o.id}:${u.niveau}`;
+  const open = u.open[sl] || [], keuze = u.antw[sl], res = keuze === undefined ? null : controleVraag(o.id, u.niveau, keuze);
+  return `<section class="card niveaukaart"><h2>Uitleg op niveau</h2>
+    <div><span class="picklabel">Niveau</span> <span class="small">(${NIVEAU_BESCHRIJVING[u.niveau]}; geen leerjaar)</span><br>${nivKnoppen('un-niv', u.niveau)}</div>
+    <h3>Voorbeelden</h3><p class="small">Open een voorbeeld om de markering en de reden te zien.</p>
+    <ul class="vbnlijst">${n.voorbeelden.map((t, i) => `<li><details class="uitklap" data-vbn="${i}" ${open.includes(i) ? 'open' : ''}><summary>Bekijk de ontleding: ${esc(zonderMarkering(t))}</summary><p>${markeerHtml(t, esc)}</p><p>${esc(n.reden)}</p></details></li>`).join('')}</ul>
+    <h3>Veelgemaakte fouten</h3><p>${esc(L.fouten)}</p>
+    <h3>Let ook hierop</h3><p>${esc(L.let_op)}</p>
+    <h3>Controleer jezelf</h3><p>${esc(n.vraag)}</p>
+    <div class="actions">${n.opties.map((x, i) => `<button type="button" class="btn sec" data-un-keuze="${i}" aria-pressed="${keuze === i}">${esc(x)}</button>`).join('')}</div>
+    <div class="fb ${res ? (res.goed ? 'good' : 'bad') : ''}" id="un-fb" role="status" aria-live="polite">${res ? `<b>${res.goed ? '✓ Goed.' : '✗ Nog niet goed.'}</b> ${esc(res.feedback)}` : ''}</div></section>`;
+}
 function renderUitleg() {
   const u = S.uitleg, o = PER_ID[u.onderwerp], vb = VOORBEELDEN[o.id];
   const s = maakZin(vb[Math.min(u.vb, vb.length - 1)]), st = stappen(s, o.id), k = Math.min(u.stap, st.length - 1);
@@ -400,10 +415,18 @@ function renderUitleg() {
     <section class="card walk"><h2>Stap voor stap</h2>
       <div class="wex" role="group" aria-label="Kies een voorbeeld">${vb.map((x, i) => `<button type="button" class="chipbtn" data-vb="${i}" aria-pressed="${i === u.vb}">Voorbeeld ${i + 1}</button>`).join('')}</div>
       ${walkHtml(st, k)}</section>
+    ${niveauKaart(o)}
     <section class="card naslag"><h2>Zo herken je het</h2><ol>${o.stappen.map(x => `<li>${x}</li>`).join('')}</ol>
       <h3>Let op</h3><ul>${o.letop.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Oefen ${o.naam.toLowerCase()} →</button></div></section>`;
-  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { onderwerp: e.target.value, vb: 0, stap: 0 }; }));
+  $('#un-niv').querySelectorAll('button').forEach(b => b.onclick = () => { u.niveau = b.dataset.niv; render(); $(`#un-niv [data-niv="${u.niveau}"]`)?.focus(); });
+  document.querySelectorAll('details[data-vbn]').forEach(d => d.addEventListener('toggle', () => {
+    const sl = `${o.id}:${u.niveau}`, i = +d.dataset.vbn, lijst = new Set(u.open[sl] || []);
+    if (d.open) lijst.add(i); else lijst.delete(i);
+    u.open[sl] = [...lijst]; opslaan();
+  }));
+  document.querySelectorAll('[data-un-keuze]').forEach(b => b.onclick = () => { u.antw[`${o.id}:${u.niveau}`] = +b.dataset.unKeuze; render(); $(`[data-un-keuze="${b.dataset.unKeuze}"]`)?.focus(); meld($('#un-fb').textContent); });
+  $('#u-ond') && ($('#u-ond').onchange = e => kiesUit(e, () => { stopSpeel(); S.uitleg = { ...S.uitleg, onderwerp: e.target.value, vb: 0, stap: 0 }; }));
   document.querySelectorAll('[data-vb]').forEach(b => b.onclick = () => { stopSpeel(); u.vb = +b.dataset.vb; u.stap = 0; render(); $(`[data-vb="${u.vb}"]`)?.focus(); });
   bindWalk(st, () => u.stap, v => { u.stap = v; });
   $('#u-oefen').onclick = () => { S.oefen.onderwerp = o.id; S.ronde.oefen = null; demo = null; kiesTab('oefen'); };
