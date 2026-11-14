@@ -63,3 +63,15 @@ Anatomische beoordeling, correctie van deze vectorbasis en daarna pas een lossta
 Het anatomiemodel benoemt per bloedstroomroute nu ook het eventuele verbindingskanaal in de SVG. De preview markeert bij een routekeuze zowel begin- en eindonderdeel, de hartklep als het kanaal. Regressietests controleren de vijf koppelingen en de aanwezigheid van de SVG-elementen.
 
 **Beperking:** deze checks bewijzen de semantische koppeling, niet dat de getekende lijnen elkaar werkelijk raken of anatomisch plausibel over elkaar heen liggen. Visuele review blijft noodzakelijk.
+
+## Visuele beoordelingspoort — diepte van vaataansluitingen
+De concept-SVG bevat nu vier instroomopeningen (beide holle aders en twee zichtbare longaderopeningen) en twee uitstroomopeningen (longslagader en aorta). Elke opening gebruikt een radiaal kleurverloop met donkere kern en lichte rand. De instroomopeningen en slagaderopeningen zijn onafhankelijk schakelbare lagen in de preview.
+
+**Review vereist voordat de geometrie verder wordt uitgewerkt:**
+1. Zijn de openingen zichtbaar als echte holle aansluitingen, of als losse ellipsen die bovenop de tekening liggen?
+2. Sluiten beide holle aders overtuigend aan op de rechterboezem, en de longaders op de linkerboezem?
+3. Is bij beide uitstroomopeningen duidelijk dat de slagader uit de kamer komt, en zijn de kleppen niet door de opening bedekt?
+4. Is de ruimtelijke voor-/achterligging van aorta en longslagader overtuigend?
+5. Is de gekozen stijl met lichte schaduw en diepte een geschikte basis, of moet eerst de volledige anatomische vormgeving opnieuw worden opgebouwd?
+
+**Geen anatomische goedkeuring op basis van regressietests.** De huidige SVG is een experimenteel concept en blijft buiten `site/`.
