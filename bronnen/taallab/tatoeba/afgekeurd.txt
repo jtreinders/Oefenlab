@@ -1,0 +1,244 @@
+# Zinnen uit Tatoeba die na lezen niet geschikt zijn voor een oefenlab in de onderbouw.
+# Een nummer per regel, daarachter de reden. kies.py slaat deze zinnen over.
+273773 uitdrukking (all ears)
+671753 vreemde zin
+388870 vreemde zin
+7106617 onaardig
+1164098 vertaling krom
+317049 over uiterlijk
+17453 vertaling niet letterlijk
+9698475 moeilijk woord
+8749145 over een beperking
+22003 vertaling Vlaams
+6550178 ongeluk
+12430170 moeilijk woord
+4655548 over uiterlijk
+575784 over uiterlijk
+4580969 over een beperking
+9155355 moeilijk woord
+1193502 onaardig
+8637746 vertaling klopt niet
+8620065 somber
+13300223 vreemde zin
+8724344 afkomst
+13768250 vertaling niet letterlijk
+1053588 advocaat
+7553562 vreemde zin
+1200919 moeilijk
+1898979 over uiterlijk
+11121023 ziekte
+4765163 relatie
+1074496 voltooide tijd, geen vorm van avoir als hoofdwerkwoord
+7481587 vreemde zin
+2042001 klachten
+5396474 bijna gelijk aan 5396473
+2366400 jaloers
+9132851 moeilijke uitdrukking
+1704642 moeilijk woord
+12440947 moeilijke constructie
+2169729 vertaling klopt niet
+11824926 te moeilijk
+7823043 ziekte
+8244891 moeilijke constructie
+2366417 jaloers
+8172809 scheidbaar werkwoord (anhaben)
+292777 Engelse maat (feet)
+566390 vreemde zin
+3388202 past niet bij leerlingen
+1895822 onaardig
+6121122 vreemde zin
+575788 over uiterlijk
+4655364 over uiterlijk
+1506775 relatie
+1121175 vreemde zin
+1342216 vertaling niet letterlijk
+3671102 uitdrukking
+4898425 voltooide tijd
+1126925 boosheid
+7481582 vreemde zin
+11510480 te moeilijk
+16305 Engels niet goed
+4655368 over leeftijd
+4655365 over leeftijd
+3923956 typfout in de vertaling
+1200918 moeilijk
+1121174 vreemde zin
+2842038 voltooide tijd
+5381213 onaardig
+7581906 vertaling misleidend (professeur is leraar)
+7610007 vertaling onduidelijk
+381433 vertaling niet letterlijk
+4654087 bijna gelijk aan 4654088
+256407 moeilijke constructie
+293248 uitdrukking
+10790149 moeilijke constructie
+3123369 moeilijke constructie
+13474915 vertaling ouderwets
+3347144 verleden tijd in de zin
+2354230 uitdrukking
+7011743 vertaling niet letterlijk
+9052059 bijna gelijk aan 9052058
+1383037 toekomende tijd in de zin
+2340718 negatief
+5975429 politie
+1578675 uitdrukking
+14113141 vertaling niet letterlijk
+8436850 moeilijke constructie
+431068 vertaling niet letterlijk
+8578937 relatie
+8742206 negatief
+8666843 voltooide tijd
+7774687 uitdrukking
+12119304 advocaat
+5400275 over uiterlijk
+3547062 moeilijke constructie
+4922623 politiek
+4855421 vertaling klopt niet
+4855483 over leeftijd
+1348285 onaardig
+1760110 relatie
+965413 vertaling niet letterlijk
+1301361 moeilijk
+1260363 relatie
+11219385 somber
+2513650 somber
+755722 onaardig
+457212 vertaling niet letterlijk
+6294100 alcohol
+13064286 vreemde zin
+1548901 moeilijk
+3074985 vertaling niet letterlijk
+6134726 uitdrukking
+13199489 moeilijk
+360630 vertaling niet letterlijk
+5970509 onderwerp es
+1315707 vertaling niet letterlijk
+7024191 moeilijk woord
+1953657 vertaling niet letterlijk
+1616967 alcohol
+8110011 te lang
+1967509 moeilijk woord
+2802415 moeilijk
+3531338 relatie
+1606153 moeilijk
+1768939 onduidelijk
+373110 moeilijke woordvolgorde
+3521531 moeilijk
+2408605 negatief
+8472051 somber
+1521417 moeilijke constructie
+7296500 vertaling niet letterlijk
+1021053 moeilijke constructie
+4693213 voltooide tijd
+13044583 onaardig
+11810741 over uiterlijk
+133766 relatie
+942350 te moeilijk
+1997603 uitdrukking
+5412373 futur proche
+330967 moeilijk
+2284177 negatief
+5525627 moeilijk
+6688943 vreemde zin
+4411083 onaardig
+3944656 vertaling niet letterlijk
+1600399 vertaling niet letterlijk
+3449642 uitdrukking
+8297671 uitdrukking
+612844 moeilijk
+3525896 moeilijk
+1800053 vertaling krom
+352780 somber
+1765607 onvolledige zin
+296464 ziekte
+499180 onaardig
+499183 onaardig
+1842805 uitdrukking
+5702645 negatief
+429184 moeilijk
+394564 relatie
+2774305 moeilijke constructie
+2322658 moeilijk woord
+1002807 alcohol
+2030597 relatie
+3272694 onduidelijk
+2334534 vertaling niet letterlijk
+3715 moeilijke constructie
+296383 over uiterlijk
+2239230 uitdrukking
+1152166 te lang
+25510 somber
+12906456 moeilijke constructie
+12510612 relatie
+12751343 moeilijke constructie
+321848 moeilijk
+13259188 vreemde zin
+640114 werkwoord met voorzetsel (call up)
+995282 vertaling niet letterlijk
+803073 moeilijke constructie
+312824 negatief
+12349346 moeilijke constructie
+463192 relatie
+8909477 moeilijke constructie
+5064857 moeilijk
+1883073 uitdrukking
+674373 Engels niet goed
+42541 vertaling niet letterlijk
+5828933 onduidelijk
+296939 moeilijke constructie
+7401731 moeilijke constructie
+7857736 relatie
+7167576 moeilijke constructie
+7443359 werkwoord met voorzetsel (take off)
+35192 moeilijke constructie
+13268728 vreemde zin
+13081581 moeilijk woord
+2346800 vertaling niet letterlijk
+304110 vertaling niet letterlijk
+8194649 vreemde zin
+10221417 vechten
+246591 moeilijk woord
+12047112 ouderwets Engels
+436353 vertaling niet letterlijk
+431891 relatie
+11489509 vreemde zin
+1446874 somber
+1112011 moeilijke uitdrukking
+11171841 te moeilijk
+8664587 past niet bij leerlingen
+8664814 vreemde zin
+8643758 vertaling niet letterlijk
+2286521 uitdrukking, lijdende vorm
+2251408 uitdrukking
+468732 twee werkwoorden
+1542483 vertaling niet letterlijk
+1492475 Frans niet goed
+7811259 moeilijk
+332043 onduidelijk
+9674822 te lang
+7938680 vertaling niet letterlijk
+5760411 moeilijke constructie
+134725 uitdrukking
+13609032 moeilijke constructie
+132139 wederkerend werkwoord erbij
+13170097 politiek
+12070920 vertaling niet letterlijk
+2964155 moeilijk woord
+2239270 relatie
+6739598 moeilijke uitdrukking
+6644705 negatief
+666568 uitdrukking
+7352807 twee werkwoorden
+3284961 moeilijke constructie
+3653926 moeilijke constructie
+11931811 vertaling niet letterlijk
+881801 vertaling niet letterlijk
+2902170 Frans ongewoon
+1932545 moeilijke constructie
+424758 relatie
+2883984 vreemde zin
+257575 vertaling niet letterlijk
+3768806 uitdrukking
+11104012 werkwoord met voorzetsel (step in)
+611996 vertaling niet letterlijk
+6116218 typfout in de vertaling

@@ -40,3 +40,15 @@ python3 tools/controleer.py
 - Bij zelfstandige naamwoorden staat het geslacht erbij, (m), (v), (o) of (mv): het lab oefent de regel, niet de woordenschat.
 - Er is nog geen vierde oefenvorm *zet in volgorde* (nodig voor woordvolgorde).
 - Plan en volgorde van alle labs: projectdocument `claude/taallabs-voorstel.md`.
+
+## Zinnen uit Tatoeba
+
+Een lab kan extra zinnen krijgen uit Tatoeba (tatoeba.org, licentie CC BY 2.0 FR). Ze staan in `<lab>.tatoeba.js` naast het lab.
+Bij zo'n zin ziet de leerling de Nederlandse vertaling als hulp en, na het antwoord, het nummer van de zin en de maker.
+
+- `python3 -I bronnen/taallab/tatoeba/kies.py <map met de Tatoeba-bestanden>` kiest de zinnen en schrijft de bestanden. Met `--kandidaten` toont het alleen de keuze.
+- De grote Tatoeba-bestanden staan niet in de repository (zie de uitleg bovenin `kies.py`).
+- Het script kiest alleen korte zinnen met veelgebruikte woorden, waarin de vorm direct achter een persoonlijk voornaamwoord staat en waarvan de Nederlandse vertaling hetzelfde onderwerp en werkwoord heeft.
+- **Lees elke gekozen zin na.** Wat niet geschikt is, zet je met het nummer en de reden in `tatoeba/afgekeurd.txt`. Draai het script daarna opnieuw.
+- Bouw daarna opnieuw (`bouw.py` zet `data-extra="tatoeba"` op de pagina) en draai `controleer-zinnen.mjs`: dat controleert ook deze zinnen.
+- Een nieuw lab aansluiten: voeg het toe aan `LABS` in `kies.py` (onderwerpen, vorm, regel en een eis aan de rest van de zin).

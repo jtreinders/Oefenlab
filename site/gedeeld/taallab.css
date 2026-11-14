@@ -47,3 +47,10 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .taaltabel{white-space:nowrap}
 .leeg{color:var(--muted);font-size:1.05rem}
 .blokjes .opt{font-size:1.2rem;min-width:0;padding:.35em .8em}
+
+/* Zinnen uit Tatoeba: vertaling als hulp en bronregel na het antwoord */
+.vertaling{margin:.2rem 0 .6rem;padding:.45rem .7rem;border-left:4px solid var(--vak);background:var(--vak-soft);border-radius:0 8px 8px 0}
+.vertaling .vlabel{font-weight:700}
+.bronregel{margin:.8rem 0 0;font-size:.85rem;color:var(--ol-soft)}
+.vertknop{margin:.2rem 0 .6rem}
+.vertaling:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
