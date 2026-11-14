@@ -40,8 +40,20 @@ for(const [van,naar,via,bloed] of expected){
  assert.ok(edges.some(e=>e.van===van&&e.naar===naar&&e.via===via&&e.bloed===bloed),'Onjuiste anatomische route '+van+' → '+naar);
 }
 for(const e of edges){
- for(const id of [e.van,e.naar,e.via].filter(Boolean))assert.ok(svg.includes('id="'+id+'"'),'Anatomisch knooppunt ontbreekt in SVG: '+id);
+ for(const id of [e.van,e.naar,e.via,e.kanaal].filter(Boolean))assert.ok(svg.includes('id="'+id+'"'),'Anatomisch knooppunt ontbreekt in SVG: '+id);
 }
+const channelMap={
+ 'bovenste-holle-ader':'bovenste-holle-ader-instroom',
+ 'onderste-holle-ader':'onderste-holle-ader-instroom',
+ 'rechterkamer':'rechterkamer-uitstroom',
+ 'longaders':'longaders-instroom',
+ 'linkerkamer':'linkerkamer-uitstroom'
+};
+for(const edge of edges){
+ if(channelMap[edge.van])assert.equal(edge.kanaal,channelMap[edge.van],'Verkeerd verbindingskanaal voor '+edge.van);
+ else assert.equal(edge.kanaal,null,'Onverwacht verbindingskanaal voor '+edge.van);
+}
+assert.ok(html.includes('edge.kanaal'),'Preview moet verbindingskanaal markeren');
 assert.equal(ingangen('rechterboezem').length,2);
 assert.equal(uitgangen('linkerkamer').length,1);
 for(let t=0;t<PERIOD;t++){
