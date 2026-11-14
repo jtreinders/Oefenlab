@@ -1,4 +1,4 @@
-import pathlib, re, json
+import pathlib, re, json, sys, tempfile, shutil
 root=pathlib.Path(__file__).parent; d=root/'src'
 OL=(root/'oefenlab.css').read_text()
 base=(root/'ref/massa.css').read_text()
@@ -39,7 +39,10 @@ APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
  'gaslab':('natuurkunde','Gaslab','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materialenlab')),
  'materialenlab':('natuurkunde','Materialenlab','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
 }
-out=root/'out'
+SITE=root.parent.parent/'site'   # gepubliceerde map
+CHECK=sys.argv[1:]==['--check']
+if sys.argv[1:] and not CHECK: sys.exit('Gebruik: python3 build.py [--check]   (--check bouwt in een tijdelijke map, vergelijkt bytegewijs met site/ en schrijft niets)')
+out=pathlib.Path(tempfile.mkdtemp(prefix='stoffenlab-check-')) if CHECK else root/'out'
 for aid,(vak,t,sub,desc,nxt) in APPS.items():
   h=shell.replace('<title>Stoffenlab</title>',f'<title>{t}</title>')
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
@@ -70,3 +73,15 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+LANDEN+'\n<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
+if CHECK:
+  m=[]
+  for aid,(vak,*_) in APPS.items():
+    rel=f'{vak}/{aid}.html'; g=out/'site'/rel; s=SITE/rel
+    if not s.is_file(): m.append(f'ONTBREEKT: site/{rel} (wel gegenereerd door de bron)')
+    elif g.read_bytes()!=s.read_bytes(): m.append(f'AFWIJKEND: site/{rel} (inhoud verschilt van de bouwuitvoer)')
+  shutil.rmtree(out,ignore_errors=True)
+  if m:
+    print('Stoffenlab-controle MISLUKT:'); [print('  '+x) for x in m]
+    print(f'{len(m)} afwijking(en). Bouw opnieuw met "python3 build.py" in een tijdelijke bronkopie en neem out/site/ over, of herstel de bron.')
+    sys.exit(1)
+  print(f'Stoffenlab-controle geslaagd: {len(APPS)} gegenereerde bestanden zijn bytegelijk aan site/.')

@@ -40,6 +40,14 @@ Resultaat:
    - `out/los/*.html`: losse versies met alles ingebouwd. Ze laden Google Fonts en three.js van jsDelivr, dus ze zijn niet voor de site bedoeld.
 5. Het kaartplaatje maak je met `tests/card.js`. Het staat al in `site/img/deeltjeslab.jpg`.
 
+## Controle: komt `site/` overeen met de bron?
+
+```sh
+python3 bronnen/stoffenlab/build.py --check
+```
+
+Bouwt in een tijdelijke map en vergelijkt de zes gegenereerde bestanden (`scheikunde/stoffenlab|scheidingslab|meetlab|deeltjeslab.html`, `natuurkunde/gaslab|materialenlab.html`) bytegewijs met `site/`. Er wordt niets geschreven (ook niet in `out/`). Bij een ontbrekend of afwijkend bestand volgt een foutstatus (1) met de bestandsnaam. `out/los/` en andere bestanden in `site/` vallen buiten de controle. Tests van de controle zelf: `python3 bronnen/stoffenlab/tests/build-check.py`.
+
 ## Testen
 
 Pas in de scripts de paden aan: ze verwijzen nu naar `/home/claude/stoffenlab/out/los/`.
