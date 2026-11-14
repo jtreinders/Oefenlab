@@ -56,6 +56,44 @@ for(const edge of edges){
 assert.ok(html.includes('edge.kanaal'),'Preview moet verbindingskanaal markeren');
 assert.ok(html.includes('edge.pijl'),'Preview moet stromingspijl markeren');
 assert.equal(new Set(edges.map(e=>e.pijl)).size,7,'Elke route moet een unieke stromingspijl hebben');
+
+/* Geometrische richtingscontrole van de huidige, eenvoudige pijltrajecten.
+ * SVG gebruikt een naar beneden toenemende y-coördinaat.
+ * Controleert richting, niet de anatomische juistheid van de ligging.
+ */
+const arrowDirections={
+ 'stroom-bovenste-holle-ader':'omlaag',
+ 'stroom-onderste-holle-ader':'omhoog',
+ 'stroom-tricuspidalis':'omlaag',
+ 'stroom-pulmonalis':'omhoog',
+ 'stroom-longaders':'links',
+ 'stroom-mitralis':'omlaag',
+ 'stroom-aorta':'omhoog'
+};
+function pijlDelta(id){
+ const escaped=id.replace(/[.*+?^$\u007b\u007d()|[\]\\]/g,'\\assert.equal(new Set(edges.map(e=>e.pijl)).size,7,'Elke route moet een unieke stromingspijl hebben');');
+ const match=svg.match(new RegExp('<path id="'+escaped+'" d="([^"]+)"'));
+ assert.ok(match,'Geen pijlpad: '+id);
+ const d=match[1];
+ // Alleen M/L/H/V met absolute coördinaten; complexe paden vereisen aparte geometrie.
+ const tokens=d.match(/[MLHV]|-?\d+(?:\.\d+)?/g)||[];
+ let i=0,x=0,y=0,start=null;
+ while(i<tokens.length){
+  const cmd=tokens[i++];
+  if(cmd==='M'||cmd==='L'){x=Number(tokens[i++]);y=Number(tokens[i++])}
+  else if(cmd==='H')x=Number(tokens[i++]);
+  else if(cmd==='V')y=Number(tokens[i++]);
+  else assert.fail('Niet ondersteund pijlcommando '+cmd+' bij '+id);
+  if(!start)start={x,y};
+ }
+ return {dx:x-start.x,dy:y-start.y};
+}
+for(const [id,richting] of Object.entries(arrowDirections)){
+ const {dx,dy}=pijlDelta(id);
+ const valid=richting==='omhoog'?dy<0:richting==='omlaag'?dy>0:richting==='links'?dx<0:dx>0;
+ assert.ok(valid,'Verkeerde stromingsrichting '+id+' (dx='+dx+', dy='+dy+')');
+}
+
 for(const edge of edges)assert.match(svg,new RegExp('<path id="'+edge.pijl+'"[^>]*marker-end="url\\(#arrow-(?:blue|red)\\)"'),'Pijl moet een zichtbare pijlpunt hebben: '+edge.pijl);
 assert.equal(ingangen('rechterboezem').length,2);
 assert.equal(uitgangen('linkerkamer').length,1);
