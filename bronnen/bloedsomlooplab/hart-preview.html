@@ -15,6 +15,7 @@
 <p id="phase" aria-live="polite">Algemene diastole</p><p id="event">Elektrische en mechanische activiteit zijn niet hetzelfde.</p>
 <p><small>Concepttijdlijn van 800 ms bij 75 slagen/minuut. De P-top, het QRS-complex en de T-top zijn schematisch geplaatst; timing is niet klinisch gekalibreerd.</small></p>
 </section></main>
+<script src="./hart-cyclus.js"></script>
 <script>
 'use strict';
 const groups=[['bloedvaten','Bloedvaten'],['hartwand','Hartwand'],['holtes','Hartruimten'],['kleppen','Kleppen'],['peesdraden','Peesdraden'],['papillairspieren','Papillaire spieren'],['stromingspijlen','Stromingspijlen'],['labels','Labels']];
@@ -29,21 +30,21 @@ let heartSvg=null;
 const slider=document.querySelector('#time'),play=document.querySelector('#play'),cursor=document.querySelector('#cursor');
 let ms=0,running=false,last=null,raf=null;
 function update(v){ms=Number(v);slider.value=String(ms);document.querySelector('#value').textContent=ms+' ms';const x=10+420*ms/800;cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
-const phase=ms<130?'Algemene diastole':ms<300?'Boezemsystole':ms<385?'Isovolumetrische kamercontractie':ms<585?'Kameruitdrijving':ms<685?'Isovolumetrische kamerrelaxatie':'Algemene diastole';
+const state=HartCyclus.toestand(ms);const phase=state.fase;
 document.querySelector('#phase').textContent=phase;
 if(heartSvg){
-  const atrial=ms>=130&&ms<300,ventricular=ms>=300&&ms<585;
+  const atrial=state.boezemcontractie,ventricular=state.kamercontractie;
   const elements=[['rechterboezem',atrial,315,315],['linkerboezem',atrial,618,315],['rechterkamer',ventricular,370,490],['linkerkamer',ventricular,600,490]];
   elements.forEach(([id,on,cx,cy])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;const scale=on?(atrial?0.965:0.94):1;el.setAttribute('transform',`translate(${cx} ${cy}) scale(${scale}) translate(${-cx} ${-cy})`)});
-  const valveStates=[['tricuspidalis',ms<300||ms>=685],['mitralis',ms<300||ms>=685],['pulmonalisklep',ventricular&&ms>=385],['aortaklep',ventricular&&ms>=385]];
+  const valveStates=[['tricuspidalis',state.avOpen],['mitralis',state.avOpen],['pulmonalisklep',state.slagaderOpen],['aortaklep',state.slagaderOpen]];
   valveStates.forEach(([id,open])=>{const el=heartSvg.querySelector('#'+id);if(!el)return;el.style.stroke=open?'#13664c':'#763f43';el.style.strokeWidth=open?'3':'4';el.setAttribute('data-state',open?'open':'closed');
     const blades=[...el.querySelectorAll('path')];
     const pivots={tricuspidalis:[[310,375],[365,375]],mitralis:[[585,375],[644,375]],pulmonalisklep:[[400,369],[420,369]],aortaklep:[[559,352],[581,352]]};
     blades.forEach((blade,i)=>{const [cx,cy]=pivots[id][i];const angle=open?(i===0?-16:16):0;blade.setAttribute('transform',`rotate(${angle} ${cx} ${cy})`)});
   });
-  const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=(ms>=300&&ms<385)||(ms>=585&&ms<685)?'0.25':'1';
+  const flow=heartSvg.querySelector('#stromingspijlen');if(flow)flow.style.opacity=state.isovolumetrischContractie||state.isovolumetrischRelaxatie?'0.25':'1';
 }
-document.querySelector('#event').textContent=ms>=60&&ms<130?'P-top: elektrische activatie boezems':ms>=295&&ms<380?'QRS: elektrische activatie kamers':ms>=590&&ms<710?'T-top: elektrische repolarisatie kamers':'Mechanische gebeurtenis volgt op elektrische activatie; schematische timing';
+document.querySelector('#event').textContent=state.elektrisch;
 }
 function stop(){running=false;play.textContent='Afspelen';play.setAttribute('aria-pressed','false');if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null}
 function tick(t){if(!running)return;if(last!==null)update((ms+t-last)%800);last=t;raf=requestAnimationFrame(tick)}
