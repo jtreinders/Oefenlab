@@ -28,7 +28,7 @@ function showRoute(){
  routeDetail.textContent=edge.bloed+' bloed'+(edge.via?' via '+edge.via:' (geen hartklep)');
  if(!heartSvg)return;
  heartSvg.querySelectorAll('[data-route-selected]').forEach(el=>{el.removeAttribute('data-route-selected');el.style.filter=''});
- for(const id of [edge.van,edge.naar,edge.via].filter(Boolean)){
+ for(const id of [edge.van,edge.naar,edge.via,edge.kanaal].filter(Boolean)){
   const el=heartSvg.querySelector('#'+id);
   if(el){el.setAttribute('data-route-selected','true');el.style.filter='drop-shadow(0 0 7px #e4a317)'}
  }
