@@ -85,13 +85,28 @@ Stoffenlab en Weerlab) en `weerlab/tests/structure.py` slagen. Niet lokaal
 gedraaid: browsertests en `vlakke-figuren/tests/*` (vragen een browser of
 Playwright; `vs1.js`/`vt1.js` zijn geen zelfstandige Node-tests).
 
-**Voorstel automatisering (niet doorgevoerd; `.github/workflows/` vraagt
-afzonderlijke toestemming).** Geen workflow draait de vier `--check`-opdrachten.
-Voeg aan `controle-en-zip.yml` (of een nieuwe lichte workflow met `paths:`
-`bronnen/{toetslab,vlakke-figuren,stoffenlab,weerlab}/**` en de bijbehorende
-`site/`-mappen op `pull_request`) een stap toe met de vier opdrachten en de
-`build-check.py`-tests. Ze hebben alleen Python 3 nodig, geen browser en geen
-netwerk; looptijd enkele seconden.
+## Automatische controle (`bron-output-controle.yml`)
+
+*Voorgesteld in PR (workflowwijziging; pas actief na goedkeuring en merge door JT).*
+De workflow `.github/workflows/bron-output-controle.yml` draait op pull requests
+(niet bij concepten) en handmatig. Eén job per app, zodat een afwijking alleen
+de betreffende job laat mislukken. Alleen Python 3: geen browser, netwerk,
+schrijfrechten of publicatie; verwachte looptijd per job circa 15–30 seconden
+(checkout inbegrepen), alle jobs parallel.
+
+| Job | Opdrachten | Wijzigingen onder deze paden activeren de workflow |
+|---|---|---|
+| `toetslab` | `build.py --check`; `tests/build-check.py` | `bronnen/toetslab/**`, `site/toetslab/**` |
+| `vlakke-figuren` | `build_vf.py --check` | `bronnen/vlakke-figuren/**`, `site/wiskunde/vlakke-figuren/**`, `site/wiskunde/koershoekmeter-instrument.js` |
+| `stoffenlab` | `build.py --check`; `tests/build-check.py` | `bronnen/stoffenlab/**` en de zes gegenereerde html-bestanden in `site/scheikunde/` en `site/natuurkunde/` |
+| `weerlab` | `build.py --check`; `tests/build-check.py` | `bronnen/weerlab/**`, `site/aardrijkskunde/weerlab/**` |
+
+Ook een wijziging in de workflow zelf activeert hem. Beperkingen: de workflow
+filtert op pad, dus alle vier jobs draaien zodra één pad raakt (goedkoop);
+Vlakke figuren heeft geen eigen Python-test van de check (alleen de check zelf);
+`controle-en-zip.yml` en de publicatieworkflows zijn niet gewijzigd en roepen
+deze controle niet aan. Wil je de uitslag verplicht stellen voor merge, dan is
+dat een aparte instelling voor branchbescherming.
 
 ## Prioriteiten voor later
 
