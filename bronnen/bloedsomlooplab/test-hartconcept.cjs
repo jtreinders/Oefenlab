@@ -6,6 +6,7 @@ const path=require('node:path');
 const svg=fs.readFileSync(path.join(__dirname,'concept-hartdoorsnede.svg'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'hart-preview.html'),'utf8');
 const {toestand,PERIOD}=require('./hart-cyclus.js');
+const {edges,uitgangen,ingangen}=require('./hart-anatomie.js');
 const cycleSource=fs.readFileSync(path.join(__dirname,'hart-cyclus.js'),'utf8');
 const groups=['bloedvaten','hartwand','holtes','kleppen','peesdraden','papillairspieren','stromingspijlen','labels'];
 const vessels=['bovenste-holle-ader','onderste-holle-ader','aorta','longslagader','longaders'];
@@ -23,6 +24,24 @@ for(const label of ['P-top','QRS','T-top','Boezemsystole','Isovolumetrische kame
 assert.ok(html.includes('blade.setAttribute'),'Klepbladen moeten afzonderlijk kunnen bewegen');
 assert.ok(html.includes('HartCyclus.toestand(ms)'),'Preview moet gedeelde fysiologische tijdlijn gebruiken');
 assert.equal(PERIOD,800);
+assert.equal(edges.length,7);
+const expected=[
+ ['bovenste-holle-ader','rechterboezem',null,'zuurstofarm'],
+ ['onderste-holle-ader','rechterboezem',null,'zuurstofarm'],
+ ['rechterboezem','rechterkamer','tricuspidalis','zuurstofarm'],
+ ['rechterkamer','longslagader','pulmonalisklep','zuurstofarm'],
+ ['longaders','linkerboezem',null,'zuurstofrijk'],
+ ['linkerboezem','linkerkamer','mitralis','zuurstofrijk'],
+ ['linkerkamer','aorta','aortaklep','zuurstofrijk']
+];
+for(const [van,naar,via,bloed] of expected){
+ assert.ok(edges.some(e=>e.van===van&&e.naar===naar&&e.via===via&&e.bloed===bloed),'Onjuiste anatomische route '+van+' → '+naar);
+}
+for(const e of edges){
+ for(const id of [e.van,e.naar,e.via].filter(Boolean))assert.ok(svg.includes('id="'+id+'"'),'Anatomisch knooppunt ontbreekt in SVG: '+id);
+}
+assert.equal(ingangen('rechterboezem').length,2);
+assert.equal(uitgangen('linkerkamer').length,1);
 for(let t=0;t<PERIOD;t++){
  const x=toestand(t);
  assert.equal(x.avOpen&&x.slagaderOpen,false,'AV- en slagaderkleppen mogen nooit tegelijk openstaan: '+t);
