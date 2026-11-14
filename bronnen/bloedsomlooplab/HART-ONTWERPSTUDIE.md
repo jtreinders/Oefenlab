@@ -51,3 +51,10 @@ Anatomische beoordeling, correctie van deze vectorbasis en daarna pas een lossta
 - Beide liggen in een afzonderlijke schakelbare laag `uitstroombanen`.
 - **Nog niet gevalideerd:** de ruimtelijke projectie van de aortawortel, de kruising van de grote vaten en de exacte oorsprong van beide uitstroomkanalen. Dit is een schematische verbetering, geen medisch geverifieerde anatomische tekening.
 - De geautomatiseerde test controleert aanwezigheid en structuur, niet of getekende paden anatomisch aansluiten. Visuele review blijft verplicht.
+
+## Visuele correctieronde — instroomkanalen
+- Een afzonderlijke laag `instroombanen` verbindt de getekende bovenste en onderste holle ader zichtbaar met de rechterboezem en de longaders met de linkerboezem.
+- Deze laag ligt vóór de hartwand en holtes, zodat de overgangen niet verdwijnen achter het myocard.
+- Dit corrigeert de **visuele continuïteit**, maar bewijst nog niet dat de voor-/achterligging en anatomische richting kloppen.
+- Bij medische review extra controleren: instroom onderste holle ader aan caudale zijde rechterboezem; aansluiting longaders aan achterzijde linkerboezem; juiste perspectiefwerking.
+- Geometrische, browser- en anatomische acceptatie blijven open; geen productie-integratie.
