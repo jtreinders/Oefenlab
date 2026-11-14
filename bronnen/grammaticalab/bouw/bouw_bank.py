@@ -4,8 +4,10 @@
     python3 bronnen/grammaticalab/bouw/bouw_bank.py --check  # controleert of de bestanden actueel zijn
 
 - "nagekeken" (n:1): Claude heeft de ontleding per onderwerp gelezen (review/oordeel.txt). Alleen deze zinnen in Oefenen.
-- namen (eigennamen zoals Tom of Utrecht) krijgen woordsoortcode 'e' en tellen niet als zelfstandig naamwoord (besluit JT).
-  Is niet zeker of een woord met hoofdletter een naam is, dan valt de zin af voor zn, lw en bn.
+- eigennamen (zoals Tom of Utrecht) zijn zelfstandige naamwoorden van het subtype eigennaam (besluit JT, issue #457):
+  code 'e' voor eigennaam, 'z' voor soortnaam; beide tellen als zn. Hoofdletter alleen is geen bewijs.
+  Is niet zeker of een woord met hoofdletter een naam is, dan valt de zin af voor zn, lw en bn (niet automatisch accepteren).
+  Op 1F krijgt slechts een klein deel van de zinnen met een eigennaam de zn-vraag (vooral soortnamen).
 - de rest: door de strenge regels in kandidaten.py gekomen, niet gelezen. Alleen in Vrij proberen, met melding.
 JT keurde alle zinnen op logica goed (kolom beoordeling in de csv's); de ontleding is apart gecontroleerd.
 """
@@ -20,7 +22,8 @@ VNSOORT = {'persoonlijk': 'p', 'bezittelijk': 'b', 'wederkerend': 'r', 'wederker
            'betrekkelijk': 't', 'vragend': 'v', 'onbepaald': 'o'}
 MAX_ONGEZIEN = 4500   # per niveau, voor Vrij proberen
 MIN_PER_ONDERWERP = 700
-NAMEN = {}   # naam -> True; gevuld in bouw(). Namen (eigennamen) krijgen code 'e' en tellen niet als zn.
+NAMEN = {}   # naam -> True; gevuld in bouw(). Eigennamen krijgen code 'e' (subtype van zn).
+EIGENNAAM_1F = 7   # op 1F krijgt 1 op 7 zinnen met een eigennaam de zn-vraag
 
 
 def vul_namen(K):
@@ -84,8 +87,12 @@ def compact(r, topics, nagekeken):
     toks = r['tokens']
     soort = [naam_soort(toks, j) for j in range(len(toks))]
     rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join('e' if soort[j] == 'naam' else POS.get(t[1], 'd') for j, t in enumerate(toks))}
-    if 'twijfel' in soort or 'z' not in rec['p']:
-        topics = topics - {'zn', 'lw', 'bn'}   # alleen namen: geen zn-vraag, en lw/bn beginnen bij de zn
+    if 'twijfel' in soort:
+        topics = topics - {'zn', 'lw', 'bn'}   # onzeker of het een naam is: niet automatisch accepteren
+    if 'z' not in rec['p']:
+        topics = topics - {'lw', 'bn'}   # alleen eigennamen: lw/bn beginnen bij een soortnaam
+        if 'e' not in rec['p']:
+            topics = topics - {'zn'}
     y = {i: VNSOORT[t[2]] for i, t in enumerate(toks) if t[1] == 'vn' and t[2] in VNSOORT}
     if y:
         rec['y'] = ''.join(f'{i}{c}' for i, c in y.items())
@@ -147,8 +154,14 @@ def bouw():
             for t in r['onderwerpen']:
                 tel[t] += 1
         recs += [compact(r, set(r['onderwerpen']), False) for r in gekozen if afhankelijk(r['onderwerpen'])]
-        recs = [r for r in recs if r['k']]
         recs.sort(key=lambda x: x['t'])
+        if niveau == '1F':
+            # 1F: vooral soortnamen; de eigennaam is een korte introductie. Deterministisch: elke zevende zin met een naam.
+            met_naam = [r for r in recs if 'e' in r['p'] and 'zn' in r['k'].split()]
+            for j, r in enumerate(met_naam):
+                if j % EIGENNAAM_1F:
+                    r['k'] = ' '.join(t for t in r['k'].split() if t != 'zn')
+        recs = [r for r in recs if r['k']]
         uit[niveau] = recs
     return uit
 
