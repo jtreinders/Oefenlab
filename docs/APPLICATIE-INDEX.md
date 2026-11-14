@@ -1,17 +1,23 @@
 # Applicatie-index
 
-Deze index legt de actieve apps uit `site/onderdelen.js` vast waarvoor een
-relevante relatie met bron-, generatie-, test- of beeldbestanden onder
-`bronnen/` is aangetoond. De tabel is geen volledige lijst van site-apps: de
-53 catalogusvermeldingen zijn geen 53 afzonderlijke bronprojecten. Apps waarvan
-de gepubliceerde bestanden zelf de bron zijn, en mappen die alleen tests,
-beelden of historische bouwbestanden bevatten, staan apart bij de uitsluitingen.
-Kaarten en metadata blijven uitsluitend in
-[`site/onderdelen.js`](../site/onderdelen.js). “Onbekend” betekent dat de
-geraadpleegde bestanden het niet vaststellen.
+Deze index legt actieve apps vast waarvoor een relevante relatie tussen
+gepubliceerde uitvoer en bron-, generatie-, test- of beeldbestanden is
+aangetoond. De 27 tabelrijen zijn relaties, geen telling van afzonderlijke
+homepagekaarten: één bronproject kan meerdere apps opleveren en een app kan
+varianten hebben. Rekenlab is daarnaast actief, maar heeft geen kaart in de
+huidige homepagecatalogus. De catalogus met 53 vermeldingen in 10 vakken blijft
+uitsluitend beheerd in [`site/onderdelen.js`](../site/onderdelen.js).
 
-Gecontroleerd op de actuele `main` van 13 november 2026. De index is een
-wegwijzer, geen vervanging van de gelinkte bouwinstructies.
+De tabel bevat ook actieve apps met een gedeeltelijke bron- of testrelatie
+waarvoor geen volledige outputroute is aangetoond. De sectie hierna noemt apps
+die bewust buiten de tabel vallen: de gepubliceerde sitebestanden zijn zelf de
+bron, alleen historische bouwbestanden bestaan, of de app staat nog niet in
+`main`. Dit is dus geen volledige catalogus van alle site-apps.
+
+Gecontroleerd in de PR-checkout op 14 november 2026 tegen de catalogus en
+bouwinstructies in de repository. De index is een wegwijzer, geen vervanging
+van de gelinkte bouwinstructies. “Onbekend” betekent dat de geraadpleegde
+bestanden het niet vaststellen.
 
 | Applicatie | Vak | Gepubliceerd onder `site/` | Bron of bronlocatie | Bouw en uitvoer | Tests en `--check` | Status / overdracht |
 |---|---|---|---|---|---|---|
@@ -35,12 +41,12 @@ wegwijzer, geen vervanging van de gelinkte bouwinstructies.
 | Schaal van het universum | Natuurkunde | [`natuurkunde/schaal-universum/`](../site/natuurkunde/schaal-universum/) | `bronnen/schaal-universum/` bevat generatoren voor JSON-datasets | `python3 bronnen/schaal-universum/maak-sterren.py <HYG-csv>` en `python3 bronnen/schaal-universum/maak-sterrenstelsels.py <dwarf_all.csv> <2mrs_1175_done.fits>` schrijven data naar de site; tweede builder vereist astropy | Geen tests of `--check` aangetroffen; bouw is afhankelijk van externe bronbestanden | Actief; alleen data-output is reproduceerbaar met de genoemde invoer |
 | Spijsverteringslab | Biologie | [`biologie/spijsvertering/spijsverteringslab.html`](../site/biologie/spijsvertering/spijsverteringslab.html) | `bronnen/spijsverteringslab/src/` en bijbehorende assets | Vanuit een bronkopie: `sh build.sh`; maakt `uit/spijsverteringslab.html`. De algemene `bronnen/bouw-overdracht.py spijsverteringslab --uit <map>` bouwt buiten `site/` | Geen builder-`--check`; BOUWEN.md noemt optioneel `node --check` op uitgenomen scripts | Actief; [BOUWEN.md](../bronnen/spijsverteringslab/BOUWEN.md), [overdracht](../overdracht/spijsverteringslab.md) |
 | Scheidingslab | Scheikunde | [`scheikunde/scheidingslab.html`](../site/scheikunde/scheidingslab.html) | `bronnen/stoffenlab/` bouwt ook deze app | De Stoffenlab-builder maakt `out/site/scheikunde/scheidingslab.html`; bouw in een tijdelijke bronkopie | Tests staan in [`BOUWEN.md`](../bronnen/stoffenlab/BOUWEN.md); geen builder-`--check` vastgesteld | Actief; onderdeel van de Stoffenlab-bronbuild |
-| Stoffenlab | Scheikunde | [`scheikunde/stoffenlab.html`](../site/scheikunde/stoffenlab.html) | `bronnen/stoffenlab/` | De builder maakt `out/site/scheikunde/stoffenlab.html`; bouw in een tijdelijke bronkopie | Tests staan in [`BOUWEN.md`](../bronnen/stoffenlab/BOUWEN.md); geen builder-`--check` vastgesteld | Actief; [overdracht](../overdracht/stoffenlab.md) |
+| Stoffenlab (bovenbouw en onderbouwvariant) | Scheikunde | [`scheikunde/stoffenlab.html`](../site/scheikunde/stoffenlab.html) | `bronnen/stoffenlab/` | De builder maakt `out/site/scheikunde/stoffenlab.html`; de onderbouwkaart gebruikt dezelfde app met `?niveau=onder` | Tests staan in [`BOUWEN.md`](../bronnen/stoffenlab/BOUWEN.md); geen builder-`--check` vastgesteld | Actief; [overdracht](../overdracht/stoffenlab.md) |
 | Stoffenonderzoekslab | Natuurkunde | [`natuurkunde/stoffenonderzoekslab/`](../site/natuurkunde/stoffenonderzoekslab/) | `bronnen/stoffenonderzoekslab/` | `python3 bronnen/stoffenonderzoekslab/build.py`; kopieert bronnen naar de site-map | Modeltests staan in [`BOUWEN.md`](../bronnen/stoffenonderzoekslab/BOUWEN.md); geen `--check` vastgesteld | Actief; [overdracht](../overdracht/stoffenonderzoekslab.md) |
 | Toetslab | Alle vakken | [`toetslab/`](../site/toetslab/) | `bronnen/toetslab/src/` en `bronnen/toetslab/banken/` | `python3 bronnen/toetslab/build.py`; gegenereerde `out/site/toetslab/`-bestanden worden naar `site/toetslab/` overgenomen | `build.py` ondersteunt **geen** `--check`; vergelijk de uitvoer bytegewijs en behoud `index.html`. Node- en browsercommando's staan in [BOUWEN.md](../bronnen/toetslab/BOUWEN.md) | Actief; [bouwinstructies](../bronnen/toetslab/BOUWEN.md), [overdracht](../overdracht/toetslab.md) |
 | Vlakke figuren | Wiskunde | [`wiskunde/vlakke-figuren/`](../site/wiskunde/vlakke-figuren/) | `bronnen/vlakke-figuren/` | `python3 bronnen/vlakke-figuren/build_vf.py /tmp/vlakke-figuren-bouw`; uitvoer staat onder `wiskunde/vlakke-figuren/` in die map | Zie [LEESMIJ](../bronnen/vlakke-figuren/LEESMIJ.md); geen `--check`-optie vastgesteld | Actief; acht HTML-pagina's en het koershoekmeter-instrument worden gebouwd |
 | Weerlab | Aardrijkskunde | [`aardrijkskunde/weerlab/`](../site/aardrijkskunde/weerlab/) | `bronnen/weerlab/` | `python3 bronnen/weerlab/build.py`; kopieert naar `site/aardrijkskunde/weerlab/` | Diverse modeltests staan in [BOUWEN.md](../bronnen/weerlab/BOUWEN.md); build-script biedt geen `--check` aan | Actief; [BOUWEN.md](../bronnen/weerlab/BOUWEN.md), [overdracht](../overdracht/weerlab/LEESMIJ.md) |
-| Rekenmachine | Wiskunde | [`wiskunde/rekenmachine.html`](../site/wiskunde/rekenmachine.html) | `bronnen/rekenmachine/` bevat de overgenomen bouwbestanden; de huidige HTML staat in `site/` | De beschreven builder maakt een kopie in een werkmap binnen `bronnen/`, niet rechtstreeks naar de site | README meldt byte-identieke reconstructie bij overdracht; geen `--check` of actuele testprocedure | Actief; [README](../bronnen/rekenmachine/README.md), [overdracht](../overdracht/rekenmachine.md) |
+| Rekenmachinehelpdesk fx-82NL+ | Wiskunde | [`wiskunde/rekenmachine.html`](../site/wiskunde/rekenmachine.html) | `bronnen/rekenmachine/` bevat de overgenomen bouwbestanden; de huidige HTML staat in `site/` | De beschreven builder maakt een kopie in een werkmap binnen `bronnen/`, niet rechtstreeks naar de site | README meldt byte-identieke reconstructie bij overdracht; geen `--check` of actuele testprocedure | Actief; [README](../bronnen/rekenmachine/README.md), [overdracht](../overdracht/rekenmachine.md) |
 | Vergelijkingen oplossen | Wiskunde | [`wiskunde/vergelijkingen/`](../site/wiskunde/vergelijkingen/) | `bronnen/vergelijkingen/`; `balansmethode.html` is een expliciete uitzondering en handgeschreven | `PYTHONDONTWRITEBYTECODE=1 python3 bronnen/vergelijkingen/build2.py /tmp/vergelijkingen-bouw`; controleer site-integratie apart | DOM-test staat in [LEESMIJ](../bronnen/vergelijkingen/LEESMIJ.md), vereist externe jsdom-installatie en is niet uitgevoerd | Actief; [LEESMIJ](../bronnen/vergelijkingen/LEESMIJ.md), [overdracht](../overdracht/vergelijkingen.md) |
 
 ## Catalogusapps buiten de bevestigde buildrelaties
@@ -53,8 +59,11 @@ Dit zijn bewuste uitsluitingen uit de tabel, niet ontbrekende catalogusvermeldin
   Veren en krachtmeters, Krachten samenstellen, Reflections, Reflections Kleur,
   Animatie Straling, Heelallab, Gravitatielab, Formulelab, Reactielab,
   Reactiesnelheidslab, Verbrandingslab, Massalab, Titreerlab,
-  Presentatielab en Engelse literatuur. Bij enkele apps bestaan in `bronnen/`
-  tests of losse modellen, maar geen aangetoonde actuele outputroute.
+  Presentatielab, Engelse literatuur en Kracht-en-bewegingslab. Bij Kracht-en-
+  bewegingslab stelt de [bron-README](../bronnen/kracht-en-beweging/README.md)
+  expliciet dat de gepubliceerde pagina de bron is. Bij enkele andere apps
+  bestaan in `bronnen/` tests of losse modellen, maar geen aangetoonde actuele
+  outputroute.
 - **Alleen historische bouwbestanden:** Druk en Verkeerslab. De gepubliceerde
   sitebestanden zijn leidend; gebruik de oude builders niet om ze te vervangen.
 - **Nog niet in `main`:** Taallab (PR #454 en #459) en de Grammaticalab-deellabs
