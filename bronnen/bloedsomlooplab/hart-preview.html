@@ -27,10 +27,10 @@ function showRoute(){
  const edge=HartAnatomie.edges[Number(routeSelect.value)||0];
  routeDetail.textContent=edge.bloed+' bloed'+(edge.via?' via '+edge.via:' (geen hartklep)');
  if(!heartSvg)return;
- heartSvg.querySelectorAll('[data-route-selected]').forEach(el=>{el.removeAttribute('data-route-selected');el.style.filter=''});
- for(const id of [edge.van,edge.naar,edge.via,edge.kanaal].filter(Boolean)){
+ heartSvg.querySelectorAll('[data-route-selected]').forEach(el=>{el.removeAttribute('data-route-selected');el.style.filter='';if(el.id.startsWith('stroom-')){el.style.strokeWidth='';el.style.opacity=''}});
+ for(const id of [edge.van,edge.naar,edge.via,edge.kanaal,edge.pijl].filter(Boolean)){
   const el=heartSvg.querySelector('#'+id);
-  if(el){el.setAttribute('data-route-selected','true');el.style.filter='drop-shadow(0 0 7px #e4a317)'}
+  if(el){el.setAttribute('data-route-selected','true');el.style.filter='drop-shadow(0 0 7px #e4a317)';if(id===edge.pijl){el.style.strokeWidth='9';el.style.opacity='1'}}
  }
 }
 routeSelect.addEventListener('change',showRoute);
