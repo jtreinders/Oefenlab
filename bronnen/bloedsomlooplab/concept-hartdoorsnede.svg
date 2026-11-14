@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="titel beschrijving">
+<title id="titel">Concept anatomische doorsnede hart – nog te beoordelen</title>
+<desc id="beschrijving">Schematische vooraanzichtdoorsnede van het menselijke hart. Links in beeld de rechterharthelft met zuurstofarm bloed, rechts de linkerharthelft met zuurstofrijk bloed. De aansluitingen zijn schematisch en niet bedoeld als exacte ruimtelijke anatomie.</desc>
+<defs><linearGradient id="myocard" x2="0.9" y2="1"><stop stop-color="#efb4a7"/><stop offset=".5" stop-color="#d46c65"/><stop offset="1" stop-color="#a63744"/></linearGradient><linearGradient id="blue"><stop stop-color="#7db8e0"/><stop offset="1" stop-color="#255f9b"/></linearGradient><linearGradient id="red"><stop stop-color="#fa8a83"/><stop offset="1" stop-color="#b52c42"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>
+<rect width="1000" height="760" fill="#fcfbf9"/><text x="500" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#263341">Hartdoorsnede — anatomisch concept</text><text x="500" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#576474">Schematisch vooraanzicht · nog niet anatomisch goedgekeurd</text>
+<g id="bloedvaten" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path id="bovenste-holle-ader" d="M278 100 L278 279" stroke="#2c75ae" stroke-width="67"/>
+<path id="onderste-holle-ader" d="M245 674 C240 594 258 420 283 353" stroke="#2c75ae" stroke-width="65"/>
+<path id="aorta" d="M570 333 L570 153 Q570 94 650 95 Q734 95 734 167 L734 212" stroke="#c8434b" stroke-width="69"/>
+<path id="longslagader" d="M412 381 C414 290 410 215 447 185 C484 156 540 160 609 178 L794 178" stroke="#307bb4" stroke-width="62"/>
+<path id="longaders" d="M824 303 L662 303 M824 350 L662 350" stroke="#c8434b" stroke-width="35"/>
+</g>
+<g id="hartwand"><path d="M242 277 C205 215 265 190 338 215 C397 226 430 236 468 225 C557 175 690 213 716 311 C752 439 676 612 515 693 C434 672 303 593 251 488 C217 423 213 337 242 277Z" fill="url(#myocard)" stroke="#963b45" stroke-width="6"/><path d="M482 290 C474 406 470 547 517 670" fill="none" stroke="#8d3544" stroke-width="35" stroke-linecap="round"/></g>
+<g id="holtes" stroke="#8c3544" stroke-width="5">
+<path id="rechterboezem" d="M271 276 Q302 230 357 258 Q392 278 385 362 L278 370 Q247 321 271 276Z" fill="url(#blue)"/>
+<path id="rechterkamer" d="M281 398 Q355 389 446 400 L459 609 Q338 552 291 461Z" fill="url(#blue)"/>
+<path id="linkerboezem" d="M562 271 Q616 226 669 274 Q695 304 676 369 L556 370 Q538 312 562 271Z" fill="url(#red)"/>
+<path id="linkerkamer" d="M544 399 Q608 383 671 398 Q670 537 529 637 Q515 518 544 399Z" fill="url(#red)"/>
+</g>
+<g id="kleppen" fill="#f9e9cf" stroke="#bfa88b" stroke-width="2">
+<path id="tricuspidalis" d="M278 375 Q326 385 343 416 Q359 388 388 376 Q341 368 278 375Z"/>
+<path id="mitralis" d="M550 374 Q589 384 612 411 Q632 387 678 375 Q621 367 550 374Z"/>
+<path id="pulmonalisklep" d="M390 370 Q410 343 430 370 Q413 381 390 370Z"/>
+<path id="aortaklep" d="M548 353 Q571 331 592 353 Q572 367 548 353Z"/>
+</g>
+<g id="peesdraden" stroke="#f4e3cc" stroke-width="3" fill="none"><path d="M305 387 L327 475 M344 409 L327 475 M370 388 L327 475 M579 389 L586 486 M612 410 L586 486 M656 386 L586 486"/></g>
+<g id="papillairspieren" fill="#ad5057"><ellipse cx="327" cy="479" rx="13" ry="24"/><ellipse cx="586" cy="490" rx="14" ry="26"/></g>
+<g id="stromingspijlen" fill="none" stroke-width="5" stroke-linecap="round"><path d="M278 135 V212" stroke="#ecf8ff"/><path d="M245 619 L257 545" stroke="#ecf8ff"/><path d="M355 304 L352 341" stroke="#ecf8ff"/><path d="M423 326 L429 247" stroke="#ecf8ff"/><path d="M782 304 H721" stroke="#fff2ed"/><path d="M620 301 L620 340" stroke="#fff2ed"/><path d="M572 321 L572 222" stroke="#fff2ed"/></g>
+<g id="labels" font-family="Arial,sans-serif" font-size="17" fill="#243242">
+<g stroke="#687585" stroke-width="2" fill="none"><path d="M265 133 H146"/><path d="M243 604 H110"/><path d="M420 180 H110"/><path d="M650 104 H820"/><path d="M818 329 H902"/><path d="M347 307 H134"/><path d="M349 450 H128"/><path d="M627 303 H882"/><path d="M614 463 H884"/></g>
+<text x="139" y="127" text-anchor="end">Bovenste holle ader</text><text x="103" y="598" text-anchor="end">Onderste holle ader</text><text x="104" y="174" text-anchor="end">Longslagader</text><text x="827" y="99">Aorta</text><text x="905" y="334">Longaders</text><text x="128" y="300" text-anchor="end">Rechterboezem</text><text x="123" y="444" text-anchor="end">Rechterkamer</text><text x="888" y="293">Linkerboezem</text><text x="889" y="458">Linkerkamer</text>
+</g>
+<text x="500" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#7a4750">Ontwerpstudie · bloedvaten en kleppen vereisen nog anatomische review · niet publiceren</text>
+</svg>
