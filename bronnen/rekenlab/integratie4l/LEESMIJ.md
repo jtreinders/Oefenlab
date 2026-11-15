@@ -107,3 +107,16 @@ suite overschreed daarna haar limiet na geslaagde bestaande gevallen en Meetprec
 Meetprecisie en het eerste 4J-deel draaien daarom parallel met eigen contexts
 en opslag. Alle oude en nieuwe assertions blijven verplicht; de suites en hun
 time-outs blijven ongewijzigd.
+
+De gecombineerde uitvoering in run 43758999696 toonde concurrentie tussen de
+WebKit-campagnes: het 4J-basisdeel slaagde volledig, maar Meetprecisie was nog
+niet afgerond bij de suitegrens. In de huidige indeling start Meetprecisie
+tijdens de bestaande schermproeven; de drie schermmaten gebruiken eigen contexts.
+Meetprecisie rondt verplicht af vóór het 4J-basisdeel. Alle schermgevallen, beide
+engines en de oorspronkelijke assertions blijven behouden.
+
+De testservers voor de bedienings- en antwoordsuite gebruiken HTTP/1.1 om
+verbindingen bij de vele module-/workerimports te hergebruiken. Dezelfde Python-
+server serveert dezelfde statische bestanden en MIME-types; er is geen extra
+cache of aangepaste antwoordinhoud. De oorspronkelijke browserassertions
+blijven intact. Hosting en publicatie-instellingen zijn niet gewijzigd.

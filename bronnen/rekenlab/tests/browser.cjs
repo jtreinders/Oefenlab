@@ -12,9 +12,12 @@ async function main(){
  const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills:allSkills,v22Variants}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const skills=Object.fromEntries(Object.keys(v22Variants).map(id=>[id,allSkills[id]]));
- server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
+ // Eigen contexts/opslag: voer Meetprecisie tijdens de bestaande schermproeven
+ // uit en rond haar af vóór het 4J-basisdeel, zonder concurrerende WebKit-campagnes.
+ const precision= require('./browser-precision.cjs')({base}).then(()=>({ok:true}),error=>({ok:false,error}));
  let count=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
  async function fixture(pg,id,tier=1,variant=skills[id].variants[0],seed=42){
@@ -43,12 +46,14 @@ async function main(){
   }
   await pg.locator('#check').press('Enter');try{await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor({state:'visible'});}catch(error){throw Error(JSON.stringify({skill:q.skillId,tier:q.tier,variant:q.variant,feedback:await pg.locator('#feedback').innerText(),pending:(await saved(pg))?.session?.pending})+' '+error.message);}const feedback=await pg.locator('#feedback').innerText();assert.match(feedback,/✓ Goed/);
  }
- for(const width of (process.env.REKENLAB_QUICK?[1280]:[390,768,1280])){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of (width===1280?[1,2,3,4,5]:[1,5]))for(const variant of (width===1280?skills[id].variants:[skills[id].variants[tier===1?0:1]])){
+ async function screen(width){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of (width===1280?[1,2,3,4,5]:[1,5]))for(const variant of (width===1280?skills[id].variants:[skills[id].variants[tier===1?0:1]])){
    const q=await fixture(pg,id,tier,variant);await pg.locator('#reset').click();await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
   }
   if(width===1280){const q=await fixture(pg,'c.graph',3);await fill(pg,q,'mouse');await pg.screenshot({path:path.join(root,'../rekenlab-desktop.png'),fullPage:true});}
   await ctx.close();
  }
+ const screens=await Promise.allSettled((process.env.REKENLAB_QUICK?[1280]:[390,768,1280]).map(screen));
+ const screenErrors=screens.filter(r=>r.status==='rejected');if(screenErrors.length)throw new AggregateError(screenErrors.map(r=>r.reason),screenErrors.map(r=>r.reason.stack).join('\n'));
  {const {ctx,pg}=await context(390,true);const q=await fixture(pg,'c.graph',2);await fill(pg,q,'touch');await pg.screenshot({path:path.join(root,'../rekenlab-mobiel.png'),fullPage:true});await ctx.close();}
  {const {ctx,pg}=await context(1280);const q=await fixture(pg,'a.mul');await pg.locator('#hint').click();await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);let saved=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(saved.session.results.length,1);assert.equal(saved.session.results[0].correct,false);assert.equal(saved.session.results[0].helped,true);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.locator('#abort').click();await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/afgebroken/);await ctx.close();}
  {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await pg.locator('#abort').click();await pg.locator('#again').click();await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#progress').innerText(),/telt niet mee/);await ctx.close();}
@@ -169,12 +174,8 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- // De verplichte meetprecisiematrix past bij deze suite, binnen dezelfde tien minuten.
- // Zo blijft de mobiele 4B/4C/4D-keten binnen haar eigen ongewijzigde tijdsbudget.
- // Beide campagnes hebben eigen contexts en learner-opslag. Alle gevallen
- // blijven verplicht, maar gebruiken samen de ruimte van deze bestaande suite.
- const matrices=await Promise.allSettled([require('./browser-precision.cjs')({base}),require('./browser-arithmetic.cjs')({base,part:'basis'})]);
- const failed=matrices.filter(r=>r.status==='rejected');if(failed.length)throw new AggregateError(failed.map(r=>r.reason),failed.map(r=>r.reason.stack).join('\n'));
+ const precisionResult=await precision;if(!precisionResult.ok)throw precisionResult.error;
+ await require('./browser-arithmetic.cjs')({base,part:'basis'});
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

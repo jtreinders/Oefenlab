@@ -63,6 +63,6 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  assert.deepEqual(errors,[]);assert.equal(count,selectedIds.length*5*2*2*engines.length);console.log(`PASS 4L runtime ${part} [${selectedIds.join(',')}]: ${count} gevallen, ${engines.join('/')}, ${selectedIds.length} vaardigheden × 5 tiers × 2 vormen × 390/1280; centrale corrector/worker/herstel, notatie, toetsenbord, concepten, drie hints, verbeteren en voortgang.`);
 };
 if(require.main===module){
- const {spawn}=require('node:child_process');const server=spawn('python3',['-m','http.server','8098','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ const {spawn}=require('node:child_process');const server=spawn('python3',['-m','http.server','8098','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  (async()=>{const start=Date.now();while(true){try{if((await fetch('http://127.0.0.1:8098/wiskunde/rekenlab/')).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Server start niet');await new Promise(r=>setTimeout(r,100));}await module.exports({engines:process.env.REKENLAB_ENGINE?[process.env.REKENLAB_ENGINE]:undefined});})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.kill());
 }
