@@ -34,6 +34,12 @@ class CheckTests(unittest.TestCase):
         code, uit = self.run_check()
         self.assertEqual(code, 0, uit)
 
+    def test_canonical_blijft_bij_extra_head_component(self):
+        html = (self.site / 'toetslab.html').read_text()
+        self.assertEqual(html.count('<link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">'), 1)
+        self.assertIn('gedeeld/onderwijsvisie.js', html.split('</head>')[0])
+        self.assertEqual(html.count('<oefenlab-visie>'), 1)
+
     def test_gewijzigd_bestand(self):
         bank = self.site / 'banken/water.vragen.js'
         bank.write_bytes(bank.read_bytes() + b'\n')

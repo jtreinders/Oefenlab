@@ -17,7 +17,7 @@ main `8ea82456`. Geen echte hostingpublicatie uitgevoerd.
 | Bestaande appcode | Inline scripts en scriptreferenties op alle 155 pagina's vergeleken met main; ongewijzigd buiten componentreferentie/expliciete templateplaats |
 | Algemene controle | `python3 tools/controleer.py`: 188 HTML-bestanden, alles in orde |
 | Bron/output | Toetslab, vlakke figuren, Stoffenlab, Weerlab, NaSk, Amfolyten, Buffers, taallabs, Grammaticalab-deellabs, Hefbomen: geslaagd |
-| Bouwregressies | Toetslab 9, Stoffenlab 5, Weerlab 6 tests geslaagd |
+| Bouwregressies | Toetslab 10, Stoffenlab 5, Weerlab 6 tests geslaagd |
 | Rekenlab | Snelle suite geslaagd; bron-/browserbouw `--check` geslaagd |
 | Rekenhuis | 101 modeltests geslaagd; browserbouw `--check` geslaagd |
 | Grammaticalab | Bestaande snelle tests geslaagd |
@@ -61,6 +61,11 @@ startknop. Opslag bestaat alleen binnen de tijdelijke browsercontext.
   binnen de component; app-sneltoetsen buiten de component blijven intact.
 - Boerenlab heeft een bestaande welkomstmodal: de test doorloopt deze via
   Begin/Verder spelen, zonder de modal of app te veranderen.
+
+- GitHub vond een Toetslab-bouwafwijking die in de lokale samenvatting was gemist:
+  de canonical-injectie verwachtte CSS direct vóór `</head>`. De builder gebruikt
+  nu alleen het afsluitende head-element als anker. Een regressietest bewaakt
+  canonical én component samen; bron/output zijn daarna opnieuw gecontroleerd.
 
 ## Beperkingen
 
