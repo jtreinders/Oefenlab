@@ -1,5 +1,5 @@
-/* Bloedsomlooplab – tekeningen (eigen werk, inline SVG) en een kleine afspeler voor animaties.
-   Elke tekening: TK.fig.naam(opties) → {svg:'<svg…>', start:function(root){… return stopFunctie}} */
+/* Bloedsomlooplab – eigen SVG-tekeningen, aangeleverd hartbeeld en een kleine afspeler voor animaties.
+   Elke figuur: TK.fig.naam(opties) → {svg:'HTML/SVG', start:function(root){… return stopFunctie}} */
 (function () {
 'use strict';
 var RIJK = 'var(--rijk)', ARM = 'var(--arm)';
@@ -107,47 +107,42 @@ F.HART_DELEN = HART_DELEN;
 /* ================= HART van buiten: kransslagaders ================= */
 F.krans = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 480 450', 'Het hart van buiten, van voren gezien. Bovenaan de aorta met haar boog, de longslagader en de bovenste holle ader. Vanuit het begin van de aorta lopen twee rode kransslagaders over de hartspier. Ze vertakken zich. Blauwe kransaders voeren het bloed weer af.' + (opt.verkalk ? ' Eén kransslagader is vernauwd. Het deel van de hartspier daaronder krijgt te weinig zuurstof.' : ''));
-  s += '<defs><radialGradient id="kr-g" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#eba596"/><stop offset=".6" stop-color="#d07c6e"/><stop offset="1" stop-color="#a9574d"/></radialGradient>' +
-    '<linearGradient id="kr-rood" x1="0" x2="1"><stop offset="0" stop-color="#a51c24"/><stop offset=".45" stop-color="#d8404a"/><stop offset="1" stop-color="#a51c24"/></linearGradient>' +
-    '<linearGradient id="kr-blauw" x1="0" x2="1"><stop offset="0" stop-color="#17459a"/><stop offset=".45" stop-color="#3b76d6"/><stop offset="1" stop-color="#17459a"/></linearGradient></defs>';
-  // bovenste holle ader (links in beeld)
-  s += '<path d="M112 20 H150 V150 H112 Z" fill="url(#kr-blauw)" stroke="#0f2f6e" stroke-width="2"/><ellipse cx="131" cy="20" rx="19" ry="6" fill="#0f2f6e"/>';
-  // aorta: komt achter de longslagader vandaan, maakt een boog naar rechts
-  s += '<path d="M196 190 C186 120 190 70 240 52 C290 36 338 60 344 104 L344 120" fill="none" stroke="#7c1218" stroke-width="42" stroke-linecap="butt"/><path d="M196 190 C186 120 190 70 240 52 C290 36 338 60 344 104 L344 120" fill="none" stroke="' + RIJK + '" stroke-width="37"/>' +
-    '<path d="M214 62 V22 M256 46 V14 M298 54 V22" stroke="#7c1218" stroke-width="19"/><path d="M214 62 V22 M256 46 V14 M298 54 V22" stroke="' + RIJK + '" stroke-width="15"/>' +
-    '<path d="M204 150 C198 110 204 80 236 68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>';
-  // longslagader: vóór de aorta langs, splitst naar links en rechts
-  s += '<path d="M262 196 C262 150 278 126 322 118 L400 110" fill="none" stroke="#0f2f6e" stroke-width="38"/><path d="M262 196 C262 150 278 126 322 118 L400 110" fill="none" stroke="' + ARM + '" stroke-width="33"/><ellipse cx="400" cy="110" rx="6" ry="17" fill="#0f2f6e"/>' +
-    '<path d="M252 170 C256 144 272 128 300 122" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/>';
-  // hartspier, met de twee hartoren bovenaan
-  s += '<path class="spier" d="M150 150 C112 150 84 186 84 238 C84 300 128 360 186 410 C204 426 224 438 238 440 C262 432 322 392 362 330 C392 284 398 226 380 196 C366 172 330 172 300 180 C276 186 254 188 232 184 C206 178 182 150 150 150 Z" fill="url(#kr-g)" stroke="#7c2430" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path d="M150 150 C128 152 110 168 106 190 C128 196 156 190 176 172 C170 160 162 152 150 150 Z" fill="#c9776a" stroke="#7c2430" stroke-width="2.5" stroke-linejoin="round"/>' +
-    '<path d="M300 180 C322 174 354 174 372 188 C362 204 336 210 314 204 C306 198 300 190 300 180 Z" fill="#c9776a" stroke="#7c2430" stroke-width="2.5" stroke-linejoin="round"/>';
-  s += '<path class="tekort" d="M290 268 C320 276 348 300 336 334 C322 366 284 372 268 344 C254 318 262 262 290 268 Z" fill="#6f5a5a" opacity="0"/>';
-  // kransaders (blauw) en kransslagaders (rood)
-  s += '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M292 204 C300 250 296 310 262 400" stroke="' + ARM + '" stroke-width="5"/><path d="M176 196 C186 250 204 310 228 372" stroke="' + ARM + '" stroke-width="4"/>' +
-    '<path d="M206 190 C160 196 124 222 116 262 C110 300 134 344 176 388" stroke="' + RIJK + '" stroke-width="7"/>' +
-    '<path d="M132 226 C156 244 168 272 166 304" stroke="' + RIJK + '" stroke-width="4"/>' +
-    '<path class="kslag" d="M258 200 C270 240 274 290 268 340 C264 372 254 400 240 430" stroke="' + RIJK + '" stroke-width="7"/>' +
-    '<path class="ktak" d="M270 252 C296 264 322 284 342 312" stroke="' + RIJK + '" stroke-width="4"/>' +
-    '<path d="M262 208 C300 210 340 216 372 232" stroke="' + RIJK + '" stroke-width="5"/></g>';
-  s += '<circle class="prop" cx="272" cy="262" r="0" fill="#f2d7a6" stroke="#8a5a00" stroke-width="2"/>';
-  s += T(366, 62, 'aorta', 'start', 'k vet') + wijs(362, 66, 332, 80) + T(410, 150, 'long-', 'start', 'k vet') + T(410, 166, 'slagader', 'start', 'k vet') +
-    T(8, 44, 'bovenste', 'start', 'k') + T(8, 60, 'holle ader', 'start', 'k') + wijs(74, 50, 116, 60) +
-    T(8, 300, 'krans-', 'start', 'k vet') + T(8, 316, 'slagader', 'start', 'k vet') + wijs(66, 304, 118, 290) +
-    T(396, 262, 'krans-', 'start', 'k vet') + T(396, 278, 'slagader', 'start', 'k vet') + wijs(392, 266, 346, 222) +
-    T(380, 384, 'kransader', 'start', 'k vet') + wijs(376, 380, 286, 330);
-  s += '<text class="tekort-t k vet" x="112" y="440" text-anchor="middle" opacity="0">te weinig zuurstof</text>';
-  s += '</svg>';
+  /* Bronpixels 1330 × 1182. Alleen deze uitsnede is schematisch; het
+     aangeleverde beeld blijft ongewijzigd. Geen relatie met hart V3. */
+  var beschrijving = 'Hart van buiten. Bovenste holle ader: blauw, linksboven in beeld. Aorta: rode boog bovenaan. Longslagader: blauw, bovenaan naar rechts. Kransslagaders: rode vaten links en rechts op de hartspier. Kransader: blauw vat rechts van het midden onderaan.';
+  var snede =
+      '<path d="M-34-9 Q0-12 32-9 L32 9 Q0 12-34 9Z" fill="#a62328" stroke="#65171b" stroke-width="2"/>' +
+      '<path d="M-34-6 Q0-8 32-6 L32 6 Q0 8-34 6Z" fill="#f9ddd4"/>' +
+      '<path d="M-28-6 Q-14-6-6-2 Q3 1 13-3 Q22-6 28-6 L28-7 L-28-7Z" fill="#e7bc62" stroke="#825417" stroke-width="1"/>' +
+      '<path d="M-28 6 Q-15 6-6 3 Q3 1 13 4 Q22 6 28 6 L28 7 L-28 7Z" fill="#e7bc62" stroke="#825417" stroke-width="1"/>';
+  var s = '<figure class="krans-beeld"><div class="krans-plaat">' +
+    '<img src="hart-buitenaanzicht.webp" width="1330" height="1182" alt="' + beschrijving + '">' +
+    '<svg class="krans-overlay" viewBox="0 0 1330 1182" aria-hidden="true" focusable="false">' +
+    /* Middenlijn van de rode kransslagader rechts in beeld: (884,561)–(942,595).
+       De vaatwand blijft breed; twee plaques vernauwen de binnenruimte.
+       De oorspronkelijke witte aanwijslijn naar (949,599) blijft vrij. */
+    '<g class="krans-snede" transform="translate(914 577) rotate(29)">' + snede +
+    '</g></svg></div>' +
+    '<figcaption><p class="krans-status" role="status"></p>' +
+    '<div class="krans-detail"><p>Dezelfde plek vergroot: geel = afzettingen, licht = resterende binnenruimte. Schematische uitsnede van de vaatwand.</p>' +
+      '<svg viewBox="865 535 110 85" role="img" aria-label="Vergrote kransslagader met twee afzettingen die de binnenruimte vernauwen.">' +
+      '<image href="hart-buitenaanzicht.webp" width="1330" height="1182"/>' +
+      '<g transform="translate(914 577) rotate(29)">' + snede + '</g></svg></div>' +
+    '<p class="ol-muted">Buitenaanzicht. Links en rechts betekenen hier: links en rechts in beeld.</p>' +
+    '<a href="hart-buitenaanzicht.webp" target="_blank" rel="noopener">Bekijk de basisafbeelding groter (nieuw tabblad)</a>' +
+    '<details><summary>De zes aanduidingen in tekst</summary><dl>' +
+      '<dt>Bovenste holle ader</dt><dd>Het grote blauwe vat linksboven voert bloed uit het bovenlichaam naar het hart.</dd>' +
+      '<dt>Aorta</dt><dd>De rode boog bovenaan voert bloed vanuit de linkerkamer naar het lichaam.</dd>' +
+      '<dt>Longslagader</dt><dd>Het grote blauwe vat naar rechts voert bloed naar de longen.</dd>' +
+      '<dt>Kransslagader links in beeld</dt><dd>Het rode vat langs de linker buitenrand brengt zuurstof en voedingsstoffen naar de hartspier.</dd>' +
+      '<dt>Kransslagader rechts in beeld</dt><dd>Het rode vat rechtsboven op de hartspier. Hier verschijnt de schematische vernauwing.</dd>' +
+      '<dt>Kransader</dt><dd>Het blauwe vat rechts van het midden, onderaan, voert bloed uit de hartspier af.</dd>' +
+    '</dl></details></figcaption></figure>';
   return {svg: s, start: function (root) {
-    var svg = q(root, 'svg');
+    var beeld = q(root, '.krans-beeld'), status = q(root, '.krans-status');
     root._zetVerkalk = function (aan) {
-      q(svg, '.prop').setAttribute('r', aan ? 7 : 0);
-      q(svg, '.tekort').setAttribute('opacity', aan ? 0.75 : 0);
-      q(svg, '.tekort-t').setAttribute('opacity', aan ? 1 : 0);
-      q(svg, '.ktak').style.opacity = aan ? 0.35 : 1;
+      beeld.classList.toggle('is-vernauwd', !!aan);
+      status.textContent = aan ? 'Schematische uitsnede: afzettingen vernauwen de binnenruimte van de kransslagader rechts in beeld. Er kan minder bloed door.' : 'Kransvaten zonder getoonde vernauwing.';
     };
     root._zetVerkalk(!!opt.verkalk);
   }};
