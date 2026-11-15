@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppervlaktelab</title>
+<meta name="description" content="Bereken de oppervlakte van driehoeken, parallellogrammen, vierhoeken en ruimtefiguren. Met uitleg, vrij proberen en oefenen.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.g-lijn{stroke:var(--line);stroke-width:1}
+.f-fig{fill:var(--wash);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.f-fig2{fill:#fff;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.f-ghost{fill:none;stroke:var(--green);stroke-width:2;stroke-dasharray:7 5;stroke-linejoin:round}
+.f-cut{fill:#fde68a;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.f-hoek{fill:#fff;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4}
+.l-dash{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.l-hid{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:4 5;fill:none}
+.l-edge{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none}
+.l-hl{stroke:var(--green);stroke-width:6;stroke-linecap:round;fill:none}
+.l-ra{stroke:var(--ink);stroke-width:1.5;fill:none}
+.t-maat{font-size:17px;font-weight:700;fill:var(--green)}
+.t-punt{font-size:17px;font-style:italic;fill:var(--ink)}
+.t-nr{font-size:19px;font-weight:700;fill:var(--ink)}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2.6em}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.stepper .btn{min-width:44px;padding:0}
+.maten{display:grid;gap:8px;margin:10px 0}
+.maten>div{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:22em}
+.som{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+.telling .som{white-space:nowrap}
+/* De figuur is hier de opgave zelf: houd hem op een telefoon leesbaar tijdens een vraag. */
+@media (max-width:880px){body.vraag-actief .stage{height:270px}}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Oppervlaktelab <small>driehoek, vierhoek en ruimtefiguur</small></h1>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De figuur">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Figuur op roosterpapier" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij het onderwerp oppervlakte in leerjaar 2 (vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Op het rooster is één hokje 1 cm. Schuine zijden staan er afgerond bij (≈) en dienen als afleider: voor de oppervlakte heb je ze niet nodig. Ruimtefiguren zijn scheef getekend en niet op schaal; reken met de maten die erbij staan.</p>
+    <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen en de hulplijnen in het beeld.</p>
+    <p>Het beeld laat de hulpfiguur (rechthoek eromheen, verschoven driehoek) pas zien nadat de leerling de eerste stap goed heeft. Cirkels, cilinders en afstanden (middelloodlijn, bissectrice) zitten niet in dit lab.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='oppervlaktelab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>String(Math.round(n*100)/100).replace('.',',');
+const afst=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const lengte=(a,b)=>{const d=afst(a,b);return Math.abs(d-Math.round(d))<1e-9?nl(d):'≈ '+nl(Math.round(d*10)/10);};
+const midden=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const zwaarte=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const NRS=['①','②','③','④'];
+
+/* ---------- het beeld: een scène tekenen ----------
+   Een scène is {b:[x0,y0,x1,y1], grid:true|false, items:[…]} in hokjes, y omhoog. */
+const svg=$('#beeld');
+let CUR=null;
+function weg(p,cen){const d=[p[0]-cen[0],p[1]-cen[1]],l=Math.hypot(d[0],d[1])||1;return [d[0]/l,d[1]/l];}
+function maat(a,b,t,cen){const m=midden(a,b);let n=[-(b[1]-a[1]),b[0]-a[0]];const l=Math.hypot(n[0],n[1])||1;n=[n[0]/l,n[1]/l];
+  if((m[0]+n[0]-cen[0])**2+(m[1]+n[1]-cen[1])**2<(m[0]-n[0]-cen[0])**2+(m[1]-n[1]-cen[1])**2)n=[-n[0],-n[1]];
+  return {k:'txt',p:m,o:n,t,c:'maat'};}
+const punt=(p,n,cen)=>({k:'txt',p,o:weg(p,cen),t:n,c:'punt'});
+const nr=(p,i)=>({k:'txt',p,o:[0,0],t:NRS[i],c:'nr'});
+function vervorm(sc,f,fv){
+  const it=sc.items.map(x=>{const y={...x};
+    if(x.k==='poly')y.p=x.p.map(f); else if(x.k==='line'){y.a=f(x.a);y.b=f(x.b);} else y.p=f(x.p);
+    if(x.o)y.o=fv(x.o); if(x.u){y.u=fv(x.u);y.v=fv(x.v);} return y;});
+  const h=[f([sc.b[0],sc.b[1]]),f([sc.b[2],sc.b[3]])];
+  return {...sc,items:it,b:[Math.min(h[0][0],h[1][0]),Math.min(h[0][1],h[1][1]),Math.max(h[0][0],h[1][0]),Math.max(h[0][1],h[1][1])]};
+}
+const kantel=sc=>vervorm(sc,p=>[p[1],p[0]],v=>[v[1],v[0]]);
+const spiegel=sc=>{const s=sc.b[0]+sc.b[2];return vervorm(sc,p=>[s-p[0],p[1]],v=>[-v[0],v[1]]);};
+function toon(sc){
+  const [x0,y0,x1,y1]=sc.b,wu=x1-x0,hu=y1-y0,S=Math.min(46,520/wu,400/hu),P=38;
+  const X=x=>+(P+(x-x0)*S).toFixed(1),Y=y=>+(P+(y1-y)*S).toFixed(1);
+  let o='';
+  if(sc.grid){for(let x=Math.ceil(x0);x<=x1;x++)o+=`<line class="g-lijn" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;
+    for(let y=Math.ceil(y0);y<=y1;y++)o+=`<line class="g-lijn" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`;}
+  const laag=['poly','line','ra','txt','pt'];
+  sc.items.slice().sort((a,b)=>laag.indexOf(a.k)-laag.indexOf(b.k)).forEach(x=>{
+    if(x.k==='poly')o+=`<polygon class="f-${x.c}" points="${x.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+    else if(x.k==='line')o+=`<line class="l-${x.c}" x1="${X(x.a[0])}" y1="${Y(x.a[1])}" x2="${X(x.b[0])}" y2="${Y(x.b[1])}"/>`;
+    else if(x.k==='ra'){const r=11,px=X(x.p[0]),py=Y(x.p[1]);
+      o+=`<path class="l-ra" d="M${px+x.u[0]*r} ${py-x.u[1]*r} L${px+(x.u[0]+x.v[0])*r} ${py-(x.u[1]+x.v[1])*r} L${px+x.v[0]*r} ${py-x.v[1]*r}"/>`;}
+    else if(x.k==='txt'){const d=x.c==='nr'?0:17;
+      o+=`<text class="t-${x.c}" x="${X(x.p[0])+x.o[0]*d}" y="${Y(x.p[1])-x.o[1]*d}" text-anchor="${x.o[0]>.35?'start':x.o[0]<-.35?'end':'middle'}" dominant-baseline="central">${esc(x.t)}</text>`;}
+    else if(x.k==='pt')o+=`<circle class="handle" data-id="${x.id}" cx="${X(x.p[0])}" cy="${Y(x.p[1])}" r="12" tabindex="0" role="button" aria-label="Punt ${x.n}. Verplaats met de pijltjestoetsen."/>`;
+  });
+  svg.setAttribute('viewBox',`0 0 ${(wu*S+2*P).toFixed(0)} ${(hu*S+2*P).toFixed(0)}`);
+  svg.innerHTML=o;svg.setAttribute('aria-label',sc.alt||'Figuur');
+  CUR={S,P,x0,y1};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- de figuren ---------- */
+// Driehoek met de hoogte binnen de driehoek. fase 1: rechthoek eromheen.
+function scDriehoek({b,h,d},fase,afleiders=true){
+  const A=[0,0],B=[b,0],C=[d,h],D=[d,0],cen=zwaarte([A,B,C]);
+  const it=[{k:'poly',p:[A,B,C],c:'fig'},{k:'line',a:C,b:D,c:'dash'},{k:'ra',p:D,u:[d<b/2?1:-1,0],v:[0,1]},
+    {k:'txt',p:midden(D,d<b/2?B:A),o:[0,-1.1],t:b+' cm',c:'maat'},{k:'txt',p:midden(C,D),o:[d<b/2?.6:-.6,0],t:h+' cm',c:'maat'},
+    punt(A,'A',cen),punt(B,'B',cen),punt(C,'C',cen),{k:'txt',p:D,o:[0,-1.1],t:'D',c:'punt'}];
+  if(afleiders){it.push(maat(A,C,lengte(A,C)+' cm',cen),maat(B,C,lengte(B,C)+' cm',cen));}
+  if(fase>=1)it.push({k:'poly',p:[[0,0],[b,0],[b,h],[0,h]],c:'ghost'});
+  return {b:[-1,-1,b+1,h+1],grid:true,items:it,alt:'Driehoek ABC op roosterpapier met hoogte CD'};
+}
+// Stomphoekige driehoek: de hoogte ligt buiten de driehoek.
+function scStomp({b,e,h},fase){
+  const A=[0,0],B=[b,0],C=[b+e,h],D=[b+e,0],cen=zwaarte([A,B,C]);
+  const it=[{k:'poly',p:[A,B,C],c:'fig'},{k:'line',a:B,b:D,c:'dash'},{k:'line',a:C,b:D,c:'dash'},{k:'ra',p:D,u:[-1,0],v:[0,1]},
+    maat(A,B,b+' cm',[b/2,h]),maat(B,D,e+' cm',[b,h]),{k:'txt',p:midden(C,D),o:[.6,0],t:h+' cm',c:'maat'},
+    punt(A,'A',cen),punt(B,'B',[b+.3,h]),punt(C,'C',cen),{k:'txt',p:D,o:[.8,-.8],t:'D',c:'punt'}];
+  if(fase>=1)it.push({k:'line',a:A,b:B,c:'hl'});
+  return {b:[-1,-1,b+e+2,h+1],grid:true,items:it,alt:'Stomphoekige driehoek ABC. De hoogte CD ligt buiten de driehoek.'};
+}
+// Parallellogram. fase 1: het driehoekje links schuift naar rechts.
+function scPar({b,s,h},fase,afleiders=true){
+  const A=[0,0],B=[b,0],C=[b+s,h],D=[s,h],E=[s,0],cen=zwaarte([A,B,C,D]);
+  const it=[{k:'poly',p:[A,B,C,D],c:'fig'},{k:'line',a:D,b:E,c:'dash'},{k:'ra',p:E,u:[1,0],v:[0,1]},
+    {k:'txt',p:midden(E,B),o:[0,-1.1],t:b+' cm',c:'maat'},{k:'txt',p:midden(D,E),o:[.6,0],t:h+' cm',c:'maat'},
+    punt(A,'A',cen),punt(B,'B',cen),punt(C,'C',cen),punt(D,'D',cen),{k:'txt',p:E,o:[0,-1.1],t:'E',c:'punt'}];
+  if(afleiders)it.push(maat(A,D,lengte(A,D)+' cm',cen));
+  if(fase>=1)it.push({k:'poly',p:[A,E,D],c:'cut'},{k:'poly',p:[B,[b+s,0],C],c:'ghost'});
+  return {b:[-1,-1,b+s+1,h+1],grid:true,items:it,alt:'Parallellogram ABCD op roosterpapier met hoogte DE'};
+}
+// Trapezium verdelen in driehoek, rechthoek, driehoek.
+function scTrap({a,m,c,h},fase,hulp=true){
+  const P=[0,0],Q=[a+m+c,0],R=[a+m,h],S=[a,h],T=[a,0],U=[a+m,0],cen=zwaarte([P,Q,R,S]);
+  const it=[{k:'poly',p:[P,Q,R,S],c:'fig'},punt(P,'P',cen),punt(Q,'Q',cen),punt(R,'R',cen),punt(S,'S',cen)];
+  if(hulp||fase>=1)it.push({k:'line',a:S,b:T,c:'dash'},{k:'line',a:R,b:U,c:'dash'},{k:'ra',p:T,u:[1,0],v:[0,1]},{k:'ra',p:U,u:[-1,0],v:[0,1]},
+    nr([a*2/3,h/3],0),nr([a+m/2,h/2],1),nr([a+m+c/3,h/3],2));
+  return {b:[-1,-1,a+m+c+1,h+1],grid:true,items:it,alt:'Trapezium PQRS op roosterpapier'};
+}
+// Vlieger of ruit verdelen in twee driehoeken langs een diagonaal.
+function scVlieger({d,u,v},fase,hulp=true){
+  const L=[0,v],R=[d,v],T=[d/2,v+u],U=[d/2,0],cen=[d/2,v];
+  const it=[{k:'poly',p:[U,R,T,L],c:'fig'},punt(L,'K',cen),punt(U,'L',cen),punt(R,'M',cen),punt(T,'N',cen)];
+  if(hulp||fase>=1)it.push({k:'line',a:L,b:R,c:'dash'},nr([d/2,v+u/3],0),nr([d/2,v-v/3],1));
+  return {b:[-1,-1,d+1,u+v+1],grid:true,items:it,alt:'Vierhoek KLMN op roosterpapier'};
+}
+// Inlijsten: rechthoek om de vierhoek, vier driehoeken in de hoeken.
+function scLijst({W,H,k,l,m,n},fase,hulp=true){
+  const K=[k,0],L=[W,l],M=[m,H],N=[0,n],cen=[W/2,H/2];
+  const it=[];
+  if(hulp||fase>=1){it.push({k:'poly',p:[[0,0],[W,0],[W,H],[0,H]],c:'hoek'});}
+  it.push({k:'poly',p:[K,L,M,N],c:'fig'},punt(K,'K',cen),punt(L,'L',cen),punt(M,'M',cen),punt(N,'N',cen));
+  if(hulp||fase>=2)it.push(nr([k/3,n/3],0),nr([W-(W-k)/3,l/3],1),nr([W-(W-m)/3,H-(H-l)/3],2),nr([m/3,H-(H-n)/3],3));
+  return {b:[-1,-1,W+1,H+1],grid:true,items:it,alt:'Vierhoek KLMN op roosterpapier'+(hulp?' met een rechthoek eromheen':'')};
+}
+// Ruimtefiguren, scheef getekend. pr() projecteert (x, y, z) op het papier.
+const pr=(x,y,z)=>[x+.5*z,y+.32*z];
+function grenzen(pts,r=1){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return [Math.min(...xs)-r,Math.min(...ys)-r,Math.max(...xs)+r,Math.max(...ys)+r];}
+function scBalk({l,b,h,eh}){
+  const v=(x,y,z)=>pr(x*l,y*h,z*b),cen=v(.5,.5,.5);
+  const it=[{k:'poly',p:[v(0,0,0),v(1,0,0),v(1,1,0),v(0,1,0)],c:'fig'},{k:'poly',p:[v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1)],c:'fig2'},
+    {k:'poly',p:[v(1,0,0),v(1,0,1),v(1,1,1),v(1,1,0)],c:'fig2'},
+    {k:'line',a:v(0,0,1),b:v(0,0,0),c:'hid'},{k:'line',a:v(0,0,1),b:v(1,0,1),c:'hid'},{k:'line',a:v(0,0,1),b:v(0,1,1),c:'hid'},
+    maat(v(0,0,0),v(1,0,0),l+' '+eh,cen),maat(v(1,0,0),v(1,0,1),b+' '+eh,cen),maat(v(1,0,1),v(1,1,1),h+' '+eh,cen)];
+  const sc={grid:false,items:it,alt:`Balk van ${l} bij ${b} bij ${h} ${eh}`};sc.b=grenzen([v(0,0,0),v(1,1,1),v(1,0,1),v(0,1,0)],Math.max(l,b,h)*.22);return sc;
+}
+function scPrisma({a,h,c,L,eh}){
+  const A=pr(0,0,0),B=pr(a,0,0),C=pr(0,h,0),A2=pr(0,0,L),B2=pr(a,0,L),C2=pr(0,h,L),cen=midden(A,midden(B2,C2));
+  const it=[{k:'poly',p:[B,B2,C2,C],c:'fig2'},{k:'poly',p:[A,B,C],c:'fig'},
+    {k:'line',a:A2,b:A,c:'hid'},{k:'line',a:A2,b:B2,c:'hid'},{k:'line',a:A2,b:C2,c:'hid'},{k:'ra',p:A,u:[1,0],v:[0,1]},
+    maat(A,B,a+' '+eh,cen),maat(A,C,h+' '+eh,cen),{k:'txt',p:midden(B,C),o:[.6,.6],t:c+' '+eh,c:'maat'},maat(B,B2,L+' '+eh,cen)];
+  const sc={grid:false,items:it,alt:`Prisma met een rechthoekige driehoek als voorkant`};sc.b=grenzen([A,B,C,A2,B2,C2],Math.max(a,h,L)*.2);return sc;
+}
+function scPiramide({z,s,eh}){
+  const A=pr(0,0,0),B=pr(z,0,0),C=pr(z,0,z),D=pr(0,0,z),top=[pr(z/2,0,z/2)[0],pr(z/2,0,z/2)[1]+s*.9],M=midden(A,B),cen=[top[0],top[1]/2];
+  const it=[{k:'poly',p:[A,B,top],c:'fig'},{k:'poly',p:[B,C,top],c:'fig2'},
+    {k:'line',a:D,b:A,c:'hid'},{k:'line',a:D,b:C,c:'hid'},{k:'line',a:D,b:top,c:'hid'},
+    {k:'line',a:top,b:M,c:'dash'},{k:'ra',p:M,u:[1,0],v:weg(top,M)},
+    maat(A,B,z+' '+eh,cen),maat(B,C,z+' '+eh,cen),{k:'txt',p:midden(top,M),o:[-.6,0],t:s+' '+eh,c:'maat'}];
+  const sc={grid:false,items:it,alt:`Piramide met een vierkant grondvlak`};sc.b=grenzen([A,B,C,D,top],Math.max(z,s)*.2);return sc;
+}
+// Uitslag van een balk: zes rechthoeken.
+function scUitslag({l,b,h,eh},labels=true){
+  const r=(x,y,w,hh,c)=>({k:'poly',p:[[x,y],[x+w,y],[x+w,y+hh],[x,y+hh]],c});
+  const it=[r(0,b,b,h,'fig2'),r(b,b,l,h,'fig'),r(b+l,b,b,h,'fig2'),r(2*b+l,b,l,h,'fig'),r(b,b+h,l,b,'fig2'),r(b,0,l,b,'fig2')];
+  if(labels){const t=(x,y,s)=>it.push({k:'txt',p:[x,y],o:[0,0],t:s,c:'nr'});
+    t(b+l/2,b+h/2,'voor');t(2*b+1.5*l,b+h/2,'achter');t(b+l/2,b+h+b/2,'boven');t(b+l/2,b/2,'onder');
+    if(b>=2){t(b/2,b+h/2,'links');t(1.5*b+l,b+h/2,'rechts');}}
+  return {b:[-.6,-.6,2*b+2*l+.6,2*b+h+.6],grid:false,items:it,alt:'Uitslag van de balk: zes rechthoeken'};
+}
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen: de vragen ---------- */
+const HOK='Eén hokje is 1 cm.';
+const variant=(sc,q)=>{if(q.sp)sc=spiegel(sc);if(q.ka)sc=kantel(sc);return sc;};
+function vDriehoek(){
+  const b=rnd(4,8),h=rnd(2,6),d=rnd(1,b-1),p={b,h,d},q={sp:Math.random()<.5,ka:Math.random()<.3},opp=.5*b*h;
+  return {tag:'driehoek',ask:'Driehoek ABC. '+HOK,big:'Bereken de oppervlakte.',cap:['Driehoek ABC','1 hokje = 1 cm. Een schuine zijde met ≈ is afgerond.'],
+    scene:(f)=>variant(scDriehoek(p,f),q),
+    steps:[{t:'Zoek de hoogte bij zijde AB',tussen:true,type:'keuze',hint:'De hoogte staat loodrecht op de zijde. Zoek het teken van de rechte hoek.',
+        opts:hussel([{t:`CD = ${h} cm`,ok:true},{t:`AC ${lengte([0,0],[d,h])} cm`,f:'AC staat schuin op AB. De hoogte staat loodrecht op de zijde.'},{t:`BC ${lengte([b,0],[d,h])} cm`,f:'BC staat schuin op AB. De hoogte staat loodrecht op de zijde.'}])},
+      {t:'Bereken de oppervlakte',type:'getal',hint:'oppervlakte driehoek = 0,5 × zijde × hoogte',velden:[{l:'oppervlakte driehoek ABC',a:opp,e:'cm²'}],
+        diag:[[b*h,'Je bent de 0,5 vergeten. De driehoek is de helft van de rechthoek eromheen.']],tip:'Gebruik zijde AB en hoogte CD.',
+        uit:`0,5 × ${b} × ${h} = ${nl(opp)} cm²`}],
+    res:`Driehoek: 0,5 × ${b} × ${h} = ${nl(opp)} cm²`};
+}
+function vStomp(){
+  const b=rnd(2,5),e=rnd(1,3),h=rnd(2,5),p={b,e,h},q={sp:Math.random()<.5,ka:Math.random()<.3},opp=.5*b*h;
+  return {tag:'stomphoekige driehoek',ask:'Driehoek ABC heeft een stompe hoek bij B. '+HOK,big:'Bereken de oppervlakte.',cap:['Stomphoekige driehoek','De hoogte CD ligt buiten de driehoek. Zijde AB is verlengd met een stippellijn.'],
+    scene:(f)=>variant(scStomp(p,f),q),
+    steps:[{t:'Welke zijde hoort bij hoogte CD?',tussen:true,type:'keuze',hint:'De stippellijn BD is een hulplijn. Die hoort niet bij de driehoek.',
+        opts:hussel([{t:`AB = ${b} cm`,ok:true},{t:`AD = ${b+e} cm`,f:'AD is geen zijde van de driehoek. Het stuk BD is alleen een hulplijn.'},{t:'BC',f:'Hoogte CD staat niet loodrecht op BC.'}])},
+      {t:'Bereken de oppervlakte',type:'getal',hint:'oppervlakte driehoek = 0,5 × zijde × hoogte. De zijde is AB.',velden:[{l:'oppervlakte driehoek ABC',a:opp,e:'cm²'}],
+        diag:[[.5*(b+e)*h,'Je hebt het verlengde stuk BD meegeteld. De zijde is AB.'],[b*h,'Je bent de 0,5 vergeten.'],[(b+e)*h,'Gebruik zijde AB, zonder het stuk BD. Vergeet de 0,5 niet.']],tip:'Gebruik zijde AB en hoogte CD.',
+        uit:`0,5 × ${b} × ${h} = ${nl(opp)} cm²`}],
+    res:`Stomphoekige driehoek: 0,5 × ${b} × ${h} = ${nl(opp)} cm²`};
+}
+function vPar(){
+  const b=rnd(4,7),s=rnd(1,3),h=rnd(2,5),p={b,s,h},q={sp:Math.random()<.5,ka:Math.random()<.3},opp=b*h;
+  return {tag:'parallellogram',ask:'Parallellogram ABCD. '+HOK,big:'Bereken de oppervlakte.',cap:['Parallellogram ABCD','1 hokje = 1 cm. Een schuine zijde met ≈ is afgerond.'],
+    scene:(f)=>variant(scPar(p,f),q),
+    steps:[{t:'Welke maat is de hoogte bij zijde AB?',tussen:true,type:'keuze',hint:'De hoogte staat loodrecht op de zijde.',
+        opts:hussel([{t:`DE = ${h} cm`,ok:true},{t:`AD ${lengte([0,0],[s,h])} cm`,f:'AD staat schuin op AB. De hoogte staat loodrecht op de zijde.'}])},
+      {t:'Bereken de oppervlakte',type:'getal',hint:'oppervlakte parallellogram = zijde × hoogte',velden:[{l:'oppervlakte parallellogram ABCD',a:opp,e:'cm²'}],
+        diag:[[.5*b*h,'De 0,5 hoort bij een driehoek. Bij een parallellogram doe je zijde × hoogte.']],tip:'Gebruik zijde AB en hoogte DE.',
+        uit:`${b} × ${h} = ${nl(opp)} cm²`}],
+    res:`Parallellogram: ${b} × ${h} = ${nl(opp)} cm²`};
+}
+function vVerdeel(){
+  if(Math.random()<.55){
+    const a=rnd(1,3),m=rnd(1,4),c=rnd(1,3),h=rnd(2,5),p={a,m,c,h},q={sp:Math.random()<.5,ka:Math.random()<.25},d=[.5*a*h,m*h,.5*c*h],opp=d[0]+d[1]+d[2];
+    return {tag:'verdelen',ask:'Trapezium PQRS. '+HOK,big:'Bereken de oppervlakte met verdelen.',cap:['Trapezium PQRS','Verdeel de figuur in twee driehoeken en een rechthoek.'],
+      scene:(f,hulp)=>variant(scTrap(p,f,hulp),q),
+      steps:[{t:'Bereken elk deel',tussen:true,type:'getal',hint:'Driehoek: 0,5 × zijde × hoogte. Rechthoek: lengte × breedte. Tel de hokjes.',
+          velden:[{l:'① driehoek',a:d[0],e:'cm²'},{l:'② rechthoek',a:d[1],e:'cm²'},{l:'③ driehoek',a:d[2],e:'cm²'}],tip:'Tel de hokjes langs de zijde en langs de hoogte.',
+          uit:`① 0,5 × ${a} × ${h} = ${nl(d[0])} · ② ${m} × ${h} = ${nl(d[1])} · ③ 0,5 × ${c} × ${h} = ${nl(d[2])}`},
+        {t:'Tel de delen op',type:'getal',hint:'Tel de oppervlakten van de delen bij elkaar op.',velden:[{l:'oppervlakte trapezium PQRS',a:opp,e:'cm²'}],tip:'Verdeel het trapezium in een driehoek, een rechthoek en een driehoek. Tel de drie oppervlakten op.',
+          uit:`${nl(d[0])} + ${nl(d[1])} + ${nl(d[2])} = ${nl(opp)} cm²`}],
+      res:`Trapezium verdelen: ${nl(d[0])} + ${nl(d[1])} + ${nl(d[2])} = ${nl(opp)} cm²`};
+  }
+  const d=kies([4,6,8]),u=rnd(1,3),v=rnd(2,5),p={d,u,v},q={ka:Math.random()<.4},dl=[.5*d*u,.5*d*v],opp=dl[0]+dl[1],naam=u===v?'Ruit':'Vlieger';
+  return {tag:'verdelen',ask:naam+' KLMN. '+HOK,big:'Bereken de oppervlakte met verdelen.',cap:[naam+' KLMN','Diagonaal KM verdeelt de figuur in twee driehoeken.'],
+    scene:(f,hulp)=>variant(scVlieger(p,f,hulp),q),
+    steps:[{t:'Bereken elk deel',tussen:true,type:'getal',hint:'De diagonaal KM is de zijde van beide driehoeken. Tel de hokjes voor de hoogte.',
+        velden:[{l:'① driehoek',a:dl[0],e:'cm²'},{l:'② driehoek',a:dl[1],e:'cm²'}],tip:`Beide driehoeken hebben zijde KM = ${d} cm.`,
+        uit:`① 0,5 × ${d} × ${u} = ${nl(dl[0])} · ② 0,5 × ${d} × ${v} = ${nl(dl[1])}`},
+      {t:'Tel de delen op',type:'getal',hint:'Tel de oppervlakten van de delen bij elkaar op.',velden:[{l:'oppervlakte '+naam.toLowerCase()+' KLMN',a:opp,e:'cm²'}],tip:'Teken diagonaal KM. Bereken de twee driehoeken en tel ze op.',
+        uit:`${nl(dl[0])} + ${nl(dl[1])} = ${nl(opp)} cm²`}],
+    res:`${naam} verdelen: ${nl(dl[0])} + ${nl(dl[1])} = ${nl(opp)} cm²`};
+}
+function vLijst(){
+  const W=rnd(4,7),H=rnd(3,6),k=rnd(1,W-1),l=rnd(1,H-1),m=rnd(1,W-1),n=rnd(1,H-1),p={W,H,k,l,m,n};
+  const d=[.5*k*n,.5*(W-k)*l,.5*(W-m)*(H-l),.5*m*(H-n)],som=d[0]+d[1]+d[2]+d[3],opp=W*H-som;
+  return {tag:'inlijsten',ask:'Vierhoek KLMN. '+HOK,big:'Bereken de oppervlakte met inlijsten.',cap:['Vierhoek KLMN','Inlijsten: teken een rechthoek om de figuur. Haal de hoeken eraf.'],
+    scene:(f,hulp)=>scLijst(p,f,hulp),
+    steps:[{t:'Bereken de rechthoek eromheen',tussen:true,type:'getal',hint:'oppervlakte rechthoek = lengte × breedte',velden:[{l:'oppervlakte rechthoek',a:W*H,e:'cm²'}],tip:'Tel de hokjes langs de lengte en langs de breedte.',uit:`${W} × ${H} = ${W*H} cm²`},
+      {t:'Bereken de vier driehoeken in de hoeken',tussen:true,type:'getal',hint:'Elke hoek is een rechthoekige driehoek: 0,5 × zijde × hoogte.',
+        velden:d.map((x,i)=>({l:NRS[i]+' driehoek',a:x,e:'cm²'})),tip:'Tel bij elke driehoek de hokjes langs de twee rechte zijden.',
+        uit:[[k,n],[W-k,l],[W-m,H-l],[m,H-n]].map((x,i)=>`${NRS[i]} 0,5 × ${x[0]} × ${x[1]} = ${nl(d[i])}`).join(' · ')},
+      {t:'Trek de driehoeken van de rechthoek af',type:'getal',hint:'vierhoek = rechthoek − de vier driehoeken',velden:[{l:'oppervlakte vierhoek KLMN',a:opp,e:'cm²'}],
+        diag:[[W*H,'Dit is de rechthoek eromheen. Trek de vier driehoeken in de hoeken er nog af.'],[som,'Dit zijn de vier driehoeken samen. Trek ze af van de rechthoek.']],
+        tip:'Teken een rechthoek om de vierhoek. Bereken de rechthoek en de vier driehoeken in de hoeken.',
+        uit:`${W*H} − ${d.map(nl).join(' − ')} = ${nl(opp)} cm²`}],
+    res:`Inlijsten: ${W*H} − ${nl(som)} = ${nl(opp)} cm²`};
+}
+function vRuimte(){
+  const eh=kies(['cm','cm','dm','m']),e2=eh+'²',soort=kies(['balk','balk','kubus','prisma','piramide']);
+  if(soort==='balk'){let l=rnd(4,9),b=rnd(2,6),h=rnd(2,8);if(l===b)l++;const p={l,b,h,eh},v=[l*h,b*h,l*b],opp=2*(v[0]+v[1]+v[2]);
+    return {tag:'balk',ask:`Een balk van ${l} bij ${b} bij ${h} ${eh}.`,big:'Bereken de oppervlakte van de balk.',cap:['Balk','De oppervlakte is de buitenkant: alle zijvlakken samen. De tekening is niet op schaal.'],scene:()=>scBalk(p),
+      steps:[{t:'Bereken één vlak van elke soort',tussen:true,type:'getal',hint:'Elk zijvlak is een rechthoek: lengte × breedte.',
+          velden:[{l:'voorkant',a:v[0],e:e2},{l:'rechterkant',a:v[1],e:e2},{l:'bovenkant',a:v[2],e:e2}],tip:'Zoek bij elk vlak de twee maten die erbij horen.',
+          uit:`voorkant ${l} × ${h} = ${v[0]} · rechterkant ${b} × ${h} = ${v[1]} · bovenkant ${l} × ${b} = ${v[2]}`},
+        {t:'Tel alle zes vlakken op',type:'getal',hint:'Elk vlak komt twee keer voor: voor en achter, links en rechts, boven en onder.',velden:[{l:'oppervlakte balk',a:opp,e:e2}],
+          diag:[[v[0]+v[1]+v[2],'Je hebt drie vlakken opgeteld. Een balk heeft zes vlakken: elk vlak komt twee keer voor.'],[l*b*h,'Dit is de inhoud (lengte × breedte × hoogte). Voor de oppervlakte tel je de zijvlakken op.']],
+          tip:'Bereken de voorkant, de rechterkant en de bovenkant. Elk vlak komt twee keer voor.',uit:`2 × ${v[0]} + 2 × ${v[1]} + 2 × ${v[2]} = ${opp} ${e2}`}],
+      res:`Balk: 2 × ${v[0]} + 2 × ${v[1]} + 2 × ${v[2]} = ${opp} ${e2}`};}
+  if(soort==='kubus'){const a=rnd(2,9),p={l:a,b:a,h:a,eh},opp=6*a*a;
+    return {tag:'kubus',ask:`Een kubus met ribben van ${a} ${eh}.`,big:'Bereken de oppervlakte van de kubus.',cap:['Kubus','Een kubus heeft zes gelijke vierkanten. De tekening is niet op schaal.'],scene:()=>scBalk(p),
+      steps:[{t:'Bereken één zijvlak',tussen:true,type:'getal',hint:'Elk zijvlak is een vierkant: zijde × zijde.',velden:[{l:'één zijvlak',a:a*a,e:e2}],tip:'Doe zijde × zijde.',uit:`${a} × ${a} = ${a*a} ${e2}`},
+        {t:'Tel alle zijvlakken op',type:'getal',hint:'Een kubus heeft zes gelijke zijvlakken.',velden:[{l:'oppervlakte kubus',a:opp,e:e2}],
+          diag:[[a*a,'Dit is één zijvlak. Een kubus heeft er zes.'],[a*a*a,'Dit is de inhoud. Voor de oppervlakte tel je de zes zijvlakken op.'],[4*a*a,'Je bent de bovenkant en de onderkant vergeten.']],
+          tip:'Bereken één vierkant en doe dat keer zes.',uit:`6 × ${a*a} = ${opp} ${e2}`}],
+      res:`Kubus: 6 × ${a} × ${a} = ${opp} ${e2}`};}
+  if(soort==='prisma'){const f=kies([1,2]),a=4*f,h=3*f,c=5*f,L=rnd(5,12),p={a,h,c,L,eh},dr=.5*a*h,re=(a+h+c)*L,opp=2*dr+re;
+    return {tag:'prisma',ask:`Een prisma. De voorkant en de achterkant zijn rechthoekige driehoeken. Het prisma is ${L} ${eh} lang.`,big:'Bereken de oppervlakte van het prisma.',cap:['Prisma','Twee driehoeken en drie rechthoeken. De tekening is niet op schaal.'],scene:()=>scPrisma(p),
+      steps:[{t:'Bereken de soorten zijvlakken',tussen:true,type:'getal',hint:`Driehoek: 0,5 × zijde × hoogte. De drie rechthoeken zijn allemaal ${L} ${eh} lang.`,
+          velden:[{l:'één driehoek',a:dr,e:e2},{l:`rechthoek van ${a} ${eh} breed`,a:a*L,e:e2},{l:`rechthoek van ${h} ${eh} breed`,a:h*L,e:e2},{l:`rechthoek van ${c} ${eh} breed`,a:c*L,e:e2}],
+          tip:'De rechte zijden van de driehoek zijn de zijde en de hoogte.',uit:`driehoek 0,5 × ${a} × ${h} = ${dr} · rechthoeken ${a} × ${L} = ${a*L}, ${h} × ${L} = ${h*L}, ${c} × ${L} = ${c*L}`},
+        {t:'Tel alle zijvlakken op',type:'getal',hint:'Er zijn twee driehoeken en drie rechthoeken.',velden:[{l:'oppervlakte prisma',a:opp,e:e2}],
+          diag:[[dr+re,'Je hebt één driehoek geteld. Er zijn er twee: de voorkant en de achterkant.']],tip:'Bereken de driehoek en de drie rechthoeken. Tel twee driehoeken en drie rechthoeken op.',
+          uit:`2 × ${dr} + ${a*L} + ${h*L} + ${c*L} = ${opp} ${e2}`}],
+      res:`Prisma: 2 × ${dr} + ${a*L} + ${h*L} + ${c*L} = ${opp} ${e2}`};}
+  const z=kies([4,6,8,10]),s=rnd(z/2+2,z/2+7),p={z,s,eh},gr=z*z,dr=.5*z*s,opp=gr+4*dr;
+  return {tag:'piramide',ask:`Een piramide met een vierkant grondvlak van ${z} bij ${z} ${eh}. De hoogte van elke driehoek is ${s} ${eh}.`,big:'Bereken de oppervlakte van de piramide.',cap:['Piramide','Eén vierkant en vier gelijke driehoeken. De tekening is niet op schaal.'],scene:()=>scPiramide(p),
+    steps:[{t:'Bereken de soorten zijvlakken',tussen:true,type:'getal',hint:'Grondvlak: zijde × zijde. Driehoek: 0,5 × zijde × hoogte.',velden:[{l:'grondvlak',a:gr,e:e2},{l:'één driehoek',a:dr,e:e2}],
+        tip:`De zijde van de driehoek is ${z} ${eh}, de hoogte is ${s} ${eh}.`,uit:`grondvlak ${z} × ${z} = ${gr} · driehoek 0,5 × ${z} × ${s} = ${nl(dr)}`},
+      {t:'Tel alle zijvlakken op',type:'getal',hint:'Er is één grondvlak en er zijn vier driehoeken.',velden:[{l:'oppervlakte piramide',a:opp,e:e2}],
+        diag:[[gr+dr,'Je hebt één driehoek geteld. Er zijn er vier.'],[4*dr,'Je bent het grondvlak vergeten.']],tip:'Bereken het grondvlak en één driehoek. Tel het grondvlak en vier driehoeken op.',
+        uit:`${gr} + 4 × ${nl(dr)} = ${nl(opp)} ${e2}`}],
+    res:`Piramide: ${gr} + 4 × ${nl(dr)} = ${nl(opp)} ${e2}`};
+}
+const LEVELS=[
+  {id:1,title:'Driehoek',ex:'0,5 × zijde × hoogte',desc:'Zoek de hoogte die bij de zijde hoort. Bereken dan de oppervlakte.',maak:vDriehoek},
+  {id:2,title:'Stomphoekige driehoek',ex:'de hoogte ligt buiten de driehoek',desc:'De hoogte staat op het verlengde van de zijde. Welke zijde gebruik je?',maak:vStomp},
+  {id:3,title:'Parallellogram',ex:'zijde × hoogte',desc:'Gebruik de hoogte, niet de schuine zijde.',maak:vPar},
+  {id:4,title:'Vierhoek verdelen',ex:'driehoek + rechthoek + driehoek',desc:'Verdeel een trapezium, vlieger of ruit in delen die je kunt berekenen.',maak:vVerdeel},
+  {id:5,title:'Vierhoek inlijsten',ex:'rechthoek − driehoeken',desc:'Teken een rechthoek om de vierhoek. Haal de hoeken eraf.',maak:vLijst},
+  {id:6,title:'Ruimtefiguren',ex:'alle zijvlakken optellen',desc:'Bereken de oppervlakte van een balk, kubus, prisma of piramide.',maak:vRuimte},
+  {id:7,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Kies zelf de goede formule of methode.',maak:()=>kies([vDriehoek,vStomp,vPar,vVerdeel,vLijst,vRuimte])()},
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  toon(scDriehoek({b:6,h:4,d:4},1,false));caption('oppervlakte driehoek = 0,5 × zijde × hoogte','Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.title}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,hulp:R.support!=='none',steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},gekozen:{},fbs:{},klaar:false,melding:''};
+  render();
+}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${s.t}</h3>${done?'':hint(s.hint)}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}><span class="eenh">${v.e}</span></label>`).join('')}</div>
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+const getal=s=>{s=String(s).replace(/\s/g,'').replace(/(cm|mm|dm|m)(²|2|\^2)?$/i,'').replace(',','.');return s===''?NaN:Number(s);};
+function renderVraag(focus){
+  const L=LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  toon(Q.scene(fase(),Q.hulp));caption(Q.cap[0],Q.cap[1]);
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(o.t)}.`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${o.f} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(w.some(x=>!Number.isFinite(x))){fb.className='fb hint';fb.textContent=s.velden.length>1?'Vul bij elk deel een getal in.':'Vul een getal in.';return;}
+    const mis=s.velden.findIndex((v,k)=>Math.abs(w[k]-v.a)>0.005);
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${s.uit}`};verder(i);return;}
+    Q.fout=true;const d=s.velden.length===1&&(s.diag||[]).find(x=>Math.abs(x[0]-w[0])<0.005);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${d?d[1]:(s.velden.length>1?`Kijk nog eens naar: ${esc(s.velden[mis].l)}. `:'')+s.tip} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${s.uit}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(scDriehoek({b:6,h:4,d:4},1,false));caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen ---------- */
+const FIG=[
+  {id:'driehoek',n:'Driehoek'},{id:'par',n:'Parallellogram'},{id:'lijst',n:'Vierhoek inlijsten'},{id:'balk',n:'Balk'}];
+let V=Object.assign({i:0,dr:{ax:2,bx:8,cx:6,cy:4,rh:false},par:{b:5,s:2,h:4,rh:false},lijst:{k:2,l:2,m:5,n:3},balk:{l:6,b:3,h:4,uit:false}},lees('vrij',{}));
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+function vrijScene(){
+  const f=FIG[V.i].id;
+  if(f==='driehoek'){const {ax,bx,cx,cy,rh}=V.dr,A=[ax,0],B=[bx,0],C=[cx,cy],D=[cx,0],cen=zwaarte([A,B,C]),buiten=cx<ax||cx>bx;
+    const it=[{k:'poly',p:[A,B,C],c:'fig'},{k:'line',a:C,b:D,c:'dash'},{k:'txt',p:midden(C,D),o:[cx>=(ax+bx)/2?.6:-.6,0],t:cy+' cm',c:'maat'},
+      {k:'txt',p:midden(A,B),o:[0,-1.1],t:(bx-ax)+' cm',c:'maat'},
+      {k:'pt',p:A,id:'A',n:'A'},{k:'pt',p:B,id:'B',n:'B'},{k:'pt',p:C,id:'C',n:'C'},punt(A,'A',[cen[0],3]),punt(B,'B',[cen[0],3]),{k:'txt',p:C,o:[0,1.3],t:'C',c:'punt'}];
+    if(buiten)it.push({k:'line',a:cx<ax?A:B,b:D,c:'dash'});
+    if(cx!==ax&&cx!==bx)it.push({k:'ra',p:D,u:[cx>=(ax+bx)/2&&!buiten||cx<ax?1:-1,0],v:[0,1]});
+    if(rh&&!buiten)it.push({k:'poly',p:[[ax,0],[bx,0],[bx,cy],[ax,cy]],c:'ghost'});
+    return {b:[0,-1,12,8],grid:true,items:it,alt:'Driehoek ABC die je kunt veranderen'};}
+  if(f==='par'){const {b,s,h,rh}=V.par,x0=4,A=[x0,0],B=[x0+b,0],D=[x0+s,h],C=[x0+b+s,h],E=[x0+s,0],buiten=s<0||s>b;
+    const it=[{k:'poly',p:[A,B,C,D],c:'fig'},{k:'line',a:D,b:E,c:'dash'},{k:'txt',p:midden(D,E),o:[.6,0],t:h+' cm',c:'maat'},{k:'txt',p:midden(A,B),o:[0,-1.1],t:b+' cm',c:'maat'},
+      {k:'pt',p:B,id:'B',n:'B'},{k:'pt',p:D,id:'D',n:'D'},{k:'txt',p:A,o:[-.9,-.9],t:'A',c:'punt'},{k:'txt',p:B,o:[.9,-.9],t:'B',c:'punt'},{k:'txt',p:C,o:[.8,.9],t:'C',c:'punt'},{k:'txt',p:D,o:[-.8,1],t:'D',c:'punt'}];
+    if(buiten)it.push({k:'line',a:s<0?A:B,b:E,c:'dash'});
+    if(s!==0)it.push({k:'ra',p:E,u:[1,0],v:[0,1]});
+    if(rh&&s>0&&s<=b)it.push({k:'poly',p:[A,E,D],c:'cut'},{k:'poly',p:[B,[x0+b+s,0],C],c:'ghost'});
+    return {b:[0,-1,15,8],grid:true,items:it,alt:'Parallellogram ABCD dat je kunt veranderen'};}
+  if(f==='lijst'){const sc=scLijst({W:7,H:5,...V.lijst},2,true),{k,l,m,n}=V.lijst;
+    sc.items.push({k:'pt',p:[k,0],id:'K',n:'K'},{k:'pt',p:[7,l],id:'L',n:'L'},{k:'pt',p:[m,5],id:'M',n:'M'},{k:'pt',p:[0,n],id:'N',n:'N'});return sc;}
+  const p={...V.balk,eh:'cm'};return V.balk.uit?scUitslag(p):scBalk(p);
+}
+function vrijTabel(){
+  const f=FIG[V.i].id,rij=(a,b)=>`<tr><td>${a}</td><td class="som">${b}</td></tr>`;
+  if(f==='driehoek'){const z=V.dr.bx-V.dr.ax,h=V.dr.cy;return rij('zijde AB',z+' cm')+rij('hoogte bij AB',h+' cm')+rij('<b>oppervlakte</b>',`0,5 × ${z} × ${h} = <b>${nl(.5*z*h)} cm²</b>`);}
+  if(f==='par'){const {b,h}=V.par;return rij('zijde AB',b+' cm')+rij('hoogte bij AB',h+' cm')+rij('<b>oppervlakte</b>',`${b} × ${h} = <b>${b*h} cm²</b>`);}
+  if(f==='lijst'){const {k,l,m,n}=V.lijst,W=7,H=5,d=[[k,n],[W-k,l],[W-m,H-l],[m,H-n]],o=d.map(x=>.5*x[0]*x[1]);
+    return rij('rechthoek',`${W} × ${H} = ${W*H} cm²`)+d.map((x,i)=>rij(NRS[i]+' driehoek',`0,5 × ${x[0]} × ${x[1]} = ${nl(o[i])} cm²`)).join('')+rij('<b>vierhoek KLMN</b>',`${W*H} − ${o.map(nl).join(' − ')} = <b>${nl(W*H-o.reduce((a,b)=>a+b))} cm²</b>`);}
+  const {l,b,h}=V.balk;
+  return rij('voor en achter',`2 × ${l} × ${h} = ${2*l*h} cm²`)+rij('links en rechts',`2 × ${b} × ${h} = ${2*b*h} cm²`)+rij('boven en onder',`2 × ${l} × ${b} = ${2*l*b} cm²`)+rij('<b>oppervlakte balk</b>',`<b>${2*(l*h+b*h+l*b)} cm²</b>`);
+}
+function vrijBeeld(){
+  toon(vrijScene());bewaar('vrij',V);
+  const t=$('#vtab');if(t)t.innerHTML=vrijTabel();
+  const f=FIG[V.i].id;
+  caption(FIG[V.i].n,f==='driehoek'?(V.dr.cx<V.dr.ax||V.dr.cx>V.dr.bx?'De hoogte ligt nu buiten de driehoek. De formule blijft hetzelfde.':V.dr.rh?'De driehoek is precies de helft van de rechthoek.':'Sleep de punten A, B en C. 1 hokje = 1 cm.')
+    :f==='par'?(V.par.rh&&V.par.s>0&&V.par.s<=V.par.b?'Het gele driehoekje past rechts. Zo krijg je een rechthoek met dezelfde zijde en hoogte.':'Sleep de punten B en D. 1 hokje = 1 cm.')
+    :f==='lijst'?'Sleep de punten K, L, M en N langs de rand van de rechthoek.':V.balk.uit?'De uitslag: alle zes zijvlakken plat neergelegd.':'De oppervlakte is de buitenkant: alle zijvlakken samen.');
+}
+function renderVrij(){
+  const f=FIG[V.i].id;
+  const tekst={driehoek:'Sleep de punten. Kijk wat er met de zijde, de hoogte en de oppervlakte gebeurt.',par:'Sleep punt B of D. Kijk wat er met de oppervlakte gebeurt als het parallellogram schever wordt.',
+    lijst:'Sleep de hoekpunten langs de rand. De rechthoek blijft even groot, de vierhoek verandert.',balk:'Kies de maten van de balk. Bekijk ook de uitslag.'}[f];
+  let extra='';
+  if(f==='driehoek'||f==='par'){const o=f==='driehoek'?V.dr:V.par,p=f==='driehoek'?'C':'D';
+    extra=`<div class="actions"><button type="button" class="chipbtn" id="vrh" aria-pressed="${o.rh}">${f==='driehoek'?'Rechthoek eromheen':'Maak er een rechthoek van'}</button></div>
+    <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">Je schuift ${p} opzij, op dezelfde hoogte. Wat doet de oppervlakte?</option><option value="groter">De oppervlakte wordt groter</option><option value="kleiner">De oppervlakte wordt kleiner</option><option value="gelijk">De oppervlakte blijft gelijk</option></select>
+    <div class="actions"><button type="button" class="btn sec" id="vschuif">Schuif ${p} 2 hokjes opzij</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;}
+  else if(f==='balk'){const s=(k,n)=>`<div><span>${n}</span><span class="stepper"><button type="button" class="btn sec" data-min="${k}" aria-label="${n} kleiner">−</button><b>${V.balk[k]}</b><span>cm</span><button type="button" class="btn sec" data-plus="${k}" aria-label="${n} groter">+</button></span></div>`;
+    extra=`<div class="maten">${s('l','lengte')}${s('b','breedte')}${s('h','hoogte')}</div><div class="actions"><span class="seg" role="group" aria-label="Weergave"><button type="button" data-uit="0" aria-pressed="${!V.balk.uit}">Balk</button><button type="button" data-uit="1" aria-pressed="${V.balk.uit}">Uitslag</button></span></div>`;}
+  else extra=`<div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Hoe werkt slepen?"><span aria-hidden="true">?</span></summary><div><p>Sleep een rond punt in de figuur. Met het toetsenbord: ga met Tab naar een punt en gebruik de pijltjestoetsen.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${tekst}</p>
+    <div class="pick"><div class="picklabel">Kies een figuur <span>(${FIG.length} figuren)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige figuur">←</button>
+        <select id="vkies" aria-label="Figuur">${FIG.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${x.n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende figuur">→</button></div></div>
+    ${extra}<div class="fb" id="vfb" aria-live="polite"></div>
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  const naar=i=>{V.i=(i+FIG.length)%FIG.length;renderVrij();};
+  $('#vkies').onchange=e=>naar(+e.target.value);$('#vvor').onclick=()=>naar(V.i-1);$('#vvol').onclick=()=>naar(V.i+1);
+  if($('#vrh'))$('#vrh').onclick=()=>{const o=f==='driehoek'?V.dr:V.par;o.rh=!o.rh;$('#vrh').setAttribute('aria-pressed',String(o.rh));vrijBeeld();
+    if(f==='par'&&o.rh&&!(o.s>0&&o.s<=o.b)){const fb=$('#vfb');fb.className='fb hint';fb.textContent='Zet D eerst schuin boven zijde AB. Dan zie je het driehoekje verschuiven.';}};
+  if($('#vschuif'))$('#vschuif').onclick=()=>{const p=$('#vpred').value,fb=$('#vfb');
+    if(f==='driehoek')V.dr.cx=V.dr.cx+2<=11?V.dr.cx+2:V.dr.cx-2;else V.par.s=V.par.s+2<=5?V.par.s+2:V.par.s-2;
+    vrijBeeld();fb.className='fb info';fb.textContent='De zijde en de hoogte zijn niet veranderd. De oppervlakte blijft dus gelijk.'+(p?(p==='gelijk'?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');$('#vpred').value='';};
+  if($('#vreset'))$('#vreset').onclick=()=>{if(f==='driehoek')V.dr={ax:2,bx:8,cx:6,cy:4,rh:false};else if(f==='par')V.par={b:5,s:2,h:4,rh:false};else V.lijst={k:2,l:2,m:5,n:3};renderVrij();};
+  $('#left').querySelectorAll('[data-min],[data-plus]').forEach(b=>b.onclick=()=>{const k=b.dataset.min||b.dataset.plus;V.balk[k]=klem(V.balk[k]+(b.dataset.plus?1:-1),1,6);
+    b.parentElement.querySelector('b').textContent=V.balk[k];vrijBeeld();});
+  $('#left').querySelectorAll('[data-uit]').forEach(b=>b.onclick=()=>{V.balk.uit=b.dataset.uit==='1';$('#left').querySelectorAll('[data-uit]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.uit==='1')===V.balk.uit)));vrijBeeld();});
+  vrijBeeld();
+}
+// Een punt verplaatsen naar (x, y) in hokjes, binnen de grenzen van de figuur.
+function zetPunt(id,x,y){
+  const f=FIG[V.i].id;
+  if(f==='driehoek'){const d=V.dr;if(id==='A')d.ax=klem(x,1,d.bx-1);else if(id==='B')d.bx=klem(x,d.ax+1,11);else{d.cx=klem(x,1,11);d.cy=klem(y,1,6);}}
+  else if(f==='par'){const p=V.par;if(id==='B')p.b=klem(x-4,1,7);else{p.s=klem(x-4,-3,5);p.h=klem(y,1,6);}p.s=Math.min(p.s,10-p.b);}
+  else if(f==='lijst'){const l=V.lijst;if(id==='K')l.k=klem(x,1,6);if(id==='M')l.m=klem(x,1,6);if(id==='L')l.l=klem(y,1,4);if(id==='N')l.n=klem(y,1,4);}
+  vrijBeeld();
+}
+function puntPlek(id){const f=FIG[V.i].id;
+  if(f==='driehoek')return {A:[V.dr.ax,0],B:[V.dr.bx,0],C:[V.dr.cx,V.dr.cy]}[id];
+  if(f==='par')return {B:[4+V.par.b,0],D:[4+V.par.s,V.par.h]}[id];
+  return {K:[V.lijst.k,0],L:[7,V.lijst.l],M:[V.lijst.m,5],N:[0,V.lijst.n]}[id];}
+let sleep=null;
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||TAB!=='vrij')return;sleep=h.dataset.id;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(!sleep||!CUR)return;const m=svg.getScreenCTM();if(!m)return;
+  const px=(e.clientX-m.e)/m.a,py=(e.clientY-m.f)/m.d;zetPunt(sleep,Math.round(CUR.x0+(px-CUR.P)/CUR.S),Math.round(CUR.y1-(py-CUR.P)/CUR.S));});
+const los=()=>{sleep=null;};svg.addEventListener('pointerup',los);svg.addEventListener('pointercancel',los);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||TAB!=='vrij')return;
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();
+  const id=h.dataset.id,p=puntPlek(id);zetPunt(id,p[0]+d[0],p[1]+d[1]);svg.querySelector(`[data-id="${id}"]`)?.focus();});
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const UB={l:6,b:3,h:4,eh:'cm'};
+const WALKS=[
+  {n:'Driehoek',s:[
+    {t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De <b>hoogte</b> loopt van het punt ertegenover recht naar die zijde. De hoogte staat altijd <b>loodrecht</b> op de zijde. Dat zie je aan het teken van de rechte hoek.',sc:()=>scDriehoek({b:6,h:4,d:4},0,false)},
+    {t:'De rechthoek eromheen',p:'Teken een rechthoek om de driehoek. De lengte is de zijde, de breedte is de hoogte. De driehoek vult precies de <b>helft</b> van de rechthoek.',sc:()=>scDriehoek({b:6,h:4,d:4},1,false)},
+    {t:'Reken het uit',p:'<b>oppervlakte driehoek = 0,5 × zijde × hoogte</b><br>0,5 × 6 × 4 = 12 cm²<br>Elke driehoek heeft drie zijden. Bij elke zijde hoort een eigen hoogte.',sc:()=>scDriehoek({b:6,h:4,d:4},1,true)}]},
+  {n:'Stomphoekige driehoek',s:[
+    {t:'De hoogte ligt buiten de driehoek',p:'Deze driehoek heeft een <b>stompe hoek</b> bij B. De hoogte uit C komt niet op zijde AB uit. Maak zijde AB daarom langer met een stippellijn. Teken de hoogte loodrecht op die lijn.',sc:()=>scStomp({b:4,e:2,h:3},0)},
+    {t:'De zijde blijft AB',p:'Het stuk BD is alleen een <b>hulplijn</b>. Het hoort niet bij de driehoek. Je rekent met zijde <b>AB = 4 cm</b>, niet met AD.',sc:()=>scStomp({b:4,e:2,h:3},1)},
+    {t:'Reken het uit',p:'De formule is hetzelfde.<br>0,5 × 4 × 3 = 6 cm²',sc:()=>scStomp({b:4,e:2,h:3},1)}]},
+  {n:'Parallellogram',s:[
+    {t:'Zijde en hoogte',p:'Kies een zijde, hier <b>AB</b>. De hoogte <b>DE</b> staat loodrecht op AB. De schuine zijde AD is <b>niet</b> de hoogte.',sc:()=>scPar({b:5,s:2,h:4},0,true)},
+    {t:'Maak er een rechthoek van',p:'Knip het gele driehoekje links af. Schuif het naar rechts. Je krijgt een <b>rechthoek</b> met dezelfde zijde en dezelfde hoogte. De oppervlakte is niet veranderd.',sc:()=>scPar({b:5,s:2,h:4},1,false)},
+    {t:'Reken het uit',p:'<b>oppervlakte parallellogram = zijde × hoogte</b><br>5 × 4 = 20 cm²',sc:()=>scPar({b:5,s:2,h:4},1,false)}]},
+  {n:'Vierhoek verdelen',s:[
+    {t:'Verdeel de figuur',p:'Voor dit trapezium heb je geen formule. <b>Verdeel</b> het in figuren die je wel kunt berekenen: een driehoek, een rechthoek en nog een driehoek.',sc:()=>scTrap({a:2,m:3,c:1,h:4},0,true)},
+    {t:'Bereken elk deel',p:'① 0,5 × 2 × 4 = 4 cm²<br>② 3 × 4 = 12 cm²<br>③ 0,5 × 1 × 4 = 2 cm²',sc:()=>scTrap({a:2,m:3,c:1,h:4},1,true)},
+    {t:'Tel de delen op',p:'4 + 12 + 2 = <b>18 cm²</b><br>Een vlieger of ruit verdeel je langs een diagonaal in twee driehoeken.',sc:()=>scVlieger({d:6,u:2,v:4},1,true)}]},
+  {n:'Vierhoek inlijsten',s:[
+    {t:'Teken een rechthoek eromheen',p:'Deze vierhoek staat scheef op het rooster. Verdelen lukt niet goed. Teken een <b>rechthoek om de vierhoek</b>. Dat heet <b>inlijsten</b>. De rechthoek is 6 × 4 = 24 cm².',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},1,false)},
+    {t:'Bereken de hoeken',p:'In de hoeken zitten vier rechthoekige driehoeken.<br>① 0,5 × 2 × 2 = 2 · ② 0,5 × 4 × 1 = 2<br>③ 0,5 × 2 × 3 = 3 · ④ 0,5 × 4 × 2 = 4',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)},
+    {t:'Trek ze van de rechthoek af',p:'vierhoek = rechthoek − de vier driehoeken<br>24 − 2 − 2 − 3 − 4 = <b>13 cm²</b>',sc:()=>scLijst({W:6,H:4,k:2,l:1,m:4,n:2},2,true)}]},
+  {n:'Ruimtefiguur',s:[
+    {t:'De buitenkant',p:'De <b>oppervlakte van een ruimtefiguur</b> is de oppervlakte van de hele buitenkant. Deze balk heeft <b>zes zijvlakken</b>. Elk zijvlak is een rechthoek.',sc:()=>scBalk(UB)},
+    {t:'Leg de zijvlakken plat',p:'Dit is de <b>uitslag</b> van de balk. Je ziet alle zes zijvlakken. Ze zijn twee aan twee gelijk: voor en achter, links en rechts, boven en onder.',sc:()=>scUitslag(UB)},
+    {t:'Tel alle zijvlakken op',p:'voor en achter: 2 × 6 × 4 = 48 cm²<br>links en rechts: 2 × 3 × 4 = 24 cm²<br>boven en onder: 2 × 6 × 3 = 36 cm²<br>samen: 48 + 24 + 36 = <b>108 cm²</b>',sc:()=>scUitslag(UB)}]},
+];
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  const wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een voorbeeld">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="Wat is oppervlakte?"><span aria-hidden="true">?</span></summary><div><p>De oppervlakte zegt hoe groot een vlak is. Je meet in vierkante eenheden, zoals cm². Eén hokje van 1 cm bij 1 cm is 1 cm².</p></div></details></div>
+      <ul class="doelen">
+        <li>Je kunt bij een zijde van een driehoek de hoogte aanwijzen.</li>
+        <li>Je kunt de oppervlakte van een driehoek berekenen.</li>
+        <li>Je kunt dat ook als de hoogte buiten de driehoek ligt (stomphoekige driehoek).</li>
+        <li>Je kunt de oppervlakte van een parallellogram berekenen.</li>
+        <li>Je kunt de oppervlakte van een vierhoek berekenen met verdelen.</li>
+        <li>Je kunt de oppervlakte van een vierhoek berekenen met inlijsten.</li>
+        <li>Je kunt de oppervlakte van een ruimtefiguur berekenen.</li>
+      </ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>
+      <table><thead><tr><th>Figuur</th><th>Oppervlakte</th></tr></thead><tbody>
+        <tr><td>rechthoek</td><td>lengte × breedte</td></tr>
+        <tr><td>driehoek</td><td>0,5 × zijde × hoogte</td></tr>
+        <tr><td>parallellogram</td><td>zijde × hoogte</td></tr>
+        <tr><td>andere vierhoek</td><td>verdelen (delen optellen) of inlijsten (hoeken aftrekken)</td></tr>
+        <tr><td>ruimtefiguur</td><td>alle zijvlakken optellen</td></tr></tbody></table>
+      <p class="hand">De zijde en de hoogte staan altijd loodrecht op elkaar.</p></section>`;
+  const ga=(i,houd)=>{if(!houd)stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},4500);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+zetTab(TAB);
+</script>
+</body>
+</html>
