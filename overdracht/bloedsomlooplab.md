@@ -35,3 +35,14 @@ Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL), hoofdstuk 8 *Hart en 
 - **Licentie van de organen in het 3D-torso nagaan.** Het is hetzelfde model als in het Spijsverteringslab; zie werkpunten in het project.
 - **De extra vaten in 3D** (naar hoofd, lever, darm, nieren, benen) zijn een schema in 3D, geen exacte anatomie.
 - **Idee: oefening bij de nummers van het torso op school.** Daarvoor is de nummerlijst van dat model nodig.
+
+## Presentatie en leerstrategie (15-11-2026)
+
+Presentatielab heeft nu **Hart en bloedvaten**, met dezelfde zeven doelen en
+vier bankniveaus. Schema's, hart V3, bloedbeelden en afweer komen live uit
+het lab; hartfasen, verhoudingen en bediening blijven behouden. De zichtbare
+link **Zo leer je dit** staat naast de drie werkvormen en opent de bestaande
+vijf leerdoelgroepen. Gerichte links ondersteunen onderwerp, niveau, stap,
+vrij onderdeel en `#oefen` (ook bij een hashwijziging binnen de pagina).
+Zie [implementatie, controles en beperkingen](presentatie-hart-en-bloedvaten.md).
+Geen publicatie gestart.

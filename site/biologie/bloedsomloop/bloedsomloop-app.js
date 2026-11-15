@@ -21,7 +21,8 @@ function nrVan(o) { return niv === 'vwo' ? (o.nrVwo != null ? o.nrVwo : o.nr.rep
 function ondZichtbaar(o) { return pastLijst(o.niv); }
 
 /* ================= niveau ================= */
-var niv = lees('niveau', 'tl');
+var urlKeuze = new URLSearchParams(location.search);
+var niv = urlKeuze.get('niveau') || lees('niveau', 'tl');
 if (!NIVNAAM[niv]) niv = 'tl';
 var opNiveau = [];
 function zetNiveau(n, stil) {
@@ -672,7 +673,19 @@ opNiveau.push(function () {
 });
 
 /* ================= start ================= */
+/* Expliciete links gaan vóór opgeslagen keuzes. #oefen wordt door leren/ gebruikt. */
+var onderwerp = urlKeuze.get('onderwerp');
+var ondIndex = U.findIndex(function (o) { return o.id === onderwerp && ondZichtbaar(o); });
+if (ondIndex >= 0) { uOnd = ondIndex; oKeuze = onderwerp; }
+var stapKeuze = Number(urlKeuze.get('stap'));
+if (Number.isInteger(stapKeuze) && stapKeuze > 0) uStap = Math.min(stapKeuze, stappenVan(U[uOnd]).length) - 1;
+var deelKeuze = urlKeuze.get('deel');
+if (['kaart', 'hart', 'bloed', 'afweer'].indexOf(deelKeuze) >= 0) vDeel = deelKeuze;
+function tabVanHash() { return {'#oefen': 'oefenen', '#oefenen': 'oefenen', '#uitleg': 'uitleg', '#vrij': 'vrij'}[location.hash]; }
+var hashTab = tabVanHash();
+window.addEventListener('hashchange', function () { var t = tabVanHash(); if (t) zetTab(t); });
+var eerste = hashTab || urlKeuze.get('tab') || lees('tab', null);
+if (eerste === 'oefen') eerste = 'oefenen';
 tekenUitlegChips();
-var eerste = new URLSearchParams(location.search).get('tab') || lees('tab', null);
 zetTab(eerste && TABS.indexOf(eerste) >= 0 ? eerste : 'vrij');
 })();
