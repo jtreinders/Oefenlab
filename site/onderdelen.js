@@ -32,6 +32,7 @@ window.VAKKEN = [
     { id: "vergelijkingen", naam: "Vergelijkingen", icoon: "balans" },
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
     { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
+    { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
     { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
@@ -241,6 +242,15 @@ window.ONDERDELEN = [
     tekst: "Zes onderdelen en een herhaling: namen van figuren, hoeken in driehoeken en vierhoeken, driehoeken tekenen, parallellogram, ruit, vlieger en trapezium.",
     plaatje: "img/vlakke-figuren.jpg",
     bestand: "wiskunde/vlakke-figuren/index.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "oppervlakte",
+    titel: "Oppervlaktelab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Bereken de oppervlakte van driehoeken, parallellogrammen en andere vierhoeken met verdelen en inlijsten. Reken ook aan balk, kubus, prisma en piramide.",
+    plaatje: "img/oppervlaktelab.jpg",
+    bestand: "wiskunde/oppervlaktelab.html"
   },
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
