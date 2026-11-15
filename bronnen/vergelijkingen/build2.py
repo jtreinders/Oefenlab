@@ -71,11 +71,12 @@ def page(p):
 <title>Vergelijkingen · {p['t']}</title>
 <style>
 {css}</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <nav class="top" aria-label="Navigatie"><a href="index.html">← Alle onderdelen</a><span class="nr" id="lesnr"></span></nav>
-  <header><h1>{p['t']}{vd}</h1><p>{p['lead']}</p></header>
+  <header><h1>{p['t']}{vd}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">
     <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>

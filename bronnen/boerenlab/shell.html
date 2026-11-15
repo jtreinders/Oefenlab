@@ -179,11 +179,12 @@ table.t tr.som td{border-top:2px solid var(--ink);font-weight:700}
 .credits{font-size:.8rem;color:var(--muted);margin-top:14px}
 @media (max-width:600px){.schrift{padding:18px 14px 18px 40px;background-image:linear-gradient(90deg,transparent 26px,rgba(208,70,60,.45) 26px,rgba(208,70,60,.45) 28px,transparent 28px),repeating-linear-gradient(transparent 0 27px,rgba(80,120,180,.18) 27px 28px)}.blad h1{font-size:1.8rem}}
 </style>
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body>
 <div id="app">
   <header class="top">
-    <h1 class="logo" id="logo">Boerenlab<small>Boer in de Sahel</small></h1>
+    <div style="min-width:0"><h1 class="logo" id="logo">Boerenlab<small>Boer in de Sahel</small></h1><oefenlab-visie></oefenlab-visie></div>
     <div class="stats" id="stats" aria-live="polite"></div>
     <div class="topknoppen">
       <button class="btn sec klein" id="knopUitleg">Hoe werkt het?</button>

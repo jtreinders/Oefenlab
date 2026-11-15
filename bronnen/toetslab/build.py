@@ -27,7 +27,7 @@ def bouw(out,stil=False):
     schrijf(out/'toetslab.html',solo)
     # siteversie: motor in de pagina, banken als losse bestanden
     site=shell.replace('/*CSS*/',lees(d/'style.css')).replace('/*JS*/',eng).replace('<!--CSSLINK-->','<link rel="stylesheet" href="../gedeeld/oefenlab.css">')
-    site=site.replace('</style>\n</head>','</style>\n  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # zoals op de site
+    site=site.replace('</head>','  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # onafhankelijk van overige head-componenten
     site=site.replace('<!--BANKS-->','\n'.join(f'<script src="banken/{b}"></script>' for b in banks)).replace('<!--TERUG-->','<script src="../terug.js" defer></script>')
     schrijf(out/'site/toetslab/toetslab.html',site)
     for b in banks: schrijf(out/'site/toetslab/banken'/b,lees(d/'banken'/b))

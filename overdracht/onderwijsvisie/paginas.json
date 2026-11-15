@@ -1,0 +1,1252 @@
+[
+  {
+    "path": "aardrijkskunde/boerenlab-groningen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "BoerenlabBoer in Groningen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "aardrijkskunde/boerenlab-sahel.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "BoerenlabBoer in de Sahel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "aardrijkskunde/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "aardrijkskunde/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Aardrijkskunde oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "aardrijkskunde/weerlab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Weerlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "aardrijkskunde/weerlab/wereld.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Een wereld van klimaten",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "afbeeldingenbibliotheek.html",
+    "placed": false,
+    "reason": "Technisch beheeroverzicht, geen leerlingpagina."
+  },
+  {
+    "path": "biologie/bloedsomloop/bloedsomlooplab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bloedsomlooplab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "biologie/ecosysteemlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Ecosysteemlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "biologie/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "biologie/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Biologie oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "biologie/spijsvertering/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Spijsvertering",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "biologie/spijsvertering/spijsverteringslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Spijsverteringslab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "disclaimer.html",
+    "placed": false,
+    "reason": "Juridische privacy- en disclaimerpagina."
+  },
+  {
+    "path": "duits/grammatica/bezittelijk.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bezittelijk voornaamwoord Duitse grammatica · mein, dein, sein",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/dativ.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Dativ Duitse grammatica · dem, der, den",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/keuzevoorzetsels.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Keuzevoorzetsels Duitse grammatica · wo of wohin?",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/lidwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Lidwoorden Duitse grammatica · der, die, das, ein, eine",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/meervoud.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Meervoud Duitse grammatica · -e, -er, -n, -s",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/modale-werkwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Modale werkwoorden Duitse grammatica · können, müssen, wollen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/nicht-kein.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "nicht of kein Duitse grammatica · niet of geen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/nominativ-akkusativ.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Nominativ en Akkusativ Duitse grammatica · der → den",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/perfekt.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Perfekt Duitse grammatica · haben/sein + voltooid deelwoord",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/persoonlijke-voornaamwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Persoonlijke voornaamwoorden Duitse grammatica · ich, mich, mir",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/praesens.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Präsens Duitse grammatica · regelmatige werkwoorden",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/praeteritum-sein-haben.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Präteritum Duitse grammatica · war en hatte",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/scheidbare-werkwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Scheidbare werkwoorden Duitse grammatica · aufstehen → ich stehe auf",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/sein-haben.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "sein en haben Duitse grammatica · ich bin, ich habe",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/sterke-werkwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Sterke werkwoorden Duitse grammatica · fahren → er fährt",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/voorzetsels-vaste-naamval.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Voorzetsels met vaste naamval Duitse grammatica · mit, für, bei, ohne",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/grammatica/woordvolgorde.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Woordvolgorde Duitse grammatica · werkwoord op plaats twee",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "duits/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Duits oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "engels/engelse-literatuur.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Engelse literatuur",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "engels/grammatica/a-an.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "a of an Engelse grammatica · het onbepaalde lidwoord",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/can-must-should.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "can, must, should Engelse grammatica · kunnen, moeten, advies",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/have-got.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "have got Engelse grammatica · have got, has got",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/meervoud.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Meervoud Engelse grammatica · -s, -es, -ies en onregelmatig",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/much-many.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "much en many Engelse grammatica · veel: telbaar of niet",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/past-simple-onregelmatig.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Past simple: onregelmatig Engelse grammatica · went, saw, had",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/past-simple-regelmatig.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Past simple: regelmatig Engelse grammatica · werkwoord + -ed",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/present-continuous.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Present continuous Engelse grammatica · am/is/are + -ing",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/present-perfect.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Present perfect Engelse grammatica · have/has + voltooid deelwoord",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/present-simple-s.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Present simple Engelse grammatica · he, she, it + s",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/present-simple-vragen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vragen en ontkenningen Engelse grammatica · do, does, don’t, doesn’t",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/simple-of-continuous.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Simple of continuous? Engelse grammatica · altijd of nu",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/some-any.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "some en any Engelse grammatica · wat, een paar, geen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/to-be.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "to be Engelse grammatica · am, is, are",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/toekomst.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Toekomst Engelse grammatica · will en going to",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/trappen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Trappen van vergelijking Engelse grammatica · big, bigger, biggest",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/voornaamwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Voornaamwoorden Engelse grammatica · I, me, my",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/grammatica/woordvolgorde.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Woordvolgorde Engelse grammatica · wie, doet, wat",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "engels/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "engels/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Engels oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "frans/grammatica/a-de-lidwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "au, aux, du, des Franse grammatica · à en de met een lidwoord",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/aller-faire.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "aller en faire Franse grammatica · je vais, je fais",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/avoir.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "avoir Franse grammatica · j’ai, tu as, il a",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/bezittelijk.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bezittelijk voornaamwoord Franse grammatica · mon, ma, mes",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/bijvoeglijk-naamwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bijvoeglijk naamwoord Franse grammatica · petit, petite, petits",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/delend-lidwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Delend lidwoord Franse grammatica · du, de la, de l’, des",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/etre.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "être Franse grammatica · je suis, tu es, il est",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/futur-proche.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Futur proche Franse grammatica · aller + werkwoord",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/lidwoorden.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Lidwoorden Franse grammatica · le, la, les, un, une, des",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/meervoud.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Meervoud Franse grammatica · -s, -x en -aux",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/ontkenning.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Ontkenning Franse grammatica · ne … pas",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/passe-compose-avoir.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Passé composé met avoir Franse grammatica · j’ai mangé",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/passe-compose-etre.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Passé composé met être Franse grammatica · je suis allé",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/vragen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vragen stellen Franse grammatica · est-ce que",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/wederkerend.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Wederkerende werkwoorden Franse grammatica · se laver, s’appeler",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/grammatica/werkwoorden-er.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Werkwoorden op -er Franse grammatica · parler, jouer, aimer",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "frans/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Frans oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Oefenlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "leren/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Zo leer je dit",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/bewegingslab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bewegingslab snelheid, versnelling en grafieken",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/druk.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Druk kracht per oppervlakte",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/elektriciteit/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Elektriciteit en schakelingen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/gaslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Gaslab gas, druk &amp; gaswetten",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/gravitatielab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Gravitatielab banen, krachten en energie",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/heelallab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Heelallab zon, maan, sterren en planeten",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/hefbomen-katrollen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Hefbomen en katrollen kleine kracht, groot effect",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "natuurkunde/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Natuurkunde oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/kracht-en-beweging/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Kracht-en-bewegingslab nettokracht, F = m · a, arbeid en energie",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/krachten/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Krachten",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/krachten/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Krachten en hefbomen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/krachten/krachten-samenstellen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Krachten samenstellen nettokracht en ontbinden",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/krachten/krachten-tekenen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Krachten tekenen pijlen op schaal",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/krachten/veren-krachtmeters.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Veren en krachtmeters uitrekken, meten en wegen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/krachten-samenstellen.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "natuurkunde/krachten-tekenen.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "natuurkunde/materialenlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Materialenlab cohesie, rek &amp; spanning",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/nask-startlab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "NaSk Startlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/reflections-en.html",
+    "placed": false,
+    "reason": "Schermvullende SVG-app zonder HTML-paginatitel; geen veilige tekstpositie buiten de simulatie."
+  },
+  {
+    "path": "natuurkunde/reflections-kleur-en.html",
+    "placed": false,
+    "reason": "Schermvullende SVG-app zonder HTML-paginatitel; geen veilige tekstpositie buiten de simulatie."
+  },
+  {
+    "path": "natuurkunde/reflections-kleur.html",
+    "placed": false,
+    "reason": "Schermvullende SVG-app zonder HTML-paginatitel; geen veilige tekstpositie buiten de simulatie."
+  },
+  {
+    "path": "natuurkunde/reflections.html",
+    "placed": false,
+    "reason": "Schermvullende SVG-app zonder HTML-paginatitel; geen veilige tekstpositie buiten de simulatie."
+  },
+  {
+    "path": "natuurkunde/schaal-universum/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Schaal van het universum steeds 10 × groter",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/schakelingenlab/practicum.html",
+    "placed": true,
+    "reason": "Onder de titel in het dynamisch opgebouwde opdrachtenoverzicht. Geen toevoeging aan het canvas of opdrachtpaneel.",
+    "title": "Practicum elektriciteit",
+    "layout": "Dynamisch overzicht; custom element initialiseert bij elke herbouw"
+  },
+  {
+    "path": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "placed": false,
+    "reason": "Schermvullende canvas-app zonder HTML-paginatitel; vaste werkruimte en bediening behouden. Motto op de bijbehorende toegang-/uitlegpagina."
+  },
+  {
+    "path": "natuurkunde/schakelingenlab.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "natuurkunde/stoffenonderzoekslab/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing naar Stoffenlab (location.replace)."
+  },
+  {
+    "path": "natuurkunde/straling/animatie.html",
+    "placed": false,
+    "reason": "Schermvullende canvas-app zonder HTML-paginatitel; vaste werkruimte en bediening behouden. Motto op de bijbehorende toegang-/uitlegpagina."
+  },
+  {
+    "path": "natuurkunde/straling/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Animatie Straling",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "natuurkunde/verkeerslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Verkeerslab reageren, remmen en veilig rijden",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "natuurkunde/waterlab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Waterlab ijs, water &amp; waterdamp",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/bijvoeglijk-naamwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bijvoeglijk naamwoord Grammaticalab · woordsoort",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Grammaticalab woordsoorten en zinsdelen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/lidwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Lidwoord Grammaticalab · woordsoort",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/lijdend-voorwerp.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Lijdend voorwerp Grammaticalab · zinsdeel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/meewerkend-voorwerp.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Meewerkend voorwerp Grammaticalab · zinsdeel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/onderwerp.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Onderwerp Grammaticalab · zinsdeel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/persoonsvorm.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Persoonsvorm Grammaticalab · zinsdeel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/voornaamwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Voornaamwoord Grammaticalab · woordsoort",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/werkwoordelijk-gezegde.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Werkwoordelijk gezegde Grammaticalab · zinsdeel",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "nederlands/grammaticalab/zelfstandig-naamwoord.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Zelfstandig naamwoord Grammaticalab · woordsoort",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "ontwerp/homepage-a.html",
+    "placed": false,
+    "reason": "Historische ontwerpstudie, geen productie-leerpagina."
+  },
+  {
+    "path": "ontwerp/homepage-b.html",
+    "placed": false,
+    "reason": "Historische ontwerpstudie, geen productie-leerpagina."
+  },
+  {
+    "path": "ontwerp/lab-navigatie.html",
+    "placed": false,
+    "reason": "Historische ontwerpstudie, geen productie-leerpagina."
+  },
+  {
+    "path": "over-oefenlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Over Oefenlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "presentatielab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Presentatielab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "reflections-kleur.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "reflections.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "rekenen/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Rekenen oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "rekenen/start/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Reken &amp; Bouw",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "schakelingenlab.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "scheikunde/amfolyten/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Amfolyten",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "scheikunde/buffers/bloed.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bloedbuffer zuurstoftransport · 6 vwo",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/buffers/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Buffers zuren &amp; basen · 6 vwo",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/buffers/titreren.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Bufferpracticum titreren · 6 vwo",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/deeltjeslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Deeltjeslab atomen, ionen &amp; soorten stoffen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/elektrochemielab/energiebronnen.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "scheikunde/elektrochemielab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Elektrochemielab cellen, accu’s en brandstofcellen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/enzymen/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Enzymlab hoe enzymen werken",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/formulelab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Formulelab zouten &amp; moleculen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "scheikunde/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Scheikunde oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "scheikunde/massalab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Massalab massa &amp; massapercentage",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/meetlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Meetlab meten, omrekenen &amp; significante cijfers",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/reactielab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Reactielab kloppend maken",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/reacties/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Chemische reacties",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "scheikunde/reactiesnelheid/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Reactiesnelheidslab sneller of langzamer?",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/scheidingslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Scheidingslab mengsels scheiden",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/stoffen-scheiden/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Stoffen en scheidingsmethoden",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "scheikunde/stoffenlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Stoffenlab stoffen, mengsels &amp; reacties",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/titreerlab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Titreerlab zuren &amp; basen",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "scheikunde/verbranding/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Verbrandingslab branden, blussen en de gasbrander",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "toetslab/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "toetslab/toetslab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Toetslab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "voor-docenten.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Voor docenten",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/balansmethode.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "wiskunde/geodriehoek.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Geodriehoek",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/index.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  },
+  {
+    "path": "wiskunde/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Wiskunde oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/koershoekmeter.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Koershoekmeter",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/kwadratische-vergelijkingen/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Kwadratische vergelijkingen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/oppervlaktelab.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Oppervlaktelab driehoek, vierhoek en ruimtefiguur",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "wiskunde/procentenlab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Procentenlab rekenen met procenten",
+    "layout": "Titelgroep in eigen appheader"
+  },
+  {
+    "path": "wiskunde/rekenhuis/album.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Verzamelalbum",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/rekenhuis/boomvergelijking.html",
+    "placed": false,
+    "reason": "Technische beeldvergelijking."
+  },
+  {
+    "path": "wiskunde/rekenhuis/docenttest.html",
+    "placed": false,
+    "reason": "Technisch testprotocol."
+  },
+  {
+    "path": "wiskunde/rekenhuis/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Rekenhuis.",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/rekenhuis/ontvangst.html",
+    "placed": false,
+    "reason": "Technische resultaatverwerking en doorsturen."
+  },
+  {
+    "path": "wiskunde/rekenhuis/tuinvergelijking.html",
+    "placed": false,
+    "reason": "Technische beeldvergelijking."
+  },
+  {
+    "path": "wiskunde/rekenhuis/urban-room.html",
+    "placed": false,
+    "reason": "Technische proefkamer, geen oefenpagina."
+  },
+  {
+    "path": "wiskunde/rekenlab/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Rekenlab",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/rekenmachine.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Hoe werkt mijn rekenmachine?",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/1-oplossing.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Wat is een vergelijking?",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/2-balans.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "De balansmethode",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/3-minnen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Minnen en kommagetallen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/4-beide-kanten.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "x aan beide kanten",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/5-overbrengen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Termen overbrengen verdieping",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/6-haakjes.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vergelijkingen met haakjes",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/7-door-elkaar.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Alles door elkaar",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/balansmethode.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Balansmethode oefenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/grafieken.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Oplossen met grafieken",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vergelijkingen oplossen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vergelijkingen oplossen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/inklemmen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Inklemmen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vergelijkingen/lijnen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Formules en lijnen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/door-elkaar.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Alles door elkaar",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/driehoeken-tekenen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Driehoeken tekenen",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/hoeken-driehoek.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Hoeken in een driehoek",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/hoeken-vierhoek.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Hoeken in vierhoeken",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/index.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vlakke figuren",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/info.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vlakke figuren en hoeken",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/namen.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Namen van vlakke figuren",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/parallellogram-ruit.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Parallellogram en ruit",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren/vlieger-trapezium.html",
+    "placed": true,
+    "reason": "Onder zichtbare paginatitel; vóór toelichting en werkvormen.",
+    "title": "Vlieger en trapezium",
+    "layout": "Bestaande titelcontainer"
+  },
+  {
+    "path": "wiskunde/vlakke-figuren.html",
+    "placed": false,
+    "reason": "Doorverwijzing; motto staat op de doelpagina."
+  }
+]

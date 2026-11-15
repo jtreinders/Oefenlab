@@ -159,12 +159,13 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief #alles .tray,body.leerpad-actief #traytekst,body.leerpad-actief #geo,body.leerpad-actief #lens,body.leerpad-actief #pijlen{display:none}
 @media (max-width:900px){body.leerpad-actief .veldkader{display:none}}
 </style>
-<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script></head>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
 <body data-vak="natuurkunde">
 
 <div class="wrap">
   <header class="top">
-    <h1 class="logo">Krachten samenstellen <small>nettokracht en ontbinden</small></h1>
+    <div style="min-width:0"><h1 class="logo">Krachten samenstellen <small>nettokracht en ontbinden</small></h1><oefenlab-visie></oefenlab-visie></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button class="tab" role="tab" id="tab-oefenen" data-m="oefenen" aria-selected="true">Oefenen</button>
       <button class="tab" role="tab" id="tab-vrij" data-m="vrij" aria-selected="false">Vrij proberen</button>
