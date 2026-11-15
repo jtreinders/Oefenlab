@@ -27,6 +27,10 @@ function Blad(w, h, metRooster) {
   b.t = function (q, t, dx, dy, cls, anker) { var a = b.p(q); b.s += '<text x="' + r1(a[0] + (dx || 0)) + '" y="' + r1(a[1] + (dy || 0) + 7) + '" text-anchor="' + (anker || 'middle') + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</text>'; return b; };
   /* hokje voor een rechte hoek in q; u en v zijn de richtingen van de twee zijden (in hokjes) */
   b.rh = function (q, u, v) { var z = .35; b.s += '<path class="teken" d="M' + pt([q[0] + u[0] * z, q[1] + u[1] * z]) + 'L' + pt([q[0] + (u[0] + v[0]) * z, q[1] + (u[1] + v[1]) * z]) + 'L' + pt([q[0] + v[0] * z, q[1] + v[1] * z]) + '"/>'; return b; };
+  /* cirkel met middelpunt q en straal r (in hokjes) */
+  b.rond = function (q, r, stijl) { var a = b.p(q); b.s += '<circle class="vlak" cx="' + r1(a[0]) + '" cy="' + r1(a[1]) + '" r="' + r1(r * C) + '"' + (stijl ? ' style="' + stijl + '"' : '') + '/>'; return b; };
+  b.stip = function (q) { var a = b.p(q); b.s += '<circle cx="' + r1(a[0]) + '" cy="' + r1(a[1]) + '" r="4" style="fill:var(--ol-ink)"/>'; return b; };
+  b.geel = function (ps) { b.s += '<polygon style="fill:#fde68a;fill-opacity:.65;stroke:var(--ol-ink);stroke-width:1.5" points="' + ps.map(pt).join(' ') + '"/>'; return b; };
   b.klaar = function (alt, breed, groot) { return { viewBox: '0 0 ' + b.W + ' ' + b.H, svg: b.s, alt: alt, breed: !!breed, groot: !!groot }; };
   return b;
 }
@@ -106,26 +110,76 @@ F.prisma = (function () {
     .t(k(a / 2, 0, 0), '4 cm', 0, 26, 'klein').t(k(0, h / 2, 0), '3 cm', -10, 0, 'klein', 'end').t(k(a / 2, h / 2, 0), '5 cm', 14, -12, 'klein', 'start').t(k(a, 0, L / 2), '6 cm', 14, 14, 'klein', 'start');
   return b.klaar('Een prisma. De voorkant is een rechthoekige driehoek met zijden 3, 4 en 5 cm. Het prisma is 6 cm lang.');
 })();
+F.eenheden = Blad(6, 4, false)
+  .vlak([[1, 1], [5, 1], [5, 3.5], [1, 3.5]]).rh([1, 1], [1, 0], [0, 1])
+  .t([3, 1], '2 dm = 20 cm', 0, 26, 'klein').t([5, 2.25], '15 cm', 10, 0, 'klein', 'start')
+  .klaar('Rechthoek van 2 dm bij 15 cm. 2 dm is 20 cm. De tekening is niet op schaal.');
+F.akker = Blad(6, 4, false)
+  .vlak([[1, 1], [5, 1], [5, 3.4], [1, 3.4]]).rh([1, 1], [1, 0], [0, 1])
+  .t([3, 1], '500 m', 0, 26, 'klein').t([5, 2.2], '300 m', 10, 0, 'klein', 'start')
+  .klaar('Een akker van 500 m bij 300 m. De tekening is niet op schaal.');
+F.cirkel = Blad(8, 8).rond([4, 4], 3).lijn([1, 4], [7, 4], 'dik').lijn([4, 4], [4, 7], 'stip').stip([4, 4])
+  .t([2.5, 4], 'd = 6 cm', 0, -22, 'klein').t([4, 5.6], 'r = 3 cm', 8, 0, 'klein', 'start').t([4, 4], 'M', 14, 18)
+  .klaar('Cirkel met middelpunt M. De straal r is 3 cm, de diameter d is 6 cm.');
+F.omtrek = Blad(8, 8).rond([4, 4], 3).rond([4, 4], 3, 'fill:none;stroke:var(--vak);stroke-width:5').lijn([1, 4], [7, 4], 'dik').stip([4, 4])
+  .t([4, 4], 'd = 6 cm', 0, -22, 'klein').t([4, 7], 'omtrek', 0, -22, 'klein')
+  .klaar('Cirkel met diameter 6 cm. De rand is dik getekend: dat is de omtrek.');
+F.cirkelVk = Blad(8, 8).vlak([[1, 1], [7, 1], [7, 7], [1, 7]], 'weg').rond([4, 4], 3).geel([[4, 4], [7, 4], [7, 7], [4, 7]])
+  .lijn([4, 1], [4, 7], 'stip').lijn([1, 4], [7, 4], 'stip').stip([4, 4])
+  .t([5.5, 5.5], 'r × r').t([5.5, 4], '3 cm', 0, 18, 'klein')
+  .klaar('Cirkel met straal 3 cm in een vierkant van vier vierkantjes van r × r. Eén vierkantje is geel.');
+F.samen = (function () {
+  var b = Blad(9, 6), arc = [];
+  for (var i = 1; i < 40; i++) { var a = -Math.PI / 2 + Math.PI * i / 40; arc.push([6 + 2 * Math.cos(a), 3 + 2 * Math.sin(a)]); }
+  b.vlak([[1, 1], [6, 1]].concat(arc, [[6, 5], [1, 5]])).lijn([6, 1], [6, 5], 'stip').lijn([6, 3], [8, 3], 'dik').stip([6, 3])
+    .t([3.5, 3], '①').t([7, 3.9], '②').t([3.5, 1], '5 cm', 0, 26, 'klein').t([1, 3], '4 cm', -10, 0, 'klein', 'end').t([7, 3], '2 cm', 0, 20, 'klein');
+  return b.klaar('Een rechthoek van 5 bij 4 cm met aan de rechterkant een halve cirkel met straal 2 cm.');
+})();
+F.huis = Blad(8, 7)
+  .vlak([[1, 1], [7, 1], [7, 4], [4, 6], [1, 4]]).lijn([1, 4], [7, 4], 'stip').lijn([4, 6], [4, 4], 'stip').rh([4, 4], [1, 0], [0, 1])
+  .t([1, 1], 'A', -16, 14).t([7, 1], 'B', 16, 14).t([7, 4], 'C', 16, 0).t([4, 6], 'D', 0, -20).t([1, 4], 'E', -16, 0)
+  .t([4, 2.5], '①').t([5.3, 4.6], '②')
+  .klaar('Vijfhoek ABCDE op roosterpapier, verdeeld in een rechthoek en een driehoek.');
 
 PRESENTATIELAB.add({
   id: 'oppervlakte', vak: 'wiskunde', titel: 'Oppervlakte', jaren: [2],
-  omschrijving: 'Oppervlakte van driehoeken, parallellogrammen, andere vierhoeken (verdelen en inlijsten) en ruimtefiguren. Met figuren die je op het bord kunt verslepen.',
+  omschrijving: 'Oppervlakte van rechthoeken, driehoeken, parallellogrammen, andere vierhoeken (verdelen en inlijsten), cirkels, ruimtefiguren en samengestelde figuren. Met figuren die je op het bord kunt verslepen.',
   leerdoelen: [
+    { id: 'rechthoek', t: 'Je kunt de oppervlakte van een rechthoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlaktelab'] },
     { id: 'hoogte',    t: 'Je kunt bij een zijde van een driehoek de hoogte aanwijzen.', lab: [LAB + '?tab=uitleg', 'Bekijk de uitleg in: Oppervlaktelab'] },
     { id: 'driehoek',  t: 'Je kunt de oppervlakte van een driehoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlaktelab'] },
     { id: 'stomp',     t: 'Je kunt de oppervlakte van een stomphoekige driehoek berekenen.' },
     { id: 'par',       t: 'Je kunt de oppervlakte van een parallellogram berekenen.' },
     { id: 'verdelen',  t: 'Je kunt de oppervlakte van een vierhoek berekenen met verdelen.' },
     { id: 'inlijsten', t: 'Je kunt de oppervlakte van een vierhoek berekenen met inlijsten.' },
-    { id: 'ruimte',    t: 'Je kunt de oppervlakte van een ruimtefiguur berekenen.' }
+    { id: 'omtrek',    t: 'Je kunt de omtrek van een cirkel berekenen.' },
+    { id: 'cirkelopp', t: 'Je kunt de oppervlakte van een cirkel berekenen.' },
+    { id: 'ruimte',    t: 'Je kunt de oppervlakte van een ruimtefiguur berekenen.' },
+    { id: 'gemengd',   t: 'Je kunt de oppervlakte van een samengestelde figuur berekenen.' }
   ],
   dias: [
 
-    /* ---------- 1. hoogte ---------- */
-    { ld: 'hoogte', titel: 'Wat is oppervlakte?', stap: true,
+    /* ---------- 0. rechthoek ---------- */
+    { ld: 'rechthoek', titel: 'Wat is oppervlakte?', stap: true,
       punten: ['De <b>oppervlakte</b> zegt hoe groot een vlak is.', 'Je meet in vierkante eenheden, zoals cm². Eén hokje van 1 cm bij 1 cm is 1 cm².', 'Deze rechthoek heeft 5 × 2 = 10 hokjes. De oppervlakte is 10 cm².'],
       regel: 'oppervlakte rechthoek = lengte × breedte',
       figuur: F.hokjes },
+    { ld: 'rechthoek', titel: 'Eenheden gelijk maken', stap: true,
+      punten: ['De lengte en de breedte moeten <b>dezelfde eenheid</b> hebben.', 'Reken eerst om: 2 dm = 20 cm.', '20 × 15 = 300 cm²'],
+      figuur: F.eenheden },
+    { ld: 'rechthoek', titel: 'm² en hectare', stap: true,
+      punten: ['Grote oppervlakten geef je in m² of in <b>hectare</b> (ha).', '1 ha = 100 m × 100 m = 10.000 m².', 'Een akker van 500 m bij 300 m is 500 × 300 = 150.000 m². Dat is 15 ha.'],
+      regel: '1 ha = 10.000 m²',
+      figuur: F.akker },
+    { ld: 'rechthoek', titel: 'Sleep de hoek',
+      tekst: 'Maak de rechthoek groter en kleiner. Vergelijk de oppervlakte met de omtrek: dat zijn twee verschillende dingen.',
+      live: vrij('rechthoek', 'Vrij proberen: rechthoek') },
+    { ld: 'rechthoek', titel: 'Bereken',
+      vraag: ['Een kamer is 4 m lang en 350 cm breed. Hoeveel m² is de vloer?', '350 cm = 3,5 m. 4 × 3,5 = 14 m².'] },
+    { ld: 'rechthoek', titel: 'Bereken',
+      vraag: ['Een strook grond is 6 m lang en 80 cm breed. Eén m² kost € 50. Wat kost de strook?', '80 cm = 0,8 m. 6 × 0,8 = 4,8 m². 4,8 × 50 = € 240.'] },
+
+    /* ---------- 1. hoogte ---------- */
     { ld: 'hoogte', titel: 'Zijde en hoogte', stap: true,
       punten: ['Kies een zijde van de driehoek.', 'De <b>hoogte</b> loopt van het hoekpunt ertegenover recht naar die zijde.', 'De hoogte staat altijd <b>loodrecht</b> op de zijde. Bij elke zijde hoort een eigen hoogte.'],
       figuur: F.hoogtes },
@@ -190,7 +244,7 @@ PRESENTATIELAB.add({
       punten: ['Deze vierhoek staat scheef op het rooster. Verdelen lukt niet goed.', 'Teken een <b>rechthoek om de vierhoek</b>. Dat heet inlijsten.', 'In de hoeken zitten vier rechthoekige driehoeken. Die kun je berekenen.', 'vierhoek = rechthoek − de vier driehoeken'],
       figuur: F.lijst },
     { ld: 'inlijsten', titel: 'Reken het uit', stap: true,
-      som: [['rechthoek: 6 × 4 = 24 cm²', '', ''], ['① 0,5 × 2 × 2 = 2 cm²', '', ''], ['② 0,5 × 4 × 1 = 2 cm²', '', ''], ['③ 0,5 × 2 × 3 = 3 cm²', '', ''], ['④ 0,5 × 4 × 2 = 4 cm²', '', ''], ['24 − 2 − 2 − 3 − 4 = 13 cm²', '', 'Trek de driehoeken van de rechthoek af.']],
+      som: [['6 × 4 = 24 cm²', '', 'rechthoek eromheen'], ['① 0,5 × 2 × 2 = 2', '', ''], ['② 0,5 × 4 × 1 = 2', '', ''], ['③ 0,5 × 2 × 3 = 3', '', ''], ['④ 0,5 × 4 × 2 = 4', '', ''], ['24 − 2 − 2 − 3 − 4', '', 'Trek de driehoeken van de rechthoek af.'], ['= 13 cm²', '', '']],
       figuur: F.lijst },
     { ld: 'inlijsten', titel: 'Sleep de hoekpunten',
       tekst: 'De rechthoek blijft even groot. Sleep een hoekpunt en kijk welke driehoeken veranderen.',
@@ -198,24 +252,69 @@ PRESENTATIELAB.add({
     { ld: 'inlijsten', titel: 'Verdelen of inlijsten?',
       vraag: ['Wanneer kies je voor inlijsten en niet voor verdelen?', 'Als de figuur scheef op het rooster staat. Bij verdelen krijg je dan delen waarvan je de zijde en de hoogte niet kunt aflezen. De driehoeken in de hoeken van de rechthoek kun je wel berekenen.'] },
 
+    /* ---------- cirkel: omtrek ---------- */
+    { ld: 'omtrek', titel: 'Straal en diameter', stap: true,
+      punten: ['De <b>straal</b> r gaat van het middelpunt M naar de rand.', 'De <b>diameter</b> d gaat door M, van rand tot rand.', 'De diameter is twee keer de straal: d = 2 × r.'],
+      figuur: F.cirkel },
+    { ld: 'omtrek', titel: 'De omtrek van een cirkel', stap: true,
+      punten: ['De omtrek is de lengte van de rand.', 'Bij cirkels reken je met het getal <b>π</b> (pi). π is ongeveer 3,14.'],
+      regel: 'omtrek cirkel = π × diameter',
+      figuur: F.omtrek },
+    { ld: 'omtrek', titel: 'Reken het uit', stap: true,
+      som: [['diameter = 6 cm', '', ''], ['π × 6', '', 'Gebruik de π-knop van je rekenmachine.'], ['= 18,849...', '', ''], ['≈ 18,8 cm', '', 'Rond af zoals de opgave vraagt.']],
+      figuur: F.omtrek },
+    { ld: 'omtrek', titel: 'Maak de cirkel groter',
+      tekst: 'Sleep het punt op de rand. Wat gebeurt er met de omtrek als de straal twee keer zo groot wordt?',
+      live: vrij('cirkel', 'Vrij proberen: cirkel', 600) },
+    { ld: 'omtrek', titel: 'Bereken',
+      vraag: ['Een fietswiel heeft een straal van 35 cm. Bereken de omtrek. Rond af op één decimaal.', 'De diameter is 2 × 35 = 70 cm. π × 70 = 219,911... ≈ 219,9 cm.'] },
+
+    /* ---------- cirkel: oppervlakte ---------- */
+    { ld: 'cirkelopp', titel: 'De oppervlakte van een cirkel', stap: true,
+      punten: ['Om de cirkel past een vierkant van vier vierkantjes van r × r.', 'De cirkel is iets meer dan drie van die vierkantjes.', 'Precies is het π × r × r.'],
+      regel: 'oppervlakte cirkel = π × straal × straal',
+      figuur: F.cirkelVk },
+    { ld: 'cirkelopp', titel: 'Reken het uit', stap: true,
+      som: [['straal = 3 cm', '', ''], ['π × 3 × 3', '', ''], ['= 28,274...', '', ''], ['≈ 28,3 cm²', '', 'Rond af zoals de opgave vraagt.']],
+      figuur: F.cirkelVk },
+    { ld: 'cirkelopp', titel: 'Bereken',
+      vraag: ['Een rond tafelblad heeft een diameter van 1,2 m. Bereken de oppervlakte. Rond af op twee decimalen.', 'De straal is 1,2 : 2 = 0,6 m. π × 0,6 × 0,6 = 1,130... ≈ 1,13 m².'] },
+    { ld: 'cirkelopp', titel: 'Let op',
+      vraag: ['Welke fout maak je snel bij de oppervlakte van een cirkel?', 'Je rekent met de diameter in plaats van de straal. Dan wordt de uitkomst vier keer te groot. Halveer de diameter eerst.'] },
+
     /* ---------- 7. ruimtefiguren ---------- */
     { ld: 'ruimte', titel: 'De buitenkant', stap: true,
       punten: ['De <b>oppervlakte van een ruimtefiguur</b> is de oppervlakte van de hele buitenkant.', 'Je berekent elk zijvlak. Daarna tel je alles op.', 'Een balk heeft zes zijvlakken. Elk zijvlak is een rechthoek.'],
       figuur: F.balk },
     { ld: 'ruimte', titel: 'De uitslag van de balk', stap: true,
-      som: [['voor en achter: 2 × 6 × 4 = 48 cm²', '', ''], ['links en rechts: 2 × 3 × 4 = 24 cm²', '', ''], ['boven en onder: 2 × 6 × 3 = 36 cm²', '', ''], ['48 + 24 + 36 = 108 cm²', '', 'Tel alle zijvlakken op.']],
+      som: [['2 × 6 × 4 = 48 cm²', '', 'voor en achter'], ['2 × 3 × 4 = 24 cm²', '', 'links en rechts'], ['2 × 6 × 3 = 36 cm²', '', 'boven en onder'], ['48 + 24 + 36 = 108 cm²', '', 'Tel alle zijvlakken op.']],
       figuur: F.uitslag },
     { ld: 'ruimte', titel: 'Kies zelf de maten',
       tekst: 'Verander de lengte, breedte en hoogte. Bekijk ook de uitslag.',
       live: vrij('balk', 'Vrij proberen: balk', 600) },
     { ld: 'ruimte', titel: 'Prisma', stap: true,
       tekst: 'Dit prisma heeft twee driehoeken en drie rechthoeken.',
-      som: [['driehoek: 0,5 × 4 × 3 = 6 cm²', '', 'Die komt twee keer voor.'], ['rechthoeken: 4 × 6 = 24, 3 × 6 = 18, 5 × 6 = 30', '', 'Alle drie zijn 6 cm lang.'], ['2 × 6 + 24 + 18 + 30 = 84 cm²', '', '']],
+      som: [['0,5 × 4 × 3 = 6 cm²', '', 'driehoek: die komt twee keer voor'], ['4 × 6 = 24 cm²', '', 'rechthoek onder'], ['3 × 6 = 18 cm²', '', 'rechthoek achter'], ['5 × 6 = 30 cm²', '', 'schuine rechthoek'], ['2 × 6 + 24 + 18 + 30', '', ''], ['= 84 cm²', '', 'Tel alle zijvlakken op.']],
       figuur: F.prisma },
     { ld: 'ruimte', titel: 'Bereken',
       vraag: ['Een kubus heeft ribben van 5 cm. Bereken de oppervlakte.', 'Eén zijvlak: 5 × 5 = 25 cm². Een kubus heeft zes zijvlakken: 6 × 25 = 150 cm².'] },
     { ld: 'ruimte', titel: 'Bereken',
       vraag: ['Een piramide heeft een vierkant grondvlak van 6 bij 6 cm. De vier zijvlakken zijn driehoeken met een hoogte van 8 cm. Bereken de oppervlakte.', 'Grondvlak: 6 × 6 = 36 cm². Eén driehoek: 0,5 × 6 × 8 = 24 cm². Samen: 36 + 4 × 24 = 132 cm².'],
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlaktelab'] },
+
+    /* ---------- gemengd ---------- */
+    { ld: 'gemengd', titel: 'Rechthoek met een halve cirkel', stap: true,
+      tekst: 'Verdeel de figuur in delen die je wel kunt berekenen. Eén hokje is 1 cm.',
+      som: [['① 5 × 4 = 20 cm²', '', 'rechthoek'], ['② 0,5 × π × 2 × 2', '', 'halve cirkel: de straal is de helft van 4 cm'], ['= 6,283... ≈ 6,3 cm²', '', ''], ['20 + 6,3 = 26,3 cm²', '', 'Tel de delen op.']],
+      figuur: F.samen },
+    { ld: 'gemengd', titel: 'Vijfhoek', stap: true,
+      tekst: 'Lijn EC verdeelt de vijfhoek in een rechthoek en een driehoek. Eén hokje is 1 cm.',
+      som: [['① 6 × 3 = 18 cm²', '', 'rechthoek'], ['② 0,5 × 6 × 2 = 6 cm²', '', 'driehoek: zijde EC, hoogte 2 cm'], ['18 + 6 = 24 cm²', '', 'Tel de delen op.']],
+      figuur: F.huis },
+    { ld: 'gemengd', titel: 'Bereken',
+      vraag: ['Een akker is 1,5 km lang en 400 m breed. Hoeveel hectare is de akker?', '1,5 km = 1500 m. 1500 × 400 = 600.000 m². 600.000 : 10.000 = 60 ha.'] },
+    { ld: 'gemengd', titel: 'Bereken',
+      vraag: ['Een vierkant heeft een omtrek van 36 cm. Bereken de oppervlakte.', 'De zijde is 36 : 4 = 9 cm. De oppervlakte is 9 × 9 = 81 cm².'],
       lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlaktelab'] }
   ]
 });

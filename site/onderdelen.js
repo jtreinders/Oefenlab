@@ -248,7 +248,7 @@ window.ONDERDELEN = [
     titel: "Oppervlaktelab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
-    tekst: "Bereken de oppervlakte van driehoeken, parallellogrammen en andere vierhoeken met verdelen en inlijsten. Reken ook aan balk, kubus, prisma en piramide.",
+    tekst: "Bereken de oppervlakte van rechthoeken, driehoeken, parallellogrammen en andere vierhoeken. Reken ook aan de omtrek en oppervlakte van een cirkel en aan ruimtefiguren.",
     plaatje: "img/oppervlaktelab.jpg",
     bestand: "wiskunde/oppervlaktelab.html"
   },
