@@ -78,7 +78,7 @@ fout, leeg en ongeldig gemaakt. De echte plannerproeven dekken beheersing,
 terugval, verval, verse G3, gemengde selectie, afbreken, hervatten en één historisch
 eerste-beheersingsfeit. De ongewijzigde resultaatontvanger wordt als regressie gebruikt.
 
-`browser-arithmetic.cjs` draait verplicht in de bestaande eerste browsersuite:
+`browser-arithmetic.cjs` draait verplicht in de bestaande antwoordsuite:
 320 gevallen (acht vaardigheden × vijf tiers × twee vormen × twee schermmaten ×
 twee engines). Elke cel gebruikt de echte UI, worker en opslag; verwacht antwoord
 uit zichtbaar orakel. Noemer/vereenvoudiging, toetsenbord-Enter, concepten/herladen,

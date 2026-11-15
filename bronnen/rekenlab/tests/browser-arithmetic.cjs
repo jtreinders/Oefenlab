@@ -14,11 +14,11 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
  let count=0;const errors=[];
  async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
-  for(const width of [390,1280]){
+  async function runLane(width,ids){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390}),pg=await ctx.newPage();
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))errors.push('extern '+r.url());});
    await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled);
-   for(const id of arithmeticIds)for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
+   for(const id of ids)for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:`4l-${engine}-${width}-${id}-${tier}-${variant}`,now:1000});
     p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant,seed:0});p.internal=null;
     const q=generate(p.session.pending),raw=answer(q),values=raw.split(';');
@@ -51,6 +51,10 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
    }
    await ctx.close();
   }
+  // Vier onafhankelijke pagina's per engine; dezelfde 320 assertionscenario's.
+  // Dit houdt de campagne binnen de bestaande suitegrens zonder gevallen weg te laten.
+  const lanes=await Promise.allSettled([390,1280].flatMap(width=>[0,1].map(parity=>runLane(width,arithmeticIds.filter((_,i)=>i%2===parity)))));
+  const rejected=lanes.filter(r=>r.status==='rejected');if(rejected.length)throw new AggregateError(rejected.map(r=>r.reason),rejected.map(r=>r.reason.stack).join('\n'));
  }finally{await browser.close();}}
  const outcomes=await Promise.allSettled(engines.map(runEngine));
  for(const [i,result]of outcomes.entries())if(result.status==='rejected')errors.push(engines[i]+': '+result.reason.stack);

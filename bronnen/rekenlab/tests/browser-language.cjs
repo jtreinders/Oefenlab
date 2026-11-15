@@ -65,6 +65,8 @@ async function main(){
 }
 // De bestaande workflow blijft intact; nieuwe moduleproeven horen bij deze bedieningssuite.
 main().then(async()=>{
+ // De nieuwe 4J-matrix gebruikt de ruimte in deze bestaande antwoordsuite.
+ await require('./browser-arithmetic.cjs')({base});
  await browser?.close();browser=null;server?.kill();
  const {spawnSync}=require('node:child_process');
  const result=spawnSync(process.execPath,[path.join(__dirname,'browser-ratios.cjs')],{stdio:'inherit',env:process.env});
