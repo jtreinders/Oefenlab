@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-11-15",
+  "reviewer": "Onafhankelijke inhoudelijke reviewagent /root/inhoudelijke_review_4l; niet de integratiebouwer",
+  "scope": "Nieuwe 4L-bewijsregels en claimgrenzen; afzonderlijk van bron-GO #419, technische productieacceptatie en praktijkvalidatie.",
+  "generatorVersion": "2.10.0",
+  "baselineMain": "e8260b89351a885b144febc88e274deceda861b7",
+  "reviewedFileHashes": {
+    "bronnen/rekenlab/integratie4l/runtime.mjs": "60874afac1bb5abdf99fdb80eb6e7296e0313c3313722116a5600bdebabbf28f",
+    "site/wiskunde/rekenlab/evidence.mjs": "e441da466087848114e8266942705b2bcf12fc32c154fee1ba5a01b6d3826d88",
+    "site/wiskunde/rekenlab/adaptive.mjs": "30b4dc8604f7a35df512c725dca51bd48ec7397621a220df8973dcae4dbc91be",
+    "site/wiskunde/rekenlab/session.mjs": "4ae9dc144f380c43e55855ee38f608e622f2d7d8e88de07c39bc84553a6a2449",
+    "site/wiskunde/rekenlab/review.mjs": "58b37220b30390f65632268ec999eea467e35edb700f86b2e9e8b52a45a2bd81",
+    "site/wiskunde/rekenlab/check.mjs": "0cff75f375a8119e1e7a3abce4dcb6ace22d06856bd9f7718663a654ce119909"
+  },
+  "overall": {
+    "contentEvidencePolicy": "GO",
+    "productionRelease": "Niet door deze review vrijgegeven; volledige model-, historie-, bouw- en browseracceptatie op definitieve kandidaat blijft verplicht.",
+    "practiceValidation": "Niet uitgevoerd; geen empirische beheersingsnorm, leerjaar- of referentieniveauclaim."
+  },
+  "policyJudgment": {
+    "primary": "Alle verplichte velden juist op eerste antwoord zonder hint; verbeteringen zijn geen primair zelfstandig bewijs.",
+    "currentTier": "Actuele tierprestatie blijft afzonderlijk; lagere signalen vervangen geen hogere prestatie en hogere uitkomsten vervangen geen lagere handelingen.",
+    "sampleMinimum": "Twee verschillende inhouden per voorgeschreven signaal binnen zeven dagen zijn een begrensde spreidingscontrole, geen volledige procedure- of duurzaamheidsclaim.",
+    "g3": "Nieuwe 4J-policies vereisen juiste review-ID en uitgifte vanaf de herhalingsstart, naast verse signalen en bestaande referentietierprestatie.",
+    "representation": "Geen visueel/serieel onderscheid overgenomen uit Meetprecisie. Gegeven contexten, splitsingen, ontleding en omkeerfactorlabels begrenzen de zelfstandigheidsclaim.",
+    "existing61": "Nieuwe uitgiftevoorwaarde is opt-in via requireFreshIssue; de bestaande Meetprecisie-policy blijft buiten deze wijziging."
+  },
+  "findings": [
+    {
+      "id": "4L-R1",
+      "initial": "NO-GO",
+      "status": "resolved",
+      "counterexample": "rk.g.023 T3 seed1: ggd(14,7), seed2: ggd(5,10) leveren twee tierinhouden zonder coprime-geval. Een algemene T3-signalering kon dus coprime-bewijs missen.",
+      "fix": "Afzonderlijk coprime-signaal per ggd/kgv-vorm, minimumtier en uitgiftetier T3; planner zoekt het gevraagde signaal.",
+      "validation": "Nieuwe signalen bereikbaar met minstens twee verschillende inhouden; regressie weigert signalenverzameling zonder coprime."
+    },
+    {
+      "id": "4L-R2",
+      "initial": "NO-GO",
+      "status": "resolved",
+      "counterexample": "rk.g.026 T5 naar-breuk seed0: vraag uitgegeven op 1000 en beantwoord op 2000 telde vóór herstel als vers signaal voor een controle die op 2000 startte.",
+      "fix": "Alleen nieuwe 4J-policies: issuedAt/reviewId bewaren; bij G3 ontbrekende/verouderde/verkeerde uitgiftemetadata uitsluiten.",
+      "validation": "Regressies voor vóór start uitgegeven werkelijke pending vraag, ontbrekende uitgiftetijd, toekomstige uitgiftetijd en verkeerde review-ID."
+    },
+    {
+      "id": "4L-R3",
+      "initial": "NO-GO",
+      "status": "resolved",
+      "counterexample": "rk.g.034 T1 product seed0 (1/3)×(1/4) en seed6 (1/4)×(1/3) telden als twee verschillende inhouden.",
+      "fix": "Façade normaliseert factorvolgorde voor breukvermenigvuldiging; delingsvolgorde blijft behouden.",
+      "validation": "Werkelijke Practice-ledger telt de verwisselde productfactoren samen als één inhoud."
+    }
+  ],
+  "cells": [
+    {
+      "skillId": "rk.g.012",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Tientallenproduct berekenen; de gegeven éénledige splitsing voegt geen onafhankelijke structuur toe.",
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "requiredSignals": [
+        "rk.g.012:t1"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking."
+    },
+    {
+      "skillId": "rk.g.012",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Product met overdracht; in deelproductvorm elk plaatswaardedeel en totaal.",
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "requiredSignals": [
+        "rk.g.012:t2:product",
+        "rk.g.012:t2:deelproducten"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking."
+    },
+    {
+      "skillId": "rk.g.012",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Twee niet-ronde tweecijferige factoren; kale productroute en gegeven deelproducten apart.",
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "requiredSignals": [
+        "rk.g.012:t3:product",
+        "rk.g.012:t3:deelproducten"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking."
+    },
+    {
+      "skillId": "rk.g.012",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Interne nul behouden; in deelproductvorm alleen de werkelijk gevraagde niet-nuldelen plus totaal.",
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "requiredSignals": [
+        "rk.g.012:t4:product",
+        "rk.g.012:t4:deelproducten"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking."
+    },
+    {
+      "skillId": "rk.g.012",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Drie plaatswaardedelen en meerdere overdrachten; kale productroute en voorgeschreven deelproducten apart.",
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "requiredSignals": [
+        "rk.g.012:t5:product",
+        "rk.g.012:t5:deelproducten"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het product en expliciet gevraagde deelproducten. Gegeven splitsingen bewijzen geen zelfstandig gekozen distributieve strategie, kolomalgoritme of snelheid. T1 heeft één niet-nul plaatswaardedeel; de twee vormen leveren daar geen onafhankelijke structuurdekking."
+    },
+    {
+      "skillId": "rk.g.014",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Exact quotiënt bij ronde tientallen.",
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "requiredSignals": [
+        "rk.g.014:t1"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid."
+    },
+    {
+      "skillId": "rk.g.014",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Exact quotiënt met interne deelrest.",
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "requiredSignals": [
+        "rk.g.014:t2"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid."
+    },
+    {
+      "skillId": "rk.g.014",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Nulpositie in het quotiënt behouden.",
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "requiredSignals": [
+        "rk.g.014:t3"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid."
+    },
+    {
+      "skillId": "rk.g.014",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Exact quotiënt bij tweecijferige deler.",
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "requiredSignals": [
+        "rk.g.014:t4"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid."
+    },
+    {
+      "skillId": "rk.g.014",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Expliciete som of verschil én daarna het quotiënt.",
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "requiredSignals": [
+        "rk.g.014:t5"
+      ],
+      "claimBoundary": "Een juist eerste antwoord bewijst het exacte quotiënt, en op T5 de gevraagde eerste bewerking. De terugcontrole kan uit de opgave worden overgeschreven en bewijst op zichzelf geen berekening, gekozen deelprocedure of deelsnelheid."
+    },
+    {
+      "skillId": "rk.g.022",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Rest en deelbaarheidsbesluit, of inclusief volgend veelvoud bij delergroep 2/5/10.",
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.022:t1:deelbaar",
+        "rk.g.022:t1:volgend-veelvoud"
+      ],
+      "claimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart."
+    },
+    {
+      "skillId": "rk.g.022",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Dezelfde twee handelingen bij delergroep 3/9.",
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.022:t2:deelbaar",
+        "rk.g.022:t2:volgend-veelvoud"
+      ],
+      "claimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart."
+    },
+    {
+      "skillId": "rk.g.022",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Dezelfde twee handelingen bij delergroep 4/8.",
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.022:t3:deelbaar",
+        "rk.g.022:t3:volgend-veelvoud"
+      ],
+      "claimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart."
+    },
+    {
+      "skillId": "rk.g.022",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Dezelfde twee handelingen bij delergroep 6/12.",
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.022:t4:deelbaar",
+        "rk.g.022:t4:volgend-veelvoud"
+      ],
+      "claimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart."
+    },
+    {
+      "skillId": "rk.g.022",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Elke van twee delers afzonderlijk beoordelen; alle gevraagde resten/besluiten of veelvouden.",
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.022:t5:deelbaar",
+        "rk.g.022:t5:volgend-veelvoud"
+      ],
+      "claimBoundary": "Resterende waarde en besluit moeten samen kloppen. Een volgend veelvoud is inclusief de grens. Een passend eindantwoord bewijst geen gebruik of begrip van een specifieke deelbaarheidsregel; T5 vraagt beide relaties apart."
+    },
+    {
+      "skillId": "rk.g.026",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Geheel met eenheidsrest naar één breuk met gevraagde noemer, en omgekeerd naar teken/gehelen/vereenvoudigde rest.",
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "requiredSignals": [
+        "rk.g.026:t1:naar-breuk",
+        "rk.g.026:t1:naar-gemengd"
+      ],
+      "claimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing."
+    },
+    {
+      "skillId": "rk.g.026",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Beide omzettingen met meerdere gehelen en echte rest.",
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "requiredSignals": [
+        "rk.g.026:t2:naar-breuk",
+        "rk.g.026:t2:naar-gemengd"
+      ],
+      "claimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing."
+    },
+    {
+      "skillId": "rk.g.026",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Beide omzettingen inclusief expliciet nulrestbewijs per richting; rest nul moet 0/1 zijn.",
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "requiredSignals": [
+        "rk.g.026:t3:naar-breuk",
+        "rk.g.026:t3:naar-gemengd",
+        "rk.g.026:nul:naar-breuk",
+        "rk.g.026:nul:naar-gemengd"
+      ],
+      "claimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing."
+    },
+    {
+      "skillId": "rk.g.026",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Gevraagde noemer bewaren; in omgekeerde richting de verkleinbare rest daadwerkelijk vereenvoudigen.",
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "requiredSignals": [
+        "rk.g.026:t4:naar-breuk",
+        "rk.g.026:t4:naar-gemengd",
+        "rk.g.026:vereenvoudigen"
+      ],
+      "claimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing."
+    },
+    {
+      "skillId": "rk.g.026",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Beide omzettingen inclusief negatief bewijs per richting; teken geldt voor gehelen plus rest.",
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "requiredSignals": [
+        "rk.g.026:t5:naar-breuk",
+        "rk.g.026:t5:naar-gemengd",
+        "rk.g.026:negatief:naar-breuk",
+        "rk.g.026:negatief:naar-gemengd"
+      ],
+      "claimBoundary": "Een voorgeschreven noemer en gescheiden teken/gehelen/rest voorkomen alleen herhalen van de invoerbreuk. Een juist antwoord bewijst de gevraagde omzetting en waar gevraagd vereenvoudiging; geen brede representatie- of beeldmodelbeheersing."
+    },
+    {
+      "skillId": "rk.g.023",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Grootste gemeenschappelijke deler en kleinste positieve veelvoud afzonderlijk, bij volledige deelbaarheid.",
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.023:t1:grootste-deler",
+        "rk.g.023:t1:kleinste-veelvoud"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze."
+    },
+    {
+      "skillId": "rk.g.023",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Ggd en kgv afzonderlijk bij gedeelde factor zonder volledige deelbaarheid.",
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.023:t2:grootste-deler",
+        "rk.g.023:t2:kleinste-veelvoud"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze."
+    },
+    {
+      "skillId": "rk.g.023",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Ggd en kgv afzonderlijk; aanvullend per vorm twee echte coprime-inhouden.",
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.023:t3:grootste-deler",
+        "rk.g.023:t3:kleinste-veelvoud",
+        "rk.g.023:coprime:grootste-deler",
+        "rk.g.023:coprime:kleinste-veelvoud"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze."
+    },
+    {
+      "skillId": "rk.g.023",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Ggd en kgv van drie gegeven waarden afzonderlijk.",
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.023:t4:grootste-deler",
+        "rk.g.023:t4:kleinste-veelvoud"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze."
+    },
+    {
+      "skillId": "rk.g.023",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Expliciet gestuurde groeps- en periodieke contexten; ggd en kgv afzonderlijk.",
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "requiredSignals": [
+        "rk.g.023:t5:grootste-deler",
+        "rk.g.023:t5:kleinste-veelvoud"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst de gevraagde grootste deler of het kleinste positieve veelvoud in deze getalstructuur. T1 kan rechtmatig met min/max worden opgelost; dit bewijst geen algemene ggd/kgv-procedure. Contexten geven de groeps-/periodieke structuur vooraf en bewijzen geen vrije modelkeuze."
+    },
+    {
+      "skillId": "rk.g.033",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Gegeven eenheidsbreuk herhaald nemen.",
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "requiredSignals": [
+        "rk.g.033:t1"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel."
+    },
+    {
+      "skillId": "rk.g.033",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Gegeven echte breuk herhaald nemen; aanvullend twee nulherhalingsgevallen.",
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "requiredSignals": [
+        "rk.g.033:t2",
+        "rk.g.033:nul-herhalingen"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel."
+    },
+    {
+      "skillId": "rk.g.033",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Gegeven onechte breuk herhaald nemen.",
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "requiredSignals": [
+        "rk.g.033:t3"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel."
+    },
+    {
+      "skillId": "rk.g.033",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Gegeven gemengde waarde herhaald nemen.",
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "requiredSignals": [
+        "rk.g.033:t4"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel."
+    },
+    {
+      "skillId": "rk.g.033",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Aantallen herhalingen optellen én afzonderlijk product invullen.",
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "requiredSignals": [
+        "rk.g.033:t5"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst herhaald nemen van de gegeven breukwaarde, op T5 na optellen van de aantallen. Geen dubbele credit voor v.006 deel-van of v.008 schaalfactor. De gegeven litersituatie bewijst geen zelfstandig gekozen vermenigvuldigmodel."
+    },
+    {
+      "skillId": "rk.g.034",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Product van twee eenheidsbreuken; in ontledenvorm ook oorspronkelijke teller- en noemerproduct.",
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "requiredSignals": [
+        "rk.g.034:t1:product",
+        "rk.g.034:t1:ontleden"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing."
+    },
+    {
+      "skillId": "rk.g.034",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Product van twee echte breuken; beide invoervormen apart.",
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "requiredSignals": [
+        "rk.g.034:t2:product",
+        "rk.g.034:t2:ontleden"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing."
+    },
+    {
+      "skillId": "rk.g.034",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Product bij mogelijkheid tot kruislings verkorten; beide invoervormen apart.",
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "requiredSignals": [
+        "rk.g.034:t3:product",
+        "rk.g.034:t3:ontleden"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing."
+    },
+    {
+      "skillId": "rk.g.034",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Product van onechte/gemengde waarden; beide invoervormen apart.",
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "requiredSignals": [
+        "rk.g.034:t4:product",
+        "rk.g.034:t4:ontleden"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing."
+    },
+    {
+      "skillId": "rk.g.034",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Getekend product; extra bewijs van nul, tegengestelde tekens en twee negatieve factoren.",
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "requiredSignals": [
+        "rk.g.034:t5:product",
+        "rk.g.034:t5:ontleden",
+        "rk.g.034:nul",
+        "rk.g.034:twee-negatief",
+        "rk.g.034:negatief"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte breukproduct; de ontleden-vorm geeft teller-/noemerprocedure al aan. Geen bewijs van zelfstandig gekozen kruislings verkorten, deel-van-deelmodel of algemene begripsbeheersing."
+    },
+    {
+      "skillId": "rk.g.035",
+      "tier": 1,
+      "decision": "GO",
+      "action": "Exact quotiënt met geheel resultaat; in omkeerfactorvorm omgekeerde deler én quotiënt.",
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "requiredSignals": [
+        "rk.g.035:t1:quotiënt",
+        "rk.g.035:t1:omkeerfactor"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs."
+    },
+    {
+      "skillId": "rk.g.035",
+      "tier": 2,
+      "decision": "GO",
+      "action": "Geheel delen door echte breuk; beide invoervormen apart.",
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "requiredSignals": [
+        "rk.g.035:t2:quotiënt",
+        "rk.g.035:t2:omkeerfactor"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs."
+    },
+    {
+      "skillId": "rk.g.035",
+      "tier": 3,
+      "decision": "GO",
+      "action": "Breuken delen met niet-geheel quotiënt; beide invoervormen apart.",
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "requiredSignals": [
+        "rk.g.035:t3:quotiënt",
+        "rk.g.035:t3:omkeerfactor"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs."
+    },
+    {
+      "skillId": "rk.g.035",
+      "tier": 4,
+      "decision": "GO",
+      "action": "Onechte/gemengde waarden delen; beide invoervormen apart.",
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "requiredSignals": [
+        "rk.g.035:t4:quotiënt",
+        "rk.g.035:t4:omkeerfactor"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs."
+    },
+    {
+      "skillId": "rk.g.035",
+      "tier": 5,
+      "decision": "GO",
+      "action": "Getekend quotiënt; extra bewijs van nuldeeltal, tegengestelde tekens en twee negatieve waarden.",
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "requiredSignals": [
+        "rk.g.035:t5:quotiënt",
+        "rk.g.035:t5:omkeerfactor",
+        "rk.g.035:nul",
+        "rk.g.035:twee-negatief",
+        "rk.g.035:negatief"
+      ],
+      "claimBoundary": "Een juist antwoord bewijst het exacte quotiënt en, waar expliciet gevraagd, de omgekeerde deler. De omkeerfactorvorm geeft de procedure vooraf. Algemene hoe-vaakbetekenis, eigen modelkeuze en begrip van delen vragen aanvullend bewijs."
+    }
+  ],
+  "independentlyExecuted": {
+    "targetedIntegrationTests": {
+      "command": "node --test --test-skip-pattern='volledig' bronnen/rekenlab/integratie4l/integration.test.mjs",
+      "passed": 22,
+      "failed": 0,
+      "durationMs": 4641
+    },
+    "signalReachability": {
+      "signals": 83,
+      "seedRange": [
+        0,
+        511
+      ],
+      "minimumDifferentContents": 2,
+      "unreachable": 0
+    },
+    "counterexamples": "Drie bovenstaande fouten zelfstandig gereproduceerd vóór herstel; inhoudelijke en codehercontrole na herstel.",
+    "fullWorkflow": false,
+    "browserCampaign": false
+  },
+  "remainingContentBlockers": []
+}

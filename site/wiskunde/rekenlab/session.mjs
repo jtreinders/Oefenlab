@@ -1,4 +1,4 @@
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,v29Variants,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
@@ -58,12 +58,12 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:s.generatorVersion==='2.8.0'?v28Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:s.generatorVersion==='2.8.0'?v28Variants[id]:s.generatorVersion==='2.9.0'?v29Variants[id]:skills[id].variants,last=state.history.at(-1);
   let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0'].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -89,7 +89,7 @@ export class Practice {
   }
   // Nieuwe meettaken gebruiken dezelfde planner en drempels. Zoek binnen de
   // werkelijke tier zowel ontbrekende handelingen als concrete eenheidsrelaties.
-  if(measureIds.includes(id)&&['2.8.0','2.9.0'].includes(s.generatorVersion)&&tier>=3){
+  if(measureIds.includes(id)&&['2.8.0','2.9.0','2.10.0'].includes(s.generatorVersion)&&tier>=3){
    const policy=this.config.coveragePolicies[id],recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window).filter(h=>h.correct&&!h.helped);
    const structures=policy.allowedStructures.filter(key=>key.startsWith(variant+':'));
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -109,15 +109,18 @@ export class Practice {
   // Geen voorvaardigheidshercheck vervangen, ook niet in een gemengde selectie.
   const signalPolicy=this.config.coveragePolicies[id]?.signalPolicy;
   const signalStatus=signalEvidence(state,this.config,now,review?.status==='pending'?review.startedAt:null);
+  let desiredSignal=null;
   if(signalPolicy&&!route&&(state.signalTurn??state.history.length)%4===3){
-   const wanted=signalStatus.missing.map(key=>signalPolicy.signals[key]).find(rule=>rule.tier<=state.tier);
-   if(wanted){tier=wanted.tier;variant=wanted.variant;}
+   const key=signalStatus.missing.find(key=>signalPolicy.signals[key].tier<=state.tier);
+   const wanted=key&&signalPolicy.signals[key];
+   if(wanted){tier=wanted.tier;variant=wanted.variant;desiredSignal=key;}
   }
   if(signalPolicy){
    const used=new Set(state.history.map(h=>h.contentKey));
    for(let i=0;i<128;i++){
     const candidate=(seed+Math.imul(i,2654435761))>>>0;
-    if(!used.has(generate({skillId:id,tier,variant,seed:candidate,generatorVersion:s.generatorVersion}).features.contentKey)){seed=candidate;break;}
+    const features=generate({skillId:id,tier,variant,seed:candidate,generatorVersion:s.generatorVersion}).features;
+    if((!desiredSignal||features.coverageSignals?.includes(desiredSignal))&&!used.has(features.contentKey)){seed=candidate;break;}
    }
   }
   s.pending={questionId:`${s.sessionId}:q${s.results.length+1}`,generatorVersion:s.generatorVersion,skillId:id,tier,seed,variant,difficultyRelation:relation(tier,state.tier),helped:false,diagnostic,ownerSkillId,routePhase:route?.phase||null,issuedAt:now,reviewId:review?.id??null,...(focus?{focusTable:focus.table}:{})};

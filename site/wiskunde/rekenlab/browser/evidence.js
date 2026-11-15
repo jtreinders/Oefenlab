@@ -32,6 +32,7 @@ export function signalEvidence(state,config,now,since=null){
  const events=state.signalLedger?Object.values(state.signalLedger).flat().sort((a,b)=>a.at-b.at):state.history;
  for(const h of events){
   if(h.first!==true||h.primaryEvidenceEligible!==true||typeof h.correct!=='boolean'||typeof h.helped!=='boolean'||!h.questionId||!Number.isFinite(h.at)||h.at>now||h.at<now-policy.maxAgeDays*86400000||since!==null&&h.at<since)continue;
+  if(since!==null&&policy.requireFreshIssue&&(!Number.isFinite(h.issuedAt)||h.issuedAt<since||h.issuedAt>h.at||h.reviewId!==state.review?.id))continue;
   // Dezelfde eerste vraag kan meerdere aantoonbaar uitgevoerde handelingen dragen.
   const identity=h.questionId+':'+(h.coverageSignals||[]).join('|');
   if(seen.has(identity))continue;seen.add(identity);

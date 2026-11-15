@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills,defaults,v28Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,defaults,v28Variants,v29Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {newLearner,skillState,record,mastery,coverageSatisfied} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
@@ -51,7 +51,7 @@ test('4K: onafhankelijke zichtbare-opgave-orakels, verplichte velden, grenzen en
   assert.equal(check(q,raw+';0').correct,false);cases++;
  }
  assert.equal(cases,120);
- assert.throws(()=>generate({skillId:id,generatorVersion:'2.8.0'}));assert.equal(Object.keys(v28Variants).length,60);assert.equal(Object.keys(skills).length,61);assert.equal(generatorVersion,'2.9.0');
+ assert.throws(()=>generate({skillId:id,generatorVersion:'2.8.0'}));assert.equal(Object.keys(v28Variants).length,60);assert.equal(Object.keys(v29Variants).length,61);assert.equal(generate({skillId:id,generatorVersion:'2.9.0'}).generatorVersion,'2.9.0');
 });
 test('4K: een vast antwoord zonder bedoelde meetgegevens lost geen volledige vorm op',()=>{
  for(let tier=1;tier<=5;tier++)for(const variant of ['vorm-a','vorm-b']){

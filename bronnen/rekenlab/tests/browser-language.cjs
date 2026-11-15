@@ -16,7 +16,7 @@ async function main(){
   for(let seed=1;seed<10000;seed++){p.session.pending.seed=seed;p.internal=null;const q=generate(p.session.pending);if(q.data.n===n&&q.data.divisor===d){fixtures[n]=p.snapshot();break;}}
   assert.ok(fixtures[n]);
  }
- server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
@@ -65,6 +65,8 @@ async function main(){
 }
 // De bestaande workflow blijft intact; nieuwe moduleproeven horen bij deze bedieningssuite.
 main().then(async()=>{
+ // De nieuwe 4J-matrix gebruikt de ruimte in deze bestaande antwoordsuite.
+ await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
  await browser?.close();browser=null;server?.kill();
  const {spawnSync}=require('node:child_process');
  const result=spawnSync(process.execPath,[path.join(__dirname,'browser-ratios.cjs')],{stdio:'inherit',env:process.env});

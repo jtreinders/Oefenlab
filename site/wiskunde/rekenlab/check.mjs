@@ -18,6 +18,7 @@ export function check(q,raw){
  else if(a.kind==='fraction'){
   numericCorrect=numeric(raw,a.value);
   if(a.simplified)notationCorrect=reducedNotation(raw);
+  if(a.proper){const v=parse(raw);notationCorrect=notationCorrect&&!!v&&v.n>=0n&&v.n<v.d;}
   if(a.denominator){const m=/^[+-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
  }
  else if(a.kind==='remainder'){
@@ -28,7 +29,14 @@ export function check(q,raw){
  }
  else if(a.kind==='choice'){const s=String(raw).trim();numericCorrect=s===a.value||(/^[+-]?\d+$/.test(a.value)&&/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(s)&&numeric(s,a.value));}
  else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));
-  if(q.data?.measurementPrecision)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
+  if(q.data?.measurementPrecision||q.data?.arithmetic4j)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
+ }
+ else if(a.kind==='composite'){
+  const xs=typeof raw==='string'?raw.split(';'):[];
+  const parts=a.parts.map((part,i)=>check({...q,data:{},answer:part,patterns:[]},xs[i]));
+  numericCorrect=xs.length===a.parts.length&&parts.every(r=>r.numericCorrect);
+  notationCorrect=xs.length===a.parts.length&&parts.every(r=>r.notationCorrect);
+  components=Object.fromEntries(a.parts.map((part,i)=>[part.id,parts[i].correct]));
  }
  else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
  else if(a.kind==='coordinates')numericCorrect=matchPoints(raw,a.points,tol);
@@ -108,7 +116,13 @@ function diagnose(q,raw,r){
  const a=q.answer,s=String(raw??'').trim();
  const result=(category,message)=>({category,feedback:(r.correct?'✓ ':'! ')+message,hint:message});
  if(r.correct)return result('correct','Goed. Je kunt verder.'+(a.explanation?' Uitleg: '+a.explanation:''));
- if(q.data?.measurementPrecision){
+ if(a.kind==='composite'){
+  const xs=typeof raw==='string'?raw.split(';'):[];
+  const fields=a.parts.filter(f=>!r.components[f.id]);
+  const messages=fields.map(f=>{const i=a.parts.indexOf(f),part=check({...q,data:{},answer:f,patterns:[]},xs[i]);return `Controleer ${q.data?.fields?.[i]?.label||f.id}. ${part.numericCorrect&&!part.notationCorrect?part.feedback:q.data?.fields?.[i]?.feedback||part.feedback}`;});
+  return result('composite-fields',messages.length?messages.join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
+ }
+ if(q.data?.measurementPrecision||q.data?.arithmetic4j){
   const fields=q.data.fields.filter(f=>!r.components[f.id]);
   return result('measurement-fields',fields.length?fields.map(f=>`Controleer ${f.label}. ${f.feedback}`).join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
  }

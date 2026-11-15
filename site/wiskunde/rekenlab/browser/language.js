@@ -28,6 +28,8 @@ export function learnerText(q){
   form='remainder';instruction='Vul beide vakken in met hele getallen. Blijft er niets over? Vul bij rest 0 in.';
  }else if(a.kind==='fraction'){
   form='fraction';instruction=a.denominator?`Schrijf een breuk met noemer ${a.denominator}. De noemer is het getal onder de breukstreep.`:a.simplified?'Schrijf een breuk als teller/noemer, bijvoorbeeld 3/4. De teller staat boven de breukstreep; de noemer eronder.':'Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is.';
+ }else if(a.kind==='composite'){
+  form='composite';instruction=q.instruction||'Vul elk gelabeld veld in volgens de gevraagde notatie.';
  }else if(a.kind==='sequence'){
   form='sequence';instruction='Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4.';
  }else if(a.kind==='choice'){
@@ -67,6 +69,7 @@ export function learnerText(q){
  }
  if(d.measurement4e){form=a.kind==='number'?'number':a.kind;instruction=q.instruction;}
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
+ if(d.arithmetic4j){form=a.kind;instruction=q.instruction;}
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};
 }
