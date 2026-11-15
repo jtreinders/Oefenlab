@@ -320,7 +320,7 @@ function openLevel(id) {
 function toonOverzicht() {
   if (LV) { PROG.saved[LV.id] = serialize(); saveProg(); }
   const w = $('#ovWrap'), klaar = LEVELS.filter(l => PROG.done[l.id]).length, aanb = LEVELS.find(l => !PROG.done[l.id]);
-  let h = `<h1>Practicum elektriciteit</h1>
+  let h = `<h1>Practicum elektriciteit</h1><oefenlab-visie></oefenlab-visie>
     <p class="intro">Bouw schakelingen, ontwerp ze zelf en doe metingen. Kies zelf een opdracht. De opdracht met het label <b>Aanbevolen</b> is een goede volgende stap.
     Klik op <b>✓ Controleer</b> om je schakeling na te laten kijken. Kom je er niet uit? Vraag een <b>💡 Hint</b>.</p>
     <div class="prog"><div class="bar"><i style="width:${Math.round(100 * klaar / LEVELS.length)}%"></i></div>${klaar} van ${LEVELS.length} opdrachten afgerond</div>`;

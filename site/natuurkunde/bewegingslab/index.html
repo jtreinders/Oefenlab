@@ -37,11 +37,12 @@
 .drie div{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:.9rem}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}.uitlees{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
-    <h1 class="logo">Bewegingslab <small>snelheid, versnelling en grafieken</small></h1>
+    <div style="min-width:0"><h1 class="logo">Bewegingslab <small>snelheid, versnelling en grafieken</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>

@@ -24,4 +24,5 @@ p=p.replace('</script></body></html>','</script><script src="../terug.js" defer>
 # Keep legacy functionality, but replace obsolete release notes with current scope.
 a=p.index('<details><summary>Wat werkt en wat ontbreekt?</summary>');b=p.index('</details>',a)+len('</details>')
 p=p[:a]+'<details><summary>Over deze simulatie</summary><p>Deze onafhankelijke oefenversie volgt de bediening van de Casio fx-82NL+. De dertig helpdeskvoorbeelden zijn gecontroleerd. Menu’s en schermen zijn vereenvoudigd. Niet alle mogelijkheden van het echte toestel zijn volledig nagebouwd, zoals QR-toestelidentificatie en Engelse menu’s.</p></details>'+p[b:]
+p=p.replace('</h1>', '</h1><oefenlab-visie></oefenlab-visie>', 1).replace('</head>', '<script src="../gedeeld/onderwijsvisie.js" defer></script>\n</head>', 1)
 Path('site/wiskunde/rekenmachine.html').write_text(p)

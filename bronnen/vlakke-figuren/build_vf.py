@@ -79,13 +79,14 @@ HEAD='''<!DOCTYPE html>
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <style>
 {css}</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="wiskunde">
 '''
 def page(p):
     return HEAD.format(title='Vlakke figuren · '+p['t'],css=css)+f'''<main class="wrap">
   <nav class="top" aria-label="Navigatie"><a href="index.html">Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
-  <header><h1>{p['t']}</h1><p>{p['lead']}</p></header>
+  <header><h1>{p['t']}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">
     <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>

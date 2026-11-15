@@ -119,14 +119,3 @@ img,svg{max-width:100%}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:480px){.ol-title{font-size:1.6rem}}
-
-/* Onderwijsvisie: compacte, toegankelijke toelichting onder de paginatitel. */
-.ol-motto{margin:.45rem 0 .75rem;max-width:68ch;font-family:var(--ol-font,inherit);font-size:.94rem;line-height:1.45;color:inherit}
-.ol-motto-details summary{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;list-style:none;max-width:100%}
-.ol-motto-details summary::-webkit-details-marker{display:none}
-.ol-motto-slogan{font-weight:600}
-.ol-motto-question{display:inline-grid;place-items:center;flex:0 0 1.7rem;width:1.7rem;height:1.7rem;border:1.5px solid currentColor;border-radius:50%;font-weight:700;font-size:.9rem}
-.ol-motto-details summary:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
-.ol-motto-explanation{margin-top:.65rem;padding:.75rem 1rem;background:var(--ol-surface,#fff);color:var(--ol-ink,#16233b);border:1px solid var(--ol-line,#c9d4e5);border-radius:.65rem;max-width:65ch}
-.ol-motto-explanation p{margin:0 0 .65rem}
-.ol-motto-explanation p:last-child{margin-bottom:0}

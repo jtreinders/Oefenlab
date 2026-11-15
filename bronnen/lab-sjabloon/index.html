@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sjabloonlab</title>
 <meta name="description" content="Voorbeeld van een lab in de Oefenlab-labstijl: protonen overdragen tussen een zwak zuur en zijn base.">
-<!-- SJABLOON: kopieer naar site/<vak>/<naam>.html en vervang '../../site/gedeeld/' door '../gedeeld/' (3×). -->
+<!-- SJABLOON: kopieer naar site/<vak>/<naam>.html en vervang '../../site/gedeeld/' door '../gedeeld/' (ook het onderwijsvisiescript). -->
 <link rel="stylesheet" href="../../site/gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../site/gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -14,11 +14,12 @@
 .stage{height:auto;min-height:0;padding:10px}
 .stage canvas{height:auto}
 </style>
+<script src="../../site/gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <h1 class="logo">Sjabloonlab <small>protonen overdragen</small></h1>
+    <div style="min-width:0"><h1 class="logo">Sjabloonlab <small>protonen overdragen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>

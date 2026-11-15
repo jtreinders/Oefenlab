@@ -98,11 +98,12 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
 <link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="{vak}" data-lab="{lab}" data-taal="{t['taal']}"{extra}>
 <div class="wrap">
   <header class="top">
-    <h1 class="logo">{kop} <small>{t['bijv']} grammatica · {onder}</small></h1>
+    <div style="min-width:0"><h1 class="logo">{kop} <small>{t['bijv']} grammatica · {onder}</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
