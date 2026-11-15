@@ -1,5 +1,16 @@
 # Overdracht: Toetslab
 
+## Hart en bloedvaten — controle 15 november 2026
+
+De bestaande bank is gekoppeld aan de nieuwe Presentatielab-presentatie.
+Alle vragen, figuren, niveaufilters en antwoordmodellen blijven behouden.
+Alleen de vijf lablinks verwijzen nu gericht naar Uitleg en het bijbehorende
+onderwerp. Bron en sitebank zijn samen bijgewerkt. BB heeft 53 beschikbare
+vragen, Kader 61, TL en havo elk 62; alle zeven leerdoelen zijn op elk
+bankniveau gedekt. Vwo bestaat alleen in het lab, niet in deze bank.
+Zie [controle, hergebruik en beperkingen](presentatie-hart-en-bloedvaten.md).
+
+
 ## Actuele aanvulling: krachten, fase 4 — 20 oktober 2026
 
 **Status: ter controle; fase 4 nog niet samengevoegd of gepubliceerd.**
