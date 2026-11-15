@@ -101,3 +101,9 @@ Daarom zijn uitsluitend de nieuwe gevallen verdeeld over twee bestaande suites.
 Geen geval of assertion is weggelaten en geen workflow of timeout gewijzigd.
 De definitieve run op de actuele branch moet beide delen en alle oude suites
 volledig afronden voordat de productie-PR mag worden gemergd.
+
+Run 43757381235 bevestigde opnieuw de volledige modellen en bouw; de eerste
+suite overschreed daarna haar limiet na geslaagde bestaande gevallen en Meetprecisie.
+Meetprecisie en het eerste 4J-deel draaien daarom parallel met eigen contexts
+en opslag. Alle oude en nieuwe assertions blijven verplicht; de suites en hun
+time-outs blijven ongewijzigd.

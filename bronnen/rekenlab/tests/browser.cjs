@@ -171,9 +171,10 @@ async function main(){
  assert.deepEqual(failures,[]);
  // De verplichte meetprecisiematrix past bij deze suite, binnen dezelfde tien minuten.
  // Zo blijft de mobiele 4B/4C/4D-keten binnen haar eigen ongewijzigde tijdsbudget.
- await require('./browser-precision.cjs')({base});
- // Eerste vier 4J-doelen; de overige vier draaien in de antwoordsuite.
- await require('./browser-arithmetic.cjs')({base,part:'basis'});
+ // Beide campagnes hebben eigen contexts en learner-opslag. Alle gevallen
+ // blijven verplicht, maar gebruiken samen de ruimte van deze bestaande suite.
+ const matrices=await Promise.allSettled([require('./browser-precision.cjs')({base}),require('./browser-arithmetic.cjs')({base,part:'basis'})]);
+ const failed=matrices.filter(r=>r.status==='rejected');if(failed.length)throw new AggregateError(failed.map(r=>r.reason),failed.map(r=>r.reason.stack).join('\n'));
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
