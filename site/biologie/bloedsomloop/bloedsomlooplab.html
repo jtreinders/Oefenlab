@@ -55,7 +55,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .plaat .pl-klein{font-size:12px}
 .plaat .pl-onaam{font-weight:700;font-size:14px}
 .pl-box{fill:#fff;stroke:#b8c3d6;stroke-width:1.5}
-.pl-net{fill:none;stroke-width:2.5;opacity:.9;stroke-linecap:round}.pl-net.dun{stroke-width:1.5}.pl-net.stam{stroke-width:6;opacity:1;stroke-linecap:butt}
+.pl-net{fill:none;stroke-width:2.5;opacity:.9;stroke-linecap:round}.pl-net.dun{stroke-width:1.5}.pl-net.stam{stroke-width:8;opacity:1;stroke-linecap:butt}.pl-net.stam.groot{stroke-width:11}
 .plaat:not(.met-nummers) .pl-nummers{display:none}
 .plaat.met-nummers .pl-namen{display:none}
 .pl-kort{font-weight:700;font-size:15px!important}
@@ -63,7 +63,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-hartrand{fill:none;stroke:#7c2430;stroke-width:4;pointer-events:none}
 .pl-hartlijn{fill:none;stroke:#7c2430;stroke-width:2;pointer-events:none}
 .pl-hartlijn.dik{stroke-width:5}
-.pl-hartlijn.wand{stroke-width:9}
+.pl-hartlijn.wand{stroke-width:18;stroke-linejoin:miter}
 .pl-brug{fill:none;stroke:#fbfcfe;stroke-width:19;stroke-linejoin:round;pointer-events:none}
 .pl-spier{fill:#d98a7e;stroke:#7c2430;stroke-width:2.5;stroke-linejoin:round}
 .pl-echt .pl-kamer{stroke:#7c2430;stroke-width:1.5;stroke-linejoin:round}
@@ -106,6 +106,38 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-nr circle{fill:#fff;stroke:var(--ol-ink);stroke-width:2}
 .pl-nr text{font-weight:700;font-size:15px}
 .plaat .pl-volgt .pl-hit{stroke:rgba(21,128,61,.28)}
+
+/* ---------- hartdoorsnede (bloedsomloop-hart.js) ---------- */
+.hartv3{display:flex;flex-direction:column;gap:8px}
+.hv-beeld{position:relative;background:#fbfcfe;overflow:hidden}
+.hv-beeld::before{content:"";display:block;padding-top:90.741%}
+.hv-canvas{position:absolute;inset:0;width:100%;height:100%}
+.figuur .hv-beeld .speel{top:auto;bottom:6px;right:6px}
+.figuur svg.hv-svg{position:absolute;inset:0;width:100%;height:100%}
+.tk.hart text{fill:var(--ol-ink);font-size:38px;font-weight:700;paint-order:stroke;stroke:#fbfcfe;stroke-width:8px;stroke-linejoin:round}
+.tk.hart.zonder-namen .nm{display:none}
+.tk.hart .wijs-r{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.tk.hart .wijs-w{fill:none;stroke:var(--ol-ink);stroke-width:3.5;stroke-linecap:round}
+.tk.hart .wijs-b{fill:var(--ol-ink);stroke:#fff;stroke-width:3}
+.tk.hart .zone{fill:transparent;stroke:transparent;stroke-width:7;stroke-linejoin:round;pointer-events:none}
+.tk.hart.klik .zone{pointer-events:all;cursor:pointer}
+.tk.hart .hd:focus{outline:none}
+.tk.hart .hd.hl .zone,.tk.hart .hd.gekozen .zone,.tk.hart .hd.goed .zone,.tk.hart .hd.fout .zone,.tk.hart .hd:focus-visible .zone{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+.tk.hart .hd.hl .zone{stroke:var(--ol-ink);fill:rgba(255,226,122,.34)}
+.tk.hart.klik .hd:hover .zone{fill:rgba(255,255,255,.16)}
+.tk.hart .hd:focus-visible .zone{stroke:var(--ol-ink);stroke-dasharray:14 8}
+.tk.hart .hd.gekozen .zone{stroke:var(--ol-ink);stroke-width:9;fill:rgba(255,255,255,.3)}
+.tk.hart .hd.goed .zone{stroke:var(--ol-good);stroke-width:11;fill:rgba(23,112,63,.22)}
+.tk.hart .hd.fout .zone{stroke:var(--ol-bad);stroke-width:11;stroke-dasharray:18 10;fill:rgba(179,38,30,.16)}
+.tk.hart .stromen,.tk.hart .nm,.tk.hart .cel{pointer-events:none}
+.tk.hart .stroom{opacity:0}
+.tk.hart .stroom .rand{fill:none;stroke:#111;stroke-width:15;stroke-linecap:round;opacity:.55}
+.tk.hart .stroom .streep{fill:none;stroke:#fff;stroke-width:8;stroke-dasharray:26 20;stroke-linecap:round}
+.hv-fase{margin:0;font-weight:700;font-size:1.05rem;min-height:1.5em;color:var(--ol-ink)}
+.hv-ecg .band rect{fill:#fff;stroke:var(--ol-line);stroke-width:1.5}
+.hv-ecg .band.nu rect{fill:var(--vak-soft);stroke:var(--vak);stroke-width:2.5}
+.hv-ecg .lijn-ecg{fill:none;stroke:var(--rijk);stroke-width:3;stroke-linejoin:round}
+.hv-ecg:not(.letters) .ltr{display:none}
 
 /* ---------- tekeningen algemeen ---------- */
 .tk{font-family:var(--ol-font)}
@@ -394,10 +426,12 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
     <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
   </section>
 
-  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · leerdoelen naar Vivo Biologie 2 kgt, hoofdstuk 8 Hart en bloedvaten, en (niveau vwo) Vivo Biologie 2 vwo, hoofdstuk 9 · alle tekeningen eigen werk · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · hartdoorsnede: beeld gemaakt met AI (ChatGPT), bewerkt · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
 </main>
 <script src="bloedsomloop-plaat.js"></script>
 <script src="bloedsomloop-tekeningen.js"></script>
+<script src="bloedsomloop-hart-data.js"></script>
+<script src="bloedsomloop-hart.js"></script>
 <script src="bloedsomloop-uitleg.js"></script>
 <script src="bloedsomloop-vragen.js"></script>
 <script src="bloedsomloop-vwo.js"></script>

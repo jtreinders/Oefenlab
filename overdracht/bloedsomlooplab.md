@@ -21,7 +21,17 @@ Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL), hoofdstuk 8 *Hart en 
   - Geen armen. Het boek zegt halsslagader/halsader en bovenste/onderste holle ader; dat staat in de info-teksten.
 - Foto's van het lesmodel op school zijn alleen gebruikt als voorbeeld voor eigen tekeningen. Ze staan niet in de site.
 
+## Hartdoorsnede (14-11-2026)
+- De doorsnede bij **Hart** is een AI-beeld (gemaakt met ChatGPT) dat JT als uitgangspunt koos. Het zwart rond het hart is vervangen door de lichte achtergrond van het lab; de namen staan er in donkere letters bij.
+- JT wilde **eenvoudige hartkleppen**: twee slippen per klep, zonder peesdraden en zonder de spiertjes eronder. Die zijn uit het beeld gehaald; de browser tekent de slippen.
+- Het beeld trekt echt samen (boezems in fase A, kamers in fase B). De drie fasen en hun verdeling zijn dezelfde als voorheen: A 0–0,15 · B 0,15–0,5 · C 0,5–1.
+- Onder het hart loopt een **hartfilmpje** mee. De letters P, QRS en T staan alleen aan bij niveau vwo.
+- De voettekst noemt de methode niet meer (verzoek JT). De leerdoelen en paragraafnummers in de uitleg zijn gebleven.
+- Het schema met *Hart als doorsnede* gebruikt nog de eenvoudige eigen tekening; dat is een ander beeld dan dit hart.
+- Bouwen: `bronnen/bloedsomlooplab/BOUWEN.md`, punt 3.
+
 ## Open punten
+- **Anatomische controle van het AI-hart door een vakdocent.** De onderste holle ader verdwijnt achter het hart; je ziet niet waar hij de rechterboezem in gaat. De kleppen en de samentrekking zijn een schematische weergave.
 - **Licentie van de organen in het 3D-torso nagaan.** Het is hetzelfde model als in het Spijsverteringslab; zie werkpunten in het project.
 - **De extra vaten in 3D** (naar hoofd, lever, darm, nieren, benen) zijn een schema in 3D, geen exacte anatomie.
 - **Idee: oefening bij de nummers van het torso op school.** Daarvoor is de nummerlijst van dat model nodig.

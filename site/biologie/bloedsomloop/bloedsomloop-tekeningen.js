@@ -77,11 +77,23 @@ function opLijn(pts, f) {
   return pts[pts.length - 1];
 }
 
+/* hartfilmpje: hoogte van de lijn op moment f (0 tot 1) van één hartslag; 0 = de rustlijn, 1 = de hoogste piek.
+   Eerst een kleine bult (de boezems trekken samen), dan de hoge piek (de kamers beginnen samen te trekken),
+   daarna een brede bult (de kamers ontspannen weer). Past bij de drie fasen: A 0–0,15 · B 0,15–0,5 · C 0,5–1. */
+function ecg(f) {
+  f = ((f % 1) + 1) % 1;
+  function bult(m, b, h) { var x = (f - m) / b; return Math.abs(x) < 1 ? h * Math.pow(Math.cos(x * Math.PI / 2), 2) : 0; }
+  var y = bult(0.07, 0.05, 0.16) + bult(0.40, 0.08, 0.26);
+  if (f > 0.145 && f < 0.16) y -= (f - 0.145) / 0.015 * 0.12;
+  else if (f >= 0.16 && f < 0.175) y += -0.12 + (f - 0.16) / 0.015 * 1.12;
+  else if (f >= 0.175 && f < 0.19) y += 1 - (f - 0.175) / 0.015 * 1.25;
+  else if (f >= 0.19 && f < 0.205) y += -0.25 + (f - 0.19) / 0.015 * 0.25;
+  return y;
+}
+
 var F = {};
 
-/* ================= HART (doorsnede) ================= */
-/* opt.hl: delen die oplichten; opt.namen (standaard aan); opt.cyclus: hartslag animeren;
-   opt.route: een bloedcel volgt de weg door het hart; opt.klik: delen klikbaar */
+/* ================= HART (doorsnede): de namen van de delen ================= */
 var HART_DELEN = {
   'rechterboezem': {naam: 'rechterboezem', o2: 'arm'}, 'rechterkamer': {naam: 'rechterkamer', o2: 'arm'},
   'linkerboezem': {naam: 'linkerboezem', o2: 'rijk'}, 'linkerkamer': {naam: 'linkerkamer', o2: 'rijk'},
@@ -89,148 +101,45 @@ var HART_DELEN = {
   'longslagader': {naam: 'longslagader', o2: 'arm'}, 'aorta': {naam: 'aorta', o2: 'rijk'}, 'longader': {naam: 'longaders', o2: 'rijk'},
   'hartklep': {naam: 'hartkleppen'}, 'halvemaanklep': {naam: 'halvemaanvormige kleppen'}, 'wand': {naam: 'dikke wand van de linkerkamer'}
 };
-var HART_ROUTE = [
-  ['bovenste-holle-ader', [[129, 30], [129, 150]]],
-  ['rechterboezem', [[129, 150], [150, 200], [152, 262]]],
-  ['rechterkamer', [[152, 262], [165, 360], [205, 380], [232, 300], [232, 262]]],
-  ['longslagader', [[232, 262], [232, 118], [40, 118]]],
-  ['longader', [[540, 185], [455, 190]]],
-  ['linkerboezem', [[455, 190], [405, 205], [402, 262]]],
-  ['linkerkamer', [[402, 262], [395, 360], [345, 390], [322, 300], [322, 262]]],
-  ['aorta', [[322, 262], [322, 80], [345, 40], [390, 30], [435, 40], [445, 80], [445, 100]]]
-];
-F.hart = function (opt) {
-  opt = opt || {};
-  var hl = opt.hl || [];
-  function g(id, inh) { return '<g class="hd' + (hl.indexOf(id) >= 0 ? ' hl' : '') + '" data-id="' + id + '"' + (opt.klik ? ' tabindex="0" role="button" aria-label="' + HART_DELEN[id].naam + '"' : '') + '>' + inh + '</g>'; }
-  var s = svgOpen('0 0 560 520', opt.alt || 'Doorsnede van het hart, van voren gezien. Links in de tekening zit de rechterhelft van het hart met zuurstofarm bloed: de rechterboezem en de rechterkamer. Rechts in de tekening de linkerboezem en de linkerkamer met zuurstofrijk bloed en een dikke wand. Tussen boezem en kamer zitten hartkleppen. Waar het bloed de kamers verlaat, zitten halvemaanvormige kleppen.', 'hart' + (opt.namen === false ? ' zonder-namen' : ''));
-  s += '<style>.hart .hd.hl .holte,.hart .hd.hl .buis{stroke:var(--ol-ink);stroke-width:4}.hart .hd.hl .klep{stroke:#111;stroke-width:9}.hart.zonder-namen .nm{display:none}.hart .hd[tabindex]{cursor:pointer}.hart .hd:focus{outline:none}.hart .hd:focus-visible .holte,.hart .hd:focus-visible .buis{stroke:var(--ol-ink);stroke-width:5}.hart .hd.goed .holte,.hart .hd.goed .buis{stroke:var(--ol-good);stroke-width:6}.hart .hd.fout .holte,.hart .hd.fout .buis{stroke:var(--ol-bad);stroke-width:6}.hart .kk{font-size:11px}.hart .stroom{fill:none;stroke-width:4;stroke-dasharray:10 9;stroke-linecap:round;opacity:0}</style>';
-  // bloedvaten (buizen)
-  s += g('onderste-holle-ader', '<path class="buis" d="M40 515 C40 420 60 300 92 238" stroke="' + ARM + '" stroke-width="40" fill="none"/>');
-  s += g('bovenste-holle-ader', '<rect class="buis" x="108" y="18" width="42" height="140" rx="8" fill="' + ARM + '"/>');
-  s += g('longader', '<path class="buis" d="M548 178 H440 M548 222 H440" stroke="' + RIJK + '" stroke-width="22" fill="none"/>');
-  s += g('longslagader', '<path class="buis" d="M232 270 V118 M250 118 H22 M232 118 H540" stroke="' + ARM + '" stroke-width="34" fill="none"/>');
-  s += g('aorta', '<path class="buis" d="M322 270 V80 C322 40 355 28 390 28 C425 28 445 45 445 80 V96" stroke="' + RIJK + '" stroke-width="38" fill="none"/>');
-  // hartspier
-  s += g('wand', '<path class="spier" d="M80 190 C70 140 120 120 170 128 L215 140 L345 140 C400 125 470 135 480 190 C497 260 475 340 412 410 C360 465 292 500 255 502 C200 472 118 420 93 340 C76 285 82 230 80 190 Z" fill="#d98a7e" stroke="#7c2430" stroke-width="3"/>');
-  // holtes
-  s += g('rechterboezem', '<path class="holte" d="M96 200 C96 160 125 142 152 142 C185 142 206 165 206 200 C206 230 200 245 200 262 L106 262 C100 245 96 228 96 200 Z" fill="var(--arm-bg)" stroke="#7c2430" stroke-width="2"/>');
-  s += g('linkerboezem', '<path class="holte" d="M358 200 C358 165 380 148 405 148 C432 148 453 168 453 200 C453 230 447 245 445 262 L362 262 C360 245 358 228 358 200 Z" fill="var(--rijk-bg)" stroke="#7c2430" stroke-width="2"/>');
-  s += g('rechterkamer', '<path class="holte" d="M104 266 L256 266 C258 330 248 395 230 440 C160 410 108 350 104 266 Z" fill="var(--arm-bg)" stroke="#7c2430" stroke-width="2"/>');
-  s += g('linkerkamer', '<path class="holte" d="M300 266 L446 266 C440 330 405 392 304 436 C300 380 300 320 300 266 Z" fill="var(--rijk-bg)" stroke="#7c2430" stroke-width="2"/>');
-  // uitstroombuis in het hart
-  s += '<rect x="214" y="150" width="36" height="118" fill="var(--arm-bg)"/><rect x="304" y="150" width="36" height="118" fill="var(--rijk-bg)"/>';
-  // kleppen
-  s += g('hartklep', '<g class="klep-r"><path class="klep k1" d="M108 264 l46 0" stroke="#f4efe0" stroke-width="7" stroke-linecap="round"/><path class="klep k2" d="M198 264 l-46 0" stroke="#f4efe0" stroke-width="7" stroke-linecap="round"/></g>' +
-    '<g class="klep-l"><path class="klep k3" d="M364 264 l40 0" stroke="#f4efe0" stroke-width="7" stroke-linecap="round"/><path class="klep k4" d="M443 264 l-40 0" stroke="#f4efe0" stroke-width="7" stroke-linecap="round"/></g>');
-  s += g('halvemaanklep', '<path class="klep h1" d="M216 262 q16 -14 16 0" stroke="#f4efe0" stroke-width="6" fill="none" stroke-linecap="round"/><path class="klep h2" d="M248 262 q-16 -14 -16 0" stroke="#f4efe0" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-    '<path class="klep h3" d="M306 262 q16 -14 16 0" stroke="#f4efe0" stroke-width="6" fill="none" stroke-linecap="round"/><path class="klep h4" d="M338 262 q-16 -14 -16 0" stroke="#f4efe0" stroke-width="6" fill="none" stroke-linecap="round"/>');
-  // stroompijlen (voor de hartslag)
-  s += '<g class="stromen"><path class="stroom sA" d="M152 210 V300 M405 210 V300" stroke="var(--ol-ink)"/><path class="stroom sB" d="M232 400 V140 M322 400 V140" stroke="var(--ol-ink)"/><path class="stroom sC" d="M129 40 V200 M60 470 C70 360 85 280 120 230 M530 200 H420" stroke="var(--ol-ink)"/></g>';
-  // namen
-  s += '<g class="nm">' +
-    T(129, 14, 'bovenste holle ader', 'middle', 'k') + T(22, 78, 'longslagader', 'start', 'k vet') + T(22, 92, 'naar de longen', 'start', 'k') + T(546, 96, 'naar de longen', 'end', 'k') +
-    T(466, 60, 'naar het', 'start', 'k') + T(466, 74, 'lichaam', 'start', 'k') + T(256, 18, 'aorta', 'start', 'k vet') + wijs(292, 24, 330, 44) +
-    T(548, 205, 'longaders', 'end', 'k vet') + T(548, 252, 'van de longen', 'end', 'k') +
-    T(152, 205, 'rechter-', 'middle', 'k vet') + T(152, 221, 'boezem', 'middle', 'k vet') + T(405, 205, 'linker-', 'middle', 'k vet') + T(405, 221, 'boezem', 'middle', 'k vet') +
-    T(170, 320, 'rechter-', 'middle', 'k vet') + T(170, 336, 'kamer', 'middle', 'k vet') + T(380, 320, 'linker-', 'middle', 'k vet') + T(380, 336, 'kamer', 'middle', 'k vet') +
-    T(20, 300, 'hartklep', 'start', 'k') + wijs(62, 290, 118, 264) + T(4, 535, '', 'start') +
-    T(470, 300, 'hartklep', 'start', 'k') + wijs(500, 290, 432, 264) +
-    T(277, 190, 'halve-', 'middle', 'kk') + T(277, 202, 'maan-', 'middle', 'kk') + T(277, 214, 'vormige', 'middle', 'kk') + T(277, 226, 'kleppen', 'middle', 'kk') + '<path class="wijs" d="M262 232 L244 252 M292 232 L310 252"/>' +
-    T(462, 420, 'dikke', 'start', 'k') + T(462, 434, 'wand', 'start', 'k') + wijs(470, 405, 432, 380) +
-    T(62, 470, 'onderste', 'start', 'k') + T(62, 484, 'holle ader', 'start', 'k') +
-    '</g>';
-  s += '<text class="fase vet" x="280" y="508" text-anchor="middle"></text>';
-  s += '<circle class="cel" r="10" cx="-50" cy="-50" fill="' + ARM + '" stroke="#fff" stroke-width="2"/>';
-  s += '</svg>';
-
-  return {svg: s, start: function (root) {
-    var svg = q(root, 'svg');
-    var holtes = {rb: q(svg, '[data-id=rechterboezem] path'), lb: q(svg, '[data-id=linkerboezem] path'), rk: q(svg, '[data-id=rechterkamer] path'), lk: q(svg, '[data-id=linkerkamer] path')};
-    var kl = {k1: q(svg, '.k1'), k2: q(svg, '.k2'), k3: q(svg, '.k3'), k4: q(svg, '.k4'), h1: q(svg, '.h1'), h2: q(svg, '.h2'), h3: q(svg, '.h3'), h4: q(svg, '.h4')};
-    var st = {A: q(svg, '.sA'), B: q(svg, '.sB'), C: q(svg, '.sC')};
-    var fase = q(svg, '.fase'), cel = q(svg, '.cel');
-    /* stand van de kleppen: hk 0 = dicht, 1 = open; hm idem */
-    function standen(hk, hm, boezem, kamer) {
-      var a = hk * 68;
-      kl.k1.setAttribute('transform', 'rotate(' + a + ' 108 264)'); kl.k2.setAttribute('transform', 'rotate(' + (-a) + ' 198 264)');
-      kl.k3.setAttribute('transform', 'rotate(' + a + ' 364 264)'); kl.k4.setAttribute('transform', 'rotate(' + (-a) + ' 443 264)');
-      var b = hm * 75;
-      kl.h1.setAttribute('transform', 'rotate(' + (-b) + ' 216 262)'); kl.h2.setAttribute('transform', 'rotate(' + b + ' 248 262)');
-      kl.h3.setAttribute('transform', 'rotate(' + (-b) + ' 306 262)'); kl.h4.setAttribute('transform', 'rotate(' + b + ' 338 262)');
-      var sb = 1 - 0.14 * boezem, sk = 1 - 0.2 * kamer;
-      holtes.rb.setAttribute('transform', 'translate(152 262) scale(' + sb + ') translate(-152 -262)');
-      holtes.lb.setAttribute('transform', 'translate(405 262) scale(' + sb + ') translate(-405 -262)');
-      holtes.rk.setAttribute('transform', 'translate(180 266) scale(' + sk + ') translate(-180 -266)');
-      holtes.lk.setAttribute('transform', 'translate(372 266) scale(' + sk + ') translate(-372 -266)');
-    }
-    standen(1, 0, 0, 0);
-    var api = {standen: standen, fase: fase};
-    if (opt.cyclus) {
-      /* één hartslag: A 0–0,15 · B 0,15–0,5 · C 0,5–1 (deel van de periode) */
-      api.periode = function () { return 60 / (opt.bpm ? opt.bpm() : 60) * (typeof opt.traag === 'function' ? opt.traag() : 1); };
-      api.zetFase = function (f) {
-        var hk, hm, b = 0, k = 0, naam, actief;
-        if (f < 0.15) { hk = 1; hm = 0; b = Math.sin(f / 0.15 * Math.PI); naam = 'A'; }
-        else if (f < 0.5) { var u = (f - 0.15) / 0.35; hk = 1 - zacht(u * 5); hm = zacht((u - 0.12) * 5) * (u < 0.9 ? 1 : 1 - (u - 0.9) * 10); k = Math.sin(u * Math.PI); naam = 'B'; }
-        else { var w = (f - 0.5) / 0.5; hm = 0; hk = zacht(w * 4); naam = 'C'; }
-        standen(hk, Math.max(0, hm), b, k);
-        Object.keys(st).forEach(function (n) { st[n].style.opacity = n === naam ? 1 : 0; st[n].style.strokeDashoffset = (-f * 120).toFixed(1); });
-        var titels = {A: 'A · De boezems trekken samen', B: 'B · De kamers trekken samen', C: 'C · Het hart ontspant'};
-        fase.textContent = titels[naam];
-        if (opt.opFase && api._laatst !== naam) { api._laatst = naam; opt.opFase(naam); }
-        return naam;
-      };
-      api.zetFase(0.05);
-    }
-    if (opt.route) {
-      api.route = function (f) {   // f van 0 tot 1 over de hele weg
-        var n = HART_ROUTE.length, i = Math.min(n - 1, Math.floor(f * n)), u = f * n - i;
-        var p = opLijn(HART_ROUTE[i][1], u), id = HART_ROUTE[i][0];
-        cel.setAttribute('cx', p[0].toFixed(1)); cel.setAttribute('cy', p[1].toFixed(1));
-        cel.setAttribute('fill', HART_DELEN[id].o2 === 'rijk' ? RIJK : ARM);
-        qa(svg, '.hd').forEach(function (e) { e.classList.toggle('hl', e.getAttribute('data-id') === id); });
-        var hk = (id === 'rechterboezem' || id === 'linkerboezem') ? 1 : 0, hm = (id === 'longslagader' || id === 'aorta' || (id.indexOf('kamer') > 0 && u > 0.7)) ? 1 : 0;
-        standen(hk || (id.indexOf('kamer') > 0 && u < 0.2) ? 1 : 0, hm, 0, 0);
-        fase.textContent = (i + 1) + ' · ' + HART_DELEN[id].naam + (id === 'longslagader' ? ' → naar de longen' : id === 'longader' ? ' ← van de longen' : '');
-        return id;
-      };
-    }
-    root._hart = api;
-    if (opt.cyclus && opt.speel !== false) {
-      var fT = 0;
-      var sp = speler(root, function (t, dt) { fT = (fT + dt / api.periode()) % 1; api.zetFase(fT); }, {stil: 0});
-      api.speler = sp; return sp.stop;
-    }
-    if (opt.route && opt.speel !== false) {
-      var sp2 = speler(root, function (t) { api.route((t % 16) / 16); }, {duur: 16, stil: 15.9});
-      return sp2.stop;
-    }
-  }};
-};
+/* de tekening zelf (F.hart) staat in bloedsomloop-hart.js */
 F.HART_DELEN = HART_DELEN;
 
 /* ================= HART van buiten: kransslagaders ================= */
 F.krans = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 480 420', 'Het hart van buiten gezien. Vanuit de aorta lopen twee rode kransslagaders over de hartspier. Ze vertakken zich. Blauwe kransaders voeren het bloed weer af.' + (opt.verkalk ? ' Eén kransslagader is vernauwd. Het deel van de hartspier daaronder krijgt te weinig zuurstof.' : ''));
-  s += '<path d="M170 60 V20 M290 70 V20" stroke="' + ARM + '" stroke-width="30"/>';
-  s += '<path d="M228 120 V45 C228 20 260 12 290 12 C330 12 345 30 345 60 V90" stroke="' + RIJK + '" stroke-width="34" fill="none"/>';
-  s += '<path class="spier" d="M110 120 C80 140 70 220 120 300 C160 360 220 405 245 410 C280 395 350 340 385 280 C420 220 410 140 370 120 C330 100 290 110 245 112 C200 110 140 100 110 120 Z" fill="#d98a7e" stroke="#7c2430" stroke-width="3"/>';
-  s += '<path class="tekort" d="M300 255 C330 270 350 300 330 330 C300 360 270 340 262 310 C255 285 270 245 300 255 Z" fill="#7d5a5a" opacity="0"/>';
-  s += '<g fill="none" stroke-linecap="round">' +
-    '<path d="M215 125 C170 130 140 160 135 210 C130 260 160 310 200 350" stroke="' + RIJK + '" stroke-width="7"/>' +
-    '<path d="M150 180 C175 200 185 230 180 260" stroke="' + RIJK + '" stroke-width="4"/>' +
-    '<path class="kslag" d="M245 125 C265 160 275 200 285 240 C295 280 300 320 280 380" stroke="' + RIJK + '" stroke-width="7"/>' +
-    '<path class="ktak" d="M275 200 C300 215 330 230 355 260" stroke="' + RIJK + '" stroke-width="4"/>' +
-    '<path d="M290 120 C320 170 330 210 300 300" stroke="' + ARM + '" stroke-width="5"/>' +
-    '<path d="M180 140 C210 180 220 250 240 330" stroke="' + ARM + '" stroke-width="4"/></g>';
-  s += '<circle class="prop" cx="279" cy="220" r="0" fill="#f2d7a6" stroke="#8a5a00" stroke-width="2"/>';
-  s += T(228, 100, '', 'middle') + T(372, 54, 'aorta', 'start', 'k vet') +
-    T(20, 210, 'kransslagader', 'start', 'k vet') + wijs(70, 218, 138, 220) +
-    T(360, 180, 'kransslagader', 'start', 'k vet') + wijs(380, 190, 284, 232) +
-    T(380, 330, 'kransader', 'start', 'k vet') + wijs(400, 320, 306, 285);
-  s += '<text class="tekort-t k vet" x="240" y="402" text-anchor="middle" opacity="0">te weinig zuurstof</text>';
+  var s = svgOpen('0 0 480 450', 'Het hart van buiten, van voren gezien. Bovenaan de aorta met haar boog, de longslagader en de bovenste holle ader. Vanuit het begin van de aorta lopen twee rode kransslagaders over de hartspier. Ze vertakken zich. Blauwe kransaders voeren het bloed weer af.' + (opt.verkalk ? ' Eén kransslagader is vernauwd. Het deel van de hartspier daaronder krijgt te weinig zuurstof.' : ''));
+  s += '<defs><radialGradient id="kr-g" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#eba596"/><stop offset=".6" stop-color="#d07c6e"/><stop offset="1" stop-color="#a9574d"/></radialGradient>' +
+    '<linearGradient id="kr-rood" x1="0" x2="1"><stop offset="0" stop-color="#a51c24"/><stop offset=".45" stop-color="#d8404a"/><stop offset="1" stop-color="#a51c24"/></linearGradient>' +
+    '<linearGradient id="kr-blauw" x1="0" x2="1"><stop offset="0" stop-color="#17459a"/><stop offset=".45" stop-color="#3b76d6"/><stop offset="1" stop-color="#17459a"/></linearGradient></defs>';
+  // bovenste holle ader (links in beeld)
+  s += '<path d="M112 20 H150 V150 H112 Z" fill="url(#kr-blauw)" stroke="#0f2f6e" stroke-width="2"/><ellipse cx="131" cy="20" rx="19" ry="6" fill="#0f2f6e"/>';
+  // aorta: komt achter de longslagader vandaan, maakt een boog naar rechts
+  s += '<path d="M196 190 C186 120 190 70 240 52 C290 36 338 60 344 104 L344 120" fill="none" stroke="#7c1218" stroke-width="42" stroke-linecap="butt"/><path d="M196 190 C186 120 190 70 240 52 C290 36 338 60 344 104 L344 120" fill="none" stroke="' + RIJK + '" stroke-width="37"/>' +
+    '<path d="M214 62 V22 M256 46 V14 M298 54 V22" stroke="#7c1218" stroke-width="19"/><path d="M214 62 V22 M256 46 V14 M298 54 V22" stroke="' + RIJK + '" stroke-width="15"/>' +
+    '<path d="M204 150 C198 110 204 80 236 68" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>';
+  // longslagader: vóór de aorta langs, splitst naar links en rechts
+  s += '<path d="M262 196 C262 150 278 126 322 118 L400 110" fill="none" stroke="#0f2f6e" stroke-width="38"/><path d="M262 196 C262 150 278 126 322 118 L400 110" fill="none" stroke="' + ARM + '" stroke-width="33"/><ellipse cx="400" cy="110" rx="6" ry="17" fill="#0f2f6e"/>' +
+    '<path d="M252 170 C256 144 272 128 300 122" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/>';
+  // hartspier, met de twee hartoren bovenaan
+  s += '<path class="spier" d="M150 150 C112 150 84 186 84 238 C84 300 128 360 186 410 C204 426 224 438 238 440 C262 432 322 392 362 330 C392 284 398 226 380 196 C366 172 330 172 300 180 C276 186 254 188 232 184 C206 178 182 150 150 150 Z" fill="url(#kr-g)" stroke="#7c2430" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M150 150 C128 152 110 168 106 190 C128 196 156 190 176 172 C170 160 162 152 150 150 Z" fill="#c9776a" stroke="#7c2430" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="M300 180 C322 174 354 174 372 188 C362 204 336 210 314 204 C306 198 300 190 300 180 Z" fill="#c9776a" stroke="#7c2430" stroke-width="2.5" stroke-linejoin="round"/>';
+  s += '<path class="tekort" d="M290 268 C320 276 348 300 336 334 C322 366 284 372 268 344 C254 318 262 262 290 268 Z" fill="#6f5a5a" opacity="0"/>';
+  // kransaders (blauw) en kransslagaders (rood)
+  s += '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M292 204 C300 250 296 310 262 400" stroke="' + ARM + '" stroke-width="5"/><path d="M176 196 C186 250 204 310 228 372" stroke="' + ARM + '" stroke-width="4"/>' +
+    '<path d="M206 190 C160 196 124 222 116 262 C110 300 134 344 176 388" stroke="' + RIJK + '" stroke-width="7"/>' +
+    '<path d="M132 226 C156 244 168 272 166 304" stroke="' + RIJK + '" stroke-width="4"/>' +
+    '<path class="kslag" d="M258 200 C270 240 274 290 268 340 C264 372 254 400 240 430" stroke="' + RIJK + '" stroke-width="7"/>' +
+    '<path class="ktak" d="M270 252 C296 264 322 284 342 312" stroke="' + RIJK + '" stroke-width="4"/>' +
+    '<path d="M262 208 C300 210 340 216 372 232" stroke="' + RIJK + '" stroke-width="5"/></g>';
+  s += '<circle class="prop" cx="272" cy="262" r="0" fill="#f2d7a6" stroke="#8a5a00" stroke-width="2"/>';
+  s += T(366, 62, 'aorta', 'start', 'k vet') + wijs(362, 66, 332, 80) + T(410, 150, 'long-', 'start', 'k vet') + T(410, 166, 'slagader', 'start', 'k vet') +
+    T(8, 44, 'bovenste', 'start', 'k') + T(8, 60, 'holle ader', 'start', 'k') + wijs(74, 50, 116, 60) +
+    T(8, 300, 'krans-', 'start', 'k vet') + T(8, 316, 'slagader', 'start', 'k vet') + wijs(66, 304, 118, 290) +
+    T(396, 262, 'krans-', 'start', 'k vet') + T(396, 278, 'slagader', 'start', 'k vet') + wijs(392, 266, 346, 222) +
+    T(380, 384, 'kransader', 'start', 'k vet') + wijs(376, 380, 286, 330);
+  s += '<text class="tekort-t k vet" x="112" y="440" text-anchor="middle" opacity="0">te weinig zuurstof</text>';
   s += '</svg>';
   return {svg: s, start: function (root) {
     var svg = q(root, 'svg');
@@ -404,10 +313,16 @@ F.buis = function () {
 };
 
 F.cellen = function () {
-  var s = svgOpen('0 0 600 280', 'Drie bestanddelen naast elkaar. Rode bloedcel: plat en rond met een deuk, geen kern, vervoert zuurstof. Witte bloedcel: groter, met een kern, bestrijdt ziekteverwekkers. Bloedplaatje: klein stukje zonder kern, helpt bij de bloedstolling.');
-  s += rbc(100, 100, 46) + '<ellipse cx="100" cy="190" rx="46" ry="14" fill="#c9302c"/><ellipse cx="100" cy="190" rx="18" ry="6" fill="#e88a84"/>' + T(100, 230, 'rode bloedcel', 'middle', 'vet') + T(100, 250, 'geen kern · zuurstof', 'middle', 'k') + T(100, 172, 'van opzij', 'middle', 'k zacht');
-  s += wbc(300, 110, 58) + T(300, 230, 'witte bloedcel', 'middle', 'vet') + T(300, 250, 'met kern · afweer', 'middle', 'k');
-  s += plaatje(480, 100).replace('rx="4" ry="2.6"', 'rx="14" ry="9"') + plaatje(510, 120).replace('rx="4" ry="2.6"', 'rx="10" ry="7"') + T(495, 230, 'bloedplaatje', 'middle', 'vet') + T(495, 250, 'geen kern · stolling', 'middle', 'k');
+  var s = svgOpen('0 0 600 290', 'Drie bestanddelen naast elkaar. Rode bloedcel: een plat, rond schijfje met in het midden aan beide kanten een kuiltje; geen kern, vervoert zuurstof. Witte bloedcel: groter, met een kern, bestrijdt ziekteverwekkers. Bloedplaatje: klein stukje zonder kern, helpt bij de bloedstolling.');
+  s += '<defs><radialGradient id="cl-top" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#e8554c"/><stop offset=".7" stop-color="#c9302c"/><stop offset="1" stop-color="#a92420"/></radialGradient>' +
+    '<radialGradient id="cl-kuil" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#8e1c1a"/><stop offset=".75" stop-color="#b52a26"/><stop offset="1" stop-color="#c9302c" stop-opacity="0"/></radialGradient></defs>';
+  s += rbc(100, 66, 40) + T(100, 126, 'van boven', 'middle', 'k zacht');
+  // schuin van opzij: een schijfje met dikte, een dikke rand en een kuiltje in het midden
+  s += '<g transform="translate(100 176)"><path d="M-54 0 V12 C-54 30 -30 40 0 40 C30 40 54 30 54 12 V0 Z" fill="#8a1b19"/><ellipse rx="54" ry="24" fill="url(#cl-top)" stroke="#8a1b19" stroke-width="1.5"/>' +
+    '<ellipse cy="2" rx="27" ry="10" fill="url(#cl-kuil)"/><path d="M-42 -8 C-30 -18 -8 -21 12 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g>' + T(100, 234, 'schuin van opzij', 'middle', 'k zacht');
+  s += T(100, 258, 'rode bloedcel', 'middle', 'vet') + T(100, 278, 'geen kern · zuurstof', 'middle', 'k');
+  s += wbc(300, 120, 58) + T(300, 258, 'witte bloedcel', 'middle', 'vet') + T(300, 278, 'met kern · afweer', 'middle', 'k');
+  s += plaatje(480, 110).replace('rx="4" ry="2.6"', 'rx="14" ry="9"') + plaatje(510, 130).replace('rx="4" ry="2.6"', 'rx="10" ry="7"') + T(495, 258, 'bloedplaatje', 'middle', 'vet') + T(495, 278, 'geen kern · stolling', 'middle', 'k');
   s += '</svg>';
   return {svg: s};
 };
@@ -562,38 +477,66 @@ F.transport = function (opt) {
 
 /* ================= LEVER ================= */
 F.lever = function () {
-  var s = svgOpen('0 0 560 380', 'De lever met haar bloedvaten. De leverslagader brengt zuurstofrijk bloed. De poortader brengt bloed met voedingsstoffen uit maag en darmen. De leveraders voeren bloed af naar de onderste holle ader. Onder de lever zit de galblaas.');
-  s += '<path d="M60 120 C80 60 250 40 420 70 C500 85 520 120 470 160 C420 200 330 230 230 240 C140 248 70 220 60 120 Z" fill="#8a3d2a" stroke="#4a1c10" stroke-width="3"/>';
-  s += '<ellipse cx="250" cy="250" rx="26" ry="16" fill="#5f8f3a" stroke="#2f4f1a" stroke-width="2"/>';
-  s += '<path d="M300 20 V330" stroke="' + ARM + '" stroke-width="26"/>';
-  s += '<path d="M300 90 C270 95 240 100 210 110" stroke="' + ARM + '" stroke-width="12" fill="none"/>';
-  s += '<path d="M200 340 C200 290 205 260 215 220" stroke="#5d4f9c" stroke-width="18" fill="none"/>';
-  s += '<path d="M330 340 C330 290 320 260 300 230" stroke="' + RIJK + '" stroke-width="10" fill="none"/>';
-  s += T(318, 18, 'onderste holle ader', 'start', 'k vet') + T(150, 80, 'leverader', 'end', 'k') + wijs(155, 76, 215, 106);
-  s += T(20, 300, 'poortader', 'start', 'k vet') + T(20, 316, 'voedingsstoffen', 'start', 'k') + T(20, 332, 'uit de darmen', 'start', 'k') + wijs(110, 306, 200, 300);
-  s += T(345, 330, 'leverslagader', 'start', 'k vet') + T(345, 346, 'zuurstofrijk bloed', 'start', 'k');
-  s += T(250, 290, 'galblaas', 'middle', 'k') + T(150, 160, 'lever', 'middle', 'vet');
-  s += '<style>.tk text.wit{fill:#fff}</style>';
-  s += '</svg>';
-  return {svg: s.replace(T(150, 160, 'lever', 'middle', 'vet'), '<text x="150" y="160" text-anchor="middle" class="vet" style="fill:#fff">lever</text>')};
+  var s = svgOpen('0 0 560 400', 'De lever met haar bloedvaten, van voren gezien. De lever heeft een grote rechterkwab en een kleinere linkerkwab. De leverslagader brengt zuurstofrijk bloed. De poortader brengt bloed met voedingsstoffen uit maag en darmen. De leveraders voeren bloed af naar de onderste holle ader, die achter de lever langs loopt. Onder de lever zit de galblaas.');
+  s += '<defs><radialGradient id="lv-g" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b6583e"/><stop offset=".6" stop-color="#8f3d2a"/><stop offset="1" stop-color="#6e2b1c"/></radialGradient>' +
+    '<radialGradient id="lv-gal" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8fb85a"/><stop offset="1" stop-color="#4f7a2c"/></radialGradient>' +
+    '<clipPath id="lv-clip"><path d="M40 150 C44 84 120 52 220 52 C300 52 356 62 420 84 C478 104 520 128 516 152 C512 176 470 196 420 214 C380 228 350 236 316 246 C290 262 250 292 196 296 C120 300 52 250 40 150 Z"/></clipPath></defs>';
+  // onderste holle ader: loopt achter de lever langs
+  s += '<path d="M318 14 V384" stroke="' + ARM + '" stroke-width="30" fill="none"/>';
+  // lever: rechterkwab (links in beeld) en linkerkwab
+  s += '<path d="M40 150 C44 84 120 52 220 52 C300 52 356 62 420 84 C478 104 520 128 516 152 C512 176 470 196 420 214 C380 228 350 236 316 246 C290 262 250 292 196 296 C120 300 52 250 40 150 Z" fill="url(#lv-g)" stroke="#4a1c10" stroke-width="3" stroke-linejoin="round"/>';
+  // grens tussen de kwabben en wat glans
+  s += '<path d="M330 60 C322 120 320 180 316 246" fill="none" stroke="#4a1c10" stroke-width="2.5" opacity=".7"/><path d="M90 96 C130 72 190 66 240 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".18"/>';
+  // de holle ader schemert door de lever heen; de leveraders komen erin uit
+  s += '<g clip-path="url(#lv-clip)"><path d="M318 14 V384" stroke="' + ARM + '" stroke-width="30" opacity=".38"/>' +
+    '<path d="M318 96 C280 104 230 116 176 150 M318 110 C290 130 262 160 240 200 M318 100 C356 108 398 124 440 150" fill="none" stroke="' + ARM + '" stroke-width="9" stroke-linecap="round" opacity=".85"/></g>';
+  // galblaas
+  s += '<path d="M214 268 C196 276 188 300 200 316 C212 330 234 326 240 306 C244 292 236 274 228 264 Z" fill="url(#lv-gal)" stroke="#2f4f1a" stroke-width="2.5" stroke-linejoin="round"/>';
+  // poortader en leverslagader komen onderaan de lever binnen
+  s += '<path d="M276 386 C276 340 272 300 262 250 M262 268 C250 240 226 216 196 200 M264 262 C276 236 296 218 318 206" fill="none" stroke="#5d4f9c" stroke-width="15" stroke-linecap="round"/>' +
+    '<path d="M246 386 C246 340 246 300 240 262" fill="none" stroke="' + RIJK + '" stroke-width="8" stroke-linecap="round"/>';
+  s += '<text x="150" y="232" text-anchor="middle" class="vet" style="fill:#fff">lever</text><text x="150" y="250" text-anchor="middle" class="k" style="fill:#fff">rechterkwab</text><text x="420" y="160" text-anchor="middle" class="k" style="fill:#fff">linkerkwab</text>';
+  s += T(340, 26, 'onderste holle ader', 'start', 'k vet') + T(470, 60, 'leveraders', 'start', 'k vet') + wijs(468, 64, 400, 126);
+  s += T(380, 300, 'poortader', 'start', 'k vet') + T(380, 316, 'voedingsstoffen', 'start', 'k') + T(380, 332, 'uit de darmen', 'start', 'k') + wijs(376, 304, 284, 330);
+  s += T(16, 348, 'leverslagader', 'start', 'k vet') + T(16, 364, 'zuurstofrijk bloed', 'start', 'k') + wijs(132, 352, 240, 356);
+  s += T(96, 318, 'galblaas', 'start', 'k vet') + wijs(160, 314, 204, 304);
+  return {svg: s + '</svg>'};
 };
 
 /* ================= NIEREN ================= */
 F.nieren = function () {
-  var s = svgOpen('0 0 560 430', 'De nieren en de urinewegen. Twee nieren liggen links en rechts van de wervelkolom, aan de kant van je rug. Elke nier krijgt bloed via de nierslagader uit de aorta en geeft schoon bloed af via de nierader aan de holle ader. De urine gaat via de urineleiders naar de blaas en via de plasbuis naar buiten.');
-  function nier(x, m) {
-    return '<path d="M' + x + ' 70 C' + (x - 70 * m) + ' 70 ' + (x - 75 * m) + ' 220 ' + x + ' 220 C' + (x + 40 * m) + ' 220 ' + (x + 30 * m) + ' 165 ' + (x + 45 * m) + ' 145 C' + (x + 30 * m) + ' 125 ' + (x + 40 * m) + ' 70 ' + x + ' 70 Z" fill="#8f2e2e" stroke="#4a1010" stroke-width="3"/>';
+  var s = svgOpen('0 0 560 450', 'De nieren en de urinewegen, van voren gezien. Twee boonvormige nieren liggen links en rechts van de wervelkolom, aan de kant van je rug. Elke nier krijgt bloed via de nierslagader uit de aorta en geeft schoon bloed af via de nierader aan de holle ader. In het nierbekken komt de urine samen. De urine gaat via de urineleiders naar de blaas en via de plasbuis naar buiten.');
+  s += '<defs><radialGradient id="nr-g" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#b8503f"/><stop offset=".65" stop-color="#8f2e2e"/><stop offset="1" stop-color="#6a1f22"/></radialGradient>' +
+    '<radialGradient id="nr-bl" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fbf1bd"/><stop offset="1" stop-color="#e3cf78"/></radialGradient></defs>';
+  /* een nier; m = 1: de holle kant wijst naar rechts, m = -1: naar links. (x, y) = midden */
+  function nier(x, y, m) {
+    function X(d) { return (x + d * m).toFixed(1); }
+    return '<path d="M' + X(-8) + ' ' + (y - 84) + ' C' + X(-62) + ' ' + (y - 86) + ' ' + X(-70) + ' ' + (y - 20) + ' ' + X(-62) + ' ' + (y + 26) + ' C' + X(-54) + ' ' + (y + 76) + ' ' + X(-16) + ' ' + (y + 92) + ' ' + X(14) + ' ' + (y + 82) +
+      ' C' + X(42) + ' ' + (y + 72) + ' ' + X(44) + ' ' + (y + 40) + ' ' + X(30) + ' ' + (y + 22) + ' C' + X(22) + ' ' + (y + 10) + ' ' + X(22) + ' ' + (y - 10) + ' ' + X(32) + ' ' + (y - 24) + ' C' + X(48) + ' ' + (y - 48) + ' ' + X(34) + ' ' + (y - 82) + ' ' + X(-8) + ' ' + (y - 84) + ' Z" fill="url(#nr-g)" stroke="#4a1010" stroke-width="3" stroke-linejoin="round"/>' +
+      // nierbekken: hier komt de urine samen
+      '<path d="M' + X(30) + ' ' + (y - 16) + ' C' + X(8) + ' ' + (y - 26) + ' ' + X(-6) + ' ' + (y - 18) + ' ' + X(-10) + ' ' + y + ' C' + X(-6) + ' ' + (y + 20) + ' ' + X(8) + ' ' + (y + 28) + ' ' + X(28) + ' ' + (y + 18) + ' C' + X(22) + ' ' + (y + 8) + ' ' + X(22) + ' ' + (y - 6) + ' ' + X(30) + ' ' + (y - 16) + ' Z" fill="#f0dc8c" stroke="#8a7a30" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M' + X(-44) + ' ' + (y - 52) + ' C' + X(-54) + ' ' + (y - 30) + ' ' + X(-54) + ' ' + (y - 6) + ' ' + X(-50) + ' ' + (y + 14) + '" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".2"/>';
   }
-  s += '<path d="M150 170 C160 250 230 300 250 335 M410 170 C400 250 330 300 310 335" stroke="#e8d27a" stroke-width="8" fill="none"/>';
-  s += nier(150, 1) + nier(410, -1);
-  s += '<path d="M262 10 V260" stroke="' + ARM + '" stroke-width="20"/><path d="M298 10 V260" stroke="' + RIJK + '" stroke-width="18"/>';
-  s += '<path d="M195 130 H262 M365 130 H262" stroke="' + ARM + '" stroke-width="9"/>';
-  s += '<path d="M195 155 H298 M365 155 H298" stroke="' + RIJK + '" stroke-width="9"/>';
-  s += '<ellipse cx="280" cy="360" rx="52" ry="36" fill="#f3e6a6" stroke="#8a7a30" stroke-width="3"/><path d="M280 396 V428" stroke="#e8d27a" stroke-width="8"/>';
-  s += T(110, 60, 'nier', 'middle', 'vet') + T(450, 60, 'nier', 'middle', 'vet') + T(280, 365, 'blaas', 'middle', 'k vet');
-  s += T(16, 300, 'urineleider', 'start', 'k') + wijs(90, 290, 190, 262) + T(345, 422, 'plasbuis', 'start', 'k') + wijs(343, 418, 286, 414);
-  s += T(470, 118, 'nierader', 'start', 'k') + wijs(468, 122, 372, 130) + T(470, 176, 'nierslagader', 'start', 'k') + wijs(468, 170, 372, 155);
-  s += T(250, 22, 'holle ader', 'end', 'k') + T(310, 22, 'aorta', 'start', 'k');
+  var YN = 150, XL = 132, XR = 428;
+  // urineleiders (achter de bloedvaten)
+  s += '<path d="M' + (XL + 22) + ' ' + (YN + 14) + ' C' + (XL + 50) + ' ' + (YN + 60) + ' 232 300 258 348 M' + (XR - 22) + ' ' + (YN + 14) + ' C' + (XR - 50) + ' ' + (YN + 60) + ' 328 300 302 348" fill="none" stroke="#8a7a30" stroke-width="11" stroke-linecap="round"/>' +
+    '<path d="M' + (XL + 22) + ' ' + (YN + 14) + ' C' + (XL + 50) + ' ' + (YN + 60) + ' 232 300 258 348 M' + (XR - 22) + ' ' + (YN + 14) + ' C' + (XR - 50) + ' ' + (YN + 60) + ' 328 300 302 348" fill="none" stroke="#f0dc8c" stroke-width="7" stroke-linecap="round"/>';
+  // aorta met de twee nierslagaders; de rechter loopt achter de holle ader langs
+  s += '<path d="M302 14 V286" stroke="' + RIJK + '" stroke-width="22" fill="none"/>' +
+    '<path d="M302 164 C250 168 200 166 ' + (XL + 22) + ' ' + (YN + 6) + ' M302 164 C340 168 376 164 ' + (XR - 22) + ' ' + (YN + 6) + '" fill="none" stroke="' + RIJK + '" stroke-width="10" stroke-linecap="round"/>';
+  // holle ader met de twee nieraders; de linker loopt vóór de aorta langs
+  s += '<path d="M258 14 V286" stroke="' + ARM + '" stroke-width="24" fill="none"/>' +
+    '<path d="M258 132 C220 130 190 134 ' + (XL + 22) + ' ' + (YN - 8) + ' M258 132 C320 126 380 132 ' + (XR - 22) + ' ' + (YN - 8) + '" fill="none" stroke="' + ARM + '" stroke-width="11" stroke-linecap="round"/>';
+  s += nier(XL, YN, 1) + nier(XR, YN, -1);
+  // blaas en plasbuis
+  s += '<path d="M280 436 V404" stroke="#8a7a30" stroke-width="11" stroke-linecap="round"/><path d="M280 436 V404" stroke="#f0dc8c" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="M280 330 C244 330 222 352 226 378 C230 400 254 412 280 412 C306 412 330 400 334 378 C338 352 316 330 280 330 Z" fill="url(#nr-bl)" stroke="#8a7a30" stroke-width="3"/>';
+  s += T(XL - 30, 50, 'nier', 'middle', 'vet') + T(XR + 30, 50, 'nier', 'middle', 'vet') + T(280, 378, 'blaas', 'middle', 'k vet');
+  s += T(244, 26, 'holle ader', 'end', 'k vet') + T(318, 26, 'aorta', 'start', 'k vet');
+  s += T(16, 270, 'nierbekken', 'start', 'k') + wijs(60, 256, XL + 12, YN + 6);
+  s += T(16, 330, 'urineleider', 'start', 'k') + wijs(92, 322, 214, 286);
+  s += T(380, 436, 'plasbuis', 'start', 'k') + wijs(376, 432, 286, 424);
+  s += T(470, 262, 'nierader', 'start', 'k') + wijs(488, 248, 372, 132) + T(430, 300, 'nierslagader', 'start', 'k') + wijs(456, 286, 366, 166);
   return {svg: s + '</svg>'};
 };
 
@@ -705,42 +648,94 @@ F.grafiek = function (opt) {
 };
 
 /* ================= EHBO ================= */
+/* kaartje met een nummer linksboven; het plaatje komt in het vak van 96 x 84 daaronder */
+function kaart(x, y, w, h, nr) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>' +
+    (nr ? '<circle cx="' + (x + 20) + '" cy="' + (y + 20) + '" r="13" fill="var(--vak)"/><text x="' + (x + 20) + '" y="' + (y + 25) + '" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:15px">' + nr + '</text>' : '');
+}
+var HUID = '#f3cdb4', HUIDLIJN = '#a8735c';
+/* een vinger met een snijwondje, van links naar rechts; (x, y) = midden */
+function vinger(x, y, wond) {
+  return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-46 -15 H24 C36 -15 44 -8 44 0 C44 8 36 15 24 15 H-46 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M27 -12 C36 -11 40 -6 40 0 C40 6 36 11 27 12 C24 5 24 -5 27 -12 Z" fill="#fbe9df" stroke="' + HUIDLIJN + '" stroke-width="1.2"/>' +
+    '<path d="M-22 -14 q3 5 0 9 M-20 14 q-3 -5 0 -9" fill="none" stroke="' + HUIDLIJN + '" stroke-width="1.2" stroke-linecap="round"/>' +
+    (wond === false ? '' : '<path d="M-10 -7 L8 5" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/><path d="M-10 -7 L8 5" stroke="#e86a5e" stroke-width="1.5" stroke-linecap="round"/>') + '</g>';
+}
 F.ehbo4 = function () {
-  var s = svgOpen('0 0 600 250', 'De vier vaste stappen bij een noodsituatie: 1 zorg voor veiligheid, 2 beoordeel het slachtoffer, 3 bel 1-1-2 als het ernstig is, 4 verleen eerste hulp.');
-  var stappen = [['1', 'veiligheid', 'eerst jezelf'], ['2', 'beoordelen', 'kijk, luister, voel, ruik'], ['3', 'bel 1-1-2', 'luidspreker aan'], ['4', 'eerste hulp', 'niet verplaatsen']];
+  var s = svgOpen('0 0 600 214', 'De vier vaste stappen bij een noodsituatie. 1: zorg voor veiligheid, getekend als een gevarendriehoek. 2: beoordeel het slachtoffer, getekend als een oog en een oor. 3: bel 1-1-2 als het ernstig is, getekend als een telefoon met 112 in beeld. 4: verleen eerste hulp, getekend als een groen vlak met een wit kruis.');
+  var stappen = [['veiligheid', 'eerst jezelf'], ['beoordelen', 'kijk, luister, voel, ruik'], ['bel 1-1-2', 'luidspreker aan'], ['eerste hulp', 'niet verplaatsen']];
   stappen.forEach(function (st, i) {
-    var x = 20 + i * 147;
-    s += '<rect x="' + x + '" y="30" width="130" height="150" rx="14" fill="#fff" stroke="var(--ol-line)" stroke-width="2.5"/><circle cx="' + (x + 65) + '" cy="72" r="26" fill="var(--vak)"/>' +
-      '<text x="' + (x + 65) + '" y="81" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:24px">' + st[0] + '</text>' + T(x + 65, 130, st[1], 'middle', 'vet') + T(x + 65, 152, st[2], 'middle', 'k');
-    if (i < 3) s += pijl(x + 132, 105, x + 146, 105, 'var(--ol-ink)', 2);
+    var x = 12 + i * 147, cx = x + 66;
+    s += kaart(x, 14, 132, 192, i + 1);
+    if (i === 0) s += '<path d="M' + cx + ' 40 L' + (cx + 44) + ' 116 H' + (cx - 44) + ' Z" fill="#fff" stroke="#c0262d" stroke-width="9" stroke-linejoin="round"/><path d="M' + cx + ' 66 V94" stroke="#16233b" stroke-width="8" stroke-linecap="round"/><circle cx="' + cx + '" cy="106" r="4.6" fill="#16233b"/>';
+    if (i === 1) s += '<path d="M' + (cx - 46) + ' 66 C' + (cx - 26) + ' 44 ' + (cx + 6) + ' 44 ' + (cx + 26) + ' 66 C' + (cx + 6) + ' 88 ' + (cx - 26) + ' 88 ' + (cx - 46) + ' 66 Z" fill="#fff" stroke="#16233b" stroke-width="3" stroke-linejoin="round"/><circle cx="' + (cx - 10) + '" cy="66" r="13" fill="#5b7fb5"/><circle cx="' + (cx - 10) + '" cy="66" r="6" fill="#16233b"/><circle cx="' + (cx - 14) + '" cy="62" r="2.5" fill="#fff"/>' +
+      '<path d="M' + (cx + 18) + ' 112 C' + (cx + 8) + ' 96 ' + (cx + 20) + ' 82 ' + (cx + 34) + ' 86 C' + (cx + 48) + ' 90 ' + (cx + 48) + ' 106 ' + (cx + 38) + ' 114 C' + (cx + 34) + ' 118 ' + (cx + 34) + ' 124 ' + (cx + 28) + ' 126 C' + (cx + 22) + ' 127 ' + (cx + 19) + ' 122 ' + (cx + 18) + ' 112 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M' + (cx + 24) + ' 104 C' + (cx + 22) + ' 96 ' + (cx + 30) + ' 92 ' + (cx + 36) + ' 97 C' + (cx + 40) + ' 101 ' + (cx + 36) + ' 106 ' + (cx + 32) + ' 110" fill="none" stroke="' + HUIDLIJN + '" stroke-width="2" stroke-linecap="round"/>';
+    if (i === 2) s += '<rect x="' + (cx - 26) + '" y="36" width="52" height="88" rx="9" fill="#16233b"/><rect x="' + (cx - 21) + '" y="46" width="42" height="62" rx="3" fill="#fff"/><text x="' + cx + '" y="84" text-anchor="middle" style="font-weight:700;font-size:20px;fill:#b3261e">112</text><circle cx="' + cx + '" cy="116" r="3.4" fill="#fff"/>' +
+      '<path d="M' + (cx + 34) + ' 64 q8 12 0 24 M' + (cx + 42) + ' 56 q14 20 0 40" fill="none" stroke="var(--vak)" stroke-width="3.5" stroke-linecap="round"/>';
+    if (i === 3) s += '<rect x="' + (cx - 40) + '" y="40" width="80" height="80" rx="12" fill="#17703f"/><path d="M' + cx + ' 54 V106 M' + (cx - 26) + ' 80 H' + (cx + 26) + '" stroke="#fff" stroke-width="16"/>';
+    s += T(cx, 160, st[0], 'middle', 'vet') + T(cx, 182, st[1], 'middle', 'k');
+    if (i < 3) s += pijl(x + 134, 110, x + 146, 110, 'var(--ol-ink)', 2);
   });
   return {svg: s + '</svg>'};
 };
 F.snijwond = function () {
-  var s = svgOpen('0 0 600 240', 'Een kleine snijwond verzorgen: spoel de wond schoon met water, maak de huid rondom schoon met een ontsmettingsmiddel, trek de wondranden naar elkaar toe met hechtstrips, bedek met steriel verband, en neem bij twijfel contact op met de huisarts.');
-  var st = ['spoel met water', 'ontsmet de huid rondom', 'hechtstrips', 'steriel verband', 'twijfel? huisarts'];
+  var s = svgOpen('0 0 600 250', 'Een kleine snijwond verzorgen in vijf stappen. 1: houd de vinger onder de kraan en spoel de wond schoon met water. 2: maak de huid rondom schoon met een ontsmettingsmiddel op een gaasje. 3: trek de wondranden naar elkaar toe met hechtstrips. 4: bedek de wond met steriel verband. 5: neem bij twijfel contact op met de huisarts.');
+  var st = [['spoel met', 'water'], ['ontsmet de', 'huid rondom'], ['hechtstrips', ''], ['steriel', 'verband'], ['twijfel?', 'huisarts']];
   st.forEach(function (t, i) {
-    var x = 12 + i * 118;
-    s += '<rect x="' + x + '" y="20" width="106" height="150" rx="12" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>' +
-      '<ellipse cx="' + (x + 53) + '" cy="80" rx="40" ry="26" fill="#f1d3c2"/><path d="M' + (x + 30) + ' 80 H' + (x + 76) + '" stroke="#c0262d" stroke-width="' + (i < 2 ? 4 : 2) + '"/>';
-    if (i === 0) s += '<path d="M' + (x + 53) + ' 30 v26" stroke="#5aa0e0" stroke-width="4" stroke-dasharray="4 4"/>';
-    if (i === 1) s += '<circle cx="' + (x + 53) + '" cy="80" r="36" fill="none" stroke="#c48a2a" stroke-width="3" stroke-dasharray="4 3"/>';
-    if (i === 2) for (var k = 0; k < 3; k++) s += '<rect x="' + (x + 36 + k * 12) + '" y="64" width="6" height="32" fill="#fff" stroke="#999"/>';
-    if (i === 3) s += '<rect x="' + (x + 18) + '" y="58" width="70" height="44" rx="4" fill="#fff" stroke="#999"/>';
-    if (i === 4) s += '<text x="' + (x + 53) + '" y="88" text-anchor="middle" style="font-size:26px;font-weight:700;fill:var(--ol-hint)">?</text>';
-    s += T(x + 53, 140, (i + 1) + '', 'middle', 'vet') + T(x + 53, 200, t.split(' ').slice(0, 2).join(' '), 'middle', 'k') + T(x + 53, 216, t.split(' ').slice(2).join(' '), 'middle', 'k');
+    var x = 8 + i * 118, cx = x + 56;
+    s += kaart(x, 14, 112, 222, i + 1);
+    if (i === 0) {
+      // kraan met waterstraal
+      s += '<path d="M' + (cx + 34) + ' 40 H' + (cx + 6) + ' C' + (cx - 6) + ' 40 ' + (cx - 10) + ' 48 ' + (cx - 10) + ' 60" fill="none" stroke="#8a94a6" stroke-width="11" stroke-linecap="round"/><path d="M' + (cx + 22) + ' 30 V40 M' + (cx + 12) + ' 30 H' + (cx + 32) + '" stroke="#5c6779" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 14) + ' 62 H' + (cx - 6) + ' L' + (cx - 5) + ' 112 H' + (cx - 15) + ' Z" fill="#7cc0ee" opacity=".85"/><path d="M' + (cx - 24) + ' 124 q-3 6 0 9 M' + (cx + 6) + ' 126 q3 6 0 9 M' + (cx - 10) + ' 132 v8" stroke="#5aa0e0" stroke-width="3" fill="none" stroke-linecap="round"/>' + vinger(cx, 116);
+    }
+    if (i === 1) {
+      // flesje en gaasje
+      s += vinger(cx - 4, 116) + '<rect x="' + (cx + 14) + '" y="52" width="28" height="44" rx="5" fill="#8a5a2b"/><rect x="' + (cx + 21) + '" y="40" width="14" height="14" rx="2" fill="#fff" stroke="#8a94a6" stroke-width="1.5"/><rect x="' + (cx + 17) + '" y="64" width="22" height="20" fill="#fff"/><path d="M' + (cx + 28) + ' 68 v12 M' + (cx + 22) + ' 74 h12" stroke="#b3261e" stroke-width="3"/>' +
+        '<rect x="' + (cx - 40) + '" y="82" width="26" height="22" rx="3" fill="#fff" stroke="#8a94a6" stroke-width="1.5" transform="rotate(-18 ' + (cx - 27) + ' 93)"/><path d="M' + (cx - 36) + ' 90 l18 -6 M' + (cx - 34) + ' 97 l18 -6" stroke="#c9cfdb" stroke-width="1.5"/>' +
+        '<circle cx="' + (cx - 4) + '" cy="116" r="24" fill="none" stroke="#c48a2a" stroke-width="3" stroke-dasharray="5 4"/>';
+    }
+    if (i === 2) {
+      s += vinger(cx, 96);
+      for (var k = 0; k < 3; k++) s += '<rect x="' + (cx - 16 + k * 9) + '" y="80" width="6" height="32" rx="1.5" fill="#fff" stroke="#8a94a6" stroke-width="1.2" transform="rotate(34 ' + (cx - 1) + ' 95)"/>';
+      s += pijl(cx - 34, 62, cx - 12, 82, 'var(--ol-ink)', 2) + pijl(cx + 30, 130, cx + 10, 110, 'var(--ol-ink)', 2);
+    }
+    if (i === 3) {
+      s += vinger(cx, 96, false) + '<path d="M' + (cx - 26) + ' 80 H' + (cx + 10) + ' V112 H' + (cx - 26) + ' Z" fill="#fff" stroke="#8a94a6" stroke-width="1.8" stroke-linejoin="round"/>';
+      for (var m = 0; m < 4; m++) s += '<path d="M' + (cx - 20 + m * 8) + ' 80 l-6 32" stroke="#c9cfdb" stroke-width="1.6"/>';
+      s += '<path d="M' + (cx + 10) + ' 88 l12 -6 l2 10 Z" fill="#fff" stroke="#8a94a6" stroke-width="1.5" stroke-linejoin="round"/>';
+    }
+    if (i === 4) {
+      // stethoscoop
+      s += '<g transform="translate(4 18) scale(.92)" style="transform-origin:' + cx + 'px 80px">' + '<path d="M' + (cx - 24) + ' 40 V70 C' + (cx - 24) + ' 92 ' + (cx + 8) + ' 92 ' + (cx + 8) + ' 70 V40" fill="none" stroke="#16233b" stroke-width="5" stroke-linecap="round"/><circle cx="' + (cx - 24) + '" cy="38" r="5" fill="#16233b"/><circle cx="' + (cx + 8) + '" cy="38" r="5" fill="#16233b"/>' +
+        '<path d="M' + (cx - 8) + ' 88 V104 C' + (cx - 8) + ' 126 ' + (cx + 28) + ' 126 ' + (cx + 28) + ' 104 V96" fill="none" stroke="#16233b" stroke-width="5" stroke-linecap="round"/><circle cx="' + (cx + 28) + '" cy="86" r="11" fill="#fff" stroke="#16233b" stroke-width="5"/><circle cx="' + (cx + 28) + '" cy="86" r="3.5" fill="var(--vak)"/></g>';
+    }
+    s += T(cx, t[1] ? 176 : 186, t[0], 'middle', 'k vet') + T(cx, 196, t[1], 'middle', 'k vet');
   });
   return {svg: s + '</svg>'};
 };
 F.bloedneus = function () {
-  var s = svgOpen('0 0 560 320', 'Bij een bloedneus: ga zitten met je hoofd een beetje naar voren. Knijp je neus dicht net onder het neusbeen, op het zachte deel. Doe dat ongeveer tien minuten. Houd je hoofd niet achterover.');
-  s += '<g transform="rotate(12 220 200)"><path d="M150 60 C230 40 300 70 312 128 L316 150 C326 168 342 190 348 204 C343 212 333 214 324 212 L321 222 C329 228 329 236 321 240 C327 246 325 254 317 258 C321 275 311 292 289 296 C259 300 240 302 228 330 L218 380 H120 L130 300 C90 270 80 220 85 170 C90 110 110 75 150 60 Z" fill="#f1d3c2" stroke="#7c4a3a" stroke-width="3"/>' +
-    '<ellipse cx="270" cy="140" rx="9" ry="6" fill="#fff" stroke="#555"/>' +
-    '</g><path d="M440 190 L352 216 M440 268 L350 244" stroke="#7c4a3a" stroke-width="24" stroke-linecap="round"/><path d="M440 190 L352 216 M440 268 L350 244" stroke="#e8c2ad" stroke-width="19" stroke-linecap="round"/>';
-  s += wijs(420, 128, 350, 228) + T(424, 108, 'knijp hier dicht:', 'start', 'k vet') + T(424, 124, 'het zachte deel,', 'start', 'k') + T(424, 140, 'onder het neusbeen', 'start', 'k');
-  s += pijl(120, 40, 190, 52, 'var(--ol-good)', 3) + T(20, 30, 'hoofd een beetje voorover', 'start', 'k vet');
-  s += T(460, 310, '± 10 minuten', 'middle', 'vet');
-  s += T(20, 300, 'niet achterover!', 'start', 'k vet') + '</svg>';
+  var s = svgOpen('0 0 560 360', 'Bij een bloedneus: ga zitten met je hoofd een beetje naar voren. Knijp je neus dicht met duim en wijsvinger, net onder het neusbeen, op het zachte deel. Doe dat ongeveer tien minuten. Houd je hoofd niet achterover.');
+  // hoofd van opzij, een beetje voorover gebogen
+  s += '<g transform="rotate(14 230 220)">' +
+    '<path d="M170 330 C170 300 178 286 176 270 L250 262 C250 282 262 300 300 312 C330 322 340 345 340 380 H96 C96 340 120 322 170 330 Z" fill="#5b7fb5" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"/>' +                 // schouders
+    '<path d="M176 286 C172 262 176 250 172 232 L246 236 C246 254 252 268 258 278 C236 296 198 298 176 286 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.5" stroke-linejoin="round"/>' +                                                 // nek
+    '<path d="M150 70 C212 44 290 62 304 122 C306 134 306 142 308 150 C314 162 328 180 334 192 C336 198 330 202 320 202 C320 206 321 210 320 214 C324 218 322 224 316 226 C320 232 318 238 312 242 C314 256 306 270 288 274 C262 280 238 276 226 262 C200 262 150 250 130 210 C108 168 112 100 150 70 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.5" stroke-linejoin="round"/>' +   // gezicht
+    '<path d="M150 70 C212 40 296 60 306 126 C286 112 268 108 246 112 C240 138 226 150 210 152 C214 176 206 196 194 206 C176 214 150 236 134 216 C106 168 110 98 150 70 Z" fill="#6b4630" stroke="#3f2819" stroke-width="2.5" stroke-linejoin="round"/>' +                 // haar
+    '<path d="M196 160 C184 150 174 162 180 178 C184 190 194 196 202 190" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.5" stroke-linecap="round"/><path d="M190 168 q-4 8 4 14" fill="none" stroke="' + HUIDLIJN + '" stroke-width="1.6" stroke-linecap="round"/>' +   // oor
+    '<path d="M262 146 q12 -8 26 -2" fill="none" stroke="#3f2819" stroke-width="4" stroke-linecap="round"/><path d="M266 162 q10 -8 20 0" fill="none" stroke="#16233b" stroke-width="3" stroke-linecap="round"/>' +   // wenkbrauw en dicht oog
+    '<path d="M296 232 q10 4 18 0" fill="none" stroke="#8a4a3c" stroke-width="3" stroke-linecap="round"/>' +   // mond
+    '</g>';
+  // hand: duim en wijsvinger knijpen de neus dicht
+  s += '<g transform="translate(-50 -4)" stroke="' + HUIDLIJN + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M548 360 L478 268 C470 256 470 244 480 236 L512 222 C530 218 548 232 556 250 L560 360 Z" fill="' + HUID + '"/>' +                          // handrug en pols
+    '<path d="M486 236 C458 232 420 228 384 222 C372 220 372 204 384 204 C420 204 466 206 498 212 Z" fill="' + HUID + '"/>' +                               // wijsvinger (boven)
+    '<path d="M482 262 C456 262 420 258 392 250 C380 246 382 232 394 232 C420 234 456 238 486 242 Z" fill="' + HUID + '"/>' +                               // duim (onder)
+    '<path d="M500 222 q16 6 22 22 M512 244 q10 6 12 18" fill="none"/></g>';
+  s += T(372, 136, 'knijp hier dicht:', 'start', 'k vet') + T(372, 154, 'het zachte deel,', 'start', 'k') + T(372, 172, 'onder het neusbeen', 'start', 'k') + wijs(384, 178, 346, 214);
+  s += pijl(120, 44, 196, 60, 'var(--ol-good)', 3) + T(16, 34, 'hoofd een beetje voorover', 'start', 'k vet');
+  s += '<circle cx="486" cy="60" r="30" fill="#fff" stroke="var(--ol-ink)" stroke-width="3"/><path d="M486 40 V60 L500 68" fill="none" stroke="var(--ol-ink)" stroke-width="3.5" stroke-linecap="round"/>' + T(486, 112, '± 10 minuten', 'middle', 'vet');
+  s += '<path d="M316 316 l16 16 M332 316 l-16 16" stroke="var(--ol-bad)" stroke-width="4" stroke-linecap="round"/>' + T(342, 330, 'niet achterover!', 'start', 'k vet') + '</svg>';
   return {svg: s};
 };
 
@@ -761,11 +756,39 @@ F.verbanddoos = function () {
   return {svg: s + '</svg>'};
 };
 F.hygiene = function () {
-  var s = svgOpen('0 0 600 200', 'Zo voorkom je dat ziekteverwekkers zich verspreiden: handen wassen, hoesten in je elleboog, papieren zakdoekjes gebruiken en hygiënisch werken als je eten klaarmaakt.');
-  ['handen wassen', 'hoesten in je elleboog', 'papieren zakdoekje', 'schoon werken met eten'].forEach(function (t, i) {
-    var x = 15 + i * 147;
-    s += '<rect x="' + x + '" y="20" width="130" height="160" rx="14" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>' + '<circle cx="' + (x + 65) + '" cy="80" r="34" fill="var(--vak-soft)" stroke="var(--vak)" stroke-width="2"/>' +
-      '<path d="M' + (x + 50) + ' 80 l10 10 l22 -22" stroke="var(--vak)" stroke-width="6" fill="none" stroke-linecap="round"/>' + T(x + 65, 140, t.split(' ').slice(0, 2).join(' '), 'middle', 'k vet') + T(x + 65, 158, t.split(' ').slice(2).join(' '), 'middle', 'k vet');
+  var s = svgOpen('0 0 600 214', 'Zo voorkom je dat ziekteverwekkers zich verspreiden. Handen wassen: handen met zeepbellen onder de kraan. Hoesten in je elleboog: iemand houdt de arm voor de mond. Papieren zakdoekjes gebruiken: een doos met zakdoekjes. Hygiënisch werken als je eten klaarmaakt: een schone snijplank met een mes en groente.');
+  var st = [['handen wassen', ''], ['hoesten in', 'je elleboog'], ['papieren', 'zakdoekje'], ['schoon werken', 'met eten']];
+  st.forEach(function (t, i) {
+    var x = 12 + i * 147, cx = x + 66;
+    s += kaart(x, 14, 132, 192);
+    if (i === 0) {
+      s += '<path d="M' + (cx + 40) + ' 38 H' + (cx + 12) + ' C' + cx + ' 38 ' + (cx - 4) + ' 46 ' + (cx - 4) + ' 58" fill="none" stroke="#8a94a6" stroke-width="11" stroke-linecap="round"/><path d="M' + (cx + 28) + ' 28 V38 M' + (cx + 18) + ' 28 H' + (cx + 38) + '" stroke="#5c6779" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 8) + ' 60 H' + cx + ' L' + (cx + 1) + ' 96 H' + (cx - 9) + ' Z" fill="#7cc0ee" opacity=".85"/>' +
+        // twee handen
+        '<path d="M' + (cx - 46) + ' 124 C' + (cx - 40) + ' 104 ' + (cx - 20) + ' 92 ' + (cx + 2) + ' 94 C' + (cx + 14) + ' 95 ' + (cx + 16) + ' 106 ' + (cx + 6) + ' 110 L' + (cx - 8) + ' 114 C' + (cx - 14) + ' 124 ' + (cx - 24) + ' 132 ' + (cx - 40) + ' 134 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<path d="M' + (cx + 44) + ' 128 C' + (cx + 38) + ' 108 ' + (cx + 20) + ' 98 ' + (cx - 2) + ' 102 C' + (cx - 14) + ' 104 ' + (cx - 14) + ' 116 ' + (cx - 4) + ' 118 L' + (cx + 10) + ' 120 C' + (cx + 16) + ' 130 ' + (cx + 26) + ' 136 ' + (cx + 40) + ' 138 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="' + (cx - 24) + '" cy="84" r="7" fill="#fff" stroke="#7aa3c8" stroke-width="1.8"/><circle cx="' + (cx + 24) + '" cy="88" r="5" fill="#fff" stroke="#7aa3c8" stroke-width="1.8"/><circle cx="' + (cx - 36) + '" cy="98" r="4" fill="#fff" stroke="#7aa3c8" stroke-width="1.8"/><circle cx="' + (cx + 34) + '" cy="104" r="3.4" fill="#fff" stroke="#7aa3c8" stroke-width="1.8"/>';
+    }
+    if (i === 1) {
+      // hoofd van opzij met de arm voor de mond
+      s += '<circle cx="' + (cx - 8) + '" cy="66" r="26" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.2"/><path d="M' + (cx - 34) + ' 62 C' + (cx - 34) + ' 40 ' + (cx - 6) + ' 32 ' + (cx + 12) + ' 46 C' + (cx - 2) + ' 46 ' + (cx - 14) + ' 52 ' + (cx - 18) + ' 66 C' + (cx - 26) + ' 66 ' + (cx - 30) + ' 70 ' + (cx - 32) + ' 76 Z" fill="#6b4630" stroke="#3f2819" stroke-width="2"/>' +
+        '<path d="M' + (cx + 2) + ' 60 q6 -5 12 0" fill="none" stroke="#16233b" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 40) + ' 136 C' + (cx - 40) + ' 108 ' + (cx - 26) + ' 96 ' + (cx - 6) + ' 96 C' + (cx + 8) + ' 96 ' + (cx + 14) + ' 106 ' + (cx + 14) + ' 136 Z" fill="#5b7fb5" stroke="#16233b" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<path d="M' + (cx - 14) + ' 128 L' + (cx + 40) + ' 112 L' + (cx + 22) + ' 66" fill="none" stroke="#16233b" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + (cx - 14) + ' 128 L' + (cx + 40) + ' 112 L' + (cx + 22) + ' 66" fill="none" stroke="#5b7fb5" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + (cx + 20) + '" cy="58" r="10" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.2"/>';
+    }
+    if (i === 2) {
+      s += '<path d="M' + (cx - 44) + ' 84 H' + (cx + 44) + ' V130 H' + (cx - 44) + ' Z" fill="#cfe3f5" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"/><path d="M' + (cx - 44) + ' 84 L' + (cx - 30) + ' 70 H' + (cx + 30) + ' L' + (cx + 44) + ' 84 Z" fill="#a9cdee" stroke="#16233b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="' + cx + '" cy="77" rx="20" ry="4" fill="#16233b"/>' +
+        '<path d="M' + (cx - 16) + ' 77 C' + (cx - 22) + ' 54 ' + (cx - 10) + ' 40 ' + (cx - 2) + ' 34 C' + (cx + 2) + ' 44 ' + (cx + 12) + ' 40 ' + (cx + 20) + ' 46 C' + (cx + 14) + ' 56 ' + (cx + 20) + ' 66 ' + (cx + 16) + ' 77 Z" fill="#fff" stroke="#8a94a6" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M' + (cx - 30) + ' 106 h60 M' + (cx - 30) + ' 116 h40" stroke="#7aa3c8" stroke-width="3" stroke-linecap="round"/>';
+    }
+    if (i === 3) {
+      s += '<rect x="' + (cx - 48) + '" y="70" width="96" height="62" rx="8" fill="#e2c08c" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="' + (cx + 38) + '" cy="80" r="4" fill="#fff" stroke="#8a5a2b" stroke-width="2"/>' +
+        '<path d="M' + (cx - 40) + ' 112 C' + (cx - 20) + ' 96 ' + (cx - 4) + ' 96 ' + (cx + 6) + ' 100 C' + (cx - 6) + ' 112 ' + (cx - 22) + ' 120 ' + (cx - 38) + ' 120 Z" fill="#f08a24" stroke="#a3540c" stroke-width="2" stroke-linejoin="round"/><path d="M' + (cx + 6) + ' 100 l10 -10 M' + (cx + 6) + ' 100 l13 -3 M' + (cx + 6) + ' 100 l4 -13" stroke="#3f8f3f" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 30) + ' 60 L' + (cx + 24) + ' 44 L' + (cx + 30) + ' 54 L' + (cx - 20) + ' 68 Z" fill="#dfe5ee" stroke="#5c6779" stroke-width="2" stroke-linejoin="round"/><path d="M' + (cx + 24) + ' 44 L' + (cx + 46) + ' 38 L' + (cx + 50) + ' 48 L' + (cx + 30) + ' 54 Z" fill="#16233b"/>' +
+        '<path d="M' + (cx - 44) + ' 40 v12 M' + (cx - 50) + ' 46 h12" stroke="var(--vak)" stroke-width="3" stroke-linecap="round"/>';
+    }
+    s += T(cx, t[1] ? 164 : 174, t[0], 'middle', 'k vet') + T(cx, 184, t[1], 'middle', 'k vet');
   });
   return {svg: s + '</svg>'};
 };
@@ -788,17 +811,19 @@ F.verkalking = function () {
 /* ================= HARTSLAG METEN ================= */
 F.pols = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 560 260', 'Een hartslaglijn die beweegt. In rust klopt het hart ongeveer 70 keer per minuut. Na inspanning sneller. Je telt 15 seconden je polsslag en vermenigvuldigt met 4.');
-  s += '<rect x="20" y="20" width="520" height="140" rx="10" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/><path class="ps" fill="none" stroke="var(--rijk)" stroke-width="3"/>';
-  s += '<text class="pt vet" x="280" y="200" text-anchor="middle"></text><text class="pt2 k" x="280" y="228" text-anchor="middle"></text>';
+  var s = svgOpen('0 0 560 270', 'Een hartfilmpje dat beweegt. Bij elke hartslag zie je een kleine bult, een hoge piek en een brede bult. In rust klopt het hart ongeveer 70 keer per minuut. Na inspanning sneller: de pieken staan dan dichter bij elkaar. Je telt 15 seconden je polsslag en vermenigvuldigt met 4.');
+  s += '<rect x="20" y="20" width="520" height="150" rx="10" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>';
+  for (var gx = 60; gx < 540; gx += 40) s += '<path d="M' + gx + ' 21 V169" stroke="var(--ol-line)" stroke-width="1" opacity=".6"/>';
+  for (var gy = 50; gy < 170; gy += 30) s += '<path d="M21 ' + gy + ' H539" stroke="var(--ol-line)" stroke-width="1" opacity=".6"/>';
+  s += '<path class="ps" fill="none" stroke="var(--rijk)" stroke-width="3" stroke-linejoin="round"/>';
+  s += '<text class="pt vet" x="280" y="206" text-anchor="middle"></text><text class="pt2 k" x="280" y="232" text-anchor="middle"></text>' + T(280, 256, 'hoge piek = de kamers trekken samen = één hartslag', 'middle', 'k zacht');
   return {svg: s + '</svg>', start: function (root) {
     var p = q(root, '.ps'), tt = q(root, '.pt'), t2 = q(root, '.pt2');
     return speler(root, function (t) {
       var bpm = t % 16 < 8 ? 72 : 140, per = 60 / bpm, d = '';
-      for (var x = 0; x <= 520; x += 2) {
-        var tt0 = t - (520 - x) / 120, f = ((tt0 % per) + per) % per / per, y = 90;
-        if (f < .04) y = 90 - f / .04 * 50; else if (f < .08) y = 40 + (f - .04) / .04 * 80; else if (f < .11) y = 120 - (f - .08) / .03 * 30;
-        d += (x ? 'L' : 'M') + (20 + x) + ' ' + y.toFixed(1);
+      for (var x = 0; x <= 520; x += 1) {
+        var tt0 = t - (520 - x) / 120, f = ((tt0 % per) + per) % per / per;
+        d += (x ? 'L' : 'M') + (20 + x) + ' ' + (125 - ecg(f) * 78).toFixed(1);
       }
       p.setAttribute('d', d);
       tt.textContent = bpm === 72 ? 'In rust: 72 slagen per minuut' : 'Na 10 kniebuigingen: 140 slagen per minuut';
@@ -813,5 +838,5 @@ function uniek(html) {
   var n = ++teller;
   return html.replace(/ id="([^"]+)"/g, ' id="$1-u' + n + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1-u' + n + ')');
 }
-window.TK = {uniek: uniek, fig: F, speler: speler, opLijn: opLijn, zacht: zacht, MINDER: MINDER, HART_ROUTE: HART_ROUTE};
+window.TK = {uniek: uniek, fig: F, speler: speler, opLijn: opLijn, zacht: zacht, klem: klem, lerp: lerp, ecg: ecg, MINDER: MINDER};
 })();
