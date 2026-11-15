@@ -148,9 +148,10 @@ async function main(){
  // Bouwronde 1a: echte modulekeuze/worker, zichtbare opties, nieuwe versie,
  // nul/sequence en herstel; oude selectie/mastery wordt niet omgezet.
  {const {ctx,pg}=await context(390);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
-  await pg.locator('#module').selectOption('G');assert.equal(await pg.locator('#skill option').count(),9);
+  const moduleIds=Object.values(allSkills).filter(s=>s.module==='G').map(s=>s.id);
+  await pg.locator('#module').selectOption('G');assert.deepEqual(await pg.locator('#skill option').evaluateAll(options=>options.map(o=>o.value)),['all',...moduleIds]);
   await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
-  let state=await saved(pg);assert.equal(state.session.skillIds.length,8);assert.equal(state.session.generatorVersion,generatorVersion);
+  let state=await saved(pg);assert.deepEqual(state.session.skillIds,moduleIds);assert.equal(state.session.generatorVersion,generatorVersion);
   const before=state.session.pending;await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved(pg)).session.pending,before);
   await fill(pg,generate(before));await pg.locator('#next').click();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
   await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
