@@ -248,7 +248,7 @@ window.ONDERDELEN = [
     titel: "Oppervlaktelab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
-    tekst: "Bereken de oppervlakte van rechthoeken, driehoeken, parallellogrammen en andere vierhoeken. Reken ook aan de omtrek en oppervlakte van een cirkel en aan ruimtefiguren.",
+    tekst: "Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Reken ook aan prisma, piramide, cilinder, kegel en bol.",
     plaatje: "img/oppervlaktelab.jpg",
     bestand: "wiskunde/oppervlaktelab.html"
   },
