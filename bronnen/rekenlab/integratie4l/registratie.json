@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "2.10.0",
+  "activeSkillIds": [
+    "a.mul",
+    "a.divide",
+    "a.missing",
+    "a.remainder",
+    "a.context",
+    "a.order",
+    "b.recognize",
+    "b.equivalent",
+    "b.simplify",
+    "b.compare",
+    "b.order",
+    "b.add",
+    "b.subtract",
+    "b.quantity",
+    "c.read",
+    "c.fill",
+    "c.point",
+    "c.formula",
+    "c.graph",
+    "c.interpret",
+    "rk.g.003",
+    "rk.g.004",
+    "rk.g.006",
+    "rk.g.007",
+    "rk.g.008",
+    "rk.g.009",
+    "rk.g.002",
+    "rk.g.005",
+    "rk.g.036",
+    "rk.g.037",
+    "rk.g.038",
+    "rk.g.039",
+    "rk.g.042",
+    "rk.g.040",
+    "rk.g.041",
+    "rk.g.043",
+    "rk.v.001",
+    "rk.v.002",
+    "rk.v.003",
+    "rk.v.004",
+    "rk.v.005",
+    "rk.v.007",
+    "rk.v.009",
+    "rk.v.010",
+    "rk.v.011",
+    "rk.v.012",
+    "rk.v.013",
+    "rk.v.014",
+    "rk.v.015",
+    "rk.v.016",
+    "rk.v.017",
+    "rk.v.018",
+    "rk.m.003",
+    "rk.m.004",
+    "rk.m.005",
+    "rk.m.006",
+    "rk.m.007",
+    "rk.m.021",
+    "rk.v.024",
+    "rk.v.025",
+    "rk.m.010",
+    "rk.g.012",
+    "rk.g.014",
+    "rk.g.022",
+    "rk.g.026",
+    "rk.g.023",
+    "rk.g.033",
+    "rk.g.034",
+    "rk.g.035"
+  ],
+  "newSkillIds": [
+    "rk.g.012",
+    "rk.g.014",
+    "rk.g.022",
+    "rk.g.026",
+    "rk.g.023",
+    "rk.g.033",
+    "rk.g.034",
+    "rk.g.035"
+  ],
+  "skills": {
+    "rk.g.012": {
+      "id": "rk.g.012",
+      "module": "G",
+      "label": "Producten buiten de tafels",
+      "tiers": [
+        "Tientallen maal een cijfer: plaatswaarde koppelen aan tafelproduct.",
+        "Eenheden maal een cijfer met overdracht.",
+        "Twee niet-ronde tweecijferige factoren: distributiviteit over twee deelproducten.",
+        "Interne nul in een factor: lege plaats behouden.",
+        "Drie deelproducten en meerdere overdrachten; geen strategieclaim uit de uitkomst."
+      ],
+      "variants": [
+        "product",
+        "deelproducten"
+      ],
+      "prerequisites": [
+        "a.mul",
+        "rk.g.003"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "product",
+          "deelproducten"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.012:t1": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "product"
+            },
+            "rk.g.012:t2:product": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "product"
+            },
+            "rk.g.012:t2:deelproducten": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "deelproducten"
+            },
+            "rk.g.012:t3:product": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "product"
+            },
+            "rk.g.012:t3:deelproducten": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "deelproducten"
+            },
+            "rk.g.012:t4:product": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "product"
+            },
+            "rk.g.012:t4:deelproducten": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "deelproducten"
+            },
+            "rk.g.012:t5:product": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            },
+            "rk.g.012:t5:deelproducten": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "deelproducten"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.014": {
+      "id": "rk.g.014",
+      "module": "G",
+      "label": "Exact delen buiten de tafels",
+      "tiers": [
+        "Ronde tientallen verdelen met ééncijferige deler.",
+        "Tientaloverschrijding binnen de deelprocedure.",
+        "Nul binnen het quotiënt behouden.",
+        "Tweecijferige deler: passend veelvoud bepalen.",
+        "Eerst een gegeven som of verschil berekenen, daarna exact delen."
+      ],
+      "variants": [
+        "quotiënt",
+        "controle"
+      ],
+      "prerequisites": [
+        "a.divide"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "quotiënt",
+          "controle"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.014:t1": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "quotiënt"
+            },
+            "rk.g.014:t2": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "quotiënt"
+            },
+            "rk.g.014:t3": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "quotiënt"
+            },
+            "rk.g.014:t4": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "quotiënt"
+            },
+            "rk.g.014:t5": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "quotiënt"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.022": {
+      "id": "rk.g.022",
+      "module": "G",
+      "label": "Deelbaarheid en veelvouden",
+      "tiers": [
+        "Delers 2, 5 en 10.",
+        "Delers 3 en 9: som van cijfers kan helpen.",
+        "Delers 4 en 8: eindcijfers bepalen de relatie.",
+        "Samengestelde delers 6 en 12: alle voorwaarden gelden.",
+        "Twee delers apart controleren bij dezelfde waarde; geen enkel criterium vervangen door het andere."
+      ],
+      "variants": [
+        "deelbaar",
+        "volgend-veelvoud"
+      ],
+      "prerequisites": [
+        "a.remainder"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "deelbaar",
+          "volgend-veelvoud"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.022:t1:deelbaar": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "deelbaar"
+            },
+            "rk.g.022:t1:volgend-veelvoud": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "volgend-veelvoud"
+            },
+            "rk.g.022:t2:deelbaar": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "deelbaar"
+            },
+            "rk.g.022:t2:volgend-veelvoud": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "volgend-veelvoud"
+            },
+            "rk.g.022:t3:deelbaar": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "deelbaar"
+            },
+            "rk.g.022:t3:volgend-veelvoud": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "volgend-veelvoud"
+            },
+            "rk.g.022:t4:deelbaar": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "deelbaar"
+            },
+            "rk.g.022:t4:volgend-veelvoud": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "volgend-veelvoud"
+            },
+            "rk.g.022:t5:deelbaar": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "deelbaar"
+            },
+            "rk.g.022:t5:volgend-veelvoud": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "volgend-veelvoud"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.026": {
+      "id": "rk.g.026",
+      "module": "G",
+      "label": "Gemengde en onechte breuken omzetten",
+      "tiers": [
+        "Een geheel en een eenheidsbreuk.",
+        "Meerdere gehelen met een echte breuk.",
+        "Ook exacte gehele uitkomsten en rest nul.",
+        "Een verkleinbare rest vereenvoudigen.",
+        "Negatieve gemengde waarden: teken geldt voor het hele getal."
+      ],
+      "variants": [
+        "naar-breuk",
+        "naar-gemengd"
+      ],
+      "prerequisites": [
+        "b.recognize",
+        "b.simplify"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "naar-breuk",
+          "naar-gemengd"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.026:t1:naar-breuk": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:t1:naar-gemengd": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:t2:naar-breuk": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:t2:naar-gemengd": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:t3:naar-breuk": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:t3:naar-gemengd": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:t4:naar-breuk": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:t4:naar-gemengd": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:t5:naar-breuk": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:t5:naar-gemengd": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:nul:naar-breuk": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:negatief:naar-breuk": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "naar-breuk"
+            },
+            "rk.g.026:nul:naar-gemengd": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:negatief:naar-gemengd": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "naar-gemengd"
+            },
+            "rk.g.026:vereenvoudigen": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "naar-gemengd"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.023": {
+      "id": "rk.g.023",
+      "module": "G",
+      "label": "Gemeenschappelijke delers en veelvouden",
+      "tiers": [
+        "De ene waarde is een veelvoud van de andere.",
+        "Twee waarden met een gedeelde factor zonder volledige deelbaarheid.",
+        "Ook onderling ondeelbare waarden, afgewisseld met gedeelde factoren.",
+        "Drie waarden; combineer alle relaties.",
+        "Context: grootste gelijke groepsgrootte of eerste gezamenlijk terugkeermoment."
+      ],
+      "variants": [
+        "grootste-deler",
+        "kleinste-veelvoud"
+      ],
+      "prerequisites": [
+        "rk.g.022"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "grootste-deler",
+          "kleinste-veelvoud"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.023:t1:grootste-deler": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:t1:kleinste-veelvoud": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "kleinste-veelvoud"
+            },
+            "rk.g.023:t2:grootste-deler": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:t2:kleinste-veelvoud": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "kleinste-veelvoud"
+            },
+            "rk.g.023:t3:grootste-deler": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:t3:kleinste-veelvoud": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "kleinste-veelvoud"
+            },
+            "rk.g.023:t4:grootste-deler": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:t4:kleinste-veelvoud": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "kleinste-veelvoud"
+            },
+            "rk.g.023:t5:grootste-deler": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:t5:kleinste-veelvoud": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "kleinste-veelvoud"
+            },
+            "rk.g.023:coprime:grootste-deler": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "grootste-deler"
+            },
+            "rk.g.023:coprime:kleinste-veelvoud": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "kleinste-veelvoud"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.033": {
+      "id": "rk.g.033",
+      "module": "G",
+      "label": "Een breuk herhaald nemen",
+      "tiers": [
+        "Eenheidsbreuk enkele keren nemen.",
+        "Meerdere delen per herhaling, verkorten mogelijk.",
+        "Onechte breuk als herhaalde waarde, resultaat kan boven één liggen.",
+        "Gemengde waarde herhaald nemen.",
+        "Twee aantallen herhalingen combineren vóór het product."
+      ],
+      "variants": [
+        "product",
+        "herhaling"
+      ],
+      "prerequisites": [
+        "a.mul",
+        "b.recognize"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "product",
+          "herhaling"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.033:t1": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "product"
+            },
+            "rk.g.033:t2": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "product"
+            },
+            "rk.g.033:t3": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "product"
+            },
+            "rk.g.033:t4": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "product"
+            },
+            "rk.g.033:t5": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            },
+            "rk.g.033:nul-herhalingen": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "product"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.034": {
+      "id": "rk.g.034",
+      "module": "G",
+      "label": "Breuken vermenigvuldigen",
+      "tiers": [
+        "Product van twee eenheidsbreuken.",
+        "Twee echte breuken met verschillende tellers.",
+        "Kruislings verkorten mogelijk.",
+        "Onechte en gemengde breukwaarden.",
+        "Getekende breukwaarden; twee negatieve factoren kunnen positief geven."
+      ],
+      "variants": [
+        "product",
+        "ontleden"
+      ],
+      "prerequisites": [
+        "b.equivalent",
+        "rk.g.012",
+        "rk.g.026"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "product",
+          "ontleden"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.034:t1:product": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "product"
+            },
+            "rk.g.034:t1:ontleden": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "ontleden"
+            },
+            "rk.g.034:t2:product": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "product"
+            },
+            "rk.g.034:t2:ontleden": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "ontleden"
+            },
+            "rk.g.034:t3:product": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "product"
+            },
+            "rk.g.034:t3:ontleden": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "ontleden"
+            },
+            "rk.g.034:t4:product": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "product"
+            },
+            "rk.g.034:t4:ontleden": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "ontleden"
+            },
+            "rk.g.034:t5:product": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            },
+            "rk.g.034:t5:ontleden": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "ontleden"
+            },
+            "rk.g.034:nul": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            },
+            "rk.g.034:twee-negatief": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            },
+            "rk.g.034:negatief": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "product"
+            }
+          }
+        }
+      }
+    },
+    "rk.g.035": {
+      "id": "rk.g.035",
+      "module": "G",
+      "label": "Breuken delen",
+      "tiers": [
+        "Hoeveel eenheidsbreuken passen in een breukwaarde; geheel quotiënt.",
+        "Een geheel delen door een echte breuk.",
+        "Echte breuken met een niet-geheel quotiënt.",
+        "Onechte en gemengde waarden delen.",
+        "Getekende breukwaarden; teken en omkeren afzonderlijk onderscheiden."
+      ],
+      "variants": [
+        "quotiënt",
+        "omkeerfactor"
+      ],
+      "prerequisites": [
+        "b.equivalent",
+        "rk.g.026",
+        "rk.g.034"
+      ],
+      "coveragePolicy": {
+        "minContents": 4,
+        "minStructures": 2,
+        "allowedStructures": [
+          "quotiënt",
+          "omkeerfactor"
+        ],
+        "signalPolicy": {
+          "minContents": 2,
+          "maxAgeDays": 7,
+          "requireFreshIssue": true,
+          "signals": {
+            "rk.g.035:t1:quotiënt": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:t1:omkeerfactor": {
+              "minTier": 1,
+              "tier": 1,
+              "variant": "omkeerfactor"
+            },
+            "rk.g.035:t2:quotiënt": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:t2:omkeerfactor": {
+              "minTier": 2,
+              "tier": 2,
+              "variant": "omkeerfactor"
+            },
+            "rk.g.035:t3:quotiënt": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:t3:omkeerfactor": {
+              "minTier": 3,
+              "tier": 3,
+              "variant": "omkeerfactor"
+            },
+            "rk.g.035:t4:quotiënt": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:t4:omkeerfactor": {
+              "minTier": 4,
+              "tier": 4,
+              "variant": "omkeerfactor"
+            },
+            "rk.g.035:t5:quotiënt": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:t5:omkeerfactor": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "omkeerfactor"
+            },
+            "rk.g.035:nul": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:twee-negatief": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "quotiënt"
+            },
+            "rk.g.035:negatief": {
+              "minTier": 5,
+              "tier": 5,
+              "variant": "quotiënt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

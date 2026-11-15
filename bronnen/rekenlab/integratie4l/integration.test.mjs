@@ -77,3 +77,61 @@ test('4L bewijs: hoge antwoorden bewijzen geen lagere handelingen; lage antwoord
  }
 });
 test('4L: bevroren 2.9.0-vraagmodellen en hervatte historische sessies (volledig)',async()=>{await import('./controleer-290.mjs');});
+test('4L tegenvoorbeeldreview: coprime en verse uitgifte zijn afzonderlijk verplicht',()=>{
+ for(const id of arithmeticIds){
+  const policy=arithmeticPolicies[id].signalPolicy;
+  const state={skillId:id,tier:5,history:[],review:{id:'fresh'}};
+  for(const [key,rule]of Object.entries(policy.signals))for(const n of [1,2])state.history.push({questionId:key+n,first:true,primaryEvidenceEligible:true,tier:rule.tier,at:2000,issuedAt:2000,reviewId:'fresh',variant:rule.variant,correct:true,helped:false,contentKey:key+n,coverageKey:rule.variant,coverageSignals:[key]});
+  assert.equal(signalEvidence(state,defaults,2000,2000).complete,true);
+  for(const change of [{issuedAt:1999},{issuedAt:undefined},{issuedAt:2001},{reviewId:null},{reviewId:'old'}])assert.equal(signalEvidence({...state,history:state.history.map(h=>({...h,...change}))},defaults,2000,2000).complete,false);
+  if(id==='rk.g.023')assert.equal(signalEvidence({...state,history:state.history.filter(h=>!h.coverageSignals[0].includes('coprime'))},defaults,2000).complete,false);
+ }
+ // Werkelijke vóór de G3-start uitgegeven, ná de start ingediende vraag.
+ const p=walk(new Practice(),'rk.g.026',160);p.start({skillIds:['rk.g.026'],sessionId:'pre-review',now:2000});const q=p.question();
+ const now=8*86400000;p.submit(q.questionId,answer(generate(q)),now);
+ const s=p.learner.skills[q.skillId];assert.ok(s.review);assert.equal(signalEvidence(s,defaults,now,s.review.startedAt).complete,false);
+ for(const key of generate(q).features.coverageSignals)assert.equal(signalEvidence(s,defaults,now,s.review.startedAt).counts[key],0);
+});
+test('4L: historische lege selectie weigert nieuwe IDs; hints en verbetering geven geen primair bewijs',()=>{
+ for(const id of arithmeticIds){
+  let p=new Practice();p.start({skillIds:[id],sessionId:'hint:'+id,now:1000});const q=p.question();p.hint();assert.equal(p.submit(q.questionId,answer(generate(q)),1001).helped,true);assert.equal(signalEvidence(p.learner.skills[id],defaults,1001).complete,false);
+  const snapshot=p.snapshot();snapshot.session.generatorVersion='2.9.0';snapshot.session.results=[];snapshot.session.pending=null;snapshot.session.status='active';
+  const r=recover(snapshot);assert.ok(r.warning);assert.equal(r.practice.session,null);
+ }
+});
+test('4L tegenvoorbeeldreview: verwisselde productfactoren zijn één inhoud, delen blijft gericht',()=>{
+ const a=generate({skillId:'rk.g.034',tier:1,variant:'product',seed:0}),b=generate({skillId:'rk.g.034',tier:1,variant:'product',seed:6});
+ assert.notEqual(a.prompt,b.prompt);assert.equal(a.features.contentKey,b.features.contentKey);
+ const p=new Practice();p.start({skillIds:[a.skillId],sessionId:'commutative',now:1000});
+ for(const [i,q]of [a,b].entries()){Object.assign(p.session.pending,{tier:1,variant:'product',seed:q.seed});p.internal=null;const pub=p.question();p.submit(pub.questionId,answer(generate(pub)),1000+i);if(i===0)p.next(1001);}
+ assert.equal(signalEvidence(p.learner.skills[a.skillId],defaults,1002).counts['rk.g.034:t1:product'],1);
+});
+test('4L: alle 61 bestaande definities en bewijsregels blijven exact behouden',()=>{
+ const frozen=JSON.parse(readFileSync(new URL('./registry-290.json',import.meta.url)));
+ for(const id of Object.keys(frozen.skills)){assert.deepEqual(skills[id],frozen.skills[id],id);assert.deepEqual(defaults.coveragePolicies[id],frozen.coveragePolicies[id],id);}
+});
+test('4L runtime: vaste-ratiopatroon, overdrachten, inclusieve grens, nul en tekenen',()=>{
+ for(const variant of skills['rk.g.023'].variants){let wins=0;const ratios=new Set();for(let seed=0;seed<60;seed++){
+  const q=generate({skillId:'rk.g.023',tier:2,variant,seed}),ns=[...q.prompt.matchAll(/\d+/g)].map(x=>Number(x[0])).sort((a,b)=>a-b);ratios.add(ns[1]/ns[0]);
+  if(check(q,String(variant==='grootste-deler'?ns[0]/2:ns[1]*2)).correct)wins++;
+ }assert.ok(ratios.size>=4);assert.ok(wins<45);}
+ let boundaries=0;
+ for(let seed=0;seed<60;seed++){
+  const q=generate({skillId:'rk.g.012',tier:5,variant:'deelproducten',seed});let carry=0,count=0;
+  for(const digit of String(q.data.a).split('').reverse().map(Number)){carry=Math.floor((digit*(q.data.b%10)+carry)/10);if(carry)count++;}assert.ok(count>=2);
+  const m=generate({skillId:'rk.g.022',tier:5,variant:'volgend-veelvoud',seed});
+  for(const d of m.data.divisors)if(m.data.n%d===0){const values=answer(m).split(';');assert.equal(Number(values[m.data.divisors.indexOf(d)]),m.data.n);boundaries++;}
+ }
+ assert.ok(boundaries>0);
+ for(const id of ['rk.g.033','rk.g.034','rk.g.035']){
+  const q=generate({skillId:id,tier:id==='rk.g.033'?2:5,variant:skills[id].variants[0],seed:0});assert.equal(check(q,'0/2').correct,true);
+ }
+ const negative=generate({skillId:'rk.g.026',tier:5,variant:'naar-gemengd',seed:0}),raw=answer(negative);assert.ok(raw.startsWith('-1;'));assert.equal(check(negative,raw.replace('-1;','1;')).correct,false);
+});
+test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluitcellen',()=>{
+ const review=JSON.parse(readFileSync(new URL('./bewijsreview.json',import.meta.url)));
+ assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
+ for(const [file,expected]of Object.entries(review.reviewedFileHashes))assert.equal(hash(readFileSync(new URL('../../../'+file,import.meta.url))),expected,file);
+ const matrix=JSON.parse(readFileSync(new URL('./acceptatiematrix.json',import.meta.url)));assert.equal(matrix.cells.length,40);assert.equal(matrix.reviewHash,hash(readFileSync(new URL('./bewijsreview.json',import.meta.url))));
+ for(const cell of matrix.cells){assert.equal(cell.forms.length,2);assert.equal(cell.sourceDecision,'GO');assert.equal(cell.evidenceDecision,'GO');for(const variant of cell.forms.map(f=>f.variant))assert.ok(skills[cell.skillId].variants.includes(variant));}
+});

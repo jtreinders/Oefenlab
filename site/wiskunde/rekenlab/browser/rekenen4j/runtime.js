@@ -17,7 +17,7 @@ export function makeArithmeticQuestion(skillId,tier,variant,seed){
  const coverageSignals=signalsFor(source);
  return {prompt:source.prompt,instruction:source.instruction+' Vul beslissingen in als 1 = ja of 0 = nee.',presentation:'unit-values',
   data:{...source.data,fields,labels:fields.map(f=>f.label),legend:definitions[skillId].label,arithmetic4j:true},
-  features:{contentKey:source.features.contentKey,coverageKey:variant,coverageSignals,primaryEvidenceEligible:true,operations:[skillId==='rk.g.035'?'divide':skillId==='rk.g.026'?'convert':'calculate'],steps:fields.length,strategy:'uitsluitend-expliciet-gevraagde-handelingen',conceptualComplexity:`t${tier}`,contextComplexity:tier===5?1:0},
+  features:{contentKey:skillId==='rk.g.034'?JSON.stringify([skillId,[[source.data.an,source.data.ad],[source.data.bn,source.data.bd]].sort((a,b)=>a[0]-b[0]||a[1]-b[1])]):source.features.contentKey,coverageKey:variant,coverageSignals,primaryEvidenceEligible:true,operations:[skillId==='rk.g.035'?'divide':skillId==='rk.g.026'?'convert':'calculate'],steps:fields.length,strategy:'uitsluitend-expliciet-gevraagde-handelingen',conceptualComplexity:`t${tier}`,contextComplexity:tier===5?1:0},
   answer:{kind:skillId==='rk.g.026'?'composite':'sequence',...(skillId==='rk.g.026'?{parts}:{values:parts.map(f=>f.value)}),hints:source.hints,explanation:source.solution.join(' ')},patterns:[]};
 }
 // Signalen verwijzen alleen naar werkelijk gevraagde handelingen. Context en
@@ -27,6 +27,7 @@ export function signalsFor(q){
  const base=`${id}:t${t}`;
  const same=id==='rk.g.014'||id==='rk.g.033'||id==='rk.g.012'&&t===1;
  const signals=[same?base:base+':'+v];
+ if(id==='rk.g.023'&&t===3){let [a,b]=d.numbers;while(b)[a,b]=[b,a%b];if(a===1)signals.push(`${id}:coprime:${v}`);}
  if(id==='rk.g.026'){
   if(t===3&&d.n%d.d===0)signals.push(`${id}:nul:${v}`);
   if(t===4&&v==='naar-gemengd')signals.push(`${id}:vereenvoudigen`);
@@ -48,11 +49,12 @@ export const arithmeticPolicies=Object.fromEntries(arithmeticRows.map(row=>{
   if(same)add(`${row.id}:t${tier}`,tier,row.variants[0]);
   else for(const variant of row.variants)add(`${row.id}:t${tier}:${variant}`,tier,variant);
  }
+ if(row.id==='rk.g.023')for(const v of row.variants)add(`${row.id}:coprime:${v}`,3,v);
  if(row.id==='rk.g.026'){
   for(const v of row.variants){add(`${row.id}:nul:${v}`,3,v);add(`${row.id}:negatief:${v}`,5,v);}
   add(`${row.id}:vereenvoudigen`,4,'naar-gemengd');
  }
  if(row.id==='rk.g.033')add(`${row.id}:nul-herhalingen`,2,'product');
  if(['rk.g.034','rk.g.035'].includes(row.id))for(const name of ['nul','twee-negatief','negatief'])add(`${row.id}:${name}`,5,row.variants[0]);
- return [row.id,{minContents:4,minStructures:2,allowedStructures:row.variants,signalPolicy:{minContents:2,maxAgeDays:7,signals}}];
+ return [row.id,{minContents:4,minStructures:2,allowedStructures:row.variants,signalPolicy:{minContents:2,maxAgeDays:7,requireFreshIssue:true,signals}}];
 }));

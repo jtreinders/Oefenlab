@@ -1,3 +1,13 @@
+# Rekenlab 4L — kandidaat 69 vaardigheden / 2.10.0
+
+De acht beoordeelde 4J-makers zijn aangesloten op de vrijgegeven 4K-basis.
+Zie [integratie, bewijsreview en acceptatiematrix](integratie4l/LEESMIJ.md).
+De productieacceptatie volgt uit de definitieve PR en volledige Actions-run;
+bron-GO alleen volstaat niet. Historische 2.9.0-opgaven/sessies en de bestaande
+61 definities/policies zijn bevroren behouden. Geen live publicatie.
+
+De onderstaande 4K- en oudere overdrachten beschrijven hun eigen historische versies.
+
 # Rekenlab 4K — integratie van 61 vaardigheden / 2.9.0
 
 De oorspronkelijke browserinstallatiefout op Ubuntu 26.04 is afzonderlijk

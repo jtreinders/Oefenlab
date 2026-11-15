@@ -13,7 +13,7 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {arithmeticIds}=await load('bronnen/rekenlab/integratie4l/runtime.mjs');
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
  let count=0;const errors=[];
- for(const engine of engines){const browser=await {chromium,webkit}[engine].launch();try{
+ async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
   for(const width of [390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390}),pg=await ctx.newPage();
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))errors.push('extern '+r.url());});
@@ -52,6 +52,8 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
    await ctx.close();
   }
  }finally{await browser.close();}}
+ const outcomes=await Promise.allSettled(engines.map(runEngine));
+ for(const [i,result]of outcomes.entries())if(result.status==='rejected')errors.push(engines[i]+': '+result.reason.stack);
  assert.deepEqual(errors,[]);console.log(`PASS 4L runtime: ${count} gevallen, ${engines.join('/')}, 8 vaardigheden × 5 tiers × 2 vormen × 390/1280; centrale corrector/worker/herstel, notatie, toetsenbord, concepten, drie hints, verbeteren en voortgang.`);
 };
 if(require.main===module){
