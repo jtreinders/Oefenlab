@@ -604,9 +604,15 @@ F.antistoffen = function () {
 F.grafiek = function (opt) {
   opt = opt || {};
   var W = 560, H = 300, X0 = 60, Y0 = 250, XW = 470, YH = 210, dagen = opt.dagen || 120;
-  var s = svgOpen('0 0 ' + W + ' ' + (H + 20), opt.alt || 'Grafiek van de hoeveelheid antistof in het bloed tegen de tijd.');
+  var ZY = 374, ZH = 56;   // onder de grafiek, op dezelfde tijdas: hoe ziek je bent (ZY = de nullijn)
+  var s = svgOpen('0 0 ' + W + ' ' + (H + 126), (opt.alt || 'Grafiek van de hoeveelheid antistof in het bloed tegen de tijd.') + ' Onder de grafiek staat op dezelfde tijdas hoe ziek je bent. Wie nog niet beschermd is, wordt na een besmetting ongeveer twee weken ziek. Wie al beschermd is, merkt er bijna niets van.');
   s += '<path d="M' + X0 + ' 30 V' + Y0 + ' H' + (X0 + XW) + '" stroke="var(--ol-ink)" stroke-width="2" fill="none"/>';
-  s += '<text x="18" y="140" transform="rotate(-90 18 140)" text-anchor="middle" class="k">hoeveelheid antistof</text>' + T(X0 + XW / 2, Y0 + 40, 'tijd in dagen', 'middle', 'k');
+  s += '<text x="18" y="140" transform="rotate(-90 18 140)" text-anchor="middle" class="k">hoeveelheid antistof</text>' + T(X0 + XW / 2, ZY + 42, 'tijd in dagen', 'middle', 'k');
+  // strook met de ziekteverschijnselen
+  s += '<rect x="' + X0 + '" y="' + (ZY - ZH - 8) + '" width="' + XW + '" height="' + (ZH + 8) + '" fill="#fff" stroke="var(--ol-line)" stroke-width="1.5"/>' +
+    T(X0, ZY - ZH - 16, 'ziekteverschijnselen', 'start', 'k vet') + T(X0 - 8, ZY - ZH + 6, 'veel', 'end', 'k') + T(X0 - 8, ZY, 'geen', 'end', 'k') +
+    '<path class="gr-ziek" fill="#b3261e" fill-opacity=".22" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>';
+  for (var d2 = 0; d2 <= dagen; d2 += 30) s += '<path d="M' + (X0 + d2 / dagen * XW) + ' ' + ZY + ' v6" stroke="var(--ol-ink)"/>' + T(X0 + d2 / dagen * XW, ZY + 20, d2, 'middle', 'k');
   for (var d = 0; d <= dagen; d += 30) s += '<path d="M' + (X0 + d / dagen * XW) + ' ' + Y0 + ' v6" stroke="var(--ol-ink)"/>' + T(X0 + d / dagen * XW, Y0 + 20, d, 'middle', 'k');
   s += '<path class="gr-lijn" fill="none" stroke="#1f6f8b" stroke-width="4"/><g class="gr-ev"></g><path class="gr-grens" d="M' + X0 + ' ' + (Y0 - YH * .35) + ' H' + (X0 + XW) + '" stroke="var(--ol-soft)" stroke-dasharray="5 5"/>' + T(X0 + XW, Y0 - YH * .35 - 6, 'genoeg om te beschermen', 'end', 'k zacht');
   s += '</svg>';
@@ -633,14 +639,17 @@ F.grafiek = function (opt) {
     return klem(z);
   }
   return {svg: s, niveau: niveau, ziek: ziek, start: function (root) {
-    var lijn = q(root, '.gr-lijn'), evg = q(root, '.gr-ev');
+    var lijn = q(root, '.gr-lijn'), evg = q(root, '.gr-ev'), zk = q(root, '.gr-ziek');
     root._grafiek = function (ev, tot) {
       var d = '';
       for (var t = 0; t <= Math.min(dagen, tot); t += .5) d += (t ? 'L' : 'M') + (X0 + t / dagen * XW).toFixed(1) + ' ' + (Y0 - niveau(ev, t) * YH).toFixed(1) + ' ';
       lijn.setAttribute('d', d);
+      var dz = 'M' + X0 + ' ' + ZY, eind = Math.min(dagen, tot);
+      for (var tz = 0; tz <= eind; tz += .5) dz += ' L' + (X0 + tz / dagen * XW).toFixed(1) + ' ' + (ZY - ziek(ev, tz) * ZH).toFixed(1);
+      zk.setAttribute('d', dz + ' L' + (X0 + eind / dagen * XW).toFixed(1) + ' ' + ZY + ' Z');
       evg.innerHTML = ev.map(function (e, i) {
         var x = X0 + e.t / dagen * XW;
-        return '<path d="M' + x + ' ' + Y0 + ' V40" stroke="' + (e.soort === 'ziek' ? '#b3261e' : '#1f6f8b') + '" stroke-dasharray="3 4"/>' + '<text x="' + x + '" y="' + (32 - (i % 2) * 14) + '" text-anchor="middle" class="k vet">' + (e.label || (e.soort === 'ziek' ? 'besmetting' : 'prik')) + '</text>';
+        return '<path d="M' + x + ' ' + ZY + ' V40" stroke="' + (e.soort === 'ziek' ? '#b3261e' : '#1f6f8b') + '" stroke-dasharray="3 4"/>' + '<text x="' + x + '" y="' + (32 - (i % 2) * 14) + '" text-anchor="middle" class="k vet">' + (e.label || (e.soort === 'ziek' ? 'besmetting' : 'prik')) + '</text>';
       }).join('');
     };
     if (opt.ev) root._grafiek(opt.ev, dagen);
