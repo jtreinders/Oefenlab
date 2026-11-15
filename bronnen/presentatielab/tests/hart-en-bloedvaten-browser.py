@@ -40,13 +40,19 @@ def heart(f):
     f.locator('#h-namen').check()
 
 def surface(p,f,fig,touch):
-    assert f.locator('#vkies').input_value()==str(['driehoek','par','lijst','balk'].index(fig))
-    if fig=='balk':
-        f.locator('[data-plus="l"]').click()
-        f.locator('[data-uit="1"]').click()
-        assert f.locator('[data-uit="1"]').get_attribute('aria-pressed')=='true'
+    vlak=['rechthoek','driehoek','par','trapezium','vlieger','lijst','cirkel','balk']
+    ruimte=['balk','kubus','prisma','piramide','cilinder','kegel','bol']
+    assert f.locator('#vkies').input_value()==str(vlak.index('balk' if fig in ruimte else fig))
+    if fig in ruimte:
+        assert f.locator('#vsoort').input_value()==fig
+        for soort in ruimte:
+            f.locator('#vsoort').select_option(soort)
+            f.locator('[data-plus]').first.click()
+            if soort!='bol':
+                f.locator('[data-uit="1"]').click()
+                assert f.locator('[data-uit="1"]').get_attribute('aria-pressed')=='true'
         return
-    ident={'driehoek':'C','par':'D','lijst':'K'}[fig]
+    ident={'rechthoek':'R','cirkel':'S','driehoek':'C','par':'D','lijst':'K','trapezium':'D','vlieger':'M'}[fig]
     h=f.locator('.handle[data-id="'+ident+'"]')
     before=h.get_attribute('cx'),h.get_attribute('cy')
     h.focus(); h.press('ArrowRight' if fig!='lijst' else 'ArrowLeft')
@@ -57,9 +63,7 @@ def surface(p,f,fig,touch):
     before=h.get_attribute('cx'),h.get_attribute('cy')
     svg=f.locator('svg').first
     scale=svg.evaluate('(s)=>s.getScreenCTM().a')
-    if fig=='lijst': dx,dy=0,0 # K beweegt horizontaal; ga terug naar rechts
-    else: dx,dy=-65*scale,0
-    if fig=='lijst': dx=65*scale
+    dx,dy=(65*scale if fig=='lijst' else -65*scale),0
     if touch:
         cdp=p.context.new_cdp_session(p)
         cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
@@ -133,6 +137,17 @@ try:
           p.locator('#ov').click(); assert p.locator('#ov').get_attribute('aria-expanded')=='true'
           p.keyboard.press('Escape'); assert p.locator('#overzicht').is_hidden()
           p.locator('#stop').click()
+      # De actuele oppervlakte-doelen moeten inhoudelijk bij de labuitleg aansluiten.
+      doelen=p.evaluate("PRESENTATIELAB.reeksen.find(r=>r.id==='oppervlakte').leerdoelen.map(l=>[l.id,l.t])")
+      p.goto(BASE+'/wiskunde/oppervlaktelab.html?tab=uitleg')
+      tekst=p.locator('body').inner_text()
+      andere_tekst={
+        'rechthoek':'Je kunt de oppervlakte van een rechthoek berekenen, ook als je eerst eenheden moet omrekenen.',
+        'stomp':'Je kunt dat ook als de hoogte buiten de driehoek ligt (stomphoekige driehoek).',
+        'cilinder':'Je kunt de oppervlakte van een cilinder, een kegel en een bol berekenen.',
+        'kegelbol':'Je kunt de oppervlakte van een cilinder, een kegel en een bol berekenen.',
+        'gemengd':'Samengestelde figuur'}
+      for id,doel in doelen: assert andere_tekst.get(id,doel) in tekst,doel
       print('presentaties',width,counts,flush=True)
       # Leerstrategie-ingang en vijf groepen; echte links openen de juiste inhoud.
       p.goto(BASE+'/biologie/bloedsomloop/bloedsomlooplab.html')
@@ -219,6 +234,14 @@ try:
     p=c.new_page(); watch(p)
     p.goto(BASE+'/presentatielab/index.html#hart-en-bloedvaten'); p.locator('#start').click(); p.locator('#volgende').click()
     p.goto(BASE+'/biologie/bloedsomloop/bloedsomlooplab.html?tab=vrij&deel=hart&niveau=bb'); heart(p)
+    c.close()
+    c=browser.new_context();p=c.new_page();watch(p)
+    p.add_init_script("localStorage.setItem('bloedsomloop_u_ond','999')")
+    p.goto(BASE+'/biologie/bloedsomloop/bloedsomlooplab.html?tab=uitleg&stap=2')
+    assert p.locator('#tab-uitleg').get_attribute('aria-selected')=='true'
+    assert p.locator('#u-titel').inner_text()
+    p.goto(BASE+'/biologie/bloedsomloop/bloedsomlooplab.html?tab=uitleg&onderwerp=hart&stap=2')
+    assert p.locator('#u-stapnr').inner_text().startswith('Stap 2 ')
     c.close(); browser.close()
   assert not errors, errors
   print('PASS',json.dumps(counts), 'geen console-/paginafouten, 404 of externe verzoeken')

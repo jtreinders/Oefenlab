@@ -1,6 +1,11 @@
 # Presentatielab: Hart en bloedvaten — 15 november 2026
 
 Gestart vanaf actuele main `e8260b89351a885b144febc88e274deceda861b7`.
+Voor oplevering bijgewerkt naar main `8d6c65df`, inclusief de inmiddels
+gemergde Claude-PR’s #490/#491: Oppervlakte heeft nu zestien leerdoelen,
+86 dia’s en tien live-dia’s. Ook die actuele presentatie is gecontroleerd;
+het presentatiebestand en het lab zijn exact gelijk aan main.
+
 Vooraf gecontroleerd: Claude-PR's #56, #464, #484 (hart V3 en toetsfiguren),
 #487 (ziekteverschijnselen), #485/#486 (Oppervlaktelab en presentatie),
 #488 (onderwijsvisie), Codex-PR's #446 (antwoordcontrole) en #460
@@ -62,9 +67,9 @@ node bronnen/toetslab/tests/acceptatie.cjs
 De browsertest gebruikt een lokale HTTP-server en Chromium op 390, 768,
 1280 en 1920 pixels, met minder beweging en touch-emulatie op de twee
 smalle breedtes. Oppervlakte wordt volledig gecontroleerd, inclusief alle
-vier live-figuren; de bestaande presentatie en het lab worden behouden.
-Geslaagd: 720 diaweergaven (inclusief alle niveaus), 208 antwoordonthullingen,
-112 live-labweergaven, 12 sleepcontroles (muis/touch) plus toetsenbord,
+tien live-dia’s en de zeven soorten ruimtefiguren; de bestaande presentatie en het lab worden behouden.
+Geslaagd: 916 diaweergaven (inclusief alle niveaus), 256 antwoordonthullingen,
+136 live-labweergaven, 28 sleepcontroles (muis/touch) plus toetsenbord,
 952 vraagweergaven/beoordelingen (53 BB, 61 Kader, 62 TL en 62 havo per breedte).
 De open vragen tonen het antwoordmodel voor zelfbeoordeling; ze worden niet
 als automatisch inhoudelijk nagekeken geclaimd. De vraagmodellen en figuren
@@ -73,6 +78,12 @@ Geen pagina-/consolefouten, 404's, externe verzoeken of horizontale overloop.
 De vijf leerstrategiegroepen en hun gegenereerde Uitleg-/Oefenen-links zijn
 gecontroleerd, inclusief een hashwijziging binnen een al geopende labpagina.
 Opslagblokkade, verminderde beweging, pauze, A/B/C, hartslag en namen zijn getest.
+Volledig scherm is op 1280/1920 getest. Aanvullende echte invoer controleert
+polsslag (19 fout, 76 goed), longslagader, hemoglobine, zelfbeoordeling van
+een open vraag en inleveren in toetsmodus. De zestien huidige oppervlakte-
+doelen zijn inhoudelijk vergeleken met de labuitleg; de formuleringen zijn
+niet overal letterlijk gelijk (bijvoorbeeld de samengestelde figuur en de
+gegroepeerde doelen voor cilinder/kegel/bol).
 
 Statisch: repositorycontrole (188 HTML), bron-outputcontrole, 10 bouwtests,
 120 taalreferenties/1222 beoordelingsgevallen/1116 filters en de bestaande

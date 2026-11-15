@@ -678,7 +678,7 @@ var onderwerp = urlKeuze.get('onderwerp');
 var ondIndex = U.findIndex(function (o) { return o.id === onderwerp && ondZichtbaar(o); });
 if (ondIndex >= 0) { uOnd = ondIndex; oKeuze = onderwerp; }
 var stapKeuze = Number(urlKeuze.get('stap'));
-if (Number.isInteger(stapKeuze) && stapKeuze > 0) uStap = Math.min(stapKeuze, stappenVan(U[uOnd]).length) - 1;
+if (Number.isInteger(stapKeuze) && stapKeuze > 0 && U[uOnd] && ondZichtbaar(U[uOnd])) uStap = Math.min(stapKeuze, stappenVan(U[uOnd]).length) - 1;
 var deelKeuze = urlKeuze.get('deel');
 if (['kaart', 'hart', 'bloed', 'afweer'].indexOf(deelKeuze) >= 0) vDeel = deelKeuze;
 function tabVanHash() { return {'#oefen': 'oefenen', '#oefenen': 'oefenen', '#uitleg': 'uitleg', '#vrij': 'vrij'}[location.hash]; }
