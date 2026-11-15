@@ -78,8 +78,9 @@ fout, leeg en ongeldig gemaakt. De echte plannerproeven dekken beheersing,
 terugval, verval, verse G3, gemengde selectie, afbreken, hervatten en één historisch
 eerste-beheersingsfeit. De ongewijzigde resultaatontvanger wordt als regressie gebruikt.
 
-`browser-arithmetic.cjs` draait verplicht in de bestaande antwoordsuite:
-320 gevallen (acht vaardigheden × vijf tiers × twee vormen × twee schermmaten ×
+`browser-arithmetic.cjs` draait verplicht verdeeld over twee bestaande suites:
+de eerste vier doelen (.012/.014/.022/.026) in de bedieningssuite, de overige
+vier (.023/.033/.034/.035) in de antwoordsuite. Samen zijn dit alle 320 gevallen (acht vaardigheden × vijf tiers × twee vormen × twee schermmaten ×
 twee engines). Elke cel gebruikt de echte UI, worker en opslag; verwacht antwoord
 uit zichtbaar orakel. Noemer/vereenvoudiging, toetsenbord-Enter, concepten/herladen,
 veldfeedback, drie hints, verbetering met behoud eerste antwoord, voortgang en
@@ -93,3 +94,10 @@ omgeving verleent geen rootinstallatie. De volledige bestaande Actions-route op
 Ubuntu 24.04 levert het vereiste Chromium- en WebKit-bewijs. Geen fysieke Safari-,
 schermlezer-, docent- of leerlingvalidatie geclaimd. Praktijkvalidatie is volgens
 AGENTS.md geen zelfstandige mergeblokkade; zij blijft een vervolgstap.
+
+De eerdere run 43731519290 bewees alle 320 4J-browsergevallen, maar de laatste
+suite bereikte daarna haar tienminutengrens tijdens de bestaande verhoudingstests.
+Daarom zijn uitsluitend de nieuwe gevallen verdeeld over twee bestaande suites.
+Geen geval of assertion is weggelaten en geen workflow of timeout gewijzigd.
+De definitieve run op de actuele branch moet beide delen en alle oude suites
+volledig afronden voordat de productie-PR mag worden gemergd.

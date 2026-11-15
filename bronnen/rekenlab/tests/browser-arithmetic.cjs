@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit']}={}){
+module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit'],part='all'}={}){
  const load=relative=>import(pathToFileURL(path.join(root,relative)));
  const {Practice}=await load('site/wiskunde/rekenlab/session.mjs');
  const {generate}=await load('site/wiskunde/rekenlab/generators.mjs');
@@ -12,6 +12,8 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {skills}=await load('site/wiskunde/rekenlab/skills.mjs');
  const {arithmeticIds}=await load('bronnen/rekenlab/integratie4l/runtime.mjs');
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
+ assert.ok(['all','basis','vervolg'].includes(part));
+ const selectedIds=part==='basis'?arithmeticIds.slice(0,4):part==='vervolg'?arithmeticIds.slice(4):arithmeticIds;
  let count=0;const errors=[];
  async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
   async function runLane(width,ids){
@@ -53,12 +55,12 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
   }
   // Vier onafhankelijke pagina's per engine; dezelfde 320 assertionscenario's.
   // Dit houdt de campagne binnen de bestaande suitegrens zonder gevallen weg te laten.
-  const lanes=await Promise.allSettled([390,1280].flatMap(width=>[0,1].map(parity=>runLane(width,arithmeticIds.filter((_,i)=>i%2===parity)))));
+  const lanes=await Promise.allSettled([390,1280].flatMap(width=>[0,1].map(parity=>runLane(width,selectedIds.filter((_,i)=>i%2===parity)))));
   const rejected=lanes.filter(r=>r.status==='rejected');if(rejected.length)throw new AggregateError(rejected.map(r=>r.reason),rejected.map(r=>r.reason.stack).join('\n'));
  }finally{await browser.close();}}
  const outcomes=await Promise.allSettled(engines.map(runEngine));
  for(const [i,result]of outcomes.entries())if(result.status==='rejected')errors.push(engines[i]+': '+result.reason.stack);
- assert.deepEqual(errors,[]);console.log(`PASS 4L runtime: ${count} gevallen, ${engines.join('/')}, 8 vaardigheden × 5 tiers × 2 vormen × 390/1280; centrale corrector/worker/herstel, notatie, toetsenbord, concepten, drie hints, verbeteren en voortgang.`);
+ assert.deepEqual(errors,[]);assert.equal(count,selectedIds.length*5*2*2*engines.length);console.log(`PASS 4L runtime ${part} [${selectedIds.join(',')}]: ${count} gevallen, ${engines.join('/')}, ${selectedIds.length} vaardigheden × 5 tiers × 2 vormen × 390/1280; centrale corrector/worker/herstel, notatie, toetsenbord, concepten, drie hints, verbeteren en voortgang.`);
 };
 if(require.main===module){
  const {spawn}=require('node:child_process');const server=spawn('python3',['-m','http.server','8098','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
