@@ -449,6 +449,8 @@ function renderResultaat(){
 const FIG=[
   {id:'driehoek',n:'Driehoek'},{id:'par',n:'Parallellogram'},{id:'lijst',n:'Vierhoek inlijsten'},{id:'balk',n:'Balk'}];
 let V=Object.assign({i:0,dr:{ax:2,bx:8,cx:6,cy:4,rh:false},par:{b:5,s:2,h:4,rh:false},lijst:{k:2,l:2,m:5,n:3},balk:{l:6,b:3,h:4,uit:false}},lees('vrij',{}));
+// Deeplink: ?tab=vrij&fig=driehoek|par|lijst|balk opent meteen die figuur (gebruikt door het Presentatielab).
+{const f=FIG.findIndex(x=>x.id===new URLSearchParams(location.search).get('fig'));if(f>=0)V.i=f;}
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
 function vrijScene(){
   const f=FIG[V.i].id;
