@@ -27,6 +27,8 @@ export function learnerText(q){
   form='remainder';instruction='Vul beide vakken in met hele getallen. Blijft er niets over? Vul bij rest 0 in.';
  }else if(a.kind==='fraction'){
   form='fraction';instruction=a.denominator?`Schrijf een breuk met noemer ${a.denominator}. De noemer is het getal onder de breukstreep.`:a.simplified?'Schrijf een breuk als teller/noemer, bijvoorbeeld 3/4. De teller staat boven de breukstreep; de noemer eronder.':'Schrijf een breuk, bijvoorbeeld 3/4. Een heel getal mag ook als dat de uitkomst is.';
+ }else if(a.kind==='composite'){
+  form='composite';instruction=q.instruction||'Vul elk gelabeld veld in volgens de gevraagde notatie.';
  }else if(a.kind==='sequence'){
   form='sequence';instruction='Zet een puntkomma tussen de antwoorden, bijvoorbeeld 2;3;4.';
  }else if(a.kind==='choice'){
