@@ -2,7 +2,7 @@
 """Maakt de beeldbestanden voor de hartdoorsnede in het Bloedsomlooplab.
 
 Bron:   bronnen/bloedsomlooplab/hart-v3/referentie.png  (AI-beeld, door JT gekozen als uitgangspunt)
-Maakt:  site/biologie/bloedsomloop/hart-v3.jpg          het hart zonder ingebakken labels en zonder kleppen
+Maakt:  site/biologie/bloedsomloop/hart-v3.jpg          het hart zonder ingebakken labels en zonder kleppen, op een lichte achtergrond
         site/biologie/bloedsomloop/hart-v3-kleppen.png  de halvemaanvormige kleppen als losse plaatjes (met doorzichtige rand)
         site/biologie/bloedsomloop/bloedsomloop-hart-data.js   maten, plek van de klepslippen en het samentrek-raster
 
@@ -155,7 +155,20 @@ zacht = cv2.GaussianBlur(basis, (0, 0), 3)
 m = cv2.GaussianBlur(weg, (0, 0), 2).astype(float)[:, :, None] / 255
 basis = (basis * (1 - m) + zacht * m).astype(np.uint8)
 
-# ---------- 3. uitsnede ----------
+# ---------- 3. lichte achtergrond en uitsnede ----------
+# het zwart rond het hart wordt de lichte achtergrond van het lab (#fbfcfe); de rand loopt zacht over
+ACHTER = np.array([254, 252, 251], np.float32)   # b, g, r
+dek = cv2.GaussianBlur(cv2.erode(hart, np.ones((3, 3), np.uint8)), (0, 0), 1.3).astype(np.float32)[:, :, None] / 255
+# ook de zwarte openingen tússen de bloedvaten (ingesloten stukjes achtergrond) worden licht
+donker = (schoon.max(axis=2) < 20).astype(np.uint8)
+n2, comp2, stats2, _ = cv2.connectedComponentsWithStats(donker, 8)
+gat = np.zeros((H, W), np.uint8)
+for k in range(1, n2):
+    if stats2[k, cv2.CC_STAT_AREA] > 120:
+        gat[comp2 == k] = 255
+gat = cv2.dilate(gat, np.ones((3, 3), np.uint8))
+dek = dek * (1 - cv2.GaussianBlur(gat, (0, 0), 1.3).astype(np.float32)[:, :, None] / 255)
+basis = (basis.astype(np.float32) * dek + ACHTER * (1 - dek)).astype(np.uint8)
 ys, xs = np.where(hart_ruim > 0)
 X0, Y0, X1, Y1 = max(0, xs.min() - 6), max(0, ys.min() - 6), min(W, xs.max() + 7), min(H, ys.max() + 7)
 cv2.imwrite(os.path.join(UIT, 'hart-v3.jpg'), basis[Y0:Y1, X0:X1], [cv2.IMWRITE_JPEG_QUALITY, 86])

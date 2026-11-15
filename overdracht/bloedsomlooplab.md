@@ -22,7 +22,7 @@ Een oefenlab bij biologie leerjaar 2 (vmbo BB, kader, TL), hoofdstuk 8 *Hart en 
 - Foto's van het lesmodel op school zijn alleen gebruikt als voorbeeld voor eigen tekeningen. Ze staan niet in de site.
 
 ## Hartdoorsnede (14-11-2026)
-- De doorsnede bij **Hart** is een AI-beeld (gemaakt met ChatGPT) dat JT als uitgangspunt koos. Het staat op een donker vlak, met de namen in wit. Dat is een bewuste uitzondering op "altijd licht": alleen dit beeld, niet de pagina.
+- De doorsnede bij **Hart** is een AI-beeld (gemaakt met ChatGPT) dat JT als uitgangspunt koos. Het zwart rond het hart is vervangen door de lichte achtergrond van het lab; de namen staan er in donkere letters bij.
 - JT wilde **eenvoudige hartkleppen**: twee slippen per klep, zonder peesdraden en zonder de spiertjes eronder. Die zijn uit het beeld gehaald; de browser tekent de slippen.
 - Het beeld trekt echt samen (boezems in fase A, kamers in fase B). De drie fasen en hun verdeling zijn dezelfde als voorheen: A 0–0,15 · B 0,15–0,5 · C 0,5–1.
 - Onder het hart loopt een **hartfilmpje** mee. De letters P, QRS en T staan alleen aan bij niveau vwo.

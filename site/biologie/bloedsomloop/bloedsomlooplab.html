@@ -107,26 +107,27 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .pl-nr text{font-weight:700;font-size:15px}
 .plaat .pl-volgt .pl-hit{stroke:rgba(21,128,61,.28)}
 
-/* ---------- hartdoorsnede (bloedsomloop-hart.js): een donker beeld met de namen in wit ---------- */
+/* ---------- hartdoorsnede (bloedsomloop-hart.js) ---------- */
 .hartv3{display:flex;flex-direction:column;gap:8px}
-.hv-beeld{position:relative;background:#000;border-radius:8px;overflow:hidden}
+.hv-beeld{position:relative;background:#fbfcfe;overflow:hidden}
 .hv-beeld::before{content:"";display:block;padding-top:90.741%}
 .hv-canvas{position:absolute;inset:0;width:100%;height:100%}
 .figuur svg.hv-svg{position:absolute;inset:0;width:100%;height:100%}
-.tk.hart text{fill:#fff;font-size:38px;font-weight:700;paint-order:stroke;stroke:#000;stroke-width:7px;stroke-linejoin:round}
+.tk.hart text{fill:var(--ol-ink);font-size:38px;font-weight:700;paint-order:stroke;stroke:#fbfcfe;stroke-width:8px;stroke-linejoin:round}
 .tk.hart.zonder-namen .nm{display:none}
-.tk.hart .wijs-r{fill:none;stroke:#000;stroke-width:8;stroke-linecap:round}
-.tk.hart .wijs-w{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round}
-.tk.hart .wijs-b{fill:#fff;stroke:#000;stroke-width:3}
+.tk.hart .wijs-r{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.tk.hart .wijs-w{fill:none;stroke:var(--ol-ink);stroke-width:3.5;stroke-linecap:round}
+.tk.hart .wijs-b{fill:var(--ol-ink);stroke:#fff;stroke-width:3}
 .tk.hart .zone{fill:transparent;stroke:transparent;stroke-width:7;stroke-linejoin:round;pointer-events:none}
 .tk.hart.klik .zone{pointer-events:all;cursor:pointer}
 .tk.hart .hd:focus{outline:none}
-.tk.hart .hd.hl .zone{stroke:#ffe27a;fill:rgba(255,226,122,.2)}
-.tk.hart.klik .hd:hover .zone{fill:rgba(255,255,255,.12)}
-.tk.hart .hd:focus-visible .zone{stroke:#fff;stroke-dasharray:14 8}
-.tk.hart .hd.gekozen .zone{stroke:#fff;stroke-width:9;fill:rgba(255,255,255,.22)}
-.tk.hart .hd.goed .zone{stroke:#5be08c;stroke-width:10;fill:rgba(91,224,140,.22)}
-.tk.hart .hd.fout .zone{stroke:#ff8f85;stroke-width:10;stroke-dasharray:18 10;fill:rgba(255,143,133,.2)}
+.tk.hart .hd.hl .zone,.tk.hart .hd.gekozen .zone,.tk.hart .hd.goed .zone,.tk.hart .hd.fout .zone,.tk.hart .hd:focus-visible .zone{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+.tk.hart .hd.hl .zone{stroke:var(--ol-ink);fill:rgba(255,226,122,.34)}
+.tk.hart.klik .hd:hover .zone{fill:rgba(255,255,255,.16)}
+.tk.hart .hd:focus-visible .zone{stroke:var(--ol-ink);stroke-dasharray:14 8}
+.tk.hart .hd.gekozen .zone{stroke:var(--ol-ink);stroke-width:9;fill:rgba(255,255,255,.3)}
+.tk.hart .hd.goed .zone{stroke:var(--ol-good);stroke-width:11;fill:rgba(23,112,63,.22)}
+.tk.hart .hd.fout .zone{stroke:var(--ol-bad);stroke-width:11;stroke-dasharray:18 10;fill:rgba(179,38,30,.16)}
 .tk.hart .stromen,.tk.hart .nm,.tk.hart .cel{pointer-events:none}
 .tk.hart .stroom{opacity:0}
 .tk.hart .stroom .rand{fill:none;stroke:#111;stroke-width:15;stroke-linecap:round;opacity:.55}

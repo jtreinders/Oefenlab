@@ -1,4 +1,4 @@
-/* Bloedsomlooplab – de hartdoorsnede (TK.fig.hart).
+/* Bloedsomlooplab – de hartdoorsnede (TK.fig.hart), op een lichte achtergrond.
    Het beeld is hart-v3.jpg: een AI-beeld dat JT als uitgangspunt koos, zonder labels en zonder kleppen
    (gemaakt met bronnen/bloedsomlooplab/maak-hart.py). Deze code tekent dat beeld op een canvas en
    - laat boezems en kamers echt samentrekken (het beeld wordt plaatselijk vervormd);
@@ -175,7 +175,7 @@ F.hart = function (opt) {
     function teken() {
       if (weg || !maat()) return;
       var k = cv.width / VB[2], a = stand.a, v = stand.v, i, j;
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fbfcfe'; ctx.fillRect(0, 0, cv.width, cv.height);
       if (!klaar()) return;
       function X(x) { return (x - VB[0]) * k; } function Y(y) { return (y - VB[1]) * k; }
       ctx.drawImage(beeld, X(D.x0), Y(D.y0), D.w * k, D.h * k);
