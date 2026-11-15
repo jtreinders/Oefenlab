@@ -69,6 +69,7 @@ export function learnerText(q){
  }
  if(d.measurement4e){form=a.kind==='number'?'number':a.kind;instruction=q.instruction;}
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
+ if(d.arithmetic4j){form=a.kind;instruction=q.instruction;}
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};
 }

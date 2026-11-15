@@ -171,6 +171,7 @@ async function main(){
  // De verplichte meetprecisiematrix past bij deze suite, binnen dezelfde tien minuten.
  // Zo blijft de mobiele 4B/4C/4D-keten binnen haar eigen ongewijzigde tijdsbudget.
  await require('./browser-precision.cjs')({base});
+ await require('./browser-arithmetic.cjs')({base});
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});

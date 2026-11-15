@@ -56,3 +56,7 @@ import "../bouwronde4j/tests/model.test.mjs";
 
 // Integratie 4K: dezelfde runtime, historisch cohort en onafhankelijke orakels.
 import '../meetprecisie-integratie/integration.test.mjs';
+
+// 4L: samengesteld contract, bronidentiteit, integratie en bevroren 2.9.0.
+import '../integratie4l/contract.test.mjs';
+import '../integratie4l/integration.test.mjs';

@@ -29,7 +29,7 @@ export function check(q,raw){
  }
  else if(a.kind==='choice'){const s=String(raw).trim();numericCorrect=s===a.value||(/^[+-]?\d+$/.test(a.value)&&/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+$/.test(s)&&numeric(s,a.value));}
  else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));
-  if(q.data?.measurementPrecision)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
+  if(q.data?.measurementPrecision||q.data?.arithmetic4j)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
  }
  else if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
@@ -122,7 +122,7 @@ function diagnose(q,raw,r){
   const messages=fields.map(f=>{const i=a.parts.indexOf(f),part=check({...q,data:{},answer:f,patterns:[]},xs[i]);return `Controleer ${q.data?.fields?.[i]?.label||f.id}. ${part.numericCorrect&&!part.notationCorrect?part.feedback:q.data?.fields?.[i]?.feedback||part.feedback}`;});
   return result('composite-fields',messages.length?messages.join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
  }
- if(q.data?.measurementPrecision){
+ if(q.data?.measurementPrecision||q.data?.arithmetic4j){
   const fields=q.data.fields.filter(f=>!r.components[f.id]);
   return result('measurement-fields',fields.length?fields.map(f=>`Controleer ${f.label}. ${f.feedback}`).join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
  }
