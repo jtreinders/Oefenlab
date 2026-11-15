@@ -277,14 +277,16 @@ F.hart = function (opt) {
       };
     }
     root._hart = api;
+    /* de pauzeknop van de speler komt rechtsonder in het beeld: rechtsboven staat hij op een telefoon over het woord 'aorta' */
+    function knopInBeeld() { var k = root.querySelector('.speel'); if (k && k.parentNode !== doos) doos.appendChild(k); }
     if (opt.cyclus && opt.speel !== false) {
       var fT = 0;
       var sp = TK.speler(root, function (t, dt) { fT = (fT + dt / api.periode()) % 1; api.zetFase(fT); }, {stil: 0});
-      api.speler = sp; return function () { sp.stop(); opruimen(); };
+      api.speler = sp; knopInBeeld(); return function () { sp.stop(); opruimen(); };
     }
     if (opt.route && opt.speel !== false) {
       var sp2 = TK.speler(root, function (t) { api.route((t % 16) / 16); }, {duur: 16, stil: 15.9});
-      return function () { sp2.stop(); opruimen(); };
+      knopInBeeld(); return function () { sp2.stop(); opruimen(); };
     }
     return opruimen;
   }};
