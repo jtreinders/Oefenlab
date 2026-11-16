@@ -78,6 +78,11 @@ if '--git' in sys.argv:
     for pad in paden:
         if 'site/' + pad not in gevolgd: fouten.append('Niet in Git opgenomen: ' + pad)
     print('Ook gecontroleerd: alle catalogusbeelden zijn in Git opgenomen.')
+sys.path.insert(0, str(Path(__file__).parent))
+from media import controleer_media
+aantal_media, mediafouten = controleer_media(SITE)
+fouten += mediafouten
+print(f'{aantal_media} mediaregels (video\'s en draaiers) gecontroleerd.')
 print(f'{len(catalogus)} catalogusregels en {len(paden)} WebP-bestanden gecontroleerd.')
 for f in fouten: print('FOUT', f)
 if fouten: sys.exit(1)

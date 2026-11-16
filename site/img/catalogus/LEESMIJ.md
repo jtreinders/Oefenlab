@@ -195,5 +195,31 @@ en de losse veer hebben nog geen vastgestelde aflezing.
 - Stoffen: zestien genummerde reageerbuizen (`stof-buis-01` t/m `16`). Welke
   stof in welke buis zit, levert JT nog aan; vul daarna onderwerp en bijschrift aan.
 
-Draaireeksen en video's van dezelfde fotosessie staan buiten `site/`, in
-`bronnen/beeldbank-draaireeksen/` en `bronnen/beeldbank-video/`.
+Draaireeksen en video's van dezelfde fotosessie staan in de mediabibliotheek (zie hieronder).
+
+## Video's en draaiers (mediabibliotheek)
+
+`site/media/catalogus.json` beschrijft video's (`soort: "video"`) en draaiers
+(`soort: "draaier"`, 360°-fotoreeksen). De bestanden staan in `site/media/video/`
+(MP4 + stilstaand beginbeeld als WebP) en `site/media/draaiers/<naam>/01.webp …`.
+Dezelfde statussen en goedkeuringsregels als bij de foto's.
+
+Gebruik in een lab, vanuit `site/scheikunde/`:
+
+```html
+<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">
+<div data-media-id="neerslag-cuso4-na3po4" hidden></div>
+<div data-media-id="draaier-teclubrander" hidden></div>
+<script type="module" src="../afbeeldingen/media.js"></script>
+```
+
+Of met `toonMedia(host, { id })` uit `media.js`. Alleen goedgekeurde items worden
+getoond; een fout of ontbrekend item laat de plek leeg.
+
+- **Video:** speelt nooit vanzelf, heeft bediening, geen geluid, een beginbeeld en
+  een bijschrift dat zegt wat je ziet (gekoppeld met `aria-describedby`).
+- **Draaier:** slepen met muis of vinger, of de schuif gebruiken (ook met de
+  pijltjestoetsen). Alleen het eerste beeld laadt meteen; de rest bij de eerste beweging.
+- De beheerpagina `afbeeldingenbibliotheek.html` heeft tabbladen Foto's · Video's · Draaiers.
+- `controles/afbeeldingen/controleer.py` controleert ook de mediacatalogus en
+  `selectie.test.mjs` draait `media.test.mjs` mee.
