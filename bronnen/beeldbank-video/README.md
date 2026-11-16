@@ -25,6 +25,6 @@ dan naar de map van het lab.
   natriumcarbonaat ontstaat toch een groen neerslag. Met calciumchloride is in de
   video geen duidelijk neerslag te zien.
 - Natriumcarbonaat + kopersulfaat staat er twee keer in (opname 1 en 2).
-- Bij de reactiesnelheidsvideo is nog niet vastgelegd welke buis de verpulverde
-  tablet bevat. Leg dat vast vóór gebruik.
-- Status: wacht op controle door JT.
+- Reactiesnelheid: **links de verpulverde tablet, rechts de tablet in stukjes.**
+  Links bruist het hardst en is als eerste klaar (bevestigd door JT).
+- Status: goedgekeurd door JT (16-11-2026).

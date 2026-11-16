@@ -1,7 +1,8 @@
 {
   "beschrijving": "Eigen fotoreeksen van JT (16-11-2026): voorwerp telkens een stukje gedraaid, voor een draaibare weergave (360°). Elke foto is gecentreerd op het voorwerp en op dezelfde uitsnede gebracht.",
   "licentie": "Eigen foto's van Jan Tiemen Reinders",
-  "status": "controle_nodig",
+  "status": "goedgekeurd",
+  "goedkeuring": "JT, 16-11-2026",
   "reeksen": {
     "bekerglas-250ml-duran": {
       "titel": "Bekerglas 250 ml (SCHOTT DURAN)",
@@ -1169,12 +1170,10 @@
     },
     "bekerglas-150ml-duran": {
       "titel": "Bekerglas 150 ml (SCHOTT DURAN)",
-      "aantal": 23,
+      "aantal": 24,
       "breedte": 675,
       "hoogte": 900,
-      "ontbrekend": [
-        "IMG_8680.jpeg"
-      ],
+      "ontbrekend": [],
       "fotos": [
         {
           "bron": "IMG_8666.jpeg",
@@ -1345,6 +1344,18 @@
           "bron_sha256": "1013ee738dcbe1c79a746f9e76c9a03e5361488b461ada233c6dab114a5afa97"
         },
         {
+          "bron": "IMG_8680.jpeg",
+          "uitsnede_px": [
+            244,
+            498,
+            1055,
+            1579
+          ],
+          "matchscore": 0.68,
+          "bestand": "15.webp",
+          "bron_sha256": "f2912041ea6d893683299a7b83d2e49c89a9bcb873df2505fe974c64ae1cf975"
+        },
+        {
           "bron": "IMG_8681.jpeg",
           "uitsnede_px": [
             265,
@@ -1352,8 +1363,8 @@
             1076,
             1574
           ],
-          "matchscore": 0.63,
-          "bestand": "15.webp",
+          "matchscore": 0.69,
+          "bestand": "16.webp",
           "bron_sha256": "1c9189eb761a5a6976a2310bae605ff335c78527a77a526681c41d7ffb8c161a"
         },
         {
@@ -1365,7 +1376,7 @@
             1574
           ],
           "matchscore": 0.69,
-          "bestand": "16.webp",
+          "bestand": "17.webp",
           "bron_sha256": "c67cb0b8774d2c54445b2d7d587eca6821709cd8dea0623fb958942889403b40"
         },
         {
@@ -1377,7 +1388,7 @@
             1558
           ],
           "matchscore": 0.67,
-          "bestand": "17.webp",
+          "bestand": "18.webp",
           "bron_sha256": "d3a960e67828776102aa809497adebe9eff4517b5dad0a49ad3aa10572b7dcae"
         },
         {
@@ -1389,7 +1400,7 @@
             1552
           ],
           "matchscore": 0.69,
-          "bestand": "18.webp",
+          "bestand": "19.webp",
           "bron_sha256": "78452f3f2720b4f516a14eb528ab00f23db1a899336d891de8107deffea7a270"
         },
         {
@@ -1401,7 +1412,7 @@
             1563
           ],
           "matchscore": 0.68,
-          "bestand": "19.webp",
+          "bestand": "20.webp",
           "bron_sha256": "2d1ec4477ed4dbcc1db771dca2e4d4d60f3af0e9e95de2ebf94d755b69222b66"
         },
         {
@@ -1413,7 +1424,7 @@
             1585
           ],
           "matchscore": 0.67,
-          "bestand": "20.webp",
+          "bestand": "21.webp",
           "bron_sha256": "d99945ac2c83a1cec9dace5c61b9ddf64a5d88f841d972441df06025872a7858"
         },
         {
@@ -1425,7 +1436,7 @@
             1574
           ],
           "matchscore": 0.67,
-          "bestand": "21.webp",
+          "bestand": "22.webp",
           "bron_sha256": "c1517d0c689970bde886e2b03dc3086e3ef125b1d45e105d2e302d2861d2d9d7"
         },
         {
@@ -1437,7 +1448,7 @@
             1472
           ],
           "matchscore": 0.7,
-          "bestand": "22.webp",
+          "bestand": "23.webp",
           "bron_sha256": "23320f91e5aec6636c40e8eddd6769439d673e4071263635b6959c2be899c4f9"
         },
         {
@@ -1449,7 +1460,7 @@
             1397
           ],
           "matchscore": 0.68,
-          "bestand": "23.webp",
+          "bestand": "24.webp",
           "bron_sha256": "8cf8fdac6671dbf122ebe97d90cbe06751bef116ff62e71a0cf43e062f0ed3e3"
         }
       ]
