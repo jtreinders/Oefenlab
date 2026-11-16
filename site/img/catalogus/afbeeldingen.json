@@ -6152,7 +6152,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 10 N (groen) zonder last.",
-    "bijschrift": "Veerunster van 10 N (groen) zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 10 N (groen) zonder last. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6177,7 +6177,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 10 N (groen) zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 10 N (groen) zonder last. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 0.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-10n-twee-gewichten",
@@ -6188,7 +6194,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 10 N met twee gewichten van 50 g.",
-    "bijschrift": "Veerunster van 10 N met twee gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 10 N met twee gewichten van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6213,7 +6219,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 10 N met twee gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 10 N met twee gewichten van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 1.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 2 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-10n-vier-gewichten",
@@ -6224,7 +6236,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een veerunster van 10 N met vier gewichten van 50 g.",
-    "bijschrift": "Close-up van een veerunster van 10 N met vier gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Close-up van een veerunster van 10 N met vier gewichten van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6249,7 +6261,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Close-up van een veerunster van 10 N met vier gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Close-up van een veerunster van 10 N met vier gewichten van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 2.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 4 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-zonder-last",
@@ -6260,7 +6278,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 5 N (blauw) zonder last.",
-    "bijschrift": "Veerunster van 5 N (blauw) zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 5 N (blauw) zonder last. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6285,7 +6303,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 5 N (blauw) zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 5 N (blauw) zonder last. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 0.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-zonder-last-close-up",
@@ -6296,7 +6320,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van de schaal van een veerunster van 5 N zonder last.",
-    "bijschrift": "Close-up van de schaal van een veerunster van 5 N zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Close-up van de schaal van een veerunster van 5 N zonder last. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6321,7 +6345,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Close-up van de schaal van een veerunster van 5 N zonder last. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Close-up van de schaal van een veerunster van 5 N zonder last. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 0.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-een-gewicht",
@@ -6332,7 +6362,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 5 N met één gewicht van 50 g.",
-    "bijschrift": "Veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6357,7 +6387,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 0.5,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 1 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-een-gewicht-close-up",
@@ -6368,7 +6404,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een veerunster van 5 N met één gewicht van 50 g.",
-    "bijschrift": "Close-up van een veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Close-up van een veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6393,7 +6429,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Close-up van een veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Close-up van een veerunster van 5 N met één gewicht van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 0.5,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 1 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-twee-gewichten",
@@ -6404,7 +6446,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 5 N met twee gewichten van 50 g.",
-    "bijschrift": "Veerunster van 5 N met twee gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 5 N met twee gewichten van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6429,7 +6471,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 5 N met twee gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 5 N met twee gewichten van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 1.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 2 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-zes-gewichten",
@@ -6440,7 +6488,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Veerunster van 5 N met zes gewichten van 50 g.",
-    "bijschrift": "Veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6465,7 +6513,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 3.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 6 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-zes-gewichten-close-up",
@@ -6476,7 +6530,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een veerunster van 5 N met zes gewichten van 50 g.",
-    "bijschrift": "Close-up van een veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Close-up van een veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -6501,7 +6555,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Close-up van een veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Close-up van een veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
+    "aflezing": {
+      "waarde": 3.0,
+      "eenheid": "N",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026: 6 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
+    }
   },
   {
     "id": "veerunster-5n-schaar",

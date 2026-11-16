@@ -180,6 +180,9 @@ binnen de beperkingen in het bijschrift. `geschikte_labs` en `gebruikt_in` zijn 
 vrijgegeven afbeelding de standaardkeuze. Vraag een eigen foto op met zijn `id`.
 De drie maatcilinderfoto's hebben een veld `aflezing` (7,3, 4,0 en 3,0 ml, marge 0,1 ml),
 vastgesteld door JT. De waarde staat bewust niet in het bijschrift.
+Ook de veerunsterfoto's hebben een `aflezing`: 0,5 N per gewichtje van 50 g
+(marge 0,1 N); volgens JT komt dat overeen met de schaal. De foto's met de schaar
+en de losse veer hebben nog geen vastgestelde aflezing.
 
 - Meten: multimeter, voltmeter, ampèremeter, thermometer, maatcilinder van 10 ml
   met vloeistof, losse veer met liniaal, veerunsters van 5 N en 10 N, doos
