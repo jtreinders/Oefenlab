@@ -10,7 +10,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-mgso4-kalkwater",
       "duur_s": 60.2,
       "waarneming_bij_verwerking": "licht wit troebel",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-na2co3-mgso4.mp4",
@@ -20,7 +20,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-na2co3-mgso4",
       "duur_s": 33.5,
       "waarneming_bij_verwerking": "wit neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-cacl2-feso4.mp4",
@@ -30,7 +30,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-cacl2-feso4",
       "duur_s": 56.3,
       "waarneming_bij_verwerking": "geen duidelijk neerslag te zien",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-cuso4-na3po4.mp4",
@@ -40,7 +40,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-cuso4-na3po4",
       "duur_s": 52.1,
       "waarneming_bij_verwerking": "lichtblauw neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-mgso4-na3po4.mp4",
@@ -50,7 +50,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-mgso4-na3po4",
       "duur_s": 57.4,
       "waarneming_bij_verwerking": "wit neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-cacl2-na3po4.mp4",
@@ -60,7 +60,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-cacl2-na3po4",
       "duur_s": 52.5,
       "waarneming_bij_verwerking": "wit neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-na2co3-cuso4-opname1.mp4",
@@ -70,7 +70,7 @@
       "bijbehorende_foto": "IMG_8822 (niet apart opgenomen; zelfde stoffen als opname 2)",
       "duur_s": 40.7,
       "waarneming_bij_verwerking": "blauwgroen neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-feso4-kalkwater.mp4",
@@ -80,7 +80,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-feso4-kalkwater",
       "duur_s": 69.5,
       "waarneming_bij_verwerking": "donkergroen neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-feso4-na2co3.mp4",
@@ -90,7 +90,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-feso4-na2co3",
       "duur_s": 51.6,
       "waarneming_bij_verwerking": "groenig neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "neerslag-na2co3-cuso4-opname2.mp4",
@@ -100,7 +100,7 @@
       "bijbehorende_foto": "neerslag-uitgangsstoffen-na2co3-cuso4",
       "duur_s": 43.7,
       "waarneming_bij_verwerking": "blauwgroen neerslag",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "bruistablet-twee-buizen-8x-versneld.mp4",
@@ -110,7 +110,7 @@
       "bijbehorende_foto": "bruistablet-twee-buizen",
       "duur_s": 40.3,
       "waarneming_bij_verwerking": "gasbelletjes; aan het eind ligt het beeld een kwartslag gedraaid (telefoon gedraaid)",
-      "status": "controle_nodig"
+      "status": "goedgekeurd"
     },
     {
       "bestand": "reactiesnelheid-stukjes-poeder-8x-versneld.mp4",
@@ -119,8 +119,9 @@
       "bron_sha256": "47a9270a631a698af170136ea7b13b278196f1c3f6e2b088138155ad60f3da78",
       "bijbehorende_foto": "reactiesnelheid-bruistablet-stukjes-poeder",
       "duur_s": 44.2,
-      "waarneming_bij_verwerking": "welke buis welke is, is nog niet vastgelegd",
-      "status": "controle_nodig"
+      "waarneming_bij_verwerking": "links verpulverde tablet: bruist het hardst en is als eerste klaar (helder na ca. 4 minuten echte tijd); rechts tablet in stukjes: nog bezig aan het eind",
+      "status": "goedgekeurd"
     }
-  ]
+  ],
+  "goedkeuring": "JT, 16-11-2026"
 }

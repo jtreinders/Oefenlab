@@ -174,8 +174,10 @@ Ze zijn bijgesneden (hand en lege achtergrond weg) en verkleind tot maximaal
 1280 pixels; verder niet bewerkt. `bronbestand` is de originele `IMG_….jpeg`,
 `bronstatus` is `eigen_foto`, `licentiestatus` is `eigen_werk`.
 
-Alle 66 staan op `controle_nodig`: ze wachten op visuele controle door JT in de
-beheerbrowser. `geschikte_labs` en `gebruikt_in` zijn leeg.
+Alle 66 zijn op 16-11-2026 door JT goedgekeurd ("Keur alles goed"); gebruik ze
+binnen de beperkingen in het bijschrift. `geschikte_labs` en `gebruikt_in` zijn leeg.
+`voorkeur` is -1: bij een algemeen onderwerp (zoals maatcilinder) blijft de bestaande
+vrijgegeven afbeelding de standaardkeuze. Vraag een eigen foto op met zijn `id`.
 
 - Meten: multimeter, voltmeter, ampèremeter, thermometer, maatcilinder van 10 ml
   met vloeistof, losse veer met liniaal, veerunsters van 5 N en 10 N, doos

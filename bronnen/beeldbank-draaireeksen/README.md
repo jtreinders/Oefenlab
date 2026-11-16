@@ -13,7 +13,7 @@ gebruikt. Kopieer een reeks pas naar de map van een app als die app gebouwd word
 | `bekerglas-250ml-vos` | 24 | 675 × 900 |
 | `teclubrander` | 23 | 675 × 900 |
 | `maatcilinder-100ml` | 24 | 450 × 900 |
-| `bekerglas-150ml-duran` | 23 (IMG_8680 ontbreekt) | 675 × 900 |
+| `bekerglas-150ml-duran` | 24 | 675 × 900 |
 | `maatcilinder-10ml` | 24 | 450 × 900 |
 | `erlenmeyer-100ml` | 22 | 675 × 900 |
 
@@ -34,4 +34,4 @@ gebruikt. Kopieer een reeks pas naar de map van een app als die app gebouwd word
   in een draaier kan het voorwerp licht verspringen.
 - Een echt 3D-model (fotogrammetrie) is met deze foto's van doorzichtig glas
   vrijwel zeker niet goed te maken. Een draaier met foto's werkt wel.
-- Status: wacht op visuele controle door JT.
+- Status: goedgekeurd door JT (16-11-2026).
