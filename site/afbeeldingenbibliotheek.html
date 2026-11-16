@@ -13,6 +13,12 @@
 <main class="ol-wrap">
 <h1 class="afbeelding-titel">Afbeeldingenbibliotheek</h1>
 <p>Beheeroverzicht. Ook ongecontroleerde en afgekeurde afbeeldingen zijn hier zichtbaar. Leerlingonderdelen gebruiken alleen goedgekeurde afbeeldingen. Deze pagina heeft geen toegangsbeveiliging.</p>
+<div class="media-tabs" role="tablist" aria-label="Soort beeld">
+<button type="button" role="tab" id="tab-fotos" aria-controls="paneel-fotos" aria-selected="true">Foto's</button>
+<button type="button" role="tab" id="tab-videos" aria-controls="paneel-videos" aria-selected="false" tabindex="-1">Video's</button>
+<button type="button" role="tab" id="tab-draaiers" aria-controls="paneel-draaiers" aria-selected="false" tabindex="-1">Draaiers</button>
+</div>
+<section id="paneel-fotos" role="tabpanel" aria-labelledby="tab-fotos">
 <form class="afbeelding-filters" role="search">
 <label>Zoek op naam, onderwerp of ID<input id="zoek" type="search"></label>
 <label>Categorie<select id="categorie"><option value="">Alle categorieën</option></select></label>
@@ -21,12 +27,24 @@
 </form>
 <p id="melding" role="status">Catalogus laden…</p>
 <div id="overzicht" class="afbeelding-grid"></div>
+</section>
+<section id="paneel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+<p>Video's zonder geluid. Ze spelen nooit vanzelf af.</p>
+<p id="melding-videos" role="status"></p>
+<div id="overzicht-videos" class="afbeelding-grid"></div>
+</section>
+<section id="paneel-draaiers" role="tabpanel" aria-labelledby="tab-draaiers" hidden>
+<p>Fotoreeksen van 360°. Sleep over de foto of gebruik de schuif (ook met de pijltjestoetsen).</p>
+<p id="melding-draaiers" role="status"></p>
+<div id="overzicht-draaiers" class="afbeelding-grid"></div>
+</section>
 <dialog id="voorbeeld" class="afbeelding-dialog" aria-labelledby="voorbeeld-titel">
 <form method="dialog"><button autofocus>Sluiten</button></form>
 <h2 id="voorbeeld-titel"></h2><img id="voorbeeld-img" alt=""><p id="voorbeeld-info"></p>
 </dialog>
 </main>
 <script type="module" src="afbeeldingen/browser.js"></script>
+<script type="module" src="afbeeldingen/media-browser.js"></script>
 <script src="terug.js" defer></script>
 </body>
 </html>

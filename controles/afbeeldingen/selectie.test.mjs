@@ -115,3 +115,4 @@ for(const m of voorbereiding.bestanden){
  assert.equal(lijst.filter(x=>x.bron_sha256===m.bron_sha256).length,1,'Dubbele bronregistratie');
 }
 console.log('Vanaf plant: 32 unieke exacte bestanden, expliciete vrijgave, blokkade bij afkeuring en geen labkoppelingen geslaagd.');
+await import('./media.test.mjs');
