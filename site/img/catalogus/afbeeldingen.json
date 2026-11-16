@@ -5854,7 +5854,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een maatcilinder van 10 ml (schaalverdeling 0,2 ml) met een kleurloze vloeistof en zichtbare meniscus, hoog gevuld.",
-    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -5878,7 +5878,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
+    "aflezing": {
+      "waarde": 7.3,
+      "eenheid": "ml",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026 (7,2 of 7,3; gekozen 7,3)"
+    }
   },
   {
     "id": "maatcilinder-10ml-vloeistof-b",
@@ -5889,7 +5895,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een maatcilinder van 10 ml met vloeistof, ongeveer half gevuld. Iets van boven gefotografeerd.",
-    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -5913,7 +5919,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
+    "aflezing": {
+      "waarde": 4.0,
+      "eenheid": "ml",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026"
+    }
   },
   {
     "id": "maatcilinder-10ml-vloeistof-c",
@@ -5924,7 +5936,7 @@
     "type": "foto",
     "weergave": null,
     "beschrijving": "Close-up van een maatcilinder van 10 ml met weinig vloeistof. Iets van boven gefotografeerd.",
-    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel.",
+    "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -5948,7 +5960,13 @@
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte. De aflezing op de foto is nog niet door de docent vastgesteld; niet gebruiken als antwoordsleutel."
+    "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
+    "aflezing": {
+      "waarde": 3.0,
+      "eenheid": "ml",
+      "marge": 0.1,
+      "bron": "JT, 16-11-2026"
+    }
   },
   {
     "id": "veer-opstelling-liniaal",
