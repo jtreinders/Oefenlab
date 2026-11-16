@@ -165,3 +165,28 @@ op worden gebaseerd. Ooranatomie vraagt eveneens inhoudelijke controle.
 De oorspronkelijke PNG-bronhashes en AI-/licentieclaim zijn als aangeleverde
 herkomstinformatie geregistreerd; ontbrekende PNG's en rechten zijn niet
 onafhankelijk geverifieerd. Er is geen licentie verzonnen of extra vrijgave gedaan.
+
+## Eigen foto's van JT — 16 november 2026
+
+66 eigen foto's van JT staan als `foto` in de bank, onder `img/meten/fotos/`,
+`img/labmateriaal/fotos/`, `img/proefopstellingen/fotos/` en `img/stoffen/fotos/`.
+Ze zijn bijgesneden (hand en lege achtergrond weg) en verkleind tot maximaal
+1280 pixels; verder niet bewerkt. `bronbestand` is de originele `IMG_….jpeg`,
+`bronstatus` is `eigen_foto`, `licentiestatus` is `eigen_werk`.
+
+Alle 66 staan op `controle_nodig`: ze wachten op visuele controle door JT in de
+beheerbrowser. `geschikte_labs` en `gebruikt_in` zijn leeg.
+
+- Meten: multimeter, voltmeter, ampèremeter, thermometer, maatcilinder van 10 ml
+  met vloeistof, losse veer met liniaal, veerunsters van 5 N en 10 N, doos
+  gewichten van 50 g. Bij afleesfoto's staat in het bijschrift dat de aflezing
+  nog niet is vastgesteld; gebruik ze niet als antwoordsleutel.
+- Labmateriaal: meetsnoeren, bouwstenen NTC, LDR en relais, reageerbuisknijper,
+  kroezentang, spuitfles, metalen indampschaaltje, bekerglas van 150 ml.
+- Proefopstellingen: Maagdenburger halve bollen, uitgangsstoffen van negen
+  neerslagreacties, bruistabletproeven.
+- Stoffen: zestien genummerde reageerbuizen (`stof-buis-01` t/m `16`). Welke
+  stof in welke buis zit, levert JT nog aan; vul daarna onderwerp en bijschrift aan.
+
+Draaireeksen en video's van dezelfde fotosessie staan buiten `site/`, in
+`bronnen/beeldbank-draaireeksen/` en `bronnen/beeldbank-video/`.

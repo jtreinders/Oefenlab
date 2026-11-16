@@ -1201,6 +1201,666 @@
       "bronpakket": "oefenlab-afbeeldingen-vanaf-plant.zip",
       "sha256": "6299a9f0f751c87f27c84c2e928b2c685d07b60a8770f0f14cad6bf17319eeb8",
       "webp_sha256": "a71f5ad74fa71921261d90e5ed956fb1092639caa2829fe3f94e5f8d631d4fca"
+    },
+    {
+      "id": "multimeter-met-meetsnoeren",
+      "bestand": "IMG_8898.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "30b3eb60c3cc41ead6e759043e9943cd6e95725f4e9f75b7a9911e54a66fc402",
+      "webp_sha256": "700f0bfc87a03d43f67eabe061f39c0c413c5f18e9cd9a80e49478b5cbfbfd20"
+    },
+    {
+      "id": "multimeter-voorkant",
+      "bestand": "IMG_8893.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "ef77b9853289d5a670fbd203b496ad383466ba320446d6e858894fa9a7950eae",
+      "webp_sha256": "a8de42ea547db028cf43cbf4629a47e4a6f66aa8f59d33ab93cc1dcfde4c21f0"
+    },
+    {
+      "id": "meetsnoeren-rood-zwart",
+      "bestand": "IMG_8896.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "dc750c3bbc9485b023b30afeb17a00befda3e561e8534c5b0f69ae9f5fdd8961",
+      "webp_sha256": "bef813f45d9129fadb0aa433fc522256bf7cdc67ab3894c0fa6d9a85fdb9495b"
+    },
+    {
+      "id": "voltmeter-analoog",
+      "bestand": "IMG_8875.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "21f6a8979b099a52066d333b3cefde46eae4ed340fd3e53310a105ec9e1f8cc9",
+      "webp_sha256": "9b9c4f2c35eede07be5c4d9cfa56b5c6733405ee26362fa0db9b4f8bf27a21ae"
+    },
+    {
+      "id": "amperemeter-analoog",
+      "bestand": "IMG_8872.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "39cc864966d46d0739c535b6c978b702783ffe90452bb2f737ba0250d5564d3d",
+      "webp_sha256": "2fcbc5e49dbe0df10b57baf8a775a9edf8e39e91871ec87e6d0c02969565c158"
+    },
+    {
+      "id": "bouwsteen-ntc",
+      "bestand": "IMG_8886.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "09ba2edf86aa5372cea1517064e27e45259a22521a98330e26ea7e8f5e7f7f10",
+      "webp_sha256": "ea4436d8c38b93dced9df99505d5ce23618cb5ea73a1d752173f584931629bb0"
+    },
+    {
+      "id": "bouwsteen-ldr",
+      "bestand": "IMG_8878.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "93ea007b1f4130196d00334689927977e189fca1c7f70039e30a1529562772d6",
+      "webp_sha256": "00f08e03c3b8b655405f4c99b6baf3c1922c56b617267cde8538bbc5a5ac507b"
+    },
+    {
+      "id": "bouwsteen-relais",
+      "bestand": "IMG_8881.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "a4469e89aa29e9f8361b383a357d9e7fa86c2620e20511d1329d32ba8644bb56",
+      "webp_sha256": "27ecba4c0f518abe5abd8175b8cfc4cab0d74a7ea206760f763ef909e91c522f"
+    },
+    {
+      "id": "maagdenburger-halve-bollen-dicht",
+      "bestand": "IMG_8892.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "278a8d928e081d6290a98a2183513690fc4009f127ff3692963aebd3efd05929",
+      "webp_sha256": "4314e4b9b51db7fe51c22d761df5229e3c390038efc2d730ec6c059f02bf9920"
+    },
+    {
+      "id": "maagdenburger-halve-bollen-open",
+      "bestand": "IMG_8891.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "b5d58ef19e673e97ba465a51592996effa97fb696df8867b71f0ced35e8cc4b2",
+      "webp_sha256": "a16c3bf87bfe858bab2a600485ce160505768f1e9c3dea13c0a99050ff124758"
+    },
+    {
+      "id": "thermometer-vloeistof",
+      "bestand": "IMG_8887.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "2960253443002d371859fe67f5136ca3f79b4ff575aced450baef2f813bd4258",
+      "webp_sha256": "ceb9d5344edc21bfffca753024166fab6c6f67e539cd2c26a0b9016efc6db46d"
+    },
+    {
+      "id": "reageerbuisknijper-foto",
+      "bestand": "IMG_8871.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "8041ae15fbfca7688b338c99490e2b705c0d890c71a3edfc6ec9dafebad60822",
+      "webp_sha256": "60b4410e3ba6ed6b8bd257fe2eee258c163f0ddbe94297d5be367c3d41ec1a1c"
+    },
+    {
+      "id": "kroezentang-dicht",
+      "bestand": "IMG_8867.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "ea09c38f87dadc80217e3582db6dbb98058bf66389f896c28c698b24ad31c744",
+      "webp_sha256": "d27d6550f68c98c4556a329fcf5488133666319531b8db2aaff1a4cfc45ee395"
+    },
+    {
+      "id": "kroezentang-open",
+      "bestand": "IMG_8869.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "ba33da216f53d4f7496d468aaa642d6480ffdfc69d10faedc43225e16c5fe112",
+      "webp_sha256": "55bb534334abd39032fe76e5d28ac6d43f4c71077bfb9db22d53d5ac2561ea7d"
+    },
+    {
+      "id": "spuitfles-foto",
+      "bestand": "IMG_8787.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "4f232a4545b615395d8f53ac10031c3f89d990d69d0d369582aefa2f73b38c06",
+      "webp_sha256": "a09afd13a44a624fcf76928f245deebba72afce07143fc4ea7dbf58fe3ccf0a5"
+    },
+    {
+      "id": "indampschaaltje-metaal-boven",
+      "bestand": "IMG_8785.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "746ca87a3db1f3ef382635aadcc656563a34aaa4d772d8d92a9a48fded1fbee6",
+      "webp_sha256": "bc544244c6c1b1bcc07252c358d13a170265671b3437f65279523d6fac323b17"
+    },
+    {
+      "id": "indampschaaltje-metaal-zij",
+      "bestand": "IMG_8786.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "401c4253dafc7ab3a263985f74cc90af3cb8b184891afcc4b1503e329bcbc226",
+      "webp_sha256": "37fa9f4bb3269ad4bd58deabe4c687add40e88be5cc7b240431d75df57123ea4"
+    },
+    {
+      "id": "bekerglas-150ml-close-up",
+      "bestand": "IMG_8616.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "a48488f7923fb901556c19c43042abc633c6630f017a7a27cfb376a1d1ae4bbc",
+      "webp_sha256": "2a1d529b2f7af5385bb618654d804f9a04706ea8abfae289c57f49d036180c05"
+    },
+    {
+      "id": "bekerglas-150ml-schuin",
+      "bestand": "IMG_8617.jpeg",
+      "categorie": "labmateriaal",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "1ac37aeb5ff8ecc3b5ed36de769f8262b72ddce92e8daf8e57b7c5d876de3ca1",
+      "webp_sha256": "66b28ee0360ac60f9d4d50c838b21158f47f00f3d096b1b79f698e86c90e350b"
+    },
+    {
+      "id": "maatcilinder-10ml-vloeistof-a",
+      "bestand": "IMG_8795.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "0ee5899844b08cc6c94cb22eb658aa23df4286f6c7a8667cf454309e8270c83a",
+      "webp_sha256": "095c5c26a27562456da83e5c5bfa882ddc6831b5547ee0136e4b024fcf16a1bd"
+    },
+    {
+      "id": "maatcilinder-10ml-vloeistof-b",
+      "bestand": "IMG_8793.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "ec0ce48491a76be2a335cc290c4c2314b2bfa2a70df669579f63fde3ef90a623",
+      "webp_sha256": "a1df8e1b1a7c8c084c3dce086c9b98562df3498d357b2e61bb2cc4c4a2b70ecc"
+    },
+    {
+      "id": "maatcilinder-10ml-vloeistof-c",
+      "bestand": "IMG_8792.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "3e6c7287ff44fbcafb2a75b2d1ecb08c584e0cbc76f93d4c4f7719ab228072d8",
+      "webp_sha256": "d3f54188ca5102d6e76271affe6b445ea6d945e94b0abefa6492f77efbe481d2"
+    },
+    {
+      "id": "veer-opstelling-liniaal",
+      "bestand": "IMG_8862.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "3a4b5e0b623a2fb2693b850af22a74f25551df38445336df9e1cb533c4aad544",
+      "webp_sha256": "e5bf0ab55be2d5bdcf3ce1bcfc55db97fdf4c3abd0d6d9a6170be30ddfe344e3"
+    },
+    {
+      "id": "veer-zonder-gewicht",
+      "bestand": "IMG_8861.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "5f466ebf9f5b0109d0925394a869c38c8775f4640032230fec5739e2092f17f4",
+      "webp_sha256": "890fd27ddb2a3b170d906e6de062a7a7f1940b08c97d47b3a0a9ae4b14c61a34"
+    },
+    {
+      "id": "veer-een-gewicht",
+      "bestand": "IMG_8863.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "aa071d7b05b11b2bd708e6d2509acbdea63a3b03face5037be53b8c4d86dbca4",
+      "webp_sha256": "be032960a200065cc05cbd935a2a5f61e79b84f0cf904306a0c23911dc0093c3"
+    },
+    {
+      "id": "veer-twee-gewichten",
+      "bestand": "IMG_8865.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "13f5b9c5afae30c0f408722a8d27f0c4be5d955801905594b885f444514f4955",
+      "webp_sha256": "453ab1bfb78358224abab37ad8b1f1cc28dd5779e78369852c2184d65df24db9"
+    },
+    {
+      "id": "gewichtjes-doos-50g",
+      "bestand": "IMG_8850.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "976b3e296be8a560dc8131a15a839bf4780ff7d1e3239a4c25e23b6e0f724582",
+      "webp_sha256": "1534064b83e951969ba30539a31ed40cb8e221849bd818cd383c0ddf39661c96"
+    },
+    {
+      "id": "veerunster-10n-zonder-last",
+      "bestand": "IMG_8853.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "33c6c33df48721ae398db6d40461a997e58720556a9fd1e3a1cc713c690e97af",
+      "webp_sha256": "e764aa7b6b090ecd63977fa2ef7f0f3244df11ad2ec5eb6c861e2d29dcc04dd0"
+    },
+    {
+      "id": "veerunster-10n-twee-gewichten",
+      "bestand": "IMG_8855.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "4e8d748be58d78bc00f2020448b921849d49c56e00ec3a6e8599a3e163dbed45",
+      "webp_sha256": "33fd987fd301f6dbee361511df89a2a4c8bcf8c756b5924990131907e0700fa6"
+    },
+    {
+      "id": "veerunster-10n-vier-gewichten",
+      "bestand": "IMG_8858.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "3fa227dc57740b98ecd4e0d6acebcb80c45573bb44c21efc002489e0f51199c1",
+      "webp_sha256": "e40cff4d517638f28c117791655524270a79cd90150c7ecce6f67380bcf98586"
+    },
+    {
+      "id": "veerunster-5n-zonder-last",
+      "bestand": "IMG_8836.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "6c80f8fdc2ae301d918268cd579865b94872f1b5d29150a871a7b5d4d79fc434",
+      "webp_sha256": "5c33b2e86417de6c649509b3582100320011eaf2cb90ee73393d8d96e49a5d59"
+    },
+    {
+      "id": "veerunster-5n-zonder-last-close-up",
+      "bestand": "IMG_8837.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "b503c2396a817ee2d7e217269acb0a1da686f736630d5de8f3b0655aa9007132",
+      "webp_sha256": "b98d679228c1791243866dcd021518339afe1816e8e3500ae6e8b2f6e8238790"
+    },
+    {
+      "id": "veerunster-5n-een-gewicht",
+      "bestand": "IMG_8838.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "8499b5329517b9baa819655de7e0d8f249b28d55fc6d94bb27958d9a346d844e",
+      "webp_sha256": "16e9ac708b5d9b3c712078673282142a3b92cc8b902e3a0cd821fe3ed0654e5a"
+    },
+    {
+      "id": "veerunster-5n-een-gewicht-close-up",
+      "bestand": "IMG_8839.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "30a9875e6dc5713fec5f8519a8eecb570e20f5fb1cafd6eb59b821ef0b57cedb",
+      "webp_sha256": "95ee9f8767987350d2f2542e03ef3c1dbd8b76ab3319d37623be392816920640"
+    },
+    {
+      "id": "veerunster-5n-twee-gewichten",
+      "bestand": "IMG_8847.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "c5fd42cddfc6518205b22bd22d033e77542dcbace05a6aac99b530559b009e14",
+      "webp_sha256": "de75b2afb22524d0e5d27448ac63548f5767f9877cfa485cdc2641286d736731"
+    },
+    {
+      "id": "veerunster-5n-zes-gewichten",
+      "bestand": "IMG_8849.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "dc12a4b854fa7b051c7e000a00b23882de5c0f92d3680bcd6ed4699824926c03",
+      "webp_sha256": "20cf1120561f8beaa96fbbdd1f7650271d0285898abcfbaf66163ea790000b43"
+    },
+    {
+      "id": "veerunster-5n-zes-gewichten-close-up",
+      "bestand": "IMG_8848.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "dced4ee0f7b9e20c5efae2c1096e63124005775465eac27f17e2891bbe8968ca",
+      "webp_sha256": "7d284050c2eabb32d4cd0e4d14255077a089e39f820a9140801852f19f8624a3"
+    },
+    {
+      "id": "veerunster-5n-schaar",
+      "bestand": "IMG_8852.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "6eb8b905c263b60f06a1d82d6f2edff12a0f8356eb34c0f595d19f0606e1f573",
+      "webp_sha256": "938a0b031f4d6ef4b64447605125812372a8284be5d73dd7a1f76cb861464b57"
+    },
+    {
+      "id": "veerunster-5n-schaar-close-up",
+      "bestand": "IMG_8851.jpeg",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "345e3018d92f38c0e8a4230105acbeac5aa740d9f5255be068b4f278ac04001b",
+      "webp_sha256": "4317f6184fd36b28dcb914db9507088047bdc7b18c70996d87e88a5ef4d80954"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-mgso4-kalkwater",
+      "bestand": "IMG_8834.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "abf7d5907a64fbc30040c80de8f2b1a199456a93515a5c3c6c9fe3416cf55c8a",
+      "webp_sha256": "a27b16f27aae2ec88e58bf9f2e2b8084589f6e3d15a3a550958469c9f5ae262c"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-na2co3-mgso4",
+      "bestand": "IMG_8832.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "66ead8834e3f4ab5240b67f97badf8c2f79155c8eccd136668aae49e80f83bf0",
+      "webp_sha256": "51c879feff728fa382f0d77a27523930092281b67969e5e31d2eb512270ef032"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-cacl2-feso4",
+      "bestand": "IMG_8830.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "b1417fd7f99747ad744b207d9a55d2200e5235839c31570d0556d1a189dec5ca",
+      "webp_sha256": "327dcceb94225e587f50a502238ea2f874de2019e44fb45aba631ba5993e4314"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-cuso4-na3po4",
+      "bestand": "IMG_8828.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "f8e2fb3f8daca404025d5012eaf7fbdcc001de11280febb74e08c30716b0174d",
+      "webp_sha256": "d2fee24516124017f886ddcc25d74b161ad9d17ef79a7a8933d540c158f79574"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-mgso4-na3po4",
+      "bestand": "IMG_8826.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "2bcd404eeb4da2083a26ae644ba0c5c2db1cc72ef9533d542982835bda034100",
+      "webp_sha256": "cd02a72c7d6b67d52b044b40fa553db1819f177797cec622481c8317e1615a70"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-cacl2-na3po4",
+      "bestand": "IMG_8824.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "3bb96a6c44c295883331d0456f659b141522faea6a35eb73316af1fd9be694d4",
+      "webp_sha256": "ba774cc3ec3e3da61073ec962035ceffa1cc90b0e714c4a9b5ede8eefbb00cd2"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-feso4-kalkwater",
+      "bestand": "IMG_8820.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "91b3327599181e7b103babe1e2df895ceefbf57a27cb51fb3ef05cf3621531be",
+      "webp_sha256": "6e825462dad06880d481b9fb2c9fa7c0433d72edb9db58c4d4b477eb0470bf49"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-feso4-na2co3",
+      "bestand": "IMG_8818.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "51efd5739a9f6b3352ad0cb32b9166484341468828cb6337614147fcdeafd3e4",
+      "webp_sha256": "ac2468290241e9f62d4fd9dfa4e119b35659f3a67ae74eba9cdde47f98a92584"
+    },
+    {
+      "id": "neerslag-uitgangsstoffen-na2co3-cuso4",
+      "bestand": "IMG_8816.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "f337d26be790fef9790572ca79287464b0aaa564b312f52bff1632302d4ef95d",
+      "webp_sha256": "e7c3621029e8102666436abf91e2938da869a4bd9b39fbb7dd21c427edcf9e1e"
+    },
+    {
+      "id": "bruistablet-twee-buizen",
+      "bestand": "IMG_8899.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "60d8a760dc87f6a23749b1e70c5a604b35e46ac08e258e9a53707d07185f2422",
+      "webp_sha256": "807f0609c6980959a7f337a8ec260a1f4113094a15418a13c4991e47b20f81d5"
+    },
+    {
+      "id": "reactiesnelheid-bruistablet-stukjes-poeder",
+      "bestand": "IMG_8798.jpeg",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "d826ee172e5ee66b7351c4e6d592fb0dd4a4bcc1370b097f4b67169f11007fe4",
+      "webp_sha256": "da1bde51b1f51d92ac7c3d795716802a909f03c5b92ec250d327e62665ba00fa"
+    },
+    {
+      "id": "stof-buis-01",
+      "bestand": "IMG_8808.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "a9e8e412faf7168d0c5aed3764cb5508fae27244933b034c1962986ec091daa7",
+      "webp_sha256": "82b60a1829b6215aa9ebde94255b4ac8004776e84ccc8f5bbb780833ea1f17a8"
+    },
+    {
+      "id": "stof-buis-02",
+      "bestand": "IMG_8809.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "c7982734c4c4c7f4384f92f88936d4060f2db93a6f2ed104aaa2e5649f548550",
+      "webp_sha256": "af156f6fbc40791de77ffb8b0178589671dc32fd2dc42f1b8d702ea3adbdb2c8"
+    },
+    {
+      "id": "stof-buis-03",
+      "bestand": "IMG_8810.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "9fd3005a638890db9163b3a21e585bc1695ccdfb2b8ea2553c054a44964ebc7f",
+      "webp_sha256": "2665d3138bff23cd43e27104cba910fb1112c2270a6528ac63607a5c5765aaea"
+    },
+    {
+      "id": "stof-buis-04",
+      "bestand": "IMG_8811.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "736cfc2c0f8b14522519ca6b876db9957ad33a49c48d8becf0e4c08cdad1895a",
+      "webp_sha256": "392e24b512935385bec3721bc566c91e6ab3c383ce1da9f1b4fbaf3e4520f69a"
+    },
+    {
+      "id": "stof-buis-05",
+      "bestand": "IMG_8812.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "32cbc47d66e726220d28a529ff75de86fd00331a22cac5f826f113b021f39b7b",
+      "webp_sha256": "ad6f62da4bb5bb6996ba6426158e5241589872af5f24e827ecdd238dcc1a3c75"
+    },
+    {
+      "id": "stof-buis-06",
+      "bestand": "IMG_8813.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "5974b975445075044a7dde1f6e48dba57b485aa6f4cfb1b43729a276f2db0c75",
+      "webp_sha256": "8143322196d605677c212eb4adc0e638d98517a2c190cf27b7cc18c8b1cb4035"
+    },
+    {
+      "id": "stof-buis-07",
+      "bestand": "IMG_8814.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "05c192eeb6dce7259aaa2bca5f769f63c8c45608235b23b5f72fe01a9894d7d9",
+      "webp_sha256": "f22d4d7f33d3293b2a421efa1692fbb06f691fb608fc8c74bf772b8693bf7309"
+    },
+    {
+      "id": "stof-buis-08",
+      "bestand": "IMG_8815.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "72c97308fb3afafe57e06265d419c8598703336cde76d32f22c1fc8370c57e89",
+      "webp_sha256": "2c0552f4851b442f6e39f21827c554c6ebb7f75c1b7787e453e333df6c658872"
+    },
+    {
+      "id": "stof-buis-09",
+      "bestand": "IMG_8800.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "4a8aa714518f11b40372e50d139bc0f506451d4b2aac841fbb41d1e23538875a",
+      "webp_sha256": "21a57cc0cfb09b08d56e5f0021dc287492664be1252293fb857429ebd7f4758c"
+    },
+    {
+      "id": "stof-buis-10",
+      "bestand": "IMG_8801.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "81f641c6fa9ac7e33fbe9104903627e30dc0465307707a0eec9c8a841c7810bd",
+      "webp_sha256": "79dd1757b2885a93d83ae5ff9160606030faaed6ed92c6e84d52aa87d33ccce5"
+    },
+    {
+      "id": "stof-buis-11",
+      "bestand": "IMG_8802.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "1d61f10b0643a3a7986e280a45df140d858390d9bc32912c37401d43b1cde37f",
+      "webp_sha256": "6d9722c608bdb114360a2bcb719211e9aabaf051b9fbaedde03af68c773e8996"
+    },
+    {
+      "id": "stof-buis-12",
+      "bestand": "IMG_8803.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "7b315668086c64a5cb4b5cd1445180f5676f0e4419a086e15f3ac70522d4807f",
+      "webp_sha256": "d14e4c0de2a05d4eac52470f228f7549addd0222b42e15069aeb4c65536dc384"
+    },
+    {
+      "id": "stof-buis-13",
+      "bestand": "IMG_8804.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "1070639e74926f3aff8550083c8fdf6ed3f72b4c560bd53e759c26292630d803",
+      "webp_sha256": "99c1df0ff4926aebce202d2acd869a8d36deca6bfc147a259cd2a6d680ea1c96"
+    },
+    {
+      "id": "stof-buis-14",
+      "bestand": "IMG_8805.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "996e13e43b2ead041fec1306a9ec4f1c14d21749b7883d40e90852bcd7576a1d",
+      "webp_sha256": "c7f23a0a2f92391228c05edc255f632ec8ce36282cf2683563ac4f72e5908458"
+    },
+    {
+      "id": "stof-buis-15",
+      "bestand": "IMG_8806.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "9b4a790ada78c87d3a5bb61bb4987e13b66c3c056ed2fdc43e302db232063bd5",
+      "webp_sha256": "22385c7d17aee2e5f8922a9dc7089e8cde42cc24b21cdf4d67632a12acd0e5c4"
+    },
+    {
+      "id": "stof-buis-16",
+      "bestand": "IMG_8807.jpeg",
+      "categorie": "stoffen",
+      "type": "foto",
+      "inhoudelijke_status": "controle_nodig",
+      "bronpakket": "eigen-fotos-jt-20261116",
+      "sha256": "7d61088680e53e87a3e03d0177e75c45d0bbc8b893a80b9cff7eac355cec4f62",
+      "webp_sha256": "11ee841fb857e16f02db084ecd662b7329f995693b52b3a327791ecf29a10805"
     }
   ],
   "identieke_bestanden": [],
