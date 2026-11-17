@@ -17,6 +17,7 @@
      zuren   hcl · hno3 · h2so4 · hac (azijnzuur)          zuurrest-ionen  no3 · so4 · ac (acetaat) · co3
      basen   oxide (O²⁻) · nh3 · co3 · oh                   overig          nh4 · h2 · co2 · o2 · suiker
      metaal-ionen  ca · mg · k · ba · fe (Fe²⁺) · zn · cu (Cu²⁺)
+   Zoutenlab (november 2026): fe3 · al · ag · pb · hg · cd · sr · li en br · i · s2 (S²⁻) · f · po4
    Elk deeltje heeft een naam en formule in DEELTJES; tekenIcoon(canvas,type) tekent een legenda-icoon.
    Extra gedrag per deeltje (zet het op het object dat add() teruggeeft):
      p.stijg = true  → stijgt op als gasbelletje en verdwijnt bovenin (H₂, CO₂)
@@ -91,7 +92,9 @@ export class Box{
 
 /* ---------- meer deeltjes: tekenen, namen en legenda ---------- */
 const AK={C:'#4a4a4a',N:'#4d8fe0',O:'#e8343c',S:'#f1d03a',Cl:'#7a2d8f'}; // O en Cl zoals water en Cl⁻ in het vat
-const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#9b7fd8','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+']};
+const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#e07b9b','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+'],
+  fe3:['#a9531f','3+'],al:['#e9b3b3','3+'],ag:['#eef1f4','+'],pb:['#5f6873','2+'],hg:['#8ea2c8','2+'],cd:['#d8c06a','2+'],sr:['#e2574c','2+'],li:['#f3a3b5','+'],
+  br:['#a8503a','−'],i:['#8a4cc4','−'],s2:['#f1d03a','2−'],f:['#b6e88f','−']};
 export const DEELTJES={
   h2o:{naam:'watermolecuul',f:'H₂O'},h:{naam:'waterstof-ion',f:'H⁺'},oh:{naam:'hydroxide-ion',f:'OH⁻'},
   cl:{naam:'chloride-ion',f:'Cl⁻'},na:{naam:'natrium-ion',f:'Na⁺'},hz:{naam:'zwak zuur',f:'HZ'},z:{naam:'zuurrest-ion',f:'Z⁻'},
@@ -101,6 +104,9 @@ export const DEELTJES={
   h2:{naam:'waterstof',f:'H₂'},co2:{naam:'koolstofdioxide',f:'CO₂'},o2:{naam:'zuurstof',f:'O₂'},suiker:{naam:'suikermolecuul',f:'C₁₂H₂₂O₁₁'},
   ca:{naam:'calcium-ion',f:'Ca²⁺'},mg:{naam:'magnesium-ion',f:'Mg²⁺'},k:{naam:'kalium-ion',f:'K⁺'},ba:{naam:'barium-ion',f:'Ba²⁺'},
   fe:{naam:'ijzer(II)-ion',f:'Fe²⁺'},zn:{naam:'zink-ion',f:'Zn²⁺'},cu:{naam:'koper(II)-ion',f:'Cu²⁺'},
+  fe3:{naam:'ijzer(III)-ion',f:'Fe³⁺'},al:{naam:'aluminium-ion',f:'Al³⁺'},ag:{naam:'zilver-ion',f:'Ag⁺'},pb:{naam:'lood(II)-ion',f:'Pb²⁺'},
+  hg:{naam:'kwik(II)-ion',f:'Hg²⁺'},cd:{naam:'cadmium-ion',f:'Cd²⁺'},sr:{naam:'strontium-ion',f:'Sr²⁺'},li:{naam:'lithium-ion',f:'Li⁺'},
+  br:{naam:'bromide-ion',f:'Br⁻'},i:{naam:'jodide-ion',f:'I⁻'},s2:{naam:'sulfide-ion',f:'S²⁻'},f:{naam:'fluoride-ion',f:'F⁻'},po4:{naam:'fosfaat-ion',f:'PO₄³⁻'},
 };
 // De vaste deeltjes van het Titreerlab en Buffers (ongewijzigd) en daarna de nieuwe.
 export function tekenStandaard(c,p){
@@ -136,6 +142,7 @@ export function tekenDeeltje(c,p){
     case 'so4':ster(AK.S,6,4,0,'2−');break;
     case 'h2so4':ster(AK.S,6,4,2,'');break;
     case 'co3':ster(AK.C,5,3,0,'2−');break;
+    case 'po4':ster('#a77ce0',6,4,0,'3−');break;
     case 'ac':case 'hac':{const c1=off(Math.PI,4.5),c2=off(0,4.5);ball(...c1,5,AK.C);ball(...off(-0.9,6,...c2),4.2,AK.O);ball(...off(0.9,6,...c2),4.2,AK.O);ball(...c2,5,AK.C);
       if(t==='hac')hb(...off(1.2,11,...c2));else lad('−',10,-6);break;}
     case 'oxide':ball(x,y,PR.w,AK.O);lad('2−',PR.w+2,-PR.w);break;

@@ -54,6 +54,7 @@ window.VAKKEN = [
     { id: "formules",    naam: "Formules en namen",   icoon: "kolf" },
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
+    { id: "zouten",      naam: "Zouten",              icoon: "kolf" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
     { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
     { id: "biochemie", naam: "Biochemie", icoon: "blad" }
@@ -560,6 +561,15 @@ window.ONDERDELEN = [
     tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "zouten",
+    titel: "Zoutenlab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
+    plaatje: "img/zoutenlab.jpg",
+    bestand: "scheikunde/zouten/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
