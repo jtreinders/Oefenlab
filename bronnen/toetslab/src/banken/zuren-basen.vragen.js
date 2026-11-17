@@ -4,6 +4,7 @@
    etsen, ammonia en ammoniak, zuur-basereacties en hun toepassingen, titreren.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
 (function(){
+const ZB=['../scheikunde/zuren-basen/index.html?tab=uitleg','Oefen dit in het Zuren-en-basenlab'];
 
 const AZIJN='Een fabrikant controleert schoonmaakazijn. Een laborant pipetteert 10,0 mL schoonmaakazijn in een erlenmeyer en doet er twee druppels fenolftaleïne bij. Ze titreert met natronloog. Na 13,5 mL natronloog wordt de vloeistof lichtroze. Gegeven: 1 mL van deze natronloog komt overeen met 60 mg azijnzuur.';
 const AMMONIA='Jesse wil weten hoeveel ammoniak er in een fles huishoudammonia zit. Hij doet 20,0 mL ammonia in een erlenmeyer, voegt een indicator toe en titreert met zoutzuur. Hij heeft 12,5 mL zoutzuur nodig. Gegeven: 1 mL van dit zoutzuur komt overeen met 34 mg ammoniak.';
@@ -19,23 +20,23 @@ TOETSLAB.add({
  id:'zuren-basen', vak:'scheikunde', titel:'Zuren en basen', jaren:[4], niveaus:['vmbo-gt'],
  omschrijving:'pH en indicatoren, zure en basische oplossingen, stroomgeleiding, etsen, ammonia, zuur-basereacties en toepassingen, en titreren.',
  leerdoelen:[
-  {id:'ph',t:'Je kunt aan de hand van de pH uitleggen of een oplossing zuur, neutraal of basisch is.'},
-  {id:'indicator',t:'Je kunt uitleggen hoe je verschillende indicatoren gebruikt om de zuurgraad van een oplossing te bepalen.'},
-  {id:'zeig',t:'Je kunt vier algemene eigenschappen van zure oplossingen beschrijven.'},
-  {id:'zform',t:'Je kunt vier bekende zuren en hun formule noemen.'},
-  {id:'zgeleid',t:'Je kunt de relatie beschrijven tussen een zure oplossing, vrij bewegende H⁺-ionen en stroomgeleiding.'},
-  {id:'zelektr',t:'Je kunt uitleggen welke stof er bij de elektrolyse van een zure oplossing aan de negatieve elektrode ontstaat.'},
-  {id:'zopl',t:'Je kunt beschrijven hoe zure stoffen oplossen in water en dit in een reactievergelijking noteren.'},
-  {id:'etsen',t:'Je kunt het proces van etsen uitleggen.'},
-  {id:'beig',t:'Je kunt vier algemene eigenschappen van basische oplossingen beschrijven.'},
-  {id:'bconc',t:'Je kunt uitleggen hoe de concentratie van een basische oplossing de hoogte van de pH beïnvloedt.'},
-  {id:'bform',t:'Je kunt vier bekende basen en hun formule geven.'},
-  {id:'ammonia',t:'Je kunt het verschil uitleggen tussen ammonia en ammoniak.'},
-  {id:'zbgedrag',t:'Je kunt uitleggen hoe een zuur en een base zich gedragen bij een zuur-basereactie.'},
-  {id:'zbtoep',t:'Je kunt een aantal belangrijke toepassingen van zuur-basereacties beschrijven.'},
-  {id:'zbverg',t:'Je kunt de reactievergelijkingen van een aantal zuur-basereacties opstellen.'},
-  {id:'tituit',t:'Je kunt uitleggen hoe je een titratie moet uitvoeren.'},
-  {id:'titrek',t:'Je kunt met een titratie de concentratie van een zure of basische oplossing berekenen.'},
+  {id:'ph',t:'Je kunt aan de hand van de pH uitleggen of een oplossing zuur, neutraal of basisch is.',lab:ZB},
+  {id:'indicator',t:'Je kunt uitleggen hoe je verschillende indicatoren gebruikt om de zuurgraad van een oplossing te bepalen.',lab:ZB},
+  {id:'zeig',t:'Je kunt vier algemene eigenschappen van zure oplossingen beschrijven.',lab:ZB},
+  {id:'zform',t:'Je kunt vier bekende zuren en hun formule noemen.',lab:ZB},
+  {id:'zgeleid',t:'Je kunt de relatie beschrijven tussen een zure oplossing, vrij bewegende H⁺-ionen en stroomgeleiding.',lab:ZB},
+  {id:'zelektr',t:'Je kunt uitleggen welke stof er bij de elektrolyse van een zure oplossing aan de negatieve elektrode ontstaat.',lab:ZB},
+  {id:'zopl',t:'Je kunt beschrijven hoe zure stoffen oplossen in water en dit in een reactievergelijking noteren.',lab:ZB},
+  {id:'etsen',t:'Je kunt het proces van etsen uitleggen.',lab:ZB},
+  {id:'beig',t:'Je kunt vier algemene eigenschappen van basische oplossingen beschrijven.',lab:ZB},
+  {id:'bconc',t:'Je kunt uitleggen hoe de concentratie van een basische oplossing de hoogte van de pH beïnvloedt.',lab:ZB},
+  {id:'bform',t:'Je kunt vier bekende basen en hun formule geven.',lab:ZB},
+  {id:'ammonia',t:'Je kunt het verschil uitleggen tussen ammonia en ammoniak.',lab:ZB},
+  {id:'zbgedrag',t:'Je kunt uitleggen hoe een zuur en een base zich gedragen bij een zuur-basereactie.',lab:ZB},
+  {id:'zbtoep',t:'Je kunt een aantal belangrijke toepassingen van zuur-basereacties beschrijven.',lab:ZB},
+  {id:'zbverg',t:'Je kunt de reactievergelijkingen van een aantal zuur-basereacties opstellen.',lab:ZB},
+  {id:'tituit',t:'Je kunt uitleggen hoe je een titratie moet uitvoeren.',lab:ZB},
+  {id:'titrek',t:'Je kunt met een titratie de concentratie van een zure of basische oplossing berekenen.',lab:ZB},
  ],
  vragen:[
  /* ---------- pH ---------- */
