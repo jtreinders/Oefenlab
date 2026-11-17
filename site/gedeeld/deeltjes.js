@@ -12,7 +12,17 @@
    Deeltjes: watermolecuul = rood met twee witte H'tjes · H⁺ = klein wit bolletje · H₃O⁺ = water met drie H'tjes ·
    OH⁻ = rood met één H · Cl⁻ = paars · Na⁺ = groen · zuurvorm HZ = blauw duo met H · basevorm Z⁻ = blauw duo met −.
    Een reactie krijgt een geel kringetje. Met "minder beweging" staan de deeltjes stil.
-   Wil je een ander soort deeltje? Gebruik Box en voeg in draw() een geval toe, in dezelfde tekenstijl.
+
+   Meer deeltjes (november 2026, voor het Zuren-en-basenlab; atoomkleuren uit LABSTIJL §8.2):
+     zuren   hcl · hno3 · h2so4 · hac (azijnzuur)          zuurrest-ionen  no3 · so4 · ac (acetaat) · co3
+     basen   oxide (O²⁻) · nh3 · co3 · oh                   overig          nh4 · h2 · co2 · o2 · suiker
+     metaal-ionen  ca · mg · k · ba · fe (Fe²⁺) · zn · cu (Cu²⁺)
+   Elk deeltje heeft een naam en formule in DEELTJES; tekenIcoon(canvas,type) tekent een legenda-icoon.
+   Extra gedrag per deeltje (zet het op het object dat add() teruggeeft):
+     p.stijg = true  → stijgt op als gasbelletje en verdwijnt bovenin (H₂, CO₂)
+     p.zink  = true  → zakt naar de bodem en blijft liggen (neerslag)
+     p.drift = getal → beweegt zijwaarts met die snelheid in px/s (ionen naar een elektrode)
+   Wil je nog een soort deeltje? Voeg een geval toe in tekenDeeltje(), in dezelfde tekenstijl.
    ===================================================================== */
 
 const PR={w:7,cl:10,na:7.5,ac:6.5};
@@ -44,6 +54,9 @@ export class Box{
       if(p.target&&(still||!this.P.includes(p.target))){const t=p.target;p.target=null;if(this.P.includes(t))this.onMeet?.(p,t);continue;}
       if(!still){
         p.vx+=(this.rng()-.5)*60*dt;p.vy+=(this.rng()-.5)*60*dt;const v=Math.hypot(p.vx,p.vy),m=22;if(v>m){p.vx*=m/v;p.vy*=m/v;}
+        if(p.drift){p.vx=p.vx*.85+p.drift*.15;}
+        if(p.stijg&&!p.target){p.vy=-34;p.vx*=.6;if(p.y<13){this.remove(p);continue;}}
+        if(p.zink&&!p.target){p.vy=p.y>=this.H-12?0:26;p.vx*=.5;}
         if(p.target){const t=p.target,dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy)||1;p.vx=dx/d*70;p.vy=dy/d*70;if(d<9){p.target=null;this.onMeet?.(p,t);continue;}}
         p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;
       }
@@ -54,7 +67,8 @@ export class Box{
     this.draw();
   }
   draw(){
-    const c=this.ctx;c.clearRect(0,0,this.W,this.H);c.fillStyle=this.tint;c.fillRect(0,0,this.W,this.H);
+    const c=this.ctx;c.clearRect(0,0,this.W,this.H);
+    c.fillStyle=this.tint;c.fillRect(0,0,this.W,this.H);
     c.strokeStyle='#1d211c';c.lineWidth=2.5;c.strokeRect(1.5,1.5,this.W-3,this.H-3);
     const ball=(x,y,r,fill,stroke)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();c.lineWidth=1.4;c.strokeStyle=stroke||'#1d211c';c.stroke();};
     const hball=(x,y)=>{c.beginPath();c.arc(x,y,2.8,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();};
@@ -68,18 +82,77 @@ export class Box{
       if(h3o.has(p)){ball(x,y,PR.w,'#e8343c');hball(...off(-1.05,PR.w+2));hball(...off(1.05,PR.w+2));hball(...off(Math.PI,PR.w+2));
         c.fillStyle='#1d211c';c.font='700 10px system-ui,sans-serif';c.fillText('+',x+PR.w+3,y-PR.w+2);
         const hp=h3o.get(p);if(hp.ring>0){c.beginPath();c.arc(x,y,14,0,7);c.lineWidth=2.2;c.strokeStyle=`rgba(240,180,20,${Math.min(1,hp.ring*1.4)})`;c.stroke();}continue;}
-      switch(p.type){
-        case 'h2o':ball(x,y,PR.w,'#e8343c');hball(...off(-0.9,PR.w+2));hball(...off(0.9,PR.w+2));break;
-        case 'h':hball(x,y);break;
-        case 'cl':ball(x,y,PR.cl,'#7a2d8f','#4d1a5c');break;
-        case 'na':ball(x,y,PR.na,'#2d9a48','#1c6a30');break;
-        case 'oh':ball(x,y,PR.w,'#e8343c');hball(...off(0,PR.w+2));break;
-        case 'hz':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');hball(...off(0,PR.ac+2.5));break;
-        case 'z':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');c.fillStyle='#1d211c';c.font='700 11px system-ui,sans-serif';c.fillText('−',...off(0,PR.ac+1));break;
-      }
+      tekenStandaard(c,p);
       ring(p);
     }
   }
+}
+
+
+/* ---------- meer deeltjes: tekenen, namen en legenda ---------- */
+const AK={C:'#4a4a4a',N:'#4d8fe0',O:'#e8343c',S:'#f1d03a',Cl:'#7a2d8f'}; // O en Cl zoals water en Cl⁻ in het vat
+const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#9b7fd8','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+']};
+export const DEELTJES={
+  h2o:{naam:'watermolecuul',f:'H₂O'},h:{naam:'waterstof-ion',f:'H⁺'},oh:{naam:'hydroxide-ion',f:'OH⁻'},
+  cl:{naam:'chloride-ion',f:'Cl⁻'},na:{naam:'natrium-ion',f:'Na⁺'},hz:{naam:'zwak zuur',f:'HZ'},z:{naam:'zuurrest-ion',f:'Z⁻'},
+  hcl:{naam:'waterstofchloride',f:'HCl'},hno3:{naam:'salpeterzuur',f:'HNO₃'},h2so4:{naam:'zwavelzuur',f:'H₂SO₄'},hac:{naam:'azijnzuur',f:'HAc'},
+  no3:{naam:'nitraat-ion',f:'NO₃⁻'},so4:{naam:'sulfaat-ion',f:'SO₄²⁻'},ac:{naam:'acetaat-ion',f:'Ac⁻'},co3:{naam:'carbonaat-ion',f:'CO₃²⁻'},
+  oxide:{naam:'oxide-ion',f:'O²⁻'},nh3:{naam:'ammoniak',f:'NH₃'},nh4:{naam:'ammonium-ion',f:'NH₄⁺'},
+  h2:{naam:'waterstof',f:'H₂'},co2:{naam:'koolstofdioxide',f:'CO₂'},o2:{naam:'zuurstof',f:'O₂'},suiker:{naam:'suikermolecuul',f:'C₁₂H₂₂O₁₁'},
+  ca:{naam:'calcium-ion',f:'Ca²⁺'},mg:{naam:'magnesium-ion',f:'Mg²⁺'},k:{naam:'kalium-ion',f:'K⁺'},ba:{naam:'barium-ion',f:'Ba²⁺'},
+  fe:{naam:'ijzer(II)-ion',f:'Fe²⁺'},zn:{naam:'zink-ion',f:'Zn²⁺'},cu:{naam:'koper(II)-ion',f:'Cu²⁺'},
+};
+// De vaste deeltjes van het Titreerlab en Buffers (ongewijzigd) en daarna de nieuwe.
+export function tekenStandaard(c,p){
+  const {x,y}=p,a=p.a||0,off=(ang,d)=>[x+Math.cos(a+ang)*d,y+Math.sin(a+ang)*d];
+  const ball=(bx,by,r,fill,stroke)=>{c.beginPath();c.arc(bx,by,r,0,7);c.fillStyle=fill;c.fill();c.lineWidth=1.4;c.strokeStyle=stroke||'#1d211c';c.stroke();};
+  const hball=(bx,by)=>{c.beginPath();c.arc(bx,by,2.8,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();};
+  switch(p.type){
+    case 'h2o':ball(x,y,PR.w,'#e8343c');hball(...off(-0.9,PR.w+2));hball(...off(0.9,PR.w+2));break;
+    case 'h':hball(x,y);break;
+    case 'cl':ball(x,y,PR.cl,'#7a2d8f','#4d1a5c');break;
+    case 'na':ball(x,y,PR.na,'#2d9a48','#1c6a30');break;
+    case 'oh':ball(x,y,PR.w,'#e8343c');hball(...off(0,PR.w+2));break;
+    case 'hz':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');hball(...off(0,PR.ac+2.5));break;
+    case 'z':ball(...off(Math.PI,5),PR.ac,'#2aa6d6','#17708f');ball(x,y,PR.ac,'#2aa6d6','#17708f');c.fillStyle='#1d211c';c.font='700 11px system-ui,sans-serif';c.fillText('−',...off(0,PR.ac+1));break;
+    default:tekenDeeltje(c,p);
+  }
+}
+// Tekent één nieuw deeltje p ({type,x,y,a}) op context c, in de stijl van het vat.
+export function tekenDeeltje(c,p){
+  const {x,y}=p,a=p.a||0,off=(ang,d,cx=x,cy=y)=>[cx+Math.cos(a+ang)*d,cy+Math.sin(a+ang)*d];
+  const ball=(bx,by,r,fill,stroke)=>{c.beginPath();c.arc(bx,by,r,0,7);c.fillStyle=fill;c.fill();c.lineWidth=1.4;c.strokeStyle=stroke||'#1d211c';c.stroke();};
+  const hb=(bx,by)=>{c.beginPath();c.arc(bx,by,2.8,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.3;c.strokeStyle='#1d211c';c.stroke();};
+  const lad=(t,dx,dy)=>{c.fillStyle='#1d211c';c.font='700 9.5px system-ui,sans-serif';c.fillText(t,x+dx,y+dy);};
+  // centraal atoom met n zuurstofatomen eromheen (+ eventueel H's aan de buitenste O's)
+  const ster=(kern,rk,n,nh,lading)=>{const ps=[];for(let i=0;i<n;i++){const q=off(i*2*Math.PI/n,rk+3.2);ps.push(q);}
+    ps.forEach((q,i)=>{ball(...q,4.4,AK.O);if(i<nh)hb(...off(i*2*Math.PI/n,rk+9));});ball(x,y,rk,kern);if(lading)lad(lading,rk+5,-rk-1);};
+  const t=p.type;
+  if(ION[t]){const [k,l]=ION[t];ball(x,y,7.5,k);lad(l,7,-6);return;}
+  switch(t){
+    case 'hcl':ball(x,y,PR.cl,AK.Cl,'#4d1a5c');hb(...off(0,PR.cl+2));break;
+    case 'no3':ster(AK.N,5,3,0,'−');break;
+    case 'hno3':ster(AK.N,5,3,1,'');break;
+    case 'so4':ster(AK.S,6,4,0,'2−');break;
+    case 'h2so4':ster(AK.S,6,4,2,'');break;
+    case 'co3':ster(AK.C,5,3,0,'2−');break;
+    case 'ac':case 'hac':{const c1=off(Math.PI,4.5),c2=off(0,4.5);ball(...c1,5,AK.C);ball(...off(-0.9,6,...c2),4.2,AK.O);ball(...off(0.9,6,...c2),4.2,AK.O);ball(...c2,5,AK.C);
+      if(t==='hac')hb(...off(1.2,11,...c2));else lad('−',10,-6);break;}
+    case 'oxide':ball(x,y,PR.w,AK.O);lad('2−',PR.w+2,-PR.w);break;
+    case 'nh3':case 'nh4':{const n=t==='nh3'?3:4;for(let i=0;i<n;i++)hb(...off(i*2*Math.PI/n+0.3,PR.w+2));ball(x,y,PR.w-.5,AK.N);if(t==='nh4')lad('+',PR.w+3,-PR.w);break;}
+    case 'h2':hb(...off(Math.PI,2.6));hb(...off(0,2.6));break;
+    case 'o2':ball(...off(Math.PI,3.6),4.6,AK.O);ball(...off(0,3.6),4.6,AK.O);break;
+    case 'co2':ball(...off(Math.PI,7.4),4.4,AK.O);ball(...off(0,7.4),4.4,AK.O);ball(x,y,4.6,AK.C);break;
+    case 'suiker':{c.beginPath();for(let i=0;i<6;i++){const q=off(i*Math.PI/3,9);i?c.lineTo(...q):c.moveTo(...q);}c.closePath();c.fillStyle='#e9e4d4';c.fill();c.lineWidth=1.4;c.strokeStyle='#1d211c';c.stroke();
+      for(let i=0;i<6;i+=2)ball(...off(i*Math.PI/3,9),2.6,AK.O);break;}
+  }
+}
+// Legenda-icoon: tekent één stilstaand deeltje midden in een (klein) canvas.
+export function tekenIcoon(canvas,type,{maat=26}={}){
+  const dpr=Math.min(2,(typeof window!=='undefined'&&window.devicePixelRatio)||1);
+  canvas.width=maat*dpr;canvas.height=maat*dpr;canvas.style.width=canvas.style.height=maat+'px';
+  const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,maat,maat);
+  tekenStandaard(c,{type,x:maat/2,y:maat/2,a:0});
 }
 
 // Hoeveel mol stelt één getekend deeltje voor? Minstens 1 mmol, en nooit meer dan 40 bufferdeeltjes.

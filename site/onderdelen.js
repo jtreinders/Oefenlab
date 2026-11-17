@@ -563,6 +563,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
+    titel: "Zuren-en-basenlab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
+    plaatje: "img/zuren-basenlab.jpg",
+    bestand: "scheikunde/zuren-basen/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Titreerlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Simulatie",
