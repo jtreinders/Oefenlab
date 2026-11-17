@@ -48,6 +48,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
   { id: 'zoutenlab', titel: 'Zoutenlab', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
     banken: [{ bank: 'zouten', ld: ['eig', 'tabel', 'regel', 'oplverg', 'samen', 'neerverg', 'tribune', 'maken', 'afscheiden', 'blok', 'zwaar', 'verwijder', 'grondwater', 'opperwater', 'ontharden', 'mac', 'herkennen', 'vlam'] }] },
+  { id: 'koolstoflab', titel: 'Koolstoflab', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
+    banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'zuren-basenlab', titel: 'Zuren-en-basenlab', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
     banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] }] },
 
