@@ -56,6 +56,7 @@ window.VAKKEN = [
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
     { id: "zouten",      naam: "Zouten",              icoon: "kolf" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
+    { id: "koolstof",    naam: "Koolstofchemie",      icoon: "kolf" },
     { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
     { id: "biochemie", naam: "Biochemie", icoon: "blad" }
   ]},
@@ -579,6 +580,15 @@ window.ONDERDELEN = [
     tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
     plaatje: "img/zuren-basenlab.jpg",
     bestand: "scheikunde/zuren-basen/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Koolstoflab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Leerpad",
+    tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
+    plaatje: "img/koolstoflab.jpg",
+    bestand: "scheikunde/koolstof/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
