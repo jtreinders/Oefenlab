@@ -92,7 +92,7 @@ export class Box{
 
 /* ---------- meer deeltjes: tekenen, namen en legenda ---------- */
 const AK={C:'#4a4a4a',N:'#4d8fe0',O:'#e8343c',S:'#f1d03a',Cl:'#7a2d8f'}; // O en Cl zoals water en Cl⁻ in het vat
-const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#9b7fd8','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+'],
+const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#e07b9b','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+'],
   fe3:['#a9531f','3+'],al:['#e9b3b3','3+'],ag:['#eef1f4','+'],pb:['#5f6873','2+'],hg:['#8ea2c8','2+'],cd:['#d8c06a','2+'],sr:['#e2574c','2+'],li:['#f3a3b5','+'],
   br:['#a8503a','−'],i:['#8a4cc4','−'],s2:['#f1d03a','2−'],f:['#b6e88f','−']};
 export const DEELTJES={
