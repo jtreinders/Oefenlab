@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoutenlab</title>
+<meta name="description" content="Onderzoek zouten: lees de oplosbaarheidstabel, los op en damp in, voeg zoutoplossingen samen en filtreer de neerslag. Oefen met drinkwater, ontharden en vlamkleuren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../afbeeldingen/bibliotheek.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage canvas,.stage svg{display:block;width:100%;height:auto}
+.stage.stil .bel,.stage.stil .zweef{animation:none!important}
+.zweef{animation:zweef 3.2s ease-in-out infinite alternate}
+@keyframes zweef{0%{transform:translateY(0)}100%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.zweef{animation:none}}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;align-items:center}
+.lgd span{display:inline-flex;align-items:center;gap:4px}
+.optab{border-collapse:collapse;font-size:.86rem;text-align:center;width:100%;table-layout:fixed}
+.optab th,.optab td{border:1px solid var(--ol-line);padding:3px 1px;overflow-wrap:anywhere}
+.optab td.s{background:#f6d9d6;font-weight:700}.optab td.m{background:#fbefd2}.optab td.g{background:#fff}
+.optab td.hl,.optab th.hl{outline:3px solid var(--vak);outline-offset:-3px}
+.optab th{background:var(--ol-bg);text-transform:none;letter-spacing:0;font-size:.8rem;font-weight:700;color:var(--ol-ink);overflow-wrap:normal;white-space:nowrap;padding:3px 0}
+.optab thead th:first-child{width:2.9em}
+.optab button{all:unset;cursor:pointer;display:block;width:100%;min-height:26px;line-height:26px}
+.optab button:focus-visible{outline:3px solid var(--vak)}
+.uitleg table{width:100%}
+.uitleg td,.uitleg th{overflow-wrap:anywhere}
+.schema{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.schema span{border:1.5px solid var(--ol-ink);border-radius:6px;padding:4px 8px;background:#fff;font-size:.9rem}
+.schema i{font-style:normal;color:var(--ol-soft)}
+.mediarij{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mediarij figure{margin:0}
+.mediarij video,.mediarij img{width:100%;height:auto;border-radius:8px;border:1px solid var(--ol-line)}
+.mediarij figcaption{font-size:.85rem;color:var(--ol-soft)}
+.mengrij{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.mengrij{grid-template-columns:1fr}.optab{font-size:.7rem}.optab th{font-size:.62rem}.optab thead th:first-child{width:2.4em}}
+.proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.proefknoppen .btn{flex:1 1 140px}
+#vvideo figure{margin:8px 0 0}
+#vvideo video{width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:8px}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zoutenlab <small>oplossen, neerslaan en herkennen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zoutenlab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld: bekerglas of deeltjes">
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Weergave"><button type="button" data-w="glas" aria-pressed="true">Bekerglas</button><button type="button" data-w="deeltjes" aria-pressed="false">Deeltjes</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="stage" id="stage">
+        <div id="glas" role="img" aria-label="Bekerglas"></div>
+        <canvas id="vat" role="img" aria-label="Bewegende ionen in de oplossing" hidden></canvas>
+      </div>
+      <div class="lgd legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Zouten: §1 oplossen en indampen (eigenschappen, oplosbaarheidstabel, oplosbaarheidsregel, oplos- en indampvergelijking), §2 zoutoplossingen samenvoegen (neerslagvergelijking, tribune-ionen), §3 een slecht oplosbaar zout maken (filtreren, blokschema), §4 ongewenste ionen verwijderen (zware metalen), §5 water winnen (grond- en oppervlaktewater, ontharden, MAC-waarde) en §6 een zout herkennen (kleur, neerslag, vlamkleur). De 18 leerdoelen staan ook in het Toetslab (bank <i>Zouten</i>) en in <i>Zo leer je dit</i>.</p>
+    <p><b>Oplosbaarheidstabel.</b> Volgt de oplosbaarheidstabel in Binas (g, m, s; – = bestaat niet of reageert met water). Oefenvragen gebruiken alleen combinaties met g of s; mengsels waarbij een matig oplosbaar zout ontstaat komen alleen in Vrij proberen voor. Laat leerlingen bij twijfel Binas gebruiken.</p>
+    <p><b>Model.</b> Eén getekend ion staat voor een vaste hoeveelheid; water is achtergrond. De aantallen in het vat volgen de verhouding in de formule. Bij een neerslag schuiven de ionen naar een rooster op de bodem. Neerslagkleuren zijn een benadering. Vlamkleuren volgen Binas (kalium: violet; de methode noemt het "diepblauw").</p>
+    <p><b>Beeld.</b> Video's: eigen opnames van neerslagreacties (16-11-2026) uit de mediabibliotheek, met het bijschrift uit de catalogus. Let op: de ijzer(II)sulfaatoplossing is in de opnames oranjebruin (deels geoxideerd) en bij calciumchloride + ijzer(II)sulfaat is geen duidelijke neerslag te zien (calciumsulfaat is matig oplosbaar). Gasbrander uit <code>gedeeld/brander.js</code>. Formules oefenen: <a href="../formulelab.html">Formulelab</a>; filtreren en indampen: <a href="../scheidingslab.html">Scheidingslab</a>.</p>
+  </details>
+</div>
+<script type="module">
+import {Box,DEELTJES,tekenIcoon} from '../../gedeeld/deeltjes.js';
+import {branderSVG} from '../../gedeeld/brander.js';
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='zoutenlab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const groot=s=>s[0].toUpperCase()+s.slice(1);
+const ionF=(id)=>K.pos(id)?K.ionF(K.pos(id),true):K.ionF(K.neg(id),false);
+
+/* =====================================================================
+   BEELD
+   ===================================================================== */
+// scene: 'oplossing' | 'mengsel' | 'filter' | 'indamp' | 'vlam' | 'schema'
+const B={scene:'oplossing',ionen:[],vast:null,neerslag:null,vlam:'',vlamZout:'',schema:null,schemaStap:-1,weergave:lees('weergave','glas'),gepauzeerd:false,label:'',hard:false};
+const box=new Box($('#vat'),{w:360,h:230});
+let roosterNr=0;
+function roosterPlek(){const per=16,i=roosterNr++,rij=Math.floor(i/per),kol=i%per;return {x:box.W/2-(per-1)*19/2+kol*19+(rij%2?9:0),y:box.H-15-rij*17};}
+const tekenVat=box.draw.bind(box);
+box.draw=()=>{for(const p of box.P){if(p.doel){if(minder()||B.gepauzeerd){p.x=p.doel.x;p.y=p.doel.y;}else{p.x+=(p.doel.x-p.x)*.06;p.y+=(p.doel.y-p.y)*.06;}p.vx=p.vy=0;}}
+  tekenVat();
+  if(B.scene==='filter'&&box.P.every(p=>!p.doel)){const c=box.ctx;c.fillStyle='#1d211c';c.font='600 12px system-ui,sans-serif';c.fillText('filtraat: de neerslag zit in het filter',10,18);}};
+let laatst=0;
+function frame(t){const dt=Math.min(.05,(t-(laatst||t))/1000);laatst=t;if(!$('#vat').hidden){if(!B.gepauzeerd&&!document.hidden)box.step(dt);else box.draw();}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+const telling=()=>{const t={};for(const p of box.P){if(p.type==='h2o')continue;t[p.type]=(t[p.type]||0)+1;}return t;};
+// ionen van een zout in de verhouding van de formule (ongeveer 8–10 getekend)
+function ionenVan(p,n){const [a,b]=K.verhouding(p,n),k=Math.max(1,Math.round(9/(a+b)));return [[p,a*k],[n,b*k]];}
+function vulVat({water=true}={}){box.P=[];roosterNr=0;if(water)for(let i=0;i<10;i++)box.add('h2o');}
+function voegIonen(lijst,boven=false){for(const [t,n] of lijst)for(let i=0;i<n;i++){const q=box.add(t,boven?box.W/2+(i-2)*14:undefined,boven?14:undefined);if(boven)q.vy=40;}}
+function maakRooster(types){for(const p of box.P)if(types.includes(p.type)&&!p.doel){p.doel=roosterPlek();p.ring=1;}}
+// laat ionen in de juiste verhouding neerslaan
+function slaNeer(p,n){const [a,b]=K.verhouding(p,n),P=box.P.filter(x=>x.type===p&&!x.doel),N=box.P.filter(x=>x.type===n&&!x.doel);
+  const k=Math.min(Math.floor(P.length/a),Math.floor(N.length/b));let pi=0,ni=0;
+  for(let e=0;e<k;e++){for(let i=0;i<a;i++){const q=P[pi++];q.doel=roosterPlek();q.ring=1;}for(let i=0;i<b;i++){const q=N[ni++];q.doel=roosterPlek();q.ring=1;}}}
+
+/* ---------- toestanden ---------- */
+function toonZout(p,n,{vast=false}={}){B.scene='oplossing';B.ionen=[[p,n]];B.vast=vast?[p,n]:null;B.neerslag=null;vulVat();voegIonen(ionenVan(p,n));if(vast)maakRooster([p,n]);B.label=vast?`vast ${K.zoutNaam(p,n)}`:K.oplossingNaam(p,n);}
+function losOp(){if(!B.vast)return;const [p,n]=B.vast,o=K.oplosbaarheid(p,n);
+  if(o==='g'){for(const q of box.P)if(q.doel){q.doel=null;q.ring=1;}B.vast=null;B.label=K.oplossingNaam(p,n);}
+  else if(o==='m'){let i=0;for(const q of box.P)if(q.doel&&i++%3===0){q.doel=null;q.ring=1;}B.label=`${K.zoutNaam(p,n)}: lost een beetje op`;}
+  else B.label=`${K.zoutNaam(p,n)}: lost (bijna) niet op`;}
+function toonOplossing(id){const o=K.oplossing(id);toonZout(o.p,o.n);B.ionen=[[o.p,o.n]];B.label=o.naam;B.oplossingen=[id];}
+function voegOplossingToe(id){const o=K.oplossing(id),r=K.samenvoegen(B.oplossingen[0],id);B.oplossingen.push(id);
+  voegIonen(ionenVan(o.p,o.n),true);B.ionen.push([o.p,o.n]);B.mengsel=r;B.scene='mengsel';
+  const doe=()=>{for(const ns of r.neerslagen)slaNeer(ns.p,ns.n);if(r.matig.length){for(const m of r.matig){const P=box.P.filter(x=>x.type===m.p&&!x.doel).slice(0,1),N=box.P.filter(x=>x.type===m.n&&!x.doel).slice(0,1);[...P,...N].forEach(q=>{q.doel=roosterPlek();q.ring=1;});}}vernieuw();};
+  minder()?doe():setTimeout(doe,900);
+  B.neerslag=r.neerslagen[0]||null;B.label=r.neerslagen.length?`mengsel met neerslag van ${r.neerslagen.map(x=>x.naam).join(' en ')}`:r.matig.length?'mengsel: een beetje troebel':'mengsel: helder';}
+function neerslagIonen(p,n){B.scene='mengsel';if(!box.P.some(x=>x.type===p))voegIonen([[p,K.verhouding(p,n)[0]*3]],true);if(!box.P.some(x=>x.type===n))voegIonen([[n,K.verhouding(p,n)[1]*3]],true);
+  else{const [a,b]=K.verhouding(p,n),heb=box.P.filter(x=>x.type===n).length;if(heb<b*2)voegIonen([[n,b*2]],true);if(box.P.filter(x=>x.type===p).length<a*2)voegIonen([[p,a*2]],true);}
+  const doe=()=>{slaNeer(p,n);vernieuw();};minder()?doe():setTimeout(doe,900);
+  B.neerslag={p,n,f:K.formule(p,n),naam:K.zoutNaam(p,n),kleur:K.neerslagKleur(p,n)};B.label=`neerslag van ${K.zoutNaam(p,n)}`;}
+function filtreer(){if(!B.neerslag&&!box.P.some(p=>p.doel))return false;B.scene='filter';
+  for(const p of [...box.P])if(p.doel)box.remove(p);roosterNr=0;return true;}
+function dampIn(){B.scene='indamp';for(const p of [...box.P])if(p.type==='h2o')box.remove(p);maakRooster(Object.keys(telling()));}
+
+/* ---------- bekerglas (SVG) ---------- */
+function vloeistofKleur(){const pos=[...new Set(box.P.filter(p=>!p.doel&&K.pos(p.type)).map(p=>p.type))];
+  if(pos.includes('cu'))return K.KLEURHEX.blauw;if(pos.includes('fe3'))return K.KLEURHEX.bruingeel;if(pos.includes('fe'))return K.KLEURHEX.lichtgroen;return '#dcecf7';}
+function beker(inhoud,{x=110,breed=140,vloeistof=null,top=112,rand=40}={}){
+  return `${vloeistof?`<path d="M${x+2} ${top} H${x+breed-2} V214 Q${x+breed-2} 228 ${x+breed-16} 228 H${x+16} Q${x+2} 228 ${x+2} 214 Z" fill="${vloeistof}" fill-opacity=".85"/>`:''}${inhoud}
+  <path d="M${x-6} ${rand} H${x} V214 Q${x} 230 ${x+16} 230 H${x+breed-16} Q${x+breed} 230 ${x+breed} 214 V${rand} H${x+breed+6}" fill="none" stroke="#1d211c" stroke-width="3" stroke-linejoin="round"/>`;}
+function korrels(n,kleur,{x0=125,x1=235,y0=216,y1=226,zweef=false}={}){let s='';for(let i=0;i<n;i++){const x=x0+((i*37)%(x1-x0)),y=y0+((i*53)%(y1-y0+1));s+=`<rect ${zweef?'class="zweef" ':''}x="${x}" y="${y}" width="5" height="5" rx="1" fill="${kleur}" stroke="#1d211c" stroke-width=".6" style="animation-delay:${(i%7)*.3}s"/>`;}return s;}
+function tekenGlas(){
+  const el=$('#glas');let svg='',aria='';
+  const W=`<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>`;
+  if(B.scene==='vlam'){
+    const V=B.vlam?K.vlamVan(B.vlam):null;
+    svg=W+branderSVG({lucht:.6,gas:1,los:true,x:180,y:252,schaal:.62})+
+      (V?`<g transform="translate(${180-100*.62} ${252-350*.62}) scale(.62)"><path d="M100 150 C70 120 78 70 100 18 C122 70 130 120 100 150 Z" fill="${V.hex}" fill-opacity=".85"/></g>`:'')+
+      `<line x1="250" y1="40" x2="196" y2="100" stroke="#8a8f96" stroke-width="4" stroke-linecap="round"/><circle cx="196" cy="100" r="5" fill="#f4f4ef" stroke="#1d211c"/>
+      <text x="252" y="34" font-size="13" fill="#1d211c">${esc(B.vlamZout||'magnesiastaafje')}</text>
+      <text x="20" y="34" font-size="14" font-weight="700" fill="#1d211c">${V?'vlamkleur: '+esc(V.kleur):B.vlam===''?'welke kleur?':''}</text></svg>`;
+    aria=V?`Gasbrander; de vlam kleurt ${V.kleur}.`:'Gasbrander met een staafje met zout.';
+  }else if(B.scene==='schema'){
+    const lijst=B.schema==='grond'?K.GRONDWATER:K.OPPERVLAKTEWATER;
+    svg=W+lijst.map((s,i)=>{const y=14+i*(232/lijst.length),h=232/lijst.length-8,aan=i<=B.schemaStap;return `<rect x="60" y="${y}" width="240" height="${h}" rx="6" fill="${aan?'#e8e0fb':'#fff'}" stroke="#1d211c" stroke-width="1.6"/><text x="180" y="${y+h/2+5}" text-anchor="middle" font-size="${h<26?11:13}" fill="#1d211c">${esc(B.schemaStap>=0&&i>B.schemaStap?'?':s)}</text>${i<lijst.length-1?`<path d="M180 ${y+h} v8" stroke="#1d211c" stroke-width="1.6"/>`:''}`;}).join('')+'</svg>';
+    aria=`Blokschema zuivering van ${B.schema==='grond'?'grondwater':'oppervlaktewater'}.`;
+  }else if(B.scene==='filter'){
+    const ns=B.neerslag;const rk=ns?K.KLEURHEX[ns.kleur]:'#f4f4ef';
+    svg=W+`<path d="M120 14 L240 14 L188 88 L172 88 Z" fill="#fff" stroke="#1d211c" stroke-width="2.4"/><path d="M131 20 L229 20 L186 80 L174 80 Z" fill="#f6f2e8" stroke="#9aa3ad"/>
+      ${korrels(16,rk,{x0:156,x1:204,y0:56,y1:72})}<rect x="174" y="88" width="12" height="50" fill="#fff" stroke="#1d211c" stroke-width="2"/>
+      ${beker('',{x:125,breed:110,vloeistof:vloeistofKleur(),top:182,rand:128})}
+      <text x="16" y="50" font-size="13" fill="#1d211c">residu:</text><text x="16" y="66" font-size="13" font-weight="700" fill="#1d211c">${esc(ns?ns.naam:'neerslag')}</text><text x="16" y="210" font-size="13" fill="#1d211c">filtraat</text></svg>`;
+    aria=`Filtreren: het residu (${ns?ns.naam:'neerslag'}) blijft in het filter, het filtraat loopt erdoor.`;
+  }else if(B.scene==='indamp'){
+    const pos=[...new Set(Object.keys(telling()).filter(t=>K.pos(t)))];const k=pos.includes('cu')?K.KLEURHEX.blauw:pos.includes('fe3')?K.KLEURHEX.bruingeel:'#f4f4ef';
+    svg=W+branderSVG({lucht:.6,gas:1,los:true,x:180,y:256,schaal:.38})+`<path d="M110 118 Q180 186 250 118 Z" fill="#dfe4ea" stroke="#1d211c" stroke-width="2.4"/>${korrels(22,k,{x0:146,x1:214,y0:128,y1:142})}
+      <text x="180" y="100" text-anchor="middle" font-size="13" fill="#1d211c">indampschaal: er blijft een vast zout over</text></svg>`;
+    aria='Indampen: het water verdampt en er blijven zoutkristallen over.';
+  }else{
+    const vast=B.vast&&box.P.some(p=>p.doel),ns=B.neerslag;
+    let inhoud='';
+    if(vast){const [p,n]=B.vast;inhoud+=korrels(K.oplosbaarheid(p,n)==='m'?10:20,K.KLEURHEX[K.oplossingKleur(p)==='kleurloos'?'wit':K.oplossingKleur(p)],{});}
+    if(B.scene==='mengsel'&&(ns||B.mengsel?.matig?.length)){const k=ns?K.KLEURHEX[ns.kleur]:'#f4f4ef';inhoud+=korrels(ns?34:10,k,{x0:122,x1:236,y0:130,y1:200,zweef:true})+korrels(ns?24:6,k,{});}
+    svg=W+beker(inhoud,{vloeistof:vloeistofKleur()})+`<text x="180" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1d211c">${esc(B.label)}</text></svg>`;
+    aria=`Bekerglas: ${B.label}.`;
+  }
+  el.innerHTML=svg;el.setAttribute('aria-label',aria);
+}
+function legenda(){const el=$('#legenda');if($('#vat').hidden){el.innerHTML='';return;}
+  const t=telling();el.innerHTML=['h2o',...Object.keys(t).filter(k=>DEELTJES[k])].map(k=>`<span><canvas data-ic="${k}" aria-hidden="true"></canvas>${esc(DEELTJES[k].f)} <span class="small">${esc(DEELTJES[k].naam)}</span></span>`).join('')+'<span class="small">ionen in een rooster op de bodem = vaste stof (neerslag of kristal)</span>';
+  el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:24}));}
+function vernieuw(){if(!$('#glas').hidden)tekenGlas();legenda();if(TAB==='vrij')vrijTelling();}
+function zetWeergave(w,bew=true){B.weergave=w;if(bew)bewaar('weergave',w);if(['vlam','schema'].includes(B.scene))w='glas';
+  $('#glas').hidden=w!=='glas';$('#vat').hidden=w!=='deeltjes';document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)));vernieuw();}
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>zetWeergave(b.dataset.w));
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;box.paused=B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- beeld vanuit een opdracht ---------- */
+function zetBeeld(b={}){
+  B.vlam='';B.schema=null;B.schemaStap=-1;B.neerslag=null;B.mengsel=null;B.oplossingen=[];
+  if(b.vlam!==undefined){B.scene='vlam';B.vlam=b.vlam;B.vlamZout=b.zoutNaam||'';vulVat();}
+  else if(b.schema){B.scene='schema';B.schema=b.schema;B.schemaStap=b.stap??99;vulVat();}
+  else if(b.mengen){toonOplossing(b.mengen[0]);B.pendingMeng=b.mengen[1];}
+  else if(b.zout)toonZout(b.zout[0],b.zout[1],{vast:!!b.vast});
+  else if(b.hard){B.scene='oplossing';vulVat();voegIonen([['ca',3],['mg',2],['cl',4],['so4',3]]);B.label='hard water: veel Ca²⁺ en Mg²⁺';B.vast=null;}
+  else{B.scene='oplossing';B.vast=null;vulVat();B.label='water';}
+  zetWeergave(B.weergave,false);
+}
+function naStap(na){if(!na)return;try{
+  if(na.oplossen)losOp();
+  if(na.indampen)dampIn();
+  if(na.mengen&&B.pendingMeng){voegOplossingToe(B.pendingMeng);B.pendingMeng=null;}
+  if(na.neerslag)neerslagIonen(na.neerslag[0],na.neerslag[1]);
+  if(na.mengPaar){toonOplossing(na.mengPaar[0]);voegOplossingToe(na.mengPaar[1]);}
+  if(na.filtreren)filtreer();
+  if(na.vlam)B.vlam=na.vlam;
+  if(na.schemaStap!==undefined)B.schemaStap=na.schemaStap;
+}catch(e){console.warn('Beeld kon niet worden bijgewerkt',e);}
+  zetWeergave(B.weergave,false);}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const params=new URLSearchParams(location.search),TABS=['oefen','vrij','uitleg'];
+let TAB=TABS.includes(params.get('tab'))?params.get('tab'):TABS.includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
+function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
+document.querySelectorAll('nav.tabs button').forEach((b,i,all)=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=all[(i+d+all.length)%all.length];n.focus();kiesTab(n.dataset.tab);}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- oplosbaarheidstabel (HTML) ---------- */
+function tabelHTML({hl=null,klik=false,pos=null,neg=null}={}){
+  const P=pos?K.POS.filter(x=>pos.includes(x.id)):K.POS,N=neg?K.NEG.filter(x=>neg.includes(x.id)):K.NEG;
+  return `<table class="optab"><caption class="small" style="caption-side:bottom;text-align:left">g = goed · m = matig · s = slecht oplosbaar · – = bestaat niet</caption><thead><tr><th></th>${N.map(n=>`<th class="${hl&&hl.n===n.id?'hl':''}">${esc(K.ionF(n,false))}</th>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr><th class="${hl&&hl.p===p.id?'hl':''}">${esc(K.ionF(p,true))}</th>${N.map(n=>{const o=K.oplosbaarheid(p.id,n.id),h=hl&&hl.p===p.id&&hl.n===n.id;return `<td class="${o} ${h?'hl':''}">${klik&&o!=='–'?`<button type="button" data-p="${p.id}" data-n="${n.id}" aria-label="${esc(K.zoutNaam(p.id,n.id))}: ${{g:'goed',m:'matig',s:'slecht'}[o]} oplosbaar">${o}</button>`:o}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();if(Q)return renderVraag();
+  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
+  zetBeeld({zout:['cu','so4'],vast:true});caption('Ionen in een rooster','Kies een onderdeel. In het beeld zie je de oplossing of de ionen.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Gebruik de oplosbaarheidstabel bij Uitleg of in Binas. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zouten">oefentoets Zouten</a> in het Toetslab.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);Q.focus=false;zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
+function stapHTML(s,k){const klaar=k<Q.stap,actief=k===Q.stap;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}
+    <div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div><div class="fb" id="fb${k}" aria-live="polite"></div></section>`;}
+function renderVraag(){
+  const L=K.LEVELS.find(l=>l.id===R.level);
+  const ti=Q.tabelIonen,tab=(Q.tabel||ti)&&(R.support!=='none'||Q.stap>=Q.st.length)?`<details class="card uitklap" ${R.support==='full'||Q.stap>=Q.st.length?'open':''}><summary>Oplosbaarheidstabel${ti?' (de ionen uit deze vraag)':''}</summary>${tabelHTML({hl:Q.tabel&&Q.stap>=Q.st.length?Q.tabel:null,pos:ti?.pos,neg:ti?.neg})}</details>`:'';
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>
+    ${Q.st.slice(0,Q.stap+1).map((s,k)=>stapHTML(s,k)).join('')}${tab}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=+b.dataset.o,s=Q.st[k];
+    if(o===s.goed){b.classList.add('ok');stapGoed(k);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fb?.[o]||'Kijk nog eens naar de hint.')} Kies een ander antwoord.`;const h=b.closest('.step').querySelector('[data-hint]');if(h)h.click();}});
+  if(Q.focus)$('#left').querySelector('.choice:not(:disabled)')?.focus();
+}
+function stapGoed(k){const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
+  if(Q.stap<Q.st.length){renderVraag();const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML='<b>Goed!</b>';return;}
+  const schoon=!Q.fout,last=Q.st.at(-1);R.res.push({ok:schoon,t:`${Q.tag}: ${last.opties[last.goed]}`});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';
+  caption(esc(last.opties[last.goed]),'Kijk naar het beeld: zo ziet het eruit.');
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}
+function adapt(schoon){const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}return '';}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul><div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();}
+
+/* =====================================================================
+   VRIJ PROBEREN — de mengtafel
+   ===================================================================== */
+const VOORSPEL=[['','Wat verwacht je? (mag ook overslaan)'],['helder','Het mengsel blijft helder.'],['neerslag','Er ontstaat een neerslag.']];
+let V=lees('vrij',{a:'ag-no3',b:'na-cl'});
+if(!K.OPLOSSINGEN.some(o=>o.id===V.a))V.a='ag-no3';if(!K.OPLOSSINGEN.some(o=>o.id===V.b))V.b='na-cl';
+function startVrij(){toonOplossing(V.a);B.gemengd=false;zetWeergave(B.weergave,false);capVrij();}
+function capVrij(){const a=K.oplossing(V.a);caption(esc(groot(a.naam)),esc(`${K.ionenNotatie(a.p,a.n)}`));}
+function vrijTelling(){const el=$('#vtel');if(!el)return;const t=telling(),vast=box.P.filter(p=>p.doel).reduce((m,p)=>(m[p.type]=(m[p.type]||0)+1,m),{});
+  el.innerHTML=Object.entries(t).map(([k,n])=>`<tr><td><canvas data-ic="${k}" aria-hidden="true"></canvas> ${esc(DEELTJES[k]?.f||k)}</td><td>${n-(vast[k]||0)}</td><td>${vast[k]||0}</td></tr>`).join('')||'<tr><td colspan="3">alleen water</td></tr>';
+  el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:22}));}
+const opt=(sel)=>K.OPLOSSINGEN.map(o=>`<option value="${o.id}" ${o.id===sel?'selected':''}>${esc(groot(o.naam))}</option>`).join('');
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen: de mengtafel</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies twee zoutoplossingen en giet ze samen. Ontstaat er een neerslag? Filtreer hem eruit en damp het filtraat in. Wissel rechts tussen <b>Bekerglas</b> en <b>Deeltjes</b>. Bij sommige combinaties zie je ook een echte opname.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies twee oplossingen (${K.OPLOSSINGEN.length} keuzes) en kijk wat er gebeurt.</p>
+    <div class="mengrij pick"><label class="small">Bekerglas 1<br><select id="va">${opt(V.a)}</select></label><label class="small">Bekerglas 2<br><select id="vb">${opt(V.b)}</select></label></div>
+    <label class="small" for="vpred">Voorspel eerst</label><select id="vpred">${VOORSPEL.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>
+    <div class="proefknoppen"><button type="button" class="btn" id="vmeng">Giet samen</button><button type="button" class="btn sec" id="vfilter">Filtreer</button><button type="button" class="btn sec" id="vdamp">Damp in</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div><div id="vvideo"></div>
+    <table class="telling"><thead><tr><th>Ion</th><th>opgelost</th><th>in vaste stof</th></tr></thead><tbody id="vtel"></tbody></table>
+    <h3>Vlamkleur</h3><p class="small">Houd een staafje met een zout in de vlam.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="vvlam" aria-label="Zout voor de vlamkleur" style="flex:1 1 200px">${K.VLAMZOUTEN.map(([p,,n])=>`<option value="${p}">${esc(n)}</option>`).join('')}</select><button type="button" class="btn sec" id="vvlamgo">In de vlam</button></div>
+  </section>`;
+  $('#va').onchange=e=>{V.a=e.target.value;bewaar('vrij',V);startVrij();renderVrij();};
+  $('#vb').onchange=e=>{V.b=e.target.value;bewaar('vrij',V);startVrij();renderVrij();};
+  $('#vreset').onclick=()=>{startVrij();renderVrij();};
+  $('#vmeng').onclick=()=>{if(B.gemengd)return;if(V.a===V.b){$('#vfb').className='fb hint';$('#vfb').textContent='Kies twee verschillende oplossingen.';return;}
+    if(B.scene!=='oplossing'){toonOplossing(V.a);}
+    voegOplossingToe(V.b);B.gemengd=true;const r=B.mengsel,p=$('#vpred').value,uit=r.neerslagen.length?'neerslag':'helder';
+    const trib=r.tribune.map(ionF).join(', ');
+    $('#vfb').className='fb info';$('#vfb').innerHTML=(r.neerslagen.length?`<b>Er ontstaat een neerslag:</b> ${r.neerslagen.map(x=>`${esc(x.naam)} (${esc(x.kleur)}). ${esc(x.vgl)}`).join(' ')} Tribune-ionen: ${esc(trib||'geen')}.`
+      :r.matig.length?`<b>Een beetje troebel.</b> ${r.matig.map(x=>esc(x.f)).join(', ')} is matig oplosbaar.`:'<b>Het mengsel blijft helder.</b> Alle combinaties lossen goed op; alle ionen blijven los in het water.')+(p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):'');
+    $('#vpred').value='';toonVideo(K.videoVoor(V.a,V.b));caption(esc(r.neerslagen.length?r.neerslagen.map(x=>x.vgl).join(' · '):'geen neerslag'),esc(`${K.oplossing(V.a).naam} + ${K.oplossing(V.b).naam}`));vernieuw();};
+  $('#vfilter').onclick=()=>{if(!B.gemengd||!box.P.some(p=>p.doel)){$('#vfb').className='fb hint';$('#vfb').textContent='Er is (nog) geen neerslag om af te filtreren. Giet eerst samen.';return;}
+    const ns=B.neerslag;filtreer();zetWeergave(B.weergave,false);$('#vfb').className='fb info';$('#vfb').innerHTML=`<b>Gefiltreerd.</b> Het residu (${esc(ns?ns.naam:'de neerslag')}) blijft in het filter. In het filtraat zitten de tribune-ionen.`;};
+  $('#vdamp').onclick=()=>{dampIn();zetWeergave(B.weergave,false);const pos=Object.keys(telling()).filter(t=>K.pos(t)),neg=Object.keys(telling()).filter(t=>K.neg(t));
+    $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>Ingedampt.</b> Het water is weg. De ionen (${esc([...pos,...neg].map(ionF).join(', '))}) vormen weer vaste zouten.`;};
+  $('#vvlamgo').onclick=()=>{const p=$('#vvlam').value,z=K.VLAMZOUTEN.find(x=>x[0]===p);B.scene='vlam';B.vlam=p;B.vlamZout=z[2];zetWeergave('glas',false);const V2=K.vlamVan(p);
+    $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>De vlam kleurt ${esc(V2.kleur)}.</b> Dat komt door de ${esc(V2.ion)}-ionen.`;caption(esc(V2.ion),esc('vlamkleur: '+V2.kleur));};
+  vrijTelling();
+}
+let videoNr=0;
+async function toonVideo(id){const doel=$('#vvideo');if(!doel)return;doel.innerHTML='';if(!id)return;const nr=++videoNr;
+  try{const {laadMedia,selecteerMedia,maakVideo}=await import('../../afbeeldingen/media.js');const m=selecteerMedia(await laadMedia(),{id});
+    if(m&&nr===videoNr&&$('#vvideo')===doel){const h=document.createElement('p');h.className='small';h.innerHTML='<b>Echte opname</b> van deze proef (start pas als je op afspelen drukt):';doel.append(h,maakVideo(m));}}catch(e){}}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALK=[
+  {t:'1. Een zout bestaat uit ionen',p:'Een zout bestaat uit <b>positieve en negatieve ionen</b> in een rooster. Zouten zijn vast, ruiken niet en geleiden stroom als ze <b>opgelost of gesmolten</b> zijn.',b:{zout:['na','cl'],vast:true,deeltjes:true},f:'NaCl(s): Na⁺ en Cl⁻'},
+  {t:'2. Oplossen',p:'Lost een zout goed op, dan laten de ionen los uit het rooster. Je noteert dat in een <b>oplosvergelijking</b>: NaCl(s) → Na⁺(aq) + Cl⁻(aq).',b:{zout:['na','cl'],vast:true,deeltjes:true},na:{oplossen:true},f:'NaCl(s) → Na⁺(aq) + Cl⁻(aq)'},
+  {t:'3. Indampen',p:'Damp je de oplossing in, dan verdampt het water. De ionen vormen weer een rooster: de <b>indampvergelijking</b> is het omgekeerde.',b:{zout:['cu','so4'],deeltjes:true},na:{indampen:true},f:'Cu²⁺(aq) + SO₄²⁻(aq) → CuSO₄(s)'},
+  {t:'4. De oplosbaarheidstabel',p:'Niet elk zout lost goed op. In de <b>oplosbaarheidstabel</b> zoek je de rij van het positieve ion en de kolom van het negatieve ion: g, m of s. Kalksteen (CaCO₃) lost slecht op.',b:{zout:['ca','co3'],vast:true},na:{oplossen:true},f:'Ca²⁺ + CO₃²⁻: s'},
+  {t:'5. Twee oplossingen samen: helder',p:'Giet je twee oplossingen samen, dan kijk je naar de <b>nieuwe combinaties</b>. Lossen die allemaal goed op, dan blijft het mengsel helder.',b:{mengen:['k-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'geen neerslag'},
+  {t:'6. Een neerslag ontstaat',p:'Vormen twee ionen samen een slecht oplosbaar zout, dan ontstaat een <b>neerslag</b>: het mengsel wordt troebel (een suspensie). De andere ionen zijn <b>tribune-ionen</b>.',b:{mengen:['ag-no3','na-cl'],deeltjes:true},na:{mengen:true},f:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)'},
+  {t:'7. Filtreren',p:'De neerslag haal je eruit door te <b>filtreren</b>. De vaste stof in het filter is het <b>residu</b>. De vloeistof erdoorheen is het <b>filtraat</b>; daarin zitten de tribune-ionen.',b:{mengen:['ba-cl','na-so4']},na:{mengen:true,filtreren:true},f:'residu en filtraat'},
+  {t:'8. Ionen verwijderen',p:'Zware metalen zoals <b>lood, kwik en cadmium</b> zijn giftig. Je haalt Pb²⁺ uit water met een oplossing met I⁻ (bijvoorbeeld kaliumjodide). Er ontstaat geel lood(II)jodide.',b:{mengen:['pb-no3','k-i']},na:{mengen:true},f:'Pb²⁺(aq) + 2 I⁻(aq) → PbI₂(s)'},
+  {t:'9. Een zout herkennen',p:'Je herkent een zout aan de <b>oplosbaarheid</b>, de <b>kleur</b> (Cu²⁺ blauw, Fe³⁺ bruingeel), een <b>neerslagreactie</b> en de <b>vlamkleur</b>. Natrium kleurt een vlam geel.',b:{vlam:'na',zoutNaam:'natriumchloride'},f:'vlamkleur: geel'},
+  {t:'10. Drinkwater',p:'Grondwater wordt <b>belucht en gefilterd</b>. Oppervlaktewater gaat door meer stappen: zeven, hulpstoffen, slib bezinken, desinfecteren en filters. Hard water (veel Ca²⁺ en Mg²⁺) kun je <b>ontharden</b>.',b:{schema:'opper'},na:{schemaStap:7},f:'zuivering van oppervlaktewater'},
+];
+let W=0,speel=null;
+function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);if(w.b.deeltjes)zetWeergave('deeltjes',false);caption(w.f,w.t);
+  if(w.na)speel=setTimeout(()=>{naStap({...w.na,filtreren:false});if(w.na.filtreren)speel=setTimeout(()=>naStap({filtreren:true}),minder()?0:1800);},minder()?0:900);if(!stil)renderUitleg();}
+function renderUitleg(){const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card uitleg"><h2>Oplosbaarheidstabel</h2><p class="small">Klik op een vakje: rechts zie je het zout in water.</p>${tabelHTML({klik:true})}
+    <p><b>Oplosbaarheidsregel:</b> zouten met Na⁺, K⁺, NH₄⁺ of NO₃⁻ lossen <b>altijd goed</b> op.</p></section>
+  <section class="card uitleg"><h2>Stappenplannen</h2>
+    <h3>Twee zoutoplossingen samenvoegen</h3><ol><li>Maak een kleine oplosbaarheidstabel met alle ionen.</li><li>Vul hem in met Binas (g, m, s).</li><li>Bepaal of er een slecht oplosbaar zout ontstaat.</li><li>Noteer de neerslagvergelijking: alleen de ionen die neerslaan.</li></ol>
+    <h3>Een ongewenst ion verwijderen</h3><ol><li>Bepaal welk ion je wilt verwijderen.</li><li>Zoek een ion dat er een slecht oplosbaar zout mee vormt.</li><li>Kies een goed oplosbaar zout met dat ion (oplosbaarheidsregel).</li><li>Filtreer de neerslag af (of laat bezinken en schenk af).</li></ol>
+    <h3>Een zout herkennen</h3><ol><li>Onderzoek de oplosbaarheid.</li><li>Kijk naar de kleur: Cu²⁺ blauw, Fe³⁺ bruingeel.</li><li>Doe een neerslagreactie.</li><li>Doe eventueel een vlamkleuring.</li></ol></section>
+  <section class="card uitleg"><h2>Drinkwater</h2>
+    <h3>Grondwater</h3><div class="schema">${K.GRONDWATER.map(s=>`<span>${esc(s)}</span>`).join('<i>→</i>')}</div>
+    <h3>Oppervlaktewater</h3><div class="schema">${K.OPPERVLAKTEWATER.map(s=>`<span>${esc(s)}</span>`).join('<i>→</i>')}</div>
+    <p class="small">Een blokschema: in een blok staat een proces, bij de pijlen erheen de beginstoffen en bij de pijlen eruit de producten.</p>
+    <h3>Hard water ontharden</h3><ul>${K.ONTHARDEN.map(o=>`<li><b>${esc(o.naam)}:</b> ${esc(o.hoe)}</li>`).join('')}</ul>
+    <p><b>MAC-waarde</b> = maximaal aanvaardbare concentratie. Hoe giftiger een stof, hoe lager die grens. Natrium-ionen: 150 mg per liter. Bestrijdingsmiddelen: 0,0001 mg per liter.</p></section>
+  <section class="card uitleg"><h2>Vlamkleuren</h2><table><tbody>${K.VLAM.map(v=>`<tr><td>${esc(v.ion)}</td><td><span class="kleurstip" style="display:inline-block;width:.95em;height:.95em;border-radius:50%;border:1.3px solid #1d211c;vertical-align:-.12em;margin-right:4px;background:${v.hex}"></span>${esc(v.kleur)}</td></tr>`).join('')}</tbody></table><p class="small">Zoek andere vlamkleuren op in Binas.</p></section>
+  <section class="card uitleg"><h2>Echte neerslagen</h2><p class="small">Eigen opnames. Een video start pas als je op afspelen drukt.</p><div class="mediarij" id="videos"></div></section>`;
+  const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};
+  $('#left').querySelectorAll('.optab button').forEach(b=>b.onclick=()=>{const p=b.dataset.p,n=b.dataset.n;zetBeeld({zout:[p,n],vast:true});caption(esc(K.formule(p,n)),esc(`${K.zoutNaam(p,n)}: ${{g:'goed',m:'matig',s:'slecht'}[K.oplosbaarheid(p,n)]} oplosbaar`));setTimeout(()=>naStap({oplossen:true}),minder()?0:500);});
+  laadVideos();}
+async function laadVideos(){const doel=$('#videos');if(!doel)return;
+  try{const {laadMedia,maakVideo}=await import('../../afbeeldingen/media.js');const lijst=await laadMedia();const ids=new Set(Object.values(K.VIDEO));
+    const items=lijst.filter(m=>ids.has(m.id)&&m.status==='goedgekeurd');if($('#videos')!==doel)return;doel.replaceChildren(...items.map(m=>maakVideo(m)));}
+  catch(e){doel.textContent='De video’s konden niet worden geladen.';}}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
+
+/* ---------- start ---------- */
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

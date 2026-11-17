@@ -46,6 +46,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
   { id: 'verbrandingslab', titel: 'Verbrandingslab', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
+  { id: 'zoutenlab', titel: 'Zoutenlab', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
+    banken: [{ bank: 'zouten', ld: ['eig', 'tabel', 'regel', 'oplverg', 'samen', 'neerverg', 'tribune', 'maken', 'afscheiden', 'blok', 'zwaar', 'verwijder', 'grondwater', 'opperwater', 'ontharden', 'mac', 'herkennen', 'vlam'] }] },
   { id: 'zuren-basenlab', titel: 'Zuren-en-basenlab', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
     banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] }] },
 
