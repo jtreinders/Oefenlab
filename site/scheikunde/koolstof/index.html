@@ -21,6 +21,10 @@
 .groot{font-size:1.3rem;font-weight:700}
 input[type=range]{width:100%}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+.plaat figure,.plaatklap figure{margin:8px 0 0}
+.plaat img,.plaatklap img{display:block;width:100%;height:auto;border:1px solid var(--ol-line);border-radius:8px}
+.plaat figcaption,.plaatklap figcaption{font-size:15px;color:var(--ol-soft);margin-top:6px}
+.plaatklap{margin-top:12px}.plaatklap summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -54,6 +58,7 @@ input[type=range]{width:100%}
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Koolstofchemie: §1 fossiele brandstoffen, aardolie, aardgas en producten; §2 alkanen en alkenen (algemene formules, namen tot en met pentaan/penteen, structuurformules), kraken en °C/K; §3 polymerisatie en de vergelijking met n; §4 kunststoffen, voordelen, thermoplast/thermoharder, composiet; §5 milieu en afbreekbare polymeren. De 17 leerdoelen staan ook in het Toetslab (bank <i>Koolstofchemie</i>) en in <i>Zo leer je dit</i>.</p>
     <p><b>Model en keuzes.</b> Namen boven pentaan (hexaan … hexadecaan) volgen de systematische naamgeving; leerlingen hoeven die niet te kennen. In alkenen staat de dubbele binding steeds aan het begin van de keten. De destillatiekolom is schematisch; aantallen C-atomen per fractie komen uit de methode, kooktrajecten staan in Binas (de tabel in de methode wijkt bij kerosine af van Binas, daarom noemt het lab geen kooktrajecten). Thermoplast en thermoharder zijn een vereenvoudigd ketenmodel. Polystyreen heeft als zijgroep een benzeenring (C₆H₅); die tekent het lab als korte formule.</p>
+    <p><b>Plaat destillatiekolom.</b> Aangeleverd door JT en aangepast aan de methode: bovenin ±20 °C, oven ±375 °C, flessengas in plaats van raffinaderijgassen, geen propeen in het gas (alkenen ontstaan pas bij kraken) en residu in plaats van atmosferisch residu.</p>
     <p><b>Zie ook.</b> <a href="../verbranding/">Verbrandingslab</a> (fossiele brandstoffen, zure regen), <a href="../reactielab.html">Reactielab</a> (kloppend maken), <a href="../scheidingslab.html">Scheidingslab</a> (destilleren).</p>
   </details>
 </div>
@@ -286,7 +291,8 @@ function renderVrij(){
     <span class="seg" role="group" aria-label="Soort"><button type="button" data-al="0" aria-pressed="${!B.alkeen}">alkaan</button><button type="button" data-al="1" aria-pressed="${B.alkeen}" ${B.n<2?'disabled':''}>alkeen</button></span></div>
     <table class="telling"><tbody><tr><td>naam</td><td><b>${esc(K.molecuul(B.n,B.alkeen).naam)}</b>${B.n>5?' <span class="small">(hoef je niet te kennen)</span>':''}</td></tr><tr><td>formule</td><td>${esc(K.molecuul(B.n,B.alkeen).f)}</td></tr><tr><td>algemene formule</td><td>${B.alkeen?'CₙH₂ₙ':'CₙH₂ₙ₊₂'}</td></tr></tbody></table>`;
   if(o==='kolom')inhoud=`<p>Klik op een fractie. Bovenin is het koud, onderin heet.</p><div class="choices">${K.FRACTIES.map(f=>`<button type="button" class="choice ${f.id===B.kolom?'ok':''}" data-fr="${f.id}">${esc(f.naam)}</button>`).join('')}</div>
-    <div class="fb info"><b>${esc(groot(K.fractie(B.kolom).naam))}</b>: ${esc(K.fractie(B.kolom).toep)}.${K.fractie(B.kolom).c?` Moleculen met ${K.fractie(B.kolom).c} C-atomen.`:''}</div>`;
+    <div class="fb info"><b>${esc(groot(K.fractie(B.kolom).naam))}</b>: ${esc(K.fractie(B.kolom).toep)}.${K.fractie(B.kolom).c?` Moleculen met ${K.fractie(B.kolom).c} C-atomen.`:''}</div>
+    <details class="plaatklap"><summary>Bekijk de plaat van een echte destillatiekolom</summary><figure><a href="destillatiekolom.jpg" target="_blank" rel="noopener"><img src="destillatiekolom.jpg" width="1448" height="1086" loading="lazy" alt="${PLAAT_ALT}"></a><figcaption>Klik op de plaat om hem groot te openen.</figcaption></figure></details>`;
   if(o==='kraak'){const [n,m]=B.kraak;inhoud=`<p>Kies een alkaan en waar de keten breekt. Druk dan op <b>Kraak</b>.</p>
     <label class="small" for="kn">Start-alkaan: ${n} C-atomen (${esc(K.alkaan(n).f)})</label><input type="range" id="kn" min="4" max="16" value="${n}">
     <label class="small" for="km">Het alkaan krijgt ${m} C-atomen, het alkeen ${n-m}</label><input type="range" id="km" min="1" max="${n-2}" value="${m}">
@@ -342,11 +348,14 @@ const WALK=[
 ];
 let Wi=0,speel=null;
 function gaWalk(i,stil){clearTimeout(speel);Wi=i;const w=WALK[Wi];zetBeeld(w.b);caption(w.f,w.t);if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:1200);if(!stil)renderUitleg();}
+const PLAAT_ALT='Plaat van een destillatiekolom. Aardolie wordt in een oven verhit tot ongeveer 375 °C en gaat onder in de kolom. Boven is het ongeveer 20 °C. Van boven naar beneden komen eruit: flessengas (C1 tot C4, campinggas), benzine en nafta, kerosine of petroleum, gasolie of dieselolie, en onderin het residu dat wordt gescheiden in stookolie en asfaltbitumen.';
+const PLAAT=`<section class="card plaat"><h2>Plaat: de destillatiekolom</h2><figure><a href="destillatiekolom.jpg" target="_blank" rel="noopener"><img src="destillatiekolom.jpg" width="1448" height="1086" loading="lazy" alt="${PLAAT_ALT}"></a><figcaption>Fractioneerkolom is een ander woord voor destillatiekolom. Klik op de plaat om hem groot te openen.</figcaption></figure></section>`;
 function renderUitleg(){const w=WALK[Wi];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${Wi+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<Wi?'done':''} ${i===Wi?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${Wi===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${Wi===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  ${Wi===1||Wi===2?PLAAT:''}
   <section class="card uitleg"><h2>Alkanen en alkenen</h2><table><thead><tr><th>C</th><th>alkaan</th><th>alkeen</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td>${n}</td><td>${esc(K.alkaan(n).naam)} ${esc(K.alkaan(n).f)}</td><td>${n>1?esc(K.alkeen(n).naam)+' '+esc(K.alkeen(n).f):'—'}</td></tr>`).join('')}</tbody></table>
     <p>Alkaan: <b>CₙH₂ₙ₊₂</b> (verzadigd). Alkeen: <b>CₙH₂ₙ</b> (onverzadigd, één dubbele binding).</p></section>
   <section class="card uitleg"><h2>Fracties van aardolie</h2><p class="small">Van boven (koud) naar beneden (heet).</p><table><thead><tr><th>fractie</th><th>C-atomen</th><th>toepassing</th></tr></thead><tbody>${K.FRACTIES.map(f=>`<tr><td>${esc(f.naam)}</td><td>${f.c?esc(f.c):'—'}</td><td>${esc(f.toep)}</td></tr>`).join('')}</tbody></table><p class="small">Kooktrajecten zoek je op in Binas.</p></section>
