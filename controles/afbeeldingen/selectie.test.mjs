@@ -12,7 +12,7 @@ assert.equal(kies({ onderwerp:'stikstof', type:'rutherford-3d' }).id, 'stikstof-
 assert.equal(kies({ onderwerp:'zuurstof', type:'rutherford-3d' }), null, 'Geen goedgekeurd los zuurstofbeeld beschikbaar');
 assert.equal(kies({ id:'zuurstof-rutherford-3d-v4' }), null);
 assert.equal(kies({ id:'zuurstof-rutherford-3d-v4', alleenGoedgekeurd:false }).status, 'afgekeurd');
-assert.equal(kies({ onderwerp:'alcohol', categorie:'stoffen' }), null, 'Gemengde alcoholvoorstelling is niet goedgekeurd');
+assert.equal(kies({ onderwerp:'alcohol', categorie:'stoffen' }).id, 'alcohol-vergelijking', 'Gebruiker heeft alcoholvergelijking expliciet goedgekeurd; inhoudelijke beperking blijft gelden');
 assert.equal(kies({ onderwerp:'glas', categorie:'stoffen' }).id, 'suspensie-vergelijking', 'Selectie op gecontroleerde inhoud, niet bronnaam');
 assert.equal(kies({ onderwerp:'kaarsvet', categorie:'stoffen' }).id, 'glas-vergelijking');
 assert.equal(kies({ onderwerp:'koper', categorie:'stoffen' }).id, 'koper-vergelijking');
@@ -25,8 +25,23 @@ assert.ok(url.endsWith('/site/img/labmateriaal/lijntekeningen/bekerglas-lijnteke
 for (const a of lijst) {
  const resultaat=kies({ id:a.id });
  assert.equal(!!resultaat, a.status==='goedgekeurd');
- if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(resultaat,null);
+ if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(!!resultaat,a.status==='goedgekeurd','Alleen expliciet goedgekeurde atoomvergelijkingen mogen worden geselecteerd');
 }
+// Definitieve catalogusbeoordeling: alle 206 records expliciet beoordeeld.
+assert.equal(lijst.length, 206);
+assert.equal(lijst.filter(a=>a.status==='goedgekeurd').length,180);
+assert.equal(lijst.filter(a=>a.status==='afgekeurd').length,26);
+assert.equal(lijst.filter(a=>a.status==='controle_nodig').length,0);
+for (const a of lijst.filter(a=>a.status==='afgekeurd')) {
+ assert.equal(kies({id:a.id}),null, 'Afgekeurde afbeelding mag niet leerlinggericht selecteerbaar zijn: '+a.id);
+}
+assert.equal(kies({id:'waterstof-vergelijking'}).id,'waterstof-vergelijking');
+assert.equal(kies({id:'alcohol-vergelijking'}).id,'alcohol-vergelijking');
+assert.equal(kies({id:'ijzer-vergelijking'}).id,'ijzer-vergelijking');
+assert.equal(kies({id:'reageerbuisknijper-vergelijking-v1'}).id,'reageerbuisknijper-vergelijking-v1');
+assert.equal(kies({id:'stikstof-vergelijking'}),null);
+assert.equal(kies({id:'koper-kristalrooster-vergelijking'}),null);
+console.log('Batches 1–5: 180 vrijgegeven, 26 geblokkeerd, 0 openstaand: geslaagd.');
 console.log('Selectie, goedkeuringsgrens, correcties, URL-beveiliging en 2D-fallback: geslaagd.');
 
 // Een foutief verhoogde status mag de expliciete docentgrens niet omzeilen.
