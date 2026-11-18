@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'controles/privacy/**'
+      - 'site/disclaimer.html'
+      - 'site/index.html'
       - '.github/workflows/privacy-audit.yml'
   workflow_dispatch:
 jobs:
@@ -15,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Regressietest privacyscanner
         run: python3 controles/privacy/inventariseer.test.py
+      - name: Controleer privacytekst en footerverwijzingen
+        run: python3 controles/privacy/publicatiepagina.test.py
       - name: Inventariseer volledige site checkout
         run: |
           python3 controles/privacy/inventariseer.py > "$RUNNER_TEMP/privacy-inventaris.json"
