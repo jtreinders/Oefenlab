@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "peildatum": "2026-11-18",
+ "uitleg": "Stijlregister Rekenhuis. Drie soorten beeld worden strikt gescheiden: 'concept' (stijlbeeld, nooit spelasset), 'bronobject' (losse bronbeelden of modellen waaruit assets kunnen ontstaan) en 'geintegreerd' (werkelijk door het spel geladen assets). Paden zijn relatief aan de repositoryroot. Hashes staan in hashes.json en worden door controleer.py bewaakt: een vastgelegd bestand mag nooit stil veranderen.",
+ "gemeenschappelijk": {
+  "kwaliteitsreferentie": "bronnen/rekenhuis/visueel/rekenhuis-goedgekeurd-concept.jpg",
+  "stijlconcepten": "bronnen/rekenhuis/visueel/stijlconcepten-2026-11-18.png",
+  "projectie": "2:1 dimetrisch, tegel 80x40, project(x,y) = (300+40(x-y), 100+20(x+y)); Blender: orthografisch, rotatie X 60, Y 0, Z 45 graden",
+  "licht": "hoofdlicht linksboven in beeld, contactschaduw naar rechtsonder (REKENHUIS-VISUELE-STANDAARD.md §5)",
+  "palet": "bronnen/rekenhuis/visueel/palet.svg"
+ },
+ "stijlen": [
+  {
+   "id": "cozy-nature", "naam": "Cozy & Nature", "configId": "cozy-nature",
+   "catalogus": "actief op main (10 artikelen)",
+   "concepten": ["bronnen/rekenhuis/visueel/rekenhuis-goedgekeurd-concept.jpg"],
+   "bronobjecten": ["bronnen/rekenhuis/stijlen/bewaard/productie__cozy-nature__voor-achter-bron.png"],
+   "geintegreerd": {"main": "site/wiskunde/rekenhuis/assets/cozy-*-{0..3}.svg (procedurele SVG)", "kandidaten": ["PR #411 AI-WebP (JT 18-11: scheef, bed te klein)", "Blender-proef 18-11 (nog niet in PR)"]},
+   "goedkeuring": {"concept": "goedgekeurd (algemeen concept)", "object": "open", "asset": "open", "integratie": "open"},
+   "ontbreekt": ["eigen Cozy-kamerconcept op hoge resolutie", "objectbeelden die recht op de vloer staan"]
+  },
+  {
+   "id": "hardcore-gaming", "naam": "Hardcore Gaming", "configId": "hardcore-gaming",
+   "catalogus": "actief op main (10 artikelen; gaming-bed en gaming-rug alleen in PR #390/#410)",
+   "concepten": ["bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip"],
+   "bronobjecten": ["bronnen/rekenhuis/visueel/hardcore-gaming-losse-assets.zip", "bronnen/rekenhuis/stijlen/bewaard/productie__gaming__voor-achter-bron.png", "bronnen/rekenhuis/stijlen/bewaard/visueel__hybride-gaming__stoel-bron.png", "bronnen/rekenhuis/stijlen/bewaard/visueel__hybride-gaming__bank-bron.png"],
+   "geintegreerd": {"main": "site/wiskunde/rekenhuis/assets/gaming-*-{0..3}.svg", "kandidaten": ["PR #410 (JT 18-11: kast scheef, bed te klein)", "PR #390 hybride stoel/bank"]},
+   "goedkeuring": {"concept": "aangeleverd door JT, geen formeel akkoord vastgelegd", "object": "open", "asset": "open", "integratie": "open"},
+   "ontbreekt": ["kamerconcept als los bestand (alleen uitsneden in zip)", "vier rechte aanzichten per meubel"]
+  },
+  {
+   "id": "urban-street", "naam": "Urban & Street", "configId": "urban-street",
+   "catalogus": "actief op main (9 artikelen)",
+   "concepten": ["bronnen/rekenhuis/visueel/urban-street-referentiekaart.svg"],
+   "bronobjecten": ["bronnen/rekenhuis/productie/urban-street/voor-achter-bron.png"],
+   "geintegreerd": {"main": "site/wiskunde/rekenhuis/assets/urban-trial/*.svg en urban-productie (PR #412 gemerged 13-11)", "kandidaten": []},
+   "goedkeuring": {"concept": "open", "object": "afgekeurd door JT (8-11)", "asset": "open", "integratie": "afgekeurd door JT (8-11)"},
+   "ontbreekt": ["goedgekeurd AI-kamerconcept als rasterbeeld"]
+  },
+  {
+   "id": "garden", "naam": "Tuin & buiten", "configId": null,
+   "catalogus": "actief op main (16 tuinartikelen, 6 sportprojecten)",
+   "concepten": ["bronnen/rekenhuis/visueel/referenties-4c/foto-6.jpg", "bronnen/rekenhuis/visueel/garden-4d/referentie-overzicht.jpg"],
+   "bronobjecten": ["bronnen/rekenhuis/visueel/garden-4d/bench-bron.png", "bronnen/rekenhuis/visueel/garden-4d/fence-bron.png", "bronnen/rekenhuis/visueel/garden-4d/flowers-bron.png", "bronnen/rekenhuis/visueel/garden-4d/lounger-bron.png", "bronnen/rekenhuis/visueel/garden-4d/pond-bron.png", "bronnen/rekenhuis/visueel/garden-4d/shrub-bron.png", "bronnen/rekenhuis/visueel/garden-4d/umbrella-bron.png", "bronnen/rekenhuis/visueel/boom-4c-bron.png", "bronnen/rekenhuis/stijlen/bewaard/productie__garden__voor-achter-bron.png"],
+   "geintegreerd": {"main": "boom 4C (tree-assets.mjs) + vectorbasis", "kandidaten": ["PR #413 (JT 18-11: boom te klein)", "PR #526 grotere boom"]},
+   "goedkeuring": {"concept": "garden-4d-bronnen door JT beter bevonden dan productiekamer", "object": "open", "asset": "open", "integratie": "open"},
+   "ontbreekt": []
+  },
+  {
+   "id": "retro", "naam": "Retro Arcade", "configId": "retro",
+   "catalogus": "alleen geregistreerd; geen eigen artikelen (proef hergebruikt sofa, desk, gaming-pc)",
+   "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/retro.png", "bronnen/rekenhuis/stijlen/bewaard/retro-arcade-pilot__references__style-room.png", "bronnen/rekenhuis/stijlen/bewaard/retro-arcade-pilot__references__style-arcade-revision.png"],
+   "bronobjecten": ["bronnen/rekenhuis/stijlen/bewaard/retro-arcade-pilot__references__desk-main.png", "bronnen/rekenhuis/stijlen/bewaard/retro-arcade-pilot__references__sofa-main.png", "bronnen/rekenhuis/stijlen/bewaard/retro-arcade-pilot__references__pc-main.png"],
+   "geintegreerd": {"main": "geen", "kandidaten": ["PR #414 (JT 18-11: alles scheef)", "PR #521 Blender-bureau"]},
+   "goedkeuring": {"concept": "voorstel", "object": "open", "asset": "open", "integratie": "open"},
+   "ontbreekt": ["catalogusbesluit (arcadekast e.d.) door JT"]
+  },
+  {"id": "neon-cyber", "naam": "Neon & Cyber", "configId": "neon-cyber", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/neon-cyber.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "eigen palet (niet samenvoegen met Hardcore Gaming)", "artikellijst"]},
+  {"id": "cute-pastel", "naam": "Cute & Pastel", "configId": null, "catalogus": "geen; alleen ontwerpvoorstel", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/cute-pastel.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "groot kamerconcept", "artikellijst"]},
+  {"id": "luxury-modern", "naam": "Luxury & Modern", "configId": null, "aliasVraag": "Is dit de bestaande config-ID 'modern'? Besluit JT.", "catalogus": "geen", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/luxury-modern.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "groot kamerconcept", "artikellijst"]},
+  {"id": "fantasy-magic", "naam": "Fantasy & Magic", "configId": null, "catalogus": "geen", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/fantasy-magic.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "groot kamerconcept", "artikellijst"]},
+  {"id": "tropical-beach", "naam": "Tropical & Beach", "configId": null, "catalogus": "geen", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/tropical-beach.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "groot kamerconcept", "artikellijst"]},
+  {"id": "space-future", "naam": "Space & Future", "configId": null, "catalogus": "geen", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/space-future.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "groot kamerconcept", "artikellijst"]},
+  {"id": "sport-stadion", "naam": "Sport & Stadion", "configId": null, "catalogus": "geen; Sport & Team eerder onderzocht in ChatGPT, binaire bestanden niet in GitHub", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/sport-stadion.png", "bronnen/rekenhuis/visueel/referenties-4c/foto-5.jpg", "bronnen/rekenhuis/visueel/referenties-4c/foto-10.jpg"], "bronobjecten": [], "geintegreerd": {"main": "geen (sportprojecten in de tuin zijn een ander onderdeel)", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["Sport & Team-bestanden uit ChatGPT (sport_team_v2/v3) als JT ze wil bewaren", "stijl-ID besluit"]},
+  {"id": "groen-wit-voetbal", "naam": "Groen-witte voetbalstijl", "configId": null, "catalogus": "geen", "let_op": "geen clublogo's of officiele clubkenmerken; eigen neutraal embleem", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/groen-wit-voetbal.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["stijl-ID besluit", "artikellijst"]},
+  {"id": "scandinavisch", "naam": "Scandinavisch", "configId": "scandinavisch", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/scandinavisch.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]},
+  {"id": "industrieel", "naam": "Industrieel", "configId": "industrieel", "catalogus": "alleen geregistreerd", "let_op": "overlap met Urban & Street bewaken", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/industrieel.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]},
+  {"id": "klassiek", "naam": "Klassiek", "configId": "klassiek", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/klassiek.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]},
+  {"id": "bohemian", "naam": "Bohemian", "configId": "bohemian", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/bohemian.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]},
+  {"id": "landelijk", "naam": "Landelijk", "configId": "landelijk", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/landelijk.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]},
+  {"id": "japandi", "naam": "Japandi", "configId": "japandi", "catalogus": "alleen geregistreerd", "concepten": ["bronnen/rekenhuis/stijlen/concepten-2026-11-18/japandi.png"], "bronobjecten": [], "geintegreerd": {"main": "geen", "kandidaten": []}, "goedkeuring": {"concept": "voorstel", "object": "-", "asset": "-", "integratie": "-"}, "ontbreekt": ["groot kamerconcept", "artikellijst"]}
+ ]
+}
