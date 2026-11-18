@@ -9,7 +9,7 @@ const visual=(item,r,p,opts)=>$('compare').checked?resolveVisual(item,r,p,opts):
 function tell(text){$('status').textContent=text;}
 function persist(){if(!writable){tell('Opslag is geblokkeerd of beschadigd. Deze vensterproef blijft speelbaar. Exporteer je kamer om haar te bewaren.');return;}try{storage.setItem(key,exportGame(game))}catch{writable=false;tell('Opslaan lukt niet. Exporteer je kamer om haar te bewaren.')}}
 function render(){
- renderEstate($('world'),game,{profile,selected,camera:{x:0,y:0,zoom:1},visualResolver:visual,showHouse:false});$('world').setAttribute('viewBox','120 100 990 650');
+ renderEstate($('world'),game,{profile,selected,camera:{x:0,y:0,zoom:1},visualResolver:visual,showHouse:false});$('world').setAttribute('viewBox','120 45 990 705');
  $('world').querySelector('.parcel-label')?.remove();
  if(!$('compare').checked){
   const ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs');defs.innerHTML='<filter id="production-contact" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>';$('world').prepend(defs);
