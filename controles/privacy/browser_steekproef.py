@@ -48,10 +48,10 @@ def main():
                 data = aantallen(page)
                 cookies = len(context.cookies())
                 hostnames = ", ".join(sorted(hosts)) or "geen"
-                regels.append(f"| \`{pad}\` | {response.status if response else '—'} | {cookies} | "
+                regels.append(f"| `{pad}` | {response.status if response else '—'} | {cookies} | "
                               f"{data['localStorage']} | {data['sessionStorage']} | {hostnames} |")
             except Exception as error:
-                regels.append(f"| \`{pad}\` | fout | — | — | — | niet vastgesteld |")
+                regels.append(f"| `{pad}` | fout | — | — | — | niet vastgesteld |")
                 print(f"Browsersteekproef kon {pad} niet volledig controleren: {type(error).__name__}")
             finally:
                 context.close()
