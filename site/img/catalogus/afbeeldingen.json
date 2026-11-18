@@ -497,9 +497,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Versie zonder duidelijke keramische kern. Versie v2 is herkenningsvoorbeeld; beide behouden.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Versie zonder duidelijke keramische kern. Versie v2 is herkenningsvoorbeeld; beide behouden. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1254,
     "hoogte": 1254,
@@ -792,9 +792,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 640,
@@ -829,9 +829,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 640,
@@ -1011,9 +1011,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 640,
@@ -1309,9 +1309,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 1170,
@@ -1674,9 +1674,9 @@
       "havo",
       "vwo"
     ],
-    "status": "controle_nodig",
-    "goedkeuring": null,
-    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen.",
+    "status": "goedgekeurd",
+    "goedkeuring": "Expliciete gebruikersgoedkeuring batch 2 op 18-11-2026 voor exact deze catalogusversie.",
+    "opmerkingen": "Geen expliciete inhoudelijke goedkeuring. Niet zichtbaar in leerlingonderdelen. Goedgekeurd voor het beschreven illustratieve/herkenningsgebruik; deze beoordeling is geen afzonderlijke verificatie van praktische veiligheid of technische maatvoering.",
     "voorkeur": 0,
     "breedte": 1280,
     "hoogte": 640,
@@ -5921,7 +5921,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
     "aflezing": {
-      "waarde": 4.0,
+      "waarde": 4,
       "eenheid": "ml",
       "marge": 0.1,
       "bron": "JT, 16-11-2026"
@@ -5962,7 +5962,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
     "aflezing": {
-      "waarde": 3.0,
+      "waarde": 3,
       "eenheid": "ml",
       "marge": 0.1,
       "bron": "JT, 16-11-2026"
@@ -6179,7 +6179,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Veerunster van 10 N (groen) zonder last. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 0.0,
+      "waarde": 0,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6221,7 +6221,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Veerunster van 10 N met twee gewichten van 50 g. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 1.0,
+      "waarde": 1,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 2 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6263,7 +6263,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Close-up van een veerunster van 10 N met vier gewichten van 50 g. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 2.0,
+      "waarde": 2,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 4 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6305,7 +6305,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Veerunster van 5 N (blauw) zonder last. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 0.0,
+      "waarde": 0,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6347,7 +6347,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Close-up van de schaal van een veerunster van 5 N zonder last. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 0.0,
+      "waarde": 0,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 0 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6473,7 +6473,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Veerunster van 5 N met twee gewichten van 50 g. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 1.0,
+      "waarde": 1,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 2 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6515,7 +6515,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 3.0,
+      "waarde": 3,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 6 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
@@ -6557,7 +6557,7 @@
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Close-up van een veerunster van 5 N met zes gewichten van 50 g. Lees af bij de rode streep.",
     "aflezing": {
-      "waarde": 3.0,
+      "waarde": 3,
       "eenheid": "N",
       "marge": 0.1,
       "bron": "JT, 16-11-2026: 6 gewicht(en) van 50 g, 0,5 N per gewicht; schaal komt overeen"
