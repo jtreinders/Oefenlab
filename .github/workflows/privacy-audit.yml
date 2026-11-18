@@ -7,6 +7,8 @@ on:
       - 'controles/privacy/**'
       - 'site/disclaimer.html'
       - 'site/index.html'
+      - 'site/homepage.js'
+      - '.github/scripts/sftp_publiceer_site.py'
       - '.github/workflows/privacy-audit.yml'
   workflow_dispatch:
 jobs:
@@ -19,6 +21,8 @@ jobs:
         run: python3 controles/privacy/inventariseer.test.py
       - name: Controleer privacytekst en footerverwijzingen
         run: python3 controles/privacy/publicatiepagina.test.py
+      - name: Controleer release-identificatie
+        run: python3 controles/privacy/release-identificatie.test.py
       - name: Inventariseer volledige site checkout
         run: |
           python3 controles/privacy/inventariseer.py > "$RUNNER_TEMP/privacy-inventaris.json"
