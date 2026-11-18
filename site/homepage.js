@@ -8,7 +8,7 @@ function mountHome(){
  $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
  // De daadwerkelijke publicatieversie komt uit versie.json, niet uit een ongepubliceerde PR.
  // Alleen op jtreinders.nl: lokaal en in de controles bestaat versie.json niet (dat gaf een 404).
- const versionNode=$("siteversie");if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&v.siteversie.length<24)versionNode.textContent=" · "+v.siteversie;}).catch(()=>{});}
+ const versionNode=$("siteversie");if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&/^v[0-9]+\.[0-9]{3}$/.test(v.siteversie))versionNode.textContent=" · "+v.siteversie;else if(v&&typeof v.commit==="string"&&/^[0-9a-f]{40}$/.test(v.commit))versionNode.textContent=" · release "+v.commit.slice(0,12);}).catch(()=>{});}
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){
   target.append(el("p","card","De lijst met onderdelen kan niet worden gelezen. Probeer de pagina opnieuw te laden."));return;
  }
