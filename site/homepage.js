@@ -81,7 +81,9 @@ function mountHome(){
     const labels=el("div","kaartlabels");
     if(item.soort)labels.append(el("span","pill",item.soort));
     for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
-    if(item.kwaliteitsstatus==="beta"||item.kwaliteitsstatus==="proefversie"){const label=item.kwaliteitsstatus==="beta"?"Bèta":"Proefversie";const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=label==="Bèta"?"Dit onderdeel wordt nog verbeterd.":"Dit onderdeel is experimenteel en wordt nog getest.";labels.append(badge);}
+    const KWALITEIT={beta:["Bèta","Dit onderdeel wordt nog verbeterd."],proefversie:["Proefversie","Dit onderdeel is experimenteel en wordt nog getest."],ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
+    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
+    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
     if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
     card.append(labels,el("p","muted",item.tekst||""));
     if(item.varianten?.length){

@@ -92,3 +92,5 @@ footer.wrap { padding-bottom:32px; border-top:1px solid var(--line); }
 .kwaliteitslabel { font-weight:800; border-width:1px; }
 .kwaliteitslabel-beta { background:#fff3d5; color:#6d4200; border-color:#bb841d; }
 .kwaliteitslabel-proefversie { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
+.kwaliteitslabel-ontwikkeling { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
+.mobiellabel { font-weight:700; }
