@@ -4,7 +4,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function mountHome(){
  const target=$("results");if(!target)return;
  const site=window.SITE||{};
- $("titel").textContent=site.titel||"Oefenlab";document.title=site.titel||"Oefenlab";
+ $("titel").textContent=site.titel||"Oefenlab";
  $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
  // De daadwerkelijke publicatieversie komt uit versie.json, niet uit een ongepubliceerde PR.
  // Alleen op jtreinders.nl: lokaal en in de controles bestaat versie.json niet (dat gaf een 404).
