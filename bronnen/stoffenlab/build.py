@@ -7,7 +7,7 @@ base=re.sub(r':root\[data-theme="dark"\]\{.*?\}\n','',base,flags=re.S)
 css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
 css=css.replace('#1f8a4c','#17703f')
 # Labs met een knop naar Zo leer je dit. Voeg een lab toe als het ook in site/leren/labs.js staat.
-LEREN={'stoffenlab','deeltjeslab','scheidingslab'}
+LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab'}
 # Labs die de afbeeldingenbibliotheek (site/afbeeldingen/) gebruiken.
 AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
 AFB_JS={'stoffenlab','scheidingslab'}
