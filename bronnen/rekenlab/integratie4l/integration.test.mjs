@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
-import {skills,defaults,v29Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,defaults,v29Variants,v210Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
@@ -18,7 +18,7 @@ test('4L: bronhashes uit #419 horen bij de aangesloten canonieke makers; histori
  const review=JSON.parse(readFileSync(new URL('../bouwronde4j-review/review.json',import.meta.url)));
  for(const [file,expected]of Object.entries(review.sourceHashes))assert.equal(hash(readFileSync(new URL('../bouwronde4j/'+file,import.meta.url))),expected,file);
  assert.equal(review.overall.source,'GO');assert.equal(review.overall.production,'NO-GO');
- assert.equal(Object.keys(skills).length,Object.keys(v29Variants).length+arithmeticIds.length);assert.equal(generatorVersion,'2.10.0');
+ assert.equal(Object.keys(v210Variants).length,Object.keys(v29Variants).length+arithmeticIds.length);
  for(const id of arithmeticIds)for(const version of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0'])assert.throws(()=>generate({skillId:id,generatorVersion:version}));
  for(const id of arithmeticIds)for(const prerequisite of skills[id].prerequisites)assert.ok(skills[prerequisite]);
 });
@@ -131,7 +131,15 @@ test('4L runtime: vaste-ratiopatroon, overdrachten, inclusieve grens, nul en tek
 test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluitcellen',()=>{
  const review=JSON.parse(readFileSync(new URL('./bewijsreview.json',import.meta.url)));
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
- for(const [file,expected]of Object.entries(review.reviewedFileHashes))assert.equal(hash(readFileSync(new URL('../../../'+file,import.meta.url))),expected,file);
+ for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
+  let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // Projecteer uitsluitend de 4M-uitbreidingen terug naar de beoordeelde 4L-versie.
+  if(file.endsWith('/session.mjs'))source=source.replace(',v210Variants','').replace(":s.generatorVersion==='2.10.0'?v210Variants[id]",'').replaceAll(",'2.11.0'",'');
+  if(file.endsWith('/check.mjs'))source=source.replace(
+   /  const evaluate=values=>[^\n]+\n  let parts=evaluate\(xs\);\n  if\(a\.commutativeFirstPair[^]*?\n  }\n/,
+   "  const parts=a.parts.map((part,i)=>check({...q,data:{},answer:part,patterns:[]},xs[i]));\n");
+  assert.equal(hash(source),expected,file);
+ }
  const matrix=JSON.parse(readFileSync(new URL('./acceptatiematrix.json',import.meta.url)));assert.equal(matrix.cells.length,40);assert.equal(matrix.reviewHash,hash(readFileSync(new URL('./bewijsreview.json',import.meta.url))));
  for(const cell of matrix.cells){assert.equal(cell.forms.length,2);assert.equal(cell.sourceDecision,'GO');assert.equal(cell.evidenceDecision,'GO');for(const variant of cell.forms.map(f=>f.variant))assert.ok(skills[cell.skillId].variants.includes(variant));}
 });

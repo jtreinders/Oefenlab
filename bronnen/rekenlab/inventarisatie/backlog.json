@@ -9,37 +9,6 @@
   "selectionReason": "4N-voorstel: verbind deel van een gekozen geheel, breuk als eerlijke deling en omzetting met expliciete kommanotatie. Zie voorstel-4n.md.",
   "items": [
     {
-      "id": "rk.g.010",
-      "status": "bronprototype",
-      "score": 94,
-      "prerequisiteDependents": 13,
-      "poVmboRelevance": "basis",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": false,
-      "needed": "Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening.",
-      "dependencies": [
-        "rk.g.001",
-        "rk.g.008"
-      ]
-    },
-    {
-      "id": "rk.g.013",
-      "status": "bronprototype",
-      "score": 94,
-      "prerequisiteDependents": 8,
-      "poVmboRelevance": "basis",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": false,
-      "needed": "a.divide toetst quotiënt, niet beide betekenissen verdelen/groeperen afzonderlijk.",
-      "dependencies": [
-        "rk.g.010"
-      ]
-    },
-    {
       "id": "rk.g.024",
       "status": "gedeeltelijke_runtimeoverlap",
       "score": 94,
@@ -91,6 +60,22 @@
       ]
     },
     {
+      "id": "rk.g.010",
+      "status": "gedeeltelijk_actief",
+      "score": 74,
+      "prerequisiteDependents": 13,
+      "poVmboRelevance": "basis",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
+      "dependencies": [
+        "rk.g.001",
+        "rk.g.008"
+      ]
+    },
+    {
       "id": "rk.g.012",
       "status": "gedeeltelijk_actief",
       "score": 74,
@@ -105,6 +90,21 @@
         "rk.g.003",
         "rk.g.010",
         "rk.g.011"
+      ]
+    },
+    {
+      "id": "rk.g.013",
+      "status": "gedeeltelijk_actief",
+      "score": 74,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "basis",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "selectedForNextRound": false,
+      "needed": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
+      "dependencies": [
+        "rk.g.010"
       ]
     },
     {
@@ -173,22 +173,6 @@
       ]
     },
     {
-      "id": "rk.g.044",
-      "status": "bronprototype",
-      "score": 70,
-      "prerequisiteDependents": 5,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt.",
-      "dependencies": [
-        "rk.g.004",
-        "rk.g.005"
-      ]
-    },
-    {
       "id": "rk.g.001",
       "status": "ontbreekt",
       "score": 66,
@@ -247,23 +231,6 @@
       "needed": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
       "dependencies": [
         "rk.g.024",
-        "rk.g.008",
-        "rk.g.009"
-      ]
-    },
-    {
-      "id": "rk.g.045",
-      "status": "bronprototype",
-      "score": 66,
-      "prerequisiteDependents": 4,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt.",
-      "dependencies": [
-        "rk.g.044",
         "rk.g.008",
         "rk.g.009"
       ]
@@ -574,23 +541,6 @@
       ]
     },
     {
-      "id": "rk.g.046",
-      "status": "bronprototype",
-      "score": 54,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt.",
-      "dependencies": [
-        "rk.g.044",
-        "rk.g.012",
-        "rk.g.014"
-      ]
-    },
-    {
       "id": "rk.b.011",
       "status": "gedeeltelijke_runtimeoverlap",
       "score": 52,
@@ -632,6 +582,22 @@
       "dependencies": [
         "rk.v.003",
         "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.g.044",
+      "status": "gedeeltelijk_actief",
+      "score": 50,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen.",
+      "dependencies": [
+        "rk.g.004",
+        "rk.g.005"
       ]
     },
     {
@@ -746,6 +712,23 @@
         "rk.m.007",
         "rk.m.012",
         "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.g.045",
+      "status": "gedeeltelijk_actief",
+      "score": 46,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.",
+      "dependencies": [
+        "rk.g.044",
+        "rk.g.008",
+        "rk.g.009"
       ]
     },
     {
@@ -1255,10 +1238,27 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "needed": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
       "dependencies": [
         "rk.g.024",
         "rk.g.036",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.046",
+      "status": "gedeeltelijk_actief",
+      "score": 34,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "selectedForNextRound": false,
+      "needed": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.",
+      "dependencies": [
+        "rk.g.044",
+        "rk.g.012",
         "rk.g.014"
       ]
     },
@@ -1715,7 +1715,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": false,
-      "needed": "Ggd en kgv, ook bij onderling ondeelbare getallen; geen bewijs voor de gebruikte methode.",
+      "needed": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
       "dependencies": [
         "rk.g.022"
       ]

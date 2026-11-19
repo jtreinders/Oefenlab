@@ -42,6 +42,15 @@ function render(){
   $('visual').innerHTML='<div class="table-wrap"><table class="ratio-table"><caption>Getoonde prijzen</caption><thead><tr><th scope="col">Aantal eenheden</th><th scope="col">Prijs in euro</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.split('|').map(cell=>'<td>'+esc(displayNumber(cell.trim()))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
 
+ if(d.foundation4m&&d.visual?.kind==='line'){
+  disposeLine=mountIntegerLine($('visual'),d.visual,()=>{if(!free&&!answered)action(async()=>{await rpc('help');notice('! Je telt met ondersteuning.','hint');});});
+ }
+ if(d.foundation4m&&d.visual?.kind==='array'){
+  const cells=d.visual.cells;
+  const size=26,gap=3,cols=cells[0].length;
+  const caption=cells.map(row=>`<p>${esc('Rij: '+row.map(cell=>cell?'donker':'licht').join(', ')+'.')}</p>`).join('');
+  $('visual').innerHTML=`<svg role="img" aria-label="Rechthoekige ordening. Zie de beschrijving eronder." viewBox="0 0 ${cols*size} ${cells.length*size}" width="${cols*size}" style="max-width:100%">${cells.flatMap((row,y)=>row.map((cell,x)=>`<rect x="${x*size+1}" y="${y*size+1}" width="${size-gap}" height="${size-gap}" fill="${cell?'var(--vak)':'var(--vak-soft)'}" stroke="var(--vak)"/>`)).join('')}</svg><details><summary>Ordening in woorden</summary>${caption}</details>`;
+ }
  if(p==='whole-numberline'||p==='decimal-numberline')disposeLine=mountIntegerLine($('visual'),d,()=>{if(!free&&!answered)action(async()=>{await rpc('help');notice('! Je telt met ondersteuning. Bereken zelf het getal op de lijn.','hint');});},{onSelect:d.task==='place'?index=>{if($('answer'))$('answer').value=index===null?'':String(index);}:null});
  if(['table-read','table-fill','table-input','graph'].includes(p))$('visual').innerHTML=table(d.xs,d.ys,p==='table-input'||p==='graph');
  if(p==='strip')$('visual').innerHTML=`<div role="img" aria-label="${d.n} gekleurde delen; één geheel heeft ${d.d} gelijke delen">${Array.from({length:d.units||1},(_,unit)=>`<div>${d.units>1?`<span class="ol-muted">Geheel ${unit+1}</span>`:''}<div class="strip">${Array.from({length:d.d},(_,i)=>`<span class="${unit*d.d+i<d.n?'filled':''}"></span>`).join('')}</div></div>`).join('')}</div>`;
