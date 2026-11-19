@@ -300,6 +300,153 @@ export function wissel(m,c,x,y){
   return k;
 }
 
+/* ---------- wig-streeptekening ----------
+   Projectie van de 3D-vorm op het vlak waarin de zware atomen het meest
+   uitgespreid liggen. Dat is een echte draaiing (geen spiegeling), dus de
+   tekening heeft dezelfde R/S als het 3D-model. Bindingen vanaf een
+   stereocentrum naar de kijker toe = wig, van de kijker af = streep.
+   Koolstofatomen zonder label (skeletformule); heteroatomen met hun H's
+   (OH, NH₂); bij een stereocentrum staat de H er los bij. */
+function hoofdassen(punten){
+  const n=punten.length,mid=maal(punten.reduce(plus,[0,0,0]),1/n);
+  const C=[[0,0,0],[0,0,0],[0,0,0]];
+  for(const p of punten){const d=min(p,mid);for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i][j]+=d[i]*d[j];}
+  // Jacobi-rotaties voor een symmetrische 3×3-matrix
+  const A=C.map(r=>[...r]),V=[[1,0,0],[0,1,0],[0,0,1]];
+  for(let it=0;it<50;it++){
+    let p=0,q=1;for(const [i,j] of [[0,1],[0,2],[1,2]])if(Math.abs(A[i][j])>Math.abs(A[p][q]))[p,q]=[i,j];
+    if(Math.abs(A[p][q])<1e-12)break;
+    const th=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(th),s=Math.sin(th);
+    for(let k=0;k<3;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq;}
+    for(let k=0;k<3;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk;}
+    for(let k=0;k<3;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq;}
+  }
+  const ass=[0,1,2].map(i=>({w:A[i][i],v:[V[0][i],V[1][i],V[2][i]]})).sort((a,b)=>b.w-a.w);
+  const e1=eenheid(ass[0].v);let e2=eenheid(min(ass[1].v,maal(e1,dot(ass[1].v,e1))));
+  return {mid,e1,e2,e3:kruis(e1,e2)};
+}
+const HSUB=['','','₂','₃'];
+/* Assen van het tekenvlak: e1 en e2 in het vlak, e3 naar de kijker.
+   Ook gebruikt als beginbeeld in 3D, zodat 3D en tekening hetzelfde aanzicht hebben. */
+export function tekenAssen(m){
+  const centra=new Set(stereocentra(m));
+  const zw=m.pos.filter((_,i)=>m.atomen[i].e!=='H');
+  let as=zw.length>=3?hoofdassen(zw):{mid:[0,0,0],e1:[1,0,0],e2:[0,1,0],e3:[0,0,1]};
+  if(centra.size){
+    // tekenvlak = stereocentrum + zijn twee grootste groepen (de hoofdketen)
+    const c=[...centra][0],P=m.pos[c];
+    const grootte=y=>tak(m,c,y).filter(i=>m.atomen[i].e!=='H').length;
+    const [a,b]=[...m.atomen[c].buren].sort((x,y)=>grootte(y)-grootte(x)||Z[m.atomen[y].e]-Z[m.atomen[x].e]);
+    const va=min(m.pos[a],P),vb=min(m.pos[b],P),e1=eenheid(min(va,vb)),s=plus(va,vb);
+    const e2=eenheid(min(s,maal(e1,dot(s,e1))));
+    as={mid:as.mid,e1,e2:maal(e2,-1),e3:kruis(e1,maal(e2,-1))};
+  }
+  return as;
+}
+export function wigStreep(m){
+  const centra=new Set(stereocentra(m));
+  const zichtbaar=m.atomen.map((a,i)=>a.e!=='H'||a.iso||a.buren.some(y=>centra.has(y)));
+  const {mid,e1,e2,e3}=tekenAssen(m);
+  const atomen=m.atomen.map((a,i)=>{
+    const d=min(m.pos[i],mid);
+    let label='';
+    if(a.e==='H')label=a.iso===2?'D':'H';
+    else if(a.e!=='C'){const nh=a.buren.filter(y=>m.atomen[y].e==='H'&&!m.atomen[y].iso).length;label=a.e+(nh?'H'+HSUB[nh]:'');}
+    return {i,e:a.e,x:dot(d,e1),y:dot(d,e2),z:dot(d,e3),label,zichtbaar:zichtbaar[i],stereo:centra.has(i)};
+  });
+  const bindingen=[];
+  for(const b of m.bindingen){
+    if(!zichtbaar[b.a]||!zichtbaar[b.b])continue;
+    let [a,c]=[b.a,b.b];if(centra.has(c)&&!centra.has(a))[a,c]=[c,a];
+    let soort='lijn';
+    if(centra.has(a)){const dz=atomen[c].z-atomen[a].z;
+      const dxy=Math.hypot(atomen[c].x-atomen[a].x,atomen[c].y-atomen[a].y);
+      if(Math.abs(dz)>.35*Math.hypot(dz,dxy))soort=dz>0?'wig':'streep';}
+    bindingen.push({a,b:c,o:b.o,soort});
+  }
+  // 2D-opbouw: elke binding even lang, richting uit de projectie. Wig- en
+  // streepbindingen (en bindingen die bijna recht naar voren of achteren
+  // wijzen) krijgen een plek in de grootste open hoek, in dezelfde volgorde.
+  const L=1.5,proj=atomen.map(a=>[a.x,a.y]),xy=new Array(atomen.length).fill(null);
+  const buren=i=>bindingen.filter(b=>b.a===i||b.b===i).map(b=>b.a===i?b.b:b.a);
+  const soortVan=(i,j)=>{const b=bindingen.find(x=>(x.a===i&&x.b===j)||(x.a===j&&x.b===i));return b&&b.a===i?b.soort:'lijn';};
+  const hoek=(v)=>Math.atan2(v[1],v[0]),norm=a=>((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  const start=[...centra][0]??atomen.findIndex(a=>a.zichtbaar&&a.e!=='H');
+  xy[start]=[...proj[start]];const rij=[start],ouder={[start]:-1};
+  const ringen=vindRingen(m),ringMid={};
+  while(rij.length){
+    const u=rij.shift();
+    // een ring voor het eerst bereikt: teken een regelmatige zeshoek
+    const r=ringen.find(x=>x.includes(u));
+    if(r&&ouder[u]>=0&&r.every(x=>x===u||xy[x]===null)){
+      const s=r.indexOf(u),volg=[...r.slice(s),...r.slice(0,s)];
+      const d=[xy[u][0]-xy[ouder[u]][0],xy[u][1]-xy[ouder[u]][1]],l=Math.hypot(...d);
+      const M=[xy[u][0]+d[0]/l*L,xy[u][1]+d[1]/l*L];
+      let opp=0;for(let k=0;k<volg.length;k++){const p1=proj[volg[k]],p2=proj[volg[(k+1)%volg.length]];opp+=p1[0]*p2[1]-p2[0]*p1[1];}
+      const h0=hoek([xy[u][0]-M[0],xy[u][1]-M[1]]),richting=opp>=0?1:-1;
+      volg.forEach((x,k)=>{ringMid[x]=M;if(k===0)return;const h=h0+richting*k*Math.PI/3;xy[x]=[M[0]+Math.cos(h)*L,M[1]+Math.sin(h)*L];ouder[x]=volg[k-1];rij.push(x);});
+    }
+    const kids=buren(u).filter(v=>xy[v]===null);
+    const vast=[],los=[];
+    for(const v of buren(u))if(xy[v]&&v!==u)vast.push(hoek([xy[v][0]-xy[u][0],xy[v][1]-xy[u][1]]));
+    for(const v of kids){
+      if(ringMid[u]){const d=[xy[u][0]-ringMid[u][0],xy[u][1]-ringMid[u][1]];vast.push(hoek(d));los.push({v,h:hoek(d),vast:true});continue;}
+      const d=[proj[v][0]-proj[u][0],proj[v][1]-proj[u][1]],l=Math.hypot(...d);
+      if(soortVan(u,v)!=='lijn'||l<.45*L)los.push({v,h:hoek(d)});else vast.push(hoek(d)),los.push({v,h:hoek(d),vast:true});}
+    const lengte=v=>atomen[v].e==='H'?.8*L:L;
+    for(const k of los.filter(k=>k.vast))xy[k.v]=[xy[u][0]+Math.cos(k.h)*lengte(k.v),xy[u][1]+Math.sin(k.h)*lengte(k.v)];
+    const vrij=los.filter(k=>!k.vast);
+    if(vrij.length){
+      let g1=0,gap=2*Math.PI;
+      if(vast.length){const s=vast.map(norm).sort((a,b)=>a-b);gap=-1;
+        for(let i=0;i<s.length;i++){const a=s[i],b=i+1<s.length?s[i+1]:s[0]+2*Math.PI;if(b-a>gap){gap=b-a;g1=a;}}}
+      vrij.sort((a,b)=>norm(a.h-g1)-norm(b.h-g1));
+      vrij.forEach((k,i)=>{const h=g1+gap*(i+1)/(vrij.length+1);xy[k.v]=[xy[u][0]+Math.cos(h)*lengte(k.v),xy[u][1]+Math.sin(h)*lengte(k.v)];});
+    }
+    for(const v of kids){ouder[v]=u;rij.push(v);}
+  }
+  atomen.forEach((a,i)=>{if(xy[i]){a.x=xy[i][0]/L;a.y=xy[i][1]/L;}});
+  return {atomen,bindingen};
+}
+
+/* ---------- naam van een groep aan een stereocentrum ----------
+   Verkorte structuurformule van alles achter `start`, gezien vanaf c:
+   OH, NH₂, CH₃, CH₂CH₃, COOH, CHO, CH=CH₂, CH(OH)CH₃, C₆H₅, … */
+export function groepNaam(m,c,start){
+  const ringen=vindRingen(m);
+  const H=(i,van)=>m.atomen[i].buren.filter(y=>y!==van&&m.atomen[y].e==='H'&&!m.atomen[y].iso).length;
+  const zwaar=(i,van)=>m.atomen[i].buren.filter(y=>y!==van&&(m.atomen[y].e!=='H'||m.atomen[y].iso));
+  const hs=n=>n?'H'+HSUB[n]:'';
+  function naam(i,van){
+    const a=m.atomen[i];
+    if(a.e==='H')return a.iso===2?'D':'H';
+    const r=ringen.find(x=>x.includes(i));
+    if(r&&!r.includes(van)){ // ring vanaf de zijkant: fenyl met eventueel iets erop
+      const zij=r.flatMap(x=>m.atomen[x].buren.filter(y=>!r.includes(y)&&y!==van&&m.atomen[y].e!=='H').map(y=>naam(y,x)));
+      return zij.length?'C₆H₄'+zij.join(''):'C₆H₅';
+    }
+    const n=H(i,van),rest=zwaar(i,van);
+    if(a.e==='C'){
+      const dub=rest.filter(y=>orde(m,i,y)===2),O2=dub.filter(y=>m.atomen[y].e==='O');
+      if(O2.length){const anders=rest.filter(y=>!O2.includes(y));
+        if(anders.length===1&&m.atomen[anders[0]].e==='O'&&H(anders[0],i)===1&&n===0)return 'COOH';
+        if(!anders.length&&n===1)return 'CHO';}
+      if(dub.length===1&&m.atomen[dub[0]].e==='C')return 'C'+hs(n)+'='+naam(dub[0],i);
+      const hetero=rest.filter(y=>m.atomen[y].e!=='C').map(y=>naam(y,i));
+      const kool=rest.filter(y=>m.atomen[y].e==='C').map(y=>naam(y,i));
+      const tak=g=>`(${g})`;
+      let s='C'+hs(n);
+      if(hetero.length===1&&!kool.length)return s+hetero[0];
+      s+=hetero.map(tak).join('');
+      if(kool.length>1&&kool.every(k=>k===kool[0])&&kool[0]==='CH₃')return s+'(CH₃)'+HSUB[kool.length];
+      s+=kool.slice(0,-1).map(tak).join('')+(kool.at(-1)??'');
+      return s;
+    }
+    return a.e+hs(n)+rest.map(y=>naam(y,i)).join('');
+  }
+  return naam(start,c);
+}
+
 /* ---------- formule en constitutie ---------- */
 const SUB='₀₁₂₃₄₅₆₇₈₉';
 const sub=n=>n===1?'':String(n).split('').map(d=>SUB[d]).join('');

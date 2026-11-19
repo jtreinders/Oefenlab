@@ -117,3 +117,32 @@ test('verband tussen twee moleculen',()=>{
 test('SMILES-lezer: fouten worden gemeld',()=>{
   assert.throws(()=>K.leesSmiles('C1CC'));assert.throws(()=>K.leesSmiles('C[Xx]'));assert.throws(()=>K.leesSmiles('c1ccccc1'));
 });
+
+test('wig-streeptekening: R/S uit de tekening = R/S uit 3D (ook gespiegeld)',()=>{
+  for(const d of K.MOLECULEN)for(const m of [K.molecuul(d.id),K.spiegel(K.molecuul(d.id))]){
+    const t=K.wigStreep(m);
+    for(const {atoom,rs} of K.beschrijving(m)){
+      const bij=t.bindingen.filter(b=>b.a===atoom||b.b===atoom);
+      assert.equal(bij.length,4,`${d.id}: alle vier bindingen van het stereocentrum getekend`);
+      assert.ok(bij.some(b=>b.soort!=='lijn'),`${d.id}: stereocentrum zonder wig of streep`);
+      // bouw een plat model: lijn z=0, wig +1, streep −1; bepaal R/S
+      const p=K.prioriteiten(m,atoom),c=t.atomen[atoom];
+      const v=p.map(i=>{const b=bij.find(x=>x.b===i||x.a===i),a=t.atomen[i],teken=b.a===atoom?1:-1;return [a.x-c.x,a.y-c.y,teken*(b.soort==='wig'?1:b.soort==='streep'?-1:0)];});
+      const [a,b,e,f]=v,mn=(x,y)=>x.map((q,k)=>q-y[k]),kr=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+      const tp=kr(mn(a,e),mn(b,e)).reduce((s,q,k)=>s+q*f[k],0);
+      assert.equal(tp>0?'R':'S',rs,`${d.id}${m.gespiegeld?' (spiegel)':''}: tekening geeft andere R/S`);
+    }
+    // labels: heteroatomen met H's
+  }
+  const t=K.wigStreep(K.molecuul('alanine'));
+  assert.ok(t.atomen.some(a=>a.label==='NH₂'));assert.ok(t.atomen.some(a=>a.label==='OH'));
+});
+
+test('groepsnamen aan het stereocentrum',()=>{
+  const n=id=>{const m=K.molecuul(id),c=K.stereocentra(m)[0];return K.prioriteiten(m,c).map(i=>K.groepNaam(m,c,i)).join(' > ');};
+  assert.equal(n('alanine'),'NH₂ > COOH > CH₃ > H');
+  assert.equal(n('cysteine'),'NH₂ > CH₂SH > COOH > H');
+  assert.equal(n('glyceraldehyde'),'OH > CHO > CH₂OH > H');
+  assert.equal(n('ibuprofen'),'COOH > C₆H₄CH₂CH(CH₃)₂ > CH₃ > H');
+  assert.equal(n('3-methylpent-1-een'),'CH=CH₂ > CH₂CH₃ > CH₃ > H');
+});
