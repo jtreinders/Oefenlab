@@ -30,7 +30,7 @@ function ordering(tier, variant, pick) {
     const visibleRows = tier === 3 ? rows + extra : rows;
     return {
       prompt: tier === 3 ? 'De donkere plaatsen vormen een rechthoek. Geef de twee factoren en het product. Je mag de factoren in beide volgordes invullen.'
-        : tier === 2 ? 'Draai de getoonde rechthoek een kwartslag. Vul de gegevens van de gedraaide rechthoek in.'
+        : tier === 2 ? 'Stel je voor dat de getoonde rechthoek een kwartslag draait. Vul de gegevens van de gedraaide rechthoek in.'
         : 'Bekijk de rechthoek. Vul de drie gegevens in.',
       fields, expected, hints, commutative, visual: {kind:'array', cells:tier === 2 ? Array.from({length:cols}, () => Array(rows).fill(true)) : Array.from({length:visibleRows}, (_, i) => Array(cols).fill(i < rows))},
       feedback:tier === 2 ? 'Na een kwartslag worden de oude kolommen de nieuwe rijen.' : 'Controleer welke plaatsen op één horizontale rij staan en welke rijen meetellen.'
@@ -71,19 +71,22 @@ function grouping(tier, variant, pick) {
   const question = sharing ? `Hoeveel ${objects} komen in elk van de ${containers}?` : `Hoeveel ${containers} kun je vullen?`;
   const groupRule = sharing ? `Verdeel ze eerlijk over ${given} ${containers}.` : `Doe er precies ${given} in elk van de ${containers}.`;
   const start = `Je hebt ${total} ${objects}.`;
+  const remainingRule = sharing ? `Verdeel de overgebleven ${objects} eerlijk over ${given} ${containers}.`
+    : `Doe precies ${given} van de overgebleven ${objects} in elk van de ${containers}.`;
   const meaningFirst = pick(0, 1) === 0;
   const meanings = meaningFirst ? ['aantal groepjes','aantal per groepje'] : ['aantal per groepje','aantal groepjes'];
+  const role = (sharing === meaningFirst) ? 2 : 1;
   const prompts = [
     `${start} ${groupRule} ${question}`,
-    `${start} ${groupRule} ${question} Geef ook aan wat je berekent.`,
-    `Je begint met ${total + given} ${objects}. Je legt er ${given} apart. ${groupRule} ${question}`,
+    `${start} ${groupRule} ${question} De som is ${total} ÷ ${given}. Geef ook aan wat de deler voorstelt.`,
+    `Je begint met ${total + given} ${objects}. Je legt er ${given} apart. ${remainingRule} ${question}`,
     `${start} ${groupRule} ${question} Wat wordt het antwoord als er ${given} ${objects} bijkomen en de regel gelijk blijft?`,
     `Na het toevoegen van ${given} ${objects} heb je er ${total + given}. ${groupRule} Vóór het toevoegen gold dezelfde regel. ${sharing ? `Hoeveel ${objects} kwamen toen in elk van de ${containers}?` : `Hoeveel ${containers} kon je toen vullen?`}`
   ];
   return {
     prompt:prompts[tier - 1],
-    fields:[`Betekenis (1 = ${meanings[0]}, 2 = ${meanings[1]})`, 'Gevraagde aantal', ...(tier === 4 ? ['Gevraagde aantal na toevoegen'] : [])],
-    expected:[(sharing === meaningFirst) ? 2 : 1, quotient, ...(tier === 4 ? [quotient + 1] : [])],
+    fields:[`Betekenis (1 = ${meanings[0]}, 2 = ${meanings[1]})`, 'Gevraagde aantal', ...(tier === 4 ? ['Gevraagde aantal na toevoegen'] : tier === 2 ? ['Betekenis van de deler (gebruik dezelfde codes)'] : [])],
+    expected:[role, quotient, ...(tier === 4 ? [quotient + 1] : tier === 2 ? [3 - role] : [])],
     hints:['Bedenk eerst wat voor getal je zoekt.',
       'Is het aantal groepjes al gegeven, of weet je juist hoeveel er in elk groepje komen?',
       'Deel het aantal beschikbare voorwerpen door het gegeven aantal. Controleer wat jouw uitkomst voorstelt.'],
@@ -95,6 +98,7 @@ function comparison(tier, variant, pick) {
   const a = pick(2, 8);
   const b = a + pick(1, 4);
   const c = pick(1, 5);
+  const distinctPositive = c === b ? c + 1 : c;
   const position = variant === 'positie';
   const list = values => values.map(minus).join(', ');
   const order = values => {
@@ -108,17 +112,22 @@ function comparison(tier, variant, pick) {
   };
   let task;
   if (!position) {
-    task = order([[-a,0,c],[-b,-a,-1],[-b,-a,0,a],[-b,-a,c,b],[-b,-a,0,c,b]][tier-1]);
+    task = order([[-a,0,c],[-b,-a,-1],[-b,-a,0,a],[-b,-a,distinctPositive,b],[-b,-a,0,distinctPositive,b]][tier-1]);
   } else if (tier <= 2) {
     const target = tier === 1 ? (pick(0,1) ? -a : c) : -b;
-    task = {prompt:'Welk getal staat bij de pijl? Elk streepje is één stap.',
-      fields:['Getal bij de pijl'], expected:[target], visual:{kind:'line', intervals:b+c+2, labels:{[b+1]:0}, marker:target+b+1}};
+    const anchor = tier === 1 ? 0 : -a;
+    const min = -b - pick(1, 3);
+    task = {prompt:'Welk getal staat bij de pijl? Tussen twee streepjes is de stap 1.',
+      fields:['Getal bij de pijl'], expected:[target], visual:{kind:'line', intervals:c+1-min, labels:{[anchor-min]:anchor}, marker:target-min}};
   } else if (tier === 3) {
-    task = {prompt:`Welk getal ligt tegenover ${minus(-a)}, even ver van nul? Geef ook de afstand tot nul.`,
-      fields:['Tegengestelde getal','Afstand tot nul'], expected:[a,a]};
+    const given = pick(0, 1) ? a : -a;
+    task = {prompt:`Welk getal ligt tegenover ${minus(given)}, even ver van nul? Geef ook de afstand tot nul.`,
+      fields:['Tegengestelde getal','Afstand tot nul'], expected:[-given,Math.abs(given)]};
   } else {
-    const context = pick(0,1) ? 'Bij twee metingen is de temperatuur' : 'Op twee punten is de hoogte ten opzichte van zeeniveau';
-    task = {prompt:`${context} ${minus(-b)} en ${minus(tier === 4 ? -a : c)}. Geef de kleinste waarde en de afstand van die waarde tot nul.${tier === 5 ? ' Geef ook het verschil tussen de twee waarden.' : ''}`,
+    const temperature = pick(0,1);
+    const context = temperature ? 'Bij twee metingen is de temperatuur' : 'Op twee punten is de hoogte ten opzichte van zeeniveau';
+    const unit = temperature ? '°C' : 'meter';
+    task = {prompt:`${context} ${minus(-b)} ${unit} en ${minus(tier === 4 ? -a : c)} ${unit}. Geef de kleinste waarde en de afstand van die waarde tot nul.${tier === 5 ? ' Geef ook het verschil tussen de twee waarden.' : ''}`,
       fields:['Kleinste waarde','Afstand tot nul', ...(tier === 5 ? ['Verschil als positieve afstand'] : [])],
       expected:[-b,b,...(tier === 5 ? [b+c] : [])]};
   }
@@ -138,11 +147,6 @@ function signed(tier, variant, pick, product) {
   if (product) {
     if (tier === 1 || tier === 3) a = -a;
     if (tier === 2 || tier === 3) b = -b;
-    if (tier === 4) {
-      if (first && pick(0,1)) b = 0;
-      else a = 0;
-      if (pick(0,1)) b = -b;
-    }
     if (tier === 5) {
       if (pick(0,1)) a = -a;
       if (pick(0,1)) b = -b;
@@ -154,18 +158,42 @@ function signed(tier, variant, pick, product) {
       'Reken met de groottes en let daarna op de tekens. Gelijke tekens geven bij maal en delen een positieve uitkomst, behalve bij nul.',
       'Bij een leeg vak kun je je antwoord invullen en de volledige som narekenen.'];
   } else {
-    if (tier === 1) a = 0;
-    if (tier >= 2) a = -a;
-    if (tier === 1 && first || tier === 3 && !first || tier >= 4) b = -b;
-    if (tier === 3) b = Math.sign(b) * (Math.abs(a) + pick(1, 4));
-    if (tier === 5 && pick(0,1)) b = -b;
+    if (tier === 1) {
+      a = 0;
+      if (first) b = -b;
+    } else if (tier === 2) {
+      a = -a;
+    } else if (tier === 3) {
+      if (pick(0,1)) a = -a;
+      b = (Math.abs(a) + pick(1, 4)) * (first ? -Math.sign(a) : Math.sign(a));
+    } else {
+      if (pick(0,1)) a = -a;
+      if (tier === 4 || pick(0,1)) b = -b;
+    }
     result = first ? a + b : a - b;
-    feedback = 'Controleer het bewerkingsteken én het teken van het tweede getal. Een negatief getal aftrekken geeft een beweging naar rechts.';
+    feedback = first
+      ? 'Controleer het teken van het tweede getal. Een negatief getal optellen geeft een beweging naar links.'
+      : 'Controleer het bewerkingsteken én het teken van het tweede getal. Een negatief getal aftrekken geeft een beweging naar rechts.';
     hints = ['Begin bij het eerste getal op een denkbeeldige getallenlijn.',
       'Optellen van een negatief getal gaat naar links. Een negatief getal aftrekken gaat naar rechts.',
       'Kijk of je nul passeert. Vul bij een leeg vak je antwoord in en reken de hele som na.'];
   }
   const op = product ? (first ? '×' : '÷') : (first ? '+' : '−');
+  if (product && tier === 4) {
+    const signA = pick(0,1) ? -a : a;
+    const signB = pick(0,1) ? -b : b;
+    const zero = first && pick(0,1) ? `${minus(signA)} × 0` : `0 ${op} ${operand(signB)}`;
+    const other = first ? `${minus(signA)} × ${operand(signB)}` : `${minus(signA * signB)} ÷ ${operand(signB)}`;
+    const nonzero = first ? signA * signB : signA;
+    const zeroFirst = pick(0,1);
+    const [left,right] = zeroFirst ? [zero,other] : [other,zero];
+    return {
+      prompt:`Bereken beide sommen. Som A is ${left}. Som B is ${right}.`,
+      fields:['Uitkomst van som A','Uitkomst van som B'],expected:zeroFirst?[0,nonzero]:[nonzero,0],
+      hints:[hints[0],hints[1],'Controleer welke rol nul in elke som heeft. Reken ook de andere som helemaal uit.'],
+      feedback
+    };
+  }
   const missing = tier === 5;
   return {
     prompt:!product && tier === 2 && first ? `Het is ${minus(a)} °C. De temperatuur stijgt met ${b} °C. Wat is de nieuwe temperatuur?`

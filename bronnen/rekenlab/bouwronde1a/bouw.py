@@ -18,10 +18,14 @@ FILES += ['bouwronde4h/'+name for name in ('meetprecisie.mjs','schaal.mjs','scha
 FILES += ['meetprecisie-integratie/runtime.mjs']
 FILES += ['bouwronde4j/'+name for name in ('index.mjs','contract.mjs')]
 FILES += ['integratie4l/runtime.mjs']
+FILES += ['bouwronde4m/index.mjs','integratie4m/runtime.mjs']
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde4j/','integratie4l/')):
+  if name.startswith(('bouwronde4m/','integratie4m/')):
+   dest=TARGET.parent/'rekenen4m'/Path(name).name
+   text=text.replace("'../bouwronde4m/index.mjs'","'./index.mjs'")
+  elif name.startswith(('bouwronde4j/','integratie4l/')):
    dest=TARGET.parent/'rekenen4j'/Path(name).name
    text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde4b/","'../verhoudingen4b/").replace("'../bouwronde4j/index.mjs'","'./index.mjs'")
   elif name.startswith(('bouwronde4h/','meetprecisie-integratie/')):

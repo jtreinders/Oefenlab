@@ -24,12 +24,13 @@ export function solveVisible({prompt, visual, fields}) {
     return [rows, columns, rows * columns, ...(fields.length === 4 ? [rows] : [])];
   }
   if (fields[0].startsWith('Betekenis')) {
-    const sharing = text.includes('Verdeel ze eerlijk');
+    const sharing = text.includes('Verdeel ');
     const adjusted = text.includes('apart') || text.includes('Na het toevoegen');
     const total = text.includes('Na het toevoegen') ? b - a : adjusted ? a - b : a;
     const divisor = adjusted ? c : b;
     const result = total / divisor;
-    return [(fields[0].includes('1 = aantal groepjes') === sharing) ? 2 : 1, result, ...(fields.length === 3 ? [(total+c)/divisor] : [])];
+    const role=(fields[0].includes('1 = aantal groepjes') === sharing) ? 2 : 1;
+    return [role,result,...(fields[2]?.includes('na toevoegen')?[(total+c)/divisor]:fields.length===3?[3-role]:[])];
   }
   if (visual?.kind === 'line') {
     const [tick, value] = Object.entries(visual.labels)[0];
@@ -39,6 +40,10 @@ export function solveVisible({prompt, visual, fields}) {
   if (fields[0] === 'Tegengestelde getal') return [-a, Math.abs(a)];
   if (fields[0] === 'Kleinste waarde') return [Math.min(a,b),Math.abs(Math.min(a,b)),...(fields.length === 3 ? [Math.abs(a-b)] : [])];
   if (text.includes('temperatuur stijgt')) return [a+b];
+  if (fields[0] === 'Uitkomst van som A') {
+    const expressions = text.match(/Som [AB] is ([^.]+)\./g);
+    return expressions.map(expression=>solveVisible({prompt:expression,fields:['Uitkomst']})[0]);
+  }
   const operator = /(?:\d|\)) ([+×÷-]) /.exec(text)?.[1];
   if (text.includes('□')) {
     if (operator === '+') return [b-a];
