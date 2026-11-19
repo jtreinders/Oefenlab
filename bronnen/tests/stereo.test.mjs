@@ -1,0 +1,119 @@
+// Tests voor de kern van het Stereolab. Draai: node --test bronnen/tests/stereo.test.mjs
+import test from 'node:test';import assert from 'node:assert/strict';
+const K=await import('../../site/hoger-onderwijs/stereolab/kern.js');
+
+// Uitvoer van bronnen/stereolab/controleer-rdkit.py (RDKit 2026.09, nieuwe CIP-labeler).
+// [atoomnummer in de SMILES, R/S]
+const VERWACHT={"bcfm":[[1,"R"]],"butaan-2-ol":[[2,"R"]],"2-chloorbutaan":[[2,"R"]],"3-methylhexaan":[[3,"S"]],"2-methylbutaan-1-ol":[[2,"S"]],"3-methylpent-1-een":[[2,"S"]],"ethanol-1-d":[[1,"S"]],"melkzuur":[[1,"S"]],"glyceraldehyde":[[1,"R"]],"alanine":[[1,"S"]],"serine":[[1,"S"]],"cysteine":[[1,"R"]],"threonine":[[1,"R"],[2,"S"]],"allo-threonine":[[1,"S"],[2,"S"]],"dibroombutaan-rr":[[1,"R"],[2,"R"]],"dibroombutaan-meso":[[1,"S"],[2,"R"]],"wijnsteenzuur":[[0,"R"],[1,"R"]],"wijnsteenzuur-meso":[[0,"R"],[1,"S"]],"efedrine":[[1,"S"],[2,"R"]],"pseudo-efedrine":[[1,"S"],[2,"S"]],"1-fenylethanol":[[1,"R"]],"ibuprofen":[[10,"S"]],"propaan-2-ol":[],"pentaan-3-ol":[],"glycine":[],"2-methylpropaan-1-ol":[],"butaan-1-ol":[]};
+
+test('elk molecuul in de databank is gecontroleerd met RDKit',()=>{
+  assert.deepEqual(K.MOLECULEN.map(m=>m.id).sort(),Object.keys(VERWACHT).sort());
+  assert.equal(new Set(K.MOLECULEN.map(m=>m.id)).size,K.MOLECULEN.length,'dubbele id');
+});
+
+test('stereocentra en R/S komen overeen met RDKit',()=>{
+  for(const d of K.MOLECULEN){const m=K.molecuul(d.id);
+    assert.deepEqual(K.beschrijving(m).map(x=>[x.atoom,x.rs]),VERWACHT[d.id],d.id);}
+});
+
+test('vast ankerpunt: met de hand geplaatst (R)-CHBrClF',()=>{
+  // H wijst van de kijker (+z) af; Br (90°) → Cl (330°) → F (210°) gaat met de klok mee: R
+  const m=K.leesSmiles('C(Br)(Cl)(F)');const r=(g)=>[Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180),0.33];
+  m.pos=[[0,0,0],r(90),r(330),r(210),[0,0,-1]];
+  assert.equal(K.rs(m,0),'R');
+  assert.equal(K.rs(K.spiegel(m),0),'S');
+});
+
+test('bekende uitspraken uit de leerstof',()=>{
+  const rs=id=>K.beschrijving(K.molecuul(id)).map(x=>x.rs).join('');
+  assert.equal(rs('alanine'),'S','L-alanine is S');
+  assert.equal(rs('cysteine'),'R','L-cysteïne is de uitzondering: R');
+  assert.equal(rs('glyceraldehyde'),'R','D-glyceraldehyde is R');
+  assert.equal(rs('ibuprofen'),'S');
+});
+
+test('prioriteiten: volgorde en bij welke bol het verschil valt',()=>{
+  const naam=(m,i)=>m.atomen[i].e;
+  let m=K.molecuul('alanine');let p=K.prioriteiten(m,1);
+  assert.deepEqual(p.map(i=>naam(m,i)),['N','C','C','H']);
+  assert.equal(naam(m,m.atomen[p[1]].buren.find(y=>naam(m,y)==='O')),'O','COOH gaat voor CH₃');
+  m=K.molecuul('3-methylhexaan');p=K.prioriteiten(m,3);
+  assert.equal(K.beslisBol(m,3,p[0],p[1]),3,'propyl tegen ethyl: pas in bol 3');
+  m=K.molecuul('2-methylbutaan-1-ol');p=K.prioriteiten(m,2);
+  assert.equal(K.beslisBol(m,2,p[0],p[1]),2,'CH₂OH tegen ethyl: bol 2');
+  m=K.molecuul('ethanol-1-d');p=K.prioriteiten(m,1);
+  assert.equal(K.beslisBol(m,1,p[2],p[3]),'massa','D tegen H: massagetal');
+  m=K.molecuul('3-methylpent-1-een');p=K.prioriteiten(m,2);
+  assert.ok(m.bindingen.some(b=>b.o===2&&(b.a===p[0]||b.b===p[0])),'vinyl (dubbele binding telt dubbel) gaat voor ethyl');
+  assert.equal(K.beslisBol(m,2,p[0],p[1]),2);
+});
+
+test('geometrie: bindingslengtes en hoeken zijn redelijk, geen botsende atomen',()=>{
+  for(const d of K.MOLECULEN){const m=K.molecuul(d.id);
+    for(const b of m.bindingen){const l=K.afstand(m.pos[b.a],m.pos[b.b]);assert.ok(l>.85&&l<2.1,`${d.id}: binding ${l.toFixed(2)}`);}
+    m.atomen.forEach((a,c)=>{if(a.buren.length<2)return;const sp2=m.bindingen.some(b=>b.o===2&&(b.a===c||b.b===c));
+      for(let i=0;i<a.buren.length;i++)for(let j=i+1;j<a.buren.length;j++){
+        const u=a.buren[i],w=a.buren[j],d1=K.afstand(m.pos[u],m.pos[c]),d2=K.afstand(m.pos[w],m.pos[c]),d3=K.afstand(m.pos[u],m.pos[w]);
+        const hoek=Math.acos((d1*d1+d2*d2-d3*d3)/(2*d1*d2))*180/Math.PI;
+        assert.ok(Math.abs(hoek-(sp2?120:109.47))<1,`${d.id}: hoek ${hoek.toFixed(1)}° bij atoom ${c}`);}});
+    const gebonden=new Set(m.bindingen.flatMap(b=>[b.a+'-'+b.b,b.b+'-'+b.a]));
+    for(let i=0;i<m.atomen.length;i++)for(let j=i+1;j<m.atomen.length;j++){
+      if(gebonden.has(i+'-'+j))continue;
+      const l=K.afstand(m.pos[i],m.pos[j]),zwaar=m.atomen[i].e!=='H'&&m.atomen[j].e!=='H';
+      assert.ok(l>(zwaar?2.2:1.5),`${d.id}: atomen ${i} en ${j} te dicht bij elkaar (${l.toFixed(2)})`);}
+  }
+});
+
+test('valentie: elk atoom heeft het juiste aantal bindingen',()=>{
+  const V={C:4,N:3,O:2,S:2,H:1,F:1,Cl:1,Br:1};
+  for(const d of K.MOLECULEN){const m=K.molecuul(d.id);
+    m.atomen.forEach((a,i)=>assert.equal(m.bindingen.filter(b=>b.a===i||b.b===i).reduce((t,b)=>t+b.o,0),V[a.e],`${d.id} atoom ${i}`));}
+  assert.equal(K.formule(K.molecuul('alanine')),'C₃H₇NO₂');
+  assert.equal(K.formule(K.molecuul('ibuprofen')),'C₁₃H₁₈O₂');
+  assert.equal(K.formule(K.molecuul('wijnsteenzuur')),'C₄H₆O₆');
+  assert.equal(K.formule(K.molecuul('ethanol-1-d')),'C₂H₅DO');
+});
+
+test('spiegelen draait elk stereocentrum om; wisselen van twee groepen ook',()=>{
+  for(const d of K.MOLECULEN){const m=K.molecuul(d.id),s=K.spiegel(m);
+    for(const {atoom,rs} of K.beschrijving(m)){
+      assert.notEqual(K.rs(s,atoom),rs,`${d.id}: spiegel`);
+      const p=K.prioriteiten(m,atoom);
+      // wissel de twee groepen die niet in een ring zitten (altijd mogelijk bij deze moleculen)
+      let w=null;for(let i=0;i<4&&!w;i++)for(let j=i+1;j<4&&!w;j++){try{w=K.wissel(m,atoom,p[i],p[j]);}catch{}}
+      assert.ok(w,`${d.id}: kan niet wisselen`);
+      assert.notEqual(K.rs(w,atoom),rs,`${d.id}: wissel`);
+      for(let i=0;i<m.pos.length;i++)assert.ok(Math.abs(K.afstand(w.pos[i],w.pos[atoom])-K.afstand(m.pos[i],m.pos[atoom]))<1e-9,'wisselen verandert geen afstanden tot het centrum');
+    }}
+});
+
+test('meso en chiraal',()=>{
+  const M=id=>K.molecuul(id);
+  assert.ok(K.isMeso(M('wijnsteenzuur-meso')));assert.ok(K.isMeso(M('dibroombutaan-meso')));
+  assert.ok(!K.isChiraal(M('wijnsteenzuur-meso')));
+  assert.ok(K.isChiraal(M('wijnsteenzuur')));assert.ok(K.isChiraal(M('threonine')));
+  for(const id of ['propaan-2-ol','pentaan-3-ol','glycine','2-methylpropaan-1-ol','butaan-1-ol'])assert.equal(K.stereocentra(M(id)).length,0,id);
+});
+
+test('verband tussen twee moleculen',()=>{
+  const M=id=>K.molecuul(id),v=(a,b)=>K.verband(a,b);
+  assert.equal(v(M('alanine'),M('alanine')),'identiek');
+  assert.equal(v(M('alanine'),K.spiegel(M('alanine'))),'enantiomeren');
+  assert.equal(v(M('threonine'),M('allo-threonine')),'diastereomeren');
+  assert.equal(v(M('threonine'),K.spiegel(M('allo-threonine'))),'diastereomeren');
+  assert.equal(v(M('threonine'),K.spiegel(M('threonine'))),'enantiomeren');
+  assert.equal(v(M('wijnsteenzuur'),M('wijnsteenzuur-meso')),'diastereomeren');
+  assert.equal(v(M('wijnsteenzuur-meso'),K.spiegel(M('wijnsteenzuur-meso'))),'identiek','meso: spiegelbeeld is dezelfde stof');
+  assert.equal(v(M('dibroombutaan-rr'),K.spiegel(M('dibroombutaan-rr'))),'enantiomeren');
+  assert.equal(v(M('efedrine'),M('pseudo-efedrine')),'diastereomeren');
+  assert.equal(v(M('butaan-2-ol'),M('butaan-1-ol')),'constitutie');
+  assert.equal(v(M('2-methylpropaan-1-ol'),M('butaan-2-ol')),'constitutie');
+  assert.equal(v(M('alanine'),M('serine')),'anders');
+  // een gedraaid molecuul is nog steeds hetzelfde
+  const a=M('alanine'),g=K.kopie(a);g.pos=g.pos.map(([x,y,z])=>[y,-x,z]);
+  assert.equal(K.beschrijving(g).map(x=>x.rs).join(''),'S');
+});
+
+test('SMILES-lezer: fouten worden gemeld',()=>{
+  assert.throws(()=>K.leesSmiles('C1CC'));assert.throws(()=>K.leesSmiles('C[Xx]'));assert.throws(()=>K.leesSmiles('c1ccccc1'));
+});
