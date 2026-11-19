@@ -92,13 +92,74 @@ const AMAZONE = {
 const SA = {
   // Plateaurand met uitlopers; bij het wadi snijdt een kloof diep in het plateau.
   rand: x => .26 + .16 * (fbm(x / 170, 3.1) - .5) + .04 * Math.sin(x / 120) - .12 * glad(90, 0, Math.abs(x - 430)),
-  wadiX: d => 430 + 260 * glad(.18, 1, d) ** 1.2 + 170 * Math.sin(7 * d + .3) * d ** 1.2,
-  wadiB: d => 6 + 95 * glad(.1, 1, d) ** 1.5,
+  // Wadi: grillige middenlijn (bocht plus ruis) en een dalbodem die per stuk breder en smaller wordt.
+  wadiX: d => 430 + 260 * glad(.18, 1, d) ** 1.2 + 150 * Math.sin(6.3 * d + .3) * d ** 1.2 + 90 * (fbm(d * 4.5, 7.7) - .5) * d,
+  wadiB: d => (8 + 230 * glad(.1, 1, d) ** 1.5) * (.65 + .7 * fbm(d * 5, 3.3)),
   tafels: [[1130, .4, 95, .05], [250, .5, 70, .045], [820, .36, 60, .035]]
 };
 const saU = (x, d) => Math.abs(x - SA.wadiX(d)) / (SA.wadiB(d) / 2);
-const saErg = (x, d) => glad(840, 1180, x) * glad(.44, .64, d);
+// Rand van de zandzee: geen rechte lijn, maar een grillige zoom die met de diepte meeloopt.
+const saErg = (x, d) => glad(840 + 140 * (fbm(d * 7, 1.1) - .5), 1180 + 120 * (fbm(d * 5, 2.2) - .5), x) * glad(.44, .64, d);
 const saPlateau = (x, d) => glad(SA.rand(x) + .035, SA.rand(x) - .004, d);
+// Vlechtend bed: drie droge geulen die binnen de dalbodem slingeren en elkaar kruisen.
+// Een geul verdwijnt plaatselijk onder zand (splitsen en samenkomen).
+const GEULEN = [[0, 9.5, .2, 1], [1, 13, 2.1, .8], [2, 7.2, 4.4, .65]];
+function saGeul(x, d) {
+  if (d < .2) return 0;
+  const m = SA.wadiX(d), b = SA.wadiB(d) / 2, w = (1.2 + 9 * d ** 1.6) * (.6 + .8 * fbm(d * 9, 8.8));
+  let k = 0;
+  for (const [i, f, fase, sterkte] of GEULEN) {
+    const c = m + b * .72 * (.75 * Math.sin(d * f + fase) + .5 * (fbm(d * 8, i * 3.7) - .5));
+    const aan = glad(.32, .5, fbm(d * 6, i * 5.1 + 1)) * sterkte;
+    k = Math.max(k, aan * (1 - Math.abs(x - c) / (w * (.7 + .6 * fbm(d * 20, i)))));
+  }
+  return k;
+}
+// Zijgeulen (erosiegeulen) van de plateauvoet naar het dal: kronkelend, stroomopwaarts smaller,
+// met een zijtak. Paden in (x, d·900) met een omhullend vak, zodat het rekenen snel blijft.
+const ZIJGEULEN = (() => {
+  const paden = [];
+  const start = [[230, .5, 1], [340, .46, 1], [640, .47, -1], [800, .52, -1], [900, .62, -1], [140, .64, 1]];
+  for (const [x0, d0, kant] of start) {
+    const pad = [];
+    let x = x0, d = d0, slinger = 0;
+    for (let k = 0; k < 90 && d < .99; k++) {
+      pad.push([x, d * 900, k]);
+      const doel = SA.wadiX(d) - kant * SA.wadiB(d) * .42;
+      if (Math.abs(doel - x) < 5) break;
+      slinger += 16 * (fbm(k * .55, x0 * .01) - .5);
+      slinger *= .8;
+      x += (doel - x) * .06 + slinger;
+      d += .006;
+    }
+    const n = pad.length;
+    for (const q of pad) q[2] = q[2] / Math.max(1, n - 1); // 0 = bron, 1 = monding
+    paden.push(pad);
+    if (n > 8) {
+      const [tx, ty] = pad[Math.floor(n * .7)], tt = .7, tak = [];
+      for (let k = 0; k <= 8; k++) { const f = 1 - k / 8; tak.push([tx + kant * 45 * f + 5 * Math.sin(k * 1.7), ty - 22 * f, .5 + (tt - .5) * (1 - f) + .02]); }
+      paden.push(tak);
+    }
+  }
+  // Alleen het laatste stuk vóór de monding telt; zo blijft het omhullende vak klein en het rekenen snel.
+  return paden.map(pad => pad.filter((q, i) => q[2] >= .45 || (pad[i + 1] && pad[i + 1][2] >= .45))).filter(pad => pad.length > 1).map(pad => ({pad, x0: Math.min(...pad.map(q => q[0])) - 12, x1: Math.max(...pad.map(q => q[0])) + 12, y0: Math.min(...pad.map(q => q[1])) - 8, y1: Math.max(...pad.map(q => q[1])) + 8}));
+})();
+function saZijgeul(x, d) {
+  const y = d * 900;
+  let best = 0;
+  for (const {pad, x0, x1, y0, y1} of ZIJGEULEN) {
+    if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+    for (let i = 0; i < pad.length - 1; i++) {
+      const [ax, ay, at] = pad[i], [bx, by, bt] = pad[i + 1];
+      if (bt < .5) continue; // alleen het laatste stuk vóór de monding: korte aftakkingen
+      if (y < Math.min(ay, by) - 6 || y > Math.max(ay, by) + 6) continue;
+      const dx = bx - ax, dy = by - ay, t = klem(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1));
+      const w = (1.6 + 6 * d ** 1.5) * glad(.5, 1, at + t * (bt - at));
+      best = Math.max(best, 1 - Math.hypot(x - ax - t * dx, y - ay - t * dy) / w);
+    }
+  }
+  return best;
+}
 const saHoogte = (x, d) => {
   const vlak = 6 * fbm(x / 160, d * 10) + 2 * fbm(x / 25, d * 60);
   const top = 170 + 30 * fbm(x / 140, d * 6) + 5 * fbm(x / 30, d * 40);
@@ -115,7 +176,11 @@ const saHoogte = (x, d) => {
     const zijkam = kam(x / 105 - d * 1.6, d * 11, 2) ** 2;
     h += e * (57 * hoofdkam + 11 * zijkam);
   }
-  return h - 4 * glad(1.3, .1, saU(x, d)) * (1 - saPlateau(x, d));
+  // Wadi: dalbodem met afgekalfde, ongelijke oevers; geulen en zijgeulen iets dieper.
+  const vrij = 1 - saPlateau(x, d), u = saU(x, d);
+  const oever = 1.05 + .35 * (fbm(x / 30, d * 40) - .5);
+  if (vrij < .01 || u > 4) return h; // ver van het dal: geen geulen, sneller rekenen
+  return h - vrij * (6 * glad(oever + .25, oever - .15, u) + (u < 1 ? 2.5 * saGeul(x, d) : 0) + 1.2 * klem(saZijgeul(x, d) * 1.5));
 };
 const SAHARA = {
   id: 'sahara',
@@ -128,26 +193,38 @@ const SAHARA = {
     lucht: {soort: 'verloop', verloop: [[0, '#4f86bd'], [.45, '#9fc0d9'], [.66, '#e6e0cf'], [1, '#f1dfbf']], zon: {x: 1290, y: 110, straal: 300, kleur: '#ffffff'}},
     zee: {aanwezig: false},
     kust: {aanwezig: false},
-    terrein: {soort: 'hoogteveld', nevel: '#e9d7b6', nevelSterkte: .78, korrel: 14, licht: [-.9, .5, .32, .58],
+    terrein: {soort: 'hoogteveld', nevel: '#e9d7b6', nevelSterkte: .78, korrel: 14, licht: [-.9, .5, .32, .58], wandInterpolatie: true,
       kleur: (z, h, x, d, n) => {
         const e = saErg(x, d);
         if (z > 30 && e < .2) {
           // Zandsteen: donkere woestijnvernis bovenop, rode wanden met horizontale lagen, puin aan de voet.
           if (h < .9) return meng(rgb('#4c3223'), rgb('#6a4630'), n);
-          // Doorlopende maar licht golvende zandsteenlagen in plaats van een uniforme wand.
-          const laag = Math.sin(z * .24 + fbm(x / 310, d * 7) * 1.6) > .18 ? .48 : .08;
+          // Zandsteenlagen: zachte banden die langs de wand in dikte en kleur wisselen (geen zigzag).
+          const golf = Math.sin(z * .2 + fbm(x / 310, d * 7) * 1.6 + fbm(x / 90, 4.4) * .9);
+          const laag = .08 + .42 * glad(-.15, .45, golf) * (.6 + .4 * fbm(x / 140, 6.6));
           return meng(meng(rgb('#87492c'), rgb('#c0824f'), laag + n * .25), rgb('#6e4a35'), glad(60, 15, z) * .6);
         }
+        // Wadi: grindbanken met stenen op de dalbodem, donkere oeverrand, licht zand in de zijgeulen.
+        const vrij = 1 - saPlateau(x, d), u = saU(x, d);
+        if (vrij > .5 && u < 1.25) {
+          if (u > .92) return meng(rgb('#6a4b33'), rgb('#83603f'), n);
+          const grind = meng(meng(rgb('#b38f63'), rgb('#9a7854'), n), rgb('#5f4632'), n > .86 ? .75 : 0);
+          return meng(grind, rgb('#d0b088'), .4 * glad(.4, .8, fbm(x / 40, d * 30)));
+        }
+        const zg = vrij > .5 && u < 4 ? saZijgeul(x, d) : 0;
         // Afwisseling van donkere steenwoestijn en warmere zandige afzettingen.
         const vlek = glad(.38, .72, fbm(x / 210, d * 6));
         const reg = meng(meng(rgb('#8d6a48'), rgb('#6e5139'), n > .8 ? 1 : n * .3), rgb('#c79a64'), vlek * .55);
-        return meng(reg, meng(rgb('#d9984f'), rgb('#f1c27d'), klem(z / 70)), glad(.05, .35, e));
+        const bodem = meng(reg, meng(rgb('#d9984f'), rgb('#f1c27d'), klem(z / 70)), glad(.05, .35, e));
+        // Zijgeul: zand dat de laatste bui heeft afgezet; zacht ten opzichte van de reg.
+        // Zijgeul: ingesneden, met schaduw aan de rand en wat afgezet zand in het midden.
+        return zg > 0 ? meng(meng(bodem, rgb('#4f3a28'), .55 * glad(0, .45, zg)), rgb('#9c7d58'), .35 * glad(.6, 1, zg)) : bodem;
       }},
     water: {soort: 'hoogteveld',
-      // Droog, vlechtend bed: lichte slibbanen tussen grindbanken. Geen water.
-      plek: (x, d) => { if (saPlateau(x, d) > .5) return null; const u = saU(x, d), k = (1 - u) * (.3 + .7 * ruis2(x / 18, d * 90)); return u < 1 && k > .12 ? {kern: k, stijl: 'droog'} : null; },
-      stijl: {rand: '#7d6247', midden: '#b99d74', nevel: '#e9d7b6', nevelSterkte: .78, korrel: 16,
-        varianten: {droog: {rand: '#7b6046', midden: '#b79b72'}}}},
+      // Droog, vlechtend bed: alleen de geulen zijn 'water'-cellen, gevuld met licht slib. Geen water.
+      plek: (x, d) => { if (saPlateau(x, d) > .5 || saU(x, d) > 1) return null; const k = saGeul(x, d); return k > .05 ? {kern: k, stijl: 'droog'} : null; },
+      stijl: {rand: '#8a7054', midden: '#cdb48b', nevel: '#e9d7b6', nevelSterkte: .78, korrel: 11,
+        varianten: {droog: {rand: '#8a7054', midden: '#cdb48b'}}}},
     vegetatie: {soort: 'hoogteveld-planten', pogingen: 12000, nevel: '#ead8b6',
       sprites: {
         acacia: {vorm: 'acacia', b: 130, h: 90, varianten: 5, kleuren: ['#6f6f48', '#7b7a52', '#646441']},
@@ -158,12 +235,16 @@ const SAHARA = {
       kies: (x, d, z, h, n) => {
         const u = saU(x, d), e = saErg(x, d), t = n(5);
         if (saPlateau(x, d) > .3) return null;
-        if (u < 2.4 && u > .85) {
-          if (t < .012) return {soort: 'acacia', maat: 46 + 18 * n(6)};
-          if (t < .05) return {soort: 'struik', maat: 16 + 10 * n(6)};
-          if (t < .11) return {soort: 'pol', maat: 13 + 8 * n(6)};
+        // Planten op de oevers en grindbanken van het wadi, en schaars langs de zijgeulen.
+        if (u < 2.2) {
+          if (saGeul(x, d) > 0) return null;
+          if (u > .8 && t < .016) return {soort: 'acacia', maat: 46 + 18 * n(6)};
+          if (t < .05) return {soort: 'struik', maat: 15 + 10 * n(6)};
+          if (t < .1) return {soort: 'pol', maat: 12 + 8 * n(6)};
+          if (u < .9 && t < .16) return {soort: 'steen', maat: 7 + 6 * n(6)};
           return null;
         }
+        if (e < .1 && saZijgeul(x, d) > .2 && t < .1) return t < .07 ? {soort: 'pol', maat: 9 + 5 * n(6)} : {soort: 'struik', maat: 11 + 6 * n(6)};
         if (e > .15 || z > 30) return null;
         if (t < .03) return {soort: 'steen', maat: 9 + 8 * n(6)};
         if (t < .033) return {soort: 'pol', maat: 10 + 5 * n(6)};
@@ -418,4 +499,4 @@ const GROENLAND = {
 
 export const REGIOSCENES = Object.freeze([AMAZONE, SAHARA, griekenland('zomer'), griekenland('winter'), canada('zomer'), canada('winter'), GROENLAND].map(diepVries));
 // Alleen voor tests: rivier- en wadilijn als functie van de diepte.
-export const _vormen = {AM, SA, amU, saU, saErg, GR, grLand, grBeek, CA, caMeer};
+export const _vormen = {AM, SA, amU, saU, saErg, saGeul, saZijgeul, GR, grLand, grBeek, CA, caMeer};
