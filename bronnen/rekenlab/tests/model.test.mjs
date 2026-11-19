@@ -60,3 +60,6 @@ import '../meetprecisie-integratie/integration.test.mjs';
 // 4L: samengesteld contract, bronidentiteit, integratie en bevroren 2.9.0.
 import '../integratie4l/contract.test.mjs';
 import '../integratie4l/integration.test.mjs';
+
+import '../bouwronde4m/bron.test.mjs';
+import '../inventarisatie/controle.test.mjs';
