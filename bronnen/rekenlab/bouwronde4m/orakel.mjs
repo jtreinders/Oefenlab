@@ -3,7 +3,7 @@ export function solveVisible({prompt, visual, fields}) {
   const text = prompt.replaceAll('−', '-');
   const numbers = (text.match(/-?\d+/g) ?? []).map(Number);
   const [a, b, c] = numbers;
-  if (fields[0] === 'Aantal rijen') {
+  if (['Aantal rijen','Eerste factor'].includes(fields[0])) {
     let rows, columns;
     if (visual?.kind === 'array') {
       const cells = visual.cells.filter(row => row.some(Boolean));
@@ -29,7 +29,7 @@ export function solveVisible({prompt, visual, fields}) {
     const total = text.includes('Na het toevoegen') ? b - a : adjusted ? a - b : a;
     const divisor = adjusted ? c : b;
     const result = total / divisor;
-    return [sharing ? 2 : 1, result, ...(fields.length === 3 ? [(total+c)/divisor] : [])];
+    return [(fields[0].includes('1 = aantal groepjes') === sharing) ? 2 : 1, result, ...(fields.length === 3 ? [(total+c)/divisor] : [])];
   }
   if (visual?.kind === 'line') {
     const [tick, value] = Object.entries(visual.labels)[0];

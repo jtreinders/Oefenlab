@@ -20,7 +20,8 @@ function ordering(tier, variant, pick) {
   const cols = pick(2, 9);
   const extra = pick(1, 3);
   const product = rows * cols;
-  const fields = ['Aantal rijen', 'Aantal per rij', 'Totaal'];
+  const commutative = variant === 'van-ordening' && tier === 3;
+  const fields = commutative ? ['Eerste factor', 'Tweede factor', 'Product'] : ['Aantal rijen', 'Aantal per rij', 'Totaal'];
   const expected = [rows, cols, product];
   const hints = ['Een rij loopt horizontaal. Kijk eerst welke richting de opdracht bedoelt.',
     'Vermenigvuldig het aantal rijen met het aantal plaatsen per rij.',
@@ -28,10 +29,10 @@ function ordering(tier, variant, pick) {
   if (variant === 'van-ordening' && tier <= 3) {
     const visibleRows = tier === 3 ? rows + extra : rows;
     return {
-      prompt: tier === 3 ? 'De donkere plaatsen vormen samen een rechthoek. Vul de gegevens van die rechthoek in.'
+      prompt: tier === 3 ? 'De donkere plaatsen vormen een rechthoek. Geef de twee factoren en het product. Je mag de factoren in beide volgordes invullen.'
         : tier === 2 ? 'Draai de getoonde rechthoek een kwartslag. Vul de gegevens van de gedraaide rechthoek in.'
         : 'Bekijk de rechthoek. Vul de drie gegevens in.',
-      fields, expected, hints, visual: {kind:'array', cells:tier === 2 ? Array.from({length:cols}, () => Array(rows).fill(true)) : Array.from({length:visibleRows}, (_, i) => Array(cols).fill(i < rows))},
+      fields, expected, hints, commutative, visual: {kind:'array', cells:tier === 2 ? Array.from({length:cols}, () => Array(rows).fill(true)) : Array.from({length:visibleRows}, (_, i) => Array(cols).fill(i < rows))},
       feedback:tier === 2 ? 'Na een kwartslag worden de oude kolommen de nieuwe rijen.' : 'Controleer welke plaatsen op één horizontale rij staan en welke rijen meetellen.'
     };
   }
@@ -70,6 +71,8 @@ function grouping(tier, variant, pick) {
   const question = sharing ? `Hoeveel ${objects} komen in elk van de ${containers}?` : `Hoeveel ${containers} kun je vullen?`;
   const groupRule = sharing ? `Verdeel ze eerlijk over ${given} ${containers}.` : `Doe er precies ${given} in elk van de ${containers}.`;
   const start = `Je hebt ${total} ${objects}.`;
+  const meaningFirst = pick(0, 1) === 0;
+  const meanings = meaningFirst ? ['aantal groepjes','aantal per groepje'] : ['aantal per groepje','aantal groepjes'];
   const prompts = [
     `${start} ${groupRule} ${question}`,
     `${start} ${groupRule} ${question} Geef ook aan wat je berekent.`,
@@ -79,8 +82,8 @@ function grouping(tier, variant, pick) {
   ];
   return {
     prompt:prompts[tier - 1],
-    fields:['Betekenis (1 = aantal groepjes, 2 = aantal per groepje)', 'Gevraagde aantal', ...(tier === 4 ? ['Gevraagde aantal na toevoegen'] : [])],
-    expected:[sharing ? 2 : 1, quotient, ...(tier === 4 ? [quotient + 1] : [])],
+    fields:[`Betekenis (1 = ${meanings[0]}, 2 = ${meanings[1]})`, 'Gevraagde aantal', ...(tier === 4 ? ['Gevraagde aantal na toevoegen'] : [])],
+    expected:[(sharing === meaningFirst) ? 2 : 1, quotient, ...(tier === 4 ? [quotient + 1] : [])],
     hints:['Bedenk eerst wat voor getal je zoekt.',
       'Is het aantal groepjes al gegeven, of weet je juist hoeveel er in elk groepje komen?',
       'Deel het aantal beschikbare voorwerpen door het gegeven aantal. Controleer wat jouw uitkomst voorstelt.'],
