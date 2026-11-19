@@ -105,3 +105,39 @@ test('4M delen: beide betekenissen, eerste antwoord, terugval, hervatten en vers
 test('4M: 2.10.0-vraagmodellen en 69 hervatte historische sessies (volledig)',async()=>{
   await import('./controleer-2100.mjs');
 });
+
+test('4M: volgorde, teken en nul kunnen niet uit een vaste antwoordpositie worden afgeleid',()=>{
+  const seeds=Array.from({length:64},(_,i)=>i);
+  for(const variant of skills['rk.g.046'].variants){
+    const zeroPositions=new Set(),signs=new Set();
+    for(const seed of seeds){
+      const q=publicQuestion(generate({skillId:'rk.g.046',tier:4,variant,seed}));
+      const values=answer(q).split(';').map(Number);
+      assert.equal(values.filter(v=>v===0).length,1);
+      zeroPositions.add(values.indexOf(0));
+      signs.add(Math.sign(values.find(v=>v!==0)));
+      assert.doesNotMatch(q.prompt,/÷ 0\b/);
+    }
+    assert.deepEqual(zeroPositions,new Set([0,1]));
+    assert.deepEqual(signs,new Set([-1,1]));
+  }
+  for(const variant of skills['rk.g.045'].variants){
+    const starts=new Set(),ends=new Set();
+    for(const seed of seeds){
+      const q=publicQuestion(generate({skillId:'rk.g.045',tier:3,variant,seed}));
+      const start=Number(q.prompt.match(/−?\d+/)[0].replace('−','-')),end=Number(answer(q));
+      assert.ok(start*end<0);
+      starts.add(Math.sign(start));ends.add(Math.sign(end));
+    }
+    assert.deepEqual(starts,new Set([-1,1]));
+    assert.deepEqual(ends,new Set([-1,1]));
+  }
+  const opposites=new Set();
+  for(const seed of seeds){
+    const q=publicQuestion(generate({skillId:'rk.g.044',tier:3,variant:'positie',seed}));
+    const [opposite,distance]=answer(q).split(';').map(Number);
+    assert.equal(distance,Math.abs(opposite));
+    opposites.add(Math.sign(opposite));
+  }
+  assert.deepEqual(opposites,new Set([-1,1]));
+});

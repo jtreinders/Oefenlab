@@ -22,19 +22,19 @@ en ongeldige invoer.
 | rk.g.013 | 4 | Groepsgrootte vergelijken vóór en na toevoeging | Aantal groepen vergelijken vóór en na toevoeging | Beide aantallen zijn verplicht. De tijdsvolgorde bepaalt het veld. |
 | rk.g.013 | 5 | Vóór toevoeging de groepsgrootte terugrekenen | Vóór toevoeging het aantal groepen terugrekenen | Feedback herinnert aan het oorspronkelijke aantal beschikbare voorwerpen en de gevraagde grootheid. |
 | rk.g.044 | 1 | Getal aflezen met nul als ijkpunt | Negatief, nul en positief ordenen | Antwoord toont positie of volgorde. Feedback wijst op de richting vanaf nul. |
-| rk.g.044 | 2 | Getal aflezen links van een negatief ijkpunt | Alleen negatieve getallen ordenen | Verder links betekent kleiner, ook bij grotere afstand tot nul. |
-| rk.g.044 | 3 | Tegengetal en zijn afstand tot nul invoeren | Een lijst met tegengestelden en nul ordenen | Afstand en positie krijgen eigen velden of posities. Alleen afstand vergelijken is onvoldoende. |
+| rk.g.044 | 2 | Getal aflezen links van een negatief ijkpunt op een wisselende plek | Alleen negatieve getallen ordenen | Verder links betekent kleiner, ook bij grotere afstand tot nul. |
+| rk.g.044 | 3 | Tegengetal van een positief of negatief getal en zijn afstand tot nul invoeren | Een lijst met tegengestelden en nul ordenen | Afstand en positie krijgen eigen velden of posities. Alleen afstand vergelijken is onvoldoende. |
 | rk.g.044 | 4 | De laagste hoogte of temperatuur onder nul en afstand tot nul bepalen | Negatieve en positieve waarden door elkaar ordenen | Het minimum draagt zijn teken. De afstand is positief. |
 | rk.g.044 | 5 | Minimum, afstand tot nul en het verschil over nul geven | Een langere reeks rond nul ordenen, inclusief twee tegengestelden | De afstand tussen de twee waarden is een andere grootheid dan de afstand van het minimum tot nul. |
 | rk.g.045 | 1 | Vanaf nul een negatief getal optellen | Vanaf nul een positief getal aftrekken | Uitkomst toont de bewerking vanaf nul. Feedback onderscheidt bewerkingsteken en getalteken. |
 | rk.g.045 | 2 | Een stijging vanaf een negatieve temperatuur berekenen | Een positief getal van een negatieve stand aftrekken | Een gewijzigde toestand vraagt een berekening vanaf de gegeven stand. |
-| rk.g.045 | 3 | Vanuit een negatieve stand nul passeren door optellen | Vanuit een negatieve stand nul passeren door aftrekken van negatief | Feedback benoemt richting en nulpassage zonder een strategie aan een fout toe te schrijven. |
-| rk.g.045 | 4 | Twee negatieve termen optellen | Een negatief getal aftrekken van een negatief getal | Haakjes houden het tweede getalteken zichtbaar. Het bewerkingsteken blijft van kracht. |
+| rk.g.045 | 3 | Nul in beide richtingen passeren door optellen | Nul in beide richtingen passeren door aftrekken | Feedback benoemt richting en nulpassage zonder een strategie aan een fout toe te schrijven. |
+| rk.g.045 | 4 | Een negatieve term bij een positieve of negatieve stand optellen | Een negatief getal aftrekken van een positieve of negatieve stand | Haakjes houden het tweede getalteken zichtbaar. Het bewerkingsteken blijft van kracht. |
 | rk.g.045 | 5 | Ontbrekende getekende term terugrekenen | Ontbrekende getekende aftrekker terugrekenen | De hele vergelijking moet kloppen. Een toevallig juiste keuze van teken volstaat niet. |
 | rk.g.046 | 1 | Negatief maal positief | Negatief gedeeld door positief | Exacte waarde met negatief teken vereist. |
 | rk.g.046 | 2 | Positief maal negatief | Negatief gedeeld door negatief | Feedback behandelt zowel teken als grootte. Alleen een teken invoeren is ongeldig. |
 | rk.g.046 | 3 | Negatief maal negatief | Positief gedeeld door negatief | Twee mintekens in het product en een negatieve deler leveren elk hun eigen tekenregel op. |
-| rk.g.046 | 4 | Product met nul links of rechts | Nul gedeeld door een positief of negatief getal | De deler is altijd ongelijk aan nul. Een nul als deeltal blijft mogelijk. |
+| rk.g.046 | 4 | Twee producten, waarvan één nul links of rechts heeft | Twee deelsommen, waarvan één nul als deeltal heeft | De deler is altijd ongelijk aan nul. Een nul als deeltal blijft mogelijk. |
 | rk.g.046 | 5 | Een ontbrekende getekende factor vinden | Een ontbrekende getekende deler vinden | Controleer door terug te plaatsen. Teken en grootte moeten samen kloppen. |
 
 ## Bewijs dat de planner kan gebruiken

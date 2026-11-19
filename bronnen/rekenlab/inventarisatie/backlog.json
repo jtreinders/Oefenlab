@@ -1238,7 +1238,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "needed": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
       "dependencies": [
         "rk.g.024",
         "rk.g.036",
@@ -1715,7 +1715,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": false,
-      "needed": "Ggd en kgv, ook bij onderling ondeelbare getallen; geen bewijs voor de gebruikte methode.",
+      "needed": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
       "dependencies": [
         "rk.g.022"
       ]

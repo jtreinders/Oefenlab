@@ -692,7 +692,7 @@
       "activeRuntimeIds": [
         "rk.g.010"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4m/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
@@ -700,13 +700,6 @@
             "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
           "boundary": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4m/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
-          ],
-          "boundary": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt."
         }
       ],
       "missing": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
@@ -951,7 +944,7 @@
       "activeRuntimeIds": [
         "rk.g.013"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4m/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
@@ -959,13 +952,6 @@
             "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
           "boundary": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4m/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
-          ],
-          "boundary": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt."
         }
       ],
       "missing": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
@@ -1823,10 +1809,10 @@
           "tests": [
             "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "Ggd en kgv, ook bij onderling ondeelbare getallen; geen bewijs voor de gebruikte methode."
+          "boundary": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode."
         }
       ],
-      "missing": "Ggd en kgv, ook bij onderling ondeelbare getallen; geen bewijs voor de gebruikte methode.",
+      "missing": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
       "requiredTaskTypes": [
         "gemeenschappelijke deler",
         "gemeenschappelijk veelvoud"
@@ -1860,7 +1846,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Ggd en kgv, ook bij onderling ondeelbare getallen; geen bewijs voor de gebruikte methode."
+          "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode."
         ],
         "candidateFamilies": [
           "gf.g.06"
@@ -3494,10 +3480,10 @@
           "tests": [
             "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
-          "boundary": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
+          "boundary": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
         }
       ],
-      "missing": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "missing": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
       "requiredTaskTypes": [
         "exacte omzetting",
         "expliciete benadering periodieke breuk"
@@ -3553,7 +3539,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
+          "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
         ],
         "candidateFamilies": [
           "gf.g.13"
@@ -3580,7 +3566,7 @@
       "activeRuntimeIds": [
         "rk.g.044"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4m/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
@@ -3588,13 +3574,6 @@
             "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
           "boundary": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4m/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
-          ],
-          "boundary": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt."
         }
       ],
       "missing": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen.",
@@ -3665,7 +3644,7 @@
       "activeRuntimeIds": [
         "rk.g.045"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4m/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
@@ -3673,13 +3652,6 @@
             "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
           "boundary": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4m/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
-          ],
-          "boundary": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt."
         }
       ],
       "missing": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.",
@@ -3755,7 +3727,7 @@
       "activeRuntimeIds": [
         "rk.g.046"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4m/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
@@ -3763,13 +3735,6 @@
             "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
           "boundary": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4m/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
-          ],
-          "boundary": "4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt."
         }
       ],
       "missing": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.",
@@ -7242,7 +7207,7 @@
       "activeRuntimeIds": [
         "rk.m.010"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4h/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "site/wiskunde/rekenlab/meetprecisie/runtime.mjs",
@@ -7250,14 +7215,6 @@
             "bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs"
           ],
           "boundary": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4h/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs",
-            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs"
-          ],
-          "boundary": "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken."
         }
       ],
       "missing": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",

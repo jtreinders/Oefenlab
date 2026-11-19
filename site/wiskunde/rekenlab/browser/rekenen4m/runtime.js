@@ -19,7 +19,9 @@ export const foundationPolicies=Object.fromEntries(foundationRows.map(({id,varia
 export function makeFoundationQuestion(skillId,tier,variant,random){
   const q=generate({skillId,tier,variant,random});
   const numbers=(q.prompt.replaceAll('−','-').match(/-?\d+/g)??[]).map(Number);
-  const content=skillId==='rk.g.010'?[...q.expected,q.visual?.cells.length??null]
+  const content=skillId==='rk.g.010'?(q.commutative?q.expected.slice(0,2).sort((a,b)=>a-b):q.expected)
+    :skillId==='rk.g.046'&&tier===4?[[numbers[0],numbers[1]],[numbers[2],numbers[3]]]
+      .map(pair=>variant==='vermenigvuldigen'?pair.sort((a,b)=>a-b):pair).sort((a,b)=>a[0]-b[0]||a[1]-b[1])
     :skillId==='rk.g.044'&&variant==='volgorde'?[...numbers].sort((a,b)=>a-b)
     :q.visual?.kind==='line'?[q.visual.marker-Number(Object.keys(q.visual.labels)[0]),Object.values(q.visual.labels)[0]]
     :numbers;
