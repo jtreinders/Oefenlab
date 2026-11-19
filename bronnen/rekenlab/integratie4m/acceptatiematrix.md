@@ -62,3 +62,15 @@ geen voortgang uit aan een bestaand tafel-ID.
 De browserroute start vanuit Getallen op 390 en 1280 pixels met Chromium en
 WebKit. Zij controleert de vijf basisvormen via de echte worker en opslag.
 Vorm- en tierdekking boven de basisvormen wordt via het model getest.
+
+## Onafhankelijke tegencontrole
+
+De reviewer loste 12.800 publieke opgaven en controleerde 53.760 afzonderlijke
+lege of foute velden met een eigen orakel. De proef gebruikte 256 seeds per vorm
+en las geen generatorantwoorden. De review vond een vaste nuluitkomst in tier 4
+van vermenigvuldigen en delen, identieke velden bij sommige tegengetalopgaven,
+een vaste pijlpositie, ontbrekende tekencombinaties, dubbelzinnige verwijzing
+naar apart gelegde voorwerpen, volgordegevoelige inhoudssleutels en rijlabels die
+het aantal rijen prijsgaven. De kandidaat bevat de correcties. De afzonderlijke
+bewijsproef bevestigde beide deelbetekenissen, tiergrenzen, verse G3-uitgifte en één
+historisch eerste beheersingsfeit. Er is geen klasproef uitgevoerd.
