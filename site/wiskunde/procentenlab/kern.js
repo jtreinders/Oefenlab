@@ -155,6 +155,28 @@ function g2(r) {
   }, PCT);
 }
 
+/* ---------- 2b. Korting en prijsverhoging: de nieuwe prijs in euro's ---------- */
+function gK(r) {
+  const d = kies(r, DINGEN), op = r() < 0.4, p = op ? kies(r, [2.6, 3, 4.5, 5, 8, 12, 15, 21]) : kies(r, [10, 15, 20, 24, 25, 30, 35, 40, 60]);
+  const oud = rond(prijs(r, d) - kies(r, [0, 0, 0.05, 0.01, 0.5]), 2), f = op ? 1 + p / 100 : 1 - p / 100, nieuw = rond(oud * f, 2), np = op ? 100 + p : 100 - p;
+  const D = d.een[0].toUpperCase() + d.een.slice(1), woord = op ? 'verhoging' : 'korting';
+  return { tag: woord, ask: op ? `${D} kost ${euro(oud)}. De prijs gaat met ${pctTekst(p)} omhoog.` : `${D} kost ${euro(oud)}. Je krijgt ${pctTekst(p)} korting.`,
+    big: op ? 'Wat is de nieuwe prijs?' : 'Hoeveel betaal je?', answer: nieuw, eenheid: '€', tol: 0.005, bijna: 0.05,
+    afrond: 'Bij geld rond je af op hele centen: twee decimalen.', opdracht: 'Antwoord in euro’s, op centen',
+    stap1: { titel: 'Het nieuwe percentage', vraag: 'Hoeveel procent van de oude prijs betaal je nu?', hint: `De oude prijs is 100%. Bij korting gaat er iets af. Bij een verhoging komt er iets bij.`,
+      opties: schud(r, [{ t: pctTekst(np), ok: true }, { t: pctTekst(p), fb: `Dat is alleen de ${woord}. Je begon met 100%.` },
+        { t: pctTekst(op ? 100 - p : 100 + p), fb: op ? 'Dat hoort bij korting. Bij een verhoging komt er iets bij.' : 'Dat hoort bij een verhoging. Bij korting gaat er iets af.' }]) },
+    hint2: `Reken uit: ${fmt(np / 100)} × ${euro(oud)}. Of reken eerst ${pctTekst(p)} van ${euro(oud)} uit en ${op ? 'tel het erbij op' : 'trek het eraf'}.`,
+    fouten: [{ v: rond(oud * p / 100, 2), msg: `Dit is alleen de ${woord} in euro’s. ${op ? 'Tel die op bij' : 'Trek die af van'} de oude prijs.` },
+      { v: rond(oud * (op ? 1 - p / 100 : 1 + p / 100), 2), msg: op ? 'Je hebt de verhoging eraf gehaald. Bij een verhoging komt er iets bij.' : 'Je hebt de korting erbij opgeteld. Bij korting gaat er iets af.' },
+      { v: rond(oud * np, 2), msg: 'Deel het percentage eerst door 100. Dan krijg je de factor.' },
+      ...(Math.abs(rond(nieuw, 1) - nieuw) > 0.004 ? [{ v: rond(nieuw, 1), msg: 'Bij geld rond je af op hele centen: twee decimalen.' }] : [])],
+    uit: `${pctTekst(np)} van ${euro(oud)} = ${fmt(np / 100)} × ${fmt(oud)} ` + (Math.abs(oud * f - nieuw) < 1e-9 ? `= ${euro(nieuw)}` : `= ${fmt(rond(oud * f, 4))} ≈ ${euro(nieuw)}`),
+    kort: `${euro(oud)} ${op ? '+' : '−'} ${pctTekst(p)}`,
+    beeld: strook([{ naam: 'eerst', waarde: oud, tekst: euro(oud) }, { naam: 'nu', waarde: null }], { factor: '× ?' }),
+    beeldNa: strook([{ naam: 'eerst', waarde: oud, tekst: euro(oud) }, { naam: 'nu', waarde: nieuw, tekst: euro(nieuw) }], { factor: '× ' + fmt(f) }) };
+}
+
 /* ---------- 3. Meer of minder dan ---------- */
 function g3(r) {
   const c = kies(r, [
@@ -443,6 +465,7 @@ function g10(r) {
 const LEVELS = [
   { id: 1, groep: 'Voorkennis', title: 'Deel en geheel', desc: 'Reken een deel uit met een percentage. Of reken uit hoeveel procent een deel is.', ex: '35% van 240 = 0,35 × 240', maak: g1 },
   { id: 2, groep: 'Rekenen met procenten', title: 'Procentuele verandering', desc: 'Iets wordt meer of minder. Hoeveel procent is dat?', ex: '(NIEUW − OUD) : OUD × 100%', maak: g2 },
+  { id: 12, title: 'Korting en prijsverhoging', desc: 'Bereken de nieuwe prijs na korting of een prijsverhoging. Rond af op centen.', ex: '24% korting → 76% → × 0,76', maak: gK },
   { id: 3, title: 'Meer of minder dan', desc: 'Vergelijk twee getallen. Let op welk getal 100% is.', ex: '(A − B) : B × 100%', maak: g3 },
   { id: 4, title: 'Vermenigvuldigingsfactor', desc: 'Van procenten naar een factor en terug.', ex: '8% erbij → × 1,08', maak: g4 },
   { id: 5, title: 'Twee veranderingen na elkaar', desc: 'Eerst de ene verandering, dan de andere. Vermenigvuldig de factoren.', ex: '× 1,2 en × 1,5 → × 1,8', maak: g5 },
@@ -455,7 +478,8 @@ const LEVELS = [
 ];
 function maak(id, r) {
   r = r || Math.random;
-  const bron = id === 11 ? int(r, 1, 10) : id, q = LEVELS[bron - 1].maak(r);
+  // Alles door elkaar (id 11) kiest een ander onderdeel. Onderdelen worden op id gezocht, niet op plaats in de lijst.
+  const bron = id === 11 ? kies(r, LEVELS.filter(l => l.maak).map(l => l.id)) : id, q = LEVELS.find(l => l.id === bron).maak(r);
   q.level = bron;
   q.stap1.opties = q.stap1.opties.filter((o, i, alle) => o.ok || !alle.some((x, k) => x.t === o.t && (x.ok || k < i)));
   q.fouten = (q.fouten || []).filter(f => Number.isFinite(f.v) && Math.abs(Math.abs(f.v) - Math.abs(q.answer)) > Math.max(q.tol, q.bijna || 0));
