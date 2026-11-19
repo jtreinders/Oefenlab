@@ -356,11 +356,11 @@ document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLef
 function render(){document.body.classList.toggle('vrij-actief',TAB==='vrij');({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 
 function renderOefen(){
-  $('#left').innerHTML=`<section class="card"><h2>Oefenen</h2><p>Dit onderdeel volgt. Eerst beoordeelt de docent het beeld in <b>Vrij proberen</b>.</p>
+  $('#left').innerHTML=`<section class="card"><h2>Oefenen</h2><p>Dit onderdeel volgt binnenkort. Begin in <b>Vrij proberen</b>.</p>
   <p class="small">Gepland leerpad: stereocentrum aanwijzen · prioriteiten · R of S in 3D · R of S uit een wig-streeptekening · R of S uit een Fischerprojectie · wat is het verband? · alles door elkaar.</p></section>`;
 }
 function renderUitleg(){
-  $('#left').innerHTML=`<section class="card"><h2>Uitleg</h2><p>Dit onderdeel volgt. Eerst beoordeelt de docent het beeld in <b>Vrij proberen</b>.</p></section>`;
+  $('#left').innerHTML=`<section class="card"><h2>Uitleg</h2><p>De uitleg stap voor stap volgt binnenkort. De korte uitleg staat nu achter het <b>?</b> bij Vrij proberen.</p></section>`;
 }
 
 /* ---------- Vrij proberen ---------- */

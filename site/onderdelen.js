@@ -69,6 +69,9 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
   ]},
+  { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
+    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" }
+  ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
   ]},
@@ -600,6 +603,15 @@ window.ONDERDELEN = [
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Stereolab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/stereolab.jpg",
+    bestand: "hoger-onderwijs/stereolab/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
