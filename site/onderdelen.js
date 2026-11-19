@@ -275,6 +275,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/procentenlab/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Statistieklab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.",
+    plaatje: "img/statistieklab.jpg",
+    bestand: "wiskunde/statistieklab.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachinehelpdesk fx-82NL+",
     schooltype: "geen", bouw: "geen",
