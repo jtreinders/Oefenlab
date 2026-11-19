@@ -1,5 +1,11 @@
 # Rekenlab 4L — kandidaat 69 vaardigheden / 2.10.0
 
+Voor de actuele stand: [dekkingsmatrix en backlog](inventarisatie/LEESMIJ.md).
+De 4M-kandidaat gebruikt generator 2.11.0 en voegt vijf doelen onder **Getallen**
+toe. Zie de [acceptatiematrix](integratie4m/acceptatiematrix.md) en
+het [voorstel voor 4N](inventarisatie/voorstel-4n.md), ook vastgelegd in #557.
+
+
 De acht beoordeelde 4J-makers zijn aangesloten op de vrijgegeven 4K-basis.
 Zie [integratie, bewijsreview en acceptatiematrix](integratie4l/LEESMIJ.md).
 De productieacceptatie volgt uit de definitieve PR en volledige Actions-run;

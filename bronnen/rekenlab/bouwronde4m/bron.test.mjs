@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {definitions,generate} from './index.mjs';
 import {solveVisible} from './orakel.mjs';
-import {random} from '../../../site/wiskunde/rekenlab/generators-v1.mjs';
+import {random} from '../../../site/wiskunde/rekenlab/random.mjs';
 
 test('4M-bron: 25 tiercellen, beide vormen en onafhankelijke uitkomsten', () => {
   for (const [skillId,[,variants]] of Object.entries(definitions)) {

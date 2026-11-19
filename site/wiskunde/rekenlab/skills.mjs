@@ -1,3 +1,4 @@
+import {foundationRows,foundationPolicies} from './rekenen4m/runtime.mjs';
 import {arithmeticRows,arithmeticPolicies} from './rekenen4j/runtime.mjs';
 import {measureRows,measurePolicies} from './meten4e/runtime.mjs';
 import {percentChangeRows,percentChangePolicies} from './procentverandering4d/runtime.mjs';
@@ -229,6 +230,8 @@ skills['rk.m.010']={id:'rk.m.010',module:'M',label:'Meetprecisie en begrensde me
 coveragePolicies['rk.m.010']={minContents:4,minStructures:2,allowedStructures:['vorm-a','vorm-b'],signalPolicy:{minContents:2,maxAgeDays:7,signals:Object.fromEntries(Array.from({length:5},(_,i)=>['vorm-a','vorm-b'].map(variant=>[`meetprecisie:t${i+1}:${variant}`,{minTier:i+1,tier:i+1,variant,separateRepresentations:i===0}])).flat())}};
 export const v29Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of arithmeticRows){skills[s.id]=s;coveragePolicies[s.id]=arithmeticPolicies[s.id];}
+export const v210Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of foundationRows){skills[s.id]=s;coveragePolicies[s.id]=foundationPolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

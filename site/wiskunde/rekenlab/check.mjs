@@ -33,7 +33,14 @@ export function check(q,raw){
  }
  else if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
-  const parts=a.parts.map((part,i)=>check({...q,data:{},answer:part,patterns:[]},xs[i]));
+  const evaluate=values=>a.parts.map((part,i)=>check({...q,data:{},answer:part,patterns:[]},values[i]));
+  let parts=evaluate(xs);
+  if(a.commutativeFirstPair&&xs.length===a.parts.length){
+   const alternative=evaluate([xs[1],xs[0],...xs.slice(2)]);
+   if(alternative.filter(p=>p.correct).length>parts.filter(p=>p.correct).length){
+    parts=[alternative[1],alternative[0],...alternative.slice(2)];
+   }
+  }
   numericCorrect=xs.length===a.parts.length&&parts.every(r=>r.numericCorrect);
   notationCorrect=xs.length===a.parts.length&&parts.every(r=>r.notationCorrect);
   components=Object.fromEntries(a.parts.map((part,i)=>[part.id,parts[i].correct]));
