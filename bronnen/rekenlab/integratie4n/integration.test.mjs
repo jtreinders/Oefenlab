@@ -64,6 +64,8 @@ test('4N exacte waarde en decimale notatie worden afzonderlijk beoordeeld',()=>{
  }
  for(const raw of ['0,8','0.8','0,80'])assert.ok(check(g,raw).correct);
  assert.equal(check(g,'0,08').numericCorrect,false);
+ assert.match(check(g,'0,08').feedback,/exact|plaats van de komma/);
+ assert.match(check(g,'ongeldig').feedback,/Gebruik cijfers en een komma of punt/);
  for(const raw of ['1/2;0,5;2;4;50','2/4;0.5;2;4;50'])assert.ok(check(v,raw).correct);
  const bad=check(v,'1/2;1/2;2;4;50');
  assert.equal(bad.numericCorrect,true);
@@ -75,6 +77,7 @@ test('4N exacte waarde en decimale notatie worden afzonderlijk beoordeeld',()=>{
  const rounded=Array.from({length:60},(_,seed)=>generate({skillId:g.skillId,tier:1,variant:'approximate',seed})).find(q=>q.prompt.startsWith('Benader 1/3 '));
  assert.match(rounded.prompt,/Rond af op 2 decimalen/);
  for(const raw of ['0,33','0.33','0,330'])assert.match(check(rounded,raw).feedback,/bij benadering/);
+ assert.match(check(rounded,'0,333').feedback,/gevraagde benadering/);
  for(const raw of ['1/3','33/100','0,333','0,3'])assert.equal(check(rounded,raw).correct,false);
  for(const id of [g.skillId,v.skillId])for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
   const q=generate({skillId:id,tier,variant,seed:7}),p=publicQuestion(q);

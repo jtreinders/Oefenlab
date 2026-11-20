@@ -191,6 +191,9 @@ function diagnose(q,raw,r){
  }
  if(a.kind==='coordinates')return result(!Array.isArray(raw)||!raw.length?'incomplete':'calculation',`Plaats ${a.points.length} punten. Lees per punt eerst x en dan y. Controleer de schaal op beide assen.`);
  if(a.kind==='number'&&q.data?.fixedUnit&&/[a-z²³]/i.test(s))return result('notation',`Vul alleen het getal in. De vaste eenheid naast het vak is ${q.data.fixedUnit}. Reken eerst naar die eenheid om; typ geen eenheid in het vak.`);
+ if(a.notation==='decimal'&&!parse(raw))return result('notation','Gebruik cijfers en een komma of punt, bijvoorbeeld 0,5.');
+ if(a.notation==='decimal'&&q.features?.exactness==='rounded')return result('calculation','Dit is nog niet de gevraagde benadering. Deel de teller door de noemer en rond af op de gevraagde plaats.');
+ if(a.notation==='decimal'&&q.features?.exactness==='exact')return result('calculation','Dit kommagetal heeft een andere waarde. Deel de teller door de noemer en houd de uitkomst exact.');
  if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
  return result('calculation',`Je antwoord klopt nog niet. ${learnerHint(q)||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
 }
