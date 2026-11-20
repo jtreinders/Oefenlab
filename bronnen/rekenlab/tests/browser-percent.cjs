@@ -53,7 +53,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
      const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
     assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
-    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.answer.values.length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
+    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),String(oracle(q)).split(';').length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
     if(process.env.REKENLAB_SCREENSHOTS&&(tier===5))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
     count++;
