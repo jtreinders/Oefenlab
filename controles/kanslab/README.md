@@ -1,40 +1,38 @@
-# Kanslab — browser- en beeldcontrole
+# Kanslab — eindcontrole proefversie
 
-Uitgevoerd op 20 november 2026 met Chromium 156.0.8078.79 en Playwright 1.65.1 met WebKit 27.2 op Linux. De browsers openden Kanslab via een lokale HTTP-server. De desktopvensters zijn 1280 × 1000 px en de mobiele vensters 390 × 844 px. De suite controleert de layout ook op 768, 1024 en 1920 px. De mobiele invoercontrole gebruikt een context met touchondersteuning en een toetsenbord.
+Op 20 november 2026 opnieuw uitgevoerd vanaf GitHub-main `f5cad549` met de cataloguscorrecties. De browsers gebruikten lokaal HTTP, Playwright 1.65.1, Chromium 156.0.8078.79, WebKit 27.2 en axe 4.14.1 op Linux. De suite controleerde 390, 768, 1024, 1280 en 1920 px.
 
 ## Schermbeelden
 
-Alle zes beelden komen uit Chromium na 10.000 herhalingen met vaste testtrekkingen. De beelden tonen de hele pagina. Op mobiel staat de systeemvoorkeur voor verminderde beweging aan.
-
-| Experiment | Desktop | Mobiel |
+| Werkvorm of experiment | Desktop 1280 × 1000 | Mobiel 390 × 844 |
 | --- | --- | --- |
-| Kop of munt | [1280 px](desktop-coin.webp) | [390 px](mobiel-coin.webp) |
-| Dobbelstenen | [1280 px](desktop-dice.webp) | [390 px](mobiel-dice.webp) |
-| Galtonbord | [1280 px](desktop-galton.webp) | [390 px](mobiel-galton.webp) |
+| Kop of munt na 10.000 worpen | [Beeld](desktop-coin.webp) | [Beeld](mobiel-coin.webp) |
+| Dobbelstenen na 10.000 worpen | [Beeld](desktop-dice.webp) | [Beeld](mobiel-dice.webp) |
+| Galtonbord na 10.000 balletjes | [Beeld](desktop-galton.webp) | [Beeld](mobiel-galton.webp) |
+| Oefenen met antwoordfeedback en voorbeeldproef | | [Beeld](mobiel-oefenen-feedback.webp) |
+| Uitlegstap 8 met route en kansverdeling | [Beeld](desktop-uitleg.webp) | |
 
-## Uitgevoerde controles
+De grafieken gebruiken een aparte lijn of markering voor de theorie en behouden op beide formaten hun legenda. Op desktop staan bediening en beeld naast elkaar. Op mobiel is het beeld ook tijdens de bediening zichtbaar en blijft de toetsenbordfocus vrij. Oefenfeedback staat direct onder de invoer. De vakkleur, typografie, tabbladen en docentinformatie volgen de Oefenlab-stijl. De animatietest vergelijkt de zichtbare worp of route met de uiteindelijk geboekte uitkomst.
 
-| Controle in beide browsers | Resultaat |
-| --- | --- |
-| Galtonroute zichtbaar, pauze midden in de route, verder met dezelfde route en juist eindvak | Geslaagd |
-| Munt draait en eindigt op de getrokken zijde. Drie dobbelstenen draaien en tonen de daadwerkelijk getrokken ogen | Geslaagd |
-| Tellingen en grafieken worden tussendoor bijgewerkt. Snel simuleren telt 10.000 uitkomsten per experiment exact | Geslaagd |
-| Instellingen, voorspelling, tussenstand, invoer, hint en feedback blijven bewaard bij wisselen | Geslaagd |
-| Een oefenronde met tien opgaven, fout en herstel, adaptieve hulp, voorspelling vóór uitkomst en opgeslagen beheersing | Geslaagd |
-| Tabvolgorde, pijltjes, Enter, zichtbare toetsenbordfocus op mobiel en uitlegstappen | Geslaagd |
-| Axe 4.14.0 met WCAG-tags in Vrij proberen, Oefenen en Uitleg | 0 bevindingen in de geteste toestanden |
-| Geen horizontale overloop, JavaScript-fouten, ontbrekende of externe bronnen | Geslaagd |
+## Resultaten
 
-### Duur van 10.000 herhalingen
+- **Modeltests** — 11/11. De theoretische kansen zijn vergeleken met uitputtende enumeratie. De test controleert vaste trekkingen, Galtonroutes, de drie simulatiemodi, grensgevallen, adaptieve hulp en 2.400 opgave-instanties uit 30 vraagtypen op twee niveaus.
+- **Browsertests** — beide engines geslaagd. Munt op 10, 100, 1.000 en 10.000 worpen, één tot drie dobbelstenen, pauzeren en hervatten van een Galtonroute, alle acht uitlegbeelden, oefenfeedback, toetsenbordfocus en verminderde beweging. Instellingen en lopend werk blijven bewaard tussen werkvormen. Opgeslagen beheersing overleeft herladen.
+- **Toegankelijkheid en netwerk** — nul axe-bevindingen in de geteste toestanden van de drie werkvormen. Geen horizontale overloop op de vijf schermbreedtes. Geen JavaScript- of consolefouten, mislukte netwerkverzoeken, ontbrekende bestanden of externe verzoeken tijdens de Kanslab-suite.
+- **Catalogus** — Kanslab is bereikbaar via Wiskunde met het label Proefversie. Het kaartbeeld laadt op 480 × 240. De tests volgen de kaartlink en de teruglink naar Wiskunde. De catalogusfilters bieden schooltype en bouw afzonderlijk. De kaarttekst specificeert vmbo-TL klas 2–4 en havo/vwo onderbouw.
+- **Repository en publicatie** — de basiscontrole controleerde 196 HTML-bestanden zonder fouten. Vier basisregressies slaagden. De lokale SFTP- en publicatiediagnose, workflowconfiguratie en HTTP-diagnose slaagden met samen 42 tests. De publicatieregels en rollback staan in de [SFTP-handleiding](../../overdracht/eenvoudige-sftp-publicatie/README.md). De verwachte URL is `https://jtreinders.nl/wiskunde/kanslab/index.html`. Een live GET gaf vóór publicatie HTTP 404.
+- **Bestaande sitebevindingen** — waarschuwing over animatiebediening in Stereolab. De extra vindbaarheidssuite meldt de ontbrekende statische link voor Hoger onderwijs ([#593](https://github.com/jtreinders/Oefenlab/issues/593)). De uitgebreide homepagebrowsertest heeft twee bestaande fouten in de testverwachtingen voor labels en dubbele kaarttitels ([#604](https://github.com/jtreinders/Oefenlab/issues/604)).
 
-Gemeten vanaf de klik op Start tot de teller 10.000 toont. Dit zijn metingen in een Linux-testomgeving, inclusief het tekenen en bijwerken van de interface.
+## 10.000 herhalingen
+
+Met vaste trekkingen, vanaf de klik op Start tot de teller 10.000 toont. Iedere reeks leverde de verwachte telling op. De suite controleert ten minste twintig tussentijdse beeldframes en een maximale tijd tussen frames van minder dan 250 ms. Iedere cel geeft de totale tijd en de grootste tijd tussen twee frames.
 
 | Experiment | Chromium desktop | Chromium mobiel | WebKit desktop | WebKit mobiel |
 | --- | ---: | ---: | ---: | ---: |
-| Kop of munt | 740 ms | 696 ms | 698 ms | 667 ms |
-| Dobbelstenen | 707 ms | 698 ms | 991 ms | 669 ms |
-| Galtonbord | 697 ms | 706 ms | 853 ms | 745 ms |
+| Kop of munt | 807 / 66 ms | 778 / 47 ms | 1949 / 98 ms | 1242 / 52 ms |
+| Dobbelstenen | 782 / 77 ms | 780 / 62 ms | 2163 / 110 ms | 1644 / 192 ms |
+| Galtonbord | 706 / 22 ms | 716 / 27 ms | 2230 / 108 ms | 1535 / 82 ms |
 
-Een aanvullende WebKit-rooktest opende het HTML-bestand rechtstreeks vanaf schijf en telde tien worpen. De systeemversie van Chromium blokkeerde het `file://`-adres in deze omgeving. Beide engines slaagden voor de volledige suite via lokaal HTTP. De schermbeelden zijn visueel beoordeeld. Fysieke toestellen en lessen met leerlingen vallen buiten deze opstelling.
+Deze tijden zijn gemeten in een gedeelde Linux-testomgeving. Mobiel en digibord zijn getest als browserformaten. Gebruik op fysieke apparaten en in lessen valt buiten deze controle.
 
 [Uitvoerbare browsersuite](../../tests/kanslab-browser.cjs) · [Herhaalinstructies en kansmodellen](../../overdracht/kanslab-ontwikkelplan.md)

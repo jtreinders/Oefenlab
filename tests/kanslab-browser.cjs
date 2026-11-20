@@ -26,6 +26,10 @@ async function openPage(browser, options = {}) {
   const page = await context.newPage();
   const errors = [], external = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('requestfailed', request => errors.push(request.failure().errorText + ' ' + request.url()));
   page.on('request', request => {
     if (!request.url().startsWith(base + '/')) external.push(request.url());
   });
@@ -53,11 +57,17 @@ async function seeded(page, seed) {
 }
 
 async function accessibility(page) {
-  const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  const result = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   assert.deepEqual(result.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
 }
 
-async function animatedAndState(browser) {
+async function capture(page, engine, name) {
+  if (!screenshots || engine !== 'chromium') return;
+  await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
+  await page.screenshot({path: join(screenshots, name + '.png'), fullPage: true});
+}
+
+async function animatedAndState(browser, engine) {
   const check = await openPage(browser, {viewport: {width: 1280, height: 1000}});
   const {page} = check;
   const activeTab = page.getByRole('tab', {name: 'Vrij proberen'});
@@ -87,8 +97,16 @@ async function animatedAndState(browser) {
   assert.equal(await page.locator('#counter').textContent(), '0 / 10');
   assert.match(await page.locator('#status').textContent(), /Gepauzeerd/);
   await page.getByRole('tab', {name: 'Uitleg'}).click();
-  await page.getByRole('button', {name: 'Stap 8 · Hoe ontstaat de binomiale verdeling?'}).click();
+  const lessonVisuals = ['[data-coin]', '[data-eyes]', '.graph', 'table', '.trace', '.trace', '.pairs', '[data-ball]'];
+  for (const [index, selector] of lessonVisuals.entries()) {
+    await page.locator('#uitleg [data-step]').nth(index).click();
+    assert.equal(await page.locator('#uitleg [aria-current=step]').getAttribute('data-step'), String(index));
+    assert.ok(await page.locator('#uitleg .viewer-card ' + selector).first().isVisible());
+  }
   assert.match(await page.locator('#uitleg .caption').textContent(), /tien routes/);
+  assert.equal(await page.locator('#uitleg .graph .theory').count(), 6);
+  await capture(page, engine, 'desktop-uitleg');
+  await page.locator('#uitleg [data-step]').last().focus();
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.locator('#uitleg .pairs td.seven').count(), 6);
   await accessibility(page);
@@ -149,7 +167,7 @@ async function animatedAndState(browser) {
   await closePage(check);
 }
 
-async function exercise(browser) {
+async function exercise(browser, engine) {
   const check = await openPage(browser, {viewport: {width: 390, height: 844}});
   const {page} = check;
   await page.getByRole('tab', {name: 'Oefenen'}).click();
@@ -186,6 +204,7 @@ async function exercise(browser) {
       await button(page, 'Controleer').click();
       assert.match(await page.locator('#feedback').textContent(), /Niet goed/);
       assert.equal(await page.locator('#oefen .graph').count(), 1);
+      await capture(page, engine, 'mobiel-oefenen-feedback');
       await button(page, 'Opnieuw').click();
       await accessibility(page);
     }
@@ -219,23 +238,83 @@ async function fastAndScreenshots(browser, engine) {
         assert.equal(await page.locator('#speed').isDisabled(), true);
       }
       await seeded(page, 777);
+      await page.evaluate(() => {
+        const timing = window.kanslabTestTiming = {frames: 0, largestGap: 0};
+        let lastFrame = performance.now();
+        function measure() {
+          const now = performance.now();
+          timing.frames++;
+          timing.largestGap = Math.max(timing.largestGap, now - lastFrame);
+          lastFrame = now;
+          if (!document.querySelector('#again').disabled) return;
+          requestAnimationFrame(measure);
+        }
+        requestAnimationFrame(measure);
+      });
       const start = performance.now();
       await button(page, 'Start').click();
       await counter(page, 10000, 10000);
       const ms = Math.round(performance.now() - start);
+      const {frames, largestGap} = await page.evaluate(() => window.kanslabTestTiming);
+      assert.ok(frames >= 20, exp + ' blokkeerde tussentijdse schermupdates');
+      assert.ok(largestGap < 250, exp + ' onderbrak schermupdates ' + Math.round(largestGap) + ' ms');
       assert.ok(ms < 5000, exp + ' te traag: ' + ms + ' ms');
       assert.deepEqual(await counts(page), M.simulate(exp, {...settings, n: 10000}, M.toevalMetZaad(777)).counts);
       assert.equal(await page.locator('#viewer-title').textContent(), names[exp]);
       await noOverflow(page);
       await accessibility(page);
-      if (screenshots && engine === 'chromium') {
-        await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
-        await page.screenshot({path: join(screenshots, device + '-' + exp + '.png'), fullPage: true});
-      }
-      console.log(engine, device, exp, '10.000 ·', ms, 'ms');
+      await capture(page, engine, device + '-' + exp);
+      console.log(engine, device, exp, '10.000 ·', ms, 'ms · grootste frameafstand', Math.round(largestGap), 'ms');
     }
     await closePage(check);
   }
+}
+
+async function limitsAndNavigation(browser) {
+  const check = await openPage(browser, {viewport: {width: 1280, height: 1000}, reducedMotion: 'reduce'});
+  const {page} = check;
+  await page.locator('#p').fill('75');
+  for (const n of [100, 1000]) {
+    await page.locator('#n').selectOption(String(n));
+    await seeded(page, 190);
+    await button(page, 'Start').click();
+    await counter(page, n, n);
+    assert.deepEqual(await counts(page), M.simulate('coin', {n, p: 75}, M.toevalMetZaad(190)).counts);
+    assert.equal(await page.locator('#distribution .reference').getAttribute('y1'), '50.75');
+    assert.match(await page.locator('#distribution .graph').getAttribute('aria-label'), /Theoretische kans 75%/);
+  }
+  await page.locator('#experiment').selectOption('dice');
+  await page.locator('#k').selectOption('1');
+  await page.locator('#n').selectOption('10');
+  await seeded(page, 190);
+  await button(page, 'Start').click();
+  await counter(page, 10, 10);
+  assert.deepEqual(await counts(page), M.simulate('dice', {n: 10, k: 1}, M.toevalMetZaad(190)).counts);
+  assert.equal(await page.locator('#mechanism [data-eyes]').count(), 1);
+  assert.equal(await page.locator('#distribution .theory').count(), 6);
+
+  await page.getByRole('link', {name: 'Terug naar Wiskunde'}).click();
+  await page.waitForURL(base + '/index.html#vak-wiskunde');
+  await page.locator('#q').fill('Kanslab');
+  const card = page.getByRole('region', {name: 'Wiskunde', exact: true})
+    .getByRole('article').filter({hasText: 'Kanslab'});
+  assert.match(await card.textContent(), /Proefversie/);
+  assert.match(await card.textContent(), /vmbo-TL klas 2–4 en havo\/vwo onderbouw/);
+  for (const school of ['vmbo', 'havo/vwo']) {
+    await page.locator('#level').selectOption(school);
+    await page.locator('#bouw').selectOption('onderbouw');
+    assert.equal(await card.count(), 1);
+  }
+  await page.locator('#level').selectOption('vmbo');
+  await page.locator('#bouw').selectOption('bovenbouw');
+  const image = card.locator('img');
+  await image.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('img[src="img/kanslab.jpg"]')?.naturalWidth === 480);
+  assert.equal(await image.evaluate(img => img.naturalHeight), 240);
+  await card.getByRole('link', {name: 'Kanslab', exact: true}).click();
+  await page.waitForURL(base + '/wiskunde/kanslab/index.html');
+  assert.equal(await page.getByRole('heading', {level: 1}).count(), 1);
+  await closePage(check);
 }
 
 async function mobileFocus(browser) {
@@ -287,8 +366,9 @@ async function otherWidths(browser) {
     const browser = await type.launch(options);
     try {
       console.log(engine, browser.version());
-      await animatedAndState(browser);
-      await exercise(browser);
+      await animatedAndState(browser, engine);
+      await exercise(browser, engine);
+      await limitsAndNavigation(browser);
       await fastAndScreenshots(browser, engine);
       await mobileFocus(browser);
       await otherWidths(browser);
