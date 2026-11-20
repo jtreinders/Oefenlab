@@ -124,6 +124,14 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Onderzoek het dubbelespleetexperiment: verander golflengte en spleetafstand en zie hoe afzonderlijke detecties een interferentiepatroon vormen.",
+    bestand: "natuurkunde/quantummechanicalab.html"
+  },
+
+  {
     vak: "natuurkunde", onderwerp: "geluid",
     titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
