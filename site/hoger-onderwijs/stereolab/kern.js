@@ -409,6 +409,76 @@ export function wigStreep(m){
   return {atomen,bindingen};
 }
 
+/* ---------- Fischerprojectie ----------
+   De koolstofketen staat verticaal, met de meest geoxideerde kant (COOH,
+   CHO) boven. In elk kruispunt wijzen de verticale bindingen van je af en
+   de horizontale naar je toe. Links of rechts volgt uit de echte 3D-vorm:
+   de ruimtelijke volgorde (oriëntatie) van de vier groepen blijft gelijk.
+   Alleen voor moleculen waarvan elk stereocentrum precies twee C-buren
+   heeft en de stereocentra naast elkaar liggen; anders null. */
+const orient=(a,b,c,d)=>Math.sign(dot(kruis(min(a,d),min(b,d)),min(c,d)));
+export const FISCHER_MODEL={boven:[0,1,-1],onder:[0,-1,-1],links:[-1,0,1],rechts:[1,0,1]};
+export function fischer(m){
+  const cs=stereocentra(m);if(!cs.length)return null;
+  const kool=c=>m.atomen[c].buren.filter(y=>m.atomen[y].e==='C');
+  if(cs.some(c=>kool(c).length!==2))return null;
+  // volgorde langs de keten
+  const eind=cs.filter(c=>kool(c).filter(y=>cs.includes(y)).length<=1);
+  if(cs.length>1&&eind.length!==2)return null;
+  let rij=[eind[0]];
+  while(rij.length<cs.length){const v=kool(rij.at(-1)).find(y=>cs.includes(y)&&!rij.includes(y));if(v==null)return null;rij.push(v);}
+  const buiten=(c,ander)=>kool(c).find(y=>y!==ander&&!rij.includes(y));
+  let boven=buiten(rij[0],rij[1]),onder=buiten(rij.at(-1),rij.at(-2));
+  if(cs.length===1){[boven,onder]=kool(rij[0]);}
+  // meest geoxideerde kant boven: tel bindingen naar O
+  const ox=i=>m.atomen[i].buren.filter(y=>m.atomen[y].e==='O').reduce((t,y)=>t+orde(m,i,y),0);
+  if(ox(onder)>ox(boven)){rij.reverse();[boven,onder]=[onder,boven];}
+  const rijen=rij.map((c,k)=>{
+    const op=k===0?boven:rij[k-1],neer=k===rij.length-1?onder:rij[k+1];
+    const [h1,h2]=m.atomen[c].buren.filter(y=>y!==op&&y!==neer);
+    const P=i=>m.pos[i],F=FISCHER_MODEL;
+    const echt=orient(P(op),P(neer),P(h1),P(h2)),model=orient(F.boven,F.onder,F.links,F.rechts);
+    return echt===model?{centrum:c,boven:op,onder:neer,links:h1,rechts:h2}:{centrum:c,boven:op,onder:neer,links:h2,rechts:h1};
+  });
+  return {rijen,boven,onder,
+    bovenNaam:groepNaam(m,rij[0],boven),onderNaam:groepNaam(m,rij.at(-1),onder),
+    naam:(r,kant)=>groepNaam(m,r.centrum,r[kant])};
+}
+/* D/L is een relatieve configuratie (Fischer-Rosanoff): vergeleken met
+   D-glyceraldehyde. Alleen voor de stofklassen waarvoor de afspraak gangbaar is:
+   - α-aminozuren: het C-atoom met NH₂ direct onder COOH;
+   - α-hydroxyzuren met één stereocentrum (melkzuur): OH aan het C onder COOH;
+   - aldosen (suikers met CHO boven): het onderste stereocentrum, met OH.
+   Geeft {dl, klasse, centrum} of null (dan is D/L niet van toepassing). */
+export function dlInfo(m){
+  const f=fischer(m);if(!f)return null;
+  const zijde=(r,el)=>m.atomen[r.links].e===el&&m.atomen[r.rechts].e==='H'?'L':m.atomen[r.rechts].e===el&&m.atomen[r.links].e==='H'?'D':null;
+  const r0=f.rijen[0];
+  if(f.bovenNaam==='COOH'&&zijde(r0,'N'))return {dl:zijde(r0,'N'),klasse:'aminozuur',centrum:r0.centrum};
+  if(f.bovenNaam==='COOH'&&f.rijen.length===1&&zijde(r0,'O'))return {dl:zijde(r0,'O'),klasse:'hydroxyzuur',centrum:r0.centrum};
+  const rn=f.rijen.at(-1);
+  if(f.bovenNaam==='CHO'&&f.rijen.every(r=>zijde(r,'O'))&&f.onderNaam==='CH₂OH')return {dl:zijde(rn,'O'),klasse:'suiker',centrum:rn.centrum};
+  return null;
+}
+export const dl=m=>dlInfo(m)?.dl??null;
+
+/* Wig-streep aflezen zoals een student dat doet: uit de 2D-tekening de
+   draairichting 1 → 2 → 3 bepalen, en dan kijken waar groep 4 staat.
+   - streep (van je af): richting = antwoord;
+   - wig (naar je toe): antwoord omdraaien;
+   - lijn (in het vlak): geen antwoord met deze regel (rs: null).
+   T mag worden meegegeven (voor tests met een andere tekening). */
+export function leesWig(m,c,T=wigStreep(m)){
+  const p=prioriteiten(m,c);if(!p)return null;
+  const b=T.bindingen.find(x=>(x.a===c&&x.b===p[3])||(x.b===c&&x.a===p[3]));
+  let soort=b?b.soort:'lijn';if(b&&b.a!==c&&soort!=='lijn')soort=soort==='wig'?'streep':'wig';
+  const A=T.atomen,q=p.slice(0,3).map(i=>[A[i].x-A[c].x,A[i].y-A[c].y]);
+  const opp=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);
+  const richting=opp<0?'met':'tegen'; // y wijst omhoog: negatief = met de klok mee
+  const rs=soort==='streep'?(richting==='met'?'R':'S'):soort==='wig'?(richting==='met'?'S':'R'):null;
+  return {soort4:soort,richting,rs};
+}
+
 /* ---------- naam van een groep aan een stereocentrum ----------
    Verkorte structuurformule van alles achter `start`, gezien vanaf c:
    OH, NH₂, CH₃, CH₂CH₃, COOH, CHO, CH=CH₂, CH(OH)CH₃, C₆H₅, … */
@@ -470,6 +540,9 @@ function stereoSleutel(m,omdraaien=false){
   for(const {atoom,rs:x} of beschrijving(m)){const v=omdraaien?(x==='R'?'S':'R'):x;(per[kl[atoom]]??=[]).push(v);}
   return Object.keys(per).sort().map(k=>k+':'+per[k].sort().join('')).join(';');
 }
+/* isMeso/isChiraal kijken alleen naar stereocentra (C met vier verschillende
+   groepen). Chiraliteit zonder stereocentrum (as- of vlakchiraliteit) komt in
+   de databank niet voor. */
 export const isMeso=m=>stereocentra(m).length>1&&stereoSleutel(m)===stereoSleutel(m,true);
 export const isChiraal=m=>stereocentra(m).length>0&&!isMeso(m);
 
