@@ -124,6 +124,15 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    bestand: "natuurkunde/quantummechanicalab.html",
+    plaatje: "img/quantummechanicalab.jpg"
+  },
+
+  {
     vak: "natuurkunde", onderwerp: "geluid",
     titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
