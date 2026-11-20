@@ -55,6 +55,27 @@ class Configuratie(unittest.TestCase):
         for naam in graph:
             bezoek(naam, [])
 
+    def test_handmatige_plesk_controle_gebruikt_alleen_leesrechten(self):
+        workflow = WORKFLOWS['controleer-handmatige-publicatie.yml']
+        self.assertEqual(set(workflow['on']), {'workflow_dispatch'})
+        inputs = workflow['on']['workflow_dispatch']['inputs']
+        self.assertEqual(set(inputs), {'pakket_run_id', 'pakket_commit'})
+        for veld in inputs.values():
+            self.assertEqual((veld['type'], veld['required']), ('string', 'true'))
+        self.assertEqual(workflow['permissions'], {'actions': 'read', 'contents': 'read'})
+        self.assertEqual(set(workflow['jobs']), {'verifieer'})
+        job = workflow['jobs']['verifieer']
+        self.assertNotIn('permissions', job)
+        self.assertNotIn('needs', job)
+        checkout, controle, rapport = job['steps']
+        self.assertEqual(checkout['with']['persist-credentials'], 'false')
+        self.assertEqual(controle['run'], 'python3 .github/scripts/controleer_handmatige_publicatie.py')
+        self.assertEqual(controle['env']['PAKKET_RUN_ID'], '${{ inputs.pakket_run_id }}')
+        self.assertEqual(controle['env']['PAKKET_COMMIT'], '${{ inputs.pakket_commit }}')
+        self.assertEqual(controle['env']['GH_TOKEN'], '${{ github.token }}')
+        self.assertEqual(rapport['uses'].split('@')[0], 'actions/upload-artifact')
+        self.assertEqual(rapport['if'], 'always()')
+
     def test_een_publicatiejob_en_gedeelde_groep(self):
         writers = []
         for naam, workflow in WORKFLOWS.items():

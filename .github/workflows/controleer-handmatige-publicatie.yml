@@ -1,0 +1,39 @@
+name: Handmatige Plesk-publicatie controleren
+
+on:
+  workflow_dispatch:
+    inputs:
+      pakket_run_id:
+        description: 'Run-ID van Basiscontrole en downloadpakket (het getal in de runlink)'
+        type: string
+        required: true
+      pakket_commit:
+        description: 'Volledige commit-SHA van het oorspronkelijke ZIP-pakket'
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verifieer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pakket en beide domeinen vergelijken
+        env:
+          PAKKET_RUN_ID: ${{ inputs.pakket_run_id }}
+          PAKKET_COMMIT: ${{ inputs.pakket_commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/controleer_handmatige_publicatie.py
+      - name: Publicatiebewijs bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publicatiebewijs
+          path: publicatiebewijs/
+          if-no-files-found: error
