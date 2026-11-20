@@ -17,7 +17,7 @@ Gecontroleerd op 20 november 2026. De proef gebruikt fictieve scenario’s in ee
 | Aanraken van leeftijdsbalk, toetsenbord, namen van bedieningselementen en grafieken | Geslaagd | Geslaagd |
 | Verminderde beweging en alle acht uitlegvoorbeelden | Geslaagd | Geslaagd |
 | Cohortmarkering, jaarvergelijking, scenariovergelijking en grafiekwaarden | Geslaagd | Geslaagd |
-| Werkvormwisseling en bewaarmodus | Geslaagd | Geslaagd |
+| Werkvormwisseling en opgeslagen voortgang | Geslaagd | Geslaagd |
 | Axe in alle drie werkvormen | 0 overtredingen | 0 overtredingen |
 | Consolefouten, ontbrekende bestanden, externe appverzoeken, horizontale overloop | Geen | Geen |
 

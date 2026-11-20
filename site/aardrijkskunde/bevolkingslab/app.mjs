@@ -146,7 +146,7 @@ function inspect(index) {
     const referenceValue = share ? `${number(percent(refMen + refWomen, reference.total))}%` : number(refMen + refWomen);
     compared.textContent = `${comparison ? 'Vergelijkend scenario' : reference.year} · ${LABELS[band]} jaar: ${referenceValue}${share ? ' van alle inwoners' : ' inwoners'}.`;
   }
-  $('#age-detail').innerHTML = `Mannen <b>${value(men)}</b> · Vrouwen <b>${value(women)}</b> · Totaal <b>${value(men + women)}</b>`;
+  $('#age-detail').innerHTML = `<strong>${LABELS[band]} jaar</strong> · Mannen <b>${value(men)}</b> · Vrouwen <b>${value(women)}</b> · Totaal <b>${value(men + women)}</b>`;
 }
 
 function showPyramid(state, { reference = null, unit = 'count', horizon = [state], highlight = null, animate = false,

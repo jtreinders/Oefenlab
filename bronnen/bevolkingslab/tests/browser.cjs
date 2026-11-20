@@ -56,6 +56,8 @@ async function matrix(browser, engine) {
         if (engine === 'chromium') await shot(page, 'mobiel');
         await $('[data-band="3"] .row-bg').tap();
         assert.equal(await $('#age-band').inputValue(), '3');
+        assert.match(await $('#age-detail').innerText(), /15–19 jaar.*Mannen.*Vrouwen.*Totaal/);
+        assert.ok(await $('#age-detail').evaluate(node => node.getBoundingClientRect().bottom <= innerHeight));
       }
       await $('#scenario').selectOption('immigratie');
       await $('#compare').selectOption('no-immigration');
