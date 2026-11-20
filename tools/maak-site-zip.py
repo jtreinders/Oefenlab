@@ -36,6 +36,7 @@ with zipfile.ZipFile(args.uit, 'w', zipfile.ZIP_DEFLATED) as archive:
 with zipfile.ZipFile(args.uit) as archive:
     assert archive.testzip() is None
     assert 'index.html' in archive.namelist()
+    assert (archive.getinfo('versie.json').external_attr >> 16) & 0o777 == 0o644, 'versie.json moet rechten 0644 hebben'
     for name, digest in manifest['sha256'].items():
         assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
 print(f'{args.uit}: {len(manifest["sha256"])} sitebestanden + versie.json; commit {commit[:7]}; werkmap gewijzigd: {dirty}')
