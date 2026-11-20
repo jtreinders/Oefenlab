@@ -202,3 +202,7 @@ export function buitenKern(c){const k=kern(c);return aantal(c)-(k||0);}
 export function buitensteSchil(c){const n=Math.max(...[...c.keys()].map(nVan));return {n,k:[...c].filter(([s])=>nVan(s)===n).reduce((a,[,k])=>a+k,0)};}
 /** Elektronen per schil (voor het schillenbeeld). */
 export function perSchil(c){const r={};for(const [s,k] of c)r[nVan(s)]=(r[nVan(s)]||0)+k;return r;}
+
+/** Ionen die in Oefenen voorkomen. Hun configuratie is vergeleken met gemeten grondtoestanden (zie de tests). */
+export const IONEN=[[11,1],[12,2],[13,3],[19,1],[20,2],[7,-3],[8,-2],[9,-1],[16,-2],[17,-1],[35,-1],[34,-2],[21,3],[22,2],[23,3],[24,3],[25,2],[26,2],[26,3],[27,2],[28,2],[29,1],[29,2],[30,2],[31,3],[47,1],[48,2],[50,2],[82,2],[53,-1]];
+export const ionGecontroleerd=(Z,q)=>q===0||IONEN.some(([z,l])=>z===Z&&l===q);
