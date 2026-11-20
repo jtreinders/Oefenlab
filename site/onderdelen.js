@@ -68,7 +68,8 @@ window.VAKKEN = [
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
-    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
+    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
+    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -724,6 +725,15 @@ window.ONDERDELEN = [
     tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Bevolkingslab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    plaatje: "img/bevolkingslab.jpg",
+    bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
   /* ================= Biologie ================= */
   {
