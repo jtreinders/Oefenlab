@@ -233,6 +233,7 @@ export const v29Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[
 for(const s of arithmeticRows){skills[s.id]=s;coveragePolicies[s.id]=arithmeticPolicies[s.id];}
 export const v210Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of foundationRows){skills[s.id]=s;coveragePolicies[s.id]=foundationPolicies[s.id];}
+export const v211Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

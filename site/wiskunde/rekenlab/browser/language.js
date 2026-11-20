@@ -67,6 +67,7 @@ export function learnerText(q){
   instruction='Vul beide gelabelde vakken in. Gebruik exacte getallen, komma’s of breuken. Schrijf geen eenheid in de vakken.';
   if(['rk.v.015','rk.v.017','rk.v.018'].includes(q.skillId))instruction+=' Een afname krijgt een minteken. Procentgetallen vul je zonder %-teken in.';
  }
+ if(q.instruction&&(a.notation==='decimal'||a.parts?.some(part=>part.notation==='decimal')))instruction=q.instruction;
  if(d.measurement4e){form=a.kind==='number'?'number':a.kind;instruction=q.instruction;}
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
  if(d.arithmetic4j||d.foundation4m){form=a.kind;instruction=q.instruction;}

@@ -32,7 +32,8 @@ export function check(q,raw){
  else if(a.kind==='sequence'){const xs=String(raw).split(';');numericCorrect=xs.length===a.values.length&&xs.every((x,i)=>numeric(x,a.values[i]));
   if(q.data?.measurementPrecision||q.data?.arithmetic4j)components=Object.fromEntries(q.data.fields.map((f,i)=>[f.id,numeric(xs[i],a.values[i])]));
  }
- else if(a.kind==='composite'){
+ else if(a.notation==='decimal'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als kommagetal.');
+ if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
   const evaluate=values=>a.parts.map((part,i)=>check({...q,data:{},answer:part,patterns:[]},values[i]));
   let parts=evaluate(xs);
@@ -62,6 +63,7 @@ export function check(q,raw){
   }
   numericCorrect=Object.values(components).every(Boolean);
  }
+ if(a.notation==='decimal')notationCorrect=!!parse(raw)&&/^[+−-]?\d+[,.]\d+$/.test(String(raw).trim().replace(/[ \u00a0\u202f]/g,''));
  const correct=numericCorrect&&notationCorrect;
  let candidate=null;
  if(!correct){
@@ -70,7 +72,7 @@ export function check(q,raw){
   if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
  if(!correct&&q.skillId?.startsWith('rk.v.')){
-  const xs=a.kind==='sequence'?String(raw).split(';'):raw;
+  const xs=['sequence','composite'].includes(a.kind)?String(raw).split(';'):raw;
   const matches=(a.misconceptions||[]).filter(m=>Array.isArray(xs)&&xs.length===m.values.length&&xs.every((x,i)=>numeric(x,m.values[i])));
   if(matches.length===1)candidate=matches[0].code;
  }
@@ -124,6 +126,7 @@ function diagnose(q,raw,r){
  const a=q.answer,s=String(raw??'').trim();
  const result=(category,message)=>({category,feedback:(r.correct?'✓ ':'! ')+message,hint:message});
  if(r.correct)return result('correct','Goed. Je kunt verder.'+(a.explanation?' Uitleg: '+a.explanation:''));
+ if(a.notation==='decimal'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als kommagetal.');
  if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
   const fields=a.parts.filter(f=>!r.components[f.id]);
