@@ -23,10 +23,13 @@ class Page(HTMLParser):
         super().__init__()
         self.links, self.canonicals, self.robots = [], [], []
         self.redirect = None
+        self.images = []
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'img':
+            self.images.append(a)
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
         if tag == 'link' and 'canonical' in a.get('rel', '').lower().split():
@@ -59,6 +62,12 @@ for rel, p in pages.items():
         assert canonical in urls and not p.redirect, rel
     if rel.startswith('ontwerp/'):
         assert any('noindex' in r for r in p.robots) and robots.can_fetch('*', ORIGIN+rel), rel
+    for image in p.images:
+        assert image.get('alt') is not None, (rel, 'img zonder alt', image.get('src'))
+        if image.get('src'):
+            u = urlsplit(urljoin(ORIGIN + rel, image['src']))
+            if u.netloc == 'jtreinders.nl' and u.scheme in ('http', 'https'):
+                assert (SITE / unquote(u.path.lstrip('/'))).is_file(), (rel, image['src'])
     for href in p.links + ([p.redirect] if p.redirect else []):
         u = urlsplit(urljoin(ORIGIN+rel, href))
         if u.scheme not in ('http', 'https') or u.netloc != 'jtreinders.nl':
@@ -67,7 +76,7 @@ for rel, p in pages.items():
         if target.is_dir():
             target /= 'index.html'
         assert target.is_file(), (rel, href)
-print(f'PASS sitemap ({len(urls)} URL’s), robots, canonicals, noindex, HTML-links en redirects')
+print(f'PASS sitemap ({len(urls)} URL’s), robots, canonicals, noindex, HTML-links, redirects en statische afbeeldingen')
 
 # De uitzondering voor metadata mag nooit externe bronnen doorlaten.
 with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
