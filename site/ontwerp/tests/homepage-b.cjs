@@ -79,6 +79,10 @@ function contrast(foreground, background) {
     assert.ok(dimensions.scroll<=dimensions.inner+1,label+': '+JSON.stringify(dimensions));
   }
   await page.goto(url);
+  if (finalHome) await test('Homepage behoudt de beschrijvende paginatitel na JavaScript', async () => {
+    await page.locator('#results .app-link').first().waitFor();
+    assert.equal(await page.title(), 'Oefenlab – oefeningen en simulaties voor het voortgezet onderwijs');
+  });
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
     const registered = context.window.VAKKEN;
     assert.equal(registered.filter(s=>s.id==='rekenen').length,1,'Rekenen moet in VAKKEN geregistreerd zijn');
