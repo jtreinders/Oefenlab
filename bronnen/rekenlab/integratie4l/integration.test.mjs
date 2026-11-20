@@ -133,7 +133,14 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
-  // Projecteer uitsluitend de 4M-uitbreidingen terug naar de beoordeelde 4L-versie.
+  // Projecteer de toevoegingen na 4L terug en toets de oorspronkelijke hash.
+  if(file.endsWith('/session.mjs'))source=source.replace(',v211Variants','').replace(":s.generatorVersion==='2.11.0'?v211Variants[id]",'').replaceAll(',generatorVersion].includes(s.generatorVersion)','].includes(s.generatorVersion)');
+  if(file.endsWith('/check.mjs'))source=source
+   .replace(" if(a.kind==='blank')numericCorrect=String(raw??'').trim()==='';\n else if(a.kind==='number'){"," if(a.kind==='number'){")
+   .replace(/^ if\(a\.notation===.*\n/gm,'')
+   .replace("['sequence','composite'].includes(a.kind)?String(raw)","a.kind==='sequence'?String(raw)")
+   .replace("!r.components[f.id]&&f.kind!=='blank'","!r.components[f.id]");
+  // Projecteer de 4M-uitbreidingen terug naar de beoordeelde 4L-versie.
   if(file.endsWith('/session.mjs'))source=source.replace(',v210Variants','').replace(":s.generatorVersion==='2.10.0'?v210Variants[id]",'').replaceAll(",'2.11.0'",'');
   if(file.endsWith('/check.mjs'))source=source.replace(
    /  const evaluate=values=>[^\n]+\n  let parts=evaluate\(xs\);\n  if\(a\.commutativeFirstPair[^]*?\n  }\n/,

@@ -108,8 +108,8 @@ test('Ongeldige invoer wordt geweigerd',()=>{
 });
 
 test('Ontwerpindex niet geladen: alleen de vrijgegeven runtime-IDs bestaan',()=>{
- assert.equal(Object.keys(productie).length,74);
- assert.deepEqual(Object.keys(productie).filter(k=>productie[k].module==='G'&&!['rk.g.012','rk.g.014','rk.g.022','rk.g.023','rk.g.026','rk.g.033','rk.g.034','rk.g.035','rk.g.010','rk.g.013','rk.g.044','rk.g.045','rk.g.046'].includes(k)).sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
+ assert.equal(Object.keys(productie).length,76);
+ assert.deepEqual(Object.keys(productie).filter(k=>productie[k].module==='G'&&!['rk.g.012','rk.g.014','rk.g.022','rk.g.023','rk.g.026','rk.g.033','rk.g.034','rk.g.035','rk.g.010','rk.g.013','rk.g.044','rk.g.045','rk.g.046','rk.g.024','rk.g.054'].includes(k)).sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
  const dir=new URL('../../../../site/wiskunde/rekenlab/',import.meta.url);
  for(const f of readdirSync(dir))if(/\.(mjs|html|js)$/.test(f))assert.equal(readFileSync(new URL(f,dir),'utf8').includes('getalbegrip'),false,f);
 });

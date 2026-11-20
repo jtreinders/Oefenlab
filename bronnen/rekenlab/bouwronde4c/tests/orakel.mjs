@@ -20,7 +20,7 @@ export function oracle(q){
  }
  if(p.includes('gelijke eenheden.')){
   const d=p.match(/referentie (\d+) gelijke/)[1],n=p.match(/deel is (\d+) eenheden/)[1],f=div(fraction(n),fraction(d)),percent=mul(f,[100n,1n]);
-  if(!q.data.options)return [out(f),out(f),n,d,out(percent)].join(';');
+  if(!q.data.options)return [out(f),String(Number(n)/Number(d)).replace('.',','),n,d,out(percent)].join(';');
   return choose(q,l=>{const xs=l.split(' ; ');return xs.length===4&&same(xs[0],out(f))&&same(xs[1],out(f))&&xs[2]===`${n}:${d}`&&same(xs[3].replace('%',''),out(percent));});
  }
  let vals;

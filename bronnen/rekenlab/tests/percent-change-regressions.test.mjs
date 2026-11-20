@@ -14,7 +14,7 @@ const start=(p,ids,mode='adaptive',now=1000)=>p.start({skillIds:ids,mode,session
 const answer=(p,good=true,now=1000)=>{const q=generate(p.next(now));return p.submit(q.questionId,good?ratioOracle(q):'onjuist',now);};
 
 test('4D runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,74);let count=0;
+ assert.equal(Object.keys(skills).length,76);let count=0;
  for(const id of ratioIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let seed=0;seed<2000;seed++){

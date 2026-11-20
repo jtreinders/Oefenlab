@@ -9,9 +9,9 @@ export function make(tier,variant,random){
  const shortCode=random(1,2),longCode=3-shortCode;
  const marks=Array.from({length:long},(_,i)=>i>=short-marked&&i<short);
  const widths=Array(long).fill(2);
- const unequal=tier>=3&&random(0,1)===1;
+ const unequal=tier>=3&&!(tier===4&&reason)&&random(0,1)===1;
  if(unequal){
-  const i=tier===3&&reason?random(short,long-1):random(0,short-1);
+  const i=(tier===3||tier===5)&&reason?random(short,long-1):random(0,short-1);
   widths[i]=random(3,4);
  }
  const wholes=[{code:shortCode,end:short},{code:longCode,end:long}].sort((a,b)=>a.code-b.code);
@@ -20,9 +20,9 @@ export function make(tier,variant,random){
  const chosenIsShort=chosen===shortCode;
  const name=chosenIsShort?'het korte kader':'het lange kader';
  const task=[
-  reason?'Kies het kader met de meeste stukken.':`Gebruik Geheel ${chosen}.`,
+  reason?'Kies het kader met de meeste stukken.':`Gebruik het kader met de ${chosen===1?'doorgetrokken':'gestreepte'} lijn.`,
   reason?`De werkstrook stopt bij de eerste eindlijn ${chosenIsShort?'van links':'van rechts'}. Gebruik die werkstrook als geheel.`:`Alleen ${name} is in gebruik. Welk geheel hoort daarbij?`,
-  reason?`Beoordeel de strook tot de ${chosenIsShort?'binnenste':'buitenste'} eindlijn.`:`Gebruik alleen de stukken in Geheel ${chosen}.`,
+  reason?`Beoordeel de strook tot de ${chosenIsShort?'binnenste':'buitenste'} eindlijn.`:`Beoordeel alleen de stukken binnen het kader met de ${chosen===1?'doorgetrokken':'gestreepte'} lijn.`,
   reason?`Je begon met Geheel ${3-chosen}. Gebruik nu het andere geheel.`:`Een rol telt van het begin tot de ${chosenIsShort?'eerste':'laatste'} eindlijn. Gebruik die rol als geheel.`,
   reason&&equal(shortCode)!==equal(longCode)?'Kies het enige geheel waarin alle stukken even groot zijn.':`Gebruik het kader dat ${chosenIsShort?'het eerst':'het laatst'} eindigt als je van links kijkt.`
  ][tier-1];
@@ -31,28 +31,22 @@ export function make(tier,variant,random){
   {label:'Nummer van het gekozen geheel',value:code,feedback:'Volg de gevraagde grens vanaf het begin van de strook.'},
   {label:'Alle stukken in dat geheel even groot? 1 = ja, 2 = nee',value:even?1:2,feedback:'Vergelijk de breedte van de stukken binnen het gekozen kader.'}
  ];
- let more=even?'Geef daarna teller en noemer. Vereenvoudig de breuk niet.':'';
- if(!even){
-  fields.push({label:'Waarom? 1 = de stukken verschillen in breedte, 2 = er zijn te weinig gekleurde stukken',value:1,feedback:'Een telling werkt alleen als elk stuk evenveel van het geheel voorstelt.'});
-  more='Kies de reden waarom tellen hier geen breuk geeft.';
- }else{
-  fields.push(
-   {label:'Teller',value:marked,feedback:'Tel alleen de stukken met een × in het gekozen geheel.'},
-   {label:'Noemer',value:end,feedback:'Tel alle stukken binnen de eindlijn van het gekozen geheel.'}
-  );
- }
- if(tier===4&&reason&&even&&equal(3-code)){
+ fields.push(
+  {label:'Teller',value:even?marked:null,showWhen:'1',feedback:'Tel alleen de stukken met een × in het gekozen geheel.'},
+  {label:'Noemer',value:even?end:null,showWhen:'1',feedback:'Tel alle stukken binnen de eindlijn van het gekozen geheel.'},
+  {label:'Waarom? 1 = de stukken verschillen in breedte, 2 = er zijn te weinig gekleurde stukken',value:even?null:1,showWhen:'2',feedback:'Een telling werkt alleen als elk stuk evenveel van het geheel voorstelt.'}
+ );
+ let more='Bij gelijke stukken geef je teller en noemer. Vereenvoudig de breuk niet. Bij ongelijke stukken kies je waarom tellen niet werkt.';
+ if(tier===4&&reason){
   fields.push({label:'Wordt de breuk kleiner (1) of groter (2) bij de wissel?',value:code===longCode?1:2,feedback:'Het aantal gemarkeerde stukken blijft gelijk. Vergelijk de twee gehelen.'});
   more+=' Vergelijk ook met het oude geheel.';
  }
- if(tier===5&&reason&&even){
-  fields.push({label:'Verandert de teller als je dezelfde gemarkeerde stukken bij het andere geheel telt? 1 = ja, 2 = nee',value:2,feedback:'Bij een andere grens kan het totaal veranderen. Kijk of de gemarkeerde stukken binnen beide grenzen vallen.'});
-  more+=' Beoordeel tot slot wat er met het aantal gemarkeerde stukken gebeurt.';
+ if(tier===5&&reason){
+  fields.push({label:'Aantal gemarkeerde stukken binnen het andere kader',value:marked,feedback:'Kijk welke gemarkeerde stukken binnen de andere eindlijn vallen.'});
+  more+=' Tel ook de gemarkeerde stukken binnen het andere kader.';
  }
- // Beide routes tonen alle bewijsvelden. De leerling krijgt bij ongelijke
- // stukken een redenveld in plaats van een ongeldige teller/noemer-telling.
  return {
-  prompt:`${task} De stukken met een × zijn gekleurd. Kies het geheel en beoordeel de stukken. ${more}`.trim(),
+  prompt:`${task} Beide kaders beginnen links bij dezelfde lijn. De stukken met een × zijn gekleurd. Kies het geheel en beoordeel de stukken. ${more}`.trim(),
   instruction:'Vul in elk vak het gevraagde hele getal in.',
   visual:{kind:'reference-wholes',widths,marks,wholes},
   fields,content:[widths,marks,code,wholes],unequal:!even,

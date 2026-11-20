@@ -1,28 +1,8 @@
 {
   "schemaVersion": 1,
-  "selection": [
-    "rk.g.024",
-    "rk.g.054",
-    "rk.g.043",
-    "rk.v.010"
-  ],
-  "selectionReason": "4N-voorstel: verbind deel van een gekozen geheel, breuk als eerlijke deling en omzetting met expliciete kommanotatie. Zie voorstel-4n.md.",
+  "selection": [],
+  "selectionReason": "4N is verwerkt. Voor een volgende ronde zijn zelf breuken plaatsen (rk.g.025) en een deel als factor interpreteren (rk.v.008) kansrijk. Er is nog geen selectie gemaakt.",
   "items": [
-    {
-      "id": "rk.g.024",
-      "status": "gedeeltelijke_runtimeoverlap",
-      "score": 94,
-      "prerequisiteDependents": 13,
-      "poVmboRelevance": "po5",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": true,
-      "needed": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt.",
-      "dependencies": [
-        "rk.g.013"
-      ]
-    },
     {
       "id": "rk.g.019",
       "status": "gedeeltelijke_runtimeoverlap",
@@ -634,22 +614,6 @@
       ]
     },
     {
-      "id": "rk.g.054",
-      "status": "ontbreekt",
-      "score": 50,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po6",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.g.013",
-        "rk.g.024"
-      ]
-    },
-    {
       "id": "rk.b.002",
       "status": "gedeeltelijke_runtimeoverlap",
       "score": 48,
@@ -1229,23 +1193,6 @@
       ]
     },
     {
-      "id": "rk.g.043",
-      "status": "gedeeltelijk_actief",
-      "score": 34,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "po7",
-      "reuse": "actieve maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
-      "dependencies": [
-        "rk.g.024",
-        "rk.g.036",
-        "rk.g.014"
-      ]
-    },
-    {
       "id": "rk.g.046",
       "status": "gedeeltelijk_actief",
       "score": 34,
@@ -1687,22 +1634,6 @@
       "dependencies": [
         "rk.m.001",
         "rk.g.042"
-      ]
-    },
-    {
-      "id": "rk.v.010",
-      "status": "gedeeltelijk_actief",
-      "score": 32,
-      "prerequisiteDependents": 2,
-      "poVmboRelevance": "po7",
-      "reuse": "actieve maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk.",
-      "dependencies": [
-        "rk.g.043",
-        "rk.v.009"
       ]
     },
     {

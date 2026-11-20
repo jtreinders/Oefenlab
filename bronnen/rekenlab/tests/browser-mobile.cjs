@@ -98,6 +98,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    const pg=await ctx.newPage();await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();await pg.locator('#abort').tap();await pg.locator('#result').waitFor();await ctx.close();
   }
   await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
