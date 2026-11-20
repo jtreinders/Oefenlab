@@ -195,7 +195,10 @@ const Kansvragen = (() => {
     if (vraag.options) {
       correct = raw === String(vraag.answer);
     } else {
-      const text = raw.replace(/\s/g, '').replace(/%$/, '').replace(',', '.');
+      let text = raw.replace(/\s/g, '');
+      if (vraag.eenheid === '%') text = text.replace(/%$/, '');
+      else if (/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(text)) text = text.replaceAll('.', '');
+      text = text.replace(',', '.');
       if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) {
         return {status: 'leeg', uitleg: 'Gebruik een getal. Je mag een komma of punt gebruiken.'};
       }

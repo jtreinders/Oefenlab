@@ -200,9 +200,12 @@ for (const [exp, oracle] of Object.entries(independentAnswers)) {
 }
 
 test('Antwoordcontrole aanvaardt getalnotatie en adaptieve hulp volgt 2/3/fout', () => {
-  const q = {answer: 12.5, uitleg: 'Uitleg'};
+  const q = {answer: 12.5, eenheid: '%', uitleg: 'Uitleg'};
   for (const value of [' 12,50 %', '12.50', '12,5']) assert.equal(Q.controleer(q, value).status, 'goed');
   for (const value of ['12,5% rommel', 'Infinity', '12.5.1']) assert.equal(Q.controleer(q, value).status, 'leeg');
+  const aantal = {answer: 2000, uitleg: 'Uitleg'};
+  for (const value of ['2.000', '2.000,00', '2 000', '2000']) assert.equal(Q.controleer(aantal, value).status, 'goed');
+  assert.notEqual(Q.controleer(aantal, '2000%').status, 'goed');
   assert.deepEqual(Q.pasHulpAan(0, 1, true), {hulp: 1, reeks: 0});
   assert.deepEqual(Q.pasHulpAan(1, 2, true), {hulp: 2, reeks: 0});
   assert.deepEqual(Q.pasHulpAan(2, 4, false), {hulp: 1, reeks: 0});
