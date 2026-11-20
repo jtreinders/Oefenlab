@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanslab – experimenteer met kans en toeval</title>
+<meta name="description" content="Ontdek kansen met kop of munt, dobbelstenen en het Galtonbord. Vergelijk experimenten met theoretische kansen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css"><link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+body{--vak:#1d4fd8;--green:#1d4fd8;--wash:#e9efff}
+.controls{display:grid;gap:12px}.controls label{display:grid;gap:4px;font-weight:650}.controls select,.controls input{width:100%;max-width:330px;min-height:44px;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions button,.choice{min-height:44px;padding:8px 16px;border:1px solid var(--green);border-radius:9px;background:white;color:var(--ink);font:inherit;cursor:pointer}.actions button:first-child,.choice[aria-pressed=true]{background:var(--green);color:white}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap}.stage{height:auto;min-height:320px;padding:10px}.stage svg{width:100%;height:auto;max-height:420px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border:1px solid var(--line);padding:5px;text-align:center}th{background:var(--wash)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.muted{color:var(--muted)}.small{font-size:.92rem}
+@media(max-width:880px){.stage{min-height:260px}}
+</style></head>
+<body data-vak="wiskunde"><div class="wrap">
+<header class="top"><h1 class="logo">Kanslab <small>toeval, frequentie en kansverdelingen</small></h1>
+<nav class="tabs" role="tablist" aria-label="Werkvorm">
+<button role="tab" data-mode="oefen" aria-selected="false">Oefenen</button>
+<button role="tab" data-mode="vrij" aria-selected="true">Vrij proberen</button>
+<button role="tab" data-mode="uitleg" aria-selected="false">Uitleg</button>
+</nav></header>
+<div class="layout"><main class="left">
+<section class="card"><h2>Experiment</h2><div class="choice-row" role="group" aria-label="Kies een experiment">
+<button class="choice" data-exp="coin" aria-pressed="true">Kop of munt</button><button class="choice" data-exp="dice" aria-pressed="false">Dobbelstenen</button><button class="choice" data-exp="galton" aria-pressed="false">Galtonbord</button></div>
+<p id="intro">Hoe dichter komt de relatieve frequentie bij de theoretische kans?</p></section>
+<section class="card" id="work"><h2 id="worktitle">Vrij proberen</h2>
+<div class="controls" id="controls"></div><div class="actions"><button id="run">Voer experiment uit</button><button id="again">Herhaal proef</button></div>
+<p id="result" aria-live="polite">Kies instellingen en voer het experiment uit.</p>
+</section><section class="card" id="extra" hidden></section>
+</main><aside class="viewer-card"><div class="stage"><svg id="chart" viewBox="0 0 600 400" role="img" aria-label="Resultaten van het experiment"></svg></div>
+<div class="caption"><p id="caption">De grafiek vergelijkt waargenomen en theoretische kansen.</p></div></aside></div>
+<details class="card"><summary>Voor de docent: model en beperkingen</summary>
+<p>Alle uitkomsten worden onafhankelijk gesimuleerd. Het Galtonbord gebruikt een vereenvoudigd binomiaal model: bij elke rij gaat het balletje met vaste kans naar rechts. Echte mechanische Galtonborden hebben extra effecten zoals botsingen en wrijving. Grote aantallen worden zonder animatie verwerkt. Bij een klein aantal worpen hoeft de experimentele uitkomst niet op de theoretische kans te lijken.</p></details>
+</div><script src="../../terug.js" defer></script><script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const state={exp:'coin',mode:'vrij',settings:{coin:{n:100,p:50},dice:{n:100,k:2},galton:{n:100,rows:8,p:50}},data:null,question:null,checked:false};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=x=>Number(x).toLocaleString('nl-NL',{maximumFractionDigits:1});
+function random(){return Math.random()}
+function binom(n,k){let x=1;for(let j=1;j<=k;j++)x=x*(n-j+1)/j;return x}
+function theory(exp,s){if(exp==='coin')return [1-s.p/100,s.p/100];if(exp==='dice'){let a=[1];for(let j=0;j<s.k;j++){const b=Array(a.length+6).fill(0);a.forEach((v,i)=>{for(let d=1;d<=6;d++)b[i+d]+=v/6});a=b}return a.slice(s.k)}const p=s.p/100;return Array.from({length:s.rows+1},(_,k)=>binom(s.rows,k)*p**k*(1-p)**(s.rows-k))}
+function simulate(exp,s){const counts=Array(theory(exp,s).length).fill(0),trace=[];let heads=0;for(let i=0;i<s.n;i++){let index=0;if(exp==='coin')index=+(random()<s.p/100);else if(exp==='dice'){let sum=0;for(let d=0;d<s.k;d++)sum+=1+Math.floor(random()*6);index=sum-s.k}else{for(let row=0;row<s.rows;row++)if(random()<s.p/100)index++}counts[index]++;if(exp==='coin'){heads+=index;trace.push(heads/(i+1))}}return {counts,trace,n:s.n,expected:theory(exp,s),settings:{...s}}}
+function labels(exp,s){return exp==='coin'?['Munt','Kop']:exp==='dice'?Array.from({length:5*s.k+1},(_,i)=>String(i+s.k)):Array.from({length:s.rows+1},(_,i)=>String(i))}
+function controls(){const s=state.settings[state.exp],opts=[10,100,1000,10000];let h='<label>Aantal herhalingen<select id="n">'+opts.map(v=>'<option value="'+v+'" '+(s.n===v?'selected':'')+'>'+nl(v)+'</option>').join('')+'</select></label>';
+if(state.exp==='coin'||state.exp==='galton')h+='<label>Kans op '+(state.exp==='coin'?'kop':'rechts')+' <span id="pout">'+s.p+'%</span><input id="p" type="range" min="0" max="100" step="5" value="'+s.p+'"></label>';
+if(state.exp==='dice')h+='<label>Aantal dobbelstenen<select id="k">'+[1,2,3].map(v=>'<option '+(s.k===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+if(state.exp==='galton')h+='<label>Aantal rijen<select id="rows">'+[5,6,7,8,9,10,11,12].map(v=>'<option '+(s.rows===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+$('#controls').innerHTML=h;$('#controls').oninput=e=>{if(!e.target.id)return;s[e.target.id]=+e.target.value;if(e.target.id==='p')$('#pout').textContent=s.p+'%';state.data=null;draw()};}
+function draw(){const svg=$('#chart');if(!state.data){svg.innerHTML='<text x="300" y="190" text-anchor="middle" fill="currentColor">Voer een experiment uit om de resultaten te zien.</text>';return}const d=state.data,ex=state.exp;
+if(ex==='coin'){const trace=d.trace,points=trace.map((v,i)=>(55+i/Math.max(1,trace.length-1)*515).toFixed(2)+','+(340-v*280).toFixed(2)).join(' '),y=340-d.expected[1]*280;svg.innerHTML='<text x="300" y="25" text-anchor="middle" fill="currentColor">Relatieve frequentie kop</text><line x1="55" y1="340" x2="570" y2="340" stroke="currentColor"/><line x1="55" y1="60" x2="55" y2="340" stroke="currentColor"/><line x1="55" y1="'+y+'" x2="570" y2="'+y+'" stroke="#c2781c" stroke-width="3" stroke-dasharray="8 6"/><polyline fill="none" stroke="#1d4fd8" stroke-width="2" points="'+points+'"/><text x="55" y="365" fill="currentColor">1</text><text x="570" y="365" text-anchor="end" fill="currentColor">'+d.n+' worpen</text><text x="60" y="53" fill="currentColor">100%</text><text x="60" y="333" fill="currentColor">0%</text>';$('#caption').textContent='Blauw: gemeten relatieve frequentie. Oranje stippellijn: theoretische kans.';return}
+const max=Math.max(...d.expected,...d.counts.map(v=>v/d.n),.01),lab=labels(ex,d.settings),w=480/lab.length;let out='<text x="300" y="25" text-anchor="middle" fill="currentColor">Waargenomen en theoretische kans</text><line x1="55" y1="340" x2="570" y2="340" stroke="currentColor"/>';
+d.counts.forEach((v,i)=>{const obs=v/d.n,expected=d.expected[i],x=65+i*w;out+='<rect x="'+x+'" y="'+(340-obs/max*270)+'" width="'+(w*.42)+'" height="'+(obs/max*270)+'" fill="#1d4fd8"/><rect x="'+(x+w*.44)+'" y="'+(340-expected/max*270)+'" width="'+(w*.42)+'" height="'+(expected/max*270)+'" fill="#c2781c"/><text x="'+(x+w*.43)+'" y="360" font-size="'+Math.max(10,Math.min(16,w*.4))+'" text-anchor="middle" fill="currentColor">'+lab[i]+'</text>'});
+svg.innerHTML=out;$('#caption').textContent='Blauw: gemeten kans. Oranje: theoretische kans. Horizontaal: '+(ex==='dice'?'som van ogen':'aantal stappen naar rechts')+'.';}
+function summary(){const d=state.data;if(!d)return 'Kies instellingen en voer het experiment uit.';const s=d.settings;if(state.exp==='coin')return 'Kop: '+nl(d.counts[1])+' van '+nl(d.n)+' ('+nl(100*d.counts[1]/d.n)+'%). Theoretisch: '+s.p+'%.';return 'Aantal proeven: '+nl(d.n)+'. Vergelijk de blauwe en oranje staven. Bij meer proeven wordt de verdeling doorgaans stabieler.'}
+function table(){const d=state.data;if(!d)return '';const names=labels(state.exp,d.settings);return '<div style="overflow-x:auto"><table><caption>Gegevens van het experiment</caption><thead><tr><th>Uitkomst</th><th>Aantal</th><th>Gemeten kans</th><th>Theoretische kans</th></tr></thead><tbody>'+names.map((name,i)=>'<tr><th scope="row">'+esc(name)+'</th><td>'+nl(d.counts[i])+'</td><td>'+nl(100*d.counts[i]/d.n)+'%</td><td>'+nl(100*d.expected[i])+'%</td></tr>').join('')+'</tbody></table></div>'}
+function render(){ $$('.choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.exp===state.exp)));$$('[data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===state.mode)));const titles={coin:'Kop of munt',dice:'Dobbelstenen',galton:'Galtonbord'};$('#intro').textContent=state.exp==='coin'?'Onderzoek hoe de relatieve frequentie van kop verandert.':state.exp==='dice'?'Welke sommen komen het vaakst voor?': 'Hoe ontstaat een verdeling wanneer balletjes telkens links of rechts gaan?';
+$('#worktitle').textContent=state.mode==='vrij'?'Vrij proberen':state.mode==='oefen'?'Oefenen':'Uitleg';const hide=state.mode==='uitleg';$('#controls').hidden=hide;$('.actions').hidden=hide;controls();$('#result').textContent=summary();draw();const extra=$('#extra');extra.hidden=false;if(hide){extra.innerHTML='<h2>Uitleg</h2><p><strong>Experimentele kans</strong> is de relatieve frequentie: aantal keren dat een uitkomst voorkomt gedeeld door het totale aantal proeven.</p><p><strong>Theoretische kans</strong> bereken je uit het kansmodel. Bij een eerlijke munt is de kans op kop ½. Bij twee dobbelstenen zijn niet alle sommen even waarschijnlijk.</p><p>Bij meer proeven ligt de gemeten relatieve frequentie meestal dichter bij de theoretische kans, maar dat is niet gegarandeerd bij iedere afzonderlijke proef.</p>'}else if(state.mode==='oefen'){extra.innerHTML='<h2>Onderzoeksvraag</h2><p>Voorspel: wordt de gemeten verdeling doorgaans stabieler als je 10.000 proeven uitvoert in plaats van 10?</p><label><input type="radio" name="predict" value="ja"> Ja</label> <label><input type="radio" name="predict" value="nee"> Nee</label><div class="actions"><button id="check">Controleer</button></div><p id="feedback" aria-live="polite"></p>' ;$('#check').onclick=()=>{const v=$('input[name=predict]:checked');$('#feedback').textContent=!v?'Kies eerst een antwoord.':v.value==='ja'?'Goed. Meer proeven geven doorgaans stabielere relatieve frequenties, maar niet bij iedere proef.':'Niet juist. Bij veel herhalingen neemt de relatieve schommeling doorgaans af.'}}else{extra.innerHTML='<h2>Resultaten</h2>'+(state.data?table():'<p>Na het uitvoeren van een proef verschijnen hier de gegevens in een tabel.</p>')}}
+$$('.choice').forEach(b=>b.onclick=()=>{state.exp=b.dataset.exp;state.data=null;render()});}
+$$('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});
+$('#run').onclick=$('#again').onclick=()=>{state.data=simulate(state.exp,state.settings[state.exp]);render()};
+render();
+</script></body></html>
