@@ -409,6 +409,53 @@ export function wigStreep(m){
   return {atomen,bindingen};
 }
 
+/* ---------- Fischerprojectie ----------
+   De koolstofketen staat verticaal, met de meest geoxideerde kant (COOH,
+   CHO) boven. In elk kruispunt wijzen de verticale bindingen van je af en
+   de horizontale naar je toe. Links of rechts volgt uit de echte 3D-vorm:
+   de ruimtelijke volgorde (oriëntatie) van de vier groepen blijft gelijk.
+   Alleen voor moleculen waarvan elk stereocentrum precies twee C-buren
+   heeft en de stereocentra naast elkaar liggen; anders null. */
+const orient=(a,b,c,d)=>Math.sign(dot(kruis(min(a,d),min(b,d)),min(c,d)));
+export const FISCHER_MODEL={boven:[0,1,-1],onder:[0,-1,-1],links:[-1,0,1],rechts:[1,0,1]};
+export function fischer(m){
+  const cs=stereocentra(m);if(!cs.length)return null;
+  const kool=c=>m.atomen[c].buren.filter(y=>m.atomen[y].e==='C');
+  if(cs.some(c=>kool(c).length!==2))return null;
+  // volgorde langs de keten
+  const eind=cs.filter(c=>kool(c).filter(y=>cs.includes(y)).length<=1);
+  if(cs.length>1&&eind.length!==2)return null;
+  let rij=[eind[0]];
+  while(rij.length<cs.length){const v=kool(rij.at(-1)).find(y=>cs.includes(y)&&!rij.includes(y));if(v==null)return null;rij.push(v);}
+  const buiten=(c,ander)=>kool(c).find(y=>y!==ander&&!rij.includes(y));
+  let boven=buiten(rij[0],rij[1]),onder=buiten(rij.at(-1),rij.at(-2));
+  if(cs.length===1){[boven,onder]=kool(rij[0]);}
+  // meest geoxideerde kant boven: tel bindingen naar O
+  const ox=i=>m.atomen[i].buren.filter(y=>m.atomen[y].e==='O').reduce((t,y)=>t+orde(m,i,y),0);
+  if(ox(onder)>ox(boven)){rij.reverse();[boven,onder]=[onder,boven];}
+  const rijen=rij.map((c,k)=>{
+    const op=k===0?boven:rij[k-1],neer=k===rij.length-1?onder:rij[k+1];
+    const [h1,h2]=m.atomen[c].buren.filter(y=>y!==op&&y!==neer);
+    const P=i=>m.pos[i],F=FISCHER_MODEL;
+    const echt=orient(P(op),P(neer),P(h1),P(h2)),model=orient(F.boven,F.onder,F.links,F.rechts);
+    return echt===model?{centrum:c,boven:op,onder:neer,links:h1,rechts:h2}:{centrum:c,boven:op,onder:neer,links:h2,rechts:h1};
+  });
+  return {rijen,boven,onder,
+    bovenNaam:groepNaam(m,rij[0],boven),onderNaam:groepNaam(m,rij.at(-1),onder),
+    naam:(r,kant)=>groepNaam(m,r.centrum,r[kant])};
+}
+/* D of L: bij aminozuren het C-atoom met NH₂ naast COOH, anders het
+   onderste stereocentrum. Heteroatoomgroep rechts = D, links = L. */
+export function dl(m){
+  const f=fischer(m);if(!f)return null;
+  const hetero=i=>m.atomen[i].e!=='C'&&m.atomen[i].e!=='H';
+  let r=f.rijen.find(x=>[x.links,x.rechts].some(i=>m.atomen[i].e==='N')&&f.naam(x,'boven')==='COOH');
+  r??=f.rijen.at(-1);
+  if(hetero(r.rechts)&&!hetero(r.links))return 'D';
+  if(hetero(r.links)&&!hetero(r.rechts))return 'L';
+  return null;
+}
+
 /* ---------- naam van een groep aan een stereocentrum ----------
    Verkorte structuurformule van alles achter `start`, gezien vanaf c:
    OH, NH₂, CH₃, CH₂CH₃, COOH, CHO, CH=CH₂, CH(OH)CH₃, C₆H₅, … */

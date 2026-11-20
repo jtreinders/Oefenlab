@@ -146,3 +146,27 @@ test('groepsnamen aan het stereocentrum',()=>{
   assert.equal(n('ibuprofen'),'COOH > C₆H₄CH₂CH(CH₃)₂ > CH₃ > H');
   assert.equal(n('3-methylpent-1-een'),'CH=CH₂ > CH₂CH₃ > CH₃ > H');
 });
+
+test('Fischerprojectie: R/S uit de projectie = R/S uit 3D; D/L klopt met de naam',()=>{
+  const F=K.FISCHER_MODEL;
+  for(const d of K.MOLECULEN.filter(x=>x.fischer))for(const m of [K.molecuul(d.id),K.spiegel(K.molecuul(d.id))]){
+    const f=K.fischer(m);assert.ok(f,`${d.id}: geen Fischerprojectie`);
+    assert.equal(f.rijen.length,K.stereocentra(m).length);
+    for(const r of f.rijen){
+      const plek={[r.boven]:F.boven,[r.onder]:F.onder,[r.links]:F.links,[r.rechts]:F.rechts};
+      const [a,b,c,e]=K.prioriteiten(m,r.centrum).map(i=>plek[i]);
+      const mn=(x,y)=>x.map((q,k)=>q-y[k]),kr=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+      const tp=kr(mn(a,c),mn(b,c)).reduce((s,q,k)=>s+q*e[k],0);
+      assert.equal(tp>0?'R':'S',K.rs(m,r.centrum),`${d.id}${m.gespiegeld?' (spiegel)':''}`);
+    }
+  }
+  const dl=id=>K.dl(K.molecuul(id));
+  assert.equal(dl('glyceraldehyde'),'D');
+  for(const id of ['alanine','serine','cysteine','threonine','allo-threonine','melkzuur'])assert.equal(dl(id),'L',id);
+  assert.equal(K.dl(K.spiegel(K.molecuul('alanine'))),'D');
+  const f=K.fischer(K.molecuul('glyceraldehyde'));
+  assert.equal(f.bovenNaam,'CHO');assert.equal(f.onderNaam,'CH₂OH');
+  const t=K.fischer(K.molecuul('threonine'));
+  assert.equal(t.bovenNaam,'COOH');assert.equal(t.onderNaam,'CH₃');
+  assert.equal(K.fischer(K.molecuul('ibuprofen')),null,'geen keten: geen Fischer');
+});
