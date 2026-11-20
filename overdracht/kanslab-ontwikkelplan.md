@@ -1,31 +1,30 @@
-# Kanslab — ontwikkelopdracht en acceptatiecriteria
+# Kanslab — overdracht proefversie
 
-Status: startdocument voor implementatie, 20 november 2026. Dit is geen voltooid lab.
-
-## Doel en doelgroep
-Vmbo-TL 2–4, havo/vwo onderbouw; uitbreidbaar naar bovenbouw. Leerlingen ontdekken het verschil tussen theoretische kans en experimentele relatieve frequentie, invloed van steekproefomvang, verdeling van sommen van dobbelstenen en de binomiale verdeling bij een Galtonbord.
-
-## Eerste MVP (eerst bouwen en testen)
-1. **Kop of munt:** kans op kop instelbaar 0–100%, aantal worpen 10, 100, 1000, 10000; animatie voor kleine aantallen, geaggregeerde snelle simulatie voor grote aantallen. Toon aantallen kop/munt, relatieve frequentie per worp als lijn en theoretische kans als horizontale referentie. Knop 'Opnieuw', knop 'Zelfde proef herhalen'.
-2. **Dobbelstenen:** 1–3 eerlijke zeskantige dobbelstenen, 10–10000 worpen. Histogram van sommen met theoretische kansen naast experimentele frequenties. Vermijd onjuiste aanname dat alle sommen even waarschijnlijk zijn.
-3. **Galtonbord:** 5–12 rijen, 10–1000 balletjes, links/rechts-kans 10–90%. Toon echte route van afzonderlijke balletjes bij lage snelheid en histogram per eindvak; vergelijk met binomiale theoretische verdeling. Bij grote aantallen aggregatie voor prestaties.
+Kanslab is een statisch wiskundelab voor vmbo-TL 2–4 en havo/vwo onderbouw. De ingang staat in het onderdelenregister bij Wiskunde met status **Proefversie**. De ontwikkeling en beoordeling lopen via [PR #594](https://github.com/jtreinders/Oefenlab/pull/594).
 
 ## Werkvormen
-- **Vrij proberen** standaard. Verander parameters zonder reset van andere experimenten; begin met directe feedback en grafieken.
-- **Oefenen:** onderzoeksvragen met voorspellen → uitvoeren → interpreteren; inhoudelijk gecontroleerde antwoordfeedback; onderscheid kans, frequentie en relatieve frequentie.
-- **Uitleg:** bondige vmbo-TL-uitleg met formule relatieve frequentie = aantal gunstige uitkomsten / totaal aantal waarnemingen. Verdieping met theoretische kans en combinaties voor havo/vwo.
-- 'Zo leer je dit' uitsluitend voor leerstrategie, niet als tweede inhoudelijke uitleg.
 
-## Techniek en kwaliteit
-- Statische HTML/CSS/JS, geen server, login of opslag. Gebruik bestaande stijlen uit `site/gedeeld/oefenlab.css` en `site/gedeeld/lab.css` en lees `LABSTIJL.md`, `overdracht/ONTWERPSTANDAARD.md`, `AGENTS.md` volledig.
-- Voorgestelde locatie: `site/wiskunde/kanslab/index.html`. Voeg na implementatie precies één kaart toe aan `site/onderdelen.js` onder Wiskunde, indien nodig met passend onderwerp.
-- Reproduceerbare tests met gezaaide pseudo-toevalsgenerator; de UI gebruikt standaard niet-voorspelbare proefreeksen (geen claim cryptografische randomisatie).
-- Wiskundige tests: kansgrenzen 0 en 1; somkansen dobbelstenen normaliseren tot 1; Galtonbordkansen som 1, p=0 en p=1; nuldelingspreventie; steekproeven correct geteld.
-- Toegankelijk: toetsenbord, semantische labels, contrast, grafiekdata ook als tekst/tabel, `prefers-reduced-motion`, mobiel bruikbaar.
-- Geen publicatie naar live site zonder expliciet besluit eigenaar.
+- **Vrij proberen** is de standaard. Bij *Kop of munt* zijn 10, 100, 1.000 en 10.000 worpen mogelijk. De leerling stelt de kans op kop in en vergelijkt de lijn van de relatieve frequentie met de theoretische referentielijn. *Dobbelstenen* toont de ogen en som van één, twee of drie eerlijke dobbelstenen. Een uitklapbare combinatietabel laat bij twee dobbelstenen de zes paren voor som 7 en het ene paar voor som 2 zien. Het *Galtonbord* toont één vallend balletje tegelijk, de daadwerkelijke route en oplopende vulling van de opvangvakken. Beide experimenten tonen een histogram met theoretische markeringen en een tabel.
+- **Bediening.** Start, Pauze, Verder en Opnieuw werken in elk experiment. *Herhaal proef* trekt een nieuwe reeks met dezelfde instellingen. De snelheid loopt van 0,5× tot 4×. De eerste tien uitkomsten zijn individueel geanimeerd, daarna verwerkt de standaardmodus maximaal 250 uitkomsten per beeldframe. *Snel simuleren* en verminderde beweging gebruiken die verwerking vanaf de eerste uitkomst. Werkvorm- en experimentwissels pauzeren een lopende proef. Instellingen, telling, eventuele uitkomst onderweg en de eigen voorspelling blijven tijdens de sessie beschikbaar.
+- **Oefenen** heeft drie rondes per niveau met elk tien vraagtypen. Voorspelvragen tonen een voorbeeldproef na het eerste geldige antwoord. Bij afleesvragen krijgt de leerling de gegevens van de vraag. Hints bouwen af na twee en drie foutloze antwoorden op rij. Na een fout neemt de hulp toe. Acht van tien vragen foutloos betekent beheerst. Alleen de beste scores per niveau en onderdeel worden lokaal opgeslagen. Een lopende ronde, invoer, hulp en feedback blijven bewaard bij wisselen van werkvorm.
+- **Uitleg** koppelt acht stappen aan munten, dobbelstenen, grafieken, tabellen en een Galtonroute. De uitleg onderscheidt theoretische kans van gemeten relatieve frequentie. Meer herhalingen verkleinen doorgaans de schommeling, met ruimte voor individuele steekproeven die verder van de theoretische kans liggen.
 
-## Definitie gereed
-Alle drie simulaties functioneren zonder consolefouten; theoretische waarden zijn exact, statistische experimenten tonen geen deterministische convergentieclaim, 10.000 worpen lopen vlot op mobiel, alle werkvormen functioneren, relevante automatische tests en browsercontrole groen, documentatie en overdracht bijgewerkt. Voer visuele controle uit voor merge.
+## Kansmodellen en bestanden
 
-## Vervolg
-Na Kanslab: Bevolkingslab (cohortmodel, transparante aannames), daarna Geluidlab (trillingsbron, longitudinale deeltjesweergave, oscillogram, optioneel audio). Elk op eigen branch en met eigen tests.
+- `model.js` bevat de rekenkern en het voortschrijden van de proef. Een muntworp is een Bernoulli-trekking met kans p op kop. Elke dobbelsteen heeft zes gelijke zijdekansen. De theoretische somkansen volgen uit het aantal geordende combinaties gedeeld door 6 tot de macht van het aantal dobbelstenen. Bij het Galtonbord kiest elk balletje op iedere rij onafhankelijk rechts met vaste kans p. Voor vak k op n rijen is de kans C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ. De instelbare kansen van munt en Galtonbord lopen van 0 tot 100%.
+- `trek` maakt per proefstap één uitkomstobject met de benodigde ogen of route, plus de index voor de telling. Tijdens een animatie houdt `onderweg` datzelfde object vast. Pas bij aankomst of na een draai boekt de app de uitkomst. Pauze bevriest die stap en Verder rondt diezelfde stap af. De snelle modus boekt een eventuele uitkomst onderweg vóór nieuwe trekkingen. De SVG gebruikt een vast aantal elementen per bord. De grafiek beperkt het aantal getekende lijnpunten bij grote reeksen en behoudt de uitersten per groep.
+- `beeld.js` tekent SVG, legenda en tabellen. `vragen.js` maakt de opgaven, berekent feedback en bepaalt de hulpstand. `app.js` beheert de werkvormen en gebruikt de gedeelde Oefenlab-animatieklok. De site laadt alle bestanden lokaal en draait zonder bouwstap of externe diensten.
+
+## Controle en herhaling
+
+- De oude modeltest gaf 28 geslaagde controles vóór de wijziging. De uitgebreide modeltest telt 11 tests met controles tegen uitputtende enumeratie, vaste trekkingen, routepunten, pauzeren, modusequivalentie en 2.400 opgave-instanties (30 vraagtypen, twee niveaus, 40 zaden).
+- De repositorycontrole en de vier basisregressies voor auditregels, SEO, indexering en crawlerdiagnose slagen lokaal. De bestaande stijlopmerking voor Stereolab blijft buiten dit onderdeel.
+- De Playwright-suite gebruikt echte Chromium- en WebKit-browsers. Ze controleert bediening, routes en worpen, bewaren van werkvormtoestand, oefenfeedback, verminderde beweging, toetsenbordfocus, layout en lokale netwerkverzoeken. Axe draait in representatieve toestanden van alle drie werkvormen. De lokale metingen van 10.000 herhalingen omvatten ook de browserupdates. Zie het [visuele controlerapport](../controles/kanslab/README.md) voor de beeldformaten en meetresultaten.
+
+Draai vanaf de repositoryroot `node --test tests/kanslab-model.test.cjs` en `python3 tools/controleer.py`. Voor de browsercontrole installeer je Playwright en `@axe-core/playwright` in een tijdelijke map en zet je `NODE_PATH` op de bijbehorende map `node_modules`. Installeer Chromium en WebKit met de Playwright CLI. Start `python3 -m http.server 8768 --bind 127.0.0.1 --directory site` en voer in een tweede terminal `node tests/kanslab-browser.cjs` uit. Optioneel kies je `KANSLAB_BROWSERS=chromium`, een bestaande Chromium via `KANSLAB_CHROMIUM`, of een map voor de zes Chromium-beelden via `KANSLAB_SCREENSHOTS`.
+
+## Grenzen en vervolgonderhoud
+
+Het bord modelleert onafhankelijke links-rechtskeuzes, zonder botsingen of wrijving. De vulling van de vakken is geschaald op het drukste vak en de tabel toont absolute aantallen. De muntgrafiek toont een verdichte lijnweergave bij grote aantallen. De browsermetingen zijn gedaan met schermformaten in Linux en de WebKit-engine. Praktijkervaring op fysieke toestellen en met leerlingen volgt bij gebruik van de proefversie. Publicatie loopt uitsluitend via de handmatige Oefenlab-route na expliciete toestemming.
+
+Houd bij aanpassingen de trekking, weergave en telling aan hetzelfde uitkomstobject gekoppeld. Voeg voor gewijzigde opgaven een onafhankelijke antwoordberekening toe aan `tests/kanslab-model.test.cjs`. Gebruik de vaste zaden voor reproduceerbaarheid in tests en gewone willekeur voor vrije proeven. Werk uitsluitend binnen Kanslab en leg praktijkbevindingen vast in GitHub Issues.
