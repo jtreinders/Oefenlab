@@ -64,3 +64,5 @@ import '../integratie4l/integration.test.mjs';
 import '../bouwronde4m/bron.test.mjs';
 import '../inventarisatie/controle.test.mjs';
 import '../integratie4m/integration.test.mjs';
+
+import '../integratie4n/integration.test.mjs';

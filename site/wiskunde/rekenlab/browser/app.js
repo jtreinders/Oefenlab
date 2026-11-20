@@ -43,6 +43,17 @@ function render(){
   $('visual').innerHTML='<div class="table-wrap"><table class="ratio-table"><caption>Getoonde prijzen</caption><thead><tr><th scope="col">Aantal eenheden</th><th scope="col">Prijs in euro</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.split('|').map(cell=>'<td>'+esc(displayNumber(cell.trim()))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
 
+ if(d.visual?.kind==='reference-wholes'){
+  const {widths,marks,wholes}=d.visual;
+  const edges=widths.reduce((positions,width)=>[...positions,positions.at(-1)+width*17],[0]);
+  const cells=widths.map((width,i)=>`<rect x="${edges[i]+2}" y="52" width="${width*17}" height="31" fill="${marks[i]?'var(--vak-soft)':'white'}" stroke="currentColor"/>${marks[i]?`<text x="${edges[i]+2+width*8.5}" y="74" text-anchor="middle" fill="currentColor">×</text>`:''}`).join('');
+  const frames=wholes.map(({code,end},i)=>{
+   const y=21+i*15,x=edges[end]+2;
+   return `<text x="2" y="${y-3}" font-size="13" fill="currentColor">Geheel ${code}</text><path d="M2 ${y+3} V${y} H${x} V84" fill="none" stroke="currentColor" stroke-width="2" ${i?'stroke-dasharray="4 3"':''}/>`;
+  }).join('');
+  const description=widths.map((width,i)=>`Stuk ${i+1}: breedte ${width}${marks[i]?', met ×':''}.`).join(' ');
+  $('visual').innerHTML=`<svg role="img" aria-label="Strook met twee eindlijnen. Lees ook Strook in woorden." viewBox="0 0 ${edges.at(-1)+5} 88" width="${edges.at(-1)+5}" style="max-width:100%">${cells}${frames}</svg><details><summary>Strook in woorden</summary><p>${esc(description)}</p><p>${wholes.map(({code,end})=>`Geheel ${code} heeft een ${code===1?'doorgetrokken':'gestreepte'} lijn en eindigt na stuk ${end}.`).join(' ')}</p></details>`;
+ }
  if(d.foundation4m&&d.visual?.kind==='line'){
   disposeLine=mountIntegerLine($('visual'),d.visual,()=>{if(!free&&!answered)action(async()=>{await rpc('help');notice('! Je telt met ondersteuning.','hint');});});
  }
@@ -86,12 +97,28 @@ function render(){
  if(p==='unit-values')$('inputs').innerHTML='<fieldset class="remainder-inputs"><legend>'+esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')+'</legend>'+d.labels.map((label,i)=>`<label>${esc(label)}<input class="ol-input ratio-value" data-index="${i}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`).join('')+'</fieldset>';
  if(p==='ratio-table'||p==='unit-values'){
   const fields=[...document.querySelectorAll('.ratio-value')];
+  const conditional=d.fields?.some(field=>field.showWhen);
+  function updateFields(){
+   for(const [i,field] of fields.entries()){
+    const condition=d.fields?.[i]?.showWhen;
+    field.disabled=!!condition&&fields[1].value.trim()!==condition;
+    field.closest('label').hidden=field.disabled;
+   }
+   const visible=fields.filter(field=>!field.disabled);
+   for(const field of visible)field.setAttribute('enterkeyhint',field===visible.at(-1)?'done':'next');
+  }
   for(const [i,field] of fields.entries()){
-   field.setAttribute('enterkeyhint',i<fields.length-1?'next':'done');
-   field.addEventListener('input',saveRatioDraft);
-   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&i<fields.length-1){e.preventDefault();fields[i+1].focus();}});
+   field.addEventListener('input',()=>{
+    if(conditional&&i===1)updateFields();
+    saveRatioDraft();
+   });
+   field.addEventListener('keydown',e=>{
+    const next=fields.slice(i+1).find(candidate=>!candidate.disabled);
+    if(e.key==='Enter'&&next){e.preventDefault();next.focus();}
+   });
   }
   restoreRatioDraft();
+  updateFields();
  }
  if(q.answerInstruction)$('inputs').insertAdjacentHTML('beforeend',`<p id="answer-instruction" class="ol-muted">${esc(q.answerInstruction)}</p>`);
  if($('answer'))$('answer').setAttribute('aria-describedby','answer-instruction');
@@ -136,10 +163,10 @@ function saveRemainderDraft(){try{localStorage.setItem('rekenlab_remainder_draft
 function restoreRemainderDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_remainder_draft'));if(draft?.questionId===q.questionId&&typeof draft.groups==='string'&&typeof draft.remainder==='string'){$('groups').value=draft.groups;$('remainder').value=draft.remainder;}}catch{}}
 function saveRatioDraft(){try{localStorage.setItem('rekenlab_ratio_draft',JSON.stringify({questionId:q.questionId,values:[...document.querySelectorAll('.ratio-value')].map(el=>el.value)}));}catch{}}
 function restoreRatioDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_ratio_draft')),fields=[...document.querySelectorAll('.ratio-value')];if(draft?.questionId===q.questionId&&Array.isArray(draft.values)&&draft.values.length===fields.length&&draft.values.every(v=>typeof v==='string'))fields.forEach((el,i)=>el.value=draft.values[i]);}catch{}}
-function answer(){if(q.presentation==='unit-values')return [...document.querySelectorAll('.ratio-value')].map(el=>el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...document.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
+function answer(){if(q.presentation==='unit-values')return [...document.querySelectorAll('.ratio-value')].map(el=>el.disabled?'':el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...document.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
 $('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');document.querySelector('[data-choice]')?.focus();return;}if(q.answerForm==='line-position'&&answer()===''){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',document.getElementById('precision-representation').value);const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;answered=true;if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')document.querySelectorAll('.ratio-value').forEach((field,i)=>field.setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);});};
 $('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex,lastCheckedAnswer):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
-$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation))saveRatioDraft();notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){document.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
 function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;

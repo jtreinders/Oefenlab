@@ -44,8 +44,6 @@ const activeGaps={
  'rk.g.005':'Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen.',
  'rk.g.008':'Eindantwoord observeert geen gekozen optelstrategie.',
  'rk.g.039':'Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord.',
- 'rk.g.043':'Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.',
- 'rk.v.010':'Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk.',
  'rk.g.040':'Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.',
  'rk.g.042':'Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld.',
  'rk.v.001':'Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent.',
@@ -78,8 +76,12 @@ const fourM={
  'rk.g.045':'Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.',
  'rk.g.046':'Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.'
 };
-const selected=['rk.g.024','rk.g.054','rk.g.043','rk.v.010'];
+const selected=[];
 const manifest={
+ 'rk.g.024':['bronnen/rekenlab/bouwronde4n/rk-g-024.mjs','bronnen/rekenlab/integratie4n/integration.test.mjs',null],
+ 'rk.g.054':['bronnen/rekenlab/bouwronde4n/rk-g-054.mjs','bronnen/rekenlab/integratie4n/integration.test.mjs',null],
+ 'rk.g.043':['bronnen/rekenlab/bouwronde2b/rk-g-043.mjs','bronnen/rekenlab/integratie4n/integration.test.mjs',null],
+ 'rk.v.010':['bronnen/rekenlab/bouwronde4c/rk-v-010.mjs','bronnen/rekenlab/integratie4n/integration.test.mjs',null],
  'rk.m.010':['site/wiskunde/rekenlab/meetprecisie/runtime.mjs','bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs',
  'Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.'],
  ...Object.fromEntries(Object.entries(fourL).map(([id,gap])=>[id,['site/wiskunde/rekenlab/rekenen4j/runtime.mjs','bronnen/rekenlab/integratie4l/integration.test.mjs',gap]])),
@@ -99,14 +101,14 @@ const rows=catalog.map(s=>{
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
  return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010','rk.v.008',...Object.keys(fourM)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
-const matrix={schemaVersion:1,baseline:'3cc7229a3db1728ff95bc8a89fce481d13e695e4',generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
-const backlog={schemaVersion:1,selection:selected,selectionReason:'4N-voorstel: verbind deel van een gekozen geheel, breuk als eerlijke deling en omzetting met expliciete kommanotatie. Zie voorstel-4n.md.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
+const matrix={schemaVersion:1,baseline:'d0fe5eaeeeb9134c6a49647afbe6854e3c4b0243',generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
+const backlog={schemaVersion:1,selection:selected,selectionReason:'4N is verwerkt. Voor een volgende ronde zijn zelf breuken plaatsen (rk.g.025) en een deel als factor interpreteren (rk.v.008) kansrijk. Er is nog geen selectie gemaakt.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
 for(const [name,data]of [['dekking.json',matrix],['backlog.json',backlog]]){const target=new URL(name,import.meta.url),text=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==text)throw Error(name+' verouderd');}else fs.writeFileSync(target,text);}
 const statuses=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
 const readme=`# Actuele dekking van Rekenlab
 
 De actieve registry bevat **${matrix.activeSkillCount} vaardigheden** bij generator **${generatorVersion}**.
-De canonieke catalogus telt **${rows.length} ontwerpen** in vier domeinen. PR #489 is de referentie voor 4L.
+De canonieke catalogus telt **${rows.length} ontwerpen** in vier domeinen. De stand verwerkt #557.
 De aantallen volgen uit de runtime en de matrix.
 
 | Dekking per ontwerp-ID | Aantal |
@@ -117,8 +119,9 @@ In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikba
 wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
 ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
 
-Backlog.json bevat de open ontwerpdoelen op prioriteit. De 4N-selectie is onderbouwd
-in [het voorstel](voorstel-4n.md). Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
+Backlog.json bevat de resterende ontwerpdoelen op prioriteit. Breuken zelfstandig
+op een getallenlijn plaatsen (rk.g.025) en een breuk als schaalfactor interpreteren
+(rk.v.008) sluiten aan op deze ronde. Zie de [acceptatiematrix van 4N](../integratie4n/acceptatiematrix.md). Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.
 `;
 const summary=new URL('LEESMIJ.md',import.meta.url);

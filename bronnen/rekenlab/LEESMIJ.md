@@ -1,3 +1,10 @@
+# Rekenlab 4N · 76 vaardigheden en generator 2.12.0
+
+Onder Getallen staan het gekozen geheel en eerlijk delen met een breukuitkomst.
+Nieuwe opgaven die om een kommagetal vragen, toetsen ook de schrijfwijze.
+Zie de [acceptatiematrix](integratie4n/acceptatiematrix.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4L — kandidaat 69 vaardigheden / 2.10.0
 
 Voor de actuele stand: [dekkingsmatrix en backlog](inventarisatie/LEESMIJ.md).

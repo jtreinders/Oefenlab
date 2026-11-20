@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "3cc7229a3db1728ff95bc8a89fce481d13e695e4",
-  "generatorVersion": "2.11.0",
-  "activeSkillCount": 74,
+  "baseline": "d0fe5eaeeeb9134c6a49647afbe6854e3c4b0243",
+  "generatorVersion": "2.12.0",
+  "activeSkillCount": 76,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -1867,23 +1867,23 @@
       "label": "Breuk als deel van een geheel",
       "domain": "Getallen",
       "learningGoal": "Identificeer gelijke delen en het gekozen geheel; teller/noemer hebben betekenis",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.recognize"
+        "rk.g.024"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4n/rk-g-024.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt.",
+      "missing": null,
       "requiredTaskTypes": [
         "strookmodel",
         "gelijke delen beoordelen"
@@ -1921,22 +1921,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 13,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.025",
@@ -3467,9 +3465,9 @@
       "label": "Breuk en decimaal verbinden",
       "domain": "Getallen",
       "learningGoal": "Zet eenvoudige breuken exact om; periodieke waarden alleen expliciet benaderen",
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.043"
       ],
@@ -3478,12 +3476,12 @@
         {
           "source": "bronnen/rekenlab/bouwronde2b/rk-g-043.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "missing": null,
       "requiredTaskTypes": [
         "exacte omzetting",
         "expliciete benadering periodieke breuk"
@@ -3538,9 +3536,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Exacte en afgeronde omzetting beschikbaar. Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -3553,7 +3549,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.044",
@@ -4328,13 +4324,23 @@
       "label": "Breuk als deling interpreteren",
       "domain": "Getallen",
       "learningGoal": "Verbind a/b met a gedeeld door b en eerlijk delen; niet hetzelfde als een breuk van een gegeven hoeveelheid",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.g.054"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4n/rk-g-054.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "eerlijk delen met breukuitkomst",
         "breukstreep als deling"
@@ -4378,22 +4384,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.001",
@@ -5146,9 +5150,9 @@
       "label": "Breuk decimaal verhouding en procent verbinden",
       "domain": "Verhoudingen",
       "learningGoal": "Verbind vier notaties van dezelfde multiplicatieve relatie",
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.v.010"
       ],
@@ -5157,12 +5161,12 @@
         {
           "source": "bronnen/rekenlab/bouwronde4c/rk-v-010.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk.",
+      "missing": null,
       "requiredTaskTypes": [
         "notaties koppelen",
         "verhouding als percentage"
@@ -5206,9 +5210,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -5221,7 +5223,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.011",

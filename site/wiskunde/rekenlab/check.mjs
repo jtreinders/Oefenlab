@@ -14,7 +14,8 @@ export function matchPoints(actual,expected,tolerance){
 function scaleValid(s,points){return !!s&&['xMin','xMax','yMin','yMax','xStep','yStep'].every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]))&&s.xStep>0&&s.yStep>0&&s.xMax>s.xMin&&s.yMax>s.yMin&&(s.xMax-s.xMin)/s.xStep<=60&&(s.yMax-s.yMin)/s.yStep<=60&&points.every(p=>p.x>=s.xMin&&p.x<=s.xMax&&p.y>=s.yMin&&p.y<=s.yMax);}
 export function check(q,raw){
  const a=q.answer,tol=q.rules.geometricTolerance;let numericCorrect=false,notationCorrect=true,components={};
- if(a.kind==='number'){numericCorrect=numeric(raw,a.value);notationCorrect=!numericCorrect||parse(raw).d===1n||!Number.isInteger(Number(a.value));}
+ if(a.kind==='blank')numericCorrect=String(raw??'').trim()==='';
+ else if(a.kind==='number'){numericCorrect=numeric(raw,a.value);notationCorrect=!numericCorrect||parse(raw).d===1n||!Number.isInteger(Number(a.value));}
  else if(a.kind==='fraction'){
   numericCorrect=numeric(raw,a.value);
   if(a.simplified)notationCorrect=reducedNotation(raw);
@@ -61,6 +62,9 @@ export function check(q,raw){
   }
   numericCorrect=Object.values(components).every(Boolean);
  }
+ if(a.notation==='decimal')notationCorrect=!!parse(raw)&&/^[+−-]?\d+[,.]\d+$/.test(String(raw).trim().replace(/[ \u00a0\u202f]/g,''));
+ if(a.notation==='integer')notationCorrect=/^[+−-]?\d+$/.test(String(raw).trim());
+ if(a.notation==='fraction')notationCorrect=/^[+−-]?\d+\s*\/\s*\d+$/.test(String(raw).trim());
  const correct=numericCorrect&&notationCorrect;
  let candidate=null;
  if(!correct){
@@ -69,7 +73,7 @@ export function check(q,raw){
   if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
  if(!correct&&q.skillId?.startsWith('rk.v.')){
-  const xs=a.kind==='sequence'?String(raw).split(';'):raw;
+  const xs=['sequence','composite'].includes(a.kind)?String(raw).split(';'):raw;
   const matches=(a.misconceptions||[]).filter(m=>Array.isArray(xs)&&xs.length===m.values.length&&xs.every((x,i)=>numeric(x,m.values[i])));
   if(matches.length===1)candidate=matches[0].code;
  }
@@ -123,9 +127,12 @@ function diagnose(q,raw,r){
  const a=q.answer,s=String(raw??'').trim();
  const result=(category,message)=>({category,feedback:(r.correct?'✓ ':'! ')+message,hint:message});
  if(r.correct)return result('correct','Goed. Je kunt verder.'+(a.explanation?' Uitleg: '+a.explanation:''));
+ if(a.notation==='decimal'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als kommagetal.');
+ if(a.notation==='fraction'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als breuk.');
+ if(a.notation==='integer'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf een heel getal.');
  if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
-  const fields=a.parts.filter(f=>!r.components[f.id]);
+  const fields=a.parts.filter(f=>!r.components[f.id]&&f.kind!=='blank');
   const messages=fields.map(f=>{const i=a.parts.indexOf(f),part=check({...q,data:{},answer:f,patterns:[]},xs[i]);return `Controleer ${q.data?.fields?.[i]?.label||f.id}. ${part.numericCorrect&&!part.notationCorrect?part.feedback:q.data?.fields?.[i]?.feedback||part.feedback}`;});
   return result('composite-fields',messages.length?messages.join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
  }
@@ -184,6 +191,9 @@ function diagnose(q,raw,r){
  }
  if(a.kind==='coordinates')return result(!Array.isArray(raw)||!raw.length?'incomplete':'calculation',`Plaats ${a.points.length} punten. Lees per punt eerst x en dan y. Controleer de schaal op beide assen.`);
  if(a.kind==='number'&&q.data?.fixedUnit&&/[a-z²³]/i.test(s))return result('notation',`Vul alleen het getal in. De vaste eenheid naast het vak is ${q.data.fixedUnit}. Reken eerst naar die eenheid om; typ geen eenheid in het vak.`);
+ if(a.notation==='decimal'&&!parse(raw))return result('notation','Gebruik cijfers en een komma of punt, bijvoorbeeld 0,5.');
+ if(a.notation==='decimal'&&q.features?.exactness==='rounded')return result('calculation','Dit is nog niet de gevraagde benadering. Deel de teller door de noemer en rond af op de gevraagde plaats.');
+ if(a.notation==='decimal'&&q.features?.exactness==='exact')return result('calculation','Dit kommagetal heeft een andere waarde. Deel de teller door de noemer en houd de uitkomst exact.');
  if(['number','fraction'].includes(a.kind)&&!parse(raw))return result('notation','Ik herken je getal niet. Gebruik cijfers, een komma voor decimalen of een breuk zoals 3/4.');
  return result('calculation',`Je antwoord klopt nog niet. ${learnerHint(q)||'Vul je antwoord terug in de opgave in en controleer de berekening.'}`);
 }

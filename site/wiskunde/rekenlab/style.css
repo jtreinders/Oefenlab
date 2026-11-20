@@ -22,3 +22,5 @@
 .precision-scale svg { display:block; width:100%; max-height:24rem; }
 .precision-scale ul { padding-left:1.5rem; }
 .ratio-value[aria-invalid="true"] { border:2px solid var(--ol-bad); }
+
+.remainder-inputs label[hidden]{display:none}
