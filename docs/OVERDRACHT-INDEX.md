@@ -53,6 +53,7 @@ actuele sitebestanden, bron-README's en open PR's.
 | [elektrochemielab-fase7-integratie.md](../overdracht/elektrochemielab-fase7-integratie.md) | Fase-documentatie | Gedateerde integratie | Elektrochemielab. |
 | [elektrochemielab-fase7g-browsertests.md](../overdracht/elektrochemielab-fase7g-browsertests.md) | Ondersteunend | Historische browserresultaten | Elektrochemielab. |
 | [hefbomen.md](../overdracht/hefbomen.md) | App-overdracht | Momentopname | Hefbomen en katrollen. |
+| [quantummechanicalab.md](../overdracht/quantummechanicalab.md) | App-overdracht | Modellen, integratie en tests | Quantummechanicalab. |
 | [stoffenlab.md](../overdracht/stoffenlab.md) | App-overdracht | Momentopname | Stoffenlab. |
 | [stoffenonderzoekslab.md](../overdracht/stoffenonderzoekslab.md) | App-overdracht | Momentopname | Stoffenonderzoekslab. |
 | [toetslab.md](../overdracht/toetslab.md) | App-overdracht | Momentopname; builddetails in BOUWEN.md | Toetslab. |

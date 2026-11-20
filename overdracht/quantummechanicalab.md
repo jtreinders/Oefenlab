@@ -1,0 +1,43 @@
+# Quantummechanicalab 2.0
+
+Dit lab voor vwo-bovenbouw bevat zes onderdelen met Vrij proberen, Oefenen en Uitleg. Elk onderdeel heeft een ronde van zes vragen met adaptieve hints, een begeleide uitleg en een formele verdieping. Bij wisselen van werkvorm of onderdeel blijven de vrije instellingen, de meting en de lopende oefenronde behouden. Alleen de beste afgeronde score per onderdeel wordt lokaal opgeslagen.
+
+## Bestanden en integratie
+
+- De ingang blijft [natuurkunde/quantummechanicalab.html](../site/natuurkunde/quantummechanicalab.html), zoals in [PR #606](https://github.com/jtreinders/Oefenlab/pull/606). De cataloguskaart staat in `site/onderdelen.js`. De afbeelding is een uitsnede van het werkende experiment.
+- [site/natuurkunde/quantummechanicalab/](../site/natuurkunde/quantummechanicalab/) is de bron. Er is geen bouwstap. `app.mjs` beheert de werkvormen en `lesstof.mjs` bevat uitleg, vragen en feedback. Iedere simulatie heeft een eigen module. `beeld.mjs` deelt de assen, legenda's, uitlezing, bediening en afspeelklok.
+- `model.mjs`, `barriere.mjs` en `orbitaalmodel.mjs` bevatten de natuurkunde en hebben geen DOM nodig. Het lab gebruikt de geteste radiale functies, reële bolfuncties, configuraties en quantumregels uit [Orbitallab](../site/hoger-onderwijs/orbitallab/), toegevoegd in [PR #600](https://github.com/jtreinders/Oefenlab/pull/600). De Orbitallab-bestanden zijn zelf ongewijzigd.
+- De animaties en 3D-beelden gebruiken Canvas en gewone browser-API's. De tunnelingberekening loopt als moduleworker en wordt afgebroken wanneer een andere berekening nodig is. Het lab laadt geen externe middelen. De rekenmoduletests staan buiten `site/`.
+
+## Modellen, eenheden en grenzen
+
+| Onderdeel | Analytisch model | Numeriek en visueel |
+|---|---|---|
+| Dubbelespleet | Fraunhofer-profiel met eindige spleetbreedte `sinc²` en coherente factor `cos²`. De hoekverdeling wordt met dθ/dy geprojecteerd op het vlakke scherm. Ononderscheidbare paden geven amplitudes die interfereren. Bij perfecte padinformatie blijven de afzonderlijke diffractieprofielen over. | De kansdichtheid is geconditioneerd op detectie binnen ±15 mm. Een rooster met 2.400 intervallen benadert de dichtheid en dient voor inverse steekproeftrekking. Het histogram telt alle waarnemingen in 100 vakken en gebruikt dezelfde schaal als de theorie. Alleen de 3.200 recentste stippen worden getekend. y en d staan in mm, λ in nm, L in m. |
+| Golfpakket | Analytisch vrij Gaussisch pakket in 1D. Het midden beweegt met p₀/m en de exacte complexe oplossing heeft een tijdsafhankelijke breedte en fase. Δp = ℏ/(2Δx₀) blijft constant. | De grafieken tonen een uitsnede van de hele lijn en bemonsteren Ψ op 641 punten. x in nm, t in fs, Ψ in nm⁻¹ᐟ² en dichtheid in nm⁻¹. Impuls en impulsbreedte worden als p/ℏ en Δp/ℏ in nm⁻¹ getoond. |
+| Tunneling | Exacte stationaire doorlaatcoëfficiënt van een verliesvrije rechthoekige barrière met gelijke potentialen voor en na de barrière. De code gebruikt de continue limiet bij E = V₀ en R = 1 − T. | Het pakket volgt Crank–Nicolson met centrale ruimtelijke verschillen, celgemiddelde barrière, dx = 0,015625 nm en dt ≤ 0,024 fs. Nulrandwaarden bij ±80 nm. De simulatie stopt terwijl de geteste toestanden nog ver van de randen zijn. De dichtheid wordt in 181 tijdbeelden gebruikt. Getoonde kansen links, in en rechts volgen uit integratie over het rooster en gelden op de gekozen tijd. E in eV, x in nm en t in fs. De klassieke vergelijking gebruikt één energie en bij gelijkheid met de barrièrehoogte de grens van nul snelheid bij de opstap. |
+| Potentiaalput | Exacte genormeerde eigentoestanden van de oneindig diepe 1D-put, met Eₙ = n²h²/(8mL²). Massa in elektronenmassa, lengte in nm en energie in eV. De twee getoonde toestanden hebben ieder hun eigen dichtheid. | Lijnen zijn bemonsterd en de eerste zes niveaus worden getoond. De breedte-as en de gekoppelde energie-as passen zich aan. Binnen de put zijn n−1 knopen en n buiken. |
+| Orbitalen | Niet-relativistische waterstofachtige orbitalen met vaste kern en één elektron. Genormeerd radiaal Laguerre-deel maal een reële genormeerde bolfunctie. De reële vormen voor niet-nul mₗ combineren toestanden met +mₗ en −mₗ. | De 3D-projectie tekent 4.800 herhaalbaar getrokken punten per orbitaal. De doorsnede rekent Ψ of |Ψ|² op een raster uit en gebruikt per doorsnede een relatieve kleurschaal. De radiale grafiek is per eenheid a₀ genormeerd en bevat de volumefactor r². Eenheden voor het exacte model zijn a₀, a₀⁻³ᐟ² en a₀⁻³. De radiale knopen worden berekend en knoopoppervlakken worden als lijnen in 3D getoond. |
+| Quantumgetallen | n is een positief geheel getal, 0 ≤ l ≤ n−1, −l ≤ mₗ ≤ l, spinprojectie ±½. Voor één elektron en een vaste kern is Eₙ = −Ry·Z²/n². Het model laat fijnstructuur, Lambverschuiving en velden weg. | Voor helium staan drie uit NIST afkomstige energieniveaus in eV ten opzichte van de grondtoestand. De waarden 159855,9745 en 169086,7666 cm⁻¹ komen overeen met 19,82 en 20,96 eV. Deze grafiek heeft een eigen energienulpunt. Het chroomvoorbeeld vergelijkt de opbouwregel met de gemeten grondtoestand. |
+
+De eerste getoonde faseorde van het dubbelespleetmodel is `L tan(arcsin(λ/d))`. Het maximum van de combinatie met de diffractie-envelop kan iets verschuiven. Voor kleine hoeken is de afstand tussen faseordes ongeveer λL/d. Het lab toont een waarschuwing buiten het gekozen bereik voor goede directe-verreveldbenadering. Het simuleert geen nabijeveldpropagatie of detectorinteractie.
+
+De put toont stationaire eigentoestanden. De spininstelling heeft in dit model geen invloed op de ruimtelijke vorm. De 3D-kanswolk toont getrokken posities uit één verdeling. Er is geen beweging van afzonderlijke punten tussen meetposities.
+
+## Controles herhalen
+
+```bash
+python3 tools/controleer.py
+node --test bronnen/quantummechanicalab/model.test.mjs bronnen/tests/orbitallab.test.mjs
+python3 -m http.server 8766 --bind 127.0.0.1 --directory site
+```
+
+Voer in een tweede terminal `python3 bronnen/quantummechanicalab/browser.py` uit met Playwright en een geïnstalleerde browser. Gebruik eventueel `BROWSER=firefox`, `BROWSER=webkit` of `CHROMIUM_PATH=/usr/bin/chromium`. De browsercontrole doorloopt alle werkvormen op 390, 768 en 1280 px, toetst de modulebediening, controleert behoud van voortgang en kijkt naar netwerk- en scriptfouten. Met `KAARTPLAATJE=/tmp/quantum-kaart.png` schrijft Chromium ook een beeld van de uitgevoerde meting.
+
+De rekentests toetsen onder meer het kansbehoud op het rooster, de benadering van de analytische vrije oplossing en het verschil met een onafhankelijk over het impulsspectrum geïntegreerde transmissie. De roosterconvergentie wordt gecontroleerd met gehalveerde ruimtelijke en tijdstappen. De orbitaaltests toetsen zowel de radiale als de ruimtelijke norm en bekende analytische waarden. De eerste foutloze oefenronde, herstel zonder `localStorage`, bediening met toetsenbord en touch en verminderde beweging hebben een gerichte browsercontrole.
+
+## Wetenschappelijke bronnen
+
+- OpenStax *University Physics, Volume 3*, [dubbele spleet](https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference), [enkelspleetdiffractie](https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction), [potentiaalput](https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box), [tunneling](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers) en [waterstofatoom](https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom).
+- *Gaussian wave packets*, met de exacte oplossing en impulsverdeling. [cond-mat.de](https://www.cond-mat.de/teaching/QM/JSim/wpack.html)
+- [NIST CODATA 2022](https://physics.nist.gov/cuu/Constants/) voor ℏ, elektronmassa, energieconversie en de Rydberg-energie. [NIST Atomic Spectra Database](https://physics.nist.gov/PhysRefData/ASD/levels_form.html) en de [energieniveaus van neutraal helium](https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm) voor de experimentele vergelijking.
