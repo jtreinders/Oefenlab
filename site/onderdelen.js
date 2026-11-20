@@ -44,6 +44,7 @@ window.VAKKEN = [
     { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
     { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
     { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
+    { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
     { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
@@ -121,6 +122,13 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
+    bestand: "natuurkunde/geluidlab.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "grammatica",
