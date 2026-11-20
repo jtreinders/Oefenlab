@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbitallab – elektronenconfiguratie</title>
-<meta name="description" content="Bouw atomen en ionen op, elektron voor elektron: kwantumgetallen, vulvolgorde, regel van Hund, edelgasnotatie en het periodiek systeem. Voor het eerste jaar hbo/wo.">
+<meta name="description" content="Bouw atomen en ionen op, elektron voor elektron, en bekijk de orbitalen in 3D: kwantumgetallen, vulvolgorde, regel van Hund, edelgasnotatie en het periodiek systeem. Voor het eerste jaar hbo/wo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -13,6 +13,13 @@
 .stage{background:#fff}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .stage [data-e],.stage [data-z]{cursor:pointer}
+.stage>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;display:none}
+.stage>canvas:active{cursor:grabbing}
+.stage .tip3d{position:absolute;left:10px;top:10px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.85);border-radius:8px;padding:2px 8px;pointer-events:none;max-width:70%;display:none}
+#bar3d{display:none;border-top:1px solid var(--line)}
+#bar3d select{min-height:44px;width:auto;max-width:48%}
+body.drie #bar3d{display:flex}
+body.drie .stage .tip3d{display:block}
 .stage .nieuw{animation:vervaag 3s ease-out forwards}
 @keyframes vervaag{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){.stage .nieuw{animation:none;opacity:.9}}
@@ -42,6 +49,11 @@
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
   body.vrij-actief .vbar{padding:4px 8px}
 }
+@media (max-width:880px){
+  body.vrij-actief.drie .viewer-card{position:static;box-shadow:none}
+  body.vrij-actief.drie .stage{height:300px}
+  body.drie .stage .tip3d{display:none}
+}
 @media (max-width:520px){.kort-weg{display:none}.vseg button{padding-left:12px;padding-right:12px}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -61,13 +73,20 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Het atoom">
-      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Orbitaaldiagram"></svg></div>
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Orbitaaldiagram"></svg><div class="tip3d" id="tip3d">Sleep om te draaien. Knijp of scroll om te zoomen.</div></div>
       <div class="vbar">
         <span class="seg vseg" role="group" aria-label="Weergave">
-          <button type="button" data-w="orbitalen" aria-pressed="true">Orbitalen</button><button type="button" data-w="schillen" aria-pressed="false">Schillen</button><button type="button" data-w="ps" aria-pressed="false" aria-label="Periodiek systeem">Periodiek<span class="kort-weg"> systeem</span></button>
+          <button type="button" data-w="orbitalen" aria-pressed="true">Orbitalen</button><button type="button" data-w="schillen" aria-pressed="false">Schillen</button><button type="button" data-w="ps" aria-pressed="false" aria-label="Periodiek systeem">Periodiek<span class="kort-weg"> systeem</span></button><button type="button" data-w="3d" aria-pressed="false">3D</button>
         </span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="cKern" aria-pressed="true">Kern inklappen</button>
+      </div>
+      <div class="vbar" id="bar3d">
+        <select id="s3d" aria-label="Welk subniveau in 3D"></select>
+        <select id="o3d" aria-label="Welke orbitaal in 3D"></select>
+        <span class="seg vseg" role="group" aria-label="Soort 3D-beeld"><button type="button" data-m="vorm" aria-pressed="true">Vorm</button><button type="button" data-m="wolk" aria-pressed="false">Wolk</button></span>
+        <button type="button" class="chipbtn" id="cSpreid" aria-pressed="false">Naast elkaar</button>
+        <button type="button" class="chipbtn" id="cDraai" aria-pressed="false">Pauzeren</button>
       </div>
       <div class="legend" id="legenda"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
@@ -79,12 +98,18 @@
     <p>De configuraties volgen de vulvolgorde (de (n + l)-regel). Voor de dertien elementen tot en met radon waarvan de gemeten grondtoestand afwijkt (Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt, Au) gebruikt het lab de gemeten configuratie (NIST). In Oefenen komen deze uitzonderingen alleen voor als ion (bijvoorbeeld Cu⁺, Cr³⁺), niet als neutraal atoom.</p>
     <p>Positieve ionen: eerst gaan de elektronen met de hoogste n weg, bij gelijke n die met de hoogste l. Negatieve ionen: de elektronen komen erbij volgens de vulvolgorde.</p>
     <p>Orbitaaldiagram: hokjes van links naar rechts staan voor mₗ = −l … +l. Een enkel elektron tekenen we als ↑ (mₛ = +½). Dat is een afspraak; de energie is gelijk. Het diagram laat de volgorde van vullen zien, geen exacte energieën. In een atoom met veel elektronen ligt 3d na het vullen ónder 4s; daarom gaan bij ionen de 4s-elektronen er eerst uit.</p>
+    <p>3D: de vorm van een orbitaal is het hoekdeel van de reële waterstoforbitaal (|Yₗₘ|, het bekende plaatje uit het boek). De grootte groeit met n; dat is een schatting. Radiale knopen (bijvoorbeeld in 2s en 3p) zijn niet getekend. In <i>Wolk</i> staan punten met een kans die evenredig is met Y²; de punten verspringen om te laten zien dat het om een kans gaat, niet om een baan. De twee kleuren zijn de twee fasen (het teken van de golffunctie), geen lading. Een lege orbitaal is een grijs draadmodel; bij één elektron is de vorm lichter dan bij twee.</p>
     <p>Periodiek systeem: La–Yb staan in de f-rij, Lu in groep 3 (de indeling die IUPAC aanbeveelt). Het blok is het subniveau waarin volgens de vulvolgorde het laatste elektron komt.</p>
     <p>Sluit aan bij OpenStax, <i>Chemistry: Atoms First</i>, 2e editie (CC BY 4.0), §2.3 en §3.3–3.6. Het boek is alleen als leerlijn gebruikt; er is geen tekst, figuur of opgave overgenomen.</p>
   </details>
 </div>
 
+<script type="importmap">
+{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}
+</script>
 <script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import * as K from './kern.js';
 
 /* ---------- hulpjes ---------- */
@@ -104,7 +129,7 @@ const N=(c,kern)=>K.notatie(c,{kern});
 
 /* ---------- toestand van het beeld ---------- */
 const B={weergave:lees('weergave','orbitalen'),inklap:lees('inklap',true)};
-if(!['orbitalen','schillen','ps'].includes(B.weergave))B.weergave='orbitalen';
+if(!['orbitalen','schillen','ps','3d'].includes(B.weergave))B.weergave='orbitalen';
 
 /* ============================================================
    BEELD (SVG)
@@ -113,6 +138,11 @@ if(!['orbitalen','schillen','ps'].includes(B.weergave))B.weergave='orbitalen';
 let BEELD={};
 function teken(opt=BEELD){
   BEELD=opt;const svg=$('#beeld');
+  const is3d=!opt.verberg&&!!opt.c&&!opt.leeg&&B.weergave==='3d';
+  document.body.classList.toggle('drie',is3d);svg.style.display=is3d?'none':'block';
+  if(is3d&&!drie)drie=new Drie($('#stage'));
+  if(drie)drie.zichtbaar(is3d);
+  if(is3d){drie.toon(opt);legenda('3d');return;}
   if(opt.verberg||(!opt.c&&!opt.leeg)){
     svg.setAttribute('viewBox','0 0 400 260');
     svg.innerHTML=`<text x="200" y="125" text-anchor="middle" font-size="90" font-weight="700" fill="#d9dde6">?</text><text x="200" y="175" text-anchor="middle" font-size="17" fill="#5b6558" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${esc(opt.msg||'Hier verschijnt het atoom')}</text>`;
@@ -200,19 +230,143 @@ function tekenPS(svg,opt){
 function legenda(w){
   const lg=$('#legenda');
   if(!w){lg.innerHTML='';return;}
-  if(w==='orbitalen')lg.innerHTML=`<span>□ orbitaal (mₗ van −l links naar +l rechts)</span><span>↑ mₛ = +½ · ↓ mₛ = −½</span>`;
+  if(w==='3d')lg.innerHTML=`<span><i class="dot" style="background:${FASE[0]};border:1.4px solid ${INK}"></i>fase +</span><span><i class="dot" style="background:${FASE[1]};border:1.4px solid ${INK}"></i>fase −</span><span>grijs draadmodel: lege orbitaal</span><span>licht: 1 elektron · vol: 2</span>`;
+  else if(w==='orbitalen')lg.innerHTML=`<span>□ orbitaal (mₗ van −l links naar +l rechts)</span><span>↑ mₛ = +½ · ↓ mₛ = −½</span>`;
   else lg.innerHTML=Object.entries(BLOK).map(([b,k])=>`<span><i class="dot" style="background:${k};border:1.4px solid ${INK}"></i>${w==='ps'?b+'-blok':'in '+b}</span>`).join('');
   $('#cKern').hidden=w!=='orbitalen';
 }
+
+/* ============================================================
+   3D: ORBITALEN (three.js)
+   ============================================================ */
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D3={sub:null,ml:'alle',modus:'vorm',spreid:true,pauze:STIL};
+const FASE=['#4d8fe0','#ef6a6a'];
+// reële bolfuncties (hoekdeel), in chemische assen x, y, z (z omhoog)
+const YF={0:{'0':()=>1},
+  1:{'-1':(x,y,z)=>y,'0':(x,y,z)=>z,'1':(x,y,z)=>x},
+  2:{'-2':(x,y,z)=>x*y,'-1':(x,y,z)=>y*z,'0':(x,y,z)=>3*z*z-1,'1':(x,y,z)=>x*z,'2':(x,y,z)=>x*x-y*y},
+  3:{'-3':(x,y,z)=>y*(3*x*x-y*y),'-2':(x,y,z)=>x*y*z,'-1':(x,y,z)=>y*(5*z*z-1),'0':(x,y,z)=>z*(5*z*z-3),'1':(x,y,z)=>x*(5*z*z-1),'2':(x,y,z)=>z*(x*x-y*y),'3':(x,y,z)=>x*(x*x-3*y*y)}};
+const ORBNAAM={0:{'0':''},1:{'-1':'y','0':'z','1':'x'},2:{'-2':'xy','-1':'yz','0':'z²','1':'xz','2':'x²−y²'},3:{'-3':'y(3x²−y²)','-2':'xyz','-1':'yz²','0':'z³','1':'xz²','2':'z(x²−y²)','3':'x(x²−3y²)'}};
+const orbNaam=(s,ml)=>s+ORBNAAM[K.lVan(s)][ml];
+const orbHTML=(s,ml)=>s+(ORBNAAM[K.lVan(s)][ml]?`<sub>${ORBNAAM[K.lVan(s)][ml]}</sub>`:'');
+const MAXY={};
+function maxY(l,ml){const k=l+','+ml;if(MAXY[k])return MAXY[k];let m=0;const n=4000;
+  for(let i=0;i<n;i++){const z=1-2*(i+.5)/n,r=Math.sqrt(1-z*z),f=i*2.399963;m=Math.max(m,Math.abs(YF[l][ml](r*Math.cos(f),r*Math.sin(f),z)));}return MAXY[k]=m;}
+const yw=(l,ml,x,y,z)=>l===0?1:YF[l][ml](x,y,z)/maxY(l,ml);
+const straal=s=>(.7+.5*K.nVan(s))*(K.lVan(s)===0?.85:1);
+let drie=null;
+class Drie{
+  constructor(host){
+    this.host=host;this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const cv=this.r.domElement;cv.setAttribute('role','img');cv.setAttribute('aria-label','Draaibaar 3D-model van orbitalen');host.prepend(cv);
+    this.scene=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(35,1,.1,500);
+    this.ctl=new OrbitControls(this.cam,cv);Object.assign(this.ctl,{enableDamping:!STIL,enablePan:false,minDistance:2,maxDistance:120});
+    this.scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4b0,1.6));
+    const d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(4,8,10);this.cam.add(d);this.scene.add(this.cam);
+    this.root=new THREE.Group();this.scene.add(this.root);this.wolken=[];this.sleutel='';this.aan=false;
+    new ResizeObserver(()=>this.maat()).observe(host);this.maat();
+    let t0=performance.now();
+    const lus=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;
+      if(this.aan&&!document.hidden){
+        if(!D3.pauze){for(const g of this.draaiers)g.rotation.y+=.3*dt;
+          for(const w of this.wolken){const k=Math.max(1,Math.round(w.userData.n*.03));for(let j=0;j<k;j++)w.userData.trek(Math.floor(Math.random()*w.userData.n));
+            w.geometry.attributes.position.needsUpdate=true;w.geometry.attributes.color.needsUpdate=true;}}
+        this.ctl.update();this.r.render(this.scene,this.cam);}
+      requestAnimationFrame(lus);};
+    requestAnimationFrame(lus);
+  }
+  zichtbaar(a){this.aan=a;this.r.domElement.style.display=a?'block':'none';if(a)this.maat();}
+  maat(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();}
+  label(g,t,p,h=.42){
+    const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+    x.font='700 72px "Atkinson Hyperlegible", system-ui, sans-serif';x.textAlign='center';x.textBaseline='middle';
+    x.lineWidth=14;x.strokeStyle='rgba(255,255,255,.9)';x.strokeText(t,256,68);x.fillStyle='#1d211c';x.fillText(t,256,68);
+    const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.scale.set(h*4,h,1);sp.position.set(...p);sp.renderOrder=9;g.add(sp);
+  }
+  assen(g,L){
+    const m=new THREE.LineBasicMaterial({color:0x9aa4b0});
+    // chemische x, y, z → three x, -z, y
+    [[[L,0,0],'x'],[[0,0,-L],'y'],[[0,L,0],'z']].forEach(([v,t])=>{
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...v).multiplyScalar(-1),new THREE.Vector3(...v)]),m));
+      this.label(g,t,v.map(a=>a*1.1),L*.14);});
+  }
+  vorm(l,ml,R,bezet){
+    const fijn=bezet?(l>=2?96:64):24,g=new THREE.SphereGeometry(1,fijn,Math.round(fijn*.75)),p=g.attributes.position,kl=[],c=new THREE.Color();
+    for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Zt=p.getZ(i),v=yw(l,ml,X,-Zt,Y),r=R*Math.abs(v);
+      p.setXYZ(i,X*r,Y*r,Zt*r);c.set(FASE[v<0?1:0]);kl.push(c.r,c.g,c.b);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(kl,3));g.computeVertexNormals();
+    if(!bezet)return new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x9aa4b0,wireframe:true,transparent:true,opacity:.4}));
+    return new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,transparent:true,opacity:bezet===2?.82:.42,side:THREE.DoubleSide,depthWrite:bezet===2,shininess:40}));
+  }
+  wolk(l,ml,R,bezet){
+    if(!bezet)return this.vorm(l,ml,R,0);
+    const n=bezet===2?1100:550,pos=new Float32Array(n*3),col=new Float32Array(n*3),c=new THREE.Color();
+    const trek=i=>{let x,y,z,v;do{z=Math.random()*2-1;const f=Math.random()*6.2832,r=Math.sqrt(1-z*z);x=r*Math.cos(f);y=r*Math.sin(f);v=yw(l,ml,x,y,z);}while(Math.random()>v*v);
+      const rr=R*Math.abs(v)*Math.cbrt(Math.random());pos.set([x*rr,z*rr,-y*rr],i*3);c.set(FASE[v<0?1:0]);col.set([c.r,c.g,c.b],i*3);};
+    for(let i=0;i<n;i++)trek(i);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const m=new THREE.Points(g,new THREE.PointsMaterial({size:.055*R,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+    m.userData={trek,n};this.wolken.push(m);return m;
+  }
+  toon(opt){
+    const c=opt.c,subs=[...c.keys()];
+    if(D3.sub!=='alle'&&!c.has(D3.sub)){D3.sub=subs.at(-1);D3.ml='alle';}
+    const keus=D3.sub==='alle'?subs:[D3.sub];
+    // keuzelijsten bijwerken
+    $('#s3d').innerHTML=`<option value="alle">Alle bezette subniveaus</option>`+subs.map(s=>`<option value="${s}" ${s===D3.sub?'selected':''}>${s} · ${c.get(s)} elektron${c.get(s)>1?'en':''}</option>`).join('');
+    if(D3.sub==='alle')$('#s3d').value='alle';
+    const enkel=D3.sub!=='alle'?D3.sub:null,l1=enkel?K.lVan(enkel):0;
+    if(enkel&&D3.ml!=='alle'&&Math.abs(+D3.ml)>l1)D3.ml='alle';
+    const vak1=enkel?K.hokjes(enkel,c.get(enkel)):[];
+    $('#o3d').innerHTML=`<option value="alle">${enkel&&l1>0?`Alle ${2*l1+1} orbitalen`:'Alle orbitalen'}</option>`+(enkel&&l1>0?vak1.map((k,h)=>`<option value="${h-l1}" ${String(h-l1)===D3.ml?'selected':''}>${orbNaam(enkel,String(h-l1))} · ${k} elektron${k===1?'':'en'}</option>`).join(''):'');
+    $('#o3d').disabled=!enkel||l1===0;$('#cSpreid').disabled=!enkel||l1===0||D3.ml!=='alle';
+    document.querySelectorAll('#bar3d [data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===D3.modus)));
+    $('#cSpreid').setAttribute('aria-pressed',String(D3.spreid));
+    $('#cDraai').setAttribute('aria-pressed',String(D3.pauze));$('#cDraai').textContent=D3.pauze?'Draaien':'Pauzeren';
+    // lijst orbitalen
+    const lijst=[];
+    for(const s of keus){const l=K.lVan(s),vak=K.hokjes(s,c.get(s));
+      vak.forEach((k,h)=>{const ml=String(h-l);if(enkel&&D3.ml!=='alle'&&ml!==D3.ml)return;lijst.push({s,l,ml,k});});}
+    const spreid=enkel&&D3.spreid&&D3.ml==='alle'&&lijst.length>1;
+    // opbouwen
+    this.root.clear();this.wolken=[];this.root.rotation.y=0;this.draaiers=spreid?[]:[this.root];
+    let maxR=0;const R0=Math.max(...lijst.map(o=>straal(o.s))),stap=R0*2.45;
+    const kol=lijst.length<=3?lijst.length:Math.ceil(lijst.length/2),rij=Math.ceil(lijst.length/kol);
+    lijst.forEach((o,i)=>{const R=straal(o.s),g=new THREE.Group(),d=new THREE.Group();maxR=Math.max(maxR,R);
+      d.add(D3.modus==='wolk'?this.wolk(o.l,o.ml,R,o.k):this.vorm(o.l,o.ml,R,o.k));g.add(d);
+      if(spreid){const k=i%kol,r=Math.floor(i/kol),inRij=Math.min(kol,lijst.length-r*kol);
+        g.position.set((k-(inRij-1)/2)*stap,-(r-(rij-1)/2)*stap*1.15,0);this.assen(d,R*1.05);
+        this.label(g,orbNaam(o.s,o.ml),[0,-R*1.18,0],R*.3);this.draaiers.push(d);}
+      this.root.add(g);});
+    if(!spreid)this.assen(this.root,maxR*1.15);
+    const kernBol=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0x16233b}));
+    if(!spreid)this.root.add(kernBol);
+    // camera passend maken als het onderwerp verandert
+    const sl=[opt.Z,opt.q,D3.sub,D3.ml,spreid,lijst.length].join('|');
+    if(sl!==this.sleutel){this.sleutel=sl;const breed=spreid?kol*stap/2:maxR*1.25,hoog=spreid?rij*stap*1.15/2+R0*.2:maxR*1.4;
+      const v=Math.tan(17.5*Math.PI/180),af=Math.max(hoog/v,breed/(v*this.cam.aspect))*1.05;
+      this.cam.position.set(af*.18,af*.32,af*.93);this.cam.up.set(0,1,0);this.ctl.target.set(0,0,0);this.cam.lookAt(0,0,0);}
+    this.r.domElement.setAttribute('aria-label',`3D-model: ${lijst.map(o=>`${orbNaam(o.s,o.ml)} met ${o.k} elektron${o.k===1?'':'en'}`).join(', ')}`);
+  }
+}
+$('#s3d').onchange=e=>{D3.sub=e.target.value;D3.ml='alle';teken();};
+$('#o3d').onchange=e=>{D3.ml=e.target.value;teken();};
+document.querySelectorAll('#bar3d [data-m]').forEach(b=>b.onclick=()=>{D3.modus=b.dataset.m;teken();});
+$('#cSpreid').onclick=()=>{D3.spreid=!D3.spreid;teken();};
+$('#cDraai').onclick=()=>{D3.pauze=!D3.pauze;$('#cDraai').setAttribute('aria-pressed',String(D3.pauze));$('#cDraai').textContent=D3.pauze?'Draaien':'Pauzeren';};
+
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
-document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.weergave=b.dataset.w;bewaar('weergave',B.weergave);zetWeergaveKnoppen();teken();});
-function zetWeergaveKnoppen(){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===B.weergave)));}
+document.querySelectorAll('.vseg [data-w]').forEach(b=>b.onclick=()=>{B.weergave=b.dataset.w;bewaar('weergave',B.weergave);zetWeergaveKnoppen();teken();});
+function zetWeergaveKnoppen(){document.querySelectorAll('.vseg [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===B.weergave)));}
 $('#cKern').onclick=()=>{B.inklap=!B.inklap;bewaar('inklap',B.inklap);$('#cKern').setAttribute('aria-pressed',String(B.inklap));teken();};
 $('#beeld').addEventListener('click',e=>{
   const z=e.target.closest('[data-z]'),el=e.target.closest('[data-e]');
   if(z&&TAB==='vrij'){kiesElement(+z.dataset.z);return;}
-  if(el&&TAB==='vrij'){const [s,i,sp]=el.dataset.e.split(',');V.gekozen={s,i:+i,spin:+sp};renderVrij();toonVrij();}
+  if(el&&TAB==='vrij'){const [s,i,sp]=el.dataset.e.split(',');V.gekozen={s,i:+i,spin:+sp};D3.sub=s;D3.ml=String(+i-K.lVan(s));renderVrij();toonVrij();}
 });
 
 /* ============================================================
@@ -526,6 +680,8 @@ const WALK=[
   {t:'Schillen: n',p:'Elektronen zitten in <b>schillen</b> rond de kern. Het <b>hoofdkwantumgetal n</b> (1, 2, 3 …) zegt welke schil. Hoe groter n, hoe verder van de kern en hoe hoger de energie. In schil n passen maximaal 2n² elektronen.',b:{Z:11,w:'schillen'}},
   {t:'Subniveaus: l',p:'Elke schil bestaat uit <b>subniveaus</b>. Het <b>nevenkwantumgetal l</b> (<span class="en">angular momentum quantum number</span>) loopt van 0 tot n − 1. l = 0, 1, 2, 3 heet s, p, d, f. Schil 1 heeft alleen 1s; schil 3 heeft 3s, 3p en 3d.',b:{leeg:['1s','2s','2p','3s','3p','3d']}},
   {t:'Orbitalen: mₗ',p:'Een subniveau bestaat uit <b>orbitalen</b>: gebieden waar het elektron met grote kans zit. Het <b>magnetisch kwantumgetal mₗ</b> loopt van −l tot +l. Een s-subniveau heeft dus 1 orbitaal, p heeft 3, d heeft 5 en f heeft 7. Elk hokje in het beeld is één orbitaal.',b:{leeg:['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f']}},
+  {t:'Vormen: s en p',p:'Een <b>s-orbitaal</b> is een bol rond de kern. Een <b>p-orbitaal</b> heeft twee lobben langs een as: pₓ, p<sub>y</sub> en p<sub>z</sub>. De twee kleuren zijn de twee <b>fasen</b> (het teken van de golffunctie); dat is geen lading. Draai het model, of kies <b>Wolk</b>: hoe dichter de punten, hoe groter de kans om het elektron daar te vinden.',b:{Z:10,w:'3d',sub:'2p',spreid:true}},
+  {t:'Vormen: d',p:'Een d-subniveau heeft vijf orbitalen. Vier hebben vier lobben, als een klavertjevier: d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub> en d<sub>x²−y²</sub>. De vijfde, d<sub>z²</sub>, heeft twee lobben en een ring. Bij ijzer (3d⁶) bevat één d-orbitaal twee elektronen en hebben de andere vier er één.',b:{Z:26,w:'3d',sub:'3d',spreid:true}},
   {t:'Spin en Pauli',p:'Elk elektron heeft een <b>spin</b>: mₛ = +½ (↑) of −½ (↓). <b>Uitsluitingsprincipe van Pauli</b>: geen twee elektronen in een atoom hebben dezelfde vier kwantumgetallen. Per orbitaal passen dus maximaal twee elektronen, met tegengestelde spin.',b:{Z:2,w:'orbitalen',kern:false}},
   {t:'De vulvolgorde',p:'Elektronen komen eerst in het subniveau met de laagste energie (<b>opbouwprincipe</b>). Vuistregel: laagste n + l eerst; bij gelijke n + l eerst de laagste n. Zo komt 4s (4 + 0) vóór 3d (3 + 2). Bij calcium is 4s vol en 3d nog leeg.',b:{Z:20,w:'orbitalen',kern:true,volgende:'3d',licht:'4s'}},
   {t:'Regel van Hund',p:'Orbitalen in hetzelfde subniveau hebben dezelfde energie. <b>Regel van Hund</b>: de elektronen gaan eerst alleen in elk hokje zitten, met dezelfde spin. Pas daarna vormen ze paren. Stikstof heeft daarom drie ongepaarde elektronen in 2p.',b:{Z:7,w:'orbitalen',kern:false,licht:'2p'}},
@@ -539,6 +695,7 @@ function toonStap(){
   const b=WALK[W].b;
   if(b.leeg){teken({leeg:b.leeg});}
   else{const w=B.weergave,ik=B.inklap;B.weergave=b.w;if(b.kern!==undefined)B.inklap=b.kern;
+    if(b.sub){D3.sub=b.sub;D3.ml='alle';D3.spreid=!!b.spreid;}
     const c=K.ionConfig(b.Z,b.q||0);teken({c,Z:b.Z,q:b.q||0,volgende:b.volgende,licht:b.licht});B.weergave=w;B.inklap=ik;}
   caption(`${W+1}. ${WALK[W].t}`,b.leeg?'Subniveaus op volgorde van energie.':`${esc(K.ionNaam(b.Z,b.q||0))}: ${N(K.ionConfig(b.Z,b.q||0),true)}`);
 }

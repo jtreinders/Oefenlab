@@ -634,7 +634,7 @@ window.ONDERDELEN = [
     titel: "Orbitallab",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
-    tekst: "Bouw atomen en ionen op, elektron voor elektron. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
+    tekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
     bestand: "hoger-onderwijs/orbitallab/"
   },
