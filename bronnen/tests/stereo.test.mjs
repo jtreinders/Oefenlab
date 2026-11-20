@@ -170,3 +170,51 @@ test('Fischerprojectie: R/S uit de projectie = R/S uit 3D; D/L klopt met de naam
   assert.equal(t.bovenNaam,'COOH');assert.equal(t.onderNaam,'CH₃');
   assert.equal(K.fischer(K.molecuul('ibuprofen')),null,'geen keten: geen Fischer');
 });
+
+test('wig-streep aflezen zoals een student: draairichting in 2D + plek van groep 4',()=>{
+  let lijn=0;
+  for(const d of K.MOLECULEN)for(const m of [K.molecuul(d.id),K.spiegel(K.molecuul(d.id))])for(const c of K.stereocentra(m)){
+    const w=K.leesWig(m,c);
+    if(w.soort4==='lijn'){assert.equal(w.rs,null,`${d.id}: groep 4 in het vlak mag geen antwoord geven`);lijn++;}
+    else assert.equal(w.rs,K.rs(m,c),`${d.id}${m.gespiegeld?' (spiegel)':''}: aflezen geeft andere R/S`);
+  }
+  assert.ok(lijn>0,'er zijn gevallen met groep 4 in het vlak (tweede stereocentrum)');
+  // kunstmatig: zet groep 4 van alanine in het vlak
+  const m=K.molecuul('alanine'),c=1,p=K.prioriteiten(m,c),T=K.wigStreep(m);
+  T.bindingen.find(b=>b.a===c&&b.b===p[3]).soort='lijn';
+  assert.equal(K.leesWig(m,c,T).rs,null);
+});
+
+// Fischerprojecties uit de literatuur (COOH of CHO boven), onafhankelijk van de code ingevoerd.
+// Per stereocentrum van boven naar onder: aan welke kant staat het heteroatoom (N of O)?
+const FISCHER_LIT={
+  'alanine':{boven:'COOH',onder:'CH₃',rijen:[['N','links']]},
+  'serine':{boven:'COOH',onder:'CH₂OH',rijen:[['N','links']]},
+  'cysteine':{boven:'COOH',onder:'CH₂SH',rijen:[['N','links']]},
+  'melkzuur':{boven:'COOH',onder:'CH₃',rijen:[['O','links']]},
+  'glyceraldehyde':{boven:'CHO',onder:'CH₂OH',rijen:[['O','rechts']]},
+  'threonine':{boven:'COOH',onder:'CH₃',rijen:[['N','links'],['O','rechts']]},
+  'allo-threonine':{boven:'COOH',onder:'CH₃',rijen:[['N','links'],['O','links']]},
+  'wijnsteenzuur':{boven:'COOH',onder:'COOH',rijen:[['O','rechts'],['O','links']]},
+};
+test('Fischerprojectie komt overeen met de literatuur',()=>{
+  for(const [id,ref] of Object.entries(FISCHER_LIT)){
+    const m=K.molecuul(id),f=K.fischer(m);
+    assert.equal(f.bovenNaam,ref.boven,id);assert.equal(f.onderNaam,ref.onder,id);
+    f.rijen.forEach((r,k)=>{const [el,kant]=ref.rijen[k];assert.equal(m.atomen[r[kant]].e,el,`${id} rij ${k+1}: ${el} hoort ${kant}`);
+      assert.equal(m.atomen[r[kant==='links'?'rechts':'links']].e,'H',`${id} rij ${k+1}: H aan de andere kant`);});
+  }
+  // meso: beide OH aan dezelfde kant
+  const m=K.molecuul('wijnsteenzuur-meso'),f=K.fischer(m);
+  const kant=r=>m.atomen[r.links].e==='O'?'links':'rechts';
+  assert.equal(kant(f.rijen[0]),kant(f.rijen[1]));
+});
+
+test('D/L alleen waar de afspraak gangbaar is',()=>{
+  const i=id=>K.dlInfo(K.molecuul(id));
+  assert.deepEqual([i('alanine').dl,i('alanine').klasse],['L','aminozuur']);
+  assert.deepEqual([i('glyceraldehyde').dl,i('glyceraldehyde').klasse],['D','suiker']);
+  assert.deepEqual([i('melkzuur').dl,i('melkzuur').klasse],['L','hydroxyzuur']);
+  assert.equal(i('threonine').dl,'L','threonine: het α-C-atoom telt');
+  for(const id of ['dibroombutaan-rr','dibroombutaan-meso','wijnsteenzuur','wijnsteenzuur-meso','butaan-2-ol','ibuprofen','efedrine'])assert.equal(i(id),null,id);
+});
