@@ -38,7 +38,10 @@ def paginas():
     return sorted(out) + EXTRA
 
 async def afbeeldingsfouten(pg):
-    fouten = await pg.locator('img').evaluate_all("""async imgs => {
+    beelden = pg.locator('img')
+    if not await beelden.count():
+        return []
+    fouten = await beelden.evaluate_all("""async imgs => {
         const fouten = [];
         for (const img of imgs) {
             const bron = (img.getAttribute('src') || img.getAttribute('srcset') || '').slice(0, 100);
@@ -53,7 +56,6 @@ async def afbeeldingsfouten(pg):
         return fouten;
     }""")
     bediening = pg.locator('a[href], button, [role=link], [role=button]')
-    beelden = pg.locator('img')
     if not await bediening.and_(beelden).or_(bediening.filter(has=beelden)).count():
         return fouten
     for rol in ('link', 'button'):

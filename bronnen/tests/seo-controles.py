@@ -63,7 +63,7 @@ for rel, p in pages.items():
     if rel.startswith('ontwerp/'):
         assert any('noindex' in r for r in p.robots) and robots.can_fetch('*', ORIGIN+rel), rel
     for image in p.images:
-        assert image.get('alt') is not None, (rel, 'img zonder alt', image.get('src'))
+        assert 'alt' in image, (rel, 'img zonder alt', image.get('src'))
         if image.get('src'):
             u = urlsplit(urljoin(ORIGIN + rel, image['src']))
             if u.netloc == 'jtreinders.nl' and u.scheme in ('http', 'https'):

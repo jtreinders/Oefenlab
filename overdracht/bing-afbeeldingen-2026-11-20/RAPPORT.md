@@ -23,6 +23,7 @@ Bing Webmaster Tools meldt 114 gevallen voor de homepage. Chromium vindt op de h
 | Onvoldoende catalogusbeschrijvingen, klassen B en D | 10 bevestigd in de eigen audit |
 | Herstelde problemen | 15 vraagreferenties via 3 renderers en 10 catalogusbeschrijvingen |
 | Individuele Bing-gevallen die nog tegen de export moeten worden beoordeeld, klasse F | 114 |
+| Vraagreferenties met genummerde anatomie-/bloedsomloopschema’s voor handmatige beoordeling, klasse F | 9, plus interactieve herkenningstaken waarvan geen totaal is vastgesteld |
 
 ### Sitebrede audit
 
@@ -37,7 +38,7 @@ Alle HTML onder `site/` is via de SEO-broncontrole geparseerd, inclusief redirec
 | C · Functioneel | Alle 213 afbeeldingsknoppen in de afbeeldingenbibliotheek hebben een expliciete naam. In de rekenmachine staat een gewone URL-link bij de QR-code. De rekenmachinebediening bestaat uit afzonderlijk benoemde knoppen. |
 | D · Educatief | Bekeken voorbeelden buiten Toetslab zijn de enzymstructuren met legenda, NaSk-practicummateriaal en het afweeroverzicht met details en bijschriften. Bij Toetslab zijn de pictogrammen, deeltjesmodellen en opwarmkrommen aangepast. Acht atoomvergelijkingen tonen nu de relevante schilbezetting in alt. Zeven daarvan blijven afgekeurd voor leerlinggericht gebruik. |
 | E · Laadfout | De tegels zijn ook vóór verrichte wijzigingen geladen. Bewuste lege dialoogplaceholders zijn buiten de bestandscontrole gehouden totdat een bron wordt ingesteld. |
-| F · Handmatige beoordeling | Gelijkwaardigheid bij overige herkenningstaken (inclusief anonieme catalogusmodus) en genummerde anatomie-/bloedsomloopschema’s vereist beoordeling per vraag. Canvas, SVG en 3D hebben elk een eigen toegankelijkheidslaag. De initiële scan oefent niet elke toestand uit. |
+| F · Handmatige beoordeling | Gelijkwaardigheid bij overige herkenningstaken (inclusief anonieme catalogusmodus) en genummerde anatomie-/bloedsomloopschema’s vereist beoordeling per vraag. Canvas, inline SVG en 3D vallen buiten de HTML-img-telling. Texturebuffers die met `new Image()` worden ingeladen en buiten de DOM blijven zijn apart beoordeeld op hun rol. De initiële scan oefent niet elke toestand uit. |
 
 ## B. Wijzigingen en tests
 
@@ -73,6 +74,12 @@ Alle HTML onder `site/` is via de SEO-broncontrole geparseerd, inclusief redirec
 
    Voer na publicatie opnieuw de Bing Live URL-test uit. Bewaar datum, gerenderde HTML en de elementlijst. Vergelijk de exacte elementen en onderscheid lege alt-waarden van ontbrekende attributen. Ook met correcte alt-waarden kan er een Bing-waarschuwing overblijven. [Live-hercontrole #592](https://github.com/jtreinders/Oefenlab/issues/592)
 
-## Overige testbevindingen
+## Regressieresultaten
+
+Geslaagd zijn de sitebasiscontrole, de SEO-broncontrole, de cataloguscontrole met Git-bestandscontrole, de media- en selectietests, de Toetslab-bouwvergelijking en alle tien bouwtests. De vijf Node-modeltests voor Toetslab (acceptatie, krachten, talen, vergelijkingen en vlakke figuren) zijn afzonderlijk of in een batch geslaagd. De Chromium-acceptatie van Toetslab omvatte de zeven GHS-vragen, negen ingebouwde GHS-pictogrammen, acht SVG-vraaglabels en de bestaande 96 families. De catalogusbrowsertest slaagde bij 1280, 768 en 390 px. De tien herziene catalogusbeelden en de 213 toegankelijke namen in de afbeeldingenbibliotheek zijn ook apart in Chromium gecontroleerd.
 
 De vindbaarheidstest heeft op de huidige basis één bestaande fout. De statische homepage-links missen Hoger onderwijs uit de dynamische catalogus. Dit vraagt een aparte navigatiewijziging. [Issue #593](https://github.com/jtreinders/Oefenlab/issues/593)
+
+De algemene Chromium-browsertest is geslaagd voor alle 175 pagina’s die de bestaande suite op 1280 en 390 px opent. De suite meldt horizontaal scrollen in de twee schakelingenpagina’s bij 390 px. De sitebasiscontrole meldt een waarschuwing over de animatie van Stereolab. De homepageproeven voor de 119 tegels, de gesimuleerde afbeeldingslaadfout en de aangepaste kaartselectie en kwaliteitslabels zijn na de testcorrecties opnieuw geslaagd. De overige homepageproeven, waaronder reflow, toetsenbordbediening en uitgeschakeld JavaScript, slaagden in de bestaande suite.
+
+Voor de negen GHS-pictogrammen en acht SVG-figuren is de gegenereerde markup vóór en na de wijziging vergeleken zonder de tekstalternatieven. De overige markup en beelddata waren bytegelijk. De controles voor auditregels, indexering en crawlerdiagnose zijn ook geslaagd.
