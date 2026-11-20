@@ -1861,6 +1861,76 @@
       "bronpakket": "eigen-fotos-jt-20261116",
       "sha256": "7d61088680e53e87a3e03d0177e75c45d0bbc8b893a80b9cff7eac355cec4f62",
       "webp_sha256": "11ee841fb857e16f02db084ecd662b7329f995693b52b3a327791ecf29a10805"
+    },
+    {
+      "id": "indampen-foutvoorbeeld-voor",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-foutvoorbeeld-voor.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "d41f3c15c00abaa1b8fc6dfcbdba69980a11088992260378e35295331db10fd1",
+      "webp_sha256": "40bfb8d2b25051c83cd92035462d67b7e951323ad4c1389d4473050710183bf9"
+    },
+    {
+      "id": "indampen-foutvoorbeeld-schuin",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-foutvoorbeeld-schuin.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "9aecc19d93e0be24895d33f266e4b121d9f0a90fb16ba70311b98accaa99882d",
+      "webp_sha256": "d2a4e2c61d1d81cd26b99760216ed51748e5811c16f7f73d0bc00d0e9f44043a"
+    },
+    {
+      "id": "indampen-residu-alternatief",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-residu-alternatief.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "76f2277950f82cfd4a1705e2b7f2b5ca3e23320419769d16d9848a070fd5a567",
+      "webp_sha256": "13845500fa57f0abffb1a7007fa3b1138b027c0a1d18a8546e9285e010a44db7"
+    },
+    {
+      "id": "indampen-residu",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-residu.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "fca461ead93a29de40f53144b68f7935c34d96fc887bf0ec23e9ad3059762005",
+      "webp_sha256": "496b03639c7e0c77ae66b6605b4724521095adeb5634bf52c04e8ff43e452c61"
+    },
+    {
+      "id": "indampen-opstelling-metaal-alternatief",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-metaal-alternatief.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "27d0e3017cf5099ea33e6ea8a99edf4b9f409a3ee3cb601f7d78bad377548e3b",
+      "webp_sha256": "e96eff422a59b484c479c7cf20dd690d6bd0db57c58ac34d8ede7a9a4b6296cf"
+    },
+    {
+      "id": "indampen-opstelling-metaal",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-metaal.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "6ff3e8bfbcf9408e9018eb52b074fae5f5ccf4a873a08b32a1d0ac1ca3318d95",
+      "webp_sha256": "15fafabbbca01281cbb1232ea0612c0365d519a1e984797e7c78ce6cc2d4a4dd"
+    },
+    {
+      "id": "indampen-opstelling-porselein",
+      "bestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-porselein.jpeg",
+      "categorie": "scheidingsmethoden",
+      "type": "foto",
+      "inhoudelijke_status": "te_controleren",
+      "bronpakket": "indampen_fotos_oefenlab.zip",
+      "sha256": "e7f50e5d53c1dbd41ac0d027601ab935ee30ca0037ce7ff1ab2dd1c81d1d3dcb",
+      "webp_sha256": "008cc64aecf8ca1d8f9699de483f21888ccdf46848f67e5204042d1acb728f24"
     }
   ],
   "identieke_bestanden": [],
@@ -1868,5 +1938,5 @@
   "goedgekeurd_maar_niet_als_los_bestand_aanwezig": [
     "helium-rutherford-3d"
   ],
-  "origineel_totaal_bytes": 142341713
+  "origineel_totaal_bytes": 145905658
 }

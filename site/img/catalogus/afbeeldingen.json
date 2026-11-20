@@ -7581,5 +7581,239 @@
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Stof nummer 16. Witte vaste stof onderin."
+  },
+  {
+    "id": "indampen-foutvoorbeeld-voor",
+    "onderwerp": "indampen foutvoorbeeld",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-foutvoorbeeld-voor.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-foutvoorbeeld-voor.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Metalen indampbakje op gaas en driepoot, met een brander tussen de poten.",
+    "bijschrift": "Foutvoorbeeld: de brander kan achter een poot van de driepoot haken.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 0,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-foutvoorbeeld-voor.jpeg",
+    "bron_sha256": "d41f3c15c00abaa1b8fc6dfcbdba69980a11088992260378e35295331db10fd1",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen foutvoorbeeld"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Wat is er onveilig aan deze opstelling? De brander kan achter een poot haken en moet vrij onder de driepoot kunnen worden geschoven en verwijderd. Gebruik beide aanzichten als perspectieven op dezelfde fout."
+  },
+  {
+    "id": "indampen-foutvoorbeeld-schuin",
+    "onderwerp": "indampen foutvoorbeeld",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-foutvoorbeeld-schuin.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-foutvoorbeeld-schuin.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Schuin aanzicht van een metalen indampbakje op een driepoot, met de brander en slang eronder.",
+    "bijschrift": "Foutvoorbeeld: de brander kan achter een poot van de driepoot haken.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 0,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-foutvoorbeeld-schuin.jpeg",
+    "bron_sha256": "9aecc19d93e0be24895d33f266e4b121d9f0a90fb16ba70311b98accaa99882d",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen foutvoorbeeld"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Wat is er onveilig aan deze opstelling? De brander kan achter een poot haken en moet vrij onder de driepoot kunnen worden geschoven en verwijderd. Gebruik beide aanzichten als perspectieven op dezelfde fout."
+  },
+  {
+    "id": "indampen-residu-alternatief",
+    "onderwerp": "indampen residu",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-residu-alternatief.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-residu-alternatief.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Bovenaanzicht van wit residu op de bodem van een metalen indampbakje.",
+    "bijschrift": "Wit residu in een metalen indampbakje. De stof is niet geïdentificeerd.",
+    "geschikte_labs": [
+      "scheidingslab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 0,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-residu-alternatief.jpeg",
+    "bron_sha256": "76f2277950f82cfd4a1705e2b7f2b5ca3e23320419769d16d9848a070fd5a567",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen residu"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Wit residu in een metalen indampbakje. De stof is niet geïdentificeerd."
+  },
+  {
+    "id": "indampen-residu",
+    "onderwerp": "indampen residu",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-residu.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-residu.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Close-up van wit residu op de bodem van een metalen indampbakje.",
+    "bijschrift": "Wit residu in een metalen indampbakje. De stof is niet geïdentificeerd.",
+    "geschikte_labs": [
+      "scheidingslab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 10,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-residu.jpeg",
+    "bron_sha256": "fca461ead93a29de40f53144b68f7935c34d96fc887bf0ec23e9ad3059762005",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen residu"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Wit residu in een metalen indampbakje. De stof is niet geïdentificeerd."
+  },
+  {
+    "id": "indampen-opstelling-metaal-alternatief",
+    "onderwerp": "indampen opstelling",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-opstelling-metaal-alternatief.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-opstelling-metaal-alternatief.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Schuin bovenaanzicht van een metalen indampbakje op gaas en een driepoot.",
+    "bijschrift": "Metalen indampbakje op gaas en een driepoot.",
+    "geschikte_labs": [
+      "scheidingslab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 0,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-metaal-alternatief.jpeg",
+    "bron_sha256": "27d0e3017cf5099ea33e6ea8a99edf4b9f409a3ee3cb601f7d78bad377548e3b",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen opstelling"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Metalen indampbakje op gaas en een driepoot."
+  },
+  {
+    "id": "indampen-opstelling-metaal",
+    "onderwerp": "indampen opstelling",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-opstelling-metaal.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-opstelling-metaal.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Vooraanzicht van een metalen indampbakje op gaas en een driepoot.",
+    "bijschrift": "Metalen indampbakje op gaas en een driepoot.",
+    "geschikte_labs": [
+      "scheidingslab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 0,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-metaal.jpeg",
+    "bron_sha256": "6ff3e8bfbcf9408e9018eb52b074fae5f5ccf4a873a08b32a1d0ac1ca3318d95",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen opstelling"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Metalen indampbakje op gaas en een driepoot."
+  },
+  {
+    "id": "indampen-opstelling-porselein",
+    "onderwerp": "indampen opstelling",
+    "categorie": "scheidingsmethoden",
+    "bestandsnaam": "indampen-opstelling-porselein.webp",
+    "pad": "img/scheidingsmethoden/fotos/indampen-opstelling-porselein.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Wit porseleinen indampschaaltje op gaas en een driepoot.",
+    "bijschrift": "Porseleinen indampschaaltje op gaas en een driepoot.",
+    "geschikte_labs": [
+      "scheidingslab"
+    ],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "controle_nodig",
+    "goedkeuring": null,
+    "opmerkingen": "Eigen aangeleverde foto. De fotoserie toont geen zichtbaar verdampingsproces.",
+    "voorkeur": 10,
+    "breedte": 960,
+    "hoogte": 1280,
+    "bronbestand": "bronnen/scheidingsmethoden/indampen/indampen-opstelling-porselein.jpeg",
+    "bron_sha256": "e7f50e5d53c1dbd41ac0d027601ab935ee30ca0037ce7ff1ab2dd1c81d1d3dcb",
+    "bronstatus": "eigen_foto",
+    "zoektermen": [
+      "indampen",
+      "indampen opstelling"
+    ],
+    "licentie": "Eigen aangeleverde foto",
+    "licentiestatus": "eigen_werk",
+    "didactisch_gebruik": "Porseleinen indampschaaltje op gaas en een driepoot."
   }
 ]
