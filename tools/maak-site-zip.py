@@ -27,10 +27,16 @@ with zipfile.ZipFile(args.uit, 'w', zipfile.ZIP_DEFLATED) as archive:
     for p in files:
         if p.relative_to(site).as_posix() != 'versie.json':
             archive.write(p, p.relative_to(site).as_posix())
-    archive.writestr('versie.json', json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
+    # writestr met een bestandsnaam geeft anders 0600 in de ZIP op Unix.
+    info = zipfile.ZipInfo('versie.json')
+    info.create_system = 3
+    info.external_attr = (0o100644 << 16)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    archive.writestr(info, json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
 with zipfile.ZipFile(args.uit) as archive:
     assert archive.testzip() is None
     assert 'index.html' in archive.namelist()
+    assert (archive.getinfo('versie.json').external_attr >> 16) & 0o777 == 0o644, 'versie.json moet rechten 0644 hebben'
     for name, digest in manifest['sha256'].items():
         assert hashlib.sha256(archive.read(name)).hexdigest() == digest, name
 print(f'{args.uit}: {len(manifest["sha256"])} sitebestanden + versie.json; commit {commit[:7]}; werkmap gewijzigd: {dirty}')
