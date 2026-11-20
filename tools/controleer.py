@@ -5,6 +5,7 @@ Gebruik:  python3 tools/controleer.py
 Geeft een lijst met problemen en stopt met foutcode 1 als er iets mis is.
 Alleen standaard-Python, geen extra pakketten nodig.
 """
+import filecmp
 import os, re, sys, json, subprocess
 from html.parser import HTMLParser
 
@@ -57,6 +58,39 @@ def let_op(bestand, tekst): waarschuwingen.append(f'{bestand}: {tekst}')
 
 def is_doorverwijzing(s):
     return '<meta http-equiv="refresh"' in s and len(s) < 1000
+
+STRALING_MAP = 'natuurkunde/straling'
+STRALING_BESTANDEN = {'animatie.html', 'index.html', 'vraag.js'}
+STRALING_INGANGEN = {STRALING_MAP + '/', STRALING_MAP + '/index.html'}
+
+
+def controleer_straling():
+    """Houd de Straling-bestanden binnen de in Plesk beveiligde map."""
+    map_pad = os.path.join(ROOT, STRALING_MAP)
+    if os.path.islink(map_pad) or not os.path.isdir(map_pad):
+        fout(STRALING_MAP, 'beveiligde map ontbreekt of is een symbolische link')
+        return
+    verwacht = set()
+    for naam in sorted(os.listdir(map_pad)):
+        pad = os.path.join(map_pad, naam)
+        if naam not in STRALING_BESTANDEN or os.path.islink(pad) or not os.path.isfile(pad):
+            fout(f'{STRALING_MAP}/{naam}', 'onverwacht bestand in de beveiligde Straling-map')
+        else:
+            verwacht.add(naam)
+    for naam in sorted(STRALING_BESTANDEN - verwacht):
+        fout(f'{STRALING_MAP}/{naam}', 'verwacht regulier bestand ontbreekt')
+
+    beveiligd = [os.path.join(map_pad, naam) for naam in sorted(verwacht)]
+    for mapnaam, mappen, bestanden in os.walk(ROOT):
+        if mapnaam == os.path.dirname(map_pad):
+            mappen.remove(os.path.basename(map_pad))
+        for naam in bestanden:
+            pad = os.path.join(mapnaam, naam)
+            if os.path.isfile(pad) and any(filecmp.cmp(pad, bron, shallow=False) for bron in beveiligd):
+                fout(os.path.relpath(pad, ROOT), 'kopie van een Straling-bestand buiten de beveiligde map')
+
+
+controleer_straling()
 
 alle_html = []
 for d, _, files in os.walk(ROOT):
@@ -159,8 +193,13 @@ try:
         if o.get('vak') not in vakken: fout('onderdelen.js', f'{naam}: onbekend vak "{o.get("vak")}"')
         elif o.get('onderwerp') not in vakken[o['vak']]: fout('onderdelen.js', f'{naam}: onderwerp "{o.get("onderwerp")}" staat niet bij het vak (komt onder Overig)')
         for b in [o.get('bestand'), o.get('plaatje')] + [v.get('bestand') for v in o.get('varianten', [])]:
-            if b and not os.path.exists(os.path.join(ROOT, b.split('?')[0].split('#')[0])):
+            if not b:
+                continue
+            doel = b.split('?')[0].split('#')[0]
+            if not os.path.exists(os.path.join(ROOT, doel)):
                 fout('onderdelen.js', f'{naam}: bestand bestaat niet: {b}')
+            if doel.startswith(STRALING_MAP + '/') and doel not in STRALING_INGANGEN:
+                fout('onderdelen.js', f'{naam}: verwijs naar het toegangsscherm van Straling')
     print(f'onderdelen.js: {len(data["o"])} onderdelen in {len(data["v"])} vakken')
 except FileNotFoundError:
     let_op('onderdelen.js', 'node niet gevonden; onderdelen.js niet gecontroleerd')

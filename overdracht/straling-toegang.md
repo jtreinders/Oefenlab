@@ -46,18 +46,10 @@ Basis: main `2b2a462` (PR #129). Branch: `herstel/disclaimer-straling-toegang`. 
 
 `animatie.html` (de simulatie) en de bronvermeldingen zijn niet aangeraakt.
 
-## 6. Echte afscherming: wat in Plesk moet (alleen na besluit van JT)
+## 6. Serverzijdige afscherming
 
-GitHub kan dit niet regelen. Het publicatiescript raakt de Plesk-instelling niet aan, omdat Plesk die buiten `httpdocs` bewaart.
-
-1. Plesk → Websites & Domeinen → jtreinders.nl → **Met wachtwoord beveiligde mappen** → Beveiligde map toevoegen.
-2. Map: `/natuurkunde/straling` (niet `httpdocs` zelf). Titel bijvoorbeeld "Animatie Straling".
-3. Gebruiker toevoegen, bijvoorbeeld per klas of per schooljaar één gedeelde naam en wachtwoord. Geen leerlingnamen.
-4. Controleer in een privévenster: `…/natuurkunde/straling/`, `index.html`, `animatie.html`, `vraag.js` en `…/natuurkunde/straling/ruffle/` vragen allemaal om het wachtwoord (code 401).
-5. Werkt de beveiliging niet voor `animatie.html` (kan bij "statische bestanden via nginx"), meld het dan; dan is een andere instelling nodig.
-6. Controleer of `…/natuurkunde/straling/ruffle/` bestaat. Zo ja: weghalen in Plesk (LEESMIJ zegt al dat het weg mag).
-
-Gevolgen: leerlingen krijgen een inlogvenster van de browser vóór de codepagina. Het is één gedeelde code, geen account, en er gaan geen leerlinggegevens naar de server. De nachtelijke browsertests draaien lokaal en blijven werken.
+Zie [Straling beveiligen op Plesk](straling-plesk.md) voor de actuele
+bestandsinventaris, de instellingen voor de hele map en de HTTP-controle.
 
 ## 7. Open besluiten voor JT
 
