@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbitallab – elektronenconfiguratie</title>
+<meta name="description" content="Bouw atomen en ionen op, elektron voor elektron: kwantumgetallen, vulvolgorde, regel van Hund, edelgasnotatie en het periodiek systeem. Voor het eerste jaar hbo/wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage [data-e],.stage [data-z]{cursor:pointer}
+.stage .nieuw{animation:vervaag 3s ease-out forwards}
+@keyframes vervaag{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.stage .nieuw{animation:none;opacity:.9}}
+.conf{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.feiten{width:100%;border-collapse:collapse;margin-top:6px}
+.feiten th{text-align:left;font-weight:400;color:var(--muted);padding:6px 10px 6px 0;vertical-align:top;width:46%}
+.feiten td{padding:6px 0;font-weight:700;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.feiten th{border-bottom:1px solid var(--line)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.kw span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card);font-variant-numeric:tabular-nums}
+.kw b{font-size:1.15rem}
+.en{color:var(--muted);font-style:italic}
+.hokrij{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.hokrij .sn{min-width:2.6em;font-weight:700}
+.hokrij .hokken{display:flex;gap:4px;flex-wrap:wrap}
+.hok{width:46px;min-height:46px;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:1.25rem;font-weight:700;line-height:1;padding:0;color:var(--ink)}
+.hok:disabled{opacity:1;background:var(--paper)}
+.uitleg-tabel{width:100%;border-collapse:collapse}
+.uitleg-tabel th{text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:4px 8px 4px 0}
+.uitleg-tabel td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ladingen{display:flex;flex-wrap:wrap;gap:6px}
+.ladingen button{min-width:52px}
+/* LABSTIJL §2: op de telefoon blijft het beeld in Vrij proberen klein bovenin staan */
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:190px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+  body.vrij-actief .vbar{padding:4px 8px}
+}
+@media (max-width:520px){.kort-weg{display:none}.vseg button{padding-left:12px;padding-right:12px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Orbitallab <small>elektronenconfiguratie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het atoom">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Orbitaaldiagram"></svg></div>
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Weergave">
+          <button type="button" data-w="orbitalen" aria-pressed="true">Orbitalen</button><button type="button" data-w="schillen" aria-pressed="false">Schillen</button><button type="button" data-w="ps" aria-pressed="false" aria-label="Periodiek systeem">Periodiek<span class="kort-weg"> systeem</span></button>
+        </span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="cKern" aria-pressed="true">Kern inklappen</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p>De configuraties volgen de vulvolgorde (de (n + l)-regel). Voor de dertien elementen tot en met radon waarvan de gemeten grondtoestand afwijkt (Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt, Au) gebruikt het lab de gemeten configuratie (NIST). In Oefenen komen deze uitzonderingen alleen voor als ion (bijvoorbeeld Cu⁺, Cr³⁺), niet als neutraal atoom.</p>
+    <p>Positieve ionen: eerst gaan de elektronen met de hoogste n weg, bij gelijke n die met de hoogste l. Negatieve ionen: de elektronen komen erbij volgens de vulvolgorde.</p>
+    <p>Orbitaaldiagram: hokjes van links naar rechts staan voor mₗ = −l … +l. Een enkel elektron tekenen we als ↑ (mₛ = +½). Dat is een afspraak; de energie is gelijk. Het diagram laat de volgorde van vullen zien, geen exacte energieën. In een atoom met veel elektronen ligt 3d na het vullen ónder 4s; daarom gaan bij ionen de 4s-elektronen er eerst uit.</p>
+    <p>Periodiek systeem: La–Yb staan in de f-rij, Lu in groep 3 (de indeling die IUPAC aanbeveelt). Het blok is het subniveau waarin volgens de vulvolgorde het laatste elektron komt.</p>
+    <p>Sluit aan bij OpenStax, <i>Chemistry: Atoms First</i>, 2e editie (CC BY 4.0), §2.3 en §3.3–3.6. Het boek is alleen als leerlijn gebruikt; er is geen tekst, figuur of opgave overgenomen.</p>
+  </details>
+</div>
+
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='orbitallab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
+const INK='#1d211c';
+const BLOK={s:'#a9cbe8',p:'#f3df7a',d:'#b9e3b0',f:'#efc9e6'};
+const el=Z=>`${K.SYMBOOL[Z-1]} · ${K.NAAM[Z-1]}`;
+const N=(c,kern)=>K.notatie(c,{kern});
+
+/* ---------- toestand van het beeld ---------- */
+const B={weergave:lees('weergave','orbitalen'),inklap:lees('inklap',true)};
+if(!['orbitalen','schillen','ps'].includes(B.weergave))B.weergave='orbitalen';
+
+/* ============================================================
+   BEELD (SVG)
+   ============================================================ */
+// opt: {c, Z, q, markeer:{s,i,spin}, gekozen:{s,i,spin}, volgende:s, leeg:[subniveaus], licht:s, verberg:true, msg}
+let BEELD={};
+function teken(opt=BEELD){
+  BEELD=opt;const svg=$('#beeld');
+  if(opt.verberg||(!opt.c&&!opt.leeg)){
+    svg.setAttribute('viewBox','0 0 400 260');
+    svg.innerHTML=`<text x="200" y="125" text-anchor="middle" font-size="90" font-weight="700" fill="#d9dde6">?</text><text x="200" y="175" text-anchor="middle" font-size="17" fill="#5b6558" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${esc(opt.msg||'Hier verschijnt het atoom')}</text>`;
+    svg.setAttribute('aria-label',opt.msg||'Nog geen beeld');legenda(null);return;
+  }
+  const w=opt.leeg?'orbitalen':B.weergave;
+  if(w==='orbitalen')tekenOrbitalen(svg,opt);else if(w==='schillen')tekenSchillen(svg,opt);else tekenPS(svg,opt);
+  legenda(w);
+}
+function pijl(x,y,omhoog,h=22){
+  const t=omhoog?y+h/2:y-h/2,b=omhoog?y-h/2:y+h/2,d=omhoog?1:-1;
+  return `<line x1="${x}" y1="${t}" x2="${x}" y2="${b+d*2}" stroke="${INK}" stroke-width="2.4"/><path d="M${x-5},${b+d*7} L${x},${b} L${x+5},${b+d*7}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+}
+function tekenOrbitalen(svg,opt){
+  const c=opt.c||new Map();
+  let rijen,kernZ=null;
+  if(opt.leeg)rijen=opt.leeg;
+  else{
+    kernZ=B.inklap?K.kern(c):null;
+    const buiten=()=>{const kc=kernZ?K.configuratie(kernZ):new Map();return [...c.keys()].filter(s=>kc.get(s)!==c.get(s));};
+    rijen=buiten();
+    // een edelgas (of iso-elektronisch ion): klap alleen de kern van het vorige edelgas in
+    while(kernZ&&!rijen.length){const eg=Object.keys(K.EDELGAS).map(Number).filter(z=>z<kernZ);kernZ=eg.length?eg.at(-1):null;rijen=buiten();}
+    if(opt.volgende&&!rijen.includes(opt.volgende))rijen.push(opt.volgende);
+    rijen.sort((a,b)=>K.VOLGORDE.indexOf(a)-K.VOLGORDE.indexOf(b));
+  }
+  const ls=[...new Set(rijen.map(K.lVan))].sort();
+  const BOX=30,GAP=4,LAB=38,TUS=26,RH=46;
+  const kolX={};let x=46;for(const l of ls){kolX[l]=x+LAB;x+=LAB+(2*l+1)*(BOX+GAP)+TUS;}
+  const breed=Math.max(x,300),kernH=kernZ?44:0,hoog=rijen.length*RH+kernH+40;
+  let s=`<g font-family="Atkinson Hyperlegible, system-ui, sans-serif">`;
+  // energie-as
+  s+=`<line x1="18" y1="${hoog-12}" x2="18" y2="16" stroke="#9aa4b0" stroke-width="2"/><path d="M12,24 L18,12 L24,24" fill="none" stroke="#9aa4b0" stroke-width="2"/>`;
+  s+=`<text x="12" y="${hoog/2}" transform="rotate(-90 12 ${hoog/2})" text-anchor="middle" font-size="13" fill="#5b6558">energie</text>`;
+  if(kernZ){const y=hoog-12-kernH+6;
+    s+=`<rect x="34" y="${y}" width="${breed-46}" height="30" rx="8" fill="#eef1f6" stroke="#c6cfdc"/><text x="${34+(breed-46)/2}" y="${y+20}" text-anchor="middle" font-size="15" fill="#16233b"><tspan font-weight="700">[${K.EDELGAS[kernZ]}]</tspan> kern · ${kernZ} elektronen</text>`;}
+  rijen.forEach((sn,i)=>{
+    const l=K.lVan(sn),o=2*l+1,y=hoog-12-kernH-(i+1)*RH+8,x0=kolX[l],k=c.get(sn)||0,vak=K.hokjes(sn,k);
+    const licht=opt.licht===sn,leegRij=!k&&!opt.leeg;
+    if(licht)s+=`<rect x="${x0-LAB-4}" y="${y-6}" width="${LAB+o*(BOX+GAP)+6}" height="${BOX+12}" rx="8" fill="${VAK}" opacity=".14"/>`;
+    s+=`<text x="${x0-8}" y="${y+BOX/2+5}" text-anchor="end" font-size="16" font-weight="700" fill="${leegRij?'#8a93a0':INK}">${sn}</text>`;
+    for(let h=0;h<o;h++){const bx=x0+h*(BOX+GAP);
+      s+=`<rect x="${bx}" y="${y}" width="${BOX}" height="${BOX}" fill="#fff" stroke="${leegRij?'#a7b0bd':INK}" stroke-width="1.6" ${leegRij?'stroke-dasharray="4 3"':''}/>`;
+      for(let sp=0;sp<vak[h];sp++){const ex=bx+(vak[h]===1?BOX/2:(sp?BOX*.68:BOX*.32)),ey=y+BOX/2;
+        const id=`${sn},${h},${sp}`,mk=opt.markeer&&opt.markeer.s===sn&&opt.markeer.i===h&&opt.markeer.spin===sp,gk=opt.gekozen&&opt.gekozen.s===sn&&opt.gekozen.i===h&&opt.gekozen.spin===sp;
+        s+=`<g data-e="${id}">`+(gk?`<circle cx="${ex}" cy="${ey}" r="12" fill="none" stroke="${VAK}" stroke-width="3"/>`:'')+
+          (mk?`<circle class="nieuw" cx="${ex}" cy="${ey}" r="15" fill="none" stroke="rgb(240,180,20)" stroke-width="4"/>`:'')+
+          `<rect x="${ex-8}" y="${y}" width="16" height="${BOX}" fill="transparent"/>`+pijl(ex,ey,sp===0)+`</g>`;}
+    }
+    if(leegRij)s+=`<text x="${x0+o*(BOX+GAP)+4}" y="${y+BOX/2+5}" font-size="13" fill="#5b6558">volgende</text>`;
+  });
+  s+='</g>';
+  svg.setAttribute('viewBox',`0 0 ${breed} ${hoog}`);svg.innerHTML=s;
+  svg.setAttribute('aria-label',opt.leeg?'Subniveaus op volgorde van energie':`Orbitaaldiagram: ${N(c,!!kernZ)}`);
+}
+function tekenSchillen(svg,opt){
+  const c=opt.c,ps=K.perSchil(c),nmax=Math.max(...Object.keys(ps).map(Number)),Z=opt.Z;
+  const R0=30,DR=Math.min(36,180/nmax),M=R0+nmax*DR+30;
+  let s=`<g font-family="Atkinson Hyperlegible, system-ui, sans-serif">`;
+  for(let n=1;n<=nmax;n++){const r=R0+n*DR;s+=`<circle cx="${M}" cy="${M}" r="${r}" fill="none" stroke="#c6cfdc" stroke-width="1.6"/>`;
+    s+=`<text x="${M}" y="${M-r-5}" text-anchor="middle" font-size="12" fill="#5b6558">n=${n}</text>`;}
+  s+=`<circle cx="${M}" cy="${M}" r="${R0-4}" fill="#f6f0e2" stroke="${INK}" stroke-width="1.6"/><text x="${M}" y="${M+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${Z}+</text>`;
+  for(let n=1;n<=nmax;n++){
+    const r=R0+n*DR,lijst=[];for(const [sn,k] of c)if(K.nVan(sn)===n)for(let i=0;i<k;i++)lijst.push(sn[1]);
+    lijst.forEach((b,i)=>{const a=-Math.PI/2+2*Math.PI*i/lijst.length+n*.25;
+      s+=`<circle cx="${M+r*Math.cos(a)}" cy="${M+r*Math.sin(a)}" r="6" fill="${BLOK[b]}" stroke="${INK}" stroke-width="1.4"/>`;});
+    s+=`<text x="${M+r*Math.cos(.55)+6}" y="${M+r*Math.sin(.55)+16}" font-size="13" font-weight="700" fill="${INK}">${ps[n]}</text>`;
+  }
+  s+='</g>';svg.setAttribute('viewBox',`0 0 ${2*M} ${2*M}`);svg.innerHTML=s;
+  svg.setAttribute('aria-label',`Schillen: ${Object.entries(ps).map(([n,k])=>`schil ${n}: ${k}`).join(', ')}`);
+}
+function tekenPS(svg,opt){
+  const C=31,G=2,X0=10,Y0=24;let s=`<g font-family="Atkinson Hyperlegible, system-ui, sans-serif">`;
+  const pos=Z=>{const p=K.plaats(Z);return [X0+(p.kol-1)*(C+G),p.rij===8?Y0+6*(C+G)+12:Y0+(p.rij-1)*(C+G)];};
+  [['s',1],['p',15.5],['d',7.5]].forEach(([b,k])=>s+=`<text x="${X0+(k-.5)*(C+G)}" y="16" text-anchor="middle" font-size="12" fill="#5b6558">${b}-blok</text>`);
+  s+=`<text x="${X0+1.5*(C+G)}" y="${Y0+6*(C+G)+12+C/2+4}" text-anchor="middle" font-size="12" fill="#5b6558">f-blok</text>`;
+  for(let Z=1;Z<=K.MAXZ;Z++){const [x,y]=pos(Z),b=K.blok(Z),zelf=Z===opt.Z;
+    s+=`<g data-z="${Z}"><rect x="${x}" y="${y}" width="${C}" height="${C}" rx="3" fill="${BLOK[b]}" stroke="${zelf?VAK:'#7d8796'}" stroke-width="${zelf?3.5:.8}"/>`+
+      `<text x="${x+C/2}" y="${y+C/2+5}" text-anchor="middle" font-size="${K.SYMBOOL[Z-1].length>1?12.5:14}" font-weight="${zelf?800:600}" fill="${INK}">${K.SYMBOOL[Z-1]}</text></g>`;}
+  if(opt.Z){const [x,y]=pos(opt.Z);s+=`<rect x="${x-3}" y="${y-3}" width="${C+6}" height="${C+6}" rx="5" fill="none" stroke="${VAK}" stroke-width="2" opacity=".5"/>`;}
+  s+='</g>';const W=X0*2+18*(C+G),H=Y0+7*(C+G)+20;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+  svg.setAttribute('aria-label',opt.Z?`Periodiek systeem; ${K.NAAM[opt.Z-1]} is gemarkeerd`:'Periodiek systeem');
+}
+function legenda(w){
+  const lg=$('#legenda');
+  if(!w){lg.innerHTML='';return;}
+  if(w==='orbitalen')lg.innerHTML=`<span>□ orbitaal (mₗ van −l links naar +l rechts)</span><span>↑ mₛ = +½ · ↓ mₛ = −½</span>`;
+  else lg.innerHTML=Object.entries(BLOK).map(([b,k])=>`<span><i class="dot" style="background:${k};border:1.4px solid ${INK}"></i>${w==='ps'?b+'-blok':'in '+b}</span>`).join('');
+  $('#cKern').hidden=w!=='orbitalen';
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.weergave=b.dataset.w;bewaar('weergave',B.weergave);zetWeergaveKnoppen();teken();});
+function zetWeergaveKnoppen(){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===B.weergave)));}
+$('#cKern').onclick=()=>{B.inklap=!B.inklap;bewaar('inklap',B.inklap);$('#cKern').setAttribute('aria-pressed',String(B.inklap));teken();};
+$('#beeld').addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]'),el=e.target.closest('[data-e]');
+  if(z&&TAB==='vrij'){kiesElement(+z.dataset.z);return;}
+  if(el&&TAB==='vrij'){const [s,i,sp]=el.dataset.e.split(',');V.gekozen={s,i:+i,spin:+sp};renderVrij();toonVrij();}
+});
+
+/* ============================================================
+   TABBLADEN
+   ============================================================ */
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const k=[...document.querySelectorAll('nav.tabs button')],i=k.indexOf(document.activeElement);if(i<0)return;
+  const n=k[(i+(e.key==='ArrowRight'?1:-1)+k.length)%k.length];n.focus();n.click();});
+function render(){
+  clearTimeout(speel);speel=null;
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{renderVrij();toonVrij();},uitleg:()=>{renderUitleg();toonStap();}})[TAB]();
+}
+
+/* ============================================================
+   VRIJ PROBEREN
+   ============================================================ */
+const V={Z:lees('element',26),q:0,voorspel:'',fb:'',markeer:null,gekozen:null};
+if(!(V.Z>=1&&V.Z<=K.MAXZ))V.Z=26;
+const cfgV=()=>K.ionConfig(V.Z,V.q);
+function kiesElement(Z){V.Z=Z;V.q=0;V.markeer=null;V.gekozen=null;V.fb='';bewaar('element',Z);renderVrij();toonVrij();}
+function laatsteElektron(c){
+  const sn=[...c.keys()].at(-1);if(!sn)return null;const vak=K.hokjes(sn,c.get(sn)),o=vak.length,k=c.get(sn);
+  return {s:sn,i:(k-1)%o,spin:k>o?1:0};
+}
+function toonVrij(){
+  const c=cfgV();
+  const volg=V.q===0&&V.Z<K.MAXZ?K.VOLGORDE.find(s=>(c.get(s)||0)<K.max(s)):null;
+  teken({c,Z:V.Z,q:V.q,markeer:V.markeer,gekozen:V.gekozen,volgende:volg&&!c.has(volg)?volg:null});
+  caption(`${esc(K.ionNaam(V.Z,V.q))} · ${K.NAAM[V.Z-1]}${V.q?'-ion':''} (Z = ${V.Z})`,`${N(c,true)}`);
+}
+function renderVrij(){
+  const c=cfgV(),Z=V.Z,kz=K.kern(c),bs=K.buitensteSchil(c),last=V.gekozen||laatsteElektron(c);
+  const kw=last?K.kwantum(last.s,last.i,last.spin):null;
+  const eg=K.configuratie(K.aantal(c));const iso=V.q!==0&&K.EDELGAS[K.aantal(c)]&&K.gelijk(c,eg);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
+      <p>De <b>elektronenconfiguratie</b> (<span class="en">electron configuration</span>) zegt in welke subniveaus de elektronen van een atoom zitten. 2p⁶ betekent: 6 elektronen in het subniveau 2p.</p>
+      <p>Elektronen vullen eerst de subniveaus met de laagste energie (<b>opbouwprincipe</b>, <span class="en">aufbau principle</span>). Per orbitaal passen er twee, met tegengestelde spin (<b>Pauli</b>). In orbitalen met dezelfde energie komen ze eerst alleen te zitten (<b>regel van Hund</b>).</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een element, bouw het atoom elektron voor elektron op of maak er een ion van.</p>
+    <div class="pick"><div class="picklabel">Kies een element <span>(${K.MAXZ} elementen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="evor" aria-label="Vorig element">←</button>
+        <select id="ekies" aria-label="Element">${K.SYMBOOL.map((x,i)=>`<option value="${i+1}" ${i+1===Z?'selected':''}>${i+1} · ${x} · ${K.NAAM[i]}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="evol" aria-label="Volgend element">→</button></div>
+      <p class="small" style="margin:.4em 0 0">Je kunt ook op een element klikken in het periodiek systeem.</p></div>
+  </section>
+  <section class="card step"><h3><span class="num">1</span>Bouw op: één elektron erbij</h3>
+    <p class="hand">Er komt één proton in de kern en één elektron bij. Waar komt dat elektron?</p>
+    ${V.q===0&&Z<K.MAXZ?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">In welk subniveau komt het volgende elektron?</option>${K.VOLGORDE.slice(0,15).map(s=>`<option ${V.voorspel===s?'selected':''}>${s}</option>`).join('')}</select>`:''}
+    <div class="actions"><button type="button" class="btn" id="eplus" ${Z>=K.MAXZ||V.q!==0?'disabled':''}>+ 1 elektron</button><button type="button" class="btn sec" id="emin" ${Z<=1||V.q!==0?'disabled':''}>− 1 elektron</button></div>
+    ${V.q!==0?'<p class="small">Zet de lading eerst op 0 om op te bouwen.</p>':''}
+    <div class="fb ${V.fb?V.fb.k:''}" id="vfb" aria-live="polite">${V.fb?V.fb.t:''}</div>
+  </section>
+  <section class="card step"><h3><span class="num">2</span>Maak een ion</h3>
+    <p class="hand">Kies een lading. Het aantal protonen blijft ${Z}.</p>
+    <div class="ladingen" role="group" aria-label="Lading">${[-3,-2,-1,0,1,2,3].map(q=>`<button type="button" class="chipbtn" data-q="${q}" aria-pressed="${q===V.q}" ${q>0&&q>=Z||(Z-q)>K.MAXZ?'disabled':''}>${q===0?'0':Math.abs(q)+(q>0?'+':'−')}</button>`).join('')}</div>
+    ${iso?`<div class="fb info">${esc(K.ionNaam(Z,V.q))} heeft dezelfde configuratie als ${K.EDELGAS[K.aantal(c)]}: het is <b>iso-elektronisch</b> met dat edelgas.</div>`:''}
+    ${V.q>0&&Z>20&&K.blok(Z)==='d'?`<div class="fb info">Let op: bij een positief ion gaan eerst de elektronen met de hoogste n weg. Daarom verdwijnt ${K.VOLGORDE.find(s=>K.nVan(s)===K.buitensteSchil(K.configuratie(Z)).n)} vóór de d-elektronen.</div>`:''}
+  </section>
+  <section class="card step"><h3><span class="num">3</span>Wat zie je?</h3>
+    <p class="conf">${N(c,false)}</p>
+    <table class="feiten"><tbody>
+      <tr><th>Edelgasnotatie</th><td>${N(c,true)}</td></tr>
+      <tr><th>Elektronen</th><td>${K.aantal(c)}</td></tr>
+      <tr><th>Buiten de edelgaskern</th><td>${K.buitenKern(c)}${kz?` (kern: ${K.EDELGAS[kz]})`:''}</td></tr>
+      <tr><th>Buitenste schil</th><td>n = ${bs.n}: ${bs.k} elektron${bs.k===1?'':'en'}</td></tr>
+      <tr><th>Ongepaarde elektronen</th><td>${K.ongepaard(c)}</td></tr>
+      <tr><th>Plaats</th><td>${K.blok(Z)}-blok · periode ${K.periode(Z)}${K.groep(Z)?` · groep ${K.groep(Z)}`:''}</td></tr>
+    </tbody></table>
+    ${V.q===0&&K.isUitzondering(Z)?`<div class="fb hint"><b>Uitzondering.</b> Volgens de vulvolgorde verwacht je ${N(K.opbouw(Z),true)}. Gemeten is ${N(c,true)}.</div>`:''}
+  </section>
+  ${kw?`<section class="card"><div class="kop"><h3>Kwantumgetallen van ${V.gekozen?'het gekozen':'het laatste'} elektron</h3>
+      <details class="info"><summary aria-label="Wat betekenen ze?"><span aria-hidden="true">?</span></summary><div>
+      <p><b>n</b>: schil (1, 2, 3 …). <b>l</b>: soort subniveau, 0 tot n − 1 (s, p, d, f). <b>mₗ</b>: welke orbitaal, −l tot +l. <b>mₛ</b>: spin, +½ of −½.</p>
+      <p>Geen twee elektronen in een atoom hebben dezelfde vier kwantumgetallen (uitsluitingsprincipe van Pauli).</p></div></details></div>
+    <div class="kw"><span>subniveau <b>${last.s}</b></span><span>n = <b>${kw.n}</b></span><span>l = <b>${kw.l}</b></span><span>mₗ = <b>${kw.ml>0?'+':''}${kw.ml}</b></span><span>mₛ = <b>${K.msTekst(kw.ms)}</b></span></div>
+    <p class="small">Klik in het orbitaaldiagram op een pijltje om een ander elektron te kiezen.</p></section>`:''}`;
+  $('#ekies').onchange=e=>kiesElement(+e.target.value);
+  $('#evor').onclick=()=>kiesElement(Z===1?K.MAXZ:Z-1);
+  $('#evol').onclick=()=>kiesElement(Z===K.MAXZ?1:Z+1);
+  $('#vpred')?.addEventListener('change',e=>{V.voorspel=e.target.value;});
+  $('#eplus').onclick=()=>bouw(+1);$('#emin').onclick=()=>bouw(-1);
+  $('#left').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{V.q=+b.dataset.q;V.markeer=null;V.gekozen=null;V.fb='';renderVrij();toonVrij();});
+}
+function bouw(d){
+  const voor=K.configuratie(V.Z),Z=V.Z+d,na=K.configuratie(Z);
+  const erbij=K.VOLGORDE.filter(s=>(na.get(s)||0)>(voor.get(s)||0)),eraf=K.VOLGORDE.filter(s=>(na.get(s)||0)<(voor.get(s)||0));
+  V.Z=Z;V.gekozen=null;bewaar('element',Z);
+  if(d>0){
+    const s=erbij.at(-1),k=na.get(s),o=K.orbitalen(s);V.markeer={s,i:(k-1)%o,spin:k>o?1:0};
+    let t=`Het nieuwe elektron komt in <b>${s}</b>.`;
+    if(eraf.length)t=`<b>Uitzondering:</b> bij ${K.NAAM[Z-1]} schuift ook een elektron van ${eraf.join(', ')} naar ${erbij.join(', ')}. Zo ontstaat een ${na.get(erbij.at(-1))===K.max(erbij.at(-1))?'vol':'half vol'} ${erbij.at(-1)}-subniveau.`;
+    else if(K.isUitzondering(Z-1))t=`Na de uitzondering ${K.SYMBOOL[Z-2]} vult ${K.NAAM[Z-1]} weer volgens de vulvolgorde: ${N(na,true)}.`;
+    if(V.voorspel)t=(erbij.includes(V.voorspel)?'Je voorspelling klopt. ':'Je voorspelling klopte niet. ')+t;
+    V.fb={k:V.voorspel?(erbij.includes(V.voorspel)?'good':'bad'):'info',t};
+  }else{V.markeer=null;V.fb={k:'info',t:`Eén elektron weg: nu ${K.NAAM[Z-1]}.`};}
+  V.voorspel='';renderVrij();toonVrij();$(d>0?'#eplus':'#emin')?.focus();
+}
+
+/* ============================================================
+   OEFENEN
+   ============================================================ */
+const LEVELS=[
+  {id:1,title:'Kwantumgetallen',ex:'n = 3, l = 2 → 3d',desc:'Welke waarden mogen n, l, mₗ en mₛ hebben?'},
+  {id:2,title:'Vulvolgorde',ex:'na 4s komt 3d',desc:'In welke volgorde vullen de subniveaus?'},
+  {id:3,title:'Configuratie schrijven',ex:'N: 1s² 2s² 2p³',desc:'De volledige configuratie, tot en met krypton.'},
+  {id:4,title:'Edelgasnotatie',ex:'Fe: [Ar] 4s² 3d⁶',desc:'Kort schrijven met een edelgaskern.'},
+  {id:5,title:'Orbitaaldiagram en Hund',ex:'N: ↑ ↑ ↑ in 2p',desc:'Zet de elektronen in de hokjes en tel de ongepaarde.'},
+  {id:6,title:'Ionen',ex:'Fe²⁺: [Ar] 3d⁶',desc:'Welke elektronen gaan eruit of komen erbij?'},
+  {id:7,title:'Alles door elkaar',ex:'1 t/m 6',desc:'Zelf bepalen wat je moet doen.'},
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const GEEN_UITZ=Z=>!K.isUitzondering(Z);
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q){beeldVraag(Q.stap>=Q.stappen.length);return renderVraag();}
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  teken({leeg:K.VOLGORDE.slice(0,12)});caption('Subniveaus op volgorde van energie','Kies een onderdeel van het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Een ronde is ${ROUND_LEN} vragen; ${MASTER} foutloos is beheerst.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+
+/* --- vraaggenerators: elke vraag is een lijst stappen --- */
+const keuzes=(juist,andere)=>schud([juist,...[...new Set(andere.map(String))].filter(x=>x!==String(juist)).slice(0,3)]).map(String);
+function vraagKwantum(){
+  const soort=kies(['naam','orbitalen','schil','set']);
+  if(soort==='naam'){const n=rnd(2,5),l=rnd(0,Math.min(3,n-1)),j=n+'spdf'[l];
+    return {tag:'n en l',ask:`Welk subniveau hoort bij n = ${n} en l = ${l}?`,big:`n = ${n} · l = ${l}`,res:`n = ${n}, l = ${l} → ${j}`,licht:j,
+      stappen:[{titel:'Kies het subniveau',hint:'l = 0, 1, 2, 3 hoort bij s, p, d, f. Het getal ervoor is n.',type:'keuze',juist:j,
+        opties:keuzes(j,[n+'spdf'[(l+1)%4],(n+1)+'spdf'[l],n+'spdf'[(l+3)%4],(n-1)+'spdf'[l]]),
+        fout:k=>K.lVan(k)>=K.nVan(k)?`${k} bestaat niet: l moet kleiner zijn dan n.`:`${k} heeft ${K.nVan(k)!==n?'n = '+K.nVan(k):'l = '+K.lVan(k)}.`}]};}
+  if(soort==='orbitalen'){const s=kies(['2p','3d','4f','3s','4p','5d']),o=K.orbitalen(s),l=K.lVan(s);
+    return {tag:'orbitalen',ask:`Hoeveel orbitalen heeft het subniveau ${s}?`,big:s,res:`${s}: ${o} orbitalen`,licht:s,
+      stappen:[{titel:'Tel de orbitalen',hint:'mₗ loopt van −l tot +l. Dat zijn 2l + 1 waarden: één orbitaal per waarde.',type:'keuze',juist:String(o),
+        opties:keuzes(o,[2*o,l,K.nVan(s),o+2]),fout:k=>+k===2*o?`${k} is het aantal elektronen (2 per orbitaal), niet het aantal orbitalen.`:`${s} heeft l = ${l}, dus 2l + 1 = ${o} orbitalen.`}]};}
+  if(soort==='schil'){const n=rnd(2,4),j=2*n*n;
+    return {tag:'schil',ask:`Hoeveel elektronen passen er maximaal in schil n = ${n}?`,big:`n = ${n}`,res:`n = ${n}: ${j} elektronen`,
+      stappen:[{titel:'Reken het uit',hint:`Schil ${n} heeft ${n} subniveaus (${[...'spdf'].slice(0,n).map(x=>n+x).join(', ')}) en n² = ${n*n} orbitalen. Per orbitaal 2 elektronen.`,type:'keuze',juist:String(j),
+        opties:keuzes(j,[n*n,8,2*n,j+8]),fout:k=>+k===n*n?`${k} is het aantal orbitalen. Er passen 2 elektronen per orbitaal.`:+k===8?'8 hoort bij het octet, niet bij de maximale bezetting van een schil.':`Maximaal 2n² = ${j}.`}]};}
+  // set: mag het?
+  const n=rnd(1,4);let l=rnd(0,n-1),ml=rnd(-l,l),ms=kies([.5,-.5]);const fout=rnd(0,2);
+  if(fout===1)l=n+rnd(0,1);else if(fout===2){ml=(l+1)*kies([1,-1]);}
+  const reden=K.magSet(n,l,ml,ms);
+  const O={ok:'Toegestaan',l:'Niet toegestaan: l is te groot',ml:'Niet toegestaan: mₗ ligt buiten −l … +l',ms:'Niet toegestaan: mₛ klopt niet'};
+  const j=!reden?O.ok:l>n-1?O.l:O.ml;
+  return {tag:'mag het?',ask:'Kan een elektron deze vier kwantumgetallen hebben?',big:`(${n}, ${l}, ${ml>0?'+':''}${ml}, ${K.msTekst(ms)})`,res:`(${n}, ${l}, ${ml}, ${K.msTekst(ms)}): ${j.toLowerCase()}`,
+    stappen:[{titel:'Controleer de regels',hint:'l: 0 tot n − 1. mₗ: −l tot +l. mₛ: +½ of −½. De volgorde is (n, l, mₗ, mₛ).',type:'keuze',juist:j,opties:Object.values(O),
+      fout:()=>reden?`Hier geldt: ${reden}`:'Alle vier waarden liggen binnen de regels.'}]};
+}
+function vraagVolgorde(){
+  if(Math.random()<.6){const i=rnd(1,13),s=K.VOLGORDE[i],j=K.VOLGORDE[i+1],n=K.nVan(s),l=K.lVan(s);
+    return {tag:'vulvolgorde',ask:`Welk subniveau wordt gevuld direct na ${s}?`,big:`${s} → ?`,res:`na ${s}: ${j}`,licht:j,
+      stappen:[{titel:'Kies het volgende subniveau',hint:'Laagste n + l eerst. Bij gelijke n + l eerst de laagste n.',type:'keuze',juist:j,
+        opties:keuzes(j,[l<n-1?n+'spdf'[l+1]:(n+1)+'s',K.VOLGORDE[i+2],(n+1)+'spdf'[l],K.VOLGORDE[i-1]]),
+        fout:k=>`${k}: n + l = ${K.nVan(k)+K.lVan(k)}. ${j}: n + l = ${K.nVan(j)+K.lVan(j)}. ${K.nVan(k)+K.lVan(k)===K.nVan(j)+K.lVan(j)?`Gelijk, dus eerst de laagste n: ${j}.`:`De laagste n + l gaat eerst: ${j}.`}`}]};}
+  const paren=[['4s','3d'],['5s','4d'],['4p','5s'],['6s','4f'],['4f','5d'],['3d','4p'],['5p','6s'],['4d','5p']];
+  const [a,b]=kies(paren),j=a;
+  return {tag:'welke eerst?',ask:`Welk subniveau wordt eerst gevuld?`,big:`${a} of ${b}`,res:`${a} vóór ${b}`,licht:a,
+    stappen:[{titel:'Kies',hint:'Tel n + l. Het subniveau met de laagste n + l gaat eerst; bij gelijke n + l de laagste n.',type:'keuze',juist:j,opties:schud([a,b]),
+      fout:()=>`${a}: n + l = ${K.nVan(a)+K.lVan(a)}, ${b}: n + l = ${K.nVan(b)+K.lVan(b)}. ${K.nVan(a)+K.lVan(a)===K.nVan(b)+K.lVan(b)?`Gelijk; ${a} heeft de laagste n.`:`${a} heeft de laagste n + l.`}`}]};
+}
+function configStap(juist,{Z,lading=0,kernVraag=false}){
+  const kz=K.kern(juist);
+  return {titel:'Schrijf de configuratie',type:'config',juist,Z,lading,
+    hint:kernVraag&&kz?`Begin met [${K.EDELGAS[kz]}]. Daarna volgen: ${K.VOLGORDE.slice(K.VOLGORDE.indexOf([...K.configuratie(kz).keys()].at(-1))+1).slice(0,4).join(' → ')}.`
+      :`Vulvolgorde: ${K.VOLGORDE.slice(0,8).join(' → ')}. s: max 2, p: max 6, d: max 10.`,
+    voorbeeld:kernVraag?'[Ne] 3s2 3p1':'1s2 2s2 2p1'};
+}
+function vraagConfig(){
+  const Z=kies([...Array(36)].map((_,i)=>i+1).filter(z=>GEEN_UITZ(z)&&z>2)),c=K.configuratie(Z);
+  return {tag:'volledig',ask:`Schrijf de volledige elektronenconfiguratie van`,big:el(Z),Z,res:`${K.SYMBOOL[Z-1]}: ${N(c,false)}`,naC:c,
+    stappen:[{tussen:true,titel:'Tel de elektronen',hint:'Een neutraal atoom heeft evenveel elektronen als protonen. Het atoomnummer Z staat in het periodiek systeem.',type:'getal',juist:Z,
+      fout:v=>`Het atoomnummer van ${K.NAAM[Z-1]} is ${Z}. Neutraal: ${Z} elektronen.`},configStap(c,{Z})]};
+}
+function vraagEdelgas(){
+  const Z=kies([...Array(K.MAXZ)].map((_,i)=>i+1).filter(z=>z>10&&GEEN_UITZ(z)&&!K.EDELGAS[z])),c=K.configuratie(Z),kz=K.kern(c);
+  const eg=Object.keys(K.EDELGAS).map(Number),i=eg.indexOf(kz);
+  return {tag:'edelgasnotatie',ask:'Schrijf de configuratie in edelgasnotatie van',big:el(Z),Z,res:`${K.SYMBOOL[Z-1]}: ${N(c,true)}`,naC:c,
+    stappen:[{tussen:true,titel:'Kies de edelgaskern',hint:'De kern is het edelgas dat in het periodiek systeem vóór het element staat.',type:'keuze',juist:`[${K.EDELGAS[kz]}]`,
+      opties:keuzes(`[${K.EDELGAS[kz]}]`,[eg[i+1],eg[i-1],eg[i-2]].filter(Boolean).map(z=>`[${K.EDELGAS[z]}]`)),
+      fout:k=>{const z=+Object.keys(K.EDELGAS).find(x=>`[${K.EDELGAS[x]}]`===k);return z>Z?`${K.EDELGAS[z]} heeft meer elektronen (${z}) dan ${K.NAAM[Z-1]} (${Z}).`:`${K.EDELGAS[z]} kan, maar er is een groter edelgas vóór ${K.NAAM[Z-1]}.`;}},
+      configStap(c,{Z,kernVraag:true})]};
+}
+const HOK_Z=[5,6,7,8,9,14,15,16,17,21,22,23,25,26,27,28,32,33,34,35,40,43,51,52];
+function vraagHokjes(){
+  const Z=kies(HOK_Z),c=K.configuratie(Z),n=K.buitensteSchil(c).n;
+  // buitenste schil, plus een d-subniveau dat nog niet vol is
+  const subs=[...c.keys()].filter(s=>K.nVan(s)===n||(s[1]==='d'&&c.get(s)<10));
+  return {tag:'Hund',ask:`Zet de buitenste elektronen${subs.some(s=>s[1]==='d')?' (ook die in d)':''} in de hokjes van`,big:el(Z),Z,res:`${K.SYMBOOL[Z-1]}: ${K.ongepaard(c)} ongepaarde elektronen`,naC:c,
+    stappen:[{titel:'Vul de hokjes',type:'hokjes',subs,c,hint:`De configuratie is ${N(c,true)}. Regel van Hund: eerst één elektron in elk hokje van een subniveau, dan pas paren.`},
+      {titel:'Hoeveel ongepaarde elektronen?',type:'getal',juist:K.ongepaard(c),hint:'Tel de hokjes met maar één pijltje.',fout:()=>`Tel de hokjes met één pijltje: ${K.ongepaard(c)}.`}]};
+}
+const IONEN=[[11,1],[12,2],[13,3],[19,1],[20,2],[7,-3],[8,-2],[9,-1],[16,-2],[17,-1],[35,-1],[34,-2],[21,3],[22,2],[23,3],[24,3],[25,2],[26,2],[26,3],[27,2],[28,2],[29,1],[29,2],[30,2],[31,3],[47,1],[48,2],[50,2],[82,2],[53,-1]];
+function vraagIon(){
+  const [Z,q]=kies(IONEN),c=K.ionConfig(Z,q),nm=K.ionNaam(Z,q);
+  return {tag:q>0?'positief ion':'negatief ion',ask:'Schrijf de configuratie in edelgasnotatie van',big:`${nm} (${K.NAAM[Z-1]}-ion)`,Z,res:`${nm}: ${N(c,true)}`,naC:c,q,
+    stappen:[{tussen:true,titel:'Tel de elektronen',hint:`${K.NAAM[Z-1]} heeft ${Z} protonen. Een ${q>0?'positief ion heeft elektronen afgestaan':'negatief ion heeft elektronen opgenomen'}.`,type:'getal',juist:Z-q,
+      fout:v=>v===Z+q?'Andersom: een positieve lading betekent minder elektronen dan protonen.':`${Z} protonen, lading ${K.ladingTekst(q)}: ${Z} ${q>0?'−':'+'} ${Math.abs(q)} = ${Z-q} elektronen.`},
+      {...configStap(c,{Z,lading:q,kernVraag:true}),hint:q>0?`Begin bij ${K.SYMBOOL[Z-1]}: ${N(K.configuratie(Z),true)}. Haal ${q} elektron${q>1?'en':''} weg: eerst uit de hoogste n.`:`Begin bij ${K.SYMBOOL[Z-1]}: ${N(K.configuratie(Z),true)}. Doe er ${-q} elektron${q<-1?'en':''} bij volgens de vulvolgorde.`}]};
+}
+const GEN={1:vraagKwantum,2:vraagVolgorde,3:vraagConfig,4:vraagEdelgas,5:vraagHokjes,6:vraagIon};
+function nieuweVraag(){
+  const lv=R.level===7?rnd(1,6):R.level;
+  let q;do{q=GEN[lv]();}while(R.res.some(r=>r.t===q.res)&&Math.random()<.9);
+  Q={...q,lv,stap:0,fout:false,hok:{}};
+  if(R.support==='none')Q.stappen=Q.stappen.filter(s=>!s.tussen);
+  if(Q.stappen.some(s=>s.type==='hokjes'))Q.stappen.find(s=>s.type==='hokjes').subs.forEach(s=>Q.hok[s]=Array(K.orbitalen(s)).fill(0));
+  beeldVraag(false);render();
+}
+function beeldVraag(klaar){
+  if(Q.lv<=2){teken({leeg:K.VOLGORDE.slice(0,14),licht:klaar?Q.licht:null});caption(Q.big,klaar?'Het subniveau is gemarkeerd.':'De subniveaus op volgorde van energie.');return;}
+  if(!klaar){const w=B.weergave;B.weergave='ps';teken({Z:Q.Z,c:K.configuratie(Q.Z)});B.weergave=w;
+    caption(esc(Q.big),'Het element staat gemarkeerd in het periodiek systeem.');return;}
+  const w=B.weergave;if(w==='ps')B.weergave='orbitalen';teken({c:Q.naC,Z:Q.Z});B.weergave=w;caption(esc(Q.big),N(Q.naC,true));
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
+  return `<p class="hand">${t}</p>`;
+}
+function stapHTML(st,i){
+  const af=Q.stap>i,nu=Q.stap===i;
+  let inv='';
+  if(st.type==='keuze')inv=`<div class="choices">${st.opties.map(o=>`<button type="button" class="choice ${af&&o===st.juist?'ok':''}" data-k="${esc(o)}" ${af?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  else if(st.type==='getal')inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Aantal</label><input id="in${i}" inputmode="numeric" autocomplete="off" ${af?`disabled value="${st.juist}"`:''}><button class="btn" ${af?'disabled':''}>Controleer</button></form>`;
+  else if(st.type==='config')inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Configuratie, bijvoorbeeld <code>${st.voorbeeld}</code></label><input id="in${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${af?`disabled value="${esc(N(st.juist,st.voorbeeld.startsWith('[')))}"`:''}><button class="btn" ${af?'disabled':''}>Controleer</button></form><div class="preview" id="pv${i}" aria-live="polite"></div>`;
+  else if(st.type==='hokjes')inv=`<p class="small">Klik op een hokje: leeg → ↑ → ↑↓ → leeg.${R.support==='full'?` Zet ${st.subs.map(s=>`${st.c.get(s)} in ${s}`).join(' en ')}.`:` Zet ${st.subs.reduce((a,s)=>a+st.c.get(s),0)} elektronen.`}</p>
+    ${st.subs.slice().reverse().map(s=>`<div class="hokrij"><span class="sn">${s}</span><span class="hokken">${Q.hok[s].map((v,h)=>`<button type="button" class="hok" data-hok="${s},${h}" aria-label="${s}, hokje ${h+1}: ${['leeg','één elektron','twee elektronen'][v]}" ${af?'disabled':''}>${['','↑','↑↓'][v]}</button>`).join('')}</span></div>`).join('')}
+    <div class="actions"><button type="button" class="btn" id="hcheck" ${af?'disabled':''}>Controleer</button></div>`;
+  return `<section class="card step ${af?'done':''}"><h3><span class="num">${i+1}</span>${st.titel}</h3>${nu?hint(st.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div>${i===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${Q.stappen.slice(0,Q.stap+1).map(stapHTML).join('')}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  const i=Q.stap,st=Q.stappen[i];if(!st)return;
+  if(st.type==='keuze')$('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{
+    if(b.dataset.k===st.juist){b.classList.add('ok');goed(i,'');}else{b.classList.add('no');b.disabled=true;fout(i,st.fout(b.dataset.k));}});
+  const f=$(`[data-f="${i}"]`);
+  if(f){const inp=f.querySelector('input');inp.focus();
+    if(st.type==='config')inp.oninput=()=>{const r=K.lees(inp.value);$('#pv'+i).textContent=r.c?N(new Map(K.VOLGORDE.filter(s=>r.c.get(s)).map(s=>[s,r.c.get(s)])),false):'';};
+    f.onsubmit=e=>{e.preventDefault();const t=inp.value.trim(),fb=$('#fb'+i);
+      if(!t){fb.className='fb hint';fb.textContent=st.type==='getal'?'Vul een getal in.':'Vul een configuratie in.';return;}
+      if(st.type==='getal'){const v=Number(t.replace(',','.'));if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
+        v===st.juist?goed(i,''):fout(i,st.fout(v));return;}
+      const r=K.lees(t);if(r.fout){fb.className='fb hint';fb.innerHTML=esc(r.fout);return;}
+      const d=K.diagnose(r.c,st.juist,{Z:st.Z,lading:st.lading});d?fout(i,esc(d)):goed(i,'');};}
+  if(st.type==='hokjes'){
+    $('#left').querySelectorAll('[data-hok]').forEach(b=>b.onclick=()=>{const [s,h]=b.dataset.hok.split(',');Q.hok[s][+h]=(Q.hok[s][+h]+1)%3;
+      const v=Q.hok[s][+h];b.textContent=['','↑','↑↓'][v];b.setAttribute('aria-label',`${s}, hokje ${+h+1}: ${['leeg','één elektron','twee elektronen'][v]}`);});
+    $('#hcheck').onclick=()=>{
+      const tot=st.subs.reduce((a,s)=>a+Q.hok[s].reduce((x,y)=>x+y,0),0),nodig=st.subs.reduce((a,s)=>a+st.c.get(s),0);
+      if(tot!==nodig)return fout(i,`Je zette ${tot} elektronen. Buiten de kern zitten er ${nodig}.`);
+      for(const s of st.subs){const r=K.controleerHokjes(s,Q.hok[s],st.c.get(s));
+        if(r.soort==='aantal')return fout(i,`De verdeling over de subniveaus klopt niet. In ${s} horen ${st.c.get(s)} elektronen (${N(st.c,true)}).`);
+        if(r.soort==='hund')return fout(i,`Regel van Hund: in ${s} heb je een paar gemaakt terwijl er nog een leeg hokje is. Zet eerst in elk hokje één elektron.`);}
+      goed(i,'');};
+  }
+}
+function fout(i,t){Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${t} Probeer het nog eens.`;}
+function goed(i,t){
+  Q.stap=i+1;const laatste=Q.stap>=Q.stappen.length;
+  if(!laatste){renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b>';[...$('#left').querySelectorAll('.step')].at(-1)?.querySelector('input:not(:disabled),.choice:not(:disabled),.hok')?.focus();return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);beeldVraag(true);renderVraag();
+  const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(Q.res)}.`;
+  const eind=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${eind?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ============================================================
+   UITLEG: STAP VOOR STAP
+   ============================================================ */
+const WALK=[
+  {t:'Schillen: n',p:'Elektronen zitten in <b>schillen</b> rond de kern. Het <b>hoofdkwantumgetal n</b> (1, 2, 3 …) zegt welke schil. Hoe groter n, hoe verder van de kern en hoe hoger de energie. In schil n passen maximaal 2n² elektronen.',b:{Z:11,w:'schillen'}},
+  {t:'Subniveaus: l',p:'Elke schil bestaat uit <b>subniveaus</b>. Het <b>nevenkwantumgetal l</b> (<span class="en">angular momentum quantum number</span>) loopt van 0 tot n − 1. l = 0, 1, 2, 3 heet s, p, d, f. Schil 1 heeft alleen 1s; schil 3 heeft 3s, 3p en 3d.',b:{leeg:['1s','2s','2p','3s','3p','3d']}},
+  {t:'Orbitalen: mₗ',p:'Een subniveau bestaat uit <b>orbitalen</b>: gebieden waar het elektron met grote kans zit. Het <b>magnetisch kwantumgetal mₗ</b> loopt van −l tot +l. Een s-subniveau heeft dus 1 orbitaal, p heeft 3, d heeft 5 en f heeft 7. Elk hokje in het beeld is één orbitaal.',b:{leeg:['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f']}},
+  {t:'Spin en Pauli',p:'Elk elektron heeft een <b>spin</b>: mₛ = +½ (↑) of −½ (↓). <b>Uitsluitingsprincipe van Pauli</b>: geen twee elektronen in een atoom hebben dezelfde vier kwantumgetallen. Per orbitaal passen dus maximaal twee elektronen, met tegengestelde spin.',b:{Z:2,w:'orbitalen',kern:false}},
+  {t:'De vulvolgorde',p:'Elektronen komen eerst in het subniveau met de laagste energie (<b>opbouwprincipe</b>). Vuistregel: laagste n + l eerst; bij gelijke n + l eerst de laagste n. Zo komt 4s (4 + 0) vóór 3d (3 + 2). Bij calcium is 4s vol en 3d nog leeg.',b:{Z:20,w:'orbitalen',kern:true,volgende:'3d',licht:'4s'}},
+  {t:'Regel van Hund',p:'Orbitalen in hetzelfde subniveau hebben dezelfde energie. <b>Regel van Hund</b>: de elektronen gaan eerst alleen in elk hokje zitten, met dezelfde spin. Pas daarna vormen ze paren. Stikstof heeft daarom drie ongepaarde elektronen in 2p.',b:{Z:7,w:'orbitalen',kern:false,licht:'2p'}},
+  {t:'Edelgasnotatie',p:'De binnenste elektronen hebben dezelfde configuratie als het vorige edelgas. Schrijf die kort als <b>[Ne]</b>. Chloor: [Ne] 3s² 3p⁵. De elektronen buiten de kern zijn de <b>valentie-elektronen</b>; die bepalen het chemisch gedrag.',b:{Z:17,w:'orbitalen',kern:true}},
+  {t:'Blokken in het periodiek systeem',p:'Het periodiek systeem volgt de vulvolgorde. Het <b>s-blok</b> (groep 1–2), <b>p-blok</b> (groep 13–18), <b>d-blok</b> (groep 3–12) en <b>f-blok</b> laten zien welk subniveau als laatste vult. Elementen in dezelfde groep hebben dezelfde buitenste configuratie.',b:{Z:26,w:'ps'}},
+  {t:'Uitzonderingen: Cr en Cu',p:'Een half vol of vol d-subniveau is extra stabiel. Chroom is daarom [Ar] 4s¹ 3d⁵ en niet [Ar] 4s² 3d⁴. Koper is [Ar] 4s¹ 3d¹⁰. Zulke uitzonderingen zijn gemeten; je kunt ze niet altijd voorspellen.',b:{Z:24,w:'orbitalen',kern:true,licht:'3d'}},
+  {t:'Ionen',p:'Een positief ion verliest eerst de elektronen met de <b>hoogste n</b>. Bij ijzer gaan dus eerst de 4s-elektronen weg: Fe²⁺ is [Ar] 3d⁶, niet [Ar] 4s² 3d⁴. Een negatief ion neemt elektronen op volgens de vulvolgorde: Cl⁻ is [Ar].',b:{Z:26,q:2,w:'orbitalen',kern:true,licht:'3d'}},
+];
+let W=0,speel=null;
+function toonStap(){
+  const b=WALK[W].b;
+  if(b.leeg){teken({leeg:b.leeg});}
+  else{const w=B.weergave,ik=B.inklap;B.weergave=b.w;if(b.kern!==undefined)B.inklap=b.kern;
+    const c=K.ionConfig(b.Z,b.q||0);teken({c,Z:b.Z,q:b.q||0,volgende:b.volgende,licht:b.licht});B.weergave=w;B.inklap=ik;}
+  caption(`${W+1}. ${WALK[W].t}`,b.leeg?'Subniveaus op volgorde van energie.':`${esc(K.ionNaam(b.Z,b.q||0))}: ${N(K.ionConfig(b.Z,b.q||0),true)}`);
+}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+  <section class="card"><h2>De vier kwantumgetallen</h2>
+    <table class="uitleg-tabel"><thead><tr><th>Getal</th><th>Waarden</th><th>Zegt iets over</th></tr></thead><tbody>
+      <tr><td><b>n</b></td><td>1, 2, 3 …</td><td>schil: afstand tot de kern en energie</td></tr>
+      <tr><td><b>l</b></td><td>0 … n − 1 (s, p, d, f)</td><td>soort subniveau: vorm van de orbitaal</td></tr>
+      <tr><td><b>mₗ</b></td><td>−l … +l</td><td>welke orbitaal: richting in de ruimte</td></tr>
+      <tr><td><b>mₛ</b></td><td>+½ of −½</td><td>spin van het elektron</td></tr></tbody></table></section>
+  <section class="card"><h2>Vulvolgorde</h2><p>${K.VOLGORDE.slice(0,15).join(' → ')}</p>
+    <p class="small">Maximaal per subniveau: s 2 · p 6 · d 10 · f 14.</p></section>`;
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();return;}
+    if(W===WALK.length-1)W=0;volgende();};
+}
+function ga(i,houd){if(!houd){clearTimeout(speel);speel=null;}W=i;renderUitleg();toonStap();}
+function volgende(){ga(W,true);speel=setTimeout(()=>{if(W<WALK.length-1){W++;volgende();}else{speel=null;renderUitleg();}},7000);renderUitleg();}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- start ---------- */
+zetWeergaveKnoppen();$('#cKern').setAttribute('aria-pressed',String(B.inklap));
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

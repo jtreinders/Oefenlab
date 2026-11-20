@@ -71,7 +71,8 @@ window.VAKKEN = [
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
-    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" }
+    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
+    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -627,6 +628,15 @@ window.ONDERDELEN = [
     tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
     bestand: "hoger-onderwijs/stereolab/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "atoombouw",
+    titel: "Orbitallab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Bouw atomen en ionen op, elektron voor elektron. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/orbitallab.jpg",
+    bestand: "hoger-onderwijs/orbitallab/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
