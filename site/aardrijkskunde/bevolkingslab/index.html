@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevolkingslab · Oefenlab</title>
+<meta name="description" content="Onderzoek met een bevolkingspiramide hoe geboorte, sterfte en migratie de bevolking veranderen.">
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/bevolkingslab/index.html">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/animatie-bediening.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Bevolkingslab <small>Hoe verandert een bevolking?</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-practice" role="tab" aria-selected="false" aria-controls="practice" tabindex="-1">Oefenen</button>
+      <button type="button" id="tab-free" role="tab" aria-selected="true" aria-controls="free">Vrij proberen</button>
+      <button type="button" id="tab-explain" role="tab" aria-selected="false" aria-controls="explain" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <div class="layout">
+      <div class="left">
+        <section id="free" role="tabpanel" aria-labelledby="tab-free">
+          <div class="pick">
+            <label for="scenario"><strong>Kies een fictief scenario</strong></label>
+            <select id="scenario"></select>
+            <p class="small" id="scenario-note"></p>
+          </div>
+          <section class="card controls">
+            <div class="panel-heading">
+              <h2>Verander de bevolking</h2>
+              <details class="help">
+                <summary aria-label="Hulp bij de instellingen">?</summary>
+                <p>Een instelling geldt voor ieder modeljaar vanaf 2025. Het jaar dat je bekijkt blijft staan, zodat je het effect meteen kunt vergelijken.</p>
+              </details>
+            </div>
+            <div id="settings"></div>
+            <details class="profiles"><summary>Bekijk leeftijdsprofielen</summary><div id="profiles"></div></details>
+          </section>
+          <section class="card prediction">
+            <h2>Doe een voorspelling</h2>
+            <label for="prediction">Wat verwacht je dat er met de bevolkingspiramide gebeurt?</label>
+            <textarea id="prediction" rows="2" placeholder="Ik verwacht dat …"></textarea>
+            <small>Optioneel. Je tekst blijft staan tijdens het onderzoek.</small>
+          </section>
+          <section class="card">
+            <h2>Vergelijk scenario’s</h2>
+            <p>Vergelijk je instellingen met een tweede scenario op dezelfde peildatum. Beide gebruiken dezelfde beginbevolking.</p>
+            <label for="compare">Vergelijk met</label>
+            <select id="compare"></select>
+            <div id="contrast" hidden></div>
+          </section>
+        </section>
+        <section id="practice" role="tabpanel" aria-labelledby="tab-practice" hidden></section>
+        <section id="explain" role="tabpanel" aria-labelledby="tab-explain" hidden>
+          <div class="card walk">
+            <div class="walk-count" id="lesson-count"></div>
+            <h2 id="lesson-title"></h2>
+            <div class="wdots" id="lesson-dots" aria-label="Uitlegstappen"></div>
+            <div class="wstep">
+              <p id="lesson-text"></p>
+              <p id="lesson-result" hidden></p>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="lesson-play">Speel voorbeeld af</button>
+              <button type="button" class="btn sec" id="lesson-prev">Vorige</button>
+              <button type="button" class="btn sec" id="lesson-next">Volgende</button>
+              <button type="button" class="btn sec" id="lesson-all">Speel alles af</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="viewer-card" aria-label="Bevolkingsgegevens">
+        <div id="viewer">
+          <div class="viewer-head">
+            <div><p class="eyebrow" id="view-label"></p><h2 id="view-title">Bevolkingspiramide</h2></div>
+            <div id="view-year"></div>
+          </div>
+          <div id="pyramid-view">
+            <div class="pyramid-legend"><span><i class="key men"></i>Mannen</span><span id="unit-label">Inwoners</span><span><i class="key women"></i>Vrouwen</span></div>
+            <div id="pyramid"></div>
+            <div id="mark-legend" class="mark-legend" hidden></div>
+          </div>
+          <p id="visual-note" class="visual-note" hidden></p>
+          <div id="free-view">
+            <div class="timeline">
+              <label for="year">Peildatum <strong id="date-label"></strong></label>
+              <input id="year" type="range" min="2025" max="2055" step="1" value="2025">
+              <div class="endpoints"><span>2025</span><span>2055</span></div>
+              <div class="actions">
+                <button type="button" class="btn" id="play">Start</button>
+                <button type="button" class="btn sec" id="prev" aria-label="−1 jaar, terug">−1 jaar</button>
+                <button type="button" class="btn sec" id="next" aria-label="+1 jaar, vooruit">+1 jaar</button>
+                <button type="button" class="btn sec" id="reset">Naar begin</button>
+              </div>
+              <div class="timeline-options">
+                <label for="speed">Snelheid <select id="speed"><option value="1500">Langzaam</option><option value="800" selected>Normaal</option><option value="400">Snel</option></select></label>
+                <label for="year-compare">Vergelijk jaar <select id="year-compare"><option value="">Geen</option></select></label>
+              </div>
+            </div>
+            <div class="inspect">
+              <div class="inspect-controls">
+                <label for="age-band">Leeftijdsgroep <select id="age-band"></select></label>
+                <label for="pyramid-unit">Eenheid <select id="pyramid-unit"><option value="count">Aantallen</option><option value="share">Percentages</option></select></label>
+              </div>
+              <div id="age-detail" class="age-detail"></div>
+              <p id="age-reference" class="small" hidden></p>
+              <button type="button" class="btn sec" id="track">Volg dit cohort</button>
+              <p id="cohort-detail" class="small" hidden></p>
+            </div>
+            <details class="data"><summary>Tabel bevolkingspiramide</summary><div id="data-table"></div></details>
+            <p class="sr-only" id="announce" role="status"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section id="trends" aria-labelledby="trends-title">
+      <div class="trend-heading"><h2 id="trends-title">Verandering door de tijd</h2><p id="trend-period"></p></div>
+      <div id="indicators" class="indicators"></div>
+      <div class="trend-grid">
+        <section class="card"><h3>Totale bevolking</h3><div id="population-chart"></div></section>
+        <section class="card">
+          <div class="panel-heading"><h3>Leeftijdsopbouw</h3><label for="age-unit" class="sr-only">Eenheid leeftijdsopbouw</label>
+            <select id="age-unit"><option value="share">Aandelen (%)</option><option value="count">Aantallen</option></select>
+          </div>
+          <div id="age-chart"></div><div id="age-values"></div>
+        </section>
+        <section class="card"><h3>Bevolkingsstromen</h3><div id="flow-chart"></div><div id="flow-values"></div></section>
+      </div>
+    </section>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p>Proefversie voor vmbo-TL en havo/vwo. Fictieve plaatsen, peildatum 1 januari, 2025–2055. De cijfers komen uit een vereenvoudigd model en zijn geen officiële prognoses.</p>
+      <p>Per leeftijd en geslacht berekent het model geboorte op basis van vrouwen van 15–49 jaar, daarna sterfte en begrensde emigratie. Overlevenden worden één jaar ouder. Geboorten (51,2% jongens) en immigranten worden aan het einde van de stap toegevoegd. De oudste groep is open. Het model rekent met hele personen en bewaakt de jaarbalans.</p>
+      <p>Gebruik het oefenleerpad voor aflezen, jaarbalansen, cohortveroudering en het toetsen van voorspellingen. Beheersing vraagt minimaal acht foutloos beantwoorde vragen per ronde van tien.</p>
+    </details>
+  </main>
+</div>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
