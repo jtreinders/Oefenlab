@@ -287,6 +287,13 @@ window.ONDERDELEN = [
     bestand: "wiskunde/statistieklab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Kanslab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen.",
+    bestand: "wiskunde/kanslab/index.html"
+  },
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenmachinehelpdesk fx-82NL+",
     schooltype: "geen", bouw: "geen",

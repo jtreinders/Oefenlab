@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanslab – experimenteer met kans en toeval</title>
+<meta name="description" content="Onderzoek toeval met kop of munt, dobbelstenen en het Galtonbord. Vergelijk relatieve frequenties met theoretische kansen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="kanslab.css">
+<script src="model.js" defer></script>
+<script src="vragen.js" defer></script>
+<script src="beeld.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<main class="wrap">
+  <header class="top">
+    <h1 class="logo">Kanslab <small>Toeval en kansverdelingen</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefen" role="tab" aria-controls="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <section id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></section>
+  <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij">
+    <div class="layout">
+      <div class="left">
+        <section class="card">
+          <div class="kop">
+            <h2>Vrij proberen</h2>
+            <details class="info">
+              <summary aria-label="Hulp bij het experiment"><span aria-hidden="true">?</span></summary>
+              <div><p>Voorspel wat er gebeurt als je iets verandert. Vergelijk daarna de meting met de verwachting. Met Herhaal proef trek je nieuwe uitkomsten met dezelfde instellingen. Bij het Galtonbord betekent L links en R rechts.</p></div>
+            </details>
+          </div>
+          <p>Hier zijn geen opgaven en geen score. Kies een experiment en vergelijk je voorspelling met wat je meet.</p>
+          <div class="pick">
+            <label class="picklabel" for="experiment">Kies een experiment</label>
+            <select id="experiment">
+              <option value="coin">Kop of munt</option>
+              <option value="dice">Dobbelstenen</option>
+              <option value="galton">Galtonbord</option>
+            </select>
+          </div>
+          <p id="intro"></p>
+          <details class="uitklap">
+            <summary>Noteer je voorspelling</summary>
+            <label for="prediction">Wat verwacht je te zien?</label>
+            <textarea id="prediction" rows="2"></textarea>
+          </details>
+        </section>
+        <section class="card" aria-labelledby="settings-title">
+          <h2 id="settings-title">Instellingen</h2>
+          <div id="controls" class="controls"></div>
+          <div class="actions" aria-label="Proef bedienen" role="group">
+            <button type="button" class="btn" id="run">Start</button>
+            <button type="button" class="btn sec" id="pause">Pauze</button>
+            <button type="button" class="btn sec" id="resume">Verder</button>
+            <button type="button" class="btn sec" id="reset">Opnieuw</button>
+            <button type="button" class="btn sec" id="again">Herhaal proef</button>
+          </div>
+          <p id="motion-note" class="small"></p>
+        </section>
+        <section class="card" aria-labelledby="results-title">
+          <h2 id="results-title">Resultaten</h2>
+          <p id="status" role="status"></p>
+          <div id="result-table"></div>
+          <details id="combinations" class="uitklap" hidden>
+            <summary>Waarom komt 7 vaker voor dan 2?</summary>
+            <div id="dice-combinations"></div>
+          </details>
+        </section>
+      </div>
+      <section class="viewer-card" aria-labelledby="viewer-title">
+        <div class="viewer-heading">
+          <h2 id="viewer-title">Kop of munt</h2>
+          <span id="counter"></span>
+        </div>
+        <div id="mechanism"></div>
+        <p id="last-result" class="caption"></p>
+        <div id="distribution"></div>
+      </section>
+    </div>
+  </section>
+  <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+  <details class="card docent uitklap">
+    <summary>Voor de docent</summary>
+    <p>Elke worp en elke keuze links of rechts wordt onafhankelijk gesimuleerd. Dobbelstenen hebben zes even waarschijnlijke zijden. Bij het Galtonbord geldt op elke rij dezelfde kans op rechts. De mechanische effecten van wrijving en botsingen spelen in dit model geen rol.</p>
+    <p>Een grote steekproef geeft doorgaans minder schommeling. Laat leerlingen reeksen met hetzelfde aantal herhalingen vergelijken om toevalsvariatie te zien. In Oefenen staan per schoolniveau drie rondes van tien vragen. Met acht foutloze vragen is een onderdeel beheerst.</p>
+  </details>
+</main>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
