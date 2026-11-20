@@ -237,5 +237,13 @@ export function afspelen(beeld, { stap, opnieuw, stapNaam, snelheid = true, rese
 }
 
 export function bijMaat(beeld, teken) {
-  new ResizeObserver(() => teken()).observe(beeld);
+  let gepland = 0;
+  new ResizeObserver(() => {
+    if (gepland) return;
+    // Een gewijzigde canvasmaat kan zelf de hoogte van het beeld veranderen.
+    gepland = requestAnimationFrame(() => {
+      gepland = 0;
+      teken();
+    });
+  }).observe(beeld);
 }

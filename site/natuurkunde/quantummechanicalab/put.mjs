@@ -11,7 +11,7 @@ export function put(voorbeeld = {}) {
   legenda(ui.bijschrift, ['━', 'Toestand n', kleuren.oranje], ['┄', 'Vergelijking', kleuren.blauw],
     ['○', 'Knoop', kleuren.inkt], ['●', 'Buik', kleuren.oranje]);
   const toon = uitlezing(ui.bijschrift, ['Energie n', 'Energie vergelijking', 'Interne knopen', 'Buiken']);
-  ui.bijschrift.append(element('p', '', 'De energie-as schaalt mee met E₆. Lees de waarden in eV om verschillende putbreedtes te vergelijken.'));
+  ui.bijschrift.append(element('p', '', 'De energie-as past zich aan als de hoogste lijn meer of minder ruimte nodig heeft. Lees de waarden in eV om verschillende putbreedtes te vergelijken.'));
   const p = { massa: 1, lengte: 1, n: 2, ander: 0, ...voorbeeld };
   ui.regelaars.append(
     schuif('Putbreedte L (nm)', .5, 3, .05, p.lengte, v => { p.lengte = v; teken(); }).label,
@@ -28,7 +28,10 @@ export function put(voorbeeld = {}) {
     const midden = tekenvlak(golven, 135), onder = tekenvlak(kansen, 136);
     if (!boven || !midden || !onder) return;
     const xAs = { xMin: 0, xMax: lengte, xNaam: 'Positie x (nm)' };
-    const e = assen(boven, { ...xAs, yMax: energie(6) * 1.1, yNaam: 'Energie (eV)', yStappen: 2 });
+    const vereist = energie(6) * 1.08;
+    const schaal = 10 ** Math.floor(Math.log10(vereist));
+    const bovengrens = [1, 2, 2.5, 5, 10].find(tik => tik * schaal >= vereist) * schaal;
+    const e = assen(boven, { ...xAs, yMax: bovengrens, yNaam: 'Energie (eV)', yStappen: 2 });
     lijn(e.ctx, e.l, e.t, e.l, e.b, kleuren.inkt, 3);
     lijn(e.ctx, e.r, e.t, e.r, e.b, kleuren.inkt, 3);
     for (let i = 1; i <= 6; i++) {
