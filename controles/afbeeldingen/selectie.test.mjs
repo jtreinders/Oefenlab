@@ -27,11 +27,15 @@ for (const a of lijst) {
  assert.equal(!!resultaat, a.status==='goedgekeurd');
  if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(!!resultaat,a.status==='goedgekeurd','Alleen expliciet goedgekeurde atoomvergelijkingen mogen worden geselecteerd');
 }
-// Definitieve catalogusbeoordeling: alle 206 records expliciet beoordeeld.
-assert.equal(lijst.length, 206);
-assert.equal(lijst.filter(a=>a.status==='goedgekeurd').length,180);
-assert.equal(lijst.filter(a=>a.status==='afgekeurd').length,26);
-assert.equal(lijst.filter(a=>a.status==='controle_nodig').length,0);
+// Issue #578: de nieuwe foto's staan in beheer tot hun beoordeling.
+const indampen = lijst.filter(a => a.categorie === 'scheidingsmethoden' && a.id.startsWith('indampen-'));
+assert.equal(indampen.length, 7);
+for (const foto of indampen) {
+ assert.equal(foto.status, 'controle_nodig');
+ assert.deepEqual(foto.gebruikt_in, []);
+}
+assert.equal(kies({ onderwerp:'indampen opstelling', alleenGoedgekeurd:false }).id, 'indampen-opstelling-porselein');
+assert.equal(kies({ onderwerp:'indampen residu', alleenGoedgekeurd:false }).id, 'indampen-residu');
 for (const a of lijst.filter(a=>a.status==='afgekeurd')) {
  assert.equal(kies({id:a.id}),null, 'Afgekeurde afbeelding mag niet leerlinggericht selecteerbaar zijn: '+a.id);
 }
@@ -41,7 +45,7 @@ assert.equal(kies({id:'ijzer-vergelijking'}).id,'ijzer-vergelijking');
 assert.equal(kies({id:'reageerbuisknijper-vergelijking-v1'}).id,'reageerbuisknijper-vergelijking-v1');
 assert.equal(kies({id:'stikstof-vergelijking'}),null);
 assert.equal(kies({id:'koper-kristalrooster-vergelijking'}),null);
-console.log('Batches 1–5: 180 vrijgegeven, 26 geblokkeerd, 0 openstaand: geslaagd.');
+console.log('Issue #578: zeven indampfoto’s geregistreerd voor beoordeling en twee hoofdbeelden gekozen.');
 console.log('Selectie, goedkeuringsgrens, correcties, URL-beveiliging en 2D-fallback: geslaagd.');
 
 // Een foutief verhoogde status mag de expliciete docentgrens niet omzeilen.

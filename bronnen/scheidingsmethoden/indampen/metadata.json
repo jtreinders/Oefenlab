@@ -1,0 +1,41 @@
+{
+  "categorie": "scheidingsmethoden/indampen",
+  "bron": "door gebruiker aangeleverde eigen fotos",
+  "fotos": [
+    {
+      "bestand": "indampen-foutvoorbeeld-voor.jpeg",
+      "rol": "foutvoorbeeld: brander kan achter driepoot haken",
+      "originele_bestandsnaam": "IMG_8952.jpeg"
+    },
+    {
+      "bestand": "indampen-foutvoorbeeld-schuin.jpeg",
+      "rol": "foutvoorbeeld: brander kan achter driepoot haken",
+      "originele_bestandsnaam": "IMG_8953(1).jpeg"
+    },
+    {
+      "bestand": "indampen-residu-alternatief.jpeg",
+      "rol": "opstelling of residu; zie foto",
+      "originele_bestandsnaam": "IMG_8954.jpeg"
+    },
+    {
+      "bestand": "indampen-residu.jpeg",
+      "rol": "opstelling of residu; zie foto",
+      "originele_bestandsnaam": "IMG_8955.jpeg"
+    },
+    {
+      "bestand": "indampen-opstelling-metaal-alternatief.jpeg",
+      "rol": "opstelling of residu; zie foto",
+      "originele_bestandsnaam": "IMG_8956.jpeg"
+    },
+    {
+      "bestand": "indampen-opstelling-metaal.jpeg",
+      "rol": "opstelling of residu; zie foto",
+      "originele_bestandsnaam": "IMG_8957.jpeg"
+    },
+    {
+      "bestand": "indampen-opstelling-porselein.jpeg",
+      "rol": "opstelling of residu; zie foto",
+      "originele_bestandsnaam": "IMG_8958.jpeg"
+    }
+  ]
+}
