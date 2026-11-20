@@ -26,6 +26,12 @@ module.exports=async function foundation({browser,base,engine}){
       };
       for(const id of foundationIds){
         await page.goto(base+'/wiskunde/rekenlab/');
+        // Laat de worker zijn eerste herstel afronden vóór deze test opslag wist.
+        await page.waitForFunction(()=>{
+          const session=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;
+          const view=session?.status==='active'?'exercise':session?'result':'setup';
+          return !document.getElementById('start').disabled&&!document.getElementById(view).hidden;
+        });
         await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('rekenlab')).forEach(k=>localStorage.removeItem(k)));
         await page.reload();
         await page.waitForFunction(()=>!document.getElementById('start').disabled);

@@ -12,6 +12,7 @@ async function main(){
  const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const python=`import http.server,functools
 class Host(http.server.SimpleHTTPRequestHandler):
+ protocol_version = "HTTP/1.1"
  def do_GET(self):
   if self.path=='/favicon.ico':
    self.send_response(204); self.end_headers(); return

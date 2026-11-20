@@ -18,6 +18,11 @@ module.exports=async function fractions({browser,base,engine}){
    const progress=i=>page.locator('#progress').filter({hasText:`Opgave ${i} van 10`});
    const start=async(id,module)=>{
     await page.goto(base+'/wiskunde/rekenlab/');
+    await page.waitForFunction(()=>{
+     const session=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;
+     const view=session?.status==='active'?'exercise':session?'result':'setup';
+     return !document.getElementById('start').disabled&&!document.getElementById(view).hidden;
+    });
     await page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('rekenlab')).forEach(key=>localStorage.removeItem(key)));
     await page.reload();
     await page.waitForFunction(()=>!document.getElementById('start').disabled);
