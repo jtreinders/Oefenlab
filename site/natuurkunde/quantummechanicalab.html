@@ -1,40 +1,69 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quantummechanicalab — dubbelespleetexperiment | Oefenlab</title>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantummechanicalab | Oefenlab</title>
+<meta name="description" content="Onderzoek interferentie, golfpakketten, tunneling, energieniveaus en orbitalen in zes interactieve simulaties.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../gedeeld/lab.css">
-<style>
-:root{font-family:system-ui,Arial,sans-serif;color-scheme:light}body{margin:0;background:#f4f7fa;color:#15283a}header,main,footer{max-width:1150px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:#155e75}h1{margin:.3rem 0}h2{font-size:1.1rem}main{display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:16px}.panel{background:white;border:1px solid #d6e1e9;border-radius:12px;padding:16px;min-width:0}.control{margin:16px 0}.control label{display:flex;justify-content:space-between;gap:10px;font-weight:600}.control input{width:100%;accent-color:#155e75}.buttons{display:flex;flex-wrap:wrap;gap:8px}button,select{font:inherit;padding:9px 12px;border:1px solid #a5b8c6;border-radius:8px;background:white;color:#123;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d19d25;outline-offset:2px}button.primary{background:#155e75;color:white}.note{background:#eef5f8;border-left:4px solid #155e75;padding:10px;font-size:.92rem;line-height:1.5}canvas{display:block;width:100%;height:auto;background:#081c2b;border-radius:8px}#graph{background:#fff;border:1px solid #e2e8ef}.stats{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs button[aria-selected=true]{background:#155e75;color:white}.hidden{display:none}p,li{line-height:1.55}@media(max-width:750px){main{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><header><div><a href="../index.html">← Oefenlab</a><h1>Quantummechanicalab</h1><p>Dubbelespleetexperiment — van losse detecties tot interferentie</p></div><span>Proefversie · vwo bovenbouw</span></header>
-<main><section class="panel"><nav class="tabs" aria-label="Werkvormen"><button data-tab="vrij" aria-selected="true">Vrij proberen</button><button data-tab="oefenen" aria-selected="false">Oefenen</button><button data-tab="uitleg" aria-selected="false">Uitleg</button></nav>
-<div id="controls"><div class="control"><label for="lambda">Golflengte (nm) <output id="lambdaVal">500</output></label><input id="lambda" type="range" min="350" max="750" step="10" value="500"></div>
-<div class="control"><label for="distance">Afstand tussen spleten (mm) <output id="distanceVal">0,50</output></label><input id="distance" type="range" min="20" max="100" step="5" value="50"></div>
-<div class="control"><label for="screenDistance">Afstand tot scherm (m) <output id="screenDistanceVal">2,0</output></label><input id="screenDistance" type="range" min="10" max="40" step="2" value="20"></div>
-<div class="control"><label for="width">Spleetbreedte (mm) <output id="widthVal">0,10</output></label><input id="width" type="range" min="2" max="18" step="1" value="10"></div>
-<div class="control"><label for="mode">Opstelling</label><select id="mode"><option value="two">Twee spleten, coherent</option><option value="one">Eén spleet</option><option value="which">Twee spleten, padinformatie (ideaal model)</option></select></div>
-<div class="control"><label for="rate">Detecties per seconde <output id="rateVal">100</output></label><input id="rate" type="range" min="10" max="500" step="10" value="100"></div>
-<div class="buttons"><button class="primary" id="start">Start</button><button id="step">+100 detecties</button><button id="reset">Wis detecties</button></div>
-<p class="note">De stippen zijn afzonderlijke detecties, geen deeltjesbanen. De grafiek toont een berekende kansverdeling. De schaal van het scherm is −15 tot +15 mm.</p></div>
-<div id="oefenen" class="hidden"><h2>Onderzoeksvraag</h2><p>Voorspel wat er met de afstand tussen de interferentiemaxima gebeurt als je de golflengte verdubbelt (als dat binnen de ingestelde grenzen mogelijk is).</p><label for="prediction">Mijn voorspelling</label><select id="prediction"><option value="">Kies een antwoord</option><option value="larger">De afstand wordt groter</option><option value="smaller">De afstand wordt kleiner</option><option value="same">De afstand blijft gelijk</option></select><button id="check">Controleer</button><p id="feedback" role="status" aria-live="polite"></p><p>Vergelijk ook één spleet met twee spleten en schakel daarna padinformatie in. Welke patronen verdwijnen?</p></div>
-<div id="uitleg" class="hidden"><h2>Wat zie je?</h2><p>Bij twee coherente spleten tellen de waarschijnlijkheidsamplitudes op. Daardoor ontstaan maxima en minima in de detectiekans. Losse detecties vormen na veel herhalingen samen het interferentiepatroon.</p><p>Voor kleine hoeken geldt bij benadering: Δy = λL/d. Hierin is λ de golflengte, L de schermafstand en d de spleetafstand.</p><p>Een spleet met eindige breedte geeft een omhullende met minima. Als in dit vereenvoudigde model perfecte informatie beschikbaar is over de gevolgde spleet, verdwijnt de interferentieterm; het diffractieprofiel blijft.</p><p><strong>Modelgrenzen:</strong> dit is een ideale Fraunhofer-benadering met monochromatische, coherente golven, identieke spleten en een vlak scherm. De simulator berekent geen individuele quantumtrajecten, geen detectorinteractie en geen tijdsafhankelijke Schrödingervergelijking. 'Padinformatie' is een ideaal model van volledige decoherentie, geen simulatie van een meetapparaat.</p></div></section>
-<section class="panel"><h2>Detectiescherm</h2><canvas id="screen" width="760" height="300" role="img" aria-label="Detecties op een scherm: stippen bouwen een interferentiepatroon op"></canvas><div class="stats"><span>Detecties: <strong id="count">0</strong></span><span>Verwachte maxima-afstand: <strong id="spacing">2,00 mm</strong></span></div><h2>Kansverdeling en gemeten histogram</h2><canvas id="graph" width="760" height="260" role="img" aria-label="Berekende kansdichtheid en histogram van gemeten detecties"></canvas><p id="description" aria-live="polite"></p></section></main><footer><p>Oefenlab · Didactische simulatie, geen meetinstrument. Getoonde resultaten zijn steekproeven uit de berekende kansverdeling.</p></footer>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), screen=$('screen'), graph=$('graph'),ctx=screen.getContext('2d'),gx=graph.getContext('2d');
-const controls=['lambda','distance','screenDistance','width','mode','rate'], values={lambda:()=>+$('lambda').value*1e-9,d:()=>+$('distance').value/100*1e-3,L:()=>+$('screenDistance').value/10,a:()=>+$('width').value/100*1e-3};
-let hits=[],running=false,last=0,carry=0,probs=[],cdf=[],maxP=1;const bins=75,limit=.015;
-function sinc(x){return Math.abs(x)<1e-9?1:Math.sin(x)/x}
-function probability(y){const lambda=values.lambda(),L=values.L(),a=values.a(),d=values.d(),theta=Math.atan2(y,L),u=Math.PI*a*Math.sin(theta)/lambda,v=Math.PI*d*Math.sin(theta)/lambda,env=sinc(u)**2;return env*($('mode').value==='two'?Math.cos(v)**2:1)}
-function prepare(){probs=[];cdf=[];let total=0;for(let i=0;i<760;i++){let p=probability((i+.5)/760*2*limit-limit);probs.push(p);total+=p;cdf.push(total)}maxP=Math.max(...probs);cdf=cdf.map(v=>v/total);$('spacing').textContent=(values.lambda()*values.L()/values.d()*1000).toFixed(2).replace('.',',')+' mm'}
-function sample(){let r=Math.random(),lo=0,hi=cdf.length-1;while(lo<hi){const m=(lo+hi)>>1;if(cdf[m]<r)lo=m+1;else hi=m}return (lo+Math.random())/760}
-function add(n){for(let i=0;i<n;i++)hits.push({x:sample(),y:Math.random()});$('count').textContent=hits.length.toLocaleString('nl-NL');draw()}
-function draw(){ctx.fillStyle='#081c2b';ctx.fillRect(0,0,760,300);ctx.strokeStyle='#345267';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(380,0);ctx.lineTo(380,300);ctx.stroke();for(const h of hits){ctx.fillStyle='rgba(114,219,247,.64)';ctx.fillRect(h.x*760,h.y*300,2,2)}
-gx.clearRect(0,0,760,260);gx.fillStyle='#fff';gx.fillRect(0,0,760,260);gx.strokeStyle='#d7e2e8';gx.beginPath();gx.moveTo(30,12);gx.lineTo(30,230);gx.lineTo(750,230);gx.stroke();const counts=Array(bins).fill(0);for(const h of hits)counts[Math.min(bins-1,Math.floor(h.x*bins))]++;const histMax=Math.max(1,...counts);gx.fillStyle='rgba(33,134,167,.35)';counts.forEach((n,i)=>{const h=n/histMax*190;gx.fillRect(30+i*720/bins,230-h,720/bins-1,h)});gx.strokeStyle='#d35b34';gx.lineWidth=2;gx.beginPath();probs.forEach((p,i)=>{const x=30+i*720/759,y=230-p/maxP*190;if(i===0)gx.moveTo(x,y);else gx.lineTo(x,y)});gx.stroke();gx.fillStyle='#243c4b';gx.font='13px system-ui';gx.fillText('−15 mm',30,250);gx.fillText('0',386,250);gx.fillText('+15 mm',688,250);gx.fillStyle='#d35b34';gx.fillText('— berekend',45,25);gx.fillStyle='#2186a7';gx.fillText('■ detecties (relatief)',170,25)}
-function reset(){hits=[];$('count').textContent='0';prepare();draw();describe()}
-function describe(){$('description').textContent='Model: '+($('mode').value==='two'?'interferentie van twee coherente spleten':$('mode').value==='one'?'diffractie door één spleet':'twee spleten zonder interferentieterm')+'. De berekende curve en het histogram zijn afzonderlijk geschaald om de vorm te vergelijken.'}
-controls.forEach(id=>$(id).addEventListener('input',()=>{const formats={lambda:$('lambda').value,distance:(+$('distance').value/100).toFixed(2).replace('.',','),screenDistance:(+$('screenDistance').value/10).toFixed(1).replace('.',','),width:(+$('width').value/100).toFixed(2).replace('.',','),rate:$('rate').value};for(const [key,val] of Object.entries(formats))$(key+'Val').textContent=val;if(id!=='rate')reset()}));
-$('start').addEventListener('click',()=>{running=!running;$('start').textContent=running?'Pauze':'Start';last=0});
-$('step').addEventListener('click',()=>add(100));$('reset').addEventListener('click',reset);
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$('controls').classList.toggle('hidden',t!=='vrij');$('oefenen').classList.toggle('hidden',t!=='oefenen');$('uitleg').classList.toggle('hidden',t!=='uitleg')}));
-$('check').addEventListener('click',()=>{$('feedback').textContent=$('prediction').value==='larger'?'Juist. Volgens Δy = λL/d neemt de maxima-afstand toe met de golflengte.':$('prediction').value?'Niet juist. Kijk naar Δy = λL/d: wat gebeurt er als λ groter wordt?':'Kies eerst een voorspelling.'});
-function tick(t){if(running){if(last){carry+=Math.min((t-last)/1000,.1)*(+$('rate').value);const n=Math.min(1000,Math.floor(carry));if(n){carry-=n;add(n)}}last=t}else last=0;requestAnimationFrame(tick)}reset();requestAnimationFrame(tick);
-})();
-</script></body></html>
+<link rel="stylesheet" href="quantummechanicalab/stijl.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Quantummechanicalab <small>Golven, kansen en energieniveaus</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefenen" type="button" role="tab" aria-selected="false" aria-controls="oefenen" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" aria-selected="true" aria-controls="vrij">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" aria-selected="false" aria-controls="uitleg" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <nav class="pick module-nav" aria-label="Quantummechanica-onderdelen">
+    <button class="btn sec" id="vorig-onderdeel" type="button" aria-label="Vorig onderdeel">←</button>
+    <label for="onderdeel">Onderdeel
+      <select id="onderdeel">
+        <option value="spleten">Dubbelespleetexperiment</option>
+        <option value="golfpakket">Golfpakket en kansdichtheid</option>
+        <option value="tunneling">Quantumtunneling</option>
+        <option value="put">Deeltje in een potentiaalput</option>
+        <option value="orbitalen">Atomaire orbitalen</option>
+        <option value="quantumgetallen">Quantumgetallen en energieniveaus</option>
+      </select>
+    </label>
+    <button class="btn sec" id="volgend-onderdeel" type="button" aria-label="Volgend onderdeel">→</button>
+  </nav>
+  <div class="layout">
+    <main class="left">
+      <section id="oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden></section>
+      <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij">
+        <div class="card">
+          <div class="kop"><h2 id="module-titel">Dubbelespleetexperiment</h2>
+            <details class="info"><summary aria-label="Hulp bij vrij proberen">?</summary><p id="module-hulp"></p></details>
+          </div>
+          <p class="hand">Hier zijn geen opgaven en geen score. <span id="module-doel"></span></p>
+          <div id="regelaars"></div>
+        </div>
+      </section>
+      <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+    </main>
+    <aside class="viewer-card" aria-label="Simulatie" id="beeld"></aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent</summary>
+    <p id="modelgrenzen"></p>
+    <ul>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-3-double-slit-interference">OpenStax · Dubbelespleet</a> en <a href="https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction">enkelspleetdiffractie</a></li>
+      <li><a href="https://www.cond-mat.de/teaching/QM/JSim/wpack.html">cond-mat.de · Gaussisch golfpakket</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers">OpenStax · Rechthoekige barrière</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box">OpenStax · Deeltje in een doos</a> en <a href="https://openstax.org/books/university-physics-volume-3/pages/8-2-the-hydrogen-atom">waterstofatoom</a></li>
+      <li><a href="https://physics.nist.gov/cuu/Constants/">NIST · CODATA-constanten</a> en <a href="https://physics.nist.gov/PhysRefData/ASD/levels_form.html">Atomic Spectra Database</a> en <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm">gemeten heliumniveaus</a></li>
+    </ul>
+  </details>
+  <noscript><p class="card">Schakel JavaScript in om de simulaties en oefeningen te gebruiken.</p></noscript>
+</div>
+<script type="module" src="quantummechanicalab/app.mjs"></script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

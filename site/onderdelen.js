@@ -127,8 +127,9 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-    tekst: "Onderzoek het dubbelespleetexperiment: verander golflengte en spleetafstand en zie hoe afzonderlijke detecties een interferentiepatroon vormen.",
-    bestand: "natuurkunde/quantummechanicalab.html"
+    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    bestand: "natuurkunde/quantummechanicalab.html",
+    plaatje: "img/quantummechanicalab.jpg"
   },
 
   {

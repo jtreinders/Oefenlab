@@ -1,0 +1,97 @@
+import { gauss, putGolf } from './model.mjs';
+import { orbitaalGolf } from './orbitaalmodel.mjs';
+import { assen, bijMaat, canvas, kleuren, curve, lijn, tekenvlak, tekst } from './beeld.mjs';
+
+const labels = {
+  spleten: 'Histogram. De drie positiegebieden tellen 80, 20 en 10 detecties.',
+  golfpakket: 'Twee golflijnen. Bij de verticale streep is het reële deel nul en het imaginaire deel positief.',
+  tunneling: 'De kansen op één tijdstip zijn links 60%, in de barrière 25% en rechts 15%.',
+  put: 'Golffunctie met drie buiken en twee knopen tussen de wanden.',
+  orbitalen: 'Doorsnede door een p-orbitaal. Oranje en blauw liggen aan weerszijden van een witte lijn.',
+  quantumgetallen: 'Heliumniveaus bij 19,82 en 20,96 eV boven de grondtoestand.'
+};
+
+const panelen = new Map();
+
+export function oefenbeeld(onderdeel) {
+  if (panelen.has(onderdeel)) return panelen.get(onderdeel);
+  const node = canvas(labels[onderdeel]);
+  const teken = () => {
+    const vlak = tekenvlak(node, 150);
+    if (!vlak) return;
+    ({
+      spleten: () => balken(vlak, [80, 20, 10], ['−4 t/m −2', '−2 t/m 0', '0 t/m 2'], 'Detecties', 'Positiegebied (mm)', 80),
+      golfpakket: () => vrijPakket(vlak),
+      tunneling: () => balken(vlak, [60, 25, 15], ['Links', 'Barrière', 'Rechts'], 'Kans (%)', 'Gebied', 100),
+      put: () => put(vlak),
+      orbitalen: () => doorsnede(vlak),
+      quantumgetallen: () => helium(vlak)
+    })[onderdeel]();
+  };
+  // De oefenkaart kan opnieuw worden ingebouwd na een werkvormwissel.
+  const box = document.createElement('div');
+  box.className = 'q-stage q-oefenplot';
+  box.append(node);
+  bijMaat(box, teken);
+  panelen.set(onderdeel, box);
+  return box;
+}
+
+function balken(vlak, data, labels, yNaam, xNaam, yMax) {
+  const g = assen(vlak, { xMin: 0, xMax: 3, xStappen: 0, yMax, yNaam, xNaam });
+  g.ctx.fillStyle = kleuren.blauw;
+  data.forEach((hoog, i) => {
+    const x = g.x(i + .1), w = g.x(i + .9) - x;
+    g.ctx.fillRect(x, g.y(hoog), w, g.b - g.y(hoog));
+    tekst(g.ctx, labels[i], x + w / 2, g.b + 11, 'center');
+  });
+}
+
+function vrijPakket(vlak) {
+  const g = assen(vlak, { xMin: -2, xMax: 2, yMin: -.8, yMax: .8,
+    xNaam: 'Positie x (nm)', yNaam: 'Ψ (nm⁻¹ᐟ²)' });
+  const k = Math.PI, dx = .02;
+  const monsters = Array.from({ length: 201 }, (_, i) => gauss(-2 + i * dx, 0, {
+    sigma: .9, k, massa: 1
+  }));
+  curve(g, monsters.map(m => m.re), -2, dx, kleuren.blauw);
+  curve(g, monsters.map(m => m.im), -2, dx, kleuren.paars, { streep: [5, 3] });
+  lijn(g.ctx, g.x(.5), g.t, g.x(.5), g.b, kleuren.oranje);
+  tekst(g.ctx, 'Re Ψ (vol) · Im Ψ (streep)', g.r, 9, 'right');
+}
+
+function put(vlak) {
+  const g = assen(vlak, { xMin: 0, xMax: 2, yMin: -1.1, yMax: 1.1,
+    xNaam: 'Positie x (nm)', yNaam: 'Ψ (nm⁻¹ᐟ²)' });
+  const golf = Array.from({ length: 201 }, (_, i) => putGolf(i / 100, 3, 2));
+  lijn(g.ctx, g.l, g.t, g.l, g.b, kleuren.inkt);
+  lijn(g.ctx, g.r, g.t, g.r, g.b, kleuren.inkt);
+  curve(g, golf, 0, .01, kleuren.oranje);
+}
+
+function doorsnede(vlak) {
+  const { ctx, w, h } = vlak;
+  const golf = orbitaalGolf(2, 1, 2, 1);
+  const k = Math.min(w - 20, h - 20);
+  const begin = (w - k) / 2, verticaal = (h - k) / 2;
+  const stappen = 64, px = k / stappen;
+  for (let i = 0; i < stappen; i++) for (let j = 0; j < stappen; j++) {
+    const x = ((i + .5) / stappen - .5) * 16;
+    const z = (.5 - (j + .5) / stappen) * 16;
+    const psi = golf(x, 0, z);
+    ctx.fillStyle = psi > 0 ? kleuren.oranje : kleuren.blauw;
+    ctx.globalAlpha = Math.min(1, Math.abs(psi) * 13);
+    ctx.fillRect(begin + i * px, verticaal + j * px, px + .15, px + .15);
+  }
+  ctx.globalAlpha = 1;
+  tekst(ctx, 'xz-vlak', begin + k + 8, verticaal + 12);
+}
+
+function helium(vlak) {
+  const g = assen(vlak, { xMin: 0, xMax: 1, xStappen: 0, yMin: 19, yMax: 22, yStappen: 3,
+    xNaam: '', yNaam: 'Excitatie-energie (eV)' });
+  [[19.82, '1s2s ³S₁'], [20.96, '1s2p ³P₂']].forEach(([niveau, naam]) => {
+    lijn(g.ctx, g.l, g.y(niveau), g.r, g.y(niveau), kleuren.blauw, 2);
+    tekst(g.ctx, naam, (g.l + g.r) / 2, g.y(niveau) - 8, 'center');
+  });
+}
