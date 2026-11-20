@@ -32,6 +32,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=schoonmaaklab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -246,7 +247,7 @@ function renderOefen(){
       <span class="lvnum">${p.mastered?'✓':l.id}</span>
       <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser. Concentratie in g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>, zuren en basen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab</a>.</p></section>`;
+    <p class="small">Je voortgang blijft bewaard in deze browser. Concentratie in g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>, zuren en basen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab</a>. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
