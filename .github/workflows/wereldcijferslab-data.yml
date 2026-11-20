@@ -1,0 +1,103 @@
+name: Wereldcijferslab broncontrole
+
+on:
+  schedule:
+    - cron: '37 5 * * 1'
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'site/aardrijkskunde/wereldcijferslab/**'
+      - 'bronnen/wereldcijferslab/**'
+      - '.github/workflows/wereldcijferslab-data.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wereldcijferslab-data-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  controle:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Openbare bronnen ophalen
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 bronnen/wereldcijferslab/bijwerken.py
+      - name: Bronberekeningen, data en updateprocedure testen
+        run: |
+          node --test bronnen/wereldcijferslab/tests/core.test.mjs
+          python3 -B bronnen/wereldcijferslab/tests/update-test.py
+      - name: Gewijzigde momentopname herkennen
+        id: snapshot
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- site/aardrijkskunde/wereldcijferslab/momentopname.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gevalideerde momentopname bewaren
+        if: steps.snapshot.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wereldcijferslab-momentopname
+          path: site/aardrijkskunde/wereldcijferslab/momentopname.json
+          if-no-files-found: error
+          retention-days: 14
+
+  gegevens-pr:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.controle.outputs.changed == 'true'
+    needs: controle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: wereldcijferslab-momentopname
+          path: ${{ runner.temp }}/wereldcijferslab
+      - name: Afzonderlijke gegevens-PR openen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pending=$(gh pr list --base main --state open --limit 100 --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("data/wereldcijferslab-"))] | length')
+          if [ "$pending" -gt 0 ]; then
+            echo "Er staat al een bronupdate open. De nieuwere momentopname staat bij de runartefacten." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          branch="data/wereldcijferslab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          dataset=site/aardrijkskunde/wereldcijferslab/momentopname.json
+          git switch -c "$branch"
+          cp "$RUNNER_TEMP/wereldcijferslab/momentopname.json" "$dataset"
+          git add -- "$dataset"
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Actualiseer brongegevens Wereldcijferslab'
+          git push origin "HEAD:refs/heads/$branch"
+          if ! gh pr create --base main --head "$branch" \
+            --title 'Wereldcijferslab: brongegevens actualiseren' \
+            --body "Gevalideerde brondata. De aanvraag-URL, bronversie, ophaaldatum en controlesom staan bij elke gewijzigde reeks. Herkomst: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."; then
+            git push origin --delete "$branch" || true
+            echo "::error::Gegevens-PR aanmaken is mislukt. De gevalideerde momentopname blijft beschikbaar als runartefact."
+            exit 1
+          fi
