@@ -735,6 +735,15 @@ window.ONDERDELEN = [
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Wereldcijferslab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Hulpmiddel",
+    tekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    plaatje: "img/wereldcijferslab.jpg",
+    bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
   /* ================= Biologie ================= */
   {
     vak: "biologie", onderwerp: "spijsvertering",
