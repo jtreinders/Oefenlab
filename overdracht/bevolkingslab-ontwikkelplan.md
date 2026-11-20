@@ -1,6 +1,6 @@
 # Bevolkingslab — ontwikkelplan
 
-Bevolkingslab wordt een zelfstandig Aardrijkskundelab voor vmbo-TL en havo/vwo. Leerlingen lezen een bevolkingspiramide, voorspellen het effect van een verandering en toetsen hun voorspelling met een model. Dit plan werkt het idee Bevolkingslab uit de [actualisatie van het ideeënregister](https://github.com/jtreinders/Oefenlab/pull/590) uit. De eerste versie kan volledig met fictieve scenario’s worden ontwikkeld en getest.
+Bevolkingslab wordt een zelfstandig Aardrijkskundelab voor vmbo-TL en havo/vwo. Leerlingen lezen een bevolkingspiramide, voorspellen het effect van een verandering en toetsen hun voorspelling met een model. De eerste versie kan volledig met fictieve scenario’s worden ontwikkeld en getest. [Ideeënregister](https://github.com/jtreinders/Oefenlab/pull/590)
 
 ## Leerdoelen en werkvormen
 
@@ -18,7 +18,7 @@ Bevolkingslab wordt een zelfstandig Aardrijkskundelab voor vmbo-TL en havo/vwo. 
 ## Interactie en scenario’s
 
 - Toon horizontale balken per vijfjaarsgroep met een open oudste groep. Beide zijden gebruiken dezelfde schaal. Vermeld jaartal, eenheid, categorie en peildatum. Percentages gebruiken de totale bevolking van dat jaar als noemer. Toon aantallen en percentages ook in een tabel.
-- Selecteer een groep met muis, aanraken of toetsenbord. Toon de waarde en de ontwikkeling van dezelfde geboortecohort in de tijd. De getoonde groep schuift mee met de leeftijd. Toon instroom, uitstroom en overleving apart waar het model die uitsplitsing levert.
+- Selecteer een groep met muis, aanraken of toetsenbord. Toon de waarde en de ontwikkeling van hetzelfde geboortecohort in de tijd. De getoonde groep schuift mee met de leeftijd. Toon instroom, uitstroom en overleving apart waar het model die uitsplitsing levert.
 - Bied een jaarkeuze, vorige en volgende stap, afspelen, pauzeren en terug naar het basisjaar. Verken maximaal 30 modeljaren in gelijke stappen van één jaar. Een tijdgrafiek toont het totaal, natuurlijke groei en migratiesaldo. Verminderde beweging behoudt alle handmatige bediening.
 - Begin met een stabiele voorbeeldbevolking en drie varianten. Een geboortedaling versmalt eerst de basis. Een lagere sterfte bij ouderen vergroot oudere cohorten. Immigratie van jongvolwassenen verandert eerst hun leeftijdsvakken. Test iedere variant met een vaste beginsituatie en leg de bijbehorende aannames naast de bediening. In havo/vwo kan de leerling daarnaast twee factoren combineren en de invloed van emigratie apart onderzoeken.
 - Gebruik bij vergelijking hetzelfde startjaar, dezelfde horizon en gelijke grafiekschalen. Laat zien dat een stijgend aandeel ouderen zowel door een groter aantal ouderen als door een kleiner aantal jongeren kan ontstaan.
@@ -30,7 +30,7 @@ De rekenkern bewaart aantallen per eenjarige leeftijd en categorie. De grafiek g
 1. Bereken geboorten met leeftijdsgebonden vruchtbaarheid en de daarvoor relevante cohorten aan het begin van het modeljaar. Verdeel de geboorten over de categorieën volgens de expliciete scenario-invoer.
 2. Bereken sterfte per begincohort. Trek daarna emigratie af volgens het scenario, begrensd op het aantal overlevenden in dat cohort.
 3. Laat de overblijvende inwoners één jaar ouder worden. Voeg geboorten toe aan leeftijd 0 en plaats immigranten in de voor dat jaar ingestelde eindleeftijden. Volg deze vaste volgorde ook in de uitleg. De eerste versie boekt geboorte en immigratie aan het eind van het jaar.
-4. Geef aantallen per cohort en de geboekte stromen terug. Controleer elk jaar de balans `eindstand = beginstand + geboorten − sterfte + immigratie − emigratie`. Rond aantallen op een reproduceerbare manier af. Gebruik vaste beslisregels bij gelijke afrondingsresten en reconcileer de afgeronde cohortgegevens met de getoonde totalen.
+4. Geef aantallen per cohort en de geboekte stromen terug. Controleer elk jaar de balans `eindstand = beginstand + geboorten − sterfte + immigratie − emigratie`. Rond aantallen op een reproduceerbare manier af. Gebruik vaste beslisregels bij gelijke afrondingsresten en laat de getoonde totalen aansluiten op de afgeronde cohortgegevens.
 
 De modelstap gebruikt vaste invoer en is reproduceerbaar. Contact met de werkelijkheid loopt via gemeten gegevens en expliciete aannames. Voorbeelden tonen de invloed van een verandering over de gekozen horizon, met grenzen aan wat de simulatie over toekomstige bevolkingen kan zeggen.
 
@@ -55,7 +55,7 @@ De modelstap gebruikt vaste invoer en is reproduceerbaar. Contact met de werkeli
 | Model en grenswaarden | Exacte uitkomsten voor een kleine handmatig berekende bevolking. Jaarbalans klopt voor ieder jaar en scenario. Geen negatieve, verdwenen of dubbel geboekte inwoners. Dek nulbevolking, nulstromen, volledige sterfte, begrensde emigratie, afronding en de open oudste groep af. |
 | Leeftijd en scenario’s | Een cohort schuift jaarlijks één jaar door. Door geboortedaling verandert eerst de basis. Referentie- en testscenario delen precies dezelfde beginsituatie. Pauze, hervatten, terugstappen en reset geven de verwachte jaren en aantallen. |
 | Gegevens en didactiek | Bronwaarden zijn te herleiden tot peildatum en officiële bron. Gemeten en fictieve jaren zijn herkenbaar in grafiek, tabel en opdrachten. Ieder leerdoel heeft een oefenvraag, eigen antwoordcontrole en inhoudelijke feedback op beide niveaus. |
-| Browser en toegankelijkheid | Chromium en WebKit op 390, 768, 1024, 1280 en 1920 px. Schaal en labels blijven leesbaar. Selecties werken met toetsenbord en touch, focus blijft zichtbaar, de tabel geeft dezelfde waarden als SVG en verminderde beweging werkt. Axe en een handmatige toetsenbordcontrole slaan alle drie werkvormen aan. |
+| Browser en toegankelijkheid | Chromium en WebKit op 390, 768, 1024, 1280 en 1920 px. Schaal en labels blijven leesbaar. Selecties werken met toetsenbord en touch, focus blijft zichtbaar, de tabel geeft dezelfde waarden als SVG en verminderde beweging werkt. Controleer alle drie werkvormen met axe en handmatig met het toetsenbord. |
 | Integratie en snelheid | Dertig jaren en twee scenario’s blijven bedienbaar tijdens afspelen. Meet frameonderbrekingen bij de grootste ondersteunde dataset. Controleer ook console, lokale bronverzoeken, teruglink, opgeslagen voorkeuren, kaart en publicatiebestanden. |
 
 ## Ontwikkelfasen
