@@ -159,3 +159,25 @@ test('periodiek systeem: plaats en blok zijn consistent',()=>{
     if(p.rij!==8){assert.equal(K.groep(Z),p.kol);}else assert.equal(K.groep(Z),null);}
   assert.deepEqual([57,70].map(z=>K.plaats(z).rij),[8,8]);assert.deepEqual(K.plaats(71),{rij:6,kol:3});
 });
+
+test('doorsnede: het vlak bevat de lobben, nooit een knoopvlak',()=>{
+  const as=(l,n)=>O.snedeAs(l,O.REEEL[l].findIndex(o=>o.naam===n));
+  assert.equal(as(1,'x'),'y');assert.equal(as(1,'y'),'x');assert.equal(as(1,'z'),'y');
+  assert.equal(as(2,'xy'),'z');assert.equal(as(2,'xz'),'y');assert.equal(as(2,'yz'),'x');assert.equal(as(2,'x²−y²'),'z');assert.equal(as(2,'z²'),'y');
+  assert.equal(as(0,''),'y');
+});
+
+/* Tweede, onafhankelijke bron: figuur 3.29 van OpenStax Chemistry: Atoms First 2e (buitenste configuratie, afgelezen).
+   Alleen de d- en f-elementen; bij s- en p-elementen volgt de figuur de vulvolgorde. Bekende afwijking: Tc (zie onder). */
+const BOEK={Sc:'4s2 3d1',Ti:'4s2 3d2',V:'4s2 3d3',Cr:'4s1 3d5',Mn:'4s2 3d5',Fe:'4s2 3d6',Co:'4s2 3d7',Ni:'4s2 3d8',Cu:'4s1 3d10',Zn:'4s2 3d10',
+  Y:'5s2 4d1',Zr:'5s2 4d2',Nb:'5s1 4d4',Mo:'5s1 4d5',Tc:'5s1 4d6',Ru:'5s1 4d7',Rh:'5s1 4d8',Pd:'4d10',Ag:'5s1 4d10',Cd:'5s2 4d10',
+  La:'6s2 5d1',Ce:'6s2 4f1 5d1',Pr:'6s2 4f3',Nd:'6s2 4f4',Pm:'6s2 4f5',Sm:'6s2 4f6',Eu:'6s2 4f7',Gd:'6s2 4f7 5d1',Tb:'6s2 4f9',Dy:'6s2 4f10',Ho:'6s2 4f11',Er:'6s2 4f12',Tm:'6s2 4f13',Yb:'6s2 4f14',Lu:'6s2 4f14 5d1',
+  Hf:'6s2 4f14 5d2',Ta:'6s2 4f14 5d3',W:'6s2 4f14 5d4',Re:'6s2 4f14 5d5',Os:'6s2 4f14 5d6',Ir:'6s2 4f14 5d7',Pt:'6s1 4f14 5d9',Au:'6s1 4f14 5d10',Hg:'6s2 4f14 5d10'};
+test('tweede bron: figuur 3.29 van het boek (behalve Tc)',()=>{
+  const kernVan={4:'[Ar]',5:'[Kr]',6:'[Xe]'};
+  for(const [sym,t] of Object.entries(BOEK)){const Z=K.SYMBOOL.indexOf(sym)+1,boek=K.lees(kernVan[K.periode(Z)]+' '+t.replace(/4f\d+ ?/,'')).c;
+    // [Xe] bevat geen 4f; voeg de 4f uit het boek weer toe
+    const f=t.match(/4f(\d+)/);if(f)boek.set('4f',+f[1]);
+    if(sym==='Tc'){assert.ok(!K.gelijk(K.configuratie(Z),boek),'Tc: het boek wijkt af van NIST');continue;}
+    assert.ok(K.gelijk(K.configuratie(Z),boek),`${sym}: lab ${K.notatie(K.configuratie(Z),{kern:true})}, boek ${t}`);}
+});

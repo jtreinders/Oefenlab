@@ -65,3 +65,12 @@ export function trekPunt(n,l,i,rnd=Math.random){
   const r=trekR(n,l,rnd());
   return {x:x*r,y:y*r,z:z*r,teken:Math.sign(v*radiaal(n,l,r))||1};
 }
+
+/** Vlak voor de doorsnede: de as loodrecht op het vlak met de meeste kans (kleinste ⟨as²⟩ onder Y²). */
+export function snedeAs(l,i){
+  const m={x:0,y:0,z:0};const n=4000;
+  for(let j=0;j<n;j++){const z=1-2*(j+.5)/n,r=Math.sqrt(1-z*z),f=j*2.399963,x=r*Math.cos(f),y=r*Math.sin(f),w=hoek(l,i,x,y,z)**2;m.x+=w*x*x;m.y+=w*y*y;m.z+=w*z*z;}
+  // bij gelijke waarden: liefst het xz-vlak (z omhoog), dan yz, dan xy
+  return ['y','x','z'].reduce((b,a)=>m[a]<m[b]-1e-6*n?a:b,'y');
+}
+export const VLAK={x:'yz',y:'xz',z:'xy'};
