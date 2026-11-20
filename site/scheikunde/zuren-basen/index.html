@@ -34,6 +34,9 @@
 .uitleg td,.uitleg th{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:520px){.uitleg table{font-size:.84rem}.uitleg td,.uitleg th{padding:5px 4px}.phbalk{font-size:.62rem}}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+/* niveau 3TL/4TL en het symbool niet mengen */
+.nivwrap{display:inline-flex;align-items:center;gap:8px}.nivseg button{padding:.2em 1.1em}
+.nietmengenrij{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.nietmengenrij p{flex:1 1 220px;margin:0}.nietmengen{width:120px;flex:none}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -71,6 +74,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Zuren en basen: §1 pH en indicatoren, §2 eigenschappen van zuren (formules, oplossen, geleiding, elektrolyse, etsen), §3 eigenschappen van basen (formules, triviale namen, ammonia/ammoniak, concentratie en pH), §4 zuur-basereacties (stappenplan, vier reacties, toepassingen) en §5 titreren (stappenplan met "1 mL komt overeen met … mg"). De 17 leerdoelen staan ook in het Toetslab (bank <i>Zuren en basen</i>) en in <i>Zo leer je dit</i>.</p>
+    <p><b>Niveau 3TL.</b> Met de niveauknop (of de link <code>?niveau=3tl</code>) krijgen leerlingen van leerjaar 3 een eigen leerpad zonder ionen en formules, met een eigen Uitleg. Het sluit aan bij het hoofdstuk Water, §4 Zure en basische oplossingen en §5 Zuur-basereacties: bekende oplossingen indelen, eigenschappen en toepassingen, gevarensymbolen en ‘niet mengen’, concentratie en pH, neutraliseren en ontkalken met een reactieschema in woorden, en titreren met een verhoudingstabel. De voortgang van 3TL en 4TL staat los van elkaar. In Vrij proberen staan ook oplossingen uit huis en keuken; zeepsop toont geen deeltjes.</p>
     <p><b>Model.</b> Eén getekend deeltje staat voor een vaste hoeveelheid; water is achtergrond. De pH in Vrij proberen is een modelwaarde: sterk zuur en sterke base veranderen 1 pH-eenheid per tienvoudige verdunning, azijn, ammonia en soda een halve. Na volledige neutralisatie toont het lab pH 7, zoals de methode; in werkelijkheid is een oplossing met NH₄⁺ iets zuur. Zoals in de methode zijn azijnzuur en koolzuur als H⁺ + zuurrest-ion genoteerd; het verschil tussen sterke en zwakke zuren komt niet aan bod. Bij elektrolyse van een basische of zoute oplossing laat het lab alleen het bewegen van de ionen zien.</p>
     <p><b>Indicatoren.</b> De kleuren komen uit <code>gedeeld/indicatoren.js</code> (omslaggebieden als in Binas, vmbo-tabel 36, en de afbeelding met rodekoolsap, lakmoes en fenolftaleïne in de methode). Lakmoespapier houdt in het omslaggebied (pH 5,5–8) zijn eigen kleur, zodat de tabel van de methode klopt: blauw papier wordt alleen rood bij zuur, rood papier alleen blauw bij base.</p>
     <p><b>Beeld.</b> Video: eigen opname (bruistablet), uit de mediabibliotheek van Oefenlab. Gevarenpictogram: GHS05 (bijtend). De titratie in Vrij proberen staat in het <a href="../titreerlab.html">Titreerlab</a>; dit lab oefent het rekenen volgens het stappenplan van de methode.</p>
@@ -271,6 +275,13 @@ function naStapUit(na){
    TABBLADEN
    ===================================================================== */
 const params=new URLSearchParams(location.search);
+/* niveau: 3TL (leerjaar 3, zonder ionen en formules) of 4TL (NaSk2). Eigen onderdelen, eigen voortgang per onderdeel. */
+let NIV=['3tl','4tl'].includes(params.get('niveau'))?params.get('niveau'):lees('niveau','4tl');if(!['3tl','4tl'].includes(NIV))NIV='4tl';if(params.get('niveau'))bewaar('niveau',NIV);
+const LV=()=>NIV==='3tl'?K.LEVELS_3TL:K.LEVELS;
+const lvNr=L=>{const i=LV().indexOf(L);return i<0?L.id:i+1;};
+function zetNiveau(n){if(n===NIV)return;NIV=n;bewaar('niveau',n);R=null;Q=null;W=0;if(TAB==='uitleg')gaWalk(0,true);render();}
+const NIVSEG=()=>`<span class="nivwrap"><span class="small" aria-hidden="true">niveau</span><span class="seg nivseg" role="group" aria-label="Niveau"><button type="button" data-niv="3tl" aria-pressed="${NIV==='3tl'}">3TL</button><button type="button" data-niv="4tl" aria-pressed="${NIV==='4tl'}">4TL</button></span></span>`;
+const wireNiv=()=>document.querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>zetNiveau(b.dataset.niv));
 let TAB=['oefen','vrij','uitleg'].includes(params.get('tab'))?params.get('tab'):['oefen','vrij','uitleg'].includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
 function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
   if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
@@ -286,16 +297,16 @@ let PROG=lees('voortgang',{}),R=null,Q=null;
 function renderOefen(){
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
-  zetBeeld({stof:'azijn',meter:true,indicator:'rodekoolsap'});caption('H⁺ · OH⁻','Kies een onderdeel. In het beeld zie je de oplossing of de deeltjes.');
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+  const next=LV().find(l=>!PROG[l.id]?.mastered)||LV().at(-1);
+  zetBeeld({stof:'azijn',meter:true,indicator:'rodekoolsap'});caption(NIV==='3tl'?'zuur · neutraal · basisch':'H⁺ · OH⁻','Kies een onderdeel. In het beeld zie je de oplossing of de deeltjes.');
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>${NIVSEG()}</div>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
-      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+    <ol class="path">${LV().map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':lvNr(l)}</span>
       <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser. Gebruik Binas voor de indicatoren en de oplosbaarheid. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zuren-basen">oefentoets Zuren en basen</a> in het Toetslab.</p></section>`;
-  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+    <p class="small">Je voortgang blijft bewaard in deze browser. ${NIV==='3tl'?'Niveau 3TL: zonder ionen en formules. Reactieschema’s schrijf je in woorden.':'Gebruik Binas voor de indicatoren en de oplosbaarheid. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zuren-basen">oefentoets Zuren en basen</a> in het Toetslab.'}</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));wireNiv();
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
 function nieuweVraag(){
@@ -313,9 +324,9 @@ function stapHTML(s,k){
   return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}${inv}<div class="fb" id="fb${k}" aria-live="polite"></div>${actief||klaar?'':''}</section>`;
 }
 function renderVraag(){
-  const L=K.LEVELS.find(l=>l.id===R.level);
+  const L=K.ALLE_LEVELS.find(l=>l.id===R.level);
   const zichtbaar=Q.st.slice(0,Q.stap+1);
-  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML=`<div class="qhead"><span>${lvNr(L)}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>
     ${zichtbaar.map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
   $('#stop').onclick=()=>{R=null;Q=null;render();};
@@ -368,7 +379,7 @@ function renderResultaat(){
 const INDKEUZE=[['','geen indicator'],['rodekoolsap','rodekoolsap'],['lakmoes-blauw','blauw lakmoespapier'],['lakmoes-rood','rood lakmoespapier'],['fenolftaleine','fenolftaleïne'],['broomthymolblauw','broomthymolblauw'],['universeel','universeel indicatorpapier']];
 const VOORSPEL=[['','Wat verwacht je? (mag ook overslaan)'],['niets','Er gebeurt niets.'],['bellen','Er ontstaan gasbelletjes.'],['lamp','Het lampje brandt.'],['ph7','De pH schuift richting 7.'],['kleur','De kleur van de indicator verandert.']];
 let V=lees('vrij',{i:0,ind:'rodekoolsap',meter:true});
-function startVrij(){const s=K.STOFFEN[V.i]||K.STOFFEN[0];zetBeeld({stof:s.id,indicator:V.ind||null,meter:V.meter});B.zuurRef=s.soort==='zuur'?s:K.stof('zoutzuur');}
+function startVrij(){const s=K.ALLE[V.i]||K.ALLE[0];zetBeeld({stof:s.id,indicator:V.ind||null,meter:V.meter});B.zuurRef=s.soort==='zuur'?s:K.stof('zoutzuur');}
 function vrijStatus(){const ph=huidigePH(),t=telling(),el=$('#vtel');if(!el)return;
   el.innerHTML=Object.entries(t).map(([k,n])=>`<tr><td><canvas data-ic="${k}" aria-hidden="true"></canvas> ${k==='h'?hLabel():esc(DEELTJES[k]?.f||k)}</td><td>${esc(DEELTJES[k]?.naam||'')}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan="3">alleen watermoleculen</td></tr>';
   el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:22}));
@@ -376,14 +387,14 @@ function vrijStatus(){const ph=huidigePH(),t=telling(),el=$('#vtel');if(!el)retu
   const s=K.stof(B.stof);caption(esc(groot(s.naam)),esc(`${s.notatie||s.uit}${ph!=null?` · pH ${K.komma(ph)}`:''}`));
 }
 function renderVrij(){
-  const s=K.STOFFEN[V.i];
+  const s=K.ALLE[V.i]||K.ALLE[0];
   const andere=K.STOFFEN.filter(x=>x.soort!=='neutraal'&&x.soort!==s.soort&&x.id!=='cola'&&x.id!=='citroensap');
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen: de pH-tafel</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een oplossing. Onderzoek hem met een indicator, de pH-meter, een lampje of een stukje metaal. Druppel er een zuur of base bij en kijk wat de deeltjes doen. Wissel rechts tussen <b>Bekerglas</b> en <b>Deeltjes</b>.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een oplossing en doe proefjes.</p>
-    <div class="pick"><div class="picklabel">Kies een oplossing <span>(${K.STOFFEN.length} oplossingen)</span></div>
+    <div class="pick"><div class="picklabel">Kies een oplossing <span>(${K.ALLE.length} oplossingen)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige oplossing">←</button>
-        <select id="vkies" aria-label="Oplossing">${K.STOFFEN.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(groot(x.naam))}</option>`).join('')}</select>
+        <select id="vkies" aria-label="Oplossing"><optgroup label="Bij scheikunde">${K.STOFFEN.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(groot(x.naam))}</option>`).join('')}</optgroup><optgroup label="Uit huis en keuken">${K.HUIS.map((x,j)=>{const i=K.STOFFEN.length+j;return `<option value="${i}" ${i===V.i?'selected':''}>${esc(groot(x.naam))}</option>`;}).join('')}</optgroup></select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende oplossing">→</button></div></div>
     <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px">
       <label class="small" style="flex:1 1 200px">Indicator<br><select id="vind">${INDKEUZE.map(([v,t])=>`<option value="${v}" ${v===(B.ind||'')?'selected':''}>${t}</option>`).join('')}</select></label>
@@ -404,7 +415,7 @@ function renderVrij(){
   </section>`;
   const kies=i=>{V.i=i;bewaar('vrij',V);startVrij();renderVrij();};
   $('#vkies').onchange=e=>kies(+e.target.value);
-  $('#vvor').onclick=()=>kies((V.i-1+K.STOFFEN.length)%K.STOFFEN.length);$('#vvol').onclick=()=>kies((V.i+1)%K.STOFFEN.length);
+  $('#vvor').onclick=()=>kies((V.i-1+K.ALLE.length)%K.ALLE.length);$('#vvol').onclick=()=>kies((V.i+1)%K.ALLE.length);
   $('#vreset').onclick=()=>kies(V.i);
   $('#vind').onchange=e=>{V.ind=e.target.value;bewaar('vrij',V);B.ind=V.ind||null;vernieuwStatus();};
   $('#vmeter').onclick=()=>{B.meter=!B.meter;V.meter=B.meter;bewaar('vrij',V);$('#vmeter').setAttribute('aria-pressed',String(B.meter));vernieuwStatus();};
@@ -448,8 +459,39 @@ const WALK=[
   {t:'9. Andere basen',p:'Ammoniak neemt H⁺ op en wordt <b>NH₄⁺</b>. Carbonaat neemt <b>twee</b> H⁺ op; dan ontstaan water en <b>koolstofdioxide</b>. Zo werkt ontkalken met azijn.',b:{stof:'zoutzuur',deeltjes:true},na:{mix:'soda'},f:'2 H⁺ + CO₃²⁻ → H₂O + CO₂(g)'},
   {t:'10. Titreren',p:'Bij een <b>titratie</b> druppel je een base uit een <b>buret</b> bij een zuur in een erlenmeyer, met een indicator. Bij de <b>kleuromslag</b> is al het zuur op. Uit het verbruik reken je de concentratie uit.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
 ];
+/* Uitleg op niveau 3TL: zonder ionen en formules */
+const WALK3=[
+  {t:'1. De pH-schaal',p:'De <b>pH</b> zegt hoe zuur of basisch een oplossing is. De schaal loopt van 0 tot 14. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>.',b:{stof:'azijn',meter:true,indicator:'universeel'},f:'0 zeer zuur · 7 neutraal · 14 zeer basisch'},
+  {t:'2. Indicatoren',p:'Een <b>indicator</b> verandert van kleur in een zure of basische oplossing. Rodekoolsap is rood in azijn. Blauw lakmoespapier wordt rood in een zuur; rood lakmoespapier wordt blauw in een base.',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn: rood'},
+  {t:'3. Zure oplossingen',p:'Azijn, maagsap, vruchtensap en prikwater zijn zuur. Zure oplossingen zijn <b>etsend</b>: ze tasten metalen aan. Ze tasten ook <b>kalk</b> aan. Daarom ontkalk je met een zuur middel.',b:{stof:'antikalk',meter:true,indicator:'lakmoes-blauw'},f:'zuur: etsend, tast kalk aan'},
+  {t:'4. Basische oplossingen',p:'Zeepsop, ammonia, soda en gootsteenontstopper zijn basisch. Basische oplossingen voelen <b>zeepachtig</b> aan, werken <b>ontvettend</b> en zijn irriterend voor je huid.',b:{stof:'allesreiniger',meter:true,indicator:'fenolftaleine'},f:'basisch: zeepachtig, ontvettend'},
+  {t:'5. Veilig: bijtend en niet mengen',p:'Op agressieve middelen staat het symbool <b>corrosief</b> (bijtend). <b>Meng</b> schoonmaakmiddelen nooit: chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>.',b:{stof:'chloorbleek',meter:true},f:'chloorbleekmiddel + zuur → giftig chloorgas'},
+  {t:'6. Concentratie en pH',p:'Hoe agressief een oplossing is, hangt af van het opgeloste zuur of de base én van de <b>concentratie</b>. Verdun je met water, dan daalt de concentratie. De pH komt dan dichter bij 7.',b:{stof:'zoutzuur',meter:true},na:{verdun:true},f:'verdunnen → pH dichter bij 7'},
+  {t:'7. Zuur + base: neutraliseren',p:'Een zuur en een base reageren met elkaar: een <b>zuur-basereactie</b>. Voeg je precies genoeg base toe, dan wordt de oplossing <b>neutraal</b>. Fenolftaleïne kleurt dan net roze.',b:{stof:'zoutzuur',indicator:'fenolftaleine',meter:true},na:{mix:'natronloog'},f:'zoutzuur + natronloog → keukenzoutoplossing'},
+  {t:'8. Ontkalken',p:'Kalk is een base. Azijn reageert met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes <b>koolstofdioxide</b>. De producten lossen op en spoelen weg.',b:{toepassing:'ontkalken'},na:{toepassingKlaar:true},f:'azijn + kalk → heldere oplossing + koolstofdioxide'},
+  {t:'9. Titreren',p:'Met een <b>titratie</b> bepaal je de concentratie. Je druppelt een base uit een buret bij een zuur met een indicator. Bij de <b>kleuromslag</b> stop je: dat is het eindpunt.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
+];
+const WL=()=>NIV==='3tl'?WALK3:WALK;
+const NIETMENGEN=`<svg class="nietmengen" viewBox="0 0 120 80" role="img" aria-label="Symbool niet mengen: twee flessen met een rode cirkel en streep ertussen"><g fill="#fff" stroke="#1d211c" stroke-width="2.5"><path d="M14 30h18v40H14zM19 20h8v10h-8z"/><path d="M88 30h18v40H88zM93 20h8v10h-8z"/></g><circle cx="60" cy="48" r="17" fill="#fff" stroke="#b3261e" stroke-width="5"/><path d="M48 60l24-24" stroke="#b3261e" stroke-width="5"/><path d="M53 48h14M60 41v14" stroke="#1d211c" stroke-width="3"/></svg>`;
+const VEILIG_FOTO=()=>`<section class="card uitleg"><h2>Labjas en bril</h2><p>Draag een gesloten labjas en een veiligheidsbril. Proef nooit. Ruik alleen als je docent het zegt, en wuif de geur dan voorzichtig naar je toe.</p>
+    <div class="mediarij"><figure><img src="../../img/veiligheid/fotos/leerling-labjas-veiligheidsbril.webp" alt="Een leerling met een gesloten labjas, een veiligheidsbril en samengebonden haar." loading="lazy" width="1280" height="853"><figcaption>Labjas dicht, veiligheidsbril op, haar vast.</figcaption></figure><div id="bruisvideo"></div></div></section>`;
+function uitleg3(){const S=K.ALLE;const rij=soort=>S.filter(s=>s.soort===soort).map(s=>`${esc(s.naam)} (${K.komma(s.pH)})`).join(', ');
+  const ind=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine'],cel=(id,ph)=>`<td><span class="kleurstip" style="background:${indicatorKleur(id,ph)}"></span>${esc(kleurNaam(id,ph))}</td>`;
+  return `<section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch. Hoe verder van 7, hoe agressiever.</p>
+    <h3>Indicatoren</h3><table class="indtab"><thead><tr><th>indicator</th><th>zuur</th><th>neutraal</th><th>basisch</th></tr></thead><tbody>${ind.map(id=>`<tr><td>${esc(INDICATOREN.find(i=>i.id===id).naam)}</td>${cel(id,2)}${cel(id,7)}${cel(id,12)}</tr>`).join('')}</tbody></table></section>
+  <section class="card uitleg"><h2>Zuur, neutraal of basisch</h2>
+    <p><b>Zuur</b> (pH onder 7): ${rij('zuur')}.</p><p><b>Neutraal</b> (pH 7): ${rij('neutraal')}.</p><p><b>Basisch</b> (pH boven 7): ${rij('base')}.</p>
+    <table><thead><tr><th>zure oplossingen</th><th>basische oplossingen</th></tr></thead><tbody><tr><td>smaken zuur</td><td>voelen zeepachtig aan</td></tr><tr><td>etsend: tasten metalen aan</td><td>ontvettend</td></tr><tr><td>tasten kalk aan (ontkalken)</td><td>irriterend voor je huid</td></tr></tbody></table></section>
+  <section class="card uitleg"><h2>Veilig werken</h2><div class="nietmengenrij">${NIETMENGEN}<p><b>Niet mengen.</b> Sommige schoonmaakmiddelen reageren met elkaar. Dan ontstaat veel warmte of een giftig gas. Chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>. Spoel een wc-reiniger met chloor door voordat iemand het toilet gebruikt: chloor reageert ook met urine.</p></div>
+    <p><b>Corrosief (bijtend):</b> tast huid, ogen en materialen aan. Gemorst? Spoel met veel water.</p></section>
+  <section class="card uitleg"><h2>Zuur-basereacties</h2><p class="formula">zuur + base → reactieproducten</p>
+    <ul><li>zoutzuur + natronloog → keukenzoutoplossing</li><li>azijn + kalk → heldere oplossing + koolstofdioxide</li><li>azijn + wespengif (basisch) → neutrale oplossing</li><li>bijengif (zuur) + ammonia → neutrale oplossing</li></ul>
+    <p><b>Neutraliseren:</b> precies zoveel base (of zuur) toevoegen dat de oplossing neutraal wordt (pH ongeveer 7). Met fenolftaleïne zie je het: de zure oplossing is kleurloos en wordt net roze.</p></section>
+  <section class="card uitleg"><h2>Titreren</h2><ol>${K.TITRATIESTAPPEN.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h3>Rekenen met een verhoudingstabel</h3><table><thead><tr><th></th><th>buretvloeistof</th><th>stof in de erlenmeyer</th></tr></thead><tbody><tr><td>gegeven</td><td>1 mL</td><td>55 mg</td></tr><tr><td>gevraagd</td><td>18,0 mL</td><td>18,0 × 55 = 990 mg</td></tr></tbody></table>
+    <p class="small">Daarna kun je de concentratie uitrekenen: mg : mL. 1 mg per mL = 1 g per L. Zelf titreren? Probeer het <a href="../titreerlab.html">Titreerlab</a>. Rekenen met g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>.</p></section>`;}
 let W=0,speel=null;
-function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(w.f,w.t);
+function gaWalk(i,stil){clearTimeout(speel);W=Math.max(0,Math.min(i,WL().length-1));const w=WL()[W];zetBeeld(w.b);caption(w.f,w.t);
   if(w.na){speel=setTimeout(()=>{naStap(w.na);},minderBeweging()?0:900);}if(!stil)renderUitleg();}
 function phBalk(){return `<div class="phbalk" aria-hidden="true">${UNIVERSEEL.map((k,i)=>`<span style="background:${k}">${i}</span>`).join('')}</div>`;}
 function indTabel(){const ids=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine','broomthymolblauw'];
@@ -457,12 +499,12 @@ function indTabel(){const ids=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fen
   return `<table class="indtab"><thead><tr><th>indicator</th><th>zuur<br><span class="small">pH 2</span></th><th>neutraal<br><span class="small">pH 7</span></th><th>basisch<br><span class="small">pH 12</span></th></tr></thead><tbody>${ids.map(id=>`<tr><td>${esc(INDICATOREN.find(i=>i.id===id).naam)}</td>${cel(id,2)}${cel(id,7)}${cel(id,12)}</tr>`).join('')}</tbody></table>
   <p class="small">Rodekoolsap is bij pH 7 net op de grens van paars en blauw. Fenolftaleïne slaat om tussen pH 8,2 en 10. Zoek andere indicatoren op in Binas.</p>`;}
 function renderUitleg(){
-  const w=WALK[W];
-  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+  const WALK=WL(),w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>${NIVSEG()}</div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-  <section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Kleuren van universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch.</p>
+  ${NIV==='3tl'?uitleg3()+VEILIG_FOTO():`<section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Kleuren van universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch.</p>
     <h3>Indicatoren</h3>${indTabel()}</section>
   <section class="card uitleg"><h2>Zuren</h2>
     <p>Een zuur staat <b>H⁺</b> af. Alle zure oplossingen bevatten H⁺-ionen, hebben een pH onder 7, smaken zuur, geleiden stroom, kunnen geëlektrolyseerd worden (waterstof aan de −), reageren met onedele metalen en reageren met basen.</p>
@@ -489,8 +531,8 @@ function renderUitleg(){
     <div class="mediarij">
       <figure><img src="../../img/veiligheid/fotos/leerling-labjas-veiligheidsbril.webp" alt="Een leerling met een gesloten labjas, een veiligheidsbril en samengebonden haar." loading="lazy" width="1280" height="853"><figcaption>Labjas dicht, veiligheidsbril op, haar vast. Volg ook de aanwijzingen van je docent.</figcaption></figure>
       <div id="bruisvideo"></div>
-    </div></section>`;
-  const ga=i=>gaWalk(i);
+    </div></section>`}`;
+  wireNiv();const ga=i=>gaWalk(i);
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};

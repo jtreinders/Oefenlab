@@ -40,3 +40,19 @@ test('beeldopdrachten verwijzen naar bestaande stoffen',()=>{
     for(const s of q.stappen){if(!s.na)continue;for(const k of Object.keys(s.na))assert.ok(bekend.has(k),`onbekende beeldopdracht ${k}`);
       if(typeof s.na.mix==='string')K.stof(s.na.mix);if(s.na.stof)K.stof(s.na.stof);}}
 });
+test('niveau 3TL: elke vraag is geldig en gebruikt geen ionen of formules',()=>{
+  const formule=/[⁺⁻₀-₉]|\(aq\)|\(s\)|\(l\)|\(g\)/;
+  for(const L of K.LEVELS_3TL)for(let i=0;i<400;i++){const q=K.maakVraag(L.id);
+    assert.ok(q.ask&&q.big&&q.stappen.length,`3TL ${L.id} leeg`);
+    assert.ok(q.stappen.some(s=>s.kern),`3TL ${L.id} ${q.tag}: geen kernstap`);
+    if(q.beeld.stof)K.stof(q.beeld.stof);
+    for(const s of q.stappen){
+      if(s.type==='keuze'){assert.equal(new Set(s.opties).size,s.opties.length,`${q.tag}: dubbele optie`);assert.ok(s.goed>=0&&s.goed<s.opties.length);}
+      else{assert.ok(K.controleerGetal(s,String(s.goed).replace('.',',')).ok,`${q.tag}: getal`);}
+      if(q.level!==36)assert.ok(!formule.test(s.titel+s.opties?.join(' ')+q.ask),`${q.tag}: formule op 3TL-niveau: ${s.titel}`);
+    }}
+});
+test('oplossingen uit huis: pH past bij het soort',()=>{
+  for(const s of K.HUIS){assert.equal(s.soort==='base'?'basisch':s.soort,s.pH<7?'zuur':s.pH>7?'basisch':'neutraal',s.id);assert.ok(kleurNaam('universeel',s.pH));}
+  assert.equal(K.ALLE.length,K.STOFFEN.length+K.HUIS.length);
+});
