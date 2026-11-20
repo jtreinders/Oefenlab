@@ -1,6 +1,6 @@
 # Kanslab — overdracht proefversie
 
-Kanslab is een statisch wiskundelab voor vmbo-TL 2–4 en havo/vwo onderbouw. De ingang staat in het onderdelenregister bij Wiskunde met status **Proefversie**. De ontwikkeling en beoordeling lopen via [PR #594](https://github.com/jtreinders/Oefenlab/pull/594).
+Kanslab is een statisch wiskundelab voor vmbo-TL 2–4 en havo/vwo onderbouw. De ingang staat in het onderdelenregister bij Wiskunde met status **Proefversie** en een Galtonbord als kaartafbeelding. Het zelfstandig catalogusonderdeel staat ook in de sitemap op `https://jtreinders.nl/wiskunde/kanslab/index.html`. De ontwikkeling en beoordeling lopen via [PR #594](https://github.com/jtreinders/Oefenlab/pull/594).
 
 ## Werkvormen
 
@@ -21,7 +21,7 @@ Kanslab is een statisch wiskundelab voor vmbo-TL 2–4 en havo/vwo onderbouw. De
 - De repositorycontrole en de vier basisregressies voor auditregels, SEO, indexering en crawlerdiagnose slagen lokaal. De bestaande stijlopmerking voor Stereolab blijft buiten dit onderdeel.
 - De Playwright-suite gebruikt echte Chromium- en WebKit-browsers. Ze controleert bediening, routes en worpen, bewaren van werkvormtoestand, oefenfeedback, verminderde beweging, toetsenbordfocus, layout en lokale netwerkverzoeken. Axe draait in representatieve toestanden van alle drie werkvormen. De lokale metingen van 10.000 herhalingen omvatten ook de browserupdates. Zie het [visuele controlerapport](../controles/kanslab/README.md) voor de beeldformaten en meetresultaten.
 
-Draai vanaf de repositoryroot `node --test tests/kanslab-model.test.cjs` en `python3 tools/controleer.py`. Voor de browsercontrole installeer je Playwright en `@axe-core/playwright` in een tijdelijke map en zet je `NODE_PATH` op de bijbehorende map `node_modules`. Installeer Chromium en WebKit met de Playwright CLI. Start `python3 -m http.server 8768 --bind 127.0.0.1 --directory site` en voer in een tweede terminal `node tests/kanslab-browser.cjs` uit. Optioneel kies je `KANSLAB_BROWSERS=chromium`, een bestaande Chromium via `KANSLAB_CHROMIUM`, of een map voor de zes Chromium-beelden via `KANSLAB_SCREENSHOTS`.
+Draai vanaf de repositoryroot `node --test tests/kanslab-model.test.cjs` en `python3 tools/controleer.py`. Voor de browsercontrole installeer je Playwright en `@axe-core/playwright` in een tijdelijke map en zet je `NODE_PATH` op de bijbehorende map `node_modules`. Installeer Chromium en WebKit met de Playwright CLI. Start `python3 -m http.server 8768 --bind 127.0.0.1 --directory site` en voer in een tweede terminal `node tests/kanslab-browser.cjs` uit. Optioneel kies je `KANSLAB_BROWSERS=chromium`, een bestaande Chromium via `KANSLAB_CHROMIUM`, of een map voor de acht Chromium-beelden via `KANSLAB_SCREENSHOTS`.
 
 ## Grenzen en vervolgonderhoud
 
