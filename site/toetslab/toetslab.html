@@ -166,6 +166,7 @@ function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m
 const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',duits:'Duits',frans:'Frans'};
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
+const niveauNaam=(bank,niveau)=>bank.niveauNamen?.[niveau]||NIVNAAM[niveau]||niveau;
 const TOETSLAB={banken:[],add(b){ this.banken.push(b); }};
 TOETSLAB.vraagtypen={};
 window.TOETSLAB=TOETSLAB;
@@ -216,14 +217,14 @@ FIGS.deeltjes=a=>{ const [fase,lst]=a.split(';'); const C={rood:'#d83a3a',blauw:
 /* kromme: 'mp,bp,zuiver|mengsel,van,tot,titel' — opwarmkromme */
 FIGS.kromme=a=>{ const [mp,bp,soort,t0,t1,titel]=a.split(','); const M=+mp,B=+bp,T0=+t0,T1=+t1,pure=soort!=='mengsel';
   const pts=pure?[[0,T0],[2,M],[5,M],[8,B],[12,B],[13.5,T1]]:[[0,T0],[2,M],[5,M+4],[8,B],[12,B+14],[13.5,T1]];
-  const W=320,H=210,ml=44,mb=34,mt=14,mr=12, X=x=>ml+x/13.5*(W-ml-mr), R0=T1-T0, step=R0>300?100:R0>120?20:10, lo=Math.floor(T0/step)*step, hi=Math.ceil(T1/step)*step, Y=y=>H-mb-(y-lo)/(hi-lo)*(H-mt-mb); let g=''; for(let v=lo;v<=hi;v+=step) g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dde4ef"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#16233b">${v}</text>`;
+  const W=320,H=210,ml=44,mb=34,mt=26,mr=12, X=x=>ml+x/13.5*(W-ml-mr), R0=T1-T0, step=R0>300?100:R0>120?20:10, lo=Math.floor(T0/step)*step, hi=Math.ceil(T1/step)*step, Y=y=>H-mb-(y-lo)/(hi-lo)*(H-mt-mb); let g=''; for(let v=lo;v<=hi;v+=step) g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dde4ef"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#16233b">${v}</text>`;
   // De tijdas heeft geen schaal. Geef de knikken in leesvolgorde, met waarden
   // bij benadering zoals af te lezen op de getekende temperatuuras.
   const afgerond=pts.map(([,temp])=>Math.round(temp/5)*5);
   const omschrijving=`${titel? titel+'. ':''}Horizontaal staat de tijd, verticaal de temperatuur in graden Celsius. Van links naar rechts zijn de temperaturen bij het begin, de vier knikken en het eind ongeveer ${afgerond.join(', ')} graden Celsius. ${pure?'Tussen de eerste twee en tussen de laatste twee knikken is de lijn horizontaal.':'De lijn stijgt overal, met een kleinere helling tussen de eerste twee en tussen de laatste twee knikken.'}`;
   return `<svg viewBox="0 0 ${W} ${H}" class="qfig" role="img" aria-label="${esc(omschrijving)}">${g}<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#2f6fb0" stroke-width="3"/>
    <line x1="${ml}" y1="${H-mb}" x2="${W-mr}" y2="${H-mb}" stroke="#16233b" stroke-width="2"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${H-mb}" stroke="#16233b" stroke-width="2"/>
-   <text x="${(W+ml)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#16233b">tijd →</text><text x="12" y="${mt+4}" font-size="12" fill="#16233b">°C</text>${titel?`<text x="${W-mr}" y="${mt+10}" text-anchor="end" font-size="12" font-weight="700" fill="#16233b">${esc(titel)}</text>`:''}</svg>`; };
+   <text x="${(W+ml)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#16233b">tijd →</text><text x="12" y="${mt-10}" font-size="12" fill="#16233b">°C</text>${titel?`<text x="${W-mr}" y="${mt-10}" text-anchor="end" font-size="12" font-weight="700" fill="#16233b">${esc(titel)}</text>`:''}</svg>`; };
 
 /* ============================================================ STATUS */
 let SEL=Object.assign({vak:'',jaar:0,niv:''},loadJ('toetslab-keuze',{}));
@@ -291,7 +292,7 @@ function renderHome(){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); CUR=nul
     <div><span class="ol-label">Niveau</span>${seg('fniv',[['','alle'],...nivs],SEL.niv)}</div></div></section>
    <div class="toetsgrid">${match.length?match.map(b=>{ const H=loadJ('toetslab-hist-'+b.id,[]), last=H[H.length-1];
      return `<article class="ol-card toetskaart" style="--kv:var(--vak-${b.vak})"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h3 class="ol-h2">${esc(b.titel)}</h3>
-       <p class="ol-muted" style="margin:0">${esc(b.omschrijving||'')}</p><div class="tk-niv">${(b.niveaus||[]).map(n=>`<span>${NIVNAAM[n]||n}</span>`).join('')}</div>
+       <p class="ol-muted" style="margin:0">${esc(b.omschrijving||'')}</p><div class="tk-niv">${(b.niveaus||[]).map(n=>`<span>${esc(niveauNaam(b,n))}</span>`).join('')}</div>
        ${last?`<p class="small" style="margin:0">Laatst: <b>${nl(last.cijfer)}</b> (${Math.round(last.pct)}%) · ${H.length}× gemaakt</p>`:''}
        <div class="ol-row"><button class="ol-btn" type="button" data-open="${b.id}">Open</button></div></article>`; }).join(''):'<p class="ol-muted">Geen toetsen voor deze keuze. Kies “alle” bij een van de filters.</p>'}</div>
    <p class="ol-muted small">Je antwoorden en scores blijven alleen in deze browser. Er wordt niets opgestuurd.</p>`;
@@ -316,7 +317,7 @@ function renderToets(id){ if(TOETSLAB.ruimInvoerOp)TOETSLAB.ruimInvoerOp(); cons
       : (st.lds.length?'Geen vragen voor deze keuze. Pas je keuze aan.':'Kies een leerdoel om te starten.');
     view.innerHTML=`<nav class="crumbs"><button class="linkbtn" type="button" id="home">← Alle toetsen</button></nav>
     <section class="ol-card"><div class="tk-vak">${VAKKEN[b.vak]||b.vak} · leerjaar ${(b.jaren||[]).join(' en ')}</div><h2 class="ol-title" style="font-size:1.6rem">${esc(b.titel)}</h2>
-      <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${NIVNAAM[n]||n}</button>`).join('')}</div></div>
+      <div><span class="ol-label">Niveau</span><div class="ol-seg" id="tniv">${b.niveaus.map(n=>`<button type="button" data-v="${n}" aria-pressed="${n===st.niv}">${esc(niveauNaam(b,n))}</button>`).join('')}</div></div>
       ${b.generatief||b.jaarKeuze?`<div><span class="ol-label">Leerjaar</span><div class="ol-seg" id="tjaar">${[[0,'alle'],...b.jaren.map(j=>[j,j])].map(([j,t])=>`<button type="button" data-v="${j}" aria-pressed="${j===st.jaar}">${t}</button>`).join('')}</div></div>`:''}
       ${b.generatief?`<div><span class="ol-label">Moeilijkheid</span><div class="ol-seg" id="tmoeilijk">${[[0,'gemengd'],[1,'1 · basis'],[2,'2 · oefenen'],[3,'3 · uitdaging']].map(([m,t])=>`<button type="button" data-v="${m}" aria-pressed="${m===st.moeilijkheid}">${t}</button>`).join('')}</div></div>`:''}
       <div><span class="ol-label">Soort</span><div class="ol-seg" id="tmode"><button type="button" data-v="oefen" aria-pressed="${st.mode==='oefen'}">Oefentoets: na elke vraag nakijken</button><button type="button" data-v="toets" aria-pressed="${st.mode==='toets'}">Toets: alles aan het eind nakijken</button></div></div>
@@ -1648,9 +1649,11 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/krachten.vragen.js"></script>
 <script src="banken/massalab.vragen.js"></script>
 <script src="banken/nederlands-onderbouw.vragen.js"></script>
+<script src="banken/reactielab.vragen.js"></script>
 <script src="banken/stoffen-en-deeltjes.vragen.js"></script>
 <script src="banken/stoffen-en-mengsels.vragen.js"></script>
 <script src="banken/stoffen-onderbouw.vragen.js"></script>
+<script src="banken/stoffenlab.vragen.js"></script>
 <script src="banken/verbrandingen.vragen.js"></script>
 <script src="banken/vergelijkingen.vragen.js"></script>
 <script src="banken/vlakke-figuren.vragen.js"></script>

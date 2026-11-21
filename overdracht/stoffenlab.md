@@ -1,5 +1,10 @@
 # Overdracht: Stoffenlab-familie (6 labs uit één broncode)
 
+De [Stoffenlab-oefentoets voor vmbo BB, KB en TL](toetslab-stoffenlab.md)
+staat in het Toetslab. De vragen over meten en dichtheid verwijzen naar de
+uitleg in de onderbouwstand. Vragen over fasen, deeltjes en kookgedrag
+verwijzen naar de vmbo-stand.
+
 Deze overdracht hoort bij `overdracht-stoffenlab.zip`. Het gaat om zes labs die uit **één broncode** worden gebouwd (`bronnen/stoffenlab/`). Pas je de bron aan, dan bouw je alle zes opnieuw.
 
 | Lab | Bestand op de site | Vak |
