@@ -2,19 +2,19 @@
 
 Besluit eigenaar, 10 november 2026: voor deze statische educatieve site zonder gebruikersgegevens is een korte onderbreking of tijdelijk gemengde versie tijdens publicatie acceptabel. Er zijn meerdere externe back-ups. Atomaire directory-exchange, serverbrede locks, volledige hostingsnapshots en onafhankelijke recovery zijn geen vrijgavevoorwaarden meer. Dit besluit vervangt voor deze route de onvoorwaardelijke publicatiestop uit #436 en de vrijgavevoorwaarden uit concept-PR #438. Die PR hoeft hiervoor niet gemergd te worden; de geïsoleerde exchange-engine wordt niet gebruikt.
 
-## Eerste ingebruikname: eigenaar beslist
+## Handmatig publiceren
 
-Deze wijziging wordt als PR opgeleverd, zonder merge of publicatie. Na review en expliciete toestemming van de eigenaar:
+Sinds het besluit van JT op 11 november 2026 start publicatie alleen handmatig. Een merge naar `main` start geen upload.
 
-1. Merge deze PR naar `main`. Laat repositoryvariabele **SFTP_PUBLICATIE_ACTIEF** tot de goedkeuring ontbreken of op `false` staan. Dan wordt de publicatiejob overgeslagen, ook bij handmatig starten. Er is geen standaardactivering in code.
-2. Zet na de eerste goedkeuring de Actions-repositoryvariabele **SFTP_PUBLICATIE_ACTIEF** op exact `true` en start **Site publiceren via SFTP → Run workflow → main**. Secrets en hostkey blijven de bestaande instellingen.
-3. Controleer de run, inclusief upload en HTTP-rooktest. Vanaf deze activering publiceert iedere geslaagde merge naar `main` automatisch na de controles. Er is geen bevestigingsvraag of afzonderlijke toestemming per volgende publicatie.
+1. JT kiest de publicatiecommit op `main`. De repositoryvariabele **SFTP_PUBLICATIE_ACTIEF** moet op exact `true` staan om te kunnen publiceren.
+2. Na het publicatiebesluit kiest JT **Actions → Site publiceren via SFTP → Run workflow → main**. De workflow gebruikt de bestaande verbindingsinstellingen en de vertrouwde hostkey.
+3. Controleer de run, inclusief upload, HTTP-rooktest en de commit in `versie.json`.
 
-Noodstop: variabele op `false`; een al gestarte run stopt daarmee niet. Annuleer zo nodig de actieve run; herpubliceer daarna om een gedeeltelijke update te herstellen. Directe pushes naar main blijven volgens de repositoryafspraken verboden.
+Zet de activeringsvariabele op `false` om volgende uploads te blokkeren. Annuleer zo nodig een reeds gestarte run. Herpubliceer na een afgebroken upload om een gedeeltelijke update te herstellen.
 
 ## Werking en grenzen
 
-`publiceer-automatisch.yml` start op push naar main en handmatig. Vóór upload draaien de herbruikbare basiscontrole en de relevante appworkflows. PR's hebben alleen snelle appgerichte checks; na merge draaien browsers waar relevant. De uploadjob herhaalt deze controles niet. De tien workflows, hun aanroepen, selectie en foutmelding staan in [de korte workflowinventaris](WORKFLOWS.md).
+`publiceer-automatisch.yml` gebruikt `workflow_dispatch`. Vóór upload draaien de herbruikbare basiscontrole en de relevante appworkflows. Browsers zijn optioneel bij het starten van de publicatieworkflow. De uploadjob herhaalt de controles niet. Zie ook de [workflowinventaris](WORKFLOWS.md).
 
 De uploader loopt alle gewone bestanden onder `site/` langs, ook verborgen bestanden. `versie.json` wordt gegenereerd met commit en sitehashes. Bij gelijke grootte worden echte serverbytes gehasht; het oude manifest is geen bewijs. Alleen afwijkende of ontbrekende bestanden worden overgedragen. Ieder bestand krijgt een exclusief aangemaakte willekeurige `.oefenlab-<uuid>.upload` in dezelfde directory. Na sluiten en SHA256-herlezing volgt chmod 0644 en SFTP `posix_rename`; er is geen delete/rename-fallback. De host moet deze gebruikelijke OpenSSH-extensie ondersteunen; bij ontbreken stopt de run. Geen directorywisseling of serverbuild.
 

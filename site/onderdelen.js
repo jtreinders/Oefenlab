@@ -44,6 +44,7 @@ window.VAKKEN = [
     { id: "beweging",      naam: "Beweging",      icoon: "pijl" },
     { id: "krachten",      naam: "Krachten",      icoon: "pijl" },
     { id: "licht",         naam: "Licht",         icoon: "lichtstraal" },
+    { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
     { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
@@ -67,10 +68,12 @@ window.VAKKEN = [
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
-    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" }
+    { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
+    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
-    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" }
+    { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
+    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -121,6 +124,22 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    bestand: "natuurkunde/quantummechanicalab.html",
+    plaatje: "img/quantummechanicalab.jpg"
+  },
+
+  {
+    vak: "natuurkunde", onderwerp: "geluid",
+    titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
+    bestand: "natuurkunde/geluidlab.html"
+  },
 
   {
     vak: "nederlands", onderwerp: "grammatica",
@@ -285,6 +304,14 @@ window.ONDERDELEN = [
     tekst: "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.",
     plaatje: "img/statistieklab.jpg",
     bestand: "wiskunde/statistieklab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Kanslab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
+    plaatje: "img/kanslab.jpg",
+    bestand: "wiskunde/kanslab/index.html"
   },
   {
     vak: "rekenen", onderwerp: "rekenen",
@@ -578,6 +605,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/massalab.html"
   },
   {
+    vak: "scheikunde", onderwerp: "rekenen",
+    titel: "Chemisch Rekenlab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Leerpad",
+    tekst: "Reken stap voor stap met massa's bij een reactie: wat moet je uitrekenen, molecuulmassa met Binas, de massaverhouding en de verhoudingstabel.",
+    plaatje: "img/chemisch-rekenlab.jpg",
+    bestand: "scheikunde/chemisch-rekenlab/"
+  },
+  {
     vak: "scheikunde", onderwerp: "zouten",
     titel: "Zoutenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
@@ -612,6 +648,15 @@ window.ONDERDELEN = [
     tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
     bestand: "hoger-onderwijs/stereolab/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "atoombouw",
+    titel: "Orbitallab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/orbitallab.jpg",
+    bestand: "hoger-onderwijs/orbitallab/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
@@ -689,6 +734,24 @@ window.ONDERDELEN = [
     tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Bevolkingslab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    plaatje: "img/bevolkingslab.jpg",
+    bestand: "aardrijkskunde/bevolkingslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "bevolking",
+    titel: "Wereldcijferslab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Hulpmiddel",
+    tekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    plaatje: "img/wereldcijferslab.jpg",
+    bestand: "aardrijkskunde/wereldcijferslab/index.html"
   },
   /* ================= Biologie ================= */
   {
