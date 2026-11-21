@@ -1,5 +1,11 @@
 # Overdracht: Toetslab
 
+## Stoffenlab voor vmbo BB, KB en TL (#646, fase 3)
+
+De toets Stoffenlab biedt 82 families voor BB, 116 voor KB en 110 voor TL.
+De bank gebruikt ook bestaande vragen over stofeigenschappen, massa, volume
+en dichtheid. Zie [inhoudelijke dekking, overlap en controles](toetslab-stoffenlab.md).
+
 ## Reactielab voor vmbo-TL 3–4 (#646, fase 2)
 
 **Reacties en reactievergelijkingen** bevat 100 vaste vragen over acht

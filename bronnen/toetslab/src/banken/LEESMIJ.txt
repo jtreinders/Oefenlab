@@ -55,6 +55,9 @@ TOETSLAB.add({
   vragen:[ … ]
 });
 
+Optioneel: niveauNamen koppelt een bestaande niveaucode aan een banklabel.
+Dat label verschijnt op de toetskaart en bij het instellen van de toets.
+
 Elke vraag: id, ld (leerdoel), type, q (vraag), p (punten, standaard 1),
   niv (optioneel: alleen voor deze niveaus), ctx (inleiding), fig (afbeelding),
   hint, uitleg (na nakijken), groep (vragen bij hetzelfde informatieblok blijven bij elkaar).
