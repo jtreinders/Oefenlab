@@ -415,7 +415,7 @@ function maatGetal(q,v){
   if(!q.maatinvoer) return num(v);
   const s=String(v??'').trim().replace(/[−–]/g,'-');
   if(s.length>120) return NaN;
-  const m=/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\s*\/\s*(\d+))?\s*([a-zA-Z°²³0-9^]*)$/.exec(s);
+  const m=/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\s*\/\s*(\d+))?\s*([a-zA-Z%°²³0-9^]*)$/.exec(s);
   if(!m) return NaN;
   let x=Number(m[1].replace(',','.'));
   if(m[2]){ if(Number(m[2])===0) return NaN; x/=Number(m[2]); }
@@ -1646,6 +1646,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/koolstofchemie.vragen.js"></script>
 <script src="banken/kracht-en-beweging.vragen.js"></script>
 <script src="banken/krachten.vragen.js"></script>
+<script src="banken/massalab.vragen.js"></script>
 <script src="banken/nederlands-onderbouw.vragen.js"></script>
 <script src="banken/stoffen-en-deeltjes.vragen.js"></script>
 <script src="banken/stoffen-en-mengsels.vragen.js"></script>
