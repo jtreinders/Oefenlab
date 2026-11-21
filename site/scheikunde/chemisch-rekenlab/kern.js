@@ -7,38 +7,77 @@
    ===================================================================== */
 
 /* ---------- atoommassa's (u), 1 decimaal ---------- */
-export const AM={H:1.0,C:12.0,N:14.0,O:16.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4};
-export const EL_NAAM={H:'waterstof',C:'koolstof',N:'stikstof',O:'zuurstof',Na:'natrium',Mg:'magnesium',Al:'aluminium',S:'zwavel',Cl:'chloor',K:'kalium',Ca:'calcium',Fe:'ijzer',Cu:'koper',Zn:'zink'};
+export const AM={H:1.0,C:12.0,N:14.0,O:16.0,F:19.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4,Br:79.9,Ag:107.9,Hg:200.6};
+export const EL_NAAM={H:'waterstof',C:'koolstof',N:'stikstof',O:'zuurstof',Na:'natrium',Mg:'magnesium',Al:'aluminium',S:'zwavel',Cl:'chloor',K:'kalium',Ca:'calcium',Fe:'ijzer',Cu:'koper',Zn:'zink',F:'fluor',Br:'broom',Ag:'zilver',Hg:'kwik'};
 
 /* ---------- stoffen ---------- */
 export const STOF={
   Mg:'magnesium',O2:'zuurstof',MgO:'magnesiumoxide',C:'koolstof',CO2:'koolstofdioxide',H2:'waterstof',H2O:'water',
   CH4:'methaan',C3H8:'propaan',Fe:'ijzer',Fe2O3:'ijzer(III)oxide',Cu:'koper',CuO:'koper(II)oxide',Al:'aluminium',
   Al2O3:'aluminiumoxide',S:'zwavel',SO2:'zwaveldioxide',Na:'natrium',Cl2:'chloor',NaCl:'natriumchloride',FeS:'ijzer(II)sulfide',
-  N2:'stikstof',NH3:'ammoniak',CaCO3:'calciumcarbonaat',CaO:'calciumoxide',C2H6O:'ethanol',C6H12O6:'glucose',Zn:'zink',ZnO:'zinkoxide',ZnS:'zinksulfide'
+  N2:'stikstof',NH3:'ammoniak',CaCO3:'calciumcarbonaat',CaO:'calciumoxide',C2H6O:'ethanol',C6H12O6:'glucose',Zn:'zink',ZnO:'zinkoxide',ZnS:'zinksulfide',
+  // uit het Reactielab (21-11-2026)
+  Ag:'zilver',Ag2O:'zilveroxide',AlCl3:'aluminiumchloride',Br2:'broom',C2H2:'ethyn',C2H4:'etheen',C2H6:'ethaan',CH4O:'methanol',
+  CO:'koolstofmonoxide',CS2:'koolstofdisulfide',Ca:'calcium',F2:'fluor',FeCl3:'ijzer(III)chloride',H2O2:'waterstofperoxide',
+  H2S:'waterstofsulfide',HCl:'waterstofchloride',HF:'waterstoffluoride',Hg:'kwik',HgO:'kwik(II)oxide',MgCl2:'magnesiumchloride',
+  NO:'stikstofmonoxide',Na2O:'natriumoxide',NaBr:'natriumbromide',SO3:'zwaveltrioxide',ZnCl2:'zinkchloride'
 };
 
 /* ---------- reacties (kloppend; L = beginstoffen, R = reactieproducten) ---------- */
 export const REACTIES=[
-  {id:'mg-o2',naam:'Magnesium verbranden',L:[[2,'Mg'],[1,'O2']],R:[[2,'MgO']]},
-  {id:'c-o2',naam:'Houtskool verbranden',L:[[1,'C'],[1,'O2']],R:[[1,'CO2']]},
-  {id:'h2-o2',naam:'Waterstof verbranden',L:[[2,'H2'],[1,'O2']],R:[[2,'H2O']]},
-  {id:'ch4-o2',naam:'Aardgas (methaan) verbranden',L:[[1,'CH4'],[2,'O2']],R:[[1,'CO2'],[2,'H2O']]},
-  {id:'c3h8-o2',naam:'Propaan verbranden',L:[[1,'C3H8'],[5,'O2']],R:[[3,'CO2'],[4,'H2O']]},
-  {id:'fe-o2',naam:'IJzer reageert met zuurstof',L:[[4,'Fe'],[3,'O2']],R:[[2,'Fe2O3']]},
-  {id:'cu-o2',naam:'Koper verhitten in lucht',L:[[2,'Cu'],[1,'O2']],R:[[2,'CuO']]},
-  {id:'al-o2',naam:'Aluminium verbranden',L:[[4,'Al'],[3,'O2']],R:[[2,'Al2O3']]},
-  {id:'s-o2',naam:'Zwavel verbranden',L:[[1,'S'],[1,'O2']],R:[[1,'SO2']]},
-  {id:'zn-o2',naam:'Zink verbranden',L:[[2,'Zn'],[1,'O2']],R:[[2,'ZnO']]},
-  {id:'na-cl2',naam:'Natrium reageert met chloor',L:[[2,'Na'],[1,'Cl2']],R:[[2,'NaCl']]},
-  {id:'fe-s',naam:'IJzer en zwavel verhitten',L:[[1,'Fe'],[1,'S']],R:[[1,'FeS']]},
-  {id:'zn-s',naam:'Zink en zwavel verhitten',L:[[1,'Zn'],[1,'S']],R:[[1,'ZnS']]},
-  {id:'n2-h2',naam:'Ammoniak maken',L:[[1,'N2'],[3,'H2']],R:[[2,'NH3']]},
-  {id:'caco3',naam:'Kalksteen ontleden',L:[[1,'CaCO3']],R:[[1,'CaO'],[1,'CO2']]},
-  {id:'h2o-el',naam:'Water ontleden (elektrolyse)',L:[[2,'H2O']],R:[[2,'H2'],[1,'O2']]},
-  {id:'c2h6o-o2',naam:'Alcohol (ethanol) verbranden',L:[[1,'C2H6O'],[3,'O2']],R:[[2,'CO2'],[3,'H2O']]},
-  {id:'vergisting',naam:'Glucose vergisten',L:[[1,'C6H12O6']],R:[[2,'C2H6O'],[2,'CO2']]},
+  {id:'mg-o2',groep:'e',naam:'Magnesium verbranden',L:[[2,'Mg'],[1,'O2']],R:[[2,'MgO']]},
+  {id:'c-o2',groep:'e',naam:'Houtskool verbranden',L:[[1,'C'],[1,'O2']],R:[[1,'CO2']]},
+  {id:'h2-o2',groep:'e',naam:'Waterstof verbranden',L:[[2,'H2'],[1,'O2']],R:[[2,'H2O']]},
+  {id:'ch4-o2',groep:'m',naam:'Aardgas (methaan) verbranden',L:[[1,'CH4'],[2,'O2']],R:[[1,'CO2'],[2,'H2O']]},
+  {id:'c3h8-o2',groep:'h',naam:'Propaan verbranden',L:[[1,'C3H8'],[5,'O2']],R:[[3,'CO2'],[4,'H2O']]},
+  {id:'fe-o2',groep:'m',naam:'IJzer reageert met zuurstof',L:[[4,'Fe'],[3,'O2']],R:[[2,'Fe2O3']]},
+  {id:'cu-o2',groep:'e',naam:'Koper verhitten in lucht',L:[[2,'Cu'],[1,'O2']],R:[[2,'CuO']]},
+  {id:'al-o2',groep:'m',naam:'Aluminium verbranden',L:[[4,'Al'],[3,'O2']],R:[[2,'Al2O3']]},
+  {id:'s-o2',groep:'e',naam:'Zwavel verbranden',L:[[1,'S'],[1,'O2']],R:[[1,'SO2']]},
+  {id:'zn-o2',groep:'e',naam:'Zink verbranden',L:[[2,'Zn'],[1,'O2']],R:[[2,'ZnO']]},
+  {id:'na-cl2',groep:'e',naam:'Natrium reageert met chloor',L:[[2,'Na'],[1,'Cl2']],R:[[2,'NaCl']]},
+  {id:'fe-s',groep:'e',naam:'IJzer en zwavel verhitten',L:[[1,'Fe'],[1,'S']],R:[[1,'FeS']]},
+  {id:'zn-s',groep:'e',naam:'Zink en zwavel verhitten',L:[[1,'Zn'],[1,'S']],R:[[1,'ZnS']]},
+  {id:'n2-h2',groep:'m',naam:'Ammoniak maken',L:[[1,'N2'],[3,'H2']],R:[[2,'NH3']]},
+  {id:'caco3',groep:'e',naam:'Kalksteen ontleden',L:[[1,'CaCO3']],R:[[1,'CaO'],[1,'CO2']]},
+  {id:'h2o-el',groep:'e',naam:'Water ontleden (elektrolyse)',L:[[2,'H2O']],R:[[2,'H2'],[1,'O2']]},
+  {id:'c2h6o-o2',groep:'h',naam:'Alcohol (ethanol) verbranden',L:[[1,'C2H6O'],[3,'O2']],R:[[2,'CO2'],[3,'H2O']]},
+  {id:'vergisting',groep:'h',naam:'Glucose vergisten',L:[[1,'C6H12O6']],R:[[2,'C2H6O'],[2,'CO2']]},
+  // uit het Reactielab (BANK e/m/h), 21-11-2026
+  {id:'h2-cl2',groep:'e',naam:'Waterstof reageert met chloor',L:[[1,'H2'],[1,'Cl2']],R:[[2,'HCl']]},
+  {id:'c-o2-co',groep:'e',naam:'Koolstof onvolledig verbranden',L:[[2,'C'],[1,'O2']],R:[[2,'CO']]},
+  {id:'na-br2',groep:'e',naam:'Natrium reageert met broom',L:[[2,'Na'],[1,'Br2']],R:[[2,'NaBr']]},
+  {id:'co-o2',groep:'e',naam:'Koolstofmonoxide verbranden',L:[[2,'CO'],[1,'O2']],R:[[2,'CO2']]},
+  {id:'hcl-ontl',groep:'e',naam:'Waterstofchloride ontleden',L:[[2,'HCl']],R:[[1,'H2'],[1,'Cl2']]},
+  {id:'h2-f2',groep:'e',naam:'Waterstof reageert met fluor',L:[[1,'H2'],[1,'F2']],R:[[2,'HF']]},
+  {id:'ca-o2',groep:'e',naam:'Calcium verbranden',L:[[2,'Ca'],[1,'O2']],R:[[2,'CaO']]},
+  {id:'hgo',groep:'e',naam:'Kwikoxide ontleden',L:[[2,'HgO']],R:[[2,'Hg'],[1,'O2']]},
+  {id:'zn-cl2',groep:'e',naam:'Zink reageert met chloor',L:[[1,'Zn'],[1,'Cl2']],R:[[1,'ZnCl2']]},
+  {id:'mg-cl2',groep:'e',naam:'Magnesium reageert met chloor',L:[[1,'Mg'],[1,'Cl2']],R:[[1,'MgCl2']]},
+  {id:'nh3-ontl',groep:'m',naam:'Ammoniak ontleden',L:[[2,'NH3']],R:[[1,'N2'],[3,'H2']]},
+  {id:'al-cl2',groep:'m',naam:'Aluminium reageert met chloor',L:[[2,'Al'],[3,'Cl2']],R:[[2,'AlCl3']]},
+  {id:'fe-cl2',groep:'m',naam:'IJzer reageert met chloor',L:[[2,'Fe'],[3,'Cl2']],R:[[2,'FeCl3']]},
+  {id:'h2o2',groep:'m',naam:'Waterstofperoxide ontleden',L:[[2,'H2O2']],R:[[2,'H2O'],[1,'O2']]},
+  {id:'na-o2',groep:'m',naam:'Natrium reageert met zuurstof',L:[[4,'Na'],[1,'O2']],R:[[2,'Na2O']]},
+  {id:'so2-o2',groep:'m',naam:'Zwaveldioxide reageert met zuurstof',L:[[2,'SO2'],[1,'O2']],R:[[2,'SO3']]},
+  {id:'cuo-c',groep:'m',naam:'Koper winnen uit koperoxide',L:[[2,'CuO'],[1,'C']],R:[[2,'Cu'],[1,'CO2']]},
+  {id:'ag2o',groep:'m',naam:'Zilveroxide ontleden',L:[[2,'Ag2O']],R:[[4,'Ag'],[1,'O2']]},
+  {id:'n2-o2',groep:'m',naam:'Stikstofmonoxide in een automotor',L:[[1,'N2'],[1,'O2']],R:[[2,'NO']]},
+  {id:'h2s-o2',groep:'m',naam:'Waterstofsulfide verbranden',L:[[2,'H2S'],[3,'O2']],R:[[2,'H2O'],[2,'SO2']]},
+  {id:'c2h6-o2',groep:'h',naam:'Ethaan verbranden',L:[[2,'C2H6'],[7,'O2']],R:[[4,'CO2'],[6,'H2O']]},
+  {id:'ch4o-o2',groep:'h',naam:'Methanol verbranden',L:[[2,'CH4O'],[3,'O2']],R:[[2,'CO2'],[4,'H2O']]},
+  {id:'fotosynthese',groep:'h',naam:'Fotosynthese',L:[[6,'CO2'],[6,'H2O']],R:[[1,'C6H12O6'],[6,'O2']]},
+  {id:'cellen',groep:'h',naam:'Verbranding in je cellen',L:[[1,'C6H12O6'],[6,'O2']],R:[[6,'CO2'],[6,'H2O']]},
+  {id:'c2h2-o2',groep:'h',naam:'Ethyn verbranden in een lasbrander',L:[[2,'C2H2'],[5,'O2']],R:[[4,'CO2'],[2,'H2O']]},
+  {id:'c2h4-o2',groep:'h',naam:'Etheen verbranden',L:[[1,'C2H4'],[3,'O2']],R:[[2,'CO2'],[2,'H2O']]},
+  {id:'hoogoven',groep:'h',naam:'IJzer winnen in de hoogoven',L:[[1,'Fe2O3'],[3,'CO']],R:[[2,'Fe'],[3,'CO2']]},
+  {id:'fe2o3-c',groep:'h',naam:'IJzer winnen met koolstof',L:[[2,'Fe2O3'],[3,'C']],R:[[4,'Fe'],[3,'CO2']]},
+  {id:'nh3-o2-n2',groep:'h',naam:'Ammoniak verbranden',L:[[4,'NH3'],[3,'O2']],R:[[2,'N2'],[6,'H2O']]},
+  {id:'cs2-o2',groep:'h',naam:'Koolstofdisulfide verbranden',L:[[1,'CS2'],[3,'O2']],R:[[1,'CO2'],[2,'SO2']]},
+  {id:'nh3-o2-no',groep:'h',naam:'Ammoniak reageert met zuurstof tot stikstofmonoxide',L:[[4,'NH3'],[5,'O2']],R:[[4,'NO'],[6,'H2O']]},
 ];
+/** Groepen zoals in het Reactielab: e = eenvoudig, m = meer getallen, h = grotere moleculen. */
+export const GROEP={e:'eenvoudig',m:'meer getallen',h:'grotere moleculen'};
 /** Alle stoffen van een reactie op volgorde, met coëfficiënt en kant. */
 export const plekken=rx=>[...rx.L.map(([n,f])=>({n,f,kant:'L'})),...rx.R.map(([n,f])=>({n,f,kant:'R'}))];
 
@@ -129,10 +168,11 @@ const LIJST_M=['H2O','CO2','NH3','CH4','O2','MgO','CuO','NaCl','SO2','Al2O3','Fe
 const kies=(a,rnd)=>a[Math.floor(rnd()*a.length)];
 
 /** Een opgave voor de hele route (level 3) of alleen de verhouding (level 2). */
-export function maakRekenopgave(rnd=Math.random){
+export function maakRekenopgave(rnd=Math.random,groepen=['e','m','h']){
+  const lijst=REACTIES.filter(r=>groepen.includes(r.groep));
   let rx,P,a,b,poging=0;
   // geen paar met zichzelf, en geen paar met verhouding ±1 (zoals S en O₂): dan staat het antwoord bijna in de vraag
-  do{rx=kies(REACTIES,rnd);P=plekken(rx);
+  do{rx=kies(lijst,rnd);P=plekken(rx);
     const ia=Math.floor(rnd()*P.length);let ib=Math.floor(rnd()*(P.length-1));if(ib>=ia)ib++;
     a=P[ia].f;b=P[ib].f;}
   while(Math.abs(massaverhouding(rx,b)/massaverhouding(rx,a)-1)<0.05&&poging++<50);
@@ -171,7 +211,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
       uitwerking:somTekst(f),gevraagdKort:`molecuulmassa ${mooi(f)} = ? u`,
       els,resultaat:`${mooi(f)} = ${nl(molmassa(f))} u`};
   }
-  const o=maakRekenopgave(rnd),T=opgaveTekst(o),{rx,a,b}=o,P=plekken(rx);
+  const o=maakRekenopgave(rnd,support==='full'?['e','m']:['e','m','h']),T=opgaveTekst(o),{rx,a,b}=o,P=plekken(rx);
   const naamOpt=P.map(p=>`${STOF[p.f]} (${mooi(p.f)})`);
   const iA=P.findIndex(p=>p.f===a),iB=P.findIndex(p=>p.f===b);
   // kolommen in de volgorde van de reactievergelijking
