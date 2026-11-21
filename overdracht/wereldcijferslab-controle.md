@@ -32,3 +32,11 @@ De browsercontrole gebruikt Playwright en axe. Start lokaal `python3 -m http.ser
 ## Mobiel
 
 ![Wereldcijferslab op 390 px met EU-27 geselecteerd, bevolkingsgrafiek en categorieknoppen](../bronnen/wereldcijferslab/controlebeelden/mobiel.jpg)
+
+## Regressiecontrole bevolkingsmonitor, 21 november 2026
+
+De monitor toont een vaste gepubliceerde stand en updatet de berekende rijen vanuit de absolute UTC-tijd. Het uurtempo geeft ook bij langzame stromen informatie tussen zichtbare rekenstappen. Ontbrekende of verouderde bronnen geven een tekstmelding. De bestaande historische grafieken en de fictieve simulatie houden hun eigen gegevens. De monitor linkt naar Bevolkingslab.
+
+De uitgebreide Node-suite heeft 33 tests. Met een vaste klok controleert de browser de eerste stand, pauzeren, hervatten, verminderde beweging, verborgen tabblad en de jaargrens. Na één minuut in het wereldmodel zijn de berekende stand, geboorten en sterfgevallen gestegen. De gepubliceerde stand blijft gelijk. De suite controleert bronjaren, de drie gebieden, ontbrekende migratiereeksen en het aflopen van een bevolkingsschatting. Chromium 156 en WebKit 27.2 controleren de uitgepakte productie-ZIP op 390, 768, 1024, 1280 en 1920 px. De updater heeft vijf Python-tests. De bronmomentopname is ongewijzigd. De afzonderlijke broncontrole blijft onder [#619](https://github.com/jtreinders/Oefenlab/issues/619).
+
+Serve de uitgepakte ZIP via HTTP en geef het adres mee als `WERELDCIJFERS_BASE`. Draai de bestaande Playwright- en axe-suite. Stel `WERELDCIJFERS_BEELDEN` in voor de schermafbeeldingen, inclusief de monitor vóór en na een vaste tijdsprong. De live versie vereist een afzonderlijke publicatiehandeling.

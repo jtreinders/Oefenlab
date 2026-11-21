@@ -92,11 +92,11 @@ async function checkPage(engine, browser, data, tasks) {
   assert.equal(await graph.locator('tbody tr').last().locator('td').innerText(), heroNumber('NLD'));
   assert.ok(await population.getByRole('link', {name: /Wereldbank WDI/}).count());
   await checkAxe(page, engine + ' Vrij proberen met grafiek en open informatiepaneel');
-  await population.getByRole('link', {name:/Onderzoek hoe de bevolking verandert in Bevolkingslab/}).click();
-  await page.locator('#view-label').waitFor();
-  assert.equal(new URL(page.url()).pathname, '/aardrijkskunde/bevolkingslab/index.html');
-  assert.match(await page.locator('#view-label').innerText(), /Fictief scenario/);
-  assert.equal(await page.locator('#tab-free').getAttribute('aria-selected'), 'true');
+  const populationLink = population.getByRole('link', {name:/Onderzoek hoe de bevolking verandert in Bevolkingslab/});
+  const href = new URL(await populationLink.getAttribute('href'), page.url());
+  assert.equal(href.pathname, '/aardrijkskunde/bevolkingslab/index.html');
+  // Het doel blijft bereikbaar onafhankelijk van de afzonderlijke startreparatie daar.
+  assert.ok((await page.request.get(href.href)).ok());
   await go();
 
   await page.getByRole('button', {name:'Milieu en energie', exact:true}).click();
@@ -160,10 +160,64 @@ async function checkPage(engine, browser, data, tasks) {
   await main.close();
 }
 
+async function checkMonitor(browser, save) {
+  const context = await browser.newContext({viewport: {width: 1280, height: 1000}, reducedMotion: 'reduce'});
+  const page = await context.newPage();
+  await page.clock.install({time});
+  await page.clock.pauseAt(new Date(+time + 1000));
+  await page.goto(new URL(path, base).href);
+  const monitor = page.locator('#bevolkingsmonitor');
+  const value = code => monitor.locator(`[data-reading="${code}"] .monitor-value`);
+  const pause = page.locator('#pauze');
+  const digits = text => Number(text.replace(/[≈. ]/g, ''));
+  await monitor.waitFor();
+  assert.equal(await monitor.locator('dt').count(), 8);
+  assert.match(await value('immigration').innerText(), /≈/);
+  assert.match(await value('emigration').innerText(), /≈/);
+  assert.match(await value('natural').innerText(), /−|-/);
+  assert.match(await value('migration').innerText(), /≈/);
+  assert.match(await monitor.getByRole('link', {name:'Onderzoek bevolkingsverandering in Bevolkingslab'}).getAttribute('href'),
+    /bevolkingslab\/index\.html$/);
+  await page.getByRole('button', {name:'EU-27', exact:true}).click();
+  assert.match(await value('current').innerText(), /≈/);
+  assert.equal(await value('immigration').innerText(), 'Geen schatting');
+  assert.equal(await value('migration').innerText(), 'Geen schatting');
+  assert.match(await monitor.innerText(), /EU-buitengrens/);
+  await page.getByRole('button', {name:'Wereld', exact:true}).click();
+  assert.match(await monitor.innerText(), /Bronjaar 2024/);
+  assert.match(await monitor.innerText(), /Modeltempo.*per uur/);
+  assert.match(await monitor.innerText(), /De wereld heeft geen buitengrens/);
+  const official = await value('population').innerText();
+  const initial = await Promise.all(['current', 'births', 'deaths'].map(code => value(code).innerText()));
+  await page.clock.fastForward(60000);
+  for (const [index, code] of ['current', 'births', 'deaths'].entries()) {
+    assert.equal(await value(code).innerText(), initial[index], 'Verminderde beweging start gepauzeerd');
+  }
+  if (save) {
+    mkdirSync(reportDir, {recursive:true});
+    await monitor.screenshot({path:`${reportDir}/wereldcijfers-tellers.png`});
+  }
+  await pause.click();
+  for (const [index, code] of ['current', 'births', 'deaths'].entries()) {
+    assert.ok(digits(await value(code).innerText()) > digits(initial[index]), code);
+  }
+  assert.equal(await value('population').innerText(), official);
+  if (save) await monitor.screenshot({path:`${reportDir}/wereldcijfers-na-een-minuut.png`});
+
+  await pause.click();
+  const paused = await value('current').innerText();
+  await page.clock.fastForward(60000);
+  assert.equal(await value('current').innerText(), paused);
+  await pause.click();
+  assert.ok(digits(await value('current').innerText()) > digits(paused));
+  await context.close();
+}
+
 async function checkClock(browser) {
   const context = await browser.newContext({reducedMotion:'no-preference'});
   const page = await context.newPage();
-  await page.clock.install({time:new Date('2026-12-31T23:59:58Z')});
+  await page.clock.install({time:new Date('2026-12-31T23:59:56Z')});
+  await page.clock.pauseAt(new Date('2026-12-31T23:59:58Z'));
   await page.goto(new URL(path, base).href);
   await page.locator('#laden').waitFor({state:'hidden'});
   const births = page.locator('#teller-births .counter-number');
@@ -171,6 +225,8 @@ async function checkClock(browser) {
   await page.clock.fastForward(5000);
   assert.equal(await births.innerText(), '0');
   assert.match(await page.locator('#teller-births > summary').innerText(), /Sinds 1 januari 2027/);
+  assert.match(await page.locator('#monitor-period').innerText(), /Sinds 1 januari 2027/i);
+  assert.equal(await page.locator('[data-reading="current"] .monitor-value').innerText(), 'Geen schatting');
   await page.locator('#pauze').click();
   await page.clock.fastForward(4 * 24 * 3600 * 1000);
   assert.equal(await births.innerText(), '0');
@@ -258,10 +314,12 @@ async function screenshots(browser) {
     ['WebKit', webkit, {}],
   ];
   for (const [name, engine, options] of matrix) {
+    if (process.env.BROWSER && process.env.BROWSER !== name.toLowerCase()) continue;
     const browser = await engine.launch(options);
     try {
       await checkPage(name, browser, data, tasks);
       await checkClock(browser);
+      await checkMonitor(browser, name === 'WebKit' && reportDir);
       await checkFailures(browser);
       await checkTouch(browser);
       if (name === 'Chromium' && reportDir) await screenshots(browser);
