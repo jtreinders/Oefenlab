@@ -16,7 +16,7 @@ TOETSLAB.add({
  foutsoorten:{
   oplosspoel:{t:'Je haalt oplosmiddel en spoelmiddel door elkaar',tip:'Lost er iets op in het water? Dan is water een oplosmiddel. Spoelt het water iets weg dat niet oplost (zand, poep)? Dan is het een spoelmiddel.'},
   zeepkop:{t:'Je haalt de kop en de staart van zeep door elkaar',tip:'De kop lost op in water, de staart in vet. Om een vetdruppel zitten de staarten in het vet en steken de koppen in het water.'},
-  phrichting:{t:'Je haalt de richting van de pH-schaal door elkaar',tip:'Onder 7 is zuur, 7 is neutraal, boven 7 is basisch. Verdunnen schuift de pH altijd richting 7.'},
+  phrichting:{t:'Je haalt de richting van de pH-schaal door elkaar',tip:'Onder 7 is zuur, 7 is neutraal, boven 7 is basisch. Verdunnen met water brengt de pH dichter bij 7, maar nooit voorbij 7.'},
   schema:{t:'Je zet het reactieschema niet goed',tip:'Links van de pijl staan de beginstoffen (zuur + base), rechts de reactieproducten. Schrijf het in woorden.'},
  },
  id:'water-3tl', vak:'scheikunde', titel:'Water, schoonmaken, zuren en basen', jaren:[3], niveaus:['vmbo-gt'],
