@@ -6,7 +6,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 
 const url = new URL('/aardrijkskunde/bevolkingslab/index.html', process.env.BASE_URL || 'http://127.0.0.1:8768');
 const screenshots = process.env.BEVOLKINGSLAB_SCREENSHOTS;
-const widths = [390, 768, 1024, 1280, 1920];
+const widths = [375, 390, 430, 768, 1024, 1280, 1920];
 
 async function verifyWidth(page, label) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, label);
@@ -30,18 +30,25 @@ function watch(page) {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('request', request => { if (new URL(request.url()).origin !== url.origin) errors.push(request.url()); });
   page.on('requestfailed', request => errors.push(request.failure()?.errorText + ' ' + request.url()));
-  page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ' ' + response.url()); });
+  page.on('response', response => {
+    const path = new URL(response.url()).pathname;
+    if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
+    if (response.status() !== 304 && /\.m?js$/.test(path) && !/^(application|text)\/(x-)?(java|ecma)script\b/i.test(response.headers()['content-type'])) {
+      errors.push('JavaScript-MIME ontbreekt: ' + path + ' ' + response.headers()['content-type']);
+    }
+  });
   return errors;
 }
 
 async function open(page) {
   await page.goto(url.href);
-  await page.waitForFunction(() => document.querySelector('#view-year').textContent === '2025');
+  await page.locator('#simulation').waitFor();
+  assert.equal(await page.locator('#view-year').textContent(), '2025');
 }
 async function matrix(browser, engine) {
   for (const width of widths) {
-    const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 1000 },
-      reducedMotion: 'reduce', hasTouch: width === 390 });
+    const context = await browser.newContext({ viewport: { width, height: width < 800 ? 844 : 1000 }, isMobile: width <= 430,
+      reducedMotion: 'reduce', hasTouch: width <= 768 });
     try {
       const page = await context.newPage();
       const errors = watch(page);
@@ -51,9 +58,34 @@ async function matrix(browser, engine) {
       assert.match(await page.getByRole('img', { name: /Bevolkingspiramide/ }).getAttribute('aria-label'), /2025.*mannen links/);
       assert.match(await page.getByRole('link', { name: /Terug naar Aardrijkskunde/ }).getAttribute('href'), /#vak-aardrijkskunde/);
       assert.equal(await $('#pyramid .age-row').count(), 21);
+      assert.deepEqual(await Promise.all(['#scenario', '#age-band', '#year-compare', '#compare', '#pyramid-unit', '#speed']
+        .map(selector => $(selector + ' option').count())), [6, 21, 32, 12, 2, 3]);
+      assert.deepEqual(await $('#year-compare option').evaluateAll(options => options.slice(1).map(option => +option.value)),
+        Array.from({ length: 31 }, (_, index) => 2025 + index));
+      for (const [name, min, max] of [['fertility', '0', '6'], ['mortality', '0', '3'],
+        ['immigration', '0', '6000'], ['emigration', '0', '6000']]) {
+        const slider = $('#settings #' + name);
+        assert.ok(await slider.isVisible());
+        assert.equal(await slider.getAttribute('min'), min);
+        assert.equal(await slider.getAttribute('max'), max);
+      }
+      const widths = await $('#pyramid .bar-data:is(.men, .women)').evaluateAll(bars =>
+        bars.map(bar => [bar.getBoundingClientRect().width, bar.getBoundingClientRect().height]));
+      assert.equal(widths.length, 42);
+      assert.ok(widths.every(([width, height]) => width > 0 && height > 0));
+      assert.ok(widths[0][0] > widths[40][0] * 5, 'Jongste balk breder dan de open 100+-groep');
+      assert.ok(widths[1][0] > widths[41][0] * 5);
+      if (width <= 430) assert.ok(await $('#pyramid').evaluate(node => node.getBoundingClientRect().bottom < innerHeight));
       assert.equal(await $('.bar-data').first().evaluate(node => getComputedStyle(node).transitionDuration), '0s');
       if (width === 390) {
-        if (engine === 'chromium') await shot(page, 'mobiel');
+        if (engine === 'webkit' || process.env.BROWSER === 'chromium') {
+          await shot(page, 'mobiel');
+          await shot(page, 'piramide', $('#pyramid-view'));
+          await $('#scenario').evaluate(select => { select.size = select.options.length; });
+          await shot(page, 'zes-scenarios', $('#scenario'));
+          await $('#scenario').evaluate(select => select.removeAttribute('size'));
+          await shot(page, 'vier-instellingen', $('.controls'));
+        }
         await $('[data-band="3"] .row-bg').tap();
         assert.equal(await $('#age-band').inputValue(), '3');
         assert.match(await $('#age-detail').innerText(), /15–19 jaar.*Mannen.*Vrouwen.*Totaal/);
@@ -128,6 +160,7 @@ async function flows(browser, engine) {
     await $('.data > summary').click();
     let expected = model.simulate(model.initialPopulation(model.SCENARIOS[0].shape), model.SCENARIOS[0].settings).at(-1);
     const format = questions.number;
+    await shot(page, '2055', $('.viewer-card'));
     assert.ok((await $('#population-chart p').innerText()).startsWith(format(expected.total)));
     for (const [age, [men, women]] of expected.bands.entries()) {
       const row = $('#data-table tbody tr').nth(20 - age);
@@ -140,12 +173,27 @@ async function flows(browser, engine) {
     await $('.data > summary').click();
     await $('#scenario').selectOption('immigratie');
     await $('#compare').selectOption('no-immigration');
-    for (const parameter of Object.keys(model.PARAMETERS)) await $('#' + parameter).press('End');
+    await $('#year').press('End');
+    const plots = ['#population-chart', '#age-chart', '#flow-chart'].map(id => $(id + ' polyline').first());
+    for (const parameter of Object.keys(model.PARAMETERS)) {
+      const output = $('#' + parameter + '-value');
+      const before = await output.textContent();
+      const bars = await $('.bar-data.men').first().evaluate(node => node.style.transform);
+      const lines = await Promise.all(plots.map(plot => plot.getAttribute('points')));
+      await $('#' + parameter).press('End');
+      assert.notEqual(await output.textContent(), before);
+      assert.notEqual(await $('.bar-data.men').first().evaluate(node => node.style.transform), bars);
+      for (const [index, plot] of plots.entries()) assert.notEqual(await plot.getAttribute('points'), lines[index]);
+    }
     await $('#year').press('End');
     const finalSettings = { fertility: 6, mortality: 3, immigration: 6000, emigration: 6000 };
     expected = model.simulate(model.initialPopulation('evenwichtig'), finalSettings).at(-1);
     const alt = model.simulate(model.initialPopulation('evenwichtig'), { ...finalSettings, immigration: 0 }).at(-1);
     assert.deepEqual(await $('#contrast tbody tr').first().locator('td').allInnerTexts(), [format(expected.total), format(alt.total)]);
+    const previous = model.simulate(model.initialPopulation('evenwichtig'), finalSettings).at(-2);
+    assert.equal(previous.total + expected.flows.births - expected.flows.deaths
+      + expected.flows.immigration - expected.flows.emigration, expected.total);
+    assert.match(await $('#balance').textContent(), new RegExp('= ' + format(expected.total).replace('.', '\\.') + ' inwoners'));
     assert.equal(await $('#year-compare').inputValue(), '');
     assert.ok(await $('.reference-bar').filter({ visible: true }).count() > 0);
     await audit(page, 'Vrij proberen');
@@ -167,13 +215,14 @@ async function flows(browser, engine) {
     await $('#play').click();
     console.log(engine, '90 frames:', frames.max.toFixed(1), 'ms maximaal,', frames.over50, 'boven 50 ms.');
 
-    if (engine === 'chromium') {
+    if (engine === 'webkit' || process.env.BROWSER === 'chromium') {
       await $('#scenario').selectOption('immigratie');
       await $('#pyramid-unit').selectOption('count');
       await $('#age-band').selectOption('5');
       await $('#track').click();
       await $('#year').press('End');
       await page.evaluate(() => scrollTo(0, 0));
+      await shot(page, 'cohort', $('.viewer-card'));
       await shot(page, 'desktop');
       await shot(page, 'grafieken', $('#trends'));
     }
@@ -246,6 +295,31 @@ async function flows(browser, engine) {
   console.log(engine, 'bediening, model-grafiekvergelijking, oefenronde, opslag en alle werkvormen met axe.');
 }
 
+async function startupFailure(browser) {
+  for (const asset of ['model.js', 'animatie-bediening.js', 'start.js']) {
+    const page = await browser.newPage();
+    try {
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      const pattern = '**/' + asset;
+      await page.route(pattern, route => asset === 'model.js'
+        ? route.fulfill({ contentType: 'application/octet-stream', body: 'export const START = 2025;' })
+        : route.abort());
+      await page.goto(url.href);
+      await page.getByText(/De simulatie kon niet starten/).waitFor();
+      assert.equal(await page.locator('#pyramid').isVisible(), false);
+      assert.equal(await page.locator('#play').isVisible(), false);
+      assert.equal(await page.getByRole('tablist').isVisible(), false);
+      assert.deepEqual(errors, []);
+      await page.unroute(pattern);
+      await page.getByRole('button', { name: 'Opnieuw laden' }).click();
+      await page.locator('#pyramid').waitFor();
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 (async () => {
   const engines = { chromium, webkit };
   for (const engine of process.env.BROWSER ? [process.env.BROWSER] : Object.keys(engines)) {
@@ -255,6 +329,7 @@ async function flows(browser, engine) {
       console.log(engine, browser.version());
       await matrix(browser, engine);
       await flows(browser, engine);
+      await startupFailure(browser);
     } finally {
       await browser.close();
     }
