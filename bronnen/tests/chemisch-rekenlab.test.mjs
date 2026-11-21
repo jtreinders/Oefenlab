@@ -53,3 +53,9 @@ test('foutdiagnose herkent de typische denkfouten',()=>{
   assert.equal(K.diagnose(o2,16*44/16).stap,'gevraagd');
   assert.equal(K.diagnose(o2,123).soort,'reken');
 });
+test('afronden: rekenen met 2 decimalen in Binas wordt niet afgekeurd',()=>{
+  const q=K.maakVraag(1,'full');const v={goed:K.molmassa('Fe2O3'),tol:K.tolM(K.molmassa('Fe2O3'))};
+  assert.ok(K.controleerVeld(v,'159,7').ok,'Fe₂O₃ met Fe = 55,85');assert.ok(!K.controleerVeld(v,'143,6').ok,'zonder index blijft fout');
+  const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
+  assert.equal(K.diagnose(o,19.9*1.025).soort,'afronding');
+});

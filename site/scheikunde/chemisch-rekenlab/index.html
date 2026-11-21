@@ -82,8 +82,8 @@ table.vt td.uit{font-weight:700;color:var(--ol-good);background:var(--ol-good-bg
     <summary>Voor de docent: model, afspraken en bronnen</summary>
     <p><b>Proefversie.</b> Eerste module van het Chemisch Rekenlab: molecuulmassa, massaverhouding en rekenen met de verhoudingstabel (vmbo-TL, zonder mol). Massa- en volumepercentage en overmaat volgen; tot die tijd staan ze in het Meetlab en het Massalab.</p>
     <p><b>Atoommassa’s</b> met 1 decimaal, gelijk aan het Massalab (bijv. Mg = 24,3 u, O = 16,0 u). De kaartjes in het beeld zijn eigen gegevens; leerlingen zoeken dezelfde waarden op in het periodiek systeem van Binas. Molecuulmassa’s worden op 1 decimaal afgerond.</p>
-    <p><b>Nakijken:</b> komma of punt mag, een eenheid erachter mag. Het eindantwoord is goed binnen 1,5 % (minstens 0,05), zodat afronden in tussenstappen geen fout geeft.</p>
-    <p><b>Begeleiding:</b> drie hulpstanden zoals in de andere labs. Met hulp: alle stappen en hints zichtbaar. Minder hulp: molecuulmassa en massaverhouding in één stap, hints achter een knop. Zelfstandig: alleen “wat moet je uitrekenen?” en het antwoord. Bij een fout herkent het lab de denkfout (verhouding omgedraaid, getal vóór de formule vergeten, verkeerde stof, eenheid, niet gedeeld) en wijst het de stap aan waar je terug moet kijken. <i>Doe alles voor</i> vult de hele uitwerking in; die vraag telt dan niet als foutloos.</p>
+    <p><b>Nakijken:</b> komma of punt mag, een eenheid erachter mag. Het eindantwoord is goed binnen 1,5 % (minstens 0,05), zodat afronden in tussenstappen geen fout geeft. Molecuulmassa’s zijn ook goed als een leerling met 2 decimalen rekent (bijv. Fe = 55,85). Zit een antwoord er net naast (tot 4 %), dan noemt het lab dat een afrondverschil en geen denkfout.</p>
+    <p><b>Begeleiding:</b> drie hulpstanden zoals in de andere labs. Met hulp: alle stappen en hints zichtbaar. Minder hulp: molecuulmassa en massaverhouding in één stap, hints achter een knop. Zelfstandig: alleen “wat moet je uitrekenen?” en het antwoord; een hint blijft op te vragen en zet je niet terug naar meer hulp. Bij een fout herkent het lab de denkfout (verhouding omgedraaid, getal vóór de formule vergeten, verkeerde stof, eenheid, niet gedeeld) en wijst het de stap aan waar je terug moet kijken. <i>Doe alles voor</i> vult de hele uitwerking in; die vraag telt dan niet als foutloos.</p>
     <p><b>Verhoudingstabel:</b> de kolommen staan in de volgorde van de reactievergelijking. Bovenste rij: de massaverhouding (getal vóór de formule × molecuulmassa). Onderste rij: de massa’s in de opgave. De factor tussen de rijen verschijnt pas nadat de leerling het antwoord heeft gegeven.</p>
   </details>
 </div>
@@ -176,8 +176,8 @@ function beeldVoorVraag(){
     done('tabel')?'De bovenste rij keer hetzelfde getal geeft de onderste rij.':'De tabel vult zich als je de stappen doet.');
 }
 function supportDots(){const i=K.SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${K.SUP_LABEL[R.support]}</span>`;}
-function hint(t){if(!t||R.support==='none')return '';
-  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
+function hint(t){if(!t)return '';
+  if(R.support!=='full')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
   return `<p class="hand">${t}</p>`;}
 function vraagbalk(){
   const q=Q.q,heeftGevraagd=q.stappen.some(s=>s.vraagbalk),klaar=!heeftGevraagd||Q.stap>0;

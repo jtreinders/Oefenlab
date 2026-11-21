@@ -78,6 +78,8 @@ export function leesGetal(s){
 }
 export const dichtbij=(v,w,tol)=>Number.isFinite(v)&&Math.abs(v-w)<=tol+1e-9;
 export const tolVoor=w=>Math.max(0.051,Math.abs(w)*0.015);
+/** Tolerantie voor een molecuulmassa: ook goed als de leerling met 2 decimalen rekent (Mg = 24,31, Fe = 55,85). */
+export const tolM=w=>Math.max(0.051,Math.abs(w)*0.0012);
 
 /* ---------- rekenen met de verhoudingstabel ---------- */
 /** a = stof waarvan de massa gegeven is, b = gevraagde stof. */
@@ -106,6 +108,8 @@ export function diagnose(o,waarde){
     tekst:`Kijk naar de eenheid. De massa is gegeven in ${o.eenheid}; je antwoord is dan ook in ${o.eenheid}. Je hoeft niet om te rekenen.`};
   if(proef(m*mv(b)))return {soort:'delen',stap:'tabel',
     tekst:'Je hebt vermenigvuldigd, maar niet gedeeld. Reken eerst uit met welk getal je de bovenste rij vermenigvuldigt: gegeven massa ÷ massaverhouding.'};
+  if(Math.abs(waarde-want)<=Math.abs(want)*0.04)return {soort:'afronding',stap:'antwoord',
+    tekst:`Bijna goed: je zit er net naast. Rond je tussendoor af? Reken met de waarden uit de tabel en rond pas aan het eind af op 1 decimaal.`};
   return {soort:'reken',stap:'tabel',
     tekst:`Dit klopt niet. Kijk naar de verhoudingstabel: de bovenste rij keer hetzelfde getal geeft de onderste rij. Reken ${toon(m)} ÷ ${nl(mv(a))} × ${nl(mv(b))}.`};
 }
@@ -158,10 +162,10 @@ export function maakVraag(level,support='full',rnd=Math.random){
     const stappen=[];
     if(support==='full')stappen.push({id:'atomen',titel:'Zoek de atoommassa’s op',type:'getallen',
       hint:`Kijk in het periodiek systeem rechts (of in Binas). Je zoekt: ${els.map(e=>EL_NAAM[e]).join(', ')}.`,
-      velden:els.map(e=>({label:`atoommassa ${e} (${EL_NAAM[e]})`,goed:AM[e],tol:0.051,eenheid:'u'}))});
+      velden:els.map(e=>({label:`atoommassa ${e} (${EL_NAAM[e]})`,goed:AM[e],tol:0.06,eenheid:'u'}))});
     stappen.push({id:'antwoord',titel:'Reken de molecuulmassa uit',type:'getallen',kern:true,
       hint:`Tel de atomen: ${els.map(e=>`${at[e]} × ${e}`).join(', ')}. Vermenigvuldig en tel op.`,
-      velden:[{label:`molecuulmassa ${mooi(f)}`,goed:molmassa(f),tol:0.051,eenheid:'u',fouten:foutenM(f)}]});
+      velden:[{label:`molecuulmassa ${mooi(f)}`,goed:molmassa(f),tol:tolM(molmassa(f)),eenheid:'u',fouten:foutenM(f)}]});
     return {level,f,ask:`Bereken de molecuulmassa van ${STOF[f]||mooi(f)}.`,big:mooi(f),tag:'molecuulmassa',stappen,
       uitwerking:somTekst(f),gevraagdKort:`M(${mooi(f)}) = ? u`,
       els,resultaat:`${mooi(f)} = ${nl(molmassa(f))} u`};
@@ -175,7 +179,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
   const st={
     M:{id:'molmassa',titel:'Molecuulmassa’s uitrekenen',type:'getallen',
       hint:`${mooi(a)}: ${somTekst(a)}`.replace(/= [\d,]+ u$/,'= ?')+' · '+`${mooi(b)}: ${somTekst(b)}`.replace(/= [\d,]+ u$/,'= ?'),
-      velden:[a,b].map(f=>({label:`molecuulmassa ${mooi(f)}`,goed:molmassa(f),tol:0.051,eenheid:'u',fouten:foutenM(f)}))},
+      velden:[a,b].map(f=>({label:`molecuulmassa ${mooi(f)}`,goed:molmassa(f),tol:tolM(molmassa(f)),eenheid:'u',fouten:foutenM(f)}))},
     mv:{id:'verhouding',titel:'Massaverhouding: × het getal vóór de formule',type:'getallen',
       hint:[a,b].map(f=>{const n=P.find(p=>p.f===f).n;return `${n} × ${mooi(f)} = ${n} × ${nl(molmassa(f))}`;}).join(' · '),
       velden:[a,b].map(f=>{const n=P.find(p=>p.f===f).n;return {label:`${n} × ${mooi(f)}`,goed:massaverhouding(rx,f),tol:Math.max(0.051,massaverhouding(rx,f)*0.002),eenheid:'u',
@@ -184,7 +188,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
   if(level===2){
     const stappen=[];
     if(support==='full')stappen.push(st.M);
-    stappen.push({...st.mv,kern:true,hint:support==='none'?'':st.mv.hint});
+    stappen.push({...st.mv,kern:true});
     return {level,o,ask:`${rx.naam}. Bereken de massaverhouding ${mooi(a)} : ${mooi(b)}.`,big:vergelijking(rx),tag:'massaverhouding',stappen,
       gevraagdKort:`${mooi(a)} : ${mooi(b)} = ? : ?`,kolom,els,
       resultaat:`${mooi(a)} : ${mooi(b)} = ${nl(massaverhouding(rx,a))} : ${nl(massaverhouding(rx,b))}`};
@@ -211,7 +215,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
   let stappen;
   if(support==='full')stappen=[gevraagd,gegeven,st.M,st.mv,cellen,antwoord,terug];
   else if(support==='medium')stappen=[gevraagd,gegeven,{...st.mv,hint:st.M.hint+' · '+st.mv.hint},cellen,antwoord,terug];
-  else stappen=[gevraagd,{...antwoord,hint:''}];
+  else stappen=[gevraagd,antwoord];
   return {level,o,ask:T.context,zin:T.zin,big:T.vraag,tag:'verhoudingstabel',stappen,gevraagdKort:T.gevraagdKort,kolom,els,
     resultaat:`${toon(o.m)} ${o.eenheid} ${mooi(a)} → ${toon(o.want)} ${o.eenheid} ${mooi(b)}`};
 }
