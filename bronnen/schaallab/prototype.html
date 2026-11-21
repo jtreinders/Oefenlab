@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schaallab — technisch zoomprototype</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#16233b;background:#f3f6fb}*{box-sizing:border-box}
+body{margin:0}header{padding:12px 20px;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:1.3rem;margin:0}button{border:1px solid #b6c2d3;background:white;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #c2410c;outline-offset:3px}
+main{position:relative;height:calc(100dvh - 150px);min-height:350px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#ffffff,#e9eff8)}
+main:active{cursor:grabbing}.item{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);border:0;background:none;padding:6px;min-height:0;min-width:0;white-space:nowrap;cursor:pointer}
+.item .disc{display:block;border-radius:50%;box-shadow:inset -12px -10px 20px #0002,0 6px 20px #0002;border:1px solid #0002}
+.item span:last-child{font-size:13px;background:#ffffffdb;padding:3px 6px;border-radius:5px}
+footer{height:90px;background:white;padding:10px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+input{width:100%;accent-color:#c2410c}#detail{position:absolute;right:14px;top:14px;max-width:min(340px,90vw);background:#fff;padding:16px;border:1px solid #ccd5e1;border-radius:12px;box-shadow:0 8px 30px #0002}
+#detail[hidden]{display:none}#detail button{float:right}small{color:#536477}
+@media(max-width:600px){footer{grid-template-columns:1fr auto}footer label{grid-column:1/-1}main{height:calc(100dvh - 178px)}}
+</style></head><body>
+<header><h1>Schaallab <small>— technisch prototype, nog geen definitieve illustraties</small></h1><button id="fullscreen">Volledig scherm</button></header>
+<main id="stage" aria-label="Interactieve logaritmische schaal; gebruik de schuifbalk of plus en min">
+<section id="detail" hidden aria-live="polite"><button id="close" aria-label="Sluiten">×</button><h2 id="name"></h2><p id="measure"></p><p id="description"></p></section>
+</main>
+<footer><button id="minus" aria-label="Uitzoomen">−</button><label>Grootteorde: <output id="scale"></output><input id="zoom" type="range" min="-15" max="27" step=".01" value="0" aria-label="Logaritmische schaal in meters"></label><button id="plus" aria-label="Inzoomen">+</button></footer>
+<script>
+'use strict';
+// Illustraties zijn tijdelijke geometrische testvormen. Vervang ze in de beeldproductiefase.
+const objects=[
+['Proton',1e-15,'Een karakteristieke kernschaal; geen harde bolgrens.','#d67d5d'],
+['Waterstofatoom',1e-10,'Karakteristieke atomaire grootte.','#88a9dc'],
+['DNA-diameter',2e-9,'Breedte van de dubbele helix.','#9d83c8'],
+['Coronavirus',1e-7,'Benaderende diameter; varieert per virusdeeltje.','#74b9a5'],
+['Rode bloedcel',8e-6,'Gemiddelde diameter van een menselijke rode bloedcel.','#cf6970'],
+['Zandkorrel',5e-4,'Voorbeeld van een fijne zandkorrel.','#d5b36e'],
+['Mier',5e-3,'Benaderende lichaamslengte.','#716354'],
+['Voetbal',.22,'Diameter van een standaard voetbal.','#a8b3c4'],
+['Mens',1.75,'Voorbeeldlengte van een volwassene.','#df9b78'],
+['Blauwe vinvis',25,'Benaderende lengte van een volwassen dier.','#5b91b9'],
+['Eiffeltoren',330,'Hoogte inclusief antenne.','#aa9985'],
+['Mount Everest',8849,'Hoogte boven zeeniveau, niet de basisbreedte.','#9da9b6'],
+['Nederland',3e5,'Benaderende grootste lengte.','#86a6a0'],
+['Aarde',1.2742e7,'Gemiddelde diameter.','#609fc4'],
+['Jupiter',1.3982e8,'Benaderende gemiddelde diameter.','#d4a57e'],
+['Zon',1.3927e9,'Benaderende diameter.','#f1bc62'],
+['Betelgeuze',1e12,'Indicatieve orde van grootte; sterk onzeker.','#d46b57'],
+['Zonnestelsel',9e12,'Benaderende diameter tot de baan van Neptunus.','#a6a2ca'],
+['Melkweg',9.5e20,'Benaderende diameter van de stellaire schijf.','#8d9cbd'],
+['Waarneembare heelal',8.8e26,'Benaderende huidige diameter van het waarneembare heelal.','#a9a3cb']
+].map(([name,meters,description,color])=>({name,meters,description,color,log:Math.log10(meters)}));
+const stage=document.querySelector('#stage'),zoom=document.querySelector('#zoom'),scale=document.querySelector('#scale'),detail=document.querySelector('#detail');
+let center=0,drag=null;const clamp=x=>Math.max(-15,Math.min(27,x));
+function render(){const w=stage.clientWidth,h=stage.clientHeight,unit=Math.max(85,Math.min(160,w/5));scale.textContent='10'+sup(Math.floor(center))+' m';zoom.value=center;
+stage.querySelectorAll('.item').forEach(n=>n.remove());
+for(const o of objects){const dx=(o.log-center)*unit;if(dx< -w/2-150||dx>w/2+150)continue;
+const b=document.createElement('button');b.className='item';b.style.left=(w/2+dx)+'px';
+const rank=objects.indexOf(o);b.style.top=(h*(.24+.16*(rank%4)))+'px';
+const disc=document.createElement('span');disc.className='disc';const size=Math.max(16,Math.min(108,45+14*(o.log-center)));disc.style.width=size+'px';disc.style.height=size+'px';disc.style.background=o.color;
+const label=document.createElement('span');label.textContent=o.name;b.append(disc,label);b.addEventListener('click',()=>show(o));stage.append(b);
+}}
+function sup(n){return String(n).replace(/[-0-9]/g,c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);}
+function set(v){center=clamp(v);render();}
+function show(o){document.querySelector('#name').textContent=o.name;document.querySelector('#measure').textContent='Karakteristieke afmeting: '+o.meters.toExponential(3)+' m';document.querySelector('#description').textContent=o.description;detail.hidden=false;}
+document.querySelector('#close').onclick=()=>detail.hidden=true;document.querySelector('#minus').onclick=()=>set(center+1);document.querySelector('#plus').onclick=()=>set(center-1);
+zoom.oninput=()=>set(Number(zoom.value));stage.addEventListener('wheel',e=>{e.preventDefault();set(center+Math.sign(e.deltaY)*.18)},{passive:false});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,center};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(drag)set(drag.center-(e.clientX-drag.x)/Math.max(85,Math.min(160,stage.clientWidth/5)))});
+stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+window.addEventListener('keydown',e=>{if(e.target===zoom)return;if(e.key==='+'||e.key==='=')set(center-.4);if(e.key==='-')set(center+.4)});
+document.querySelector('#fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+window.addEventListener('resize',render);render();
+</script></body></html>
