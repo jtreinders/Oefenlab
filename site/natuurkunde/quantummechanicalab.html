@@ -39,16 +39,23 @@
       <section id="oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden></section>
       <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij">
         <div class="card">
-          <div class="kop"><h2 id="module-titel">Dubbelespleetexperiment</h2>
-            <details class="info"><summary aria-label="Hulp bij vrij proberen">?</summary><p id="module-hulp"></p></details>
+          <div class="kop"><h2 id="module-titel" tabindex="-1">Dubbelespleetexperiment</h2>
+            <details class="info"><summary aria-label="Hulp bij vrij proberen"><span aria-hidden="true">?</span></summary><p id="module-hulp"></p></details>
           </div>
           <p class="hand">Hier zijn geen opgaven en geen score. <span id="module-doel"></span></p>
           <div id="regelaars"></div>
+          <a class="link q-mobiel-link" href="#beeld">Naar de simulatie</a>
         </div>
       </section>
-      <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+      <section id="uitleg" tabindex="-1" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
     </main>
-    <aside class="viewer-card" aria-label="Simulatie" id="beeld"></aside>
+    <aside class="viewer-card" aria-label="Simulatie" id="beeld" tabindex="-1"></aside>
+    <template id="beeld-sjabloon">
+      <div class="q-beeldnav">
+        <a class="link q-terug-vrij" href="#module-titel">Naar de instellingen</a>
+        <a class="link q-terug-uitleg" href="#uitleg">Naar de uitlegstappen</a>
+      </div>
+    </template>
   </div>
   <details class="card docent uitklap">
     <summary>Voor de docent</summary>

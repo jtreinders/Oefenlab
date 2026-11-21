@@ -5,10 +5,10 @@ import { assen, bijMaat, canvas, kleuren, curve, lijn, tekenvlak, tekst } from '
 const labels = {
   spleten: 'Histogram. De drie positiegebieden tellen 80, 20 en 10 detecties.',
   golfpakket: 'Twee golflijnen. Bij de verticale streep is het reële deel nul en het imaginaire deel positief.',
-  tunneling: 'De kansen op één tijdstip zijn links 60%, in de barrière 25% en rechts 15%.',
+  tunneling: 'Staafdiagram op één tijdstip. Links 60%, in de barrière 25% en rechts 15%.',
   put: 'Golffunctie met drie buiken en twee knopen tussen de wanden.',
   orbitalen: 'Doorsnede door een p-orbitaal. Oranje en blauw liggen aan weerszijden van een witte lijn.',
-  quantumgetallen: 'Heliumniveaus bij 19,82 en 20,96 eV boven de grondtoestand.'
+  quantumgetallen: 'Heliumniveaus boven de grondtoestand. 1s2s ³S₁ bij 19,82 eV. 1s2p ³P°₂ bij 20,96 eV.'
 };
 
 const panelen = new Map();
@@ -57,7 +57,7 @@ function vrijPakket(vlak) {
   curve(g, monsters.map(m => m.re), -2, dx, kleuren.blauw);
   curve(g, monsters.map(m => m.im), -2, dx, kleuren.paars, { streep: [5, 3] });
   lijn(g.ctx, g.x(.5), g.t, g.x(.5), g.b, kleuren.oranje);
-  tekst(g.ctx, 'Re Ψ (vol) · Im Ψ (streep)', g.r, 9, 'right');
+  tekst(g.ctx, 'Re Ψ (vol) · Im Ψ (streep)', g.r, 26, 'right');
 }
 
 function put(vlak) {
@@ -72,8 +72,8 @@ function put(vlak) {
 function doorsnede(vlak) {
   const { ctx, w, h } = vlak;
   const golf = orbitaalGolf(2, 1, 2, 1);
-  const k = Math.min(w - 20, h - 20);
-  const begin = (w - k) / 2, verticaal = (h - k) / 2;
+  const k = Math.min(w - 20, h - 24);
+  const begin = (w - k) / 2, verticaal = 17;
   const stappen = 64, px = k / stappen;
   for (let i = 0; i < stappen; i++) for (let j = 0; j < stappen; j++) {
     const x = ((i + .5) / stappen - .5) * 16;
@@ -84,13 +84,13 @@ function doorsnede(vlak) {
     ctx.fillRect(begin + i * px, verticaal + j * px, px + .15, px + .15);
   }
   ctx.globalAlpha = 1;
-  tekst(ctx, 'xz-vlak', begin + k + 8, verticaal + 12);
+  tekst(ctx, 'xz-vlak', w / 2, 8, 'center');
 }
 
 function helium(vlak) {
   const g = assen(vlak, { xMin: 0, xMax: 1, xStappen: 0, yMin: 19, yMax: 22, yStappen: 3,
     xNaam: '', yNaam: 'Excitatie-energie (eV)' });
-  [[19.82, '1s2s ³S₁'], [20.96, '1s2p ³P₂']].forEach(([niveau, naam]) => {
+  [[19.82, '1s2s ³S₁'], [20.96, '1s2p ³P°₂']].forEach(([niveau, naam]) => {
     lijn(g.ctx, g.l, g.y(niveau), g.r, g.y(niveau), kleuren.blauw, 2);
     tekst(g.ctx, naam, (g.l + g.r) / 2, g.y(niveau) - 8, 'center');
   });

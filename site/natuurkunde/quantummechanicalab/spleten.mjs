@@ -29,6 +29,7 @@ export function spleten(voorbeeld = {}) {
   function werkBij() {
     verdeling = spleetVerdeling(p);
     wis();
+    reactie.textContent = '';
   }
   const transport = afspelen(ui.beeld, {
     stap(dt) {
@@ -77,13 +78,14 @@ export function spleten(voorbeeld = {}) {
     'samen', v => { theorie = v === 'samen'; teken(); }).label, acties);
   const voorspelling = element('details', 'q-inset');
   voorspelling.append(element('summary', '', 'Voorspel eerst'),
-    element('p', '', 'Schuif λ omlaag. Verwacht je dat de faseordes dichter bij elkaar komen? Kies en voer daarna de wijziging uit.'));
+    element('p', '', 'Kies twee coherente spleten. Voorspel wat er met de afstand tussen de faseordes gebeurt als je λ verkleint. Probeer het daarna uit.'));
   let antwoord;
   const keuzeVoorspelling = keuze('Mijn voorspelling', [['', 'Kies'], ['dicht', 'Dichter bij elkaar'],
     ['ver', 'Verder uit elkaar'], ['gelijk', 'Even ver uit elkaar']], '', v => { antwoord = v; });
   const reactie = element('p');
   reactie.setAttribute('role', 'status');
   voorspelling.append(keuzeVoorspelling.label, knop('Verklein λ', () => {
+    if (p.modus !== 'coherent') { reactie.textContent = 'Kies de opstelling Twee spleten om faseordes te vergelijken.'; return; }
     if (p.lambda <= 350) { reactie.textContent = 'λ staat op de laagste stand. Verhoog λ en probeer opnieuw.'; return; }
     p.lambda = Math.max(350, p.lambda - 100);
     lambda.zet(p.lambda);
@@ -93,7 +95,8 @@ export function spleten(voorbeeld = {}) {
   }), reactie);
   ui.regelaars.append(voorspelling);
   const veldwaarschuwing = element('p', 'q-field-warning');
-  ui.bijschrift.append(veldwaarschuwing, element('p', '', 'Elke stip stelt één detectie voor. Het scherm toont maximaal de 3.200 nieuwste stippen. Het histogram telt alle detecties.'));
+  veldwaarschuwing.textContent = 'Ideaal verreveldpatroon. Bij deze instellingen kan een scherm zonder lens een ander patroon geven.';
+  ui.bijschrift.append(veldwaarschuwing, element('p', '', 'Elke stip stelt één detectie voor. In dit model bepaalt alleen de horizontale positie de kans. Het scherm toont maximaal de 3.200 nieuwste stippen. Het histogram telt alle detecties binnen ±15 mm.'));
 
   function tekenOpstelling() {
     const beeld = tekenvlak(opstelling, 174);
@@ -146,8 +149,8 @@ export function spleten(voorbeeld = {}) {
     const histogram = (h, n) => Array.from(h, v => n ? v / (.3 * n) : 0);
     const nu = histogram(telling, aantal);
     const eerder = vergelijking ? histogram(vergelijking.telling, vergelijking.aantal) : [];
-    const maximum = Math.max(.1, ...nu, ...eerder, ...verdeling.dichtheid,
-      ...(vergelijking?.verdeling.dichtheid || []));
+    const maximum = Math.max(.1, ...nu, ...eerder, ...(theorie ? verdeling.dichtheid : []),
+      ...(theorie && vergelijking ? vergelijking.verdeling.dichtheid : []));
     const stap = maximum > .5 ? .5 : .1;
     const g = assen(vlak, { xMin: -limiet, xMax: limiet, yMax: Math.ceil(maximum / stap) * stap,
       xNaam: 'Positie y (mm)', yNaam: 'Kansdichtheid (mm⁻¹)' });
@@ -171,7 +174,6 @@ export function spleten(voorbeeld = {}) {
     const aperture = (p.a + (p.modus === 'een' ? 0 : p.d)) / 2;
     const fresnel = aperture ** 2 / (p.lambda * 1e-6 * p.L * 1000);
     veldwaarschuwing.hidden = fresnel < .15;
-    veldwaarschuwing.textContent = 'Ideaal verreveldpatroon. Bij deze instellingen kan een scherm zonder lens een ander patroon geven.';
     const v = vergelijking?.p;
     toon([aantal, p.modus === 'coherent' ? getal(faseOrde(1, p.lambda, p.d, p.L), 3) + ' mm' : '—',
       v ? `${getal(vergelijking.aantal)} detecties · ${v.lambda} nm · d ${getal(v.d)} mm · a ${getal(v.a)} mm · L ${getal(v.L)} m · ${modussen.find(([m]) => m === v.modus)[1]}` : '—']);
