@@ -8,7 +8,7 @@ h1{font-size:1.3rem;margin:0}button{border:1px solid #b6c2d3;background:white;bo
 button:focus-visible,input:focus-visible{outline:3px solid #c2410c;outline-offset:3px}
 main{position:relative;height:calc(100dvh - 150px);min-height:350px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#ffffff,#e9eff8)}
 main:active{cursor:grabbing}.item{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);border:0;background:none;padding:6px;min-height:0;min-width:0;white-space:nowrap;cursor:pointer}
-.item .disc{display:block;border-radius:50%;box-shadow:inset -12px -10px 20px #0002,0 6px 20px #0002;border:1px solid #0002}
+.item .disc{display:block;flex:none;border-radius:50%;box-shadow:inset -12px -10px 20px #0002,0 6px 20px #0002;border:1px solid #0002}
 .item span:last-child{font-size:13px;background:#ffffffdb;padding:3px 6px;border-radius:5px}
 footer{height:90px;background:white;padding:10px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
 input{width:100%;accent-color:#c2410c}#detail{position:absolute;right:14px;top:14px;max-width:min(340px,90vw);background:#fff;padding:16px;border:1px solid #ccd5e1;border-radius:12px;box-shadow:0 8px 30px #0002}
@@ -47,12 +47,16 @@ const objects=[
 ].map(([name,meters,description,color])=>({name,meters,description,color,log:Math.log10(meters)}));
 const stage=document.querySelector('#stage'),zoom=document.querySelector('#zoom'),scale=document.querySelector('#scale'),detail=document.querySelector('#detail');
 let center=0,drag=null;const pointers=new Map();let pinch=null;const clamp=x=>Math.max(-15,Math.min(27,x));
-function render(){const w=stage.clientWidth,h=stage.clientHeight,unit=Math.max(85,Math.min(160,w/5));scale.textContent='10'+sup(Math.floor(center))+' m';zoom.value=center;
+function render(){const w=stage.clientWidth,h=stage.clientHeight,unit=Math.max(85,Math.min(160,w/5));scale.textContent='10'+sup(Math.floor(center))+' m per 100 px';zoom.value=center;
 stage.querySelectorAll('.item').forEach(n=>n.remove());
 for(const o of objects){const dx=(o.log-center)*unit;if(dx< -w/2-150||dx>w/2+150)continue;
 const b=document.createElement('button');b.className='item';b.style.left=(w/2+dx)+'px';
 const rank=objects.indexOf(o);b.style.top=(h*(.24+.16*(rank%4)))+'px';
-const disc=document.createElement('span');disc.className='disc';const size=Math.max(16,Math.min(108,45+14*(o.log-center)));disc.style.width=size+'px';disc.style.height=size+'px';disc.style.background=o.color;
+const disc=document.createElement('span');disc.className='disc';// Eén decennium = factor 10 in diameter. De schaalwaarde is de breedte van 100 px.
+const size=100*Math.pow(10,o.log-center);
+if(size<1.5){b.remove();continue;}
+disc.style.width=Math.min(size,10000)+'px';disc.style.height=Math.min(size,10000)+'px';disc.style.background=o.color;
+disc.title='Schaaldiameter: '+o.meters.toExponential(2)+' m';
 const label=document.createElement('span');label.textContent=o.name;b.append(disc,label);b.addEventListener('click',()=>show(o));stage.append(b);
 }}
 function sup(n){return String(n).replace(/[-0-9]/g,c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);}
