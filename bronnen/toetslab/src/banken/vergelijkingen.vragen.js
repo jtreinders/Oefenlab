@@ -53,7 +53,7 @@ const vragen=spec.map(([id,ld,type,p,moeilijkheid,rtti,jaren])=>({
   ftag:ld==='haakjes'?'haakjes':ld==='inklemmen'?'inklemmen':ld==='grafieken'||ld==='snijpunt'?'grafiek':'algebra',
   genereer:seed=>A.maak(id,seed),valideer:A.controleer
 }));
-TOETSLAB.add({id:'vergelijkingen',vak:'wiskunde',titel:'Vergelijkingen en formules',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,
+TOETSLAB.add({id:'vergelijkingen',vak:'wiskunde',titel:'Vergelijkingen en formules',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,rekenminimum:true,
   omschrijving:'Los vergelijkingen op, vul tabellen in, teken grafieken en bepaal snijpunten. Oefen ook inklemmen en contextvragen.',
   foutsoorten:{
     algebra:{t:'Vergelijkingen vragen nog oefening',tip:'Doe aan beide kanten hetzelfde. Controleer je oplossing door invullen in beide leden. Een geldige andere route mag.'},

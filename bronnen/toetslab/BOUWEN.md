@@ -1,5 +1,31 @@
 # Zo bouw je het Toetslab opnieuw
 
+## Vraagselectie per leerdoel (#645)
+
+De motor filtert eerst op niveau, leerjaar, moeilijkheid, vraagtype en gekozen
+leerdoelen. Gericht oefenen past ook het filter uit het advies toe. De motor
+kiest steeds een leerdoel met zo weinig mogelijk gekozen vragen en wisselt bij
+gelijke aantallen de volgorde willekeurig per poging. De ingestelde rekenreserve
+kan die verdeling begrenzen. Gekozen vragen staan in leerdoelvolgorde en vragen
+bij één informatieblok blijven bij elkaar in de volgorde van de bank.
+
+Per poging komt één vraag per familie in de toets, ook bij ‘alle’. Zijn er
+minder geschikte families dan gevraagd, dan toont het keuzescherm vooraf de
+kortere toetslengte. Bij een lege keuze is starten uitgeschakeld. Bij een
+volgende poging kan opnieuw een vraag uit dezelfde familie voorkomen.
+
+Het bankformaat is uitgebreid met de optionele velden `familie` en
+`rekenminimum`. Alle bestaande vraag-id's en opslag blijven bruikbaar. De
+rekenreserve is ingesteld op de bestaande rekenleerdoelen en voor de banken
+Vergelijkingen en Krachten. De drie taalbanken gebruiken de standaard zonder
+reserve. Geef nieuwe, uitwisselbare varianten expliciet dezelfde familie.
+Los geschreven vragen behouden hun eigen id als familie.
+Zie [het bankformaat](src/banken/LEESMIJ.txt).
+
+```sh
+node --test bronnen/toetslab/tests/selectie.cjs
+```
+
 ## Taalbanken klas 1–2 (12 november 2026)
 
 Drie vaste banken: Nederlands, Duits en Frans, elk 40 vragen. De optionele

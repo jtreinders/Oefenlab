@@ -24,7 +24,7 @@ TOETSLAB.add({
  leerdoelen:[
   {id:'wfunctie',t:'Je kunt beschrijven welke functie water heeft bij wassen, oplossen en het bereiden van voedsel.',lab:SM},
   {id:'wsoorten',t:'Je kunt verschillen in samenstelling noemen tussen drinkwater, zeewater, oppervlaktewater, grondwater en gedestilleerd water.',lab:SM},
-  {id:'wconc',t:'Je kunt de concentratie van een stof in een oplossing berekenen.',lab:ML},
+  {id:'wconc',rekenminimum:true,t:'Je kunt de concentratie van een stof in een oplossing berekenen.',lab:ML},
   {id:'wschoon',t:'Je kunt uitleggen hoe schoonmaken met water werkt.',lab:SM},
   {id:'zeep',t:'Je kunt beschrijven hoe zeep werkt.',lab:SM},
   {id:'ontsmet',t:'Je kunt uitleggen wat ontsmetten is.',lab:SM},

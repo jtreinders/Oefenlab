@@ -23,9 +23,9 @@ TOETSLAB.add({
   {id:'helder',t:'Je kunt een oplossing (helder) en een suspensie (troebel) herkennen.',lab:LAB('omg')},
   {id:'oplos',t:'Je kunt een stof uit een mengsel halen door eerst op te lossen en dan te filtreren. PLUS: je weet dat ook alcohol een oplosmiddel is.',lab:LAB('oopl')},
   {id:'massa',t:'Je kunt de massa van de inhoud van een bekerglas bepalen, ook met de tarra-knop.',lab:LAB('omas')},
-  {id:'volume',t:'Je kunt een volume bepalen: aflezen op ooghoogte, uitrekenen met l × b × h en met de onderdompelmethode.',lab:LAB('oev')},
+  {id:'volume',rekenminimum:true,t:'Je kunt een volume bepalen: aflezen op ooghoogte, uitrekenen met l × b × h en met de onderdompelmethode.',lab:LAB('oev')},
   {id:'eerlijk',t:'Je kunt stoffen eerlijk vergelijken met de massa van 1 cm³, en weet dat dichtheid een stofeigenschap is.',lab:LAB('over')},
-  {id:'dicht',t:'Je kunt de dichtheid uitrekenen en voorspellen of een voorwerp drijft, zweeft of zinkt.',lab:LAB('orho')},
+  {id:'dicht',rekenminimum:true,t:'Je kunt de dichtheid uitrekenen en voorspellen of een voorwerp drijft, zweeft of zinkt.',lab:LAB('orho')},
   {id:'uitzet',t:'PLUS: je kunt uitleggen wat er met massa, volume en dichtheid gebeurt als een stof warmer wordt.',lab:LAB('ouit')},
  ],
  vragen:[
