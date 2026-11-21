@@ -44,7 +44,7 @@ test('elke gegenereerde vraag is geldig (alle onderdelen en hulpstanden, 300 kee
 test('foutdiagnose herkent de typische denkfouten',()=>{
   const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
   assert.equal(K.diagnose(o,12*48.6/80.6).soort,'omgekeerd');
-  assert.equal(K.diagnose(o,12*48.6/80.6).stap,'tabel');
+  assert.equal(K.diagnose(o,12*48.6/80.6).stap,'rij');
   assert.equal(K.diagnose(o,19.9).soort,'goed');
   assert.equal(K.diagnose(o,12*80.6/48.6*1000).soort,'eenheid');
   const rx2=K.REACTIES.find(r=>r.id==='ch4-o2'),o2={rx:rx2,a:'CH4',b:'H2O',m:16,eenheid:'g'};
@@ -62,4 +62,20 @@ test('afronden: rekenen met 2 decimalen in Binas wordt niet afgekeurd',()=>{
 test('atoommassa\'s gelijk aan Binas vmbo-KGT tabel 33',()=>{
   const binas={H:1.0,C:12.0,N:14.0,O:16.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4};
   assert.deepEqual(K.AM,binas);
+});
+test('verhoudingstabel van JT: verhouding → 1 → echte massa, per fase',()=>{
+  const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
+  const rij=(f,ph)=>K.tabelModel(o,ph).rows.find(r=>r.f===f);
+  assert.equal(K.tabelModel(o,0).rows.length,3,'alle stoffen zijn een rij');
+  assert.equal(rij('Mg',2).c[1],undefined);
+  assert.equal(rij('Mg',3).c[1].v,48.6);assert.equal(rij('O2',3).c[1].rust,true);
+  assert.equal(rij('MgO',4).c[3].v,'?');assert.equal(rij('Mg',5).c[2].v,1);
+  assert.equal(rij('Mg',6).p[1].t,': 48,6');assert.equal(rij('Mg',7).p[2].t,'× 12,0');
+  assert.equal(K.nl(rij('MgO',8).c[2].v,3),'1,658');assert.equal(rij('MgO',8).c[3].v,'?','antwoord pas in de laatste fase');
+  assert.equal(K.toon(rij('MgO',9).c[3].v),'19,9');
+  for(let f=0;f<K.FASEN;f++){const t=K.faseTekst(o,f);assert.ok(t.t&&t.p&&t.c,`tekst fase ${f}`);
+    if(f<9)assert.ok(!t.p.includes('19,9'),`fase ${f} verklapt het antwoord`);}
+});
+test('elke stap van een vraag heeft een fase voor de tabel',()=>{
+  for(const sup of K.SUPPORT)for(const s of K.maakVraag(3,sup).stappen)assert.ok(s.id in K.FASE_NA,s.id);
 });
