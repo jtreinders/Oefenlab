@@ -22,3 +22,9 @@
 - De gehoorcheck is niet gekalibreerd; output van hoofdtelefoons en luidsprekers kan frequentie-afhankelijk zijn.
 - Werkvorm **Oefenen** en volwaardige LABSTIJL-indeling ontbreken. Plan die als aparte didactische ronde.
 - Geen browser-/audiotest claimen zonder een vastgelegd resultaat met browser en apparaat.
+
+## Uitbreiding: microfoon, spectrum en oefenen
+8. Microfoon: toestemming weigeren geeft een duidelijke melding; toestaan toont oscillogram en spectrum. Geen verbinding van microfoon naar audio-uitgang. Na uitzetten, tabwissel, achtergrond of paginaverlaten zijn alle mediatracks gestopt. Controleer ook als toestemming traag wordt verleend.
+9. FFT: spreek, fluit en klap; controleer of de grafieken reageren. Spectrum 0–5000 Hz is relatief, niet gekalibreerd. Geen claim over exacte frequentie zonder externe referentietoon.
+10. Oefenen: zes vraagtypen; juiste antwoorden 5 ms, 2 m, 250 Hz, 680 Hz, 1 ms, 0,5 m. Test fout antwoord, hint, opnieuw, volgende, leeg veld, decimale komma.
+11. Controleer het gebruik van de microfoon bij iOS Safari op HTTPS en de bediening bij 200% zoom.
