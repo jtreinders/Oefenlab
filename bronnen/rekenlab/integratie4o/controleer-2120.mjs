@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {generate} from '../../../site/wiskunde/rekenlab/generators.mjs';
+import {generate,publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {validateResult} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {solve as fractionAnswer} from '../integratie4n/orakel.mjs';
-import {publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
+import {oracle as decimalAnswer} from '../bouwronde2c/orakel.mjs';
+import {oracle as percentAnswer} from '../bouwronde4c/tests/orakel.mjs';
 import {answer} from '../integratie4l/antwoord.mjs';
 import {answer as foundationAnswer} from "../integratie4m/antwoord.mjs";
 let total=0,saves=0;
@@ -20,7 +21,14 @@ for(const f of JSON.parse(readFileSync(new URL('./v212-baseline.json',import.met
  assert.equal(count,f.count);assert.equal(digest.digest('hex'),f.sha256);total+=count;
  for(const snapshot of f.snapshots){let r=recover(structuredClone(snapshot));assert.equal(r.warning,null);let p=r.practice;
   while(p.session.status==='active'){
-   const q=generate(p.next(1000));if(q.data.scale)p.representation('sequential');assert.ok(p.submit(q.questionId,q.data.fraction4n?fractionAnswer(publicQuestion(q)).join(';'):q.data.arithmetic4j?answer(q):q.data.foundation4m?foundationAnswer(q):raw(q),1000).correct,q.skillId);
+   const view=p.next(1000),q=generate(view);
+   if(q.data.scale)p.representation('sequential');
+   const value=q.data.fraction4n?fractionAnswer(view).join(';'):
+    q.data.arithmetic4j?answer(q):q.data.foundation4m?foundationAnswer(q):
+    q.answer.notation==='decimal'?decimalAnswer(view):
+    q.skillId==='rk.v.010'&&q.variant==='aanvullen'?percentAnswer(view):raw(q);
+   const result=p.submit(q.questionId,value,1000);
+   assert.ok(result.correct,`${q.skillId} ${q.variant} · ${view.prompt} · ${value} · ${result.feedback}`);
    r=recover(p.snapshot());assert.equal(r.warning,null);p=r.practice;
   }
   assert.equal(p.summary().completedTen,true);assert.equal(p.session.generatorVersion,f.version);assert.ok(validateResult(p.summary()));saves++;
