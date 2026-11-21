@@ -34,11 +34,17 @@ async function main() {
         const svgs = page.locator('figure svg');
         assert.equal(await svgs.count(), q.visual.panelen.length, `${naam}, ${width}px: ${fouten.join(", ")}`);
         assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), `Overloop bij ${naam}, ${width}px`);
-        assert(await svgs.evaluateAll(svg => svg.every(s =>
-          [...s.querySelectorAll('text')].every(t => {
-            const box = t.getBBox();
-            return box.x >= 0 && box.y >= 0 && box.x + box.width <= 320 && box.y + box.height <= 214;
-          }))), `Afgesneden SVG-tekst bij ${naam}, ${width}px`);
+        await page.evaluate(() => document.fonts.ready);
+        const leesbareLabels = () => svgs.evaluateAll(figuren => figuren.every(figuur => {
+          const boxes = Array.from(figuur.querySelectorAll('text'), t => {
+            const { x, y, width, height } = t.getBBox();
+            return { x, y, rechts: x + width, onder: y + height };
+          });
+          return boxes.every((a, i) => a.x >= 0 && a.y >= 0 && a.rechts <= 320 && a.onder <= 214
+            && boxes.slice(i + 1).every(b => Math.min(a.rechts, b.rechts) - Math.max(a.x, b.x) <= 2
+              || Math.min(a.onder, b.onder) - Math.max(a.y, b.y) <= 2));
+        }));
+        assert(await leesbareLabels(), `Afgesneden of overlappende SVG-tekst bij ${naam}, ${width}px`);
         const eersteBeschrijving = page.getByText('Figuur in woorden', { exact: true }).first();
         await eersteBeschrijving.focus();
         await page.keyboard.press('Enter');
@@ -83,6 +89,7 @@ async function main() {
           if (mobiel) await spiegel.tap();
           else await spiegel.click();
           assert.notEqual(await figuur(), gedraaid);
+          assert(await leesbareLabels(), `SVG-tekst na draaien en spiegelen bij ${naam}, ${width}px`);
           await page.getByRole('button', { name: 'Controleer' }).click();
           assert.match(await page.locator('#feedback').textContent(), /Goed gedaan/);
         }

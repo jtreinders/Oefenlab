@@ -179,7 +179,10 @@ export function tekenFiguur(panel, { draai = panel.draai ?? 0, spiegel = panel.s
     const [x, y] = eenheidsvector(verschil(segment[1], segment[0]));
     plaatsZijde(segment, naam, '', [y, -x], true);
   });
-  for (const hoek of hoeken) hoekboog(svg, hoek.punten.map(projecteer), hoek, plaatsTekst);
+  for (const hoek of hoeken) {
+    const naam = panel.hoekletters && letters.slice(0, screen.length).includes(hoek.naam) ? '' : hoek.naam;
+    hoekboog(svg, hoek.punten.map(projecteer), { ...hoek, naam }, plaatsTekst);
+  }
   svg.append(...hulplijnen, ...tekst, ...raakvlakken);
   return { svg, beschrijving: beschrijf(panel, punten, lijnen, hoeken, draai, spiegel) };
 }

@@ -111,7 +111,7 @@ function maak({ naam }, trek) {
       const driehoek = [[0, 0], [b, 0], [trek(0, 1) ? -schuif : 0, h]];
       const hoeken = driehoek.map((p, i) => boog('ABC'[i], [driehoek[(i + 2) % 3], p, driehoek[(i + 1) % 3]]));
       return geef('Selecteer alle scherpe hoeken in de driehoek.', [
-        vorm(driehoek, { hoeken })
+        vorm(driehoek, { hoeken, hoekletters: true })
       ], [selectie('hoeken', 'Scherpe hoeken', hoeken.filter(a => hoektype(a.punten) === 'scherp').map(a => a.naam),
         ['A', 'B', 'C'], 'Controleer bij elk hoekpunt of de opening kleiner is dan een rechte hoek.')], hoekHints);
     }
@@ -148,7 +148,7 @@ function maak({ naam }, trek) {
       const hoeken = punten.map((p, i) => boog('ABCD'[i], [punten[(i + 3) % 4], p, punten[(i + 1) % 4]]));
       const gevraagd = punten === trap && trek(0, 1) ? 'recht' : 'stomp';
       return geef(`Selecteer alle ${gevraagd === 'recht' ? 'rechte' : 'stompe'} hoeken. De boog geeft aan welke opening telt.`, [
-        vorm(punten, { lijnen: [lijn('', [punten[0], punten[2]])], hoeken })
+        vorm(punten, { lijnen: [lijn('', [punten[0], punten[2]])], hoeken, hoekletters: true })
       ], [selectie('hoeken', 'Hoeken die passen', hoeken.filter(a => hoektype(a.punten) === gevraagd).map(a => a.naam), ['A', 'B', 'C', 'D'],
         'Vergelijk de opening tussen de twee randzijden. Gebruik de binnenlijn alleen als een boog daarop eindigt.')], hoekHints);
     }
