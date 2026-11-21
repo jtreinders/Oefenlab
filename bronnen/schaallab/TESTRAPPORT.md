@@ -1,5 +1,64 @@
 # Browserkeuring Schaallab
 
+## WebP-beeldpilot van 21 november 2026
+
+**Oordeel — gereed voor gebruik in het Schaallab-prototype.** De vier goedgekeurde illustraties staan op `feat/schaallab-zoom-prototype`. [Concept-PR #624](https://github.com/jtreinders/Oefenlab/pull/624)
+
+- GitHub-head bij aanvang was `f84fd6d317e107fe2a3b8babb9f6040bb2fa67b6`.
+- De vier beelden staan in commit `b486fd82eb25b7ffe2c786e49eaed6910594807d`. [Beeldcommit](https://github.com/jtreinders/Oefenlab/commit/b486fd82eb25b7ffe2c786e49eaed6910594807d)
+- De exacte geteste commit met beelden, renderer en tests is `44d57a9a51a48ffddfca71b1e914a73f2111acaa`. [Geteste commit](https://github.com/jtreinders/Oefenlab/commit/44d57a9a51a48ffddfca71b1e914a73f2111acaa)
+
+### Herkomst en bestandscontrole
+
+Bron is het bijgevoegde `schaallab-beeldpilot-4-objecten.zip`. Het manifest vermeldt Oefenlab / OpenAI image generation als maker en omschrijft alle vier als origineel AI-gegenereerd proefbeeld. Volgens de meegeleverde leesmij zijn de beelden op zichtbare alpha bijgesneden en naar WebP omgezet. `importeer-beeldpilot.py` heeft de WebP’s byte voor byte overgenomen naar `assets/`. De vier oorspronkelijke SVG’s zijn beschikbaar als terugvaloptie.
+
+| Bestand | Resolutie | Omvang | Catalogusmaat |
+|---|---:|---:|---:|
+| `aarde.webp` | 900 × 893 | 306.568 bytes | 12.742 km gemiddelde diameter |
+| `jupiter.webp` | 890 × 900 | 288.330 bytes | 139.820 km gemiddelde diameter |
+| `rode-bloedcel.webp` | 900 × 707 | 173.716 bytes | 8 µm diameter |
+| `voetbal.webp` | 881 × 900 | 172.638 bytes | 22 cm diameter |
+
+ZIP-integriteit, RIFF-lengte, WebP-formaat, één frame en volledige RGBA-decodering zijn voor alle vier gecontroleerd. Alle hoekpixels zijn volledig transparant. Bij alpha ≥ 128 loopt het silhouet tot de beeldranden, op één pixel onderaan bij de voetbal na. De bestanden bevatten alleen het objectbeeld. De app tekent namen, maat en schaal afzonderlijk. De vier bestanden zijn samen 941.252 bytes en worden pas gevraagd wanneer een object in de scène wordt getekend. Het testartifact bevat individuele SHA-256-hashes en alpha-metingen.
+
+### Browser- en schaalcontrole
+
+Desktop, tablet en mobiel zijn getest met Node 24.22.3 en Playwright 1.65.1 op Debian 13. De Node-rekentests slaagden **4/4**. `python3 tools/controleer.py` rapporteerde nul fouten en de bestaande waarschuwing over de pauzeknop van Stereolab.
+
+| Browser | Desktop 1440 × 900 | Tablet 768 × 1024 | Mobiel 390 × 844 |
+|---|---:|---:|---:|
+| Chromium 159.0.8154.6 | 12 + screenshots | 12 + screenshots | 12 + screenshots |
+| Firefox 159.0 | 12 | 12 | 12 |
+| WebKit 27.2 | 12 | 12 | 12 |
+
+**111 Playwright-tests geslaagd** (108 functionele tests en 3 screenshotruns), nul mislukt en nul overgeslagen. In elke browservariant laadden alle vier primaire beelden als `image/webp` via HTTP, zonder 404's, mislukte verzoeken, JavaScript-fouten of SVG-verzoeken. Geforceerde laadfouten bevestigden de terugval op SVG en vervolgens op de schematische maat, met de bijbehorende credit in het informatiepaneel.
+
+De suite controleerde alle twintig catalogusselecties, slider, zoomknoppen, wiel, toetsenbord, slepen, pinch, focus, contrast en plaatsing na draaien en bij 320 px breedte. Chromium gebruikte CDP-touchinput. Firefox en WebKit gebruikten voor de pinch synthetische pointergebeurtenissen. Mobiele WebKit kreeg een gesimuleerde wielgebeurtenis en toonde de fullscreenknop alleen waar de API dat toeliet.
+
+De catalogusmaat bepaalt de getekende breedte in CSS-pixels. De beeldverhouding bepaalt de hoogte en de ruimte boven het label. Bij 10⁸ m per 100 px tekent Canvas de aarde **12,742 px** breed en Jupiter **139,820 px** breed. De gemeten verhouding van de twee WebP-tekenaanroepen is **10,97316**. Ook de zichtbare silhouetbreedten van alle vier de WebP’s zijn gecontroleerd bij objectselectie, met een tolerantie kleiner dan drie fysieke pixels voor rastering. De bronresolutie bepaalt de getekende diameter dus niet.
+
+### Screenshots
+
+Het downloadbare werkruimte-artifact `schaallab-webp-testartifact.zip` bevat 45 Chromium-PNG’s. Elk van de drie schermformaten heeft twaalf objectbeelden (vier objecten op drie zoomstanden met geopend informatiepaneel) en drie overzichtsscènes. `overzicht.png` toont de vier objecten naast elkaar op desktop en mobiel. De schermbeelden tonen volledige objecten, leesbare labels, schaal en informatiepanelen. In het pakket staan ook de Playwright-uitvoer, Node-uitvoer, repositorycontrole, assetmetingen en benchmarkgegevens. De PNG’s komen uit de testuitvoer en staan in de map `screenshots/` van het ZIP-bestand.
+
+### Prestatie en resterende beperkingen
+
+De bestaande benchmark draaide per combinatie 120 zoomframes met 240 objecten in de catalogus. De nulmeting gebruikte de ontvangen branchversie met de bestaande SVG’s als primaire afbeeldingen. De WebP-versie bleef tijdens zoomen op vergelijkbare framerates. De p95-rendertijd van WebP lag tussen 1,0 en 6,0 ms per frame.
+
+| Browser | Desktop SVG → WebP (fps) | Mobiel SVG → WebP (fps) |
+|---|---:|---:|
+| Chromium | 58,5 → 60,0 | 60,0 → 59,0 |
+| Firefox | 59,2 → 59,2 | 59,5 → 59,0 |
+| WebKit | 54,2 → 61,3 | 57,4 → 60,7 |
+
+Een nog te laden WebP was lokaal in 9–49 ms gedownload en gedecodeerd. Voor de SVG’s was dat 2–24 ms. De schematische vorm is tijdens het laden zichtbaar en het gedecodeerde beeld wordt hergebruikt bij het zoomen. De meetgegevens staan in `prestatieresultaten.json`.
+
+De mobiele proeven zijn browseremulaties. De uitslagen meten lokaal HTTP en decodering in de cloudomgeving. Laadtijden via een mobiel netwerk, piekgeheugen op fysieke toestellen en echte iOS-/Android-gebaren vallen buiten deze meting. De keuring dekt de vier beeldpilotobjecten. De bredere steekproef over twaalf schaalgebieden hoort bij [issue #622](https://github.com/jtreinders/Oefenlab/issues/622).
+
+---
+
+## Eerdere SVG-keuring
+
 **Oordeel — GO voor een proefserie met één illustratie per schaalgebied. NO-GO voor massaproductie.** De browserkeuring valideert de schaalmotor, de plaatsing en de vier huidige proefillustraties. Voor massaproductie ontbreekt bewijs met de definitieve beeldbestanden, een actuele bron en uitsnede per object en echte mobiele hardware. Het beeld- en schaalcontract vraagt een steekproef in alle twaalf schaalgebieden. [Beeld- en schaalcontract](BEELD-EN-SCHAALCONTRACT.md) · [Projectissue #622](https://github.com/jtreinders/Oefenlab/issues/622)
 
 ## 1. Geteste versie en omgeving
