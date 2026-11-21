@@ -1,0 +1,65 @@
+// Tests voor de kern van het Chemisch Rekenlab. Draai: node --test bronnen/tests/chemisch-rekenlab.test.mjs
+import test from 'node:test';import assert from 'node:assert/strict';
+const K=await import('../../site/scheikunde/chemisch-rekenlab/kern.js');
+
+test('alle reacties zijn kloppend en alle stoffen hebben een naam',()=>{
+  for(const rx of K.REACTIES){assert.ok(K.kloptReactie(rx),rx.id);
+    for(const p of K.plekken(rx)){assert.ok(K.STOF[p.f],`${rx.id}: naam van ${p.f}`);
+      for(const e of Object.keys(K.atomen(p.f)))assert.ok(K.AM[e],`${rx.id}: atoommassa ${e}`);}}
+});
+test('molecuulmassa en massaverhouding (Massalab-waarden, 1 decimaal)',()=>{
+  assert.equal(K.molmassa('H2O'),18.0);assert.equal(K.molmassa('MgO'),40.3);assert.equal(K.molmassa('Fe2O3'),159.6);
+  assert.equal(K.molmassa('C6H12O6'),180.0);assert.deepEqual(K.atomen('Ca(OH)2'),{Ca:1,O:2,H:2});
+  const rx=K.REACTIES.find(r=>r.id==='mg-o2');
+  assert.equal(K.massaverhouding(rx,'Mg'),48.6);assert.equal(K.massaverhouding(rx,'MgO'),80.6);
+  assert.equal(K.toon(K.uitkomst(rx,'Mg','MgO',12)),'19,9');
+  assert.equal(K.somTekst('H2O'),'2 × 1,0 + 16,0 = 18,0 u');
+});
+test('massabehoud: massaverhouding links = rechts',()=>{
+  for(const rx of K.REACTIES){const s=k=>K.plekken(rx).filter(p=>p.kant===k).reduce((t,p)=>t+K.massaverhouding(rx,p.f),0);
+    assert.ok(Math.abs(s('L')-s('R'))<0.25,`${rx.id}: ${s('L')} ≠ ${s('R')}`);}
+});
+test('getallen lezen: komma, punt, eenheid erachter',()=>{
+  assert.equal(K.leesGetal('19,9 g'),19.9);assert.equal(K.leesGetal(' 1 000,5'),1000.5);assert.ok(Number.isNaN(K.leesGetal('')));
+});
+test('elke gegenereerde vraag is geldig (alle onderdelen en hulpstanden, 300 keer)',()=>{
+  for(const L of K.LEVELS)for(const sup of K.SUPPORT)for(let i=0;i<300;i++){
+    const q=K.maakVraag(L.id,sup);
+    assert.ok(q.ask&&q.big&&q.stappen.length,`L${L.id}`);
+    assert.equal(q.stappen.filter(s=>s.kern).length,1,`L${L.id} ${sup}: precies één eindvraag`);
+    for(const s of q.stappen){
+      if(s.type==='keuze'){assert.ok(s.opties.length>=2);assert.equal(new Set(s.opties).size,s.opties.length,`dubbele optie in ${s.id}`);
+        assert.ok(s.goed>=0&&s.goed<s.opties.length,`${s.id}: goed ontbreekt`);}
+      else for(const v of s.velden){assert.ok(Number.isFinite(v.goed)&&v.goed>0);
+        assert.ok(K.controleerVeld(v,K.toon(v.goed).replace('.',',')).ok,`${s.id}: afgerond antwoord ${K.toon(v.goed)} wordt afgekeurd`);}}
+    if(L.id===3){assert.ok(q.stappen[0].vraagbalk,'stap 1 is altijd: wat moet je uitrekenen');
+      const o=q.o;assert.notEqual(o.a,o.b);
+      // het afgeronde antwoord moet goed gerekend worden, ook met afgeronde tussenwaarden
+      const viaTabel=o.m/K.massaverhouding(o.rx,o.a)*K.massaverhouding(o.rx,o.b);
+      assert.equal(K.diagnose(o,+K.toon(viaTabel).replace(',','.')).soort,'goed');
+      // de opgavetekst verklapt het antwoord niet
+      const T=K.opgaveTekst(o);assert.ok(!(T.zin+T.vraag).includes(K.toon(o.want)),`antwoord in de tekst: ${T.zin}`);}
+  }
+});
+test('foutdiagnose herkent de typische denkfouten',()=>{
+  const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
+  assert.equal(K.diagnose(o,12*48.6/80.6).soort,'omgekeerd');
+  assert.equal(K.diagnose(o,12*48.6/80.6).stap,'tabel');
+  assert.equal(K.diagnose(o,19.9).soort,'goed');
+  assert.equal(K.diagnose(o,12*80.6/48.6*1000).soort,'eenheid');
+  const rx2=K.REACTIES.find(r=>r.id==='ch4-o2'),o2={rx:rx2,a:'CH4',b:'H2O',m:16,eenheid:'g'};
+  assert.equal(K.diagnose(o2,16*18/16).soort,'coefficient');          // 2 vergeten bij H₂O
+  assert.equal(K.diagnose(o2,16*44/16).soort,'stof');                 // CO₂ uitgerekend
+  assert.equal(K.diagnose(o2,16*44/16).stap,'gevraagd');
+  assert.equal(K.diagnose(o2,123).soort,'reken');
+});
+test('afronden: rekenen met 2 decimalen in Binas wordt niet afgekeurd',()=>{
+  const q=K.maakVraag(1,'full');const v={goed:K.molmassa('Fe2O3'),tol:K.tolM(K.molmassa('Fe2O3'))};
+  assert.ok(K.controleerVeld(v,'159,7').ok,'Fe₂O₃ met Fe = 55,85');assert.ok(!K.controleerVeld(v,'143,6').ok,'zonder index blijft fout');
+  const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
+  assert.equal(K.diagnose(o,19.9*1.025).soort,'afronding');
+});
+test('atoommassa\'s gelijk aan Binas vmbo-KGT tabel 33',()=>{
+  const binas={H:1.0,C:12.0,N:14.0,O:16.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4};
+  assert.deepEqual(K.AM,binas);
+});
