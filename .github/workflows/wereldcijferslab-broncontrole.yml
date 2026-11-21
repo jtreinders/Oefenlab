@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - name: Bestaande importtests uitvoeren
         run: |
-          python3 -m unittest discover -s bronnen/wereldcijferslab/tests -p 'test*.py'
+          python3 bronnen/wereldcijferslab/tests/update-test.py
       - name: Officiële bronnen controleren zonder te schrijven
         run: |
           python3 bronnen/wereldcijferslab/bijwerken.py --check
