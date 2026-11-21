@@ -1,15 +1,16 @@
 import {formatNumber, history, recentHistory, showValue, yearLabel} from './berekeningen.js';
-import {bevolkingslabHref, mountPopulationModel} from './bevolking.js';
+import {bevolkingslabHref, mountPopulationModel, populationMonitor} from './bevolking.js';
 import {getIndicator, loadData} from './data.js';
 import {historyGraph, sparkline} from './grafieken.js';
 import {mountResearch} from './onderzoek.js';
 import {button, element, sourceLink} from './interface.js';
-import {counterReading, makeClock} from './tellers.js';
+import {counterReading, estimateDescription, makeClock} from './tellers.js';
 import {comparison} from './vergelijken.js';
 
 const $ = selector => document.querySelector(selector);
 const scope = $('#indicator-scope');
 const counters = $('#indicatoren');
+const monitor = $('#bevolkingsmonitor');
 const tags = {
   source: 'Broncijfer',
   'source-estimate': 'Bronraming of afgeleid jaarcijfer',
@@ -66,7 +67,7 @@ function start(data) {
   const categoryButtons = new Map();
   const liveRows = [];
   const pause = $('#pauze');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let updateMonitor;
   let displayTime = Date.now();
   const population = getIndicator(data, 'population');
   const comparisonTitle = $('#comparison-title');
@@ -133,12 +134,9 @@ function start(data) {
   function updateMeter(row, timestamp) {
     const reading = counterReading(data, row.indicator, row.area, row.points, timestamp);
     const previous = row.current;
-    if (previous?.value === reading.value && previous.type === reading.type && previous.period === reading.period) return;
+    if (previous?.value === reading.value && previous.type === reading.type && previous.period === reading.period && previous.base === reading.base) return;
     if (previous?.value !== reading.value) {
       row.number.textContent = reading.value ?? '';
-      if (previous?.type === 'estimate' && reading.type === 'estimate' && !motion.matches && !$('#cijfers').hidden) {
-        row.number.animate([{opacity: .82}, {opacity: 1}], {duration: 225});
-      }
     }
     row.current = reading;
     if (previous?.type === reading.type && previous.period === reading.period && previous.base === reading.base) return;
@@ -146,7 +144,9 @@ function start(data) {
     row.value.hidden = !available;
     row.absent.hidden = available;
     row.absent.textContent = reading.type === 'bounded' ? 'Minder dan 2,5% · geen exact aantal' : defaultMissing;
-    row.period.textContent = reading.period;
+    row.period.textContent = reading.base && reading.type === 'estimate'
+      ? `${reading.period} · Bronjaar ${reading.base}` : reading.period;
+    row.rate.textContent = reading.perHour === undefined ? '' : estimateDescription(reading);
     row.badge.textContent = tags[reading.type] ?? '';
     row.badge.classList.toggle('estimate', reading.type === 'estimate');
     row.dot.hidden = !reading.period || !tags[reading.type];
@@ -211,12 +211,13 @@ function start(data) {
     const dot = element('span', {'aria-hidden': 'true'}, '·');
     const badge = element('span');
     const meta = element('span', {class: 'counter-meta'}, period, dot, badge);
+    const rate = element('span', {class: 'monitor-rate'});
     const title = element('span', {class: 'counter-name'}, indicator.name);
     const details = element('details', {class: 'counter', id: `teller-${indicator.code}`},
       element('summary', {},
-        element('span', {class: 'counter-heading'}, title, value, absent, meta),
+        element('span', {class: 'counter-heading'}, title, value, absent, meta, rate),
         element('span', {class: 'counter-plus', 'aria-hidden': 'true'})));
-    const row = {indicator, area, number, value, absent, period, badge, dot, meta, points: history(data, indicator, area)};
+    const row = {indicator, area, number, value, absent, period, badge, dot, meta, rate, points: history(data, indicator, area)};
     updateMeter(row, displayTime);
     if (indicator.counter) liveRows.push(row);
     if (openCodes.has(indicator.code)) {
@@ -239,6 +240,9 @@ function start(data) {
     for (const [code, control] of categoryButtons) control.setAttribute('aria-pressed', String(code === category));
     scope.textContent = `${areas[area]} · ${categories[category]}`;
     renderFeature();
+    monitor.hidden = category !== 'population';
+    updateMonitor = monitor.hidden ? null : populationMonitor(monitor, data, area);
+    updateMonitor?.(displayTime);
     liveRows.length = 0;
     counters.replaceChildren(...data.catalog.indicators.filter(item => item.category === category).map(buildCounter));
   }
@@ -252,6 +256,7 @@ function start(data) {
   $('#bronversie').textContent = `Gegevensmomentopname van ${data.snapshot.retrieved}.`;
   makeClock(now => {
     displayTime = now;
+    updateMonitor?.(now);
     for (const row of liveRows) updateMeter(row, now);
   }, pause);
   $('a[href="#vergelijken"]').addEventListener('click', () => comparisonTitle.focus({preventScroll: true}));

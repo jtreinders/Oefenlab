@@ -1,4 +1,4 @@
-import {roundSignificant, showValue, yearLabel} from './berekeningen.js';
+import {formatNumber, roundSignificant, showValue, yearLabel} from './berekeningen.js';
 
 export function utcYear(timestamp) {
   const year = new Date(timestamp).getUTCFullYear();
@@ -9,6 +9,52 @@ export function utcYear(timestamp) {
 
 export function annualEstimate(baseline, year) {
   return baseline.value * year.elapsed / (year.end - year.start);
+}
+
+export function annualBaseline(points, year) {
+  for (let index = points.length - 1; index >= 0; index--) {
+    const point = points[index];
+    if (point.year < year.year && point.year >= year.year - 3) return point;
+  }
+  return null;
+}
+
+const hourMs = 3600000;
+const flowSteps = {NLD: 1, EUU: 10, WLD: 100};
+
+export function describeEstimate(value, perHour, step) {
+  // Rond pas af bij het tonen. Een saldo mag ook negatief zijn.
+  const rounded = Math.trunc(value / step) * step || 0;
+  return {value: formatNumber(rounded), perHour, step};
+}
+
+export function annualReading(area, baseline, year) {
+  return {
+    ...describeEstimate(annualEstimate(baseline, year), baseline.value * hourMs / (year.end - year.start), flowSteps[area]),
+    period: `Sinds 1 januari ${year.year} (UTC)`,
+    type: 'estimate',
+    base: baseline.year,
+  };
+}
+
+export function estimateDescription({perHour, step}) {
+  const pace = Math.abs(perHour);
+  if (pace === 0) return `Gelijkblijvend model · rekenstap ${formatNumber(step)}`;
+  const magnitude = pace < 1 ? 'minder dan 1' : formatNumber(roundSignificant(pace, 2));
+  return `Modeltempo ${perHour > 0 ? '+' : '−'}${magnitude} per uur · rekenstap ${formatNumber(step)}`;
+}
+
+export function currentPopulationReading(points, timestamp) {
+  const [previous, latest] = points.slice(-2);
+  if (!latest || latest.year !== previous.year + 1 || previous.value <= 0 || latest.value <= 0) return null;
+  // WDI beschrijft de standen als medio jaar. Gebruik 1 juli als modelanker.
+  const reference = Date.UTC(latest.year, 6, 1);
+  const span = reference - Date.UTC(previous.year, 6, 1);
+  if (timestamp < reference || timestamp >= Date.UTC(latest.year + 2, 0, 1)) return null;
+  const rate = (latest.value - previous.value) / span;
+  const value = latest.value + rate * (timestamp - reference);
+  if (value < 0) return null;
+  return {...describeEstimate(value, rate * hourMs, 100), base: latest.year, previous: previous.year};
 }
 
 export function solarEstimate({irradianceWm2, radiusKm}, elapsedMs) {
@@ -32,11 +78,8 @@ export function counterReading(data, indicator, area, points, timestamp) {
     }
   }
   if (indicator.counter === 'annual') {
-    const baseline = points.findLast(point => point.year < year.year && point.year >= year.year - 3);
-    if (baseline) {
-      const value = roundSignificant(annualEstimate(baseline, year), 3, Math.floor);
-      return {value: showValue(view, Math.floor(value)), period, type: 'estimate', base: baseline.year};
-    }
+    const baseline = annualBaseline(points, year);
+    if (baseline) return annualReading(area, baseline, year);
   }
   if (!latest) return {value: null, period: '', type: 'missing', base: null};
   return {
@@ -66,9 +109,11 @@ export function makeClock(onTick, pauseButton) {
     sync();
   });
   document.addEventListener('visibilitychange', sync);
-  preference.addEventListener('change', event => {
+  function motionChanged(event) {
     paused = event.matches;
     sync();
-  });
+  }
+  if (preference.addEventListener) preference.addEventListener('change', motionChanged);
+  else preference.addListener(motionChanged);
   sync();
 }

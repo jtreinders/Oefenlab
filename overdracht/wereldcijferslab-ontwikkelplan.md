@@ -4,7 +4,7 @@ Wereldcijferslab is een zelfstandige Proefversie voor vmbo-TL en havo/vwo. Leerl
 
 ## Opbouw
 
-- **Vrij proberen** opent met de bevolkingsstand, een grafiek en vier categorieën met samen 22 indicatoren. Alle tellers hebben een uitklapbaar informatiepaneel. De historische grafieken ondersteunen lijnen, staven, een meetpuntkiezer en een tabel. Grafiekvensters gebruiken 5, 10 en 20 kalenderjaren of de volledige beschikbare reeks.
+- **Vrij proberen** opent met de bevolkingsstand, een grafiek, de bevolkingsmonitor en vier categorieën met samen 22 indicatoren. Alle tellers hebben een uitklapbaar informatiepaneel. De historische grafieken ondersteunen lijnen, staven, een meetpuntkiezer en een tabel. Grafiekvensters gebruiken 5, 10 en 20 kalenderjaren of de volledige beschikbare reeks.
 - **Oefenen** bevat 13 vmbo-TL- en 14 havo/vwo-opdrachten. Leerlingen oefenen definities, voorraad en stroom, procentpunten, bronkwaliteit en de invloed van een andere noemer. Vijf rekenopdrachten hebben directe controle en afrondingsinstructies. Hints en correctie staan bij het antwoord. Voortgang en invoer zijn lokaal bewaard en werken tijdens de sessie door wanneer opslag geblokkeerd is.
 - **Uitleg** laat de leerling een fictieve jaarbalans aanpassen. Uit elk bevolkingspaneel kan de leerling doorklikken naar de actuele werkvorm Vrij proberen van Bevolkingslab. Wereldcijferslab toont de vergelijkbare medio-jaarstanden van de Wereldbank. Bevolkingslab werkt met fictieve beginsituaties en heeft bij oplevering geen eigen officiële bevolkingsreeks.
 
@@ -12,7 +12,7 @@ Wereldcijferslab is een zelfstandige Proefversie voor vmbo-TL en havo/vwo. Leerl
 
 De app draait rechtstreeks vanuit `site/aardrijkskunde/wereldcijferslab/`. `data.js` controleert de lokale JSON-bestanden. `berekeningen.js` rekent alleen met metingen uit hetzelfde gebied en jaar. `tellers.js` beheert de absolute UTC-klok. `grafieken.js` en `vergelijken.js` tonen alleen passende gegevens en melden hiaten. De interface- en onderzoeksmodules zijn los van de databerekeningen opgebouwd.
 
-Tijdens een normale sessie vraagt de browser alleen bestanden van Oefenlab op. De bronnen openen via expliciete bronlinks. Afgeleide broncijfers en bronramingen blijven staan. De berekende jaarstanden lopen door waar een recent bronjaartotaal of een verantwoord fysisch model beschikbaar is. Beweging stopt op verzoek en standaard bij een voorkeur voor minder beweging. Na hervatten rekent de teller opnieuw vanaf 1 januari.
+Tijdens een normale sessie vraagt de browser alleen bestanden van Oefenlab op. De bronnen openen via expliciete bronlinks. Afgeleide broncijfers en bronramingen blijven staan. De jaartellers lopen door waar recente jaarstromen beschikbaar zijn. De actuele bevolkingsschatting trekt de groei tussen twee opeenvolgende medio-jaarstanden tijdelijk door. Een vaste bronstand blijft in dezelfde monitor zichtbaar. De uitleg beschrijft het modeltempo en de stapgrootte. De NASA-teller gebruikt een fysisch model. Beweging stopt op verzoek en standaard bij een voorkeur voor minder beweging. Na hervatten rekent de teller opnieuw vanaf 1 januari.
 
 ## Broncontrole en vrijgave
 

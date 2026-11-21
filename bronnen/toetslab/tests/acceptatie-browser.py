@@ -60,6 +60,71 @@ try:
           }
           return {families,history:'behouden',repeatedSubmit:'stabiel'};
         }''')
+        # Controleer alle pictogrammen, ook degene die nog niet in een vraag voorkomen.
+        pictogrammen = {
+            'ontvlambaar': 'vlam boven een horizontale streep',
+            'corrosief': 'reageerbuizen vallen druppels op een hand en een stuk metaal',
+            'giftig': 'doodshoofd boven twee gekruiste botten',
+            'explosief': 'bom met wegvliegende brokstukken',
+            'schadelijk': 'uitroepteken',
+            'gassen': 'liggende gasfles',
+            'gezondheid': 'stervorm op de borst',
+            'milieu': 'kale boom en een dode vis',
+            'oxiderend': 'vlam boven een cirkel',
+        }
+        vragen = p.evaluate("""() => TOETSLAB.banken.flatMap(bank => bank.vragen
+          .filter(q => typeof q.fig === 'string' && q.fig.startsWith('ghs:'))
+          .map(q => [bank.id, q.id, q.fig.slice(4)]))""")
+        assert {(bank, vraag) for bank, vraag, _ in vragen} >= {
+            *(('stoffen-en-mengsels', f'v{i}') for i in range(1, 6)),
+            ('stoffen-onderbouw', 'v1'), ('stoffen-onderbouw', 'v2'),
+        }
+        for bank, vraag, symbool in vragen:
+            antwoord = p.evaluate("""([id, vraag]) => {
+              const b = TOETSLAB.banken.find(b => b.id === id);
+              const q = b.vragen.find(q => q.id === vraag);
+              startToets(b, {mode:'toets', n:0, soort:'alle', lds:[q.ld]});
+              CUR.qs = [prepare(TOETSLAB.genereer(q, 2026))];
+              renderQ();
+              return q.opts[q.a];
+            }""", [bank, vraag])
+            beeld = p.locator('.figwrap img')
+            beeld.evaluate('i => i.decode()')
+            alt = beeld.get_attribute('alt')
+            assert pictogrammen[symbool] in alt and antwoord.casefold() not in alt.casefold(), (vraag, alt)
+            assert p.get_by_role('img', name=alt, exact=True).count() == 1
+        beschrijvingen = p.evaluate("""async sleutels => {
+          const container = document.createElement('div');
+          container.innerHTML = sleutels.map(s => figHTML('ghs:' + s)).join('');
+          await Promise.all([...container.querySelectorAll('img')].map(i => i.decode()));
+          return [...container.querySelectorAll('img')].map(i => i.alt);
+        }""", list(pictogrammen))
+        assert len(beschrijvingen) == len(pictogrammen)
+        assert all(tekst in alt for tekst, alt in zip(pictogrammen.values(), beschrijvingen))
+        print(f'PASS {len(vragen)} GHS-vragen en {len(pictogrammen)} gedeelde pictogrammen.')
+        figuren = p.evaluate("""() => TOETSLAB.banken.flatMap(b => b.vragen
+          .filter(q => typeof q.fig === 'string' && /^(deeltjes|kromme):/.test(q.fig))
+          .map(q => {
+            const container = document.createElement('div');
+            container.innerHTML = figHTML(q.fig);
+            return [b.id + '/' + q.id, container.querySelector('svg').getAttribute('aria-label')];
+          }))""")
+        verwachte_beeldinformatie = {
+            'stoffen-en-mengsels/d6': ('16 rode deeltjes', 'onderste deel'),
+            'stoffen-en-mengsels/d7': ('8 blauwe deeltjes', 'hele vak'),
+            'stoffen-en-mengsels/z3': ('12 rode deeltjes en 5 gele deeltjes',),
+            'stoffen-en-mengsels/z4': ('20 grijze deeltjes', 'regelmatig rooster'),
+            'stoffen-en-mengsels/t3': ('-20, 0, 0, 100, 100, 130', 'horizontaal.'),
+            'stoffen-en-mengsels/t4': ('-20, 0, 5, 100, 115, 140', 'kleinere helling'),
+            'water/g1': ('ongeveer -80, -40, -40, 355, 355, 400',),
+            'water/g3': ('-20, 0, 0, 100, 100, 120', 'horizontaal.'),
+        }
+        labels = dict(figuren)
+        for vraag, fragmenten in verwachte_beeldinformatie.items():
+            label = labels[vraag]
+            assert all(tekst in label for tekst in fragmenten), (vraag, label)
+            assert not any(antwoord in label.lower() for antwoord in ('zuivere stof', 'mengsel', 'smelt', 'kook'))
+        print(f'PASS zichtbare informatie bij {len(verwachte_beeldinformatie)} educatieve SVG-vragen.')
         # Regressie equivalent tijdantwoord via echte invulvelden en inleverknop.
         p.evaluate('''()=>{const b=TOETSLAB.banken.find(b=>b.id==='vergelijkingen');startToets(b,{niv:'vmbo-gt',mode:'toets',n:0,soort:'alle',lds:['snijpunt']});CUR.qs=[prepare(TOETSLAB.genereer(b.vragen.find(q=>q.id==='vg-p02'),2026))];CUR.i=0;CUR.ans={};CUR.res={};renderQ();}''')
         p.locator('#alg-snij-x').fill('5/12 jaar')

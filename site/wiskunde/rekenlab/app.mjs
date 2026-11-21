@@ -29,7 +29,7 @@ $('start').onclick=()=>action(async()=>{
 const displayNumber=value=>String(value).replace(/(\d)\.(\d)/g,'$1,$2');
 function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${displayNumber(x)}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${displayNumber(xs[i])}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(displayNumber(y))}</td>`).join('')}</tr></tbody></table></div>`;}
 function render(){
- disposeLine();disposeLine=()=>{};hintIndex=!free&&q.skillId==='rk.m.010'?(snapshot.session?.pending?.hintLevel||0):0;lastCheckedAnswer=undefined;answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');$('check').hidden=false;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
+ disposeLine();disposeLine=()=>{};hintIndex=!free&&(q.skillId==='rk.m.010'||q.data?.fraction4o)?(snapshot.session?.pending?.hintLevel||0):0;lastCheckedAnswer=undefined;answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');$('check').hidden=false;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
  $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${(snapshot.session?.results.length||0)+1} van 10`;
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;$('prompt').classList.toggle('is-short-calculation',q.prompt.trim().length<=32&&/[=?:×÷+−-]/.test(q.prompt));
@@ -93,7 +93,19 @@ function render(){
   let index=0;
   $('inputs').innerHTML='<div class="table-wrap"><table class="ratio-table"><caption>Verhoudingstabel'+(d.factors?' · vul de schaalfactor bij elk vraagteken in':' · vul de ontbrekende waarden in')+'</caption><tbody>'+d.rows.map((row,r)=>'<tr><th scope="row">'+esc(row[0])+'</th>'+row.slice(1).map((cell,c)=>'<td>'+(cell==='?'?`<label><span class="ol-sr">${d.factors?'Schaalfactor voor':'Waarde bij'} ${esc(row[0])}, kolom ${c+1}</span><input class="ol-input ratio-value" data-index="${index++}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`:esc(displayNumber(cell)))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  }
- if(p==='unit-values')$('inputs').innerHTML='<fieldset class="remainder-inputs"><legend>'+esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')+'</legend>'+d.labels.map((label,i)=>`<label>${esc(label)}<input class="ol-input ratio-value" data-index="${i}" inputmode="text" autocomplete="off" aria-describedby="answer-instruction"></label>`).join('')+'</fieldset>';
+ if(p==='unit-values'){
+  const controls=d.labels.map((label,i)=>{
+   const field=d.fraction4o?d.fields[i]:null,attrs=`class="ol-input ratio-value" data-index="${i}" aria-describedby="answer-instruction"`;
+   if(field?.input==='tick')return `<input type="hidden" ${attrs}>`;
+   const control=field?.options
+    ?`<select ${attrs}><option value="">Kies een antwoord</option>${field.options.map(option=>`<option value="${esc(option.value)}">${esc(option.label)}</option>`).join('')}</select>`
+    :`<input ${attrs} inputmode="text" autocomplete="off">`;
+   return `<label>${esc(label)}${control}</label>`;
+  }).join('');
+  $('inputs').innerHTML=d.fraction4o&&d.fields.every(field=>field.input==='tick')
+   ?controls
+   :`<fieldset class="remainder-inputs"><legend>${esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')}</legend>${controls}</fieldset>`;
+ }
  if(p==='ratio-table'||p==='unit-values'){
   const fields=[...document.querySelectorAll('.ratio-value')];
   const conditional=d.fields?.some(field=>field.showWhen);
@@ -101,9 +113,9 @@ function render(){
    for(const [i,field] of fields.entries()){
     const condition=d.fields?.[i]?.showWhen;
     field.disabled=!!condition&&fields[1].value.trim()!==condition;
-    field.closest('label').hidden=field.disabled;
+    const label=field.closest('label');if(label)label.hidden=field.disabled;
    }
-   const visible=fields.filter(field=>!field.disabled);
+   const visible=fields.filter(field=>!field.disabled&&field.type!=='hidden');
    for(const field of visible)field.setAttribute('enterkeyhint',field===visible.at(-1)?'done':'next');
   }
   for(const [i,field] of fields.entries()){
@@ -111,13 +123,23 @@ function render(){
     if(conditional&&i===1)updateFields();
     saveRatioDraft();
    });
+   if(field.tagName==='SELECT')continue;
    field.addEventListener('keydown',e=>{
-    const next=fields.slice(i+1).find(candidate=>!candidate.disabled);
+    const next=fields.slice(i+1).find(candidate=>!candidate.disabled&&candidate.type!=='hidden');
     if(e.key==='Enter'&&next){e.preventDefault();next.focus();}
    });
   }
   restoreRatioDraft();
   updateFields();
+ }
+ if(d.placementLine){
+  const position=$('inputs').querySelector('input[type="hidden"]');
+  const initialTick=position.value===''?null:Number(position.value);
+  if(!Number.isInteger(initialTick)||initialTick<0||initialTick>d.placementLine.intervals)position.value='';
+  disposeLine=mountIntegerLine($('visual'),d.placementLine,undefined,{
+   initialTick,
+   onSelect:tick=>{position.value=tick===null?'':String(tick);saveRatioDraft();}
+  });
  }
  if(q.answerInstruction)$('inputs').insertAdjacentHTML('beforeend',`<p id="answer-instruction" class="ol-muted">${esc(q.answerInstruction)}</p>`);
  if($('answer'))$('answer').setAttribute('aria-describedby','answer-instruction');
@@ -163,9 +185,9 @@ function restoreRemainderDraft(){try{const draft=JSON.parse(localStorage.getItem
 function saveRatioDraft(){try{localStorage.setItem('rekenlab_ratio_draft',JSON.stringify({questionId:q.questionId,values:[...document.querySelectorAll('.ratio-value')].map(el=>el.value)}));}catch{}}
 function restoreRatioDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_ratio_draft')),fields=[...document.querySelectorAll('.ratio-value')];if(draft?.questionId===q.questionId&&Array.isArray(draft.values)&&draft.values.length===fields.length&&draft.values.every(v=>typeof v==='string'))fields.forEach((el,i)=>el.value=draft.values[i]);}catch{}}
 function answer(){if(q.presentation==='unit-values')return [...document.querySelectorAll('.ratio-value')].map(el=>el.disabled?'':el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...document.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
-$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');document.querySelector('[data-choice]')?.focus();return;}if(q.answerForm==='line-position'&&answer()===''){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',document.getElementById('precision-representation').value);const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;answered=true;if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')document.querySelectorAll('.ratio-value').forEach((field,i)=>field.setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);});};
+$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');document.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',document.getElementById('precision-representation').value);const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;answered=true;if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')document.querySelectorAll('.ratio-value').forEach((field,i)=>(field.type==='hidden'&&q.data?.placementLine?$('integer-line'):field).setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);});};
 $('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex,lastCheckedAnswer):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
-$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){document.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input,#answer-form select,.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){document.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
 function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;

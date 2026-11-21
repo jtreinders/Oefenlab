@@ -44,7 +44,7 @@
     "pad": "img/stoffen/vergelijkingen/alcohol-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Alcohol vergelijking.",
+    "beschrijving": "Links druppelt een heldere vloeistof uit een bruine fles. Rechts staan een glas witte wijn en een sprayfles met het etiket Isopropyl Alcohol 70%.",
     "bijschrift": "Alcohol vergelijking.",
     "geschikte_labs": [
       "stoffenlab"
@@ -154,7 +154,7 @@
     "pad": "img/atoommodellen/vergelijkingen/atoommodellen-overzicht-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: atoommodellen-overzicht.",
+    "beschrijving": "Links een ruimtelijke tekening van een atoom. Rechts een schema met een rode en grijze kern en tien blauwe elektronen, twee in de binnenste en acht in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: atoommodellen-overzicht. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -1147,7 +1147,7 @@
     "pad": "img/atoommodellen/vergelijkingen/neon-modellen-bron-helium.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: helium.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met tien elektronen, twee in de binnenste en acht in de buitenste schil. Dat past bij neon (Ne).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: helium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -1184,7 +1184,7 @@
     "pad": "img/stoffen/vergelijkingen/ijzer-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Ijzer vergelijking.",
+    "beschrijving": "Links liggen donkere, roestkleurige stukken ijzererts en glanzende spijkers. Rechts staat een metalen aambeeld.",
     "bijschrift": "Ijzer vergelijking.",
     "geschikte_labs": [
       "stoffenlab"
@@ -1991,7 +1991,7 @@
     "pad": "img/atoommodellen/vergelijkingen/lithium-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: lithium.",
+    "beschrijving": "Lithium (Li). Links een ruimtelijke tekening. Rechts een schema met drie elektronen, twee in de binnenste schil en één in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: lithium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -2175,7 +2175,7 @@
     "pad": "img/atoommodellen/vergelijkingen/natrium-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: natrium.",
+    "beschrijving": "Natrium (Na). Links een ruimtelijke tekening. Rechts een schema met elf elektronen verdeeld over drie schillen, van binnen naar buiten twee, acht en één.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: natrium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -2212,7 +2212,7 @@
     "pad": "img/atoommodellen/vergelijkingen/koolstof-modellen-bron-neon.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: neon.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met zes elektronen, twee in de binnenste en vier in de buitenste schil. Dat past bij koolstof (C).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: neon. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3092,7 +3092,7 @@
     "pad": "img/atoommodellen/vergelijkingen/stikstof-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: stikstof.",
+    "beschrijving": "Stikstof (N). Links een ruimtelijke tekening. Rechts een schema met zeven elektronen, twee in de binnenste en vijf in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3647,7 +3647,7 @@
     "pad": "img/atoommodellen/vergelijkingen/waterstof-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: waterstof.",
+    "beschrijving": "Waterstof-1 (¹H): een rode kern met één proton en één blauw elektron. Links staat het Rutherford-model in perspectief. Rechts staat het Bohr-model met één cirkelvormige schil en het kernlabel 1+.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: waterstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3946,7 +3946,7 @@
     "pad": "img/atoommodellen/vergelijkingen/helium-modellen-bron-zuurstof.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: zuurstof.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met twee protonen, twee neutronen en twee elektronen in één schil, passend bij helium (He).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -7815,5 +7815,187 @@
     "licentie": "Eigen aangeleverde foto",
     "licentiestatus": "eigen_werk",
     "didactisch_gebruik": "Porseleinen indampschaaltje op gaas en een driepoot."
+  },
+  {
+    "id": "concentratie-limonade",
+    "onderwerp": "limonadesiroop: zelfde hoeveelheid, ander volume",
+    "categorie": "meten",
+    "bestandsnaam": "concentratie-limonade.webp",
+    "pad": "img/meten/concentratie/concentratie-limonade.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Eén lepel limonadesiroop in een glas en één lepel in een kan van 2 L. In het glas is de limonade donkerrood, in de kan lichtroze.",
+    "bijschrift": "Dezelfde hoeveelheid siroop in minder water: de limonade is sterker. De concentratie is hoger.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo",
+      "havo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Aangeleverd door JT op 20-11-2026 met de opdracht ze te gebruiken in de uitleg over concentratie (Meetlab).",
+    "opmerkingen": "Gebruikt in de Uitleg van het Meetlab, onderdeel Concentratie (directe afbeelding, niet via koppelingen.js). Volgens JT rechtenvrij; door AI gemaakte illustratie. Verkleind/uitgesneden en omgezet naar WebP.",
+    "voorkeur": -1,
+    "breedte": 737,
+    "hoogte": 483,
+    "bronbestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede linksboven)",
+    "bron_sha256": "527887ae1b9ab6116415f8495d4275555b167ba98df29b15975af367ae88921f",
+    "bronstatus": "aangeleverd_door_jt",
+    "zoektermen": [
+      "concentratie",
+      "limonade",
+      "siroop",
+      "verdunnen",
+      "oplossing",
+      "concentratie-limonade"
+    ],
+    "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
+    "licentiestatus": "aangeleverd_rechtenvrij",
+    "didactisch_gebruik": "Dezelfde hoeveelheid siroop in minder water: de limonade is sterker. De concentratie is hoger."
+  },
+  {
+    "id": "concentratie-suiker-thee-zwembad",
+    "onderwerp": "suikerklontje in thee en in een zwembad",
+    "categorie": "meten",
+    "bestandsnaam": "concentratie-suiker-thee-zwembad.webp",
+    "pad": "img/meten/concentratie/concentratie-suiker-thee-zwembad.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Eén suikerklontje in een kopje thee en één suikerklontje in een zwembad.",
+    "bijschrift": "Hetzelfde klontje suiker: in het kopje proef je het, in het zwembad niet. In het kopje is de concentratie veel hoger.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo",
+      "havo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Aangeleverd door JT op 20-11-2026 met de opdracht ze te gebruiken in de uitleg over concentratie (Meetlab).",
+    "opmerkingen": "Gebruikt in de Uitleg van het Meetlab, onderdeel Concentratie (directe afbeelding, niet via koppelingen.js). Volgens JT rechtenvrij; door AI gemaakte illustratie. Verkleind/uitgesneden en omgezet naar WebP.",
+    "voorkeur": -1,
+    "breedte": 736,
+    "hoogte": 483,
+    "bronbestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede rechtsboven)",
+    "bron_sha256": "c44c3809850364e71325b281e67640aa20a56baeae8eee323a599e26334951f1",
+    "bronstatus": "aangeleverd_door_jt",
+    "zoektermen": [
+      "concentratie",
+      "suiker",
+      "thee",
+      "zwembad",
+      "oplossing",
+      "concentratie-suiker-thee-zwembad"
+    ],
+    "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
+    "licentiestatus": "aangeleverd_rechtenvrij",
+    "didactisch_gebruik": "Hetzelfde klontje suiker: in het kopje proef je het, in het zwembad niet. In het kopje is de concentratie veel hoger."
+  },
+  {
+    "id": "concentratie-klas-lokaal-meterkast",
+    "onderwerp": "dezelfde klas in een lokaal en in een meterkast",
+    "categorie": "meten",
+    "bestandsnaam": "concentratie-klas-lokaal-meterkast.webp",
+    "pad": "img/meten/concentratie/concentratie-klas-lokaal-meterkast.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Dezelfde groep leerlingen verspreid in een groot lokaal en dicht op elkaar in een kleine meterkast.",
+    "bijschrift": "Vergelijking: evenveel leerlingen in een kleinere ruimte is drukker. Zo werkt concentratie ook: evenveel stof in minder volume.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo",
+      "havo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Aangeleverd door JT op 20-11-2026 met de opdracht ze te gebruiken in de uitleg over concentratie (Meetlab).",
+    "opmerkingen": "Gebruikt in de Uitleg van het Meetlab, onderdeel Concentratie (directe afbeelding, niet via koppelingen.js). Volgens JT rechtenvrij; door AI gemaakte illustratie. Verkleind/uitgesneden en omgezet naar WebP.",
+    "voorkeur": -1,
+    "breedte": 737,
+    "hoogte": 484,
+    "bronbestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede linksonder)",
+    "bron_sha256": "b821c2724c61d30a654e12ca2891209401ad93570dffb078f89e030d1b732a5c",
+    "bronstatus": "aangeleverd_door_jt",
+    "zoektermen": [
+      "concentratie",
+      "vergelijking",
+      "drukte",
+      "volume",
+      "concentratie-klas-lokaal-meterkast"
+    ],
+    "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
+    "licentiestatus": "aangeleverd_rechtenvrij",
+    "didactisch_gebruik": "Vergelijking: evenveel leerlingen in een kleinere ruimte is drukker. Zo werkt concentratie ook: evenveel stof in minder volume."
+  },
+  {
+    "id": "concentratie-muis-olifant",
+    "onderwerp": "dezelfde tablet voor een muis en een olifant",
+    "categorie": "meten",
+    "bestandsnaam": "concentratie-muis-olifant.webp",
+    "pad": "img/meten/concentratie/concentratie-muis-olifant.webp",
+    "type": "vergelijking",
+    "weergave": null,
+    "beschrijving": "Een muis en een olifant, elk met dezelfde witte tablet erboven.",
+    "bijschrift": "Vergelijking: dezelfde tablet werkt in een klein lichaam veel sterker dan in een groot lichaam. Dit is geen doseeradvies.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo",
+      "havo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Aangeleverd door JT op 20-11-2026 met de opdracht ze te gebruiken in de uitleg over concentratie (Meetlab).",
+    "opmerkingen": "Gebruikt in de Uitleg van het Meetlab, onderdeel Concentratie (directe afbeelding, niet via koppelingen.js). Volgens JT rechtenvrij; door AI gemaakte illustratie. Verkleind/uitgesneden en omgezet naar WebP.",
+    "voorkeur": -1,
+    "breedte": 736,
+    "hoogte": 484,
+    "bronbestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede rechtsonder)",
+    "bron_sha256": "6687c38a114dc0116809ee1d4abe048ef9d77fa06913d73fb0620c0d3e5be5fe",
+    "bronstatus": "aangeleverd_door_jt",
+    "zoektermen": [
+      "concentratie",
+      "vergelijking",
+      "medicijn",
+      "dosis",
+      "concentratie-muis-olifant"
+    ],
+    "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
+    "licentiestatus": "aangeleverd_rechtenvrij",
+    "didactisch_gebruik": "Vergelijking: dezelfde tablet werkt in een klein lichaam veel sterker dan in een groot lichaam. Dit is geen doseeradvies."
+  },
+  {
+    "id": "concentratie-meterkast-leerlingen",
+    "onderwerp": "zestien leerlingen in een meterkast",
+    "categorie": "meten",
+    "bestandsnaam": "concentratie-meterkast-leerlingen.webp",
+    "pad": "img/meten/concentratie/concentratie-meterkast-leerlingen.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Zestien leerlingen staan dicht op elkaar in een kleine meterkast met leidingen en een meter.",
+    "bijschrift": "Vergelijking: veel leerlingen in een kleine ruimte. Hoe kleiner de ruimte, hoe hoger de \"concentratie\" leerlingen.",
+    "geschikte_labs": [],
+    "gebruikt_in": [],
+    "onderwijsniveau": [
+      "vmbo",
+      "havo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Aangeleverd door JT op 20-11-2026 met de opdracht ze te gebruiken in de uitleg over concentratie (Meetlab).",
+    "opmerkingen": "Gebruikt in de Uitleg van het Meetlab, onderdeel Concentratie (directe afbeelding, niet via koppelingen.js). Volgens JT rechtenvrij; door AI gemaakte illustratie. Verkleind/uitgesneden en omgezet naar WebP.",
+    "voorkeur": -1,
+    "breedte": 1152,
+    "hoogte": 768,
+    "bronbestand": "Zestien_leerlingen_in_de_meterkast-2.png",
+    "bron_sha256": "68b87f575ffd33151215e34909fa2566263fb74596c927ddd07e6d032c35b220",
+    "bronstatus": "aangeleverd_door_jt",
+    "zoektermen": [
+      "concentratie",
+      "vergelijking",
+      "drukte",
+      "meterkast",
+      "concentratie-meterkast-leerlingen"
+    ],
+    "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
+    "licentiestatus": "aangeleverd_rechtenvrij",
+    "didactisch_gebruik": "Vergelijking: veel leerlingen in een kleine ruimte. Hoe kleiner de ruimte, hoe hoger de \"concentratie\" leerlingen."
   }
 ]

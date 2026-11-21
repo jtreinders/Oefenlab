@@ -24,3 +24,5 @@
 .ratio-value[aria-invalid="true"] { border:2px solid var(--ol-bad); }
 
 .remainder-inputs label[hidden]{display:none}
+
+.remainder-inputs select.ratio-value{width:100%;min-height:44px}

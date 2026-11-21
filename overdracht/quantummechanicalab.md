@@ -5,8 +5,8 @@ Dit lab voor vwo-bovenbouw bevat zes onderdelen met Vrij proberen, Oefenen en Ui
 ## Bestanden en integratie
 
 - De ingang blijft [natuurkunde/quantummechanicalab.html](../site/natuurkunde/quantummechanicalab.html), zoals in [PR #606](https://github.com/jtreinders/Oefenlab/pull/606). De cataloguskaart staat in `site/onderdelen.js`. De afbeelding is een uitsnede van het werkende experiment.
-- [site/natuurkunde/quantummechanicalab/](../site/natuurkunde/quantummechanicalab/) is de bron. Er is geen bouwstap. `app.mjs` beheert de werkvormen en `lesstof.mjs` bevat uitleg, vragen en feedback. Iedere simulatie heeft een eigen module. `beeld.mjs` deelt de assen, legenda's, uitlezing, bediening en afspeelklok.
-- `model.mjs`, `barriere.mjs` en `orbitaalmodel.mjs` bevatten de natuurkunde en hebben geen DOM nodig. Het lab gebruikt de geteste radiale functies, reële bolfuncties, configuraties en quantumregels uit [Orbitallab](../site/hoger-onderwijs/orbitallab/), toegevoegd in [PR #600](https://github.com/jtreinders/Oefenlab/pull/600). De Orbitallab-bestanden zijn zelf ongewijzigd.
+- [site/natuurkunde/quantummechanicalab/](../site/natuurkunde/quantummechanicalab/) is de bron. Er is geen bouwstap. `app.js` beheert de werkvormen en `lesstof.js` bevat uitleg, vragen en feedback. Iedere simulatie heeft een eigen module. `beeld.js` deelt de assen, legenda's, uitlezing, bediening en afspeelklok. De bestaande `.mjs`-paden verwijzen door naar de `.js`-bronbestanden.
+- `model.js`, `barriere.js` en `orbitaalmodel.js` bevatten de natuurkunde en hebben geen DOM nodig. Het lab gebruikt de geteste radiale functies, reële bolfuncties, configuraties en quantumregels uit [Orbitallab](../site/hoger-onderwijs/orbitallab/), toegevoegd in [PR #600](https://github.com/jtreinders/Oefenlab/pull/600). De Orbitallab-bestanden zijn zelf ongewijzigd.
 - De animaties en 3D-beelden gebruiken Canvas en gewone browser-API's. De tunnelingberekening loopt als moduleworker en wordt afgebroken wanneer een andere berekening nodig is. Het lab laadt geen externe middelen. De rekenmoduletests staan buiten `site/`.
 
 ## Modellen, eenheden en grenzen
@@ -32,7 +32,7 @@ node --test bronnen/quantummechanicalab/model.test.mjs bronnen/tests/orbitallab.
 python3 -m http.server 8766 --bind 127.0.0.1 --directory site
 ```
 
-Voer in een tweede terminal `python3 bronnen/quantummechanicalab/browser.py` uit met Playwright en een geïnstalleerde browser. Gebruik eventueel `BROWSER=firefox`, `BROWSER=webkit` of `CHROMIUM_PATH=/usr/bin/chromium`. De browsercontrole doorloopt alle werkvormen op 390, 768 en 1280 px, toetst de modulebediening, controleert behoud van voortgang en kijkt naar netwerk- en scriptfouten. Met `KAARTPLAATJE=/tmp/quantum-kaart.png` schrijft Chromium ook een beeld van de uitgevoerde meting.
+Voer in een tweede terminal `python3 bronnen/quantummechanicalab/browser.py` uit met Playwright en een geïnstalleerde browser. Gebruik eventueel `BROWSER=firefox`, `BROWSER=webkit` of `CHROMIUM_PATH=/usr/bin/chromium`. De browsercontrole doorloopt alle werkvormen op 390, 768 en 1280 px, toetst de titel, regelaars, getekende simulatie en docenttekst per module, controleert behoud van voortgang en valideert de benodigde JavaScript-responses. De suite simuleert een verkeerde `.mjs`-MIME en test de terugvalmelding bij een 404 van de hoofdmodule, verkeerde MIME van een import, een startuitzondering en uitgeschakeld JavaScript. Met `KAARTPLAATJE=/tmp/quantum-kaart.png` schrijft Chromium ook een beeld van de uitgevoerde meting.
 
 De rekentests toetsen onder meer het kansbehoud op het rooster, de benadering van de analytische vrije oplossing en het verschil met een onafhankelijk over het impulsspectrum geïntegreerde transmissie. De roosterconvergentie wordt gecontroleerd met gehalveerde ruimtelijke en tijdstappen. De orbitaaltests toetsen zowel de radiale als de ruimtelijke norm en bekende analytische waarden. De eerste foutloze oefenronde, herstel zonder `localStorage`, bediening met toetsenbord en touch en verminderde beweging hebben een gerichte browsercontrole. De browsertest controleert ook de dubbelespleetvoorspelling, tunneling tussen twee tijdbeelden en de notatie van zeer kleine kansen.
 
@@ -43,6 +43,25 @@ Uitgangspunt was main op `5e8eb1ee`. De zelfstandige proefversie uit [PR #606](h
 De vrije propagatie in de barrièreberekening had bij 6 eV, 2 mₑ en een beginbreedte van 0,8 nm een geïntegreerde absolute dichtheidsfout van ongeveer 0,322 aan het einde. Met fijnere rooster- en tijdstappen is dat 0,029. De modeltest vergelijkt dit randgeval met de exacte vrije Gaussische oplossing en controleert kansbehoud en randmassa. De kleinste stationaire tunnelingkansen worden als kleiner dan 0,001% weergegeven. De grafiek, kansen en klassieke vergelijking volgen dezelfde tijdsbasis.
 
 De 31 modeltests voor dit lab en het gedeelde Orbitallab-model slagen. De algemene repositorycontrole slaagt met de bestaande waarschuwing over de pauzeknop van Stereolab. De Playwright-suite slaagt in Chromium op 390, 768 en 1280 px. Een aanvullende doorgang doorliep op elke breedte alle 24 uitlegstappen en 36 instapvragen. De vakinhoud van de vragen, inclusief de getalvarianten, is inhoudelijk gereviewd. Voor toetsing met leerlingen en een fysieke telefoon loopt [issue #609](https://github.com/jtreinders/Oefenlab/issues/609).
+
+## Productie-incident #636 · 21 november 2026
+
+De [live pagina](https://jtreinders.nl/natuurkunde/quantummechanicalab.html) en de 16 bestanden in de toenmalige JavaScript-laadketen (twee Orbitallab-modules en de volledige tunnelingworker inbegrepen) antwoordden met HTTP 200. De bytes kwamen overeen met [publicatiecommit `fa003b87`](https://github.com/jtreinders/Oefenlab/commit/fa003b87aca13a7adf7545953e6a9631b2b9ee59), de SHA256-waarden in het live manifest en de labbestanden op main bij aanvang (`8e88d5d0`). Dat manifest kwam uit de ZIP-route. De laatste twee handmatige [SFTP-runs](https://github.com/jtreinders/Oefenlab/actions/workflows/publiceer-automatisch.yml) waren overgeslagen. De SFTP-uploader neemt alle reguliere bestanden onder `site/` mee en laat het HTTP-MIME-type aan de host over.
+
+De server stuurde `app.mjs` als `application/octet-stream`, ook met een unieke querystring en `Cache-Control: no-cache`. `model.mjs` kreeg `text/plain` en bij `barriere-worker.mjs` ontbrak `Content-Type`. Chromium meldde “Strict MIME type checking is enforced for module scripts”, Firefox “blocked because of a disallowed MIME type” en WebKit met iPhone 13-profiel “is not a valid JavaScript MIME type for module script”. De browser stopte al bij de hoofdmodule. Na selectie van Golfpakket bleef de statische dubbelespleettitel staan en waren er nul canvassen. De lokale Python-server geeft `.mjs` een JavaScript-MIME-type, waardoor de eerdere browsertest deze blokkade miste. Met de exact opgehaalde productie-HTML en modules op die server werkte WebKit, inclusief de tunnelingworker.
+
+De HTML start nu via `app.js`. Alle imports en de moduleworker gebruiken `.js`, dezelfde extensie die op de live host voor de Orbitallab-afhankelijkheden `application/javascript` oplevert. De laadmelding staat in de HTML. De bediening verschijnt pas nadat de hoofdmodule en haar imports geslaagd zijn. Bij een startfout geeft de melding een herlaadadvies en logt de browser de technische fout. De 31 modeltests slaagden. Chromium, Firefox en WebKit slaagden lokaal op 390, 768 en 1280 px voor alle zes modules, de drie werkvormen, de animatieregressies en de vier laadfouten.
+
+### Controle na publicatie
+
+Na handmatige publicatie door JT, controleer de verwachte commit in [versie.json](https://jtreinders.nl/versie.json). Draai daarna vanaf de herstelcommit:
+
+```bash
+BROWSER=chromium python3 bronnen/quantummechanicalab/browser.py --productie
+BROWSER=webkit python3 bronnen/quantummechanicalab/browser.py --productie
+```
+
+De rooktest controleert de werkende interface op de live URL, inclusief alle werkvormen, de tunnelingworker en de JavaScript-MIME-types. Ververs de live pagina daarnaast op een fysieke iPhone in Safari. Kies **Golfpakket en kansdichtheid** en controleer of de titel, regelaars en grafieken overeenkomen. Start en pauzeer de animatie, kies **Quantumtunneling** en wacht tot de berekening klaar is. Leg de iPhone- en Safari-versie en het resultaat vast bij [issue #609](https://github.com/jtreinders/Oefenlab/issues/609).
 
 ## Wetenschappelijke bronnen
 
