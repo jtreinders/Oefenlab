@@ -346,7 +346,11 @@ function show(o,trigger){
  document.querySelector('#measure').textContent=o.kind.charAt(0).toUpperCase()+o.kind.slice(1)+': '+formattedMeasure(o.meters);
  document.querySelector('#description').textContent=o.description;
  const asset=Object.hasOwn(imageManifest,o.id)?imageManifest[o.id]:null;
- document.querySelector('#credit').textContent=asset?'Afbeelding: '+asset.credit+' · '+asset.license:'Weergave: schematische maat.';
+ const cached=imageCache.get(o.id);
+ const fallback=cached?.fallbackUsed;
+ document.querySelector('#credit').textContent=asset
+   ?(fallback?'Afbeelding: Oefenlab (oorspronkelijke schematische SVG; WebP-proefbeeld ontbreekt)':'Afbeelding: '+asset.credit+' · '+asset.license)
+   :'Weergave: schematische maat.';
  infoTrigger=trigger;
  detail.hidden=false;
  close.focus({preventScroll:true});
