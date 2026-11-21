@@ -73,11 +73,21 @@ def volg_netwerk(page, basis):
         if url.path.endswith(".mjs"):
             fouten.append(f"Verzoek naar .mjs: {req.url}")
 
+    def mislukt(req):
+        pad = urlparse(req.url).path
+        status, _ = scripts.get(pad, (0, ""))
+        # Snel wisselen beëindigt de vorige tunnelingworker. WebKit kan een
+        # afgebroken tweede verzoek melden voor een al geladen worker-import.
+        if (req.failure == "Load request cancelled" and
+                pad in WERKER | {LAB + "model.js"} and 200 <= status < 300):
+            return
+        fouten.append(f"{req.failure}: {req.url}")
+
     page.on("pageerror", lambda fout: fouten.append(str(fout)))
     page.on("console", lambda bericht: fouten.append(bericht.text) if bericht.type == "error" else None)
     page.on("response", antwoord)
     page.on("request", verzoek)
-    page.on("requestfailed", lambda req: fouten.append(f"{req.failure}: {req.url}"))
+    page.on("requestfailed", mislukt)
     return fouten, scripts
 
 
