@@ -2,8 +2,8 @@ Vragenbanken voor het Toetslab
 ==============================
 Uitbreiding Vlakke figuren, 20 oktober 2026
 ------------------------------------------
-Een parametrische bank zet generatief:true. Alleen zulke banken tonen filters
-voor leerjaar en moeilijkheid. De oude banken houden hun bestaande gedrag.
+Een parametrische bank zet generatief:true en toont filters voor leerjaar en
+moeilijkheid. Een vaste bank kan met jaarKeuze:true een leerjaarfilter tonen.
 Per nieuwe template: id, ld, type, p, niv, jaren:[2,3,4], moeilijkheid:1|2|3,
 rtti:'R'|'T1'|'T2'|'I', vaard, ftag, generatorVersie, genereer(seed), valideer(q).
 
@@ -58,7 +58,13 @@ TOETSLAB.add({
 Elke vraag: id, ld (leerdoel), type, q (vraag), p (punten, standaard 1),
   niv (optioneel: alleen voor deze niveaus), ctx (inleiding), fig (afbeelding),
   hint, uitleg (na nakijken), groep (vragen bij hetzelfde informatieblok blijven bij elkaar).
-Open vragen in het filter "alleen open": open, getal en woord. De rest telt als gesloten.
+  familie (optioneel): geef uitwisselbare versies dezelfde familiesleutel, ook
+  als ze elk een eigen id hebben. De motor kiest per toets één versie. Zonder
+  familie gebruikt de motor templateId of id. Gebruik groep voor verschillende
+  deelvragen bij één bron.
+Open vragen in het filter "alleen open": open, getal, woord en de open
+invoertypen bij Vergelijkingen en Krachten. Berekenvragen passen bij beide
+filters door de tegelmodus.
 
 Soorten:
   mc       opts:[…], a: index van het goede antwoord (vast:1 = volgorde niet husselen)
@@ -80,7 +86,12 @@ Afbeeldingen (fig): 'ghs:corrosief', 'deeltjes:vloeibaar;rood*12,geel*5',
 BEREKENVRAGEN (type:'bereken')
 Leerlingen doen drie stappen: 1) formule opschrijven, 2) getallen invullen, 3) uitkomst + eenheid.
 Met de knop "Makkelijker: met tegels" klikken of slepen ze stukjes in plaats van typen.
-Bij elke toets komen automatisch minstens 2 berekenvragen (ongeveer 20%), ook als een leerling alleen open of alleen gesloten vragen kiest.
+Zet rekenminimum:true op een leerdoel of op de bank als rekenen verplicht
+onderdeel is. Per leerdoel kun je de bankinstelling overschrijven met true of
+false. Bij een toets met zo'n keuze streeft de motor naar minstens twee
+rekenvragen of 20% van de toets (afgerond), afhankelijk van wat hoger is. Het
+aantal is begrensd door de toetslengte en de geschikte rekenfamilies.
+Zonder deze instelling kunnen rekenvragen gewoon worden gekozen.
 Voorbeeld:
  {id:'r1', ld:'rho', type:'bereken', p:3,
   q:'Een blokje heeft een massa van 54 g en een volume van 20 cm³. Bereken de dichtheid.',
@@ -132,9 +143,9 @@ Zes extra invoertypen via modellen/03–06; behoud het generatiecontract:
   puntpaar: horizontale en verticale coördinaat; p:2. Alleen aflezen heeft marge.
   inklemmen: onder/boven en berekende proeven; p:3 voor insluiten, breedte, bewijs.
 Nieuwe typen zijn open vragen. Meerkeuze en volgorde blijven bestaande typen.
-reken:true laat de minimumreserve ook algebraïsche rekenvragen meetellen.
-Oude banken blijven hun type:'bereken'-reserve gebruiken. Bij alleen gesloten
-vragen telt alleen gesloten rekenwerk mee; er worden geen tekenvragen tussengezet.
+reken:true laat ook algebraïsche rekenvragen meetellen voor een ingestelde
+rekenreserve. Bij alleen gesloten vragen tellen die mee als hun vraagtype
+gesloten is. Type 'bereken' telt mee bij beide filters.
 Geen eval of willekeurige algebra-code toestaan; de parser verwerkt uitsluitend
 begrensde lineaire uitdrukkingen. Antwoorden en opgavegegevens zijn JSON-veilig.
 De volledige rubrics en testcommando's staan in de fase-3-overdracht en BOUWEN.md.

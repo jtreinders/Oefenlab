@@ -75,8 +75,8 @@ TOETSLAB.add({
   {id:'zout',t:'Je kunt de verhoudingsformule en de naam van een zout opstellen, ook met samengestelde ionen.',lab:FL},
   {id:'molnaam',t:'Je kunt de naam en formule van een moleculaire stof opstellen met Griekse telwoorden.',lab:FL},
   {id:'kloppend',t:'Je kunt atomen tellen in een reactievergelijking en een reactievergelijking kloppend maken.',lab:RL},
-  {id:'massa',t:'Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen.',lab:MA},
-  {id:'reken',t:'Je kunt werken met grootheden en eenheden, omrekenen, machten van tien en significante cijfers.',lab:ML('sc')},
+  {id:'massa',rekenminimum:true,t:'Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen.',lab:MA},
+  {id:'reken',rekenminimum:true,t:'Je kunt werken met grootheden en eenheden, omrekenen, machten van tien en significante cijfers.',lab:ML('sc')},
  ],
  vragen:[
  /* ---------- elementen en verbindingen ---------- */

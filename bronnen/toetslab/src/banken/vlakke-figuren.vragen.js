@@ -60,7 +60,7 @@ TOETSLAB.add({id:'vlakke-figuren',vak:'wiskunde',titel:'Vlakke figuren',jaren:[2
   leerdoelen:[
     {id:'namen',t:'Je kunt vlakke figuren herkennen en hun eigenschappen noemen.',lab:['../wiskunde/vlakke-figuren/namen.html','Oefen namen en eigenschappen']},
     {id:'hoeken',t:'Je kunt hoeken berekenen en evenwijdigheid en symmetrie gebruiken.',lab:['../wiskunde/vlakke-figuren/hoeken-vierhoek.html','Oefen hoeken en eigenschappen']},
-    {id:'maten',t:'Je kunt omtrek en oppervlakte berekenen.'},
+    {id:'maten',rekenminimum:true,t:'Je kunt omtrek en oppervlakte berekenen.'},
     {id:'samen',t:'Je kunt rekenen met samengestelde figuren.'},
     {id:'ontbreekt',t:'Je kunt ontbrekende afmetingen berekenen.'},
     {id:'schaal',t:'Je kunt rekenen met schaal en vergrotingsfactor.'}
