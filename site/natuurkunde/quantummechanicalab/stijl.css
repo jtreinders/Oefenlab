@@ -52,3 +52,11 @@
 .q-field-warning { font-size: .86rem; color: var(--ol-hint); }
 #uitleg > details { margin-top: 12px; }
 .q-oefenplot { padding: 0; margin-block: .5rem; }
+
+.q-mobiel-link, .q-beeldnav { display: none; }
+@media (max-width: 880px) {
+  .q-mobiel-link, .q-beeldnav { display: block; }
+  .q-beeldnav { padding-inline: .85rem; }
+  #beeld[data-werkvorm="vrij"] .q-terug-uitleg,
+  #beeld[data-werkvorm="uitleg"] .q-terug-vrij { display: none; }
+}

@@ -24,6 +24,8 @@ export function put(voorbeeld = {}) {
     const { n, lengte, massa, ander } = p;
     const energie = i => putEnergie(i, lengte, massa);
     toon([getal(energie(n), 4) + ' eV', ander ? getal(energie(ander), 4) + ' eV' : '—', n - 1, n]);
+    niveaus.setAttribute('aria-label', 'Energieniveaus van de put. ' +
+      Array.from({ length: 6 }, (_, i) => 'n = ' + (i + 1) + ': ' + getal(energie(i + 1), 4) + ' eV').join('. '));
     const boven = tekenvlak(niveaus, 170);
     const midden = tekenvlak(golven, 135), onder = tekenvlak(kansen, 136);
     if (!boven || !midden || !onder) return;
@@ -41,13 +43,10 @@ export function put(voorbeeld = {}) {
       e.ctx.setLineDash(vergelijken && !actief ? [5, 3] : []);
       lijn(e.ctx, e.l + 5, y, e.r - 5, y, kleur, actief || vergelijken ? 2.5 : 1);
       e.ctx.setLineDash([]);
-      if (i >= 2 || actief || vergelijken) {
-        const x = i === 2 ? e.r - 36 : e.l + 36;
-        const labelY = y - 7;
-        e.ctx.fillStyle = kleuren.achtergrond;
-        e.ctx.fillRect(x - 19, labelY - 6, 38, 12);
-        tekst(e.ctx, 'n = ' + i, x, labelY, 'center');
-      }
+      const x = e.l + (e.r - e.l) * (i % 2 ? .2 : .75);
+      e.ctx.fillStyle = kleuren.achtergrond;
+      e.ctx.fillRect(x - 16, y - 7, 32, 14);
+      tekst(e.ctx, 'n = ' + i, x, y, 'center');
     }
     const amp = Math.sqrt(2 / lengte) * 1.12;
     const g = assen(midden, { ...xAs, yMin: -amp, yMax: amp, yNaam: 'Golffunctie Ψ (nm⁻¹ᐟ²)' });

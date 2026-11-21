@@ -104,7 +104,9 @@ export function lijn(ctx, x, y, xx, yy, kleur, breedte = 1) {
 
 export function assen(vlak, { xMin, xMax, yMin = 0, yMax, xNaam, yNaam, xStappen = 4, yStappen = 2 }) {
   const { ctx, w, h } = vlak;
-  const l = w < 340 ? 42 : 48, r = w - 19, b = h - 36, t = 24;
+  const yLabels = Array.from({ length: yStappen + 1 }, (_, i) => getal(yMin + (yMax - yMin) * i / yStappen, 3));
+  const l = Math.max(w < 340 ? 42 : 48, Math.ceil(Math.max(...yLabels.map(label => ctx.measureText(label).width))) + 9);
+  const r = w - 19, b = h - 36, t = 24;
   const x = v => l + (v - xMin) / (xMax - xMin) * (r - l);
   const y = v => b - (v - yMin) / (yMax - yMin) * (b - t);
   ctx.fillStyle = kleuren.achtergrond;
@@ -112,7 +114,7 @@ export function assen(vlak, { xMin, xMax, yMin = 0, yMax, xNaam, yNaam, xStappen
   for (let i = 0; i <= yStappen; i++) {
     const v = yMin + (yMax - yMin) * i / yStappen;
     lijn(ctx, l, y(v), r, y(v), kleuren.raster);
-    tekst(ctx, getal(v, 3), l - 5, y(v), 'right');
+    tekst(ctx, yLabels[i], l - 5, y(v), 'right');
   }
   for (let i = 0; xStappen && i <= xStappen; i++) {
     const v = xMin + (xMax - xMin) * i / xStappen;

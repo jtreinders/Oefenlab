@@ -41,8 +41,13 @@ function kiesModule(index) {
   toonWerkvorm();
 }
 moduleKeuze.addEventListener('change', () => kiesModule(moduleKeuze.selectedIndex));
-$('vorig-onderdeel').addEventListener('click', () => kiesModule(onderdelen.indexOf(onderdeel) - 1));
-$('volgend-onderdeel').addEventListener('click', () => kiesModule(onderdelen.indexOf(onderdeel) + 1));
+for (const [id, richting] of [['vorig-onderdeel', -1], ['volgend-onderdeel', 1]]) {
+  const knop = $(id);
+  knop.addEventListener('click', () => {
+    kiesModule(onderdelen.indexOf(onderdeel) + richting);
+    if (knop.disabled) moduleKeuze.focus();
+  });
+}
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => { werkvorm = vormen[index]; toonWerkvorm(); });
   tab.addEventListener('keydown', event => {
@@ -58,7 +63,9 @@ function toonBeeld(simulatie, vervanging) {
   if (actief !== simulatie) actief?.toon?.(false);
   actief = simulatie;
   const doel = simulatie?.beeld || vervanging;
-  if ($('beeld').firstChild !== doel) $('beeld').replaceChildren(...(doel ? [doel] : []));
+  if ($('beeld').firstChild !== doel) {
+    $('beeld').replaceChildren(...(doel ? [doel, $('beeld-sjabloon').content.cloneNode(true)] : []));
+  }
   simulatie?.toon?.(true);
   simulatie?.teken();
 }
@@ -76,6 +83,7 @@ function toonWerkvorm() {
     $(vormen[i]).hidden = !aan;
   }
   if (werkvorm === 'vrij') {
+    $('beeld').dataset.werkvorm = 'vrij';
     if (!vrij.has(onderdeel)) vrij.set(onderdeel, makers[onderdeel]({}, selecteerOrbitaal));
     const simulatie = vrij.get(onderdeel);
     $('module-titel').textContent = moduleKeuze.selectedOptions[0].textContent;
@@ -136,9 +144,9 @@ function toonOefenen() {
   const vraag = vragen[ronde.i];
   const kaart = werkvormKaart('Vraag ' + (ronde.i + 1) + ' van ' + vragen.length);
   const boven = element('div', 'qhead');
-  boven.append(element('span', 'tag', vraag.type), element('span', 'sup',
-    ['●●● Met hulp', '●●○ Minder hulp', '●○○ Zelfstandig'][ronde.hulp]),
-  knop('Stoppen', stopRonde));
+  const niveaus = ['●●● Met hulp', '●●○ Minder hulp', '●○○ Zelfstandig'];
+  const hulpniveau = element('span', 'sup', niveaus[ronde.hulp]);
+  boven.append(element('span', 'tag', vraag.type), hulpniveau, knop('Stoppen', stopRonde));
   const stap = element('h3');
   stap.tabIndex = -1;
   stap.append(element('span', 'num', '' + (ronde.i + 1)), ' ' + vraag.type);
@@ -164,7 +172,7 @@ function toonOefenen() {
   controleer.type = 'submit';
   controleer.disabled = !!ronde.goed;
   const hint = element('p', 'hand', vraag.hint);
-  hint.hidden = !(ronde.hint || ronde.hulp === 0) || !!ronde.goed;
+  hint.hidden = ronde.hulp !== 0 || !!ronde.goed || !!ronde.feedback;
   const feedback = element('div', ronde.klasse || 'fb');
   feedback.setAttribute('role', 'status');
   function toonFeedback(oordeel, tekst, klasse) {
@@ -179,20 +187,21 @@ function toonOefenen() {
       voortgang[onderdeel] = Math.max(voortgang[onderdeel] || 0, ronde.scores.filter(Boolean).length);
       try { localStorage.setItem(progressleutel, JSON.stringify(voortgang)); } catch { /* Optionele opslag. */ }
     }
-    Object.assign(ronde, { invoer: '', feedback: '', klasse: '', fout: false, hint: false, goed: false });
+    Object.assign(ronde, { invoer: '', feedback: '', klasse: '', fout: false, goed: false });
     toonOefenen();
     (ouder.querySelector('h3') || ouder.querySelector('h2'))?.focus();
   });
   volgende.hidden = !ronde.goed;
   const hintknop = knop('Hint', () => {
-    ronde.hint = true;
-    hint.hidden = false;
+    hint.hidden = true;
     toonFeedback('Hint.', vraag.hint, 'hint');
   });
   const opnieuw = knop('Opnieuw', () => {
     ronde.invoer = antwoord.value = '';
-    ronde.feedback = '';
+    ronde.feedback = ronde.klasse = '';
+    feedback.className = 'fb';
     feedback.replaceChildren();
+    hint.hidden = ronde.hulp !== 0;
     antwoord.focus();
   });
   hintknop.disabled = opnieuw.disabled = !!ronde.goed;
@@ -209,7 +218,8 @@ function toonOefenen() {
     const tekst = antwoord.value.trim().replace(',', '.');
     const waarde = Number(tekst);
     if (!tekst || !Number.isFinite(waarde)) {
-      toonFeedback('Kies of typ een antwoord.', 'Gebruik bij een berekening een getal.', 'info');
+      toonFeedback(vraag.keuzes ? 'Kies een antwoord.' : 'Typ een getal.',
+        vraag.keuzes ? 'Open de lijst en maak een keuze.' : 'Gebruik bijvoorbeeld 2 of 0,25.', 'info');
       return;
     }
     const goed = vraag.keuzes ? waarde === vraag.goed : Math.abs(waarde - vraag.goed) <= vraag.tolerantie;
@@ -217,8 +227,9 @@ function toonOefenen() {
       ronde.fout = true;
       ronde.reeks = 0;
       ronde.hulp = Math.max(0, ronde.hulp - 1);
+      hulpniveau.textContent = niveaus[ronde.hulp];
       toonFeedback('Bekijk je antwoord opnieuw.', vraag.hint, 'bad');
-      hint.hidden = false;
+      hint.hidden = true;
       return;
     }
     ronde.goed = true;
@@ -278,7 +289,10 @@ function toonUitleg(index, doorspelen = false) {
   speelAlles.dataset.speel = '';
   speelAlles.hidden = minderBeweging.matches;
   links.append(vorige, volgende, speelAlles);
-  kaart.append(element('p', 'hand', 'Stap ' + (i + 1) + ' van ' + stappen.length), stapnav, stapkaart, links);
+  const beeldLink = element('a', 'link q-mobiel-link', 'Naar het voorbeeld');
+  beeldLink.href = '#beeld';
+  kaart.append(beeldLink, element('p', 'hand', 'Stap ' + (i + 1) + ' van ' + stappen.length), stapnav, stapkaart, links);
+  $('beeld').dataset.werkvorm = 'uitleg';
   const verdieping = element('details', 'card uitklap q-inset');
   verdieping.append(element('summary', '', 'Verdieping · het rekenmodel'),
     element('p', '', lesstof[onderdeel].verdieping));

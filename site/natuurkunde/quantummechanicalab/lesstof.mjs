@@ -10,18 +10,18 @@ export const lesstof = {
     grenzen: 'Een monochromatische, gelijkmatig belichte spleetplaat in het verre veld. Het kansprofiel geldt voor detecties binnen ±15 mm en negeert de verticale structuur. De stand met padinformatie neemt volkomen onderscheidbare paden aan. Bij een Fresnelgetal A²/(λL) vanaf 0,15 (A is de halve totale opening) waarschuwt het lab dat directe voortplanting kan afwijken. De schets is niet op schaal.',
     stappen: [
       ['Van stip naar patroon', 'Eén detectie levert één stip op een onvoorspelbare plek op. Na veel herhalingen zie je waar de kans groter is.', {}],
-      ['Twee doorgangen', 'Twee coherente spleten leveren amplitudes met een vast faseverschil. Waar de amplitudes elkaar versterken, is de detectiekans groot. Waar ze elkaar opheffen, ontstaat een minimum.', { d: .7 }],
+      ['Twee doorgangen', 'Bij coherente spleten is het faseverschil op elk punt van het scherm stabiel. Het verschilt van punt tot punt door het verschil in weglengte. De amplitudes kunnen elkaar versterken of opheffen.', { d: .7 }],
       ['Breedte en afstand', 'De verreveldverdeling per hoek is evenredig met sinc²(πa sin θ/λ) · cos²(πd sin θ/λ). Dicht bij het midden geldt Δy ≈ λL/d voor de afstand tussen faseordes. Het brede diffractieprofiel kan de werkelijke pieken iets verschuiven.', { a: .17 }],
       ['Padinformatie', 'Bij volledig onderscheidbare paden tel je de twee afzonderlijke kansen op. Het snelle interferentiepatroon verdwijnt. Diffractie door de eindige breedte van elke spleet blijft.', { modus: 'pad' }]
     ],
     vragen: [
       kies('Voorspel', 'Je vergroot λ en houdt d en L vast. Wat gebeurt er dicht bij het midden met de afstand tussen faseordes?',
         ['Groter', 'Kleiner', 'Gelijk'], 0, 'λ staat in de teller van λL/d.', 'Een grotere golflengte vergroot Δy als d en L gelijk blijven.'),
-      kies('Vergelijk', 'A heeft een bredere spleet dan B. Beide opstellingen hebben één spleet. Welk centraal diffractiemaximum is breder?',
+      kies('Vergelijk', 'A heeft een bredere spleet dan B. Beide hebben één spleet, dezelfde golflengte en dezelfde schermafstand. Welk centraal diffractiemaximum is breder?',
         ['A', 'B', 'Even breed'], 1, 'Het eerste minimum voldoet aan a sin θ = λ.', 'Bij een kleinere spleetbreedte moet sin θ groter zijn voor het eerste minimum.'),
       kies('Verklaar', 'Wat blijft over bij twee spleten met perfecte padinformatie?',
         ['De snelle strepen', 'De diffractie-envelop', 'Een overal gelijke kans'], 1, 'Elke afzonderlijke spleet blijft een eindige breedte houden.', 'Interferentie verdwijnt wanneer de paden volledig onderscheidbaar zijn. De afzonderlijke diffractieprofielen blijven bestaan.'),
-      kies('Lees een meting', 'In even brede histogramvakken liggen 80, 20 en 10 stippen. Wat betekent het eerste hoogste vak?',
+      kies('Lees een meting', 'Bekijk het histogram van drie even brede positievakken. Wat betekent het hoogste vak?',
         ['De deeltjes volgen daar dezelfde baan', 'In dat positiegebied vielen de meeste detecties', 'Elk toekomstig deeltje valt daar'], 1, 'Een vak telt waarnemingen binnen een positiegebied.', 'Het histogram schat de kansverdeling uit een eindig aantal afzonderlijke detecties.'),
       reken('Bereken Δy bij λ = 500 nm, L = 2,0 m en d = 0,50 mm. Gebruik de kleine-hoekbenadering.', 2, 'mm',
         'Zet λ en d eerst om naar meter. Reken het resultaat daarna om naar mm.', 'λL/d = 0,002 m = 2,0 mm.'),
@@ -36,7 +36,7 @@ export const lesstof = {
     hulp: 'Pauzeer en kies een tijd. Vergelijk dan een smal en breed beginpakket bij dezelfde impuls en massa.',
     grenzen: 'Een vrij, niet-relativistisch deeltje in één dimensie. Bij t = 0 is het pakket Gaussisch zonder kwadratische beginfase. De grafiek toont een eindig interval. De norm op de hele lijn blijft één.',
     stappen: [
-      ['De vorm van het pakket', 'De golffunctie Ψ heeft een reëel en een imaginair deel. Tel hun kwadraten op om de kansdichtheid |Ψ|² te krijgen.', {}],
+      ['De vorm van het pakket', 'De golffunctie Ψ heeft een reëel en een imaginair deel. Tel hun kwadraten op om de kansdichtheid |Ψ|² te krijgen. De oppervlakte onder die grafiek tussen twee posities geeft de kans op een detectie in dat interval.', {}],
       ['Het midden beweegt', 'Het midden verplaatst zich met p₀/m. Keer het teken van p₀ om en de bewegingsrichting draait om.', { k: -3 }],
       ['Het pakket wordt breder', 'De impulscomponenten hebben verschillende snelheden. Een kleinere beginbreedte Δx₀ geeft een grotere Δp. Voor dit pakket geldt Δp = ℏ/(2Δx₀).', { sigma: .5 }],
       ['Een grens aan spreidingen', 'De standaardafwijkingen voldoen aan Δx·Δp ≥ ℏ/2. Dit gaat over de kansen in een quantumtoestand. De relatie geldt ook voor ideale metingen aan identiek voorbereide deeltjes.', { sigma: .8, k: 0 }]
@@ -44,7 +44,7 @@ export const lesstof = {
     vragen: [
       kies('Voorspel', 'Je halveert Δx₀ en houdt de massa en gemiddelde impuls gelijk. Wat gebeurt er met Δp?',
         ['Halveert', 'Verdubbelt', 'Blijft gelijk'], 1, 'Vermenigvuldig Δx₀ met Δp.', 'Bij dit Gaussische beginpakket is Δp = ℏ/(2Δx₀).'),
-      kies('Vergelijk', 'Twee pakketten beginnen even breed. Welk pakket spreidt het snelst?',
+      kies('Vergelijk', 'Twee Gaussische pakketten in dit model beginnen even breed. Welk pakket spreidt het snelst?',
         ['Het lichte deeltje', 'Het zware deeltje', 'Beide even snel'], 0, 'Bij dezelfde Δp geeft Δv = Δp/m de snelheidsspreiding.', 'Voor het lichte deeltje hoort bij dezelfde impulsverdeling een grotere spreiding in snelheid.'),
       kies('Verklaar', 'Waarom blijft Δp bij een vrij golfpakket gelijk?',
         ['Omdat het pakket niet beweegt', 'Omdat de vrije evolutie alleen de fases van impulscomponenten verandert', 'Omdat positie en impuls dezelfde eenheid hebben'], 1,
@@ -57,7 +57,7 @@ export const lesstof = {
     ]
   },
   tunneling: {
-    verdieping: 'Onder de barrière gebruik je κ = √(2m(V₀−E))/ℏ. Met breedte b is T = [1 + V₀² sinh²(κb)/(4E(V₀−E))]⁻¹. Boven de barrière gebruik je sin² in plaats van sinh² en E−V₀ in plaats van V₀−E.',
+    verdieping: 'Onder de barrière gebruik je κ = √(2m(V₀−E))/ℏ. Met breedte b is T = [1 + V₀² sinh²(κb)/(4E(V₀−E))]⁻¹. Boven de barrière gebruik je sin² in plaats van sinh² en E−V₀ in plaats van V₀−E. Precies bij E = V₀ volgt uit de limiet T = [1 + mb²V₀/(2ℏ²)]⁻¹.',
     doel: 'Volg een golfpakket bij een barrière. Vergelijk het met een klassiek deeltje.',
     hulp: 'Wacht tot het pakket berekend is en speel af. Lees de kansen links, in en rechts van de barrière. Vergelijk ze met de stationaire R en T.',
     grenzen: 'Niet-relativistisch, één dimensie, rechthoekige verliesvrije barrière. Het golfpakket volgt Crank–Nicolson op een eindig rooster. De grafiek toont een uitsnede. Gemeten pakketkansen omvatten het hele rooster, inclusief kleine staarten.',
@@ -76,7 +76,7 @@ export const lesstof = {
       kies('Verklaar', 'Waarom is de rechterkans van een uitgegaan pakket niet precies T bij de centrale energie?',
         ['Het pakket bevat meerdere energieën', 'De barrière verliest kans', 'De massa verandert tijdens de proef'], 0,
         'Een golfpakket is opgebouwd uit meerdere impulsen.', 'Elke impulscomponent ondervindt een eigen transmissie.'),
-      kies('Lees een momentopname', 'Links is de kans 60%, in de barrière 25% en rechts 15%. Wat lees je af?',
+      kies('Lees een momentopname', 'De grafiek toont de kansen tijdens de botsing. Wat betekent de rechter staaf?',
         ['Stationair T = 15%', 'Op dit tijdstip ligt 15% van de kans rechts', '25% van de kans is verloren'], 1,
         'De waarden horen bij één tijdstip tijdens de botsing.', 'De rechterkans kan verder veranderen als de golf de barrière verlaat.'),
       reken('Bij één invallende energie is T = 0,24. Bereken R voor een verliesvrije barrière.', .76, '',
@@ -104,7 +104,7 @@ export const lesstof = {
         'Eₙ is omgekeerd evenredig met m.', 'B is lichter en heeft daardoor een twee keer zo hoge energie.'),
       kies('Verklaar', 'Waarom kan n in deze put geen nul zijn?', ['Dan zou Ψ overal nul zijn', 'Dan past precies één hele golf', 'De massa zou nul zijn'], 0,
         'Vul n = 0 in in sin(nπx/L).', 'Een overal nul zijnde golffunctie heeft norm nul en kan geen deeltje beschrijven.'),
-      kies('Lees de grafiek', 'De golffunctie heeft drie buiken en twee nulpunten binnen de wanden. Welke n hoort erbij?', ['n = 2', 'n = 3', 'n = 5'], 1,
+      kies('Lees de grafiek', 'Bekijk de golffunctie tussen de twee wanden. Welke n hoort erbij?', ['n = 2', 'n = 3', 'n = 5'], 1,
         'Het aantal buiken is gelijk aan n.', 'Bij n = 3 passen drie halve golflengten in de put.'),
       reken('Bereken E₂/E₁ voor één put.', 4, '', 'Neem het kwadraat van de verhouding tussen de quantumgetallen.', 'E₂/E₁ = 2²/1² = 4.'),
       kies('Duid het model', 'Wat betekent een negatieve waarde van Ψ in een buik?',
@@ -113,12 +113,12 @@ export const lesstof = {
     ]
   },
   orbitalen: {
-    verdieping: 'Het model gebruikt Ψₙₗ(x,y,z) = Rₙₗ(r) Yₗ(θ,φ). De radiale functie bevat een Laguerre-polynoom. Bij een reëel orbitaal geeft het teken van Y het faseverschil tussen lobben aan.',
+    verdieping: 'Het model gebruikt Ψₙₗ(x,y,z) = Rₙₗ(r) Yₗ(θ,φ). De radiale functie bevat een Laguerre-polynoom. In de 3D-wolk en de faseweergave geeft het teken van Ψ de relatieve fase aan. Het radiale deel en het hoekdeel kunnen allebei van teken wisselen.',
     doel: 'Vergelijk kanswolken, doorsneden en radiale verdelingen van waterstofachtige orbitalen.',
     hulp: 'Draai met slepen of de schuifregelaars. Zet knoopoppervlakken aan en wissel naar een doorsnede. Vergelijk twee orbitalen op dezelfde ruimtelijke schaal.',
     grenzen: 'Exacte radiale en reële hoekfuncties voor één elektron in een niet-relativistisch Coulombveld met een vaste kern. De wolk is een herhaalbare steekproef uit |Ψ|². In doorsneden maakt een relatieve, niet-lineaire kleurschaal zwakke lagen zichtbaar. De ruimtelijke schaal is gelijk bij vergelijken.',
     stappen: [
-      ['Wolk als kansverdeling', 'Elke stip is een getrokken positie uit |Ψ|². Dicht bij elkaar liggende stippen wijzen op een grotere kans per volume.', { selectie: 0 }],
+      ['Wolk als kansverdeling', 'Elke stip is een getrokken positie uit |Ψ|². Waar in 3D meer stippen per klein volume vallen, is de kansdichtheid groter. Op het scherm kunnen punten uit verschillende dieptes over elkaar vallen. Draai de wolk om diepte te zien.', { selectie: 0 }],
       ['Hoekknopen', 'Een p-orbitaal heeft één knoopvlak. Aan weerszijden heeft de reële golffunctie een tegengesteld teken.', { selectie: 2, variant: 2, knopen: true }],
       ['Radiale knopen', 'Bij een 2s-orbitaal is Ψ nul op een bol rond de kern. Kijk in de doorsnede naar de cirkel met straal 2a₀ voor Z = 1.', { selectie: 1, modus: 'fase', knopen: true }],
       ['Plaats en afstand', 'De radiale kansdichtheid P(r) telt alle richtingen op een bolschil samen. Voor genormeerde hoekfuncties is P(r) = r²|Rₙₗ(r)|². Een dunne bolschil vlak bij de kern heeft weinig volume.', { selectie: 0, modus: 'snede' }]
@@ -155,12 +155,12 @@ export const lesstof = {
     vragen: [
       kies('Voorspel', 'Welke l-waarden kun je kiezen bij n = 3?', ['0 tot en met 2', '1 tot en met 3', '0 tot en met 3'], 0,
         'De grootste toegestane l is n − 1.', 'Voor n = 3 zijn s, p en d toegestaan.'),
-      kies('Vergelijk', 'Welke energie is lager in het eenvoudige waterstofmodel, 2s of 2p?', ['2s', '2p', 'Ze hebben dezelfde energie'], 2,
+      kies('Vergelijk', 'Hoe verhouden de energieën van 2s en 2p zich in het eenvoudige waterstofmodel?', ['2s', '2p', 'Ze hebben dezelfde energie'], 2,
         'Bekijk van welke quantumgetallen de formule afhangt.', 'Beide orbitalen hebben n = 2. In dit model bepaalt n bij vaste Z de energie.'),
       kies('Verklaar', 'Waarom mag je de waterstofformule niet zomaar gebruiken voor helium met twee elektronen?',
         ['n is bij helium geen getal', 'Elektronen beïnvloeden elkaar', 'Helium heeft geen kernlading'], 1,
         'Welke interactie komt erbij als er een tweede elektron is?', 'In helium werken zowel de aantrekkende kernkracht als de afstoting tussen de elektronen op de elektronen.'),
-      kies('Lees een niveaudiagram', 'In helium staat 1s2s ³S₁ bij 19,82 eV en 1s2p ³P₂ bij 20,96 eV boven de grondtoestand. Welke conclusie klopt?',
+      kies('Lees een niveaudiagram', 'Lees in het diagram de twee gekozen excitatie-energieën van helium. Welke conclusie klopt?',
         ['De gemeten toestanden hebben dezelfde energie', 'De getoonde 1s2p-toestand ligt hoger', 'De ionisatie-energie is gelijk aan 19,82 eV'], 1,
         'Vergelijk de twee excitatie-energieën bij hetzelfde nulpunt.', '20,96 eV is 1,14 eV hoger dan 19,82 eV.'),
       reken('Hoeveel paren (mₗ, mₛ) zijn er bij l = 2 voor één gekozen n?', 10, '',
