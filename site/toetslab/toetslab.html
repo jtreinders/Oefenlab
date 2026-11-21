@@ -200,16 +200,28 @@ function figHTML(f){ if(!f) return ''; if(typeof f==='function') return f(); con
 FIGS.img=a=>`<img src="${a}" alt="" class="qimg">`;
 /* deeltjes: 'vast|vloeibaar|gas;rood*10,blauw*4' — eenvoudige bolletjes, vaste plek zonder toeval */
 FIGS.deeltjes=a=>{ const [fase,lst]=a.split(';'); const C={rood:'#d83a3a',blauw:'#4a84d6',geel:'#e6c34a',groen:'#3f9a4c',grijs:'#8a8d91',paars:'#7d4fc0',wit:'#f4f1e6'};
-  const P=[]; (lst||'').split(',').forEach(x=>{ const [c,n]=x.split('*'); for(let i=0;i<+n;i++) P.push(C[c]||c); });
+  const groepen=(lst||'').split(',').filter(Boolean).map(x=>x.split('*'));
+  const P=[]; groepen.forEach(([c,n])=>{ for(let i=0;i<+n;i++) P.push(C[c]||c); });
+  const kleuren={rood:'rode',blauw:'blauwe',geel:'gele',groen:'groene',grijs:'grijze',paars:'paarse'};
+  const verdeling={
+    vast:'De deeltjes staan in een regelmatig rooster.',
+    vloeibaar:'De deeltjes staan dicht bij elkaar, onregelmatig verspreid in het onderste deel van het vak.',
+    gas:'De deeltjes staan ver uit elkaar, verspreid door het hele vak.',
+  };
+  const omschrijving=[groepen.map(([c,n])=>`${n} ${kleuren[c]||c} deeltjes`).join(' en ')+'.', verdeling[fase]].join(' ');
   let s=7; const R=()=>(s=(s*16807)%2147483647)/2147483647; const mix=P.map(c=>[R(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   let pts=[]; if(fase==='vast'){ const cols=Math.ceil(Math.sqrt(mix.length*1.6)); mix.forEach((c,i)=>pts.push([60+(i%cols)*26,170-Math.floor(i/cols)*26,c])); }
   else mix.forEach((c,i)=>{ const yTop=fase==='gas'?20:80; pts.push([20+R()*220,yTop+R()*(190-yTop),c]); });
-  return `<svg viewBox="0 0 260 210" class="qfig" role="img" aria-label="deeltjesmodel"><rect x="2" y="2" width="256" height="206" rx="10" fill="#fff" stroke="#16233b" stroke-width="2"/>${fase==='vloeibaar'?'<rect x="4" y="70" width="252" height="136" fill="#e3effa"/>':''}${pts.map(([x,y,c])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${c}" stroke="#16233b" stroke-width="1.5"/>`).join('')}</svg>`; };
+  return `<svg viewBox="0 0 260 210" class="qfig" role="img" aria-label="${esc(omschrijving)}"><rect x="2" y="2" width="256" height="206" rx="10" fill="#fff" stroke="#16233b" stroke-width="2"/>${fase==='vloeibaar'?'<rect x="4" y="70" width="252" height="136" fill="#e3effa"/>':''}${pts.map(([x,y,c])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${c}" stroke="#16233b" stroke-width="1.5"/>`).join('')}</svg>`; };
 /* kromme: 'mp,bp,zuiver|mengsel,van,tot,titel' — opwarmkromme */
 FIGS.kromme=a=>{ const [mp,bp,soort,t0,t1,titel]=a.split(','); const M=+mp,B=+bp,T0=+t0,T1=+t1,pure=soort!=='mengsel';
   const pts=pure?[[0,T0],[2,M],[5,M],[8,B],[12,B],[13.5,T1]]:[[0,T0],[2,M],[5,M+4],[8,B],[12,B+14],[13.5,T1]];
   const W=320,H=210,ml=44,mb=34,mt=14,mr=12, X=x=>ml+x/13.5*(W-ml-mr), R0=T1-T0, step=R0>300?100:R0>120?20:10, lo=Math.floor(T0/step)*step, hi=Math.ceil(T1/step)*step, Y=y=>H-mb-(y-lo)/(hi-lo)*(H-mt-mb); let g=''; for(let v=lo;v<=hi;v+=step) g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dde4ef"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#16233b">${v}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" class="qfig" role="img" aria-label="${esc(titel||'temperatuur-tijddiagram')}">${g}<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#2f6fb0" stroke-width="3"/>
+  // De tijdas heeft geen schaal. Geef de knikken in leesvolgorde, met waarden
+  // bij benadering zoals af te lezen op de getekende temperatuuras.
+  const afgerond=pts.map(([,temp])=>Math.round(temp/5)*5);
+  const omschrijving=`${titel? titel+'. ':''}Horizontaal staat de tijd, verticaal de temperatuur in graden Celsius. Van links naar rechts zijn de temperaturen bij het begin, de vier knikken en het eind ongeveer ${afgerond.join(', ')} graden Celsius. ${pure?'Tussen de eerste twee en tussen de laatste twee knikken is de lijn horizontaal.':'De lijn stijgt overal, met een kleinere helling tussen de eerste twee en tussen de laatste twee knikken.'}`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="qfig" role="img" aria-label="${esc(omschrijving)}">${g}<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="#2f6fb0" stroke-width="3"/>
    <line x1="${ml}" y1="${H-mb}" x2="${W-mr}" y2="${H-mb}" stroke="#16233b" stroke-width="2"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${H-mb}" stroke="#16233b" stroke-width="2"/>
    <text x="${(W+ml)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#16233b">tijd →</text><text x="12" y="${mt+4}" font-size="12" fill="#16233b">°C</text>${titel?`<text x="${W-mr}" y="${mt+10}" text-anchor="end" font-size="12" font-weight="700" fill="#16233b">${esc(titel)}</text>`:''}</svg>`; };
 

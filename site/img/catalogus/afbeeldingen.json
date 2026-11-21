@@ -44,7 +44,7 @@
     "pad": "img/stoffen/vergelijkingen/alcohol-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Alcohol vergelijking.",
+    "beschrijving": "Links druppelt een heldere vloeistof uit een bruine fles. Rechts staan een glas witte wijn en een sprayfles met het etiket Isopropyl Alcohol 70%.",
     "bijschrift": "Alcohol vergelijking.",
     "geschikte_labs": [
       "stoffenlab"
@@ -154,7 +154,7 @@
     "pad": "img/atoommodellen/vergelijkingen/atoommodellen-overzicht-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: atoommodellen-overzicht.",
+    "beschrijving": "Links een ruimtelijke tekening van een atoom. Rechts een schema met een rode en grijze kern en tien blauwe elektronen, twee in de binnenste en acht in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: atoommodellen-overzicht. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -1147,7 +1147,7 @@
     "pad": "img/atoommodellen/vergelijkingen/neon-modellen-bron-helium.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: helium.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met tien elektronen, twee in de binnenste en acht in de buitenste schil. Dat past bij neon (Ne).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: helium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -1184,7 +1184,7 @@
     "pad": "img/stoffen/vergelijkingen/ijzer-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Ijzer vergelijking.",
+    "beschrijving": "Links liggen donkere, roestkleurige stukken ijzererts en glanzende spijkers. Rechts staat een metalen aambeeld.",
     "bijschrift": "Ijzer vergelijking.",
     "geschikte_labs": [
       "stoffenlab"
@@ -1991,7 +1991,7 @@
     "pad": "img/atoommodellen/vergelijkingen/lithium-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: lithium.",
+    "beschrijving": "Lithium (Li). Links een ruimtelijke tekening. Rechts een schema met drie elektronen, twee in de binnenste schil en één in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: lithium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -2175,7 +2175,7 @@
     "pad": "img/atoommodellen/vergelijkingen/natrium-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: natrium.",
+    "beschrijving": "Natrium (Na). Links een ruimtelijke tekening. Rechts een schema met elf elektronen verdeeld over drie schillen, van binnen naar buiten twee, acht en één.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: natrium. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -2212,7 +2212,7 @@
     "pad": "img/atoommodellen/vergelijkingen/koolstof-modellen-bron-neon.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: neon.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met zes elektronen, twee in de binnenste en vier in de buitenste schil. Dat past bij koolstof (C).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: neon. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3092,7 +3092,7 @@
     "pad": "img/atoommodellen/vergelijkingen/stikstof-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: stikstof.",
+    "beschrijving": "Stikstof (N). Links een ruimtelijke tekening. Rechts een schema met zeven elektronen, twee in de binnenste en vijf in de buitenste schil.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: stikstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3647,7 +3647,7 @@
     "pad": "img/atoommodellen/vergelijkingen/waterstof-vergelijking.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: waterstof.",
+    "beschrijving": "Waterstof-1 (¹H): een rode kern met één proton en één blauw elektron. Links staat het Rutherford-model in perspectief. Rechts staat het Bohr-model met één cirkelvormige schil en het kernlabel 1+.",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: waterstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
@@ -3946,7 +3946,7 @@
     "pad": "img/atoommodellen/vergelijkingen/helium-modellen-bron-zuurstof.webp",
     "type": "vergelijking",
     "weergave": null,
-    "beschrijving": "Vergelijking van atoommodellen, bronlabel: zuurstof.",
+    "beschrijving": "Links een ruimtelijke atoomtekening. Rechts een schema met twee protonen, twee neutronen en twee elektronen in één schil, passend bij helium (He).",
     "bijschrift": "Vergelijking van atoommodellen, bronlabel: zuurstof. Dit is een stilstaand model; de banen zijn een vereenvoudiging.",
     "geschikte_labs": [
       "deeltjeslab",
