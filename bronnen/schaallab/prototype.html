@@ -51,7 +51,7 @@ const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
 // Beeldpipeline: alleen eigen, lokaal aangeleverde bestanden uit een expliciet manifest.
 // Geen netwerkdownloads van onbekende bronnen. Ontbrekende beelden worden als proefvorm getoond.
 const imageManifest={
- // Voorbeeld: 'aarde':{src:'assets/aarde-1024.webp',license:'NASA',credit:'...',aspect:1}
+ 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)',aspect:1}
 };
 const chooser=document.querySelector('#chooser');
 for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
