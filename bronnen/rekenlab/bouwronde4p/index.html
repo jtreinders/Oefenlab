@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bekijk en test de meetkundige bronopgaven voor Rekenlab 4P.">
+  <title>Meetkunde · Rekenlab 4P</title>
+  <link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="proef.css">
+  <script type="module" src="proef.mjs"></script>
+</head>
+<body data-vak="wiskunde">
+  <main class="ol-wrap">
+    <h1>Meetkunde</h1>
+    <p class="subtitel">Rekenlab 4P · Bronproef</p>
+    <form id="instellingen" class="ol-card instellingen">
+      <label>Vaardigheid <select name="skill"></select></label>
+      <label>Tier <select name="tier"></select></label>
+      <label>Opgavenvorm <select name="vorm"></select></label>
+      <label>Seed <input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+      <button class="ol-btn-ghost" type="submit">Open opgave</button>
+    </form>
+    <article class="ol-card opgave" aria-labelledby="titel">
+      <h2 id="titel"></h2>
+      <p id="vraag"></p>
+      <p id="definitie" hidden></p>
+      <div class="opgave-inhoud">
+        <div>
+          <div id="figuren"></div>
+          <div id="gereedschap"></div>
+        </div>
+        <form id="antwoord" novalidate>
+          <div id="velden"></div>
+          <div class="knoppen">
+            <button type="submit" class="ol-btn">Controleer</button>
+            <button type="button" class="ol-btn-ghost" id="hint">Hint</button>
+            <button type="button" class="ol-btn-ghost" id="opnieuw">Opnieuw</button>
+            <button type="button" class="ol-btn-ghost" id="volgende">Volgende</button>
+          </div>
+          <ol id="hints" aria-live="polite"></ol>
+          <div class="feedback" id="feedback" role="status"></div>
+        </form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
