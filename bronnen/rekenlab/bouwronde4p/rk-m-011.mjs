@@ -27,7 +27,7 @@ function maak({ naam }, trek) {
       zichtbaar.includes(i) ? `${lengte} ${cm}` : ''), ...extra
   });
   const rand = (punten, binnenlijn) => selectie('rand', 'Zijden op de buitenrand', randNamen(punten),
-    [...randNamen(punten), binnenlijn], 'Loop vanaf A langs de buitenkant terug naar A. Laat de lijn door de figuur weg.');
+    [...randNamen(punten), binnenlijn].sort(), 'Loop vanaf A langs de buitenkant terug naar A. Laat de lijn door de figuur weg.');
   const l = hoekuitsparing(b, h, u, v);
   const basis = rechthoek(b, h);
   const randHints = [
@@ -102,15 +102,15 @@ function maak({ naam }, trek) {
     }
     case 'rand-vergelijken': {
       const n = inkeping(b, h, 2, b - 4, v);
+      const volgorde = trek(0, 1) ? [basis, n] : [n, basis];
       return geef('De figuren hebben dezelfde totale breedte en hoogte. Welke heeft de grootste omtrek? Hoeveel groter is die?', [
-        figuur(basis, [0, 1], { titel: 'Figuur A' }),
-        figuur(n, [1], { titel: 'Figuur B' })
+        ...volgorde.map((punten, i) => figuur(punten, punten === n ? [1] : [0, 1], { titel: ['Figuur A', 'Figuur B'][i] }))
       ], [
-        keuze('grootste', 'Grootste omtrek', 'Figuur B', ['Figuur A', 'Figuur B', 'Gelijk'], 'Volg de uitwijking langs beide wanden van de inkeping.'),
+        keuze('grootste', 'Grootste omtrek', volgorde[0] === n ? 'Figuur A' : 'Figuur B', ['Figuur A', 'Figuur B', 'Gelijk'], 'Volg de uitwijking langs beide wanden van de inkeping.'),
         getal('verschil', 'Verschil in omtrek', maten(n).omtrek - maten(basis).omtrek, 'De extra lengte zit in beide wanden van de inkeping.'),
         eenheid(cm)
       ], [
-        'Denk de inkeping van figuur B even dicht.',
+        'Denk de inkeping even dicht.',
         'De horizontale stukken samen blijven even lang.',
         'De twee wanden van de inkeping komen bij de oorspronkelijke randlengte.'
       ]);

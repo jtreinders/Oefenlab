@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {geometryRows,geometryPolicies} from './meetkunde4p/runtime.js';
 import {round4oRows,round4oPolicies} from './breuken4o/runtime.js';
 import {fractionRows,fractionPolicies} from './breuken4n/runtime.js';
 import {foundationRows,foundationPolicies} from './rekenen4m/runtime.js';
@@ -239,6 +240,8 @@ export const v211Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,
 for(const s of fractionRows){skills[s.id]=s;coveragePolicies[s.id]=fractionPolicies[s.id];}
 export const v212Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of round4oRows){skills[s.id]=s;coveragePolicies[s.id]=round4oPolicies[s.id];}
+export const v213Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of geometryRows){skills[s.id]=s;coveragePolicies[s.id]=geometryPolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

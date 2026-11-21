@@ -111,12 +111,15 @@ function maak({ naam }, trek) {
     case 'gelijke-oppervlakte': {
       const breedte = trek(3, 5);
       const lengte = 2 * (breedte + 1);
-      return geef(`Maak een tweede rechthoek met dezelfde oppervlakte en met een breedte van 2 cm. Vul de nieuwe lengte in. Vergelijk daarna de omtrek met die van de eerste rechthoek.`, [
+      const nieuweBreedte = trek(0, 1) ? 2 : breedte * 2;
+      const nieuweLengte = lengte * breedte / nieuweBreedte;
+      const verschil = Math.sign(nieuweLengte + nieuweBreedte - lengte - breedte);
+      return geef(`Bedenk een tweede rechthoek met dezelfde oppervlakte en met een breedte van ${nieuweBreedte} cm. Vul de nieuwe lengte in. Vergelijk daarna de omtrek met die van de eerste rechthoek.`, [
         box(lengte, breedte, { rooster: true, labels: [`${lengte} cm`, `${breedte} cm`] })
       ], [
-        getal('lengte', 'Nieuwe lengte in cm', lengte * breedte / 2, 'Verdeel het oorspronkelijke aantal vierkantjes over twee rijen.'),
-        keuze('omtrek', 'Nieuwe omtrek', 'Groter', ['Kleiner', 'Gelijk', 'Groter'], 'Vergelijk de som van de zijden van beide rechthoeken.')
-      ], ['Tel het aantal vierkantjes van de eerste rechthoek.', 'Verdeel dat aantal over twee gelijke rijen.', 'Bereken voor beide rechthoeken twee keer de som van lengte en breedte.']);
+        getal('lengte', 'Nieuwe lengte in cm', nieuweLengte, 'Verdeel het oorspronkelijke aantal vierkantjes over het gegeven aantal rijen.'),
+        keuze('omtrek', 'Nieuwe omtrek', ['Kleiner', 'Gelijk', 'Groter'][verschil + 1], ['Kleiner', 'Gelijk', 'Groter'], 'Vergelijk de som van de zijden van beide rechthoeken.')
+      ], ['Tel het aantal vierkantjes van de eerste rechthoek.', 'Verdeel dat aantal over het gegeven aantal gelijke rijen.', 'Bereken voor beide rechthoeken twee keer de som van lengte en breedte.']);
     }
   }
 }

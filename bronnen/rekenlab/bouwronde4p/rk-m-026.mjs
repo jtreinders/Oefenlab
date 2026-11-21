@@ -88,7 +88,7 @@ function maak({ naam }, trek) {
     }
     case 'hoek-gedraaid': {
       const benen = hoek(trek(0, 1) ? 'recht' : 'scherp');
-      return geef('Welk type hoek zie je? Draai of spiegel de figuur. Wat gebeurt er met de grootte van de hoek?', [
+      return geef('Welk type hoek zie je? Je kunt de figuur draaien of spiegelen. Wat gebeurt er dan met de grootte van de hoek?', [
         vorm([], { lijnen: [lijn('', benen.slice(0, 2)), lijn('', benen.slice(1))], hoeken: [boog('', benen)] })
       ], [
         hoekVeld('hoek', 'Hoektype', benen),
@@ -98,8 +98,9 @@ function maak({ naam }, trek) {
     }
     case 'loodrecht-kiezen': {
       const ab = [[0, 0], [b, 0]];
-      const cd = [[b + 2, h - 2], [b + 2, h]];
-      const ef = [[1, -h], [4, -h]];
+      const verticaal = [[b + 2, h - 2], [b + 2, h]];
+      const horizontaal = [[1, -h], [4, -h]];
+      const [cd, ef] = trek(0, 1) ? [verticaal, horizontaal] : [horizontaal, verticaal];
       const opties = ['CD', 'EF'];
       const loodrecht = [cd, ef].findIndex(paar => lijnrelatie(ab, paar) === 'loodrecht');
       return geef('Welk lijnstuk staat loodrecht op AB? Denk de stukken langer.', [
