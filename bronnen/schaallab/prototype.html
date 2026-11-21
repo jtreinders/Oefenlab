@@ -10,16 +10,16 @@ main{position:relative;height:calc(100dvh - 150px);min-height:350px;overflow:hid
 main:active{cursor:grabbing}#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.item{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);border:0;background:none;padding:6px;min-height:0;min-width:0;white-space:nowrap;cursor:pointer}
 .item .disc{display:block;flex:none;border-radius:50%;box-shadow:inset -12px -10px 20px #0002,0 6px 20px #0002;border:1px solid #0002}
 .item span:last-child{font-size:13px;background:#ffffffdb;padding:3px 6px;border-radius:5px}
-footer{height:90px;background:white;padding:10px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-input{width:100%;accent-color:#c2410c}#detail{position:absolute;right:14px;top:14px;max-width:min(340px,90vw);background:#fff;padding:16px;border:1px solid #ccd5e1;border-radius:12px;box-shadow:0 8px 30px #0002}
+footer{min-height:90px;background:white;padding:10px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+input{width:100%;accent-color:#c2410c}#chooser{min-width:125px;max-width:190px;padding:9px;border:1px solid #b6c2d3;border-radius:8px;background:white}#status{position:absolute;bottom:8px;left:12px;background:#ffffffdf;padding:5px 8px;border-radius:6px;font-size:12px;color:#34445a}#detail{position:absolute;right:14px;top:14px;max-width:min(340px,90vw);background:#fff;padding:16px;border:1px solid #ccd5e1;border-radius:12px;box-shadow:0 8px 30px #0002}
 #detail[hidden]{display:none}#detail button{float:right}small{color:#536477}
-@media(max-width:600px){footer{grid-template-columns:1fr auto}footer label{grid-column:1/-1}main{height:calc(100dvh - 178px)}}
+@media(max-width:600px){footer{grid-template-columns:auto 1fr auto}footer label{grid-column:1/-1;grid-row:2}#chooser{grid-column:1/-1;max-width:none}main{height:calc(100dvh - 178px)}}
 </style></head><body>
 <header><h1>Schaallab <small>— technisch prototype, nog geen definitieve illustraties</small></h1><button id="fullscreen">Volledig scherm</button></header>
 <main id="stage" aria-label="Interactieve logaritmische schaal; gebruik de schuifbalk of plus en min"><canvas id="scene" aria-hidden="true"></canvas>
-<section id="detail" hidden aria-live="polite"><button id="close" aria-label="Sluiten">×</button><h2 id="name"></h2><p id="measure"></p><p id="description"></p></section>
+<output id="status" aria-live="polite"></output><section id="detail" hidden aria-live="polite"><button id="close" aria-label="Sluiten">×</button><h2 id="name"></h2><p id="measure"></p><p id="description"></p></section>
 </main>
-<footer><button id="minus" aria-label="Uitzoomen">−</button><label>Grootteorde: <output id="scale"></output><input id="zoom" type="range" min="-15" max="27" step=".01" value="0" aria-label="Logaritmische schaal in meters"></label><button id="plus" aria-label="Inzoomen">+</button></footer>
+<footer><select id="chooser" aria-label="Spring naar object"><option value="">Kies object…</option></select><button id="minus" aria-label="Uitzoomen">−</button><label>Grootteorde: <output id="scale"></output><input id="zoom" type="range" min="-15" max="27" step=".01" value="0" aria-label="Logaritmische schaal in meters"></label><button id="plus" aria-label="Inzoomen">+</button></footer>
 <script>
 'use strict';
 // Illustraties zijn tijdelijke geometrische testvormen. Vervang ze in de beeldproductiefase.
@@ -53,6 +53,14 @@ const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
 const imageManifest={
  // Voorbeeld: 'aarde':{src:'assets/aarde-1024.webp',license:'NASA',credit:'...',aspect:1}
 };
+const chooser=document.querySelector('#chooser');
+for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
+ const option=document.createElement('option');option.value=o.id;option.textContent=o.name;chooser.append(option);
+}
+chooser.addEventListener('change',()=>{
+ const o=objects.find(item=>item.id===chooser.value);
+ if(o){set(Math.log10(o.meters)-Math.log10(1.5));show(o);}
+});
 const imageCache=new Map();
 const MAX_IMAGES=32;
 function imageFor(o){
@@ -103,6 +111,7 @@ function draw(){
    if(!best)continue;
    placements.push({...best,o});
  }
+ document.querySelector('#status').textContent=placements.length+' objecten zichtbaar · '+objects.length+' in de catalogus · kies een object om erheen te springen';
  for(const p of placements){
    const {o,x,y,radius}=p;
    const img=imageFor(o);
