@@ -7,7 +7,7 @@ Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 | Bestand of map | Inhoud |
 |---|---|
 | `src/shell.html` | Het HTML-geraamte. `/*CSS*/` en `/*JS*/` worden ingevuld. |
-| `src/*.js` | De broncode. Volgorde (zie `jsfiles` in `build.py`): viz, zoom, apps, items1–3, core, verken, uitleg, stap, walks, items4, onderdeel, rekenen, deeltjes, deel3d. |
+| `src/*.js` | De broncode. Volgorde (zie `jsfiles` in `build.py`): viz, zoom, apps, items1–3, core, verken, uitleg, stap, walks, items4, onderdeel, rekenen, concentratie, deeltjes, deel3d, onderbouw. |
 | `src/ghs.js`, `src/fotos.js` | Pictogrammen en foto's als data-URI. Alleen het Stoffenlab krijgt ze; de andere labs krijgen lege objecten. |
 | `src/extra.css`, `audit.css`, `theme.css` | Stijl bovenop de site-stijl. |
 | `oefenlab.css` | Kopie van de site-stijl (alleen voor de losse versie). |
@@ -95,3 +95,9 @@ hoofdstuk 2 *Stoffen*. Een onderdeel met de tag `:o` in `apps.js` hoort alleen b
 (`lab=stoffenlab-onderbouw`) en de oude Stoffenonderzoekslab-link naar de onderbouw. De knop
 *Zo leer je dit* wijst bij onderbouw naar `leren/index.html?lab=stoffenlab-onderbouw`, anders naar `lab=stoffenlab`
 (zie `paintNiv()` in `src/core.js`).
+
+## Onderdeel Concentratie (Meetlab)
+
+`src/concentratie.js`: opgaven (`GEN.cn`), uitleg met foto's uit `site/img/meten/concentratie/`, samenvatting en Vrij proberen.
+Titel en beschrijving staan in `ALL_LEVELS.cn` (`src/core.js`), de plek in het leerpad in `src/apps.js`.
+Snelle controle (zonder vaste aantallen): `node bronnen/stoffenlab/tests/concentratie.cjs`.

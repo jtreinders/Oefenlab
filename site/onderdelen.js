@@ -623,6 +623,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/zouten/"
   },
   {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Schoonmaaklab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Leerpad",
+    tekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
+    plaatje: "img/schoonmaaklab.jpg",
+    bestand: "scheikunde/schoonmaak/"
+  },
+  {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren-en-basenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",

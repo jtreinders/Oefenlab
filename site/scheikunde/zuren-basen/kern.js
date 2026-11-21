@@ -23,7 +23,23 @@ export const STOFFEN=[
   {id:'kalkwater',naam:'kalkwater',uit:'oplossing van calciumhydroxide',soort:'base',pH:12.4,notatie:'Ca²⁺(aq) + 2 OH⁻(aq)',deeltjes:{ca:3,oh:6},geleidt:true,actief:'oh'},
   {id:'natronloog',naam:'natronloog',uit:'oplossing van natriumhydroxide',soort:'base',pH:13,notatie:'Na⁺(aq) + OH⁻(aq)',deeltjes:{na:6,oh:6},geleidt:true,actief:'oh'},
 ];
-export const stof=id=>{const s=STOFFEN.find(x=>x.id===id);if(!s)throw new RangeError('Onbekende stof '+id);return s;};
+/* oplossingen uit huis en keuken (niveau 3TL en Vrij proberen). Staan los van STOFFEN, zodat de 4TL-vragen gelijk blijven.
+   Zonder deeltjes ({}) toont het lab de pH van de oplossing zelf; het deeltjesbeeld laat dan alleen water zien. */
+export const HUIS=[
+  {id:'maagsap',naam:'maagsap',uit:'bevat zoutzuur',soort:'zuur',pH:1.5,notatie:null,deeltjes:{h:5,cl:5},geleidt:true,actief:'h',huis:true},
+  {id:'antikalk',naam:'antikalkmiddel',uit:'zuur schoonmaakmiddel, bijvoorbeeld met citroenzuur',soort:'zuur',pH:2,notatie:null,deeltjes:{h:5,z:5},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'appelsap',naam:'appelsap',uit:'vruchtensap',soort:'zuur',pH:3.3,notatie:null,deeltjes:{h:2,z:2,suiker:2},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'prikwater',naam:'koolzuurhoudend water',uit:'water met opgelost koolstofdioxide',soort:'zuur',pH:4.5,notatie:null,deeltjes:{h:1,co3:0},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'shampoo',naam:'shampoo',uit:'licht zuur, zo zacht voor je haar en huid',soort:'zuur',pH:5.5,notatie:null,deeltjes:{h:1,z:1},geleidt:true,actief:'h',zwak:true,huis:true},
+  {id:'alcohol',naam:'alcoholoplossing',uit:'alcohol opgelost in water',soort:'neutraal',pH:7,notatie:null,deeltjes:{},geleidt:false,huis:true},
+  {id:'zeepsop',naam:'zeepsop',uit:'zeep opgelost in water',soort:'base',pH:9.5,notatie:null,deeltjes:{},geleidt:true,huis:true},
+  {id:'allesreiniger',naam:'allesreiniger met soda',uit:'basisch schoonmaakmiddel',soort:'base',pH:11.3,notatie:null,deeltjes:{na:2,co3:1},geleidt:true,actief:'co3',zwak:true,huis:true},
+  {id:'chloorbleek',naam:'chloorbleekmiddel',uit:'basisch, vaak in wc-reinigers. Nooit mengen met een zuur!',soort:'base',pH:12.7,notatie:null,deeltjes:{na:3,oh:3},geleidt:true,actief:'oh',huis:true},
+  {id:'ontstopper',naam:'gootsteenontstopper',uit:'natronloog: zeer basisch en bijtend',soort:'base',pH:13,notatie:null,deeltjes:{na:6,oh:6},geleidt:true,actief:'oh',huis:true},
+];
+HUIS.forEach(s=>{for(const [k,n] of Object.entries(s.deeltjes))if(!n)delete s.deeltjes[k];});
+export const ALLE=STOFFEN.concat(HUIS);
+export const stof=id=>{const s=ALLE.find(x=>x.id===id);if(!s)throw new RangeError('Onbekende stof '+id);return s;};
 export const ZUREN=STOFFEN.filter(s=>s.soort==='zuur'),BASEN=STOFFEN.filter(s=>s.soort==='base');
 
 /* ---------- de vier zuren en vier basen die je moet kennen ---------- */
@@ -335,9 +351,9 @@ function l6(){
     stappen:[keuze('Welke kleuromslag zie je?',c[3],c[4],{kern:true,hint:`Welke kleur heeft ${c[2]} in ${c[0]}? En welke kleur net na het eindpunt?`,na:{titratie:'klaar'}})]};
 }
 
-const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6};
+const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6,31:t1,32:t2,33:t3,34:t4,35:t5,36:t6};
 export function maakVraag(level){
-  const id=level===7?kies([1,2,3,4,5,6]):level;
+  const id=level===7?kies([1,2,3,4,5,6]):level===37?kies([31,32,33,34,35,36]):level;
   const q=GEN[id]();q.level=id;return q;
 }
 // Bij welke hulpstand blijven welke stappen over? Zelfstandig = alleen kernstappen.
@@ -349,4 +365,171 @@ export function controleerGetal(stap,invoer){
   if(ongeveer(v,stap.goed,stap.tol??.02,stap.abs??0))return {ok:true};
   for(const [w,m] of stap.fouten||[])if(ongeveer(v,w,.02,.05))return {ok:false,msg:m};
   return {ok:false,msg:'Dat klopt niet. Kijk nog eens naar de hint.'};
+}
+
+/* =====================================================================
+   NIVEAU 3TL (NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: zure en basische oplossingen, zuur-basereacties)
+   Zonder ionen en formules: reacties als reactieschema in woorden (zuur + base → reactieproducten).
+   Eigen onderdelen 31–37, met eigen voortgang. De 4TL-onderdelen 1–7 blijven precies zoals ze waren.
+   ===================================================================== */
+export const LEVELS_3TL=[
+  {id:31,title:'pH en indicatoren',ex:'rodekoolsap: rood = zuur · groen = basisch',desc:'Lees de pH-schaal en voorspel de kleur van rodekoolsap, lakmoes en fenolftaleïne.'},
+  {id:32,title:'Zuur, neutraal of basisch',ex:'azijn zuur · alcohol neutraal · zeepsop basisch',desc:'Deel bekende oplossingen in. Herken ze aan hun eigenschappen en toepassingen.'},
+  {id:33,title:'Veilig werken',ex:'‘niet mengen’: chloor + zuur → giftig chloorgas',desc:'Gevarensymbolen op schoonmaakmiddelen, niet mengen, en wat je doet als het misgaat.'},
+  {id:34,title:'Concentratie en pH',ex:'verdunnen → pH dichter bij 7',desc:'Hoe agressief is een oplossing? Het opgeloste zuur of de base, de concentratie en verdunnen.'},
+  {id:35,title:'Zuur-basereacties',ex:'zuur + base → reactieproducten',desc:'Neutraliseren en ontkalken. Een reactieschema in woorden.'},
+  {id:36,title:'Titreren',ex:'verbruik × mg per mL',desc:'Bepaal de concentratie met een titratie en een verhoudingstabel.'},
+  {id:37,title:'Alles door elkaar',ex:'zuur, base of reactie?',desc:'Vragen uit alle onderdelen van 3TL.'},
+];
+export const ALLE_LEVELS=LEVELS.concat(LEVELS_3TL);
+const IND3=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine'];
+const groot1=s=>s[0].toUpperCase()+s.slice(1);
+const soortWoord=s=>s.soort==='base'?'basisch':s.soort;
+
+/* T1 pH en indicatoren (3TL) */
+function t1(){
+  const v=kies(['kleur','kleur','terug','schaal','vergelijk']);
+  if(v==='kleur'){
+    let s,ind,k;do{s=kies(ALLE);ind=kies(IND3);k=kleurNaam(ind,s.pH);}while(k.includes(' tot '));
+    const I=vindIndicator(ind),soort=soortBijPH(s.pH);
+    return {tag:'kleur voorspellen',ask:`${groot1(s.naam)} heeft pH ${komma(s.pH)}. Je onderzoekt het met ${I.naam}.`,big:'Welke kleur zie je?',beeld:{stof:s.id,meter:true},
+      stappen:[keuze('Is de oplossing zuur, neutraal of basisch?',soort,['zuur','neutraal','basisch'],{hint:'Onder 7 is zuur, 7 is neutraal, boven 7 is basisch.'}),
+        keuze(`Welke kleur krijgt ${I.naam}?`,k,KLEUREN.filter(x=>x!==k).slice(0,4),{kern:true,hint:I.soort==='papier'&&I.papier?`Het papiertje is al ${I.papier}. Het verandert alleen als de oplossing ${I.papier==='blauw'?'zuur':'basisch'} is.`:'Kijk in de tabel met indicatoren bij Uitleg.',na:{indicator:ind}})]};
+  }
+  if(v==='terug'){
+    const opts=[['lakmoes-blauw','rood','zuur'],['lakmoes-blauw','blauw','neutraal of basisch'],['lakmoes-rood','rood','zuur of neutraal'],['lakmoes-rood','blauw','basisch'],
+      ['fenolftaleine','kleurloos','zuur of neutraal'],['fenolftaleine','paars','basisch'],['rodekoolsap','rood','zuur'],['rodekoolsap','groen','basisch']];
+    const [ind,k,goed]=kies(opts),I=vindIndicator(ind),s=kies(ALLE.filter(x=>kleurNaam(ind,x.pH)===k));
+    return {tag:'kleur → zuurgraad',ask:`Je doet ${I.naam} in een oplossing. ${I.soort==='papier'?'Het papiertje wordt':'De oplossing wordt'} ${k}.`,big:'Wat weet je nu?',beeld:{stof:s.id,indicator:ind,verberg:true},
+      stappen:[keuze('Wat weet je over de oplossing?',goed,['zuur','neutraal','basisch','zuur of neutraal','neutraal of basisch'],{kern:true,hint:'Zoek in de tabel welke kleur de indicator heeft bij zuur, neutraal en basisch. Is de kleur bij neutraal hetzelfde?',na:{onthul:true}})]};
+  }
+  if(v==='schaal'){
+    const ph=kies([0.5,1,2,3,4,5,6,7,8,9,10,11,12,13,14]),goed=ph<7?'zuur':ph>7?'basisch':'neutraal';
+    const sterk=ph<=2?'zeer zuur':ph>=12?'zeer basisch':null;
+    const st=[keuze(`Een oplossing heeft pH ${komma(ph,ph%1?1:0)}. Is die zuur, neutraal of basisch?`,goed,['zuur','neutraal','basisch'],{kern:true,hint:'De pH-schaal loopt van 0 tot 14. 7 is neutraal.'})];
+    if(sterk)st.push(keuze('Hoe sterk is de oplossing?',sterk,['zeer zuur','zwak zuur','zwak basisch','zeer basisch'].filter(x=>x!==sterk),{hint:'Hoe verder van 7, hoe zuurder of basischer.'}));
+    return {tag:'pH-schaal',ask:`Op de verpakking staat: pH ${komma(ph,ph%1?1:0)}.`,big:'Zuur, neutraal of basisch?',beeld:{stof:(ALLE.slice().sort((a,b)=>Math.abs(a.pH-ph)-Math.abs(b.pH-ph))[0]).id,meter:true},stappen:st};
+  }
+  const [a,b]=hussel(ALLE.filter(s=>s.pH!==7)).slice(0,2);if(a.pH===b.pH)return t1();
+  const zuurst=a.pH<b.pH?a:b;
+  return {tag:'pH vergelijken',ask:`${groot1(a.naam)} heeft pH ${komma(a.pH)}. ${groot1(b.naam)} heeft pH ${komma(b.pH)}.`,big:'Welke is het zuurst?',beeld:{stof:a.id,meter:true},
+    stappen:[keuze('Welke oplossing is het zuurst (of het minst basisch)?',zuurst.naam,[a.naam,b.naam],{kern:true,hint:'Hoe lager de pH, hoe zuurder.',na:{stof:zuurst.id,meter:true}})]};
+}
+
+/* T2 zuur, neutraal of basisch (3TL) */
+const EIG3=[['tast metalen aan (etsend)','zuur'],['tast kalk aan, zoals een eierschaal of marmer','zuur'],['smaakt zuur','zuur'],['kleurt blauw lakmoespapier rood','zuur'],
+  ['voelt zeepachtig aan','basisch'],['werkt ontvettend','basisch'],['kleurt rood lakmoespapier blauw','basisch'],['kleurt fenolftaleïne paars','basisch'],['heeft pH 7','neutraal']];
+const TOEP3=[['Je wilt kalkaanslag uit een waterkoker halen.','een zuur middel'],['Je wilt kalkvlekken van een douchewand halen.','een zuur middel'],
+  ['Je wilt een vette ovenplaat schoonmaken.','een basisch middel'],['Je wilt een afvoer met vet en haar vrijmaken.','een basisch middel'],['Je wilt de vloer ontvetten.','een basisch middel']];
+function t2(){
+  const v=kies(['soort','soort','eigenschap','toepassing','welke']);
+  if(v==='soort'){const s=kies(ALLE);
+    return {tag:'oplossing indelen',ask:`Je onderzoekt ${s.naam}.`,big:'Zuur, neutraal of basisch?',beeld:{stof:s.id},
+      stappen:[keuze(`Is ${s.naam} zuur, neutraal of basisch?`,soortWoord(s),['zuur','neutraal','basisch'],{kern:true,hint:'Zuur: azijn, vruchtensap, maagsap, zoutzuur, antikalk. Basisch: zeepsop, ammonia, soda, natronloog, chloorbleekmiddel. Neutraal: zuiver water, zout-, suiker- en alcoholoplossing.',na:{meter:true},uitleg:`${groot1(s.naam)}: pH ${komma(s.pH)}.`})]};}
+  if(v==='eigenschap'){const [e,g]=kies(EIG3);
+    return {tag:'eigenschap',ask:`Een oplossing ${e}.`,big:'Is de oplossing zuur, neutraal of basisch?',beeld:{stof:g==='zuur'?'azijn':g==='basisch'?'zeepsop':'water'},
+      stappen:[keuze('Wat is de oplossing?',g,['zuur','neutraal','basisch'],{kern:true,hint:'Zuur: etsend, tast kalk aan, smaakt zuur. Basisch: zeepachtig, ontvettend, irriterend voor je huid.',na:{onthul:true}})]};}
+  if(v==='toepassing'){const [c,g]=kies(TOEP3);
+    return {tag:'toepassing',ask:c,big:'Welk schoonmaakmiddel kies je?',beeld:{stof:g==='een zuur middel'?'antikalk':'allesreiniger'},
+      stappen:[keuze('Wat voor middel gebruik je?',g,['een zuur middel','een basisch middel','een neutraal middel'],{kern:true,hint:'Een zuur tast kalk aan. Een base lost vet op.'})]};}
+  const doel=kies(['zuur','basisch']),goed=kies(ALLE.filter(s=>soortWoord(s)===doel&&s.id!=='shampoo'));
+  const afl=hussel(ALLE.filter(s=>soortWoord(s)!==doel)).slice(0,3).map(s=>s.naam);
+  return {tag:`welke is ${doel}?`,ask:'Je hebt vier oplossingen.',big:`Welke oplossing is ${doel}?`,beeld:{stof:'water'},
+    stappen:[keuze(`Welke oplossing is ${doel}?`,goed.naam,afl,{kern:true,hint:doel==='zuur'?'Zure oplossingen: pH onder 7.':'Basische oplossingen: pH boven 7.',na:{stof:goed.id,meter:true}})]};
+}
+
+/* T3 veilig werken (3TL) */
+function t3(){
+  const v=kies(['nietmengen','chloor','bijtend','gemorst','bescherming']);
+  if(v==='nietmengen')return {tag:'symbool niet mengen',ask:'Op een fles wc-reiniger staat een symbool met twee flessen en een kruis: ‘niet mengen’.',big:'Wat betekent dit symbool?',beeld:{stof:'chloorbleek'},
+    stappen:[keuze('Wat betekent ‘niet mengen’?','Je mag dit middel niet mengen met andere schoonmaakmiddelen.',['Je moet het middel eerst mengen met water.','Het middel is brandbaar.','Het middel is slecht voor het milieu.'],{kern:true,hint:'Kijk naar het kruis tussen de twee flessen.'}),
+      keuze('Waarom mag je het niet mengen?','Er kunnen giftige stoffen of veel warmte ontstaan.',['Dan werkt het middel minder goed.','Dan wordt het middel neutraal.','Dan gaat het middel stinken.'],{hint:'Sommige schoonmaakmiddelen reageren met elkaar.'})]};
+  if(v==='chloor')return {tag:'chloor en zuur',ask:'Iemand giet een wc-reiniger met chloorbleekmiddel en een zuur antikalkmiddel samen in de wc.',big:'Wat gebeurt er?',beeld:{stof:'chloorbleek'},
+    stappen:[keuze('Wat ontstaat er?','giftig chloorgas',['giftig chloorgas','zuurstof','alleen water','niets, ze neutraliseren elkaar'],{kern:true,hint:'Chloorbleekmiddel en een zuur mag je nooit mengen.',fb:{'niets, ze neutraliseren elkaar':'Er ontstaat juist een giftig gas. Daarom staat er ‘niet mengen’ op.'}}),
+      keuze('Wat doe je na het schoonmaken met een wc-reiniger met chloor?','Doorspoelen voordat iemand het toilet gebruikt.',['Een nachtje laten inwerken en dan het toilet gebruiken.','Er azijn bij doen.','Niets, het is veilig.'],{hint:'Chloorbleekmiddel reageert ook met urine.'})]};
+  if(v==='bijtend')return {tag:'symbool bijtend',ask:'Op een fles gootsteenontstopper staat het symbool ‘corrosief’ (bijtend).',big:'Wat betekent dit?',beeld:{stof:'ontstopper',meter:true},
+    stappen:[keuze('Wat betekent ‘corrosief’?','Het tast je huid, je ogen en materialen aan.',['Het is giftig als je het inademt.','Het ontploft bij verwarmen.','Het is slecht voor vissen.'],{kern:true,hint:'Corrosief = bijtend. Kijk naar de hand en het metaal op het symbool.'}),
+      keuze('Is gootsteenontstopper zuur of basisch?','basisch',['zuur','neutraal','basisch'],{hint:'Ontstopper is natronloog. Het lost vet en haar op.'})]};
+  if(v==='gemorst')return {tag:'gemorst op je huid',ask:'Je morst een paar druppels schoonmaakmiddel op je hand.',big:'Wat doe je?',beeld:{stof:kies(['ontstopper','antikalk','chloorbleek'])},
+    stappen:[keuze('Wat doe je meteen?','Spoel je hand met veel water.',['Veeg het af met een droge doek en ga door.','Doe er een ander schoonmaakmiddel op om het te neutraliseren.','Wacht tot het opdroogt.'],{kern:true,hint:'Verdunnen maakt een zuur of base minder agressief.',fb:{'Doe er een ander schoonmaakmiddel op om het te neutraliseren.':'Doe nooit andere chemicaliën op je huid. Spoel met veel water.'}})]};
+  return {tag:'jezelf beschermen',ask:'Je gaat bij scheikunde werken met verdund zoutzuur.',big:'Hoe bescherm je jezelf?',beeld:{stof:'zoutzuur'},
+    stappen:[keuze('Wat draag je?','een gesloten labjas en een veiligheidsbril',['een gesloten labjas en een veiligheidsbril','alleen handschoenen','niets, verdund zoutzuur is veilig'],{kern:true,hint:'Zuren en basen kunnen je ogen en huid aantasten.'}),
+      keuze('Mag je ruiken aan de oplossing?','alleen als je docent het zegt, en dan wuif je de geur naar je toe',['ja, ruik er goed aan','alleen als je docent het zegt, en dan wuif je de geur naar je toe','ja, maar alleen kort'],{hint:'Veel stoffen zijn giftig of bijtend.'})]};
+}
+
+/* T4 concentratie en pH (3TL) */
+function t4(){
+  const v=kies(['verdunnen','verdunnen','vergelijk','agressief','naar7']);
+  if(v==='verdunnen'){
+    const s=kies(ALLE.filter(x=>x.pH!==7&&Object.keys(x.deeltjes).length)),nieuw=verdund(s.pH,1,s.zwak),zuur=s.pH<7;
+    return {tag:'verdunnen',ask:`${groot1(s.naam)} heeft pH ${komma(s.pH)}. Je verdunt het tien keer met water.`,big:'Wat gebeurt er met de pH?',beeld:{stof:s.id,meter:true},
+      stappen:[keuze('Wordt de oplossing meer of minder agressief?','minder agressief',['meer agressief','minder agressief','even agressief'],{hint:'Door verdunnen is de concentratie van het zuur of de base lager.'}),
+        keuze('Welke pH kan de oplossing nu hebben?',`pH ${komma(nieuw)}`,[`pH ${komma(zuur?Math.max(0,s.pH-1):Math.min(14,s.pH+1))}`,`pH ${komma(zuur?Math.min(14,nieuw+5):Math.max(0,nieuw-5))}`,`pH ${komma(s.pH)}`],{kern:true,hint:`De pH schuift richting 7, maar komt er niet ${zuur?'boven':'onder'}.`,na:{verdun:true}})]};
+  }
+  if(v==='vergelijk'){
+    const c=kies([['schoonmaakazijn','slaazijn','azijnzuur',2.4,3.0,'zuur'],['zoutzuur uit de fles','zoutzuur na verdunnen','zoutzuur',1,2,'zuur'],['ontstopper','verdunde ontstopper','natronloog',13,12,'base'],['sterke ammonia','huishoudammonia','ammoniak',11.5,11,'base']]);
+    const [a,b,stofnaam,pa,pb,soort]=c,[x,y]=RNG()<.5?[[a,pa],[b,pb]]:[[b,pb],[a,pa]];
+    const goed=soort==='zuur'?(pa<pb?a:b):(pa>pb?a:b);
+    return {tag:'concentratie vergelijken',ask:`Allebei bevatten ze ${stofnaam}. ${groot1(x[0])} heeft pH ${komma(x[1])}. ${groot1(y[0])} heeft pH ${komma(y[1])}.`,big:`In welke is de concentratie ${stofnaam} het hoogst?`,beeld:{stof:soort==='zuur'?'azijn':'ammonia',meter:true},
+      stappen:[keuze(`Welke is het meest ${soort==='zuur'?'zuur':'basisch'}?`,goed,[a,b],{hint:soort==='zuur'?'Hoe lager de pH, hoe zuurder.':'Hoe hoger de pH, hoe basischer.'}),
+        keuze(`In welke is de concentratie ${stofnaam} het hoogst?`,goed,[a,b],{kern:true,hint:'Meer opgelost zuur of base = hogere concentratie = verder van pH 7.'})]};
+  }
+  if(v==='agressief')return {tag:'hoe agressief?',ask:'Zoutzuur en azijn hebben dezelfde concentratie.',big:'Welke is het agressiefst?',beeld:{stof:'zoutzuur',meter:true},
+    stappen:[keuze('Welke oplossing is het agressiefst?','zoutzuur',['zoutzuur','azijn','ze zijn even agressief'],{kern:true,hint:'Het hangt ook af van wélk zuur is opgelost.',na:{stof:'zoutzuur',meter:true}}),
+      keuze('Waarvan hangt af hoe agressief een zure oplossing is?','van het opgeloste zuur en van de concentratie',['alleen van de kleur','alleen van het volume','van het opgeloste zuur en van de concentratie'],{hint:'Twee dingen: welk zuur, en hoeveel per liter.'})]};
+  const zuur=RNG()<.5;
+  return {tag:'heel vaak verdunnen',ask:`Je verdunt ${zuur?'zoutzuur':'natronloog'} heel vaak met water.`,big:'Welke pH krijg je uiteindelijk?',beeld:{stof:zuur?'zoutzuur':'natronloog',meter:true},
+    stappen:[keuze('Welke pH krijg je uiteindelijk?',`bijna 7, maar nooit ${zuur?'hoger':'lager'} dan 7`,[`bijna 7, maar nooit ${zuur?'hoger':'lager'} dan 7`,zuur?'boven 7: het wordt basisch':'onder 7: het wordt zuur','precies 0','het blijft gelijk'],{kern:true,hint:'Water maakt een zuur niet basisch en een base niet zuur.',na:{verdun:true}})]};
+}
+
+/* T5 zuur-basereacties (3TL): reactieschema in woorden */
+const SCHEMA3=[
+  {ctx:'Je giet natronloog bij zoutzuur tot de oplossing neutraal is. Er ontstaat een keukenzoutoplossing.',zuur:'zoutzuur',base:'natronloog',prod:'keukenzoutoplossing',beeld:{stof:'zoutzuur',indicator:'fenolftaleine'},na:{mix:'natronloog'}},
+  {ctx:'Je kookt azijn in een waterkoker met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes koolstofdioxide.',zuur:'azijn',base:'kalk',prod:'heldere oplossing + koolstofdioxide',beeld:{toepassing:'ontkalken'},na:{toepassingKlaar:true}},
+  {ctx:'Een wesp steekt je. Het gif is basisch. Je dept de steek met azijn.',zuur:'azijn',base:'wespengif',prod:'neutrale oplossing',beeld:{stof:'azijn'}},
+  {ctx:'Een bij steekt je. Het gif is zuur. Je dept de steek met ammonia.',zuur:'bijengif',base:'ammonia',prod:'neutrale oplossing',beeld:{stof:'ammonia'}},
+  {ctx:'Een melkfabriek heeft basisch afvalwater. Ze voegen zoutzuur toe tot het afvalwater neutraal is.',zuur:'zoutzuur',base:'basisch afvalwater',prod:'neutraal afvalwater',beeld:{stof:'natronloog',indicator:'fenolftaleine'},na:{mix:'zoutzuur'}},
+  {ctx:'Een boer strooit kalk op zure grond. De grond wordt minder zuur.',zuur:'zure grond',base:'kalk',prod:'minder zure grond',beeld:{stof:'azijn'}},
+];
+const BASEN3=['natronloog','kalk','ammonia','wespengif','basisch afvalwater','soda'],ZUREN3=['zoutzuur','azijn','bijengif','zure grond','citroensap'];
+function t5(){
+  const v=kies(['schema','schema','invullen','isreactie','neutraliseren','betekenis']);
+  if(v==='schema'||v==='invullen'){
+    const r=kies(SCHEMA3),juist=`${r.zuur} + ${r.base} → ${r.prod}`;
+    const st=[];
+    if(v==='schema'){
+      st.push(keuze('Wat is hier het zuur?',r.zuur,ZUREN3.concat([r.base]).filter((x,i,a)=>a.indexOf(x)===i),{hint:'Het zuur heeft een pH onder 7.'}));
+      st.push(keuze('Wat is hier de base?',r.base,BASEN3.concat([r.zuur]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,5),{hint:'De base heeft een pH boven 7. Kalk is ook een base.'}));
+      st.push(keuze('Welk reactieschema klopt?',juist,[`${r.prod} → ${r.zuur} + ${r.base}`,`${r.zuur} → ${r.base} + ${r.prod}`,`${r.zuur} + ${r.prod} → ${r.base}`],{kern:true,hint:'Links van de pijl de beginstoffen (zuur + base), rechts de reactieproducten.',na:r.na||null}));
+    }else{
+      const vraagZuur=RNG()<.5,goed=vraagZuur?r.zuur:r.base;
+      st.push(keuze(`Wat hoort op de lege plek? ${vraagZuur?`… + ${r.base} → ${r.prod}`:`${r.zuur} + … → ${r.prod}`}`,goed,(vraagZuur?ZUREN3:BASEN3).filter(x=>x!==goed).slice(0,3).concat(['water']),{kern:true,hint:vraagZuur?'Op de lege plek komt het zuur.':'Op de lege plek komt de base. Wat neutraliseert het zuur?',na:r.na||null}));
+    }
+    // bij invullen mag het beeld het antwoord niet verraden: toon de andere stof (of water)
+    const ID3={zoutzuur:'zoutzuur',azijn:'azijn',natronloog:'natronloog',ammonia:'ammonia'};
+    const beeld=v==='schema'?r.beeld:{stof:ID3[st[0].opties[st[0].goed]===r.zuur?r.base:r.zuur]||'water'};
+    return {tag:'reactieschema',ask:r.ctx,big:v==='schema'?'Geef het reactieschema.':'Vul het reactieschema aan.',beeld,stappen:st};
+  }
+  if(v==='isreactie'){
+    const c=kies([['Je ontkalkt een koffiezetapparaat met azijn.','ja'],['Je neutraliseert gemorst zoutzuur met natronloog.','ja'],['Je strooit kalk op verzuurde grond.','ja'],
+      ['Je lost suiker op in thee.','nee'],['Je verbrandt een kaars.','nee'],['Je dampt zout water in.','nee'],['Je verdunt azijn met water.','nee']]);
+    return {tag:'zuur-basereactie?',ask:c[0],big:'Is dit een zuur-basereactie?',beeld:{stof:c[1]==='ja'?'azijn':'suikerwater'},
+      stappen:[keuze('Is dit een zuur-basereactie?',c[1],['ja','nee'],{kern:true,hint:'Een zuur-basereactie is een reactie tussen een zuur en een base. Reageren er een zuur én een base?'})]};
+  }
+  if(v==='neutraliseren')return {tag:'neutraliseren',ask:'Je hebt een zure oplossing met een paar druppels fenolftaleïne. Je wilt hem neutraliseren.',big:'Hoe doe je dat?',beeld:{stof:'zoutzuur',indicator:'fenolftaleine',meter:true},
+    stappen:[keuze('Wat voeg je toe?','een basische oplossing',['een zure oplossing','een basische oplossing','gedestilleerd water'],{hint:'Een zuur neutraliseer je met een base.',fb:{'gedestilleerd water':'Water verdunt alleen. Dan blijft het zuur.'}}),
+      keuze('Wanneer stop je met toevoegen?','als de oplossing net roze kleurt',['als de oplossing net roze kleurt','als de oplossing kleurloos blijft','als er belletjes komen'],{kern:true,hint:'Fenolftaleïne is kleurloos in zuur en neutraal, en paars in basisch.',na:{mix:'natronloog'}}),
+      keuze('Welke pH heeft de oplossing dan ongeveer?','ongeveer 7',['ongeveer 1','ongeveer 7','ongeveer 14'],{hint:'Geneutraliseerd = neutraal.'})]};
+  return {tag:'wat is neutraliseren?',ask:'In het dagelijks leven betekent neutraliseren iets onschadelijk maken.',big:'Wat betekent neutraliseren bij scheikunde?',beeld:{stof:'zoutzuur',indicator:'fenolftaleine'},
+    stappen:[keuze('Wat betekent neutraliseren bij scheikunde?','Precies zoveel base (of zuur) toevoegen dat de oplossing neutraal wordt.',['Een oplossing verdunnen met water.','Een oplossing koken tot alles verdampt is.','Precies zoveel base (of zuur) toevoegen dat de oplossing neutraal wordt.'],{kern:true,hint:'Neutraal = pH 7.',na:{mix:'natronloog'}})]};
+}
+
+/* T6 titreren (3TL): het rekenen zoals bij 4TL, plus controleren of een product aan de norm voldoet */
+function t6(){
+  if(RNG()<.7)return l6();
+  const s=kies([{stof:'azijnzuur',in:'keukenazijn',met:'natronloog',V:25,eis:[900,1000,1100],mg:[45,50,55,60]},{stof:'citroenzuur',in:'antikalkmiddel',met:'natronloog',V:10,eis:[500,600],mg:[30,40,50]}]);
+  const eis=kies(s.eis),mgml=kies(s.mg),doel=eis/mgml,verbr=Math.round((doel*(RNG()<.5?tussen(80,96,2)/100:tussen(104,120,2)/100))*10)/10,mg=Math.round(verbr*mgml*10)/10,ok=mg>=eis;
+  return {tag:'voldoet het?',ask:`Volgens de regels moet er minstens ${eis} mg ${s.stof} in ${s.V} mL ${s.in} zitten. Een laborant titreert ${s.V} mL ${s.in} met ${s.met}. Bij het eindpunt is ${komma(verbr,1)} mL toegevoegd. Gegeven: 1 mL ${s.met} komt overeen met ${mgml} mg ${s.stof}.`,big:'Voldoet het product?',beeld:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},
+    stappen:[getal(`Hoeveel mg ${s.stof} zat er in de ${s.V} mL?`,mg,{kern:true,eenheid:'mg',hint:`Verhoudingstabel: 1 mL ↔ ${mgml} mg, dus ${komma(verbr,1)} mL ↔ ${komma(verbr,1)} × ${mgml} mg.`,fouten:[[verbr/mgml,'Je hebt gedeeld. Vermenigvuldig: verbruik × mg per mL.'],[mgml,'Dat is het gegeven voor 1 mL.']],na:{titratie:'klaar'}}),
+      keuze('Voldoet het product aan de regels?',ok?'ja':'nee',['ja','nee'],{kern:true,hint:`Vergelijk met de eis: minstens ${eis} mg.`,uitleg:`${komma(mg,1)} mg is ${ok?'meer':'minder'} dan ${eis} mg.`})]};
 }
