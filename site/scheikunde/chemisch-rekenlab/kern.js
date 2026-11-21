@@ -17,7 +17,7 @@ export const STOF={
   Al2O3:'aluminiumoxide',S:'zwavel',SO2:'zwaveldioxide',Na:'natrium',Cl2:'chloor',NaCl:'natriumchloride',FeS:'ijzer(II)sulfide',
   N2:'stikstof',NH3:'ammoniak',CaCO3:'calciumcarbonaat',CaO:'calciumoxide',C2H6O:'ethanol',C6H12O6:'glucose',Zn:'zink',ZnO:'zinkoxide',ZnS:'zinksulfide',
   // uit het Reactielab (21-11-2026)
-  Ag:'zilver',Ag2O:'zilveroxide',AlCl3:'aluminiumchloride',Br2:'broom',C2H2:'ethyn',C2H4:'etheen',C2H6:'ethaan',CH4O:'methanol',
+  Ag:'zilver',Ag2O:'zilveroxide',AlCl3:'aluminiumchloride',Br2:'broom',C2H2:'acetyleen',C2H4:'etheen',C2H6:'ethaan',CH4O:'methanol',
   CO:'koolstofmonoxide',CS2:'koolstofdisulfide',Ca:'calcium',F2:'fluor',FeCl3:'ijzer(III)chloride',H2O2:'waterstofperoxide',
   H2S:'waterstofsulfide',HCl:'waterstofchloride',HF:'waterstoffluoride',Hg:'kwik',HgO:'kwik(II)oxide',MgCl2:'magnesiumchloride',
   NO:'stikstofmonoxide',Na2O:'natriumoxide',NaBr:'natriumbromide',SO3:'zwaveltrioxide',ZnCl2:'zinkchloride'
@@ -68,7 +68,7 @@ export const REACTIES=[
   {id:'ch4o-o2',groep:'h',naam:'Methanol verbranden',L:[[2,'CH4O'],[3,'O2']],R:[[2,'CO2'],[4,'H2O']]},
   {id:'fotosynthese',groep:'h',naam:'Fotosynthese',L:[[6,'CO2'],[6,'H2O']],R:[[1,'C6H12O6'],[6,'O2']]},
   {id:'cellen',groep:'h',naam:'Verbranding in je cellen',L:[[1,'C6H12O6'],[6,'O2']],R:[[6,'CO2'],[6,'H2O']]},
-  {id:'c2h2-o2',groep:'h',naam:'Ethyn verbranden in een lasbrander',L:[[2,'C2H2'],[5,'O2']],R:[[4,'CO2'],[2,'H2O']]},
+  {id:'c2h2-o2',groep:'h',naam:'Acetyleen verbranden in een lasbrander',L:[[2,'C2H2'],[5,'O2']],R:[[4,'CO2'],[2,'H2O']]},
   {id:'c2h4-o2',groep:'h',naam:'Etheen verbranden',L:[[1,'C2H4'],[3,'O2']],R:[[2,'CO2'],[2,'H2O']]},
   {id:'hoogoven',groep:'h',naam:'IJzer winnen in de hoogoven',L:[[1,'Fe2O3'],[3,'CO']],R:[[2,'Fe'],[3,'CO2']]},
   {id:'fe2o3-c',groep:'h',naam:'IJzer winnen met koolstof',L:[[2,'Fe2O3'],[3,'C']],R:[[4,'Fe'],[3,'CO2']]},
