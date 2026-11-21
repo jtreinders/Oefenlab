@@ -44,7 +44,7 @@ const objects=[
 ['Zonnestelsel',9e12,'Benaderende diameter tot de baan van Neptunus.','#a6a2ca'],
 ['Melkweg',9.5e20,'Benaderende diameter van de stellaire schijf.','#8d9cbd'],
 ['Waarneembare heelal',8.8e26,'Benaderende huidige diameter van het waarneembare heelal.','#a9a3cb']
-].map(([name,meters,description,color])=>({id:name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'),name,meters,description,color,log:Math.log10(meters)}));
+].map(([name,meters,description,color])=>({id:name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-'),name,meters,description,color,log:Math.log10(meters)}));
 const stage=document.querySelector('#stage'),zoom=document.querySelector('#zoom'),scale=document.querySelector('#scale'),detail=document.querySelector('#detail');
 let center=0,drag=null;const pointers=new Map();let pinch=null;const clamp=x=>Math.max(-15,Math.min(27,x));
 const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
@@ -62,10 +62,11 @@ for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
 }
 chooser.addEventListener('change',()=>{
  const o=objects.find(item=>item.id===chooser.value);
- if(o){set(Math.log10(o.meters)-Math.log10(1.5));show(o);}
+ if(o){selectedId=o.id;set(Math.log10(o.meters)-Math.log10(1.5));show(o);}
 });
 const imageCache=new Map();
 const MAX_IMAGES=32;
+let selectedId=null;
 function imageFor(o){
  const asset=imageManifest[o.id];if(!asset)return null;
  let entry=imageCache.get(o.id);
@@ -97,7 +98,7 @@ function draw(){
  // Houd de fysieke afmetingen exact. Ruimte wordt alleen verdeeld over objectcentra.
  const visible=objects.map(o=>({...o,diameter:100*Math.pow(10,o.log-center)}))
    .filter(o=>o.diameter>=3&&o.diameter<=Math.min(w,h)*.65)
-   .sort((a,b)=>b.diameter-a.diameter).slice(0,24);
+   .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||b.diameter-a.diameter).slice(0,24);
  const placements=[];
  for(const o of visible){
    const radius=o.diameter/2;
@@ -106,7 +107,7 @@ function draw(){
    for(let row=0;row<14;row++)for(let col=0;col<18;col++){
      const x=(col+.5)*w/18,y=(row+.5)*h/14;
      if(x-radius<8||x+radius>w-8||y-radius<8||y+radius>h-35)continue;
-     const gap=22;
+     const gap=36;
      if(placements.some(p=>Math.hypot(x-p.x,y-p.y)<radius+p.radius+gap))continue;
      const score=Math.hypot(x-w/2,y-h/2)+row*.01+col*.001;
      if(!best||score<best.score)best={x,y,radius,score};
@@ -132,12 +133,17 @@ function draw(){
    b.style.left=x+'px';b.style.top=Math.min(h-20,y+radius+13)+'px';
    b.setAttribute('aria-label',o.name+', '+o.meters.toExponential(2)+' meter; toon informatie');
    const label=document.createElement('span');label.textContent=o.name;b.append(label);
-   b.addEventListener('click',()=>show(o));stage.append(b);
+   b.addEventListener('click',()=>{selectedId=o.id;chooser.value=o.id;show(o);render();});stage.append(b);
  }
 }
 function sup(n){return String(n).replace(/[-0-9]/g,c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);}
 function set(v){center=clamp(v);render();}
-function show(o){document.querySelector('#name').textContent=o.name;document.querySelector('#measure').textContent='Karakteristieke afmeting: '+o.meters.toExponential(3)+' m';document.querySelector('#description').textContent=o.description;detail.hidden=false;}
+function show(o){document.querySelector('#name').textContent=o.name;document.querySelector('#measure').textContent='Karakteristieke afmeting: '+o.meters.toExponential(3)+' m';document.querySelector('#description').textContent=o.description;
+ const asset=imageManifest[o.id];
+ let credit=document.querySelector('#credit');
+ if(!credit){credit=document.createElement('p');credit.id='credit';detail.append(credit);}
+ credit.textContent=asset?'Afbeelding: '+asset.credit+' · '+asset.license:'Afbeelding: tijdelijke testvorm';
+ detail.hidden=false;}
 document.querySelector('#close').onclick=()=>detail.hidden=true;document.querySelector('#minus').onclick=()=>set(center+1);document.querySelector('#plus').onclick=()=>set(center-1);
 zoom.oninput=()=>set(Number(zoom.value));stage.addEventListener('wheel',e=>{e.preventDefault();set(center+Math.sign(e.deltaY)*.18)},{passive:false});
 function pixelsPerDecade(){return Math.max(85,Math.min(160,stage.clientWidth/5));}
