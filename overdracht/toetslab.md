@@ -1,5 +1,11 @@
 # Overdracht: Toetslab
 
+## Massalab voor vmbo-TL 3–4 (#646, fase 1)
+
+De bank **Massa en chemisch rekenen** bevat 105 vaste vragen over zeven
+leerdoelen. Leerjaar 3 biedt 77 vragen, leerjaar 4 alle 105. Zie
+[dekking, overlap en tests](toetslab-massalab.md).
+
 ## Vraagselectie voor uitbreiding van de vmbo-banken (#645)
 
 De motor verdeelt vragen over de gekozen leerdoelen, trekt per poging één

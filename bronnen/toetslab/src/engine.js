@@ -264,7 +264,7 @@ function maatGetal(q,v){
   if(!q.maatinvoer) return num(v);
   const s=String(v??'').trim().replace(/[−–]/g,'-');
   if(s.length>120) return NaN;
-  const m=/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\s*\/\s*(\d+))?\s*([a-zA-Z°²³0-9^]*)$/.exec(s);
+  const m=/^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))(?:\s*\/\s*(\d+))?\s*([a-zA-Z%°²³0-9^]*)$/.exec(s);
   if(!m) return NaN;
   let x=Number(m[1].replace(',','.'));
   if(m[2]){ if(Number(m[2])===0) return NaN; x/=Number(m[2]); }
