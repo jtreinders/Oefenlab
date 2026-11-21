@@ -605,6 +605,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/massalab.html"
   },
   {
+    vak: "scheikunde", onderwerp: "rekenen",
+    titel: "Chemisch Rekenlab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Leerpad",
+    tekst: "Reken stap voor stap met massa's bij een reactie: wat moet je uitrekenen, molecuulmassa met Binas, de massaverhouding en de verhoudingstabel.",
+    plaatje: "img/chemisch-rekenlab.jpg",
+    bestand: "scheikunde/chemisch-rekenlab/"
+  },
+  {
     vak: "scheikunde", onderwerp: "zouten",
     titel: "Zoutenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
