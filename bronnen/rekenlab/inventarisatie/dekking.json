@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "d0fe5eaeeeb9134c6a49647afbe6854e3c4b0243",
-  "generatorVersion": "2.12.0",
-  "activeSkillCount": 76,
+  "baseline": "4fb604ce67b3a9b34d6c1589c0b752ba1073d699",
+  "generatorVersion": "2.13.0",
+  "activeSkillCount": 78,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -1941,23 +1941,23 @@
       "label": "Breuken op een getallenlijn",
       "domain": "Getallen",
       "learningGoal": "Plaats of lees breukwaarden, ook boven één, met expliciete eenheidslengte",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.recognize"
+        "rk.g.025"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/integratie4o/rk-g-025.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4o/integration.test.mjs"
           ],
-          "boundary": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute."
+          "boundary": "Zelfstandig een punt plaatsen. De ijkvorm vraagt ook de stap en vanaf tier 3 een gelijkwaardige waarde. Herkennen van een vooraf gemarkeerd punt blijft bij b.recognize en geeft hier geen bewijs."
         }
       ],
-      "missing": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute.",
+      "missing": null,
       "requiredTaskTypes": [
         "lijnpositie breuk",
         "eenheidsinterval herkennen"
@@ -2001,18 +2001,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 54,
+        "score": 34,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -4981,30 +4979,23 @@
       "label": "Hoeveelheden schalen met een breukfactor",
       "domain": "Verhoudingen",
       "learningGoal": "Gebruik factor boven of onder één; breukfactor niet verwarren met toename",
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.quantity"
+        "rk.v.008"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4b/rk-v-008.mjs",
+      "sourcePrototype": null,
       "evidence": [
-        {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
-          ],
-          "boundary": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken."
-        },
         {
           "source": "bronnen/rekenlab/bouwronde4b/rk-v-008.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4b/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4o/integration.test.mjs"
           ],
-          "boundary": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
+          "boundary": "Een factor toepassen, zelfstandig bepalen en omkeren leveren eigen bewijs. Deel-van-antwoorden uit b.quantity leveren hier geen bewijs."
         }
       ],
-      "missing": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken.",
+      "missing": null,
       "requiredTaskTypes": [
         "factor boven één",
         "factor onder één"
@@ -5048,18 +5039,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.04"
         ]
       },
       "priority": {
-        "score": 56,
+        "score": 36,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po8",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },

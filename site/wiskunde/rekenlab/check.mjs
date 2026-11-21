@@ -133,7 +133,13 @@ function diagnose(q,raw,r){
  if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
   const fields=a.parts.filter(f=>!r.components[f.id]&&f.kind!=='blank');
-  const messages=fields.map(f=>{const i=a.parts.indexOf(f),part=check({...q,data:{},answer:f,patterns:[]},xs[i]);return `Controleer ${q.data?.fields?.[i]?.label||f.id}. ${part.numericCorrect&&!part.notationCorrect?part.feedback:q.data?.fields?.[i]?.feedback||part.feedback}`;});
+  const messages=fields.map(f=>{
+   const i=a.parts.indexOf(f),field=q.data?.fields?.[i],value=xs[i],part=check({...q,data:{},answer:f,patterns:[]},value);
+   if(q.data?.fraction4o){
+    if(!String(value??'').trim())return `Vul ${field.label} in.`;
+    if(f.kind==='fraction'&&!parse(value))return `Controleer ${field.label}. Gebruik een geldig getal, bijvoorbeeld 1/2.`;
+   }
+   return `Controleer ${q.data?.fields?.[i]?.label||f.id}. ${part.numericCorrect&&!part.notationCorrect?part.feedback:q.data?.fields?.[i]?.feedback||part.feedback}`;});
   return result('composite-fields',messages.length?messages.join(' '):'Vul precies één antwoord in elk veld in. Gebruik geen puntkomma binnen een veld.');
  }
  if(q.data?.measurementPrecision||q.data?.arithmetic4j){

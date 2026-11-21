@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selection": [],
-  "selectionReason": "4N is verwerkt. Voor een volgende ronde zijn zelf breuken plaatsen (rk.g.025) en een deel als factor interpreteren (rk.v.008) kansrijk. Er is nog geen selectie gemaakt.",
+  "selectionReason": "4O verwerkt rk.g.025 en rk.v.008. Er is geen selectie voor een volgende ronde gemaakt.",
   "items": [
     {
       "id": "rk.g.019",
@@ -486,38 +486,6 @@
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
         "rk.m.025"
-      ]
-    },
-    {
-      "id": "rk.v.008",
-      "status": "bronprototype",
-      "score": 56,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po8",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": false,
-      "needed": "b.quantity is deel-van; factor boven één en zelfstandige schaalfactorinterpretatie ontbreken.",
-      "dependencies": [
-        "rk.v.006",
-        "rk.g.033"
-      ]
-    },
-    {
-      "id": "rk.g.025",
-      "status": "gedeeltelijke_runtimeoverlap",
-      "score": 54,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po6",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": true,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": false,
-      "needed": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute.",
-      "dependencies": [
-        "rk.g.024",
-        "rk.g.005"
       ]
     },
     {

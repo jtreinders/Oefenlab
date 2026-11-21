@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {generate,skills,coverageKeys,publicQuestion,feedback,hint,existingMappings} from '../index.mjs';
 import {oracle,same as equivalent,fraction as frac} from './orakel.mjs';
 import {generate as existing} from '../../../../site/wiskunde/rekenlab/generators.mjs';
-import {skills as active} from '../../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills as active,v212Variants} from '../../../../site/wiskunde/rekenlab/skills.mjs';
 const N=Number(process.env.REKENLAB_4C_N||2000);
 const totals={questions:0,patterns:0,choices:0,reproductions:0,contextSwitches:0},reached=new Set();
 for(const [id,meta] of Object.entries(skills))for(let tier=1;tier<=5;tier++)for(const variant of meta.variants)for(const structure of meta.structures)test(`${id} tier ${tier} ${variant} ${structure}: ${N} seeds`,()=>{
@@ -80,5 +80,5 @@ test('primaire denkhandeling, foutieve componenten en domeingrenzen',()=>{
  for(const id of ['rk.g.043','b.quantity','rk.v.001','rk.v.003','rk.v.007']){
   const q=existing({skillId:id,tier:3,seed:19});assert.equal(q.skillId,id);
  }
- assert.equal(Object.hasOwn(active,'rk.v.008'),false);
+ assert.equal(Object.hasOwn(v212Variants,'rk.v.008'),false);
 });
