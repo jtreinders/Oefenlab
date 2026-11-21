@@ -40,6 +40,7 @@ const ALL_LEVELS={
  em:{title:'Massa omrekenen',desc:'mg, g, kg en ton. De trap met stappen van × 1000.',ex:'0,56 kg = 560 g'},
  ev:{title:'Volume bepalen',desc:'mL, L, cm³, dm³ omrekenen, de maatcilinder aflezen, onderdompelen en V = l × b × h.',ex:'1,2 dm³ = 1200 cm³ = 1200 mL'},
  pc:{title:'Massa- en volumepercentage',desc:'Hoeveel procent van het mengsel is de stof? Ook andersom rekenen en de goede gegevens kiezen.',ex:'25 g suiker in 250 g drank = 10%'},
+ cn:{title:'Concentratie',desc:'Hoeveel gram stof is er opgelost in één liter? Bereken de concentratie in g/L, ook andersom.',ex:'6,0 g suiker in 0,25 L thee → 24 g/L'},
  co:{title:'Cohesie, adhesie, capillair',desc:'Aantrekking tussen dezelfde of andere moleculen. Waarom stijgt water in een dun buisje?',ex:'druppel op een blad → veel cohesie'},
  gasv:{title:'Gas en druk',desc:'Wat gebeurt er met de druk als je verwarmt, samenperst of gas bijpompt?',ex:'warmer → deeltjes sneller → druk hoger'},
  rek:{title:'Relatieve rek',desc:'ε = Δℓ / ℓ₀. Hoeveel rekt een draad of touw uit?',ex:'10% van 15,0 m = 1,50 m'},
