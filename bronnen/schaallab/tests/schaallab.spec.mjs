@@ -24,14 +24,18 @@ async function waitForImage(page, id) {
   await nextDraw(page);
 }
 
-test('laadt de catalogus en alle lokale SVG’s zonder console- of netwerkfouten', async ({ page }) => {
+test('laadt de catalogus en alle primaire WebP’s zonder console- of netwerkfouten', async ({ page }) => {
   const errors = [];
+  const imageResponses = new Map();
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('response', response => {
     if (!response.ok() || new URL(response.url()).origin !== 'http://127.0.0.1:8766') errors.push(response.url());
+    if (response.request().resourceType() === 'image') {
+      imageResponses.set(new URL(response.url()).pathname, response.headers()['content-type']);
+    }
   });
   page.on('requestfailed', request => errors.push(request.url()));
   await open(page);
@@ -39,16 +43,24 @@ test('laadt de catalogus en alle lokale SVG’s zonder console- of netwerkfouten
   expect(new Set(ids).size).toBe(ids.length);
   expect(ids.length).toBeGreaterThanOrEqual(20);
   expect(ids.every(id => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))).toBe(true);
-  const files = (await readdir(new URL('../assets/', import.meta.url))).filter(name => name.endsWith('.svg')).sort();
+  const files = await readdir(new URL('../assets/', import.meta.url));
   const manifest = await page.evaluate(() => Object.entries(imageManifest));
-  expect(manifest.map(([, asset]) => asset.src.split('/').pop()).sort()).toEqual(files);
+  expect(manifest.map(([id]) => id).sort()).toEqual([...illustrated].sort());
+  const expectedResponses = {};
   for (const [id, asset] of manifest) {
     expect(ids).toContain(id);
+    expect(asset.src).toBe(`assets/${id}.webp`);
+    expect(asset.fallback).toBe(`assets/${id}.svg`);
+    expect(files).toEqual(expect.arrayContaining([`${id}.webp`, `${id}.svg`]));
     expect(asset.credit).toBeTruthy();
     expect(asset.license).toBeTruthy();
     await choose(page, id);
     await waitForImage(page, id);
+    const source = await page.evaluate(key => new URL(imageCache.get(key).img.currentSrc).pathname, id);
+    expect(source).toBe(`/bronnen/schaallab/${asset.src}`);
+    expectedResponses[source] = 'image/webp';
   }
+  expect(Object.fromEntries(imageResponses)).toEqual(expectedResponses);
   expect(errors).toEqual([]);
 });
 
@@ -135,6 +147,7 @@ test('schaalverhouding van zeven paren en constante zoomfactor in canvas', async
     CanvasRenderingContext2D.prototype.clearRect = function (...args) {
       this.drawnSizes = [];
       this.measureLines = {};
+      this.imageWidths = {};
       return original.apply(this, args);
     };
   });
@@ -146,7 +159,12 @@ test('schaalverhouding van zeven paren en constante zoomfactor in canvas', async
   await page.evaluate(() => {
     const paint = drawShape;
     const fillRect = ctx.fillRect;
+    const drawImage = ctx.drawImage;
     let id;
+    ctx.drawImage = function (image, x, y, width, height) {
+      this.imageWidths[id] = width;
+      return drawImage.call(this, image, x, y, width, height);
+    };
     ctx.fillRect = function (...coordinates) {
       (this.measureLines[id] ??= []).push(coordinates);
       return fillRect.apply(this, coordinates);
@@ -159,13 +177,20 @@ test('schaalverhouding van zeven paren en constante zoomfactor in canvas', async
   });
   for (const [small, large] of pairs) {
     const [a, b] = await page.evaluate(([small, large]) => [small, large].map(id => objects.find(o => o.id === id).meters), [small, large]);
-    await setSlider(page, Math.log10(100 * b / 130));
+    await setSlider(page, small === 'aarde' ? 8 : Math.log10(100 * b / 130));
     const n = await exponent(page);
     const sizes = Object.fromEntries(await page.evaluate(() => ctx.drawnSizes));
     expect(sizes[small], small).toBeCloseTo(100 * a / 10 ** n, 8);
     expect(sizes[large], large).toBeCloseTo(100 * b / 10 ** n, 8);
     expect(sizes[large] / sizes[small]).toBeCloseTo(b / a, 8);
-    if (small === 'aarde') expect(sizes[large] / sizes[small]).toBeCloseTo(10.97316, 4);
+    if (small === 'aarde') {
+      await waitForImage(page, small);
+      await waitForImage(page, large);
+      const widths = await page.evaluate(() => ctx.imageWidths);
+      expect(widths.aarde).toBeCloseTo(sizes.aarde, 8);
+      expect(widths.jupiter).toBeCloseTo(sizes.jupiter, 8);
+      expect(widths.jupiter / widths.aarde).toBeCloseTo(10.97316, 4);
+    }
     const lines = await page.evaluate(() => ctx.measureLines);
     if (sizes.mens && [small, large].includes('mens')) expect(lines.mens[0][2]).toBeCloseTo(sizes.mens, 8);
     if ([small, large].includes('eiffeltoren')) expect(lines.eiffeltoren[0][3]).toBeCloseTo(sizes.eiffeltoren, 8);
@@ -191,7 +216,7 @@ test('schaalverhouding van zeven paren en constante zoomfactor in canvas', async
   expect(await measure()).toBeCloseTo(startSize, 8);
 });
 
-test('SVG-silhouetten vullen hun fysieke breedte op het canvas', async ({ page }) => {
+test('WebP-silhouetten vullen hun fysieke breedte op het canvas', async ({ page }) => {
   await open(page);
   for (const id of illustrated) {
     await choose(page, id);
@@ -204,8 +229,17 @@ test('SVG-silhouetten vullen hun fysieke breedte op het canvas', async ({ page }
       const x = Number(button.dataset.x), y = Number(button.dataset.y);
       const left = Math.floor((x - size / 2) * dpr) - 2;
       const right = Math.ceil((x + size / 2) * dpr) + 2;
-      const pixels = ctx.getImageData(left, Math.round(y * dpr), right - left, 1).data;
-      const alpha = Array.from(pixels.filter((_, i) => i % 4 === 3));
+      const width = right - left;
+      const image = imageCache.get(key).img;
+      const halfHeight = size * image.naturalHeight / image.naturalWidth / 2;
+      const top = Math.floor((y - halfHeight) * dpr);
+      const bottom = Math.ceil((y + halfHeight) * dpr);
+      const pixels = ctx.getImageData(left, top, width, bottom - top).data;
+      const alpha = new Uint8Array(width);
+      for (let i = 3; i < pixels.length; i += 4) {
+        const x = ((i - 3) / 4) % width;
+        alpha[x] = Math.max(alpha[x], pixels[i]);
+      }
       return {
         expected: size * dpr,
         actual: alpha.findLastIndex(a => a >= 128) - alpha.findIndex(a => a >= 128) + 1,
@@ -215,11 +249,22 @@ test('SVG-silhouetten vullen hun fysieke breedte op het canvas', async ({ page }
   }
 });
 
-test('SVG-laadfout houdt schaalbeeld, selectie en informatie bereikbaar', async ({ page }) => {
+test('WebP-laadfout schakelt over op de SVG en past de bronvermelding aan', async ({ page }) => {
+  await page.route('**/assets/aarde.webp', route => route.abort());
+  await open(page);
+  await choose(page, 'aarde');
+  await waitForImage(page, 'aarde');
+  expect(await page.evaluate(() => imageCache.get('aarde').img.currentSrc)).toMatch(/aarde\.svg$/);
+  await expect(page.locator('#credit')).toContainText('oorspronkelijke schematische SVG');
+});
+
+test('twee laadfouten houden schaalbeeld, selectie en informatie bereikbaar', async ({ page }) => {
+  await page.route('**/assets/aarde.webp', route => route.abort());
   await page.route('**/assets/aarde.svg', route => route.abort());
   await open(page);
   await choose(page, 'aarde');
   await expect.poll(() => page.evaluate(() => imageCache.get('aarde')?.state)).toBe('error');
+  await expect(page.locator('#credit')).toHaveText('Weergave: schematische maat.');
   await expect(objectButton(page, 'aarde')).toBeInViewport();
   await expect(page.getByRole('region', { name: 'Aarde', exact: true })).toBeVisible();
 });
@@ -229,10 +274,11 @@ test('plaatsing, targets en gekozen object blijven bruikbaar na draaien en verkl
   const original = page.viewportSize();
   for (const viewport of [original, { width: original.height, height: original.width }, { width: 320, height: 568 }]) {
     await page.setViewportSize(viewport);
-    for (const id of ['aarde', 'voetbal', 'rode-bloedcel', 'waarneembare-heelal']) {
+    for (const id of [...illustrated, 'waarneembare-heelal']) {
       await choose(page, id);
       await expect(objectButton(page, id)).toBeVisible();
-      await nextDraw(page);
+      if (illustrated.includes(id)) await waitForImage(page, id);
+      else await nextDraw(page);
       const geometry = await page.evaluate(() => {
         const sr = stage.getBoundingClientRect();
         const statusBounds = status.getBoundingClientRect();
@@ -241,7 +287,9 @@ test('plaatsing, targets en gekozen object blijven bruikbaar na draaien en verkl
           const r = button.getBoundingClientRect();
           const size = sizeInPixels(objects.find(o => o.id === id).meters, center);
           const x = Number(button.dataset.x) + sr.left, y = Number(button.dataset.y) + sr.top;
-          return { id, label: r, shape: { left: x-size/2, right: x+size/2, top: y-size/2, bottom: y+size/2 } };
+          const entry = imageCache.get(id);
+          const height = entry?.state === 'ready' ? size * entry.img.naturalHeight / entry.img.naturalWidth : size;
+          return { id, label: r, shape: { left: x-size/2, right: x+size/2, top: y-height/2, bottom: y+height/2 } };
         });
         const failures = [];
         for (const { id, label, shape } of all) {

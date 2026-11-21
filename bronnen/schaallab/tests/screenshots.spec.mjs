@@ -7,7 +7,7 @@ const views = [['microscopisch', -7.3], ['menselijke-schaal', .25], ['planeten',
 const output = process.env.SCHAALLAB_SCREENSHOTS;
 
 if (output) {
-  test('legt acht schermbeelden vast', async ({ page }, info) => {
+  test('legt de WebP-beeldpilot op drie zoomstanden vast', async ({ page }, info) => {
     const device = info.project.name.replace('chromium-', '');
     await mkdir(output, { recursive: true });
     await page.goto('/bronnen/schaallab/prototype.html');
@@ -17,10 +17,21 @@ if (output) {
       await page.locator('#chooser').selectOption(id);
       await expect.poll(() => page.evaluate(key => imageCache.get(key)?.state, id)).toBe('ready');
       await draw();
-      if (id === 'jupiter') await save('informatie-jupiter');
+      const imageSource = await page.evaluate(key => imageCache.get(key).img.currentSrc, id);
+      expect(imageSource).toMatch(/\.webp$/);
+      const selectionExponent = Number(await page.locator('#zoom').inputValue());
+      for (const [suffix, offset] of [['klein', .35], ['', 0], ['groot', -.15]]) {
+        await page.locator('#zoom').evaluate((input, value) => {
+          input.value = value;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }, selectionExponent + offset);
+        await draw();
+        await expect(page.locator(`.item[data-object-id="${id}"]`)).toBeInViewport();
+        await expect(page.locator('#detail')).toBeInViewport();
+        await expect(page.locator('#credit')).toContainText('OpenAI');
+        await save(suffix ? `${id}-${suffix}` : id);
+      }
       await page.getByRole('button', { name: 'Sluiten' }).click();
-      await draw();
-      await save(id);
     }
     await page.locator('#chooser').selectOption('');
     for (const [name, exponent] of views) {

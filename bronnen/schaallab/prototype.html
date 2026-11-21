@@ -105,8 +105,7 @@ const labelWidths=new Map();
 let center=0, selectedId=null, infoTrigger=null, anchor=null, choosing=null;
 let pending=false, candidates=[], layoutWidth=0, layoutHeight=0;
 
-// De WebP-beeldpilot wordt via importeer-beeldpilot.py geplaatst. Tot die tijd
-// blijft de bestaande SVG per object beschikbaar als veilige terugvaloptie.
+// De WebP-illustraties komen uit de beeldpilot. Elke illustratie heeft een SVG als terugvaloptie.
 const imageManifest={
  'aarde':{src:'assets/aarde.webp',fallback:'assets/aarde.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (illustratie, geen satellietfoto)'},
  'rode-bloedcel':{src:'assets/rode-bloedcel.webp',fallback:'assets/rode-bloedcel.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (medische illustratie)'},
@@ -143,15 +142,19 @@ function imageFor(o){
  if(!entry){
    const img=new Image();
    entry={img,state:'loading',fallbackUsed:false};
-   img.onload=()=>{entry.state='ready';render();};
+   const finish=state=>{
+     entry.state=state;
+     if(selectedId===o.id&&!detail.hidden)updateCredit(o);
+     render();
+   };
+   img.onload=()=>finish('ready');
    img.onerror=()=>{
      if(!entry.fallbackUsed&&asset.fallback){
        entry.fallbackUsed=true;
        img.src=asset.fallback;
        return;
      }
-     entry.state='error';
-     render();
+     finish('error');
    };
    img.src=asset.src;
  }
@@ -194,44 +197,45 @@ function updateCandidates(w,h){
 function place(o,size,w,h,occupied){
  if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(ctx.measureText(o.name).width)+14);
  const width=Math.max(44,labelWidths.get(o.id));
- const radius=size/2;
+ const entry=imageCache.get(o.id);
+ // De diameter ligt over de beeldbreedte. De natuurlijke verhouding bepaalt alleen de hoogte.
+ const height=entry?.state==='ready'?size*entry.img.naturalHeight/entry.img.naturalWidth:size;
+ const radius=size/2, halfHeight=height/2;
  const halfWidth=4+Math.max(radius,width/2);
  const edge=8;
  const labelRoom=60;
  const xMin=halfWidth+4, xMax=w-xMin;
- const yMin=edge+radius, yMax=h-radius-56;
- if(xMin>xMax||size+labelRoom+edge>h)return null;
+ const yMin=edge+halfHeight, yMax=h-halfHeight-56;
+ if(xMin>xMax||height+labelRoom+edge>h)return null;
  const selected=o.id===selectedId;
  const positions=selected
    ? [{
      x:clamp(anchor?anchor.x*w:w/2,xMin,xMax),
-     y:clamp(anchor?anchor.y*h:(h-labelRoom)/2,yMin,h-labelRoom-radius)
+     y:clamp(anchor?anchor.y*h:(h-labelRoom)/2,yMin,h-labelRoom-halfHeight)
    }]
    : candidates;
  // Maak alleen geometrieobjecten voor een kandidaat die daadwerkelijk past.
  candidate: for(const {x,y} of positions){
    if(x<xMin||x>xMax||y<yMin||y>yMax)continue;
-   const left=x-halfWidth, right=x+halfWidth, top=y-radius-4, bottom=y+radius+52;
+   const left=x-halfWidth, right=x+halfWidth, top=y-halfHeight-4, bottom=y+halfHeight+52;
    for(const {bounds} of occupied){
      if(left<bounds.right&&right>bounds.left&&top<bounds.bottom&&bottom>bounds.top)continue candidate;
    }
    return {
-     o,x,y,size,
-     shape:{left:x-radius,right:x+radius,top:y-radius,bottom:y+radius},
-     label:{left:x-width/2,top:y+radius+4,width},
+     o,x,y,size,height,
+     shape:{left:x-radius,right:x+radius,top:y-halfHeight,bottom:y+halfHeight},
+     label:{left:x-width/2,top:y+halfHeight+4,width},
      bounds:{left,right,top,bottom}
    };
  }
  return null;
 }
 function drawShape(p){
- const {o,x,y,size,shape}=p;
+ const {o,x,y,size,height,shape}=p;
  const img=imageFor(o);
  const linear=o.kind==='lengte'||o.kind.startsWith('hoogte')||o.kind==='afstand';
  if(img){
-   const ratio=img.naturalWidth/img.naturalHeight;
-   const iw=size*Math.min(1,ratio), ih=size*Math.min(1,1/ratio);
-   ctx.drawImage(img,x-iw/2,y-ih/2,iw,ih);
+   ctx.drawImage(img,shape.left,shape.top,size,height);
  }else if(linear){
    ctx.fillStyle='#34445a';
    const vertical=o.kind.startsWith('hoogte');
@@ -341,16 +345,22 @@ function formattedMeasure(meters){
  const superscript=String(Number(exponent)).replace(/[-0-9]/g,char=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(char)]??'⁻');
  return coefficient+' × 10'+superscript+' m';
 }
+function updateCredit(o){
+ const asset=Object.hasOwn(imageManifest,o.id)?imageManifest[o.id]:null;
+ const entry=imageCache.get(o.id);
+ let credit='Weergave: schematische maat.';
+ if(asset&&entry?.state!=='error'){
+   credit=entry?.fallbackUsed
+     ?'Afbeelding: Oefenlab (oorspronkelijke schematische SVG)'
+     :'Afbeelding: '+asset.credit+' · '+asset.license;
+ }
+ document.querySelector('#credit').textContent=credit;
+}
 function show(o,trigger){
  document.querySelector('#name').textContent=o.name;
  document.querySelector('#measure').textContent=o.kind.charAt(0).toUpperCase()+o.kind.slice(1)+': '+formattedMeasure(o.meters);
  document.querySelector('#description').textContent=o.description;
- const asset=Object.hasOwn(imageManifest,o.id)?imageManifest[o.id]:null;
- const cached=imageCache.get(o.id);
- const fallback=cached?.fallbackUsed;
- document.querySelector('#credit').textContent=asset
-   ?(fallback?'Afbeelding: Oefenlab (oorspronkelijke schematische SVG; WebP-proefbeeld ontbreekt)':'Afbeelding: '+asset.credit+' · '+asset.license)
-   :'Weergave: schematische maat.';
+ updateCredit(o);
  infoTrigger=trigger;
  detail.hidden=false;
  close.focus({preventScroll:true});
