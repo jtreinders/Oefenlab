@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { faseOrde, gauss, KINETISCH, pakketMaten, putEnergie, putGolf, spleetProfiel,
-  spleetVerdeling, transmissie, trekDetectie, waterstofEnergie } from '../../site/natuurkunde/quantummechanicalab/model.mjs';
-import { barrierePakket } from '../../site/natuurkunde/quantummechanicalab/barriere.mjs';
+  spleetVerdeling, transmissie, trekDetectie, waterstofEnergie } from '../../site/natuurkunde/quantummechanicalab/model.js';
+import { barrierePakket } from '../../site/natuurkunde/quantummechanicalab/barriere.js';
 import { orbitaalGolf, quantumCombinatie, radialeKnopen, radialeVerdeling,
-  REEEL } from '../../site/natuurkunde/quantummechanicalab/orbitaalmodel.mjs';
+  REEEL } from '../../site/natuurkunde/quantummechanicalab/orbitaalmodel.js';
 
 const dichtbij = (a, b, fout) => assert.ok(Math.abs(a - b) <= fout, `${a} ≈ ${b} binnen ${fout}`);
 const integraal = (a, b, punten, f) => {
