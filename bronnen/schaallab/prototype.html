@@ -1,178 +1,422 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schaallab — technisch zoomprototype</title>
+<link rel="icon" href="data:,">
 <style>
-:root{font-family:system-ui,sans-serif;color:#16233b;background:#f3f6fb}*{box-sizing:border-box}
-body{margin:0}header{padding:12px 20px;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:1.3rem;margin:0}button{border:1px solid #b6c2d3;background:white;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid #c2410c;outline-offset:3px}
-main{position:relative;height:calc(100dvh - 150px);min-height:350px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#ffffff,#e9eff8)}
-main:active{cursor:grabbing}#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.item{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-50%);border:0;background:none;padding:6px;min-height:0;min-width:0;white-space:nowrap;cursor:pointer}
-.item .disc{display:block;flex:none;border-radius:50%;box-shadow:inset -12px -10px 20px #0002,0 6px 20px #0002;border:1px solid #0002}
-.item span:last-child{font-size:13px;background:#ffffffdb;padding:3px 6px;border-radius:5px}
-footer{min-height:90px;background:white;padding:10px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-input{width:100%;accent-color:#c2410c}#chooser{min-width:125px;max-width:190px;padding:9px;border:1px solid #b6c2d3;border-radius:8px;background:white}#status{position:absolute;bottom:8px;left:12px;background:#ffffffdf;padding:5px 8px;border-radius:6px;font-size:12px;color:#34445a}#detail{position:absolute;right:14px;top:14px;max-width:min(340px,90vw);background:#fff;padding:16px;border:1px solid #ccd5e1;border-radius:12px;box-shadow:0 8px 30px #0002}
-#detail[hidden]{display:none}#detail button{float:right}small{color:#536477}
-@media(max-width:600px){footer{grid-template-columns:auto 1fr auto}footer label{grid-column:1/-1;grid-row:2}#chooser{grid-column:1/-1;max-width:none}main{height:calc(100dvh - 178px)}}
-</style></head><body>
-<header><h1>Schaallab <small>— technisch prototype, nog geen definitieve illustraties</small></h1><button id="fullscreen">Volledig scherm</button></header>
-<main id="stage" aria-label="Interactieve logaritmische schaal; gebruik de schuifbalk of plus en min"><canvas id="scene" aria-hidden="true"></canvas>
-<output id="status" aria-live="polite"></output><section id="detail" hidden aria-live="polite"><button id="close" aria-label="Sluiten">×</button><h2 id="name"></h2><p id="measure"></p><p id="description"></p></section>
+:root{font-family:system-ui,sans-serif;color:#16233b;background:#f3f6fb;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+header{padding:10px 18px;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+h1{font-size:1.3rem;margin:0}small{color:#536477}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid #6c7b8d;background:white;border-radius:8px;min-height:44px;min-width:44px;padding:8px 12px}
+button{cursor:pointer}
+:where(button,select,input):focus-visible{outline:3px solid #16233b;outline-offset:2px}
+main{display:flex;min-width:0}
+#viewer{display:flex;flex:1;flex-direction:column;min-width:0}
+#stage{position:relative;flex:1;min-height:200px;min-width:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#fff,#e9eff8)}
+#stage:active{cursor:grabbing}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.item{position:absolute;height:44px;border:0;background:none;padding:0 6px;white-space:nowrap;font:14px system-ui,sans-serif}
+.item span{background:#fff;padding:3px 4px;border-radius:5px}
+.item[aria-current] span{box-shadow:0 0 0 1px #c2410c}
+footer{background:white;padding:8px 18px;display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px;align-items:center;gap:8px 12px}
+#zoom{display:block;width:100%;height:44px;margin:0;accent-color:#c2410c}
+#status{padding:6px 18px;font-size:13px;color:#34445a;background:#f3f6fb}
+#detail{flex:0 0 min(320px,34%);background:#fff;padding:12px 16px;border:1px solid #ccd5e1;min-width:0;overflow-wrap:anywhere}
+#detail header{padding:0;flex-wrap:nowrap;align-items:flex-start}
+#detail h2{font-size:1.15rem;margin:8px 0 0}#detail p{margin:8px 0}
+@media(max-width:600px){
+ main{flex-direction:column}
+ #detail{flex:0 0 auto}
+ footer{grid-template-columns:44px minmax(0,1fr) 44px;padding-inline:12px}
+ #chooser{grid-column:1/-1;max-width:100%}
+}
+</style>
+</head>
+<body>
+<header><h1>Schaallab <small>— technisch prototype</small></h1><button id="fullscreen" type="button" aria-pressed="false">Volledig scherm</button></header>
+<main>
+<div id="viewer">
+  <div id="stage" role="region" aria-label="Schaalbeeld" aria-describedby="status">
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+  <div id="status"></div>
+</div>
+<section id="detail" hidden aria-labelledby="name">
+  <header><h2 id="name"></h2><button id="close" type="button" aria-label="Sluiten">×</button></header>
+  <p id="measure"></p><p id="description"></p><p id="credit"></p>
+</section>
 </main>
-<footer><select id="chooser" aria-label="Spring naar object"><option value="">Kies object…</option></select><button id="minus" aria-label="Uitzoomen">−</button><label>Grootteorde: <output id="scale"></output><input id="zoom" type="range" min="-15" max="27" step=".01" value="0" aria-label="Logaritmische schaal in meters"></label><button id="plus" aria-label="Inzoomen">+</button></footer>
+<footer>
+  <select id="chooser" aria-label="Spring naar object"><option value="">Kies object…</option></select>
+  <button id="minus" type="button" aria-label="Uitzoomen">−</button>
+  <label for="zoom">Schaal: <span id="scale">10<sup id="scale-exponent">0</sup> m per 100 px</span><input id="zoom" type="range" min="-16" max="27" step=".01" value="0" aria-label="Schaal"></label>
+  <button id="plus" type="button" aria-label="Inzoomen">+</button>
+</footer>
 <script>
 'use strict';
-// Illustraties zijn tijdelijke geometrische testvormen. Vervang ze in de beeldproductiefase.
+// De cirkels en maatlijnen zijn schematische proefvormen.
 const objects=[
-['Proton',1e-15,'Een karakteristieke kernschaal; geen harde bolgrens.','#d67d5d'],
-['Waterstofatoom',1e-10,'Karakteristieke atomaire grootte.','#88a9dc'],
-['DNA-diameter',2e-9,'Breedte van de dubbele helix.','#9d83c8'],
-['Coronavirus',1e-7,'Benaderende diameter; varieert per virusdeeltje.','#74b9a5'],
-['Rode bloedcel',8e-6,'Gemiddelde diameter van een menselijke rode bloedcel.','#cf6970'],
-['Zandkorrel',5e-4,'Voorbeeld van een fijne zandkorrel.','#d5b36e'],
-['Mier',5e-3,'Benaderende lichaamslengte.','#716354'],
-['Voetbal',.22,'Diameter van een standaard voetbal.','#a8b3c4'],
-['Mens',1.75,'Voorbeeldlengte van een volwassene.','#df9b78'],
-['Blauwe vinvis',25,'Benaderende lengte van een volwassen dier.','#5b91b9'],
-['Eiffeltoren',330,'Hoogte inclusief antenne.','#aa9985'],
-['Mount Everest',8849,'Hoogte boven zeeniveau, niet de basisbreedte.','#9da9b6'],
-['Nederland',3e5,'Benaderende grootste lengte.','#86a6a0'],
-['Aarde',1.2742e7,'Gemiddelde diameter.','#609fc4'],
-['Jupiter',1.3982e8,'Benaderende gemiddelde diameter.','#d4a57e'],
-['Zon',1.3927e9,'Benaderende diameter.','#f1bc62'],
-['Betelgeuze',1e12,'Indicatieve orde van grootte; sterk onzeker.','#d46b57'],
-['Zonnestelsel',9e12,'Benaderende diameter tot de baan van Neptunus.','#a6a2ca'],
-['Melkweg',9.5e20,'Benaderende diameter van de stellaire schijf.','#8d9cbd'],
-['Waarneembare heelal',8.8e26,'Benaderende huidige diameter van het waarneembare heelal.','#a9a3cb']
-].map(([name,meters,description,color])=>({id:name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-'),name,meters,description,color,log:Math.log10(meters)}));
-const stage=document.querySelector('#stage'),zoom=document.querySelector('#zoom'),scale=document.querySelector('#scale'),detail=document.querySelector('#detail');
-let center=0,drag=null;const pointers=new Map();let pinch=null;const clamp=x=>Math.max(-15,Math.min(27,x));
-const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
-// Beeldpipeline: alleen eigen, lokaal aangeleverde bestanden uit een expliciet manifest.
-// Geen netwerkdownloads van onbekende bronnen. Ontbrekende beelden worden als proefvorm getoond.
-const imageManifest={
- 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)',aspect:1},
- 'rode-bloedcel':{src:'assets/rode-bloedcel.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematisch model)',aspect:1},
- 'jupiter':{src:'assets/jupiter.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)',aspect:1},
- 'voetbal':{src:'assets/voetbal.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)',aspect:1}
-};
+ ['Proton',1.68e-15,'karakteristieke maat','Tweemaal de elektrische ladingsstraal (ongeveer 0,84 fm). Een proton heeft geen harde rand.','#d67d5d'],
+ ['Waterstofatoom',1.06e-10,'karakteristieke maat','Ongeveer tweemaal de bohrstraal. De elektronenwolk heeft geen harde rand.','#88a9dc'],
+ ['DNA-diameter',2e-9,'diameter','Breedte van de dubbele helix van B-DNA, de gebruikelijke vorm in cellen.','#9d83c8'],
+ ['Coronavirus',1e-7,'diameter','Ongeveer 100 nm. De maat hangt af van het deeltje en of de uitsteeksels worden meegeteld.','#74b9a5'],
+ ['Rode bloedcel',8e-6,'diameter','Een menselijke rode bloedcel is gewoonlijk ongeveer 7 tot 8 µm breed.','#cf6970'],
+ ['Zandkorrel',5e-4,'korreldiameter','Een voorbeeldmaat voor een zandkorrel. Echte korrels verschillen van vorm en grootte.','#d5b36e'],
+ ['Mier',5e-3,'lengte','Een voorbeeld van de lichaamslengte. De lengte verschilt per soort.','#716354'],
+ ['Voetbal',.22,'diameter','Een wedstrijdvoetbal heeft een omtrek van 68 tot 70 cm. Dat komt neer op ongeveer 22 cm diameter.','#a8b3c4'],
+ ['Mens',1.75,'lengte','Een voorbeeldlengte van een volwassene.','#df9b78'],
+ ['Blauwe vinvis',25,'lengte','Een voorbeeldlengte van een volwassen blauwe vinvis.','#5b91b9'],
+ ['Eiffeltoren',330,'hoogte','Hoogte vanaf de voet tot de top van de antenne.','#aa9985'],
+ ['Mount Everest',8848.86,'hoogte boven zeeniveau','Hoogte van de top boven gemiddeld zeeniveau.','#9da9b6'],
+ ['Nederland',3e5,'lengte','Afgeronde noord-zuidlengte van Europees Nederland.','#86a6a0'],
+ ['Aarde',1.2742e7,'gemiddelde diameter','Een bol met deze diameter heeft ongeveer hetzelfde volume als de aarde.','#609fc4'],
+ ['Jupiter',1.3982e8,'gemiddelde diameter','Een bol met deze diameter heeft ongeveer hetzelfde volume als Jupiter. Bij de evenaar is Jupiter breder.','#d4a57e'],
+ ['Zon',1.3927e9,'diameter','Afgeronde diameter aan de zichtbare buitenlaag.','#f1bc62'],
+ ['Betelgeuze',1e12,'geschatte diameter','Een orde van grootte. Schattingen hangen af van de golflengte, afstand en het gebruikte model.','#d46b57'],
+ ['Zonnestelsel',9e12,'afstand','Diameter van de baan van Neptunus, ongeveer 60 AE. Het zonnestelsel reikt verder dan deze baan.','#a6a2ca'],
+ ['Melkweg',9.5e20,'diameter van de sterschijf','Ongeveer 100.000 lichtjaar. De schijf heeft geen scherpe rand.','#8d9cbd'],
+ ['Waarneembare heelal',8.8e26,'geschatte diameter','De huidige diameter is in het standaard kosmologisch model ongeveer 93 miljard lichtjaar.','#a9a3cb']
+].map(([name,meters,kind,description,color])=>({id:name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-'),name,meters,kind,description,color}));
+
+const stage=document.querySelector('#stage');
+const zoom=document.querySelector('#zoom');
+const scaleExponent=document.querySelector('#scale-exponent');
+const detail=document.querySelector('#detail');
 const chooser=document.querySelector('#chooser');
+const close=document.querySelector('#close');
+const status=document.querySelector('#status');
+const canvas=document.querySelector('#scene');
+const ctx=canvas.getContext('2d');
+const fullscreen=document.querySelector('#fullscreen');
+const exponentFormat=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2});
+const measureFormat=new Intl.NumberFormat('nl-NL',{notation:'scientific',maximumSignificantDigits:6});
+const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const labelFont='14px system-ui, sans-serif';
+const maxVisible=24;
+const imageCache=new Map();
+const maxImages=32;
+const buttons=new Map();
+const labelWidths=new Map();
+let center=0, selectedId=null, infoTrigger=null, anchor=null, choosing=null;
+let pending=false, candidates=[], layoutWidth=0, layoutHeight=0;
+
+const imageManifest={
+ 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)'},
+ 'rode-bloedcel':{src:'assets/rode-bloedcel.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematisch model)'},
+ 'jupiter':{src:'assets/jupiter.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)'},
+ 'voetbal':{src:'assets/voetbal.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)'}
+};
+
 for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
- const option=document.createElement('option');option.value=o.id;option.textContent=o.name;chooser.append(option);
+ const option=document.createElement('option');
+ option.value=o.id;
+ option.textContent=o.name;
+ chooser.append(option);
 }
 chooser.addEventListener('change',()=>{
  const o=objects.find(item=>item.id===chooser.value);
- if(o){selectedId=o.id;set(Math.log10(o.meters)-Math.log10(1.5));show(o);}
+ if(!o){
+   selectedId=null;
+   anchor=null;
+   choosing=null;
+   hideInfo(false);
+   render();
+   return;
+ }
+ selectedId=o.id;
+ anchor=null;
+ choosing=o;
+ show(o,chooser);
 });
-const imageCache=new Map();
-const MAX_IMAGES=32;
-let selectedId=null;
+
 function imageFor(o){
- const asset=imageManifest[o.id];if(!asset)return null;
+ const asset=Object.hasOwn(imageManifest,o.id)?imageManifest[o.id]:null;
+ if(!asset)return null;
  let entry=imageCache.get(o.id);
  if(!entry){
-   const img=new Image();entry={img,state:'loading',used:0};
-   imageCache.set(o.id,entry);
+   const img=new Image();
+   entry={img,state:'loading'};
    img.onload=()=>{entry.state='ready';render();};
    img.onerror=()=>{entry.state='error';render();};
    img.src=asset.src;
  }
- entry.used=performance.now();
- if(imageCache.size>MAX_IMAGES){
-   const stale=[...imageCache].filter(([key])=>key!==o.id).sort((a,b)=>a[1].used-b[1].used);
-   if(stale.length)imageCache.delete(stale[0][0]);
- }
+ // Map-volgorde geeft het minst recent gebruikte beeld als eerste.
+ imageCache.delete(o.id);
+ imageCache.set(o.id,entry);
+ if(imageCache.size>maxImages)imageCache.delete(imageCache.keys().next().value);
  return entry.state==='ready'?entry.img:null;
 }
-let pending=false;
-function render(){if(pending)return;pending=true;requestAnimationFrame(draw);}
+
+function render(){
+ if(pending)return;
+ pending=true;
+ requestAnimationFrame(draw);
+}
+function sizeInPixels(meters,exponent){
+ return 100*meters/10**exponent;
+}
+function clampExponent(value){
+ return clamp(Math.round(value*100)/100,Number(zoom.min),Number(zoom.max));
+}
+function set(value){
+ choosing=null;
+ center=clampExponent(value);
+ render();
+}
+function updateCandidates(w,h){
+ if(w===layoutWidth&&h===layoutHeight)return;
+ layoutWidth=w;
+ layoutHeight=h;
+ candidates=[];
+ for(let row=0;row<14;row++){
+   for(let col=0;col<18;col++){
+     const x=(col+.5)*w/18, y=(row+.5)*h/14;
+     candidates.push({x,y,score:Math.hypot(x-w/2,y-(h-60)/2)});
+   }
+ }
+ candidates.sort((a,b)=>a.score-b.score);
+}
+function intersects(a,b){
+ return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+}
+function place(o,size,w,h,occupied){
+ if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(ctx.measureText(o.name).width)+14);
+ const width=Math.max(44,labelWidths.get(o.id));
+ const radius=size/2;
+ const edge=8;
+ const labelRoom=60;
+ const positions=o.id===selectedId
+   ? [{x:anchor?anchor.x*w:w/2,y:anchor?anchor.y*h:(h-labelRoom)/2}]
+   : candidates;
+ for(const point of positions){
+   const marginX=edge+Math.max(radius,width/2);
+   if(marginX>w/2||size+labelRoom+edge>h)break;
+   const x=o.id===selectedId?clamp(point.x,marginX,w-marginX):point.x;
+   const y=o.id===selectedId?clamp(point.y,edge+radius,h-labelRoom-radius):point.y;
+   const shape={left:x-radius,right:x+radius,top:y-radius,bottom:y+radius};
+   const label={left:x-width/2,right:x+width/2,top:shape.bottom+4,bottom:shape.bottom+48};
+   const bounds={
+     left:Math.min(shape.left,label.left)-4,right:Math.max(shape.right,label.right)+4,
+     top:shape.top-4,bottom:label.bottom+4
+   };
+   if(bounds.left<4||bounds.right>w-4||bounds.top<4||bounds.bottom>h-4)continue;
+   if(occupied.some(p=>intersects(bounds,p.bounds)))continue;
+   return {o,x,y,size,shape,label,bounds};
+ }
+ return null;
+}
+function drawShape(p){
+ const {o,x,y,size,shape}=p;
+ const img=imageFor(o);
+ const linear=o.kind==='lengte'||o.kind.startsWith('hoogte')||o.kind==='afstand';
+ if(img){
+   const ratio=img.naturalWidth/img.naturalHeight;
+   const iw=size*Math.min(1,ratio), ih=size*Math.min(1,1/ratio);
+   ctx.drawImage(img,x-iw/2,y-ih/2,iw,ih);
+ }else if(linear){
+   ctx.fillStyle='#34445a';
+   const vertical=o.kind.startsWith('hoogte');
+   const span=Math.min(14,size);
+   if(vertical){
+     ctx.fillRect(x-.75,shape.top,1.5,size);
+     ctx.fillRect(x-span/2,shape.top,span,1.5);
+     ctx.fillRect(x-span/2,shape.bottom-1.5,span,1.5);
+   }else{
+     ctx.fillRect(shape.left,y-.75,size,1.5);
+     ctx.fillRect(shape.left,y-span/2,1.5,span);
+     ctx.fillRect(shape.right-1.5,y-span/2,1.5,span);
+   }
+ }else{
+   ctx.beginPath();
+   ctx.arc(x,y,size/2,0,Math.PI*2);
+   ctx.fillStyle=o.color;
+   ctx.fill();
+ }
+}
+function updateButton(p){
+ const {o,x,y,label}=p;
+ let button=buttons.get(o.id);
+ if(!button){
+   button=document.createElement('button');
+   button.type='button';
+   button.className='item';
+   button.dataset.objectId=o.id;
+   button.setAttribute('aria-label',o.name+', toon informatie');
+   button.setAttribute('aria-controls','detail');
+   const text=document.createElement('span');
+   text.textContent=o.name;
+   button.append(text);
+   button.onclick=()=>{
+     selectedId=o.id;
+     chooser.value=o.id;
+     anchor={x:Number(button.dataset.x)/stage.clientWidth,y:Number(button.dataset.y)/stage.clientHeight};
+     show(o,button);
+   };
+   buttons.set(o.id,button);
+   stage.append(button);
+ }
+ button.style.left=label.left+'px';
+ button.style.top=label.top+'px';
+ button.style.width=(label.right-label.left)+'px';
+ button.dataset.x=x;
+ button.dataset.y=y;
+ if(o.id===selectedId)button.setAttribute('aria-current','true');
+ else button.removeAttribute('aria-current');
+ button.setAttribute('aria-expanded',String(!detail.hidden&&o.id===selectedId));
+}
 function draw(){
  pending=false;
  const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
-   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   canvas.width=Math.round(w*dpr);
+   canvas.height=Math.round(h*dpr);
  }
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- scale.textContent='10'+sup(Math.floor(center))+' m per 100 px';zoom.value=center;
- stage.querySelectorAll('.item').forEach(n=>n.remove());
- // Houd de fysieke afmetingen exact. Ruimte wordt alleen verdeeld over objectcentra.
- const visible=objects.map(o=>({...o,diameter:100*Math.pow(10,o.log-center)}))
-   .filter(o=>o.diameter>=3&&o.diameter<=Math.min(w,h)*.65)
-   .sort((a,b)=>Number(b.id===selectedId)-Number(a.id===selectedId)||b.diameter-a.diameter).slice(0,24);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ ctx.font=labelFont;
+ updateCandidates(w,h);
+ if(choosing){
+   const target=Math.min(150,w-24,h-72);
+   center=clampExponent(Math.log10(100*choosing.meters/target));
+   choosing=null;
+ }
+ const exponent=exponentFormat.format(center);
+ const scaleText='10 tot de macht '+exponent+' meter per 100 pixels';
+ if(zoom.getAttribute('aria-valuetext')!==scaleText){
+   scaleExponent.textContent=exponent;
+   zoom.setAttribute('aria-valuetext',scaleText);
+ }
+ zoom.value=center;
+
+ const visible=objects.map(o=>({o,size:sizeInPixels(o.meters,center)}))
+   .filter(p=>p.size>=3&&p.size<=Math.min(w-16,h-68))
+   .sort((a,b)=>Number(b.o.id===selectedId)-Number(a.o.id===selectedId)||b.size-a.size);
  const placements=[];
- for(const o of visible){
-   const radius=o.diameter/2;
-   let best=null;
-   // Deterministische kandidaten, grootste object eerst. Geen willekeur en geen wijziging van diameter.
-   for(let row=0;row<14;row++)for(let col=0;col<18;col++){
-     const x=(col+.5)*w/18,y=(row+.5)*h/14;
-     if(x-radius<8||x+radius>w-8||y-radius<8||y+radius>h-35)continue;
-     const gap=36;
-     if(placements.some(p=>Math.hypot(x-p.x,y-p.y)<radius+p.radius+gap))continue;
-     const score=Math.hypot(x-w/2,y-h/2)+row*.01+col*.001;
-     if(!best||score<best.score)best={x,y,radius,score};
-   }
-   if(!best)continue;
-   placements.push({...best,o});
+ for(const {o,size} of visible){
+   if(placements.length>=maxVisible)break;
+   const placement=place(o,size,w,h,placements);
+   if(placement)placements.push(placement);
  }
- document.querySelector('#status').textContent=placements.length+' objecten zichtbaar · '+objects.length+' in de catalogus · kies een object om erheen te springen';
+ const placedIds=new Set(placements.map(p=>p.o.id));
+ const message=placements.length+' zichtbaar · '+objects.length+' in de catalogus. De ruimte tussen objecten heeft geen schaal.';
+ const selectedOutside=selectedId&&!placedIds.has(selectedId);
+ const statusText=selectedOutside?'Gekozen object buiten beeld. '+message:message;
+ if(status.textContent!==statusText)status.textContent=statusText;
+ for(const [id,button] of buttons){
+   if(placedIds.has(id))continue;
+   if(document.activeElement===button)chooser.focus({preventScroll:true});
+   button.remove();
+   buttons.delete(id);
+ }
  for(const p of placements){
-   const {o,x,y,radius}=p;
-   const img=imageFor(o);
-   if(img){
-     const asset=imageManifest[o.id],aspect=asset.aspect||img.naturalWidth/img.naturalHeight;
-     // Diameter correspondeert met de opgegeven langste objectmaat.
-     const iw=aspect>=1?o.diameter:o.diameter*aspect;
-     const ih=aspect>=1?o.diameter/aspect:o.diameter;
-     ctx.drawImage(img,x-iw/2,y-ih/2,iw,ih);
-   }else{
-     ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
-     ctx.fillStyle=o.color;ctx.fill();ctx.strokeStyle='#16233b55';ctx.stroke();
-   }
-   const b=document.createElement('button');b.className='item';
-   b.style.left=x+'px';b.style.top=Math.min(h-20,y+radius+13)+'px';
-   b.setAttribute('aria-label',o.name+', '+o.meters.toExponential(2)+' meter; toon informatie');
-   const label=document.createElement('span');label.textContent=o.name;b.append(label);
-   b.addEventListener('click',()=>{selectedId=o.id;chooser.value=o.id;show(o);render();});stage.append(b);
+   drawShape(p);
+   updateButton(p);
  }
 }
-function sup(n){return String(n).replace(/[-0-9]/g,c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]);}
-function set(v){center=clamp(v);render();}
-function show(o){document.querySelector('#name').textContent=o.name;document.querySelector('#measure').textContent='Karakteristieke afmeting: '+o.meters.toExponential(3)+' m';document.querySelector('#description').textContent=o.description;
- const asset=imageManifest[o.id];
- let credit=document.querySelector('#credit');
- if(!credit){credit=document.createElement('p');credit.id='credit';detail.append(credit);}
- credit.textContent=asset?'Afbeelding: '+asset.credit+' · '+asset.license:'Afbeelding: tijdelijke testvorm';
- detail.hidden=false;}
-document.querySelector('#close').onclick=()=>detail.hidden=true;document.querySelector('#minus').onclick=()=>set(center+1);document.querySelector('#plus').onclick=()=>set(center-1);
-zoom.oninput=()=>set(Number(zoom.value));stage.addEventListener('wheel',e=>{e.preventDefault();set(center+Math.sign(e.deltaY)*.18)},{passive:false});
-function pixelsPerDecade(){return Math.max(85,Math.min(160,stage.clientWidth/5));}
-function pointerDistance(){const p=[...pointers.values()];return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+
+function formattedMeasure(meters){
+ const [coefficient,exponent]=measureFormat.format(meters).split('E');
+ if(!exponent||Number(exponent)>=-2&&Number(exponent)<=3){
+   return new Intl.NumberFormat('nl-NL',{maximumSignificantDigits:6}).format(meters)+' m';
+ }
+ const superscript=String(Number(exponent)).replace(/[-0-9]/g,char=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(char)]??'⁻');
+ return coefficient+' × 10'+superscript+' m';
+}
+function show(o,trigger){
+ document.querySelector('#name').textContent=o.name;
+ document.querySelector('#measure').textContent=o.kind.charAt(0).toUpperCase()+o.kind.slice(1)+': '+formattedMeasure(o.meters);
+ document.querySelector('#description').textContent=o.description;
+ const asset=Object.hasOwn(imageManifest,o.id)?imageManifest[o.id]:null;
+ document.querySelector('#credit').textContent=asset?'Afbeelding: '+asset.credit+' · '+asset.license:'Weergave: schematische maat.';
+ infoTrigger=trigger;
+ detail.hidden=false;
+ close.focus({preventScroll:true});
+ render();
+}
+function hideInfo(restoreFocus=true){
+ if(detail.hidden)return;
+ detail.hidden=true;
+ if(restoreFocus)(infoTrigger?.isConnected?infoTrigger:chooser).focus({preventScroll:true});
+ infoTrigger=null;
+ render();
+}
+close.onclick=()=>hideInfo();
+document.querySelector('#minus').onclick=()=>set(center+1);
+document.querySelector('#plus').onclick=()=>set(center-1);
+zoom.oninput=()=>set(Number(zoom.value));
+stage.addEventListener('wheel',e=>{
+ e.preventDefault();
+ set(center+Math.sign(e.deltaY)*.18);
+},{passive:false});
+
+const pointers=new Map();
+let drag=null,pinch=null;
+function pixelsPerDecade(){
+ return Math.max(85,Math.min(160,stage.clientWidth/5));
+}
+function pointerDistance(){
+ const [first,second]=pointers.values();
+ return Math.hypot(first.x-second.x,first.y-second.y);
+}
 stage.addEventListener('pointerdown',e=>{
- if(e.target.closest('button'))return;
+ if(e.target.closest('button')||e.button!==0||pointers.size===2)return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  stage.setPointerCapture(e.pointerId);
- if(pointers.size===1){drag={x:e.clientX,center};pinch=null;}
- if(pointers.size===2){pinch={distance:pointerDistance(),center};drag=null;}
+ if(pointers.size===1)drag={x:e.clientX,center};
+ else{
+   pinch={distance:Math.max(1,pointerDistance()),center};
+   drag=null;
+ }
 });
 stage.addEventListener('pointermove',e=>{
  if(!pointers.has(e.pointerId))return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pointers.size===2&&pinch){
-   // Twee vingers verder uit elkaar: kleinere lengteschaal, meer inzoomen.
-   set(pinch.center-Math.log2(Math.max(1,pointerDistance())/Math.max(1,pinch.distance)));
- }else if(pointers.size===1&&drag){
+ if(pinch){
+   // Een verdubbeling van de vingerafstand verdubbelt de beeldmaat.
+   set(pinch.center-Math.log10(Math.max(1,pointerDistance())/pinch.distance));
+ }else if(drag){
    set(drag.center-(e.clientX-drag.x)/pixelsPerDecade());
  }
 });
 function endPointer(e){
- pointers.delete(e.pointerId);pinch=null;
- const remaining=[...pointers.values()];
- drag=remaining.length===1?{x:remaining[0].x,center}:null;
+ if(!pointers.delete(e.pointerId))return;
+ pinch=null;
+ const [remaining]=pointers.values();
+ drag=remaining?{x:remaining.x,center}:null;
 }
 stage.addEventListener('pointerup',endPointer);
 stage.addEventListener('pointercancel',endPointer);
-window.addEventListener('keydown',e=>{if(e.target===zoom)return;if(e.key==='+'||e.key==='=')set(center-.4);if(e.key==='-')set(center+.4)});
-document.querySelector('#fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
-window.addEventListener('resize',render);render();
-</script></body></html>
+stage.addEventListener('lostpointercapture',endPointer);
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!detail.hidden){
+   hideInfo();
+   return;
+ }
+ if(e.target===zoom||e.target===chooser||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='+'||e.key==='=')set(center-.4);
+ if(e.key==='-')set(center+.4);
+});
+fullscreen.hidden=!document.fullscreenEnabled;
+fullscreen.onclick=async()=>{
+ try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else await document.documentElement.requestFullscreen();
+ }catch{
+   fullscreen.textContent='Volledig scherm (niet beschikbaar)';
+ }
+};
+document.addEventListener('fullscreenchange',()=>{
+ const active=Boolean(document.fullscreenElement);
+ fullscreen.setAttribute('aria-pressed',String(active));
+ fullscreen.textContent=active?'Verlaat volledig scherm':'Volledig scherm';
+});
+new ResizeObserver(render).observe(stage);
+render();
+</script>
+</body>
+</html>
