@@ -1,5 +1,11 @@
 # Overdracht: Reactielab
 
+## Oefentoets voor vmbo-TL 3–4
+
+Toetslab biedt **Reacties en reactievergelijkingen** met 100 vaste
+vraagfamilies. De resultaatlinks openen Oefenen of Uitleg in het
+Reactielab. Zie [dekking en beoordeling](toetslab-reactielab.md).
+
 ## Wat het is en voor wie
 Oefenapp scheikunde: reactievergelijkingen **kloppend maken**. Leerlingen pakken moleculen uit een voorraad (of gebruiken +/−) tot er van elke atoomsoort vóór en na de pijl evenveel zijn; de reactie speelt daarna af op deeltjesniveau (atomen hergroeperen).
 
