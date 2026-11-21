@@ -96,14 +96,14 @@ function render(){
  }
  if(p==='unit-values'){
   const controls=d.labels.map((label,i)=>{
-   const field=d.fields?.[i],attrs=`class="ol-input ratio-value" data-index="${i}" aria-describedby="answer-instruction"`;
+   const field=d.fraction4o?d.fields[i]:null,attrs=`class="ol-input ratio-value" data-index="${i}" aria-describedby="answer-instruction"`;
    if(field?.input==='tick')return `<input type="hidden" ${attrs}>`;
    const control=field?.options
     ?`<select ${attrs}><option value="">Kies een antwoord</option>${field.options.map(option=>`<option value="${esc(option.value)}">${esc(option.label)}</option>`).join('')}</select>`
     :`<input ${attrs} inputmode="text" autocomplete="off">`;
    return `<label>${esc(label)}${control}</label>`;
   }).join('');
-  $('inputs').innerHTML=d.fields?.every(field=>field.input==='tick')
+  $('inputs').innerHTML=d.fraction4o&&d.fields.every(field=>field.input==='tick')
    ?controls
    :`<fieldset class="remainder-inputs"><legend>${esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')}</legend>${controls}</fieldset>`;
  }
