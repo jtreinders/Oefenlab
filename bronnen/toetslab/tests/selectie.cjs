@@ -167,19 +167,20 @@ test('gericht oefenen gebruikt de beschikbare families en het adviesfilter',()=>
   assert.equal(run('CUR.st.mode'), 'oefen');
 });
 
-test('alle huidige banken en niveaus houden de bestaande vragen bereikbaar',()=>{
+test('alle huidige banken en niveaus houden elke vraagfamilie bereikbaar',()=>{
   const {pick,run}=laadMotor();
   for(const map of ['modellen','banken']){
     for(const naam of fs.readdirSync(path.join(src,map)).filter(f=>f.endsWith('.js')).sort()){
       run(fs.readFileSync(path.join(src,map,naam),'utf8'));
     }
   }
-  const banks=run('TOETSLAB.banken');
+  const banks=run('TOETSLAB.banken'), familie=run('vraagfamilie');
   assert(banks.some(b=>b.generatief)&&banks.some(b=>b.niveaus.length>1));
   for(const b of banks)for(const niv of b.niveaus){
     const beschikbaar=b.vragen.filter(q=>!q.niv||q.niv.includes(niv));
     const selectie=pick(b,instellingen(b,{niv,n:0}));
-    assert.deepEqual(ids(selectie).sort(),ids(beschikbaar).sort(),b.id+'/'+niv);
+    const verwacht=[...new Set(beschikbaar.map(familie))].sort();
+    assert.deepEqual(Array.from(selectie,familie).sort(),verwacht,b.id+'/'+niv);
     assert(selectie.every(q=>beschikbaar.includes(q)),b.id+' geeft originele vraagmetadata door');
   }
 });
