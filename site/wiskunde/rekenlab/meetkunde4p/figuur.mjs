@@ -160,10 +160,26 @@ export function tekenFiguur(panel, { draai = panel.draai ?? 0, spiegel = panel.s
 
   // Probeer eerst de positie naast het lijnstuk. Houd uitwijkende labels herkenbaar met een hulplijn.
   function plaatsTekst(waarde, posities, klasse, anker) {
-    const half = waarde.length * 4.8;
+    const half = Math.max(6.5, waarde.length * 5.2);
     const past = ([x, y]) => x - half > 3 && x + half < breedte - 3 && y > 12 && y < hoogte - 12
       && etiketten.every(ander => Math.abs(x - ander.x) > half + ander.half + 2 || Math.abs(y - ander.y) > 21);
-    const plaats = posities.find(past) ?? posities[0];
+    let plaats = posities.find(past);
+    if (!plaats) {
+      // Zoek bij volle tekeningen de dichtstbijzijnde vrije plek. De hulplijn
+      // blijft naar de zijde of hoek wijzen als het label moet uitwijken.
+      const [x0, y0] = posities[0];
+      let kleinsteAfstand = Infinity;
+      for (let y = 14; y < hoogte - 12; y += 10) {
+        for (let x = half + 4; x + half < breedte - 3; x += 10) {
+          const afstand = (x - x0) ** 2 + (y - y0) ** 2;
+          if (afstand < kleinsteAfstand && past([x, y])) {
+            kleinsteAfstand = afstand;
+            plaats = [x, y];
+          }
+        }
+      }
+      plaats ??= posities[0];
+    }
     const [x, y] = plaats;
     etiketten.push({ x, y, half });
     if (anker && plaats !== posities[0]) hulplijnen.push(lijn([anker, plaats], 'hulplijn'));

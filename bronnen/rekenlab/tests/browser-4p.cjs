@@ -40,11 +40,11 @@ module.exports = async function round4p({ browser, base, engine }) {
       await page.locator('#module').selectOption('M');
       for (const id of geometryIds) assert.equal(await page.locator(`#skill option[value="${id}"]`).count(), 1);
       const cases = [
-        ['rk.m.011', 4, 'vorm-a'], ['rk.m.012', 3, 'vorm-a'],
+        ['rk.m.011', 4, 'vorm-a', 5], ['rk.m.012', 3, 'vorm-a'],
         ['rk.m.026', 2, 'vorm-a'], ['rk.m.026', 4, 'vorm-b']
       ];
-      for (const [id, tier, variant] of cases) {
-        const q = await fixture(id, tier, variant);
+      for (const [id, tier, variant, seed] of cases) {
+        const q = await fixture(id, tier, variant, seed);
         const answers = answerFor(q);
         assert.equal(await geometry.locator('svg').count(), q.data.geometry.panels.length);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
