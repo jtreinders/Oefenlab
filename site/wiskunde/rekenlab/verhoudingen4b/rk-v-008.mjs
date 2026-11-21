@@ -44,9 +44,10 @@ export const scaleSkill={
 
 export function makeScaleTask(tier,variant,random){
  const [n,d]=[[1,2],[2,3],[3,5],[3,4],[4,7]][tier-1];
- // Bij de deelfoutopgaven moeten delen en vermenigvuldigen verschillende
- // uitkomsten hebben. Gelijk blijven wordt in beide lagere tiers bevraagd.
- const direction=random(0,variant==='toepassen'&&tier>=4?1:2);
+ const backward=variant==='bepalen'&&(tier===3||tier===5);
+ // De deelfout en de terugrichting moeten te onderscheiden zijn van de heenrichting.
+ const allowEqual=variant==='toepassen'?tier<4:!backward;
+ const direction=random(0,allowEqual?2:1);
  const factor=direction===0?rational(n,d):direction===1?rational(d,n):rational(1);
  const base=random(3,18);
  const begin=tier<=3?rational(base*(direction===1?n:d)):tier===4?rational(2*base+1,2):rational(3*base+1,3);
@@ -91,7 +92,7 @@ export function makeScaleTask(tier,variant,random){
   };
  }
 
- const backward=tier===3||tier===5,askDifference=tier===2||tier===4;
+ const askDifference=tier===2||tier===4;
  const forwardField={id:'factor',label:'Factor van begin naar eind',value:f,
   feedback:'Deel eind door begin. Het verschil eind min begin heeft een eenheid en is geen schaalfactor.'};
  const reverseField={id:'inverse',label:'Factor van eind terug naar begin',value:text(inverse),

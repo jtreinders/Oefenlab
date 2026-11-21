@@ -102,6 +102,10 @@ for(const skillId of ids)for(const variant of skills[skillId].variants)for(let t
     }
    }else if(variant==='toepassen'){
     signs.add(correct[1]);
+   }else if(tier===3||tier===5){
+    const [n,d]=correct.at(-1).split('/');
+    assert.notEqual(n,d);
+    assert.equal(check(q,[...correct.slice(0,-1),d+'/'+n].join(';')).components.inverse,false);
    }
   }
   assert.ok(contents.size>=4);

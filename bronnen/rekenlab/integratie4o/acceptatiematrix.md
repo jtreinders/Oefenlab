@@ -36,7 +36,8 @@ hoeveelheden in meters of liters.
 
 Een berekende eindwaarde bewijst het toepassen van een gegeven factor. Het
 signaal voor zelfstandig bepalen vereist een ingevulde heenfactor. Het signaal
-voor omkeren vereist een ingevulde terugfactor. Een antwoord uit
+voor omkeren vereist een ingevulde terugfactor. In die opgaven verschillen de
+heen- en terugfactor. Een antwoord uit
 `b.quantity` blijft bewijs voor uitsluitend die vaardigheid.
 
 ## Controle en historische basis
