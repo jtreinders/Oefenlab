@@ -105,11 +105,13 @@ const labelWidths=new Map();
 let center=0, selectedId=null, infoTrigger=null, anchor=null, choosing=null;
 let pending=false, candidates=[], layoutWidth=0, layoutHeight=0;
 
+// De WebP-beeldpilot wordt via importeer-beeldpilot.py geplaatst. Tot die tijd
+// blijft de bestaande SVG per object beschikbaar als veilige terugvaloptie.
 const imageManifest={
- 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)'},
- 'rode-bloedcel':{src:'assets/rode-bloedcel.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematisch model)'},
- 'jupiter':{src:'assets/jupiter.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)'},
- 'voetbal':{src:'assets/voetbal.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)'}
+ 'aarde':{src:'assets/aarde.webp',fallback:'assets/aarde.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (illustratie, geen satellietfoto)'},
+ 'rode-bloedcel':{src:'assets/rode-bloedcel.webp',fallback:'assets/rode-bloedcel.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (medische illustratie)'},
+ 'jupiter':{src:'assets/jupiter.webp',fallback:'assets/jupiter.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (illustratie, geen NASA-opname)'},
+ 'voetbal':{src:'assets/voetbal.webp',fallback:'assets/voetbal.svg',license:'AI-gegenereerd proefbeeld',credit:'Oefenlab / OpenAI (illustratie)'}
 };
 
 for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
@@ -140,9 +142,17 @@ function imageFor(o){
  let entry=imageCache.get(o.id);
  if(!entry){
    const img=new Image();
-   entry={img,state:'loading'};
+   entry={img,state:'loading',fallbackUsed:false};
    img.onload=()=>{entry.state='ready';render();};
-   img.onerror=()=>{entry.state='error';render();};
+   img.onerror=()=>{
+     if(!entry.fallbackUsed&&asset.fallback){
+       entry.fallbackUsed=true;
+       img.src=asset.fallback;
+       return;
+     }
+     entry.state='error';
+     render();
+   };
    img.src=asset.src;
  }
  // Map-volgorde geeft het minst recent gebruikte beeld als eerste.
