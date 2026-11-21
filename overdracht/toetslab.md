@@ -1,5 +1,11 @@
 # Overdracht: Toetslab
 
+## Reactielab voor vmbo-TL 3–4 (#646, fase 2)
+
+**Reacties en reactievergelijkingen** bevat 100 vaste vragen over acht
+leerdoelen. Leerjaar 3 biedt 67 vragen en leerjaar 4 alle 100. Zie
+[leerdoelen, antwoordmodellen en controles](toetslab-reactielab.md).
+
 ## Massalab voor vmbo-TL 3–4 (#646, fase 1)
 
 De bank **Massa en chemisch rekenen** bevat 105 vaste vragen over zeven
