@@ -65,8 +65,8 @@ export function make(tier, variant, random) {
     content = values;
   } else if (reason && (tier === 2 || tier === 4)) {
     const known = tier === 2 ? [0, base, base + 4] : [base - 1, base + 2, base + 3, base + 5];
-    const average = base + 2;
     const count = known.length + 1;
+    const average = Math.ceil((sum(known) + base) / count) + random(0, 3);
     const needed = average * count;
     const missing = needed - sum(known);
     const report = shuffle([...known, '?'], random);
@@ -135,20 +135,24 @@ export function make(tier, variant, random) {
     const groups = shuffle([[left, leftMean], [right, rightMean]], random);
     visuals.push(table('Opruimactie', ['Groep', 'Leerlingen', 'Gemiddeld aantal zakken per leerling', 'Aantal begeleiders'],
       groups.map(([count, average], i) => [i === 0 ? 'A' : 'B', count, average, random(1, 3)])));
-    prompt = 'Beide groepen ruimen samen op. Bereken het gemiddelde aantal zakken per leerling over beide groepen. Kies een uitleg bij je berekening.';
+    prompt = 'Beide groepen ruimen samen op. Bereken het gemiddelde aantal zakken per leerling over beide groepen. Geef aan waarom één groep zwaarder meetelt. Wat kun je zeggen over de aantallen per leerling?';
     const total = left * leftMean + right * rightMean;
     stats(total, left + right);
     fields.push(field('uitleg', 'Waarom telt één groep zwaarder mee?', 'groter',
       'Iedere leerling telt eenmaal mee. De groep met meer leerlingen levert daardoor meer waarden aan het gemiddelde.', 'choice',
       [['groter', 'Die groep heeft meer leerlingen.'], ['hoger', 'Een hoger groepsgemiddelde krijgt altijd meer gewicht.'],
         ['gelijk', 'Beide groepen tellen altijd even zwaar mee.']]));
+    fields.push(field('conclusie', 'Aantallen per leerling', 'onbekend',
+      'Een gemiddelde laat zien hoeveel ieder zou hebben bij een gelijke verdeling. De werkelijke aantallen per leerling kunnen verschillen.', 'choice',
+      shuffle([['gelijk', 'Iedere leerling haalde precies het gemiddelde van de eigen groep.'],
+        ['onbekend', 'De groepsgemiddelden geven de afzonderlijke aantallen per leerling niet.']], random)));
     signals.push('interpreteren', 'wegen', 'selecteren');
     hints = [
       'Gebruik het aantal leerlingen per groep en hun gemiddelde. Laat de begeleiders buiten de berekening.',
       'Bereken voor elke groep het totale aantal zakken. Vermenigvuldig het aantal leerlingen met het groepsgemiddelde.',
       'Tel de zakken en de leerlingen uit beide groepen op. Deel het totale aantal zakken door het totale aantal leerlingen.',
     ];
-    explanation = `Samen zijn er ${left + right} leerlingen en ${total} zakken. Het gemiddelde is ${mean(total, left + right)}. De grootste groep telt zwaarder mee omdat daar meer leerlingen zijn.`;
+    explanation = `Samen zijn er ${left + right} leerlingen en ${total} zakken. Het gemiddelde is ${mean(total, left + right)}. De grootste groep telt zwaarder mee omdat daar meer leerlingen zijn. De afzonderlijke aantallen per leerling zijn onbekend.`;
     content = [left, leftMean, right, rightMean];
   }
   return {

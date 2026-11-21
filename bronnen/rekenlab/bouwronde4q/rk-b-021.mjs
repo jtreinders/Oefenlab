@@ -127,7 +127,7 @@ export function make(tier, variant, random) {
   return {
     prompt, visuals, fields, hints, explanation, signals,
     instruction: makeBars
-      ? 'Tik op de hoogte of vul de hoogte in bij de juiste kleur. Met de pijltjestoetsen kun je een ingevulde hoogte aanpassen.'
+      ? 'Tik op een roosterlijn of vul de hoogte in bij de juiste kleur. Met de pijltjestoetsen kun je een ingevulde hoogte aanpassen.'
       : 'Vul de gevraagde hele getallen in en kies waar nodig een optie.',
     content: [step, labels.map((label, i) => [label, heights[i]]).sort(), tier === 5 && !makeBars ? visuals[0].ticks : tier === 4 && !makeBars ? visuals[0].min : null, nextCount],
   };

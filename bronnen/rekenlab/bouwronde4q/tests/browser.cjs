@@ -122,12 +122,27 @@ async function checkInteraction(page) {
   assert.equal(await page.evaluate(() => current.component.answer()), ';');
   assert.equal(await svg.locator('.statistics-zero').count(), 0);
 
+  // Een tap net naast een roosterlijn op een schaal met stap 25 houdt die exacte waarde.
+  await page.goto(base + '/?skill=rk.b.021&tier=5&form=maken');
+  const coarse = page.locator('[data-bar-field="staaf0"]');
+  const targetPoint = await coarse.evaluate(rect => {
+    const point = new DOMPoint(Number(rect.getAttribute('x')) + Number(rect.getAttribute('width')) / 2, 94)
+      .matrixTransform(rect.ownerSVGElement.getScreenCTM());
+    return {x: point.x, y: point.y};
+  });
+  await page.touchscreen.tap(targetPoint.x, targetPoint.y);
+  assert.equal(await bar('staaf0').inputValue(), '100');
+
   await page.goto(base + '/?skill=rk.b.020&tier=3&form=omrekenen');
   const half = page.getByRole('button', {name: 'Half symbool markeren'}).first();
   await half.focus();
   await page.keyboard.press('Space');
   assert.equal(await half.getAttribute('aria-pressed'), 'true');
   assert.equal(await page.getByText('Half symbool = 2 broodjes').count(), 1);
+  assert.equal(await half.locator('svg svg').getAttribute('width'), '12');
+  const whole = page.getByRole('button', {name: 'Heel symbool markeren'}).first();
+  assert.equal(await half.locator('path').first().getAttribute('d'),
+    await whole.locator('path').first().getAttribute('d'));
   await page.reload();
   assert.equal(await half.getAttribute('aria-pressed'), 'true');
 

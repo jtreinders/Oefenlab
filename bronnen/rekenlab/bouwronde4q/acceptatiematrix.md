@@ -43,4 +43,4 @@ benoemt een grensgeval of het beslissende inhoudelijke onderscheid.
 | 2 | Bereken som, aantal en gemiddelde met een gemeten 0. | Bereken benodigde som en ontbrekende dagwaarde. | Een gemeten 0 telt mee en de ontbrekende dag hoort bij het gegeven gemiddelde. |
 | 3 | Weeg een frequentietabel en geef som, aantal en gemiddelde. | Bereken voor en na een uitschieter en duid de richting. | Het aantal waarnemingen verschilt van het aantal rijen. |
 | 4 | Selecteer geldige metingen en bereken hun gemiddelde. | Leid een ontbrekende dag af met alleen week 1. | Informatie buiten selectie of periode verandert de berekening niet. |
-| 5 | Weeg de aantallen leerlingen na school, inclusief een rij met frequentie 0. | Combineer groepsgemiddelden van groepen met verschillende omvang en duid het gewicht. | Gewicht volgt uit het aantal leerlingen per groep. |
+| 5 | Weeg de aantallen leerlingen na school, inclusief een rij met frequentie 0. | Combineer groepsgemiddelden van groepen met verschillende omvang. Duid het gewicht en de grens van de conclusie. | Gewicht volgt uit het aantal leerlingen per groep. De afzonderlijke aantallen per leerling blijven onbekend. |

@@ -42,13 +42,13 @@ en de [G2-overdracht](../g2-kalibratie.md) maken de volgende aansluiting zichtba
   afgeschermde lokale opslag.
 - De staafeditor maakt een expliciete keuze voor 0 zichtbaar. Een leeg of
   ongeldig veld laat die staaf leeg. Aanraken of klikken past de staaf aan
-  vanuit de zichtbare SVG-coördinaten. Het invoerveld biedt exacte invoer en
+  op de dichtstbijzijnde roosterlijn, ook bij een afwijkende schaal. Het invoerveld biedt exacte invoer en
   bediening met de pijltjestoetsen. De tekstweergave beschrijft het rooster
   en de posities van de staven.
 - De data-as gebruikt een lineaire transformatie van `min` en `max`. De
   aangeleverde labels staan elk op één gelijke roosterafstand. De opgaven
   over schaallabels veranderen bewust het label op één positie. De beelddiagrammen
-  gebruiken halve eenheden als gehele telling zodat de legenda exact blijft.
+  gebruiken halve eenheden als gehele telling en tonen precies de helft van hetzelfde symbool.
   Gemiddelden gebruiken de bestaande rationale rekenkern.
 
 ## Acceptatiematrix en bewijsgrenzen

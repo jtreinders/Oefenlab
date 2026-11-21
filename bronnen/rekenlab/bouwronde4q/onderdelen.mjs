@@ -4,9 +4,12 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 const numberText = value => String(value).replace('.', ',');
+const symbolShape = `
+  <path d="M2 13 C2 1 22 1 22 13 V17 Q22 20 19 20 H5 Q2 20 2 17 Z"/>
+  <path class="statistics-symbol-mark" d="M6 11 L9 8 M15 11 L18 8"/>`;
+
 const symbol = (half = false) => `<svg class="statistics-symbol" viewBox="0 0 24 24" aria-hidden="true">
-  <path d="${half ? 'M12 4 C6 4 2 7 2 13 L2 17 Q2 20 5 20 H12 Z' : 'M2 13 C2 1 22 1 22 13 V17 Q22 20 19 20 H5 Q2 20 2 17 Z'}"/>
-  <path class="statistics-symbol-mark" d="${half ? 'M6 11 L9 8' : 'M6 11 L9 8 M14 11 L17 8'}"/>
+  ${half ? `<svg width="12" height="24" overflow="hidden">${symbolShape}</svg>` : symbolShape}
 </svg>`;
 
 function symbols(halves) {
@@ -188,9 +191,10 @@ export function mountStatistics(visualRoot, inputRoot, data, {
       const matrix = svg.getScreenCTM();
       if (!matrix) return;
       const {y} = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-      const {min, max} = data.visuals[barCharts.get(id)];
+      const {min, max, step} = data.visuals[barCharts.get(id)];
       const fraction = Math.min(1, Math.max(0, (BASE - y) / (BASE - TOP)));
-      const value = String(Math.round(min + fraction * (max - min)));
+      const interval = Math.round(fraction * ((max - min) / step));
+      const value = String(min + interval * step);
       controls.get(id).value = value;
       updateBar(id, value);
       onDraft(draft);

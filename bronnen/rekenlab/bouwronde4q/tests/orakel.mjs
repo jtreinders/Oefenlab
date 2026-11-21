@@ -99,7 +99,7 @@ function averages({data, prompt}, tier, variant) {
       return {oud: meanParts(before).gemiddelde, nieuw: meanParts(after).gemiddelde,
         richting: direction === 1 ? 'stijgt' : direction === -1 ? 'daalt' : 'gelijk'};
     }
-    case 5: return {...meanParts(report.rows.flatMap(([, count, mean]) => Array(count).fill(mean))), uitleg: 'groter'};
+    case 5: return {...meanParts(report.rows.flatMap(([, count, mean]) => Array(count).fill(mean))), uitleg: 'groter', conclusie: 'onbekend'};
     default: throw Error('Onbekende tier');
   }
 }
