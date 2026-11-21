@@ -1,0 +1,840 @@
+{
+  "schema": 1,
+  "areas": {
+    "NLD": "Nederland",
+    "EUU": "EU-27",
+    "WLD": "Wereld"
+  },
+  "categories": {
+    "population": "Bevolking",
+    "economy": "Economie en overheid",
+    "environment": "Milieu en energie",
+    "society": "Gezondheid en maatschappij"
+  },
+  "sources": {
+    "population": {
+      "provider": "wdi",
+      "code": "SP.POP.TOTL",
+      "organization": "Wereldbank WDI · VN en nationale bureaus voor statistiek",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 15000000000.0
+    },
+    "birth-rate": {
+      "provider": "wdi",
+      "code": "SP.DYN.CBRT.IN",
+      "organization": "Wereldbank WDI · VN en nationale bureaus voor statistiek",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "death-rate": {
+      "provider": "wdi",
+      "code": "SP.DYN.CDRT.IN",
+      "organization": "Wereldbank WDI · VN en nationale bureaus voor statistiek",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.CDRT.IN",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "age65": {
+      "provider": "wdi",
+      "code": "SP.POP.65UP.TO.ZS",
+      "organization": "Wereldbank WDI · VN World Population Prospects",
+      "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "health": {
+      "provider": "wdi",
+      "code": "SH.XPD.GHED.GD.ZS",
+      "organization": "WHO Global Health Expenditure Database · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SH.XPD.GHED.GD.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "education": {
+      "provider": "wdi",
+      "code": "SE.XPD.TOTL.GD.ZS",
+      "organization": "UNESCO Institute for Statistics · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "defence": {
+      "provider": "wdi",
+      "code": "MS.MIL.XPND.GD.ZS",
+      "organization": "SIPRI Military Expenditure Database · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "co2": {
+      "provider": "wdi",
+      "code": "EN.GHG.CO2.MT.CE.AR5",
+      "organization": "Europese Commissie JRC (EDGAR) en IEA · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.MT.CE.AR5",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100000.0
+    },
+    "co2-per": {
+      "provider": "wdi",
+      "code": "EN.GHG.CO2.PC.CE.AR5",
+      "organization": "Europese Commissie JRC (EDGAR) en IEA · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "energy": {
+      "provider": "wdi",
+      "code": "EG.USE.PCAP.KG.OE",
+      "organization": "IEA Energy Statistics Data Browser · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/EG.USE.PCAP.KG.OE",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100000.0
+    },
+    "renewable": {
+      "provider": "wdi",
+      "code": "EG.FEC.RNEW.ZS",
+      "organization": "Tracking SDG 7 partners (waaronder IEA en VN) · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "water": {
+      "provider": "wdi",
+      "code": "ER.H2O.FWTL.K3",
+      "organization": "FAO AQUASTAT · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/ER.H2O.FWTL.K3",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 10000.0
+    },
+    "traffic-rate": {
+      "provider": "wdi",
+      "code": "SH.STA.TRAF.P5",
+      "organization": "WHO Global Health Observatory · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "child-deaths": {
+      "provider": "wdi",
+      "code": "SH.DTH.MORT",
+      "organization": "UN Inter-agency Group for Child Mortality Estimation · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SH.DTH.MORT",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 30000000.0
+    },
+    "child-mortality": {
+      "provider": "wdi",
+      "code": "SH.DYN.MORT",
+      "organization": "UN Inter-agency Group for Child Mortality Estimation · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SH.DYN.MORT",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 1000
+    },
+    "internet": {
+      "provider": "wdi",
+      "code": "IT.NET.USER.ZS",
+      "organization": "Internationale Telecommunicatie-unie (ITU) · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "undernourishment": {
+      "provider": "wdi",
+      "code": "SN.ITK.DEFC.ZS",
+      "organization": "FAO · via Wereldbank WDI",
+      "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS",
+      "terms": "CC BY 4.0, behoudens de bronuitzonderingen in de gebruiksvoorwaarden van Wereldbank Open Data.",
+      "licenseUrl": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+      "max": 100
+    },
+    "immigration": {
+      "provider": "eurostat",
+      "code": "migr_imm8",
+      "organization": "Eurostat · nationale statistiekbureaus",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_imm8/default/table?lang=en",
+      "terms": "Hergebruik met bronvermelding volgens de Eurostat-voorwaarden.",
+      "licenseUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+      "max": 2000000.0
+    },
+    "emigration": {
+      "provider": "eurostat",
+      "code": "migr_emi2",
+      "organization": "Eurostat · nationale statistiekbureaus",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/migr_emi2/default/table?lang=en",
+      "terms": "Hergebruik met bronvermelding volgens de Eurostat-voorwaarden.",
+      "licenseUrl": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+      "max": 2000000.0
+    },
+    "obesity": {
+      "provider": "who",
+      "code": "NCD_BMI_30A",
+      "organization": "WHO Global Health Observatory",
+      "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/prevalence-of-obesity-among-adults-bmi--30-(age-standardized-estimate)-(-)",
+      "terms": "WHO Data Policy, inclusief bronvermelding en de voorwaarden voor hergebruik.",
+      "licenseUrl": "https://www.who.int/about/policies/publishing/data-policy",
+      "max": 100
+    },
+    "forest": {
+      "provider": "owid",
+      "code": "tree-cover-loss",
+      "organization": "Global Forest Watch (WRI, Google DeepMind, UMD GLAD) · bewerkt door Our World in Data",
+      "url": "https://ourworldindata.org/grapher/tree-cover-loss",
+      "terms": "CC BY 4.0 met bronvermelding. Voor reeksen van derden gelden de voorwaarden van de oorspronkelijke bron.",
+      "licenseUrl": "https://datasets.wri.org/datasets/dominant-drivers-of-tree-cover-loss-at-1km-v1-2",
+      "max": 100000000.0
+    },
+    "solar": {
+      "provider": "reference",
+      "code": "earthfact",
+      "organization": "NASA NSSDC",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "terms": "Publieke NASA-informatie met bronvermelding. NASA-hergebruikrichtlijnen gelden.",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "max": 1000000.0
+    },
+    "cars": {
+      "provider": "manual",
+      "code": "Passenger-Cars-2024",
+      "organization": "International Organization of Motor Vehicle Manufacturers (OICA)",
+      "url": "https://oica.net/wp-content/uploads/2025/10/Passenger-Cars-2024.pdf",
+      "terms": "Vrij voor niet-commercieel gebruik met bronvermelding. Voor commercieel gebruik gelden aanvullende voorwaarden.",
+      "licenseUrl": "https://oica.net/faq/",
+      "max": 200000000.0
+    },
+    "books": {
+      "provider": "manual",
+      "code": "makersmonitor-2023",
+      "organization": "Cultuurmonitor (Boekmanstichting), op basis van KVB Boekwerk",
+      "url": "https://www.cultuurmonitor.nl/domein/letteren/",
+      "terms": "Losse feitelijke telling, met bronvermelding. Voor de publicatie gelden de voorwaarden van Cultuurmonitor.",
+      "licenseUrl": "https://www.cultuurmonitor.nl/",
+      "max": 1000000.0
+    }
+  },
+  "indicators": [
+    {
+      "code": "population",
+      "name": "Totale bevolking",
+      "category": "population",
+      "kind": "voorraad",
+      "definition": "Het aantal inwoners volgens de bevolkingsdefinitie van de Wereldbank, rond het midden van het jaar.",
+      "lesson": "Een bevolking op een peildatum is een voorraad. Geboorten in een jaar vormen een stroom.",
+      "views": {
+        "absolute": {
+          "unit": "inwoners",
+          "series": [
+            "population"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "De stand kan op een telling, register of bevolkingsschatting berusten. Nationale januari-standen kunnen afwijken.",
+      "period": "midden van het jaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "births",
+      "name": "Geboorten",
+      "category": "population",
+      "kind": "stroom",
+      "definition": "Het geschatte aantal levendgeborenen.",
+      "lesson": "Dit is één van de vier stromen die de bevolkingsomvang veranderen.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "birth-rate",
+            "population"
+          ],
+          "calculation": "perThousand",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "per 1.000 inwoners",
+          "series": [
+            "birth-rate"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Jaarcijfer: geboorten- of sterftecijfer per 1.000 × bevolking van hetzelfde jaar ÷ 1.000.",
+      "uncertainty": "De bronratio is afgerond en vaak zelf geschat. De verdeling over het lopende jaar veronderstelt een gelijkmatig tempo. Seizoens- en trendverschillen zijn mogelijk.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true,
+      "counter": "annual"
+    },
+    {
+      "code": "deaths",
+      "name": "Sterfgevallen",
+      "category": "population",
+      "kind": "stroom",
+      "definition": "Het geschatte aantal overleden inwoners.",
+      "lesson": "Sterfte hangt ook samen met de leeftijdsopbouw van een bevolking.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "death-rate",
+            "population"
+          ],
+          "calculation": "perThousand",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "per 1.000 inwoners",
+          "series": [
+            "death-rate"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Jaarcijfer: geboorten- of sterftecijfer per 1.000 × bevolking van hetzelfde jaar ÷ 1.000.",
+      "uncertainty": "De bronratio is afgerond en vaak zelf geschat. De verdeling over het lopende jaar veronderstelt een gelijkmatig tempo. Seizoens- en trendverschillen zijn mogelijk.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true,
+      "counter": "annual"
+    },
+    {
+      "code": "immigration",
+      "name": "Immigratie",
+      "category": "population",
+      "kind": "stroom",
+      "definition": "Mensen die vanuit het buitenland hun gewone woonplaats naar Nederland verplaatsen. Het verblijf duurt naar verwachting minstens twaalf maanden.",
+      "lesson": "Immigratie is een instroom. Voor het saldo heb je ook de uitstroom nodig.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "immigration"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Een gelijkmatig jaartempo is een vereenvoudiging. Registercorrecties, seizoenen en wijzigingen in migratie kunnen de uitkomst beïnvloeden.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true,
+      "counter": "annual",
+      "missing": {
+        "EUU": "Migratie tussen EU-lidstaten hoort bij nationale stromen, maar overschrijdt de EU-buitengrens niet. Voor de EU-27 gebruiken we hier geen opgetelde nationale stromen.",
+        "WLD": "Voor de wereld als geheel is deze grensoverschrijdende instroom of uitstroom geen zinvolle gebiedsmaat."
+      }
+    },
+    {
+      "code": "emigration",
+      "name": "Emigratie",
+      "category": "population",
+      "kind": "stroom",
+      "definition": "Mensen die vanuit Nederland hun gewone woonplaats naar het buitenland verplaatsen. Het verblijf duurt naar verwachting minstens twaalf maanden.",
+      "lesson": "Emigratie is een uitstroom. Een emigrant kan in een ander land als immigrant meetellen.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "emigration"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Een gelijkmatig jaartempo is een vereenvoudiging. Registercorrecties, seizoenen en wijzigingen in migratie kunnen de uitkomst beïnvloeden.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true,
+      "counter": "annual",
+      "missing": {
+        "EUU": "Migratie tussen EU-lidstaten hoort bij nationale stromen, maar overschrijdt de EU-buitengrens niet. Voor de EU-27 gebruiken we hier geen opgetelde nationale stromen.",
+        "WLD": "Voor de wereld als geheel is deze grensoverschrijdende instroom of uitstroom geen zinvolle gebiedsmaat."
+      }
+    },
+    {
+      "code": "age65",
+      "name": "Inwoners van 65 jaar en ouder",
+      "category": "population",
+      "kind": "percentage",
+      "definition": "Het aandeel inwoners van 65 jaar of ouder in de totale bevolking.",
+      "lesson": "Een stijgend aandeel kan komen door meer ouderen, minder jongeren of allebei.",
+      "views": {
+        "absolute": {
+          "unit": "% van de bevolking",
+          "series": [
+            "age65"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Broncijfers kunnen worden herzien.",
+      "period": "midden van het jaar",
+      "estimate": true,
+      "compare": true
+    },
+    {
+      "code": "health",
+      "name": "Overheidsuitgaven aan gezondheidszorg",
+      "category": "economy",
+      "kind": "geldbedrag als aandeel",
+      "definition": "Binnenlandse overheidsuitgaven aan lopende gezondheidszorg als aandeel van het bruto binnenlands product (bbp).",
+      "lesson": "Het bbp meet de waarde van de productie in een gebied. Het percentage geeft aan welk deel van die waarde deze uitgaven vertegenwoordigen.",
+      "views": {
+        "absolute": {
+          "unit": "% van het bbp",
+          "series": [
+            "health"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Particuliere uitgaven en kapitaaluitgaven vallen buiten deze definitie.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "education",
+      "name": "Overheidsuitgaven aan onderwijs",
+      "category": "economy",
+      "kind": "geldbedrag als aandeel",
+      "definition": "Totale overheidsuitgaven aan onderwijs, inclusief lopende uitgaven, investeringen en overdrachten, als aandeel van het bbp.",
+      "lesson": "Een gelijk aandeel van het bbp kan in twee gebieden verschillen in euro’s per leerling.",
+      "views": {
+        "absolute": {
+          "unit": "% van het bbp",
+          "series": [
+            "education"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Verschillen in inrichting van het onderwijs en dekking van overheden beperken de interpretatie.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "defence",
+      "name": "Defensie-uitgaven",
+      "category": "economy",
+      "kind": "geldbedrag als aandeel",
+      "definition": "Militaire uitgaven volgens de SIPRI-definitie, gedeeld door het bbp.",
+      "lesson": "Een percentage van het bbp vergelijkt de economische omvang van uitgaven. Het geeft geen bedrag of prijsniveau.",
+      "views": {
+        "absolute": {
+          "unit": "% van het bbp",
+          "series": [
+            "defence"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "SIPRI schat bedragen als begrotingen onvolledig zijn. Definities in nationale begrotingen kunnen afwijken.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "cars",
+      "name": "Geproduceerde personenauto’s",
+      "category": "economy",
+      "kind": "stroom",
+      "definition": "Het aantal geproduceerde personenauto’s in de OICA-enquête.",
+      "lesson": "Productie en verkoop zijn verschillende stromen. Een hier gebouwde auto kan elders verkocht worden.",
+      "views": {
+        "absolute": {
+          "unit": "personenauto’s",
+          "series": [
+            "cars"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "OICA meldt ontbrekende cijfers voor sommige fabrikanten, vooral in de recentste kolom. De verandering in de reeks kan dus ook een verschil in dekking zijn.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": false,
+      "missing": {
+        "EUU": "Het OICA-totaal omvat EU-27 én het Verenigd Koninkrijk."
+      }
+    },
+    {
+      "code": "books",
+      "name": "Uitgegeven boektitels",
+      "category": "economy",
+      "kind": "stroom",
+      "definition": "Het aantal nieuwe boektitels van actieve auteurs en vertalers op de Nederlandse boekenmarkt volgens de Makersmonitor, zoals aangehaald in de Cultuurmonitor.",
+      "lesson": "Een boektitel kan in veel exemplaren gedrukt of verkocht worden. Hier telt elke nieuwe titel als één.",
+      "views": {
+        "absolute": {
+          "unit": "nieuwe titels",
+          "series": [
+            "books"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Dit is één Nederlandse momentopname uit de Makersmonitor. Een gelijk afgebakende reeks voor de EU-27 of de wereld ontbreekt.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": false
+    },
+    {
+      "code": "co2",
+      "name": "CO₂-uitstoot",
+      "category": "environment",
+      "kind": "stroom",
+      "definition": "Jaarlijkse uitstoot van koolstofdioxide, exclusief landgebruik, veranderingen in landgebruik en bosbouw.",
+      "lesson": "Uitstoot meet hoeveel CO₂ vrijkomt. Concentratie meet hoeveel CO₂ er in de lucht zit, bijvoorbeeld in ppm.",
+      "views": {
+        "absolute": {
+          "unit": "Mt CO₂",
+          "series": [
+            "co2"
+          ],
+          "calculation": "source",
+          "digits": 1
+        },
+        "relative": {
+          "unit": "ton CO₂ per inwoner",
+          "series": [
+            "co2-per"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "EDGAR schat uitstoot uit activiteit en emissiefactoren. De reeks telt territoriale uitstoot, met een aparte wereldscope voor internationale transportbronnen.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "energy",
+      "name": "Primair energieverbruik",
+      "category": "environment",
+      "kind": "stroom",
+      "definition": "Primair energiegebruik vóór de omzetting naar andere brandstoffen of elektriciteit.",
+      "lesson": "Energie meet een hoeveelheid. Vermogen geeft aan hoeveel energie er per seconde wordt gebruikt.",
+      "views": {
+        "absolute": {
+          "unit": "PJ",
+          "series": [
+            "energy",
+            "population"
+          ],
+          "calculation": "energyTotal",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "GJ per inwoner",
+          "series": [
+            "energy"
+          ],
+          "calculation": "energyPer",
+          "digits": 1
+        }
+      },
+      "method": "Kg olie-equivalent per inwoner × 0,041868 geeft GJ per inwoner. Voor PJ: vermenigvuldig met de bevolking van hetzelfde jaar en deel door 1.000.000.",
+      "uncertainty": "Het totaal is een afleiding uit een gemiddelde per inwoner. Brandstoffen voor internationaal vervoer vallen buiten de IEA-definitie.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "renewable",
+      "name": "Hernieuwbare energie",
+      "category": "environment",
+      "kind": "percentage",
+      "definition": "Energie uit hernieuwbare bronnen als aandeel van het totale finale energieverbruik.",
+      "lesson": "Finaal energieverbruik gaat over wat eindgebruikers gebruiken. Voor het aandeel deel je hernieuwbaar door totaal finaal verbruik × 100.",
+      "views": {
+        "absolute": {
+          "unit": "% van het finale verbruik",
+          "series": [
+            "renewable"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Check het jaar. De zuiver vergelijkbare wereldreeks kan achterlopen op nationale cijfers.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "water",
+      "name": "Zoetwateronttrekking",
+      "category": "environment",
+      "kind": "stroom",
+      "definition": "Het jaarlijkse volume opgepompt of afgetapt zoetwater voor landbouw, industrie en huishoudens.",
+      "lesson": "Een deel van het onttrokken water stroomt terug naar sloten en rivieren. Onttrekking is dus groter dan het deel dat niet terugkeert.",
+      "views": {
+        "absolute": {
+          "unit": "km³ zoetwater",
+          "series": [
+            "water"
+          ],
+          "calculation": "source",
+          "digits": 2
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "AQUASTAT vult ontbrekende of weinig frequente nationale opgaven waar mogelijk aan.",
+      "period": "kalenderjaar",
+      "estimate": false,
+      "compare": true
+    },
+    {
+      "code": "forest",
+      "name": "Verlies van boombedekking",
+      "category": "environment",
+      "kind": "stroom",
+      "definition": "Oppervlak met tijdelijk of blijvend verlies van bomen hoger dan vijf meter. De bron meet dit met satellietbeelden.",
+      "lesson": "Boombedekking kan verdwijnen door kap, brand of storm. Een gekapt productiebos kan later teruggroeien.",
+      "views": {
+        "absolute": {
+          "unit": "hectare",
+          "series": [
+            "forest"
+          ],
+          "calculation": "source",
+          "digits": 0
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "Detectie veranderde tussen 2011 en 2015. Dit kan latere verliezen hoger doen lijken. Het cijfer omvat tijdelijke verliezen en boomplantages.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true
+    },
+    {
+      "code": "solar",
+      "name": "Ontvangen zonne-energie",
+      "category": "environment",
+      "kind": "stroom",
+      "definition": "Geschatte zonne-energie die de aarde sinds 1 januari onderschept aan de bovenkant van de atmosfeer.",
+      "lesson": "Vermenigvuldig vermogen in watt met tijd in seconden voor energie in joule. Eén petajoule (PJ) is 10¹⁵ joule.",
+      "views": {
+        "absolute": {
+          "unit": "PJ",
+          "series": [
+            "solar"
+          ],
+          "calculation": "solar",
+          "digits": 0
+        }
+      },
+      "method": "Het vermogen is 1.361 W/m² × π × (6.371.000 m)². Vermogen × verstreken seconden ÷ 10¹⁵ geeft PJ.",
+      "uncertainty": "Een bol en een constante instraling vereenvoudigen de werkelijkheid. Dit omvat ook straling die weer terug de ruimte in gaat.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": false,
+      "counter": "solar",
+      "missing": {
+        "NLD": "Dit model geldt voor de doorsnede van de hele aarde. Voor Nederland zijn andere metingen en een ander model nodig.",
+        "EUU": "Dit model geldt voor de doorsnede van de hele aarde. Voor de EU-27 zijn andere metingen en een ander model nodig."
+      }
+    },
+    {
+      "code": "traffic",
+      "name": "Verkeersdoden",
+      "category": "society",
+      "kind": "stroom",
+      "definition": "Geschat aantal mensen dat overlijdt door verkeersletsel volgens de WHO-definitie.",
+      "lesson": "Met een cijfer per 100.000 inwoners houd je bij een vergelijking rekening met de bevolkingsomvang.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "traffic-rate",
+            "population"
+          ],
+          "calculation": "perHundredThousand",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "per 100.000 inwoners",
+          "series": [
+            "traffic-rate"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "WHO-verkeerssterfte per 100.000 × bevolking van hetzelfde jaar ÷ 100.000.",
+      "uncertainty": "De WHO maakt modelramingen bij onderregistratie of afwijkende definities. De gekozen internationale reeks loopt achter op nationale tellingen.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true
+    },
+    {
+      "code": "child-mortality",
+      "name": "Kindersterfte onder vijf jaar",
+      "category": "society",
+      "kind": "stroom",
+      "definition": "Aantal kinderen dat vóór de vijfde verjaardag overlijdt. De relatieve maat is de geschatte kans per 1.000 levendgeborenen om vóór die leeftijd te overlijden.",
+      "lesson": "Bij gelijk risico kunnen in een groter gebied meer kinderen overlijden. Vergelijk daarvoor de kans per 1.000 geboorten.",
+      "views": {
+        "absolute": {
+          "unit": "kinderen",
+          "series": [
+            "child-deaths"
+          ],
+          "calculation": "source",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "per 1.000 levendgeborenen",
+          "series": [
+            "child-mortality"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "UN IGME combineert bronnen met een statistisch model. De uitkomst heeft een onzekerheidsmarge.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true
+    },
+    {
+      "code": "obesity",
+      "name": "Volwassenen met obesitas",
+      "category": "society",
+      "kind": "percentage",
+      "definition": "Het naar leeftijd gestandaardiseerde aandeel volwassenen vanaf 18 jaar met een BMI van minstens 30 kg/m².",
+      "lesson": "Leeftijdsstandaardisatie helpt gebieden te vergelijken alsof ze dezelfde leeftijdsopbouw hebben.",
+      "views": {
+        "absolute": {
+          "unit": "% van de volwassenen",
+          "series": [
+            "obesity"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Rechtstreeks overgenomen uit de bronreeks.",
+      "uncertainty": "WHO-modelraming. De werkelijke leeftijdsopbouw van een gebied kan afwijken van de standaardbevolking.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true,
+      "missing": {
+        "EUU": "De WHO-regio Europa is ruimer dan de EU-27. Er is hier geen geharmoniseerde EU-27-waarde."
+      }
+    },
+    {
+      "code": "internet",
+      "name": "Internetgebruikers",
+      "category": "society",
+      "kind": "voorraad",
+      "definition": "Mensen die in de afgelopen drie maanden internet hebben gebruikt, op elke locatie en elk apparaat.",
+      "lesson": "Een groot gebied kan meer internetgebruikers tellen, ook als zijn gebruikspercentage lager is.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "internet",
+            "population"
+          ],
+          "calculation": "percent",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "% van de bevolking",
+          "series": [
+            "internet"
+          ],
+          "calculation": "source",
+          "digits": 1
+        }
+      },
+      "method": "Aantal: aandeel internetgebruikers × bevolking van hetzelfde jaar ÷ 100.",
+      "uncertainty": "Enquêtes en modelramingen verschillen in dekking. Het omgerekende aantal is afgerond.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true,
+      "missing": {
+        "EUU": "De beschikbare Eurostat-reeks voor 16- tot 74-jarigen heeft een andere noemer dan deze ITU-reeks."
+      }
+    },
+    {
+      "code": "undernourishment",
+      "name": "Mensen met ondervoeding",
+      "category": "society",
+      "kind": "voorraad",
+      "definition": "Geschat aantal inwoners dat gewoonlijk te weinig voedingsenergie binnenkrijgt om gezond en actief te leven.",
+      "lesson": "Chronische ondervoeding gaat over een aanhoudend gebrek aan voedingsenergie. Dat verschilt van tijdelijke voedselonzekerheid.",
+      "views": {
+        "absolute": {
+          "unit": "personen",
+          "series": [
+            "undernourishment",
+            "population"
+          ],
+          "calculation": "percentAboveThreshold",
+          "digits": 0
+        },
+        "relative": {
+          "unit": "% van de bevolking",
+          "series": [
+            "undernourishment"
+          ],
+          "calculation": "aboveThreshold",
+          "digits": 1
+        }
+      },
+      "method": "Aandeel met chronische ondervoeding × bevolking van hetzelfde jaar ÷ 100. De publicatiecode 2,5 staat voor minder dan 2,5%; daaruit berekenen we geen puntwaarde.",
+      "uncertainty": "Dit is een statistische raming, gebaseerd op onder meer beschikbaar voedsel en verdeling van consumptie. Herzieningen komen voor.",
+      "period": "kalenderjaar",
+      "estimate": true,
+      "compare": true,
+      "missing": {
+        "NLD": "De laatste bronwaarde meldt minder dan 2,5%. Daaruit volgt geen exact aantal. Historische puntwaarden staan waar mogelijk in de grafiek.",
+        "EUU": "De laatste bronwaarde meldt minder dan 2,5%. Daaruit volgt geen exact aantal. Historische puntwaarden staan waar mogelijk in de grafiek."
+      }
+    }
+  ]
+}

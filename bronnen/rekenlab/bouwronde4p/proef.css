@@ -1,0 +1,85 @@
+.ol-wrap { max-width: 1160px; gap: .75rem; }
+h1 { margin-bottom: 0; }
+.subtitel { color: var(--ol-soft); margin: 0 0 1.2rem; }
+.instellingen, .knoppen, .figuurknoppen, .selectiekeuzen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem .8rem;
+}
+.instellingen { margin-bottom: 1rem; }
+.instellingen input { width: 8rem; }
+.opgave { padding: clamp(.8rem, 2.3vw, 1.6rem); gap: .7rem; }
+.opgave h2, #vraag, #definitie { margin: 0; }
+.opgave-inhoud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 1.4rem; }
+.opgave-inhoud:has(#figuren.meerdere) { grid-template-columns: minmax(0, 1fr); }
+.opgave-inhoud > * { min-width: 0; }
+#figuren { display: grid; gap: .6rem; }
+#figuren.meerdere { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+figure { min-width: 0; margin: 0; border: 1px solid var(--ol-line); border-radius: .65rem; padding: .4rem; }
+figure:has(.gekozen) { outline: 2px solid var(--vak); outline-offset: -2px; }
+figcaption { font-weight: 700; padding: .3rem .55rem 0; }
+figcaption .gekozen { margin-inline-start: .5rem; }
+figure svg { display: block; width: 100%; max-width: 410px; margin-inline: auto; }
+figure details, .schaalnoot { margin: .2rem .55rem; }
+figure details ul { padding-inline-start: 1.3rem; margin: .25rem 0 .65rem; overflow-wrap: anywhere; }
+summary { cursor: pointer; align-content: center; min-height: 44px; }
+svg .vlak { fill: var(--vak-soft); }
+svg .zijde, svg .binnenlijn, svg .roosterlijn, svg .hoekboog { stroke: var(--ol-ink); vector-effect: non-scaling-stroke; }
+svg .zijde, svg .binnenlijn { stroke-width: 2px; stroke-linecap: round; }
+svg .binnenlijn { stroke-dasharray: 5 4; }
+svg .roosterlijn { stroke-width: 1px; opacity: .65; }
+svg .hoekboog { stroke-width: 1.8px; fill: none; }
+svg text {
+  fill: var(--ol-ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 17px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+svg .geselecteerd { stroke: var(--vak); stroke-width: 4px; stroke-dasharray: 9 3; }
+svg .actief { fill: var(--vak); text-decoration: underline; }
+svg .raakvlak { stroke: transparent; stroke-width: 26px; vector-effect: non-scaling-stroke; cursor: pointer; }
+label:not(.optie) { display: grid; gap: .2rem; }
+input:not([type="checkbox"]), select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .32rem .5rem;
+  font: inherit;
+  color: var(--ol-ink);
+  background: white;
+  border: 1px solid var(--ol-input-line);
+  border-radius: .4rem;
+}
+:root { --ol-input-line: #64748b; }
+:where(button, input, select, summary):focus-visible { outline: 3px solid var(--vak); outline-offset: 2px; }
+#velden { display: grid; gap: .7rem; }
+#velden input[inputmode] { width: 10rem; }
+#velden select { width: max-content; max-width: 100%; }
+fieldset { min-width: 0; margin: 0; padding: .35rem .6rem .6rem; border: 1px solid var(--ol-line); border-radius: .5rem; }
+legend { padding: 0 .25rem; }
+.optie { display: flex; gap: .4rem; align-items: center; min-height: 44px; padding: 0 .45rem; cursor: pointer; }
+.optie input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--vak); }
+.optie:has(input:checked) { outline: 2px solid var(--vak); border-radius: .3rem; }
+.knoppen, #gereedschap > * { margin-top: .9rem; }
+#hints:empty, .feedback:empty { display: none; }
+#hints { padding: .6rem .6rem .6rem 2rem; background: #fff6d9; border-radius: .5rem; }
+.feedback { margin-top: .9rem; padding: .65rem; border: 1px solid currentColor; border-radius: .5rem; color: var(--ol-bad); }
+.feedback.goed { color: var(--ol-good); }
+.feedback ul { margin-block: .25rem 0; padding-left: 1.25rem; }
+.veld-fout { margin: .15rem 0 0; color: var(--ol-bad); }
+.verken output { display: block; margin-top: .3rem; }
+.verken input { width: 100%; accent-color: var(--vak); }
+@media (max-width: 700px) {
+  .opgave-inhoud { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+.instellingen.ol-card { flex-direction: row; }
+#hint[aria-disabled="true"] { opacity: .55; cursor: default; }
+svg .beginstand { fill: none; stroke: var(--ol-ink); stroke-width: 1.4px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.verken p { margin: .25rem 0 0; }
+svg .hulplijn { stroke: var(--ol-ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
