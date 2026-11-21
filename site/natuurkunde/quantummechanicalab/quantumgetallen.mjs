@@ -5,7 +5,7 @@ import { assen, bijMaat, canvas, kleuren, element, getal, keuze, knop, lijn,
   paneel, schuif, tekenvlak, tekst, uitlezing } from './beeld.mjs';
 
 const aantallen = (min, max) => Array.from({ length: max - min + 1 }, (_, j) => [j + min, getal(j + min)]);
-const heNiveaus = [[0, '1s² ¹S₀'], [19.82, '1s2s ³S₁'], [20.96, '1s2p ³P₂']];
+const heNiveaus = [[0, '1s² ¹S₀'], [19.82, '1s2s ³S₁'], [20.96, '1s2p ³P°₂']];
 
 export function quantumgetallen(voorbeeld = {}, openOrbitaal = () => {}) {
   const ui = paneel();
@@ -26,7 +26,7 @@ export function quantumgetallen(voorbeeld = {}, openOrbitaal = () => {}) {
   });
   const meer = element('details', 'q-inset');
   meer.append(element('summary', '', 'Meer-elektronatomen en de opbouwregel'),
-    element('p', '', 'In helium beïnvloeden de twee elektronen elkaar. Een niveau hangt af van hun gezamenlijke toestand. De niveaus in de grafiek zijn gemeten.'),
+    element('p', '', 'In helium beïnvloeden de twee elektronen elkaar. Een niveau hangt af van hun gezamenlijke toestand. De niveaus in de grafiek zijn gemeten. Het teken ° geeft aan dat de toestand van teken verandert als je alle ruimtelijke coördinaten omkeert.'),
     element('p', '', 'De opbouwregel geeft voor chroom ' + notatie(opbouw(24), { kern: true }) +
       '. De gemeten grondtoestand is ' + notatie(configuratie(24), { kern: true }) +
       '. De opbouwregel is een vuistregel voor veel grondtoestanden.'));
@@ -51,10 +51,11 @@ export function quantumgetallen(voorbeeld = {}, openOrbitaal = () => {}) {
     zKeuze.label.hidden = model === 'helium';
     toon([fout ? 'Ongeldig' : 'Toegestaan', fout ? '—' : soort,
       fout ? '—' : getal(waterstofEnergie(n, Z), 3) + ' eV bij Z = ' + Z]);
-    uitleg.textContent = fout ? 'Kies l en mₗ binnen het aangegeven bereik.' :
-      kanTonen && ml !== 0 ? 'De orbitaallink toont een reële combinatie van +mₗ en −mₗ bij hetzelfde n en l.' :
+    const modeltekst = model === 'helium' ? 'De grafiek toont neutraal helium. De quantumgetallen en de orbitaallink horen bij het aparte model voor één elektron. ' : '';
+    uitleg.textContent = modeltekst + (fout ? 'Kies l en mₗ binnen het aangegeven bereik.' :
+      kanTonen && ml !== 0 ? 'De orbitaallink toont een reële combinatie van +mₗ en −mₗ bij hetzelfde n en l. Beide waarden zijn mogelijke uitkomsten als je de projectie meet.' :
         kanTonen ? 'De orbitaallink toont de ruimtelijke toestand voor mₗ = 0. Spinprojectie verandert de vorm hier niet.' :
-          'De 3D-module toont de schillen n = 1, 2 en 3.';
+          'De 3D-module toont de schillen n = 1, 2 en 3.');
 
     const data = model === 'helium' ? heNiveaus : aantallen(1, 5).map(([i]) => [waterstofEnergie(i, Z), 'n = ' + i]);
     const sleutel = JSON.stringify(data);

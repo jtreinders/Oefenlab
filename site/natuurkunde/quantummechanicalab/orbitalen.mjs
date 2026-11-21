@@ -74,12 +74,12 @@ export function orbitalen(voorbeeld = {}) {
   function updateZichtbaarheid() {
     draai.label.hidden = kantel.label.hidden = modus !== 'wolk';
     snede.label.hidden = modus === 'wolk';
-    bedieningshint.textContent = modus === 'wolk' ? 'Sleep om te draaien of gebruik de schuifregelaars. De kleuren tonen het teken van Ψ.' :
+    bedieningshint.textContent = modus === 'wolk' ? 'Sleep om te draaien of gebruik de schuifregelaars. Oranje staat voor Ψ > 0 en blauw voor Ψ < 0.' :
       modus === 'fase' ? 'Oranje is Ψ > 0. Blauw is Ψ < 0. De tint toont de grootte van Ψ.' :
       'Donkerder betekent een grotere plaatselijke kansdichtheid binnen deze doorsnede. Iedere doorsnede heeft een eigen kleurschaal.';
   }
   updateZichtbaarheid();
-  legenda(ui.bijschrift, ['━', 'Radiale verdeling', kleuren.oranje], ['┄', 'Vergelijking en knopen', kleuren.paars]);
+  legenda(ui.bijschrift, ['━', 'Radiale verdeling', kleuren.oranje], ['┄', 'Radiale vergelijking en knoopoppervlakken', kleuren.paars]);
   let geplandeRotatie = 0;
   for (const { vlak } of panelen) {
     let vorige;
