@@ -81,7 +81,7 @@ table.vt td.uit{font-weight:700;color:var(--ol-good);background:var(--ol-good-bg
   <details class="card docent uitklap">
     <summary>Voor de docent: model, afspraken en bronnen</summary>
     <p><b>Proefversie.</b> Eerste module van het Chemisch Rekenlab: molecuulmassa, massaverhouding en rekenen met de verhoudingstabel (vmbo-TL, zonder mol). Massa- en volumepercentage en overmaat volgen; tot die tijd staan ze in het Meetlab en het Massalab.</p>
-    <p><b>Atoommassa’s</b> met 1 decimaal, gelijk aan het Massalab (bijv. Mg = 24,3 u, O = 16,0 u). De kaartjes in het beeld zijn eigen gegevens; leerlingen zoeken dezelfde waarden op in het periodiek systeem van Binas. Molecuulmassa’s worden op 1 decimaal afgerond.</p>
+    <p><b>Atoommassa’s</b> met 1 decimaal, gelijk aan het Massalab (bijv. Mg = 24,3 u, O = 16,0 u). De kaartjes in het beeld zijn eigen gegevens; leerlingen zoeken dezelfde waarden op in het periodiek systeem van Binas vmbo-KGT (tabel 34), zoals in de rest van de site. Molecuulmassa’s worden op 1 decimaal afgerond.</p>
     <p><b>Nakijken:</b> komma of punt mag, een eenheid erachter mag. Het eindantwoord is goed binnen 1,5 % (minstens 0,05), zodat afronden in tussenstappen geen fout geeft. Molecuulmassa’s zijn ook goed als een leerling met 2 decimalen rekent (bijv. Fe = 55,85). Zit een antwoord er net naast (tot 4 %), dan noemt het lab dat een afrondverschil en geen denkfout.</p>
     <p><b>Begeleiding:</b> drie hulpstanden zoals in de andere labs. Met hulp: alle stappen en hints zichtbaar. Minder hulp: molecuulmassa en massaverhouding in één stap, hints achter een knop. Zelfstandig: alleen “wat moet je uitrekenen?” en het antwoord; een hint blijft op te vragen en zet je niet terug naar meer hulp. Bij een fout herkent het lab de denkfout (verhouding omgedraaid, getal vóór de formule vergeten, verkeerde stof, eenheid, niet gedeeld) en wijst het de stap aan waar je terug moet kijken. <i>Doe alles voor</i> vult de hele uitwerking in; die vraag telt dan niet als foutloos.</p>
     <p><b>Verhoudingstabel:</b> de kolommen staan in de volgorde van de reactievergelijking. Bovenste rij: de massaverhouding (getal vóór de formule × molecuulmassa). Onderste rij: de massa’s in de opgave. De factor tussen de rijen verschijnt pas nadat de leerling het antwoord heeft gegeven.</p>
@@ -108,7 +108,7 @@ function beeld(B){
       return `<span class="st ${cl}">${p.n>1?`<span class="co">${p.n}</span> `:''}${mooi(p.f)}</span>`;}).join(' + ');
     h+=`<div><div class="zlbl">${esc(B.rx.naam)}</div><div class="vgl">${kant('L')} → ${kant('R')}</div></div>`;}
   else if(B.formule) h+=`<div><div class="zlbl">Molecuul</div><div class="vgl">${mooi(B.formule)}</div></div>`;
-  if(B.els&&B.els.length) h+=`<div><div class="zlbl">Atoommassa’s · zoek ze op in Binas (periodiek systeem)</div><div class="ps">${B.els.map(e=>`<div class="el"><b>${e}</b><span class="m">${nl(K.AM[e])} u</span><span class="n">${K.EL_NAAM[e]}</span></div>`).join('')}</div></div>`;
+  if(B.els&&B.els.length) h+=`<div><div class="zlbl">Atoommassa’s · zoek ze op in Binas tabel 34 (periodiek systeem)</div><div class="ps">${B.els.map(e=>`<div class="el"><b>${e}</b><span class="m">${nl(K.AM[e])} u</span><span class="n">${K.EL_NAAM[e]}</span></div>`).join('')}</div></div>`;
   if(B.som) h+=`<div class="uitwerk"><div class="zlbl">Optellen</div><div class="groot">${B.som}</div></div>`;
   if(B.tabel){const kol=B.kolom||['?','?'],eh=B.eenheid||'g';
     const kop=f=>f==='?'?'<th>…</th>':`<th>${esc(STOF[f])}<br>${mooi(f)}</th>`;
@@ -330,7 +330,7 @@ function walk(){
       B:{...basis,paar:[null,b],kolom:kol.map(x=>x===b?b:'?')},c:[T.gevraagdKort,'Dit moet je uitrekenen.']},
     {t:'2. Kies de twee stoffen',p:`Van <b>${na}</b> weet je de massa. <b>${nb}</b> wil je weten. Alleen deze twee stoffen komen in de verhoudingstabel. De andere stoffen heb je niet nodig.`,
       B:{...basis,paar:[a,b],kolom:kol},c:[`${mooi(a)} en ${mooi(b)}`,'Twee stoffen, twee kolommen.']},
-    {t:'3. Molecuulmassa’s met Binas',p:`Zoek de atoommassa’s op en tel ze op. ${mooi(a)}: ${K.somTekst(a)}. ${mooi(b)}: ${K.somTekst(b)}.`,
+    {t:'3. Molecuulmassa’s met Binas',p:`Zoek de atoommassa’s op in Binas tabel 34 en tel ze op. ${mooi(a)}: ${K.somTekst(a)}. ${mooi(b)}: ${K.somTekst(b)}.`,
       B:{...basis,paar:[a,b],kolom:kol},c:['Atoommassa’s optellen',`${mooi(a)} = ${nl(K.molmassa(a))} u · ${mooi(b)} = ${nl(K.molmassa(b))} u`]},
     {t:'4. Massaverhouding',p:`Vermenigvuldig met het getal vóór de formule. ${n(a)} × ${nl(K.molmassa(a))} = <b>${nl(mv(a))}</b> en ${n(b)} × ${nl(K.molmassa(b))} = <b>${nl(mv(b))}</b>. Dit komt in de bovenste rij.`,
       B:{...basis,paar:[a,b],kolom:kol,boven:{[a]:mv(a),[b]:mv(b)}},c:[`${nl(mv(a))} : ${nl(mv(b))}`,'Getal vóór de formule × molecuulmassa.']},
@@ -351,7 +351,7 @@ function renderUitleg(){
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===ST.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card uitleg"><div class="kop"><h2>Stappenplan</h2>
       <details class="info"><summary aria-label="Waarom een vraagbalk?"><span aria-hidden="true">?</span></summary><div><p>Bij een lange som raak je makkelijk kwijt wat je moest uitrekenen. Schrijf het daarom als eerste op, bijvoorbeeld m(MgO) = ? g. Kijk er aan het eind weer naar.</p></div></details></div>
-      <ol><li><b>Wat moet je uitrekenen?</b> Schrijf het op: m(stof) = ? g.</li><li><b>Welke twee stoffen?</b> De stof die je weet en de stof die je zoekt.</li><li><b>Molecuulmassa’s</b> met Binas.</li><li><b>Massaverhouding:</b> × het getal vóór de formule.</li><li><b>Verhoudingstabel:</b> bekende massa onder de goede stof, ? onder de andere.</li><li><b>Reken uit:</b> ÷ en ×.</li><li><b>Kijk terug:</b> goede stof, goede eenheid?</li></ol></section>
+      <ol><li><b>Wat moet je uitrekenen?</b> Schrijf het op: m(stof) = ? g.</li><li><b>Welke twee stoffen?</b> De stof die je weet en de stof die je zoekt.</li><li><b>Molecuulmassa’s</b> met Binas tabel 34.</li><li><b>Massaverhouding:</b> × het getal vóór de formule.</li><li><b>Verhoudingstabel:</b> bekende massa onder de goede stof, ? onder de andere.</li><li><b>Reken uit:</b> ÷ en ×.</li><li><b>Kijk terug:</b> goede stof, goede eenheid?</li></ol></section>
     <section class="card uitleg"><h2>Veelgemaakte fouten</h2><table><thead><tr><th>Fout</th><th>Zo voorkom je het</th></tr></thead><tbody>
       <tr><td>Verhouding omgedraaid</td><td>De bekende massa staat in dezelfde kolom als die stof.</td></tr>
       <tr><td>Getal vóór de formule vergeten</td><td>2 MgO betekent: 2 × 40,3.</td></tr>

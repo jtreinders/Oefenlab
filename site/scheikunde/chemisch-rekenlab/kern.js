@@ -161,7 +161,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
     const f=kies(LIJST_M,rnd),at=atomen(f),els=Object.keys(at);
     const stappen=[];
     if(support==='full')stappen.push({id:'atomen',titel:'Zoek de atoommassa’s op',type:'getallen',
-      hint:`Kijk in het periodiek systeem rechts (of in Binas). Je zoekt: ${els.map(e=>EL_NAAM[e]).join(', ')}.`,
+      hint:`Kijk in het periodiek systeem rechts of in Binas tabel 34. Je zoekt: ${els.map(e=>EL_NAAM[e]).join(', ')}.`,
       velden:els.map(e=>({label:`atoommassa ${e} (${EL_NAAM[e]})`,goed:AM[e],tol:0.06,eenheid:'u'}))});
     stappen.push({id:'antwoord',titel:'Reken de molecuulmassa uit',type:'getallen',kern:true,
       hint:`Tel de atomen: ${els.map(e=>`${at[e]} × ${e}`).join(', ')}. Vermenigvuldig en tel op.`,
