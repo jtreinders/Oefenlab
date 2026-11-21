@@ -2,7 +2,7 @@ import * as omtrek from './rk-m-011.mjs';
 import * as oppervlakte from './rk-m-012.mjs';
 import * as classificeren from './rk-m-025.mjs';
 import * as lijnenHoeken from './rk-m-026.mjs';
-import { controleerAntwoord } from './opgave.mjs';
+import { controleerAntwoord } from './proefcontrole.mjs';
 import { tekenFiguur } from './figuur.mjs';
 
 const makers = new Map([omtrek, oppervlakte, classificeren, lijnenHoeken].map(maker => [maker.meta.id, maker]));

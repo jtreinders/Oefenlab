@@ -14,7 +14,7 @@ export function matchPoints(actual,expected,tolerance){
 }
 function scaleValid(s,points){return !!s&&['xMin','xMax','yMin','yMax','xStep','yStep'].every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]))&&s.xStep>0&&s.yStep>0&&s.xMax>s.xMin&&s.yMax>s.yMin&&(s.xMax-s.xMin)/s.xStep<=60&&(s.yMax-s.yMin)/s.yStep<=60&&points.every(p=>p.x>=s.xMin&&p.x<=s.xMax&&p.y>=s.yMin&&p.y<=s.yMax);}
 export function check(q,raw){
- const a=q.answer,tol=q.rules.geometricTolerance;let numericCorrect=false,notationCorrect=true,components={};
+ const a=q.answer,tol=q.rules.geometricTolerance;let numericCorrect=false,notationCorrect=true,components={},fieldFeedback;
  if(a.kind==='blank')numericCorrect=String(raw??'').trim()==='';
  else if(a.kind==='number'){numericCorrect=numeric(raw,a.value);notationCorrect=!numericCorrect||parse(raw).d===1n||!Number.isInteger(Number(a.value));}
  else if(a.kind==='fraction'){
@@ -47,6 +47,20 @@ export function check(q,raw){
   notationCorrect=xs.length===a.parts.length&&parts.every(r=>r.notationCorrect);
   components=Object.fromEntries(a.parts.map((part,i)=>[part.id,parts[i].correct]));
  }
+ else if(a.kind==='selection'){
+  numericCorrect=Array.isArray(raw)&&raw.length===a.value.length&&new Set(raw).size===raw.length&&a.value.every(value=>raw.includes(value));
+ }
+ else if(a.kind==='fields'){
+  const input=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+  const evaluate=part=>{
+   const value=Object.hasOwn(input,part.id)?input[part.id]:undefined;
+   if(!['number','string'].includes(typeof value)&&!(part.kind==='selection'&&Array.isArray(value)))return false;
+   return check({...q,data:{},answer:part,patterns:[]},value).correct;
+  };
+  components=Object.fromEntries(a.parts.map(part=>[part.id,evaluate(part)]));
+  fieldFeedback=Object.fromEntries(a.parts.filter(part=>!components[part.id]).map(part=>[part.id,part.feedback]));
+  numericCorrect=Object.keys(input).length===a.parts.length&&Object.values(components).every(Boolean);
+ }
  else if(a.kind==='table')numericCorrect=Array.isArray(raw)&&raw.length===a.values.length&&raw.every((v,i)=>numeric(v,a.values[i]));
  else if(a.kind==='coordinates')numericCorrect=matchPoints(raw,a.points,tol);
  else if(a.kind==='graph'){
@@ -64,6 +78,7 @@ export function check(q,raw){
   numericCorrect=Object.values(components).every(Boolean);
  }
  if(a.notation==='decimal')notationCorrect=!!parse(raw)&&/^[+−-]?\d+[,.]\d+$/.test(String(raw).trim().replace(/[ \u00a0\u202f]/g,''));
+ if(a.notation==='whole-decimal')notationCorrect=/^\d+(?:[.,]0+)?$/.test(String(raw).trim());
  if(a.notation==='integer')notationCorrect=/^[+−-]?\d+$/.test(String(raw).trim());
  if(a.notation==='fraction')notationCorrect=/^[+−-]?\d+\s*\/\s*\d+$/.test(String(raw).trim());
  const correct=numericCorrect&&notationCorrect;
@@ -81,7 +96,7 @@ export function check(q,raw){
  if(!correct&&a.kind==='number'&&String(raw).length<=80&&/^[+-]?\d{1,3}(?:\.\d{3})+$/.test(String(raw).trim())&&numeric(String(raw).replace(/\./g,''),a.value))candidate='notation-thousands-point';
  if(a.kind==='graph'&&!components.scale)candidate='scale-reading';
  const diagnosis=diagnose(q,raw,{correct,numericCorrect,notationCorrect,components,candidate});
- return {correct,numericCorrect,notationCorrect,components,candidate,...diagnosis};
+ return {correct,numericCorrect,notationCorrect,components,candidate,...diagnosis,...(fieldFeedback?{fieldFeedback}:{})};
 }
 export const patterns={
  'notation-thousands-point':'De punt is hier een decimaalteken. Gebruik spaties tussen duizendtallen.',
@@ -131,6 +146,8 @@ function diagnose(q,raw,r){
  if(a.notation==='decimal'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als kommagetal.');
  if(a.notation==='fraction'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als breuk.');
  if(a.notation==='integer'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf een heel getal.');
+ if(a.kind==='fields')return result('structured-fields',Object.values(r.components).every(Boolean)
+  ?'Vul alleen de gevraagde vakken in.':'Bekijk de terugkoppeling bij de gemarkeerde vakken.');
  if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
   const fields=a.parts.filter(f=>!r.components[f.id]&&f.kind!=='blank');

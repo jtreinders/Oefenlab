@@ -4,7 +4,7 @@ import * as omtrek from '../rk-m-011.mjs';
 import * as oppervlakte from '../rk-m-012.mjs';
 import * as vlakkeFiguren from '../rk-m-025.mjs';
 import * as lijnenHoeken from '../rk-m-026.mjs';
-import { controleerAntwoord } from '../opgave.mjs';
+import { controleerAntwoord } from '../proefcontrole.mjs';
 import { controleerVeelhoek, eigenschappen, hoektype, lijnrelatie, maten, orienteer } from '../geometrie.mjs';
 
 const omloop = punten => punten.map((a, i) => [a, punten[(i + 1) % punten.length]]);
@@ -80,9 +80,9 @@ function antwoordOmtrek(q) {
   if (q.variant === 'inkeping') assert.equal(v.opening, maat(a.labels[6]) - maat(a.labels[0]) - maat(a.labels[4]));
   if (b) {
     const verschil = omlooplengte(b.punten) - omlooplengte(a.punten);
-    assert(verschil > 0);
-    assert.equal(v.verschil, verschil);
-    assert.equal(v.grootste, b.titel);
+    assert.notEqual(verschil, 0);
+    assert.equal(v.verschil, Math.abs(verschil));
+    assert.equal(v.grootste, verschil > 0 ? b.titel : a.titel);
   }
   if (v.eenheid) assert.equal(v.eenheid, eenheid);
   a.labels.forEach((label, i) => {
@@ -132,11 +132,13 @@ function antwoordOppervlakte(q) {
     case 'aanvullen':
       assert.equal(v.weg, breed * hoog - aantal);
       break;
-    case 'gelijke-oppervlakte':
-      assert.equal(v.lengte * 2, aantal);
-      assert(2 * (v.lengte + 2) > omlooplengte(punten));
-      assert.equal(v.omtrek, 'Groter');
+    case 'gelijke-oppervlakte': {
+      const breedte = Number(q.prompt.match(/breedte van (\d+) cm/)[1]);
+      assert.equal(v.lengte * breedte, aantal);
+      const omtrek = 2 * (v.lengte + breedte);
+      assert.equal(v.omtrek, ['Kleiner', 'Gelijk', 'Groter'][Math.sign(omtrek - omlooplengte(punten)) + 1]);
       break;
+    }
   }
   if (v.oppervlakte !== undefined) assert.equal(v.eenheid, 'cm²');
 }

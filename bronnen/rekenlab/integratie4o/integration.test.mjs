@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
-import {skills,coveragePolicies,defaults,v212Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,coveragePolicies,defaults,v212Variants,v213Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {coverageSatisfied,skillState} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
@@ -21,11 +21,11 @@ const restore=snapshot=>{
 test('4O activeert precies twee IDs en bewaart de 2.12.0-definities, policies en notatiebeoordelingen',()=>{
  const baseline=JSON.parse(readFileSync(new URL('./v212-baseline.json',import.meta.url)));
  const [fixture]=baseline.fixtures;
- assert.equal(generatorVersion,'2.13.0');
- assert.equal(Object.keys(skills).length,78);
+ assert.equal(generate({skillId:ids[0],generatorVersion:'2.13.0'}).generatorVersion,'2.13.0');
+ assert.equal(Object.keys(v213Variants).length,78);
  assert.equal(Object.keys(v212Variants).length,76);
  assert.deepEqual(v212Variants,fixture.cohort);
- assert.deepEqual(Object.keys(skills).filter(id=>!(id in v212Variants)),ids);
+ assert.deepEqual(Object.keys(v213Variants).filter(id=>!(id in v212Variants)),ids);
  for(const [id,definition] of Object.entries(baseline.skills)){
   assert.deepEqual(skills[id],definition);
   assert.deepEqual(coveragePolicies[id],baseline.coveragePolicies[id]);

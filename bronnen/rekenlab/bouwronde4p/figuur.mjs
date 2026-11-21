@@ -49,7 +49,39 @@ function tekenRooster(svg, [b, h], projecteer) {
   for (let y = 1; y < h; y++) svg.append(lijn([projecteer([0, y]), projecteer([b, y])], 'roosterlijn'));
 }
 
-function beschrijf(panel, punten, lijnen, hoeken, draai, spiegel) {
+function richtingInGraden(a, b) {
+  const [x, y] = verschil(b, a);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function openingInGraden([a, top, b]) {
+  const open = Math.abs(richtingInGraden(top, a) - richtingInGraden(top, b));
+  return Math.round(Math.min(open, 360 - open));
+}
+
+function extraBeschrijving(punten, lijnen, hoeken, draai, spiegel) {
+  const naam = i => letters[i];
+  const gericht = p => orienteer(p, draai, spiegel);
+  const getal = number => Math.round(number * 10) / 10;
+  const lijnBewerking = (segment, label) => {
+    const [a, b] = gericht(segment);
+    const hoek = Math.round(richtingInGraden(a, b)) % 180;
+    const lengte = String(getal(Math.hypot(...verschil(b, a)) / 5)).replace('.', ',');
+    return `Lijn ${label}. Richting ${hoek} graden vanaf horizontaal. Lengte ${lengte} vakjes.`;
+  };
+  const rand = zijden(punten);
+  const gemarkeerd = hoeken.length ? hoeken : punten.map((point, i) => ({
+    naam: naam(i),
+    punten: [punten[(i + punten.length - 1) % punten.length], point, punten[(i + 1) % punten.length]]
+  }));
+  return [
+    ...rand.map((segment, i) => lijnBewerking(segment, naam(i) + naam((i + 1) % rand.length))),
+    ...lijnen.map(({ punten: segment, naam }, i) => lijnBewerking(segment, naam || i + 1)),
+    ...gemarkeerd.map(({ punten: benen, naam }) => `Opening${naam ? ' bij ' + naam : ''}: ${openingInGraden(benen)} graden.`)
+  ];
+}
+
+function beschrijf(panel, punten, lijnen, hoeken, draai, spiegel, extraMeetgegevens) {
   if (panel.rooster) {
     const [b, h] = punten[2];
     return [
@@ -57,6 +89,7 @@ function beschrijf(panel, punten, lijnen, hoeken, draai, spiegel) {
       ...Array.from({ length: h }, (_, i) => `Rij ${i + 1}. ${'× '.repeat(b).trim()}`)
     ];
   }
+  if (extraMeetgegevens) return extraBeschrijving(punten, lijnen, hoeken, draai, spiegel);
   if (panel.draai !== undefined) {
     const punttekst = p => orienteer([p], draai, spiegel)[0].join(', ');
     return [
@@ -83,7 +116,7 @@ function beschrijf(panel, punten, lijnen, hoeken, draai, spiegel) {
 }
 
 export function tekenFiguur(panel, { draai = panel.draai ?? 0, spiegel = panel.spiegel ?? false,
-  schuif, selectie = [], kiesZijde } = {}) {
+  schuif, selectie = [], kiesZijde, extraMeetgegevens = false } = {}) {
   const afmetingen = panel.verken ? [...panel.punten[2]] : null;
   const as = panel.verken?.as === 'lengte' ? 0 : 1;
   if (afmetingen) afmetingen[as] = schuif ?? afmetingen[as];
@@ -184,5 +217,5 @@ export function tekenFiguur(panel, { draai = panel.draai ?? 0, spiegel = panel.s
     hoekboog(svg, hoek.punten.map(projecteer), { ...hoek, naam }, plaatsTekst);
   }
   svg.append(...hulplijnen, ...tekst, ...raakvlakken);
-  return { svg, beschrijving: beschrijf(panel, punten, lijnen, hoeken, draai, spiegel) };
+  return { svg, beschrijving: beschrijf(panel, punten, lijnen, hoeken, draai, spiegel, extraMeetgegevens) };
 }

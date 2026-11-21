@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selection": [],
-  "selectionReason": "4O verwerkt rk.g.025 en rk.v.008. Er is geen selectie voor een volgende ronde gemaakt.",
+  "selectionReason": "4P verwerkt omtrek, rechthoekoppervlakte en lijnen en hoeken. Classificatie staat bij #631.",
   "items": [
     {
       "id": "rk.g.019",
@@ -445,24 +445,8 @@
       ]
     },
     {
-      "id": "rk.m.012",
-      "status": "ontbreekt",
-      "score": 56,
-      "prerequisiteDependents": 8,
-      "poVmboRelevance": "po6",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.g.010",
-        "rk.m.006"
-      ]
-    },
-    {
       "id": "rk.m.025",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 56,
       "prerequisiteDependents": 6,
       "poVmboRelevance": "po5",
@@ -470,23 +454,8 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631.",
       "dependencies": []
-    },
-    {
-      "id": "rk.m.026",
-      "status": "ontbreekt",
-      "score": 56,
-      "prerequisiteDependents": 8,
-      "poVmboRelevance": "po6",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.025"
-      ]
     },
     {
       "id": "rk.b.011",
@@ -919,22 +888,6 @@
         "rk.g.008",
         "rk.g.014",
         "rk.g.052"
-      ]
-    },
-    {
-      "id": "rk.m.011",
-      "status": "ontbreekt",
-      "score": 40,
-      "prerequisiteDependents": 2,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.003",
-        "rk.g.008"
       ]
     },
     {
