@@ -51,7 +51,10 @@ const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
 // Beeldpipeline: alleen eigen, lokaal aangeleverde bestanden uit een expliciet manifest.
 // Geen netwerkdownloads van onbekende bronnen. Ontbrekende beelden worden als proefvorm getoond.
 const imageManifest={
- 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)',aspect:1}
+ 'aarde':{src:'assets/aarde.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematische illustratie, geen satellietfoto)',aspect:1},
+ 'rode-bloedcel':{src:'assets/rode-bloedcel.svg',license:'Originele projectillustratie',credit:'Oefenlab (schematisch model)',aspect:1},
+ 'jupiter':{src:'assets/jupiter.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)',aspect:1},
+ 'voetbal':{src:'assets/voetbal.svg',license:'Originele projectillustratie',credit:'Oefenlab (gestileerde illustratie)',aspect:1}
 };
 const chooser=document.querySelector('#chooser');
 for(const o of [...objects].sort((a,b)=>a.meters-b.meters)){
