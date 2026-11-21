@@ -59,3 +59,7 @@ test('afronden: rekenen met 2 decimalen in Binas wordt niet afgekeurd',()=>{
   const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
   assert.equal(K.diagnose(o,19.9*1.025).soort,'afronding');
 });
+test('atoommassa\'s gelijk aan Binas vmbo-KGT tabel 33',()=>{
+  const binas={H:1.0,C:12.0,N:14.0,O:16.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4};
+  assert.deepEqual(K.AM,binas);
+});
