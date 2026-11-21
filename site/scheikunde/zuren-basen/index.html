@@ -305,7 +305,7 @@ function renderOefen(){
       <span class="lvnum">${p.mastered?'✓':lvNr(l)}</span>
       <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser. ${NIV==='3tl'?'Niveau 3TL: zonder ionen en formules. Reactieschema’s schrijf je in woorden.':'Gebruik Binas voor de indicatoren en de oplosbaarheid. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zuren-basen">oefentoets Zuren en basen</a> in het Toetslab.'}</p></section>`;
+    <p class="small">Je voortgang blijft bewaard in deze browser. ${NIV==='3tl'?'Niveau 3TL: zonder ionen en formules. Reactieschema’s schrijf je in woorden. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.':'Gebruik Binas voor de indicatoren en de oplosbaarheid. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zuren-basen">oefentoets Zuren en basen</a> in het Toetslab.'}</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));wireNiv();
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}

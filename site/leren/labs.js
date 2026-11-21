@@ -53,7 +53,8 @@ window.LEREN_LABS = [
   { id: 'schoonmaaklab', titel: 'Schoonmaaklab', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
     banken: [{ bank: 'water-3tl', ld: ['wfunctie', 'wsoorten', 'wschoon', 'zeep', 'ontsmet', 'hard', 'kalkzeep', 'cosmbest', 'cosmnoem', 'cosmwerk'] }] },
   { id: 'zuren-basenlab', titel: 'Zuren-en-basenlab', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
-    banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] }] },
+    banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] },
+      { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
 
   /* ---------- biologie ---------- */
   { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
