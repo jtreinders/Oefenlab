@@ -100,6 +100,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
   await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;

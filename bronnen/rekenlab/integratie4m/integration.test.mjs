@@ -13,8 +13,8 @@ import {foundationIds} from './runtime.mjs';
 
 test('4M: registry, policies en oude cohortgrenzen',()=>{
   const historical=JSON.parse(readFileSync(new URL('./registry-2100.json',import.meta.url)));
-  assert.equal(generatorVersion,'2.12.0');
-  assert.equal(Object.keys(skills).length,76);
+  assert.equal(generatorVersion,'2.13.0');
+  assert.equal(Object.keys(skills).length,78);
   assert.deepEqual(v210Variants,Object.fromEntries(Object.values(historical.skills).map(s=>[s.id,s.variants])));
   for(const [id,skill] of Object.entries(historical.skills))assert.deepEqual(skills[id],skill);
   for(const [id,policy] of Object.entries(historical.coveragePolicies))assert.deepEqual(coveragePolicies[id],policy);
