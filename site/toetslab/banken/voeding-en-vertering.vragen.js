@@ -17,7 +17,7 @@ TOETSLAB.add({
  omschrijving:'Voedingsstoffen, energie, gezond eten, voedsel bewaren, het gebit en het verteringsstelsel.',
  leerdoelen:[
   {id:'vstof',t:'Je kunt de voedingsstoffen noemen en vertellen waarvoor je ze nodig hebt.'},
-  {id:'energie',t:'Je kunt uitleggen en uitrekenen hoeveel energie er in voedsel zit.'},
+  {id:'energie',rekenminimum:true,t:'Je kunt uitleggen en uitrekenen hoeveel energie er in voedsel zit.'},
   {id:'gezond',t:'Je kunt uitleggen wat gezond en duurzaam eten is (Schijf van Vijf, Nutri-Score).'},
   {id:'bewaren',t:'Je kunt uitleggen hoe je voedsel bewaart en bederf voorkomt.'},
   {id:'gebit',t:'Je kunt de soorten tanden en de delen van een kies noemen, en uitleggen hoe gaatjes ontstaan.'},

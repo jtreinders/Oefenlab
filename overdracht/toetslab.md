@@ -1,5 +1,12 @@
 # Overdracht: Toetslab
 
+## Vraagselectie voor uitbreiding van de vmbo-banken (#645)
+
+De motor verdeelt vragen over de gekozen leerdoelen, trekt per poging één
+variant per familie en toont vooraf de lengte van een verkorte toets. De
+rekenreserve volgt de instelling van een bank of leerdoel. Zie
+[selectiegedrag, bankformaat en regressietest](../bronnen/toetslab/BOUWEN.md#vraagselectie-per-leerdoel-645).
+
 ## Hart en bloedvaten — controle 15 november 2026
 
 De bestaande bank is gekoppeld aan de nieuwe Presentatielab-presentatie.
@@ -110,7 +117,10 @@ Het Toetslab is een **algemene app met oefentoetsen per onderwerp**, voor alle v
   - de vakkleur wisselt mee met de gekozen toets.
 
 ### Berekeningen
-- **Berekeningen horen bij elke toets.** Leerlingen moeten de formule en de berekening leren opschrijven. Elke toets krijgt minstens 2 berekenvragen (ongeveer 20%), ook bij "alleen open" of "alleen gesloten".
+- **Rekenonderwerpen kunnen een rekenreserve instellen.** Bij die onderwerpen
+  mikt de motor op minstens twee rekenvragen of 20% (afgerond), tot het aantal
+  geschikte rekenfamilies en beschikbare plaatsen. Drie-stapsberekenvragen
+  blijven beschikbaar bij beide vraagfilters.
 - Een berekenvraag (type `bereken`) heeft drie stappen, elk 1 punt:
   1. de formule opschrijven;
   2. de getallen invullen;
