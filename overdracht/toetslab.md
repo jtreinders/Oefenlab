@@ -1,5 +1,11 @@
 # Overdracht: Toetslab
 
+## Scheidingslab voor vmbo BB, KB en TL (#646, fase 4)
+
+De oefentoets **Scheidingsmethoden** geeft 105 unieke families voor leerjaar 2–3.
+BB heeft 56 vragen, KB 85 en TL 102. Scheidingslab heeft een directe oefentoetslink.
+Zie [leerdoelen, hergebruik en tests](toetslab-scheidingslab.md).
+
 ## Stoffenlab voor vmbo BB, KB en TL (#646, fase 3)
 
 De toets Stoffenlab biedt 82 families voor BB, 116 voor KB en 110 voor TL.

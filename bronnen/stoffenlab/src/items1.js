@@ -235,14 +235,14 @@ const METH={
  extraheren:{op:'oplosbaarheid',d:'Je voegt een oplosmiddel (extractiemiddel) toe. De stoffen die oplossen, gaan mee met het oplosmiddel; de rest blijft achter. Meestal volgt daarna filtreren.'},
  adsorberen:{op:'aanhechtingsvermogen',d:'Een stof blijft plakken aan een adsorptiemiddel, zoals actieve kool. Zo haal je bijvoorbeeld kleur- en geurstoffen uit water.'},
  indampen:{op:'kookpunt',d:'Door verwarmen verdampt het oplosmiddel. De opgeloste stof blijft over. Het oplosmiddel ben je kwijt.'},
- destilleren:{op:'kookpunt',d:'De stof met het laagste kookpunt verdampt, koelt af in de koeler en wordt opgevangen (destillaat). De rest blijft in de kolf (residu). Zo houd je beide stoffen.'},
+ destilleren:{op:'kookpunt',d:'Je vangt de gecondenseerde damp op (destillaat). Die kan meer van de makkelijk verdampende stof bevatten dan het beginmengsel. Wat achterblijft in de kolf is het residu.'},
 };
 const OPS=['deeltjesgrootte','dichtheid','oplosbaarheid','aanhechtingsvermogen','kookpunt'];
 const SCEN=[
  {m:'zand en water',w:'Je wilt het zand eruit halen.',r:['filtreren','bezinken'],app:'filtreren',why:'Zand lost niet op: het blijft in het filter achter. Wachten (bezinken) en afschenken kan ook.'},
  {m:'zout water',w:'Je wilt het zout overhouden.',r:['indampen'],app:'indampen',why:'Het water verdampt, het zout blijft over.'},
  {m:'zout water',w:'Je wilt er drinkwater van maken.',r:['destilleren'],app:'destilleren',why:'Bij indampen verdwijnt het water. Bij destilleren vang je het water op als destillaat.'},
- {m:'alcohol en water',w:'Je wilt beide stoffen apart houden.',r:['destilleren'],app:'destilleren',why:'Alcohol (78 °C) kookt eerder dan water (100 °C) en wordt opgevangen als destillaat.'},
+ {m:'alcohol en water',w:'Je wilt beide stoffen apart houden.',r:['destilleren'],app:'destilleren',why:'In dit voorbeeld bevat het eerste destillaat relatief meer alcohol dan het beginmengsel. Ook water kan mee verdampen.'},
  {m:'theeblaadjes',w:'Je wilt de kleur-, geur- en smaakstoffen eruit halen.',r:['extraheren'],app:'extraheren',why:'Met heet water (extractiemiddel) los je de stoffen uit de blaadjes op.'},
  {m:'suikerbieten',w:'Je wilt de suiker eruit halen.',r:['extraheren'],app:'extraheren',why:'De suiker lost op in heet water; de rest van de biet niet.'},
  {m:'water met een vieze kleur en geur',w:'Je wilt de kleur- en geurstoffen eruit halen.',r:['adsorberen'],app:'adsorberen',why:'De kleur- en geurstoffen blijven plakken aan actieve kool.'},
@@ -286,9 +286,9 @@ GEN.sch=(sup,niv,force,allow)=>{
     const tbl=`<table class="ctab"><thead><tr><th>stof</th><th>kookpunt (°C)</th></tr></thead><tbody>${BP.map(([n,t])=>`<tr><td>${n}</td><td class="num2">${t}</td></tr>`).join('')}</tbody></table>`;
     return {key:'d'+a[0]+b[0],label:`Destilleren ${a[0]} en ${b[0]}`,prompt:`<div class="ask">Je wilt een mengsel van ${a[0]} en ${b[0]} scheiden en beide stoffen houden.</div><div class="big">${a[0]} + ${b[0]}</div>`,table:{t:'Tabel: kookpunten',h:tbl},
       steps:[ch('Welke scheidingsmethode gebruik je?',mOpts,'destilleren',{hint:'Je wilt beide vloeistoffen houden. Ze hebben een verschillend kookpunt.',why:METH.destilleren.d}),
-        ch('Welke stof wordt het destillaat?',[{v:a[0]},{v:b[0]}],a[0],{hint:'Het destillaat is de stof met het laagste kookpunt.',why:`${a[0]} kookt bij ${a[1]} °C, eerder dan ${b[0]} (${b[1]} °C).`}),
-        nf('Op welke temperatuur stel je de verwarming in?',[{id:'T',unit:'°C',want:(a[1]+b[1])/2,ok:x=>x>a[1]&&x<b[1],show:`${Math.round((a[1]+b[1])/2)}`,aria:'temperatuur',msg:x=>x<=a[1]?`Bij ${nl(x)} °C kookt ${a[0]} nog niet.`:`Bij ${nl(x)} °C kookt ${b[0]} ook: dan verdampen ze allebei.`}],{hint:`Boven het kookpunt van ${a[0]}, maar onder dat van ${b[0]}.`,why:`Tussen ${a[1]} °C en ${b[1]} °C: dan kookt alleen ${a[0]}.`})],
-      view:Q=>{ const T=Q.si>=3||Q.done?Math.round((a[1]+b[1])/2):null; return {html:`<div class="svgwrap" id="appv"></div>`,cap:cap(T?`Bij ${T} °C verdampt alleen ${a[0]}.`:'Destilleren'),after:el=>{ if(T) animate(el.querySelector('#appv'),2600,t=>APP.destilleren({t,temp:T,labels:true})); else el.querySelector('#appv').innerHTML=APP.destilleren({t:0,labels:true}); }}; }}; }
+        ch('Welke stof wordt het destillaat?',[{v:a[0]},{v:b[0]}],a[0],{hint:'In dit model kijken we naar de stof met het laagste kookpunt. In een echt mengsel kan de andere stof ook mee verdampen.',why:`${a[0]} kookt bij ${a[1]} °C, eerder dan ${b[0]} (${b[1]} °C).`}),
+        nf('Op welke temperatuur stel je de verwarming in?',[{id:'T',unit:'°C',want:(a[1]+b[1])/2,ok:x=>x>a[1]&&x<b[1],show:`${Math.round((a[1]+b[1])/2)}`,aria:'temperatuur',msg:x=>x<=a[1]?`${nl(x)} °C is niet hoger dan het kookpunt van zuiver ${a[0]}.`:`${nl(x)} °C is niet lager dan het kookpunt van zuiver ${b[0]}.`}],{hint:`Boven het kookpunt van ${a[0]}, maar onder dat van ${b[0]}.`,why:`In dit model kies je een temperatuur tussen de kookpunten van de twee zuivere stoffen. Het mengsel kan bij een andere temperatuur koken en beide stoffen kunnen verdampen.`})],
+      view:Q=>{ const T=Q.si>=3||Q.done?Math.round((a[1]+b[1])/2):null; return {html:`<div class="svgwrap" id="appv"></div>`,cap:cap(T?`Vereenvoudigd model: ${T} °C ligt tussen de kookpunten van de zuivere stoffen.`:'Destilleren'),after:el=>{ if(T) animate(el.querySelector('#appv'),2600,t=>APP.destilleren({t,temp:T,labels:true})); else el.querySelector('#appv').innerHTML=APP.destilleren({t:0,labels:true}); }}; }}; }
   // twee stappen: zand + zout + water
   const sc=pick([{m:'zand, zout en water',a:'zand',b:'zout'},{m:'krijt, suiker en water',a:'krijt',b:'suiker'}]);
   return {key:'tw'+sc.m,label:`${sc.m} scheiden`,prompt:`<div class="ask">Je hebt een mengsel van</div><div class="big">${sc.m}</div><div class="kind">je wilt het ${sc.b} overhouden</div>`,
