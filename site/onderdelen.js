@@ -71,6 +71,9 @@ window.VAKKEN = [
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
   ]},
+  { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
+    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" }
+  ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
     { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" }
@@ -648,6 +651,15 @@ window.ONDERDELEN = [
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
+  },
+  {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Motorenlab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    plaatje: "img/motorenlab.jpg",
+    bestand: "techniek/motorenlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
