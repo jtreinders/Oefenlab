@@ -678,6 +678,42 @@ F.dier = function (opt) {
   }};
 };
 
+/* ================= ANATOMIE (tekening van LadyofHats, publiek domein) ================= */
+/* De tekening zelf staat in ademhaling-anatomie.jpg (uitsnede van "Respiratory system complete numbered.svg",
+   Mariana Ruiz Villarreal (LadyofHats), Wikimedia Commons, publiek domein; nummers en lijnen weggehaald).
+   opt.namen: namen tonen; opt.klik(id, g): een onderdeel is gekozen; opt.alleen: lijst met id's die je ziet. */
+var ANA = [
+  ['neusholte', 178.6, 123, 112, 104, 'end'], ['mondholte', 209.3, 215.9, 128, 230, 'end'], ['keelholte', 255.1, 223.7, 306, 214, 'start'],
+  ['strotklepje', 240.7, 243.3, 160, 262, 'end'], ['strottenhoofd', 248.6, 285.9, 160, 296, 'end'], ['slokdarm', 259.7, 278, 306, 262, 'start'],
+  ['luchtpijp', 246, 318.6, 306, 312, 'start'], ['bronchien', 277.4, 416, 430, 396, 'start'], ['longen', 157, 431.7, 98, 440, 'end'],
+  ['middenrif', 117.7, 600.5, 100, 640, 'end'], ['longblaasjes', 372.9, 125.6, 352, 60, 'middle'], ['haarvaten', 481.5, 140.6, 500, 60, 'middle']];
+var ANANAAM = {bronchien: 'bronchiën'};
+F.anatomie = function (opt) {
+  opt = opt || {};
+  var s = svgOpen('30 44 535 661', 'Tekening van het ademhalingsstelsel: neusholte, mondholte, keelholte, strotklepje, strottenhoofd, slokdarm, luchtpijp, bronchiën, longen en middenrif. Rechtsboven een vergroting van longblaasjes met haarvaten.', 'ana');
+  s += '<image href="ademhaling-anatomie.jpg" x="30" y="44" width="535" height="661"/>';
+  ANA.forEach(function (a) {
+    if (opt.alleen && opt.alleen.indexOf(a[0]) < 0) return;
+    var naam = ANANAAM[a[0]] || a[0], tx = a[5] === 'end' ? a[3] - 4 : a[5] === 'start' ? a[3] + 4 : a[3];
+    s += '<g class="an-deel" data-id="' + a[0] + '" tabindex="0" role="button" aria-label="' + naam + '">' +
+      '<path class="an-lijn" d="M' + a[1] + ' ' + a[2] + ' L' + a[3] + ' ' + (a[4] - 4) + '" stroke="#16233b" stroke-width="1" fill="none"/>' +
+      '<circle cx="' + a[1] + '" cy="' + a[2] + '" r="9" fill="transparent"/><circle class="an-punt" cx="' + a[1] + '" cy="' + a[2] + '" r="4.5" fill="#fff" stroke="#16233b" stroke-width="2"/>' +
+      '<text class="an-naam k vet halo" x="' + tx + '" y="' + a[4] + '" text-anchor="' + a[5] + '">' + naam + '</text></g>';
+  });
+  return {svg: s + '</svg>', start: function (root) {
+    var delen = qa(root, '.an-deel');
+    function namen(aan) { delen.forEach(function (g) { q(g, '.an-naam').style.display = aan ? '' : 'none'; q(g, '.an-lijn').style.display = aan ? '' : 'none'; }); }
+    namen(opt.namen !== false);
+    root._namen = namen;
+    delen.forEach(function (g) {
+      function kies() { delen.forEach(function (x) { x.classList.toggle('gekozen', x === g); }); if (opt.klik) opt.klik(g.dataset.id, g); }
+      g.addEventListener('click', kies);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kies(); } });
+    });
+    return function () {};
+  }};
+};
+
 /* maakt id's in een tekening uniek, zodat dezelfde tekening twee keer op de pagina kan staan */
 var teller = 0;
 function uniek(html) {
