@@ -2,7 +2,7 @@
    Voortgang en keuzes alleen in localStorage (voorvoegsel ademhaling_). */
 (function () {
 'use strict';
-var AP = window.ADEMPLAAT, TK = window.TK, F = TK.fig, U = window.UITLEG, V = window.VRAGEN;
+var AP = window.ADEMPLAAT2 || window.ADEMPLAAT, TK = window.TK, F = TK.fig, U = window.UITLEG, V = window.VRAGEN;
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function lees(k, d) { try { var v = localStorage.getItem('ademhaling_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -136,7 +136,7 @@ lab.stelsel = (function () {
   function teken() {
     if (p) p.stop();
     p = AP.maak($('#s-plaat'), {klik: klik, namen: modus === 'bekijk' ? $('#s-namen').checked : modus === 'volg', modus: soort, via: via,
-      lucht: modus === 'bekijk' ? $('#s-lucht').checked : false, knop: $('#s-speel'), knopDoos: $('#s-speel').parentNode, verbergNaam: modus === 'benoem', stil: modus !== 'bekijk',
+      lucht: modus === 'bekijk' ? $('#s-lucht').checked : false, ribben: modus !== 'bekijk' || $('#s-ribben').checked, knop: $('#s-speel'), knopDoos: $('#s-speel').parentNode, verbergNaam: modus === 'benoem', stil: modus !== 'bekijk',
       opFase: function (inad) { $('#s-fase').textContent = inad ? (soort === 'borst' ? 'Inademen: de tussenribspieren trekken samen.' : 'Inademen: het middenrif trekt samen en wordt platter.') : (soort === 'borst' ? 'Uitademen: de tussenribspieren ontspannen.' : 'Uitademen: het middenrif ontspant en wordt weer bol.'); }});
     $('#s-speel').hidden = modus !== 'bekijk';
     if (modus === 'volg') tekenVolg();
@@ -213,6 +213,7 @@ lab.stelsel = (function () {
   $$('#s-via button').forEach(function (b) { b.addEventListener('click', function () { via = b.dataset.v; seg('#s-via', 'v', via); if (p) p.zetVia(via); }); });
   $('#s-namen').addEventListener('change', function () { if (p) p.namen(this.checked); if (d3) d3.namen(this.checked); });
   $('#s-lucht').addEventListener('change', function () { if (p) p.zetLucht(this.checked); if (d3) d3.lucht(this.checked); });
+  $('#s-ribben').addEventListener('change', function () { if (p && p.ribben) p.ribben(this.checked); });
   $('#s-opnieuw').addEventListener('click', startVolg);
   $('#s-bopnieuw').addEventListener('click', startBenoem);
   seg('#s-soort', 'a', soort);
@@ -227,6 +228,7 @@ lab.stelsel = (function () {
     $('#s-modus').hidden = !schema; $('#s-via').hidden = !schema; $('#s-fase').hidden = !schema; $('#s-bekijk .vraagje').hidden = !schema;
     $('#s-soort').hidden = z === 'anatomie' || z === 'luchtwegen';
     $('#s-lucht').parentNode.hidden = z === 'anatomie';
+    $('#s-ribben').parentNode.hidden = z !== 'tekening';
     $('#s-legenda').hidden = z === 'anatomie';
     if (!schema && modus !== 'bekijk') { modus = 'bekijk'; seg('#s-modus', 'm', 'bekijk'); ['bekijk', 'volg', 'benoem'].forEach(function (x) { $('#s-' + x).hidden = x !== 'bekijk'; }); }
     if (!schema && p) { p.stop(); p = null; }
