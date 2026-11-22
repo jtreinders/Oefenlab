@@ -42,6 +42,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=magnetismelab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -531,6 +532,11 @@ function renderResultaat(){
 }
 
 /* ---------- start ---------- */
+/* link met ?tab=oefen|vrij|uitleg en &stap=1..12 (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) */
+try{const q=new URLSearchParams(location.search),tb=q.get('tab'),st=+q.get('stap');
+  if(st>=1&&st<=WALK.length)W=st-1;
+  if(tb==='oefen'||tb==='uitleg'){TAB=tb;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===tb)));if(tb==='uitleg')zetWalk();}
+}catch(e){}
 zetSpelen(speelt);render();requestAnimationFrame(stap);
 </script>
 <script src="../../terug.js" defer></script>
