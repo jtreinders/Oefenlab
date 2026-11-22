@@ -1,9 +1,9 @@
-/* Ademhalingslab – uitleg per onderwerp, naar Vivo Biologie 2 kgt (hoofdstuk 9) en Vivo Biologie 2 vmbo-t/havo (hoofdstuk 10).
+/* Ademhalingslab – uitleg per onderwerp (onderbouw vmbo-kgt t/m havo). Op de site staan bewust geen methodenamen of hoofdstuknummers.
    Eigen teksten. fig = naam van een tekening (TK.fig) of 'plaat' (het ademhalingsstelsel); opt = opties voor die tekening.
-   Lichaamstemperatuur (9.6 / 10.6) zit hier nog niet in. */
+   Lichaamstemperatuur zit hier nog niet in. */
 window.UITLEG = [
 {
-  id: 'waarom', kgt: '9.1', th: '10.1', kort: 'Waarom adem je?', titel: 'Waarom adem je?',
+  id: 'waarom', kort: 'Waarom adem je?', titel: 'Waarom adem je?',
   leerdoelen: ['de functie van het ademhalingsstelsel benoemen.', 'uitleggen hoe ademhaling, vertering en bloedsomloop samenwerken.', 'uitleggen dat planten de zuurstof maken die je inademt.', 'het belang van gezonde longen benoemen.'],
   stappen: [
     {titel: 'Ademen doe je altijd', fig: 'plaat', opt: {via: 'neus'},
@@ -17,8 +17,8 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'ademhalen', kgt: '9.2', th: '10.2', kort: 'Ademhalen', titel: 'Ademhalen',
-  leerdoelen: ['de onderdelen van het ademhalingsstelsel en hun functie benoemen.', 'uitleggen waarom je beter door je neus kunt ademen dan door je mond.', 'uitleggen hoe je ademhaalt en het verschil tussen borst- en buikademhaling benoemen.', 'benoemen hoe je ademhaling geregeld wordt (TH: waar het ademcentrum zit en wat de prikkel is).'],
+  id: 'ademhalen', kort: 'Ademhalen', titel: 'Ademhalen',
+  leerdoelen: ['de onderdelen van het ademhalingsstelsel en hun functie benoemen.', 'uitleggen waarom je beter door je neus kunt ademen dan door je mond.', 'uitleggen hoe je ademhaalt en het verschil tussen borst- en buikademhaling benoemen.', 'benoemen hoe je ademhaling geregeld wordt: waar het ademcentrum zit en wat de prikkel is.'],
   stappen: [
     {titel: 'De weg van de lucht', fig: 'plaat', opt: {via: 'neus', hl: ['neusholte', 'keelholte', 'luchtpijp', 'bronchien', 'longen', 'longblaasjes']},
       tekst: '<p>Als je inademt, legt de lucht deze weg af:</p><ol style="padding-left:1.3em;max-width:68ch"><li><b>neusholte</b> (of mondholte)</li><li><b>keelholte</b></li><li><b>luchtpijp</b></li><li>twee <b>bronchiën</b>, die zich steeds verder vertakken</li><li><b>longblaasjes</b></li></ol><p>Bij het uitademen gaat de lucht dezelfde weg terug.</p><p class="kader">De rode stipjes stellen zuurstof voor, de grijze koolstofdioxide.</p>'},
@@ -33,11 +33,11 @@ window.UITLEG = [
     {titel: 'Het klokmodel', fig: 'klok', opt: {vergelijk: true},
       tekst: '<p>Met een <b>klokmodel</b> kun je de buikademhaling nadoen. Een glazen stolp is de borstkas, de ballonnen zijn de longen en het rubber vlies is het middenrif.</p><p>Trek je het vlies omlaag, dan wordt de ruimte in de stolp groter. De ballonnen worden groter en er stroomt lucht in. Duw je het vlies omhoog, dan stroomt de lucht er weer uit.</p><p>In Vrij proberen kun je het vlies zelf bewegen.</p>'},
     {titel: 'Wie regelt je ademhaling?', fig: 'inspanning', opt: {niveau: 0.4},
-      tekst: '<p>Je cellen maken koolstofdioxide. In je <b>halsslagaders</b> zitten zintuigen die meten hoeveel koolstofdioxide er in je bloed zit. Ze sturen dat door naar je hersenen.</p><p>Het deel van de hersenen dat je ademhaling regelt, heet het <b>ademcentrum</b>. Het ligt in de <b>hersenstam</b>. Zit er veel koolstofdioxide in je bloed, dan stuurt het ademcentrum meer signalen naar je ademhalingsspieren. Je ademt sneller en dieper. Zo blijft de hoeveelheid koolstofdioxide in je bloed gelijk.</p><p class="kader">Het ademcentrum en de hersenstam staan in het TH-boek. In het kgt-boek staat: je hersenen regelen het.</p>'}
+      tekst: '<p>Je cellen maken koolstofdioxide. In je <b>halsslagaders</b> zitten zintuigen die meten hoeveel koolstofdioxide er in je bloed zit. Ze sturen dat door naar je hersenen.</p><p>Het deel van de hersenen dat je ademhaling regelt, heet het <b>ademcentrum</b>. Het ligt in de <b>hersenstam</b>. Zit er veel koolstofdioxide in je bloed, dan stuurt het ademcentrum meer signalen naar je ademhalingsspieren. Je ademt sneller en dieper. Zo blijft de hoeveelheid koolstofdioxide in je bloed gelijk.</p>'}
   ]
 },
 {
-  id: 'gaswisseling', kgt: '9.3', th: '10.3', kort: 'Gaswisseling', titel: 'Gaswisseling',
+  id: 'gaswisseling', kort: 'Gaswisseling', titel: 'Gaswisseling',
   leerdoelen: ['de bouw en functie van de longblaasjes benoemen.', 'beschrijven hoe de gaswisseling in de longblaasjes gaat.', 'beschrijven hoe de gaswisseling tussen bloed en lichaamscellen gaat.', 'benoemen waarin ingeademde en uitgeademde lucht verschillen.'],
   stappen: [
     {titel: 'Longblaasjes', fig: 'plaat', opt: {lucht: true, hl: ['longblaasjes', 'bronchien']},
@@ -51,7 +51,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'gezond', kgt: '9.4', th: '10.4', kort: 'Gezonde longen', titel: 'Gezonde longen',
+  id: 'gezond', kort: 'Gezonde longen', titel: 'Gezonde longen',
   leerdoelen: ['benoemen waardoor fijnstof je ademhaling belemmert.', 'benoemen waardoor roken (en vapen) ongezond is.', 'benoemen wat er aan de hand is bij astma en bronchitis.', 'benoemen wat er aan de hand is bij longemfyseem en COPD.'],
   stappen: [
     {titel: 'Luchtvervuiling en fijnstof', fig: 'fijnstof',
@@ -71,7 +71,7 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'verbranding', kgt: '9.5', th: '10.5', kort: 'Verbranding', titel: 'Verbranding en energie',
+  id: 'verbranding', kort: 'Verbranding', titel: 'Verbranding en energie',
   leerdoelen: ['uitleggen dat je cellen bij de verbranding energie vrijmaken.', 'benoemen dat bij verbranding zuurstof nodig is en koolstofdioxide vrijkomt.', 'de verbranding in je cellen in een schema weergeven.', 'uitleggen dat verbranding en fotosynthese samen een kringloop vormen.'],
   stappen: [
     {titel: 'Energie uit verbranding', fig: 'verbranding',
@@ -85,8 +85,8 @@ window.UITLEG = [
   ]
 },
 {
-  id: 'dieren', kgt: '9.7', th: '10.7', kort: 'Dieren', titel: 'Extra: Ademhaling bij dieren',
-  leerdoelen: ['uitleggen hoe vissen ademen (bouw en werking van kieuwen).', 'uitleggen hoe insecten ademen.', 'uitleggen hoe amfibieën ademen.', 'de bouw en werking van het ademhalingsstelsel van vogels beschrijven (TH).'],
+  id: 'dieren', kort: 'Dieren', titel: 'Extra: Ademhaling bij dieren',
+  leerdoelen: ['uitleggen hoe vissen ademen (bouw en werking van kieuwen).', 'uitleggen hoe insecten ademen.', 'uitleggen hoe amfibieën ademen.', 'de bouw en werking van het ademhalingsstelsel van vogels beschrijven.'],
   stappen: [
     {titel: 'Vissen: kieuwen', fig: 'dier', opt: {soort: 'vis'},
       tekst: '<p>Vissen hebben geen longen. Ze ademen met <b>kieuwen</b>. Een vis hapt steeds water. Het water stroomt langs de kieuwen en gaat bij de <b>kieuwdeksels</b> weer naar buiten.</p><p>Kieuwen bestaan uit dunne <b>kieuwplaatjes</b> met veel haarvaten. Het bloed neemt daar zuurstof uit het water op en geeft koolstofdioxide af.</p><p>Met kieuwen komt er minder zuurstof binnen dan met longen. Voor een vis is dat geen probleem: vissen zijn <b>koudbloedig</b>. Ze verbranden geen brandstof om warm te blijven en hebben minder zuurstof nodig.</p>'},

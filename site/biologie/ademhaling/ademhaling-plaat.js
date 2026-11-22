@@ -58,7 +58,7 @@ var NAMEN = [
 function svg(opt) {
   opt = opt || {};
   var s = '<svg class="plaat ad-plaat" viewBox="0 0 600 720" role="img" aria-label="Het ademhalingsstelsel. Bovenaan het hoofd van opzij, met de neusholte, de mondholte en de keelholte. Daaronder de luchtpijp. In de borst splitst de luchtpijp zich in twee bronchiën, die zich vertakken in de twee longen. Rechts een vergroting van de longblaasjes. Onder de longen ligt het middenrif. Tussen de ribben zitten de tussenribspieren.">';
-  s += '<defs><clipPath id="ad-insetclip"><circle cx="' + INSET[0] + '" cy="' + INSET[1] + '" r="' + (INSET[2] - 2) + '"/></clipPath></defs>';
+  s += '<defs><radialGradient id="ad-longkl" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fbd3d7"/><stop offset=".6" stop-color="#f0a9b1"/><stop offset="1" stop-color="#d77c89"/></radialGradient><clipPath id="ad-insetclip"><circle cx="' + INSET[0] + '" cy="' + INSET[1] + '" r="' + (INSET[2] - 2) + '"/></clipPath></defs>';
   /* romp (van voren) en hals */
   s += '<path class="ad-romp" d="M262 300 L262 318 C206 322 152 332 134 374 C124 450 126 560 138 712 L462 712 C474 560 476 450 466 374 C448 332 398 322 364 318 L364 300 Z" fill="' + HUID + '" stroke="' + HUIDLIJN + '" stroke-width="2.5"/>';
   /* hoofd (van opzij, naar links kijkend) */
@@ -103,7 +103,7 @@ function svg(opt) {
   /* longen + bronchiën: één groep die meebeweegt */
   var longR = 'M288 372 C272 360 236 358 210 372 C178 392 166 450 164 520 C162 560 166 590 176 606 C200 588 256 580 290 594 C292 540 292 470 288 372 Z';
   var longL = 'M312 372 C328 360 364 358 390 372 C422 392 434 450 436 520 C438 560 434 590 424 606 C404 596 380 592 362 596 C350 580 330 566 316 560 C312 500 312 430 312 372 Z';
-  s += '<g class="ad-longen">' + deel('longen', '<path class="ad-vorm ad-long" d="' + longR + '"/><path class="ad-vorm ad-long" d="' + longL + '"/>', longR + ' ' + longL, 'vlak');
+  s += '<g class="ad-longen">' + deel('longen', '<path class="ad-vorm ad-long" fill="url(#ad-longkl)" d="' + longR + '"/><path class="ad-vorm ad-long" fill="url(#ad-longkl)" d="' + longL + '"/>', longR + ' ' + longL, 'vlak');
   var brBuis = '', brHit = '';
   ['r', 'l'].forEach(function (k) {
     brBuis += '<path class="ad-buis b1" d="' + P(BR[k].hoofd) + '"/>'; brHit += P(BR[k].hoofd) + ' ';

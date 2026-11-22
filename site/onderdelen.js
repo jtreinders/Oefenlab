@@ -64,6 +64,7 @@ window.VAKKEN = [
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
+    { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -801,6 +802,15 @@ window.ONDERDELEN = [
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Ademhalingslab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    plaatje: "img/ademhalingslab.jpg",
+    bestand: "biologie/ademhaling/ademhalingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

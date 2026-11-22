@@ -68,7 +68,7 @@ function tekenStap() {
   var o = U[uOnd], st = o.stappen;
   if (uStap >= st.length) uStap = st.length - 1;
   var s = st[uStap];
-  $('#u-ld').innerHTML = '<li class="ld-kop">' + esc(o.titel) + ' <span class="ld-bron">(kgt ' + o.kgt + ' · TH ' + o.th + ')</span> · aan het eind kun je:</li>' + o.leerdoelen.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
+  $('#u-ld').innerHTML = '<li class="ld-kop">' + esc(o.titel) + ' · aan het eind kun je:</li>' + o.leerdoelen.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
   $('#u-stapnr').textContent = 'Stap ' + (uStap + 1) + ' van ' + st.length;
   $('#u-titel').textContent = s.titel;
   $('#u-tekst').innerHTML = s.tekst;

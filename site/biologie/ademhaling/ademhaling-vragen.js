@@ -1,4 +1,4 @@
-/* Ademhalingslab – vragen voor Oefenen. Eigen vragen, naar de leerdoelen van Vivo 2 kgt H9 en Vivo 2 vmbo-t/havo H10.
+/* Ademhalingslab – vragen voor Oefenen. Eigen vragen voor de onderbouw (vmbo-kgt t/m havo).
    o: onderwerp (id uit UITLEG). Soorten: mc (opts, a = index), volgorde (items in de goede volgorde),
    wijs (klik op de plaat; a = id van het onderdeel). De app maakt zelf nog aanwijsvragen bij de plaat. */
 window.VRAGEN = [

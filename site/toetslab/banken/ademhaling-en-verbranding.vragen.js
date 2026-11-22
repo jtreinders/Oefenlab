@@ -1,7 +1,6 @@
 /* Vragenbank: Ademhaling en verbranding (biologie)
-   Eigen vragen, gemaakt naar de leerdoelen van Vivo Biologie 2 kgt (hoofdstuk 9) en Vivo Biologie 2 vmbo-t/havo (hoofdstuk 10):
-   ademhalen, gaswisseling, gezonde longen, verbranding en energie, en ademhaling bij dieren.
-   Lichaamstemperatuur (9.6 / 10.6) zit hier nog niet in. Geen hoofdstuknummers in de teksten. */
+   Eigen vragen voor de onderbouw: ademhalen, gaswisseling, gezonde longen, verbranding en energie, en ademhaling bij dieren.
+   Lichaamstemperatuur zit hier nog niet in. Geen methodenamen of hoofdstuknummers in de teksten. */
 (function(){
 function lab(id) { return ['../biologie/ademhaling/ademhalingslab.html?tab=uitleg&onderwerp=' + id, 'Bekijk dit in het Ademhalingslab']; }
 const GT=['vmbo-gt','havo'];
