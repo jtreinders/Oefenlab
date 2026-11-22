@@ -1,3 +1,10 @@
+# Rekenlab 4R · 4Q geïntegreerd, 85 vaardigheden en generator 2.15.0
+
+Onder **Verbanden** oefenen leerlingen frequentietabellen, beelddiagrammen,
+staafdiagrammen en rekenkundige gemiddelden. Zie de [acceptatie en
+bewijsgrenzen](integratie4q/acceptatie.md) en de [actuele
+dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4P · 81 vaardigheden en generator 2.14.0
 
 Onder **Meten en maten** oefenen leerlingen omtrek, rechthoekoppervlakte

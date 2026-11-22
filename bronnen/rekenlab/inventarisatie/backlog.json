@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "selection": [],
-  "selectionReason": "4P verwerkt omtrek, rechthoekoppervlakte en lijnen en hoeken. Classificatie staat bij #631.",
+  "selectionReason": "4Q verwerkt tabellen, diagrammen en gemiddelden. Meetkundige classificatie staat bij #631.",
   "items": [
     {
       "id": "rk.g.019",
@@ -567,22 +567,6 @@
       ]
     },
     {
-      "id": "rk.b.003",
-      "status": "ontbreekt",
-      "score": 48,
-      "prerequisiteDependents": 4,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.g.001",
-        "rk.g.008"
-      ]
-    },
-    {
       "id": "rk.b.004",
       "status": "gedeeltelijke_runtimeoverlap",
       "score": 48,
@@ -871,23 +855,6 @@
       "needed": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02).",
       "dependencies": [
         "rk.b.011"
-      ]
-    },
-    {
-      "id": "rk.b.026",
-      "status": "ontbreekt",
-      "score": 40,
-      "prerequisiteDependents": 2,
-      "poVmboRelevance": "po7",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.g.008",
-        "rk.g.014",
-        "rk.g.052"
       ]
     },
     {
@@ -1590,22 +1557,6 @@
       ]
     },
     {
-      "id": "rk.b.021",
-      "status": "ontbreekt",
-      "score": 28,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.b.003",
-        "rk.b.005"
-      ]
-    },
-    {
       "id": "rk.b.022",
       "status": "ontbreekt",
       "score": 28,
@@ -1749,22 +1700,6 @@
       "dependencies": [
         "rk.b.011",
         "rk.b.014"
-      ]
-    },
-    {
-      "id": "rk.b.020",
-      "status": "ontbreekt",
-      "score": 24,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.g.010",
-        "rk.b.001"
       ]
     },
     {

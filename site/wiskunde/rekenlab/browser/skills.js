@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {statisticsRows,statisticsPolicies} from './gegevens4q/index.js';
 import {geometryRows,geometryPolicies} from './meetkunde4p/runtime.js';
 import {round4oRows,round4oPolicies} from './breuken4o/runtime.js';
 import {fractionRows,fractionPolicies} from './breuken4n/runtime.js';
@@ -242,6 +243,8 @@ export const v212Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,
 for(const s of round4oRows){skills[s.id]=s;coveragePolicies[s.id]=round4oPolicies[s.id];}
 export const v213Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of geometryRows){skills[s.id]=s;coveragePolicies[s.id]=geometryPolicies[s.id];}
+export const v214Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of statisticsRows){skills[s.id]=s;coveragePolicies[s.id]=statisticsPolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.
@@ -258,5 +261,5 @@ export function prerequisiteFor(id,diagnostic){
  if(diagnostic==='remainder-meaning')return null;
  return skills[id].prerequisites[0]||null;
 }
-export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen',M:'Meten en maten'};
+export const modules={A:'Tafels en delen',B:'Breuken',C:'Verbanden',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen',M:'Meten en maten'};
 export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};

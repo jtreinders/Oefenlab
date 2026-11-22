@@ -60,6 +60,7 @@ async function main(){
    assert.deepEqual(errors,[]);await ctx.close();
   }
   await require('./browser-4p.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4q.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
