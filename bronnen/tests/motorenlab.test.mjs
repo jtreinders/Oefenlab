@@ -89,7 +89,7 @@ test('getallen lezen zoals een leerling ze typt',()=>{
 test('vragen: 3000 stuks, elke stap heeft één goed antwoord dat klopt',()=>{
   const r=rng(7);
   for(let i=0;i<3000;i++){
-    const niv=1+(i%7),q=K.maakVraag(niv,r);
+    const niv=1+(i%8),q=K.maakVraag(niv,r);
     assert.ok(q.stappen.length>=1&&q.groot&&q.uitleg&&q.kort,`niveau ${niv}`);
     assert.ok(q.stappen.some(s=>!s.tussen),'de eindvraag is nooit een tussenstap');
     assert.ok(!q.stappen.at(-1).tussen,'laatste stap is de eindvraag');
@@ -105,9 +105,18 @@ test('vragen: 3000 stuks, elke stap heeft één goed antwoord dat klopt',()=>{
       }
     }
     if(q.niveau===2){
-      const m=K.motor(q.beeld.motor),slag=K.slag(m,q.beeld.hoek),eind=q.stappen.at(-1);
-      assert.equal(eind.opties[eind.goed],K.SLAGNAAM[slag]);
+      const m=K.motor(q.beeld.motor),eind=q.stappen.at(-1),goed=eind.opties[eind.goed];
+      if(m.takt===4)assert.equal(goed,K.SLAGNAAM[K.slag(m,q.beeld.hoek)]);
+      else if(q.tag.includes('carter'))assert.equal(goed,K.CARTER2[K.carter2(q.beeld.hoek)]);
+      else assert.equal(goed,K.PROCES2[K.proces2(q.beeld.hoek)]);
       assert.equal(q.stappen[0].opties[q.stappen[0].goed],K.richting(q.beeld.hoek));
+    }
+    if(q.niveau===7){
+      const m=K.motor(q.beeld.motor),st=K.storing(q.beeld.storing),eind=q.stappen.at(-1);
+      assert.ok(st.motoren.includes(m.id),'storing past bij de motor');
+      assert.equal(eind.opties[eind.goed],st.naam);
+      for(const o of eind.opties)assert.ok(K.storingenVan(m).some(x=>x.naam===o),`${o} past niet bij ${m.id}`);
+      assert.equal(q.stappen[0].opties[q.stappen[0].goed],st.soort);
     }
     if(q.niveau===4&&q.tag==='viertakt'){
       const eind=q.stappen.at(-1);assert.equal(eind.opties[eind.goed],K.SLAGNAAM[K.slag(K.motor('viertakt-benzine'),q.beeld.naAntwoord.hoek)]);
@@ -119,4 +128,35 @@ test('vragen: 3000 stuks, elke stap heeft één goed antwoord dat klopt',()=>{
 test('beeld verklapt niets: vragen zonder voorAntwoord tonen het antwoord pas na afloop',()=>{
   const r=rng(3);
   for(let i=0;i<500;i++){const q=K.maakVraag(4,r);assert.ok(q.beeld.wachten&&q.beeld.naAntwoord);}
+});
+
+test('storingen: elke storing is compleet en past bij minstens één motor',()=>{
+  for(const st of K.STORINGEN.filter(x=>x.id!=='geen')){
+    assert.ok(st.merk.length>=2&&st.binnen&&st.doe&&K.SOORTEN.includes(st.soort),st.id);
+    assert.ok(st.motoren.length>=1&&st.motoren.every(id=>K.MOTOREN.some(m=>m.id===id)),st.id);
+  }
+  for(const m of K.MOTOREN)assert.ok(K.storingenVan(m).length>=5,`${m.id} heeft te weinig storingen voor afleiders`);
+  assert.ok(!K.storingenVan(K.motor('viertakt-diesel')).some(x=>x.id==='bougie'),'een diesel heeft geen bougie');
+  assert.ok(!K.storingenVan(K.motor('tweetakt')).some(x=>x.id==='olie'||x.id==='klep'),'tweetakt: geen oliebad en geen kleppen');
+});
+
+test('storingen: effect op verbranding, druk en inhoud',()=>{
+  const b=K.motor('viertakt-benzine'),d=K.motor('viertakt-diesel'),t=K.motor('tweetakt');
+  const piek=(m,st,cyc=0)=>Math.max(...Array.from({length:m.cyclus},(_,h)=>K.druk(m,h,m.epsStd,st,cyc)));
+  for(const m of [b,t]){
+    assert.equal(K.verbrand(m,370,'bougie'),0);
+    assert.ok(piek(m,'bougie')<piek(m,'geen')/2,'zonder vonk geen drukpiek');
+    assert.equal(K.rook(m,'bougie',600%m.cyclus,0),'onverbrand');
+  }
+  assert.ok(K.inhoud(b,620,10,'bougie').vers>K.inhoud(b,620,10).vers,'onverbrand mengsel gaat de uitlaat uit');
+  for(const st of ['zuigerveren','klep','luchtfilter'])assert.ok(piek(b,st)<piek(b,'geen'),st);
+  assert.ok(K.inhoud(b,300,10,'luchtfilter').vers<K.inhoud(b,300,10).vers,'luchtfilter: minder vulling');
+  // haperen: niet elke cyclus ontsteekt
+  const keren=(m,st)=>[0,1,2,3,4,5].filter(c=>K.ontsteekt(m,st,c)).length;
+  assert.equal(keren(b,'diesel-in-benzine'),2);assert.equal(keren(d,'benzine-in-diesel'),4);assert.equal(keren(b,'geen'),6);
+  assert.ok(K.verbrand(d,380,'benzine-in-diesel',0)<K.verbrand(d,380,'geen',0),'benzine in diesel: verbranding te laat');
+  // tweetakt: verbranding loopt over 0° heen en hoort bij één werkcyclus
+  for(let c=0;c<6;c++){const a=K.verbrand(t,350,'diesel-in-benzine',c)>0,z=K.verbrand(t,20,'diesel-in-benzine',c+1)>0;assert.equal(a,z,`cyclus ${c}`);}
+  assert.ok(K.smeerstoring('olie')&&K.smeerstoring('mengsmering')&&!K.smeerstoring('bougie'));
+  assert.equal(K.rook(b,'luchtfilter',600,0),'zwart');assert.equal(K.rook(b,'zuigerveren',600,0),'blauw');
 });

@@ -83,10 +83,12 @@ export const klepOverlap = () => mod(KLEPPEN.uitlaat.dicht - KLEPPEN.inlaat.open
 /* ---------- ontsteking ---------- */
 export const ONTSTEKING = 345;                       // vonk 15° vóór BDP (benzine)
 export const INSPUITING = {begin: 350, eind: 380};   // diesel
-/** Verbrandingsfractie 0–1 in de arbeidscyclus. */
-export function verbrand(m, theta) {
+/** Verbrandingsfractie 0–1 in de arbeidscyclus. st = storing, cyc = nummer van de werkcyclus. */
+export function verbrand(m, theta, st = 'geen', cyc = 0) {
   const c = m.cyclus, th = mod(theta, c);
-  const [b, e] = m.brandstof === 'diesel' ? [352, 400] : [ONTSTEKING, 385];
+  if (!ontsteekt(m, st, brandCyclus(m, th, cyc))) return 0;
+  const vt = vertraging(st);
+  const [b, e] = m.brandstof === 'diesel' ? [352 + vt, 400 + vt] : [ONTSTEKING, 385];
   let x = th;                               // tweetakt: 345–385 loopt over 0° heen
   if (c === 360 && x < 180) x += 360;
   if (x <= b) return 0; if (x >= e) return 1;
@@ -120,21 +122,30 @@ export function carter2(theta) {
 /* ---------- druk (vereenvoudigd model voor het pV-diagram) ---------- */
 const N = 1.35;
 /** Druk in bar (model). */
-export function druk(m, theta, eps) {
+export function druk(m, theta, eps, st = 'geen', cyc = 0) {
+  const p = drukNormaal(m, theta, eps, st, cyc), lek = lekverlies(st);
+  let q = 1 + (p - 1) * (1 - lek);
+  if (sid(st) === 'pingelen' && ontsteekt(m, st, brandCyclus(m, theta, cyc))) {
+    let x = mod(theta, m.cyclus); if (m.cyclus === 360 && x < 180) x += 360;
+    if (x > 362 && x < 430) q *= 1 + 0.18 * Math.sin((x - 362) * 0.6) * Math.exp(-(x - 362) / 25);
+  }
+  return q;
+}
+function drukNormaal(m, theta, eps, st, cyc) {
   const c = m.cyclus, th = mod(theta, c), V = volume(th, eps);
-  const K = m.brandstof === 'diesel' ? 2.4 : 3.6;
+  const K = ontsteekt(m, st, brandCyclus(m, th, cyc)) ? (m.brandstof === 'diesel' ? 2.4 : 3.6) : 1;
   if (m.takt === 4) {
     const V1 = volume(KLEPPEN.inlaat.dicht, eps);
     const poly = (k) => k * Math.pow(V1 / V, N);
     if (th < KLEPPEN.inlaat.dicht) return 1;
-    if (th < KLEPPEN.uitlaat.open) { const x = verbrand(m, th); return poly(1) + x * (poly(K) - poly(1)); }
+    if (th < KLEPPEN.uitlaat.open) { const x = verbrand(m, th, st, cyc); return poly(1) + x * (poly(K) - poly(1)); }
     if (th < 540) { const pe = K * Math.pow(V1 / volume(KLEPPEN.uitlaat.open, eps), N);
       const t = (th - KLEPPEN.uitlaat.open) / (540 - KLEPPEN.uitlaat.open); return 1.08 + (pe - 1.08) * Math.pow(1 - t, 2); }
     return th < 712 ? 1.08 : 1;
   }
   const V1 = volume(POORTEN.uitlaat.dicht, eps);
   const poly = k => k * Math.pow(V1 / V, N);
-  if (th >= POORTEN.uitlaat.dicht || th < POORTEN.uitlaat.open) { const x = verbrand(m, th); return poly(1) + x * (poly(K) - poly(1)); }
+  if (th >= POORTEN.uitlaat.dicht || th < POORTEN.uitlaat.open) { const x = verbrand(m, th, st, cyc); return poly(1) + x * (poly(K) - poly(1)); }
   const pe = K * Math.pow(V1 / volume(POORTEN.uitlaat.open, eps), N);
   if (th < POORTEN.spoel.open) { const t = (th - POORTEN.uitlaat.open) / (POORTEN.spoel.open - POORTEN.uitlaat.open); return 1.1 + (pe - 1.1) * Math.pow(1 - t, 2); }
   return 1.1;
@@ -155,9 +166,19 @@ export function epsOordeel(m, eps) {
 
 /* ---------- inhoud van de cilinder (voor de deeltjes in het beeld) ---------- */
 const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-/** Hoeveelheid vers mengsel/lucht en verbrand gas (0–1, 1 = volle vulling). */
-export function inhoud(m, theta, eps) {
-  const c = m.cyclus, th = mod(theta, c), x = verbrand(m, th);
+/** Hoeveelheid vers mengsel/lucht en verbrand gas (0–1, 1 = volle vulling).
+ *  Bij een storing: zonder ontsteking blijft het mengsel onverbrand (telt als vers),
+ *  met een verstopt luchtfilter komt er minder vers gas binnen. */
+export function inhoud(m, theta, eps, st = 'geen', cyc = 0) {
+  const r = inhoudNormaal(m, theta, eps, st, cyc), th = mod(theta, m.cyclus);
+  if (!ontsteekt(m, st, brandCyclus(m, th, cyc)) && (m.takt === 4 ? th >= 385 : th < 260)) {
+    r.vers += r.verbrand * 0.8; r.verbrand *= 0.2;
+  }
+  if (sid(st) === 'luchtfilter') r.vers *= 0.7;
+  return r;
+}
+function inhoudNormaal(m, theta, eps, st, cyc) {
+  const c = m.cyclus, th = mod(theta, c), x = verbrand(m, th, st, cyc);
   if (m.takt === 4) {
     const r = 0.1, Vc = volume(0, eps), Vmax = volume(180, eps), Vic = volume(KLEPPEN.inlaat.dicht, eps);
     if (th >= KLEPPEN.inlaat.open || th < KLEPPEN.inlaat.dicht) {
@@ -180,6 +201,75 @@ export function inhoud(m, theta, eps) {
   else if (th < POORTEN.spoel.dicht) car = 1 - 0.75 * smooth((th - POORTEN.spoel.open) / (POORTEN.spoel.dicht - POORTEN.spoel.open));
   else car = 0.25;
   return {...cil, carter: car};
+}
+
+/* ---------- storingen ---------- */
+const ALLE = ['viertakt-benzine', 'viertakt-diesel', 'tweetakt'];
+export const SOORTEN = ['de ontsteking', 'de brandstof', 'de smering', 'de afdichting van de cilinder', 'de luchttoevoer'];
+export const STORINGEN = [
+  {id: 'geen', naam: 'Geen storing', motoren: ALLE},
+  {id: 'bougie', naam: 'De bougie geeft geen vonk', soort: 'de ontsteking', motoren: ['viertakt-benzine', 'tweetakt'],
+   merk: ['De motor slaat niet aan. De startmotor draait hem wel rond.', 'Je ruikt benzine bij de uitlaat.'],
+   binnen: 'Het mengsel wordt aangezogen en samengeperst, maar niets steekt het aan. Er is geen arbeidsslag. Het onverbrande mengsel gaat bij de uitlaat naar buiten.',
+   doe: 'Draai de bougie eruit. Kijk of hij nat, vuil of versleten is. Controleer of er een vonk komt (bougiekabel, bobine).'},
+  {id: 'diesel-in-benzine', naam: 'Diesel getankt in een benzinemotor', soort: 'de brandstof', motoren: ['viertakt-benzine', 'tweetakt'],
+   merk: ['Vlak na het tanken gaat de motor haperen en slaat hij af.', 'Er komt veel donkere rook uit de uitlaat.'],
+   binnen: 'Dieselolie verdampt slecht. De vonk krijgt het mengsel vaak niet aan. Wat wel brandt, verbrandt half en gaat als rook naar buiten.',
+   doe: 'Stop en rijd niet verder. Laat de tank leegpompen en tank de goede brandstof. Controleer daarna de bougies.'},
+  {id: 'benzine-in-diesel', naam: 'Benzine getankt in een dieselmotor', soort: 'de brandstof', motoren: ['viertakt-diesel'],
+   merk: ['Vlak na het tanken start de motor slecht en loopt hij onregelmatig.', 'De motor klopt en verliest vermogen.'],
+   binnen: 'Benzine ontbrandt slecht vanzelf in hete lucht. Soms gebeurt er niets, soms ontbrandt de brandstof te laat. Benzine smeert de brandstofpomp ook niet.',
+   doe: 'Start de motor niet (meer). Laat de tank leegpompen en het brandstofsysteem doorspoelen.'},
+  {id: 'pingelen', naam: 'Benzine met een te laag octaangetal (pingelen)', soort: 'de brandstof', motoren: ['viertakt-benzine', 'tweetakt'],
+   merk: ['Bij optrekken hoor je een metalig tikken.', 'Op den duur raakt de zuiger beschadigd.'],
+   binnen: 'Een deel van het mengsel ontbrandt vanzelf, voordat de vlam van de bougie er is. De vlammen botsen en de druk springt op en neer.',
+   doe: 'Tank benzine met het octaangetal uit de handleiding. Laat ook de ontsteking controleren: te vroeg geeft hetzelfde.'},
+  {id: 'olie', naam: 'Te weinig motorolie', soort: 'de smering', motoren: ['viertakt-benzine', 'viertakt-diesel'],
+   merk: ['Het oliedruklampje gaat branden.', 'De motor gaat tikken, wordt heet en loopt ten slotte vast.'],
+   binnen: 'Zonder oliefilm schuren de zuiger en de lagers van de krukas droog langs het metaal. Ze worden heet, slijten snel en lopen vast.',
+   doe: 'Zet de motor direct af. Meet het oliepeil met de peilstok, vul bij en zoek het lek.'},
+  {id: 'mengsmering', naam: 'Tweetakt getankt met benzine zonder olie', soort: 'de smering', motoren: ['tweetakt'],
+   merk: ['Vlak na het tanken wordt de motor heet en verliest hij vermogen.', 'Na korte tijd loopt hij vast (een vreter).'],
+   binnen: 'Een tweetakt krijgt zijn smering uit de olie in de benzine. Zonder olie schuurt de zuiger droog langs de cilinderwand en vreet hij vast.',
+   doe: 'Zet de motor direct af. Tank mengsmering in de verhouding uit de handleiding. Laat zuiger en cilinder controleren.'},
+  {id: 'zuigerveren', naam: 'Versleten zuigerveren', soort: 'de afdichting van de cilinder', motoren: ALLE,
+   merk: ['De motor start slecht en heeft minder vermogen.', 'Er komt blauwe rook uit de uitlaat: de motor verbruikt olie.'],
+   binnen: 'De veren dichten de zuiger niet goed af. Bij compressie en arbeid lekt gas langs de zuiger naar het carter. Olie komt in de verbrandingsruimte en verbrandt.',
+   doe: 'Doe een compressietest. Is de druk te laag, dan moeten de zuigerveren worden vervangen.'},
+  {id: 'klep', naam: 'Uitlaatklep sluit niet goed', soort: 'de afdichting van de cilinder', motoren: ['viertakt-benzine', 'viertakt-diesel'],
+   merk: ['De motor loopt onrustig en heeft minder vermogen.', 'Je hoort sissen of knallen in de uitlaat.'],
+   binnen: 'Door de spleet onder de klep ontsnapt gas tijdens de compressieslag en de arbeidsslag. De druk in de cilinder blijft lager.',
+   doe: 'Doe een compressietest. Controleer de klepspeling. Laat de klep zo nodig vervangen.'},
+  {id: 'luchtfilter', naam: 'Verstopt luchtfilter', soort: 'de luchttoevoer', motoren: ALLE,
+   merk: ['De motor heeft minder vermogen en verbruikt meer brandstof.', 'Er komt zwarte rook (roet) uit de uitlaat.'],
+   binnen: 'Er komt te weinig lucht binnen. Voor de brandstof is er te weinig zuurstof: het mengsel is te rijk. Een deel verbrandt niet helemaal en wordt roet.',
+   doe: 'Reinig of vervang het luchtfilter.'},
+];
+export const storing = id => STORINGEN.find(s => s.id === id) || STORINGEN[0];
+export const storingenVan = m => STORINGEN.filter(s => s.motoren.includes(m.id));
+const sid = st => typeof st === 'string' ? st : (st && st.id) || 'geen';
+/** Gaat de brandstof in deze werkcyclus branden? (modelpatroon bij een haperende motor) */
+export function ontsteekt(m, st, cyc) {
+  const id = sid(st);
+  if (id === 'bougie') return false;
+  if (id === 'diesel-in-benzine') return mod(cyc, 3) === 0;
+  if (id === 'benzine-in-diesel') return mod(cyc, 3) !== 1;
+  return true;
+}
+/** Bij welke werkcyclus hoort de verbranding op deze krukhoek? Tweetakt: de verbranding loopt over 0° heen. */
+export const brandCyclus = (m, theta, cyc) => m.takt === 2 && mod(theta, 360) < 300 ? cyc - 1 : cyc;
+export const vertraging = st => sid(st) === 'benzine-in-diesel' ? 18 : 0;
+/** Deel van de overdruk dat weglekt of niet wordt opgebouwd. */
+export const lekverlies = st => ({zuigerveren: 0.35, klep: 0.4, luchtfilter: 0.25})[sid(st)] || 0;
+/** Smeerstoring: de motor loopt warm en vast. */
+export const smeerstoring = st => ['olie', 'mengsmering'].includes(sid(st));
+/** Welke rook komt er uit de uitlaat? */
+export function rook(m, st, theta, cyc) {
+  const id = sid(st);
+  if (!ontsteekt(m, st, brandCyclus(m, theta, cyc))) return 'onverbrand';
+  if (id === 'luchtfilter' || id === 'diesel-in-benzine') return 'zwart';
+  if (id === 'zuigerveren') return 'blauw';
+  return 'normaal';
 }
 
 /* ---------- onderdelen ---------- */
@@ -209,12 +299,13 @@ export function onderdelenVan(m) {
 /* ---------- Oefenen: vragen maken ---------- */
 export const NIVEAUS = [
   {id: 1, titel: 'Onderdelen', zin: 'Welk onderdeel is gemarkeerd?', ex: 'zuiger · drijfstang · nokkenas'},
-  {id: 2, titel: 'Welke slag zie je?', zin: 'Kijk naar de zuiger en de kleppen van een viertaktmotor.', ex: 'inlaat · compressie · arbeid · uitlaat'},
+  {id: 2, titel: 'Wat zie je gebeuren?', zin: 'Kijk naar de zuiger, de kleppen of de poorten. Viertakt en tweetakt.', ex: 'inlaatslag · spoelen · carter'},
   {id: 3, titel: 'Kleppen en nokkenas', zin: 'Welke klep is wanneer open, en hoe snel draait de nokkenas?', ex: 'klepoverlap · n/2'},
   {id: 4, titel: 'Krukhoek en slag', zin: 'Van de stand van de krukas naar de slag. Viertakt en tweetakt.', ex: '400° → arbeidsslag'},
   {id: 5, titel: 'Benzine of diesel, twee- of viertakt', zin: 'Herken de motor aan een kenmerk.', ex: 'bougie → benzine'},
   {id: 6, titel: 'Rekenen', zin: 'Slagvolume, cilinderinhoud, compressieverhouding en arbeidsslagen.', ex: 'Vs = π/4 · D² · S'},
-  {id: 7, titel: 'Alles door elkaar', zin: 'Vragen uit alle onderdelen.', ex: 'mix'},
+  {id: 7, titel: 'Storingen zoeken', zin: 'Wat merk je, en wat is de oorzaak?', ex: 'geen vonk · te weinig olie'},
+  {id: 8, titel: 'Alles door elkaar', zin: 'Vragen uit alle onderdelen.', ex: 'mix'},
 ];
 
 const kies = (rnd, lijst) => lijst[Math.floor(rnd() * lijst.length)];
@@ -237,7 +328,35 @@ function vraagOnderdeel(rnd) {
     uitleg: `De ${ONDERDELEN[deel].naam}: ${ONDERDELEN[deel].wat}`, kort: ONDERDELEN[deel].naam};
 }
 const SLAGVENSTER = {inlaat: [35, 155], compressie: [245, 335], arbeid: [385, 475], uitlaat: [565, 695]};
+export const PROCES2 = {arbeid: 'arbeid: het gas duwt de zuiger omlaag', uitlaat: 'uitlaat: het gas stroomt weg', spoelen: 'spoelen: vers mengsel duwt het gas eruit', compressie: 'compressie: het mengsel wordt samengeperst'};
+export const CARTER2 = {aanzuigen: 'aanzuigen: vers mengsel stroomt binnen', voorcompressie: 'voorcompressie: het mengsel wordt samengeperst', overstromen: 'overstromen: het mengsel stroomt naar boven'};
+const VENSTER2 = {arbeid: [20, 85], uitlaat: [104, 116], spoelen: [140, 220], compressie: [275, 335]};
+const VENSTERC = {aanzuigen: [275, 350], voorcompressie: [40, 110], overstromen: [140, 220]};
+function poortStand(th) { return poortOpen('spoel', th) ? 'uitlaat- en spoelpoort' : poortOpen('uitlaat', th) ? 'alleen de uitlaatpoort' : 'geen poort'; }
+function vraagTweetaktBeeld(rnd) {
+  const m = motor('tweetakt'), r0 = rnd() < 0.6;
+  if (r0) {
+    const p = kies(rnd, Object.keys(VENSTER2)), hoek = tussen(rnd, ...VENSTER2[p]), r = richting(hoek), ps = poortStand(hoek);
+    return {niveau: 2, tag: 'tweetakt, boven de zuiger', vraag: 'Je ziet een tweetaktmotor. De pijl geeft aan hoe de zuiger beweegt.', groot: 'Wat gebeurt er boven de zuiger?',
+      beeld: {motor: m.id, hoek, pijl: true, voorAntwoord: true},
+      stappen: [
+        keuze(rnd, 'Beweegt de zuiger omhoog of omlaag?', r, [r === 'omhoog' ? 'omlaag' : 'omhoog'], {tussen: true, hint: 'Kijk naar de pijl bij de zuiger.'}),
+        keuze(rnd, 'Welke poorten zijn vrij (niet bedekt door de zuiger)?', ps, ['geen poort', 'alleen de uitlaatpoort', 'uitlaat- en spoelpoort'].filter(x => x !== ps), {tussen: true, hint: 'De uitlaatpoort zit rechts, hoger dan de spoelpoort links.'}),
+        keuze(rnd, 'Wat gebeurt er boven de zuiger?', PROCES2[p], Object.keys(PROCES2).filter(x => x !== p).map(x => PROCES2[x]),
+          {hint: 'Poorten dicht: omlaag = arbeid, omhoog = compressie. Alleen de uitlaat open: uitlaat. Beide open: spoelen.'}),
+      ], uitleg: `De zuiger gaat ${r} en ${ps === 'geen poort' ? 'de poorten zijn bedekt' : ps === 'alleen de uitlaatpoort' ? 'alleen de uitlaatpoort is vrij' : 'de uitlaat- en de spoelpoort zijn vrij'}. Dus: ${PROCES2[p]}.`, kort: `tweetakt ${hoek}° → ${p}`};
+  }
+  const c = kies(rnd, Object.keys(VENSTERC)), hoek = tussen(rnd, ...VENSTERC[c]), r = richting(hoek);
+  return {niveau: 2, tag: 'tweetakt, in het carter', vraag: 'Je ziet een tweetaktmotor. Kijk naar het carter onder de zuiger.', groot: 'Wat gebeurt er in het carter?',
+    beeld: {motor: m.id, hoek, pijl: true, voorAntwoord: true},
+    stappen: [
+      keuze(rnd, 'Beweegt de zuiger omhoog of omlaag?', r, [r === 'omhoog' ? 'omlaag' : 'omhoog'], {tussen: true, hint: 'Gaat de zuiger omhoog, dan wordt de ruimte in het carter groter.'}),
+      keuze(rnd, 'Wat gebeurt er in het carter?', CARTER2[c], Object.keys(CARTER2).filter(x => x !== c).map(x => CARTER2[x]),
+        {hint: 'Membraan open: aanzuigen. Spoelpoort vrij: overstromen. Alles dicht en zuiger omlaag: voorcompressie.'}),
+    ], uitleg: `De zuiger gaat ${r}. In het carter: ${CARTER2[c]}.`, kort: `carter ${hoek}° → ${c}`};
+}
 function vraagSlagBeeld(rnd) {
+  if (rnd() < 0.35) return vraagTweetaktBeeld(rnd);
   const m = kies(rnd, MOTOREN.filter(x => x.takt === 4)), s = kies(rnd, SLAGEN4), [a, b] = SLAGVENSTER[s], hoek = tussen(rnd, a, b);
   const klep = klepOpen('inlaat', hoek) ? 'de inlaatklep' : klepOpen('uitlaat', hoek) ? 'de uitlaatklep' : 'geen van beide';
   const r = richting(hoek);
@@ -361,9 +480,19 @@ function vraagRekenen(rnd) {
       getal('Arbeidsslagen per minuut', arbeidsslagenPerMinuut(takt, n, cil), {eenheid: 'per minuut', tol: 0, hint: cil > 1 ? 'Reken eerst voor één cilinder. Vermenigvuldig dan met het aantal cilinders.' : 'Gebruik het toerental.'}),
     ], uitleg: `${takt === 2 ? `${n} × 1` : `${n} : 2${cil > 1 ? ` × ${cil}` : ''}`} = ${arbeidsslagenPerMinuut(takt, n, cil)} arbeidsslagen per minuut.`, kort: `${arbeidsslagenPerMinuut(takt, n, cil)} per minuut`};
 }
-const MAKERS = {1: vraagOnderdeel, 2: vraagSlagBeeld, 3: vraagKleppen, 4: vraagKrukhoek, 5: vraagKenmerk, 6: vraagRekenen};
+function vraagStoring(rnd) {
+  const m = kies(rnd, MOTOREN), lijst = storingenVan(m).filter(x => x.id !== 'geen'), st = kies(rnd, lijst);
+  const fout = schud(rnd, lijst.filter(x => x !== st)).slice(0, 3).map(x => x.naam);
+  return {niveau: 7, tag: m.naam.toLowerCase(), vraag: `${m.naam}. ${st.merk.join(' ')}`, groot: 'Wat is de oorzaak?',
+    beeld: {motor: m.id, hoek: 0, speel: true, storing: st.id, voorAntwoord: true},
+    stappen: [
+      keuze(rnd, 'Waar zit het probleem?', st.soort, schud(rnd, SOORTEN.filter(x => x !== st.soort)).slice(0, 2), {tussen: true, hint: 'Lees wat je merkt. Gaat het om de vonk, de brandstof, de olie, het lekken van gas of de lucht?'}),
+      keuze(rnd, 'Wat is de oorzaak?', st.naam, fout, {hint: 'Kijk ook naar het beeld: komt er een vonk, welke kleur heeft de rook, wordt iets rood van de hitte?'}),
+    ], uitleg: `${st.binnen} Wat doe je? ${st.doe}`, kort: st.naam};
+}
+const MAKERS = {1: vraagOnderdeel, 2: vraagSlagBeeld, 3: vraagKleppen, 4: vraagKrukhoek, 5: vraagKenmerk, 6: vraagRekenen, 7: vraagStoring};
 export function maakVraag(niveau, rnd = Math.random) {
-  const n = niveau === 7 ? 1 + Math.floor(rnd() * 6) : niveau;
+  const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
 /** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. */
