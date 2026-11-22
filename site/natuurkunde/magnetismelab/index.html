@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetismelab – magneten, elektromagneet, dynamo en transformator</title>
+<meta name="description" content="Bekijk veldlijnen en kompassen, bouw een elektromagneet, en ontdek hoe een relais, luidspreker, dynamo en transformator werken.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.stage>svg{height:100%}
+.schuif{display:grid;gap:4px;margin:10px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.knoprij .btn{min-height:44px}
+.status td:first-child{color:var(--muted);width:45%}
+.status td{font-variant-numeric:tabular-nums}
+.mtxt{font-family:'Atkinson Hyperlegible',sans-serif}
+.uitleg-opg{margin-top:10px}
+.card h3{margin-top:6px}
+.tabelvak{overflow-x:auto;max-width:100%}
+@media (max-width:880px){
+  body.vraag-actief.beeld-nodig .stage{height:250px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:220px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Magnetismelab <small>magneet, spoel, dynamo en transformator</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 600 400" role="img" aria-label="Magnetisme"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipLijnen" aria-pressed="true">Veldlijnen</button>
+        <button type="button" class="chipbtn" id="chipKompas" aria-pressed="false">Kompasjes</button>
+        <button type="button" class="chipbtn" id="chipVijlsel" aria-pressed="false">IJzervijlsel</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerlijn.</b> Nova NaSk1 H7 Magnetisme (7.1 magneten en veld, 7.2 elektromagneet, 7.3–7.4 gelijk- en wisselstroom en stroom opwekken, 7.5 dynamo, 7.6 transformator, 7.7 relais en reedcontact) en de syllabus NaSk1 vmbo 2028, K5 eindtermen 11–13 (KB en GT): magnetisme bij dynamo, transformator, luidspreker, relais en reedcontact, met de ideale transformator. Bij BB zijn deze eindtermen geen CE-stof. De elektromotor staat niet in de syllabus en komt in het Elektromotorlab (Techniek).</p>
+    <p><b>Veldmodel.</b> Elke pool is een puntbron met een 1/r²-veld; de veldlijnen worden daaruit berekend. De vorm klopt kwalitatief, de getallen niet. De kompasjes krijgen er een klein aardveld bij, naar boven (noord): ver van de magneet wijzen ze daarom naar het noorden. De spoel gedraagt zich als een staafmagneet. Bij positieve stroom zit de noordpool rechts; dat past bij de getekende stroomrichting (voorkant van de windingen omlaag). Er wordt geen handregel gevraagd.</p>
+    <p><b>Elektromagneet.</b> De sterkte is evenredig met windingen × stroom; een weekijzeren kern maakt het veld in het model 12 keer sterker. Het aantal paperclips is een modelmaat. Wisselstroom loopt in vertraging (0,25 tot 2 Hz), zodat je de polen ziet wisselen.</p>
+    <p><b>Stroom opwekken.</b> De inductiespanning volgt uit de verandering van het veld in de spoel (model, in V zonder schaal). De dynamo levert een sinus; Umax groeit met windingen en toerental, de frequentie is gelijk aan het aantal omwentelingen per seconde.</p>
+    <p><b>Transformator.</b> Ideaal: Up : Us = Np : Ns en Pp = Ps. Bij gelijkspanning verandert het veld in de kern niet en is Us = 0 (op een kort piekje bij in- en uitschakelen na). Het transformatorhuisje is vereenvoudigd tot 10 000 V → 230 V.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='magnetismelab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const komma=K.komma,ink='#16233b',ROOD='#c0362c',GROEN='#2f7d4a';
+
+/* ---------- toestand ---------- */
+const OPSTELLINGEN=[['magneten','Staafmagneten'],['elektromagneet','Elektromagneet'],['toepassing','Relais, reedcontact en luidspreker'],['opwekken','Stroom opwekken: spoel en dynamo'],['transformator','Transformator']];
+const STD={opstelling:'magneten',
+  twee:false,hoekA:0,hoekB:180,afstand:250,kracht:true,kompas:null,kompasVerberg:false,
+  N:200,I:1,kern:true,wissel:false,f:0.5,richting:1,
+  soort:'relais',aan:false,auto:false,magneetX:120,
+  osoort:'spoel',oauto:true,snel:1,n:1,ON:200,positie:0,
+  Up:230,Np:1150,Ns:60,P:12,preset:'adapter',verbergUs:false,
+  lijnen:true,kompassen:false,vijlsel:false};
+const INST=lees('instellingen',{});
+let M={...STD,...INST,kompas:null,kompasVerberg:false,verbergUs:false,kracht:true};
+let speelt=!MINDER,t=0;
+function bewaarInst(){if(TAB!=='vrij')return;const {opstelling,twee,hoekA,hoekB,afstand,N,I,kern,wissel,f,soort,osoort,snel,n,ON,Up,Np,Ns,P,preset,lijnen,kompassen,vijlsel}=M;
+  bewaar('instellingen',{opstelling,twee,hoekA,hoekB,afstand,N,I,kern,wissel,f,soort,osoort,snel,n,ON,Up,Np,Ns,P,preset,lijnen,kompassen,vijlsel});}
+
+/* ---------- tekenhulpen ---------- */
+const pijlpunt=(x,y,a,k,s=7)=>`<path d="M${x+Math.cos(a)*s} ${y+Math.sin(a)*s} L${x+Math.cos(a+2.5)*s} ${y+Math.sin(a+2.5)*s} L${x+Math.cos(a-2.5)*s} ${y+Math.sin(a-2.5)*s}Z" fill="${k}"/>`;
+const tekst=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" text-anchor="${o.a||'middle'}" font-weight="${o.w||400}" fill="${o.k||ink}" class="mtxt">${esc(s)}</text>`;
+function staafmagneet(cx,cy,hoek,label=true){
+  const a=hoek;return `<g transform="translate(${cx} ${cy}) rotate(${a})"><rect x="-80" y="-20" width="80" height="40" fill="${GROEN}" stroke="${ink}" stroke-width="2"/><rect x="0" y="-20" width="80" height="40" fill="${ROOD}" stroke="${ink}" stroke-width="2"/>`+
+    (label?`<text x="56" y="8" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt" transform="rotate(${-a} 56 0)">N</text><text x="-56" y="8" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt" transform="rotate(${-a} -56 0)">Z</text>`:'')+`</g>`;
+}
+function binnenMagneet(x,y,mags){return mags.some(([cx,cy])=>Math.abs(x-cx)<88&&Math.abs(y-cy)<28);}
+const cacheLijnen=new Map();
+function lijnenVoor(sleutel,polen,n){if(!cacheLijnen.has(sleutel)){if(cacheLijnen.size>40)cacheLijnen.clear();cacheLijnen.set(sleutel,K.veldlijnen(polen,n));}return cacheLijnen.get(sleutel);}
+function tekenLijnen(lijnen,teken=1,aantal=Infinity,kleur='#55647e'){
+  let s='';lijnen.slice(0,aantal).forEach(l=>{if(l.length<4)return;let d='';for(let i=0;i<l.length;i+=2)d+=(i?'L':'M')+l[i][0].toFixed(1)+' '+l[i][1].toFixed(1);
+    s+=`<path d="${d}" fill="none" stroke="${kleur}" stroke-width="1.6" opacity=".85"/>`;
+    for(const f of [0.3,0.7]){const i=Math.floor(l.length*f);if(i+1>=l.length)continue;const [x0,y0]=l[i],[x1,y1]=l[i+1];if(x0<0||x0>600||y0<0||y0>400)continue;s+=pijlpunt(x0,y0,Math.atan2(y1-y0,x1-x0)+(teken<0?Math.PI:0),kleur,5);}});
+  return s;
+}
+function kompasnaald(x,y,b,verberg=false){
+  let s=`<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/>`;
+  if(verberg)return s+tekst(x,y+6,'?',{fs:18,w:700});
+  const a=Math.atan2(b[1],b[0]),c=Math.cos(a),si=Math.sin(a);
+  return s+`<path d="M${x+c*12} ${y+si*12} L${x-si*4} ${y+c*4} L${x-c*12} ${y-si*12} L${x+si*4} ${y-c*4}Z" fill="#fff" stroke="${ink}"/><path d="M${x+c*12} ${y+si*12} L${x-si*4} ${y+c*4} L${x+si*4} ${y-c*4}Z" fill="${ROOD}"/><circle cx="${x}" cy="${y}" r="2" fill="${ink}"/>`;
+}
+function windroos(){return `<g aria-hidden="true">${tekst(570,22,'N',{fs:13,w:700})}<line x1="570" y1="28" x2="570" y2="52" stroke="${ink}" stroke-width="2"/>${pijlpunt(570,28,-Math.PI/2,ink,6)}</g>`;}
+function vijlselEnKompas(polen,mags,opties){
+  let s='';
+  if(opties.vijlsel)for(let x=10;x<600;x+=16)for(let y=10;y<400;y+=16){if(binnenMagneet(x,y,mags))continue;const b=K.veld(polen,x,y),g=K.grootte(b);if(g<2e-6)continue;const a=Math.atan2(b[1],b[0]),o=Math.min(1,0.25+Math.log10(g/2e-6)/2.2);
+    s+=`<line x1="${(x-Math.cos(a)*5).toFixed(1)}" y1="${(y-Math.sin(a)*5).toFixed(1)}" x2="${(x+Math.cos(a)*5).toFixed(1)}" y2="${(y+Math.sin(a)*5).toFixed(1)}" stroke="#3b3f46" stroke-width="1.6" opacity="${o.toFixed(2)}"/>`;}
+  if(opties.kompassen)for(let x=60;x<600;x+=96)for(let y=50;y<400;y+=100){if(binnenMagneet(x,y,mags))continue;s+=kompasnaald(x,y,K.veld(polen,x,y,K.AARDE));}
+  return s;
+}
+function pijl(x1,y1,x2,y2,k,w=4){const a=Math.atan2(y2-y1,x2-x1);return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*8}" y2="${y2-Math.sin(a)*8}" stroke="${k}" stroke-width="${w}"/>`+pijlpunt(x2-Math.cos(a)*4,y2-Math.sin(a)*4,a,k,10);}
+function lamp(x,y,licht){const g=Math.max(0,Math.min(1,licht));return (g>0.05?`<circle cx="${x}" cy="${y}" r="${22+10*g}" fill="#fde68a" opacity="${(0.3+0.5*g).toFixed(2)}"/>`:'')+`<circle cx="${x}" cy="${y}" r="14" fill="${g>0.05?'#fde047':'#fff'}" stroke="${ink}" stroke-width="2"/><path d="M${x-7} ${y-7} L${x+7} ${y+7} M${x+7} ${y-7} L${x-7} ${y+7}" stroke="${ink}" stroke-width="1.5"/>`;}
+function batterij(x,y,omgekeerd=false){const l=omgekeerd?'+':'−',r=omgekeerd?'−':'+';return `<line x1="${x-6}" y1="${y-14}" x2="${x-6}" y2="${y+14}" stroke="${ink}" stroke-width="${omgekeerd?4:2}"/><line x1="${x+6}" y1="${y-8}" x2="${x+6}" y2="${y+8}" stroke="${ink}" stroke-width="${omgekeerd?2:4}"/>`+tekst(x-16,y-12,omgekeerd?'+':'−',{fs:15,w:700})+tekst(x+16,y-12,omgekeerd?'−':'+',{fs:15,w:700});}
+function wisselbron(x,y,txt='~'){return `<circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-9} ${y} q4.5 -9 9 0 t9 0" fill="none" stroke="${ink}" stroke-width="2"/>`+(txt!=='~'?tekst(x,y+32,txt,{fs:12}):'');}
+function grafiekje(x,y,w,h,f,tNu,duur=4,max=1,label='U'){
+  let d='';for(let i=0;i<=80;i++){const tt=tNu-duur+duur*i/80,v=f(tt)/max;d+=(i?'L':'M')+(x+w*i/80).toFixed(1)+' '+(y+h/2-v*h*0.45).toFixed(1);}
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f6f8fb" stroke="#c9d4e5"/><line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="#c9d4e5"/><path d="${d}" fill="none" stroke="#c2410c" stroke-width="2"/>`+tekst(x+4,y+13,label,{fs:11,a:'start'})+tekst(x+w-4,y+h-4,'tijd →',{fs:10,a:'end',k:'#55647e'});
+}
+
+/* ---------- opstellingen ---------- */
+function tekenMagneten(){
+  const mags=[],polen=[];
+  if(M.twee){const xa=300-M.afstand/2,xb=300+M.afstand/2;mags.push([xa,200,M.hoekA],[xb,200,M.hoekB]);}
+  else mags.push([300,200,M.hoekA]);
+  for(const [x,y,h] of mags)polen.push(...K.magneet(x,y,h));
+  let s=windroos();
+  s+=vijlselEnKompas(polen,mags,M);
+  if(M.lijnen)s+=tekenLijnen(lijnenVoor('m'+JSON.stringify(mags),polen,M.twee?9:14));
+  for(const [x,y,h] of mags)s+=staafmagneet(x,y,h);
+  if(M.twee&&M.kracht){const f=K.krachtX(polen.slice(0,2),polen.slice(2)),af=f>0,xb=300+M.afstand/2,xa=300-M.afstand/2;
+    s+=pijl(xb,150,xb+(af?60:-60),150,'#b3261e')+pijl(xa,150,xa+(af?-60:60),150,'#b3261e');
+    s+=tekst(300,112,af?'Ze stoten elkaar af':'Ze trekken elkaar aan',{fs:16,w:700,k:'#b3261e'});}
+  if(M.kompas){const [x,y]=M.kompas;s+=kompasnaald(x,y,K.veld(polen,x,y,K.AARDE),M.kompasVerberg);}
+  return s;
+}
+function stroomNu(){return M.wissel?K.wisselstroom(M.I,M.f,t):M.I*M.richting;}
+function tekenElektromagneet(){
+  const I=stroomNu(),q=K.spoelSterkte(M.N,I,M.kern),polen=K.spoelPolen(M.N,I,M.kern),basis=K.spoelPolen(200,1,true);
+  let s=windroos();
+  const opt={...M};
+  s+=vijlselEnKompas(polen,[[300,200]],opt);
+  if(M.lijnen&&Math.abs(q)>0.02){const l=lijnenVoor('spoel',basis,14),aantal=Math.max(1,Math.round(14*Math.min(1,Math.abs(q)/1.2)));
+    s+=tekenLijnen(l.map(p=>p),Math.sign(q),aantal);}
+  // kern en windingen (de achtergrond verbergt de veldlijnen binnen in de spoel)
+  s+=`<rect x="178" y="156" width="244" height="88" rx="8" fill="#fff" opacity=".93"/>`;
+  if(M.kern)s+=`<rect x="170" y="182" width="260" height="36" rx="3" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`+tekst(300,206,'weekijzeren kern',{fs:12,k:'#fff',w:700});
+  const n=Math.max(4,Math.min(18,Math.round(M.N/28))),x0=190,x1=410,dx=(x1-x0)/(n-1);
+  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q-10 40 0 80" fill="none" stroke="#b87333" stroke-width="3" opacity=".45"/>`;}
+  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q10 40 ${dx*0.0} 80" fill="none" stroke="#b87333" stroke-width="4"/>`;
+    if(Math.abs(I)>0.05&&i%3===1)s+=pijlpunt(x+7,200,I>0?Math.PI/2:-Math.PI/2,ink,6);}
+  // polen
+  if(Math.abs(q)>0.02){const r=q>0?'N':'Z',l=q>0?'Z':'N';s+=tekst(445,207,r,{fs:22,w:700,k:r==='N'?ROOD:GROEN})+tekst(155,207,l,{fs:22,w:700,k:l==='N'?ROOD:GROEN});}
+  // bron
+  s+=`<path d="M190 240 L190 330 L270 330 M330 330 L410 330 L410 240" fill="none" stroke="${ink}" stroke-width="2"/>`;
+  s+=M.wissel?`<line x1="270" y1="330" x2="284" y2="330" stroke="${ink}" stroke-width="2"/><line x1="316" y1="330" x2="330" y2="330" stroke="${ink}" stroke-width="2"/>`+wisselbron(300,330):`<line x1="270" y1="330" x2="294" y2="330" stroke="${ink}" stroke-width="2"/><line x1="306" y1="330" x2="330" y2="330" stroke="${ink}" stroke-width="2"/>`+batterij(300,330,M.richting<0);
+  s+=tekst(300,372,M.wissel?`wisselstroom, ${komma(M.f,2)} Hz (vertraagd)`:`gelijkstroom, ${komma(Math.abs(I),2)} A`,{fs:13});
+  // paperclips
+  const clips=K.paperclips(M.N,I,M.kern);
+  for(let i=0;i<clips;i++){const y=232+i*11;s+=`<rect x="446" y="${y}" width="9" height="12" rx="4" fill="none" stroke="#6b7280" stroke-width="2"/>`;}
+  s+=tekst(500,250,`${clips} paperclip${clips===1?'':'s'}`,{fs:13,a:'start'});
+  return s;
+}
+function tekenToepassing(){
+  let s='';
+  if(M.soort==='relais'){
+    const aan=M.auto?Math.floor(t/1.6)%2===1:M.aan;
+    // kring 1
+    s+=tekst(130,30,'stroomkring 1 (klein)',{fs:13,w:700});
+    s+=`<path d="M90 300 L90 120 L150 120 M190 120 L230 120 L230 160 M230 290 L230 330 L90 330 L90 300" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(90,250);
+    s+=aan?`<line x1="150" y1="120" x2="190" y2="120" stroke="${ink}" stroke-width="3"/>`:`<line x1="150" y1="120" x2="186" y2="100" stroke="${ink}" stroke-width="3"/>`;
+    s+=`<circle cx="150" cy="120" r="3" fill="${ink}"/><circle cx="190" cy="120" r="3" fill="${ink}"/>`+tekst(170,94,'schakelaar',{fs:11});
+    s+=`<rect x="214" y="160" width="32" height="130" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`;
+    for(let y=166;y<286;y+=10)s+=`<path d="M206 ${y} L254 ${y+6}" stroke="#b87333" stroke-width="3"/>`;
+    s+=tekst(268,300,'spoel met kern',{fs:12,a:'start'});
+    // anker en contacten
+    const hoek=aan?7:0;
+    s+=`<g transform="rotate(${hoek} 200 140)"><rect x="200" y="132" width="180" height="12" fill="#6b7280" stroke="${ink}" stroke-width="1.5"/><rect x="372" y="140" width="10" height="10" fill="#d4a017" stroke="${ink}"/></g>`;
+    s+=`<circle cx="200" cy="138" r="5" fill="${ink}"/>`+tekst(300,124,'anker',{fs:12});
+    s+=`<path d="M300 132 l0 -10 l-6 -4 l12 -8 l-12 -8 l12 -8 l-6 -4 l0 -12" fill="none" stroke="${ink}" stroke-width="1.5"/>`+tekst(318,80,'veer',{fs:12,a:'start'});
+    s+=`<rect x="370" y="176" width="14" height="8" fill="#d4a017" stroke="${ink}"/>`+tekst(400,172,'contacten',{fs:12,a:'start'});
+    // kring 2
+    s+=tekst(470,30,'stroomkring 2 (groot)',{fs:13,w:700});
+    s+=`<path d="M377 150 L377 110 L470 110 L470 80 M377 184 L377 330 L560 330 L560 220 M560 160 L560 80 L470 80" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    s+=wisselbron(560,190)+tekst(560,232,'230 V',{fs:12})+lamp(470,240,aan?1:0);
+    s+=`<path d="M470 110 L470 226 M470 254 L470 330" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    return s;
+  }
+  if(M.soort==='reed'){
+    const mx=M.auto?300+190*Math.sin(t*1.1):M.magneetX,dicht=Math.abs(mx-300)<75;
+    s+=`<rect x="190" y="180" width="220" height="40" rx="20" fill="#e6f1f8" stroke="#7aa7c7" stroke-width="2"/>`+tekst(300,172,'glazen buisje',{fs:12});
+    const buig=dicht?5:0;
+    s+=`<path d="M150 200 L298 ${200-6+buig}" stroke="#6b7280" stroke-width="5"/><path d="M450 200 L302 ${200+6-buig}" stroke="#6b7280" stroke-width="5"/>`;
+    s+=tekst(300,250,'ijzeren tongetjes',{fs:12});
+    s+=`<path d="M150 200 L80 200 L80 90 L250 90 M350 90 L520 90 L520 200 L450 200" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(80,150)+lamp(300,90,dicht?1:0);
+    s+=staafmagneet(mx,320,0)+tekst(mx,360,'magneet',{fs:12});
+    s+=tekst(300,392,dicht?'Magneet dichtbij: de tongetjes trekken elkaar aan, het contact is dicht.':'Magneet ver weg: het contact is open.',{fs:13,w:700});
+    return s;
+  }
+  // luidspreker
+  const i=Math.sin(2*Math.PI*M.f*t),dx=14*i;
+  s+=`<rect x="120" y="130" width="80" height="140" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`+tekst(160,290,'vaste magneet',{fs:12});
+  s+=tekst(160,205,'N',{fs:20,w:700,k:'#fff'});
+  s+=`<rect x="${200+dx}" y="170" width="34" height="60" fill="#b87333" stroke="${ink}" stroke-width="1.5"/>`+tekst(217+dx,160,'spoel',{fs:12});
+  s+=tekst(217+dx,207,i>0.05?'Z':i<-0.05?'N':'',{fs:18,w:700,k:'#fff'});
+  s+=`<path d="M${234+dx} 170 L${360+dx} 70 L${372+dx} 70 L${372+dx} 330 L${360+dx} 330 L${234+dx} 230Z" fill="#d6d3cb" stroke="${ink}" stroke-width="2"/>`+tekst(330+dx,355,'conus',{fs:12});
+  const lam=110/Math.max(0.3,M.f);for(let k=0;k<6;k++){const x=400+((t*90+k*lam)%(6*lam))/(6*lam)*190;if(x>590)continue;s+=`<path d="M${x} 130 q24 70 0 140" fill="none" stroke="#7aa7c7" stroke-width="2" opacity="${(1-(x-400)/200).toFixed(2)}"/>`;}
+  s+=`<path d="M217 230 L217 330 L90 330 L90 260 M90 230 L90 200 L120 200" fill="none" stroke="${ink}" stroke-width="2"/>`+wisselbron(90,245);
+  s+=tekst(300,392,`wisselstroom ${komma(M.f,2)} Hz (vertraagd): de polen van de spoel wisselen steeds`,{fs:13,w:700});
+  return s;
+}
+let vorigePos=0,snelheid=0;
+function tekenOpwekken(){
+  let s='';
+  if(M.osoort==='spoel'){
+    const L=160;let pos=M.oauto?Math.sin(2*Math.PI*t*M.snel/2)*1.25:M.positie;
+    const x=pos,xm=300+x*L;
+    const U=K.inductie(M.ON,x,snelheid,1);
+    for(let k=0;k<12;k++){const xx=230+k*12.7;s+=`<ellipse cx="${xx}" cy="170" rx="6" ry="46" fill="none" stroke="#b87333" stroke-width="3"/>`;}
+    s+=tekst(300,112,`spoel (${M.ON} windingen)`,{fs:12});
+    s+=staafmagneet(xm,170,0);
+    s+=`<path d="M230 216 L230 300 L250 300 M370 216 L370 300 L350 300" fill="none" stroke="${ink}" stroke-width="2"/>`;
+    const Umax=Math.max(2,1.71*M.ON*(M.oauto?3.93*M.snel:4)/100);
+    s+=meter(300,320,U,Umax);
+    s+=grafiekje(400,270,190,110,tt=>Math.max(-1.05,Math.min(1.05,meterGeschiedenis(tt)/Umax)),t,4,1,'spanning');
+    return s;
+  }
+  const a=360*M.n*t,U=K.dynamoSpanning(M.ON,M.n,t),Um=K.dynamoMax(M.ON,M.n)||1;
+  s+=`<circle cx="200" cy="180" r="95" fill="#f6f8fb" stroke="#c9d4e5" stroke-dasharray="4 4"/>`;
+  s+=`<g transform="rotate(${a} 200 180)">${staafmagneet(200,180,0,false)}<text x="256" y="188" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt">N</text><text x="144" y="188" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt">Z</text></g>`;
+  s+=`<circle cx="200" cy="180" r="5" fill="${ink}"/>`+tekst(200,300,'draaiende magneet',{fs:12});
+  s+=`<rect x="310" y="160" width="130" height="40" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`;
+  for(let k=0;k<9;k++){const xx=330+k*11;s+=`<ellipse cx="${xx}" cy="180" rx="5" ry="30" fill="none" stroke="#b87333" stroke-width="3"/>`;}
+  s+=tekst(375,140,'spoel met kern',{fs:12});
+  s+=`<path d="M440 170 L520 170 L520 80 M440 190 L540 190 L540 80" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(530,64,Math.abs(U)/Um);
+  s+=grafiekje(300,250,290,130,tt=>K.dynamoSpanning(M.ON,M.n,tt),t,3,Math.max(1,Um),'spanning (wisselspanning)');
+  return s;
+}
+const hist=[];function meterGeschiedenis(tt){let best=0,bd=1e9;for(const [ht,u] of hist){const d=Math.abs(ht-tt);if(d<bd){bd=d;best=u;}}return bd<0.2?best:0;}
+function meter(x,y,U,max){const a=Math.max(-1,Math.min(1,U/max))*60*Math.PI/180;
+  return `<path d="M${x-50} ${y+40} A50 50 0 0 1 ${x+50} ${y+40}" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="${x}" y1="${y+40}" x2="${x}" y2="${y-4}" stroke="#c9d4e5"/>`+
+    `<line x1="${x}" y1="${y+40}" x2="${x+Math.sin(a)*44}" y2="${y+40-Math.cos(a)*44}" stroke="#b3261e" stroke-width="3"/><circle cx="${x}" cy="${y+40}" r="4" fill="${ink}"/>`+tekst(x,y+60,`${komma(U,1)} V`,{fs:13,w:700})+tekst(x-46,y+38,'−',{fs:12})+tekst(x+46,y+38,'+',{fs:12});}
+function tekenTrafo(){
+  const Us=K.secundaireSpanning(M.Up,M.Np,M.Ns,M.wissel),Is=Us>0?M.P/Us:0,Ip=Us>0?M.P/M.Up:0;
+  let s=`<path d="M170 90 H430 V310 H170Z M204 124 V276 H396 V124Z" fill="#9aa3ad" stroke="${ink}" stroke-width="2" fill-rule="evenodd"/>`;
+  for(let k=0;k<6;k++)s+=`<line x1="${170+k*6}" y1="90" x2="${170+k*6}" y2="310" stroke="#7d868f" stroke-width="1"/>`;
+  s+=tekst(300,82,'weekijzeren kern (gelamelleerd)',{fs:12});
+  const wind=(x,n)=>{const k=Math.max(3,Math.min(22,Math.round(4*Math.log2(n/25+1))));let r='';for(let i=0;i<k;i++){const y=130+i*(140/(k-1));r+=`<path d="M${x-24} ${y} L${x+24} ${y+5}" stroke="#b87333" stroke-width="3"/>`;}return r;};
+  s+=wind(187,M.Np)+wind(413,M.Ns);
+  s+=tekst(110,120,'primaire spoel',{fs:12,w:700})+tekst(110,138,`Np = ${M.Np}`,{fs:13});
+  s+=tekst(490,120,'secundaire spoel',{fs:12,w:700})+tekst(490,138,`Ns = ${M.Ns}`,{fs:13});
+  // veld in de kern
+  const fl=M.wissel?Math.sin(2*Math.PI*0.7*t):1;
+  if(Math.abs(fl)>0.15)for(const [x,y,a] of [[300,107,0],[300,293,Math.PI],[413,200,Math.PI/2],[187,200,-Math.PI/2]])s+=pijlpunt(x,y,a+(fl<0?Math.PI:0),'#1d4fd8',9);
+  // bron en belasting
+  s+=`<path d="M163 150 L60 150 L60 180 M60 220 L60 250 L163 250" fill="none" stroke="${ink}" stroke-width="2"/>`+(M.wissel?wisselbron(60,200):batterij(60,200)+`<line x1="60" y1="180" x2="60" y2="186" stroke="${ink}" stroke-width="2"/><line x1="60" y1="214" x2="60" y2="220" stroke="${ink}" stroke-width="2"/>`);
+  s+=`<path d="M437 150 L540 150 L540 186 M540 214 L540 250 L437 250" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(540,200,M.verbergUs?0:Us>0?1:0);
+  const vak=(x,y,regels)=>`<rect x="${x-62}" y="${y}" width="124" height="${regels.length*20+10}" rx="6" fill="#fff" stroke="#c9d4e5"/>`+regels.map((r,i)=>tekst(x,y+22+i*20,r,{fs:13,w:i?400:700})).join('');
+  s+=vak(80,290,[`Up = ${fmtU(M.Up)}`,M.verbergUs?'Ip = ?':`Ip = ${fmtI(Ip)}`]);
+  s+=vak(520,290,[M.verbergUs?'Us = ? V':`Us = ${fmtU(Us)}`,M.verbergUs?'Is = ?':`Is = ${fmtI(Is)}`]);
+  s+=tekst(300,392,M.wissel?(M.Ns>M.Np?'Meer windingen aan de secundaire kant: de spanning gaat omhoog.':M.Ns<M.Np?'Minder windingen aan de secundaire kant: de spanning gaat omlaag.':'Evenveel windingen: dezelfde spanning.'):'Gelijkspanning: het veld in de kern verandert niet. Er komt geen spanning uit.',{fs:13,w:700});
+  return s;
+}
+const fmtU=u=>u>=1000?`${komma(u,0)} V`:`${komma(u,1)} V`;
+const fmtI=i=>i>=1?`${komma(i,2)} A`:i>0?`${komma(i*1000,0)} mA`:'0 A';
+
+function tekenAlles(){
+  const f={magneten:tekenMagneten,elektromagneet:tekenElektromagneet,toepassing:tekenToepassing,opwekken:tekenOpwekken,transformator:tekenTrafo}[M.opstelling];
+  $('#beeld').innerHTML=f();
+  $('#beeld').setAttribute('aria-label',OPSTELLINGEN.find(o=>o[0]===M.opstelling)[1]);
+  const veldchips=M.opstelling==='magneten'||M.opstelling==='elektromagneet';
+  ['#chipLijnen','#chipKompas','#chipVijlsel'].forEach(id=>$(id).hidden=!veldchips||(TAB==='oefen'&&!!Q));
+  if(TAB==='vrij')statusBij();
+}
+function legenda(){
+  const it={magneten:[[ROOD,'noordpool (N)'],[GROEN,'zuidpool (Z)'],['#55647e','veldlijn: van N naar Z']],elektromagneet:[['#b87333','koperdraad (spoel)'],['#9aa3ad','weekijzeren kern'],['#55647e','veldlijn']],
+    toepassing:[['#b87333','spoel'],['#fde047','lamp brandt']],opwekken:[[ROOD,'noordpool'],[GROEN,'zuidpool'],['#c2410c','spanning']],transformator:[['#b87333','windingen'],['#1d4fd8','veld in de kern']]}[M.opstelling];
+  $('#legenda').innerHTML=it.map(([k,t])=>`<span><i style="background:${k};border:1px solid #16233b;display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>${t}</span>`).join('');
+}
+let capNu='';
+function caption(f,tx){const h=`<div class="f">${f}</div><div class="hand">${tx}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
+
+/* ---------- animatie ---------- */
+let laatst=null;
+function stap(ts){
+  const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
+  if(!document.hidden){
+    const spoel=M.opstelling==='opwekken'&&M.osoort==='spoel',hand=spoel&&!M.oauto;
+    if(speelt||hand){t+=dt;
+      if(spoel){const pos=M.oauto?Math.sin(2*Math.PI*t*M.snel/2)*1.25:M.positie;snelheid=dt>0?(snelheid*0.6+0.4*(pos-vorigePos)/dt):0;if(Math.abs(snelheid)<1e-3)snelheid=0;vorigePos=pos;
+        hist.push([t,K.inductie(M.ON,pos,snelheid,1)]);while(hist.length&&hist[0][0]<t-5)hist.shift();}
+      tekenAlles();}
+  }
+  requestAnimationFrame(stap);
+}
+function zetSpelen(aan){speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';}
+$('#speel').onclick=()=>{zetSpelen(!speelt);};
+const chip=(id,k)=>{$(id).setAttribute('aria-pressed',String(M[k]));$(id).onclick=()=>{M[k]=!M[k];$(id).setAttribute('aria-pressed',String(M[k]));bewaarInst();tekenAlles();};};
+chip('#chipLijnen','lijnen');chip('#chipKompas','kompassen');chip('#chipVijlsel','vijlsel');
+function syncChips(){[['#chipLijnen','lijnen'],['#chipKompas','kompassen'],['#chipVijlsel','vijlsel']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(M[k])));}
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij',bewaardVrij=null;
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
+function kiesTab(tb){
+  if(tb===TAB)return;
+  if(TAB==='vrij')bewaardVrij={...M};
+  clearTimeout(walkTimer);TAB=tb;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===tb)));
+  if(tb==='vrij')M={...(bewaardVrij||M),kompas:null,kompasVerberg:false,verbergUs:false,kracht:true,auto:false};
+  if(tb==='uitleg')zetWalk();
+  if(tb==='oefen'&&Q)beeldVoorVraag(Q.klaar);
+  render();
+}
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  document.body.classList.toggle('beeld-nodig',TAB==='oefen'&&!!Q&&!!Q.beeld.voorAntwoord);
+  $('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+  syncChips();legenda();tekenAlles();
+}
+
+/* ---------- Vrij proberen ---------- */
+const schuif=(id,label,min,max,stap,waarde,eenheid='')=>`<div class="schuif"><label for="${id}">${label} <span class="waarde" id="${id}w">${waarde}${eenheid}</span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${waarde}"></div>`;
+function statusBij(){
+  const el=$('#vstatus');if(!el)return;const rij=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  if(M.opstelling==='elektromagneet'){const I=stroomNu(),q=K.spoelSterkte(M.N,I,M.kern);
+    el.innerHTML=rij('Stroom',`${komma(Math.abs(I),2)} A`)+rij('Rechts',Math.abs(q)<0.02?'geen pool':q>0?'noordpool':'zuidpool')+rij('Kracht',`${K.paperclips(M.N,I,M.kern)} paperclips`);
+    caption('De elektromagneet',M.wissel?'Wisselstroom verandert steeds van richting. Daardoor wisselen de polen steeds.':'Stroom door de spoel maakt een magneetveld. Draai de stroom om en de polen wisselen.');}
+  else if(M.opstelling==='opwekken'){
+    if(M.osoort==='spoel'){const pos=M.oauto?Math.sin(2*Math.PI*t*M.snel/2)*1.25:M.positie,U=K.inductie(M.ON,pos,snelheid,1);
+      el.innerHTML=rij('Magneet',Math.abs(snelheid)<0.02?'staat stil':snelheid>0?'beweegt naar rechts':'beweegt naar links')+rij('Spanning',`${komma(U,1)} V (model)`);
+      caption('Magneet in een spoel',Math.abs(snelheid)<0.02?'De magneet staat stil: het veld in de spoel verandert niet, dus er is geen spanning.':'De magneet beweegt: het veld in de spoel verandert en er ontstaat spanning.');}
+    else{el.innerHTML=rij('Toerental',`${komma(M.n,2)} omw/s`)+rij('Frequentie',`${komma(K.frequentie(M.n),2)} Hz`)+rij('Hoogste spanning',`${komma(K.dynamoMax(M.ON,M.n),1)} V (model)`);
+      caption('De dynamo','De noordpool en de zuidpool komen om de beurt langs de spoel: de dynamo levert wisselspanning.');}}
+  else if(M.opstelling==='transformator'){const Us=K.secundaireSpanning(M.Up,M.Np,M.Ns,M.wissel);
+    el.innerHTML=rij('Up : Us',M.wissel?`${komma(M.Up/Math.max(Us,1e-9),2)}`:'—')+rij('Np : Ns',komma(M.Np/M.Ns,2))+rij('Soort',M.wissel?{omhoog:'spanning omhoog',omlaag:'spanning omlaag',gelijk:'gelijk'}[K.soortTrafo(M.Np,M.Ns)]:'werkt niet op gelijkspanning')+rij('Vermogen',`${komma(M.P,0)} W (Pp = Ps)`);
+    caption('De transformator','Up : Us = Np : Ns. De spoel met de meeste windingen heeft de hoogste spanning.');}
+  else if(M.opstelling==='magneten')caption(M.twee?'Twee magneten':'Een staafmagneet',M.twee?'Gelijke polen stoten elkaar af, ongelijke polen trekken elkaar aan.':'De veldlijnen lopen buiten de magneet van de noordpool naar de zuidpool.');
+  else caption({relais:'Het relais',reed:'Het reedcontact',luidspreker:'De luidspreker'}[M.soort],{relais:'Een kleine stroom in de spoel trekt het anker aan. Dat sluit de tweede stroomkring.',reed:'Een magneet maakt de ijzeren tongetjes magnetisch: ze trekken elkaar aan.',luidspreker:'De wisselstroom laat de polen van de spoel wisselen: de conus trilt.'}[M.soort]);
+}
+function renderVrij(){
+  M.kompas=null;M.kompasVerberg=false;M.verbergUs=false;M.kracht=true;
+  const o=M.opstelling,i=OPSTELLINGEN.findIndex(x=>x[0]===o);
+  let extra='';
+  if(o==='magneten')extra=`<div class="knoprij"><button type="button" class="btn sec" id="vtwee">${M.twee?'Eén magneet':'Twee magneten'}</button><button type="button" class="btn sec" id="vdraaiA">Draai ${M.twee?'magneet A':'de magneet'} om</button>${M.twee?'<button type="button" class="btn sec" id="vdraaiB">Draai magneet B om</button>':''}</div>${M.twee?schuif('vafst','Afstand',180,360,10,M.afstand,' px'):''}
+    <p class="small">Zet onder het beeld de veldlijnen, kompasjes of het ijzervijlsel aan.</p>`;
+  if(o==='elektromagneet')extra=schuif('vN','Windingen',50,500,50,M.N)+schuif('vI','Stroom',0,2,0.25,M.I,' A')+`<div class="knoprij"><button type="button" class="btn sec" id="vkern" aria-pressed="${M.kern}">${M.kern?'Kern eruit':'Kern erin'}</button><button type="button" class="btn sec" id="vom" ${M.wissel?'disabled':''}>Draai de stroom om</button><button type="button" class="btn sec" id="vwis">${M.wissel?'Gelijkstroom':'Wisselstroom'}</button></div>${M.wissel?schuif('vf','Frequentie (vertraagd)',0.25,2,0.25,M.f,' Hz'):''}`;
+  if(o==='toepassing')extra=`<label class="small" for="vsoort">Kies een apparaat</label><select id="vsoort">${[['relais','Relais'],['reed','Reedcontact'],['luidspreker','Luidspreker']].map(([k,n])=>`<option value="${k}" ${M.soort===k?'selected':''}>${n}</option>`).join('')}</select>`+
+    (M.soort==='relais'?`<div class="knoprij"><button type="button" class="btn" id="vaan" aria-pressed="${M.aan}">${M.aan?'Schakelaar uit':'Schakelaar aan'}</button></div>`:M.soort==='reed'?schuif('vmx','Plaats van de magneet',20,580,10,M.magneetX):schuif('vf2','Frequentie (vertraagd)',0.25,3,0.25,M.f,' Hz'));
+  if(o==='opwekken')extra=`<label class="small" for="vosoort">Kies</label><select id="vosoort"><option value="spoel" ${M.osoort==='spoel'?'selected':''}>Magneet in een spoel</option><option value="dynamo" ${M.osoort==='dynamo'?'selected':''}>Dynamo</option></select>`+schuif('vON','Windingen',50,500,50,M.ON)+
+    (M.osoort==='spoel'?`<div class="knoprij"><button type="button" class="btn sec" id="vauto">${M.oauto?'Zelf bewegen':'Automatisch heen en weer'}</button></div>`+(M.oauto?schuif('vsnel','Snelheid',0.25,2,0.25,M.snel,' ×'):schuif('vpos','Plaats van de magneet (schuif hem in en uit)',-1.25,1.25,0.05,M.positie)):schuif('vn','Toerental (vertraagd)',0.25,3,0.25,M.n,' omw/s'));
+  if(o==='transformator')extra=`<label class="small" for="vpre">Kies een toepassing</label><select id="vpre">${K.PRESETS.map(p=>`<option value="${p.id}" ${M.preset===p.id?'selected':''}>${p.naam}</option>`).join('')}</select>`+
+    `<p class="small">${esc((K.PRESETS.find(p=>p.id===M.preset)||{}).zin||'')}</p>`+schuif('vNp','Np (primair)',M.preset==='vrij'?20:Math.min(20,M.Np),M.preset==='vrij'?2000:Math.max(2000,M.Np),M.preset==='vrij'?20:1,M.Np)+schuif('vNs','Ns (secundair)',M.preset==='vrij'?20:Math.min(20,M.Ns),M.preset==='vrij'?2000:Math.max(4000,M.Ns),M.preset==='vrij'?20:1,M.Ns)+
+    `<div class="knoprij"><button type="button" class="btn sec" id="vwis2">${M.wissel?'Sluit gelijkspanning aan':'Sluit wisselspanning aan'}</button></div>`;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een opstelling en verander de knoppen en schuiven. Kijk wat er in het beeld gebeurt.</p></div></details></div>
+    <div class="pick"><div class="picklabel">Kies een opstelling <span>(${OPSTELLINGEN.length})</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige opstelling">←</button>
+        <select id="vkies" aria-label="Opstelling">${OPSTELLINGEN.map(([k,n])=>`<option value="${k}" ${k===o?'selected':''}>${n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende opstelling">→</button></div></div>
+    ${extra}
+    <table class="telling status"><tbody id="vstatus"></tbody></table></section>`;
+  const kies=k=>{M.opstelling=k;M.wissel=k==='transformator'?true:M.wissel&&k==='elektromagneet';bewaarInst();renderVrij();legenda();tekenAlles();};
+  $('#vkies').onchange=e=>kies(e.target.value);
+  $('#vvor').onclick=()=>kies(OPSTELLINGEN[(i+OPSTELLINGEN.length-1)%OPSTELLINGEN.length][0]);$('#vvol').onclick=()=>kies(OPSTELLINGEN[(i+1)%OPSTELLINGEN.length][0]);
+  const op=(id,f)=>{const el=$(id);if(el)el.onclick=()=>{f();bewaarInst();renderVrij();tekenAlles();};};
+  const sch=(id,k,eh='',na)=>{const el=$(id);if(el)el.oninput=e=>{M[k]=+e.target.value;$(id+'w').textContent=(+e.target.value).toLocaleString('nl-NL')+eh;na&&na();bewaarInst();tekenAlles();};};
+  op('#vtwee',()=>M.twee=!M.twee);op('#vdraaiA',()=>M.hoekA=(M.hoekA+180)%360);op('#vdraaiB',()=>M.hoekB=(M.hoekB+180)%360);sch('#vafst','afstand',' px');
+  sch('#vN','N');sch('#vI','I',' A');op('#vkern',()=>M.kern=!M.kern);op('#vom',()=>M.richting*=-1);op('#vwis',()=>{M.wissel=!M.wissel;t=0;});sch('#vf','f',' Hz');
+  if($('#vsoort'))$('#vsoort').onchange=e=>{M.soort=e.target.value;M.aan=false;bewaarInst();renderVrij();legenda();tekenAlles();};
+  op('#vaan',()=>M.aan=!M.aan);sch('#vmx','magneetX');sch('#vf2','f',' Hz');
+  if($('#vosoort'))$('#vosoort').onchange=e=>{M.osoort=e.target.value;bewaarInst();renderVrij();tekenAlles();};
+  sch('#vON','ON');op('#vauto',()=>{M.oauto=!M.oauto;M.positie=0;});sch('#vsnel','snel',' ×');sch('#vpos','positie','',()=>{if(MINDER||!speelt){snelheid=0;}});sch('#vn','n',' omw/s');
+  if($('#vpre'))$('#vpre').onchange=e=>{const p=K.PRESETS.find(x=>x.id===e.target.value);Object.assign(M,{preset:p.id,Up:p.Up,Np:p.Np,Ns:p.Ns,P:p.P});bewaarInst();renderVrij();tekenAlles();};
+  sch('#vNp','Np');sch('#vNs','Ns');op('#vwis2',()=>M.wissel=!M.wissel);
+  statusBij();
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+  {t:'1. Magneten',b:{opstelling:'magneten',twee:true,hoekA:0,hoekB:180,afstand:260,lijnen:false},p:'Een magneet heeft een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Gelijke polen <b>stoten elkaar af</b>, ongelijke polen <b>trekken elkaar aan</b>. Een magneet trekt alleen <b>ijzer</b> (en staal), <b>nikkel</b> en <b>kobalt</b> aan. Breek je een magneet doormidden, dan heeft elk stuk weer een N en een Z.'},
+  {t:'2. Het magnetisch veld',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,vijlsel:true},p:'Rond een magneet zit een <b>magnetisch veld</b>. Met ijzervijlsel zie je de <b>veldlijnen</b>. Buiten de magneet lopen ze van de <b>noordpool naar de zuidpool</b>. Waar de lijnen dicht bij elkaar liggen, bij de polen, is het veld het sterkst.'},
+  {t:'3. Het kompas',b:{opstelling:'magneten',twee:false,hoekA:0,lijnen:true,kompassen:true},p:'Een <b>kompasnaald</b> is een klein magneetje. De noordpool van de naald wijst langs de veldlijn. Ver van een magneet wijst hij naar het <b>noorden</b>: de aarde werkt zelf als een grote magneet.'},
+  {t:'4. De elektromagneet',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:false,richting:1,lijnen:true},p:'Stroom door een draad maakt een magnetisch veld. Wikkel je de draad tot een <b>spoel</b>, dan wordt het veld sterker. Met een <b>weekijzeren kern</b> erin heb je een <b>elektromagneet</b>. Gaat de stroom uit, dan is hij niet meer magnetisch. Weekijzer verliest zijn magnetisme meteen.'},
+  {t:'5. Sterker maken',b:{opstelling:'elektromagneet',N:400,I:1.5,kern:true,wissel:false,richting:1,lijnen:true},p:'Een elektromagneet wordt sterker met <b>meer windingen</b>, een <b>grotere stroom</b> en een <b>weekijzeren kern</b>. Probeer het in Vrij proberen: kijk hoeveel paperclips hij optilt.'},
+  {t:'6. Gelijkstroom en wisselstroom',b:{opstelling:'elektromagneet',N:200,I:1,kern:true,wissel:true,f:0.5,lijnen:true,kompassen:false},p:'Bij <b>gelijkstroom</b> hebben de polen een vaste plaats. Draai je de stroom om, dan wisselen N en Z. <b>Wisselstroom</b> verandert steeds van richting: de polen wisselen steeds. Het stopcontact geeft 50 Hz: 50 keer per seconde heen en terug.'},
+  {t:'7. Relais en reedcontact',b:{opstelling:'toepassing',soort:'relais',auto:true},p:'In een <b>relais</b> trekt een elektromagneet een ijzeren <b>anker</b> aan. Dat sluit de <b>contacten</b> van een tweede stroomkring. Zo schakel je met een kleine stroom een grote stroom. In een <b>reedcontact</b> zitten twee ijzeren tongetjes in een glazen buisje. Komt er een magneet bij, dan trekken ze elkaar aan en sluit het contact.'},
+  {t:'8. De luidspreker',b:{opstelling:'toepassing',soort:'luidspreker',f:1},p:'In een <b>luidspreker</b> zit een spoel bij een vaste magneet. Door de spoel loopt wisselstroom: de polen wisselen steeds. De magneet trekt de spoel aan en stoot hem af. De <b>conus</b> beweegt mee en laat de lucht trillen: je hoort geluid.'},
+  {t:'9. Stroom opwekken',b:{opstelling:'opwekken',osoort:'spoel',oauto:true,snel:1,ON:200},p:'Beweeg je een magneet in een spoel, dan ontstaat er <b>spanning</b>. Ligt de magneet stil, dan niet. Beweeg je terug, dan keert de spanning om. Meer spanning krijg je met <b>sneller bewegen</b>, <b>meer windingen</b> of een <b>sterkere magneet</b>.'},
+  {t:'10. De dynamo',b:{opstelling:'opwekken',osoort:'dynamo',n:1,ON:300},p:'In een <b>dynamo</b> of <b>generator</b> draait een magneet bij een spoel met een kern. De noordpool en de zuidpool komen om de beurt langs: de dynamo levert <b>wisselspanning</b>. Draait de magneet 50 keer per seconde rond, dan is de frequentie <b>50 Hz</b>. Een elektriciteitscentrale werkt ook zo.'},
+  {t:'11. De transformator',b:{opstelling:'transformator',preset:'adapter',Up:230,Np:1150,Ns:60,P:12,wissel:true},p:'Een <b>transformator</b> heeft een <b>primaire spoel</b> en een <b>secundaire spoel</b> om een <b>weekijzeren kern</b>. De wisselspanning op de primaire spoel maakt een wisselend veld in de kern. Dat wekt spanning op in de secundaire spoel. De spoel met de <b>meeste windingen</b> heeft de <b>hoogste spanning</b>: Up : Us = Np : Ns. Op gelijkspanning werkt hij niet.'},
+  {t:'12. Vermogen en hoogspanning',b:{opstelling:'transformator',preset:'centrale',Up:10000,Np:100,Ns:3800,P:50000,wissel:true},p:'Een <b>ideale transformator</b> verliest geen energie: Pp = Ps, dus Up × Ip = Us × Is. Gaat de spanning omhoog, dan gaat de stroom omlaag. Daarom maken centrales de spanning heel hoog voor het <b>elektriciteitstransport</b>: een kleine stroom maakt de kabels minder warm. In de wijk gaat de spanning weer omlaag naar 230 V. Een <b>adapter</b> doet hetzelfde voor je oplader.'},
+];
+let W=0,walkTimer=null;
+function zetWalk(){const w=WALK[W];M={...M,...STD,...w.b,kompas:null,kompasVerberg:false,verbergUs:false,kracht:true};zetSpelen(!MINDER);t=0;syncChips();legenda();caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2><div class="tabelvak"><table class="telling"><thead><tr><th>Begrip</th><th>Kort</th></tr></thead><tbody>
+      <tr><td>Polen</td><td>N en Z. Gelijke polen stoten af, ongelijke trekken aan.</td></tr>
+      <tr><td>Veldlijnen</td><td>Buiten de magneet van N naar Z. Dicht bij elkaar = sterk veld.</td></tr>
+      <tr><td>Elektromagneet</td><td>Spoel + weekijzeren kern + stroom. Sterker: meer windingen, meer stroom, kern.</td></tr>
+      <tr><td>Relais</td><td>Kleine stroom → spoel trekt anker aan → tweede kring dicht.</td></tr>
+      <tr><td>Reedcontact</td><td>Magneet dichtbij → tongetjes sluiten.</td></tr>
+      <tr><td>Luidspreker</td><td>Wisselstroom in de spoel → conus trilt → geluid.</td></tr>
+      <tr><td>Dynamo</td><td>Draaiende magneet bij een spoel → wisselspanning.</td></tr>
+      <tr><td>Transformator</td><td>Up : Us = Np : Ns. Ideaal: Pp = Ps. Alleen op wisselspanning.</td></tr>
+    </tbody></table></div></section>`;
+  const ga=i=>{clearTimeout(walkTimer);W=i;zetWalk();renderUitleg();tekenAlles();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)walkTimer=setTimeout(()=>{ga(W+1);door();},MINDER?6000:9000);};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- Oefenen ---------- */
+const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function beeldVoorVraag(na=false){
+  const b=Q.beeld;const basis={...STD,lijnen:false,kompassen:false,vijlsel:false};
+  M={...basis,...b,...(b.preset&&b.preset!=='vrij'?K.PRESETS.find(p=>p.id===b.preset):{}),...(na&&b.naAntwoord?b.naAntwoord:{}),kompasVerberg:!!b.kompasVerberg&&!na,kracht:b.opstelling==='magneten'&&b.twee?na:true};
+  if(b.preset){const p=K.PRESETS.find(x=>x.id===b.preset);Object.assign(M,{Up:p.Up,Np:p.Np,Ns:p.Ns,P:p.P});}
+  t=0;zetSpelen(!MINDER);syncChips();legenda();
+  caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,na?'Zo zit het.':b.wachten?'Het beeld helpt bij de vraag. Het antwoord staat er niet in.':'Kijk goed naar het beeld.');
+}
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=K.NIVEAUS.find(l=>!PROG[l.id]?.mastered)||K.NIVEAUS.at(-1);
+  caption('Oefenen','Kies een onderdeel van het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.NIVEAUS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.zin}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. Met ${MASTER} foutloos beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level);Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
+  Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);Q.stap=Q.zicht.indexOf(true);
+  beeldVoorVraag();render();$('#left .choice, #left input')?.focus();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tx){if(!tx||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(tx)}</p></div>`;return `<p class="hand">${esc(tx)}</p>`;}
+function fmt(s,v){return komma(v,s.tol===0?0:Math.abs(v)<1?3:Math.abs(v)<10?2:1);}
+function stapHtml(s,i){
+  if(!Q.zicht[i]||(i>Q.stap&&!Q.klaar))return '';
+  const klaar=i<Q.stap||Q.klaar,nr=Q.zicht.slice(0,i+1).filter(Boolean).length;
+  const inv=s.soort==='keuze'?`<div class="choices">${s.opties.map((tx,k)=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${k}" ${klaar?'disabled':''}>${esc(tx)}</button>`).join('')}</div>`
+    :`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${esc(s.titel)}${s.eenheid?` (in ${esc(s.eenheid)})`:''}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${fmt(s,s.antwoord)}"`:''}><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${esc(s.titel)}</h3>${!klaar?hint(s.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
+}
+function renderVraag(){
+  const L=K.NIVEAUS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="voordoen">Doe alles voor</button><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.4vw,1.8rem)">${esc(Q.groot)}</div></div>
+    ${Q.stappen.map(stapHtml).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;M={...STD,...INST,...(bewaardVrij||{})};render();};
+  $('#voordoen').onclick=voordoen;$('#voordoen').hidden=Q.klaar;
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;if(k===s.goed)return stapGoed(i);
+    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?esc(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;});
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.getalGoed(s,v))return stapGoed(i);
+    Q.fout=true;fb.className='fb bad';const omgekeerd=s.antwoord!==0&&Math.abs(v*s.antwoord-1)<0.02;
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,3))} klopt niet.${omgekeerd?' Je hebt de deling omgedraaid.':''} ${R.support!=='none'&&s.hint?esc(s.hint):'Probeer het nog eens.'}`;}));
+  if(Q.klaar)toonAfsluiting();
+}
+function stapGoed(i){
+  const volgende=Q.zicht.findIndex((z,k)=>k>i&&z);
+  if(volgende>0){Q.stap=volgende;renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b> Ga door met de volgende stap.';$(`#left [data-s="${volgende}"], #in${volgende}`)?.focus();return;}
+  Q.klaar=true;afronden();
+}
+function afronden(){
+  const schoon=!Q.fout&&!Q.voorgedaan;R.res.push({ok:schoon,t:Q.kort});schoon?R.goed++:R.fout++;
+  Q.melding=Q.voorgedaan?'':adapt(schoon);$('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  beeldVoorVraag(true);tekenAlles();renderVraag();
+}
+function toonAfsluiting(){
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`<div class="fb ${Q.voorgedaan?'info':'good'}">${Q.voorgedaan?'<b>Voorgedaan.</b> Deze vraag telt niet als foutloos.':'<b>Goed!</b>'} ${esc(Q.kort[0].toUpperCase()+Q.kort.slice(1))}.</div>
+    <div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button><button type="button" class="btn sec" id="legUit" aria-expanded="${Q.voorgedaan}">Leg uit</button></div>
+    <div class="fb info uitleg-opg" id="opgUitleg" ${Q.voorgedaan?'':'hidden'}>${esc(Q.uitleg)}</div>${Q.melding||''}`;
+  $('#legUit').onclick=()=>{const u=$('#opgUitleg');u.hidden=!u.hidden;$('#legUit').setAttribute('aria-expanded',String(!u.hidden));};
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
+  $('#verder').focus();
+}
+function voordoen(){Q.voorgedaan=true;Q.klaar=true;Q.stap=Q.stappen.length;Q.zicht=Q.stappen.map(()=>true);afronden();}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+zetSpelen(speelt);render();requestAnimationFrame(stap);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

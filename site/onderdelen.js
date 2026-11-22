@@ -364,6 +364,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Magnetismelab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
+    plaatje: "img/magnetismelab.jpg",
+    bestand: "natuurkunde/magnetismelab/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingslab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
