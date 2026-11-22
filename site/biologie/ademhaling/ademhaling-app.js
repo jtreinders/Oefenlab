@@ -39,6 +39,14 @@ TABS.forEach(function (x, i) {
   });
 });
 
+/* uitleg bij delen die alleen in de anatomietekening en de 3D-luchtwegen staan */
+var ANAEXTRA = {
+  strottenhoofd: {naam: 'strottenhoofd', tekst: 'Het bovenste deel van de luchtpijp, van kraakbeen. Hierin zitten je stembanden. Als er lucht langs de stembanden stroomt, kun je praten en zingen.'},
+  strotklepje: {naam: 'strotklepje', tekst: 'Een klepje boven het strottenhoofd. Als je slikt, gaat het strotklepje over de luchtpijp. Zo gaat het voedsel de slokdarm in en niet de luchtpijp. Gaat dat mis, dan verslik je je en moet je hoesten.'},
+  haarvaten: {naam: 'haarvaten', tekst: 'Heel dunne bloedvaten. Ze liggen als een netje om de longblaasjes. Hun wand is maar één cel dik. Daardoor gaat zuurstof makkelijk het bloed in en koolstofdioxide eruit.'},
+  longkwab: {naam: 'longen en longkwabben', tekst: 'Elke long bestaat uit delen: de longkwabben. De rechterlong heeft drie kwabben, de linkerlong twee. Links is minder ruimte, want daar ligt ook het hart. In elke kwab vertakken de bronchiën zich tot heel veel longblaasjes.'}
+};
+
 /* een tekening in een doos zetten; geeft een stopfunctie terug */
 function toonFig(doos, naam, opt) {
   doos.innerHTML = '';
@@ -50,6 +58,12 @@ function toonFig(doos, naam, opt) {
     var holder = document.createElement('div'); doos.appendChild(holder);
     var p = AP.maak(holder, o);
     return p.stop;
+  }
+  if (naam === 'anatomie' && !opt.klik) {
+    var uit = document.createElement('div');
+    opt = {klik: function (id) { var d = AP.D[id] || ANAEXTRA[id]; uit.innerHTML = d ? '<p style="margin:8px 0 0"><b>' + esc(hoofd(d.naam)) + ':</b> ' + esc(d.tekst) + '</p>' : ''; }};
+    var f2 = F.anatomie(opt); doos.innerHTML = TK.uniek(f2.svg); doos.appendChild(uit);
+    return f2.start(doos);
   }
   var fig = F[naam](opt);
   doos.innerHTML = TK.uniek(fig.svg);
@@ -192,7 +206,7 @@ lab.stelsel = (function () {
     ['bekijk', 'volg', 'benoem'].forEach(function (x) { $('#s-' + x).hidden = x !== m; });
     if (m === 'volg') { plek = 'start'; route = []; $('#s-volgfb').innerHTML = ''; }
     if (m === 'benoem') { reeks = schud(DOELEN).slice(0, 8); ri = 0; score = 0; $('#s-benoemfb').innerHTML = ''; }
-    if (drie && m !== 'bekijk') zet3D(false); else teken();
+    if (zicht !== 'tekening' && m !== 'bekijk') zetZicht('tekening'); else teken();
   }
   $$('#s-modus button').forEach(function (b) { b.addEventListener('click', function () { zetModus(b.dataset.m); }); });
   $$('#s-soort button').forEach(function (b) { b.addEventListener('click', function () { soort = b.dataset.a; bewaar('soort', soort); seg('#s-soort', 'a', soort); if (p) p.zetModus(soort); if (d3) d3.modus(soort); }); });
@@ -202,25 +216,43 @@ lab.stelsel = (function () {
   $('#s-opnieuw').addEventListener('click', startVolg);
   $('#s-bopnieuw').addEventListener('click', startBenoem);
   seg('#s-soort', 'a', soort);
-  /* 2D / 3D */
-  function zet3D(aan) {
-    drie = aan;
-    $('#s-2d').setAttribute('aria-pressed', aan ? 'false' : 'true'); $('#s-3d').setAttribute('aria-pressed', aan ? 'true' : 'false');
-    $('#s-2dwrap').hidden = aan; $('#s-3dwrap').hidden = !aan;
-    $('#s-modus').hidden = aan; $('#s-via').hidden = aan; $('#s-fase').hidden = aan; $('#s-bekijk .vraagje').hidden = aan;
-    if (aan) {
-      if (modus !== 'bekijk') { modus = 'bekijk'; seg('#s-modus', 'm', 'bekijk'); ['bekijk', 'volg', 'benoem'].forEach(function (x) { $('#s-' + x).hidden = x !== 'bekijk'; }); }
-      if (p) { p.stop(); p = null; }
-      $('#s-speel').hidden = false;
-      if (!d3) laad3D(); else d3.start();
-    } else { if (d3) d3.pauze(); teken(); }
+  /* weergave: tekening (schema), anatomie (tekening LadyofHats), 3D-lichaam of 3D-luchtwegen */
+  var zicht = 'tekening', lw = null, anaStop = null;
+  function zetZicht(z) {
+    var oud = zicht; zicht = z; drie = z === 'lichaam' || z === 'luchtwegen';
+    $$('#s-weergave button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.z === z ? 'true' : 'false'); });
+    $('#s-2dwrap').hidden = z !== 'tekening'; $('#s-anawrap').hidden = z !== 'anatomie';
+    $('#s-3dwrap').hidden = z !== 'lichaam'; $('#s-lwwrap').hidden = z !== 'luchtwegen';
+    var schema = z === 'tekening';
+    $('#s-modus').hidden = !schema; $('#s-via').hidden = !schema; $('#s-fase').hidden = !schema; $('#s-bekijk .vraagje').hidden = !schema;
+    $('#s-soort').hidden = z === 'anatomie' || z === 'luchtwegen';
+    $('#s-lucht').parentNode.hidden = z === 'anatomie';
+    $('#s-legenda').hidden = z === 'anatomie';
+    if (!schema && modus !== 'bekijk') { modus = 'bekijk'; seg('#s-modus', 'm', 'bekijk'); ['bekijk', 'volg', 'benoem'].forEach(function (x) { $('#s-' + x).hidden = x !== 'bekijk'; }); }
+    if (!schema && p) { p.stop(); p = null; }
+    if (oud === 'lichaam' && d3) d3.pauze();
+    if (oud === 'luchtwegen' && lw) lw.pauze();
+    $('#s-speel').hidden = z === 'anatomie' || (schema && modus !== 'bekijk');
+    $('#s-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een onderdeel. Of gebruik Tab en Enter.</p>';
+    if (z === 'tekening') teken();
+    else if (z === 'anatomie') tekenAna();
+    else if (z === 'lichaam') { if (!d3) laad3D(); else d3.start(); }
+    else { if (!lw) laadLw(); else lw.start(); }
+  }
+  function zet3D(aan) { zetZicht(aan ? 'lichaam' : 'tekening'); }
+  var EXTRA = ANAEXTRA;
+  function infoVan(id) { var d = AP.D[id] || EXTRA[id]; return d ? '<h3>' + esc(hoofd(d.naam)) + '</h3><p>' + esc(d.tekst) + '</p>' : ''; }
+  function tekenAna() {
+    if (anaStop) anaStop();
+    var fig = F.anatomie({namen: $('#s-namen').checked, klik: function (id) { $('#s-info').innerHTML = infoVan(id); }});
+    var doos = $('#s-anaplaat'); doos.innerHTML = TK.uniek(fig.svg); anaStop = fig.start(doos);
   }
   function laad3D() {
     function mislukt(e) { $('#stage3d').innerHTML = '<div class="melding">Het 3D-lichaam kan hier niet laden. Gebruik de tekening.</div>'; if (e && window.console) console.warn(e); }
     function verder() {
       import('./ademhaling-3d.js').then(function (m) {
         d3 = m.maak($('#stage3d'), {knop: $('#s-speel'), namen: $('#s-namen').checked, lucht: $('#s-lucht').checked, modus: soort, opKies: function (id) { if (AP.D[id]) $('#s-info').innerHTML = info(id); else if (id === 'lever' || id === 'darm') $('#s-info').innerHTML = '<h3>' + (id === 'lever' ? 'Lever' : 'Maag') + '</h3><p>Hoort niet bij het ademhalingsstelsel. Het ligt in de buikholte, onder het middenrif.</p>'; }});
-        if (drie) d3.start();
+        if (zicht === 'lichaam') d3.start(); else d3.pauze();
       }).catch(mislukt);
     }
     if (window.BLOEDSOMLOOP_TORSO) return verder();
@@ -229,11 +261,26 @@ lab.stelsel = (function () {
     s.onload = verder; s.onerror = mislukt;
     document.head.appendChild(s);
   }
-  $('#s-2d').addEventListener('click', function () { zet3D(false); });
-  $('#s-3d').addEventListener('click', function () { zet3D(true); });
+  function laadLw() {
+    function mislukt(e) { $('#stagelw').innerHTML = '<div class="melding">De 3D-luchtwegen kunnen hier niet laden. Gebruik de tekening of de anatomie.</div>'; if (e && window.console) console.warn(e); }
+    function verder() {
+      import('./ademhaling-luchtwegen3d.js').then(function (m) {
+        lw = m.maak($('#stagelw'), {knop: $('#s-speel'), namen: $('#s-namen').checked, lucht: $('#s-lucht').checked, opKies: function (id) { $('#s-info').innerHTML = infoVan(id); }});
+        if (zicht === 'luchtwegen') lw.start(); else lw.pauze();
+      }).catch(mislukt);
+    }
+    if (window.ADEM_LONG3D) return verder();
+    var s = document.createElement('script');
+    s.src = 'ademhaling-luchtwegen-model.js';
+    s.onload = verder; s.onerror = mislukt;
+    document.head.appendChild(s);
+  }
+  $$('#s-weergave button').forEach(function (b) { b.addEventListener('click', function () { zetZicht(b.dataset.z); }); });
+  $('#s-namen').addEventListener('change', function () { var d = $('#s-anaplaat'); if (d._namen) d._namen(this.checked); if (lw) lw.namen(this.checked); });
+  $('#s-lucht').addEventListener('change', function () { if (lw) lw.lucht(this.checked); });
   return {
-    start: function () { if (drie) { if (d3) d3.start(); } else teken(); },
-    stop: function () { if (p) { p.stop(); p = null; } if (d3) d3.pauze(); }
+    start: function () { zetZicht(zicht); },
+    stop: function () { if (p) { p.stop(); p = null; } if (d3) d3.pauze(); if (lw) lw.pauze(); }
   };
 })();
 
