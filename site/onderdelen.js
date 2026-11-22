@@ -64,12 +64,16 @@ window.VAKKEN = [
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
+    { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
+  ]},
+  { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
+    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -361,6 +365,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Magnetismelab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
+    plaatje: "img/magnetismelab.jpg",
+    bestand: "natuurkunde/magnetismelab/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingslab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
@@ -623,6 +636,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/zouten/"
   },
   {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Schoonmaaklab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Leerpad",
+    tekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
+    plaatje: "img/schoonmaaklab.jpg",
+    bestand: "scheikunde/schoonmaak/"
+  },
+  {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren-en-basenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
@@ -639,6 +661,15 @@ window.ONDERDELEN = [
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
+  },
+  {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Motorenlab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    plaatje: "img/motorenlab.jpg",
+    bestand: "techniek/motorenlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
@@ -771,6 +802,15 @@ window.ONDERDELEN = [
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Ademhalingslab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    plaatje: "img/ademhalingslab.jpg",
+    bestand: "biologie/ademhaling/ademhalingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",

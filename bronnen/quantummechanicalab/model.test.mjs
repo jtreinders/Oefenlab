@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { faseOrde, gauss, KINETISCH, pakketMaten, putEnergie, putGolf, spleetProfiel,
-  spleetVerdeling, transmissie, trekDetectie, waterstofEnergie } from '../../site/natuurkunde/quantummechanicalab/model.mjs';
-import { barrierePakket } from '../../site/natuurkunde/quantummechanicalab/barriere.mjs';
+  spleetVerdeling, transmissie, trekDetectie, waterstofEnergie } from '../../site/natuurkunde/quantummechanicalab/model.js';
+import { barrierePakket } from '../../site/natuurkunde/quantummechanicalab/barriere.js';
 import { orbitaalGolf, quantumCombinatie, radialeKnopen, radialeVerdeling,
-  REEEL } from '../../site/natuurkunde/quantummechanicalab/orbitaalmodel.mjs';
+  REEEL } from '../../site/natuurkunde/quantummechanicalab/orbitaalmodel.js';
 
 const dichtbij = (a, b, fout) => assert.ok(Math.abs(a - b) <= fout, `${a} ≈ ${b} binnen ${fout}`);
 const integraal = (a, b, punten, f) => {
@@ -124,19 +124,25 @@ function laatsteKader(p, resolutie) {
   return { integrator, einde };
 }
 
-test('tijdontwikkeling zonder barrière volgt de analytische vrije dichtheid', () => {
-  const p = { energie: 2, hoogte: 0, breedte: .3, massa: 1, sigma: 1.5 };
-  const { integrator, einde } = laatsteKader(p);
-  const k = Math.sqrt(p.energie / KINETISCH);
-  let l1 = 0;
-  einde.beeld.forEach((dichtheid, j) => {
-    const referentie = gauss(einde.xMin + j * einde.dx, integrator.eindtijd, {
-      ...p, k, x0: integrator.x0
-    }).kans;
-    l1 += Math.abs(referentie - dichtheid) * einde.dx;
-  });
-  assert.ok(l1 < .04, 'Discretisatiefout in vrije propagatie: ' + l1);
-  dichtbij(einde.kansen.reduce((a, b) => a + b), 1, 5e-9);
+test('tijdontwikkeling zonder barrière: analytische oplossing bij lage en hoge energie', () => {
+  for (const p of [
+    { energie: 2, hoogte: 0, breedte: .3, massa: 1, sigma: 1.5 },
+    { energie: 6, hoogte: 0, breedte: 1.5, massa: 2, sigma: .8 },
+    { energie: .5, hoogte: 0, breedte: .1, massa: .5, sigma: .8 }
+  ]) {
+    const { integrator, einde } = laatsteKader(p);
+    const k = Math.sqrt(p.energie * p.massa / KINETISCH);
+    let l1 = 0;
+    einde.beeld.forEach((dichtheid, j) => {
+      const referentie = gauss(einde.xMin + j * einde.dx, integrator.eindtijd, {
+        ...p, k, x0: integrator.x0
+      }).kans;
+      l1 += Math.abs(referentie - dichtheid) * einde.dx;
+    });
+    assert.ok(l1 < .04, 'Discretisatiefout in vrije propagatie: ' + l1);
+    dichtbij(einde.kansen.reduce((a, b) => a + b), 1, 5e-9);
+    assert.ok(einde.rand < 1e-6);
+  }
 });
 
 test('tijdontwikkeling bij barrière: norm, randmassa en spectraal gewogen transmissie', () => {

@@ -295,3 +295,19 @@ th { font-weight: 700; }
 }
 
 .counter, #bevolkingsmodel { scroll-margin-top: 12px; }
+
+#bevolkingsmonitor { margin-block: 12px; }
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+.monitor-grid > div { padding: 10px 12px; border-radius: 8px; background: var(--vak-soft); }
+.monitor-grid dt { font-weight: 700; }
+.monitor-grid dd { margin: 2px 0 0; }
+.monitor-value, .monitor-source, .monitor-rate { display: block; }
+.monitor-value { font-size: clamp(1.15rem, 3vw, 1.45rem); font-variant-numeric: tabular-nums; }
+.monitor-source, .monitor-rate { font-size: .88rem; color: var(--ol-soft); }
+.monitor-rate:empty { display: none; }
+#bevolkingsmonitor details { margin-bottom: 12px; }
+#bevolkingsmonitor summary { min-height: 44px; align-content: center; cursor: pointer; }

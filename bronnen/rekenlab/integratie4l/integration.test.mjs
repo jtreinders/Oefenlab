@@ -133,7 +133,21 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // 4P voegt een versiecohort en een nieuw contract voor benoemde velden toe.
+  if(file.endsWith('/session.mjs'))source=source.replace(',v213Variants','')
+   .replace(":s.generatorVersion==='2.13.0'?v213Variants[id]",'').replaceAll(",'2.13.0'",'');
+  if(file.endsWith('/check.mjs'))source=source
+   .replace('components={},fieldFeedback;','components={};')
+   .replace(/(^ else if\(a.kind==='selection'\)\{)[^]*?(?=^ else if\(a.kind==='table'\))/m,'')
+   .replace(",...(fieldFeedback?{fieldFeedback}:{})",'')
+   .replace(/^ if\(a.kind==='fields'\)return result\('structured-fields',[\s\S]*?;\n/m,'');
   // Projecteer de toevoegingen na 4L terug en toets de oorspronkelijke hash.
+  // 4O voegt een versiecohort toe en maakt alleen de nieuwe veldfeedback specifieker.
+  if(file.endsWith('/session.mjs'))source=source.replace(',v212Variants','').replace(":s.generatorVersion==='2.12.0'?v212Variants[id]",'').replaceAll(",'2.12.0'",'');
+  if(file.endsWith('/check.mjs'))source=source.replace(
+   /  const messages=fields.map\(f=>\{\n[^]*?\n +return `Controleer /,
+   "  const messages=fields.map(f=>{const i=a.parts.indexOf(f),part=check({...q,data:{},answer:f,patterns:[]},xs[i]);return `Controleer "
+  );
   if(file.endsWith('/session.mjs'))source=source.replace(',v211Variants','').replace(":s.generatorVersion==='2.11.0'?v211Variants[id]",'').replaceAll(',generatorVersion].includes(s.generatorVersion)','].includes(s.generatorVersion)');
   if(file.endsWith('/check.mjs'))source=source
    .replace(" if(a.kind==='blank')numericCorrect=String(raw??'').trim()==='';\n else if(a.kind==='number'){"," if(a.kind==='number'){")

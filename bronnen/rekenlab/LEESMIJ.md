@@ -1,3 +1,16 @@
+# Rekenlab 4P · 81 vaardigheden en generator 2.14.0
+
+Onder **Meten en maten** oefenen leerlingen omtrek, rechthoekoppervlakte
+en lijnrelaties en hoektypes. Zie de [acceptatie en bewijsgrenzen](integratie4p/acceptatie.md)
+en de [actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4O · 78 vaardigheden en generator 2.13.0
+
+Onder Getallen plaatsen leerlingen breuken op een versleepbare getallenlijn.
+Onder Verhoudingen gebruiken, bepalen en keren leerlingen schaalfactoren om.
+Zie de [acceptatiematrix](integratie4o/acceptatiematrix.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4N · 76 vaardigheden en generator 2.12.0
 
 Onder Getallen staan het gekozen geheel en eerlijk delen met een breukuitkomst.

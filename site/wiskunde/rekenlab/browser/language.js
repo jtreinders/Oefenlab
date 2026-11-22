@@ -70,7 +70,7 @@ export function learnerText(q){
  if(q.instruction&&(a.notation==='decimal'||a.parts?.some(part=>part.notation==='decimal')))instruction=q.instruction;
  if(d.measurement4e){form=a.kind==='number'?'number':a.kind;instruction=q.instruction;}
  // Alleen getoonde getallen: de interne puntnotatie blijft exact en ongewijzigd.
- if(d.arithmetic4j||d.foundation4m||d.fraction4n){form=a.kind;instruction=q.instruction;}
+ if(d.arithmetic4j||d.foundation4m||d.fraction4n||d.fraction4o||a.kind==='fields'){form=a.kind;instruction=q.instruction;}
  prompt=prompt.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ +/g,' ').trim();
  return {prompt,answerForm:form,answerInstruction:instruction};
 }

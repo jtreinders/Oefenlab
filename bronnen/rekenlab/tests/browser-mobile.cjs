@@ -11,8 +11,14 @@ async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const python=`import http.server,functools
+http.server.ThreadingHTTPServer.request_queue_size=128
 class Host(http.server.SimpleHTTPRequestHandler):
  protocol_version = "HTTP/1.1"
+ disable_nagle_algorithm = True
+ def end_headers(self):
+  if self.path.endswith((".js",".css",".woff2")):
+   self.send_header("Cache-Control", "public, max-age=600, immutable")
+  super().end_headers()
  def do_GET(self):
   if self.path=='/favicon.ico':
    self.send_response(204); self.end_headers(); return
@@ -100,6 +106,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   }
   await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
   await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;

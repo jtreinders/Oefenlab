@@ -24,10 +24,15 @@ async function main(){
   const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed});p.session.pending.tier=tier;p.session.pending.variant=variant;p.session.pending.seed=seed;p.internal=null;
   await load(pg,p);return generate(p.session.pending);
  }
- async function load(pg,p){await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
-  // Herstel kan nog next() uitvoeren nadat de eerste snapshot is opgeslagen.
-  // Injecteer de fixture pas nadat ook die oorspronkelijke UI-route klaar is.
-  await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});
+ async function load(pg,p){
+  const url=base+'/wiskunde/rekenlab/';
+  const ready=()=>{const raw=localStorage.getItem('rekenlab_v1');if(!raw)return false;const s=JSON.parse(raw)?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;};
+  // De matrix kan de geopende leerlingroute gebruiken. Elke fixture houdt
+  // haar eigen echte herlaadstap vanuit de opgeslagen momentopname.
+  if(pg.url()!==url||!(await pg.evaluate(ready).catch(()=>false)))await pg.goto(url);
+  await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
+  // Wacht op de UI-route, omdat herstel nog next() kan uitvoeren na opslag.
+  await pg.waitForFunction(ready);
   await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){

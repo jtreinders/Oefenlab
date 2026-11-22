@@ -27,7 +27,7 @@ async function main(){
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});
    pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))errors.push('extern '+r.url());});
    const saved=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));
-   async function load(n){await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled);await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),fixtures[n]);await pg.reload();await pg.locator('#groups').waitFor();assert.equal(await pg.locator('#answer').count(),0);assert.match(await pg.locator('#prompt').innerText(),/Hoeveel volle groepjes/);assert.equal(await pg.locator('#remainder').getAttribute('inputmode'),'numeric');}
+   async function load(n){if(pg.url()!==base+'/wiskunde/rekenlab/')await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled);await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),fixtures[n]);await pg.reload();await pg.locator('#groups').waitFor();assert.equal(await pg.locator('#answer').count(),0);assert.match(await pg.locator('#prompt').innerText(),/Hoeveel volle groepjes/);assert.equal(await pg.locator('#remainder').getAttribute('inputmode'),'numeric');}
    async function input(groups,rest,fragment){await pg.getByLabel('Aantal volle groepjes',{exact:true}).fill(groups);await pg.getByLabel('Aantal dat overblijft (rest)',{exact:true}).fill(rest);await pg.locator('#groups').focus();await pg.keyboard.press('Tab');assert.equal(await pg.locator('#remainder').evaluate(el=>el===document.activeElement),true);await pg.keyboard.press('Enter');await pg.locator('#feedback').filter({hasText:fragment}).waitFor();count++;}
    await load(5);
    await pg.locator('#groups').fill('2');await pg.locator('#groups').press('Enter');
@@ -43,11 +43,11 @@ async function main(){
    await pg.locator('#reset').tap();await pg.reload();await pg.locator('#groups').waitFor();
    assert.equal(await pg.locator('#groups').inputValue(),'');assert.equal(await pg.locator('#remainder').inputValue(),'');
    await load(10);await input('2','','Schrijf ook de rest');let first=await saved();assert.equal(first.session.results[0].correct,false);assert.deepEqual(first.session.results[0].components,{groups:true,rest:false});const learner=first.learner;
-   await pg.locator('#hint').tap();assert.match(await pg.locator('#feedback').innerText(),/rest is 0/);
+   await pg.locator('#hint').tap();await pg.locator('#feedback').filter({hasText:'Je eerste antwoord blijft voor de voortgang staan.'}).waitFor();assert.match(await pg.locator('#feedback').innerText(),/rest is 0/);
    await input('2','0','✓ Goed');let state=await saved();assert.equal(state.session.results.length,1);assert.deepEqual(state.learner,learner);assert.equal(state.session.results[0].correct,false);
    await pg.locator('#reset').tap();assert.equal(await pg.locator('#groups').inputValue(),'');assert.equal(await pg.locator('#remainder').inputValue(),'');
    await load(5);await input('2','0,5','geen decimaal');state=await saved();assert.deepEqual(state.session.results[0].components,{groups:true,rest:false});const before=state.learner;
-   await pg.locator('#hint').tap();assert.match(await pg.locator('#feedback').innerText(),/hele groepen goed: 2/);assert.doesNotMatch(await pg.locator('#feedback').innerText(),/Vul in: 2 rest 1/);
+   await pg.locator('#hint').tap();await pg.locator('#feedback').filter({hasText:'Je eerste antwoord blijft voor de voortgang staan.'}).waitFor();assert.match(await pg.locator('#feedback').innerText(),/hele groepen goed: 2/);assert.doesNotMatch(await pg.locator('#feedback').innerText(),/Vul in: 2 rest 1/);
    await pg.screenshot({path:path.join(out,`rest-decimaal-${engine.name()}-${width}.png`),fullPage:true});
    await input('2','1','✓ Goed');assert.deepEqual((await saved()).learner,before);
    await pg.locator('#reset').tap();await input('1','2','nog een hele groep');await input('','1','Je rest klopt');
@@ -59,6 +59,7 @@ async function main(){
    assert.equal(await pg.locator('#groups').inputValue(),'');assert.equal(await pg.locator('#remainder').inputValue(),'');
    assert.deepEqual(errors,[]);await ctx.close();
   }
+  await require('./browser-4p.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
