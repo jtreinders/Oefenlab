@@ -2,6 +2,7 @@
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
+const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
@@ -65,12 +66,29 @@ async function main(){
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
-// De bestaande workflow blijft intact; nieuwe moduleproeven horen bij deze bedieningssuite.
+// De verhoudingsmatrices hebben eigen hosts en browseropslag. Start ze
+// naast de invoerproef, met hoogstens één verhoudingsmatrix tegelijk.
+function runMatrix(name){
+ return new Promise(resolve=>{
+  const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit'});
+  child.once('error',resolve);
+  child.once('exit',(code,signal)=>resolve(code===0?null:Error(`${name} mislukt: ${signal||code}`)));
+ });
+}
+const ratioMatrices=(async()=>{
+ const errors=[];
+ for(const name of ['browser-ratios.cjs','browser-ratios4b.cjs']){
+  const error=await runMatrix(name);
+  if(error)errors.push(error);
+ }
+ return errors;
+})();
 main().then(async()=>{
- // De nieuwe 4J-matrix gebruikt de ruimte in deze bestaande antwoordsuite.
  await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
- await browser?.close();browser=null;server?.kill();
- const {spawnSync}=require('node:child_process');
- const result=spawnSync(process.execPath,[path.join(__dirname,'browser-ratios.cjs')],{stdio:'inherit',env:process.env});
- if(result.status!==0)throw Error('Verhoudingen-browserproef mislukt: '+(result.error?.message||result.status));
-}).catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+ const errors=await ratioMatrices;
+ if(errors.length)throw new AggregateError(errors,'Verhoudingsmatrices mislukt');
+}).catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
+ await browser?.close();
+ server?.kill();
+ await ratioMatrices;
+});

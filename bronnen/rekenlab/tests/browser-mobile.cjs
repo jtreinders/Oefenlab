@@ -5,13 +5,13 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
-let server,browser,answerStates,navigation,matrices;
+let server,browser,answerStates,matrices;
 
 async function runMatrices(secondWorkerReady){
  // Elk matrixproces heeft eigen browser, origin en opslag. Start de grootste
  // proeven terwijl de basismatrix loopt. De tweede worker wacht op de
- // antwoordtoestandproef, zodat er hoogstens vier browsers tegelijk lopen.
- const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142],['browser-ratios4b.cjs',8140]];
+ // antwoordtoestandproef, zodat er hoogstens drie browsers tegelijk lopen.
+ const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142]];
  const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>({matrix,port:port+offset,engine})));
  const failures=[];
  async function run(){
@@ -57,9 +57,6 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  // Eigen server (8116), contexts en browser; deze proef deelt geen toestand
  // met de basisproef (8099). Beide blijven verplicht, ook bij een fout.
  answerStates=require('./browser-answer-states.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
- // Navigatie heeft eigen origins en opslag. Laat haar starten terwijl de
- // basisproeven lopen, zodat de laatste matrices niet op navigatie wachten.
- navigation=require('../../rekenhuis/tests/browser-navigation.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
  matrices=runMatrices(answerStates).then(()=>({ok:true}),error=>({ok:false,error}));
  for(const engine of [chromium,webkit]){
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
@@ -137,9 +134,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
- const outcomes=await Promise.all([answerStates,navigation,matrices]);
+ const outcomes=await Promise.all([answerStates,matrices]);
  const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
- console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
+ console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,navigation,matrices]);await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,matrices]);await browser?.close();server?.kill();});

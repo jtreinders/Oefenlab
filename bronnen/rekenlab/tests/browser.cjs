@@ -2,11 +2,15 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
+const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
 let server,browser;
+// Eigen origins en opslag. De workflow houdt deze proef binnen de eerste
+// browserstap, tegelijk met de oorspronkelijke schermmatrix.
+const navigation=runNavigation().then(()=>null,error=>error);
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
@@ -179,8 +183,10 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- const precisionResult=await precision;if(!precisionResult.ok)throw precisionResult.error;
+ const [precisionResult,navigationError]=await Promise.all([precision,navigation]);
+ if(!precisionResult.ok)throw precisionResult.error;
+ if(navigationError)throw navigationError;
  await require('./browser-arithmetic.cjs')({base,part:'basis'});
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();await navigation;});
