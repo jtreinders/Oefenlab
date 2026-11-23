@@ -76,3 +76,6 @@ import '../integratie4p/integration.test.mjs';
 import '../bouwronde4q/tests/generatoren.test.mjs';
 import '../integratie4q/integration.test.mjs';
 import '../integratie4p/classificatie.test.mjs';
+
+// 4S bronpakket A. Zelfstandige makers, zonder registratie in de leerlingroute.
+import '../bouwronde4s-a/tests/model.test.mjs';
