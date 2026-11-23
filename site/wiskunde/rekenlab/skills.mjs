@@ -241,9 +241,13 @@ for(const s of fractionRows){skills[s.id]=s;coveragePolicies[s.id]=fractionPolic
 export const v212Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of round4oRows){skills[s.id]=s;coveragePolicies[s.id]=round4oPolicies[s.id];}
 export const v213Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
-for(const s of geometryRows){skills[s.id]=s;coveragePolicies[s.id]=geometryPolicies[s.id];}
+for(const s of geometryRows.filter(s=>s.id!=='rk.m.025')){skills[s.id]=s;coveragePolicies[s.id]=geometryPolicies[s.id];}
 export const v214Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 for(const s of statisticsRows){skills[s.id]=s;coveragePolicies[s.id]=statisticsPolicies[s.id];}
+export const v215Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+const classification=geometryRows.find(s=>s.id==='rk.m.025');
+skills[classification.id]=classification;
+coveragePolicies[classification.id]=geometryPolicies[classification.id];
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

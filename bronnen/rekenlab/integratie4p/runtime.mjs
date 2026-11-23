@@ -1,12 +1,14 @@
 import * as omtrek from '../bouwronde4p/rk-m-011.mjs';
 import * as oppervlakte from '../bouwronde4p/rk-m-012.mjs';
+import * as classificatie from '../bouwronde4p/rk-m-025.mjs';
 import * as lijnen from '../bouwronde4p/rk-m-026.mjs';
 
 const variants = ['vorm-a', 'vorm-b'];
 const candidates = [
   [omtrek, ['rk.g.008'], { rekenen: [1, 0], buitenrand: [2, 1] }],
   [oppervlakte, ['a.mul'], { rekenen: [2, 0], begrip: [3, 0] }],
-  [lijnen, [], { lijnen: [1, 0], hoeken: [1, 1] }]
+  [lijnen, [], { lijnen: [1, 0], hoeken: [1, 1] }],
+  [classificatie, [], { herkennen: [1, 1], eigenschap: [3, 0], classificeren: [2, 0], 'meerdere-categorieen': [4, 0] }]
 ];
 const makers = new Map(candidates.map(([maker, prerequisites, signals]) => [
   maker.meta.id, { maker, prerequisites, signals }
@@ -32,6 +34,14 @@ export const geometryPolicies = Object.fromEntries([...makers].map(([id, { signa
 }]));
 
 function evidence(skillId, form, fields, index) {
+  if (skillId === classificatie.meta.id) {
+    return [
+      ...(['driehoek-kiezen', 'trapezium-kiezen'].includes(form) ? ['herkennen'] : []),
+      ...(fields.some(field => ['hoeken', 'recht', 'gelijke-zijden', 'paren', 'eigenschap'].includes(field.id)) ? ['eigenschap'] : []),
+      ...(fields.some(field => ['naam', 'namen', 'rechthoek'].includes(field.id)) ? ['classificeren'] : []),
+      ...(fields.some(field => field.id === 'namen' && field.value.length > 1) ? ['meerdere-categorieen'] : [])
+    ];
+  }
   if (skillId === omtrek.meta.id) {
     return [
       ...(fields.some(field => field.kind === 'getal') ? ['rekenen'] : []),
@@ -78,7 +88,7 @@ export function makeGeometryQuestion(skillId, tier, variant, random) {
       geometry: {
         panels, orienteerbaar: question.visual.orienteerbaar === true,
         definitie: question.definitie ?? '',
-        textProvidesHelp: skillId === lijnen.meta.id
+        textProvidesHelp: skillId === lijnen.meta.id || skillId === classificatie.meta.id
       }
     },
     features: {
@@ -87,7 +97,7 @@ export function makeGeometryQuestion(skillId, tier, variant, random) {
       coverageSignals: evidence(skillId, naam, question.fields, index),
       primaryEvidenceEligible: true
     },
-    answer: { kind: 'fields', parts, hints: question.hints },
+    answer: { kind: 'fields', parts, hints: question.hints, ...(question.uitleg ? { explanation: question.uitleg } : {}) },
     patterns: []
   };
 }
