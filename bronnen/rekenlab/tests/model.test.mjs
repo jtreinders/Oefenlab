@@ -74,6 +74,8 @@ import '../integratie4p/integration.test.mjs';
 
 // Bronontwikkeling 4T in meten en verbanden.
 import '../bouwronde4t-b/tests/model.test.mjs';
+// Bronontwikkeling 4U in ruimtelijke vormen, kans en conclusiebereik.
+import '../bouwronde4u-b/tests/model.test.mjs';
 
 // 4Q: onafhankelijke bronorakels en dezelfde leerlingroute via de runtime.
 import '../bouwronde4q/tests/generatoren.test.mjs';
