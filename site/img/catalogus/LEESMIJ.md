@@ -165,3 +165,61 @@ op worden gebaseerd. Ooranatomie vraagt eveneens inhoudelijke controle.
 De oorspronkelijke PNG-bronhashes en AI-/licentieclaim zijn als aangeleverde
 herkomstinformatie geregistreerd; ontbrekende PNG's en rechten zijn niet
 onafhankelijk geverifieerd. Er is geen licentie verzonnen of extra vrijgave gedaan.
+
+## Eigen foto's van JT — 16 november 2026
+
+66 eigen foto's van JT staan als `foto` in de bank, onder `img/meten/fotos/`,
+`img/labmateriaal/fotos/`, `img/proefopstellingen/fotos/` en `img/stoffen/fotos/`.
+Ze zijn bijgesneden (hand en lege achtergrond weg) en verkleind tot maximaal
+1280 pixels; verder niet bewerkt. `bronbestand` is de originele `IMG_….jpeg`,
+`bronstatus` is `eigen_foto`, `licentiestatus` is `eigen_werk`.
+
+Alle 66 zijn op 16-11-2026 door JT goedgekeurd ("Keur alles goed"); gebruik ze
+binnen de beperkingen in het bijschrift. `geschikte_labs` en `gebruikt_in` zijn leeg.
+`voorkeur` is -1: bij een algemeen onderwerp (zoals maatcilinder) blijft de bestaande
+vrijgegeven afbeelding de standaardkeuze. Vraag een eigen foto op met zijn `id`.
+De drie maatcilinderfoto's hebben een veld `aflezing` (7,3, 4,0 en 3,0 ml, marge 0,1 ml),
+vastgesteld door JT. De waarde staat bewust niet in het bijschrift.
+Ook de veerunsterfoto's hebben een `aflezing`: 0,5 N per gewichtje van 50 g
+(marge 0,1 N); volgens JT komt dat overeen met de schaal. De foto's met de schaar
+en de losse veer hebben nog geen vastgestelde aflezing.
+
+- Meten: multimeter, voltmeter, ampèremeter, thermometer, maatcilinder van 10 ml
+  met vloeistof, losse veer met liniaal, veerunsters van 5 N en 10 N, doos
+  gewichten van 50 g. Bij afleesfoto's staat in het bijschrift dat de aflezing
+  nog niet is vastgesteld; gebruik ze niet als antwoordsleutel.
+- Labmateriaal: meetsnoeren, bouwstenen NTC, LDR en relais, reageerbuisknijper,
+  kroezentang, spuitfles, metalen indampschaaltje, bekerglas van 150 ml.
+- Proefopstellingen: Maagdenburger halve bollen, uitgangsstoffen van negen
+  neerslagreacties, bruistabletproeven.
+- Stoffen: zestien genummerde reageerbuizen (`stof-buis-01` t/m `16`). Welke
+  stof in welke buis zit, levert JT nog aan; vul daarna onderwerp en bijschrift aan.
+
+Draaireeksen en video's van dezelfde fotosessie staan in de mediabibliotheek (zie hieronder).
+
+## Video's en draaiers (mediabibliotheek)
+
+`site/media/catalogus.json` beschrijft video's (`soort: "video"`) en draaiers
+(`soort: "draaier"`, 360°-fotoreeksen). De bestanden staan in `site/media/video/`
+(MP4 + stilstaand beginbeeld als WebP) en `site/media/draaiers/<naam>/01.webp …`.
+Dezelfde statussen en goedkeuringsregels als bij de foto's.
+
+Gebruik in een lab, vanuit `site/scheikunde/`:
+
+```html
+<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">
+<div data-media-id="neerslag-cuso4-na3po4" hidden></div>
+<div data-media-id="draaier-teclubrander" hidden></div>
+<script type="module" src="../afbeeldingen/media.js"></script>
+```
+
+Of met `toonMedia(host, { id })` uit `media.js`. Alleen goedgekeurde items worden
+getoond; een fout of ontbrekend item laat de plek leeg.
+
+- **Video:** speelt nooit vanzelf, heeft bediening, geen geluid, een beginbeeld en
+  een bijschrift dat zegt wat je ziet (gekoppeld met `aria-describedby`).
+- **Draaier:** slepen met muis of vinger, of de schuif gebruiken (ook met de
+  pijltjestoetsen). Alleen het eerste beeld laadt meteen; de rest bij de eerste beweging.
+- De beheerpagina `afbeeldingenbibliotheek.html` heeft tabbladen Foto's · Video's · Draaiers.
+- `controles/afbeeldingen/controleer.py` controleert ook de mediacatalogus en
+  `selectie.test.mjs` draait `media.test.mjs` mee.

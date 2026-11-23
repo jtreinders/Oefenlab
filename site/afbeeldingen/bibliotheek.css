@@ -23,3 +23,18 @@
 .afbeelding-dialog p{overflow-wrap:anywhere}
 #atoomvoorbeelden-titel{cursor:pointer;min-height:44px}
 #atoomvoorbeeld-element,#atoomvoorbeeld-type{font:inherit;min-height:44px;max-width:100%;margin:8px}
+/* Video's en draaiers (media.js) */
+.ol-media{margin:0;max-width:100%;min-width:0;color:var(--ol-ink);font-size:1rem;line-height:1.5}
+.ol-media video,.ol-media img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;background:#fff;border-radius:8px}
+.ol-media-draaier img{cursor:grab;touch-action:pan-y;user-select:none}
+.ol-media-draaier img:active{cursor:grabbing}
+.ol-media-schuif{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ol-media-schuif input{flex:1;min-width:0;min-height:44px;accent-color:var(--vak)}
+.ol-media figcaption{padding:8px 0;font-size:.9rem;max-width:68ch}
+.ol-media video:focus-visible,.ol-media input:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
+.media-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.media-tabs button{font:inherit;min-height:44px;padding:0 16px;cursor:pointer;border:2px solid var(--vak);border-radius:8px;background:#fff;color:var(--ol-ink)}
+.media-tabs button[aria-selected="true"]{background:var(--vak);color:#fff}
+.media-tabs button:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
+.media-kaart{min-width:0;overflow-wrap:anywhere}
+.media-kaart p{margin:6px 0}

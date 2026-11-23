@@ -95,6 +95,31 @@ test('Sahara: duinveld heeft gevarieerde ruggen en de wadi blijft droog', () => 
   }
 });
 
+test('Sahara: het wadi is een grillig dal met vlechtende geulen, geen smal pad (#304)', () => {
+  const s = SCENES.sahara, v = veld(s), {SA, saU, saGeul, saZijgeul} = _vormen;
+  // Dalbodem: breed in de voorgrond en per stuk breder en smaller.
+  const breedtes = []; for (let d = .6; d <= 1; d += .02) breedtes.push(SA.wadiB(d));
+  assert.ok(Math.max(...breedtes) > 150, `dalbodem voorgrond ${Math.max(...breedtes).toFixed(0)} px`);
+  const rel = breedtes.map((b, i) => b / (8 + 230 * Math.min(1, Math.max(0, (.6 + i * .02 - .1) / .9)) ** 1.5));
+  assert.ok(Math.max(...rel) - Math.min(...rel) > .3, 'breedte wisselt, niet gelijkmatig');
+  // Dalbodem ligt lager dan de vlakte ernaast.
+  for (const d of [.7, .85, .95]) { const m = SA.wadiX(d), b = SA.wadiB(d); assert.ok(v.punt(m, d).z < v.punt(m + b * 1.4, d).z, `dal bij d=${d}`); }
+  // Vlechtend bed: op een dwarsdoorsnede in de voorgrond liggen ergens twee of meer losse geulen.
+  let meerdere = 0;
+  for (let d = .55; d <= 1; d += .01) {
+    let stukken = 0, in_ = false;
+    for (let x = SA.wadiX(d) - SA.wadiB(d); x < SA.wadiX(d) + SA.wadiB(d); x += .5) { const g = s.illustratie.water.plek(x, d); if (g && !in_) stukken++; in_ = !!g; }
+    if (stukken >= 2) meerdere++;
+  }
+  assert.ok(meerdere > 5, `vlechtende geulen op ${meerdere} dwarsdoorsneden`);
+  // Geulen liggen binnen de dalbodem; zijgeulen sluiten aan op het dal.
+  for (let x = 0; x < 1600; x += 6) for (let d = .2; d <= 1; d += .02) if (s.illustratie.water.plek(x, d)) assert.ok(saU(x, d) <= 1);
+  let zij = 0; for (let x = 0; x < 1600; x += 3) for (let d = .4; d <= 1; d += .01) if (saZijgeul(x, d) > 0) { zij++; assert.ok(saU(x, d) < 4); }
+  assert.ok(zij > 20, 'zijgeulen aanwezig');
+  // Geen planten in de geulen zelf.
+  for (let i = 0; i < 6000; i++) { const x = n(i)(1) * 1600, d = .45 + n(i)(2) * .55; if (saU(x, d) < 1 && saGeul(x, d) > 0) assert.equal(s.illustratie.vegetatie.kies(x, d, 0, 0, n(i)), null); }
+});
+
 test('regio\'s zijn wezenlijk verschillend, niet alleen anders gekleurd', () => {
   const [a, b] = [SCENES.amazone, SCENES.sahara];
   const va = veld(a), vb = veld(b);

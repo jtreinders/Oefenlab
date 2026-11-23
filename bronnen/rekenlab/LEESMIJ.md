@@ -1,3 +1,46 @@
+# Rekenlab 4R · 4Q geïntegreerd, 85 vaardigheden en generator 2.15.0
+
+Onder **Verbanden** oefenen leerlingen frequentietabellen, beelddiagrammen,
+staafdiagrammen en rekenkundige gemiddelden. Zie de [acceptatie en
+bewijsgrenzen](integratie4q/acceptatie.md) en de [actuele
+dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4P · 81 vaardigheden en generator 2.14.0
+
+Onder **Meten en maten** oefenen leerlingen omtrek, rechthoekoppervlakte
+en lijnrelaties en hoektypes. Zie de [acceptatie en bewijsgrenzen](integratie4p/acceptatie.md)
+en de [actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4O · 78 vaardigheden en generator 2.13.0
+
+Onder Getallen plaatsen leerlingen breuken op een versleepbare getallenlijn.
+Onder Verhoudingen gebruiken, bepalen en keren leerlingen schaalfactoren om.
+Zie de [acceptatiematrix](integratie4o/acceptatiematrix.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4N · 76 vaardigheden en generator 2.12.0
+
+Onder Getallen staan het gekozen geheel en eerlijk delen met een breukuitkomst.
+Nieuwe opgaven die om een kommagetal vragen, toetsen ook de schrijfwijze.
+Zie de [acceptatiematrix](integratie4n/acceptatiematrix.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4L — kandidaat 69 vaardigheden / 2.10.0
+
+Voor de actuele stand: [dekkingsmatrix en backlog](inventarisatie/LEESMIJ.md).
+De 4M-kandidaat gebruikt generator 2.11.0 en voegt vijf doelen onder **Getallen**
+toe. Zie de [acceptatiematrix](integratie4m/acceptatiematrix.md) en
+het [voorstel voor 4N](inventarisatie/voorstel-4n.md), ook vastgelegd in #557.
+
+
+De acht beoordeelde 4J-makers zijn aangesloten op de vrijgegeven 4K-basis.
+Zie [integratie, bewijsreview en acceptatiematrix](integratie4l/LEESMIJ.md).
+De productieacceptatie volgt uit de definitieve PR en volledige Actions-run;
+bron-GO alleen volstaat niet. Historische 2.9.0-opgaven/sessies en de bestaande
+61 definities/policies zijn bevroren behouden. Geen live publicatie.
+
+De onderstaande 4K- en oudere overdrachten beschrijven hun eigen historische versies.
+
 # Rekenlab 4K — integratie van 61 vaardigheden / 2.9.0
 
 De oorspronkelijke browserinstallatiefout op Ubuntu 26.04 is afzonderlijk

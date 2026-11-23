@@ -24,15 +24,15 @@ TOETSLAB.add({
   {id:'chem',t:'Je kunt beschrijven waar scheikundigen zich mee bezighouden.',lab:LAB('eig')},
   {id:'eig',t:'Je kunt een stof herkennen aan zijn stofeigenschappen.',lab:LAB('eig')},
   {id:'veilig',t:'Je kunt de gevarensymbolen benoemen en informatie over veilig werken opzoeken.',lab:LAB('vw')},
-  {id:'rho',t:'Je kunt rekenen met dichtheid.',lab:LAB('rho')},
+  {id:'rho',rekenminimum:true,t:'Je kunt rekenen met dichtheid.',lab:LAB('rho')},
   {id:'deeltjes',t:'Je kunt met het deeltjesmodel uitleggen wat snelheid en aantrekkingskracht van moleculen doen.',lab:LAB('fa')},
   {id:'fasen',t:'Je kunt de fasen, de toestandsaanduidingen en de zes faseovergangen benoemen.',lab:LAB('fa')},
   {id:'zuiver',t:'Je kunt uitleggen wat een zuivere stof en wat een mengsel is, met voorbeelden.',lab:LAB('zm')},
   {id:'traject',t:'Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel.',lab:LAB('kt')},
   {id:'mengsels',t:'Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen.',lab:LAB('mg')},
   {id:'reactie',t:'Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen.',lab:LAB('re')},
-  {id:'procent',t:'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.',lab:['../scheikunde/meetlab.html','Oefen dit in het Meetlab']},
-  {id:'scheiden',t:'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.',lab:['../scheikunde/scheidingslab.html','Oefen dit in het Scheidingslab']},
+  {id:'procent',rekenminimum:true,t:'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.',lab:['../scheikunde/meetlab.html','Oefen dit in het Meetlab']},
+  {id:'scheiden',rekenminimum:true,t:'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.',lab:['../scheikunde/scheidingslab.html','Oefen dit in het Scheidingslab']},
  ],
  vragen:[
  /* ---------- scheikundige ---------- */

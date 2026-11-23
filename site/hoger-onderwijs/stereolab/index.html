@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereolab – R en S in 3D</title>
+<meta name="description" content="Draai moleculen in 3D, bepaal de prioriteiten en ontdek of een stereocentrum R of S is. Voor het eerste jaar hbo/wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.stage>canvas{cursor:grab}
+.stage>canvas:active{cursor:grabbing}
+.stage>svg{position:absolute;inset:0}
+.stage .uitklapper{position:absolute;left:10px;top:10px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.85);border-radius:8px;padding:2px 8px;pointer-events:none;max-width:70%}
+.groepen{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.groepen li{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card)}
+.groepen li.gekozen{border:2px solid var(--vak);background:var(--wash)}
+.groepen .pr{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b3261e;color:#fff;font-weight:700;flex:none}
+.groepen .pr.leeg{background:var(--line);color:var(--ink)}
+.groepen .gn{font-weight:700;font-variant-numeric:tabular-nums}
+.groepen .grow{flex:1}
+.groepen button{min-height:36px}
+.rs-uitslag{font-size:1.35rem;font-weight:700}
+.en{color:var(--muted);font-style:italic}
+.vseg button:disabled{opacity:.45;cursor:not-allowed}
+.naslag ol{margin:.3em 0 0;padding-left:1.4em}
+.naslag table{border-collapse:collapse}
+.tabelvak{overflow-x:auto;max-width:100%}
+.naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+.vbar .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+/* LABSTIJL §2: op de telefoon blijft het beeld in Vrij proberen klein bovenin staan */
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:190px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend,body.vrij-actief .uitklapper{display:none}
+  body.vrij-actief .vbar{padding:4px 8px}
+  body.vrij-actief .chipbtn,body.vrij-actief .vseg button{min-height:44px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Stereolab <small>R en S in 3D</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het molecuul">
+      <div class="stage" id="stage">
+        <svg id="wig" role="img" aria-label="Tekening van het molecuul" style="display:none"></svg>
+        <div class="uitklapper" id="tip"></div>
+      </div>
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Weergave">
+          <button type="button" data-w="3d" aria-pressed="true">3D</button><button type="button" data-w="wig" aria-pressed="false">Wig-streep</button><button type="button" data-w="fischer" aria-pressed="false">Fischer</button>
+        </span>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="chipbtn" id="cSym" aria-pressed="true">Symbolen</button>
+        <button type="button" class="chipbtn" id="cBegin">Beginbeeld</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p>Moleculen worden in het lab zelf opgebouwd uit een SMILES-code, met ideale hoeken: 109,5° rond een enkelvoudig gebonden C-atoom en 120° rond een dubbele binding. Bindingslengtes zijn de som van de covalente stralen. Het is een model en geen gemeten structuur.</p>
+    <p>R en S worden berekend met de prioriteitsregels van Cahn, Ingold en Prelog: regel 1 (atoomnummer, met duplicaatatomen voor dubbele bindingen) en regel 2 (massagetal). De uitkomst is voor elk molecuul gecontroleerd met RDKit. Moleculen waarvoor regel 3–5 nodig is, staan niet in het lab.</p>
+    <p>De wig-streeptekening en de Fischerprojectie zijn afgeleid van het 3D-model. Een test controleert voor elk molecuul en zijn spiegelbeeld dat de tekening dezelfde R/S geeft als het model. D/L (relatieve configuratie, afspraak van Fischer-Rosanoff) geeft het lab alleen bij suikers (onderste stereocentrum), α-aminozuren (C-atoom onder COOH) en α-hydroxyzuren met één stereocentrum; bij andere stoffen niet.</p>
+    <p>Grenzen van het model: chiraliteit wordt alleen herkend via chirale centra (C met vier verschillende groepen). Chirale moleculen zonder zo’n centrum (as- of vlakchiraliteit) staan niet in het lab. Ligt groep 4 in een wig-streeptekening in het tekenvlak, dan geeft het lab geen R/S via de afleesregel, maar verwijst het naar verwisselen of 3D.</p>
+    <p>De verwachte waarden in de tests komen uit onafhankelijke bronnen: R/S van RDKit, en Fischerprojecties en D/L uit de literatuur (onder andere L-alanine, D-glyceraldehyde, L-threonine, L-allo-threonine en L-(+)-wijnsteenzuur).</p>
+    <p>Sluit aan bij McMurry, <i>Organic Chemistry</i> (OpenStax, 10e editie), hoofdstuk 5 en §25.3. Het boek is alleen gebruikt als leerlijn.</p>
+  </details>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='stereolab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- kleuren (LABSTIJL §8.2) ---------- */
+const KLEUR={H:'#f4f4f0',C:'#4a4a4a',N:'#4d8fe0',O:'#ef6a6a',F:'#b6e88f',S:'#f1d03a',Cl:'#5cc35c',Br:'#a8503a',I:'#8a4cc4'};
+const DONKER=new Set(['C','Br','I','N']);
+const STRAAL={H:.24,C:.36,N:.35,O:.34,F:.32,S:.45,Cl:.44,Br:.5,I:.56};
+const NAAM={H:'waterstof',C:'koolstof',N:'stikstof',O:'zuurstof',F:'fluor',S:'zwavel',Cl:'chloor',Br:'broom',I:'jood'};
+const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
+
+/* ---------- toestand ---------- */
+const S={id:lees('molecuul','alanine'),m:null,centrum:0,weergave:'3d',sym:true,prio:false,langs4:false,spiegel:false,keuze:null,voorspel:null,toon:false};
+
+/* ============================================================
+   3D-BEELD
+   ============================================================ */
+class Beeld{
+  constructor(host){
+    this.host=host;
+    this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    this.r.domElement.setAttribute('role','img');this.r.domElement.setAttribute('aria-label','Draaibaar 3D-model van het molecuul');
+    host.prepend(this.r.domElement);
+    this.scene=new THREE.Scene();
+    this.cam=new THREE.PerspectiveCamera(35,1,.1,200);this.cam.position.set(0,0,14);
+    this.ctl=new OrbitControls(this.cam,this.r.domElement);
+    Object.assign(this.ctl,{enableDamping:!STIL,enablePan:false,minDistance:4,maxDistance:40});
+    this.scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4b0,1.5));
+    const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(4,8,10);this.cam.add(d);this.scene.add(this.cam);
+    this.root=new THREE.Group();this.scene.add(this.root);
+    this.bol=new THREE.SphereGeometry(1,36,24);this.cil=new THREE.CylinderGeometry(1,1,1,16);
+    const g=new Uint8Array([95,165,220,255]);this.grad=new THREE.DataTexture(g,4,1,THREE.RedFormat);
+    this.grad.minFilter=this.grad.magFilter=THREE.NearestFilter;this.grad.needsUpdate=true;
+    this.rand=new THREE.MeshBasicMaterial({color:0x1d211c,side:THREE.BackSide});
+    this.mats={};this.tex={};this.klikbaar=[];this.tween=null;
+    new ResizeObserver(()=>this.maat()).observe(host);this.maat();
+    const ray=new THREE.Raycaster(),muis=new THREE.Vector2();let neer=null;
+    this.r.domElement.addEventListener('pointerdown',e=>{neer=[e.clientX,e.clientY];});
+    this.r.domElement.addEventListener('pointerup',e=>{
+      if(!neer||Math.hypot(e.clientX-neer[0],e.clientY-neer[1])>6)return;
+      const b=this.r.domElement.getBoundingClientRect();muis.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+      ray.setFromCamera(muis,this.cam);const h=ray.intersectObjects(this.klikbaar,false)[0];
+      if(h&&this.opKlik)this.opKlik(h.object.userData.atoom);
+    });
+    const lus=t=>{this.stap(t);this.ctl.update();this.r.render(this.scene,this.cam);requestAnimationFrame(lus);};
+    requestAnimationFrame(lus);
+  }
+  maat(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();}
+  mat(kleur,extra){const k=kleur+JSON.stringify(extra||{});return this.mats[k]??=new THREE.MeshToonMaterial({color:kleur,gradientMap:this.grad,...extra});}
+  bal(g,kleur,r,p,atoom){
+    const m=new THREE.Mesh(this.bol,this.mat(kleur));m.scale.setScalar(r);m.position.set(...p);
+    const o=new THREE.Mesh(this.bol,this.rand);o.scale.setScalar(r+.04);o.position.set(...p);
+    if(atoom!==undefined){m.userData.atoom=atoom;this.klikbaar.push(m);}
+    g.add(o,m);return m;
+  }
+  staaf(g,a,b,dikte=.11,kleur='#e9e3d3'){
+    const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),mid=A.clone().add(B).multiplyScalar(.5),d=B.clone().sub(A),l=d.length();
+    const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+    const m=new THREE.Mesh(this.cil,this.mat(kleur));m.scale.set(dikte,l,dikte);m.position.copy(mid);m.quaternion.copy(q);
+    const o=new THREE.Mesh(this.cil,this.rand);o.scale.set(dikte+.045,l,dikte+.045);o.position.copy(mid);o.quaternion.copy(q);
+    g.add(o,m);
+  }
+  tekstTex(tekst,{fg='#1d211c',bg=null,rand='#1d211c'}={}){
+    const k=[tekst,fg,bg].join('|');if(this.tex[k])return this.tex[k];
+    const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    if(bg){x.fillStyle=bg;x.strokeStyle=rand;x.lineWidth=8;x.beginPath();x.arc(64,64,56,0,7);x.fill();x.stroke();}
+    x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font=`700 ${tekst.length>1?62:76}px "Atkinson Hyperlegible", system-ui, sans-serif`;x.fillText(tekst,64,68);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return this.tex[k]=t;
+  }
+  label(g,tekst,p,schaal,opt={}){
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.tekstTex(tekst,opt),transparent:true,depthWrite:false,depthTest:!opt.voorop}));
+    s.scale.set(schaal,schaal,1);s.position.set(...p);s.renderOrder=opt.voorop?5:2;g.add(s);return s;
+  }
+  molecuul(m,{sym,centrum,prio,keuze,pijl}){
+    const g=new THREE.Group();
+    m.atomen.forEach((a,i)=>{
+      const e=a.e,r=STRAAL[e];
+      this.bal(g,KLEUR[e],r,m.pos[i],i);
+      if(sym&&(e!=='H'||a.iso)){const s=this.label(g,a.iso===2?'D':e,m.pos[i],r*1.2,{fg:DONKER.has(e)?'#fff':'#1d211c'});this.volg.push({s,basis:new THREE.Vector3(...m.pos[i]),r});}
+    });
+    for(const b of m.bindingen){
+      const A=m.pos[b.a],B=m.pos[b.b];
+      if(b.o===1){this.staaf(g,A,B);continue;}
+      // dubbele binding: twee dunnere staven in het vlak van de buren
+      const ref=m.atomen[b.a].buren.find(y=>y!==b.b)??m.atomen[b.b].buren.find(y=>y!==b.a);
+      const d=new THREE.Vector3(...B).sub(new THREE.Vector3(...A)).normalize();
+      const w=new THREE.Vector3(...m.pos[ref]).sub(new THREE.Vector3(...A));w.sub(d.clone().multiplyScalar(w.dot(d))).normalize().multiplyScalar(.12);
+      for(const s of [1,-1]){const o=w.clone().multiplyScalar(s);this.staaf(g,[A[0]+o.x,A[1]+o.y,A[2]+o.z],[B[0]+o.x,B[1]+o.y,B[2]+o.z],.07);}
+    }
+    if(centrum!=null){
+      const halo=new THREE.Mesh(this.bol,new THREE.MeshBasicMaterial({color:VAK,transparent:true,opacity:.18,depthWrite:false}));
+      halo.scale.setScalar(.62);halo.position.set(...m.pos[centrum]);g.add(halo);
+      const C=new THREE.Vector3(...m.pos[centrum]);
+      const p=K.prioriteiten(m,centrum);
+      if(prio&&p)p.forEach((i,k)=>{const P=new THREE.Vector3(...m.pos[i]),d=P.clone().sub(C).normalize();
+        const plek=P.clone().add(d.multiplyScalar(STRAAL[m.atomen[i].e]+.42));
+        this.label(g,String(k+1),plek.toArray(),.46,{fg:'#fff',bg:'#b3261e',rand:'#fff',voorop:true});});
+      if(keuze!=null){const P=m.pos[keuze];const ring=new THREE.Mesh(new THREE.TorusGeometry(STRAAL[m.atomen[keuze].e]+.12,.04,8,40),new THREE.MeshBasicMaterial({color:VAK}));
+        ring.position.set(...P);ring.lookAt(this.cam.position);g.add(ring);this.keuzeRing=ring;}
+      if(pijl&&p)this.draaipijl(g,m,centrum,p);
+    }
+    return g;
+  }
+  // gebogen pijl 1 → 2 → 3, rond de as van groep 4
+  draaipijl(g,m,c,p){
+    const C=new THREE.Vector3(...m.pos[c]),v=i=>new THREE.Vector3(...m.pos[i]).sub(C);
+    const n=v(p[3]).normalize().multiplyScalar(-1);   // as naar de kijker
+    const vlak=x=>x.clone().sub(n.clone().multiplyScalar(x.dot(n)));
+    const b1=vlak(v(p[0])).normalize(),b2=n.clone().cross(b1);
+    const hoek=i=>{const q=vlak(v(p[i]));return Math.atan2(q.dot(b2),q.dot(b1));};
+    let t2=hoek(1),t3=hoek(2);const norm=t=>((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+    // richting: tegen de klok in (positief) als 2 eerder komt dan 3
+    const tegen=norm(t2)<norm(t3);const eind=tegen?norm(t3):-(2*Math.PI-norm(t3));
+    const R=1.05,mid=C.clone().add(n.clone().multiplyScalar(.55)),pts=[];
+    for(let k=0;k<=48;k++){const t=eind*(k/48)*.92+eind*.04;pts.push(mid.clone().add(b1.clone().multiplyScalar(Math.cos(t)*R)).add(b2.clone().multiplyScalar(Math.sin(t)*R)));}
+    const kromme=new THREE.CatmullRomCurve3(pts);
+    const buis=new THREE.Mesh(new THREE.TubeGeometry(kromme,64,.05,8,false),new THREE.MeshBasicMaterial({color:VAK}));g.add(buis);
+    const eindP=pts.at(-1),richting=eindP.clone().sub(pts.at(-3)).normalize();
+    const kop=new THREE.Mesh(new THREE.ConeGeometry(.15,.36,16),new THREE.MeshBasicMaterial({color:VAK}));
+    kop.position.copy(eindP);kop.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),richting);g.add(kop);
+  }
+  toon(m,opt,spiegel){
+    this.root.clear();this.klikbaar=[];this.keuzeRing=null;this.volg=[];
+    const a=this.molecuul(m,opt);this.root.add(a);this.assen=spiegel?null:K.tekenAssen(m);
+    let breed=Math.max(...m.pos.map(p=>Math.hypot(...p)))+.6;
+    if(spiegel){
+      const s=K.spiegel(m),b=this.molecuul(s,{...opt,keuze:null,pijl:false});
+      const dx=breed+.9;a.position.x=-dx;b.position.x=dx;this.root.add(b);
+      this.klikbaar=this.klikbaar.filter(x=>x.parent===a);
+      const vlak=new THREE.Mesh(new THREE.PlaneGeometry(.02,1),new THREE.MeshBasicMaterial({color:0x9aa4b0}));
+      vlak.scale.set(1,breed*2,1);
+      const spiegelVlak=new THREE.Mesh(new THREE.PlaneGeometry(breed*1.6,breed*2),new THREE.MeshBasicMaterial({color:0xc9d6ea,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}));
+      spiegelVlak.rotation.y=Math.PI/2;this.root.add(spiegelVlak,vlak);
+      this.half=[dx+breed*.8,breed*.8];return;
+    }
+    this.half=[breed,breed];
+  }
+  afstand(){const v=Math.tan(17.5*Math.PI/180),h=v*this.cam.aspect;return Math.max(6,1.12*Math.max(this.half[0]/h,this.half[1]/v));}
+  // beginbeeld: hetzelfde aanzicht als de wig-streeptekening
+  begin(direct){
+    if(!this.assen){this.naar(new THREE.Vector3(0,0,this.afstand()),new THREE.Vector3(0,1,0),direct);return;}
+    const {e2,e3}=this.assen;this.naar(new THREE.Vector3(...e3).multiplyScalar(this.afstand()),new THREE.Vector3(...e2),direct);
+  }
+  // camera zo dat groep 4 van je af wijst en groep 1 boven staat
+  langs(m,c,p,direct){
+    const C=new THREE.Vector3(...m.pos[c]).add(this.root.children[0].position);
+    const d4=new THREE.Vector3(...m.pos[p[3]]).sub(new THREE.Vector3(...m.pos[c])).normalize();
+    const d1=new THREE.Vector3(...m.pos[p[0]]).sub(new THREE.Vector3(...m.pos[c]));
+    const op=d1.sub(d4.clone().multiplyScalar(d1.dot(d4))).normalize();
+    this.naar(C.clone().sub(d4.multiplyScalar(this.afstand())),op,direct,C);
+  }
+  naar(pos,op,direct,doel=new THREE.Vector3(0,0,0)){
+    const van={p:this.cam.position.clone(),u:this.cam.up.clone(),t:this.ctl.target.clone()};
+    if(direct||STIL){this.tween=null;this.cam.position.copy(pos);this.cam.up.copy(op);this.ctl.target.copy(doel);this.cam.lookAt(doel);return;}
+    this.tween={van,naar:{p:pos,u:op,t:doel},t0:performance.now(),duur:700};
+  }
+  stap(t){
+    if(this.keuzeRing)this.keuzeRing.lookAt(this.cam.position);
+    for(const L of this.volg||[]){const cl=L.s.parent.worldToLocal(this.cam.position.clone());L.s.position.copy(L.basis).add(cl.sub(L.basis).normalize().multiplyScalar(L.r*1.02));}
+    if(!this.tween)return;const w=this.tween;let f=Math.min(1,(t-w.t0)/w.duur);f=f<.5?2*f*f:1-((-2*f+2)**2)/2;
+    // via bolcoördinaten rond het doel, zodat de camera niet door het molecuul gaat
+    const tgt=w.van.t.clone().lerp(w.naar.t,f);
+    const a=w.van.p.clone().sub(w.van.t),b=w.naar.p.clone().sub(w.naar.t),la=a.length(),lb=b.length();
+    const q=new THREE.Quaternion().setFromUnitVectors(a.clone().normalize(),b.clone().normalize());
+    const qf=new THREE.Quaternion().slerp(q,f);
+    this.cam.position.copy(tgt.clone().add(a.normalize().applyQuaternion(qf).multiplyScalar(la+(lb-la)*f)));
+    this.cam.up.copy(w.van.u.clone().lerp(w.naar.u,f).normalize());this.ctl.target.copy(tgt);this.cam.lookAt(tgt);
+    if(f>=1)this.tween=null;
+  }
+}
+
+/* ============================================================
+   WIG-STREEPTEKENING (SVG)
+   ============================================================ */
+function tekenWig(m,opt,spiegel){
+  const svg=$('#wig'),T=K.wigStreep(m),zicht=T.atomen.filter(a=>a.zichtbaar);
+  // schaal: gemiddelde zware binding = 46 px
+  const zb=T.bindingen.filter(b=>T.atomen[b.a].e!=='H'&&T.atomen[b.b].e!=='H');
+  const gem=zb.length?zb.reduce((s,b)=>s+Math.hypot(T.atomen[b.a].x-T.atomen[b.b].x,T.atomen[b.a].y-T.atomen[b.b].y),0)/zb.length:1.5;
+  const f=50/gem,X=a=>a.x*f,Y=a=>-a.y*f;
+  const kaders=zicht.map(a=>[X(a),Y(a)]),minx=Math.min(...kaders.map(p=>p[0])),maxx=Math.max(...kaders.map(p=>p[0]));
+  const miny=Math.min(...kaders.map(p=>p[1])),maxy=Math.max(...kaders.map(p=>p[1]));
+  const deel=(dx,spiegelen)=>{
+    const sx=x=>spiegelen?-x+dx:x+dx;let s='';
+    for(const b of T.bindingen){
+      const A=T.atomen[b.a],B=T.atomen[b.b];let x1=sx(X(A)),y1=Y(A),x2=sx(X(B)),y2=Y(B);
+      const l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l;
+      // inkorten bij labels
+      const kort=a=>a.label?14:0;x1+=ux*kort(A);y1+=uy*kort(A);x2-=ux*kort(B);y2-=uy*kort(B);
+      if(b.soort==='wig'){const w=6;s+=`<polygon points="${x1},${y1} ${x2-uy*w},${y2+ux*w} ${x2+uy*w},${y2-ux*w}" fill="#1d211c"/>`;}
+      else if(b.soort==='streep'){for(let k=1;k<=7;k++){const t=k/7,w=1+5*t,cx=x1+(x2-x1)*t,cy=y1+(y2-y1)*t;s+=`<line x1="${cx-uy*w}" y1="${cy+ux*w}" x2="${cx+uy*w}" y2="${cy-ux*w}" stroke="#1d211c" stroke-width="2"/>`;}}
+      else{s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d211c" stroke-width="2.4" stroke-linecap="round"/>`;
+        if(b.o===2){
+          // tweede lijn aan de kant van de andere bindingen (in een ring: naar binnen)
+          const anders=T.bindingen.filter(x=>x!==b&&[x.a,x.b].some(i=>i===b.a||i===b.b)).map(x=>T.atomen[[x.a,x.b].find(i=>i!==b.a&&i!==b.b)]);
+          let kant=1;if(anders.length){const mx=anders.reduce((q,a)=>q+sx(X(a)),0)/anders.length,my=anders.reduce((q,a)=>q+Y(a),0)/anders.length;
+            kant=((mx-x1)*(-uy)+(my-y1)*ux)>=0?1:-1;}
+          const o=7*kant,k1=A.label?0:6,k2=B.label?0:6;
+          s+=`<line x1="${x1-uy*o+ux*k1}" y1="${y1+ux*o+uy*k1}" x2="${x2-uy*o-ux*k2}" y2="${y2+ux*o-uy*k2}" stroke="#1d211c" stroke-width="2.4"/>`;}}
+    }
+    for(const a of zicht){if(!a.label)continue;const x=sx(X(a)),y=Y(a);
+      s+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="${a.e==='O'?'#b3261e':a.e==='N'?'#1d4fd8':'#1d211c'}">${esc(a.label)}</text>`;}
+    let boven='';
+    if(opt.centrum!=null){const c=T.atomen[opt.centrum];s=`<circle cx="${sx(X(c))}" cy="${Y(c)}" r="15" fill="${VAK}" opacity=".18"/>`+s;
+      const p=K.prioriteiten(m,opt.centrum);
+      if(opt.prio&&p)p.forEach((i,k)=>{const a=T.atomen[i];
+        // naast de binding (op 65 %), aan de kant die het verst van de andere bindingen ligt
+        const ax=sx(X(a)),cx=sx(X(c)),l=Math.hypot(ax-cx,Y(a)-Y(c))||1,ux=(ax-cx)/l,uy=(Y(a)-Y(c))/l;
+        const bx=cx+(ax-cx)*.62,by=Y(c)+(Y(a)-Y(c))*.62;
+        const rest=p.filter(j=>j!==i).map(j=>[sx(X(T.atomen[j])),Y(T.atomen[j])]),mx=rest.reduce((q,r)=>q+r[0],0)/3,my=rest.reduce((q,r)=>q+r[1],0)/3;
+        const kies=[1,-1].map(z=>[bx-uy*17*z,by+ux*17*z]).map(q=>({q,d:Math.hypot(q[0]-mx,q[1]-my)}));
+        const [x,y]=kies.sort((u,v)=>v.d-u.d)[0].q;
+        boven+=`<circle cx="${x}" cy="${y}" r="11" fill="#b3261e" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#fff">${k+1}</text>`;});}
+    return s+boven;
+  };
+  const b=maxx-minx,marge=40;
+  let inhoud,breedte;
+  if(spiegel){const dx=b+90;inhoud=deel(-minx,false)+`<line x1="${b+45}" y1="${miny-20}" x2="${b+45}" y2="${maxy+20}" stroke="#9aa4b0" stroke-width="2" stroke-dasharray="6 6"/>`+deel(maxx+dx,true);breedte=b*2+90;}
+  else{inhoud=deel(-minx,false);breedte=b;}
+  const vw=Math.max(breedte+2*marge,300),vh=Math.max(maxy-miny+2*marge,220);
+  svg.setAttribute('viewBox',`${-marge-(vw-breedte-2*marge)/2} ${miny-marge-(vh-(maxy-miny)-2*marge)/2} ${vw} ${vh}`);
+  svg.innerHTML=`<g font-family="Atkinson Hyperlegible, system-ui, sans-serif">${inhoud}</g>`;
+}
+
+/* ============================================================
+   FISCHERPROJECTIE (SVG)
+   ============================================================ */
+function tekenFischer(m,opt,spiegel){
+  const svg=$('#wig'),f=K.fischer(m);
+  if(!f){svg.setAttribute('viewBox','0 0 300 120');svg.innerHTML=`<text x="150" y="60" text-anchor="middle" font-size="16" fill="#5b6558">Geen Fischerprojectie voor dit molecuul.</text>`;return;}
+  const dy=78,dx=74,n=f.rijen.length,p=opt.centrum!=null?K.prioriteiten(m,opt.centrum):null;
+  const tekst=(x,y,s,anker='middle')=>`<text x="${x}" y="${y}" text-anchor="${anker}" dominant-baseline="central" font-size="19" font-weight="700" fill="#1d211c">${esc(s)}</text>`;
+  const bol=(x,y,k)=>`<circle cx="${x}" cy="${y}" r="11" fill="#b3261e" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#fff">${k}</text>`;
+  const deel=(ox,gespiegeld)=>{
+    let s='',boven='';const L=gespiegeld?'rechts':'links',R=gespiegeld?'links':'rechts';
+    const y0=0,yN=(n+1)*dy;
+    s+=tekst(ox,y0,f.bovenNaam)+tekst(ox,yN,f.onderNaam);
+    f.rijen.forEach((r,k)=>{const y=(k+1)*dy;
+      if(r.centrum===opt.centrum)s+=`<circle cx="${ox}" cy="${y}" r="15" fill="${VAK}" opacity=".18"/>`;
+      s+=`<line x1="${ox}" y1="${y-dy+(k===0?16:0)}" x2="${ox}" y2="${y}" stroke="#1d211c" stroke-width="2.4"/>`;
+      s+=`<line x1="${ox-dx+30}" y1="${y}" x2="${ox+dx-30}" y2="${y}" stroke="#1d211c" stroke-width="2.4"/>`;
+      s+=tekst(ox-dx+24,y,f.naam(r,L),'end')+tekst(ox+dx-24,y,f.naam(r,R),'start');
+      if(opt.prio&&p&&r.centrum===opt.centrum){
+        const plek={[r.boven]:[ox+14,y-dy*.45],[r.onder]:[ox+14,y+dy*.45],[r[L]]:[ox-dx*.5,y-16],[r[R]]:[ox+dx*.5,y-16]};
+        p.forEach((i,j)=>{const q=plek[i];if(q)boven+=bol(q[0],q[1],j+1);});}
+    });
+    s+=`<line x1="${ox}" y1="${n*dy}" x2="${ox}" y2="${yN-16}" stroke="#1d211c" stroke-width="2.4"/>`;
+    return s+boven;
+  };
+  const breed=dx*2+140;
+  let inhoud=deel(0,false),w=breed,x0=-breed/2;
+  if(spiegel){inhoud+=`<line x1="${breed/2}" y1="-20" x2="${breed/2}" y2="${(n+1)*dy+20}" stroke="#9aa4b0" stroke-width="2" stroke-dasharray="6 6"/>`+deel(breed,true);w=breed*2;}
+  const h=(n+1)*dy+60;
+  svg.setAttribute('viewBox',`${x0-10} -30 ${w+20} ${h}`);
+  svg.innerHTML=`<g font-family="Atkinson Hyperlegible, system-ui, sans-serif">${inhoud}</g>`;
+}
+
+/* ============================================================
+   BEELD BIJWERKEN
+   ============================================================ */
+const beeld=new Beeld($('#stage'));
+// stereocentra van boven naar onder (zoals in de Fischerprojectie), met plaatsnummer C2, C3 …
+function centra(){const f=K.fischer(S.m);return f?f.rijen.map(r=>r.centrum):K.stereocentra(S.m);}
+function centrumNaam(k){return K.fischer(S.m)?'C'+(k+2):'Stereocentrum '+(k+1);}
+function rsCode(m){const f=K.fischer(m);if(f&&f.rijen.length>1)return '('+f.rijen.map((r,k)=>(k+2)+K.rs(m,r.centrum)).join(',')+')';return '('+K.beschrijving(m).map(x=>x.rs).join(', ')+')';}
+function actiefCentrum(){const c=centra();return c.length?c[Math.min(S.centrum,c.length-1)]:null;}
+function teken(camera){
+  const c=actiefCentrum(),opt={sym:S.sym,centrum:c,prio:S.prio||S.toon,keuze:S.keuze,pijl:S.toon&&S.langs4};
+  const kanF=!!K.fischer(S.m);
+  const fb=document.querySelector('.vseg [data-w=fischer]');fb.disabled=!kanF;fb.title=kanF?'':'Alleen bij een keten met stereocentra';
+  if(S.weergave==='fischer'&&!kanF)zetWeergave('wig');
+  const is3d=S.weergave==='3d';
+  beeld.r.domElement.style.display=is3d?'block':'none';$('#wig').style.display=is3d?'none':'block';
+  if(is3d){beeld.toon(S.m,opt,S.spiegel);
+    if(camera==='begin')beeld.begin(true);
+    else if(camera==='langs'&&c!=null)beeld.langs(S.m,c,K.prioriteiten(S.m,c));}
+  else if(S.weergave==='fischer')tekenFischer(S.m,opt,S.spiegel);
+  else tekenWig(S.m,opt,S.spiegel);
+  $('#tip').textContent=is3d?(S.wisselModus?'Klik op twee groepen aan het stereocentrum.':'Sleep om te draaien. Knijp of scroll om te zoomen.'):S.weergave==='fischer'?'Horizontaal: naar je toe. Verticaal: van je af.':'Wig: naar je toe. Streep: van je af.';
+  $('#wig').setAttribute('aria-label',S.weergave==='fischer'?'Fischerprojectie van het molecuul':'Wig-streeptekening van het molecuul');
+  legenda();bijschrift();
+}
+function legenda(){
+  const el=[...new Set(S.m.atomen.map(a=>a.e))].sort((a,b)=>'CHNOSFClBrI'.indexOf(a)-'CHNOSFClBrI'.indexOf(b));
+  $('#legenda').innerHTML=el.map(e=>`<span><i class="dot" style="background:${KLEUR[e]};border:1.4px solid #1d211c"></i>${e} ${NAAM[e]}</span>`).join('')
+    +(S.prio||S.toon?`<span><i class="dot" style="background:#b3261e"></i>prioriteit</span>`:'');
+}
+function bijschrift(){
+  const c=actiefCentrum(),d=K.MOLECULEN.find(x=>x.id===S.id);
+  let regel=c==null?'Geen chiraal centrum. Dit molecuul is niet chiraal.':`${centra().length===1?'Eén stereocentrum':centra().length+' stereocentra'} (gekleurd: het gekozen).`;
+  if(S.toon&&c!=null)regel=`Dit stereocentrum is <b>${K.rs(S.m,c)}</b>.`;
+  $('#caption').innerHTML=`<div class="f">${esc(S.m.naam)} · ${K.formule(S.m)}</div><div class="hand">${regel}</div>`;
+}
+
+/* ============================================================
+   TABBLADEN
+   ============================================================ */
+let TAB='vrij';
+const VRIJ_VELDEN=['id','m','centrum','weergave','spiegel','prio','langs4','toon','voorspel','keuze','wisselModus'];
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;clearTimeout(speel);
+  if(was==='vrij')vrijS=Object.fromEntries(VRIJ_VELDEN.map(k=>[k,S[k]]));
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  if(TAB==='uitleg'){zetStap(W,WV);render();return;}
+  if(vrijS){Object.assign(S,vrijS);zetWeergave(S.weergave);}
+  render();teken('begin');});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const k=[...document.querySelectorAll('nav.tabs button')],i=k.indexOf(document.activeElement);if(i<0)return;
+  const n=k[(i+(e.key==='ArrowRight'?1:-1)+k.length)%k.length];n.focus();n.click();});
+function render(){document.body.classList.toggle('vrij-actief',TAB!=='oefen');({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+function renderOefen(){
+  $('#left').innerHTML=`<section class="card"><h2>Oefenen</h2><p>Dit onderdeel volgt binnenkort. Begin in <b>Vrij proberen</b>.</p>
+  <p class="small">Gepland leerpad: stereocentrum aanwijzen · prioriteiten · R of S in 3D · R of S uit een wig-streeptekening · R of S uit een Fischerprojectie · wat is het verband? · alles door elkaar.</p></section>`;
+}
+/* ---------- Uitleg: stap voor stap ----------
+   Elke stap zet het beeld in een vaste stand. Teksten over het molecuul
+   worden uitgerekend, zodat ze bij elk voorbeeld kloppen. */
+const Zn={H:1,C:6,N:7,O:8,F:9,S:16,Cl:17,Br:35,I:53};
+const gn=(m,c,i)=>esc(K.groepNaam(m,c,i));
+const lijstNamen=(m,c)=>K.prioriteiten(m,c).map(i=>`<b>${gn(m,c,i)}</b>`);
+const sym=(m,i)=>m.atomen[i].iso===2?'D':m.atomen[i].e;
+function bol2(m,c,i){ // buren van groep i (zonder het centrum), hoog → laag, met dubbele binding dubbel
+  const a=[];for(const y of m.atomen[i].buren){if(y===c)continue;const b=m.bindingen.find(x=>(x.a===i&&x.b===y)||(x.b===i&&x.a===y));for(let k=0;k<b.o;k++)a.push(sym(m,y));}
+  while(a.length<3)a.push('–');return a.sort((x,y)=>(Zn[y]||0)-(Zn[x]||0)).join(', ');}
+function gelijkPaar(m,c){const p=K.prioriteiten(m,c);for(let i=0;i<3;i++)if(m.atomen[p[i]].e===m.atomen[p[i+1]].e&&!m.atomen[p[i]].iso&&!m.atomen[p[i+1]].iso)return [p[i],p[i+1]];return null;}
+const cc=()=>actiefCentrum();
+const WALK=[
+ {t:'Links en rechts',v:['bcfm','butaan-2-ol','glycine'],beeld:{spiegel:true},
+  p:m=>K.isChiraal(m)
+   ?'Houd je linker- en rechterhand voor een spiegel. Ze zijn elkaars spiegelbeeld, maar je kunt ze niet op elkaar leggen. Dit molecuul doet hetzelfde: hoe je het ook draait, het valt nooit samen met zijn spiegelbeeld. Een molecuul dat niet samenvalt met zijn spiegelbeeld heet <b>chiraal</b> (<i>chiral</i>). Chiraal is een eigenschap van het hele molecuul.'
+   :'Dit molecuul valt wél samen met zijn spiegelbeeld: draai het spiegelbeeld en het past precies. Het is <b>niet chiraal</b> (<i>achiral</i>).'},
+ {t:'Het chirale centrum',v:['alanine','butaan-2-ol','pentaan-3-ol'],beeld:{},
+  p:m=>{const c=cc();if(c==null)return 'Hier heeft geen enkel C-atoom vier verschillende groepen: aan het middelste C-atoom zit twee keer CH₂CH₃. Pentaan-3-ol is ook niet chiraal. Let op: er bestaan ook chirale moleculen zonder zo’n C-atoom. Die komen in dit lab niet voor.';
+   return `In alle chirale moleculen in dit lab komt de chiraliteit van een C-atoom met <b>vier verschillende groepen</b>. Zo’n C-atoom heet een <b>chiraal centrum</b> (<i>chirality center</i>) of asymmetrisch C-atoom. Het is één soort <b>stereocentrum</b>: verwissel je twee groepen, dan krijg je een andere stereo-isomeer. Hier: ${m.atomen[c].buren.map(i=>`<b>${gn(m,c,i)}</b>`).join(', ')}. Het chirale centrum is gekleurd.`;}},
+ {t:'Spiegelbeeldisomeren',v:['alanine','melkzuur'],beeld:{spiegel:true},
+  p:m=>'Het molecuul en zijn spiegelbeeld zijn <b>enantiomeren</b> (spiegelbeeldisomeren). In een <b>achirale omgeving</b> gedragen ze zich hetzelfde: hetzelfde smeltpunt en kookpunt, en dezelfde oplosbaarheid in een gewoon oplosmiddel. In een <b>chirale omgeving</b> kunnen ze verschillen, bijvoorbeeld bij een enzym, een geur- of smaakreceptor of in een chiraal oplosmiddel. Ze draaien gepolariseerd licht evenveel, maar de andere kant op: (+) of (−). Dat heet <b>optische activiteit</b>; je meet de specifieke draaiing [α]. Of een stof (+) of (−) is, kun je niet afleiden uit R of S. Dat moet je meten.'},
+ {t:'Prioriteit: het atoomnummer',v:['bcfm','alanine','2-chloorbutaan'],beeld:{prio:true},
+  p:m=>{const c=cc(),q=K.prioriteiten(m,c);
+   return `Geef de vier groepen een <b>prioriteit</b> van 1 tot 4 (regels van Cahn, Ingold en Prelog, <i>CIP rules</i>). Kijk eerst alleen naar het atoom dat direct aan het chirale centrum zit: <b>hoger atoomnummer = hogere prioriteit</b>. Hier: ${q.map((i,k)=>`${k+1}. ${gn(m,c,i)} (${K.groepNaam(m,c,i)===sym(m,i)?'':sym(m,i)+' = '}${Zn[m.atomen[i].e]})`).join(' · ')}.${gelijkPaar(m,c)?' Twee groepen beginnen met hetzelfde atoom. Hoe je dan kiest, zie je in de volgende stap.':''}`;}},
+ {t:'Gelijk? Vergelijk de volgende atomen',v:['2-methylbutaan-1-ol','butaan-2-ol','3-methylhexaan'],beeld:{prio:true},
+  p:m=>{const c=cc(),[a,b]=gelijkPaar(m,c);const bol=K.beslisBol(m,c,a,b);
+   return `${gn(m,c,a)} en ${gn(m,c,b)} beginnen allebei met C. Schrijf dan voor elk de <b>set van de drie atomen</b> die aan dat C-atoom vastzitten, van hoog naar laag: (${bol2(m,c,a)}) tegen (${bol2(m,c,b)}). Vergelijk de sets atoom voor atoom; het <b>eerste verschil</b> beslist. ${bol===2?`Hier wint <b>${gn(m,c,a)}</b>.`:`Deze sets zijn gelijk. Ga dan een laag verder: vergelijk de sets van de atomen die dáár aan vastzitten, en begin bij de atomen met de hoogste prioriteit. Hier valt de beslissing pas in de ${bol}e laag vanaf het chirale centrum: <b>${gn(m,c,a)}</b> wint.`} Je telt de atomen niet op: één O wint van (C, C, C), omdat O al het eerste atoom van de set hoger maakt.`;}},
+ {t:'Dubbele bindingen en isotopen',v:['glyceraldehyde','3-methylpent-1-een','ethanol-1-d'],beeld:{prio:true},
+  p:m=>{const c=cc(),q=K.prioriteiten(m,c);
+   if(m.atomen.some(a=>a.iso))return `Hebben twee atomen hetzelfde atoomnummer, dan wint het hoogste <b>massagetal</b>. Deuterium (D, ²H) gaat dus voor gewoon waterstof (¹H). Hier: ${lijstNamen(m,c).join(' > ')}.`;
+   const [a,b]=gelijkPaar(m,c)||[q[1],q[2]];
+   return `Een dubbele binding verwerk je met een <b>duplicaatatoom</b>: aan beide kanten van de binding tel je het atoom aan de overkant nog een keer mee, als extra buur. Een C=O telt aan de C-kant dus als (O, O, …) en aan de O-kant als (C, …). Een duplicaatatoom heeft zelf geen verdere buren; die plekken tellen als 0. ${gn(m,c,a)} heeft zo (${bol2(m,c,a)}) en ${gn(m,c,b)} heeft (${bol2(m,c,b)}). Volgorde: ${lijstNamen(m,c).join(' > ')}.`;}},
+ {t:'R of S',v:['alanine','cysteine','ibuprofen'],beeld:{prio:true,langs4:true,toon:true},
+  p:m=>{const c=cc(),q=K.prioriteiten(m,c),r=K.rs(m,c);
+   return `Kijk zo dat groep 4 (${gn(m,c,q[3])}) <b>van je af</b> wijst. Zo staat het molecuul nu in het beeld. Volg dan 1 → 2 → 3. Met de klok mee is <b>R</b> (<i>rectus</i>), tegen de klok in is <b>S</b> (<i>sinister</i>). Hier: ${gn(m,c,q[0])} → ${gn(m,c,q[1])} → ${gn(m,c,q[2])} gaat ${r==='R'?'met de klok mee':'tegen de klok in'}: <b>${r}</b>.${S.id==='cysteine'?' Bij cysteïne gaat CH₂SH voor COOH: S (16) wint van O (8). Daarom is L-cysteïne R, terwijl de meeste andere L-aminozuren S zijn.':''}`;}},
+ {t:'De wig-streeptekening',v:['alanine','butaan-2-ol',{id:'pseudo-efedrine',centrum:1,label:'pseudo-efedrine, 2e centrum'}],beeld:{prio:true,weergave:'wig'},
+  p:m=>{const c=cc(),q=K.prioriteiten(m,c),w=K.leesWig(m,c),r=K.rs(m,c),dr=w.richting==='met'?'met de klok mee':'tegen de klok in';
+   const basis='Een <b>wig</b> wijst naar je toe, een <b>streep</b> van je af, een gewone lijn ligt in het tekenvlak. ';
+   if(w.soort4==='streep')return basis+`Hier staat groep 4 (${gn(m,c,q[3])}) op een <b>streep</b>: hij wijst van je af. Lees 1 → 2 → 3 af: ${dr}. Dat is meteen het antwoord: <b>${r}</b>.`;
+   if(w.soort4==='wig')return basis+`Hier staat groep 4 (${gn(m,c,q[3])}) op een <b>wig</b>: hij wijst naar je toe. Je kijkt dus van de verkeerde kant. Lees 1 → 2 → 3 af (${dr}) en <b>draai het antwoord om</b>: <b>${r}</b>.`;
+   const T=K.wigStreep(m),opStreep=m.atomen[c].buren.find(i=>i!==q[3]&&T.bindingen.some(x=>(x.a===c&&x.b===i&&x.soort==='streep')||(x.b===c&&x.a===i&&x.soort==='wig')));
+   return basis+`Hier ligt groep 4 (${gn(m,c,q[3])}) <b>in het tekenvlak</b>. Dan werkt de afleesregel niet: groep 4 wijst niet van je af en niet naar je toe. ${opStreep!=null?`Verwissel in gedachten groep 4 met de groep op de streep (${gn(m,c,opStreep)}); dan wijst groep 4 van je af.`:'Verwissel in gedachten groep 4 met een groep die van je af wijst.'} Lees af en draai het antwoord om, want één verwisseling keert de configuratie om. Of bekijk het molecuul in 3D. (Uitkomst: <b>${r}</b>.)`;}},
+ {t:'Twee stereocentra',v:['threonine','allo-threonine',{id:'wijnsteenzuur-meso',beeld:{weergave:'fischer'}}],beeld:{spiegel:true},
+  p:m=>{const d=rsCode(m).slice(1,-1);
+   if(K.isMeso(m))return `Dit molecuul heeft twee stereocentra (${d}), maar het is <b>niet chiraal</b>. In de Fischerprojectie zie je waarom: een <b>inwendig spiegelvlak</b> dwars door het midden. De bovenste helft is het spiegelbeeld van de onderste. Daardoor valt het molecuul samen met zijn spiegelbeeld. Zo’n stof heet een <b>mesoverbinding</b>. Symmetrie kan het aantal stereo-isomeren dus verlagen: wijnsteenzuur heeft er drie in plaats van vier.`;
+   return `Met <b>n</b> stereocentra zijn er hoogstens <b>2ⁿ</b> stereo-isomeren; symmetrie kan dat aantal verlagen. Threonine heeft er precies vier. Dit is (${d}), genummerd vanaf COOH. Het spiegelbeeld ernaast is ${rsCode(K.spiegel(m))}: samen zijn ze <b>enantiomeren</b>. Stereo-isomeren die <b>geen</b> spiegelbeelden van elkaar zijn, heten <b>diastereomeren</b>. Bij threonine verschillen die in één van de twee stereocentra. Diastereomeren hebben verschillende eigenschappen, ook in een achirale omgeving.`;}},
+ {t:'Fischerprojectie en D/L',v:['glyceraldehyde','alanine','threonine'],beeld:{prio:true,weergave:'fischer'},
+  p:m=>{const f=K.fischer(m),x=K.dlInfo(m),c=cc();
+   const welk={suiker:'het onderste stereocentrum (OH)',aminozuur:'het C-atoom direct onder COOH (NH₂)',hydroxyzuur:'het C-atoom onder COOH (OH)'};
+   return `In een <b>Fischerprojectie</b> staat de koolstofketen verticaal. Bij suikers en aminozuren zet je de meest geoxideerde kant boven (hier ${esc(f.bovenNaam)}). In elk kruispunt wijzen de <b>horizontale</b> lijnen naar je toe en de <b>verticale</b> van je af. <b>D en L</b> geven een <b>relatieve configuratie</b>: vergeleken met D-glyceraldehyde. Die afspraak gebruik je bij suikers, α-aminozuren en α-hydroxyzuren. Je kijkt naar één stereocentrum: bij suikers het onderste (OH), bij aminozuren het C-atoom direct onder COOH (NH₂). Staat die groep rechts, dan is het <b>D</b>; links is <b>L</b>. ${x?`Hier telt ${welk[x.klasse]}: <b>${x.dl}</b>.`:'Voor deze stof is D/L geen gangbare aanduiding.'} Er bestaat <b>geen algemene één-op-éénrelatie</b> tussen D/L en R/S: L-alanine is S, maar L-cysteïne is R. Ook (+)/(−) volgt niet uit D/L. Tip: staat H horizontaal (naar je toe), lees dan 1 → 2 → 3 af en draai het antwoord om. Het gekleurde stereocentrum is <b>${K.rs(m,c)}</b>.`;}},
+];
+let W=0,WV=0,speel=null,vrijS=null;
+function zetStap(i,v=0){
+  clearTimeout(speel);W=i;WV=v;const w=WALK[W],vb=typeof w.v[WV]==='string'?{id:w.v[WV]}:w.v[WV],bd={...w.beeld,...(vb.beeld||{})};
+  if(vb.beeld&&vb.beeld.weergave==='fischer')bd.spiegel=false;
+  S.id=vb.id;S.m=K.molecuul(vb.id);S.centrum=vb.centrum||0;S.keuze=null;S.wisselModus=false;S.voorspel=null;
+  S.spiegel=!!bd.spiegel;S.prio=!!bd.prio;S.langs4=!!bd.langs4;S.toon=!!bd.toon;
+  zetWeergave(bd.weergave||'3d');
+  renderUitleg();teken('begin');
+  if(bd.langs4){const c=actiefCentrum();if(c!=null)setTimeout(()=>beeld.langs(S.m,c,K.prioriteiten(S.m,c),false),STIL?0:250);}
+}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
+    <div class="wex" role="group" aria-label="Voorbeeld">${w.v.map((x,k)=>{const vb=typeof x==='string'?{id:x}:x;return `<button type="button" class="chipbtn" data-v="${k}" aria-pressed="${k===WV}">${esc(vb.label||K.MOLECULEN.find(y=>y.id===vb.id).naam)}</button>`;}).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p(S.m)}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card naslag"><h2>Stappenplan R of S</h2>
+    <ol><li>Zoek het stereocentrum: een C-atoom met vier verschillende groepen.</li>
+    <li>Geef de groepen een prioriteit: hoger atoomnummer wint. Gelijk? Kijk een stap verder en vergelijk de buren, hoogste eerst.</li>
+    <li>Een dubbele binding telt dubbel. Bij gelijk atoomnummer wint het hoogste massagetal.</li>
+    <li>Kijk zo dat groep 4 van je af wijst.</li>
+    <li>1 → 2 → 3 met de klok mee: R. Tegen de klok in: S.</li>
+    <li>Wijst groep 4 naar je toe (wig, of horizontaal in Fischer)? Draai het antwoord om.</li></ol></section>
+  <section class="card naslag"><h2>Atoomnummers</h2>
+    <div class="tabelvak"><table><thead><tr><th>Atoom</th><th>I</th><th>Br</th><th>Cl</th><th>S</th><th>F</th><th>O</th><th>N</th><th>C</th><th>H</th></tr></thead>
+    <tbody><tr><th>Z</th><td>53</td><td>35</td><td>17</td><td>16</td><td>9</td><td>8</td><td>7</td><td>6</td><td>1</td></tr></tbody></table></div></section>`;
+  $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>zetStap(+b.dataset.w));
+  $('#left').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>zetStap(W,+b.dataset.v));
+  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},STIL?6000:8000);};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
+
+/* ---------- Vrij proberen ---------- */
+const GROEPEN=[['start','Eén stereocentrum'],['verder','Verder kijken (bol 2 en 3)'],['dubbel','Met een dubbele binding'],['isotoop','Met een isotoop'],['aminozuur','Aminozuren'],['twee','Twee stereocentra'],['ring','Met een ring'],['achiraal','Zonder stereocentrum']];
+function kiesMolecuul(id){S.id=id;S.m=K.molecuul(id);S.centrum=0;S.keuze=null;S.voorspel=null;S.toon=false;S.langs4=false;S.wisselModus=false;bewaar('molecuul',id);renderVrij();teken('begin');}
+function nieuwBeeld(){S.voorspel=null;S.toon=false;}
+
+function renderVrij(){
+  const c=actiefCentrum(),p=c!=null?K.prioriteiten(S.m,c):null,d=K.MOLECULEN.find(x=>x.id===S.id),i=K.MOLECULEN.indexOf(d);
+  const groepen=c!=null?S.m.atomen[c].buren.map(y=>({atoom:y,naam:K.groepNaam(S.m,c,y),rang:p.indexOf(y)+1})):[];
+  if(S.prio||S.toon)groepen.sort((a,b)=>a.rang-b.rang);
+  const cs=centra();
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
+      <p>Een <b>chiraal centrum</b> (<span class="en">chirality center</span>) is een C-atoom met vier verschillende groepen. Het is één soort stereocentrum. Heeft een molecuul één chiraal centrum, dan passen het molecuul en zijn spiegelbeeld niet op elkaar, net als je linker- en rechterhand.</p>
+      <p><b>R of S:</b> geef de vier groepen een prioriteit (1 = hoogste atoomnummer). Kijk zo dat groep 4 van je af wijst. Gaat 1 → 2 → 3 met de klok mee, dan is het <b>R</b> (<i>rectus</i>). Tegen de klok in: <b>S</b> (<i>sinister</i>).</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een molecuul, draai het en onderzoek het stereocentrum.</p>
+    <div class="pick"><div class="picklabel">Kies een molecuul <span>(${K.MOLECULEN.length} moleculen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="mvor" aria-label="Vorig molecuul">←</button>
+        <select id="mkies" aria-label="Molecuul">${GROEPEN.map(([g,t])=>`<optgroup label="${t}">${K.MOLECULEN.filter(x=>x.groep===g).map(x=>`<option value="${x.id}" ${x.id===S.id?'selected':''}>${esc(x.naam)}</option>`).join('')}</optgroup>`).join('')}</select>
+        <button type="button" class="btn sec" id="mvol" aria-label="Volgend molecuul">→</button></div>
+      <p class="small" style="margin:.4em 0 0">${esc(d.en)}${d.uitleg?' · '+esc(d.uitleg):''}</p></div>
+  </section>
+  ${c==null?`<section class="card"><h3>Geen chiraal centrum</h3><p>Geen enkel C-atoom heeft vier verschillende groepen. Dit molecuul is ook niet chiraal. Zet <b>Spiegelbeeld ernaast</b> aan en draai: het spiegelbeeld past precies op het origineel.</p>
+     <div class="actions"><button type="button" class="chipbtn" id="tSpiegel" aria-pressed="${S.spiegel}">Spiegelbeeld ernaast</button></div></section>`:`
+  <section class="card step"><h3><span class="num">1</span>De vier groepen</h3>
+    ${cs.length>1?`<div class="seg" role="group" aria-label="Kies het stereocentrum" style="margin-bottom:8px">${cs.map((x,k)=>`<button type="button" data-c="${k}" aria-pressed="${k===Math.min(S.centrum,cs.length-1)}">${centrumNaam(k)}</button>`).join('')}</div>`:''}
+    <p class="hand">Welke groep heeft voorrang? Kijk eerst naar het atoom dat direct aan het stereocentrum vastzit.</p>
+    <ul class="groepen">${groepen.map(g=>`<li class="${S.keuze===g.atoom?'gekozen':''}"><span class="pr ${S.prio||S.toon?'':'leeg'}">${S.prio||S.toon?g.rang:'?'}</span><span class="gn">${esc(g.naam)}</span><span class="grow"></span>
+      ${S.wisselModus?`<button type="button" class="btn sec" data-wissel="${g.atoom}">${S.keuze===g.atoom?'Gekozen':'Kies'}</button>`:''}</li>`).join('')}</ul>
+    <div class="actions"><button type="button" class="chipbtn" id="tPrio" aria-pressed="${S.prio||S.toon}" ${S.toon?'disabled':''}>Prioriteiten tonen</button>
+      <button type="button" class="chipbtn" id="tWissel" aria-pressed="${!!S.wisselModus}">Wissel twee groepen</button>
+      <button type="button" class="chipbtn" id="tSpiegel" aria-pressed="${S.spiegel}">Spiegelbeeld ernaast</button></div>
+    <div class="fb" id="wfb" aria-live="polite"></div>
+  </section>
+  <section class="card step"><h3><span class="num">2</span>Kijk langs groep 4</h3>
+    <p class="hand">Draai het molecuul zo dat groep 4 (de laagste prioriteit) van je af wijst.</p>
+    <div class="actions"><button type="button" class="btn sec" id="tLangs">Kijk langs groep 4</button></div>
+  </section>
+  <section class="card step"><h3><span class="num">3</span>R of S?</h3>
+    ${S.toon?`<p class="rs-uitslag">Dit stereocentrum is ${K.rs(S.m,c)}.</p>
+      <div class="fb ${S.voorspel?(S.voorspel===K.rs(S.m,c)?'good':'bad'):'info'}">${S.voorspel?(S.voorspel===K.rs(S.m,c)?'<b>Goed voorspeld!</b> ':'<b>Je voorspelling klopte niet.</b> '):''}${uitlegRS(c)}</div>
+      <div class="actions"><button type="button" class="btn sec" id="tOpnieuw">Opnieuw voorspellen</button></div>`
+    :`<p class="hand">Voorspel eerst (mag ook overslaan).</p>
+      <div class="choices"><button type="button" class="choice" data-rs="R">R</button><button type="button" class="choice" data-rs="S">S</button></div>
+      <div class="actions"><button type="button" class="btn sec" id="tSla">Sla over en laat zien</button></div>`}
+  </section>`}`;
+  $('#mkies').onchange=e=>kiesMolecuul(e.target.value);
+  $('#mvor').onclick=()=>kiesMolecuul(K.MOLECULEN[(i-1+K.MOLECULEN.length)%K.MOLECULEN.length].id);
+  $('#mvol').onclick=()=>kiesMolecuul(K.MOLECULEN[(i+1)%K.MOLECULEN.length].id);
+  $('#tSpiegel').onclick=()=>{S.spiegel=!S.spiegel;renderVrij();teken('begin');};
+  if(c==null)return;
+  $('#left').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.centrum=+b.dataset.c;S.keuze=null;nieuwBeeld();renderVrij();teken();});
+  $('#tPrio').onclick=()=>{S.prio=!S.prio;renderVrij();teken();};
+  $('#tWissel').onclick=()=>{S.wisselModus=!S.wisselModus;S.keuze=null;renderVrij();teken();};
+  $('#left').querySelectorAll('[data-wissel]').forEach(b=>b.onclick=()=>kiesGroep(+b.dataset.wissel));
+  $('#tLangs').onclick=()=>{if(S.weergave!=='3d')zetWeergave('3d');S.langs4=true;teken('langs');};
+  const toon=v=>{S.voorspel=v;S.toon=true;S.langs4=true;if(S.weergave!=='3d')zetWeergave('3d');renderVrij();teken('langs');};
+  $('#left').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>toon(b.dataset.rs));
+  $('#tSla')?.addEventListener('click',()=>toon(null));
+  $('#tOpnieuw')?.addEventListener('click',()=>{nieuwBeeld();renderVrij();teken('begin');});
+}
+function uitlegRS(c){
+  const p=K.prioriteiten(S.m,c),n=i=>K.groepNaam(S.m,c,p[i]),r=K.rs(S.m,c);
+  return `Groep 4 (${esc(n(3))}) wijst van je af. ${esc(n(0))} → ${esc(n(1))} → ${esc(n(2))} gaat <b>${r==='R'?'met de klok mee':'tegen de klok in'}</b>: ${r}. Volg de pijl in het beeld.`;
+}
+function kiesGroep(atoom){
+  const c=actiefCentrum();if(c==null||!S.wisselModus)return;
+  // een klik op een atoom verder in een groep telt als die groep
+  let g=atoom;if(!S.m.atomen[c].buren.includes(g)){g=S.m.atomen[c].buren.find(y=>K.tak(S.m,c,y).includes(atoom));}
+  if(g==null)return;
+  if(S.keuze==null){S.keuze=g;renderVrij();teken();return;}
+  if(S.keuze===g){S.keuze=null;renderVrij();teken();return;}
+  const voor=K.rs(S.m,c),a=K.groepNaam(S.m,c,S.keuze),b=K.groepNaam(S.m,c,g);
+  try{S.m=K.wissel(S.m,c,S.keuze,g);}catch(e){S.keuze=null;renderVrij();const f=$('#wfb');f.className='fb hint';f.textContent='Deze twee groepen zitten in een ring aan elkaar vast. Kies een andere groep.';return;}
+  S.keuze=null;nieuwBeeld();renderVrij();teken();
+  const f=$('#wfb');f.className='fb info';f.innerHTML=`${esc(a)} en ${esc(b)} zijn van plaats gewisseld. Het stereocentrum was ${voor}; zet <b>Prioriteiten tonen</b> aan en onderzoek wat het nu is.`;
+}
+beeld.opKlik=kiesGroep;
+
+/* ---------- beeldknoppen ---------- */
+function zetWeergave(w){S.weergave=w;document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)));}
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{zetWeergave(b.dataset.w);teken('begin');});
+$('#cSym').onclick=()=>{S.sym=!S.sym;$('#cSym').setAttribute('aria-pressed',String(S.sym));teken();};
+$('#cBegin').onclick=()=>{S.langs4=false;teken();if(S.weergave==='3d')beeld.begin(false);};
+
+/* ---------- start ---------- */
+if(!K.MOLECULEN.some(x=>x.id===S.id))S.id='alanine';
+S.m=K.molecuul(S.id);
+render();teken('begin');
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

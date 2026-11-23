@@ -17,6 +17,12 @@ async function main(){
  const python=`import http.server,functools
 http.server.ThreadingHTTPServer.request_queue_size=128
 class Host(http.server.SimpleHTTPRequestHandler):
+ protocol_version = "HTTP/1.1"
+ disable_nagle_algorithm = True
+ def end_headers(self):
+  if self.path.endswith((".js",".css",".woff2")):
+   self.send_header("Cache-Control", "public, max-age=600, immutable")
+  super().end_headers()
  def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
  def log_message(self,*a): pass
 http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,directory=${JSON.stringify(path.join(root,'site'))})).serve_forever()`;
@@ -53,7 +59,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
      const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
     assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
-    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.answer.values.length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
+    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),String(oracle(q)).split(';').length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
     if(process.env.REKENLAB_SCREENSHOTS&&(tier===5))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
     count++;

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "f8402d6104410edd49e0e1c6b7d8a386bf27318b",
-  "generatorVersion": "2.8.0",
-  "activeSkillCount": 60,
+  "baseline": "b106797c95278a539f8f2010dbe6919f81249589",
+  "generatorVersion": "2.15.0",
+  "activeSkillCount": 85,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -686,23 +686,23 @@
       "label": "Vermenigvuldiging begrijpen",
       "domain": "Getallen",
       "learningGoal": "Vertaal gelijke groepen en rechthoekige ordening naar een product",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.mul"
+        "rk.g.010"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
-          "boundary": "Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening."
+          "boundary": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs."
         }
       ],
-      "missing": "Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening.",
+      "missing": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
       "requiredTaskTypes": [
         "groepjesmodel",
         "rechthoekmodel"
@@ -747,17 +747,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Tafel/contextuitkomst bewijst geen vertaling van rechthoekige ordening."
+          "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs."
         ],
         "candidateFamilies": [
           "gf.g.05"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 13,
         "poVmboRelevance": "basis",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -850,30 +850,23 @@
       "label": "Producten met gehele getallen berekenen",
       "domain": "Getallen",
       "learningGoal": "Gebruik splitsen en standaardprocedures voor producten buiten directe tafelkennis",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.mul"
+        "rk.g.012"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
-          ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Plaatswaardedelen en product; zelfstandig kiezen en verantwoorden van een strategie ontbreekt."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Plaatswaardedelen en product; zelfstandig kiezen en verantwoorden van een strategie ontbreekt.",
       "requiredTaskTypes": [
         "product berekenen",
         "ontleding controleren"
@@ -924,44 +917,44 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Plaatswaardedelen en product; zelfstandig kiezen en verantwoorden van een strategie ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.06"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 11,
         "poVmboRelevance": "po6",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.013",
       "label": "Delen als verdelen en groeperen",
       "domain": "Getallen",
       "learningGoal": "Onderscheid aantal groepen en grootte per groep; nog geen restcontext",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.divide"
+        "rk.g.013"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4m/integration.test.mjs"
           ],
-          "boundary": "a.divide toetst quotiënt, niet beide betekenissen verdelen/groeperen afzonderlijk."
+          "boundary": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest."
         }
       ],
-      "missing": "a.divide toetst quotiënt, niet beide betekenissen verdelen/groeperen afzonderlijk.",
+      "missing": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
       "requiredTaskTypes": [
         "verdelen",
         "groeperen"
@@ -1000,17 +993,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "a.divide toetst quotiënt, niet beide betekenissen verdelen/groeperen afzonderlijk."
+          "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest."
         ],
         "candidateFamilies": [
           "gf.g.05"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 8,
         "poVmboRelevance": "basis",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -1021,30 +1014,23 @@
       "label": "Exact delen met gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bereken een geheel quotiënt via inverse, splitsen of deelprocedure",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.divide"
+        "rk.g.014"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
-          ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure.",
       "requiredTaskTypes": [
         "exact quotiënt",
         "splitsdeling"
@@ -1089,21 +1075,21 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure."
         ],
         "candidateFamilies": [
           "gf.g.06"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 12,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.015",
@@ -1729,21 +1715,23 @@
       "label": "Deelbaarheid en veelvouden herkennen",
       "domain": "Getallen",
       "learningGoal": "Gebruik deelbaarheidsrelaties bij positieve gehele getallen; geen priemfactorbewijs",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "activeRuntimeIds": [
+        "rk.g.022"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid.",
       "requiredTaskTypes": [
         "deelbaarheidsbeslissing",
         "veelvoud zoeken"
@@ -1787,42 +1775,44 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid."
         ],
         "candidateFamilies": [
           "gf.g.06"
         ]
       },
       "priority": {
-        "score": 58,
+        "score": 38,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.023",
       "label": "Gemeenschappelijke delers en veelvouden bepalen",
       "domain": "Getallen",
       "learningGoal": "Zoek geschikte gemeenschappelijke factoren/noemers; niet alleen rekenregel reproduceren",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "activeRuntimeIds": [
+        "rk.g.023"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
       "requiredTaskTypes": [
         "gemeenschappelijke deler",
         "gemeenschappelijk veelvoud"
@@ -1856,44 +1846,44 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode."
         ],
         "candidateFamilies": [
           "gf.g.06"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.024",
       "label": "Breuk als deel van een geheel",
       "domain": "Getallen",
       "learningGoal": "Identificeer gelijke delen en het gekozen geheel; teller/noemer hebben betekenis",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.recognize"
+        "rk.g.024"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4n/rk-g-024.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt.",
+      "missing": null,
       "requiredTaskTypes": [
         "strookmodel",
         "gelijke delen beoordelen"
@@ -1931,18 +1921,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Strookmodel geeft gelijke delen vooraf; kiezen van het geheel is beperkt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 94,
+        "score": 74,
         "prerequisiteDependents": 13,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -1953,23 +1941,23 @@
       "label": "Breuken op een getallenlijn",
       "domain": "Getallen",
       "learningGoal": "Plaats of lees breukwaarden, ook boven één, met expliciete eenheidslengte",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.recognize"
+        "rk.g.025"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/integratie4o/rk-g-025.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4o/integration.test.mjs"
           ],
-          "boundary": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute."
+          "boundary": "Zelfstandig een punt plaatsen. De ijkvorm vraagt ook de stap en vanaf tier 3 een gelijkwaardige waarde. Herkennen van een vooraf gemarkeerd punt blijft bij b.recognize en geeft hier geen bewijs."
         }
       ],
-      "missing": "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute.",
+      "missing": null,
       "requiredTaskTypes": [
         "lijnpositie breuk",
         "eenheidsinterval herkennen"
@@ -2013,18 +2001,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Getallenlijn herkennen beschikbaar; zelfstandig plaatsen ontbreekt in deze breukroute."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 54,
+        "score": 34,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -2035,30 +2021,23 @@
       "label": "Gemengde en onechte breuken omzetten",
       "domain": "Getallen",
       "learningGoal": "Zet heel plus breuk om naar één breuk en omgekeerd, zonder waarde te veranderen",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "b.recognize"
+        "rk.g.026"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
-        },
-        {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
-          "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
-          ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting.",
       "requiredTaskTypes": [
         "gemengd naar onecht",
         "onecht naar gemengd"
@@ -2103,21 +2082,21 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting."
         ],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 62,
+        "score": 42,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.027",
@@ -2658,21 +2637,23 @@
       "label": "Breuk vermenigvuldigen met geheel getal",
       "domain": "Getallen",
       "learningGoal": "Herhaald nemen van een breukwaarde; geen deel-van-hoeveelheid-taak dubbel tellen",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "activeRuntimeIds": [
+        "rk.g.033"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor.",
       "requiredTaskTypes": [
         "herhaalde breukhoeveelheid",
         "productnotatie"
@@ -2717,42 +2698,44 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor."
         ],
         "candidateFamilies": [
           "gf.g.12"
         ]
       },
       "priority": {
-        "score": 54,
+        "score": 34,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.034",
       "label": "Breuken vermenigvuldigen",
       "domain": "Getallen",
       "learningGoal": "Bereken product van twee breukwaarden met model of procedure",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "activeRuntimeIds": [
+        "rk.g.034"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging.",
       "requiredTaskTypes": [
         "deel-van-deelmodel",
         "productprocedure"
@@ -2798,42 +2781,44 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging."
         ],
         "candidateFamilies": [
           "gf.g.12"
         ]
       },
       "priority": {
-        "score": 54,
+        "score": 34,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.035",
       "label": "Breuken delen",
       "domain": "Getallen",
       "learningGoal": "Interpreteer hoeveel keer een breuk past en bereken quotiënten; deler niet nul",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4j/index.mjs",
+      "activeRuntimeIds": [
+        "rk.g.035"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4j/index.mjs",
+          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4j/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "boundary": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
         }
       ],
-      "missing": "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven.",
+      "missing": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
       "requiredTaskTypes": [
         "hoeveel keer past een breuk",
         "quotiëntprocedure"
@@ -2879,21 +2864,21 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4J-bronkandidaat met vijf tiers en twee vormen; alleen begrensde rekenuitkomsten. Onafhankelijke productie-integratie en bewijsbeleid nog niet vrijgegeven."
+          "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
         ],
         "candidateFamilies": [
           "gf.g.12"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.036",
@@ -3478,9 +3463,9 @@
       "label": "Breuk en decimaal verbinden",
       "domain": "Getallen",
       "learningGoal": "Zet eenvoudige breuken exact om; periodieke waarden alleen expliciet benaderen",
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.043"
       ],
@@ -3489,12 +3474,12 @@
         {
           "source": "bronnen/rekenlab/bouwronde2b/rk-g-043.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen.",
+      "missing": null,
       "requiredTaskTypes": [
         "exacte omzetting",
         "expliciete benadering periodieke breuk"
@@ -3549,9 +3534,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Bij kommagetalopdracht accepteert centrale getalcorrector ook oorspronkelijke breuk; decimale notatieproductie niet bewezen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -3571,13 +3554,23 @@
       "label": "Negatieve getallen interpreteren en ordenen",
       "domain": "Getallen",
       "learningGoal": "Gebruik nul, tegengetal en volgorde bij stand/temperatuur; geen tekenregels veronderstellen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "gedeeltelijk_actief",
+      "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.044"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4m/integration.test.mjs"
+          ],
+          "boundary": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen."
+        }
+      ],
+      "missing": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen.",
       "requiredTaskTypes": [
         "situatie onder nul",
         "tegengetal",
@@ -3618,17 +3611,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen."
         ],
         "candidateFamilies": [
           "gf.g.14"
         ]
       },
       "priority": {
-        "score": 70,
+        "score": 50,
         "prerequisiteDependents": 5,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -3639,13 +3632,23 @@
       "label": "Optellen en aftrekken met negatieve getallen",
       "domain": "Getallen",
       "learningGoal": "Onderscheid toestand en verandering; aftrekken van negatief expliciteren",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "gedeeltelijk_actief",
+      "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.045"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4m/integration.test.mjs"
+          ],
+          "boundary": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie."
+        }
+      ],
+      "missing": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.",
       "requiredTaskTypes": [
         "stand plus verandering",
         "aftrekken van negatief"
@@ -3691,17 +3694,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie."
         ],
         "candidateFamilies": [
           "gf.g.14"
         ]
       },
       "priority": {
-        "score": 66,
+        "score": 46,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -3712,13 +3715,23 @@
       "label": "Vermenigvuldigen en delen met negatieve getallen",
       "domain": "Getallen",
       "learningGoal": "Pas tekenrelaties betekenisvol toe; delen door nul blijft uitgesloten",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "gedeeltelijk_actief",
+      "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.046"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4m/integration.test.mjs"
+          ],
+          "boundary": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering."
+        }
+      ],
+      "missing": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.",
       "requiredTaskTypes": [
         "teken van product",
         "getekend quotiënt"
@@ -3764,17 +3777,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering."
         ],
         "candidateFamilies": [
           "gf.g.14"
         ]
       },
       "priority": {
-        "score": 54,
+        "score": 34,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -4309,13 +4322,23 @@
       "label": "Breuk als deling interpreteren",
       "domain": "Getallen",
       "learningGoal": "Verbind a/b met a gedeeld door b en eerlijk delen; niet hetzelfde als een breuk van een gegeven hoeveelheid",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.g.054"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4n/rk-g-054.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "eerlijk delen met breukuitkomst",
         "breukstreep als deling"
@@ -4359,18 +4382,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -4958,30 +4979,23 @@
       "label": "Hoeveelheden schalen met een breukfactor",
       "domain": "Verhoudingen",
       "learningGoal": "Gebruik factor boven of onder één; breukfactor niet verwarren met toename",
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.quantity"
+        "rk.v.008"
       ],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4b/rk-v-008.mjs",
+      "sourcePrototype": null,
       "evidence": [
-        {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
-          "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
-          ],
-          "boundary": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
-        },
         {
           "source": "bronnen/rekenlab/bouwronde4b/rk-v-008.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4b/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4o/integration.test.mjs"
           ],
-          "boundary": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
+          "boundary": "Een factor toepassen, zelfstandig bepalen en omkeren leveren eigen bewijs. Deel-van-antwoorden uit b.quantity leveren hier geen bewijs."
         }
       ],
-      "missing": "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen.",
+      "missing": null,
       "requiredTaskTypes": [
         "factor boven één",
         "factor onder één"
@@ -5025,18 +5039,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "4B-bronkandidaat; niet actief. Leerdoel-/bewijsgrenzen en zelfstandige vrijgave nog toetsen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.04"
         ]
       },
       "priority": {
-        "score": 56,
+        "score": 36,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po8",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -5127,9 +5139,9 @@
       "label": "Breuk decimaal verhouding en procent verbinden",
       "domain": "Verhoudingen",
       "learningGoal": "Verbind vier notaties van dezelfde multiplicatieve relatie",
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.v.010"
       ],
@@ -5138,12 +5150,12 @@
         {
           "source": "bronnen/rekenlab/bouwronde4c/rk-v-010.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4c/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4n/integration.test.mjs"
           ],
-          "boundary": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk.",
+      "missing": null,
       "requiredTaskTypes": [
         "notaties koppelen",
         "verhouding als percentage"
@@ -5187,9 +5199,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vier notaties worden numeriek getoetst; het kommagetalveld accepteert ook een breuk, dus notatieproductie is gedeeltelijk."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -7182,22 +7192,23 @@
       "label": "Meetnauwkeurigheid beoordelen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Kies haalbare precisie en interpreteer afgeronde metingen; geen ongevraagde statistische fouttheorie",
-      "status": "bronprototype",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4h/index.mjs",
+      "activeRuntimeIds": [
+        "rk.m.010"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4h/index.mjs",
+          "source": "site/wiskunde/rekenlab/meetprecisie/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs",
-            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs"
           ],
-          "boundary": "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken."
+          "boundary": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
         }
       ],
-      "missing": "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken.",
+      "missing": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
       "requiredTaskTypes": [
         "instrumentprecisie",
         "interval bij afronding"
@@ -7242,17 +7253,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Bron-GO ontwerp-4h-2; productie-integratie en G2/G3-bewijsbeleid ontbreken."
+          "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
         ],
         "candidateFamilies": [
           "gf.m.02"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -7263,13 +7274,23 @@
       "label": "Omtrek berekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Volg de buitenrand, tel ontbrekende zijden afgeleid uit figuur; geen binnenlijnen meetellen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.011"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4p/rk-m-011.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4p/integration.test.mjs"
+          ],
+          "boundary": "Buitenrand selecteren en berekenen, met ontbrekende zijden en binnenlijnen. Een juist eindgetal geeft geen selectiebewijs."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "rechthoekomtrek",
         "samengestelde buitenrand"
@@ -7313,18 +7334,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 40,
+        "score": 20,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -7335,13 +7354,23 @@
       "label": "Oppervlakte van rechthoeken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind eenheidsvierkanten aan lengte maal breedte; onderscheid omtrek",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.012"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4p/rk-m-012.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4p/integration.test.mjs"
+          ],
+          "boundary": "Eenheidsvierkanten, lengte maal breedte en onderscheid tussen rand en vlak. Redenen worden gekozen uit opties."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "eenheidsvierkanten",
         "rechthoekoppervlakte"
@@ -7385,18 +7414,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 56,
+        "score": 36,
         "prerequisiteDependents": 8,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -8307,13 +8334,21 @@
       "label": "Vlakke figuren classificeren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik eigenschappen van driehoeken en vierhoeken; inclusieve categorieën benoemen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4p/rk-m-025.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4p/rk-m-025.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4p/tests/model.test.mjs"
+          ],
+          "boundary": "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631."
+        }
+      ],
+      "missing": "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631.",
       "requiredTaskTypes": [
         "figuur classificeren",
         "eigenschap en niet-voorbeeld"
@@ -8345,7 +8380,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631."
         ],
         "candidateFamilies": [
           "gf.m.07"
@@ -8366,13 +8401,23 @@
       "label": "Lijnen en hoeken herkennen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Onderscheid evenwijdig, loodrecht, scherp, recht en stomp; oriëntatie is geen kenmerk",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.026"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4p/rk-m-026.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4p/integration.test.mjs"
+          ],
+          "boundary": "Lijnrelaties en hoektypes in verschillende oriëntaties. De tekst met extra meetgegevens telt als hulp. Hoeken meten of tekenen geeft deze vaardigheid geen bewijs."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "lijnrelatie",
         "hoektype"
@@ -8410,18 +8455,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 56,
+        "score": 36,
         "prerequisiteDependents": 8,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -9740,13 +9783,23 @@
       "label": "Gegevens ordenen en tabelleren",
       "domain": "Verbanden",
       "learningGoal": "Verwerk tellingen en categorieën in een tabel met passende totalen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.003"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-003.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Turven, categorieën, frequenties en totalen controleren. Ingevoerde turven geven bewijs voor de telling."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "turven",
         "frequentietabel",
@@ -9796,18 +9849,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.01"
         ]
       },
       "priority": {
-        "score": 48,
+        "score": 28,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11129,13 +11180,23 @@
       "label": "Een beelddiagram lezen",
       "domain": "Verbanden",
       "learningGoal": "Gebruik legenda en waarde per symbool, inclusief gedeeltelijk symbool indien gedefinieerd",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.020"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-020.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Pictogrammen tellen, legenda toepassen en aantallen vergelijken, inclusief precies gedefinieerde halve symbolen."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "symboolwaarde",
         "legenda"
@@ -11179,18 +11240,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11201,13 +11260,23 @@
       "label": "Een staafdiagram lezen en maken",
       "domain": "Verbanden",
       "learningGoal": "Verbind categorie en frequentie; nulbasis en gelijke staafbetekenis controleren",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.021"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-021.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, nulbasis en schaallabels beoordelen en alle staven op een gegeven raster plaatsen. Zelf assen tekenen en een vrije schaal maken vallen buiten het broncontract."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "staafhoogte",
         "voorgestructureerd staafdiagram maken"
@@ -11256,18 +11325,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11578,13 +11645,23 @@
       "label": "Rekenkundig gemiddelde berekenen",
       "domain": "Verbanden",
       "learningGoal": "Bereken som gedeeld door aantal en interpreteer passend bij de data",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.026"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-026.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Exact gemiddelde en gevraagde tussenresultaten; wegen, een ontbrekende waarde bepalen en betekenis uit gegeven opties kiezen."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "gemiddelde berekenen",
         "gemiddelde interpreteren"
@@ -11639,18 +11716,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.06"
         ]
       },
       "priority": {
-        "score": 40,
+        "score": 20,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },

@@ -20,8 +20,8 @@ export const foutpatronen={
  'truncate':'Kijk naar het eerste weggelaten cijfer. Bij 5 of meer gaat het laatste bewaarde cijfer één omhoog.',
  'fraction-inverted':'Deel de teller door de noemer. Controleer of je de twee getallen hebt omgewisseld.'
 };
-export function makeProductQuestion(skillId,tier,variant,r){
- const raw=modules[skillId].make(tier,variant,r),value=text(raw.target),seen=[];
+export function makeProductQuestion(skillId,tier,variant,r,options){
+ const raw=modules[skillId].make(tier,variant,r,options),value=text(raw.target),seen=[];
  const patterns=raw.patterns.filter(p=>!equal(p.x,raw.target)&&!seen.some(x=>equal(x,p.x))&&(seen.push(p.x),true)).map(({x,code})=>({value:text(x),code}));
  const answer={kind:raw.fraction?'fraction':'number',value,explanation:raw.explanation,...(raw.fraction?{simplified:true}:{})};
  return {prompt:raw.prompt,presentation:'text',data:{},answer,patterns,

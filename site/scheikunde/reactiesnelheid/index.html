@@ -27,6 +27,9 @@
 .duo>div{border:2px solid var(--ol-line,#d9e2d3);border-radius:10px;padding:10px;text-align:center;font-weight:700}
 .qgraf{max-width:420px}
 @media (max-width:880px){body.vraag-actief .gwrap{display:none}}
+#wvideo figure{margin:8px 0 0}
+#wvideo video{width:100%;height:auto;max-height:360px;object-fit:contain;background:#000;border-radius:8px}
+#wvideo figcaption{font-size:15px;color:var(--ol-soft);margin-top:6px}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -325,7 +328,7 @@ function meet(){const voor=vat.model.opt.proef===VO.proef&&vat.model.t>1?{pts:va
 const WALK=[
  {t:'1. Wat is reactiesnelheid?',p:'Reactiesnelheid is het tempo waarmee beginstoffen verdwijnen en reactieproducten ontstaan. Hier reageert magnesium met azijn. Er ontstaat waterstofgas: de belletjes. Hoe steiler de grafiek, hoe sneller de reactie.',o:{proef:'mg'}},
  {t:'2. Deeltjes moeten botsen',p:'Een reactie gebeurt als deeltjes tegen elkaar botsen. Alleen de atomen aan de buitenkant van het magnesium kunnen geraakt worden. Bij het gele kringetje ontstaat een belletje gas.',o:{proef:'mg'}},
- {t:'3. Verdelingsgraad',p:'Poeder bestaat uit losse korreltjes die door de vloeistof zweven. Elke korrel is helemaal buitenkant. Er zijn meer plekken om te botsen, dus de reactie gaat sneller. De stippellijn is de vorige meting met een lint.',o:{proef:'mg',verdeling:'poeder'},vorig:{proef:'mg'}},
+ {t:'3. Verdelingsgraad',p:'Poeder bestaat uit losse korreltjes die door de vloeistof zweven. Elke korrel is helemaal buitenkant. Er zijn meer plekken om te botsen, dus de reactie gaat sneller. De stippellijn is de vorige meting met een lint. In de video zie je hetzelfde met een bruistablet.',o:{proef:'mg',verdeling:'poeder'},vorig:{proef:'mg'},video:'reactiesnelheid-stukjes-poeder-8x-versneld'},
  {t:'4. Concentratie',p:'Azijn is vooral water. In schoonmaakazijn zitten meer zuurdeeltjes tussen de watermoleculen dan in natuurazijn. De zuurdeeltjes botsen vaker op het magnesium: de reactie gaat sneller.',o:{proef:'mg',conc:'hoog'},vorig:{proef:'mg'}},
  {t:'5. Temperatuur',p:'Bij 40 °C bewegen de deeltjes ongeveer twee keer zo snel als bij 20 °C. Ze botsen vaker en harder: de reactie gaat sneller. In de kou gaat alles juist langzamer.',o:{proef:'mg',temp:'warm'},vorig:{proef:'mg'}},
  {t:'6. Soort stof',p:'IJzer reageert veel langzamer met azijn dan magnesium. Je ziet andere atomen: grijze Fe in plaats van groene Mg. Elke stof heeft zijn eigen snelheid. Daarom moet je bij de pomp ook de goede brandstof tanken.',o:{proef:'mg',stof:'fe'},vorig:{proef:'mg'}},
@@ -339,6 +342,7 @@ function renderUitleg(){
     <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    ${w.video?`<section class="card" id="wvideo"><h2>Echte opname</h2><p>Een bruistablet in water: verpulverd en in stukjes. Voorspel eerst welke het eerst klaar is. De video start pas als je op afspelen drukt.</p></section>`:''}
     <section class="card"><h2>De vijf factoren</h2>
     <table class="telling"><thead><tr><th>Factor</th><th>Sneller als …</th></tr></thead><tbody>
       <tr><td>soort stof</td><td>de stof uit zichzelf snel reageert (magnesium sneller dan ijzer)</td></tr>
@@ -351,11 +355,15 @@ function renderUitleg(){
     if(x.vorig){const v=rekenDoor(x.vorig,60);vat.vorig=v.punten;vat.vorigNaam=naam(v.opt);}else vat.vorig=null;
     vat.model.reset(x.o);legenda();caption(x.t.replace(/^\d+\.\s*/,''),x.vorig?'Stippellijn: '+naam(Object.assign(standaard(),x.vorig))+'. Doorgetrokken: '+naam(vat.model.opt)+'.':naam(vat.model.opt));renderUitleg();};
   WALK.ga=ga;
+  if(w.video)toonVideo(w.video,$('#wvideo'));
   $('#wvor').onclick=()=>ga(WI-1);$('#wvol').onclick=()=>ga(WI+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WI<WALK.length-1){speel=setTimeout(()=>{ga(WI+1);door();},9000);}};door();};
   if(!renderUitleg.gestart){renderUitleg.gestart=true;ga(WI);}
 }
+async function toonVideo(id,doel){
+  try{const {laadMedia,selecteerMedia,maakVideo}=await import('../../afbeeldingen/media.js');const m=selecteerMedia(await laadMedia(),{id});
+    if(m&&doel&&doel.isConnected&&!doel.querySelector('video'))doel.append(maakVideo(m));}catch(e){}}
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 

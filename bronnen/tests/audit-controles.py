@@ -19,7 +19,19 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-audit-') as temp:
     page.write_text('<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body><script src="../terug.js" defer></script></body></html>')
     check('formulelab-extra.html: mist gedeelde opmaak')
     page.unlink()
+    kopie = repo/'site/animatie-kopie.html'
+    shutil.copyfile(repo/'site/natuurkunde/straling/animatie.html', kopie)
+    check('animatie-kopie.html: kopie van een Straling-bestand buiten de beveiligde map')
+    kopie.unlink()
+    oud = repo/'site/natuurkunde/straling/oud.js'
+    oud.touch()
+    check('oud.js: onverwacht bestand in de beveiligde Straling-map')
+    oud.unlink()
     catalog = repo/'site/onderdelen.js'
+    origineel = catalog.read_text()
+    catalog.write_text(origineel.replace('natuurkunde/straling/index.html', 'natuurkunde/straling/animatie.html'))
+    check('verwijs naar het toegangsscherm van Straling')
+    catalog.write_text(origineel)
     catalog.write_text(catalog.read_text()+"\nwindow.ONDERDELEN.push({vak:'natuurkunde',onderwerp:'audit-onbekend',titel:'Auditcontrole'});\n")
     check('Auditcontrole: onderwerp "audit-onbekend"')
-print('PASS nieuwe stijluitzondering en onbekend onderwerp worden afgekeurd')
+print('PASS auditregels voor stijl, catalogus en Straling wijzen regressies af')

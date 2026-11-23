@@ -7,9 +7,9 @@ export const meta={id:'rk.g.043',label:'Breuk en decimaal verbinden',variants:['
  'Zestienden en vijfentwintigsten; ongelijke schrijfwijzen; drie decimalen bij benadering.',
  'Honderdvijfentwintigsten en gemengde aantallen; vier decimalen bij benadering.'
 ]};
-export function make(t,v,r){
+export function make(t,v,r,{decimalNotation=false}={}){
  let d=pick(r,[[2,5,10],[4,20],[8,40],[16,25],[125,80]][t-1]);
- let n=r(1,d-1)+(t===5?r(0,2)*d:0),a=R(n,d),places=[1,2,2,3,4][t-1];
+ let n=r(1,d-1)+(t===5?r(0,2)*d:0),a=R(n,d),places=[decimalNotation?2:1,2,2,3,4][t-1];
  if(v==='approximate'){d=pick(r,t<=2?[3,6]:[3,6,7,9,11]);n=d*r(0,t)+r(1,2);a=R(n,d);}
  let target=v==='approximate'?rounded(a,places):a;
  let prompt=`Zet ${n}/${d} exact om naar een kommagetal. Rond niet af.`;

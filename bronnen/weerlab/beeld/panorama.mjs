@@ -128,7 +128,7 @@ function atlasZones(c,h,il,geo,img){
 // Eén hoogteveld per scène, gedeeld door reliëf, water en vegetatie, zodat alles op hetzelfde terrein staat.
 const velden=new WeakMap();
 const veldVan=geo=>{if(!velden.has(geo))velden.set(geo,maakHoogteveld(geo.spec));return velden.get(geo);};
-function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,overslaan:il.zee.plek,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
+function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,wandInterpolatie:t.wandInterpolatie,overslaan:il.zee.plek,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
 // Zee, strand en oppervlaktewater gebruiken dezelfde vlaktekenaar: een plekfunctie en een stijl.
 function vlakVeld(c,deel,geo){tekenWaterveld(c,veldVan(geo),deel.plek,{...deel.stijl,nevel:deel.stijl.nevel&&rgb(deel.stijl.nevel)});}
 function waterVeld(c,il,geo){vlakVeld(c,il.water,geo);}

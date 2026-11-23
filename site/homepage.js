@@ -4,11 +4,11 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function mountHome(){
  const target=$("results");if(!target)return;
  const site=window.SITE||{};
- $("titel").textContent=site.titel||"Oefenlab";document.title=site.titel||"Oefenlab";
+ $("titel").textContent=site.titel||"Oefenlab";
  $("ondertitel").textContent=site.ondertitel||"";$("voettekst").textContent=site.voettekst||"";
  // De daadwerkelijke publicatieversie komt uit versie.json, niet uit een ongepubliceerde PR.
  // Alleen op jtreinders.nl: lokaal en in de controles bestaat versie.json niet (dat gaf een 404).
- const versionNode=$("siteversie");if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&v.siteversie.length<24)versionNode.textContent=" · "+v.siteversie;}).catch(()=>{});}
+ const versionNode=$("siteversie");if(versionNode&&/(^|\.)jtreinders\.nl$/.test(location.hostname)){fetch("versie.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&typeof v.siteversie==="string"&&/^v[0-9]+\.[0-9]{3}$/.test(v.siteversie))versionNode.textContent=" · "+v.siteversie;else if(v&&typeof v.commit==="string"&&/^[0-9a-f]{40}$/.test(v.commit))versionNode.textContent=" · release "+v.commit.slice(0,12);}).catch(()=>{});}
  if(!Array.isArray(window.ONDERDELEN)||!Array.isArray(window.VAKKEN)||!window.HOME_NIVEAUS){
   target.append(el("p","card","De lijst met onderdelen kan niet worden gelezen. Probeer de pagina opnieuw te laden."));return;
  }
@@ -81,7 +81,9 @@ function mountHome(){
     const labels=el("div","kaartlabels");
     if(item.soort)labels.append(el("span","pill",item.soort));
     for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
-    if(item.kwaliteitsstatus==="beta"||item.kwaliteitsstatus==="proefversie"){const label=item.kwaliteitsstatus==="beta"?"Bèta":"Proefversie";const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=label==="Bèta"?"Dit onderdeel wordt nog verbeterd.":"Dit onderdeel is experimenteel en wordt nog getest.";labels.append(badge);}
+    const KWALITEIT={beta:["Bèta","Dit onderdeel wordt nog verbeterd."],proefversie:["Proefversie","Dit onderdeel is experimenteel en wordt nog getest."],ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
+    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
+    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
     if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
     card.append(labels,el("p","muted",item.tekst||""));
     if(item.varianten?.length){

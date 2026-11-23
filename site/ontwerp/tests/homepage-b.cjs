@@ -79,6 +79,10 @@ function contrast(foreground, background) {
     assert.ok(dimensions.scroll<=dimensions.inner+1,label+': '+JSON.stringify(dimensions));
   }
   await page.goto(url);
+  if (finalHome) await test('Homepage behoudt de beschrijvende paginatitel na JavaScript', async () => {
+    await page.locator('#results .app-link').first().waitFor();
+    assert.equal(await page.title(), 'Oefenlab – oefeningen en simulaties voor het voortgezet onderwijs');
+  });
   await test('Catalogus: elk onderdeel precies eenmaal en bij het juiste vak', async () => {
     const registered = context.window.VAKKEN;
     assert.equal(registered.filter(s=>s.id==='rekenen').length,1,'Rekenen moet in VAKKEN geregistreerd zijn');
@@ -191,10 +195,11 @@ function contrast(foreground, background) {
     await reset();
     const schoolLabels={vmbo:'Vmbo','havo/vwo':'Havo/vwo',beide:'Vmbo · havo/vwo'};
     const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw',beide:'Onderbouw · bovenbouw'};
+    const kwaliteitLabels={beta:'Bèta',proefversie:'Proefversie',ontwikkeling:'In ontwikkeling'};
     for(const item of catalog){
-      const card=page.locator('.app-card').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
+      const card=page.locator('.app-card').filter({has:page.locator('a.app-link[href='+JSON.stringify(item.bestand)+']')});
       assert.deepEqual(await card.locator('.niveau-label').allTextContents(),[schoolLabels[item.schooltype],bouwLabels[item.bouw]].filter(Boolean));
-      assert.deepEqual(await card.locator('.kwaliteitslabel').allTextContents(),item.kwaliteitsstatus==='beta'?['Bèta']:item.kwaliteitsstatus==='proefversie'?['Proefversie']:[]);
+      assert.deepEqual(await card.locator('.kwaliteitslabel').allTextContents(),[kwaliteitLabels[item.kwaliteitsstatus]].filter(Boolean));
     }
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
     assert.equal(await page.locator('#titel').innerText(),context.window.SITE.titel);
@@ -277,14 +282,18 @@ function contrast(foreground, background) {
       assert.equal(response.status(),200,destination);
     }
   });
-  await test('Alle kaartafbeeldingen laden en hebben een uitsnede van 2:1', async () => {
+  await test('Alle kaartafbeeldingen laden, zijn decoratief en hebben een uitsnede van 2:1', async () => {
     await reset();
     report.images=[];
     for(const item of catalog.filter(x=>x.plaatje)){
-      const card=page.locator('#results .tile').filter({has:page.getByRole('link',{name:item.titel,exact:true})});
+      const link=page.getByRole('link',{name:item.titel,exact:true}).and(page.locator('a[href='+JSON.stringify(item.bestand)+']'));
+      const card=page.locator('#results .tile').filter({has:link});
       await card.scrollIntoViewIfNeeded();
       try{
-        await card.locator('img').evaluate(img=>img.decode());
+        const img=card.locator('img');
+        await img.evaluate(el=>el.decode());
+        assert.equal(await img.getAttribute('alt'),'',item.titel);
+        assert.equal(await img.evaluate(el=>Boolean(el.closest('a,button,[role=link],[role=button]'))),false,item.titel);
         const size=await card.locator('img').evaluate(img=>({w:img.getBoundingClientRect().width,h:img.getBoundingClientRect().height}));
         assert.ok(Math.abs(size.w/size.h-2)<.02,JSON.stringify(size));
         report.images.push({title:item.titel,loaded:true,...size});

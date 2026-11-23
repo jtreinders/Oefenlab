@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koolstoflab</title>
+<meta name="description" content="Oefen met aardolie en de destillatiekolom, alkanen en alkenen, kraken, kelvin, polymerisatie, kunststoffen en plastic in het milieu.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage svg{display:block;width:100%;height:auto}
+.anim{transition:transform 1.4s ease}
+.stage.stil .anim{transition:none}
+@media (prefers-reduced-motion:reduce){.anim{transition:none}}
+.uitleg table{width:100%;table-layout:fixed}
+.uitleg td,.uitleg th{overflow-wrap:anywhere}
+.rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.rij .btn{min-width:48px}
+.groot{font-size:1.3rem;font-weight:700}
+input[type=range]{width:100%}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+.plaat figure,.plaatklap figure{margin:8px 0 0}
+.plaat img,.plaatklap img{display:block;width:100%;height:auto;border:1px solid var(--ol-line);border-radius:8px}
+.plaat figcaption,.plaatklap figcaption{font-size:15px;color:var(--ol-soft);margin-top:6px}
+.plaatklap{margin-top:12px}.plaatklap summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Koolstoflab <small>aardolie, moleculen en kunststoffen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=koolstoflab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Tekenwijze" id="tekenwijze"><button type="button" data-t="structuur" aria-pressed="true">Structuurformule</button><button type="button" data-t="bol" aria-pressed="false">Bolletjes</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="stage" id="stage"><div id="beeld" role="img" aria-label="Beeld"></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Koolstofchemie: §1 fossiele brandstoffen, aardolie, aardgas en producten; §2 alkanen en alkenen (algemene formules, namen tot en met pentaan/penteen, structuurformules), kraken en °C/K; §3 polymerisatie en de vergelijking met n; §4 kunststoffen, voordelen, thermoplast/thermoharder, composiet; §5 milieu en afbreekbare polymeren. De 17 leerdoelen staan ook in het Toetslab (bank <i>Koolstofchemie</i>) en in <i>Zo leer je dit</i>.</p>
+    <p><b>Model en keuzes.</b> Namen boven pentaan (hexaan … hexadecaan) volgen de systematische naamgeving; leerlingen hoeven die niet te kennen. In alkenen staat de dubbele binding steeds aan het begin van de keten. De destillatiekolom is schematisch; aantallen C-atomen per fractie komen uit de methode, kooktrajecten staan in Binas (de tabel in de methode wijkt bij kerosine af van Binas, daarom noemt het lab geen kooktrajecten). Thermoplast en thermoharder zijn een vereenvoudigd ketenmodel. Polystyreen heeft als zijgroep een benzeenring (C₆H₅); die tekent het lab als korte formule.</p>
+    <p><b>Plaat destillatiekolom.</b> Aangeleverd door JT en aangepast aan de methode: bovenin ±20 °C, oven ±375 °C, flessengas in plaats van raffinaderijgassen, geen propeen in het gas (alkenen ontstaan pas bij kraken) en residu in plaats van atmosferisch residu.</p>
+    <p><b>Zie ook.</b> <a href="../verbranding/">Verbrandingslab</a> (fossiele brandstoffen, zure regen), <a href="../reactielab.html">Reactielab</a> (kloppend maken), <a href="../scheidingslab.html">Scheidingslab</a> (destilleren).</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='koolstoflab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const groot=s=>s[0].toUpperCase()+s.slice(1);
+const INK='#1d211c',CK='#4a4a4a',VAK='#6d28d9';
+
+/* =====================================================================
+   BEELD
+   ===================================================================== */
+const B={scene:'molecuul',n:3,alkeen:false,teken:lees('teken','structuur'),verberg:false,kolom:null,kraak:null,kraakStap:0,poly:'etheen',polyStap:0,ketens:'plast',temp:20,thermo:20,code:1,milieu:null,gepauzeerd:false};
+const W=380,H=250;
+const svgOpen=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>`;
+// tekent een structuur (uit K.structuur) met linksboven-punt (x0,y0) en afstand d; geeft svg-tekst
+function molSVG(s,x0,y0,d,{teken=B.teken,klasse=''}={}){
+  const P=a=>[x0+a.x*d,y0+a.y*d*.9];let out=`<g class="${klasse}">`;
+  for(const b of s.bindingen){const [x1,y1]=P(s.atomen[b.a]),[x2,y2]=P(s.atomen[b.b]);
+    if(b.orde===2){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*3.4,ny=dx/l*3.4;
+      out+=`<line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}" stroke="${INK}" stroke-width="2"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}" stroke="${INK}" stroke-width="2"/>`;}
+    else out+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2"/>`;}
+  for(const a of s.atomen){const [x,y]=P(a);
+    if(teken==='bol')out+=a.e==='C'?`<circle cx="${x}" cy="${y}" r="${d*.28}" fill="${CK}" stroke="${INK}" stroke-width="1.4"/>`:`<circle cx="${x}" cy="${y}" r="${d*.17}" fill="#f4f4f0" stroke="${INK}" stroke-width="1.3"/>`;
+    else out+=`<circle cx="${x}" cy="${y}" r="${d*.2}" fill="#fff"/><text x="${x}" y="${y+d*.13}" text-anchor="middle" font-size="${d*.38}" font-weight="700" fill="${a.e==='C'?INK:'#555'}">${a.e}</text>`;}
+  return out+'</g>';
+}
+function maatVoor(n,ruimte=W-60){return Math.min(48,ruimte/(n+1.4));}
+function tekenMolecuul(){if(B.leeg)return tekenLeeg();const s=K.structuur(B.n,B.alkeen),m=K.molecuul(B.n,B.alkeen),d=maatVoor(B.n);
+  const x0=(W-(B.n-1)*d)/2,y0=H/2-10;
+  return svgOpen+molSVG(s,x0,y0,d)+`<text x="${W/2}" y="${H-16}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${B.verberg?'?':esc(`${m.naam} · ${m.f}`)}</text></svg>`;}
+function tekenLeeg(){return svgOpen+`<text x="${W/2}" y="${H/2+20}" text-anchor="middle" font-size="64" font-weight="800" fill="#c9ced6">?</text></svg>`;}
+function tekenKolom(){
+  const top=14,hoog=208,h=hoog/K.FRACTIES.length;let s=svgOpen;
+  s+=`<rect x="118" y="${top}" width="70" height="${hoog}" rx="10" fill="#f5f6f8" stroke="${INK}" stroke-width="2.4"/>`;
+  K.FRACTIES.forEach((f,i)=>{const y=top+i*h,aan=B.kolom===f.id;
+    s+=`<line x1="118" x2="188" y1="${y+h}" y2="${y+h}" stroke="#9aa3ad" stroke-dasharray="3 3"/><rect x="122" y="${y+4}" width="62" height="${h-8}" rx="3" fill="${f.kleur}" fill-opacity="${aan?1:.55}" stroke="${aan?VAK:'none'}" stroke-width="3"/>
+      <path d="M188 ${y+h/2} H214" stroke="${INK}" stroke-width="1.6" marker-end="url(#pijl)"/><text x="220" y="${y+h/2+5}" font-size="13" font-weight="${aan?700:400}" fill="${INK}">${B.verberg&&aan?'?':esc(f.naam)}</text>`;});
+  s+=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${INK}"/></marker></defs>
+    <path d="M14 ${top+hoog-14} H104" stroke="#c4512f" stroke-width="4"/><path d="M104 ${top+hoog-21} L117 ${top+hoog-14} L104 ${top+hoog-7} z" fill="#c4512f"/><text x="10" y="${top+hoog+6}" font-size="12" fill="${INK}">hete aardoliedamp</text><text x="10" y="${top+hoog+20}" font-size="12" fill="${INK}">(±375 °C)</text>
+    <text x="70" y="${top+14}" font-size="12" text-anchor="middle" fill="#2a6fd1">koud (±20 °C)</text><text x="70" y="${top+30}" font-size="12" text-anchor="middle" fill="#2a6fd1">kleine moleculen</text>
+    <text x="64" y="${top+hoog-70}" font-size="12" text-anchor="middle" fill="#c4512f">heet</text><text x="64" y="${top+hoog-56}" font-size="12" text-anchor="middle" fill="#c4512f">grote moleculen</text></svg>`;
+  return s;}
+function tekenKraak(){
+  const [n,m]=B.kraak;const d=maatVoor(n,W-40)*.95;let s=svgOpen;
+  if(B.kraakStap===0){const st=K.structuur(n,false);s+=molSVG(st,(W-(n-1)*d)/2,92,d,{teken:'bol'})+`<text x="${W/2}" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${esc(K.alkaan(n).naam)} · ${esc(K.alkaan(n).f)}</text>
+      <text x="${W/2}" y="${H-24}" text-anchor="middle" font-size="13" fill="#c4512f">verhitten (of met een katalysator)</text>`;}
+  else{const a=K.structuur(m,false),b=K.structuur(n-m,true),dd=Math.min(d,maatVoor(n+2,W-40));
+    s+=molSVG(a,24+dd,80,dd,{teken:'bol'})+molSVG(b,W-24-dd-(n-m-1)*dd,170,dd,{teken:'bol'})+
+      `<text x="24" y="30" font-size="14" font-weight="700" fill="${INK}">alkaan: ${esc(K.alkaan(m).naam)} ${esc(K.alkaan(m).f)}</text><text x="${W-24}" y="${H-12}" text-anchor="end" font-size="14" font-weight="700" fill="${INK}">alkeen: ${esc(K.alkeen(n-m).naam)} ${esc(K.alkeen(n-m).f)}</text>`;}
+  return s+'</svg>';}
+// één monomeereenheid in de keten: C–C met zijgroepen; vrij = als los monomeer (dubbele binding)
+function eenheidSVG(mon,x,y,d,los){
+  const sub=mon.vol?['F','F','F','F']:['H','H','H',mon.zij];const f=d/34,lab=t=>`<circle cx="${t[0]}" cy="${t[1]}" r="${(t[4].length>1?12:8)*f}" fill="#fff"/><text x="${t[0]}" y="${t[1]+5*f}" text-anchor="middle" font-size="${(t[2]||14)*f}" font-weight="700" fill="${t[3]||'#555'}">${esc(t[4])}</text>`;
+  let s='';const c1=[x,y],c2=[x+d,y];
+  if(los){s+=`<line x1="${x}" y1="${y-3}" x2="${x+d}" y2="${y-3}" stroke="${INK}" stroke-width="2"/><line x1="${x}" y1="${y+3}" x2="${x+d}" y2="${y+3}" stroke="${INK}" stroke-width="2"/>`;}
+  else s+=`<line x1="${x-d/2}" y1="${y}" x2="${x+d+d/2}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
+  [[c1,0,-1],[c1,1,1],[c2,2,-1],[c2,3,1]].forEach(([c,i,r])=>{s+=`<line x1="${c[0]}" y1="${c[1]}" x2="${c[0]}" y2="${c[1]+r*d*.7}" stroke="${INK}" stroke-width="2"/>`+lab([c[0],c[1]+r*d*.85,sub[i].length>1?11:14,sub[i]==='H'?'#555':'#7a2d8f',sub[i]]);});
+  s+=lab([c1[0],c1[1],15,INK,'C'])+lab([c2[0],c2[1],15,INK,'C']);
+  return s;}
+function tekenPolymeer(){
+  const mon=K.monomeer(B.poly);let s=svgOpen;let d=34;
+  if(B.polyStap===0){[0,1,2].forEach(i=>{s+=`<g class="anim">${eenheidSVG(mon,40+i*115,110+(i%2?18:-18),d,true)}</g>`;});
+    s+=`<text x="${W/2}" y="${H-14}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${B.verberg?'monomeren: ?':'monomeren: '+esc(mon.naam)}</text>`;}
+  else{const k=Math.min(6,Math.max(2,B.polyStap===1?3:B.polyStap));d=Math.min(34,(W-70)/(2*k));const start=(W-(k*d*2-d))/2;
+    for(let i=0;i<k;i++)s+=eenheidSVG(mon,start+i*d*2,110,d,false);
+    s+=`<text x="${start-d/2-4}" y="116" text-anchor="end" font-size="18" fill="${INK}">···</text><text x="${start+k*d*2-d/2+4}" y="116" font-size="18" fill="${INK}">···</text>
+      <text x="${W/2}" y="${H-34}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${B.verberg?'?':esc(mon.polymeer)}</text><text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" fill="${INK}">${esc(K.polyVgl(mon))}</text>`;}
+  return s+'</svg>';}
+let ketenT=0;
+function tekenKetens(){
+  const harder=B.ketens==='harder',t=B.temp,zacht=!harder&&t>=110,ontleed=harder&&t>=280;
+  let s=svgOpen;const off=zacht?Math.sin(ketenT*1.3)*14:0;
+  const dy=(k,i)=>(i%2?8:-8)+(zacht?Math.sin(ketenT+i*.8+k*1.7)*7:0);
+  for(let k=0;k<5;k++){const y=50+k*34,shift=zacht?(k%2?off:-off)+(k-2)*4:0;let p='';
+    for(let i=0;i<=16;i++)p+=`${i?' L':'M'}${30+i*20+shift} ${y+dy(k,i)}`;s+=`<path d="${p}" fill="none" stroke="${ontleed?'#3b2f25':CK}" stroke-width="3" stroke-linejoin="round"/>`;}
+  if(harder)for(let k=0;k<4;k++)for(let i=2;i<=14;i+=4){const x=30+i*20,y=50+k*34+dy(k,i);s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+34}" stroke="${VAK}" stroke-width="3"/>`;}
+  s+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${harder?'thermoharder: ketens aan elkaar vast':'thermoplast: losse ketens'} · ${t} °C${zacht?' · zacht':''}${ontleed?' · ontleedt':''}</text></svg>`;
+  return s;}
+function tekenThermo(){const c=B.thermo,y=v=>220-(v+273)/(673)*190;let s=svgOpen;
+  s+=`<rect x="100" y="20" width="40" height="210" rx="20" fill="#fff" stroke="${INK}" stroke-width="2.4"/><rect x="110" y="${y(c)}" width="20" height="${220-y(c)}" fill="#d8262b"/><circle cx="120" cy="226" r="18" fill="#d8262b" stroke="${INK}" stroke-width="2.4"/>`;
+  for(const v of [-273,-200,-100,0,100,200,300,400]){s+=`<line x1="80" x2="100" y1="${y(v)}" y2="${y(v)}" stroke="${INK}"/><text x="75" y="${y(v)+4}" text-anchor="end" font-size="12" fill="${INK}">${String(v).replace('-','−')} °C</text>
+    <line x1="140" x2="160" y1="${y(v)}" y2="${y(v)}" stroke="${INK}"/><text x="165" y="${y(v)+4}" font-size="12" fill="${INK}">${v+273} K</text>`;}
+  const ly=Math.max(30,Math.min(232,y(c)+5));
+  s+=`<line x1="60" x2="226" y1="${y(c)}" y2="${y(c)}" stroke="${VAK}" stroke-width="2.4" stroke-dasharray="5 3"/><text x="234" y="${ly}" font-size="15" font-weight="700" fill="${VAK}">${B.verberg?'?':`${String(c).replace('-','−')} °C = ${c+273} K`}</text></svg>`;return s;}
+function tekenCode(){const k=K.KUNSTSTOFFEN.find(x=>x.code===B.code);
+  return svgOpen+`<g transform="translate(190 110)"><path d="M0 -70 L62 40 L-62 40 Z" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><text x="0" y="22" text-anchor="middle" font-size="44" font-weight="800" fill="${INK}">${k.code}</text></g>
+    <text x="190" y="190" text-anchor="middle" font-size="22" font-weight="800" fill="${INK}">${esc(k.naam)}</text><text x="190" y="214" text-anchor="middle" font-size="13" fill="${INK}">${esc(k.lang)}</text></svg>`;}
+function tekenMilieu(){const b=B.milieu||'';let s=svgOpen;
+  const zee=()=>{let t=`<rect x="0" y="120" width="${W}" height="130" fill="#cfe3f5"/>`;for(let x=0;x<W;x+=30)t+=`<path d="M${x} 120 q15 -10 30 0" fill="none" stroke="#2a6fd1" stroke-width="2"/>`;return t;};
+  if(['plasticsoep','microplastics'].includes(b)){s+=zee();for(let i=0;i<(b==='microplastics'?60:16);i++){const x=(i*53)%W,y=128+(i*37)%110,r=b==='microplastics'?1.6:6;s+=`<rect x="${x}" y="${y}" width="${r*2}" height="${r*1.4}" fill="${['#e94b3c','#f2cf1d','#2fa34a','#ffffff'][i%4]}" stroke="${INK}" stroke-width=".6"/>`;}}
+  else if(b==='olieramp'){s+=zee()+`<ellipse cx="190" cy="140" rx="120" ry="16" fill="#1f1a17" opacity=".85"/>`;}
+  else if(b==='schaliegas'){['#c9b38f','#a88b62','#7d6a52','#5e5143'].forEach((c,i)=>{s+=`<rect x="0" y="${70+i*45}" width="${W}" height="45" fill="${c}"/>`;});s+=`<rect x="186" y="20" width="8" height="200" fill="#55595f"/><path d="M190 200 l-60 18 M190 200 l60 18" stroke="#2a6fd1" stroke-width="3"/>`;}
+  else if(b==='zwavel verwijderen'){s+=`<path d="M90 210 L190 90 L290 210 Z" fill="#f1d03a" stroke="${INK}" stroke-width="2"/>`;}
+  else if(b==='downcyclen'){s+=`<rect x="100" y="120" width="180" height="24" rx="6" fill="#6b7c5a" stroke="${INK}"/><rect x="120" y="144" width="14" height="60" fill="#6b7c5a" stroke="${INK}"/><rect x="246" y="144" width="14" height="60" fill="#6b7c5a" stroke="${INK}"/>`;}
+  else if(b==='afbreekbaar plastic'){s+=`<rect x="0" y="170" width="${W}" height="80" fill="#6a4b2f"/><path d="M150 170 q40 -120 80 0 z" fill="#d9e8c4" stroke="${INK}" stroke-width="2"/>`;}
+  return s+`<text x="${W/2}" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${B.verberg||!b?'?':esc(b)}</text></svg>`;}
+function teken(){
+  const f={leeg:tekenLeeg,molecuul:tekenMolecuul,kolom:tekenKolom,kraak:tekenKraak,polymeer:tekenPolymeer,ketens:tekenKetens,thermo:tekenThermo,kunststof:tekenCode,milieu:tekenMilieu}[B.scene];
+  $('#beeld').innerHTML=f();$('#tekenwijze').hidden=B.scene!=='molecuul';
+  $('#beeld').setAttribute('aria-label',{molecuul:`Structuurformule${B.verberg?'':' van '+K.molecuul(B.n,B.alkeen).naam}`,kolom:'Destillatiekolom met fracties',kraak:'Kraken van een alkaan',polymeer:'Monomeren en polymeer',ketens:'Polymeerketens van een kunststof',thermo:'Thermometer met °C en K',kunststof:'Recyclingcode',milieu:'Milieu',leeg:'Afbeelding volgt na je antwoord'}[B.scene]);}
+setInterval(()=>{if(B.scene==='ketens'&&!B.gepauzeerd&&!minder()&&!document.hidden&&B.ketens==='plast'&&B.temp>=110){ketenT+=.15;teken();}},120);
+document.querySelectorAll('#tekenwijze button').forEach(b=>b.onclick=()=>{B.teken=b.dataset.t;bewaar('teken',B.teken);document.querySelectorAll('#tekenwijze button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));teken();});
+document.querySelectorAll('#tekenwijze button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===B.teken)));
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+function zetBeeld(b={}){
+  B.verberg=!!b.verberg||!!b.leeg;B.leeg=!!b.leeg;
+  if(b.molecuul){B.scene='molecuul';[B.n,B.alkeen]=b.molecuul;}
+  else if(b.kolom!==undefined){B.scene='kolom';B.kolom=b.kolom;}
+  else if(b.kraak){B.scene='kraak';B.kraak=b.kraak;B.kraakStap=b.stap||0;}
+  else if(b.polymeer){B.scene='polymeer';B.poly=b.polymeer;B.polyStap=b.stap||0;}
+  else if(b.ketens){B.scene='ketens';B.ketens=b.ketens;B.temp=b.warm?220:20;}
+  else if(b.thermo!==undefined){B.scene='thermo';B.thermo=b.thermo;B.verberg=true;}
+  else if(b.kunststof){B.scene='kunststof';B.code=b.kunststof;}
+  else if(b.milieu){B.scene='milieu';B.milieu=b.milieu;B.verberg=true;}
+  else if(b.leeg)B.scene='leeg';
+  teken();
+}
+function naStap(na){if(!na)return;try{
+  if(na.onthul)B.verberg=B.leeg=false;
+  if(na.kolom){B.kolom=na.kolom;B.verberg=false;}
+  if(na.kraak)B.kraakStap=1;
+  if(na.polymeer){B.polyStap=3;B.verberg=false;}
+  if(na.warm)B.temp=B.ketens==='harder'?300:200;
+}catch(e){console.warn(e);}teken();}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const params=new URLSearchParams(location.search),TABS=['oefen','vrij','uitleg'];
+let TAB=TABS.includes(params.get('tab'))?params.get('tab'):TABS.includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
+function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(Wi,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
+document.querySelectorAll('nav.tabs button').forEach((b,i,all)=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=all[(i+d+all.length)%all.length];n.focus();kiesTab(n.dataset.tab);}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();if(Q)return renderVraag();
+  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
+  zetBeeld({molecuul:[3,true]});caption('propeen · C₃H₆','Kies een onderdeel.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=koolstofchemie">oefentoets Koolstofchemie</a> in het Toetslab.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);Q.focus=false;zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
+const toon=v=>typeof v==='number'?String(v).replace('-','−').replace('.',','):v;
+function stapHTML(s,k){const klaar=k<Q.stap,actief=k===Q.stap;
+  const inv=s.type==='keuze'?`<div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div>`
+    :`<form class="inrow" data-f="${k}"><label class="small" for="in${k}" style="width:100%">Antwoord${s.eenheid?` in ${esc(s.eenheid)}`:''}</label><input id="in${k}" inputmode="text" autocomplete="off" ${!actief?'disabled':''} value="${klaar?esc(toon(s.goed)):''}"><button class="btn" ${!actief?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}${inv}<div class="fb" id="fb${k}" aria-live="polite"></div></section>`;}
+function renderVraag(){const L=K.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>
+    ${Q.st.slice(0,Q.stap+1).map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=+b.dataset.o,s=Q.st[k];
+    if(o===s.goed){b.classList.add('ok');stapGoed(k);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fb?.[o]||'Kijk nog eens naar de hint.')} Kies een ander antwoord.`;const h=b.closest('.step').querySelector('[data-hint]');if(h)h.click();}});
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const k=+f.dataset.f,s=Q.st[k],r=K.controleerGetal(s,$('#in'+k).value),fb=$('#fb'+k);
+    if(r.leeg){fb.className='fb hint';fb.textContent=r.msg;return;}if(!r.ok){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(r.msg)}`;return;}stapGoed(k);}));
+  if(Q.focus)$('#left').querySelector('.choice:not(:disabled), form[data-f] input:not(:disabled)')?.focus();}
+function stapGoed(k){const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
+  if(Q.stap<Q.st.length){renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';return;}
+  const schoon=!Q.fout,last=Q.st.at(-1),ant=last.type==='keuze'?last.opties[last.goed]:toon(last.goed)+(last.eenheid?' '+last.eenheid:'');
+  R.res.push({ok:schoon,t:`${Q.tag}: ${ant}`});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);B.verberg=false;teken();renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';caption(esc(ant),'Kijk naar het beeld.');
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}
+function adapt(schoon){const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}return '';}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul><div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();}
+
+/* =====================================================================
+   VRIJ PROBEREN — zes werkbanken
+   ===================================================================== */
+const ONDERDELEN=[['bouw','Molecuulbouwer'],['kolom','Destillatiekolom'],['kraak','Kraker'],['poly','Polymeerfabriek'],['warm','Verwarm een kunststof'],['thermo','Thermometer: °C en K']];
+let V=lees('vrij',{o:'bouw',n:3,alkeen:false,kolom:'benzine',kn:10,km:8,poly:'etheen',pk:2,mat:'polyetheen',temp:20,c:20});
+if(!ONDERDELEN.some(o=>o[0]===V.o))V.o='bouw';
+const MATERIALEN=[...K.THERMOPLASTEN.map(n=>[n,'plast']),...K.THERMOHARDERS.map(t=>[t.naam,'harder'])];
+function startVrij(){const o=V.o;B.verberg=B.leeg=false;
+  if(o==='bouw'){B.scene='molecuul';B.n=V.n;B.alkeen=V.alkeen&&V.n>=2;}
+  if(o==='kolom'){B.scene='kolom';B.kolom=V.kolom;}
+  if(o==='kraak'){B.scene='kraak';B.kraak=[V.kn,Math.min(V.km,V.kn-2)];B.kraakStap=0;}
+  if(o==='poly'){B.scene='polymeer';B.poly=V.poly;B.polyStap=V.pk<=1?0:V.pk;}
+  if(o==='warm'){B.scene='ketens';B.ketens=(MATERIALEN.find(m=>m[0]===V.mat)||MATERIALEN[0])[1];B.temp=V.temp;}
+  if(o==='thermo'){B.scene='thermo';B.thermo=V.c;}
+  teken();capVrij();}
+function capVrij(){const o=V.o;
+  if(o==='bouw'){const m=K.molecuul(B.n,B.alkeen);caption(esc(`${m.naam} · ${m.f}`),esc(m.soort==='alkaan'?'verzadigd: alleen enkele bindingen':'onverzadigd: één dubbele binding'));}
+  if(o==='kolom'){const f=K.fractie(B.kolom);caption(esc(groot(f.naam)),esc(`${f.toep}${f.c?` · ${f.c} C-atomen`:''}`));}
+  if(o==='kraak'){const k=K.kraak(...B.kraak);caption(esc(k.vgl),B.kraakStap?'gekraakt: een alkaan en een alkeen':'druk op Kraak');}
+  if(o==='poly'){const m=K.monomeer(B.poly);caption(esc(K.polyVgl(m)),esc(`${m.polymeer}: ${m.toep}`));}
+  if(o==='warm')caption(esc(`${V.mat} bij ${B.temp} °C`),esc(B.ketens==='harder'?'thermoharder: wordt niet zacht':'thermoplast: wordt zacht bij verwarmen'));
+  if(o==='thermo')caption(esc(`${toon(B.thermo)} °C = ${B.thermo+273} K`),'K = °C + 273');}
+function renderVrij(){
+  const o=V.o;let inhoud='';
+  if(o==='bouw')inhoud=`<p>Kies het aantal koolstofatomen en of er een dubbele binding in zit.</p>
+    <div class="rij"><button type="button" class="btn sec" id="nmin" aria-label="Eén C-atoom minder">−</button><span class="groot" aria-live="polite">${B.n} C</span><button type="button" class="btn sec" id="nplus" aria-label="Eén C-atoom meer">+</button>
+    <span class="seg" role="group" aria-label="Soort"><button type="button" data-al="0" aria-pressed="${!B.alkeen}">alkaan</button><button type="button" data-al="1" aria-pressed="${B.alkeen}" ${B.n<2?'disabled':''}>alkeen</button></span></div>
+    <table class="telling"><tbody><tr><td>naam</td><td><b>${esc(K.molecuul(B.n,B.alkeen).naam)}</b>${B.n>5?' <span class="small">(hoef je niet te kennen)</span>':''}</td></tr><tr><td>formule</td><td>${esc(K.molecuul(B.n,B.alkeen).f)}</td></tr><tr><td>algemene formule</td><td>${B.alkeen?'CₙH₂ₙ':'CₙH₂ₙ₊₂'}</td></tr></tbody></table>`;
+  if(o==='kolom')inhoud=`<p>Klik op een fractie. Bovenin is het koud, onderin heet.</p><div class="choices">${K.FRACTIES.map(f=>`<button type="button" class="choice ${f.id===B.kolom?'ok':''}" data-fr="${f.id}">${esc(f.naam)}</button>`).join('')}</div>
+    <div class="fb info"><b>${esc(groot(K.fractie(B.kolom).naam))}</b>: ${esc(K.fractie(B.kolom).toep)}.${K.fractie(B.kolom).c?` Moleculen met ${K.fractie(B.kolom).c} C-atomen.`:''}</div>
+    <details class="plaatklap"><summary>Bekijk de plaat van een echte destillatiekolom</summary><figure><a href="destillatiekolom.jpg" target="_blank" rel="noopener"><img src="destillatiekolom.jpg" width="1448" height="1086" loading="lazy" alt="${PLAAT_ALT}"></a><figcaption>Klik op de plaat om hem groot te openen.</figcaption></figure></details>`;
+  if(o==='kraak'){const [n,m]=B.kraak;inhoud=`<p>Kies een alkaan en waar de keten breekt. Druk dan op <b>Kraak</b>.</p>
+    <label class="small" for="kn">Start-alkaan: ${n} C-atomen (${esc(K.alkaan(n).f)})</label><input type="range" id="kn" min="4" max="16" value="${n}">
+    <label class="small" for="km">Het alkaan krijgt ${m} C-atomen, het alkeen ${n-m}</label><input type="range" id="km" min="1" max="${n-2}" value="${m}">
+    <div class="actions"><button type="button" class="btn" id="kgo">Kraak</button><button type="button" class="btn sec" id="kterug">Opnieuw</button></div>
+    ${B.kraakStap?`<div class="fb info"><b>${esc(K.kraak(n,m).vgl)}</b>. Tel na: links ${n} C en ${2*n+2} H; rechts ${m}+${n-m} C en ${2*m+2}+${2*(n-m)} H.</div>`:''}`;}
+  if(o==='poly'){const mon=K.monomeer(B.poly);inhoud=`<p>Kies een monomeer en koppel de moleculen aan elkaar.</p>
+    <div class="pick"><div class="picklabel">Monomeer <span>(${K.MONOMEREN.length})</span></div><div class="pickrow"><select id="pmon" aria-label="Monomeer">${K.MONOMEREN.map(x=>`<option value="${x.id}" ${x.id===B.poly?'selected':''}>${esc(x.naam)} (${esc(x.f)})</option>`).join('')}</select></div></div>
+    <div class="actions"><button type="button" class="btn" id="pgo">Koppel een monomeer</button><button type="button" class="btn sec" id="pterug">Opnieuw</button></div>
+    <div class="fb info">${B.polyStap?`<b>${esc(mon.polymeer)}</b>. De dubbele binding gaat open; zo koppelen de monomeren aan elkaar. ${esc(K.polyVgl(mon))}`:'Losse monomeren met een dubbele binding.'}</div>`;}
+  if(o==='warm')inhoud=`<p>Kies een kunststof en verwarm hem.</p>
+    <div class="pick"><div class="picklabel">Kunststof</div><div class="pickrow"><select id="wmat" aria-label="Kunststof">${MATERIALEN.map(([n])=>`<option ${n===V.mat?'selected':''}>${esc(n)}</option>`).join('')}</select></div></div>
+    <label class="small" for="wtemp">Temperatuur: ${B.temp} °C</label><input type="range" id="wtemp" min="20" max="320" step="10" value="${B.temp}">
+    <div class="fb info">${B.ketens==='harder'?(B.temp>=280?'<b>Het ontleedt (verkoolt).</b> Een thermoharder wordt niet zacht: de ketens zitten aan elkaar vast.':'<b>Blijft hard.</b> De ketens zitten aan elkaar vast.'):(B.temp>=110?'<b>Wordt zacht.</b> De losse ketens schuiven langs elkaar. Je kunt hem opnieuw vormen.':'<b>Nog hard.</b> Verwarm verder.')}</div>`;
+  if(o==='thermo')inhoud=`<p>Schuif met de temperatuur. Je ziet graden Celsius en kelvin naast elkaar.</p>
+    <label class="small" for="tc">${toon(B.thermo)} °C = ${B.thermo+273} K</label><input type="range" id="tc" min="-273" max="400" value="${B.thermo}">
+    <p class="small">K = °C + 273 · °C = K − 273 · 0 K = −273 °C (absolute nulpunt)</p>`;
+  const i=ONDERDELEN.findIndex(x=>x[0]===o);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een werkbank. Bouw moleculen, bekijk de destillatiekolom, kraak een alkaan, maak een polymeer, verwarm een kunststof of reken met kelvin.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score.</p>
+    <div class="pick"><div class="picklabel">Kies een werkbank <span>(${ONDERDELEN.length} werkbanken)</span></div><div class="pickrow"><button type="button" class="btn sec" id="ovor" aria-label="Vorige werkbank">←</button><select id="okies" aria-label="Werkbank">${ONDERDELEN.map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select><button type="button" class="btn sec" id="ovol" aria-label="Volgende werkbank">→</button></div></div>
+    ${inhoud}</section>`;
+  const kies=v=>{V.o=v;bewaar('vrij',V);startVrij();renderVrij();};
+  $('#okies').onchange=e=>kies(e.target.value);$('#ovor').onclick=()=>kies(ONDERDELEN[(i-1+ONDERDELEN.length)%ONDERDELEN.length][0]);$('#ovol').onclick=()=>kies(ONDERDELEN[(i+1)%ONDERDELEN.length][0]);
+  const opnieuw=()=>{bewaar('vrij',V);teken();capVrij();renderVrij();};
+  $('#nmin')?.addEventListener('click',()=>{V.n=Math.max(1,B.n-1);B.n=V.n;if(B.n<2)B.alkeen=V.alkeen=false;opnieuw();});
+  $('#nplus')?.addEventListener('click',()=>{V.n=Math.min(10,B.n+1);B.n=V.n;opnieuw();});
+  $('#left').querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{V.alkeen=B.alkeen=b.dataset.al==='1';opnieuw();});
+  $('#left').querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{V.kolom=B.kolom=b.dataset.fr;opnieuw();});
+  $('#kn')?.addEventListener('input',e=>{V.kn=+e.target.value;V.km=Math.min(V.km,V.kn-2);B.kraak=[V.kn,V.km];B.kraakStap=0;opnieuw();$('#kn').focus();});
+  $('#km')?.addEventListener('input',e=>{V.km=+e.target.value;B.kraak=[V.kn,V.km];B.kraakStap=0;opnieuw();$('#km').focus();});
+  $('#kgo')?.addEventListener('click',()=>{B.kraakStap=1;opnieuw();});$('#kterug')?.addEventListener('click',()=>{B.kraakStap=0;opnieuw();});
+  $('#pmon')?.addEventListener('change',e=>{V.poly=B.poly=e.target.value;V.pk=0;B.polyStap=0;opnieuw();});
+  $('#pgo')?.addEventListener('click',()=>{V.pk=Math.min(6,Math.max(2,(V.pk||1)+1));B.polyStap=V.pk;opnieuw();});$('#pterug')?.addEventListener('click',()=>{V.pk=0;B.polyStap=0;opnieuw();});
+  $('#wmat')?.addEventListener('change',e=>{V.mat=e.target.value;B.ketens=MATERIALEN.find(m=>m[0]===V.mat)[1];opnieuw();});
+  $('#wtemp')?.addEventListener('input',e=>{V.temp=B.temp=+e.target.value;opnieuw();$('#wtemp').focus();});
+  $('#tc')?.addEventListener('input',e=>{V.c=B.thermo=+e.target.value;opnieuw();$('#tc').focus();});
+}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALK=[
+  {t:'1. Fossiele brandstoffen',p:'<b>Aardgas, aardolie en steenkool</b> zijn in miljoenen jaren in de aardkorst ontstaan uit resten van planten, dieren en plankton. Aardgas bestaat vooral uit <b>methaan</b>.',b:{molecuul:[1,false]},f:'methaan · CH₄'},
+  {t:'2. Aardolie is een mengsel',p:'Aardolie bestaat uit duizenden <b>koolwaterstoffen</b>: stoffen van alleen C en H. Ze hebben verschillende kookpunten. Daarom scheid je aardolie door <b>gefractioneerde destillatie</b>.',b:{kolom:null},f:'destillatiekolom'},
+  {t:'3. Fracties',p:'Bovenin de kolom (koud) condenseren kleine moleculen: flessengas en benzine. Onderin (heet) blijft het <b>residu</b> over: stookolie en asfaltbitumen. <b>Nafta</b> is de grondstof voor plastics.',b:{kolom:'nafta'},f:'nafta → petrochemie'},
+  {t:'4. Alkanen',p:'Een <b>alkaan</b> heeft alleen enkele bindingen: <b>verzadigd</b>. Algemene formule <b>CₙH₂ₙ₊₂</b>. Namen: methaan, ethaan, propaan, butaan, pentaan.',b:{molecuul:[4,false]},f:'butaan · C₄H₁₀'},
+  {t:'5. Alkenen',p:'Een <b>alkeen</b> heeft één <b>dubbele binding</b>: <b>onverzadigd</b>. Algemene formule <b>CₙH₂ₙ</b>. Namen eindigen op -een: etheen, propeen, buteen.',b:{molecuul:[3,true]},f:'propeen · C₃H₆'},
+  {t:'6. Een structuurformule tekenen',p:'Teken eerst de C-atomen naast elkaar (bij een alkeen met één dubbele binding). Vul aan met H-atomen. Controleer: elk <b>C-atoom heeft vier bindingen</b>, elk H-atoom één.',b:{molecuul:[5,false]},f:'pentaan · C₅H₁₂'},
+  {t:'7. Kraken',p:'Lange ketens zijn weinig waard. Bij <b>kraken</b> breek je ze in een kleiner <b>alkaan</b> en een <b>alkeen</b>. Thermisch kraken: sterk verhitten. Katalytisch kraken: met een katalysator, bij lagere temperatuur.',b:{kraak:[10,8],stap:0},na:{kraak:true},f:'C₁₀H₂₂ → C₈H₁₈ + C₂H₄'},
+  {t:'8. Polymerisatie',p:'Moleculen met een dubbele binding (<b>monomeren</b>) koppelen aan elkaar tot een lange keten: een <b>polymeer</b>. De dubbele binding wordt een enkele binding.',b:{polymeer:'etheen',stap:0},na:{polymeer:true},f:'n C₂H₄(g) → (C₂H₄)ₙ(s)'},
+  {t:'9. Thermoplast en thermoharder',p:'Een <b>thermoplast</b> wordt zacht bij verwarmen: de ketens zijn los. Een <b>thermoharder</b> wordt niet zacht: de ketens zitten aan elkaar vast. Hij ontleedt eerder dan dat hij smelt.',b:{ketens:'plast'},na:{warm:true},f:'losse ketens schuiven'},
+  {t:'10. Koolstof en het milieu',p:'Olierampen, schaliegaswinning en verbranding schaden het milieu. Plastic breekt in de natuur niet af: <b>plasticsoep</b> en <b>microplastics</b>. <b>Afbreekbaar plastic</b> kan door micro-organismen worden afgebroken.',b:{milieu:'plasticsoep'},na:{onthul:true},f:'plasticsoep'},
+];
+let Wi=0,speel=null;
+function gaWalk(i,stil){clearTimeout(speel);Wi=i;const w=WALK[Wi];zetBeeld(w.b);caption(w.f,w.t);if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:1200);if(!stil)renderUitleg();}
+const PLAAT_ALT='Plaat van een destillatiekolom. Aardolie wordt in een oven verhit tot ongeveer 375 °C en gaat onder in de kolom. Boven is het ongeveer 20 °C. Van boven naar beneden komen eruit: flessengas (C1 tot C4, campinggas), benzine en nafta, kerosine of petroleum, gasolie of dieselolie, en onderin het residu dat wordt gescheiden in stookolie en asfaltbitumen.';
+const PLAAT=`<section class="card plaat"><h2>Plaat: de destillatiekolom</h2><figure><a href="destillatiekolom.jpg" target="_blank" rel="noopener"><img src="destillatiekolom.jpg" width="1448" height="1086" loading="lazy" alt="${PLAAT_ALT}"></a><figcaption>Fractioneerkolom is een ander woord voor destillatiekolom. Klik op de plaat om hem groot te openen.</figcaption></figure></section>`;
+function renderUitleg(){const w=WALK[Wi];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${Wi+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<Wi?'done':''} ${i===Wi?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${Wi===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${Wi===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  ${Wi===1||Wi===2?PLAAT:''}
+  <section class="card uitleg"><h2>Alkanen en alkenen</h2><table><thead><tr><th>C</th><th>alkaan</th><th>alkeen</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td>${n}</td><td>${esc(K.alkaan(n).naam)} ${esc(K.alkaan(n).f)}</td><td>${n>1?esc(K.alkeen(n).naam)+' '+esc(K.alkeen(n).f):'—'}</td></tr>`).join('')}</tbody></table>
+    <p>Alkaan: <b>CₙH₂ₙ₊₂</b> (verzadigd). Alkeen: <b>CₙH₂ₙ</b> (onverzadigd, één dubbele binding).</p></section>
+  <section class="card uitleg"><h2>Fracties van aardolie</h2><p class="small">Van boven (koud) naar beneden (heet).</p><table><thead><tr><th>fractie</th><th>C-atomen</th><th>toepassing</th></tr></thead><tbody>${K.FRACTIES.map(f=>`<tr><td>${esc(f.naam)}</td><td>${f.c?esc(f.c):'—'}</td><td>${esc(f.toep)}</td></tr>`).join('')}</tbody></table><p class="small">Kooktrajecten zoek je op in Binas.</p></section>
+  <section class="card uitleg"><h2>Kraken en kelvin</h2><p><b>Kraken:</b> groot alkaan → kleiner alkaan + alkeen. Thermisch (verhitten) of katalytisch (met katalysator).</p><p><b>Kelvin:</b> K = °C + 273. 0 K = −273 °C.</p></section>
+  <section class="card uitleg"><h2>Polymeren</h2><table><thead><tr><th>monomeer</th><th>polymeer</th><th>toepassing</th></tr></thead><tbody>${K.MONOMEREN.map(m=>`<tr><td>${esc(m.naam)} ${esc(m.f)}</td><td>${esc(m.polymeer)}</td><td>${esc(m.toep)}</td></tr>`).join('')}</tbody></table>
+    <p>Vergelijking: <b>n monomeer → (monomeer)ₙ</b>, bijvoorbeeld n C₂H₄(g) → (C₂H₄)ₙ(s).</p></section>
+  <section class="card uitleg"><h2>Kunststoffen</h2><table><thead><tr><th>code</th><th>kunststof</th><th>toepassing</th></tr></thead><tbody>${K.KUNSTSTOFFEN.map(k=>`<tr><td>${k.code}</td><td>${esc(k.naam)}</td><td>${esc(k.toep)}</td></tr>`).join('')}</tbody></table>
+    <p><b>Voordelen:</b> ${K.VOORDELEN.join(' · ')}.</p><p><b>Thermoharders:</b> ${K.THERMOHARDERS.map(t=>`${esc(t.naam)} (${esc(t.toep)})`).join(', ')}. <b>Composiet:</b> kunststof met vezels, zoals polyester met glasvezel.</p></section>
+  <section class="card uitleg"><h2>Milieu</h2><ul>${K.MILIEU.map(m=>`<li><b>${esc(m.begrip)}:</b> ${esc(m.uitleg)}</li>`).join('')}</ul></section>`;
+  $('#wvor').onclick=()=>gaWalk(Wi-1);$('#wvol').onclick=()=>gaWalk(Wi+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>gaWalk(+b.dataset.w));
+  $('#wspeel').onclick=()=>{gaWalk(0);const door=()=>{if(Wi<WALK.length-1)speel=setTimeout(()=>{gaWalk(Wi+1);door();},minder()?2500:5500);};door();};}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&Wi<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&Wi>0)$('#wvor')?.click();});
+
+/* ---------- start ---------- */
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

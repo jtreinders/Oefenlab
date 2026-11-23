@@ -7,7 +7,7 @@ base=re.sub(r':root\[data-theme="dark"\]\{.*?\}\n','',base,flags=re.S)
 css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
 css=css.replace('#1f8a4c','#17703f')
 # Labs met een knop naar Zo leer je dit. Voeg een lab toe als het ook in site/leren/labs.js staat.
-LEREN={'stoffenlab','deeltjeslab','scheidingslab'}
+LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab'}
 # Labs die de afbeeldingenbibliotheek (site/afbeeldingen/) gebruiken.
 AFB_CSS={'stoffenlab','scheidingslab','deeltjeslab'}
 AFB_JS={'stoffenlab','scheidingslab'}
@@ -26,7 +26,7 @@ ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-tite
 <script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
 '''
 LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
-jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','deeltjes.js','deel3d.js','onderbouw.js']
+jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','onderbouw.js']
 js='\n'.join((d/f).read_text() for f in jsfiles)
 MEDIA=(d/'ghs.js').read_text()+'\n'+(d/'fotos.js').read_text()
 STUB='const GHS={},BORD={},FOTO={};\n'
@@ -34,7 +34,7 @@ shell=(d/'shell.html').read_text()
 APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
  'stoffenlab':('scheikunde','Stoffenlab','stoffen, mengsels &amp; reacties','Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',('scheidingslab','Scheidingslab')),
  'scheidingslab':('scheikunde','Scheidingslab','mengsels scheiden','Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren, met de opstelling en ingezoomd op de deeltjes.',('meetlab','Meetlab')),
- 'meetlab':('scheikunde','Meetlab','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen en rekenen met massa- en volumepercentage.',('deeltjeslab','Deeltjeslab')),
+ 'meetlab':('scheikunde','Meetlab','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen, rekenen met massa- en volumepercentage en concentratie in g/L.',('deeltjeslab','Deeltjeslab')),
  'deeltjeslab':('scheikunde','Deeltjeslab','atomen, ionen &amp; soorten stoffen','Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.',('formulelab','Formulelab')),
  'gaslab':('natuurkunde','Gaslab','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materialenlab')),
  'materialenlab':('natuurkunde','Materialenlab','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),

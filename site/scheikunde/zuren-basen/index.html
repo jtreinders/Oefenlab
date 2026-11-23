@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuren-en-basenlab</title>
+<meta name="description" content="Onderzoek zure en basische oplossingen met indicatoren, een pH-meter, stroom en metaal. Oefen met zuur-basereacties, toepassingen en titreren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../afbeeldingen/bibliotheek.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage canvas,.stage svg{display:block;width:100%;height:auto}
+.stage.stil .bel{animation:none!important}
+.bel{animation:stijg 1.7s linear infinite;transform-box:fill-box}
+@keyframes stijg{0%{transform:translateY(0);opacity:.95}100%{transform:translateY(-70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bel{animation:none}}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;align-items:center}
+.lgd span{display:inline-flex;align-items:center;gap:4px}
+.lgd canvas{vertical-align:middle}
+.phbalk{display:grid;grid-template-columns:repeat(15,1fr);border-radius:8px;overflow:hidden;border:1px solid var(--ol-line);font-size:.75rem;text-align:center;margin:6px 0}
+.phbalk span{padding:6px 0;color:#fff;font-weight:700;text-shadow:0 0 2px #0008}
+.indtab td:first-child{white-space:nowrap}
+.kleurstip{display:inline-block;width:.95em;height:.95em;border-radius:50%;border:1.3px solid #1d211c;vertical-align:-.12em;margin-right:4px}
+.proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.proefknoppen .btn{flex:1 1 150px}
+.ghs{width:64px;height:64px;float:right;margin:0 0 6px 10px}
+.mediarij{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.mediarij figure{margin:0}
+.mediarij img,.mediarij video{width:100%;height:auto;border-radius:8px;border:1px solid var(--ol-line)}
+.mediarij figcaption{font-size:.85rem;color:var(--ol-soft)}
+.uitleg table{width:100%;table-layout:fixed}
+.uitleg td,.uitleg th{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:520px){.uitleg table{font-size:.84rem}.uitleg td,.uitleg th{padding:5px 4px}.phbalk{font-size:.62rem}}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+/* niveau 3TL/4TL en het symbool niet mengen */
+.nivwrap{display:inline-flex;align-items:center;gap:8px}.nivseg button{padding:.2em 1.1em}
+.nietmengenrij{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.nietmengenrij p{flex:1 1 220px;margin:0}.nietmengen{width:120px;flex:none}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zuren-en-basenlab <small>pH, indicatoren en zuur-basereacties</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zuren-basenlab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld: bekerglas of deeltjes">
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Weergave"><button type="button" data-w="glas" aria-pressed="true">Bekerglas</button><button type="button" data-w="deeltjes" aria-pressed="false">Deeltjes</button></span>
+        <span class="grow"></span>
+        <span class="seg hseg" role="group" aria-label="Weergave van het zure deeltje" id="hseg" hidden><button type="button" data-h="h" aria-pressed="true">H⁺</button><button type="button" data-h="h3o" aria-pressed="false">H₃O⁺</button></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="stage" id="stage">
+        <div id="glas" role="img" aria-label="Bekerglas met de oplossing"></div>
+        <canvas id="vat" role="img" aria-label="Bewegende deeltjes in de oplossing" hidden></canvas>
+      </div>
+      <div class="lgd legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Zuren en basen: §1 pH en indicatoren, §2 eigenschappen van zuren (formules, oplossen, geleiding, elektrolyse, etsen), §3 eigenschappen van basen (formules, triviale namen, ammonia/ammoniak, concentratie en pH), §4 zuur-basereacties (stappenplan, vier reacties, toepassingen) en §5 titreren (stappenplan met "1 mL komt overeen met … mg"). De 17 leerdoelen staan ook in het Toetslab (bank <i>Zuren en basen</i>) en in <i>Zo leer je dit</i>.</p>
+    <p><b>Niveau 3TL.</b> Met de niveauknop (of de link <code>?niveau=3tl</code>) krijgen leerlingen van leerjaar 3 een eigen leerpad zonder ionen en formules, met een eigen Uitleg. Het sluit aan bij het hoofdstuk Water, §4 Zure en basische oplossingen en §5 Zuur-basereacties: bekende oplossingen indelen, eigenschappen en toepassingen, gevarensymbolen en ‘niet mengen’, concentratie en pH, neutraliseren en ontkalken met een reactieschema in woorden, en titreren met een verhoudingstabel. De voortgang van 3TL en 4TL staat los van elkaar. In Vrij proberen staan ook oplossingen uit huis en keuken; zeepsop toont geen deeltjes.</p>
+    <p><b>Model.</b> Eén getekend deeltje staat voor een vaste hoeveelheid; water is achtergrond. De pH in Vrij proberen is een modelwaarde: sterk zuur en sterke base veranderen 1 pH-eenheid per tienvoudige verdunning, azijn, ammonia en soda een halve. Na volledige neutralisatie toont het lab pH 7, zoals de methode; in werkelijkheid is een oplossing met NH₄⁺ iets zuur. Zoals in de methode zijn azijnzuur en koolzuur als H⁺ + zuurrest-ion genoteerd; het verschil tussen sterke en zwakke zuren komt niet aan bod. Bij elektrolyse van een basische of zoute oplossing laat het lab alleen het bewegen van de ionen zien.</p>
+    <p><b>Indicatoren.</b> De kleuren komen uit <code>gedeeld/indicatoren.js</code> (omslaggebieden als in Binas, vmbo-tabel 36, en de afbeelding met rodekoolsap, lakmoes en fenolftaleïne in de methode). Lakmoespapier houdt in het omslaggebied (pH 5,5–8) zijn eigen kleur, zodat de tabel van de methode klopt: blauw papier wordt alleen rood bij zuur, rood papier alleen blauw bij base.</p>
+    <p><b>Beeld.</b> Video: eigen opname (bruistablet), uit de mediabibliotheek van Oefenlab. Gevarenpictogram: GHS05 (bijtend). De titratie in Vrij proberen staat in het <a href="../titreerlab.html">Titreerlab</a>; dit lab oefent het rekenen volgens het stappenplan van de methode.</p>
+  </details>
+</div>
+<script type="module">
+import {Box,DEELTJES,tekenIcoon,hLabel,zetHModus,hModus} from '../../gedeeld/deeltjes.js';
+import {INDICATOREN,indicatorKleur,kleurNaam,UNIVERSEEL} from '../../gedeeld/indicatoren.js';
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='zuren-basenlab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const minderBeweging=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const groot=s=>s[0].toUpperCase()+s.slice(1);
+const IND_NAAM={'fenolftaleïne':'fenolftaleine','broomthymolblauw':'broomthymolblauw'};
+const licht=(hex,t=.62)=>{const v=hex.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));return '#'+v.map(c=>Math.round(c+(255-c)*t).toString(16).padStart(2,'0')).join('');};
+
+/* =====================================================================
+   BEELD — één toestand voor het bekerglas en het deeltjesvat
+   ===================================================================== */
+const B={stof:'zoutzuur',ind:null,meter:true,lamp:false,metaal:false,kalk:false,f:1,verberg:false,titratie:null,medium:'zuur',zuurRef:K.stof('zoutzuur'),bellen:0,belSoort:'',weergave:lees('weergave','glas'),gepauzeerd:false};
+const box=new Box($('#vat'),{w:360,h:230});
+const ANKERS=[];
+const pos=new Set(['h','na','nh4','ca','mg','k','ba','fe','zn','cu']),neg=new Set(['cl','no3','so4','ac','co3','oh','z','oxide']);
+const BASISTYPE=new Set(['oh','nh3','co3','oxide']);
+function anker(soort,x,y){const p=box.add('anker',x,y);p.anker=soort;p.n=0;p.ax=x;p.ay=y;ANKERS.push(p);return p;}
+function legeAnkers(){for(const a of ANKERS)box.remove(a);ANKERS.length=0;}
+function telling(){const t={};for(const p of box.P){if(p.type==='h2o'||p.type==='anker')continue;t[p.type]=(t[p.type]||0)+1;}return t;}
+function vulVat(tel,{water=true}={}){box.P=[];ANKERS.length=0;if(water)for(let i=0;i<10;i++)box.add('h2o');for(const [t,n] of Object.entries(tel))for(let i=0;i<n;i++)box.add(t);}
+// reacties in het vat
+function reageer(h,b){ // h = H⁺-deeltje, b = basedeeltje of anker
+  box.remove(h);
+  if(b.type==='oh'){b.type='h2o';b.ring=1;}
+  else if(b.type==='nh3'){b.type='nh4';b.ring=1;}
+  else if(b.type==='co3'||b.type==='oxide'){if(b.half){const t=b.type;b.half=false;b.ring=1;if(t==='co3'){b.type='co2';b.stijg=true;const w=box.add('h2o',b.x+8,b.y);w.ring=1;bel('CO₂');}else b.type='h2o';}else{b.half=true;b.ring=1;}}
+  else if(b.type==='anker'){b.n++;b.ring=1;if(b.n%2===0){const x=b.x+(Math.random()-.5)*20,y=b.y-8;
+    if(b.anker==='mg'){const g=box.add('h2',x,y);g.stijg=true;const m=box.add('mg',x,y-6);m.ring=1;bel('H₂');}
+    else if(b.anker==='kalk'){const g=box.add('co2',x,y);g.stijg=true;box.add('h2o',x+8,y);const c=box.add('ca',x,y-6);c.ring=1;bel('CO₂');}
+    else if(b.anker==='kathode'){const g=box.add('h2',b.x+10,b.y);g.stijg=true;bel('H₂');}}}
+  else if(b.type==='h'){/* twee H⁺ ontmoeten elkaar niet */}
+  vernieuwStatus();
+}
+box.onMeet=(p,t)=>{
+  if(p.type==='h'&&(BASISTYPE.has(t.type)||t.type==='anker'))reageer(p,t);
+  else if(BASISTYPE.has(p.type)&&t.type==='h'){reageer(t,p);if(p.half&&box.P.includes(p)){const n=vrijeH(new Set([p]))[0];if(n){p.target=n;n.gereserveerd=true;}}}
+};
+const vrijeH=(skip=new Set())=>box.P.filter(p=>p.type==='h'&&!p.target&&!p.gereserveerd&&!skip.has(p));
+// voeg deeltjes toe bovenin; reactieve deeltjes vliegen naar een partner
+function voegToe(tel){
+  let i=0;for(const [t,n] of Object.entries(tel))for(let k=0;k<n;k++){const p=box.add(t,box.W/2+(i++-3)*15,14);p.vy=40;
+    if(t==='h'){const b=box.P.find(q=>BASISTYPE.has(q.type)&&!q.bezet&&q!==p);if(b){b.bezet=true;p.target=b;}}
+    else if(BASISTYPE.has(t)){const h=vrijeH()[0];if(h){h.gereserveerd=true;p.target=h;}}}
+  box.P.forEach(q=>{q.bezet=false;});
+}
+// periodiek: metaal, kalk en elektrolyse trekken H⁺ aan
+let tik=0;
+function proefTik(){
+  if(B.gepauzeerd||TAB_VERBORGEN())return;
+  for(const a of ANKERS){if(a.anker==='anode')continue;const onderweg=box.P.filter(p=>p.target===a).length;if(onderweg<2){const h=vrijeH()[0];if(h){h.target=a;}}}
+}
+setInterval(()=>{if(minderBeweging()){for(const a of ANKERS){if(a.anker==='anode')continue;let h;let n=0;while((h=vrijeH()[0])&&n<2){reageer(h,a);n++;}}}else proefTik();},650);
+function TAB_VERBORGEN(){return document.hidden;}
+// elektroden en metaal tekenen over het vat
+const tekenVat=box.draw.bind(box);
+box.draw=()=>{for(const a of ANKERS){a.x=a.ax;a.y=a.ay;a.vx=a.vy=0;}
+  tekenVat();const c=box.ctx;
+  for(const a of ANKERS){
+    if(a.anker==='kathode'||a.anker==='anode'){c.fillStyle='#55595f';c.fillRect(a.ax-4,24,8,box.H-48);c.fillStyle='#1d211c';c.font='700 15px system-ui,sans-serif';c.fillText(a.anker==='kathode'?'−':'+',a.ax-4,20);}
+    if(a.anker==='mg'){c.fillStyle='#b9c6d3';c.strokeStyle='#1d211c';c.lineWidth=1.4;c.fillRect(a.ax-50,a.ay,100,8);c.strokeRect(a.ax-50,a.ay,100,8);c.fillStyle='#1d211c';c.font='600 11px system-ui,sans-serif';c.fillText('magnesium',a.ax-28,a.ay-4);}
+    if(a.anker==='kalk'){c.beginPath();c.ellipse(a.ax,a.ay+6,34,10,0,0,7);c.fillStyle='#efeee6';c.fill();c.lineWidth=1.4;c.strokeStyle='#1d211c';c.stroke();c.fillStyle='#1d211c';c.font='600 11px system-ui,sans-serif';c.fillText('kalksteen',a.ax-26,a.ay-8);}
+  }
+};
+let rafVat=0,laatst=0;
+function frame(t){const dt=Math.min(.05,(t-(laatst||t))/1000);laatst=t;if(!B.gepauzeerd&&!$('#vat').hidden&&!document.hidden)box.step(dt);else if(!$('#vat').hidden)box.draw();rafVat=requestAnimationFrame(frame);}
+rafVat=requestAnimationFrame(frame);
+function drift(aan){for(const p of box.P){p.drift=aan?(pos.has(p.type)?-16:neg.has(p.type)?16:0):0;}}
+
+/* ---------- toestand → pH, kleur, lampje ---------- */
+function huidigePH(){if(B.titratie)return null;const t=telling();
+  if(B.stof&&!Object.keys(t).length)return K.stof(B.stof).pH===7?7:K.verdund(K.stof(B.stof).pH,Math.log10(B.f));
+  return K.phVanVat(t,{f:B.f,zuurRef:B.zuurRef});}
+function geleidt(){const t=telling();return Object.keys(t).some(k=>pos.has(k)||neg.has(k));}
+let belTimer=0;
+function bel(soort){B.bellen=Date.now();B.belSoort=soort;clearTimeout(belTimer);if(!$('#glas').hidden)tekenGlas();belTimer=setTimeout(()=>{if(!$('#glas').hidden)tekenGlas();},2600);}
+function vernieuwStatus(){if(!$('#glas').hidden)tekenGlas();legenda();if(TAB==='vrij')vrijStatus();box.tint=B.ind&&!B.verberg&&huidigePH()!=null?licht(indicatorKleur(B.ind,huidigePH()),.72):'#ffffff';}
+
+/* ---------- bekerglas (SVG) ---------- */
+function tekenGlas(){
+  if(B.titratie)return tekenTitratie();
+  const ph=huidigePH(),s=B.stof?K.stof(B.stof):null;
+  const vloeistof=B.ind&&!B.verberg&&ph!=null&&!(INDICATOREN.find(i=>i.id===B.ind)?.soort==='papier')?indicatorKleur(B.ind,ph):(B.stof==='cola'?'#7a4a2a':'#dcecf7');
+  const papier=B.ind&&INDICATOREN.find(i=>i.id===B.ind)?.soort==='papier';
+  const papKleur=papier&&!B.verberg&&ph!=null?indicatorKleur(B.ind,ph):(B.ind==='lakmoes-blauw'?indicatorKleur('lakmoes-blauw',10):B.ind==='lakmoes-rood'?indicatorKleur('lakmoes-rood',2):'#f3e9cf');
+  const lampAan=B.lamp&&geleidt();
+  const belActief=Date.now()-B.bellen<2500;
+  const bellen=(x,y,n=6)=>Array.from({length:n},(_,i)=>`<circle class="bel" cx="${x+((i*7)%15)-7}" cy="${y-(i%3)*4}" r="${2.2+(i%3)*.8}" fill="#fff" stroke="#1d211c" stroke-width="1" style="animation-delay:${(i*.27).toFixed(2)}s"/>`).join('');
+  let svg=`<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="360" height="260" fill="#fff"/>
+  ${[0,1,2,3].map(i=>`<line x1="232" x2="246" y1="${200-i*28}" y2="${200-i*28}" stroke="#9aa3ad" stroke-width="1.2"/>`).join('')}
+  <path d="M112 112 H248 V214 Q248 228 234 228 H126 Q112 228 112 214 Z" fill="${vloeistof}" fill-opacity="${B.stof==='water'||!B.stof?'.55':'.85'}"/>
+  <path d="M104 40 H112 V214 Q112 228 126 228 H234 Q248 228 248 214 V40 H256" fill="none" stroke="#1d211c" stroke-width="3" stroke-linejoin="round"/>`;
+  if(B.lamp){svg+=`<path d="M150 112 V60 H170 V30 M210 112 V60 H190 V30" fill="none" stroke="#1d211c" stroke-width="2"/>
+    <rect x="146" y="112" width="8" height="90" fill="#55595f"/><rect x="206" y="112" width="8" height="90" fill="#55595f"/>
+    <text x="144" y="226" font-size="15" font-weight="700" fill="#1d211c">−</text><text x="204" y="226" font-size="15" font-weight="700" fill="#1d211c">+</text>
+    <circle cx="180" cy="22" r="14" fill="${lampAan?'#ffd23f':'#eef1f4'}" stroke="#1d211c" stroke-width="2"/>${lampAan?'<circle cx="180" cy="22" r="22" fill="#ffd23f" fill-opacity=".35"/>':''}
+    <text x="200" y="20" font-size="12" fill="#1d211c">${lampAan?'lampje brandt':'lampje uit'}</text>`;
+    if(lampAan&&belActief&&B.belSoort==='H₂')svg+=bellen(150,190,7);}
+  if(B.metaal){svg+=`<rect x="150" y="216" width="60" height="7" fill="#b9c6d3" stroke="#1d211c" stroke-width="1.2"/>`;if(belActief&&B.belSoort==='H₂')svg+=bellen(180,210,8);}
+  if(B.kalk){svg+=`<ellipse cx="180" cy="219" rx="26" ry="7" fill="#efeee6" stroke="#1d211c" stroke-width="1.2"/>`;if(belActief&&B.belSoort==='CO₂')svg+=bellen(180,210,8);}
+  if(!B.metaal&&!B.kalk&&!B.lamp&&belActief&&B.belSoort==='CO₂')svg+=bellen(180,200,8);
+  if(papier){svg+=`<rect x="122" y="70" width="12" height="118" fill="#f3e9cf" stroke="#1d211c" stroke-width="1"/><rect x="122" y="140" width="12" height="48" fill="${papKleur}" stroke="#1d211c" stroke-width="1"/>`;}
+  if(B.meter&&ph!=null){svg+=`<path d="M232 112 V70 Q232 60 250 60 H272" fill="none" stroke="#1d211c" stroke-width="2"/><rect x="226" y="112" width="10" height="70" rx="4" fill="#dfe4ea" stroke="#1d211c" stroke-width="1.4"/>
+    <rect x="272" y="30" width="80" height="62" rx="8" fill="#2b3036"/><rect x="280" y="38" width="64" height="30" rx="4" fill="#c9e7c1"/>
+    <text x="312" y="60" text-anchor="middle" font-family="Share Tech Mono, monospace" font-size="19" fill="#1d211c">${B.verberg?'–':K.komma(ph)}</text><text x="312" y="84" text-anchor="middle" font-size="11" fill="#fff">pH-meter</text>`;}
+  if(B.ind&&!papier&&!B.verberg){svg+=`<text x="180" y="104" text-anchor="middle" font-size="12" fill="#1d211c">+ ${esc(INDICATOREN.find(i=>i.id===B.ind).naam)}</text>`;}
+  svg+=`<text x="180" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1d211c">${B.verberg?'?':s?esc(s.naam):''}${B.f>1&&!B.verberg?` (${B.f}× verdund)`:''}</text></svg>`;
+  $('#glas').innerHTML=svg;
+  $('#glas').setAttribute('aria-label',`Bekerglas met ${B.verberg?'een onbekende oplossing':s?s.naam:'oplossing'}${B.meter&&ph!=null&&!B.verberg?`, pH ${K.komma(ph)}`:''}${B.ind&&!B.verberg?`, ${INDICATOREN.find(i=>i.id===B.ind).naam}: ${kleurNaam(B.ind,ph??7)}`:''}${B.lamp?(lampAan?', het lampje brandt':', het lampje brandt niet'):''}`);
+}
+function tekenTitratie(){
+  const id=IND_NAAM[B.indNaam]||'fenolftaleine';
+  const start=B.medium==='zuur'?3:12,eind=B.medium==='zuur'?(id==='fenolftaleine'?8.8:7):(id==='fenolftaleine'?7.5:7);
+  const ph=B.titratie==='klaar'?eind:start,k=indicatorKleur(id,ph);
+  const stand=B.titratie==='klaar'?120:52;
+  $('#glas').innerHTML=`<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>
+    <rect x="70" y="244" width="140" height="8" fill="#9aa3ad"/><rect x="92" y="20" width="6" height="226" fill="#9aa3ad"/><rect x="92" y="60" width="72" height="6" fill="#9aa3ad"/>
+    <rect x="160" y="20" width="16" height="150" rx="3" fill="#fff" stroke="#1d211c" stroke-width="2"/><rect x="162" y="${stand}" width="12" height="${168-stand}" fill="#dcecf7"/>
+    ${Array.from({length:14},(_,i)=>`<line x1="160" x2="${i%5===0?170:166}" y1="${30+i*10}" y2="${30+i*10}" stroke="#1d211c" stroke-width="1"/>`).join('')}
+    <path d="M164 170 H172 L170 188 H166 Z" fill="#fff" stroke="#1d211c" stroke-width="1.5"/><rect x="158" y="174" width="20" height="5" fill="#1d211c"/>
+    <path d="M150 196 H186 V206 L222 240 Q226 246 220 246 H116 Q110 246 114 240 L150 206 Z" fill="#fff" stroke="#1d211c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M136 222 H200 L220 241 Q222 244 218 244 H118 Q114 244 116 241 Z" fill="${k}" fill-opacity=".9"/>
+    <text x="236" y="80" font-size="13" fill="#1d211c">buret</text><text x="232" y="230" font-size="13" fill="#1d211c">erlenmeyer</text>
+    <text x="236" y="120" font-size="12" fill="#1d211c">${esc(B.indNaam||'fenolftaleïne')}:</text><text x="236" y="138" font-size="12" font-weight="700" fill="#1d211c">${esc(kleurNaam(id,ph))}</text>
+    <text x="236" y="160" font-size="12" fill="#1d211c">${B.titratie==='klaar'?'eindpunt bereikt':'begin'}</text></svg>`;
+  $('#glas').setAttribute('aria-label',`Titratie met buret en erlenmeyer; ${B.indNaam||'fenolftaleïne'} is ${kleurNaam(id,ph)}`);
+}
+
+/* ---------- weergave, legenda, bijschrift ---------- */
+function zetWeergave(w,bewaarKeuze=true){B.weergave=w;if(bewaarKeuze)bewaar('weergave',w);
+  if(B.titratie)w='glas';
+  $('#glas').hidden=w!=='glas';$('#vat').hidden=w!=='deeltjes';$('#hseg').hidden=w!=='deeltjes';
+  document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w)));
+  if(w==='glas')tekenGlas();else box.draw();legenda();}
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>zetWeergave(b.dataset.w));
+document.querySelectorAll('.hseg button').forEach(b=>b.onclick=()=>{zetHModus(b.dataset.h);document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));legenda();});
+document.querySelectorAll('.hseg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.h===hModus())));
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;box.paused=B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+function legenda(){
+  const el=$('#legenda');if($('#vat').hidden){el.innerHTML='';return;}
+  const t=telling(),types=['h2o',...Object.keys(t).filter(k=>DEELTJES[k])];
+  el.innerHTML=types.map(k=>`<span><canvas data-ic="${k}" aria-hidden="true"></canvas>${k==='h'?hLabel():esc(DEELTJES[k].f)} <span class="small">${esc(DEELTJES[k].naam)}</span></span>`).join('')+'<span class="small">1 deeltje = een vaste hoeveelheid (model)</span>';
+  el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:24}));
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- beeld zetten vanuit een opdracht ---------- */
+function zetBeeld(b={}){
+  legeAnkers();clearTimeout(belTimer);B.bellen=0;
+  B.titratie=b.titratie||null;B.indNaam=b.ind||null;B.medium=b.medium||'zuur';
+  B.stof=b.stof||null;B.ind=b.indicator||null;B.meter=!!b.meter;B.lamp=false;B.metaal=false;B.kalk=false;B.f=1;B.verberg=!!b.verberg;
+  B.zuurRef=B.stof&&K.stof(B.stof).soort==='zuur'?K.stof(B.stof):K.stof('zoutzuur');
+  if(b.vat)vulVat(b.vat,{water:b.water!==false});
+  else if(b.toepassing)vulVat(TOEP_VAT[b.toepassing].zuur);
+  else vulVat(B.stof?K.stof(B.stof).deeltjes:{});
+  drift(false);
+  if(b.deeltjes)zetWeergave('deeltjes',false);else if(B.titratie)zetWeergave('glas',false);else zetWeergave(B.weergave,false);
+  vernieuwStatus();
+}
+const TOEP_VAT={ontzuren:{zuur:{h:6,cl:6},base:{oh:6,na:6}},ontkalken:{zuur:{h:6,ac:6},kalk:true},bekalken:{zuur:{h:6,no3:6},base:{oxide:3}},
+  stal:{zuur:{h:6,so4:3},base:{nh3:6}},maag:{zuur:{h:6,cl:6},base:{co3:3}},kunstmest:{zuur:{h:6,no3:6},base:{nh3:6}}};
+function naStap(na){
+  if(!na)return;
+  try{naStapUit(na);}catch(e){console.warn('Beeld kon niet worden bijgewerkt',e);}
+  vernieuwStatus();
+}
+function naStapUit(na){
+  if(na.indicator){B.ind=na.indicator;B.verberg=false;}
+  if(na.onthul)B.verberg=false;
+  if(na.stof){B.stof=na.stof;vulVat(K.stof(na.stof).deeltjes);}
+  if(na.meter)B.meter=true;
+  if(na.splits){const map={hcl:['h','cl'],hno3:['h','no3'],h2so4:['h','h','so4'],hac:['h','ac']};
+    for(const p of [...box.P]){const m=map[p.type];if(!m)continue;p.type=m.at(-1);p.ring=1;for(const t of m.slice(0,-1)){const h=box.add(t,p.x+10,p.y-6);h.ring=1;}}}
+  if(na.lamp){B.lamp=true;if(geleidt())drift(true);}
+  if(na.elektrolyse){B.lamp=true;drift(true);anker('kathode',18,box.H/2);anker('anode',box.W-18,box.H/2);}
+  if(na.metaal){B.metaal=true;anker('mg',box.W/2,box.H-22);}
+  if(na.verdun){B.f*=10;const t=telling();for(const [k,n] of Object.entries(t)){let weg=Math.floor(n/2);for(const p of [...box.P]){if(weg<=0)break;if(p.type===k){box.remove(p);weg--;}}}}
+  if(na.mix){voegToe(typeof na.mix==='string'?K.stof(na.mix).deeltjes:na.mix);}
+  if(na.neerslag){const ba=box.P.filter(p=>p.type==='ba'),so=box.P.filter(p=>p.type==='so4');for(let i=0;i<Math.min(ba.length,so.length);i++){ba[i].zink=so[i].zink=true;ba[i].ring=so[i].ring=1;}}
+  if(na.titratie)B.titratie=na.titratie;
+  if(na.toepassingKlaar&&Q?.toep){const v=TOEP_VAT[Q.toep];if(v.kalk){B.kalk=true;anker('kalk',box.W/2,box.H-24);}else voegToe(v.base);}
+}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const params=new URLSearchParams(location.search);
+/* niveau: 3TL (leerjaar 3, zonder ionen en formules) of 4TL (NaSk2). Eigen onderdelen, eigen voortgang per onderdeel. */
+let NIV=['3tl','4tl'].includes(params.get('niveau'))?params.get('niveau'):lees('niveau','4tl');if(!['3tl','4tl'].includes(NIV))NIV='4tl';if(params.get('niveau'))bewaar('niveau',NIV);
+const LV=()=>NIV==='3tl'?K.LEVELS_3TL:K.LEVELS;
+const lvNr=L=>{const i=LV().indexOf(L);return i<0?L.id:i+1;};
+function zetNiveau(n){if(n===NIV)return;NIV=n;bewaar('niveau',n);R=null;Q=null;W=0;if(TAB==='uitleg')gaWalk(0,true);render();}
+const NIVSEG=()=>`<span class="nivwrap"><span class="small" aria-hidden="true">niveau</span><span class="seg nivseg" role="group" aria-label="Niveau"><button type="button" data-niv="3tl" aria-pressed="${NIV==='3tl'}">3TL</button><button type="button" data-niv="4tl" aria-pressed="${NIV==='4tl'}">4TL</button></span></span>`;
+const wireNiv=()=>document.querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>zetNiveau(b.dataset.niv));
+let TAB=['oefen','vrij','uitleg'].includes(params.get('tab'))?params.get('tab'):['oefen','vrij','uitleg'].includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
+function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
+document.querySelectorAll('nav.tabs button').forEach((b,i,all)=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=all[(i+d+all.length)%all.length];n.focus();kiesTab(n.dataset.tab);}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LV().find(l=>!PROG[l.id]?.mastered)||LV().at(-1);
+  zetBeeld({stof:'azijn',meter:true,indicator:'rodekoolsap'});caption(NIV==='3tl'?'zuur · neutraal · basisch':'H⁺ · OH⁻','Kies een onderdeel. In het beeld zie je de oplossing of de deeltjes.');
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>${NIVSEG()}</div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LV().map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':lvNr(l)}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. ${NIV==='3tl'?'Niveau 3TL: zonder ionen en formules. Reactieschema’s schrijf je in woorden. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.':'Gebruik Binas voor de indicatoren en de oplosbaarheid. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=zuren-basen">oefentoets Zuren en basen</a> in het Toetslab.'}</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));wireNiv();
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.toep=Q.beeld.toepassing||null;Q.st=K.stappenBijHulp(Q,R.support);
+  zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
+function stapHTML(s,k){
+  const klaar=k<Q.stap,actief=k===Q.stap;
+  let inv='';
+  if(s.type==='keuze')inv=`<div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  else inv=`<form class="inrow" data-f="${k}"><label class="small" for="in${k}" style="width:100%">Antwoord${s.eenheid?` in ${esc(s.eenheid)}`:''}</label>
+    <input id="in${k}" inputmode="decimal" autocomplete="off" ${!actief?'disabled':''} value="${klaar?esc(K.komma(s.goed,s.goed<10?2:1)):''}"><button class="btn" ${!actief?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}${inv}<div class="fb" id="fb${k}" aria-live="polite"></div>${actief||klaar?'':''}</section>`;
+}
+function renderVraag(){
+  const L=K.ALLE_LEVELS.find(l=>l.id===R.level);
+  const zichtbaar=Q.st.slice(0,Q.stap+1);
+  $('#left').innerHTML=`<div class="qhead"><span>${lvNr(L)}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>
+    ${zichtbaar.map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,o=+b.dataset.o,s=Q.st[k];
+    if(o===s.goed){b.classList.add('ok');stapGoed(k);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fb?.[o]||'Kijk nog eens naar de hint.')} Kies een ander antwoord.`;if(R.support!=='full'){const h=b.closest('.step').querySelector('[data-hint]');if(h)h.click();}}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const k=+f.dataset.f,s=Q.st[k],r=K.controleerGetal(s,$('#in'+k).value),fb=$('#fb'+k);
+    if(r.leeg){fb.className='fb hint';fb.textContent=r.msg;return;}
+    if(!r.ok){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(r.msg)}`;return;}
+    stapGoed(k);}));
+  const act=$('#left').querySelector('.choice:not(:disabled), form[data-f] input:not(:disabled)');
+  if(act&&Q.focus)act.focus();
+}
+function stapGoed(k){
+  const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
+  if(Q.stap<Q.st.length){renderVraag();const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML='<b>Goed!</b>';return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:`${Q.tag}: ${Q.st.at(-1).type==='keuze'?Q.st.at(-1).opties[Q.st.at(-1).goed]:K.komma(Q.st.at(-1).goed,2)+' '+Q.st.at(-1).eenheid}`});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(s.uitleg||'')}`;
+  caption(esc(Q.st.at(-1).type==='keuze'?Q.st.at(-1).opties[Q.st.at(-1).goed]:K.komma(Q.st.at(-1).goed,2)+' '+Q.st.at(-1).eenheid),'Kijk naar het beeld: zo ziet het eruit.');
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();
+}
+
+/* =====================================================================
+   VRIJ PROBEREN — de pH-tafel
+   ===================================================================== */
+const INDKEUZE=[['','geen indicator'],['rodekoolsap','rodekoolsap'],['lakmoes-blauw','blauw lakmoespapier'],['lakmoes-rood','rood lakmoespapier'],['fenolftaleine','fenolftaleïne'],['broomthymolblauw','broomthymolblauw'],['universeel','universeel indicatorpapier']];
+const VOORSPEL=[['','Wat verwacht je? (mag ook overslaan)'],['niets','Er gebeurt niets.'],['bellen','Er ontstaan gasbelletjes.'],['lamp','Het lampje brandt.'],['ph7','De pH schuift richting 7.'],['kleur','De kleur van de indicator verandert.']];
+let V=lees('vrij',{i:0,ind:'rodekoolsap',meter:true});
+function startVrij(){const s=K.ALLE[V.i]||K.ALLE[0];zetBeeld({stof:s.id,indicator:V.ind||null,meter:V.meter});B.zuurRef=s.soort==='zuur'?s:K.stof('zoutzuur');}
+function vrijStatus(){const ph=huidigePH(),t=telling(),el=$('#vtel');if(!el)return;
+  el.innerHTML=Object.entries(t).map(([k,n])=>`<tr><td><canvas data-ic="${k}" aria-hidden="true"></canvas> ${k==='h'?hLabel():esc(DEELTJES[k]?.f||k)}</td><td>${esc(DEELTJES[k]?.naam||'')}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan="3">alleen watermoleculen</td></tr>';
+  el.querySelectorAll('canvas[data-ic]').forEach(cv=>tekenIcoon(cv,cv.dataset.ic,{maat:22}));
+  const p=$('#vph');if(p)p.textContent=ph==null?'':`pH ${K.komma(ph)} · ${ph<7?'zuur':ph>7?'basisch':'neutraal'}${B.ind?` · ${INDICATOREN.find(i=>i.id===B.ind).naam}: ${kleurNaam(B.ind,ph)}`:''}`;
+  const s=K.stof(B.stof);caption(esc(groot(s.naam)),esc(`${s.notatie||s.uit}${ph!=null?` · pH ${K.komma(ph)}`:''}`));
+}
+function renderVrij(){
+  const s=K.ALLE[V.i]||K.ALLE[0];
+  const andere=K.STOFFEN.filter(x=>x.soort!=='neutraal'&&x.soort!==s.soort&&x.id!=='cola'&&x.id!=='citroensap');
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen: de pH-tafel</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een oplossing. Onderzoek hem met een indicator, de pH-meter, een lampje of een stukje metaal. Druppel er een zuur of base bij en kijk wat de deeltjes doen. Wissel rechts tussen <b>Bekerglas</b> en <b>Deeltjes</b>.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een oplossing en doe proefjes.</p>
+    <div class="pick"><div class="picklabel">Kies een oplossing <span>(${K.ALLE.length} oplossingen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige oplossing">←</button>
+        <select id="vkies" aria-label="Oplossing"><optgroup label="Bij scheikunde">${K.STOFFEN.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(groot(x.naam))}</option>`).join('')}</optgroup><optgroup label="Uit huis en keuken">${K.HUIS.map((x,j)=>{const i=K.STOFFEN.length+j;return `<option value="${i}" ${i===V.i?'selected':''}>${esc(groot(x.naam))}</option>`;}).join('')}</optgroup></select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende oplossing">→</button></div></div>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px">
+      <label class="small" style="flex:1 1 200px">Indicator<br><select id="vind">${INDKEUZE.map(([v,t])=>`<option value="${v}" ${v===(B.ind||'')?'selected':''}>${t}</option>`).join('')}</select></label>
+      <button type="button" class="chipbtn" id="vmeter" aria-pressed="${B.meter}">pH-meter</button></div>
+    <p class="fb info" id="vph" aria-live="polite"></p>
+    <label class="small" for="vpred">Voorspel eerst</label>
+    <select id="vpred">${VOORSPEL.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>
+    <div class="proefknoppen">
+      <button type="button" class="btn sec" id="vlamp">Lampje (stroom aan)</button>
+      <button type="button" class="btn sec" id="vmg">Magnesium erin</button>
+      <button type="button" class="btn sec" id="vkalk">Kalksteen erin</button>
+      <button type="button" class="btn sec" id="vverd">Verdun 10× met water</button>
+    </div>
+    ${andere.length?`<div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label class="small" style="flex:1 1 200px">Druppel erbij<br><select id="vmixkeuze">${andere.map(x=>`<option value="${x.id}">${esc(x.naam)}</option>`).join('')}</select></label><button type="button" class="btn" id="vmix">Druppel erbij</button></div>`:''}
+    <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <table class="telling"><thead><tr><th>Deeltje</th><th>Naam</th><th>Aantal</th></tr></thead><tbody id="vtel"></tbody></table>
+  </section>`;
+  const kies=i=>{V.i=i;bewaar('vrij',V);startVrij();renderVrij();};
+  $('#vkies').onchange=e=>kies(+e.target.value);
+  $('#vvor').onclick=()=>kies((V.i-1+K.ALLE.length)%K.ALLE.length);$('#vvol').onclick=()=>kies((V.i+1)%K.ALLE.length);
+  $('#vreset').onclick=()=>kies(V.i);
+  $('#vind').onchange=e=>{V.ind=e.target.value;bewaar('vrij',V);B.ind=V.ind||null;vernieuwStatus();};
+  $('#vmeter').onclick=()=>{B.meter=!B.meter;V.meter=B.meter;bewaar('vrij',V);$('#vmeter').setAttribute('aria-pressed',String(B.meter));vernieuwStatus();};
+  const meld=(uitkomst,tekst)=>{const p=$('#vpred').value,fb=$('#vfb');fb.className='fb info';
+    fb.innerHTML=tekst+(p?(uitkomst.includes(p)?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):'');$('#vpred').value='';};
+  const zuur=()=>(telling().h||0)>0;
+  $('#vlamp').onclick=()=>{const was=B.lamp;B.lamp=!B.lamp;$('#vlamp').textContent=B.lamp?'Stroom uit':'Lampje (stroom aan)';
+    legeAnkersVan(['kathode','anode']);
+    if(B.lamp){const g=geleidt();drift(g);if(g&&zuur()){anker('kathode',18,box.H/2);anker('anode',box.W-18,box.H/2);}
+      meld(g?['lamp',...(zuur()?['bellen']:[])]:['niets'],g?`<b>Het lampje brandt.</b> Er zijn vrij bewegende ionen. ${zuur()?'De H⁺-ionen gaan naar de negatieve elektrode. Daar ontstaat waterstofgas (elektrolyse).':'Positieve ionen gaan naar de −, negatieve naar de +.'}`:'<b>Het lampje brandt niet.</b> Er zijn geen vrij bewegende ionen, alleen ongeladen moleculen.');}
+    else{drift(false);$('#vfb').className='fb';$('#vfb').textContent='';}
+    vernieuwStatus();};
+  $('#vmg').onclick=()=>{if(B.metaal)return;B.metaal=true;anker('mg',box.W/2,box.H-22);
+    meld(zuur()?['bellen','ph7']:['niets'],zuur()?'<b>Er ontstaan gasbelletjes.</b> De H⁺-ionen reageren met magnesium: Mg(s) + 2 H⁺(aq) → Mg²⁺(aq) + H₂(g). Er verdwijnt H⁺, dus de pH stijgt.':'<b>Er gebeurt niets.</b> Magnesium reageert alleen met een zure oplossing.');vernieuwStatus();};
+  $('#vkalk').onclick=()=>{if(B.kalk)return;B.kalk=true;anker('kalk',box.W/2,box.H-24);
+    meld(zuur()?['bellen','ph7']:['niets'],zuur()?'<b>Er ontstaan gasbelletjes.</b> Kalksteen is een base: 2 H⁺ + CaCO₃(s) → H₂O + CO₂(g) + Ca²⁺. De belletjes zijn koolstofdioxide.':'<b>Er gebeurt niets.</b> Kalksteen reageert alleen met een zure oplossing.');vernieuwStatus();};
+  $('#vverd').onclick=()=>{const voor=huidigePH();naStap({verdun:true});const na=huidigePH();
+    meld(voor===7?['niets']:['ph7',...(B.ind&&kleurNaam(B.ind,voor)!==kleurNaam(B.ind,na)?['kleur']:[])],voor===7?'<b>De pH blijft 7.</b> Een neutrale oplossing blijft neutraal.':`<b>De pH schuift richting 7:</b> van ${K.komma(voor)} naar ${K.komma(na)}. Verdunnen maakt een zuur nooit basisch en een base nooit zuur.`);};
+  $('#vmix')?.addEventListener('click',()=>{const id=$('#vmixkeuze').value,x=K.stof(id),voor=huidigePH();
+    if(x.soort==='zuur')B.zuurRef=x;
+    const portie=Object.fromEntries(Object.entries(x.deeltjes).map(([k,n])=>[k,Math.max(1,Math.round(n/3))]));voegToe(portie);
+    setTimeout(()=>{const na=huidigePH();meld(['ph7',...(B.ind&&kleurNaam(B.ind,voor)!==kleurNaam(B.ind,na)?['kleur']:[]),...(x.id==='soda'||B.stof==='soda'?['bellen']:[])],
+      `Je druppelde ${esc(x.naam)} erbij. ${x.soort==='base'?'De base neemt H⁺-ionen op':'De H⁺-ionen reageren met de base'} (geel kringetje). pH nu: ${K.komma(na)}.`);vernieuwStatus();},minderBeweging()?0:2400);
+    if(minderBeweging())box.step(0);vernieuwStatus();});
+  vrijStatus();
+}
+function legeAnkersVan(soorten){for(const a of [...ANKERS])if(soorten.includes(a.anker)){box.remove(a);ANKERS.splice(ANKERS.indexOf(a),1);}}
+
+/* =====================================================================
+   UITLEG — stap voor stap
+   ===================================================================== */
+const WALK=[
+  {t:'1. Zuur, neutraal of basisch',p:'De <b>pH</b> zegt hoe zuur een oplossing is. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>. Hoe lager de pH, hoe zuurder.',b:{stof:'zoutzuur',meter:true,indicator:'universeel'},f:'pH < 7 · pH = 7 · pH > 7'},
+  {t:'2. Een indicator verandert van kleur',p:'Een <b>indicator</b> krijgt een andere kleur als de zuurgraad verandert. Rodekoolsap is rood in een zuur en groen in een sterke base. Proeven doe je nooit!',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn'},
+  {t:'3. Een zuur lost op in water',p:'Een zuur is een <b>moleculaire stof</b>. In water splitst het molecuul in een <b>H⁺-ion</b> en een <b>zuurrest-ion</b>. Kijk naar de gele kringetjes.',b:{vat:{hcl:6},deeltjes:true},na:{splits:true},f:'HCl(g) → H⁺(aq) + Cl⁻(aq)'},
+  {t:'4. Ionen geleiden stroom',p:'In zoutzuur bewegen de ionen vrij rond. Zet je stroom op twee elektroden, dan bewegen ze naar de plus of de min. Het lampje <b>brandt</b>.',b:{stof:'zoutzuur'},na:{lamp:true},f:'vrije ionen → stroom'},
+  {t:'5. Elektrolyse: waterstof aan de min',p:'De positieve H⁺-ionen gaan naar de <b>negatieve elektrode</b>. Daar worden twee H⁺ samen één <b>waterstofmolecuul</b>, H₂.',b:{stof:'zoutzuur',deeltjes:true},na:{elektrolyse:true},f:'2 H⁺ → H₂ aan de −'},
+  {t:'6. Etsen: zuur tast metaal aan',p:'Een zuur reageert met een <b>onedel metaal</b>, zoals magnesium, zink of ijzer. Er ontstaat waterstofgas. Metaal bewerken met een zuur heet <b>etsen</b>.',b:{stof:'zoutzuur',deeltjes:true},na:{metaal:true},f:'Mg(s) + 2 H⁺(aq) → Mg²⁺(aq) + H₂(g)'},
+  {t:'7. Een base neemt H⁺ op',p:'Een <b>base</b> is een deeltje dat H⁺ kan opnemen: <b>OH⁻</b>, <b>O²⁻</b>, <b>CO₃²⁻</b> of <b>NH₃</b>. Natronloog bevat OH⁻; ammonia bevat NH₃ (opgelost ammoniakgas).',b:{stof:'natronloog',deeltjes:true,indicator:'fenolftaleine',meter:true},f:'OH⁻ · O²⁻ · CO₃²⁻ · NH₃'},
+  {t:'8. Zuur + base: neutraliseren',p:'Druppel je natronloog bij zoutzuur, dan pakt elke OH⁻ een H⁺. Er ontstaat <b>water</b>. De oplossing wordt minder zuur, en bij precies genoeg base <b>neutraal</b>.',b:{stof:'zoutzuur',deeltjes:true,indicator:'broomthymolblauw',meter:true},na:{mix:'natronloog'},f:'H⁺(aq) + OH⁻(aq) → H₂O(l)'},
+  {t:'9. Andere basen',p:'Ammoniak neemt H⁺ op en wordt <b>NH₄⁺</b>. Carbonaat neemt <b>twee</b> H⁺ op; dan ontstaan water en <b>koolstofdioxide</b>. Zo werkt ontkalken met azijn.',b:{stof:'zoutzuur',deeltjes:true},na:{mix:'soda'},f:'2 H⁺ + CO₃²⁻ → H₂O + CO₂(g)'},
+  {t:'10. Titreren',p:'Bij een <b>titratie</b> druppel je een base uit een <b>buret</b> bij een zuur in een erlenmeyer, met een indicator. Bij de <b>kleuromslag</b> is al het zuur op. Uit het verbruik reken je de concentratie uit.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
+];
+/* Uitleg op niveau 3TL: zonder ionen en formules */
+const WALK3=[
+  {t:'1. De pH-schaal',p:'De <b>pH</b> zegt hoe zuur of basisch een oplossing is. De schaal loopt van 0 tot 14. Onder 7 is <b>zuur</b>, 7 is <b>neutraal</b> en boven 7 is <b>basisch</b>.',b:{stof:'azijn',meter:true,indicator:'universeel'},f:'0 zeer zuur · 7 neutraal · 14 zeer basisch'},
+  {t:'2. Indicatoren',p:'Een <b>indicator</b> verandert van kleur in een zure of basische oplossing. Rodekoolsap is rood in azijn. Blauw lakmoespapier wordt rood in een zuur; rood lakmoespapier wordt blauw in een base.',b:{stof:'azijn',indicator:'rodekoolsap',meter:true},f:'rodekoolsap in azijn: rood'},
+  {t:'3. Zure oplossingen',p:'Azijn, maagsap, vruchtensap en prikwater zijn zuur. Zure oplossingen zijn <b>etsend</b>: ze tasten metalen aan. Ze tasten ook <b>kalk</b> aan. Daarom ontkalk je met een zuur middel.',b:{stof:'antikalk',meter:true,indicator:'lakmoes-blauw'},f:'zuur: etsend, tast kalk aan'},
+  {t:'4. Basische oplossingen',p:'Zeepsop, ammonia, soda en gootsteenontstopper zijn basisch. Basische oplossingen voelen <b>zeepachtig</b> aan, werken <b>ontvettend</b> en zijn irriterend voor je huid.',b:{stof:'allesreiniger',meter:true,indicator:'fenolftaleine'},f:'basisch: zeepachtig, ontvettend'},
+  {t:'5. Veilig: bijtend en niet mengen',p:'Op agressieve middelen staat het symbool <b>corrosief</b> (bijtend). <b>Meng</b> schoonmaakmiddelen nooit: chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>.',b:{stof:'chloorbleek',meter:true},f:'chloorbleekmiddel + zuur → giftig chloorgas'},
+  {t:'6. Concentratie en pH',p:'Hoe agressief een oplossing is, hangt af van het opgeloste zuur of de base én van de <b>concentratie</b>. Verdun je met water, dan daalt de concentratie. De pH komt dan dichter bij 7.',b:{stof:'zoutzuur',meter:true},na:{verdun:true},f:'verdunnen → pH dichter bij 7'},
+  {t:'7. Zuur + base: neutraliseren',p:'Een zuur en een base reageren met elkaar: een <b>zuur-basereactie</b>. Voeg je precies genoeg base toe, dan wordt de oplossing <b>neutraal</b>. Fenolftaleïne kleurt dan net roze.',b:{stof:'zoutzuur',indicator:'fenolftaleine',meter:true},na:{mix:'natronloog'},f:'zoutzuur + natronloog → keukenzoutoplossing'},
+  {t:'8. Ontkalken',p:'Kalk is een base. Azijn reageert met kalkaanslag. De kalk verdwijnt en er ontstaan belletjes <b>koolstofdioxide</b>. De producten lossen op en spoelen weg.',b:{toepassing:'ontkalken'},na:{toepassingKlaar:true},f:'azijn + kalk → heldere oplossing + koolstofdioxide'},
+  {t:'9. Titreren',p:'Met een <b>titratie</b> bepaal je de concentratie. Je druppelt een base uit een buret bij een zuur met een indicator. Bij de <b>kleuromslag</b> stop je: dat is het eindpunt.',b:{titratie:'start',ind:'fenolftaleïne',medium:'zuur'},na:{titratie:'klaar'},f:'verbruik × mg per mL'},
+];
+const WL=()=>NIV==='3tl'?WALK3:WALK;
+const NIETMENGEN=`<svg class="nietmengen" viewBox="0 0 120 80" role="img" aria-label="Symbool niet mengen: twee flessen met een rode cirkel en streep ertussen"><g fill="#fff" stroke="#1d211c" stroke-width="2.5"><path d="M14 30h18v40H14zM19 20h8v10h-8z"/><path d="M88 30h18v40H88zM93 20h8v10h-8z"/></g><circle cx="60" cy="48" r="17" fill="#fff" stroke="#b3261e" stroke-width="5"/><path d="M48 60l24-24" stroke="#b3261e" stroke-width="5"/><path d="M53 48h14M60 41v14" stroke="#1d211c" stroke-width="3"/></svg>`;
+const VEILIG_FOTO=()=>`<section class="card uitleg"><h2>Labjas en bril</h2><p>Draag een gesloten labjas en een veiligheidsbril. Proef nooit. Ruik alleen als je docent het zegt, en wuif de geur dan voorzichtig naar je toe.</p>
+    <div class="mediarij"><figure><img src="../../img/veiligheid/fotos/leerling-labjas-veiligheidsbril.webp" alt="Een leerling met een gesloten labjas, een veiligheidsbril en samengebonden haar." loading="lazy" width="1280" height="853"><figcaption>Labjas dicht, veiligheidsbril op, haar vast.</figcaption></figure><div id="bruisvideo"></div></div></section>`;
+function uitleg3(){const S=K.ALLE;const rij=soort=>S.filter(s=>s.soort===soort).map(s=>`${esc(s.naam)} (${K.komma(s.pH)})`).join(', ');
+  const ind=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine'],cel=(id,ph)=>`<td><span class="kleurstip" style="background:${indicatorKleur(id,ph)}"></span>${esc(kleurNaam(id,ph))}</td>`;
+  return `<section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch. Hoe verder van 7, hoe agressiever.</p>
+    <h3>Indicatoren</h3><table class="indtab"><thead><tr><th>indicator</th><th>zuur</th><th>neutraal</th><th>basisch</th></tr></thead><tbody>${ind.map(id=>`<tr><td>${esc(INDICATOREN.find(i=>i.id===id).naam)}</td>${cel(id,2)}${cel(id,7)}${cel(id,12)}</tr>`).join('')}</tbody></table></section>
+  <section class="card uitleg"><h2>Zuur, neutraal of basisch</h2>
+    <p><b>Zuur</b> (pH onder 7): ${rij('zuur')}.</p><p><b>Neutraal</b> (pH 7): ${rij('neutraal')}.</p><p><b>Basisch</b> (pH boven 7): ${rij('base')}.</p>
+    <table><thead><tr><th>zure oplossingen</th><th>basische oplossingen</th></tr></thead><tbody><tr><td>smaken zuur</td><td>voelen zeepachtig aan</td></tr><tr><td>etsend: tasten metalen aan</td><td>ontvettend</td></tr><tr><td>tasten kalk aan (ontkalken)</td><td>irriterend voor je huid</td></tr></tbody></table></section>
+  <section class="card uitleg"><h2>Veilig werken</h2><div class="nietmengenrij">${NIETMENGEN}<p><b>Niet mengen.</b> Sommige schoonmaakmiddelen reageren met elkaar. Dan ontstaat veel warmte of een giftig gas. Chloorbleekmiddel en een zuur geven giftig <b>chloorgas</b>. Spoel een wc-reiniger met chloor door voordat iemand het toilet gebruikt: chloor reageert ook met urine.</p></div>
+    <p><b>Corrosief (bijtend):</b> tast huid, ogen en materialen aan. Gemorst? Spoel met veel water.</p></section>
+  <section class="card uitleg"><h2>Zuur-basereacties</h2><p class="formula">zuur + base → reactieproducten</p>
+    <ul><li>zoutzuur + natronloog → keukenzoutoplossing</li><li>azijn + kalk → heldere oplossing + koolstofdioxide</li><li>azijn + wespengif (basisch) → neutrale oplossing</li><li>bijengif (zuur) + ammonia → neutrale oplossing</li></ul>
+    <p><b>Neutraliseren:</b> precies zoveel base (of zuur) toevoegen dat de oplossing neutraal wordt (pH ongeveer 7). Met fenolftaleïne zie je het: de zure oplossing is kleurloos en wordt net roze.</p></section>
+  <section class="card uitleg"><h2>Titreren</h2><ol>${K.TITRATIESTAPPEN.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h3>Rekenen met een verhoudingstabel</h3><table><thead><tr><th></th><th>buretvloeistof</th><th>stof in de erlenmeyer</th></tr></thead><tbody><tr><td>gegeven</td><td>1 mL</td><td>55 mg</td></tr><tr><td>gevraagd</td><td>18,0 mL</td><td>18,0 × 55 = 990 mg</td></tr></tbody></table>
+    <p class="small">Daarna kun je de concentratie uitrekenen: mg : mL. 1 mg per mL = 1 g per L. Zelf titreren? Probeer het <a href="../titreerlab.html">Titreerlab</a>. Rekenen met g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>.</p></section>`;}
+let W=0,speel=null;
+function gaWalk(i,stil){clearTimeout(speel);W=Math.max(0,Math.min(i,WL().length-1));const w=WL()[W];zetBeeld(w.b);caption(w.f,w.t);
+  if(w.na){speel=setTimeout(()=>{naStap(w.na);},minderBeweging()?0:900);}if(!stil)renderUitleg();}
+function phBalk(){return `<div class="phbalk" aria-hidden="true">${UNIVERSEEL.map((k,i)=>`<span style="background:${k}">${i}</span>`).join('')}</div>`;}
+function indTabel(){const ids=['rodekoolsap','lakmoes-blauw','lakmoes-rood','fenolftaleine','broomthymolblauw'];
+  const cel=(id,ph)=>`<td><span class="kleurstip" style="background:${indicatorKleur(id,ph)}"></span>${esc(kleurNaam(id,ph))}</td>`;
+  return `<table class="indtab"><thead><tr><th>indicator</th><th>zuur<br><span class="small">pH 2</span></th><th>neutraal<br><span class="small">pH 7</span></th><th>basisch<br><span class="small">pH 12</span></th></tr></thead><tbody>${ids.map(id=>`<tr><td>${esc(INDICATOREN.find(i=>i.id===id).naam)}</td>${cel(id,2)}${cel(id,7)}${cel(id,12)}</tr>`).join('')}</tbody></table>
+  <p class="small">Rodekoolsap is bij pH 7 net op de grens van paars en blauw. Fenolftaleïne slaat om tussen pH 8,2 en 10. Zoek andere indicatoren op in Binas.</p>`;}
+function renderUitleg(){
+  const WALK=WL(),w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>${NIVSEG()}</div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  ${NIV==='3tl'?uitleg3()+VEILIG_FOTO():`<section class="card uitleg"><h2>De pH-schaal</h2>${phBalk()}<p class="small">Kleuren van universeel indicatorpapier. 0–6 zuur · 7 neutraal · 8–14 basisch.</p>
+    <h3>Indicatoren</h3>${indTabel()}</section>
+  <section class="card uitleg"><h2>Zuren</h2>
+    <p>Een zuur staat <b>H⁺</b> af. Alle zure oplossingen bevatten H⁺-ionen, hebben een pH onder 7, smaken zuur, geleiden stroom, kunnen geëlektrolyseerd worden (waterstof aan de −), reageren met onedele metalen en reageren met basen.</p>
+    <table><thead><tr><th>zuur</th><th>formule</th><th>komt voor in</th></tr></thead><tbody>${K.ZUURLIJST.map(z=>`<tr><td>${esc(z.naam)}</td><td>${esc(z.fl)}</td><td>${esc(z.in)}</td></tr>`).join('')}</tbody></table>
+    <h3>Oplossen in water</h3><ul>${K.ZUURLIJST.map(z=>`<li>${esc(z.opl)}</li>`).join('')}<li>koolzuurhoudend water: 2 H⁺(aq) + CO₃²⁻(aq)</li></ul>
+    <p class="small">Een oplossing van waterstofchloride heet <b>zoutzuur</b>. Verdunnen maakt een zuur minder zuur: de pH stijgt, maar komt niet boven 7.</p></section>
+  <section class="card uitleg"><h2>Basen</h2>
+    <p>Een base neemt <b>H⁺</b> op. Basische oplossingen hebben een pH boven 7, voelen zeepachtig, geleiden stroom en reageren met vet en met zuren. Hoe meer base, hoe hoger de pH.</p>
+    <table><thead><tr><th>base</th><th>formule</th><th>komt voor in</th></tr></thead><tbody>${K.BASELIJST.map(b=>`<tr><td>${esc(b.naam)}</td><td>${esc(b.f)}</td><td>${esc(b.in)}</td></tr>`).join('')}</tbody></table>
+    <h3>Triviale namen</h3>
+    <table><tbody>${K.TRIVIAAL.slice(0,3).map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${esc(t.rationeel)}</td><td>${esc(t.notatie)}</td></tr>`).join('')}</tbody></table>
+    <div class="decide"><div class="a"><b>ammoniak</b><br>het gas NH₃(g)</div><div class="b"><b>ammonia</b><br>ammoniak opgelost in water: NH₃(aq)</div></div></section>
+  <section class="card uitleg"><h2>Zuur-basereacties</h2>
+    <table><tbody>${K.BASELIJST.map(b=>`<tr><td>${esc(b.f)}</td><td>${esc(b.reactie)}</td></tr>`).join('')}</tbody></table>
+    <h3>Stappenplan</h3><ol><li>Noteer in formuletaal welke deeltjes er zijn.</li><li>Wijs het zuurdeeltje (H⁺) en het basedeeltje aan.</li><li>Noteer de zuur-basereactie (zie de tabel). Is de base een vaste stof, dan ontstaat ook het positieve ion.</li><li>Kijk in de oplosbaarheidstabel of de overgebleven ionen samen een neerslag vormen.</li></ol>
+    <h3>Toepassingen</h3><ul>${K.TOEPASSINGEN.map(t=>`<li><b>${esc(t.titel)}:</b> ${esc(t.zuur)} + ${esc(t.base)}.</li>`).join('')}</ul></section>
+  <section class="card uitleg"><h2>Titreren</h2>
+    <ol>${K.TITRATIESTAPPEN.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <h3>Rekenen (stappenplan)</h3><ol><li>Noteer het gegeven: 1 mL buretvloeistof komt overeen met … mg.</li><li>Noteer het verbruik (eindstand − beginstand).</li><li>Bereken het aantal mg: verbruik × mg per mL.</li><li>Bereken de concentratie: mg : mL in de erlenmeyer.</li><li>Reken eventueel om: mg/mL = g/L; × 100 voor mg per 100 mL.</li></ol>
+    <p class="small">Zelf titreren met een buret? Probeer het <a href="../titreerlab.html">Titreerlab</a>.</p></section>
+  <section class="card uitleg"><h2>Veilig werken</h2>
+    <img class="ghs" src="data:image/png;base64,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" alt="Gevarenpictogram bijtend (GHS05): een vloeistof die een hand en een metaal aantast.">
+    <p>Geconcentreerde zuren én basen zijn <b>bijtend</b> voor huid, ogen en slijmvliezen. Draag een labjas en een veiligheidsbril. Proef nooit. Ruik alleen als je docent het zegt, en wuif de geur dan voorzichtig naar je toe.</p>
+    <div class="mediarij">
+      <figure><img src="../../img/veiligheid/fotos/leerling-labjas-veiligheidsbril.webp" alt="Een leerling met een gesloten labjas, een veiligheidsbril en samengebonden haar." loading="lazy" width="1280" height="853"><figcaption>Labjas dicht, veiligheidsbril op, haar vast. Volg ook de aanwijzingen van je docent.</figcaption></figure>
+      <div id="bruisvideo"></div>
+    </div></section>`}`;
+  wireNiv();const ga=i=>gaWalk(i);
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
+  laadVideo();
+}
+async function laadVideo(){
+  const doel=$('#bruisvideo');if(!doel)return;
+  try{const {laadMedia,selecteerMedia,maakVideo}=await import('../../afbeeldingen/media.js');
+    const m=selecteerMedia(await laadMedia(),{id:'bruistablet-twee-buizen-8x-versneld'});
+    if(m&&$('#bruisvideo')===doel){const fig=maakVideo(m,{bijschrift:false});const c=document.createElement('figcaption');
+      c.textContent='Een bruistablet bevat een zuur (citroenzuur) en een base (natriumwaterstofcarbonaat). In water reageren ze: de belletjes zijn koolstofdioxide. 8× versneld.';fig.append(c);doel.replaceWith(fig);}}
+  catch(e){doel.remove();}
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
+
+/* ---------- start ---------- */
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

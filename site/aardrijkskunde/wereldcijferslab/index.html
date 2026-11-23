@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wereldcijferslab | Oefenlab</title>
+<meta name="description" content="Vergelijk Nederland, de EU-27 en de wereld met herleidbare cijfers, grafieken en onderzoeksopdrachten.">
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/wereldcijferslab/index.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-vak="aardrijkskunde">
+<main class="ol-wrap wrap" id="wereldcijferslab">
+  <header class="topline">
+    <div>
+      <p class="lab-context">Aardrijkskunde <span aria-hidden="true">·</span> Proefversie</p>
+      <h1 class="ol-title"><span>Wereldcijferslab</span></h1>
+      <p class="ol-lead">Bekijk, vergelijk en onderzoek cijfers over Nederland, de EU-27 en de wereld.</p>
+    </div>
+    <nav class="ol-tabs" role="tablist" aria-label="Werkvorm">
+      <button class="ol-tab" type="button" role="tab" id="tab-onderzoek" aria-controls="onderzoek" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button class="ol-tab" type="button" role="tab" id="tab-cijfers" aria-controls="cijfers" aria-selected="true">Vrij proberen</button>
+      <button class="ol-tab" type="button" role="tab" id="tab-uitleg" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <p id="laden" class="ol-card" role="status">De gegevens worden geladen…</p>
+  <noscript><p>Schakel JavaScript in om de cijfers en opdrachten te gebruiken.</p></noscript>
+
+  <section id="cijfers" class="workspace" role="tabpanel" aria-labelledby="tab-cijfers" tabindex="0" hidden>
+    <div class="ol-card area-panel">
+      <div class="area-toolbar">
+        <div>
+          <span class="ol-label" id="area-label">Kies een gebied</span>
+          <div id="gebieden" class="ol-seg" role="group" aria-labelledby="area-label"></div>
+        </div>
+        <div class="ol-row">
+          <button id="pauze" type="button" class="ol-btn-ghost">Tellers pauzeren</button>
+          <a class="action-link" href="#vergelijken">Vergelijk gebieden <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div id="uitgelicht" class="feature"></div>
+    </div>
+
+    <section class="indicator-section" aria-labelledby="indicator-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="indicator-title">Statistieken</h2>
+          <p class="ol-muted" id="indicator-scope"></p>
+        </div>
+        <details class="info-question">
+          <summary aria-label="Hulp bij de tellers">?</summary>
+          <p>Open een teller met de plusknop. Je vindt daar de bron, de meetperiode en waar mogelijk een grafiek. Kies bij een aantal grafieken tussen een totaal en een maat per inwoner.</p>
+        </details>
+      </div>
+      <div id="categorieen" class="ol-seg category-buttons" role="group" aria-label="Categorie"></div>
+      <section id="bevolkingsmonitor" class="ol-card" aria-labelledby="monitor-title" hidden></section>
+      <div id="indicatoren" class="indicator-grid"></div>
+    </section>
+
+    <section id="vergelijken" class="ol-card comparison-section" aria-labelledby="comparison-title">
+      <div>
+        <h2 id="comparison-title" tabindex="-1">Vergelijk gebieden</h2>
+        <p class="ol-muted">Kies één indicator en één gezamenlijk meetjaar.</p>
+      </div>
+      <div id="vergelijking"></div>
+    </section>
+  </section>
+
+  <section id="onderzoek" role="tabpanel" aria-labelledby="tab-onderzoek" tabindex="0" hidden>
+    <div class="ol-card research">
+      <h2>Onderzoek de cijfers</h2>
+      <p class="ol-muted">Lees grafieken, reken met broncijfers en beoordeel wat je uit een cijfer kunt afleiden.</p>
+      <div id="opdrachten"></div>
+    </div>
+  </section>
+
+  <section id="uitleg" class="workspace" role="tabpanel" aria-labelledby="tab-uitleg" tabindex="0" hidden>
+    <article class="ol-card ol-text">
+      <h2>Zo lees je de cijfers</h2>
+      <ol class="ol-steps">
+        <li><strong>Kies een gebied.</strong> De EU-27 bestaat uit 27 lidstaten. Nederland zit ook in het EU-totaal en het wereldtotaal.</li>
+        <li><strong>Lees het jaar en de eenheid.</strong> De bevolking medio 2025 is een stand. Geboorten in 2025 vormen samen een jaarstroom.</li>
+        <li><strong>Controleer het soort cijfer.</strong> Een broncijfer blijft staan. Een berekende teller verdeelt een jaartotaal over de verstreken tijd. Een simulatie rekent met aannames die jij kiest.</li>
+        <li><strong>Gebruik een passende vergelijking.</strong> Deel bijvoorbeeld uitstoot door het aantal inwoners. Zet alleen waarden uit dezelfde periode en met dezelfde definitie naast elkaar.</li>
+      </ol>
+    </article>
+
+    <article class="ol-card ol-text" id="bevolkingsmodel">
+      <h2 tabindex="-1">Onderzoek hoe de bevolking verandert</h2>
+      <p><strong>Simulatie · fictief scenario.</strong> Pas de stromen aan en bereken de eindstand na één jaar.</p>
+      <form id="model-form">
+        <div class="fields model-fields">
+          <label class="field">Beginstand <input class="ol-input" type="number" name="start" min="0" max="1000000000" step="1" value="10000" required></label>
+          <label class="field">Geboorten <input class="ol-input" type="number" name="births" min="0" max="1000000000" step="1" value="110" required></label>
+          <label class="field">Sterfgevallen <input class="ol-input" type="number" name="deaths" min="0" max="1000000000" step="1" value="90" required></label>
+          <label class="field">Immigranten <input class="ol-input" type="number" name="immigration" min="0" max="1000000000" step="1" value="120" required></label>
+          <label class="field">Emigranten <input class="ol-input" type="number" name="emigration" min="0" max="1000000000" step="1" value="80" required></label>
+        </div>
+        <button class="ol-btn" type="submit">Bereken eindstand</button>
+      </form>
+      <p id="model-result" class="model-result" role="status"></p>
+    </article>
+  </section>
+
+  <details class="ol-card teacher">
+    <summary>Voor de docent</summary>
+    <p>Laat leerlingen bij een bewering het gebied, de periode, de eenheid en de bron opschrijven. De onderzoeksopdrachten zijn beschikbaar voor vmbo-TL en havo/vwo.</p>
+    <p>De rekenklok gebruikt kalenderjaren in UTC. Alleen recente jaartotalen (maximaal drie jaar oud) dienen als basis voor de demografische schattingen. De schattingen lopen gelijkmatig door het jaar. Elk informatiepaneel bevat de methode, de bron en de beperkingen.</p>
+    <p id="bronversie"></p>
+  </details>
+</main>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

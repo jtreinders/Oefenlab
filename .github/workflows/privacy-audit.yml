@@ -1,0 +1,42 @@
+name: Privacy broncode-audit
+# Alleen lezen: geen deploy en geen publicatie van ruwe codefragmenten.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'controles/privacy/**'
+      - 'site/disclaimer.html'
+      - 'site/index.html'
+      - 'site/homepage.js'
+      - '.github/scripts/sftp_publiceer_site.py'
+      - '.github/workflows/privacy-audit.yml'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regressietest privacyscanner
+        run: python3 controles/privacy/inventariseer.test.py
+      - name: Controleer privacytekst en footerverwijzingen
+        run: python3 controles/privacy/publicatiepagina.test.py
+      - name: Controleer release-identificatie
+        run: python3 controles/privacy/release-identificatie.test.py
+      - name: Inventariseer volledige site checkout
+        run: |
+          python3 controles/privacy/inventariseer.py > "$RUNNER_TEMP/privacy-inventaris.json"
+          python3 - "$RUNNER_TEMP/privacy-inventaris.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          rapport = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          aantallen = rapport['aantallen']
+          with open(Path(__import__('os').environ['GITHUB_STEP_SUMMARY']), 'a', encoding='utf-8') as out:
+              out.write('## Privacy broncode-audit\n\n')
+              out.write('Statische trefwoorden in actuele checkout; geen browser- of hostingbewijs.\n\n')
+              out.write('| Categorie | Trefferaantal |\n| --- | ---: |\n')
+              for categorie, aantal in sorted(aantallen.items()):
+                  out.write(f'| {categorie} | {aantal} |\n')
+              out.write('\nRuwe broncodefragmenten worden niet gepubliceerd als artifact.\n')
+          print('Privacy-audit voltooid; aantallen in job summary.')
+          PY

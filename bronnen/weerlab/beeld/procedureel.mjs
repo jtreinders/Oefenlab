@@ -58,6 +58,7 @@ export function maakHoogteveld(spec) {
  */
 export function tekenHoogteveld(c, veld, opt) {
   const img = c.getImageData(0, 0, W, H), px = img.data, {rijen, ds, y, z} = veld;
+  let kl2 = null;
   const [lx, ld, sterkte = .9, minimum = .34] = opt.licht || [.9, .6], nev = opt.nevel, ns = opt.nevelSterkte ?? .7, korrel = opt.korrel ?? 10, tot = opt.tot ?? veld.voor + 2;
   for (let r = 0; r < rijen; r++) {
     const d = ds[r], r2 = Math.min(rijen - 1, r + 1), haze = ns * (1 - d) ** 2.2;
@@ -67,13 +68,23 @@ export function tekenHoogteveld(c, veld, opt) {
       const xa = x > 1 ? x - 2 : x, xb = x < W - 2 ? x + 2 : x;
       const dzx = (z[r * W + xb] - z[r * W + xa]) / (xb - xa), dzd = (z[r2 * W + x] - z[i]) * (rijen / 80);
       const helling = Math.hypot(dzx, dzd), licht = klem(.66 - lx * dzx * sterkte - ld * dzd * .35 * sterkte, minimum, 1.14); // ld > 0: licht van voren
+      const ya = Math.max(0, Math.floor(y0)), yb = Math.min(H, Math.ceil(y1)), lang = yb - ya > 3 && opt.wandInterpolatie;
       let kl = opt.kleur(z[i], helling, x, d, hash2(x, r));
       kl = [kl[0] * licht, kl[1] * licht, kl[2] * licht];
       if (nev) kl = meng(kl, nev, haze);
-      const ya = Math.max(0, Math.floor(y0)), yb = Math.min(H, Math.ceil(y1));
       for (let yy = ya; yy < yb; yy++) {
+        // Steile wand: één rij beslaat veel pixels. Interpoleer de hoogte per pixel, zodat lagen in de
+        // wand horizontaal doorlopen in plaats van per rij te verspringen (zigzag).
+        let k = kl;
+        if (lang && (yy - ya) % 2 === 0) {
+          const zp = z[i] + (z[r2 * W + x] - z[i]) * ((yy - y0) / (y1 - y0));
+          k = opt.kleur(zp, helling, x, d, hash2(x, r));
+          k = [k[0] * licht, k[1] * licht, k[2] * licht];
+          if (nev) k = meng(k, nev, haze);
+          kl2 = k;
+        } else if (lang) k = kl2;
         const g = (hash2(x * 3 + yy, yy * 7 - x) - .5) * korrel, o = (yy * W + x) * 4;
-        px[o] = kl[0] + g; px[o + 1] = kl[1] + g; px[o + 2] = kl[2] + g; px[o + 3] = 255;
+        px[o] = k[0] + g; px[o + 1] = k[1] + g; px[o + 2] = k[2] + g; px[o + 3] = 255;
       }
     }
   }

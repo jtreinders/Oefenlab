@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistieklab</title>
+<meta name="description" content="Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken gemiddelde, mediaan en modus.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<style>
+/* Alleen opmaak die bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.d-titel{font-size:19px;font-weight:700;fill:var(--ink)}
+.d-as{font-size:14px;fill:var(--muted)}
+.d-cat{font-size:15px;fill:var(--ink)}
+.d-waarde{font-size:15px;font-weight:700;fill:var(--ink)}
+.d-grid{stroke:var(--line);stroke-width:1}
+.d-as-lijn{stroke:var(--ink);stroke-width:2}
+.d-staaf{fill:var(--wash);stroke:var(--green);stroke-width:2}
+.d-staaf.leeg{fill:none;stroke-dasharray:5 5}
+.d-lijn{fill:none;stroke:var(--green);stroke-width:3;stroke-linejoin:round}
+.d-punt{fill:var(--green);stroke:#fff;stroke-width:2}
+.d-ref{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 6}
+.d-reftxt{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.d-sector{stroke:var(--ink);stroke-width:1.5}
+.d-stxt{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.d-kaart{fill:#fff;stroke:var(--line);stroke-width:2}
+.d-kaart.aan{fill:var(--wash);stroke:var(--green);stroke-width:3}
+.d-kaarttxt{font-size:22px;font-weight:700;fill:var(--ink)}
+.d-tab{font-size:17px;fill:var(--ink)}
+.d-tabkop{font-size:15px;font-weight:700;fill:var(--ink)}
+.d-turf{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.d-pop{fill:var(--green)}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2.6em}
+.ptab{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums;max-width:100%}
+.ptab th,.ptab td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.ptab th{background:var(--wash)}
+.ptabwrap{overflow-x:auto;max-width:100%}
+.data{display:grid;gap:6px;margin:8px 0}
+.data label{display:flex;align-items:center;gap:8px}
+.data label span{flex:1 1 6em}
+.data input{width:5.5em;min-height:44px;font-size:1.05rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px}
+.som{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Statistieklab <small>diagrammen, gemiddelde, mediaan en modus</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het diagram">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen in het <a href="procentenlab/index.html">Procentenlab</a>.</p>
+    <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
+    <p>Afronden: percentages op één decimaal, hoeken op hele graden, een gemiddelde op één decimaal. Een sector telt goed als hij tot 2° naast de juiste hoek ligt. Alle getallen en situaties zijn verzonnen.</p>
+    <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen. Het steelbladdiagram is kort en voor iedereen open.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='statistieklab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>String(Math.round(n*100)/100).replace('.',',').replace('-','−');
+const r1=x=>Math.round(x*10)/10;
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const som=a=>a.reduce((s,x)=>s+x,0);
+const gemid=a=>som(a)/a.length;
+const opVolgorde=a=>a.slice().sort((x,y)=>x-y);
+function mediaan(a){const s=opVolgorde(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;}
+function modi(a){const t={};a.forEach(x=>t[x]=(t[x]||0)+1);const m=Math.max(...Object.values(t));return m<2?[]:Object.keys(t).filter(k=>t[k]===m).map(Number).sort((x,y)=>x-y);}
+const lijst=a=>a.map(nl).join(', ');
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+function toon(sc){svg.setAttribute('viewBox',sc.vb||'0 0 600 420');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Diagram');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const VW=600,VH=420,PL=74,PR=26,PT=50,PB=70,PW=VW-PL-PR,PH=VH-PT-PB;
+const f1=v=>typeof v==='number'?+v.toFixed(1):v;
+const tx=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+const yv=(v,max)=>PT+PH-v/max*PH;
+// Een mooie schaal: stap en maximum voor de verticale as.
+function schaal(max){const stappen=[1,2,5,10,20,25,50,100,200,250,500,1000];const s=stappen.find(s=>max/s<=8)||1000;return {stap:s,ymax:Math.max(s,Math.ceil(max/s)*s)};}
+function assen({ymax,stap,ylab,xlab,titel}){
+  let o=titel?tx(VW/2,28,titel,'d-titel'):'';
+  for(let v=0;v<=ymax+1e-9;v+=stap){const y=yv(v,ymax);o+=`<line class="d-grid" x1="${PL}" y1="${y}" x2="${PL+PW}" y2="${y}"/>`+tx(PL-8,y+5,nl(v),'d-as','end');}
+  o+=`<line class="d-as-lijn" x1="${PL}" y1="${PT-8}" x2="${PL}" y2="${PT+PH}"/><line class="d-as-lijn" x1="${PL}" y1="${PT+PH}" x2="${PL+PW+8}" y2="${PT+PH}"/>`;
+  if(ylab)o+=`<text class="d-as" text-anchor="middle" transform="translate(20 ${PT+PH/2}) rotate(-90)">${esc(ylab)}</text>`;
+  if(xlab)o+=tx(PL+PW,VH-12,xlab,'d-as','end');
+  return o;
+}
+// Hulplijnen (gemiddelde, mediaan). Het eerste label staat rechts, het tweede links, zodat ze niet overlappen.
+function refLijnen(d){let o='';(d.ref||[]).forEach((r,k)=>{const y=yv(r.v,d.ymax);o+=`<line class="d-ref" x1="${PL}" y1="${y}" x2="${PL+PW}" y2="${y}"/>`+(k?tx(PL+6,y+18,`${r.naam} ${nl(r1(r.v))}`,'d-reftxt','start'):tx(PL+PW-4,y-7,`${r.naam} ${nl(r1(r.v))}`,'d-reftxt','end'));});return o;}
+const greep=(i,x,y,naam,v,max)=>`<circle class="handle" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" tabindex="0" role="slider" aria-label="${esc(naam)}" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="${max}"/>`;
+// Staafdiagram of histogram (histo: staven tegen elkaar). teken: grepen bovenop de staven.
+function dStaaf(d){
+  let o=assen(d);const n=d.cats.length,slot=PW/n,bw=d.histo?slot:slot*.56;
+  d.cats.forEach((c,i)=>{const v=d.vals[i]??0,x=PL+i*slot+(slot-bw)/2,y=yv(v,d.ymax);
+    o+=`<rect class="d-staaf${d.teken&&!v?' leeg':''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(PT+PH-y).toFixed(1)}"/>`;
+    o+=tx(PL+i*slot+slot/2,PT+PH+24,c,'d-cat');
+    if(d.labels)o+=tx(x+bw/2,y-(d.teken?20:9),nl(v),'d-waarde');
+    if(d.teken)o+=greep(i,x+bw/2,y,c,v,d.ymax);});
+  return {svg:o+refLijnen(d),alt:(d.histo?'Histogram':'Staafdiagram')+(d.titel?': '+d.titel:'')+'. '+d.cats.map((c,i)=>c+' '+nl(d.vals[i]??0)).join(', ')};
+}
+// Lijndiagram.
+function dLijn(d){
+  let o=assen(d);const n=d.cats.length,slot=PW/n,px=i=>PL+i*slot+slot/2;
+  d.cats.forEach((c,i)=>o+=tx(px(i),PT+PH+24,c,'d-cat'));
+  const pts=d.cats.map((c,i)=>d.vals[i]==null?null:[px(i),yv(d.vals[i],d.ymax)]);
+  const heel=pts.every(p=>p);
+  if(heel&&!d.alleenPunten)o+=`<polyline class="d-lijn" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+  pts.forEach((p,i)=>{if(!p)return;if(d.teken)o+=greep(i,p[0],p[1],d.cats[i],d.vals[i],d.ymax);else o+=`<circle class="d-punt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6"/>`;
+    if(d.labels)o+=tx(p[0],p[1]-(d.teken?20:14),nl(d.vals[i]),'d-waarde');});
+  return {svg:o+refLijnen(d),alt:'Lijndiagram'+(d.titel?': '+d.titel:'')+'. '+d.cats.map((c,i)=>c+' '+nl(d.vals[i]??0)).join(', ')};
+}
+// Cirkeldiagram: hoeken in graden, met de klok mee vanaf boven.
+const KLEUR=['#bfdbfe','#fde68a','#bbf7d0','#fecaca','#ddd6fe','#fed7aa','#a5f3fc'];
+const CX=200,CY=235,CR=150;
+const opCirkel=(g,r=CR)=>[CX+r*Math.sin(g*Math.PI/180),CY-r*Math.cos(g*Math.PI/180)];
+function dCirkel(d){
+  let o=d.titel?tx(VW/2,28,d.titel,'d-titel'):'',cum=0;
+  if(d.ondertitel)o+=tx(VW/2,48,d.ondertitel,'d-as');
+  if(!d.hoeken){o+=`<circle cx="${CX}" cy="${CY}" r="${CR}" fill="#fff" stroke="var(--ink)" stroke-width="2"/>`;}
+  else d.hoeken.forEach((h,i)=>{const a=opCirkel(cum),b=opCirkel(cum+h),groot=h>180?1:0;
+    o+=h>=359.9?`<circle class="d-sector" cx="${CX}" cy="${CY}" r="${CR}" fill="${KLEUR[i%7]}"/>`:`<path class="d-sector" fill="${KLEUR[i%7]}" d="M${CX} ${CY} L${a[0].toFixed(1)} ${a[1].toFixed(1)} A${CR} ${CR} 0 ${groot} 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)} Z"/>`;
+    if(d.pct&&h>=14){const m=opCirkel(cum+h/2,CR*.62);o+=tx(m[0],m[1]+5,nl(d.pct[i])+'%','d-stxt');}
+    cum+=h;});
+  // legenda: naam en kleur, met een getal zodat kleur nooit de enige aanwijzing is
+  d.cats.forEach((c,i)=>{const y=110+i*34;o+=`<rect x="400" y="${y-16}" width="22" height="22" fill="${KLEUR[i%7]}" stroke="var(--ink)"/>`+tx(430,y,c+(d.legendaExtra?d.legendaExtra[i]:''),'d-cat','start');});
+  if(d.teken){let c=0;for(let i=0;i<d.hoeken.length-1;i++){c+=d.hoeken[i];const p=opCirkel(c);o+=greep(i,p[0],p[1],'grens na '+d.cats[i],c,360);}
+    const p0=opCirkel(0);o+=`<line x1="${CX}" y1="${CY}" x2="${p0[0]}" y2="${p0[1]}" stroke="var(--ink)" stroke-width="3"/>`;}
+  return {svg:o,alt:'Cirkeldiagram'+(d.titel?': '+d.titel:'')+'. '+d.cats.map((c,i)=>c+(d.pct?' '+nl(d.pct[i])+'%':'')).join(', ')};
+}
+// Beelddiagram: poppetjes per rij, met een legenda. Een half poppetje is de helft waard.
+function pop(x,y,s=1){return `<g transform="translate(${x.toFixed(1)} ${y}) scale(${s})"><circle class="d-pop" cx="12" cy="6" r="6"/><path class="d-pop" d="M3 30 L3 18 Q3 13 8 13 L16 13 Q21 13 21 18 L21 30 Z"/></g>`;}
+function dBeeld(d){
+  let o=d.titel?tx(VW/2,28,d.titel,'d-titel'):'';const rh=Math.min(52,300/d.cats.length);
+  d.cats.forEach((c,i)=>{const y=60+i*rh,n=d.vals[i]/d.per;o+=tx(110,y+22,c,'d-cat','end')+`<line class="d-grid" x1="120" y1="${y-6}" x2="580" y2="${y-6}"/>`;
+    for(let k=0;k<Math.floor(n+1e-9);k++)o+=pop(130+k*30,y);
+    if(n-Math.floor(n+1e-9)>.25)o+=`<svg x="${130+Math.floor(n)*30}" y="${y}" width="12" height="32" overflow="hidden">${pop(0,0)}</svg>`;});
+  const ly=60+d.cats.length*rh+10;
+  o+=`<line class="d-grid" x1="120" y1="${ly-16}" x2="580" y2="${ly-16}"/>`+pop(130,ly)+tx(162,ly+22,`= ${nl(d.per)} ${d.eenheid}`,'d-cat','start');
+  return {svg:o,alt:`Beelddiagram${d.titel?': '+d.titel:''}. Eén poppetje is ${d.per} ${d.eenheid}.`};
+}
+// Steelbladdiagram.
+function dSteelblad(d){
+  let o=d.titel?tx(VW/2,30,d.titel,'d-titel'):'';const x0=150,y0=80,rh=40;
+  d.stammen.forEach((st,i)=>{const y=y0+i*rh;o+=tx(x0-20,y+24,String(st),'d-kaarttxt','end');d.bladen[i].forEach((b,k)=>o+=tx(x0+22+k*28,y+24,String(b),'d-kaarttxt','start'));});
+  const yb=y0+d.stammen.length*rh+8;
+  o+=`<line class="d-as-lijn" x1="${x0}" y1="${y0}" x2="${x0}" y2="${yb}"/><line class="d-as-lijn" x1="${x0-70}" y1="${y0}" x2="${x0+380}" y2="${y0}"/><line class="d-as-lijn" x1="${x0-70}" y1="${yb}" x2="${x0+380}" y2="${yb}"/>`;
+  o+=tx(x0-12,yb+26,d.stamNaam||'tientallen','d-as','end')+tx(x0+14,yb+26,d.bladNaam||'eenheden','d-as','start');
+  if(d.voorbeeld)o+=tx(x0,yb+60,d.voorbeeld,'d-cat','start');
+  return {svg:o,alt:'Steelbladdiagram'+(d.titel?': '+d.titel:'')};
+}
+// Getallen als kaartjes, bijvoorbeeld voor gemiddelde en mediaan. aan: indexen die oplichten.
+function dKaartjes(d){
+  let o=d.titel?tx(VW/2,30,d.titel,'d-titel'):'';const n=d.getallen.length,per=Math.min(n,7),rijen=Math.ceil(n/per),w=66,h=58,gap=10,x0=(VW-(per*w+(per-1)*gap))/2;
+  d.getallen.forEach((g,i)=>{const r=Math.floor(i/per),k=i%per,x=x0+k*(w+gap),y=70+r*(h+24);
+    o+=`<rect class="d-kaart${(d.aan||[]).includes(i)?' aan':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`+tx(x+w/2,y+38,nl(g),'d-kaarttxt');
+    if(d.plaats)o+=tx(x+w/2,y+h+18,String(i+1),'d-as');});
+  if(d.onder)o+=tx(VW/2,70+rijen*(h+24)+30,d.onder,'d-titel');
+  return {svg:o,alt:(d.titel||'Getallen')+': '+lijst(d.getallen)};
+}
+// Een tabel als beeld (frequentietabel, cijfers met weging).
+function dTabel(d){
+  const k=d.kop.length,cw=Math.min(170,540/k),x0=(VW-k*cw)/2,rh=36;let o=d.titel?tx(VW/2,30,d.titel,'d-titel'):'';
+  const rijen=[d.kop,...d.rijen];
+  rijen.forEach((r,i)=>{const y=56+i*rh;r.forEach((c,j)=>{o+=`<rect x="${x0+j*cw}" y="${y}" width="${cw}" height="${rh}" fill="${i===0?'var(--wash)':'#fff'}" stroke="var(--line)"/>`+tx(x0+j*cw+cw/2,y+24,String(c),i===0?'d-tabkop':'d-tab');});});
+  return {svg:o,alt:(d.titel||'Tabel')+'. '+rijen.map(r=>r.join(' ')).join('; ')};
+}
+// Turflijst.
+function turf(x,y,n){let o='';for(let g=0;g<Math.ceil(n/5);g++){const m=Math.min(5,n-g*5),gx=x+g*48;for(let k=0;k<Math.min(4,m);k++)o+=`<line class="d-turf" x1="${gx+k*9}" y1="${y}" x2="${gx+k*9}" y2="${y+26}"/>`;if(m===5)o+=`<line class="d-turf" x1="${gx-5}" y1="${y+20}" x2="${gx+32}" y2="${y+6}"/>`;}return o;}
+function dTurf(d){
+  let o=d.titel?tx(VW/2,30,d.titel,'d-titel'):'';const rh=Math.min(50,320/d.cats.length);
+  d.cats.forEach((c,i)=>{const y=60+i*rh;o+=tx(130,y+21,c,'d-cat','end')+`<line class="d-grid" x1="140" y1="${y+rh-8}" x2="580" y2="${y+rh-8}"/>`+turf(156,y,d.freq[i]);
+    if(d.toon)o+=tx(570,y+21,String(d.freq[i]),'d-waarde','end');});
+  return {svg:o,alt:(d.titel||'Turflijst')+'. '+d.cats.join(', ')};
+}
+
+/* ---------- tekenen: slepen of pijltjes ---------- */
+// TK: {soort:'staaf'|'lijn'|'cirkel', max, eenheid, n, vals, teken: functie die het beeld opnieuw maakt}
+let TK=null,sleepI=null;
+function tekenNaar(i,v){
+  if(TK.soort==='cirkel'){const c=TK.vals,lo=(i?c[i-1]:0)+1,hi=(i<c.length-1?c[i+1]:360)-1;c[i]=klem(Math.round(v),lo,hi);}
+  else TK.vals[i]=klem(Math.round(v/TK.eenheid)*TK.eenheid,0,TK.max);
+  TK.teken();const h=svg.querySelector(`.handle[data-i="${i}"]`);if(h&&document.activeElement!==h&&sleepI==null)h.focus();
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m)return null;return [(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d];}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepI=+h.dataset.i;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepI==null||!TK)return;const p=puntIn(e);if(!p)return;
+  if(TK.soort==='cirkel'){let g=Math.atan2(p[0]-CX,-(p[1]-CY))*180/Math.PI;if(g<0)g+=360;tekenNaar(sleepI,g);}
+  else tekenNaar(sleepI,(PT+PH-p[1])/PH*TK.max);});
+const los=()=>{sleepI=null;};svg.addEventListener('pointerup',los);svg.addEventListener('pointercancel',los);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
+  const i=+h.dataset.i,stap=(TK.soort==='cirkel'?1:TK.eenheid)*(e.shiftKey?10:1);tekenNaar(i,TK.vals[i]+d*stap);
+  svg.querySelector(`.handle[data-i="${i}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- situaties (verzonnen) ---------- */
+const DAGEN=['ma','di','wo','do','vr'],WEEK=['ma','di','wo','do','vr','za','zo'];
+const STAAF=[
+  {titel:'Vervoer naar school',cats:['fiets','bus','auto','lopend','scooter'],ylab:'aantal leerlingen',eenheid:'leerlingen'},
+  {titel:'Favoriete sport',cats:['voetbal','hockey','tennis','zwemmen','dansen'],ylab:'aantal leerlingen',eenheid:'leerlingen'},
+  {titel:'Verkochte ijsjes',cats:['vanille','aardbei','chocola','citroen','mango'],ylab:'aantal ijsjes',eenheid:'ijsjes'},
+  {titel:'Uitgeleende boeken',cats:DAGEN,ylab:'aantal boeken',eenheid:'boeken'},
+  {titel:'Bezoekers van het zwembad',cats:WEEK,ylab:'aantal bezoekers',eenheid:'bezoekers'}];
+const LIJN=[
+  {titel:'Temperatuur in de middag',cats:WEEK,ylab:'temperatuur (°C)',eenheid:'°C',lo:4,hi:24},
+  {titel:'Lengte van een zonnebloem',cats:['week 1','week 2','week 3','week 4','week 5','week 6'],ylab:'lengte (cm)',eenheid:'cm',lo:5,hi:90,stijgend:true},
+  {titel:'Bezoekers van de website',cats:['jan','feb','mrt','apr','mei','jun'],ylab:'aantal bezoekers',eenheid:'bezoekers',lo:20,hi:180}];
+const CIRKEL=[
+  {titel:'Vervoer naar school',cats:['fiets','bus','auto','lopend'],wie:'leerlingen'},
+  {titel:'Bezoekers van de bibliotheek',cats:['di','wo','do','vr','za'],wie:'bezoekers'},
+  {titel:'Keuzevak van klas 2',cats:['muziek','tekenen','drama','sport'],wie:'leerlingen'},
+  {titel:'Verkochte broodjes',cats:['kaas','ham','tonijn','ei','gezond'],wie:'broodjes'}];
+const tabelLiggend=(rijen)=>`<div class="ptabwrap"><table class="ptab"><tbody>${rijen.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+/* ---------- Oefenen: de vragen ---------- */
+// Een tekenstap: s.tk = {soort, max, eenheid, start, doel, namen}, s.beeld(vals) maakt het beeld.
+function tekenStap(t,hint,tk,beeld,uit,tol=0){return {t,type:'teken',hint,tk,beeld,uit,tol};}
+function schaalKeuze(ymax,stap,max){
+  const klein={2:1,5:2,10:5,20:10,25:10,50:20,100:50}[stap]||null,groot=stap*4;
+  const o=[{t:`stappen van ${nl(stap)}, van 0 tot ${nl(ymax)}`,ok:true}];
+  if(klein&&max>klein*8)o.push({t:`stappen van ${nl(klein)}, van 0 tot ${nl(klein*8)}`,f:`Dan past de hoogste waarde (${nl(max)}) niet op de as.`});
+  if(ymax/groot<=2.5)o.push({t:`stappen van ${nl(groot)}, van 0 tot ${nl(groot*Math.ceil(ymax/groot))}`,f:'Dan zijn er te weinig lijnen. Je kunt de waarden niet goed aflezen.'});
+  o.push({t:`stappen van ${nl(stap)}, van ${nl(stap*2)} tot ${nl(ymax+stap*2)}`,f:'Een as begint bij 0. Anders lijken de verschillen groter dan ze zijn.'});
+  return {t:'Kies de verdeling van de verticale as',tussen:true,type:'keuze',hint:'De hoogste waarde moet passen. Neem gelijke stappen en begin bij 0.',opts:hussel(o)};
+}
+function vAflezen(){
+  const soort=kies(['beeld','staaf','staaf','lijn','cirkel']);
+  if(soort==='beeld'){const c=kies(STAAF.slice(0,3)),per=kies([2,4,10,20,50]),cats=c.cats.slice(0,rnd(4,5)),vals=cats.map(()=>rnd(1,12)*per/2);
+    const i=rnd(0,cats.length-1),d={titel:c.titel,cats,vals,per,eenheid:c.eenheid};
+    return {tag:'beelddiagram',ask:'Bekijk het beelddiagram.',big:`Hoeveel ${c.eenheid} zijn er bij ${cats[i]}?`,cap:['Beelddiagram','Kijk eerst naar de legenda: wat is één poppetje waard?'],
+      scene:()=>dBeeld(d),
+      steps:[{t:'Lees de legenda',tussen:true,type:'getal',hint:'Onder het diagram staat wat één poppetje betekent.',velden:[{l:'één poppetje',a:per,e:c.eenheid}],tip:'Kijk naar de regel onder het diagram.',uit:`één poppetje = ${per} ${c.eenheid}`},
+        {t:'Lees af',type:'getal',hint:`Tel de poppetjes bij ${cats[i]}. Een half poppetje is de helft waard.`,velden:[{l:cats[i],a:vals[i],e:c.eenheid}],
+          diag:[[vals[i]/per,`Je hebt de poppetjes geteld. Eén poppetje is ${per} ${c.eenheid}.`],[Math.ceil(vals[i]/per)*per,'Het laatste poppetje is maar half. Dat is de helft waard.']],
+          tip:`Tel de poppetjes en doe keer ${per}.`,uit:`${nl(vals[i]/per)} × ${per} = ${nl(vals[i])} ${c.eenheid}`}],
+      res:`Beelddiagram: ${cats[i]} = ${nl(vals[i])} ${c.eenheid}`};}
+  if(soort==='staaf'||soort==='lijn'){const c=soort==='staaf'?kies(STAAF):kies(LIJN),cats=c.cats;
+    const {stap,ymax}=schaal(soort==='staaf'?rnd(12,90):c.hi),h=stap>=10?stap/2:stap;
+    const vals=cats.map(()=>soort==='lijn'?klem(Math.round(rnd(c.lo||0,c.hi)/h)*h,0,ymax):rnd(1,Math.floor(ymax/h))*h);
+    if(c.stijgend)vals.sort((a,b)=>a-b);
+    const d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab},sc=()=>soort==='staaf'?dStaaf(d):dLijn(d);
+    const i=rnd(0,cats.length-1);let j=(i+rnd(1,cats.length-1))%cats.length;if(vals[j]===vals[i])vals[j]+=vals[j]+h<=ymax?h:-h;if(vals[j]<0)vals[j]=h*2;
+    if(Math.random()<.5)return {tag:soort==='staaf'?'staafdiagram':'lijndiagram',ask:`Bekijk het ${soort==='staaf'?'staafdiagram':'lijndiagram'}.`,big:`Hoeveel is het bij ${cats[i]}?`,cap:[c.titel,`Eén lijn op de as is ${nl(stap)}.`],scene:sc,
+      steps:[{t:'Wat is één stap op de as?',tussen:true,type:'getal',hint:'Kijk naar de getallen langs de verticale as.',velden:[{l:'één stap',a:stap,e:''}],tip:'Trek twee getallen naast elkaar van elkaar af.',uit:`één stap = ${nl(stap)}`},
+        {t:'Lees af',type:'getal',hint:`Ga recht omhoog bij ${cats[i]}. Kijk dan opzij naar de as.`,velden:[{l:cats[i],a:vals[i],e:c.eenheid==='°C'?'°C':c.eenheid==='cm'?'cm':''}],
+          diag:[[vals[i]/stap,'Je hebt de hokjes geteld. Kijk naar de getallen op de as.']],tip:'Lees de waarde af op de verticale as. Ligt het tussen twee lijnen, dan zit het er precies tussenin.',uit:`${cats[i]}: ${nl(vals[i])}`}],
+      res:`${c.titel}: ${cats[i]} = ${nl(vals[i])}`};
+    const vr=vals[j]-vals[i],woord=soort==='lijn'?(vr>0?'stijgt':'daalt'):(vr>0?'meer':'minder');
+    return {tag:soort==='staaf'?'staafdiagram':'lijndiagram',ask:`Bekijk het ${soort==='staaf'?'staafdiagram':'lijndiagram'}.`,big:soort==='lijn'?`Hoeveel ${woord} het van ${cats[i]} naar ${cats[j]}?`:`Hoeveel ${woord} is het bij ${cats[j]} dan bij ${cats[i]}?`,
+      cap:[c.titel,`Eén lijn op de as is ${nl(stap)}.`],scene:sc,
+      steps:[{t:'Lees beide waarden af',tussen:true,type:'getal',hint:'Lees de twee waarden af op de verticale as.',velden:[{l:cats[i],a:vals[i],e:''},{l:cats[j],a:vals[j],e:''}],tip:'Ga recht omhoog en kijk opzij naar de as.',uit:`${cats[i]}: ${nl(vals[i])} · ${cats[j]}: ${nl(vals[j])}`},
+        {t:'Bereken het verschil',type:'getal',hint:'Trek de kleinste waarde van de grootste af.',velden:[{l:'verschil',a:Math.abs(vr),e:''}],diag:[[vals[i]+vals[j],'Je hebt opgeteld. Het verschil vind je met aftrekken.']],tip:'Groot min klein.',uit:`${nl(Math.max(vals[i],vals[j]))} − ${nl(Math.min(vals[i],vals[j]))} = ${nl(Math.abs(vr))}`}],
+      res:`${c.titel}: verschil ${nl(Math.abs(vr))}`};}
+  const c=kies(CIRKEL),n=c.cats.length,totaal=kies([20,40,200,400,600,800]);
+  const snee=hussel(Array.from({length:19},(_,k)=>(k+1)*5)).slice(0,n-1).sort((a,b)=>a-b),pct=[...snee,100].map((x,k)=>x-(k?snee[k-1]:0));
+  const i=rnd(0,n-1),aantal=pct[i]*totaal/100,d={titel:c.titel,ondertitel:`${totaal} ${c.wie}`,cats:c.cats,hoeken:pct.map(p=>p*3.6),pct};
+  return {tag:'cirkeldiagram',ask:'Bekijk het cirkeldiagram.',big:`Hoeveel ${c.wie} horen bij ${c.cats[i]}?`,cap:[c.titel,`Totaal: ${totaal} ${c.wie}.`],scene:()=>dCirkel(d),
+    steps:[{t:'Lees het percentage af',tussen:true,type:'getal',hint:'Het percentage staat in de sector. De legenda zegt welke kleur bij welke naam hoort.',velden:[{l:c.cats[i],a:pct[i],e:'%'}],tip:'Zoek de kleur in de legenda.',uit:`${c.cats[i]}: ${pct[i]}%`},
+      {t:'Bereken het aantal',type:'getal',hint:`Neem ${pct[i]}% van ${totaal}: ${pct[i]} : 100 × ${totaal}.`,velden:[{l:'aantal',a:aantal,e:c.wie}],diag:[[pct[i],'Dit is het percentage. Reken uit hoeveel dat is van het totaal.']],
+        tip:`Doe ${nl(pct[i]/100)} × ${totaal}.`,uit:`${nl(pct[i]/100)} × ${totaal} = ${nl(aantal)} ${c.wie}`}],
+    res:`Cirkeldiagram: ${pct[i]}% van ${totaal} = ${nl(aantal)}`};
+}
+function vStaafTeken(){
+  const c=kies(STAAF),cats=c.cats.length>5?c.cats.slice(0,5):c.cats,{stap,ymax}=schaal(rnd(15,80)),e=stap>=10?stap/2:1;
+  const vals=cats.map(()=>rnd(1,Math.floor(ymax/e))*e),max=Math.max(...vals),d={titel:c.titel,cats,vals,ymax,stap,ylab:c.ylab};
+  return {tag:'staafdiagram tekenen',ask:`Teken een staafdiagram bij de tabel.${tabelLiggend([['',...cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het staafdiagram.',cap:[c.titel,'Sleep de bovenkant van elke staaf naar de goede hoogte.'],
+    scene:(f)=>f>=2?dStaaf(d):dStaaf({...d,vals:cats.map(()=>0),titel:f>=1?c.titel:''}),
+    steps:[schaalKeuze(ymax,stap,max),
+      tekenStap('Teken de staven',`Sleep de bovenkant van elke staaf naar de goede hoogte. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes. Eén pijltje is ${nl(e)}.`,
+        {soort:'staaf',max:ymax,eenheid:e,start:cats.map(()=>0),doel:vals,namen:cats},v=>dStaaf({...d,vals:v,teken:true}),`Alle staven staan goed: ${cats.map((x,i)=>x+' '+nl(vals[i])).join(', ')}.`)],
+    res:`Staafdiagram: ${c.titel}`};
+}
+function vHisto(){
+  const opt=kies([{titel:'Fietsers in de Dorpsstraat',cats:DAGEN,eenheid:'fietsers'},{titel:'Lengte van leerlingen (cm)',cats:['150-155','155-160','160-165','165-170','170-175'],eenheid:'leerlingen'},{titel:'Wachttijd bij de kassa (min)',cats:['0-2','2-4','4-6','6-8','8-10'],eenheid:'klanten'}]);
+  const freq=opt.cats.map(()=>rnd(2,19)),{stap,ymax}=schaal(Math.max(...freq)),d={titel:opt.titel,cats:opt.cats,vals:freq,ymax,stap,ylab:'frequentie',histo:true};
+  return {tag:'histogram',ask:`De turflijst hoort bij: ${esc(opt.titel.toLowerCase())}.`,big:'Maak de frequentietabel en teken het histogram.',cap:[opt.titel,'Eén streepje is één keer. Vijf streepjes zijn een bosje.'],
+    scene:(f)=>f>=3?dStaaf(d):f>=1?dTurf({titel:opt.titel,cats:opt.cats,freq,toon:true}):dTurf({titel:opt.titel,cats:opt.cats,freq}),
+    steps:[{t:'Tel de turven',type:'getal',hint:'Tel per rij de streepjes. Een bosje met een schuine streep is 5.',velden:opt.cats.map((x,i)=>({l:x,a:freq[i],e:''})),tip:'Tel eerst de bosjes van 5. Tel daarna de losse streepjes erbij.',uit:'Frequenties: '+opt.cats.map((x,i)=>x+' '+freq[i]).join(', ')},
+      {t:'Wat is anders bij een histogram?',tussen:true,type:'keuze',hint:'Denk aan hoe de staven staan.',opts:hussel([{t:'De staven staan tegen elkaar aan.',ok:true},{t:'De staven zijn dunner.',f:'De dikte maakt niet uit. Kijk naar de ruimte tussen de staven.'},{t:'Er staat geen titel bij.',f:'Een histogram krijgt ook een titel.'}])},
+      tekenStap('Teken het histogram','Sleep de bovenkant van elke staaf naar de frequentie. De staven staan tegen elkaar aan.',{soort:'staaf',max:ymax,eenheid:1,start:opt.cats.map(()=>0),doel:freq,namen:opt.cats},v=>dStaaf({...d,vals:v,teken:true}),'Het histogram klopt.')],
+    res:`Histogram: ${opt.titel}`};
+}
+function vLijnTeken(){
+  const c=kies(LIJN),{stap,ymax}=schaal(c.hi),e=stap>=10?stap/2:1;
+  let vals=c.cats.map(()=>klem(Math.round(rnd(c.lo,c.hi)/e)*e,0,ymax));if(c.stijgend)vals.sort((a,b)=>a-b);
+  const d={titel:c.titel,cats:c.cats,vals,ymax,stap,ylab:c.ylab};
+  return {tag:'lijndiagram tekenen',ask:`Teken een lijndiagram bij de tabel.${tabelLiggend([['',...c.cats],[c.eenheid,...vals.map(nl)]])}`,big:'Teken het lijndiagram.',cap:[c.titel,'Sleep elk punt naar de goede hoogte. De lijn verbindt de punten.'],
+    scene:(f)=>f>=2?dLijn(d):dLijn({...d,vals:c.cats.map(()=>null),titel:f>=1?c.titel:''}),
+    steps:[schaalKeuze(ymax,stap,Math.max(...vals)),
+      tekenStap('Zet de punten',`Sleep elk punt naar de goede hoogte. Eén pijltje is ${nl(e)}.`,{soort:'lijn',max:ymax,eenheid:e,start:c.cats.map(()=>0),doel:vals,namen:c.cats},v=>dLijn({...d,vals:v,teken:true}),'Alle punten staan goed.')],
+    res:`Lijndiagram: ${c.titel}`};
+}
+function vCirkelTeken(){
+  const c=kies(CIRKEL),n=c.cats.length,totaal=kies([40,80,120,200,300,600]);
+  let aant=c.cats.map(()=>rnd(2,10));const f=totaal/som(aant);aant=aant.map(a=>Math.max(1,Math.round(a*f)));aant[aant.length-1]+=totaal-som(aant);
+  if(aant.some(a=>a<1))return vCirkelTeken();
+  const pct=aant.map(a=>r1(a/totaal*100)),hoek=pct.map(p=>Math.round(p*3.6)),hoekX=aant.map(a=>Math.round(a/totaal*360));
+  const doel=[];let cum=0;hoek.slice(0,-1).forEach(h=>{cum+=h;doel.push(cum);});
+  const leeg={titel:c.titel,ondertitel:`${totaal} ${c.wie}`,cats:c.cats};
+  const beeld=v=>{const g=[...v,360].map((x,i)=>x-(i?v[i-1]:0));return dCirkel({...leeg,hoeken:g,teken:true});};
+  return {tag:'cirkeldiagram tekenen',ask:`Teken een cirkeldiagram bij de tabel.${tabelLiggend([['',...c.cats,'totaal'],[c.wie,...aant,totaal]])}`,big:'Teken het cirkeldiagram in drie stappen.',cap:[c.titel,`${totaal} ${c.wie}`],
+    scene:(f)=>f>=3?dCirkel({...leeg,hoeken:hoek.map((h,i)=>i===n-1?360-som(hoek.slice(0,-1)):h),pct}):dCirkel({...leeg,legendaExtra:f>=2?hoek.map(h=>`: ${h}°`):f>=1?pct.map(p=>`: ${nl(p)}%`):null}),
+    steps:[{t:'Bereken de percentages',tussen:true,type:'getal',hint:`Deel elk aantal door het totaal (${totaal}) en doe keer 100%. Rond af op één decimaal.`,
+        velden:c.cats.map((x,i)=>({l:x,a:pct[i],alt:[aant[i]/totaal*100],tol:.051,e:'%'})),tip:`percentage = aantal : ${totaal} × 100%`,uit:c.cats.map((x,i)=>`${x} ${nl(pct[i])}%`).join(' · ')},
+      {t:'Bereken de hoeken',tussen:true,type:'getal',hint:'Een hele cirkel is 360°. 1% is 3,6°. Doe elk percentage keer 3,6 en rond af op hele graden.',
+        velden:c.cats.map((x,i)=>({l:x,a:hoek[i],alt:[hoekX[i]],tol:.51,e:'°'})),tip:'hoek = percentage × 3,6',uit:c.cats.map((x,i)=>`${x} ${hoek[i]}°`).join(' · ')},
+      tekenStap('Teken de sectoren',`Begin bovenaan en ga met de klok mee. Sleep elke grens tot de sector de goede hoek heeft: ${c.cats.map((x,i)=>x+' '+hoek[i]+'°').join(', ')}. Eén pijltje is 1°.`,
+        {soort:'cirkel',max:360,eenheid:1,start:c.cats.slice(0,-1).map((_,i)=>Math.round(360/n*(i+1))),doel,namen:c.cats},beeld,'Alle sectoren kloppen. Zet er nog een legenda, de percentages en een titel bij.',2)],
+    res:`Cirkeldiagram: ${c.titel}`};
+}
+function vSteelblad(){
+  const opt=kies([{titel:'Leeftijd van de koorleden',lo:2,hi:5,wie:'koorleden',woord:'jaar'},{titel:'Leeftijd van de bezoekers',lo:1,hi:4,wie:'bezoekers',woord:'jaar'},{titel:'Punten bij een quiz',lo:3,hi:6,wie:'deelnemers',woord:'punten'}]);
+  const n=rnd(14,22),data=opVolgorde(Array.from({length:n},()=>rnd(opt.lo*10,opt.hi*10+9))),stammen=[];for(let s=opt.lo;s<=opt.hi;s++)stammen.push(s);
+  const bladen=stammen.map(s=>data.filter(x=>Math.floor(x/10)===s).map(x=>x%10)),d={titel:opt.titel,stammen,bladen,voorbeeld:`${stammen[1]} | ${bladen[1][0]??3} betekent ${stammen[1]}${bladen[1][0]??3} ${opt.woord}`};
+  const grens=kies(stammen.slice(1))*10,vr=kies(['min','max','n','boven']);
+  const q={min:[`Wat is de laagste waarde?`,data[0]],max:[`Wat is de hoogste waarde?`,data[n-1]],n:[`Hoeveel ${opt.wie} zijn er?`,n],boven:[`Hoeveel ${opt.wie} hebben ${grens} ${opt.woord} of meer?`,data.filter(x=>x>=grens).length]}[vr];
+  return {tag:'steelbladdiagram',ask:'Bekijk het steelbladdiagram.',big:q[0],cap:[opt.titel,'Links staan de tientallen (de steel), rechts de eenheden (de bladeren).'],scene:()=>dSteelblad(d),
+    steps:[{t:'Hoe lees je het?',tussen:true,type:'keuze',hint:'Links van de streep staan de tientallen. Rechts staan de eenheden.',opts:hussel([{t:`${stammen[0]} | ${bladen[0][0]??1} betekent ${stammen[0]}${bladen[0][0]??1}`,ok:true},{t:`${stammen[0]} | ${bladen[0][0]??1} betekent ${stammen[0]+(bladen[0][0]??1)}`,f:'Je telt de getallen niet op. Links is het tiental, rechts de eenheid.'},{t:`${stammen[0]} | ${bladen[0][0]??1} betekent ${stammen[0]},${bladen[0][0]??1}`,f:'Het is geen kommagetal. Links is het tiental.'}])},
+      {t:'Lees af',type:'getal',hint:vr==='n'?'Tel alle bladeren: elk cijfer rechts is één waarde.':vr==='boven'?`Tel alle waarden vanaf ${grens}.`:'De bladeren staan op volgorde. Kijk naar de eerste of de laatste rij.',velden:[{l:'antwoord',a:q[1],e:vr==='n'||vr==='boven'?opt.wie:opt.woord}],
+      diag:vr==='n'?[[stammen.length,'Je hebt de rijen geteld. Tel de bladeren: elk cijfer rechts is één waarde.']]:vr==='min'?[[bladen[0][0],'Dat is alleen het blad. Zet het tiental ervoor.']]:[],tip:'Elk cijfer rechts van de streep is één waarde.',uit:`Het antwoord is ${q[1]}.`}],
+    res:`Steelblad: ${q[0]} ${q[1]}`};
+}
+function vGemiddelde(){
+  const neg=Math.random()<.35,n=rnd(5,8),g=Array.from({length:n},()=>neg?rnd(-8,9):rnd(2,25));
+  if(neg&&!g.some(x=>x<0))g[0]=-rnd(1,6);
+  const S=som(g),G=S/n,ctx=neg?'De temperatuur om 7 uur (°C) op een aantal dagen:':'Het aantal punten van een aantal spelers:';
+  return {tag:'gemiddelde',ask:`${ctx} <b>${lijst(g)}</b>.`,big:'Bereken het gemiddelde. Rond af op één decimaal.',cap:['Gemiddelde','Tel alles op en deel door het aantal getallen.'],
+    scene:(f)=>dKaartjes({titel:neg?'Temperatuur (°C)':'Punten',getallen:g,onder:f>=2?`som ${nl(S)} : ${n} getallen`:f>=1?`som ${nl(S)}`:''}),
+    steps:[{t:'Tel alles op',tussen:true,type:'getal',hint:neg?'Let op de mintekens. Een negatief getal maakt de som kleiner.':'Tel alle getallen bij elkaar op.',velden:[{l:'som',a:S,e:''}],
+        diag:neg?[[som(g.map(Math.abs)),'Je hebt de mintekens weggelaten. Een negatief getal trek je eraf.']]:[],tip:'Gebruik je rekenmachine. Voor een min gebruik je de (−)-toets.',uit:`${g.map(nl).join(' + ')} = ${nl(S)}`},
+      {t:'Hoeveel getallen?',tussen:true,type:'getal',hint:'Tel hoeveel getallen er zijn.',velden:[{l:'aantal',a:n,e:''}],tip:'Tel de kaartjes.',uit:`${n} getallen`},
+      {t:'Bereken het gemiddelde',type:'getal',hint:'gemiddelde = som : aantal. Rond af op één decimaal.',velden:[{l:'gemiddelde',a:G,tol:.051,e:'',toon:nl(r1(G))}],
+        diag:[[S,'Dit is de som. Deel nog door het aantal getallen.'],[S/(n-1),'Je hebt door één getal te weinig gedeeld. Tel de getallen opnieuw.',.051],[S/(n+1),'Je hebt door één getal te veel gedeeld.',.051],...(neg?[[som(g.map(Math.abs))/n,'Je hebt de mintekens weggelaten.',.051]]:[])],
+        tip:`Deel de som (${nl(S)}) door ${n}.`,uit:`${nl(S)} : ${n} = ${nl(Math.round(G*1000)/1000)}${Math.abs(G-r1(G))>1e-9?'... ≈ '+nl(r1(G)):''}`}],
+    res:`Gemiddelde: ${nl(S)} : ${n} ≈ ${nl(r1(G))}`};
+}
+function vGewogen(){
+  if(Math.random()<.5){
+    const opt=kies([{titel:'Aantal huisdieren per leerling',kop:'huisdieren',wie:'leerlingen'},{titel:'Aantal kinderen per gezin',kop:'kinderen',wie:'gezinnen'},{titel:'Aantal doelpunten per wedstrijd',kop:'doelpunten',wie:'wedstrijden'}]);
+    const waarden=[0,1,2,3,4],freq=waarden.map(()=>rnd(1,12)),N=som(freq),S=som(waarden.map((w,i)=>w*freq[i])),G=S/N;
+    const kop=[opt.kop,'frequentie'],rijen=waarden.map((w,i)=>[w,freq[i]]);
+    return {tag:'gemiddelde uit frequentietabel',ask:`${opt.titel}.`,big:'Bereken het gemiddelde. Rond af op één decimaal.',cap:[opt.titel,'De frequentie zegt hoe vaak een waarde voorkomt.'],
+      scene:(f)=>dTabel({titel:opt.titel,kop:f>=1?[...kop,`${opt.kop} × frequentie`]:kop,rijen:f>=1?rijen.map(r=>[...r,r[0]*r[1]]):rijen}),
+      steps:[{t:'Vermenigvuldig en tel op',tussen:true,type:'getal',hint:'Doe elke waarde keer de frequentie. Tel de uitkomsten op.',velden:[{l:`totaal aantal ${opt.kop}`,a:S,e:''}],diag:[[som(waarden),'Je hebt alleen de waarden opgeteld. Doe elke waarde eerst keer de frequentie.']],
+          tip:'Doe per rij waarde × frequentie.',uit:waarden.map((w,i)=>`${w} × ${freq[i]}`).join(' + ')+` = ${S}`},
+        {t:'Tel de frequenties op',tussen:true,type:'getal',hint:`Zo weet je hoeveel ${opt.wie} er zijn.`,velden:[{l:opt.wie,a:N,e:''}],diag:[[waarden.length,'Dat is het aantal rijen. Tel de frequenties op.']],tip:'Tel de getallen in de kolom frequentie op.',uit:`${freq.join(' + ')} = ${N}`},
+        {t:'Bereken het gemiddelde',type:'getal',hint:'gemiddelde = totaal : aantal. Rond af op één decimaal.',velden:[{l:'gemiddelde',a:G,tol:.051,e:'',toon:nl(r1(G))}],
+          diag:[[S/waarden.length,`Je hebt door het aantal rijen gedeeld. Deel door het aantal ${opt.wie} (${N}).`,.051],[gemid(waarden),'Dit is het gemiddelde van de waarden zonder de frequenties.',.051],[S,'Dit is het totaal. Deel nog door het aantal.']],
+          tip:`Deel ${S} door ${N}.`,uit:`${S} : ${N} = ${nl(Math.round(G*1000)/1000)}... ≈ ${nl(r1(G))}`}],
+      res:`Frequentietabel: ${S} : ${N} ≈ ${nl(r1(G))}`};}
+  const k=rnd(3,4),cijfers=Array.from({length:k},()=>r1(rnd(30,95)/10)),weging=Array.from({length:k},()=>kies([1,1,2,3])),W=som(weging),S=som(cijfers.map((c,i)=>c*weging[i])),G=S/W;
+  const rijen=cijfers.map((c,i)=>[`toets ${i+1}`,nl(c),weging[i]]);
+  return {tag:'gewogen gemiddelde',ask:'Je cijfers voor wiskunde. Een toets met weging 2 telt twee keer mee.',big:'Bereken je gewogen gemiddelde. Rond af op één decimaal.',cap:['Gewogen gemiddelde','Een cijfer met weging 3 telt drie keer mee.'],
+    scene:(f)=>dTabel({titel:'Cijfers wiskunde',kop:f>=1?['','cijfer','weging','cijfer × weging']:['','cijfer','weging'],rijen:f>=1?rijen.map((r,i)=>[...r,nl(r1(cijfers[i]*weging[i]*10)/10)]):rijen}),
+    steps:[{t:'Vermenigvuldig en tel op',tussen:true,type:'getal',hint:'Doe elk cijfer keer de weging. Tel de uitkomsten op.',velden:[{l:'cijfer × weging samen',a:S,e:''}],diag:[[som(cijfers),'Je hebt de cijfers opgeteld zonder weging.',.005]],tip:'Doe per toets cijfer × weging.',uit:cijfers.map((c,i)=>`${nl(c)} × ${weging[i]}`).join(' + ')+` = ${nl(S)}`},
+      {t:'Tel de wegingen op',tussen:true,type:'getal',hint:'Zo weet je hoe vaak je in totaal deelt.',velden:[{l:'som van de wegingen',a:W,e:''}],diag:[[k,'Dat is het aantal toetsen. Tel de wegingen op.']],tip:'Tel de getallen in de kolom weging op.',uit:`${weging.join(' + ')} = ${W}`},
+      {t:'Bereken het gewogen gemiddelde',type:'getal',hint:'gewogen gemiddelde = som : som van de wegingen. Rond af op één decimaal.',velden:[{l:'gewogen gemiddelde',a:G,tol:.051,e:'',toon:nl(r1(G))}],
+        diag:[[S/k,'Je hebt door het aantal toetsen gedeeld. Deel door de som van de wegingen.',.051],[gemid(cijfers),'Dit is het gewone gemiddelde, zonder weging.',.051]],
+        tip:`Deel ${nl(S)} door ${W}.`,uit:`${nl(S)} : ${W} = ${nl(Math.round(G*1000)/1000)}... ≈ ${nl(r1(G))}`}],
+    res:`Gewogen gemiddelde: ${nl(S)} : ${W} ≈ ${nl(r1(G))}`};
+}
+function vMedMod(){
+  const n=rnd(7,12);let g;do{g=Array.from({length:n},()=>rnd(3,10));}while(modi(g).length!==1);
+  const s=opVolgorde(g),M=mediaan(g),mo=modi(g)[0],even=n%2===0,mid=even?[n/2-1,n/2]:[(n-1)/2];
+  return {tag:'mediaan en modus',ask:`De cijfers van een aantal leerlingen voor een toets: <b>${g.join(', ')}</b>.`,big:'Bepaal de mediaan en de modus.',cap:['Mediaan en modus',even?'Een even aantal getallen: de mediaan zit tussen de twee middelste.':'Een oneven aantal getallen: de mediaan is het middelste getal.'],
+    scene:(f)=>f>=1?dKaartjes({titel:'Op volgorde',getallen:s,aan:f>=2?mid:[],plaats:true}):dKaartjes({titel:'Cijfers',getallen:g}),
+    steps:[{t:'Wat doe je eerst?',tussen:true,type:'keuze',hint:'De mediaan is het middelste getal. Daarvoor moeten de getallen eerst ergens aan voldoen.',
+        opts:hussel([{t:'Zet de getallen op volgorde.',ok:true},{t:'Tel alle getallen op.',f:'Dat doe je voor het gemiddelde.'},{t:'Neem het middelste getal van de rij.',f:'Eerst moeten de getallen op volgorde staan.'}])},
+      {t:'Bepaal de mediaan',type:'getal',hint:even?`Er zijn ${n} getallen. Neem de twee middelste en bereken wat er precies tussen ligt.`:`Er zijn ${n} getallen. Het middelste staat op plaats ${(n+1)/2}.`,velden:[{l:'mediaan',a:M,e:''}],
+        diag:[[even?(g[n/2-1]+g[n/2])/2:g[(n-1)/2],'Je hebt de getallen niet eerst op volgorde gezet.'],...(even?[[s[n/2-1],'Er zijn twee middelste getallen. Neem wat er precies tussen ligt.'],[s[n/2],'Er zijn twee middelste getallen. Neem wat er precies tussen ligt.']]:[]),[r1(gemid(g)),'Dit is het gemiddelde. De mediaan is het middelste getal.',.051]].filter(x=>Math.abs(x[0]-M)>1e-9),
+        tip:'Zet de getallen op volgorde en zoek het midden.',uit:even?`(${s[n/2-1]} + ${s[n/2]}) : 2 = ${nl(M)}`:`Het middelste getal is ${M}.`},
+      {t:'Bepaal de modus',type:'getal',hint:'De modus is het getal dat het vaakst voorkomt.',velden:[{l:'modus',a:mo,e:''}],diag:[[M,'Dat is de mediaan. De modus komt het vaakst voor.'],[Math.max(...g.map(x=>g.filter(y=>y===x).length)),'Dat is hoe vaak hij voorkomt. Welk getal is het?']].filter(x=>Math.abs(x[0]-mo)>1e-9),
+        tip:'Tel per getal hoe vaak het voorkomt.',uit:`${mo} komt ${g.filter(x=>x===mo).length} keer voor.`}],
+    res:`Mediaan ${nl(M)}, modus ${mo}`};
+}
+const LEVELS=[
+  {id:1,title:'Diagrammen aflezen',ex:'legenda en as eerst',desc:'Lees een beeld-, staaf-, lijn- of cirkeldiagram af.',maak:vAflezen},
+  {id:2,title:'Staafdiagram tekenen',ex:'gelijke stappen vanaf 0',desc:'Kies de verdeling van de as en sleep de staven op hun plek.',maak:vStaafTeken},
+  {id:3,title:'Frequentietabel en histogram',ex:'turven → frequentie → staven tegen elkaar',desc:'Tel de turven en teken een histogram.',maak:vHisto},
+  {id:4,title:'Steelbladdiagram',ex:'3 | 4 betekent 34',desc:'Lees een steelbladdiagram af.',maak:vSteelblad},
+  {id:5,title:'Lijndiagram tekenen',ex:'punten verbinden',desc:'Zet de punten op de goede hoogte.',maak:vLijnTeken},
+  {id:6,title:'Cirkeldiagram tekenen',ex:'% → × 3,6 → hoek',desc:'Bereken percentages en hoeken. Teken dan de sectoren.',maak:vCirkelTeken},
+  {id:7,title:'Gemiddelde',ex:'som : aantal',desc:'Bereken het gemiddelde, ook met negatieve getallen.',maak:vGemiddelde},
+  {id:8,title:'Gewogen gemiddelde',ex:'(waarde × frequentie) : totaal',desc:'Gemiddelde uit een frequentietabel of van cijfers met een weging.',maak:vGewogen},
+  {id:9,title:'Mediaan en modus',ex:'eerst op volgorde',desc:'Het middelste getal en het getal dat het vaakst voorkomt.',maak:vMedMod},
+  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAflezen,vStaafTeken,vHisto,vSteelblad,vLijnTeken,vCirkelTeken,vGemiddelde,vGewogen,vMedMod])()},
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const startBeeld=()=>dStaaf({titel:'Vervoer naar school',cats:['fiets','bus','auto','lopend'],vals:[18,7,4,9],ymax:20,stap:2,ylab:'aantal leerlingen'});
+
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  toon(startBeeld());caption('Statistiek','Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':LEVELS.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.title}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Procenten oefen je in het <a href="procentenlab/index.html">Procentenlab</a>. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,hulp:R.support!=='none',steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${s.t}</h3>${done?'':hint(s.hint)}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`${done||R.support!=='none'?'':`<p class="small">Sleep in het beeld. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes.</p>`}<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}><span class="eenh">${esc(v.e)}</span></label>`).join('')}</div>
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Alle mogelijke lezingen van de invoer: 1.250 kan duizend tweehonderdvijftig zijn, 1.5 is anderhalf.
+const getallen=s=>{s=String(s).replace(/\s/g,'').replace(/−/g,'-').replace(/^€/,'').replace(/(%|°|graden|euro|°C|cm)$/i,'');if(s==='')return [];
+  const uit=[];if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))uit.push(Number(s.replace(/\./g,'').replace(',','.')));
+  if(/^-?\d*[.,]?\d+$/.test(s))uit.push(Number(s.replace(',','.')));return uit.filter(Number.isFinite);};
+const past=(w,v)=>[v.a,...(v.alt||[])].some(a=>Math.abs(w-a)<=(v.tol||0.005));
+function tekenHuidig(){const s=Q.steps[Q.stap];return s&&s.type==='teken'&&!Q.klaar?s:null;}
+function beeldVraag(){
+  const s=tekenHuidig();
+  if(s){if(!Q.tk)Q.tk=s.tk.start.slice();TK={soort:s.tk.soort,max:s.tk.max,eenheid:s.tk.eenheid,vals:Q.tk,teken:()=>toon(s.beeld(Q.tk))};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase(),Q.hulp));}
+}
+function renderVraag(focus){
+  const L=LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${LEVELS.indexOf(L)+1}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${Q.tag}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.ask}</div><div class="big">${Q.big}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(Q.cap[0],Q.cap[1]);
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${o.f} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getallen);
+    Q.inv[i]=inv;
+    if(w.some(x=>!x.length)){fb.className='fb hint';fb.textContent=s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.';return;}
+    const mis=s.velden.findIndex((v,k)=>!w[k].some(x=>past(x,v)));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${s.uit}`};verder(i);return;}
+    Q.fout=true;const d=s.velden.length===1&&(s.diag||[]).find(x=>w[0].some(y=>Math.abs(x[0]-y)<=(x[2]||0.005)));
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${d?d[1]:(s.velden.length>1?`Kijk nog eens naar: ${esc(s.velden[mis].l)}. `:'')+s.tip} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon||nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${s.uit}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    const mis=s.tk.doel.map((d,k)=>Math.abs(Q.tk[k]-d)>s.tol+1e-9?k:-1).filter(k=>k>=0);
+    if(!mis.length){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${s.uit}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';
+    fb.innerHTML=s.tk.soort==='cirkel'?`<b>Niet goed.</b> Kijk nog eens naar de grens na: ${mis.map(k=>esc(s.tk.namen[k])).join(', ')}. Tel de hoeken op vanaf boven: na ${esc(s.tk.namen[mis[0]])} zit je op ${s.tk.doel[mis[0]]}°. Probeer het nog eens.`
+      :`<b>Niet goed.</b> Kijk nog eens naar: ${mis.map(k=>esc(s.tk.namen[k])).join(', ')}. Lees de waarde in de tabel en zoek die hoogte op de as. Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${s.uit}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen ---------- */
+const SETS=[
+  {id:'vervoer',n:'Vervoer naar school',cats:['fiets','bus','auto','lopend','scooter'],vals:[14,6,3,8,2],ylab:'aantal leerlingen',eenheid:'leerlingen'},
+  {id:'temp',n:'Temperatuur deze week',cats:WEEK,vals:[12,14,13,17,19,16,15],ylab:'temperatuur (°C)',eenheid:'°C'},
+  {id:'cijfers',n:'Cijfers van een toets',cats:['3','4','5','6','7','8','9'],vals:[1,2,4,7,6,3,1],ylab:'aantal leerlingen',eenheid:'leerlingen',freq:true}];
+const SOORT={staaf:'Staafdiagram',histo:'Histogram',lijn:'Lijndiagram',cirkel:'Cirkeldiagram',beeld:'Beelddiagram'};
+let V=Object.assign({set:'vervoer',soort:'staaf',gem:false,med:false,mod:false,data:{}},lees('vrij',{}));
+{const q=new URLSearchParams(location.search).get('soort');if(SOORT[q])V.soort=q;}
+const huidigSet=()=>SETS.find(s=>s.id===V.set)||SETS[0];
+const vals=()=>{const s=huidigSet();return (V.data[s.id]&&V.data[s.id].length===s.vals.length)?V.data[s.id]:(V.data[s.id]=s.vals.slice());};
+// Voor de cijfers is elk cijfer een waarde en de staaf de frequentie. Daar rekenen we met de lange rij cijfers.
+function rij(){const s=huidigSet(),v=vals();return s.freq?s.cats.flatMap((c,i)=>Array(v[i]).fill(+c)):v.slice();}
+function vrijScene(){
+  const s=huidigSet(),v=vals(),{stap,ymax}=schaal(Math.max(4,...v)),ref=[],r=rij();
+  if(V.gem&&!s.freq)ref.push({naam:'gemiddelde',v:gemid(r)});
+  if(V.med&&!s.freq)ref.push({naam:'mediaan',v:mediaan(r)});
+  const d={titel:s.n,cats:s.cats,vals:v,ymax,stap,ylab:s.ylab,ref,labels:true};
+  if(V.soort==='cirkel'){const t=som(v)||1,pct=v.map(x=>r1(x/t*100));return dCirkel({titel:s.n,ondertitel:`totaal ${som(v)}`,cats:s.cats,hoeken:v.map(x=>x/t*360),pct});}
+  if(V.soort==='beeld'){const per=[1,2,5,10,20,50,100,200,500].find(p=>Math.max(...v)/p<=14)||1000;return dBeeld({titel:s.n,cats:s.cats,vals:v.map(x=>Math.round(x/(per/2))*(per/2)),per,eenheid:s.eenheid});}
+  if(V.soort==='lijn')return dLijn({...d,teken:true});
+  return dStaaf({...d,histo:V.soort==='histo',teken:true});
+}
+function vrijTabel(){
+  const s=huidigSet(),v=vals(),r=rij(),t=som(v),M=modi(r),rw=(a,b)=>`<tr><td>${a}</td><td class="som">${b}</td></tr>`;
+  let h='';
+  if(V.soort==='cirkel')h+=s.cats.map((c,i)=>rw(c,`${v[i]} : ${t} × 100% ≈ ${nl(r1(v[i]/t*100))}% → ${Math.round(v[i]/t*360)}°`)).join('');
+  if(s.freq)h+=rw('aantal leerlingen',r.length);
+  h+=rw('<b>gemiddelde</b>',r.length?`${s.freq?'(cijfer × frequentie) : aantal':`${nl(som(r))} : ${r.length}`} ≈ <b>${nl(r1(gemid(r)))}</b>`:'–');
+  h+=rw('<b>mediaan</b>',r.length?`<b>${nl(mediaan(r))}</b>`:'–');
+  h+=rw('<b>modus</b>',M.length?`<b>${M.map(nl).join(' en ')}</b>`:'geen: elk getal komt één keer voor');
+  return h;
+}
+function vrijBeeld(){
+  const sc=vrijScene();toon(sc);bewaar('vrij',V);
+  if(V.soort==='staaf'||V.soort==='histo'||V.soort==='lijn'){const {ymax}=schaal(Math.max(4,...vals()));TK={soort:V.soort==='lijn'?'lijn':'staaf',max:ymax,eenheid:1,vals:vals(),teken:()=>{bewaar('vrij',V);toon(vrijScene());$('#vtab').innerHTML=vrijTabel();syncInvoer();}};}
+  else TK=null;
+  const t=$('#vtab');if(t)t.innerHTML=vrijTabel();
+  const s=huidigSet();
+  caption(SOORT[V.soort],V.soort==='histo'?'Bij een histogram staan de staven tegen elkaar.':V.soort==='cirkel'?'Elke sector is percentage × 3,6 graden.':V.soort==='beeld'?'Eén poppetje is een vast aantal. Kijk naar de legenda.':s.freq?'Elke staaf is hoe vaak een cijfer voorkomt.':'Sleep de bovenkant van een staaf of een punt.');
+}
+function syncInvoer(){vals().forEach((x,i)=>{const el=$('#vd'+i);if(el&&document.activeElement!==el)el.value=x;});}
+function renderVrij(){
+  const s=huidigSet();if(V.soort==='beeld'&&s.eenheid==='°C')V.soort='staaf';
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div><p>Verander de getallen in de tabel, of sleep in het diagram. Met het toetsenbord: Tab naar een rond punt en dan de pijltjes.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies de gegevens en het soort diagram. Zet gemiddelde, mediaan en modus aan en kijk wat er verandert.</p>
+    <label class="small" for="vset">Gegevens</label><select id="vset">${SETS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.n}</option>`).join('')}</select>
+    <div class="actions"><span class="seg" role="group" aria-label="Soort diagram">${Object.entries(SOORT).filter(([k])=>k!=='beeld'||s.eenheid!=='°C').map(([k,n])=>`<button type="button" data-soort="${k}" aria-pressed="${V.soort===k}">${n.replace('diagram','')}</button>`).join('')}</span></div>
+    <div class="data">${s.cats.map((c,i)=>`<label><span>${esc(s.freq?'cijfer '+c:c)}</span><input id="vd${i}" type="number" min="0" max="999" inputmode="numeric" value="${vals()[i]}"></label>`).join('')}</div>
+    <div class="actions">${s.freq?'':`<button type="button" class="chipbtn" id="vgem" aria-pressed="${V.gem}">Lijn gemiddelde</button><button type="button" class="chipbtn" id="vmed" aria-pressed="${V.med}">Lijn mediaan</button>`}
+      <button type="button" class="btn sec" id="vuit">Voeg een uitschieter toe</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#vset').onchange=e=>{V.set=e.target.value;renderVrij();$('#vset').focus();};
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;$('#left').querySelectorAll('[data-soort]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.soort===V.soort)));vrijBeeld();});
+  s.cats.forEach((c,i)=>$('#vd'+i).oninput=e=>{const x=Math.round(+e.target.value);if(Number.isFinite(x)&&x>=0&&x<=999){vals()[i]=x;vrijBeeld();}});
+  if($('#vgem'))$('#vgem').onclick=()=>{V.gem=!V.gem;$('#vgem').setAttribute('aria-pressed',String(V.gem));vrijBeeld();};
+  if($('#vmed'))$('#vmed').onclick=()=>{V.med=!V.med;$('#vmed').setAttribute('aria-pressed',String(V.med));vrijBeeld();};
+  $('#vuit').onclick=()=>{const v=vals(),r=rij(),g0=gemid(r),m0=mediaan(r);
+    if(s.freq){v[0]+=3;}else{const i=v.indexOf(Math.max(...v));v[i]=Math.max(...v)*3;}
+    const r2=rij(),g1=gemid(r2),m1=mediaan(r2),fb=$('#vfb');renderVrijData();fb.className='fb info';
+    fb.innerHTML=`<b>Uitschieter erbij.</b> Het gemiddelde ging van ${nl(r1(g0))} naar ${nl(r1(g1))}. De mediaan ging van ${nl(m0)} naar ${nl(m1)}. Een uitschieter trekt het gemiddelde mee; de mediaan verandert weinig.`;};
+  $('#vreset').onclick=()=>{V.data[s.id]=s.vals.slice();renderVrij();};
+  vrijBeeld();
+}
+function renderVrijData(){syncInvoer();vrijBeeld();}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const VB={cats:['fiets','bus','auto','lopend'],vals:[18,7,4,9],ymax:20,stap:2,titel:'Vervoer naar school',ylab:'aantal leerlingen'};
+const BIB={cats:['di','wo','do','vr','za'],aant:[197,83,158,121,41]};
+const BIBp=BIB.aant.map(a=>r1(a/600*100)),BIBh=BIBp.map(p=>Math.round(p*3.6));
+const SB={titel:'Leeftijd van de leden van een tennisclub',stammen:[1,2,3,4],bladen:[[2,5,7],[0,3,3,6,8,9],[1,4,4,4,7],[2,6]]};
+const SBdata=SB.stammen.flatMap((s,i)=>SB.bladen[i].map(b=>s*10+b));
+const WALKS=[
+  {n:'Diagram aflezen',s:[
+    {t:'Kijk eerst naar de legenda',p:'In een <b>beelddiagram</b> staat elk plaatje voor een vast aantal. Dat staat in de <b>legenda</b>. Hier is één poppetje 10 leerlingen. Een half poppetje is 5.',sc:()=>dBeeld({titel:'Leerlingen per jaarlaag',cats:['klas 1','klas 2','klas 3','klas 4'],vals:[45,60,35,50],per:10,eenheid:'leerlingen'})},
+    {t:'Lees de as af',p:'In een <b>staafdiagram</b> lees je de hoogte af op de verticale as. Kijk eerst hoe groot één stap is. Hier is één lijn 2 leerlingen. Met de bus komen 7 leerlingen: de staaf eindigt precies tussen 6 en 8.',sc:()=>dStaaf({...VB,labels:false})},
+    {t:'Vergelijk',p:'Hoeveel meer leerlingen komen op de fiets dan lopend? 18 − 9 = <b>9 leerlingen</b>. Lees eerst beide waarden af. Trek dan af.',sc:()=>dStaaf({...VB,labels:true})}]},
+  {n:'Staafdiagram',s:[
+    {t:'Kies de verdeling van de as',p:'De hoogste waarde is 18. Neem gelijke stappen en begin bij 0. Stappen van 2, van 0 tot 20, passen goed.',sc:()=>dStaaf({...VB,vals:[0,0,0,0],titel:''})},
+    {t:'Teken de staven',p:'Teken voor elke soort een staaf. Alle staven zijn even breed. Tussen de staven zit ruimte.',sc:()=>dStaaf({...VB,titel:''})},
+    {t:'Maak het af',p:'Zet er een <b>titel</b> boven. Schrijf bij de verticale as wat je telt, hier: aantal leerlingen. Schrijf onder elke staaf de naam.',sc:()=>dStaaf(VB)}]},
+  {n:'Histogram',s:[
+    {t:'Turven',p:'Je telt met <b>turven</b>: elk streepje is één keer. Het vijfde streepje zet je schuin door de andere vier. Zo tel je snel in bosjes van 5.',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8]})},
+    {t:'Frequentietabel',p:'Tel per rij de streepjes. Dat getal heet de <b>frequentie</b>: hoe vaak iets voorkomt.<br>ma 14 · di 20 · wo 13 · do 8',sc:()=>dTurf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),freq:[14,20,13,8],toon:true})},
+    {t:'Histogram',p:'Een <b>histogram</b> is een staafdiagram waarbij de staven <b>tegen elkaar</b> staan. Je gebruikt het bij een frequentietabel.',sc:()=>dStaaf({titel:'Fietsers in de Dorpsstraat',cats:DAGEN.slice(0,4),vals:[14,20,13,8],ymax:20,stap:5,ylab:'frequentie',histo:true})}]},
+  {n:'Steelbladdiagram',s:[
+    {t:'Steel en bladeren',p:'Links van de streep staan de <b>tientallen</b> (de steel). Rechts staan de <b>eenheden</b> (de bladeren). 2 | 3 betekent 23.',sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})},
+    {t:'Aflezen',p:`De bladeren staan op volgorde. De jongste is ${SBdata[0]} jaar, de oudste ${SBdata.at(-1)} jaar. Tel alle bladeren: er zijn <b>${SBdata.length} leden</b>.`,sc:()=>dSteelblad({...SB,voorbeeld:'2 | 3 betekent 23 jaar'})}]},
+  {n:'Lijndiagram',s:[
+    {t:'Zet de punten',p:'Een <b>lijndiagram</b> laat zien hoe iets verandert, bijvoorbeeld de temperatuur per dag. Zet bij elke dag een punt op de goede hoogte.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)',alleenPunten:true})},
+    {t:'Verbind de punten',p:'Verbind de punten met rechte lijnstukken. Nu zie je meteen waar het stijgt en waar het daalt. Van do naar vr daalt de temperatuur 3 graden.',sc:()=>dLijn({titel:'Temperatuur om 12 uur',cats:WEEK.slice(0,6),vals:[10,13,15,16,13,18],ymax:20,stap:5,ylab:'temperatuur (°C)'})}]},
+  {n:'Cirkeldiagram',s:[
+    {t:'Bereken de percentages',p:`Een bibliotheek had 600 bezoekers. Deel elk aantal door 600 en doe keer 100%. Rond af op één decimaal.<br>di: 197 : 600 × 100% = ${nl(BIBp[0])}%`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBp.map(p=>`: ${nl(p)}%`)})},
+    {t:'Bereken de hoeken',p:`Een hele cirkel is 360°. Dus 1% is 3,6°. Doe elk percentage keer 3,6 en rond af op hele graden.<br>di: ${nl(BIBp[0])} × 3,6 ≈ ${BIBh[0]}°`,sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,legendaExtra:BIBh.map(h=>`: ${h}°`)})},
+    {t:'Teken de sectoren',p:'Begin bovenaan. Meet met de geodriehoek de eerste hoek af en ga met de klok mee. Zet er een <b>legenda</b>, de <b>percentages</b>, een <b>titel</b> en het <b>totaal</b> bij.',sc:()=>dCirkel({titel:'Bezoekers van de bibliotheek',ondertitel:'600 bezoekers',cats:BIB.cats,hoeken:BIBh,pct:BIBp})}]},
+  {n:'Gemiddelde',s:[
+    {t:'Tel op',p:'Je krijgt het <b>gemiddelde</b> door alle getallen op te tellen en te delen door het aantal getallen.<br>8 + 5 + 7 + 9 + 6 = 35',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'som 35'})},
+    {t:'Deel door het aantal',p:'Er zijn 5 cijfers. 35 : 5 = <b>7</b>. Het gemiddelde is 7.',sc:()=>dKaartjes({titel:'Cijfers',getallen:[8,5,7,9,6],onder:'35 : 5 = 7'})},
+    {t:'Negatieve getallen',p:'Met negatieve getallen werkt het hetzelfde. Let op het minteken. Gebruik op de rekenmachine de (−)-toets.<br>−7 + (−5) + 4 + (−8) + 6 = −10 en −10 : 5 = <b>−2</b>',sc:()=>dKaartjes({titel:'Temperatuur (°C)',getallen:[-7,-5,4,-8,6],onder:'−10 : 5 = −2'})}]},
+  {n:'Gewogen gemiddelde',s:[
+    {t:'Frequentietabel',p:'Hoeveel huisdieren hebben de leerlingen? De <b>frequentie</b> zegt hoe vaak elk aantal voorkomt. 3 leerlingen hebben er 0, 8 leerlingen hebben er 1, enzovoort.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie'],rijen:[[0,3],[1,8],[2,6],[3,2],[4,1]]})},
+    {t:'Waarde × frequentie',p:'Doe elk aantal keer de frequentie. Tel op: 0 + 8 + 12 + 6 + 4 = 30 huisdieren. Tel de frequenties op: 3 + 8 + 6 + 2 + 1 = 20 leerlingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4]]})},
+    {t:'Deel door het totaal',p:'30 : 20 = <b>1,5</b> huisdier per leerling.<br>Bij cijfers met een <b>weging</b> werkt het net zo: een cijfer met weging 2 telt twee keer mee. Deel door de som van de wegingen.',sc:()=>dTabel({titel:'Aantal huisdieren per leerling',kop:['huisdieren','frequentie','huisdieren × frequentie'],rijen:[[0,3,0],[1,8,8],[2,6,12],[3,2,6],[4,1,4],['totaal',20,30]]})}]},
+  {n:'Mediaan en modus',s:[
+    {t:'Zet op volgorde',p:'De <b>mediaan</b> is het middelste getal. Zet de getallen eerst op volgorde, van klein naar groot.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true})},
+    {t:'Het middelste getal',p:'Er zijn 7 getallen. Het middelste staat op plaats 4: de mediaan is <b>6</b>. Bij een even aantal neem je de twee middelste en wat er precies tussen ligt: bij 5 en 7 is dat 6.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true,aan:[3]})},
+    {t:'De modus',p:'De <b>modus</b> is het getal dat het vaakst voorkomt. Hier komt 6 twee keer voor: de modus is <b>6</b>. Komt elk getal maar één keer voor, dan is er geen modus.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],aan:[2,3]})}]},
+];
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een voorbeeld">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="Wat is statistiek?"><span aria-hidden="true">?</span></summary><div><p>Bij statistiek verzamel je gegevens, zet je ze in een tabel of diagram en beschrijf je ze met getallen zoals het gemiddelde.</p></div></details></div>
+      <ul class="doelen">
+        <li>Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.</li>
+        <li>Je kunt een staafdiagram tekenen.</li>
+        <li>Je kunt een frequentietabel maken en een histogram tekenen.</li>
+        <li>Je kunt een steelbladdiagram aflezen.</li>
+        <li>Je kunt een lijndiagram tekenen.</li>
+        <li>Je kunt een cirkeldiagram tekenen.</li>
+        <li>Je kunt het gemiddelde berekenen.</li>
+        <li>Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.</li>
+        <li>Je kunt de mediaan en de modus bepalen.</li>
+      </ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>
+      <table><thead><tr><th>Diagram</th><th>Gebruik je voor</th></tr></thead><tbody>
+        <tr><td>staafdiagram</td><td>aantallen per soort vergelijken</td></tr>
+        <tr><td>histogram</td><td>een frequentietabel; staven tegen elkaar</td></tr>
+        <tr><td>lijndiagram</td><td>verandering in de tijd</td></tr>
+        <tr><td>cirkeldiagram</td><td>delen van een geheel (samen 100%)</td></tr></tbody></table>
+      <table><thead><tr><th>Maat</th><th>Zo vind je hem</th></tr></thead><tbody>
+        <tr><td>gemiddelde</td><td>som : aantal</td></tr>
+        <tr><td>gewogen gemiddelde</td><td>(waarde × frequentie) samen : totaal</td></tr>
+        <tr><td>mediaan</td><td>op volgorde, het middelste getal</td></tr>
+        <tr><td>modus</td><td>het getal dat het vaakst voorkomt</td></tr></tbody></table>
+      <p class="hand">Cirkeldiagram: hoek = percentage × 3,6.</p></section>`;
+  const ga=(i,houd)=>{if(!houd)stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},4500);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+zetTab(TAB);
+</script>
+</body>
+</html>

@@ -57,9 +57,15 @@ export function recover(saved){
    if(session.support&&!route(session.support)){delete session.support;warnings.push('oude sessieroute');}
    if(session.returnTo&&!Object.hasOwn(skills,session.returnTo)){delete session.returnTo;warnings.push('oude sessieterugkeer');}
    const candidate=new Practice(learner,session);validateSummary(candidate.summary());
+   // Een opgeslagen selectie hoort bij haar historische versie, ook zonder pending.
+   for(const skillId of session.skillIds)generate({skillId,generatorVersion:session.generatorVersion,seed:1});
    for(const e of session.events.filter(e=>e.skillId)){if(learner.firstMastery[e.skillId]&&learner.firstMastery[e.skillId].eventId!==e.eventId)throw Error('Tegenstrijdig historisch feit');if(!learner.firstMastery[e.skillId])learner.firstMastery[e.skillId]=structuredClone(e);}
    session.results.forEach((row,i)=>{if(row.questionId!==`${session.sessionId}:q${i+1}`)throw Error('vraagvolgorde');generate(row);});
    if(session.pending){if(session.status!=='active'||session.pending.questionId!==`${session.sessionId}:q${session.results.length+1}`||!['below','appropriate','above'].includes(session.pending.difficultyRelation)||typeof session.pending.helped!=='boolean')throw Error('actieve vraag');candidate.question();}
+   if(session.firstAnswers&&(!object(session.firstAnswers)||Object.entries(session.firstAnswers).some(([key,value])=>
+    typeof value!=='string'||value.length>1024||!session.results.some(row=>row.questionId===key&&row.generatorId==='rekenlab.gegevens4q')))){
+    delete session.firstAnswers;warnings.push('eerste antwoorden');
+   }
    if(session.improvements&&(!Array.isArray(session.improvements)||!unique(session.improvements.map(e=>e?.attemptId))||!unique(session.improvements.map(e=>e?.eventId))||session.improvements.some(e=>!object(e)||!id(e.eventId)||!id(e.attemptId)||!session.results.some(r=>r.questionId===e.questionId&&r.skillId===e.skillId)||!Number.isFinite(e.at)||!object(e.result)||typeof e.result.correct!=='boolean'))){delete session.improvements;warnings.push('verbeterpogingen');}
   }
  }catch{session=null;warnings.push('lopende reeks');}

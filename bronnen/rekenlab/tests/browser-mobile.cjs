@@ -5,13 +5,44 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
-let server,browser,answerStates;
+let server,browser,answerStates,matrices;
+
+async function runMatrices(secondWorkerReady){
+ // Elk matrixproces heeft eigen browser, origin en opslag. Start de grootste
+ // proeven terwijl de basismatrix loopt. De tweede worker wacht op de
+ // antwoordtoestandproef, zodat er hoogstens drie browsers tegelijk lopen.
+ const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142]];
+ const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>({matrix,port:port+offset,engine})));
+ const failures=[];
+ async function run(){
+  for(let task=tasks.shift();task;task=tasks.shift()){
+   const {matrix,port,engine}=task;
+   try{
+    await new Promise((resolve,reject)=>{
+     const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port),REKENLAB_ENGINE:engine}});
+     child.once('error',reject);
+     child.once('exit',(code,signal)=>code===0?resolve():reject(Error(`${matrix} (${engine}) mislukt: ${signal||code}`)));
+    });
+   }catch(error){failures.push(error);}
+  }
+ }
+ await Promise.all([run(),secondWorkerReady.then(run)]);
+ if(failures.length)throw new AggregateError(failures,'Mobiele browsermatrices mislukt');
+}
+
 async function main(){
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {skills}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const python=`import http.server,functools
+http.server.ThreadingHTTPServer.request_queue_size=128
 class Host(http.server.SimpleHTTPRequestHandler):
+ protocol_version = "HTTP/1.1"
+ disable_nagle_algorithm = True
+ def end_headers(self):
+  if self.path.endswith((".js",".css",".woff2")):
+   self.send_header("Cache-Control", "public, max-age=600, immutable")
+  super().end_headers()
  def do_GET(self):
   if self.path=='/favicon.ico':
    self.send_response(204); self.end_headers(); return
@@ -26,6 +57,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  // Eigen server (8116), contexts en browser; deze proef deelt geen toestand
  // met de basisproef (8099). Beide blijven verplicht, ook bij een fout.
  answerStates=require('./browser-answer-states.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
+ matrices=runMatrices(answerStates).then(()=>({ok:true}),error=>({ok:false,error}));
  for(const engine of [chromium,webkit]){
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -97,20 +129,14 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    await ctx.addInitScript(corrupt=>{if(corrupt)localStorage.setItem('rekenlab_v1','{kapot');else Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});},corrupt);
    const pg=await ctx.newPage();await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();await pg.locator('#abort').tap();await pg.locator('#result').waitFor();await ctx.close();
   }
+  await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
- const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
- // Onafhankelijke origins; maximaal twee suites tegelijk, alle suites blijven verplicht.
- // Verdeel ook de laatste 4B-matrix per engine: dezelfde gevallen op eigen origins.
- const suites=[['browser-percent.cjs',8142],['browser-percent-change.cjs',8144],['browser-ratios4b.cjs',8140,'chromium'],['browser-ratios4b.cjs',8141,'webkit']];
- const tasks=[()=>require('../../rekenhuis/tests/browser-navigation.cjs')(),...suites.map(([matrix,port,engine])=>()=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port),...(engine?{REKENLAB_ENGINE:engine}:{})}});
-  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));
- }))];
- let index=0;const outcomes=[];
- async function run(){while(true){const i=index++;if(i>=tasks.length)return;try{await tasks[i]();outcomes[i]={status:'fulfilled'};}catch(reason){outcomes[i]={status:'rejected',reason};}}}
- await Promise.allSettled([run(),run()]);
- const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
- console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
+ const outcomes=await Promise.all([answerStates,matrices]);
+ const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
+ if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
+ console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await answerStates;await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,matrices]);await browser?.close();server?.kill();});

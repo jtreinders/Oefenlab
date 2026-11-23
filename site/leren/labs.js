@@ -32,7 +32,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }] },
 
   { id: 'meetlab', titel: 'Meetlab', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
-    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }] },
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }, { bank: 'water-3tl', ld: ['wconc'] }] },
 
   { id: 'formulelab', titel: 'Formulelab', vak: 'scheikunde', bestand: '../scheikunde/formulelab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['zout', 'molnaam'] }] },
@@ -40,21 +40,39 @@ window.LEREN_LABS = [
   { id: 'reactielab', titel: 'Reactielab', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
 
+  { id: 'chemisch-rekenlab', titel: 'Chemisch Rekenlab', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/index.html', oefen: 'tab',
+    banken: [{ bank: 'chemisch-rekenen', ld: ['molmassa', 'massaprocent', 'volprocent', 'verhouding', 'tabel', 'overmaat', 'aanpak'] }] },
+
   { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
   { id: 'reactiesnelheidslab', titel: 'Reactiesnelheidslab', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
   { id: 'verbrandingslab', titel: 'Verbrandingslab', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
+  { id: 'zoutenlab', titel: 'Zoutenlab', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
+    banken: [{ bank: 'zouten', ld: ['eig', 'tabel', 'regel', 'oplverg', 'samen', 'neerverg', 'tribune', 'maken', 'afscheiden', 'blok', 'zwaar', 'verwijder', 'grondwater', 'opperwater', 'ontharden', 'mac', 'herkennen', 'vlam'] }] },
+  { id: 'koolstoflab', titel: 'Koolstoflab', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
+    banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
+  { id: 'schoonmaaklab', titel: 'Schoonmaaklab', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
+    banken: [{ bank: 'water-3tl', ld: ['wfunctie', 'wsoorten', 'wschoon', 'zeep', 'ontsmet', 'hard', 'kalkzeep', 'cosmbest', 'cosmnoem', 'cosmwerk'] }] },
+  { id: 'zuren-basenlab', titel: 'Zuren-en-basenlab', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
+    banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] },
+      { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
 
   /* ---------- biologie ---------- */
   { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
     banken: [{ bank: 'hart-en-bloedvaten', ld: ['omloop', 'hart', 'bloed', 'transport', 'afweer'] }] },
 
+  { id: 'ademhalingslab', titel: 'Ademhalingslab', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
+    banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
+
   { id: 'spijsverteringslab', titel: 'Spijsverteringslab', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
+  { id: 'magnetismelab', titel: 'Magnetismelab', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
+    banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
+
   { id: 'heelallab', titel: 'Heelallab', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
 

@@ -14,7 +14,7 @@ const start=(p,ids,mode='adaptive',now=1000)=>p.start({skillIds:ids,mode,session
 const answer=(p,good=true,now=1000)=>{const q=generate(p.next(now));return p.submit(q.questionId,good?ratioOracle(q):'onjuist',now);};
 
 test('4C runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,61);let count=0;
+ assert.equal(Object.keys(skills).length,85);let count=0;
  for(const id of ratioIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let seed=0;seed<2000;seed++){
@@ -25,7 +25,7 @@ test('4C runtime: 100.000 exacte vragen, alle vijf tiers en varianten, zonder an
    assert.equal(q.answer.hints.length,3);assert.ok(p.answerInstruction);structures.add(q.features.coverageKey);
    if(!q.data.options){if(['rk.v.010','rk.v.012'].includes(id))assert.match(p.answerInstruction,/procentgetal zonder %/);else assert.doesNotMatch(p.answerInstruction,/procentgetal/);}
    if(q.answer.kind==='sequence'){assert.equal(check(q,q.answer.values.at(-1)).correct,false);assert.equal(check(q,';'+q.answer.values.at(-1)).correct,false);}
-   for(const m of q.answer.misconceptions||[]){const raw=q.answer.kind==='sequence'?m.values.join(';'):m.values;const r=check(q,raw);assert.equal(r.correct,false);assert.equal(r.candidate,m.code);assert.ok(r.feedback);}
+   for(const m of q.answer.misconceptions||[]){const raw=['sequence','composite'].includes(q.answer.kind)?m.values.join(';'):m.values;const r=check(q,raw);assert.equal(r.correct,false);assert.equal(r.candidate,m.code);assert.ok(r.feedback);}
    count++;
   }
   assert.deepEqual([...structures].sort(),[...coveragePolicies[id].allowedStructures].sort());
@@ -69,7 +69,7 @@ test('4C herhaalde conceptuele fout: concrete feedback en geen verzonnen voorken
   for(let i=0;i<4;i++){
    const pending=p.next(1000);p.session.pending.variant=skills[id].variants[0];p.internal=null;
    const q=generate(p.session.pending),m=q.answer.misconceptions?.[0],pattern=q.patterns?.[0];
-   const raw=m?(q.answer.kind==='sequence'?m.values.join(';'):m.values):pattern.value;
+   const raw=m?(['sequence','composite'].includes(q.answer.kind)?m.values.join(';'):m.values):pattern.value;
    const row=p.submit(pending.questionId,raw,1000);assert.equal(row.correct,false);assert.doesNotMatch(row.feedback,/undefined/);
    assert.equal(Object.keys(p.learner.planner.routes).length,0);
   }
@@ -79,7 +79,7 @@ test('4C herhaalde conceptuele fout: concrete feedback en geen verzonnen voorken
 test('4C gesloten cohorten: 40/42 doelen blijven gesloten; .008 inactief',()=>{
  assert.deepEqual(ratioIds,['rk.v.009','rk.v.010','rk.v.011','rk.v.012','rk.v.013']);
  for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));
- for(const id of ['rk.v.006','rk.v.008'])assert.equal(skills[id],undefined);
+ assert.equal(skills['rk.v.006'],undefined);assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));
 });
 
 // Coverage must describe the visible reasoning, including the highest tier.

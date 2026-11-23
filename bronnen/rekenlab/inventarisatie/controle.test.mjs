@@ -7,3 +7,12 @@ test('Inventarisatie: unieke bestaande ontwerp-IDs en controleerbare code-/testv
  for(const id of backlog.selection){const row=matrix.rows.find(x=>x.id===id);assert.ok(row);assert.equal(row.fullGoalCovered,false);assert.equal(row.selectedForNextRound,true);}
  assert.equal(matrix.activeSkillCount,Object.keys(skills).length);
 });
+
+test('Inventarisatie: 4K en 4L hebben actuele bindings- en bewijsgrenzen',()=>{
+ for(const id of ['rk.m.010','rk.g.012','rk.g.014','rk.g.022','rk.g.023','rk.g.026','rk.g.033','rk.g.034','rk.g.035']){
+  const row=matrix.rows.find(item=>item.id===id);
+  assert.deepEqual(row.activeRuntimeIds,[id]);
+  assert.ok(row.missing&&row.evidence[0].boundary);
+  assert.equal(row.sourcePrototype,null);
+ }
+});

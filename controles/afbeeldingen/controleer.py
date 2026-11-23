@@ -49,7 +49,11 @@ for a in catalogus:
     if a['status'] not in {'goedgekeurd', 'controle_nodig', 'afgekeurd'}: fout('ongeldige status')
     if a['type'] not in {'foto', 'lijntekening', 'vergelijking', '2D', '3D-render'}: fout('ongeldig type')
     if a['status'] == 'goedgekeurd' and not a['goedkeuring']: fout('goedkeuring niet onderbouwd')
-    if not a['beschrijving'] or not a['onderwijsniveau']: fout('beschrijving/niveau ontbreekt')
+    if not isinstance(a['beschrijving'], str) or not a['beschrijving'].strip():
+        fout('beschrijving ontbreekt')
+    elif a['beschrijving'].startswith('Vergelijking van atoommodellen, bronlabel:'):
+        fout('beschrijving noemt alleen een bronlabel')
+    if not a['onderwijsniveau']: fout('niveau ontbreekt')
     if pad in manifest:
         m = manifest[pad]
         if hashlib.sha256(data).hexdigest() != m['sha256']: fout('SHA256 wijkt af van vastgelegd bestand')
@@ -78,6 +82,11 @@ if '--git' in sys.argv:
     for pad in paden:
         if 'site/' + pad not in gevolgd: fouten.append('Niet in Git opgenomen: ' + pad)
     print('Ook gecontroleerd: alle catalogusbeelden zijn in Git opgenomen.')
+sys.path.insert(0, str(Path(__file__).parent))
+from media import controleer_media
+aantal_media, mediafouten = controleer_media(SITE)
+fouten += mediafouten
+print(f'{aantal_media} mediaregels (video\'s en draaiers) gecontroleerd.')
 print(f'{len(catalogus)} catalogusregels en {len(paden)} WebP-bestanden gecontroleerd.')
 for f in fouten: print('FOUT', f)
 if fouten: sys.exit(1)

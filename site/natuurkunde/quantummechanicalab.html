@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantummechanicalab | Oefenlab</title>
+<meta name="description" content="Onderzoek interferentie, golfpakketten, tunneling, energieniveaus en orbitalen in zes interactieve simulaties.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="stylesheet" href="quantummechanicalab/stijl.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Quantummechanicalab <small>Golven, kansen en energieniveaus</small></h1>
+    <nav id="werkvormen" class="tabs" hidden role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefenen" type="button" role="tab" aria-selected="false" aria-controls="oefenen" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" aria-selected="true" aria-controls="vrij">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" aria-selected="false" aria-controls="uitleg" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <p class="card" id="laadmelding" role="status">Het Quantummechanicalab is nog niet geladen. Vernieuw de pagina als het lab niet verschijnt. Blijft het probleem bestaan, probeer het later opnieuw.</p>
+  <div id="lab-inhoud" hidden>
+    <nav class="pick module-nav" aria-label="Quantummechanica-onderdelen">
+      <button class="btn sec" id="vorig-onderdeel" type="button" aria-label="Vorig onderdeel">←</button>
+      <label for="onderdeel">Onderdeel
+        <select id="onderdeel">
+          <option value="spleten">Dubbelespleetexperiment</option>
+          <option value="golfpakket">Golfpakket en kansdichtheid</option>
+          <option value="tunneling">Quantumtunneling</option>
+          <option value="put">Deeltje in een potentiaalput</option>
+          <option value="orbitalen">Atomaire orbitalen</option>
+          <option value="quantumgetallen">Quantumgetallen en energieniveaus</option>
+        </select>
+      </label>
+      <button class="btn sec" id="volgend-onderdeel" type="button" aria-label="Volgend onderdeel">→</button>
+    </nav>
+    <div class="layout">
+      <main class="left">
+        <section id="oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden></section>
+        <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij">
+          <div class="card">
+            <div class="kop"><h2 id="module-titel" tabindex="-1">Dubbelespleetexperiment</h2>
+              <details class="info"><summary aria-label="Hulp bij vrij proberen"><span aria-hidden="true">?</span></summary><p id="module-hulp"></p></details>
+            </div>
+            <p class="hand">Hier zijn geen opgaven en geen score. <span id="module-doel"></span></p>
+            <div id="regelaars"></div>
+            <a class="link q-mobiel-link" href="#beeld">Naar de simulatie</a>
+          </div>
+        </section>
+        <section id="uitleg" tabindex="-1" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+      </main>
+      <aside class="viewer-card" aria-label="Simulatie" id="beeld" tabindex="-1"></aside>
+      <template id="beeld-sjabloon">
+        <div class="q-beeldnav">
+          <a class="link q-terug-vrij" href="#module-titel">Naar de instellingen</a>
+          <a class="link q-terug-uitleg" href="#uitleg">Naar de uitlegstappen</a>
+        </div>
+      </template>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p id="modelgrenzen"></p>
+      <ul>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference">OpenStax · Dubbelespleet</a> en <a href="https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction">enkelspleetdiffractie</a></li>
+        <li><a href="https://www.cond-mat.de/teaching/QM/JSim/wpack.html">cond-mat.de · Gaussisch golfpakket</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers">OpenStax · Rechthoekige barrière</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box">OpenStax · Deeltje in een doos</a> en <a href="https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom">waterstofatoom</a></li>
+        <li><a href="https://physics.nist.gov/cuu/Constants/">NIST · CODATA-constanten</a> en <a href="https://physics.nist.gov/PhysRefData/ASD/levels_form.html">Atomic Spectra Database</a> en <a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable5.htm">gemeten heliumniveaus</a></li>
+      </ul>
+    </details>
+  </div>
+  <noscript><p class="card">Schakel JavaScript in om de simulaties en oefeningen te gebruiken.</p></noscript>
+</div>
+<script type="module">
+  const melding = document.getElementById('laadmelding');
+  import('./quantummechanicalab/app.js').then(() => {
+    document.getElementById('werkvormen').hidden = false;
+    document.getElementById('lab-inhoud').hidden = false;
+    melding.hidden = true;
+  }).catch(fout => {
+    melding.textContent = 'Het Quantummechanicalab kon niet volledig worden geladen. Vernieuw de pagina. Blijft het probleem bestaan, probeer het later opnieuw.';
+    console.error('Quantummechanicalab kon niet starten:', fout);
+  });
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

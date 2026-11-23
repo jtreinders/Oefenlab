@@ -156,7 +156,7 @@ test('Ongeldige invoer wordt geweigerd',()=>{
 
 test('Bestaande vaardigheden blijven werken: 20 productievaardigheden en 5 getalbegripgeneratoren',t=>{
  let n=0;
- assert.equal(Object.keys(productie).length,61);assert.deepEqual(Object.keys(productie).filter(k=>productie[k].module==='G').sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
+ assert.equal(Object.keys(productie).length,85);assert.deepEqual(Object.keys(productie).filter(k=>productie[k].module==='G'&&!['rk.g.012','rk.g.014','rk.g.022','rk.g.023','rk.g.026','rk.g.033','rk.g.034','rk.g.035','rk.g.010','rk.g.013','rk.g.044','rk.g.045','rk.g.046','rk.g.024','rk.g.054','rk.g.025'].includes(k)).sort(),['rk.g.002','rk.g.003','rk.g.004','rk.g.005','rk.g.006','rk.g.007','rk.g.008','rk.g.009']);
  for(const s of Object.values(productie).filter(s=>!s.id.startsWith('rk.')))for(let tier=1;tier<=5;tier++)for(const variant of s.variants)for(let seed=0;seed<20;seed++){
   // Het bestaande onafhankelijke orakel (oracle-v2) van de productievaardigheden.
   const q=productieGenerate({skillId:s.id,tier,variant,seed});assert.equal(check(q,productieOrakel(q)).correct,true,s.id);n++;

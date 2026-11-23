@@ -28,11 +28,11 @@ test('onafhankelijk orakel voor alle gegenereerde restopgaven',()=>{
  }
 });
 test('alle actieve vaardigheden en varianten hebben vooraf een antwoordvorm zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,61);let count=0;
+ assert.equal(Object.keys(skills).length,85);let count=0;
  for(const skill of Object.values(skills))for(let tier=1;tier<=5;tier++)for(const variant of skill.variants)for(let seed=1;seed<=40;seed++){
   const q=generate({skillId:skill.id,tier,variant,seed}),before=structuredClone(q),p=publicQuestion(q);
   assert.ok(p.answerForm&&p.answerInstruction,skill.id);assert.equal('answer' in p,false);assert.equal('patterns' in p,false);
-  assert.deepEqual(q,before);assert.equal(p.questionId,q.questionId);if(q.data?.measurement4e)assert.equal('features' in p,false);else assert.deepEqual(p.features,q.features);assert.deepEqual(p.data,q.data);
+  assert.deepEqual(q,before);assert.equal(p.questionId,q.questionId);if((q.data?.measurement4e||q.data?.arithmetic4j||q.data?.foundation4m||q.data?.fraction4n||q.data?.fraction4o||q.answer.kind==='fields'||q.presentation==='statistics-4q'))assert.equal('features' in p,false);else assert.deepEqual(p.features,q.features);assert.deepEqual(p.data,q.data);
   assert.doesNotMatch(p.prompt,/Schrijf: geheel getal rest getal|\b1 kinderen\b|\b1 dozen\b|\b1 stickers\b|\b1 boeken\b|\b1 doosjes\b|\b1 dienbladen\b/);
   if(q.answer.kind==='remainder')assert.match(p.prompt,/volle groepjes/);
   if(q.skillId==='a.divide')assert.match(p.answerInstruction,/heel getal.*niets over/);

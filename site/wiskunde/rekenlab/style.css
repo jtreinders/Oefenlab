@@ -22,3 +22,67 @@
 .precision-scale svg { display:block; width:100%; max-height:24rem; }
 .precision-scale ul { padding-left:1.5rem; }
 .ratio-value[aria-invalid="true"] { border:2px solid var(--ol-bad); }
+
+.remainder-inputs label[hidden]{display:none}
+
+.remainder-inputs select.ratio-value{width:100%;min-height:44px}
+
+.structured-fields, .geometry-figures { display: grid; gap: .75rem; }
+.geometry-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.structured-fields fieldset, .geometry-figures figure {
+  min-width: 0;
+  margin: 0;
+  padding: .5rem;
+  border: 1px solid var(--ol-line);
+  border-radius: .5rem;
+}
+.structured-fields label:not(.structured-choice) { display: grid; gap: .25rem; }
+.structured-fields .ol-input { width: max-content; max-width: 100%; min-height: 44px; }
+.structured-choices, .geometry-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.structured-choice {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .4rem;
+}
+.structured-choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--vak); }
+.structured-choice:has(input:checked) { outline: 2px solid var(--vak); border-radius: .25rem; }
+.structured-field-feedback { color: var(--ol-bad); margin-block: .25rem 0; }
+.rekenlab-geometry :where(input, button, summary):focus-visible,
+.structured-fields :where(input, select):focus-visible { outline: 3px solid var(--vak); outline-offset: 2px; }
+.geometry-figures figcaption { font-weight: 700; }
+.geometry-figures summary { min-height: 44px; align-content: center; cursor: pointer; }
+.geometry-figures ul { padding-inline-start: 1.3rem; overflow-wrap: anywhere; }
+.geometry-figures svg { display: block; width: 100%; max-width: 410px; margin-inline: auto; }
+.geometry-figures .vlak { fill: var(--vak-soft); }
+.geometry-figures :is(.zijde, .binnenlijn, .roosterlijn, .hoekboog, .beginstand, .hulplijn) {
+  stroke: var(--ol-ink);
+  vector-effect: non-scaling-stroke;
+}
+.geometry-figures :is(.zijde, .binnenlijn) { stroke-width: 2px; stroke-linecap: round; }
+.geometry-figures :is(.binnenlijn, .beginstand) { stroke-dasharray: 5 4; }
+.geometry-figures .roosterlijn { stroke-width: 1px; opacity: .7; }
+.geometry-figures :is(.hoekboog, .beginstand) { fill: none; stroke-width: 1.8px; }
+.geometry-figures text {
+  fill: var(--ol-ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 17px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.geometry-figures .geselecteerd { stroke: var(--vak); stroke-width: 4px; stroke-dasharray: 9 3; }
+.geometry-figures .actief { fill: var(--vak); text-decoration: underline; }
+.geometry-figures .raakvlak {
+  stroke: transparent;
+  stroke-width: 30px;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.geometry-tools { margin-block: .5rem; }
+.geometry-tools input { display: block; accent-color: var(--vak); min-height: 44px; width: 100%; }
+.geometry-note { margin-block: .25rem; }

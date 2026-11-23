@@ -1,3 +1,9 @@
+import {statisticsRows,statisticsPolicies} from './gegevens4q/index.mjs';
+import {geometryRows,geometryPolicies} from './meetkunde4p/runtime.mjs';
+import {round4oRows,round4oPolicies} from './breuken4o/runtime.mjs';
+import {fractionRows,fractionPolicies} from './breuken4n/runtime.mjs';
+import {foundationRows,foundationPolicies} from './rekenen4m/runtime.mjs';
+import {arithmeticRows,arithmeticPolicies} from './rekenen4j/runtime.mjs';
 import {measureRows,measurePolicies} from './meten4e/runtime.mjs';
 import {percentChangeRows,percentChangePolicies} from './procentverandering4d/runtime.mjs';
 import {percentRows,percentPolicies} from './procenten4c/runtime.mjs';
@@ -226,6 +232,18 @@ for(const s of measureRows){skills[s.id]=s;coveragePolicies[s.id]=measurePolicie
 export const v28Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
 skills['rk.m.010']={id:'rk.m.010',module:'M',label:'Meetprecisie en begrensde meetfouten',prerequisites:['rk.g.038'],variants:['vorm-a','vorm-b'],tiers:['Schaalstap en wijzerwaarde, visueel of serieel','Afronden en bekende afwijking corrigeren','Gesloten meetinterval, breedte en toetswaarde','Begrensde fouten combineren en resolutiebudget','Meetverschillen en instrumentbudgetten numeriek onderbouwen']};
 coveragePolicies['rk.m.010']={minContents:4,minStructures:2,allowedStructures:['vorm-a','vorm-b'],signalPolicy:{minContents:2,maxAgeDays:7,signals:Object.fromEntries(Array.from({length:5},(_,i)=>['vorm-a','vorm-b'].map(variant=>[`meetprecisie:t${i+1}:${variant}`,{minTier:i+1,tier:i+1,variant,separateRepresentations:i===0}])).flat())}};
+export const v29Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of arithmeticRows){skills[s.id]=s;coveragePolicies[s.id]=arithmeticPolicies[s.id];}
+export const v210Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of foundationRows){skills[s.id]=s;coveragePolicies[s.id]=foundationPolicies[s.id];}
+export const v211Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of fractionRows){skills[s.id]=s;coveragePolicies[s.id]=fractionPolicies[s.id];}
+export const v212Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of round4oRows){skills[s.id]=s;coveragePolicies[s.id]=round4oPolicies[s.id];}
+export const v213Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of geometryRows){skills[s.id]=s;coveragePolicies[s.id]=geometryPolicies[s.id];}
+export const v214Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const s of statisticsRows){skills[s.id]=s;coveragePolicies[s.id]=statisticsPolicies[s.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.
@@ -242,5 +260,5 @@ export function prerequisiteFor(id,diagnostic){
  if(diagnostic==='remainder-meaning')return null;
  return skills[id].prerequisites[0]||null;
 }
-export const modules={A:'Tafels en delen',B:'Breuken',C:'Tabellen en grafieken',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen',M:'Meten en maten'};
+export const modules={A:'Tafels en delen',B:'Breuken',C:'Verbanden',G:'Getallen',D:'Kommagetallen',V:'Verhoudingen',M:'Meten en maten'};
 export const defaults={window:20,minAnswers:12,correctPercent:85,independentPercent:70,minVariants:2,promoteStreak:3,errorStreak:3,prerequisiteSuccesses:2,reviewAfterDays:7,coveragePolicies,tableErrorEvidence:2,tableReviewSuccesses:3,tableReviewFacts:2};
