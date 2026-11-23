@@ -5,7 +5,31 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
-let server,browser,answerStates,navigation;
+let server,browser,answerStates,navigation,matrices;
+
+async function runMatrices(secondWorkerReady){
+ // Elk matrixproces heeft eigen browser, origin en opslag. Start de grootste
+ // proeven terwijl de basismatrix loopt. De tweede worker wacht op de
+ // antwoordtoestandproef, zodat er hoogstens vier browsers tegelijk lopen.
+ const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142],['browser-ratios4b.cjs',8140]];
+ const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>({matrix,port:port+offset,engine})));
+ const failures=[];
+ async function run(){
+  for(let task=tasks.shift();task;task=tasks.shift()){
+   const {matrix,port,engine}=task;
+   try{
+    await new Promise((resolve,reject)=>{
+     const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port),REKENLAB_ENGINE:engine}});
+     child.once('error',reject);
+     child.once('exit',(code,signal)=>code===0?resolve():reject(Error(`${matrix} (${engine}) mislukt: ${signal||code}`)));
+    });
+   }catch(error){failures.push(error);}
+  }
+ }
+ await Promise.all([run(),secondWorkerReady.then(run)]);
+ if(failures.length)throw new AggregateError(failures,'Mobiele browsermatrices mislukt');
+}
+
 async function main(){
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
@@ -36,6 +60,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  // Navigatie heeft eigen origins en opslag. Laat haar starten terwijl de
  // basisproeven lopen, zodat de laatste matrices niet op navigatie wachten.
  navigation=require('../../rekenhuis/tests/browser-navigation.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
+ matrices=runMatrices(answerStates).then(()=>({ok:true}),error=>({ok:false,error}));
  for(const engine of [chromium,webkit]){
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -112,19 +137,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
- const answerOutcome=await answerStates;if(!answerOutcome.ok)throw answerOutcome.error;
- // Geef elke engine een eigen origin en test de grootste matrices eerst.
- // Twee browserprocessen voor de matrices houden de runnerbelasting begrensd.
- const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142],['browser-ratios4b.cjs',8140]];
- const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>()=>new Promise((resolve,reject)=>{
-  const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port+offset),REKENLAB_ENGINE:engine}});
-  child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(matrix+' mislukt: '+code)));
- })));
- let index=0;const outcomes=[];
- async function run(){while(true){const i=index++;if(i>=tasks.length)return;try{await tasks[i]();outcomes[i]={status:'fulfilled'};}catch(reason){outcomes[i]={status:'rejected',reason};}}}
- await Promise.allSettled([run(),run()]);
- const failed=outcomes.find(r=>r.status==='rejected');if(failed)throw failed.reason;
- const navigationOutcome=await navigation;if(!navigationOutcome.ok)throw navigationOutcome.error;
+ const outcomes=await Promise.all([answerStates,navigation,matrices]);
+ const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
+ if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
  console.log('PASS mobiele keten: navigatie en volledige 4B/4C/4D-matrices');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,navigation]);await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,navigation,matrices]);await browser?.close();server?.kill();});
