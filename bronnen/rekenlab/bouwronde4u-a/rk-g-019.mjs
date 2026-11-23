@@ -23,14 +23,15 @@ export const bewerkingsvolgorde = kandidaat('rk.g.019', ['eerste-stap', 'haakjes
   const vergelijken = variant === 'haakjes-vergelijken';
   let [links, rechts, begin, haak] = ontwerpen[tier-1];
   if (vergelijken && tier <= 2) [links, rechts, begin, haak] = ['+', '×', 2, false];
-  if (!vergelijken && tier === 5) {
-    // Trek genoeg af van het bekende getal zonder negatieve tussenuitkomsten.
-    return kiesEerste(maakUitdrukking([b*c+trek(1,12),b,c], '−', '×', 2, true), '×');
+  const staart = tier === 5 ? trek(2,12) : 0;
+  function voegToe(model) {
+    if (staart === 0) return model;
+    return {...model,woorden:`${model.woorden} + ${staart}`,resultaat:model.resultaat+staart};
   }
-  const uitdrukking = maakUitdrukking([a,b,c], links, rechts, begin, haak);
+  const uitdrukking = voegToe(maakUitdrukking([a,b,c], links, rechts, begin, haak));
   if (!vergelijken) return kiesEerste(uitdrukking, begin === 1 ? links : rechts);
-  const eerder = maakUitdrukking([a,b,c], links,rechts,1,true);
-  const later = maakUitdrukking([a,b,c], links,rechts,2,true);
+  const eerder = voegToe(maakUitdrukking([a,b,c], links,rechts,1,true));
+  const later = voegToe(maakUitdrukking([a,b,c], links,rechts,2,true));
   const hoogste = eerder.resultaat > later.resultaat ? 'A' : 'B';
   return {
     prompt: 'Bereken A en B. Kies daarna welke uitdrukking de grootste uitkomst heeft.',
