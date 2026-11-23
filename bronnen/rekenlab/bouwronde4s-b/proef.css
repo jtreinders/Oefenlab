@@ -1,0 +1,21 @@
+.zijde, .ronde-zijde { fill: #dce9ff; stroke: #1d355b; stroke-width: 2; }
+.zijde-1 { fill: #c2d6f9; }
+.zijde-2 { fill: #ebf2ff; }
+.verborgen-ribbe { stroke: #3d5579; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cirkelrand { stroke: #1d355b; stroke-width: 2; }
+.actieve-laag { fill: #ffdf80; fill-opacity: .7; stroke: #7e5000; stroke-width: 2; }
+.kaartvlak { fill: #eef3eb; stroke: #9ca993; }
+.rivier { fill: none; stroke: #82b7d6; stroke-width: 12; }
+.meetlijn { stroke: #172b52; stroke-width: 2; }
+.meetpunt { fill: #172b52; }
+.schaalbalk { fill: #172b52; stroke: #172b52; }
+.schaaldeel { fill: white; stroke: #172b52; }
+.fiches { display: grid; grid-template-columns: repeat(auto-fit, 34px); gap: .35rem; padding: 0; }
+.fiches li { list-style: none; }
+.ster, .ring { display: grid; place-content: center; width: 32px; height: 32px; border: 1px solid; border-radius: 50%; }
+.ster { color: #573a04; background: #ffedbb; }
+.ring { color: #143b7d; background: #e0ebff; }
+.schermlezer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
