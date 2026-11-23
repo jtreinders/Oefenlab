@@ -35,8 +35,10 @@ module.exports = async function round4q({ browser, base, engine }) {
         await page.reload();
         await load();
         const q = publicQuestion(generate(practice.session.pending));
-        assert.equal(await page.locator('[data-statistics-field]').count(), q.data.fields.length);
+        assert.deepEqual((await state()).session.pending, practice.session.pending);
         assert.equal(await page.locator('#prompt').innerText(), q.prompt);
+        assert.deepEqual(await page.locator('[data-statistics-field]').evaluateAll(fields => fields.map(field => field.dataset.statisticsField).sort()),
+          q.data.fields.map(field => field.id).sort());
         await assertFits();
         return q;
       }
@@ -94,6 +96,7 @@ module.exports = async function round4q({ browser, base, engine }) {
       await page.reload();
       await load();
       assert.equal(await control(blank).inputValue(), '');
+      assert.equal(await page.locator('#progress').innerText(), 'Opgave 1 van 10');
       for (let i = 0; i < 3; i++) {
         const before = await page.locator('#feedback').innerText();
         await page.locator('#hint').press('Enter');
@@ -108,6 +111,7 @@ module.exports = async function round4q({ browser, base, engine }) {
       assert.equal(improved.improvements.length, 1);
       await page.locator('#next').press('Enter');
       await page.locator('#progress').filter({ hasText: 'Opgave 2' }).waitFor();
+      assert.equal((await state()).session.pending.questionId, first.questionId.replace(/q1$/, 'q2'));
 
       await fixture('rk.b.020', 3, 'omrekenen');
       const mark = page.locator('.statistics-mark').first();

@@ -33,7 +33,9 @@ const displayNumber=value=>String(value).replace(/(\d)\.(\d)/g,'$1,$2');
 function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${displayNumber(x)}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${displayNumber(xs[i])}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(displayNumber(y))}</td>`).join('')}</tr></tbody></table></div>`;}
 function render(){
  disposeLine();disposeLine=()=>{};structuredFields=null;statisticsFields=null;representationHelp=null;hintIndex=!free&&(q.skillId==='rk.m.010'||q.data?.fraction4o||['structured-fields','statistics-4q'].includes(q.presentation))?(snapshot.session?.pending?.hintLevel||0):0;lastCheckedAnswer=undefined;answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');$('check').hidden=false;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
- $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${(snapshot.session?.results.length||0)+1} van 10`;
+ const results=snapshot.session?.results??[];
+ const questionNumber=results.length+(results.at(-1)?.questionId===q.questionId?0:1);
+ $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${questionNumber} van 10`;
  $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;$('prompt').classList.toggle('is-short-calculation',q.prompt.trim().length<=32&&/[=?:×÷+−-]/.test(q.prompt));
  const p=q.presentation,d=q.data||{};
