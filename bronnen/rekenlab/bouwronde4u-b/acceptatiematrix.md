@@ -10,7 +10,7 @@ De bronproef registreert nog geen leerlingvaardigheid.
 | `rk.b.039` Dataverzameling en conclusiebereik | Identificeer de bevraagde groep en tel alleen ontvangen antwoorden. | Kies een conclusie die zowel de gemeten groep als de juiste keuze bevat. | GO voor bronreview. Een bijpassende groep alleen is onvoldoende. Onbeantwoorde formulieren krijgen geen verzonnen waarde. |
 | `rk.m.001` Grootheid en eenheid kiezen | Hergebruik de bestaande 4G/4I-bron. | Het open meetplan op tier 5 heeft een rubric met een afzonderlijke controleberekening. | **NO-GO voor volledige activering.** Er is nog geen vrijgegeven leerlingroute die de docentbeoordeling van het plan en het bewijs per antwoordversie afhandelt. Zie het [4I-contract](../bouwronde4i/LEESMIJ.md). |
 
-De drie nieuwe makers leveren elk vijf tiers met twee vormen. De 30 modeltests
+De drie nieuwe makers leveren elk vijf tiers met twee vormen. De 31 modeltests
 toetsen 870 deterministische opgaven tegen de afzonderlijke orakels.
 De proefpagina controleert toetsenbord, touch, maatvoering en axe in Chromium
 en WebKit. De drie kandidaten kunnen afzonderlijk door naar integratie wanneer
