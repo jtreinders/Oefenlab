@@ -1,7 +1,7 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -12,7 +12,7 @@ async function main(){
  const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills:allSkills,v22Variants}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const skills=Object.fromEntries(Object.keys(v22Variants).map(id=>[id,allSkills[id]]));
- server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=startBrowserServer(8098);
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  // Eigen contexts/opslag: voer Meetprecisie tijdens de bestaande schermproeven
