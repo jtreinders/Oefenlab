@@ -75,6 +75,9 @@
 .gewicht:focus-visible{outline:none}
 .gewicht:focus-visible .gw-vorm{stroke:var(--kracht);stroke-width:3}
 .sleepbaar{cursor:ns-resize;touch-action:none}
+/* niveau vwo 3: tekst die bij één niveau hoort */
+body.niv-vwo .alleen-tl{display:none!important}
+body:not(.niv-vwo) .alleen-vwo{display:none!important}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -83,6 +86,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Veren en krachtmeters <small>uitrekken, meten en wegen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite" hidden></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" class="tab" role="tab" data-m="oefenen" aria-selected="true">Oefenen</button>
       <button type="button" class="tab" role="tab" data-m="vrij" aria-selected="false">Vrij proberen</button>
@@ -123,6 +127,7 @@
           <li>Hang twee veren naast elkaar. Wat gebeurt er met de uitrekking?</li>
           <li>Rek de veer heel ver uit en haal de gewichtjes weer weg. Wordt de veer weer even lang?</li>
           <li>Neem dezelfde gewichtjes mee naar de maan. Wat verandert er, en wat niet?</li>
+          <li class="alleen-vwo">Bepaal de veerconstante C van de gewone veer en van de stugge veer, in N/m. Reken de uitrekking eerst om naar meter.</li>
         </ul>
       </section>
 
@@ -134,9 +139,20 @@
             <li>Hang je een gewichtje aan een spiraalveer, dan wordt de veer langer.</li>
             <li>De <b>uitrekking</b> is hoeveel centimeter de veer langer wordt: uitrekking = lengte nu − lengte zonder gewicht.</li>
             <li>Wordt de kracht 2× zo groot, dan wordt de uitrekking ook 2× zo groot. Dat heet een <b>recht evenredig</b> verband. De grafiek is een rechte lijn door de oorsprong.</li>
-            <li>Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit. In de grafiek loopt de lijn van de stugge veer minder steil.</li>
-            <li>De kracht op de veer is hier de zwaartekracht op de gewichtjes: F<sub>z</sub> = m × g, met m in kg en g = 10 N/kg.</li>
+            <li class="alleen-vwo">Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit en heeft een grote veerconstante.</li>
+            <li class="alleen-tl">Een <b>slappe veer</b> rekt makkelijk uit. Een <b>stugge veer</b> rekt moeilijk uit. In de grafiek loopt de lijn van de stugge veer minder steil.</li>
+            <li class="alleen-tl">De kracht op de veer is hier de zwaartekracht op de gewichtjes: F<sub>z</sub> = m × g, met m in kg en g = 10 N/kg.</li>
+            <li class="alleen-vwo">De kracht op de veer is hier de zwaartekracht op de gewichtjes: F<sub>z</sub> = m × g, met m in kg en g = 9,8 N/kg.</li>
             <li>Reken gram eerst om naar kilogram: deel door 1000. Bijvoorbeeld 250 g = 0,25 kg.</li>
+          </ul></details>
+          <details class="alleen-vwo" open><summary>Vwo 3: de veerconstante</summary><ul>
+            <li>Voor een veer geldt <b>F<sub>v</sub> = C × u</b>. F<sub>v</sub> is de veerkracht in N, u de uitrekking in m en C de <b>veerconstante</b> in N/m.</li>
+            <li>C is de kracht die nodig is om de veer 1 m uit te rekken. Hoe groter C, hoe <b>stugger</b> de veer.</li>
+            <li>Reken de uitrekking eerst om naar meter: 2,5 cm = 0,025 m.</li>
+            <li>1 N/cm = 100 N/m. Van N/m naar N/cm: deel door 100.</li>
+            <li>In een (F,u)-diagram staat F verticaal en u horizontaal. Je krijgt een rechte lijn door de oorsprong. Kies een punt op de lijn en reken C = F ÷ u. Hoe steiler de lijn, hoe stugger de veer.</li>
+            <li>Indrukken werkt hetzelfde: u is dan hoeveel de veer korter wordt.</li>
+            <li>Hangt of staat iets stil op een veer, dan is de veerkracht even groot als de zwaartekracht. Bij een sprong of een val rekt de veer verder uit: dan is de veerkracht groter dan de zwaartekracht.</li>
           </ul></details>
           <details><summary>De krachtmeter</summary><ul>
             <li>In een krachtmeter zit een spiraalveer. Een ander woord voor krachtmeter is <b>veerunster</b>.</li>
@@ -184,9 +200,10 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: model, aansluiting en bronnen</summary>
     <p><b>Aansluiting.</b> Nova nask 3TL H3 §3.2 (3.2.1 uitrekking en kracht, 3.2.2 krachtmeter of veerunster, 3.2.3 zwaartekracht berekenen, 3.2.5 g op andere planeten) en de proeven 1, 2, 3 en 5. Ook 4TL H10 §10.1 (10.1.2 een geschikte krachtmeter kiezen, 10.1.5 zwaartekracht) en, voor basis en kader, vmbo-B H4 §4.3.</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Dan krijgt de leerling een eigen leerpad bij hoofdstuk Kracht en beweging, paragraaf Krachten meten: veerconstante (F<sub>v</sub> = C × u, C in N/m), het (F,u)-diagram met F verticaal, eenheden N/cm en N/m, veren in de praktijk (indrukken, bungee, trampoline, knikkerschieter) en de krachtmeter. Overal geldt g = 9,8 N/kg. De opgaven zijn eigen varianten, geen kopieën uit het boek. De keuze blijft bewaard in de browser.</p>
     <p><b>Leerpad.</b> Een ronde is 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na 2 (vanaf Met hulp) of 3 (vanaf Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. Met hulp en Minder hulp: de vraag in stappen. Zelfstandig: alle antwoorden in één keer. "Doe voor" en "Toon uitwerking" tellen als niet foutloos. De voortgang staat alleen in deze browser (localStorage).</p>
     <p><b>Model.</b> Veren rekken recht evenredig uit (0,5 tot 3 cm per newton). Het elastiek volgt u = 3·F<sup>0,6</sup> en is dus niet recht evenredig. Een veer die verder uitrekt dan zijn maximum, blijft langer: 0,4 × het teveel, hoogstens 3 cm. g: aarde 10 N/kg (9,8), maan 1,6, Mars 3,7, Venus 8,9, Jupiter 24,8 N/kg. Krachtmeters: bereik 1 tot 50 N, steeds 50 schaaldelen. De tekeningen zijn schematisch en eigen werk.</p>
-    <p><b>Links.</b> <code>#niveau1</code> tot en met <code>#niveau6</code> starten direct een ronde; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad.</p>
+    <p><b>Links.</b> <code>#niveau1</code> tot en met <code>#niveau6</code> starten direct een ronde; <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voor vwo 3: <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau11</code> tot en met <code>#niveau16</code> starten direct een vwo-ronde.</p>
   </details>
 
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
@@ -258,22 +275,25 @@ var PLAATSEN=[{naam:'de aarde',g:10,kleur:'#9cc5a1'},{naam:'de maan',g:1.6,kleur
 var METERS=[{R:1,d:0.02},{R:2.5,d:0.05},{R:5,d:0.1},{R:10,d:0.2},{R:50,d:1}];
 
 /* ---------- niveau 1: veer uitrekken (meetreeks van vier metingen per veer) ---------- */
-var S={modus:'oefenen',niveau:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,nr:1,reeks:null,keuzes:[],vrij:{veer:0,plaats:0,n:0,blijvend:0,punten:[]}};
+var S={vwo:false,modus:'oefenen',niveau:1,taak:null,klaar:false,pogingen:0,goed:0,gemaakt:0,nr:1,reeks:null,keuzes:[],vrij:{veer:0,plaats:0,n:0,blijvend:0,punten:[]}};
+function G(){return S.vwo?9.8:10}
+function gTxt(){return nl(G())+' N/kg'}
+function afr(x){return Math.round(x*1000)/1000}
 function sceneVeer(L0,u,n,m,loep){var yb=Y0+(L0+u)*PX,x=200;
   return statief(x)+liniaal(300,24)+veerPad(x,Y0,yb,26)+wijzerLin(x+14,298,yb)+gewichten(x,yb,n,n+' × '+m+' g')}
 function maak1(){
   if(!S.reeks||S.reeks.punten.length>=4){var c=kies([0.8,1.2,2,3]);S.reeks={c:c,L0:kies([8,9.5,10,12]),m:c>=2?50:kies([50,100]),punten:[],gehad:[]}}
   var R=S.reeks,n,F,u,poging=0;
-  do{n=kies(reeks(1,6,1));F=n*R.m/100;u=r1(F*R.c)}while((R.gehad.indexOf(n)>=0||u>10||R.L0+u>22)&&++poging<200);
+  do{n=kies(reeks(1,6,1));F=afr(n*R.m/1000*G());u=r1(F*R.c)}while((R.gehad.indexOf(n)>=0||u>10||R.L0+u>22)&&++poging<200);
   R.gehad.push(n);var L=r1(R.L0+u);
   return{scene:sceneVeer(R.L0,u,n,R.m,true),lens:{x:322,y:Y0+L*PX},
     tekst:'Aan een veer hangen '+n+' gewichtjes van '+R.m+' g. Zonder gewichtjes is de veer '+nl(R.L0,1)+' cm lang. De nul van de liniaal zit bij de bovenkant van de veer.',
     opdracht:'Lees de lengte van de veer af. Bereken de uitrekking en de kracht op de veer.',
-    gegevens:[['Lengte zonder gewichtjes',nl(R.L0,1)+' cm'],['Massa van één gewichtje',R.m+' g'],['g op aarde','10 N/kg'],['Meting',(R.punten.length+1)+' van 4 met deze veer']],
+    gegevens:[['Lengte zonder gewichtjes',nl(R.L0,1)+' cm'],['Massa van één gewichtje',R.m+' g'],['g op aarde',gTxt()],['Meting',(R.punten.length+1)+' van 4 met deze veer']],
     tip:'Schuif het vergrootglas over de rode wijzer. Eén klein streepje is 1 mm = 0,1 cm.',
     velden:[{label:'Lengte van de veer',eenheid:'cm',waarde:L,tol:0.1},{label:'Uitrekking',eenheid:'cm',waarde:u,tol:0.1},{label:'Kracht op de veer',eenheid:'N',waarde:F,tol:0.01}],
     tips:['Lees de lengte af bij de rode wijzer. Gebruik het vergrootglas: tel de millimeters na het hele getal.','Uitrekking = lengte nu − lengte zonder gewichtjes = lengte − '+nl(R.L0,1)+' cm.','De kracht is de zwaartekracht op de gewichtjes. Massa samen = '+n+' × '+R.m+' g = '+(n*R.m)+' g = '+nl(n*R.m/1000)+' kg. Reken F = m × g.'],
-    uitleg:['De wijzer staat bij '+nl(L,1)+' cm: de veer is '+nl(L,1)+' cm lang.','Uitrekking = '+nl(L,1)+' cm − '+nl(R.L0,1)+' cm = '+nl(u,1)+' cm.','Massa = '+n+' × '+R.m+' g = '+(n*R.m)+' g = '+nl(n*R.m/1000)+' kg. F = m × g = '+nl(n*R.m/1000)+' kg × 10 N/kg = '+nl(F)+' N.'],
+    uitleg:['De wijzer staat bij '+nl(L,1)+' cm: de veer is '+nl(L,1)+' cm lang.','Uitrekking = '+nl(L,1)+' cm − '+nl(R.L0,1)+' cm = '+nl(u,1)+' cm.','Massa = '+n+' × '+R.m+' g = '+(n*R.m)+' g = '+nl(n*R.m/1000)+' kg. F = m × g = '+nl(n*R.m/1000)+' kg × '+gTxt()+' = '+nl(F)+' N.'],
     naGoed:function(){R.punten.push([F,u]);return meetreeksTekst(R)}};
 }
 function meetreeksTekst(R){
@@ -281,7 +301,7 @@ function meetreeksTekst(R){
   var svg='<svg viewBox="0 0 300 220" role="img" aria-label="Grafiek van jouw meetpunten" style="width:100%;max-width:300px;height:auto;background:var(--canvas);border:1px solid var(--line);border-radius:8px">'+
     grafiek(54,170,220,140,Fm,um,Fm>6?2:1,um>8?2:1,[{f:function(F){return F*R.c},kleur:p.length>=2?'var(--kracht)':'transparent',punten:p}])+'</svg>';
   var tekst=p.length<2?'Je eerste meetpunt staat in de grafiek. Meet nog een paar keer met deze veer.':
-    (p.length<4?'Je meetpunten liggen op een rechte lijn door de oorsprong.':'Klaar met deze veer. Alle punten liggen op een rechte lijn door de oorsprong: het verband is recht evenredig. Deze veer rekt '+nl(R.c,1)+' cm uit per newton. De volgende opgave gaat over een andere veer.');
+    (p.length<4?'Je meetpunten liggen op een rechte lijn door de oorsprong.':'Klaar met deze veer. Alle punten liggen op een rechte lijn door de oorsprong: het verband is recht evenredig. Deze veer rekt '+nl(R.c,1)+' cm uit per newton. '+(S.vwo?'De veerconstante is dus C = 1 N ÷ '+nl(R.c/100,3)+' m = '+nl(100/R.c,1)+' N/m. ':'')+'De volgende opgave gaat over een andere veer.');
   return '<h3>Jouw meetpunten met deze veer</h3>'+svg+'<p class="melding">'+tekst+'</p>';
 }
 
@@ -327,14 +347,14 @@ function maak3(){
   var soort=kies(['aflezen','aflezen','kiezen','water']);
   if(soort==='kiezen'){
     var set=kies([[0,2,4],[1,2,3],[0,3,4],[1,3,4]]).map(function(i){return METERS[i]}),hoog=set[2].R,massa,Fz,goed,p=0;
-    do{massa=kies([20,40,60,80,150,200,300,450,700,900,1500,2400,3500]);Fz=massa/100;goed=-1;for(var i=0;i<3;i++)if(Fz<=set[i].R&&goed<0)goed=i}while((goed<1&&Math.random()<0.7||Fz>hoog)&&++p<100);
+    do{massa=kies([20,40,60,80,150,200,300,450,700,900,1500,2400,3500]);Fz=afr(massa/1000*G());goed=-1;for(var i=0;i<3;i++)if(Fz<=set[i].R&&goed<0)goed=i}while((goed<1&&Math.random()<0.7||Fz>hoog)&&++p<100);
     if(goed<0)return maak3();
     var sc='';set.forEach(function(m,i){sc+=kmeter(120+i*180,70,m.R,m.d,null,null)+T(120+i*180,520,'krachtmeter '+'ABC'[i],'t-vet','middle')});
     return{scene:sc,tekst:'Je wilt de zwaartekracht meten op een voorwerp met een massa van '+massa+' g. Je hebt drie krachtmeters.',opdracht:'Met welke krachtmeter meet je het nauwkeurigst, zonder de veer te ver uit te rekken?',
-      gegevens:[['Massa',massa+' g'],['g','10 N/kg']],tip:'Reken eerst uit hoe groot de zwaartekracht is.',velden:[],
+      gegevens:[['Massa',massa+' g'],['g',gTxt()]],tip:'Reken eerst uit hoe groot de zwaartekracht is.',velden:[],
       vragen:[{vraag:'Kies een krachtmeter.',opties:set.map(function(m,i){return 'Krachtmeter '+'ABC'[i]+' (bereik '+nl(m.R)+' N)'}),goed:goed}],
-      tips:['Fz = '+nl(massa/1000)+' kg × 10 N/kg = '+nl(Fz)+' N. Het bereik moet minstens zo groot zijn. Van de meters die groot genoeg zijn, kies je die met het kleinste bereik.'],
-      uitleg:['Fz = m × g = '+nl(massa/1000)+' kg × 10 N/kg = '+nl(Fz)+' N.',(goed>0?(goed>1?'Krachtmeters A en B hebben':'Krachtmeter A heeft')+' een te klein bereik: de veer zou te ver uitrekken. ':'')+'Krachtmeter '+'ABC'[goed]+' is groot genoeg en heeft de slapste veer.','Met de kleinste meter die nog groot genoeg is, meet je het nauwkeurigst.']};
+      tips:['Fz = '+nl(massa/1000)+' kg × '+gTxt()+' = '+nl(Fz)+' N. Het bereik moet minstens zo groot zijn. Van de meters die groot genoeg zijn, kies je die met het kleinste bereik.'],
+      uitleg:['Fz = m × g = '+nl(massa/1000)+' kg × '+gTxt()+' = '+nl(Fz)+' N.',(goed>0?(goed>1?'Krachtmeters A en B hebben':'Krachtmeter A heeft')+' een te klein bereik: de veer zou te ver uitrekken. ':'')+'Krachtmeter '+'ABC'[goed]+' is groot genoeg en heeft de slapste veer.','Met de kleinste meter die nog groot genoeg is, meet je het nauwkeurigst.']};
   }
   var M=kies(METERS),k,v;
   if(soort==='water'){
@@ -347,13 +367,13 @@ function maak3(){
       tips:['Tel vanaf het dichtstbijzijnde getal de streepjes tot de wijzer. Eén streepje is '+nl(M.d)+' N.','Lees de rechter meter op dezelfde manier af.','Opwaartse kracht = in lucht − in water.'],
       uitleg:['In lucht: '+nl(v1)+' N. Dat is de zwaartekracht op het blokje.','In water: '+nl(v2)+' N.','Opwaartse kracht = '+nl(v1)+' N − '+nl(v2)+' N = '+nl(Fo)+' N.']};
   }
-  k=kies(reeks(6,47,1));v=Math.round(k*M.d*1000)/1000;var gram=Math.round(v*100*1000)/1000;
+  k=kies(reeks(6,47,1));v=Math.round(k*M.d*1000)/1000;var gram=S.vwo?Math.round(v/G()*1000):Math.round(v*100*1000)/1000;
   var sc5=kmeter(240,90,M.R,M.d,v,blokje('?'));
   return{scene:sc5,lens:{x:248,y:90+20+v/M.d*6},tekst:'Een blokje hangt stil aan een krachtmeter (veerunster) met een bereik van '+nl(M.R)+' N.',opdracht:'Lees de krachtmeter af. Bereken daarna de massa van het blokje.',
-    gegevens:[['Bereik',nl(M.R)+' N'],['g','10 N/kg']],tip:'Kijk eerst hoeveel newton één klein streepje is. Het vergrootglas helpt bij het aflezen.',
-    velden:[{label:'Kracht',eenheid:'N',waarde:v,tol:M.d/2+1e-9},{label:'Massa',eenheid:'g',waarde:gram,tol:M.d*50+1e-9}],
-    tips:['Tussen twee getallen zitten 5 streepjes. Eén streepje is '+nl(M.d)+' N. Tel vanaf het getal boven de wijzer.','m = F ÷ g = '+nl(v)+' N ÷ 10 N/kg = '+nl(v/10)+' kg. Reken om naar gram: × 1000.'],
-    uitleg:['Eén klein streepje is '+nl(M.d)+' N. De wijzer staat bij '+nl(v)+' N.','De krachtmeter meet de zwaartekracht: Fz = '+nl(v)+' N.','m = Fz ÷ g = '+nl(v)+' ÷ 10 = '+nl(v/10)+' kg = '+nl(gram)+' g.']};
+    gegevens:[['Bereik',nl(M.R)+' N'],['g',gTxt()]],tip:'Kijk eerst hoeveel newton één klein streepje is. Het vergrootglas helpt bij het aflezen.',
+    velden:[{label:'Kracht',eenheid:'N',waarde:v,tol:M.d/2+1e-9},{label:'Massa',eenheid:'g',waarde:gram,tol:M.d/G()*500+(S.vwo?0.6:0)+1e-9}],
+    tips:['Tussen twee getallen zitten 5 streepjes. Eén streepje is '+nl(M.d)+' N. Tel vanaf het getal boven de wijzer.','m = F ÷ g = '+nl(v)+' N ÷ '+gTxt()+' = '+nl(afr(v/G()))+' kg. Reken om naar gram: × 1000.'+(S.vwo?' Rond af op hele grammen.':'')],
+    uitleg:['Eén klein streepje is '+nl(M.d)+' N. De wijzer staat bij '+nl(v)+' N.','De krachtmeter meet de zwaartekracht: Fz = '+nl(v)+' N.','m = Fz ÷ g = '+nl(v)+' ÷ '+nl(G())+' = '+nl(afr(v/G()))+' kg '+(S.vwo?'≈':'=')+' '+nl(gram)+' g.']};
 }
 
 /* ---------- niveau 4: elastisch of plastisch ---------- */
@@ -430,7 +450,169 @@ function maak5(){
     tips:['Je massa hangt niet af van de plek. Fz = m × g wel: g is daar anders.','g hangt af van de planeet of maan zelf.'],
     uitleg:['Je massa blijft overal 80 kg. Op '+p.naam+' is Fz = 80 × '+nl(p.g)+' = '+nl(80*p.g)+' N, op aarde 800 N.','De waarde van g hangt af van de massa en de grootte van de planeet of maan.']};
 }
+/* ---------- vwo 3: veerconstante (F = C × u), (F,u)-diagram en veren in de praktijk. Eigen opgaven, g = 9,8 N/kg ---------- */
+function relTol(x,r,min){return Math.max(min||0.01,Math.abs(x)*r)}
+function sceneC(uCm,blok,maat,extra){
+  var L0=8,x=230,yb=Y0+(L0+uCm)*PX,y0=Y0+L0*PX,bx=x+62;
+  var t=statief(x)+veerPad(x,Y0,yb,26)+'<rect class="f-hout rand" x="'+(x-30)+'" y="'+r1(yb)+'" width="60" height="44" rx="4"/>';
+  t+='<line x1="'+(x-50)+'" y1="'+r1(y0)+'" x2="'+(x+50)+'" y2="'+r1(y0)+'" style="stroke:#2b59c3;stroke-width:2;stroke-dasharray:7 5"/>'+T(x-56,y0+4,'zonder kracht','t-klein','end');
+  t+=L4(bx,y0,bx,yb)+L4(bx-6,y0,bx+6,y0)+L4(bx-6,yb,bx+6,yb)+T(bx+10,(y0+yb)/2+5,maat,'t-vet');
+  t+=T(x,yb+72,blok,'t-vet','middle');
+  if(extra)t+='<rect x="380" y="90" width="196" height="44" rx="8" class="f-canvas" style="stroke:var(--line)"/>'+T(478,118,extra,'t-vet','middle');
+  return t}
+function poppetje(x,y,s,kop){s=s||1;var d='M'+x+' '+r1(y+24*s)+'V'+r1(y+60*s)+'M'+x+' '+r1(y+34*s)+'L'+r1(x-16*s)+' '+r1(y+50*s)+'M'+x+' '+r1(y+34*s)+'L'+r1(x+16*s)+' '+r1(y+50*s)+'M'+x+' '+r1(y+60*s)+'L'+r1(x-12*s)+' '+r1(y+90*s)+'M'+x+' '+r1(y+60*s)+'L'+r1(x+12*s)+' '+r1(y+90*s);
+  var g='<circle class="f-licht rand" cx="'+x+'" cy="'+r1(y+12*s)+'" r="'+r1(12*s)+'"/><path class="lijn" style="stroke-width:3" d="'+d+'"/>';
+  return kop?'<g transform="rotate(180 '+x+' '+r1(y+45*s)+')">'+g+'</g>':g}
+var CS=[40,50,60,80,100,120,150,200,250,300,400,500],UCM=[1,1.5,2,2.5,3,4,5,6,8,10];
+function maakV1(){
+  var soort=kies(['F','C','u','eenheid','stug']),C,uCm,F,um;
+  if(soort==='eenheid'){
+    var naarM=Math.random()<0.5,Cm=kies([20,25,40,60,75,120,150,250,300,450,600,800]),Ccm=afr(Cm/100),geg=naarM?nl(Ccm)+' N/cm':nl(Cm)+' N/m';
+    return{scene:sceneC(4,'kracht F','u','C = '+geg),tekst:'Een veer heeft een veerconstante van '+geg+'.',
+      opdracht:naarM?'Reken de veerconstante om naar N/m.':'Reken de veerconstante om naar N/cm.',gegevens:[],
+      tip:'1 m = 100 cm. Voor 1 m uitrekking heb je 100 keer zoveel kracht nodig als voor 1 cm.',
+      velden:[{label:'Veerconstante',eenheid:naarM?'N/m':'N/cm',waarde:naarM?Cm:Ccm,tol:naarM?0.5:0.005}],
+      tips:[naarM?'Van N/cm naar N/m: vermenigvuldig met 100.':'Van N/m naar N/cm: deel door 100.'],
+      uitleg:[naarM?nl(Ccm)+' N/cm: je hebt '+nl(Ccm)+' N nodig voor 1 cm uitrekking.':nl(Cm)+' N/m: je hebt '+nl(Cm)+' N nodig voor 1 m = 100 cm uitrekking.',
+        naarM?'Voor 1 m = 100 cm is 100 keer zoveel nodig: '+nl(Ccm)+' × 100 = '+nl(Cm)+' N/m.':'Voor 1 cm is 100 keer zo weinig nodig: '+nl(Cm)+' ÷ 100 = '+nl(Ccm)+' N/cm.']};
+  }
+  if(soort==='stug'){
+    var CA=kies([100,150,200,300,400]),CB;do{CB=kies([50,80,120,250,500,600])}while(CB===CA);
+    var uB=kies([1,2,4,5]),FB=afr(CB*uB/100),stB=CB>CA;
+    return{scene:sceneC(uB,'F = '+nl(FB)+' N','u = '+nl(uB)+' cm','veer B'),tekst:'Veer A heeft een veerconstante van '+CA+' N/m. Veer B rekt '+nl(uB)+' cm uit als je er met '+nl(FB)+' N aan trekt.',
+      opdracht:'Bereken de veerconstante van veer B. Welke veer is het stugst?',gegevens:[['Veer A','C = '+CA+' N/m'],['Veer B','F = '+nl(FB)+' N bij u = '+nl(uB)+' cm']],
+      tip:'Reken de uitrekking eerst om naar meter. Gebruik dan F = C × u, dus C = F ÷ u.',
+      velden:[{label:'Uitrekking van veer B',eenheid:'m',waarde:afr(uB/100),tol:0.0005},{label:'Veerconstante van veer B',eenheid:'N/m',waarde:CB,tol:relTol(CB,0.01,0.5)}],
+      vragen:[{vraag:'Welke veer is het stugst?',opties:['Veer A','Veer B'],goed:stB?1:0}],
+      tips:['Deel door 100: '+nl(uB)+' cm = '+nl(afr(uB/100))+' m.','C = F ÷ u = '+nl(FB)+' N ÷ '+nl(afr(uB/100))+' m.','Hoe groter C, hoe stugger de veer. Vergelijk '+CA+' N/m met jouw antwoord.'],
+      uitleg:['u = '+nl(uB)+' cm = '+nl(afr(uB/100))+' m.','C = F ÷ u = '+nl(FB)+' ÷ '+nl(afr(uB/100))+' = '+CB+' N/m.','Veer '+(stB?'B':'A')+' heeft de grootste veerconstante ('+(stB?CB:CA)+' N/m). Die is het stugst.']};
+  }
+  C=kies(CS);uCm=kies(UCM);um=afr(uCm/100);F=afr(C*um);
+  if(F<0.2||F>60)return maakV1();
+  if(soort==='F')return{scene:sceneC(uCm,'F = ? N','u = '+nl(uCm)+' cm','C = '+C+' N/m'),tekst:'Een veer heeft een veerconstante van '+C+' N/m. Je rekt de veer '+nl(uCm)+' cm uit.',
+      opdracht:'Bereken de kracht die daarvoor nodig is.',gegevens:[['Veerconstante C',C+' N/m'],['Uitrekking u',nl(uCm)+' cm']],
+      tip:'C staat in N/m. Reken de uitrekking dus eerst om naar meter.',
+      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,tol:relTol(F,0.01,0.01)}],
+      tips:['Deel door 100: '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u = '+C+' N/m × '+nl(um)+' m.'],
+      uitleg:['u = '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u = '+C+' × '+nl(um)+' = '+nl(F)+' N.']};
+  if(soort==='C')return{scene:sceneC(uCm,'F = '+nl(F)+' N','u = '+nl(uCm)+' cm','C = ?'),tekst:'Je trekt met '+nl(F)+' N aan een veer. De veer rekt '+nl(uCm)+' cm uit.',
+      opdracht:'Bereken de veerconstante in N/m.',gegevens:[['Veerkracht F',nl(F)+' N'],['Uitrekking u',nl(uCm)+' cm']],
+      tip:'Reken de uitrekking om naar meter. Gebruik F = C × u, dus C = F ÷ u.',
+      velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,0.5)}],
+      tips:['Deel door 100: '+nl(uCm)+' cm = '+nl(um)+' m.','C = F ÷ u = '+nl(F)+' N ÷ '+nl(um)+' m.'],
+      uitleg:['u = '+nl(uCm)+' cm = '+nl(um)+' m.','F = C × u, dus C = F ÷ u = '+nl(F)+' ÷ '+nl(um)+' = '+C+' N/m.']};
+  return{scene:sceneC(uCm,'F = '+nl(F)+' N','u = ?','C = '+C+' N/m'),tekst:'Een veer heeft een veerconstante van '+C+' N/m. Je trekt er met '+nl(F)+' N aan.',
+    opdracht:'Bereken de uitrekking in meter en in centimeter.',gegevens:[['Veerconstante C',C+' N/m'],['Veerkracht F',nl(F)+' N']],
+    tip:'Gebruik F = C × u, dus u = F ÷ C. Dan krijg je u in meter.',
+    velden:[{label:'Uitrekking',eenheid:'m',waarde:um,tol:0.0005},{label:'Uitrekking',eenheid:'cm',waarde:uCm,tol:0.05}],
+    tips:['u = F ÷ C = '+nl(F)+' N ÷ '+C+' N/m.','Van meter naar centimeter: vermenigvuldig met 100.'],
+    uitleg:['u = F ÷ C = '+nl(F)+' ÷ '+C+' = '+nl(um)+' m.',nl(um)+' m × 100 = '+nl(uCm)+' cm.']};
+}
+/* (F,u)-diagram zoals in het boek: uitrekking horizontaal (m), veerkracht verticaal (N) */
+function grafiekFu(x0,y0,w,h,umax,Fmax,sU,sF,lijnen,titel){
+  var t='',u,F,X=function(v){return x0+v/umax*w},Y=function(f){return y0-f/Fmax*h};
+  for(u=0;u<=umax+1e-9;u+=sU/2)t+=L4(X(u),y0,X(u),y0-h,'raster');
+  for(F=0;F<=Fmax+1e-9;F+=sF/2)t+=L4(x0,Y(F),x0+w,Y(F),'raster');
+  t+=L4(x0,y0,x0+w+8,y0)+L4(x0,y0,x0,y0-h-8);
+  for(u=0;u<=umax+1e-9;u+=sU)t+=T(X(u),y0+18,nl(afr(u)),'t-klein','middle');
+  for(F=0;F<=Fmax+1e-9;F+=sF)t+=T(x0-8,Y(F)+4,nl(afr(F)),'t-klein','end');
+  t+=T(x0+w/2,y0+40,'uitrekking u (m)','t','middle')+'<text class="t" transform="translate('+(x0-46)+' '+(y0-h/2)+') rotate(-90)" text-anchor="middle">veerkracht F (N)</text>';
+  if(titel)t+=T(x0,y0-h-18,titel,'t-vet');
+  lijnen.forEach(function(l){var uE=Math.min(l.tot||umax,Fmax/l.C);
+    t+='<path class="grafieklijn" style="stroke:'+l.kleur+'" d="M'+r1(X(0))+' '+r1(Y(0))+'L'+r1(X(uE))+' '+r1(Y(l.C*uE))+'"/>';
+    (l.punten||[]).filter(function(p){return l.C*p<=Fmax+1e-9}).forEach(function(p){t+='<circle class="punt-g" cx="'+r1(X(p))+'" cy="'+r1(Y(l.C*p))+'" r="4.5" style="fill:'+l.kleur+'"/>'});
+    if(l.label)t+=T(X(uE)-8,Y(l.C*uE)-12,l.label,'t-label','end')});
+  return t}
+var FAS=[[20,5],[40,10],[60,10],[80,20],[100,20]];
+function fAs(Fnodig){for(var i=0;i<FAS.length;i++)if(FAS[i][0]>=Fnodig-1e-9)return FAS[i];return FAS[FAS.length-1]}
+function maakV2(){
+  var soort=kies(['bepaal','bepaal','stug','voorspel']),UM=0.4,SU=0.1;
+  if(soort==='stug'){
+    var p=schud([kies([25,50,75]),kies([125,150,200,250])]),A=p[0],B=p[1],as=fAs(Math.max(A,B)*UM),stug=A>B?0:1;
+    var uA=[0.1,0.2,0.3,0.4].filter(function(u){return A*u<=as[0]+1e-9}).pop();
+    var sc=grafiekFu(100,520,430,420,UM,as[0],SU,as[1],[{C:A,kleur:'var(--k1)',label:'veer A',punten:[0.1,0.2,0.3,0.4]},{C:B,kleur:'var(--k2)',label:'veer B',punten:[0.1,0.2,0.3,0.4]}],'(F,u)-diagram van twee veren');
+    return{scene:sc,tekst:'In het diagram staan de metingen aan twee veren. De veerkracht staat verticaal, de uitrekking horizontaal.',opdracht:'Welke veer is het stugst? Bepaal daarna de veerconstante van veer A.',gegevens:[],
+      tip:'Vergelijk bij dezelfde uitrekking de kracht. Bij een stugge veer heb je meer kracht nodig.',
+      velden:[{label:'Veerconstante van veer A',eenheid:'N/m',waarde:A,tol:(as[1]/4)/uA+0.5}],
+      vragen:[{vraag:'Welke veer is het stugst?',opties:['Veer A','Veer B'],goed:stug}],
+      tips:['Kies een punt van veer A ver van de oorsprong, bijvoorbeeld bij u = '+nl(uA)+' m. Lees de kracht af en reken C = F ÷ u.','Hoe steiler de lijn in een (F,u)-diagram, hoe meer kracht per meter: hoe stugger de veer.'],
+      uitleg:['Bij u = '+nl(uA)+' m is de kracht op veer A '+nl(afr(A*uA))+' N.','C = F ÷ u = '+nl(afr(A*uA))+' ÷ '+nl(uA)+' = '+A+' N/m.','Veer '+'AB'[stug]+' heeft de steilste lijn en de grootste veerconstante ('+Math.max(A,B)+' N/m). Die is het stugst.']};
+  }
+  var C=kies([25,50,75,100,125,150,200,250]),as2=fAs(C*0.3),punten=[0.1,0.2,0.3,0.4].filter(function(u){return C*u<=as2[0]+1e-9}),uP=punten[punten.length-1],FP=afr(C*uP);
+  if(soort==='voorspel'){
+    var tot=punten.length>=2?punten[1]:punten[0],Fn=kies([3,4,5])*C*tot,uN=afr(Fn/C);
+    var sc2=grafiekFu(100,520,430,420,UM,as2[0],SU,as2[1],[{C:C,kleur:'var(--kracht)',punten:punten.filter(function(u){return u<=tot+1e-9}),tot:tot}],'Metingen aan een veer');
+    var uT=tot,FT=afr(C*tot);
+    return{scene:sc2,tekst:'Je meet aan een veer. De metingen staan in het diagram. Daarna hang je er een kracht van '+nl(afr(Fn))+' N aan. Die past niet meer in het diagram.',
+      opdracht:'Bepaal de veerconstante en bereken de uitrekking bij '+nl(afr(Fn))+' N.',gegevens:[],
+      tip:'Bepaal eerst C met een punt uit het diagram. Gebruik daarna u = F ÷ C.',
+      velden:[{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:(as2[1]/4)/uT+0.5},{label:'Uitrekking bij '+nl(afr(Fn))+' N',eenheid:'m',waarde:uN,tol:relTol(uN,0.05,0.005)}],
+      tips:['Neem het laatste meetpunt: bij u = '+nl(uT)+' m is F = '+nl(FT)+' N. C = F ÷ u.','u = F ÷ C = '+nl(afr(Fn))+' N ÷ jouw C.'],
+      uitleg:['Bij u = '+nl(uT)+' m is F = '+nl(FT)+' N. C = '+nl(FT)+' ÷ '+nl(uT)+' = '+C+' N/m.','u = F ÷ C = '+nl(afr(Fn))+' ÷ '+C+' = '+nl(uN)+' m.']};
+  }
+  var sc3=grafiekFu(100,520,430,420,UM,as2[0],SU,as2[1],[{C:C,kleur:'var(--kracht)',punten:punten}],'Metingen aan een veer');
+  return{scene:sc3,tekst:'In het diagram staat de veerkracht tegen de uitrekking van een veer. De lijn is recht en gaat door de oorsprong: het verband is recht evenredig.',
+    opdracht:'Lees de kracht af bij u = '+nl(uP)+' m en bepaal de veerconstante.',gegevens:[],
+    tip:'Zoek '+nl(uP)+' m op de horizontale as. Ga recht omhoog naar de lijn en dan opzij naar de verticale as.',
+    velden:[{label:'Kracht bij '+nl(uP)+' m',eenheid:'N',waarde:FP,tol:as2[1]/4},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:(as2[1]/4)/uP+0.5}],
+    tips:['Eén hokje verticaal is '+nl(as2[1]/2)+' N. Lees af waar de lijn bij '+nl(uP)+' m is.','C = F ÷ u = jouw kracht ÷ '+nl(uP)+' m.'],
+    uitleg:['Bij u = '+nl(uP)+' m is F = '+nl(FP)+' N.','C = F ÷ u = '+nl(FP)+' ÷ '+nl(uP)+' = '+C+' N/m.','Tip: kies een punt ver van de oorsprong. Dan meet je nauwkeuriger.']};
+}
+/* veren in de praktijk */
+function maakV3(){
+  var soort=kies(['bak','bungee','trampoline','schieter']),g=9.8,m,u,Fz,C;
+  var grond='<rect class="f-grond rand" x="30" y="500" width="540" height="20"/>';
+  var LAAG={vraag:'Wat geldt in het laagste punt?',opties:['De veerkracht is groter dan de zwaartekracht.','De veerkracht is even groot als de zwaartekracht.','De veerkracht is kleiner dan de zwaartekracht.'],goed:0};
+  if(soort==='bak'){
+    m=kies([40,50,60,80,100]);u=kies([1,1.5,2,2.5,4]);Fz=afr(m*g);var Fv=afr(Fz/2);C=Math.round(Fv/(u/100));
+    var sc='';[170,430].forEach(function(x){sc+=veerPad(x,410,500,40)});
+    sc=grond+sc+'<rect class="f-hout rand" x="110" y="330" width="380" height="80" rx="6"/><rect class="f-karton rand" x="220" y="250" width="160" height="80" rx="6"/>'+T(300,296,m+' kg','t-vet','middle')+T(300,560,'twee veren onder de bak, elk '+nl(u)+' cm ingedrukt','t','middle');
+    return{scene:sc,tekst:'Onder de laadbak van een bakfiets zitten twee veren. Je zet er een lading van '+m+' kg in. Elke veer draagt de helft. De veren worden '+nl(u)+' cm ingedrukt.',
+      opdracht:'Bereken de veerconstante van één veer.',gegevens:[['Massa lading',m+' kg'],['Ingedrukt',nl(u)+' cm'],['g',nl(g)+' N/kg']],
+      tip:'Bereken eerst de zwaartekracht. Elke veer draagt de helft. Indrukken werkt net als uitrekken: F = C × u.',
+      velden:[{label:'Zwaartekracht op de lading',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Kracht op één veer',eenheid:'N',waarde:Fv,tol:relTol(Fv,0.005,0.1)},{label:'Veerconstante van één veer',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,1)}],
+      tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','Twee veren delen de kracht: deel door 2.','u = '+nl(u)+' cm = '+nl(afr(u/100))+' m. C = F ÷ u.'],
+      uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','Per veer: '+nl(Fz)+' ÷ 2 = '+nl(Fv)+' N.','C = '+nl(Fv)+' ÷ '+nl(afr(u/100))+' ≈ '+C+' N/m.']};
+  }
+  if(soort==='bungee'){
+    m=kies([55,60,65,75,80,85]);u=kies([8,10,12,14,16]);Fz=afr(m*g);C=afr(Fz/u);
+    var sc2='<rect class="f-staal rand" x="60" y="40" width="480" height="24"/>'+elastiekPad(300,64,64+u*22)+poppetje(300,64+u*22,1.1,true)+
+      L4(420,64,420,64+u*22)+L4(414,64,426,64)+L4(414,64+u*22,426,64+u*22)+T(432,64+u*11,'koord '+u+' m langer','t-vet')+T(300,580,'stil hangen na de sprong','t','middle');
+    return{scene:sc2,tekst:'Een springer van '+m+' kg maakt een bungeesprong. Na het op en neer gaan hangt hij stil. Het koord is dan '+u+' m langer dan zonder springer.',
+      opdracht:'Bereken de veerconstante van het koord en beantwoord de vraag.',gegevens:[['Massa',m+' kg'],['Uitrekking bij stilhangen',u+' m'],['g',nl(g)+' N/kg']],
+      tip:'Hangt de springer stil, dan is de veerkracht even groot als de zwaartekracht.',
+      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,0.05)}],
+      vragen:[{vraag:'Tijdens de sprong rekt het koord veel verder uit. Daarna schiet de springer weer omhoog. '+LAAG.vraag,opties:LAAG.opties,goed:0}],
+      tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','Stil: F<sub>v</sub> = F<sub>z</sub>. C = F ÷ u = F<sub>z</sub> ÷ '+u+' m.','In het laagste punt is het koord verder uitgerekt dan bij stilhangen. Dan is ook de veerkracht groter. Daarom gaat de springer weer omhoog.'],
+      uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','Bij stilhangen is F<sub>v</sub> = F<sub>z</sub>. C = '+nl(Fz)+' ÷ '+u+' = '+nl(C,1)+' N/m.','In het laagste punt is u groter, dus F<sub>v</sub> = C × u is groter dan F<sub>z</sub>. De resulterende kracht wijst omhoog: de springer gaat weer omhoog.']};
+  }
+  if(soort==='trampoline'){
+    m=kies([35,40,45,50,55,60]);u=kies([6,8,10,12,15]);Fz=afr(m*g);C=Math.round(Fz/(u/100));
+    var yd=330+u*6,sc3=grond+'<rect class="f-staal rand" x="90" y="320" width="14" height="180"/><rect class="f-staal rand" x="496" y="320" width="14" height="180"/>'+
+      '<path class="lijn" style="stroke-width:4" d="M104 330 Q300 '+r1(2*yd-330)+' 496 330"/>'+poppetje(300,yd-92,1,false)+
+      L4(536,330,536,yd)+L4(530,330,542,330)+L4(530,yd,542,yd)+T(546,(330+yd)/2+5,nl(u)+' cm','t-vet');
+    return{scene:sc3,tekst:'Je staat stil op een trampoline. Je massa is '+m+' kg. Het doek zakt '+nl(u)+' cm in. Neem aan dat het doek met de veren werkt als één grote veer.',
+      opdracht:'Bereken de veerconstante van de trampoline en beantwoord de vraag.',gegevens:[['Massa',m+' kg'],['Inzakken bij stilstaan',nl(u)+' cm'],['g',nl(g)+' N/kg']],
+      tip:'Sta je stil, dan is de veerkracht omhoog even groot als de zwaartekracht.',
+      velden:[{label:'Zwaartekracht',eenheid:'N',waarde:Fz,tol:relTol(Fz,0.005,0.1)},{label:'Veerconstante',eenheid:'N/m',waarde:C,tol:relTol(C,0.01,1)}],
+      vragen:[{vraag:'Je landt na een hoge sprong. Het doek zakt veel verder in en je wordt weer omhooggeduwd. '+LAAG.vraag,opties:LAAG.opties,goed:0}],
+      tips:['F<sub>z</sub> = m × g = '+m+' × '+nl(g)+'.','u = '+nl(u)+' cm = '+nl(afr(u/100))+' m. C = F<sub>z</sub> ÷ u.','Het doek zakt verder in dan bij stilstaan. Dan is de veerkracht ook groter. Het doek moet je afremmen én weer omhoog duwen.'],
+      uitleg:['F<sub>z</sub> = '+m+' × '+nl(g)+' = '+nl(Fz)+' N.','C = '+nl(Fz)+' ÷ '+nl(afr(u/100))+' ≈ '+C+' N/m.','In het laagste punt is de uitrekking groter, dus is de veerkracht groter dan de zwaartekracht. Daardoor ga je weer omhoog.']};
+  }
+  C=kies([80,100,120,150,200,250]);u=kies([2,3,4,5,6]);var F=afr(C*u/100),L=Math.round((12-u)*20);
+  var sc4='<rect class="f-hout rand" x="60" y="300" width="480" height="16"/><rect class="f-staal rand" x="60" y="250" width="14" height="50"/>'+
+    '<g transform="rotate(-90 '+r1(74)+' 275)">'+veerPad(74,275,275+L,30)+'</g>'+'<circle class="f-rood rand" cx="'+r1(74+L+18)+'" cy="275" r="18"/>'+
+    L4(74+L,230,74+L+u*20,230,'dun')+T(74+L+u*10,222,nl(u)+' cm ingedrukt','t-vet','middle')+'<line x1="'+r1(74+L+u*20)+'" y1="236" x2="'+r1(74+L+u*20)+'" y2="300" style="stroke:#2b59c3;stroke-width:2;stroke-dasharray:6 4"/>'+T(300,380,'knikkerschieter, veer ingedrukt','t','middle');
+  return{scene:sc4,tekst:'In een knikkerschieter zit een veer met een veerconstante van '+C+' N/m. Je drukt de veer '+nl(u)+' cm in en houdt hem vast.',
+    opdracht:'Bereken de veerkracht en beantwoord de vraag.',gegevens:[['Veerconstante',C+' N/m'],['Ingedrukt',nl(u)+' cm']],
+    tip:'Indrukken werkt net als uitrekken. Reken de centimeters om naar meter.',
+    velden:[{label:'Ingedrukt',eenheid:'m',waarde:afr(u/100),tol:0.0005},{label:'Veerkracht',eenheid:'N',waarde:F,tol:relTol(F,0.01,0.01)}],
+    vragen:[{vraag:'Je laat los. De veer duwt de knikker weg en wordt steeds minder ingedrukt. Wat gebeurt er met de veerkracht?',opties:['Die wordt kleiner.','Die blijft gelijk.','Die wordt groter.'],goed:0}],
+    tips:['Deel door 100: '+nl(u)+' cm = '+nl(afr(u/100))+' m.','F = C × u = '+C+' × '+nl(afr(u/100))+'.','F = C × u: wordt u kleiner, dan wordt F ook kleiner.'],
+    uitleg:['u = '+nl(u)+' cm = '+nl(afr(u/100))+' m.','F = C × u = '+C+' × '+nl(afr(u/100))+' = '+nl(F)+' N.','Tijdens het lanceren wordt u kleiner. Daardoor wordt de veerkracht ook kleiner.']};
+}
 var MAAK={1:maak1,2:maak2,3:maak3,4:maak4,5:maak5};
+MAAK[11]=maak1;MAAK[12]=maakV1;MAAK[13]=maakV2;MAAK[14]=maak3;MAAK[15]=maakV3;MAAK[16]=function(){return MAAK[kies([11,12,13,14,15])]()};
 
 /* ---------- vrij proberen: twee veren, gewichtjes op een plank (zoals een practicumopstelling) ---------- */
 var VRIJVEREN=[
@@ -563,7 +745,7 @@ function lensPut(){var lens=$('lens'),use=$('lensUse');LENS.x=Math.max(0,Math.mi
 
 /* ---------- uitleg: twee veren met 2 en 4 gewichtjes ---------- */
 function uitlegScene(){var L0=10,c=1.5,t=statief(170)+'<rect class="f-staal rand" x="64" y="40" width="370" height="10"/>'+L4(380,50,380,Y0)+liniaal(250,24);
-  [[170,2],[380,4]].forEach(function(q){var u=q[1]*0.5*c,yb=Y0+(L0+u)*PX;t+=veerPad(q[0],Y0,yb,24)+gewichten(q[0],yb,q[1],'')+T(q[0],yb+q[1]*9+34,q[1]+' × 50 g = '+nl(q[1]*0.5)+' N','t-vet','middle')+T(q[0],yb+q[1]*9+54,'uitrekking '+nl(u,1)+' cm','t','middle')});
+  [[170,2],[380,4]].forEach(function(q){var F=afr(q[1]*0.05*G()),u=F*c,yb=Y0+(L0+u)*PX;t+=veerPad(q[0],Y0,yb,24)+gewichten(q[0],yb,q[1],'')+T(q[0],yb+q[1]*9+34,q[1]+' × 50 g = '+nl(F)+' N','t-vet','middle')+T(q[0],yb+q[1]*9+54,'uitrekking '+nl(u,1)+' cm','t','middle')});
   return t+T(480,140,'2× zoveel kracht','t-vet','middle')+T(480,160,'= 2× zoveel uitrekking','t-vet','middle')}
 
 /* ---------- leerpad: rondes van 6, 5 foutloos = beheerst, hulp past zich aan (LABSTIJL §5) ---------- */
@@ -580,6 +762,16 @@ var LEVELS=[
  {id:6,title:'Alles door elkaar',desc:'Veren, grafieken en krachtmeters gemengd.',ex:'onderdeel 1, 2 en 3'}
 ];
 MAAK[6]=function(){return MAAK[kies([1,2,3])]()};
+var LEVELS_VWO=[
+ {id:11,title:'Veer uitrekken',desc:'Lees de lengte af. Bereken de uitrekking en de kracht met g = 9,8 N/kg.',ex:'F = m × 9,8'},
+ {id:12,title:'Veerconstante',desc:'Reken met F = C × u en met N/m en N/cm.',ex:'2,0 cm = 0,020 m'},
+ {id:13,title:'(F,u)-diagram',desc:'Lees het diagram af en bepaal C. Welke veer is het stugst?',ex:'C = F ÷ u'},
+ {id:14,title:'Krachtmeter',desc:'Aflezen en de goede krachtmeter kiezen.',ex:'eerst: hoeveel newton is één streepje?'},
+ {id:15,title:'Veren in de praktijk',desc:'Vering, bungee, trampoline en een knikkerschieter.',ex:'stil: veerkracht = zwaartekracht'},
+ {id:16,title:'Alles door elkaar',desc:'Alle vwo-onderdelen gemengd.',ex:'onderdeel 1 tot en met 5'}
+];
+function LV(){return S.vwo?LEVELS_VWO:LEVELS}
+function lvl(id){return LEVELS.concat(LEVELS_VWO).filter(function(l){return l.id===id})[0]}
 var ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 var PROG=lees('voortgang',{}),R=null;
 
@@ -592,20 +784,21 @@ function renderOefen(){
   document.body.classList.toggle('vraag-actief',!!(R&&!R.klaar));scoreZet();
   if(R&&R.klaar)return renderResultaat();
   if(R){tekenTaak();return renderVraag()}
-  var next=LEVELS.filter(function(l){return !(PROG[l.id]&&PROG[l.id].mastered)})[0]||LEVELS[LEVELS.length-1];
+  var LS=LV(),next=LS.filter(function(l){return !(PROG[l.id]&&PROG[l.id].mastered)})[0]||LS[LS.length-1];
   lensZet(false);$('tekening').innerHTML=uitlegScene();
   caption('Kies een onderdeel','Werk van boven naar beneden. In het beeld zie je de proef.');
   $('blokOefen').innerHTML='<section class="card"><div class="kop"><h2>Leerpad</h2>'+info('Hoe werkt de hulp?',
       '<p>Je begint <b>Met hulp</b>: de vraag gaat in stappen en bij elke stap staat een tip.</p><p>Gaat het goed, dan krijg je <b>Minder hulp</b> (de tip zit achter een knop) en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p><p>Kom je er niet uit? Klik op <b>Doe voor</b>. Die vraag telt dan niet als foutloos.</p>')+'</div>'+
     '<p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>'+
-    '<ol class="path">'+LEVELS.map(function(l){var p=PROG[l.id]||{};
-      return '<li class="'+(p.mastered?'mastered ':'')+(l===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':l.id)+'</span>'+
+    (S.vwo?'<p class="hand">Niveau <b>vwo 3</b>: je rekent met g = 9,8 N/kg en met de veerconstante C in N/m.</p>':'')+'<ol class="path">'+LS.map(function(l,nr){var p=PROG[l.id]||{};
+      return '<li class="'+(p.mastered?'mastered ':'')+(l===next?'next':'')+'"><span class="lvnum">'+(p.mastered?'✓':nr+1)+'</span>'+
         '<div class="lvtxt"><strong>'+l.title+'</strong><span class="small">'+l.desc+'</span><span class="ex">'+l.ex+'</span></div>'+
         '<div class="lvact"><button type="button" class="btn sec" data-start="'+l.id+'" aria-label="Start '+esc(l.title)+'">Start</button><span class="small">'+(p.mastered?'beheerst':(p.best?'beste: '+p.best+' van '+ROUND_LEN:'nog niet gedaan'))+'</span></div></li>'}).join('')+'</ol>'+
     '<p class="small">Een ronde is '+ROUND_LEN+' vragen. Heb je er '+MASTER+' in één keer goed, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>';
   [].forEach.call($('blokOefen').querySelectorAll('[data-start]'),function(b){b.addEventListener('click',function(){startRonde(+b.dataset.start,true)})});
 }
 function startRonde(id,metHash){
+  if((id>10)!==S.vwo)zetNiv(id>10?'vwo':'tl',false);
   R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};S.niveau=id;S.reeks=null;
   if(metHash)zetHash('#niveau'+id);
   nieuweVraag();
@@ -635,8 +828,8 @@ function keuzeHtml(st,k,af){var v=st.v,gekozen=S.keuzes[st.j];
     v.opties.map(function(o,i){var c=af&&i===v.goed?' ok':(S.zelf&&gekozen===i?' gekozen':'');
       return '<button type="button" class="choice'+c+'" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(gekozen===i)+'"'+(af?' disabled':'')+'>'+o+'</button>'}).join('')+'</div></fieldset>'}
 function renderVraag(){
-  var t=S.taak,L=LEVELS[R.level-1],st=stappen(t),zelf=R.support==='none';S.zelf=zelf;
-  var h='<div class="qhead"><span>'+L.id+'. '+L.title+' · vraag '+(R.i+1)+' van '+ROUND_LEN+'</span>'+supportDots()+'<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>';
+  var t=S.taak,L=lvl(R.level),st=stappen(t),zelf=R.support==='none';S.zelf=zelf;
+  var h='<div class="qhead"><span>'+(L.id%10)+'. '+L.title+' · vraag '+(R.i+1)+' van '+ROUND_LEN+'</span>'+supportDots()+'<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>';
   h+='<section class="card"><p>'+t.tekst+'</p>'+((t.gegevens||[]).length?'<dl class="gegevens">'+t.gegevens.map(function(g){return '<div><dt>'+g[0]+'</dt><dd>'+g[1]+'</dd></div>'}).join('')+'</dl>':'')+
      '<div class="prompt"><div class="ask">'+t.opdracht+'</div></div>'+(R.support==='full'&&t.tip?'<p class="hand">'+t.tip+'</p>':'')+'</section>';
   if(zelf&&!S.klaar){
@@ -721,7 +914,7 @@ function adapt(schoon){
 function volgende(){R.i++;if(R.i>=ROUND_LEN){R.klaar=true;bewaarRonde();S.taak=null;renderOefen();window.scrollTo({top:0})}else nieuweVraag()}
 function bewaarRonde(){var p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG)}
 function renderResultaat(){
-  var L=LEVELS[R.level-1];
+  var L=lvl(R.level);
   $('blokOefen').innerHTML='<section class="card"><h2>Resultaat: '+L.title+'</h2>'+
     '<div class="sumgrid"><div><b>'+R.goed+'</b>goed</div><div><b>'+R.fout+'</b>met een fout</div><div><b>'+R.hints+'</b>hints</div></div>'+
     (R.goed>=MASTER?'<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>':'<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt '+MASTER+' van de '+ROUND_LEN+' vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>')+
@@ -753,13 +946,33 @@ var WALK=[
  {t:'9. Zwaartekracht elders',p:'Op de maan is g veel kleiner: 1,6 N/kg. Je <b>massa</b> blijft overal hetzelfde. De <b>zwaartekracht</b> op je verandert wel.',
   s:function(){return planeetAchtergrond(PLAATSEN[1])+'<rect class="f-karton rand" x="250" y="470" width="100" height="80" rx="8"/>'+T(300,515,'80 kg','t-vet','middle')},f:'80 kg × 1,6 N/kg = 128 N',c:'Op aarde is dat 80 × 10 = 800 N. De massa blijft 80 kg.'}
 ];
+var WALK_VWO=[WALK[0],WALK[1],
+ {t:'Het (F,u)-diagram',p:'Zet je de veerkracht F <b>verticaal</b> uit tegen de uitrekking u <b>horizontaal</b>, dan krijg je een (F,u)-diagram. Bij een veer is dat een rechte lijn door de oorsprong: de kracht is <b>recht evenredig</b> met de uitrekking.',
+  s:function(){return grafiekFu(100,520,430,420,0.4,60,0.1,10,[{C:150,kleur:'var(--kracht)',punten:[0.1,0.2,0.3,0.4]}],'(F,u)-diagram van een veer')},f:'rechte lijn door (0, 0)',c:'Bij 0,20 m hoort 30 N. Bij 0,40 m hoort 60 N: twee keer zoveel.'},
+ {t:'De veerconstante',p:'Voor een veer geldt <b>F<sub>v</sub> = C × u</b>. C is de <b>veerconstante</b> in N/m: de kracht die nodig is om de veer 1 m uit te rekken. Reken u daarom eerst om naar meter.',
+  s:function(){return sceneC(2.5,'F = ? N','u = 2,5 cm','C = 120 N/m')},f:'F = 120 × 0,025 = 3 N',c:'2,5 cm = 0,025 m. Daarna pas invullen.'},
+ {t:'C uit het diagram',p:'Kies een punt op de lijn, zo ver mogelijk van de oorsprong. Lees F en u af. Reken dan <b>C = F ÷ u</b>.',
+  s:function(){return grafiekFu(100,520,430,420,0.4,60,0.1,10,[{C:150,kleur:'var(--kracht)',punten:[0.4]}],'Kies een punt ver weg')},f:'C = 60 N ÷ 0,40 m = 150 N/m',c:'Een punt ver weg geeft de nauwkeurigste uitkomst.'},
+ {t:'Stug of slap',p:'Hoe groter C, hoe <b>stugger</b> de veer. In een (F,u)-diagram loopt de lijn van een stugge veer <b>steiler</b>: voor dezelfde uitrekking is meer kracht nodig.',
+  s:function(){return grafiekFu(100,520,430,420,0.4,80,0.1,20,[{C:50,kleur:'var(--k1)',label:'slappe veer',punten:[0.2,0.4]},{C:200,kleur:'var(--k2)',label:'stugge veer',punten:[0.2,0.4]}],'Twee veren vergeleken')},f:'stugger = steiler = grotere C',c:'Bij 0,20 m: slappe veer 10 N, stugge veer 40 N.'},
+ {t:'N/m en N/cm',p:'1 m = 100 cm. Daarom is <b>1 N/cm = 100 N/m</b>. Van N/m naar N/cm deel je door 100.',
+  s:function(){return sceneC(3,'F = 9 N','u = 3 cm','C = 3 N/cm')},f:'3 N/cm = 300 N/m',c:'Controle: 300 N/m × 0,03 m = 9 N.'},
+ {t:'Stil hangen of veren',p:'Hangt of staat iets <b>stil</b> op een veer, dan is de veerkracht even groot als de zwaartekracht. Bij een sprong rekt de veer verder uit. In het laagste punt is de veerkracht dan <b>groter</b> dan de zwaartekracht: je gaat weer omhoog.',
+  s:function(){return '<rect class="f-staal rand" x="60" y="40" width="480" height="24"/>'+elastiekPad(300,64,320)+poppetje(300,320,1.1,true)+T(300,580,'stil hangen aan een bungeekoord','t','middle')},f:'stil: F<sub>v</sub> = F<sub>z</sub> · laagste punt: F<sub>v</sub> &gt; F<sub>z</sub>',c:'Zo bereken je C van een bungeekoord of een trampoline.'},
+ WALK[4],
+ {t:'Kies de goede krachtmeter',p:WALK[5].p,s:WALK[5].s,f:'300 g → 2,94 N → krachtmeter B (5 N)',c:WALK[5].c},
+ {t:'Zwaartekracht berekenen',p:'Reken gram eerst om naar kilogram: deel door 1000. Gebruik dan <b>F<sub>z</sub> = m × g</b>, met g = 9,8 N/kg op aarde.',
+  s:function(){return kmeter(240,90,5,0.1,4.9,blokje('500 g'))},f:'500 g = 0,5 kg → 0,5 × 9,8 = 4,9 N',c:'De krachtmeter wijst ook 4,9 N aan.'},
+ WALK[7]
+];
+function WK(){return S.vwo?WALK_VWO:WALK}
 var W=0,speel=null;
 function stopSpelen(){if(speel){clearTimeout(speel);speel=null}}
 function renderUitleg(){
-  var w=WALK[W];
-  $('walk').innerHTML='<div class="kop"><h2>Stap voor stap</h2>'+info('Waarom g = 10 N/kg?','<p>Precies is g op aarde 9,8 N/kg. In je boek en in dit lab reken je met 10 N/kg. Dat rekent makkelijker en het verschil is klein.</p>')+'</div>'+
+  var WALK=WK();if(W>=WALK.length)W=0;var w=WALK[W];
+  $('walk').innerHTML='<div class="kop"><h2>Stap voor stap</h2>'+(S.vwo?info('Waarom g = 9,8 N/kg?','<p>Op aarde is g = 9,8 N/kg. Op het vwo reken je met deze waarde. In het vmbo wordt vaak 10 N/kg gebruikt: dat rekent makkelijker.</p>'):info('Waarom g = 10 N/kg?','<p>Precies is g op aarde 9,8 N/kg. In je boek en in dit lab reken je met 10 N/kg. Dat rekent makkelijker en het verschil is klein.</p>'))+'</div>'+
     '<div class="wprog">Stap '+(W+1)+' van '+WALK.length+'<span class="wdots">'+WALK.map(function(_,i){return '<button type="button" aria-label="Stap '+(i+1)+'" class="'+(i<W?'done ':'')+(i===W?'on':'')+'" data-w="'+i+'"></button>'}).join('')+'</span></div>'+
-    '<div class="wstep"><h3>'+w.t+'</h3><p>'+w.p+'</p></div>'+
+    '<div class="wstep"><h3>'+(W+1)+'. '+w.t.replace(/^\d+\.\s*/,'')+'</h3><p>'+w.p+'</p></div>'+
     '<div class="actions"><button type="button" class="btn sec" id="wvor"'+(W===0?' disabled':'')+'>← Vorige</button><button type="button" class="btn" id="wvol"'+(W===WALK.length-1?' disabled':'')+'>Volgende →</button>'+
     '<button type="button" class="btn sec" id="wspeel" aria-pressed="'+(!!speel)+'">'+(speel?'Pauzeren':'▶ Speel alles af')+'</button></div>';
   lensZet(false);$('tekening').innerHTML=w.s();caption(w.f,w.c);
@@ -769,13 +982,13 @@ function renderUitleg(){
   $('wspeel').addEventListener('click',function(){
     if(speel){stopSpelen();renderUitleg();return}
     if(W===WALK.length-1)W=0;
-    var door=function(){speel=setTimeout(function(){if(S.modus!=='uitleg'||document.hidden){stopSpelen();return}if(W<WALK.length-1){W++;door();renderUitleg()}else{stopSpelen();renderUitleg()}},6000)};
+    var door=function(){speel=setTimeout(function(){if(S.modus!=='uitleg'||document.hidden){stopSpelen();return}if(W<WK().length-1){W++;door();renderUitleg()}else{stopSpelen();renderUitleg()}},6000)};
     door();renderUitleg();$('wspeel').focus();
   });
 }
-function gaNaar(i){W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg()}
+function gaNaar(i){W=Math.max(0,Math.min(WK().length-1,i));renderUitleg()}
 document.addEventListener('keydown',function(e){if(S.modus!=='uitleg'||(e.target.closest&&e.target.closest('input,select,textarea,#veld')))return;
-  if(e.key==='ArrowRight'&&W<WALK.length-1){stopSpelen();gaNaar(W+1)}else if(e.key==='ArrowLeft'&&W>0){stopSpelen();gaNaar(W-1)}});
+  if(e.key==='ArrowRight'&&W<WK().length-1){stopSpelen();gaNaar(W+1)}else if(e.key==='ArrowLeft'&&W>0){stopSpelen();gaNaar(W-1)}});
 
 /* ---------- tabbladen ---------- */
 function zetModus(m,metHash){
@@ -795,10 +1008,23 @@ document.querySelector('nav.tabs').addEventListener('keydown',function(e){
   if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else return;
   e.preventDefault();tabs[n].click();tabs[n].focus()});
 (function(){var n=$('vervolg');if(n&&/claude/i.test(location.hostname))n.hidden=true})();
-var h=location.hash||'',m=/^#niveau([1-6])$/.exec(h);
+function zetNiv(n,opslaan){
+  S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
+  [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
+  PLAATSEN[0].g=S.vwo?9.8:10;
+  $('vrijPlaneet').innerHTML=PLAATSEN.map(function(p,i){return '<option value="'+i+'"'+(i===VV.plaats?' selected':'')+'>'+hoofd(p.naam)+' (g = '+nl(p.g)+' N/kg)</option>'}).join('');
+  if(opslaan)bewaar('niveau',n);
+}
+[].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
+  if((b.dataset.n==='vwo')===S.vwo)return;
+  zetNiv(b.dataset.n,true);R=null;S.taak=null;W=0;stopSpelen();zetHash('');zetModus(S.modus,false);
+})});
+var h=location.hash||'',m=/^#niveau([1-6]|1[1-6])$/.exec(h),qn='';
+try{qn=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase()}catch(e){}
+zetNiv(m?(+m[1]>10?'vwo':'tl'):(/^vwo/.test(qn)?'vwo':(qn==='tl'||qn==='vmbo'?'tl':lees('niveau','tl'))),false);
 if(m){zetModus('oefenen',false);startRonde(+m[1],false)}
 else zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
-window.VK={S:S,maak:MAAK,nieuw:function(){if(!R)startRonde(S.niveau||1,false);else nieuweVraag()},controleer:controleer,kies:kiesKeuze,modus:zetModus,niveau:kiesNiveau,vrij:vrijTeken,start:startRonde,ronde:function(){return R}};
+window.VK={niv:zetNiv,S:S,maak:MAAK,nieuw:function(){if(!R)startRonde(S.niveau||1,false);else nieuweVraag()},controleer:controleer,kies:kiesKeuze,modus:zetModus,niveau:kiesNiveau,vrij:vrijTeken,start:startRonde,ronde:function(){return R}};
 })();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
