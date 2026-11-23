@@ -479,6 +479,18 @@ export function leesWig(m,c,T=wigStreep(m)){
   return {soort4:soort,richting,rs};
 }
 
+/* Fischerprojectie aflezen: draairichting 1 → 2 → 3 in de projectie, en waar
+   groep 4 staat. Verticaal (van je af): richting = antwoord. Horizontaal
+   (naar je toe): antwoord omdraaien. */
+export function leesFischer(m,c){
+  const f=fischer(m);if(!f)return null;const r=f.rijen.find(x=>x.centrum===c);if(!r)return null;
+  const p=prioriteiten(m,c),xy={[r.boven]:[0,1],[r.onder]:[0,-1],[r.links]:[-1,0],[r.rechts]:[1,0]};
+  const q=p.slice(0,3).map(i=>xy[i]);
+  const opp=(q[1][0]-q[0][0])*(q[2][1]-q[0][1])-(q[1][1]-q[0][1])*(q[2][0]-q[0][0]);
+  const richting=opp<0?'met':'tegen',soort4=(p[3]===r.links||p[3]===r.rechts)?'horizontaal':'verticaal';
+  return {soort4,richting,rs:soort4==='verticaal'?(richting==='met'?'R':'S'):(richting==='met'?'S':'R')};
+}
+
 /* ---------- naam van een groep aan een stereocentrum ----------
    Verkorte structuurformule van alles achter `start`, gezien vanaf c:
    OH, NH₂, CH₃, CH₂CH₃, COOH, CHO, CH=CH₂, CH(OH)CH₃, C₆H₅, … */

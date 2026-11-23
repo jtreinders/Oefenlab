@@ -218,3 +218,10 @@ test('D/L alleen waar de afspraak gangbaar is',()=>{
   assert.equal(i('threonine').dl,'L','threonine: het α-C-atoom telt');
   for(const id of ['dibroombutaan-rr','dibroombutaan-meso','wijnsteenzuur','wijnsteenzuur-meso','butaan-2-ol','ibuprofen','efedrine'])assert.equal(i(id),null,id);
 });
+
+test('Fischerprojectie aflezen zoals een student = R/S uit 3D',()=>{
+  let h=0,v=0;
+  for(const d of K.MOLECULEN.filter(x=>x.fischer))for(const m of [K.molecuul(d.id),K.spiegel(K.molecuul(d.id))])for(const c of K.stereocentra(m)){
+    const l=K.leesFischer(m,c);assert.equal(l.rs,K.rs(m,c),`${d.id}${m.gespiegeld?' (spiegel)':''}`);l.soort4==='horizontaal'?h++:v++;}
+  assert.ok(h>0,'er zijn gevallen met H horizontaal');
+});
