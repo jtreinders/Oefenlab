@@ -26,14 +26,13 @@ export const waarschijnlijkheid = kandidaat('rk.b.030', ['duiden', 'noteren'], (
     'Een kans van 1 is 100%. Vermenigvuldig de waarde tussen 0 en 1 met 100.');
   const breukVeld = getal('breuk', 'Kans als breuk', 'Schrijf het aantal sterren gedeeld door het totale aantal fiches.', { notation: 'fraction' });
   const kommaVeld = getal('komma', 'Kans als kommagetal', 'Deel de teller door de noemer. Schrijf ook bij 0 en 1 een komma en een decimaal.', { notation: 'decimal' });
-  const gelijk = `${nl(decimaal)} en ${percentage}%`;
-  const paren = shuffle([
-    gelijk,
-    teller * 2 === noemer ? '0,5 en 5%' : `${nl((noemer - teller) / noemer)} en ${percentage}%`,
-    teller * 2 === noemer ? '0,05 en 50%' : `${nl(decimaal)} en ${100 - percentage}%`,
-  ], trek);
-  const vergelijking = keuze('gelijk', 'Welke notaties betekenen hetzelfde als jouw breuk?',
-    'Een breuk, kommagetal en procent beschrijven dezelfde kans als hun waarden overeenkomen.', paren);
+  // Vergelijk een andere kans, zodat de keuzetaak het open antwoord niet prijsgeeft.
+  const honderdste = (percentage + trek(15, 42)) % 101;
+  const referentie = nl(honderdste / 100);
+  const gelijk = `${honderdste}%`;
+  const paren = shuffle([gelijk, `${(honderdste + 10) % 101}%`, `${(honderdste + 50) % 101}%`], trek);
+  const vergelijking = keuze('gelijk', `Welke procentnotatie heeft dezelfde waarde als ${referentie}?`,
+    'Vermenigvuldig het kommagetal met 100 voor de waarde in procenten.', paren);
   return {
     prompt: `Je trekt blind één fiche. Elk fiche heeft evenveel kans. ${taal
       ? 'Duid de kans dat je een ster trekt. Vergelijk zo nodig met een ring.'
@@ -56,6 +55,6 @@ export const waarschijnlijkheid = kandidaat('rk.b.030', ['duiden', 'noteren'], (
         : 'Deel het aantal sterren door het totaal. Dat geeft een waarde van 0 tot en met 1.',
       `${teller} van de ${noemer} fiches hebben een ster. Dat is ${verwacht}, of ${percentage}%.`,
     ],
-    uitleg: `De kans op een ster is ${verwacht}, oftewel ${nl(decimaal)} en ${percentage}%. Een ster trekken is ${woord}.`,
+    uitleg: `De kans op een ster is ${verwacht}, oftewel ${nl(decimaal)} en ${percentage}%. Een ster trekken is ${woord}.${!taal && tier >= 5 ? ` Bij ${referentie} hoort ${gelijk}.` : ''}`,
   };
 });

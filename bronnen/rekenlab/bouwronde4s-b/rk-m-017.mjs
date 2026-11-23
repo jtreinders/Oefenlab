@@ -47,6 +47,6 @@ export const inhoud = kandidaat('rk.m.017', ['blokjes', 'maten'], (tier, variant
       terug ? `De inhoud is ${kubiek} dm³. De twee bekende maten zijn ${maten.filter((_, i) => i !== dimensie).join(' en ')} dm.`
         : `Het product is ${maten.join(' × ')} = ${kubiek}. Elk blokje is 1 ${eenheid}³.`,
     ],
-    uitleg: `${maten.join(' × ')} = ${nl(kubiek)} ${eenheid}³.${liter ? ` Dat is ${nl(kubiek)} L.` : ''}`,
+    uitleg: `${maten.join(' × ')} = ${nl(kubiek)} ${blokjes ? 'eenheidsblokjes' : eenheid + '³'}.${liter ? ` Dat is ${nl(kubiek)} L.` : ''}`,
   };
 });
