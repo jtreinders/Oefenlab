@@ -52,9 +52,23 @@ module.exports = async function round4q({ browser, base, engine }) {
       }
 
       await page.goto(url);
-      await page.waitForFunction(() => !document.querySelector('#start').disabled);
-      await page.locator('#module').selectOption('C');
-      for (const { id } of statisticsRows) assert.equal(await page.locator(`#skill option[value="${id}"]`).count(), 1);
+      for (const { id } of statisticsRows) {
+        await page.waitForFunction(() => !document.querySelector('#start').disabled);
+        await page.locator('#module').selectOption('C');
+        await page.locator('#skill').selectOption(id);
+        if (mobile) await page.locator('#start').tap();
+        else await page.locator('#start').press('Enter');
+        await load();
+        const q = publicQuestion(generate((await state()).session.pending));
+        assert.equal(q.skillId, id);
+        assert.equal(await page.locator('#prompt').innerText(), q.prompt);
+        await fill(q);
+        await submit();
+        await feedback('✓ Goed');
+        assert.equal((await state()).session.results[0].correct, true);
+        await page.evaluate(() => localStorage.removeItem('rekenlab_v1'));
+        await page.reload();
+      }
 
       for (const { id, variants } of statisticsRows) {
         for (let tier = 1; tier <= 5; tier++) for (const variant of variants) {

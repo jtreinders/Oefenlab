@@ -1,7 +1,7 @@
 // Productie-.js in Chromium en WebKit, twee invoervelden en ongewijzigd bewijs.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
@@ -16,7 +16,7 @@ async function main(){
   for(let seed=1;seed<10000;seed++){p.session.pending.seed=seed;p.internal=null;const q=generate(p.session.pending);if(q.data.n===n&&q.data.divisor===d){fixtures[n]=p.snapshot();break;}}
   assert.ok(fixtures[n]);
  }
- server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=startBrowserServer(8102);
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
