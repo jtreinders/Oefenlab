@@ -60,10 +60,16 @@ window.LEREN_LABS = [
   { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
     banken: [{ bank: 'hart-en-bloedvaten', ld: ['omloop', 'hart', 'bloed', 'transport', 'afweer'] }] },
 
+  { id: 'ademhalingslab', titel: 'Ademhalingslab', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
+    banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
+
   { id: 'spijsverteringslab', titel: 'Spijsverteringslab', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
+  { id: 'magnetismelab', titel: 'Magnetismelab', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
+    banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
+
   { id: 'heelallab', titel: 'Heelallab', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
 

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ademhalingslab</title>
+<meta name="description" content="Volg de lucht van je neus naar je longblaasjes, zie hoe gaswisseling en verbranding werken, wat roken en fijnstof met je longen doen en hoe dieren ademen. Met oefenrondes per onderwerp.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<script type="importmap">{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}</script>
+<style>
+:root{--rijk:#c0262d;--arm:#1d56b3;--rijk-bg:#fbe4e2;--arm-bg:#e1eafa;--grijs:#8a94a6}
+.titel{font-family:"Kalam",var(--ol-font);font-weight:700;font-size:2.3rem}
+h2,h3{margin:0;line-height:1.3}
+h2.ol-h2{font-family:"Kalam",var(--ol-font)}
+.ol-head{align-items:center}
+.ol-tabs{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips>button{min-height:44px;padding:6px 14px;border:2px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.chips>button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);font-weight:700}
+.chips>button:hover{border-color:var(--vak)}
+.ld{margin:0;padding:10px 14px 10px 36px;background:var(--vak-soft);border-radius:8px;max-width:68ch}
+.ld li{margin:2px 0}
+.ld-kop{font-weight:700;margin:0 0 2px -22px;list-style:none}
+.ld-bron{font-weight:400;color:var(--ol-soft);font-size:.92rem}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:860px){.twee{grid-template-columns:minmax(0,1fr)}}
+.figuur{position:relative;background:#fbfcfe;border:1px solid var(--ol-line);border-radius:10px;padding:8px;min-width:0}
+.figuur svg{display:block;width:100%;height:auto}
+.figuur svg.plaat{max-height:min(82vh,820px)}
+.figuur svg.ana{max-height:min(82vh,820px)}
+.an-deel{cursor:pointer}
+.an-deel:focus{outline:none}
+.an-deel:hover .an-punt,.an-deel:focus-visible .an-punt{fill:#ffe600;r:6.5px}
+.an-deel:focus-visible .an-naam{text-decoration:underline}
+.an-deel.gekozen .an-punt{fill:var(--vak);stroke:#fff}
+.figuur .speel{position:absolute;top:8px;right:8px;z-index:2}
+.speel{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:700 1rem var(--ol-font);cursor:pointer;display:grid;place-items:center}
+.speel:hover{border-color:var(--vak)}
+.stapnr{color:var(--ol-soft);font-size:.95rem;margin:0}
+.staptekst p{margin:0 0 .7em;max-width:68ch}
+.staptekst ul{margin:0 0 .7em;padding-left:1.3em;max-width:68ch}
+.staptekst li{margin:2px 0}
+.bolletjes{display:flex;flex-wrap:wrap;gap:4px}
+.bolletjes button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.bolletjes button[aria-current="step"]{background:var(--vak);border-color:var(--vak);color:#fff;font-weight:700}
+.kader{border-left:4px solid var(--vak);background:var(--vak-soft);padding:8px 12px;border-radius:6px;max-width:68ch}
+.let-op{border-left:4px solid var(--ol-hint);background:var(--ol-hint-bg);padding:8px 12px;border-radius:6px;max-width:68ch}
+footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
+
+/* ---------- plaat van het ademhalingsstelsel ---------- */
+.plaat{font-family:var(--ol-font)}
+.plaat text{fill:var(--ol-ink);font-size:14px}
+.plaat .ad-klein{font-size:12px}
+.plaat .ad-zacht{fill:var(--ol-soft)}
+.ad-long{stroke:#b5485a;stroke-width:2}
+.tk .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ad-buis{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ad-buis.b1{stroke:#b8a888;stroke-width:12}.ad-buis.b2{stroke:#c9bba0;stroke-width:7}.ad-buis.b3{stroke:#c9bba0;stroke-width:3.5}
+.ad-blaasje{fill:#f7a8b2;stroke:#b5485a;stroke-width:1}
+.ad-stofje{fill:#5a4a3a}
+.ad-hit{fill:none;stroke:transparent;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}
+.ad-hit.vlak{fill:transparent;stroke-width:3}
+.plaat.zonder-namen .ad-lbl{display:none}
+.plaat.klik .ad-deel{cursor:pointer}
+.plaat.klik .ad-deel:hover .ad-hit.vlak{fill:rgba(255,255,255,.28)}
+.plaat.klik .ad-deel:hover .ad-hit:not(.vlak){stroke:rgba(255,255,255,.3)}
+.ad-deel:focus{outline:none}
+.ad-deel:focus-visible .ad-hit{stroke:var(--ol-ink);stroke-width:3;stroke-dasharray:7 5}
+.ad-deel:focus-visible .ad-hit:not(.vlak){stroke:rgba(22,35,59,.3);stroke-width:22;stroke-dasharray:none}
+.plaat.dim .ad-deel{opacity:.3}
+.plaat.dim .ad-deel.aan{opacity:1}
+.ad-deel.gekozen .ad-hit{stroke:rgba(22,35,59,.3)}
+.ad-deel.gekozen .ad-hit.vlak{fill:rgba(255,226,122,.4);stroke:var(--ol-ink);stroke-width:3}
+.ad-deel.goed .ad-hit{stroke:rgba(23,112,63,.4)}
+.ad-deel.goed .ad-hit.vlak{fill:rgba(23,112,63,.25);stroke:var(--ol-good);stroke-width:4}
+.ad-deel.fout .ad-hit{stroke:rgba(179,38,30,.35)}
+.ad-deel.fout .ad-hit.vlak{fill:rgba(179,38,30,.18);stroke:var(--ol-bad);stroke-width:4;stroke-dasharray:8 5}
+.ad-deel.volgt .ad-hit{stroke:rgba(21,128,61,.3)}
+.ad-deel.volgt .ad-hit.vlak{fill:rgba(21,128,61,.15)}
+.ad-zelf{pointer-events:none}
+
+/* ---------- tekeningen ---------- */
+.tk{font-family:var(--ol-font)}
+.tk text{fill:var(--ol-ink);font-size:15px}
+.tk .k{font-size:13px}
+.tk .vet{font-weight:700}
+.tk .zacht{fill:var(--ol-soft)}
+
+/* ---------- vrij proberen ---------- */
+.vrij-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.vrij-grid{grid-template-columns:minmax(0,1fr)}}
+.paneel{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.paneel{position:static}}
+.info h3{font-size:1.2rem}
+.info p{margin:6px 0 0;max-width:68ch}
+#stage3d,#stagelw{position:relative;height:min(70vh,640px);min-height:320px;border-radius:8px;overflow:hidden;background:#f6f8fc;touch-action:none}
+#stage3d canvas,#stagelw canvas{display:block;width:100%!important;height:100%!important}
+#stage3d .melding,#stagelw .melding{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ol-soft)}
+.lbl3d{position:absolute;transform:translate(-50%,-120%);background:#fff;border:1.5px solid var(--ol-ink);border-radius:6px;padding:1px 6px;font-size:13px;white-space:nowrap;pointer-events:none}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;font-size:.95rem;color:var(--ol-soft);align-items:center}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.knoplijst{display:flex;flex-wrap:wrap;gap:6px}
+.knoplijst button{min-height:44px}
+.meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter input[type=range]{width:min(320px,100%);accent-color:var(--vak);min-height:44px}
+.route{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.95rem}
+.route span{padding:2px 8px;border-radius:6px;background:var(--ol-bg);border:1px solid var(--ol-line)}
+.vraagje{border:2px solid var(--ol-line);border-radius:10px;padding:0 12px;background:var(--ol-surface)}
+.vraagje>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700}
+.vraagje>summary::before{content:"?";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vak-soft);color:var(--vak);font-weight:700;flex:none}
+.vraagje[open]{background:var(--vak-soft)}
+.vraagje p{margin:0 0 10px;max-width:68ch}
+details.docent{border:2px dashed var(--ol-line);border-radius:10px;padding:0 14px;background:var(--ol-surface)}
+details.docent>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.docent p,details.docent li{max-width:80ch}
+
+/* ---------- oefenen ---------- */
+.vraagkaart{gap:16px}
+.vraag{font-size:1.15rem;font-weight:700;margin:0;max-width:68ch}
+.opties{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.opties button{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.opties button[aria-pressed="true"]{border-color:var(--vak);background:var(--vak-soft);font-weight:700}
+.opties button.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.opties button.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.opties button:disabled{cursor:default;opacity:1}
+.volg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.volg li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.volg li .t{flex:1}
+.volg li .n{font:700 1rem var(--ol-mono);color:var(--ol-soft);min-width:1.6em}
+.volg li.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.volg li.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.volg button{min-width:44px;min-height:44px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;font:700 1rem var(--ol-font);color:var(--ol-ink);cursor:pointer}
+.voortgang{display:flex;gap:4px;flex-wrap:wrap}
+.voortgang i{width:22px;height:10px;border-radius:5px;background:var(--ol-line)}
+.voortgang i.g{background:var(--ol-good)}.voortgang i.f{background:var(--ol-bad)}.voortgang i.n{outline:2px solid var(--ol-ink)}
+.vraagfig{max-width:440px}
+.beste{color:var(--ol-soft);font-size:.95rem}
+.ol-feedback{max-width:68ch}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<main class="ol-wrap wrap">
+  <header class="ol-head">
+    <div>
+      <h1 class="ol-title titel">Ademhalingslab</h1><oefenlab-visie></oefenlab-visie>
+      <p class="ol-lead">Volg de lucht van je neus tot in je longblaasjes. Ontdek hoe gaswisseling en verbranding werken, wat roken en fijnstof met je longen doen en hoe dieren ademen.</p>
+    </div>
+    <div class="ol-tabs" role="tablist" aria-label="Onderdelen">
+      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="false">Oefenen</button>
+      <button class="ol-tab" role="tab" id="tab-vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
+      <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+    </div>
+    <a class="ol-btn-ghost leren-link" href="../../leren/index.html?lab=ademhalingslab">Zo leer je dit</a>
+  </header>
+
+  <!-- ================= UITLEG ================= -->
+  <section id="p-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+    <div class="ol-card">
+      <div class="chips" id="u-onderwerpen" role="group" aria-label="Kies een onderwerp"></div>
+      <ul class="ld" id="u-ld"></ul>
+      <div class="twee">
+        <div class="ol-text staptekst" style="display:flex;flex-direction:column;gap:10px">
+          <p class="stapnr" id="u-stapnr"></p>
+          <h2 class="ol-h2" id="u-titel" tabindex="-1"></h2>
+          <div id="u-tekst"></div>
+          <div class="ol-row">
+            <button class="ol-btn-ghost" id="u-vorige">← Vorige</button>
+            <button class="ol-btn" id="u-volgende">Volgende →</button>
+          </div>
+          <div class="bolletjes" id="u-bol" role="group" aria-label="Ga naar stap"></div>
+        </div>
+        <div class="figuur" id="u-fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VRIJ PROBEREN ================= -->
+  <section id="p-vrij" role="tabpanel" aria-labelledby="tab-vrij" hidden>
+    <div class="chips" id="v-delen" role="group" aria-label="Kies wat je wilt proberen">
+      <button data-deel="stelsel" aria-pressed="true">Ademhalingsstelsel</button>
+      <button data-deel="klok" aria-pressed="false">Klokmodel</button>
+      <button data-deel="gas" aria-pressed="false">Gaswisseling</button>
+      <button data-deel="lucht" aria-pressed="false">Lucht in en uit</button>
+      <button data-deel="inspanning" aria-pressed="false">Inspanning</button>
+      <button data-deel="gezond" aria-pressed="false">Gezonde en zieke longen</button>
+      <button data-deel="dieren" aria-pressed="false">Dieren</button>
+    </div>
+
+    <!-- Ademhalingsstelsel -->
+    <div class="vrij-grid" id="v-stelsel" style="margin-top:14px">
+      <div class="ol-card">
+        <div class="ol-row" style="justify-content:space-between">
+          <div class="ol-seg" role="group" aria-label="Weergave" id="s-weergave">
+            <button id="s-2d" data-z="tekening" aria-pressed="true">Tekening</button>
+            <button id="s-ana" data-z="anatomie" aria-pressed="false">Anatomie</button>
+            <button id="s-3d" data-z="lichaam" aria-pressed="false">3D-lichaam</button>
+            <button id="s-lw" data-z="luchtwegen" aria-pressed="false">3D-luchtwegen</button>
+          </div>
+          <button class="speel" id="s-speel" aria-label="Pauze">❚❚</button>
+        </div>
+        <div id="s-2dwrap"><div class="figuur" id="s-plaat"></div></div>
+        <div id="s-anawrap" hidden><div class="figuur" id="s-anaplaat"></div>
+          <p class="ol-muted" style="margin:6px 0 0;font-size:.95rem">Tekening: Mariana Ruiz Villarreal (LadyofHats), publiek domein. Klik op een punt voor uitleg.</p></div>
+        <div id="s-lwwrap" hidden>
+          <div id="stagelw"><div class="melding">3D-luchtwegen laden…</div></div>
+          <p class="ol-muted" style="margin:6px 0 0;font-size:.95rem">Sleep om te draaien, scroll of knijp om in te zoomen. Model: NIH 3D, Visible Human Male (Kristen Browne), CC BY 4.0.</p>
+        </div>
+        <div id="s-3dwrap" hidden>
+          <div id="stage3d"><div class="melding">3D-lichaam laden…</div></div>
+          <p class="ol-muted" style="margin:6px 0 0;font-size:.95rem">Sleep om te draaien, scroll of knijp om in te zoomen. Met het toetsenbord: pijltjes draaien, + en − zoomen.</p>
+        </div>
+        <div class="legenda" id="s-legenda"><span><i style="background:#e8343c"></i>zuurstof (inademen)</span><span><i style="background:#4a4a4a"></i>koolstofdioxide (uitademen)</span></div>
+      </div>
+      <div class="paneel">
+        <div class="ol-card">
+          <div class="ol-seg" role="group" aria-label="Wat wil je doen?" id="s-modus">
+            <button data-m="bekijk" aria-pressed="true">Bekijken</button>
+            <button data-m="volg" aria-pressed="false">Volg de lucht</button>
+            <button data-m="benoem" aria-pressed="false">Benoemen</button>
+          </div>
+          <div id="s-bekijk" style="display:flex;flex-direction:column;gap:10px">
+            <div class="ol-seg" role="group" aria-label="Soort ademhaling" id="s-soort">
+              <button data-a="borst" aria-pressed="true">Borstademhaling</button>
+              <button data-a="buik" aria-pressed="false">Buikademhaling</button>
+            </div>
+            <div class="ol-seg" role="group" aria-label="Adem door" id="s-via">
+              <button data-v="neus" aria-pressed="true">Door je neus</button>
+              <button data-v="mond" aria-pressed="false">Door je mond</button>
+            </div>
+            <div class="ol-row">
+              <label class="ol-check"><input type="checkbox" id="s-namen" checked> Namen tonen</label>
+              <label class="ol-check"><input type="checkbox" id="s-lucht" checked> Lucht tonen</label>
+              <label class="ol-check"><input type="checkbox" id="s-ribben" checked> Ribben tonen</label>
+            </div>
+            <p class="ol-label" style="margin:0" id="s-fase" aria-live="off"></p>
+            <div class="info" id="s-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een onderdeel. Of gebruik Tab en Enter.</p></div>
+            <details class="vraagje"><summary>Waarom staat het hoofd van opzij?</summary><p>Van opzij zie je de neusholte, de mondholte en de keelholte goed. De longen zie je beter van voren. Daarom combineert deze tekening twee kanten. De slokdarm ligt in het echt áchter de luchtpijp.</p></details>
+          </div>
+          <div id="s-volg" hidden style="display:flex;flex-direction:column;gap:10px">
+            <p style="margin:0">Jij bent een zuurstofdeeltje in de lucht voor iemands gezicht. Kies steeds waar je heen gaat. Kom je in het bloed?</p>
+            <p class="ol-label" style="margin:0" id="s-waar" aria-live="polite"></p>
+            <div class="knoplijst" id="s-keuzes" role="group" aria-label="Waar ga je heen?"></div>
+            <div class="route" id="s-route" aria-label="Jouw route"></div>
+            <div id="s-volgfb" aria-live="polite"></div>
+            <div class="ol-row"><button class="ol-btn-ghost" id="s-opnieuw">Opnieuw</button></div>
+          </div>
+          <div id="s-benoem" hidden style="display:flex;flex-direction:column;gap:10px">
+            <p style="margin:0">De namen zijn weg. Klik op het onderdeel dat gevraagd wordt.</p>
+            <p class="vraag" id="s-doel" aria-live="polite"></p>
+            <div id="s-benoemfb" aria-live="polite"></div>
+            <div class="ol-row"><button class="ol-btn-ghost" id="s-bopnieuw">Opnieuw</button><span class="ol-muted" id="s-score"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Klokmodel -->
+    <div class="vrij-grid" id="v-klok" style="margin-top:14px" hidden>
+      <div class="ol-card"><div class="figuur" id="k-fig"></div></div>
+      <div class="paneel">
+        <div class="ol-card">
+          <h2 class="ol-h2">Beweeg het vlies</h2>
+          <div class="meter">
+            <label for="k-vlies">Vlies</label>
+            <input type="range" id="k-vlies" min="0" max="100" step="1" value="0" aria-valuetext="vlies omhoog">
+            <span id="k-vliesw">omhoog</span>
+          </div>
+          <label class="ol-check"><input type="checkbox" id="k-vergelijk"> Wat stelt elk deel voor?</label>
+          <div id="k-tekst" aria-live="polite"></div>
+          <details class="vraagje"><summary>Welke ademhaling doet het klokmodel na?</summary><p>De buikademhaling: het vlies is het middenrif. De ribben bewegen in dit model niet, want de stolp is van glas.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gaswisseling -->
+    <div class="vrij-grid" id="v-gas" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="ol-seg" role="group" aria-label="Waar kijk je?" id="g-plek">
+          <button data-p="long" aria-pressed="true">In een longblaasje</button>
+          <button data-p="spier" aria-pressed="false">In een spier</button>
+        </div>
+        <div class="figuur" id="g-fig"></div>
+      </div>
+      <div class="paneel"><div class="ol-card info" id="g-info" aria-live="polite"></div></div>
+    </div>
+
+    <!-- Lucht in en uit -->
+    <div class="vrij-grid" id="v-lucht" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="ol-seg" role="group" aria-label="Welke lucht?" id="l-toon">
+          <button data-t="in" aria-pressed="false">Ingeademde lucht</button>
+          <button data-t="uit" aria-pressed="false">Uitgeademde lucht</button>
+          <button data-t="beide" aria-pressed="true">Vergelijk</button>
+        </div>
+        <div class="figuur" id="l-fig"></div>
+      </div>
+      <div class="paneel">
+        <div class="ol-card">
+          <h2 class="ol-h2">Wat is er veranderd?</h2>
+          <p style="margin:0">Kies een gas. Wat gebeurt ermee in je longen?</p>
+          <div class="knoplijst" id="l-gas" role="group" aria-label="Kies een gas">
+            <button class="ol-btn-ghost" data-g="stikstof">stikstof</button>
+            <button class="ol-btn-ghost" data-g="zuurstof">zuurstof</button>
+            <button class="ol-btn-ghost" data-g="koolstofdioxide">koolstofdioxide</button>
+            <button class="ol-btn-ghost" data-g="waterdamp">waterdamp</button>
+          </div>
+          <div id="l-info" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inspanning -->
+    <div class="vrij-grid" id="v-inspanning" style="margin-top:14px" hidden>
+      <div class="ol-card"><div class="figuur" id="i-fig"></div></div>
+      <div class="paneel">
+        <div class="ol-card">
+          <h2 class="ol-h2">Rust of inspanning?</h2>
+          <div class="meter">
+            <label for="i-niv">Inspanning</label>
+            <input type="range" id="i-niv" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="ol-row">
+            <button class="ol-btn-ghost" data-i="0">zitten</button>
+            <button class="ol-btn-ghost" data-i="40">wandelen</button>
+            <button class="ol-btn-ghost" data-i="100">hard rennen</button>
+          </div>
+          <div id="i-tekst" aria-live="polite"></div>
+          <details class="vraagje"><summary>Kloppen de golven in de grafiek precies?</summary><p>Nee. De grafiek laat alleen zien dat je bij inspanning sneller en dieper ademt. Hij is ook trager getoond dan in het echt.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gezonde en zieke longen -->
+    <div class="vrij-grid" id="v-gezond" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="chips" id="z-kies" role="group" aria-label="Kies een toestand"></div>
+        <div class="figuur" id="z-fig"></div>
+      </div>
+      <div class="paneel"><div class="ol-card info" id="z-info" aria-live="polite"></div></div>
+    </div>
+
+    <!-- Dieren -->
+    <div class="vrij-grid" id="v-dieren" style="margin-top:14px" hidden>
+      <div class="ol-card">
+        <div class="chips" id="d-kies" role="group" aria-label="Kies een dier"></div>
+        <div class="figuur" id="d-fig"></div>
+      </div>
+      <div class="paneel"><div class="ol-card info" id="d-info" aria-live="polite"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= OEFENEN ================= -->
+  <section id="p-oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
+    <div class="ol-card">
+      <div>
+        <p class="ol-label" style="margin:0 0 6px">Waar wil je mee oefenen?</p>
+        <div class="chips" id="o-kies" role="group" aria-label="Kies een onderwerp"></div>
+      </div>
+      <div class="ol-row" style="justify-content:space-between">
+        <div class="voortgang" id="o-voortgang" aria-hidden="true"></div>
+        <div class="ol-score">
+          <div><b id="o-goed">0</b><span>goed</span></div>
+          <div><b id="o-nr">1/10</b><span>vraag</span></div>
+        </div>
+      </div>
+      <p class="beste" id="o-beste"></p>
+    </div>
+    <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
+  </section>
+
+  <details class="docent">
+    <summary>Voor de docent</summary>
+    <ul>
+      <li><b>Leerstof:</b> onderbouw biologie, ademhalen en verbranden, één niveau voor vmbo-kgt t/m havo. Stof die vooral havo en vmbo-t behandelen (ademcentrum in de hersenstam, aantal longblaasjes, mitochondriën, vogels) staat er ook in. In het Toetslab staan die vragen alleen aan voor vmbo-gt en havo.</li>
+      <li><b>Nog niet in dit lab:</b> lichaamstemperatuur (warm- en koudbloedig, temperatuurregeling).</li>
+      <li><b>Weergaven:</b> <i>Tekening</i> is een eigen schema dat beweegt. <i>Anatomie</i> is een realistische tekening (publiek domein) om de delen te herkennen. <i>3D-lichaam</i> toont de longen in de romp; <i>3D-luchtwegen</i> toont het echte model van strottenhoofd, luchtpijp, bronchiën en de vijf longkwabben (gemaakt uit de Visible Human-scans). Volg de lucht en Benoemen werken in de Tekening.</li>
+      <li><b>Modelgrenzen:</b> de tekening van het ademhalingsstelsel is een schema: het hoofd staat van opzij, de romp van voren. De ademhaling is vertraagd getoond. Rode en grijze stipjes stellen zuurstof en koolstofdioxide voor; uitgeademde lucht bevat in het echt nog 16% zuurstof. De inspanningsgrafiek en de meters bij de zieke longen tonen alleen meer of minder, geen meetwaarden.</li>
+      <li><b>Getallen:</b> alleen gangbare lesboekwaarden: samenstelling van lucht (78/21/0,03/0,9 en 78/16/4/0,9 procent), fijnstof (kleiner dan 10, 2,5 en 0,1 micrometer; haar 50–70 micrometer), 150 miljoen longblaasjes per long.</li>
+      <li><b>Toetslab:</b> de bank <i>Ademhaling en verbranding</i> heeft 72 vragen bij 14 leerdoelen. Vragen over stof die alleen in het TH-boek staat, staan daar alleen voor vmbo-gt en havo aan.</li>
+    </ul>
+  </details>
+  <footer>Ademhalingslab · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk, behalve de anatomietekening: Mariana Ruiz Villarreal (LadyofHats), Wikimedia Commons, publiek domein · 3D-luchtwegen: NIH 3D, “Respiratory System (Lungs) – Visible Human Male” (3DPX-013408), Kristen Browne (NLM3D), <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, vereenvoudigd · 3D-torso: hetzelfde model als het Bloedsomlooplab en het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+</main>
+<script src="ademhaling-tekeningen.js"></script>
+<script src="ademhaling-plaat.js"></script>
+<script src="ademhaling-plaat2.js"></script>
+<script src="ademhaling-uitleg.js"></script>
+<script src="ademhaling-vragen.js"></script>
+<script src="ademhaling-app.js"></script>
+
+<script src="../../terug.js" defer></script>
+</body>
+</html>
