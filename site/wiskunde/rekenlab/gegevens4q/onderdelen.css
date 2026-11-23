@@ -1,0 +1,151 @@
+/* Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron. */
+.statistics-presentation {
+  max-width: 38rem;
+}
+
+.statistics-presentation figure,
+.statistics-presentation .table-wrap {
+  margin: 0 0 1rem;
+}
+
+.statistics-presentation caption,
+.statistics-presentation figcaption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: .4rem;
+}
+
+.statistics-presentation th,
+.statistics-presentation td {
+  padding: .35rem;
+  overflow-wrap: anywhere;
+}
+
+.statistics-presentation table {
+  table-layout: fixed;
+}
+
+.statistics-presentation .ol-input {
+  padding-inline: .4rem;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+
+.statistics-legend,
+.statistics-observations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .6rem;
+  margin: 0 0 .5rem;
+}
+
+.statistics-observations {
+  padding: 0;
+  list-style: none;
+}
+
+.statistics-observations li {
+  padding: .15rem .45rem;
+  border: 1px solid var(--ol-line);
+  border-radius: .35rem;
+}
+
+.statistics-symbol {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  fill: var(--vak);
+}
+
+.statistics-symbol-mark {
+  stroke: var(--ol-surface);
+  stroke-width: 1.4;
+}
+
+.statistics-chart {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  background: var(--ol-surface);
+  border: 1px solid var(--ol-line);
+  touch-action: manipulation;
+}
+
+.statistics-chart text {
+  font: 13px var(--ol-font);
+  fill: var(--ol-ink);
+}
+
+.statistics-axis {
+  fill: none;
+  stroke: var(--ol-ink);
+  stroke-width: 2;
+}
+
+.statistics-grid {
+  stroke: var(--ol-soft);
+  stroke-opacity: .55;
+}
+
+.statistics-bar {
+  fill: var(--vak);
+  fill-opacity: .8;
+}
+
+.statistics-zero {
+  stroke: var(--vak);
+  stroke-width: 4;
+}
+
+.statistics-bar-target {
+  cursor: pointer;
+}
+
+.statistics-fields {
+  max-width: 28rem;
+  display: grid;
+  gap: .6rem;
+}
+
+.statistics-fields .ol-input {
+  min-height: 44px;
+  min-width: 0;
+}
+
+.statistics-fields [aria-invalid="true"] {
+  border: 2px solid var(--ol-bad);
+}
+
+.statistics-legend {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+}
+
+.statistics-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem;
+}
+
+.statistics-mark {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  min-height: 44px;
+}
+
+.statistics-mark[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0 .2rem auto auto;
+  font-weight: bold;
+}
+
+.statistics-presentation [aria-invalid="true"] {
+  border: 2px solid var(--ol-bad);
+}

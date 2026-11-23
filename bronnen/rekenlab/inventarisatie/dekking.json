@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "159af34c7e745d8f2a1b60409a518c83ce152236",
-  "generatorVersion": "2.14.0",
-  "activeSkillCount": 81,
+  "baseline": "b106797c95278a539f8f2010dbe6919f81249589",
+  "generatorVersion": "2.15.0",
+  "activeSkillCount": 85,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -9783,13 +9783,23 @@
       "label": "Gegevens ordenen en tabelleren",
       "domain": "Verbanden",
       "learningGoal": "Verwerk tellingen en categorieën in een tabel met passende totalen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.003"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-003.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Turven, categorieën, frequenties en totalen controleren. Ingevoerde turven geven bewijs voor de telling."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "turven",
         "frequentietabel",
@@ -9839,18 +9849,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.01"
         ]
       },
       "priority": {
-        "score": 48,
+        "score": 28,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11172,13 +11180,23 @@
       "label": "Een beelddiagram lezen",
       "domain": "Verbanden",
       "learningGoal": "Gebruik legenda en waarde per symbool, inclusief gedeeltelijk symbool indien gedefinieerd",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.020"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-020.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Pictogrammen tellen, legenda toepassen en aantallen vergelijken, inclusief precies gedefinieerde halve symbolen."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "symboolwaarde",
         "legenda"
@@ -11222,18 +11240,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11244,13 +11260,23 @@
       "label": "Een staafdiagram lezen en maken",
       "domain": "Verbanden",
       "learningGoal": "Verbind categorie en frequentie; nulbasis en gelijke staafbetekenis controleren",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.021"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-021.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, nulbasis en schaallabels beoordelen en alle staven op een gegeven raster plaatsen. Zelf assen tekenen en een vrije schaal maken vallen buiten het broncontract."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "staafhoogte",
         "voorgestructureerd staafdiagram maken"
@@ -11299,18 +11325,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11621,13 +11645,23 @@
       "label": "Rekenkundig gemiddelde berekenen",
       "domain": "Verbanden",
       "learningGoal": "Bereken som gedeeld door aantal en interpreteer passend bij de data",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.026"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4q/rk-b-026.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4q/integration.test.mjs"
+          ],
+          "boundary": "Exact gemiddelde en gevraagde tussenresultaten; wegen, een ontbrekende waarde bepalen en betekenis uit gegeven opties kiezen."
+        }
+      ],
+      "missing": null,
       "requiredTaskTypes": [
         "gemiddelde berekenen",
         "gemiddelde interpreteren"
@@ -11682,18 +11716,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.06"
         ]
       },
       "priority": {
-        "score": 40,
+        "score": 20,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },

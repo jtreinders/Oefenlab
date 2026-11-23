@@ -1,6 +1,7 @@
 // Productie-.js in Chromium en WebKit, twee invoervelden en ongewijzigd bewijs.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
+const startBrowserServer=require('./browser-server.cjs');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -16,7 +17,7 @@ async function main(){
   for(let seed=1;seed<10000;seed++){p.session.pending.seed=seed;p.internal=null;const q=generate(p.session.pending);if(q.data.n===n&&q.data.divisor===d){fixtures[n]=p.snapshot();break;}}
   assert.ok(fixtures[n]);
  }
- server=spawn(process.env.PYTHON||'python3',['-m','http.server','8102','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=startBrowserServer(8102);
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
@@ -60,16 +61,34 @@ async function main(){
    assert.deepEqual(errors,[]);await ctx.close();
   }
   await require('./browser-4p.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4q.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
-// De bestaande workflow blijft intact; nieuwe moduleproeven horen bij deze bedieningssuite.
+// De verhoudingsmatrices hebben eigen hosts en browseropslag. Start ze
+// naast de invoerproef, met hoogstens één verhoudingsmatrix tegelijk.
+function runMatrix(name){
+ return new Promise(resolve=>{
+  const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit'});
+  child.once('error',resolve);
+  child.once('exit',(code,signal)=>resolve(code===0?null:Error(`${name} mislukt: ${signal||code}`)));
+ });
+}
+const ratioMatrices=(async()=>{
+ const errors=[];
+ for(const name of ['browser-ratios.cjs','browser-ratios4b.cjs']){
+  const error=await runMatrix(name);
+  if(error)errors.push(error);
+ }
+ return errors;
+})();
 main().then(async()=>{
- // De nieuwe 4J-matrix gebruikt de ruimte in deze bestaande antwoordsuite.
  await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
- await browser?.close();browser=null;server?.kill();
- const {spawnSync}=require('node:child_process');
- const result=spawnSync(process.execPath,[path.join(__dirname,'browser-ratios.cjs')],{stdio:'inherit',env:process.env});
- if(result.status!==0)throw Error('Verhoudingen-browserproef mislukt: '+(result.error?.message||result.status));
-}).catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+ const errors=await ratioMatrices;
+ if(errors.length)throw new AggregateError(errors,'Verhoudingsmatrices mislukt');
+}).catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
+ await browser?.close();
+ server?.kill();
+ await ratioMatrices;
+});

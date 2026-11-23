@@ -1,7 +1,7 @@
 // Productie-bootstrap, .js-worker, onjuiste .mjs-MIME, zelfstandig plaatsen en echte muntontvangst.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -13,12 +13,7 @@ async function main(){
  const {skills,ratioIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const {ratioOracle:oracle}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/tests/oracle-ratios.mjs')));
  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
- const python=`import http.server,functools
-class Host(http.server.SimpleHTTPRequestHandler):
- def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
- def log_message(self,*a): pass
-http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,directory=${JSON.stringify(path.join(root,'site'))})).serve_forever()`;
- server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'ignore'});
+ server=startBrowserServer(port,{wrongModuleMime:true});
  for(let i=0;i<100;i++){try{if((await fetch(base+'/wiskunde/rekenlab/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  let serial=0,total=0,sequences=0;const failures=[];
  for(const [engine,type] of Object.entries({chromium,webkit})){
@@ -29,7 +24,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
    async function ready(){await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});}
-   async function load(p){await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+   async function load(p){if(pg.url()!==base+'/wiskunde/rekenlab/')await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}

@@ -23,10 +23,17 @@ FILES += ['integratie4n/runtime.mjs','bouwronde4n/rk-g-024.mjs','bouwronde4n/rk-
 FILES += ['integratie4o/runtime.mjs','integratie4o/rk-g-025.mjs']
 FILES += ['bouwronde4p/'+name for name in ('geometrie.mjs','figuur.mjs','opgave.mjs','rk-m-011.mjs','rk-m-012.mjs','rk-m-026.mjs')]
 FILES += ['integratie4p/runtime.mjs','integratie4p/geometry-ui.mjs']
+FILES += ['bouwronde4q/'+name for name in (
+ 'gegevens.mjs','index.mjs','invoer.mjs','onderdelen.css','onderdelen.mjs',
+ 'rk-b-003.mjs','rk-b-020.mjs','rk-b-021.mjs','rk-b-026.mjs'
+)]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde4p/','integratie4p/')):
+  if name.startswith('bouwronde4q/'):
+   dest=TARGET.parent/'gegevens4q'/Path(name).name
+   text=text.replace("'../../../site/wiskunde/rekenlab/","'../")
+  elif name.startswith(('bouwronde4p/','integratie4p/')):
    dest=TARGET.parent/'meetkunde4p'/Path(name).name
    text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde4p/","'./")
   elif name.startswith('integratie4o/'):
@@ -68,7 +75,8 @@ def build(check=False):
    dest=TARGET/'generators.mjs';text=text.replace("'../getalbegrip/","'./getalbegrip/").replace("'../optellen-aftrekken/","'./optellen-aftrekken/")
   else:
    dest=TARGET/name;text=text.replace("'../../../site/wiskunde/rekenlab/","'../../")
-  text='// Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.\n'+text
+  notice='Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.'
+  text=(f'/* {notice} */\n' if dest.suffix=='.css' else f'// {notice}\n')+text
   if check:
    if not dest.exists() or dest.read_text(encoding='utf-8')!=text:raise ValueError('Distributie wijkt af: '+str(dest))
   else:dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text,encoding='utf-8',newline='\n')

@@ -133,6 +133,10 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // 4Q voegt het 2.14.0-cohort en lokale eerste antwoorden voor statistiek toe.
+  if(file.endsWith('/session.mjs'))source=source.replace(',v214Variants','')
+   .replace(":s.generatorVersion==='2.14.0'?v214Variants[id]",'').replaceAll(",'2.14.0'",'')
+   .replace(/^  if\(q\.presentation==='statistics-4q'.*\n[^]*?^  }\n/m,'');
   // 4P voegt een versiecohort en een nieuw contract voor benoemde velden toe.
   if(file.endsWith('/session.mjs'))source=source.replace(',v213Variants','')
    .replace(":s.generatorVersion==='2.13.0'?v213Variants[id]",'').replaceAll(",'2.13.0'",'');

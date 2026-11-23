@@ -1,18 +1,22 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
+const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
 let server,browser;
+// Eigen origins en opslag. De workflow houdt deze proef binnen de eerste
+// browserstap, tegelijk met de oorspronkelijke schermmatrix.
+const navigation=runNavigation().then(()=>null,error=>error);
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills:allSkills,v22Variants}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const skills=Object.fromEntries(Object.keys(v22Variants).map(id=>[id,allSkills[id]]));
- server=spawn(process.env.PYTHON||'python',['-m','http.server','8098','--protocol','HTTP/1.1','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ server=startBrowserServer(8098);
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  // Eigen contexts/opslag: voer Meetprecisie tijdens de bestaande schermproeven
@@ -179,8 +183,10 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- const precisionResult=await precision;if(!precisionResult.ok)throw precisionResult.error;
+ const [precisionResult,navigationError]=await Promise.all([precision,navigation]);
+ if(!precisionResult.ok)throw precisionResult.error;
+ if(navigationError)throw navigationError;
  await require('./browser-arithmetic.cjs')({base,part:'basis'});
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();await navigation;});

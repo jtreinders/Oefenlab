@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
-import { generate, generatorVersion, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
+import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { coverageSatisfied, skillState } from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import { signalEvidence } from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
-import { defaults, skills, v213Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { defaults, skills, v213Variants, v214Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { validateResult } from '../../../site/wiskunde/rekenhuis/results.mjs';
 import { answerFor, verifyBaseline } from '../historie/baseline.mjs';
 import * as perimeter from '../bouwronde4p/rk-m-011.mjs';
@@ -18,10 +18,9 @@ const makers = [perimeter, area, angles];
 const baseline = JSON.parse(readFileSync(new URL('../historie/v213-baseline.json', import.meta.url)));
 
 test('4P registreert uitsluitend de vrijgegeven IDs en bewaart het 2.13.0-cohort', () => {
-  assert.equal(generatorVersion, '2.14.0');
-  assert.equal(Object.keys(skills).length, 81);
+  assert.equal(Object.keys(v214Variants).length, 81);
   assert.deepEqual(v213Variants, baseline.cohort);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v213Variants, id)), makers.map(maker => maker.meta.id));
+  assert.deepEqual(Object.keys(v214Variants).filter(id => !Object.hasOwn(v213Variants, id)), makers.map(maker => maker.meta.id));
   for (const maker of makers) assert.throws(() => generate({ skillId: maker.meta.id, generatorVersion: '2.13.0' }));
 });
 
