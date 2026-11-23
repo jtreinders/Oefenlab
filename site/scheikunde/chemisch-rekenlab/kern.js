@@ -160,13 +160,22 @@ export const LEVELS=[
   {id:2,titel:'Massaverhouding uit de reactie',ex:'2 Mg + O₂ → 2 MgO: 48,6 : 80,6',desc:'Vermenigvuldig de molecuulmassa met het getal vóór de formule. Zo vind je de verhouding waarin de stoffen reageren.'},
   {id:3,titel:'Rekenen met de verhoudingstabel',ex:'48,6 → 1 → 12,0 g Mg',desc:'De hele route: de verhouding in de eerste kolom, via 1 in de middelste kolom naar de echte massa in de laatste kolom.'},
   {id:4,titel:'Overmaat en ondermaat',ex:'12 g Mg + 6 g O₂: wat raakt op?',desc:'Twee beginstoffen. Reken uit hoeveel je van de ene nodig hebt, kijk welke stof opraakt en reken daarmee verder.'},
+  {id:5,titel:'Massapercentage',ex:'8,0 massa% suiker in 500 g limonade',desc:'Deel en geheel: het mengsel is 100 %. Reken via 1 met dezelfde verhoudingstabel.'},
+  {id:6,titel:'Volumepercentage',ex:'5,0 vol% alcohol in 330 mL bier',desc:'Hetzelfde als massapercentage, maar dan met volumes in mL of L.'},
+  {id:7,titel:'Welke aanpak?',ex:'massa% of verhoudingstabel?',desc:'Niet rekenen, wel kiezen: welke aanpak past, welk gegeven heb je niet nodig en wat doe je als eerste?'},
+  {id:8,titel:'Alles door elkaar',ex:'reactie, overmaat en procent',desc:'Gemengde sommen. Kies zelf de goede aanpak.'},
 ];
+/** Volgorde in het leerpad: eerst molecuulmassa, dan procenten, dan reacties, dan kiezen en mengen. */
+export const LEERPAD=[1,5,6,2,3,4,7,8];
 export const ROUND_LEN=6,MASTER=5;
 export const SUPPORT=['full','medium','none'];
 export const SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 
 const LIJST_M=['H2O','CO2','NH3','CH4','O2','MgO','CuO','NaCl','SO2','Al2O3','Fe2O3','CaCO3','CaO','C3H8','C2H6O','C6H12O6','ZnO','FeS','ZnS','H2'];
 const kies=(a,rnd)=>a[Math.floor(rnd()*a.length)];
+/** Schudt keuzes; geeft {opties, goed} zodat het goede antwoord niet steeds bovenaan staat. */
+export function schud(opties,goed,rnd=Math.random){const v=opties.map((t,i)=>({t,i,r:rnd()})).sort((x,y)=>x.r-y.r);
+  return {opties:v.map(x=>x.t),goed:v.findIndex(x=>x.i===goed)};}
 
 /** Een opgave voor de hele route (level 3) of alleen de verhouding (level 2). */
 export function maakRekenopgave(rnd=Math.random,groepen=['e','m','h']){
@@ -199,6 +208,9 @@ export function opgaveTekst(o){
  * kern:true = de eindvraag (blijft altijd staan).
  */
 export function maakVraag(level,support='full',rnd=Math.random){
+  if(level===8){const q=maakVraag(kies([3,4,5,6],rnd),support,rnd);return {...q,mix:true};}
+  if(level===7)return maakAanpakVraag(rnd);
+  if(level===5||level===6)return maakProcentVraag(level===5?'massa':'volume',support,rnd);
   if(level===4)return maakOvermaatVraag(support,rnd);
   if(level===1){
     const f=kies(LIJST_M,rnd),at=atomen(f),els=Object.keys(at);
@@ -266,7 +278,7 @@ export function maakVraag(level,support='full',rnd=Math.random){
     hint:`Volg de pijlen: ${nl(mB)} : ${nl(mA)} × ${toon(o.m)}.`,
     velden:[{label:`massa ${STOF[b]}`,goed:o.want,tol:tolVoor(o.want),eenheid:o.eenheid}]};
   const terug={id:'terugblik',titel:'Kijk terug',type:'keuze',tekst:'Wat heb je nu uitgerekend?',
-    opties:[T.terugblik,pa(P,a,T),'de verhouding van de twee stoffen'],goed:0,
+    ...schud([T.terugblik,pa(P,a,T),'de verhouding van de twee stoffen'],0,rnd),
     fout:()=>`Kijk naar de vraagbalk: daar staat wat je moest uitrekenen.`};
   let stappen;
   if(support==='full')stappen=[gevraagd,binas,M,mv,rij,deel,keer,herhaal,antwoord,terug];
@@ -331,6 +343,7 @@ export const FASE_NA={gevraagd:0,atomen:1,molmassa:2,verhouding:3,rij:4,deel:6,k
 /* =====================================================================
    De vraag in gewone taal (staat boven de uitwerking en blijft staan)
    ===================================================================== */
+export const hoofd=t=>t.startsWith('ij')?'IJ'+t.slice(2):t[0].toUpperCase()+t.slice(1);
 export const getalTekst=m=>Number.isInteger(m)?String(m):toon(m).replace(/(,\d*?)0+$/,'$1').replace(/,$/,'');
 const isVerbranding=rx=>/verbrand/i.test(rx.naam);
 export function vraagZin(o){
@@ -466,7 +479,7 @@ function maakOvermaatVraag(support,rnd){
   const opties=om.vraag==='product'
     ?[`de massa ${STOF[p]} die ontstaat`,`welke stof overblijft en hoeveel`,`de massa ${STOF[x]} die nodig is`]
     :[`welke stof overblijft en hoeveel`,`de massa ${STOF[p]} die ontstaat`,`de massa ${STOF[x]} die nodig is`];
-  const gevraagd={id:'gevraagd',fase:0,titel:'Wat moet je uitrekenen?',type:'keuze',vraagbalk:true,hint:'Lees de laatste zin van de opgave.',opties,goed:0,
+  const gevraagd={id:'gevraagd',fase:0,titel:'Wat moet je uitrekenen?',type:'keuze',vraagbalk:true,hint:'Lees de laatste zin van de opgave.',...schud(opties,0,rnd),
     fout:()=>'Lees de laatste zin van de opgave nog eens.'};
   const binas={id:'atomen',fase:1,titel:'Zoek de atoommassa’s op in Binas',type:'getallen',hint:`Binas tabel 33 of 34. Je zoekt: ${els.map(e=>EL_NAAM[e]).join(', ')}.`,
     velden:els.map(e=>({label:`atoommassa ${e} (${EL_NAAM[e]})`,goed:AM[e],tol:0.06,eenheid:'u'}))};
@@ -496,4 +509,134 @@ function maakOvermaatVraag(support,rnd){
   else stappen=[gevraagd,onder,antwoord];
   return {level:4,o:om,om,ask:T.context,zin:T.zin,big:T.vraag,tag:'overmaat',stappen,gevraagdKort:T.gevraagdKort,els,fasen:F,
     resultaat:om.vraag==='product'?`${toon(om.product)} g ${mooi(p)} (${STOF[om.basis]} raakt op)`:`${toon(om.rest)} g ${mooi(om.over)} blijft over`};
+}
+
+/* =====================================================================
+   Massa- en volumepercentage, met dezelfde verhoudingstabel via 1.
+   Rijen: de stof (deel) en het mengsel (geheel = 100 %).
+   ===================================================================== */
+export const PROCENT_CONTEXT={
+  massa:[{stof:'suiker',mengsel:'limonade',M:[200,1000],p:[6,12]},{stof:'zout',mengsel:'zeewater',M:[500,2000],p:[3,4]},
+    {stof:'vet',mengsel:'kaas',M:[20,500],p:[20,35]},{stof:'koper',mengsel:'messing',M:[50,500],p:[60,70]},
+    {stof:'ijzer',mengsel:'ijzererts',M:[100,1000],p:[40,70]},{stof:'suiker',mengsel:'ketchup',M:[100,500],p:[20,25]},
+    {stof:'eiwit',mengsel:'kwark',M:[100,500],p:[7,10]}],
+  volume:[{stof:'alcohol',mengsel:'bier',M:[250,500],p:[4,6],eh:'mL'},{stof:'alcohol',mengsel:'wijn',M:[100,750],p:[11,14],eh:'mL'},
+    {stof:'zuurstof',mengsel:'lucht',M:[5,100],p:[21,21],eh:'L'},{stof:'stikstof',mengsel:'lucht',M:[5,100],p:[78,78],eh:'L'},
+    {stof:'koolstofdioxide',mengsel:'uitademlucht',M:[2,20],p:[4,4],eh:'L'},{stof:'alcohol',mengsel:'handgel',M:[50,500],p:[60,80],eh:'mL'}]};
+const EH_WOORD={g:'gram',kg:'kilogram',mL:'mL',L:'liter'};
+export function procentInfo(pr){
+  const eh=pr.ctx.eh||'g',{M,p,m}=pr,want=pr.type==='deel'?M*p/100:pr.type==='procent'?m/M*100:m/p*100;
+  return {...pr,eh,want};
+}
+export function maakProcent(soort,rnd=Math.random,types=['deel','procent','totaal']){
+  const ctx=kies(PROCENT_CONTEXT[soort],rnd),type=kies(types,rnd);
+  const [a,b]=ctx.M;let M=b<=100?Math.round(a+rnd()*(b-a)):Math.round((a+rnd()*(b-a))/10)*10;
+  if(M===100)M=b<=100?99:110;  // bij 100 staat het antwoord al in de vraag
+  const p=ctx.p[0]===ctx.p[1]?ctx.p[0]:r1(ctx.p[0]+rnd()*(ctx.p[1]-ctx.p[0])),m=r1(M*p/100);
+  return procentInfo({soort,ctx,type,M,p:type==='procent'?r1(m/M*100):p,m});
+}
+export function procentTekst(pr){
+  const fp=v=>getalTekst(v);
+  const {ctx,type,M,p,m,eh,soort}=pr,naam=soort==='massa'?'massapercentage':'volumepercentage',afk=soort==='massa'?'massa%':'vol%';
+  const g=x=>`${getalTekst(x)} ${EH_WOORD[eh]}`,H=hoofd,grootheid=soort==='massa'?'m':'V';
+  const r={naam,afk};
+  if(type==='deel'){r.zin=`${H(ctx.mengsel)} bevat ${fp(p)} ${afk} ${ctx.stof}.`;r.vraag=`Hoeveel ${EH_WOORD[eh]} ${ctx.stof} zit er in ${g(M)} ${ctx.mengsel}?`;r.kort=`${grootheid}(${ctx.stof}) = ? ${eh}`;r.wat=`hoeveel ${ctx.stof} erin zit`;}
+  else if(type==='procent'){r.zin=`In ${g(M)} ${ctx.mengsel} zit ${g(m)} ${ctx.stof}.`;r.vraag=`Wat is het ${naam} ${ctx.stof}?`;r.kort=`${naam} = ? %`;r.wat=`het ${naam}`;}
+  else{r.zin=`${H(ctx.mengsel)} bevat ${fp(p)} ${afk} ${ctx.stof}.`;r.vraag=`Hoeveel ${EH_WOORD[eh]} ${ctx.mengsel} bevat ${g(m)} ${ctx.stof}?`;r.kort=`${grootheid}(${ctx.mengsel}) = ? ${eh}`;r.wat=`hoeveel ${ctx.mengsel} je nodig hebt`;}
+  r.kop=`${r.zin} ${r.vraag}`;return r;
+}
+/** Welke getallen staan waar? kol1 = bekende soort getal, kol3 = de andere; basis = rij waarvan je beide weet. */
+function procentOpzet(pr){
+  const {type,M,p,m,eh}=pr,pct=type!=='procent';
+  const k1=pct?{deel:p,geheel:100}:{deel:m,geheel:M};
+  const basis=type==='totaal'?'deel':'geheel',doel=basis==='deel'?'geheel':'deel';
+  const b3=type==='deel'?M:type==='procent'?100:m;
+  const naamGr=pr.soort==='massa'?'massa':'volume';
+  return {k1,basis,doel,b3,kop1:pct?'procent (%)':`${naamGr} (${eh})`,kop3:pct?`${naamGr} (${eh})`:'procent (%)',e3:pct?eh:'%'};
+}
+export function procentFasen(pr){
+  pr=pr.want===undefined?procentInfo(pr):pr;const fm=v=>getalTekst(v);const T=procentTekst(pr),O=procentOpzet(pr),{ctx}=pr,L=[];
+  const rows=[{f:'deel',naam:ctx.stof,rol:'',c:{},p:{}},{f:'geheel',naam:ctx.mengsel,rol:'',c:{},p:{}}];
+  let M={rx:null,rows,kop1:O.kop1,kop3:O.kop3,eenheid:O.e3,els:[],som:null,vraag:T.kop,fase:0};
+  const zet=(t,pp,c,fn)=>{M=JSON.parse(JSON.stringify(M));M.fase=L.length;fn&&fn(M,L.length);L.push({t,p:pp,c,model:M});};
+  const rij=(m,f)=>m.rows.find(r=>r.f===f),x=O.k1[O.basis],y=O.b3,mid=O.k1[O.doel]/x,nm=r=>r==='deel'?ctx.stof:ctx.mengsel;
+  zet('Lees de vraag',`${T.kop} Het mengsel is het geheel: dat is <b>100 %</b>. ${hoofd(ctx.stof)} is een deel ervan.`,T.kort,
+    m=>{rij(m,'geheel').rol='';});
+  zet('1. Deel en geheel in de eerste kolom',pr.type==='procent'?`Zet de ${O.kop1.split(' ')[0]}’s in de eerste kolom: ${ctx.stof} ${fm(pr.m)} en ${ctx.mengsel} ${fm(pr.M)}.`:`Zet de procenten in de eerste kolom: ${ctx.mengsel} is <b>100 %</b>, ${ctx.stof} is <b>${fm(pr.p)} %</b>.`,
+    `${nm('deel')}: ${fm(O.k1.deel)} · ${nm('geheel')}: ${fm(O.k1.geheel)}`,(m,i)=>{for(const r of m.rows)r.c[1]={v:O.k1[r.f],t:fm(O.k1[r.f]),fase:i};});
+  zet('2. Wat weet je nog?',`Van ${nm(O.basis)} weet je ook het andere getal: zet <b>${fm(y)}</b> in de laatste kolom. In de rij van ${nm(O.doel)} komt een vraagteken.`,
+    `${fm(y)} ${O.e3}`,(m,i)=>{const b=rij(m,O.basis);b.rol='a';b.c[3]={v:y,t:fm(y),fase:i};const d=rij(m,O.doel);d.rol='b';d.c[3]={v:'?',fase:i};});
+  zet('3. Een 1 in de middelste kolom',`Van ${fm(x)} naar 1: deel door het getal uit de eerste kolom. Zet bij de pijl <b>: ${fm(x)}</b>.`,`${fm(x)} : ${fm(x)} = 1`,
+    (m,i)=>{const b=rij(m,O.basis);b.c[2]={v:1,fase:i};b.p[1]={t:`: ${fm(x)}`,fase:i};});
+  zet('4. Pijl naar de laatste kolom',`Van 1 naar ${fm(y)}: vermenigvuldig met het getal uit de laatste kolom. Zet bij de pijl <b>× ${fm(y)}</b>.`,`1 × ${fm(y)} = ${fm(y)}`,
+    (m,i)=>{rij(m,O.basis).p[2]={t:`× ${fm(y)}`,fase:i};});
+  zet(`5. Doe hetzelfde in de rij van ${nm(O.doel)}`,`Zelfde pijlen: ${fm(O.k1[O.doel])} : ${fm(x)} = <b>${nl(mid,3)}</b>, daarna × ${fm(y)}.`,`${fm(O.k1[O.doel])} : ${fm(x)} × ${fm(y)}`,
+    (m,i)=>{const d=rij(m,O.doel);d.p[1]={t:`: ${fm(x)}`,fase:i};d.c[2]={v:mid,fase:i,d:3};d.p[2]={t:`× ${fm(y)}`,fase:i,laat:true};});
+  zet('Schrijf het antwoord op',`${nl(mid,3)} × ${fm(y)} = <b>${toon(pr.want)} ${O.e3}</b>. ${hoofd(T.wat)}: ${toon(pr.want)} ${O.e3}.`,T.kort.replace('?',toon(pr.want)),
+    (m,i)=>{rij(m,O.doel).c[3]={v:pr.want,t:toon(pr.want),fase:i};});
+  return L;
+}
+export function diagnoseProcent(pr,w){
+  if(!Number.isFinite(w))return {soort:'leeg',stap:'antwoord',tekst:'Vul een getal in.'};
+  if(dichtbij(w,pr.want,tolVoor(pr.want)))return {soort:'goed'};
+  const {M,p,m,type}=pr,proef=v=>Number.isFinite(v)&&v>0&&dichtbij(w,v,tolVoor(v));
+  if(type==='procent'){if(proef(m/M))return {soort:'honderd',stap:'keer',tekst:'Je bent × 100 vergeten. Een percentage is deel : geheel × 100.'};
+    if(proef(M/m*100))return {soort:'omgekeerd',stap:'geheel',tekst:'Je hebt geheel : deel gedaan. Het is andersom: deel : geheel × 100.'};}
+  if(type==='deel'){if(proef(M*p))return {soort:'honderd',stap:'deel',tekst:'Je bent : 100 vergeten. 100 % hoort bij het hele mengsel.'};
+    if(proef(M/p*100))return {soort:'omgekeerd',stap:'geheel',tekst:'Je hebt het deel en het geheel omgedraaid. Het mengsel is 100 %.'};}
+  if(type==='totaal'){if(proef(m*p/100))return {soort:'omgekeerd',stap:'geheel',tekst:'Je hebt het deel uitgerekend, maar je zoekt het geheel (100 %). Reken: deel : procent × 100.'};
+    if(proef(m/p))return {soort:'honderd',stap:'keer',tekst:'Je bent × 100 vergeten.'};}
+  if(Math.abs(w-pr.want)<=Math.abs(pr.want)*0.04)return {soort:'afronding',stap:'antwoord',tekst:'Bijna goed: je zit er net naast. Rond pas aan het eind af.'};
+  return {soort:'reken',stap:'antwoord',tekst:'Dit klopt niet. Volg de pijlen in de tabel nog eens.'};
+}
+function maakProcentVraag(soort,support,rnd){
+  const pr=maakProcent(soort,rnd),T=procentTekst(pr),O=procentOpzet(pr),F=procentFasen(pr),{ctx}=pr;
+  const fm=v=>getalTekst(v),x=O.k1[O.basis],y=O.b3,mid=O.k1[O.doel]/x,nm=r=>r==='deel'?ctx.stof:ctx.mengsel;
+  const opties=[{deel:`de hoeveelheid ${ctx.stof}`,procent:`het ${T.naam}`,totaal:`de hoeveelheid ${ctx.mengsel}`}[pr.type],
+    ...['deel','procent','totaal'].filter(t=>t!==pr.type).map(t=>({deel:`de hoeveelheid ${ctx.stof}`,procent:`het ${T.naam}`,totaal:`de hoeveelheid ${ctx.mengsel}`}[t]))];
+  const gevraagd={id:'gevraagd',fase:0,titel:'Wat moet je uitrekenen?',type:'keuze',vraagbalk:true,hint:'Lees de laatste zin van de opgave.',...schud(opties,0,rnd),
+    fout:()=>'Lees de laatste zin van de opgave nog eens.'};
+  const geheel={id:'geheel',fase:1,titel:'Wat is het geheel (100 %)?',type:'keuze',tekst:'Het geheel is altijd 100 %. Wat is hier het geheel?',
+    hint:'Het geheel is het hele mengsel. De stof is een deel ervan.',...schud([`${ctx.mengsel}`,`${ctx.stof}`],0,rnd),fout:()=>`${hoofd(ctx.stof)} is een deel van ${ctx.mengsel}. Het hele mengsel is 100 %.`};
+  const deel={id:'deel',fase:3,titel:'Zet een 1 in de middelste kolom',type:'getallen',tekst:`In de rij van ${nm(O.basis)}: van ${fm(x)} naar 1. Door welk getal deel je?`,
+    hint:'Een getal gedeeld door zichzelf is 1.',klaar:`${fm(x)} : ${fm(x)} = 1`,velden:[{label:`${fm(x)} : ? = 1`,goed:x,tol:Math.max(0.051,x*0.002),eenheid:''}]};
+  const keer={id:'keer',fase:4,titel:'Van 1 naar de laatste kolom',type:'getallen',tekst:`Van 1 naar ${fm(y)} ${O.e3}. Met welk getal vermenigvuldig je?`,
+    hint:'1 × een getal is dat getal zelf.',klaar:`1 × ${fm(y)} = ${fm(y)} ${O.e3}`,velden:[{label:`1 × ? = ${fm(y)}`,goed:y,tol:Math.max(0.051,y*0.002),eenheid:''}]};
+  const herhaal={id:'herhaal',fase:5,titel:`Doe hetzelfde in de rij van ${nm(O.doel)}`,type:'getallen',tekst:`Eerst delen door hetzelfde getal: ${fm(O.k1[O.doel])} : ${fm(x)}.`,
+    hint:'Rond af op 3 decimalen.',klaar:`${fm(O.k1[O.doel])} : ${fm(x)} = ${nl(mid,3)}`,velden:[{label:`middelste kolom ${nm(O.doel)}`,goed:mid,tol:Math.max(0.0051,mid*0.006),eenheid:''}]};
+  const antwoord={id:'antwoord',fase:F.length-1,titel:'Schrijf het antwoord op',type:'getallen',kern:true,diagnose:'procent',
+    tekst:support==='full'?`Vermenigvuldig met hetzelfde getal: × ${fm(y)}.`:'',hint:`${fm(O.k1[O.doel])} : ${fm(x)} × ${fm(y)}`,
+    velden:[{label:T.kort.replace(' = ? '+O.e3,'').replace(' = ? %',''),goed:pr.want,tol:tolVoor(pr.want),eenheid:O.e3}]};
+  const stappen=support==='full'?[gevraagd,geheel,deel,keer,herhaal,antwoord]:support==='medium'?[gevraagd,geheel,antwoord]:[gevraagd,antwoord];
+  return {level:soort==='massa'?5:6,pr,ask:T.naam[0].toUpperCase()+T.naam.slice(1),zin:T.zin,big:T.vraag,tag:T.naam,stappen,gevraagdKort:T.kort,fasen:F,
+    resultaat:`${T.kort.replace('?',toon(pr.want))}`};
+}
+
+/* =====================================================================
+   Welke aanpak? Kiezen zonder rekenen (onderdeel 7)
+   ===================================================================== */
+export const AANPAK={
+  een:'verhoudingstabel met één bekende massa',over:'overmaat en ondermaat',massa:'massapercentage',volume:'volumepercentage',molecuul:'molecuulmassa met Binas'};
+const OVERBODIG=['Het is 20 °C in het lokaal.','De proef duurt 5 minuten.','Je gebruikt een bekerglas van 250 mL.','Je werkt samen met twee klasgenoten.','Het is dinsdagochtend.'];
+export function maakAanpakVraag(rnd=Math.random){
+  const soort=kies(['een','over','massa','volume','molecuul'],rnd),extra=kies(OVERBODIG,rnd);
+  let tekst,nodig,eerste,rx=null;
+  if(soort==='een'){const o=maakRekenopgave(rnd);rx=o.rx;tekst=vraagZin(o);nodig=[`${getalTekst(o.m)} gram ${STOF[o.a]}`,`de reactievergelijking`];eerste='Atoommassa’s opzoeken in Binas';}
+  else if(soort==='over'){const om=maakOvermaat(rnd);rx=om.rx;const T=overmaatTekst(om);tekst=T.kop;nodig=[`${getalTekst(om.mx)} gram ${STOF[om.x]}`,`${getalTekst(om.my)} gram ${STOF[om.y]}`];eerste='Atoommassa’s opzoeken in Binas';}
+  else if(soort==='molecuul'){const f=kies(LIJST_M,rnd);tekst=`Bereken de molecuulmassa van ${STOF[f]||mooi(f)} (${mooi(f)}).`;nodig=[`de formule ${mooi(f)}`,'de atoommassa’s uit Binas'];eerste='Atoommassa’s opzoeken in Binas';}
+  else{const pr=maakProcent(soort,rnd);const T=procentTekst(pr);tekst=T.kop;nodig=T.kop.match(/[\d,]+ (gram|mL|liter|massa%|vol%)( [a-z]+)?/g)||[T.zin];eerste='Bepalen wat het deel is en wat het geheel (100 %)';}
+  const zinnen=soort==='molecuul'?`${tekst} ${extra}`:`${extra} ${tekst}`;
+  const methodeOpts=Object.keys(AANPAK).map(k=>AANPAK[k]);
+  const cue={een:'Er is één massa gegeven en een reactie: dat is de verhoudingstabel.',over:'Er staan twee beginstoffen mét een massa: kijk welke stof opraakt.',
+    massa:'Het gaat om een stof in een mengsel, met massa’s: dat is massapercentage.',volume:'Het gaat om volumes (mL of L) van een stof in een mengsel: volumepercentage.',
+    molecuul:'Er is geen massa gegeven, alleen een formule: reken de molecuulmassa uit.'}[soort];
+  const methode={id:'methode',titel:'Welke aanpak past?',type:'keuze',kern:true,hint:'Kijk welke gegevens er zijn: één of twee massa’s, een reactie, procenten of volumes?',
+    ...schud(methodeOpts,methodeOpts.indexOf(AANPAK[soort]),rnd),fout:()=>cue};
+  const overbodig={id:'overbodig',titel:'Welk gegeven heb je niet nodig?',type:'keuze',hint:'Wat staat er in de opgave dat niets met de som te maken heeft?',
+    ...schud([extra.replace(/\.$/,''),...nodig.slice(0,2)],0,rnd),fout:()=>'Dat gegeven heb je wel nodig. Zoek een zin die niets met de stoffen te maken heeft.'};
+  const eersteOpts=['Atoommassa’s opzoeken in Binas','Bepalen wat het deel is en wat het geheel (100 %)','Alle getallen uit de opgave optellen'];
+  const stap1={id:'eerste',titel:'Wat doe je als eerste?',type:'keuze',hint:'Na “wat moet ik uitrekenen?” komt de eerste rekenstap.',...schud(eersteOpts,eersteOpts.indexOf(eerste),rnd),
+    fout:()=>soort==='massa'||soort==='volume'?'Bij een percentage heb je Binas niet nodig. Je begint met deel en geheel.':'Bij een reactie of formule heb je de atoommassa’s uit Binas nodig.'};
+  return {level:7,soort,rx,ask:'Lees de opgave. Je hoeft niet te rekenen.',zin:zinnen,big:'',tag:'aanpak',stappen:[overbodig,stap1,methode],gevraagdKort:'Welke aanpak?',
+    resultaat:`${AANPAK[soort]}`,vraagTekst:zinnen};
 }
