@@ -14,7 +14,7 @@ export const asschalen = kandidaat('rk.b.005', ['as-lezen', 'as-kiezen'], (tier,
   const lezen = variant === 'as-lezen';
   const leeg = tier >= 3 ? trek(1, lengte - 2) : -1;
   const punt = [trek(2, lengte - 2), trek(2, lengte - 2)];
-  const vereist = tier >= 3 ? lengte - 1 : lengte - 2;
+  const vereist = trek(lengte - 2, lengte - 1);
   const minimum = yMin + vereist * yStap;
   const mogelijkeStappen = shuffle([yStap / 2, yStap, yStap * 2], trek);
   const xVelden = [

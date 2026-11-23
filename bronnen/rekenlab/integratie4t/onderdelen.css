@@ -1,0 +1,27 @@
+.round4t .vakjes { display: grid; grid-template-columns: repeat(auto-fit, 44px); gap: .35rem; max-width: 32rem; padding: 0; }
+.round4t .vakjes li, .round4t .vakjes button { display: grid; place-items: center; min-height: 44px; border: 1px solid #95a5c1; border-radius: .4rem; background: white; color: #153981; }
+.round4t .vakjes button[aria-pressed="true"] { background: #d9e6ff; color: #153981; border: 2px solid #153981; }
+.round4t .verzameling { margin-block: 1rem; }
+.round4t .strook { display: grid; grid-template-columns: repeat(var(--delen), minmax(0, 1fr)); max-width: 32rem; margin-top: .35rem; }
+.round4t .strook span { display: grid; place-items: center; border: 1px solid #95a5c1; min-height: 44px; font-size: .85rem; }
+.round4t .strook .gekozen { background: #d9e6ff; color: #153981; font-weight: 700; }
+.round4t .uitdrukking { display: inline-block; padding: .7rem; background: #edf3ff; font-weight: 700; border-radius: .4rem; }
+.round4t .beeld4t { display: block; width: min(100%, 23rem); }
+.round4t .rooster { stroke: #9aaccc; }
+.round4t .as { stroke: #173364; stroke-width: 2; }
+.round4t .aslabel { text-anchor: middle; fill: #132447; font-size: 13px; }
+.round4t .punt { fill: #1d4fd8; }
+.round4t .doorsnede, .round4t .blok { fill: #d8e6ff; stroke: #253c66; stroke-width: 1; }
+.round4t .leeg { fill: #fff; stroke: #9aaccc; stroke-width: 1; }
+.round4t .zijde, .round4t .ronde-zijde { fill: #dce9ff; stroke: #1d355b; stroke-width: 2; }
+.round4t .zijde-1 { fill: #c2d6f9; }
+.round4t .zijde-2 { fill: #ebf2ff; }
+.round4t .verborgen-ribbe { stroke: #3d5579; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.round4t .dubbelbeeld, .round4t .aanzichten { display: flex; flex-wrap: wrap; gap: .8rem; }
+.round4t .aanzichten figure { margin: .3rem 0; width: 5.2rem; }
+.round4t .dubbelbeeld figure { margin: 0; width: min(100%, 14rem); }
+.round4t .kijkkolom { box-shadow: inset 0 0 0 2px #183d97; background: #e5eeff; }
+.round4t .uitkomsten { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; }
+.round4t .uitkomsten li { display: grid; place-content: center; min-height: 44px; min-width: 3rem; padding: 0 .35rem; border: 1px solid #9aaccc; }
+.round4t table { table-layout: fixed; font-size: .85rem; }
+.round4t th, .round4t td { padding: .15rem; overflow-wrap: anywhere; }

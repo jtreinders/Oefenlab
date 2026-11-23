@@ -61,7 +61,7 @@ function schaal({visual: v, velden}) {
 
 function kans({visual: {uitkomsten}, prompt, velden, variant}) {
   let regel;
-  if (prompt.includes('even is')) regel = x => x[0] % 2 === 0;
+  if (/\b(?:on)?even is/.test(prompt)) regel = x => x[0] % 2 === Number(prompt.includes('oneven is'));
   else if (/som precies (\d+)/.test(prompt)) regel = x => x[0] + x[1] === Number(prompt.match(/som precies (\d+)/)[1]);
   else if (prompt.includes('een groen kaartje')) regel = x => x[1] === 'groen';
   else {
