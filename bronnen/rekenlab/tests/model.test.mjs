@@ -87,3 +87,5 @@ import '../bouwronde4t-a/tests/model.test.mjs';
 import '../bouwronde4s-a/tests/model.test.mjs';
 import '../bouwronde4s-b/tests/model.test.mjs';
 import '../integratie4s/integration.test.mjs';
+import '../integratie4t/bronadapter.test.mjs';
+import '../integratie4t/integration.test.mjs';

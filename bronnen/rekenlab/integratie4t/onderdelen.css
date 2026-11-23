@@ -25,3 +25,9 @@
 .round4t .uitkomsten li { display: grid; place-content: center; min-height: 44px; min-width: 3rem; padding: 0 .35rem; border: 1px solid #9aaccc; }
 .round4t table { table-layout: fixed; font-size: .85rem; }
 .round4t th, .round4t td { padding: .15rem; overflow-wrap: anywhere; }
+#exercise:has(.round4t) .structured-fields { grid-template-columns: minmax(0, 1fr); }
+#exercise:has(.round4t) .structured-fields label { min-width: 0; }
+#exercise:has(.round4t) .structured-fields select { width: min(100%, 32rem); }
+.round4t table { border-collapse: collapse; width: 100%; max-width: 32rem; margin-block: .6rem; }
+.round4t th, .round4t td { border: 1px solid #aab7cc; text-align: center; }
+.round4t caption { font-weight: 700; }

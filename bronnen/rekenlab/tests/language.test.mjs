@@ -28,7 +28,7 @@ test('onafhankelijk orakel voor alle gegenereerde restopgaven',()=>{
  }
 });
 test('alle actieve vaardigheden en varianten hebben vooraf een antwoordvorm zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,94);let count=0;
+ assert.equal(Object.keys(skills).length,102);let count=0;
  for(const skill of Object.values(skills))for(let tier=1;tier<=5;tier++)for(const variant of skill.variants)for(let seed=1;seed<=40;seed++){
   const q=generate({skillId:skill.id,tier,variant,seed}),before=structuredClone(q),p=publicQuestion(q);
   assert.ok(p.answerForm&&p.answerInstruction,skill.id);assert.equal('answer' in p,false);assert.equal('patterns' in p,false);
