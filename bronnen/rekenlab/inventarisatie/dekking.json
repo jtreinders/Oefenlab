@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "b106797c95278a539f8f2010dbe6919f81249589",
-  "generatorVersion": "2.15.0",
-  "activeSkillCount": 85,
+  "baseline": "1b79580f049901c3f229aa6a4044464d79d92800",
+  "generatorVersion": "2.16.0",
+  "activeSkillCount": 86,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -5921,7 +5921,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.v.020",
@@ -7506,7 +7506,7 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.014",
@@ -7583,7 +7583,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.015",
@@ -7817,7 +7817,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.018",
@@ -8023,7 +8023,7 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.021",
@@ -8184,7 +8184,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.023",
@@ -8334,21 +8334,23 @@
       "label": "Vlakke figuren classificeren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik eigenschappen van driehoeken en vierhoeken; inclusieve categorieën benoemen",
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4p/rk-m-025.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.025"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4p/rk-m-025.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4p/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4p/classificatie.test.mjs"
           ],
-          "boundary": "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631."
+          "boundary": "Herkennen, eigenschappen, classificeren en meerdere passende categorieën leveren afzonderlijk bewijs. De tekst met meetgegevens telt als hulp. Een trapezium heeft minstens één paar evenwijdige overstaande zijden."
         }
       ],
-      "missing": "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631.",
+      "missing": null,
       "requiredTaskTypes": [
         "figuur classificeren",
         "eigenschap en niet-voorbeeld"
@@ -8379,18 +8381,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 56,
+        "score": 36,
         "prerequisiteDependents": 6,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -8749,7 +8749,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.031",
@@ -11998,7 +11998,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.031",

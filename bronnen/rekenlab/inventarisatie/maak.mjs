@@ -73,8 +73,7 @@ const fourM={
  'rk.g.045':'Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.',
  'rk.g.046':'Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.'
 };
-candidates['rk.m.025']=['bronnen/rekenlab/bouwronde4p/rk-m-025.mjs','Canonieke bron met inclusieve trapeziumdefinitie. De leerlingconventie wacht op #631.'];
-const selected=[];
+const selected=['rk.m.020','rk.m.022','rk.m.013','rk.m.014','rk.m.017','rk.v.019','rk.m.030','rk.b.030'];
 const round4q={
  'rk.b.003':[null,'Turven, categorieën, frequenties en totalen controleren. Ingevoerde turven geven bewijs voor de telling.'],
  'rk.b.020':[null,'Pictogrammen tellen, legenda toepassen en aantallen vergelijken, inclusief precies gedefinieerde halve symbolen.'],
@@ -93,6 +92,8 @@ const manifest={
   'Buitenrand selecteren en berekenen, met ontbrekende zijden en binnenlijnen. Een juist eindgetal geeft geen selectiebewijs.'],
  'rk.m.012':['bronnen/rekenlab/bouwronde4p/rk-m-012.mjs','bronnen/rekenlab/integratie4p/integration.test.mjs',null,
   'Eenheidsvierkanten, lengte maal breedte en onderscheid tussen rand en vlak. Redenen worden gekozen uit opties.'],
+ 'rk.m.025':['bronnen/rekenlab/bouwronde4p/rk-m-025.mjs','bronnen/rekenlab/integratie4p/classificatie.test.mjs',null,
+  'Herkennen, eigenschappen, classificeren en meerdere passende categorieën leveren afzonderlijk bewijs. De tekst met meetgegevens telt als hulp. Een trapezium heeft minstens één paar evenwijdige overstaande zijden.'],
  'rk.m.026':['bronnen/rekenlab/bouwronde4p/rk-m-026.mjs','bronnen/rekenlab/integratie4p/integration.test.mjs',null,
   'Lijnrelaties en hoektypes in verschillende oriëntaties. De tekst met extra meetgegevens telt als hulp. Hoeken meten of tekenen geeft deze vaardigheid geen bewijs.'],
  'rk.g.025':['bronnen/rekenlab/integratie4o/rk-g-025.mjs','bronnen/rekenlab/integratie4o/integration.test.mjs',null,
@@ -120,16 +121,17 @@ const rows=catalog.map(s=>{
  const teacher=/motiveer|maak een plan|ontwerp|construe|verklaar|onderbouw|beoordeel|redeneer|conclusie|kies hoofdrekenen/i.test(s.description)||['rk.m.001','rk.m.002','rk.g.021','rk.g.051','rk.b.039'].includes(s.id);
  const visual=s.answerKinds.some(x=>['graph','coordinates'].includes(x))||/getallenlijn|diagram|aanzicht|uitslag|spiegel|hoek|figuur|graaf|grafiek|klok/i.test(s.label);
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
- return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,status,workingGenerator:active||s.id==='rk.m.025'||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
+ return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
-const matrix={schemaVersion:1,baseline:'b106797c95278a539f8f2010dbe6919f81249589',generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
-const backlog={schemaVersion:1,selection:selected,selectionReason:'4Q verwerkt tabellen, diagrammen en gemiddelden. Meetkundige classificatie staat bij #631.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
+const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v215-baseline.json',import.meta.url)));
+const matrix={schemaVersion:1,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
+const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht ontwerpdoelen volgen het open 4S-voorstel in #653. Vlakke figuren classificeren is beschikbaar als voorkennis voor ruimtelijke vormen.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
 for(const [name,data]of [['dekking.json',matrix],['backlog.json',backlog]]){const target=new URL(name,import.meta.url),text=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==text)throw Error(name+' verouderd');}else fs.writeFileSync(target,text);}
 const statuses=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
 const readme=`# Actuele dekking van Rekenlab
 
-De actieve registry bevat **${matrix.activeSkillCount} vaardigheden** bij generator **${generatorVersion}**.
-De canonieke catalogus telt **${rows.length} ontwerpen** in vier domeinen. De stand verwerkt de vier 4Q-vaardigheden en de eerder vrijgegeven 4P-vaardigheden.
+Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
+De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de vier 4Q-vaardigheden en de meetkundige classificatie uit 4P.
 De aantallen volgen uit de runtime en de matrix.
 
 | Dekking per ontwerp-ID | Aantal |
@@ -140,9 +142,9 @@ In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikba
 wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
 ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
 
-Backlog.json bevat de resterende ontwerpdoelen op prioriteit. Zie de
-[acceptatiematrix van 4Q](../bouwronde4q/acceptatiematrix.md) en de
-[meetkundige classificatiebron](../bouwronde4p/acceptatiematrix.md). Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
+Backlog.json bevat de resterende ontwerpdoelen en de acht voorgestelde prioriteiten voor 4S.
+Zie [4Q](../integratie4q/acceptatie.md), [4P](../integratie4p/acceptatie.md) en [voorstel #653](https://github.com/jtreinders/Oefenlab/issues/653).
+Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.
 `;
 const summary=new URL('LEESMIJ.md',import.meta.url);

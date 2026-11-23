@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
 import { signalEvidence } from '../../../site/wiskunde/rekenlab/evidence.mjs';
-import { generate, generatorVersion, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
+import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
-import { defaults, skills, v214Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { defaults, skills, v214Variants, v215Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { validateResult } from '../../../site/wiskunde/rekenhuis/results.mjs';
 import { solve } from './antwoord.mjs';
 import { solutionFor } from '../bouwronde4q/tests/orakel.mjs';
@@ -17,10 +17,9 @@ const ids = Object.keys(solutionFor);
 const day = 86400000;
 
 test('4Q registreert vier vaardigheden onder Verbanden en bevriest 2.14.0', () => {
-  assert.equal(generatorVersion, '2.15.0');
-  assert.equal(Object.keys(skills).length, 85);
+  assert.equal(Object.keys(v215Variants).length, 85);
   assert.deepEqual(v214Variants, baseline.cohort);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v214Variants, id)), ids);
+  assert.deepEqual(Object.keys(v215Variants).filter(id => !Object.hasOwn(v214Variants, id)), ids);
   for (const id of ids) {
     assert.equal(skills[id].module, 'C');
     assert.throws(() => generate({ skillId: id, generatorVersion: '2.14.0' }));

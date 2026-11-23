@@ -21,7 +21,7 @@ FILES += ['integratie4l/runtime.mjs']
 FILES += ['bouwronde4m/index.mjs','integratie4m/runtime.mjs']
 FILES += ['integratie4n/runtime.mjs','bouwronde4n/rk-g-024.mjs','bouwronde4n/rk-g-054.mjs']
 FILES += ['integratie4o/runtime.mjs','integratie4o/rk-g-025.mjs']
-FILES += ['bouwronde4p/'+name for name in ('geometrie.mjs','figuur.mjs','opgave.mjs','rk-m-011.mjs','rk-m-012.mjs','rk-m-026.mjs')]
+FILES += ['bouwronde4p/'+name for name in ('geometrie.mjs','figuur.mjs','opgave.mjs','rk-m-011.mjs','rk-m-012.mjs','rk-m-025.mjs','rk-m-026.mjs')]
 FILES += ['integratie4p/runtime.mjs','integratie4p/geometry-ui.mjs']
 FILES += ['bouwronde4q/'+name for name in (
  'gegevens.mjs','index.mjs','invoer.mjs','onderdelen.css','onderdelen.mjs',

@@ -1,3 +1,13 @@
+# Rekenlab 4R · 86 vaardigheden en generator 2.16.0
+
+Onder **Meten en maten** oefenen leerlingen vlakke figuren classificeren.
+Rekenlab gebruikt daarbij de inclusieve trapeziumdefinitie. Onder **Verbanden**
+staan gegevens ordenen, beelddiagrammen, staafdiagrammen en gemiddelden.
+Zie [de meetkundige leerlingroute](integratie4p/acceptatie.md), [de 4Q-integratie](integratie4q/acceptatie.md)
+en [de actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+Het open [voorstel voor 4S](https://github.com/jtreinders/Oefenlab/issues/653)
+gebruikt vlakke figuren als voorkennis voor ruimtelijke vormen.
+
 # Rekenlab 4R · 4Q geïntegreerd, 85 vaardigheden en generator 2.15.0
 
 Onder **Verbanden** oefenen leerlingen frequentietabellen, beelddiagrammen,

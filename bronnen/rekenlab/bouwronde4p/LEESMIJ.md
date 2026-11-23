@@ -1,13 +1,14 @@
 # Rekenlab 4P · Bronkandidaten meten en meetkunde
 
-Vier zelfstandige generatoren en een proefpagina in `bronnen/rekenlab/`.
-De productiepoort blijft gesloten. De [acceptatiematrix](acceptatiematrix.md)
-legt de grenzen van het bewijs per opgavenvorm vast.
+Deze map bevat de vier bronmakers en de proefpagina. De
+[acceptatiematrix](acceptatiematrix.md) legt de bewijsgrenzen per opgavenvorm
+vast. De [integratieoverdracht](../integratie4p/acceptatie.md) beschrijft de
+leerlingroute en de vastgestelde inclusieve trapeziumdefinitie.
 
-## Uitgangspunt
+## Uitgangspunt bij de bronoplevering
 
 De [ontwerpbank](../../../overdracht/rekenlab-vaardighedenbank-ontwerp/vaardigheden.json)
-en de [actuele dekkingsmatrix](../inventarisatie/dekking.json) behandelen
+en de toenmalige dekkingsmatrix vermeldden
 rk.m.011, rk.m.012, rk.m.025 en rk.m.026 als ontbrekend. De actieve Rekenlab-stand
 na [4N](https://github.com/jtreinders/Oefenlab/pull/579) is 76 vaardigheden
 op 2.12.0. De registratie van **rk.v.025** betreft prijzen per maat en heeft
@@ -57,7 +58,7 @@ gehele vectoren. Tekenschalen en SVG-posities dienen alleen voor weergave.
 Bij opgaven met een onbekende maat waar verhoudingen de uitkomst kunnen
 weggeven, wordt een schets met een expliciete schaalnoot getoond.
 
-## Integratievoorstel op main
+## Oorspronkelijk integratievoorstel
 
 Getoetst op `4fb604ce` met [4M](https://github.com/jtreinders/Oefenlab/pull/558)
 en [4N](https://github.com/jtreinders/Oefenlab/pull/579) gemerged.
@@ -91,7 +92,7 @@ historische ijkpunt en de huidige scheiding tussen uitgifte, antwoord en bewijs.
    4P-matrix opnieuw uit. Technisch slagen geeft geen vrijgave. Activering
    vereist het inhoudelijke en technische vrijgavebesluit.
 
-De integratie en open beslissingen staan in [issue #631](https://github.com/jtreinders/Oefenlab/issues/631).
+De integratie en het besluit over de leerlingconventie horen bij [issue #631](https://github.com/jtreinders/Oefenlab/issues/631).
 
 ## Beoordeelde browserbeelden
 

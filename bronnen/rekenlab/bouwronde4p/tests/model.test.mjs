@@ -4,24 +4,11 @@ import * as omtrek from '../rk-m-011.mjs';
 import * as oppervlakte from '../rk-m-012.mjs';
 import * as vlakkeFiguren from '../rk-m-025.mjs';
 import * as lijnenHoeken from '../rk-m-026.mjs';
+import { afstand, classificatieAntwoord, hoek, kenmerken, lijnsoort, omloop } from './classificatie-orakel.mjs';
 import { controleerAntwoord } from '../proefcontrole.mjs';
 import { controleerVeelhoek, eigenschappen, hoektype, lijnrelatie, maten, orienteer } from '../geometrie.mjs';
 
-const omloop = punten => punten.map((a, i) => [a, punten[(i + 1) % punten.length]]);
-const afstand = ([ax, ay], [bx, by]) => Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
 const omlooplengte = punten => omloop(punten).map(([a, b]) => afstand(a, b)).reduce((a, b) => a + b, 0);
-const hoek = ([a, o, b]) => {
-  // Cosinusregel op zijlengtes, onafhankelijk van het inproduct van de maker.
-  const [u, v, w] = [afstand(a, o), afstand(b, o), afstand(a, b)];
-  const graden = Math.acos(Math.max(-1, Math.min(1, (u * u + v * v - w * w) / (2 * u * v)))) * 180 / Math.PI;
-  return Math.abs(graden - 90) < 1e-8 ? 'recht' : graden < 90 ? 'scherp' : 'stomp';
-};
-const richting = ([[ax, ay], [bx, by]]) => Math.atan2(by - ay, bx - ax);
-function lijnsoort(a, b) {
-  const stap = Math.abs((richting(a) - richting(b)) / Math.PI);
-  if (Math.abs(stap - Math.round(stap)) < 1e-8) return 'evenwijdig';
-  return Math.abs(stap - Math.floor(stap) - .5) < 1e-8 ? 'loodrecht' : 'geen van beide';
-}
 
 function oppervlakteTellen(punten) {
   // Het middelpunt van ieder eenheidsvierkant ligt in of buiten een gehele orthogonale figuur.
@@ -35,22 +22,6 @@ function oppervlakteTellen(punten) {
     }
   }
   return aantal;
-}
-
-function kenmerken(punten) {
-  const rand = omloop(punten);
-  const recht = punten.filter((p, i) => hoek([punten[(i + punten.length - 1) % punten.length], p, punten[(i + 1) % punten.length]]) === 'recht').length;
-  const gelijk = rand.every(([a, b]) => Math.abs(afstand(a, b) - afstand(...rand[0])) < 1e-8);
-  const paren = rand.length === 4 ? [0, 1].filter(i => lijnsoort(rand[i], rand[i + 2]) === 'evenwijdig').length : 0;
-  const namen = rand.length === 3 ? ['driehoek'] : ['vierhoek'];
-  if (rand.length === 4) {
-    if (recht === 4) namen.push('rechthoek');
-    if (recht === 4 && gelijk) namen.push('vierkant');
-    if (gelijk) namen.push('ruit');
-    if (paren === 2) namen.push('parallellogram');
-    if (paren >= 1) namen.push('trapezium');
-  }
-  return { paren, recht, gelijk, namen };
 }
 
 const oplossingen = q => Object.fromEntries(q.fields.map(v => [v.id, v.value]));
@@ -145,46 +116,7 @@ function antwoordOppervlakte(q) {
 
 function antwoordVlak(q) {
   const panels = q.visual.panelen;
-  const [k] = panels.map(p => kenmerken(p.punten));
-  const v = oplossingen(q);
-  const is = naam => k.namen.includes(naam);
-  const jaNee = waarde => waarde ? 'Ja' : 'Nee';
-  const selectie = predicaat => panels.filter(p => predicaat(kenmerken(p.punten))).map(p => p.titel);
-  switch (q.variant) {
-    case 'hoekpunten':
-      assert.deepEqual(v, { hoeken: panels[0].punten.length, naam: k.namen[0] });
-      break;
-    case 'driehoek-kiezen':
-      assert.deepEqual(v.figuren, selectie(x => x.namen.includes('driehoek')));
-      break;
-    case 'rechte-hoeken':
-      assert.deepEqual(v, { recht: k.recht, rechthoek: jaNee(is('rechthoek')) });
-      break;
-    case 'gelijke-zijden':
-      assert.deepEqual(v, { 'gelijke-zijden': jaNee(k.gelijk), naam: is('vierkant') ? 'vierkant' : 'rechthoek' });
-      break;
-    case 'ruit-of-rechthoek':
-      assert.deepEqual(v, { 'gelijke-zijden': jaNee(k.gelijk), 'rechte-hoeken': jaNee(k.recht === 4), naam: is('ruit') ? 'ruit' : 'rechthoek' });
-      break;
-    case 'parallelle-paren':
-      assert.deepEqual(v, { paren: k.paren, namen: k.namen.filter(n => n !== 'vierhoek') });
-      break;
-    case 'vierkant-inclusief':
-      assert.deepEqual(v.namen, k.namen);
-      break;
-    case 'trapezium-kiezen':
-      assert.deepEqual(v.figuren, selectie(x => x.paren >= 1));
-      break;
-    case 'stelling-toetsen': {
-      const claimRuit = q.prompt.includes('elke ruit');
-      const [tegenvoorbeeld] = selectie(x => claimRuit ? x.gelijk && x.recht !== 4 : x.recht === 4 && !x.gelijk);
-      assert.deepEqual(v, { figuur: tegenvoorbeeld, eigenschap: claimRuit ? 'Vier rechte hoeken' : 'Vier even lange zijden' });
-      break;
-    }
-    case 'eigenschap-combineren':
-      assert.deepEqual(v.figuren, selectie(x => x.paren === 2 && !x.recht));
-      break;
-  }
+  assert.deepEqual(oplossingen(q), classificatieAntwoord(panels, q.variant, q.prompt));
   for (const p of panels) assert.deepEqual(kenmerken(orienteer(p.punten, p.draai, p.spiegel)), kenmerken(p.punten));
 }
 

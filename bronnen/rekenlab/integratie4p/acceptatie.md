@@ -1,5 +1,37 @@
 # Rekenlab 4P · meetkunde in de leerlingroute
 
+## Afronding in 4R
+
+`rk.m.025` heeft inhoudelijk GO voor de leerlingroute onder **Meten en maten**
+op generator 2.16.0. [Issue #631](https://github.com/jtreinders/Oefenlab/issues/631)
+legt de conventie voor Rekenlab vast. Een trapezium is een vierhoek met
+minstens één paar evenwijdige overstaande zijden. Een vierkant is zowel
+rechthoek als ruit. Rechthoeken en ruiten zijn parallellogrammen en
+parallellogrammen zijn trapezia.
+
+| Handeling | Voorbeeld van zelfstandig bewijs |
+| --- | --- |
+| Herkennen | Alle getoonde driehoeken of trapezia selecteren. |
+| Eigenschap bepalen | Aantal rechte hoeken, evenwijdige paren of de ontbrekende eigenschap van een tegenvoorbeeld aangeven. |
+| Classificeren | De figuurnaam, passende namen of de gevraagde rechthoekclassificatie invullen. |
+| Meerdere categorieën herkennen | Alle passende categorieën selecteren wanneer er minstens twee kloppen. |
+
+Bij het combineren van eigenschappen in tier 5 beoordeelt Rekenlab de selectie
+van passende figuren. Voor beheersing tellen afzonderlijke eigenschaps- en
+classificatiesignalen uit opgaven waarin die handelingen expliciet gevraagd zijn.
+Draaien en spiegelen behouden de meetkundige eigenschappen. De tekstweergave
+geeft exacte of afgeronde meetgegevens waarmee leerlingen zelf kunnen
+classificeren. Het openen ervan registreert hulp. Een verbeterpoging bewaart
+het oorspronkelijke eerste resultaat. Het resultaatcontract blijft 1.0.
+
+De classificatieproef vergelijkt alle vijf tiers en beide vormen met een
+onafhankelijk orakel dat zijlengtes, hoeken en richtingen uit de punten afleidt.
+Daaronder vallen de daadwerkelijk getekende vormen in Chromium en WebKit.
+Het [ijkpunt uit 2.15.0](../historie/v215-baseline.json) legt 61.120
+vraagmodellen en beoordelingen en 85 opgeslagen reeksen vast.
+
+## Eerdere integratie in 2.14.0
+
 De drie vrijgegeven vaardigheden gebruiken generator 2.14.0 en de module
 **Meten en maten**. De [bronacceptatiematrix](../bouwronde4p/acceptatiematrix.md)
 beschrijft alle veertig vormen. De productieproef bestrijkt de dertig vormen
