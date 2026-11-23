@@ -20,7 +20,8 @@ async function main(){
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  // Eigen contexts/opslag: voer Meetprecisie tijdens de bestaande schermproeven
- // uit en rond haar af vóór het 4J-basisdeel, zonder concurrerende WebKit-campagnes.
+ // uit en rond haar af vóór het 4J-basisdeel, zonder concurrerende WebKit-campagnes. De andere helft van de 4J-basis
+ // draait in de mobiele stap, met dezelfde engines, vormen en schermmaten.
  const precision= require('./browser-precision.cjs')({base}).then(()=>({ok:true}),error=>({ok:false,error}));
  let count=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
@@ -186,7 +187,7 @@ async function main(){
  const [precisionResult,navigationError]=await Promise.all([precision,navigation]);
  if(!precisionResult.ok)throw precisionResult.error;
  if(navigationError)throw navigationError;
- await require('./browser-arithmetic.cjs')({base,part:'basis'});
+ await require('./browser-arithmetic.cjs')({base,part:'basis-eerste'});
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();await navigation;});

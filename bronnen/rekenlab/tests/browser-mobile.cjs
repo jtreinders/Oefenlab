@@ -137,6 +137,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  const outcomes=await Promise.all([answerStates,matrices]);
  const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
+ await require('./browser-arithmetic.cjs')({base,part:'basis-tweede'});
  console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,matrices]);await browser?.close();server?.kill();});
