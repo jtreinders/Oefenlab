@@ -25,7 +25,7 @@ test('1a: precies zes goedgekeurde IDs/varianten/tiers; overige bank niet actief
  assert.equal(Object.keys(v21Variants).length,26);assert.equal(Object.keys(skills).length,102);assert.equal(Object.keys(prototypeSkills).length,20);
  assert.deepEqual(integerIds,spec.recommendedFirstRuntimeIds);
  for(const s of spec.skills.filter(s=>s.subround==='1a')){assert.deepEqual(skills[s.centralSkillId].variants,s.variants);assert.deepEqual(skills[s.centralSkillId].tiers,s.tiers.map(t=>t.description));assert.deepEqual(integerCoverage[s.centralSkillId],s.evidence.allowedCoverageKeys);assert.equal(defaults.coveragePolicies[s.centralSkillId].minStructures,s.evidence.minStructures);}
- assert.equal(skills['rk.g.001'],undefined);for(const id of ['rk.g.002','rk.g.005'])assert.ok(skills[id]);
+ assert.equal(v21Variants['rk.g.001'],undefined);for(const id of ['rk.g.002','rk.g.005'])assert.ok(skills[id]);
 });
 test('1a: 12.000 generatorgevallen met onafhankelijk orakel, randen, seedreplay en volledige structuurdekking',()=>{
  let count=0;const kinds=new Set();

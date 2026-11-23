@@ -23,7 +23,7 @@ function assertPublic(q){
 }
 test('1b: 10.000 cases, alle tiers/varianten, onafhankelijk orakel, afbakening en privé-antwoorden',()=>{
  let count=0;const cases=new Map();let sameCases=0;
- assert.equal(Object.keys(v22Variants).length,28);assert.deepEqual(readingIds,['rk.g.002','rk.g.005']);assert.equal(skills['rk.g.001'],undefined);
+ assert.equal(Object.keys(v22Variants).length,28);assert.deepEqual(readingIds,['rk.g.002','rk.g.005']);assert.equal(v22Variants['rk.g.001'],undefined);
  for(const id of readingIds){const plan=spec.skills.find(s=>s.centralSkillId===id);assert.deepEqual(skills[id].variants,plan.variants);assert.deepEqual(skills[id].tiers,plan.tiers.map(t=>t.description));
  for(let tier=1;tier<=5;tier++){
   const keys=new Set(),contents=new Set();

@@ -75,4 +75,4 @@ test('4B herhaalde conceptuele fout: concrete feedback en geen verzonnen voorken
  }
 });
 
-test('4B gesloten cohort: uitsluitend .005 en .007, geen .006/.008 of oude-versievragen',()=>{assert.deepEqual(ratioIds,['rk.v.005','rk.v.007']);for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));assert.equal(skills['rk.v.006'],undefined);assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));});
+test('4B gesloten cohort: uitsluitend .005 en .007, geen .006/.008 of oude-versievragen',()=>{assert.deepEqual(ratioIds,['rk.v.005','rk.v.007']);for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));assert.throws(()=>generate({skillId:'rk.v.006',generatorVersion:'2.5.0'}));assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));});

@@ -79,7 +79,7 @@ test('4C herhaalde conceptuele fout: concrete feedback en geen verzonnen voorken
 test('4C gesloten cohorten: 40/42 doelen blijven gesloten; .008 inactief',()=>{
  assert.deepEqual(ratioIds,['rk.v.009','rk.v.010','rk.v.011','rk.v.012','rk.v.013']);
  for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0','2.5.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));
- assert.equal(skills['rk.v.006'],undefined);assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));
+ assert.throws(()=>generate({skillId:'rk.v.006',generatorVersion:'2.6.0'}));assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));
 });
 
 // Coverage must describe the visible reasoning, including the highest tier.

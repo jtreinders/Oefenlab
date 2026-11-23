@@ -13,7 +13,7 @@ let server,browser;
 const navigation=runNavigation().then(()=>null,error=>error);
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
- const {generate,generatorVersion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
+ const {generate,generatorVersion,publicQuestion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {skills:allSkills,v22Variants}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const skills=Object.fromEntries(Object.keys(v22Variants).map(id=>[id,allSkills[id]]));
  server=startBrowserServer(8098);
@@ -42,7 +42,22 @@ async function main(){
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
-  if(q.data.options)await pg.locator(`[data-choice="${a.value}"]`).click();
+  if(q.data.round4t){
+   const {oplossing}=await import('../integratie4t/orakel.mjs');
+   const input=oplossing(publicQuestion(q));
+   if(q.variant==='samenstellen'){
+    for(let i=1;i<=input.aantal;i++){
+     const knop=pg.getByRole('button',{name:`Vakje ${i}`,exact:true});
+     if(await knop.getAttribute('aria-pressed')==='false')await knop.press('Enter');
+    }
+    await pg.getByRole('button',{name:'Leg deze verzameling vast'}).press('Enter');
+   }else for(const field of q.data.fields){
+    const control=pg.locator(`[data-field="${field.id}"] :is(input,select)`);
+    if(field.options)await control.selectOption(String(input[field.id]));
+    else await control.fill(String(input[field.id]));
+   }
+  }
+  else if(q.data.options)await pg.locator(`[data-choice="${a.value}"]`).click();
   else if(a.kind==='table'||a.kind==='graph'){for(let i=0;i<a.values.length;i++)await pg.locator('.table-value').nth(i).fill(a.values[i]);}
   else if(q.presentation==='table-fill')await pg.locator('.table-value').fill(a.value);
   else if(a.kind==='remainder'){await pg.locator('#groups').fill(String(a.quotient));await pg.locator('#remainder').fill(String(a.remainder));}
@@ -169,7 +184,7 @@ async function main(){
   let state=await saved(pg);assert.deepEqual(state.session.skillIds,moduleIds);assert.equal(state.session.generatorVersion,generatorVersion);
   const before=state.session.pending;await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved(pg)).session.pending,before);
   await fill(pg,generate(before));await pg.locator('#next').click();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
-  await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
+  await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);if(!q.data.round4t)await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
   state=await saved(pg);assert.equal(state.session.results.length,2);assert.equal(state.session.results[1].helped,true);assert.equal(state.session.results[1].correct,false);
   await pg.locator('#abort').click();await pg.locator('#result').waitFor();assert.equal((await saved(pg)).session.status,'aborted');await ctx.close();
  }
