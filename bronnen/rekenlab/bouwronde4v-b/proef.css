@@ -1,0 +1,11 @@
+.bediening > label:first-child { flex: 0 1 100%; }
+#vaardigheid { width: min(100%, 29rem); }
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 34rem); }
+.figuur4v { display: block; width: min(100%, 29rem); }
+.driehoek { fill: #dce8ff; stroke: #2b4278; stroke-width: 2; }
+.label4v { font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: white; stroke-width: 3; fill: #19294c; }
+.rooster4v { stroke: #98aed3; }
+.as4v { stroke: #1b386e; stroke-width: 2.1; }
+.plaats { fill: #214c9c; }

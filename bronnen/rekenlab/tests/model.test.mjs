@@ -72,6 +72,9 @@ import '../integratie4o/integration.test.mjs';
 import '../bouwronde4p/tests/model.test.mjs';
 import '../integratie4p/integration.test.mjs';
 
+// Bronontwikkeling 4V voor delen, meetkunde en coördinaten.
+import '../bouwronde4v-b/tests/model.test.mjs';
+
 // 4Q: onafhankelijke bronorakels en dezelfde leerlingroute via de runtime.
 import '../bouwronde4q/tests/generatoren.test.mjs';
 import '../integratie4q/integration.test.mjs';
