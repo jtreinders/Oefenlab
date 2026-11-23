@@ -159,6 +159,7 @@ export const LEVELS=[
   {id:1,titel:'Molecuulmassa met Binas',ex:'MgO: 24,3 + 16,0 = 40,3 u',desc:'Zoek de atoommassa’s op en tel ze op. Let op het aantal atomen van elke soort.'},
   {id:2,titel:'Massaverhouding uit de reactie',ex:'2 Mg + O₂ → 2 MgO: 48,6 : 80,6',desc:'Vermenigvuldig de molecuulmassa met het getal vóór de formule. Zo vind je de verhouding waarin de stoffen reageren.'},
   {id:3,titel:'Rekenen met de verhoudingstabel',ex:'48,6 → 1 → 12,0 g Mg',desc:'De hele route: de verhouding in de eerste kolom, via 1 in de middelste kolom naar de echte massa in de laatste kolom.'},
+  {id:4,titel:'Overmaat en ondermaat',ex:'12 g Mg + 6 g O₂: wat raakt op?',desc:'Twee beginstoffen. Reken uit hoeveel je van de ene nodig hebt, kijk welke stof opraakt en reken daarmee verder.'},
 ];
 export const ROUND_LEN=6,MASTER=5;
 export const SUPPORT=['full','medium','none'];
@@ -198,6 +199,7 @@ export function opgaveTekst(o){
  * kern:true = de eindvraag (blijft altijd staan).
  */
 export function maakVraag(level,support='full',rnd=Math.random){
+  if(level===4)return maakOvermaatVraag(support,rnd);
   if(level===1){
     const f=kies(LIJST_M,rnd),at=atomen(f),els=Object.keys(at);
     const stappen=[];
@@ -296,7 +298,7 @@ export const rondUit=x=>toon(x);
 export const FASEN=10;
 export function tabelModel(o,fase){
   const {rx,a,b,m}=o,P=plekken(rx),mA=massaverhouding(rx,a);
-  const rows=P.map(p=>{const rol=p.f===a?'a':p.f===b?'b':'';const r={f:p.f,n:p.n,rol,c:{},p:{}};
+  const rows=P.map(p=>{const rol=p.f===a?'a':p.f===b?'b':'';const r={f:p.f,n:p.n,rol:rol==='a'&&fase<4?'':rol,c:{},p:{}};
     if(fase>=3)r.c[1]={v:massaverhouding(rx,p.f),fase:3,rust:!rol};
     if(rol==='a'){if(fase>=4)r.c[3]={v:m,fase:4};if(fase>=5)r.c[2]={v:1,fase:5};
       if(fase>=6)r.p[1]={t:`: ${nl(mA)}`,fase:6};if(fase>=7)r.p[2]={t:`× ${toon(m)}`,fase:7};}
@@ -325,3 +327,173 @@ export function faseTekst(o,fase){
 }
 /** In welke fase staat de tabel na een bepaalde stap van een vraag? */
 export const FASE_NA={gevraagd:0,atomen:1,molmassa:2,verhouding:3,rij:4,deel:6,keer:7,herhaal:8,antwoord:9,terugblik:9};
+
+/* =====================================================================
+   De vraag in gewone taal (staat boven de uitwerking en blijft staan)
+   ===================================================================== */
+export const getalTekst=m=>Number.isInteger(m)?String(m):toon(m).replace(/(,\d*?)0+$/,'$1').replace(/,$/,'');
+const isVerbranding=rx=>/verbrand/i.test(rx.naam);
+export function vraagZin(o){
+  const {rx,a,b,m}=o,P=plekken(rx),ka=P.find(p=>p.f===a).kant,kb=P.find(p=>p.f===b).kant;
+  const eh=(o.eenheid||'g')==='kg'?'kilogram':'gram',g=`${getalTekst(m)} ${eh}`,na=STOF[a],nb=STOF[b],vb=isVerbranding(rx);
+  if(ka==='L'&&kb==='L'){
+    if(vb&&b==='O2')return `Hoeveel ${eh} zuurstof is er nodig voor de verbranding van ${g} ${na}?`;
+    if(vb&&a==='O2')return `Hoeveel ${eh} ${nb} kun je verbranden met ${g} zuurstof?`;
+    return `Hoeveel ${eh} ${nb} is er nodig om met ${g} ${na} te reageren?`;}
+  if(ka==='L')return vb&&a!=='O2'?`Hoeveel ${eh} ${nb} ontstaat er bij de verbranding van ${g} ${na}?`:`Hoeveel ${eh} ${nb} ontstaat er uit ${g} ${na}?`;
+  if(kb==='L')return `Hoeveel ${eh} ${nb} is er nodig om ${g} ${na} te maken?`;
+  return `Hoeveel ${eh} ${nb} ontstaat er als er ${g} ${na} ontstaat?`;
+}
+
+/* =====================================================================
+   Periodiek systeem (opbouw en kleuren zoals Binas vmbo-KGT tabel 34:
+   blauw = metaal, geel = niet-metaal). Alleen symbolen; de atoommassa’s
+   staan op de kaartjes die uit het systeem komen.
+   ===================================================================== */
+export const PS_RIJEN=['H,,,,,,,,,,,,,,,,,He','Li,Be,,,,,,,,,,,B,C,N,O,F,Ne','Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar',
+  'K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr','Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe',
+  'Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn','Fr,Ra,Ac,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,,,,,,,'].map(r=>r.split(','));
+export const NIET_METAAL=new Set('H He B C N O F Ne Si P S Cl Ar Ge As Se Br Kr Sb Te I Xe Po At Rn'.split(' '));
+
+/* =====================================================================
+   Elke uitwerking als lijst van fasen: {t, p, c, model}.
+   model = wat het beeld laat zien; cellen met fase === model.fase zijn nieuw (animatie).
+   ===================================================================== */
+/** Rekenen met één bekende massa: de 10 fasen van JT. */
+export function fasenEen(o){
+  const vraag=vraagZin(o);
+  return Array.from({length:FASEN},(_,i)=>({...faseTekst(o,i),model:{...tabelModel(o,i),vraag,binas:i===1}}));
+}
+
+/* ---------- overmaat en ondermaat ---------- */
+export function overmaatInfo(om){
+  const {rx,x,y,mx,my}=om,mv=f=>massaverhouding(rx,f);
+  const nodigY=mx*mv(y)/mv(x),yOp=my<nodigY;
+  const basis=yOp?y:x,over=yOp?x:y,mB=yOp?my:mx,aanwOver=yOp?mx:my;
+  const nodigOver=mB*mv(over)/mv(basis);
+  const product=mB*mv(om.p)/mv(basis),rest=aanwOver-nodigOver;
+  return {...om,eenheid:om.eenheid||'g',nodigY,yOp,basis,over,mB,aanwOver,nodigOver,product,rest,
+    want:om.vraag==='rest'?rest:product};
+}
+/** Reacties met precies twee beginstoffen. */
+export const OVERMAAT_REACTIES=()=>REACTIES.filter(r=>r.L.length===2);
+export function maakOvermaat(rnd=Math.random,groepen=['e','m','h']){
+  const lijst=OVERMAAT_REACTIES().filter(r=>groepen.includes(r.groep));
+  const rx=kies(lijst,rnd),[x,y]=rnd()<0.5?[rx.L[0][1],rx.L[1][1]]:[rx.L[1][1],rx.L[0][1]];
+  const p=kies(rx.R,rnd)[1];
+  const mx=rnd()<0.5?Math.round(5+rnd()*45):r1(2+rnd()*48);
+  const nodig=mx*massaverhouding(rx,y)/massaverhouding(rx,x);
+  // duidelijk te veel of te weinig: 45–80 % of 125–185 % van wat nodig is
+  const f=rnd()<0.5?0.45+rnd()*0.35:1.25+rnd()*0.6;
+  const w=nodig*f,my=w>=10?Math.round(w):w>=1?r1(w):Math.round(w*100)/100;
+  return overmaatInfo({rx,x,y,p,mx,my,vraag:rnd()<0.3?'rest':'product',eenheid:'g'});
+}
+export function overmaatTekst(om){
+  const {rx,x,y,p,mx,my}=om,g=m=>`${getalTekst(m)} gram`;
+  const zin=`Je laat ${g(mx)} ${STOF[x]} reageren met ${g(my)} ${STOF[y]}.`;
+  const vraag=om.vraag==='rest'?'Welke stof is in overmaat, en hoeveel gram blijft daarvan over?':`Hoeveel gram ${STOF[p]} ontstaat er?`;
+  return {context:`${rx.naam}: ${vergelijking(rx)}`,zin,vraag,kop:`${zin} ${vraag}`,
+    gevraagdKort:om.vraag==='rest'?'m(stof in overmaat) die overblijft = ? g':`m(${mooi(p)}) = ? g`};
+}
+const leegModel=(rx,eenheid)=>({rx,eenheid,rows:plekken(rx).map(p=>({f:p.f,n:p.n,rol:'',c:{},p:{}})),els:[],som:null,aanwezig:null,oordeel:null,fase:0,binas:false});
+const kloon=o=>JSON.parse(JSON.stringify({...o,rx:null}));
+/** Overmaat en ondermaat in fasen, met hetzelfde systeem: via 1, dan vergelijken, dan verder met de stof in ondermaat. */
+export function overmaatFasen(o){
+  const om=o.nodigY===undefined?overmaatInfo(o):o,{rx,x,y,p,mx,my,yOp}=om,mv=f=>massaverhouding(rx,f),eh=om.eenheid;
+  const T=overmaatTekst(om),L=[];let M=leegModel(rx,eh);M.vraag=T.kop;
+  const zet=(t,pp,c,fn)=>{const rxx=M.rx;M=kloon(M);M.rx=rxx;M.fase=L.length;M.binas=false;fn&&fn(M,L.length);L.push({t,p:pp,c,model:M});};
+  const rij=f=>M.rows.find(r=>r.f===f),nx=STOF[x],ny=STOF[y],np=STOF[p],G=m=>`${toon(m)} ${eh}`;
+  const viaEen=(i,basis,mB)=>{const rb=rij(basis);rb.rol='a';rb.c[3]={v:mB,fase:i};rb.c[2]={v:1,fase:i};
+    rb.p[1]={t:`: ${nl(mv(basis))}`,fase:i};rb.p[2]={t:`× ${toon(mB)}`,fase:i,laat:true};};
+  const doelRij=(i,basis,mB,doel,label,laat)=>{const r=rij(doel);r.rol='b';r.p[1]={t:`: ${nl(mv(basis))}`,fase:i,laat};r.c[2]={v:mv(doel)/mv(basis),fase:i,d:3,laat};
+    r.p[2]={t:`× ${toon(mB)}`,fase:i,laat:true};r.c[3]={v:mB*mv(doel)/mv(basis),fase:i,label,laat:true};};
+  const inGebruik=[x,y,...(om.vraag==='product'?[p]:[])];
+  const els=[...new Set(inGebruik.flatMap(f=>Object.keys(atomen(f))))];
+  zet('Lees de vraag',`${T.zin} ${T.vraag} Eén beginstof raakt op: die is in <b>ondermaat</b>. Van de andere blijft iets over: die is in <b>overmaat</b>.`,'Welke stof raakt op?',
+    m=>{m.aanwezig=[[x,mx],[y,my]];});
+  zet('1. Zoek de atoommassa’s op',`Gebruik Binas tabel 33 of 34. ${els.map(e=>`${e} = ${nl(AM[e])} u`).join(', ')}.`,'Atoommassa’s uit Binas',m=>{m.els=els;m.binas=true;});
+  zet('2. Vermenigvuldig en tel op',inGebruik.map(f=>`${mooi(f)}: ${somTekst(f)}`).join('. ')+'.','Molecuulmassa’s',m=>{m.som=inGebruik.map(f=>`${mooi(f)}: ${somTekst(f)}`);});
+  zet('3. Verhouding in de eerste kolom',`Getal vóór de formule × molecuulmassa: ${inGebruik.map(f=>`${mooi(f)} ${nl(mv(f))}`).join(', ')}.`,inGebruik.map(f=>nl(mv(f))).join(' : '),
+    (m,i)=>{for(const r of m.rows)r.c[1]={v:mv(r.f),fase:i,rust:!inGebruik.includes(r.f)};});
+  zet(`4. Begin met ${nx}`,`Neem eerst ${nx}: zet ${G(mx)} in de laatste kolom. Reken via 1: <b>: ${nl(mv(x))}</b> en <b>× ${toon(mx)}</b>.`,`${G(mx)} ${mooi(x)}`,(m,i)=>viaEen(i,x,mx));
+  zet(`5. Hoeveel ${ny} is er nodig?`,`Dezelfde pijlen in de rij van ${ny}: ${nl(mv(y))} : ${nl(mv(x))} × ${toon(mx)} = <b>${G(om.nodigY)}</b>. Zoveel ${ny} heb je nodig.`,
+    `nodig: ${G(om.nodigY)} ${mooi(y)}`,(m,i)=>doelRij(i,x,mx,y,'nodig',false));
+  const oordeel=yOp?`Nodig: ${G(om.nodigY)} ${ny}. Aanwezig: ${G(my)}. Te weinig: <b>${ny} raakt op (ondermaat)</b>. ${nx[0].toUpperCase()+nx.slice(1)} is in overmaat.`
+                   :`Nodig: ${G(om.nodigY)} ${ny}. Aanwezig: ${G(my)}. Genoeg: <b>${nx} raakt op (ondermaat)</b>. ${ny[0].toUpperCase()+ny.slice(1)} is in overmaat.`;
+  zet('6. Vergelijk nodig en aanwezig',oordeel,yOp?`${mooi(y)} raakt op`:`${mooi(x)} raakt op`,m=>{m.oordeel=oordeel;});
+  if(yOp){
+    zet(`7. Reken verder met ${ny}`,`Je rekent altijd verder met de stof die opraakt. Maak de tabel opnieuw: ${G(my)} ${ny} in de laatste kolom, via 1.`+
+      (om.vraag==='rest'?` In de rij van ${nx}: ${nl(mv(x))} : ${nl(mv(y))} × ${toon(my)} = <b>${G(om.nodigOver)}</b> reageert.`:''),
+      `${G(my)} ${mooi(y)}`,(m,i)=>{for(const r of m.rows){r.c={1:{...r.c[1],fase:-1}};r.p={};r.rol='';}viaEen(i,y,my);if(om.vraag==='rest')doelRij(i,y,my,x,'reageert',true);});
+  }
+  if(om.vraag==='product'){
+    zet(`${yOp?8:7}. Dezelfde pijlen in de rij van ${np}`,`${nl(mv(p))} : ${nl(mv(om.basis))} = ${nl(mv(p)/mv(om.basis),3)}, daarna × ${toon(om.mB)}.`,
+      `${nl(mv(p))} : ${nl(mv(om.basis))} × ${toon(om.mB)}`,(m,i)=>{const r=rij(p);r.rol='b';r.p[1]={t:`: ${nl(mv(om.basis))}`,fase:i};
+        r.c[2]={v:mv(p)/mv(om.basis),fase:i,d:3};r.p[2]={t:`× ${toon(om.mB)}`,fase:i,laat:true};r.c[3]={v:'?',fase:i};});
+    zet('Schrijf het antwoord op',`Er ontstaat <b>${G(om.product)} ${np}</b>. ${STOF[om.basis][0].toUpperCase()+STOF[om.basis].slice(1)} raakt op; van ${STOF[om.over]} blijft ${G(om.rest)} over.`,
+      `m(${mooi(p)}) = ${G(om.product)}`,(m,i)=>{rij(p).c[3]={v:om.product,fase:i};});
+  }else{
+    zet('Schrijf het antwoord op',`Van ${STOF[om.over]} was er ${G(om.aanwOver)}. Er reageert ${G(om.nodigOver)}. Er blijft over: ${toon(om.aanwOver)} − ${toon(om.nodigOver)} = <b>${G(om.rest)} ${STOF[om.over]}</b>.`,
+      `${G(om.rest)} ${mooi(om.over)} blijft over`,m=>{m.oordeel=`${oordeel} Over: ${toon(om.aanwOver)} − ${toon(om.nodigOver)} = <b>${G(om.rest)} ${STOF[om.over]}</b>.`;});
+  }
+  return L;
+}
+
+/** Foutdiagnose bij overmaat. */
+export function diagnoseOvermaat(om,w){
+  if(!Number.isFinite(w))return {soort:'leeg',stap:'antwoord',tekst:'Vul een getal in.'};
+  const want=om.want;if(dichtbij(w,want,tolVoor(want)))return {soort:'goed'};
+  const {rx,x,y,p,mx,my}=om,mv=f=>massaverhouding(rx,f),proef=v=>Number.isFinite(v)&&v>0&&dichtbij(w,v,tolVoor(v));
+  if(om.vraag==='product'){
+    const fout=om.yOp?mx*mv(p)/mv(x):my*mv(p)/mv(y);
+    if(proef(fout))return {soort:'overmaat',stap:'ondermaat',tekst:`Je rekent met de stof in <b>overmaat</b> (${STOF[om.over]}). Daarvan reageert niet alles. Reken met de stof die opraakt: ${STOF[om.basis]}.`};
+    if(proef(mx+my))return {soort:'optellen',stap:'ondermaat',tekst:'Je hebt de massa’s opgeteld. Dat mag alleen als alles reageert. Hier blijft iets over.'};
+  }else{
+    if(proef(om.nodigOver))return {soort:'reageert',stap:'antwoord',tekst:`Dat is hoeveel ${STOF[om.over]} er reageert. Trek dat af van wat er was: ${toon(om.aanwOver)} − ${toon(om.nodigOver)}.`};
+    const andersom=om.yOp?my-om.nodigY:mx-my*mv(x)/mv(y);
+    if(proef(Math.abs(andersom)))return {soort:'overmaat',stap:'ondermaat',tekst:'Je hebt de verkeerde stof in overmaat genomen. Kijk welke stof opraakt.'};
+  }
+  if(Math.abs(w-want)<=Math.abs(want)*0.04)return {soort:'afronding',stap:'antwoord',tekst:'Bijna goed: je zit er net naast. Rond pas aan het eind af.'};
+  return {soort:'reken',stap:'antwoord',tekst:'Dit klopt niet. Volg de pijlen in de tabel nog eens.'};
+}
+
+/** Een oefenvraag over overmaat (onderdeel 4). Elke stap weet in welke fase het beeld dan staat. */
+function maakOvermaatVraag(support,rnd){
+  const om=maakOvermaat(rnd,support==='full'?['e','m']:['e','m','h']),T=overmaatTekst(om),{rx,x,y,p,mx}=om;
+  const F=overmaatFasen(om),N=F.length-1,mv=f=>massaverhouding(rx,f);
+  const inGebruik=[x,y,...(om.vraag==='product'?[p]:[])];
+  const els=[...new Set(inGebruik.flatMap(f=>Object.keys(atomen(f))))];
+  const opties=om.vraag==='product'
+    ?[`de massa ${STOF[p]} die ontstaat`,`welke stof overblijft en hoeveel`,`de massa ${STOF[x]} die nodig is`]
+    :[`welke stof overblijft en hoeveel`,`de massa ${STOF[p]} die ontstaat`,`de massa ${STOF[x]} die nodig is`];
+  const gevraagd={id:'gevraagd',fase:0,titel:'Wat moet je uitrekenen?',type:'keuze',vraagbalk:true,hint:'Lees de laatste zin van de opgave.',opties,goed:0,
+    fout:()=>'Lees de laatste zin van de opgave nog eens.'};
+  const binas={id:'atomen',fase:1,titel:'Zoek de atoommassa’s op in Binas',type:'getallen',hint:`Binas tabel 33 of 34. Je zoekt: ${els.map(e=>EL_NAAM[e]).join(', ')}.`,
+    velden:els.map(e=>({label:`atoommassa ${e} (${EL_NAAM[e]})`,goed:AM[e],tol:0.06,eenheid:'u'}))};
+  const M={id:'molmassa',fase:2,titel:'Vermenigvuldig en tel op',type:'getallen',hint:inGebruik.map(f=>`${mooi(f)}: ${somTekst(f).replace(/= [\d,]+ u$/,'= ?')}`).join(' · '),
+    velden:inGebruik.map(f=>({label:`molecuulmassa ${mooi(f)}`,goed:molmassa(f),tol:tolM(molmassa(f)),eenheid:'u',fouten:foutenM(f)}))};
+  const V={id:'verhouding',fase:3,titel:'Zet de verhouding in de eerste kolom',type:'getallen',tekst:'Getal vóór de formule × molecuulmassa.',
+    hint:inGebruik.map(f=>{const n=plekken(rx).find(q=>q.f===f).n;return `${n} × ${nl(molmassa(f))}`;}).join(' · '),
+    velden:inGebruik.map(f=>{const n=plekken(rx).find(q=>q.f===f).n;return {label:`${n} × ${mooi(f)}`,goed:mv(f),tol:Math.max(0.051,mv(f)*0.002),eenheid:'u',
+      fouten:n>1?[{w:molmassa(f),t:`Vermenigvuldig nog met ${n}: het getal vóór de formule.`}]:[]};})};
+  const nodig={id:'nodig',fase:5,titel:`Hoeveel ${STOF[y]} is er nodig?`,type:'getallen',
+    tekst:`Begin met ${STOF[x]}: ${toon(mx)} g in de laatste kolom, via 1. Hoeveel g ${STOF[y]} is nodig voor ${toon(mx)} g ${STOF[x]}?`,
+    hint:`Volg de pijlen in de rij van ${STOF[y]}: ${nl(mv(y))} : ${nl(mv(x))} × ${toon(mx)}.`,klaar:`nodig: ${toon(om.nodigY)} g ${STOF[y]}`,
+    velden:[{label:`nodig ${STOF[y]}`,goed:om.nodigY,tol:tolVoor(om.nodigY),eenheid:'g'}]};
+  const op=om.yOp?1:0;
+  const onder={id:'ondermaat',fase:6,titel:'Welke stof raakt op?',type:'keuze',
+    tekst:`Nodig: ${toon(om.nodigY)} g ${STOF[y]}. Aanwezig: ${toon(om.my)} g. Welke stof is in ondermaat?`,
+    hint:'Is er minder dan nodig? Dan raakt die stof op.',opties:[`${STOF[x]} (${mooi(x)})`,`${STOF[y]} (${mooi(y)})`],goed:op,
+    fout:()=>om.yOp?`Er is minder ${STOF[y]} dan nodig. Dus ${STOF[y]} raakt op.`:`Er is genoeg ${STOF[y]}. Dus ${STOF[x]} raakt op.`};
+  if(support==='medium'||support==='none')onder.tekst=support==='none'?'Welke stof raakt op (ondermaat)?':onder.tekst;
+  const antwoord={id:'antwoord',fase:N,titel:'Schrijf het antwoord op',type:'getallen',kern:true,diagnose:'overmaat',
+    tekst:support==='full'?`Reken verder met de stof die opraakt: ${STOF[om.basis]}.`:'',
+    hint:om.vraag==='product'?`${nl(mv(p))} : ${nl(mv(om.basis))} × ${toon(om.mB)}.`:`${toon(om.aanwOver)} − wat er reageert.`,
+    velden:[{label:om.vraag==='product'?`massa ${STOF[p]}`:`over van de stof in overmaat`,goed:om.want,tol:tolVoor(om.want),eenheid:'g'}]};
+  let stappen;
+  if(support==='full')stappen=[gevraagd,binas,M,V,nodig,onder,antwoord];
+  else if(support==='medium')stappen=[gevraagd,{...V,hint:M.hint+' · '+V.hint},nodig,onder,antwoord];
+  else stappen=[gevraagd,onder,antwoord];
+  return {level:4,o:om,om,ask:T.context,zin:T.zin,big:T.vraag,tag:'overmaat',stappen,gevraagdKort:T.gevraagdKort,els,fasen:F,
+    resultaat:om.vraag==='product'?`${toon(om.product)} g ${mooi(p)} (${STOF[om.basis]} raakt op)`:`${toon(om.rest)} g ${mooi(om.over)} blijft over`};
+}
