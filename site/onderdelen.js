@@ -622,7 +622,7 @@ window.ONDERDELEN = [
     titel: "Chemisch Rekenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Leerpad",
-    tekst: "Reken stap voor stap met massa's bij een reactie: wat moet je uitrekenen, molecuulmassa met Binas, de massaverhouding en de verhoudingstabel.",
+    tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },

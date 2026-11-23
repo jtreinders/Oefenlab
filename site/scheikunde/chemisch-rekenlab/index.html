@@ -4,21 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chemisch Rekenlab</title>
-<meta name="description" content="Oefen chemisch rekenen stap voor stap: molecuulmassa met Binas, de verhouding bij een reactie en rekenen met de verhoudingstabel via 1.">
+<meta name="description" content="Oefen chemisch rekenen stap voor stap: molecuulmassa met Binas, de verhouding bij een reactie, rekenen met de verhoudingstabel via 1, en overmaat en ondermaat.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
 /* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
 .stage{height:auto;min-height:0;padding:14px 16px;display:grid;gap:14px;align-content:start}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}.stage{padding:12px 10px}}
-.vgl{font-size:1.45rem;font-weight:700;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+.vraagkop{border-left:5px solid var(--vak);background:var(--wash);border-radius:0 10px 10px 0;padding:8px 12px;display:grid;gap:2px;font-weight:700;line-height:1.35}
+.vraagkop .zlbl{color:var(--vak)}
+.vgl{font-size:1.45rem;font-weight:700;text-align:center;line-height:1.4}
 .vgl .st{padding:0 .15em;border-radius:6px;white-space:nowrap;display:inline-block}
 .vgl .st.a{background:color-mix(in srgb,var(--cat) 45%,var(--card));box-shadow:inset 0 -3px 0 #2b6ea3}
 .vgl .st.b{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak)}
 .vgl .co{color:var(--ol-bad)}
 .zlbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+/* periodiek systeem: opbouw en kleuren als Binas tabel 34 (blauw = metaal, geel = niet-metaal) */
+.pse{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:1px;max-width:560px;margin-top:4px}
+.pe{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(7px,1.2vw,11px);font-weight:700;background:var(--metal);border:1px solid rgba(29,33,28,.25);border-radius:2px;color:var(--ink);line-height:1}
+.pe.nm{background:var(--nonmetal)}
+.pe.leeg{background:none;border:0}
+.pse .pe:not(.doel):not(.leeg){opacity:.22}
+.pe.doel{position:relative;z-index:2;background:var(--card);box-shadow:0 0 0 2px var(--vak);transform:scale(1.7)}
+.pse.zoek .pe:not(.doel):not(.leeg){animation:dimmen .6s ease .3s both}
+.pse.zoek .pe.doel{animation:opzoeken .7s ease .3s both}
+@keyframes dimmen{from{opacity:1}to{opacity:.22}}
+@keyframes opzoeken{from{transform:none;box-shadow:none;background:inherit}to{transform:scale(1.7);box-shadow:0 0 0 2px var(--vak)}}
 .ps{display:flex;flex-wrap:wrap;gap:8px}
-.el{width:78px;border:2px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);display:grid;line-height:1.15}
+.el{width:78px;border:2px solid var(--vak);border-radius:8px;padding:4px 6px;background:var(--card);display:grid;line-height:1.15}
 .el b{font-size:1.35rem}.el .m{font-variant-numeric:tabular-nums;font-weight:700;color:var(--vak)}
 .el .n{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
 .som{display:grid;gap:2px;font-variant-numeric:tabular-nums}
@@ -28,7 +41,10 @@ table.vt col.k{width:19%}table.vt col.s{width:17%}table.vt col.p{width:13.5%}
 table.vt th,table.vt td{padding:0;text-align:center;vertical-align:middle}
 table.vt thead th{font-size:.8rem;font-weight:700;color:var(--muted);padding:0 0 6px;line-height:1.2;white-space:nowrap}
 table.vt th.stof{font-weight:700;font-size:1.05rem;text-align:left;padding:0 4px;white-space:nowrap}
-table.vt td.c{border:2px solid var(--ink);height:2.6em;padding:4px 2px;background:var(--card);white-space:nowrap}
+table.vt th.stof.naam{white-space:normal;hyphens:auto;overflow-wrap:break-word;font-size:.9rem;line-height:1.15}
+table.vt.namen col.s{width:24%}table.vt.namen col.k{width:17%}table.vt.namen col.p{width:12.5%}
+table.vt td.c{border:2px solid var(--ink);height:2.6em;padding:4px 2px;background:var(--card);white-space:nowrap;line-height:1.1}
+table.vt td.c small{display:block;font-size:.68rem;font-weight:700;color:var(--muted)}
 table.vt tr.rust td.c{color:var(--muted);font-size:.92rem}
 table.vt tr.a th.stof{color:#1f5d8c}table.vt tr.b th.stof{color:var(--vak)}
 table.vt td.gegeven{font-weight:700;background:color-mix(in srgb,var(--cat) 30%,var(--card))}
@@ -40,13 +56,15 @@ td.pijl .pl{display:block;white-space:nowrap;min-height:1.1em}
 td.pijl svg{display:block;width:100%;height:12px;margin-top:2px}
 td.pijl path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:420px){table.vt{font-size:.95rem}td.pijl{font-size:.74rem}table.vt th.stof{font-size:.95rem}table.vt thead th{font-size:.72rem}}
+.aanwezig{font-variant-numeric:tabular-nums}
+.oordeel{margin:0}
 /* animatie: wat nieuw is in deze stap, verschijnt; een pijl wordt getekend */
 .nieuw{animation:verschijn .6s ease-out both}
 .nieuw path{stroke-dasharray:60;animation:teken .7s ease-out both;animation-delay:inherit}
 td.c.nieuw{box-shadow:inset 0 0 0 3px rgba(240,180,20,.75)}
 @keyframes verschijn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 @keyframes teken{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.nieuw,.nieuw path{animation:none}}
+@media (prefers-reduced-motion:reduce){.nieuw,.nieuw path,.pse.zoek .pe{animation:none!important}}
 .vraagbalk{position:sticky;top:10px;z-index:4;border:2px solid var(--vak);background:var(--card);border-radius:var(--r);padding:8px 14px;display:grid;gap:2px}
 .vraagbalk .zlbl{color:var(--vak)}
 .vraagbalk .wat{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -68,6 +86,7 @@ td.c.nieuw{box-shadow:inset 0 0 0 3px rgba(240,180,20,.75)}
 .twee{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .twee label{display:grid;gap:4px;font-weight:700}
 .speelbalk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.soort{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -81,11 +100,12 @@ td.c.nieuw{box-shadow:inset 0 0 0 3px rgba(240,180,20,.75)}
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=chemisch-rekenlab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
     <main class="left" id="left"></main>
-    <aside class="viewer-card" id="viewer" aria-label="Reactie, atoommassa’s en verhoudingstabel">
+    <aside class="viewer-card" id="viewer" aria-label="De vraag, reactie, atoommassa’s en verhoudingstabel">
       <div class="stage" id="stage" aria-live="polite"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
@@ -93,12 +113,17 @@ td.c.nieuw{box-shadow:inset 0 0 0 3px rgba(240,180,20,.75)}
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, afspraken en bronnen</summary>
-    <p><b>Proefversie.</b> Eerste module van het Chemisch Rekenlab: molecuulmassa, verhouding bij een reactie en rekenen met de verhoudingstabel (vmbo-TL, zonder mol). Massa- en volumepercentage en overmaat volgen; tot die tijd staan ze in het Meetlab en het Massalab.</p>
-    <p><b>Verhoudingstabel</b> volgens de werkwijze van JT: elke stof van de reactie is een rij. Eerste kolom: de verhouding (getal vóór de formule × molecuulmassa). Laatste kolom: de echte massa. De middelste kolom gaat via 1: <i>: getal uit de eerste kolom</i>, dan <i>× getal uit de derde kolom</i>. Daarna dezelfde pijlen in de gevraagde rij. De afspeelknop toont alle stappen na elkaar; nieuwe getallen en pijlen lichten op. Bij “minder beweging” verschijnt alles zonder animatie.</p>
-    <p><b>Reacties:</b> alle reacties uit het Reactielab, aangevuld met een paar eigen reacties (zoals kalksteen ontleden en vergisten). Bij <i>Met hulp</i> komen alleen de groepen <i>eenvoudig</i> en <i>meer getallen</i> voor; grotere moleculen pas bij minder hulp.</p>
-    <p><b>Atoommassa’s</b> met 1 decimaal, gecontroleerd tegen Binas vmbo-KGT tabel 33 (lijst van atoomsoorten); tabel 34 is het periodiek systeem. Molecuulmassa’s op 1 decimaal.</p>
-    <p><b>Nakijken:</b> komma of punt mag, een eenheid erachter mag. Het eindantwoord is goed binnen 1,5 % (minstens 0,05). Molecuulmassa’s zijn ook goed met 2 decimalen (bijv. Fe = 55,85). Zit een antwoord er net naast (tot 4 %), dan noemt het lab dat een afrondverschil.</p>
-    <p><b>Begeleiding:</b> Met hulp: alle stappen van de tabel. Minder hulp: verhouding, rij kiezen en antwoord; hints achter een knop. Zelfstandig: alleen “wat moet je uitrekenen?” en het antwoord; een hint blijft op te vragen. Bij een fout herkent het lab de denkfout (rijen omgedraaid, getal vóór de formule vergeten, verkeerde stof, eenheid, niet gedeeld) en wijst het de stap aan. <i>Doe alles voor</i> vult de uitwerking in; die vraag telt niet als foutloos.</p>
+    <p><b>Proefversie.</b> Chemisch rekenen voor vmbo-TL, zonder mol: molecuulmassa, massa- en volumepercentage, verhouding bij een reactie, rekenen met de verhoudingstabel, overmaat en ondermaat, kiezen welke aanpak past, en alles door elkaar.</p>
+    <p><b>Percentages</b> met dezelfde tabel: rijen = de stof (deel) en het mengsel (geheel = 100 %). Drie soorten vragen: hoeveel stof zit erin, wat is het percentage, hoeveel mengsel heb je nodig. Contexten: o.a. suiker in limonade, zout in zeewater, alcohol in bier en wijn, zuurstof en stikstof in lucht.</p>
+    <p><b>Welke aanpak?</b> Vragen zonder rekenen: welk gegeven heb je niet nodig (er staat bewust één overbodige zin in), wat doe je als eerste, en welke aanpak past. Geschikt als snelle check vooraf; niet verplicht. <b>Alles door elkaar</b> mengt verhoudingstabel, overmaat en procenten.</p>
+    <p><b>De vraag</b> staat steeds boven de uitwerking en blijft staan bij elke stap en tijdens het afspelen.</p>
+    <p><b>Verhoudingstabel</b> volgens de werkwijze van JT: elke stof van de reactie is een rij. Eerste kolom: de verhouding (getal vóór de formule × molecuulmassa). Laatste kolom: de echte massa. De middelste kolom gaat via 1: <i>: getal uit de eerste kolom</i>, dan <i>× getal uit de derde kolom</i>. Daarna dezelfde pijlen in de gevraagde rij.</p>
+    <p><b>Overmaat en ondermaat</b> met hetzelfde systeem: begin met één beginstof en reken via 1 uit hoeveel je van de andere nodig hebt. Vergelijk dat met wat er is. De stof die opraakt (ondermaat) is de nieuwe basis van de tabel; daarmee reken je het product of het overschot uit. De leerling kiest altijd zelf welke stof opraakt.</p>
+    <p><b>Periodiek systeem</b> in het beeld: opbouw en kleuren zoals Binas vmbo-KGT tabel 34 (blauw = metaal, geel = niet-metaal), alleen met symbolen. De benodigde elementen lichten op, de rest wordt donkerder, en de elementen komen er als kaartje uit met de atoommassa. Bij “minder beweging” verschijnt alles zonder animatie.</p>
+    <p><b>Reacties:</b> alle reacties uit het Reactielab, aangevuld met een paar eigen reacties. Bij <i>Met hulp</i> alleen de groepen <i>eenvoudig</i> en <i>meer getallen</i>.</p>
+    <p><b>Atoommassa’s</b> met 1 decimaal, gecontroleerd tegen Binas vmbo-KGT tabel 33. <b>Nakijken:</b> komma of punt mag; eindantwoord goed binnen 1,5 % (minstens 0,05); molecuulmassa’s ook goed met 2 decimalen; tot 4 % ernaast heet een afrondverschil.</p>
+    <p><b>Zo leer je dit en Toetslab:</b> de leerdoelen staan in de Toetslab-bank <i>Chemisch rekenen</i> (26 eigen vragen, 7 leerdoelen).</p>
+    <p><b>Begeleiding:</b> drie hulpstanden zoals in de andere labs; bij een fout herkent het lab de denkfout en wijst het de stap aan (bij overmaat o.a. “je rekent met de stof in overmaat”). <i>Doe alles voor</i> vult de uitwerking in; die vraag telt niet als foutloos.</p>
   </details>
 </div>
 <script type="module">
@@ -112,40 +137,59 @@ const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null'
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
 const rustig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {mooi,nl,toon,STOF}=K;
+const Hoofd=t=>t?t[0].toUpperCase()+t.slice(1):t;
 
 /* ---------- het beeld ----------
-   beeldTabel(o, fase): reactie, atoommassa's, molecuulmassa's en de verhoudingstabel.
-   fase -1 = nog niets gekozen. Alles wat in deze fase nieuw is, krijgt de klasse 'nieuw' (animatie). */
+   beeldModel(M): de vraag, de reactie, het periodiek systeem, de atoommassa’s, de som,
+   de verhoudingstabel, wat aanwezig is en het oordeel. Wat in deze fase nieuw is, wordt geanimeerd. */
 const PIJL='<svg viewBox="0 0 44 12" aria-hidden="true"><path d="M2 6H41M35 1.5l6 4.5-6 4.5"/></svg>';
-function beeldTabel(o,fase,{alleenVerhouding=false}={}){
-  const M=K.tabelModel(o,Math.max(fase,0)),toonRol=fase>=0,eh=M.eenheid;
-  const P=K.plekken(o.rx),kant=k=>P.filter(p=>p.kant===k).map(p=>{
-    const cl=toonRol&&p.f===o.a&&fase>=4?'a':toonRol&&p.f===o.b?'b':'';
-    return `<span class="st ${cl}">${p.n>1?`<span class="co">${p.n}</span> `:''}${mooi(p.f)}</span>`;}).join(' + ');
-  let h=`<div><div class="zlbl">${esc(o.rx.naam)}</div><div class="vgl">${kant('L')} → ${kant('R')}</div></div>`;
-  if(M.els.length)h+=`<div class="${fase===1?'nieuw':''}"><div class="zlbl">Atoommassa’s · Binas tabel 33 of 34</div><div class="ps">${M.els.map(e=>`<div class="el"><b>${e}</b><span class="m">${nl(K.AM[e])} u</span><span class="n">${K.EL_NAAM[e]}</span></div>`).join('')}</div></div>`;
-  if(M.som)h+=`<div class="som ${fase===2?'nieuw':''}"><div class="zlbl">Vermenigvuldig en tel op</div>${M.som.map(t=>`<div>${t}</div>`).join('')}</div>`;
-  let volgorde=0;
-  const anim=x=>x&&x.fase===fase?` nieuw" style="animation-delay:${(x.laat?0.9:0)+0.25*volgorde++}s`:'';
-  const cel=(r,k)=>{const x=r.c[k];if(!x)return `<td class="c"></td>`;
-    if(x.v==='?')return `<td class="c vraag${anim(x)}">?</td>`;
-    const cl=k===3?(r.rol==='a'?'gegeven':'uit'):k===2&&x.v===1?'een':'';
-    return `<td class="c ${cl}${anim(x)}">${k===1?nl(x.v):k===2?(x.v===1?'1':nl(x.v,x.d||3)):toon(x.v)}</td>`;};
-  const pijl=(r,k)=>{const x=r.p[k];return x?`<td class="pijl${anim(x)}"><span class="pl">${x.t}</span>${PIJL}</td>`:'<td class="pijl"></td>';};
-  const rijen=M.rows.map(r=>{volgorde=0;const rol=!toonRol?'':r.rol==='b'||(r.rol==='a'&&fase>=4)?r.rol:'';return `<tr class="${rol} ${r.rol?'':'rust'}"><th class="stof" scope="row" title="${esc(STOF[r.f])}">${mooi(r.f)}</th>
-    ${cel(r,1)}${alleenVerhouding?'':pijl(r,1)+cel(r,2)+pijl(r,2)+cel(r,3)}</tr>`;}).join('');
-  h+=`<div><div class="zlbl">Verhoudingstabel</div><table class="vt"><colgroup><col class="s"><col class="k">${alleenVerhouding?'':'<col class="p"><col class="k"><col class="p"><col class="k">'}</colgroup>
-    <thead><tr><th></th><th>verhouding</th>${alleenVerhouding?'':`<th></th><th></th><th></th><th>massa (${eh})</th>`}</tr></thead><tbody>${rijen}</tbody></table></div>`;
-  $('#stage').innerHTML=h;
+function psHTML(doel,animeer){
+  const set=new Set(doel);
+  return `<div><div class="zlbl">Periodiek systeem · Binas tabel 34</div><div class="pse ${animeer?'zoek':''}" role="img" aria-label="Periodiek systeem. Opgezocht: ${doel.map(e=>K.EL_NAAM[e]||e).join(', ')}">${
+    K.PS_RIJEN.map(r=>r.map(e=>e?`<span class="pe ${K.NIET_METAAL.has(e)?'nm':''} ${set.has(e)?'doel':''}" data-pe="${e}">${e}</span>`:'<span class="pe leeg"></span>').join('')).join('')}</div></div>`;
 }
-function beeldMolecuul(f,els,som){
-  $('#stage').innerHTML=`<div><div class="zlbl">Molecuul</div><div class="vgl">${mooi(f)}</div></div>
-    <div><div class="zlbl">Atoommassa’s · Binas tabel 33 of 34</div><div class="ps">${els.map(e=>`<div class="el"><b>${e}</b><span class="m">${nl(K.AM[e])} u</span><span class="n">${K.EL_NAAM[e]}</span></div>`).join('')}</div></div>
-    ${som?`<div class="som nieuw"><div class="zlbl">Vermenigvuldig en tel op</div><div><b>${som}</b></div></div>`:''}`;
+function kaartjes(els){return `<div><div class="zlbl">Atoommassa’s · Binas tabel 33 of 34</div><div class="ps">${els.map(e=>`<div class="el" data-el="${e}"><b>${e}</b><span class="m">${nl(K.AM[e])} u</span><span class="n">${K.EL_NAAM[e]}</span></div>`).join('')}</div></div>`;}
+function beeldModel(M,{geenRol=false,psDoel=null,alleenVerhouding=false}={}){
+  const fase=M.fase,eh=M.eenheid||'g';let h='';
+  if(M.vraag)h+=`<div class="vraagkop"><span class="zlbl">De vraag</span><span>${esc(M.vraag)}</span></div>`;
+  if(M.rx){const rol=f=>geenRol?'':(M.rows?.find(r=>r.f===f)?.rol||'');
+    const kant=k=>K.plekken(M.rx).filter(p=>p.kant===k).map(p=>`<span class="st ${rol(p.f)}">${p.n>1?`<span class="co">${p.n}</span> `:''}${mooi(p.f)}</span>`).join(' + ');
+    h+=`<div><div class="zlbl">${esc(M.rx.naam)}</div><div class="vgl">${kant('L')} → ${kant('R')}</div></div>`;}
+  else if(M.formule)h+=`<div><div class="zlbl">Molecuul</div><div class="vgl">${mooi(M.formule)}</div></div>`;
+  const doel=psDoel||(M.binas?M.els:null);
+  if(doel&&doel.length)h+=psHTML(doel,!!M.binas);
+  if(M.els&&M.els.length)h+=kaartjes(M.els);
+  if(M.som)h+=`<div class="som ${fase===2&&M.rows?'nieuw':''}"><div class="zlbl">Vermenigvuldig en tel op</div>${M.som.map(t=>`<div>${t}</div>`).join('')}</div>`;
+  if(M.rows){
+    let volgorde=0;
+    const anim=x=>x&&x.fase===fase?` nieuw" style="animation-delay:${(x.laat?0.9:0)+0.25*volgorde++}s`:'';
+    const cel=(r,k)=>{const x=r.c[k];if(!x)return `<td class="c"></td>`;
+      if(x.v==='?')return `<td class="c vraag${anim(x)}">?</td>`;
+      const cl=k===3?(x.label?'':r.rol==='a'?'gegeven':'uit'):k===2&&x.v===1?'een':'';
+      return `<td class="c ${cl}${anim(x)}">${x.t??(k===1?nl(x.v):k===2?(x.v===1?'1':nl(x.v,x.d||3)):toon(x.v))}${x.label?`<small>${x.label}</small>`:''}</td>`;};
+    const pijl=(r,k)=>{const x=r.p[k];return x?`<td class="pijl${anim(x)}"><span class="pl">${x.t}</span>${PIJL}</td>`:'<td class="pijl"></td>';};
+    const rijen=M.rows.map(r=>{volgorde=0;return `<tr class="${geenRol?'':r.rol} ${r.c[1]?.rust?'rust':''}"><th class="stof ${r.naam?'naam':''}" scope="row" title="${esc(r.naam||STOF[r.f])}">${r.naam?esc(r.naam):mooi(r.f)}</th>
+      ${cel(r,1)}${alleenVerhouding?'':pijl(r,1)+cel(r,2)+pijl(r,2)+cel(r,3)}</tr>`;}).join('');
+    h+=`<div><div class="zlbl">Verhoudingstabel</div><table class="vt ${M.rows.some(r=>r.naam)?'namen':''}"><colgroup><col class="s"><col class="k">${alleenVerhouding?'':'<col class="p"><col class="k"><col class="p"><col class="k">'}</colgroup>
+      <thead><tr><th></th><th>${M.kop1||'verhouding'}</th>${alleenVerhouding?'':`<th></th><th></th><th></th><th>${M.kop3||`massa (${eh})`}</th>`}</tr></thead><tbody>${rijen}</tbody></table></div>`;}
+  if(M.aanwezig)h+=`<div class="aanwezig"><span class="zlbl">Aanwezig</span><div>${M.aanwezig.map(([f,m])=>`${toon(m)} ${eh} ${mooi(f)}`).join(' · ')}</div></div>`;
+  if(M.oordeel)h+=`<p class="fb info oordeel">${M.oordeel}</p>`;
+  $('#stage').innerHTML=h;
+  if(M.binas&&!rustig())vliegUit();
+}
+/* de kaartjes komen uit het periodiek systeem en worden groter */
+function vliegUit(){
+  (window.requestAnimationFrame?.bind(window)||(f=>setTimeout(f,16)))(()=>document.querySelectorAll('#stage .el[data-el]').forEach((k,j)=>{
+    const pe=document.querySelector(`#stage .pe[data-pe="${k.dataset.el}"]`);if(!pe||!k.animate)return;
+    const a=pe.getBoundingClientRect(),b=k.getBoundingClientRect();if(!b.width)return;
+    const dx=a.left+a.width/2-(b.left+b.width/2),dy=a.top+a.height/2-(b.top+b.height/2),s=a.width/b.width;
+    k.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`,opacity:0},{transform:`translate(${dx}px,${dy}px) scale(${s*1.7})`,opacity:1,offset:.3},{transform:'none',opacity:1}],
+      {duration:1400,delay:1000+j*300,easing:'ease-in-out',fill:'backwards'});}));
 }
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const toonFase=(L,i,opt)=>{beeldModel(L[i].model,opt);caption(L[i].t,L[i].c);};
 
-/* ---------- afspelen: alle fasen van de tabel na elkaar, pauzeerbaar ---------- */
+/* ---------- afspelen: alle fasen na elkaar, pauzeerbaar ---------- */
 let SP=null;
 function stopSpelen(){if(SP){clearTimeout(SP.t);SP.knop&&(SP.knop.textContent=SP.label);}SP=null;}
 function speel(knop,label,toon,aantal,klaar,extra){
@@ -154,7 +198,7 @@ function speel(knop,label,toon,aantal,klaar,extra){
   if(matchMedia('(max-width:880px)').matches)$('#viewer').scrollIntoView({block:'start',behavior:rustig()?'auto':'smooth'});
   function volgende(){if(!SP||SP.pauze)return;toon(SP.i);
     if(SP.i>=aantal-1){const k=SP.knop;SP=null;if(k){k.textContent='↺ Opnieuw afspelen';k.removeAttribute('aria-pressed');}klaar&&klaar();return;}
-    SP.i++;SP.t=setTimeout(volgende,rustig()?2200:3200);}
+    SP.i++;SP.t=setTimeout(volgende,rustig()?2400:SP.i===2?4200:3400);}
   SP.volgende=volgende;volgende();
 }
 
@@ -172,33 +216,40 @@ const VOORBEELD={rx:K.REACTIES[0],a:'Mg',b:'MgO',m:12,eenheid:'g'};
 function renderOefen(){
   if(R&&R.klaar) return renderResultaat();
   if(Q) return renderVraag();
-  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
-  beeldTabel(VOORBEELD,9);caption('Verhouding → 1 → echte massa','Elke som in dezelfde stappen. Bekijk ze in Uitleg.');
+  const pad=K.LEERPAD.map(id=>K.LEVELS.find(l=>l.id===id));
+  const next=pad.find(l=>!PROG[l.id]?.mastered)||pad.at(-1);
+  toonFase(K.fasenEen(VOORBEELD),9);
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
-      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+    <ol class="path">${pad.map((l,nr)=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':nr+1}</span>
       <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${K.ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser. Massa- en volumepercentage oefen je voorlopig in het <a href="../meetlab.html">Meetlab</a>, overmaat in het <a href="../massalab.html">Massalab</a>.</p></section>`;
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
-function nieuweVraag(){stopSpelen();Q={q:K.maakVraag(R.level,R.support),stap:0,fout:false,voorgedaan:false,keuzes:{},invoer:{}};render();window.scrollTo({top:0});}
+function nieuweVraag(){stopSpelen();const q=K.maakVraag(R.level,R.support);
+  if(q.level===3&&!q.fasen)q.fasen=K.fasenEen(q.o);
+  Q={q,stap:0,fout:false,voorgedaan:false,keuzes:{},invoer:{}};render();window.scrollTo({top:0});}
 
-/* in welke fase staat de tabel? Dat hangt af van de stappen die al klaar zijn */
+/* in welke fase staat het beeld? Dat hangt af van de stappen die al klaar zijn */
 function faseNu(){
-  const q=Q.q;if(Q.stap>=q.stappen.length)return 9;
-  let f=-1;q.stappen.slice(0,Q.stap).forEach(s=>{f=Math.max(f,K.FASE_NA[s.id]??-1);});return f;
+  const q=Q.q;if(Q.stap>=q.stappen.length)return q.fasen.length-1;
+  let f=-1;q.stappen.slice(0,Q.stap).forEach(s=>{f=Math.max(f,s.fase??K.FASE_NA[s.id]??-1);});return f;
 }
 function beeldVoorVraag(){
-  const q=Q.q,klaar=Q.stap>=q.stappen.length;
-  if(q.level===1){beeldMolecuul(q.f,q.els,klaar?q.uitwerking:null);
+  const q=Q.q,klaar=Q.stap>=q.stappen.length,huidig=q.stappen[Q.stap];
+  if(q.level===1){const eerst=!Q.psGezien;Q.psGezien=true;
+    beeldModel({formule:q.f,els:q.els,binas:eerst,vraag:q.ask,som:klaar?[`<b>${q.uitwerking}</b>`]:null,fase:0},{psDoel:q.els});
     return caption(klaar?q.resultaat:q.gevraagdKort,klaar?'Vermenigvuldig en tel op.':'Zoek de atoommassa’s op en tel ze op.');}
-  if(q.level===2){const f=klaar?3:Q.stap>0?2:1;beeldTabel(q.o,f,{alleenVerhouding:true});
+  if(q.level===2){const f=klaar?3:Q.stap>0?2:1;beeldModel({...K.tabelModel(q.o,f),vraag:q.ask,binas:f===1&&!Q.psGezien},{alleenVerhouding:true,psDoel:f===1?q.els:null});Q.psGezien=true;
     return caption(klaar?q.resultaat:q.gevraagdKort,'Getal vóór de formule × molecuulmassa.');}
-  const f=faseNu(),t=f>=0?K.faseTekst(q.o,f):null;beeldTabel(q.o,f);
-  caption(f>=9?q.resultaat:f>=0?q.gevraagdKort:'Wat moet je uitrekenen?',t?t.t:'De tabel vult zich als je de stappen doet.');
+  if(q.level===7){beeldModel({vraag:q.vraagTekst,rx:q.rx,fase:0});return caption('Welke aanpak?',klaar?`Aanpak: ${q.resultaat}`:'Lees de opgave. Welke gegevens zijn er?');}
+  const f=faseNu(),L=q.fasen,i=Math.max(f,0),M={...L[i].model};
+  if(M.binas&&Q.binasGezien)M.binas=false;if(M.binas)Q.binasGezien=true;
+  beeldModel(M,{geenRol:f<0,psDoel:huidig?.id==='atomen'?q.els:null});
+  caption(klaar?q.resultaat:f>=0?q.gevraagdKort:'Wat moet je uitrekenen?',f>=0?L[i].t:'De tabel vult zich als je de stappen doet.');
 }
 function supportDots(){const i=K.SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${K.SUP_LABEL[R.support]}</span>`;}
 function hint(t){if(!t)return '';
@@ -207,7 +258,8 @@ function hint(t){if(!t)return '';
 function vraagbalk(){
   const q=Q.q,heeftGevraagd=q.stappen.some(s=>s.vraagbalk),klaar=!heeftGevraagd||Q.stap>0;
   if(!klaar) return `<div class="vraagbalk nog" id="vraagbalk"><span class="zlbl">Dit moet je uitrekenen</span><span class="wat">Lees de vraag. Kies het in stap 1.</span></div>`;
-  return `<div class="vraagbalk" id="vraagbalk"><span class="zlbl">Dit moet je uitrekenen</span><span class="wat">${q.gevraagdKort}</span>${q.level===3?`<span class="small">${esc(q.big)}</span>`:''}</div>`;
+  if(q.level===7)return '';
+  return `<div class="vraagbalk" id="vraagbalk"><span class="zlbl">Dit moet je uitrekenen</span><span class="wat">${q.gevraagdKort}</span>${q.level>=3?`<span class="small">${esc(q.big)}</span>`:''}</div>`;
 }
 function stapHTML(s,i){
   const actief=i===Q.stap,klaar=i<Q.stap;
@@ -218,7 +270,7 @@ function stapHTML(s,i){
     if(klaar) body+=`<p class="klaar">✓ ${esc(s.opties[s.goed])}</p>`;
     else body+=`<div class="choices">${s.opties.map((t,k)=>`<button type="button" class="choice ${Q.keuzes[s.id]?.includes(k)?'no':''}" data-k="${k}" ${actief&&!Q.keuzes[s.id]?.includes(k)?'':'disabled'}>${esc(t)}</button>`).join('')}</div>`;
   }else{
-    if(klaar) body+=`<p class="klaar">✓ ${s.klaar?esc(s.klaar):s.velden.map(v=>`${esc(v.label)} = ${s.kern&&R.level===3?toon(v.goed):nl(v.goed)} ${v.eenheid}`).join(' · ')}</p>`;
+    if(klaar) body+=`<p class="klaar">✓ ${s.klaar?esc(s.klaar):s.velden.map(v=>`${esc(v.label)} = ${s.kern&&Q.q.level>=3?toon(v.goed):nl(v.goed)} ${v.eenheid}`).join(' · ')}</p>`;
     else body+=`<form class="velden" data-form="${i}" novalidate>${s.velden.map((v,k)=>`<div class="veld"><label for="in${i}-${k}">${esc(v.label)}</label>
         <input id="in${i}-${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.invoer[s.id+k]??'')}" ${actief?'':'disabled'}><span class="eh">${v.eenheid}</span></div>`).join('')}
       <div class="actions"><button class="btn" ${actief?'':'disabled'}>Controleer</button></div></form>`;
@@ -226,10 +278,10 @@ function stapHTML(s,i){
   return `<section class="card step ${klaar?'done':''}" id="stap-${s.id}"><h3><span class="num">${i+1}</span>${esc(s.titel)}</h3>${body}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
 }
 function renderVraag(){
-  const q=Q.q,L=K.LEVELS.find(l=>l.id===R.level),zicht=q.stappen.slice(0,Math.min(Q.stap+1,q.stappen.length));
-  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${K.ROUND_LEN}</span><span class="tag">${q.tag}</span>${supportDots()}<span class="grow"></span>
+  const q=Q.q,L=K.LEVELS.find(l=>l.id===R.level),nr=K.LEERPAD.indexOf(R.level)+1,zicht=q.stappen.slice(0,Math.min(Q.stap+1,q.stappen.length));
+  $('#left').innerHTML=`<div class="qhead"><span>${nr}. ${L.titel} · vraag ${R.i+1} van ${K.ROUND_LEN}</span><span class="tag">${q.tag}</span>${supportDots()}<span class="grow"></span>
       ${Q.stap<q.stappen.length?'<button type="button" class="link" id="voordoen">Doe alles voor</button>':''}<button type="button" class="link" id="stop">Stoppen</button></div>
-    <div class="prompt"><div class="ask">${esc(q.ask)}</div>${q.zin?`<div class="zin">${esc(q.zin)}</div>`:''}${q.level===1?'':`<div class="big">${esc(q.big)}</div>`}</div>
+    <div class="prompt"><div class="ask">${esc(q.ask)}</div>${q.zin?`<div class="zin">${esc(q.zin)}</div>`:''}${q.level===1||!q.big?'':`<div class="big">${esc(q.big)}</div>`}</div>
     ${vraagbalk()}${zicht.map(stapHTML).join('')}<div id="nextwrap"></div>`;
   beeldVoorVraag();
   $('#stop').onclick=()=>{stopSpelen();R=null;Q=null;render();};
@@ -252,7 +304,7 @@ function controleerVelden(s,f){
   inputs.forEach((x,k)=>x.setAttribute('aria-invalid',String(!r[k].ok)));
   if(r.every(x=>x.ok)){Q.stap++;renderVraag();focusStap();return;}
   Q.fout=true;
-  if(s.diagnose){const d=K.diagnose(Q.q.o,r[0].waarde),doel=Q.q.stappen.findIndex(x=>x.id===d.stap);
+  if(s.diagnose){const d=s.diagnose==='overmaat'?K.diagnoseOvermaat(Q.q.om,r[0].waarde):s.diagnose==='procent'?K.diagnoseProcent(Q.q.pr,r[0].waarde):K.diagnose(Q.q.o,r[0].waarde),doel=Q.q.stappen.findIndex(x=>x.id===d.stap);
     const kijk=doel>=0&&doel<Q.stap?`<div class="actions" style="margin-top:8px"><button type="button" class="btn sec" id="kijk">Kijk naar stap ${doel+1}: ${esc(Q.q.stappen[doel].titel)}</button></div>`:'';
     fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${d.tekst}${kijk}`;
     $('#kijk')?.addEventListener('click',()=>{const el=$(`#stap-${d.stap}`);el.classList.add('kijk');el.scrollIntoView({behavior:rustig()?'auto':'smooth',block:'center'});setTimeout(()=>el.classList.remove('kijk'),4000);});
@@ -272,9 +324,9 @@ function eindeVraag(){
 function toonVolgende(){
   const laatste=R.i===K.ROUND_LEN-1,q=Q.q;
   $('#nextwrap').innerHTML=`<section class="card"><div class="fb ${Q.voorgedaan?'info':Q.fout?'hint':'good'}">${Q.voorgedaan?'<b>Zo ga je te werk.</b> Bekijk de stappen en de tabel. Deze vraag telt niet als foutloos.':Q.fout?'<b>Klaar, met een fout.</b> Deze vraag telt niet als foutloos.':'<b>Goed! Foutloos.</b>'} ${esc(q.resultaat)}</div>
-    ${Q.melding||''}<div class="actions">${q.level===3?'<button type="button" class="btn sec" id="speelUit">▶ Speel de uitwerking af</button>':''}<button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div></section>`;
+    ${Q.melding||''}<div class="actions">${q.fasen?'<button type="button" class="btn sec" id="speelUit">▶ Speel de uitwerking af</button>':''}<button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div></section>`;
   $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
-  $('#speelUit')?.addEventListener('click',e=>speel(e.currentTarget,'▶ Speel de uitwerking af',i=>{const t=K.faseTekst(q.o,i);beeldTabel(q.o,i);caption(t.t,t.c);},K.FASEN));
+  $('#speelUit')?.addEventListener('click',e=>speel(e.currentTarget,'▶ Speel de uitwerking af',i=>toonFase(q.fasen,i),q.fasen.length));
   $('#verder').onclick=()=>{stopSpelen();R.i++;if(R.i>=K.ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
   $('#verder').focus({preventScroll:true});
 }
@@ -296,29 +348,45 @@ function renderResultaat(){
 }
 
 /* =================================================================
-   VRIJ PROBEREN: de rekentafel
+   VRIJ PROBEREN: de rekentafel (één massa, of overmaat en ondermaat)
    ================================================================= */
 let V=lees('vrij',null);
 if(!V||!K.REACTIES[V.i])V={i:0,a:'Mg',b:'MgO',m:12};
+V.soort??='een';V.oi??=0;V.mx??=12;V.my??=6;V.ci??=0;V.pM??=500;V.pp??=8;
+const OVER=K.OVERMAAT_REACTIES();
+const PCT=[...K.PROCENT_CONTEXT.massa.map(c=>({soort:'massa',ctx:c})),...K.PROCENT_CONTEXT.volume.map(c=>({soort:'volume',ctx:c}))];
+const pctNaam=x=>`${x.ctx.stof} in ${x.ctx.mengsel} (${x.soort==='massa'?'massa%':'vol%'})`;
+function massaInvoer(id,label,waarde,eh='g'){
+  return `<div><label for="${id}" style="font-weight:700">${esc(label)}</label>
+    <div class="rij"><button type="button" class="btn sec" data-min="${id}" aria-label="1 minder">−</button>
+      <input type="number" id="${id}" min="0.1" step="0.1" value="${waarde}" inputmode="decimal"><span class="eh">${eh}</span>
+      <button type="button" class="btn sec" data-plus="${id}" aria-label="1 meer">+</button></div></div>`;
+}
 function renderVrij(){
-  const rx=K.REACTIES[V.i],P=K.plekken(rx);
-  if(!P.some(p=>p.f===V.a))V.a=P[0].f;
-  if(!P.some(p=>p.f===V.b)||V.b===V.a)V.b=P.find(p=>p.f!==V.a).f;
-  const opt=(sel,niet)=>P.filter(p=>p.f!==niet).map(p=>`<option value="${p.f}" ${p.f===sel?'selected':''}>${esc(STOF[p.f])} (${mooi(p.f)})</option>`).join('');
+  const over=V.soort==='over',pct=V.soort==='pct';
+  if(pct)return renderVrijProcent();
+  const lijst=over?OVER:K.REACTIES,idx=over?V.oi:V.i,rx=lijst[idx]||lijst[0],P=K.plekken(rx);
+  let o,L;
+  if(over){const [x,y]=[rx.L[0][1],rx.L[1][1]];if(!rx.R.some(r=>r[1]===V.p))V.p=rx.R[0][1];
+    o=K.overmaatInfo({rx,x,y,p:V.p,mx:V.mx,my:V.my,vraag:'product',eenheid:'g'});L=K.overmaatFasen(o);}
+  else{if(!P.some(p=>p.f===V.a))V.a=P[0].f;if(!P.some(p=>p.f===V.b)||V.b===V.a)V.b=P.find(p=>p.f!==V.a).f;
+    o={rx,a:V.a,b:V.b,m:V.m,eenheid:'g'};L=K.fasenEen(o);}
+  const opt=(lijstF,sel)=>lijstF.map(f=>`<option value="${f}" ${f===sel?'selected':''}>${esc(STOF[f])} (${mooi(f)})</option>`).join('');
+  const invoer=over
+    ?`<div class="twee">${massaInvoer('vmx',`Massa ${STOF[o.x]}`,V.mx)}${massaInvoer('vmy',`Massa ${STOF[o.y]}`,V.my)}</div>
+      <label style="display:grid;gap:4px;font-weight:700">Dit product wil je weten<select id="vp">${opt(rx.R.map(r=>r[1]),V.p)}</select></label>`
+    :`<div class="twee"><label>Van deze stof weet je de massa<select id="va">${opt(P.map(p=>p.f),V.a)}</select></label>
+      <label>Deze stof wil je weten<select id="vb">${opt(P.filter(p=>p.f!==V.a).map(p=>p.f),V.b)}</select></label></div>
+      ${massaInvoer('vm',`Massa ${STOF[V.a]}`,V.m)}`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een reactie en twee stoffen. Verander de massa en kijk hoe de tabel meerekent. In elke rij staan dezelfde pijlen.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies een reactie, kies twee stoffen en verander de massa.</p>
-    <div class="pick"><div class="picklabel">Kies een reactie <span>(${K.REACTIES.length} reacties)</span></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een reactie en verander de massa’s. De vraag staat boven de tabel. Met de afspeelknop zie je alle stappen na elkaar.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies wat je wilt uitrekenen, kies een reactie en verander de massa.</p>
+    ${soortKnoppen()}
+    <div class="pick"><div class="picklabel">Kies een reactie <span>(${lijst.length} reacties)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige reactie">←</button>
-        <select id="vkies" aria-label="Reactie">${K.REACTIES.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(x.naam)}</option>`).join('')}</select>
+        <select id="vkies" aria-label="Reactie">${lijst.map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${esc(x.naam)}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende reactie">→</button></div></div>
-    <div class="twee"><label>Van deze stof weet je de massa<select id="va">${opt(V.a,null)}</select></label>
-      <label>Deze stof wil je weten<select id="vb">${opt(V.b,V.a)}</select></label></div>
-    <div><label for="vm" style="font-weight:700">Massa ${esc(STOF[V.a])}</label>
-      <div class="rij"><button type="button" class="btn sec" id="vmin" aria-label="1 gram minder">−</button>
-        <input type="number" id="vm" min="0.1" step="0.1" value="${V.m}" inputmode="decimal"><span class="eh">g</span>
-        <button type="button" class="btn sec" id="vplus" aria-label="1 gram meer">+</button></div>
-      <input type="range" id="vr" min="1" max="200" step="1" value="${Math.min(200,Math.max(1,Math.round(V.m)))}" aria-label="Massa met een schuif"></div>
+    ${invoer}
     <div class="speelbalk"><button type="button" class="btn" id="vspeel">▶ Speel de stappen af</button></div>
     <div class="fb info" id="vfb" aria-live="polite"></div>
   </section>
@@ -326,35 +394,76 @@ function renderVrij(){
     <li>Zoek de atoommassa’s op in Binas.</li><li>Vermenigvuldig en tel op: molecuulmassa.</li>
     <li>Verhouding in de eerste kolom: getal vóór de formule × molecuulmassa.</li><li>Echte massa in de goede rij, laatste kolom.</li>
     <li>Een 1 in de middelste kolom.</li><li>Pijl naar de 1: <b>: getal uit de eerste kolom</b>.</li><li>Pijl naar de echte massa: <b>× getal uit de derde kolom</b>.</li>
-    <li>Dezelfde pijlen in de rij die je moet uitrekenen.</li><li>Schrijf het antwoord op.</li></ol></section>`;
-  const o=()=>({rx,a:V.a,b:V.b,m:V.m,eenheid:'g'});
-  const upd=()=>{stopSpelen();const w=K.uitkomst(rx,V.a,V.b,V.m);beeldTabel(o(),9);
-    caption(`${toon(V.m)} g ${mooi(V.a)} ↔ ${toon(w)} g ${mooi(V.b)}`,`${nl(K.massaverhouding(rx,V.b))} : ${nl(K.massaverhouding(rx,V.a))} × ${toon(V.m)} = ${toon(w)} g`);
-    $('#vfb').innerHTML=`Bij ${toon(V.m)} g ${esc(STOF[V.a])} hoort ${toon(w)} g ${esc(STOF[V.b])}. Maak je de massa twee keer zo groot, dan wordt de andere massa ook twee keer zo groot.`;
-    bewaar('vrij',V);};
-  const kies=i=>{V.i=i;renderVrij();};
+    <li>Dezelfde pijlen in de rij die je moet uitrekenen.</li>${over?'<li>Vergelijk wat nodig is met wat er is. De stof die opraakt is in ondermaat: daarmee reken je verder.</li>':''}<li>Schrijf het antwoord op.</li></ol></section>`;
+  stopSpelen();const laatste=L.length-1;beeldModel({...L[laatste].model,binas:false});
+  if(over){caption(`${toon(o.product)} g ${mooi(o.p)}`,`${Hoofd(STOF[o.basis])} raakt op. Van ${STOF[o.over]} blijft ${toon(o.rest)} g over.`);
+    $('#vfb').innerHTML=`Er reageert ${toon(o.mB)} g ${esc(STOF[o.basis])} en ${toon(o.nodigOver)} g ${esc(STOF[o.over])}. Maak ${esc(STOF[o.basis])} meer of minder en kijk wanneer de andere stof opraakt.`;}
+  else{const w=K.uitkomst(rx,V.a,V.b,V.m);caption(`${toon(V.m)} g ${mooi(V.a)} ↔ ${toon(w)} g ${mooi(V.b)}`,`${nl(K.massaverhouding(rx,V.b))} : ${nl(K.massaverhouding(rx,V.a))} × ${toon(V.m)} = ${toon(w)} g`);
+    $('#vfb').innerHTML=`Bij ${toon(V.m)} g ${esc(STOF[V.a])} hoort ${toon(w)} g ${esc(STOF[V.b])}. Maak je de massa twee keer zo groot, dan wordt de andere massa ook twee keer zo groot.`;}
+  bewaar('vrij',V);
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();});
+  const kies=i=>{over?V.oi=i:V.i=i;renderVrij();};
   $('#vkies').onchange=e=>kies(+e.target.value);
-  $('#vvor').onclick=()=>kies((V.i-1+K.REACTIES.length)%K.REACTIES.length);$('#vvol').onclick=()=>kies((V.i+1)%K.REACTIES.length);
-  $('#va').onchange=e=>{V.a=e.target.value;if(V.b===V.a)V.b=null;renderVrij();};
-  $('#vb').onchange=e=>{V.b=e.target.value;upd();};
-  const zetM=m=>{if(!Number.isFinite(m)||m<=0)return;V.m=K.r1(m);$('#vm').value=V.m;$('#vr').value=Math.min(200,Math.max(1,Math.round(V.m)));upd();};
-  $('#vm').oninput=e=>zetM(K.leesGetal(e.target.value));
-  $('#vr').oninput=e=>zetM(+e.target.value);
-  $('#vmin').onclick=()=>zetM(Math.max(0.1,V.m-1));$('#vplus').onclick=()=>zetM(V.m+1);
-  $('#vspeel').onclick=e=>speel(e.currentTarget,'▶ Speel de stappen af',i=>{const t=K.faseTekst(o(),i);beeldTabel(o(),i);caption(t.t,t.c);},K.FASEN);
-  upd();
+  $('#vvor').onclick=()=>kies((idx-1+lijst.length)%lijst.length);$('#vvol').onclick=()=>kies((idx+1)%lijst.length);
+  $('#va')?.addEventListener('change',e=>{V.a=e.target.value;if(V.b===V.a)V.b=null;renderVrij();});
+  $('#vb')?.addEventListener('change',e=>{V.b=e.target.value;renderVrij();});
+  $('#vp')?.addEventListener('change',e=>{V.p=e.target.value;renderVrij();});
+  const sleutel={vm:'m',vmx:'mx',vmy:'my'};
+  const zet=(id,m)=>{if(!Number.isFinite(m)||m<=0)return;V[sleutel[id]]=K.r1(m);renderVrij();setTimeout(()=>{const el=$('#'+id);if(el&&document.activeElement!==el){}},0);};
+  for(const id of Object.keys(sleutel)){const el=$('#'+id);if(!el)continue;
+    el.addEventListener('change',e=>zet(id,K.leesGetal(e.target.value)));
+    $(`[data-min="${id}"]`).onclick=()=>zet(id,Math.max(0.1,V[sleutel[id]]-1));$(`[data-plus="${id}"]`).onclick=()=>zet(id,V[sleutel[id]]+1);}
+  $('#vspeel').onclick=e=>speel(e.currentTarget,'▶ Speel de stappen af',i=>toonFase(L,i),L.length);
+}
+
+function soortKnoppen(){return `<div class="soort" role="group" aria-label="Soort som">${[['een','Eén massa gegeven'],['over','Overmaat en ondermaat'],['pct','Massa- of volumepercentage']].map(([k,t])=>`<button type="button" class="chipbtn" data-soort="${k}" aria-pressed="${V.soort===k}">${t}</button>`).join('')}</div>`;}
+function renderVrijProcent(){
+  const x=PCT[V.ci]||PCT[0],eh=x.ctx.eh||'g',pr=K.procentInfo({soort:x.soort,ctx:x.ctx,type:'deel',M:V.pM,p:V.pp,m:K.r1(V.pM*V.pp/100)}),L=K.procentFasen(pr),afk=x.soort==='massa'?'massa%':'vol%';
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Het mengsel is altijd 100 %. Verander de hoeveelheid mengsel of het percentage en kijk hoe de tabel meerekent.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een mengsel en verander de getallen.</p>
+    ${soortKnoppen()}
+    <div class="pick"><div class="picklabel">Kies een mengsel <span>(${PCT.length})</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig mengsel">←</button>
+        <select id="vkies" aria-label="Mengsel">${PCT.map((c,i)=>`<option value="${i}" ${i===V.ci?'selected':''}>${esc(pctNaam(c))}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgend mengsel">→</button></div></div>
+    <div class="twee">${massaInvoer('vpM',`Hoeveelheid ${x.ctx.mengsel}`,V.pM,eh)}${massaInvoer('vpp',`Percentage ${x.ctx.stof}`,V.pp,afk)}</div>
+    <div class="speelbalk"><button type="button" class="btn" id="vspeel">▶ Speel de stappen af</button></div>
+    <div class="fb info" id="vfb" aria-live="polite">In ${K.getalTekst(V.pM)} ${eh} ${esc(x.ctx.mengsel)} met ${K.getalTekst(V.pp)} ${afk} zit ${toon(pr.want)} ${eh} ${esc(x.ctx.stof)}.</div></section>
+  <section class="card"><h2>Zo reken je</h2><ol><li>Het mengsel is het geheel: 100 %. De stof is een deel.</li><li>Zet de procenten in de eerste kolom.</li>
+    <li>Zet de hoeveelheid die je weet in de laatste kolom.</li><li>Via 1: <b>: getal uit de eerste kolom</b>, dan <b>× getal uit de laatste kolom</b>.</li><li>Dezelfde pijlen in de andere rij.</li></ol></section>`;
+  stopSpelen();beeldModel(L.at(-1).model);caption(`${toon(pr.want)} ${eh} ${esc(x.ctx.stof)}`,`${K.getalTekst(V.pp)} : 100 × ${K.getalTekst(V.pM)} = ${toon(pr.want)} ${eh}`);
+  bewaar('vrij',V);
+  $('#left').querySelectorAll('[data-soort]').forEach(b=>b.onclick=()=>{V.soort=b.dataset.soort;renderVrij();});
+  const kies=i=>{V.ci=i;const c=PCT[i].ctx;V.pM=c.M[0]<=100?Math.round((c.M[0]+c.M[1])/2):Math.round((c.M[0]+c.M[1])/20)*10;V.pp=c.p[0];renderVrij();};
+  $('#vkies').onchange=e=>kies(+e.target.value);
+  $('#vvor').onclick=()=>kies((V.ci-1+PCT.length)%PCT.length);$('#vvol').onclick=()=>kies((V.ci+1)%PCT.length);
+  const sleutel={vpM:'pM',vpp:'pp'},max={vpM:1e6,vpp:100};
+  const zet=(id,m)=>{if(!Number.isFinite(m)||m<=0||m>max[id])return;V[sleutel[id]]=K.r1(m);renderVrij();};
+  for(const id of Object.keys(sleutel)){$('#'+id).addEventListener('change',e=>zet(id,K.leesGetal(e.target.value)));
+    $(`[data-min="${id}"]`).onclick=()=>zet(id,Math.max(0.1,V[sleutel[id]]-1));$(`[data-plus="${id}"]`).onclick=()=>zet(id,V[sleutel[id]]+1);}
+  $('#vspeel').onclick=e=>speel(e.currentTarget,'▶ Speel de stappen af',i=>toonFase(L,i),L.length);
 }
 
 /* =================================================================
    UITLEG: stap voor stap, met afspeelknop
    ================================================================= */
-const VB=[{rx:'mg-o2',a:'Mg',b:'MgO',m:12.0},{rx:'ch4-o2',a:'CH4',b:'H2O',m:8.0},{rx:'caco3',a:'CaCO3',b:'CO2',m:50.0}];
+const VB=[
+  {soort:'een',rx:'mg-o2',a:'Mg',b:'MgO',m:12,label:'12 g Mg → MgO'},
+  {soort:'een',rx:'ch4-o2',a:'CH4',b:'H2O',m:8,label:'8 g CH₄ → H₂O'},
+  {soort:'een',rx:'caco3',a:'CaCO3',b:'CO2',m:50,label:'50 g CaCO₃ → CO₂'},
+  {soort:'over',rx:'mg-o2',x:'Mg',y:'O2',p:'MgO',mx:12,my:6,vraag:'product',label:'Overmaat: 12 g Mg + 6 g O₂'},
+  {soort:'over',rx:'c-o2',x:'C',y:'O2',p:'CO2',mx:12,my:40,vraag:'rest',label:'Overmaat: wat blijft over?'},
+  {soort:'pct',pr:{soort:'massa',ctx:K.PROCENT_CONTEXT.massa[0],type:'deel',M:500,p:8,m:40},label:'Massa%: suiker in limonade'},
+  {soort:'pct',pr:{soort:'volume',ctx:K.PROCENT_CONTEXT.volume[0],type:'procent',M:330,p:5,m:16.5},label:'Vol%: alcohol in bier'}];
 let VI=0,W=0;
-const vbO=()=>{const v=VB[VI];return {rx:K.REACTIES.find(r=>r.id===v.rx),a:v.a,b:v.b,m:v.m,eenheid:'g'};};
+function lijstUitleg(){const v=VB[VI],rx=K.REACTIES.find(r=>r.id===v.rx);
+  if(v.soort==='pct')return K.procentFasen(v.pr);
+  return v.soort==='een'?K.fasenEen({rx,a:v.a,b:v.b,m:v.m,eenheid:'g'}):K.overmaatFasen(K.overmaatInfo({...v,rx,eenheid:'g'}));}
 function renderUitleg(){
-  const o=vbO(),w=K.faseTekst(o,W),N=K.FASEN,speelt=SP&&SP.uitleg;
+  const L=lijstUitleg(),N=L.length;if(W>=N)W=N-1;const w=L[W],speelt=SP&&SP.uitleg,over=VB[VI].soort==='over',pct=VB[VI].soort==='pct';
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wex" role="group" aria-label="Kies een voorbeeld">${VB.map((v,i)=>`<button type="button" class="chipbtn" aria-pressed="${i===VI}" data-vb="${i}">${toon(v.m)} g ${mooi(v.a)} → ${mooi(v.b)}</button>`).join('')}</div>
+    <div class="wex" role="group" aria-label="Kies een voorbeeld">${VB.map((v,i)=>`<button type="button" class="chipbtn" aria-pressed="${i===VI}" data-vb="${i}">${v.label}</button>`).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${N}<span class="wdots">${Array.from({length:N},(_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===N-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
@@ -363,14 +472,17 @@ function renderUitleg(){
       <ol><li>Zoek de atoommassa’s op in Binas (tabel 33 of 34).</li><li>Vermenigvuldig en tel op als er meer dan 1 atoom in de stof zit.</li>
       <li>Zet de verhouding in de eerste kolom: getal vóór de formule × molecuulmassa.</li><li>Zet de echte massa in de goede rij, in de laatste kolom.</li>
       <li>Zet een 1 in de middelste kolom.</li><li>Pijl van de eerste kolom naar de 1: <b>: getal uit de eerste kolom</b>.</li>
-      <li>Pijl van de 1 naar de derde kolom: <b>× getal uit de derde kolom</b>.</li><li>Doe stap 6 en 7 ook in de rij die je moet uitrekenen.</li><li>Schrijf het antwoord op.</li></ol></section>
+      <li>Pijl van de 1 naar de derde kolom: <b>× getal uit de derde kolom</b>.</li><li>Doe stap 6 en 7 ook in de rij die je moet uitrekenen.</li><li>Schrijf het antwoord op.</li></ol>
+      ${pct?`<h3>Bij een percentage</h3><ol><li>Het mengsel is het geheel: <b>100 %</b>. De stof is een deel.</li><li>Massapercentage = massa stof : massa mengsel × 100 %. Volumepercentage net zo, met volumes.</li><li>In de tabel doe je precies dat: <b>: getal</b> en <b>× getal</b> via 1.</li></ol>`:''}
+      ${over?`<h3>Bij overmaat en ondermaat</h3><ol><li>Begin met één beginstof en reken uit hoeveel je van de andere <b>nodig</b> hebt.</li><li>Vergelijk met wat er <b>is</b>. Is er te weinig? Dan raakt die stof op: <b>ondermaat</b>.</li><li>Reken verder met de stof in ondermaat. Van de andere blijft iets over: <b>overmaat</b>.</li></ol>`:''}</section>
     <section class="card uitleg"><h2>Veelgemaakte fouten</h2><table><thead><tr><th>Fout</th><th>Zo voorkom je het</th></tr></thead><tbody>
       <tr><td>Massa in de verkeerde rij</td><td>De echte massa staat in de rij van die stof.</td></tr>
       <tr><td>Getal vóór de formule vergeten</td><td>2 MgO betekent: 2 × 40,3.</td></tr>
       <tr><td>Kleine index vergeten</td><td>H₂O heeft 2 H: 2 × 1,0 + 16,0.</td></tr>
       <tr><td>Andere pijlen in de tweede rij</td><td>In elke rij deel en vermenigvuldig je met dezelfde getallen.</td></tr>
-      <tr><td>Verkeerde stof uitgerekend</td><td>Kijk naar wat je moest uitrekenen.</td></tr></tbody></table></section>`;
-  beeldTabel(o,W);caption(w.t,w.c);
+      <tr><td>Rekenen met de stof in overmaat</td><td>Daarvan reageert niet alles. Reken met de stof die opraakt.</td></tr>
+      <tr><td>Deel en geheel omgedraaid</td><td>Het hele mengsel is 100 %. Het percentage is deel : geheel × 100.</td></tr></tbody></table></section>`;
+  toonFase(L,W);
   if(speelt){SP.knop=$('#wspeel');SP.knop.textContent=SP.pauze?'▶ Verder':'⏸ Pauzeren';}
   const ga=i=>{stopSpelen();W=i;renderUitleg();};
   $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
