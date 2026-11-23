@@ -1,3 +1,13 @@
+# Rekenlab 4S · 94 vaardigheden en generator 2.17.0
+
+Onder **Meten en maten** staan nu kloktijd, kalender en dienstregeling,
+oppervlakte van driehoek en parallellogram, samengestelde oppervlakte, inhoud
+van balk en kubus, en ruimtelijke vormen. **Verhoudingen** heeft schaalafstanden
+en **Verbanden** kansnotaties. De [acceptatie](integratie4s/acceptatie.md)
+beschrijft het bewijs en de historische controle. De reproduceerbare
+[dekkingsmatrix](inventarisatie/LEESMIJ.md) houdt de 162 ontwerpdoelen apart
+van de runtimevaardigheden. De volgende ronde staat in [#698](https://github.com/jtreinders/Oefenlab/issues/698).
+
 # Rekenlab 4R · 86 vaardigheden en generator 2.16.0
 
 Onder **Meten en maten** oefenen leerlingen vlakke figuren classificeren.

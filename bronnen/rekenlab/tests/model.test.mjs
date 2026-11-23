@@ -80,3 +80,4 @@ import '../integratie4p/classificatie.test.mjs';
 // 4S bronpakket A. Zelfstandige makers, zonder registratie in de leerlingroute.
 import '../bouwronde4s-a/tests/model.test.mjs';
 import '../bouwronde4s-b/tests/model.test.mjs';
+import '../integratie4s/integration.test.mjs';

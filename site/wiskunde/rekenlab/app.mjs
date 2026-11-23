@@ -1,3 +1,4 @@
+import {mountRound4s} from './opgaven4s/ui.mjs';
 import {mountStatistics} from './gegevens4q/onderdelen.mjs';
 import {mountGeometry} from './meetkunde4p/geometry-ui.mjs';
 import {mountFields} from './structured-fields.mjs';
@@ -48,7 +49,16 @@ function render(){
   });
  }
  if(p==='structured-fields'){
-  structuredFields=mountFields($('inputs'),q.questionId,d.fields);
+  structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:!d.round4s||!free});
+  if(d.round4s){
+   const current=q;
+   mountRound4s($('visual'),d.round4s,structuredFields,()=>{
+    if(!free&&!answered&&q===current&&!representationHelp){
+     representationHelp=rpc('help');
+     representationHelp.catch(error=>notice('! '+error.message,'hint'));
+    }
+   });
+  }
   if(d.geometry){
    const current=q;
    const redraw=mountGeometry($('visual'),d.geometry,{
@@ -264,7 +274,7 @@ function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recov
 if(parseFailed)preserveRecovery();
 async function resumeExercise(restored){
  const last=restored.summary.results.at(-1);
- if(!restored.question&&(last?.generatorId==='rekenlab.gegevens4q'||last?.skillId==='rk.m.025')){
+ if(!restored.question&&(['rekenlab.gegevens4q','rekenlab.opgaven4s'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
   q=await rpc('preview',last);render();
   const improvement=snapshot.session.improvements?.findLast(row=>row.questionId===q.questionId);
   showAssessment(improvement?.result??last);

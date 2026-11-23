@@ -91,10 +91,10 @@ function kans(vraag) {
   const komma = (ster / alle).toFixed(3).replace(/0+$/, '').replace(/\.$/, '.0').replace('.', ',');
   const antwoord = { breuk, ...(vraag.tier >= 2 ? { komma } : {}), ...(vraag.tier >= 3 ? { procent } : {}) };
   if (vraag.tier === 5) {
-    const passende = vraag.velden.find(v => v.id === 'gelijk').options.filter(pair => {
-      const [, dec, pct] = /([\d,]+) en ([\d,]+)%/.exec(pair);
-      return Number(dec.replace(',', '.')) === ster / alle && Number(pct.replace(',', '.')) === procent;
-    });
+    const veld = vraag.velden.find(v => v.id === 'gelijk');
+    const ander = Number(veld.label.match(/\d+(?:,\d+)?/)[0].replace(',', '.'));
+    if (ander === ster / alle) throw Error('De referentiekans geeft het open antwoord prijs');
+    const passende = veld.options.filter(percentage => Number(percentage.slice(0, -1)) / 100 === ander);
     if (passende.length !== 1) throw Error('Aantal equivalente keuzes: ' + passende.length);
     antwoord.gelijk = passende[0];
   }

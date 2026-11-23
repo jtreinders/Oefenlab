@@ -6,16 +6,16 @@ function element(tag, text, className) {
   return node;
 }
 
-export function mountFields(container, questionId, fields) {
+export function mountFields(container, questionId, fields, { store = true } = {}) {
   const root = element('div', '', 'structured-fields');
   const storageKey = 'rekenlab_structured_fields_draft';
   let initial;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    if (stored?.questionId === questionId) initial = stored.values;
+    if (store && stored?.questionId === questionId) initial = stored.values;
   } catch {}
 
-  const groups = fields.map(({ id, label, kind, options }) => {
+  const groups = fields.map(({ id, label, kind, options, notation }) => {
     const multiple = kind === 'selectie';
     const group = element(multiple ? 'fieldset' : 'div');
     group.dataset.field = id;
@@ -42,9 +42,13 @@ export function mountFields(container, questionId, fields) {
       const title = element('label', label);
       const input = element(kind === 'keuze' ? 'select' : 'input', '', 'ol-input');
       if (kind === 'keuze') {
-        input.append(new Option('Kies een antwoord', ''), ...options.map(option => new Option(option, option)));
+        input.append(new Option('Kies een antwoord', ''), ...options.map(option => typeof option === 'object' ? new Option(option.label, option.id) : new Option(option, option)));
       } else {
-        input.inputMode = kind === 'getal' ? 'numeric' : 'decimal';
+        input.inputMode = kind === 'tekst' || notation === 'fraction' ? 'text' : kind === 'getal' || notation === 'integer' ? 'numeric' : 'decimal';
+        if (kind === 'klokstand') {
+          input.type = 'hidden';
+          title.hidden = true;
+        }
         input.autocomplete = 'off';
       }
       if (typeof initial?.[id] === 'string') input.value = initial[id];
@@ -65,7 +69,7 @@ export function mountFields(container, questionId, fields) {
   let listener = () => {};
   function changed() {
     const current = values();
-    try { localStorage.setItem(storageKey, JSON.stringify({ questionId, values: current })); } catch {}
+    if (store) try { localStorage.setItem(storageKey, JSON.stringify({ questionId, values: current })); } catch {}
     listener(current);
   }
   function showFeedback(messages = {}) {
@@ -85,6 +89,12 @@ export function mountFields(container, questionId, fields) {
     onChange(fn) { listener = fn; fn(values()); },
     select(id, option) {
       groups.find(group => group.id === id)?.controls.find(input => input.value === option)?.click();
+    },
+    set(id, value) {
+      const control = groups.find(group => group.id === id)?.controls[0];
+      if (!control) return;
+      control.value = value;
+      changed();
     },
     reset() {
       for (const { multiple, controls } of groups) for (const input of controls) {
