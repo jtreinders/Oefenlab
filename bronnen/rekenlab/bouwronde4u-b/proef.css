@@ -1,0 +1,17 @@
+.bediening > label:first-child { flex: 0 1 100%; }
+#vaardigheid { width: min(100%, 29rem); }
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
+.netten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.netten figure { margin: 0; }
+.netten svg { display: block; width: min(100%, 12rem); height: 6.5rem; }
+.netvlak { fill: #e4edff; stroke: #253a63; stroke-width: 1.25; }
+.bouwbeeld { display: block; width: min(100%, 24rem); max-height: 16rem; }
+.bodemvak { fill: #f8fafc; stroke: #9babca; }
+.bouw-links, .bouw-rechts, .bouw-boven { stroke: #1d365d; }
+.bouw-links { fill: #bdcfee; }
+.bouw-rechts { fill: #91b2e3; }
+.bouw-boven { fill: #e4eeff; }
+table { table-layout: fixed; }
+th, td { overflow-wrap: anywhere; }
