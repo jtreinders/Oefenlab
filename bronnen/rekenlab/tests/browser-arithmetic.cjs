@@ -12,8 +12,15 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {skills}=await load('site/wiskunde/rekenlab/skills.mjs');
  const {arithmeticIds}=await load('bronnen/rekenlab/integratie4l/runtime.mjs');
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
- assert.ok(['all','basis','vervolg'].includes(part));
- const selectedIds=part==='basis'?arithmeticIds.slice(0,4):part==='vervolg'?arithmeticIds.slice(4):arithmeticIds;
+ const selections={
+  all:arithmeticIds,
+  basis:arithmeticIds.slice(0,4),
+  'basis-eerste':arithmeticIds.slice(0,2),
+  'basis-tweede':arithmeticIds.slice(2,4),
+  vervolg:arithmeticIds.slice(4),
+ };
+ assert.ok(Object.hasOwn(selections,part));
+ const selectedIds=selections[part];
  let count=0;const errors=[];
  async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
   async function runLane(width,ids){
