@@ -40,6 +40,9 @@ window.LEREN_LABS = [
   { id: 'reactielab', titel: 'Reactielab', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
 
+  { id: 'chemisch-rekenlab', titel: 'Chemisch Rekenlab', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/index.html', oefen: 'tab',
+    banken: [{ bank: 'chemisch-rekenen', ld: ['molmassa', 'massaprocent', 'volprocent', 'verhouding', 'tabel', 'overmaat', 'aanpak'] }] },
+
   { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
   { id: 'reactiesnelheidslab', titel: 'Reactiesnelheidslab', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
