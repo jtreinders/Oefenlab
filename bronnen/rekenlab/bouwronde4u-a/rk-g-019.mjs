@@ -1,0 +1,67 @@
+import { kandidaat, getal, keuze } from '../bouwronde4s-a/opgave.mjs';
+
+const code = {'+': 'optellen', '−': 'aftrekken', '×': 'vermenigvuldigen', ':': 'delen'};
+const maatregelen = { '+': (a,b) => a+b, '−': (a,b) => a-b, '×': (a,b) => a*b, ':': (a,b) => a/b };
+
+function maakUitdrukking(waarden, links, rechts, begin, haak) {
+  const [a,b,c] = waarden;
+  return begin === 1
+    ? { woorden: haak ? `(${a} ${links} ${b}) ${rechts} ${c}` : `${a} ${links} ${b} ${rechts} ${c}`,
+      tussen: maatregelen[links](a,b), resultaat: maatregelen[rechts](maatregelen[links](a,b),c),
+      opties: [`${a} ${links} ${b}`, `${b} ${rechts} ${c}`] }
+    : { woorden: haak ? `${a} ${links} (${b} ${rechts} ${c})` : `${a} ${links} ${b} ${rechts} ${c}`,
+      tussen: maatregelen[rechts](b,c), resultaat: maatregelen[links](a,maatregelen[rechts](b,c)),
+      opties: [`${a} ${links} ${b}`, `${b} ${rechts} ${c}`] };
+}
+
+export const bewerkingsvolgorde = kandidaat('rk.g.019', ['eerste-stap', 'haakjes-vergelijken'], (tier, variant, trek) => {
+  const b = trek(3, 4+tier), c = trek(2, 4+tier);
+  const a = tier === 5 ? b*c+trek(3,18) : tier === 4 ? b*c*(tier+1) : tier === 3 ? (b+c)*3 : trek(11, 16+tier*5);
+  const ontwerpen = [
+    ['+', '×', 2, false], ['×', '+', 2, true], ['−', '+', 1, false], [':', '×', 1, false], ['−', '×', 2, true],
+  ];
+  const vergelijken = variant === 'haakjes-vergelijken';
+  let [links, rechts, begin, haak] = ontwerpen[tier-1];
+  if (vergelijken && tier <= 2) [links, rechts, begin, haak] = ['+', '×', 2, false];
+  if (!vergelijken && tier === 5) {
+    // Trek genoeg af van het bekende getal zonder negatieve tussenuitkomsten.
+    return kiesEerste(maakUitdrukking([b*c+trek(1,12),b,c], '−', '×', 2, true), '×');
+  }
+  const uitdrukking = maakUitdrukking([a,b,c], links, rechts, begin, haak);
+  if (!vergelijken) return kiesEerste(uitdrukking, begin === 1 ? links : rechts);
+  const eerder = maakUitdrukking([a,b,c], links,rechts,1,true);
+  const later = maakUitdrukking([a,b,c], links,rechts,2,true);
+  const hoogste = eerder.resultaat > later.resultaat ? 'A' : 'B';
+  return {
+    prompt: 'Bereken A en B. Kies daarna welke uitdrukking de grootste uitkomst heeft.',
+    visual: {soort:'uitdrukkingen', links: eerder.woorden, rechts: later.woorden},
+    velden: [
+      getal('a', 'Uitkomst A', 'Werk eerst de haakjes in A uit.'),
+      getal('b', 'Uitkomst B', 'Bereken in B eerst het andere groepje tussen haakjes.'),
+      keuze('hoogste', 'Grootste uitkomst', 'Vergelijk de twee uitkomsten.', ['A','B']),
+    ],
+    oplossingen: {a: eerder.resultaat, b: later.resultaat, hoogste},
+    signalen: ['haakjes-vergelijken'],
+    hints: ['Bereken de haakjes in elke uitdrukking eerst.', 'De haakjes maken een andere groep. Bereken dan met het overgebleven teken.',
+      `A begint met ${eerder.opties[0]} en B begint met ${later.opties[1]}.`],
+    uitleg: `A geeft ${eerder.resultaat}. B geeft ${later.resultaat}. ${hoogste} is groter.`,
+  };
+
+  function kiesEerste(vorm, teken) {
+    const eerste = vorm.opties[begin-1];
+    return {
+      prompt: 'Kies de bewerking die eerst aan de beurt is. Bereken die stap en daarna de uitkomst.',
+      visual: {soort:'uitdrukkingen', links: vorm.woorden},
+      velden: [
+        keuze('eerste', 'Eerste bewerking', 'Kijk eerst naar haakjes. Vermenigvuldigen en delen hebben voorrang op optellen en aftrekken.', vorm.opties),
+        getal('tussen', 'Uitkomst van de eerste bewerking', 'Reken alleen de gevraagde eerste stap uit.'),
+        getal('totaal', 'Uitkomst van de hele uitdrukking', 'Gebruik de eerste uitkomst bij de andere bewerking.'),
+      ],
+      oplossingen: {eerste, tussen: vorm.tussen, totaal: vorm.resultaat},
+      signalen: ['eerste-bewerking'],
+      hints: ['Zoek eventuele haakjes. Kijk dan naar de soorten bewerkingen.',
+        'Bij bewerkingen met dezelfde voorrang begin je links.', `Begin met ${eerste}. Dat geeft ${vorm.tussen}.`],
+      uitleg: `Begin met ${code[teken]}: ${eerste} = ${vorm.tussen}. Daarna is de uitkomst ${vorm.resultaat}.`,
+    };
+  }
+});

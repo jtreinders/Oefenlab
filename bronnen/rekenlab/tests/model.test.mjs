@@ -77,6 +77,9 @@ import '../bouwronde4q/tests/generatoren.test.mjs';
 import '../integratie4q/integration.test.mjs';
 import '../integratie4p/classificatie.test.mjs';
 
+// Bronontwikkeling 4U, buiten de actieve leerlingroute.
+import '../bouwronde4u-a/tests/model.test.mjs';
+
 // 4S bronpakket A. Zelfstandige makers, zonder registratie in de leerlingroute.
 import '../bouwronde4s-a/tests/model.test.mjs';
 import '../bouwronde4s-b/tests/model.test.mjs';
