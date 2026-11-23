@@ -9,7 +9,8 @@ function dobbelstenen(tier, trek) {
   const waarden = reeks(zijden);
   const uitkomsten = aantal === 1 ? waarden.map(n => [n]) : waarden.flatMap(n => waarden.map(m => [n,m]));
   const grens = aantal === 1 ? trek(2, zijden - 1) : trek(6, 2 * zijden - 3);
-  const event = tier === 1 ? { tekst: 'even is', regel: ([n]) => n % 2 === 0 }
+  const pariteit = tier === 1 ? trek(0, 1) : 0;
+  const event = tier === 1 ? { tekst: pariteit ? 'oneven is' : 'even is', regel: ([n]) => n % 2 === pariteit }
     : tier <= 3 ? { tekst: `groter is dan ${grens}`, regel: ([n]) => n > grens }
       : { tekst: `precies ${grens} is`, regel: ([n,m]) => n + m === grens };
   return {
