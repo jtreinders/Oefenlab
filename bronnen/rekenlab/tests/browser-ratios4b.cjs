@@ -16,7 +16,14 @@ async function main(){
  const oracle=q=>['rk.v.005','rk.v.007'].includes(q.skillId)?newOracle(q):oldOracle(q);
  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
  const python=`import http.server,functools
+http.server.ThreadingHTTPServer.request_queue_size=128
 class Host(http.server.SimpleHTTPRequestHandler):
+ protocol_version = "HTTP/1.1"
+ disable_nagle_algorithm = True
+ def end_headers(self):
+  if self.path.endswith((".js",".css",".woff2")):
+   self.send_header("Cache-Control", "public, max-age=600, immutable")
+  super().end_headers()
  def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
  def log_message(self,*a): pass
 http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,directory=${JSON.stringify(path.join(root,'site'))})).serve_forever()`;

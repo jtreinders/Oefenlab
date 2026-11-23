@@ -1,5 +1,30 @@
 # Overdracht: Toetslab
 
+## Stoffenlab voor vmbo BB, KB en TL (#646, fase 3)
+
+De toets Stoffenlab biedt 82 families voor BB, 116 voor KB en 110 voor TL.
+De bank gebruikt ook bestaande vragen over stofeigenschappen, massa, volume
+en dichtheid. Zie [inhoudelijke dekking, overlap en controles](toetslab-stoffenlab.md).
+
+## Reactielab voor vmbo-TL 3–4 (#646, fase 2)
+
+**Reacties en reactievergelijkingen** bevat 100 vaste vragen over acht
+leerdoelen. Leerjaar 3 biedt 67 vragen en leerjaar 4 alle 100. Zie
+[leerdoelen, antwoordmodellen en controles](toetslab-reactielab.md).
+
+## Massalab voor vmbo-TL 3–4 (#646, fase 1)
+
+De bank **Massa en chemisch rekenen** bevat 105 vaste vragen over zeven
+leerdoelen. Leerjaar 3 biedt 77 vragen, leerjaar 4 alle 105. Zie
+[dekking, overlap en tests](toetslab-massalab.md).
+
+## Vraagselectie voor uitbreiding van de vmbo-banken (#645)
+
+De motor verdeelt vragen over de gekozen leerdoelen, trekt per poging één
+variant per familie en toont vooraf de lengte van een verkorte toets. De
+rekenreserve volgt de instelling van een bank of leerdoel. Zie
+[selectiegedrag, bankformaat en regressietest](../bronnen/toetslab/BOUWEN.md#vraagselectie-per-leerdoel-645).
+
 ## Hart en bloedvaten — controle 15 november 2026
 
 De bestaande bank is gekoppeld aan de nieuwe Presentatielab-presentatie.
@@ -110,7 +135,10 @@ Het Toetslab is een **algemene app met oefentoetsen per onderwerp**, voor alle v
   - de vakkleur wisselt mee met de gekozen toets.
 
 ### Berekeningen
-- **Berekeningen horen bij elke toets.** Leerlingen moeten de formule en de berekening leren opschrijven. Elke toets krijgt minstens 2 berekenvragen (ongeveer 20%), ook bij "alleen open" of "alleen gesloten".
+- **Rekenonderwerpen kunnen een rekenreserve instellen.** Bij die onderwerpen
+  mikt de motor op minstens twee rekenvragen of 20% (afgerond), tot het aantal
+  geschikte rekenfamilies en beschikbare plaatsen. Drie-stapsberekenvragen
+  blijven beschikbaar bij beide vraagfilters.
 - Een berekenvraag (type `bereken`) heeft drie stappen, elk 1 punt:
   1. de formule opschrijven;
   2. de getallen invullen;

@@ -58,11 +58,11 @@ async def main():
      const r=await m.toonAfbeelding(host,opties);
      if(!r){const blocked=host.hidden&&!host.querySelector('img');host.remove();return {blocked};}
      const img=host.querySelector('img');await img.decode();
-     const resultaat={id:r.id,width:img.naturalWidth,height:img.naturalHeight,hidden:host.hidden};
+     const resultaat={id:r.id,width:img.naturalWidth,height:img.naturalHeight,alt:img.getAttribute('alt'),hidden:host.hidden};
      host.remove();return resultaat;
     }""",a)
     if a['status']=='goedgekeurd':
-     assert resultaat==dict(id=a['id'],width=m['breedte'],height=m['hoogte'],hidden=False),resultaat
+     assert resultaat==dict(id=a['id'],width=m['breedte'],height=m['hoogte'],alt=a['beschrijving'],hidden=False),resultaat
     else:
      assert resultaat=={'blocked':True},resultaat
    print(f'{width}px: {len(nieuw)} aangeleverde beelden gefilterd en vergroot; selectie of goedkeuringsblokkade gecontroleerd.',flush=True)
@@ -129,7 +129,10 @@ async def main():
    await page.wait_for_selector('[data-afbeelding-id="suspensie-vergelijking"]')
    await page.locator('#estof').select_option('alcohol')
    await page.locator('#etest [data-k="kijk"]').click()
-   await page.wait_for_function("!document.querySelector('.ol-afbeelding-host img')")
+   alcohol=page.locator('[data-afbeelding-id="alcohol-vergelijking"] img')
+   await alcohol.evaluate('i => i.decode()')
+   alt=await alcohol.get_attribute('alt')
+   assert 'glas witte wijn' in alt and 'Isopropyl Alcohol 70%' in alt, alt
    # Rechtstreeks naar het onderdeel via bestaande deeplink.
    await page.goto(BASE+'scheikunde/stoffenlab.html#uitleg/mg')
    await page.locator('#tab-uitleg').click()

@@ -66,3 +66,12 @@ import '../inventarisatie/controle.test.mjs';
 import '../integratie4m/integration.test.mjs';
 
 import '../integratie4n/integration.test.mjs';
+
+import '../integratie4o/integration.test.mjs';
+
+import '../bouwronde4p/tests/model.test.mjs';
+import '../integratie4p/integration.test.mjs';
+
+// 4Q: onafhankelijke bronorakels en dezelfde leerlingroute via de runtime.
+import '../bouwronde4q/tests/generatoren.test.mjs';
+import '../integratie4q/integration.test.mjs';

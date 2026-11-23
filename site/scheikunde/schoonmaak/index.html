@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schoonmaaklab</title>
+<meta name="description" content="Oefen met water als oplosmiddel en spoelmiddel, soorten water, zeep, ontsmetten, hard en zacht water en cosmetica.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:8px;display:grid;place-items:center}
+.stage svg{width:100%;height:auto;max-height:min(62vh,460px);display:block}
+.stage text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.foto{margin:0;display:grid;gap:6px}.foto img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.foto figcaption{font-size:.9rem;color:var(--muted)}
+.fotorij{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.plus{display:inline-block;font-size:.75rem;font-weight:700;border:2px solid var(--vak);color:var(--vak);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.ctrl label{flex:1 1 180px}
+.tscroll{overflow-x:auto;max-width:100%}.uitleg td{overflow-wrap:anywhere;vertical-align:top}.left,.uitleg{min-width:0}
+@media (max-width:880px){.stage svg{max-height:300px}body.vraag-actief .stage svg{max-height:150px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Schoonmaaklab <small>water, zeep en verzorging</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=schoonmaaklab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="stage" id="stage" role="img" aria-label="Beeld bij de opdracht"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: §1 Water is overal (functies van water, soorten water), §2 Schoonmaken met water en zeep (oplosmiddel en spoelmiddel, het zeepmolecuul, emulsie, ontsmetten, hard en zacht water, kalkzeep) en §3 Verzorging van huid, haar en gebit (cosmetica, crème, shampoo, tandpasta). Concentratie (g/L) staat in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>; zure en basische oplossingen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab (niveau 3TL)</a>.</p>
+    <p><b>Model.</b> Alle beelden zijn schematisch. Het zeepmolecuul is getekend als bolletje (kop) met een staart; de schudtest is een model: de hoeveelheid schuim en kalkzeep loopt lineair met de hardheid (0–20 °DH). De uitleg over polair en apolair (water, vet, hydrofiel en hydrofoob) staat als <b>PLUS</b>-stap in de Uitleg; die gaat verder dan 3TL. De opbouw volgt de aantekeningen van JT.</p>
+    <p><b>Beeld.</b> Foto's uit de beeldbank van Oefenlab (emulsie, indampen). Alle tekeningen zijn eigen SVG.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='schoonmaaklab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const minderBeweging=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const groot=s=>s[0].toUpperCase()+s.slice(1);
+const VAK='var(--vak,#6d28d9)',INK='#16233b',LIJN='#c9d4e5';
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" font-weight="${o.fw||400}" fill="${o.c||INK}" text-anchor="${o.a||'middle'}">${esc(t)}</text>`;
+// vaste pseudo-toevalspunten, zodat het beeld niet springt
+const PT=(()=>{let s=11;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};return Array.from({length:200},()=>[r(),r()]);})();
+
+/* =====================================================================
+   BEELD — één toestand, per scène een SVG-tekening
+   ===================================================================== */
+let B={scene:'zeep',zeep:false},gepauzeerd=false,raf=0,t0=performance.now(),tPauze=0;
+const tijd=()=>gepauzeerd||minderBeweging()?tPauze:(performance.now()-t0)/1000;
+function zetBeeld(b){B={...b};teken();}
+function wijzig(na){if(!na)return;Object.assign(B,na);teken();}
+function teken(){
+  const f=SCENES[B.scene]||SCENES.zeep;$('#stage').innerHTML=f(B,tijd());
+  $('#stage').setAttribute('aria-label',LABEL[B.scene]||'Beeld');
+  cancelAnimationFrame(raf);if(BEWEEGT.has(B.scene)&&!gepauzeerd&&!minderBeweging())raf=requestAnimationFrame(()=>{if(!document.hidden)teken();else raf=requestAnimationFrame(teken);});
+}
+$('#pauze').onclick=()=>{gepauzeerd=!gepauzeerd;if(gepauzeerd)tPauze=(performance.now()-t0)/1000;else t0=performance.now()-tPauze*1000;
+  $('#pauze').setAttribute('aria-pressed',String(gepauzeerd));$('#pauze').textContent=gepauzeerd?'Verder':'Pauzeren';teken();};
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const BEWEEGT=new Set(['zeep','polair']);
+const LABEL={functies:'Vier manieren waarop je water gebruikt',afwas:'Een bord met vuil onder de kraan',indampen:'Schaaltjes met verschillende soorten water',zeep:'Olie, water en zeep, en ingezoomd de deeltjes',hardheid:'Een buis met kraanwater en zeep',ontsmetten:'Een hand met micro-organismen',cosmetica:'Een cosmetisch product met etiket',polair:'Watermoleculen, vetmoleculen en zeepmoleculen'};
+
+/* --- 1. functies van water --- */
+function sFuncties(b){
+  const tegels=[['drinkwater',`<path d="M-22 -30h44l-6 60h-32z" fill="#dcecf7" stroke="${INK}" stroke-width="2.5"/><path d="M-19 -8h38" stroke="#7fb3dc" stroke-width="2"/>`],
+    ['oplosmiddel',`<path d="M-30 -30v56q0 6 6 6h48q6 0 6-6v-56" fill="#dcecf7" stroke="${INK}" stroke-width="2.5"/><rect x="-10" y="6" width="16" height="16" fill="#fff" stroke="${INK}" stroke-width="1.5" opacity=".7"/><circle cx="12" cy="-4" r="2" fill="#fff" stroke="${INK}"/><circle cx="-14" cy="-10" r="2" fill="#fff" stroke="${INK}"/>`],
+    ['spoelmiddel',`<path d="M-30 -34h22v10h-8v8" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M-16 -14q4 20 18 34" stroke="#7fb3dc" stroke-width="7" fill="none" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>`<circle cx="${-2+i*7}" cy="${24+(i%2)*4}" r="2.6" fill="#c9a26a" stroke="${INK}" stroke-width=".8"/>`).join('')}`],
+    ['bereiding van voedsel',`<path d="M-30 -6h60v26q0 8-8 8h-44q-8 0-8-8z" fill="#cfd6df" stroke="${INK}" stroke-width="2.5"/><path d="M-26 -2h52v6h-52z" fill="#dcecf7"/><path d="M-12 -16q4 -8 0 -16M2 -16q4 -8 0 -16M16 -16q4 -8 0 -16" stroke="#9aa3b2" stroke-width="2" fill="none"/><path d="M-14 38q4 -10 8 0q4 -10 8 0q4 -10 8 0" fill="#f59e0b" stroke="#c2410c" stroke-width="1.5"/>`]];
+  return `<svg viewBox="0 0 400 300">${tegels.map(([n,ic],i)=>{const x=100+(i%2)*200,y=78+Math.floor(i/2)*145,on=b.fx===n;
+    return `<g><rect x="${x-90}" y="${y-62}" width="180" height="128" rx="12" fill="${on?'var(--vak-soft,#efe9fb)':'#fff'}" stroke="${on?VAK:LIJN}" stroke-width="${on?3:1.5}"/><g transform="translate(${x},${y-6})">${ic}</g>${tekst(x,y+56,n,{fw:on?700:400})}</g>`;}).join('')}</svg>`;
+}
+/* --- 2. afwas: wat krijg je schoon met water? --- */
+const VLEK={zout:['#ffffff','korrel'],suiker:['#fff6e0','korrel'],zand:['#c9a26a','korrel'],vet:['#f2d36b','vlek']};
+function sAfwas(b){
+  const types=b.vuil==='alle'?['zout','zand','vet']:[b.vuil||'vet'];
+  const weg=k=>b.gespoeld&&(k==='zand'||((k==='zout'||k==='suiker')&&b.warm!==false)||(k==='vet'&&b.zeep));
+  const half=k=>b.gespoeld&&(k==='zout'||k==='suiker')&&b.warm===false;
+  const plek=(k,i,n)=>{const cx=200+(i-(n-1)/2)*95,cy=208;
+    if(weg(k))return '';
+    if(VLEK[k][1]==='vlek')return `<ellipse cx="${cx}" cy="${cy}" rx="34" ry="12" fill="${VLEK[k][0]}" stroke="#b8901a" stroke-width="1.5"/>`;
+    return PT.slice(i*30,i*30+(half(k)?10:26)).map(([a,c])=>`<circle cx="${(cx-30+a*60).toFixed(1)}" cy="${(cy-8+c*16).toFixed(1)}" r="2.6" fill="${VLEK[k][0]}" stroke="${INK}" stroke-width=".8"/>`).join('');};
+  return `<svg viewBox="0 0 400 300">
+   <path d="M150 20h90v18h-22v22" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+   ${b.gespoeld?`<path d="M213 62q-4 70 -8 132" stroke="${b.warm===false?'#7fb3dc':'#e58a6b'}" stroke-width="10" opacity=".55" fill="none"/>`:''}
+   <ellipse cx="200" cy="212" rx="170" ry="40" fill="#fff" stroke="${INK}" stroke-width="2.5"/><ellipse cx="200" cy="210" rx="120" ry="24" fill="none" stroke="${LIJN}" stroke-width="1.5"/>
+   ${types.map((k,i)=>plek(k,i,types.length)).join('')}
+   ${b.zeep&&b.gespoeld?PT.slice(100,120).map(([a,c])=>`<circle cx="${(70+a*260).toFixed(0)}" cy="${(185+c*40).toFixed(0)}" r="${(3+a*5).toFixed(1)}" fill="#fff" stroke="#9aa3b2"/>`).join(''):''}
+   ${types.length>1?types.map((k,i)=>tekst(200+(i-1)*95,272,k==='vet'?'vet':k)).join(''):''}
+   ${tekst(200,294,`water: ${b.warm===false?'koud':'warm'} · zeep: ${b.zeep?'ja':'nee'}`,{fs:13,c:'#5b6578'})}</svg>`;
+}
+/* --- 3. soorten water en indampen --- */
+function sIndampen(b){
+  const S=K.SOORTEN;
+  return `<svg viewBox="0 0 400 300">${S.map((s,i)=>{const x=40+i*80,on=!b.sel||b.sel===s.id,droog=b.ingedampt&&(b.sel===s.id||b.alle);
+    const vlam=b.ingedampt&&!droog?'':'';
+    const rest=droog?(s.rest?`<path d="M${x-26} 150q26 ${8+s.rest*10} 52 0" fill="none" stroke="${s.vuil?'#a07a4a':'#e9e9e2'}" stroke-width="${2+s.rest*8}" stroke-linecap="round"/>`+(s.vuil?PT.slice(i*9,i*9+8).map(([a])=>`<circle cx="${(x-18+a*36).toFixed(1)}" cy="${153+a*4}" r="1.8" fill="#6b4f2a"/>`).join(''):''):tekst(x,150,'leeg',{fs:11,c:'#5b6578'})):`<path d="M${x-30} 140q30 28 60 0z" fill="${s.kleur}" stroke="none"/>`;
+    return `<g opacity="${on?1:.35}"><path d="M${x-34} 136q34 40 68 0" fill="none" stroke="${INK}" stroke-width="2.5"/>${rest}
+      <path d="M${x-24} 190h48M${x-18} 190l-8 40M${x+18} 190l8 40" stroke="#8a93a2" stroke-width="2"/>
+      ${droog?`<path d="M${x} 228q-8 -14 0 -26q8 12 0 26z" fill="#4d8fe0" opacity=".5"/>`:''}
+      ${(b.sel===s.id||!b.verberg)?tekst(x,262,s.naam.replace(' water',''),{fs:12,fw:b.sel===s.id?700:400}):''}${s.id==='gedestilleerd'&&(b.sel===s.id||!b.verberg)?tekst(x,277,'water',{fs:12}):''}</g>`;}).join('')}
+   ${tekst(200,40,b.ingedampt?'ingedampt: wat blijft er over?':'vijf soorten water',{fs:15,fw:700})}</svg>`;
+}
+/* --- 4. zeep: bekerglas en ingezoomd --- */
+function zeepMolecuul(x,y,ang,len=22){const dx=Math.cos(ang),dy=Math.sin(ang);
+  return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${(x-dx*len).toFixed(1)} ${(y-dy*len).toFixed(1)}" stroke="#1d211c" stroke-width="3.2" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="#e0453a" stroke="#1d211c" stroke-width="1"/>`;}
+function micel(cx,cy,r,n=14,len=null){let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2d36b" stroke="#b8901a" stroke-width="1.5"/>`;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;s+=zeepMolecuul(cx+Math.cos(a)*(r+5),cy+Math.sin(a)*(r+5),a,len??r*.8);}return s;}
+function sZeep(b,t){
+  if(b.molecuul)return `<svg viewBox="0 0 400 300"><rect x="20" y="40" width="360" height="200" rx="14" fill="#eaf4fb" stroke="${LIJN}"/>
+    <path d="M110 140h170" stroke="#1d211c" stroke-width="10" stroke-linecap="round"/><circle cx="300" cy="140" r="20" fill="#e0453a" stroke="#1d211c" stroke-width="2"/>
+    ${tekst(300,196,'kop',{fs:16,fw:700})}${tekst(190,118,'staart',{fs:16,fw:700})}${tekst(200,268,'een zeepmolecuul (schematisch)',{fs:13,c:'#5b6578'})}</svg>`;
+  const zw=b.zeep,wob=k=>Math.sin(t*.8+k)*4;
+  const beker=`<path d="M30 70v170q0 10 10 10h100q10 0 10-10v-170" fill="none" stroke="${INK}" stroke-width="3"/>
+    ${zw?`<rect x="33" y="110" width="114" height="137" fill="#f4e7b0" opacity=".85"/>${PT.slice(0,40).map(([a,c])=>`<circle cx="${(40+a*100).toFixed(0)}" cy="${(118+c*120).toFixed(0)}" r="2.4" fill="#e9c44a"/>`).join('')}`
+        :`<rect x="33" y="132" width="114" height="115" fill="#dcecf7"/><rect x="33" y="110" width="114" height="22" fill="#f2d36b"/>`}
+    ${tekst(90,276,zw?'troebel: een emulsie':'olie drijft op water',{fs:13})}`;
+  const lens=`<defs><clipPath id="zc"><circle cx="285" cy="150" r="100"/></clipPath></defs><line x1="150" y1="150" x2="185" y2="150" stroke="${LIJN}" stroke-width="2" stroke-dasharray="4 4"/>
+    <g clip-path="url(#zc)"><rect x="180" y="45" width="210" height="210" fill="#eaf4fb"/>
+    ${zw?micel(255+wob(1),115+wob(2),26)+micel(320+wob(3),190+wob(4),22)+micel(232+wob(5),205+wob(0),16,10)
+        :`<rect x="180" y="45" width="210" height="62" fill="#f2d36b"/>${[0,1,2,3].map(i=>`<path d="M${200+i*45} ${70+(i%2)*12}h34" stroke="#1d211c" stroke-width="3" stroke-linecap="round" opacity=".7"/>`).join('')}`}
+    ${PT.slice(60,90).map(([a,c])=>`<g transform="translate(${(190+a*190).toFixed(0)} ${(zw?55:115)+c*(zw?190:130)})"><circle r="3.4" fill="#ef6a6a" stroke="#1d211c" stroke-width=".6"/><circle cx="3.6" cy="2.4" r="1.7" fill="#fff" stroke="#1d211c" stroke-width=".5"/><circle cx="-3.6" cy="2.4" r="1.7" fill="#fff" stroke="#1d211c" stroke-width=".5"/></g>`).join('')}</g>
+    <circle cx="285" cy="150" r="100" fill="none" stroke="${INK}" stroke-width="3"/>${tekst(285,272,'ingezoomd',{fs:13})}`;
+  return `<svg viewBox="0 0 400 300">${beker}${lens}</svg>`;
+}
+/* --- 5. hard en zacht water: de schudtest --- */
+const schuimWoord=s=>s>.6?'veel':s>.4?'gemiddeld':'weinig';
+function sHardheid(b){
+  const r=K.schudtest(b.dh??10),cat=K.CATEGORIE(b.dh??10);
+  const schuim=b.geschud?Math.round(r.schuim*90):0,vl=b.geschud?Math.round(r.kalkzeep*26):0;
+  return `<svg viewBox="0 0 400 300">
+   <path d="M160 30v210a40 40 0 0 0 80 0v-210" fill="#fff" stroke="${INK}" stroke-width="3"/>
+   <path d="M163 ${150}v90a37 37 0 0 0 74 0v-90z" fill="${b.geschud&&r.kalkzeep>.4?'#e6e8e2':'#dcecf7'}"/>
+   ${b.geschud?PT.slice(0,Math.max(4,Math.round(schuim/3))).map(([a,c])=>`<circle cx="${(168+a*64).toFixed(0)}" cy="${(150-c*schuim).toFixed(0)}" r="${(4+a*4).toFixed(1)}" fill="#fff" stroke="#9aa3b2"/>`).join(''):''}
+   ${PT.slice(40,40+vl).map(([a,c])=>`<path d="M${(170+a*58).toFixed(0)} ${(170+c*90).toFixed(0)}l4 -2l3 3l-2 4l-5 -1z" fill="#d6d3c8" stroke="#8a8676" stroke-width=".8"/>`).join('')}
+   ${b.geschud?'':`<path d="M300 40h24l-4 30h-16z" fill="#f2d36b" stroke="${INK}" stroke-width="2"/>${tekst(312,92,'zeep',{fs:13})}`}
+   ${b.verberg?tekst(200,22,b.geschud?'kraanwater + zeep, geschud':'kraanwater',{fs:14,fw:700}):tekst(200,22,`hardheid: ${b.dh??10} °DH (${cat})`,{fs:14,fw:700})}
+   ${b.geschud?`${tekst(325,118,'zeep nodig',{fs:13})}<rect x="290" y="${240-r.zeepNodig*60}" width="70" height="${(r.zeepNodig*60).toFixed(0)}" fill="${VAK}" opacity=".75" rx="4"/><line x1="282" y1="180" x2="368" y2="180" stroke="${INK}" stroke-dasharray="4 3"/>${tekst(278,184,'× 1',{fs:11,a:'end'})}${tekst(325,266,'× '+String(r.zeepNodig).replace('.',','),{fs:15,fw:700})}`:''}
+   ${b.geschud?tekst(80,140,`schuim: ${schuimWoord(r.schuim)}`,{fs:13})+tekst(80,160,`vlokjes: ${vl>14?'veel':vl>5?'een paar':'bijna geen'}`,{fs:13}):''}</svg>`;
+}
+/* --- 6. ontsmetten --- */
+function sOntsmetten(b){
+  const m=b.methode;const hand=`<path d="M120 270v-90q-30-40-38-80q-4-14 8-16q12-2 18 12l18 46v-110q0-14 13-14t13 14v100v-118q0-14 13-14t13 14v118v-104q0-14 13-14t13 14v104v-80q0-14 13-14t13 14v120q0 50-30 84v30z" fill="#f6d7bf" stroke="${INK}" stroke-width="2.5"/>`;
+  const plekken=PT.slice(0,30).map(([a,c])=>[150+a*110,180+c*75]);
+  const huid=plekken.slice(0,8),bact=plekken.slice(8,15),vir=plekken.slice(15,21);
+  const dood=m==='alcohol'||m==='verhitten';
+  const tekenHuid=huid.map(([x,y])=>`<rect x="${x-5}" y="${y-2.5}" width="10" height="5" rx="2.5" fill="${dood?'#b8bcc4':'#4caf50'}" stroke="#1d211c" stroke-width=".8"/>`).join('');
+  const weg=k=>m==='zeep'?true:m==='water'?k%2===0:false;
+  const tekenBact=bact.map(([x,y],k)=>weg(k)?'':`<rect x="${x-7}" y="${y-3}" width="14" height="6" rx="3" fill="${dood?'#b8bcc4':'#8a4cc4'}" stroke="#1d211c" stroke-width=".8"/>`).join('');
+  const tekenVir=vir.map(([x,y],k)=>m==='zeep'?`<path d="M${x-6} ${y}l4 -3M${x+2} ${y+4}l5 2M${x} ${y-6}l2 -4" stroke="#e0453a" stroke-width="2"/>`:(m==='water'&&k%2===0)?'':`<g><circle cx="${x}" cy="${y}" r="5" fill="${dood?'#b8bcc4':'#e0453a'}" stroke="#1d211c" stroke-width=".8"/>${[0,1,2,3,4,5].map(i=>{const a=i/6*6.283;return `<path d="M${(x+Math.cos(a)*5).toFixed(1)} ${(y+Math.sin(a)*5).toFixed(1)}l${(Math.cos(a)*3).toFixed(1)} ${(Math.sin(a)*3).toFixed(1)}" stroke="#1d211c" stroke-width="1"/>`;}).join('')}</g>`).join('');
+  const label={water:'alleen water',zeep:'water en zeep',alcohol:'alcohol',verhitten:'verhitten'}[m]||'voor het wassen';
+  if(m==='verhitten')return `<svg viewBox="0 0 400 300"><path d="M120 160l160 -60M120 172l160 -40" stroke="#8a93a2" stroke-width="7" stroke-linecap="round"/><path d="M200 250q-26-40 0-90q26 50 0 90z" fill="#f59e0b" stroke="#c2410c" stroke-width="2"/><path d="M200 250q-12-22 0-48q12 26 0 48z" fill="#fde68a"/>${tekst(200,40,'gereedschap verhitten: alles gaat dood',{fs:14,fw:700})}</svg>`;
+  return `<svg viewBox="0 0 400 300">${hand}${tekenHuid}${tekenBact}${tekenVir}
+   ${tekst(16,26,label,{fs:15,fw:700,a:'start'})}
+   <g font-size="12"><rect x="292" y="40" width="10" height="5" rx="2.5" fill="#4caf50" stroke="#1d211c" stroke-width=".8"/>${tekst(306,46,'huidbacterie',{fs:12,a:'start'})}
+   <rect x="290" y="58" width="14" height="6" rx="3" fill="#8a4cc4" stroke="#1d211c" stroke-width=".8"/>${tekst(306,65,'ziekteverwekker',{fs:12,a:'start'})}
+   <circle cx="297" cy="80" r="5" fill="#e0453a" stroke="#1d211c" stroke-width=".8"/>${tekst(306,84,'virus',{fs:12,a:'start'})}
+   ${dood?`<circle cx="297" cy="99" r="5" fill="#b8bcc4" stroke="#1d211c" stroke-width=".8"/>${tekst(306,103,'gedood',{fs:12,a:'start'})}`:''}</g></svg>`;
+}
+/* --- 7. cosmetica --- */
+const VORM={creme:'pot',reiniging:'pot',zonnebrand:'fles',shampoo:'fles',tandpasta:'tube'};
+function verpakking(p,x,y,s=1){const v=VORM[p.id];
+  const kleur={creme:'#fdf4e3',reiniging:'#e8f4f8',zonnebrand:'#fff3c4',shampoo:'#dbeafe',tandpasta:'#ffffff'}[p.id];
+  const g=v==='pot'?`<rect x="-40" y="-24" width="80" height="14" rx="4" fill="#cfd6df" stroke="${INK}" stroke-width="2"/><rect x="-44" y="-10" width="88" height="50" rx="10" fill="${kleur}" stroke="${INK}" stroke-width="2"/>`
+    :v==='fles'?`<rect x="-10" y="-60" width="20" height="16" fill="#cfd6df" stroke="${INK}" stroke-width="2"/><rect x="-30" y="-44" width="60" height="96" rx="14" fill="${kleur}" stroke="${INK}" stroke-width="2"/>`
+    :`<path d="M-50 -14h86l14 14l-14 14h-86z" fill="${kleur}" stroke="${INK}" stroke-width="2"/><rect x="50" y="-7" width="14" height="14" fill="#cfd6df" stroke="${INK}" stroke-width="2"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;}
+function sCosmetica(b){
+  if(!b.p)return `<svg viewBox="0 0 400 300">${['creme','shampoo','tandpasta'].map((id,i)=>verpakking(K.product(id),80+i*120,140)+tekst(80+i*120,230,K.product(id).naam)).join('')}${tekst(200,40,'cosmetische middelen',{fs:15,fw:700})}</svg>`;
+  const p=K.product(b.p),emul=p.soort==='emulsie';
+  const etiket=b.etiket?`<rect x="190" y="50" width="196" height="${60+p.extra.length*18}" rx="8" fill="#fff" stroke="${LIJN}" stroke-width="1.5"/>${tekst(288,72,'ingrediënten',{fs:13,fw:700})}
+     ${p.hoofd.split(/, | en /).map((x,i)=>tekst(204,94+i*18,'• '+x,{fs:13,fw:700,a:'start'})).join('')}
+     ${p.extra.map((x,i)=>tekst(204,94+(p.hoofd.split(/, | en /).length+i)*18,'• '+x,{fs:13,a:'start'})).join('')}`
+    :`<rect x="190" y="50" width="196" height="120" rx="8" fill="#fff" stroke="${LIJN}" stroke-width="1.5" stroke-dasharray="5 4"/>${tekst(288,115,'etiket: ?',{fs:14,c:'#5b6578'})}`;
+  const zoom=emul&&b.etiket?`<circle cx="120" cy="230" r="52" fill="#eaf4fb" stroke="${INK}" stroke-width="2"/>${micel(108,218,12,9)}${micel(140,246,9,8)}${micel(100,252,7,7)}${tekst(120,296,'ingezoomd: druppeltjes vet',{fs:12})}`:'';
+  return `<svg viewBox="0 0 400 300">${verpakking(p,100,emul&&b.etiket?110:150,1.15)}${tekst(100,emul&&b.etiket?40:240,p.naam,{fs:15,fw:700})}${etiket}${zoom}</svg>`;
+}
+/* --- 8. PLUS: polair en apolair --- */
+function watermol(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="9" fill="#ef6a6a" stroke="#1d211c" stroke-width="1"/><circle cx="9" cy="7" r="5" fill="#fff" stroke="#1d211c" stroke-width="1"/><circle cx="-9" cy="7" r="5" fill="#fff" stroke="#1d211c" stroke-width="1"/></g>`;}
+function keten(x,y,n=10){let s='';for(let i=0;i<n;i++)s+=`<circle cx="${x+i*11}" cy="${y}" r="6" fill="#4a4a4a" stroke="#1d211c" stroke-width="1"/>`;return s;}
+function sPolair(b,t){
+  const w=Math.sin(t*1.2)*2;
+  if(b.fase==='water')return `<svg viewBox="0 0 400 300">${watermol(110,150,3)}
+    ${tekst(110,82,'iets meer −',{fs:15,fw:700,c:'#b3261e'})}${tekst(110,232,'iets meer +',{fs:15,fw:700,c:'#1d4fd8'})}
+    ${[[250,110],[300,140],[260,180],[320,200],[280,240],[340,95]].map(([x,y],i)=>watermol(x+w*(i%2?1:-1),y,1.3)).join('')}
+    ${tekst(290,270,'+ en − trekken elkaar aan',{fs:13})}${tekst(110,280,'water is polair',{fs:15,fw:700})}</svg>`;
+  if(b.fase==='vet')return `<svg viewBox="0 0 400 300">${[60,95,130].map((y,i)=>keten(40+w*i,y,11)).join('')}${tekst(100,170,'vet: lange ketens, niet polair',{fs:13})}
+    <rect x="230" y="60" width="150" height="190" rx="10" fill="#eaf4fb" stroke="${LIJN}"/><rect x="230" y="60" width="150" height="50" fill="#f2d36b" opacity=".8"/>
+    ${PT.slice(0,14).map(([a,c])=>watermol(244+a*122,124+c*112,.8)).join('')}${tekst(305,272,'vet en water mengen niet',{fs:13})}</svg>`;
+  if(b.fase==='zeep')return `<svg viewBox="0 0 400 300">${keten(70,120,14)}<circle cx="232" cy="120" r="10" fill="#e0453a" stroke="#1d211c" stroke-width="1.5"/>
+    ${tekst(140,96,'hydrofoob (waterafstotend)',{fs:13,fw:700})}${tekst(232,152,'hydrofiel',{fs:13,fw:700})}${tekst(232,168,'(houdt van water)',{fs:12})}
+    <path d="M70 230h150" stroke="#1d211c" stroke-width="7" stroke-linecap="round"/><circle cx="230" cy="230" r="11" fill="#e0453a" stroke="#1d211c" stroke-width="1.5"/>${tekst(150,270,'zo staat het in je boek: staart en kop',{fs:13})}</svg>`;
+  return `<svg viewBox="0 0 400 300"><rect x="10" y="20" width="380" height="260" rx="14" fill="#eaf4fb"/>${micel(200+w,160,52,22,30)}
+    ${PT.slice(20,40).map(([a,c])=>{const x=24+a*352,y=34+c*232;return Math.hypot(x-200,y-150)<95?'':watermol(x,y,.8);}).join('')}
+    <path d="M200 62v34" stroke="${INK}" stroke-width="1.5"/>${tekst(200,56,'vetdruppel',{fs:14,fw:700})}${tekst(200,272,'staarten in het vet, koppen in het water',{fs:13})}</svg>`;
+}
+const SCENES={functies:sFuncties,afwas:sAfwas,indampen:sIndampen,zeep:sZeep,hardheid:sHardheid,ontsmetten:sOntsmetten,cosmetica:sCosmetica,polair:sPolair};
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const params=new URLSearchParams(location.search);
+let TAB=['oefen','vrij','uitleg'].includes(params.get('tab'))?params.get('tab'):'vrij';
+function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
+document.querySelectorAll('nav.tabs button').forEach((b,i,all)=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=all[(i+d+all.length)%all.length];n.focus();kiesTab(n.dataset.tab);}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
+  zetBeeld({scene:'functies'});caption('water · zeep · verzorging','Kies een onderdeel.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Concentratie in g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>, zuren en basen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab</a>. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
+function stapHTML(s,k){
+  const klaar=k<Q.stap,actief=k===Q.stap;let inv='';
+  if(s.type==='keuze')inv=`<div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  else inv=`<form class="inrow" data-f="${k}"><label class="small" for="in${k}" style="width:100%">Antwoord${s.eenheid?` in ${esc(s.eenheid)}`:''}</label>
+    <input id="in${k}" inputmode="decimal" autocomplete="off" ${!actief?'disabled':''} value="${klaar?esc(K.komma(s.goed,s.goed%1?1:0)):''}"><button class="btn" ${!actief?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}${inv}<div class="fb" id="fb${k}" aria-live="polite"></div></section>`;
+}
+function renderVraag(){
+  const L=K.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.4vw,1.7rem)">${esc(Q.big)}</div></div>
+    ${Q.st.slice(0,Q.stap+1).map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,o=+b.dataset.o,s=Q.st[k];
+    if(o===s.goed){b.classList.add('ok');stapGoed(k);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fb?.[o]||'Kijk nog eens naar de hint.')} Kies een ander antwoord.`;if(R.support!=='full'){const h=b.closest('.step').querySelector('[data-hint]');if(h)h.click();}}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const k=+f.dataset.f,s=Q.st[k],r=K.controleerGetal(s,$('#in'+k).value),fb=$('#fb'+k);
+    if(r.leeg){fb.className='fb hint';fb.textContent=r.msg;return;}
+    if(!r.ok){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(r.msg)}`;return;}
+    stapGoed(k);}));
+  const act=$('#left').querySelector('.choice:not(:disabled), form[data-f] input:not(:disabled)');if(act&&Q.focus)act.focus();
+}
+function stapGoed(k){
+  const s=Q.st[k];wijzig(s.na);Q.stap=k+1;Q.focus=true;
+  if(Q.stap<Q.st.length){renderVraag();const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(s.uitleg||'')}`;return;}
+  const schoon=!Q.fout,last=Q.st.at(-1),ant=last.type==='keuze'?last.opties[last.goed]:K.komma(last.goed,last.goed%1?1:0)+' '+last.eenheid;
+  R.res.push({ok:schoon,t:`${Q.tag}: ${ant}`});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(s.uitleg||'')}`;
+  caption(esc(ant),'Kijk naar het beeld: zo ziet het eruit.');
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();
+}
+
+/* =====================================================================
+   VRIJ PROBEREN — zes proefjes
+   ===================================================================== */
+const PROEVEN=[
+  {id:'afwas',n:'Afwassen: wat krijg je schoon?'},{id:'indampen',n:'Indampen: wat zit er in het water?'},{id:'zeep',n:'Olie, water en zeep'},
+  {id:'hardheid',n:'De schudtest: hard of zacht water'},{id:'ontsmetten',n:'Handen wassen en ontsmetten'},{id:'cosmetica',n:'Etiketten lezen: crème, shampoo, tandpasta'}];
+let V=Object.assign({i:0,warm:true,zeep:false,sel:'zeewater',dh:14,methode:null,p:'creme'},lees('vrij',{}));if(!PROEVEN[V.i])V.i=0;
+function startVrij(){const id=PROEVEN[V.i].id;
+  const b={afwas:{scene:'afwas',vuil:'alle',warm:V.warm,zeep:V.zeep,gespoeld:false},indampen:{scene:'indampen',sel:V.sel,ingedampt:false},zeep:{scene:'zeep',zeep:false},
+    hardheid:{scene:'hardheid',dh:V.dh,geschud:false},ontsmetten:{scene:'ontsmetten',methode:null},cosmetica:{scene:'cosmetica',p:V.p,etiket:true}}[id];
+  zetBeeld(b);caption(esc(PROEVEN[V.i].n),'Doe de proef en kijk naar het beeld.');}
+function renderVrij(){
+  const P=PROEVEN[V.i];
+  const ctl={
+   afwas:`<p>Op het bord zitten <b>zout</b>, <b>zand</b> en <b>vet</b>. Kies koud of warm water, met of zonder zeep. Spoel dan af.</p>
+     <div class="ctrl"><span class="seg" role="group" aria-label="Watertemperatuur"><button type="button" data-w="0" aria-pressed="${!V.warm}">koud water</button><button type="button" data-w="1" aria-pressed="${V.warm}">warm water</button></span>
+     <button type="button" class="chipbtn" id="vzeep" aria-pressed="${V.zeep}">met zeep</button></div>
+     <div class="actions"><button type="button" class="btn" id="vgo">Spoel af</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
+   indampen:`<p>Kies een soort water. Damp het in: het water verdampt, wat erin was opgelost blijft achter.</p>
+     <div class="ctrl"><label class="small">Soort water<br><select id="vsel">${K.SOORTEN.map(s=>`<option value="${s.id}" ${s.id===V.sel?'selected':''}>${esc(s.naam)}</option>`).join('')}</select></label></div>
+     <div class="actions"><button type="button" class="btn" id="vgo">Damp in</button><button type="button" class="btn sec" id="valle">Damp alles in</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
+   zeep:`<p>In het bekerglas drijft olie op water. Rechts zie je de deeltjes. Doe er zeep bij en schud.</p>
+     <div class="actions"><button type="button" class="btn" id="vgo">Zeep erbij en schudden</button><button type="button" class="btn sec" id="vmol">Bekijk één zeepmolecuul</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
+   hardheid:`<p>Kies hoe hard het kraanwater is. Doe er een paar druppels zeep bij en schud.</p>
+     <div class="sliders"><label>hardheid: <b id="vdhl"></b><input type="range" id="vdh" min="0" max="20" step="1" value="${V.dh}"></label></div>
+     <div class="actions"><button type="button" class="btn" id="vgo">Zeep erbij en schudden</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
+   ontsmetten:`<p>Op je hand zitten huidbacteriën, maar ook ziekteverwekkers en virussen. Kies een manier.</p>
+     <div class="ctrl"><span class="seg" role="group" aria-label="Manier">${[['water','alleen water'],['zeep','water en zeep'],['alcohol','alcohol'],['verhitten','verhitten (gereedschap)']].map(([v,t])=>`<button type="button" data-m="${v}" aria-pressed="${B.methode===v}">${t}</button>`).join('')}</span></div>
+     <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
+   cosmetica:`<p>Kies een product en lees het etiket. Vetgedrukt zijn de hoofdbestanddelen.</p>
+     <div class="ctrl"><label class="small">Product<br><select id="vp">${K.PRODUCTEN.map(p=>`<option value="${p.id}" ${p.id===V.p?'selected':''}>${esc(p.naam)}</option>`).join('')}</select></label></div>`}[P.id];
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een proefje. Voorspel eerst wat er gebeurt, doe dan de proef en kijk naar het beeld.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een proefje en doe het.</p>
+    <div class="pick"><div class="picklabel">Kies een proefje <span>(${PROEVEN.length} proefjes)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig proefje">←</button>
+        <select id="vkies" aria-label="Proefje">${PROEVEN.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgend proefje">→</button></div></div>
+    ${ctl}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
+  const kies=i=>{V.i=i;bewaar('vrij',V);startVrij();renderVrij();};
+  $('#vkies').onchange=e=>kies(+e.target.value);
+  $('#vvor').onclick=()=>kies((V.i-1+PROEVEN.length)%PROEVEN.length);$('#vvol').onclick=()=>kies((V.i+1)%PROEVEN.length);
+  $('#vreset')?.addEventListener('click',()=>{startVrij();renderVrij();});
+  const fb=(t,k='info')=>{const f=$('#vfb');f.className='fb '+k;f.innerHTML=t;};
+  if(P.id==='afwas'){
+    document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{V.warm=b.dataset.w==='1';bewaar('vrij',V);startVrij();renderVrij();});
+    $('#vzeep').onclick=()=>{V.zeep=!V.zeep;bewaar('vrij',V);startVrij();renderVrij();};
+    $('#vgo').onclick=()=>{wijzig({gespoeld:true});
+      fb(`<b>Zand</b> spoelt weg: water is een spoelmiddel. <b>Zout</b> ${V.warm?'lost op':'lost in koud water langzamer op: er blijft nog wat over'}: water is een oplosmiddel. <b>Vet</b> ${V.zeep?'is weg: de zeep maakt er kleine druppeltjes van die in het water zweven.':'blijft zitten: vet lost niet op in water. Probeer het met zeep.'}`);};
+  }
+  if(P.id==='indampen'){
+    $('#vsel').onchange=e=>{V.sel=e.target.value;bewaar('vrij',V);startVrij();};
+    $('#vgo').onclick=()=>{wijzig({ingedampt:true,alle:false});const s=K.soortWater(V.sel);fb(`<b>${groot(s.naam)}:</b> er blijft ${esc(s.residu)} over. Er zat in: ${esc(s.bevat)}. ${s.zuiver?'Het is een zuivere stof.':'Het is een mengsel.'}`);};
+    $('#valle').onclick=()=>{wijzig({ingedampt:true,alle:true,sel:null});fb('Alleen <b>gedestilleerd water</b> laat niets achter: dat is zuiver water. <b>Zeewater</b> laat het meeste over: veel zout.');};
+  }
+  if(P.id==='zeep'){
+    $('#vgo').onclick=()=>{wijzig({zeep:true,molecuul:false});fb('Er ontstaat een <b>emulsie</b>: kleine druppeltjes olie zweven in het water. Om elk druppeltje zitten zeepmoleculen: de <b>staart</b> in de olie, de <b>kop</b> in het water. Zeep is een <b>emulgator</b>.');};
+    $('#vmol').onclick=()=>{wijzig({molecuul:true});fb('Een zeepmolecuul heeft een <b>kop</b> die goed oplost in water en een <b>staart</b> die goed oplost in vet.');};
+  }
+  if(P.id==='hardheid'){
+    const lab=()=>{$('#vdhl').textContent=`${V.dh} °DH (${K.CATEGORIE(V.dh)})`;};lab();
+    $('#vdh').oninput=e=>{V.dh=+e.target.value;bewaar('vrij',V);lab();zetBeeld({scene:'hardheid',dh:V.dh,geschud:false});fb('');};
+    $('#vgo').onclick=()=>{wijzig({geschud:true});const r=K.schudtest(V.dh);
+      fb(V.dh>=12?`<b>Hard water:</b> ${schuimWoord(r.schuim)} schuim en witte vlokjes. Dat is <b>kalkzeep</b>. Je hebt ongeveer ${String(r.zeepNodig).replace('.',',')} keer zoveel zeep nodig, en je was kan grauw worden.`:V.dh>=8?'<b>Gemiddeld hard water:</b> redelijk wat schuim en een paar vlokjes kalkzeep.':'<b>Zacht water:</b> veel schuim en bijna geen kalkzeep. Je hebt weinig zeep nodig.');};
+  }
+  if(P.id==='ontsmetten'){
+    document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{wijzig({methode:b.dataset.m});document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      fb({water:'<b>Alleen water</b> spoelt een deel weg. Veel ziekteverwekkers blijven zitten.',zeep:'<b>Water en zeep</b> halen de ziekteverwekkers weg. Sommige virussen gaan zelfs kapot. De huidbacteriën blijven: die beschermen je huid. Handen wassen is de beste manier om ziektes te voorkomen.',
+        alcohol:'<b>Alcohol</b> doodt alle micro-organismen, ook je huidbacteriën. Dat is desinfecteren, bijvoorbeeld in een ziekenhuis of lab.',verhitten:'<b>Verhitten</b> doodt alles. Zo maak je gereedschap, zoals een pincet, helemaal schoon.'}[b.dataset.m]);});
+  }
+  if(P.id==='cosmetica'){
+    const toon=()=>{const p=K.product(V.p);fb(`<b>${groot(p.naam)}</b>: hoofdbestanddelen ${esc(p.hoofd)}. ${p.soort==='emulsie'?'Het is een emulsie: de emulgator houdt water en vet bij elkaar.':''} ${p.id==='tandpasta'?'Het schuurmiddel poetst, fluoride maakt je glazuur sterker.':p.id==='shampoo'?'Keukenzout maakt de shampoo dikker; de zeep haalt vuil en talg weg.':p.id==='zonnebrand'?'Het uv-filter neemt uv-straling op of weerkaatst die.':p.id==='creme'?'Een vette crème herstelt het laagje talg op je huid.':'Een minder vette crème haalt vet en vuil weg, maar droogt je huid minder uit dan zeep.'}`);};
+    $('#vp').onchange=e=>{V.p=e.target.value;bewaar('vrij',V);startVrij();toon();};toon();
+  }
+}
+
+/* =====================================================================
+   UITLEG — stap voor stap (met PLUS-stappen over polair en apolair)
+   ===================================================================== */
+const WALK=[
+  {t:'1. Waarvoor gebruik je water?',p:'Water heeft verschillende functies: <b>drinkwater</b>, <b>oplosmiddel</b> (er lost iets in op), <b>spoelmiddel</b> (het spoelt iets weg) en voor het <b>bereiden van voedsel</b>.',b:{scene:'functies',fx:'oplosmiddel'},f:'drinken · oplossen · spoelen · koken'},
+  {t:'2. Schoonmaken met water',p:'Zout en suiker lossen op in water; in warm water gaat dat beter. Zand lost niet op, maar spoelt weg. <b>Vet</b> lost niet op en spoelt niet weg: daarvoor heb je zeep nodig.',b:{scene:'afwas',vuil:'alle',warm:true,zeep:false,gespoeld:true},f:'vet blijft zitten'},
+  {t:'3. Vijf soorten water',p:'<b>Oppervlaktewater</b> zie je: zee, rivieren, sloten. <b>Grondwater</b> zit in de bodem. <b>Drinkwater</b> komt uit de kraan. <b>Zeewater</b> is zout. <b>Gedestilleerd water</b> is zuiver water.',b:{scene:'indampen',sel:null,ingedampt:false},f:'vijf soorten water'},
+  {t:'4. Indampen laat zien wat erin zit',p:'Damp je water in, dan blijft achter wat erin was opgelost. Alleen gedestilleerd water laat niets achter. Alle andere soorten zijn <b>mengsels</b>.',b:{scene:'indampen',sel:null,ingedampt:true,alle:true},f:'zuiver water: niets over'},
+  {t:'5. Het zeepmolecuul',p:'Een zeepmolecuul heeft een <b>kop</b> en een <b>staart</b>. De kop lost goed op in water. De staart lost goed op in vet.',b:{scene:'zeep',molecuul:true},f:'kop → water · staart → vet'},
+  {t:'6. Zeep is een emulgator',p:'Zeep zorgt dat water en vet toch mengen. De staarten steken in een oliedruppeltje, de koppen in het water. Zo zweven de druppeltjes: een <b>emulsie</b>.',b:{scene:'zeep',zeep:true},f:'olie + water + zeep → emulsie'},
+  {t:'7. PLUS · Waarom mengen water en vet niet?',plus:1,p:'Een watermolecuul is <b>polair</b>: de O-kant is iets negatief, de H-kanten iets positief. Daardoor trekken watermoleculen elkaar sterk aan.',b:{scene:'polair',fase:'water'},f:'water is polair'},
+  {t:'8. PLUS · Vet is niet polair',plus:1,p:'Vet en olie bestaan uit <b>lange ketens</b>. Die zijn niet polair. Niet-polair mengt goed met niet-polair, maar niet met polair water.',b:{scene:'polair',fase:'vet'},f:'polair en apolair mengen niet'},
+  {t:'9. PLUS · Zeep: hydrofoob en hydrofiel',plus:1,p:'Zeep heeft een lange keten met aan het eind een <b>polaire kop</b>. De keten is <b>hydrofoob</b> (waterafstotend), de kop <b>hydrofiel</b>. Zo mengt zeep met vet én met water. Om een vetdruppel ontstaat een bolletje: een <b>micel</b>.',b:{scene:'polair',fase:'micel'},f:'staarten in het vet, koppen in het water'},
+  {t:'10. Ontsmetten',p:'Bij <b>ontsmetten</b> maak je ziekteverwekkers onschadelijk. Handen wassen met zeep helpt het best. Alles doden doe je met alcohol, jodium of verhitten.',b:{scene:'ontsmetten',methode:'zeep'},f:'zeep: ziekteverwekkers weg, huidbacteriën blijven'},
+  {t:'11. Hard en zacht water',p:'Water met veel opgeloste kalk is <b>hard</b>. Zeep vormt daarin <b>kalkzeep</b>: een witte stof. Je was wordt grauw en je hebt meer zeep nodig.',b:{scene:'hardheid',dh:17,geschud:true},f:'veel kalk → kalkzeep'},
+  {t:'12. Cosmetica: crème',p:'Een <b>crème</b> is een emulsie van water, een vette stof en een emulgator. Een vette crème verzorgt, een minder vette crème reinigt.',b:{scene:'cosmetica',p:'creme',etiket:true},f:'water + vet + emulgator'},
+  {t:'13. Shampoo en tandpasta',p:'<b>Shampoo</b>: water, zeep en keukenzout (maakt hem dikker). <b>Tandpasta</b>: zeep en een schuurmiddel, vaak met fluoride voor sterk glazuur.',b:{scene:'cosmetica',p:'tandpasta',etiket:true},f:'zeep + schuurmiddel + fluoride'},
+];
+let W=0,speel=null;
+function gaWalk(i,stil){clearTimeout(speel);W=Math.max(0,Math.min(i,WALK.length-1));const w=WALK[W];zetBeeld(w.b);caption(w.f,w.t);if(!stil)renderUitleg();}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t.replace(' PLUS ·',''))}${w.plus?'<span class="plus">PLUS</span>':''}</h3><p>${w.p}</p>${w.plus?'<p class="small">PLUS: dit gaat verder dan de toets van 3TL. Handig als je wilt snappen <i>waarom</i>.</p>':''}</div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card uitleg"><h2>Water</h2>
+    <p><b>Functies:</b> drinkwater · oplosmiddel · spoelmiddel · bereiden van voedsel.</p>
+    <div class="tscroll"><table><thead><tr><th>soort water</th><th>wat is het?</th><th>wat zit erin?</th></tr></thead><tbody>${K.SOORTEN.map(s=>`<tr><td><b>${esc(s.naam)}</b></td><td>${esc(s.kort)}</td><td>${esc(s.bevat)}</td></tr>`).join('')}</tbody></table>
+    <figure class="foto"><img src="../../img/proefopstellingen/lijntekeningen/indampen-lijntekening.webp" alt="Tekening van indampen: een indampschaaltje boven een brander." width="1280" height="640" loading="lazy"><figcaption>Indampen: het water verdampt, de opgeloste stoffen blijven achter.</figcaption></figure></section>
+  <section class="card uitleg"><div class="kop"><h2>Zeep</h2><details class="info"><summary aria-label="Meer over zeep"><span aria-hidden="true">?</span></summary><div><p>Water is polair, vet niet. Zeep heeft een hydrofobe staart en een hydrofiele kop. Zie de PLUS-stappen in Stap voor stap.</p></div></details></div>
+    <p>Een zeepmolecuul: de <b>kop</b> lost op in water, de <b>staart</b> in vet. Zeep is een <b>emulgator</b>: water en vet vormen samen een <b>emulsie</b>.</p>
+    <p><b>Natuurlijke zeep</b> maak je van plantaardige of dierlijke oliën en vetten (groene zeep, handzeep). <b>Synthetische zeep</b> (afwasmiddel, waspoeder, shampoo) maak je van aardolieproducten.</p>
+    <figure class="foto"><img src="../../img/mengsels/vergelijkingen/emulsie-vergelijking.webp" alt="Links een troebele emulsie, rechts een ontmengd mengsel van olie en water." width="1280" height="853" loading="lazy"><figcaption>Links een emulsie, rechts olie en water die weer ontmengd zijn.</figcaption></figure></section>
+  <section class="card uitleg"><h2>Ontsmetten</h2><p>Ziekteverwekkers (bacteriën, virussen) onschadelijk maken. Handen wassen met zeep · alcohol of jodium · verhitten (gereedschap). Je huidbacteriën zijn nuttig: die beschermen je huid.</p></section>
+  <section class="card uitleg"><h2>Hard en zacht water</h2><p><b>Hard water</b>: veel opgeloste kalk. <b>Zacht water</b>: weinig kalk. In hard water vormt (natuurlijke) zeep <b>kalkzeep</b>, een witte stof. Nadelen: je kleding wordt grauw en je hebt meer zeep nodig. Ook krijg je meer kalkaanslag.</p></section>
+  <section class="card uitleg"><h2>Cosmetica</h2><p>Middelen om je lichaam te wassen, reinigen, verzorgen en verfraaien, zoals handzeep, haargel, mascara, zonnebrandcrème, bodylotion, mondspoelmiddel en deodorant.</p>
+    <div class="tscroll"><table><thead><tr><th>product</th><th>hoofdbestanddelen</th><th>verder vaak</th></tr></thead><tbody>${K.PRODUCTEN.map(p=>`<tr><td><b>${esc(p.naam)}</b></td><td>${esc(p.hoofd)}</td><td>${esc(p.extra.join(', '))}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Talg (huidvet) zorgt dat je huid niet uitdroogt. Fluoride maakt je tandglazuur sterker tegen zuren. Het uv-filter in zonnebrandcrème neemt uv-straling op of weerkaatst die.</p></section>`;
+  const ga=i=>gaWalk(i);
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{ga(W+1);door();},minderBeweging()?2500:5000);}};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)gaWalk(W+1);if(e.key==='ArrowLeft'&&W>0)gaWalk(W-1);});
+
+/* ---------- start: Vrij proberen (afspraak JT, 31-10-2026), tenzij de link iets anders kiest ---------- */
+kiesTab(TAB);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -64,7 +64,7 @@ const rekenMC=['b05','m03','r02','k01'];
 const vragen=spec.map(([id,ld,type,p,moeilijkheid,rtti,jaren])=>({id:'kr-'+id,ld,type,p,moeilijkheid,rtti,jaren,niv:['vmbo-gt'],generatorVersie:1,q:'Krachten: '+id,
  reken:type!=='mc'||rekenMC.includes(id),vaard:(['kracht-pijl','kracht-punt'].includes(type)||id==='r03')?'bron':type==='mc'?'kennen':'rekenen',ftag:ld,
  genereer:seed=>K.maak(id,seed),valideer:K.controleer}));
-TOETSLAB.add({id:'krachten',vak:'natuurkunde',titel:'Krachten, werktuigen en druk',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,
+TOETSLAB.add({id:'krachten',vak:'natuurkunde',titel:'Krachten, werktuigen en druk',jaren:[2,3,4],niveaus:['vmbo-gt'],generatief:true,rekenminimum:true,
  omschrijving:'Herken en meet krachten. Teken krachtpijlen, stel krachten samen en reken met veren, hefbomen, takels en druk.',
  foutsoorten:{
   begrip:{t:'Krachtbegrip en krachtsoorten',tip:'Krachten veranderen vorm of beweging. Benoem steeds wie de kracht uitoefent en op welk voorwerp. Massa is in kg, kracht in N.'},

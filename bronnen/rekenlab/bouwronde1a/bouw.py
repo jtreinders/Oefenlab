@@ -10,7 +10,7 @@ FILES=['bouwronde1b/generators.mjs','getalbegrip/getalnamen.mjs','getalbegrip/rk
 FILES += [str(p.relative_to(SOURCE)) for folder in ('bouwronde2a','bouwronde2b') for p in sorted((SOURCE/folder).glob('*.mjs')) if p.name not in ('index.mjs','voorbeelden.mjs')]
 FILES += ['bouwronde2a/index.mjs']
 FILES += ['bouwronde4a/'+name for name in ('runtime.mjs','rk-v-001.mjs','rk-v-002.mjs','rk-v-003.mjs','rk-v-004.mjs')]
-FILES += ['bouwronde4b/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-v-005.mjs','rk-v-007.mjs')]
+FILES += ['bouwronde4b/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-v-005.mjs','rk-v-007.mjs','rk-v-008.mjs')]
 FILES += ['bouwronde4c/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','procenttaken.mjs','rk-v-009.mjs','rk-v-010.mjs','rk-v-011.mjs','rk-v-012.mjs','rk-v-013.mjs')]
 FILES += ['bouwronde4d/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-v-014.mjs','rk-v-015.mjs','rk-v-016.mjs','rk-v-017.mjs','rk-v-018.mjs')]
 FILES += ['bouwronde4e/'+name for name in ('runtime.mjs','gemeenschappelijk.mjs','rk-m-003.mjs','rk-m-004.mjs','rk-m-005.mjs','rk-m-006.mjs','rk-m-007.mjs','rk-m-021.mjs','rk-v-024.mjs','rk-v-025.mjs')]
@@ -20,10 +20,26 @@ FILES += ['bouwronde4j/'+name for name in ('index.mjs','contract.mjs')]
 FILES += ['integratie4l/runtime.mjs']
 FILES += ['bouwronde4m/index.mjs','integratie4m/runtime.mjs']
 FILES += ['integratie4n/runtime.mjs','bouwronde4n/rk-g-024.mjs','bouwronde4n/rk-g-054.mjs']
+FILES += ['integratie4o/runtime.mjs','integratie4o/rk-g-025.mjs']
+FILES += ['bouwronde4p/'+name for name in ('geometrie.mjs','figuur.mjs','opgave.mjs','rk-m-011.mjs','rk-m-012.mjs','rk-m-026.mjs')]
+FILES += ['integratie4p/runtime.mjs','integratie4p/geometry-ui.mjs']
+FILES += ['bouwronde4q/'+name for name in (
+ 'gegevens.mjs','index.mjs','invoer.mjs','onderdelen.css','onderdelen.mjs',
+ 'rk-b-003.mjs','rk-b-020.mjs','rk-b-021.mjs','rk-b-026.mjs'
+)]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde4n/','integratie4n/')):
+  if name.startswith('bouwronde4q/'):
+   dest=TARGET.parent/'gegevens4q'/Path(name).name
+   text=text.replace("'../../../site/wiskunde/rekenlab/","'../")
+  elif name.startswith(('bouwronde4p/','integratie4p/')):
+   dest=TARGET.parent/'meetkunde4p'/Path(name).name
+   text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde4p/","'./")
+  elif name.startswith('integratie4o/'):
+   dest=TARGET.parent/'breuken4o'/Path(name).name
+   text=text.replace("'../../../site/wiskunde/rekenlab/","'../").replace("'../bouwronde4b/","'../verhoudingen4b/").replace("'../bouwronde2a/","'../kommagetallen/bouwronde2a/")
+  elif name.startswith(('bouwronde4n/','integratie4n/')):
    dest=TARGET.parent/'breuken4n'/Path(name).name
    text=text.replace("'../bouwronde4n/","'./")
   elif name.startswith(('bouwronde4m/','integratie4m/')):
@@ -59,7 +75,8 @@ def build(check=False):
    dest=TARGET/'generators.mjs';text=text.replace("'../getalbegrip/","'./getalbegrip/").replace("'../optellen-aftrekken/","'./optellen-aftrekken/")
   else:
    dest=TARGET/name;text=text.replace("'../../../site/wiskunde/rekenlab/","'../../")
-  text='// Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.\n'+text
+  notice='Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.'
+  text=(f'/* {notice} */\n' if dest.suffix=='.css' else f'// {notice}\n')+text
   if check:
    if not dest.exists() or dest.read_text(encoding='utf-8')!=text:raise ValueError('Distributie wijkt af: '+str(dest))
   else:dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text,encoding='utf-8',newline='\n')

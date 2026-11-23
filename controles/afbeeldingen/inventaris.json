@@ -1931,6 +1931,56 @@
       "bronpakket": "indampen_fotos_oefenlab.zip",
       "sha256": "e7f50e5d53c1dbd41ac0d027601ab935ee30ca0037ce7ff1ab2dd1c81d1d3dcb",
       "webp_sha256": "008cc64aecf8ca1d8f9699de483f21888ccdf46848f67e5204042d1acb728f24"
+    },
+    {
+      "id": "concentratie-limonade",
+      "bestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede linksboven)",
+      "categorie": "meten",
+      "type": "vergelijking",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "concentratie-jt-20261120",
+      "sha256": "527887ae1b9ab6116415f8495d4275555b167ba98df29b15975af367ae88921f",
+      "webp_sha256": "224f68bd8a744b8dffbcdc70e9e1b52ef309a3e085fc03e6106d70b4695a0c80"
+    },
+    {
+      "id": "concentratie-suiker-thee-zwembad",
+      "bestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede rechtsboven)",
+      "categorie": "meten",
+      "type": "vergelijking",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "concentratie-jt-20261120",
+      "sha256": "c44c3809850364e71325b281e67640aa20a56baeae8eee323a599e26334951f1",
+      "webp_sha256": "e9a8de4eb2cbc29fe6802acabe03046d639ce3c44f4eed65919a7612eb42e49f"
+    },
+    {
+      "id": "concentratie-klas-lokaal-meterkast",
+      "bestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede linksonder)",
+      "categorie": "meten",
+      "type": "vergelijking",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "concentratie-jt-20261120",
+      "sha256": "b821c2724c61d30a654e12ca2891209401ad93570dffb078f89e030d1b732a5c",
+      "webp_sha256": "aacae9d7a44afec5ec649bd1cd38bf0468a959c6783e9546769a1bce8882de45"
+    },
+    {
+      "id": "concentratie-muis-olifant",
+      "bestand": "Vier_vergelijkingen__limonade_suiker_klas_en_dieren.png (uitsnede rechtsonder)",
+      "categorie": "meten",
+      "type": "vergelijking",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "concentratie-jt-20261120",
+      "sha256": "6687c38a114dc0116809ee1d4abe048ef9d77fa06913d73fb0620c0d3e5be5fe",
+      "webp_sha256": "2a7df5ee7fc7678463c7e6561982d2e673aefc421821831019a85981dc8a05e4"
+    },
+    {
+      "id": "concentratie-meterkast-leerlingen",
+      "bestand": "Zestien_leerlingen_in_de_meterkast-2.png",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "concentratie-jt-20261120",
+      "sha256": "68b87f575ffd33151215e34909fa2566263fb74596c927ddd07e6d032c35b220",
+      "webp_sha256": "ba8e462c7feb1dca4d337f8940a0c28573cec086d81e4735af7517fbe74b734a"
     }
   ],
   "identieke_bestanden": [],
