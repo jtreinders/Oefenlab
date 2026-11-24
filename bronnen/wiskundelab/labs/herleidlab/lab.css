@@ -1,0 +1,9 @@
+.h-titel{font-size:30px;font-weight:700;fill:var(--ink)}
+.h-regel{font-size:24px;fill:var(--ink)}
+.h-regel.laatst{font-weight:700;fill:var(--green)}
+.h-vak{stroke:var(--ink);stroke-width:2}
+.h-vak.v0{fill:var(--wash)}
+.h-vak.v1{fill:#fef3c7}
+.h-vak.v2{fill:#e9d5ff}
+.h-vaktxt{font-size:22px;font-weight:700;fill:var(--ink)}
+.h-kop{font-size:22px;font-weight:700;fill:var(--green)}
