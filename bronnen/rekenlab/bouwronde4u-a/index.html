@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenlab 4U · bronproef A</title>
+<meta name="description" content="Beoordeel de bewerkingsvolgorde, situaties, recepten en tabellen voor Rekenlab 4U.">
+<link rel="stylesheet" href="../../../site/gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../bouwronde4s-a/proef.css">
+<link rel="stylesheet" href="./proef.css">
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap">
+  <h1>Rekenlab 4U · bronproef A</h1>
+  <div class="bediening">
+    <label>Vaardigheid <select id="vaardigheid"></select></label>
+    <label>Tier <select id="tier"></select></label>
+    <label>Vorm <select id="vorm"></select></label>
+    <label>Seed <input id="seed" type="number" min="0" max="4294967295" value="1234"></label>
+    <button id="start" type="button">Nieuwe opgave</button>
+  </div>
+  <article class="ol-card" aria-labelledby="vraag">
+    <h2 id="vraag"></h2>
+    <div id="beeld"></div>
+    <form id="antwoord">
+      <div id="velden"></div>
+      <div class="bediening"><button type="submit">Controleer</button><button id="hint" type="button">Hint</button></div>
+    </form>
+    <div id="melding" role="status"></div>
+  </article>
+</main>
+<script type="module" src="./proef.mjs"></script>
+</body>
+</html>
