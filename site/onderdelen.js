@@ -304,6 +304,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Goniometrielab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
+    plaatje: "img/goniometrielab.jpg",
+    bestand: "wiskunde/goniometrielab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Pythagoraslab",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
