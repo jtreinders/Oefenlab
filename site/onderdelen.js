@@ -304,6 +304,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "wiskunde", onderwerp: "functies",
+    titel: "Lijnenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
+    plaatje: "img/lijnenlab.jpg",
+    bestand: "wiskunde/lijnenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
     titel: "Groeilab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
