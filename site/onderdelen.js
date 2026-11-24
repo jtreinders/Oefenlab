@@ -34,7 +34,8 @@ window.VAKKEN = [
     { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
     { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
     { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" },
-    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" }
+    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" },
+    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
@@ -300,6 +301,24 @@ window.ONDERDELEN = [
     tekst: "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
     plaatje: "img/parabolenlab.jpg",
     bestand: "wiskunde/parabolenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Goniometrielab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
+    plaatje: "img/goniometrielab.jpg",
+    bestand: "wiskunde/goniometrielab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Pythagoraslab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Herken de schuine zijde en bereken zijden met de stelling van Pythagoras. Controleer of een driehoek rechthoekig is en reken in het assenstelsel en in de ruimte.",
+    plaatje: "img/pythagoraslab.jpg",
+    bestand: "wiskunde/pythagoraslab.html"
   },
   {
     vak: "wiskunde", onderwerp: "procenten",

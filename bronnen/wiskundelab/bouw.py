@@ -6,6 +6,7 @@ Per lab staat in labs/<id>/:
   docent.html de inhoud van het blok "Voor de docent"
   lab.js      het object LAB en de vragen (gebruikt motor.js)
   lab.css     (mag ontbreken) extra opmaak voor dit lab
+  "delen" in meta.json: gedeelde stukken uit delen/<naam>.js en .css (bijv. driehoek)
 
 Gebruik:
   python3 bronnen/wiskundelab/bouw.py            alles bouwen
@@ -25,7 +26,10 @@ SITE = ROOT / 'site' / 'wiskunde'
 def bouw(lab_id: str) -> str:
     map_ = BRON / 'labs' / lab_id
     meta = json.loads((map_ / 'meta.json').read_text(encoding='utf-8'))
-    css = (map_ / 'lab.css').read_text(encoding='utf-8').strip() if (map_ / 'lab.css').exists() else ''
+    delen = meta.get('delen', [])
+    css = '\n'.join([(BRON / 'delen' / f'{d}.css').read_text(encoding='utf-8').strip() for d in delen if (BRON / 'delen' / f'{d}.css').exists()]
+                     + ([(map_ / 'lab.css').read_text(encoding='utf-8').strip()] if (map_ / 'lab.css').exists() else []))
+    js_delen = ''.join((BRON / 'delen' / f'{d}.js').read_text(encoding='utf-8') for d in delen)
     vervang = {
         '{{ID}}': lab_id,
         '{{TITEL}}': html.escape(meta['titel']),
@@ -35,7 +39,7 @@ def bouw(lab_id: str) -> str:
         '{{CSS}}': css,
         '{{DOCENT}}': (map_ / 'docent.html').read_text(encoding='utf-8').rstrip(),
         '{{MOTOR}}': (BRON / 'motor.js').read_text(encoding='utf-8').rstrip(),
-        '{{LAB}}': (map_ / 'lab.js').read_text(encoding='utf-8').rstrip(),
+        '{{LAB}}': (js_delen + (map_ / 'lab.js').read_text(encoding='utf-8')).rstrip(),
     }
     uit = (BRON / 'sjabloon.html').read_text(encoding='utf-8')
     for k, v in vervang.items():
