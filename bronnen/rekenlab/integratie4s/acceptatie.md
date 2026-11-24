@@ -43,6 +43,12 @@ sessies vast. De oude fixture en cohorten behouden hun eigen versies.
 De productieproef herhaalt beide browsers op 390 en 1280 px. De
 daadwerkelijk geslaagde CI op de integratiecommit bepaalt de vrijgave.
 
+Bij het selecteren van lange antwoordtekst kon WebKit de inhoud breder
+tekenen dan het scherm. Het scrollbereik kromp daardoor en Controleer viel
+buiten het bereik van de tik. Het label houdt de overlopende tekst binnen
+het veld en houdt ruimte voor de focusrand. De productieproef meet de
+paginabreedte ook na het invullen en tikt op de mobiele knop.
+
 De volgende acht prioriteiten staan in [#698](https://github.com/jtreinders/Oefenlab/issues/698).
 De leerlingproef en de registratie van praktijkbevindingen staan in
 [#699](https://github.com/jtreinders/Oefenlab/issues/699).
