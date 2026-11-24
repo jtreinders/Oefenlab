@@ -38,7 +38,17 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
    async function ready(){await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});}
-   async function load(p){if(pg.url()!==base+'/wiskunde/rekenlab/')await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});assert.deepEqual((await saved()).session.pending,p.session.pending);}
+   async function load(p){
+    const url=base+'/wiskunde/rekenlab/';
+    if(pg.url().split('?')[0]!==url)await pg.goto(url);
+    await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});
+    await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());
+    // Een nieuw geval start een document met dezelfde origin en browsercache.
+    // Herladen van de lopende reeks zelf blijft onderdeel van de leerlingproef.
+    await pg.goto(url+'?proef='+serial);
+    await pg.locator('#prompt').waitFor({state:'visible'});
+    assert.deepEqual((await saved()).session.pending,p.session.pending);
+   }
    async function fill(q,method='keyboard'){
     const visible={...q,prompt:await pg.locator('#prompt').innerText(),data:q.data.options?{options:await pg.locator('[data-choice]').evaluateAll(nodes=>nodes.map(b=>({value:b.dataset.choice,label:b.textContent})))}:q.data};
     const expected=oracle(visible);
