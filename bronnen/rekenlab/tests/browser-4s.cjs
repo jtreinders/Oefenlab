@@ -26,6 +26,27 @@ module.exports = async function round4s({ browser, base, engine }) {
       const panel = page.locator('.round4s');
       const button = name => panel.getByRole('button', { name, exact: true });
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
+      const controleer = page.locator('#check');
+      async function verstuur() {
+        if (!mobile) {
+          await controleer.press('Enter');
+          return;
+        }
+        // Gebruik na het scrollen het raakpunt dat de pagina zelf ziet.
+        // locator.tap() berekent in WebKit opnieuw de scroll en positie.
+        await controleer.evaluate(knop => knop.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        const target = await page.waitForFunction(() => {
+          const knop = document.querySelector('#check');
+          if (!knop || knop.disabled) return false;
+          const {left, top, width, height} = knop.getBoundingClientRect();
+          const x = left + width / 2;
+          const y = top + height / 2;
+          return knop.contains(document.elementFromPoint(x, y)) && {x, y};
+        });
+        const {x, y} = await target.jsonValue();
+        await target.dispose();
+        await page.touchscreen.tap(x, y);
+      }
       const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenlab_v1')));
       const control = id => page.locator(`[data-field="${id}"] :is(input,select)`);
       const good = () => page.locator('#feedback').filter({ hasText: '✓ Goed' }).waitFor();
@@ -84,7 +105,7 @@ module.exports = async function round4s({ browser, base, engine }) {
           assert.equal(await control(variant === 'instellen' ? 'stand' : 'indeling').inputValue(), voor);
           if (variant === 'ontleden') assert.ok(await panel.locator('.deel-b').isVisible());
         }
-        await use(page.locator('#check'));
+        await verstuur();
         await good();
         await page.reload();
         await good();
@@ -104,7 +125,7 @@ module.exports = async function round4s({ browser, base, engine }) {
       await panel.waitFor();
       for (let i = 0; i < 10; i++) {
         await fill(currentQuestion((await saved()).session.pending));
-        await use(page.locator('#check'));
+        await verstuur();
         await good();
         if (i < 9) {
           await use(page.locator('#next'));

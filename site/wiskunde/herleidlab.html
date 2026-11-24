@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herleidlab</title>
+<meta name="description" content="Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels, los gebroken vergelijkingen en wortelvergelijkingen op en splits het kwadraat af.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/herleidlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.h-titel{font-size:30px;font-weight:700;fill:var(--ink)}
+.h-regel{font-size:24px;fill:var(--ink)}
+.h-regel.laatst{font-weight:700;fill:var(--green)}
+.h-vak{stroke:var(--ink);stroke-width:2}
+.h-vak.v0{fill:var(--wash)}
+.h-vak.v1{fill:#fef3c7}
+.h-vak.v2{fill:#e9d5ff}
+.h-vaktxt{font-size:22px;font-weight:700;fill:var(--ink)}
+.h-kop{font-size:22px;font-weight:700;fill:var(--green)}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Herleidlab <small>haakjes, breuken en wortels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het rekenblad">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het rekenblad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij algebraïsche vaardigheden in de onderbouw (havo/vwo leerjaar 3): haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Formules typt de leerling zelf, bijvoorbeeld <i>x^2 + 5x + 6</i>, <i>x² + 5x + 6</i> of <i>2x(x−3)</i>. Het lab controleert of de uitkomst gelijk is aan het goede antwoord (door op een paar plekken in te vullen) én of hij helemaal is uitgewerkt: geen haakjes meer, of geen breuk meer. Een wortel schrijf je met de knop √, bijvoorbeeld <i>5√2</i>; het lab controleert dat er geen kwadraat meer onder het wortelteken staat.</p>
+    <p>Het oppervlaktemodel laat zien waarom (a + b)² ≠ a² + b². Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='herleidlab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=LAB.LEVELS,next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});zetTab(TAB);}
+/* ---------- Herleidlab ---------- */
+/* Herleidlab: haakjes wegwerken, merkwaardige producten, breuken met letters, wortels. */
+const VB=560,VH=520;
+const f1=n=>+n.toFixed(1);
+const tekst=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+
+/* ---------- formules lezen en vergelijken ---------- */
+// Maakt van invoer als "2x(x−3)", "x^2+5x+6" of "x²+5x+6" een functie van x. Geeft null bij onleesbare invoer.
+function leesFormule(s){
+  s=String(s).toLowerCase().replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[×·*]/g,'*').replace(/:/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/^[a-z]\(x\)=|^y=/,'');
+  if(!s||/[^0-9x.+\-*/^()]/.test(s))return null;
+  let i=0;const kijk=()=>s[i];
+  function som(){let v=prod();while(kijk()==='+'||kijk()==='-'){const op=s[i++],w=prod();if(!w)return null;const a=v;v=op==='+'?x=>a(x)+w(x):x=>a(x)-w(x);}return v;}
+  function prod(){let v=macht();if(!v)return null;
+    while(true){const c=kijk();
+      if(c==='*'||c==='/'){i++;const w=macht();if(!w)return null;const a=v;v=c==='*'?x=>a(x)*w(x):x=>a(x)/w(x);}
+      else if(c==='x'||c==='('||(c&&/[0-9.]/.test(c)&&/[x)]/.test(s[i-1]))){const w=macht();if(!w)return null;const a=v;v=x=>a(x)*w(x);}
+      else return v;}}
+  function macht(){let v=una();if(!v)return null;if(kijk()==='^'){i++;const w=una();if(!w)return null;const a=v;return x=>Math.pow(a(x),w(x));}return v;}
+  function una(){if(kijk()==='-'){i++;const v=macht();return v?x=>-v(x):null;}if(kijk()==='+'){i++;return macht();}return atoom();}
+  function atoom(){const c=kijk();
+    if(c==='('){i++;const v=som();if(kijk()!==')')return null;i++;return v;}
+    if(c==='x'){i++;return x=>x;}
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(m){i+=m[0].length;const n=+m[0];return ()=>n;}
+    return null;}
+  const f=som();return f&&i===s.length?f:null;
+}
+const PROEF=[1.37,-2.21,0.53,3.17,-0.71];
+function gelijk(f,g){return PROEF.every(x=>{const a=f(x),b=g(x);return Number.isFinite(a)&&Number.isFinite(b)?Math.abs(a-b)<1e-6*(1+Math.abs(b)):!Number.isFinite(b);});}
+const termen=s=>String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[+-]/,'').split(/[+-]/).filter(Boolean).length;
+// Veld voor een formule: goed als hij gelijk is aan g en zonder haakjes/breuk en met hooguit max termen.
+function formuleVeld(l,g,toonTxt,{max=9,breuk=false,haakjes=false}={}){
+  return {l,tekst:true,toon:toonTxt,a:0,check:t=>{const f=leesFormule(t);if(!f||!gelijk(f,g))return false;if(!haakjes&&/[()]/.test(t))return false;if(!breuk&&/[/:]/.test(t))return false;return termen(t)<=max;}};
+}
+// Waarom is het niet goed? Zoek een bekende fout.
+function formuleDiag(inv,g,fouten,{breuk=false,haakjes=false,max=9}={}){
+  const t=inv[0],f=leesFormule(t);
+  if(!f)return 'Dat kan ik niet lezen. Schrijf bijvoorbeeld x^2 + 5x + 6 of x² + 5x + 6.';
+  if(gelijk(f,g)){if(!haakjes&&/[()]/.test(t))return 'Dat klopt, maar er staan nog haakjes. Werk ze weg.';if(!breuk&&/[/:]/.test(t))return 'Dat klopt, maar er staat nog een breuk. Vereenvoudig verder.';if(termen(t)>max)return 'Dat klopt, maar neem gelijksoortige termen nog samen.';}
+  for(const [h,m] of fouten)if(gelijk(f,h))return m;
+  return null;
+}
+const xs=(k,macht='')=>k===1?'x'+macht:k===-1?'−x'+macht:nl(k)+'x'+macht;
+// Polynoom [c0,c1,c2,c3] netjes schrijven.
+function poly(c){const d=[];for(let p=c.length-1;p>=0;p--){const k=c[p];if(!k)continue;const v=p===0?'':p===1?'x':'x'+['','','²','³'][p];const abs=Math.abs(k);d.push([k<0,(v&&abs===1)?v:nl(abs)+v]);}
+  if(!d.length)return '0';return d.map(([neg,t],i)=>i===0?(neg?'−':'')+t:(neg?' − ':' + ')+t).join('');}
+const pf=c=>x=>c.reduce((s,k,p)=>s+k*Math.pow(x,p),0);
+const mul=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r;};
+const haak=(a,b)=>b===0?xs(a):`(${xs(a)} ${b<0?'−':'+'} ${nl(Math.abs(b))})`; // (ax + b)
+
+/* ---------- het beeld ---------- */
+// Rekenblad: de opgave groot en daaronder de stappen die al klaar zijn.
+function blad(titel,regels,extra=''){
+  let o=tekst(VB/2,70,titel,'h-titel');
+  regels.forEach((r,i)=>o+=tekst(VB/2,140+i*54,r,i===regels.length-1&&regels.length>1?'h-regel laatst':'h-regel'));
+  return {svg:o+extra,vb:`0 0 ${VB} ${VH}`,alt:titel+'. '+regels.join('. ')};
+}
+// Oppervlaktemodel van (p + q)(r + s): vakjes met de deelproducten.
+function oppModel(kop1,kop2,cellen,maten,titel){
+  const [w1,w2]=maten[0],[h1,h2]=maten[1],tot=Math.max(w1+w2,h1+h2),s=330/tot,x0=(VB-(w1+w2)*s)/2+20,y0=120;
+  let o=titel?tekst(VB/2,60,titel,'h-titel'):'';
+  const vak=(x,y,w,h,t,k)=>{o+=`<rect class="h-vak v${k}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}"/>`;if(t)o+=tekst(x+w/2,y+h/2+8,t,'h-vaktxt');};
+  vak(x0,y0,w1*s,h1*s,cellen[0],0);vak(x0+w1*s,y0,w2*s,h1*s,cellen[1],1);vak(x0,y0+h1*s,w1*s,h2*s,cellen[2],1);vak(x0+w1*s,y0+h1*s,w2*s,h2*s,cellen[3],2);
+  o+=tekst(x0+w1*s/2,y0-14,kop1[0],'h-kop')+tekst(x0+w1*s+w2*s/2,y0-14,kop1[1],'h-kop');
+  o+=tekst(x0-14,y0+h1*s/2+6,kop2[0],'h-kop','end')+tekst(x0-14,y0+h1*s+h2*s/2+6,kop2[1],'h-kop','end');
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:'Oppervlaktemodel: '+cellen.filter(Boolean).join(', ')};
+}
+
+/* ---------- Oefenen ---------- */
+const nz=()=>kies([-1,1])*rnd(1,7);
+function vHaakjes(){
+  const a=kies([2,3,4,5,-2,-3]),b=rnd(1,5),c=nz(),d=kies([2,3,-2,-3,-1]),e=nz(),k=kies([2,3,-2]),soort=rnd(0,2);
+  let opg,coef,fout;
+  if(soort===0){opg=`${nl(a)}${haak(b,c)}`;coef=[a*c,a*b];fout=[[pf([c,a*b]),`Vermenigvuldig ook ${nl(c)} met ${nl(a)}.`],[pf([a*c,b]),`Vermenigvuldig ook ${xs(b)} met ${nl(a)}.`],[pf([-a*c,a*b]),'Let op het teken: min keer min is plus, min keer plus is min.']];}
+  else if(soort===1){opg=`${xs(k)}${haak(b,c)}`;coef=[0,k*c,k*b];fout=[[pf([c,0,k*b]),`Vermenigvuldig ook ${nl(c)} met ${xs(k)}.`],[pf([0,k*c,k*b/1]).length?pf([0,k*c+k*b]):null,'x · x = x², niet 2x.']].filter(f=>f[0]);}
+  else{opg=`${nl(a)}${haak(1,c)} ${d<0?'−':'+'} ${nl(Math.abs(d))}${haak(1,e)}`;coef=[a*c+d*e,a+d];fout=[[pf([a*c-d*e,a+d]),`Let op het teken bij ${nl(d)} · ${nl(e)}.`],[pf([a*c+e,a+d]),`Vermenigvuldig ook ${nl(e)} met ${nl(d)}.`]];}
+  const g=pf(coef),ant=poly(coef),max=coef.filter(Boolean).length;
+  return {tag:'haakjes wegwerken',ask:'Werk de haakjes weg en herleid.',big:opg,cap:['Haakjes wegwerken','Vermenigvuldig het getal voor de haakjes met elke term erin.'],
+    scene:fa=>blad(opg,fa>=1?['= '+ant]:['= ?']),
+    steps:[{t:'Schrijf zonder haakjes',type:'getal',hint:'Vermenigvuldig met elke term binnen de haakjes. Let op de tekens. Neem daarna gelijksoortige termen samen.',
+      velden:[formuleVeld('=',g,ant,{max})],diagFn:(w,inv)=>formuleDiag(inv,g,fout,{max}),tip:'Het getal voor de haakjes gaat naar elke term.',uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+function vTweeHaakjes(){
+  const a=nz(),b=nz(),coef=[a*b,a+b,1],g=pf(coef),opg=`${haak(1,a)}${haak(1,b)}`,ant=poly(coef);
+  const cel=[`x²`,`${xs(b)}`,`${xs(a)}`,nl(a*b)];
+  return {tag:'twee haakjes',ask:'Werk de haakjes weg en herleid.',big:opg,cap:['Twee haakjes','Elke term van de eerste haakjes keer elke term van de tweede: 4 producten.'],
+    scene:fa=>oppModel(['x',nl(b)],['x',nl(a)],fa>=1?cel:[null,null,null,null],[[5,Math.max(1,Math.abs(b))],[5,Math.max(1,Math.abs(a))]],opg),
+    steps:[{t:'De vier producten',tussen:true,type:'getal',hint:`x · x, x · ${nl(b)}, ${nl(a)} · x en ${nl(a)} · ${nl(b)}.`,velden:[{l:'getal bij x (samen)',a:a+b},{l:'getal zonder x',a:a*b}],tip:`${nl(b)} + ${nl(a)} en ${nl(a)} · ${nl(b)}`,uit:`x² + ${xs(b)} + ${xs(a)} + ${nl(a*b)}`.replace(/\+ −/g,'− ')},
+      {t:'Schrijf het antwoord',type:'getal',hint:'Neem de termen met x samen.',velden:[formuleVeld('=',g,ant,{max:3})],diagFn:(w,inv)=>formuleDiag(inv,g,[[pf([a*b,0,1]),'Je mist de termen met x: vermenigvuldig ook kruiselings.'],[pf([a+b,a*b,1]),'Je hebt optellen en vermenigvuldigen omgewisseld.']],{max:3}),tip:'Schrijf x² + … x + …',uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+function vMerkwaardig(){
+  const a=rnd(1,9),k=kies([1,1,1,2,3]),soort=kies(['plus','min','verschil']);
+  let opg,coef,regel;
+  if(soort==='plus'){opg=`(${xs(k)} + ${a})²`;coef=[a*a,2*k*a,k*k];regel='(a + b)² = a² + 2ab + b²';}
+  else if(soort==='min'){opg=`(${xs(k)} − ${a})²`;coef=[a*a,-2*k*a,k*k];regel='(a − b)² = a² − 2ab + b²';}
+  else{opg=`(${xs(k)} + ${a})(${xs(k)} − ${a})`;coef=[-a*a,0,k*k];regel='(a + b)(a − b) = a² − b²';}
+  const g=pf(coef),ant=poly(coef),s=soort==='min'?-1:1;
+  const fout=[[pf([soort==='verschil'?a*a:a*a,0,k*k]),soort==='verschil'?'Let op: + b · − b geeft − b².':'Je bent de middelste term 2ab vergeten. (a + b)² is (a + b)(a + b).'],[pf([a*a,s*k*a,k*k]),'De middelste term is 2ab: twee keer het product.'],[pf([s*a*a,s*2*k*a,k]),`Ook ${xs(k)} moet in het kwadraat.`]];
+  return {tag:'merkwaardig product',ask:'Werk de haakjes weg met een merkwaardig product.',big:opg,cap:['Merkwaardige producten',regel],
+    scene:fa=>soort==='verschil'?blad(opg,fa>=1?[regel,'= '+ant]:[regel]):oppModel([xs(k),String(s*a).replace('-','−')],[xs(k),String(s*a).replace('-','−')],fa>=1?[poly([0,0,k*k]),poly([0,s*k*a]),poly([0,s*k*a]),nl(a*a)]:[null,null,null,null],[[4,Math.min(4,a/k*1.2+.6)],[4,Math.min(4,a/k*1.2+.6)]],opg),
+    steps:[{t:'Kies de regel',tussen:true,type:'keuze',hint:'Kijk naar de vorm: een kwadraat van een som, van een verschil, of som keer verschil?',
+        opts:hussel([{t:'(a + b)² = a² + 2ab + b²',ok:soort==='plus',f:'Kijk naar het teken en of het een kwadraat is.'},{t:'(a − b)² = a² − 2ab + b²',ok:soort==='min',f:'Kijk naar het teken en of het een kwadraat is.'},{t:'(a + b)(a − b) = a² − b²',ok:soort==='verschil',f:'Dat is alleen bij (a + b)(a − b).'}]),uit:regel},
+      {t:'Schrijf het antwoord',type:'getal',hint:`a = ${xs(k)} en b = ${a}.`,velden:[formuleVeld('=',g,ant,{max:3})],diagFn:(w,inv)=>formuleDiag(inv,g,fout,{max:3}),tip:regel,uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+function vDrieterm(){
+  if(Math.random()<.4){const k=kies([2,3,-2,-1]),a=nz(),coef=[k*a*a,2*k*a,k],g=pf(coef),opg=`${k===-1?'−':nl(k)}${haak(1,a)}²`,ant=poly(coef);
+    return {tag:'factor voor een kwadraat',ask:'Werk de haakjes weg en herleid.',big:opg,cap:['Eerst het kwadraat','Werk eerst het kwadraat uit, dan pas vermenigvuldigen.'],scene:fa=>blad(opg,fa>=1?[`= ${k===-1?'−':nl(k)}(${poly([a*a,2*a,1])})`,'= '+ant]:['= ?']),
+      steps:[{t:'Werk eerst het kwadraat uit',tussen:true,type:'getal',hint:'Gebruik (a + b)² = a² + 2ab + b².',velden:[formuleVeld(`${haak(1,a)}² =`,pf([a*a,2*a,1]),poly([a*a,2*a,1]),{max:3})],diagFn:(w,inv)=>formuleDiag(inv,pf([a*a,2*a,1]),[[pf([a*a,0,1]),'Vergeet de middelste term 2ab niet.']],{max:3}),tip:'(a + b)² = a² + 2ab + b²',uit:`${haak(1,a)}² = ${poly([a*a,2*a,1])}`},
+        {t:'Vermenigvuldig',type:'getal',hint:`Vermenigvuldig elke term met ${nl(k)}.`,velden:[formuleVeld('=',g,ant,{max:3})],diagFn:(w,inv)=>formuleDiag(inv,g,[[pf([(k*a)**2,2*k*k*a,k*k]),`Je hebt ${nl(k)} mee gekwadrateerd. Het kwadraat hoort alleen bij de haakjes.`]],{max:3}),tip:`${nl(k)} keer elke term`,uit:`${opg} = ${ant}`}],
+      res:`${opg} = ${ant}`};}
+  const a=nz(),p=rnd(-4,4),q=nz(),coef=mul([a,1],[q,p,1]),g=pf(coef),drie=poly([q,p,1]),opg=`${haak(1,a)}(${drie})`,ant=poly(coef);
+  return {tag:'tweeterm × drieterm',ask:'Werk de haakjes weg en herleid.',big:opg,cap:['Tweeterm keer drieterm','Elke term van de eerste haakjes keer elke term van de tweede: 6 producten.'],
+    scene:fa=>blad(opg,fa>=1?[`= x(${drie}) ${a<0?'−':'+'} ${nl(Math.abs(a))}(${drie})`,'= '+ant]:['= x(…) + …(…)']),
+    steps:[{t:'Schrijf het antwoord',type:'getal',hint:`Doe eerst x keer de drieterm, dan ${nl(a)} keer de drieterm. Neem gelijksoortige termen samen.`,velden:[formuleVeld('=',g,ant,{max:4})],diagFn:(w,inv)=>formuleDiag(inv,g,[[pf(mul([0,1],[q,p,1])),`Vermenigvuldig ook ${nl(a)} met de drieterm.`]],{max:4}),tip:'6 producten, dan samennemen.',uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+function vBreuk(){
+  const soort=rnd(0,3);let opg,g,ant,fout=[],tip;
+  if(soort===0){const k=kies([2,3,4,5]),m=kies([2,3,4]),n=rnd(1,2);opg=`${k*m}x² / ${m}x`.replace(/^1x/,'x');g=x=>k*x;ant=xs(k);tip=`Deel de getallen: ${k*m} : ${m}. Deel de letters: x² : x = x.`;fout=[[x=>k*x*x,'x² : x = x. Streep één x weg.']];}
+  else if(soort===1){const k=kies([2,3,4,5]),a=nz();opg=`(${xs(k)} ${k*a<0?'−':'+'} ${nl(Math.abs(k*a))}) / ${k}`;g=pf([a,1]);ant=poly([a,1]);tip=`Deel beide termen door ${k}.`;fout=[[pf([k*a,1]),`Deel ook ${nl(k*a)} door ${k}.`],[pf([a,k]),`Deel ook ${xs(k)} door ${k}.`]];}
+  else if(soort===2){const a=nz();opg=`(x² ${a<0?'−':'+'} ${xs(Math.abs(a))}) / x`;g=pf([a,1]);ant=poly([a,1]);tip='Deel beide termen door x.';fout=[[pf([0,a,1]),'Deel ook x² door x.'],[pf([a,0,1]),'Deel x² door x: dat geeft x.']];}
+  else{const a=rnd(2,9);opg=`(x² − ${a*a}) / (x − ${a})`;g=pf([a,1]);ant=poly([a,1]);tip=`x² − ${a*a} = (x + ${a})(x − ${a}). Streep (x − ${a}) weg.`;fout=[[pf([-a,1]),`Ontbind x² − ${a*a} = (x + ${a})(x − ${a}).`],[x=>x+a*a/a,'']];}
+  return {tag:'breuk vereenvoudigen',ask:'Vereenvoudig.',big:opg,cap:['Breuken met letters','Je mag alleen wegstrepen wat met keer aan elkaar vastzit.'],
+    scene:fa=>blad(opg,fa>=1?['= '+ant]:['= ?']),
+    steps:[{t:'Vereenvoudig',type:'getal',hint:tip,velden:[formuleVeld('=',g,ant,{max:2})],diagFn:(w,inv)=>formuleDiag(inv,g,fout.filter(f=>f[1]),{max:2}),tip,uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+function vGebroken(){
+  const soort=rnd(0,2);let opg,x,stap1,tip;
+  if(soort===0){const b=kies([2,3,4,5,6]),x0=kies([2,3,4,5,6,8,10,12]),a=b*x0;opg=`${a} / x = ${b}`;x=x0;stap1=`${b} · x = ${a}`;tip=`Kruislings: ${b} · x = ${a}, dus x = ${a} : ${b}.`;}
+  else if(soort===1){const c=kies([2,3,4,-2]),x0=nz(),a=x0*(c-1);if(!a)return vGebroken();opg=`(x ${a<0?'−':'+'} ${nl(Math.abs(a))}) / x = ${nl(c)}`;x=x0;stap1=`x ${a<0?'−':'+'} ${nl(Math.abs(a))} = ${nl(c)}x`;tip=`Vermenigvuldig met x: x + ${nl(a)} = ${nl(c)}x. Breng de x'en naar één kant.`.replace('+ −','− ');}
+  else{const c=kies([2,3,4,5]),x0=nz(),b=rnd(1,6),a=c*(x0+b);opg=`${a} / (x + ${b}) = ${c}`;x=x0;stap1=`${c}(x + ${b}) = ${a}`;tip=`Kruislings: ${c}(x + ${b}) = ${a}. Dan x + ${b} = ${a/c}.`;}
+  return {tag:'gebroken vergelijking',ask:'Los op.',big:opg,cap:['Gebroken vergelijking','Haal de breuk weg met kruislings vermenigvuldigen.'],
+    scene:fa=>blad(opg,fa>=1?[stap1,`x = ${nl(x)}`]:['…']),
+    steps:[{t:'Los op',type:'getal',hint:tip,velden:[{l:'x =',a:x}],diag:[[1/x,'Je hebt omgekeerd gedeeld.'],[-x,'Let op het teken.']].filter(d=>Math.abs(d[0]-x)>1e-9),tip,uit:`${stap1}, dus x = ${nl(x)}`},
+      {t:'Controleer',tussen:true,type:'keuze',hint:'Vul je antwoord in de vergelijking in. Wordt de noemer 0?',opts:[{t:'klopt, de noemer is niet 0',ok:true},{t:'de noemer wordt 0',f:`Vul x = ${nl(x)} in: de noemer is niet 0.`}],uit:'De oplossing klopt.'}],
+    res:`${opg}: x = ${nl(x)}`};
+}
+/* wortels: a√b, met b zonder kwadraat erin */
+function wortelVorm(n){let a=1,b=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--)if(n%(k*k)===0){a=k;b=n/(k*k);break;}return [a,b];}
+const wTxt=(a,b)=>b===1?String(a):(a===1?'':a)+'√'+b;
+function wortelVeld(l,a,b){return {l,tekst:true,toon:wTxt(a,b),a:0,check:t=>{t=t.replace(/\s/g,'').replace(/wortel|v(?=\d)/gi,'√').replace(/[·*×]/g,'');const m=t.match(/^(\d*)√\(?(\d+)\)?$/);
+  if(b===1)return /^\d+$/.test(t)&&+t===a;if(!m)return false;return (+(m[1]||1))===a&&+m[2]===b;}};}
+function wortelDiag(inv,a,b){const t=inv[0].replace(/\s/g,'').replace(/[·*×]/g,''),m=t.match(/^(\d*)√\(?(\d+)\)?$/);if(!m)return 'Schrijf een wortel met de knop √, bijvoorbeeld 5√2.';
+  const A=+(m[1]||1),B=+m[2];if(A*A*B===a*a*b){const [c,d]=wortelVorm(B);return c>1?`Dat is gelijk, maar ${B} heeft nog een kwadraat ${c*c} in zich. Haal het eruit.`:null;}return 'Dat is niet gelijk. Reken terug: '+(A>1?A+'² · ':'')+B+' moet '+(a*a*b)+' zijn.';}
+function vWortel(){
+  const soort=kies(['herleid','herleid','keer','noemer']);
+  if(soort==='herleid'){const b=kies([2,3,5,6,7,10]),a=rnd(2,7),n=a*a*b;
+    return {tag:'wortel herleiden',ask:'Herleid. Haal zo veel mogelijk buiten de wortel.',big:`√${n}`,cap:['Wortels herleiden','Zoek het grootste kwadraat dat in het getal past.'],
+      scene:fa=>blad(`√${n}`,fa>=1?[`= √(${a*a} · ${b})`,`= √${a*a} · √${b}`,`= ${wTxt(a,b)}`]:['= √(… · …)']),
+      steps:[{t:'Grootste kwadraat',tussen:true,type:'getal',hint:'Kwadraten zijn 4, 9, 16, 25, 36, 49. Welk grootste kwadraat past in '+n+'?',velden:[{l:'kwadraat',a:a*a}],diag:[[4,'4 past erin, maar er is een groter kwadraat.']].filter(d=>a*a!==4),tip:`${n} = ${a*a} · ${b}`,uit:`${n} = ${a*a} · ${b}`},
+        {t:'Herleid',type:'getal',hint:`√(${a*a} · ${b}) = √${a*a} · √${b}. Gebruik de knop √.`,velden:[wortelVeld('=',a,b)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,a,b),tip:`√${a*a} = ${a}`,uit:`√${n} = ${wTxt(a,b)}`}],
+      res:`√${n} = ${wTxt(a,b)}`};}
+  if(soort==='keer'){const p=kies([2,3,5,6]),q=kies([2,3,6,8,10,12]),[A,B]=wortelVorm(p*q);
+    return {tag:'wortels vermenigvuldigen',ask:'Herleid.',big:`√${p} · √${q}`,cap:['Wortels vermenigvuldigen','√a · √b = √(ab)'],
+      scene:fa=>blad(`√${p} · √${q}`,fa>=1?[`= √${p*q}`,`= ${wTxt(A,B)}`]:['= √…']),
+      steps:[{t:'Herleid',type:'getal',hint:`√${p} · √${q} = √${p*q}. Haal daarna het kwadraat eruit.`,velden:[wortelVeld('=',A,B)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,A,B),tip:`√${p*q}`,uit:`√${p} · √${q} = √${p*q} = ${wTxt(A,B)}`}],
+      res:`√${p} · √${q} = ${wTxt(A,B)}`};}
+  const b=kies([2,3,5,6,7]),k=rnd(1,5)*b;const [A,B]=[k/b,b];
+  return {tag:'wortel uit de noemer',ask:'Schrijf zonder wortel in de noemer.',big:`${k} / √${b}`,cap:['Wortel uit de noemer','Vermenigvuldig teller en noemer met dezelfde wortel.'],
+    scene:fa=>blad(`${k} / √${b}`,fa>=1?[`= (${k} · √${b}) / (√${b} · √${b})`,`= ${k}√${b} / ${b}`,`= ${wTxt(A,B)}`]:['= …']),
+    steps:[{t:'Herleid',type:'getal',hint:`Vermenigvuldig teller en noemer met √${b}. √${b} · √${b} = ${b}.`,velden:[wortelVeld('=',A,B)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,A,B),tip:`${k}√${b} : ${b}`,uit:`${k} / √${b} = ${k}√${b} / ${b} = ${wTxt(A,B)}`}],
+    res:`${k} / √${b} = ${wTxt(A,B)}`};
+}
+function vWortelVgl(){
+  const soort=kies(['gewoon','gewoon','factor','geen']);
+  if(soort==='geen'){const a=rnd(1,9),b=rnd(1,6);const opg=`√(x + ${a}) = −${b}`;
+    return {tag:'wortelvergelijking',ask:'Los op.',big:opg,cap:['Wortelvergelijking','Een wortel is nooit negatief.'],scene:fa=>blad(opg,fa>=1?['Een wortel is nooit negatief.','Geen oplossing.']:['…']),
+      steps:[{t:'Heeft de vergelijking een oplossing?',type:'keuze',hint:'Wat komt er uit een wortel: een positief of een negatief getal?',opts:hussel([{t:'geen oplossing',ok:true},{t:`x = ${b*b-a}`,f:`Vul in: √(${b*b-a} + ${a}) = √${b*b} = ${b}, niet −${b}. Controleer altijd.`}]),uit:'Een wortel is nooit negatief: geen oplossing.'}],
+      res:`${opg}: geen oplossing`};}
+  if(soort==='factor'){const k=kies([2,3]),c=k*rnd(2,6),x=(c/k)**2;const opg=`${k}√x = ${c}`;
+    return {tag:'wortelvergelijking',ask:'Los op.',big:opg,cap:['Wortelvergelijking','Eerst de wortel vrijmaken, dan kwadrateren.'],scene:fa=>blad(opg,fa>=2?[`√x = ${c/k}`,`x = ${x}`]:fa>=1?[`√x = ${c/k}`]:['…']),
+      steps:[{t:'Maak de wortel vrij',tussen:true,type:'getal',hint:`Deel beide kanten door ${k}.`,velden:[{l:'√x =',a:c/k}],tip:`${c} : ${k}`,uit:`√x = ${c/k}`},
+        {t:'Kwadrateer',type:'getal',hint:'Kwadrateer beide kanten.',velden:[{l:'x =',a:x}],diag:[[c*c,`Maak eerst de wortel vrij: deel door ${k}.`],[(c/k)*2,'Kwadrateren is keer zichzelf, niet keer 2.']],tip:`${c/k}²`,uit:`x = ${c/k}² = ${x}. Controle: ${k}√${x} = ${c}. Klopt.`}],
+      res:`${opg}: x = ${x}`};}
+  const a=rnd(-6,9)||3,b=rnd(2,8),x=b*b-a,opg=`√(x ${a<0?'−':'+'} ${Math.abs(a)}) = ${b}`;
+  return {tag:'wortelvergelijking',ask:'Los op.',big:opg,cap:['Wortelvergelijking','Kwadrateer beide kanten en controleer je antwoord.'],
+    scene:fa=>blad(opg,fa>=2?[`x ${a<0?'−':'+'} ${Math.abs(a)} = ${b*b}`,`x = ${x}`]:fa>=1?[`x ${a<0?'−':'+'} ${Math.abs(a)} = ${b*b}`]:['…']),
+    steps:[{t:'Kwadrateer beide kanten',tussen:true,type:'getal',hint:`Links verdwijnt de wortel. Rechts staat ${b}².`,velden:[{l:`x ${a<0?'−':'+'} ${Math.abs(a)} =`,a:b*b}],diag:[[2*b,'Kwadrateren is keer zichzelf.']],tip:`${b}² = ${b*b}`,uit:`x ${a<0?'−':'+'} ${Math.abs(a)} = ${b*b}`},
+      {t:'Los op',type:'getal',hint:'Maak x vrij.',velden:[{l:'x =',a:x}],diag:[[b-a,'Kwadrateer eerst beide kanten.'],[b*b+a,'Let op het teken: haal '+a+' van beide kanten af.']].filter(d=>d[0]!==x),tip:`${b*b} − ${a}`.replace('− −','+ '),uit:`x = ${x}. Controle: √(${x} ${a<0?'−':'+'} ${Math.abs(a)}) = √${b*b} = ${b}. Klopt.`}],
+    res:`${opg}: x = ${x}`};
+}
+function vAfsplitsen(){
+  const p=nz(),c=rnd(-9,9),b=2*p,q=c-p*p,opg=poly([c,b,1]),ant=`(x ${p<0?'−':'+'} ${Math.abs(p)})² ${q<0?'−':'+'} ${Math.abs(q)}`.replace(/ \+ 0$| − 0$/,'');
+  return {tag:'kwadraatafsplitsen',ask:'Schrijf in de vorm (x + p)² + q.',big:opg,cap:['Kwadraatafsplitsen','x² + bx = (x + b/2)² − (b/2)²'],
+    scene:fa=>blad(opg,fa>=1?[`x² ${b<0?'−':'+'} ${Math.abs(b)}x = (x ${p<0?'−':'+'} ${Math.abs(p)})² − ${p*p}`,'= '+ant]:['= (x + …)² + …']),
+    steps:[{t:'Het getal in de haakjes',tussen:true,type:'getal',hint:`Neem de helft van het getal bij x: ${b} : 2.`,velden:[{l:'p',a:p}],diag:[[b,'Neem de helft van het getal bij x.'],[-p,'Let op het teken: het teken bij x blijft.']],tip:`${b} : 2`,uit:`p = ${p}: (x ${p<0?'−':'+'} ${Math.abs(p)})² = ${poly([p*p,b,1])}`},
+      {t:'Het losse getal',type:'getal',hint:`(x ${p<0?'−':'+'} ${Math.abs(p)})² geeft ${p*p} te veel. Trek dat af van ${c}.`,velden:[{l:'q',a:q}],diag:[[c+p*p,`(x ${p<0?'−':'+'} ${Math.abs(p)})² geeft al + ${p*p}. Trek dat eraf.`],[c,`Je moet nog ${p*p} aftrekken.`]],tip:`${c} − ${p*p}`,uit:`${opg} = ${ant}`}],
+    res:`${opg} = ${ant}`};
+}
+const LEVELS=[
+  {id:1,title:'Haakjes wegwerken',ex:'3(x − 4) = 3x − 12',desc:'Eén paar haakjes, ook met een min ervoor.',maak:vHaakjes},
+  {id:2,title:'Twee haakjes',ex:'(x + 2)(x + 3)',desc:'Vier producten en dan samennemen.',maak:vTweeHaakjes},
+  {id:3,title:'Merkwaardige producten',ex:'(a + b)² = a² + 2ab + b²',desc:'Kwadraat van een som of verschil, en (a + b)(a − b).',maak:vMerkwaardig},
+  {id:4,title:'Grotere producten',ex:'(x + 1)(x² − 2x + 3)',desc:'Tweeterm keer drieterm en een getal voor een kwadraat.',maak:vDrieterm},
+  {id:5,title:'Breuken met letters',ex:'6x² / 2x = 3x',desc:'Vereenvoudig breuken met letters.',maak:vBreuk},
+  {id:6,title:'Gebroken vergelijkingen',ex:'12 / x = 3',desc:'Los op met kruislings vermenigvuldigen.',maak:vGebroken},
+  {id:7,title:'Wortels herleiden',ex:'√50 = 5√2',desc:'Haal kwadraten uit de wortel, ook uit de noemer.',maak:vWortel},
+  {id:8,title:'Wortelvergelijkingen',ex:'√(x + 3) = 5',desc:'Kwadrateer en controleer.',maak:vWortelVgl},
+  {id:9,title:'Kwadraatafsplitsen',ex:'x² + 6x + 2 = (x + 3)² − 7',desc:'Schrijf in de vorm (x + p)² + q.',maak:vAfsplitsen},
+  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHaakjes,vTweeHaakjes,vMerkwaardig,vDrieterm,vBreuk,vGebroken,vWortel,vWortelVgl,vAfsplitsen])()},
+];
+const startBeeld=()=>oppModel(['a','b'],['a','b'],['a²','ab','ab','b²'],[[4,2],[4,2]],'(a + b)² = a² + 2ab + b²');
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'opp',a:3,b:2,n:72},lees('vrij',{}));
+function renderVrij(){
+  const m=V.modus;
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Bij <i>Oppervlaktemodel</i> zie je (x + a)(x + b) als een rechthoek met vier vakken. Bij <i>Wortels</i> kies je een getal en zie je hoe de wortel herleid wordt.</p>','Verander de getallen en kijk hoe de uitwerking verandert.')}
+    <div class="pick"><h3>Kies wat je onderzoekt</h3><span class="seg" role="group" aria-label="Wat onderzoek je">${[['opp','Oppervlaktemodel'],['wortel','Wortels']].map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${m===k}">${t}</button>`).join('')}</span></div>
+    ${m==='opp'?schuif('a','a',0,8,1,V.a)+schuif('b','b',0,8,1,V.b):schuif('n','getal',1,200,1,V.n)}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  if(V.modus==='wortel'){const n=V.n,[a,b]=wortelVorm(n);
+    toon(blad(`√${n}`,a>1?[`= √(${a*a} · ${b})`,`= ${wTxt(a,b)}`]:b===1?[`= ${a}`]:['kan niet eenvoudiger']));
+    $('#vform').textContent=`√${n} = ${wTxt(a,b)}`;
+    $('#vtab').innerHTML=rw('grootste kwadraat in '+n,a>1?`${a*a} = ${a}²`:'geen (behalve 1)')+rw('controle',`${a}² · ${b} = ${a*a*b}`)+rw('benadering',`√${n} ≈ ${nl(Math.round(Math.sqrt(n)*1000)/1000)}`);
+    caption('Wortels herleiden',b===1?`${n} is zelf een kwadraat.`:'Onder het wortelteken blijft een getal zonder kwadraat over.');return;}
+  const a=V.a,b=V.b,coef=[a*b,a+b,1];
+  toon(oppModel(['x',String(b)],['x',String(a)],['x²',b?xs(b):'',a?xs(a):'',a*b?String(a*b):''],[[5,Math.max(.01,b*.6)],[5,Math.max(.01,a*.6)]],`(x + ${a})(x + ${b})`));
+  $('#vform').textContent=`(x + ${a})(x + ${b}) = ${poly(coef)}`;
+  $('#vtab').innerHTML=rw('vier vakken',`x² + ${b}x + ${a}x + ${a*b}`)+rw('samen',poly(coef))+(a===b?rw('merkwaardig','(x + '+a+')² = x² + 2 · '+a+'x + '+a+'²'):'');
+  caption('Oppervlaktemodel',a===b?'Een vierkant: de twee rechthoeken ax zijn even groot. Daarom staat er 2ab.':'Elk vak is een product. Samen is het de hele rechthoek.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Haakjes',s:[
+    {t:'Eén paar haakjes',p:'Bij 3(x − 4) vermenigvuldig je 3 met <b>elke</b> term in de haakjes: 3 · x = 3x en 3 · −4 = −12. Dus 3(x − 4) = <b>3x − 12</b>.',sc:()=>blad('3(x − 4)',['= 3 · x + 3 · −4','= 3x − 12'])},
+    {t:'Min voor de haakjes',p:'−2(x − 5) = −2x <b>+ 10</b>. Min keer min is plus. Een min voor de haakjes verandert alle tekens.',sc:()=>blad('−2(x − 5)',['= −2 · x + −2 · −5','= −2x + 10'])},
+    {t:'Twee haakjes',p:'Bij (x + 2)(x + 3) doe je elke term keer elke term: 4 producten. x² + 3x + 2x + 6 = <b>x² + 5x + 6</b>.',sc:()=>oppModel(['x','3'],['x','2'],['x²','3x','2x','6'],[[5,3*.6],[5,2*.6]],'(x + 2)(x + 3)')}]},
+  {n:'Merkwaardig',s:[
+    {t:'Kwadraat van een som',p:'(a + b)² = (a + b)(a + b) = a² + ab + ab + b² = <b>a² + 2ab + b²</b>. In het model zie je twee rechthoeken ab.',sc:()=>oppModel(['a','b'],['a','b'],['a²','ab','ab','b²'],[[4,2],[4,2]],'(a + b)²')},
+    {t:'Pas op',p:'(x + 3)² is <b>niet</b> x² + 9. Het is x² + 6x + 9. De middelste term 2 · x · 3 = 6x vergeet je snel.',sc:()=>oppModel(['x','3'],['x','3'],['x²','3x','3x','9'],[[5,1.8],[5,1.8]],'(x + 3)² = x² + 6x + 9')},
+    {t:'Som keer verschil',p:'(a + b)(a − b) = a² − ab + ab − b² = <b>a² − b²</b>. De middelste termen vallen weg. (x + 5)(x − 5) = x² − 25.',sc:()=>blad('(x + 5)(x − 5)',['= x² − 5x + 5x − 25','= x² − 25'])}]},
+  {n:'Breuken',s:[
+    {t:'Wegstrepen',p:'Je mag alleen wegstrepen wat met <b>keer</b> vastzit aan de hele teller en de hele noemer. 6x² / 2x = (6 : 2) · (x² : x) = <b>3x</b>.',sc:()=>blad('6x² / 2x',['= 3 · x² / x','= 3x'])},
+    {t:'Een som in de teller',p:'(4x + 8) / 4: deel <b>beide</b> termen door 4: x + 2. Je mag niet alleen de 4 en de 8 wegstrepen.',sc:()=>blad('(4x + 8) / 4',['= 4x / 4 + 8 / 4','= x + 2'])},
+    {t:'Gebroken vergelijking',p:'12 / x = 3. Kruislings vermenigvuldigen: 3 · x = 12, dus <b>x = 4</b>. Controleer: 12 / 4 = 3.',sc:()=>blad('12 / x = 3',['3x = 12','x = 4'])}]},
+  {n:'Wortels',s:[
+    {t:'Kwadraat eruit halen',p:'√50 = √(25 · 2) = √25 · √2 = <b>5√2</b>. Zoek het grootste kwadraat (4, 9, 16, 25, …) dat in het getal past.',sc:()=>blad('√50',['= √(25 · 2)','= √25 · √2','= 5√2'])},
+    {t:'Wortel uit de noemer',p:'6 / √3: vermenigvuldig teller en noemer met √3. Dat geeft 6√3 / 3 = <b>2√3</b>.',sc:()=>blad('6 / √3',['= 6√3 / (√3 · √3)','= 6√3 / 3','= 2√3'])},
+    {t:'Wortelvergelijking',p:'√(x + 3) = 5. Kwadrateer beide kanten: x + 3 = 25, dus x = 22. <b>Controleer</b>: √25 = 5. Bij √(…) = −5 is er geen oplossing: een wortel is nooit negatief.',sc:()=>blad('√(x + 3) = 5',['x + 3 = 25','x = 22'])}]},
+  {n:'Kwadraatafsplitsen',s:[
+    {t:'Halveer het getal bij x',p:'x² + 6x + 2. De helft van 6 is 3. (x + 3)² = x² + 6x + 9.',sc:()=>blad('x² + 6x + 2',['(x + 3)² = x² + 6x + 9'])},
+    {t:'Corrigeer',p:'(x + 3)² geeft 9, maar je wilt 2. Dus trek 7 af: x² + 6x + 2 = <b>(x + 3)² − 7</b>.',sc:()=>blad('x² + 6x + 2',['= (x + 3)² − 9 + 2','= (x + 3)² − 7'])}]},
+];
+const LAB={id:'herleidlab',titel:'Herleidlab',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
+  leerpadNoot:'Typ formules zoals x^2 + 5x + 6 of x² + 5x + 6. Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
+  uitlegInfo:['Wat is herleiden?','Herleiden is een formule korter of eenvoudiger opschrijven zonder dat de waarde verandert. Vul je een getal in, dan komt er voor en na het herleiden hetzelfde uit.'],
+  doelen:['Je kunt haakjes wegwerken, ook met een min voor de haakjes.','Je kunt twee haakjes en een tweeterm keer een drieterm uitwerken.','Je kunt de merkwaardige producten gebruiken.','Je kunt breuken met letters vereenvoudigen.','Je kunt gebroken vergelijkingen oplossen.','Je kunt wortels herleiden en een wortel uit de noemer wegwerken.','Je kunt wortelvergelijkingen oplossen en controleren.','Je kunt kwadraatafsplitsen.'],
+  opRij:`<table><thead><tr><th>Regel</th><th>Voorbeeld</th></tr></thead><tbody>
+    <tr><td>(a + b)² = a² + 2ab + b²</td><td>(x + 3)² = x² + 6x + 9</td></tr>
+    <tr><td>(a − b)² = a² − 2ab + b²</td><td>(x − 4)² = x² − 8x + 16</td></tr>
+    <tr><td>(a + b)(a − b) = a² − b²</td><td>(x + 5)(x − 5) = x² − 25</td></tr>
+    <tr><td>√(a · b) = √a · √b</td><td>√50 = 5√2</td></tr>
+    <tr><td>a / √b = a√b / b</td><td>6 / √3 = 2√3</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>
