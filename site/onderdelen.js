@@ -304,6 +304,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Ongelijkhedenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
+    plaatje: "img/ongelijkhedenlab.jpg",
+    bestand: "wiskunde/ongelijkhedenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Herleidlab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Oefenen",
