@@ -6,7 +6,7 @@ krijgen afzonderlijke bronkandidaten.
 
 | Ontwerp | Vorm 1 | Vorm 2 | Zelfstandig bewijs |
 | --- | --- | --- | --- |
-| `rk.g.014` Exact delen | Kies één van twee geldige splitsingen en reken beide deelstappen uit. | Kies het grootste passende veelvoud en werk de resterende deelstap uit. | Het grootste veelvoud of de gekozen geldige indeling en het resultaat zijn aparte antwoorden. De getallen komen uit de bestaande 4J-maker. |
+| `rk.g.014` Exact delen | Kies één van twee geldige splitsingen en reken beide deelstappen uit. | Kies het grootste passende veelvoud en werk de positieve resterende deelstap uit. | Het grootste veelvoud of de gekozen geldige indeling en het resultaat zijn aparte antwoorden. De getallen komen uit de bestaande 4J-maker. |
 | `rk.v.020` Gelijkvormigheid | Kies de overeenkomstige zijde en bepaal de lengte. | Bepaal de factor en de ontbrekende lengte, ook in omgekeerde richting. | Gedraaide of gespiegelde driehoeken behouden dezelfde vorm. De factor en de gevraagde lengte kloppen exact. |
 | `rk.m.033` Routes en plaatsbepaling | Volg de route en bepaal de bestemming en afstand. | Kies de kortste getoonde route die de bestemming bereikt. | De route bereikt de bestemming en gebruikt de aangegeven kaartoriëntatie, ook wanneer noord niet boven ligt. |
 | `rk.b.006` Coördinaten aflezen | Geef x en y afzonderlijk. | Kies het geordende paar bij P en lees Q zelfstandig af. | Stappen en tekens zijn afgeleid uit de assen. De tiers gaan van positieve gehele waarden via kwadranten naar halve coördinaten. |

@@ -14,7 +14,7 @@ export const exactDelen = kandidaat('rk.g.014',['splitsen','deelstap'],(tier,var
   const geschikt=stappen.map(k=>({indeling:label(k),a:k*d,b:(q-k)*d,quotiënt:q}));
   const fout=`${hoofd} en ${q-hoofd+1} groepen`;
   const stapGrootte=[1,5,10,10,10][tier-1];
-  const eerste=Math.max(1,Math.floor(q/stapGrootte)*stapGrootte);
+  const eerste=Math.max(2,Math.floor((q-1)/stapGrootte)*stapGrootte);
   const deelsom=eerste*d;
   return {
     prompt:splitsen?`Verdeel ${n} in gelijke groepen van ${d}. Kies een verdeling over twee deelstappen. Hoeveel voorwerpen gaan in elke deelstap?`
@@ -27,7 +27,7 @@ export const exactDelen = kandidaat('rk.g.014',['splitsen','deelstap'],(tier,var
       getal('quotiënt','Totaal aantal groepen','Tel het aantal groepen uit beide stappen op.',{notation:'integer'}),
     ]:[
       keuze('begin','Grootste passende eerste deelstap','Kies het grootste getoonde veelvoud dat niet meer is dan het deeltal.',
-        shuffle([String(Math.max(0,deelsom-d)),String(deelsom),String((q+1)*d)],trek)),
+        shuffle([String(deelsom-d),String(deelsom),String((q+1)*d)],trek)),
       getal('over','Hoeveel blijft over na deze stap?','Trek de gekozen stap van het deeltal af.',{notation:'integer'}),
       getal('quotiënt','Totaal aantal groepen','Deel het overgebleven aantal door de deler en voeg de groepen samen.',{notation:'integer'}),
     ],

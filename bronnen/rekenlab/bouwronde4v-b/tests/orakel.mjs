@@ -3,6 +3,7 @@ function exact(v) {
   const q=n/d;
   if(v.variant==='deelstap') {
     const stap=Math.max(...v.velden[0].options.map(Number).filter(a=>a<=n&&a%d===0));
+    if (!(stap > 0 && stap < n)) throw Error('Beide deelstappen moeten een positief deel van het deeltal bevatten.');
     return {begin:String(stap),over:n-stap,'quotiënt':q};
   }
   const goed=v.velden[0].options.filter(o=>o.match(/\d+/g).map(Number).reduce((a,b)=>a+b,0)===q);
