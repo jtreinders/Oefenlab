@@ -85,6 +85,9 @@ window.VAKKEN = [
   { id: "presentatielab", naam: "Presentaties", kleur: "#16233b", onderwerpen: [
     { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
   ]},
+  { id: "proefjes", naam: "Proefjes", kleur: "#16233b", onderwerpen: [
+    { id: "proefjes", naam: "Alle vakken", icoon: "kolf" }
+  ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
@@ -842,6 +845,17 @@ window.ONDERDELEN = [
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
     plaatje: "img/presentatielab.jpg",
     bestand: "presentatielab/index.html"
+  },
+
+  /* ================= Proefjes (alle vakken) ================= */
+  {
+    vak: "proefjes", onderwerp: "proefjes",
+    titel: "Proefjeslab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Hulpmiddel",
+    tekst: "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",
+    plaatje: "img/proefjeslab.jpg",
+    bestand: "proefjes/index.html"
   },
   /* ================= Engels (tijdelijk) ================= */
   {
