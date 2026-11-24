@@ -1,0 +1,24 @@
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
+.beeld4t { display: block; width: min(100%, 23rem); }
+.rooster { stroke: #9aaccc; }
+.as { stroke: #173364; stroke-width: 2; }
+.aslabel { text-anchor: middle; fill: #132447; font-size: 13px; }
+.punt { fill: #1d4fd8; }
+.doorsnede, .blok { fill: #d8e6ff; stroke: #253c66; stroke-width: 1; }
+.leeg { fill: #fff; stroke: #9aaccc; stroke-width: 1; }
+.zijde, .ronde-zijde { fill: #dce9ff; stroke: #1d355b; stroke-width: 2; }
+.zijde-1 { fill: #c2d6f9; }
+.zijde-2 { fill: #ebf2ff; }
+.verborgen-ribbe { stroke: #3d5579; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dubbelbeeld, .aanzichten { display: flex; flex-wrap: wrap; gap: .8rem; }
+.aanzichten figure { margin: .3rem 0; width: 5.2rem; }
+.dubbelbeeld figure { margin: 0; width: min(100%, 14rem); }
+.kijkkolom { box-shadow: inset 0 0 0 2px #183d97; background: #e5eeff; }
+.uitkomsten { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; }
+.uitkomsten li { display: grid; place-content: center; min-height: 44px; min-width: 3rem; padding: 0 .35rem; border: 1px solid #9aaccc; }
+#beeld table { table-layout: fixed; font-size: .85rem; }
+#beeld th, #beeld td { padding: .15rem; overflow-wrap: anywhere; }
+.bediening > label:first-child { flex: 0 1 100%; }
+#vaardigheid { width: min(100%, 29rem); }
