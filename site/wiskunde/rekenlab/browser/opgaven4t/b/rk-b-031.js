@@ -1,6 +1,7 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
 // Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.
 import { kandidaat, getal, keuze } from '../../opgaven4s/a/opgave.js';
+import { shuffle } from '../../gegevens4q/gegevens.js';
 
 const reeks = n => Array.from({length: n}, (_, i) => i + 1);
 const tel = (uitkomsten, voorwaarde) => uitkomsten.filter(voorwaarde).length;
@@ -49,8 +50,8 @@ export const eenvoudigeKansen = kandidaat('rk.b.031', ['dobbelsteen', 'kaartjes'
       getal('totaal', 'Aantal mogelijke uitkomsten', 'Tel alle even waarschijnlijke uitkomsten.', geheel),
       getal('kans', 'Kans als breuk', 'Zet het gunstige aantal boven en het totale aantal onder.', { notation: 'fraction' }),
       ...(tier >= 3 ? [keuze('gelijkkansig', 'Waarom mag je de uitkomsten op deze manier tellen?',
-        'Controleer welke aanname over de uitkomsten in de vraag staat.', [aanname,
-          'Elke mogelijke som heeft evenveel kans.', 'Een kleur is altijd even waarschijnlijk als een andere kleur.'])] : []),
+        'Controleer welke aanname over de uitkomsten in de vraag staat.', shuffle([aanname,
+          'Elke mogelijke som heeft evenveel kans.', 'Een kleur is altijd even waarschijnlijk als een andere kleur.'], trek))] : []),
     ],
     signalen: [variant, ...(tier >= 3 ? ['gelijkkansigheid-verantwoorden'] : [])],
     oplossingen: { gunstig: doel, totaal, kans: `${doel}/${totaal}`, ...(tier >= 3 ? {gelijkkansig: aanname} : {}) },

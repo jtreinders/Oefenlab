@@ -2,6 +2,7 @@
 // Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.
 import { kandidaat, getal, keuze } from '../../opgaven4s/a/opgave.js';
 import { balk } from '../../opgaven4s/b/lichamen.js';
+import { shuffle } from '../../gegevens4q/gegevens.js';
 
 const nl = n => String(n).replace('.', ',');
 
@@ -26,7 +27,7 @@ function prisma(tier, trek) {
       getal('inhoud', 'Inhoud in cm³', 'Vermenigvuldig de oppervlakte van de dwarsdoorsnede met de loodrechte lengte.'),
       ...(tier >= 3 ? [keuze('voorwaarde', 'Waarom mag je de doorsnede met de lengte vermenigvuldigen?',
         'Bedenk of de dwarsdoorsnede onderweg van vorm of grootte verandert.',
-        ['De dwarsdoorsnede blijft onderweg gelijk.', 'Alle vlakken zijn vierkanten.', 'Elke lengte is even groot.'])] : []),
+        shuffle(['De dwarsdoorsnede blijft onderweg gelijk.', 'Alle vlakken zijn vierkanten.', 'Elke lengte is even groot.'], trek))] : []),
     ],
     signalen: ['prisma-berekenen', ...(tier >= 3 ? ['formulevoorwaarde'] : [])],
     oplossingen: { doorsnede: opp, inhoud: opp * lengte, ...(tier >= 3 ? {voorwaarde: 'De dwarsdoorsnede blijft onderweg gelijk.'} : {}) },
@@ -51,13 +52,13 @@ function samengesteld(tier, trek) {
   const soort = weghalen ? 'Trek af' : 'Tel op';
   return {
     prompt: weghalen
-      ? `Uit de bovenste hoek van een balk van ${a.join(' × ')} cm is een rechthoekig stuk van ${b.join(' × ')} cm gehaald. Bereken de overgebleven inhoud.`
-      : `Een blok van ${b.join(' × ')} cm staat op een blok van ${a.join(' × ')} cm. De blokken overlappen niet. Bereken de totale inhoud.`,
+      ? `Uit de bovenste hoek van blok A (${a.join(' × ')} cm) is stuk B (${b.join(' × ')} cm) gehaald. Bereken de overgebleven inhoud.`
+      : `Blok B (${b.join(' × ')} cm) staat op blok A (${a.join(' × ')} cm). De blokken overlappen niet. Bereken de totale inhoud.`,
     visual: { soort: 'delen', a, b, weghalen, modellen: [balk(a), balk(b)] },
     velden: [
       keuze('bewerking', 'Wat doe je met de twee inhouden?', 'Let erop of er materiaal bijkomt of verdwijnt.', ['Tel op', 'Trek af']),
-      getal('a', 'Inhoud van het grootste blok in cm³', 'Vermenigvuldig de drie maten van het eerste blok.'),
-      getal('b', 'Inhoud van het kleinere blok in cm³', 'Vermenigvuldig de drie maten van het tweede blok.'),
+      getal('a', 'Inhoud van blok A in cm³', 'Vermenigvuldig de drie maten van blok A.'),
+      getal('b', 'Inhoud van blok B in cm³', 'Vermenigvuldig de drie maten van blok B.'),
       getal('inhoud', 'Totale inhoud in cm³', 'Pas de gekozen bewerking toe op de twee tussenuitkomsten.'),
     ],
     signalen: ['inhoud-samenstellen', weghalen ? 'inhoud-uitsparing' : 'inhoud-samenvoegen'],
