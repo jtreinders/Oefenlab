@@ -4,6 +4,25 @@ import { shuffle } from '../bouwronde4q/gegevens.mjs';
 const reeks = n => Array.from({length: n}, (_, i) => i);
 const hoogtes = matrix => matrix[0].map((_, i) => Math.max(...matrix.map(rij => rij[i])));
 
+function aanzichtopties(profiel, maximum, trek) {
+  const mogelijkheden = [profiel];
+  const gezien = new Set([JSON.stringify(profiel)]);
+  function voegToe(alternatief) {
+    const sleutel = JSON.stringify(alternatief);
+    if (gezien.has(sleutel)) return;
+    gezien.add(sleutel);
+    mogelijkheden.push(alternatief);
+  }
+  for (let i = 0; i < 12 && mogelijkheden.length < 3; i++) {
+    voegToe(profiel.map(rij => rij.map(hoogte => trek(0, 1) ? hoogte : trek(0, maximum))));
+  }
+  for (let vak = 0; vak < 2 && mogelijkheden.length < 3; vak++) {
+    voegToe(profiel.map((rij, i) => rij.map((hoogte, j) =>
+      i === 0 && j === vak ? (hoogte + 1) % (maximum + 1) : hoogte)));
+  }
+  return shuffle(mogelijkheden, trek).map((matrix, i) => ({ id: String.fromCharCode(65 + i), matrix }));
+}
+
 export const aanzichten = kandidaat('rk.m.031', ['aanzicht', 'kijklijn'], (tier, variant, trek) => {
   const n = [2,3,3,4,4][tier - 1];
   const hoogte = tier <= 2 ? 2 : tier === 3 ? 3 : 4;
@@ -19,16 +38,13 @@ export const aanzichten = kandidaat('rk.m.031', ['aanzicht', 'kijklijn'], (tier,
   if (vanAchter) volgorde.reverse();
   const bezet = volgorde.filter(rij => stapels[rij][kolom] >= zichtHoogte);
   const eerst = bezet.length ? String(bezet[0] + 1) : 'Geen';
-  const opties = shuffle([profiel,
-    profiel.map((rij,i) => rij.map((v,j) => i === 0 && j === 0 ? (kant === 'boven' ? 1-v : (v+1)%(hoogte+1)) : v)),
-    profiel.map((rij,i) => rij.map((v,j) => i === 0 && j === 1 ? (kant === 'boven' ? 1-v : (v+1)%(hoogte+1)) : v)),
-  ], trek).map((matrix, i) => ({id: String.fromCharCode(65+i), matrix}));
+  const opties = aanzicht ? aanzichtopties(profiel, kant === 'boven' ? 1 : hoogte, trek) : [];
   const juist = opties.find(keuze => keuze.matrix === profiel);
   return {
     prompt: aanzicht
       ? `Gebruik het bouwplan. Kies het aanzicht van ${kant === 'boven' ? 'bovenaf' : kant === 'links' ? 'links' : 'voren'}. Elke waarde is de hoogte van een stapel blokjes.${kant === 'links' ? ' De linkerkant van het aanzicht begint bij rij 1.' : ''}`
       : `Kijk vanaf ${vanAchter ? 'de achterkant' : 'de voorkant'} door kolom ${kolom + 1} op hoogte ${zichtHoogte}. Welke rij zie je als eerste op die lijn?`,
-    visual: { soort: 'aanzichten', stapels, kant, kolom, zichtHoogte, vanAchter, opties: aanzicht ? opties : [] },
+    visual: { soort: 'aanzichten', stapels, kant, kolom, zichtHoogte, vanAchter, opties },
     velden: aanzicht ? [
       keuze('aanzicht', 'Aanzicht', 'Volg de kijkrichting. Bij een zijaanzicht is per rij of kolom alleen de hoogste stapel bepalend.',
         opties.map(({id}) => id)),
