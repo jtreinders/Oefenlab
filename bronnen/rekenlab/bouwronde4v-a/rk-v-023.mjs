@@ -3,6 +3,8 @@ import { table } from '../bouwronde4q/gegevens.mjs';
 import { R, div, mul, show } from '../../../site/wiskunde/rekenlab/meten4e/gemeenschappelijk.mjs';
 import { compare, text } from '../../../site/wiskunde/rekenlab/rational.mjs';
 
+const euro = cent => (cent / 100).toFixed(2).replace('.', ',');
+
 export const eenheidsprijzen = kandidaat('rk.v.023',['eenheidsprijs','voorwaardelijk-aanbod'],(tier,variant,trek)=>{
   const voorwaarde=variant==='voorwaardelijk-aanbod';
   const kgA=[250,250,350,450,750][tier-1];
@@ -18,10 +20,10 @@ export const eenheidsprijzen = kandidaat('rk.v.023',['eenheidsprijs','voorwaarde
   const b=div(mul(R(centB,100),R(1000)),R(kgB));
   const winkel=compare(a,b)<0?'A':compare(a,b)>0?'B':'Even duur';
   return {
-    prompt:`Je vergelijkt twee zakken havermout. Welke aanbieding kost per kilogram het minst?${voorwaarde?` Je koopt ${aantal} ${aantal===1?'zak':'zakken'} bij één winkel.`:''}`,
+    prompt:`Je vergelijkt twee zakken havermout. Welke aanbieding kost per kilogram het minst?${voorwaarde?` Je koopt ${aantal} ${aantal===1?'zak':'zakken'} bij één winkel.`:''} Geef de prijzen per kilogram exact. Je mag een breuk gebruiken.`,
     visual:{soort:'tabellen',tafels:[table('Winkels',['Winkel','Inhoud (g)','Prijs per zak (euro)','Voorwaarde'],[
-      ['A',kgA,show(R(centA,100)),voorwaarde?`Vanaf ${grens} zakken ${korting} cent korting per zak`:'Geen'],
-      ['B',kgB,show(R(centB,100)),'Geen'],
+      ['A',kgA,euro(centA),voorwaarde?`Vanaf ${grens} zakken ${korting} cent korting per zak`:'Geen'],
+      ['B',kgB,euro(centB),'Geen'],
     ])]},
     velden:[
       ...(voorwaarde?[keuze('korting','Geldt de korting in winkel A?','Vergelijk het aantal zakken met het vereiste minimum.',['Ja','Nee'])]:[]),

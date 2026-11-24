@@ -19,7 +19,11 @@ export const vermenigvuldiging = kandidaat('rk.g.010',['bouw-rechthoek','bouw-gr
     ],
     oplossingen:{groepen,per,totaal,...(raster&&tier===4?{extra:groepen}:{})},
     signalen:[raster?'rechthoek-construeren':'groepjesmodel-construeren'],
-    hints:bron.hints,
+    hints:raster?bron.hints:[
+      'Bepaal eerst hoeveel zakjes je nodig hebt.',
+      'Doe in elk zakje hetzelfde aantal fiches.',
+      'Vermenigvuldig het aantal zakjes met het aantal fiches per zakje.',
+    ],
     uitleg:`${groepen} gelijke groepen van ${per} geven ${totaal} in totaal.`,
   };
 });
