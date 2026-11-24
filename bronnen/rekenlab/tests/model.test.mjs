@@ -89,3 +89,6 @@ import '../bouwronde4s-b/tests/model.test.mjs';
 
 // Gerichte bronproef voor bouwronde 4U, pakket A.
 import '../bouwronde4u-a/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4U, pakket B.
+import '../bouwronde4u-b/tests/model.test.mjs';
