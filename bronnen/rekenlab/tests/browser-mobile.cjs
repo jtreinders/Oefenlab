@@ -134,10 +134,13 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
- const outcomes=await Promise.all([answerStates,matrices]);
+ // De mobiele basis heeft haar browser gesloten. Start 4J op de eigen
+ // contexten terwijl de procentmatrices op hun eigen origins afronden.
+ const arithmetic=require('./browser-arithmetic.cjs')({base,part:'basis-tweede'})
+  .then(()=>({ok:true}),error=>({ok:false,error}));
+ const outcomes=await Promise.all([answerStates,matrices,arithmetic]);
  const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
- await require('./browser-arithmetic.cjs')({base,part:'basis-tweede'});
  console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,matrices]);await browser?.close();server?.kill();});
