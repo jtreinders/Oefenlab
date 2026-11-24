@@ -8,7 +8,7 @@ module.exports = async function round4s({ browser, base, engine }) {
   const cases = [
     ['rk.m.020', 'instellen'], ['rk.m.020', 'aflezen'], ['rk.m.022', 'kalender'], ['rk.m.022', 'dienstregeling'],
     ['rk.m.013', 'driehoek'], ['rk.m.014', 'ontleden'], ['rk.m.017', 'blokjes'], ['rk.v.019', 'naar-werkelijkheid'],
-    ['rk.m.030', 'herkennen'], ['rk.b.030', 'noteren'],
+    ['rk.m.030', 'herkennen'], ['rk.b.030', 'noteren'], ['rk.b.030', 'duiden'],
   ];
   let serial = 0;
   for (const width of [390, 1280]) {
@@ -22,30 +22,16 @@ module.exports = async function round4s({ browser, base, engine }) {
       page.on('response', response => {
         if (response.status() >= 400 && !response.url().endsWith('favicon.ico')) errors.push(response.url());
       });
-      await page.goto(base + '/wiskunde/rekenlab/');
+      const url = base + '/wiskunde/rekenlab/';
+      await page.goto(url);
       const panel = page.locator('.round4s');
       const button = name => panel.getByRole('button', { name, exact: true });
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
       const controleer = page.locator('#check');
       async function verstuur() {
-        if (!mobile) {
-          await controleer.press('Enter');
-          return;
-        }
-        // Gebruik na het scrollen het raakpunt dat de pagina zelf ziet.
-        // locator.tap() berekent in WebKit opnieuw de scroll en positie.
-        await controleer.evaluate(knop => knop.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        const target = await page.waitForFunction(() => {
-          const knop = document.querySelector('#check');
-          if (!knop || knop.disabled) return false;
-          const {left, top, width, height} = knop.getBoundingClientRect();
-          const x = left + width / 2;
-          const y = top + height / 2;
-          return knop.contains(document.elementFromPoint(x, y)) && {x, y};
-        });
-        const {x, y} = await target.jsonValue();
-        await target.dispose();
-        await page.touchscreen.tap(x, y);
+        // Ook de geselecteerde tekst in een keuzelijst moet binnen het scherm blijven.
+        assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), 'Antwoordvelden passen na invoer');
+        await use(controleer);
       }
       const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenlab_v1')));
       const control = id => page.locator(`[data-field="${id}"] :is(input,select)`);
@@ -56,7 +42,7 @@ module.exports = async function round4s({ browser, base, engine }) {
         practice.start({ skillIds: [skillId], seed: 42, sessionId: `4s-${++serial}` });
         Object.assign(practice.session.pending, { tier: 5, variant, seed: 1234 });
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.reload();
+        await page.goto(url + '?proef=' + serial);
         await panel.waitFor();
         return currentQuestion(practice.session.pending);
       }
