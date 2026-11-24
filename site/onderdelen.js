@@ -303,6 +303,33 @@ window.ONDERDELEN = [
     bestand: "wiskunde/parabolenlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Lijnenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
+    plaatje: "img/lijnenlab.jpg",
+    bestand: "wiskunde/lijnenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Groeilab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
+    plaatje: "img/groeilab.jpg",
+    bestand: "wiskunde/groeilab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Ongelijkhedenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
+    plaatje: "img/ongelijkhedenlab.jpg",
+    bestand: "wiskunde/ongelijkhedenlab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Herleidlab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
