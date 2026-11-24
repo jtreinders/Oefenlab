@@ -22,12 +22,13 @@ export const schatten = kandidaat('rk.g.050', ['benaderen', 'grootte-controleren
   const passendeBenadering = `${nl(afgerondA)} ${op} ${nl(afgerondB)}`;
   const benaderingen = shuffle([passendeBenadering,
     `${nl(afgerondA * 10)} ${op} ${nl(afgerondB)}`, `${nl(afgerondA)} ${op} ${nl(afgerondB * 10)}`], trek);
+  const andereSchatting = !benaderen && tier >= 3 ? schatting * (trek(0, 1) === 0 ? 2 : 20) : null;
   return {
     prompt: benaderen
       ? `Schat ${nl(a)} ${op} ${nl(b)}. Rond het eerste getal af op een veelvoud van ${nl(stapA)} en het tweede op een veelvoud van ${nl(stapB)}. Reken met die benaderingen.`
       : `Welke orde van grootte past bij ${nl(a)} ${op} ${nl(b)}? Schat eerst. Kies daarna welke uitkomst in de juiste buurt ligt.`,
     visual: { soort: 'uitdrukkingen', links: `${nl(a)} ${op} ${nl(b)}`, rechts: '≈ □',
-      getallen: [a, b], stappen: [stapA, stapB], bewerking: op },
+      getallen: [a, b], stappen: [stapA, stapB], bewerking: op, andereSchatting },
     velden: benaderen ? [
       getal('eerste', 'Benadering eerste getal', 'Kies het dichtstbijzijnde veelvoud van de eerste stap.'),
       getal('tweede', 'Benadering tweede getal', 'Kies het dichtstbijzijnde veelvoud van de tweede stap.'),
@@ -35,12 +36,13 @@ export const schatten = kandidaat('rk.g.050', ['benaderen', 'grootte-controleren
     ] : [
       keuze('getallen', 'Kies een passende berekening met ronde getallen', 'De ronde getallen moeten dicht bij de oorspronkelijke getallen liggen.', benaderingen),
       keuze('grootte', 'Kies de passende orde van grootte', 'Vervang de getallen door nabije ronde getallen en vergelijk de uitkomsten.', opties),
-      ...(tier >= 3 ? [keuze('nulcontrole', 'Kan de uitkomst meer dan tien keer zo groot zijn als jouw schatting?',
-        'Kijk hoeveel de afgeronde factoren van de oorspronkelijke factoren verschillen.', ['Ja', 'Nee'])] : []),
+      ...(tier >= 3 ? [keuze('nulcontrole', `Een leerling schat ${nl(andereSchatting)}. Is dat meer dan tien keer zo groot als een passende schatting?`,
+        'Vergelijk de schatting van de leerling met tien keer de passende schatting.', ['Ja', 'Nee'])] : []),
     ],
     signalen: [variant],
     oplossingen: benaderen ? { eerste: afgerondA, tweede: afgerondB, schatting }
-      : { getallen: passendeBenadering, grootte: buurt, ...(tier >= 3 ? { nulcontrole: 'Nee' } : {}) },
+      : { getallen: passendeBenadering, grootte: buurt,
+        ...(tier >= 3 ? { nulcontrole: andereSchatting > 10 * schatting ? 'Ja' : 'Nee' } : {}) },
     hints: [
       'Reken nog niet exact. Zoek ronde getallen dichtbij.',
       `Rond het eerste getal af bij stappen van ${nl(stapA)}. Rond het tweede af bij stappen van ${nl(stapB)}.`,

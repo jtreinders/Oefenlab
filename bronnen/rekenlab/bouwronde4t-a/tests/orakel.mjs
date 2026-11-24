@@ -71,7 +71,9 @@ function schat({visual, velden, variant}) {
     return waarde > exact / 2 && waarde < exact * 2;
   });
   return { getallen: benadering, grootte,
-    ...(velden.some(v => v.id === 'nulcontrole') ? { nulcontrole: exact > 10 * reken(unformat(benadering)) ? 'Ja' : 'Nee' } : {}) };
+    ...(velden.some(v => v.id === 'nulcontrole') ? {
+      nulcontrole: visual.andereSchatting / reken(unformat(benadering)) > 10 ? 'Ja' : 'Nee',
+    } : {}) };
 }
 
 function breuk(vraag) {
