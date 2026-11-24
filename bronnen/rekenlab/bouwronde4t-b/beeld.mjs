@@ -51,7 +51,7 @@ function delen(v) {
   const plaatjes = v.modellen.map((model, i) => {
     const figuur = document.createElement('figure');
     const bijschrift = document.createElement('figcaption');
-    bijschrift.textContent = i === 0 ? 'Groot blok A' : v.weghalen ? 'Uitgenomen hoek B' : 'Bovenste blok B';
+    bijschrift.textContent = i === 0 ? 'Blok A' : v.weghalen ? 'Uitgenomen hoek B' : 'Bovenste blok B';
     figuur.append(lichaamSvg(model, 32, 30), bijschrift);
     return figuur;
   });
