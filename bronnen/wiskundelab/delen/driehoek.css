@@ -10,3 +10,5 @@
 .p-rib.verborgen{stroke-dasharray:6 6;stroke-width:1.5}
 .p-diag{stroke:#b45309;stroke-width:3;stroke-dasharray:9 5}
 .p-diag2{stroke:var(--green);stroke-width:4}
+.p-boog{fill:none;stroke:var(--green);stroke-width:3}
+.p-boogtxt{font-size:18px;font-weight:700;fill:var(--green);paint-order:stroke;stroke:#fff;stroke-width:5px}
