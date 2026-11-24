@@ -303,6 +303,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/parabolenlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Groeilab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
+    plaatje: "img/groeilab.jpg",
+    bestand: "wiskunde/groeilab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Ongelijkhedenlab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
