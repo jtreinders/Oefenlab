@@ -17,7 +17,8 @@ module.exports = async function round4t({ browser, base, engine }) {
       page.setDefaultTimeout(8000);
       const fouten = [];
       page.on('pageerror', fout => fouten.push(fout.message));
-      await page.goto(base + '/wiskunde/rekenlab/');
+      const url = base + '/wiskunde/rekenlab/';
+      await page.goto(url);
       const visual = page.locator('.round4t');
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
       const snap = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenlab_v1')));
@@ -27,7 +28,7 @@ module.exports = async function round4t({ browser, base, engine }) {
         Object.assign(p.session.pending, { tier: 5, variant, seed: 1234 });
         const q = publicQuestion(generate(p.session.pending));
         await page.evaluate(s => localStorage.setItem('rekenlab_v1', JSON.stringify(s)), p.snapshot());
-        await page.reload();
+        await page.goto(url + '?proef=' + encodeURIComponent(skillId + '-' + variant));
         await visual.waitFor();
         return q;
       };
@@ -58,6 +59,7 @@ module.exports = async function round4t({ browser, base, engine }) {
             assert.match(await visual.textContent(), /Verticale labels:/);
           }
         }
+        assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), skillId + ' ' + variant);
         await use(page.locator('#check'));
         await page.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
         assert.equal((await snap()).session.results.length, 1);
