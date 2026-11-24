@@ -86,3 +86,6 @@ import '../bouwronde4t-a/tests/model.test.mjs';
 // 4S bronpakket A. Zelfstandige makers, zonder registratie in de leerlingroute.
 import '../bouwronde4s-a/tests/model.test.mjs';
 import '../bouwronde4s-b/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4U, pakket A.
+import '../bouwronde4u-a/tests/model.test.mjs';
