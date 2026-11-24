@@ -95,3 +95,6 @@ import '../bouwronde4u-b/tests/model.test.mjs';
 
 // Gerichte bronproef voor bouwronde 4V, pakket A.
 import '../bouwronde4v-a/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4V, pakket B.
+import '../bouwronde4v-b/tests/model.test.mjs';
