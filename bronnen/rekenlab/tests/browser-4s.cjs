@@ -26,6 +26,13 @@ module.exports = async function round4s({ browser, base, engine }) {
       const panel = page.locator('.round4s');
       const button = name => panel.getByRole('button', { name, exact: true });
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
+      const controleer = page.locator('#check');
+      async function verstuur() {
+        // WebKit brengt een knop onder een lange opgave soms niet in beeld
+        // bij een tap. Scroll eerst zoals de leerling en tik dan echt aan.
+        if (mobile) await controleer.evaluate(knop => knop.scrollIntoView({ block: 'center' }));
+        await use(controleer);
+      }
       const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenlab_v1')));
       const control = id => page.locator(`[data-field="${id}"] :is(input,select)`);
       const good = () => page.locator('#feedback').filter({ hasText: '✓ Goed' }).waitFor();
@@ -84,7 +91,7 @@ module.exports = async function round4s({ browser, base, engine }) {
           assert.equal(await control(variant === 'instellen' ? 'stand' : 'indeling').inputValue(), voor);
           if (variant === 'ontleden') assert.ok(await panel.locator('.deel-b').isVisible());
         }
-        await use(page.locator('#check'));
+        await verstuur();
         await good();
         await page.reload();
         await good();
@@ -104,7 +111,7 @@ module.exports = async function round4s({ browser, base, engine }) {
       await panel.waitFor();
       for (let i = 0; i < 10; i++) {
         await fill(currentQuestion((await saved()).session.pending));
-        await use(page.locator('#check'));
+        await verstuur();
         await good();
         if (i < 9) {
           await use(page.locator('#next'));
