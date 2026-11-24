@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Bouwt de wiskundelabs uit bronnen/wiskundelab naar site/wiskunde/<id>.html.
+
+Per lab staat in labs/<id>/:
+  meta.json   {"titel", "ondertitel", "beschrijving", "beeldnaam"}
+  docent.html de inhoud van het blok "Voor de docent"
+  lab.js      het object LAB en de vragen (gebruikt motor.js)
+  lab.css     (mag ontbreken) extra opmaak voor dit lab
+
+Gebruik:
+  python3 bronnen/wiskundelab/bouw.py            alles bouwen
+  python3 bronnen/wiskundelab/bouw.py <id>       één lab bouwen
+  python3 bronnen/wiskundelab/bouw.py --check    controleren of site/ gelijk is aan de bron
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+BRON = Path(__file__).resolve().parent
+ROOT = BRON.parent.parent
+SITE = ROOT / 'site' / 'wiskunde'
+
+
+def bouw(lab_id: str) -> str:
+    map_ = BRON / 'labs' / lab_id
+    meta = json.loads((map_ / 'meta.json').read_text(encoding='utf-8'))
+    css = (map_ / 'lab.css').read_text(encoding='utf-8').strip() if (map_ / 'lab.css').exists() else ''
+    vervang = {
+        '{{ID}}': lab_id,
+        '{{TITEL}}': html.escape(meta['titel']),
+        '{{ONDERTITEL}}': html.escape(meta['ondertitel']),
+        '{{BESCHRIJVING}}': html.escape(meta['beschrijving']),
+        '{{BEELDNAAM}}': html.escape(meta.get('beeldnaam', 'Het beeld')),
+        '{{CSS}}': css,
+        '{{DOCENT}}': (map_ / 'docent.html').read_text(encoding='utf-8').rstrip(),
+        '{{MOTOR}}': (BRON / 'motor.js').read_text(encoding='utf-8').rstrip(),
+        '{{LAB}}': (map_ / 'lab.js').read_text(encoding='utf-8').rstrip(),
+    }
+    uit = (BRON / 'sjabloon.html').read_text(encoding='utf-8')
+    for k, v in vervang.items():
+        uit = uit.replace(k, v)
+    return uit
+
+
+def main(argv):
+    check = '--check' in argv
+    ids = [a for a in argv if not a.startswith('--')] or sorted(p.name for p in (BRON / 'labs').iterdir() if p.is_dir())
+    fout = 0
+    for lab_id in ids:
+        doel = SITE / f'{lab_id}.html'
+        nieuw = bouw(lab_id)
+        if check:
+            if not doel.exists() or doel.read_text(encoding='utf-8') != nieuw:
+                print(f'AFWIJKING  {doel.relative_to(ROOT)} is niet gelijk aan de bron. Draai bouw.py {lab_id}.')
+                fout += 1
+            else:
+                print(f'ok  {doel.relative_to(ROOT)}')
+        else:
+            doel.write_text(nieuw, encoding='utf-8')
+            print(f'gebouwd  {doel.relative_to(ROOT)}')
+    return 1 if fout else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

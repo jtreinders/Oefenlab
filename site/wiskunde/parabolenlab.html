@@ -5,29 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parabolenlab</title>
 <meta name="description" content="Werk met kwadratische functies: functiewaarden, dal- en bergparabool, de top, de nulpuntvorm, de topvorm en formules van parabolen opstellen.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/parabolenlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../gedeeld/lab.css">
 <link rel="icon" href="data:,">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
 <style>
-/* Alleen opmaak die bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
 .stage{background:var(--card,#fff)}
 .stage svg text{font-family:inherit}
-.g-grid{stroke:var(--line);stroke-width:1}
-.g-as{stroke:var(--ink);stroke-width:2}
-.g-num{font-size:13px;fill:var(--muted)}
-.g-asnaam{font-size:16px;font-style:italic;font-weight:700;fill:var(--ink)}
-.g-titel{font-size:20px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
-.g-f{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linejoin:round}
-.g-f2{fill:none;stroke:#b45309;stroke-width:3;stroke-dasharray:10 6}
-.g-f3{fill:none;stroke:#7c3aed;stroke-width:3;stroke-dasharray:3 5;stroke-linecap:round}
-.g-spook{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 6}
-.g-symas{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 6}
-.g-pt{fill:var(--ink);stroke:#fff;stroke-width:2}
-.g-pt.top{fill:var(--green)}
-.g-ptt{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
-.g-letter{font-size:22px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:6px}
-.g-leeg{font-size:20px;fill:var(--muted)}
 .handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
 .handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .velden{display:grid;gap:8px;margin:8px 0}
@@ -35,14 +22,17 @@
 .veld>span:first-child{flex:1 1 7em;min-width:0}
 .veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
 .veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
 .formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
-.schuif{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0}
-.schuif b{font-size:1.15rem;font-style:italic}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
 .schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
 .schuif input{min-height:44px}
 .telling td:last-child{font-variant-numeric:tabular-nums}
 .doelen li{margin:.25em 0}
 @media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -60,7 +50,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="De grafiek">
-      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Grafiek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De grafiek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
@@ -75,20 +65,228 @@
 </div>
 <script src="../terug.js" defer></script>
 <script>
+const LAB_ID='parabolenlab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
 'use strict';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const APP='parabolenlab';
-const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
-const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const kies=a=>a[rnd(0,a.length-1)];
 const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
 const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
 const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
 
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=LAB.LEVELS,next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});zetTab(TAB);}
+/* ---------- Parabolenlab ---------- */
+const G=OefenGrafiek,grafiek=G.grafiek,venster=G.venster,VAST=G.VAST,GROOT=G.GROOT;
 /* ---------- formules netjes schrijven ---------- */
 // Een coëfficiënt voor een variabele: 1 → '', −1 → '−', 0,5 → '0,5'.
 const coef=a=>a===1?'':a===-1?'−':nl(a);
@@ -109,87 +307,9 @@ function fTop(a,p,q,naam='f(x)'){
 }
 const nulSym=(d,e)=>`y = a${factor(d)}${factor(e)}`;
 const topSym=(p,q)=>`y = a${p===0?'x²':`(x ${p>0?'−':'+'} ${nl(Math.abs(p))})²`}${q===0?'':(q<0?' − ':' + ')+nl(Math.abs(q))}`;
-const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
-
-/* ---------- het beeld: een assenstelsel met grafieken ---------- */
-const svg=$('#beeld');
-const GW=560,GH=520,GL=40,GR=22,GT=18,GB=34;
-let VIEW=null;
-function toon(sc){svg.setAttribute('viewBox',`0 0 ${GW} ${GH}`);svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Grafiek');}
-function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
-const stapVoor=r=>r<=18?1:r<=36?2:r<=90?5:r<=180?10:20;
-// Een venster dat alle punten bevat, met de oorsprong erin.
-function venster(pts,minHalf=6){
-  const xs=[0,...pts.map(p=>p[0])],ys=[0,...pts.map(p=>p[1])];
-  const maak=(v,extra)=>{const lo=Math.min(...v),hi=Math.max(...v),m=(lo+hi)/2,h=Math.max(minHalf,(hi-lo)/2+extra);return [Math.floor(m-h),Math.ceil(m+h)];};
-  const [x0,x1]=maak(xs,2),[y0,y1]=maak(ys,Math.max(2,(Math.max(...ys)-Math.min(...ys))*.12));
-  return {x0,x1,y0,y1};
-}
-const VAST={x0:-10,x1:10,y0:-10,y1:10},GROOT={x0:-20,x1:20,y0:-25,y1:25};
-const X=(v,x)=>GL+(x-v.x0)/(v.x1-v.x0)*(GW-GL-GR);
-const Y=(v,y)=>GT+(v.y1-y)/(v.y1-v.y0)*(GH-GT-GB);
-const f1=n=>+n.toFixed(1);
-const tx=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
-function assen(v){
-  const sx=stapVoor(v.x1-v.x0),sy=stapVoor(v.y1-v.y0),ox=klem(X(v,0),GL,GW-GR),oy=klem(Y(v,0),GT,GH-GB);let o='';
-  for(let x=Math.ceil(v.x0/sx)*sx;x<=v.x1;x+=sx){o+=`<line class="g-grid" x1="${f1(X(v,x))}" y1="${GT}" x2="${f1(X(v,x))}" y2="${GH-GB}"/>`;if(x!==0&&x!==v.x0&&x!==v.x1)o+=tx(X(v,x),klem(oy+17,GT+14,GH-GB+20),String(x).replace('-','−'),'g-num');}
-  for(let y=Math.ceil(v.y0/sy)*sy;y<=v.y1;y+=sy){o+=`<line class="g-grid" x1="${GL}" y1="${f1(Y(v,y))}" x2="${GW-GR}" y2="${f1(Y(v,y))}"/>`;if(y!==0&&y!==v.y0&&y!==v.y1)o+=tx(klem(ox-6,GL-4,GW-GR-6),Y(v,y)+4,String(y).replace('-','−'),'g-num','end');}
-  o+=`<line class="g-as" x1="${GL}" y1="${f1(oy)}" x2="${GW-GR+8}" y2="${f1(oy)}"/><path d="M${GW-GR+12} ${f1(oy)} l-10 -5 v10z" fill="var(--ink)"/>`;
-  o+=`<line class="g-as" x1="${f1(ox)}" y1="${GH-GB}" x2="${f1(ox)}" y2="${GT-6}"/><path d="M${f1(ox)} ${GT-10} l-5 10 h10z" fill="var(--ink)"/>`;
-  o+=tx(GW-GR+4,oy-9,'x','g-asnaam','end')+tx(ox+10,GT+8,'y','g-asnaam','start')+tx(ox-6,oy+17,'0','g-num','end');
-  return o;
-}
-function kromme(v,f,cls){
-  let d='',aan=false;const n=240,ylo=v.y0-(v.y1-v.y0),yhi=v.y1+(v.y1-v.y0);
-  for(let i=0;i<=n;i++){const x=v.x0+(v.x1-v.x0)*i/n,y=f(x);if(!Number.isFinite(y)||y<ylo||y>yhi){aan=false;continue;}d+=(aan?'L':'M')+f1(X(v,x))+' '+f1(Y(v,y));aan=true;}
-  return `<path class="${cls}" clip-path="url(#knip)" d="${d}"/>`;
-}
-// g: {v, f:[{f,cls}], punten:[{x,y,t,cls,plaats}], symas:x, handles:[{k,x,y,naam}], titel, letters:[{x,y,t,kleur}], leeg}
-function grafiek(g){
-  const v=g.v;VIEW=v;
-  let o=`<defs><clipPath id="knip"><rect x="${GL}" y="${GT}" width="${GW-GL-GR}" height="${GH-GT-GB}"/></clipPath></defs>`+assen(v);
-  if(g.symas!=null&&g.symas>=v.x0&&g.symas<=v.x1)o+=`<line class="g-symas" x1="${f1(X(v,g.symas))}" y1="${GT}" x2="${f1(X(v,g.symas))}" y2="${GH-GB}"/>`;
-  (g.f||[]).forEach(k=>o+=kromme(v,k.f,k.cls||'g-f'));
-  (g.punten||[]).forEach(p=>{if(p.x<v.x0||p.x>v.x1||p.y<v.y0||p.y>v.y1)return;const px=X(v,p.x),py=Y(v,p.y);
-    if(!p.verbergStip)o+=`<circle class="g-pt ${p.cls||''}" cx="${f1(px)}" cy="${f1(py)}" r="7"/>`;
-    if(p.t){const rechts=px<GW-150,boven=p.plaats==='onder'?false:py>GT+30;o+=tx(px+(rechts?11:-11),py+(boven?-11:p.plaats==='onder'?38:22),p.t,'g-ptt',rechts?'start':'end');}});
-  (g.letters||[]).forEach(l=>o+=`<text x="${f1(X(v,l.x))}" y="${f1(Y(v,l.y))}" text-anchor="middle" class="g-letter" fill="${l.kleur}">${esc(l.t)}</text>`);
-  (g.handles||[]).forEach(h=>{o+=`<circle class="handle" data-k="${h.k}" cx="${f1(X(v,h.x))}" cy="${f1(Y(v,h.y))}" r="13" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${h.x}" aria-valuetext="${esc(h.naam)} ${pt(h.x,h.y)}" aria-label="${esc(h.naam)}, nu ${pt(h.x,h.y)}. Verplaats met de pijltjes."/>`;});
-  if(g.titel)o+=tx(GW/2,GT+22,g.titel,'g-titel');
-  if(g.leeg)o+=tx((GL+GW-GR)/2,(GT+GH-GB)/2+44,g.leeg,'g-leeg');
-  return {svg:o,alt:g.alt||(g.titel?'Grafiek van '+g.titel:'Assenstelsel')};
-}
-
-/* ---------- slepen of pijltjes ---------- */
-// TK: {zet(k,x,y), get(k)→[x,y], alleenX:{k:true}, alleenY:{k:true}}
-let TK=null,sleepK=null;
-function verplaats(k,x,y){
-  const v=VIEW;x=klem(Math.round(x),Math.ceil(v.x0),Math.floor(v.x1));y=klem(Math.round(y),Math.ceil(v.y0),Math.floor(v.y1));
-  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
-  TK.zet(k,x,y);
-}
-function puntIn(e){const m=svg.getScreenCTM();if(!m)return null;const sx=(e.clientX-m.e)/m.a,sy=(e.clientY-m.f)/m.d,v=VIEW;
-  return [v.x0+(sx-GL)/(GW-GL-GR)*(v.x1-v.x0),v.y1-(sy-GT)/(GH-GT-GB)*(v.y1-v.y0)];}
-svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
-svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
-const los=()=>{sleepK=null;};svg.addEventListener('pointerup',los);svg.addEventListener('pointercancel',los);
-svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
-  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
-  const k=h.dataset.k,[x,y]=TK.get(k);verplaats(k,x+d[0],y+d[1]);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
-
-/* ---------- tabbladen ---------- */
-let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
-if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
-const tabs=[...document.querySelectorAll('nav.tabs button')];
-function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
-tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
-  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
-function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
-  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
 
 /* ---------- Oefenen: de vragen ---------- */
 const A_HEEL=[1,-1,2,-2,3,-3],A_MET_HALF=[1,-1,2,-2,0.5,-0.5,3];
-const leegBeeld=(v,formule)=>grafiek({v,titel:formule,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
 const dalberg=(a,juist)=>({t:'Dal- of bergparabool?',tussen:!juist,type:'keuze',hint:'Kijk naar het getal a voor x². Is het positief of negatief?',
   opts:hussel([{t:'dalparabool (∪)',ok:a>0,f:'a is negatief. Dan gaan de benen naar beneden: een bergparabool.'},{t:'bergparabool (∩)',ok:a<0,f:'a is positief. Dan gaan de benen omhoog: een dalparabool.'}])});
 
@@ -323,123 +443,7 @@ const LEVELS=[
   {id:7,title:'Formule opstellen met de top',ex:'y = a(x − p)² + q, dan a',desc:'Een verschoven parabool: lees de top af en bereken a.',maak:vOpstellenTop},
   {id:8,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vVorm,vTopStd,vNulvorm,vTopvorm,vOpstellenNul,vOpstellenTop])()},
 ];
-const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
-let PROG=lees('voortgang',{}),R=null,Q=null;
 const startBeeld=()=>grafiek({v:VAST,titel:'f(x) = x² − 2x − 3',f:[{f:t=>t*t-2*t-3}],symas:1,punten:[{x:1,y:-4,t:'top (1, −4)',cls:'top'}]});
-
-function renderOefen(){
-  TK=null;
-  if(R&&R.klaar)return renderResultaat();
-  if(Q)return renderVraag();
-  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
-  toon(startBeeld());caption('Parabolen','Kies een onderdeel in het leerpad.');
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
-    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
-      <span class="lvnum">${p.mastered?'✓':LEVELS.indexOf(l)+1}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
-      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.title}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>. Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
-}
-function nieuweVraag(){
-  const L=LEVELS.find(l=>l.id===R.level),v=L.maak();
-  v.steps.forEach((s,i)=>s.idx=i);
-  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
-  render();
-}
-const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
-function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
-function hint(tekst){
-  if(R.support==='none')return '';
-  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
-  return `<p class="hand">${tekst}</p>`;
-}
-function stapHTML(s,i){
-  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
-  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(s.hint)}`;
-  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
-  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
-  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" inputmode="decimal" autocomplete="off" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}></label>`).join('')}</div>
-      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
-  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
-  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
-  return h+'</section>';
-}
-// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
-function getal(s){
-  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5');
-  if(s==='')return null;
-  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
-  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
-  return null;
-}
-const past=(w,a)=>Math.abs(w-a)<=0.005;
-function tekenHuidig(){const s=Q.steps[Q.stap];return s&&s.type==='teken'&&!Q.klaar?s:null;}
-function beeldVraag(){
-  const s=tekenHuidig();
-  if(s){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));}};toon(s.beeld(Q.tk));}
-  else{TK=null;toon(Q.scene(fase()));}
-}
-function renderVraag(focus){
-  const L=LEVELS.find(l=>l.id===R.level);
-  $('#left').innerHTML=`<div class="qhead"><span>${LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
-    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
-  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
-  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
-  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
-  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
-  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
-    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(o.t)}`};verder(i);}
-    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
-  });
-  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
-    Q.inv[i]=inv;
-    if(w.some(x=>x==null)){fb.className='fb hint';fb.textContent=s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.';return;}
-    let mis;
-    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>past(b[k],x))?-1:0;}
-    else mis=s.velden.findIndex((v,k)=>!past(w[k],v.a));
-    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
-    Q.fout=true;
-    const d=(s.diagFn&&s.diagFn(w))||(s.velden.length===1&&((s.diag||[]).find(x=>past(w[0],x[0]))||[])[1]);
-    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
-    $(`#in${i}_${mis}`).focus();
-  }));
-  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
-    Q.fout=true;Q.inv[i]=s.velden.map(v=>nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
-  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
-    if(Q.tk[0]===s.tk.doel[0]&&Q.tk[1]===s.tk.doel[1]){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
-    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
-  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
-    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
-  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
-  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
-}
-function verder(i){
-  Q.stap=i+1;
-  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
-  renderVraag(true);
-}
-function adapt(schoon){
-  const i=SUPPORT.indexOf(R.support);
-  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
-  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
-  return '';
-}
-function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
-function renderResultaat(){
-  $('#score').textContent='';
-  toon(startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
-  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
-    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
-    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
-    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
-    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
-  $('#terug').onclick=()=>{R=null;render();};
-}
-
 /* ---------- Vrij proberen ---------- */
 // De parabool zelf is a, b, c. De nulpunten (d, e) en de top (p, q) rekenen we daaruit.
 const VORM={top:'Topvorm',nul:'Nulpuntvorm',std:'ax² + bx + c'};
@@ -458,7 +462,7 @@ function vrijScene(){
   if(F.vorm==='top'&&F.a)handles.push({k:'top',x:p,y:q,naam:'Top'});
   if(F.vorm==='nul'&&n.length){handles.push({k:'d',x:F.d,y:0,naam:'Nulpunt'});if(F.e!==F.d)handles.push({k:'e',x:F.e,y:0,naam:'Ander nulpunt'});}
   if(F.vorm==='std')handles.push({k:'c',x:0,y:F.c,naam:'Snijpunt met de y-as'});
-  return grafiek({v,f:[...(F.toon.x2?[{f:t=>t*t,cls:'g-spook'}]:[]),{f}],symas:F.a&&F.toon.sym?p:null,punten:pts.map(x=>handles.some(h=>Math.abs(h.x-x.x)<1e-9&&Math.abs(h.y-x.y)<1e-9)?{...x,verbergStip:true}:x),
+  return grafiek({v,f:[...(F.toon.x2?[{f:t=>t*t,cls:'g-spook'}]:[]),{f}],symas:F.a&&F.toon.sym?p:null,punten:pts.map(x=>handles.some(h=>Math.abs(h.x-x.x)<1e-9&&Math.abs(h.y-x.y)<1e-9)?{...x,zonderStip:true}:x),
     handles,alt:`Grafiek van ${fStd(F.a,F.b,F.c)}`});
 }
 function vormen(){
@@ -475,7 +479,6 @@ function vrijTabel(){
     +rw('snijpunten x-as',n.length?n.map(x=>pt(r2(x),0)).join(' en ')+(n.every(isHeel)?'':' (afgerond)'):'geen')
     +rw('snijpunt y-as',pt(0,r2(F.c)));
 }
-function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${naam}"><output id="o_${k}">${nl(w)}</output></label>`;}
 function vrijBeeld(){
   toon(vrijScene());bewaar('vrij',F);
   const vm=vormen();$('#vform').textContent=F.vorm==='top'?(F.a?vm.top:fStd(0,F.b,F.c)):F.vorm==='nul'?(nulpunten().length===2||nulpunten().length===1?vm.nul:'geen nulpuntvorm'):vm.std;
@@ -548,48 +551,16 @@ const WALKS=[
     {t:'Bereken a',p:'Vul A(0, −6) in: −6 = a · (0 + 1) · (0 − 3) = −3a. Dus <b>a = 2</b>. De formule is <b>y = 2(x + 1)(x − 3)</b>.',sc:()=>grafiek({v:venster([[-1,0],[3,0],[0,-8]]),titel:'y = 2(x + 1)(x − 3)',f:[{f:t=>2*(t+1)*(t-3)}],punten:[{x:-1,y:0,t:'(−1, 0)',plaats:'onder'},{x:3,y:0,t:'(3, 0)',plaats:'onder'},{x:0,y:-6,t:'A(0, −6)'}]})},
     {t:'Met de top',p:'Top (2, 1) en punt B(4, 9). Begin met <b>y = a(x − 2)² + 1</b>. Vul B in: 9 = a · 2² + 1, dus 8 = 4a en <b>a = 2</b>. De formule is <b>y = 2(x − 2)² + 1</b>.',sc:()=>grafiek({v:venster([[2,1],[4,9],[0,9]]),titel:'y = 2(x − 2)² + 1',f:[{f:t=>2*(t-2)**2+1}],symas:2,punten:[{x:2,y:1,t:'top (2, 1)',cls:'top'},{x:4,y:9,t:'B(4, 9)'}]})}]},
 ];
-let WI=0,W=0,speel=null;
-function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
-function renderUitleg(){
-  TK=null;
-  const wk=WALKS[WI],w=wk.s[W];
-  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
-  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
-    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
-    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
-    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
-      <details class="info"><summary aria-label="Wat is een kwadratische functie?"><span aria-hidden="true">?</span></summary><div><p>Een kwadratische functie heeft een x² als hoogste macht, bijvoorbeeld f(x) = 2x² − 3x + 1. De grafiek is altijd een parabool.</p></div></details></div>
-      <ul class="doelen">
-        <li>Je kunt functiewaarden berekenen bij kwadratische functies.</li>
-        <li>Je kunt aan de formule zien of de grafiek een dal- of een bergparabool is, en waar hij de y-as snijdt.</li>
-        <li>Je kunt de coördinaten van de top van f(x) = ax² + bx + c berekenen.</li>
-        <li>Je kunt bij f(x) = a(x − d)(x − e) de snijpunten met de x-as en de top berekenen.</li>
-        <li>Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.</li>
-        <li>Je kunt formules van de vorm y = a(x − d)(x − e) en y = a(x − p)² + q opstellen.</li>
-      </ul></section>
-    <section class="card uitleg"><h2>Op een rij</h2>
-      <table><thead><tr><th>Vorm</th><th>Daar zie je meteen</th><th>Top</th></tr></thead><tbody>
+const LAB={id:'parabolenlab',titel:'Parabolenlab',LEVELS,startBeeld,startCap:'Parabolen',WALKS,renderVrij,
+  leerpadNoot:'Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
+  uitlegInfo:['Wat is een kwadratische functie?','Een kwadratische functie heeft een x² als hoogste macht, bijvoorbeeld f(x) = 2x² − 3x + 1. De grafiek is altijd een parabool.'],
+  doelen:["Je kunt functiewaarden berekenen bij kwadratische functies.", "Je kunt aan de formule zien of de grafiek een dal- of een bergparabool is, en waar hij de y-as snijdt.", "Je kunt de coördinaten van de top van f(x) = ax² + bx + c berekenen.", "Je kunt bij f(x) = a(x − d)(x − e) de snijpunten met de x-as en de top berekenen.", "Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.", "Je kunt formules van de vorm y = a(x − d)(x − e) en y = a(x − p)² + q opstellen."],
+  opRij:`<table><thead><tr><th>Vorm</th><th>Daar zie je meteen</th><th>Top</th></tr></thead><tbody>
         <tr><td>y = ax² + bx + c</td><td>snijpunt y-as (0, c)</td><td>x-top = −b : 2a</td></tr>
         <tr><td>y = a(x − d)(x − e)</td><td>nulpunten d en e</td><td>midden tussen d en e</td></tr>
         <tr><td>y = a(x − p)² + q</td><td>de top</td><td>(p, q)</td></tr></tbody></table>
-      <p class="hand">a &gt; 0: dalparabool · a &lt; 0: bergparabool · hoe groter a zonder teken, hoe smaller.</p></section>`;
-  const ga=i=>{stopSpeel();W=i;renderUitleg();};
-  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
-  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
-  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
-  $('#wspeel').onclick=()=>{
-    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
-    if(W===wk.s.length-1)W=0;
-    const door=()=>{speel=setTimeout(()=>{if(W<WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
-    door();renderUitleg();$('#wspeel').focus();};
-}
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
-  if(e.key==='ArrowRight'&&W<WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
-  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
-
-zetTab(TAB);
+      <p class="hand">a &gt; 0: dalparabool · a &lt; 0: bergparabool · hoe groter a zonder teken, hoe smaller.</p>`};
+start();
 </script>
 </body>
 </html>
