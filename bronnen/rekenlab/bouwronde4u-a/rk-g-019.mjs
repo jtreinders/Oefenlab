@@ -30,22 +30,24 @@ export const bewerkingsvolgorde = kandidaat('rk.g.019', ['eerste-stap', 'haakjes
   }
   const uitdrukking = voegToe(maakUitdrukking([a,b,c], links, rechts, begin, haak));
   if (!vergelijken) return kiesEerste(uitdrukking, begin === 1 ? links : rechts);
-  const eerder = voegToe(maakUitdrukking([a,b,c], links,rechts,1,true));
-  const later = voegToe(maakUitdrukking([a,b,c], links,rechts,2,true));
-  const hoogste = eerder.resultaat > later.resultaat ? 'A' : 'B';
+  const eersteA = trek(1, 2);
+  const eersteB = 3 - eersteA;
+  const vormA = voegToe(maakUitdrukking([a,b,c], links, rechts, eersteA, true));
+  const vormB = voegToe(maakUitdrukking([a,b,c], links, rechts, eersteB, true));
+  const hoogste = vormA.resultaat > vormB.resultaat ? 'A' : 'B';
   return {
     prompt: 'Bereken A en B. Kies daarna welke uitdrukking de grootste uitkomst heeft.',
-    visual: {soort:'uitdrukkingen', links: eerder.woorden, rechts: later.woorden},
+    visual: {soort:'uitdrukkingen', links: vormA.woorden, rechts: vormB.woorden},
     velden: [
       getal('a', 'Uitkomst A', 'Werk eerst de haakjes in A uit.'),
       getal('b', 'Uitkomst B', 'Bereken in B eerst het andere groepje tussen haakjes.'),
       keuze('hoogste', 'Grootste uitkomst', 'Vergelijk de twee uitkomsten.', ['A','B']),
     ],
-    oplossingen: {a: eerder.resultaat, b: later.resultaat, hoogste},
+    oplossingen: {a: vormA.resultaat, b: vormB.resultaat, hoogste},
     signalen: ['haakjes-vergelijken'],
     hints: ['Bereken de haakjes in elke uitdrukking eerst.', 'De haakjes maken een andere groep. Bereken dan met het overgebleven teken.',
-      `A begint met ${eerder.opties[0]} en B begint met ${later.opties[1]}.`],
-    uitleg: `A geeft ${eerder.resultaat}. B geeft ${later.resultaat}. ${hoogste} is groter.`,
+      `A begint met ${vormA.opties[eersteA - 1]} en B begint met ${vormB.opties[eersteB - 1]}.`],
+    uitleg: `A geeft ${vormA.resultaat}. B geeft ${vormB.resultaat}. ${hoogste} is groter.`,
   };
 
   function kiesEerste(vorm, teken) {
