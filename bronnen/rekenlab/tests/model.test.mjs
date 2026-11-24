@@ -72,14 +72,26 @@ import '../integratie4o/integration.test.mjs';
 import '../bouwronde4p/tests/model.test.mjs';
 import '../integratie4p/integration.test.mjs';
 
+// Bronontwikkeling 4T in meten en verbanden.
+import '../bouwronde4t-b/tests/model.test.mjs';
+
 // 4Q: onafhankelijke bronorakels en dezelfde leerlingroute via de runtime.
 import '../bouwronde4q/tests/generatoren.test.mjs';
 import '../integratie4q/integration.test.mjs';
 import '../integratie4p/classificatie.test.mjs';
 
-// Bronontwikkeling 4V, buiten de actieve leerlingroute.
-import '../bouwronde4v-a/tests/model.test.mjs';
+// Bronontwikkeling 4T. De leerlingroute gebruikt deze makers nog niet.
+import '../bouwronde4t-a/tests/model.test.mjs';
 
 // 4S bronpakket A. Zelfstandige makers, zonder registratie in de leerlingroute.
 import '../bouwronde4s-a/tests/model.test.mjs';
 import '../bouwronde4s-b/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4U, pakket A.
+import '../bouwronde4u-a/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4U, pakket B.
+import '../bouwronde4u-b/tests/model.test.mjs';
+
+// Gerichte bronproef voor bouwronde 4V, pakket A.
+import '../bouwronde4v-a/tests/model.test.mjs';

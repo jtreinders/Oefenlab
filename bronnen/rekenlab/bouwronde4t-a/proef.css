@@ -1,0 +1,11 @@
+.vakjes { display: grid; grid-template-columns: repeat(auto-fit, 44px); gap: .35rem; max-width: 32rem; padding: 0; }
+.vakjes li, .vakjes button { display: grid; place-items: center; min-height: 44px; border: 1px solid #95a5c1; border-radius: .4rem; background: white; color: #153981; }
+.vakjes button[aria-pressed="true"] { background: #d9e6ff; color: #153981; border: 2px solid #153981; }
+.verzameling { margin-block: 1rem; }
+.strook { display: grid; grid-template-columns: repeat(var(--delen), minmax(0, 1fr)); max-width: 32rem; margin-top: .35rem; }
+.strook span { display: grid; place-items: center; border: 1px solid #95a5c1; min-height: 44px; font-size: .85rem; }
+.strook .gekozen { background: #d9e6ff; color: #153981; font-weight: 700; }
+.uitdrukking { display: inline-block; padding: .7rem; background: #edf3ff; font-weight: 700; border-radius: .4rem; }
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
