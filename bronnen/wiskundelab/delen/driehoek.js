@@ -33,7 +33,7 @@ function driehoek(d){
       ang=p=>Math.atan2(-(Y(p)-A[1]),X(p)-A[0]),t1=ang(a),t2=ang(b);let d1=t2-t1;while(d1>Math.PI)d1-=2*Math.PI;while(d1<-Math.PI)d1+=2*Math.PI;
     const p1=[A[0]+r*Math.cos(t1),A[1]-r*Math.sin(t1)],p2=[A[0]+r*Math.cos(t1+d1),A[1]-r*Math.sin(t1+d1)],m=t1+d1/2;
     o+=`<path class="p-boog" d="M${f1(p1[0])} ${f1(p1[1])} A${r} ${r} 0 0 ${d1>0?0:1} ${f1(p2[0])} ${f1(p2[1])}"/>`;
-    if(d.boog.t)o+=tekst(A[0]+(r+26)*Math.cos(m),A[1]-(r+26)*Math.sin(m)+6,d.boog.t,'p-boogtxt');}
+    if(d.boog.t){const af=r+26+(Math.abs(d1)<.45?46:0);o+=tekst(A[0]+af*Math.cos(m),A[1]-af*Math.sin(m)+6,d.boog.t,'p-boogtxt');}}
   const cx=X(midden),cy=Y(midden);
   P.forEach((p,i)=>{const x=X(p),y=Y(p),l=Math.hypot(x-cx,y-cy)||1;o+=tekst(x+(x-cx)/l*24,y+(y-cy)/l*24+7,d.namen[i],'p-hoek');});
   if(!kw)[0,1,2].forEach(i=>{if(d.zijden[i]==null)return;const [p,q]=zijde(i),mx=(X(p)+X(q))/2,my=(Y(p)+Y(q))/2,l=Math.hypot(mx-cx,my-cy)||1;
@@ -45,5 +45,5 @@ function rechth(a,b,rot,namen,zijden,extra={}){
   const r=rot*Math.PI/180,rt=([x,y])=>[x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)];
   return driehoek({pts:[[0,b],[a,0],[0,0]].map(rt),namen,zijden,recht:2,...extra});
 }
-const zn=(n,i)=>n[(i+1)%3]+n[(i+2)%3]; // naam van de zijde tegenover hoek i
+const zn=(n,i)=>[n[(i+1)%3],n[(i+2)%3]].sort().join(''); // naam van de zijde tegenover hoek i
 
