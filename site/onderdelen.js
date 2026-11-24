@@ -303,6 +303,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/parabolenlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Herleidlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels en los gebroken vergelijkingen en wortelvergelijkingen op.",
+    plaatje: "img/herleidlab.jpg",
+    bestand: "wiskunde/herleidlab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Goniometrielab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
