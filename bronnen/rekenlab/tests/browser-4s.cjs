@@ -28,10 +28,24 @@ module.exports = async function round4s({ browser, base, engine }) {
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
       const controleer = page.locator('#check');
       async function verstuur() {
-        // WebKit brengt een knop onder een lange opgave soms niet in beeld
-        // bij een tap. Scroll eerst zoals de leerling en tik dan echt aan.
-        if (mobile) await controleer.evaluate(knop => knop.scrollIntoView({ block: 'center' }));
-        await use(controleer);
+        if (!mobile) {
+          await controleer.press('Enter');
+          return;
+        }
+        // Gebruik na het scrollen het raakpunt dat de pagina zelf ziet.
+        // locator.tap() berekent in WebKit opnieuw de scroll en positie.
+        await controleer.evaluate(knop => knop.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        const target = await page.waitForFunction(() => {
+          const knop = document.querySelector('#check');
+          if (!knop || knop.disabled) return false;
+          const {left, top, width, height} = knop.getBoundingClientRect();
+          const x = left + width / 2;
+          const y = top + height / 2;
+          return knop.contains(document.elementFromPoint(x, y)) && {x, y};
+        });
+        const {x, y} = await target.jsonValue();
+        await target.dispose();
+        await page.touchscreen.tap(x, y);
       }
       const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenlab_v1')));
       const control = id => page.locator(`[data-field="${id}"] :is(input,select)`);
