@@ -1,0 +1,12 @@
+.bediening > label:first-child { flex: 0 1 100%; }
+#vaardigheid { width: min(100%, 29rem); }
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
+.rechthoek { display: grid; gap: .3rem; margin-block: 1rem; width: min(100%,24rem); }
+.groepjes { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.groepje { display: grid; grid-template-columns: repeat(var(--kolommen), minmax(0, 1fr)); gap: .25rem; }
+.groepjes .groepje { border: 2px solid #536fa7; border-radius: .5rem; padding: .35rem; }
+.groepje span { display: block; border-radius: 50%; background: #b3ccff; border: 1px solid #194993; min-width: 12px; aspect-ratio: 1; }
+table { table-layout: fixed; }
+th,td { overflow-wrap: anywhere; padding-inline: .15rem; }

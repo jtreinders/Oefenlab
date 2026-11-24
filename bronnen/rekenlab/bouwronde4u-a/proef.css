@@ -1,0 +1,8 @@
+#velden { grid-template-columns: minmax(0, 1fr); }
+#velden > label { width: 100%; }
+#velden select { width: min(100%, 32rem); }
+#velden fieldset { min-width: 0; margin: 0; border: 1px solid #a2acc0; }
+#velden fieldset label { display: flex; align-items: center; gap: .6rem; margin-block: .45rem; }
+#velden input[type="radio"] { width: 1.3rem; flex: none; }
+#beeld p { font-size: 1.2rem; font-weight: 700; background: #edf3ff; padding: .6rem; }
+#beeld th, #beeld td { overflow-wrap: anywhere; padding-inline: .2rem; }
