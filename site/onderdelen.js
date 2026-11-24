@@ -33,7 +33,8 @@ window.VAKKEN = [
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
     { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
     { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
-    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" }
+    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" },
+    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
@@ -290,6 +291,15 @@ window.ONDERDELEN = [
     tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
     plaatje: "img/kwadratische-vergelijkingen.jpg",
     bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Parabolenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
+    plaatje: "img/parabolenlab.jpg",
+    bestand: "wiskunde/parabolenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "procenten",
