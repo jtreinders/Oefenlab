@@ -31,6 +31,7 @@ async function main(){
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
  for(const engine of [chromium,webkit]){
+  if(engine===webkit)await Promise.race(ratioRuns);
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
   for(const width of [375,390,430,1280]){
    const ctx=await browser.newContext({viewport:{width,height:844},hasTouch:true,isMobile:width<1000,locale:'nl-NL'}),pg=await ctx.newPage(),errors=[];
