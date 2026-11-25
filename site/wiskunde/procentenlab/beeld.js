@@ -37,7 +37,7 @@ function strook(s) {
   });
   if (ref && ref.waarde != null && s.refNaam !== false) {
     const xr = x0 + lengte(ref.waarde), yb = y0 + rijen.length * rijH - 14;
-    uit += `<line x1="${xr}" y1="${y0 - 8}" x2="${xr}" y2="${yb}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 4"/>` + tekst(xr, y0 - 14, '100%', { a: 'middle', s: 13, w: 700 });
+    uit += `<line x1="${xr}" y1="${y0 - 8}" x2="${xr}" y2="${yb}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2 4"/>` + tekst(xr, y0 - 14, s.refTekst || '100%', { a: 'middle', s: 13, w: 700 });
   }
   let yv = y0 + rijen.length * rijH + 6;
   if (s.factor) { uit += tekst(8, y0 + rijH - 2, s.factor, { w: 700, s: s.factor.length > 9 ? 11 : 15, f: '#b3261e' }); alt.push(`factor ${s.factor}`); }

@@ -38,7 +38,7 @@ function fmt(x, d) {
 const euro = x => '€ ' + fmt(x, Number.isInteger(rond(x, 2)) ? 0 : 2);
 function lees(raw) {
   let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/[−–]/g, '-')
-    .replace(/^€/, '').replace(/(%|procentpunt|procent|euro)$/i, '');
+    .replace(/^€/, '').replace(/(%|‰|procentpunt|promille|procent|euro)$/i, '');
   if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '');
   s = s.replace(',', '.');
   return /^[+-]?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
@@ -503,6 +503,56 @@ function g14(r) {
     beeldNa: { type: 'staaf', titel: `Aantal ${c.kop}`, staven: [{ naam: c.A, waarde: na }, { naam: c.B, waarde: nb }], start: 0, toonNul: true } }, PCT);
 }
 
+/* ---------- 15. Promille en verhoudingen ---------- */
+const PROM = { eenheid: '‰', tol: 0.05, bijna: 0.6, afrond: 'Rond af op één decimaal. Rond tussendoor niet af.', opdracht: 'Rond af op één decimaal' };
+function g15(r) {
+  const soort = kies(r, ['deel', 'hoeveel', 'verdeel', 'schaal']);
+  if (soort === 'deel') {
+    const p = kies(r, [0.5, 1.5, 2, 2.5, 3, 4, 8, 12]), n = kies(r, [12000, 24000, 4500, 80000, 150000]), a = p / 1000 * n;
+    const ask = kies(r, [`Een gemeente heeft ${fmt(n)} inwoners. Van hen is ${fmt(p)}‰ ouder dan 95 jaar.`, `Een fabriek maakt ${fmt(n)} lampen. Van de lampen is ${fmt(p)}‰ kapot.`]);
+    return Object.assign({ tag: 'promille', ask, big: 'Hoeveel is dat?', answer: a,
+      stap1: { titel: 'Kies het getal', vraag: 'Met welk getal vermenigvuldig je?', hint: 'Promille (‰) betekent: per duizend. Deel door 1000.',
+        opties: [{ t: fmt(p / 1000), ok: true }, { t: fmt(p / 100), fb: 'Dat is procent: per honderd. Promille is per duizend.' }, { t: fmt(p), fb: 'Deel het promillage eerst door 1000.' }] },
+      hint2: `Reken uit: ${fmt(p / 1000)} × ${fmt(n)}.`,
+      fouten: [{ v: p / 100 * n, msg: 'Je rekent met procent. Promille is per duizend: deel door 1000.' }, { v: p * n, msg: 'Deel het promillage eerst door 1000.' }],
+      uit: `${fmt(p)}‰ van ${fmt(n)} = ${fmt(p / 1000)} × ${fmt(n)} = ${fmt(a, 1)}`, kort: `${fmt(p)}‰ van ${fmt(n)}`,
+      beeld: strook([{ naam: 'geheel', waarde: n }, { naam: 'deel', waarde: null }], { noot: `het deel is ${fmt(p)}‰ van het geheel`, refTekst: '1000‰' }),
+      beeldNa: strook([{ naam: 'geheel', waarde: n }, { naam: 'deel', waarde: a, tekst: fmt(a, 0) }], { noot: `${fmt(p)}‰ van ${fmt(n)}`, refTekst: '1000‰' }) }, HEEL);
+  }
+  if (soort === 'hoeveel') {
+    const g = kies(r, [1000, 2500, 4000, 8000, 20000]), d = int(r, 2, 40), a = d / g * 1000;
+    return Object.assign({ tag: 'hoeveel promille', ask: `Bij een controle worden ${fmt(g)} auto’s gecontroleerd. ${fmt(d)} bestuurders hebben te veel gedronken.`, big: 'Hoeveel promille is dat?', answer: a,
+      stap1: { titel: 'Zoek het geheel', vraag: 'Welk getal is het geheel?', hint: 'Het geheel is alles wat gecontroleerd is.',
+        opties: [{ t: fmt(g), ok: true }, { t: fmt(d), fb: 'Dat is het deel.' }] },
+      hint2: 'Reken uit: deel : geheel × 1000‰.',
+      fouten: [{ v: d / g * 100, msg: 'Dat is in procent. Vermenigvuldig met 1000 voor promille.' }, { v: g / d * 1000, msg: 'Je deelt door het deel. Deel door het geheel.' }],
+      uit: `${fmt(d)} : ${fmt(g)} × 1000‰ = ${fmt(a, 1)}‰`, kort: `${fmt(d)} van ${fmt(g)}`,
+      beeld: strook([{ naam: 'geheel', waarde: g }, { naam: 'deel', waarde: d }], { noot: 'het deel is ?‰ van het geheel', refTekst: '1000‰' }),
+      beeldNa: strook([{ naam: 'geheel', waarde: g }, { naam: 'deel', waarde: d }], { noot: `het deel is ${fmt(a, 1)}‰ van het geheel`, refTekst: '1000‰' }) }, PROM);
+  }
+  if (soort === 'verdeel') {
+    const a = int(r, 1, 5), b = int(r, 2, 7), ab = a + b, tot = ab * kies(r, [12, 15, 20, 25, 30, 40]), x = tot / ab * a;
+    if (a === b) return g15(r);
+    return Object.assign({ tag: 'verhouding', ask: `Sanne en Jim verdienen samen € ${fmt(tot)} met een klus. Ze verdelen het geld in de verhouding ${a} : ${b}.`, big: 'Hoeveel euro krijgt Sanne?', answer: x, eenheid: '€',
+      stap1: { titel: 'Tel de delen', vraag: 'In hoeveel gelijke delen verdeel je het bedrag?', hint: `Tel de getallen van de verhouding op.`,
+        opties: [{ t: String(ab), ok: true }, { t: String(a), fb: 'Tel beide getallen van de verhouding op.' }, { t: String(a * b), fb: 'Je moet de delen optellen, niet vermenigvuldigen.' }] },
+      hint2: `Eén deel = € ${fmt(tot)} : ${ab}. Sanne krijgt ${a} delen.`,
+      fouten: [{ v: tot / a, msg: 'Deel door het totaal aantal delen, niet door het deel van Sanne.' }, { v: tot / ab * b, msg: 'Dat is het bedrag van Jim.' }, { v: tot / ab, msg: 'Dat is één deel. Sanne krijgt er meer.' }],
+      uit: `€ ${fmt(tot)} : ${ab} = € ${fmt(tot / ab)} per deel. Sanne: ${a} × € ${fmt(tot / ab)} = € ${fmt(x)}`, kort: `€ ${fmt(tot)} in ${a} : ${b}`,
+      beeld: strook([{ naam: 'samen', waarde: tot, tekst: '€ ' + fmt(tot) }, { naam: 'Sanne', waarde: null }], { noot: `verhouding ${a} : ${b}`, refTekst: 'samen' }),
+      beeldNa: strook([{ naam: 'samen', waarde: tot, tekst: '€ ' + fmt(tot) }, { naam: 'Sanne', waarde: x, tekst: '€ ' + fmt(x) }], { noot: `${a} van de ${ab} delen`, refTekst: 'samen' }) }, HEEL, { eenheid: '€', tol: 0.005, bijna: 0, opdracht: 'Geef het bedrag in euro' });
+  }
+  const p = kies(r, [4, 6, 8]), n = kies(r, [3, 10, 12, 14, 18].filter(x => x !== p)), meel = kies(r, [200, 250, 300, 360]), a = meel / p * n;
+  return Object.assign({ tag: 'verhouding', ask: `Een recept voor ${p} personen gebruikt ${meel} gram meel. Je kookt voor ${n} personen.`, big: 'Hoeveel gram meel heb je nodig?', answer: a,
+    stap1: { titel: 'Per persoon', vraag: 'Wat reken je eerst uit?', hint: 'Reken eerst uit hoeveel meel er voor één persoon nodig is.',
+      opties: [{ t: `${meel} : ${p}`, ok: true }, { t: `${meel} × ${p}`, fb: 'Dan krijg je meel voor veel meer mensen. Deel door het aantal personen.' }, { t: `${meel} + ${n - p}`, fb: 'Je moet vermenigvuldigen, niet optellen.' }] },
+    hint2: `Per persoon: ${meel} : ${p} = ${fmt(meel / p, 2)} gram. Dan keer ${n}.`,
+    fouten: [{ v: meel + (n - p), msg: 'In een verhouding vermenigvuldig je, je telt niet op.' }, { v: meel / n * p, msg: 'Andersom: voor meer personen heb je meer meel nodig.' }],
+    uit: `${meel} : ${p} × ${n} = ${fmt(a, 1)} gram`, kort: `${meel} g voor ${p}, voor ${n}`,
+    beeld: strook([{ naam: `${p} pers.`, waarde: meel, tekst: meel + ' g' }, { naam: `${n} pers.`, waarde: null }], { noot: 'meel in gram', refTekst: `${p} pers.` }),
+    beeldNa: strook([{ naam: `${p} pers.`, waarde: meel, tekst: meel + ' g' }, { naam: `${n} pers.`, waarde: a, tekst: fmt(a, 0) + ' g' }], { noot: 'meel in gram', refTekst: `${p} pers.` }) }, HEEL);
+}
+
 /* ---------- leerpad ---------- */
 const LEVELS = [
   { id: 1, groep: 'Voorkennis', title: 'Deel en geheel', desc: 'Reken een deel uit met een percentage. Of reken uit hoeveel procent een deel is.', ex: '35% van 240 = 0,35 × 240', maak: g1 },
@@ -513,6 +563,7 @@ const LEVELS = [
   { id: 5, title: 'Twee veranderingen na elkaar', desc: 'Eerst de ene verandering, dan de andere. Vermenigvuldig de factoren.', ex: '× 1,2 en × 1,5 → × 1,8', maak: g5 },
   { id: 6, title: 'Terugrekenen naar OUD', desc: 'Je weet de nieuwe waarde. Wat was de oude waarde?', ex: 'OUD = NIEUW : factor', maak: g6 },
   { id: 7, title: 'Van deel naar totaal', desc: 'Je weet een deel en het percentage. Hoe groot is het totaal?', ex: 'TOTAAL = DEEL : 0,4', maak: g7 },
+  { id: 15, title: 'Promille en verhoudingen', desc: 'Rekenen per duizend, verdelen in een verhouding en een recept omrekenen.', ex: '3‰ = 0,003 · verdeel 2 : 3', maak: g15 },
   { id: 8, title: 'Procent of procentpunt', desc: 'Een percentage verandert. Hoeveel procentpunt is dat? En hoeveel procent?', ex: 'van 20% naar 25% = 5 procentpunt', maak: g8 },
   { id: 9, groep: 'Tabellen en diagrammen', title: 'Interpoleren en extrapoleren', desc: 'Schat een waarde die niet in de tabel staat.', ex: 'tussen twee jaren, of erbuiten', maak: g9 },
   { id: 10, title: 'Misleidende diagrammen', desc: 'Een diagram kan een verschil groter laten lijken. Reken het echte verschil uit.', ex: 'begint de as bij 0?', maak: g10 },

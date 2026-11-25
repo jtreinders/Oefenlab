@@ -150,5 +150,11 @@ window.LEREN_LABS = [
     banken: [{ bank: 'kans', ld: ['kans', 'relfreq', 'twee', 'rooster', 'telregel'] }] },
 
   { id: 'kwadratische-vergelijkingen', titel: 'Kwadratische vergelijkingen', vak: 'wiskunde', bestand: '../wiskunde/kwadratische-vergelijkingen/index.html',
-    banken: [{ bank: 'kwadratische-vergelijkingen', ld: ['factoren', 'kwadraat', 'abc', 'discr', 'methode', 'grafiek', 'context'] }] }
+    banken: [{ bank: 'kwadratische-vergelijkingen', ld: ['factoren', 'kwadraat', 'abc', 'discr', 'methode', 'grafiek', 'context'] }] },
+
+  { id: 'ruimtelab', titel: 'Ruimtelab', vak: 'wiskunde', bestand: '../wiskunde/ruimtelab.html',
+    banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht', 'perspectief', 'diagonaalvlak', 'coordinaten', 'hoogtelijnen'] }] },
+
+  { id: 'eenhedenlab', titel: 'Eenhedenlab', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
+    banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] }
 ];

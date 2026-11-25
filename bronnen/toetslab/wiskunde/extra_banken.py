@@ -196,6 +196,16 @@ def pc_artikel(R):
     return gt('artikel', f'In een artikel staat: "De omzet ging van {nl(o)} miljoen naar {nl(n)} miljoen euro." Bereken de procentuele verandering. Een daling geef je met een min.', pr(v),
               f'({nl(n)} − {nl(o)}) : {nl(o)} × 100% = {nl(v, 1)}%.', eenheid='%', rtti='T2')
 
+def pc_promille(R):
+    p, n = R.choice([0.5, 1.5, 2, 2.5, 3, 4, 8]), R.choice([12000, 24000, 4500, 80000, 150000])
+    nt = f'{n:,}'.replace(',', ' ') if n >= 10000 else str(n)
+    return gt('deel', f'Een fabriek maakt {nt} lampen. Van de lampen is {nl(p)}‰ kapot. Hoeveel lampen zijn kapot?', p / 1000 * n,
+              f'{nl(p)}‰ = {nl(p/1000)}. {nl(p/1000)} × {nt} = {nl(p/1000*n)}.', tol=0.5, fouten=[[p / 100 * n, 'Promille is per duizend, niet per honderd.']])
+def pc_verhouding(R):
+    a, b = R.choice([(1, 2), (2, 3), (3, 5), (1, 4), (2, 5), (3, 4)]); tot = (a + b) * R.choice([12, 15, 20, 30])
+    return gt('deel', f'Sanne en Jim verdelen € {tot} in de verhouding {a} : {b}. Hoeveel euro krijgt Sanne?', tot / (a + b) * a,
+              f'{a} + {b} = {a+b} delen. Eén deel = {tot} : {a+b} = {nl(tot/(a+b))}. Sanne: {a} × {nl(tot/(a+b))} = {nl(tot/(a+b)*a)} euro.', eenheid='euro', fouten=[[tot / a, 'Deel door het totaal aantal delen.']])
+
 PROC = dict(
     bid='procenten', titel='Procenten', pad='../wiskunde/procentenlab/index.html', naam='Procentenlab', oefen='?tab=oefen',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
@@ -205,7 +215,7 @@ PROC = dict(
          ('totaal', 'Je kunt van een deel naar het totaal rekenen.'), ('punt', 'Je kunt procent en procentpunt uit elkaar houden.'),
          ('inter', 'Je kunt interpoleren en extrapoleren.'), ('misleid', 'Je kunt misleidende diagrammen en gegevens herkennen.'),
          ('artikel', 'Je kunt rekenen met gegevens uit een artikel.')],
-    fams=[pc_deel, pc_deel2, pc_verandering, pc_korting, pc_meer, pc_factor, pc_twee, pc_oud, pc_oud2, pc_totaal, pc_punt, pc_inter, pc_misleid, pc_misleid_diagram, pc_artikel])
+    fams=[pc_deel, pc_deel2, pc_verandering, pc_korting, pc_meer, pc_factor, pc_twee, pc_oud, pc_oud2, pc_totaal, pc_punt, pc_inter, pc_misleid, pc_misleid_diagram, pc_artikel, pc_promille, pc_verhouding])
 
 # =============================== KANS ===============================
 def brk(t, n):
@@ -258,6 +268,20 @@ def ka_som(R):
     return gt('telregel', f'Je kiest óf een broodje ({a} soorten) óf een soep ({b} soorten). Hoeveel keuzes heb je?', a+b,
               f'Somregel bij óf … óf: {a} + {b} = {a+b}.', fouten=[[a*b, 'Je kiest maar één ding: tel op.']])
 
+def ka_verwacht(R):
+    p, n = R.choice([10, 15, 20, 25, 40]), R.choice([40, 60, 80, 200, 300])
+    return gt('kans', f'De kans dat een bus te laat is, is {p}%. Op hoeveel van de {n} ritten verwacht je dat de bus te laat is?', p * n / 100,
+              f'Verwacht aantal = kans × aantal = {nl(p/100)} × {n} = {nl(p*n/100)}.', rtti='T1')
+def ka_competitie(R):
+    n, heel = R.randint(4, 12), R.random() < .5
+    return gt('telregel', f'Bij een {"hele" if heel else "halve"} competitie speelt elk team {"twee keer" if heel else "één keer"} tegen elk ander team. Er doen {n} teams mee. Hoeveel wedstrijden zijn er?',
+              n * (n - 1) if heel else n * (n - 1) // 2, f'{n} × {n-1}' + ('' if heel else ' : 2') + f' = {n*(n-1) if heel else n*(n-1)//2}.', rtti='T1',
+              fouten=[[n * (n - 1) // 2 if heel else n * (n - 1), 'Let op: hele of halve competitie?']])
+def ka_afval(R):
+    k = R.randint(3, 7); n = 2 ** k
+    return gt('telregel', f'Bij een afvaltoernooi met {n} spelers valt de verliezer van elke wedstrijd af. Hoeveel wedstrijden worden er gespeeld?', n - 1,
+              f'Per wedstrijd valt één speler af. Er moeten {n-1} spelers af, dus {n-1} wedstrijden.', rtti='I', fouten=[[n // 2, 'Dat is alleen de eerste ronde.']])
+
 KANS = dict(
     bid='kans', titel='Tellen en kans', pad='../wiskunde/kanslab/index.html', naam='Kanslab', oefen='',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
@@ -267,7 +291,7 @@ KANS = dict(
          ('twee', 'Je kunt met een rooster kansen bij twee dobbelstenen berekenen.'),
          ('rooster', 'Je kunt mogelijkheden tellen met een rooster, een boomdiagram of de vermenigvuldigingsregel.'),
          ('telregel', 'Je kunt tellen met en zonder herhaling en de somregel gebruiken.')],
-    fams=[ka_dobbel, ka_zak, ka_relfreq, ka_wetgroot, ka_twee, ka_twee_kans, ka_rooster, ka_menu, ka_code, ka_volgorde, ka_som])
+    fams=[ka_dobbel, ka_zak, ka_relfreq, ka_wetgroot, ka_twee, ka_twee_kans, ka_rooster, ka_menu, ka_code, ka_volgorde, ka_som, ka_verwacht, ka_competitie, ka_afval])
 
 # =============================== KWADRATISCHE VERGELIJKINGEN ===============================
 def opl(xs):
@@ -355,4 +379,113 @@ KWAD = dict(
          ('context', 'Je kunt kwadratische vergelijkingen gebruiken in een context.')],
     fams=[kw_factoren, kw_gemeen, kw_bordjes, kw_afsplits, kw_D, kw_abc, kw_discr, kw_methode, kw_grafiek, kw_context, kw_context2])
 
-EXTRA = [STAT, PROC, KANS, KWAD]
+# =============================== RUIMTEMEETKUNDE ===============================
+TELLING={'balk':(8,12,6),'kubus':(8,12,6),'driezijdig prisma':(6,9,5),'vierzijdige piramide':(5,8,5),'driezijdige piramide':(4,6,4),'vijfzijdig prisma':(10,15,7)}
+def ru_tellen(R):
+    f=R.choice(list(TELLING)); w=R.randint(0,2); wat=['hoekpunten','ribben','zijvlakken'][w]
+    return gt('figuren',f'Hoeveel {wat} heeft een {f}?',TELLING[f][w],f'Een {f} heeft {TELLING[f][0]} hoekpunten, {TELLING[f][1]} ribben en {TELLING[f][2]} zijvlakken.',rtti='R')
+def ru_naam(R):
+    k=R.choice([('twee gelijke evenwijdige grondvlakken en rechthoekige zijvlakken','een prisma'),('een grondvlak en zijvlakken die samenkomen in één top','een piramide'),('één rond grondvlak en een top','een kegel'),('twee ronde vlakken en een gebogen vlak','een cilinder')])
+    opts=['een prisma','een piramide','een kegel','een cilinder']
+    return mc('figuren',f'Een ruimtefiguur heeft {k[0]}. Hoe heet hij?',opts,opts.index(k[1]),f'Dat is {k[1]}.','R')
+def ru_uitslag(R):
+    k=R.choice([('vier vierkanten op een rij, met boven het tweede en onder het derde nog één vierkant',0),('vijf vierkanten op een rij en één vierkant erboven',1),('een blok van 2 bij 3 vierkanten',1),('vier vierkanten op een rij, met boven het eerste en onder het vierde nog één vierkant',0),('vier vierkanten op een rij, met twee vierkanten boven het eerste en het tweede',1)])
+    return mc('uitslag',f'Je hebt zes vierkanten: {k[0]}. Kun je hiervan een kubus vouwen?',['ja','nee'],k[1],'Vier op een rij met aan elke kant één extra vierkant werkt. Vijf op een rij, een blok van 2 bij 3, of twee extra vierkanten naast elkaar aan dezelfde kant gaat niet.','I')
+def ru_uitslag_opp(R):
+    r=R.randint(2,9)
+    return gt('uitslag',f'De uitslag van een kubus met ribbe {r} cm bestaat uit zes vierkanten. Hoeveel cm² is de uitslag samen?',6*r*r,f'6 × {r} × {r} = {6*r*r} cm².',eenheid='cm²',fouten=[[r*r,'Er zijn zes vierkanten.']])
+def ru_aanzicht(R):
+    h=[R.randint(1,3) for _ in range(3)]; d=[R.randint(0,3) for _ in range(3)]; tot=[max(a,b) for a,b in zip(h,d)]
+    w=R.randint(0,2)
+    return gt('aanzicht',f'Een bouwsel heeft drie kolommen van links naar rechts. Voorste rij: {", ".join(map(str,h))} blokjes hoog. Achterste rij: {", ".join(map(str,d))} blokjes hoog. Hoe hoog is kolom {w+1} in het vooraanzicht?',tot[w],f'In het vooraanzicht zie je van elke kolom de hoogste stapel: de hoogste van {h[w]} en {d[w]} is {tot[w]}.',rtti='T1')
+def ru_aanzicht_tel(R):
+    h=[[R.randint(0,3) for _ in range(3)] for _ in range(2)]; h[0][0]=max(1,h[0][0])
+    n=sum(1 for r in h for v in r if v)
+    return gt('aanzicht',f'Een bouwsel staat op een grondvlak van 2 rijen en 3 kolommen. De hoogtes zijn: voorste rij {", ".join(map(str,h[0]))}, achterste rij {", ".join(map(str,h[1]))}. Hoeveel vakjes zijn er gekleurd in het bovenaanzicht?',n,'In het bovenaanzicht kleur je elk vakje waar minstens één blokje staat. Hoe hoog maakt niet uit.',rtti='T1')
+def ru_perspectief(R):
+    k=R.choice([('Waar ligt de horizon in een perspectieftekening?',['op ooghoogte','altijd bovenaan','onder het voorwerp'],0),
+                ('Wat gebeurt er met verticale lijnen in een perspectieftekening?',['ze blijven verticaal','ze lopen naar het verdwijnpunt','ze worden horizontaal'],0),
+                ('Waar snijden evenwijdige lijnen die van je af lopen elkaar?',['in het verdwijnpunt op de horizon','nergens','onder de horizon'],0)])
+    return mc('perspectief',k[0],k[1],k[2],'Regels: horizon op ooghoogte, lijnen van je af naar het verdwijnpunt, verticaal blijft verticaal.','R')
+def ru_diagonaalvlak(R):
+    l,b,h=R.randint(3,9),R.randint(2,7),R.randint(2,8); d=math.sqrt(l*l+b*b)
+    return gt('diagonaalvlak',f'Balk ABCD.EFGH heeft AB = {l}, BC = {b} en AE = {h}. Bereken de oppervlakte van het diagonaalvlak ACGE. Rond af op één decimaal.',pr(d*h),
+              f'AC = √({l}² + {b}²) ≈ {nl(d,2)}. ACGE is een rechthoek: {nl(d,2)} × {h} ≈ {nl(d*h,1)}.',rtti='T2',fouten=[[l*h,'AC is de diagonaal van het grondvlak, niet AB.']])
+def ru_coord(R):
+    l,b,h=R.randint(2,9),R.randint(2,7),R.randint(2,8); k=R.choice([('G',(l,b,h)),('F',(l,0,h)),('H',(0,b,h)),('C',(l,b,0))]); w=R.randint(0,2)
+    return gt('coordinaten',f'Balk ABCD.EFGH staat in een assenstelsel met A in de oorsprong. AB = {l} langs de x-as, AD = {b} langs de y-as en AE = {h} langs de z-as. Wat is de {"xyz"[w]}-coördinaat van {k[0]}?',k[1][w],
+              f'{k[0]}({k[1][0]}, {k[1][1]}, {k[1][2]}).',rtti='T1')
+def ru_coord_midden(R):
+    l,b,h=2*R.randint(1,4),2*R.randint(1,3),2*R.randint(1,4)
+    return gt('coordinaten',f'Balk ABCD.EFGH: A(0, 0, 0) en G({l}, {b}, {h}). M is het midden van AG. Wat is de z-coördinaat van M?',h/2,f'M ligt halverwege: M({nl(l/2)}, {nl(b/2)}, {nl(h/2)}).',rtti='T1')
+def ru_hoogte(R):
+    st=R.choice([5,10,20]); b=R.choice([0,10,50,100]); k=R.randint(1,5)
+    return gt('hoogtelijnen',f'Op een kaart liggen hoogtelijnen met {st} m tussen elke twee lijnen. De laagste lijn hoort bij {b} m. Punt P ligt op de {k+1}e lijn, als je de laagste lijn als eerste telt. Hoe hoog ligt P?',b+k*st,f'{b} + {k} × {st} = {b+k*st} m.',eenheid='m',rtti='T1',fouten=[[b+(k+1)*st,'De laagste lijn is de eerste: tel vanaf daar.']])
+def ru_steil(R):
+    k=R.choice([('oostkant','westkant'),('noordkant','zuidkant'),('westkant','oostkant')])
+    return mc('hoogtelijnen',f'Op een kaart liggen aan de {k[0]} de hoogtelijnen dicht bij elkaar en aan de {k[1]} ver uit elkaar. Waar is de helling het steilst?',[f'aan de {k[0]}',f'aan de {k[1]}','overal even steil'],0,'Hoogtelijnen dicht bij elkaar betekent: op een korte afstand veel hoogteverschil. Dat is steil.','I')
+
+RUIM = dict(
+    bid='ruimtemeetkunde', titel='Ruimtemeetkunde', pad='../wiskunde/ruimtelab.html', naam='Ruimtelab', oefen='?tab=oefen',
+    jaren=[2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
+    oms='Ruimtefiguren, uitslagen van een kubus, aanzichten, perspectief, diagonaalvlak, coördinaten in de ruimte en hoogtelijnen.',
+    lds=[('figuren','Je kunt ruimtefiguren herkennen en hun hoekpunten, ribben en zijvlakken tellen.'),('uitslag','Je kunt beslissen of een figuur een uitslag van een kubus is.'),
+         ('aanzicht','Je kunt het voor-, boven- en zijaanzicht van een bouwsel bepalen.'),('perspectief','Je kent de regels van perspectief: horizon, verdwijnpunt, verticale lijnen.'),
+         ('diagonaalvlak','Je kunt de oppervlakte van een diagonaalvlak berekenen.'),('coordinaten','Je kunt coördinaten in de ruimte geven.'),('hoogtelijnen','Je kunt hoogtes aflezen op een kaart met hoogtelijnen.')],
+    fams=[ru_tellen,ru_naam,ru_uitslag,ru_uitslag_opp,ru_aanzicht,ru_aanzicht_tel,ru_perspectief,ru_diagonaalvlak,ru_coord,ru_coord_midden,ru_hoogte,ru_steil])
+
+# =============================== EENHEDEN EN AFRONDEN ===============================
+def ee_afronden(R):
+    x=R.randint(1,999)+R.randint(1,9999)/10000; d=R.randint(0,2); a=pr(x,d)
+    return gt('afronden',f'Rond {nl(x)} af op {["een geheel getal","één decimaal","twee decimalen"][d]}.',a,f'Kijk naar het eerste cijfer dat wegvalt: {nl(x)} ≈ {nl(a)}.',tol=10**-d/4,rtti='R')
+def ee_rond(R):
+    x=R.randint(12345,987654); op=R.choice([('honderdtallen',100),('duizendtallen',1000)]); a=round(x/op[1])*op[1]
+    return gt('afronden',f'Een festival had {x} bezoekers. Rond af op {op[0]}.',a,f'{x} ≈ {a}.',tol=0.5,rtti='R')
+def ee_groot(R):
+    w,e=R.choice([('miljoen',6),('miljard',9)]); m=R.choice([2.4,3.75,12.5,0.8,1.2,45.6]); a=round(m*10**e)
+    return gt('groot',f'Schrijf {nl(m)} {w} als gewoon getal.',a,f'1 {w} heeft {e} nullen: {nl(m)} × 1{"0"*e} = {a}.',tol=0.5,rtti='R',fouten=[[round(m*10**(e-3)),'Tel de nullen: miljoen 6, miljard 9.']])
+def ee_notatie(R):
+    c=R.choice([1.5,2.3,4.06,7.8,9.1]); n=R.randint(4,9)
+    return gt('notatie',f'Schrijf {nl(c*10**n)} als {nl(c)} × 10^n. Wat is n?',n,f'De komma schuift {n} plaatsen naar links: {nl(c)} × 10^{n}.',tol=0,rtti='T1')
+def ee_notatie_klein(R):
+    c=R.choice([1.5,2.3,4.06,7.8,9.1]); n=R.randint(2,6); x=c*10**-n
+    return gt('notatie',f'Schrijf {nl(x)} als {nl(c)} × 10^n. Wat is n?',-n,f'De komma schuift {n} plaatsen naar rechts, dus de macht is negatief: n = −{n}.',tol=0,rtti='T1',fouten=[[n,'Een getal kleiner dan 1 heeft een negatieve macht.']])
+def ee_lengte(R):
+    L=['km','hm','dam','m','dm','cm','mm']; i,j=R.choice([(0,3),(3,5),(5,3),(3,0),(3,6),(0,5)]); w=R.choice([2.5,0.75,12,345,4.8]); a=w*10**(j-i)
+    return gt('lengte',f'Reken {nl(w)} {L[i]} om naar {L[j]}.',a,f'{abs(j-i)} treden, elke trede × 10: {nl(w)} {L[i]} = {nl(a)} {L[j]}.',tol=abs(a)*1e-4,eenheid=L[j],rtti='T1',fouten=[[w*10**(i-j),'Andersom: van groot naar klein wordt het getal groter.']])
+def ee_gewicht(R):
+    i,j,f=R.choice([('kg','g',1000),('g','kg',0.001),('g','mg',1000),('ton','kg',1000)]); w=R.choice([2.5,0.75,12,345,0.06]); a=w*f
+    return gt('lengte',f'Reken {nl(w)} {i} om naar {j}.',a,f'{nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w/f,'Andersom: van groot naar klein wordt het getal groter.']])
+def ee_opp(R):
+    i,j,f=R.choice([('m²','dm²',100),('m²','cm²',10000),('dm²','cm²',100),('cm²','m²',0.0001),('cm²','mm²',100)]); w=R.choice([2.5,0.4,36,1200,0.08]); a=w*f
+    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'Bij oppervlakte is elke trede × 100: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w*math.sqrt(f),'Bij oppervlakte is elke trede × 100, niet × 10.']])
+def ee_inhoud(R):
+    i,j,f=R.choice([('m³','liter',1000),('liter','ml',1000),('cm³','ml',1),('dm³','liter',1),('ml','liter',0.001)]); w=R.choice([1.5,0.25,4,750,0.6]); a=w*f
+    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'1 dm³ = 1 liter, 1 cm³ = 1 ml, 1 m³ = 1000 liter: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1')
+def ee_tijd(R):
+    u=R.randint(1,4); q=R.choice([0.25,0.5,0.75,0.2,0.1,0.4])
+    return gt('tijd',f'Een fietstocht duurt {nl(u+q)} uur. Dat is {u} uur en hoeveel minuten?',q*60,f'{nl(q)} × 60 = {nl(q*60)} minuten.',tol=0.01,eenheid='min',rtti='T1',fouten=[[q*100,'Een uur heeft 60 minuten, niet 100.']])
+def ee_duur(R):
+    b=R.randint(6*60,14*60)//5*5; d=R.randint(7,60)*5; e=b+d; hm=lambda m:f'{m//60}:{m%60:02d}'
+    return gt('tijd',f'Een trein vertrekt om {hm(b)} en komt aan om {hm(e)}. Hoeveel minuten duurt de reis?',d,f'Van {hm(b)} tot {hm(e)} is {d//60} uur en {d%60} minuten = {d} minuten.',tol=0,eenheid='min',rtti='T1')
+def ee_snelheid(R):
+    v=R.choice([36,54,72,90,108,18])
+    return gt('snelheid',f'Een auto rijdt {v} km/u. Hoeveel m/s is dat?',v/3.6,f'{v} : 3,6 = {nl(v/3.6)} m/s.',tol=0.06,eenheid='m/s',rtti='T1',fouten=[[v*3.6,'Van km/u naar m/s deel je door 3,6.']])
+def ee_afstand(R):
+    v=R.choice([12,15,18,24,80,100]); t=R.choice([0.5,1.5,2.25,0.75])
+    return gt('snelheid',f'Je rijdt {nl(t)} uur met een gemiddelde snelheid van {v} km/u. Hoeveel km leg je af?',v*t,f'afstand = snelheid × tijd = {v} × {nl(t)} = {nl(v*t)} km.',tol=0.01,eenheid='km',rtti='T2')
+def ee_vuist(R):
+    s=R.choice([3,6,9,12,15]); h=R.choice([500,1000,1500]); t=R.choice([15,20,24]); k=R.randint(0,1)
+    if k: return gt('vuistregel',f'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt {s} seconden. Hoe ver weg is het onweer?',s/3,f'{s} : 3 = {nl(s/3)} km.',tol=0.01,eenheid='km',rtti='T2')
+    return gt('vuistregel',f'Per 100 m hoger wordt het ongeveer 0,6 °C kouder. Beneden is het {t} °C. Hoe warm is het op {h} m hoogte?',t-h/100*0.6,f'{t} − {h//100} × 0,6 = {nl(t-h/100*0.6)} °C.',tol=0.01,eenheid='°C',rtti='T2')
+
+EENH = dict(
+    bid='eenheden', titel='Eenheden en afronden', pad='../wiskunde/eenhedenlab.html', naam='Eenhedenlab', oefen='?tab=oefen',
+    jaren=[1, 2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
+    oms='Afronden, grote getallen, wetenschappelijke notatie, eenheden van lengte, gewicht, oppervlakte en inhoud, tijd, snelheid en vuistregels.',
+    lds=[('afronden','Je kunt afronden op decimalen en ronde getallen.'),('groot','Je kunt werken met grote getallen.'),('notatie','Je kunt de wetenschappelijke notatie gebruiken.'),
+         ('lengte','Je kunt eenheden van lengte en gewicht omrekenen.'),('oppinh','Je kunt eenheden van oppervlakte en inhoud omrekenen.'),('tijd','Je kunt rekenen met tijd.'),
+         ('snelheid','Je kunt snelheid omrekenen en afstand berekenen.'),('vuistregel','Je kunt een vuistregel gebruiken om te schatten.')],
+    fams=[ee_afronden,ee_rond,ee_groot,ee_notatie,ee_notatie_klein,ee_lengte,ee_gewicht,ee_opp,ee_inhoud,ee_tijd,ee_duur,ee_snelheid,ee_afstand,ee_vuist])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH]

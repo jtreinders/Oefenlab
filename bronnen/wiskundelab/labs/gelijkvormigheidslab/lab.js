@@ -156,17 +156,70 @@ function vBewijs(){
     steps:st.map(([bewering,opts])=>({t:bewering,type:'keuze',hint:'Welke regel zegt dat dit waar is?',opts:hussel(opts.map(([t,ok])=>({t,ok:!!ok,f:'Dat is hier niet de reden. Kijk naar de figuur en naar wat gegeven is.'}))),uit:`${bewering} (${opts.find(o=>o[1])[0]})`})),
     res:zand?'bewijs zandloper':'bewijs snavel'};
 }
+const svgBeeld=(binnen,alt,vb='0 0 600 300')=>({svg:binnen,vb,alt});
+const sT=(x,y,t,a='middle',w='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="currentColor" font-size="20"${w?` font-weight="${w}"`:''}>${t}</text>`;
+const sL=(x1,y1,x2,y2,d='',b=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${b}"${d?` stroke-dasharray="${d}"`:''}/>`;
+
+/* ---------- Schaal en vergroten (4 TL: 6Q–6V, 8G, 8H) ---------- */
+function vSchaal(){
+  const soort=kies(['kaart','terug','lijn','model']);
+  if(soort==='model'){
+    const n=kies([87,43.5,25,100,160]),m=kies([4.2,12.5,23,18.4,6.8]),echt=m*n/100;
+    return {tag:'schaalmodel',ask:`Een modeltrein is gemaakt op schaal 1 : ${nl(n)}. Een wagon van het model is ${nl(m)} cm lang.`,big:'Hoe lang is de echte wagon in meter? Rond af op één decimaal.',cap:['Schaalmodel',`1 : ${nl(n)} betekent: alles is in het echt ${nl(n)} keer zo groot.`],
+      scene:()=>svgBeeld(sL(60,200,540,200,'',6)+sT(300,160,`model ${nl(m)} cm`)+sT(300,250,`schaal 1 : ${nl(n)}`),'Schaalmodel'),
+      steps:[{t:'Echte lengte in cm',tussen:true,type:'getal',hint:`${nl(m)} × ${nl(n)}`,velden:[{l:'cm',a:m*n,tol:.51}],uit:`${nl(m)} × ${nl(n)} = ${nl(Math.round(m*n*10)/10)} cm`},
+        {t:'In meter',type:'getal',hint:'100 cm = 1 m: deel door 100.',velden:[{l:'m',a:Math.round(echt*10)/10,tol:.051}],diag:[[Math.round(m*n*10)/10,'Dat is in cm. Deel door 100.',.6]],uit:`≈ ${nl(Math.round(echt*10)/10)} m`}],
+      res:`${nl(m)} cm op 1 : ${nl(n)} ≈ ${nl(Math.round(echt*10)/10)} m`};
+  }
+  if(soort==='lijn'){
+    const cm=kies([2,4,5]),km=kies([1,2,5,10]),n=km*100000/cm,d=kies([3,6,7.5,9]);
+    const w=cm*80;
+    return {tag:'schaallijn',ask:`Onder een kaart staat een schaallijn: ${cm} cm op de kaart is ${km} km in het echt.`,big:`Wat is de schaal? En hoeveel km is ${nl(d)} cm op de kaart?`,cap:['Schaallijn','Reken eerst om naar dezelfde eenheid: 1 km = 100 000 cm.'],
+      scene:()=>svgBeeld(sL(80,150,80+w,150,'',6)+sL(80,135,80,165)+sL(80+w,135,80+w,165)+sT(80+w/2,120,`${km} km`)+sT(80+w/2,200,`${cm} cm op de kaart`),'Schaallijn'),
+      steps:[{t:'Schaal 1 : …',type:'getal',hint:`${km} km = ${nl(km*100000)} cm. Deel door ${cm}.`,velden:[{l:'1 :',a:n}],diag:[[km/cm,'Reken km eerst om naar cm.'],[km*1000/cm,'1 km is 100 000 cm, niet 1000.']],uit:`schaal 1 : ${nl(n)}`},
+        {t:`${nl(d)} cm op de kaart`,type:'getal',hint:`${cm} cm is ${km} km. Hoeveel is dan 1 cm, en ${nl(d)} cm?`,velden:[{l:'km',a:d*km/cm}],uit:`${nl(d)} cm is ${nl(d*km/cm)} km`}],
+      res:`1 : ${nl(n)}; ${nl(d)} cm = ${nl(d*km/cm)} km`};
+  }
+  const n=kies([25000,50000,100000,200000]),kaart=kies([2.4,3.5,4,6.2,8]),echtKm=kaart*n/100000;
+  if(soort==='kaart')return {tag:'schaal',ask:`Een wandelkaart heeft schaal 1 : ${nl(n)}. Op de kaart is een route ${nl(kaart)} cm.`,big:'Hoeveel km is de route in het echt?',cap:['Schaal',`1 cm op de kaart is ${nl(n)} cm in het echt.`],
+    scene:()=>svgBeeld(sL(80,150,80+kaart*55,150,'',6)+sT(80+kaart*27,120,`${nl(kaart)} cm`)+sT(300,230,`schaal 1 : ${nl(n)}`),'Kaartafstand'),
+    steps:[{t:'In het echt in cm',tussen:true,type:'getal',hint:`${nl(kaart)} × ${nl(n)}`,velden:[{l:'cm',a:kaart*n}],uit:`${nl(kaart*n)} cm`},
+      {t:'In km',type:'getal',hint:'1 km = 100 000 cm.',velden:[{l:'km',a:echtKm}],diag:[[kaart*n/1000,'1 km is 100 000 cm, niet 1000 cm.'],[kaart*n/100,'Dat is in meter. Deel nog door 1000.']],uit:`${nl(echtKm)} km`}],
+    res:`${nl(kaart)} cm op 1 : ${nl(n)} = ${nl(echtKm)} km`};
+  const echt=kies([1.5,3,4.5,6,12]),k=echt*100000/n;
+  return {tag:'schaal',ask:`Een fietsroute is ${nl(echt)} km lang. Je tekent hem op een kaart met schaal 1 : ${nl(n)}.`,big:'Hoeveel cm wordt de route op de kaart?',cap:['Schaal',`Deel de echte lengte (in cm) door ${nl(n)}.`],
+    scene:()=>svgBeeld(sT(300,140,`${nl(echt)} km`,'middle','700')+sT(300,200,`schaal 1 : ${nl(n)}`),'Schaal'),
+    steps:[{t:'Echte lengte in cm',tussen:true,type:'getal',hint:'1 km = 100 000 cm.',velden:[{l:'cm',a:echt*100000}],uit:`${nl(echt*100000)} cm`},
+      {t:'Op de kaart',type:'getal',hint:`Deel door ${nl(n)}.`,velden:[{l:'cm',a:k}],diag:[[echt*1000/n,'1 km is 100 000 cm, niet 1000 cm.']],uit:`${nl(k)} cm`}],
+    res:`${nl(echt)} km op 1 : ${nl(n)} = ${nl(k)} cm`};
+}
+function vVergroten(){
+  const k=kies([2,3,4,0.5,1.5]),dim=kies([2,2,3,3]),terug=Math.random()<.4,wat=dim===2?'oppervlakte':'inhoud',e=dim===2?'cm²':'cm³';
+  if(terug){const keer=k**dim;return {tag:`van ${wat} naar factor`,ask:`Een figuur wordt ${k<1?'verkleind':'vergroot'}. De ${wat} wordt ${nl(keer)} keer zo ${k<1?'groot (dus kleiner)':'groot'}.`,big:'Wat is de vergrotingsfactor?',cap:[`Van ${wat} naar factor`,`De ${wat} gaat keer factor${dim===2?'²':'³'}. Terug: neem de ${dim===2?'wortel':'derdemachtswortel'}.`],
+    scene:()=>svgBeeld(sT(300,150,`${wat} × ${nl(keer)}`,'middle','700'),'Vergroting'),
+    steps:[{t:'Factor',type:'getal',hint:dim===2?`Welk getal keer zichzelf is ${nl(keer)}? √${nl(keer)}`:`Welk getal drie keer met zichzelf is ${nl(keer)}? ∛${nl(keer)}`,velden:[{l:'factor',a:k}],diag:[[keer,'Dat is hoeveel keer de '+wat+' groter wordt, niet de factor.'],[keer/dim,'Niet delen: neem de wortel.']],uit:`factor ${nl(k)}`}],
+    res:`${wat} × ${nl(keer)} → factor ${nl(k)}`};}
+  const oud=kies(dim===2?[12,20,35,48]:[8,15,60,250]),nieuw=oud*k**dim;
+  return {tag:`${wat} bij vergroten`,ask:`Een ${dim===2?'tegel':'doos'} heeft een ${wat} van ${nl(oud)} ${e}. Hij wordt ${k<1?'verkleind':'vergroot'} met factor ${nl(k)}.`,big:`Bereken de nieuwe ${wat}.`,cap:[`${wat[0].toUpperCase()+wat.slice(1)} bij vergroten`,`Lengte × k, ${wat} × k${dim===2?'²':'³'}.`],
+    scene:()=>svgBeeld(`<rect x="70" y="${dim===2?140:150}" width="80" height="80" fill="none" stroke="currentColor" stroke-width="3"/><rect x="250" y="${230-80*Math.min(k,2.5)}" width="${80*Math.min(k,2.5)}" height="${80*Math.min(k,2.5)}" fill="none" stroke="currentColor" stroke-width="3"/>`+sT(110,265,'oud')+sT(250+40*Math.min(k,2.5),265,`× ${nl(k)}`),'Oud en vergroot'),
+    steps:[{t:`Hoeveel keer zo groot wordt de ${wat}?`,type:'keuze',hint:`Bij ${wat} vermenigvuldig je ${dim===2?'lengte en breedte':'lengte, breedte en hoogte'} allemaal met ${nl(k)}.`,opts:hussel([{t:`${nl(k)} keer`,f:`Dat geldt voor lengtes. Bij ${wat} vermenigvuldig je ${dim} keer.`},{t:`${nl(k**2)} keer`,ok:dim===2,f:dim===3?'Een inhoud heeft drie richtingen: factor³.':''},{t:`${nl(k**3)} keer`,ok:dim===3,f:dim===2?'Een oppervlakte heeft twee richtingen: factor².':''}])},
+      {t:`Nieuwe ${wat}`,type:'getal',hint:`${nl(oud)} × ${nl(k**dim)}`,velden:[{l:e,a:nieuw}],diag:[[oud*k,`Vergeet niet: ${wat} gaat keer factor${dim===2?'²':'³'}.`]],uit:`${nl(oud)} × ${nl(k**dim)} = ${nl(nieuw)} ${e}`}],
+    res:`${nl(oud)} ${e} × ${nl(k**dim)} = ${nl(nieuw)} ${e}`};
+}
+
 const LEVELS=[
   {id:1,title:'Vergrotingsfactor',ex:'nieuw : oud',desc:'Bereken de factor en een ontbrekende zijde.',maak:vFactor},
   {id:2,title:'Verhoudingstabel',ex:'kruislings vermenigvuldigen',desc:'Bereken x in een verhoudingstabel.',maak:vTabel},
   {id:3,title:'Gelijke hoeken',ex:'overstaand · F · Z',desc:'Hoeken bij twee evenwijdige lijnen en een snijlijn.',maak:vHoeken},
   {id:4,title:'Zandloper',ex:'AB ∥ CD, snijpunt S',desc:'Bereken een zijde in een zandloperfiguur.',maak:vZandloper},
   {id:5,title:'Snavel',ex:'DE ∥ BC',desc:'Bereken een zijde in een snavelfiguur.',maak:()=>vSnavel(false)},
+  {id:11,title:'Schaal en schaallijn',ex:'1 : 50 000 · 1 km = 100 000 cm',desc:'Reken met schaal, schaallijn en schaalmodel.',maak:vSchaal},
+  {id:12,title:'Oppervlakte en inhoud vergroten',ex:'oppervlakte × k² · inhoud × k³',desc:'Wat gebeurt er met oppervlakte en inhoud als je vergroot?',maak:vVergroten},
   {id:6,niv:['havo', 'vwo'],title:'x stellen',ex:'AD = x, AB = x + DB',desc:'Noem een onbekende lengte x en los op.',maak:()=>vSnavel(true)},
   {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'snavel in een zijvlak',desc:'Bereken een lengte in een piramide met een doorsnede.',maak:vRuimte},
   {id:9,niv:['vwo'],title:'Bewijzen (plus)',ex:'stap + reden',desc:'Geef bij elke stap van een bewijs de reden.',maak:vBewijs},
-  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true),vRuimte])()},
-  {id:10,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Vergroten, verhoudingstabel, hoeken, zandloper en snavel door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false)])()},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true),vRuimte,vSchaal,vVergroten])()},
+  {id:10,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Vergroten, verhoudingstabel, hoeken, zandloper en snavel door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),vSchaal,vVergroten])()},
 ];
 const startBeeld=()=>{const z=zandloper(5,4,6,1.5);return figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B','6'],['C','D','9'],['A','S','5'],['S','C','7,5'],['B','S','4'],['S','D','6']],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloperfiguur'});};
 
