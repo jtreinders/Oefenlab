@@ -410,4 +410,58 @@ RUIM = dict(
          ('diagonaalvlak','Je kunt de oppervlakte van een diagonaalvlak berekenen.'),('coordinaten','Je kunt coördinaten in de ruimte geven.'),('hoogtelijnen','Je kunt hoogtes aflezen op een kaart met hoogtelijnen.')],
     fams=[ru_tellen,ru_naam,ru_uitslag,ru_uitslag_opp,ru_aanzicht,ru_aanzicht_tel,ru_perspectief,ru_diagonaalvlak,ru_coord,ru_coord_midden,ru_hoogte,ru_steil])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM]
+# =============================== EENHEDEN EN AFRONDEN ===============================
+def ee_afronden(R):
+    x=R.randint(1,999)+R.randint(1,9999)/10000; d=R.randint(0,2); a=pr(x,d)
+    return gt('afronden',f'Rond {nl(x)} af op {["een geheel getal","één decimaal","twee decimalen"][d]}.',a,f'Kijk naar het eerste cijfer dat wegvalt: {nl(x)} ≈ {nl(a)}.',tol=10**-d/4,rtti='R')
+def ee_rond(R):
+    x=R.randint(12345,987654); op=R.choice([('honderdtallen',100),('duizendtallen',1000)]); a=round(x/op[1])*op[1]
+    return gt('afronden',f'Een festival had {x} bezoekers. Rond af op {op[0]}.',a,f'{x} ≈ {a}.',tol=0.5,rtti='R')
+def ee_groot(R):
+    w,e=R.choice([('miljoen',6),('miljard',9)]); m=R.choice([2.4,3.75,12.5,0.8,1.2,45.6]); a=round(m*10**e)
+    return gt('groot',f'Schrijf {nl(m)} {w} als gewoon getal.',a,f'1 {w} heeft {e} nullen: {nl(m)} × 1{"0"*e} = {a}.',tol=0.5,rtti='R',fouten=[[round(m*10**(e-3)),'Tel de nullen: miljoen 6, miljard 9.']])
+def ee_notatie(R):
+    c=R.choice([1.5,2.3,4.06,7.8,9.1]); n=R.randint(4,9)
+    return gt('notatie',f'Schrijf {nl(c*10**n)} als {nl(c)} × 10^n. Wat is n?',n,f'De komma schuift {n} plaatsen naar links: {nl(c)} × 10^{n}.',tol=0,rtti='T1')
+def ee_notatie_klein(R):
+    c=R.choice([1.5,2.3,4.06,7.8,9.1]); n=R.randint(2,6); x=c*10**-n
+    return gt('notatie',f'Schrijf {nl(x)} als {nl(c)} × 10^n. Wat is n?',-n,f'De komma schuift {n} plaatsen naar rechts, dus de macht is negatief: n = −{n}.',tol=0,rtti='T1',fouten=[[n,'Een getal kleiner dan 1 heeft een negatieve macht.']])
+def ee_lengte(R):
+    L=['km','hm','dam','m','dm','cm','mm']; i,j=R.choice([(0,3),(3,5),(5,3),(3,0),(3,6),(0,5)]); w=R.choice([2.5,0.75,12,345,4.8]); a=w*10**(j-i)
+    return gt('lengte',f'Reken {nl(w)} {L[i]} om naar {L[j]}.',a,f'{abs(j-i)} treden, elke trede × 10: {nl(w)} {L[i]} = {nl(a)} {L[j]}.',tol=abs(a)*1e-4,eenheid=L[j],rtti='T1',fouten=[[w*10**(i-j),'Andersom: van groot naar klein wordt het getal groter.']])
+def ee_gewicht(R):
+    i,j,f=R.choice([('kg','g',1000),('g','kg',0.001),('g','mg',1000),('ton','kg',1000)]); w=R.choice([2.5,0.75,12,345,0.06]); a=w*f
+    return gt('lengte',f'Reken {nl(w)} {i} om naar {j}.',a,f'{nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w/f,'Andersom: van groot naar klein wordt het getal groter.']])
+def ee_opp(R):
+    i,j,f=R.choice([('m²','dm²',100),('m²','cm²',10000),('dm²','cm²',100),('cm²','m²',0.0001),('cm²','mm²',100)]); w=R.choice([2.5,0.4,36,1200,0.08]); a=w*f
+    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'Bij oppervlakte is elke trede × 100: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1',fouten=[[w*math.sqrt(f),'Bij oppervlakte is elke trede × 100, niet × 10.']])
+def ee_inhoud(R):
+    i,j,f=R.choice([('m³','liter',1000),('liter','ml',1000),('cm³','ml',1),('dm³','liter',1),('ml','liter',0.001)]); w=R.choice([1.5,0.25,4,750,0.6]); a=w*f
+    return gt('oppinh',f'Reken {nl(w)} {i} om naar {j}.',a,f'1 dm³ = 1 liter, 1 cm³ = 1 ml, 1 m³ = 1000 liter: {nl(w)} {i} = {nl(a)} {j}.',tol=abs(a)*1e-4,eenheid=j,rtti='T1')
+def ee_tijd(R):
+    u=R.randint(1,4); q=R.choice([0.25,0.5,0.75,0.2,0.1,0.4])
+    return gt('tijd',f'Een fietstocht duurt {nl(u+q)} uur. Dat is {u} uur en hoeveel minuten?',q*60,f'{nl(q)} × 60 = {nl(q*60)} minuten.',tol=0.01,eenheid='min',rtti='T1',fouten=[[q*100,'Een uur heeft 60 minuten, niet 100.']])
+def ee_duur(R):
+    b=R.randint(6*60,14*60)//5*5; d=R.randint(7,60)*5; e=b+d; hm=lambda m:f'{m//60}:{m%60:02d}'
+    return gt('tijd',f'Een trein vertrekt om {hm(b)} en komt aan om {hm(e)}. Hoeveel minuten duurt de reis?',d,f'Van {hm(b)} tot {hm(e)} is {d//60} uur en {d%60} minuten = {d} minuten.',tol=0,eenheid='min',rtti='T1')
+def ee_snelheid(R):
+    v=R.choice([36,54,72,90,108,18])
+    return gt('snelheid',f'Een auto rijdt {v} km/u. Hoeveel m/s is dat?',v/3.6,f'{v} : 3,6 = {nl(v/3.6)} m/s.',tol=0.06,eenheid='m/s',rtti='T1',fouten=[[v*3.6,'Van km/u naar m/s deel je door 3,6.']])
+def ee_afstand(R):
+    v=R.choice([12,15,18,24,80,100]); t=R.choice([0.5,1.5,2.25,0.75])
+    return gt('snelheid',f'Je rijdt {nl(t)} uur met een gemiddelde snelheid van {v} km/u. Hoeveel km leg je af?',v*t,f'afstand = snelheid × tijd = {v} × {nl(t)} = {nl(v*t)} km.',tol=0.01,eenheid='km',rtti='T2')
+def ee_vuist(R):
+    s=R.choice([3,6,9,12,15]); h=R.choice([500,1000,1500]); t=R.choice([15,20,24]); k=R.randint(0,1)
+    if k: return gt('vuistregel',f'Bij onweer deel je het aantal seconden tussen bliksem en donder door 3. Dan heb je de afstand in km. Je telt {s} seconden. Hoe ver weg is het onweer?',s/3,f'{s} : 3 = {nl(s/3)} km.',tol=0.01,eenheid='km',rtti='T2')
+    return gt('vuistregel',f'Per 100 m hoger wordt het ongeveer 0,6 °C kouder. Beneden is het {t} °C. Hoe warm is het op {h} m hoogte?',t-h/100*0.6,f'{t} − {h//100} × 0,6 = {nl(t-h/100*0.6)} °C.',tol=0.01,eenheid='°C',rtti='T2')
+
+EENH = dict(
+    bid='eenheden', titel='Eenheden en afronden', pad='../wiskunde/eenhedenlab.html', naam='Eenhedenlab', oefen='?tab=oefen',
+    jaren=[1, 2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
+    oms='Afronden, grote getallen, wetenschappelijke notatie, eenheden van lengte, gewicht, oppervlakte en inhoud, tijd, snelheid en vuistregels.',
+    lds=[('afronden','Je kunt afronden op decimalen en ronde getallen.'),('groot','Je kunt werken met grote getallen.'),('notatie','Je kunt de wetenschappelijke notatie gebruiken.'),
+         ('lengte','Je kunt eenheden van lengte en gewicht omrekenen.'),('oppinh','Je kunt eenheden van oppervlakte en inhoud omrekenen.'),('tijd','Je kunt rekenen met tijd.'),
+         ('snelheid','Je kunt snelheid omrekenen en afstand berekenen.'),('vuistregel','Je kunt een vuistregel gebruiken om te schatten.')],
+    fams=[ee_afronden,ee_rond,ee_groot,ee_notatie,ee_notatie_klein,ee_lengte,ee_gewicht,ee_opp,ee_inhoud,ee_tijd,ee_duur,ee_snelheid,ee_afstand,ee_vuist])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH]
