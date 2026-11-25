@@ -3,17 +3,18 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const startBrowserServer=require('./browser-server.cjs');
 const {pathToFileURL}=require('node:url');
-const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8116';
-const url=base+'/wiskunde/rekenlab/';
-module.exports=async function answerStates(){
+const root=path.resolve(__dirname,'../../..');
+module.exports=async function answerStates({engine:onlyEngine=process.env.REKENLAB_ENGINE,port=8116}={}){
+ const base=`http://127.0.0.1:${port}`;
+ const url=base+'/wiskunde/rekenlab/';
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
- const server=startBrowserServer(8116);
+ const server=startBrowserServer(port);
  let browser,count=0;
  try{
   const deadline=Date.now()+10000;while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
   for(const engine of [chromium,webkit]){
-   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==engine.name())continue;
+   if(onlyEngine&&onlyEngine!==engine.name())continue;
    browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
    for(const width of [375,390,430,768,1280]){
     const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:true,isMobile:width<768}),pg=await ctx.newPage(),errors=[];
