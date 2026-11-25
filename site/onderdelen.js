@@ -396,7 +396,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "procenten",
     titel: "Kanslab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
+    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Oefen ook tellen met rooster, boomdiagram en telregels. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
     plaatje: "img/kanslab.jpg",
     bestand: "wiskunde/kanslab/index.html"
   },
