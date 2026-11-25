@@ -159,6 +159,64 @@ const Kansvragen = (() => {
         : keuze(`Je verandert de kans op rechts van 50% naar 75% bij ${rows} rijen. Hoe verschuift de verdeling?`,
           ['Meer naar links', 'Meer naar rechts', 'De verdeling blijft gelijk.'], 1,
           'Waar kom je terecht als je vaker rechts gaat?', 'Bij meer stappen naar rechts eindigen meer balletjes in vakken met een hoger nummer.'))
+    ],
+    tellen: [
+      item('Rooster', ({seed, high}) => {
+        const r = M.toevalMetZaad(seed), d = high ? 1 + Math.floor(r() * 4) : 0;
+        const n = d ? 2 * (6 - d) : 6;
+        return getal(d ? `Je gooit met twee dobbelstenen. Op hoeveel manieren is het verschil tussen de ogen precies ${d}?` : 'Je gooit met twee dobbelstenen. Op hoeveel manieren gooi je dubbel?',
+          n, 'Maak een rooster van 6 bij 6 en kleur de vakjes die voldoen.', `In het rooster voldoen ${n} van de 36 vakjes.`);
+      }),
+      item('Vermenigvuldigingsregel', ({seed}) => {
+        const r = M.toevalMetZaad(seed), a = 2 + Math.floor(r() * 3), b = 2 + Math.floor(r() * 3), c = 2 + Math.floor(r() * 2);
+        return getal(`Een menu bestaat uit een voorgerecht, een hoofdgerecht en een nagerecht. Je kiest uit ${a} voorgerechten, ${b} hoofdgerechten en ${c} nagerechten. Hoeveel verschillende menu’s zijn er?`,
+          a * b * c, 'Bij elke keuze horen alle volgende keuzes. Teken een boomdiagram of vermenigvuldig.', `${a} × ${b} × ${c} = ${a * b * c}.`);
+      }),
+      item('Met herhaling', ({high}) => {
+        const k = high ? 4 : 3;
+        return getal(`Een code bestaat uit ${k} cijfers (0 tot en met 9). Een cijfer mag vaker voorkomen. Hoeveel codes zijn er?`,
+          10 ** k, 'Op elke plek zijn er 10 mogelijkheden.', `${Array(k).fill(10).join(' × ')} = ${fmt(10 ** k)}.`);
+      }),
+      item('Zonder herhaling', ({seed, high}) => {
+        const r = M.toevalMetZaad(seed), n = 5 + Math.floor(r() * 6), k = high ? 3 : 2;
+        let tot = 1; for (let i = 0; i < k; i++) tot *= n - i;
+        return getal(`Bij een wedstrijd doen ${n} leerlingen mee. Er zijn prijzen voor plaats 1${k === 3 ? ', 2 en 3' : ' en 2'}. Op hoeveel manieren kunnen de prijzen verdeeld worden?`,
+          tot, 'Wie eerste is, kan niet ook tweede worden. Het aantal keuzes wordt elke plaats één kleiner.', `${Array.from({length: k}, (_, i) => n - i).join(' × ')} = ${tot}.`);
+      }),
+      item('Met of zonder herhaling', ({seed}) => {
+        const r = M.toevalMetZaad(seed), met = r() < .5;
+        return keuze(met ? 'Je maakt een pincode van 4 cijfers. Een cijfer mag vaker voorkomen. Welke berekening hoort erbij?' : 'Je maakt een pincode van 4 cijfers die allemaal verschillend zijn. Welke berekening hoort erbij?',
+          ['10 × 10 × 10 × 10', '10 × 9 × 8 × 7', '10 + 10 + 10 + 10'], met ? 0 : 1,
+          'Mag een cijfer dat je al gekozen hebt, nog een keer?', met ? 'Met herhaling: op elke plek 10 keuzes.' : 'Zonder herhaling: elke plek één keuze minder.');
+      }),
+      item('Somregel', ({seed}) => {
+        const r = M.toevalMetZaad(seed), w = Array.from({length: 4}, () => 1 + Math.floor(r() * 4));
+        return getal(`Van A naar D ga je via B of via C. Van A naar B zijn ${w[0]} wegen, van B naar D ${w[1]}, van A naar C ${w[2]} en van C naar D ${w[3]}. Hoeveel routes zijn er van A naar D?`,
+          w[0] * w[1] + w[2] * w[3], 'Per route vermenigvuldig je. Via B óf via C: tel de twee op.', `${w[0]} × ${w[1]} + ${w[2]} × ${w[3]} = ${w[0] * w[1] + w[2] * w[3]}.`);
+      }),
+      item('Kans met een rooster', ({sum, high}) => {
+        const n = M.ogenverdeling(2)[sum - 2];
+        return high ? procent(`Je gooit met twee dobbelstenen. Wat is de kans dat de som minstens ${sum} is?`,
+            M.ogenverdeling(2).slice(sum - 2).reduce((a, b) => a + b, 0) / 36, 'Tel in het rooster alle vakjes met een som van ' + sum + ' of meer. Deel door 36.',
+            `${M.ogenverdeling(2).slice(sum - 2).reduce((a, b) => a + b, 0)} van de 36 vakjes voldoen.`)
+          : procent(`Je gooit met twee dobbelstenen. Wat is de kans op som ${sum}?`, n / 36, 'Kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Er zijn 36 uitkomsten.', `${n} van de 36 vakjes geven som ${sum}.`);
+      }),
+      item('Kans met telregels', ({high}) => high
+        ? procent('Iemand kiest willekeurig een code van 3 cijfers (0–9). Wat is de kans dat alle cijfers verschillend zijn?', .72,
+          'Tel eerst alle codes (10 × 10 × 10). Tel dan de codes met verschillende cijfers (10 × 9 × 8).', '720 van de 1000 codes. 720 ÷ 1000 = 72%.')
+        : procent('Iemand kiest willekeurig een code van 2 cijfers (0–9). Wat is de kans dat beide cijfers gelijk zijn?', .1,
+          'Er zijn 10 × 10 = 100 codes. Hoeveel daarvan hebben twee gelijke cijfers?', '00, 11, …, 99: 10 van de 100 codes. Dat is 10%.')),
+      item('Kans bij een vaas', ({seed}) => {
+        const r = M.toevalMetZaad(seed), rood = 2 + Math.floor(r() * 5), blauw = 2 + Math.floor(r() * 5), groen = 1 + Math.floor(r() * 3), tot = rood + blauw + groen;
+        return procent(`In een vaas zitten ${rood} rode, ${blauw} blauwe en ${groen} groene knikkers. Je pakt zonder te kijken één knikker. Wat is de kans op een blauwe?`,
+          blauw / tot, 'Deel het aantal blauwe door het totale aantal knikkers.', `${blauw} ÷ ${tot} × 100% = ${fmt(pct(blauw / tot))}%.`);
+      }),
+      item('Optellen of vermenigvuldigen?', ({seed}) => {
+        const r = M.toevalMetZaad(seed), en = r() < .5;
+        return keuze(en ? 'Je kiest eerst een shirt (4 soorten) en daarna een broek (3 soorten). Hoe tel je het aantal outfits?' : 'Je reist via de ene route (6 mogelijkheden) óf via de andere route (5 mogelijkheden). Hoe tel je het aantal mogelijkheden?',
+          ['Optellen', 'Vermenigvuldigen', 'Aftrekken'], en ? 1 : 0,
+          'Eerst … en dan …: vermenigvuldigen. Het een óf het ander: optellen.', en ? '4 × 3 = 12 outfits.' : '6 + 5 = 11 mogelijkheden.');
+      })
     ]
   };
 
