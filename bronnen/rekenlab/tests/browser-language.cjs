@@ -8,10 +8,8 @@ const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8102';
 let server,browser,chromiumArithmetic,webkitArithmetic;
-let finishWebKitRoutes;
-const webkitRoutes=new Promise(resolve=>{finishWebKitRoutes=resolve;});
-function runArithmetic(engine,ready){
- return ready.then(()=>require('./browser-arithmetic.cjs')({base,engines:[engine],part:'vervolg'}))
+function runArithmetic(engine,ready,sharedBrowser){
+ return ready.then(()=>require('./browser-arithmetic.cjs')({base,engines:[engine],part:'vervolg',sharedBrowser}))
   .then(()=>null,error=>error);
 }
 async function main(){
@@ -25,14 +23,14 @@ async function main(){
  }
  server=startBrowserServer(8102);
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
- // WebKit begint zodra de verhoudingsmatrices of de leerlingroute afronden.
- // Zo draaien er hoogstens twee WebKit-browsers tegelijk.
- webkitArithmetic=runArithmetic('webkit',Promise.race([ratioMatrices,webkitRoutes]));
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
  let count=0;
  for(const engine of [chromium,webkit]){
   if(engine===webkit)await Promise.race(ratioRuns);
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
+  // Een rekenproef gebruikt eigen contexten in dezelfde WebKit-browser.
+  // De overgebleven verhoudingsmatrix behoudt haar afzonderlijke browser.
+  if(engine===webkit)webkitArithmetic=runArithmetic('webkit',Promise.resolve(),browser);
   for(const width of [375,390,430,1280]){
    const ctx=await browser.newContext({viewport:{width,height:844},hasTouch:true,isMobile:width<1000,locale:'nl-NL'}),pg=await ctx.newPage(),errors=[];
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});
@@ -75,9 +73,9 @@ async function main(){
   await require('./browser-classificatie.cjs')({browser,base,engine:engine.name()});
   await require('./browser-4s.cjs')({browser,base,engine:engine.name()});
   await require('../integratie4t/browser.cjs')({browser,base,engine:engine.name()});
+  if(engine===webkit)await webkitArithmetic;
   await browser.close();browser=null;
   if(engine===chromium)chromiumArithmetic=runArithmetic('chromium',Promise.race(ratioRuns));
-  else finishWebKitRoutes();
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
@@ -97,9 +95,8 @@ main().then(async()=>{
  if(webkitError)errors.push(webkitError);
  if(errors.length)throw new AggregateError(errors,'Verhoudings- en rekenmatrices mislukt');
 }).catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
- await browser?.close();
- finishWebKitRoutes();
  await Promise.all([chromiumArithmetic,webkitArithmetic]);
+ await browser?.close();
  server?.kill();
  await ratioMatrices;
 });
