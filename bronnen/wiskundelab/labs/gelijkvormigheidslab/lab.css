@@ -1,0 +1,17 @@
+.gv-lijn{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gv-lijn.ev{stroke:var(--green);stroke-width:4}
+.gv-vlak{stroke:none}
+.gv-vlak.v1{fill:var(--wash)}
+.gv-vlak.v2{fill:#fef3c7}
+.gv-pt{fill:var(--ink)}
+.gv-naam{font-size:20px;font-weight:700;fill:var(--ink)}
+.gv-maat{font-size:18px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.gv-titel{font-size:26px;font-weight:700;fill:var(--ink)}
+.gv-boog{fill:none;stroke:var(--green);stroke-width:3}
+.gv-boog.vraag{stroke:#b45309}
+.gv-hoektxt{font-size:17px;font-weight:700;fill:var(--green);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.gv-hoektxt.vraag{fill:#b45309}
+.gv-cel{fill:#fff;stroke:var(--ink);stroke-width:2}
+.gv-celtxt{font-size:26px;font-weight:700;fill:var(--ink)}
+.gv-celtxt.x{fill:#b45309}
+.gv-pijl{stroke:var(--green);stroke-width:2;stroke-dasharray:6 5}
