@@ -66,7 +66,8 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
   }
   // Vier onafhankelijke pagina's per engine; dezelfde 320 assertionscenario's.
   // Dit houdt de campagne binnen de bestaande suitegrens zonder gevallen weg te laten.
-  const lanes=await Promise.allSettled([390,1280].flatMap(width=>[0,1].map(parity=>runLane(width,selectedIds.filter((_,i)=>i%2===parity)))));
+  const lanes=await Promise.allSettled([390,1280].flatMap(width=>sharedBrowser?[runLane(width,selectedIds)]:
+   [0,1].map(parity=>runLane(width,selectedIds.filter((_,i)=>i%2===parity)))));
   const rejected=lanes.filter(r=>r.status==='rejected');if(rejected.length)throw new AggregateError(rejected.map(r=>r.reason),rejected.map(r=>r.reason.stack).join('\n'));
  }finally{if(!sharedBrowser)await browser.close();}}
  const outcomes=await Promise.allSettled(engines.map(runEngine));
