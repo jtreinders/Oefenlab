@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "d1967586d4e9fbc0faaee190f20d136a3d613c9d",
-  "generatorVersion": "2.16.0",
-  "activeSkillCount": 86,
+  "baseline": "a954987e540fb683324ab804f77a4d5c2dbe5c00",
+  "generatorVersion": "2.17.0",
+  "activeSkillCount": 94,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -11,6 +11,10 @@
       "label": "Aantallen en nul begrijpen",
       "domain": "Getallen",
       "learningGoal": "Koppel een eindige verzameling aan een aantal; nul is geen ontbrekend antwoord",
+      "schoolPlacement": {
+        "profile": "basis",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -18,6 +22,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tellen",
         "verzameling aan getal koppelen"
@@ -63,13 +84,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.002",
       "label": "Gehele getallen lezen en schrijven",
       "domain": "Getallen",
       "learningGoal": "Verbind cijfernotatie en getalnaam; getalgebied is een taakfeature",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -87,6 +112,23 @@
         }
       ],
       "missing": "Getalnaam kiezen is geen vrije spellingproductie.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "getalnaam naar cijfers",
         "cijfers naar getalnaam"
@@ -146,6 +188,10 @@
       "label": "Plaatswaarde van gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bepaal de waarde van een cijfer en ontbind een getal in plaatswaarden",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -163,6 +209,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "cijferwaarde",
         "ontbonden notatie"
@@ -220,6 +283,10 @@
       "label": "Gehele getallen vergelijken en ordenen",
       "domain": "Getallen",
       "learningGoal": "Vergelijk waarden; volgorde van cijfers is geen lexicografische volgorde",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -237,6 +304,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "sequence",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "twee waarden vergelijken",
         "meerdere waarden ordenen"
@@ -294,6 +379,10 @@
       "label": "Gehele getallen op een getallenlijn",
       "domain": "Getallen",
       "learningGoal": "Bepaal positie of ontbrekend interval bij een gegeven schaal",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -311,6 +400,24 @@
         }
       ],
       "missing": "Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "sequence",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "lijnpositie",
         "ontbrekend aslabel"
@@ -370,6 +477,10 @@
       "label": "Gehele getallen afronden",
       "domain": "Getallen",
       "learningGoal": "Rond op een expliciet gevraagde plaatswaarde; contextkeuze is g.053",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -387,6 +498,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "afronden op gegeven eenheid",
         "afrondingsgrens herkennen"
@@ -450,6 +578,10 @@
       "label": "Optel- en aftrekfeiten onderhouden",
       "domain": "Getallen",
       "learningGoal": "Splitsingen en inverse relaties tot 20; snelheid vereist apart bewijs",
+      "schoolPlacement": {
+        "profile": "basis",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -467,6 +599,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "getalsplitsing",
         "ontbrekend optel- of aftrekgetal"
@@ -524,6 +672,10 @@
       "label": "Optellen van gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bereken sommen met overdracht en passende strategie; schriftelijke aanpak is variant",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -541,6 +693,23 @@
         }
       ],
       "missing": "Eindantwoord observeert geen gekozen optelstrategie.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "kale optelling",
         "passende uitwerking herkennen"
@@ -606,6 +775,10 @@
       "label": "Aftrekken van gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bereken verschil en aanvulling, ook over plaatswaardegrenzen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -623,6 +796,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "kaal verschil",
         "aanvulvraag"
@@ -686,6 +876,10 @@
       "label": "Vermenigvuldiging begrijpen",
       "domain": "Getallen",
       "learningGoal": "Vertaal gelijke groepen en rechthoekige ordening naar een product",
+      "schoolPlacement": {
+        "profile": "basis",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -703,6 +897,22 @@
         }
       ],
       "missing": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "groepjesmodel",
         "rechthoekmodel"
@@ -768,6 +978,10 @@
       "label": "Tafelverbanden beschikbaar hebben",
       "domain": "Getallen",
       "learningGoal": "Beoefen tafelnetwerk; onderscheid correct berekenen van daadwerkelijk memoriseren",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -785,6 +999,22 @@
         }
       ],
       "missing": "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "direct tafelfeit",
         "inverse tafelrelatie"
@@ -850,6 +1080,10 @@
       "label": "Producten met gehele getallen berekenen",
       "domain": "Getallen",
       "learningGoal": "Gebruik splitsen en standaardprocedures voor producten buiten directe tafelkennis",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -867,6 +1101,22 @@
         }
       ],
       "missing": "Plaatswaardedelen en product; zelfstandig kiezen en verantwoorden van een strategie ontbreekt.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "product berekenen",
         "ontleding controleren"
@@ -938,6 +1188,10 @@
       "label": "Delen als verdelen en groeperen",
       "domain": "Getallen",
       "learningGoal": "Onderscheid aantal groepen en grootte per groep; nog geen restcontext",
+      "schoolPlacement": {
+        "profile": "basis",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -955,6 +1209,22 @@
         }
       ],
       "missing": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verdelen",
         "groeperen"
@@ -1014,6 +1284,10 @@
       "label": "Exact delen met gehele getallen",
       "domain": "Getallen",
       "learningGoal": "Bereken een geheel quotiënt via inverse, splitsen of deelprocedure",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1031,6 +1305,22 @@
         }
       ],
       "missing": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "exact quotiënt",
         "splitsdeling"
@@ -1096,6 +1386,10 @@
       "label": "Ontbrekende factor vinden",
       "domain": "Getallen",
       "learningGoal": "Bepaal onbekende factor bij een geheel product; beide posities toestaan",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1113,6 +1407,22 @@
         }
       ],
       "missing": "Beide factorposities beschikbaar; geen strategie- of procedurebewijs.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "factor links onbekend",
         "factor rechts onbekend"
@@ -1178,6 +1488,10 @@
       "label": "Quotiënt en rest berekenen",
       "domain": "Getallen",
       "learningGoal": "Bepaal q en r met a=bq+r en 0<=r<b, positieve gehele deler",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1195,6 +1509,24 @@
         }
       ],
       "missing": "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim.",
+      "answerForm": {
+        "catalog": [
+          "remainder",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "quotiënt en rest",
         "restrelatie controleren"
@@ -1260,6 +1592,10 @@
       "label": "Een rest in een situatie interpreteren",
       "domain": "Getallen",
       "learningGoal": "Kies rest, volle groepen of extra capaciteit; geen impliciet universele afrondingsregel",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1277,6 +1613,24 @@
         }
       ],
       "missing": "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen.",
+      "answerForm": {
+        "catalog": [
+          "remainder",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "overblijvend aantal",
         "volle groepen",
@@ -1342,6 +1696,10 @@
       "label": "Eigenschappen van bewerkingen gebruiken",
       "domain": "Getallen",
       "learningGoal": "Beoordeel verwisselen, groeperen en verdelen; delen en aftrekken zijn niet commutatief",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "bronprototype",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -1357,6 +1715,23 @@
         }
       ],
       "missing": "Voorgeschreven compensatie/herordening in g008-handig en g039-handig; herbruikbare overlap, geen zelfstandig eigenschappenbewijs of centrale credit.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "bronprototype",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gelijkwaardige rekenuitdrukking",
         "onjuist verwisselen verklaren"
@@ -1427,13 +1802,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.019",
       "label": "Bewerkingsvolgorde toepassen",
       "domain": "Getallen",
       "learningGoal": "Reken met prioriteit en haakjes; geen algebraïsche herschrijving vereisen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1451,6 +1830,23 @@
         }
       ],
       "missing": "Begrensde product-/haakjesstructuren; geen volledige catalogusdekking.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "twee bewerkingen",
         "haakjesstructuur",
@@ -1534,6 +1930,10 @@
       "label": "Een bewerking bij een situatie kiezen",
       "domain": "Getallen",
       "learningGoal": "Vertaal een enkelvoudige situatie; uitrekenen en modelkeuze apart observeerbaar",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1551,6 +1951,23 @@
         }
       ],
       "missing": "Numerieke contextuitkomst maakt zelfstandige modelkeuze niet apart observeerbaar.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "situatie naar bewerking",
         "bewerking naar situatie"
@@ -1633,6 +2050,10 @@
       "label": "Een rekenprobleem in stappen oplossen",
       "domain": "Getallen",
       "learningGoal": "Selecteer relevante gegevens, maak een plan en controleer de contextuitkomst",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1650,6 +2071,23 @@
         }
       ],
       "missing": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "relevante gegevens kiezen",
         "meerstapsantwoord",
@@ -1715,6 +2153,10 @@
       "label": "Deelbaarheid en veelvouden herkennen",
       "domain": "Getallen",
       "learningGoal": "Gebruik deelbaarheidsrelaties bij positieve gehele getallen; geen priemfactorbewijs",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1732,6 +2174,22 @@
         }
       ],
       "missing": "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "deelbaarheidsbeslissing",
         "veelvoud zoeken"
@@ -1796,6 +2254,10 @@
       "label": "Gemeenschappelijke delers en veelvouden bepalen",
       "domain": "Getallen",
       "learningGoal": "Zoek geschikte gemeenschappelijke factoren/noemers; niet alleen rekenregel reproduceren",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -1813,6 +2275,22 @@
         }
       ],
       "missing": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gemeenschappelijke deler",
         "gemeenschappelijk veelvoud"
@@ -1867,6 +2345,10 @@
       "label": "Breuk als deel van een geheel",
       "domain": "Getallen",
       "learningGoal": "Identificeer gelijke delen en het gekozen geheel; teller/noemer hebben betekenis",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -1884,6 +2366,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "strookmodel",
         "gelijke delen beoordelen"
@@ -1941,6 +2440,10 @@
       "label": "Breuken op een getallenlijn",
       "domain": "Getallen",
       "learningGoal": "Plaats of lees breukwaarden, ook boven één, met expliciete eenheidslengte",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -1958,6 +2461,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "lijnpositie breuk",
         "eenheidsinterval herkennen"
@@ -2021,6 +2541,10 @@
       "label": "Gemengde en onechte breuken omzetten",
       "domain": "Getallen",
       "learningGoal": "Zet heel plus breuk om naar één breuk en omgekeerd, zonder waarde te veranderen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2038,6 +2562,23 @@
         }
       ],
       "missing": "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gemengd naar onecht",
         "onecht naar gemengd"
@@ -2103,6 +2644,10 @@
       "label": "Gelijkwaardige breuken bepalen",
       "domain": "Getallen",
       "learningGoal": "Breid uit of vul een component in; respecteer gevraagde noemer/teller",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2120,6 +2665,23 @@
         }
       ],
       "missing": "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "voorgeschreven noemer",
         "ontbrekende teller",
@@ -2192,6 +2754,10 @@
       "label": "Breuken volledig vereenvoudigen",
       "domain": "Getallen",
       "learningGoal": "Reduceer met gemeenschappelijke factoren; waardejuistheid en vereenvoudigde vorm apart",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2209,6 +2775,23 @@
         }
       ],
       "missing": "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "volledig reduceren",
         "onvolledige reductie herkennen"
@@ -2280,6 +2863,10 @@
       "label": "Breuken vergelijken",
       "domain": "Getallen",
       "learningGoal": "Vergelijk twee waarden met geldige strategie; geen vaste aanpak afdwingen",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2297,6 +2884,23 @@
         }
       ],
       "missing": "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "sequence"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gelijke noemer",
         "gelijke teller",
@@ -2376,6 +2980,10 @@
       "label": "Breuken ordenen",
       "domain": "Getallen",
       "learningGoal": "Orden meerdere verschillende breukwaarden; gelijke waarden expliciet behandelen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2393,6 +3001,23 @@
         }
       ],
       "missing": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "sequence"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "drie of meer waarden ordenen",
         "gelijke waarde herkennen"
@@ -2452,6 +3077,10 @@
       "label": "Gelijknamige breuken optellen en aftrekken",
       "domain": "Getallen",
       "learningGoal": "Behoud de gemeenschappelijke eenheid; niet-negatieve aftrekking in PO-varianten",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2470,6 +3099,22 @@
         }
       ],
       "missing": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
+      "answerForm": {
+        "catalog": [
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gelijknamig optellen",
         "gelijknamig aftrekken"
@@ -2541,6 +3186,10 @@
       "label": "Ongelijknamige breuken optellen en aftrekken",
       "domain": "Getallen",
       "learningGoal": "Maak gelijknamig met passende noemer; vereenvoudig alleen als gevraagd",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2559,6 +3208,22 @@
         }
       ],
       "missing": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra.",
+      "answerForm": {
+        "catalog": [
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "veelvoudnoemer",
         "gemeenschappelijke factor",
@@ -2637,6 +3302,10 @@
       "label": "Breuk vermenigvuldigen met geheel getal",
       "domain": "Getallen",
       "learningGoal": "Herhaald nemen van een breukwaarde; geen deel-van-hoeveelheid-taak dubbel tellen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2654,6 +3323,22 @@
         }
       ],
       "missing": "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor.",
+      "answerForm": {
+        "catalog": [
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "herhaalde breukhoeveelheid",
         "productnotatie"
@@ -2719,6 +3404,10 @@
       "label": "Breuken vermenigvuldigen",
       "domain": "Getallen",
       "learningGoal": "Bereken product van twee breukwaarden met model of procedure",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2736,6 +3425,22 @@
         }
       ],
       "missing": "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging.",
+      "answerForm": {
+        "catalog": [
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "deel-van-deelmodel",
         "productprocedure"
@@ -2802,6 +3507,10 @@
       "label": "Breuken delen",
       "domain": "Getallen",
       "learningGoal": "Interpreteer hoeveel keer een breuk past en bereken quotiënten; deler niet nul",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -2819,6 +3528,22 @@
         }
       ],
       "missing": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
+      "answerForm": {
+        "catalog": [
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "hoeveel keer past een breuk",
         "quotiëntprocedure"
@@ -2885,6 +3610,10 @@
       "label": "Decimale plaatswaarde begrijpen",
       "domain": "Getallen",
       "learningGoal": "Verbind notatie met tienden/honderdsten; nullen achteraan veranderen waarde niet",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -2902,6 +3631,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "cijferwaarde achter komma",
         "equivalente eindige notatie"
@@ -2965,6 +3710,10 @@
       "label": "Decimale getallen vergelijken en plaatsen",
       "domain": "Getallen",
       "learningGoal": "Vergelijk waarden en lijnposities zonder lengtes van cijferstrings te vergelijken",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -2982,6 +3731,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "decimale volgorde",
         "decimale lijnpositie"
@@ -3045,6 +3810,10 @@
       "label": "Decimale getallen afronden",
       "domain": "Getallen",
       "learningGoal": "Rond eindige waarden op gevraagde decimalen, inclusief grensgevallen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -3062,6 +3831,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "afronden op decimalen",
         "foutieve afronding beoordelen"
@@ -3125,6 +3910,10 @@
       "label": "Decimale getallen optellen en aftrekken",
       "domain": "Getallen",
       "learningGoal": "Lijn plaatswaarden uit; inclusief geld als context, zonder speciale geldnorm",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3142,6 +3931,22 @@
         }
       ],
       "missing": "Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "decimale som",
         "decimaal verschil"
@@ -3213,6 +4018,10 @@
       "label": "Decimale getallen vermenigvuldigen",
       "domain": "Getallen",
       "learningGoal": "Bereken producten en controleer orde van grootte; niet alleen komma tellen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3230,6 +4039,22 @@
         }
       ],
       "missing": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "decimaal product",
         "orde van grootte kiezen"
@@ -3295,6 +4120,10 @@
       "label": "Decimale getallen delen",
       "domain": "Getallen",
       "learningGoal": "Bereken quotiënten met expliciete exactheids- of afrondingsopdracht",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -3312,6 +4141,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "exact decimaal quotiënt",
         "expliciet afgerond quotiënt"
@@ -3375,6 +4220,10 @@
       "label": "Schalen met machten van tien",
       "domain": "Getallen",
       "learningGoal": "Verklaar plaatswaarde-effect bij maal/gedeeld door 10, 100 en 1000",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3392,6 +4241,22 @@
         }
       ],
       "missing": "Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "maal macht van tien",
         "delen door macht van tien"
@@ -3463,6 +4328,10 @@
       "label": "Breuk en decimaal verbinden",
       "domain": "Getallen",
       "learningGoal": "Zet eenvoudige breuken exact om; periodieke waarden alleen expliciet benaderen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -3480,6 +4349,22 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "exacte omzetting",
         "expliciete benadering periodieke breuk"
@@ -3554,6 +4439,10 @@
       "label": "Negatieve getallen interpreteren en ordenen",
       "domain": "Getallen",
       "learningGoal": "Gebruik nul, tegengetal en volgorde bij stand/temperatuur; geen tekenregels veronderstellen",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3571,6 +4460,23 @@
         }
       ],
       "missing": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "situatie onder nul",
         "tegengetal",
@@ -3632,6 +4538,10 @@
       "label": "Optellen en aftrekken met negatieve getallen",
       "domain": "Getallen",
       "learningGoal": "Onderscheid toestand en verandering; aftrekken van negatief expliciteren",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3649,6 +4559,23 @@
         }
       ],
       "missing": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "stand plus verandering",
         "aftrekken van negatief"
@@ -3715,6 +4642,10 @@
       "label": "Vermenigvuldigen en delen met negatieve getallen",
       "domain": "Getallen",
       "learningGoal": "Pas tekenrelaties betekenisvol toe; delen door nul blijft uitgesloten",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -3732,6 +4663,23 @@
         }
       ],
       "missing": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "teken van product",
         "getekend quotiënt"
@@ -3798,6 +4746,10 @@
       "label": "Machten met gehele exponenten gebruiken",
       "domain": "Getallen",
       "learningGoal": "Begin met positieve exponenten en nulmacht; negatieve exponent als verdieping",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -3805,6 +4757,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "macht berekenen",
         "machtstructuur interpreteren"
@@ -3865,6 +4834,10 @@
       "label": "Vierkantswortels berekenen en schatten",
       "domain": "Getallen",
       "learningGoal": "Gebruik hoofdwortel, kwadraten en benadering; geen negatieve reële radicand",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -3872,6 +4845,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "exacte hoofdwortel",
         "wortel tussen kwadraten schatten"
@@ -3932,6 +4922,10 @@
       "label": "Grote en kleine getalnotaties interpreteren",
       "domain": "Getallen",
       "learningGoal": "Verbind miljoen/miljard en wetenschappelijke notatie; laatste als vmbo-uitwerking te beoordelen",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -3939,6 +4933,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "miljoen en miljard",
         "notatie met macht van tien interpreteren"
@@ -4005,6 +5016,10 @@
       "label": "Een berekening schatten",
       "domain": "Getallen",
       "learningGoal": "Kies handige benaderingen en bepaal orde van grootte vóór exacte uitvoering",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "bronprototype",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -4020,6 +5035,23 @@
         }
       ],
       "missing": "Herbruikbare grootte-/afrondhulp; estimate rondt het exacte product af en bewijst geen schatting vóór exacte uitvoering.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "bronprototype",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "benadering kiezen",
         "orde van grootte controleren"
@@ -4089,13 +5121,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.051",
       "label": "Rekenwijze en hulpmiddel kiezen",
       "domain": "Getallen",
       "learningGoal": "Kies hoofdrekenen, schriftelijk of rekenmachine en motiveer doelmatigheid",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -4103,6 +5139,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "rekenvorm kiezen",
         "keuze motiveren"
@@ -4173,6 +5226,10 @@
       "label": "Rekenmachine-invoer en uitkomst controleren",
       "domain": "Getallen",
       "learningGoal": "Voer haakjes/breukstructuur correct in en controleer met inverse of schatting",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -4180,6 +5237,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "invoerstructuur kiezen",
         "machine-uitkomst controleren"
@@ -4245,6 +5319,10 @@
       "label": "Contextueel afronden en nauwkeurigheid kiezen",
       "domain": "Getallen",
       "learningGoal": "Onderscheid geldafronding, capaciteit en meetprecisie; restgeval blijft g.017",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -4252,6 +5330,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gevraagde nauwkeurigheid",
         "contextuele afrondingsbeslissing"
@@ -4322,6 +5417,10 @@
       "label": "Breuk als deling interpreteren",
       "domain": "Getallen",
       "learningGoal": "Verbind a/b met a gedeeld door b en eerlijk delen; niet hetzelfde als een breuk van een gegeven hoeveelheid",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4339,6 +5438,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eerlijk delen met breukuitkomst",
         "breukstreep als deling"
@@ -4402,6 +5518,10 @@
       "label": "Verhoudingstaal en referentiegrootheid",
       "domain": "Verhoudingen",
       "learningGoal": "Onderscheid deel-deel en deel-geheel en leg vast waarvan het aandeel wordt genomen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -4419,6 +5539,23 @@
         }
       ],
       "missing": "Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "deel-deel onderscheiden",
         "referentiegeheel aanwijzen"
@@ -4478,6 +5615,10 @@
       "label": "Gelijkwaardige verhoudingen herkennen",
       "domain": "Verhoudingen",
       "learningGoal": "Vergelijk vermenigvuldigingsrelaties; gelijke verschillen zijn onvoldoende",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4495,6 +5636,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "factorrelatie herkennen",
         "gelijke verhouding kiezen"
@@ -4558,6 +5716,10 @@
       "label": "Een verhoudingstabel schalen",
       "domain": "Verhoudingen",
       "learningGoal": "Vermenigvuldig of deel beide grootheden met dezelfde factor, ook via tussenstappen",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4575,6 +5737,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tabel aanvullen",
         "schaalstap kiezen"
@@ -4638,6 +5817,10 @@
       "label": "Eenheidswaarde berekenen",
       "domain": "Verhoudingen",
       "learningGoal": "Reken eerst naar één eenheid en vervolgens naar de gevraagde hoeveelheid",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4655,6 +5838,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "waarde per eenheid",
         "van eenheid naar veelvoud"
@@ -4718,6 +5918,10 @@
       "label": "Evenredig of niet-evenredig onderscheiden",
       "domain": "Verhoudingen",
       "learningGoal": "Beoordeel factorrelatie met context; vaste startkosten doorbreken directe evenredigheid",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -4735,6 +5939,23 @@
         }
       ],
       "missing": "Getalscriteria; vrije contextrechtvaardiging niet automatisch beoordeeld.",
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "model evenredigheid",
         "tegenvoorbeeld met startwaarde"
@@ -4794,6 +6015,10 @@
       "label": "Een breuk van een hoeveelheid bepalen",
       "domain": "Verhoudingen",
       "learningGoal": "Gebruik deel-geheeloperator; discrete en continue hoeveelheden onderscheiden",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -4811,6 +6036,23 @@
         }
       ],
       "missing": "b.quantity berekent een deel; discrete/continue betekenis niet volledig apart getoetst.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eenheidsbreukdeel",
         "niet-eenheidsbreukdeel"
@@ -4892,13 +6134,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.v.007",
       "label": "Het geheel uit een breukdeel bepalen",
       "domain": "Verhoudingen",
       "learningGoal": "Draai de operator om bij een expliciet gegeven deel en bijbehorende breuk",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4916,6 +6162,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "geheel uit bekend deel",
         "inverse operator"
@@ -4979,6 +6242,10 @@
       "label": "Hoeveelheden schalen met een breukfactor",
       "domain": "Verhoudingen",
       "learningGoal": "Gebruik factor boven of onder één; breukfactor niet verwarren met toename",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -4996,6 +6263,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "factor boven één",
         "factor onder één"
@@ -5059,6 +6343,10 @@
       "label": "Procent als honderdste interpreteren",
       "domain": "Verhoudingen",
       "learningGoal": "Identificeer basis en aandeel, inclusief waarden boven honderd procent",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5076,6 +6364,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "honderdveld",
         "aandeel en basis aanwijzen"
@@ -5139,6 +6445,10 @@
       "label": "Breuk decimaal verhouding en procent verbinden",
       "domain": "Verhoudingen",
       "learningGoal": "Verbind vier notaties van dezelfde multiplicatieve relatie",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5156,6 +6466,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "notaties koppelen",
         "verhouding als percentage"
@@ -5219,6 +6547,10 @@
       "label": "Een percentage van een hoeveelheid berekenen",
       "domain": "Verhoudingen",
       "learningGoal": "Bereken deel uit expliciet geheel en percentage; context bepaalt eenheid",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5236,6 +6568,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "percentage als operator",
         "deelbedrag"
@@ -5305,6 +6655,10 @@
       "label": "Een deel uitdrukken als percentage",
       "domain": "Verhoudingen",
       "learningGoal": "Identificeer juiste noemer/basis en bereken de verhouding tot honderd",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5322,6 +6676,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "deel en geheel naar percentage",
         "basis kiezen"
@@ -5385,6 +6757,10 @@
       "label": "Een geheel uit een procentdeel berekenen",
       "domain": "Verhoudingen",
       "learningGoal": "Bereken onbekende basis uit deel en bijbehorend percentage",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5402,6 +6778,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "basis uit percentage en deel",
         "inverse procentvraag"
@@ -5465,6 +6859,10 @@
       "label": "Procentuele toename en afname toepassen",
       "domain": "Verhoudingen",
       "learningGoal": "Reken nieuwe waarde uit oude basis en verandering; onderscheid korting en eindpercentage",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5482,6 +6880,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "korting",
         "toename",
@@ -5552,6 +6967,10 @@
       "label": "Procentuele verandering bepalen",
       "domain": "Verhoudingen",
       "learningGoal": "Bereken verschil ten opzichte van de oude basis; richting expliciet",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5569,6 +6988,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verandering ten opzichte van oude basis",
         "richting bepalen"
@@ -5627,6 +7063,10 @@
       "label": "Terugrekenen na procentuele verandering",
       "domain": "Verhoudingen",
       "learningGoal": "Vind oorspronkelijke waarde met de overgebleven/groeiende factor",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5644,6 +7084,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "originele prijs",
         "terugrekenen met factor"
@@ -5702,6 +7159,10 @@
       "label": "Opeenvolgende procentuele veranderingen",
       "domain": "Verhoudingen",
       "learningGoal": "Vermenigvuldig factoren; tel percentages niet zonder onderbouwing op",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5719,6 +7180,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "herhaalde factor",
         "groei gevolgd door daling"
@@ -5782,6 +7260,10 @@
       "label": "Procentpunt en relatief verschil onderscheiden",
       "domain": "Verhoudingen",
       "learningGoal": "Onderscheid verschil van percentages en relatieve verandering van die percentages",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -5799,6 +7281,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "procentpunten",
         "relatieve procentuele verandering"
@@ -5851,13 +7350,44 @@
       "label": "Rekenen met schaalafstanden",
       "domain": "Verhoudingen",
       "learningGoal": "Zet tekening- en werkelijke lengte om met gelijke eenheden; schaal is geen oppervlaktefactor",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.v.019"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-b/rk-v-019.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Beide richtingen, schaalbalk gebruiken en de factor voor oppervlakte onderscheiden."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Exacte afstand, eenheid en keuze van de oppervlaktefactor"
+      },
+      "visualisation": {
+        "description": "Kaartfragment met schaalbalk en meetpunten",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "tekening naar werkelijkheid",
         "werkelijkheid naar tekening"
@@ -5906,28 +7436,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.03"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.020",
       "label": "Vergrotingsfactor en gelijkvormigheid gebruiken",
       "domain": "Verhoudingen",
       "learningGoal": "Koppel overeenkomstige lengtes en bepaal een onbekende lengte; vormbehoud expliciet",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -5935,6 +7467,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "overeenkomstige zijde",
         "vergrotingsfactor"
@@ -6000,6 +7549,10 @@
       "label": "Lengte oppervlakte en inhoud bij schalen",
       "domain": "Verhoudingen",
       "learningGoal": "Onderscheid factor k, k² en k³; alleen gelijkvormige objecten vergelijken",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -6007,6 +7560,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "oppervlaktefactor",
         "inhoudsfactor"
@@ -6079,6 +7649,10 @@
       "label": "Recepten en mengverhoudingen aanpassen",
       "domain": "Verhoudingen",
       "learningGoal": "Schaal hoeveelheden met vaste samenstelling; deel-deel niet als deel-geheel lezen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -6086,6 +7660,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "recept schalen",
         "mengsel uit deel-deelverhouding"
@@ -6151,6 +7742,10 @@
       "label": "Aanbiedingen en eenheidsprijzen vergelijken",
       "domain": "Verhoudingen",
       "learningGoal": "Vergelijk op gelijke hoeveelheid; voorwaarden en relevante gegevens expliciet",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -6158,6 +7753,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eenheidsprijs",
         "voorwaarden bij aanbieding"
@@ -6228,6 +7840,10 @@
       "label": "Snelheid afstand en tijd verbinden",
       "domain": "Verhoudingen",
       "learningGoal": "Reken met eenheden en constant-snelheidsmodel; gemiddelde is niet vanzelf elk moment",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6246,6 +7862,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "afstand uit tijd en snelheid",
         "tijd uit afstand",
@@ -6321,6 +7954,10 @@
       "label": "Andere samengestelde grootheden gebruiken",
       "domain": "Verhoudingen",
       "learningGoal": "Reken met expliciet gegeven prijs/tarief/verbruik per eenheid; dimensies bewaken",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -6339,6 +7976,23 @@
         }
       ],
       "missing": "Prijs/tariefvormen; overige samengestelde grootheden niet uitputtend.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tarief maal verbruik",
         "dimensiecontrole"
@@ -6404,6 +8058,10 @@
       "label": "Wisselkoersen en tarieven toepassen",
       "domain": "Verhoudingen",
       "learningGoal": "Gebruik expliciete koersrichting en eventuele vaste kosten; geen actuele koers ophalen",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -6411,6 +8069,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "koersrichting",
         "tarief plus vaste kosten"
@@ -6476,6 +8151,10 @@
       "label": "Grootheid en eenheid kiezen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Kies passende grootheid en maat bij een situatie; getalwaarde zonder eenheid is onvolledig",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "bronprototype",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -6491,6 +8170,23 @@
         }
       ],
       "missing": "4G T1–T3; 4I T4 en docentgestuurde T5 in PR #349",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "bronprototype",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "grootheid kiezen",
         "passende eenheid"
@@ -6543,6 +8239,10 @@
       "label": "Met referentiematen schatten",
       "domain": "Meten en meetkunde",
       "learningGoal": "Koppel meetgetallen aan realistische ordes; schatting is geen exacte meting",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "bronprototype",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -6558,6 +8258,23 @@
         }
       ],
       "missing": "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "bronprototype",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "referentiemaat kiezen",
         "orde van grootte"
@@ -6623,6 +8340,10 @@
       "label": "Lengtematen omrekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind metrische lengtematen, ook met decimale waarden",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6641,6 +8362,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "omrekenen lengte",
         "gemengde lengtenotatie"
@@ -6704,6 +8442,10 @@
       "label": "Massamaten omrekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind massa-eenheden; geen vaste massa-inhoudrelatie zonder dichtheid",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6722,6 +8464,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "omrekenen massa",
         "massa vergelijken"
@@ -6785,6 +8544,10 @@
       "label": "Litermaten omrekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind l, dl, cl en ml; onderscheid inhoudsmaat en lengtemaat",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6803,6 +8566,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "litermaten",
         "inhoud vergelijken"
@@ -6866,6 +8646,10 @@
       "label": "Oppervlaktematen omrekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik kwadratische maatrelaties in plaats van lineaire factor tien",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6884,6 +8668,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "vierkante eenheden",
         "omzetfout beoordelen"
@@ -6953,6 +8754,10 @@
       "label": "Kubieke maten en liters verbinden",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind m³, dm³, cm³ en liter; geen willekeurige dichtheid aannemen",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -6971,6 +8776,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "kubieke eenheden",
         "liter-kubiekrelatie"
@@ -7034,6 +8856,10 @@
       "label": "Een meetschaal aflezen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Lees schaal met tussenstappen en startwaarde; instrument en eenheid horen bij de vraag",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "bronprototype",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7050,6 +8876,23 @@
         }
       ],
       "missing": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "bronprototype",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tussenstreep aflezen",
         "startwaarde en schaal"
@@ -7120,6 +8963,10 @@
       "label": "Temperatuur en temperatuurverschil",
       "domain": "Meten en meetkunde",
       "learningGoal": "Lees en vergelijk temperatuur, ook onder nul; onderscheid stand en verandering",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7127,6 +8974,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "thermometerwaarde",
         "temperatuurverschil"
@@ -7192,6 +9056,10 @@
       "label": "Meetnauwkeurigheid beoordelen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Kies haalbare precisie en interpreteer afgeronde metingen; geen ongevraagde statistische fouttheorie",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijk_actief",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -7209,6 +9077,23 @@
         }
       ],
       "missing": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijk_actief",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "instrumentprecisie",
         "interval bij afronding"
@@ -7274,6 +9159,10 @@
       "label": "Omtrek berekenen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Volg de buitenrand, tel ontbrekende zijden afgeleid uit figuur; geen binnenlijnen meetellen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -7291,6 +9180,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "rechthoekomtrek",
         "samengestelde buitenrand"
@@ -7354,6 +9260,10 @@
       "label": "Oppervlakte van rechthoeken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind eenheidsvierkanten aan lengte maal breedte; onderscheid omtrek",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -7371,6 +9281,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eenheidsvierkanten",
         "rechthoekoppervlakte"
@@ -7434,13 +9361,44 @@
       "label": "Oppervlakte van driehoek en parallellogram",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik loodrechte hoogte; schuine zijde niet automatisch als hoogte",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.013"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-a/rk-m-013.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Hoogte herkennen en apart oppervlakte berekenen voor driehoek en parallellogram, ook bij een hoogte buiten de driehoek."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Hoogtekeuze, exacte oppervlakte, vierkante eenheid en vanaf tier 3 de hoogtemaat"
+      },
+      "visualisation": {
+        "description": "Schaalvast SVG met grondlijn, haakse markering en loodrechte lijn",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "driehoek",
         "parallellogram",
@@ -7491,35 +9449,64 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.014",
       "label": "Oppervlakte van samengestelde figuren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Ontleed of vul aan; voorkom overlap en ontbrekende delen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.014"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-a/rk-m-014.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Twee geldige ontledingen en aanvullen met een uitsparing, elk met afzonderlijke deeloppervlakten."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Indeling, twee deeloppervlakten, totaal en eenheid"
+      },
+      "visualisation": {
+        "description": "Schaalvast rooster met interactieve keuze van deelvlakken",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "oppervlakte ontleden",
         "uitsparing aftrekken"
@@ -7568,28 +9555,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po8",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.015",
       "label": "Afmetingen uit oppervlakte of omtrek",
       "domain": "Meten en meetkunde",
       "learningGoal": "Vind onbekende lengte met gegeven vormrelatie en controleer haalbaarheid",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7597,6 +9586,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "onbekende zijde uit omtrek",
         "onbekende zijde uit oppervlakte"
@@ -7668,6 +9674,10 @@
       "label": "Oppervlakte en omtrek vergelijken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Redeneer dat gelijke omtrek niet gelijke oppervlakte betekent en omgekeerd",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7675,6 +9685,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gelijke omtrek",
         "gelijke oppervlakte",
@@ -7746,13 +9773,44 @@
       "label": "Inhoud van balk en kubus",
       "domain": "Meten en meetkunde",
       "learningGoal": "Tel eenheidsblokjes en gebruik drie onderling loodrechte maten",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.017"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-b/rk-m-017.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Blokjes tellen, inhoud berekenen, omzetten en een maat terugrekenen hebben eigen bewijs."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Drie afmetingen, inhoud, kubieke eenheid, omzetting of ontbrekende maat"
+      },
+      "visualisation": {
+        "description": "Isometrische stapeling, lagenbediening en beschrijving per rij",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "blokjes tellen",
         "balkformule"
@@ -7802,28 +9860,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.04"
         ]
       },
       "priority": {
-        "score": 48,
+        "score": 28,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po8",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.018",
       "label": "Inhoud van prisma en samengestelde lichamen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik doorsnede maal hoogte en optellen/aftrekken; formulevoorwaarden expliciet",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7831,6 +9891,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "prisma",
         "inhoud uit samengestelde delen"
@@ -7884,13 +9961,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.019",
       "label": "Buitenoppervlak van een lichaam",
       "domain": "Meten en meetkunde",
       "learningGoal": "Bereken zichtbare buitenvlakken; contactvlakken van samengestelde delen tellen niet dubbel",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -7898,6 +9979,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "uitslag naar huidoppervlak",
         "contactvlak uitsluiten"
@@ -7964,13 +10062,44 @@
       "label": "Kloktijd lezen en noteren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind analoge en digitale klok, 12/24 uur; tijd is geen decimaal talstelsel",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.020"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-a/rk-m-020.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Aflezen en instellen hebben eigen bewijs; een beschrijving van de te lezen wijzers telt als hulp."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Open uu:mm-invoer en bediende wijzerstand"
+      },
+      "visualisation": {
+        "description": "Analoge SVG-klok met gekoppelde wijzers en een tekstalternatief",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "analoog digitaal",
         "12 uur en 24 uur"
@@ -8008,28 +10137,30 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.05"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.021",
       "label": "Tijdseenheden en tijdsduur",
       "domain": "Meten en meetkunde",
       "learningGoal": "Reken met seconden minuten uren en overgang over middernacht",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -8048,6 +10179,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "duur over uurgrens",
         "duur over middernacht",
@@ -8118,13 +10266,44 @@
       "label": "Kalender en dienstregeling gebruiken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Lees data en terugkerende tijdstippen; kalenderdagen niet als vaste maanden behandelen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.022"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-a/rk-m-022.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Kalenderlezen, rit kiezen en wachttijd bepalen; geen wachttijdbewijs als geen rit past."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": "Datumonderdelen, weekdag, rit en indien van toepassing wachttijd"
+      },
+      "visualisation": {
+        "description": "Kalenders en dienstregelingen met tabelkoppen",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "kalenderlezen",
         "dienstregeling",
@@ -8169,28 +10348,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.05"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.023",
       "label": "Betalen en teruggeven",
       "domain": "Meten en meetkunde",
       "learningGoal": "Combineer euro/cent en bereken wisselgeld; expliciete betaalafronding indien nodig",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8198,6 +10379,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gepast betalen",
         "wisselgeld"
@@ -8257,6 +10455,10 @@
       "label": "Budget inkomsten en uitgaven",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verwerk meerdere geldstromen; schuld/rente alleen indien expliciet omschreven",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8264,6 +10466,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "begroting",
         "meerdere geldstromen"
@@ -8334,6 +10553,10 @@
       "label": "Vlakke figuren classificeren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik eigenschappen van driehoeken en vierhoeken; inclusieve categorieën benoemen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -8351,6 +10574,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "figuur classificeren",
         "eigenschap en niet-voorbeeld"
@@ -8401,6 +10641,10 @@
       "label": "Lijnen en hoeken herkennen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Onderscheid evenwijdig, loodrecht, scherp, recht en stomp; oriëntatie is geen kenmerk",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -8418,6 +10662,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "lijnrelatie",
         "hoektype"
@@ -8475,6 +10736,10 @@
       "label": "Hoeken meten en construeren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik gradenboog met juiste schaal en nulpunt; afbeelding is geen fysieke schermmaat",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8482,6 +10747,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gradenboog aflezen",
         "hoekconstructie"
@@ -8547,6 +10829,10 @@
       "label": "Hoekrelaties gebruiken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Bereken onbekende hoeken met lijn-, punt- of driehoeksrelatie, begrensd per leerweg",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8554,6 +10840,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "driehoekshoeken",
         "gestrekte en volle hoek"
@@ -8619,6 +10922,10 @@
       "label": "Cirkeldelen en eigenschappen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Herken middelpunt straal diameter en boog; diameter is tweemaal straal",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8626,6 +10933,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "straal diameter",
         "cirkelonderdelen"
@@ -8685,13 +11009,44 @@
       "label": "Ruimtelijke vormen herkennen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Herken balk kubus prisma cilinder kegel piramide en bol uit relevante eigenschappen",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.030"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-b/rk-m-030.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Herkennen, eigenschappen en inclusief classificeren leveren eigen bewijs. Een beschrijving met de eigenschappen telt als hulp."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": "Figuurnaam, aantallen eigenschappen en hiërarchische categorieën"
+      },
+      "visualisation": {
+        "description": "Draaibare SVG-projecties met gestreepte verborgen ribben en teksthulp",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "lichaam herkennen",
         "eigenschappen van vlakken en ribben"
@@ -8734,28 +11089,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.08"
         ]
       },
       "priority": {
-        "score": 40,
+        "score": 20,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.031",
       "label": "Aanzichten en kijklijnen interpreteren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Verbind positie en aanzicht; verborgen delen niet zomaar als afwezig beschouwen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8763,6 +11120,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "boven- en zijaanzicht",
         "kijklijn"
@@ -8820,13 +11194,17 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.032",
       "label": "Uitslagen en ruimtelijk bouwen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Koppel vlakke netten en blokkenbouw aan een lichaam; geen onmogelijke vouwfiguur accepteren",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8834,6 +11212,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "passende uitslag",
         "blokconstructie"
@@ -8898,6 +11293,10 @@
       "label": "Routes en plaatsbepaling",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik richting afstand en kaartoriëntatie; coördinaatinvoer blijft b.006/b.007",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8905,6 +11304,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "coordinates"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "routebeschrijving",
         "plaats op kaart"
@@ -8964,6 +11380,10 @@
       "label": "Spiegelingen en symmetrie",
       "domain": "Meten en meetkunde",
       "learningGoal": "Herken as en construeer spiegelbeeld met gelijke loodrechte afstanden",
+      "schoolPlacement": {
+        "profile": "po6",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -8971,6 +11391,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "coordinates"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "symmetrieas",
         "spiegelbeeld"
@@ -9035,6 +11472,10 @@
       "label": "Verschuiven en draaien",
       "domain": "Meten en meetkunde",
       "learningGoal": "Beschrijf transformatie met verplaatsing of centrum hoek en richting",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9042,6 +11483,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "coordinates"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verschuivingsvector",
         "draai met centrum en richting"
@@ -9102,6 +11560,10 @@
       "label": "Gelijkvormig vergroten of verkleinen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Behoud hoeken en overeenkomstige zijderelaties; factorberekening is v.020",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9109,6 +11571,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "coordinates"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gelijkvormig beeld",
         "vervormd niet-voorbeeld"
@@ -9169,6 +11648,10 @@
       "label": "Pythagoras toepassen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Herken rechthoekige driehoek en schuine zijde; kies optellen of aftrekken van kwadraten; KB/GT-kandidaat, niet als algemene BB-verplichting",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9176,6 +11659,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "schuine zijde",
         "rechthoekszijde",
@@ -9249,6 +11749,10 @@
       "label": "Goniometrische verhoudingen gebruiken",
       "domain": "Meten en meetkunde",
       "learningGoal": "Kies sinus cosinus of tangens bij rechte driehoek; alleen KB/GT-kandidaat, geen algemene BB-eis",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9256,6 +11760,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verhouding kiezen",
         "zijde berekenen",
@@ -9323,6 +11844,10 @@
       "label": "Omtrek en oppervlakte van cirkel",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik pi met expliciete afronding; straal/diameter en lineair/kwadratisch scheiden",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9330,6 +11855,22 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "cirkelomtrek",
         "cirkeloppervlakte"
@@ -9401,6 +11942,10 @@
       "label": "Inhoud van ronde en puntige lichamen",
       "domain": "Meten en meetkunde",
       "learningGoal": "Gebruik gegeven of vereiste formule per leerweg; geen formulegeheugen uit numeriek antwoord afleiden",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9408,6 +11953,22 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "cilinder",
         "gegeven formule voor kegel of bol"
@@ -9474,6 +12035,10 @@
       "label": "Digitale opslagmaten interpreteren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Reken met expliciet decimaal of binair aangegeven opslagconventie; geen stilzwijgende factor",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9481,6 +12046,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eenheidsconventie lezen",
         "opslagcapaciteit omrekenen"
@@ -9546,6 +12128,10 @@
       "label": "Een figuur uit meetvoorwaarden construeren",
       "domain": "Meten en meetkunde",
       "learningGoal": "Maak of beoordeel een constructie uit zijden hoeken en loodrechtheid; maatvoorwaarden en maakbaarheid apart controleren",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -9553,6 +12139,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "choice",
+          "number"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "maakbare figuur",
         "constructie uit maatvoorwaarden"
@@ -9624,6 +12227,10 @@
       "label": "Een waarde uit een tabel lezen",
       "domain": "Verbanden",
       "learningGoal": "Koppel rij kolom kop en eenheid; ook onregelmatige meetgegevens",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -9641,6 +12248,24 @@
         }
       ],
       "missing": "Begrensde tabellen; onregelmatige meetdatasets en eenheidsinterpretatie niet volledig getoetst.",
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "rij-kolomwaarde",
         "eenheid in kop"
@@ -9700,6 +12325,10 @@
       "label": "Tabelgegevens vergelijken",
       "domain": "Verbanden",
       "learningGoal": "Bereken verschil of selecteer extremum; concludeer alleen wat gegevens ondersteunen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -9717,6 +12346,24 @@
         }
       ],
       "missing": "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen.",
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verschil",
         "minimum",
@@ -9783,6 +12430,10 @@
       "label": "Gegevens ordenen en tabelleren",
       "domain": "Verbanden",
       "learningGoal": "Verwerk tellingen en categorieën in een tabel met passende totalen",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -9800,6 +12451,24 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "turven",
         "frequentietabel",
@@ -9869,6 +12538,10 @@
       "label": "Ontbrekende tabelwaarden met regel",
       "domain": "Verbanden",
       "learningGoal": "Vul alleen aan met gegeven of verantwoord afgeleide regel; geen extrapolatie uit losse metingen",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -9886,6 +12559,24 @@
         }
       ],
       "missing": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd.",
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tussenwaarde",
         "ongelijke stappen",
@@ -9957,6 +12648,10 @@
       "label": "Assen en schaalverdeling interpreteren",
       "domain": "Verbanden",
       "learningGoal": "Bepaal stapgrootte oorsprong en bereik; x en y mogen verschillende schalen hebben",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -9974,6 +12669,24 @@
         }
       ],
       "missing": "Assen worden aangeboden/gevalideerd bij grafiek; schaalinterpreteren niet altijd primair.",
+      "answerForm": {
+        "catalog": [
+          "coordinates",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "asstap",
         "bereik",
@@ -10032,13 +12745,17 @@
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.006",
       "label": "Coördinaten aflezen",
       "domain": "Verbanden",
       "learningGoal": "Lees geordend paar en tekens; positieve start en vier kwadranten als taakfeatures",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -10046,6 +12763,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "coordinates",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "positief paar",
         "getekend paar",
@@ -10112,6 +12847,10 @@
       "label": "Coördinaten plaatsen",
       "domain": "Verbanden",
       "learningGoal": "Plaats gegeven punten bij opgegeven assen/schaal; niet automatisch grafiekconstructie",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10130,6 +12869,24 @@
         }
       ],
       "missing": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen.",
+      "answerForm": {
+        "catalog": [
+          "coordinates",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "punt plaatsen",
         "meerdere punten",
@@ -10196,6 +12953,10 @@
       "label": "Een formule invullen",
       "domain": "Verbanden",
       "learningGoal": "Bereken uitvoer bij gegeven invoer en formule; formule afleiden is aparte vaardigheid",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10214,6 +12975,25 @@
         }
       ],
       "missing": "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "positieve invoer",
         "getekende invoer",
@@ -10292,6 +13072,10 @@
       "label": "Een lineaire regel opstellen",
       "domain": "Verbanden",
       "learningGoal": "Leid vaste verandering en beginwaarde af uit voldoende informatie",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10309,6 +13093,25 @@
         }
       ],
       "missing": "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "startwaarde en stap",
         "lineaire regel bij situatie"
@@ -10374,6 +13177,10 @@
       "label": "Een lineaire grafiek construeren",
       "domain": "Verbanden",
       "learningGoal": "Combineer tabel, assen, punten en lijn; componenten apart beoordeelbaar houden",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10391,6 +13198,25 @@
         }
       ],
       "missing": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tabelwaarden",
         "schaal",
@@ -10476,6 +13302,10 @@
       "label": "Grafiekwaarden en extrema lezen",
       "domain": "Verbanden",
       "learningGoal": "Lees waarde of extremum binnen bereik; niet op vorm alleen ongevraagde formules afleiden",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10493,6 +13323,25 @@
         }
       ],
       "missing": "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "waarde bij invoer",
         "extremum in interval"
@@ -10557,6 +13406,10 @@
       "label": "Grafiekverloop beschrijven",
       "domain": "Verbanden",
       "learningGoal": "Onderscheid stijgend dalend constant en periodiek met context en interval",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10574,6 +13427,25 @@
         }
       ],
       "missing": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02).",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "stijgen en dalen",
         "constant",
@@ -10634,6 +13506,10 @@
       "label": "Verandering over een interval",
       "domain": "Verbanden",
       "learningGoal": "Bepaal verschil en zo nodig verandering per invoereenheid; ongelijke intervallen expliciet",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "gedeeltelijke_runtimeoverlap",
       "workingGenerator": true,
       "fullGoalCovered": false,
@@ -10651,6 +13527,25 @@
         }
       ],
       "missing": "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "gedeeltelijke_runtimeoverlap",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verschil over interval",
         "verandering per eenheid"
@@ -10722,6 +13617,10 @@
       "label": "Representaties van een verband verbinden",
       "domain": "Verbanden",
       "learningGoal": "Controleer tabel grafiek formule en tekst op hetzelfde model en zinvol domein",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -10729,6 +13628,25 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "tabel-grafiekmatch",
         "formule-tekstmatch",
@@ -10801,6 +13719,10 @@
       "label": "Twee verbanden vergelijken",
       "domain": "Verbanden",
       "learningGoal": "Lees of benader snijpunt en vergelijk waarden per interval; geen automatische causaliteit",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -10808,6 +13730,25 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "graph",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "snijpunt",
         "vergelijken op intervallen"
@@ -10878,6 +13819,10 @@
       "label": "Exponentiële groei en afname",
       "domain": "Verbanden",
       "learningGoal": "Gebruik herhaalde factor en startwaarde; KB beschrijvend, GT formule-uitbreiding beoordelen",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -10885,6 +13830,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "groeifactor",
         "beginwaarde",
@@ -10957,6 +13920,10 @@
       "label": "Machts- en wortelverbanden",
       "domain": "Verbanden",
       "learningGoal": "Koppel gegeven niet-lineaire formule tabel en vorm; geen algemene symbolische algebra",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -10964,6 +13931,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "kwadratisch",
         "kubisch",
@@ -11036,6 +14021,10 @@
       "label": "Omgekeerd evenredige verbanden",
       "domain": "Verbanden",
       "learningGoal": "Herken constant product en passend domein, x niet nul",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11043,6 +14032,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "constant product",
         "tabel met inverse relatie"
@@ -11114,6 +14121,10 @@
       "label": "Periodieke verbanden interpreteren",
       "domain": "Verbanden",
       "learningGoal": "Lees herhaling; periode/amplitude als GT-uitwerking, zonder trigonometrische formule-eis",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11121,6 +14132,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "table",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "periodeduur",
         "amplitude alleen bij passende GT-variant"
@@ -11180,6 +14209,10 @@
       "label": "Een beelddiagram lezen",
       "domain": "Verbanden",
       "learningGoal": "Gebruik legenda en waarde per symbool, inclusief gedeeltelijk symbool indien gedefinieerd",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -11197,6 +14230,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "symboolwaarde",
         "legenda"
@@ -11260,6 +14310,10 @@
       "label": "Een staafdiagram lezen en maken",
       "domain": "Verbanden",
       "learningGoal": "Verbind categorie en frequentie; nulbasis en gelijke staafbetekenis controleren",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -11277,6 +14331,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "staafhoogte",
         "voorgestructureerd staafdiagram maken"
@@ -11345,6 +14416,10 @@
       "label": "Een lijndiagram met meetgegevens",
       "domain": "Verbanden",
       "learningGoal": "Lees trends en verbindingen; een verbindingslijn bewijst geen lineair model buiten data",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11352,6 +14427,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "meetverloop",
         "tussenwaarden beoordelen"
@@ -11422,6 +14514,10 @@
       "label": "Een cirkeldiagram interpreteren",
       "domain": "Verbanden",
       "learningGoal": "Koppel sector aan deel van totaal; percentages en hoeken niet verwisselen",
+      "schoolPlacement": {
+        "profile": "po8",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11429,6 +14525,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "sector en aandeel",
         "percentage uit cirkel"
@@ -11499,6 +14612,10 @@
       "label": "Een passende gegevensweergave kiezen",
       "domain": "Verbanden",
       "learningGoal": "Kies tabel staaf lijn of cirkel passend bij categorie tijd of aandeel",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11506,6 +14623,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "weergave bij datatypes",
         "ongeschikte weergave"
@@ -11572,6 +14706,10 @@
       "label": "Misleidende datavoorstellingen beoordelen",
       "domain": "Verbanden",
       "learningGoal": "Onderzoek asafsnijding, verschillende basissen en ontbrekende context; geen onbewezen oorzaak claimen",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11579,6 +14717,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "afgekapt assenstelsel",
         "verschillende basissen",
@@ -11645,6 +14800,10 @@
       "label": "Rekenkundig gemiddelde berekenen",
       "domain": "Verbanden",
       "learningGoal": "Bereken som gedeeld door aantal en interpreteer passend bij de data",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "actief_binnen_broncontract",
       "workingGenerator": true,
       "fullGoalCovered": true,
@@ -11662,6 +14821,23 @@
         }
       ],
       "missing": null,
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "gemiddelde berekenen",
         "gemiddelde interpreteren"
@@ -11736,6 +14912,10 @@
       "label": "Gewogen gemiddelde berekenen",
       "domain": "Verbanden",
       "learningGoal": "Gebruik frequenties/gewichten expliciet; gemiddelde van gemiddelden niet blind middelen",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11743,6 +14923,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "frequentiegewichten",
         "ongelijke groepsgrootten"
@@ -11803,6 +15000,10 @@
       "label": "Mediaan en modus bepalen",
       "domain": "Verbanden",
       "learningGoal": "Sorteer en behandel even aantallen of meerdere modi expliciet",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11810,6 +15011,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "even aantal",
         "oneven aantal",
@@ -11871,6 +15089,10 @@
       "label": "Spreidingsbreedte en samenvatting beoordelen",
       "domain": "Verbanden",
       "learningGoal": "Bereken maximum-minimum en bespreek wat centrum/spanning verbergt",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -11878,6 +15100,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "spreidingsbreedte",
         "passende samenvatting kiezen"
@@ -11944,13 +15183,45 @@
       "label": "Waarschijnlijkheid duiden en noteren",
       "domain": "Verbanden",
       "learningGoal": "Verbind onmogelijk zeker en tussenliggende kans met breuk procent en decimaal",
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.030"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4s-b/rk-b-030.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4s/integration.test.mjs"
+          ],
+          "boundary": "Duiden, kans als breuk en de gevraagde exacte notaties; de vergelijkvraag gebruikt een andere kans."
+        }
+      ],
+      "missing": null,
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "number",
+          "choice"
+        ],
+        "implementation": "Kanswoord, breuk, kommagetal, percentage en gelijkwaardige notatie"
+      },
+      "visualisation": {
+        "description": "Gelijkkansige fiches, toegankelijke lijst en kanslijn",
+        "needed": true
+      },
+      "development": {
+        "status": "actief_binnen_broncontract",
+        "pr": 700,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
+      },
       "requiredTaskTypes": [
         "zeker en onmogelijk",
         "kansnotaties"
@@ -11983,28 +15254,30 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.07"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.031",
       "label": "Eenvoudige kansen uit uitkomsten",
       "domain": "Verbanden",
       "learningGoal": "Tel gunstige en alle even waarschijnlijke uitkomsten; gelijkkansigheid moet gegeven of verantwoord zijn",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12012,6 +15285,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "eerlijke dobbelsteen",
         "gegeven gelijkkansig model"
@@ -12065,13 +15356,17 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.032",
       "label": "Verwachte aantallen en opbrengst",
       "domain": "Verbanden",
       "learningGoal": "Bereken kans maal aantal of som van kansgewogen uitkomsten; verwachting is geen garantie",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12079,6 +15374,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "fraction",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "verwacht aantal",
         "kansgewogen opbrengst"
@@ -12139,6 +15452,10 @@
       "label": "Getal- en figuurpatronen voortzetten",
       "domain": "Verbanden",
       "learningGoal": "Beschrijf voldoende onderbouwde regel; meerdere passende vervolgen erkennen bij onderbepaling",
+      "schoolPlacement": {
+        "profile": "po5",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12146,6 +15463,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "sequence",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "getalrij",
         "figuurpatroon",
@@ -12217,6 +15552,10 @@
       "label": "Een algoritme volgen en beoordelen",
       "domain": "Verbanden",
       "learningGoal": "Voer eindig stappenplan uit en controleer invariant/resultaat; ontwerp krijgt procesbewijs",
+      "schoolPlacement": {
+        "profile": "po7",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12224,6 +15563,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "sequence",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "stappenplan doorlopen",
         "stopvoorwaarde",
@@ -12289,6 +15646,10 @@
       "label": "Lineaire vergelijkingen oplossen",
       "domain": "Verbanden",
       "learningGoal": "Behoud gelijkheid en controleer oplossing; eindantwoord bewijst niet de balansmethode",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12296,6 +15657,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "inverse bewerking",
         "balans",
@@ -12363,6 +15741,10 @@
       "label": "Een vergelijking bij een situatie opstellen",
       "domain": "Verbanden",
       "learningGoal": "Definieer onbekende en modelleer de gelijkheidsrelatie; oplossen niet automatisch meeclaimen",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12370,6 +15752,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "onbekende kiezen",
         "gelijkheidsmodel opstellen"
@@ -12430,6 +15829,10 @@
       "label": "Een model of conclusie controleren",
       "domain": "Verbanden",
       "learningGoal": "Controleer aannames eenheden bereik en context; onderscheiden van louter numerieke juistheid",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12437,6 +15840,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "modelaanname",
         "eenheidscontrole",
@@ -12508,6 +15928,10 @@
       "label": "Gelijkwaardigheid van formules onderzoeken",
       "domain": "Verbanden",
       "learningGoal": "Vergelijk beschrijvingen van hetzelfde verband met substitutie of toegestane herleiding; symbolische verdieping per leerweg beoordelen",
+      "schoolPlacement": {
+        "profile": "vo34kg",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12515,6 +15939,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "formules vergelijken",
         "toegestane herleiding"
@@ -12580,6 +16021,10 @@
       "label": "Dataverzameling en conclusiebereik beoordelen",
       "domain": "Verbanden",
       "learningGoal": "Herken wat is geteld of gemeten en voor welke groep de data iets zeggen; geen algemene representativiteit uit kleine oefendataset afleiden",
+      "schoolPlacement": {
+        "profile": "vo12",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12587,6 +16032,24 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "table",
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": false
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "populatie en telling",
         "conclusie buiten gegevens herkennen"
@@ -12646,6 +16109,10 @@
       "label": "Een graaf of netwerk gebruiken",
       "domain": "Verbanden",
       "learningGoal": "Lees knopen en verbindingen en vergelijk routes bij gegeven gewichten; geen grafiek van y tegen x",
+      "schoolPlacement": {
+        "profile": "vo34",
+        "status": "provisional"
+      },
       "status": "ontbreekt",
       "workingGenerator": false,
       "fullGoalCovered": false,
@@ -12653,6 +16120,23 @@
       "sourcePrototype": null,
       "evidence": [],
       "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "answerForm": {
+        "catalog": [
+          "number",
+          "choice"
+        ],
+        "implementation": null
+      },
+      "visualisation": {
+        "description": null,
+        "needed": true
+      },
+      "development": {
+        "status": "ontbreekt",
+        "pr": null,
+        "contentAcceptance": null,
+        "technicalAcceptance": null
+      },
       "requiredTaskTypes": [
         "knopen en verbindingen",
         "routegewicht",

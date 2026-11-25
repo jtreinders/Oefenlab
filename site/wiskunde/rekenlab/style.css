@@ -28,6 +28,7 @@
 .remainder-inputs select.ratio-value{width:100%;min-height:44px}
 
 .structured-fields, .geometry-figures { display: grid; gap: .75rem; }
+.structured-fields { grid-template-columns: minmax(0, 1fr); }
 .geometry-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
 .structured-fields fieldset, .geometry-figures figure {
   min-width: 0;
@@ -37,6 +38,14 @@
   border-radius: .5rem;
 }
 .structured-fields label:not(.structured-choice) { display: grid; gap: .25rem; }
+/* WebKit kan de tekst van een gekozen optie buiten de select tekenen.
+   De extra ruimte laat de toetsenbordfocus helemaal zichtbaar. */
+.structured-fields label:has(> select) {
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px;
+  margin: -6px;
+}
 .structured-fields .ol-input { width: max-content; max-width: 100%; min-height: 44px; }
 .structured-choices, .geometry-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .structured-choice {

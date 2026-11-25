@@ -12,8 +12,15 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {skills}=await load('site/wiskunde/rekenlab/skills.mjs');
  const {arithmeticIds}=await load('bronnen/rekenlab/integratie4l/runtime.mjs');
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
- assert.ok(['all','basis','vervolg'].includes(part));
- const selectedIds=part==='basis'?arithmeticIds.slice(0,4):part==='vervolg'?arithmeticIds.slice(4):arithmeticIds;
+ const selections={
+  all:arithmeticIds,
+  basis:arithmeticIds.slice(0,4),
+  'basis-eerste':arithmeticIds.slice(0,2),
+  'basis-tweede':arithmeticIds.slice(2,4),
+  vervolg:arithmeticIds.slice(4),
+ };
+ assert.ok(Object.hasOwn(selections,part));
+ const selectedIds=selections[part];
  let count=0;const errors=[];
  async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
   async function runLane(width,ids){
@@ -33,20 +40,21 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
     if(id==='rk.g.026'){
      const i=variant==='naar-breuk'?0:2,[n,d]=values[i].split('/').map(BigInt);bad[i]=`${2n*n}/${2n*d}`;
     }else bad[0]='';
-    // De echte browserworker gebruikt exact dezelfde corrector, ook na restore.
-    const checks=await pg.evaluate(async ({snapshot,question,bad,good})=>{
-     const worker=new Worker('./browser/worker.js',{type:'module'});let next=0;
-     const rpc=(method,...args)=>new Promise((resolve,reject)=>{const id=++next;const listener=({data})=>{if(data.id!==id)return;worker.removeEventListener('message',listener);data.error?reject(Error(data.error)):resolve(data.value);};worker.addEventListener('message',listener);worker.postMessage({id,method,args});});
-     try{await rpc('restore',snapshot);const wrong=await rpc('submit',question.questionId,bad,1001);await rpc('restore',snapshot);const right=await rpc('submit',question.questionId,good,1001);return {wrong,right};}finally{worker.terminate();}
-    },{snapshot:p.snapshot(),question:q,bad:bad.join(';'),good:raw});
-    for(const [key,input] of [['wrong',bad.join(';')],['right',raw]]){const central=check(q,input);for(const field of Object.keys(central))assert.deepEqual(checks[key][field],central[field],`${id} worker ${field}`);}
+    // Controleer de beoordelingen van de echte appworker via de door de
+    // leerlingroute opgeslagen eerste poging en verbetering.
+    const overeenkomst = (score,input) => {
+     const central=check(q,input);
+     for(const key of Object.keys(central))assert.deepEqual(score[key],central[key],`${id} worker ${key}`);
+    };
     for(let i=0;i<values.length;i++)await fields.nth(i).fill(bad[i]);
     await fields.last().press('Enter');await pg.locator('#next').waitFor({state:'visible'});
     const saved=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));
-    const first=(await saved()).session.results[0];assert.equal(first.correct,false);assert.equal(first.helped,false);assert.ok((await pg.locator('#feedback').innerText()).includes(q.data.fields[id==='rk.g.026'&&variant==='naar-gemengd'?2:0].label));
+    const first=(await saved()).session.results[0];overeenkomst(first,bad.join(';'));assert.equal(first.correct,false);assert.equal(first.helped,false);assert.ok((await pg.locator('#feedback').innerText()).includes(q.data.fields[id==='rk.g.026'&&variant==='naar-gemengd'?2:0].label));
     const hints=[];for(let i=0;i<3;i++){const old=await pg.locator('#feedback').innerText();await pg.locator('#hint').click();await pg.waitForFunction(old=>document.getElementById('feedback').textContent!==old,old);hints.push(await pg.locator('#feedback').innerText());}assert.equal(new Set(hints).size,3);
     for(let i=0;i<values.length;i++)await fields.nth(i).fill(values[i]);await fields.last().press('Enter');await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
-    assert.deepEqual((await saved()).session.results[0],first);assert.equal((await saved()).session.improvements.at(-1).helped,true);
+    const hersteld=(await saved()).session;
+    assert.deepEqual(hersteld.results[0],first);
+    const verbetering=hersteld.improvements.at(-1);assert.equal(verbetering.helped,true);overeenkomst(verbetering.result,raw);
     assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${id}/${tier}/${variant}/${width}`);
     await pg.locator('#next').click();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();assert.deepEqual((await saved()).session.results[0],first);
     count++;

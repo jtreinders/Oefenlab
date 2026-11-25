@@ -63,28 +63,25 @@ async function main(){
   await require('./browser-4p.cjs')({browser,base,engine:engine.name()});
   await require('./browser-4q.cjs')({browser,base,engine:engine.name()});
   await require('./browser-classificatie.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-4s.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
-// De verhoudingsmatrices hebben eigen hosts en browseropslag. Start ze
-// naast de invoerproef, met hoogstens één verhoudingsmatrix tegelijk.
-function runMatrix(name){
+// Beide verhoudingsmatrices gebruiken eigen hosts en browseropslag.
+function runMatrix(name,port){
  return new Promise(resolve=>{
-  const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit'});
+  const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port)}});
   child.once('error',resolve);
   child.once('exit',(code,signal)=>resolve(code===0?null:Error(`${name} mislukt: ${signal||code}`)));
  });
 }
-const ratioMatrices=(async()=>{
- const errors=[];
- for(const name of ['browser-ratios.cjs','browser-ratios4b.cjs']){
-  const error=await runMatrix(name);
-  if(error)errors.push(error);
- }
- return errors;
-})();
+const ratioRuns=[runMatrix('browser-ratios.cjs',8103),runMatrix('browser-ratios4b.cjs',8104)];
+const ratioMatrices=Promise.all(ratioRuns).then(results=>results.filter(Boolean));
 main().then(async()=>{
+ // Start de twee rekenbrowsers zodra de invoerproef en minstens
+ // één verhoudingsmatrix klaar zijn. Er blijven maximaal drie browsers actief.
+ await Promise.race(ratioRuns);
  await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
  const errors=await ratioMatrices;
  if(errors.length)throw new AggregateError(errors,'Verhoudingsmatrices mislukt');
