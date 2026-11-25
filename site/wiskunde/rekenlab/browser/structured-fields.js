@@ -17,21 +17,23 @@ export function mountFields(container, questionId, fields, { store = true } = {}
 
   const groups = fields.map(({ id, label, kind, options, notation }) => {
     const multiple = kind === 'selectie';
-    const group = element(multiple ? 'fieldset' : 'div');
+    const radio = kind === 'enkele-keuze';
+    const group = element(multiple || radio ? 'fieldset' : 'div');
     group.dataset.field = id;
     const feedback = element('p', '', 'structured-field-feedback');
     feedback.id = `structured-feedback-${id}`;
     feedback.hidden = true;
     const controls = [];
 
-    if (multiple) {
+    if (multiple || radio) {
       group.append(element('legend', label));
-      const choices = element('div', '', 'structured-choices');
+      const choices = element('div', '', radio ? 'structured-choices structured-radio' : 'structured-choices');
       for (const option of options) {
         const input = element('input');
-        input.type = 'checkbox';
+        input.type = radio ? 'radio' : 'checkbox';
+        if (radio) input.name = 'structured-' + id;
         input.value = option;
-        input.checked = Array.isArray(initial?.[id]) && initial[id].includes(option);
+        input.checked = radio ? initial?.[id] === option : Array.isArray(initial?.[id]) && initial[id].includes(option);
         const choice = element('label', '', 'structured-choice');
         choice.append(input, document.createTextNode(option));
         choices.append(choice);
@@ -60,11 +62,12 @@ export function mountFields(container, questionId, fields, { store = true } = {}
     for (const control of controls) control.setAttribute('aria-describedby', feedback.id);
     group.append(feedback);
     root.append(group);
-    return { id, multiple, controls, feedback };
+    return { id, multiple, radio, controls, feedback };
   });
 
-  const values = () => Object.fromEntries(groups.map(({ id, multiple, controls }) => [
-    id, multiple ? controls.filter(input => input.checked).map(input => input.value) : controls[0].value
+  const values = () => Object.fromEntries(groups.map(({ id, multiple, radio, controls }) => [
+    id, multiple ? controls.filter(input => input.checked).map(input => input.value)
+      : radio ? controls.find(input => input.checked)?.value ?? '' : controls[0].value
   ]));
   let listener = () => {};
   let resetListener = () => {};

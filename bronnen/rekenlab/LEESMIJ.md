@@ -1,3 +1,14 @@
+# Rekenlab 4U · kandidaatversie 2.19.0
+
+Zeven bronkandidaten komen samen in de oefenroute van Rekenlab. De kandidaat
+telt 109 actieve vaardigheden en dekt 66 van de 162 ontwerpdoelen binnen hun
+broncontract. De [acceptatie](integratie4u/acceptatie.md) en de
+[dekkingsmatrix](inventarisatie/LEESMIJ.md) leggen de bewijsgrenzen vast.
+
+De [integratievolgorde voor 4V](inventarisatie/voorstel-4v.md) beschrijft de
+acht kandidaten en het noodzakelijke versie- en bewijsbehoud voor de twee
+bestaande IDs.
+
 # Rekenlab 4T · 102 vaardigheden en generator 2.18.0
 
 Onder **Getallen** oefenen leerlingen aantallen en nul, eigenschappen van
