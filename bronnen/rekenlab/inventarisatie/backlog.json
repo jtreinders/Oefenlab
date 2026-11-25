@@ -368,7 +368,7 @@
     },
     {
       "id": "rk.v.020",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 52,
       "prerequisiteDependents": 2,
       "poVmboRelevance": "vo12",
@@ -376,7 +376,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.v.003",
         "rk.m.025"
@@ -531,7 +531,7 @@
     },
     {
       "id": "rk.v.023",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 44,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "po7",
@@ -539,7 +539,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.v.004",
         "rk.v.014"
@@ -754,7 +754,7 @@
     },
     {
       "id": "rk.b.028",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 36,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "vo12",
@@ -762,7 +762,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.g.004",
         "rk.b.003"
@@ -770,7 +770,7 @@
     },
     {
       "id": "rk.m.023",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 36,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po5",
@@ -778,7 +778,7 @@
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.g.039"
       ]
@@ -1295,7 +1295,7 @@
     },
     {
       "id": "rk.m.033",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 28,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po5",
@@ -1303,14 +1303,14 @@
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.m.003"
       ]
     },
     {
       "id": "rk.b.006",
-      "status": "ontbreekt",
+      "status": "bronprototype",
       "score": 24,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
@@ -1318,7 +1318,7 @@
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
       "selectedForNextRound": true,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "dependencies": [
         "rk.b.005",
         "rk.g.044"

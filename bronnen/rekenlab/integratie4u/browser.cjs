@@ -1,8 +1,10 @@
 const assert = require('node:assert/strict');
+const {readFile} = require('node:fs/promises');
 
 module.exports = async function round4u({browser, base, engine}) {
   const {Practice} = await import('../../../site/wiskunde/rekenlab/session.mjs');
   const {generate, publicQuestion} = await import('../../../site/wiskunde/rekenlab/generators.mjs');
+  const {validateResult} = await import('../../../site/wiskunde/rekenhuis/results.mjs');
   const {round4uRows} = await import('./runtime.mjs');
   const {oplossing} = await import('./orakel.mjs');
   const url = base + '/wiskunde/rekenlab/';
@@ -26,6 +28,10 @@ module.exports = async function round4u({browser, base, engine}) {
       await page.goto(url);
       await page.waitForFunction(() => !document.querySelector('#start').disabled);
       assert.equal(await page.locator('#skill option[value="rk.m.001"]').count(), 0);
+      for (const {id, module} of round4uRows) {
+        await page.locator('#module').selectOption(module);
+        assert.equal(await page.locator(`#skill option[value="${id}"]`).count(), 1);
+      }
 
       for (const {id, variants} of round4uRows) for (const variant of variants) {
         const practice = new Practice();
@@ -41,6 +47,16 @@ module.exports = async function round4u({browser, base, engine}) {
           assert.ok(await page.locator('.round4u th[scope="row"]').count());
         }
         if (variant === 'uitslag') assert.ok(await page.locator('.round4u figure svg').count() >= 3);
+        let eerste;
+        if (mobile && variant === 'bewerking-naar-situatie') {
+          await use(page.locator('#hint'));
+          await page.waitForFunction(() => JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending.helped);
+          await use(page.locator('#check'));
+          await page.locator('#next').waitFor();
+          eerste = await saved();
+          assert.equal(eerste.session.results[0].correct, false);
+          assert.equal(eerste.session.results[0].helped, true);
+        }
         for (const {id: key, kind, options} of question.data.fields) {
           const value = String(answer[key]);
           if (kind === 'enkele-keuze') {
@@ -69,13 +85,51 @@ module.exports = async function round4u({browser, base, engine}) {
         await good();
         const snapshot = await saved();
         assert.equal(snapshot.session.results.length, 1);
-        assert.ok(snapshot.session.results[0].correct);
-        assert.equal(snapshot.session.results[0].helped, false);
+        if (eerste) {
+          assert.deepEqual(snapshot.session.results, eerste.session.results);
+          assert.deepEqual(snapshot.learner, eerste.learner);
+          assert.equal(snapshot.session.improvements.length, 1);
+        } else {
+          assert.ok(snapshot.session.results[0].correct);
+          assert.equal(snapshot.session.results[0].helped, false);
+        }
         if (variant === 'gewogen-opbrengst') {
           await page.reload();
           await good();
           assert.equal((await saved()).session.results.length, 1);
         }
+      }
+      if (!mobile) {
+        await use(page.locator('#abort'));
+        await use(page.locator('#again'));
+        await page.locator('#module').selectOption('C');
+        await page.locator('#skill').selectOption('rk.b.001');
+        await use(page.locator('#start'));
+        for (let i = 1; i <= 10; i++) {
+          await page.locator('#progress').filter({hasText: `Opgave ${i} van 10`}).waitFor();
+          const q = publicQuestion(generate((await saved()).session.pending));
+          const antwoord = oplossing(q);
+          for (const {id, options} of q.data.fields) {
+            if (options) await field(id).locator('select').selectOption(String(antwoord[id]));
+            else await field(id).locator('input').fill(String(antwoord[id]).replace('.', ','));
+          }
+          await use(page.locator('#check'));
+          await good();
+          await use(page.locator('#next'));
+        }
+        const beloning = page.locator('#reward-status').filter({hasText: 'Beloning verwerkt'});
+        await beloning.waitFor();
+        const download = page.waitForEvent('download');
+        await use(page.locator('#export'));
+        const resultaat = JSON.parse(await readFile(await (await download).path(), 'utf8'));
+        assert.equal(validateResult(resultaat).contractVersion, '1.0');
+        assert.equal(resultaat.allTenCorrect, true);
+        const munten = () => page.evaluate(() => JSON.parse(localStorage.getItem('rekenhuis_v1')).coins);
+        const totaal = await munten();
+        assert.ok(totaal > 25);
+        await page.reload();
+        await beloning.waitFor();
+        assert.equal(await munten(), totaal);
       }
       assert.deepEqual(errors, []);
     } finally {

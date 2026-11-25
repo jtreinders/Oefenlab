@@ -26,8 +26,10 @@ leerling het bewijs opnieuw verzamelen binnen de herhaling.
 
 Het [ijkpunt 2.18.0](../historie/v218-baseline.json) legt 72.000 modellen en
 102 hervatbare sessies vast. De productieproef doorloopt beide vormen per
-vaardigheid in Chromium en WebKit op 390 en 1280 px. Vrijgave volgt op de
-volledige Rekenlab-regressie van de integratiecommit.
+vaardigheid in Chromium en WebKit op 390 en 1280 px. De proef controleert ook
+modulekeuze, hulp en verbeteren, hervatten, JSON-export volgens contract 1.0
+en een eenmalige beloning in Rekenhuis. Vrijgave volgt op de volledige
+Rekenlab-regressie van [de integratiecommit](https://github.com/jtreinders/Oefenlab/pull/762).
 
 Voor `rk.m.001` blijft zelfstandige activering geblokkeerd. Leg in [#584](https://github.com/jtreinders/Oefenlab/issues/584)
 bewijs vast voor de zelfstandige keuze van grootheid en eenheid en koppel de

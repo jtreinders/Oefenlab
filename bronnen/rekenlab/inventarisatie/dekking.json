@@ -1869,7 +1869,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -1989,7 +1989,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -7535,13 +7535,21 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-v-020.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-b/rk-v-020.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7554,7 +7562,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7604,7 +7612,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.v.03"
@@ -7760,7 +7768,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -7832,13 +7840,21 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-v-023.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-a/rk-v-023.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7851,7 +7867,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7906,7 +7922,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.v.08"
@@ -10492,13 +10508,21 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-m-023.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-a/rk-m-023.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "number",
@@ -10511,7 +10535,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -10555,7 +10579,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.m.06"
@@ -11372,7 +11396,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 705,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -11443,13 +11467,21 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-m-033.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-b/rk-m-033.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "choice",
@@ -11462,7 +11494,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11506,7 +11538,7 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.m.09"
@@ -12418,7 +12450,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -12913,13 +12945,21 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-b-006.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-b/rk-b-006.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "coordinates",
@@ -12933,7 +12973,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12984,7 +13024,7 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.b.02"
@@ -15183,13 +15223,21 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
+      "status": "bronprototype",
+      "workingGenerator": true,
       "fullGoalCovered": false,
       "activeRuntimeIds": [],
-      "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-b-028.mjs",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4v-a/rk-b-028.mjs",
+          "tests": [
+            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+          ],
+          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+        }
+      ],
+      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
       "answerForm": {
         "catalog": [
           "number",
@@ -15202,7 +15250,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "bronprototype",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15248,7 +15296,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
         ],
         "candidateFamilies": [
           "gf.b.06"
@@ -15589,7 +15637,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 705,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
@@ -16262,7 +16310,7 @@
       },
       "development": {
         "status": "actief_binnen_broncontract",
-        "pr": null,
+        "pr": 762,
         "sourcePr": 705,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
