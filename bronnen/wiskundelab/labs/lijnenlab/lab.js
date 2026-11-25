@@ -58,6 +58,49 @@ function vStelsel(){
         tip:'Controleer door je antwoord in beide vergelijkingen in te vullen.',uit:`x = ${nl(x)} en y = ${nl(y)}. Controle: ${nl(p1*x+q1*y)} = ${nl(r1)} en ${nl(p2*x+q2*y)} = ${nl(r2)}.`}],
     res:`x = ${nl(x)}, y = ${nl(y)}`};
 }
+/* ---------- vmbo-TL (4 TL: 4.3, 4.4, 7F, 7M, 7Q, 7R) ---------- */
+function vZelfde(){
+  const k=kies([2,4,5,0.5,0.25]),b=kies([10,20,40,50,60,100]),juist=Math.random()<.5;
+  // h = b + k·t; omgekeerd: t = −b/k + (1/k)·h
+  let c=-b/k,d=1/k;if(!juist){if(Math.random()<.5)c=c+kies([2,-2,5]);else d=d*2;}
+  const f1=`h = ${nl(b)} + ${nl(k)}t`,f2=`t = ${c<0?'−'+nl(-c):nl(c)} + ${nl(d)}h`,t1=kies([2,4,6,10]),h1=b+k*t1,t2=t1+kies([4,10]),h2=b+k*t2,tt=h=>c+d*h;
+  const ok2=Math.abs(tt(h1)-t1)<1e-9&&Math.abs(tt(h2)-t2)<1e-9;
+  return {tag:'hetzelfde verband?',ask:`Twee formules gaan over dezelfde variabelen: ${f1} en ${f2}.`,big:'Beschrijven ze hetzelfde verband?',cap:['Formules bij hetzelfde verband','Kies een waarde, reken heen en terug. Klopt het twee keer, dan is het hetzelfde verband.'],
+    scene:()=>leegBeeld({x0:0,x1:20,y0:0,y1:200,xnaam:'t',ynaam:'h'},`${f1}   ·   ${f2}`),
+    steps:[{t:`Bereken h bij t = ${t1}`,type:'getal',hint:`Vul t = ${t1} in ${f1}.`,velden:[{l:'h =',a:h1}],tip:`${nl(b)} + ${nl(k)} × ${t1}`,uit:`t = ${t1} → h = ${nl(h1)}`},
+      {t:`Vul h = ${nl(h1)} in de tweede formule`,type:'getal',hint:`Vul h = ${nl(h1)} in ${f2}. Komt er ${t1} uit?`,velden:[{l:'t =',a:tt(h1)}],tip:`${nl(c)} + ${nl(d)} × ${nl(h1)}`,uit:`h = ${nl(h1)} → t = ${nl(tt(h1))}`},
+      {t:`Nog een keer: t = ${t2}`,tussen:true,type:'getal',hint:`Bereken eerst h met de eerste formule en vul die h in de tweede formule in. Welke t komt eruit?`,velden:[{l:'t =',a:tt(h2)}],tip:`h = ${nl(h2)}, dan t = ${nl(c)} + ${nl(d)} × ${nl(h2)}`,uit:`t = ${t2} → h = ${nl(h2)} → t = ${nl(tt(h2))}`},
+      {t:'Conclusie',type:'keuze',hint:'Klopt het heen en terug bij beide waarden?',opts:[{t:'ja, hetzelfde verband',ok:ok2,f:'Bij minstens één waarde kom je niet terug op dezelfde t.'},{t:'nee, een ander verband',ok:!ok2,f:'Het klopt twee keer, dus de formules beschrijven hetzelfde verband.'}]}],
+    res:`${f1} en ${f2}: ${ok2?'hetzelfde':'ander'} verband`};
+}
+function vSomVerschil(){
+  if(Math.random()<.5){
+    const v1=kies([20,30,50]),a1=kies([5,8,10]),v2=kies([10,25,40]),a2=kies([6,12,15]),w=kies([4,6,10]);
+    return {tag:'somformule',ask:`Sanne heeft € ${v1} en spaart € ${a1} per week: S = ${v1} + ${a1}w. Tim heeft € ${v2} en spaart € ${a2} per week: T = ${v2} + ${a2}w.`,big:'Stel de somformule op voor het bedrag dat ze samen hebben.',cap:['Somformule','Tel de vaste getallen bij elkaar op en de getallen voor w.'],
+      scene:fa=>grafiek({v:{x0:0,x1:12,y0:0,y1:Math.ceil((v1+v2+(a1+a2)*12)/50)*50,xnaam:'w (weken)',ynaam:'bedrag (€)'},f:[{f:x=>v1+a1*x,cls:'g-spook'},{f:x=>v2+a2*x,cls:'g-spook'}].concat(fa>=2?[{f:x=>v1+v2+(a1+a2)*x}]:[]),alt:'Spaargrafieken'}),
+      steps:[{t:'Vast bedrag samen',type:'getal',hint:'Tel de beginbedragen op.',velden:[{l:'begingetal',a:v1+v2}],uit:`${v1} + ${v2} = ${v1+v2}`},
+        {t:'Per week samen',type:'getal',hint:'Tel de bedragen per week op.',velden:[{l:'per week',a:a1+a2}],uit:`Samen = ${v1+v2} + ${a1+a2}w`},
+        {t:`Samen na ${w} weken`,type:'getal',hint:`Vul w = ${w} in de somformule in.`,velden:[{l:'samen (€)',a:v1+v2+(a1+a2)*w}],tip:`${v1+v2} + ${a1+a2} × ${w}`,uit:`€ ${v1+v2+(a1+a2)*w}`}],
+      res:`samen = ${v1+v2} + ${a1+a2}w`};
+  }
+  const vk=kies([40,60,80,120]),pk=kies([1.5,2,2.5]),po=kies([4,5,6]),n=kies([30,50,80]);
+  return {tag:'verschilformule',ask:`Een schoolclub verkoopt broodjes. De kosten zijn K = ${vk} + ${nl(pk)}b (in euro, b is het aantal broodjes). De opbrengst is O = ${po}b.`,big:'Stel de verschilformule op voor de winst W = O − K.',cap:['Verschilformule','Winst = opbrengst − kosten. Let op: het vaste bedrag gaat eraf.'],
+    scene:fa=>grafiek({v:{x0:0,x1:100,y0:-vk-20,y1:Math.ceil(po*100/100)*100,xnaam:'b',ynaam:'€'},f:[{f:x=>vk+pk*x,cls:'g-spook'},{f:x=>po*x,cls:'g-spook'}].concat(fa>=2?[{f:x=>(po-pk)*x-vk}]:[]),alt:'Kosten, opbrengst en winst'}),
+    steps:[{t:'Getal voor b',type:'getal',hint:`Per broodje: opbrengst ${po} min kosten ${nl(pk)}.`,velden:[{l:'per broodje',a:po-pk}],uit:`${po} − ${nl(pk)} = ${nl(po-pk)}`},
+      {t:'Vast getal',type:'getal',hint:'De opbrengst heeft geen vast bedrag. De kosten wel: dat gaat eraf.',velden:[{l:'vast getal',a:-vk}],diag:[[vk,'Het vaste bedrag zijn kosten: het wordt afgetrokken, dus negatief.']],uit:`W = ${nl(po-pk)}b − ${vk}`},
+      {t:`Winst bij ${n} broodjes`,type:'getal',hint:`Vul b = ${n} in.`,velden:[{l:'W (€)',a:(po-pk)*n-vk}],tip:`${nl(po-pk)} × ${n} − ${vk}`,uit:`€ ${nl((po-pk)*n-vk)}`}],
+    res:`W = ${nl(po-pk)}b − ${vk}`};
+}
+const DAGEN=['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+function vTijd(){
+  const d0=rnd(0,6),u0=rnd(0,23),dt=kies([-26,-14,-5,-3,7,20,30,45]),tot=d0*24+u0+dt,d=((Math.floor(tot/24))%7+7)%7,u=((tot%24)+24)%24;
+  return {tag:'assenstelsel en tijd',ask:`In een grafiek hoort t = 0 bij ${DAGEN[d0]} ${u0}:00 uur. De tijd t is in uren.`,big:`Welk tijdstip hoort bij t = ${nl(dt)}?`,cap:['Assenstelsel en tijd',`Een negatieve t ligt vóór het startmoment. Tel vanaf ${DAGEN[d0]} ${u0}:00 uur ${Math.abs(dt)} uur ${dt<0?'terug':'verder'}.`],
+    scene:()=>grafiek({v:{x0:Math.min(dt,0)-2,x1:Math.max(dt,0)+2,y0:0,y1:4,xnaam:'t (uren)',ynaam:''},punten:[{x:0,y:1,t:`${DAGEN[d0]} ${u0}:00`},{x:dt,y:2,t:`t = ${nl(dt)}`,cls:'top'}],alt:'Tijdas'}),
+    steps:[{t:'Hoe laat?',type:'getal',hint:`${dt<0?'Ga terug':'Ga verder'}: ${u0} ${dt<0?'−':'+'} ${Math.abs(dt)}. Kom je onder 0 of boven 23, ga dan een dag verder of terug.`,velden:[{l:'uur',a:u,e:':00'}],tip:`${u0} ${dt<0?'−':'+'} ${Math.abs(dt)} = ${u0+dt} → ${u}:00`,uit:`${u}:00 uur`},
+      {t:'Welke dag?',type:'keuze',hint:'Tel hoeveel keer je over middernacht gaat.',opts:hussel([d,(d+1)%7,(d+6)%7].map(i=>({t:DAGEN[i],ok:i===d,f:`Tel opnieuw: ${Math.abs(dt)} uur ${dt<0?'terug':'verder'} vanaf ${DAGEN[d0]} ${u0}:00.`})))}],
+    res:`t = ${nl(dt)}: ${DAGEN[d]} ${u}:00`};
+}
+
 const LEVELS=[
   {id:1,title:'Functiewaarden',ex:'f(x) = 3x − 2 · f(−4)',desc:'Vul een x in en bereken f(x).',maak:vFunctiewaarde},
   {id:2,title:'Formule van een lijn',ex:'a = Δy : Δx, dan b',desc:'Stel de formule op met twee punten.',maak:vOpstellen},
@@ -66,7 +109,10 @@ const LEVELS=[
   {id:5,niv:['havo', 'vwo'],title:'px + qy = r',ex:'maak y vrij',desc:'Schrijf een lijn in de vorm y = ax + b.',maak:vOmzetten},
   {id:6,niv:['havo', 'vwo'],title:'Stelsels oplossen',ex:'twee vergelijkingen, één snijpunt',desc:'Los een stelsel van twee vergelijkingen op.',maak:vStelsel},
   {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel])()},
-  {id:8,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, formules en snijpunten door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt])()},
+  {id:9,niv:['vmbo'],title:'Hetzelfde verband?',ex:'heen en terug, twee keer',desc:'Controleer of twee formules hetzelfde verband beschrijven.',maak:vZelfde},
+  {id:10,niv:['vmbo'],title:'Som- en verschilformule',ex:'winst = opbrengst − kosten',desc:'Tel formules op of trek ze af.',maak:vSomVerschil},
+  {id:11,niv:['vmbo'],title:'Assenstelsel en tijd',ex:'t = −3: drie uur eerder',desc:'Vertaal een t-waarde naar een dag en tijdstip.',maak:vTijd},
+  {id:8,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, formules en snijpunten door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vZelfde,vSomVerschil,vTijd])()},
 ];
 const startBeeld=()=>grafiek({v:G.VAST,f:[{f:x=>2*x-3},{f:x=>-x+3,cls:'g-f2'}],punten:[{x:2,y:1,t:'S(2, 1)'}],letters:[{x:5.5,y:9,t:'f',kleur:'var(--green)'},{x:-6,y:8,t:'g',kleur:'#b45309'}],alt:'Twee lijnen met snijpunt'});
 
@@ -112,7 +158,7 @@ const WALKS=[
 const LAB={id:'lijnenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Lijnenlab',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
   leerpadNoot:'Lineaire vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a>.',
   uitlegInfo:['Wat is een lineaire functie?','Bij een lineaire functie hoort een rechte lijn. Het functievoorschrift heeft de vorm f(x) = ax + b.'],
-  doelen:['Je kunt functiewaarden berekenen.','Je kunt de formule van een lijn opstellen.','Je kunt de coördinaten van de snijpunten met de assen berekenen.','Je kunt het snijpunt van twee lijnen berekenen.','Je kunt de vormen px + qy = r en y = ax + b in elkaar omzetten.','Je kunt een stelsel van twee vergelijkingen oplossen.'],
+  doelen:['Je kunt functiewaarden berekenen.','Je kunt de formule van een lijn opstellen.','Je kunt de coördinaten van de snijpunten met de assen berekenen.','Je kunt het snijpunt van twee lijnen berekenen.','Je kunt de vormen px + qy = r en y = ax + b in elkaar omzetten.','Je kunt een stelsel van twee vergelijkingen oplossen.','vmbo-TL: je kunt controleren of twee formules hetzelfde verband beschrijven.','vmbo-TL: je kunt een somformule en een verschilformule opstellen.','vmbo-TL: je kunt t-waarden, ook negatieve, vertalen naar een tijdstip.'],
   opRij:`<table><thead><tr><th>Gevraagd</th><th>Zo doe je het</th></tr></thead><tbody>
     <tr><td>richtingscoëfficiënt a</td><td>verschil y : verschil x</td></tr>
     <tr><td>b</td><td>vul een punt in</td></tr>
