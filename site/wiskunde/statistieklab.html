@@ -24,6 +24,9 @@
 .d-lijn{fill:none;stroke:var(--green);stroke-width:3;stroke-linejoin:round}
 .d-punt{fill:var(--green);stroke:#fff;stroke-width:2}
 .d-ref{stroke:var(--ink);stroke-width:2;stroke-dasharray:8 6}
+.d-box{fill:var(--wash);stroke:var(--green);stroke-width:3}
+.d-whisker{stroke:var(--green);stroke-width:3}
+.d-dot{fill:var(--ink)}
 .d-reftxt{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
 .d-sector{stroke:var(--ink);stroke-width:1.5}
 .d-stxt{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
@@ -77,7 +80,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen en keuzes</summary>
-    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen in het <a href="procentenlab/index.html">Procentenlab</a>.</p>
+    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen in het <a href="procentenlab/index.html">Procentenlab</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Kwartielen bepaalt het lab zoals in het boek: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
     <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
     <p>Afronden: percentages op één decimaal, hoeken op hele graden, een gemiddelde op één decimaal. Een sector telt goed als hij tot 2° naast de juiste hoek ligt. Alle getallen en situaties zijn verzonnen.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen. Het steelbladdiagram is kort en voor iedereen open.</p>
@@ -420,6 +423,50 @@ function vMedMod(){
         tip:'Tel per getal hoe vaak het voorkomt.',uit:`${mo} komt ${g.filter(x=>x===mo).length} keer voor.`}],
     res:`Mediaan ${nl(M)}, modus ${mo}`};
 }
+
+/* ---------- spreiding: kwartielen, boxplot, klassen ---------- */
+// Kwartielen zoals in het boek: Q1 is de mediaan van de linkerhelft, Q3 van de rechterhelft (bij een oneven aantal zonder de mediaan).
+function kwartielen(a){const s=opVolgorde(a),n=s.length,h=Math.floor(n/2),links=s.slice(0,h),rechts=s.slice(n%2?h+1:h);return {min:s[0],q1:mediaan(links),med:mediaan(s),q3:mediaan(rechts),max:s[n-1]};}
+function dBoxplot(d){
+  const k=d.k,lo=d.van??Math.floor(k.min-1),hi=d.tot??Math.ceil(k.max+1),st=schaal(hi-lo).stap,X=v=>PL+(v-lo)/(hi-lo)*PW,y=d.punten?230:190,h=60;
+  let o=d.titel?tx(VW/2,30,d.titel,'d-titel'):'';
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)o+=`<line class="d-grid" x1="${f1(X(v))}" y1="${PT+10}" x2="${f1(X(v))}" y2="${PT+PH}"/>`+tx(X(v),PT+PH+22,nl(v),'d-as');
+  o+=`<line class="d-as-lijn" x1="${PL}" y1="${PT+PH}" x2="${PL+PW+8}" y2="${PT+PH}"/>`;if(d.eenheid)o+=tx(PL+PW,VH-12,d.eenheid,'d-as','end');
+  if(d.punten)d.punten.forEach((v,i)=>{const n=d.punten.filter((w,j)=>j<i&&w===v).length;o+=`<circle class="d-dot" cx="${f1(X(v))}" cy="${120-n*12}" r="5"/>`;});
+  if(d.toon!==false){o+=`<line class="d-whisker" x1="${f1(X(k.min))}" y1="${y}" x2="${f1(X(k.q1))}" y2="${y}"/><line class="d-whisker" x1="${f1(X(k.q3))}" y1="${y}" x2="${f1(X(k.max))}" y2="${y}"/>`;
+    [k.min,k.max].forEach(v=>o+=`<line class="d-whisker" x1="${f1(X(v))}" y1="${y-16}" x2="${f1(X(v))}" y2="${y+16}"/>`);
+    o+=`<rect class="d-box" x="${f1(X(k.q1))}" y="${y-h/2}" width="${f1(X(k.q3)-X(k.q1))}" height="${h}"/><line class="d-whisker" x1="${f1(X(k.med))}" y1="${y-h/2}" x2="${f1(X(k.med))}" y2="${y+h/2}"/>`;
+    if(d.labels!==false)[['min',k.min],['Q1',k.q1],['mediaan',k.med],['Q3',k.q3],['max',k.max]].forEach(([n,v],i)=>o+=tx(X(v),i%2?y+h/2+22:y-h/2-10,`${n} ${nl(v)}`,'d-reftxt'));}
+  return {svg:o,alt:`Boxplot: minimum ${nl(k.min)}, eerste kwartiel ${nl(k.q1)}, mediaan ${nl(k.med)}, derde kwartiel ${nl(k.q3)}, maximum ${nl(k.max)}`};
+}
+function vKwartielen(){
+  const n=rnd(9,14),g=Array.from({length:n},()=>rnd(10,60)),s=opVolgorde(g),k=kwartielen(g);
+  return {tag:'kwartielen',ask:`Aantal minuten dat ${n} leerlingen per dag aan huiswerk besteden: <b>${g.join(', ')}</b>.`,big:'Bepaal de vijfgetallensamenvatting.',cap:['Kwartielen','Mediaan in het midden, Q1 en Q3 in het midden van elke helft.'],
+    scene:f=>f>=1?dKaartjes({titel:'Op volgorde',getallen:s,plaats:true}):dKaartjes({titel:'Minuten huiswerk',getallen:g}),
+    steps:[{t:'Mediaan',type:'getal',hint:`Zet de getallen op volgorde. Er zijn er ${n}: zoek het midden.`,velden:[{l:'mediaan',a:k.med,e:''}],diag:[[mediaan(g.slice()),'Zet de getallen eerst op volgorde.']].filter(x=>Math.abs(x[0]-k.med)>1e-9),tip:'Op volgorde zetten en het midden zoeken.',uit:`mediaan = ${nl(k.med)}`},
+      {t:'Eerste en derde kwartiel',type:'getal',hint:`Q1 is de mediaan van de linkerhelft, Q3 de mediaan van de rechterhelft.${n%2?' Doe de mediaan zelf niet mee.':''}`,velden:[{l:'Q1',a:k.q1,e:''},{l:'Q3',a:k.q3,e:''}],tip:'Splits de rij in twee helften.',uit:`Q1 = ${nl(k.q1)} en Q3 = ${nl(k.q3)}`},
+      {t:'Spreiding',type:'getal',hint:'Spreidingsbreedte = max − min. Kwartielafstand = Q3 − Q1.',velden:[{l:'spreidingsbreedte',a:k.max-k.min,e:''},{l:'kwartielafstand',a:k.q3-k.q1,e:''}],tip:`${k.max} − ${k.min} en ${nl(k.q3)} − ${nl(k.q1)}`,uit:`spreidingsbreedte ${nl(k.max-k.min)}, kwartielafstand ${nl(k.q3-k.q1)}`}],
+    res:`min ${k.min}, Q1 ${nl(k.q1)}, med ${nl(k.med)}, Q3 ${nl(k.q3)}, max ${k.max}`};
+}
+function vBoxplot(){
+  const g=Array.from({length:rnd(11,20)},()=>rnd(140,195)),k=kwartielen(g),N=kies([40,80,120,200]);
+  const vraag=kies(['tussen','boven','onder','ka']),pct={tussen:50,boven:25,onder:25}[vraag];
+  const big={tussen:`Hoeveel procent van de leerlingen is tussen ${nl(k.q1)} en ${nl(k.q3)} cm lang?`,boven:`Hoeveel procent is langer dan ${nl(k.q3)} cm?`,onder:`Hoeveel procent is korter dan ${nl(k.q1)} cm?`,ka:'Hoe groot is de kwartielafstand?'}[vraag];
+  const steps=vraag==='ka'?[{t:'Kwartielafstand',type:'getal',hint:'De kwartielafstand is de breedte van de doos: Q3 − Q1.',velden:[{l:'kwartielafstand',a:k.q3-k.q1,e:'cm'}],diag:[[k.max-k.min,'Dat is de spreidingsbreedte. De kwartielafstand is alleen de doos.']],tip:`${nl(k.q3)} − ${nl(k.q1)}`,uit:`${nl(k.q3)} − ${nl(k.q1)} = ${nl(k.q3-k.q1)} cm`}]
+    :[{t:'Percentage',type:'getal',hint:'Min, Q1, mediaan, Q3 en max verdelen de leerlingen in vier groepen van elk 25%.',velden:[{l:'percentage',a:pct,e:'%'}],diag:[[50,'Elk stuk tussen twee strepen is 25%.'],[25,'De doos bevat twee stukken van 25%.'],[75,'Kijk welke stukken je meetelt.']].filter(x=>x[0]!==pct),tip:'Tel de stukken van 25%.',uit:`${pct}%`},
+      {t:'Hoeveel leerlingen?',type:'getal',hint:`Er zijn ${N} leerlingen. Neem ${pct}% daarvan.`,velden:[{l:'aantal',a:N*pct/100,e:''}],tip:`${pct}% van ${N}`,uit:`${pct}% van ${N} = ${N*pct/100}`}];
+  return {tag:'boxplot aflezen',ask:`De boxplot hoort bij de lengtes van ${vraag==='ka'?'':N+' '}leerlingen.`,big,cap:['Boxplot','De doos loopt van Q1 tot Q3; de streep in de doos is de mediaan.'],
+    scene:()=>dBoxplot({titel:'Lengte van leerlingen',k,eenheid:'lengte (cm)',van:Math.floor(k.min/10)*10-5,tot:Math.ceil(k.max/10)*10+5}),steps,res:vraag==='ka'?`kwartielafstand ${nl(k.q3-k.q1)} cm`:`${pct}%`};
+}
+function vKlassen(){
+  const b=kies([5,10]),start=kies([0,10,20]),g=Array.from({length:rnd(18,26)},()=>rnd(start,start+5*b-1)),kl=[0,1,2,3,4].map(i=>[start+i*b,start+(i+1)*b]);
+  const fr=kl.map(([a,z])=>g.filter(x=>x>=a&&x<z).length),i=rnd(0,4),mod=fr.indexOf(Math.max(...fr)),uniek=fr.filter(x=>x===fr[mod]).length===1;
+  return {tag:'klassenindeling',ask:`Aantal punten van ${g.length} spelers: <b>${g.join(', ')}</b>.`,big:`Hoeveel waarnemingen vallen in de klasse ${kl[i][0]}–<${kl[i][1]}?${uniek?' En wat is de modale klasse?':''}`,cap:['Klassenindeling',`${kl[i][0]}–<${kl[i][1]} betekent: vanaf ${kl[i][0]} tot ${kl[i][1]}, en ${kl[i][1]} zelf hoort er niet meer bij.`],
+    scene:f=>dTabel({titel:'Frequentietabel',kop:['klasse',...kl.map(([a,z])=>`${a}–<${z}`)],rijen:[['frequentie',...fr.map((x,j)=>f>=1||j!==i?String(x):'?')]]}),
+    steps:[{t:'Tel de frequentie',type:'getal',hint:`Tel alle getallen van ${kl[i][0]} tot en met ${kl[i][1]-1}.`,velden:[{l:'frequentie',a:fr[i],e:''}],diag:[[g.filter(x=>x>=kl[i][0]&&x<=kl[i][1]).length,`${kl[i][1]} hoort niet in deze klasse, maar in de volgende.`]].filter(x=>x[0]!==fr[i]),tip:'Turf per klasse.',uit:`${fr[i]} waarnemingen`},
+      ...(uniek?[{t:'Modale klasse',type:'keuze',hint:'De modale klasse is de klasse met de hoogste frequentie.',opts:kl.map(([a,z],j)=>({t:`${a}–<${z}`,ok:j===mod,f:'Kijk welke klasse de hoogste frequentie heeft.'})),uit:`modale klasse ${kl[mod][0]}–<${kl[mod][1]}`}]:[])],
+    res:`frequentie ${fr[i]}${uniek?`, modale klasse ${kl[mod][0]}–<${kl[mod][1]}`:''}`};
+}
 const LEVELS=[
   {id:1,title:'Diagrammen aflezen',ex:'legenda en as eerst',desc:'Lees een beeld-, staaf-, lijn- of cirkeldiagram af.',maak:vAflezen},
   {id:2,title:'Staafdiagram tekenen',ex:'gelijke stappen vanaf 0',desc:'Kies de verdeling van de as en sleep de staven op hun plek.',maak:vStaafTeken},
@@ -430,7 +477,10 @@ const LEVELS=[
   {id:7,title:'Gemiddelde',ex:'som : aantal',desc:'Bereken het gemiddelde, ook met negatieve getallen.',maak:vGemiddelde},
   {id:8,title:'Gewogen gemiddelde',ex:'(waarde × frequentie) : totaal',desc:'Gemiddelde uit een frequentietabel of van cijfers met een weging.',maak:vGewogen},
   {id:9,title:'Mediaan en modus',ex:'eerst op volgorde',desc:'Het middelste getal en het getal dat het vaakst voorkomt.',maak:vMedMod},
-  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAflezen,vStaafTeken,vHisto,vSteelblad,vLijnTeken,vCirkelTeken,vGemiddelde,vGewogen,vMedMod])()},
+  {id:11,title:'Kwartielen en spreiding',ex:'min · Q1 · mediaan · Q3 · max',desc:'Bepaal de vijfgetallensamenvatting, de spreidingsbreedte en de kwartielafstand.',maak:vKwartielen},
+  {id:12,title:'Boxplot aflezen',ex:'elk stuk is 25%',desc:'Lees percentages en de kwartielafstand af in een boxplot.',maak:vBoxplot},
+  {id:13,title:'Klassenindeling',ex:'20–<30: 30 telt niet mee',desc:'Maak een frequentietabel met klassen en vind de modale klasse.',maak:vKlassen},
+  {id:10,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vAflezen,vStaafTeken,vHisto,vSteelblad,vLijnTeken,vCirkelTeken,vGemiddelde,vGewogen,vMedMod,vKwartielen,vBoxplot,vKlassen])()},
 ];
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
@@ -653,6 +703,10 @@ const WALKS=[
     {t:'Zet op volgorde',p:'De <b>mediaan</b> is het middelste getal. Zet de getallen eerst op volgorde, van klein naar groot.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true})},
     {t:'Het middelste getal',p:'Er zijn 7 getallen. Het middelste staat op plaats 4: de mediaan is <b>6</b>. Bij een even aantal neem je de twee middelste en wat er precies tussen ligt: bij 5 en 7 is dat 6.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],plaats:true,aan:[3]})},
     {t:'De modus',p:'De <b>modus</b> is het getal dat het vaakst voorkomt. Hier komt 6 twee keer voor: de modus is <b>6</b>. Komt elk getal maar één keer voor, dan is er geen modus.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[4,5,6,6,7,8,9],aan:[2,3]})}]},
+  {n:'Boxplot',s:[
+    {t:'Kwartielen',p:'Getallen op volgorde: 3, 5, 6, 7, 8, 9, 10, 12, 15. De mediaan is 8. De linkerhelft is 3, 5, 6, 7: het midden daarvan is het <b>eerste kwartiel Q1 = 5,5</b>. De rechterhelft 9, 10, 12, 15 geeft <b>Q3 = 11</b>.',sc:()=>dKaartjes({titel:'Op volgorde',getallen:[3,5,6,7,8,9,10,12,15],plaats:true,aan:[4]})},
+    {t:'De boxplot',p:'Een <b>boxplot</b> tekent de vijfgetallensamenvatting: minimum, Q1, mediaan, Q3 en maximum. De doos loopt van Q1 tot Q3.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),punten:[3,5,6,7,8,9,10,12,15],van:0,tot:16})},
+    {t:'Elk stuk is 25%',p:'Tussen twee strepen ligt steeds ongeveer <b>25%</b> van de waarnemingen. In de doos zit 50%. De <b>kwartielafstand</b> is Q3 − Q1 = 5,5; de <b>spreidingsbreedte</b> is max − min = 12.',sc:()=>dBoxplot({titel:'Boxplot',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
@@ -677,6 +731,8 @@ function renderUitleg(){
         <li>Je kunt het gemiddelde berekenen.</li>
         <li>Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.</li>
         <li>Je kunt de mediaan en de modus bepalen.</li>
+        <li>Je kunt kwartielen, de spreidingsbreedte en de kwartielafstand bepalen (havo/vwo leerjaar 3).</li>
+        <li>Je kunt een boxplot aflezen en een klassenindeling maken (havo/vwo leerjaar 3).</li>
       </ul></section>
     <section class="card uitleg"><h2>Op een rij</h2>
       <table><thead><tr><th>Diagram</th><th>Gebruik je voor</th></tr></thead><tbody>
