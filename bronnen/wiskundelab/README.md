@@ -31,4 +31,4 @@ const LAB={id:'pythagoraslab',titel:'Pythagoraslab',LEVELS,startBeeld,startCap,W
 - `scene(fase)` geeft het beeld; `fase` is het aantal afgeronde stappen. Verklap het antwoord niet voordat de stap klaar is.
 - Helpers uit de motor: `rnd`, `kies`, `hussel`, `nl`, `pt`, `r1`, `r2`, `ggd`, `toon`, `caption`, `schuif`, `vrijKop`, `leegBeeld`, `lees`, `bewaar` en `TK` (slepen).
 
-Voorstel (wacht op JT): neem `bouw.py --check` op in de workflow *Bron-outputcontrole*, zoals bij het Stoffenlab.
+De workflow *Bron-outputcontrole* draait `bouw.py --check` bij elke wijziging in deze map of in een gebouwd lab.
