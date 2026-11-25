@@ -1,0 +1,14 @@
+.r-top{fill:#dbe4fb;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.r-voor{fill:#b8c8f3;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.r-zij{fill:#93abea;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.r-vak{fill:#fff;stroke:var(--ink);stroke-width:2}
+.r-vak.vol{fill:#b8c8f3}
+.r-vlak{fill:rgba(29,79,216,.18);stroke:var(--vak,#1d4fd8);stroke-width:3;stroke-linejoin:round}
+.r-hulp{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 5}
+.r-hor{stroke:#b45309;stroke-width:2.5}
+.r-as{stroke:var(--ink);stroke-width:2}
+.r-hl{fill:none;stroke:var(--ink);stroke-width:2}
+.r-hl.dik{stroke-width:3}
+.r-txt{font-size:18px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.r-klein{font-size:15px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.r-pt{fill:var(--vak,#1d4fd8)}
