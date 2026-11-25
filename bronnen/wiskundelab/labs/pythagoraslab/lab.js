@@ -91,6 +91,19 @@ function vRuimte(){
         tip:`√(${ac2} + ${h}²)`,uit:`AG = √(${ac2} + ${h*h}) = √${ac2+h*h} ≈ ${rondaf(ag)}`}],
     res:`AG ≈ ${rondaf(ag)}`};
 }
+/* ---------- Over drie ribben (4 TL: 3.6, 8L) ---------- */
+function vDrieRibben(){
+  const l=rnd(3,10),b=rnd(2,8),h=rnd(2,9),P=kies([
+    {n:'AG',pad:[[0,1],[1,2],[2,6]],w:['AB','BC','CG']},{n:'BH',pad:[[1,2],[2,6],[6,7]],w:['BC','CG','GH']},
+    {n:'CE',pad:[[2,3],[3,7],[7,4]],w:['CD','DH','HE']},{n:'DF',pad:[[3,0],[0,4],[4,5]],w:['DA','AE','EF']}]);
+  const L={AB:l,CD:l,GH:l,EF:l,BC:b,DA:b,HE:b,CG:h,DH:h,AE:h},som=l*l+b*b+h*h,d=Math.sqrt(som),[i0]=P.pad[0],j0=P.pad[2][1];
+  return {tag:'over drie ribben',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en BF = ${h}.`,big:`Bereken ${P.n} door over drie ribben te gaan. Rond af op één decimaal.`,cap:['Over drie ribben',`Van ${P.n[0]} naar ${P.n[1]} ga je ${P.w.join(' → ')}. Tel de drie kwadraten op en neem de wortel.`],
+    scene:fa=>balk(l,b,h,fa,[`AB = ${l}`,`BC = ${b}`,`BF = ${h}`],{lijnen:P.pad.map(([i,j])=>[i,j,'p-diag']).concat(fa>=1?[[i0,j0,'p-diag2']]:[])}),
+    steps:[{t:'Som van de kwadraten',type:'getal',hint:`${P.w.map(r=>r+'²').join(' + ')}. Gebruik ${P.w.map(r=>`${r} = ${L[r]}`).join(', ')}.`,velden:[{l:`${P.n}²`,a:som}],diag:[[l+b+h,'Tel de kwadraten op, niet de lengtes.']],tip:P.w.map(r=>`${L[r]}²`).join(' + '),uit:`${P.n}² = ${P.w.map(r=>L[r]*L[r]).join(' + ')} = ${som}`},
+      {t:`Bereken ${P.n}`,type:'getal',hint:'Neem de wortel.',velden:[{l:P.n,a:d,tol:.051,toon:rondaf(d)}],diag:[[som,'Neem nog de wortel.',.051]],uit:`${P.n} = √${som} ≈ ${rondaf(d)}`}],
+    res:`${P.n} ≈ ${rondaf(d)}`};
+}
+
 const LEVELS=[
   {id:1,title:'De schuine zijde',ex:'tegenover de rechte hoek',desc:'Herken de schuine zijde en schrijf de stelling op.',maak:vHerkennen},
   {id:2,title:'Schuine zijde berekenen',ex:'c² = a² + b²',desc:'Kwadrateer, tel op en neem de wortel.',maak:vSchuin},
@@ -98,7 +111,8 @@ const LEVELS=[
   {id:4,title:'Is hij rechthoekig?',ex:'klopt a² + b² = c²?',desc:'Controleer met de stelling of een driehoek rechthoekig is.',maak:vRechthoekig},
   {id:5,title:'Toepassen',ex:'ladder, scherm, assenstelsel',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
   {id:6,title:'In de ruimte',ex:'eerst het grondvlak',desc:'Bereken de lichaamsdiagonaal van een balk.',maak:vRuimte},
-  {id:7,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHerkennen,vSchuin,vRechthoekszijde,vRechthoekig,vToepassen,vRuimte])()},
+  {id:8,title:'Over drie ribben',ex:'AG² = AB² + BC² + CG²',desc:'Bereken een lichaamsdiagonaal in één keer met drie ribben.',maak:vDrieRibben},
+  {id:7,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHerkennen,vSchuin,vRechthoekszijde,vRechthoekig,vToepassen,vRuimte,vDrieRibben])()},
 ];
 const startBeeld=()=>rechth(4,3,0,['A','B','C'],['BC = 4','AC = 3','AB = 5'],{kwadraten:['16','9','25']});
 
