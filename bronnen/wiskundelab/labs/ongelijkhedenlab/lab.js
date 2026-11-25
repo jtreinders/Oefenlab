@@ -96,11 +96,12 @@ function vBijzonder(){
 function nz(){return kies([-1,1])*rnd(1,6);}
 const LEVELS=[
   {id:1,title:'Lineaire ongelijkheden',ex:'delen door negatief: teken om',desc:'Los op zoals een vergelijking. Let op het omklappen.',maak:vLineair},
-  {id:2,title:'Intervalnotatie',ex:'−2 < x ≤ 5 is ⟨−2, 5]',desc:'Schrijf een oplossing als interval en lees een getallenlijn af.',maak:vInterval},
+  {id:2,niv:['havo', 'vwo'],title:'Intervalnotatie',ex:'−2 < x ≤ 5 is ⟨−2, 5]',desc:'Schrijf een oplossing als interval en lees een getallenlijn af.',maak:vInterval},
   {id:3,title:'Aflezen bij grafieken',ex:'f(x) > g(x): f boven g',desc:'Lees de oplossing af bij twee grafieken.',maak:vAflezen},
-  {id:4,title:'Kwadratische ongelijkheden',ex:'vergelijking → schets → aflezen',desc:'Los een kwadratische ongelijkheid op met een schets.',maak:vKwadratisch},
-  {id:5,title:'Bijzondere ongelijkheden',ex:'elke x · geen x · x ≠ p',desc:'Ongelijkheden zonder gewone grenzen en x² < c exact.',maak:vBijzonder},
-  {id:6,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vLineair,vInterval,vAflezen,vKwadratisch,vBijzonder])()},
+  {id:4,niv:['havo', 'vwo'],title:'Kwadratische ongelijkheden',ex:'vergelijking → schets → aflezen',desc:'Los een kwadratische ongelijkheid op met een schets.',maak:vKwadratisch},
+  {id:5,niv:['havo', 'vwo'],title:'Bijzondere ongelijkheden',ex:'elke x · geen x · x ≠ p',desc:'Ongelijkheden zonder gewone grenzen en x² < c exact.',maak:vBijzonder},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vLineair,vInterval,vAflezen,vKwadratisch,vBijzonder])()},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Ongelijkheden oplossen en aflezen bij grafieken door elkaar.',maak:()=>kies([vLineair,vAflezen])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:-5,x1:6,y0:-8,y1:8},titel:'x² − x − 6 < 0',f:[{f:x=>x*x-x-6}],band:[{van:-2,tot:3}],xinterval:[{van:-2,tot:3,openL:true,openR:true}],punten:[{x:-2,y:0,t:'−2',plaats:'onder',zonderStip:true},{x:3,y:0,t:'3',plaats:'onder',zonderStip:true}]});
 
@@ -157,7 +158,7 @@ const WALKS=[
     {t:'Altijd positief',p:'x² + 4 &gt; 0 geldt voor <b>elke x</b>, want x² is nooit negatief. x² + 4 &lt; 0 geldt voor <b>geen enkele x</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:14},f:[{f:x=>x*x+4}],band:[{}],xinterval:[{}]})},
     {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})}]},
 ];
-const LAB={id:'ongelijkhedenlab',titel:'Ongelijkhedenlab',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
+const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkhedenlab',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een ongelijkheid?','Een ongelijkheid is een uitspraak met <, >, ≤ of ≥, zoals 2x + 1 < 7. De oplossing is meestal een heel stuk van de getallenlijn, niet één getal.'],
   doelen:['Je kunt lineaire ongelijkheden oplossen.','Je kunt de intervalnotatie gebruiken.','Je kunt bij grafieken de oplossing van een ongelijkheid aflezen.','Je kunt kwadratische ongelijkheden oplossen.','Je kunt ongelijkheden oplossen waarvan elke x, geen enkele x of x ≠ p de oplossing is.','Je kunt x² < c en x² > c exact oplossen.'],

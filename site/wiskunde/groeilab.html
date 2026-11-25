@@ -63,6 +63,7 @@
     <p>Dit lab hoort bij exponentiële groei in de onderbouw (havo/vwo leerjaar 3): groeifactor en procentuele verandering, de formule N = b · g<sup>t</sup>, groeifactoren bij andere tijdseenheden en het verschil tussen lineaire en exponentiële groei in een tabel. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Afronden: groeifactoren op 3 of 4 decimalen zoals in de vraag staat, bedragen op 2 decimalen. Het lab rekent een antwoord goed als het binnen de afronding van de vraag ligt. Procentuele veranderingen oefenen leerlingen ook in het <a href="procentenlab/index.html">Procentenlab</a>.</p>
     <p>Periodieke verbanden en machtsfuncties volgen in een apart lab. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -376,10 +377,11 @@ function vWanneer(){
 const LEVELS=[
   {id:1,title:'Groeifactor en procent',ex:'+5% → × 1,05 · −20% → × 0,8',desc:'Van procent naar groeifactor en terug.',maak:vFactor},
   {id:2,title:'Formule opstellen',ex:'N = b · g^t',desc:'Stel de formule op en bereken N.',maak:vFormule},
-  {id:3,title:'Andere tijdseenheid',ex:'per week: g^7',desc:'Bereken de groeifactor per week, per jaar of per dag.',maak:vEenheid},
+  {id:3,niv:['havo', 'vwo'],title:'Andere tijdseenheid',ex:'per week: g^7',desc:'Bereken de groeifactor per week, per jaar of per dag.',maak:vEenheid},
   {id:4,title:'Lineair of exponentieel?',ex:'verschillen of quotiënten',desc:'Onderzoek een tabel en stel de formule op.',maak:vTabel},
   {id:5,title:'Wanneer?',ex:'voor het eerst meer dan …',desc:'Zoek met een tabel wanneer een grens wordt gehaald.',maak:vWanneer},
-  {id:6,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vFormule,vEenheid,vTabel,vWanneer])()},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vFormule,vEenheid,vTabel,vWanneer])()},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Groeifactor, formules, tabellen en grenzen door elkaar.',maak:()=>kies([vFactor,vFormule,vTabel,vWanneer])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:8,y0:0,y1:500,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.2**t},{f:t=>100+40*t,cls:'g-f2'}],letters:[{x:7.2,y:430,t:'× 1,2',kleur:'var(--green)'},{x:7.2,y:330,t:'+ 40',kleur:'#b45309'}],alt:'Exponentiële en lineaire groei'});
 
@@ -418,7 +420,7 @@ const WALKS=[
     {t:'Verschillen',p:'Tabel: 20, 26, 32, 38. Er komt steeds <b>6</b> bij. De verschillen zijn gelijk: <b>lineaire</b> groei. N = 20 + 6t.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:60,xnaam:'t',ynaam:'N'},f:[{f:t=>20+6*t,cls:'g-f2'}],punten:[0,1,2,3].map(t=>({x:t,y:20+6*t,t:String(20+6*t)}))})},
     {t:'Quotiënten',p:'Tabel: 20, 30, 45, 67,5. Steeds <b>× 1,5</b>. De quotiënten zijn gelijk: <b>exponentiële</b> groei. N = 20 · 1,5<sup>t</sup>.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>20*1.5**t}],punten:[0,1,2,3].map(t=>({x:t,y:20*1.5**t,t:nl(20*1.5**t)}))})}]},
 ];
-const LAB={id:'groeilab',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
+const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
   leerpadNoot:'Procentuele veranderingen oefen je ook in het <a href="procentenlab/index.html">Procentenlab</a>.',
   uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
   doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.'],

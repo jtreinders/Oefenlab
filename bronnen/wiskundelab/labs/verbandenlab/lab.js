@@ -66,10 +66,11 @@ function vVergelijking(){
 const LEVELS=[
   {id:1,title:'Periode en amplitude',ex:'periode · evenwichtsstand · amplitude',desc:'Lees de kenmerken af van een periodieke grafiek.',maak:vPeriodiek},
   {id:2,title:'Periodiek vooruit',ex:'t = 47, periode 5: rest 2',desc:'Gebruik de periode om ver vooruit te rekenen.',maak:vVooruit},
-  {id:3,title:'Vorm van machtsfuncties',ex:'even: dal · oneven: S',desc:'Herken de grafiek van y = axⁿ.',maak:vVorm},
-  {id:4,title:'Top of symmetriepunt',ex:'a(x − p)ⁿ + q → (p, q)',desc:'Bepaal het bijzondere punt van een verschoven machtsfunctie.',maak:vTop},
-  {id:5,title:'Hogeremachtsvergelijkingen',ex:'x⁴ = 81 → x = 3 of x = −3',desc:'Los xⁿ = c op, ook na eerst vrijmaken.',maak:vVergelijking},
-  {id:6,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vVorm,vTop,vVergelijking])()},
+  {id:3,niv:['havo', 'vwo'],title:'Vorm van machtsfuncties',ex:'even: dal · oneven: S',desc:'Herken de grafiek van y = axⁿ.',maak:vVorm},
+  {id:4,niv:['havo', 'vwo'],title:'Top of symmetriepunt',ex:'a(x − p)ⁿ + q → (p, q)',desc:'Bepaal het bijzondere punt van een verschoven machtsfunctie.',maak:vTop},
+  {id:5,niv:['havo', 'vwo'],title:'Hogeremachtsvergelijkingen',ex:'x⁴ = 81 → x = 3 of x = −3',desc:'Los xⁿ = c op, ook na eerst vrijmaken.',maak:vVergelijking},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vVorm,vTop,vVergelijking])()},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periode, amplitude en vooruit rekenen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand'}],alt:'Periodieke grafiek'});
 
@@ -116,7 +117,7 @@ const WALKS=[
     {t:'Oneven macht',p:'x³ = −64 heeft precies één oplossing: <b>x = −4</b>. Bij een oneven macht kan c ook negatief zijn.',sc:()=>grafiek({v:{x0:-5,x1:5,y0:-80,y1:80},f:[{f:x=>x**3},{f:()=>-64,cls:'g-f2'}],punten:[{x:-4,y:-64,t:'x = −4'}]})},
     {t:'Eerst vrijmaken',p:'2x⁵ + 3 = 67. Eerst x⁵ vrijmaken: 2x⁵ = 64, x⁵ = 32. Dan x = 32^(1/5) = <b>2</b>.',sc:()=>leegBeeld({x0:-3,x1:3,y0:-40,y1:40},'2x⁵ + 3 = 67')}]},
 ];
-const LAB={id:'verbandenlab',titel:'Verbandenlab',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,renderVrij,
+const LAB={id:'verbandenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Verbandenlab',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,renderVrij,
   leerpadNoot:'Lineaire en exponentiële groei oefen je in het <a href="groeilab.html">Groeilab</a>, parabolen in het <a href="parabolenlab.html">Parabolenlab</a>.',
   uitlegInfo:['Wat is een verband?','Een verband beschrijft hoe twee grootheden van elkaar afhangen, bijvoorbeeld met een formule, een tabel of een grafiek.'],
   doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.'],
