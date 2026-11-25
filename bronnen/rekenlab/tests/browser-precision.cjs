@@ -5,7 +5,7 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromium','webkit']}={}){
+module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromium','webkit'],afterEngine}={}){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,publicQuestion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {solve}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/bouwronde4h/tests/orakel.mjs')));
@@ -43,6 +43,7 @@ module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromi
    await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved()).session.results[0],first);
    await ctx.close();count++;
   }
+  if(afterEngine)await afterEngine({browser,base,engine});
  }finally{await browser.close();}}
  assert.deepEqual(failures,[]);console.log(`PASS meetprecisie runtime: ${count} gevallen, ${engines.join('/')}, alle tiers/vormen, 390/1280, herstel, velden, drie hints, verbeteringen en representaties.`);
 };

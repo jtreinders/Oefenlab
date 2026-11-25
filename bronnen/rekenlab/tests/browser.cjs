@@ -1,5 +1,5 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
-const {chromium,webkit}=require('playwright');
+const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
 const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
@@ -20,7 +20,8 @@ async function main(){
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  // Meetprecisie gebruikt eigen browsercontexten tijdens de schermproeven.
- const precision= require('./browser-precision.cjs')({base}).then(()=>({ok:true}),error=>({ok:false,error}));
+ const round4u=require('../integratie4u/browser.cjs');
+ const precision= require('./browser-precision.cjs')({base,afterEngine:round4u}).then(()=>({ok:true}),error=>({ok:false,error}));
  // Start 4J zodra de afzonderlijke browserproeven klaar zijn. De resterende
  // scherm- en leesproeven kunnen dan op hun eigen browsercontext afronden.
  arithmetic=Promise.all([precision,navigation])
@@ -208,21 +209,10 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- // De 4U-proef gebruikt eigen contexten. De WebKit-proef start na de
- // rekenmatrix, zodat de twee tests geen WebKit-processen tegelijk starten.
- const round4u=require('../integratie4u/browser.cjs');
- const round4uRun=(async()=>{
-  await round4u({browser,base,engine:'chromium'});
-  await arithmetic;
-  const webkitBrowser=await webkit.launch();
-  try { await round4u({browser:webkitBrowser,base,engine:'webkit'}); }
-  finally { await webkitBrowser.close(); }
- })().then(()=>null,error=>error);
- const [precisionResult,navigationError,arithmeticResult,round4uError]=await Promise.all([precision,navigation,arithmetic,round4uRun]);
+ const [precisionResult,navigationError,arithmeticResult]=await Promise.all([precision,navigation,arithmetic]);
  if(!precisionResult.ok)throw precisionResult.error;
  if(navigationError)throw navigationError;
  if(!arithmeticResult.ok)throw arithmeticResult.error;
- if(round4uError)throw round4uError;
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();await arithmetic;server?.kill();await navigation;});
