@@ -1,9 +1,9 @@
-/* Controle van de negen wiskundebanken van leerjaar 3 (#749, #752):
+/* Controle van de wiskundebanken met families (#749, #752, #758):
    unieke id's, geldige leerdoelen en RTTI, juiste antwoordindexen, eindige getallen,
    en per familie meerdere verschillende versies. Draai: node bronnen/toetslab/tests/wiskunde-banken.cjs */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden'];
+const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen'];
 let totaal = 0, fams = 0;
 for (const id of ids) {
   let b; vm.runInNewContext(fs.readFileSync(path.join(root, 'bronnen/toetslab/src/banken', id + '.vragen.js'), 'utf8'), {TOETSLAB:{add:x=>b=x}});
@@ -32,4 +32,4 @@ for (const id of ids) {
   assert(metVersies >= Object.keys(per).length - 1, id + ': te weinig families met versies');
   totaal += b.vragen.length; fams += Object.keys(per).length;
 }
-console.log(`PASS: 9 wiskundebanken, ${fams} families, ${totaal} vragen.`);
+console.log(`PASS: ${ids.length} wiskundebanken, ${fams} families, ${totaal} vragen.`);

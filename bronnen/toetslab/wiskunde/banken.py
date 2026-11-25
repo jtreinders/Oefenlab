@@ -137,12 +137,15 @@ def js_(x):
     if isinstance(x,str): return "'"+x.replace('\\','\\\\').replace("'","\\'")+"'"
     if isinstance(x,list): return '['+','.join(js_(i) for i in x)+']'
     return '{'+','.join(f'{k}:{js_(v)}' for k,v in x.items())+'}'
-def schrijf(B,varianten=None,kop='',check=False):
-    """varianten: {(bank-id, vraagnummer): [vraag-dict, ...]} extra versies van dezelfde familie."""
-    varianten=varianten or {}
+def schrijf(B,varianten=None,kop='',check=False,meta=None):
+    """varianten: {(bank-id, vraagnummer): [vraag-dict, ...]} extra versies van dezelfde familie.
+    meta: {bank-id: {pad, naam, oefen, jaren, niveaus, doelgroep}} voor banken die afwijken van de standaard."""
+    varianten=varianten or {}; meta=meta or {}
     out=[]
     for bid,titel,oms,lab,lds,vragen in B:
-        LAB=f"['../wiskunde/{lab}.html?tab=oefen','Oefen dit in het {lab[0].upper()+lab[1:-3]}lab']"
+        m=meta.get(bid,{})
+        pad=m.get('pad',f'../wiskunde/{lab}.html'); naam=m.get('naam',lab[0].upper()+lab[1:-3]+'lab'); oefen=m.get('oefen','?tab=oefen')
+        LAB=f"['{pad}{oefen}','Oefen dit in het {naam}']"
         ld=',\n'.join(f"  {{id:'{i}',t:{js_(t)},lab:L}}" for i,t,_ in lds)
         vs=[]
         for k,v in enumerate(vragen,1):
@@ -153,10 +156,10 @@ def schrijf(B,varianten=None,kop='',check=False):
             for j,w in enumerate(extra,2):
                 w=dict(w); w['id']=f'{fam}-{j}'; w['familie']=fam
                 vs.append('  '+js_(w))
-        js=("/* Vragenbank: "+titel+" (wiskunde, havo/vwo leerjaar 3)\n"
-            "   Eigen vragen bij het "+lab[0].upper()+lab[1:]+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
+        js=("/* Vragenbank: "+titel+" (wiskunde, "+m.get('doelgroep','havo/vwo leerjaar 3')+")\n"
+            "   Eigen vragen bij het "+m.get('naam',lab[0].upper()+lab[1:])+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
             +kop+"*/\n(function(){\nconst L="+LAB+";\nTOETSLAB.add({\n"
-            " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:[3], niveaus:['havo'],\n"
+            " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
             " omschrijving:"+json.dumps(oms,ensure_ascii=False)+",\n leerdoelen:[\n"+ld+"\n ],\n vragen:[\n"+',\n'.join(vs)+"\n ]\n});\n})();\n")
         doel=ROOT/'bronnen/toetslab/src/banken'/f'{bid}.vragen.js'
         if check:
