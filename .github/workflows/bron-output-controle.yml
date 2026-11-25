@@ -19,6 +19,8 @@ on:
       - 'site/natuurkunde/materialenlab.html'
       - 'bronnen/weerlab/**'
       - 'site/aardrijkskunde/weerlab/**'
+      - 'bronnen/wiskundelab/**'
+      - 'site/wiskunde/*lab.html'
       - '.github/workflows/bron-output-controle.yml'
   workflow_dispatch:
 concurrency:
@@ -65,3 +67,11 @@ jobs:
         run: python3 bronnen/weerlab/build.py --check
       - name: Tests van de controle
         run: python3 bronnen/weerlab/tests/build-check.py
+  wiskundelab:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bron en site vergelijken
+        run: python3 bronnen/wiskundelab/bouw.py --check
