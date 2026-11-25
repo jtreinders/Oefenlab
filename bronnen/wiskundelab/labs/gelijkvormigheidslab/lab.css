@@ -15,3 +15,5 @@
 .gv-celtxt{font-size:26px;font-weight:700;fill:var(--ink)}
 .gv-celtxt.x{fill:#b45309}
 .gv-pijl{stroke:var(--green);stroke-width:2;stroke-dasharray:6 5}
+.gv-lijn.verborgen{stroke-dasharray:6 6;stroke-width:1.5}
+.gv-lijn.deel{stroke:#b45309;stroke-width:5}
