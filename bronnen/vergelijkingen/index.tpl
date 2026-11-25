@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Vergelijkingen oplossen</h1><oefenlab-visie></oefenlab-visie><p>Kies eerst je niveau. Dan zie je alleen de onderdelen die bij jou horen. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Je voortgang wordt op dit apparaat bewaard.</p></header>
+  <header><h1>Vergelijkingen oplossen</h1><oefenlab-visie></oefenlab-visie><p>Kies eerst je niveau. Dan zie je alleen de onderdelen die bij jou horen. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Je voortgang wordt op dit apparaat bewaard.</p><p><a class="navbtn" href="../../leren/index.html?lab=vergelijkingen">Zo leer je dit</a></p></header>
   <section class="panel" aria-labelledby="nivh"><h2 id="nivh">Mijn niveau</h2>
     <div class="niv" id="niv" role="group" aria-label="Niveau">
       <button type="button" data-l="k" aria-pressed="false"><b>vmbo kader/TL</b><span>kader en theoretische leerweg</span></button>
