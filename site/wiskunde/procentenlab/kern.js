@@ -461,6 +461,48 @@ function g10(r) {
     kort: `staven: ${fmt(vb)} en ${fmt(va)}, as vanaf ${fmt(start)}` });
 }
 
+
+/* ---------- 13. Gegevens uit een artikel ---------- */
+function g13(r) {
+  if (r() < 0.5) {
+    const c = kies(r, [{ wat: 'het festival', wie: 'bezoekers', min: 20000, max: 60000 }, { wat: 'het zwembad', wie: 'bezoekers', min: 40000, max: 90000 }, { wat: 'de bibliotheek', wie: 'leden', min: 3000, max: 9000 }]);
+    const oud = 50 * int(r, c.min / 50, c.max / 50), p = een(r, 3, 24) * kies(r, [1, 1, -1]), nieuw = Math.round(oud * (1 + p / 100)), echt = (nieuw - oud) / oud * 100, jaar = kies(r, [2024, 2025]);
+    return Object.assign({ tag: 'artikel: verandering', ask: `Uit de krant: “In ${jaar} had ${c.wat} ${fmt(oud)} ${c.wie}. Een jaar later waren het er ${fmt(nieuw)}.”`, big: `Hoeveel procent is het aantal ${c.wie} ${nieuw > oud ? 'gestegen' : 'gedaald'}?`, answer: echt,
+      stap1: { titel: 'Zoek OUD en NIEUW', vraag: 'Welk getal is OUD (100%)?', hint: 'OUD is het getal van het eerste jaar.',
+        opties: schud(r, [{ t: fmt(oud), ok: true }, { t: fmt(nieuw), fb: 'Dat is het getal van later: NIEUW.' }, { t: fmt(Math.abs(nieuw - oud)), fb: 'Dat is het verschil, niet het begin.' }]) },
+      hint2: `(${fmt(nieuw)} − ${fmt(oud)}) : ${fmt(oud)} × 100%`,
+      fouten: [{ v: (nieuw - oud) / nieuw * 100, msg: 'Je deelt door NIEUW. Deel door OUD: het getal van het eerste jaar.' }, { v: (nieuw - oud) / oud, msg: 'Vermenigvuldig nog met 100. Dan heb je procenten.' }, { v: nieuw - oud, msg: 'Dat is het verschil in aantallen. Reken het om naar procenten.' }],
+      uit: `(${fmt(nieuw)} − ${fmt(oud)}) : ${fmt(oud)} × 100% ≈ ${fmt(echt, 1)}%`, kort: `artikel: ${fmt(oud)} → ${fmt(nieuw)}`,
+      beeld: strook([{ naam: String(jaar), waarde: oud, tekst: fmt(oud) }, { naam: String(jaar + 1), waarde: nieuw, tekst: fmt(nieuw) }], { noot: 'OUD is 100%' }),
+      beeldNa: strook([{ naam: String(jaar), waarde: oud, tekst: fmt(oud) }, { naam: String(jaar + 1), waarde: nieuw, tekst: fmt(nieuw) }], { noot: `verandering ${fmt(echt, 1)}%` }) }, PCT);
+  }
+  const tot = 25 * int(r, 30, 80), a = 5 * int(r, Math.ceil(tot / 20), Math.floor(tot / 10)), b = 5 * int(r, Math.ceil(tot / 25), Math.floor(tot / 12)), rest = tot - a - b, echt = rest / tot * 100;
+  return Object.assign({ tag: 'artikel: de rest', ask: `Uit de schoolkrant: “Onze school heeft ${fmt(tot)} leerlingen. ${fmt(a)} leerlingen komen op de fiets en ${fmt(b)} met de bus. De rest komt lopend.”`, big: 'Hoeveel procent van de leerlingen komt lopend?', answer: echt,
+    stap1: { titel: 'Wat reken je eerst uit?', vraag: 'Het aantal lopers staat niet in het artikel. Hoe vind je het?', hint: 'De rest is alles min de fietsers en de busleerlingen.',
+      opties: schud(r, [{ t: `${fmt(tot)} − ${fmt(a)} − ${fmt(b)}`, ok: true }, { t: `${fmt(a)} − ${fmt(b)}`, fb: 'Dat is het verschil tussen fiets en bus. Begin bij alle leerlingen.' }, { t: `${fmt(a)} + ${fmt(b)}`, fb: 'Dat zijn de leerlingen die níet lopen.' }]) },
+    hint2: `${fmt(rest)} : ${fmt(tot)} × 100%`,
+    fouten: [{ v: (a + b) / tot * 100, msg: 'Dat is het percentage dat níet loopt. Reken met de rest.' }, { v: rest / tot, msg: 'Vermenigvuldig nog met 100. Dan heb je procenten.' }, { v: rest, msg: 'Dat is het aantal lopers. Reken het om naar procenten.' }],
+    uit: `${fmt(tot)} − ${fmt(a)} − ${fmt(b)} = ${fmt(rest)}; ${fmt(rest)} : ${fmt(tot)} × 100% ≈ ${fmt(echt, 1)}%`, kort: `artikel: ${fmt(rest)} van ${fmt(tot)}`,
+    beeld: strook([{ naam: 'alle leerlingen', waarde: tot, tekst: fmt(tot) }, { naam: 'fiets', waarde: a, tekst: fmt(a) }, { naam: 'bus', waarde: b, tekst: fmt(b) }, { naam: 'lopend', waarde: null, tekst: '?' }]),
+    beeldNa: strook([{ naam: 'alle leerlingen', waarde: tot, tekst: fmt(tot) }, { naam: 'fiets', waarde: a, tekst: fmt(a) }, { naam: 'bus', waarde: b, tekst: fmt(b) }, { naam: 'lopend', waarde: rest, tekst: fmt(rest) }]) }, PCT);
+}
+
+/* ---------- 14. Misleidende gegevens: absoluut of relatief ---------- */
+function g14(r) {
+  const c = kies(r, [{ A: 'school A', B: 'school B', wie: 'leerlingen', wat: 'zakten voor het examen', kop: 'gezakt' }, { A: 'Groningen', B: 'Zwolle', wie: 'inwoners', wat: 'fietsen dagelijks naar hun werk', kop: 'fietsers' }, { A: 'supermarkt A', B: 'supermarkt B', wie: 'klanten', wat: 'gaven een klacht', kop: 'klachten' }]);
+  let ta, na, tb, nb;
+  do { ta = 50 * int(r, 6, 20); tb = 50 * int(r, 2, 6); na = int(r, 4, 25) * ta / 100; nb = int(r, 4, 30) * tb / 100; } while (!(na > nb && na / ta < nb / tb) || !Number.isInteger(na) || !Number.isInteger(nb));
+  const echt = nb / tb * 100;
+  return Object.assign({ tag: 'absoluut of relatief', ask: `Van de ${fmt(ta)} ${c.wie} van ${c.A} ${c.wat}: ${fmt(na)}. Van de ${fmt(tb)} ${c.wie} van ${c.B}: ${fmt(nb)}. Een krant kopt: “${c.A} heeft de meeste ${c.kop}.”`, big: `Hoeveel procent van de ${c.wie} van ${c.B} ${c.wat}?`, answer: echt,
+    stap1: { titel: 'Absoluut of relatief?', vraag: `Waar is het aandeel ${c.kop} (in procent) het grootst?`, hint: 'Vergelijk niet de aantallen, maar het deel van het totaal.',
+      opties: schud(r, [{ t: c.B, ok: true }, { t: c.A, fb: `${c.A} heeft absoluut meer, maar ook veel meer ${c.wie}. Reken de percentages uit.` }, { t: 'even groot', fb: 'Reken beide percentages uit en vergelijk ze.' }]) },
+    hint2: `${fmt(nb)} : ${fmt(tb)} × 100%`,
+    fouten: [{ v: na / ta * 100, msg: `Dat is het percentage van ${c.A}. De vraag gaat over ${c.B}.` }, { v: nb / ta * 100, msg: `Deel door het aantal ${c.wie} van ${c.B}.` }, { v: nb / tb, msg: 'Vermenigvuldig nog met 100. Dan heb je procenten.' }],
+    uit: `${c.B}: ${fmt(nb)} : ${fmt(tb)} × 100% = ${fmt(echt, 1)}%. ${c.A}: ${fmt(na / ta * 100, 1)}%. De kop is misleidend: absoluut meer, relatief minder`, kort: `${fmt(na)}/${fmt(ta)} tegen ${fmt(nb)}/${fmt(tb)}`,
+    beeld: { type: 'staaf', titel: `Aantal ${c.kop}`, staven: [{ naam: c.A, waarde: na }, { naam: c.B, waarde: nb }], start: 0 },
+    beeldNa: { type: 'staaf', titel: `Aantal ${c.kop}`, staven: [{ naam: c.A, waarde: na }, { naam: c.B, waarde: nb }], start: 0, toonNul: true } }, PCT);
+}
+
 /* ---------- leerpad ---------- */
 const LEVELS = [
   { id: 1, groep: 'Voorkennis', title: 'Deel en geheel', desc: 'Reken een deel uit met een percentage. Of reken uit hoeveel procent een deel is.', ex: '35% van 240 = 0,35 × 240', maak: g1 },
@@ -474,6 +516,8 @@ const LEVELS = [
   { id: 8, title: 'Procent of procentpunt', desc: 'Een percentage verandert. Hoeveel procentpunt is dat? En hoeveel procent?', ex: 'van 20% naar 25% = 5 procentpunt', maak: g8 },
   { id: 9, groep: 'Tabellen en diagrammen', title: 'Interpoleren en extrapoleren', desc: 'Schat een waarde die niet in de tabel staat.', ex: 'tussen twee jaren, of erbuiten', maak: g9 },
   { id: 10, title: 'Misleidende diagrammen', desc: 'Een diagram kan een verschil groter laten lijken. Reken het echte verschil uit.', ex: 'begint de as bij 0?', maak: g10 },
+  { id: 13, title: 'Gegevens uit een artikel', desc: 'Haal de getallen uit een kort artikel en reken met procenten.', ex: 'OUD, NIEUW of de rest', maak: g13 },
+  { id: 14, title: 'Misleidende gegevens', desc: 'Meer in aantal is niet altijd meer in procent. Vergelijk relatief.', ex: 'absoluut of relatief?', maak: g14 },
   { id: 11, groep: 'Herhalen', title: 'Alles door elkaar', desc: 'Alle onderdelen door elkaar. Bepaal zelf welke aanpak past.', ex: 'gemengd', maak: null }
 ];
 function maak(id, r) {
