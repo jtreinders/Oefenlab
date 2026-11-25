@@ -138,5 +138,17 @@ window.LEREN_LABS = [
     banken: [{ bank: 'groei', ld: ['factor', 'formule', 'eenheid', 'tabel', 'wanneer'] }] },
 
   { id: 'verbandenlab', titel: 'Verbandenlab', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
-    banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] }
+    banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] },
+
+  { id: 'statistieklab', titel: 'Statistieklab', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
+    banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
+
+  { id: 'procentenlab', titel: 'Procentenlab', vak: 'wiskunde', bestand: '../wiskunde/procentenlab/index.html',
+    banken: [{ bank: 'procenten', ld: ['deel', 'verandering', 'factor', 'oud', 'totaal', 'punt', 'inter', 'misleid', 'artikel'] }] },
+
+  { id: 'kanslab', titel: 'Kanslab', vak: 'wiskunde', bestand: '../wiskunde/kanslab/index.html',
+    banken: [{ bank: 'kans', ld: ['kans', 'relfreq', 'twee', 'rooster', 'telregel'] }] },
+
+  { id: 'kwadratische-vergelijkingen', titel: 'Kwadratische vergelijkingen', vak: 'wiskunde', bestand: '../wiskunde/kwadratische-vergelijkingen/index.html',
+    banken: [{ bank: 'kwadratische-vergelijkingen', ld: ['factoren', 'kwadraat', 'abc', 'discr', 'methode', 'grafiek', 'context'] }] }
 ];

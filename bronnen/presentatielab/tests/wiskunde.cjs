@@ -1,9 +1,9 @@
-/* Contractcontrole van de negen wiskundepresentaties van leerjaar 3 (#751, #753):
+/* Contractcontrole van de wiskundepresentaties met een Toetslab-bank (#751, #753, #758):
    zelfde leerdoelen als de Toetslab-bank, elk leerdoel dia's en toetsvragen,
    grafiekpunten binnen het assenstelsel, registratie en lokale links. */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden'];
+const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen'];
 const index = fs.readFileSync(path.join(root, 'site/presentatielab/index.html'), 'utf8');
 let n = 0;
 for (const id of ids) {
@@ -28,11 +28,11 @@ for (const id of ids) {
     }
     if (d.figuur) assert(d.figuur.alt && d.figuur.viewBox && d.figuur.svg, id + ': figuur');
   }
-  for (const url of [...p.leerdoelen.map(l=>l.lab[0]), ...p.dias.flatMap(d=>d.lab?[d.lab[0]]:[])]) {
+  for (const url of [...p.leerdoelen.filter(l=>l.lab).map(l=>l.lab[0]), ...p.dias.flatMap(d=>d.lab?[d.lab[0]]:[])]) {
     const u = new URL(url, 'http://local/presentatielab/index.html');
     assert.equal(u.origin, 'http://local'); assert(fs.existsSync(path.join(root, 'site', u.pathname)), url);
   }
   assert(index.includes(`dias/${id}.dias.js`), id + ': niet geregistreerd');
   n += p.dias.length;
 }
-console.log(`PASS: 9 wiskundepresentaties (${n} eigen dia's): leerdoelen, dekking, grafieken, registratie en paden.`);
+console.log(`PASS: ${ids.length} wiskundepresentaties (${n} eigen dia's): leerdoelen, dekking, grafieken, registratie en paden.`);

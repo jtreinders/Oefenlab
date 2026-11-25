@@ -595,11 +595,51 @@ def maak(seed=752):
     return var
 
 KOP = '   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).\n   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.\n'
+def maak_extra(seed=757):
+    """De vier extra banken: per familie 1 basisvraag + N_EXTRA versies, allemaal uit de generator."""
+    from extra_banken import EXTRA
+    R = random.Random(seed); BB, var, meta = [], {}, {}
+    for b in EXTRA:
+        vragen = []
+        for k, g in enumerate(b['fams'], 1):
+            gezien, lijst = set(), []
+            for poging in range(300):
+                v = controleer(g(R), f"{b['bid']}{k}")
+                if v is None: continue
+                sl = v['q'] + repr(v.get('opts')) + repr(v.get('rij'))
+                if sl in gezien: continue
+                gezien.add(sl); lijst.append(v)
+                if len(lijst) == N_EXTRA + 1: break
+            if len(lijst) < 3: raise SystemExit(f"{b['bid']}{k}: te weinig versies")
+            vragen.append(lijst[0]); var[(b['bid'], k)] = lijst[1:]
+        BB.append((b['bid'], b['titel'], b['oms'], b['bid'], [(i, t, None) for i, t in b['lds']], vragen))
+        meta[b['bid']] = {k: b[k] for k in ('pad', 'naam', 'oefen', 'jaren', 'niveaus', 'doelgroep')}
+        ids = {i for i, _ in b['lds']}
+        for i in ids:
+            if not any(v['ld'] == i for v in vragen): raise SystemExit(f"{b['bid']}: geen vraag voor leerdoel {i}")
+        for v in vragen:
+            if v['ld'] not in ids: raise SystemExit(f"{b['bid']}: onbekend leerdoel {v['ld']}")
+    return BB, var, meta
+
+def controleer(v, naam):
+    """Zelfde controles als in maak(); None = versie overslaan."""
+    if v['type'] == 'mc' and len(set(v['opts'])) != len(v['opts']): return None
+    if v['type'] == 'getal':
+        if not math.isfinite(v['a']): raise SystemExit(f'{naam} geen getal')
+        if v.get('fouten'):
+            v['fouten'] = [f for f in v['fouten'] if abs(f[0]-v['a']) > 2*v.get('tol', .05)]
+            if not v['fouten']: del v['fouten']
+    elif v.get('fouten') is None: v.pop('fouten', None)
+    for t in ['q', 'uitleg'] + (v.get('opts') or []):
+        if any(x in t for x in ('nan', 'inf', '+ −', '− −', 'None', '+ 0', '1x')): raise SystemExit(f'{naam} tekst: {t}')
+    return v
+
 if __name__ == '__main__':
     var = maak()
+    BB, var2, meta = maak_extra(); var.update(var2)
     if '--check' in sys.argv:
-        fout = schrijf(B, var, kop=KOP, check=True)
+        fout = schrijf(B + BB, var, kop=KOP, check=True, meta=meta)
         for f in fout: print('AFWIJKEND:', f[1])
         print('Wiskundebanken: ' + ('gelijk aan de bron.' if not fout else 'draai bronnen/toetslab/wiskunde/varianten.py'))
         raise SystemExit(1 if fout else 0)
-    schrijf(B, var, kop=KOP)
+    schrijf(B + BB, var, kop=KOP, meta=meta)
