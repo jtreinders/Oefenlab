@@ -12813,7 +12813,7 @@
           "tests": [
             "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "Horizontale en verticale eenheden worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken."
+          "boundary": "Horizontale en verticale stapgroottes worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken."
         }
       ],
       "missing": null,

@@ -82,7 +82,7 @@ const round4t={
  'rk.v.006': ['a','Breukstrook met gelijke delen voor losse en doorlopende hoeveelheden','Eén deel, gewenste deelhoeveelheid en eenheid','Eenheidsbreuk en meerdere delen worden in discrete en continue contexten gevraagd.'],
  'rk.m.018': ['b','3D-projectie, dwarsdoorsnede en twee blokmodellen','Doorsnede, inhoud, voorwaarde of twee deelinhouden en bewerking','Doorsnede maal loodrechte lengte, met aparte bewijsvelden voor formulevoorwaarde, optellen en aftrekken.'],
  'rk.m.031': ['b','Bouwplan, voorbeeldprojecties en gemarkeerde kijkkolom','Aanzicht of eerste zichtbare rij en verborgen blokjes','Voor-, zij- en bovenaanzicht en de aangeduide kijklijn hebben afzonderlijk bewijs.'],
- 'rk.b.005': ['b','Assenstelsel dat reageert op een gekozen schaal','Asstappen, bereik, puntwaarden en schaalkeuze','Horizontale en verticale eenheden worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken.'],
+ 'rk.b.005': ['b','Assenstelsel dat reageert op een gekozen schaal','Asstappen, bereik, puntwaarden en schaalkeuze','Horizontale en verticale stapgroottes worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken.'],
  'rk.b.031': ['b','Uitkomstenlijst en tabel van twee worpen','Gunstige en alle uitkomsten, exacte breuk en verantwoording','Gelijke kansen per uitkomst, met een eerlijke dobbelsteen of een gelijkkansig kaartmodel.'],
 };
 const round4s={
