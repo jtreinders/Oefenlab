@@ -90,6 +90,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    const tab=async name=>{await pg.locator(`[data-tab="${name}"]`).tap();assert.equal(await pg.locator(`[data-tab="${name}"]`).getAttribute('aria-selected'),'true');assert.equal(await pg.locator('.spel-nav').getByRole('link',{name:'Rekenen, huidige spelomgeving',exact:true}).getAttribute('aria-current'),'page');};
    const ready=async()=>{await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled&&!!localStorage.getItem('rekenlab_v1'));};
    await ready();
+   assert.equal((await pg.locator('#skill-count').innerText()).trim(),`Deze proef bevat ${Object.keys(skills).length} vaardigheden.`);
    for(const mod of ['A','B','C','G','D','V','M','all']){await pg.locator('#module').selectOption(mod);assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>mod==='all'||s.module===mod).length);}
    for(const mode of ['lesson','support','adaptive'])await pg.locator('#mode').selectOption(mode);
    await pg.locator('#module').selectOption('A');
