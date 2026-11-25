@@ -1,6 +1,6 @@
 /* Presentatie Statistiek (wiskunde).
    De leerdoelen en de uitleg volgen het Statistieklab (wiskunde/statistieklab.html).
-   Er is nog geen vragenbank in het Toetslab; daarom staat er geen toets-link bij.
+   De leerdoelen zijn dezelfde als in het Toetslab (toetslab/banken/statistiek.vragen.js).
    Procenten staan in het Procentenlab. Uitleg over de opbouw: LEESMIJ.txt. */
 (function () {
 var LAB = '../wiskunde/statistieklab.html';
@@ -92,8 +92,8 @@ var F = {
 };
 
 PRESENTATIELAB.add({
-  id: 'statistiek', vak: 'wiskunde', titel: 'Statistiek', jaren: [2],
-  omschrijving: 'Diagrammen aflezen en tekenen (staaf, histogram, steelblad, lijn, cirkel), gemiddelde, gewogen gemiddelde, mediaan en modus. Met diagrammen die je op het bord kunt veranderen.',
+  id: 'statistiek', vak: 'wiskunde', titel: 'Statistiek', jaren: [2, 3], toets: 'statistiek',
+  omschrijving: 'Diagrammen aflezen en tekenen (staaf, histogram, steelblad, lijn, cirkel), gemiddelde, gewogen gemiddelde, mediaan en modus, kwartielen, boxplot en klassen. Met diagrammen die je op het bord kunt veranderen.',
   leerdoelen: [
     { id: 'aflezen',   t: 'Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.', lab: [LAB + '?tab=oefen', 'Oefen in: Statistieklab'] },
     { id: 'staaf',     t: 'Je kunt een staafdiagram tekenen.' },
@@ -103,7 +103,10 @@ PRESENTATIELAB.add({
     { id: 'cirkel',    t: 'Je kunt een cirkeldiagram tekenen.' },
     { id: 'gemiddelde', t: 'Je kunt het gemiddelde berekenen.' },
     { id: 'gewogen',   t: 'Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.' },
-    { id: 'medmod',    t: 'Je kunt de mediaan en de modus bepalen.' }
+    { id: 'medmod',    t: 'Je kunt de mediaan en de modus bepalen.' },
+    { id: 'kwartiel',  t: 'Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.' },
+    { id: 'boxplot',   t: 'Je kunt een boxplot aflezen.' },
+    { id: 'klassen',   t: 'Je kunt werken met een klassenindeling.' }
   ],
   dias: [
     /* ---------- aflezen ---------- */
@@ -195,6 +198,31 @@ PRESENTATIELAB.add({
       figuur: F.medEven },
     { ld: 'medmod', titel: 'Bereken',
       vraag: ['Bepaal de mediaan en de modus van 7, 3, 9, 7, 5, 8, 7, 4.', 'Op volgorde: 3, 4, 5, 7, 7, 7, 8, 9. Mediaan: (7 + 7) : 2 = 7. Modus: 7.'],
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistieklab'] },
+
+    /* ---------- kwartielen ---------- */
+    { ld: 'kwartiel', titel: 'Kwartielen', stap: true,
+      tekst: 'Waarnemingen op volgorde: 12, 18, 24, 27, 31, 35, 40, 44, 57.',
+      punten: ['De mediaan is het middelste getal: <b>31</b>.', 'Q1 is de mediaan van de onderste helft (12, 18, 24, 27): (18 + 24) : 2 = <b>21</b>.', 'Q3 is de mediaan van de bovenste helft (35, 40, 44, 57): (40 + 44) : 2 = <b>42</b>.'],
+      regel: 'Bij een oneven aantal doet de mediaan zelf niet mee in de helften.' },
+    { ld: 'kwartiel', titel: 'Spreiding',
+      punten: ['<b>Spreidingsbreedte</b> = grootste − kleinste = 57 − 12 = 45.', '<b>Kwartielafstand</b> = Q3 − Q1 = 42 − 21 = 21.', 'De kwartielafstand let niet op uitschieters. Daarom is hij vaak eerlijker.'],
+      vraag: ['Bepaal Q1, Q3 en de kwartielafstand van 5, 8, 9, 12, 14, 15, 20.', 'Mediaan 12. Onderste helft 5, 8, 9: Q1 = 8. Bovenste helft 14, 15, 20: Q3 = 15. Kwartielafstand 7.'] },
+
+    /* ---------- boxplot ---------- */
+    { ld: 'boxplot', titel: 'De boxplot', stap: true,
+      punten: ['Een boxplot tekent de vijfgetallensamenvatting: minimum, Q1, mediaan, Q3 en maximum.', 'In de doos (van Q1 tot Q3) ligt de middelste helft van de waarnemingen.', 'Elke snorhaar en elk deel van de doos bevat ongeveer een kwart.'],
+      figuur: { viewBox: '0 0 540 200', svg: '<line class="lijn" x1="40.0" y1="150" x2="40.0" y2="158"/><text class="klein" x="40.0" y="180" text-anchor="middle">0</text><line class="lijn" x1="116.7" y1="150" x2="116.7" y2="158"/><text class="klein" x="116.7" y="180" text-anchor="middle">10</text><line class="lijn" x1="193.3" y1="150" x2="193.3" y2="158"/><text class="klein" x="193.3" y="180" text-anchor="middle">20</text><line class="lijn" x1="270.0" y1="150" x2="270.0" y2="158"/><text class="klein" x="270.0" y="180" text-anchor="middle">30</text><line class="lijn" x1="346.7" y1="150" x2="346.7" y2="158"/><text class="klein" x="346.7" y="180" text-anchor="middle">40</text><line class="lijn" x1="423.3" y1="150" x2="423.3" y2="158"/><text class="klein" x="423.3" y="180" text-anchor="middle">50</text><line class="lijn" x1="500.0" y1="150" x2="500.0" y2="158"/><text class="klein" x="500.0" y="180" text-anchor="middle">60</text><line class="lijn" x1="40" y1="150" x2="500" y2="150"/><line class="dik" x1="132.0" y1="80" x2="224.0" y2="80"/><line class="dik" x1="346.7" y1="80" x2="477.0" y2="80"/><rect class="vlak" x="224.0" y="50" width="122.7" height="60"/><line class="dik" x1="277.7" y1="50" x2="277.7" y2="110"/><line class="lijn" x1="132.0" y1="68" x2="132.0" y2="92"/><line class="lijn" x1="477.0" y1="68" x2="477.0" y2="92"/><text class="klein" x="132.0" y="36" text-anchor="middle">min</text><text class="klein" x="224.0" y="36" text-anchor="middle">Q1</text><text class="klein" x="277.7" y="36" text-anchor="middle">mediaan</text><text class="klein" x="346.7" y="36" text-anchor="middle">Q3</text><text class="klein" x="477.0" y="36" text-anchor="middle">max</text>', alt: 'Boxplot op een getallenlijn van 0 tot 60: minimum 12, Q1 24, mediaan 31, Q3 40, maximum 57.' } },
+    { ld: 'boxplot', titel: 'Aflezen',
+      vraag: ['Lees uit de boxplot de kwartielafstand en de spreidingsbreedte af. Hoeveel procent ligt boven 40?', 'Kwartielafstand 40 − 24 = 16. Spreidingsbreedte 57 − 12 = 45. Boven Q3 = 40 ligt ongeveer 25%.'],
+      figuur: { viewBox: '0 0 540 200', svg: '<line class="lijn" x1="40.0" y1="150" x2="40.0" y2="158"/><text class="klein" x="40.0" y="180" text-anchor="middle">0</text><line class="lijn" x1="116.7" y1="150" x2="116.7" y2="158"/><text class="klein" x="116.7" y="180" text-anchor="middle">10</text><line class="lijn" x1="193.3" y1="150" x2="193.3" y2="158"/><text class="klein" x="193.3" y="180" text-anchor="middle">20</text><line class="lijn" x1="270.0" y1="150" x2="270.0" y2="158"/><text class="klein" x="270.0" y="180" text-anchor="middle">30</text><line class="lijn" x1="346.7" y1="150" x2="346.7" y2="158"/><text class="klein" x="346.7" y="180" text-anchor="middle">40</text><line class="lijn" x1="423.3" y1="150" x2="423.3" y2="158"/><text class="klein" x="423.3" y="180" text-anchor="middle">50</text><line class="lijn" x1="500.0" y1="150" x2="500.0" y2="158"/><text class="klein" x="500.0" y="180" text-anchor="middle">60</text><line class="lijn" x1="40" y1="150" x2="500" y2="150"/><line class="dik" x1="132.0" y1="80" x2="224.0" y2="80"/><line class="dik" x1="346.7" y1="80" x2="477.0" y2="80"/><rect class="vlak" x="224.0" y="50" width="122.7" height="60"/><line class="dik" x1="277.7" y1="50" x2="277.7" y2="110"/><line class="lijn" x1="132.0" y1="68" x2="132.0" y2="92"/><line class="lijn" x1="477.0" y1="68" x2="477.0" y2="92"/><text class="klein" x="132.0" y="36" text-anchor="middle">min</text><text class="klein" x="224.0" y="36" text-anchor="middle">Q1</text><text class="klein" x="277.7" y="36" text-anchor="middle">mediaan</text><text class="klein" x="346.7" y="36" text-anchor="middle">Q3</text><text class="klein" x="477.0" y="36" text-anchor="middle">max</text>', alt: 'Boxplot op een getallenlijn van 0 tot 60: minimum 12, Q1 24, mediaan 31, Q3 40, maximum 57.' } },
+
+    /* ---------- klassen ---------- */
+    { ld: 'klassen', titel: 'Klassenindeling', stap: true,
+      tabel: { kop: ['lengte (cm)', 'frequentie', 'klassenmidden'], rijen: [['150 – < 160', 4, 155], ['160 – < 170', 11, 165], ['170 – < 180', 9, 175], ['180 – < 190', 3, 185]] },
+      punten: ['Alle klassen zijn even breed: 10 cm.', '160 – < 170 betekent: van 160 tot 170, maar 170 zelf hoort bij de volgende klasse.', 'Het <b>klassenmidden</b> is het midden van een klasse: (160 + 170) : 2 = 165.'] },
+    { ld: 'klassen', titel: 'Bereken',
+      vraag: ['Schat met de klassenmiddens de gemiddelde lengte uit de tabel.', '(4 × 155 + 11 × 165 + 9 × 175 + 3 × 185) : 27 = 4565 : 27 ≈ 169,1 cm.'],
       lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistieklab'] }
   ]
 });

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lijnenlab</title>
+<meta name="description" content="Werk met lineaire functies: functiewaarden, de formule van een lijn opstellen, snijpunten berekenen, px + qy = r omzetten en stelsels van twee vergelijkingen oplossen.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/lijnenlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Lijnenlab <small>lineaire functies en stelsels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=lijnenlab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De grafiek">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De grafiek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij lineaire problemen in de onderbouw (havo/vwo leerjaar 3): het functievoorschrift f(x) = ax + b, de formule van een lijn opstellen, snijpunten met de assen en van twee grafieken, vergelijkingen met twee variabelen (px + qy = r) en stelsels van twee vergelijkingen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Antwoorden mogen als kommagetal of als breuk (bijv. 3/2). Een stelsel lossen leerlingen op met gelijkstellen, substitueren of optellen/aftrekken; het lab controleert alleen de oplossing en laat in de grafiek zien dat dit het snijpunt is. Lineaire vergelijkingen zelf oefenen leerlingen in <a href="vergelijkingen/index.html">Vergelijkingen</a>.</p>
+    <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='lijnenlab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Lijnenlab ---------- */
+/* Lijnenlab: lineaire functies, formules van lijnen, snijpunten, px + qy = r en stelsels. */
+const G=OefenGrafiek,grafiek=G.grafiek,venster=G.venster;
+const lin=(a,b,naam='y')=>{const d=[];if(a)d.push([a<0,(Math.abs(a)===1?'':nl(Math.abs(a)))+'x']);if(b||!a)d.push([b<0,nl(Math.abs(b))]);return `${naam} = `+d.map(([n,t],i)=>i===0?(n?'−':'')+t:(n?' − ':' + ')+t).join('');};
+const pqr=(p,q,r)=>{const d=[];if(p)d.push([p<0,(Math.abs(p)===1?'':nl(Math.abs(p)))+'x']);if(q)d.push([q<0,(Math.abs(q)===1?'':nl(Math.abs(q)))+'y']);return d.map(([n,t],i)=>i===0?(n?'−':'')+t:(n?' − ':' + ')+t).join('')+' = '+nl(r);};
+const nzi=(m=6)=>kies([-1,1])*rnd(1,m);
+const A_LIJN=[1,-1,2,-2,3,-3,0.5,-0.5,1.5];
+
+function vFunctiewaarde(){
+  const a=kies([2,-2,3,-3,4,-4,5,-1]),b=rnd(-9,9),x=nzi(5),y=a*x+b,F=lin(a,b,'f(x)'),v=venster([[x,y],[0,b]]);
+  return {tag:'functiewaarde',ask:`Gegeven is ${F}.`,big:`Bereken f(${nl(x)}).`,cap:[F,'Vul de x in en reken uit.'],
+    scene:fa=>fa>=1?grafiek({v,titel:F,f:[{f:t=>a*t+b}],punten:[{x,y,t:pt(x,y)}]}):leegBeeld(v,F),
+    steps:[{t:`Bereken f(${nl(x)})`,type:'getal',hint:`Vervang x door ${nl(x)}: ${nl(a)} · ${nl(x)} ${b<0?'−':'+'} ${nl(Math.abs(b))}.`,velden:[{l:`f(${nl(x)})`,a:y}],diag:[[-a*x+b,'Let op het teken: min keer min is plus.'],[a+x+b,'Je hebt opgeteld. ax betekent a keer x.']].filter(d=>d[0]!==y),tip:`${nl(a)} × ${nl(x)} ${b<0?'−':'+'} ${nl(Math.abs(b))}`,uit:`f(${nl(x)}) = ${nl(y)}`}],
+    res:`${F}: f(${nl(x)}) = ${nl(y)}`};
+}
+function vOpstellen(){
+  const a=kies(A_LIJN),b=rnd(-6,6);let x1=rnd(-6,2);if(a%1)x1=2*Math.round(x1/2);const x2=x1+(a%1?kies([2,4]):rnd(1,4)),y1=a*x1+b,y2=a*x2+b,F=lin(a,b),v=venster([[x1,y1],[x2,y2],[0,b]]);
+  const opGrafiek=Math.random()<.5;
+  return {tag:'formule van een lijn',ask:opGrafiek?'De lijn gaat door de punten A en B in de figuur.':`De lijn gaat door A${pt(x1,y1)} en B${pt(x2,y2)}.`,big:'Stel de formule op.',cap:['Formule van een lijn','a = verschil y : verschil x. Vul dan een punt in voor b.'],
+    scene:fa=>grafiek({v,f:opGrafiek||fa>=2?[{f:t=>a*t+b}]:[],titel:fa>=2?F:'',punten:[{x:x1,y:y1,t:'A'+pt(x1,y1)},{x:x2,y:y2,t:'B'+pt(x2,y2)}],segment:fa>=1?[{x1,y1,x2,y2:y1,cls:'g-seg2',t:nl(x2-x1)},{x1:x2,y1,x2,y2,cls:'g-seg2',t:nl(y2-y1)}]:[]}),
+    steps:[{t:'Richtingscoëfficiënt',type:'getal',hint:`a = (${nl(y2)} − ${nl(y1)}) : (${nl(x2)} − ${nl(x1)})`.replace(/− −/g,'+ '),velden:[{l:'a',a}],diag:[[1/a,'Je hebt omgekeerd gedeeld: verschil y gedeeld door verschil x.'],[-a,'Let op het teken. Stijgt of daalt de lijn?']].filter(d=>Math.abs(d[0]-a)>1e-9),tip:'verschil y : verschil x',uit:`a = ${nl(y2-y1)} : ${nl(x2-x1)} = ${nl(a)}`},
+      {t:'Het getal b',type:'getal',hint:`Vul A in: ${nl(y1)} = ${nl(a)} · ${x1<0?'('+nl(x1)+')':nl(x1)} + b.`,velden:[{l:'b',a:b}],diag:[[y1+a*x1,'Let op het teken als je naar de andere kant brengt.']].filter(d=>Math.abs(d[0]-b)>1e-9),tip:`b = ${nl(y1)} − ${nl(a)} · ${x1<0?'('+nl(x1)+')':nl(x1)}`,uit:F}],
+    res:F};
+}
+function vAssen(){
+  const a=kies([2,-2,3,-3,4,-4,0.5,-0.5,1,-1]),x0=nzi(6),b=-a*x0,F=lin(a,b,'f(x)'),v=venster([[x0,0],[0,b]]);
+  return {tag:'snijpunten met de assen',ask:`Gegeven is ${F}.`,big:'Bereken de snijpunten met de x-as en de y-as.',cap:['Snijpunten met de assen','y-as: x = 0. x-as: f(x) = 0.'],
+    scene:fa=>fa>=2?grafiek({v,titel:F,f:[{f:t=>a*t+b}],punten:[{x:0,y:b,t:pt(0,b)},{x:x0,y:0,t:pt(x0,0),plaats:'onder'}]}):leegBeeld(v,F),
+    steps:[{t:'Snijpunt met de y-as',type:'getal',hint:'Op de y-as is x = 0. Vul x = 0 in.',velden:[{l:'y',a:b}],tip:'f(0) = b',uit:`(0, ${nl(b)})`},
+      {t:'Snijpunt met de x-as',type:'getal',hint:`Op de x-as is y = 0. Los op: ${lin(a,b,'0').replace('0 = ','')} = 0.`,velden:[{l:'x',a:x0}],diag:[[-x0,'Let op het teken als je b naar de andere kant brengt.'],[b/a,'Let op het teken: −b : a.']].filter(d=>Math.abs(d[0]-x0)>1e-9),tip:`${nl(a)}x = ${nl(-b)}`,uit:`(${nl(x0)}, 0)`}],
+    res:`${F}: (0, ${nl(b)}) en (${nl(x0)}, 0)`};
+}
+function vSnijpunt(){
+  let a,c;do{a=kies([2,-2,3,-1,1,4,-3]);c=kies([1,-1,2,-2,-4,3]);}while(a===c);const x=nzi(5),y0=rnd(-6,6),b=y0-a*x,d=y0-c*x;
+  const F=lin(a,b,'f(x)'),Gf=lin(c,d,'g(x)'),v=venster([[x,y0],[0,b],[0,d]]);
+  return {tag:'snijpunt van twee grafieken',ask:`Gegeven zijn ${F} en ${Gf}.`,big:'Bereken de coördinaten van het snijpunt.',cap:['Snijpunt','Stel f(x) = g(x) en los op.'],
+    scene:fa=>fa>=1?grafiek({v,f:[{f:t=>a*t+b},{f:t=>c*t+d,cls:'g-f2'}],punten:fa>=2?[{x,y:y0,t:'S'+pt(x,y0)}]:[]}):leegBeeld(v,''),
+    steps:[{t:'Stel gelijk en los op',type:'getal',hint:`${lin(a,b,'').replace('= ','')} = ${lin(c,d,'').replace('= ','')}. Breng de x'en naar links.`,velden:[{l:'x =',a:x}],diag:[[-x,'Let op de tekens bij het overbrengen.']],tip:`${nl(a-c)}x = ${nl(d-b)}`,uit:`${nl(a-c)}x = ${nl(d-b)}, dus x = ${nl(x)}`},
+      {t:'Bereken y',type:'getal',hint:`Vul x = ${nl(x)} in f of g in.`,velden:[{l:'y =',a:y0}],tip:`f(${nl(x)})`,uit:`S${pt(x,y0)}`}],
+    res:`S${pt(x,y0)}`};
+}
+function vOmzetten(){
+  const q=kies([1,2,3,-1,-2,4]),a=kies([1,-1,2,-2,0.5,-0.5,3,-3]),b=rnd(-6,6);
+  // y = ax + b  ⇔  −qa·x + q·y = q·b
+  const p=-q*a,r=q*b;if(!Number.isInteger(p))return vOmzetten();const v=venster([[0,b],[b?-b/a:0,0]]);
+  return {tag:'px + qy = r',ask:`Gegeven is de lijn ${pqr(p,q,r)}.`,big:'Schrijf in de vorm y = ax + b.',cap:['Omzetten','Maak y vrij: x-term naar rechts, dan delen door het getal voor y.'],
+    scene:fa=>fa>=2?grafiek({v,titel:lin(a,b),f:[{f:t=>a*t+b}],punten:[{x:0,y:b,t:pt(0,b)}]}):leegBeeld(v,pqr(p,q,r)),
+    steps:[{t:'Breng de x-term naar rechts',tussen:true,type:'keuze',hint:`Trek ${pqr(p,0,0).replace(' = 0','')} van beide kanten af.`,opts:hussel([{t:`${q===1?'':q===-1?'−':nl(q)}y = ${nl(-p)}x ${r<0?'−':'+'} ${nl(Math.abs(r))}`.replace('+ −','− '),ok:true},{t:`${q===1?'':q===-1?'−':nl(q)}y = ${nl(p)}x ${r<0?'−':'+'} ${nl(Math.abs(r))}`.replace('+ −','− '),f:'Als je de x-term naar de andere kant brengt, verandert het teken.'}].filter((o,i,arr)=>arr.findIndex(x=>x.t===o.t)===i)),uit:'x-term naar rechts'},
+      {t:'Maak y vrij',type:'getal',hint:`Deel alles door ${nl(q)}.`,velden:[{l:'a',a},{l:'b',a:b}],diagFn:w=>Math.abs(w[0]+a)<1e-9&&a?'Het teken van de x-term verandert als je hem naar rechts brengt.':Math.abs(w[0]-p)<1e-9&&q!==1?`Deel ook de x-term door ${nl(q)}.`:null,tip:`a = ${nl(-p)} : ${nl(q)} en b = ${nl(r)} : ${nl(q)}`,uit:lin(a,b)}],
+    res:`${pqr(p,q,r)} → ${lin(a,b)}`};
+}
+function vStelsel(){
+  const x=nzi(5),y=nzi(5);let p1,q1,p2,q2;do{p1=nzi(4);q1=nzi(4);p2=nzi(4);q2=nzi(4);}while(p1*q2-p2*q1===0);
+  const r1=p1*x+q1*y,r2=p2*x+q2*y,E1=pqr(p1,q1,r1),E2=pqr(p2,q2,r2),v=venster([[x,y],[0,r1/q1],[0,r2/q2]]);
+  return {tag:'stelsel oplossen',ask:`Los het stelsel op: ${E1} en ${E2}.`,big:'Bereken x en y.',cap:['Stelsel van twee vergelijkingen','De oplossing is het snijpunt van de twee lijnen.'],
+    scene:fa=>fa>=1?grafiek({v,f:[{f:t=>(r1-p1*t)/q1},{f:t=>(r2-p2*t)/q2,cls:'g-f2'}],punten:[{x,y,t:pt(x,y)}],alt:'Twee lijnen met hun snijpunt'}):leegBeeld(v,''),
+    steps:[{t:'Los op',type:'getal',hint:`Maak bij één vergelijking het getal voor x of y gelijk aan dat in de andere, en trek af of tel op. Of maak y vrij en stel gelijk.`,velden:[{l:'x =',a:x},{l:'y =',a:y}],
+        diagFn:w=>Math.abs(w[0]-y)<1e-9&&Math.abs(w[1]-x)<1e-9&&x!==y?'Je hebt x en y omgewisseld.':(Math.abs(p1*w[0]+q1*w[1]-r1)<1e-9?'Dat klopt voor de eerste vergelijking, maar niet voor de tweede.':Math.abs(p2*w[0]+q2*w[1]-r2)<1e-9?'Dat klopt voor de tweede vergelijking, maar niet voor de eerste.':null),
+        tip:'Controleer door je antwoord in beide vergelijkingen in te vullen.',uit:`x = ${nl(x)} en y = ${nl(y)}. Controle: ${nl(p1*x+q1*y)} = ${nl(r1)} en ${nl(p2*x+q2*y)} = ${nl(r2)}.`}],
+    res:`x = ${nl(x)}, y = ${nl(y)}`};
+}
+const LEVELS=[
+  {id:1,title:'Functiewaarden',ex:'f(x) = 3x − 2 · f(−4)',desc:'Vul een x in en bereken f(x).',maak:vFunctiewaarde},
+  {id:2,title:'Formule van een lijn',ex:'a = Δy : Δx, dan b',desc:'Stel de formule op met twee punten.',maak:vOpstellen},
+  {id:3,title:'Snijpunten met de assen',ex:'x = 0 · y = 0',desc:'Bereken waar de lijn de assen snijdt.',maak:vAssen},
+  {id:4,title:'Snijpunt van twee lijnen',ex:'f(x) = g(x)',desc:'Stel gelijk en bereken het snijpunt.',maak:vSnijpunt},
+  {id:5,niv:['havo', 'vwo'],title:'px + qy = r',ex:'maak y vrij',desc:'Schrijf een lijn in de vorm y = ax + b.',maak:vOmzetten},
+  {id:6,niv:['havo', 'vwo'],title:'Stelsels oplossen',ex:'twee vergelijkingen, één snijpunt',desc:'Los een stelsel van twee vergelijkingen op.',maak:vStelsel},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel])()},
+  {id:8,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, formules en snijpunten door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt])()},
+];
+const startBeeld=()=>grafiek({v:G.VAST,f:[{f:x=>2*x-3},{f:x=>-x+3,cls:'g-f2'}],punten:[{x:2,y:1,t:'S(2, 1)'}],letters:[{x:5.5,y:9,t:'f',kleur:'var(--green)'},{x:-6,y:8,t:'g',kleur:'#b45309'}],alt:'Twee lijnen met snijpunt'});
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({a:2,b:-3,c:-1,d:3,twee:true},lees('vrij',{}));
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Verander a en b, of sleep de punten in de grafiek: het groene punt is het snijpunt met de y-as, het tweede punt ligt bij x = 1. a is hoeveel de lijn stijgt als x één groter wordt.</p>','Verander de lijnen en kijk naar de richtingscoëfficiënt en het snijpunt.')}
+    ${schuif('a','a',-5,5,.5,V.a)+schuif('b','b',-9,9,1,V.b)}
+    <div class="actions"><button type="button" class="chipbtn" id="vtwee" aria-pressed="${V.twee}">Tweede lijn erbij</button></div>
+    ${V.twee?schuif('c','c',-5,5,.5,V.c)+schuif('d','d',-9,9,1,V.d):''}
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#vtwee').onclick=()=>{V.twee=!V.twee;renderVrij();$('#vtwee').focus();};
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`,f=x=>V.a*x+V.b,g=x=>V.c*x+V.d;
+  const sn=V.twee&&V.a!==V.c?(V.d-V.b)/(V.a-V.c):null;
+  toon(grafiek({v:G.VAST,f:[{f},...(V.twee?[{f:g,cls:'g-f2'}]:[])],segment:[{x1:0,y1:V.b,x2:1,y2:V.b,cls:'g-seg2',t:'1'},{x1:1,y1:V.b,x2:1,y2:V.b+V.a,cls:'g-seg2',t:nl(V.a)}],
+    punten:sn!=null?[{x:sn,y:f(sn),t:'S'+pt(r2(sn),r2(f(sn)))}]:[],handles:[{k:'b',x:0,y:V.b,naam:'Snijpunt met de y-as'},{k:'p',x:1,y:V.a+V.b,naam:'Punt bij x = 1'}],alt:'Lijnen'}));
+  TK={get:k=>k==='b'?[0,V.b]:[1,V.a+V.b],alleenY:{b:true,p:true},zet:(k,x,y)=>{if(k==='b')V.b=klem(y,-9,9);else V.a=klem(y-V.b,-5,5);['a','b'].forEach(n=>{const s=$('#s_'+n);if(s){s.value=V[n];$('#o_'+n).textContent=nl(V[n]);}});vrijBeeld();}};
+  $('#vform').textContent=lin(V.a,V.b,'f(x)')+(V.twee?'  ·  '+lin(V.c,V.d,'g(x)'):'');
+  $('#vtab').innerHTML=rw('richtingscoëfficiënt',`${nl(V.a)}: ${V.a>0?'stijgend':V.a<0?'dalend':'horizontaal'}`)+rw('snijpunt y-as',pt(0,V.b))+rw('snijpunt x-as',V.a?pt(r2(-V.b/V.a),0):(V.b?'geen':'de hele x-as'))
+    +(V.twee?rw('snijpunt f en g',sn!=null?pt(r2(sn),r2(f(sn))):(V.b===V.d?'de lijnen vallen samen':'evenwijdig: geen snijpunt')):'');
+  caption('Lineaire functies',V.twee&&sn==null?'Gelijke richtingscoëfficiënt: de lijnen zijn evenwijdig.':'Het stippeltrapje: 1 naar rechts, a omhoog.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'y = ax + b',s:[
+    {t:'b: snijpunt met de y-as',p:'Bij y = 2x − 3 snijdt de lijn de y-as in <b>(0, −3)</b>. Bij x = 0 blijft alleen b over.',sc:()=>grafiek({v:G.VAST,titel:'y = 2x − 3',f:[{f:x=>2*x-3}],punten:[{x:0,y:-3,t:'(0, −3)'}]})},
+    {t:'a: richtingscoëfficiënt',p:'Ga 1 naar rechts: de lijn gaat <b>2 omhoog</b>. a heet de <b>richtingscoëfficiënt</b>. Is a negatief, dan daalt de lijn.',sc:()=>grafiek({v:G.VAST,titel:'y = 2x − 3',f:[{f:x=>2*x-3}],segment:[{x1:0,y1:-3,x2:1,y2:-3,cls:'g-seg2',t:'1'},{x1:1,y1:-3,x2:1,y2:-1,cls:'g-seg2',t:'2'}],punten:[{x:0,y:-3}]})}]},
+  {n:'Formule opstellen',s:[
+    {t:'a uitrekenen',p:'De lijn gaat door A(1, 3) en B(4, 9). a = verschil y : verschil x = (9 − 3) : (4 − 1) = 6 : 3 = <b>2</b>.',sc:()=>grafiek({v:venster([[1,3],[4,9]]),punten:[{x:1,y:3,t:'A(1, 3)'},{x:4,y:9,t:'B(4, 9)'}],segment:[{x1:1,y1:3,x2:4,y2:3,cls:'g-seg2',t:'3'},{x1:4,y1:3,x2:4,y2:9,cls:'g-seg2',t:'6'}]})},
+    {t:'b uitrekenen',p:'y = 2x + b. Vul A(1, 3) in: 3 = 2 · 1 + b, dus b = 1. De formule is <b>y = 2x + 1</b>.',sc:()=>grafiek({v:venster([[1,3],[4,9]]),titel:'y = 2x + 1',f:[{f:x=>2*x+1}],punten:[{x:1,y:3,t:'A(1, 3)'},{x:4,y:9,t:'B(4, 9)'}]})}]},
+  {n:'Snijpunten',s:[
+    {t:'Met de assen',p:'f(x) = −2x + 6. y-as: f(0) = 6, dus (0, 6). x-as: −2x + 6 = 0 geeft x = 3, dus <b>(3, 0)</b>.',sc:()=>grafiek({v:G.VAST,titel:'f(x) = −2x + 6',f:[{f:x=>-2*x+6}],punten:[{x:0,y:6,t:'(0, 6)'},{x:3,y:0,t:'(3, 0)',plaats:'onder'}]})},
+    {t:'Van twee lijnen',p:'f(x) = 2x − 3 en g(x) = −x + 3. Stel gelijk: 2x − 3 = −x + 3, dus 3x = 6 en x = 2. y = f(2) = 1. Snijpunt <b>S(2, 1)</b>.',sc:()=>startBeeld()}]},
+  {n:'Stelsels',s:[
+    {t:'Twee vergelijkingen',p:'x + y = 5 en 2x − y = 4. Elke vergelijking is een lijn. Een oplossing van allebei is het <b>snijpunt</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],letters:[{x:-6,y:9,t:'x + y = 5',kleur:'var(--green)'},{x:6,y:9,t:'2x − y = 4',kleur:'#b45309'}]})},
+    {t:'Optellen',p:'Tel de vergelijkingen op: y valt weg. 3x = 9, dus x = 3. Vul in: 3 + y = 5, dus y = 2. Oplossing <b>x = 3, y = 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],punten:[{x:3,y:2,t:'(3, 2)'}]})}]},
+];
+const LAB={id:'lijnenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Lijnenlab',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
+  leerpadNoot:'Lineaire vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a>.',
+  uitlegInfo:['Wat is een lineaire functie?','Bij een lineaire functie hoort een rechte lijn. Het functievoorschrift heeft de vorm f(x) = ax + b.'],
+  doelen:['Je kunt functiewaarden berekenen.','Je kunt de formule van een lijn opstellen.','Je kunt de coördinaten van de snijpunten met de assen berekenen.','Je kunt het snijpunt van twee lijnen berekenen.','Je kunt de vormen px + qy = r en y = ax + b in elkaar omzetten.','Je kunt een stelsel van twee vergelijkingen oplossen.'],
+  opRij:`<table><thead><tr><th>Gevraagd</th><th>Zo doe je het</th></tr></thead><tbody>
+    <tr><td>richtingscoëfficiënt a</td><td>verschil y : verschil x</td></tr>
+    <tr><td>b</td><td>vul een punt in</td></tr>
+    <tr><td>snijpunt y-as</td><td>x = 0, dus (0, b)</td></tr>
+    <tr><td>snijpunt x-as</td><td>los ax + b = 0 op</td></tr>
+    <tr><td>snijpunt twee lijnen</td><td>stel f(x) = g(x)</td></tr></tbody></table>`};
+start();
+</script>
+</body>
+</html>

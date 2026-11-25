@@ -1,6 +1,7 @@
 // Actuele codekoppelingen; de ontwerpcatalogus blijft ongewijzigd en niet actief.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';import {generatorVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
+const round4sPr = 700;
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'overdracht/rekenlab-vaardighedenbank-ontwerp/vaardigheden.json'))).skills;
 const files=execFileSync('rg',['--files','bronnen/rekenlab','site/wiskunde/rekenlab'],{cwd:root,encoding:'utf8'}).trim().split('\n').sort();
@@ -73,7 +74,27 @@ const fourM={
  'rk.g.045':'Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.',
  'rk.g.046':'Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.'
 };
-const selected=['rk.m.020','rk.m.022','rk.m.013','rk.m.014','rk.m.017','rk.v.019','rk.m.030','rk.b.030'];
+const selected=['rk.g.019','rk.g.020','rk.v.022','rk.b.001','rk.m.001','rk.m.032','rk.b.032','rk.b.039'];
+const round4t={
+ 'rk.g.001': ['a','Telrooster met vormafleiders en bediende verzamelingen','Open aantal of actief vastgelegde verzameling','Tellen en een verzameling samenstellen. Nul moet expliciet worden gegeven.'],
+ 'rk.g.018': ['a','Twee uitdrukkingen naast elkaar','Ontbrekend getal en regel of verwisselingsbesluit','Verwisselen, groeperen en verdelen worden afzonderlijk gevraagd.'],
+ 'rk.g.050': ['a','Getoonde bewerking en keuze uit ronde berekeningen','Twee benaderingen en schatting of orde van grootte','De benaderingen en de bijbehorende grootte worden gecontroleerd zonder eerst een exact product te vragen.'],
+ 'rk.v.006': ['a','Breukstrook met gelijke delen voor losse en doorlopende hoeveelheden','Eén deel, gewenste deelhoeveelheid en eenheid','Eenheidsbreuk en meerdere delen worden in discrete en continue contexten gevraagd.'],
+ 'rk.m.018': ['b','3D-projectie, dwarsdoorsnede en twee blokmodellen','Doorsnede, inhoud, voorwaarde of twee deelinhouden en bewerking','Doorsnede maal loodrechte lengte, met aparte bewijsvelden voor formulevoorwaarde, optellen en aftrekken.'],
+ 'rk.m.031': ['b','Bouwplan, voorbeeldprojecties en gemarkeerde kijkkolom','Aanzicht of eerste zichtbare rij en verborgen blokjes','Voor-, zij- en bovenaanzicht en de aangeduide kijklijn hebben afzonderlijk bewijs.'],
+ 'rk.b.005': ['b','Assenstelsel dat reageert op een gekozen schaal','Asstappen, bereik, puntwaarden en schaalkeuze','Horizontale en verticale stapgroottes worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken.'],
+ 'rk.b.031': ['b','Uitkomstenlijst en tabel van twee worpen','Gunstige en alle uitkomsten, exacte breuk en verantwoording','Gelijke kansen per uitkomst, met een eerlijke dobbelsteen of een gelijkkansig kaartmodel.'],
+};
+const round4s={
+ 'rk.m.020': ['a','Analoge SVG-klok met gekoppelde wijzers en een tekstalternatief','Open uu:mm-invoer en bediende wijzerstand','Aflezen en instellen hebben eigen bewijs; een beschrijving van de te lezen wijzers telt als hulp.'],
+ 'rk.m.022': ['a','Kalenders en dienstregelingen met tabelkoppen','Datumonderdelen, weekdag, rit en indien van toepassing wachttijd','Kalenderlezen, rit kiezen en wachttijd bepalen; geen wachttijdbewijs als geen rit past.'],
+ 'rk.m.013': ['a','Schaalvast SVG met grondlijn, haakse markering en loodrechte lijn','Hoogtekeuze, exacte oppervlakte, vierkante eenheid en vanaf tier 3 de hoogtemaat','Hoogte herkennen en apart oppervlakte berekenen voor driehoek en parallellogram, ook bij een hoogte buiten de driehoek.'],
+ 'rk.m.014': ['a','Schaalvast rooster met interactieve keuze van deelvlakken','Indeling, twee deeloppervlakten, totaal en eenheid','Twee geldige ontledingen en aanvullen met een uitsparing, elk met afzonderlijke deeloppervlakten.'],
+ 'rk.m.017': ['b','Isometrische stapeling, lagenbediening en beschrijving per rij','Drie afmetingen, inhoud, kubieke eenheid, omzetting of ontbrekende maat','Blokjes tellen, inhoud berekenen, omzetten en een maat terugrekenen hebben eigen bewijs.'],
+ 'rk.v.019': ['b','Kaartfragment met schaalbalk en meetpunten','Exacte afstand, eenheid en keuze van de oppervlaktefactor','Beide richtingen, schaalbalk gebruiken en de factor voor oppervlakte onderscheiden.'],
+ 'rk.m.030': ['b','Draaibare SVG-projecties met gestreepte verborgen ribben en teksthulp','Figuurnaam, aantallen eigenschappen en hiërarchische categorieën','Herkennen, eigenschappen en inclusief classificeren leveren eigen bewijs. Een beschrijving met de eigenschappen telt als hulp.'],
+ 'rk.b.030': ['b','Gelijkkansige fiches, toegankelijke lijst en kanslijn','Kanswoord, breuk, kommagetal, percentage en gelijkwaardige notatie','Duiden, kans als breuk en de gevraagde exacte notaties; de vergelijkvraag gebruikt een andere kans.'],
+};
 const round4q={
  'rk.b.003':[null,'Turven, categorieën, frequenties en totalen controleren. Ingevoerde turven geven bewijs voor de telling.'],
  'rk.b.020':[null,'Pictogrammen tellen, legenda toepassen en aantallen vergelijken, inclusief precies gedefinieerde halve symbolen.'],
@@ -85,6 +106,12 @@ for(const id of Object.keys(round4q))candidates[id]=[
  'Zelfstandige bronmaker voor 4Q. Productie-integratie en beoordeling volgen afzonderlijk.'
 ];
 const manifest={
+ ...Object.fromEntries(Object.entries(round4t).map(([id,[pakket,,,bewijs]])=>[
+  id,[`bronnen/rekenlab/bouwronde4t-${pakket}/${id.replaceAll('.','-')}.mjs`,'bronnen/rekenlab/integratie4t/integration.test.mjs',null,bewijs]
+ ])),
+ ...Object.fromEntries(Object.entries(round4s).map(([id,[pakket,,,bewijs]])=>[
+  id,[`bronnen/rekenlab/bouwronde4s-${pakket}/${id.replaceAll('.','-')}.mjs`,'bronnen/rekenlab/integratie4s/integration.test.mjs',null,bewijs]
+ ])),
  ...Object.fromEntries(Object.entries(round4q).map(([id,[gap,boundary]])=>[
   id,[candidates[id][0],'bronnen/rekenlab/integratie4q/integration.test.mjs',gap,boundary]
  ])),
@@ -119,19 +146,23 @@ const rows=catalog.map(s=>{
  const gap=active?(binding?.[2]??activeGaps[s.id]??null):legacyGaps[s.id]??candidate?.[1]??'Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.';
  const status=active?(gap?'gedeeltelijk_actief':'actief_binnen_broncontract'):candidate?'bronprototype':legacy.length?'gedeeltelijke_runtimeoverlap':'ontbreekt';
  const teacher=/motiveer|maak een plan|ontwerp|construe|verklaar|onderbouw|beoordeel|redeneer|conclusie|kies hoofdrekenen/i.test(s.description)||['rk.m.001','rk.m.002','rk.g.021','rk.g.051','rk.b.039'].includes(s.id);
+ const release=round4t[s.id]??round4s[s.id];
+ const ronde=round4t[s.id]?'4t':'4s';
+ const integrationPr=round4t[s.id]?706:round4sPr;
+ const sourcePr=release?(ronde==='4t'?(release[0]==='a'?701:702):(release[0]==='a'?696:697)):null;
  const visual=s.answerKinds.some(x=>['graph','coordinates'].includes(x))||/getallenlijn|diagram|aanzicht|uitslag|spiegel|hoek|figuur|graaf|grafiek|klok/i.test(s.label);
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
- return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
+ return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
-const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v215-baseline.json',import.meta.url)));
+const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v217-baseline.json',import.meta.url)));
 const matrix={schemaVersion:1,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
-const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht ontwerpdoelen volgen het open 4S-voorstel in #653. Vlakke figuren classificeren is beschikbaar als voorkennis voor ruimtelijke vormen.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
+const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht ontwerpdoelen volgen #703. De selectie combineert herbruikbare makers, vier domeinen en door 4S en 4T ontsloten doelen.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
 for(const [name,data]of [['dekking.json',matrix],['backlog.json',backlog]]){const target=new URL(name,import.meta.url),text=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==text)throw Error(name+' verouderd');}else fs.writeFileSync(target,text);}
 const statuses=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
 const readme=`# Actuele dekking van Rekenlab
 
 Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
-De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de vier 4Q-vaardigheden en de meetkundige classificatie uit 4P.
+De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de acht 4T-vaardigheden. De plaatsingsprofielen blijven voorlopig.
 De aantallen volgen uit de runtime en de matrix.
 
 | Dekking per ontwerp-ID | Aantal |
@@ -142,8 +173,8 @@ In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikba
 wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
 ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
 
-Backlog.json bevat de resterende ontwerpdoelen en de acht voorgestelde prioriteiten voor 4S.
-Zie [4Q](../integratie4q/acceptatie.md), [4P](../integratie4p/acceptatie.md) en [voorstel #653](https://github.com/jtreinders/Oefenlab/issues/653).
+Backlog.json bevat de resterende ontwerpdoelen en de acht prioriteiten voor 4U.
+Zie [4T](../integratie4t/acceptatie.md) en [4U #703](https://github.com/jtreinders/Oefenlab/issues/703).
 Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.
 `;

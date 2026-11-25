@@ -8,6 +8,9 @@
   const {esc, fmt, pct, names} = B;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const experiments = Object.keys(names);
+  // Oefenen heeft ook een onderdeel zonder experiment: tellen en kansen berekenen.
+  const onderdelen = [...experiments, 'tellen'];
+  const naam = exp => exp === 'tellen' ? 'Tellen en kansen' : names[exp];
   const descriptions = {
     coin: 'Hoe verandert het percentage kop bij 10, 100, 1.000 en 10.000 worpen?',
     dice: 'Welke sommen zie je het vaakst met één, twee of drie dobbelstenen?',
@@ -233,17 +236,17 @@
   }
 
   function renderPath() {
-    const next = experiments.find(exp => bestScore(exp) < Q.grens);
-    const examples = ['Kans op kop en relatieve frequentie', 'Ogen, sommen en combinaties', 'Routes, eindvakken en kansen'];
+    const next = onderdelen.find(exp => bestScore(exp) < Q.grens);
+    const examples = ['Kans op kop en relatieve frequentie', 'Ogen, sommen en combinaties', 'Routes, eindvakken en kansen', 'Rooster, boomdiagram, telregels en kansen berekenen'];
     $('#oefen').innerHTML = `<div class="layout"><div class="left"><section class="card">
       <h2>Leerpad</h2><p>Je begint met hulp. Gaat het goed, dan krijg je minder hulp. Maak je een fout, dan krijg je meer hulp.</p>
       ${select('level', 'Niveau', Object.entries(levelNames), state.niveau)}
-      <ol class="path">${experiments.map((exp, i) => {
+      <ol class="path">${onderdelen.map((exp, i) => {
         const best = bestScore(exp);
         const mastered = best >= Q.grens;
         return `<li class="${mastered ? 'mastered' : ''} ${exp === next ? 'next' : ''}">
           <span class="lvnum" aria-hidden="true">${mastered ? '✓' : i + 1}</span>
-          <span class="lvtxt"><strong>${names[exp]}</strong><span class="small">${examples[i]}</span></span>
+          <span class="lvtxt"><strong>${naam(exp)}</strong><span class="small">${examples[i]}</span></span>
           <span class="lvact">${btn('start-' + exp, 'Start', exp !== next)}
             <span class="small">${mastered ? 'Beheerst · ' : ''}${best ? best + ' van 10 foutloos' : 'Nog niet gedaan'}</span></span></li>`;
       }).join('')}</ol></section></div>
@@ -255,7 +258,7 @@
       renderPath();
       $('#level').focus();
     };
-    experiments.forEach(exp => $('#start-' + exp).onclick = () => startRound(exp));
+    onderdelen.forEach(exp => $('#start-' + exp).onclick = () => startRound(exp));
   }
 
   function startRound(exp) {
@@ -291,7 +294,7 @@
     const feedback = r.feedback;
     const disabled = r.goed ? 'disabled' : '';
     $('#oefen').innerHTML = `<div class="layout"><div class="left"><section class="card">
-      <div class="qhead"><span>${names[r.exp]} · ${levelNames[state.niveau]}</span><span class="grow"></span>
+      <div class="qhead"><span>${naam(r.exp)} · ${levelNames[state.niveau]}</span><span class="grow"></span>
         <button type="button" id="stop-round" class="link">Stoppen</button></div>
       <div class="qhead"><span class="score">Vraag ${r.index + 1} van ${Q.rondeLengte}</span>
         <span class="sup">${helpNames.map((_, i) => `<i aria-hidden="true" class="${i < 3 - hulp ? 'on' : ''}"></i>`).join('')} ${helpNames[hulp]}</span></div>
@@ -375,7 +378,7 @@
   function renderRoundResult(r) {
     const goed = r.resultaten.filter(item => item.goed).length;
     $('#oefen').innerHTML = `<div class="layout"><section class="card">
-      <h2 id="round-result" tabindex="-1">Resultaat · ${names[r.exp]}</h2>
+      <h2 id="round-result" tabindex="-1">Resultaat · ${naam(r.exp)}</h2>
       <div class="sumgrid"><div><b>${goed}</b>foutloos</div><div><b>${Q.rondeLengte - goed}</b>met een fout</div><div><b>${r.hints}</b>hints</div></div>
       ${goed >= Q.grens ? '<div class="fb good"><strong>Onderdeel beheerst.</strong> Je kunt verder met een ander onderdeel.</div>'
         : '<div class="fb bad"><strong>Nog niet gehaald.</strong> Je hebt acht foutloze vragen nodig. Oefen dit onderdeel nog een keer.</div>'}
@@ -412,6 +415,12 @@
       html: () => B.grafiek('coin', largeExample.settings, largeExample), caption: 'Blauw toont het percentage kop tot die worp. De gestreepte lijn blijft op 50%.'},
     {title: 'Waarom komt 7 vaker voor dan 2?', text: 'Met twee eerlijke dobbelstenen zijn er 36 even waarschijnlijke paren. Zes paren geven som 7 en één paar geeft som 2. De kans op 7 is dus 6/36 en de kans op 2 is 1/36.',
       html: B.combinatietabel, caption: 'Lees de eerste dobbelsteen links en de tweede bovenaan.'},
+    {title: 'Tellen met een boomdiagram', text: 'Kies je eerst een voorgerecht (2 soorten) en dan een hoofdgerecht (3 soorten), dan zijn er 2 × 3 = 6 menu’s. Eerst … en dan …: vermenigvuldig. Het een óf het ander: tel op.',
+      html: () => `<p class="summary-text">soep → vis · vlees · vega<br>salade → vis · vlees · vega<br><b>2 × 3 = 6 menu’s</b></p>`, caption: 'Vermenigvuldigingsregel en somregel.'},
+    {title: 'Met en zonder herhaling', text: 'Een pincode van 4 cijfers waarin cijfers vaker mogen: 10 × 10 × 10 × 10 = 10.000. Mogen de cijfers niet herhalen, dan wordt het aantal keuzes elke plek één kleiner: 10 × 9 × 8 × 7 = 5.040.',
+      html: () => `<p class="summary-text">met herhaling: <b>10 × 10 × 10 × 10</b><br>zonder herhaling: <b>10 × 9 × 8 × 7</b></p>`, caption: 'Mag hetzelfde nog een keer gekozen worden?'},
+    {title: 'Kans berekenen door te tellen', text: 'Zijn alle uitkomsten even waarschijnlijk, dan is de kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Kans op dubbel met twee dobbelstenen: 6 van de 36, dus 1/6 ≈ 16,67%.',
+      html: B.combinatietabel, caption: 'Tel de gunstige vakjes in het rooster.'},
     {title: 'Hoe ontstaat de binomiale verdeling?', text: 'Bij iedere rij kiest een balletje onafhankelijk links of rechts, met steeds dezelfde kans op rechts. Het eindvak telt hoeveel keer het balletje rechts ging. Meerdere routes kunnen bij hetzelfde vak uitkomen.',
       exp: 'galton', settings: galtonExample.settings, data: galtonExample,
       html: () => B.grafiek('galton', galtonExample.settings, null),

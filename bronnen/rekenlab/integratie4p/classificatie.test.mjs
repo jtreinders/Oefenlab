@@ -6,7 +6,7 @@ import { signalEvidence } from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import { generate, generatorVersion, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
-import { defaults, skills, v215Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { defaults, skills, v215Variants, v216Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { validateResult } from '../../../site/wiskunde/rekenhuis/results.mjs';
 import { eigenschappen, orienteer } from '../bouwronde4p/geometrie.mjs';
 import { meta } from '../bouwronde4p/rk-m-025.mjs';
@@ -35,9 +35,8 @@ const signals = {
 };
 
 test('4R voegt uitsluitend rk.m.025 toe in 2.16.0 onder Meten en maten', () => {
-  assert.equal(generatorVersion, '2.16.0');
-  assert.equal(Object.keys(skills).length, 86);
-  assert.deepEqual(Object.keys(skills).filter(key => !Object.hasOwn(v215Variants, key)), [id]);
+  assert.equal(Object.keys(v216Variants).length, 86);
+  assert.deepEqual(Object.keys(v216Variants).filter(key => !Object.hasOwn(v215Variants, key)), [id]);
   assert.equal(skills[id].module, 'M');
   for (const version of ['1.0.0', ...Array.from({ length: 16 }, (_, i) => `2.${i}.0`)]) {
     assert.throws(() => generate({ skillId: id, generatorVersion: version }));

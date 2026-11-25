@@ -1,0 +1,358 @@
+"""Vier extra wiskundebanken: Statistiek, Procenten, Kans en Kwadratische vergelijkingen.
+Elke familie is een generator; de eerste uitkomst is de basisvraag, de volgende zijn extra versies.
+Wordt gebruikt door varianten.py."""
+import math, random
+from banken import mc, gt, jo
+from varianten import nl, r, sg, poly, hk, coef, nz
+
+def pr(x, d=1): return r(x, d)
+def lijst(xs): return ', '.join(nl(x) for x in xs)
+def med(xs):
+    s = sorted(xs); n = len(s)
+    return s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2
+def kwart(xs):
+    """Zoals het Statistieklab: mediaan van de onderste en de bovenste helft, zonder de middelste waarneming bij een oneven aantal."""
+    s = sorted(xs); n = len(s); h = n // 2
+    return med(s[:h]), med(s), med(s[n-h:])
+
+# =============================== STATISTIEK ===============================
+def st_aflezen_cirkel(R):
+    g = R.choice([36, 54, 72, 90, 108, 144, 180])
+    return gt('aflezen', f'In een cirkeldiagram hoort bij "fiets" een sector van {g}°. Hoeveel procent van de leerlingen komt op de fiets?', g/360*100,
+              f'{g} : 360 × 100% = {nl(g/360*100)}%.', eenheid='%', fouten=[[g, 'Een hele cirkel is 360°, niet 100°.']])
+def st_aflezen_lijn(R):
+    a, b = R.randint(4, 14), R.randint(15, 26); u1, u2 = R.choice([(8, 12), (9, 15), (10, 14), (7, 13)])
+    return gt('aflezen', f'In een lijndiagram lees je af: om {u1} uur is het {a} °C en om {u2} uur {b} °C. Hoeveel graden steeg de temperatuur per uur gemiddeld? Rond af op één decimaal.',
+              pr((b-a)/(u2-u1)), f'({b} − {a}) : ({u2} − {u1}) = {nl(b-a)} : {u2-u1} ≈ {nl((b-a)/(u2-u1), 1)} °C per uur.', eenheid='°C', rtti='T1')
+def st_staaf(R):
+    mx = R.choice([37, 47, 68, 83, 140, 260]); stap = {37: 5, 47: 10, 68: 10, 83: 10, 140: 20, 260: 50}[mx]; top = math.ceil(mx / stap) * stap
+    return mc('staaf', f'Je tekent een staafdiagram. De grootste waarde is {mx}. Welke verdeling van de verticale as past het best?',
+              [f'van 0 tot {top}, in stappen van {stap}', f'van 0 tot {mx}, in stappen van 1', f'van {mx//2} tot {top}, in stappen van {stap}'], 0,
+              'Begin bij 0, kies ronde stappen en kom net boven de grootste waarde uit.', 'T1')
+def st_histo(R):
+    xs = [R.randint(10, 49) for _ in range(14)]; lo = R.choice([10, 20, 30]); n = sum(lo <= x < lo+10 for x in xs)
+    return gt('histo', f'Waarnemingen: {lijst(xs)}. Je maakt klassen van 10. Wat is de frequentie van de klasse {lo} – < {lo+10}?', n,
+              f'Tel de getallen van {lo} tot en met {lo+9}: dat zijn er {n}.', rtti='T1')
+def st_steelblad(R):
+    stelen = R.sample([2, 3, 4, 5, 6], 3); stelen.sort()
+    rijen = {s: sorted(R.randint(0, 9) for _ in range(R.randint(2, 5))) for s in stelen}
+    alle = [10*s+b for s in stelen for b in rijen[s]]
+    tekst = '; '.join(f'{s} | {" ".join(str(b) for b in rijen[s])}' for s in stelen)
+    vraag = R.choice(['aantal', 'grootste', 'kleinste'])
+    a = {'aantal': len(alle), 'grootste': max(alle), 'kleinste': min(alle)}[vraag]
+    q = {'aantal': 'Hoeveel waarnemingen zijn er?', 'grootste': 'Wat is de grootste waarneming?', 'kleinste': 'Wat is de kleinste waarneming?'}[vraag]
+    return gt('steelblad', f'Steelbladdiagram (steel = tientallen): {tekst}. {q}', a,
+              f'Elk blad is één waarneming. {"Tel alle bladeren" if vraag=="aantal" else "Lees steel en blad samen: " + nl(a)}.' + (f' Dat zijn er {a}.' if vraag == 'aantal' else ''), rtti='R')
+def st_lijn(R):
+    k = R.choice([
+        ('de temperatuur elk uur van een dag', 0),
+        ('het aantal leerlingen per vervoermiddel', 1),
+        ('het verdeelde budget van een school over vijf posten', 2)])
+    return mc('lijn', f'Je wilt {k[0]} laten zien. Welk diagram past het best?', ['een lijndiagram', 'een staafdiagram', 'een cirkeldiagram'], k[1],
+              'Lijndiagram: verandering in de tijd. Staafdiagram: aantallen vergelijken. Cirkeldiagram: verdeling van een geheel.', 'I')
+def st_lijn_punt(R):
+    jaren = [2018, 2019, 2020, 2021, 2022]; j = R.choice(jaren[1:-1]); w = R.randint(120, 480)
+    return mc('lijn', f'Je tekent een lijndiagram van het aantal bezoekers per jaar. In {j} waren het er {w}. Waar zet je het punt?',
+              [f'boven {j}, op hoogte {w}', f'boven {w}, op hoogte {j}', f'tussen {j} en {j+1}, op hoogte {w}'], 0,
+              'De tijd staat horizontaal. De hoeveelheid staat verticaal.', 'R')
+def st_cirkel(R):
+    n = R.choice([20, 24, 30, 36, 40, 60]); k = R.randint(2, n//2)
+    g = k/n*360
+    return gt('cirkel', f'Van {n} leerlingen komen er {k} met de bus. Hoeveel graden wordt de sector voor de bus? Rond af op een geheel getal.', round(g),
+              f'{k} : {n} × 360° = {nl(g, 1)}° ≈ {round(g)}°.', tol=0.5, eenheid='°', fouten=[[round(k/n*100), 'Dat is het percentage. Reken om naar graden: × 360.']])
+def st_gem(R):
+    xs = [R.randint(2, 30) for _ in range(R.randint(5, 8))]; m = sum(xs)/len(xs)
+    return gt('gemiddelde', f'Bereken het gemiddelde van {lijst(xs)}. Rond af op één decimaal.', pr(m), f'Som {sum(xs)} : {len(xs)} = {nl(m, 2)} ≈ {nl(m, 1)}.')
+def st_gewogen(R):
+    vals = sorted(R.sample(range(1, 7), 4)); fr = [R.randint(1, 9) for _ in vals]
+    m = sum(v*f for v, f in zip(vals, fr)) / sum(fr)
+    return gt('gewogen', f'Aantal broers en zussen: {", ".join(f"{v} ({f}×)" for v, f in zip(vals, fr))}. Bereken het gemiddelde op één decimaal.', pr(m),
+              f'({" + ".join(f"{v}·{f}" for v, f in zip(vals, fr))}) : {sum(fr)} = {sum(v*f for v, f in zip(vals, fr))} : {sum(fr)} ≈ {nl(m, 1)}.',
+              fouten=[[pr(sum(vals)/len(vals)), 'Tel elke waarde zo vaak mee als hij voorkomt.']])
+def st_gewogen_cijfer(R):
+    c1, c2, w1, w2 = R.choice([5.5, 6.2, 7.4, 4.8]), R.choice([6.8, 8.1, 5.9, 7.7]), 1, R.choice([2, 3])
+    m = (c1*w1 + c2*w2) / (w1+w2)
+    return gt('gewogen', f'Je haalt een {nl(c1)} (telt 1 keer) en een {nl(c2)} (telt {w2} keer). Bereken je gemiddelde op één decimaal.', pr(m),
+              f'({nl(c1)} + {w2} × {nl(c2)}) : {1+w2} ≈ {nl(m, 1)}.', fouten=[[pr((c1+c2)/2), 'Het tweede cijfer telt zwaarder.']])
+def st_mediaan(R):
+    xs = [R.randint(1, 40) for _ in range(R.choice([7, 8, 9, 10]))]; m = med(xs)
+    return gt('medmod', f'Bepaal de mediaan van {lijst(xs)}.', m, f'Gesorteerd: {lijst(sorted(xs))}. De middelste {"waarneming is" if len(xs)%2 else "twee waarnemingen zijn"} {nl(m) if len(xs)%2 else lijst(sorted(xs)[len(xs)//2-1:len(xs)//2+1]) + ", gemiddeld " + nl(m)}.',
+              fouten=[[xs[len(xs)//2], 'Zet de getallen eerst op volgorde.']] if xs[len(xs)//2] != m else None)
+def st_modus(R):
+    m = R.randint(2, 9); rest = [x for x in range(1, 11) if x != m]; xs = [m, m, m] + R.sample(rest, 5); R.shuffle(xs)
+    return gt('medmod', f'Bepaal de modus van {lijst(xs)}.', m, f'{m} komt het vaakst voor.', rtti='R')
+def st_kwartiel(R):
+    xs = [R.randint(10, 60) for _ in range(R.choice([9, 11]))]; q1, m, q3 = kwart(xs)
+    w = R.choice(['Q1', 'Q3', 'IQR'])
+    a = {'Q1': q1, 'Q3': q3, 'IQR': q3 - q1}[w]
+    q = {'Q1': 'het eerste kwartiel Q1', 'Q3': 'het derde kwartiel Q3', 'IQR': 'de kwartielafstand'}[w]
+    return gt('kwartiel', f'Waarnemingen: {lijst(xs)}. Bepaal {q}.', a,
+              f'Gesorteerd: {lijst(sorted(xs))}. Mediaan {nl(m)}; Q1 = {nl(q1)}; Q3 = {nl(q3)}; kwartielafstand = {nl(q3-q1)}.', rtti='T1')
+def st_spreiding(R):
+    xs = [R.randint(5, 95) for _ in range(8)]
+    return gt('kwartiel', f'Bereken de spreidingsbreedte van {lijst(xs)}.', max(xs)-min(xs), f'Grootste − kleinste = {max(xs)} − {min(xs)} = {max(xs)-min(xs)}.', rtti='T1')
+def st_boxplot(R, w=None):
+    mi = R.randint(10, 30); q1 = mi + R.randint(5, 15); me = q1 + R.randint(3, 12); q3 = me + R.randint(3, 12); ma = q3 + R.randint(5, 20)
+    w = w or R.choice(['iqr', 'sb'])
+    if w == 'pct':
+        return mc('boxplot', f'Boxplot: minimum {mi}, Q1 = {q1}, mediaan {me}, Q3 = {q3}, maximum {ma}. Hoeveel procent van de waarnemingen ligt tussen {q1} en {q3}?',
+                  ['ongeveer 50%', 'ongeveer 25%', 'ongeveer 75%'], 0, 'De doos loopt van Q1 tot Q3: daar ligt de middelste helft.', 'R')
+    a = q3 - q1 if w == 'iqr' else ma - mi
+    return gt('boxplot', f'Boxplot: minimum {mi}, Q1 = {q1}, mediaan {me}, Q3 = {q3}, maximum {ma}. Bereken de {"kwartielafstand" if w=="iqr" else "spreidingsbreedte"}.', a,
+              f'{"Q3 − Q1" if w=="iqr" else "maximum − minimum"} = {a}.', rtti='T1')
+def st_klassen(R, midden=True):
+    b, s = R.choice([5, 10, 20]), R.choice([0, 10, 20, 40])
+    k = R.randint(1, 4); lo = s + k*b
+    if midden:
+        return gt('klassen', f'Klassen: {s} – < {s+b}, {s+b} – < {s+2*b}, enzovoort. Wat is het klassenmidden van {lo} – < {lo+b}?', lo + b/2,
+                  f'({lo} + {lo+b}) : 2 = {nl(lo+b/2)}.', rtti='R')
+    return mc('klassen', f'Klassen: {s} – < {s+b}, {s+b} – < {s+2*b}, enzovoort. In welke klasse valt de waarneming {lo}?',
+              [f'{lo} – < {lo+b}', f'{lo-b} – < {lo}', 'in allebei'], 0, f'– < {lo} betekent: kleiner dan {lo}. Dus {lo} hoort bij de volgende klasse.', 'R')
+
+STAT = dict(
+    bid='statistiek', titel='Statistiek', pad='../wiskunde/statistieklab.html', naam='Statistieklab', oefen='?tab=oefen',
+    jaren=[1, 2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
+    oms='Diagrammen aflezen en tekenen, frequentietabel en histogram, gemiddelde, mediaan en modus, kwartielen, boxplot en klassen.',
+    lds=[('aflezen', 'Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.'), ('staaf', 'Je kunt een staafdiagram tekenen.'),
+         ('histo', 'Je kunt een frequentietabel maken en een histogram tekenen.'), ('steelblad', 'Je kunt een steelbladdiagram aflezen.'),
+         ('lijn', 'Je kunt een lijndiagram tekenen.'), ('cirkel', 'Je kunt een cirkeldiagram tekenen.'), ('gemiddelde', 'Je kunt het gemiddelde berekenen.'),
+         ('gewogen', 'Je kunt het gewogen gemiddelde en het gemiddelde uit een frequentietabel berekenen.'), ('medmod', 'Je kunt de mediaan en de modus bepalen.'),
+         ('kwartiel', 'Je kunt kwartielen, kwartielafstand en spreidingsbreedte bepalen.'), ('boxplot', 'Je kunt een boxplot aflezen.'),
+         ('klassen', 'Je kunt werken met een klassenindeling.')],
+    fams=[st_aflezen_cirkel, st_aflezen_lijn, st_staaf, st_histo, st_steelblad, st_lijn, st_lijn_punt, st_cirkel, st_gem, st_gewogen, st_gewogen_cijfer,
+          st_mediaan, st_modus, st_kwartiel, st_spreiding, st_boxplot, lambda R: st_boxplot(R, 'pct'), st_klassen, lambda R: st_klassen(R, False)])
+
+# =============================== PROCENTEN ===============================
+def pc_deel(R):
+    n = R.choice([20, 25, 40, 50, 80, 120, 160]); k = R.randint(1, n-1)
+    return gt('deel', f'{k} van de {n} leerlingen sporten bij een club. Hoeveel procent is dat? Rond af op één decimaal.', pr(k/n*100),
+              f'{k} : {n} × 100% ≈ {nl(k/n*100, 1)}%.', eenheid='%', fouten=[[pr(n/k*100), 'Deel het deel door het geheel.']])
+def pc_deel2(R):
+    p, n = R.choice([15, 35, 12, 8, 65]), R.choice([240, 360, 180, 420])
+    return gt('deel', f'Bereken {p}% van {n}.', p*n/100, f'{nl(p/100)} × {n} = {nl(p*n/100)}.')
+def pc_verandering(R):
+    o = R.choice([80, 120, 250, 400, 64]); n = o + R.choice([-1, 1])*R.choice([4, 6, 10, 18, 22, 30])
+    v = (n-o)/o*100
+    return gt('verandering', f'Een prijs gaat van € {o} naar € {n}. Bereken de procentuele verandering op één decimaal. Een daling geef je met een min.', pr(v),
+              f'(nieuw − oud) : oud × 100% = ({n} − {o}) : {o} × 100% ≈ {nl(v, 1)}%.', eenheid='%', fouten=[[pr((n-o)/n*100), 'Deel door de oude waarde, niet door de nieuwe.']])
+def pc_korting(R):
+    p, o = R.choice([15, 20, 25, 30, 35]), R.choice([40, 60, 79, 120, 250])
+    return gt('verandering', f'Een jas van € {o} krijgt {p}% korting. Wat is de nieuwe prijs?', round(o*(1-p/100), 2),
+              f'{nl(1-p/100)} × {o} = {nl(o*(1-p/100), 2)}.', tol=0.005, eenheid='euro', fouten=[[o*p/100, 'Dat is de korting zelf. Trek die af van de oude prijs.']])
+def pc_meer(R):
+    a = R.choice([40, 50, 60, 80, 120]); b = a + R.choice([10, 20, 30, 15])
+    if R.random() < .5:
+        return gt('verandering', f'Anna verdient € {a}, Bram € {b}. Hoeveel procent verdient Bram meer dan Anna? Rond af op één decimaal.', pr((b-a)/a*100),
+                  f'Vergelijk met Anna: ({b} − {a}) : {a} × 100% ≈ {nl((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/b*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Anna.']])
+    return gt('verandering', f'Anna verdient € {a}, Bram € {b}. Hoeveel procent verdient Anna minder dan Bram? Rond af op één decimaal.', pr((b-a)/b*100),
+              f'Vergelijk met Bram: ({b} − {a}) : {b} × 100% ≈ {nl((b-a)/b*100, 1)}%.', eenheid='%', fouten=[[pr((b-a)/a*100), 'Deel door het bedrag waarmee je vergelijkt: dat van Bram.']])
+def pc_factor(R):
+    p = R.choice([3, 7, 12, 18, 2.5]); s = R.choice([1, -1])
+    return gt('factor', f'Een hoeveelheid {"neemt toe" if s>0 else "neemt af"} met {nl(p)}%. Wat is de vermenigvuldigingsfactor?', 1+s*p/100,
+              f'100% {"+" if s>0 else "−"} {nl(p)}% = {nl(100+s*p)}% → {nl(1+s*p/100)}.', tol=0.0005)
+def pc_twee(R):
+    p1, p2 = R.choice([10, 20, 25, 30]), R.choice([10, 20, 25, 40]); s1, s2 = 1, -1
+    f = (1+p1/100)*(1-p2/100); v = (f-1)*100
+    return gt('factor', f'Een prijs stijgt eerst {p1}% en daalt daarna {p2}%. Hoeveel procent is de totale verandering? Een daling geef je met een min.', pr(v),
+              f'{nl(1+p1/100)} × {nl(1-p2/100)} = {nl(f, 4)}, dus {nl(v, 1)}%.', eenheid='%', fouten=[[p1-p2, 'Je mag de procenten niet optellen: vermenigvuldig de factoren.']] if p1 != p2 or True else None)
+def pc_oud(R):
+    p, o = R.choice([10, 15, 20, 25, 40]), R.choice([40, 60, 80, 120, 200])
+    n = o*(1-p/100)
+    return gt('oud', f'Na {p}% korting kost een artikel € {nl(n)}. Wat was de oude prijs?', o, f'{nl(1-p/100)} × oud = {nl(n)}, dus oud = {nl(n)} : {nl(1-p/100)} = {o}.',
+              eenheid='euro', fouten=[[pr(n*(1+p/100), 2), 'Je mag niet gewoon terug optellen. Deel door de factor.']])
+def pc_oud2(R):
+    p, o = R.choice([5, 8, 12, 21]), R.choice([50, 100, 150, 300])
+    n = o*(1+p/100)
+    return gt('oud', f'Een prijs inclusief {p}% btw is € {nl(n, 2)}. Wat is de prijs zonder btw?', o, f'oud = {nl(n, 2)} : {nl(1+p/100)} = {o}.', tol=0.005, eenheid='euro')
+def pc_totaal(R):
+    p, t = R.choice([20, 25, 30, 40, 15]), R.choice([40, 60, 80, 120, 200])
+    return gt('totaal', f'{nl(p*t/100)} leerlingen is {p}% van alle leerlingen. Hoeveel leerlingen zijn er in totaal?', t,
+              f'1% is {nl(p*t/100)} : {p} = {nl(t/100)}; 100% is {t}.', fouten=[[p*t/100*p/100, 'Deel door het percentage en vermenigvuldig met 100.']])
+def pc_punt(R):
+    a = R.choice([10, 20, 25, 40, 8]); b = a + R.choice([2, 5, 10])
+    if R.random() < .5:
+        return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procentpunt stijgt het?', b-a, f'{b} − {a} = {b-a} procentpunt.', rtti='R')
+    return gt('punt', f'Het percentage stemmers stijgt van {a}% naar {b}%. Met hoeveel procent stijgt het? Rond af op één decimaal.', pr((b-a)/a*100),
+              f'({b} − {a}) : {a} × 100% ≈ {nl((b-a)/a*100, 1)}%.', eenheid='%', fouten=[[b-a, 'Dat is het aantal procentpunten.']])
+def pc_inter(R):
+    j1, j2 = R.choice([(2010, 2020), (2000, 2010), (2014, 2024)]); w1 = R.choice([400, 520, 1200]); d = R.choice([60, 80, 150, 200])
+    j = R.randint(j1+1, j2-1)
+    v = w1 + d*(j-j1)/(j2-j1)
+    return gt('inter', f'In {j1} waren er {w1} leden, in {j2} {w1+d}. Neem aan dat de groei lineair was. Schat het aantal leden in {j}.', pr(v),
+              f'Per jaar {nl(d)} : {j2-j1} = {nl(d/(j2-j1))}. {w1} + {j-j1} × {nl(d/(j2-j1))} = {nl(v, 1)}.', tol=0.51)
+def pc_misleid(R):
+    a1, n1 = R.choice([(30, 10000), (12, 4000), (45, 15000)]); a2 = a1 + R.randint(5, 20); n2 = n1*R.choice([2, 3])
+    return mc('misleid', f'Stad A: {a1} ongelukken op {n1} inwoners. Stad B: {a2} ongelukken op {n2} inwoners. Waar is het relatief het onveiligst?',
+              ['in stad A', 'in stad B', 'overal even veilig'], 0 if a1/n1 > a2/n2 else 1,
+              f'Relatief: A {nl(a1/n1*1000, 2)} en B {nl(a2/n2*1000, 2)} per 1000 inwoners. Vergelijk niet alleen de absolute aantallen.', 'I')
+def pc_misleid_diagram(R):
+    a = R.choice([180, 200, 240, 300]); p = R.choice([2, 3, 4, 5]); b = round(a*(1+p/100)); start = a - R.choice([5, 10])
+    return mc('misleid', f'Een staafdiagram toont {a} en {b} leden. De tweede staaf lijkt twee keer zo hoog als de eerste. De verticale as begint bij {start}. Wat is er aan de hand?',
+              [f'de as begint niet bij 0, dus het verschil lijkt groter dan het is', 'het aantal leden is echt verdubbeld', 'de staven zijn verkeerd gekleurd'], 0,
+              f'De groei is maar {nl(b-a)} leden ({nl((b-a)/a*100, 1)}%). Omdat de as bij {start} begint, lijkt het verschil groot.', 'I')
+def pc_artikel(R):
+    o, n = R.choice([(2.4, 3), (1.6, 2), (5, 4), (8, 6.8), (12.5, 15)])
+    v = (n-o)/o*100
+    return gt('artikel', f'In een artikel staat: "De omzet ging van {nl(o)} miljoen naar {nl(n)} miljoen euro." Bereken de procentuele verandering. Een daling geef je met een min.', pr(v),
+              f'({nl(n)} − {nl(o)}) : {nl(o)} × 100% = {nl(v, 1)}%.', eenheid='%', rtti='T2')
+
+PROC = dict(
+    bid='procenten', titel='Procenten', pad='../wiskunde/procentenlab/index.html', naam='Procentenlab', oefen='?tab=oefen',
+    jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
+    oms='Deel en geheel, procentuele verandering, vermenigvuldigingsfactor, terugrekenen, procentpunt, interpoleren en misleidende gegevens.',
+    lds=[('deel', 'Je kunt een deel als percentage van het geheel berekenen.'), ('verandering', 'Je kunt een procentuele verandering berekenen.'),
+         ('factor', 'Je kunt rekenen met de vermenigvuldigingsfactor, ook bij twee veranderingen na elkaar.'), ('oud', 'Je kunt terugrekenen naar de oude waarde.'),
+         ('totaal', 'Je kunt van een deel naar het totaal rekenen.'), ('punt', 'Je kunt procent en procentpunt uit elkaar houden.'),
+         ('inter', 'Je kunt interpoleren en extrapoleren.'), ('misleid', 'Je kunt misleidende diagrammen en gegevens herkennen.'),
+         ('artikel', 'Je kunt rekenen met gegevens uit een artikel.')],
+    fams=[pc_deel, pc_deel2, pc_verandering, pc_korting, pc_meer, pc_factor, pc_twee, pc_oud, pc_oud2, pc_totaal, pc_punt, pc_inter, pc_misleid, pc_misleid_diagram, pc_artikel])
+
+# =============================== KANS ===============================
+def brk(t, n):
+    g = math.gcd(t, n); return f'{t//g}/{n//g}' if n//g != 1 else str(t//g)
+def ka_dobbel(R):
+    w = R.choice([('een even getal', 3), ('meer dan 4', 2), ('minder dan 3', 2), ('een 6', 1), ('geen 1', 5), ('een priemgetal', 3)])
+    goed = brk(w[1], 6); fout = {brk(w[1]+1, 6), brk(max(1, w[1]-1), 6), brk(6-w[1], 6) if w[1] != 3 else '1/3'} - {goed}
+    return mc('kans', f'Je gooit één keer met een gewone dobbelsteen. Hoe groot is de kans op {w[0]}?', [goed] + sorted(fout)[:2], 0,
+              f'Gunstig: {w[1]} van de 6 uitkomsten. Kans = {w[1]}/6' + (f' = {goed}.' if goed != f'{w[1]}/6' else '.'), 'T1')
+def ka_zak(R):
+    rd, bl, gr = R.randint(1, 6), R.randint(1, 6), R.randint(1, 6); n = rd+bl+gr; kl = R.choice([('rood', rd), ('blauw', bl), ('groen', gr)])
+    return gt('kans', f'In een zak zitten {rd} rode, {bl} blauwe en {gr} groene knikkers. Je pakt er zonder te kijken één. Hoe groot is de kans op {kl[0]}? Geef je antwoord in procent op één decimaal.',
+              pr(kl[1]/n*100), f'{kl[1]} : {n} × 100% ≈ {nl(kl[1]/n*100, 1)}%.', eenheid='%')
+def ka_relfreq(R):
+    n = R.choice([50, 120, 200, 400]); k = R.randint(n//10, n//4)
+    return gt('relfreq', f'Bij {n} worpen met een dobbelsteen kwam {k} keer een zes. Bereken de relatieve frequentie van zes in procent op één decimaal.', pr(k/n*100),
+              f'{k} : {n} × 100% = {nl(k/n*100, 1)}%.', eenheid='%')
+def ka_wetgroot(R):
+    return mc('relfreq', f'Je gooit eerst {R.choice([10, 20])} keer en daarna {R.choice([1000, 5000])} keer met een munt. Bij welke proef ligt de relatieve frequentie van kop waarschijnlijk dichter bij 50%?',
+              ['bij de kleine proef', 'bij de grote proef', 'bij beide even dichtbij'], 1, 'Hoe vaker je een proef herhaalt, hoe dichter de relatieve frequentie bij de kans komt.', 'I')
+def ka_twee(R):
+    s = R.choice([4, 5, 6, 7, 8, 9, 10]); n = sum(1 for a in range(1, 7) for b in range(1, 7) if a+b == s)
+    return gt('twee', f'Je gooit met twee dobbelstenen en telt de ogen op. Op hoeveel manieren kun je samen {s} gooien? Tel (1, 2) en (2, 1) apart.', n,
+              f'Paren: {", ".join(f"({a}, {s-a})" for a in range(1, 7) if 1 <= s-a <= 6)}. Dat zijn er {n}.', fouten=[[math.ceil(n/2), 'Tel (a, b) en (b, a) allebei.']] if n > 1 else None)
+def ka_twee_kans(R):
+    s = R.choice([5, 6, 7, 8, 9]); n = sum(1 for a in range(1, 7) for b in range(1, 7) if a+b == s)
+    goed = brk(n, 36)
+    return mc('twee', f'Je gooit met twee dobbelstenen. Hoe groot is de kans dat de som {s} is?', [goed, brk(n, 11), brk(n+1, 36)], 0,
+              f'Rooster: 36 uitkomsten, {n} met som {s}. Kans = {n}/36' + (f' = {goed}.' if goed != f'{n}/36' else '.'), 'T1')
+def ka_rooster(R):
+    k = R.choice([2, 3, 4, 5])
+    return gt('rooster', f'Je gooit {k} keer met een munt. Hoeveel verschillende uitkomsten (zoals KMK) zijn er?', 2**k, f'Elke worp 2 mogelijkheden: {" × ".join(["2"]*k)} = {2**k}.',
+              fouten=[[2*k, 'Vermenigvuldig, niet optellen.']])
+def ka_menu(R):
+    a, b, c = R.randint(2, 5), R.randint(2, 6), R.randint(2, 4)
+    return gt('rooster', f'Een menu heeft {a} voorgerechten, {b} hoofdgerechten en {c} toetjes. Hoeveel verschillende menu\'s van drie gangen zijn er?', a*b*c,
+              f'Vermenigvuldigingsregel: {a} × {b} × {c} = {a*b*c}.', fouten=[[a+b+c, 'Je kiest uit álle drie: vermenigvuldig.']])
+def ka_code(R):
+    n, k = R.choice([(10, 3), (10, 4), (26, 2), (5, 3)]); met = R.random() < .5
+    a = n**k if met else math.perm(n, k)
+    wat = {10: 'cijfers (0 t/m 9)', 26: 'letters (a t/m z)', 5: 'kleuren'}[n]
+    return gt('telregel', f'Een code bestaat uit {k} {wat}. {"Een teken mag vaker voorkomen." if met else "Elk teken mag maar één keer voorkomen."} Hoeveel codes zijn er?', a,
+              f'{" × ".join(str(n if met else n-i) for i in range(k))} = {a}.', fouten=[[math.perm(n, k) if met else n**k, 'Let op: mag een teken vaker voorkomen?']])
+def ka_volgorde(R):
+    n = R.randint(5, 9)
+    return gt('telregel', f'{n} lopers doen mee aan een wedstrijd. Op hoeveel manieren kunnen goud, zilver en brons worden verdeeld?', n*(n-1)*(n-2),
+              f'{n} × {n-1} × {n-2} = {n*(n-1)*(n-2)}: zonder herhaling.', fouten=[[n**3, 'Iemand kan niet twee medailles winnen.']])
+def ka_som(R):
+    a, b = R.randint(3, 7), R.randint(2, 6)
+    return gt('telregel', f'Je kiest óf een broodje ({a} soorten) óf een soep ({b} soorten). Hoeveel keuzes heb je?', a+b,
+              f'Somregel bij óf … óf: {a} + {b} = {a+b}.', fouten=[[a*b, 'Je kiest maar één ding: tel op.']])
+
+KANS = dict(
+    bid='kans', titel='Tellen en kans', pad='../wiskunde/kanslab/index.html', naam='Kanslab', oefen='',
+    jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
+    oms='Kansen bij een dobbelsteen of zak knikkers, relatieve frequentie, twee dobbelstenen, rooster en boom, en telregels.',
+    lds=[('kans', 'Je kunt een kans berekenen als gunstige uitkomsten gedeeld door alle uitkomsten.'),
+         ('relfreq', 'Je kunt de relatieve frequentie berekenen en vergelijken met de kans.'),
+         ('twee', 'Je kunt met een rooster kansen bij twee dobbelstenen berekenen.'),
+         ('rooster', 'Je kunt mogelijkheden tellen met een rooster, een boomdiagram of de vermenigvuldigingsregel.'),
+         ('telregel', 'Je kunt tellen met en zonder herhaling en de somregel gebruiken.')],
+    fams=[ka_dobbel, ka_zak, ka_relfreq, ka_wetgroot, ka_twee, ka_twee_kans, ka_rooster, ka_menu, ka_code, ka_volgorde, ka_som])
+
+# =============================== KWADRATISCHE VERGELIJKINGEN ===============================
+def opl(xs):
+    xs = sorted(set(xs))
+    return ' of '.join(f'x = {nl(x)}' for x in xs)
+def kw_factoren(R):
+    p, q = nz(R, -7, 7), nz(R, -7, 7)
+    while p == q or p == -q: q = nz(R, -7, 7)
+    b, c = -(p+q), p*q
+    return mc('factoren', f'Los op: x²{sg(b,"x")}{sg(c)} = 0.', [opl([p, q]), opl([-p, -q]), opl([p, -q])], 0,
+              f'Ontbinden: {hk(p)}{hk(q)} = 0, dus {opl([p, q])}.', 'T1')
+def kw_gemeen(R):
+    a, k = R.choice([1, 2, 3]), nz(R, -6, 6)
+    return mc('factoren', f'Los op: {coef(a)}x²{sg(-a*k,"x")} = 0.', [opl([0, k]), opl([k]), opl([0, -k])], 0,
+              f'x buiten haakjes: {coef(a)}x{hk(k)} = 0, dus x = 0 of x = {nl(k)}. Deel nooit door x: dan verlies je x = 0.', 'T1')
+def kw_bordjes(R):
+    p, k = nz(R, -5, 5), R.choice([1, 2, 3, 4, 5])
+    return mc('kwadraat', f'Los op: {hk(-p)}² = {k*k}.', [opl([-p+k, -p-k]), opl([-p+k]), opl([p+k, p-k])], 0,
+              f'{hk(-p)[1:-1]} = {k} of {hk(-p)[1:-1]} = −{k}. Dus {opl([-p+k, -p-k])}.', 'T1')
+def kw_afsplits(R):
+    p, c = nz(R, -5, 5), R.randint(-6, 6)
+    kaal = lambda n: n > 1 and all(n % (k*k) for k in range(2, int(math.isqrt(n))+1))
+    n = p*p - c
+    while not kaal(n): c = R.randint(-6, 6); n = p*p - c
+    t = f'x = {nl(-p)} + √{n} of x = {nl(-p)} − √{n}'
+    return mc('kwadraat', f'Los exact op met kwadraatafsplitsen: x²{sg(2*p,"x")}{sg(c)} = 0.', [t, f'x = {nl(p)} + √{n} of x = {nl(p)} − √{n}', f'x = {nl(-p)} + √{p*p+c} of x = {nl(-p)} − √{p*p+c}' if p*p+c > 0 and p*p+c != n else f'x = {nl(-p)} + {n} of x = {nl(-p)} − {n}'], 0,
+              f'{hk(-p)}² − {p*p}{sg(c)} = 0 → {hk(-p)}² = {n} → {t}.', 'T1')
+def kw_D(R):
+    a, b, c = nz(R, -3, 4), R.randint(-7, 7), R.randint(-8, 8)
+    D = b*b - 4*a*c
+    return gt('abc', f'Bereken de discriminant van {poly(a,b,c,"y")[4:]} = 0.', D,
+              f'D = b² − 4ac = ({nl(b)})² − 4 · {nl(a)} · {nl(c)} = {nl(D)}.', fouten=[[b*b + 4*a*c, 'Let op: min 4ac.']] if 4*a*c else None)
+def kw_abc(R):
+    while True:
+        a, b, c = R.choice([1, 2, 3, -1, -2]), R.randint(-7, 7), R.randint(-8, 8)
+        D = b*b - 4*a*c
+        if D > 0 and math.isqrt(D)**2 != D: break
+    xs = sorted([(-b + math.sqrt(D))/(2*a), (-b - math.sqrt(D))/(2*a)])
+    return gt('abc', f'Los op met de abc-formule: {poly(a,b,c,"y")[4:]} = 0. Geef de grootste oplossing op twee decimalen.', round(xs[1], 2),
+              f'D = {D}; x = ({nl(-b)} ± √{D}) : {nl(2*a)}; x ≈ {nl(xs[0], 2)} of x ≈ {nl(xs[1], 2)}.', tol=0.005)
+def kw_discr(R):
+    a = R.choice([1, 2, -1]); soort = R.choice([0, 1, 2])
+    if soort == 1:
+        p = nz(R, -4, 4); b, c = -2*a*p, a*p*p
+    else:
+        b = R.randint(-6, 6); c = R.randint(-6, 6)
+        while (b*b-4*a*c > 0) != (soort == 2) or b*b-4*a*c == 0: b, c = R.randint(-6, 6), R.randint(-6, 6)
+    D = b*b - 4*a*c; n = 2 if D > 0 else 1 if D == 0 else 0
+    return mc('discr', f'Hoeveel oplossingen heeft {poly(a,b,c,"y")[4:]} = 0?', ['geen', 'één', 'twee'], n,
+              f'D = {D}. D > 0: twee; D = 0: één; D < 0: geen.', 'T1')
+def kw_methode(R):
+    k = R.choice([
+        ('(x − 3)(x + 5) = 0', 'direct aflezen: een product is 0'),
+        ('x² = 20', 'worteltrekken'),
+        ('x² + 6x − 7 = 0', 'ontbinden in factoren'),
+        ('3x² − 7x + 1 = 0', 'de abc-formule')])
+    opts = ['direct aflezen: een product is 0', 'worteltrekken', 'ontbinden in factoren', 'de abc-formule']
+    return mc('methode', f'Welke methode is het handigst voor {k[0]}?', opts, opts.index(k[1]),
+              'Product = 0: aflezen. Alleen x²: worteltrekken. Mooie getallen: ontbinden. Anders: abc-formule.', 'I')
+def kw_grafiek(R):
+    p, q = nz(R, -5, 5), nz(R, -5, 5)
+    while p == q: q = nz(R, -5, 5)
+    b, c = -(p+q), p*q
+    return mc('grafiek', f'Waar snijdt de grafiek van {poly(1,b,c,"y")} de x-as?', [f'({nl(min(p,q))}, 0) en ({nl(max(p,q))}, 0)', f'({nl(-max(p,q))}, 0) en ({nl(-min(p,q))}, 0)', f'(0, {nl(c)})'], 0,
+              f'Los op: {poly(1,b,c,"y")[4:]} = 0 → {hk(p)}{hk(q)} = 0 → x = {nl(p)} of x = {nl(q)}.', 'T1')
+def kw_context(R):
+    v = R.choice([10, 15, 20, 25, 30]); g = 5
+    return gt('context', f'Een bal wordt omhoog geschoten. De hoogte is h = −5t² + {v}t (h in meter, t in seconden). Na hoeveel seconden is de bal weer op de grond?', v/g,
+              f'−5t² + {v}t = 0 → −5t(t − {nl(v/g)}) = 0 → t = 0 of t = {nl(v/g)}. Op de grond na {nl(v/g)} s.', eenheid='s', rtti='T2')
+def kw_context2(R):
+    w = R.randint(2, 8); extra = R.choice([2, 3, 4, 5])
+    return gt('context', f'Een rechthoekig grasveld is {extra} m langer dan breed. De oppervlakte is {w*(w+extra)} m². Hoe breed is het veld?', w,
+              f'x(x + {extra}) = {w*(w+extra)} → x²{sg(extra,"x")} − {w*(w+extra)} = 0 → (x − {w})(x + {w+extra}) = 0 → x = {w} (een negatieve breedte kan niet).', eenheid='m', rtti='T2')
+
+KWAD = dict(
+    bid='kwadratische-vergelijkingen', titel='Kwadratische vergelijkingen', pad='../wiskunde/kwadratische-vergelijkingen/index.html', naam='lab Kwadratische vergelijkingen', oefen='',
+    jaren=[3], niveaus=['havo'], doelgroep='havo/vwo leerjaar 3',
+    oms='Ontbinden, (x + p)² = c en kwadraatafsplitsen, abc-formule en discriminant, methode kiezen, grafieken en contextopgaven.',
+    lds=[('factoren', 'Je kunt kwadratische vergelijkingen oplossen door te ontbinden in factoren.'),
+         ('kwadraat', 'Je kunt vergelijkingen (x + p)² = c oplossen en kwadraatafsplitsen.'),
+         ('abc', 'Je kunt de discriminant berekenen en de abc-formule gebruiken.'),
+         ('discr', 'Je kunt met de discriminant het aantal oplossingen bepalen.'),
+         ('methode', 'Je kunt de handigste oplosmethode kiezen.'),
+         ('grafiek', 'Je kunt de snijpunten van een parabool met de x-as berekenen.'),
+         ('context', 'Je kunt kwadratische vergelijkingen gebruiken in een context.')],
+    fams=[kw_factoren, kw_gemeen, kw_bordjes, kw_afsplits, kw_D, kw_abc, kw_discr, kw_methode, kw_grafiek, kw_context, kw_context2])
+
+EXTRA = [STAT, PROC, KANS, KWAD]

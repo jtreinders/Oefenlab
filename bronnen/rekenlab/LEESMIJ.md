@@ -1,3 +1,22 @@
+# Rekenlab 4T · 102 vaardigheden en generator 2.18.0
+
+Onder **Getallen** oefenen leerlingen aantallen en nul, eigenschappen van
+bewerkingen en schatten. **Verhoudingen** krijgt breuken van een hoeveelheid.
+**Meten en maten** krijgt prisma-inhoud en aanzichten. Onder **Verbanden**
+staan asschalen en eenvoudige kansen. Zie de [acceptatie en het
+historische ijkpunt](integratie4t/acceptatie.md) en de [reproduceerbare
+dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 4S · 94 vaardigheden en generator 2.17.0
+
+Onder **Meten en maten** staan nu kloktijd, kalender en dienstregeling,
+oppervlakte van driehoek en parallellogram, samengestelde oppervlakte, inhoud
+van balk en kubus, en ruimtelijke vormen. **Verhoudingen** heeft schaalafstanden
+en **Verbanden** kansnotaties. De [acceptatie](integratie4s/acceptatie.md)
+beschrijft het bewijs en de historische controle. De reproduceerbare
+[dekkingsmatrix](inventarisatie/LEESMIJ.md) houdt de 162 ontwerpdoelen apart
+van de runtimevaardigheden. De volgende ronde staat in [#698](https://github.com/jtreinders/Oefenlab/issues/698).
+
 # Rekenlab 4R · 86 vaardigheden en generator 2.16.0
 
 Onder **Meten en maten** oefenen leerlingen vlakke figuren classificeren.

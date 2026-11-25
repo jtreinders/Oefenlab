@@ -1,3 +1,4 @@
+import {beoordeel as beoordeel4s} from './opgaven4s/a/opgave.mjs';
 import {foutpatronen as feedbackA} from './kommagetallen/bouwronde2a/index.mjs';
 import {foutpatronen as feedbackB} from './kommagetallen/bouwronde2b/runtime.mjs';
 import {calibratedVersion} from './versions.mjs';
@@ -48,6 +49,10 @@ export function check(q,raw){
  }
  else if(a.kind==='selection'){
   numericCorrect=Array.isArray(raw)&&raw.length===a.value.length&&new Set(raw).size===raw.length&&a.value.every(value=>raw.includes(value));
+ }
+ else if(a.kind==='round4s-fields'){
+  const beoordeling=beoordeel4s({vraag:{velden:a.velden},oplossingen:a.oplossingen,fouten:a.fouten},raw);
+  numericCorrect=beoordeling.correct;components=beoordeling.components;fieldFeedback=beoordeling.feedback;
  }
  else if(a.kind==='fields'){
   const input=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
@@ -145,7 +150,7 @@ function diagnose(q,raw,r){
  if(a.notation==='decimal'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als kommagetal.');
  if(a.notation==='fraction'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf je antwoord als breuk.');
  if(a.notation==='integer'&&r.numericCorrect&&!r.notationCorrect)return result('notation','Je waarde klopt. Schrijf een heel getal.');
- if(a.kind==='fields')return result('structured-fields',Object.values(r.components).every(Boolean)
+ if(a.kind==='fields'||a.kind==='round4s-fields')return result('structured-fields',Object.values(r.components).every(Boolean)
   ?'Vul alleen de gevraagde vakken in.':'Bekijk de terugkoppeling bij de gemarkeerde vakken.');
  if(a.kind==='composite'){
   const xs=typeof raw==='string'?raw.split(';'):[];
