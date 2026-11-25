@@ -27,16 +27,15 @@ async function runMatrices(){
  return failures;
 }
 
-async function runFollowup(engine,answerStates){
- // Beide vervolgproeven delen een plaats per engine. Een fout in een proef
- // laat de andere doorlopen en wordt meegenomen in de eindcontrole.
- const errors=[];
- if(answerStates){
+async function runFollowup(engine,sharedBrowser){
+ // Beide proeven gebruiken eigen contexten in dezelfde browser. Vang alle
+ // fouten op en wacht op beide suites voordat de browser wordt afgesloten.
+ const checks=[require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede',sharedBrowser})];
+ if(sharedBrowser){
   const port=engine==='chromium'?8116:8117;
-  await require('./browser-answer-states.cjs')({engine,port}).catch(error=>errors.push(error));
+  checks.push(require('./browser-answer-states.cjs')({engine,port,sharedBrowser}));
  }
- await require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede'}).catch(error=>errors.push(error));
- return errors;
+ return (await Promise.allSettled(checks)).filter(result=>result.status==='rejected').map(result=>result.reason);
 }
 
 async function main(){
@@ -67,7 +66,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  for(const engine of [chromium,webkit]){
   const name=engine.name();
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==name){
-   followups.push(runFollowup(name,false));
+   followups.push(runFollowup(name));
    continue;
   }
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -143,8 +142,9 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
   await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
   await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
   await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
-  await browser.close();browser=null;
-  followups.push(runFollowup(name,true));
+  const vervolgBrowser=browser;
+  followups.push(runFollowup(name,vervolgBrowser).finally(()=>vervolgBrowser.close()));
+  browser=null;
  }
  const errors=(await Promise.all([matrices,...followups])).flat();
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');

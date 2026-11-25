@@ -24,7 +24,12 @@ async function main(){
  // Start 4J zodra de afzonderlijke browserproeven klaar zijn. De resterende
  // scherm- en leesproeven kunnen dan op hun eigen browsercontext afronden.
  arithmetic=Promise.all([precision,navigation])
-  .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste'}))
+  .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste',companion:async browserSetup=>{
+   // Deze leerlingproeven gebruiken eigen contexten van dezelfde engines.
+   await require('./browser-4p.cjs')(browserSetup);
+   await require('./browser-classificatie.cjs')(browserSetup);
+   await require('../integratie4t/browser.cjs')(browserSetup);
+  }}))
   .then(()=>({ok:true}),error=>({ok:false,error}));
  let count=0,fixtureNumber=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
@@ -41,7 +46,7 @@ async function main(){
   await pg.waitForFunction(ready);
   await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());
   // Start een nieuw testgeval vanuit opslag met dezelfde origin en assetcache.
-  await pg.goto(url+'?proef='+(++fixtureNumber));await pg.locator('#prompt').waitFor({state:'visible'});}
+  await pg.goto(url+'?proef='+(++fixtureNumber),{waitUntil:'domcontentloaded'});await pg.locator('#prompt').waitFor({state:'visible'});}
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
@@ -76,7 +81,7 @@ async function main(){
   await pg.locator('#check').press('Enter');try{await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor({state:'visible'});}catch(error){throw Error(JSON.stringify({skill:q.skillId,tier:q.tier,variant:q.variant,feedback:await pg.locator('#feedback').innerText(),pending:(await saved(pg))?.session?.pending})+' '+error.message);}const feedback=await pg.locator('#feedback').innerText();assert.match(feedback,/✓ Goed/);
  }
  async function screen(width){const {ctx,pg}=await context(width);for(const id of (process.env.REKENLAB_QUICK?[]:Object.keys(skills)))for(const tier of (width===1280?[1,2,3,4,5]:[1,5]))for(const variant of (width===1280?skills[id].variants:[skills[id].variants[tier===1?0:1]])){
-   const q=await fixture(pg,id,tier,variant);await pg.locator('#reset').click();await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
+   const q=await fixture(pg,id,tier,variant);await pg.locator('#reset').press('Enter');await fill(pg,q);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),`${id} ${width}: overloop`);count++;
   }
   if(width===1280){const q=await fixture(pg,'c.graph',3);await fill(pg,q,'mouse');await pg.screenshot({path:path.join(root,'../rekenlab-desktop.png'),fullPage:true});}
   await ctx.close();

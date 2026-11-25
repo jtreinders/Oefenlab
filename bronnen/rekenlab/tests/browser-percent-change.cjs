@@ -45,7 +45,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());
     // Een nieuw geval start een document met dezelfde origin en browsercache.
     // Herladen van de lopende reeks zelf blijft onderdeel van de leerlingproef.
-    await pg.goto(url+'?proef='+serial);
+    await pg.goto(url+'?proef='+serial,{waitUntil:'domcontentloaded'});
     await pg.locator('#prompt').waitFor({state:'visible'});
     assert.deepEqual((await saved()).session.pending,p.session.pending);
    }
@@ -53,7 +53,8 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     const visible={...q,prompt:await pg.locator('#prompt').innerText(),data:q.data.options?{options:await pg.locator('[data-choice]').evaluateAll(nodes=>nodes.map(b=>({value:b.dataset.choice,label:b.textContent})))}:q.data};
     const expected=oracle(visible);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
-    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){if(method==='touch')await fields.nth(i).tap();await fields.nth(i).fill(compact(values[i]));}
+    // fill zet de focus en stuurt een invoergebeurtenis. Keuze en Controleer blijven echte touchacties.
+    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){await fields.nth(i).fill(compact(values[i]));}
      if(method==='keyboard'&&values.length>1){await fields.first().press('Enter');assert.equal(await fields.nth(1).evaluate(e=>e===document.activeElement),true);}
     }
     if(method==='touch')await pg.locator('#check').tap();else if(!q.data.options)await pg.locator('.ratio-value').last().press('Enter');else await pg.locator('#check').press('Enter');
@@ -68,9 +69,10 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant:skills[id].variants[0],seed});p.internal=null;await load(p);
     for(const [turn,variant]of skills[id].variants.entries()){
      if(turn){if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();}
-     const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
+     const pending=(await saved()).session.pending;
+     const q=generate(pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
-    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal(pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     assert.equal(await pg.getByRole('region',{name:'Begrippen bij procentuele verandering'}).count(),1);
     assert.equal(await pg.locator('#feedback').getAttribute('role'),'status');
     assert.equal(await pg.locator('#prompt').getAttribute('tabindex'),'-1');

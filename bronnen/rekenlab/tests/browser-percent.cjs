@@ -44,14 +44,15 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());
     // Een nieuw geval start een document met dezelfde origin en browsercache.
     // Herladen van de lopende reeks zelf blijft onderdeel van de leerlingproef.
-    await pg.goto(url+'?proef='+serial);
+    await pg.goto(url+'?proef='+serial,{waitUntil:'domcontentloaded'});
     await pg.locator('#prompt').waitFor({state:'visible'});
     assert.deepEqual((await saved()).session.pending,p.session.pending);
    }
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
-    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){if(method==='touch')await fields.nth(i).tap();await fields.nth(i).fill(String(values[i]));}
+    // fill zet de focus en stuurt een invoergebeurtenis. Keuze en Controleer blijven echte touchacties.
+    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){await fields.nth(i).fill(String(values[i]));}
      if(method==='keyboard'&&values.length>1){await fields.first().press('Enter');assert.equal(await fields.nth(1).evaluate(e=>e===document.activeElement),true);}
     }
     if(method==='touch')await pg.locator('#check').tap();else await pg.locator('#check').press('Enter');
@@ -66,9 +67,10 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant:skills[id].variants[0],seed});p.internal=null;await load(p);
     for(const [turn,variant]of skills[id].variants.entries()){
      if(turn){if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();}
-     const q=generate((await saved()).session.pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
+     const pending=(await saved()).session.pending;
+     const q=generate(pending);assert.equal(q.skillId,id);assert.equal(q.tier,tier);assert.equal(q.variant,variant);
      assert.equal(await pg.locator('#check').isVisible(),true);assert.equal(await pg.locator('#check').innerText(),'Controleer');
-    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+    assert.equal(pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),String(oracle(q)).split(';').length);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));}
     if(process.env.REKENLAB_SCREENSHOTS&&(tier===5))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
