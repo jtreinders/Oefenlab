@@ -7,10 +7,9 @@ const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
 let server,browser,answerStates,matrices;
 
-async function runMatrices(secondWorkerReady){
+async function runMatrices(){
  // Elk matrixproces heeft eigen browser, origin en opslag. Start de grootste
- // proeven terwijl de basismatrix loopt. De tweede worker wacht op de
- // antwoordtoestandproef, zodat er hoogstens drie browsers tegelijk lopen.
+ // proeven op beide engines terwijl de basismatrix loopt.
  const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142]];
  const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>({matrix,port:port+offset,engine})));
  const failures=[];
@@ -26,8 +25,13 @@ async function runMatrices(secondWorkerReady){
    }catch(error){failures.push(error);}
   }
  }
- await Promise.all([run(),secondWorkerReady.then(run)]);
+ await Promise.all([run(),run()]);
  if(failures.length)throw new AggregateError(failures,'Mobiele browsermatrices mislukt');
+}
+
+function runAnswerStates(){
+ // Deze proef gebruikt een eigen server (8116) en browsercontexten.
+ return require('./browser-answer-states.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
 }
 
 async function main(){
@@ -54,10 +58,7 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'inherit'});
  const deadline=Date.now()+10000;
  while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
- // Eigen server (8116), contexts en browser; deze proef deelt geen toestand
- // met de basisproef (8099). Beide blijven verplicht, ook bij een fout.
- answerStates=require('./browser-answer-states.cjs')().then(()=>({ok:true}),error=>({ok:false,error}));
- matrices=runMatrices(answerStates).then(()=>({ok:true}),error=>({ok:false,error}));
+ matrices=runMatrices().then(()=>({ok:true}),error=>({ok:false,error}));
  for(const engine of [chromium,webkit]){
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==(engine===chromium?'chromium':'webkit'))continue;
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
@@ -138,9 +139,18 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  // contexten terwijl de procentmatrices op hun eigen origins afronden.
  const arithmetic=require('./browser-arithmetic.cjs')({base,part:'basis-tweede'})
   .then(()=>({ok:true}),error=>({ok:false,error}));
+ // Start de korte antwoordtoestandproef zodra een plaats vrijkomt.
+ await Promise.race([matrices,arithmetic]);
+ answerStates=runAnswerStates();
  const outcomes=await Promise.all([answerStates,matrices,arithmetic]);
  const errors=outcomes.filter(outcome=>!outcome.ok).map(outcome=>outcome.error);
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
  console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await Promise.all([answerStates,matrices]);await browser?.close();server?.kill();});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{
+ await browser?.close();
+ if(matrices&&!answerStates)answerStates=runAnswerStates();
+ const outcomes=await Promise.all([answerStates,matrices]);
+ if(process.exitCode)for(const outcome of outcomes)if(outcome&&!outcome.ok)console.error(outcome.error);
+ server?.kill();
+});
