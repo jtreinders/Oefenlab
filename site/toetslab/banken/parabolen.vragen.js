@@ -1,5 +1,8 @@
 /* Vragenbank: Parabolen (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Parabolenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
+   Eigen vragen bij het Parabolenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
+   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
+*/
 (function(){
 const L=['../wiskunde/parabolenlab.html?tab=oefen','Oefen dit in het Parabolenlab'];
 TOETSLAB.add({
@@ -14,18 +17,66 @@ TOETSLAB.add({
   {id:'opst',t:'Je kunt formules van parabolen opstellen.',lab:L}
  ],
  vragen:[
-  {ld:'fw',type:'getal',q:'f(x) = x² − 3x + 2. Bereken f(−2).',a:12,tol:0.05,uitleg:'(−2)² − 3 · −2 + 2 = 4 + 6 + 2 = 12.',rtti:'T1',fouten:[[0,'Let op: (−2)² = 4 en −3 · −2 = +6.']],id:'par1'},
-  {ld:'fw',type:'getal',q:'f(x) = −2x² + 5. Bereken f(3).',a:-13,tol:0.05,uitleg:'−2 · 3² + 5 = −2 · 9 + 5 = −13.',rtti:'T1',fouten:[[41,'Eerst kwadrateren, dan keer −2.']],id:'par2'},
-  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = 3x² − 2x','y = −0,5x² + 4','y = (x − 2)² − 1'],a:1,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3'},
-  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = 2x² − 7x + 5 de y-as? Geef de y-coördinaat.',a:5,tol:0.05,uitleg:'Bij x = 0 blijft c = 5 over.',rtti:'R',id:'par4'},
-  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = 2x² − 12x + 3.',a:3,tol:0.05,uitleg:'x-top = −b : 2a = 12 : 4 = 3.',rtti:'T1',fouten:[[-3,'Je vergat het minteken: x = −b : 2a.'],[6,'Deel door 2a, niet door a.']],id:'par5'},
-  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² + 4x − 1.',a:-5,tol:0.05,uitleg:'x-top = −4 : 2 = −2; f(−2) = 4 − 8 − 1 = −5.',rtti:'T1',id:'par6'},
-  {ld:'nul',type:'getal',q:'f(x) = 3(x − 1)(x + 5). Bereken de x-coördinaat van de top.',a:-2,tol:0.05,uitleg:'Midden tussen 1 en −5: (1 + −5) : 2 = −2.',rtti:'T1',id:'par7'},
-  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = −(x + 4)(x − 6)?',opts:['x = 4 en x = −6','x = −4 en x = 6','x = −1, x = 4 en x = 6'],a:1,uitleg:'Elk haakje is 0: x + 4 = 0 geeft x = −4, x − 6 = 0 geeft x = 6.',rtti:'R',id:'par8'},
-  {ld:'topvorm',type:'mc',q:'Wat is de top van y = −2(x + 3)² + 7?',opts:['(3, 7)','(−3, 7)','(−3, −7)'],a:1,uitleg:'Bij a(x − p)² + q is de top (p, q). (x + 3) hoort bij p = −3.',rtti:'R',id:'par9'},
-  {ld:'topvorm',type:'jo',q:'y = 0,5(x − 4)² − 2. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',false],['De top is (4, −2).',true],['Het is een dalparabool.',true]],uitleg:'a = 0,5: breder dan y = x², dalparabool, top (4, −2).',rtti:'R',id:'par10'},
-  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten −1 en 3 en gaat door (0, −6). Bereken a in y = a(x + 1)(x − 3).',a:2,tol:0.05,uitleg:'−6 = a · 1 · −3, dus a = 2.',rtti:'T2',id:'par11'},
-  {ld:'opst',type:'getal',q:'Een parabool heeft top (2, 1) en gaat door (4, 9). Bereken a in y = a(x − 2)² + 1.',a:2,tol:0.05,uitleg:'9 = a · 4 + 1, dus a = 2.',rtti:'T2',id:'par12'}
+  {ld:'fw',type:'getal',q:'f(x) = x² − 3x + 2. Bereken f(−2).',a:12,tol:0.05,uitleg:'(−2)² − 3 · −2 + 2 = 4 + 6 + 2 = 12.',rtti:'T1',fouten:[[0,'Let op: (−2)² = 4 en −3 · −2 = +6.']],id:'par1',familie:'par1'},
+  {ld:'fw',type:'getal',q:'f(x) = x² + 3x + 5. Bereken f(−3).',a:5,tol:0.05,uitleg:'(−3)² − 9 + 5 = 5.',rtti:'T1',fouten:[[-13,'Let op: (−3)² = 9.']],id:'par1-2',familie:'par1'},
+  {ld:'fw',type:'getal',q:'f(x) = x² + x − 5. Bereken f(2).',a:1,tol:0.05,uitleg:'(2)² + 2 − 5 = 1.',rtti:'T1',fouten:[[-7,'Let op: (2)² = 4.']],id:'par1-3',familie:'par1'},
+  {ld:'fw',type:'getal',q:'f(x) = x² − 3x − 2. Bereken f(3).',a:-2,tol:0.05,uitleg:'(3)² − 9 − 2 = −2.',rtti:'T1',fouten:[[-20,'Let op: (3)² = 9.']],id:'par1-4',familie:'par1'},
+  {ld:'fw',type:'getal',q:'f(x) = x² − 4x − 1. Bereken f(3).',a:-4,tol:0.05,uitleg:'(3)² − 12 − 1 = −4.',rtti:'T1',fouten:[[-22,'Let op: (3)² = 9.']],id:'par1-5',familie:'par1'},
+  {ld:'fw',type:'getal',q:'f(x) = −2x² + 5. Bereken f(3).',a:-13,tol:0.05,uitleg:'−2 · 3² + 5 = −2 · 9 + 5 = −13.',rtti:'T1',fouten:[[41,'Eerst kwadrateren, dan keer −2.']],id:'par2',familie:'par2'},
+  {ld:'fw',type:'getal',q:'f(x) = 3x² − 3. Bereken f(2).',a:9,tol:0.05,uitleg:'3 · 2² − 3 = 3 · 4 − 3 = 9.',rtti:'T1',fouten:[[33,'Eerst kwadrateren, dan keer a.']],id:'par2-2',familie:'par2'},
+  {ld:'fw',type:'getal',q:'f(x) = 3x² − 4. Bereken f(3).',a:23,tol:0.05,uitleg:'3 · 3² − 4 = 3 · 9 − 4 = 23.',rtti:'T1',fouten:[[77,'Eerst kwadrateren, dan keer a.']],id:'par2-3',familie:'par2'},
+  {ld:'fw',type:'getal',q:'f(x) = 2x² − 8. Bereken f(2).',a:0,tol:0.05,uitleg:'2 · 2² − 8 = 2 · 4 − 8 = 0.',rtti:'T1',fouten:[[8,'Eerst kwadrateren, dan keer a.']],id:'par2-4',familie:'par2'},
+  {ld:'fw',type:'getal',q:'f(x) = 3x² + 7. Bereken f(3).',a:34,tol:0.05,uitleg:'3 · 3² + 7 = 3 · 9 + 7 = 34.',rtti:'T1',fouten:[[88,'Eerst kwadrateren, dan keer a.']],id:'par2-5',familie:'par2'},
+  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = 3x² − 2x','y = −0,5x² + 4','y = (x − 2)² − 1'],a:1,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3',familie:'par3'},
+  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = −0,5x² − 2x + 3','y = 0,5x² + 4x + 2','y = 0,5(x − 2)² + 1'],a:0,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3-2',familie:'par3'},
+  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = −2x² − x − 1','y = 2x² − 2x − 4','y = 2(x − 1)² + 3'],a:0,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3-3',familie:'par3'},
+  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = −2x² − x + 2','y = 2x² − 3x + 1','y = 2(x − 2)² + 5'],a:0,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3-4',familie:'par3'},
+  {ld:'vorm',type:'mc',q:'Welke parabool is een bergparabool?',opts:['y = −2x² − 4x + 5','y = 2x² − 4x − 3','y = 2(x − 1)² + 4'],a:0,uitleg:'Bij een negatieve a is het een bergparabool.',rtti:'R',id:'par3-5',familie:'par3'},
+  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = 2x² − 7x + 5 de y-as? Geef de y-coördinaat.',a:5,tol:0.05,uitleg:'Bij x = 0 blijft c = 5 over.',rtti:'R',id:'par4',familie:'par4'},
+  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = 2x² − 7x − 5 de y-as? Geef de y-coördinaat.',a:-5,tol:0.05,uitleg:'Bij x = 0 blijft c = −5 over.',rtti:'R',id:'par4-2',familie:'par4'},
+  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = 2x² + x − 1 de y-as? Geef de y-coördinaat.',a:-1,tol:0.05,uitleg:'Bij x = 0 blijft c = −1 over.',rtti:'R',id:'par4-3',familie:'par4'},
+  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = 3x² + 6 de y-as? Geef de y-coördinaat.',a:6,tol:0.05,uitleg:'Bij x = 0 blijft c = 6 over.',rtti:'R',id:'par4-4',familie:'par4'},
+  {ld:'vorm',type:'getal',q:'In welk punt snijdt y = −2x² − 4x + 3 de y-as? Geef de y-coördinaat.',a:3,tol:0.05,uitleg:'Bij x = 0 blijft c = 3 over.',rtti:'R',id:'par4-5',familie:'par4'},
+  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = 2x² − 12x + 3.',a:3,tol:0.05,uitleg:'x-top = −b : 2a = 12 : 4 = 3.',rtti:'T1',fouten:[[-3,'Je vergat het minteken: x = −b : 2a.'],[6,'Deel door 2a, niet door a.']],id:'par5',familie:'par5'},
+  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = 3x² + 6x + 5.',a:-1,tol:0.05,uitleg:'x-top = −b : 2a = −6 : 6 = −1.',rtti:'T1',fouten:[[1,'Je vergat het minteken: x = −b : 2a.'],[-2,'Deel door 2a, niet door a.']],id:'par5-2',familie:'par5'},
+  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = −2x² + 8x − 6.',a:2,tol:0.05,uitleg:'x-top = −b : 2a = −8 : −4 = 2.',rtti:'T1',fouten:[[-2,'Je vergat het minteken: x = −b : 2a.'],[4,'Deel door 2a, niet door a.']],id:'par5-3',familie:'par5'},
+  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = −2x² + 8x − 3.',a:2,tol:0.05,uitleg:'x-top = −b : 2a = −8 : −4 = 2.',rtti:'T1',fouten:[[-2,'Je vergat het minteken: x = −b : 2a.'],[4,'Deel door 2a, niet door a.']],id:'par5-4',familie:'par5'},
+  {ld:'top',type:'getal',q:'Bereken de x-coördinaat van de top van f(x) = −x² − 2x + 2.',a:-1,tol:0.05,uitleg:'x-top = −b : 2a = 2 : −2 = −1.',rtti:'T1',fouten:[[1,'Je vergat het minteken: x = −b : 2a.']],id:'par5-5',familie:'par5'},
+  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² + 4x − 1.',a:-5,tol:0.05,uitleg:'x-top = −4 : 2 = −2; f(−2) = 4 − 8 − 1 = −5.',rtti:'T1',id:'par6',familie:'par6'},
+  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² + 6x − 4.',a:-13,tol:0.05,uitleg:'x-top = −6 : 2 = −3; f(−3) = 9 − 18 − 4 = −13.',rtti:'T1',id:'par6-2',familie:'par6'},
+  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² − 8x.',a:-16,tol:0.05,uitleg:'x-top = 8 : 2 = 4; f(4) = 16 − 32 + 0 = −16.',rtti:'T1',id:'par6-3',familie:'par6'},
+  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² − 8x − 5.',a:-21,tol:0.05,uitleg:'x-top = 8 : 2 = 4; f(4) = 16 − 32 − 5 = −21.',rtti:'T1',id:'par6-4',familie:'par6'},
+  {ld:'top',type:'getal',q:'Bereken de y-coördinaat van de top van f(x) = x² − 4x.',a:-4,tol:0.05,uitleg:'x-top = 4 : 2 = 2; f(2) = 4 − 8 + 0 = −4.',rtti:'T1',id:'par6-5',familie:'par6'},
+  {ld:'nul',type:'getal',q:'f(x) = 3(x − 1)(x + 5). Bereken de x-coördinaat van de top.',a:-2,tol:0.05,uitleg:'Midden tussen 1 en −5: (1 + −5) : 2 = −2.',rtti:'T1',id:'par7',familie:'par7'},
+  {ld:'nul',type:'getal',q:'f(x) = 2(x − 2)(x − 6). Bereken de x-coördinaat van de top.',a:4,tol:0.05,uitleg:'Midden tussen 2 en 6: (2 + 6) : 2 = 4.',rtti:'T1',id:'par7-2',familie:'par7'},
+  {ld:'nul',type:'getal',q:'f(x) = −(x + 5)(x − 5). Bereken de x-coördinaat van de top.',a:0,tol:0.05,uitleg:'Midden tussen −5 en 5: (−5 + 5) : 2 = 0.',rtti:'T1',id:'par7-3',familie:'par7'},
+  {ld:'nul',type:'getal',q:'f(x) = −3(x + 5)(x + 3). Bereken de x-coördinaat van de top.',a:-4,tol:0.05,uitleg:'Midden tussen −5 en −3: (−5 + −3) : 2 = −4.',rtti:'T1',id:'par7-4',familie:'par7'},
+  {ld:'nul',type:'getal',q:'f(x) = −(x − 1)(x + 5). Bereken de x-coördinaat van de top.',a:-2,tol:0.05,uitleg:'Midden tussen 1 en −5: (1 + −5) : 2 = −2.',rtti:'T1',id:'par7-5',familie:'par7'},
+  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = −(x + 4)(x − 6)?',opts:['x = 4 en x = −6','x = −4 en x = 6','x = −1, x = 4 en x = 6'],a:1,uitleg:'Elk haakje is 0: x + 4 = 0 geeft x = −4, x − 6 = 0 geeft x = 6.',rtti:'R',id:'par8',familie:'par8'},
+  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = 2(x − 1)(x − 5)?',opts:['x = 1 en x = 5','x = −1 en x = −5','x = 2, x = 1 en x = 5'],a:0,uitleg:'Elk haakje is 0: x − 1 = 0 geeft x = 1, x − 5 = 0 geeft x = 5.',rtti:'R',id:'par8-2',familie:'par8'},
+  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = −(x + 2)(x + 6)?',opts:['x = −2 en x = −6','x = 2 en x = 6','x = −1, x = −2 en x = −6'],a:0,uitleg:'Elk haakje is 0: x + 2 = 0 geeft x = −2, x + 6 = 0 geeft x = −6.',rtti:'R',id:'par8-3',familie:'par8'},
+  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = −(x + 1)(x − 2)?',opts:['x = −1 en x = 2','x = 1 en x = −2','x = −1, x = −1 en x = 2'],a:0,uitleg:'Elk haakje is 0: x + 1 = 0 geeft x = −1, x − 2 = 0 geeft x = 2.',rtti:'R',id:'par8-4',familie:'par8'},
+  {ld:'nul',type:'mc',q:'Wat zijn de nulpunten van f(x) = 2(x + 1)(x + 3)?',opts:['x = −1 en x = −3','x = 1 en x = 3','x = 2, x = −1 en x = −3'],a:0,uitleg:'Elk haakje is 0: x + 1 = 0 geeft x = −1, x + 3 = 0 geeft x = −3.',rtti:'R',id:'par8-5',familie:'par8'},
+  {ld:'topvorm',type:'mc',q:'Wat is de top van y = −2(x + 3)² + 7?',opts:['(3, 7)','(−3, 7)','(−3, −7)'],a:1,uitleg:'Bij a(x − p)² + q is de top (p, q). (x + 3) hoort bij p = −3.',rtti:'R',id:'par9',familie:'par9'},
+  {ld:'topvorm',type:'mc',q:'Wat is de top van y = −2(x + 4)² − 1?',opts:['(−4, −1)','(4, −1)','(4, 1)'],a:0,uitleg:'Bij a(x − p)² + q is de top (p, q). (x + 4) hoort bij p = −4.',rtti:'R',id:'par9-2',familie:'par9'},
+  {ld:'topvorm',type:'mc',q:'Wat is de top van y = −(x − 3)² + 6?',opts:['(3, 6)','(−3, 6)','(−3, −6)'],a:0,uitleg:'Bij a(x − p)² + q is de top (p, q). (x − 3) hoort bij p = 3.',rtti:'R',id:'par9-3',familie:'par9'},
+  {ld:'topvorm',type:'mc',q:'Wat is de top van y = 3(x − 5)² − 6?',opts:['(5, −6)','(−5, −6)','(−5, 6)'],a:0,uitleg:'Bij a(x − p)² + q is de top (p, q). (x − 5) hoort bij p = 5.',rtti:'R',id:'par9-4',familie:'par9'},
+  {ld:'topvorm',type:'mc',q:'Wat is de top van y = −2(x − 5)² + 2?',opts:['(5, 2)','(−5, 2)','(−5, −2)'],a:0,uitleg:'Bij a(x − p)² + q is de top (p, q). (x − 5) hoort bij p = 5.',rtti:'R',id:'par9-5',familie:'par9'},
+  {ld:'topvorm',type:'jo',q:'y = 0,5(x − 4)² − 2. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',false],['De top is (4, −2).',true],['Het is een dalparabool.',true]],uitleg:'a = 0,5: breder dan y = x², dalparabool, top (4, −2).',rtti:'R',id:'par10',familie:'par10'},
+  {ld:'topvorm',type:'jo',q:'y = 0,5(x − 5)² − 6. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',false],['De top is (5, −6).',true],['Het is een dalparabool.',true]],uitleg:'a = 0,5: breder dan y = x², dalparabool, top (5, −6).',rtti:'R',id:'par10-2',familie:'par10'},
+  {ld:'topvorm',type:'jo',q:'y = −0,5(x − 1)² + 3. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',false],['De top is (1, 3).',true],['Het is een dalparabool.',false]],uitleg:'a = −0,5: breder dan y = x², bergparabool, top (1, 3).',rtti:'R',id:'par10-3',familie:'par10'},
+  {ld:'topvorm',type:'jo',q:'y = −0,5(x + 5)² + 2. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',false],['De top is (−5, 2).',true],['Het is een dalparabool.',false]],uitleg:'a = −0,5: breder dan y = x², bergparabool, top (−5, 2).',rtti:'R',id:'par10-4',familie:'par10'},
+  {ld:'topvorm',type:'jo',q:'y = 2(x + 2)² + 6. Juist of onjuist?',rij:[['De parabool is smaller dan y = x².',true],['De top is (−2, 6).',true],['Het is een dalparabool.',true]],uitleg:'a = 2: smaller dan y = x², dalparabool, top (−2, 6).',rtti:'R',id:'par10-5',familie:'par10'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten −1 en 3 en gaat door (0, −6). Bereken a in y = a(x + 1)(x − 3).',a:2,tol:0.05,uitleg:'−6 = a · 1 · −3, dus a = 2.',rtti:'T2',id:'par11',familie:'par11'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten −2 en 3 en gaat door (0, 6). Bereken a in y = a(x + 2)(x − 3).',a:-1,tol:0.05,uitleg:'6 = a · 2 · −3 = −6a, dus a = −1.',rtti:'T2',id:'par11-2',familie:'par11'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten 3 en 1 en gaat door (0, 3). Bereken a in y = a(x − 3)(x − 1).',a:1,tol:0.05,uitleg:'3 = a · −3 · −1 = 3a, dus a = 1.',rtti:'T2',id:'par11-3',familie:'par11'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten 4 en −2 en gaat door (0, 8). Bereken a in y = a(x − 4)(x + 2).',a:-1,tol:0.05,uitleg:'8 = a · −4 · 2 = −8a, dus a = −1.',rtti:'T2',id:'par11-4',familie:'par11'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft nulpunten −3 en 1 en gaat door (0, 3). Bereken a in y = a(x + 3)(x − 1).',a:-1,tol:0.05,uitleg:'3 = a · 3 · −1 = −3a, dus a = −1.',rtti:'T2',id:'par11-5',familie:'par11'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (2, 1) en gaat door (4, 9). Bereken a in y = a(x − 2)² + 1.',a:2,tol:0.05,uitleg:'9 = a · 4 + 1, dus a = 2.',rtti:'T2',id:'par12',familie:'par12'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (−4, 1) en gaat door (−3, −2). Bereken a in y = a(x + 4)² + 1.',a:-3,tol:0.05,uitleg:'−2 = a · 1 + 1, dus −3 = 1a en a = −3.',rtti:'T2',id:'par12-2',familie:'par12'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (−4, 5) en gaat door (−3, 4). Bereken a in y = a(x + 4)² + 5.',a:-1,tol:0.05,uitleg:'4 = a · 1 + 5, dus −1 = 1a en a = −1.',rtti:'T2',id:'par12-3',familie:'par12'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (4, −1) en gaat door (5, 0). Bereken a in y = a(x − 4)² − 1.',a:1,tol:0.05,uitleg:'0 = a · 1 − 1, dus 1 = 1a en a = 1.',rtti:'T2',id:'par12-4',familie:'par12'},
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (−3, −5) en gaat door (−4, −4). Bereken a in y = a(x + 3)² − 5.',a:1,tol:0.05,uitleg:'−4 = a · 1 − 5, dus 1 = 1a en a = 1.',rtti:'T2',id:'par12-5',familie:'par12'}
  ]
 });
 })();
