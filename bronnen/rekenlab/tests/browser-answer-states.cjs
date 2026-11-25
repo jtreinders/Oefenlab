@@ -1,13 +1,14 @@
 // Echte productie-UI/worker: antwoordtoestanden, eerste bewijs en herstel.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8116';
+const url=base+'/wiskunde/rekenlab/';
 module.exports=async function answerStates(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
- const server=spawn(process.env.PYTHON||'python3',['-m','http.server','8116','--bind','127.0.0.1','--directory',path.join(root,'site')],{stdio:'ignore'});
+ const server=startBrowserServer(8116);
  let browser,count=0;
  try{
   const deadline=Date.now()+10000;while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
@@ -20,11 +21,15 @@ module.exports=async function answerStates(){
     pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});
     pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))errors.push('extern '+r.url());});
     const saved=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));
+    await pg.goto(url);
     async function load(id,variant){
      const p=new Practice();p.start({skillIds:[id],seed:73});if(variant)p.session.pending.variant=variant;
-     await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled);
+     await pg.waitForFunction(()=>!document.getElementById('start').disabled);
      await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});
-     await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor();return generate(p.session.pending);
+     await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());
+     // Een nieuw proefgeval opent een document met dezelfde origin en assetcache.
+     await pg.goto(url+'?proef='+id);
+     await pg.locator('#prompt').waitFor();return generate(p.session.pending);
     }
     async function buttons(state){
      if(state==='correct'){

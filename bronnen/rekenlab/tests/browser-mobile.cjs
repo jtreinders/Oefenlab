@@ -9,13 +9,18 @@ let server,browser,answerStates,matrices;
 
 async function runMatrices(){
  // Elk matrixproces heeft eigen browser, origin en opslag. Start de grootste
- // proeven op beide engines terwijl de basismatrix loopt.
- const suites=[['browser-percent-change.cjs',8144],['browser-percent.cjs',8142]];
- const tasks=suites.flatMap(([matrix,port])=>['chromium','webkit'].map((engine,offset)=>({matrix,port:port+offset,engine})));
+ // proeven op beide engines terwijl de basismatrix loopt. Geef daarna de
+ // langzamere WebKit-matrix voor procenten de eerst vrijgekomen plaats.
+ const tasks=[
+  ['browser-percent-change.cjs',8144,'chromium'],
+  ['browser-percent-change.cjs',8145,'webkit'],
+  ['browser-percent.cjs',8143,'webkit'],
+  ['browser-percent.cjs',8142,'chromium'],
+ ];
  const failures=[];
  async function run(){
   for(let task=tasks.shift();task;task=tasks.shift()){
-   const {matrix,port,engine}=task;
+   const [matrix,port,engine]=task;
    try{
     await new Promise((resolve,reject)=>{
      const child=spawn(process.execPath,[path.join(__dirname,matrix)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port),REKENLAB_ENGINE:engine}});
