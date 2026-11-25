@@ -24,11 +24,11 @@ async function main(){
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
    async function ready(){await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});}
-   async function load(p){const url=base+'/wiskunde/rekenlab/';if(pg.url().split('?')[0]!==url)await pg.goto(url);await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.goto(url+'?proef='+serial);await pg.locator('#prompt').waitFor({state:'visible'});}
+   async function load(p){const url=base+'/wiskunde/rekenlab/';if(pg.url().split('?')[0]!==url)await pg.goto(url);await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.goto(url+'?proef='+serial,{waitUntil:'domcontentloaded'});await pg.locator('#prompt').waitFor({state:'visible'});}
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
-    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){if(method==='touch')await fields.nth(i).tap();await fields.nth(i).fill(String(values[i]));}
+    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){await fields.nth(i).fill(String(values[i]));}
      if(method==='keyboard'&&values.length>1){await fields.first().press('Enter');assert.equal(await fields.nth(1).evaluate(e=>e===document.activeElement),true);}
     }
     if(method==='touch')await pg.locator('#check').tap();else await pg.locator('#check').press('Enter');
@@ -36,19 +36,37 @@ async function main(){
     catch(error){throw Error(JSON.stringify({engine,width,skillId:q.skillId,tier:q.tier,variant:q.variant,seed:q.seed,expected,feedback:await pg.locator('#feedback').innerText(),pending:(await saved())?.session?.pending})+' '+error.message);}
    }
    let count=0;
-   for(const id of ratioIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
-    const p=new Practice();p.start({skillIds:[id],sessionId:'ratio-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
-    const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
-    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
-     if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
-     if(q.skillId==='rk.v.004'){
-      await pg.locator('.ratio-value').first().fill('1/2');await pg.locator('.ratio-value').nth(1).fill('7,5');await pg.reload();await pg.locator('#prompt').waitFor();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'1/2');assert.equal(await pg.locator('.ratio-value').nth(1).inputValue(),'7,5');await pg.locator('#reset').click();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'');
+   // Hervat de eerste vorm uit opslag. Laat de echte worker in dezelfde
+   // reeks de tweede vorm uitgeven; elke tier houdt beide invoerproeven.
+   for(const id of ratioIds)for(const tier of [1,2,3,4,5]){
+    assert.equal(skills[id].variants.length,2);
+    const p=new Practice();
+    const seed=Math.imul(++serial,2654435761)>>>0;
+    p.start({skillIds:[id],sessionId:'ratio-browser-'+serial,seed:(seed-2654435761)>>>0,now:Date.now()});
+    p.learner.skills[id].tier=tier;
+    Object.assign(p.session.pending,{tier,variant:skills[id].variants[0],seed});
+    await load(p);
+    for(const [turn,variant] of skills[id].variants.entries()){
+     if(turn){
+      serial++;
+      if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');
+      await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
      }
+     const pending=(await saved()).session.pending;
+     const q=generate(pending);
+     assert.equal(q.skillId,id);assert.equal(q.variant,variant);assert.equal(q.tier,tier);
+     assert.equal(q.seed,Math.imul(serial,2654435761)>>>0);
+     assert.equal(pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
+      if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
+      if(q.skillId==='rk.v.004'){
+       await pg.locator('.ratio-value').first().fill('1/2');await pg.locator('.ratio-value').nth(1).fill('7,5');await pg.reload();await pg.locator('#prompt').waitFor();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'1/2');assert.equal(await pg.locator('.ratio-value').nth(1).inputValue(),'7,5');await pg.locator('#reset').click();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'');
+      }
+     }
+     if(process.env.REKENLAB_SCREENSHOTS&&((id==='rk.v.003'&&tier===4)||(id==='rk.v.004'&&tier===5)))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
+     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
+     count++;
     }
-    if(process.env.REKENLAB_SCREENSHOTS&&((id==='rk.v.003'&&tier===4)||(id==='rk.v.004'&&tier===5)))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
-    await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,1);assert.equal(s.session.results[0].correct,true);assert.equal(s.session.results[0].helped,false);
-    count++;
    }
    console.log(`PASS ${engine} ${width}px: ${count} vaardigheid/tier/variantgevallen`);total+=count;
    // Een eindantwoord zonder eenheidswaarde wordt ook via de echte UI afgewezen.

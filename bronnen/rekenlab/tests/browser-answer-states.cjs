@@ -4,9 +4,10 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 const startBrowserServer=require('./browser-server.cjs');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function answerStates({engine:onlyEngine=process.env.REKENLAB_ENGINE,port=8116}={}){
+module.exports=async function answerStates({engine:onlyEngine=process.env.REKENLAB_ENGINE,port=8116,sharedBrowser}={}){
  const base=`http://127.0.0.1:${port}`;
  const url=base+'/wiskunde/rekenlab/';
+ if(sharedBrowser)assert.equal(onlyEngine,sharedBrowser.browserType().name());
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const server=startBrowserServer(port);
@@ -15,7 +16,7 @@ module.exports=async function answerStates({engine:onlyEngine=process.env.REKENL
   const deadline=Date.now()+10000;while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
   for(const engine of [chromium,webkit]){
    if(onlyEngine&&onlyEngine!==engine.name())continue;
-   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
+   browser=sharedBrowser??await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
    for(const width of [375,390,430,768,1280]){
     const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:true,isMobile:width<768}),pg=await ctx.newPage(),errors=[];
     pg.on('pageerror',e=>errors.push(e.message));
@@ -65,9 +66,9 @@ module.exports=async function answerStates({engine:onlyEngine=process.env.REKENL
     }
     assert.deepEqual(errors,[]);await ctx.close();console.log(`PASS ${engine.name()} ${width}px: alle antwoordtoestanden, context, restvelden, hint, eerste bewijs, verbetering, Opnieuw en hervatten`);
    }
-   await browser.close();browser=null;
+   if(!sharedBrowser)await browser.close();browser=null;
   }
   console.log(`PASS ${count} antwoordtoestandscenario's`);
- }finally{await browser?.close();server.kill();}
+ }finally{if(!sharedBrowser)await browser?.close();server.kill();}
 };
 if(require.main===module)module.exports().catch(e=>{console.error(e);process.exitCode=1;});
