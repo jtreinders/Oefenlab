@@ -196,6 +196,16 @@ def pc_artikel(R):
     return gt('artikel', f'In een artikel staat: "De omzet ging van {nl(o)} miljoen naar {nl(n)} miljoen euro." Bereken de procentuele verandering. Een daling geef je met een min.', pr(v),
               f'({nl(n)} − {nl(o)}) : {nl(o)} × 100% = {nl(v, 1)}%.', eenheid='%', rtti='T2')
 
+def pc_promille(R):
+    p, n = R.choice([0.5, 1.5, 2, 2.5, 3, 4, 8]), R.choice([12000, 24000, 4500, 80000, 150000])
+    nt = f'{n:,}'.replace(',', ' ') if n >= 10000 else str(n)
+    return gt('deel', f'Een fabriek maakt {nt} lampen. Van de lampen is {nl(p)}‰ kapot. Hoeveel lampen zijn kapot?', p / 1000 * n,
+              f'{nl(p)}‰ = {nl(p/1000)}. {nl(p/1000)} × {nt} = {nl(p/1000*n)}.', tol=0.5, fouten=[[p / 100 * n, 'Promille is per duizend, niet per honderd.']])
+def pc_verhouding(R):
+    a, b = R.choice([(1, 2), (2, 3), (3, 5), (1, 4), (2, 5), (3, 4)]); tot = (a + b) * R.choice([12, 15, 20, 30])
+    return gt('deel', f'Sanne en Jim verdelen € {tot} in de verhouding {a} : {b}. Hoeveel euro krijgt Sanne?', tot / (a + b) * a,
+              f'{a} + {b} = {a+b} delen. Eén deel = {tot} : {a+b} = {nl(tot/(a+b))}. Sanne: {a} × {nl(tot/(a+b))} = {nl(tot/(a+b)*a)} euro.', eenheid='euro', fouten=[[tot / a, 'Deel door het totaal aantal delen.']])
+
 PROC = dict(
     bid='procenten', titel='Procenten', pad='../wiskunde/procentenlab/index.html', naam='Procentenlab', oefen='?tab=oefen',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
@@ -205,7 +215,7 @@ PROC = dict(
          ('totaal', 'Je kunt van een deel naar het totaal rekenen.'), ('punt', 'Je kunt procent en procentpunt uit elkaar houden.'),
          ('inter', 'Je kunt interpoleren en extrapoleren.'), ('misleid', 'Je kunt misleidende diagrammen en gegevens herkennen.'),
          ('artikel', 'Je kunt rekenen met gegevens uit een artikel.')],
-    fams=[pc_deel, pc_deel2, pc_verandering, pc_korting, pc_meer, pc_factor, pc_twee, pc_oud, pc_oud2, pc_totaal, pc_punt, pc_inter, pc_misleid, pc_misleid_diagram, pc_artikel])
+    fams=[pc_deel, pc_deel2, pc_verandering, pc_korting, pc_meer, pc_factor, pc_twee, pc_oud, pc_oud2, pc_totaal, pc_punt, pc_inter, pc_misleid, pc_misleid_diagram, pc_artikel, pc_promille, pc_verhouding])
 
 # =============================== KANS ===============================
 def brk(t, n):
@@ -258,6 +268,20 @@ def ka_som(R):
     return gt('telregel', f'Je kiest óf een broodje ({a} soorten) óf een soep ({b} soorten). Hoeveel keuzes heb je?', a+b,
               f'Somregel bij óf … óf: {a} + {b} = {a+b}.', fouten=[[a*b, 'Je kiest maar één ding: tel op.']])
 
+def ka_verwacht(R):
+    p, n = R.choice([10, 15, 20, 25, 40]), R.choice([40, 60, 80, 200, 300])
+    return gt('kans', f'De kans dat een bus te laat is, is {p}%. Op hoeveel van de {n} ritten verwacht je dat de bus te laat is?', p * n / 100,
+              f'Verwacht aantal = kans × aantal = {nl(p/100)} × {n} = {nl(p*n/100)}.', rtti='T1')
+def ka_competitie(R):
+    n, heel = R.randint(4, 12), R.random() < .5
+    return gt('telregel', f'Bij een {"hele" if heel else "halve"} competitie speelt elk team {"twee keer" if heel else "één keer"} tegen elk ander team. Er doen {n} teams mee. Hoeveel wedstrijden zijn er?',
+              n * (n - 1) if heel else n * (n - 1) // 2, f'{n} × {n-1}' + ('' if heel else ' : 2') + f' = {n*(n-1) if heel else n*(n-1)//2}.', rtti='T1',
+              fouten=[[n * (n - 1) // 2 if heel else n * (n - 1), 'Let op: hele of halve competitie?']])
+def ka_afval(R):
+    k = R.randint(3, 7); n = 2 ** k
+    return gt('telregel', f'Bij een afvaltoernooi met {n} spelers valt de verliezer van elke wedstrijd af. Hoeveel wedstrijden worden er gespeeld?', n - 1,
+              f'Per wedstrijd valt één speler af. Er moeten {n-1} spelers af, dus {n-1} wedstrijden.', rtti='I', fouten=[[n // 2, 'Dat is alleen de eerste ronde.']])
+
 KANS = dict(
     bid='kans', titel='Tellen en kans', pad='../wiskunde/kanslab/index.html', naam='Kanslab', oefen='',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
@@ -267,7 +291,7 @@ KANS = dict(
          ('twee', 'Je kunt met een rooster kansen bij twee dobbelstenen berekenen.'),
          ('rooster', 'Je kunt mogelijkheden tellen met een rooster, een boomdiagram of de vermenigvuldigingsregel.'),
          ('telregel', 'Je kunt tellen met en zonder herhaling en de somregel gebruiken.')],
-    fams=[ka_dobbel, ka_zak, ka_relfreq, ka_wetgroot, ka_twee, ka_twee_kans, ka_rooster, ka_menu, ka_code, ka_volgorde, ka_som])
+    fams=[ka_dobbel, ka_zak, ka_relfreq, ka_wetgroot, ka_twee, ka_twee_kans, ka_rooster, ka_menu, ka_code, ka_volgorde, ka_som, ka_verwacht, ka_competitie, ka_afval])
 
 # =============================== KWADRATISCHE VERGELIJKINGEN ===============================
 def opl(xs):

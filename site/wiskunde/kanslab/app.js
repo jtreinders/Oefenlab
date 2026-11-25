@@ -9,8 +9,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const experiments = Object.keys(names);
   // Oefenen heeft ook een onderdeel zonder experiment: tellen en kansen berekenen.
-  const onderdelen = [...experiments, 'tellen'];
-  const naam = exp => exp === 'tellen' ? 'Tellen en kansen' : names[exp];
+  const onderdelen = [...experiments, 'tellen', 'schema'];
+  const naam = exp => ({tellen: 'Tellen en kansen', schema: 'Verwachting, toernooien en grafen'})[exp] || names[exp];
   const descriptions = {
     coin: 'Hoe verandert het percentage kop bij 10, 100, 1.000 en 10.000 worpen?',
     dice: 'Welke sommen zie je het vaakst met één, twee of drie dobbelstenen?',
@@ -237,7 +237,7 @@
 
   function renderPath() {
     const next = onderdelen.find(exp => bestScore(exp) < Q.grens);
-    const examples = ['Kans op kop en relatieve frequentie', 'Ogen, sommen en combinaties', 'Routes, eindvakken en kansen', 'Rooster, boomdiagram, telregels en kansen berekenen'];
+    const examples = ['Kans op kop en relatieve frequentie', 'Ogen, sommen en combinaties', 'Routes, eindvakken en kansen', 'Rooster, boomdiagram, telregels en kansen berekenen', 'Verwacht aantal, competitie, afvalsysteem, kortste route en stroomdiagram'];
     $('#oefen').innerHTML = `<div class="layout"><div class="left"><section class="card">
       <h2>Leerpad</h2><p>Je begint met hulp. Gaat het goed, dan krijg je minder hulp. Maak je een fout, dan krijg je meer hulp.</p>
       ${select('level', 'Niveau', Object.entries(levelNames), state.niveau)}
@@ -421,6 +421,10 @@
       html: () => `<p class="summary-text">met herhaling: <b>10 × 10 × 10 × 10</b><br>zonder herhaling: <b>10 × 9 × 8 × 7</b></p>`, caption: 'Mag hetzelfde nog een keer gekozen worden?'},
     {title: 'Kans berekenen door te tellen', text: 'Zijn alle uitkomsten even waarschijnlijk, dan is de kans = aantal gunstige uitkomsten : aantal mogelijke uitkomsten. Kans op dubbel met twee dobbelstenen: 6 van de 36, dus 1/6 ≈ 16,67%.',
       html: B.combinatietabel, caption: 'Tel de gunstige vakjes in het rooster.'},
+    {title: 'Verwacht aantal en toernooien', text: 'Verwacht aantal = kans × aantal keer: bij 20% kans en 50 keer verwacht je 10 keer. Halve competitie met n teams: n × (n − 1) : 2 wedstrijden. Hele competitie: n × (n − 1). Afvalsysteem: er valt per wedstrijd één speler af, dus n − 1 wedstrijden.',
+      html: () => `<p class="summary-text">6 teams, halve competitie: <b>6 × 5 : 2 = 15</b><br>hele competitie: <b>6 × 5 = 30</b><br>afvalsysteem met 8 spelers: <b>7 wedstrijden</b></p>`, caption: 'Tellen bij toernooien.'},
+    {title: 'Grafen', text: 'Een graaf bestaat uit punten en lijnen, bijvoorbeeld plaatsen en wegen. Bij een pijl mag je maar één kant op. Zoek de kortste route door alle mogelijke routes te vergelijken. Een stamboom en een stroomdiagram zijn ook schema’s met punten en lijnen.',
+      html: () => `<p class="summary-text">A–B 4 · B–D 5 · A–C 3 · C–D 7<br>via B: <b>4 + 5 = 9</b> · via C: <b>3 + 7 = 10</b><br>kortste route: <b>A-B-D, 9 km</b></p>`, caption: 'Vergelijk de routes.'},
     {title: 'Hoe ontstaat de binomiale verdeling?', text: 'Bij iedere rij kiest een balletje onafhankelijk links of rechts, met steeds dezelfde kans op rechts. Het eindvak telt hoeveel keer het balletje rechts ging. Meerdere routes kunnen bij hetzelfde vak uitkomen.',
       exp: 'galton', settings: galtonExample.settings, data: galtonExample,
       html: () => B.grafiek('galton', galtonExample.settings, null),

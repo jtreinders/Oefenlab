@@ -62,7 +62,7 @@
     <summary>Voor de docent: leerdoelen en keuzes</summary>
     <p>Dit lab hoort bij allerlei verbanden in de onderbouw (havo/vwo leerjaar 3): periodieke verbanden (periode, evenwichtsstand, amplitude), machtsfuncties f(x) = a(x − p)<sup>n</sup> + q met top of symmetriepunt, en hogeremachtsvergelijkingen x<sup>n</sup> = c. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Exponentiële groei staat in het <a href="groeilab.html">Groeilab</a>.</p>
     <p>Bij x<sup>n</sup> = c met een even n zijn er twee oplossingen (of geen, als c negatief is); met een oneven n precies één. Afgerond antwoorden op twee decimalen tellen goed. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
-<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling periodiek, vooruit rekenen en de onderdelen uit 4 TL: machtsverband, wortelverband (tabel, kromme, inklemmen), omgekeerd evenredig, stippen- en trapgrafiek en inklemmen, met een eigen <i>Alles door elkaar</i>. De machtsfuncties in vwo-stijl (transformaties, xⁿ = c) blijven havo/vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling periodiek, vooruit rekenen en de onderdelen uit 4 TL: machtsverband, wortelverband (tabel, kromme, inklemmen), omgekeerd evenredig, stippen- en trapgrafiek, welk verband bij een tabel past (7E), de verdeling van de verticale as (7G) en inklemmen, met een eigen <i>Alles door elkaar</i>. De machtsfuncties in vwo-stijl (transformaties, xⁿ = c) blijven havo/vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -456,6 +456,42 @@ function vInklemmen(){
     res:`${C.vgl}: ${C.x} ≈ ${nl(best)}`};
 }
 
+/* ---------- 7E: welk verband past bij de tabel? ---------- */
+const VERBAND_UITLEG={lineair:'gelijke verschillen: er komt steeds hetzelfde bij',exponentieel:'gelijke quotiënten: steeds keer hetzelfde getal',kwadratisch:'de verschillen nemen steeds met hetzelfde toe',omgekeerd:'het product x · y is steeds hetzelfde'};
+function vKiesFormule(){
+  const soort=kies(['lineair','exponentieel','kwadratisch','omgekeerd']);let xs=[0,1,2,3,4],f,fx;
+  if(soort==='lineair'){const a=kies([-3,-2,2,3,4,5,1.5]),b=a<0?rnd(-a*5+2,30):rnd(2,20);f=x=>b+a*x;fx=`y = ${b} ${a<0?'−':'+'} ${nl(Math.abs(a))}x`;}
+  else if(soort==='exponentieel'){const b=kies([2,3,5,10]),g=kies([2,3,1.5]);f=x=>b*g**x;fx=`y = ${b} · ${nl(g)}ˣ`;}
+  else if(soort==='kwadratisch'){const a=kies([1,2,3,0.5]),c=rnd(0,10);f=x=>a*x*x+c;fx=`y = ${nl(a)}x² + ${c}`;}
+  else {const K=kies([12,24,36,60,120]);xs=[1,2,3,4,6];f=x=>K/x;fx=`y = ${K} : x`;}
+  const ys=xs.map(x=>Math.round(f(x)*1000)/1000),xn=soort==='omgekeerd'?12:5,yn=Math.round(f(xn)*1000)/1000;
+  const v=tlVenster([...xs,xn],[...ys,yn],'x','y'),opts=['lineair','exponentieel','kwadratisch','omgekeerd'];
+  const naam={lineair:'lineair',exponentieel:'exponentieel',kwadratisch:'kwadratisch',omgekeerd:'omgekeerd evenredig'};
+  return {tag:'welk verband?',ask:'Bekijk de tabel.',big:'Welk verband past bij de tabel?',cap:['Formule kiezen','Onderzoek de verschillen, de quotiënten en het product.'],
+    tabel:{rijen:[['x',...xs],['y',...ys]]},
+    scene:fa=>fa>=2?grafiek({v,f:[{f,van:soort==='omgekeerd'?0.8:0}],punten:xs.map((x,i)=>({x,y:ys[i]})),alt:`Grafiek van ${fx}`}):leegBeeld(v,'welk verband?'),
+    steps:[{t:'Welk verband?',type:'keuze',hint:'Bereken de verschillen tussen opvolgende y-waarden. Zijn die niet gelijk? Bereken dan de quotiënten of het product.',
+        opts:opts.map(o=>({t:naam[o],ok:o===soort,f:`Bij ${naam[o]}: ${VERBAND_UITLEG[o]}. Klopt dat bij deze tabel?`}))},
+      {t:`Bereken y bij x = ${xn}`,type:'getal',hint:`Gebruik het patroon. De formule is ${fx}.`,velden:[{l:'y =',a:yn,tol:.051}],uit:`${fx}: bij x = ${xn} is y = ${nl(yn)}`}],
+    res:`${naam[soort]}: ${fx}`};
+}
+
+/* ---------- 7G: verdeling van de verticale as ---------- */
+const NETTE_STAP=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000];
+function vAsVerdeling(){
+  const C=kies([{wat:'Een bedrijf verkoopt elk jaar fietsen',ey:'aantal fietsen',max:[380,760,1450,2300,4300]},{wat:'Je meet elke maand de temperatuur',ey:'temperatuur (°C)',max:[18,27,38]},{wat:'Een website telt elke week het aantal bezoekers',ey:'bezoekers',max:[90,170,640,8800]}]);
+  const M=kies(C.max),hok=kies([8,10,12]),stap=NETTE_STAP.find(st=>st*hok>=M),i=NETTE_STAP.indexOf(stap),te=NETTE_STAP[i-1],groot=NETTE_STAP[Math.min(i+2,NETTE_STAP.length-1)];
+  const W=Math.round(M*kies([.5,.6,.7,.8])/stap)*stap||stap,n=W/stap;
+  const data=[0.4,0.55,0.7,0.85,1].map(k=>Math.round(M*k)),v={x0:0,x1:6,y0:0,y1:stap*hok,xnaam:'periode',ynaam:C.ey};
+  return {tag:'verdeling van de as',ask:`${C.wat}. De grootste waarde is ${nl(M)}. Op je ruitjespapier heb je ${hok} hokjes omhoog voor de verticale as.`,big:'Welke stap per hokje is het handigst? Daarna: hoeveel hokjes hoog teken je een waarde?',
+    cap:['Verdeling van de as','Kies een mooie stap (1, 2, 5, 10, 20, 25, 50, …). De grootste waarde moet passen, en de grafiek moet de as zo goed mogelijk vullen.'],
+    scene:fa=>fa>=2?grafiek({v,punten:data.map((y,k)=>({x:k+1,y})),alt:`Assenstelsel met stap ${nl(stap)} per hokje`}):leegBeeld(v,`${hok} hokjes`),
+    steps:[{t:'Stap per hokje',type:'keuze',hint:`${hok} hokjes × stap moet minstens ${nl(M)} zijn. Neem de kleinste mooie stap waarvoor dat lukt.`,
+        opts:[{t:`${nl(stap)} per hokje`,ok:true},...(te?[{t:`${nl(te)} per hokje`,f:`${hok} × ${nl(te)} = ${nl(hok*te)}. Dan past ${nl(M)} niet op de as.`}]:[]),{t:`${nl(groot)} per hokje`,f:`Dat past wel, maar de grafiek wordt dan erg plat. Kies een kleinere stap.`}]},
+      {t:`Hoeveel hokjes hoog teken je ${nl(W)}?`,type:'getal',hint:`Deel ${nl(W)} door de stap van ${nl(stap)}.`,velden:[{l:'hokjes',a:n,tol:.051}],uit:`${nl(W)} : ${nl(stap)} = ${nl(n)} hokjes hoog`}],
+    res:`stap ${nl(stap)} per hokje (${hok} hokjes tot ${nl(stap*hok)})`};
+}
+
 const LEVELS=[
   {id:1,title:'Periode en amplitude',ex:'periode · evenwichtsstand · amplitude',desc:'Lees de kenmerken af van een periodieke grafiek.',maak:vPeriodiek},
   {id:2,title:'Periodiek vooruit',ex:'t = 47, periode 5: rest 2',desc:'Gebruik de periode om ver vooruit te rekenen.',maak:vVooruit},
@@ -467,8 +503,10 @@ const LEVELS=[
   {id:9,niv:['vmbo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek met inklemmen een waarde.',maak:vWortelverband},
   {id:10,niv:['vmbo'],title:'Omgekeerd evenredig',ex:'2 keer zo groot → 2 keer zo klein',desc:'Herken het vaste product, vul de tabel aan en kies de formule.',maak:vOmgekeerd},
   {id:11,niv:['vmbo'],title:'Stippen- en trapgrafiek',ex:'begonnen uur telt als heel uur',desc:'Lees prijzen af uit een trapgrafiek en een stippengrafiek.',maak:vTrap},
+  {id:13,niv:['vmbo'],title:'Welk verband?',ex:'verschil · quotiënt · product',desc:'Kies bij een tabel het passende verband en reken verder.',maak:vKiesFormule},
+  {id:14,niv:['vmbo'],title:'Verdeling van de as',ex:'10 hokjes, max 4300 → 500 per hokje',desc:'Kies een handige verdeling voor de verticale as.',maak:vAsVerdeling},
   {id:12,niv:['vmbo'],title:'Inklemmen',ex:'te weinig · te veel · dichtstbij',desc:'Los een vergelijking op door waarden te proberen.',maak:vInklemmen},
-  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek en inklemmen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen])()},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek, inklemmen, verband kiezen en asverdeling door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen,vKiesFormule,vAsVerdeling])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand'}],alt:'Periodieke grafiek'});
 

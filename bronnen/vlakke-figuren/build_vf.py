@@ -30,7 +30,11 @@ U['p2']='''<ul><li>De drie hoeken van een driehoek zijn samen <b>180°</b>. Dat 
 <li>In een <b>rechthoekige</b> driehoek is één hoek 90°. De andere twee zijn samen 90°.</li>
 <li>Twee hoeken die samen een rechte lijn vormen, zijn samen 180°: een <b>gestrekte hoek</b>.</li></ul>
 <p>Zijn er bij één hoekpunt meer hoeken? Dan geef je ze een nummer: <span class="math">∠D₁</span> en <span class="math">∠D₂</span>.</p>
-<p class="regel">Reken een ontbrekende hoek uit met 180 min de hoeken die je al weet.</p>'''
+<p class="regel">Reken een ontbrekende hoek uit met 180 min de hoeken die je al weet.</p>
+<p><b>Bijzondere lijnen</b> (TL):</p><ul><li>Een <b>hoogtelijn</b> loopt vanuit een hoekpunt loodrecht naar de overstaande zijde.</li>
+<li>Een <b>zwaartelijn</b> loopt vanuit een hoekpunt naar het midden van de overstaande zijde.</li>
+<li>Een <b>deellijn</b> deelt een hoek in twee gelijke hoeken.</li>
+<li>Een <b>middelloodlijn</b> staat loodrecht op een zijde, precies in het midden.</li></ul>'''
 U['p3']='''<ol><li>Maak eerst een <b>schets</b>. Zet de letters en de maten erbij.</li>
 <li>Teken de zijde die je kent met de liniaal.</li>
 <li>Ken je een hoek? Gebruik de <b>koershoekmeter</b>. Zet het midden op het hoekpunt en draai de noordpijl over de zijde. Draai de rode lijn met de klok mee naar het aantal graden en teken langs de rode lijn. Kom je aan de verkeerde kant uit? Neem dan 360 min het aantal graden.</li>
