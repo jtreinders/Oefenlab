@@ -32,7 +32,9 @@ module.exports = async function round4q({ browser, base, engine }) {
         practice.start({ skillIds: [skillId], sessionId: `4q-browser-${++trial}`, seed: 42 });
         Object.assign(practice.session.pending, { tier, variant, seed: 42 });
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.reload();
+        // Een nieuwe testopgave opent een eigen document op dezelfde origin.
+        // De herlaadproeven verderop gebruiken de lopende leerlingreeks.
+        await page.goto(`${url}?proef=${trial}`);
         await load();
         const q = publicQuestion(generate(practice.session.pending));
         assert.deepEqual((await state()).session.pending, practice.session.pending);
