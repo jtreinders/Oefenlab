@@ -566,6 +566,78 @@ def _(R):
     return mc('vgl', f'Los op: x{n[0]} = −{c}.', [f'x ≈ −{nl(c**(1/n[1]),2)}', f'x ≈ ±{nl(c**(1/n[1]),2)}', 'geen oplossing'], 2, 'Een even macht is nooit negatief.', 'I')
 
 # ---------------- maken en controleren ----------------
+# ---------------- TL-onderdelen (4 TL, #769) ----------------
+@gen('parabolen', 13)
+def _(R):
+    a, xt = R.choice([-0.02, -0.04, -0.05, -0.01]), R.choice([10, 15, 20, 25])
+    b = -2 * a * xt; h = a * xt * xt + b * xt
+    return gt('top', f'Een boogbrug heeft de formule h = −{nl(-a)}x² + {nl(b)}x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?', r(h, 2),
+              f'Top bij x = −{nl(b)} : (2 · −{nl(-a)}) = {nl(xt)}. h = {nl(r(h, 2))} m.', eenheid='m', rtti='T2')
+@gen('gelijkvormigheid', 11)
+def _(R):
+    sc, cm = R.choice([10000, 25000, 50000, 20000]), R.choice([3, 4, 6, 8, 12])
+    km = sc * cm / 100000
+    return gt('factor', f'Een kaart heeft schaal 1 : {sc:,}'.replace(',', ' ') + f'. Op de kaart is een weg {cm} cm. Hoeveel km is de weg in het echt?', km,
+              f'{cm} × {sc:,}'.replace(',', ' ') + f' = {sc*cm:,}'.replace(',', ' ') + f' cm = {nl(km)} km.', tol=0.005, eenheid='km', fouten=[[km * 10, f'{sc*cm:,}'.replace(',', ' ') + f' cm is {nl(km*1000)} m, dus {nl(km)} km.']])
+@gen('gelijkvormigheid', 12)
+def _(R):
+    k, o = R.choice([2, 3, 4, 0.5]), R.choice([20, 40, 60, 80])
+    return gt('factor', f'Een foto wordt vergroot met factor {nl(k)}. De oppervlakte was {o} cm². Hoe groot is de oppervlakte nu?', o * k * k,
+              f'Oppervlakte × k² = {o} × {nl(k*k)} = {nl(o*k*k)} cm².', eenheid='cm²', fouten=[[o * k, 'Bij oppervlakte vermenigvuldig je met k², niet met k.']])
+@gen('goniometrie', 12)
+def _(R):
+    d, oog, h = R.choice([20, 25, 30, 40, 50]), R.choice([1.5, 1.6, 1.7]), R.choice([15, 18, 21.5, 25, 32])
+    hk_ = math.degrees(math.atan((h - oog) / d)); fout = math.degrees(math.atan(h / d))
+    return gt('hoek', f'Je staat {d} m van een toren. Je ogen zijn op {nl(oog)} m hoogte. De toren is {nl(h)} m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.', r(hk_, 1),
+              f'Hoogteverschil {nl(h)} − {nl(oog)} = {nl(r(h-oog,2))}. tan(hoek) = {nl(r(h-oog,2))} : {d}, hoek ≈ {nl(r(hk_,1))}°.', eenheid='°', fouten=[[r(fout, 1), 'Trek eerst je ooghoogte van de hoogte af.']])
+@gen('pythagoras', 12)
+def _(R):
+    l, b, h = R.randint(4, 12), R.randint(2, 8), R.randint(2, 8)
+    return gt('ruimte', f'Een mier loopt over de ribben van een balk van {l} bij {b} bij {h} cm, van hoekpunt A naar het tegenoverliggende hoekpunt G. Hoeveel cm loopt hij minimaal over drie ribben?', l + b + h,
+              f'Over drie ribben: {l} + {b} + {h} = {l+b+h} cm.', eenheid='cm', rtti='R')
+@gen('lijnen', 10)
+def _(R):
+    b0, a, jaar0, jaar = R.randint(3, 9), R.choice([0.5, 0.25, 1.5, 2]), R.choice([2015, 2018, 2020]), 0
+    dt = -R.randint(2, 5); jaar = jaar0 + dt; L = b0 + a * dt
+    return gt('fw', f'De lengte van een boom is L = {b0} + {nl(a)}t, met t in jaren en t = 0 in {jaar0}. Hoe lang was de boom in {jaar}?', L,
+              f'{jaar} is t = {nl(dt)}. L = {b0} + {nl(a)} · {nl(dt)} = {nl(L)}.', fouten=[[b0 - a * dt, 'Vóór ' + str(jaar0) + ' is t negatief.']])
+@gen('lijnen', 11)
+def _(R):
+    a1, b1, a2, b2, t = R.randint(10, 30), R.randint(2, 5), R.randint(0, 9), R.randint(3, 6), R.choice([20, 30, 40, 50])
+    if b1 == b2: b2 += 1
+    v = (a2 + b2 * t) - (a1 + b1 * t)
+    return gt('form', f'Bedrijf A rekent K = {a1} + {b1}t en bedrijf B rekent K = {a2} + {b2}t. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = {t}?', v,
+              f'V = ({a2} + {b2}t) − ({a1} + {b1}t) = {nl(a2-a1)} {"+" if b2>b1 else "−"} {nl(abs(b2-b1))}t. Bij t = {t}: V = {nl(v)}.', fouten=[[(a2 + b2 * t) + (a1 + b1 * t), 'Dat is de som. Je zoekt het verschil.']])
+@gen('groei', 10)
+def _(R):
+    g = R.choice([1.1, 1.15, 1.2, 1.25, 1.3, 1.08])
+    t = 1
+    while g ** t < 2: t += 1
+    return gt('wanneer', f'Een bevolking groeit met factor {nl(g)} per jaar. Na hoeveel hele jaren is de bevolking voor het eerst verdubbeld?', t,
+              f'{nl(g)}^{t-1} ≈ {nl(r(g**(t-1),2))} en {nl(g)}^{t} ≈ {nl(r(g**t,2))}. Na {t} jaar.', rtti='T2')
+@gen('groei', 11)
+def _(R):
+    th, n, start = R.choice([2, 4, 5, 8, 10]), R.randint(2, 4), R.choice([400, 800, 1600, 960])
+    eind = start / 2 ** n
+    return gt('formule', f'De hoeveelheid van een stof halveert elke {th} uur. Eerst is er {start} mg. Hoeveel mg is er na {th*n} uur?', eind,
+              f'{th*n} uur = {n} halveringstijden: {start} : {2**n} = {nl(eind)} mg.', eenheid='mg', fouten=[[start - start / 2 * n if start - start / 2 * n > 0 else start / (2 * n), 'Halveren: elke keer de helft van wat er nog is.']])
+@gen('verbanden', 10)
+def _(R):
+    k = R.choice([12, 18, 24, 30, 36, 60])
+    o = [f'y = {k} : x', f'y = {k}x', f'y = x + {k}']
+    return mc('vorm', 'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?', o, 0, f'x · y = {k}, dus y = {k} : x.', 'R')
+@gen('verbanden', 11)
+def _(R):
+    a, w = R.choice([2, 3, 4, 5]), R.randint(3, 9)
+    return gt('vgl', f'Los op: {a}√x = {a*w}.', w * w, f'√x = {w}, dus x = {w*w}.', fouten=[[w, f'Je moet nog kwadrateren: √x = {w}, dus x = {w*w}.']])
+@gen('verbanden', 12)
+def _(R):
+    a, c = R.choice([2, 3, 0.5]), R.choice([50, 100, 150, 200, 80])
+    x = (c / a) ** (1 / 3); x1 = math.floor(x * 10) / 10; x2 = x1 + 0.1
+    ant = x1 if abs(a * x1**3 - c) < abs(a * x2**3 - c) else x2
+    return gt('vgl', f'Inklemmen: {nl(a)}x³ = {c}. Geef x in één decimaal.', r(ant, 1),
+              f'x = {nl(r(x1,1))}: {nl(r(a*x1**3,1))}. x = {nl(r(x2,1))}: {nl(r(a*x2**3,1))}. Dichter bij {c} is {nl(r(ant,1))}.', tol=0.05, rtti='T2')
+
 def maak(seed=752):
     R = random.Random(seed)
     var = {}

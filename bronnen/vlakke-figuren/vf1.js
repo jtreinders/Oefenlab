@@ -171,6 +171,37 @@ P2.bijz=function(){
   steps.push(numStep('Alle zijden zijn even lang. Hoe groot is '+hoek(A)+'?',60,{pre:hoek(A)+' = ',hint:'Alle hoeken zijn even groot. Deel 180° door 3.'}));
   return {label:'Gelijkzijdige driehoek',head:triFig(ps,L,['?',null,null],{ticks:[[0,1],[1,2],[2,0]]}),steps:steps,done:'In een gelijkzijdige driehoek is elke hoek 60°.'};
 };
+P2.lijnen=function(){
+  /* Bijzondere lijnen in een driehoek: hoogtelijn, zwaartelijn, deellijn en middelloodlijn (4 TL) */
+  var L=pick(['ABC','KLM','PQR']),A=L[0],B=L[1],C=L[2],a=ri(40,75),b=2*ri(20,37)-(a%2),ps=place(triAngles(a,b,6),{rot:rf(-10,10)}),pA=ps[0],pB=ps[1],pC=ps[2];
+  var ab=vsub(pB,pA),t=dot(vsub(pC,pA),ab)/dot(ab,ab),H=vadd(pA,vmul(ab,t)),M=vmul(vadd(pA,pB),.5);
+  var ca=dist(pC,pA),cb=dist(pC,pB),Dd=vadd(pA,vmul(ab,ca/(ca+cb)));
+  var NAMEN=['hoogtelijn','zwaartelijn','deellijn','middelloodlijn'],UIT={hoogtelijn:'loopt vanuit een hoekpunt loodrecht naar de overstaande zijde.',zwaartelijn:'loopt vanuit een hoekpunt naar het midden van de overstaande zijde.',
+    deellijn:'deelt een hoek in twee gelijke hoeken.',middelloodlijn:'staat loodrecht op een zijde, precies in het midden.'};
+  function teken(soort){return triFig(ps,L,[null,null,null],{w:360,more:function(F){var D;
+    if(soort==='hoogtelijn'){D=H;F.seg(pC,D,'help');F.rightMark(D,pA,pC)}
+    else if(soort==='zwaartelijn'){D=M;F.seg(pC,D,'help');F.ticks(pA,M,1);F.ticks(M,pB,1)}
+    else if(soort==='deellijn'){D=Dd;F.seg(pC,D,'help');F.arc(pC,pB,D,'x','',34);F.arc(pC,D,pA,'x','',34)}
+    else {D=M;var n=unit(P(-ab.y,ab.x));if(dot(n,vsub(pC,M))<0)n=vmul(n,-1);var E=vadd(M,vmul(n,dist(pC,H)*0.55));F.seg(vadd(M,vmul(n,-0.5)),E,'help');F.rightMark(M,pA,E);F.ticks(pA,M,1);F.ticks(M,pB,1)}
+    F.dot(D,'pt',3.5);F.text(D,'D','fl',0,26)}})}
+  var v=pick(['herken','herken','deel','hoogte','zwaarte']);
+  if(v==='herken'){var soort=pick(NAMEN);
+    return {label:'Bijzondere lijnen',head:teken(soort),steps:[{kind:'mc',q:'Welke bijzondere lijn is de stippellijn?',hint:'Kijk naar de tekens: een rechte hoek, streepjes voor even lange stukken of twee gelijke hoeken.',
+      opts:NAMEN.map(function(n){return {h:n,ok:n===soort,fb:'Een '+n+' '+UIT[n]+' Klopt dat met de tekens?'}})}],done:'Een '+soort+' '+UIT[soort]};}
+  var c=180-a-b;
+  if(v==='deel'){var ps2=ps;return {label:'Deellijn',head:triFig(ps2,L,[deg(a),deg(b),null],{w:360,more:function(F){F.seg(pC,Dd,'help');F.arc(pC,pB,Dd,'','',34);F.arc(pC,Dd,pA,'?','ask',34);F.dot(Dd,'pt',3.5);F.text(Dd,'D','fl',0,26)}}),
+    steps:[numStep('Bereken '+hoek(C)+'.',c,{pre:hoek(C)+' = ',hint:'De hoeken van een driehoek zijn samen 180°.'}),
+      numStep(C+'D is de deellijn van '+hoek(C)+'. Bereken '+hoek(A+C+'D')+'.',c/2,{pre:hoek(A+C+'D')+' = ',hint:'Een deellijn deelt de hoek in twee gelijke stukken. Deel '+c+'° door 2.'})],
+    done:hoek(A+C+'D')+' = '+c+' : 2 = '+(c/2)+'°.'};}
+  if(v==='hoogte') return {label:'Hoogtelijn',head:triFig(ps,L,[deg(a),null,null],{w:360,more:function(F){F.seg(pC,H,'help');F.rightMark(H,pA,pC);F.arc(pC,H,pA,'?','ask',34);F.dot(H,'pt',3.5);F.text(H,'D','fl',0,26)}}),
+    steps:[numStep(C+'D is de hoogtelijn. Hoe groot is '+hoek(A+'D'+C)+'?',90,{pre:hoek(A+'D'+C)+' = ',hint:'Een hoogtelijn staat loodrecht op de zijde.'}),
+      numStep('Bereken '+hoek(A+C+'D')+'. Kijk in driehoek '+A+'D'+C+'.',90-a,{pre:hoek(A+C+'D')+' = ',hint:'Reken 180 − 90 − '+a+'.'})],
+    done:hoek(A+C+'D')+' = 180 − 90 − '+a+' = '+(90-a)+'°.'};
+  var z=2*ri(3,9);
+  return {label:'Zwaartelijn',head:triFig(ps,L,[null,null,null],{w:360,more:function(F){F.seg(pC,M,'help');F.ticks(pA,M,1);F.ticks(M,pB,1);F.dot(M,'pt',3.5);F.text(M,'D','fl',0,26)}}),
+    steps:[numStep(C+'D is een zwaartelijn en '+A+B+' = '+z+' cm. Hoe lang is '+A+'D?',z/2,{pre:A+'D = ',post:' cm',hint:'Een zwaartelijn gaat naar het midden van de overstaande zijde.'})],
+    done:A+'D = '+z+' : 2 = '+z/2+' cm.'};
+};
 P2.gestrekt=function(){
   var t=randTri(30), a=t[0], b=t[1], e=180-b, L=pick(['ABC','PQR','KLM']), A=L[0],B=L[1],C=L[2];
   var ps=triAngles(a,b), D=P(ps[1].x+2.6,0);

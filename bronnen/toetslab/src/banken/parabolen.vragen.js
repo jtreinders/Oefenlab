@@ -76,7 +76,12 @@ TOETSLAB.add({
   {ld:'opst',type:'getal',q:'Een parabool heeft top (−4, 1) en gaat door (−3, −2). Bereken a in y = a(x + 4)² + 1.',a:-3,tol:0.05,uitleg:'−2 = a · 1 + 1, dus −3 = 1a en a = −3.',rtti:'T2',id:'par12-2',familie:'par12'},
   {ld:'opst',type:'getal',q:'Een parabool heeft top (−4, 5) en gaat door (−3, 4). Bereken a in y = a(x + 4)² + 5.',a:-1,tol:0.05,uitleg:'4 = a · 1 + 5, dus −1 = 1a en a = −1.',rtti:'T2',id:'par12-3',familie:'par12'},
   {ld:'opst',type:'getal',q:'Een parabool heeft top (4, −1) en gaat door (5, 0). Bereken a in y = a(x − 4)² − 1.',a:1,tol:0.05,uitleg:'0 = a · 1 − 1, dus 1 = 1a en a = 1.',rtti:'T2',id:'par12-4',familie:'par12'},
-  {ld:'opst',type:'getal',q:'Een parabool heeft top (−3, −5) en gaat door (−4, −4). Bereken a in y = a(x + 3)² − 5.',a:1,tol:0.05,uitleg:'−4 = a · 1 − 5, dus 1 = 1a en a = 1.',rtti:'T2',id:'par12-5',familie:'par12'}
+  {ld:'opst',type:'getal',q:'Een parabool heeft top (−3, −5) en gaat door (−4, −4). Bereken a in y = a(x + 3)² − 5.',a:1,tol:0.05,uitleg:'−4 = a · 1 − 5, dus 1 = 1a en a = 1.',rtti:'T2',id:'par12-5',familie:'par12'},
+  {ld:'top',type:'getal',q:'Een boogbrug heeft de formule h = −0,02x² + 0,8x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',a:8,tol:0.05,uitleg:'Top bij x = −0,8 : (2 · −0,02) = 20. h = −0,02 · 400 + 0,8 · 20 = 8 m.',rtti:'T2',eenheid:'m',id:'par13',familie:'par13'},
+  {ld:'top',type:'getal',q:'Een boogbrug heeft de formule h = −0,04x² + 1,2x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',a:9.0,tol:0.05,uitleg:'Top bij x = −1,2 : (2 · −0,04) = 15. h = 9 m.',rtti:'T2',eenheid:'m',id:'par13-2',familie:'par13'},
+  {ld:'top',type:'getal',q:'Een boogbrug heeft de formule h = −0,04x² + 1,6x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',a:16.0,tol:0.05,uitleg:'Top bij x = −1,6 : (2 · −0,04) = 20. h = 16 m.',rtti:'T2',eenheid:'m',id:'par13-3',familie:'par13'},
+  {ld:'top',type:'getal',q:'Een boogbrug heeft de formule h = −0,05x² + 1,5x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',a:11.25,tol:0.05,uitleg:'Top bij x = −1,5 : (2 · −0,05) = 15. h = 11,25 m.',rtti:'T2',eenheid:'m',id:'par13-4',familie:'par13'},
+  {ld:'top',type:'getal',q:'Een boogbrug heeft de formule h = −0,02x² + 0,6x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',a:4.5,tol:0.05,uitleg:'Top bij x = −0,6 : (2 · −0,02) = 15. h = 4,5 m.',rtti:'T2',eenheid:'m',id:'par13-5',familie:'par13'}
  ]
 });
 })();

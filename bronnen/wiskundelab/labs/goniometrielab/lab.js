@@ -131,6 +131,23 @@ function vRuimte(){
     steps:[{t:'Bereken de hoek',type:'getal',hint:'Vanuit B: CG is overstaand, BC is aanliggend.',velden:[{l:'∠GBC',a:hk,tol:T,e:'°',toon:nl(r1(hk))}],diag:[[90-hk,'Dat is de hoek bij G. Kijk vanuit B.',T],[atan(h/l),'Gebruik BC, niet AB.',T]],tip:`tan⁻¹(${h} : ${b})`,uit:`∠GBC = tan⁻¹(${h} : ${b}) ≈ ${graden(hk)}`}],
     res:`∠GBC ≈ ${graden(hk)}`};
 }
+const svgBeeld=(binnen,alt,vb='0 0 600 300')=>({svg:binnen,vb,alt});
+const sT=(x,y,t,a='middle',w='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="currentColor" font-size="20"${w?` font-weight="${w}"`:''}>${t}</text>`;
+const sL=(x1,y1,x2,y2,d='',b=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${b}"${d?` stroke-dasharray="${d}"`:''}/>`;
+
+/* ---------- Kijkhoek (4 TL: 6O) ---------- */
+function vKijkhoek(){
+  const C=kies([{wat:'een vuurtoren',H:[30,40,52]},{wat:'een windmolen',H:[60,80,100]},{wat:'een flatgebouw',H:[24,36,45]}]),H=kies(C.H),oog=kies([1.5,1.6,1.8]),d=kies([20,35,50,80,120]);
+  const hoek=Math.atan((H-oog)/d)*180/Math.PI,heel=Math.round(hoek);
+  const sx=Math.min(480/d,220/H),bx=60,by=260,tx=bx+d*sx,ty=by-H*sx,oy=by-Math.max(oog*sx,14);
+  return {tag:'kijkhoek',ask:`Je staat ${d} m van ${C.wat} van ${H} m hoog. Je ogen zijn ${nl(oog)} m boven de grond.`,big:'Onder welke hoek kijk je omhoog naar de top? Rond af op hele graden.',cap:['Kijkhoek','Teken de rechthoekige driehoek vanaf je ogen: horizontaal naar het gebouw en schuin naar de top.'],
+    scene:fa=>svgBeeld(sL(30,by,570,by)+sL(tx,by,tx,ty,'',6)+sL(bx,by,bx,oy,'',4)+sL(bx,oy,tx,oy,'6 6',2)+(fa>=1?sL(bx,oy,tx,ty,'',2):'')+sT((bx+tx)/2,by+28,`${d} m`)+sT(tx+12,(by+ty)/2,`${H} m`,'start')+sT(bx+50,oy-8,fa>=2?`${heel}°`:'?','start'),'Kijkhoek naar de top'),
+    steps:[{t:'Hoogte boven je ogen',tussen:true,type:'getal',hint:`De rechthoekige driehoek begint bij je ogen: ${H} − ${nl(oog)}.`,velden:[{l:'m',a:H-oog}],diag:[[H,'Je ogen zitten niet op de grond: trek de ooghoogte eraf.']],uit:`${nl(H-oog)} m`},
+      {t:'De kijkhoek',type:'getal',hint:`Je kent overstaand (${nl(H-oog)}) en aanliggend (${d}): gebruik tan⁻¹.`,velden:[{l:'hoek (°)',a:heel,tol:.5}],diag:[[Math.round(Math.atan(H/d)*180/Math.PI),'Gebruik de hoogte boven je ogen, niet de hele hoogte.',.4],[Math.round(90-hoek),'Dat is de hoek bij de top. Je zoekt de hoek bij je ogen.',.4]],
+        tip:`tan α = ${nl(H-oog)} : ${d}`,uit:`α = tan⁻¹(${nl(H-oog)} : ${d}) ≈ ${heel}°`}],
+    res:`kijkhoek ≈ ${heel}°`};
+}
+
 const LEVELS=[
   {id:1,title:'Zijden benoemen',ex:'overstaand · aanliggend · schuin',desc:'Benoem de zijden bij een hoek.',maak:vBenoemen},
   {id:2,title:'Hellingen',ex:'verticaal : horizontaal',desc:'Reken met hellingsgetal en hellingspercentage.',maak:vHelling},
@@ -138,9 +155,10 @@ const LEVELS=[
   {id:4,title:'Zijde met sinus of cosinus',ex:'sin = o / s · cos = a / s',desc:'Kies sinus of cosinus en bereken een zijde.',maak:vSinCos},
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
-  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
-  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
-  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus en hoeken door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
+  {id:10,title:'Kijkhoek',ex:'tan α = hoogte boven je ogen : afstand',desc:'Bereken onder welke hoek je omhoog kijkt.',maak:vKijkhoek},
+  {id:8,title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte,vKijkhoek])()},
+  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus, hoeken en de ruimte door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte,vKijkhoek])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
 const startBeeld=()=>beeldDh(VB_DH,['overstaand','aanliggend','schuin'],'hoek A');

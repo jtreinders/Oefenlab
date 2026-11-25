@@ -3,7 +3,7 @@
    en per familie meerdere verschillende versies. Draai: node bronnen/toetslab/tests/wiskunde-banken.cjs */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen'];
+const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen','ruimtemeetkunde','eenheden'];
 let totaal = 0, fams = 0;
 for (const id of ids) {
   let b; vm.runInNewContext(fs.readFileSync(path.join(root, 'bronnen/toetslab/src/banken', id + '.vragen.js'), 'utf8'), {TOETSLAB:{add:x=>b=x}});
