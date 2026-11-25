@@ -2,20 +2,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
-import { generate, generatorVersion, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
+import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { signalEvidence } from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
 import { validateResult } from '../../../site/wiskunde/rekenhuis/results.mjs';
-import { defaults, skills, v217Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { defaults, skills, v217Variants, v218Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { verifyBaseline } from '../historie/baseline.mjs';
 import { round4tIds } from './runtime.mjs';
 import { oplossing } from './orakel.mjs';
 
 test('4T registreert uitsluitend de acht doelen naast de 94 bestaande 4S-vaardigheden', () => {
-  assert.equal(generatorVersion, '2.18.0');
   assert.equal(Object.keys(v217Variants).length, 94);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v217Variants, id)).sort(), [...round4tIds].sort());
+  assert.deepEqual(Object.keys(v218Variants).filter(id => !Object.hasOwn(v217Variants, id)).sort(), [...round4tIds].sort());
   for (const id of round4tIds) {
     assert.throws(() => generate({skillId:id,generatorVersion:'2.17.0'}));
     assert.ok(skills[id].prerequisites.every(prior => Object.hasOwn(skills,prior)));

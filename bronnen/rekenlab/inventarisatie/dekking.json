@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "f735f3174f38e221bc97b029893ef65094e73bd5",
-  "generatorVersion": "2.18.0",
-  "activeSkillCount": 102,
+  "baseline": "d24ea3a1157f1202a935168764d1779327735f73",
+  "generatorVersion": "2.19.0",
+  "activeSkillCount": 109,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -989,7 +989,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.011",
@@ -1401,7 +1401,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.015",
@@ -1839,40 +1839,40 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "a.order"
+        "rk.g.019"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4u-a/rk-g-019.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
           ],
-          "boundary": "Begrensde product-/haakjesstructuren; geen volledige catalogusdekking."
+          "boundary": "De gekozen eerste stap en de tussenuitkomst tellen apart mee."
         }
       ],
-      "missing": "Begrensde product-/haakjesstructuren; geen volledige catalogusdekking.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Eerste bewerking of vergelijking plus tussen- en einduitkomsten"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Twee uitdrukkingen met of zonder haakjes",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 704,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "twee bewerkingen",
@@ -1935,22 +1935,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Begrensde product-/haakjesstructuren; geen volledige catalogusdekking."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.08"
         ]
       },
       "priority": {
-        "score": 78,
+        "score": 58,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po7",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.020",
@@ -1961,40 +1959,40 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "a.context"
+        "rk.g.020"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4u-a/rk-g-020.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
           ],
-          "boundary": "Numerieke contextuitkomst maakt zelfstandige modelkeuze niet apart observeerbaar."
+          "boundary": "Som, verschil, product, verdelen en groeperen krijgen eigen signalen."
         }
       ],
-      "missing": "Numerieke contextuitkomst maakt zelfstandige modelkeuze niet apart observeerbaar.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Bewerking of verhaal, getal en eenheid"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Kort verhaal en afzonderlijke keuze uit passende modellen",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 704,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "situatie naar bewerking",
@@ -2056,22 +2054,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Numerieke contextuitkomst maakt zelfstandige modelkeuze niet apart observeerbaar."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
       },
       "priority": {
-        "score": 78,
+        "score": 58,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.021",
@@ -7622,7 +7618,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.v.021",
@@ -7734,30 +7730,40 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.v.022"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4u-a/rk-v-022.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
+          ],
+          "boundary": "Beide ingrediënten worden apart beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Factor of aantal delen plus beide hoeveelheden"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Recepttabel en deel-deeltabel",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 704,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "recept schalen",
@@ -7802,22 +7808,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.08"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.023",
@@ -7916,7 +7920,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.v.024",
@@ -8252,10 +8256,10 @@
           "tests": [
             "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs"
           ],
-          "boundary": "4G T1–T3; 4I T4 en docentgestuurde T5 in PR #349"
+          "boundary": "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584."
         }
       ],
-      "missing": "4G T1–T3; 4I T4 en docentgestuurde T5 in PR #349",
+      "missing": "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8305,7 +8309,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "4G T1–T3; 4I T4 en docentgestuurde T5 in PR #349"
+          "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584."
         ],
         "candidateFamilies": [
           "gf.m.01"
@@ -8319,7 +8323,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.002",
@@ -10565,7 +10569,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.024",
@@ -11338,30 +11342,40 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.032"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4u-b/rk-m-032.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
+          ],
+          "boundary": "Rotatie, spiegeling en volgorde van opties tellen niet als nieuwe inhoud."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
           "number"
         ],
-        "implementation": null
+        "implementation": "Keuze van een kubusnet of door de leerling gebouwde stapelhoogten"
       },
       "visualisation": {
-        "description": null,
+        "description": "Kubusnetten en blokkenbeeld bij een bouwplan",
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 705,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "passende uitslag",
@@ -11405,22 +11419,20 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.08"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.033",
@@ -11508,7 +11520,7 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.034",
@@ -12375,41 +12387,41 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "c.read"
+        "rk.b.001"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4u-a/rk-b-001.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
           ],
-          "boundary": "Begrensde tabellen; onregelmatige meetdatasets en eenheidsinterpretatie niet volledig getoetst."
+          "boundary": "Tabelpositie en eenheid moeten beide kloppen."
         }
       ],
-      "missing": "Begrensde tabellen; onregelmatige meetdatasets en eenheidsinterpretatie niet volledig getoetst.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "table",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Afgelezen waarde of tijdstip en eenheid"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Niet-regelmatige metingen met rij- en kolomkoppen",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 704,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "rij-kolomwaarde",
@@ -12448,22 +12460,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Begrensde tabellen; onregelmatige meetdatasets en eenheidsinterpretatie niet volledig getoetst."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.01"
         ]
       },
       "priority": {
-        "score": 60,
+        "score": 40,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.002",
@@ -12988,7 +12998,7 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.007",
@@ -15252,7 +15262,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.029",
@@ -15548,31 +15558,41 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.032"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4u-b/rk-b-032.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
+          ],
+          "boundary": "De leerling onderscheidt ook een verwachting van een garantie."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Verwacht aantal of gewogen bijdragen en opbrengst"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Draai- en uitbetalingstabellen",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 705,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "verwacht aantal",
@@ -15612,22 +15632,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.07"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.033",
@@ -16213,31 +16231,41 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.039"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4u-b/rk-b-039.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4u/integration.test.mjs"
+          ],
+          "boundary": "Het bewijs geldt voor de beschreven groep en de getelde antwoorden."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "table",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Getelde groep, aantal, of passende begrensde conclusie"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Tabel met getelde antwoorden en beschreven groep",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "actief_binnen_broncontract",
         "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "sourcePr": 705,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4u-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4u/acceptatie.md"
       },
       "requiredTaskTypes": [
         "populatie en telling",
@@ -16276,22 +16304,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.01"
         ]
       },
       "priority": {
-        "score": 20,
+        "score": 0,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.040",

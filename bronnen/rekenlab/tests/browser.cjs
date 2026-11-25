@@ -1,5 +1,5 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
 const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
@@ -45,8 +45,8 @@ async function main(){
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
-  if(q.data.round4t){
-   const {oplossing}=await import('../integratie4t/orakel.mjs');
+  if(q.data.round4t||q.data.round4u){
+   const {oplossing}=q.data.round4u?await import('../integratie4u/orakel.mjs'):await import('../integratie4t/orakel.mjs');
    const input=oplossing(publicQuestion(q));
    if(q.variant==='samenstellen'){
     for(let i=1;i<=input.aantal;i++){
@@ -56,7 +56,8 @@ async function main(){
     await pg.getByRole('button',{name:'Leg deze verzameling vast'}).press('Enter');
    }else for(const field of q.data.fields){
     const control=pg.locator(`[data-field="${field.id}"] :is(input,select)`);
-    if(field.options)await control.selectOption(String(input[field.id]));
+    if(field.kind==='enkele-keuze')await pg.locator(`[data-field="${field.id}"]`).getByRole('radio',{name:input[field.id],exact:true}).press('Space');
+    else if(field.options)await control.selectOption(String(input[field.id]));
     else await control.fill(String(input[field.id]));
    }
   }
@@ -187,7 +188,7 @@ async function main(){
   let state=await saved(pg);assert.deepEqual(state.session.skillIds,moduleIds);assert.equal(state.session.generatorVersion,generatorVersion);
   const before=state.session.pending;await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved(pg)).session.pending,before);
   await fill(pg,generate(before));await pg.locator('#next').click();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
-  await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);if(!q.data.round4t)await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
+  await pg.locator('#hint').click();const q=generate((await saved(pg)).session.pending);if(!q.data.round4t&&!q.data.round4u)await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);
   state=await saved(pg);assert.equal(state.session.results.length,2);assert.equal(state.session.results[1].helped,true);assert.equal(state.session.results[1].correct,false);
   await pg.locator('#abort').click();await pg.locator('#result').waitFor();assert.equal((await saved(pg)).session.status,'aborted');await ctx.close();
  }
@@ -202,10 +203,21 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- const [precisionResult,navigationError,arithmeticResult]=await Promise.all([precision,navigation,arithmetic]);
+ // De 4U-proef gebruikt eigen contexten. De WebKit-proef start na de
+ // rekenmatrix, zodat de twee tests geen WebKit-processen tegelijk starten.
+ const round4u=require('../integratie4u/browser.cjs');
+ const round4uRun=(async()=>{
+  await round4u({browser,base,engine:'chromium'});
+  await arithmetic;
+  const webkitBrowser=await webkit.launch();
+  try { await round4u({browser:webkitBrowser,base,engine:'webkit'}); }
+  finally { await webkitBrowser.close(); }
+ })().then(()=>null,error=>error);
+ const [precisionResult,navigationError,arithmeticResult,round4uError]=await Promise.all([precision,navigation,arithmetic,round4uRun]);
  if(!precisionResult.ok)throw precisionResult.error;
  if(navigationError)throw navigationError;
  if(!arithmeticResult.ok)throw arithmeticResult.error;
+ if(round4uError)throw round4uError;
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();await arithmetic;server?.kill();await navigation;});
