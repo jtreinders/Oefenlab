@@ -210,6 +210,31 @@ function vParameter(){
     res:`${geval==='geen'?'geen oplossingen bij p < 0':geval==='een'?'één oplossing bij p = 0':'twee oplossingen bij p > 0'}`};
 }
 
+/* ---------- vmbo-TL: kwadratisch verband in een context (4 TL: 2.2, 4.5, 7O) ---------- */
+function vContext(){
+  if(Math.random()<.5){
+    const a=-kies([0.004,0.005,0.008,0.01]),b=kies([0.48,0.6,0.62,0.8]),f=x=>a*x*x+b*x,xt=-b/(2*a),w=Math.round(-b/a),hx=Math.round(xt);
+    const best=[hx-1,hx,hx+1].reduce((m,x)=>f(x)>f(m)?x:m,hx),v={x0:0,x1:w,y0:0,y1:Math.ceil(f(xt)*1.3/5)*5,xnaam:'a (m)',ynaam:'h (m)'};
+    const fx=`h = ${nl(a)}a² + ${nl(b)}a`.replace('= -','= −');
+    return {tag:'boogbrug',ask:`Een boogbrug heeft de vorm van een parabool met de formule ${fx}. Hierin is h de hoogte en a de afstand vanaf de linkerkant, allebei in meter.`,big:'Hoeveel meter vanaf de linkerkant is de brug het hoogst? Rond af op hele meters.',cap:['Boogbrug','Het hoogste punt ligt in het midden tussen de twee voeten van de brug.'],
+      scene:fa=>grafiek({v,titel:fx.replace(/a/g,'a'),f:[{f,van:0,tot:w}],punten:fa>=2?[{x:best,y:f(best),t:`a = ${best}`,cls:'top'}]:[],alt:'Boogbrug als bergparabool'}),
+      steps:[{t:'Waar staat de brug weer op de grond?',tussen:true,type:'getal',hint:`h = 0 bij a = 0 en bij a = ${nl(-b)} : ${nl(a)}. Rond af op hele meters.`,velden:[{l:'a =',a:w,tol:.51}],tip:`${nl(b)} : ${nl(-a)} = ${nl(Math.round(-b/a*10)/10)}`,uit:`De brug is ongeveer ${w} m breed.`},
+        {t:'Het hoogste punt',type:'getal',hint:`Probeer hele getallen rond het midden (${nl(Math.round(-b/a*5)/10)}). Bij welke a is h het grootst?`,velden:[{l:'a =',a:best}],diag:[[best-1,'Vergelijk de hoogte met die bij de buren: één verder is nog hoger.'],[best+1,'Vergelijk de hoogte met die bij de buren: één eerder is nog hoger.']],
+          tip:`a = ${best-1}: h = ${nl(Math.round(f(best-1)*1000)/1000)} · a = ${best}: h = ${nl(Math.round(f(best)*1000)/1000)} · a = ${best+1}: h = ${nl(Math.round(f(best+1)*1000)/1000)}`,uit:`Het hoogst op ${best} m: h ≈ ${nl(Math.round(f(best)*10)/10)} m.`}],
+      res:`hoogste punt bij a = ${best}`};
+  }
+  const v0=kies([15,20,25]),h0=kies([0,1,2]),X=kies([5,8,10,12]),f=t=>-5*t*t+v0*t+h0;
+  let best=0,bd=1e9;for(let t=0;t<=v0/10;t=Math.round((t+.1)*10)/10){const d=Math.abs(f(t)-X);if(d<bd){bd=d;best=t;}}
+  const fx=`h = −5t² + ${v0}t${h0?' + '+h0:''}`,v={x0:0,x1:Math.ceil((v0+Math.sqrt(v0*v0+20*h0))/10),y0:0,y1:Math.ceil(f(v0/10)*1.2/5)*5,xnaam:'t (s)',ynaam:'h (m)'};
+  return {tag:'baan van een bal',ask:`Een bal wordt omhoog getrapt. De hoogte is ${fx} (h in meter, t in seconden).`,big:`Wanneer is de bal voor het eerst op ${X} meter hoogte? Geef je antwoord in één decimaal.`,cap:['Baan van een bal','De bal komt twee keer op deze hoogte: op weg omhoog en op weg omlaag. Hier zoek je de eerste keer.'],
+    scene:fa=>grafiek({v,titel:fx,f:[{f,van:0,tot:v.x1}],hlijn:[{y:X,t:`${X} m`}],punten:fa>=2?[{x:best,y:f(best),t:`t ≈ ${nl(best)}`,cls:'top'}]:[],alt:'Baan van de bal'}),
+    steps:[{t:'Probeer t = 1',tussen:true,type:'getal',hint:'Vul t = 1 in.',velden:[{l:'h =',a:f(1)}],uit:`t = 1 geeft h = ${nl(f(1))}: ${f(1)>X?'al hoger':'nog lager'} dan ${X}.`},
+      {t:'Inklemmen',type:'getal',hint:`Probeer t = 0,1, 0,2, … Kies de t waarbij h het dichtst bij ${X} ligt.`,velden:[{l:'t =',a:best,tol:.049,toon:nl(best)}],
+        diag:[[Math.round((best-.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.'],[Math.round((best+.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.']],
+        tip:`t = ${nl(best)} geeft h = ${nl(Math.round(f(best)*100)/100)}.`,uit:`Na ongeveer ${nl(best)} s.`}],
+    res:`${fx}: h = ${X} bij t ≈ ${nl(best)}`};
+}
+
 const LEVELS=[
   {id:1,title:'Functiewaarden',ex:'f(−3): eerst (−3)² = 9',desc:'Vul een x in en bereken f(x). Ligt een punt op de grafiek?',maak:vFunctiewaarde},
   {id:10,niv:['vmbo'],title:'Tabel en top aflezen',ex:'de tabel is symmetrisch om de top',desc:'Vul de tabel aan met de formule. Lees de top af uit de tabel.',maak:vTabel},
@@ -221,7 +246,8 @@ const LEVELS=[
   {id:7,niv:['havo','vwo'],title:'Formule opstellen met de top',ex:'y = a(x − p)² + q, dan a',desc:'Een verschoven parabool: lees de top af en bereken a.',maak:vOpstellenTop},
   {id:8,niv:['havo','vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vVorm,vTopStd,vNulvorm,vTopvorm,vOpstellenNul,vOpstellenTop])()},
   {id:9,niv:['vwo'],title:'Werken met een parameter',ex:'top op x = 2: −p : 2 = 2',desc:'Een formule met een onbekend getal p. Bereken p zo dat de grafiek past.',maak:vParameter},
-  {id:11,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, tabel en top, dal of berg door elkaar.',maak:()=>kies([vFunctiewaarde,vTabel,vVorm])()},
+  {id:12,niv:['vmbo'],title:'Parabool in een context',ex:'boogbrug · baan van een bal',desc:'Zoek het hoogste punt of een hoogte met proberen en inklemmen.',maak:vContext},
+  {id:11,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, tabel en top, dal of berg door elkaar.',maak:()=>kies([vFunctiewaarde,vTabel,vVorm,vContext])()},
 ];
 const startBeeld=()=>grafiek({v:VAST,titel:'f(x) = x² − 2x − 3',f:[{f:t=>t*t-2*t-3}],symas:1,punten:[{x:1,y:-4,t:'top (1, −4)',cls:'top'}]});
 /* ---------- Vrij proberen ---------- */

@@ -374,6 +374,20 @@ function vWanneer(){
         tip:`t = ${t-1}: ${nlx(b*g**(t-1),0)} · t = ${t}: ${nlx(b*g**t,0)}`,uit:`t = ${t-1}: N ≈ ${nlx(b*g**(t-1),0)} en t = ${t}: N ≈ ${nlx(b*g**t,0)}. Dus na ${t} ${c.per==='jaar'?'jaar':'uur'}.`}],
     res:`na ${t} ${c.per==='jaar'?'jaar':'uur'}`};
 }
+/* ---------- Verdubbelings- en halveringstijd (4 TL: 2.5, 7Z) ---------- */
+function vVerdubbeling(){
+  const op=Math.random()<.5,g=op?kies([1.05,1.08,1.1,1.15,1.2,1.25]):kies([0.95,0.9,0.85,0.8,0.75,0.7]),b=kies([100,200,500,1000,2400]),doel=op?2:0.5;
+  let best=0,bd=1e9;for(let t=0;t<=40;t=Math.round((t+.1)*10)/10){const d=Math.abs(g**t-doel);if(d<bd){bd=d;best=t;}}
+  const lo=Math.floor(best),wat=op?'verdubbelingstijd':'halveringstijd',v={x0:0,x1:Math.ceil(best*1.6)+1,y0:0,y1:b*(op?2.6:1.15),xnaam:'t (jaar)',ynaam:'N'};
+  return {tag:wat,ask:`Bij een hoeveelheid hoort de formule N = ${nl(b)} · ${nl(g)}ᵗ (t in jaren).`,big:`Bereken de ${wat} in één decimaal.`,cap:[op?'Verdubbelingstijd':'Halveringstijd',`De tijd tot de hoeveelheid ${op?'twee keer zo groot':'de helft'} is. Het begingetal maakt niet uit: los ${nl(g)}ᵗ = ${op?'2':'0,5'} op met inklemmen.`],
+    scene:fa=>grafiek({v,f:[{f:t=>b*g**t,van:0}],hlijn:[{y:b*doel,t:`${op?'2':'½'} × ${nl(b)}`}],punten:fa>=2?[{x:best,y:b*g**best,t:`t ≈ ${nl(best)}`,cls:'top'}]:[],alt:'Exponentiële grafiek'}),
+    steps:[{t:'Welke waarde zoek je?',tussen:true,type:'getal',hint:`${op?'Twee keer':'De helft van'} het begingetal ${nl(b)}.`,velden:[{l:'N =',a:b*doel}],uit:`N = ${nl(b*doel)}`},
+      {t:'Inklemmen',type:'getal',hint:`Probeer t = ${lo}, ${lo+1}, … en dan in stappen van 0,1. Kies de t waarbij N het dichtst bij ${nl(b*doel)} ligt.`,velden:[{l:'t =',a:best,tol:.049,toon:nl(best)}],
+        diag:[[Math.round((best-.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.'],[Math.round((best+.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.']],
+        tip:`t = ${nl(best)} geeft N = ${nl(Math.round(b*g**best*10)/10)}.`,uit:`De ${wat} is ongeveer ${nl(best)} jaar.`}],
+    res:`${wat} ≈ ${nl(best)} jaar`};
+}
+
 const LEVELS=[
   {id:1,title:'Groeifactor en procent',ex:'+5% → × 1,05 · −20% → × 0,8',desc:'Van procent naar groeifactor en terug.',maak:vFactor},
   {id:2,title:'Formule opstellen',ex:'N = b · g^t',desc:'Stel de formule op en bereken N.',maak:vFormule},
@@ -381,7 +395,8 @@ const LEVELS=[
   {id:4,title:'Lineair of exponentieel?',ex:'verschillen of quotiënten',desc:'Onderzoek een tabel en stel de formule op.',maak:vTabel},
   {id:5,title:'Wanneer?',ex:'voor het eerst meer dan …',desc:'Zoek met een tabel wanneer een grens wordt gehaald.',maak:vWanneer},
   {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vFormule,vEenheid,vTabel,vWanneer])()},
-  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Groeifactor, formules, tabellen en grenzen door elkaar.',maak:()=>kies([vFactor,vFormule,vTabel,vWanneer])()},
+  {id:8,title:'Verdubbelings- en halveringstijd',ex:'g^t = 2 of g^t = 0,5',desc:'Zoek met inklemmen hoe lang het duurt tot het dubbele of de helft.',maak:vVerdubbeling},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Groeifactor, formules, tabellen en grenzen door elkaar.',maak:()=>kies([vFactor,vFormule,vTabel,vWanneer,vVerdubbeling])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:8,y0:0,y1:500,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.2**t},{f:t=>100+40*t,cls:'g-f2'}],letters:[{x:7.2,y:430,t:'× 1,2',kleur:'var(--green)'},{x:7.2,y:330,t:'+ 40',kleur:'#b45309'}],alt:'Exponentiële en lineaire groei'});
 
@@ -423,7 +438,7 @@ const WALKS=[
 const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
   leerpadNoot:'Procentuele veranderingen oefen je ook in het <a href="procentenlab/index.html">Procentenlab</a>.',
   uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
-  doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.'],
+  doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.','Je kunt de verdubbelingstijd en de halveringstijd met inklemmen berekenen.'],
   opRij:`<table><thead><tr><th></th><th>Lineair</th><th>Exponentieel</th></tr></thead><tbody>
     <tr><td>elke stap</td><td>+ a</td><td>× g</td></tr>
     <tr><td>formule</td><td>N = b + a · t</td><td>N = b · g^t</td></tr>
