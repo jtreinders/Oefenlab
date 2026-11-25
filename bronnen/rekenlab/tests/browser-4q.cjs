@@ -7,7 +7,7 @@ module.exports = async function round4q({ browser, base, engine }) {
   const { solutionFor } = await import('../bouwronde4q/tests/orakel.mjs');
   const url = base + '/wiskunde/rekenlab/';
 
-  for (const width of [390, 1280]) {
+  async function runWidth(width) {
     const mobile = width === 390;
     const context = await browser.newContext({ viewport: { width, height: 860 }, hasTouch: mobile, isMobile: mobile });
     try {
@@ -154,4 +154,8 @@ module.exports = async function round4q({ browser, base, engine }) {
       await context.close();
     }
   }
+  // Beide schermmaten hebben een eigen browsercontext, opslag en invoer.
+  const outcomes = await Promise.allSettled([390, 1280].map(runWidth));
+  const failures = outcomes.filter(outcome => outcome.status === 'rejected').map(outcome => outcome.reason);
+  if (failures.length) throw new AggregateError(failures, `4Q ${engine} mislukt`);
 };
