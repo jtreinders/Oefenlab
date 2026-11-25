@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
-let server,browser;
+let server,browser,arithmetic;
 // Eigen origins en opslag. De workflow houdt deze proef binnen de eerste
 // browserstap, tegelijk met de oorspronkelijke schermmatrix.
 const navigation=runNavigation().then(()=>null,error=>error);
@@ -19,11 +19,14 @@ async function main(){
  server=startBrowserServer(8098);
  await new Promise((resolve,reject)=>{const started=Date.now();async function probe(){try{const res=await fetch(base+'/wiskunde/rekenlab/');if(res.ok)return resolve();}catch{}if(Date.now()-started>10000)return reject(Error('Server start niet'));setTimeout(probe,100);}probe();});
  browser=await chromium.launch(process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
- // Eigen contexts/opslag: voer Meetprecisie tijdens de bestaande schermproeven
- // uit en rond haar af vóór het 4J-basisdeel, zonder concurrerende WebKit-campagnes. De andere helft van de 4J-basis
- // draait in de mobiele stap, met dezelfde engines, vormen en schermmaten.
+ // Meetprecisie gebruikt eigen browsercontexten tijdens de schermproeven.
  const precision= require('./browser-precision.cjs')({base}).then(()=>({ok:true}),error=>({ok:false,error}));
- let count=0;const failures=[];
+ // Start 4J zodra de afzonderlijke browserproeven klaar zijn. De resterende
+ // scherm- en leesproeven kunnen dan op hun eigen browsercontext afronden.
+ arithmetic=Promise.all([precision,navigation])
+  .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste'}))
+  .then(()=>({ok:true}),error=>({ok:false,error}));
+ let count=0,fixtureNumber=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}
  async function fixture(pg,id,tier=1,variant=skills[id].variants[0],seed=42){
   const p=new Practice();p.start({skillIds:[id],sessionId:'browser-'+id+'-'+tier,seed});p.session.pending.tier=tier;p.session.pending.variant=variant;p.session.pending.seed=seed;p.internal=null;
@@ -32,13 +35,13 @@ async function main(){
  async function load(pg,p){
   const url=base+'/wiskunde/rekenlab/';
   const ready=()=>{const raw=localStorage.getItem('rekenlab_v1');if(!raw)return false;const s=JSON.parse(raw)?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;};
-  // De matrix kan de geopende leerlingroute gebruiken. Elke fixture houdt
-  // haar eigen echte herlaadstap vanuit de opgeslagen momentopname.
-  if(pg.url()!==url||!(await pg.evaluate(ready).catch(()=>false)))await pg.goto(url);
+  if(pg.url().split('?')[0]!==url||!(await pg.evaluate(ready).catch(()=>false)))await pg.goto(url);
   await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
   // Wacht op de UI-route, omdat herstel nog next() kan uitvoeren na opslag.
   await pg.waitForFunction(ready);
-  await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+  await pg.evaluate(saved=>localStorage.setItem('rekenlab_v1',JSON.stringify(saved)),p.snapshot());
+  // Start een nieuw testgeval vanuit opslag met dezelfde origin en assetcache.
+  await pg.goto(url+'?proef='+(++fixtureNumber));await pg.locator('#prompt').waitFor({state:'visible'});}
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
@@ -199,10 +202,10 @@ async function main(){
  }
  await require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base});
  assert.deepEqual(failures,[]);
- const [precisionResult,navigationError]=await Promise.all([precision,navigation]);
+ const [precisionResult,navigationError,arithmeticResult]=await Promise.all([precision,navigation,arithmetic]);
  if(!precisionResult.ok)throw precisionResult.error;
  if(navigationError)throw navigationError;
- await require('./browser-arithmetic.cjs')({base,part:'basis-eerste'});
+ if(!arithmeticResult.ok)throw arithmeticResult.error;
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
-main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();server?.kill();await navigation;});
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();await arithmetic;server?.kill();await navigation;});

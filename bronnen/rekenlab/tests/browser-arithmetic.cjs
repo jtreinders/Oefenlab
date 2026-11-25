@@ -25,13 +25,15 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  async function runEngine(engine){const browser=await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
   async function runLane(width,ids){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390}),pg=await ctx.newPage();
+   const url=base+'/wiskunde/rekenlab/';
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))errors.push('extern '+r.url());});
-   await pg.goto(base+'/wiskunde/rekenlab/');await pg.waitForFunction(()=>!document.getElementById('start').disabled);
+   await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('start').disabled);
    for(const id of ids)for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
     const p=new Practice();p.start({skillIds:[id],sessionId:`4l-${engine}-${width}-${id}-${tier}-${variant}`,now:1000});
     p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant,seed:0});p.internal=null;
     const q=generate(p.session.pending),raw=answer(q),values=raw.split(';');
-    await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('.ratio-value').first().waitFor();
+    await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());
+    await pg.goto(url+'?proef='+encodeURIComponent(p.session.sessionId));await pg.locator('.ratio-value').first().waitFor();
     const fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);
     for(let i=0;i<values.length;i++){await fields.nth(i).fill(values[i]);if(i<values.length-1){await fields.nth(i).press('Enter');assert.equal(await fields.nth(i+1).evaluate(el=>document.activeElement===el),true);}}
     // Elk veld heeft een eigen concept; ook wisselende lengtes worden hersteld.
