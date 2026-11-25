@@ -1,0 +1,13 @@
+.t-titel{font-size:22px;font-weight:700;fill:var(--ink)}
+.t-kop{font-size:18px;font-weight:700;fill:var(--green)}
+.t-as{font-size:15px;fill:var(--muted)}
+.t-cel{fill:#fff;stroke:var(--line);stroke-width:2}
+.t-cel.aan{fill:var(--wash);stroke:var(--green);stroke-width:3}
+.t-cijfer{font-size:17px;fill:var(--muted)}
+.t-cijfer.aan{font-weight:700;fill:var(--ink)}
+.t-lijn{fill:none;stroke:var(--ink);stroke-width:2}
+.t-tak{font-size:16px;font-weight:700;fill:var(--ink)}
+.t-tak.klein{font-size:11px}
+.t-stad{fill:var(--wash);stroke:var(--green);stroke-width:3}
+.t-stadtxt{font-size:20px;font-weight:700;fill:var(--ink)}
+.t-wegtxt{font-size:18px;font-weight:700;fill:#b45309;paint-order:stroke;stroke:#fff;stroke-width:5px}

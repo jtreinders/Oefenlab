@@ -303,6 +303,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/parabolenlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "procenten",
+    titel: "Tellab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Tel mogelijkheden met een rooster, een boomdiagram en de telregels, met en zonder herhaling, en bereken kansen.",
+    plaatje: "img/tellab.jpg",
+    bestand: "wiskunde/tellab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "functies",
     titel: "Verbandenlab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
