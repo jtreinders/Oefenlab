@@ -9,7 +9,7 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const {Practice}=await load('site/wiskunde/rekenlab/session.mjs');
  const {generate}=await load('site/wiskunde/rekenlab/generators.mjs');
  const {check}=await load('site/wiskunde/rekenlab/check.mjs');
- const {skills}=await load('site/wiskunde/rekenlab/skills.mjs');
+ const {v210Variants}=await load('site/wiskunde/rekenlab/skills.mjs');
  const {arithmeticIds}=await load('bronnen/rekenlab/integratie4l/runtime.mjs');
  const {answer}=await load('bronnen/rekenlab/integratie4l/antwoord.mjs');
  const selections={
@@ -29,7 +29,7 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
    const url=base+'/wiskunde/rekenlab/';
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))errors.push('extern '+r.url());});
    await pg.goto(url);await pg.waitForFunction(()=>!document.getElementById('start').disabled);
-   for(const id of ids)for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants){
+   for(const id of ids)for(let tier=1;tier<=5;tier++)for(const variant of v210Variants[id]){
     const p=new Practice();p.start({skillIds:[id],sessionId:`4l-${engine}-${width}-${id}-${tier}-${variant}`,now:1000});
     p.learner.skills[id].tier=tier;Object.assign(p.session.pending,{tier,variant,seed:0});p.internal=null;
     const q=generate(p.session.pending),raw=answer(q),values=raw.split(';');

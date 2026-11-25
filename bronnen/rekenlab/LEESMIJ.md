@@ -1,3 +1,11 @@
+# Rekenlab 4V · kandidaatversie 2.20.0
+
+De kandidaat telt 115 actieve vaardigheden en dekt 74 ontwerpdoelen binnen
+hun broncontract. Zes vaardigheden zijn nieuw. Voor vermenigvuldigen en
+exact delen krijgen leerlingen ook zelfstandige bouw- en deelstappen. Zie
+de [acceptatie](integratie4v/acceptatie.md) en de
+[dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4U · kandidaatversie 2.19.0
 
 Zeven bronkandidaten komen samen in de oefenroute van Rekenlab. De kandidaat

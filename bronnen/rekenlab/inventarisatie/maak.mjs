@@ -3,6 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';import {generatorVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 const round4sPr = 700;
 const round4uPr = 762;
+const round4vPr = null;
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'overdracht/rekenlab-vaardighedenbank-ontwerp/vaardigheden.json'))).skills;
 const files=execFileSync('rg',['--files','bronnen/rekenlab','site/wiskunde/rekenlab'],{cwd:root,encoding:'utf8'}).trim().split('\n').sort();
@@ -75,17 +76,17 @@ const fourM={
  'rk.g.045':'Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.',
  'rk.g.046':'Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.'
 };
+const selected=[];
 const round4v={
- 'rk.g.010':'a','rk.v.023':'a','rk.m.023':'a','rk.b.028':'a',
- 'rk.g.014':'b','rk.v.020':'b','rk.m.033':'b','rk.b.006':'b',
+ 'rk.g.010':['a','Rechthoek of gelijke groepen die reageren op leerlinginvoer','Twee gekozen bouwmaten plus product en soms uitbreiding','De eerdere leesvormen blijven werken. De leerling bouwt ook zelf de rechthoek en gelijke groepen.'],
+ 'rk.v.023':['a','Aanbiedingentabel met kenmerken en aantalsvoorwaarde','Twee eenheidsprijzen en vergelijking, met voorwaarde waar die geldt','De prijzen staan op gelijke hoeveelheid en zijn exact.'],
+ 'rk.m.023':['a','Bon in euro en cent met aangekondigde afrondingsregel','Betaling uitsplitsen of wisselgeld en eventuele afronding berekenen','De corrector beoordeelt de gevraagde centen en de afronding apart.'],
+ 'rk.b.028':['a','Ongeordende waarnemingen in een tabel','Bepalende middelste waarden en mediaan of alle modi','Ook twee modi en geen modus komen afzonderlijk aan bod.'],
+ 'rk.g.014':['b','Deeltal en deler uit de 4J-maker','Gekozen splitsing of passend veelvoud met deelstappen en einduitkomst','De eerdere deelvormen blijven werken. Een juist quotiënt zonder de gevraagde deelstappen is onvoldoende.'],
+ 'rk.v.020':['b','Gedraaide of gespiegelde driehoeken met gemarkeerde zijden','Overeenkomstige zijde, schaalfactor of ontbrekende lengte','De terugrekening en de juiste koppeling leveren eigen bewijs.'],
+ 'rk.m.033':['b','Kaart met route, plaatsen en een draaiende noordpijl','Bestemming en afstand of kortste geldige route en afstand','De route volgt de kaartoriëntatie en moet de bestemming bereiken.'],
+ 'rk.b.006':['b','Assen met streepjes en punten P en Q','Geordende paren of aparte x- en y-waarden','De corrector toetst volgorde en tekens ook bij halve waarden.'],
 };
-const selected=Object.keys(round4v);
-for(const [id,pakket] of Object.entries(round4v)){
- if(!Object.hasOwn(skills,id))candidates[id]=[
-  `bronnen/rekenlab/bouwronde4v-${pakket}/${id.replaceAll('.','-')}.mjs`,
-  'Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.'
- ];
-}
 const round4u={
  'rk.g.019':['a','Twee uitdrukkingen met of zonder haakjes','Eerste bewerking of vergelijking plus tussen- en einduitkomsten','De gekozen eerste stap en de tussenuitkomst tellen apart mee.'],
  'rk.g.020':['a','Kort verhaal en afzonderlijke keuze uit passende modellen','Bewerking of verhaal, getal en eenheid','Som, verschil, product, verdelen en groeperen krijgen eigen signalen.'],
@@ -157,7 +158,10 @@ const manifest={
  'rk.m.010':['site/wiskunde/rekenlab/meetprecisie/runtime.mjs','bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs',
  'Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.'],
  ...Object.fromEntries(Object.entries(fourL).map(([id,gap])=>[id,['site/wiskunde/rekenlab/rekenen4j/runtime.mjs','bronnen/rekenlab/integratie4l/integration.test.mjs',gap]])),
- ...Object.fromEntries(Object.entries(fourM).map(([id,gap])=>[id,['site/wiskunde/rekenlab/rekenen4m/runtime.mjs','bronnen/rekenlab/integratie4m/integration.test.mjs',gap]]))
+ ...Object.fromEntries(Object.entries(fourM).map(([id,gap])=>[id,['site/wiskunde/rekenlab/rekenen4m/runtime.mjs','bronnen/rekenlab/integratie4m/integration.test.mjs',gap]])),
+ ...Object.fromEntries(Object.entries(round4v).map(([id,[pakket,,,bewijs]])=>[
+  id,[`bronnen/rekenlab/bouwronde4v-${pakket}/${id.replaceAll('.','-')}.mjs`,'bronnen/rekenlab/integratie4v/integration.test.mjs',null,bewijs]
+ ])),
 };
 for(const id of Object.keys(fourM))candidates[id]=['bronnen/rekenlab/bouwronde4m/index.mjs','4M-bronvormen. Zelfstandige runtimevrijgave ontbreekt.'];
 const sourceFor=id=>{const stem=id.replaceAll('.','-');return files.find(p=>p.endsWith('/'+stem+'.mjs')&&!p.includes('/browser/'))??files.find(p=>p.includes('/'+stem+'-')&&p.endsWith('.mjs')&&!p.includes('/browser/'))??'site/wiskunde/rekenlab/generators-v2.mjs';};
@@ -169,23 +173,23 @@ const rows=catalog.map(s=>{
  const gap=active?(binding?.[2]??activeGaps[s.id]??null):legacyGaps[s.id]??candidate?.[1]??'Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.';
  const status=active?(gap?'gedeeltelijk_actief':'actief_binnen_broncontract'):candidate?'bronprototype':legacy.length?'gedeeltelijke_runtimeoverlap':'ontbreekt';
  const teacher=/motiveer|maak een plan|ontwerp|construe|verklaar|onderbouw|beoordeel|redeneer|conclusie|kies hoofdrekenen/i.test(s.description)||['rk.m.001','rk.m.002','rk.g.021','rk.g.051','rk.b.039'].includes(s.id);
- const release=round4u[s.id]??round4t[s.id]??round4s[s.id];
- const ronde=round4u[s.id]?'4u':round4t[s.id]?'4t':'4s';
- const integrationPr=round4u[s.id]?round4uPr:round4t[s.id]?706:round4sPr;
- const sourcePr=release?{ '4s':{a:696,b:697}, '4t':{a:701,b:702}, '4u':{a:704,b:705} }[ronde][release[0]]:null;
+ const release=round4v[s.id]??round4u[s.id]??round4t[s.id]??round4s[s.id];
+ const ronde=round4v[s.id]?'4v':round4u[s.id]?'4u':round4t[s.id]?'4t':'4s';
+ const integrationPr=round4v[s.id]?round4vPr:round4u[s.id]?round4uPr:round4t[s.id]?706:round4sPr;
+ const sourcePr=release?{ '4s':{a:696,b:697}, '4t':{a:701,b:702}, '4u':{a:704,b:705}, '4v':{a:708,b:709} }[ronde][release[0]]:null;
  const visual=s.answerKinds.some(x=>['graph','coordinates'].includes(x))||/getallenlijn|diagram|aanzicht|uitslag|spiegel|hoek|figuur|graaf|grafiek|klok/i.test(s.label);
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
- return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q),...selected].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
+ return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
-const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v218-baseline.json',import.meta.url)));
+const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v219-baseline.json',import.meta.url)));
 const matrix={schemaVersion:1,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
-const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht kandidaten uit #707 volgen op 4U. Het bewijs voor rk.m.001 blijft bij #584.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
+const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht kandidaten uit #707 zijn verwerkt. Het bewijs voor rk.m.001 blijft bij #584.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
 for(const [name,data]of [['dekking.json',matrix],['backlog.json',backlog]]){const target=new URL(name,import.meta.url),text=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==text)throw Error(name+' verouderd');}else fs.writeFileSync(target,text);}
 const statuses=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
 const readme=`# Actuele dekking van Rekenlab
 
 Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
-De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de zeven 4U-vaardigheden. De plaatsingsprofielen blijven voorlopig.
+De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de acht 4V-doelen. Zes zijn nieuw in de registratie. Twee bestaande vaardigheden hebben extra antwoordvormen. De plaatsingsprofielen blijven voorlopig.
 De aantallen volgen uit de runtime en de matrix.
 
 | Dekking per ontwerp-ID | Aantal |
@@ -196,8 +200,8 @@ In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikba
 wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
 ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
 
-Backlog.json bevat de resterende ontwerpdoelen en de acht bestaande kandidaten voor 4V.
-Zie [4U](../integratie4u/acceptatie.md), de [integratievolgorde voor 4V](voorstel-4v.md) en [4V #707](https://github.com/jtreinders/Oefenlab/issues/707).
+Backlog.json houdt de resterende ontwerpdoelen bij.
+Zie [4V](../integratie4v/acceptatie.md) en [ontwerpselectie #707](https://github.com/jtreinders/Oefenlab/issues/707).
 Het zelfstandige bewijs voor \`rk.m.001\` blijft open in [#584](https://github.com/jtreinders/Oefenlab/issues/584).
 Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.
