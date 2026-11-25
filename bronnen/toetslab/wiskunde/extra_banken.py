@@ -355,4 +355,59 @@ KWAD = dict(
          ('context', 'Je kunt kwadratische vergelijkingen gebruiken in een context.')],
     fams=[kw_factoren, kw_gemeen, kw_bordjes, kw_afsplits, kw_D, kw_abc, kw_discr, kw_methode, kw_grafiek, kw_context, kw_context2])
 
-EXTRA = [STAT, PROC, KANS, KWAD]
+# =============================== RUIMTEMEETKUNDE ===============================
+TELLING={'balk':(8,12,6),'kubus':(8,12,6),'driezijdig prisma':(6,9,5),'vierzijdige piramide':(5,8,5),'driezijdige piramide':(4,6,4),'vijfzijdig prisma':(10,15,7)}
+def ru_tellen(R):
+    f=R.choice(list(TELLING)); w=R.randint(0,2); wat=['hoekpunten','ribben','zijvlakken'][w]
+    return gt('figuren',f'Hoeveel {wat} heeft een {f}?',TELLING[f][w],f'Een {f} heeft {TELLING[f][0]} hoekpunten, {TELLING[f][1]} ribben en {TELLING[f][2]} zijvlakken.',rtti='R')
+def ru_naam(R):
+    k=R.choice([('twee gelijke evenwijdige grondvlakken en rechthoekige zijvlakken','een prisma'),('een grondvlak en zijvlakken die samenkomen in één top','een piramide'),('één rond grondvlak en een top','een kegel'),('twee ronde vlakken en een gebogen vlak','een cilinder')])
+    opts=['een prisma','een piramide','een kegel','een cilinder']
+    return mc('figuren',f'Een ruimtefiguur heeft {k[0]}. Hoe heet hij?',opts,opts.index(k[1]),f'Dat is {k[1]}.','R')
+def ru_uitslag(R):
+    k=R.choice([('vier vierkanten op een rij, met boven het tweede en onder het derde nog één vierkant',0),('vijf vierkanten op een rij en één vierkant erboven',1),('een blok van 2 bij 3 vierkanten',1),('vier vierkanten op een rij, met boven het eerste en onder het vierde nog één vierkant',0),('vier vierkanten op een rij, met twee vierkanten boven het eerste en het tweede',1)])
+    return mc('uitslag',f'Je hebt zes vierkanten: {k[0]}. Kun je hiervan een kubus vouwen?',['ja','nee'],k[1],'Vier op een rij met aan elke kant één extra vierkant werkt. Vijf op een rij, een blok van 2 bij 3, of twee extra vierkanten naast elkaar aan dezelfde kant gaat niet.','I')
+def ru_uitslag_opp(R):
+    r=R.randint(2,9)
+    return gt('uitslag',f'De uitslag van een kubus met ribbe {r} cm bestaat uit zes vierkanten. Hoeveel cm² is de uitslag samen?',6*r*r,f'6 × {r} × {r} = {6*r*r} cm².',eenheid='cm²',fouten=[[r*r,'Er zijn zes vierkanten.']])
+def ru_aanzicht(R):
+    h=[R.randint(1,3) for _ in range(3)]; d=[R.randint(0,3) for _ in range(3)]; tot=[max(a,b) for a,b in zip(h,d)]
+    w=R.randint(0,2)
+    return gt('aanzicht',f'Een bouwsel heeft drie kolommen van links naar rechts. Voorste rij: {", ".join(map(str,h))} blokjes hoog. Achterste rij: {", ".join(map(str,d))} blokjes hoog. Hoe hoog is kolom {w+1} in het vooraanzicht?',tot[w],f'In het vooraanzicht zie je van elke kolom de hoogste stapel: de hoogste van {h[w]} en {d[w]} is {tot[w]}.',rtti='T1')
+def ru_aanzicht_tel(R):
+    h=[[R.randint(0,3) for _ in range(3)] for _ in range(2)]; h[0][0]=max(1,h[0][0])
+    n=sum(1 for r in h for v in r if v)
+    return gt('aanzicht',f'Een bouwsel staat op een grondvlak van 2 rijen en 3 kolommen. De hoogtes zijn: voorste rij {", ".join(map(str,h[0]))}, achterste rij {", ".join(map(str,h[1]))}. Hoeveel vakjes zijn er gekleurd in het bovenaanzicht?',n,'In het bovenaanzicht kleur je elk vakje waar minstens één blokje staat. Hoe hoog maakt niet uit.',rtti='T1')
+def ru_perspectief(R):
+    k=R.choice([('Waar ligt de horizon in een perspectieftekening?',['op ooghoogte','altijd bovenaan','onder het voorwerp'],0),
+                ('Wat gebeurt er met verticale lijnen in een perspectieftekening?',['ze blijven verticaal','ze lopen naar het verdwijnpunt','ze worden horizontaal'],0),
+                ('Waar snijden evenwijdige lijnen die van je af lopen elkaar?',['in het verdwijnpunt op de horizon','nergens','onder de horizon'],0)])
+    return mc('perspectief',k[0],k[1],k[2],'Regels: horizon op ooghoogte, lijnen van je af naar het verdwijnpunt, verticaal blijft verticaal.','R')
+def ru_diagonaalvlak(R):
+    l,b,h=R.randint(3,9),R.randint(2,7),R.randint(2,8); d=math.sqrt(l*l+b*b)
+    return gt('diagonaalvlak',f'Balk ABCD.EFGH heeft AB = {l}, BC = {b} en AE = {h}. Bereken de oppervlakte van het diagonaalvlak ACGE. Rond af op één decimaal.',pr(d*h),
+              f'AC = √({l}² + {b}²) ≈ {nl(d,2)}. ACGE is een rechthoek: {nl(d,2)} × {h} ≈ {nl(d*h,1)}.',rtti='T2',fouten=[[l*h,'AC is de diagonaal van het grondvlak, niet AB.']])
+def ru_coord(R):
+    l,b,h=R.randint(2,9),R.randint(2,7),R.randint(2,8); k=R.choice([('G',(l,b,h)),('F',(l,0,h)),('H',(0,b,h)),('C',(l,b,0))]); w=R.randint(0,2)
+    return gt('coordinaten',f'Balk ABCD.EFGH staat in een assenstelsel met A in de oorsprong. AB = {l} langs de x-as, AD = {b} langs de y-as en AE = {h} langs de z-as. Wat is de {"xyz"[w]}-coördinaat van {k[0]}?',k[1][w],
+              f'{k[0]}({k[1][0]}, {k[1][1]}, {k[1][2]}).',rtti='T1')
+def ru_coord_midden(R):
+    l,b,h=2*R.randint(1,4),2*R.randint(1,3),2*R.randint(1,4)
+    return gt('coordinaten',f'Balk ABCD.EFGH: A(0, 0, 0) en G({l}, {b}, {h}). M is het midden van AG. Wat is de z-coördinaat van M?',h/2,f'M ligt halverwege: M({nl(l/2)}, {nl(b/2)}, {nl(h/2)}).',rtti='T1')
+def ru_hoogte(R):
+    st=R.choice([5,10,20]); b=R.choice([0,10,50,100]); k=R.randint(1,5)
+    return gt('hoogtelijnen',f'Op een kaart liggen hoogtelijnen met {st} m tussen elke twee lijnen. De laagste lijn hoort bij {b} m. Punt P ligt op de {k+1}e lijn, als je de laagste lijn als eerste telt. Hoe hoog ligt P?',b+k*st,f'{b} + {k} × {st} = {b+k*st} m.',eenheid='m',rtti='T1',fouten=[[b+(k+1)*st,'De laagste lijn is de eerste: tel vanaf daar.']])
+def ru_steil(R):
+    k=R.choice([('oostkant','westkant'),('noordkant','zuidkant'),('westkant','oostkant')])
+    return mc('hoogtelijnen',f'Op een kaart liggen aan de {k[0]} de hoogtelijnen dicht bij elkaar en aan de {k[1]} ver uit elkaar. Waar is de helling het steilst?',[f'aan de {k[0]}',f'aan de {k[1]}','overal even steil'],0,'Hoogtelijnen dicht bij elkaar betekent: op een korte afstand veel hoogteverschil. Dat is steil.','I')
+
+RUIM = dict(
+    bid='ruimtemeetkunde', titel='Ruimtemeetkunde', pad='../wiskunde/ruimtelab.html', naam='Ruimtelab', oefen='?tab=oefen',
+    jaren=[2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
+    oms='Ruimtefiguren, uitslagen van een kubus, aanzichten, perspectief, diagonaalvlak, coördinaten in de ruimte en hoogtelijnen.',
+    lds=[('figuren','Je kunt ruimtefiguren herkennen en hun hoekpunten, ribben en zijvlakken tellen.'),('uitslag','Je kunt beslissen of een figuur een uitslag van een kubus is.'),
+         ('aanzicht','Je kunt het voor-, boven- en zijaanzicht van een bouwsel bepalen.'),('perspectief','Je kent de regels van perspectief: horizon, verdwijnpunt, verticale lijnen.'),
+         ('diagonaalvlak','Je kunt de oppervlakte van een diagonaalvlak berekenen.'),('coordinaten','Je kunt coördinaten in de ruimte geven.'),('hoogtelijnen','Je kunt hoogtes aflezen op een kaart met hoogtelijnen.')],
+    fams=[ru_tellen,ru_naam,ru_uitslag,ru_uitslag_opp,ru_aanzicht,ru_aanzicht_tel,ru_perspectief,ru_diagonaalvlak,ru_coord,ru_coord_midden,ru_hoogte,ru_steil])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM]
