@@ -24,7 +24,12 @@ async function main(){
  // Start 4J zodra de afzonderlijke browserproeven klaar zijn. De resterende
  // scherm- en leesproeven kunnen dan op hun eigen browsercontext afronden.
  arithmetic=Promise.all([precision,navigation])
-  .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste'}))
+  .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste',companion:async browserSetup=>{
+   // Deze leerlingproeven gebruiken eigen contexten van dezelfde engines.
+   await require('./browser-4p.cjs')(browserSetup);
+   await require('./browser-classificatie.cjs')(browserSetup);
+   await require('../integratie4t/browser.cjs')(browserSetup);
+  }}))
   .then(()=>({ok:true}),error=>({ok:false,error}));
  let count=0,fixtureNumber=0;const failures=[];
  async function context(width,touch=false,blocked=false){const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:touch});const pg=await ctx.newPage();pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});if(blocked)await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});});return {ctx,pg};}

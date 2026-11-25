@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit'],part='all',sharedBrowser}={}){
+module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit'],part='all',sharedBrowser,companion}={}){
  const load=relative=>import(pathToFileURL(path.join(root,relative)));
  const {Practice}=await load('site/wiskunde/rekenlab/session.mjs');
  const {generate}=await load('site/wiskunde/rekenlab/generators.mjs');
@@ -66,8 +66,9 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
   }
   // Vier onafhankelijke pagina's per engine; dezelfde 320 assertionscenario's.
   // Dit houdt de campagne binnen de bestaande suitegrens zonder gevallen weg te laten.
-  const lanes=await Promise.allSettled([390,1280].flatMap(width=>sharedBrowser?[runLane(width,selectedIds)]:
-   [0,1].map(parity=>runLane(width,selectedIds.filter((_,i)=>i%2===parity)))));
+  const tasks=[390,1280].flatMap(width=>[0,1].map(parity=>runLane(width,selectedIds.filter((_,i)=>i%2===parity))));
+  if(companion)tasks.push(companion({browser,base,engine}));
+  const lanes=await Promise.allSettled(tasks);
   const rejected=lanes.filter(r=>r.status==='rejected');if(rejected.length)throw new AggregateError(rejected.map(r=>r.reason),rejected.map(r=>r.reason.stack).join('\n'));
  }finally{if(!sharedBrowser)await browser.close();}}
  const outcomes=await Promise.allSettled(engines.map(runEngine));

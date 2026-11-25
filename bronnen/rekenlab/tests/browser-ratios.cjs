@@ -15,14 +15,11 @@ async function main(){
  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
  server=startBrowserServer(port,{wrongModuleMime:true});
  for(let i=0;i<100;i++){try{if((await fetch(base+'/wiskunde/rekenlab/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
- const widths=(process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number);
- const trialsPerWidth=ratioIds.reduce((count,id)=>count+5*skills[id].variants.length,2);
- let serial=process.env.REKENLAB_ENGINE==='webkit'?widths.length*trialsPerWidth:0,total=0,sequences=0;
- const failures=[];
+ let serial=0,total=0,sequences=0;const failures=[];
  for(const [engine,type] of Object.entries({chromium,webkit})){
   if(process.env.REKENLAB_ENGINE&&engine!==process.env.REKENLAB_ENGINE)continue;
   browser=await type.launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
-  for(const width of widths){
+  for(const width of (process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number)){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<1000,acceptDownloads:true}),pg=await ctx.newPage();pg.setDefaultTimeout(15000);await ctx.addInitScript(()=>{const set=Storage.prototype.setItem,get=Storage.prototype.getItem;Storage.prototype.setItem=function(k,v){if(k==='rekenhuis_v1'&&get.call(this,'rekenlab_test_fail_reward')==='1')throw Error('opslagproef');return set.call(this,k,v);};});
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
