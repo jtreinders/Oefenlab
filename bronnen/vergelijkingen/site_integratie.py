@@ -40,7 +40,7 @@ def maak_site(html):
 </head>''')
     html = html.replace('</body>', '<script src="../../gedeeld/uitleg-animatie.js"></script>\n<script src="../../terug.js" defer></script>\n</body>')
     if titel == 'Vergelijkingen · Formules en lijnen':
-        html = html.replace('</title>\n', '</title>\n<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n', 1)
+        html = re.sub(r'</title>\n?', lambda m: m.group(0) + '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n', html, count=1)
     if titel == 'Vergelijkingen oplossen':
         html = html.replace('</head>', '  <link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/index.html">\n</head>')
     html = html.replace('</head>', VISIE + '</head>', 1)
