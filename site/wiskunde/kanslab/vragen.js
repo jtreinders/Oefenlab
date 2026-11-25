@@ -217,6 +217,66 @@ const Kansvragen = (() => {
           ['Optellen', 'Vermenigvuldigen', 'Aftrekken'], en ? 1 : 0,
           'Eerst … en dan …: vermenigvuldigen. Het een óf het ander: optellen.', en ? '4 × 3 = 12 outfits.' : '6 + 5 = 11 mogelijkheden.');
       })
+    ],
+    schema: [
+      item('Verwacht aantal', ({seed}) => {
+        const r = M.toevalMetZaad(seed), p = [10, 15, 20, 25, 40][Math.floor(r() * 5)], n = [40, 60, 80, 200, 300][Math.floor(r() * 5)];
+        return getal(`De kans dat een bus te laat is, is ${p}%. Op hoeveel van de ${n} ritten verwacht je dat de bus te laat is?`,
+          p * n / 100, 'Verwacht aantal = kans × aantal keer.', `${p}% van ${n} = ${fmt(p / 100)} × ${n} = ${fmt(p * n / 100)}.`);
+      }),
+      item('Verwacht aantal met een dobbelsteen', ({seed}) => {
+        const r = M.toevalMetZaad(seed), n = 6 * (5 + Math.floor(r() * 30)), ogen = 1 + Math.floor(r() * 6);
+        return getal(`Je gooit ${n} keer met een eerlijke dobbelsteen. Hoe vaak verwacht je ${ogen} ogen?`,
+          n / 6, 'Elke kant heeft kans 1/6.', `1/6 × ${n} = ${n / 6}.`);
+      }),
+      item('Halve competitie', ({seed}) => {
+        const r = M.toevalMetZaad(seed), n = 4 + Math.floor(r() * 9);
+        return getal(`In een halve competitie speelt elk team één keer tegen elk ander team. Er doen ${n} teams mee. Hoeveel wedstrijden zijn er?`,
+          n * (n - 1) / 2, 'Elk team speelt tegen alle andere teams. Deel door 2, want A–B en B–A is dezelfde wedstrijd.', `${n} × ${n - 1} : 2 = ${n * (n - 1) / 2}.`);
+      }),
+      item('Hele competitie', ({seed}) => {
+        const r = M.toevalMetZaad(seed), n = 4 + Math.floor(r() * 9);
+        return getal(`In een hele competitie speelt elk team twee keer tegen elk ander team: een thuis- en een uitwedstrijd. Er doen ${n} teams mee. Hoeveel wedstrijden zijn er?`,
+          n * (n - 1), 'Elk team speelt een thuiswedstrijd tegen alle andere teams.', `${n} × ${n - 1} = ${n * (n - 1)}.`);
+      }),
+      item('Afvalsysteem', ({seed, high}) => {
+        const r = M.toevalMetZaad(seed), k = 3 + Math.floor(r() * 4), n = 2 ** k;
+        return high ? getal(`Bij een afvaltoernooi met ${n} spelers valt de verliezer van elke wedstrijd af. Hoeveel rondes zijn er nodig?`,
+            k, 'Na elke ronde is de helft van de spelers over.', `${n} → ${Array.from({length: k}, (_, i) => n / 2 ** (i + 1)).join(' → ')}: ${k} rondes.`)
+          : getal(`Bij een afvaltoernooi met ${n} spelers valt de verliezer van elke wedstrijd af. Hoeveel wedstrijden worden er gespeeld?`,
+            n - 1, 'In elke wedstrijd valt één speler af. Aan het eind is er één winnaar over.', `Er moeten ${n - 1} spelers afvallen, dus ${n - 1} wedstrijden.`);
+      }),
+      item('Afstandentabel', ({seed}) => {
+        const r = M.toevalMetZaad(seed), w = () => 3 + Math.floor(r() * 12);
+        const ab = w(), bd = w(), ac = w(), cd = w(), ad = Math.min(ab + bd, ac + cd) + [-2, 1, 3][Math.floor(r() * 3)];
+        const best = Math.min(ad, ab + bd, ac + cd);
+        return getal(`Een afstandentabel geeft de afstand van een rechtstreekse weg: A–B ${ab} km, B–D ${bd} km, A–C ${ac} km, C–D ${cd} km en A–D ${ad} km. Wat is de kortste afstand van A naar D?`,
+          best, 'Vergelijk drie routes: rechtstreeks, via B en via C.', `Rechtstreeks ${ad}, via B ${ab} + ${bd} = ${ab + bd}, via C ${ac} + ${cd} = ${ac + cd}. De kortste is ${best} km.`, 'km');
+      }),
+      item('Kortste route in een graaf', ({seed}) => {
+        const r = M.toevalMetZaad(seed), w = () => 2 + Math.floor(r() * 8);
+        const ab = w(), ac = w(), bc = w(), bd = w(), cd = w();
+        const routes = [ab + bd, ac + cd, ab + bc + cd, ac + bc + bd], best = Math.min(...routes);
+        return getal(`In een graaf zijn de punten de plaatsen en de lijnen de wegen. Wegen: A–B ${ab} km, A–C ${ac} km, B–C ${bc} km, B–D ${bd} km en C–D ${cd} km. Wat is de kortste route van A naar D?`,
+          best, 'Probeer A-B-D, A-C-D, A-B-C-D en A-C-B-D.', `A-B-D ${routes[0]}, A-C-D ${routes[1]}, A-B-C-D ${routes[2]}, A-C-B-D ${routes[3]} km. De kortste is ${best} km.`, 'km');
+      }),
+      item('Eenrichtingsverkeer', ({seed}) => {
+        const r = M.toevalMetZaad(seed), w = () => 1 + Math.floor(r() * 3);
+        const ab = w(), ac = w(), bc = w(), bd = w(), cd = w(), tot = ab * bd + ab * bc * cd + ac * cd;
+        return getal(`In een graaf met pijlen mag je alleen in de richting van de pijl rijden. Van A naar B gaan ${ab} wegen, van A naar C ${ac}, van B naar C ${bc}, van B naar D ${bd} en van C naar D ${cd}. Er gaan geen wegen terug. Hoeveel routes zijn er van A naar D?`,
+          tot, 'Routes: A-B-D, A-B-C-D en A-C-D. Vermenigvuldig per route en tel op.', `${ab} × ${bd} + ${ab} × ${bc} × ${cd} + ${ac} × ${cd} = ${tot}.`);
+      }),
+      item('Stamboom', ({seed}) => {
+        const r = M.toevalMetZaad(seed), a = 2 + Math.floor(r() * 3), b = 2 + Math.floor(r() * 3);
+        return getal(`In een stamboom heeft oma ${a} kinderen. Elk kind heeft zelf ${b} kinderen. Hoeveel kleinkinderen heeft oma?`,
+          a * b, 'Elk kind van oma heeft dezelfde hoeveelheid kinderen.', `${a} × ${b} = ${a * b} kleinkinderen.`);
+      }),
+      item('Stroomdiagram', ({seed}) => {
+        const r = M.toevalMetZaad(seed), x = 1 + Math.floor(r() * 5), f = 2 + Math.floor(r() * 2), g = 50 + 10 * Math.floor(r() * 6);
+        let y = x, n = 0; while (y <= g) { y = y * f + 1; n++; }
+        return getal(`Een stroomdiagram: begin met ${x}. Vermenigvuldig met ${f} en tel er 1 bij op. Is de uitkomst groter dan ${g}? Ja: stop. Nee: doe de stap opnieuw. Met welk getal stop je?`,
+          y, 'Schrijf elke tussenuitkomst op en controleer telkens de vraag.', `Na ${n} stappen kom je op ${y}. Dat is groter dan ${g}.`);
+      })
     ]
   };
 

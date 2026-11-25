@@ -35,7 +35,9 @@ window.VAKKEN = [
     { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
     { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" },
     { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" },
-    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" }
+    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" },
+    { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek" },
+    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
@@ -367,6 +369,24 @@ window.ONDERDELEN = [
     tekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
     plaatje: "img/goniometrielab.jpg",
     bestand: "wiskunde/goniometrielab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "ruimte",
+    titel: "Ruimtelab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Herken ruimtefiguren, controleer uitslagen van een kubus en kies het juiste aanzicht. Werk met perspectief, diagonaalvlakken, coördinaten in de ruimte en hoogtelijnen.",
+    plaatje: "img/ruimtelab.jpg",
+    bestand: "wiskunde/ruimtelab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "eenheden",
+    titel: "Eenhedenlab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels.",
+    plaatje: "img/eenhedenlab.jpg",
+    bestand: "wiskunde/eenhedenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",

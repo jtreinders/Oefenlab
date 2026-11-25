@@ -27,7 +27,8 @@ B.append(('parabolen','Parabolen','Functiewaarden, dal- en bergparabool, top, nu
  mc('topvorm','Wat is de top van y = −2(x + 3)² + 7?',['(3, 7)','(−3, 7)','(−3, −7)'],1,'Bij a(x − p)² + q is de top (p, q). (x + 3) hoort bij p = −3.','R'),
  jo('topvorm','y = 0,5(x − 4)² − 2. Juist of onjuist?',[['De parabool is smaller dan y = x².',False],['De top is (4, −2).',True],['Het is een dalparabool.',True]],'a = 0,5: breder dan y = x², dalparabool, top (4, −2).'),
  gt('opst','Een parabool heeft nulpunten −1 en 3 en gaat door (0, −6). Bereken a in y = a(x + 1)(x − 3).',2,'−6 = a · 1 · −3, dus a = 2.',rtti='T2'),
- gt('opst','Een parabool heeft top (2, 1) en gaat door (4, 9). Bereken a in y = a(x − 2)² + 1.',2,'9 = a · 4 + 1, dus a = 2.',rtti='T2')]))
+ gt('opst','Een parabool heeft top (2, 1) en gaat door (4, 9). Bereken a in y = a(x − 2)² + 1.',2,'9 = a · 4 + 1, dus a = 2.',rtti='T2'),
+ gt('top','Een boogbrug heeft de formule h = −0,02x² + 0,8x. Hier is x de afstand in meter en h de hoogte in meter. Hoe hoog is de boog op het hoogste punt?',8,'Top bij x = −0,8 : (2 · −0,02) = 20. h = −0,02 · 400 + 0,8 · 20 = 8 m.',eenheid='m',rtti='T2')]))
 B.append(('pythagoras','Stelling van Pythagoras','Schuine zijde en rechthoekszijde berekenen, controleren of een driehoek rechthoekig is, toepassen in het vlak en in de ruimte.','pythagoraslab',[
  ('schuin','Je kunt de schuine zijde aanwijzen en de stelling opschrijven.',1),('c','Je kunt de schuine zijde berekenen.',2),('a','Je kunt een rechthoekszijde berekenen.',3),
  ('recht','Je kunt controleren of een driehoek rechthoekig is.',4),('toep','Je kunt de stelling toepassen.',5),('ruimte','Je kunt de lichaamsdiagonaal van een balk berekenen.',6)],[
@@ -41,7 +42,8 @@ B.append(('pythagoras','Stelling van Pythagoras','Schuine zijde en rechthoekszij
  mc('recht','Een driehoek heeft zijden 6, 9 en 11. Is hij rechthoekig?',['ja','nee'],1,'36 + 81 = 117, 11² = 121. Niet gelijk.','T1'),
  gt('toep','Een ladder van 5 m staat tegen een muur. De voet staat 1,4 m van de muur. Hoe hoog komt de ladder? Rond af op één decimaal.',4.8,'√(25 − 1,96) = √23,04 = 4,8.',eenheid='m',rtti='T2'),
  gt('toep','Bereken de afstand tussen A(1, 2) en B(4, 6).',5,'Horizontaal 3, verticaal 4: √(9 + 16) = 5.',rtti='T2'),
- gt('ruimte','Balk ABCD.EFGH heeft AB = 4, BC = 3 en BF = 12. Bereken AG.',13,'AC² = 16 + 9 = 25; AG² = 25 + 144 = 169; AG = 13.',rtti='T2')]))
+ gt('ruimte','Balk ABCD.EFGH heeft AB = 4, BC = 3 en BF = 12. Bereken AG.',13,'AC² = 16 + 9 = 25; AG² = 25 + 144 = 169; AG = 13.',rtti='T2'),
+ gt('ruimte','Een mier loopt over de ribben van een balk van 6 bij 4 bij 3 cm, van hoekpunt A naar het tegenoverliggende hoekpunt G. Hoeveel cm loopt hij minimaal over drie ribben?',13,'Over drie ribben: 6 + 4 + 3 = 13 cm.',eenheid='cm',rtti='R')]))
 B.append(('goniometrie','Goniometrie','Zijden benoemen, hellingen, tangens, sinus, cosinus en hoeken berekenen, ook in de ruimte.','goniometrielab',[
  ('zijden','Je kunt overstaande en aanliggende rechthoekszijde en schuine zijde aanwijzen.',1),('helling','Je kunt rekenen met hellingsgetal en hellingspercentage.',2),
  ('tan','Je kunt met de tangens een zijde berekenen.',3),('sincos','Je kunt met sinus en cosinus een zijde berekenen.',4),('hoek','Je kunt een hoek berekenen met de inverse.',5),('ruimte','Je kunt hoeken berekenen in een balk.',8)],[
@@ -55,7 +57,8 @@ B.append(('goniometrie','Goniometrie','Zijden benoemen, hellingen, tangens, sinu
  gt('sincos','Hoek C is recht, ∠A = 25° en AC = 8. Bereken AB op één decimaal.',8.8,'cos 25° = 8 / AB, dus AB = 8 : cos 25° ≈ 8,8.'),
  gt('hoek','Hoek C is recht, BC = 4 en AB = 7. Bereken ∠A op één decimaal.',34.8,'sin A = 4/7, ∠A = sin⁻¹(4/7) ≈ 34,8°.',eenheid='°',fouten=[[55.2,'Dat is ∠B. Kijk vanuit hoek A.']]),
  gt('hoek','Een ladder van 4 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',72.5,'cos α = 1,2 / 4, α = cos⁻¹(0,3) ≈ 72,5°.',eenheid='°',rtti='T2'),
- gt('ruimte','Balk ABCD.EFGH: AB = 8, BC = 6, CG = 5. Bereken ∠GAC op één decimaal.',26.6,'AC = 10; tan ∠GAC = 5/10; ∠GAC ≈ 26,6°.',eenheid='°',rtti='T2')]))
+ gt('ruimte','Balk ABCD.EFGH: AB = 8, BC = 6, CG = 5. Bereken ∠GAC op één decimaal.',26.6,'AC = 10; tan ∠GAC = 5/10; ∠GAC ≈ 26,6°.',eenheid='°',rtti='T2'),
+ gt('hoek','Je staat 30 m van een toren. Je ogen zijn op 1,5 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',33.7,'Hoogteverschil 21,5 − 1,5 = 20. tan(hoek) = 20 : 30, hoek ≈ 33,7°.',eenheid='°',fouten=[[35.6,'Trek eerst je ooghoogte van de hoogte af.']])]))
 B.append(('gelijkvormigheid','Gelijkvormigheid','Vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper, snavel, x stellen en ruimtefiguren.','gelijkvormigheidslab',[
  ('factor','Je kunt de vergrotingsfactor berekenen en gebruiken.',1),('tabel','Je kunt kruislings vermenigvuldigen.',2),('hoeken','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.',3),
  ('zand','Je kunt zijden berekenen in een zandloper.',4),('snavel','Je kunt zijden berekenen in een snavel.',5),('x','Je kunt een lengte berekenen door x te stellen.',6),('ruimte','Je kunt gelijkvormigheid gebruiken in de ruimte.',8)],[
@@ -68,7 +71,9 @@ B.append(('gelijkvormigheid','Gelijkvormigheid','Vergrotingsfactor, verhoudingst
  gt('zand','Zandloper: SA = 5, SC = 7,5, AB = 6. Bereken CD.',9,'Factor 1,5: CD = 9.'),
  gt('snavel','DE ∥ BC, AD = 3, AB = 9, BC = 12. Bereken DE.',4,'Factor 3/9 = 1/3: DE = 4.',fouten=[[6,'AD hoort bij AB, niet bij DB.']]),
  gt('x','DE ∥ BC, AD = x, DB = 4, DE = 3, BC = 7. Bereken x.',3,'x : (x + 4) = 3 : 7 → 7x = 3x + 12 → x = 3.',rtti='T2'),
- gt('ruimte','Piramide T.ABCD, AB = 10, TA = 6, PQ ∥ AB met TP = 2,4. Bereken PQ.',4,'Factor 2,4/6 = 0,4: PQ = 4.',rtti='T2')]))
+ gt('ruimte','Piramide T.ABCD, AB = 10, TA = 6, PQ ∥ AB met TP = 2,4. Bereken PQ.',4,'Factor 2,4/6 = 0,4: PQ = 4.',rtti='T2'),
+ gt('factor','Een kaart heeft schaal 1 : 25 000. Op de kaart is een weg 6 cm. Hoeveel km is de weg in het echt?',1.5,'6 × 25 000 = 150 000 cm = 1,5 km.',tol=0.005,eenheid='km',fouten=[[15,'150 000 cm is 1500 m, dus 1,5 km.']]),
+ gt('factor','Een foto wordt vergroot met factor 3. De oppervlakte was 40 cm². Hoe groot is de oppervlakte nu?',360,'Oppervlakte × k² = 40 × 9 = 360 cm².',eenheid='cm²',fouten=[[120,'Bij oppervlakte vermenigvuldig je met k², niet met k.']])]))
 B.append(('herleiden','Herleiden','Haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen.','herleidlab',[
  ('haak','Je kunt haakjes wegwerken.',1),('twee','Je kunt twee haakjes uitwerken.',2),('merk','Je kunt merkwaardige producten gebruiken.',3),('breuk','Je kunt breuken met letters vereenvoudigen.',5),
  ('gebr','Je kunt gebroken vergelijkingen oplossen.',6),('wortel','Je kunt wortels herleiden.',7),('wvgl','Je kunt wortelvergelijkingen oplossen.',8),('afspl','Je kunt kwadraatafsplitsen.',9)],[
@@ -106,7 +111,9 @@ B.append(('lijnen','Lineaire functies','Functiewaarden, formule van een lijn, sn
  mc('pqr','Schrijf 2x + y = 5 in de vorm y = ax + b.',['y = 2x + 5','y = −2x + 5','y = −2x − 5'],1,'y = 5 − 2x.','T1'),
  mc('pqr','Schrijf 3x − 2y = 6 in de vorm y = ax + b.',['y = 1,5x − 3','y = −1,5x + 3','y = 1,5x + 3'],0,'−2y = −3x + 6, y = 1,5x − 3.','T1'),
  gt('stelsel','Los op: x + y = 5 en 2x − y = 4. Geef x.',3,'Optellen: 3x = 9, x = 3 (y = 2).'),
- gt('stelsel','Los op: x + 2y = 8 en x − y = 2. Geef y.',2,'Aftrekken: 3y = 6, y = 2 (x = 4).')]))
+ gt('stelsel','Los op: x + 2y = 8 en x − y = 2. Geef y.',2,'Aftrekken: 3y = 6, y = 2 (x = 4).'),
+ gt('fw','De lengte van een boom is L = 4 + 0,5t, met t in jaren en t = 0 in 2015. Hoe lang was de boom in 2011?',2,'2011 is t = −4. L = 4 + 0,5 · −4 = 2.',fouten=[[6,'Vóór 2015 is t negatief.']]),
+ gt('form','Bedrijf A rekent K = 20 + 3t en bedrijf B rekent K = 5 + 4t. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = 30?',15,'V = (5 + 4t) − (20 + 3t) = −15 + t. Bij t = 30: V = 15.',fouten=[[-15,'Vul t = 30 in: −15 + 30 = 15.']])]))
 B.append(('groei','Exponentiële groei','Groeifactor en procent, formule N = b · g^t, andere tijdseenheid, lineair of exponentieel.','groeilab',[
  ('factor','Je kunt bij een procentuele verandering de groeifactor bepalen.',1),('formule','Je kunt de formule N = b · g^t opstellen en gebruiken.',2),
  ('eenheid','Je kunt de groeifactor bij een andere tijdseenheid berekenen.',3),('tabel','Je kunt lineaire en exponentiële groei herkennen in een tabel.',4),('wanneer','Je kunt berekenen wanneer een grens wordt gehaald.',5)],[
@@ -118,7 +125,9 @@ B.append(('groei','Exponentiële groei','Groeifactor en procent, formule N = b �
  gt('eenheid','De groeifactor per jaar is 1,5. Bereken de groeifactor per maand op vier decimalen.',1.0344,'1,5^(1/12) ≈ 1,0344.',tol=0.00005),
  mc('tabel','Tabel: 20, 30, 45, 67,5. Wat voor groei is dit?',['lineair','exponentieel'],1,'Steeds × 1,5: gelijke quotiënten.','T1'),
  mc('tabel','Tabel: 20, 26, 32, 38. Welke formule hoort erbij?',['N = 20 + 6t','N = 20 · 1,3^t','N = 6 + 20t'],0,'Gelijke verschillen van 6.','T1'),
- gt('wanneer','N = 500 · 1,2^t. Na hoeveel jaar is N voor het eerst meer dan 1000?',4,'t = 3: 864; t = 4: 1036,8.',rtti='T2')]))
+ gt('wanneer','N = 500 · 1,2^t. Na hoeveel jaar is N voor het eerst meer dan 1000?',4,'t = 3: 864; t = 4: 1036,8.',rtti='T2'),
+ gt('wanneer','Een bevolking groeit met factor 1,2 per jaar. Na hoeveel hele jaren is de bevolking voor het eerst verdubbeld?',4,'1,2³ ≈ 1,73 en 1,2⁴ ≈ 2,07. Na 4 jaar.',rtti='T2'),
+ gt('formule','De hoeveelheid van een stof halveert elke 5 uur. Eerst is er 800 mg. Hoeveel mg is er na 15 uur?',100,'15 uur = 3 halveringstijden: 800 → 400 → 200 → 100 mg.',eenheid='mg',fouten=[[0,'Halveren gaat nooit tot nul.']])]))
 B.append(('verbanden','Allerlei verbanden','Periodieke verbanden, machtsfuncties en hogeremachtsvergelijkingen.','verbandenlab',[
  ('per','Je kunt periode, evenwichtsstand en amplitude bepalen.',1),('vooruit','Je kunt met de periode vooruit rekenen.',2),('vorm','Je kunt de grafiek van een machtsfunctie herkennen.',3),
  ('top','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.',4),('vgl','Je kunt vergelijkingen xⁿ = c oplossen.',5)],[
@@ -130,7 +139,10 @@ B.append(('verbanden','Allerlei verbanden','Periodieke verbanden, machtsfuncties
  mc('top','Heeft y = −(x + 2)⁴ − 3 een top of een symmetriepunt?',['een top (−2, −3)','een symmetriepunt (−2, −3)','een top (2, −3)'],0,'Even macht: top (p, q) = (−2, −3).','R'),
  mc('vgl','Los op: x⁴ = 81.',['x = 3','x = 3 of x = −3','geen oplossing'],1,'Even macht: twee oplossingen.','T1'),
  gt('vgl','Los op: x³ = −64.',-4,'(−4)³ = −64.'),
- mc('vgl','Los op: x⁶ = −5.',['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],2,'Een even macht is nooit negatief.','I')]))
+ mc('vgl','Los op: x⁶ = −5.',['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],2,'Een even macht is nooit negatief.','I'),
+ mc('vorm','Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',['y = 12 : x','y = 12x','y = x + 12'],0,'x · y = 12, dus y = 12 : x.','R'),
+ gt('vgl','Los op: 3√x = 18.',36,'√x = 6, dus x = 36.',fouten=[[6,'Je moet nog kwadrateren: √x = 6, dus x = 36.']]),
+ gt('vgl','Inklemmen: 2x³ = 100. Geef x in één decimaal.',3.7,'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',tol=0.05,rtti='T2')]))
 def js_(x):
     if isinstance(x,bool): return 'true' if x else 'false'
     if isinstance(x,(int,float)): return repr(x)
