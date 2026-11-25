@@ -2,21 +2,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
-import { generate, generatorVersion, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
+import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import { signalEvidence } from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
-import { defaults, skills, v216Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { defaults, skills, v216Variants, v217Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { validateResult } from '../../../site/wiskunde/rekenhuis/results.mjs';
 import { round4sIds, round4sPolicies } from './runtime.mjs';
 import { oplossingen as opnieuw } from './orakel.mjs';
 import { verifyBaseline } from '../historie/baseline.mjs';
 
 test('4S voegt acht eigen ontwerpdoelen aan het bestaande cohort toe', () => {
-  assert.equal(generatorVersion, '2.17.0');
   assert.equal(Object.keys(v216Variants).length, 86);
-  assert.equal(Object.keys(skills).length, 94);
-  assert.deepEqual(Object.keys(skills).filter(id => !(id in v216Variants)).sort(), [...round4sIds].sort());
+  assert.equal(Object.keys(v217Variants).length, 94);
+  assert.deepEqual(Object.keys(v217Variants).filter(id => !(id in v216Variants)).sort(), [...round4sIds].sort());
   for (const id of round4sIds) {
     assert.throws(() => generate({ skillId: id, generatorVersion: '2.16.0' }));
     assert.ok(skills[id].prerequisites.every(prior => prior in skills));

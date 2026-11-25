@@ -14,7 +14,7 @@ const start=(p,ids,mode='adaptive',now=1000)=>p.start({skillIds:ids,mode,session
 const answer=(p,good=true,now=1000)=>{const q=generate(p.next(now));return p.submit(q.questionId,good?ratioOracle(q):'onjuist',now);};
 
 test('4B runtime: 40.000 exacte vragen, alle vijf tiers en varianten, zonder antwoordlek',()=>{
- assert.equal(Object.keys(skills).length,94);let count=0;
+ assert.equal(Object.keys(skills).length,102);let count=0;
  for(const id of ratioIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let seed=0;seed<2000;seed++){
@@ -75,4 +75,4 @@ test('4B herhaalde conceptuele fout: concrete feedback en geen verzonnen voorken
  }
 });
 
-test('4B gesloten cohort: uitsluitend .005 en .007, geen .006/.008 of oude-versievragen',()=>{assert.deepEqual(ratioIds,['rk.v.005','rk.v.007']);for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));assert.equal(skills['rk.v.006'],undefined);assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));});
+test('4B gesloten cohort: uitsluitend .005 en .007, geen .006/.008 of oude-versievragen',()=>{assert.deepEqual(ratioIds,['rk.v.005','rk.v.007']);for(const id of ratioIds)for(const generatorVersion of ['1.0.0','2.0.0','2.1.0','2.2.0','2.3.0','2.4.0'])assert.throws(()=>generate({skillId:id,generatorVersion}));assert.throws(()=>generate({skillId:'rk.v.006',generatorVersion:'2.5.0'}));assert.throws(()=>generate({skillId:'rk.v.008',generatorVersion:'2.12.0'}));});

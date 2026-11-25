@@ -45,7 +45,7 @@ export function mountFields(container, questionId, fields, { store = true } = {}
         input.append(new Option('Kies een antwoord', ''), ...options.map(option => typeof option === 'object' ? new Option(option.label, option.id) : new Option(option, option)));
       } else {
         input.inputMode = kind === 'tekst' || notation === 'fraction' ? 'text' : kind === 'getal' || notation === 'integer' ? 'numeric' : 'decimal';
-        if (kind === 'klokstand') {
+        if (kind === 'klokstand' || kind === 'verzameling') {
           input.type = 'hidden';
           title.hidden = true;
         }
@@ -67,6 +67,7 @@ export function mountFields(container, questionId, fields, { store = true } = {}
     id, multiple ? controls.filter(input => input.checked).map(input => input.value) : controls[0].value
   ]));
   let listener = () => {};
+  let resetListener = () => {};
   function changed() {
     const current = values();
     if (store) try { localStorage.setItem(storageKey, JSON.stringify({ questionId, values: current })); } catch {}
@@ -96,11 +97,13 @@ export function mountFields(container, questionId, fields, { store = true } = {}
       control.value = value;
       changed();
     },
+    onReset(fn) { resetListener = fn; },
     reset() {
       for (const { multiple, controls } of groups) for (const input of controls) {
         if (multiple) input.checked = false;
         else input.value = '';
       }
+      resetListener();
       showFeedback();
       changed();
     }

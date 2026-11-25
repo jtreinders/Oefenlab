@@ -7,7 +7,7 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8102';
-let server,browser;
+let server;
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
@@ -20,9 +20,23 @@ async function main(){
  server=startBrowserServer(8102);
  const start=Date.now();while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()-start>10000)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
  const out=process.env.REKENLAB_SCREENSHOTS||path.join(root,'overdracht/rekenlab-taal-antwoordvormen/beelden');fs.mkdirSync(out,{recursive:true});
+ // Elke engine heeft eigen leerling- en verhoudingensessies. Per engine
+ // draait één verhoudingsmatrix tegelijk naast de leerlingbrowser.
+ const outcomes=await Promise.allSettled([
+  runLearnerRoutes(chromium,fixtures,generate,out),runLearnerRoutes(webkit,fixtures,generate,out),
+  runRatios('chromium',0),runRatios('webkit',2),
+ ]);
+ const errors=outcomes.filter(result=>result.status==='rejected').map(result=>result.reason);
+ if(errors.length)throw new AggregateError(errors,'Taal-, verhoudings- en rekenproeven mislukt');
+ const count=outcomes[0].value+outcomes[1].value;
+ console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
+}
+
+async function runLearnerRoutes(engine,fixtures,generate,out){
+ const browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
  let count=0;
- for(const engine of [chromium,webkit]){
-  browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
+ let arithmetic;
+ try{
   for(const width of [375,390,430,1280]){
    const ctx=await browser.newContext({viewport:{width,height:844},hasTouch:true,isMobile:width<1000,locale:'nl-NL'}),pg=await ctx.newPage(),errors=[];
    pg.on('pageerror',e=>errors.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});
@@ -60,33 +74,31 @@ async function main(){
    assert.equal(await pg.locator('#groups').inputValue(),'');assert.equal(await pg.locator('#remainder').inputValue(),'');
    assert.deepEqual(errors,[]);await ctx.close();
   }
+  arithmetic=require('./browser-arithmetic.cjs')({base,engines:[engine.name()],part:'vervolg',sharedBrowser:browser})
+   .then(()=>null,error=>error);
   await require('./browser-4p.cjs')({browser,base,engine:engine.name()});
   await require('./browser-4q.cjs')({browser,base,engine:engine.name()});
   await require('./browser-classificatie.cjs')({browser,base,engine:engine.name()});
   await require('./browser-4s.cjs')({browser,base,engine:engine.name()});
-  await browser.close();browser=null;
+  await require('../integratie4t/browser.cjs')({browser,base,engine:engine.name()});
+  const arithmeticError=await arithmetic;
+  if(arithmeticError)throw arithmeticError;
+  return count;
+ }finally{
+  await arithmetic;
+  await browser.close();
  }
- console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
 // Beide verhoudingsmatrices gebruiken eigen hosts en browseropslag.
-function runMatrix(name,port){
- return new Promise(resolve=>{
-  const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port)}});
-  child.once('error',resolve);
-  child.once('exit',(code,signal)=>resolve(code===0?null:Error(`${name} mislukt: ${signal||code}`)));
- });
+async function runRatios(engine,offset){
+ const errors=[];
+ for(const [name,port] of [['browser-ratios4b.cjs',8104],['browser-ratios.cjs',8103]]){
+  await new Promise((resolve,reject)=>{
+   const child=spawn(process.execPath,[path.join(__dirname,name)],{stdio:'inherit',env:{...process.env,REKENLAB_PORT:String(port+offset),REKENLAB_ENGINE:engine}});
+   child.once('error',reject);
+   child.once('exit',(code,signal)=>code===0?resolve():reject(Error(`${name} ${engine} mislukt: ${signal||code}`)));
+  }).catch(error=>errors.push(error));
+ }
+ if(errors.length)throw new AggregateError(errors,`Verhoudingsmatrices ${engine} mislukt`);
 }
-const ratioRuns=[runMatrix('browser-ratios.cjs',8103),runMatrix('browser-ratios4b.cjs',8104)];
-const ratioMatrices=Promise.all(ratioRuns).then(results=>results.filter(Boolean));
-main().then(async()=>{
- // Start de twee rekenbrowsers zodra de invoerproef en minstens
- // één verhoudingsmatrix klaar zijn. Er blijven maximaal drie browsers actief.
- await Promise.race(ratioRuns);
- await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
- const errors=await ratioMatrices;
- if(errors.length)throw new AggregateError(errors,'Verhoudingsmatrices mislukt');
-}).catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
- await browser?.close();
- server?.kill();
- await ratioMatrices;
-});
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server?.kill());

@@ -100,3 +100,5 @@ import '../bouwronde4v-a/tests/model.test.mjs';
 import '../bouwronde4v-b/tests/model.test.mjs';
 
 import '../integratie4s/integration.test.mjs';
+import '../integratie4t/bronadapter.test.mjs';
+import '../integratie4t/integration.test.mjs';

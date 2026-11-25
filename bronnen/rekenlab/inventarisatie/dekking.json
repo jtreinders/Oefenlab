@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "a954987e540fb683324ab804f77a4d5c2dbe5c00",
-  "generatorVersion": "2.17.0",
-  "activeSkillCount": 94,
+  "baseline": "f735f3174f38e221bc97b029893ef65094e73bd5",
+  "generatorVersion": "2.18.0",
+  "activeSkillCount": 102,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -15,29 +15,40 @@
         "profile": "basis",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.g.001"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4t-a/rk-g-001.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
+          ],
+          "boundary": "Tellen en een verzameling samenstellen. Nul moet expliciet worden gegeven."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Open aantal of actief vastgelegde verzameling"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Telrooster met vormafleiders en bediende verzamelingen",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 701,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "tellen",
@@ -69,22 +80,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.01"
         ]
       },
       "priority": {
-        "score": 66,
+        "score": 46,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "basis",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.002",
@@ -126,6 +135,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -223,6 +233,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -319,6 +330,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -415,6 +427,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -512,6 +525,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -612,6 +626,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -707,6 +722,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -810,6 +826,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -910,6 +927,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1012,6 +1030,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1114,6 +1133,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1222,6 +1242,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1318,6 +1339,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1420,6 +1442,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1524,6 +1547,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1628,6 +1652,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1700,37 +1725,40 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "bronprototype",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/optellen-aftrekken/rk-g-008-optellen.mjs",
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.g.018"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/optellen-aftrekken/rk-g-008-optellen.mjs",
+          "source": "bronnen/rekenlab/bouwronde4t-a/rk-g-018.mjs",
           "tests": [
-            "bronnen/rekenlab/optellen-aftrekken/tests/optellen-aftrekken.test.mjs"
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "Voorgeschreven compensatie/herordening in g008-handig en g039-handig; herbruikbare overlap, geen zelfstandig eigenschappenbewijs of centrale credit."
+          "boundary": "Verwisselen, groeperen en verdelen worden afzonderlijk gevraagd."
         }
       ],
-      "missing": "Voorgeschreven compensatie/herordening in g008-handig en g039-handig; herbruikbare overlap, geen zelfstandig eigenschappenbewijs of centrale credit.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Ontbrekend getal en regel of verwisselingsbesluit"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Twee uitdrukkingen naast elkaar",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 701,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "gelijkwaardige rekenuitdrukking",
@@ -1787,22 +1815,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Voorgeschreven compensatie/herordening in g008-handig en g039-handig; herbruikbare overlap, geen zelfstandig eigenschappenbewijs of centrale credit."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.08"
         ]
       },
       "priority": {
-        "score": 42,
+        "score": 22,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.019",
@@ -1844,6 +1870,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -1923,7 +1950,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.020",
@@ -1965,6 +1992,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2043,7 +2071,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.g.021",
@@ -2085,6 +2113,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2187,6 +2216,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2288,6 +2318,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2380,6 +2411,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2475,6 +2507,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2576,6 +2609,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2679,6 +2713,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2789,6 +2824,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -2898,6 +2934,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3015,6 +3052,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3112,6 +3150,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3221,6 +3260,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3336,6 +3376,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3438,6 +3479,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3541,6 +3583,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3644,6 +3687,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3744,6 +3788,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3844,6 +3889,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -3944,6 +3990,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4052,6 +4099,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4154,6 +4202,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4254,6 +4303,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4362,6 +4412,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4474,6 +4525,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4573,6 +4625,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4677,6 +4730,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4771,6 +4825,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4859,6 +4914,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -4947,6 +5003,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5020,37 +5077,40 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde2b/rk-g-040.mjs",
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.g.050"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde2b/rk-g-040.mjs",
+          "source": "bronnen/rekenlab/bouwronde4t-a/rk-g-050.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "Herbruikbare grootte-/afrondhulp; estimate rondt het exacte product af en bewijst geen schatting vóór exacte uitvoering."
+          "boundary": "De benaderingen en de bijbehorende grootte worden gecontroleerd zonder eerst een exact product te vragen."
         }
       ],
-      "missing": "Herbruikbare grootte-/afrondhulp; estimate rondt het exacte product af en bewijst geen schatting vóór exacte uitvoering.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Twee benaderingen en schatting of orde van grootte"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Getoonde bewerking en keuze uit ronde berekeningen",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 701,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "benadering kiezen",
@@ -5106,22 +5166,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Herbruikbare grootte-/afrondhulp; estimate rondt het exacte product af en bewijst geen schatting vóór exacte uitvoering."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
       },
       "priority": {
-        "score": 62,
+        "score": 42,
         "prerequisiteDependents": 3,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.051",
@@ -5153,6 +5211,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5251,6 +5310,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5344,6 +5404,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5452,6 +5513,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5553,6 +5615,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5650,6 +5713,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5751,6 +5815,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5852,6 +5917,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -5953,6 +6019,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6019,39 +6086,40 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "b.quantity"
+        "rk.v.006"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4t-a/rk-v-006.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "b.quantity berekent een deel; discrete/continue betekenis niet volledig apart getoetst."
+          "boundary": "Eenheidsbreuk en meerdere delen worden in discrete en continue contexten gevraagd."
         }
       ],
-      "missing": "b.quantity berekent een deel; discrete/continue betekenis niet volledig apart getoetst.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "fraction"
         ],
-        "implementation": null
+        "implementation": "Eén deel, gewenste deelhoeveelheid en eenheid"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Breukstrook met gelijke delen voor losse en doorlopende hoeveelheden",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 701,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "eenheidsbreukdeel",
@@ -6119,22 +6187,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "b.quantity berekent een deel; discrete/continue betekenis niet volledig apart getoetst."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.04"
         ]
       },
       "priority": {
-        "score": 64,
+        "score": 44,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "po6",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.007",
@@ -6176,6 +6242,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6277,6 +6344,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6379,6 +6447,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6481,6 +6550,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6583,6 +6653,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6691,6 +6762,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6793,6 +6865,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -6894,6 +6967,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7002,6 +7076,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7098,6 +7173,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7194,6 +7270,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7295,6 +7372,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7385,6 +7463,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 697,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -7481,6 +7560,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7574,6 +7654,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7674,6 +7755,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7735,7 +7817,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.v.023",
@@ -7767,6 +7849,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7876,6 +7959,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -7990,6 +8074,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8083,6 +8168,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8184,6 +8270,7 @@
       "development": {
         "status": "bronprototype",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8232,7 +8319,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.002",
@@ -8272,6 +8359,7 @@
       "development": {
         "status": "bronprototype",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8376,6 +8464,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8478,6 +8567,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8580,6 +8670,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8682,6 +8773,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8790,6 +8882,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8890,6 +8983,7 @@
       "development": {
         "status": "bronprototype",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -8988,6 +9082,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9091,6 +9186,7 @@
       "development": {
         "status": "gedeeltelijk_actief",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9194,6 +9290,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9295,6 +9392,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9396,6 +9494,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 696,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -9504,6 +9603,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 696,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -9600,6 +9700,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9699,6 +9800,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -9808,6 +9910,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 697,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -9884,29 +9987,40 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.018"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4t-b/rk-m-018.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
+          ],
+          "boundary": "Doorsnede maal loodrechte lengte, met aparte bewijsvelden voor formulevoorwaarde, optellen en aftrekken."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Doorsnede, inhoud, voorwaarde of twee deelinhouden en bewerking"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "3D-projectie, dwarsdoorsnede en twee blokmodellen",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 702,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "prisma",
@@ -9946,22 +10060,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.019",
@@ -9993,6 +10105,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10097,6 +10210,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 696,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -10193,6 +10307,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10301,6 +10416,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 696,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-a/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -10393,6 +10509,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10480,6 +10597,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10588,6 +10706,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10676,6 +10795,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10761,6 +10881,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10854,6 +10975,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -10947,6 +11069,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11044,6 +11167,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 697,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -11113,29 +11237,40 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.031"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4t-b/rk-m-031.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
+          ],
+          "boundary": "Voor-, zij- en bovenaanzicht en de aangeduide kijklijn hebben afzonderlijk bewijs."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
           "number"
         ],
-        "implementation": null
+        "implementation": "Aanzicht of eerste zichtbare rij en verborgen blokjes"
       },
       "visualisation": {
-        "description": null,
+        "description": "Bouwplan, voorbeeldprojecties en gemarkeerde kijkkolom",
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 702,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "boven- en zijaanzicht",
@@ -11179,22 +11314,20 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.08"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.032",
@@ -11226,6 +11359,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11286,7 +11420,7 @@
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.m.033",
@@ -11318,6 +11452,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11405,6 +11540,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11497,6 +11633,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11585,6 +11722,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11673,6 +11811,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11774,6 +11913,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11868,6 +12008,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -11966,6 +12107,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12060,6 +12202,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12153,6 +12296,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12263,6 +12407,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12318,7 +12463,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.002",
@@ -12361,6 +12506,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12466,6 +12612,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12574,6 +12721,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12652,40 +12800,41 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
-        "c.graph"
+        "rk.b.005"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4t-b/rk-b-005.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "Assen worden aangeboden/gevalideerd bij grafiek; schaalinterpreteren niet altijd primair."
+          "boundary": "Horizontale en verticale stapgroottes worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken."
         }
       ],
-      "missing": "Assen worden aangeboden/gevalideerd bij grafiek; schaalinterpreteren niet altijd primair.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "coordinates",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Asstappen, bereik, puntwaarden en schaalkeuze"
       },
       "visualisation": {
-        "description": null,
+        "description": "Assenstelsel dat reageert op een gekozen schaal",
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 702,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "asstap",
@@ -12730,22 +12879,20 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Assen worden aangeboden/gevalideerd bij grafiek; schaalinterpreteren niet altijd primair."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.02"
         ]
       },
       "priority": {
-        "score": 64,
+        "score": 44,
         "prerequisiteDependents": 7,
         "poVmboRelevance": "po7",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.006",
@@ -12778,6 +12925,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12884,6 +13032,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -12991,6 +13140,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13109,6 +13259,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13214,6 +13365,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13339,6 +13491,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13443,6 +13596,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13543,6 +13697,7 @@
       "development": {
         "status": "gedeeltelijke_runtimeoverlap",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13644,6 +13799,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13746,6 +13902,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13845,6 +14002,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -13946,6 +14104,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14047,6 +14206,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14147,6 +14307,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14244,6 +14405,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14345,6 +14507,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14441,6 +14604,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14539,6 +14703,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14637,6 +14802,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14731,6 +14897,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14835,6 +15002,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -14937,6 +15105,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15025,6 +15194,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15114,6 +15284,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15219,6 +15390,7 @@
       "development": {
         "status": "actief_binnen_broncontract",
         "pr": 700,
+        "sourcePr": 697,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
         "technicalAcceptance": "bronnen/rekenlab/integratie4s/acceptatie.md"
       },
@@ -15278,30 +15450,41 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "status": "actief_binnen_broncontract",
+      "workingGenerator": true,
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.031"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4t-b/rk-b-031.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4t/integration.test.mjs"
+          ],
+          "boundary": "Gelijke kansen per uitkomst, met een eerlijke dobbelsteen of een gelijkkansig kaartmodel."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Gunstige en alle uitkomsten, exacte breuk en verantwoording"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Uitkomstenlijst en tabel van twee worpen",
+        "needed": true
       },
       "development": {
-        "status": "ontbreekt",
-        "pr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 706,
+        "sourcePr": 702,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4t-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4t/acceptatie.md"
       },
       "requiredTaskTypes": [
         "eerlijke dobbelsteen",
@@ -15341,22 +15524,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.07"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.032",
@@ -15389,6 +15570,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15445,7 +15627,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.033",
@@ -15478,6 +15660,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15578,6 +15761,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15671,6 +15855,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15766,6 +15951,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15854,6 +16040,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -15953,6 +16140,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -16047,6 +16235,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
@@ -16102,7 +16291,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
-      "selectedForNextRound": false
+      "selectedForNextRound": true
     },
     {
       "id": "rk.b.040",
@@ -16134,6 +16323,7 @@
       "development": {
         "status": "ontbreekt",
         "pr": null,
+        "sourcePr": null,
         "contentAcceptance": null,
         "technicalAcceptance": null
       },
