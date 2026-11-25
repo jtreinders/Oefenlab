@@ -47,7 +47,20 @@ NODE_PATH=/workspace/oefenlab-test-deps/node_modules node bronnen/vergelijkingen
 Installeer daarvoor jsdom 30.1.2 buiten de checkout. De overige testscripts zijn
 historische Playwright-tests en bevatten nog paden uit de oude werkmap.
 
-**Controle van de geïntegreerde build (16-10-2026):** alle twaalf HTML-bestanden zijn byte voor byte gelijk aan die in `site/wiskunde/vergelijkingen/`.
+**Controle van de geïntegreerde build (25-11-2026, #747):** alle twaalf gebouwde HTML-bestanden zijn weer byte voor byte gelijk aan die in `site/wiskunde/vergelijkingen/`. Tussen 16-10 en 25-11 waren drie dingen alleen in `site/` veranderd. Die staan nu in de bron:
+- het script van de onderwijsvisie staat als laatste in de head;
+- `index.html` heeft een canonical-link en de knop *Zo leer je dit*;
+- de canonical-link van `lijnen.html` staat direct onder de titel.
+
+`info.html` wordt niet gebouwd: die pagina is met de hand gemaakt.
+
+Controleer zonder iets te schrijven:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 bronnen/vergelijkingen/build2.py --check
+```
+
+Wijzig je iets direct in `site/wiskunde/vergelijkingen/`? Zet het dan ook in de bron. Anders faalt deze controle.
 
 ## Zelf tekenen (fase 2)
 
