@@ -81,20 +81,6 @@ function vToepassen(){
       tip:`√(${br}² + ${ho}²)`,uit:`√(${br*br} + ${ho*ho}) = √${br*br+ho*ho} ≈ ${rondaf(d)} cm (dat is ${rondaf(inch)} inch)`}],
     res:`Diagonaal ≈ ${rondaf(d)} cm`};
 }
-/* balk in schuine projectie */
-function balk(l,b,h,fa,labels){
-  const k=.5,ax=Math.cos(Math.PI/4)*k,ay=Math.sin(Math.PI/4)*k;
-  const P=(x,y,z)=>[x+y*ax,z+y*ay],H=[[0,0,0],[l,0,0],[l,b,0],[0,b,0],[0,0,h],[l,0,h],[l,b,h],[0,b,h]].map(p=>P(...p));
-  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),m=70;
-  const s=Math.min((VB-2*m)/(x1-x0),(VH-2*m)/(y1-y0)),ox=(VB-(x1-x0)*s)/2,oy=(VH-(y1-y0)*s)/2;
-  const S=p=>[f1(ox+(p[0]-x0)*s),f1(oy+(y1-p[1])*s)],ln=(i,j,c)=>`<line class="${c}" x1="${S(H[i])[0]}" y1="${S(H[i])[1]}" x2="${S(H[j])[0]}" y2="${S(H[j])[1]}"/>`;
-  let o='';[[0,1],[1,5],[5,4],[4,0],[1,2],[2,6],[6,5],[6,7],[7,4]].forEach(([i,j])=>o+=ln(i,j,'p-rib'));[[0,3],[3,2],[3,7]].forEach(([i,j])=>o+=ln(i,j,'p-rib verborgen'));
-  if(fa>=1)o+=ln(0,2,'p-diag');if(fa>=2)o+=ln(0,6,'p-diag2');
-  const lab=(i,j,t,dx=0,dy=0)=>{const a=S(H[i]),b2=S(H[j]);o+=tekst((a[0]+b2[0])/2+dx,(a[1]+b2[1])/2+dy,t,'p-zijde');};
-  lab(0,1,labels[0],0,28);lab(1,2,labels[1],34,18);lab(1,5,labels[2],36,0);
-  ['A','B','C','D','E','F','G','H'].forEach((t,i)=>{const p=S(H[i]);o+=tekst(p[0]+(i%4===0||i%4===3?-16:16),p[1]+(i<4?22:-10),t,'p-hoek');});
-  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:`Balk ABCD.EFGH, ${labels.join(' bij ')}`};
-}
 function vRuimte(){
   const l=rnd(3,12),b=rnd(2,9),h=rnd(2,10),ac2=l*l+b*b,ac=Math.sqrt(ac2),ag=Math.sqrt(ac2+h*h);
   return {tag:'lichaamsdiagonaal',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en BF = ${h}.`,big:'Bereken de lichaamsdiagonaal AG. Rond af op één decimaal.',cap:['Pythagoras in de ruimte','Eerst de diagonaal van het grondvlak, dan de lichaamsdiagonaal.'],

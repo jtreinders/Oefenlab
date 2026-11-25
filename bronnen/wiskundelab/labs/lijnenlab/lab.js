@@ -63,9 +63,10 @@ const LEVELS=[
   {id:2,title:'Formule van een lijn',ex:'a = Δy : Δx, dan b',desc:'Stel de formule op met twee punten.',maak:vOpstellen},
   {id:3,title:'Snijpunten met de assen',ex:'x = 0 · y = 0',desc:'Bereken waar de lijn de assen snijdt.',maak:vAssen},
   {id:4,title:'Snijpunt van twee lijnen',ex:'f(x) = g(x)',desc:'Stel gelijk en bereken het snijpunt.',maak:vSnijpunt},
-  {id:5,title:'px + qy = r',ex:'maak y vrij',desc:'Schrijf een lijn in de vorm y = ax + b.',maak:vOmzetten},
-  {id:6,title:'Stelsels oplossen',ex:'twee vergelijkingen, één snijpunt',desc:'Los een stelsel van twee vergelijkingen op.',maak:vStelsel},
-  {id:7,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel])()},
+  {id:5,niv:['havo', 'vwo'],title:'px + qy = r',ex:'maak y vrij',desc:'Schrijf een lijn in de vorm y = ax + b.',maak:vOmzetten},
+  {id:6,niv:['havo', 'vwo'],title:'Stelsels oplossen',ex:'twee vergelijkingen, één snijpunt',desc:'Los een stelsel van twee vergelijkingen op.',maak:vStelsel},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel])()},
+  {id:8,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, formules en snijpunten door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt])()},
 ];
 const startBeeld=()=>grafiek({v:G.VAST,f:[{f:x=>2*x-3},{f:x=>-x+3,cls:'g-f2'}],punten:[{x:2,y:1,t:'S(2, 1)'}],letters:[{x:5.5,y:9,t:'f',kleur:'var(--green)'},{x:-6,y:8,t:'g',kleur:'#b45309'}],alt:'Twee lijnen met snijpunt'});
 
@@ -108,7 +109,7 @@ const WALKS=[
     {t:'Twee vergelijkingen',p:'x + y = 5 en 2x − y = 4. Elke vergelijking is een lijn. Een oplossing van allebei is het <b>snijpunt</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],letters:[{x:-6,y:9,t:'x + y = 5',kleur:'var(--green)'},{x:6,y:9,t:'2x − y = 4',kleur:'#b45309'}]})},
     {t:'Optellen',p:'Tel de vergelijkingen op: y valt weg. 3x = 9, dus x = 3. Vul in: 3 + y = 5, dus y = 2. Oplossing <b>x = 3, y = 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],punten:[{x:3,y:2,t:'(3, 2)'}]})}]},
 ];
-const LAB={id:'lijnenlab',titel:'Lijnenlab',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
+const LAB={id:'lijnenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Lijnenlab',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
   leerpadNoot:'Lineaire vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a>.',
   uitlegInfo:['Wat is een lineaire functie?','Bij een lineaire functie hoort een rechte lijn. Het functievoorschrift heeft de vorm f(x) = ax + b.'],
   doelen:['Je kunt functiewaarden berekenen.','Je kunt de formule van een lijn opstellen.','Je kunt de coördinaten van de snijpunten met de assen berekenen.','Je kunt het snijpunt van twee lijnen berekenen.','Je kunt de vormen px + qy = r en y = ax + b in elkaar omzetten.','Je kunt een stelsel van twee vergelijkingen oplossen.'],

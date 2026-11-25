@@ -122,14 +122,51 @@ function vSnavel(xStellen=false){
         tip:zoekDE?`${nl(BC)} × ${nl(r2(AD))} : ${nl(AB)}`:`${nl(r2(DE))} × ${nl(AB)} : ${nl(r2(AD))}`,uit:`${zoekDE?'DE':'BC'} ≈ ${nl(r1(doel))}`}],
     res:`${zoekDE?'DE':'BC'} ≈ ${nl(r1(doel))}`};
 }
+function piramide(a,f,lab){
+  // vierkante piramide T.ABCD in schuine projectie; doorsnede PQRS op fractie f van T af
+  const k=.45,P3=(x,y,z)=>[x+y*k*.7,z+y*k*.7],h=a*1.1,B3=[[0,0,0],[a,0,0],[a,a,0],[0,a,0]],T3=[a/2,a/2,h];
+  const pt3=(p,q)=>p.map((v,i)=>v+(q[i]-v)*f),pts={A:P3(...B3[0]),B:P3(...B3[1]),C:P3(...B3[2]),D:P3(...B3[3]),T:P3(...T3)};
+  ['P','Q','R','S'].forEach((n,i)=>pts[n]=P3(...pt3(T3,B3[i])));
+  const L=[['A','B',lab.AB],['B','C'],['C','D',null,'verborgen'],['D','A',null,'verborgen'],['T','A',lab.TA],['T','B'],['T','C'],['T','D',null,'verborgen'],['P','Q',lab.PQ,'ev'],['Q','R',null,'ev'],['R','S',null,'ev verborgen'],['S','P',null,'ev verborgen']];
+  if(lab.TP)L.push(['T','P',lab.TP,'deel']);
+  return figuur(pts,L,{vlakken:[['T','A','B','v1'],['T','P','Q','v2']],alt:'Piramide T.ABCD met doorsnede PQRS evenwijdig aan het grondvlak'});
+}
+function vRuimte(){
+  const a=kies([4,6,8,10,12]),TA=rnd(6,15),f=kies([.25,.4,.5,.6,.75,1/3,2/3]),TP=r2(TA*f),PQ=a*f;
+  return {tag:'in de ruimte',ask:`Piramide T.ABCD heeft een vierkant grondvlak met AB = ${a}. TA = ${TA}. Het vlak PQRS is evenwijdig aan het grondvlak, met TP = ${nl(TP)}.`,big:'Bereken PQ.',cap:['Gelijkvormigheid in de ruimte','Zoek in een zijvlak een snavelfiguur: driehoek TPQ en driehoek TAB.'],
+    scene:fa=>piramide(a,f,{AB:String(a),TA:String(TA),TP:nl(TP),PQ:fa>=2?nl(r1(PQ)):'?'}),
+    steps:[{t:'Welke driehoeken zijn gelijkvormig?',tussen:true,type:'keuze',hint:'PQ ligt in het zijvlak TAB en is evenwijdig aan AB.',opts:hussel([{t:'driehoek TPQ en driehoek TAB',ok:true},{t:'driehoek TPQ en driehoek ABC',f:'ABC ligt in het grondvlak. Kijk in het zijvlak TAB.'},{t:'vierkant PQRS en driehoek TAB',f:'Een vierkant en een driehoek zijn niet gelijkvormig.'}]),uit:'Driehoek TPQ ~ driehoek TAB (snavel in het zijvlak).'},
+      {t:'Bereken PQ',type:'getal',hint:`TP : TA = PQ : AB`,velden:[{l:'PQ',a:PQ,tol:T}],diag:[[a*(TA-TP)/TA,'Gebruik TP, niet PA: TP hoort bij TA.',T],[a*TA/TP,'Omgekeerd: PQ is kleiner dan AB.',T]].filter(d=>Math.abs(d[0]-PQ)>T),tip:`${a} × ${nl(TP)} : ${TA}`,uit:`PQ = ${a} × ${nl(TP)} : ${TA} ≈ ${nl(r1(PQ))}`}],
+    res:`PQ ≈ ${nl(r1(PQ))}`};
+}
+function vBewijs(){
+  const zand=Math.random()<.5;
+  const st=zand?[
+    ['∠ASB = ∠CSD',[['overstaande hoeken',1],['F-hoeken',0],['Z-hoeken',0]]],
+    ['∠BAS = ∠DCS',[['Z-hoeken, want AB ∥ CD',1],['F-hoeken, want AB ∥ CD',0],['overstaande hoeken',0]]],
+    ['dus △SAB ~ △SCD',[['twee paar gelijke hoeken (hh)',1],['alle zijden zijn gelijk',0],['de driehoeken zijn even groot',0]]]]
+   :[
+    ['∠DAE = ∠BAC',[['gemeenschappelijke hoek',1],['overstaande hoeken',0],['Z-hoeken',0]]],
+    ['∠ADE = ∠ABC',[['F-hoeken, want DE ∥ BC',1],['Z-hoeken, want DE ∥ BC',0],['gemeenschappelijke hoek',0]]],
+    ['dus △ADE ~ △ABC',[['twee paar gelijke hoeken (hh)',1],['DE is half zo lang als BC',0],['de driehoeken hebben dezelfde oppervlakte',0]]]];
+  const fig=zand?(()=>{const z=zandloper(5,4,6,1.5);return figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B'],['C','D'],['A','S'],['S','C'],['B','S'],['S','D']],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloper met AB evenwijdig aan CD'});})()
+    :figuur(snavel(8,7,7,.5),[['A','B'],['A','C'],['B','C'],['D','E']],{vlakken:[['A','B','C','v1'],['A','D','E','v2']],alt:'Snavel met DE evenwijdig aan BC'});
+  return {tag:'bewijzen',ask:zand?'Gegeven: AB ∥ CD. Te bewijzen: △SAB ~ △SCD.':'Gegeven: DE ∥ BC. Te bewijzen: △ADE ~ △ABC.',big:'Geef bij elke stap de reden.',cap:['Bewijzen','Een bewijs is een rij stappen. Bij elke stap hoort een reden.'],
+    scene:()=>fig,
+    steps:st.map(([bewering,opts])=>({t:bewering,type:'keuze',hint:'Welke regel zegt dat dit waar is?',opts:hussel(opts.map(([t,ok])=>({t,ok:!!ok,f:'Dat is hier niet de reden. Kijk naar de figuur en naar wat gegeven is.'}))),uit:`${bewering} (${opts.find(o=>o[1])[0]})`})),
+    res:zand?'bewijs zandloper':'bewijs snavel'};
+}
 const LEVELS=[
   {id:1,title:'Vergrotingsfactor',ex:'nieuw : oud',desc:'Bereken de factor en een ontbrekende zijde.',maak:vFactor},
   {id:2,title:'Verhoudingstabel',ex:'kruislings vermenigvuldigen',desc:'Bereken x in een verhoudingstabel.',maak:vTabel},
   {id:3,title:'Gelijke hoeken',ex:'overstaand · F · Z',desc:'Hoeken bij twee evenwijdige lijnen en een snijlijn.',maak:vHoeken},
   {id:4,title:'Zandloper',ex:'AB ∥ CD, snijpunt S',desc:'Bereken een zijde in een zandloperfiguur.',maak:vZandloper},
   {id:5,title:'Snavel',ex:'DE ∥ BC',desc:'Bereken een zijde in een snavelfiguur.',maak:()=>vSnavel(false)},
-  {id:6,title:'x stellen',ex:'AD = x, AB = x + DB',desc:'Noem een onbekende lengte x en los op.',maak:()=>vSnavel(true)},
-  {id:7,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true)])()},
+  {id:6,niv:['havo', 'vwo'],title:'x stellen',ex:'AD = x, AB = x + DB',desc:'Noem een onbekende lengte x en los op.',maak:()=>vSnavel(true)},
+  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'snavel in een zijvlak',desc:'Bereken een lengte in een piramide met een doorsnede.',maak:vRuimte},
+  {id:9,niv:['vwo'],title:'Bewijzen (plus)',ex:'stap + reden',desc:'Geef bij elke stap van een bewijs de reden.',maak:vBewijs},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true),vRuimte])()},
+  {id:10,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Vergroten, verhoudingstabel, hoeken, zandloper en snavel door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false)])()},
 ];
 const startBeeld=()=>{const z=zandloper(5,4,6,1.5);return figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B','6'],['C','D','9'],['A','S','5'],['S','C','7,5'],['B','S','4'],['S','D','6']],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloperfiguur'});};
 
@@ -176,10 +213,10 @@ const WALKS=[
     {t:'De figuur',p:'In driehoek ABC is DE ∥ BC. Bij D en B zijn het F-hoeken. Driehoek ADE en driehoek ABC zijn gelijkvormig. Let op: <b>AD hoort bij AB</b>, niet bij DB.',sc:()=>{const s=snavel(8,6,7,.5);return figuur(s,[['A','B','8'],['A','D','4'],['B','C','7'],['D','E','?'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}},
     {t:'x stellen',p:'Is AD onbekend en DB = 4, noem AD = x. Dan AB = x + 4. Met DE = 3 en BC = 7: x : (x + 4) = 3 : 7, dus 7x = 3x + 12 en <b>x = 3</b>.',sc:()=>{const s=snavel(7,6,7,3/7);return figuur(s,[['A','D','x'],['D','B','4'],['B','C','7'],['D','E','3'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}}]},
 ];
-const LAB={id:'gelijkvormigheidslab',titel:'Gelijkvormigheidslab',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
+const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheidslab',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
   leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a> en het <a href="goniometrielab.html">Goniometrielab</a>.',
   uitlegInfo:['Wat is gelijkvormig?','Twee figuren zijn gelijkvormig als ze dezelfde vorm hebben: de hoeken zijn gelijk en de zijden hebben dezelfde verhouding. De grootte mag verschillen.'],
-  doelen:['Je kunt de vergrotingsfactor berekenen en gebruiken.','Je kunt kruislings vermenigvuldigen in een verhoudingstabel.','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.','Je kunt zijden berekenen in een zandloperfiguur.','Je kunt zijden berekenen in een snavelfiguur.','Je kunt een lengte berekenen door x te stellen.'],
+  doelen:['Je kunt de vergrotingsfactor berekenen en gebruiken.','Je kunt kruislings vermenigvuldigen in een verhoudingstabel.','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.','Je kunt zijden berekenen in een zandloperfiguur.','Je kunt zijden berekenen in een snavelfiguur.','Je kunt een lengte berekenen door x te stellen.','Je kunt gelijkvormigheid gebruiken in een ruimtefiguur.','Je kunt bij een bewijs met gelijkvormigheid de redenen geven (plusstof).'],
   opRij:`<table><thead><tr><th>Figuur</th><th>Waarom gelijkvormig</th><th>Let op</th></tr></thead><tbody>
     <tr><td>zandloper</td><td>overstaande hoeken + Z-hoeken</td><td>SA hoort bij SC</td></tr>
     <tr><td>snavel</td><td>gemeenschappelijke hoek + F-hoeken</td><td>AD hoort bij AB (niet bij DB)</td></tr></tbody></table>

@@ -117,6 +117,20 @@ function vToepassen(){
     steps:[{t:'Bereken de hoogte',type:'getal',hint:'De hoogte ligt tegenover de hoek, het touw is schuin: sinus.',velden:[{l:'hoogte',a:h,tol:T,e:'m',toon:nl(r1(h))}],diag:[[L*cos(alfa),'Dat is de afstand over de grond. De hoogte is overstaand: gebruik de sinus.',T],[L*tan(alfa),'Het touw is de schuine zijde: gebruik de sinus.',T]],tip:`sin ${alfa}° × ${L}`,uit:`sin ${alfa}° × ${L} ≈ ${nl(r1(h))} m`}],
     res:`vlieger ≈ ${nl(r1(h))} m`};
 }
+function vRuimte(){
+  const l=rnd(3,10),b=rnd(2,8),h=rnd(2,10),soort=kies(['AG','BG','AG']);
+  if(soort==='AG'){const ac=Math.hypot(l,b),hk=atan(h/ac);
+    return {tag:'hoek in de ruimte',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en CG = ${h}.`,big:'Bereken de hoek tussen AG en het grondvlak (∠GAC). Rond af op één decimaal.',cap:['Goniometrie in de ruimte','Zoek een rechthoekige driehoek: hier driehoek ACG met de rechte hoek bij C.'],
+      scene:fa=>balk(l,b,h,fa,[`AB = ${l}`,`BC = ${b}`,`CG = ${h}`],{lijnen:[...(fa>=1?[[0,2,'p-diag']]:[]),[0,6,'p-diag2'],...(fa>=1?[[2,6,'p-diag']]:[])],hoek:{i:0,t:fa>=2?graden(hk):'?',dx:44,dy:-6}}),
+      steps:[{t:'Bereken AC',tussen:true,type:'getal',hint:'AC is de diagonaal van het grondvlak. Driehoek ABC is rechthoekig bij B: gebruik Pythagoras.',velden:[{l:'AC',a:ac,tol:T,toon:nl(r1(ac))}],diag:[[l+b,'Gebruik Pythagoras: AC² = AB² + BC².',T]],tip:`√(${l}² + ${b}²)`,uit:`AC = √${l*l+b*b} ≈ ${nl(r1(ac))}`},
+        {t:'Bereken de hoek',type:'getal',hint:'In driehoek ACG is CG overstaand en AC aanliggend vanuit A: gebruik de tangens.',velden:[{l:'∠GAC',a:hk,tol:T,e:'°',toon:nl(r1(hk))}],diag:[[90-hk,'Dat is de hoek bij G. Kijk vanuit A.',T],[atan(h/l),'Gebruik AC, niet AB: de hoek ligt in driehoek ACG.',T],[atan(ac/h),'Je hebt de zijden omgewisseld: tan = overstaand : aanliggend.',T]],tip:`tan⁻¹(${h} : ${nl(r2(ac))})`,uit:`∠GAC = tan⁻¹(${h} : ${nl(r2(ac))}) ≈ ${graden(hk)}`}],
+      res:`∠GAC ≈ ${graden(hk)}`};}
+  const hk=atan(h/b);
+  return {tag:'hoek in de ruimte',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en CG = ${h}.`,big:'Bereken de hoek tussen BG en het grondvlak (∠GBC). Rond af op één decimaal.',cap:['Goniometrie in de ruimte','Driehoek BCG is rechthoekig bij C.'],
+    scene:fa=>balk(l,b,h,fa,[`AB = ${l}`,`BC = ${b}`,`CG = ${h}`],{lijnen:[[1,6,'p-diag2']],hoek:{i:1,t:fa>=1?graden(hk):'?',dx:30,dy:-10}}),
+    steps:[{t:'Bereken de hoek',type:'getal',hint:'Vanuit B: CG is overstaand, BC is aanliggend.',velden:[{l:'∠GBC',a:hk,tol:T,e:'°',toon:nl(r1(hk))}],diag:[[90-hk,'Dat is de hoek bij G. Kijk vanuit B.',T],[atan(h/l),'Gebruik BC, niet AB.',T]],tip:`tan⁻¹(${h} : ${b})`,uit:`∠GBC = tan⁻¹(${h} : ${b}) ≈ ${graden(hk)}`}],
+    res:`∠GBC ≈ ${graden(hk)}`};
+}
 const LEVELS=[
   {id:1,title:'Zijden benoemen',ex:'overstaand · aanliggend · schuin',desc:'Benoem de zijden bij een hoek.',maak:vBenoemen},
   {id:2,title:'Hellingen',ex:'verticaal : horizontaal',desc:'Reken met hellingsgetal en hellingspercentage.',maak:vHelling},
@@ -124,7 +138,9 @@ const LEVELS=[
   {id:4,title:'Zijde met sinus of cosinus',ex:'sin = o / s · cos = a / s',desc:'Kies sinus of cosinus en bereken een zijde.',maak:vSinCos},
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
-  {id:7,title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
+  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
+  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus en hoeken door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
 const startBeeld=()=>beeldDh(VB_DH,['overstaand','aanliggend','schuin'],'hoek A');
@@ -180,10 +196,10 @@ const WALKS=[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
 ];
-const LAB={id:'goniometrielab',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
+const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a>.',
   uitlegInfo:['Wat is goniometrie?','Goniometrie betekent hoekmeting. Je rekent met de verhoudingen tussen de zijden van een rechthoekige driehoek om hoeken en zijden te vinden.'],
-  doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.'],
+  doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.','Je kunt hoeken berekenen in een balk.'],
   opRij:`<table><thead><tr><th>Verhouding</th><th>Zijden</th></tr></thead><tbody>
     <tr><td>sin A</td><td>overstaand / schuin (SOS)</td></tr>
     <tr><td>cos A</td><td>aanliggend / schuin (CAS)</td></tr>

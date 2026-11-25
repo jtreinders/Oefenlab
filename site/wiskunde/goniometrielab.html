@@ -46,6 +46,8 @@
 .p-diag2{stroke:var(--green);stroke-width:4}
 .p-boog{fill:none;stroke:var(--green);stroke-width:3}
 .p-boogtxt{font-size:18px;font-weight:700;fill:var(--green);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
 </head>
 <body data-vak="wiskunde">
@@ -58,6 +60,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../leren/index.html?lab=goniometrielab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -72,7 +75,8 @@
     <summary>Voor de docent: leerdoelen en keuzes</summary>
     <p>Dit lab hoort bij goniometrie in de onderbouw (havo/vwo leerjaar 3): hellingen, tangens, sinus en cosinus in rechthoekige driehoeken. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Afronden: hoeken en lengtes op één decimaal; een antwoord telt goed tot 0,06 naast de exacte waarde, zodat tussentijds afronden niet fout rekent. Bij een antwoord dat past bij een rekenmachine in radialen krijgt de leerling de vraag of de rekenmachine op graden (D) staat. Knopstappen staan in de <a href="rekenmachine.html">Rekenmachinehelpdesk</a>.</p>
-    <p>De rollen van de zijden wisselen: soms gaat het om hoek A, soms om hoek B, en de driehoek staat gedraaid. Goniometrie in de ruimte volgt later. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+    <p>De rollen van de zijden wisselen: soms gaat het om hoek A, soms om hoek B, en de driehoek staat gedraaid. Goniometrie in de ruimte (hoeken in een balk) staat in het onderdeel <i>In de ruimte</i>. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -149,21 +153,26 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
      keuze: opts:[{t,ok,f}]
      teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
 const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
-let PROG,R=null,Q=null;
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
 const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
 function renderOefen(){
   TK=null;
   if(R&&R.klaar)return renderResultaat();
   if(Q)return renderVraag();
-  const L=LAB.LEVELS,next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
   toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
-  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
       <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){
@@ -172,6 +181,8 @@ function nieuweVraag(){
   Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
   render();
 }
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
 const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(tekst){
@@ -201,8 +212,8 @@ function beeldVraag(){
 let laatsteVeld=null;
 function renderVraag(focus){
   const L=LAB.LEVELS.find(l=>l.id===R.level);
-  $('#left').innerHTML=`<div class="qhead"><span>${LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
-    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div></div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
   beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
   $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
   $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
@@ -296,7 +307,10 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
   if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
   if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
 
-function start(){PROG=lees('voortgang',{});zetTab(TAB);}
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
 /* ---------- Goniometrielab ---------- */
 /* Gedeeld deel van de wiskundelabs: driehoeken en een balk tekenen (SVG). */
 const VB=560,VH=520;
@@ -346,7 +360,21 @@ function rechth(a,b,rot,namen,zijden,extra={}){
   return driehoek({pts:[[0,b],[a,0],[0,0]].map(rt),namen,zijden,recht:2,...extra});
 }
 const zn=(n,i)=>[n[(i+1)%3],n[(i+2)%3]].sort().join(''); // naam van de zijde tegenover hoek i
-
+/* balk in schuine projectie */
+function balk(l,b,h,fa,labels,eigen){
+  const k=.5,ax=Math.cos(Math.PI/4)*k,ay=Math.sin(Math.PI/4)*k;
+  const P=(x,y,z)=>[x+y*ax,z+y*ay],H=[[0,0,0],[l,0,0],[l,b,0],[0,b,0],[0,0,h],[l,0,h],[l,b,h],[0,b,h]].map(p=>P(...p));
+  const xs=H.map(p=>p[0]),ys=H.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),m=70;
+  const s=Math.min((VB-2*m)/(x1-x0),(VH-2*m)/(y1-y0)),ox=(VB-(x1-x0)*s)/2,oy=(VH-(y1-y0)*s)/2;
+  const S=p=>[f1(ox+(p[0]-x0)*s),f1(oy+(y1-p[1])*s)],ln=(i,j,c)=>`<line class="${c}" x1="${S(H[i])[0]}" y1="${S(H[i])[1]}" x2="${S(H[j])[0]}" y2="${S(H[j])[1]}"/>`;
+  let o='';[[0,1],[1,5],[5,4],[4,0],[1,2],[2,6],[6,5],[6,7],[7,4]].forEach(([i,j])=>o+=ln(i,j,'p-rib'));[[0,3],[3,2],[3,7]].forEach(([i,j])=>o+=ln(i,j,'p-rib verborgen'));
+  if(eigen){(eigen.lijnen||[]).forEach(([i,j,c])=>o+=ln(i,j,c));if(eigen.hoek){const p=S(H[eigen.hoek.i]);o+=tekst(p[0]+(eigen.hoek.dx||34),p[1]+(eigen.hoek.dy||-14),eigen.hoek.t,'p-boogtxt');}}
+  else{if(fa>=1)o+=ln(0,2,'p-diag');if(fa>=2)o+=ln(0,6,'p-diag2');}
+  const lab=(i,j,t,dx=0,dy=0)=>{const a=S(H[i]),b2=S(H[j]);o+=tekst((a[0]+b2[0])/2+dx,(a[1]+b2[1])/2+dy,t,'p-zijde');};
+  lab(0,1,labels[0],0,28);lab(1,2,labels[1],34,18);lab(1,5,labels[2],36,0);
+  ['A','B','C','D','E','F','G','H'].forEach((t,i)=>{const p=S(H[i]);o+=tekst(p[0]+(i%4===0||i%4===3?-16:16),p[1]+(i<4?22:-10),t,'p-hoek');});
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:`Balk ABCD.EFGH, ${labels.join(' bij ')}`};
+}
 /* Goniometrielab: hellingen, tangens, sinus en cosinus in rechthoekige driehoeken. */
 const RAD=Math.PI/180,sin=g=>Math.sin(g*RAD),cos=g=>Math.cos(g*RAD),tan=g=>Math.tan(g*RAD);
 const asin=x=>Math.asin(x)/RAD,acos=x=>Math.acos(x)/RAD,atan=x=>Math.atan(x)/RAD;
@@ -466,6 +494,20 @@ function vToepassen(){
     steps:[{t:'Bereken de hoogte',type:'getal',hint:'De hoogte ligt tegenover de hoek, het touw is schuin: sinus.',velden:[{l:'hoogte',a:h,tol:T,e:'m',toon:nl(r1(h))}],diag:[[L*cos(alfa),'Dat is de afstand over de grond. De hoogte is overstaand: gebruik de sinus.',T],[L*tan(alfa),'Het touw is de schuine zijde: gebruik de sinus.',T]],tip:`sin ${alfa}° × ${L}`,uit:`sin ${alfa}° × ${L} ≈ ${nl(r1(h))} m`}],
     res:`vlieger ≈ ${nl(r1(h))} m`};
 }
+function vRuimte(){
+  const l=rnd(3,10),b=rnd(2,8),h=rnd(2,10),soort=kies(['AG','BG','AG']);
+  if(soort==='AG'){const ac=Math.hypot(l,b),hk=atan(h/ac);
+    return {tag:'hoek in de ruimte',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en CG = ${h}.`,big:'Bereken de hoek tussen AG en het grondvlak (∠GAC). Rond af op één decimaal.',cap:['Goniometrie in de ruimte','Zoek een rechthoekige driehoek: hier driehoek ACG met de rechte hoek bij C.'],
+      scene:fa=>balk(l,b,h,fa,[`AB = ${l}`,`BC = ${b}`,`CG = ${h}`],{lijnen:[...(fa>=1?[[0,2,'p-diag']]:[]),[0,6,'p-diag2'],...(fa>=1?[[2,6,'p-diag']]:[])],hoek:{i:0,t:fa>=2?graden(hk):'?',dx:44,dy:-6}}),
+      steps:[{t:'Bereken AC',tussen:true,type:'getal',hint:'AC is de diagonaal van het grondvlak. Driehoek ABC is rechthoekig bij B: gebruik Pythagoras.',velden:[{l:'AC',a:ac,tol:T,toon:nl(r1(ac))}],diag:[[l+b,'Gebruik Pythagoras: AC² = AB² + BC².',T]],tip:`√(${l}² + ${b}²)`,uit:`AC = √${l*l+b*b} ≈ ${nl(r1(ac))}`},
+        {t:'Bereken de hoek',type:'getal',hint:'In driehoek ACG is CG overstaand en AC aanliggend vanuit A: gebruik de tangens.',velden:[{l:'∠GAC',a:hk,tol:T,e:'°',toon:nl(r1(hk))}],diag:[[90-hk,'Dat is de hoek bij G. Kijk vanuit A.',T],[atan(h/l),'Gebruik AC, niet AB: de hoek ligt in driehoek ACG.',T],[atan(ac/h),'Je hebt de zijden omgewisseld: tan = overstaand : aanliggend.',T]],tip:`tan⁻¹(${h} : ${nl(r2(ac))})`,uit:`∠GAC = tan⁻¹(${h} : ${nl(r2(ac))}) ≈ ${graden(hk)}`}],
+      res:`∠GAC ≈ ${graden(hk)}`};}
+  const hk=atan(h/b);
+  return {tag:'hoek in de ruimte',ask:`Balk ABCD.EFGH heeft AB = ${l}, BC = ${b} en CG = ${h}.`,big:'Bereken de hoek tussen BG en het grondvlak (∠GBC). Rond af op één decimaal.',cap:['Goniometrie in de ruimte','Driehoek BCG is rechthoekig bij C.'],
+    scene:fa=>balk(l,b,h,fa,[`AB = ${l}`,`BC = ${b}`,`CG = ${h}`],{lijnen:[[1,6,'p-diag2']],hoek:{i:1,t:fa>=1?graden(hk):'?',dx:30,dy:-10}}),
+    steps:[{t:'Bereken de hoek',type:'getal',hint:'Vanuit B: CG is overstaand, BC is aanliggend.',velden:[{l:'∠GBC',a:hk,tol:T,e:'°',toon:nl(r1(hk))}],diag:[[90-hk,'Dat is de hoek bij G. Kijk vanuit B.',T],[atan(h/l),'Gebruik BC, niet AB.',T]],tip:`tan⁻¹(${h} : ${b})`,uit:`∠GBC = tan⁻¹(${h} : ${b}) ≈ ${graden(hk)}`}],
+    res:`∠GBC ≈ ${graden(hk)}`};
+}
 const LEVELS=[
   {id:1,title:'Zijden benoemen',ex:'overstaand · aanliggend · schuin',desc:'Benoem de zijden bij een hoek.',maak:vBenoemen},
   {id:2,title:'Hellingen',ex:'verticaal : horizontaal',desc:'Reken met hellingsgetal en hellingspercentage.',maak:vHelling},
@@ -473,7 +515,9 @@ const LEVELS=[
   {id:4,title:'Zijde met sinus of cosinus',ex:'sin = o / s · cos = a / s',desc:'Kies sinus of cosinus en bereken een zijde.',maak:vSinCos},
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
-  {id:7,title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
+  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
+  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus en hoeken door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
 const startBeeld=()=>beeldDh(VB_DH,['overstaand','aanliggend','schuin'],'hoek A');
@@ -529,10 +573,10 @@ const WALKS=[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
 ];
-const LAB={id:'goniometrielab',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
+const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a>.',
   uitlegInfo:['Wat is goniometrie?','Goniometrie betekent hoekmeting. Je rekent met de verhoudingen tussen de zijden van een rechthoekige driehoek om hoeken en zijden te vinden.'],
-  doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.'],
+  doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.','Je kunt hoeken berekenen in een balk.'],
   opRij:`<table><thead><tr><th>Verhouding</th><th>Zijden</th></tr></thead><tbody>
     <tr><td>sin A</td><td>overstaand / schuin (SOS)</td></tr>
     <tr><td>cos A</td><td>aanliggend / schuin (CAS)</td></tr>

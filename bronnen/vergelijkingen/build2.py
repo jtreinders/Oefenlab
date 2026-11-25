@@ -2,8 +2,13 @@ import json,shutil,re,os,sys
 from pathlib import Path
 from site_integratie import maak_site
 
+import tempfile, filecmp
 root = Path(__file__).resolve().parent
-uit = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / 'out'
+# --check: bouw in een tijdelijke map en vergelijk bytegewijs met site/wiskunde/vergelijkingen/ (schrijft niets).
+CHECK = '--check' in sys.argv
+args = [a for a in sys.argv[1:] if a != '--check']
+if CHECK: _tmp = tempfile.TemporaryDirectory(prefix='vergelijkingen-check-')
+uit = Path(_tmp.name) if CHECK else Path(args[0]).resolve() if args else root / 'out'
 uit.mkdir(parents=True, exist_ok=True)
 OUT = str(uit) + '/'
 os.chdir(root)
@@ -110,4 +115,11 @@ shutil.copy(root/'balansmethode.html',OUT+'balansmethode.html')
 for bestand in [p['f'] for p in SITE] + ['index.html', 'balansmethode.html']:
     pad = uit / bestand
     pad.write_text(maak_site(pad.read_text()))
+if CHECK:
+    site = root.parents[1] / 'site/wiskunde/vergelijkingen'
+    fout = [b for b in sorted(os.listdir(uit)) if not (site / b).exists() or not filecmp.cmp(uit / b, site / b, shallow=False)]
+    for b in fout: print('  AFWIJKEND: site/wiskunde/vergelijkingen/' + b)
+    print(('Vergelijkingen-controle geslaagd: ' + str(len(os.listdir(uit))) + ' bestanden bytegelijk (handmatig beheerd: info.html).') if not fout else
+          str(len(fout)) + ' afwijking(en). Pas de bron aan en bouw opnieuw; zie bronnen/vergelijkingen/LEESMIJ.md.')
+    _tmp.cleanup(); sys.exit(1 if fout else 0)
 print('ok',len(SITE))
