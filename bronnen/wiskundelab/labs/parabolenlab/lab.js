@@ -145,15 +145,83 @@ function vOpstellenTop(){
         tip:`${nl(py)} − ${nl(q)} = a · ${nl((px-p)**2)}. Deel dan.`.replace(/− −/g,'+ '),uit:`${nl(py-q)} = a · ${nl((px-p)**2)}, dus a = ${nl(a)}. De formule is ${fx}.`}],
     res:`Opgesteld: ${fx}`};
 }
+/* ---------- vmbo: tabel invullen en de top aflezen ---------- */
+function vTabel(){
+  const a=kies([1,-1,2,-2]),xt=rnd(-2,2),q=rnd(-6,6),b=-2*a*xt,c=a*xt*xt+q,f=t=>a*t*t+b*t+c,fx=fStd(a,b,c,'y');
+  const xs=[-3,-2,-1,0,1,2,3].map(d=>xt+d),ys=xs.map(f);
+  const i1=kies([4,5,6]),i2=kies([0,1,2]),x1=xs[i1],x2=xs[i2];
+  const rij=ys.map((y,i)=>i===i1||i===i2?null:y);
+  const reken=x=>`${nl(a)} · (${nl(x)})² ${b<0?'−':'+'} ${nl(Math.abs(b))} · (${nl(x)}) ${c<0?'−':'+'} ${nl(Math.abs(c))}`;
+  const fout=x=>[[-a*x*x+b*x+c,`Let op: (${nl(x)})² = ${nl(x*x)}. Een kwadraat is nooit negatief.`],[a*x*x-b*x+c,`Let op het teken van ${nl(b)} · ${nl(x)}.`]].filter(d=>Math.abs(d[0]-f(x))>1e-9);
+  const v=venster(xs.map((x,i)=>[x,ys[i]]));
+  return {tag:'tabel en top',ask:`Gegeven is de formule ${fx}.`,big:'Vul de tabel aan en lees de top af.',cap:[fx,'Vul de x in de formule in. Kijk dan waar de tabel symmetrisch is.'],
+    tabel:{rijen:[['x',...xs],['y',...rij]]},
+    scene:fa=>fa>=2?grafiek({v,titel:fx,f:[{f}],symas:fa>=4?xt:undefined,punten:xs.map((x,i)=>({x,y:ys[i],zonderStip:false,t:i===3&&fa>=4?'top '+pt(xt,q):''}))}):leegBeeld(v,fx),
+    steps:[{t:`Bereken y bij x = ${nl(x1)}`,type:'getal',hint:`Vul x = ${nl(x1)} in. Eerst het kwadraat, dan keer, dan plus en min.`,velden:[{l:'y =',a:f(x1)}],diag:fout(x1),tip:`Reken uit: ${reken(x1)}.`,uit:`Bij x = ${nl(x1)} is y = ${nl(f(x1))}.`},
+      {t:`Bereken y bij x = ${nl(x2)}`,tussen:true,type:'getal',hint:`Vul x = ${nl(x2)} in. Of gebruik de symmetrie: zoek een x met dezelfde y.`,velden:[{l:'y =',a:f(x2)}],diag:fout(x2),tip:`Reken uit: ${reken(x2)}.`,uit:`Bij x = ${nl(x2)} is y = ${nl(f(x2))}.`},
+      dalberg(a,false),
+      {t:'Lees de top af',type:'getal',hint:`De tabel is symmetrisch om de top. Bij een ${a>0?'dal':'berg'}parabool is y daar het ${a>0?'kleinst':'grootst'}.`,velden:[{l:'x-top =',a:xt},{l:'y-top =',a:q}],
+        diagFn:w=>w[0]===xt&&w[1]!==q?'De x klopt. Lees de y af in dezelfde kolom.':'',tip:`Zoek de kolom waar links en rechts dezelfde getallen staan: x = ${nl(xt)}.`,uit:`De top is ${pt(xt,q)}.`}],
+    res:`${fx}: top ${pt(xt,q)}`};
+}
+
+/* ---------- vwo: werken met een parameter ---------- */
+const kwadr=(a,mid,eind)=>`f(x) = ${coef(a)}x²${mid}${eind}`;
+const plusmin=(k,txt)=>k===0?'':(k<0?' − ':' + ')+(Math.abs(k)===1&&txt?'':nl(Math.abs(k)))+txt;
+function vParameter(){
+  const soort=kies(['symas','raakt','punt','opl']);
+  if(soort==='symas'){
+    const a=kies([1,-1,2,-2]),k=kies([-3,-2,-1,1,2,3]),c=rnd(-5,5),p=-2*a*k,fx=kwadr(a,' + px',plusmin(c,'')),f=t=>a*t*t+p*t+c;
+    const v=venster([[k,f(k)],[k-3,f(k-3)],[k+3,f(k+3)]]);
+    return {tag:'parameter',ask:`Gegeven is ${fx}. Hierin is p een getal dat je nog niet weet: een parameter.`,big:`Voor welke p ligt de top op de lijn x = ${nl(k)}?`,cap:[fx,'Schrijf de x van de top op met p erin.'],
+      scene:fa=>fa>=2?grafiek({v,titel:fStd(a,p,c),f:[{f}],symas:k,punten:[{x:k,y:f(k),t:'top '+pt(k,f(k)),cls:'top'}]}):leegBeeld(v,fx),
+      steps:[{t:'De x van de top',type:'keuze',tussen:true,hint:'x-top = −b : 2a. Hier is b = p.',opts:hussel([{t:`x-top = −p : ${nl(2*a)}`,ok:true},{t:`x-top = p : ${nl(2*a)}`,f:'Je vergeet het minteken in −b : 2a.'},{t:`x-top = −p : ${nl(a)}`,f:'Deel door 2a, niet door a.'}])},
+        {t:'Bereken p',type:'getal',hint:`Los op: −p : ${nl(2*a)} = ${nl(k)}.`,velden:[{l:'p =',a:p}],diag:[[-p,'Let op het minteken.'],[p/2,`Vermenigvuldig met ${nl(2*a)}.`],[-2*k,'Neem a mee: x-top = −p : 2a.']].filter(d=>d[0]!==p),
+          tip:`−p = ${nl(k)} · ${nl(2*a)} = ${nl(2*a*k)}, dus p = ${nl(p)}.`,uit:`p = ${nl(p)}. Dan is ${fStd(a,p,c)}.`}],
+      res:`top op x = ${nl(k)} bij p = ${nl(p)}`};
+  }
+  if(soort==='raakt'){
+    const a=kies([1,-1,2]),xt=kies([-3,-2,-1,1,2,3]),b=-2*a*xt,rest=a*xt*xt+b*xt,p=-rest,fx=kwadr(a,plusmin(b,'x'),' + p'),f=t=>a*t*t+b*t+p;
+    const v=venster([[xt,0],[xt-3,f(xt-3)],[xt+3,f(xt+3)]]);
+    return {tag:'parameter',ask:`Gegeven is ${fx}. Hierin is p een parameter.`,big:'Voor welke p raakt de grafiek de x-as?',cap:[fx,'Raakt de grafiek de x-as, dan ligt de top óp de x-as.'],
+      scene:fa=>fa>=3?grafiek({v,titel:fStd(a,b,p),f:[{f}],symas:xt,punten:[{x:xt,y:0,t:'top '+pt(xt,0),cls:'top'}]}):leegBeeld(v,fx),
+      steps:[{t:'Bereken de x van de top',tussen:true,type:'getal',hint:'x-top = −b : 2a. De p doet hier niet mee.',velden:[{l:'x-top =',a:xt}],diag:[[-xt,'Let op het minteken in −b : 2a.']],tip:`x-top = ${nl(-b)} : ${nl(2*a)} = ${nl(xt)}.`,uit:`x-top = ${nl(xt)}`},
+        {t:`Vul x = ${nl(xt)} in`,tussen:true,type:'getal',hint:`Reken ${nl(a)} · (${nl(xt)})² ${b<0?'−':'+'} ${nl(Math.abs(b))} · (${nl(xt)}) uit. De p blijft staan.`,velden:[{l:`f(${nl(xt)}) = … + p`,a:rest}],tip:`${nl(a*xt*xt)} ${b*xt<0?'−':'+'} ${nl(Math.abs(b*xt))} = ${nl(rest)}.`,uit:`y-top = ${nl(rest)} + p`},
+        {t:'Bereken p',type:'getal',hint:'De top ligt op de x-as: de y van de top is 0.',velden:[{l:'p =',a:p}],diag:[[rest,'Los op: … + p = 0. Dan is p het tegengestelde.']].filter(d=>d[0]!==p),tip:`${nl(rest)} + p = 0, dus p = ${nl(p)}.`,uit:`p = ${nl(p)}: de top ${pt(xt,0)} ligt op de x-as.`}],
+      res:`raakt de x-as bij p = ${nl(p)}`};
+  }
+  if(soort==='punt'){
+    const r=kies([-2,-1,1,2,3]),p=rnd(-5,5)||2,c=rnd(-6,6),s=r*r+p*r+c,fx=kwadr(1,' + px',plusmin(c,'')),f=t=>t*t+p*t+c;
+    const v=venster([[r,s],[-p/2,f(-p/2)],[0,c]]);
+    return {tag:'parameter',ask:`Gegeven is ${fx}. Hierin is p een parameter.`,big:`De grafiek gaat door A${pt(r,s)}. Bereken p.`,cap:[fx,'Vul de coördinaten van A in. Dan houd je een vergelijking met p over.'],
+      scene:fa=>fa>=2?grafiek({v,titel:fStd(1,p,c),f:[{f}],punten:[{x:r,y:s,t:'A'+pt(r,s)}]}):leegBeeld(v,fx),
+      steps:[{t:'Vul A in',tussen:true,type:'getal',hint:`Vul x = ${nl(r)} en y = ${nl(s)} in. Zet alles zonder p aan de andere kant.`,velden:[{l:`${nl(r)}p =`,a:s-r*r-c}],diag:[[s+r*r-c,`(${nl(r)})² = ${nl(r*r)}. Trek dat af.`]].filter(d=>d[0]!==s-r*r-c),
+          tip:`${nl(s)} = ${nl(r*r)} + ${nl(r)}p ${c<0?'−':'+'} ${nl(Math.abs(c))}, dus ${nl(r)}p = ${nl(s-r*r-c)}.`,uit:`${nl(r)}p = ${nl(s-r*r-c)}`},
+        {t:'Bereken p',type:'getal',hint:`Deel door ${nl(r)}.`,velden:[{l:'p =',a:p}],diag:[[-p,'Let op het teken als je deelt.']].filter(d=>d[0]!==p),tip:`p = ${nl(s-r*r-c)} : ${nl(r)} = ${nl(p)}.`,uit:`p = ${nl(p)}. De formule is ${fStd(1,p,c)}.`}],
+      res:`door A${pt(r,s)} bij p = ${nl(p)}`};
+  }
+  const m=kies([-3,-2,-1,1,2,3]),geval=kies(['geen','een','twee']),lijn=`(x ${m>0?'−':'+'} ${nl(Math.abs(m))})² = p`;
+  const pv=geval==='geen'?-4:geval==='een'?0:4,f=t=>(t-m)**2,v=venster([[m,0],[m-3,9],[m+3,9],[m,-5]]);
+  return {tag:'parameter',ask:`De vergelijking ${lijn} heeft een parameter p.`,big:`Voor welke p heeft de vergelijking ${geval==='geen'?'geen oplossingen':geval==='een'?'precies één oplossing':'twee oplossingen'}?`,
+    cap:[`y = (x ${m>0?'−':'+'} ${nl(Math.abs(m))})² en y = p`,'Een kwadraat is nooit negatief. Kijk waar de lijn y = p de parabool snijdt.'],
+    scene:fa=>grafiek({v,f:[{f}],hlijn:fa>=1?[{y:pv,t:'y = p'}]:[],punten:[{x:m,y:0,t:'top '+pt(m,0),cls:'top'}]}),
+    steps:[{t:'Kies de waarden van p',type:'keuze',hint:'De parabool heeft zijn laagste punt op y = 0. Schuif in gedachten een lijn y = p omhoog en omlaag.',
+      opts:[{t:'p < 0',ok:geval==='geen',f:geval==='geen'?'':'Bij p < 0 snijdt de lijn de parabool niet: dan zijn er geen oplossingen.'},{t:'p = 0',ok:geval==='een',f:geval==='een'?'':'Bij p = 0 raakt de lijn de top: precies één oplossing.'},{t:'p > 0',ok:geval==='twee',f:geval==='twee'?'':'Bij p > 0 snijdt de lijn de parabool twee keer: twee oplossingen.'}]}],
+    res:`${geval==='geen'?'geen oplossingen bij p < 0':geval==='een'?'één oplossing bij p = 0':'twee oplossingen bij p > 0'}`};
+}
+
 const LEVELS=[
   {id:1,title:'Functiewaarden',ex:'f(−3): eerst (−3)² = 9',desc:'Vul een x in en bereken f(x). Ligt een punt op de grafiek?',maak:vFunctiewaarde},
+  {id:10,niv:['vmbo'],title:'Tabel en top aflezen',ex:'de tabel is symmetrisch om de top',desc:'Vul de tabel aan met de formule. Lees de top af uit de tabel.',maak:vTabel},
   {id:2,title:'Dal of berg, snijpunt y-as',ex:'a > 0: dal · f(0) = c',desc:'Herken de grafiek aan het teken van a en het snijpunt met de y-as.',maak:vVorm},
-  {id:3,title:'Top van ax² + bx + c',ex:'x-top = −b : 2a',desc:'Bereken de coördinaten van de top.',maak:vTopStd},
-  {id:4,title:'Nulpuntvorm a(x − d)(x − e)',ex:'nulpunten d en e, top in het midden',desc:'Bereken de snijpunten met de x-as en de top.',maak:vNulvorm},
-  {id:5,title:'Topvorm a(x − p)² + q',ex:'top (p, q)',desc:'Lees de top af, schets de grafiek en bereken het snijpunt met de y-as.',maak:vTopvorm},
-  {id:6,title:'Formule opstellen met nulpunten',ex:'y = a(x − d)(x − e), dan a',desc:'Lees de nulpunten af en bereken a met een punt.',maak:vOpstellenNul},
-  {id:7,title:'Formule opstellen met de top',ex:'y = a(x − p)² + q, dan a',desc:'Een verschoven parabool: lees de top af en bereken a.',maak:vOpstellenTop},
-  {id:8,title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vVorm,vTopStd,vNulvorm,vTopvorm,vOpstellenNul,vOpstellenTop])()},
+  {id:3,niv:['havo','vwo'],title:'Top van ax² + bx + c',ex:'x-top = −b : 2a',desc:'Bereken de coördinaten van de top.',maak:vTopStd},
+  {id:4,niv:['havo','vwo'],title:'Nulpuntvorm a(x − d)(x − e)',ex:'nulpunten d en e, top in het midden',desc:'Bereken de snijpunten met de x-as en de top.',maak:vNulvorm},
+  {id:5,niv:['havo','vwo'],title:'Topvorm a(x − p)² + q',ex:'top (p, q)',desc:'Lees de top af, schets de grafiek en bereken het snijpunt met de y-as.',maak:vTopvorm},
+  {id:6,niv:['havo','vwo'],title:'Formule opstellen met nulpunten',ex:'y = a(x − d)(x − e), dan a',desc:'Lees de nulpunten af en bereken a met een punt.',maak:vOpstellenNul},
+  {id:7,niv:['havo','vwo'],title:'Formule opstellen met de top',ex:'y = a(x − p)² + q, dan a',desc:'Een verschoven parabool: lees de top af en bereken a.',maak:vOpstellenTop},
+  {id:8,niv:['havo','vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vVorm,vTopStd,vNulvorm,vTopvorm,vOpstellenNul,vOpstellenTop])()},
+  {id:9,niv:['vwo'],title:'Werken met een parameter',ex:'top op x = 2: −p : 2 = 2',desc:'Een formule met een onbekend getal p. Bereken p zo dat de grafiek past.',maak:vParameter},
+  {id:11,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Functiewaarden, tabel en top, dal of berg door elkaar.',maak:()=>kies([vFunctiewaarde,vTabel,vVorm])()},
 ];
 const startBeeld=()=>grafiek({v:VAST,titel:'f(x) = x² − 2x − 3',f:[{f:t=>t*t-2*t-3}],symas:1,punten:[{x:1,y:-4,t:'top (1, −4)',cls:'top'}]});
 /* ---------- Vrij proberen ---------- */
@@ -263,7 +331,7 @@ const WALKS=[
     {t:'Bereken a',p:'Vul A(0, −6) in: −6 = a · (0 + 1) · (0 − 3) = −3a. Dus <b>a = 2</b>. De formule is <b>y = 2(x + 1)(x − 3)</b>.',sc:()=>grafiek({v:venster([[-1,0],[3,0],[0,-8]]),titel:'y = 2(x + 1)(x − 3)',f:[{f:t=>2*(t+1)*(t-3)}],punten:[{x:-1,y:0,t:'(−1, 0)',plaats:'onder'},{x:3,y:0,t:'(3, 0)',plaats:'onder'},{x:0,y:-6,t:'A(0, −6)'}]})},
     {t:'Met de top',p:'Top (2, 1) en punt B(4, 9). Begin met <b>y = a(x − 2)² + 1</b>. Vul B in: 9 = a · 2² + 1, dus 8 = 4a en <b>a = 2</b>. De formule is <b>y = 2(x − 2)² + 1</b>.',sc:()=>grafiek({v:venster([[2,1],[4,9],[0,9]]),titel:'y = 2(x − 2)² + 1',f:[{f:t=>2*(t-2)**2+1}],symas:2,punten:[{x:2,y:1,t:'top (2, 1)',cls:'top'},{x:4,y:9,t:'B(4, 9)'}]})}]},
 ];
-const LAB={id:'parabolenlab',titel:'Parabolenlab',LEVELS,startBeeld,startCap:'Parabolen',WALKS,renderVrij,
+const LAB={id:'parabolenlab',titel:'Parabolenlab',LEVELS,NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',startBeeld,startCap:'Parabolen',WALKS,renderVrij,
   leerpadNoot:'Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een kwadratische functie?','Een kwadratische functie heeft een x² als hoogste macht, bijvoorbeeld f(x) = 2x² − 3x + 1. De grafiek is altijd een parabool.'],
   doelen:["Je kunt functiewaarden berekenen bij kwadratische functies.", "Je kunt aan de formule zien of de grafiek een dal- of een bergparabool is, en waar hij de y-as snijdt.", "Je kunt de coördinaten van de top van f(x) = ax² + bx + c berekenen.", "Je kunt bij f(x) = a(x − d)(x − e) de snijpunten met de x-as en de top berekenen.", "Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.", "Je kunt formules van de vorm y = a(x − d)(x − e) en y = a(x − p)² + q opstellen."],
