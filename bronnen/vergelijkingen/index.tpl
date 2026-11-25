@@ -15,7 +15,7 @@
     <div class="niv" id="niv" role="group" aria-label="Niveau">
       <button type="button" data-l="k" aria-pressed="false"><b>vmbo kader/TL</b><span>kader en theoretische leerweg</span></button>
       <button type="button" data-l="t" aria-pressed="false"><b>TL</b><span>theoretische leerweg</span></button>
-      <button type="button" data-l="h" aria-pressed="false"><b>havo</b><span>havo-klas</span></button>
+      <button type="button" data-l="h" aria-pressed="false"><b>havo/vwo</b><span>havo- of vwo-klas</span></button>
     </div>
     <p class="muted" id="nivMsg" aria-live="polite"></p>
   </section>
@@ -25,7 +25,7 @@
 </div>
 <script>
 var PAGES=/*META*/;
-var PKEY='vergelijkingen-voortgang', LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo'};
+var PKEY='vergelijkingen-voortgang', LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo/vwo'};
 function loadP(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}}
 function getL(){try{return localStorage.getItem(LKEY)}catch(e){return null}}
 var L=getL();

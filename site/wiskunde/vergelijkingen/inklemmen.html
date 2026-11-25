@@ -404,7 +404,7 @@ function it(v){return '<i>'+v+'</i>'}
 function N(n){return fmt(Q(n))}
 
 /* ---------- niveau ---------- */
-var LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo'};
+var LKEY='vergelijkingen-niveau', LNAME={k:'vmbo kader/TL',t:'TL',h:'havo/vwo'};
 function LV(){try{var v=localStorage.getItem(LKEY);return v==='k'||v==='t'||v==='h'?v:'t'}catch(e){return 't'}}
 function LVset(){try{return !!localStorage.getItem(LKEY)}catch(e){return false}}
 function onLv(lv){return !lv||lv.indexOf(LV())>=0}
