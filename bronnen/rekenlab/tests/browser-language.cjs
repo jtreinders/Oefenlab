@@ -7,7 +7,7 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8102';
-let server,browser;
+let server,browser,arithmetic;
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
@@ -66,6 +66,14 @@ async function main(){
   await require('./browser-4s.cjs')({browser,base,engine:engine.name()});
   await require('../integratie4t/browser.cjs')({browser,base,engine:engine.name()});
   await browser.close();browser=null;
+  if(engine===chromium){
+   // De rekenmatrix kan beginnen zodra de Chromium-leerlingroutes en
+   // minstens één verhoudingsmatrix klaar zijn. De WebKit-leerlingroutes
+   // gebruiken eigen browsercontexten op dezelfde testserver.
+   arithmetic=Promise.race(ratioRuns)
+    .then(()=>require('./browser-arithmetic.cjs')({base,part:'vervolg'}))
+    .then(()=>null,error=>error);
+  }
  }
  console.log(`PASS ${count} invoerproeven: Chromium en WebKit op 375/390/430/1280 px, labels, Tab/Enter, touch, nulrest, decimale rest, verbeteren, bewijs, geen overloop of netwerk-/consolefouten.`);
 }
@@ -80,14 +88,12 @@ function runMatrix(name,port){
 const ratioRuns=[runMatrix('browser-ratios.cjs',8103),runMatrix('browser-ratios4b.cjs',8104)];
 const ratioMatrices=Promise.all(ratioRuns).then(results=>results.filter(Boolean));
 main().then(async()=>{
- // Start de twee rekenbrowsers zodra de invoerproef en minstens
- // één verhoudingsmatrix klaar zijn. Er blijven maximaal drie browsers actief.
- await Promise.race(ratioRuns);
- await require('./browser-arithmetic.cjs')({base,part:'vervolg'});
- const errors=await ratioMatrices;
- if(errors.length)throw new AggregateError(errors,'Verhoudingsmatrices mislukt');
+ const [errors,arithmeticError]=await Promise.all([ratioMatrices,arithmetic]);
+ if(arithmeticError)errors.push(arithmeticError);
+ if(errors.length)throw new AggregateError(errors,'Verhoudings- en rekenmatrices mislukt');
 }).catch(error=>{console.error(error);process.exitCode=1;}).finally(async()=>{
  await browser?.close();
+ await arithmetic;
  server?.kill();
  await ratioMatrices;
 });
