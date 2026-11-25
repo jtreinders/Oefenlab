@@ -19,10 +19,9 @@ ingestelde schaal aan. G2 kent zelfstandige inhoudssignalen toe. G3 vraagt
 nieuwe uitgifte binnen de herhaling. De resultaatvorm blijft 1.0.
 
 Het [ijkpunt 2.17.0](../historie/v217-baseline.json) legt 66.880
-vraagmodellen en beoordelingen en 94 hervatbare sessies vast. De kandidaat
-gaat naar de aparte GitHub-vrijgave zodra 4S is gemerged en de bronbranches
-zijn opgenomen. De volledige regressie op de definitieve commit bepaalt
-de technische status.
+vraagmodellen met beoordelingen en 94 hervatbare sessies vast. Het ijkpunt
+is opnieuw vastgelegd vanaf de gemergde 4S-versie. De volledige regressie op
+de definitieve integratiecommit bepaalt de technische status.
 
 De volgende acht prioriteiten staan in [#703](https://github.com/jtreinders/Oefenlab/issues/703).
 Het open docentenbewijs voor `rk.m.001` staat in [#584](https://github.com/jtreinders/Oefenlab/issues/584).
