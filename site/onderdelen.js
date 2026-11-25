@@ -303,6 +303,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/parabolenlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Verbandenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
+    plaatje: "img/verbandenlab.jpg",
+    bestand: "wiskunde/verbandenlab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Gelijkvormigheidslab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
