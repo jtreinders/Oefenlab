@@ -89,6 +89,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: main ophalen (een test vergelijkt met origin/main)
+        run: git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
       - name: Contracttests van de presentaties
         run: for t in bronnen/presentatielab/tests/*.cjs; do node "$t"; done
   vergelijkingen:
