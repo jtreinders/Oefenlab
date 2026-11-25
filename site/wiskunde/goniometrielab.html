@@ -76,7 +76,7 @@
     <p>Dit lab hoort bij goniometrie in de onderbouw (havo/vwo leerjaar 3): hellingen, tangens, sinus en cosinus in rechthoekige driehoeken. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Afronden: hoeken en lengtes op één decimaal; een antwoord telt goed tot 0,06 naast de exacte waarde, zodat tussentijds afronden niet fout rekent. Bij een antwoord dat past bij een rekenmachine in radialen krijgt de leerling de vraag of de rekenmachine op graden (D) staat. Knopstappen staan in de <a href="rekenmachine.html">Rekenmachinehelpdesk</a>.</p>
     <p>De rollen van de zijden wisselen: soms gaat het om hoek A, soms om hoek B, en de driehoek staat gedraaid. Goniometrie in de ruimte (hoeken in een balk) staat in het onderdeel <i>In de ruimte</i>. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
-<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alle onderdelen behalve de havo/vwo-mix, met een eigen <i>Alles door elkaar</i>. Goniometrie in de ruimte hoort ook bij 4 TL. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -515,9 +515,9 @@ const LEVELS=[
   {id:4,title:'Zijde met sinus of cosinus',ex:'sin = o / s · cos = a / s',desc:'Kies sinus of cosinus en bereken een zijde.',maak:vSinCos},
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
-  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
+  {id:8,title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
   {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
-  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus en hoeken door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
+  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus, hoeken en de ruimte door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
 const startBeeld=()=>beeldDh(VB_DH,['overstaand','aanliggend','schuin'],'hoek A');
