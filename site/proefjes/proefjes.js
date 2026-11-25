@@ -635,7 +635,675 @@
           '<path class="rk" d="M130 90 q-10 -30 10 -50 q10 25 -10 50z"/><path class="rk" d="M190 90 q-6 -30 14 -50 q6 25 -14 50z"/>' + tekst(160, 232, 'rook en vlam, na een tijdje'))
       },
       alt: { voor: 'Een bergje paars poeder op een tegel; er wordt glycerol in gedruppeld.', na: 'Uit het bergje komen rook en een vlam.' }
+    },
+    /* ===================================================== set 2: 18 */
+    {
+      id: 'kaarsen-hoog-laag', titel: 'Welke kaars dooft eerst?',
+      kort: 'Drie kaarsen van verschillende hoogte onder één grote bak. Ze gaan niet tegelijk uit.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'begeleiding', tijd: '10 minuten',
+      nodig: ['drie kaarsjes van verschillende hoogte (of verjaardagskaarsjes op klei)', 'een grote doorzichtige bak of vaas om eroverheen te zetten', 'een onbrandbare ondergrond', 'lucifers of een aansteker'],
+      stappen: [
+        'Zet de kaarsjes naast elkaar: laag, middel en hoog.',
+        'Steek ze alle drie aan.',
+        'Zet de bak er rustig ondersteboven overheen.',
+        'Kijk welke kaars als eerste uitgaat.'
+      ],
+      voorspel: {
+        vraag: 'Welke kaars gaat als eerste uit?',
+        opties: [
+          { t: 'De laagste kaars.', fb: 'Dat lijkt logisch, want koolstofdioxide is zwaarder dan lucht. Maar het gas uit een vlam is heet.' },
+          { t: 'De hoogste kaars.', goed: true, fb: 'Klopt. De hete verbrandingsgassen stijgen en verzamelen zich bovenin.' },
+          { t: 'Ze gaan alle drie tegelijk uit.', fb: 'Kijk goed: er zit een paar seconden tussen.' }
+        ]
+      },
+      zie: 'De hoogste kaars gaat het eerst uit, daarna de middelste en als laatste de laagste.',
+      waarom: 'Een vlam maakt hete gassen: koolstofdioxide en waterdamp. Hete gassen zijn minder dicht dan de lucht eromheen en stijgen op. Ze verzamelen zich bovenin de bak. Daar is als eerste te weinig zuurstof. Die laag zonder zuurstof wordt steeds dikker en zakt naar beneden. Zo gaan de kaarsen van hoog naar laag uit.',
+      dieper: 'Koolstofdioxide van kamertemperatuur is wél zwaarder dan lucht (dichtheid ongeveer 1,8 tegen 1,2 g/L). Maar het gas uit een vlam is honderden graden heet en daardoor veel minder dicht. Na lange tijd afkoelen kan de laag zich weer anders verdelen.',
+      misvatting: 'Vaak hoor je: "CO₂ is zwaarder dan lucht, dus de laagste kaars dooft eerst." Dat geldt voor koud CO₂. Bij een vlam is het gas heet en stijgt het eerst op.',
+      probeer: ['Gebruik een hogere of lagere bak. Verandert de tijd tussen de kaarsen?', 'Waarom is het bij brand slim om laag bij de grond te blijven?'],
+      veilig: ['Alleen met een volwassene erbij of op school.', 'Zet de kaarsen op een onbrandbare plaat.', 'De bak wordt bovenin warm.'],
+      past: [['Verbrandingslab', '../scheikunde/verbranding/'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      docent: 'Sterke koppeling met brandveiligheid: rook en hete gassen vullen een ruimte van boven naar beneden. Laat leerlingen eerst beredeneren met "CO₂ is zwaarder" en daarna de uitkomst verklaren.',
+      tek: {
+        voor: S(tafel + '<rect class="bk" x="70" y="200" width="180" height="12"/>' + '<rect class="ka" x="95" y="176" width="14" height="24"/><rect class="ka" x="153" y="146" width="14" height="54"/><rect class="ka" x="211" y="116" width="14" height="84"/>' +
+          vlam(102, 174) + vlam(160, 144) + vlam(218, 114) + glasOm(70, 40, 180, 160) + tekst(160, 28, 'bak over drie kaarsen')),
+        na: S(tafel + '<rect class="bk" x="70" y="200" width="180" height="12"/>' + '<rect class="gz" x="73" y="43" width="174" height="80"/>' + '<rect class="ka" x="95" y="176" width="14" height="24"/><rect class="ka" x="153" y="146" width="14" height="54"/><rect class="ka" x="211" y="116" width="14" height="84"/>' +
+          vlam(102, 174) + vlam(160, 144) + '<path class="rk" d="M218 112 q-6 -12 2 -22 q6 10 -2 22z"/>' + glasOm(70, 40, 180, 160) + pijl(280, 70, 280, 120) + tekst(160, 28, 'hete gassen bovenin: hoogste dooft'))
+      },
+      alt: { voor: 'Drie brandende kaarsen van verschillende hoogte onder een omgekeerde bak.', na: 'Bovenin de bak hangt een laag gas. De hoogste kaars is uit, de andere branden nog.' }
+    },
+    /* ===================================================== 19 */
+    {
+      id: 'glas-water-ondersteboven', titel: 'Glas water ondersteboven',
+      kort: 'Leg een kaartje op een vol glas water en draai het om. Het water blijft erin.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'thuis', tijd: '5 minuten',
+      nodig: ['een glas', 'water', 'een stevig kaartje of een stukje karton (groter dan de opening)', 'een gootsteen of bak'],
+      stappen: [
+        'Werk boven de gootsteen.',
+        'Vul het glas tot de rand met water.',
+        'Leg het kaartje plat op het glas. Zorg dat er geen lucht onder zit.',
+        'Houd het kaartje met je hand vast en draai het glas snel om.',
+        'Haal je hand voorzichtig onder het kaartje weg.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als je je hand weghaalt?',
+        opties: [
+          { t: 'Het kaartje valt en het water stroomt eruit.', fb: 'Dat verwacht je, want het water is zwaar. Maar er duwt iets tegen het kaartje.' },
+          { t: 'Het kaartje blijft hangen en het water blijft in het glas.', goed: true, fb: 'Klopt. De lucht duwt van onderen tegen het kaartje.' },
+          { t: 'Het water lekt langzaam langs de randen weg.', fb: 'Er komen hooguit een paar druppels. Het glas blijft vol.' }
+        ]
+      },
+      zie: 'Het kaartje blijft onder het glas hangen. Het water blijft erin, ook als je het glas een beetje beweegt.',
+      waarom: 'De lucht om ons heen drukt overal tegenaan, ook van onderen tegen het kaartje. Dat heet luchtdruk. Het water in het glas drukt maar een klein beetje naar beneden. De luchtdruk van onderen is veel groter. Om eruit te vallen, moet er lucht in het glas komen. Het natte kaartje sluit de rand af, dus dat lukt niet.',
+      dieper: 'De luchtdruk is ongeveer 1000 hPa: dat is evenveel als een waterkolom van 10 meter. Een glas van 15 cm is daarbij niets. Wel moet het water samenhangen en mag er geen lucht in: het water aan de rand (oppervlaktespanning) en het natte karton sluiten het af.',
+      misvatting: 'Vaak hoor je: "Het kaartje wordt vastgezogen." Er is geen zuigkracht. De lucht buiten duwt het kaartje omhoog.',
+      probeer: ['Vul het glas maar half. Werkt het dan ook? Waarom (niet)?', 'Prik een gaatje in de bodem van een plastic beker. Wat gebeurt er dan?', 'Probeer een stukje vliegengaas in plaats van karton.'],
+      veilig: ['Gebruik liever een plastic beker als het glas kan vallen.'],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      docent: 'In het filmpje wordt een fles met een papiertje gebruikt; een glas met karton lukt beter. Mooie start voor luchtdruk (hPa) en de vergelijking met 10 meter water.',
+      tek: {
+        voor: S(tafel + glas(125, 90, 70, 122, 0.97) + '<rect class="kt" x="112" y="84" width="96" height="6"/>' + tekst(160, 60, 'vol glas, kaartje erop')),
+        na: S(tafel + '<g transform="translate(0 -20)"><path class="w" d="M128 80 H192 L189 196 H131z"/><path class="l" d="M125 202 L128 80 H192 L195 202"/><rect class="kt" x="112" y="202" width="96" height="6"/></g>' +
+          pijl(140, 228, 140, 196) + pijl(180, 228, 180, 196) + tekst(255, 210, 'luchtdruk') + tekst(160, 40, 'ondersteboven: water blijft erin'))
+      },
+      alt: { voor: 'Een vol glas water met een kaartje erop.', na: 'Het glas staat ondersteboven. Het kaartje blijft hangen; pijlen tonen de luchtdruk van onderen.' }
+    },
+    /* ===================================================== 20 */
+    {
+      id: 'pingpongbal-zinkt', titel: 'Een pingpongbal die niet drijft',
+      kort: 'Een pingpongbal blijft onder water liggen. Pas als er water onder komt, schiet hij omhoog.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'thuis', tijd: '10 minuten',
+      nodig: ['een plastic fles', 'een schaar (laat een volwassene knippen)', 'een pingpongbal', 'een glas waar de hals van de fles in past', 'een kan water'],
+      stappen: [
+        'Knip de bodem van de fles af en haal de dop eraf.',
+        'Zet de fles ondersteboven met de hals in het lege glas.',
+        'Leg de pingpongbal in de hals.',
+        'Giet water in de fles. Er lekt water langs de bal het glas in.',
+        'Kijk wat de bal doet als het glas zich vult tot het de hals raakt.'
+      ],
+      voorspel: {
+        vraag: 'Wat doet de bal als je water in de fles giet?',
+        opties: [
+          { t: 'Hij drijft meteen omhoog.', fb: 'Een pingpongbal drijft normaal. Maar hier zit er geen water onder de bal.' },
+          { t: 'Hij blijft in de hals liggen, tot er water onder komt.', goed: true, fb: 'Klopt. Zonder water eronder krijgt de bal geen duw omhoog.' },
+          { t: 'Hij wordt door de hals naar beneden gedrukt.', fb: 'De hals is te smal. De bal blijft erin liggen.' }
+        ]
+      },
+      zie: 'De bal blijft onder water in de hals liggen, terwijl er water langs lekt. Zodra het water in het glas de hals bereikt, schiet de bal omhoog en gaat drijven.',
+      waarom: 'Drijven komt door de opwaartse kracht. Die ontstaat doordat het water van onderen harder tegen een voorwerp duwt dan van boven. Hier zit onder de bal geen water, maar lucht in de hals. Het water duwt de bal alleen van boven naar beneden. Komt er water onder de bal, dan duwt dat water omhoog. Nu is er opwaartse kracht en gaat de bal drijven.',
+      dieper: 'Waterdruk neemt toe met de diepte. De opwaartse kracht is het verschil tussen de duw van onderen en van boven (wet van Archimedes). Zonder water onder het voorwerp valt die duw van onderen weg.',
+      misvatting: 'Vaak hoor je: "Een pingpongbal drijft altijd, omdat hij licht is." Licht zijn is niet genoeg. Er moet water onder zitten dat omhoog duwt.',
+      probeer: ['Houd een vinger onder de hals zodat er geen water uitlekt. Wat gebeurt er?', 'Probeer een kurk of een ander licht voorwerp.'],
+      veilig: ['Laat een volwassene de fles doorknippen; de rand kan scherp zijn.'],
+      past: [['Druk', '../natuurkunde/druk.html']],
+      docent: 'Sterke demonstratie bij opwaartse kracht als drukverschil (in plaats van "lichte dingen drijven"). Laat leerlingen de krachten op de bal tekenen voor en na.',
+      tek: {
+        voor: S(tafel + glas(125, 150, 70, 62) + '<path class="fl" d="M110 20 V90 Q110 110 150 125 V160 H170 V125 Q210 110 210 90 V20"/>' + '<path class="w" d="M113 30 V90 Q113 108 151 123 H169 Q207 108 207 90 V30z"/>' +
+          '<circle class="bal3" cx="160" cy="132" r="13"/>' + tekst(250, 60, 'water erin')),
+        na: S(tafel + glas(125, 150, 70, 62, 0.95) + '<path class="fl" d="M110 20 V90 Q110 110 150 125 V160 H170 V125 Q210 110 210 90 V20"/>' + '<path class="w" d="M113 50 V90 Q113 108 151 123 V160 H169 V123 Q207 108 207 90 V50z"/>' +
+          '<circle class="bal3" cx="160" cy="62" r="13"/>' + pijl(160, 115, 160, 82) + tekst(250, 60, 'schiet omhoog'))
+      },
+      alt: { voor: 'Een omgekeerde fles zonder bodem in een leeg glas, met een pingpongbal in de hals onder het water.', na: 'Het glas is vol, er zit water onder de bal en de bal drijft bovenin.' }
+    },
+    /* ===================================================== 21 */
+    {
+      id: 'laser-melk', titel: 'Een lichtstraal zichtbaar maken',
+      kort: 'Een laserstraal door water zie je bijna niet. Met een paar druppels melk wel.',
+      vak: 'natuurkunde', onderwerp: 'Licht', label: 'begeleiding', tijd: '5 minuten',
+      nodig: ['een hoog doorzichtig glas of vaas', 'water', 'melk', 'een laserpen van klasse 2', 'een donkere kamer'],
+      stappen: [
+        'Vul het glas met water en maak de kamer donker.',
+        'Schijn de laser van opzij door het water. Kijk van de zijkant.',
+        'Doe een paar druppels melk in het water en roer.',
+        'Schijn opnieuw. Doe daarna nog wat meer melk erbij.'
+      ],
+      voorspel: {
+        vraag: 'Wat zie je als er een beetje melk in het water zit?',
+        opties: [
+          { t: 'Niets, de melk houdt het licht tegen.', fb: 'Bij heel veel melk wordt het wel troebel. Bij een paar druppels gebeurt er iets anders.' },
+          { t: 'Een duidelijke lichtstraal dwars door het glas.', goed: true, fb: 'Klopt. Kleine deeltjes in de melk kaatsen een beetje licht opzij.' },
+          { t: 'Het water wordt rood of groen gekleurd.', fb: 'Het water krijgt geen kleur. Je ziet alleen waar het licht gaat.' }
+        ]
+      },
+      zie: 'In schoon water zie je bijna niets van de straal. Met een paar druppels melk zie je een felle lijn door het glas. Met veel melk gloeit het hele glas.',
+      waarom: 'Je ziet licht alleen als het in je oog komt. Een laserstraal gaat recht vooruit, dus van opzij zie je hem niet. Melk bevat heel kleine bolletjes vet en eiwit. Die zweven in het water en kaatsen een beetje licht alle kanten op. Een deel komt nu wel in je oog. Zo zie je de weg van de straal.',
+      dieper: 'Dit heet het Tyndall-effect: verstrooiing van licht aan kleine deeltjes in een colloïdaal mengsel. Hetzelfde zie je bij zonnestralen in mist of stof. Een echte oplossing (zoals suikerwater) geeft dit effect niet.',
+      misvatting: 'Vaak hoor je: "De melk maakt het licht sterker." Het licht wordt niet sterker. Het wordt opzij gekaatst, zodat jij het kunt zien.',
+      probeer: ['Vergelijk suikerwater, zout water en water met melk. Waar zie je de straal?', 'Blaas wat stof of damp in de lucht naast het glas. Zie je de straal dan ook in de lucht?'],
+      veilig: ['Alleen een laserpen van klasse 1 of 2 (maximaal 1 milliwatt).', 'Schijn nooit in ogen of naar een spiegel.'],
+      past: [['Stoffenlab (mengsels)', '../scheikunde/stoffenlab.html?onderdeel=zm'], ['Reflections (licht)', '../natuurkunde/reflections.html']],
+      docent: 'Goed bruikbaar bij lichtstralen tekenen (licht gaat rechtdoor) en bij mengsels: oplossing, suspensie, emulsie en colloïd.',
+      tek: {
+        voor: S(tafel + glas(100, 60, 120, 152, 0.85) + '<rect class="la" x="10" y="140" width="50" height="12" rx="3"/><line class="ls" x1="60" y1="146" x2="102" y2="146"/>' + tekst(160, 40, 'schoon water: straal bijna onzichtbaar')),
+        na: S(tafel + '<rect class="mk" x="103" y="83" width="114" height="126"/>' + glas(100, 60, 120, 152) + '<rect class="la" x="10" y="140" width="50" height="12" rx="3"/><line class="ls" x1="60" y1="146" x2="218" y2="146"/><line class="lsg" x1="102" y1="146" x2="218" y2="146"/>' + tekst(160, 40, 'met melk: de straal is te zien'))
+      },
+      alt: { voor: 'Een laserpen schijnt in een glas helder water; de straal is niet te zien.', na: 'Het water is licht troebel van melk; een felle lijn loopt door het glas.' }
+    },
+    /* ===================================================== 22 */
+    {
+      id: 'snoepjes-regenboog', titel: 'Regenboog van snoepjes',
+      kort: 'Leg gekleurde snoepjes in een kring en giet er water bij. De kleuren stromen naar het midden zonder te mengen.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '5 minuten',
+      nodig: ['een wit bord', 'gekleurde snoepjes met een suikerlaagje (zoals Skittles of M&M’s)', 'warm water uit de kraan'],
+      stappen: [
+        'Leg de snoepjes in een kring op de rand van het bord. Wissel de kleuren af.',
+        'Giet voorzichtig warm water in het midden, tot de snoepjes half onder staan.',
+        'Raak het bord niet meer aan. Kijk een paar minuten.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als de kleuren elkaar tegenkomen?',
+        opties: [
+          { t: 'Ze mengen meteen tot één bruine kleur.', fb: 'Na lange tijd of als je roert wel. Maar eerst blijven de grenzen scherp.' },
+          { t: 'Ze blijven een tijd naast elkaar liggen, met scherpe grenzen.', goed: true, fb: 'Klopt. Zonder roeren gaat mengen heel langzaam.' },
+          { t: 'De kleuren duwen elkaar weg, als magneten.', fb: 'Er werken geen afstotende krachten tussen de kleuren.' }
+        ]
+      },
+      zie: 'Van elk snoepje stroomt een kleur naar het midden. De kleurvlakken raken elkaar maar mengen een hele tijd niet. Het lijkt een regenboogwiel.',
+      waarom: 'Het suikerlaagje met kleurstof lost op in het warme water. Rond elk snoepje ontstaat zoet, gekleurd water. Dat stroomt langzaam naar het midden, waar nog geen suiker in zit. Overal stroomt ongeveer evenveel suikerwater. Waar twee kleuren elkaar raken, is het water aan beide kanten even zoet. Mengen gebeurt dan alleen door diffusie: het langzame bewegen van deeltjes. Zonder roeren duurt dat lang.',
+      dieper: 'Diffusie gaat in vloeistoffen veel langzamer dan in gassen. Warm water versnelt het oplossen. Stromingen door dichtheidsverschil (zoet water is dichter) spelen ook mee. Na een half uur zijn de grenzen vervaagd.',
+      misvatting: 'Vaak hoor je: "De kleuren stoten elkaar af." Er is geen afstoting. Mengen gaat zonder roeren gewoon heel langzaam.',
+      probeer: ['Gebruik koud en warm water. Waar gaat het sneller?', 'Doe er zout water in plaats van gewoon water. Wat verandert er?', 'Leg één snoepje in het midden. Wat gebeurt er nu?'],
+      veilig: ['Gebruik geen kokend water.'],
+      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      docent: 'Mooi bij oplossen, diffusie en het deeltjesmodel. Laat leerlingen een fotoserie maken en de tijd meten bij verschillende watertemperaturen.',
+      tek: {
+        voor: S('<ellipse class="bord" cx="160" cy="125" rx="130" ry="95"/><ellipse class="l dun" cx="160" cy="125" rx="100" ry="70"/>' +
+          '<circle class="s1" cx="160" cy="62" r="8"/><circle class="s2" cx="245" cy="105" r="8"/><circle class="s3" cx="220" cy="180" r="8"/><circle class="s4" cx="100" cy="180" r="8"/><circle class="s5" cx="75" cy="105" r="8"/>' + tekst(160, 128, 'warm water erbij')),
+        na: S('<ellipse class="bord" cx="160" cy="125" rx="130" ry="95"/><rect class="w" x="40" y="70" width="0" height="0"/>' +
+          '<path class="s1 v" d="M160 125 L120 62 Q160 40 200 62z"/><path class="s2 v" d="M160 125 L200 62 Q255 80 250 140z"/><path class="s3 v" d="M160 125 L250 140 Q240 195 175 200z"/><path class="s4 v" d="M160 125 L175 200 Q90 205 70 145z"/><path class="s5 v" d="M160 125 L70 145 Q70 80 120 62z"/>' +
+          '<circle class="s1" cx="160" cy="62" r="8"/><circle class="s2" cx="245" cy="105" r="8"/><circle class="s3" cx="220" cy="180" r="8"/><circle class="s4" cx="100" cy="180" r="8"/><circle class="s5" cx="75" cy="105" r="8"/>')
+      },
+      alt: { voor: 'Vijf gekleurde snoepjes in een kring op een wit bord.', na: 'Vanuit elk snoepje loopt een kleurvlak naar het midden; de vlakken hebben scherpe grenzen.' }
+    },
+    /* ===================================================== 23 */
+    {
+      id: 'lavalamp', titel: 'Zelfgemaakte lavalamp',
+      kort: 'Olie, gekleurd water en een bruistablet: gekleurde bellen gaan op en neer.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '10 minuten',
+      nodig: ['een hoog glas of een fles', 'water met een paar druppels kleurstof', 'zonnebloemolie', 'een bruistablet (bijvoorbeeld vitamine C)'],
+      stappen: [
+        'Doe een laagje gekleurd water in het glas, ongeveer een kwart.',
+        'Giet er langzaam olie bij tot het glas bijna vol is. Wacht tot de lagen stil liggen.',
+        'Breek een stukje van de bruistablet en laat het in het glas vallen.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als het tablet in het water komt?',
+        opties: [
+          { t: 'Het water en de olie mengen tot één kleur.', fb: 'Olie en water mengen niet, ook niet als het bruist.' },
+          { t: 'Gekleurde bolletjes water gaan omhoog en zakken weer.', goed: true, fb: 'Klopt. Gasbelletjes nemen water mee naar boven.' },
+          { t: 'De olie gaat bruisen en loopt over.', fb: 'Het tablet reageert alleen met water, niet met olie.' }
+        ]
+      },
+      zie: 'Het tablet zakt door de olie en begint in het water te bruisen. Gekleurde bolletjes water stijgen op door de olie, laten bovenin hun gasbel los en zakken weer naar beneden.',
+      waarom: 'Olie en water mengen niet. Water is zwaarder (dichter) en ligt onderop. Het bruistablet reageert met water en maakt koolstofdioxide: gasbelletjes. Een belletje neemt een klodder water mee omhoog door de olie. Bovenin ontsnapt het gas. De klodder water is dan weer zwaarder dan olie en zakt terug.',
+      dieper: 'Watermoleculen zijn polair, oliemoleculen apolair. Daarom mengen ze niet. In het tablet zitten een zuur (zoals citroenzuur) en natriumwaterstofcarbonaat. Opgelost in water reageren ze: H⁺ + HCO₃⁻ → H₂O + CO₂.',
+      misvatting: 'Vaak hoor je: "De olie gaat koken." Er is niets heet. Het bruisen komt van koolstofdioxide uit het tablet.',
+      probeer: ['Gebruik een heel tablet en een half tablet. Wat verandert er?', 'Schijn met een zaklamp van onderen door het glas.', 'Doe er een beetje zout in plaats van een tablet. Gebeurt er ook iets?'],
+      veilig: ['Doe geen dop op de fles: het gas moet weg kunnen.', 'Gooi de olie bij het restafval, niet door de gootsteen.'],
+      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zuren en basen', '../scheikunde/zuren-basen/']],
+      docent: 'Combineert dichtheid, mengbaarheid (polair/apolair) en een gasvormende reactie. Leerlingen kunnen het gas aantonen met kalkwater (bovenbouw).',
+      tek: {
+        voor: S(tafel + '<rect class="ol" x="113" y="70" width="94" height="96"/><rect class="gw" x="113" y="166" width="94" height="43"/>' + glas(110, 50, 100, 162) + '<rect class="tb" x="150" y="20" width="20" height="8" rx="2"/>' + pijl(160, 32, 160, 60) + tekst(250, 110, 'olie') + tekst(250, 190, 'water')),
+        na: S(tafel + '<rect class="ol" x="113" y="70" width="94" height="96"/><rect class="gw" x="113" y="166" width="94" height="43"/>' + glas(110, 50, 100, 162) +
+          '<circle class="gw" cx="140" cy="140" r="9"/><circle class="gw" cx="175" cy="110" r="11"/><circle class="gw" cx="150" cy="85" r="7"/><circle class="bel" cx="140" cy="131" r="3"/><circle class="bel" cx="175" cy="99" r="3"/>' +
+          pijl(230, 160, 230, 90) + pijl(250, 90, 250, 160) + tekst(160, 36, 'bolletjes op en neer'))
+      },
+      alt: { voor: 'Een glas met onderin gekleurd water en daarboven olie. Er valt een tablet in.', na: 'Gekleurde bolletjes water stijgen door de olie en zakken weer.' }
+    },
+    /* ===================================================== 24 */
+    {
+      id: 'peper-zeep', titel: 'Peper die vlucht voor zeep',
+      kort: 'Strooi peper op water en raak het aan met een vinger met zeep. De peper schiet naar de rand.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '5 minuten',
+      nodig: ['een bord met een opstaande rand', 'water', 'gemalen zwarte peper', 'afwasmiddel'],
+      stappen: [
+        'Giet een laagje water in het bord.',
+        'Strooi er peper op, zodat het oppervlak bedekt is.',
+        'Raak het water in het midden aan met een droge, schone vinger. Kijk.',
+        'Doe een druppel afwasmiddel op je vinger en raak het water weer aan.'
+      ],
+      voorspel: {
+        vraag: 'Wat doet de peper als je vinger met zeep het water raakt?',
+        opties: [
+          { t: 'De peper zakt naar de bodem.', fb: 'Na een tijdje zakt een deel wel. Maar eerst gebeurt er iets snels.' },
+          { t: 'De peper schiet in een flits naar de rand.', goed: true, fb: 'Klopt. De zeep verandert de ‘huid’ van het water.' },
+          { t: 'Er gebeurt niets, net als met een schone vinger.', fb: 'Met een schone vinger gebeurt er bijna niets. Met zeep wel.' }
+        ]
+      },
+      zie: 'Met een schone vinger gebeurt er bijna niets. Met zeep op je vinger schiet de peper razendsnel weg naar de rand van het bord.',
+      waarom: 'Het wateroppervlak werkt als een strak gespannen vel: dat heet oppervlaktespanning. De peper ligt op dat vel. Zeep maakt het vel op de plek van je vinger veel minder strak. Het water verderop is nog wel strak gespannen en trekt het oppervlak naar zich toe. De peper drijft mee naar de rand.',
+      dieper: 'Watermoleculen trekken elkaar sterk aan. Aan het oppervlak missen ze buren erboven; daardoor ontstaat spanning. Zeepmoleculen hebben een waterminnende kop en een waterafstotende staart. Ze gaan aan het oppervlak zitten en verlagen de spanning. Het verschil in spanning trekt het oppervlak weg (Marangoni-effect).',
+      misvatting: 'Vaak hoor je: "Zeep jaagt de bacteriën weg, net als de peper." Peper is geen bacterie en zeep duwt niets weg. Handen wassen werkt anders: zeep maakt vet en vuil los, en met afspoelen gaat het weg.',
+      probeer: ['Werkt het een tweede keer in hetzelfde water? Waarom (niet)?', 'Probeer het met kaneel, glitters of talkpoeder.', 'Wat gebeurt er met een druppel olie in plaats van zeep?'],
+      veilig: ['Wrijf geen peper of zeep in je ogen. Was je handen na afloop.'],
+      past: [['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/'], ['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      docent: 'Werkt maar één keer per bord water: daarna zit er overal zeep. Goede opstap naar de bouw van zeepmoleculen (kop en staart) en micellen.',
+      tek: {
+        voor: S('<ellipse class="bord" cx="160" cy="130" rx="135" ry="70"/><ellipse class="w" cx="160" cy="130" rx="110" ry="54"/>' + '<g class="pe">' + Array.from({ length: 70 }, (_, i) => { const a = i * 2.4, r = 6 + (i % 10) * 9.5; return `<circle cx="${(160 + Math.cos(a) * r).toFixed(0)}" cy="${(130 + Math.sin(a) * r * 0.48).toFixed(0)}" r="1.8"/>`; }).join('') + '</g>' +
+          '<path class="hu" d="M180 30 q-10 50 -20 85 q8 6 14 0 q10 -40 22 -80z"/>' + tekst(250, 40, 'vinger met zeep')),
+        na: S('<ellipse class="bord" cx="160" cy="130" rx="135" ry="70"/><ellipse class="w" cx="160" cy="130" rx="110" ry="54"/>' + '<g class="pe">' + Array.from({ length: 70 }, (_, i) => { const a = i * Math.PI * 2 / 70; const r = 98 + (i % 3) * 4; return `<circle cx="${(160 + Math.cos(a) * r).toFixed(0)}" cy="${(130 + Math.sin(a) * r * 0.5).toFixed(0)}" r="1.8"/>`; }).join('') + '</g>' +
+          '<path class="hu" d="M180 30 q-10 50 -20 85 q8 6 14 0 q10 -40 22 -80z"/>' + pijl(150, 130, 100, 130) + pijl(170, 135, 220, 135) + tekst(160, 222, 'peper naar de rand'))
+      },
+      alt: { voor: 'Een bord water vol peperkorreltjes; een vinger met zeep komt eraan.', na: 'De peper ligt in een ring langs de rand; het midden is leeg.' }
+    },
+    /* ===================================================== 25 */
+    {
+      id: 'olifantentandpasta', titel: 'Olifantentandpasta',
+      kort: 'Waterstofperoxide, afwasmiddel en gist: een enorme slang schuim spuit uit de fles.',
+      vak: 'scheikunde', onderwerp: 'Reacties', label: 'begeleiding', tijd: '15 minuten',
+      nodig: ['waterstofperoxide 3% (drogist of apotheek), ongeveer 100 mL', 'een flinke scheut afwasmiddel', 'kleurstof (mag weg)', 'een zakje droge gist en een half kopje warm water', 'een fles of erlenmeyer met smalle hals', 'een grote bak of dienblad', 'veiligheidsbril en handschoenen'],
+      stappen: [
+        'Zet de fles in de bak. Zet je veiligheidsbril op.',
+        'Doe het waterstofperoxide, het afwasmiddel en eventueel kleurstof in de fles. Zwenk voorzichtig.',
+        'Los de gist op in het warme water en roer een halve minuut.',
+        'Giet het gistmengsel in één keer in de fles en stap achteruit.'
+      ],
+      voorspel: {
+        vraag: 'Wat doet de gist in deze proef?',
+        opties: [
+          { t: 'De gist is de stof die zelf verandert in schuim.', fb: 'Het schuim komt niet uit de gist. De gist blijft zelf bijna gelijk.' },
+          { t: 'De gist laat het waterstofperoxide heel snel uiteenvallen.', goed: true, fb: 'Klopt. De gist werkt als katalysator.' },
+          { t: 'De gist maakt het mengsel heet tot het kookt.', fb: 'Het schuim wordt wel lauw, maar het kookt niet.' }
+        ]
+      },
+      zie: 'Binnen een paar seconden spuit een dikke slang schuim uit de fles. Het schuim voelt een beetje warm aan.',
+      waarom: 'Waterstofperoxide valt vanzelf heel langzaam uiteen in water en zuurstof. In gist zit een enzym, katalase, dat dit enorm versnelt. Zo’n stof die een reactie sneller maakt zonder zelf op te raken, heet een katalysator. Er ontstaat in korte tijd veel zuurstofgas. Het afwasmiddel vangt dat gas in duizenden belletjes: schuim.',
+      dieper: 'Reactie: 2 H₂O₂ → 2 H₂O + O₂. De reactie is exotherm: er komt warmte vrij. Katalase komt ook in je lever en in aardappel voor; het ruimt waterstofperoxide op dat in je cellen ontstaat. Met kaliumjodide als katalysator en geconcentreerder peroxide gaat het veel heftiger: dat is alleen een docentdemo.',
+      misvatting: 'Vaak hoor je: "Het schuim is helemaal veilig om aan te zitten." Met 3% en gist valt het mee, maar er kan nog waterstofperoxide in zitten. Het prikt in je ogen en kan je huid wit maken. Gebruik handschoenen en een bril.',
+      probeer: ['Gebruik koud en warm gistwater. Welke gaat sneller? (Enzymen werken het best bij een bepaalde temperatuur.)', 'Probeer een stukje rauwe aardappel in plaats van gist.', 'Houd een gloeiende houtspaan in het schuim: zie je hem opvlammen? (Alleen op school.)'],
+      veilig: ['Alleen met een volwassene erbij of op school.', 'Gebruik thuis alleen waterstofperoxide van 3%. Sterker is alleen voor school.', 'Veiligheidsbril en handschoenen; niet in je ogen of mond.', 'Spoel het schuim na afloop met veel water door de gootsteen.'],
+      past: [['Reactiesnelheid (katalysator)', '../scheikunde/reactiesnelheid/'], ['Reactielab', '../scheikunde/reactielab.html']],
+      docent: 'Uitstekend bij katalysatoren en enzymen (ook biologie). Laat de zuurstof aantonen met een gloeiende houtspaan. Met 30% H₂O₂ en KI: alleen docentdemo met gelaatsscherm.',
+      tek: {
+        voor: S('<rect class="bkb" x="50" y="200" width="220" height="14" rx="3"/>' + '<path class="fl" d="M135 200 Q110 200 110 170 Q110 140 150 125 V60 H170 V125 Q210 140 210 170 Q210 200 185 200z"/>' + '<path class="w" d="M114 175 Q120 140 151 128 H169 Q200 140 206 175 Q206 196 185 197 H135 Q114 196 114 175z"/>' +
+          '<path class="l" d="M240 60 l-60 0 l-10 10 h-10"/><path class="gs" d="M244 50 h30 v22 h-30z"/>' + tekst(260, 40, 'gist')),
+        na: S('<rect class="bkb" x="50" y="200" width="220" height="14" rx="3"/>' + '<path class="sch" d="M60 200 q10 -40 60 -30 q10 -30 40 -20 q30 -10 40 20 q50 -10 60 30z"/>' +
+          '<path class="fl" d="M135 200 Q110 200 110 170 Q110 140 150 125 V60 H170 V125 Q210 140 210 170 Q210 200 185 200z"/>' + '<path class="sch" d="M150 62 q-20 -30 -5 -50 q15 -12 30 0 q15 20 -5 50z"/>' + tekst(250, 50, 'schuim!'))
+      },
+      alt: { voor: 'Een fles met waterstofperoxide en afwasmiddel in een bak; een bekertje gist ernaast.', na: 'Een dikke slang schuim komt uit de fles en vult de bak.' }
+    },
+    /* ===================================================== 26 */
+    {
+      id: 'warmtespiraal', titel: 'Draaiende spiraal boven een kaars',
+      kort: 'Een papieren spiraal op een stokje gaat vanzelf draaien boven een waxinelichtje.',
+      vak: 'natuurkunde', onderwerp: 'Warmte', label: 'begeleiding', tijd: '15 minuten',
+      nodig: ['stevig papier of een stuk aluminium van een wegwerpbakje', 'een schaar', 'een satéprikker in een klontje klei', 'een punaise of een kraal', 'een waxinelichtje'],
+      stappen: [
+        'Teken een spiraal op het papier (een cirkel van 12 cm) en knip hem uit.',
+        'Prik het midden van de spiraal op de punt van de satéprikker. De spiraal moet vrij kunnen draaien.',
+        'Zet de prikker in de klei, met de spiraal minstens 15 cm boven de plek van het lichtje.',
+        'Steek het lichtje aan onder de spiraal. Wacht even.'
+      ],
+      voorspel: {
+        vraag: 'Waarom gaat de spiraal draaien?',
+        opties: [
+          { t: 'Het licht van de kaars duwt ertegen.', fb: 'Licht duwt veel te zwak om papier te laten draaien.' },
+          { t: 'Opstijgende warme lucht duwt tegen de schuine randen.', goed: true, fb: 'Klopt. Er ontstaat een luchtstroom omhoog.' },
+          { t: 'Het papier wordt warm en zet uit.', fb: 'Het papier wordt een beetje warm, maar daardoor gaat het niet draaien.' }
+        ]
+      },
+      zie: 'Na een paar seconden begint de spiraal langzaam te draaien, en daarna steeds sneller.',
+      waarom: 'De kaars verwarmt de lucht erboven. Warme lucht zet uit en is daardoor minder dicht dan de koude lucht eromheen. De koude lucht zakt eronder en duwt de warme lucht omhoog. Zo ontstaat een stroom warme lucht naar boven. Die stroom botst tegen de schuine randen van de spiraal en duwt ze opzij. Daardoor draait de spiraal.',
+      dieper: 'Warmtetransport door stroming heet convectie. Zo werken ook een kerstpiramide met kaarsjes, de verwarming in je kamer en zeewind en landwind. Bij een radiator stijgt warme lucht op en zakt koude lucht aan de andere kant van de kamer.',
+      misvatting: 'Vaak hoor je: "Warmte stijgt op." Warmte zelf stijgt niet. Warme lucht stijgt, omdat koudere, dichtere lucht eronder zakt en haar omhoog duwt.',
+      probeer: ['Hang de spiraal hoger en lager. Waar draait hij het snelst?', 'Knip de spiraal andersom. Draait hij nu de andere kant op?', 'Houd de spiraal boven een warme radiator.'],
+      veilig: ['Alleen met een volwassene erbij of op school.', 'Houd het papier minstens 15 cm boven de vlam en laat het niet alleen.', 'Een spiraal van aluminium is veiliger dan papier.'],
+      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Weerlab (luchtstromen)', '../aardrijkskunde/weerlab/']],
+      docent: 'Koppeling met warmtetransport (geleiding, stroming, straling) en met wind en weer. Een spiraal van een aluminium bakje voorkomt brand.',
+      tek: {
+        voor: S(tafel + '<path class="kl2" d="M135 212 q25 -20 50 0z"/><line class="l" x1="160" y1="200" x2="160" y2="40"/>' + '<rect class="ka" x="196" y="196" width="28" height="14" rx="3"/>' +
+          '<path class="sp" d="M160 42 q40 6 32 22 q-10 18 -64 10 q-50 -8 -30 30 q20 34 92 26 q60 -8 46 30"/>' + tekst(80, 30, 'spiraal op een stokje')),
+        na: S(tafel + '<path class="kl2" d="M135 212 q25 -20 50 0z"/><line class="l" x1="160" y1="200" x2="160" y2="40"/>' + '<rect class="ka" x="128" y="196" width="28" height="14" rx="3"/>' + vlam(142, 194) +
+          '<path class="sp" d="M160 42 q-40 6 -32 22 q10 18 64 10 q50 -8 30 30 q-20 34 -92 26 q-60 -8 -46 30"/>' + pijl(110, 180, 110, 70) + pijl(210, 180, 210, 70) + '<path class="ac" d="M260 40 q30 15 0 30" marker-end="url(#pijlpunt)"/>' + tekst(160, 228, 'warme lucht stijgt op'))
+      },
+      alt: { voor: 'Een papieren spiraal op een stokje, met een waxinelichtje ernaast.', na: 'Het lichtje brandt onder de spiraal; pijlen tonen warme lucht omhoog en de spiraal draait.' }
+    },
+    /* ===================================================== set 3 (PDF's): 27 */
+    {
+      id: 'ei-in-glas', titel: 'Ei in het glas (traagheid)',
+      kort: 'Sla een bord onder een ei vandaan. Het ei valt keurig in een glas water.',
+      vak: 'natuurkunde', onderwerp: 'Krachten', label: 'thuis', tijd: '10 minuten',
+      nodig: ['een hoog glas, voor driekwart vol water', 'een aluminium taartvorm of een plastic bord', 'een lege wc-rol', 'een ei (begin met een hardgekookt ei)', 'een stevige tafel'],
+      stappen: [
+        'Zet het glas op tafel en leg de taartvorm erop, met het midden boven het glas.',
+        'Zet de wc-rol rechtop op de vorm, precies boven het water.',
+        'Leg het ei op de wc-rol.',
+        'Sla met je vlakke hand snel en hard horizontaal tegen de rand van de vorm. Raak het glas niet.'
+      ],
+      voorspel: {
+        vraag: 'Waar komt het ei terecht?',
+        opties: [
+          { t: 'Het vliegt mee met de vorm en de wc-rol.', fb: 'De vorm en de rol vliegen wel weg. Maar het ei krijgt bijna geen duw opzij.' },
+          { t: 'Recht naar beneden in het glas.', goed: true, fb: 'Klopt. Het ei blijft door zijn traagheid op zijn plek en valt dan recht omlaag.' },
+          { t: 'Het blijft even in de lucht zweven.', fb: 'Het ei begint meteen te vallen. Het gaat alleen zo snel dat het lijkt alsof het even blijft hangen.' }
+        ]
+      },
+      zie: 'De vorm en de wc-rol schieten weg. Het ei valt recht naar beneden in het water en blijft heel.',
+      waarom: 'Een voorwerp dat stil ligt, blijft stil liggen als er geen kracht op werkt. Dat heet traagheid. De klap duwt tegen de vorm, niet tegen het ei. De wc-rol wordt zo snel weggeslagen dat er bijna geen tijd is om het ei mee te trekken. Het ei blijft dus op dezelfde plek. Dan valt het door de zwaartekracht recht naar beneden, in het glas. Het water vangt het ei zacht op.',
+      dieper: 'Dit is de eerste wet van Newton. Hoe groter de massa, hoe groter de traagheid: een zwaar ei werkt beter dan een pingpongbal. De wrijving tussen ei en rol werkt maar heel kort, dus het ei krijgt bijna geen snelheid opzij.',
+      misvatting: 'Vaak hoor je: "Het ei blijft even hangen, en daarna begint de zwaartekracht." De zwaartekracht werkt de hele tijd. Het ei begint meteen te vallen; het krijgt alleen geen duw opzij.',
+      probeer: ['Sla langzaam tegen de vorm. Wat gebeurt er nu met het ei?', 'Doe drie glazen naast elkaar met drie eieren (alleen als het eerste lukt!).', 'Vervang het ei door een pingpongbal. Werkt het nog?'],
+      veilig: ['Oefen eerst met een hardgekookt ei.', 'Sla horizontaal, niet naar beneden; anders kan het glas omvallen.'],
+      past: [['Kracht en beweging', '../natuurkunde/kracht-en-beweging/'], ['Krachten tekenen', '../natuurkunde/krachten/krachten-tekenen.html']],
+      docent: 'Bron: Girlstart, "Science or Magic?" (2012). Laat leerlingen vooraf de krachten op het ei tekenen, en na de klap opnieuw. Mooie opener voor de eerste wet van Newton.',
+      tek: {
+        voor: S(tafel + glas(125, 120, 70, 92, 0.75) + '<rect class="bk" x="100" y="112" width="120" height="8" rx="2"/><rect class="ri2" x="148" y="76" width="24" height="36"/><ellipse class="ei" cx="160" cy="62" rx="12" ry="15"/>' + pijl(40, 116, 92, 116) + tekst(60, 100, 'klap')),
+        na: S(tafel + glas(125, 120, 70, 92, 0.8) + '<g transform="rotate(25 270 120)"><rect class="bk" x="230" y="112" width="120" height="8" rx="2"/></g><rect class="ri2" x="260" y="160" width="24" height="36" transform="rotate(70 272 178)"/><ellipse class="ei" cx="160" cy="180" rx="12" ry="15"/>' + tekst(160, 40, 'ei in het water'))
+      },
+      alt: { voor: 'Een glas water met een vorm erop, een wc-rol en een ei bovenop. Een pijl geeft de klap opzij aan.', na: 'De vorm en de rol zijn weggevlogen. Het ei ligt in het glas water.' }
+    },
+    /* ===================================================== 28 */
+    {
+      id: 'magneet-koperbuis', titel: 'Magneet in een koperen buis',
+      kort: 'Laat een sterke magneet door een koperen buis vallen. Hij lijkt in slow motion te gaan.',
+      vak: 'natuurkunde', onderwerp: 'Elektriciteit en magnetisme', label: 'thuis', tijd: '5 minuten',
+      nodig: ['een koperen waterleidingbuis van ongeveer 50 cm (bouwmarkt)', 'een sterke neodymiummagneet die in de buis past', 'een gewoon stukje ijzer of een schroef van dezelfde grootte', 'een stopwatch'],
+      stappen: [
+        'Houd de magneet tegen de buis. Plakt hij vast?',
+        'Houd de buis rechtop. Laat eerst het stukje ijzer erdoor vallen en meet de tijd.',
+        'Laat daarna de magneet erdoor vallen en meet de tijd.'
+      ],
+      voorspel: {
+        vraag: 'Hoe valt de magneet door de buis?',
+        opties: [
+          { t: 'Even snel als het stukje ijzer.', fb: 'Dat zou je verwachten, want koper is niet magnetisch. Toch gebeurt er iets.' },
+          { t: 'Veel langzamer dan het stukje ijzer.', goed: true, fb: 'Klopt. De vallende magneet wekt stroompjes op in het koper, en die remmen hem af.' },
+          { t: 'Hij blijft vastplakken in de buis.', fb: 'Koper is niet magnetisch, dus de magneet plakt niet. Probeer het maar.' }
+        ]
+      },
+      zie: 'Het ijzer valt er in een flits doorheen. De magneet doet er seconden over. Kijk je van boven in de buis, dan zie je hem langzaam zakken.',
+      waarom: 'Koper is niet magnetisch, maar het geleidt stroom heel goed. Als een magneet beweegt langs een geleider, ontstaat er een stroom in die geleider: inductie. In de buis lopen dan rondjes stroom. Die stroompjes maken zelf een magnetisch veld. Dat veld werkt de beweging van de magneet tegen. Daardoor remt de magneet af.',
+      dieper: 'Deze rondlopende stromen heten wervelstromen. De regel van Lenz zegt dat de opgewekte stroom de oorzaak tegenwerkt. Hoe sneller de magneet valt, hoe sterker de rem. Daardoor valt hij met een vaste, lage snelheid. Zo werken ook wervelstroomremmen in treinen en achtbanen. In een plastic buis gebeurt dit niet.',
+      misvatting: 'Vaak hoor je: "De magneet plakt aan het koper." Koper is niet magnetisch; buiten de buis blijft hij niet plakken. De rem ontstaat alleen doordat de magneet beweegt.',
+      probeer: ['Gebruik een aluminium buis of een plastic buis. Wat verandert er?', 'Zaag een gleuf in de lengte van een (oude) buis. Valt de magneet dan sneller? Waarom?'],
+      veilig: ['Neodymiummagneten zijn sterk en kunnen je vingers knellen of breken.', 'Houd ze uit de buurt van kleine kinderen (inslikken is gevaarlijk), telefoons en bankpassen.'],
+      past: [['Magnetismelab', '../natuurkunde/magnetismelab/']],
+      docent: 'Bron: R. Tynan, "Alchemy: magic and illusion in science education" (Newton’s Nightmare). Werkt als goocheltruc: laat eerst een gewone plug vallen en verwissel dan stiekem met de magneet. Goed bij inductie en de dynamo.',
+      tek: {
+        voor: S(tafel + '<rect class="cub" x="140" y="20" width="40" height="190"/><rect class="ma" x="150" y="4" width="20" height="14" rx="2"/>' + tekst(240, 40, 'koperen buis') + tekst(70, 120, 'ijzer: zoef!')),
+        na: S(tafel + '<rect class="cub" x="140" y="20" width="40" height="190"/><rect class="ma" x="150" y="80" width="20" height="14" rx="2"/>' +
+          '<ellipse class="ac dun" cx="160" cy="76" rx="26" ry="5"/><ellipse class="ac dun" cx="160" cy="100" rx="26" ry="5"/>' + pijl(210, 70, 210, 110) + tekst(255, 130, 'langzaam') + tekst(70, 90, 'wervelstromen'))
+      },
+      alt: { voor: 'Een rechtopstaande koperen buis met een magneet erboven.', na: 'De magneet zakt langzaam in de buis; ringen rond de buis staan voor stroompjes.' }
+    },
+    /* ===================================================== 29 */
+    {
+      id: 'mobiusband', titel: 'De ring met maar één kant',
+      kort: 'Plak een papieren strook met een halve draai tot een ring. Knip hem doormidden… en je houdt één ring over.',
+      vak: 'wiskunde', onderwerp: 'Vormen en ruimte', label: 'thuis', tijd: '10 minuten',
+      nodig: ['stroken papier van ongeveer 3 × 30 cm (bijvoorbeeld krantenpapier)', 'plakband', 'een schaar', 'een stift'],
+      stappen: [
+        'Maak van de eerste strook een gewone ring en plak hem dicht.',
+        'Geef de tweede strook een halve draai en plak de uiteinden dan aan elkaar.',
+        'Trek op de gedraaide ring een lijn in het midden van de strook, zonder de stift op te tillen.',
+        'Knip beide ringen in de lengte doormidden, over de lijn.'
+      ],
+      voorspel: {
+        vraag: 'Wat krijg je als je de gedraaide ring in de lengte doormidden knipt?',
+        opties: [
+          { t: 'Twee losse, smalle ringen.', fb: 'Dat krijg je bij de gewone ring. Bij de gedraaide ring gaat het anders.' },
+          { t: 'Eén grote ring, twee keer zo lang.', goed: true, fb: 'Klopt. De strook heeft maar één kant, dus je knipt hem niet in tweeën.' },
+          { t: 'Twee ringen die door elkaar heen zitten.', fb: 'Die krijg je als je op een derde van de breedte knipt. Probeer het maar.' }
+        ]
+      },
+      zie: 'Je lijn met de stift komt aan beide ‘kanten’ van het papier en sluit weer aan op het begin. Na het knippen houd je één lange ring over.',
+      waarom: 'Een gewone ring heeft een binnenkant en een buitenkant. Door de halve draai lopen die twee kanten in elkaar over: de ring heeft maar één kant en ook maar één rand. Dat heet een möbiusband. Knip je in het midden, dan volgt de schaar die ene kant helemaal rond. Je knipt de band daardoor niet in twee stukken, maar maakt er één lange strook van.',
+      dieper: 'De nieuwe ring heeft twee halve draaien en dus wél twee kanten. Knip je op een derde van de breedte, dan krijg je een lange ring en een kleinere möbiusband die in elkaar haken. Dit vakgebied heet topologie. Möbiusbanden worden gebruikt in lopende banden: die slijten dan aan "beide" kanten even hard.',
+      misvatting: 'Vaak hoor je: "Het is een goocheltruc met een geheim." Er is geen trucje: het komt helemaal door de vorm van de band.',
+      probeer: ['Knip een möbiusband op een derde van de breedte.', 'Maak een ring met een hele draai (twee halve) en knip hem doormidden.', 'Hoeveel randen heeft een möbiusband? Volg de rand met je vinger.'],
+      veilig: ['Gebruik een schaar met ronde punten.'],
+      past: [],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes). Laat eerst voorspellen voor de gewone ring, de halve draai en de hele draai, en noteer de uitkomsten in een tabel.',
+      tek: {
+        voor: S('<ellipse class="mb" cx="90" cy="120" rx="60" ry="40"/><ellipse class="mbi" cx="90" cy="120" rx="44" ry="26"/>' + tekst(90, 190, 'gewone ring') +
+          '<path class="mb2" d="M190 120 C190 70 290 70 290 120 C290 170 190 170 190 120"/><path class="mb3" d="M200 120 C205 85 275 85 280 120 C275 155 205 155 200 120"/>' + '<path class="l" d="M230 88 l20 64"/>' + tekst(240, 190, 'halve draai')),
+        na: S('<ellipse class="mb" cx="160" cy="120" rx="130" ry="70"/><ellipse class="mbi" cx="160" cy="120" rx="118" ry="60"/>' + '<path class="l" d="M140 52 l40 16"/>' + tekst(160, 125, 'één lange ring'))
+      },
+      alt: { voor: 'Een gewone papieren ring en een ring met een halve draai.', na: 'Na het knippen is er één grote, lange ring.' }
+    },
+    /* ===================================================== 30 */
+    {
+      id: 'drijvende-paperclip', titel: 'Een paperclip die drijft',
+      kort: 'IJzer zinkt in water. Toch kun je een paperclip op het water laten liggen.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '5 minuten',
+      nodig: ['een kom water', 'een paar metalen paperclips', 'een vork of een velletje wc-papier', 'afwasmiddel'],
+      stappen: [
+        'Laat eerst een paperclip gewoon in het water vallen.',
+        'Leg een tweede paperclip plat op een vork of op een velletje wc-papier.',
+        'Laat de vork of het papiertje heel voorzichtig onder het water zakken. Het papiertje zinkt vanzelf.',
+        'Kijk naar het water rond de paperclip. Raak daarna het water aan met een vinger met afwasmiddel.'
+      ],
+      voorspel: {
+        vraag: 'Wat doet de voorzichtig neergelegde paperclip?',
+        opties: [
+          { t: 'Hij zinkt, net als de eerste.', fb: 'Als je hem laat vallen wel. Leg je hem plat en voorzichtig neer, dan draagt iets hem.' },
+          { t: 'Hij blijft op het water liggen.', goed: true, fb: 'Klopt. Het wateroppervlak gedraagt zich als een vliesje.' },
+          { t: 'Hij zakt langzaam, als een veertje.', fb: 'Hij zakt niet: hij blijft liggen tot je het oppervlak verstoort.' }
+        ]
+      },
+      zie: 'De paperclip blijft liggen. Rond de clip zie je een kuiltje in het water. Komt er zeep bij, dan zakt hij meteen naar de bodem.',
+      waarom: 'Staal is veel dichter dan water en zou dus moeten zinken. Maar watermoleculen trekken elkaar sterk aan. Aan het oppervlak vormen ze een soort strak vel: oppervlaktespanning. De dunne paperclip duwt een kuiltje in dat vel, maar prikt er niet doorheen. Zeep maakt het vel veel zwakker. Dan zakt de paperclip er dwars doorheen.',
+      dieper: 'De paperclip drijft hier niet door opwaartse kracht (Archimedes), maar wordt gedragen door de oppervlaktespanning langs de rand van het kuiltje. Schaatsenrijders (insecten) lopen op dezelfde manier over water. Zeepmoleculen gaan aan het oppervlak zitten en verlagen de spanning.',
+      misvatting: 'Vaak hoor je: "Een paperclip is zo licht dat hij drijft." Licht is hij wel, maar staal is zwaarder dan water. Het is de oppervlaktespanning die hem draagt.',
+      probeer: ['Hoeveel paperclips krijg je drijvend op één kom water?', 'Vul een glas tot de rand en tel hoeveel muntjes erbij kunnen voordat het overloopt. Kijk naar de bolling.', 'Probeer het met zout water of met warm water.'],
+      veilig: ['Geen bijzonderheden.'],
+      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder'], ['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes). Combineer met "Peper die vlucht voor zeep" en een overvol glas water: drie keer oppervlaktespanning, drie keer zeep.',
+      tek: {
+        voor: S('<path class="l" d="M40 90 Q40 200 160 200 Q280 200 280 90"/><path class="w" d="M43 110 Q48 197 160 197 Q272 197 277 110z"/>' + '<rect class="pc" x="140" y="40" width="40" height="12" rx="6"/><path class="l dun" d="M120 60 h80"/>' + tekst(160, 30, 'voorzichtig neerleggen')),
+        na: S('<path class="l" d="M40 90 Q40 200 160 200 Q280 200 280 90"/><path class="w" d="M43 110 Q48 197 160 197 Q272 197 277 110z"/>' + '<path class="wl" d="M43 110 H130 Q160 122 190 110 H277"/><rect class="pc" x="140" y="104" width="40" height="10" rx="5"/>' + '<rect class="pc" x="70" y="184" width="40" height="10" rx="5"/>' + tekst(160, 70, 'blijft liggen in een kuiltje') + tekst(150, 230, 'gevallen paperclip ligt op de bodem'))
+      },
+      alt: { voor: 'Een kom water; een paperclip wordt er voorzichtig op gelegd.', na: 'Een paperclip ligt in een kuiltje op het water; een andere ligt op de bodem.' }
+    },
+    /* ===================================================== 31 */
+    {
+      id: 'ballon-soda-azijn', titel: 'Ballon die zichzelf opblaast',
+      kort: 'Azijn in een fles, soda in een ballon. Zet ze samen en de ballon blaast zichzelf op.',
+      vak: 'scheikunde', onderwerp: 'Reacties', label: 'thuis', tijd: '10 minuten',
+      nodig: ['een klein flesje', 'azijn (ongeveer 50 mL)', 'zuiveringszout of baking soda (2 theelepels)', 'een ballon', 'een trechtertje of een opgerold papiertje'],
+      stappen: [
+        'Giet de azijn in het flesje.',
+        'Doe met het trechtertje de baking soda in de ballon.',
+        'Trek de opening van de ballon over de hals van de fles. Laat de ballon nog slap opzij hangen.',
+        'Til de ballon op, zodat de soda in de azijn valt.'
+      ],
+      voorspel: {
+        vraag: 'Waarom wordt de ballon groter?',
+        opties: [
+          { t: 'De lucht in de fles wordt warm en zet uit.', fb: 'De fles wordt eerder kouder dan warmer. Er komt iets nieuws bij.' },
+          { t: 'Er ontstaat een nieuw gas: koolstofdioxide.', goed: true, fb: 'Klopt. Azijn en soda reageren en vormen onder andere koolstofdioxide.' },
+          { t: 'De soda lost op en wordt een gas.', fb: 'De soda lost niet zomaar op als gas. Er gebeurt een reactie met de azijn.' }
+        ]
+      },
+      zie: 'Het mengsel bruist en schuimt. De ballon wordt rechtop geblazen en groeit. De fles voelt een beetje koud aan.',
+      waarom: 'Azijn is een zuur. Baking soda (natriumwaterstofcarbonaat) reageert met dat zuur. Daarbij ontstaan nieuwe stoffen: water, een opgelost zout en het gas koolstofdioxide. Dat gas kan nergens heen, behalve de ballon in. Zo blaast de ballon zichzelf op. Het ontstaan van een gas is een teken van een chemische reactie.',
+      dieper: 'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂. Eigenlijk ontstaat eerst koolzuur (H₂CO₃), dat meteen uiteenvalt in water en koolstofdioxide. De reactie neemt warmte op (endotherm): daarom wordt de fles koeler.',
+      misvatting: 'Vaak hoor je: "De ballon zit vol lucht." Er zit vooral koolstofdioxide in. Houd je een brandende lucifer in het gas uit de ballon, dan dooft hij (alleen op school).',
+      probeer: ['Gebruik meer of minder soda. Meet de omtrek van de ballon met een touwtje.', 'Vervang de azijn door citroensap met een scheutje afwasmiddel: wat zie je?', 'Weeg alles voor en na de reactie, met de ballon erop. Blijft de massa gelijk? (Let op: een grote ballon krijgt ook opwaartse kracht van de lucht.)'],
+      veilig: ['Houd de opening van de fles niet naar iemands gezicht.', 'Azijn prikt in je ogen; spoel met water.'],
+      past: [['Zuren en basen', '../scheikunde/zuren-basen/'], ['Reactielab', '../scheikunde/reactielab.html']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes), met de varianten "magic lemon suds" en de vulkaan. Bij massabehoud meten: de opwaartse kracht op de opgeblazen ballon geeft een schijnbaar massaverlies; mooi discussiepunt in de bovenbouw.',
+      tek: {
+        voor: S(tafel + '<path class="fl" d="M130 212 V150 Q130 130 150 122 V100 H170 V122 Q190 130 190 150 V212z"/><rect class="w" x="133" y="180" width="54" height="29"/>' + '<path class="bal" d="M168 96 q40 0 50 30 q4 18 -16 16 q-24 -6 -34 -40z"/><g class="kr"><circle cx="205" cy="128" r="2"/><circle cx="200" cy="133" r="2"/><circle cx="210" cy="134" r="2"/></g>' + tekst(250, 90, 'soda in de ballon') + tekst(70, 195, 'azijn')),
+        na: S(tafel + '<path class="fl" d="M130 212 V150 Q130 130 150 122 V100 H170 V122 Q190 130 190 150 V212z"/><rect class="w" x="133" y="170" width="54" height="39"/><g class="bel"><circle cx="150" cy="185" r="3"/><circle cx="165" cy="178" r="3"/><circle cx="172" cy="192" r="3"/></g>' +
+          '<path class="bal" d="M152 100 C100 90 110 20 160 18 C210 20 220 90 168 100z"/>' + tekst(250, 60, 'CO₂ blaast hem op'))
+      },
+      alt: { voor: 'Een flesje met azijn; over de hals hangt een slappe ballon met soda.', na: 'De azijn bruist en de ballon staat rechtop en is opgeblazen.' }
+    },
+    /* ===================================================== 32 */
+    {
+      id: 'zout-op-ijs', titel: 'IJsblokje vissen met zout',
+      kort: 'Leg een touwtje op een ijsblokje en strooi er zout op. Even wachten en je tilt het blokje op.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '10 minuten',
+      nodig: ['ijsblokjes', 'twee schoteltjes', 'keukenzout', 'een touwtje of draad van 20 cm'],
+      stappen: [
+        'Leg op elk schoteltje een ijsblokje.',
+        'Strooi zout op één ijsblokje. Kijk na een paar minuten welk blokje sneller smelt.',
+        'Leg nu een touwtje over een nieuw ijsblokje en strooi er een snufje zout op.',
+        'Wacht een halve minuut en til het touwtje op.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als je het touwtje na een halve minuut optilt?',
+        opties: [
+          { t: 'Het touwtje komt los, het ijs is gesmolten.', fb: 'Het ijs onder het zout smelt eerst wel een beetje. Maar daarna gebeurt er nog iets.' },
+          { t: 'Het ijsblokje hangt aan het touwtje.', goed: true, fb: 'Klopt. Het touwtje is vastgevroren.' },
+          { t: 'Het ijsblokje breekt in tweeën.', fb: 'Het blijft heel. Het touwtje vriest vast.' }
+        ]
+      },
+      zie: 'Het ijsblokje met zout smelt sneller en wordt nat. Het touwtje vriest vast in het ijs, zodat je het blokje kunt optillen.',
+      waarom: 'Zuiver water bevriest bij 0 °C. Zout water bevriest pas bij een lagere temperatuur. Het zout lost op in het dunne laagje water op het ijs. Daardoor kan het ijs daar niet bevroren blijven en smelt het. Smelten kost warmte. Die warmte wordt uit het ijs en het water gehaald: de plek wordt kouder dan 0 °C. Rond het touwtje verdunt het zoute water en bevriest het opnieuw. Het touwtje zit vast.',
+      dieper: 'Dit heet vriespuntsdaling. Een mengsel van ijs en zout kan wel -20 °C koud worden. Vroeger maakte men zo ijs in een emmer met ijs en zout. Strooizout op de weg werkt hetzelfde, maar niet meer als het kouder is dan ongeveer -10 °C.',
+      misvatting: 'Vaak hoor je: "Zout is warm, daarom smelt het ijs." Het zout geeft geen warmte. Het ijs wordt juist kouder als het smelt.',
+      probeer: ['Zet in de vriezer een bekertje water en een bekertje zout water. Welke bevriest eerst?', 'Meet met een thermometer de temperatuur van ijs met en zonder zout.', 'Werkt suiker ook?'],
+      veilig: ['Houd ijs met zout niet lang vast: het wordt zo koud dat het pijn doet aan je huid.'],
+      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The magic of salt and water"). Met een thermometer in een bekerglas met ijs en zout is de temperatuurdaling goed te meten.',
+      tek: {
+        voor: S('<ellipse class="bord" cx="160" cy="180" rx="110" ry="24"/><rect class="ijs" x="130" y="130" width="60" height="50" rx="6"/>' + '<path class="dr2" d="M100 60 Q130 140 160 128 Q190 118 220 60"/>' + '<g class="kr"><circle cx="150" cy="128" r="2"/><circle cx="160" cy="125" r="2"/><circle cx="170" cy="128" r="2"/></g>' + tekst(160, 40, 'touwtje en zout')),
+        na: S('<ellipse class="bord" cx="160" cy="215" rx="110" ry="20"/><path class="dr2" d="M160 20 V118"/><rect class="ijs" x="130" y="118" width="60" height="50" rx="6"/>' + pijl(230, 160, 230, 110) + tekst(250, 190, 'hangt aan het touwtje'))
+      },
+      alt: { voor: 'Een ijsblokje op een schoteltje met een touwtje erover en zout erop.', na: 'Het ijsblokje hangt aan het touwtje boven het schoteltje.' }
+    },
+    /* ===================================================== 33 */
+    {
+      id: 'vortexkanon', titel: 'Luchtkanon met rookringen',
+      kort: 'Een bekertje met een ballonvel schiet ringen van lucht die een kaars op afstand uitblazen.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'begeleiding', tijd: '20 minuten',
+      nodig: ['een leeg yoghurtbekertje of een bekertje van 250 mL', 'een ballon', 'een elastiekje', 'een schaar', 'een waxinelichtje en lucifers', 'eventueel een wierookstokje voor rook'],
+      stappen: [
+        'Maak een rond gat van ongeveer 1,5 cm in de bodem van het bekertje.',
+        'Knip de hals van de ballon af. Span de ballon over de open kant van het bekertje en zet hem vast met het elastiekje.',
+        'Zet het lichtje op tafel en steek het aan.',
+        'Richt het gat op de vlam, trek het ballonvel naar achteren en laat los. Begin dichtbij en ga steeds verder weg.'
+      ],
+      voorspel: {
+        vraag: 'Tot hoe ver kun je de kaars uitschieten?',
+        opties: [
+          { t: 'Alleen vlakbij, zoals bij blazen met je mond.', fb: 'Een gewone blaas verwaait snel. Het kanon maakt iets dat bij elkaar blijft.' },
+          { t: 'Van een flink stuk verder dan je met je mond kunt blazen.', goed: true, fb: 'Klopt. Het kanon schiet een draaiende ring lucht die bij elkaar blijft.' },
+          { t: 'Helemaal niet: er komt te weinig lucht uit.', fb: 'Er komt maar een klein beetje lucht uit. Maar die lucht draait in een ring en komt ver.' }
+        ]
+      },
+      zie: 'Met een tik op het vel gaat de vlam uit, ook op meer dan een meter afstand. Met rook in het bekertje zie je draaiende ringen door de lucht zweven.',
+      waarom: 'Als je het vel loslaat, wordt er snel een pakje lucht door het gat geduwd. De lucht in het midden gaat het snelst. De lucht aan de rand wordt afgeremd door het stilstaande luchtje eromheen en rolt naar buiten en terug. Zo ontstaat een draaiende ring, als een donut die om zichzelf rolt. Zo’n ring blijft lang bij elkaar en reist ver door de kamer.',
+      dieper: 'Dit heet een ringvortex (toroïdale wervel). Een gewone windstoot verspreidt zich snel en verliest zijn snelheid. In een ringvortex draait de lucht steeds rond, waardoor de energie bij elkaar blijft. Dolfijnen blazen zulke ringen onder water, en bij vulkanen zie je soms ringen van rook.',
+      misvatting: 'Vaak hoor je: "Het kanon blaast heel hard." Er komt maar een klein beetje lucht uit. Het geheim is de draaiende vorm, niet de kracht.',
+      probeer: ['Maak het gat groter of kleiner. Bij welk gat schiet je het verst?', 'Doe wat rook van een wierookstokje in het bekertje en schiet in een donkere kamer met een lamp erop.', 'Maak een groot kanon van een emmer of doos.'],
+      veilig: ['Alleen met een volwassene erbij of op school.', 'Zet het lichtje op een onbrandbare ondergrond en haren vast.', 'Schiet niet met rook in een ruimte met een rookmelder.'],
+      past: [['Gaslab', '../natuurkunde/gaslab.html']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "Vortex experiment"). Laat leerlingen een onderzoek opzetten: afstand waarop de vlam dooft bij verschillende gatgroottes.',
+      tek: {
+        voor: S(tafel + '<path class="bk" d="M40 110 L100 90 V170 L40 150z"/><path class="bal" d="M30 108 q-14 22 0 44 l10 -2 V110z"/><rect class="ka" x="250" y="186" width="30" height="14" rx="3"/>' + vlam(265, 184) + tekst(160, 60, 'tik op het ballonvel')),
+        na: S(tafel + '<path class="bk" d="M40 110 L100 90 V170 L40 150z"/><path class="bal" d="M30 108 q-14 22 0 44 l10 -2 V110z"/><rect class="ka" x="250" y="186" width="30" height="14" rx="3"/>' + '<path class="rk" d="M265 182 q-6 -12 2 -22 q6 10 -2 22z"/>' +
+          '<ellipse class="ring" cx="150" cy="130" rx="10" ry="22"/><ellipse class="ring" cx="215" cy="160" rx="10" ry="22"/>' + pijl(110, 130, 135, 135) + tekst(160, 60, 'een ring lucht blaast de vlam uit'))
+      },
+      alt: { voor: 'Een bekertje met een ballonvel aan de achterkant en een brandend lichtje op afstand.', na: 'Ringen lucht vliegen uit het gat naar de vlam, die uit is.' }
+    },
+    /* ===================================================== 34 */
+    {
+      id: 'pingpong-trechter', titel: 'Pingpongbal die je niet kunt wegblazen',
+      kort: 'Blaas zo hard je kunt in een trechter met een pingpongbal. De bal blijft zitten.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'thuis', tijd: '10 minuten',
+      nodig: ['een plastic flessenhals (laat een volwassene de bovenkant van een fles afknippen) of een keukentrechter', 'een pingpongbal'],
+      stappen: [
+        'Leg de pingpongbal in de trechter.',
+        'Houd de trechter met de opening schuin omhoog.',
+        'Blaas hard door de smalle kant.',
+        'Probeer daarna: houd de trechter met de opening naar beneden, blaas hard en laat de bal los.'
+      ],
+      voorspel: {
+        vraag: 'Wat doet de bal als je hard blaast?',
+        opties: [
+          { t: 'Hij vliegt de trechter uit.', fb: 'Dat zou je denken. Maar hoe harder je blaast, hoe vaster hij lijkt te zitten.' },
+          { t: 'Hij blijft in de trechter liggen en danst een beetje.', goed: true, fb: 'Klopt. De snelle lucht langs de bal heeft een lagere druk.' },
+          { t: 'Hij wordt plat gedrukt.', fb: 'Een pingpongbal is te stevig. Hij blijft rond.' }
+        ]
+      },
+      zie: 'Hoe harder je blaast, hoe beter de bal in de trechter blijft. Zelfs met de opening naar beneden valt hij niet, zolang je blaast.',
+      waarom: 'De lucht die je blaast, moet door de smalle spleet tussen bal en trechter. Daar gaat de lucht heel snel. Snel stromende lucht duwt minder hard opzij dan stilstaande lucht: de druk is daar lager. Onder de bal (bij de spleet) is de druk dus laag. Aan de buitenkant duwt de gewone luchtdruk de bal terug de trechter in.',
+      dieper: 'Dit is het principe van Bernoulli: waar een stroming sneller gaat, is de druk lager. Het werkt ook met twee lege blikjes op een rij rietjes: blaas ertussen en ze rollen naar elkaar toe in plaats van uit elkaar.',
+      misvatting: 'Vaak hoor je: "De lucht moet om de bal heen een langere weg afleggen en gaat daarom sneller." Die uitleg klopt niet (ook niet bij een vliegtuigvleugel). De lucht gaat sneller omdat hij door een smalle opening moet.',
+      probeer: ['Zet twee lege blikjes op een bedje van rietjes en blaas ertussen. Wat gebeurt er?', 'Houd twee vellen papier naast elkaar voor je mond en blaas ertussen.', 'Houd de pingpongbal in de straal van een föhn (koude stand). Waarom valt hij niet?'],
+      veilig: ['Laat een volwassene de fles doorknippen; de rand is scherp.', 'Blaas niet te lang achter elkaar: je kunt duizelig worden.'],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "Cooly Bernoulli" en "Moving cans"). Let op: de kit legt dit uit met "de lucht legt een langere weg af"; dat is de bekende misvatting van de gelijke doorlooptijd. Hier staat de juiste uitleg.',
+      tek: {
+        voor: S('<path class="l" d="M180 60 L70 110 V130 L180 180"/><path class="l" d="M20 120 H60"/><circle class="bal3" cx="140" cy="120" r="18"/>' + tekst(240, 60, 'trechter met bal')),
+        na: S('<path class="l" d="M180 60 L70 110 V130 L180 180"/><path class="l" d="M20 120 H60"/><circle class="bal3" cx="140" cy="120" r="18"/>' +
+          pijl(20, 110, 55, 110) + '<path class="ac dun" d="M120 104 Q150 84 190 70"/><path class="ac dun" d="M120 136 Q150 156 190 170"/>' + pijl(210, 120, 165, 120) + tekst(250, 30, 'snelle lucht: lage druk') + tekst(250, 210, 'luchtdruk duwt terug'))
+      },
+      alt: { voor: 'Een liggende trechter met een pingpongbal erin.', na: 'Er wordt in de trechter geblazen; lucht stroomt langs de bal en de bal blijft zitten.' }
+    },
+    /* ===================================================== 35 */
+    {
+      id: 'krant-liniaal', titel: 'De sterkste krant',
+      kort: 'Leg een krant over een lat en sla op het uitstekende eind. De krant gaat niet omhoog.',
+      vak: 'natuurkunde', onderwerp: 'Druk en gassen', label: 'begeleiding', tijd: '5 minuten',
+      nodig: ['een oude dunne houten lat (die stuk mag)', 'een grote krant (dubbel vel)', 'een tafel met een rechte rand', 'een veiligheidsbril'],
+      stappen: [
+        'Leg de lat op tafel, met een derde over de rand.',
+        'Leg de krant open over het deel van de lat op tafel. Strijk hem glad, zodat er bijna geen lucht onder zit.',
+        'Duw eerst langzaam op het uitstekende eind. Wat doet de krant?',
+        'Leg alles weer recht en sla nu snel en hard op het uitstekende eind.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als je snel en hard op de lat slaat?',
+        opties: [
+          { t: 'De krant vliegt omhoog, net als bij langzaam duwen.', fb: 'Bij langzaam duwen komt de krant inderdaad omhoog. Bij een snelle klap is er geen tijd voor iets.' },
+          { t: 'De krant blijft liggen en de lat breekt.', goed: true, fb: 'Klopt. De lucht kan niet snel genoeg onder de krant komen.' },
+          { t: 'De krant scheurt doormidden.', fb: 'De krant blijft heel. Het zwakste punt is de lat.' }
+        ]
+      },
+      zie: 'Bij langzaam duwen gaat de krant gewoon omhoog. Bij een snelle klap blijft de krant liggen en knapt de lat bij de rand van de tafel.',
+      waarom: 'De lucht drukt met grote kracht op de hele krant. Normaal duwt de lucht onder de krant even hard terug. Als je langzaam duwt, stroomt er lucht onder de krant en komt hij makkelijk omhoog. Bij een snelle klap is daar geen tijd voor. Onder de krant ontstaat even een lagere druk. De lucht erboven drukt de krant dan zo hard naar beneden dat de lat breekt.',
+      dieper: 'Op een krant van 0,5 bij 0,7 meter drukt de lucht met ongeveer 35 000 newton: het gewicht van 3,5 ton. Je merkt daar normaal niets van omdat de druk aan alle kanten even groot is. Ook de traagheid van het papier helpt mee.',
+      misvatting: 'Vaak hoor je: "De lucht houdt de krant altijd vast." Duw je langzaam, dan gaat de krant gewoon omhoog. Het werkt alleen bij een snelle klap.',
+      probeer: ['Gebruik een half vel en een heel vel krant. Wat maakt het uit?', 'Leg er een vel papier op in plaats van krant.'],
+      veilig: ['Alleen met een volwassene erbij of op school.', 'Draag een veiligheidsbril: er kunnen splinters vliegen.', 'Sla met de zijkant van je hand, niet met een hamer.'],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The newspaper trick"). Laat de leerlingen eerst de kracht van de lucht op de krant uitrekenen (F = p × A).',
+      tek: {
+        voor: S('<rect class="bk" x="20" y="130" width="200" height="90"/><rect class="lat" x="90" y="122" width="200" height="8"/><path class="kr2" d="M30 128 H200 L195 116 H35z"/>' + pijl(270, 70, 270, 112) + tekst(110, 100, 'krant over de lat')),
+        na: S('<rect class="bk" x="20" y="130" width="200" height="90"/><rect class="lat" x="90" y="122" width="132" height="8"/><g transform="rotate(35 222 126)"><rect class="lat" x="222" y="122" width="68" height="8"/></g><path class="kr2" d="M30 128 H200 L195 116 H35z"/>' +
+          pijl(80, 60, 80, 110) + pijl(150, 60, 150, 110) + tekst(115, 48, 'luchtdruk') + tekst(270, 60, 'krak!'))
+      },
+      alt: { voor: 'Een lat steekt over de tafelrand uit, met een krant over het deel op tafel.', na: 'De lat is bij de tafelrand gebroken; de krant ligt nog plat. Pijlen tonen de luchtdruk op de krant.' }
+    },
+    /* ===================================================== 36 */
+    {
+      id: 'zeepbel-rietje', titel: 'Zeepbel die je kunt doorprikken',
+      kort: 'Prik met een rietje in een zeepbel. Met een droog rietje knapt hij, met een nat rietje niet.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '10 minuten',
+      nodig: ['bellenblaas of water met een flinke scheut afwasmiddel', 'een bord met een opstaande rand', 'twee rietjes'],
+      stappen: [
+        'Giet een laagje zeepsop op het bord.',
+        'Doop een rietje in het sop en blaas op het bord een grote halve bel.',
+        'Prik met een droog rietje in de bel.',
+        'Blaas een nieuwe bel. Maak het andere rietje helemaal nat met zeepsop en prik daarmee in de bel.'
+      ],
+      voorspel: {
+        vraag: 'Wat gebeurt er als je met het natte rietje in de bel prikt?',
+        opties: [
+          { t: 'De bel knapt, net als met het droge rietje.', fb: 'Met het droge rietje knapt hij wel. Een nat rietje is anders.' },
+          { t: 'Het rietje gaat erin en de bel blijft heel.', goed: true, fb: 'Klopt. Het zeepvlies sluit zich om het natte rietje.' },
+          { t: 'De bel wordt groter.', fb: 'Hij wordt alleen groter als je erin blaast. Probeer dat ook eens!' }
+        ]
+      },
+      zie: 'Het droge rietje laat de bel meteen knappen. Het natte rietje gaat erdoorheen en de bel blijft heel. Je kunt er zelfs een kleinere bel in blazen.',
+      waarom: 'Een zeepbel is een heel dun laagje water tussen twee lagen zeepmoleculen. Een droog rietje zuigt water weg uit dat laagje. Op die plek wordt het vlies te dun en het knapt. Een nat rietje is al bedekt met hetzelfde zeepsop. Het vlies sluit zich er gewoon omheen.',
+      dieper: 'Zeepmoleculen hebben een waterminnende kop en een waterafstotende staart. In het vlies zitten de staarten aan de buitenkant. De kleuren die je ziet, komen door interferentie: licht kaatst terug van de binnen- en buitenkant van het vlies. Vlak voor het knappen wordt het vlies bovenaan zo dun dat het zwart lijkt.',
+      misvatting: 'Vaak hoor je: "Een bel knapt door de lucht erin." De lucht is niet het probleem. Een bel knapt als het vlies ergens te dun wordt: door uitdrogen, door iets droogs of door zwaartekracht.',
+      probeer: ['Steek een natte vinger in een bel. En een droge?', 'Blaas een bel in een bel in een bel.', 'Doe een beetje suiker of glycerol in het sop. Blijven de bellen langer heel?'],
+      veilig: ['Zeep prikt in je ogen; spoel met water.'],
+      past: [['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/']],
+      docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The unburstable bubble"). Leuk als goocheltruc: maak je eigen rietje stiekem nat en geef een vrijwilliger een droog rietje.',
+      tek: {
+        voor: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3b" x1="290" y1="40" x2="215" y2="120"/>' + tekst(80, 60, 'droog rietje: knal!')),
+        na: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3n" x1="290" y1="40" x2="175" y2="160"/>' + '<path class="zb" d="M140 192 A25 25 0 0 1 190 192"/>' + tekst(80, 60, 'nat rietje: bel blijft heel'))
+      },
+      alt: { voor: 'Een halve zeepbel op een bord met een rietje erbij.', na: 'Een nat rietje steekt door de zeepbel; de bel is heel en er zit een kleinere bel in.' }
     }
+
   ];
 
   window.PROEF_LABELS = {

@@ -99,6 +99,39 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
 .tek .gh{fill:none;stroke:#38bdf8;stroke-width:3;stroke-linecap:round}
 .tek .kp{fill:#6b21a8;stroke:var(--ink);stroke-width:1.5}
 .tek .gl{fill:#e0f2fe;stroke:var(--ink);stroke-width:1}
+.tek .sch{fill:#dbeafe;stroke:#60a5fa;stroke-width:2}
+.tek .gz{fill:#d1d5db;opacity:.55}
+.tek .kt{fill:#fde68a;stroke:var(--ink);stroke-width:1.5}
+.tek .bal3{fill:#fb923c;stroke:var(--ink);stroke-width:2}
+.tek .mk{fill:#f1f5f9}
+.tek .lsg{stroke:#ef4444;stroke-width:7;opacity:.35;stroke-linecap:round}
+.tek .bord{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .s1{fill:#ef4444}.tek .s2{fill:#f97316}.tek .s3{fill:#eab308}.tek .s4{fill:#22c55e}.tek .s5{fill:#a855f7}
+.tek .v{opacity:.45;stroke:none}
+.tek .gw{fill:#22c55e;opacity:.8}
+.tek .bel,.tek .bel circle{fill:#fff;stroke:#64748b;stroke-width:1}
+.tek .tb{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.tek .pe circle{fill:#374151}
+.tek .bkb{fill:#3b82f6;opacity:.35;stroke:var(--ink);stroke-width:1.5}
+.tek .gs{fill:#e7d3b0;stroke:var(--ink);stroke-width:1.5}
+.tek .kl2{fill:#a3a3a3;stroke:var(--ink);stroke-width:1.5}
+.tek .sp{fill:none;stroke:#60a5fa;stroke-width:5;stroke-linecap:round}
+.tek .ei{fill:#fef9ef;stroke:var(--ink);stroke-width:2}
+.tek .cub{fill:#fdba74;stroke:#9a3412;stroke-width:2;opacity:.85}
+.tek .mb{fill:#fef3c7;stroke:var(--ink);stroke-width:2}
+.tek .mbi{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .mb2{fill:#fef3c7;stroke:var(--ink);stroke-width:2}
+.tek .mb3{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .pc{fill:none;stroke:#475569;stroke-width:3}
+.tek .wl{fill:none;stroke:#3b82f6;stroke-width:2}
+.tek .ijs{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}
+.tek .dr2{fill:none;stroke:#78350f;stroke-width:2.5}
+.tek .ring{fill:none;stroke:#9ca3af;stroke-width:5}
+.tek .lat{fill:#d6a86b;stroke:var(--ink);stroke-width:1.5}
+.tek .kr2{fill:#f5f5f4;stroke:#78716c;stroke-width:1.5}
+.tek .zb{fill:#e0f2fe;opacity:.6;stroke:#38bdf8;stroke-width:2.5}
+.tek .ri3b{stroke:#16a34a;stroke-width:6;stroke-linecap:round}
+.tek .ri3n{stroke:#16a34a;stroke-width:6;stroke-linecap:round;opacity:.85}
 </style>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -127,7 +160,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   const lees=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(APP+k)||'null');return v==null?f:v;}catch(e){return f;}};
   const bewaar=(k,v)=>{try{localStorage.setItem(APP+k,JSON.stringify(v));}catch(e){}};
   const P=window.PROEFJES||[], L=window.PROEF_LABELS||{};
-  const VAKNAAM={natuurkunde:'Natuurkunde',scheikunde:'Scheikunde',biologie:'Biologie'};
+  const VAKNAAM={natuurkunde:'Natuurkunde',scheikunde:'Scheikunde',biologie:'Biologie',wiskunde:'Wiskunde'};
   let gedaan=lees('gedaan',{}), voorsp=lees('voorspeld',{});
   let filter=lees('filter',{q:'',vak:'',label:''});
   const tek=(s,alt)=>`<div class="tek" role="img" aria-label="${esc(alt)}">${s}</div>`;
