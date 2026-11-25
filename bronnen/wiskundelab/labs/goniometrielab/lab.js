@@ -138,8 +138,9 @@ const LEVELS=[
   {id:4,title:'Zijde met sinus of cosinus',ex:'sin = o / s · cos = a / s',desc:'Kies sinus of cosinus en bereken een zijde.',maak:vSinCos},
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
-  {id:8,title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
-  {id:7,title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
+  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte])()},
+  {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus en hoeken door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
 const startBeeld=()=>beeldDh(VB_DH,['overstaand','aanliggend','schuin'],'hoek A');
@@ -195,7 +196,7 @@ const WALKS=[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
 ];
-const LAB={id:'goniometrielab',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
+const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a>.',
   uitlegInfo:['Wat is goniometrie?','Goniometrie betekent hoekmeting. Je rekent met de verhoudingen tussen de zijden van een rechthoekige driehoek om hoeken en zijden te vinden.'],
   doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.','Je kunt hoeken berekenen in een balk.'],
