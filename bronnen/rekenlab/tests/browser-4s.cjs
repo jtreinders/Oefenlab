@@ -42,8 +42,17 @@ module.exports = async function round4s({ browser, base, engine }) {
         practice.start({ skillIds: [skillId], seed: 42, sessionId: `4s-${++serial}` });
         Object.assign(practice.session.pending, { tier: 5, variant, seed: 1234 });
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.goto(url + '?proef=' + serial);
+        const fixtureUrl = url + '?proef=' + serial;
+        const navOptions = { waitUntil: 'domcontentloaded' };
+        try {
+          await page.goto(fixtureUrl, navOptions);
+        } catch (error) {
+          if (engine !== 'webkit' || !error.message.includes('WebKit encountered an internal error')) throw error;
+          console.warn(`WebKit-navigatie opnieuw voor ${skillId} ${variant} op ${width}px.`);
+          await page.goto(fixtureUrl, navOptions);
+        }
         await panel.waitFor();
+        assert.deepEqual((await saved()).session.pending, practice.session.pending);
         return currentQuestion(practice.session.pending);
       }
       async function clock(target) {
