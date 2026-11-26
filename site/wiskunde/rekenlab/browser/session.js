@@ -17,7 +17,7 @@ export class Practice {
   if(session&&!learner.sessionIds.includes(session.sessionId))learner.sessionIds.push(session.sessionId);
   for(const [id,state] of Object.entries(learner.skills))state.skillId=id;
   if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
-  this.versionedCoverage=!Object.hasOwn(config,'coveragePolicies');
+  this.versionedCoverage=!Object.hasOwn(config??{},'coveragePolicies');
   if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=v219CoveragePolicies;
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
