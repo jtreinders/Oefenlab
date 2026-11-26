@@ -22,9 +22,9 @@ async function main(){
  // Meetprecisie gebruikt eigen browsercontexten tijdens de schermproeven.
  const round4u=require('../integratie4u/browser.cjs');
  const precision= require('./browser-precision.cjs')({base,afterEngine:round4u}).then(()=>({ok:true}),error=>({ok:false,error}));
- // Start 4J zodra de afzonderlijke browserproeven klaar zijn. De resterende
- // scherm- en leesproeven kunnen dan op hun eigen browsercontext afronden.
- arithmetic=Promise.all([precision,navigation])
+ // De rekenmatrix wacht op de precisiebrowsers. Rekenhuis gebruikt eigen
+ // browsers en opslag en loopt onafhankelijk door tot de gezamenlijke eindcontrole.
+ arithmetic=precision
   .then(()=>require('./browser-arithmetic.cjs')({base,part:'basis-eerste',companion:async browserSetup=>{
    // Deze leerlingproeven gebruiken eigen contexten van dezelfde engines.
    await require('./browser-4p.cjs')(browserSetup);
