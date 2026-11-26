@@ -28,13 +28,8 @@ async function main(){
    // Deze leerlingproeven gebruiken eigen contexten van dezelfde engines.
    await require('./browser-4p.cjs')(browserSetup);
    await require('./browser-classificatie.cjs')(browserSetup);
-   const eerdereRoutes=(async()=>{
-    await require('../integratie4t/browser.cjs')(browserSetup);
-    await require('../integratie4u/browser.cjs')(browserSetup);
-   })();
-   const uitkomsten=await Promise.allSettled([eerdereRoutes,require('../integratie4v/browser.cjs')(browserSetup)]);
-   const fouten=uitkomsten.filter(uitkomst=>uitkomst.status==='rejected').map(uitkomst=>uitkomst.reason);
-   if(fouten.length)throw new AggregateError(fouten,fouten.map(fout=>fout.stack).join('\n'));
+   await require('../integratie4t/browser.cjs')(browserSetup);
+   await require('../integratie4u/browser.cjs')(browserSetup);
   }}))
   .then(()=>({ok:true}),error=>({ok:false,error}));
  let count=0,fixtureNumber=0;const failures=[];

@@ -35,7 +35,11 @@ async function runFollowup(engine,answerStates){
   const port=engine==='chromium'?8116:8117;
   await require('./browser-answer-states.cjs')({engine,port}).catch(error=>errors.push(error));
  }
- await require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede'}).catch(error=>errors.push(error));
+ // 4V gebruikt eigen contexten van dezelfde rekenbrowser, nadat de
+ // mobiele route en de antwoordtoestanden hun browsers hebben gesloten.
+ await require('./browser-arithmetic.cjs')({
+  base,engines:[engine],part:'basis-tweede',companion:require('../integratie4v/browser.cjs'),
+ }).catch(error=>errors.push(error));
  return errors;
 }
 
