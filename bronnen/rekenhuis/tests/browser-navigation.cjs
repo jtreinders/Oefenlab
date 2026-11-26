@@ -3,7 +3,7 @@ const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
-module.exports=async function navigation(){
+module.exports=async function navigation({engines=(process.env.NAV_WEBKIT_ONLY?[webkit]:process.env.NAV_CHROMIUM_ONLY?[chromium]:[chromium,webkit])}={}){
  const serve=`import functools, http.server, sys
 
 class Host(http.server.SimpleHTTPRequestHandler):
@@ -21,7 +21,7 @@ http.server.test(HandlerClass=functools.partial(Host, directory=sys.argv[1]),
  const server=spawn(process.env.PYTHON||'python3',['-u','-c',serve,path.resolve(__dirname,'../../../site')]);
  server.stderr.on('data',()=>{});
  const base=await new Promise((resolve,reject)=>{server.once('error',reject);server.stdout.on('data',s=>{const m=String(s).match(/port (\d+)/);if(m)resolve('http://127.0.0.1:'+m[1]);});});
- try{for(const engine of (process.env.NAV_WEBKIT_ONLY?[webkit]:process.env.NAV_CHROMIUM_ONLY?[chromium]:[chromium,webkit])){
+ try{for(const engine of engines){
   const browser=await engine.launch(engine===chromium&&process.env.REKENHUIS_BROWSER?{executablePath:process.env.REKENHUIS_BROWSER}:{});
   try{
    for(const width of [320,375,390,430,759,760,768,1280,1920]){

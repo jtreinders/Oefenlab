@@ -1,5 +1,5 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
 const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
@@ -8,9 +8,10 @@ const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
 let server,browser,arithmetic,reading;
-// Eigen origins en opslag. De workflow houdt deze proef binnen de eerste
-// browserstap, tegelijk met de oorspronkelijke schermmatrix.
-const navigation=runNavigation().then(()=>null,error=>error);
+// Elke engine doorloopt de volledige navigatieproef op een eigen origin.
+const navigationEngines=process.env.NAV_WEBKIT_ONLY?[webkit]:process.env.NAV_CHROMIUM_ONLY?[chromium]:[chromium,webkit];
+const navigation=Promise.allSettled(navigationEngines.map(engine=>runNavigation({engines:[engine]})))
+ .then(results=>results.find(result=>result.status==='rejected')?.reason??null);
 async function main(){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,generatorVersion,publicQuestion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
