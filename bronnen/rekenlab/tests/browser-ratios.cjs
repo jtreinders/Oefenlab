@@ -28,7 +28,7 @@ async function main(){
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
-    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){await fields.nth(i).fill(String(values[i]));}
+    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){if(method==='touch')await fields.nth(i).tap();await fields.nth(i).fill(String(values[i]));}
      if(method==='keyboard'&&values.length>1){await fields.first().press('Enter');assert.equal(await fields.nth(1).evaluate(e=>e===document.activeElement),true);}
     }
     if(method==='touch')await pg.locator('#check').tap();else await pg.locator('#check').press('Enter');
