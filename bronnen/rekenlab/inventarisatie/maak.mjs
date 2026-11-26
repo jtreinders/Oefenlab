@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';import {generatorVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 const round4sPr = 700;
 const round4uPr = 762;
-const round4vPr = null;
+const round4vPr = 778;
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'overdracht/rekenlab-vaardighedenbank-ontwerp/vaardigheden.json'))).skills;
 const files=execFileSync('rg',['--files','bronnen/rekenlab','site/wiskunde/rekenlab'],{cwd:root,encoding:'utf8'}).trim().split('\n').sort();
