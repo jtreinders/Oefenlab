@@ -1,0 +1,80 @@
+/* Vragenbank: Goniometrie (wiskunde, havo/vwo leerjaar 3)
+   Eigen vragen bij het Goniometrielab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
+   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
+*/
+(function(){
+const L=['../wiskunde/goniometrielab.html?tab=oefen','Oefen dit in het Goniometrielab'];
+TOETSLAB.add({
+ id:'goniometrie', vak:'wiskunde', titel:"Goniometrie", jaren:[3], niveaus:['havo'],
+ omschrijving:"Zijden benoemen, hellingen, tangens, sinus, cosinus en hoeken berekenen, ook in de ruimte.",
+ leerdoelen:[
+  {id:'zijden',t:'Je kunt overstaande en aanliggende rechthoekszijde en schuine zijde aanwijzen.',lab:L},
+  {id:'helling',t:'Je kunt rekenen met hellingsgetal en hellingspercentage.',lab:L},
+  {id:'tan',t:'Je kunt met de tangens een zijde berekenen.',lab:L},
+  {id:'sincos',t:'Je kunt met sinus en cosinus een zijde berekenen.',lab:L},
+  {id:'hoek',t:'Je kunt een hoek berekenen met de inverse.',lab:L},
+  {id:'ruimte',t:'Je kunt hoeken berekenen in een balk.',lab:L}
+ ],
+ vragen:[
+  {ld:'zijden',type:'mc',q:'In driehoek ABC is hoek C recht. Welke zijde is de aanliggende rechthoekszijde van hoek A?',opts:['BC','AC','AB'],a:1,uitleg:'AC zit vast aan hoek A en aan de rechte hoek.',rtti:'R',id:'gon1',familie:'gon1'},
+  {ld:'zijden',type:'mc',q:'In driehoek KLM is hoek M recht. Welke zijde is de aanliggende rechthoekszijde van hoek K?',opts:['LM','KM','KL'],a:1,uitleg:'KM zit vast aan hoek K en aan de rechte hoek.',rtti:'R',id:'gon1-2',familie:'gon1'},
+  {ld:'zijden',type:'mc',q:'In driehoek KLM is hoek M recht. Welke zijde is de aanliggende rechthoekszijde van hoek L?',opts:['KM','LM','KL'],a:1,uitleg:'LM zit vast aan hoek L en aan de rechte hoek.',rtti:'R',id:'gon1-3',familie:'gon1'},
+  {ld:'zijden',type:'mc',q:'In driehoek PQR is hoek R recht. Welke zijde is de aanliggende rechthoekszijde van hoek P?',opts:['QR','PR','PQ'],a:1,uitleg:'PR zit vast aan hoek P en aan de rechte hoek.',rtti:'R',id:'gon1-4',familie:'gon1'},
+  {ld:'zijden',type:'mc',q:'In driehoek DEF is hoek F recht. Welke zijde is de aanliggende rechthoekszijde van hoek D?',opts:['EF','DF','DE'],a:1,uitleg:'DF zit vast aan hoek D en aan de rechte hoek.',rtti:'R',id:'gon1-5',familie:'gon1'},
+  {ld:'zijden',type:'mc',q:'Welke verhouding is sin A?',opts:['overstaand / schuin','aanliggend / schuin','overstaand / aanliggend'],a:0,uitleg:'SOS: sinus = overstaand : schuin.',rtti:'R',id:'gon2',familie:'gon2'},
+  {ld:'zijden',type:'mc',q:'Welke verhouding is cos A?',opts:['overstaand / schuin','aanliggend / schuin','overstaand / aanliggend'],a:1,uitleg:'CAS: cos = aanliggend : schuin.',rtti:'R',id:'gon2-2',familie:'gon2'},
+  {ld:'zijden',type:'mc',q:'Welke verhouding is tan A?',opts:['overstaand / schuin','aanliggend / schuin','overstaand / aanliggend'],a:2,uitleg:'TOA: tan = overstaand : aanliggend.',rtti:'R',id:'gon2-3',familie:'gon2'},
+  {ld:'helling',type:'getal',q:'Een weg stijgt 18 m over 300 m horizontaal. Hoeveel procent is de helling?',a:6,tol:0.05,uitleg:'18 : 300 = 0,06 = 6%.',rtti:'T1',eenheid:'%',id:'gon3',familie:'gon3'},
+  {ld:'helling',type:'getal',q:'Een weg stijgt 12 m over 200 m horizontaal. Hoeveel procent is de helling?',a:6,tol:0.05,uitleg:'12 : 200 = 0,06 = 6%.',rtti:'T1',eenheid:'%',id:'gon3-2',familie:'gon3'},
+  {ld:'helling',type:'getal',q:'Een weg stijgt 10 m over 500 m horizontaal. Hoeveel procent is de helling?',a:2,tol:0.05,uitleg:'10 : 500 = 0,02 = 2%.',rtti:'T1',eenheid:'%',id:'gon3-3',familie:'gon3'},
+  {ld:'helling',type:'getal',q:'Een weg stijgt 4 m over 200 m horizontaal. Hoeveel procent is de helling?',a:2,tol:0.05,uitleg:'4 : 200 = 0,02 = 2%.',rtti:'T1',eenheid:'%',id:'gon3-4',familie:'gon3'},
+  {ld:'helling',type:'getal',q:'Een weg stijgt 7,5 m over 250 m horizontaal. Hoeveel procent is de helling?',a:3,tol:0.05,uitleg:'7,5 : 250 = 0,03 = 3%.',rtti:'T1',eenheid:'%',id:'gon3-5',familie:'gon3'},
+  {ld:'helling',type:'getal',q:'Een helling is 8%. Bereken de hellingshoek op één decimaal.',a:4.6,tol:0.05,uitleg:'tan⁻¹(0,08) ≈ 4,6°.',rtti:'T1',eenheid:'°',fouten:[[8,'8% is geen hoek van 8°. Gebruik tan⁻¹.']],id:'gon4',familie:'gon4'},
+  {ld:'helling',type:'getal',q:'Een helling is 15%. Bereken de hellingshoek op één decimaal.',a:8.5,tol:0.05,uitleg:'tan⁻¹(0,15) ≈ 8,5°.',rtti:'T1',eenheid:'°',fouten:[[15,'15% is geen hoek van 15°. Gebruik tan⁻¹.']],id:'gon4-2',familie:'gon4'},
+  {ld:'helling',type:'getal',q:'Een helling is 12%. Bereken de hellingshoek op één decimaal.',a:6.8,tol:0.05,uitleg:'tan⁻¹(0,12) ≈ 6,8°.',rtti:'T1',eenheid:'°',fouten:[[12,'12% is geen hoek van 12°. Gebruik tan⁻¹.']],id:'gon4-3',familie:'gon4'},
+  {ld:'helling',type:'getal',q:'Een helling is 20%. Bereken de hellingshoek op één decimaal.',a:11.3,tol:0.05,uitleg:'tan⁻¹(0,2) ≈ 11,3°.',rtti:'T1',eenheid:'°',fouten:[[20,'20% is geen hoek van 20°. Gebruik tan⁻¹.']],id:'gon4-4',familie:'gon4'},
+  {ld:'helling',type:'getal',q:'Een helling is 6%. Bereken de hellingshoek op één decimaal.',a:3.4,tol:0.05,uitleg:'tan⁻¹(0,06) ≈ 3,4°.',rtti:'T1',eenheid:'°',fouten:[[6,'6% is geen hoek van 6°. Gebruik tan⁻¹.']],id:'gon4-5',familie:'gon4'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 35° en AC = 6. Bereken BC op één decimaal.',a:4.2,tol:0.05,uitleg:'BC = tan 35° × 6 ≈ 4,2.',rtti:'T1',fouten:[[8.6,'De onbekende staat boven de streep: vermenigvuldig.']],id:'gon5',familie:'gon5'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 30° en AC = 12. Bereken BC op één decimaal.',a:6.9,tol:0.05,uitleg:'BC = tan 30° × 12 ≈ 6,9.',rtti:'T1',fouten:[[20.8,'De onbekende staat boven de streep: vermenigvuldig.']],id:'gon5-2',familie:'gon5'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 62° en AC = 9. Bereken BC op één decimaal.',a:16.9,tol:0.05,uitleg:'BC = tan 62° × 9 ≈ 16,9.',rtti:'T1',fouten:[[4.8,'De onbekende staat boven de streep: vermenigvuldig.']],id:'gon5-3',familie:'gon5'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 35° en AC = 12. Bereken BC op één decimaal.',a:8.4,tol:0.05,uitleg:'BC = tan 35° × 12 ≈ 8,4.',rtti:'T1',fouten:[[17.1,'De onbekende staat boven de streep: vermenigvuldig.']],id:'gon5-4',familie:'gon5'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 25° en AC = 12. Bereken BC op één decimaal.',a:5.6,tol:0.05,uitleg:'BC = tan 25° × 12 ≈ 5,6.',rtti:'T1',fouten:[[25.7,'De onbekende staat boven de streep: vermenigvuldig.']],id:'gon5-5',familie:'gon5'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 50° en BC = 9. Bereken AC op één decimaal.',a:7.6,tol:0.05,uitleg:'AC = 9 : tan 50° ≈ 7,6.',rtti:'T1',id:'gon6',familie:'gon6'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 28° en BC = 4. Bereken AC op één decimaal.',a:7.5,tol:0.05,uitleg:'AC = 4 : tan 28° ≈ 7,5.',rtti:'T1',fouten:[[2.1,'AC staat onder de streep: deel door tan A.']],id:'gon6-2',familie:'gon6'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 50° en BC = 6. Bereken AC op één decimaal.',a:5.0,tol:0.05,uitleg:'AC = 6 : tan 50° ≈ 5.',rtti:'T1',fouten:[[7.2,'AC staat onder de streep: deel door tan A.']],id:'gon6-3',familie:'gon6'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 58° en BC = 12. Bereken AC op één decimaal.',a:7.5,tol:0.05,uitleg:'AC = 12 : tan 58° ≈ 7,5.',rtti:'T1',fouten:[[19.2,'AC staat onder de streep: deel door tan A.']],id:'gon6-4',familie:'gon6'},
+  {ld:'tan',type:'getal',q:'Hoek C is recht, ∠A = 36° en BC = 10. Bereken AC op één decimaal.',a:13.8,tol:0.05,uitleg:'AC = 10 : tan 36° ≈ 13,8.',rtti:'T1',fouten:[[7.3,'AC staat onder de streep: deel door tan A.']],id:'gon6-5',familie:'gon6'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 40° en AB = 9. Bereken BC op één decimaal.',a:5.8,tol:0.05,uitleg:'BC = sin 40° × 9 ≈ 5,8.',rtti:'T1',fouten:[[6.9,'Dat is AC (cosinus). BC is overstaand: sinus.']],id:'gon7',familie:'gon7'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 52° en AB = 8. Bereken BC op één decimaal.',a:6.3,tol:0.05,uitleg:'BC = sin 52° × 8 ≈ 6,3.',rtti:'T1',fouten:[[4.9,'Dat is AC (cosinus). BC is overstaand: sinus.']],id:'gon7-2',familie:'gon7'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 32° en AB = 9. Bereken BC op één decimaal.',a:4.8,tol:0.05,uitleg:'BC = sin 32° × 9 ≈ 4,8.',rtti:'T1',fouten:[[7.6,'Dat is AC (cosinus). BC is overstaand: sinus.']],id:'gon7-3',familie:'gon7'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 52° en AB = 10. Bereken BC op één decimaal.',a:7.9,tol:0.05,uitleg:'BC = sin 52° × 10 ≈ 7,9.',rtti:'T1',fouten:[[6.2,'Dat is AC (cosinus). BC is overstaand: sinus.']],id:'gon7-4',familie:'gon7'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 52° en AB = 11. Bereken BC op één decimaal.',a:8.7,tol:0.05,uitleg:'BC = sin 52° × 11 ≈ 8,7.',rtti:'T1',fouten:[[6.8,'Dat is AC (cosinus). BC is overstaand: sinus.']],id:'gon7-5',familie:'gon7'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 25° en AC = 8. Bereken AB op één decimaal.',a:8.8,tol:0.05,uitleg:'cos 25° = 8 / AB, dus AB = 8 : cos 25° ≈ 8,8.',rtti:'T1',id:'gon8',familie:'gon8'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 57° en AC = 10. Bereken AB op één decimaal.',a:18.4,tol:0.05,uitleg:'cos 57° = 10 / AB, dus AB = 10 : cos 57° ≈ 18,4.',rtti:'T1',fouten:[[5.4,'AB staat onder de streep: deel door cos A.']],id:'gon8-2',familie:'gon8'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 48° en AC = 7. Bereken AB op één decimaal.',a:10.5,tol:0.05,uitleg:'cos 48° = 7 / AB, dus AB = 7 : cos 48° ≈ 10,5.',rtti:'T1',fouten:[[4.7,'AB staat onder de streep: deel door cos A.']],id:'gon8-3',familie:'gon8'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 57° en AC = 8. Bereken AB op één decimaal.',a:14.7,tol:0.05,uitleg:'cos 57° = 8 / AB, dus AB = 8 : cos 57° ≈ 14,7.',rtti:'T1',fouten:[[4.4,'AB staat onder de streep: deel door cos A.']],id:'gon8-4',familie:'gon8'},
+  {ld:'sincos',type:'getal',q:'Hoek C is recht, ∠A = 57° en AC = 5. Bereken AB op één decimaal.',a:9.2,tol:0.05,uitleg:'cos 57° = 5 / AB, dus AB = 5 : cos 57° ≈ 9,2.',rtti:'T1',fouten:[[2.7,'AB staat onder de streep: deel door cos A.']],id:'gon8-5',familie:'gon8'},
+  {ld:'hoek',type:'getal',q:'Hoek C is recht, BC = 4 en AB = 7. Bereken ∠A op één decimaal.',a:34.8,tol:0.05,uitleg:'sin A = 4/7, ∠A = sin⁻¹(4/7) ≈ 34,8°.',rtti:'T1',eenheid:'°',fouten:[[55.2,'Dat is ∠B. Kijk vanuit hoek A.']],id:'gon9',familie:'gon9'},
+  {ld:'hoek',type:'getal',q:'Hoek C is recht, BC = 6 en AB = 13. Bereken ∠A op één decimaal.',a:27.5,tol:0.05,uitleg:'sin A = 6/13, ∠A = sin⁻¹(6/13) ≈ 27,5°.',rtti:'T1',eenheid:'°',fouten:[[62.5,'Dat is ∠B. Kijk vanuit hoek A.']],id:'gon9-2',familie:'gon9'},
+  {ld:'hoek',type:'getal',q:'Hoek C is recht, BC = 4 en AB = 8. Bereken ∠A op één decimaal.',a:30.0,tol:0.05,uitleg:'sin A = 4/8, ∠A = sin⁻¹(4/8) ≈ 30°.',rtti:'T1',eenheid:'°',fouten:[[60.0,'Dat is ∠B. Kijk vanuit hoek A.']],id:'gon9-3',familie:'gon9'},
+  {ld:'hoek',type:'getal',q:'Hoek C is recht, BC = 7 en AB = 11. Bereken ∠A op één decimaal.',a:39.5,tol:0.05,uitleg:'sin A = 7/11, ∠A = sin⁻¹(7/11) ≈ 39,5°.',rtti:'T1',eenheid:'°',fouten:[[50.5,'Dat is ∠B. Kijk vanuit hoek A.']],id:'gon9-4',familie:'gon9'},
+  {ld:'hoek',type:'getal',q:'Hoek C is recht, BC = 2 en AB = 14. Bereken ∠A op één decimaal.',a:8.2,tol:0.05,uitleg:'sin A = 2/14, ∠A = sin⁻¹(2/14) ≈ 8,2°.',rtti:'T1',eenheid:'°',fouten:[[81.8,'Dat is ∠B. Kijk vanuit hoek A.']],id:'gon9-5',familie:'gon9'},
+  {ld:'hoek',type:'getal',q:'Een ladder van 4 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',a:72.5,tol:0.05,uitleg:'cos α = 1,2 / 4, α = cos⁻¹(0,3) ≈ 72,5°.',rtti:'T2',eenheid:'°',id:'gon10',familie:'gon10'},
+  {ld:'hoek',type:'getal',q:'Een ladder van 3 m staat 0,8 m van de muur. Bereken de hoek met de grond op één decimaal.',a:74.5,tol:0.05,uitleg:'cos α = 0,8 / 3, α = cos⁻¹(0,267) ≈ 74,5°.',rtti:'T2',eenheid:'°',id:'gon10-2',familie:'gon10'},
+  {ld:'hoek',type:'getal',q:'Een ladder van 5 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',a:76.1,tol:0.05,uitleg:'cos α = 1,2 / 5, α = cos⁻¹(0,24) ≈ 76,1°.',rtti:'T2',eenheid:'°',id:'gon10-3',familie:'gon10'},
+  {ld:'hoek',type:'getal',q:'Een ladder van 6 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',a:78.5,tol:0.05,uitleg:'cos α = 1,2 / 6, α = cos⁻¹(0,2) ≈ 78,5°.',rtti:'T2',eenheid:'°',id:'gon10-4',familie:'gon10'},
+  {ld:'hoek',type:'getal',q:'Een ladder van 5 m staat 1 m van de muur. Bereken de hoek met de grond op één decimaal.',a:78.5,tol:0.05,uitleg:'cos α = 1 / 5, α = cos⁻¹(0,2) ≈ 78,5°.',rtti:'T2',eenheid:'°',id:'gon10-5',familie:'gon10'},
+  {ld:'ruimte',type:'getal',q:'Balk ABCD.EFGH: AB = 8, BC = 6, CG = 5. Bereken ∠GAC op één decimaal.',a:26.6,tol:0.05,uitleg:'AC = 10; tan ∠GAC = 5/10; ∠GAC ≈ 26,6°.',rtti:'T2',eenheid:'°',id:'gon11',familie:'gon11'},
+  {ld:'ruimte',type:'getal',q:'Balk ABCD.EFGH: AB = 3, BC = 4, CG = 3. Bereken ∠GAC op één decimaal.',a:31.0,tol:0.05,uitleg:'AC = 5; tan ∠GAC = 3/5; ∠GAC ≈ 31°.',rtti:'T2',eenheid:'°',id:'gon11-2',familie:'gon11'},
+  {ld:'ruimte',type:'getal',q:'Balk ABCD.EFGH: AB = 9, BC = 12, CG = 5. Bereken ∠GAC op één decimaal.',a:18.4,tol:0.05,uitleg:'AC = 15; tan ∠GAC = 5/15; ∠GAC ≈ 18,4°.',rtti:'T2',eenheid:'°',id:'gon11-3',familie:'gon11'},
+  {ld:'ruimte',type:'getal',q:'Balk ABCD.EFGH: AB = 6, BC = 8, CG = 3. Bereken ∠GAC op één decimaal.',a:16.7,tol:0.05,uitleg:'AC = 10; tan ∠GAC = 3/10; ∠GAC ≈ 16,7°.',rtti:'T2',eenheid:'°',id:'gon11-4',familie:'gon11'},
+  {ld:'ruimte',type:'getal',q:'Balk ABCD.EFGH: AB = 8, BC = 15, CG = 12. Bereken ∠GAC op één decimaal.',a:35.2,tol:0.05,uitleg:'AC = 17; tan ∠GAC = 12/17; ∠GAC ≈ 35,2°.',rtti:'T2',eenheid:'°',id:'gon11-5',familie:'gon11'},
+  {ld:'hoek',type:'getal',q:'Je staat 30 m van een toren. Je ogen zijn op 1,5 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',a:33.7,tol:0.05,uitleg:'Hoogteverschil 21,5 − 1,5 = 20. tan(hoek) = 20 : 30, hoek ≈ 33,7°.',rtti:'T1',eenheid:'°',fouten:[[35.6,'Trek eerst je ooghoogte van de hoogte af.']],id:'gon12',familie:'gon12'},
+  {ld:'hoek',type:'getal',q:'Je staat 25 m van een toren. Je ogen zijn op 1,6 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',a:38.5,tol:0.05,uitleg:'Hoogteverschil 21,5 − 1,6 = 19,9. tan(hoek) = 19,9 : 25, hoek ≈ 38,5°.',rtti:'T1',eenheid:'°',fouten:[[40.7,'Trek eerst je ooghoogte van de hoogte af.']],id:'gon12-2',familie:'gon12'},
+  {ld:'hoek',type:'getal',q:'Je staat 50 m van een toren. Je ogen zijn op 1,7 m hoogte. De toren is 25 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',a:25.0,tol:0.05,uitleg:'Hoogteverschil 25 − 1,7 = 23,3. tan(hoek) = 23,3 : 50, hoek ≈ 25°.',rtti:'T1',eenheid:'°',fouten:[[26.6,'Trek eerst je ooghoogte van de hoogte af.']],id:'gon12-3',familie:'gon12'},
+  {ld:'hoek',type:'getal',q:'Je staat 25 m van een toren. Je ogen zijn op 1,7 m hoogte. De toren is 15 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',a:28.0,tol:0.05,uitleg:'Hoogteverschil 15 − 1,7 = 13,3. tan(hoek) = 13,3 : 25, hoek ≈ 28°.',rtti:'T1',eenheid:'°',fouten:[[31.0,'Trek eerst je ooghoogte van de hoogte af.']],id:'gon12-4',familie:'gon12'},
+  {ld:'hoek',type:'getal',q:'Je staat 40 m van een toren. Je ogen zijn op 1,7 m hoogte. De toren is 25 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',a:30.2,tol:0.05,uitleg:'Hoogteverschil 25 − 1,7 = 23,3. tan(hoek) = 23,3 : 40, hoek ≈ 30,2°.',rtti:'T1',eenheid:'°',fouten:[[32.0,'Trek eerst je ooghoogte van de hoogte af.']],id:'gon12-5',familie:'gon12'}
+ ]
+});
+})();

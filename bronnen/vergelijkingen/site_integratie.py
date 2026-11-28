@@ -16,7 +16,12 @@ def zonder_donkere_media(tekst):
     return tekst
 
 
+VISIE = '<script src="../../gedeeld/onderwijsvisie.js" defer></script>\n'
+
+
 def maak_site(html):
+    # Het script van de onderwijsvisie komt als laatste in de head (zoals op de site).
+    html = html.replace(VISIE, '')
     html = re.sub(r'@font-face\s*\{[^}]*\}', '', html)
     html = zonder_donkere_media(html)
     html = html.replace('<body>', '<body data-vak="wiskunde">')
@@ -35,5 +40,8 @@ def maak_site(html):
 </head>''')
     html = html.replace('</body>', '<script src="../../gedeeld/uitleg-animatie.js"></script>\n<script src="../../terug.js" defer></script>\n</body>')
     if titel == 'Vergelijkingen · Formules en lijnen':
-        html = html.replace('</head>', '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n</head>')
+        html = re.sub(r'</title>\n?', lambda m: m.group(0) + '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n', html, count=1)
+    if titel == 'Vergelijkingen oplossen':
+        html = html.replace('</head>', '  <link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/index.html">\n</head>')
+    html = html.replace('</head>', VISIE + '</head>', 1)
     return html

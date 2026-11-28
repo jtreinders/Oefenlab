@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefjeslab</title>
+<meta name="description" content="Proefjes om echt thuis of in de klas te doen: eerst voorspellen, dan uitproberen en daarna begrijpen waarom het werkt.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Overzicht */
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.filters label{display:grid;gap:4px;font-weight:700;font-size:.95rem;flex:1 1 200px}
+.filters input,.filters select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.proefgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.ptegel{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
+.ptegel:hover{border-color:var(--vak)}
+.ptegel .thumb{background:var(--ol-bg);border-bottom:1px solid var(--line);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center}
+.ptegel .thumb svg{width:100%;height:100%}
+.ptegel .tt{padding:10px 12px 12px;display:grid;gap:6px;align-content:start}
+.ptegel strong{font-size:1.08rem}
+.ptegel span.small{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.lbl{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;border:1.5px solid var(--line);background:var(--card)}
+.lbl.thuis{border-color:#17703f;color:#17703f}
+.lbl.begeleiding{border-color:#8a5a00;color:#8a5a00}
+.lbl.docent{border-color:#b3261e;color:#b3261e}
+.lbl.gedaan{border-color:var(--vak);color:var(--vak)}
+.leeg{padding:16px}
+/* Proefkaart */
+.terugknop{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.terugknop:hover{border-color:var(--vak)}
+.card ol.stappen,.card ul.lijst{margin:.3em 0 0;padding-left:1.3em}
+.card ol.stappen li,.card ul.lijst li{margin:.25em 0}
+.verborgen-na{opacity:.55}
+.stage.tekening{height:auto;padding:10px;background:var(--card)}
+.stage.tekening svg{width:100%;height:auto;display:block}
+.vbar .seg button{min-height:40px}
+.waarschuwing{background:var(--ol-hint-bg,#fff4d6);border-left:5px solid var(--ol-hint,#8a5a00);border-radius:10px;padding:10px 12px}
+.waarschuwing.docent{background:var(--badwash,#fbe9e7);border-left-color:#b3261e}
+.waarschuwing ul{margin:.3em 0 0;padding-left:1.2em}
+.misv{border-left:5px solid var(--vak);background:var(--wash);border-radius:10px;padding:10px 12px}
+.pastbij a{font-weight:700;color:var(--vak)}
+.gedaanrij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* Tekeningen */
+.tek .l{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tek .dun{stroke-width:1.6}
+.tek .w{fill:#cfe6f5;stroke:none}
+.tek .ac{fill:none;stroke:var(--vak);stroke-width:2.5;stroke-linecap:round}
+.tek .acf{fill:var(--vak);stroke:none}
+.tek .tx{font:600 14px var(--font-body,'Atkinson Hyperlegible',sans-serif);fill:var(--ink)}
+.tek .txl{font:600 14px var(--font-body,'Atkinson Hyperlegible',sans-serif);fill:#fff}
+.tek .vl{fill:#f59e0b;stroke:#b45309;stroke-width:1.2}
+.tek .vlp{fill:#a855f7;opacity:.6}
+.tek .rk{fill:#d1d5db;stroke:#9ca3af;stroke-width:1}
+.tek .ap{fill:#fca5a5;stroke:var(--ink);stroke-width:2.5}
+.tek .ri{fill:#bbf7d0;stroke:var(--ink);stroke-width:2}
+.tek .ri2{fill:#f3f4f6;stroke:var(--ink);stroke-width:2}
+.tek .ri3{fill:none;stroke:#16a34a;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.tek .hu{fill:#fde2c8;stroke:var(--ink);stroke-width:2}
+.tek .bl{fill:#fef3c7;stroke:var(--ink);stroke-width:2}
+.tek .pa{stroke:#e5e7eb;stroke-width:12;stroke-linecap:round}
+.tek .pp{fill:#fff;stroke:var(--line);stroke-width:2}
+.tek .ka{fill:#fca5a5;stroke:var(--ink);stroke-width:2}
+.tek .la{fill:#4b5563;stroke:var(--ink);stroke-width:1.5}
+.tek .ls{stroke:#dc2626;stroke-width:2.5}
+.tek .lsf{fill:#fecaca;opacity:.55;stroke:none}
+.tek .bk{fill:#e7e5e4;stroke:var(--ink);stroke-width:2}
+.tek .sl{fill:none;stroke:#9ca3af;stroke-width:6;stroke-linecap:round}
+.tek .slw{fill:none;stroke:#7cc0e8;stroke-width:6;stroke-linecap:round}
+.tek .fl{fill:#eff6ff;stroke:var(--ink);stroke-width:2.5}
+.tek .kr circle{fill:#fff;stroke:var(--ink);stroke-width:1}
+.tek .sn{fill:#fff;stroke:#9ca3af;stroke-width:1.5}
+.tek .ma{fill:#9ca3af;stroke:var(--ink);stroke-width:2}
+.tek .bt{fill:#fbbf24;stroke:var(--ink);stroke-width:2}
+.tek .cu{fill:none;stroke:#b45309;stroke-width:2.5}
+.tek .st{stroke:#64748b;stroke-width:6;stroke-linecap:round;opacity:.8}
+.tek .st.fade{opacity:.12}
+.tek .ol{fill:#fde68a;opacity:.7}
+.tek .ci{fill:#fde047;stroke:var(--ink);stroke-width:2}
+.tek .cuf{fill:#d97706;stroke:var(--ink);stroke-width:1.5}
+.tek .zn{fill:#cbd5e1;stroke:var(--ink);stroke-width:1.5}
+.tek .kl{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .dr{fill:none;stroke:#dc2626;stroke-width:2.5}
+.tek .pz{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.tek .lu{fill:#fff}
+.tek .bal{fill:#f9a8d4;stroke:var(--ink);stroke-width:2.5}
+.tek .bal2{fill:#93c5fd;opacity:.5;stroke:var(--ink);stroke-width:2.5}
+.tek .pb{fill:#fef08a;opacity:.85;stroke:#a16207;stroke-width:1}
+.tek .str{fill:none;stroke:#60a5fa;stroke-width:4;stroke-linecap:round}
+.tek .zon{fill:#fde047;stroke:#ca8a04;stroke-width:2}
+.tek .lens{fill:#e0f2fe;stroke:var(--ink);stroke-width:2}
+.tek .tel{fill:#1f2937;stroke:var(--ink);stroke-width:2}
+.tek .tr{fill:#e0f2fe;opacity:.8;stroke:var(--ink);stroke-width:2}
+.tek .tr2{fill:none;stroke:#94a3b8;stroke-width:2}
+.tek .donker{fill:#111827}
+.tek .gh{fill:none;stroke:#38bdf8;stroke-width:3;stroke-linecap:round}
+.tek .kp{fill:#6b21a8;stroke:var(--ink);stroke-width:1.5}
+.tek .gl{fill:#e0f2fe;stroke:var(--ink);stroke-width:1}
+.tek .sch{fill:#dbeafe;stroke:#60a5fa;stroke-width:2}
+.tek .gz{fill:#d1d5db;opacity:.55}
+.tek .kt{fill:#fde68a;stroke:var(--ink);stroke-width:1.5}
+.tek .bal3{fill:#fb923c;stroke:var(--ink);stroke-width:2}
+.tek .mk{fill:#f1f5f9}
+.tek .lsg{stroke:#ef4444;stroke-width:7;opacity:.35;stroke-linecap:round}
+.tek .bord{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .s1{fill:#ef4444}.tek .s2{fill:#f97316}.tek .s3{fill:#eab308}.tek .s4{fill:#22c55e}.tek .s5{fill:#a855f7}
+.tek .v{opacity:.45;stroke:none}
+.tek .gw{fill:#22c55e;opacity:.8}
+.tek .bel,.tek .bel circle{fill:#fff;stroke:#64748b;stroke-width:1}
+.tek .tb{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.tek .pe circle{fill:#374151}
+.tek .bkb{fill:#3b82f6;opacity:.35;stroke:var(--ink);stroke-width:1.5}
+.tek .gs{fill:#e7d3b0;stroke:var(--ink);stroke-width:1.5}
+.tek .kl2{fill:#a3a3a3;stroke:var(--ink);stroke-width:1.5}
+.tek .sp{fill:none;stroke:#60a5fa;stroke-width:5;stroke-linecap:round}
+.tek .ei{fill:#fef9ef;stroke:var(--ink);stroke-width:2}
+.tek .cub{fill:#fdba74;stroke:#9a3412;stroke-width:2;opacity:.85}
+.tek .mb{fill:#fef3c7;stroke:var(--ink);stroke-width:2}
+.tek .mbi{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .mb2{fill:#fef3c7;stroke:var(--ink);stroke-width:2}
+.tek .mb3{fill:#fff;stroke:var(--ink);stroke-width:2}
+.tek .pc{fill:none;stroke:#475569;stroke-width:3}
+.tek .wl{fill:none;stroke:#3b82f6;stroke-width:2}
+.tek .ijs{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}
+.tek .dr2{fill:none;stroke:#78350f;stroke-width:2.5}
+.tek .ring{fill:none;stroke:#9ca3af;stroke-width:5}
+.tek .lat{fill:#d6a86b;stroke:var(--ink);stroke-width:1.5}
+.tek .kr2{fill:#f5f5f4;stroke:#78716c;stroke-width:1.5}
+.tek .zb{fill:#e0f2fe;opacity:.6;stroke:#38bdf8;stroke-width:2.5}
+.tek .ri3b{stroke:#16a34a;stroke-width:6;stroke-linecap:round}
+.tek .ri3n{stroke:#16a34a;stroke-width:6;stroke-linecap:round;opacity:.85}
+</style>
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Proefjeslab <small>echt uitproberen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="grow"></span>
+    <a class="terugknop hidden" id="naaroverzicht" href="#">← Alle proefjes</a>
+  </header>
+  <div id="inhoud"></div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: over dit lab</summary>
+    <p>Elk proefje volgt <b>voorspellen – bekijken – verklaren</b>. De leerling kiest eerst wat er gaat gebeuren. Pas daarna verschijnen de uitkomst, de uitleg en de tekening ná de proef.</p>
+    <p>Het blok <b>Vaak gehoord</b> noemt een gangbare maar onvolledige of foute verklaring, zoals die in filmpjes op sociale media vaak voorkomt.</p>
+    <p>Veiligheidslabels: <b>Thuis</b> = veilig met spullen uit huis; <b>Met begeleiding</b> = volwassene erbij of op school; <b>Alleen docentdemo</b> = niet door leerlingen. Volg altijd de veiligheidsregels van je school.</p>
+    <p>De tekeningen zijn schematisch. Eigen foto’s en filmpjes volgen.</p>
+  </details>
+</div>
+<script src="proefjes.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const APP='proefjeslab_';
+  const lees=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(APP+k)||'null');return v==null?f:v;}catch(e){return f;}};
+  const bewaar=(k,v)=>{try{localStorage.setItem(APP+k,JSON.stringify(v));}catch(e){}};
+  const P=window.PROEFJES||[], L=window.PROEF_LABELS||{};
+  const VAKNAAM={natuurkunde:'Natuurkunde',scheikunde:'Scheikunde',biologie:'Biologie',wiskunde:'Wiskunde'};
+  let gedaan=lees('gedaan',{}), voorsp=lees('voorspeld',{});
+  let filter=lees('filter',{q:'',vak:'',label:''});
+  const tek=(s,alt)=>`<div class="tek" role="img" aria-label="${esc(alt)}">${s}</div>`;
+  const lbl=p=>`<span class="lbl ${p.label}">${esc(L[p.label].naam)}</span>`;
+
+  /* ---------- overzicht ---------- */
+  function overzicht(){
+    document.body.dataset.vak='natuurkunde';
+    document.title='Proefjeslab';
+    $('#naaroverzicht').classList.add('hidden');
+    const vakken=[...new Set(P.map(p=>p.vak))];
+    $('#inhoud').innerHTML=`<section class="card">
+      <h2>Kies een proefje</h2>
+      <p class="hand">Doe de proef echt. Voorspel eerst wat er gebeurt. Daarna lees je waarom het zo werkt.</p>
+      <div class="filters" role="search">
+        <label>Zoek<input id="q" type="search" value="${esc(filter.q)}" placeholder="bijvoorbeeld ballon of licht"></label>
+        <label>Vak<select id="fv"><option value="">Alle vakken</option>${vakken.map(v=>`<option value="${v}" ${filter.vak===v?'selected':''}>${VAKNAAM[v]||v}</option>`).join('')}</select></label>
+        <label>Veiligheid<select id="fl"><option value="">Alles</option>${Object.keys(L).map(k=>`<option value="${k}" ${filter.label===k?'selected':''}>${esc(L[k].naam)}</option>`).join('')}</select></label>
+      </div>
+      <div class="proefgrid" id="grid"></div>
+    </section>`;
+    const upd=()=>{filter={q:$('#q').value,vak:$('#fv').value,label:$('#fl').value};bewaar('filter',filter);tegels();};
+    $('#q').oninput=upd;$('#fv').onchange=upd;$('#fl').onchange=upd;
+    tegels();
+  }
+  function tegels(){
+    const q=filter.q.trim().toLowerCase();
+    const lijst=P.filter(p=>(!filter.vak||p.vak===filter.vak)&&(!filter.label||p.label===filter.label)&&
+      (!q||(p.titel+' '+p.kort+' '+p.onderwerp+' '+p.nodig.join(' ')).toLowerCase().includes(q)));
+    $('#grid').innerHTML=lijst.length?lijst.map(p=>`<a class="ptegel" href="#${p.id}">
+        <div class="thumb">${tek(p.tek.voor,p.alt.voor)}</div>
+        <div class="tt"><strong>${esc(p.titel)}</strong><span class="small">${esc(p.kort)}</span>
+        <span class="chips">${lbl(p)}<span class="lbl">${esc(VAKNAAM[p.vak]||p.vak)} · ${esc(p.onderwerp)}</span>${gedaan[p.id]?'<span class="lbl gedaan">✓ gedaan</span>':''}</span></div></a>`).join('')
+      :`<p class="leeg">Geen proefjes gevonden. Probeer een ander woord of zet de filters op “Alle”.</p>`;
+  }
+
+  /* ---------- één proefje ---------- */
+  let toon='voor';
+  function proef(p){
+    document.body.dataset.vak=p.vak;
+    document.title=p.titel+' · Proefjeslab';
+    $('#naaroverzicht').classList.remove('hidden');
+    const keuze=voorsp[p.id];               // index van de gekozen optie, of undefined
+    const klaar=keuze!=null;
+    toon=klaar?'na':'voor';
+    const opt=p.voorspel.opties;
+    const veiligKlasse=p.label==='docent'?'waarschuwing docent':'waarschuwing';
+    $('#inhoud').innerHTML=`<div class="layout">
+      <main class="left">
+        <section class="card">
+          <h2>${esc(p.titel)}</h2>
+          <p>${esc(p.kort)}</p>
+          <p class="chips">${lbl(p)}<span class="lbl">${esc(VAKNAAM[p.vak]||p.vak)} · ${esc(p.onderwerp)}</span><span class="lbl">${esc(p.tijd)}</span></p>
+          <div class="${veiligKlasse}"><b>${p.label==='docent'?'⚠ Alleen docentdemo.':'! Veilig werken'}</b> ${esc(L[p.label].uitleg)}
+            <ul>${p.veilig.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>
+        </section>
+        <section class="card"><h3>Wat heb je nodig?</h3><ul class="lijst">${p.nodig.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></section>
+        <section class="card"><h3>Zo doe je het</h3><ol class="stappen">${p.stappen.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>
+        <section class="card step"><h3><span class="num">?</span>Voorspel eerst</h3>
+          <p><b>${esc(p.voorspel.vraag)}</b></p>
+          <div class="choices">${opt.map((o,i)=>`<button type="button" class="choice ${klaar&&o.goed?'ok':''} ${klaar&&i===keuze&&!o.goed?'no':''}" data-i="${i}" ${klaar?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+          <div class="fb ${klaar?(opt[keuze].goed?'good':'bad'):''}" id="fb" aria-live="polite">${klaar?fbTekst(opt[keuze]):''}</div>
+          ${klaar?'<button type="button" class="link" id="opnieuw">Opnieuw voorspellen</button>':'<p class="small">Kies eerst. Daarna zie je wat er gebeurt en waarom.</p>'}
+        </section>
+        <div id="na" ${klaar?'':'hidden'}>
+          <section class="card"><h3>Wat zie je?</h3><p>${esc(p.zie)}</p></section>
+          <section class="card"><h3>Waarom gebeurt dit?</h3><p>${esc(p.waarom)}</p>
+            <details class="dieper"><summary>Dieper: voor wie meer wil weten</summary><p>${esc(p.dieper)}</p></details></section>
+          <section class="card"><h3>Vaak gehoord, maar…</h3><div class="misv"><p>${esc(p.misvatting)}</p></div></section>
+          <section class="card"><h3>Probeer ook</h3><p class="small">Verander één ding tegelijk. Dan weet je wat het verschil maakt.</p><ul class="lijst">${p.probeer.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>
+          ${p.past.length?`<section class="card pastbij"><h3>Past bij</h3><ul class="lijst">${p.past.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></section>`:''}
+          <section class="card gedaanrij"><button type="button" class="btn ${gedaan[p.id]?'sec':''}" id="gedaan" aria-pressed="${!!gedaan[p.id]}">${gedaan[p.id]?'✓ Gedaan':'Ik heb dit proefje gedaan'}</button>
+            <span class="small">Dit wordt alleen in deze browser bewaard.</span></section>
+          <details class="card docent uitklap"><summary>Voor de docent</summary><p>${esc(p.docent)}</p></details>
+        </div>
+        <p><a class="terugknop" href="#">← Alle proefjes</a></p>
+      </main>
+      <aside class="viewer-card" aria-label="Tekening van de proef">
+        <div class="stage tekening" id="stage"></div>
+        <div class="vbar"><span class="seg vseg" role="group" aria-label="Kies de tekening">
+          <button type="button" data-t="voor" class="chipbtn">Voor de proef</button>
+          <button type="button" data-t="na" class="chipbtn">Na de proef</button></span></div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+      </aside></div>`;
+    tekening(p);
+    document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{if(b.disabled)return;toon=b.dataset.t;tekening(p);});
+    document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+      voorsp[p.id]=+b.dataset.i;bewaar('voorspeld',voorsp);proef(p);
+    });
+    const o=$('#opnieuw');if(o)o.onclick=()=>{delete voorsp[p.id];bewaar('voorspeld',voorsp);proef(p);};
+    const g=$('#gedaan');if(g)g.onclick=()=>{if(gedaan[p.id])delete gedaan[p.id];else gedaan[p.id]=true;bewaar('gedaan',gedaan);
+      g.textContent=gedaan[p.id]?'✓ Gedaan':'Ik heb dit proefje gedaan';g.classList.toggle('sec',!!gedaan[p.id]);g.setAttribute('aria-pressed',String(!!gedaan[p.id]));};
+    window.scrollTo(0,0);
+  }
+  function fbTekst(o){return o.goed?`✓ <b>Goed voorspeld.</b> ${esc(o.fb)} Doe de proef en kijk of het klopt.`
+    :`✗ <b>Dat gebeurt niet.</b> ${esc(o.fb)} Doe de proef en kijk wat er wél gebeurt.`;}
+  function tekening(p){
+    const klaar=voorsp[p.id]!=null;
+    if(!klaar)toon='voor';
+    $('#stage').innerHTML=tek(p.tek[toon],p.alt[toon]);
+    $('#caption').innerHTML=`<div class="hand">${toon==='voor'?'Zo begin je.':'Zo ziet het eruit na de proef.'}${klaar?'':' De tekening ná de proef zie je nadat je hebt voorspeld.'}</div>`;
+    document.querySelectorAll('.vseg button').forEach(b=>{
+      b.setAttribute('aria-pressed',String(b.dataset.t===toon));
+      b.disabled=b.dataset.t==='na'&&!klaar;
+    });
+  }
+
+  /* ---------- route ---------- */
+  function route(){
+    const id=decodeURIComponent(location.hash.slice(1));
+    const p=P.find(x=>x.id===id);
+    if(p)proef(p);else overzicht();
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

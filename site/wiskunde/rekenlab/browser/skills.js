@@ -1,4 +1,7 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {round4uRows,round4uPolicies} from './opgaven4u/runtime.js';
+import {round4tRows,round4tPolicies} from './opgaven4t/runtime.js';
+import {round4sRows,round4sPolicies} from './opgaven4s/runtime.js';
 import {statisticsRows,statisticsPolicies} from './gegevens4q/index.js';
 import {geometryRows,geometryPolicies} from './meetkunde4p/runtime.js';
 import {round4oRows,round4oPolicies} from './breuken4o/runtime.js';
@@ -249,6 +252,12 @@ export const v215Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,
 const classification=geometryRows.find(s=>s.id==='rk.m.025');
 skills[classification.id]=classification;
 coveragePolicies[classification.id]=geometryPolicies[classification.id];
+export const v216Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const skill of round4sRows){skills[skill.id]=skill;coveragePolicies[skill.id]=round4sPolicies[skill.id];}
+export const v217Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const skill of round4tRows){skills[skill.id]=skill;coveragePolicies[skill.id]=round4tPolicies[skill.id];}
+export const v218Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+for(const skill of round4uRows){skills[skill.id]=skill;coveragePolicies[skill.id]=round4uPolicies[skill.id];}
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.

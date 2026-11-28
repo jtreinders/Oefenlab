@@ -15,7 +15,7 @@ export const aantallenEnNul = kandidaat('rk.g.001', ['tellen', 'samenstellen'], 
   }), trek);
   const meervoud = tier === 5 ? 'driehoeken' : 'fiches';
   return {
-    prompt: samenstellen ? `Maak een verzameling van ${aantal} ${meervoud}. Kies zelf de vakjes.`
+    prompt: samenstellen ? `Maak een verzameling van ${aantal} ${aantal === 1 ? doelSymbool : meervoud}. Kies zelf de vakjes.`
       : `Hoeveel ${meervoud} zie je?${tier >= 3 ? ' Tel alleen de gevraagde vorm.' : ''}`,
     visual: { soort: 'verzameling', vakken, doelSymbool, ...(samenstellen ? { opdracht: aantal } : { objecten }) },
     velden: [getal('aantal', samenstellen ? 'Gemaakte verzameling' : 'Aantal', samenstellen

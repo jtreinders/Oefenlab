@@ -27,10 +27,49 @@ FILES += ['bouwronde4q/'+name for name in (
  'gegevens.mjs','index.mjs','invoer.mjs','onderdelen.css','onderdelen.mjs',
  'rk-b-003.mjs','rk-b-020.mjs','rk-b-021.mjs','rk-b-026.mjs'
 )]
+FILES += ['bouwronde4s-a/'+name for name in (
+ 'beeld.mjs','opgave.mjs','index.mjs','rk-m-020.mjs','rk-m-022.mjs','rk-m-013.mjs','rk-m-014.mjs'
+)]
+FILES += ['bouwronde4s-b/'+name for name in (
+ 'beeld.mjs','lichamen.mjs','index.mjs','weergave.mjs','rk-m-017.mjs','rk-v-019.mjs',
+ 'rk-m-030.mjs','rk-b-030.mjs'
+)]
+FILES += ['integratie4s/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.css')]
+FILES += ['bouwronde4t-a/'+name for name in (
+ 'beeld.mjs','index.mjs','rk-g-001.mjs','rk-g-018.mjs','rk-g-050.mjs','rk-v-006.mjs'
+)]
+FILES += ['bouwronde4t-b/'+name for name in (
+ 'beeld.mjs','index.mjs','rk-m-018.mjs','rk-m-031.mjs','rk-b-005.mjs','rk-b-031.mjs'
+)]
+FILES += ['integratie4t/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.css')]
+FILES += ['bouwronde4u-a/'+name for name in ('index.mjs','rk-g-019.mjs','rk-g-020.mjs','rk-v-022.mjs','rk-b-001.mjs')]
+FILES += ['bouwronde4u-b/'+name for name in ('beeld.mjs','index.mjs','rk-m-032.mjs','rk-b-032.mjs','rk-b-039.mjs')]
+FILES += ['integratie4u/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.css')]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith('bouwronde4q/'):
+  if name.startswith(('bouwronde4t-a/','bouwronde4t-b/','integratie4t/','bouwronde4u-a/','bouwronde4u-b/','integratie4u/')):
+   folder=Path(name).parent.name
+   ronde=folder.removeprefix('bouwronde').removeprefix('integratie').split('-')[0]
+   integratie=folder.startswith('integratie')
+   dest=TARGET.parent/f'opgaven{ronde}'
+   if not integratie:dest/=folder[-1]
+   dest/=Path(name).name
+   if integratie:
+    text=text.replace(f"'../bouwronde{ronde}-a/","'./a/").replace(f"'../bouwronde{ronde}-b/","'./b/")
+    text=text.replace("'../bouwronde4s-a/","'../opgaven4s/a/")
+   else:
+    text=text.replace("'../../../site/wiskunde/rekenlab/","'../../").replace("'../bouwronde4s-a/","'../../opgaven4s/a/").replace("'../bouwronde4s-b/","'../../opgaven4s/b/").replace("'../bouwronde4q/","'../../gegevens4q/")
+  elif name.startswith(('bouwronde4s-a/','bouwronde4s-b/','integratie4s/')):
+   folder=Path(name).parent.name
+   dest=TARGET.parent/'opgaven4s'
+   if folder!='integratie4s':dest/=folder[-1]
+   dest/=Path(name).name
+   if folder=='integratie4s':
+    text=text.replace("'../bouwronde4s-a/","'./a/").replace("'../bouwronde4s-b/","'./b/")
+   else:
+    text=text.replace("'../../../site/wiskunde/rekenlab/","'../../").replace("'../bouwronde4s-a/","'../a/").replace("'../bouwronde4q/","'../../gegevens4q/")
+  elif name.startswith('bouwronde4q/'):
    dest=TARGET.parent/'gegevens4q'/Path(name).name
    text=text.replace("'../../../site/wiskunde/rekenlab/","'../")
   elif name.startswith(('bouwronde4p/','integratie4p/')):

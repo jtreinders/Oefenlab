@@ -1,0 +1,81 @@
+/* Vragenbank: Allerlei verbanden (wiskunde, havo/vwo leerjaar 3)
+   Eigen vragen bij het Verbandenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
+   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
+*/
+(function(){
+const L=['../wiskunde/verbandenlab.html?tab=oefen','Oefen dit in het Verbandenlab'];
+TOETSLAB.add({
+ id:'verbanden', vak:'wiskunde', titel:"Allerlei verbanden", jaren:[3], niveaus:['havo'],
+ omschrijving:"Periodieke verbanden, machtsfuncties en hogeremachtsvergelijkingen.",
+ leerdoelen:[
+  {id:'per',t:'Je kunt periode, evenwichtsstand en amplitude bepalen.',lab:L},
+  {id:'vooruit',t:'Je kunt met de periode vooruit rekenen.',lab:L},
+  {id:'vorm',t:'Je kunt de grafiek van een machtsfunctie herkennen.',lab:L},
+  {id:'top',t:'Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.',lab:L},
+  {id:'vgl',t:'Je kunt vergelijkingen xⁿ = c oplossen.',lab:L}
+ ],
+ vragen:[
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 14 en laagste punt 2. Bereken de evenwichtsstand.',a:8,tol:0.05,uitleg:'(14 + 2) : 2 = 8.',rtti:'T1',id:'ver1',familie:'ver1'},
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 8 en laagste punt 2. Bereken de evenwichtsstand.',a:5.0,tol:0.05,uitleg:'(8 + 2) : 2 = 5.',rtti:'T1',id:'ver1-2',familie:'ver1'},
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 10 en laagste punt 2. Bereken de evenwichtsstand.',a:6.0,tol:0.05,uitleg:'(10 + 2) : 2 = 6.',rtti:'T1',id:'ver1-3',familie:'ver1'},
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 3 en laagste punt −1. Bereken de evenwichtsstand.',a:1.0,tol:0.05,uitleg:'(3 + −1) : 2 = 1.',rtti:'T1',id:'ver1-4',familie:'ver1'},
+  {ld:'per',type:'getal',q:'Een periodieke grafiek heeft hoogste punt 15 en laagste punt −1. Bereken de evenwichtsstand.',a:7.0,tol:0.05,uitleg:'(15 + −1) : 2 = 7.',rtti:'T1',id:'ver1-5',familie:'ver1'},
+  {ld:'per',type:'getal',q:'Hoogste punt 14, laagste punt 2. Bereken de amplitude.',a:6,tol:0.05,uitleg:'14 − 8 = 6.',rtti:'T1',fouten:[[12,'Dat is het verschil. De amplitude is de helft.']],id:'ver2',familie:'ver2'},
+  {ld:'per',type:'getal',q:'Hoogste punt 6, laagste punt −4. Bereken de amplitude.',a:5,tol:0.05,uitleg:'(6 − −4) : 2 = 5.',rtti:'T1',fouten:[[10,'Dat is het verschil. De amplitude is de helft.']],id:'ver2-2',familie:'ver2'},
+  {ld:'per',type:'getal',q:'Hoogste punt 2, laagste punt −2. Bereken de amplitude.',a:2,tol:0.05,uitleg:'(2 − −2) : 2 = 2.',rtti:'T1',fouten:[[4,'Dat is het verschil. De amplitude is de helft.']],id:'ver2-3',familie:'ver2'},
+  {ld:'per',type:'getal',q:'Hoogste punt 19, laagste punt 3. Bereken de amplitude.',a:8,tol:0.05,uitleg:'(19 − 3) : 2 = 8.',rtti:'T1',fouten:[[16,'Dat is het verschil. De amplitude is de helft.']],id:'ver2-4',familie:'ver2'},
+  {ld:'per',type:'getal',q:'Hoogste punt 12, laagste punt 0. Bereken de amplitude.',a:6,tol:0.05,uitleg:'(12 − 0) : 2 = 6.',rtti:'T1',fouten:[[12,'Dat is het verschil. De amplitude is de helft.']],id:'ver2-5',familie:'ver2'},
+  {ld:'vooruit',type:'getal',q:'Een patroon heeft periode 5. y(2) = 7. Wat is y(47)?',a:7,tol:0.05,uitleg:'47 = 9 × 5 + 2, dus y(47) = y(2) = 7.',rtti:'T1',id:'ver3',familie:'ver3'},
+  {ld:'vooruit',type:'getal',q:'Een patroon heeft periode 8. y(2) = 4. Wat is y(74)?',a:4,tol:0.05,uitleg:'74 = 9 × 8 + 2, dus y(74) = y(2) = 4.',rtti:'T1',id:'ver3-2',familie:'ver3'},
+  {ld:'vooruit',type:'getal',q:'Een patroon heeft periode 6. y(1) = 0. Wat is y(73)?',a:0,tol:0.05,uitleg:'73 = 12 × 6 + 1, dus y(73) = y(1) = 0.',rtti:'T1',id:'ver3-3',familie:'ver3'},
+  {ld:'vooruit',type:'getal',q:'Een patroon heeft periode 3. y(1) = 5. Wat is y(31)?',a:5,tol:0.05,uitleg:'31 = 10 × 3 + 1, dus y(31) = y(1) = 5.',rtti:'T1',id:'ver3-4',familie:'ver3'},
+  {ld:'vooruit',type:'getal',q:'Een patroon heeft periode 8. y(1) = 3. Wat is y(73)?',a:3,tol:0.05,uitleg:'73 = 9 × 8 + 1, dus y(73) = y(1) = 3.',rtti:'T1',id:'ver3-5',familie:'ver3'},
+  {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = x⁴','y = −2x³','y = 3x²'],a:1,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4',familie:'ver4'},
+  {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = 3x⁵','y = −3x⁴','y = 3x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-2',familie:'ver4'},
+  {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = x⁵','y = −x⁴','y = x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-3',familie:'ver4'},
+  {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = −2x⁵','y = 2x⁴','y = −2x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-4',familie:'ver4'},
+  {ld:'vorm',type:'mc',q:'Welke grafiek heeft een S-vorm?',opts:['y = x³','y = −x⁴','y = x²'],a:0,uitleg:'Oneven macht: S-vorm.',rtti:'R',id:'ver4-5',familie:'ver4'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 2(x − 1)³ + 4?',opts:['(1, 4)','(−1, 4)','(4, 1)'],a:0,uitleg:'(p, q) = (1, 4).',rtti:'R',id:'ver5',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 3(x − 3)³ − 4?',opts:['(3, −4)','(−3, −4)','(−4, 3)'],a:0,uitleg:'(p, q) = (3, −4).',rtti:'R',id:'ver5-2',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = −(x + 2)³ + 5?',opts:['(−2, 5)','(2, 5)','(5, −2)'],a:0,uitleg:'(p, q) = (−2, 5).',rtti:'R',id:'ver5-3',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 3(x + 4)³ − 5?',opts:['(−4, −5)','(4, −5)','(−5, −4)'],a:0,uitleg:'(p, q) = (−4, −5).',rtti:'R',id:'ver5-4',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Wat is het symmetriepunt van y = 0,5(x + 2)³ + 3?',opts:['(−2, 3)','(2, 3)','(3, −2)'],a:0,uitleg:'(p, q) = (−2, 3).',rtti:'R',id:'ver5-5',familie:'ver5'},
+  {ld:'top',type:'mc',q:'Heeft y = −(x + 2)⁴ − 3 een top of een symmetriepunt?',opts:['een top (−2, −3)','een symmetriepunt (−2, −3)','een top (2, −3)'],a:0,uitleg:'Even macht: top (p, q) = (−2, −3).',rtti:'R',id:'ver6',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = 2(x + 3)⁴ + 5 een top of een symmetriepunt?',opts:['een top (−3, 5)','een symmetriepunt (−3, 5)','een top (3, 5)'],a:0,uitleg:'Even macht: top (p, q) = (−3, 5).',rtti:'R',id:'ver6-2',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = −(x + 4)⁴ + 3 een top of een symmetriepunt?',opts:['een top (−4, 3)','een symmetriepunt (−4, 3)','een top (4, 3)'],a:0,uitleg:'Even macht: top (p, q) = (−4, 3).',rtti:'R',id:'ver6-3',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = 2(x + 4)⁴ − 2 een top of een symmetriepunt?',opts:['een top (−4, −2)','een symmetriepunt (−4, −2)','een top (4, −2)'],a:0,uitleg:'Even macht: top (p, q) = (−4, −2).',rtti:'R',id:'ver6-4',familie:'ver6'},
+  {ld:'top',type:'mc',q:'Heeft y = −3(x − 1)⁴ + 4 een top of een symmetriepunt?',opts:['een top (1, 4)','een symmetriepunt (1, 4)','een top (−1, 4)'],a:0,uitleg:'Even macht: top (p, q) = (1, 4).',rtti:'R',id:'ver6-5',familie:'ver6'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁴ = 81.',opts:['x = 3','x = 3 of x = −3','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7',familie:'ver7'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁴ = 625.',opts:['x = 5','x = 5 of x = −5','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-2',familie:'ver7'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁶ = 64.',opts:['x = 2','x = 2 of x = −2','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-3',familie:'ver7'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = 9.',opts:['x = 3','x = 3 of x = −3','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-4',familie:'ver7'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = 4.',opts:['x = 2','x = 2 of x = −2','geen oplossing'],a:1,uitleg:'Even macht: twee oplossingen.',rtti:'T1',id:'ver7-5',familie:'ver7'},
+  {ld:'vgl',type:'getal',q:'Los op: x³ = −64.',a:-4,tol:0.05,uitleg:'(−4)³ = −64.',rtti:'T1',id:'ver8',familie:'ver8'},
+  {ld:'vgl',type:'getal',q:'Los op: x³ = −27.',a:-3,tol:0.05,uitleg:'(−3)³ = −27.',rtti:'T1',id:'ver8-2',familie:'ver8'},
+  {ld:'vgl',type:'getal',q:'Los op: x⁵ = −1024.',a:-4,tol:0.05,uitleg:'(−4)⁵ = −1024.',rtti:'T1',id:'ver8-3',familie:'ver8'},
+  {ld:'vgl',type:'getal',q:'Los op: x³ = 8.',a:2,tol:0.05,uitleg:'(2)³ = 8.',rtti:'T1',id:'ver8-4',familie:'ver8'},
+  {ld:'vgl',type:'getal',q:'Los op: x⁵ = 243.',a:3,tol:0.05,uitleg:'(3)⁵ = 243.',rtti:'T1',id:'ver8-5',familie:'ver8'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −5.',opts:['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = −27.',opts:['x ≈ −5,2','x ≈ ±5,2','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-2',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁶ = −7.',opts:['x ≈ −1,38','x ≈ ±1,38','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-3',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x⁴ = −23.',opts:['x ≈ −2,19','x ≈ ±2,19','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-4',familie:'ver9'},
+  {ld:'vgl',type:'mc',q:'Los op: x² = −19.',opts:['x ≈ −4,36','x ≈ ±4,36','geen oplossing'],a:2,uitleg:'Een even macht is nooit negatief.',rtti:'I',id:'ver9-5',familie:'ver9'},
+  {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 12 : x','y = 12x','y = x + 12'],a:0,uitleg:'x · y = 12, dus y = 12 : x.',rtti:'R',id:'ver10',familie:'ver10'},
+  {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 36 : x','y = 36x','y = x + 36'],a:0,uitleg:'x · y = 36, dus y = 36 : x.',rtti:'R',id:'ver10-2',familie:'ver10'},
+  {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 24 : x','y = 24x','y = x + 24'],a:0,uitleg:'x · y = 24, dus y = 24 : x.',rtti:'R',id:'ver10-3',familie:'ver10'},
+  {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 18 : x','y = 18x','y = x + 18'],a:0,uitleg:'x · y = 18, dus y = 18 : x.',rtti:'R',id:'ver10-4',familie:'ver10'},
+  {ld:'vorm',type:'mc',q:'Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',opts:['y = 30 : x','y = 30x','y = x + 30'],a:0,uitleg:'x · y = 30, dus y = 30 : x.',rtti:'R',id:'ver10-5',familie:'ver10'},
+  {ld:'vgl',type:'getal',q:'Los op: 3√x = 18.',a:36,tol:0.05,uitleg:'√x = 6, dus x = 36.',rtti:'T1',fouten:[[6,'Je moet nog kwadrateren: √x = 6, dus x = 36.']],id:'ver11',familie:'ver11'},
+  {ld:'vgl',type:'getal',q:'Los op: 3√x = 21.',a:49,tol:0.05,uitleg:'√x = 7, dus x = 49.',rtti:'T1',fouten:[[7,'Je moet nog kwadrateren: √x = 7, dus x = 49.']],id:'ver11-2',familie:'ver11'},
+  {ld:'vgl',type:'getal',q:'Los op: 2√x = 6.',a:9,tol:0.05,uitleg:'√x = 3, dus x = 9.',rtti:'T1',fouten:[[3,'Je moet nog kwadrateren: √x = 3, dus x = 9.']],id:'ver11-3',familie:'ver11'},
+  {ld:'vgl',type:'getal',q:'Los op: 4√x = 28.',a:49,tol:0.05,uitleg:'√x = 7, dus x = 49.',rtti:'T1',fouten:[[7,'Je moet nog kwadrateren: √x = 7, dus x = 49.']],id:'ver11-4',familie:'ver11'},
+  {ld:'vgl',type:'getal',q:'Los op: 3√x = 9.',a:9,tol:0.05,uitleg:'√x = 3, dus x = 9.',rtti:'T1',fouten:[[3,'Je moet nog kwadrateren: √x = 3, dus x = 9.']],id:'ver11-5',familie:'ver11'},
+  {ld:'vgl',type:'getal',q:'Inklemmen: 2x³ = 100. Geef x in één decimaal.',a:3.7,tol:0.05,uitleg:'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',rtti:'T2',id:'ver12',familie:'ver12'},
+  {ld:'vgl',type:'getal',q:'Inklemmen: 0,5x³ = 100. Geef x in één decimaal.',a:5.8,tol:0.05,uitleg:'x = 5,8: 97,6. x = 5,9: 102,7. Dichter bij 100 is 5,8.',rtti:'T2',id:'ver12-2',familie:'ver12'},
+  {ld:'vgl',type:'getal',q:'Inklemmen: 0,5x³ = 50. Geef x in één decimaal.',a:4.6,tol:0.05,uitleg:'x = 4,6: 48,7. x = 4,7: 51,9. Dichter bij 50 is 4,6.',rtti:'T2',id:'ver12-3',familie:'ver12'},
+  {ld:'vgl',type:'getal',q:'Inklemmen: 2x³ = 50. Geef x in één decimaal.',a:2.9,tol:0.05,uitleg:'x = 2,9: 48,8. x = 3: 54. Dichter bij 50 is 2,9.',rtti:'T2',id:'ver12-4',familie:'ver12'},
+  {ld:'vgl',type:'getal',q:'Inklemmen: 2x³ = 80. Geef x in één decimaal.',a:3.4,tol:0.05,uitleg:'x = 3,4: 78,6. x = 3,5: 85,8. Dichter bij 80 is 3,4.',rtti:'T2',id:'ver12-5',familie:'ver12'}
+ ]
+});
+})();

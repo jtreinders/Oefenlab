@@ -1,3 +1,6 @@
+import {mountRound4u} from './opgaven4u/ui.mjs';
+import {mountRound4t} from './opgaven4t/ui.mjs';
+import {mountRound4s} from './opgaven4s/ui.mjs';
 import {mountStatistics} from './gegevens4q/onderdelen.mjs';
 import {mountGeometry} from './meetkunde4p/geometry-ui.mjs';
 import {mountFields} from './structured-fields.mjs';
@@ -19,6 +22,7 @@ function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').cl
 async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){navigationFailures++;notice('! '+e.message,'hint');}finally{busy=false;}}
 function options(){const mod=$('module').value;$('skill').innerHTML='<option value="all">Alle vaardigheden in deze keuze</option>'+Object.values(skills).filter(s=>mod==='all'||s.module===mod).map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');}
 $('module').addEventListener('change',options);options();
+$('skill-count').textContent=`Deze proef bevat ${Object.keys(skills).length} vaardigheden. `;
 function selected(){return $('skill').value==='all'?Object.values(skills).filter(s=>$('module').value==='all'||s.module===$('module').value).map(s=>s.id):[$('skill').value];}
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
  tab=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));
@@ -48,7 +52,18 @@ function render(){
   });
  }
  if(p==='structured-fields'){
-  structuredFields=mountFields($('inputs'),q.questionId,d.fields);
+  structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:(!d.round4s&&!d.round4t&&!d.round4u)||!free});
+  if(d.round4u)mountRound4u($('visual'),d.round4u,structuredFields);
+  if(d.round4t)mountRound4t($('visual'),d.round4t,structuredFields,{questionId:q.questionId,store:!free});
+  if(d.round4s){
+   const current=q;
+   mountRound4s($('visual'),d.round4s,structuredFields,()=>{
+    if(!free&&!answered&&q===current&&!representationHelp){
+     representationHelp=rpc('help');
+     representationHelp.catch(error=>notice('! '+error.message,'hint'));
+    }
+   });
+  }
   if(d.geometry){
    const current=q;
    const redraw=mountGeometry($('visual'),d.geometry,{
@@ -264,7 +279,7 @@ function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recov
 if(parseFailed)preserveRecovery();
 async function resumeExercise(restored){
  const last=restored.summary.results.at(-1);
- if(!restored.question&&(last?.generatorId==='rekenlab.gegevens4q'||last?.skillId==='rk.m.025')){
+ if(!restored.question&&(['rekenlab.gegevens4q','rekenlab.opgaven4s','rekenlab.opgaven4t','rekenlab.opgaven4u'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
   q=await rpc('preview',last);render();
   const improvement=snapshot.session.improvements?.findLast(row=>row.questionId===q.questionId);
   showAssessment(improvement?.result??last);

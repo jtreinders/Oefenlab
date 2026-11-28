@@ -64,4 +64,3 @@ export function maakBeeld(vraag, onHelp) {
   uitleg.textContent = 'Op de kanslijn ligt 0 bij onmogelijk, 0,5 in het midden en 1 bij zeker.';
   return [fiches(visual.uitkomsten), kanslijnSvg(), uitleg];
 }
-

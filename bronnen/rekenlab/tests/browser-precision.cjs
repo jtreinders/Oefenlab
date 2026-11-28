@@ -5,12 +5,13 @@ const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromium','webkit']}={}){
+module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromium','webkit'],sharedBrowser}={}){
  const {Practice}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/session.mjs')));
  const {generate,publicQuestion}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/generators.mjs')));
  const {solve}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/bouwronde4h/tests/orakel.mjs')));
+ if(sharedBrowser)assert.deepEqual(engines,[sharedBrowser.browserType().name()]);
  const failures=[];let count=0;
- for(const engine of engines){const browser=await {chromium,webkit}[engine].launch();try{
+ for(const engine of engines){const browser=sharedBrowser??await {chromium,webkit}[engine].launch();try{
   for(const width of [390,1280])for(let tier=1;tier<=5;tier++)for(const variant of ['vorm-a','vorm-b']){
    const ctx=await browser.newContext({viewport:{width,height:900}}),pg=await ctx.newPage();
    pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('data:'))failures.push('extern '+r.url());});
@@ -43,7 +44,7 @@ module.exports=async function run({base='http://127.0.0.1:8256',engines=['chromi
    await pg.reload();await pg.locator('#prompt').waitFor();assert.deepEqual((await saved()).session.results[0],first);
    await ctx.close();count++;
   }
- }finally{await browser.close();}}
+ }finally{if(!sharedBrowser)await browser.close();}}
  assert.deepEqual(failures,[]);console.log(`PASS meetprecisie runtime: ${count} gevallen, ${engines.join('/')}, alle tiers/vormen, 390/1280, herstel, velden, drie hints, verbeteringen en representaties.`);
 };
 if(require.main===module){

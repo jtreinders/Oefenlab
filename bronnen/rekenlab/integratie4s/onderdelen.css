@@ -1,0 +1,44 @@
+.round4s table { border-collapse: collapse; width: 100%; margin: .8rem 0; max-width: 33rem; }
+.round4s caption { font-weight: bold; }
+.round4s th, .round4s td { padding: .3rem; border: 1px solid #c5cbd6; text-align: center; }
+.round4s .rekenbeeld { display: block; width: min(100%, 25rem); height: auto; }
+.round4s .rekenbeeld.klok { width: min(100%, 16rem); }
+.round4s .maat { fill: #152341; paint-order: stroke; stroke: white; stroke-width: 3; text-anchor: middle; dominant-baseline: central; font-size: 15px; }
+.round4s .wijzerplaat { fill: white; stroke: #172b52; stroke-width: 2; }
+.round4s .uurstreep, .round4s .minuutstreep { stroke: #172b52; }
+.round4s .uurstreep { stroke-width: 2; }
+.round4s .uurwijzer, .round4s .minuutwijzer { stroke-linecap: round; }
+.round4s .uurwijzer { stroke: #172b52; stroke-width: 6; }
+.round4s .minuutwijzer { stroke: #1d4fd8; stroke-width: 3; }
+.round4s .as { fill: #172b52; }
+.round4s .vlak { fill: #e0e9ff; stroke: #1d4fd8; stroke-width: 2; }
+.round4s .hulplijn { fill: none; stroke: #384862; stroke-width: 1.5; stroke-dasharray: 5 3; }
+.round4s .schuine-lijn { stroke: #384862; stroke-width: 2; }
+.round4s .hoogtelijn { stroke: #263f74; stroke-width: 2; stroke-dasharray: 4 3; }
+.round4s .grondlijn { stroke: #14213a; stroke-width: 4; }
+.round4s .hoek { fill: none; stroke: #14213a; stroke-width: 1.5; }
+.round4s .rooster { stroke: #889dc3; stroke-width: .65; }
+.round4s .deel-a { fill: #2158d633; stroke: #1749be; stroke-width: 2; }
+.round4s .deel-b { fill: #185d3d33; stroke: #185d3d; stroke-width: 2; stroke-dasharray: 6 3; }
+.round4s .zijde, .round4s .ronde-zijde { fill: #dce9ff; stroke: #1d355b; stroke-width: 2; }
+.round4s .zijde-1 { fill: #c2d6f9; }
+.round4s .zijde-2 { fill: #ebf2ff; }
+.round4s .verborgen-ribbe { stroke: #3d5579; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.round4s .cirkelrand { stroke: #1d355b; stroke-width: 2; }
+.round4s .actieve-laag { fill: #ffdf80; fill-opacity: .7; stroke: #7e5000; stroke-width: 2; }
+.round4s .kaartvlak { fill: #eef3eb; stroke: #9ca993; }
+.round4s .rivier { fill: none; stroke: #82b7d6; stroke-width: 12; }
+.round4s .meetlijn { stroke: #172b52; stroke-width: 2; }
+.round4s .meetpunt { fill: #172b52; }
+.round4s .schaalbalk { fill: #172b52; stroke: #172b52; }
+.round4s .schaaldeel { fill: white; stroke: #172b52; }
+.round4s .fiches { display: grid; grid-template-columns: repeat(auto-fit, 34px); gap: .35rem; padding: 0; }
+.round4s .fiches li { list-style: none; }
+.round4s .ster, .round4s .ring { display: grid; place-content: center; width: 32px; height: 32px; border: 1px solid; border-radius: 50%; }
+.round4s .ster { color: #573a04; background: #ffedbb; }
+.round4s .ring { color: #143b7d; background: #e0ebff; }
+.round4s .schermlezer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.round4s .bediening, .round4s .klokknoppen { display: flex; flex-wrap: wrap; gap: .5rem; }
+.round4s button { min-height: 44px; padding: .35rem .7rem; }
+.round4s summary { cursor: pointer; padding-block: .55rem; }
+.structured-fields [data-field="gelijk"] select, .structured-fields [data-field="duiding"] select { max-width: 100%; }
