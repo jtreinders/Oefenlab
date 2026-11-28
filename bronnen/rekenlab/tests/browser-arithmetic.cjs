@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..');
-module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit'],part='all',sharedBrowser,companion}={}){
+module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromium','webkit'],part='all',sharedBrowser,prepare,companion}={}){
  const load=relative=>import(pathToFileURL(path.join(root,relative)));
  const {Practice}=await load('site/wiskunde/rekenlab/session.mjs');
  const {generate}=await load('site/wiskunde/rekenlab/generators.mjs');
@@ -24,6 +24,7 @@ module.exports=async function run({base='http://127.0.0.1:8098',engines=['chromi
  const selectedIds=selections[part];
  let count=0;const errors=[];
  async function runEngine(engine){const browser=sharedBrowser??await {chromium,webkit}[engine].launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});try{
+  if(prepare)await prepare({browser,base,engine});
   async function runLane(width,ids){
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width===390}),pg=await ctx.newPage();
    const url=base+'/wiskunde/rekenlab/';

@@ -15,11 +15,15 @@ async function main(){
  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
  server=startBrowserServer(port,{wrongModuleMime:true});
  for(let i=0;i<100;i++){try{if((await fetch(base+'/wiskunde/rekenlab/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
- let serial=0,total=0,sequences=0;const failures=[];
+ const widths=(process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number);
+ const tiers=[1,2,3,4,5],fixturesPerWidth=ratioIds.reduce((count,id)=>count+tiers.length*skills[id].variants.length,2);
+ let total=0,sequences=0;const failures=[];
  for(const [engine,type] of Object.entries({chromium,webkit})){
   if(process.env.REKENLAB_ENGINE&&engine!==process.env.REKENLAB_ENGINE)continue;
   browser=await type.launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
-  for(const width of (process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number)){
+  const engineOffset=engine==='webkit'&&!process.env.REKENLAB_ENGINE?widths.length:0;
+  async function checkWidth(width,index){
+   let serial=(engineOffset+index)*fixturesPerWidth;
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<1000,acceptDownloads:true}),pg=await ctx.newPage();pg.setDefaultTimeout(15000);await ctx.addInitScript(()=>{const set=Storage.prototype.setItem,get=Storage.prototype.getItem;Storage.prototype.setItem=function(k,v){if(k==='rekenhuis_v1'&&get.call(this,'rekenlab_test_fail_reward')==='1')throw Error('opslagproef');return set.call(this,k,v);};});
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
@@ -28,7 +32,7 @@ async function main(){
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
-    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){await fields.nth(i).fill(String(values[i]));}
+    else {const values=Array.isArray(expected)?expected:String(expected).split(';'),fields=pg.locator('.ratio-value');assert.equal(await fields.count(),values.length);for(let i=0;i<values.length;i++){if(method==='touch')await fields.nth(i).tap();await fields.nth(i).fill(String(values[i]));}
      if(method==='keyboard'&&values.length>1){await fields.first().press('Enter');assert.equal(await fields.nth(1).evaluate(e=>e===document.activeElement),true);}
     }
     if(method==='touch')await pg.locator('#check').tap();else await pg.locator('#check').press('Enter');
@@ -38,7 +42,7 @@ async function main(){
    let count=0;
    // Hervat de eerste vorm uit opslag. Laat de echte worker in dezelfde
    // reeks de tweede vorm uitgeven; elke tier houdt beide invoerproeven.
-   for(const id of ratioIds)for(const tier of [1,2,3,4,5]){
+   for(const id of ratioIds)for(const tier of tiers){
     assert.equal(skills[id].variants.length,2);
     const p=new Practice();
     const seed=Math.imul(++serial,2654435761)>>>0;
@@ -123,6 +127,12 @@ async function main(){
    assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),finalGame.progression);
    sequences+=2;
    await ctx.close();
+  }
+  // Twee onafhankelijke contexten krijgen elk de eigen breedte, seeds en opslag.
+  for(let index=0;index<widths.length;index+=2){
+   const results=await Promise.allSettled(widths.slice(index,index+2).map((width,offset)=>checkWidth(width,index+offset)));
+   const failed=results.find(result=>result.status==='rejected');
+   if(failed)throw failed.reason;
   }
   // Geblokkeerde Rekenlab-opslag blijft oefenen toelaten.
   const ctx=await browser.newContext(),pg=await ctx.newPage();await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}}));await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').waitFor({state:'visible'});await pg.locator('#module').selectOption('V');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();await pg.locator('#storage').filter({hasText:/geblokkeerd/}).waitFor();await ctx.close();
