@@ -6,16 +6,17 @@ exact delen krijgen leerlingen ook zelfstandige bouw- en deelstappen. Zie
 de [acceptatie](integratie4v/acceptatie.md) en de
 [dekkingsmatrix](inventarisatie/LEESMIJ.md).
 
-# Rekenlab 4U · kandidaatversie 2.19.0
+# Rekenlab 4U · 109 vaardigheden en generator 2.19.0
 
-Zeven bronkandidaten komen samen in de oefenroute van Rekenlab. De kandidaat
+Zeven bronkandidaten zijn geactiveerd in de oefenroute van Rekenlab. De versie
 telt 109 actieve vaardigheden en dekt 66 van de 162 ontwerpdoelen binnen hun
 broncontract. De [acceptatie](integratie4u/acceptatie.md) en de
 [dekkingsmatrix](inventarisatie/LEESMIJ.md) leggen de bewijsgrenzen vast.
 
 De [integratievolgorde voor 4V](inventarisatie/voorstel-4v.md) beschrijft de
 acht kandidaten en het noodzakelijke versie- en bewijsbehoud voor de twee
-bestaande IDs.
+bestaande IDs. De integratie en vrijgavecontroles van 4V staan in
+[concept-PR #778](https://github.com/jtreinders/Oefenlab/pull/778).
 
 # Rekenlab 4T · 102 vaardigheden en generator 2.18.0
 
