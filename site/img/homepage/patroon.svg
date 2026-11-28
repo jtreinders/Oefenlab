@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+  <defs><pattern id="stippen" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#b7e2eb"/></pattern>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient><mask id="zacht"><rect width="1440" height="300" fill="url(#fade)"/></mask></defs>
+  <path d="M0 0h1440v296H0z" fill="url(#stippen)" mask="url(#zacht)" opacity=".68"/>
+  <path d="M0 210C158 119 219 271 402 251S600 142 767 192s216 97 391 38c113-38 170-45 282-146v216H0z" fill="#eaf6f8"/>
+  <path d="M0 279c140-57 244 23 387-1s257-60 378-19 182 21 305-7 226 24 370-43v91H0z" fill="#f4faf9"/>
+</svg>
