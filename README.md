@@ -23,9 +23,9 @@ Alles werkt direct in de browser, zonder account. Leerlinggegevens gaan nergens 
 
 ## De site online zetten
 
-Publiceren gebeurt **handmatig**: een merge naar `main` publiceert de site niet. De eigenaar start **Actions → Site publiceren via SFTP → Run workflow** op `main` (besluit van 11-11-2026). De workflow voert vóór upload de basiscontrole en relevante appcontroles uit. Automatische publicatie na merge staat uit.
+Publiceren gebeurt **handmatig met een ZIP in Plesk** (besluit van 29-11-2026). Een merge naar `main` publiceert de site niet. Start **Actions → Basiscontrole en downloadpakket → Run workflow** op `main` met *pakket* aan, download het artifact en pak de binnenste `oefenlab-site.zip` uit in `httpdocs`. Controleer daarna `/versie.json`. Zie [handmatige Plesk-publicatie](overdracht/handmatige-plesk-publicatie.md).
 
-De upload verwijdert geen onbekende hostingbestanden. Opnieuw uitvoeren en rollback via een eerdere geslaagde run staan beschreven in de [publicatieprocedure](overdracht/eenvoudige-sftp-publicatie/README.md). Zie ook de [workflowinventaris](overdracht/eenvoudige-sftp-publicatie/WORKFLOWS.md).
+Uitpakken verwijdert geen bestanden: wat uit `main` is verdwenen, blijft online staan tot je het in Plesk weghaalt. De SFTP-workflows zijn buiten gebruik.
 
 Een optioneel downloadpakket maak je via **Actions → Basiscontrole en downloadpakket → Run workflow → pakket**. Dit is een artifact van de gekozen commit en publiceert niets.
 
@@ -35,7 +35,7 @@ Een optioneel downloadpakket maak je via **Actions → Basiscontrole en download
 - GitHub controleert elk voorstel automatisch met de lichte controles (zonder browser). Een groen vinkje betekent:
   geen fouten in de uitgevoerde controles. Welke appcontroles draaien staat bij de workflow; browsercontroles zijn afhankelijk van de workflowkeuze.
 - Ben je tevreden, druk dan op **Merge pull request**. Dan staat het in `main`. Controles draaien volgens hun workflow; publiceren blijft een afzonderlijke handmatige stap.
-- Een merge publiceert niet automatisch. Publiceer alleen door de workflow handmatig te starten; zie [De site online zetten](#de-site-online-zetten).
+- Een merge publiceert niet automatisch. Publiceer alleen met het pakket in Plesk; zie [De site online zetten](#de-site-online-zetten).
 - Iets toch niet goed? Bij de gemergde pull request staat de knop **Revert**. Die zet alles terug.
 
 Een losse zip uit een chat die niet in deze repository werkt? Geef die aan Claude in een sessie op deze repository,

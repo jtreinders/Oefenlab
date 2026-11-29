@@ -1,4 +1,5 @@
-name: SFTP-proefrun en diagnose
+name: SFTP-proefrun en diagnose (buiten gebruik)
+# Buiten gebruik sinds 29-11-2026: JT publiceert met een ZIP in Plesk (zie AGENTS.md).
 
 on:
   workflow_dispatch:
