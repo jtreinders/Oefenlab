@@ -92,6 +92,9 @@ window.VAKKEN = [
   { id: "proefjes", naam: "Proefjes", kleur: "#16233b", onderwerpen: [
     { id: "proefjes", naam: "Alle vakken", icoon: "kolf" }
   ]},
+  { id: "examentrainer", naam: "Examentrainer", kleur: "#16233b", onderwerpen: [
+    { id: "examens", naam: "Centrale examens", icoon: "ster" }
+  ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
@@ -949,6 +952,17 @@ window.ONDERDELEN = [
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
     plaatje: "img/presentatielab.jpg",
     bestand: "presentatielab/index.html"
+  },
+
+  /* ================= Examentrainer (centrale examens) ================= */
+  {
+    vak: "examentrainer", onderwerp: "examens",
+    titel: "Examentrainer",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefentoets",
+    tekst: "Oefen met echte examenvragen per onderwerp of maak een heel examen. Je kijkt zelf na met het correctievoorschrift.",
+    plaatje: "img/examentrainer.jpg",
+    bestand: "examentrainer/index.html"
   },
 
   /* ================= Proefjes (alle vakken) ================= */

@@ -1,0 +1,118 @@
+// Gebruik: node --test tests/examentrainer/data.test.cjs
+// Controleert de examentrainer-data met de echte kern-code van de trainer:
+// - elke vraag vindt zijn eigen context en zijn eigen afbeeldingen (Bron-ID + naam);
+// - elk leerdoel bestaat; geen verboden velden (RTTI, OBIT, V1, herkomst, opmerking);
+// - kiezen: nooit twee vragen uit één variantgroep, vragen van één bron bij elkaar en in de oorspronkelijke volgorde.
+// Getest worden de proefdata (tests/examentrainer/proefdata) en, als die er is, de echte export in site/examentrainer/data.
+'use strict';
+
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const K = require('../../site/examentrainer/kern.js');
+
+const MAPPEN = [path.join(__dirname, 'proefdata'), path.join(__dirname, '../../site/examentrainer/data')];
+const VELDEN = new Set(['id', 'ex', 'nr', 'ctx', 'ld', 'tekst', 'cv', 'p', 'soort', 'vorm', 'medium', 'niv', 'vg']);
+const VERBODEN = /rtti|obit|v1|herkomst|opmerking|zekerheid|classificatie|vaardigheid|domein/i;
+const WAARDEN = {
+  soort: ['open', 'gesloten'],
+  vorm: ['berekenen', 'meerkeuze', 'uitleggen', 'tekenen', 'invullen', 'open', 'overig'],
+  medium: ['tekst', 'afbeelding', 'tabel', 'grafiek', 'geen', 'combinatie'],
+  niv: [1, 2, 3],
+};
+
+for (const map of MAPPEN) {
+  const idxPad = path.join(map, 'index.json');
+  if (!fs.existsSync(idxPad)) continue;
+  const idx = JSON.parse(fs.readFileSync(idxPad, 'utf8'));
+  const naam = path.relative(path.join(__dirname, '../..'), map);
+
+  test(`${naam}: index.json heeft de afgesproken vorm`, () => {
+    assert.equal(idx.schema, 1);
+    assert.ok(Array.isArray(idx.vakken));
+    for (const v of idx.vakken) {
+      for (const k of ['id', 'naam', 'niveau', 'bestand']) assert.ok(v[k], `vak mist ${k}`);
+      assert.ok(fs.existsSync(path.join(map, v.bestand)), `${v.bestand} ontbreekt`);
+    }
+  });
+
+  for (const v of idx.vakken || []) {
+    const bank = K.prepare(JSON.parse(fs.readFileSync(path.join(map, v.bestand), 'utf8')));
+
+    test(`${naam}/${v.bestand}: elke vraag vindt zijn context, afbeeldingen en leerdoelen`, () => {
+      const fouten = [], ids = new Set();
+      for (const q of bank.vragen) {
+        if (ids.has(q.id)) fouten.push(`${q.id}: dubbel Bank-ID`);
+        ids.add(q.id);
+        if (!bank.examens[q.ex]) fouten.push(`${q.id}: examen ${q.ex} ontbreekt`);
+        if (!bank.examens[q.ex].vragen.includes(q.id)) fouten.push(`${q.id}: staat niet in de vragenlijst van het examen`);
+        const c = K.ctxOf(bank, q);
+        if (q.ctx && !c) fouten.push(`${q.id}: context ${q.ctx} ontbreekt`);
+        for (const t of [q.tekst, q.cv, c ? c.tekst : '']) {
+          for (const n of K.imgNames(t)) {
+            const pad = path.join(map, decodeURIComponent(K.imgPath(q.ex, n).replace(/^data\//, '')));
+            if (!fs.existsSync(pad)) fouten.push(`${q.id}: afbeelding ${q.ex}/${n} ontbreekt`);
+          }
+        }
+        if (!String(q.cv).trim()) fouten.push(`${q.id}: geen correctievoorschrift`);
+        if (!(Number.isInteger(q.p) && q.p >= 1)) fouten.push(`${q.id}: punten ${q.p}`);
+        if (!q.ld.length || !q._groepen.length) fouten.push(`${q.id}: geen leerdoel of groep`);
+        for (const l of q.ld) if (!bank.leerdoelen[l] && !bank.groepen.some((g) => g.id === l)) fouten.push(`${q.id}: leerdoel ${l} onbekend`);
+        for (const [k, w] of Object.entries(WAARDEN)) if (!w.includes(q[k])) fouten.push(`${q.id}: ${k} = ${q[k]}`);
+      }
+      for (const g of bank.groepen) for (const l of g.leerdoelen) if (!bank.leerdoelen[l]) fouten.push(`groep ${g.id}: leerdoel ${l} ontbreekt`);
+      assert.deepEqual(fouten, []);
+    });
+
+    test(`${naam}/${v.bestand}: geen velden die niet naar de site mogen`, () => {
+      for (const q of bank.vragen) {
+        for (const k of Object.keys(q)) if (!k.startsWith('_')) assert.ok(VELDEN.has(k), `${q.id}: onverwacht veld ${k}`);
+      }
+      for (const k of Object.keys(bank)) assert.ok(!VERBODEN.test(k), `onverwacht veld ${k}`);
+      const ruw = fs.readFileSync(path.join(map, v.bestand), 'utf8');
+      assert.ok(!/"V1-[0-9A-F]{6,}/.test(ruw), 'er staat een V1-code in de data');
+    });
+
+    test(`${naam}/${v.bestand}: kiezen houdt variantgroepen en bronnen goed`, () => {
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      for (let ronde = 0; ronde < 50; ronde++) {
+        const lijst = K.kies(bank.vragen, 20, rnd);
+        assert.ok(lijst.length <= 20 && lijst.length > 0);
+        const vg = lijst.filter((q) => q.vg).map((q) => q.vg);
+        assert.equal(new Set(vg).size, vg.length, 'twee vragen uit dezelfde variantgroep');
+        const gezien = new Set();
+        let vorige = null;
+        lijst.forEach((q) => {
+          const k = K.ctxKey(q) || q.id;
+          if (k !== vorige) { assert.ok(!gezien.has(k), `vragen van bron ${k} staan niet bij elkaar`); gezien.add(k); }
+          else assert.ok(q._i > lijst[lijst.indexOf(q) - 1]._i, 'bron niet in de oorspronkelijke volgorde');
+          vorige = k;
+        });
+      }
+    });
+
+    test(`${naam}/${v.bestand}: filters op kenmerken`, () => {
+      const alle = K.kandidaten(bank, {});
+      assert.equal(alle.length, bank.vragen.length);
+      const k = { vorm: new Set(['meerkeuze']), niv: new Set([1]), tijdvak: new Set([1]) };
+      for (const q of K.kandidaten(bank, k)) {
+        assert.equal(q.vorm, 'meerkeuze'); assert.equal(q.niv, 1); assert.equal(q._tijdvak, 1);
+      }
+      const g = bank.groepen[0];
+      const perGroep = K.kandidaten(bank, { groepen: new Set([g.id]), leerdoelen: new Set(g.leerdoelen) });
+      assert.ok(perGroep.length > 0 && perGroep.every((q) => q._groepen.includes(g.id)));
+    });
+  }
+}
+
+test('opmaak-parser: vet, cursief, tabel en afbeelding', () => {
+  const b = K.parseBlocks('**A** tekst *schuin* {img:x.png}\nkop | 1\nrij | 2');
+  assert.equal(b.length, 2);
+  assert.deepEqual(b[0].runs.map((r) => r.b ? 'b' : r.i ? 'i' : r.img ? 'img' : 't'), ['b', 't', 'i', 't', 'img']);
+  assert.equal(b[1].kind, 'table');
+  assert.equal(b[1].rows.length, 2);
+  assert.ok(!K.blocksHtml('EX', '<script>').includes('<script>'), 'tekst wordt niet ge-escaped');
+  assert.equal(K.imgPath('NA2-GT-2017-1', 'a b.png'), 'data/afbeeldingen/NA2-GT-2017-1/a%20b.png');
+});
