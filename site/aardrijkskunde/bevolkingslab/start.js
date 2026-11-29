@@ -13,6 +13,6 @@
   }).catch(error => {
     message.textContent = 'De simulatie kon niet starten. Probeer de pagina opnieuw te laden.';
     retry.hidden = false;
-    console.warn('Bevolkingslab kon niet starten:', error);
+    console.warn('Bevolking kon niet starten:', error);
   });
 })();

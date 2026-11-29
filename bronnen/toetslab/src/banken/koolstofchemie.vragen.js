@@ -4,7 +4,7 @@
    kunststoffen en hun toepassingen, en koolstofchemie en het milieu.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
 (function(){
-const KL=['../scheikunde/koolstof/index.html?tab=uitleg','Oefen dit in het Koolstoflab'];
+const KL=['../scheikunde/koolstof/index.html?tab=uitleg','Oefen dit bij Aardolie en kunststoffen'];
 const KRAKER='In een raffinaderij wordt decaan (C<sub>10</sub>H<sub>22</sub>) gekraakt. Daarbij ontstaan octaan (C<sub>8</sub>H<sub>18</sub>) en nog één andere stof.';
 const KOELKAST='De binnenkant van een koelkast is gemaakt van polystyreen. Polystyreen wordt zacht als je het verwarmt. Het handvat van een koekenpan is gemaakt van bakeliet. Bakeliet wordt niet zacht; bij hoge temperatuur verkoolt het.';
 

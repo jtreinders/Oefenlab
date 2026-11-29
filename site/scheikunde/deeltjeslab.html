@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deeltjeslab</title>
+<title>Atomen en ionen</title>
 <meta name="description" content="Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <style>
@@ -566,7 +566,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Deeltjeslab <small>atomen, ionen &amp; soorten stoffen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Atomen en ionen <small>atomen, ionen &amp; soorten stoffen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <span class="grow"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo">vmbo</button><button type="button" data-n="havo">havo/vwo</button></div></div>
@@ -587,7 +587,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
   </div>
 </div>
 <script>
-window.SITE_NAV={"prev": {"href": "../index.html#scheikunde", "t": "Alle onderdelen"}, "next": {"href": "formulelab.html", "t": "Formulelab"}};
+window.SITE_NAV={"prev": {"href": "../index.html#scheikunde", "t": "Alle onderdelen"}, "next": {"href": "formulelab.html", "t": "Formules en namen"}};
 window.APP_ID="deeltjeslab";
 window.THREE_URL="../gedeeld/three/three.module.min.js";
 const GHS={},BORD={},FOTO={};
@@ -1248,25 +1248,25 @@ function capSVG(d,liq='water'){ const k=liq==='water'?1:-.47, h=Math.min(150,120
    groups: [kopje, ['id' | 'id:v' (alleen vmbo) | 'id:h' (alleen havo/vwo) | 'id:o' (alleen onderbouw) | 'id:ovh' (alle drie)]]
    ============================================================ */
 const APPS={
- stoffenlab:{title:'Stoffenlab',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
+ stoffenlab:{title:'Stoffen',sub:'stoffen, mengsels &amp; reacties',vak:'scheikunde',
   desc:'Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',
   home:'water',groups:[['Stoffen herkennen',['ovw:o','oeig:o']],['Zuivere stoffen en mengsels',['ozm:o','omg:o','oopl:o']],['Massa en volume',['omas:o','oev:o']],['Dichtheid',['over:o','orho:o','ouit:o']],
    ['Stoffen herkennen',['vw','eig','rho']],['Fasen',['fa']],['Zuivere stoffen en mengsels',['zm','kt','mg']],['Reacties',['re']],['Herhalen',['door:ovh']]]},
- scheidingslab:{title:'Scheidingslab',sub:'mengsels scheiden',vak:'scheikunde',
+ scheidingslab:{title:'Scheidingsmethoden',sub:'mengsels scheiden',vak:'scheikunde',
   desc:'Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.',
   home:'scheid',groups:[['Methoden',['sf','se','sk']],['Kiezen',['sch']]]},
- meetlab:{title:'Meetlab',sub:'meten, omrekenen &amp; significante cijfers',vak:'scheikunde',
+ meetlab:{title:'Meten en eenheden',sub:'meten, omrekenen &amp; significante cijfers',vak:'scheikunde',
   desc:'Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen, rekenen met percentages en een verhoudingstabel, en concentratie in g/L.',
   home:'meet',groups:[['Meten',['gr','em','ev']],['Omrekenen',['vv','mt']],['Rekenen met meetwaarden',['sc']],['Rekenen met percentages',['pc','vt']],['Oplossingen',['cn']]]},
- deeltjeslab:{title:'Deeltjeslab',sub:'atomen, ionen &amp; soorten stoffen',vak:'scheikunde',
+ deeltjeslab:{title:'Atomen en ionen',sub:'atomen, ionen &amp; soorten stoffen',vak:'scheikunde',
   desc:'Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.',
   home:'deeltjes',groups:[['Stoffen en elementen',['sv','ps']],['Atomen en ionen',['at','io']],['Soorten stoffen',['sz']],['Herhalen',['door']]]},
- formulelab:{title:'Formulelab',vak:'scheikunde',ext:1,desc:'Namen en formules van zouten en moleculaire stoffen, met Romeinse cijfers en samengestelde ionen.'},
- massalab:{title:'Massalab',vak:'scheikunde',ext:1,desc:'Massa van een deeltje in u, massapercentage en welk zout het is.'},
- gaslab:{title:'Gaslab',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',
+ formulelab:{title:'Formules en namen',vak:'scheikunde',ext:1,desc:'Namen en formules van zouten en moleculaire stoffen, met Romeinse cijfers en samengestelde ionen.'},
+ massalab:{title:'Massa en massapercentage',vak:'scheikunde',ext:1,desc:'Massa van een deeltje in u, massapercentage en welk zout het is.'},
+ gaslab:{title:'Gassen en druk',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',
   desc:'Wat doen gasdeeltjes in een afgesloten ruimte? Druk, temperatuur en volume, met de gaswetten voor havo/vwo.',
   home:'gas',groups:[['Gas en druk',['gasv']],['Rekenen (havo/vwo)',['gas:h','pv:h']]]},
- materialenlab:{title:'Materialenlab',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',
+ materialenlab:{title:'Materiaaleigenschappen',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',
   desc:'Cohesie, adhesie en capillaire werking. Voor havo/vwo: relatieve rek, mechanische spanning en elasticiteitsmodulus.',
   home:'cap',groups:[['Moleculen trekken elkaar aan',['co']],['Rekenen (havo/vwo)',['rek:h','spa:h','emod:h']]]},
 };
@@ -1274,22 +1274,22 @@ const APPID=window.APP_ID||'stoffenlab', APPCFG=APPS[APPID];
 const APP_HREF=id=>`../${APPS[id].vak}/${id}.html`;
 /* knoppen naar andere labs, per onderdeel */
 const MORE={
- rho:[['meetlab','Moeite met gram, kilogram of milliliter? Oefen het omrekenen in het Meetlab.']],
- fa:[['gaslab','Wat doen gasdeeltjes in een afgesloten fles? Kijk in het Gaslab.'],['materialenlab','Moleculen trekken elkaar aan. Meer daarover (cohesie en adhesie) in het Materialenlab.']],
- kt:[['scheidingslab','Stoffen met een verschillend kookpunt kun je scheiden. Kijk bij indampen en destilleren in het Scheidingslab.']],
- mg:[['scheidingslab','Wil je weten hoe je een mengsel weer uit elkaar haalt? Ga naar het Scheidingslab.'],['meetlab','Hoeveel procent van het mengsel is de stof? Reken het uit in het Meetlab.']],
- zm:[['scheidingslab','Hoe haal je een mengsel weer uit elkaar? Ga naar het Scheidingslab.']],
- sf:[['stoffenlab','Oplossing, suspensie of emulsie? Herhaal de soorten mengsels in het Stoffenlab.']],
- se:[['stoffenlab','Wat is een oplosmiddel? Herhaal de soorten mengsels in het Stoffenlab.']],
- sk:[['stoffenlab','Wat is een kookpunt en een kooktraject? Kijk in het Stoffenlab.']],
- pc:[['stoffenlab','Wat is een mengsel precies? Kijk in het Stoffenlab.']],
- ev:[['stoffenlab','Met massa en volume reken je de dichtheid uit. Oefen het in het Stoffenlab.']],
- gasv:[['stoffenlab','Vast, vloeibaar, gas: herhaal het deeltjesmodel in het Stoffenlab.']],
- sv:[['stoffenlab','Mengsels en zuivere stoffen herhalen? Ga naar het Stoffenlab.'],['scheidingslab','Hoe scheid je een mengsel? Kijk in het Scheidingslab.']],
- at:[['massalab','Rekenen met atoommassa: molecuulmassa en massapercentage oefen je in het Massalab.']],
- io:[['formulelab','Ionen combineren tot een zout: verhoudingsformules oefen je in het Formulelab.']],
- sz:[['formulelab','Namen en formules van zouten en moleculaire stoffen oefen je in het Formulelab.'],['massalab','Molecuulmassa en massapercentage: ga naar het Massalab.']],
- co:[['stoffenlab','Herhaal het deeltjesmodel en de fasen in het Stoffenlab.']],
+ rho:[['meetlab','Moeite met gram, kilogram of milliliter? Oefen het omrekenen bij Meten en eenheden.']],
+ fa:[['gaslab','Wat doen gasdeeltjes in een afgesloten fles? Kijk bij Gassen en druk.'],['materialenlab','Moleculen trekken elkaar aan. Meer daarover (cohesie en adhesie) bij Materiaaleigenschappen.']],
+ kt:[['scheidingslab','Stoffen met een verschillend kookpunt kun je scheiden. Kijk bij indampen en destilleren bij Scheidingsmethoden.']],
+ mg:[['scheidingslab','Wil je weten hoe je een mengsel weer uit elkaar haalt? Ga naar het onderdeel Scheidingsmethoden.'],['meetlab','Hoeveel procent van het mengsel is de stof? Reken het uit bij Meten en eenheden.']],
+ zm:[['scheidingslab','Hoe haal je een mengsel weer uit elkaar? Ga naar het onderdeel Scheidingsmethoden.']],
+ sf:[['stoffenlab','Oplossing, suspensie of emulsie? Herhaal de soorten mengsels bij Stoffen.']],
+ se:[['stoffenlab','Wat is een oplosmiddel? Herhaal de soorten mengsels bij Stoffen.']],
+ sk:[['stoffenlab','Wat is een kookpunt en een kooktraject? Kijk bij Stoffen.']],
+ pc:[['stoffenlab','Wat is een mengsel precies? Kijk bij Stoffen.']],
+ ev:[['stoffenlab','Met massa en volume reken je de dichtheid uit. Oefen het bij Stoffen.']],
+ gasv:[['stoffenlab','Vast, vloeibaar, gas: herhaal het deeltjesmodel bij Stoffen.']],
+ sv:[['stoffenlab','Mengsels en zuivere stoffen herhalen? Ga naar het onderdeel Stoffen.'],['scheidingslab','Hoe scheid je een mengsel? Kijk bij Scheidingsmethoden.']],
+ at:[['massalab','Rekenen met atoommassa: molecuulmassa en massapercentage oefen je bij Massa en massapercentage.']],
+ io:[['formulelab','Ionen combineren tot een zout: verhoudingsformules oefen je bij Formules en namen.']],
+ sz:[['formulelab','Namen en formules van zouten en moleculaire stoffen oefen je bij Formules en namen.'],['massalab','Molecuulmassa en massapercentage: ga naar het onderdeel Massa en massapercentage.']],
+ co:[['stoffenlab','Herhaal het deeltjesmodel en de fasen bij Stoffen.']],
 };
 function moreLinks(id){ const M=(MORE[id]||[]).filter(([a])=>a!==APPID&&APPS[a]); if(!M.length) return '';
   return `<div class="morelabs">${M.map(([a,t])=>`<a class="morelink" href="${APP_HREF(a)}"><span>${t}</span><b>${APPS[a].title} →</b></a>`).join('')}</div>`; }
@@ -3624,7 +3624,7 @@ function molStick2D(f){ const A={H2O:[['O',150,110],['H',100,150],['H',200,150]]
    Afbeeldingen: site/img/meten/concentratie/ (catalogus: img/catalogus/afbeeldingen.json).
    ============================================================ */
 /* titel en beschrijving: ALL_LEVELS.cn in core.js; plek in het leerpad: apps.js */
-MORE.cn=[['stoffenlab','Wat is een oplossing, en wat is een oplosmiddel? Herhaal de soorten mengsels in het Stoffenlab.']];
+MORE.cn=[['stoffenlab','Wat is een oplossing, en wat is een oplosmiddel? Herhaal de soorten mengsels bij Stoffen.']];
 
 /* contexten: stof, oplossing, mogelijke concentraties (g/L), mogelijke volumes (L), kleur van de oplossing */
 const CN_CTX=[
@@ -4098,7 +4098,7 @@ function labIon(ui){ ui.innerHTML=`<label class="partsel"><span class="small">Ki
     $('#ifb').innerHTML=q===0?`Een ${E.n}atoom: ${E.z} protonen en ${E.z} elektronen. Neutraal.`:`${E.z} protonen en ${E.z-q} elektronen: ${ionH(s,q)}${known?` (${known[2]})`:''}. ${q===nat?'<b>Dit ion komt echt voor.</b>':Math.sign(q)!==Math.sign(nat)?`Een ${isMetaal(s)?'metaal staat elektronen af':'niet-metaal neemt elektronen op'}.`:`In het echt vormt ${E.n} ${ionH(s,nat)}.`}`;
     showView(vSVG(`<svg viewBox="0 0 300 240">${bookAtom(150,115,E.z,E.z-q,{label:q?ionTxt(s,q):E.n+'atoom'})}</svg>`,cap('De kern verandert niet. Alleen het aantal elektronen.'))); };
   $('#isel').onchange=e=>{ dlSt.ion=e.target.value; dlSt.ie=0; upd(); }; $('#iaf').onclick=()=>{ dlSt.ie=Math.max(-3,dlSt.ie-1); upd(); }; $('#iop').onclick=()=>{ dlSt.ie=Math.min(3,dlSt.ie+1); upd(); }; $('#ire').onclick=()=>{ dlSt.ie=0; upd(); };
-  $('#zgo').onclick=()=>{ const [a,b]=$('#zsel').value.split(','); showView({html:'<div class="svgwrap wa"></div>',cap:cap(`${EL[a].n} geeft elektronen aan ${EL[b].n}. De ionen ${ionH(a,GROEPLAD[EL[a].g])} en ${ionH(b,GROEPLAD[EL[b].g])} trekken elkaar aan: een zout.`),after:el=>animate(el.querySelector('.wa'),3000,t=>transferSVG(a,b,t))}); $('#ifb').innerHTML=`Zo ontstaat een zout. Formules van zouten oefen je in het Formulelab.`; };
+  $('#zgo').onclick=()=>{ const [a,b]=$('#zsel').value.split(','); showView({html:'<div class="svgwrap wa"></div>',cap:cap(`${EL[a].n} geeft elektronen aan ${EL[b].n}. De ionen ${ionH(a,GROEPLAD[EL[a].g])} en ${ionH(b,GROEPLAD[EL[b].g])} trekken elkaar aan: een zout.`),after:el=>animate(el.querySelector('.wa'),3000,t=>transferSVG(a,b,t))}); $('#ifb').innerHTML=`Zo ontstaat een zout. Formules van zouten oefen je bij Formules en namen.`; };
   upd(); }
 function labSoort(ui){ ui.innerHTML=`<label class="nf"><span>Typ een formule</span><input class="nin" id="sf" value="${esc(dlSt.f)}" style="width:8em" aria-label="formule" autocomplete="off" spellcheck="false"></label>
    <div class="opts" id="sfq">${['NaCl','CO2','Fe','NH4Cl','CaCO3','PCl5','Cu','H2O'].map(f=>`<button class="opt" type="button" data-f="${f}"><span>${fmlH(f)}</span></button>`).join('')}</div><div class="fb good" id="sfb"></div>`;
@@ -4116,7 +4116,7 @@ Object.assign(SAMV,{
  ps:()=>`<p>In het <b>periodiek systeem</b> staan de elementen op atoomnummer. Een rij heet een <b>periode</b>, een kolom een <b>groep</b>. Elementen in dezelfde groep lijken op elkaar.</p><p><b>Metalen</b> glimmen (gepolijst), zijn buigbaar en geleiden warmte en elektriciteit goed. <b>Niet-metalen</b> zijn dof, breekbaar en geleiden slecht. De metalen in groep 1 en 2 reageren heftig.</p><p>Groep 18: <b>edelgassen</b>, reageren vrijwel niet. Groep 17: <b>halogenen</b>, gaan gemakkelijk een verbinding aan met een metaal (dan ontstaat een zout).</p><p>Zeven twee-atomige elementen: H₂(g), N₂(g), O₂(g), F₂(g), Cl₂(g), Br₂(l) en I₂(s).</p>`,
  at:()=>`<p>Een atoom bestaat uit een <b>kern</b> met protonen en neutronen, en een <b>elektronenwolk</b> met elektronen. Daartussen is lege ruimte.</p><div class="tbl">${smallTable(['deeltje','lading','massa','plaats'],DEELTAB)}</div><p><b>Atoomnummer</b> = aantal protonen (= aantal elektronen in een atoom). <b>Massagetal</b> = protonen + neutronen (geen eenheid). Een atoom is elektrisch neutraal.</p><p>De massa van een atoom druk je uit in <b>u</b>: 1 u = 1,66 · 10⁻²⁷ kg. De atoommassa (in u) staat in Binas.</p>`,
  io:()=>`<p>Een <b>ion</b> is een geladen deeltje. Een metaalatoom staat elektronen af: een <b>positief ion</b> (natriumion Na⁺). Een niet-metaalatoom neemt elektronen op: een <b>negatief ion</b>, met de uitgang -ide (chloride-ion Cl⁻, oxide-ion O²⁻, sulfide-ion S²⁻).</p><div class="tbl">${smallTable(['ion','naam'],IONEN.map(([f,q,n])=>[ionH(f,q),n]))}</div><p>IJzer kan 2+ en 3+ zijn: ijzer(II)-ion en ijzer(III)-ion. Het Romeinse cijfer geeft de lading.</p><div class="tbl">${smallTable(['samengesteld ion','naam'],SAMION.map(([f,q,n])=>[ionH(f,q),n]))}</div>`,
- sz:()=>`<p><b>Metaal</b>: alleen metaalatomen. <b>Moleculaire stof</b>: alleen niet-metalen, opgebouwd uit moleculen (molecuulformule). <b>Zout</b> (ionaire verbinding): metaal + niet-metaal, opgebouwd uit positieve en negatieve ionen (verhoudingsformule). Ook ammoniumzouten (NH₄⁺) zijn zouten.</p><p>Namen en formules opstellen oefen je in het Formulelab.</p><p>Kleur de atomen in het periodiek systeem: geel + blauw = zout, alleen geel = moleculaire stof, alleen blauw = metaal.</p><p>De <b>ionbinding</b> is sterk: zouten zijn bij kamertemperatuur vast. In een zout is de totale positieve lading gelijk aan de totale negatieve lading.</p>`,
+ sz:()=>`<p><b>Metaal</b>: alleen metaalatomen. <b>Moleculaire stof</b>: alleen niet-metalen, opgebouwd uit moleculen (molecuulformule). <b>Zout</b> (ionaire verbinding): metaal + niet-metaal, opgebouwd uit positieve en negatieve ionen (verhoudingsformule). Ook ammoniumzouten (NH₄⁺) zijn zouten.</p><p>Namen en formules opstellen oefen je bij Formules en namen.</p><p>Kleur de atomen in het periodiek systeem: geel + blauw = zout, alleen geel = moleculaire stof, alleen blauw = metaal.</p><p>De <b>ionbinding</b> is sterk: zouten zijn bij kamertemperatuur vast. In een zout is de totale positieve lading gelijk aan de totale negatieve lading.</p>`,
 });
 
 /* ---------- UITLEG STAP VOOR STAP ---------- */
@@ -4160,7 +4160,7 @@ buildWalks=function(){ const W=_bwDeel(); const st=f=>STOFFEN.find(s=>s.f===f); 
   {h:'Alleen geel: een moleculaire stof',p:'Zie je alleen geel, dan is het een <b>moleculaire stof</b>: alleen niet-metalen. De stof bestaat uit moleculen, en de moleculen uit atomen.',c:'alleen geel → moleculaire stof (moleculen)',v:()=>vSoort('CO2','moleculaire stof',true)},
   {h:'Alleen blauw: een metaal',p:'Zie je alleen blauw, dan is het een <b>metaal</b>. In een metaal zitten metaalatomen dicht op elkaar, met elektronen die vrij kunnen bewegen. Daarom geleiden metalen stroom.',c:'alleen blauw → metaal',v:()=>vSoort('Fe','metaal',true)},
   {h:'Zouten zijn vast',p:'Positieve en negatieve ionen trekken elkaar sterk aan: de <b>ionbinding</b>. Daarom zijn alle zouten bij kamertemperatuur vast. In een zout is de totale positieve lading gelijk aan de totale negatieve lading.',clr:1,c:'ionbinding is sterk → zouten zijn vast',v:()=>vSVG(jarSVG2({rooster:'zout',a:'Na',b:'Cl'},{lab:'natriumchloride: Na⁺ en Cl⁻'}),cap('De ionen in een vast patroon.'))},
-  {h:'En dan de formule',p:'Weet je wat voor stof het is, dan kun je de naam en de formule opschrijven. Bij een zout combineer je ionen tot een verhoudingsformule. Bij een moleculaire stof gebruik je telwoorden. Dat oefen je in het <b>Formulelab</b>.',c:'zout → verhoudingsformule · moleculaire stof → molecuulformule',v:()=>vSVG(schemaSVG(['moleculair','zout']),cap('Volgende stap: het Formulelab.'))}],
+  {h:'En dan de formule',p:'Weet je wat voor stof het is, dan kun je de naam en de formule opschrijven. Bij een zout combineer je ionen tot een verhoudingsformule. Bij een moleculaire stof gebruik je telwoorden. Dat oefen je in het <b>Formules en namen</b>.',c:'zout → verhoudingsformule · moleculaire stof → molecuulformule',v:()=>vSVG(schemaSVG(['moleculair','zout']),cap('Volgende stap: het onderdeel Formules en namen.'))}],
 }); };
 
 /* ---------- startbeeld en links naar andere labs ---------- */
@@ -4306,7 +4306,7 @@ buildWalks=function(){ const W=_bwDeel3();
   {h:'Twee elektronen tegelijk',p:'Beryllium heeft 2 elektronen in de buitenste ring, zuurstof 6. Beryllium geeft er 2 aan zuurstof. Zo ontstaan Be²⁺ en O²⁻.',c:'Be → Be²⁺ · O → O²⁻',v:()=>({html:'<div class="svgwrap wa"></div>',cap:cap('Twee elektronen springen over.'),after:el=>animate(el.querySelector('.wa'),3400,t=>transferSVG('Be','O',t))})},
   {h:'Een zout in 3D',p:'Positieve en negatieve ionen trekken elkaar sterk aan: de <b>ionbinding</b>. Ze zitten om en om in een rooster. Daarom zijn zouten bij kamertemperatuur vast.',c:'ionbinding is sterk → zouten zijn vast',v:()=>v3D(zout3D('Na','Cl'),jarSVG2({rooster:'zout',a:'Na',b:'Cl'}),cap('Natriumchloride: Na⁺ (paars, klein) en Cl⁻ (groen, groot).'))},
   {h:'Delen of geven: het verschil',p:'Dit is het grote verschil. Bij een moleculaire stof <b>delen</b> de atomen elektronen. Bij een zout <b>geeft</b> het metaal elektronen en <b>neemt</b> het niet-metaal ze <b>op</b>. Bij een metaal bewegen de elektronen <b>vrij</b>.',clr:1,c:['moleculair: delen · zout: geven en nemen','metaal: vrij bewegen'],v:()=>({html:`<div class="tablewrap">${smallTable(['soort stof','atomen','elektronen','deeltjes'],[['metaal','alleen metaal','bewegen vrij','metaalatomen'],['moleculaire stof','alleen niet-metalen','worden gedeeld','moleculen'],['zout','metaal + niet-metaal','gegeven en opgenomen','ionen']])}</div>`,cap:cap('Drie soorten stoffen, drie manieren')})},
-  {h:'Naamgeving in het kort',p:'Moleculaire stof: met telwoorden, NO₂ = stikstof<b>di</b>oxide. Zout: zonder telwoorden. Mg²⁺ en Cl⁻ geeft (Mg²⁺)(Cl⁻)₂ = MgCl₂: magnesiumchloride. Kan een metaal meer ladingen hebben, dan komt er een Romeins cijfer bij: lood(IV)sulfaat bevat Pb⁴⁺. Dit oefen je in het <b>Formulelab</b>.',clr:1,c:['NO₂ = stikstofdioxide','(Mg²⁺)(Cl⁻)₂ → MgCl₂ = magnesiumchloride'],v:()=>({html:`<div class="bigformula small2"><div>NO₂ → stikstof<b>di</b>oxide</div><div>(Mg<sup>2+</sup>)(Cl<sup>−</sup>)<sub>2</sub> → MgCl<sub>2</sub></div><div>magnesiumchloride</div></div>`,cap:cap('Uitgebreid oefenen: Formulelab.')})}];
+  {h:'Naamgeving in het kort',p:'Moleculaire stof: met telwoorden, NO₂ = stikstof<b>di</b>oxide. Zout: zonder telwoorden. Mg²⁺ en Cl⁻ geeft (Mg²⁺)(Cl⁻)₂ = MgCl₂: magnesiumchloride. Kan een metaal meer ladingen hebben, dan komt er een Romeins cijfer bij: lood(IV)sulfaat bevat Pb⁴⁺. Dit oefen je in het <b>Formules en namen</b>.',clr:1,c:['NO₂ = stikstofdioxide','(Mg²⁺)(Cl⁻)₂ → MgCl₂ = magnesiumchloride'],v:()=>({html:`<div class="bigformula small2"><div>NO₂ → stikstof<b>di</b>oxide</div><div>(Mg<sup>2+</sup>)(Cl<sup>−</sup>)<sub>2</sub> → MgCl<sub>2</sub></div><div>magnesiumchloride</div></div>`,cap:cap('Uitgebreid oefenen: Formules en namen.')})}];
  return W; };
 
 /* ============================================================

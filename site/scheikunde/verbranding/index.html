@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verbrandingslab</title>
+<title>Verbranden en blussen</title>
 <meta name="description" content="Oefen met de branddriehoek, blussen en brandklassen, volledige en onvolledige verbranding met de gasbrander, koolstofmonoxide en verbrandingsvergelijkingen.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -49,7 +49,7 @@
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Verbrandingslab <small>branden, blussen en de gasbrander</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Verbranden en blussen <small>branden, blussen en de gasbrander</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
@@ -70,7 +70,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting en model</summary>
-    <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat in het Massalab, §8.6 (reactiesnelheid) in het Reactiesnelheidslab.</p>
+    <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat bij Massa en massapercentage, §8.6 (reactiesnelheid) bij Reactiesnelheid.</p>
     <p><b>Model.</b> De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De blusmiddelen per brandklasse volgen het overzicht in Nova (water A; koolstofdioxide BC; poeder ABCD; schuim BCF; zand AB; blusdeken).</p>
   </details>
 </div>
@@ -264,7 +264,7 @@ function renderOefen(){
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Een ronde heeft ${ROUND_LEN} vragen. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p>
-    <p class="small">Rekenen aan verbrandingen oefen je in het <a href="../massalab.html">Massalab</a>, reactiesnelheid in het <a href="../reactiesnelheid/">Reactiesnelheidslab</a>.</p></section>`;
+    <p class="small">Rekenen aan verbrandingen oefen je bij <a href="../massalab.html">Massa en massapercentage</a>, reactiesnelheid bij <a href="../reactiesnelheid/">Reactiesnelheid</a>.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
 function startRonde(id){const L=LEVELS.find(l=>l.id===id),g=new Set(),types=['drie','blus','vol','opst','co','drie'];

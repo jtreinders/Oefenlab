@@ -79,7 +79,7 @@ test('verhoudingstabel van JT: verhouding → 1 → echte massa, per fase',()=>{
 test('elke stap van een vraag heeft een fase voor de tabel',()=>{
   for(const sup of K.SUPPORT)for(const s of K.maakVraag(3,sup).stappen)assert.ok(s.id in K.FASE_NA,s.id);
 });
-test('alle reacties uit het Reactielab staan erin, zonder dubbele',()=>{
+test('alle reacties uit het onderdeel Reactievergelijkingen staan erin, zonder dubbele',()=>{
   const fs=globalThis.process.getBuiltinModule('fs');
   const s=fs.readFileSync(new URL('../../site/scheikunde/reactielab.html',import.meta.url),'utf8');
   const i=s.indexOf('const BANK='),chunk=s.slice(i,s.indexOf('};',i));

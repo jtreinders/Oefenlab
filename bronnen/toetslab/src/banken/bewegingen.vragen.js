@@ -4,7 +4,7 @@
    eenparig, versnelling, eenparig versneld en vertraagd, de valbeweging.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const BL=['../natuurkunde/bewegingslab/index.html','Oefen dit in het Bewegingslab'];
+const BL=['../natuurkunde/bewegingslab/index.html','Oefen dit bij Bewegingsdiagrammen'];
 const STROBO='Bij een proef rijdt een karretje over een tafel. In het donker flitst een lamp elke 0,2 s. Op de foto zie je het karretje 6 keer. De afstanden vanaf de start zijn: 0 – 4 – 8 – 12 – 16 – 20 cm.';
 const SCOOTER='Een scooter staat stil voor een verkeerslicht. Als het groen wordt, trekt de scooter 4 s lang eenparig versneld op tot 10 m/s.';
 const REMMEN='Een auto rijdt 72 km/h. De bestuurder remt eenparig vertraagd tot stilstand. Dat duurt 4,0 s.';
@@ -26,7 +26,7 @@ TOETSLAB.add({
   {id:'versneld',t:'Je kunt rekenen aan een eenparig versnelde beweging: de eindsnelheid en de afstand in twee stappen.',lab:BL},
   {id:'val',t:'Je kunt uitleggen dat een vallend voorwerp zonder luchtweerstand eenparig versneld beweegt met g = 9,8 m/s², en ermee rekenen.',lab:BL},
   {id:'vertraagd',t:'Je kunt rekenen aan een eenparig vertraagde beweging: de vertraging, de eindsnelheid en de afstand.',lab:BL},
-  {id:'stopafstand',t:'Je kunt de stopafstand berekenen als reactieafstand + remweg, en uitleggen waar die van afhangen.',lab:['../natuurkunde/verkeerslab.html','Oefen dit in het Verkeerslab']},
+  {id:'stopafstand',t:'Je kunt de stopafstand berekenen als reactieafstand + remweg, en uitleggen waar die van afhangen.',lab:['../natuurkunde/verkeerslab.html','Oefen dit bij Remweg en veiligheid']},
   {id:'grafieken',t:'Je kunt bij een eenparige, versnelde en vertraagde beweging het juiste (s,t)- en (v,t)-diagram kiezen.',lab:BL},
  ],
  vragen:[

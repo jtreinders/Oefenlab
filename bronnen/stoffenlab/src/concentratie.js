@@ -4,7 +4,7 @@
    Afbeeldingen: site/img/meten/concentratie/ (catalogus: img/catalogus/afbeeldingen.json).
    ============================================================ */
 /* titel en beschrijving: ALL_LEVELS.cn in core.js; plek in het leerpad: apps.js */
-MORE.cn=[['stoffenlab','Wat is een oplossing, en wat is een oplosmiddel? Herhaal de soorten mengsels in het Stoffenlab.']];
+MORE.cn=[['stoffenlab','Wat is een oplossing, en wat is een oplosmiddel? Herhaal de soorten mengsels bij Stoffen.']];
 
 /* contexten: stof, oplossing, mogelijke concentraties (g/L), mogelijke volumes (L), kleur van de oplossing */
 const CN_CTX=[
