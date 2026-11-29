@@ -104,3 +104,5 @@ import '../integratie4t/bronadapter.test.mjs';
 import '../integratie4t/integration.test.mjs';
 
 import '../integratie4u/integration.test.mjs';
+
+import '../integratie4v/integration.test.mjs';

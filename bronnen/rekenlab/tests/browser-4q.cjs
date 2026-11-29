@@ -74,6 +74,8 @@ module.exports = async function round4q({ browser, base, engine }) {
         await page.reload();
       }
 
+      // De lege sessie moet zijn opgeslagen voordat de eerste proefopgave wordt klaargezet.
+      await page.waitForFunction(() => !document.querySelector('#start').disabled, undefined, { polling: 50 });
       for (const { id, variants } of statisticsRows) {
         for (let tier = 1; tier <= 5; tier++) for (const variant of variants) {
           const q = await fixture(id, tier, variant);

@@ -11,10 +11,14 @@ import { oracle as percentAnswer } from '../bouwronde4c/tests/orakel.mjs';
 
 import { oplossingen as antwoorden4s } from '../integratie4s/orakel.mjs';
 import { oplossing as antwoord4t } from '../integratie4t/orakel.mjs';
+import { oplossing as antwoord4u } from '../integratie4u/orakel.mjs';
+import { oplossing as antwoord4v } from '../integratie4v/orakel.mjs';
 
 const worktree = fileURLToPath(new URL('../../../', import.meta.url));
 
 export function answerFor(question) {
+  if (question.data.round4v) return antwoord4v(question);
+  if (question.data.round4u) return antwoord4u(question);
   if (question.data.round4t) return antwoord4t(question);
   if (question.data.round4s) return antwoorden4s(question)[0];
   if (question.data.fraction4o) return solve4o(question).join(';');
@@ -109,9 +113,12 @@ function replay({ generate, recover }, sessions) {
 
 export async function verifyBaseline(fixture, checkCurrent = false) {
   const runtime = await modules(worktree);
+  const historical = fixture.version !== runtime.generatorVersion;
+  const definitions = historical ? runtime.v219SkillDefinitions : runtime.skills;
+  const policies = historical ? runtime.v219CoveragePolicies : runtime.coveragePolicies;
   for (const [skillId, definition] of Object.entries(fixture.skills)) {
-    assert.deepEqual(runtime.skills[skillId], definition);
-    assert.deepEqual(runtime.coveragePolicies[skillId], fixture.coveragePolicies[skillId]);
+    assert.deepEqual(definitions[skillId], definition);
+    assert.deepEqual(policies[skillId], fixture.coveragePolicies[skillId]);
   }
   assert.deepEqual(questionDigest(runtime, fixture.cohort, fixture.version), fixture.questions);
   if (checkCurrent) {

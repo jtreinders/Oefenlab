@@ -1,33 +1,8 @@
 {
   "schemaVersion": 1,
-  "selection": [
-    "rk.g.010",
-    "rk.v.023",
-    "rk.m.023",
-    "rk.b.028",
-    "rk.g.014",
-    "rk.v.020",
-    "rk.m.033",
-    "rk.b.006"
-  ],
-  "selectionReason": "De acht kandidaten uit #707 volgen op 4U. Het bewijs voor rk.m.001 blijft bij #584.",
+  "selection": [],
+  "selectionReason": "De acht kandidaten uit #707 zijn verwerkt. Het bewijs voor rk.m.001 blijft bij #584.",
   "items": [
-    {
-      "id": "rk.g.010",
-      "status": "gedeeltelijk_actief",
-      "score": 74,
-      "prerequisiteDependents": 13,
-      "poVmboRelevance": "basis",
-      "reuse": "actieve maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": true,
-      "needed": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
-      "dependencies": [
-        "rk.g.001",
-        "rk.g.008"
-      ]
-    },
     {
       "id": "rk.g.012",
       "status": "gedeeltelijk_actief",
@@ -58,22 +33,6 @@
       "needed": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
       "dependencies": [
         "rk.g.010"
-      ]
-    },
-    {
-      "id": "rk.g.014",
-      "status": "gedeeltelijk_actief",
-      "score": 74,
-      "prerequisiteDependents": 12,
-      "poVmboRelevance": "po5",
-      "reuse": "actieve maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "selectedForNextRound": true,
-      "needed": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure.",
-      "dependencies": [
-        "rk.g.013",
-        "rk.g.011"
       ]
     },
     {
@@ -367,22 +326,6 @@
       "dependencies": []
     },
     {
-      "id": "rk.v.020",
-      "status": "bronprototype",
-      "score": 52,
-      "prerequisiteDependents": 2,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.v.003",
-        "rk.m.025"
-      ]
-    },
-    {
       "id": "rk.g.044",
       "status": "gedeeltelijk_actief",
       "score": 50,
@@ -527,22 +470,6 @@
         "rk.m.012",
         "rk.m.017",
         "rk.g.047"
-      ]
-    },
-    {
-      "id": "rk.v.023",
-      "status": "bronprototype",
-      "score": 44,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po7",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.v.004",
-        "rk.v.014"
       ]
     },
     {
@@ -750,37 +677,6 @@
         "rk.b.011",
         "rk.g.045",
         "rk.g.041"
-      ]
-    },
-    {
-      "id": "rk.b.028",
-      "status": "bronprototype",
-      "score": 36,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.g.004",
-        "rk.b.003"
-      ]
-    },
-    {
-      "id": "rk.m.023",
-      "status": "bronprototype",
-      "score": 36,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.g.039"
       ]
     },
     {
@@ -1291,37 +1187,6 @@
       "dependencies": [
         "rk.m.026",
         "rk.m.008"
-      ]
-    },
-    {
-      "id": "rk.m.033",
-      "status": "bronprototype",
-      "score": 28,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "po5",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.m.003"
-      ]
-    },
-    {
-      "id": "rk.b.006",
-      "status": "bronprototype",
-      "score": 24,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "selectedForNextRound": true,
-      "needed": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
-      "dependencies": [
-        "rk.b.005",
-        "rk.g.044"
       ]
     },
     {
