@@ -175,7 +175,7 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
                 w=dict(w); w['id']=f'{fam}-{j}'; w['familie']=fam
                 vs.append('  '+js_(w))
         js=("/* Vragenbank: "+titel+" (wiskunde, "+m.get('doelgroep','havo/vwo leerjaar 3')+")\n"
-            "   Eigen vragen bij het "+m.get('naam',lab[0].upper()+lab[1:])+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
+            "   Eigen vragen bij "+m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:]))+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
             +kop+"*/\n(function(){\nconst L="+LAB+";\nTOETSLAB.add({\n"
             " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
             " omschrijving:"+json.dumps(oms,ensure_ascii=False)+",\n leerdoelen:[\n"+ld+"\n ],\n vragen:[\n"+',\n'.join(vs)+"\n ]\n});\n})();\n")
