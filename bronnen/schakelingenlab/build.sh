@@ -12,7 +12,7 @@ end = '\n</script>\n<script src="../../terug.js" defer></script>\n</body>\n</htm
 open('schakelingenlab.html', 'w').write(head + js(engine) + end)
 # 2. Practicum: zelfde stijl en motor, eigen paneel en opdrachten
 style_end = head.index('</style>')
-phead = head[:style_end].replace('<title>Schakelingenlab – gelijkstroom</title>', '<title>Practicum elektriciteit – Schakelingenlab</title>')
+phead = head[:style_end].replace('<title>Schakelingen bouwen</title>', '<title>Practicum elektriciteit</title>')
 open('practicum.html', 'w').write(phead + open('p_body.html').read() + js(engine + ['h_practicum.js']) + end)
 import shutil; shutil.copy('i_levels.js', 'practicum-levels.js')
 PY

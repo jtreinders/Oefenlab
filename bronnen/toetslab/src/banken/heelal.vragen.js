@@ -4,7 +4,7 @@
    plusstof over verduisteringen, kometen, satellieten en exoplaneten. Hoort bij het Heelallab.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const LAB=(o,n,t='Bekijk dit in het Heelallab')=>[`../natuurkunde/heelallab/index.html?onderwerp=${o}&stap=${n}&tab=uitleg`,t];
+const LAB=(o,n,t='Bekijk dit bij Zon, maan en sterren')=>[`../natuurkunde/heelallab/index.html?onderwerp=${o}&stap=${n}&tab=uitleg`,t];
 
 TOETSLAB.add({
  foutsoorten:{
