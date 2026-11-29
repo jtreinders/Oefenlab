@@ -37,7 +37,11 @@ De 4V-branch is bijgewerkt met `main`, inclusief de testreparaties uit [#777](ht
 
 Op `554041b2` slaagde **Vier modules en bediening** in Chromium en WebKit. In **Mobiel starten, afronden en drie tabbladen** slaagden alle zestien 4V-vormen op 390 en 1280 px in beide browsers. De suite bereikte de grens van 15 minuten nadat de WebKit-antwoordtoestanden waren afgerond. Voor het daaropvolgende WebKit-onderdeel `4L basis-tweede` staat geen eindresultaat in de log. In **Antwoordvormen, delen met rest en toetsenbord** verscheen na het klaarzetten van een 4Q-proefopgave in WebKit op 1280 px het statistiekpaneel binnen 30 seconden niet. De WebKit-4S-proef werd daardoor niet bereikt. De diagnose staat in [#780](https://github.com/jtreinders/Oefenlab/issues/780).
 
-Een gerichte proef op 1280 px hield het eerste antwoord van de echte worker tegen. Het lege herstel overschreef de klaargezette opgave in Chromium en WebKit. De 4Q-test wacht nu op de gereedstaande startknop voordat hij de eerste proefopgave schrijft. De afzonderlijke 4Q-proef slaagde daarna in WebKit met Playwright 1.47.0 op 390 en 1280 px, met veertig vormen per breedte. Voor de mobiele time-out is nog geen correctie vastgesteld. Er is geen tweede volledige vrijgavecontrole gestart.
+Een gerichte proef op 1280 px hield het eerste antwoord van de echte worker tegen. Het lege herstel overschreef de klaargezette opgave in Chromium en WebKit. De 4Q-test wacht nu op de gereedstaande startknop voordat hij de eerste proefopgave schrijft. De afzonderlijke 4Q-proef slaagde daarna in WebKit met Playwright 1.47.0 op 390 en 1280 px, met veertig vormen per breedte.
+
+In de mobiele suite restten eerder 42 seconden toen WebKit aan de 4L-matrix kon beginnen. De suite rondt nu aan het begin van elke browserreeks de 4V-opstart en herlaadproeven af. Daarna draait de bestaande 4L-matrix naast de overige mobiele proeven op dezelfde runner. Zo hoeft 4L niet meer te wachten op de antwoordtoestanden. De browsergevallen, echte leerlingacties, assertions en tijdslimieten blijven gelijk.
+
+De gerichte mobiele suite slaagde lokaal in 11m04 op Ubuntu 24.04 met Node 22 en Playwright 1.47.0. Chromium doorliep de 40 4L-gevallen tussen 0m15 en 2m14. WebKit doorliep ze tussen 6m22 en 8m54. In beide browsers slaagden de zestien 4V-vormen op 390 en 1280 px. De volledige GitHub-run bepaalt de vrijgave.
 
 ## Openstaand werk
 
