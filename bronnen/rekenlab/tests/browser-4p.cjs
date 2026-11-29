@@ -30,7 +30,8 @@ module.exports = async function round4p({ browser, base, engine }) {
         practice.start({ skillIds: [skillId], seed });
         Object.assign(practice.session.pending, { tier, variant, seed });
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.reload();
+        const fixtureId = encodeURIComponent([skillId, tier, variant, seed].join('-'));
+        await page.goto(path + '?proef=' + fixtureId, { waitUntil: 'domcontentloaded' });
         await geometry.waitFor();
         return generate(practice.session.pending);
       }
