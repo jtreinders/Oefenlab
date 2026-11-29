@@ -21,7 +21,7 @@
       /^wiskunde\/rekenhuis(?:\/|$)/.test(rest.split(/[?#]/)[0])) map = 'rekenen';
   var a = document.createElement('a');
   a.href = start + 'index.html' + (map ? '#vak-' + encodeURIComponent(map) : '');
-  var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek' }[map];
+  var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes' }[map];
   var terugtekst = vaknaam ? 'Terug naar ' + vaknaam : 'Terug naar alle vakken';
 
   var balk = document.querySelector('#bar .name');   // Schakelingenlab: knop in de onderbalk
