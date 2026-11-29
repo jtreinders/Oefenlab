@@ -246,8 +246,8 @@ const WALKS=[
   {n:'Hoogtelijnen',s:[
     {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]}];
 
-const LAB={id:'ruimtelab',titel:'Ruimtelab',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,renderVrij,
-  leerpadNoot:'Oppervlakte en inhoud oefen je in het <a href="oppervlaktelab.html">Oppervlaktelab</a>. De lichaamsdiagonaal en "over drie ribben" in het <a href="pythagoraslab.html">Pythagoraslab</a>, hoeken in de ruimte in het <a href="goniometrielab.html">Goniometrielab</a>.',
+const LAB={id:'ruimtelab',titel:'Ruimtefiguren',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,renderVrij,
+  leerpadNoot:'Oppervlakte en inhoud oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. De lichaamsdiagonaal en "over drie ribben" bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>, hoeken in de ruimte bij <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',
   uitlegInfo:['Wat is ruimtemeetkunde?','Rekenen en tekenen met figuren die lengte, breedte én hoogte hebben, zoals een balk, prisma of piramide.'],
   doelen:['Je kunt ruimtefiguren herkennen en hun hoekpunten, ribben en zijvlakken tellen.','Je kunt beslissen of een figuur een uitslag van een kubus is.','Je kunt het voor-, boven- en zijaanzicht van een bouwsel kiezen.','Je kent de regels van perspectief: horizon, verdwijnpunt, verticale lijnen.','Je kunt de oppervlakte van een diagonaalvlak berekenen.','Je kunt coördinaten in de ruimte geven.','Je kunt hoogtes aflezen op een kaart met hoogtelijnen.'],
   opRij:`<table><thead><tr><th>figuur</th><th>hoekpunten</th><th>ribben</th><th>zijvlakken</th></tr></thead><tbody>

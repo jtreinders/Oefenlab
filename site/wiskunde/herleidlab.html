@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herleidlab</title>
+<title>Herleiden</title>
 <meta name="description" content="Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels, los gebroken vergelijkingen en wortelvergelijkingen op en splits het kwadraat af.">
 <!-- Gebouwd uit bronnen/wiskundelab/labs/herleidlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -48,7 +48,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Herleidlab <small>haakjes, breuken en wortels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Herleiden <small>haakjes, breuken en wortels</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -306,7 +306,7 @@ function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
-/* ---------- Herleidlab ---------- */
+/* ---------- Herleiden ---------- */
 /* Herleidlab: haakjes wegwerken, merkwaardige producten, breuken met letters, wortels. */
 const VB=560,VH=520;
 const f1=n=>+n.toFixed(1);
@@ -563,7 +563,7 @@ const WALKS=[
     {t:'Halveer het getal bij x',p:'x² + 6x + 2. De helft van 6 is 3. (x + 3)² = x² + 6x + 9.',sc:()=>blad('x² + 6x + 2',['(x + 3)² = x² + 6x + 9'])},
     {t:'Corrigeer',p:'(x + 3)² geeft 9, maar je wilt 2. Dus trek 7 af: x² + 6x + 2 = <b>(x + 3)² − 7</b>.',sc:()=>blad('x² + 6x + 2',['= (x + 3)² − 9 + 2','= (x + 3)² − 7'])}]},
 ];
-const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleidlab',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
+const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleiden',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
   leerpadNoot:'Typ formules zoals x^2 + 5x + 6 of x² + 5x + 6. Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is herleiden?','Herleiden is een formule korter of eenvoudiger opschrijven zonder dat de waarde verandert. Vul je een getal in, dan komt er voor en na het herleiden hetzelfde uit.'],
   doelen:['Je kunt haakjes wegwerken, ook met een min voor de haakjes.','Je kunt twee haakjes en een tweeterm keer een drieterm uitwerken.','Je kunt de merkwaardige producten gebruiken.','Je kunt breuken met letters vereenvoudigen.','Je kunt gebroken vergelijkingen oplossen.','Je kunt wortels herleiden en een wortel uit de noemer wegwerken.','Je kunt wortelvergelijkingen oplossen en controleren.','Je kunt kwadraatafsplitsen.'],

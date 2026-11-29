@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/groeilab.html?tab=oefen','Oefen dit in het Groeilab'];
+const L=['../wiskunde/groeilab.html?tab=oefen','Oefen dit bij Groei'];
 TOETSLAB.add({
  id:'groei', vak:'wiskunde', titel:"Exponentiële groei", jaren:[3], niveaus:['havo'],
  omschrijving:"Groeifactor en procent, formule N = b · g^t, andere tijdseenheid, lineair of exponentieel.",

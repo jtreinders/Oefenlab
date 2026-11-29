@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/verbandenlab.html?tab=oefen','Oefen dit in het Verbandenlab'];
+const L=['../wiskunde/verbandenlab.html?tab=oefen','Oefen dit bij Periodieke functies en machten'];
 TOETSLAB.add({
  id:'verbanden', vak:'wiskunde', titel:"Allerlei verbanden", jaren:[3], niveaus:['havo'],
  omschrijving:"Periodieke verbanden, machtsfuncties en hogeremachtsvergelijkingen.",

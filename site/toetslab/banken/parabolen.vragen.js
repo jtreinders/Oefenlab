@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/parabolenlab.html?tab=oefen','Oefen dit in het Parabolenlab'];
+const L=['../wiskunde/parabolenlab.html?tab=oefen','Oefen dit bij Parabolen'];
 TOETSLAB.add({
  id:'parabolen', vak:'wiskunde', titel:"Parabolen", jaren:[3], niveaus:['havo'],
  omschrijving:"Functiewaarden, dal- en bergparabool, top, nulpuntvorm, topvorm en formules opstellen.",

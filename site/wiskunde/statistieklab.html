@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statistieklab</title>
+<title>Statistiek</title>
 <meta name="description" content="Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken gemiddelde, mediaan en modus.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../gedeeld/lab.css">
@@ -61,7 +61,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Statistieklab <small>diagrammen, gemiddelde, mediaan en modus</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Statistiek <small>diagrammen, gemiddelde, mediaan en modus</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -81,7 +81,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen en keuzes</summary>
-    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen in het <a href="procentenlab/index.html">Procentenlab</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Kwartielen bepaalt het lab zoals in het boek: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
+    <p>Dit lab hoort bij statistiek in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Procenten (procentuele toename en afname, korting) oefenen leerlingen bij <a href="procentenlab/index.html">Procenten</a>. De onderdelen kwartielen, boxplot en klassenindeling horen bij havo/vwo leerjaar 3. Kwartielen bepaalt het lab zoals in het boek: Q1 en Q3 zijn de medianen van de linker- en rechterhelft, bij een oneven aantal zonder de mediaan.</p>
     <p>Tekenen gaat hier door te slepen: staven, punten en de grenzen van de sectoren. Alles kan ook met het toetsenbord (Tab naar een rond punt, dan de pijltjes; met Shift in stappen van 10). Tekenen op papier blijft nodig; dit lab oefent de stappen en de controle.</p>
     <p>Afronden: percentages op één decimaal, hoeken op hele graden, een gemiddelde op één decimaal. Een sector telt goed als hij tot 2° naast de juiste hoek ligt. Alle getallen en situaties zijn verzonnen.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen. Het steelbladdiagram is kort en voor iedereen open.</p>
@@ -499,7 +499,7 @@ function renderOefen(){
       <span class="lvnum">${p.mastered?'✓':LEVELS.indexOf(l)+1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.title}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Procenten oefen je in het <a href="procentenlab/index.html">Procentenlab</a>. Je voortgang blijft bewaard in deze browser.</p></section>`;
+    <p class="small">Procenten oefen je bij <a href="procentenlab/index.html">Procenten</a>. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
 }
 function nieuweVraag(){

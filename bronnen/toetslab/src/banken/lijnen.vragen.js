@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/lijnenlab.html?tab=oefen','Oefen dit in het Lijnenlab'];
+const L=['../wiskunde/lijnenlab.html?tab=oefen','Oefen dit bij Lijnen en stelsels'];
 TOETSLAB.add({
  id:'lijnen', vak:'wiskunde', titel:"Lineaire functies", jaren:[3], niveaus:['havo'],
  omschrijving:"Functiewaarden, formule van een lijn, snijpunten, px + qy = r en stelsels.",

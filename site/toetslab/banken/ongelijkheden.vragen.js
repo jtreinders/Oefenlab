@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/ongelijkhedenlab.html?tab=oefen','Oefen dit in het Ongelijkhedenlab'];
+const L=['../wiskunde/ongelijkhedenlab.html?tab=oefen','Oefen dit bij Ongelijkheden'];
 TOETSLAB.add({
  id:'ongelijkheden', vak:'wiskunde', titel:"Ongelijkheden", jaren:[3], niveaus:['havo'],
  omschrijving:"Lineaire en kwadratische ongelijkheden, intervalnotatie, aflezen bij grafieken en bijzondere ongelijkheden.",

@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/gelijkvormigheidslab.html?tab=oefen','Oefen dit in het Gelijkvormigheidslab'];
+const L=['../wiskunde/gelijkvormigheidslab.html?tab=oefen','Oefen dit bij Gelijkvormigheid'];
 TOETSLAB.add({
  id:'gelijkvormigheid', vak:'wiskunde', titel:"Gelijkvormigheid", jaren:[3], niveaus:['havo'],
  omschrijving:"Vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper, snavel, x stellen en ruimtefiguren.",

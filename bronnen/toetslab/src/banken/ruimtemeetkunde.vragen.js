@@ -1,10 +1,10 @@
 /* Vragenbank: Ruimtemeetkunde (wiskunde, onderbouw en 4 TL)
-   Eigen vragen bij het Ruimtelab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij het Ruimtefiguren. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/ruimtelab.html?tab=oefen','Oefen dit in het Ruimtelab'];
+const L=['../wiskunde/ruimtelab.html?tab=oefen','Oefen dit bij Ruimtefiguren'];
 TOETSLAB.add({
  id:'ruimtemeetkunde', vak:'wiskunde', titel:"Ruimtemeetkunde", jaren:[2,3,4], niveaus:['vmbo-gt','havo'],
  omschrijving:"Ruimtefiguren, uitslagen van een kubus, aanzichten, perspectief, diagonaalvlak, coördinaten in de ruimte en hoogtelijnen.",

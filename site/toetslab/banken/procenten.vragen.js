@@ -1,10 +1,10 @@
 /* Vragenbank: Procenten (wiskunde, onderbouw)
-   Eigen vragen bij het Procentenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij het Procenten. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/procentenlab/index.html?tab=oefen','Oefen dit in het Procentenlab'];
+const L=['../wiskunde/procentenlab/index.html?tab=oefen','Oefen dit bij Procenten'];
 TOETSLAB.add({
  id:'procenten', vak:'wiskunde', titel:"Procenten", jaren:[2,3], niveaus:['vmbo-gt','havo'],
  omschrijving:"Deel en geheel, procentuele verandering, vermenigvuldigingsfactor, terugrekenen, procentpunt, interpoleren en misleidende gegevens.",

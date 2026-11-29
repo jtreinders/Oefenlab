@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/herleidlab.html?tab=oefen','Oefen dit in het Herleidlab'];
+const L=['../wiskunde/herleidlab.html?tab=oefen','Oefen dit bij Herleiden'];
 TOETSLAB.add({
  id:'herleiden', vak:'wiskunde', titel:"Herleiden", jaren:[3], niveaus:['havo'],
  omschrijving:"Haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen.",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verbandenlab</title>
+<title>Periodieke functies en machten</title>
 <meta name="description" content="Lees periode, evenwichtsstand en amplitude af bij periodieke grafieken, herken machtsfuncties, bepaal top of symmetriepunt en los hogeremachtsvergelijkingen op.">
 <!-- Gebouwd uit bronnen/wiskundelab/labs/verbandenlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -40,7 +40,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Verbandenlab <small>periodieke verbanden en machtsfuncties</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Periodieke functies en machten <small>periodieke verbanden en machtsfuncties</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -60,7 +60,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen en keuzes</summary>
-    <p>Dit lab hoort bij allerlei verbanden in de onderbouw (havo/vwo leerjaar 3): periodieke verbanden (periode, evenwichtsstand, amplitude), machtsfuncties f(x) = a(x − p)<sup>n</sup> + q met top of symmetriepunt, en hogeremachtsvergelijkingen x<sup>n</sup> = c. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Exponentiële groei staat in het <a href="groeilab.html">Groeilab</a>.</p>
+    <p>Dit lab hoort bij allerlei verbanden in de onderbouw (havo/vwo leerjaar 3): periodieke verbanden (periode, evenwichtsstand, amplitude), machtsfuncties f(x) = a(x − p)<sup>n</sup> + q met top of symmetriepunt, en hogeremachtsvergelijkingen x<sup>n</sup> = c. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>. Exponentiële groei staat bij <a href="groeilab.html">Groei</a>.</p>
     <p>Bij x<sup>n</sup> = c met een even n zijn er twee oplossingen (of geen, als c negatief is); met een oneven n precies één. Afgerond antwoorden op twee decimalen tellen goed. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
 <p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling periodiek, vooruit rekenen en de onderdelen uit 4 TL: machtsverband, wortelverband (tabel, kromme, inklemmen), omgekeerd evenredig, stippen- en trapgrafiek, welk verband bij een tabel past (7E), de verdeling van de verticale as (7G) en inklemmen, met een eigen <i>Alles door elkaar</i>. De machtsfuncties in vwo-stijl (transformaties, xⁿ = c) blijven havo/vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
@@ -297,7 +297,7 @@ function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
-/* ---------- Verbandenlab ---------- */
+/* ---------- Periodieke functies en machten ---------- */
 /* Verbandenlab: periodieke verbanden, machtsfuncties en hogeremachtsvergelijkingen. */
 const G=OefenGrafiek,grafiek=G.grafiek,venster=G.venster;
 const SUP={2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
@@ -559,8 +559,8 @@ WALKS.push({n:'Formules in een context',s:[
     {t:'Inklemmen',p:'Bij welke h is k voor het eerst meer dan 12? Probeer: h = 11,1 geeft 11,99 (te weinig), h = 11,2 geeft 12,05 (meer dan 12). Dus bij <b>h = 11,2</b>.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:20,xnaam:'h (m)',ynaam:'k (km)'},f:[{f:h=>3.6*Math.sqrt(h),van:0}],hlijn:[{y:12,t:'k = 12'}],punten:[{x:11.2,y:3.6*Math.sqrt(11.2),t:'h = 11,2',cls:'top'}]})},
     {t:'Omgekeerd evenredig',p:'Terras van 24 m²: diepte × breedte = 24. Twee keer zo diep is twee keer zo smal. De formule is b = 24 : d. De grafiek is een <b>hyperbool</b>. d = 0 kan niet: delen door 0 bestaat niet.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:16,xnaam:'d (m)',ynaam:'b (m)'},f:[{f:d=>24/d,van:1.5}],punten:[2,3,4,6,8,12].map(d=>({x:d,y:24/d}))})},
     {t:'Trapgrafiek',p:'Parkeren: € 2 voor het eerste uur, € 1,50 per volgend begonnen uur. Bij 2,5 uur betaal je 3 uur: € 5. Precies op een grens kies je de <b>lage</b> trede: daar staat het dichte rondje.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:10,xnaam:'tijd (uur)',ynaam:'prijs (€)'},segment:[0,1,2,3,4].map(u=>({x1:u,y1:2+1.5*u,x2:u+1,y2:2+1.5*u})),punten:[0,1,2,3,4].flatMap(u=>[{x:u,y:2+1.5*u,open:true},{x:u+1,y:2+1.5*u}])})}]});
-const LAB={id:'verbandenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Verbandenlab',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,renderVrij,
-  leerpadNoot:'Lineaire en exponentiële groei oefen je in het <a href="groeilab.html">Groeilab</a>, parabolen in het <a href="parabolenlab.html">Parabolenlab</a>.',
+const LAB={id:'verbandenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Periodieke functies en machten',LEVELS,startBeeld,startCap:'Allerlei verbanden',WALKS,renderVrij,
+  leerpadNoot:'Lineaire en exponentiële groei oefen je bij <a href="groeilab.html">Groei</a>, parabolen bij <a href="parabolenlab.html">Parabolen</a>.',
   uitlegInfo:['Wat is een verband?','Een verband beschrijft hoe twee grootheden van elkaar afhangen, bijvoorbeeld met een formule, een tabel of een grafiek.'],
   doelen:['Je kunt bij een periodiek verband de periode, de evenwichtsstand en de amplitude bepalen.','Je kunt met de periode ver vooruit rekenen.','Je kunt de grafiek van een machtsfunctie herkennen.','Je kunt de top of het symmetriepunt van y = a(x − p)ⁿ + q geven.','Je kunt vergelijkingen van de vorm xⁿ = c oplossen.','vmbo-TL: je kunt bij een machts- en wortelformule een tabel en grafiek maken en met inklemmen een waarde vinden.','vmbo-TL: je kunt een omgekeerd evenredig verband herkennen en gebruiken.','vmbo-TL: je kunt een stippengrafiek en een trapgrafiek aflezen.'],
   opRij:`<table><thead><tr><th></th><th>n even</th><th>n oneven</th></tr></thead><tbody>

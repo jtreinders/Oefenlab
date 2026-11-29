@@ -4,7 +4,7 @@
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/goniometrielab.html?tab=oefen','Oefen dit in het Goniometrielab'];
+const L=['../wiskunde/goniometrielab.html?tab=oefen','Oefen dit bij Sinus, cosinus, tangens'];
 TOETSLAB.add({
  id:'goniometrie', vak:'wiskunde', titel:"Goniometrie", jaren:[3], niveaus:['havo'],
  omschrijving:"Zijden benoemen, hellingen, tangens, sinus, cosinus en hoeken berekenen, ook in de ruimte.",
