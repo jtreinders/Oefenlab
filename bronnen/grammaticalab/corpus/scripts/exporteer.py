@@ -95,7 +95,7 @@ uitleg_velden = {
     "tokens[].i": "token-id binnen de zin (1, 2, 3 ...); de analyse verwijst naar deze id's",
     "tokens[].woordsoort": "zn, lw, bn, vn, ww, bw, vz, vw, tw, tsw, lt (leesteken); 'bn?' = bijvoeglijk naamwoord bijwoordelijk gebruikt (twijfel)",
     "analyse_hoofdzin": "zinsdelen van de hoofdzin als lijsten token-id's; null = niet bepaald, [] = afwezig",
-    "geschikt_voor": "onderwerpen van het Grammaticalab waarvoor de annotatie zeker genoeg lijkt: " + ", ".join(
+    "geschikt_voor": "onderwerpen van het onderdeel Grammatica: alles waarvoor de annotatie zeker genoeg lijkt: " + ", ".join(
         f"{k} = {v}" for k, v in NAMEN.items()),
     "aandachtspunten": "redenen om de zin extra te controleren",
     "beoordeling": "null; door docent in te vullen (goed / aanpassen / afwijzen)",

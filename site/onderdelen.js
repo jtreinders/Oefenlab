@@ -154,7 +154,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "grammatica",
-    titel: "Grammaticalab", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",
     plaatje: "img/grammaticalab.jpg",
     bestand: "nederlands/grammaticalab/index.html"
@@ -162,7 +162,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Zelfstandig naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Zelfstandig naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Klik de zelfstandige naamwoorden aan in echte zinnen. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-zelfstandig-naamwoord.jpg",
     bestand: "nederlands/grammaticalab/zelfstandig-naamwoord.html"
@@ -170,7 +170,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Lidwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de, het en een in echte zinnen. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-lidwoord.jpg",
     bestand: "nederlands/grammaticalab/lidwoord.html"
@@ -178,7 +178,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Bijvoeglijk naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Welk woord zegt hoe iets is? Klik de bijvoeglijke naamwoorden aan in echte zinnen.",
     plaatje: "img/grammatica-bijvoeglijk-naamwoord.jpg",
     bestand: "nederlands/grammaticalab/bijvoeglijk-naamwoord.html"
@@ -186,7 +186,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Voornaamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Klik de voornaamwoorden aan in echte zinnen en zie welke soort het is.",
     plaatje: "img/grammatica-voornaamwoord.jpg",
     bestand: "nederlands/grammaticalab/voornaamwoord.html"
@@ -194,7 +194,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Persoonsvorm", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-persoonsvorm.jpg",
     bestand: "nederlands/grammaticalab/persoonsvorm.html"
@@ -202,7 +202,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Werkwoordelijk gezegde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Klik alle werkwoorden van het gezegde aan. Je oefent stap voor stap, met steeds minder hulp.",
     plaatje: "img/grammatica-werkwoordelijk-gezegde.jpg",
     bestand: "nederlands/grammaticalab/werkwoordelijk-gezegde.html"
@@ -210,7 +210,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Onderwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Onderwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Wie of wat doet het? Zoek het onderwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-onderwerp.jpg",
     bestand: "nederlands/grammaticalab/onderwerp.html"
@@ -218,7 +218,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Lijdend voorwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lijdend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek het lijdend voorwerp in echte zinnen. Je oefent stap voor stap, met steeds minder hulp.",
     plaatje: "img/grammatica-lijdend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/lijdend-voorwerp.html"
@@ -226,7 +226,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Meewerkend voorwerp", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meewerkend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Wie krijgt iets? Zoek het meewerkend voorwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-meewerkend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/meewerkend-voorwerp.html"
@@ -974,7 +974,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "to be: am, is, are", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
     plaatje: "img/engels-to-be.jpg",
     bestand: "engels/grammatica/to-be.html"
@@ -982,7 +982,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple: he, she, it + s", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple: he, she, it + s", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Wanneer krijgt het werkwoord een -s, -es of -ies? Oefen in drie stappen.",
     plaatje: "img/engels-present-simple-s.jpg",
     bestand: "engels/grammatica/present-simple-s.html"
@@ -990,7 +990,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "a of an", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "a of an", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Is het a of an? Let op de klank van het volgende woord.",
     plaatje: "img/engels-a-an.jpg",
     bestand: "engels/grammatica/a-an.html"
@@ -998,7 +998,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "have got / has got", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "have got / has got", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Have got of has got? Oefen ook de vraag en de ontkenning.",
     plaatje: "img/engels-have-got.jpg",
     bestand: "engels/grammatica/have-got.html"
@@ -1006,7 +1006,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple: do en does", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple: do en does", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Do of does? Don’t of doesn’t? Maak vragen en ontkenningen.",
     plaatje: "img/engels-present-simple-vragen.jpg",
     bestand: "engels/grammatica/present-simple-vragen.html"
@@ -1014,7 +1014,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present continuous", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present continuous", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Wat gebeurt er nu? Oefen am, is, are met een werkwoord op -ing.",
     plaatje: "img/engels-present-continuous.jpg",
     bestand: "engels/grammatica/present-continuous.html"
@@ -1022,7 +1022,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple of continuous?", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple of continuous?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Is het een gewoonte of gebeurt het nu? Kies de goede tijd.",
     plaatje: "img/engels-simple-of-continuous.jpg",
     bestand: "engels/grammatica/simple-of-continuous.html"
@@ -1030,7 +1030,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Past simple: regelmatig (-ed)", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Past simple: regelmatig (-ed)", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Verleden tijd met -ed. Let op de spelling: played, lived, tried.",
     plaatje: "img/engels-past-simple-regelmatig.jpg",
     bestand: "engels/grammatica/past-simple-regelmatig.html"
@@ -1038,7 +1038,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Past simple: onregelmatig", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Past simple: onregelmatig", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Went, saw, had: oefen de onregelmatige verleden tijd.",
     plaatje: "img/engels-past-simple-onregelmatig.jpg",
     bestand: "engels/grammatica/past-simple-onregelmatig.html"
@@ -1046,7 +1046,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present perfect", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present perfect", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Have of has met het voltooid deelwoord: I have seen, she has gone.",
     plaatje: "img/engels-present-perfect.jpg",
     bestand: "engels/grammatica/present-perfect.html"
@@ -1054,7 +1054,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Toekomst: will en going to", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Toekomst: will en going to", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Voorspelling of plan? Kies will of going to.",
     plaatje: "img/engels-toekomst.jpg",
     bestand: "engels/grammatica/toekomst.html"
@@ -1062,7 +1062,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "can, must, should", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "can, must, should", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Kunnen, moeten of een advies? Kies het goede hulpwerkwoord.",
     plaatje: "img/engels-can-must-should.jpg",
     bestand: "engels/grammatica/can-must-should.html"
@@ -1070,7 +1070,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Boxes, babies, children: oefen het Engelse meervoud.",
     plaatje: "img/engels-meervoud.jpg",
     bestand: "engels/grammatica/meervoud.html"
@@ -1078,7 +1078,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "some en any", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "some en any", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Some of any? Kijk of het een gewone zin, een vraag of een ontkenning is.",
     plaatje: "img/engels-some-any.jpg",
     bestand: "engels/grammatica/some-any.html"
@@ -1086,7 +1086,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "much en many", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "much en many", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Veel: much of many? Kijk of je het woord kunt tellen.",
     plaatje: "img/engels-much-many.jpg",
     bestand: "engels/grammatica/much-many.html"
@@ -1094,7 +1094,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Voornaamwoorden: I, me, my", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voornaamwoorden: I, me, my", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "I, me of my? He, him of his? Kies het goede voornaamwoord.",
     plaatje: "img/engels-voornaamwoorden.jpg",
     bestand: "engels/grammatica/voornaamwoorden.html"
@@ -1102,7 +1102,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Trappen van vergelijking", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Bigger of more big? Oefen de vergrotende en overtreffende trap.",
     plaatje: "img/engels-trappen.jpg",
     bestand: "engels/grammatica/trappen.html"
@@ -1110,7 +1110,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "zinsbouw",
-    titel: "Woordvolgorde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zet de woorden in de goede volgorde: wie, doet, wat, waar, wanneer.",
     plaatje: "img/engels-woordvolgorde.jpg",
     bestand: "engels/grammatica/woordvolgorde.html"
@@ -1118,7 +1118,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Lidwoorden: le, la, les, un, une, des", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
     plaatje: "img/frans-lidwoorden.jpg",
     bestand: "frans/grammatica/lidwoorden.html"
@@ -1126,7 +1126,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "être", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "être", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Je suis, tu es, il est … Klik aan, kies en typ de goede vorm van être.",
     plaatje: "img/frans-etre.jpg",
     bestand: "frans/grammatica/etre.html"
@@ -1134,7 +1134,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "avoir", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "J’ai, tu as, il a … Klik aan, kies en typ de goede vorm van avoir.",
     plaatje: "img/frans-avoir.jpg",
     bestand: "frans/grammatica/avoir.html"
@@ -1142,7 +1142,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Werkwoorden op -er", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoorden op -er", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Parler, jouer, aimer: welke uitgang hoort bij het onderwerp? Oefen in drie stappen.",
     plaatje: "img/frans-werkwoorden-er.jpg",
     bestand: "frans/grammatica/werkwoorden-er.html"
@@ -1150,7 +1150,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "aller en faire", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "aller en faire", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Je vais, nous faisons … Oefen de vormen van aller en faire.",
     plaatje: "img/frans-aller-faire.jpg",
     bestand: "frans/grammatica/aller-faire.html"
@@ -1158,7 +1158,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "zinsbouw",
-    titel: "Ontkenning: ne … pas", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Ontkenning: ne … pas", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ne … pas: waar staan de twee woorden, en wanneer wordt het n’?",
     plaatje: "img/frans-ontkenning.jpg",
     bestand: "frans/grammatica/ontkenning.html"
@@ -1166,7 +1166,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Futur proche", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Futur proche", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Je vais manger: zeg wat je gaat doen met aller en een werkwoord.",
     plaatje: "img/frans-futur-proche.jpg",
     bestand: "frans/grammatica/futur-proche.html"
@@ -1174,7 +1174,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Passé composé met avoir", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Passé composé met avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "J’ai mangé, tu as fini: oefen de verleden tijd met avoir.",
     plaatje: "img/frans-passe-compose-avoir.jpg",
     bestand: "frans/grammatica/passe-compose-avoir.html"
@@ -1182,7 +1182,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Passé composé met être", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Passé composé met être", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Je suis allé, elle est arrivée: oefen de verleden tijd met être.",
     plaatje: "img/frans-passe-compose-etre.jpg",
     bestand: "frans/grammatica/passe-compose-etre.html"
@@ -1190,7 +1190,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Wederkerende werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Wederkerende werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Je me lave, tu t’appelles: kies me, te, se, nous of vous.",
     plaatje: "img/frans-wederkerend.jpg",
     bestand: "frans/grammatica/wederkerend.html"
@@ -1198,7 +1198,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Bijvoeglijk naamwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Petit, petite of petits? Pas het bijvoeglijk naamwoord aan.",
     plaatje: "img/frans-bijvoeglijk-naamwoord.jpg",
     bestand: "frans/grammatica/bijvoeglijk-naamwoord.html"
@@ -1206,7 +1206,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Bezittelijk: mon, ma, mes", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bezittelijk: mon, ma, mes", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Mon, ma of mes? Kijk naar het woord dat erachter staat.",
     plaatje: "img/frans-bezittelijk.jpg",
     bestand: "frans/grammatica/bezittelijk.html"
@@ -1214,7 +1214,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Les livres, les gâteaux, les animaux: oefen het Franse meervoud.",
     plaatje: "img/frans-meervoud.jpg",
     bestand: "frans/grammatica/meervoud.html"
@@ -1222,7 +1222,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Delend lidwoord", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Delend lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Du pain, de la salade: oefen het lidwoord voor een hoeveelheid.",
     plaatje: "img/frans-delend-lidwoord.jpg",
     bestand: "frans/grammatica/delend-lidwoord.html"
@@ -1230,7 +1230,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "au, aux, du, des", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "au, aux, du, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "À + le wordt au, de + le wordt du. Oefen het samentrekken.",
     plaatje: "img/frans-a-de-lidwoord.jpg",
     bestand: "frans/grammatica/a-de-lidwoord.html"
@@ -1238,7 +1238,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "zinsbouw",
-    titel: "Vragen stellen: est-ce que", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Vragen stellen: est-ce que", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
@@ -1246,7 +1246,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Lidwoorden: der, die, das, ein, eine", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoorden: der, die, das, ein, eine", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Der, die of das? Ein of eine? Oefen de Duitse lidwoorden in drie stappen.",
     plaatje: "img/duits-lidwoorden.jpg",
     bestand: "duits/grammatica/lidwoorden.html"
@@ -1254,7 +1254,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "sein en haben", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "sein en haben", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ich bin, du hast, ihr seid … Oefen de vormen van sein en haben.",
     plaatje: "img/duits-sein-haben.jpg",
     bestand: "duits/grammatica/sein-haben.html"
@@ -1262,7 +1262,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Präsens: regelmatige werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Präsens: regelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ich spiele, du spielst, er spielt: welke uitgang hoort bij het onderwerp?",
     plaatje: "img/duits-praesens.jpg",
     bestand: "duits/grammatica/praesens.html"
@@ -1270,7 +1270,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Sterke werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Fahren wordt er fährt, geben wordt du gibst. Oefen de klinkerwissel.",
     plaatje: "img/duits-sterke-werkwoorden.jpg",
     bestand: "duits/grammatica/sterke-werkwoorden.html"
@@ -1278,7 +1278,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Modale werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Modale werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Können, müssen, wollen, dürfen en sollen: kies en typ de goede vorm.",
     plaatje: "img/duits-modale-werkwoorden.jpg",
     bestand: "duits/grammatica/modale-werkwoorden.html"
@@ -1286,7 +1286,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "Scheidbare werkwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Scheidbare werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Aufstehen: ich stehe … auf. Zet de twee delen op de goede plek.",
     plaatje: "img/duits-scheidbare-werkwoorden.jpg",
     bestand: "duits/grammatica/scheidbare-werkwoorden.html"
@@ -1294,7 +1294,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Perfekt", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Perfekt", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ich habe gespielt, ich bin gegangen: oefen de voltooide tijd.",
     plaatje: "img/duits-perfekt.jpg",
     bestand: "duits/grammatica/perfekt.html"
@@ -1302,7 +1302,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Präteritum: war en hatte", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Präteritum: war en hatte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ich war, du hattest: oefen de verleden tijd van sein en haben.",
     plaatje: "img/duits-praeteritum-sein-haben.jpg",
     bestand: "duits/grammatica/praeteritum-sein-haben.html"
@@ -1310,7 +1310,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Nominativ en Akkusativ", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Nominativ en Akkusativ", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Der of den? Zoek het onderwerp en het lijdend voorwerp.",
     plaatje: "img/duits-nominativ-akkusativ.jpg",
     bestand: "duits/grammatica/nominativ-akkusativ.html"
@@ -1318,7 +1318,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Dativ: dem, der, den", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Dativ: dem, der, den", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Aan wie of voor wie? Oefen de derde naamval.",
     plaatje: "img/duits-dativ.jpg",
     bestand: "duits/grammatica/dativ.html"
@@ -1326,7 +1326,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Voorzetsels met een vaste naamval", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voorzetsels met een vaste naamval", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Für, ohne, mit, bei: welke naamval hoort erbij?",
     plaatje: "img/duits-voorzetsels-vaste-naamval.jpg",
     bestand: "duits/grammatica/voorzetsels-vaste-naamval.html"
@@ -1334,7 +1334,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Keuzevoorzetsels: wo of wohin?", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Keuzevoorzetsels: wo of wohin?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "In dem of in den? Vraag: waar of waarheen?",
     plaatje: "img/duits-keuzevoorzetsels.jpg",
     bestand: "duits/grammatica/keuzevoorzetsels.html"
@@ -1342,7 +1342,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Bezittelijk: mein, dein, sein", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bezittelijk: mein, dein, sein", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Mein of meine? Sein of ihr? Kies het goede woord.",
     plaatje: "img/duits-bezittelijk.jpg",
     bestand: "duits/grammatica/bezittelijk.html"
@@ -1350,7 +1350,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Persoonlijke voornaamwoorden", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonlijke voornaamwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ich, mich of mir? Kies de goede naamval.",
     plaatje: "img/duits-persoonlijke-voornaamwoorden.jpg",
     bestand: "duits/grammatica/persoonlijke-voornaamwoorden.html"
@@ -1358,7 +1358,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Hunde, Kinder, Lampen, Autos: oefen het Duitse meervoud.",
     plaatje: "img/duits-meervoud.jpg",
     bestand: "duits/grammatica/meervoud.html"
@@ -1366,7 +1366,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "Woordvolgorde", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Heute gehe ich: zet het werkwoord op de goede plaats.",
     plaatje: "img/duits-woordvolgorde.jpg",
     bestand: "duits/grammatica/woordvolgorde.html"
@@ -1374,7 +1374,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "nicht of kein", soort: "Oefenen", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "nicht of kein", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Niet of geen? Kies nicht, kein of keine.",
     plaatje: "img/duits-nicht-kein.jpg",
     bestand: "duits/grammatica/nicht-kein.html"
