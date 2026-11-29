@@ -165,12 +165,16 @@ class Vindbaarheid(unittest.TestCase):
                 self.in_nav, self.links = False, []
             def handle_starttag(self, tag, attrs):
                 attrs = dict(attrs)
+                # Vakken staan in de vaknavigatie; Toetslab en Presentaties staan sinds
+                # de nieuwe homepage (#781) als statische links onder Handige tools (#791).
                 if tag == 'nav' and attrs.get('id') == 'subject-nav':
-                    self.in_nav = True
+                    self.in_nav = 'nav'
+                if tag == 'div' and 'tool-grid' in (attrs.get('class') or '').split():
+                    self.in_nav = 'div'
                 if self.in_nav and tag == 'a':
                     self.links.append(attrs.get('href'))
             def handle_endtag(self, tag):
-                if tag == 'nav':
+                if tag == self.in_nav:
                     self.in_nav = False
         nav = Nav()
         nav.feed((ROOT / 'site/index.html').read_text())
