@@ -31,7 +31,7 @@ jobs:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     # Playwright 1.47.0 ondersteunt Ubuntu 24.04; ubuntu-latest kan verder schuiven.
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,6 +50,29 @@ jobs:
         run: |
           python3 bronnen/rekenlab/bouwronde1a/bouw.py --check
           python3 bronnen/rekenlab/bouw-browser.py --check
+  browser:
+    # Elke browsersuite draait in een eigen job, naast elkaar. Zo heeft elke suite
+    # een eigen runner en een eigen tijdslimiet (besluit JT 29-11-2026, #780).
+    needs: rekenlab
+    if: github.event_name != 'pull_request' && inputs.browsertests && !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: Vier modules en bediening
+            script: browser.cjs
+          - suite: Mobiel starten, afronden en drie tabbladen
+            script: browser-mobile.cjs
+          - suite: Antwoordvormen, delen met rest en toetsenbord
+            script: browser-language.cjs
+    name: browser (${{ matrix.suite }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Browser klaarzetten
         if: github.event_name != 'pull_request' && inputs.browsertests
         uses: ./.github/actions/browser
@@ -57,21 +80,8 @@ jobs:
           versie: 1.47.0
           browsers: chromium webkit
           node: 'true'
-      - name: Vier modules en bediening testen
-        if: github.event_name != 'pull_request' && inputs.browsertests
-        timeout-minutes: 10
+      - name: ${{ matrix.suite }} (Chromium en WebKit)
+        timeout-minutes: 15
         env:
           PYTHON: python3
-        run: node bronnen/rekenlab/tests/browser.cjs
-      - name: Mobiel starten, afronden en drie tabbladen (Chromium en WebKit)
-        if: github.event_name != 'pull_request' && inputs.browsertests
-        timeout-minutes: 10
-        env:
-          PYTHON: python3
-        run: node bronnen/rekenlab/tests/browser-mobile.cjs
-      - name: Antwoordvormen, delen met rest en toetsenbord (Chromium en WebKit)
-        if: github.event_name != 'pull_request' && inputs.browsertests
-        timeout-minutes: 10
-        env:
-          PYTHON: python3
-        run: node bronnen/rekenlab/tests/browser-language.cjs
+        run: node bronnen/rekenlab/tests/${{ matrix.script }}
