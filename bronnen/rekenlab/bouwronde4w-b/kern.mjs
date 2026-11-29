@@ -11,8 +11,9 @@ const same=(xs,ys)=>Array.isArray(xs)&&xs.length===ys.length&&xs.every((x,i)=>x=
 export function additionPlan({tier=1,seed=1}={}){
  uint(tier,'tier',1,5);uint(seed,'seed');
  const a=tier===1?draw(seed,11,45):tier===2?draw(seed,42,78):tier===3?draw(seed,126,398):tier===4?draw(seed,1126,4498):draw(seed,1125,4499);
- const b=tier===1?draw(seed>>>4,11,35):tier===2?draw(seed>>>4,14,39):tier===3?draw(seed>>>4,128,395):tier===4?draw(seed>>>4,1153,3988):draw(seed>>>4,1281,3999);
+ let b=tier===1?draw(seed>>>4,11,35):tier===2?draw(seed>>>4,14,39):tier===3?draw(seed>>>4,128,395):tier===4?draw(seed>>>4,1153,3988):draw(seed>>>4,1281,3999);
  const base=tier<=2?10:tier===3?100:1000;
+ if(b%base===0)b++; // twee werkelijk verschillende rekenroutes, ook bij ronde getallen
  const roundUp=Math.ceil(b/base)*base;
  const toward=roundUp-b;
  // Twee verschillende geldige rekenroutes: splitsen in grotere/kleinere
