@@ -13,18 +13,16 @@ export function productStrategy({tier=1,seed=1}={}){
  const a=tier===1?tens:tier===2?tens+ones:tier===3?tens+ones:tier===4?hundreds+ones:hundreds+tens+ones;
  const b=tier<3?pick(seed>>>13,2,9):pick(seed>>>13,2,7)*10+pick(seed>>>17,1,9);
  const parts=[Math.floor(a/100)*100,Math.floor(a%100/10)*10,a%10].filter(x=>x!==0);
- const reverse=seed%2===1;
  // De leerling kiest tussen twee *geldige* ontledingen. Het doel is niet
  // de ene geldige keuze boven de andere te belonen.
- const alternatives=[parts,reverse?[a-b%2,b%2].filter(x=>x>0):[a]];
  // Een alternatieve verdeling moet exact a vormen en mag nul bevatten, maar
  // moet herkenbaar anders zijn dan de plaatswaardeontleding.
- const shifted=parts.length===1?[a]:[parts[0]+parts[1],...parts.slice(2)];
+ const shifted=parts.length===1?[10,a-10]:[parts[0]+parts[1],...parts.slice(2)];
  const choices=[parts,shifted];
  const chosen=choices[seed%choices.length],products=chosen.map(part=>part*b);
  const expected={choice:seed%choices.length+1,parts:chosen,products,total:a*b};
  return {
-  id:'rk.g.012',tier,seed,prompt:`Bereken ${a} × ${b}. Kies één van de twee gegeven ontledingen en laat de deelproducten zien.`,
+  id:'rk.g.012',tier,seed,factors:{a,b},prompt:`Bereken ${a} × ${b}. Kies één van de twee gegeven ontledingen en laat de deelproducten zien.`,
   choices:choices.map((xs,i)=>({code:i+1,parts:xs})),expected,
   evidence:{choice:'keuze van een gegeven geldige ontleding',parts:'gekozen ontleding',products:'deelproducten',total:'uitkomst'},
   limits:'Geen zelfstandige vrije strategiekeuze of mondelinge verantwoording; geen automatische volledige doelclaim.'
@@ -52,7 +50,7 @@ export function assessProduct(question,response){
  if(!choice)return {correct:false,components:{choice:false,parts:false,products:false,total:false},primaryEvidenceEligible:false};
  const numbers=xs=>Array.isArray(xs)&&xs.every(Number.isSafeInteger);
  const parts=numbers(response.parts)&&response.parts.length===choice.parts.length&&response.parts.every((n,i)=>n===choice.parts[i]);
- const products=parts&&numbers(response.products)&&response.products.length===choice.parts.length&&response.products.every((n,i)=>n===choice.parts[i]*e.total/e.parts.reduce((a,b)=>a+b,0));
+ const products=parts&&numbers(response.products)&&response.products.length===choice.parts.length&&response.products.every((n,i)=>n===choice.parts[i]*question.factors.b);
  const total=Number.isSafeInteger(response.total)&&response.total===e.total;
  const components={choice:true,parts,products,total};
  return {correct:Object.values(components).every(Boolean),components,primaryEvidenceEligible:false};
