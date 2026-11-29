@@ -1,4 +1,4 @@
-"""Controleer het zinnencorpus van het Grammaticalab zonder alles tegelijk in het geheugen te laden.
+"""Controleer het zinnencorpus van het onderdeel Grammatica: alles zonder alles tegelijk in het geheugen te laden.
 
 Gebruik (vanuit de root van de repository):
     python3 bronnen/grammaticalab/corpus/scripts/controleer_corpus.py

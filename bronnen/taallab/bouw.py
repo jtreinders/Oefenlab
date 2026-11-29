@@ -92,7 +92,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{kop} oefenen · {t['bijv']} grammatica</title>
+<title>{kop} – {t['naam']}</title>
 <meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
