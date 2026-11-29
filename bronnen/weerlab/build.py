@@ -61,4 +61,4 @@ if __name__ == '__main__':
     if DST.exists():
         shutil.rmtree(DST)
     bouw(DST)
-    print('Weerlab gebouwd:', DST)
+    print('Weer en klimaat gebouwd:', DST)

@@ -12,7 +12,7 @@
 window.SITE = {
   titel: "Oefenlab",
   ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
-  voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
+  voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
 /* ---------------------------------------------------------------------
@@ -771,27 +771,27 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "motoren",
-    titel: "Motorenlab",
+    titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
-    titel: "Stereolab",
+    titel: "Stereochemie",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
     bestand: "hoger-onderwijs/stereolab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
-    titel: "Orbitallab",
+    titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
     bestand: "hoger-onderwijs/orbitallab/"
@@ -848,7 +848,7 @@ window.ONDERDELEN = [
   /* ================= Aardrijkskunde ================= */
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
-    titel: "Boerenlab Sahel",
+    titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "beta",
     soort: "Spel",
     tekst: "Leid 25 jaar een boerenfamilie in Burkina Faso. Kies je gewassen en dieren en overleef droogte en slechte jaren.",
@@ -857,7 +857,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
-    titel: "Boerenlab Groningen",
+    titel: "Boer in Groningen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "beta",
     soort: "Spel",
     tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
@@ -866,7 +866,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "weer",
-    titel: "Weerlab",
+    titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
     tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
@@ -875,16 +875,16 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
-    titel: "Bevolkingslab",
+    titel: "Bevolking",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
-    titel: "Wereldcijferslab",
+    titel: "Wereld in cijfers",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Hulpmiddel",
     tekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",

@@ -373,7 +373,7 @@
       misvatting: 'Vaak hoor je: "Het koper wordt door de magneet aangetrokken." Koper is niet magnetisch. Het draad beweegt alleen omdat er stroom door loopt.',
       probeer: ['Draai het magneetje om. Welke kant draait het hart nu op?', 'Maak een andere vorm: een spiraal of een dubbel hart.'],
       veilig: ['Laat het niet lang aan staan: draad en batterij worden heet.', 'Neodymiummagneten zijn sterk en kunnen je vingers knellen. Houd ze bij kleine kinderen vandaan: inslikken is gevaarlijk.', 'Gebruik nooit een oplaadbare lithiumbatterij.'],
-      past: [['Magnetismelab', '../natuurkunde/magnetismelab/'], ['Motorenlab', '../techniek/motorenlab/']],
+      past: [['Magnetismelab', '../natuurkunde/magnetismelab/'], ['Verbrandingsmotoren', '../techniek/motorenlab/']],
       docent: 'Gebruik een alkalinebatterij. Het draad moet licht en symmetrisch zijn. Goede instap voor de lorentzkracht en de elektromotor (rechterhandregel in de bovenbouw).',
       tek: {
         voor: S(tafel + '<rect class="ma" x="140" y="196" width="40" height="16" rx="2"/>' + '<rect class="bt" x="145" y="96" width="30" height="100" rx="3"/><rect class="l" x="155" y="90" width="10" height="6"/>' +
@@ -948,7 +948,7 @@
       misvatting: 'Vaak hoor je: "Warmte stijgt op." Warmte zelf stijgt niet. Warme lucht stijgt, omdat koudere, dichtere lucht eronder zakt en haar omhoog duwt.',
       probeer: ['Hang de spiraal hoger en lager. Waar draait hij het snelst?', 'Knip de spiraal andersom. Draait hij nu de andere kant op?', 'Houd de spiraal boven een warme radiator.'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Houd het papier minstens 15 cm boven de vlam en laat het niet alleen.', 'Een spiraal van aluminium is veiliger dan papier.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Weerlab (luchtstromen)', '../aardrijkskunde/weerlab/']],
+      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Weer en klimaat (luchtstromen)', '../aardrijkskunde/weerlab/']],
       docent: 'Koppeling met warmtetransport (geleiding, stroming, straling) en met wind en weer. Een spiraal van een aluminium bakje voorkomt brand.',
       tek: {
         voor: S(tafel + '<path class="kl2" d="M135 212 q25 -20 50 0z"/><line class="l" x1="160" y1="200" x2="160" y2="40"/>' + '<rect class="ka" x="196" y="196" width="28" height="14" rx="3"/>' +

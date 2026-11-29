@@ -68,8 +68,8 @@ export function populationMonitor(container, data, area) {
     element('h3', {id: 'monitor-title'}, `Bevolkingsmonitor · ${data.catalog.areas[area]}`),
     element('p', {}, 'De gepubliceerde stand blijft gelijk. De overige cijfers zijn modeluitkomsten met een gelijkmatig tempo.'),
     period, list, method,
-    element('p', {class: 'ol-muted'}, 'Wereldcijferslab gebruikt officiële bronnen en gemarkeerde schattingen. In Bevolkingslab kies je zelf de instellingen van een fictief scenario.'),
-    element('a', {class: 'action-link', href: bevolkingslabHref}, 'Onderzoek bevolkingsverandering in Bevolkingslab'));
+    element('p', {class: 'ol-muted'}, 'Wereld in cijfers gebruikt officiële bronnen en gemarkeerde schattingen. In Bevolking kies je zelf de instellingen van een fictief scenario.'),
+    element('a', {class: 'action-link', href: bevolkingslabHref}, 'Onderzoek bevolkingsverandering in Bevolking'));
 
   function setText(node, text) {
     if (node.textContent !== text) node.textContent = text;

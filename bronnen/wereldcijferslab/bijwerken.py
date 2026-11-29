@@ -27,7 +27,7 @@ TARGET = LAB / 'momentopname.json'
 
 
 def download(url):
-    request = Request(url, headers={'User-Agent': 'Oefenlab Wereldcijferslab data updater'})
+    request = Request(url, headers={'User-Agent': 'Oefenlab Wereld in cijfers data updater'})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=25) as response:

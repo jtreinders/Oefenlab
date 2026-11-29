@@ -53,4 +53,4 @@ if fouten:
 for p in (SRC / 'beeld/assets').glob('*.webp'):
     assert p.read_bytes() == (SITE / 'beeld/assets' / p.name).read_bytes(), p.name
 
-print('Structuurcontrole Weerlab: in orde')
+print('Structuurcontrole Weer en klimaat: in orde')
