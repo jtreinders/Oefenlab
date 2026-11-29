@@ -1,10 +1,10 @@
-Presentaties voor het Presentatielab
+Presentaties voor het onderdeel Presentaties
 ====================================
 
 Elke presentatie is één .js-bestand in deze map, en staat in de lijst in
 presentatielab/index.html (<script src="dias/....dias.js"></script>).
 Eén presentatie per onderwerp. Gebruik dezelfde leerdoelen als de vragenbank
-van dat onderwerp in het Toetslab (zelfde id's en teksten).
+van dat onderwerp bij Oefentoetsen (zelfde id's en teksten).
 
 PRESENTATIELAB.add({
   id:'kort-id', vak:'wiskunde|natuurkunde|scheikunde|biologie|aardrijkskunde|engels',
@@ -15,7 +15,7 @@ PRESENTATIELAB.add({
   dias:[ … ]
 });
 
-Het Presentatielab maakt zelf: een begindia met alle leerdoelen, vóór elk leerdoel
+Het onderdeel Presentaties maakt zelf: een begindia met alle leerdoelen, vóór elk leerdoel
 een dia met dat leerdoel, en een slotdia met de labs en de oefentoets.
 De dia's komen per leerdoel bij elkaar, in de volgorde van de leerdoelen.
 
@@ -39,7 +39,7 @@ Elke dia:
   live     {src:'../map/app.html#…&embed=1', titel:'…', h:560, open:'link zonder embed', breed:true}
            een lab dat echt werkt op de dia. Alleen labs met een kale weergave (embed=1),
            zoals wiskunde/vergelijkingen/balansmethode.html.
-           Heeft het lab geen kale weergave? Zet dan kaal:'selectors' erbij. Het Presentatielab
+           Heeft het lab geen kale weergave? Zet dan kaal:'selectors' erbij. Het onderdeel Presentaties
            verbergt die delen dan vanaf de dia, zonder het lab te veranderen. Voor de lessen
            van een leerpad (zoals wiskunde/vlakke-figuren/) is dat 'nav.top,header,#views,#nav,.view>.panel>h2'.
            klik:'selector' klikt na het laden één keer op een knop in het lab, bijvoorbeeld een subtabblad.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toetslab</title>
+<title>Oefentoetsen</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Oefentoetsen per onderwerp, met nakijken en een overzicht per leerdoel. Alles blijft in je eigen browser.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -145,7 +145,7 @@ body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 </head>
 <body>
 <div class="wrap ol-wrap">
-  <header class="ol-head"><div><h1 class="ol-title logo">Toetslab</h1><oefenlab-visie></oefenlab-visie><p class="ol-lead">Oefentoetsen per onderwerp. Kies je vak, leerjaar en niveau.</p></div></header>
+  <header class="ol-head"><div><h1 class="ol-title logo">Oefentoetsen</h1><oefenlab-visie></oefenlab-visie><p class="ol-lead">Oefentoetsen per onderwerp. Kies je vak, leerjaar en niveau.</p></div></header>
   <main id="app"></main>
 </div>
 <script>
@@ -186,7 +186,7 @@ function genereerVraag(template,seed){
         templateId:template.id,seed:s,generatorVersie:template.generatorVersie,generatiePogingen:poging+1,reserve:poging===3});
       delete q.genereer; delete q.valideer;
       if(!template.valideer(q)) throw Error('Onafhankelijke controle mislukt');
-      if(poging) console.warn('Toetslab: hergeneratie',template.id,fouten);
+      if(poging) console.warn('Oefentoetsen: hergeneratie',template.id,fouten);
       return q;
     } catch(e){ fouten.push(e.message); }
   }
