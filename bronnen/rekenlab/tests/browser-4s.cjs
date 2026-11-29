@@ -23,7 +23,10 @@ module.exports = async function round4s({ browser, base, engine }) {
         if (response.status() >= 400 && !response.url().endsWith('favicon.ico')) errors.push(response.url());
       });
       const url = base + '/wiskunde/rekenlab/';
-      await page.goto(url);
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      // De lege startpagina schrijft haar eerste workerantwoord naar opslag.
+      // Laat die opslag afronden voordat fixture() de eerste opgave klaarzet.
+      await page.waitForFunction(() => !document.getElementById('start').disabled, undefined, { polling: 50 });
       const panel = page.locator('.round4s');
       const button = name => panel.getByRole('button', { name, exact: true });
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
