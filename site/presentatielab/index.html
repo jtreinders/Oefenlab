@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presentatielab</title>
+<title>Presentaties</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Presentaties per onderwerp voor het digibord: alle leerdoelen dia voor dia, met de labs live erin.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -99,7 +99,7 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
 </head>
 <body data-vak="wiskunde">
 <div class="wrap ol-wrap">
-  <header class="ol-head"><div><h1 class="ol-title logo">Presentatielab</h1><oefenlab-visie></oefenlab-visie><p class="ol-lead">Presentaties per onderwerp, voor het digibord en om thuis door te klikken. Alle leerdoelen komen dia voor dia voorbij.</p></div></header>
+  <header class="ol-head"><div><h1 class="ol-title logo">Presentaties</h1><oefenlab-visie></oefenlab-visie><p class="ol-lead">Presentaties per onderwerp, voor het digibord en om thuis door te klikken. Alle leerdoelen komen dia voor dia voorbij.</p></div></header>
   <main id="app"></main>
 </div>
 <p id="status" class="ol-sr" role="status" aria-live="polite"></p>
@@ -147,7 +147,7 @@ function bewaar(k, v) { try { localStorage.setItem('presentatielab_' + k, JSON.s
 /* ---------- controle van de dia-bestanden ---------- */
 R.forEach(r => {
   const ids = new Set((r.leerdoelen || []).map(l => l.id));
-  (r.dias || []).forEach((d, i) => { if (!ids.has(d.ld)) console.warn('Presentatielab: dia ' + (i + 1) + ' van "' + r.id + '" heeft een onbekend leerdoel: ' + d.ld); });
+  (r.dias || []).forEach((d, i) => { if (!ids.has(d.ld)) console.warn('Presentaties: dia ' + (i + 1) + ' van "' + r.id + '" heeft een onbekend leerdoel: ' + d.ld); });
 });
 
 let SEL = { vak: lees('vak', '') };
@@ -310,7 +310,7 @@ function maakDia(r, d) {
     r.leerdoelen.forEach(l => { if (l.lab && P.dias.some(x => x.soort === 'doel' && x.ld === l.id) && !gezien.has(l.lab[0])) { gezien.add(l.lab[0]); labs.push(l.lab); } });
     return `<div class="dia-sectie"><p class="dia-ld">Klaar</p><h2>Ga zelf oefenen</h2>
       <ul class="punten">${labs.map(l => `<li><a href="${esc(l[0])}">${esc(l[1])}</a></li>`).join('')}
-      ${r.toets ? `<li><a href="../toetslab/toetslab.html?toets=${encodeURIComponent(r.toets)}">Maak de oefentoets in het Toetslab</a></li>` : ''}</ul></div>`;
+      ${r.toets ? `<li><a href="../toetslab/toetslab.html?toets=${encodeURIComponent(r.toets)}">Maak de oefentoets</a></li>` : ''}</ul></div>`;
   }
   let s = 0;
   const stap = { attr: () => d.stap ? ` data-s="${s++}"` : '' };

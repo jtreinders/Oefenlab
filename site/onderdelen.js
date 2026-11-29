@@ -932,7 +932,7 @@ window.ONDERDELEN = [
   /* ================= Oefentoetsen (alle vakken) ================= */
   {
     vak: "toetslab", onderwerp: "toetsen",
-    titel: "Toetslab",
+    titel: "Oefentoetsen",
     schooltype: "geen", bouw: "geen",
     soort: "Oefentoets",
     tekst: "Maak een oefentoets per onderwerp. Kies je vak, leerjaar en niveau. Na het nakijken zie je per leerdoel wat je nog moet oefenen.",
@@ -943,7 +943,7 @@ window.ONDERDELEN = [
   /* ================= Presentaties (alle vakken) ================= */
   {
     vak: "presentatielab", onderwerp: "presentaties",
-    titel: "Presentatielab",
+    titel: "Presentaties",
     schooltype: "geen", bouw: "geen",
     soort: "Presentatie",
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
@@ -954,7 +954,7 @@ window.ONDERDELEN = [
   /* ================= Proefjes (alle vakken) ================= */
   {
     vak: "proefjes", onderwerp: "proefjes",
-    titel: "Proefjeslab",
+    titel: "Proefjes",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
     soort: "Hulpmiddel",
     tekst: "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",

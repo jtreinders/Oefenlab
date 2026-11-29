@@ -77,7 +77,7 @@ def check(site=SITE):
     return 0
 
 def main(argv=None):
-    ap=argparse.ArgumentParser(description='Bouwt het Toetslab (naar bronnen/toetslab/out/).')
+    ap=argparse.ArgumentParser(description='Bouwt het onderdeel Oefentoetsen (naar bronnen/toetslab/out/).')
     ap.add_argument('--check',action='store_true',help='bouw in een tijdelijke map en vergelijk bytegewijs met site/toetslab/; schrijft niets')
     if ap.parse_args(argv).check: return check()
     bouw(root/'out'); return 0

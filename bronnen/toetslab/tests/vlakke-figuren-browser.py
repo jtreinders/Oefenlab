@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Toetslab via lokale HTTP. Python + Playwright + Chromium zijn alleen testtools.
+"""Oefentoetsen via lokale HTTP. Python + Playwright + Chromium zijn alleen testtools.
 Gebruik --browser voor een afwijkende Chromium en --url voor een bestaande server.
 """
 import argparse

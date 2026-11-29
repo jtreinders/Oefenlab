@@ -362,8 +362,8 @@
     var html = '<h3 class="ol-h2">Oefentoets</h3>';
     if (gen.length) {
       var banken = gen.map(function (l) { return l.bank; }).filter(function (b, i, a) { return a.indexOf(b) === i; });
-      html += feedback('info', 'De oefentoets voor ' + (gewoon.length ? 'een deel van ' : '') + 'deze leerdoelen staat in het Toetslab.',
-        'Daar krijg je steeds nieuwe opgaven. ' + banken.map(function (b) { return '<a href="../toetslab/toetslab.html?toets=' + encodeURIComponent(b) + '" data-venster="Oefentoets in het Toetslab" data-taak="Maak de toets. Geef bij elke vraag eerlijk antwoord.">Open de oefentoets</a>'; }).join(' · '));
+      html += feedback('info', 'De oefentoets voor ' + (gewoon.length ? 'een deel van ' : '') + 'deze leerdoelen staat bij Oefentoetsen.',
+        'Daar krijg je steeds nieuwe opgaven. ' + banken.map(function (b) { return '<a href="../toetslab/toetslab.html?toets=' + encodeURIComponent(b) + '" data-venster="Oefentoets" data-taak="Maak de toets. Geef bij elke vraag eerlijk antwoord.">Open de oefentoets</a>'; }).join(' · '));
     }
     if (!gewoon.length) { w.innerHTML = html; return; }
     var rij = [];
