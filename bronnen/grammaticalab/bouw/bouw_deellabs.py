@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bouwt de negen kleine grammaticalabs (één onderwerp per pagina) uit index.html van het Grammaticalab.
+"""Bouwt de negen kleine grammaticalabs (één onderwerp per pagina) uit index.html van het onderdeel Grammatica: alles.
 
     python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # schrijft de pagina's
     python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check   # controleert of ze actueel zijn
@@ -44,13 +44,13 @@ def vervang(tekst, oud, nieuw):
 def maak(basis, lab):
     oid, _, titel, _, soort, beschrijving = lab
     t = basis
-    t = vervang(t, '<title>Grammaticalab</title>', f'<title>{titel} oefenen · Grammaticalab</title>')
+    t = vervang(t, '<title>Grammatica: alles – Nederlands</title>', f'<title>{titel} – Nederlands</title>')
     start = t.index('<meta name="description" content="')
     einde = t.index('">', start)
     t = t[:start] + f'<meta name="description" content="{beschrijving}' + t[einde:]
     t = vervang(t, '<body data-vak="nederlands">', f'<body data-vak="nederlands" data-onderwerp="{oid}">')
-    t = vervang(t, '<h1 class="logo">Grammaticalab <small>woordsoorten en zinsdelen</small></h1>',
-                f'<h1 class="logo">{titel} <small>Grammaticalab · {soort}</small></h1>')
+    t = vervang(t, '<h1 class="logo">Grammatica: alles <small>woordsoorten en zinsdelen</small></h1>',
+                f'<h1 class="logo">{titel} <small>Grammatica · {soort}</small></h1>')
     groepen = []
     for groep in ('Woordsoorten', 'Zinsdelen'):
         items = ''.join(
@@ -60,11 +60,11 @@ def maak(basis, lab):
     nav = ('  <nav class="card andere" aria-label="Andere onderdelen van de grammatica">\n'
            '    <h2>Ander onderdeel oefenen</h2>\n'
            f'    <div class="anderegrid">{"".join(groepen)}</div>\n'
-           '    <p><a href="index.html">Alles in één lab: Grammaticalab →</a></p>\n'
+           '    <p><a href="index.html">Alle onderwerpen: Grammatica: alles →</a></p>\n'
            '  </nav>\n\n')
     t = vervang(t, '  <details class="card docent uitklap">', nav + '  <details class="card docent uitklap">')
     t = vervang(t, '<p><b>Opbouw.</b>',
-                f'<p><b>Dit is een klein lab.</b> Het is hetzelfde als het <a href="index.html">Grammaticalab</a>, maar met alleen het onderwerp <i>{titel.lower()}</i>. De voortgang telt in beide mee.</p>\n    <p><b>Opbouw.</b>')
+                f'<p><b>Dit is een klein lab.</b> Het is hetzelfde als <a href="index.html">Grammatica: alles</a>, maar met alleen het onderwerp <i>{titel.lower()}</i>. De voortgang telt in beide mee.</p>\n    <p><b>Opbouw.</b>')
     kop = '<!-- Gebouwd door bronnen/grammaticalab/bouw/bouw_deellabs.py uit index.html. Niet met de hand aanpassen. -->'
     return vervang(t, '<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + kop + '\n')
 
