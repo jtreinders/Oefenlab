@@ -23,8 +23,13 @@ module.exports = async function round4v({browser, base, engine}) {
       const use = locator => mobile ? locator.tap() : locator.press('Enter');
       const good = () => page.locator('#feedback').filter({hasText: '✓ Goed'}).waitFor();
       const field = id => page.locator(`[data-field="${id}"] :is(input,select)`);
-      await page.goto(url);
-      await page.waitForFunction(() => !document.querySelector('#start').disabled);
+      await page.goto(url, {waitUntil: 'domcontentloaded'});
+      // De worker kan klaar zijn terwijl Chromium geen animatieframes levert.
+      await page.waitForFunction(() => !document.querySelector('#start').disabled, undefined, {polling: 50})
+        .catch(async cause => {
+          const status = await page.locator('#storage').textContent({timeout: 1000}).catch(() => 'onbekend');
+          throw new Error(`4V ${engine} ${width}px kon niet starten. Opslagmelding: ${status}. Browserfouten: ${errors.join(', ') || 'geen'}.`, {cause});
+        });
 
       for (const {id, variants} of round4vRows) for (const variant of variants) {
         const practice = new Practice();
@@ -32,7 +37,7 @@ module.exports = async function round4v({browser, base, engine}) {
         Object.assign(practice.session.pending, {tier: 5, variant, seed: 1234});
         const question = publicQuestion(generate(practice.session.pending));
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.goto(url + '?proef=' + encodeURIComponent(variant));
+        await page.goto(url + '?proef=' + encodeURIComponent(variant), {waitUntil: 'domcontentloaded'});
         await page.locator('.round4v').waitFor();
         const answer = oplossing(question);
         for (const {id: key, options} of question.data.fields) {
