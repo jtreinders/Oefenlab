@@ -6,62 +6,115 @@
   <meta name="msvalidate.01" content="D5D0CE255C1488C71F10C8873C3094E3" />
   <meta name="description" content="Oefen rekenen, wiskunde en andere schoolvakken met interactieve oefeningen, simulaties en oefentoetsen voor het voortgezet onderwijs. Zonder account.">
   <title>Oefenlab – oefeningen en simulaties voor het voortgezet onderwijs</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316233b'/%3E%3Cpath d='M6 22h20M6 16h20M6 10h20M10 6v20M16 6v20M22 6v20' stroke='%2333466b' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="img/homepage/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gedeeld/oefenlab.css">
   <link rel="stylesheet" href="homepage.css">
   <link rel="canonical" href="https://jtreinders.nl/">
-<script src="gedeeld/onderwijsvisie.js" defer></script>
+  <noscript><style>#home-search { display: none; }</style></noscript>
+  <script src="gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body class="homepage-b">
-<a class="skip-link" href="#q">Ga naar zoeken</a>
-<header class="home-header"><div class="wrap"><h1 id="titel">Oefenlab</h1><oefenlab-visie></oefenlab-visie><p id="ondertitel"></p></div></header>
-<main class="wrap stack" id="inhoud">
-  <h2>Wat wil je oefenen?</h2>
-  <p>Kies een vak of zoek direct een onderwerp.</p>
-  <!-- Gewone links voor crawlers en bezoekers zonder JavaScript; homepage.js vervangt ze door de vaktegels. -->
-  <nav class="grid subject-grid" id="subject-nav" aria-label="Kies een vak">
-    <a class="tile" href="wiskunde/info.html">Wiskunde</a>
-    <a class="tile" href="rekenen/info.html">Rekenen</a>
-    <a class="tile" href="natuurkunde/info.html">Natuurkunde</a>
-    <a class="tile" href="scheikunde/info.html">Scheikunde</a>
-    <a class="tile" href="biologie/info.html">Biologie</a>
-    <a class="tile" href="aardrijkskunde/info.html">Aardrijkskunde</a>
-    <a class="tile" href="toetslab/toetslab.html">Oefentoetsen</a>
-    <a class="tile" href="presentatielab/index.html">Presentaties</a>
-    <a class="tile" href="nederlands/grammaticalab/index.html">Nederlands</a>
-    <a class="tile" href="engels/info.html">Engels</a>
-    <a class="tile" href="frans/grammatica/etre.html">Frans</a>
-    <a class="tile" href="duits/grammatica/sein-haben.html">Duits</a>
-  </nav>
-  <noscript><p class="card">Zet JavaScript aan om de vakken, oefeningen en filters te gebruiken.</p></noscript>
-  <div class="card stack" role="search" aria-label="Zoek en filter oefeningen">
-    <label>Zoek een oefening
-      <input class="field" id="q" type="search" placeholder="Bijvoorbeeld krachten of formules" aria-controls="results">
-    </label>
-    <!-- Vakkeuze verloopt via de vaktegels. Verborgen velden behouden de bestaande
-         filter- en geschiedenislogica zonder een tweede zichtbare bediening. -->
-    <select id="subject" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle vakken</option></select>
-    <select id="kind" hidden aria-hidden="true" tabindex="-1"><option value="all">Alle soorten</option></select>
-    <div>
-      <label for="level">Schooltype</label>
-      <select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle schooltypen</option></select>
-    </div>
-    <div><label for="bouw">Bouw</label><select class="field" id="bouw" aria-controls="results"><option value="all">Alle bouwen</option></select></div>
-    <details class="filter-help">
-      <summary>Hoe werken de filters?</summary>
-      <p class="muted" id="level-help">Filter op schooltype en onderbouw of bovenbouw. Onderdelen die bij beide passen verschijnen in beide resultaten. Onderdelen zonder niveau blijven zichtbaar bij Alle schooltypen en Alle bouwen.</p>
+<body class="homepage">
+<a class="skip-link" href="#inhoud">Ga naar zoeken of kies een vak</a>
+<header class="home-header">
+  <div class="wrap home-header-inner">
+    <a class="home-brand" href="index.html" aria-label="Oefenlab, startpagina">
+      <img src="img/homepage/olifant.svg" width="58" height="41" alt="">
+      <img src="img/homepage/woordmerk.svg" width="145" height="40" alt="Oefenlab">
+    </a>
+    <nav class="home-nav" aria-label="Hoofdnavigatie">
+      <a href="voor-docenten.html">Voor docenten</a>
+      <a href="over-oefenlab.html">Over Oefenlab</a>
+    </nav>
+    <a class="search-shortcut" href="#inhoud" aria-label="Ga naar zoeken of kies een vak">
+      <img src="img/homepage/zoeken.svg" width="23" height="23" alt=""><span>Zoeken</span>
+    </a>
+    <details class="home-menu">
+      <summary aria-label="Menu"><img src="img/homepage/menu.svg" width="25" height="25" alt=""></summary>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="voor-docenten.html">Voor docenten</a>
+        <a href="over-oefenlab.html">Over Oefenlab</a>
+      </nav>
     </details>
   </div>
-  <div class="row between">
-    <p id="result-count" role="status" aria-atomic="true"></p>
-    <button id="reset-filters" class="secondary" type="button" aria-controls="results">Wis filters</button>
+</header>
+<div class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Oefenen. Begrijpen. Onthouden.</h1>
+      <p>Maak een olifantenpaadje in je hersenen: oefen, herhaal en leg de juiste verbindingen.</p>
+      <svg class="hero-streep" viewBox="0 0 210 20" width="210" height="20" aria-hidden="true"><path d="M4 16C70 1 138-1 206 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+    </div>
+    <div class="hero-art">
+      <img src="img/homepage/hero.svg" width="626" height="304" alt="Een olifant kijkt naar een zich vormend pad in een tekening van hersenen." fetchpriority="high">
+      <img src="img/homepage/olifantenpaadje.svg" width="626" height="304" alt="">
+    </div>
   </div>
-  <div class="stack" id="results"></div>
+</div>
+<main class="wrap home-main" id="inhoud" tabindex="-1">
+  <form class="search-card" id="home-search" role="search" aria-labelledby="zoekkop" inert>
+    <h2 id="zoekkop">Wat wil je oefenen?</h2>
+    <div class="search-layout">
+      <div class="search-controls">
+        <div class="search-row">
+          <label class="visually-hidden" for="q">Zoek een oefening</label>
+          <input class="field" id="q" type="search" placeholder="Bijvoorbeeld krachten" aria-controls="results">
+          <button class="search-submit" type="submit">Zoeken</button>
+        </div>
+        <div class="filter-grid">
+          <label for="subject">Vak<select class="field" id="subject" aria-controls="results"><option value="all">Alle vakken</option></select></label>
+          <label for="kind">Soort materiaal<select class="field" id="kind" aria-controls="results"><option value="all">Alle soorten</option></select></label>
+          <label for="level">Schooltype<select class="field" id="level" aria-controls="results" aria-describedby="level-help"><option value="all">Alle schooltypen</option></select></label>
+          <label for="bouw">Bouw<select class="field" id="bouw" aria-controls="results"><option value="all">Alle bouwen</option></select></label>
+        </div>
+      </div>
+      <details class="filter-help">
+        <summary>Hoe werken de filters?</summary>
+        <p class="muted" id="level-help">Combineer een of meer filters. Onderdelen zonder niveau zie je bij Alle schooltypen en Alle bouwen.</p>
+      </details>
+    </div>
+  </form>
+  <noscript><p class="card">Kies hieronder een vak. Zet JavaScript aan om te zoeken en te filteren.</p></noscript>
+  <section class="home-section" aria-labelledby="vakkenkop">
+    <h2 id="vakkenkop">Kies een vak</h2>
+    <nav class="subject-grid" id="subject-nav" aria-labelledby="vakkenkop">
+        <a class="vak-tegel" data-vak-tegel="wiskunde" href="wiskunde/info.html"><img src="img/homepage/wiskunde.svg" width="36" height="36" alt="">Wiskunde</a>
+        <a class="vak-tegel" data-vak-tegel="rekenen" href="rekenen/start/index.html"><img src="img/homepage/rekenen.svg" width="36" height="36" alt="">Rekenen</a>
+        <a class="vak-tegel" data-vak-tegel="natuurkunde" href="natuurkunde/info.html"><img src="img/homepage/natuurkunde.svg" width="36" height="36" alt="">Natuurkunde</a>
+        <a class="vak-tegel" data-vak-tegel="scheikunde" href="scheikunde/info.html"><img src="img/homepage/scheikunde.svg" width="36" height="36" alt="">Scheikunde</a>
+        <a class="vak-tegel" data-vak-tegel="biologie" href="biologie/info.html"><img src="img/homepage/biologie.svg" width="36" height="36" alt="">Biologie</a>
+        <a class="vak-tegel" data-vak-tegel="aardrijkskunde" href="aardrijkskunde/info.html"><img src="img/homepage/aardrijkskunde.svg" width="36" height="36" alt="">Aardrijks<wbr>kunde</a>
+        <a class="vak-tegel" data-vak-tegel="techniek" href="techniek/motorenlab/index.html"><img src="img/homepage/techniek.svg" width="36" height="36" alt="">Techniek</a>
+        <a class="vak-tegel" data-vak-tegel="hoger-onderwijs" href="hoger-onderwijs/stereolab/index.html"><img src="img/homepage/hoger-onderwijs.svg" width="36" height="36" alt="">Hoger onderwijs</a>
+        <a class="vak-tegel" data-vak-tegel="proefjes" href="proefjes/index.html"><img src="img/homepage/proefjes.svg" width="36" height="36" alt="">Proefjes</a>
+        <a class="vak-tegel" data-vak-tegel="nederlands" href="nederlands/grammaticalab/index.html"><img src="img/homepage/nederlands.svg" width="36" height="36" alt="">Nederlands</a>
+        <a class="vak-tegel" data-vak-tegel="engels" href="engels/info.html"><img src="img/homepage/engels.svg" width="36" height="36" alt="">Engels</a>
+        <a class="vak-tegel" data-vak-tegel="frans" href="frans/grammatica/etre.html"><img src="img/homepage/frans.svg" width="36" height="36" alt="">Frans</a>
+        <a class="vak-tegel" data-vak-tegel="duits" href="duits/grammatica/sein-haben.html"><img src="img/homepage/duits.svg" width="36" height="36" alt="">Duits</a>
+    </nav>
+  </section>
+  <section class="home-section" aria-labelledby="toolskop">
+    <h2 id="toolskop">Handige tools</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="toetslab/toetslab.html"><img src="img/homepage/toetslab.svg" width="42" height="42" alt=""><span><strong>Toetslab</strong><span>Maak een oefentoets en bekijk wat je al weet.</span></span></a>
+      <a class="tool-card" href="presentatielab/index.html"><img src="img/homepage/presentatielab.svg" width="42" height="42" alt=""><span><strong>Presentaties</strong><span>Gebruik tips, voorbeelden en checklists.</span></span></a>
+    </div>
+  </section>
+  <section class="results-section stack" id="zoekresultaten" aria-labelledby="resultatenkop" hidden>
+    <h2 id="resultatenkop" tabindex="-1">Oefenmateriaal</h2>
+    <div class="row between">
+      <p id="result-count" role="status" aria-atomic="true"></p>
+      <button id="reset-filters" class="secondary" type="button" aria-controls="results">Wis filters</button>
+    </div>
+    <div class="stack" id="results"></div>
+  </section>
 </main>
-<footer class="wrap muted" aria-label="Website-informatie"><p>© 2026 Oefenlab · <a href="over-oefenlab.html">Over Oefenlab</a> · <a href="voor-docenten.html">Voor docenten</a> · <a href="disclaimer.html">Disclaimer &amp; privacy</a> · <a href="mailto:info@jtreinders.nl">Contact</a> <span id="siteversie"></span></p><p id="voettekst"></p></footer>
-<script src="onderdelen.js"></script>
-<script src="homepage-niveaus.js"></script>
-<script src="homepage.js"></script>
-
+<footer class="wrap muted" aria-label="Website-informatie">
+  <oefenlab-visie></oefenlab-visie>
+  <p>© 2026 Oefenlab · <a href="over-oefenlab.html">Over Oefenlab</a> · <a href="voor-docenten.html">Voor docenten</a> · <a href="disclaimer.html">Disclaimer &amp; privacy</a> · <a href="mailto:info@jtreinders.nl">Contact</a> <span id="siteversie"></span></p>
+  <p id="voettekst">Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team).</p>
+</footer>
+<script src="onderdelen.js" defer></script>
+<script src="homepage-niveaus.js" defer></script>
+<script src="homepage.js" defer></script>
 </body>
 </html>

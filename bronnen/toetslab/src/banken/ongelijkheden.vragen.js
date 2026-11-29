@@ -1,0 +1,66 @@
+/* Vragenbank: Ongelijkheden (wiskunde, havo/vwo leerjaar 3)
+   Eigen vragen bij het Ongelijkhedenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
+   Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
+*/
+(function(){
+const L=['../wiskunde/ongelijkhedenlab.html?tab=oefen','Oefen dit in het Ongelijkhedenlab'];
+TOETSLAB.add({
+ id:'ongelijkheden', vak:'wiskunde', titel:"Ongelijkheden", jaren:[3], niveaus:['havo'],
+ omschrijving:"Lineaire en kwadratische ongelijkheden, intervalnotatie, aflezen bij grafieken en bijzondere ongelijkheden.",
+ leerdoelen:[
+  {id:'lin',t:'Je kunt lineaire ongelijkheden oplossen.',lab:L},
+  {id:'int',t:'Je kunt de intervalnotatie gebruiken.',lab:L},
+  {id:'graf',t:'Je kunt oplossingen aflezen bij grafieken.',lab:L},
+  {id:'kw',t:'Je kunt kwadratische ongelijkheden oplossen.',lab:L},
+  {id:'bijz',t:'Je kunt bijzondere ongelijkheden oplossen.',lab:L}
+ ],
+ vragen:[
+  {ld:'lin',type:'mc',q:'Los op: −2x + 3 < 9.',opts:['x < −3','x > −3','x > 3'],a:1,uitleg:'−2x < 6; delen door −2: teken om: x > −3.',rtti:'T1',id:'ong1',familie:'ong1'},
+  {ld:'lin',type:'mc',q:'Los op: −2x  < 2.',opts:['x > −1','x < −1','x > 1'],a:0,uitleg:'−2x < 2; delen door −2: teken om: x > −1.',rtti:'T1',id:'ong1-2',familie:'ong1'},
+  {ld:'lin',type:'mc',q:'Los op: −5x − 4 ≤ 6.',opts:['x ≥ −2','x ≤ −2','x ≥ 2'],a:0,uitleg:'−5x ≤ 10; delen door −5: teken om: x ≥ −2.',rtti:'T1',id:'ong1-3',familie:'ong1'},
+  {ld:'lin',type:'mc',q:'Los op: −5x + 6 > 1.',opts:['x < 1','x > 1','x < −1'],a:0,uitleg:'−5x > −5; delen door −5: teken om: x < 1.',rtti:'T1',id:'ong1-4',familie:'ong1'},
+  {ld:'lin',type:'mc',q:'Los op: −2x − 8 ≤ −12.',opts:['x ≥ 2','x ≤ 2','x ≥ −2'],a:0,uitleg:'−2x ≤ −4; delen door −2: teken om: x ≥ 2.',rtti:'T1',id:'ong1-5',familie:'ong1'},
+  {ld:'lin',type:'mc',q:'Los op: 5x − 4 ≥ 2x + 8.',opts:['x ≥ 4','x ≤ 4','x ≥ 12'],a:0,uitleg:'3x ≥ 12, x ≥ 4.',rtti:'T1',id:'ong2',familie:'ong2'},
+  {ld:'lin',type:'mc',q:'Los op: 6x − 2 ≥ 2x − 14.',opts:['x ≥ −3','x ≤ −3','x ≥ −12'],a:0,uitleg:'4x ≥ −12, x ≥ −3.',rtti:'T1',id:'ong2-2',familie:'ong2'},
+  {ld:'lin',type:'mc',q:'Los op: 5x − 4 < 3x + 8.',opts:['x < 6','x > 6','x < 12'],a:0,uitleg:'2x < 12, x < 6.',rtti:'T1',id:'ong2-3',familie:'ong2'},
+  {ld:'lin',type:'mc',q:'Los op: 8x + 2 < 3x + 22.',opts:['x < 4','x > 4','x < 20'],a:0,uitleg:'5x < 20, x < 4.',rtti:'T1',id:'ong2-4',familie:'ong2'},
+  {ld:'lin',type:'mc',q:'Los op: 4x + 6 ≥ 2x .',opts:['x ≥ −3','x ≤ −3','x ≥ −6'],a:0,uitleg:'2x ≥ −6, x ≥ −3.',rtti:'T1',id:'ong2-5',familie:'ong2'},
+  {ld:'int',type:'mc',q:'Welk interval hoort bij −2 < x ≤ 5?',opts:['[−2, 5]','⟨−2, 5]','⟨−2, 5⟩'],a:1,uitleg:'−2 doet niet mee (⟨), 5 wel (]).',rtti:'R',id:'ong3',familie:'ong3'},
+  {ld:'int',type:'mc',q:'Welk interval hoort bij 1 ≤ x < 8?',opts:['[1, 8⟩','⟨1, 8⟩','[1, 8]'],a:0,uitleg:'⟨ of ⟩: de grens doet niet mee. [ of ]: de grens doet mee.',rtti:'R',id:'ong3-2',familie:'ong3'},
+  {ld:'int',type:'mc',q:'Welk interval hoort bij −1 < x < 2?',opts:['⟨−1, 2⟩','[−1, 2⟩','⟨−1, 2]'],a:0,uitleg:'⟨ of ⟩: de grens doet niet mee. [ of ]: de grens doet mee.',rtti:'R',id:'ong3-3',familie:'ong3'},
+  {ld:'int',type:'mc',q:'Welk interval hoort bij 0 < x < 8?',opts:['⟨0, 8⟩','[0, 8⟩','⟨0, 8]'],a:0,uitleg:'⟨ of ⟩: de grens doet niet mee. [ of ]: de grens doet mee.',rtti:'R',id:'ong3-4',familie:'ong3'},
+  {ld:'int',type:'mc',q:'Welk interval hoort bij −3 < x < 3?',opts:['⟨−3, 3⟩','[−3, 3⟩','⟨−3, 3]'],a:0,uitleg:'⟨ of ⟩: de grens doet niet mee. [ of ]: de grens doet mee.',rtti:'R',id:'ong3-5',familie:'ong3'},
+  {ld:'graf',type:'mc',q:'f en g snijden elkaar bij x = −1 en x = 2; tussen die waarden ligt f onder g. Los op: f(x) < g(x).',opts:['x < −1 ∨ x > 2','−1 < x < 2','−1 ≤ x ≤ 2'],a:1,uitleg:'Waar f onder g ligt: tussen de snijpunten, grenzen open.',rtti:'T1',id:'ong4',familie:'ong4'},
+  {ld:'graf',type:'mc',q:'f en g snijden elkaar bij x = −1 en x = 4; tussen die waarden ligt f boven g. Los op: f(x) > g(x).',opts:['x < −1 ∨ x > 4','−1 < x < 4','−1 ≤ x ≤ 4'],a:1,uitleg:'Waar f boven g ligt: tussen de snijpunten, grenzen open.',rtti:'T1',id:'ong4-2',familie:'ong4'},
+  {ld:'graf',type:'mc',q:'f en g snijden elkaar bij x = 1 en x = 5; tussen die waarden ligt f boven g. Los op: f(x) < g(x).',opts:['x < 1 ∨ x > 5','1 < x < 5','x ≤ 1 ∨ x ≥ 5'],a:0,uitleg:'f ligt onder g buiten de snijpunten, grenzen open.',rtti:'T1',id:'ong4-3',familie:'ong4'},
+  {ld:'graf',type:'mc',q:'f en g snijden elkaar bij x = 2 en x = 6; tussen die waarden ligt f boven g. Los op: f(x) > g(x).',opts:['x < 2 ∨ x > 6','2 < x < 6','2 ≤ x ≤ 6'],a:1,uitleg:'Waar f boven g ligt: tussen de snijpunten, grenzen open.',rtti:'T1',id:'ong4-4',familie:'ong4'},
+  {ld:'graf',type:'mc',q:'f en g snijden elkaar bij x = −2 en x = 4; tussen die waarden ligt f boven g. Los op: f(x) > g(x).',opts:['x < −2 ∨ x > 4','−2 < x < 4','−2 ≤ x ≤ 4'],a:1,uitleg:'Waar f boven g ligt: tussen de snijpunten, grenzen open.',rtti:'T1',id:'ong4-5',familie:'ong4'},
+  {ld:'kw',type:'mc',q:'Los op: x² − x − 6 < 0.',opts:['−2 < x < 3','x < −2 ∨ x > 3','x < 3'],a:0,uitleg:'Nulpunten −2 en 3; dalparabool ligt ertussen onder de x-as.',rtti:'T1',id:'ong5',familie:'ong5'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 4x − 5 < 0.',opts:['−1 < x < 5','x < −1 ∨ x > 5','x < 5'],a:0,uitleg:'Nulpunten −1 en 5; dalparabool ligt ertussen onder de x-as.',rtti:'T1',id:'ong5-2',familie:'ong5'},
+  {ld:'kw',type:'mc',q:'Los op: x² − x − 2 < 0.',opts:['−1 < x < 2','x < −1 ∨ x > 2','x < 2'],a:0,uitleg:'Nulpunten −1 en 2; dalparabool ligt ertussen onder de x-as.',rtti:'T1',id:'ong5-3',familie:'ong5'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 25 < 0.',opts:['−5 < x < 5','x < −5 ∨ x > 5','x < 5'],a:0,uitleg:'Nulpunten −5 en 5; dalparabool ligt ertussen onder de x-as.',rtti:'T1',id:'ong5-4',familie:'ong5'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 1 < 0.',opts:['−1 < x < 1','x < −1 ∨ x > 1','x < 1'],a:0,uitleg:'Nulpunten −1 en 1; dalparabool ligt ertussen onder de x-as.',rtti:'T1',id:'ong5-5',familie:'ong5'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 4x ≥ 0.',opts:['0 ≤ x ≤ 4','x ≤ 0 ∨ x ≥ 4','x ≥ 4'],a:1,uitleg:'Nulpunten 0 en 4; dalparabool boven de x-as buiten de nulpunten.',rtti:'T1',id:'ong6',familie:'ong6'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 5x ≥ 0.',opts:['0 ≤ x ≤ 5','x ≤ 0 ∨ x ≥ 5','x ≥ 5'],a:1,uitleg:'Nulpunten 0 en 5; dalparabool boven de x-as buiten de nulpunten.',rtti:'T1',id:'ong6-2',familie:'ong6'},
+  {ld:'kw',type:'mc',q:'Los op: x² + 6x ≥ 0.',opts:['−6 ≤ x ≤ 0','x ≤ −6 ∨ x ≥ 0','x ≥ 0'],a:1,uitleg:'Nulpunten −6 en 0; dalparabool boven de x-as buiten de nulpunten.',rtti:'T1',id:'ong6-3',familie:'ong6'},
+  {ld:'kw',type:'mc',q:'Los op: x² − 2x ≥ 0.',opts:['0 ≤ x ≤ 2','x ≤ 0 ∨ x ≥ 2','x ≥ 2'],a:1,uitleg:'Nulpunten 0 en 2; dalparabool boven de x-as buiten de nulpunten.',rtti:'T1',id:'ong6-4',familie:'ong6'},
+  {ld:'kw',type:'mc',q:'Los op: x² − x ≥ 0.',opts:['0 ≤ x ≤ 1','x ≤ 0 ∨ x ≥ 1','x ≥ 1'],a:1,uitleg:'Nulpunten 0 en 1; dalparabool boven de x-as buiten de nulpunten.',rtti:'T1',id:'ong6-5',familie:'ong6'},
+  {ld:'bijz',type:'mc',q:'Los op: x² + 5 > 0.',opts:['elke x','geen enkele x','x > −5'],a:0,uitleg:'x² + 5 is altijd minstens 5.',rtti:'I',id:'ong7',familie:'ong7'},
+  {ld:'bijz',type:'mc',q:'Los op: x² + 3 < 0.',opts:['elke x','geen enkele x','x < −3'],a:1,uitleg:'x² + 3 is altijd minstens 3.',rtti:'I',id:'ong7-2',familie:'ong7'},
+  {ld:'bijz',type:'mc',q:'Los op: x² + 9 < 0.',opts:['elke x','geen enkele x','x < −9'],a:1,uitleg:'x² + 9 is altijd minstens 9.',rtti:'I',id:'ong7-3',familie:'ong7'},
+  {ld:'bijz',type:'mc',q:'Los op: x² + 2 < 0.',opts:['elke x','geen enkele x','x < −2'],a:1,uitleg:'x² + 2 is altijd minstens 2.',rtti:'I',id:'ong7-4',familie:'ong7'},
+  {ld:'bijz',type:'mc',q:'Los op: x² + 7 < 0.',opts:['elke x','geen enkele x','x < −7'],a:1,uitleg:'x² + 7 is altijd minstens 7.',rtti:'I',id:'ong7-5',familie:'ong7'},
+  {ld:'bijz',type:'mc',q:'Los op: (x − 2)² > 0.',opts:['elke x','x ≠ 2','x > 2'],a:1,uitleg:'Het kwadraat is alleen 0 bij x = 2.',rtti:'I',id:'ong8',familie:'ong8'},
+  {ld:'bijz',type:'mc',q:'Los op: (x + 2)² > 0.',opts:['elke x','x ≠ −2','x > −2'],a:1,uitleg:'Het kwadraat is alleen 0 bij x = −2.',rtti:'I',id:'ong8-2',familie:'ong8'},
+  {ld:'bijz',type:'mc',q:'Los op: (x + 1)² > 0.',opts:['elke x','x ≠ −1','x > −1'],a:1,uitleg:'Het kwadraat is alleen 0 bij x = −1.',rtti:'I',id:'ong8-3',familie:'ong8'},
+  {ld:'bijz',type:'mc',q:'Los op: (x − 3)² > 0.',opts:['elke x','x ≠ 3','x > 3'],a:1,uitleg:'Het kwadraat is alleen 0 bij x = 3.',rtti:'I',id:'ong8-4',familie:'ong8'},
+  {ld:'bijz',type:'mc',q:'Los op: (x − 4)² > 0.',opts:['elke x','x ≠ 4','x > 4'],a:1,uitleg:'Het kwadraat is alleen 0 bij x = 4.',rtti:'I',id:'ong8-5',familie:'ong8'},
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 12.',opts:['x < 2√3','−2√3 < x < 2√3','x < −2√3 ∨ x > 2√3'],a:1,uitleg:'√12 = 2√3; tussen −2√3 en 2√3.',rtti:'T1',id:'ong9',familie:'ong9'},
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 20.',opts:['x < 2√5','−2√5 < x < 2√5','x < −2√5 ∨ x > 2√5'],a:1,uitleg:'√20 = 2√5; tussen −2√5 en 2√5.',rtti:'T1',id:'ong9-2',familie:'ong9'},
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 18.',opts:['x < 3√2','−3√2 < x < 3√2','x < −3√2 ∨ x > 3√2'],a:1,uitleg:'√18 = 3√2; tussen −3√2 en 3√2.',rtti:'T1',id:'ong9-3',familie:'ong9'},
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 8.',opts:['x < 2√2','−2√2 < x < 2√2','x < −2√2 ∨ x > 2√2'],a:1,uitleg:'√8 = 2√2; tussen −2√2 en 2√2.',rtti:'T1',id:'ong9-4',familie:'ong9'},
+  {ld:'bijz',type:'mc',q:'Los exact op: x² < 27.',opts:['x < 3√3','−3√3 < x < 3√3','x < −3√3 ∨ x > 3√3'],a:1,uitleg:'√27 = 3√3; tussen −3√3 en 3√3.',rtti:'T1',id:'ong9-5',familie:'ong9'}
+ ]
+});
+})();

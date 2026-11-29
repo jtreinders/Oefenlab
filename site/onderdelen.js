@@ -33,7 +33,11 @@ window.VAKKEN = [
     { id: "hoeken",         naam: "Hoeken meten",   icoon: "hoek" },
     { id: "figuren",        naam: "Vlakke figuren", icoon: "hoek" },
     { id: "oppervlakte",    naam: "Oppervlakte",    icoon: "hoek" },
-    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" }
+    { id: "procenten",      naam: "Procenten en statistiek", icoon: "procent" },
+    { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" },
+    { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" },
+    { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek" },
+    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
@@ -64,12 +68,16 @@ window.VAKKEN = [
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
+    { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
+  ]},
+  { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
+    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -80,6 +88,9 @@ window.VAKKEN = [
   ]},
   { id: "presentatielab", naam: "Presentaties", kleur: "#16233b", onderwerpen: [
     { id: "presentaties", naam: "Alle vakken", icoon: "boek" }
+  ]},
+  { id: "proefjes", naam: "Proefjes", kleur: "#16233b", onderwerpen: [
+    { id: "proefjes", naam: "Alle vakken", icoon: "kolf" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -288,6 +299,105 @@ window.ONDERDELEN = [
     bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Parabolenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
+    plaatje: "img/parabolenlab.jpg",
+    bestand: "wiskunde/parabolenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Verbandenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
+    plaatje: "img/verbandenlab.jpg",
+    bestand: "wiskunde/verbandenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Gelijkvormigheidslab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Reken met de vergrotingsfactor en de verhoudingstabel, herken F- en Z-hoeken en bereken zijden in zandloper- en snavelfiguren.",
+    plaatje: "img/gelijkvormigheidslab.jpg",
+    bestand: "wiskunde/gelijkvormigheidslab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Lijnenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
+    plaatje: "img/lijnenlab.jpg",
+    bestand: "wiskunde/lijnenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "functies",
+    titel: "Groeilab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
+    plaatje: "img/groeilab.jpg",
+    bestand: "wiskunde/groeilab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Ongelijkhedenlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
+    plaatje: "img/ongelijkhedenlab.jpg",
+    bestand: "wiskunde/ongelijkhedenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Herleidlab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels en los gebroken vergelijkingen en wortelvergelijkingen op.",
+    plaatje: "img/herleidlab.jpg",
+    bestand: "wiskunde/herleidlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Goniometrielab",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
+    plaatje: "img/goniometrielab.jpg",
+    bestand: "wiskunde/goniometrielab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "ruimte",
+    titel: "Ruimtelab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Herken ruimtefiguren, controleer uitslagen van een kubus en kies het juiste aanzicht. Werk met perspectief, diagonaalvlakken, coördinaten in de ruimte en hoogtelijnen.",
+    plaatje: "img/ruimtelab.jpg",
+    bestand: "wiskunde/ruimtelab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "eenheden",
+    titel: "Eenhedenlab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels.",
+    plaatje: "img/eenhedenlab.jpg",
+    bestand: "wiskunde/eenhedenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "driehoeken",
+    titel: "Pythagoraslab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefenen",
+    tekst: "Herken de schuine zijde en bereken zijden met de stelling van Pythagoras. Controleer of een driehoek rechthoekig is en reken in het assenstelsel en in de ruimte.",
+    plaatje: "img/pythagoraslab.jpg",
+    bestand: "wiskunde/pythagoraslab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "procenten",
     titel: "Procentenlab",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "beta",
@@ -309,7 +419,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "procenten",
     titel: "Kanslab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Simulatie",
-    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
+    tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Oefen ook tellen met rooster, boomdiagram en telregels. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
     plaatje: "img/kanslab.jpg",
     bestand: "wiskunde/kanslab/index.html"
   },
@@ -359,6 +469,15 @@ window.ONDERDELEN = [
     tekst: "Opdrachten in het Schakelingenlab: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
     bestand: "natuurkunde/schakelingenlab/practicum.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Magnetismelab",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
+    plaatje: "img/magnetismelab.jpg",
+    bestand: "natuurkunde/magnetismelab/"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
@@ -609,7 +728,7 @@ window.ONDERDELEN = [
     titel: "Chemisch Rekenlab",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Leerpad",
-    tekst: "Reken stap voor stap met massa's bij een reactie: wat moet je uitrekenen, molecuulmassa met Binas, de massaverhouding en de verhoudingstabel.",
+    tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
@@ -648,6 +767,15 @@ window.ONDERDELEN = [
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
+  },
+  {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Motorenlab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Simulatie",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    plaatje: "img/motorenlab.jpg",
+    bestand: "techniek/motorenlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
@@ -782,6 +910,15 @@ window.ONDERDELEN = [
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
   },
   {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Ademhalingslab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Simulatie",
+    tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    plaatje: "img/ademhalingslab.jpg",
+    bestand: "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosysteemlab",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
@@ -811,6 +948,17 @@ window.ONDERDELEN = [
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
     plaatje: "img/presentatielab.jpg",
     bestand: "presentatielab/index.html"
+  },
+
+  /* ================= Proefjes (alle vakken) ================= */
+  {
+    vak: "proefjes", onderwerp: "proefjes",
+    titel: "Proefjeslab",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Hulpmiddel",
+    tekst: "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",
+    plaatje: "img/proefjeslab.jpg",
+    bestand: "proefjes/index.html"
   },
   /* ================= Engels (tijdelijk) ================= */
   {

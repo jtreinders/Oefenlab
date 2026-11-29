@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gelijkvormigheidslab</title>
+<meta name="description" content="Reken met de vergrotingsfactor en de verhoudingstabel, herken gelijke hoeken bij evenwijdige lijnen en bereken zijden in zandloper- en snavelfiguren.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/gelijkvormigheidslab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.gv-lijn{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.gv-lijn.ev{stroke:var(--green);stroke-width:4}
+.gv-vlak{stroke:none}
+.gv-vlak.v1{fill:var(--wash)}
+.gv-vlak.v2{fill:#fef3c7}
+.gv-pt{fill:var(--ink)}
+.gv-naam{font-size:20px;font-weight:700;fill:var(--ink)}
+.gv-maat{font-size:18px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.gv-titel{font-size:26px;font-weight:700;fill:var(--ink)}
+.gv-boog{fill:none;stroke:var(--green);stroke-width:3}
+.gv-boog.vraag{stroke:#b45309}
+.gv-hoektxt{font-size:17px;font-weight:700;fill:var(--green);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.gv-hoektxt.vraag{fill:#b45309}
+.gv-cel{fill:#fff;stroke:var(--ink);stroke-width:2}
+.gv-celtxt{font-size:26px;font-weight:700;fill:var(--ink)}
+.gv-celtxt.x{fill:#b45309}
+.gv-pijl{stroke:var(--green);stroke-width:2;stroke-dasharray:6 5}
+.gv-lijn.verborgen{stroke-dasharray:6 6;stroke-width:1.5}
+.gv-lijn.deel{stroke:#b45309;stroke-width:5}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Gelijkvormigheidslab <small>vergroten, zandlopers en snavels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=gelijkvormigheidslab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De figuur">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De figuur" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij gelijkvormigheid in de onderbouw (havo/vwo leerjaar 3): vergrotingsfactor, kruislings vermenigvuldigen in een verhoudingstabel, gelijke hoeken (overstaande hoeken, F-hoeken, Z-hoeken), zandloper- en snavelfiguren en lengtes berekenen door x te stellen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>De figuren zijn op schaal getekend met de gegeven lengtes. Antwoorden op één decimaal tellen goed. Gelijkvormigheid in een piramide staat in <i>In de ruimte</i>; <i>Bewijzen (plus)</i> laat leerlingen bij elke stap de reden kiezen. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. <i>Bewijzen (plus)</i> staat alleen bij vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='gelijkvormigheidslab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Gelijkvormigheidslab ---------- */
+/* Gelijkvormigheidslab: vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper en snavel. */
+const VB=560,VH=520,f1=n=>+n.toFixed(1);
+const tk=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+const T=.051;
+/* ---------- een figuur tekenen ----------
+   P: {naam:[x,y]} (y omhoog), lijnen: [['A','B',label,klasse]], vlakken: [[namen…, klasse]], bogen: [{p,a,b,t,k}] */
+function figuur(P,lijnen,{vlakken=[],bogen=[],titel='',alt='Figuur',extra=[]}={}){
+  const pts=Object.values(P).concat(extra),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const m=64,top=titel?70:40,s=Math.min((VB-2*m)/(x1-x0||1),(VH-top-m)/(y1-y0||1)),ox=(VB-(x1-x0)*s)/2,oy=top+(VH-top-m-(y1-y0)*s)/2;
+  const X=p=>ox+(p[0]-x0)*s,Y=p=>oy+(y1-p[1])*s,S=n=>[X(P[n]),Y(P[n])];
+  const cx=xs.reduce((a,b)=>a+b,0)/xs.length,cy=ys.reduce((a,b)=>a+b,0)/ys.length,C=[X([cx,cy]),Y([cx,cy])];
+  let o=titel?tk(VB/2,40,titel,'gv-titel'):'';
+  vlakken.forEach(v=>{const k=v.at(-1),n=v.slice(0,-1);o+=`<polygon class="gv-vlak ${k}" points="${n.map(q=>S(q).map(f1).join(',')).join(' ')}"/>`;});
+  lijnen.forEach(([a,b,lab,k])=>{const [ax,ay]=S(a),[bx,by]=S(b);o+=`<line class="gv-lijn ${k||''}" x1="${f1(ax)}" y1="${f1(ay)}" x2="${f1(bx)}" y2="${f1(by)}"/>`;
+    if(lab){const mx=(ax+bx)/2,my=(ay+by)/2,dx=by-ay,dy=-(bx-ax),l=Math.hypot(dx,dy)||1;let nx=dx/l,ny=dy/l;if((mx+nx*10-C[0])**2+(my+ny*10-C[1])**2<(mx-C[0])**2+(my-C[1])**2){nx=-nx;ny=-ny;}
+      o+=tk(mx+nx*24,my+ny*24+6,lab,'gv-maat');}});
+  bogen.forEach(g=>{const A=S(g.p),hk=q=>Math.atan2(-(Y(P[q])-A[1]),X(P[q])-A[0]),t1=hk(g.a);let d=hk(g.b)-t1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    const r=g.r||26,p1=[A[0]+r*Math.cos(t1),A[1]-r*Math.sin(t1)],p2=[A[0]+r*Math.cos(t1+d),A[1]-r*Math.sin(t1+d)],mm=t1+d/2;
+    o+=`<path class="gv-boog ${g.k||''}" d="M${f1(p1[0])} ${f1(p1[1])} A${r} ${r} 0 0 ${d>0?0:1} ${f1(p2[0])} ${f1(p2[1])}"/>`;if(g.t)o+=tk(A[0]+(r+18)*Math.cos(mm),A[1]-(r+18)*Math.sin(mm)+6,g.t,'gv-hoektxt '+(g.k||''));});
+  Object.keys(P).forEach(n=>{if(n.startsWith('_'))return;const [x,y]=S(n),l=Math.hypot(x-C[0],y-C[1])||1;o+=`<circle class="gv-pt" cx="${f1(x)}" cy="${f1(y)}" r="4"/>`+tk(x+(x-C[0])/l*20,y+(y-C[1])/l*20+7,n,'gv-naam');});
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt};
+}
+// Driehoek uit drie zijden: hoekpunt P0 in de oorsprong, P1 op de x-as.
+function uitZijden(a01,a02,a12){const c=(a01*a01+a02*a02-a12*a12)/(2*a01*a02),h=Math.acos(klem(c,-1,1));return [[0,0],[a01,0],[a02*Math.cos(h),a02*Math.sin(h)]];}
+const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],add=(p,q)=>[p[0]+q[0],p[1]+q[1]],mul=(p,k)=>[p[0]*k,p[1]*k];
+const FACT=[1.5,2,2.5,3,0.5,4];
+const zijden=()=>{let a,b,c;do{a=rnd(3,9);b=rnd(3,9);c=rnd(3,9);}while(a+b<=c+1||a+c<=b+1||b+c<=a+1);return [a,b,c];};
+
+/* ---------- zandloper en snavel ---------- */
+// Zandloper: AB ∥ CD, AC en BD snijden in S. Driehoek SAB ~ SCD met factor f.
+function zandloper(SA,SB,AB,f){const [s,a,b]=uitZijden(SA,SB,AB).map(p=>[p[0],p[1]]);const hm=Math.PI/2-Math.atan2((a[1]+b[1])/2,(a[0]+b[0])/2),rot=p=>[p[0]*Math.cos(hm)-p[1]*Math.sin(hm),p[0]*Math.sin(hm)+p[1]*Math.cos(hm)];
+  const A=rot(a),B=rot(b);return {S:[0,0],A,B,C:mul(A,-f),D:mul(B,-f)};}
+// Snavel: driehoek ABC met DE ∥ BC, D op AB, E op AC, AD = f · AB.
+function snavel(AB,AC,BC,f){const [b,c,a0]=uitZijden(BC,AB,AC);// B in oorsprong, C op x-as, A boven
+  const B=b,C=c,A=a0,D=add(A,mul(sub(B,A),f)),E=add(A,mul(sub(C,A),f));return {A,B,C,D,E};}
+
+/* ---------- Oefenen ---------- */
+function vFactor(){
+  const [a,b,c]=zijden(),f=kies(FACT),nm=kies([['A','B','C','P','Q','R'],['K','L','M','X','Y','Z']]),zoek=rnd(1,2);
+  const L1=[a,b,c],L2=L1.map(x=>x*f),pts=uitZijden(c,b,a),sh=c*1.4;
+  const P={[nm[0]]:pts[0],[nm[1]]:pts[1],[nm[2]]:pts[2]};const Q={[nm[3]]:add(mul(pts[0],f),[sh,0]),[nm[4]]:add(mul(pts[1],f),[sh,0]),[nm[5]]:add(mul(pts[2],f),[sh,0])};
+  const zn=[`${nm[1]}${nm[2]}`,`${nm[0]}${nm[2]}`,`${nm[0]}${nm[1]}`],zn2=[`${nm[4]}${nm[5]}`,`${nm[3]}${nm[5]}`,`${nm[3]}${nm[4]}`];
+  const bek=[0,1,2].filter(i=>i!==zoek)[0];
+  const lab1=[nl(a),zoek===1?nl(b):nl(b),nl(c)],lab2=[0,1,2].map(i=>i===zoek?'?':i===bek?nl(L2[i]):null);
+  const lijnen=fa=>[[nm[1],nm[2],lab1[0]],[nm[0],nm[2],lab1[1]],[nm[0],nm[1],lab1[2]],[nm[4],nm[5],fa>=2&&zoek===0?nl(r1(L2[0])):lab2[0]],[nm[3],nm[5],fa>=2&&zoek===1?nl(r1(L2[1])):lab2[1]],[nm[3],nm[4],fa>=2&&zoek===2?nl(r1(L2[2])):lab2[2]]];
+  return {tag:'vergrotingsfactor',ask:`Driehoek ${nm.slice(3).join('')} is een vergroting (of verkleining) van driehoek ${nm.slice(0,3).join('')}. ${zn[bek]} = ${nl(L1[bek])} en ${zn2[bek]} = ${nl(L2[bek])}.`,big:`Bereken ${zn2[zoek]}.`,cap:['Vergrotingsfactor','Deel een zijde van de beeldfiguur door de bijbehorende zijde.'],
+    scene:fa=>figuur({...P,...Q},lijnen(fa),{vlakken:[[...nm.slice(0,3),'v1'],[...nm.slice(3),'v2']],alt:'Twee gelijkvormige driehoeken'}),
+    steps:[{t:'Vergrotingsfactor',type:'getal',hint:`${zn2[bek]} : ${zn[bek]}`,velden:[{l:'factor',a:f,tol:.005}],diag:[[1/f,'Je hebt omgekeerd gedeeld: nieuw gedeeld door oud.'],[L2[bek]-L1[bek],'Gelijkvormig is keer, niet plus.']],tip:`${nl(L2[bek])} : ${nl(L1[bek])}`,uit:`factor = ${nl(L2[bek])} : ${nl(L1[bek])} = ${nl(f)}`},
+      {t:`Bereken ${zn2[zoek]}`,type:'getal',hint:`${zn2[zoek]} = ${nl(f)} × ${zn[zoek]}`,velden:[{l:zn2[zoek],a:L2[zoek],tol:T}],diag:[[L1[zoek]/f,'Bij een vergroting vermenigvuldig je met de factor.',T],[L1[zoek]+L2[bek]-L1[bek],'Gelijkvormig is keer, niet plus.',T]].filter(d=>Math.abs(d[0]-L2[zoek])>T),tip:`${nl(f)} × ${nl(L1[zoek])}`,uit:`${zn2[zoek]} = ${nl(f)} × ${nl(L1[zoek])} = ${nl(L2[zoek])}`}],
+    res:`factor ${nl(f)}: ${zn2[zoek]} = ${nl(L2[zoek])}`};
+}
+function tabelBeeld(boven,onder,titel,vraag){
+  const w=120,x0=(VB-2*w)/2,y0=200;let o=tk(VB/2,120,titel,'gv-titel');
+  [[0,0],[1,0],[0,1],[1,1]].forEach(([i,j])=>{o+=`<rect class="gv-cel" x="${x0+i*w}" y="${y0+j*70}" width="${w}" height="70"/>`;o+=tk(x0+i*w+w/2,y0+j*70+44,[boven,onder][j][i],'gv-celtxt'+([boven,onder][j][i]==='x'?' x':''));});
+  if(vraag)o+=`<path class="gv-pijl" d="M${x0+w/2} ${y0+35} L${x0+w*1.5} ${y0+105}"/><path class="gv-pijl" d="M${x0+w*1.5} ${y0+35} L${x0+w/2} ${y0+105}"/>`+tk(VB/2,y0+190,vraag,'gv-maat');
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:`Verhoudingstabel ${boven.join(' en ')} boven, ${onder.join(' en ')} onder`};
+}
+function vTabel(){
+  const a=rnd(2,9),b=rnd(2,12),k=kies([1.5,2,2.5,3,4,0.5,1.2]),c=r1(a*k);if(!Number.isInteger(c*10)||a===b)return vTabel();const x=b*k,pos=rnd(0,1);
+  const boven=pos?[nl(a),nl(b)]:[nl(b),nl(a)],onder=pos?[nl(c),'x']:['x',nl(c)];
+  return {tag:'verhoudingstabel',ask:'Gegeven is een verhoudingstabel.',big:'Bereken x met kruislings vermenigvuldigen.',cap:['Kruislings vermenigvuldigen','In een verhoudingstabel zijn de kruisproducten gelijk.'],
+    scene:fa=>tabelBeeld(boven,fa>=2?onder.map(t=>t==='x'?nl(r2(x)):t):onder,'Verhoudingstabel',fa>=1?`${nl(a)} · x = ${nl(b)} · ${nl(c)}`:''),
+    steps:[{t:'Kruisproducten',tussen:true,type:'keuze',hint:'Vermenigvuldig schuin over.',opts:hussel([{t:`${nl(a)} · x = ${nl(b)} · ${nl(c)}`,ok:true},{t:`${nl(b)} · x = ${nl(a)} · ${nl(c)}`,f:'Vermenigvuldig de getallen die schuin tegenover elkaar staan.'}]),uit:`${nl(a)} · x = ${nl(b*c)}`},
+      {t:'Bereken x',type:'getal',hint:`Deel ${nl(b*c)} door ${nl(a)}.`,velden:[{l:'x =',a:x,tol:T}],diag:[[a*c/b,'Kijk welke getallen schuin tegenover elkaar staan.',T],[b+c-a,'In een verhoudingstabel vermenigvuldig je, je telt niet op.',T]].filter(d=>Math.abs(d[0]-x)>T),tip:`${nl(b*c)} : ${nl(a)}`,uit:`x = ${nl(b*c)} : ${nl(a)} = ${nl(x)}`}],
+    res:`x = ${nl(x)}`};
+}
+/* gelijke hoeken bij twee evenwijdige lijnen en een snijlijn */
+function hoekenBeeld(h,mark,vraag,toonVraag){
+  const P={_a1:[-6,2],_a2:[6,2],_b1:[-6,-2],_b2:[6,-2]},r=h*Math.PI/180,d=[Math.cos(r),Math.sin(r)],k=2/Math.sin(r);
+  P.S1=mul(d,k*.5);P.S2=mul(d,-k*.5);P.S1=[P.S1[0],2];P.S2=[P.S2[0],-2];const s1=add(P.S1,mul(d,2.6)),s2=sub(P.S2,mul(d,2.6));P._t1=s1;P._t2=s2;
+  // hoeken 1–4 bij S1 en 5–8 bij S2: 1 rechtsboven, 2 linksboven, 3 linksonder, 4 rechtsonder
+  const dir={1:['_a2','_t1'],2:['_t1','_a1'],3:['_a1','_t2'],4:['_t2','_a2'],5:['_b2','_t1'],6:['_t1','_b1'],7:['_b1','_t2'],8:['_t2','_b2']};
+  const boog=(n,t,k)=>{const [a,b]=dir[n],p=n<=4?'S1':'S2';return {p,a:a==='_t2'&&p==='S1'?'S2':a==='_t1'&&p==='S2'?'S1':a,b:b==='_t2'&&p==='S1'?'S2':b==='_t1'&&p==='S2'?'S1':b,t,k,r:30};};
+  const val=n=>n%2===1?h:180-h,bogen=[boog(mark,`${val(mark)}°`,'gegeven')];if(toonVraag)bogen.push(boog(vraag,toonVraag,'vraag'));
+  return figuur({...P},[['_a1','_a2',null,'ev'],['_b1','_b2',null,'ev'],['_t1','_t2']],{bogen,alt:'Twee evenwijdige lijnen en een snijlijn'});
+}
+function vHoeken(){
+  const h=rnd(35,75),mark=rnd(1,8),vraag=kies([1,2,3,4,5,6,7,8].filter(n=>n!==mark));
+  const zelfde=(mark+vraag)%2===0,hk=n=>n%2===1?h:180-h,w=hk(vraag),g=hk(mark);
+  const rel=(()=>{const a=Math.min(mark,vraag),b=Math.max(mark,vraag),zij=n=>n<=4?0:1;
+    if(!zelfde)return 'samen een gestrekte hoek van 180°';
+    if(zij(a)===zij(b))return 'overstaande hoeken';
+    if(b-a===4)return 'F-hoeken';
+    if((a===3&&b===5)||(a===4&&b===6))return 'Z-hoeken';
+    return 'een F-hoek en een overstaande hoek';})();
+  const nummer=n=>`hoek ${n<=4?'S1':'S2'}${(n-1)%4+1}`;
+  return {tag:'gelijke hoeken',ask:`Twee evenwijdige lijnen worden gesneden door een snijlijn. De gemarkeerde hoek is ${g}°.`,big:'Hoe groot is de hoek met het vraagteken?',cap:['Hoeken bij evenwijdige lijnen','Overstaande hoeken, F-hoeken en Z-hoeken zijn gelijk.'],
+    scene:fa=>hoekenBeeld(h,mark,vraag,fa>=1?`${w}°`:'?'),
+    steps:[{t:'Bereken de hoek',type:'getal',hint:'Is de gevraagde hoek even groot als de gegeven hoek, of vormen ze samen een gestrekte hoek (180°)?',velden:[{l:'hoek',a:w,e:'°'}],diag:[[180-w,'Kijk goed: is de hoek scherp of stomp?']],tip:zelfde?'Deze hoeken zijn gelijk.':`180° − ${g}°`,uit:`De hoek is ${w}°: ${rel}.`}],
+    res:`${w}° (${rel})`};
+}
+function vZandloper(){
+  const [SA,SB,AB]=zijden(),f=kies([1.5,2,2.5,0.5,0.75]),z=zandloper(SA,SB,AB,f),SC=SA*f,SD=SB*f,CD=AB*f;
+  const opties=[['SC',SC,'SA',SA],['SD',SD,'SB',SB],['CD',CD,'AB',AB]],gi=rnd(0,2),[gn,gw,on,ow]=opties[gi],ki=(gi+rnd(1,2))%3,[kn,kw,kon,kow]=opties[ki];
+  // gegeven: drie zijden van SAB en één zijde van SCD (de bekende, kn); gevraagd: gn
+  const lab={SA:nl(SA),SB:nl(SB),AB:nl(AB),SC:null,SD:null,CD:null};lab[kn]=nl(kw);lab[gn]='?';
+  const L=fa=>[['A','B',lab.AB],['C','D',fa>=3&&gn==='CD'?nl(r1(CD)):lab.CD],['A','S',lab.SA],['S','C',fa>=3&&gn==='SC'?nl(r1(SC)):lab.SC],['B','S',lab.SB],['S','D',fa>=3&&gn==='SD'?nl(r1(SD)):lab.SD]];
+  return {tag:'zandloper',ask:`AB is evenwijdig aan CD. SA = ${nl(SA)}, SB = ${nl(SB)}, AB = ${nl(AB)} en ${kn} = ${nl(kw)}.`,big:`Bereken ${gn}.`,cap:['Zandloperfiguur','Driehoek SAB en driehoek SCD zijn gelijkvormig.'],
+    scene:fa=>figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},L(fa),{vlakken:[['S','A','B','v1'],['S','C','D','v2']],bogen:fa>=1?[{p:'S',a:'A',b:'B',k:'gegeven'},{p:'S',a:'C',b:'D',k:'gegeven'}]:[],alt:'Zandloperfiguur'}),
+    steps:[{t:'Waarom gelijkvormig?',tussen:true,type:'keuze',hint:'Bij S liggen twee hoeken tegenover elkaar. En AB ∥ CD.',opts:hussel([{t:'overstaande hoeken bij S en Z-hoeken bij A en C',ok:true},{t:'F-hoeken bij A en C',f:'A en C liggen aan verschillende kanten van de snijlijn: dat zijn Z-hoeken.'},{t:'alle zijden zijn even lang',f:'Gelijkvormig betekent: gelijke hoeken, niet gelijke zijden.'}]),uit:'∠ASB = ∠CSD (overstaand) en ∠A = ∠C (Z-hoeken): de driehoeken zijn gelijkvormig.'},
+      {t:'Welke zijden horen bij elkaar?',tussen:true,type:'keuze',hint:'SA ligt in het verlengde van SC, SB in dat van SD.',opts:hussel([{t:`${on} hoort bij ${gn}`,ok:true},...opties.filter((o,i)=>i!==gi).map(o=>({t:`${o[2]} hoort bij ${gn}`,f:`${o[2]} hoort bij ${o[0]}.`}))]),uit:`${on} ↔ ${gn} en ${kon} ↔ ${kn}`},
+      {t:`Bereken ${gn}`,type:'getal',hint:`Verhoudingstabel: ${kon} : ${kn} = ${on} : ${gn}. Of: factor = ${kn} : ${kon}.`,velden:[{l:gn,a:gw,tol:T}],diag:[[ow/f,'Je hebt door de factor gedeeld in plaats van vermenigvuldigd.',T],[ow+kw-kow,'Gelijkvormig is keer, niet plus.',T]].filter(d=>Math.abs(d[0]-gw)>T),
+        tip:`factor = ${nl(kw)} : ${nl(kow)} = ${nl(f)}`,uit:`${gn} = ${nl(f)} × ${nl(ow)} = ${nl(gw)}`}],
+    res:`${gn} = ${nl(gw)}`};
+}
+function vSnavel(xStellen=false){
+  const [AB,AC,BC]=zijden(),f=kies([0.25,0.4,0.5,0.6,0.75,1/3,2/3]),s=snavel(AB,AC,BC,f),AD=AB*f,DE=BC*f,DB=AB-AD;
+  if(xStellen){ // AD = x, DB gegeven, DE en BC gegeven
+    const x=AD,L=fa=>[['A','D',fa>=2?nl(r1(x)):'x'],['D','B',nl(r2(DB))],['B','C',nl(BC)],['D','E',nl(r2(DE))],['A','E',null],['E','C',null]];
+    return {tag:'x stellen',ask:`DE is evenwijdig aan BC. DB = ${nl(r2(DB))}, DE = ${nl(r2(DE))} en BC = ${nl(BC)}.`,big:'Bereken AD.',cap:['x stellen','Noem AD = x. Dan is AB = x + DB.'],
+      scene:fa=>figuur(s,L(fa),{vlakken:[['A','B','C','v1'],['A','D','E','v2']],alt:'Snavelfiguur'}),
+      steps:[{t:'Stel de verhoudingstabel op',tussen:true,type:'keuze',hint:'Driehoek ADE hoort bij driehoek ABC: AD ↔ AB en DE ↔ BC.',opts:hussel([{t:`x : (x + ${nl(r2(DB))}) = ${nl(r2(DE))} : ${nl(BC)}`,ok:true},{t:`x : ${nl(r2(DB))} = ${nl(r2(DE))} : ${nl(BC)}`,f:'AD hoort bij AB, en AB is x + DB, niet DB.'}]),uit:`x : (x + ${nl(r2(DB))}) = ${nl(r2(DE))} : ${nl(BC)}`},
+        {t:'Los op',type:'getal',hint:`Kruislings: ${nl(BC)} · x = ${nl(r2(DE))} · (x + ${nl(r2(DB))}). Breng de x'en naar één kant.`,velden:[{l:'AD = x =',a:x,tol:T}],diag:[[DB*DE/BC,'AD hoort bij AB = x + DB, niet bij DB.',T]].filter(d=>Math.abs(d[0]-x)>T),
+          tip:`${nl(BC)}x − ${nl(r2(DE))}x = ${nl(r2(DE*DB))}`,uit:`${nl(r2(BC-DE))}x = ${nl(r2(DE*DB))}, dus x ≈ ${nl(r1(x))}`}],
+      res:`AD ≈ ${nl(r1(x))}`};}
+  const zoekDE=Math.random()<.5,L=fa=>[['A','D',nl(r2(AD))],['D','B',null],['A','B',null],['B','C',zoekDE?nl(BC):(fa>=2?nl(r1(BC)):'?')],['D','E',zoekDE?(fa>=2?nl(r1(DE)):'?'):nl(r2(DE))],['A','E',null],['E','C',null]];
+  const doel=zoekDE?DE:BC;
+  return {tag:'snavel',ask:`DE is evenwijdig aan BC. AD = ${nl(r2(AD))}, AB = ${nl(AB)} en ${zoekDE?`BC = ${nl(BC)}`:`DE = ${nl(r2(DE))}`}.`,big:`Bereken ${zoekDE?'DE':'BC'}.`,cap:['Snavelfiguur','Driehoek ADE en driehoek ABC zijn gelijkvormig (F-hoeken).'],
+    scene:fa=>figuur(s,L(fa).concat([['A','B',null]]),{vlakken:[['A','B','C','v1'],['A','D','E','v2']],bogen:fa>=1?[{p:'D',a:'A',b:'E',k:'gegeven'},{p:'B',a:'A',b:'C',k:'gegeven'}]:[],alt:'Snavelfiguur'}),
+    steps:[{t:'Welke zijden horen bij elkaar?',tussen:true,type:'keuze',hint:'De kleine driehoek ADE zit in de grote driehoek ABC.',opts:hussel([{t:'AD ↔ AB en DE ↔ BC',ok:true},{t:'AD ↔ DB en DE ↔ BC',f:'DB is geen zijde van driehoek ABC. AD hoort bij de hele zijde AB.'}]),uit:'AD ↔ AB en DE ↔ BC'},
+      {t:`Bereken ${zoekDE?'DE':'BC'}`,type:'getal',hint:`factor = AD : AB of AB : AD`,velden:[{l:zoekDE?'DE':'BC',a:doel,tol:T}],diag:[[zoekDE?BC*DB/AB:DE*AB/DB,'Gebruik AB, niet DB.',T],[zoekDE?BC/f:DE*f,'Vergroten of verkleinen? Kijk of de gevraagde zijde in de kleine of de grote driehoek ligt.',T]].filter(d=>Math.abs(d[0]-doel)>T),
+        tip:zoekDE?`${nl(BC)} × ${nl(r2(AD))} : ${nl(AB)}`:`${nl(r2(DE))} × ${nl(AB)} : ${nl(r2(AD))}`,uit:`${zoekDE?'DE':'BC'} ≈ ${nl(r1(doel))}`}],
+    res:`${zoekDE?'DE':'BC'} ≈ ${nl(r1(doel))}`};
+}
+function piramide(a,f,lab){
+  // vierkante piramide T.ABCD in schuine projectie; doorsnede PQRS op fractie f van T af
+  const k=.45,P3=(x,y,z)=>[x+y*k*.7,z+y*k*.7],h=a*1.1,B3=[[0,0,0],[a,0,0],[a,a,0],[0,a,0]],T3=[a/2,a/2,h];
+  const pt3=(p,q)=>p.map((v,i)=>v+(q[i]-v)*f),pts={A:P3(...B3[0]),B:P3(...B3[1]),C:P3(...B3[2]),D:P3(...B3[3]),T:P3(...T3)};
+  ['P','Q','R','S'].forEach((n,i)=>pts[n]=P3(...pt3(T3,B3[i])));
+  const L=[['A','B',lab.AB],['B','C'],['C','D',null,'verborgen'],['D','A',null,'verborgen'],['T','A',lab.TA],['T','B'],['T','C'],['T','D',null,'verborgen'],['P','Q',lab.PQ,'ev'],['Q','R',null,'ev'],['R','S',null,'ev verborgen'],['S','P',null,'ev verborgen']];
+  if(lab.TP)L.push(['T','P',lab.TP,'deel']);
+  return figuur(pts,L,{vlakken:[['T','A','B','v1'],['T','P','Q','v2']],alt:'Piramide T.ABCD met doorsnede PQRS evenwijdig aan het grondvlak'});
+}
+function vRuimte(){
+  const a=kies([4,6,8,10,12]),TA=rnd(6,15),f=kies([.25,.4,.5,.6,.75,1/3,2/3]),TP=r2(TA*f),PQ=a*f;
+  return {tag:'in de ruimte',ask:`Piramide T.ABCD heeft een vierkant grondvlak met AB = ${a}. TA = ${TA}. Het vlak PQRS is evenwijdig aan het grondvlak, met TP = ${nl(TP)}.`,big:'Bereken PQ.',cap:['Gelijkvormigheid in de ruimte','Zoek in een zijvlak een snavelfiguur: driehoek TPQ en driehoek TAB.'],
+    scene:fa=>piramide(a,f,{AB:String(a),TA:String(TA),TP:nl(TP),PQ:fa>=2?nl(r1(PQ)):'?'}),
+    steps:[{t:'Welke driehoeken zijn gelijkvormig?',tussen:true,type:'keuze',hint:'PQ ligt in het zijvlak TAB en is evenwijdig aan AB.',opts:hussel([{t:'driehoek TPQ en driehoek TAB',ok:true},{t:'driehoek TPQ en driehoek ABC',f:'ABC ligt in het grondvlak. Kijk in het zijvlak TAB.'},{t:'vierkant PQRS en driehoek TAB',f:'Een vierkant en een driehoek zijn niet gelijkvormig.'}]),uit:'Driehoek TPQ ~ driehoek TAB (snavel in het zijvlak).'},
+      {t:'Bereken PQ',type:'getal',hint:`TP : TA = PQ : AB`,velden:[{l:'PQ',a:PQ,tol:T}],diag:[[a*(TA-TP)/TA,'Gebruik TP, niet PA: TP hoort bij TA.',T],[a*TA/TP,'Omgekeerd: PQ is kleiner dan AB.',T]].filter(d=>Math.abs(d[0]-PQ)>T),tip:`${a} × ${nl(TP)} : ${TA}`,uit:`PQ = ${a} × ${nl(TP)} : ${TA} ≈ ${nl(r1(PQ))}`}],
+    res:`PQ ≈ ${nl(r1(PQ))}`};
+}
+function vBewijs(){
+  const zand=Math.random()<.5;
+  const st=zand?[
+    ['∠ASB = ∠CSD',[['overstaande hoeken',1],['F-hoeken',0],['Z-hoeken',0]]],
+    ['∠BAS = ∠DCS',[['Z-hoeken, want AB ∥ CD',1],['F-hoeken, want AB ∥ CD',0],['overstaande hoeken',0]]],
+    ['dus △SAB ~ △SCD',[['twee paar gelijke hoeken (hh)',1],['alle zijden zijn gelijk',0],['de driehoeken zijn even groot',0]]]]
+   :[
+    ['∠DAE = ∠BAC',[['gemeenschappelijke hoek',1],['overstaande hoeken',0],['Z-hoeken',0]]],
+    ['∠ADE = ∠ABC',[['F-hoeken, want DE ∥ BC',1],['Z-hoeken, want DE ∥ BC',0],['gemeenschappelijke hoek',0]]],
+    ['dus △ADE ~ △ABC',[['twee paar gelijke hoeken (hh)',1],['DE is half zo lang als BC',0],['de driehoeken hebben dezelfde oppervlakte',0]]]];
+  const fig=zand?(()=>{const z=zandloper(5,4,6,1.5);return figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B'],['C','D'],['A','S'],['S','C'],['B','S'],['S','D']],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloper met AB evenwijdig aan CD'});})()
+    :figuur(snavel(8,7,7,.5),[['A','B'],['A','C'],['B','C'],['D','E']],{vlakken:[['A','B','C','v1'],['A','D','E','v2']],alt:'Snavel met DE evenwijdig aan BC'});
+  return {tag:'bewijzen',ask:zand?'Gegeven: AB ∥ CD. Te bewijzen: △SAB ~ △SCD.':'Gegeven: DE ∥ BC. Te bewijzen: △ADE ~ △ABC.',big:'Geef bij elke stap de reden.',cap:['Bewijzen','Een bewijs is een rij stappen. Bij elke stap hoort een reden.'],
+    scene:()=>fig,
+    steps:st.map(([bewering,opts])=>({t:bewering,type:'keuze',hint:'Welke regel zegt dat dit waar is?',opts:hussel(opts.map(([t,ok])=>({t,ok:!!ok,f:'Dat is hier niet de reden. Kijk naar de figuur en naar wat gegeven is.'}))),uit:`${bewering} (${opts.find(o=>o[1])[0]})`})),
+    res:zand?'bewijs zandloper':'bewijs snavel'};
+}
+const svgBeeld=(binnen,alt,vb='0 0 600 300')=>({svg:binnen,vb,alt});
+const sT=(x,y,t,a='middle',w='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="currentColor" font-size="20"${w?` font-weight="${w}"`:''}>${t}</text>`;
+const sL=(x1,y1,x2,y2,d='',b=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${b}"${d?` stroke-dasharray="${d}"`:''}/>`;
+
+/* ---------- Schaal en vergroten (4 TL: 6Q–6V, 8G, 8H) ---------- */
+function vSchaal(){
+  const soort=kies(['kaart','terug','lijn','model']);
+  if(soort==='model'){
+    const n=kies([87,43.5,25,100,160]),m=kies([4.2,12.5,23,18.4,6.8]),echt=m*n/100;
+    return {tag:'schaalmodel',ask:`Een modeltrein is gemaakt op schaal 1 : ${nl(n)}. Een wagon van het model is ${nl(m)} cm lang.`,big:'Hoe lang is de echte wagon in meter? Rond af op één decimaal.',cap:['Schaalmodel',`1 : ${nl(n)} betekent: alles is in het echt ${nl(n)} keer zo groot.`],
+      scene:()=>svgBeeld(sL(60,200,540,200,'',6)+sT(300,160,`model ${nl(m)} cm`)+sT(300,250,`schaal 1 : ${nl(n)}`),'Schaalmodel'),
+      steps:[{t:'Echte lengte in cm',tussen:true,type:'getal',hint:`${nl(m)} × ${nl(n)}`,velden:[{l:'cm',a:m*n,tol:.51}],uit:`${nl(m)} × ${nl(n)} = ${nl(Math.round(m*n*10)/10)} cm`},
+        {t:'In meter',type:'getal',hint:'100 cm = 1 m: deel door 100.',velden:[{l:'m',a:Math.round(echt*10)/10,tol:.051}],diag:[[Math.round(m*n*10)/10,'Dat is in cm. Deel door 100.',.6]],uit:`≈ ${nl(Math.round(echt*10)/10)} m`}],
+      res:`${nl(m)} cm op 1 : ${nl(n)} ≈ ${nl(Math.round(echt*10)/10)} m`};
+  }
+  if(soort==='lijn'){
+    const cm=kies([2,4,5]),km=kies([1,2,5,10]),n=km*100000/cm,d=kies([3,6,7.5,9]);
+    const w=cm*80;
+    return {tag:'schaallijn',ask:`Onder een kaart staat een schaallijn: ${cm} cm op de kaart is ${km} km in het echt.`,big:`Wat is de schaal? En hoeveel km is ${nl(d)} cm op de kaart?`,cap:['Schaallijn','Reken eerst om naar dezelfde eenheid: 1 km = 100 000 cm.'],
+      scene:()=>svgBeeld(sL(80,150,80+w,150,'',6)+sL(80,135,80,165)+sL(80+w,135,80+w,165)+sT(80+w/2,120,`${km} km`)+sT(80+w/2,200,`${cm} cm op de kaart`),'Schaallijn'),
+      steps:[{t:'Schaal 1 : …',type:'getal',hint:`${km} km = ${nl(km*100000)} cm. Deel door ${cm}.`,velden:[{l:'1 :',a:n}],diag:[[km/cm,'Reken km eerst om naar cm.'],[km*1000/cm,'1 km is 100 000 cm, niet 1000.']],uit:`schaal 1 : ${nl(n)}`},
+        {t:`${nl(d)} cm op de kaart`,type:'getal',hint:`${cm} cm is ${km} km. Hoeveel is dan 1 cm, en ${nl(d)} cm?`,velden:[{l:'km',a:d*km/cm}],uit:`${nl(d)} cm is ${nl(d*km/cm)} km`}],
+      res:`1 : ${nl(n)}; ${nl(d)} cm = ${nl(d*km/cm)} km`};
+  }
+  const n=kies([25000,50000,100000,200000]),kaart=kies([2.4,3.5,4,6.2,8]),echtKm=kaart*n/100000;
+  if(soort==='kaart')return {tag:'schaal',ask:`Een wandelkaart heeft schaal 1 : ${nl(n)}. Op de kaart is een route ${nl(kaart)} cm.`,big:'Hoeveel km is de route in het echt?',cap:['Schaal',`1 cm op de kaart is ${nl(n)} cm in het echt.`],
+    scene:()=>svgBeeld(sL(80,150,80+kaart*55,150,'',6)+sT(80+kaart*27,120,`${nl(kaart)} cm`)+sT(300,230,`schaal 1 : ${nl(n)}`),'Kaartafstand'),
+    steps:[{t:'In het echt in cm',tussen:true,type:'getal',hint:`${nl(kaart)} × ${nl(n)}`,velden:[{l:'cm',a:kaart*n}],uit:`${nl(kaart*n)} cm`},
+      {t:'In km',type:'getal',hint:'1 km = 100 000 cm.',velden:[{l:'km',a:echtKm}],diag:[[kaart*n/1000,'1 km is 100 000 cm, niet 1000 cm.'],[kaart*n/100,'Dat is in meter. Deel nog door 1000.']],uit:`${nl(echtKm)} km`}],
+    res:`${nl(kaart)} cm op 1 : ${nl(n)} = ${nl(echtKm)} km`};
+  const echt=kies([1.5,3,4.5,6,12]),k=echt*100000/n;
+  return {tag:'schaal',ask:`Een fietsroute is ${nl(echt)} km lang. Je tekent hem op een kaart met schaal 1 : ${nl(n)}.`,big:'Hoeveel cm wordt de route op de kaart?',cap:['Schaal',`Deel de echte lengte (in cm) door ${nl(n)}.`],
+    scene:()=>svgBeeld(sT(300,140,`${nl(echt)} km`,'middle','700')+sT(300,200,`schaal 1 : ${nl(n)}`),'Schaal'),
+    steps:[{t:'Echte lengte in cm',tussen:true,type:'getal',hint:'1 km = 100 000 cm.',velden:[{l:'cm',a:echt*100000}],uit:`${nl(echt*100000)} cm`},
+      {t:'Op de kaart',type:'getal',hint:`Deel door ${nl(n)}.`,velden:[{l:'cm',a:k}],diag:[[echt*1000/n,'1 km is 100 000 cm, niet 1000 cm.']],uit:`${nl(k)} cm`}],
+    res:`${nl(echt)} km op 1 : ${nl(n)} = ${nl(k)} cm`};
+}
+function vVergroten(){
+  const k=kies([2,3,4,0.5,1.5]),dim=kies([2,2,3,3]),terug=Math.random()<.4,wat=dim===2?'oppervlakte':'inhoud',e=dim===2?'cm²':'cm³';
+  if(terug){const keer=k**dim;return {tag:`van ${wat} naar factor`,ask:`Een figuur wordt ${k<1?'verkleind':'vergroot'}. De ${wat} wordt ${nl(keer)} keer zo ${k<1?'groot (dus kleiner)':'groot'}.`,big:'Wat is de vergrotingsfactor?',cap:[`Van ${wat} naar factor`,`De ${wat} gaat keer factor${dim===2?'²':'³'}. Terug: neem de ${dim===2?'wortel':'derdemachtswortel'}.`],
+    scene:()=>svgBeeld(sT(300,150,`${wat} × ${nl(keer)}`,'middle','700'),'Vergroting'),
+    steps:[{t:'Factor',type:'getal',hint:dim===2?`Welk getal keer zichzelf is ${nl(keer)}? √${nl(keer)}`:`Welk getal drie keer met zichzelf is ${nl(keer)}? ∛${nl(keer)}`,velden:[{l:'factor',a:k}],diag:[[keer,'Dat is hoeveel keer de '+wat+' groter wordt, niet de factor.'],[keer/dim,'Niet delen: neem de wortel.']],uit:`factor ${nl(k)}`}],
+    res:`${wat} × ${nl(keer)} → factor ${nl(k)}`};}
+  const oud=kies(dim===2?[12,20,35,48]:[8,15,60,250]),nieuw=oud*k**dim;
+  return {tag:`${wat} bij vergroten`,ask:`Een ${dim===2?'tegel':'doos'} heeft een ${wat} van ${nl(oud)} ${e}. Hij wordt ${k<1?'verkleind':'vergroot'} met factor ${nl(k)}.`,big:`Bereken de nieuwe ${wat}.`,cap:[`${wat[0].toUpperCase()+wat.slice(1)} bij vergroten`,`Lengte × k, ${wat} × k${dim===2?'²':'³'}.`],
+    scene:()=>svgBeeld(`<rect x="70" y="${dim===2?140:150}" width="80" height="80" fill="none" stroke="currentColor" stroke-width="3"/><rect x="250" y="${230-80*Math.min(k,2.5)}" width="${80*Math.min(k,2.5)}" height="${80*Math.min(k,2.5)}" fill="none" stroke="currentColor" stroke-width="3"/>`+sT(110,265,'oud')+sT(250+40*Math.min(k,2.5),265,`× ${nl(k)}`),'Oud en vergroot'),
+    steps:[{t:`Hoeveel keer zo groot wordt de ${wat}?`,type:'keuze',hint:`Bij ${wat} vermenigvuldig je ${dim===2?'lengte en breedte':'lengte, breedte en hoogte'} allemaal met ${nl(k)}.`,opts:hussel([{t:`${nl(k)} keer`,f:`Dat geldt voor lengtes. Bij ${wat} vermenigvuldig je ${dim} keer.`},{t:`${nl(k**2)} keer`,ok:dim===2,f:dim===3?'Een inhoud heeft drie richtingen: factor³.':''},{t:`${nl(k**3)} keer`,ok:dim===3,f:dim===2?'Een oppervlakte heeft twee richtingen: factor².':''}])},
+      {t:`Nieuwe ${wat}`,type:'getal',hint:`${nl(oud)} × ${nl(k**dim)}`,velden:[{l:e,a:nieuw}],diag:[[oud*k,`Vergeet niet: ${wat} gaat keer factor${dim===2?'²':'³'}.`]],uit:`${nl(oud)} × ${nl(k**dim)} = ${nl(nieuw)} ${e}`}],
+    res:`${nl(oud)} ${e} × ${nl(k**dim)} = ${nl(nieuw)} ${e}`};
+}
+
+const LEVELS=[
+  {id:1,title:'Vergrotingsfactor',ex:'nieuw : oud',desc:'Bereken de factor en een ontbrekende zijde.',maak:vFactor},
+  {id:2,title:'Verhoudingstabel',ex:'kruislings vermenigvuldigen',desc:'Bereken x in een verhoudingstabel.',maak:vTabel},
+  {id:3,title:'Gelijke hoeken',ex:'overstaand · F · Z',desc:'Hoeken bij twee evenwijdige lijnen en een snijlijn.',maak:vHoeken},
+  {id:4,title:'Zandloper',ex:'AB ∥ CD, snijpunt S',desc:'Bereken een zijde in een zandloperfiguur.',maak:vZandloper},
+  {id:5,title:'Snavel',ex:'DE ∥ BC',desc:'Bereken een zijde in een snavelfiguur.',maak:()=>vSnavel(false)},
+  {id:11,title:'Schaal en schaallijn',ex:'1 : 50 000 · 1 km = 100 000 cm',desc:'Reken met schaal, schaallijn en schaalmodel.',maak:vSchaal},
+  {id:12,title:'Oppervlakte en inhoud vergroten',ex:'oppervlakte × k² · inhoud × k³',desc:'Wat gebeurt er met oppervlakte en inhoud als je vergroot?',maak:vVergroten},
+  {id:6,niv:['havo', 'vwo'],title:'x stellen',ex:'AD = x, AB = x + DB',desc:'Noem een onbekende lengte x en los op.',maak:()=>vSnavel(true)},
+  {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'snavel in een zijvlak',desc:'Bereken een lengte in een piramide met een doorsnede.',maak:vRuimte},
+  {id:9,niv:['vwo'],title:'Bewijzen (plus)',ex:'stap + reden',desc:'Geef bij elke stap van een bewijs de reden.',maak:vBewijs},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true),vRuimte,vSchaal,vVergroten])()},
+  {id:10,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Vergroten, verhoudingstabel, hoeken, zandloper en snavel door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),vSchaal,vVergroten])()},
+];
+const startBeeld=()=>{const z=zandloper(5,4,6,1.5);return figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B','6'],['C','D','9'],['A','S','5'],['S','C','7,5'],['B','S','4'],['S','D','6']],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloperfiguur'});};
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({modus:'snavel',f:.5,ab:7,ac:6,bc:8},lees('vrij',{}));
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Kies een figuur en verander de factor. De twee driehoeken blijven gelijkvormig: de hoeken blijven gelijk, de zijden worden allemaal met dezelfde factor vermenigvuldigd.</p>','Verander de factor en de zijden, en kijk in de verhoudingstabel.')}
+    <div class="pick"><h3>Kies de figuur</h3><span class="seg" role="group" aria-label="Figuur">${[['snavel','Snavel'],['zandloper','Zandloper']].map(([k,t])=>`<button type="button" data-modus="${k}" aria-pressed="${V.modus===k}">${t}</button>`).join('')}</span></div>
+    ${schuif('f','factor',.1,V.modus==='snavel'?.9:3,.1,V.f)+schuif('ab','AB',3,10,1,V.ab)+schuif('ac',V.modus==='snavel'?'AC':'SB',3,10,1,V.ac)+schuif('bc',V.modus==='snavel'?'BC':'SA',3,10,1,V.bc)}
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('[data-modus]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.modus;if(V.modus==='snavel')V.f=Math.min(V.f,.9);renderVrij();$(`[data-modus="${V.modus}"]`).focus();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(...c)=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`,[a,b,c]=[V.ab,V.ac,V.bc];
+  if(a+b<=c||a+c<=b||b+c<=a){toon({svg:tk(VB/2,VH/2,'Met deze zijden kun je geen driehoek maken.','gv-maat'),alt:'Geen driehoek'});$('#vtab').innerHTML='';caption('Geen driehoek','Maak een zijde korter of langer.');return;}
+  const f=V.f;
+  if(V.modus==='snavel'){const s=snavel(a,b,c,f);
+    toon(figuur(s,[['A','B',nl(a)],['A','C',nl(b)],['B','C',nl(c)],['D','E',nl(r2(c*f))]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']],alt:'Snavelfiguur'}));
+    $('#vtab').innerHTML=rw('<b>ADE</b>',nl(r2(a*f)),nl(r2(b*f)),nl(r2(c*f)))+rw('<b>ABC</b>',nl(a),nl(b),nl(c))+rw('factor',nl(f),nl(f),nl(f));
+    caption('Snavelfiguur',`AD : AB = DE : BC = ${nl(f)}`);return;}
+  const z=zandloper(c,b,a,f);
+  toon(figuur({A:z.A,B:z.B,S:z.S,C:z.C,D:z.D},[['A','B',nl(a)],['C','D',nl(r2(a*f))],['A','S',nl(c)],['S','C',nl(r2(c*f))],['B','S',nl(b)],['S','D',nl(r2(b*f))]],{vlakken:[['S','A','B','v1'],['S','C','D','v2']],alt:'Zandloperfiguur'}));
+  $('#vtab').innerHTML=rw('<b>SAB</b>','SA '+nl(c),'SB '+nl(b),'AB '+nl(a))+rw('<b>SCD</b>','SC '+nl(r2(c*f)),'SD '+nl(r2(b*f)),'CD '+nl(r2(a*f)))+rw('factor',nl(f),nl(f),nl(f));
+  caption('Zandloperfiguur',`SC : SA = SD : SB = CD : AB = ${nl(f)}`);
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Gelijkvormig',s:[
+    {t:'Vergroten',p:'Twee figuren zijn <b>gelijkvormig</b> als de ene een vergroting of verkleining is van de andere. De hoeken blijven gelijk. Alle zijden worden met hetzelfde getal vermenigvuldigd: de <b>vergrotingsfactor</b>.',sc:()=>{const p=uitZijden(4,3,5);return figuur({A:p[0],B:p[1],C:p[2],P:add(mul(p[0],2),[6,0]),Q:add(mul(p[1],2),[6,0]),R:add(mul(p[2],2),[6,0])},[['A','B','4'],['A','C','3'],['B','C','5'],['P','Q','8'],['P','R','6'],['Q','R','10']],{vlakken:[['A','B','C','v1'],['P','Q','R','v2']]});}},
+    {t:'Factor uitrekenen',p:'PQ = 8 hoort bij AB = 4. De factor is 8 : 4 = <b>2</b>. Dan is QR = 2 × 5 = 10.',sc:()=>tabelBeeld(['4','5'],['8','10'],'× 2','')}]},
+  {n:'Verhoudingstabel',s:[
+    {t:'Kruislings',p:'In een verhoudingstabel zijn de <b>kruisproducten gelijk</b>. 4 | 6 boven, 10 | x onder: 4 · x = 6 · 10 = 60, dus x = <b>15</b>.',sc:()=>tabelBeeld(['4','6'],['10','x'],'Verhoudingstabel','4 · x = 6 · 10')}]},
+  {n:'Gelijke hoeken',s:[
+    {t:'Overstaande hoeken',p:'Twee lijnen snijden elkaar. Hoeken die tegenover elkaar liggen, heten <b>overstaande hoeken</b>. Die zijn gelijk.',sc:()=>hoekenBeeld(60,1,3,'60°')},
+    {t:'F-hoeken',p:'Bij twee <b>evenwijdige</b> lijnen en een snijlijn zitten op dezelfde plek bij beide snijpunten gelijke hoeken. Teken je ze, dan zie je een F.',sc:()=>hoekenBeeld(60,1,5,'60°')},
+    {t:'Z-hoeken',p:'Hoeken aan verschillende kanten van de snijlijn, tussen de evenwijdige lijnen, zijn ook gelijk: <b>Z-hoeken</b>. Naast elkaar op één lijn vormen twee hoeken samen 180°.',sc:()=>hoekenBeeld(60,3,5,'60°')}]},
+  {n:'Zandloper',s:[
+    {t:'De figuur',p:'AB ∥ CD en de lijnen AC en BD snijden elkaar in S. Bij S zijn de hoeken overstaand, bij A en C zijn het Z-hoeken. Driehoek SAB en driehoek SCD zijn dus <b>gelijkvormig</b>.',sc:()=>startBeeld()},
+    {t:'Rekenen',p:'SA = 5 hoort bij SC = 7,5. De factor is 7,5 : 5 = 1,5. Dan CD = 1,5 × AB = 1,5 × 6 = <b>9</b>.',sc:()=>startBeeld()}]},
+  {n:'Snavel',s:[
+    {t:'De figuur',p:'In driehoek ABC is DE ∥ BC. Bij D en B zijn het F-hoeken. Driehoek ADE en driehoek ABC zijn gelijkvormig. Let op: <b>AD hoort bij AB</b>, niet bij DB.',sc:()=>{const s=snavel(8,6,7,.5);return figuur(s,[['A','B','8'],['A','D','4'],['B','C','7'],['D','E','?'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}},
+    {t:'x stellen',p:'Is AD onbekend en DB = 4, noem AD = x. Dan AB = x + 4. Met DE = 3 en BC = 7: x : (x + 4) = 3 : 7, dus 7x = 3x + 12 en <b>x = 3</b>.',sc:()=>{const s=snavel(7,6,7,3/7);return figuur(s,[['A','D','x'],['D','B','4'],['B','C','7'],['D','E','3'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}}]},
+];
+const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheidslab',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
+  leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a> en het <a href="goniometrielab.html">Goniometrielab</a>.',
+  uitlegInfo:['Wat is gelijkvormig?','Twee figuren zijn gelijkvormig als ze dezelfde vorm hebben: de hoeken zijn gelijk en de zijden hebben dezelfde verhouding. De grootte mag verschillen.'],
+  doelen:['Je kunt de vergrotingsfactor berekenen en gebruiken.','Je kunt kruislings vermenigvuldigen in een verhoudingstabel.','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.','Je kunt zijden berekenen in een zandloperfiguur.','Je kunt zijden berekenen in een snavelfiguur.','Je kunt een lengte berekenen door x te stellen.','Je kunt gelijkvormigheid gebruiken in een ruimtefiguur.','Je kunt bij een bewijs met gelijkvormigheid de redenen geven (plusstof).'],
+  opRij:`<table><thead><tr><th>Figuur</th><th>Waarom gelijkvormig</th><th>Let op</th></tr></thead><tbody>
+    <tr><td>zandloper</td><td>overstaande hoeken + Z-hoeken</td><td>SA hoort bij SC</td></tr>
+    <tr><td>snavel</td><td>gemeenschappelijke hoek + F-hoeken</td><td>AD hoort bij AB (niet bij DB)</td></tr></tbody></table>
+    <p class="hand">factor = nieuwe zijde : bijbehorende oude zijde · in een verhoudingstabel zijn de kruisproducten gelijk.</p>`};
+start();
+</script>
+</body>
+</html>

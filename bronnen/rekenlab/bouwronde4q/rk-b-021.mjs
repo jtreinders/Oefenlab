@@ -35,7 +35,7 @@ export function make(tier, variant, random) {
   let prompt;
   let explanation;
   let nextCount = null;
-  const signals = [makeBars ? 'construeren' : 'aflezen'];
+  const signals = [makeBars ? (tier >= 3 ? 'construeren' : 'aanvullen') : 'aflezen'];
   const [a, b, c] = labels;
   const rounding = 'Volg de bovenkant van de staaf naar de getallen op de verticale as.';
   const hints = makeBars ? [

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groeilab</title>
+<meta name="description" content="Werk met groeifactoren en procenten, stel formules voor exponentiële groei op, reken met andere tijdseenheden en herken lineaire en exponentiële groei in een tabel.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/groeilab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Groeilab <small>lineaire en exponentiële groei</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=groeilab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De grafiek">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="De grafiek" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij exponentiële groei in de onderbouw (havo/vwo leerjaar 3): groeifactor en procentuele verandering, de formule N = b · g<sup>t</sup>, groeifactoren bij andere tijdseenheden en het verschil tussen lineaire en exponentiële groei in een tabel. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>Afronden: groeifactoren op 3 of 4 decimalen zoals in de vraag staat, bedragen op 2 decimalen. Het lab rekent een antwoord goed als het binnen de afronding van de vraag ligt. Procentuele veranderingen oefenen leerlingen ook in het <a href="procentenlab/index.html">Procentenlab</a>.</p>
+    <p>Periodieke verbanden en machtsfuncties volgen in een apart lab. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+<p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='groeilab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Groeilab ---------- */
+/* Groeilab: groeifactor, exponentiële groei, andere tijdseenheden, lineair of exponentieel. */
+const G=OefenGrafiek,grafiek=G.grafiek;
+const nlx=(x,d)=>nl(Math.round(x*10**d)/10**d);
+// Venster voor groei: t van 0 tot tmax, N van 0 tot boven het maximum.
+function gv(tmax,vals){const mx=Math.max(...vals,1),st=G.stapVoor(mx*1.15);return {x0:0,x1:tmax,y0:0,y1:Math.ceil(mx*1.15/st)*st,xnaam:'t',ynaam:'N'};}
+const CONTEXT=[
+  {zin:(b,p)=>`Je zet € ${b} op een spaarrekening met ${p}% rente per jaar.`,e:'euro',per:'jaar',b:[500,5000],p:[1,6],afn:false},
+  {zin:(b,p)=>`Een stad heeft ${b} inwoners. Het aantal groeit met ${p}% per jaar.`,e:'inwoners',per:'jaar',b:[20000,90000],p:[1,4],afn:false},
+  {zin:(b,p)=>`Een auto kost nieuw € ${b}. De waarde daalt met ${p}% per jaar.`,e:'euro',per:'jaar',b:[12000,40000],p:[10,25],afn:true},
+  {zin:(b,p)=>`Er zijn ${b} bacteriën. Het aantal groeit met ${p}% per uur.`,e:'bacteriën',per:'uur',b:[100,800],p:[10,40],afn:false},
+  {zin:(b,p)=>`Iemand krijgt ${b} mg medicijn. Elk uur verdwijnt ${p}% uit het bloed.`,e:'mg',per:'uur',b:[200,600],p:[8,20],afn:true}];
+
+/* ---------- Oefenen ---------- */
+function vFactor(){
+  const toename=Math.random()<.55,p=kies([2,3,4,5,8,12,15,20,25,30,35,2.5,1.5,0.5]),g=toename?1+p/100:1-p/100,heen=Math.random()<.55;
+  const v={x0:0,x1:4,y0:0,y1:Math.ceil(100*Math.max(g,1)**4/20)*20+20,xnaam:'t',ynaam:'N'};
+  const sc=fa=>grafiek({v,f:fa>=1||!heen?[{f:t=>100*g**t}]:[],punten:[{x:0,y:100,t:'100'},...(fa>=1?[{x:1,y:100*g,t:nlx(100*g,1)}]:[])]});
+  if(heen)return {tag:'groeifactor',ask:`Iets ${toename?'neemt toe':'neemt af'} met ${nl(p)}% per periode.`,big:'Wat is de groeifactor?',cap:['Groeifactor','100% + of − het percentage, gedeeld door 100.'],scene:sc,
+    steps:[{t:'Groeifactor',type:'getal',hint:`${toename?'Toename':'Afname'}: 100% ${toename?'+':'−'} ${nl(p)}% = ${nl(100+(toename?p:-p))}%. Deel door 100.`,velden:[{l:'groeifactor',a:g,tol:.00051}],
+      diag:[[toename?1-p/100:1+p/100,`Bij ${toename?'toename':'afname'} is de groeifactor ${toename?'groter':'kleiner'} dan 1.`],[p/100,'Dat is alleen het percentage. Tel het op bij 1 of trek het af van 1.'],[1+p/10,'Deel het percentage door 100, niet door 10.']],
+      tip:`1 ${toename?'+':'−'} ${nl(p/100)}`,uit:`groeifactor = ${nl(g)}`}],res:`${toename?'+':'−'}${nl(p)}% → g = ${nl(g)}`};
+  return {tag:'procent bij een groeifactor',ask:`De groeifactor is ${nl(g)}.`,big:'Hoeveel procent verandert het per periode?',cap:['Van groeifactor naar procent','Groeifactor groter dan 1: toename. Kleiner dan 1: afname.'],scene:sc,
+    steps:[{t:'Toename of afname?',tussen:true,type:'keuze',hint:'Vergelijk de groeifactor met 1.',opts:[{t:'toename',ok:toename,f:`${nl(g)} is kleiner dan 1: het wordt minder.`},{t:'afname',ok:!toename,f:`${nl(g)} is groter dan 1: het wordt meer.`}],uit:toename?'toename':'afname'},
+      {t:'Hoeveel procent?',type:'getal',hint:`${nl(g)} is ${nl(g*100)}%. Vergelijk met 100%.`,velden:[{l:toename?'toename':'afname',a:p,tol:.051,e:'%'}],diag:[[g*100,'Dat is het nieuwe percentage. Hoeveel is het verschil met 100%?',.051],[100-g*100,'',.051]].filter(d=>d[1]&&Math.abs(d[0]-p)>.06),tip:`|${nl(g*100)} − 100|`,uit:`${nl(g*100)}% − 100% = ${toename?'+':'−'}${nl(p)}%`}],
+    res:`g = ${nl(g)} → ${toename?'+':'−'}${nl(p)}%`};
+}
+function vFormule(){
+  const c=kies(CONTEXT),b=Math.round(rnd(c.b[0],c.b[1])/100)*100||c.b[0],p=rnd(c.p[0],c.p[1]),g=c.afn?1-p/100:1+p/100,t=rnd(3,12),N=b*g**t,afr=c.e==='euro'?2:0;
+  const v=gv(t+2,[b,b*g**(t+2)]),F=`N = ${nl(b)} · ${nl(g)}^t`;
+  return {tag:'formule opstellen',ask:c.zin(nl(b),p),big:`Stel de formule op en bereken N na ${t} ${c.per==='jaar'?'jaar':'uur'}.`,cap:['N = b · g^t','b is de beginwaarde, g de groeifactor, t de tijd.'],
+    scene:fa=>grafiek({v,f:fa>=1?[{f:x=>b*g**x}]:[],punten:[{x:0,y:b,t:`b = ${nl(b)}`},...(fa>=2?[{x:t,y:N,t:`t = ${t}: ${nlx(N,afr)}`}]:[])],titel:fa>=1?F:'',alt:'Exponentiële groei'}),
+    steps:[{t:'Beginwaarde en groeifactor',type:'getal',hint:`De beginwaarde is de hoeveelheid bij t = 0. De groeifactor is 1 ${c.afn?'−':'+'} ${nl(p/100)}.`,velden:[{l:'b',a:b},{l:'g',a:g,tol:.00051}],
+        diagFn:w=>Math.abs(w[1]-(c.afn?1+p/100:1-p/100))<1e-6?`Bij ${c.afn?'afname':'toename'} is de groeifactor ${c.afn?'kleiner':'groter'} dan 1.`:Math.abs(w[1]-p)<1e-6||Math.abs(w[1]-p/100)<1e-6?'Dat is het percentage, niet de groeifactor.':null,tip:`g = 1 ${c.afn?'−':'+'} ${nl(p/100)}`,uit:F},
+      {t:`Bereken N bij t = ${t}`,type:'getal',hint:`Vul t = ${t} in: ${nl(b)} · ${nl(g)}^${t}.`,velden:[{l:'N',a:N,tol:afr?.0051:.51,e:c.e,toon:nlx(N,afr)}],
+        diag:[[b*g*t,'Je hebt keer t gedaan. Bij exponentiële groei is het tot de macht t.',.51],[b+b*(g-1)*t,'Dat is lineaire groei. Hier groeit het percentage over het nieuwe bedrag.',.51],[(b*g)**t,`Alleen ${nl(g)} gaat tot de macht ${t}, niet ${nl(b)}.`,.51]],
+        tip:`${nl(b)} × ${nl(g)} ^ ${t}`,uit:`N = ${nl(b)} · ${nl(g)}^${t} ≈ ${nlx(N,afr)} ${c.e}`}],
+    res:`${F}; N(${t}) ≈ ${nlx(N,afr)}`};
+}
+const EENHEDEN=[{van:'jaar',naar:'10 jaar',k:10},{van:'dag',naar:'week',k:7},{van:'maand',naar:'jaar',k:12},{van:'week',naar:'dag',k:1/7},{van:'jaar',naar:'maand',k:1/12},{van:'uur',naar:'dag',k:24}];
+function vEenheid(){
+  const e=kies(EENHEDEN),groot=e.k>1;let p=groot?kies([1,1.5,2,3,4,5]):kies([5,10,20,40,50,60]);if(e.naar==='dag'&&e.van==='uur')p=kies([1,2,3]);
+  const afn=Math.random()<.3&&groot,g=afn?1-p/100:1+p/100,gn=g**e.k,dec=groot?3:4,pn=(gn-1)*100;
+  return {tag:'andere tijdseenheid',ask:`De groeifactor per ${e.van} is ${nl(g)}.`,big:`Bereken de groeifactor per ${e.naar} (${dec} decimalen) en het percentage per ${e.naar}.`,cap:['Andere tijdseenheid',groot?`Een ${e.naar} is ${e.k} keer een ${e.van}: doe g^${e.k}.`:`Een ${e.naar} is 1/${Math.round(1/e.k)} ${e.van}: doe g^(1/${Math.round(1/e.k)}).`],
+    scene:fa=>{const tm=groot?e.k:1,v=gv(tm,[100,100*g**tm]);return grafiek({v:{...v,xnaam:`t (${e.van})`},f:[{f:t=>100*g**t}],punten:[{x:0,y:100,t:'100'},...(fa>=1?[{x:tm,y:100*g**tm,t:nlx(100*g**tm,1)}]:[])]});},
+    steps:[{t:`Groeifactor per ${e.naar}`,type:'getal',hint:groot?`Je vermenigvuldigt ${e.k} keer met ${nl(g)}: ${nl(g)}^${e.k}.`:`Neem de ${Math.round(1/e.k)}e-machtswortel: ${nl(g)}^(1/${Math.round(1/e.k)}).`,velden:[{l:`g per ${e.naar}`,a:gn,tol:0.6*10**-dec,toon:nlx(gn,dec)}],
+        diag:[[g*e.k,`Je hebt ${nl(g)} keer ${groot?e.k:'1/'+Math.round(1/e.k)} gedaan. Het moet tot de macht.`,.0006],[1+(g-1)*e.k,'Je hebt het percentage vermenigvuldigd. Bij groei werk je met machten.',.0006]],
+        tip:groot?`${nl(g)} ^ ${e.k}`:`${nl(g)} ^ (1 ÷ ${Math.round(1/e.k)})`,uit:`g per ${e.naar} = ${nl(g)}^${groot?e.k:`(1/${Math.round(1/e.k)})`} ≈ ${nlx(gn,dec)}`},
+      {t:'Percentage',type:'getal',hint:'Groeifactor − 1, keer 100.',velden:[{l:pn>=0?'toename':'afname',a:Math.abs(pn),tol:.06,e:'%',toon:nlx(Math.abs(pn),1)}],tip:`(${nlx(gn,dec)} − 1) × 100`,uit:`${pn>=0?'+':'−'}${nlx(Math.abs(pn),1)}% per ${e.naar}`}],
+    res:`per ${e.naar}: g ≈ ${nlx(gn,dec)}`};
+}
+function vTabel(){
+  const exp=Math.random()<.55,b=rnd(2,20)*10,ts=[0,1,2,3,4];let vals,g,a;
+  if(exp){g=kies([1.5,2,0.5,1.2,0.8,3]);vals=ts.map(t=>Math.round(b*g**t*100)/100);}else{a=kies([-1,1])*rnd(2,9)*5;vals=ts.map(t=>b+a*t);}
+  const v=gv(5,vals.map(Math.abs)),f=exp?t=>b*g**t:t=>b+a*t,tabel=ts.map((t,i)=>`t = ${t}: ${nl(vals[i])}`).join(' · ');
+  const verschil=vals[1]-vals[0],quot=vals[1]/vals[0];
+  return {tag:'lineair of exponentieel',ask:`Tabel: ${tabel}.`,big:'Is de groei lineair of exponentieel? Stel de formule op.',cap:['Tabel onderzoeken','Lineair: steeds hetzelfde erbij. Exponentieel: steeds met hetzelfde getal vermenigvuldigen.'],
+    scene:fa=>grafiek({v,f:fa>=2?[{f}]:[],punten:ts.map((t,i)=>({x:t,y:vals[i],t:nl(vals[i])})),alt:'Punten uit de tabel'}),
+    steps:[{t:'Lineair of exponentieel?',type:'keuze',hint:`Bereken de verschillen (${nl(vals[1])} − ${nl(vals[0])}, …) en de quotiënten (${nl(vals[1])} : ${nl(vals[0])}, …). Wat is steeds gelijk?`,
+        opts:[{t:'lineair: de verschillen zijn gelijk',ok:!exp,f:`De verschillen zijn niet gelijk: ${nl(verschil)} en ${nl(vals[2]-vals[1])}. Kijk naar de quotiënten.`},{t:'exponentieel: de quotiënten zijn gelijk',ok:exp,f:`De quotiënten zijn niet gelijk, de verschillen wel (steeds ${nl(verschil)}).`}],uit:exp?`Steeds × ${nl(g)}: exponentieel.`:`Steeds ${verschil>0?'+':'−'} ${nl(Math.abs(verschil))}: lineair.`},
+      {t:'Stel de formule op',type:'getal',hint:exp?'N = b · g^t. b is de waarde bij t = 0, g het quotiënt.':'N = b + a · t. b is de waarde bij t = 0, a het verschil per stap.',
+        velden:exp?[{l:'b',a:b},{l:'g',a:g,tol:.0051}]:[{l:'b',a:b},{l:'a',a}],tip:exp?`b = ${nl(b)}, g = ${nl(vals[1])} : ${nl(vals[0])}`:`b = ${nl(b)}, a = ${nl(vals[1])} − ${nl(vals[0])}`,
+        uit:exp?`N = ${nl(b)} · ${nl(g)}^t`:`N = ${nl(b)} ${a<0?'−':'+'} ${nl(Math.abs(a))}t`}],
+    res:exp?`exponentieel: N = ${nl(b)} · ${nl(g)}^t`:`lineair: N = ${nl(b)} ${a<0?'−':'+'} ${nl(Math.abs(a))}t`};
+}
+function vWanneer(){
+  const c=kies(CONTEXT),b=Math.round(rnd(c.b[0],c.b[1])/100)*100||c.b[0],p=rnd(c.p[0],c.p[1]),g=c.afn?1-p/100:1+p/100;
+  const k=rnd(3,12),grens=Math.round(b*g**(k-0.5)/10)*10;let t=0;while(c.afn?b*g**t>=grens:b*g**t<=grens)t++;
+  const v=gv(t+3,[b,b*g**(t+3),grens]);
+  return {tag:'wanneer?',ask:c.zin(nl(b),p),big:`Na hoeveel ${c.per==='jaar'?'jaar':'uur'} is het voor het eerst ${c.afn?'minder':'meer'} dan ${nl(grens)} ${c.e}?`,cap:['Wanneer?','Maak een tabel met de formule, of zoek het snijpunt in de grafiek.'],
+    scene:fa=>grafiek({v,f:[{f:x=>b*g**x}],hlijn:[{y:grens,t:nl(grens)}],punten:fa>=2?[{x:t-1,y:b*g**(t-1),t:`t = ${t-1}: ${nlx(b*g**(t-1),0)}`},{x:t,y:b*g**t,t:`t = ${t}: ${nlx(b*g**t,0)}`}]:[],alt:'Grafiek met een grenslijn'}),
+    steps:[{t:'De formule',tussen:true,type:'getal',hint:'N = b · g^t',velden:[{l:'b',a:b},{l:'g',a:g,tol:.00051}],tip:`g = 1 ${c.afn?'−':'+'} ${nl(p/100)}`,uit:`N = ${nl(b)} · ${nl(g)}^t`},
+      {t:'Zoek t',type:'getal',hint:`Reken N uit voor t = ${Math.max(0,t-2)}, ${t-1}, ${t}, … Wanneer kom je voor het eerst ${c.afn?'onder':'boven'} ${nl(grens)}?`,velden:[{l:'t',a:t}],diag:[[t-1,`Bij t = ${t-1} is N ≈ ${nlx(b*g**(t-1),0)}. Dat is nog niet ${c.afn?'minder':'meer'} dan ${nl(grens)}.`]],
+        tip:`t = ${t-1}: ${nlx(b*g**(t-1),0)} · t = ${t}: ${nlx(b*g**t,0)}`,uit:`t = ${t-1}: N ≈ ${nlx(b*g**(t-1),0)} en t = ${t}: N ≈ ${nlx(b*g**t,0)}. Dus na ${t} ${c.per==='jaar'?'jaar':'uur'}.`}],
+    res:`na ${t} ${c.per==='jaar'?'jaar':'uur'}`};
+}
+/* ---------- Verdubbelings- en halveringstijd (4 TL: 2.5, 7Z) ---------- */
+function vVerdubbeling(){
+  const op=Math.random()<.5,g=op?kies([1.05,1.08,1.1,1.15,1.2,1.25]):kies([0.95,0.9,0.85,0.8,0.75,0.7]),b=kies([100,200,500,1000,2400]),doel=op?2:0.5;
+  let best=0,bd=1e9;for(let t=0;t<=40;t=Math.round((t+.1)*10)/10){const d=Math.abs(g**t-doel);if(d<bd){bd=d;best=t;}}
+  const lo=Math.floor(best),wat=op?'verdubbelingstijd':'halveringstijd',v={x0:0,x1:Math.ceil(best*1.6)+1,y0:0,y1:b*(op?2.6:1.15),xnaam:'t (jaar)',ynaam:'N'};
+  return {tag:wat,ask:`Bij een hoeveelheid hoort de formule N = ${nl(b)} · ${nl(g)}ᵗ (t in jaren).`,big:`Bereken de ${wat} in één decimaal.`,cap:[op?'Verdubbelingstijd':'Halveringstijd',`De tijd tot de hoeveelheid ${op?'twee keer zo groot':'de helft'} is. Het begingetal maakt niet uit: los ${nl(g)}ᵗ = ${op?'2':'0,5'} op met inklemmen.`],
+    scene:fa=>grafiek({v,f:[{f:t=>b*g**t,van:0}],hlijn:[{y:b*doel,t:`${op?'2':'½'} × ${nl(b)}`}],punten:fa>=2?[{x:best,y:b*g**best,t:`t ≈ ${nl(best)}`,cls:'top'}]:[],alt:'Exponentiële grafiek'}),
+    steps:[{t:'Welke waarde zoek je?',tussen:true,type:'getal',hint:`${op?'Twee keer':'De helft van'} het begingetal ${nl(b)}.`,velden:[{l:'N =',a:b*doel}],uit:`N = ${nl(b*doel)}`},
+      {t:'Inklemmen',type:'getal',hint:`Probeer t = ${lo}, ${lo+1}, … en dan in stappen van 0,1. Kies de t waarbij N het dichtst bij ${nl(b*doel)} ligt.`,velden:[{l:'t =',a:best,tol:.049,toon:nl(best)}],
+        diag:[[Math.round((best-.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.'],[Math.round((best+.1)*10)/10,'Bijna: kijk welke waarde het dichtst bij uitkomt.']],
+        tip:`t = ${nl(best)} geeft N = ${nl(Math.round(b*g**best*10)/10)}.`,uit:`De ${wat} is ongeveer ${nl(best)} jaar.`}],
+    res:`${wat} ≈ ${nl(best)} jaar`};
+}
+
+const LEVELS=[
+  {id:1,title:'Groeifactor en procent',ex:'+5% → × 1,05 · −20% → × 0,8',desc:'Van procent naar groeifactor en terug.',maak:vFactor},
+  {id:2,title:'Formule opstellen',ex:'N = b · g^t',desc:'Stel de formule op en bereken N.',maak:vFormule},
+  {id:3,niv:['havo', 'vwo'],title:'Andere tijdseenheid',ex:'per week: g^7',desc:'Bereken de groeifactor per week, per jaar of per dag.',maak:vEenheid},
+  {id:4,title:'Lineair of exponentieel?',ex:'verschillen of quotiënten',desc:'Onderzoek een tabel en stel de formule op.',maak:vTabel},
+  {id:5,title:'Wanneer?',ex:'voor het eerst meer dan …',desc:'Zoek met een tabel wanneer een grens wordt gehaald.',maak:vWanneer},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vFormule,vEenheid,vTabel,vWanneer])()},
+  {id:8,title:'Verdubbelings- en halveringstijd',ex:'g^t = 2 of g^t = 0,5',desc:'Zoek met inklemmen hoe lang het duurt tot het dubbele of de helft.',maak:vVerdubbeling},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Groeifactor, formules, tabellen en grenzen door elkaar.',maak:()=>kies([vFactor,vFormule,vTabel,vWanneer,vVerdubbeling])()},
+];
+const startBeeld=()=>grafiek({v:{x0:0,x1:8,y0:0,y1:500,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.2**t},{f:t=>100+40*t,cls:'g-f2'}],letters:[{x:7.2,y:430,t:'× 1,2',kleur:'var(--green)'},{x:7.2,y:330,t:'+ 40',kleur:'#b45309'}],alt:'Exponentiële en lineaire groei'});
+
+/* ---------- Vrij proberen ---------- */
+let V=Object.assign({b:100,p:20,a:20,lin:true},lees('vrij',{}));
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>De blauwe grafiek groeit exponentieel: elke stap × g. De stippellijn groeit lineair: elke stap + a. Vergelijk ze in de tabel.</p>','Verander de beginwaarde, het percentage en de toename per stap.')}
+    ${schuif('b','b',10,500,10,V.b)+schuif('p','%',-50,100,1,V.p)+schuif('a','a',-50,100,5,V.a)}
+    <div class="actions"><button type="button" class="chipbtn" id="vlin" aria-pressed="${V.lin}">Lineaire groei erbij</button></div>
+    <p class="formule" id="vform" aria-live="polite"></p><table class="telling"><thead><tr><th>t</th><th>× g</th><th>quotiënt</th>${V.lin?'<th>+ a</th><th>verschil</th>':''}</tr></thead><tbody id="vtab"></tbody></table></section>`;
+  $('#vlin').onclick=()=>{V.lin=!V.lin;renderVrij();$('#vlin').focus();};
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function vrijBeeld(){
+  bewaar('vrij',V);const g=1+V.p/100,e=t=>V.b*g**t,l=t=>V.b+V.a*t,T=[0,1,2,3,4,5,6];
+  const v=gv(8,[...T.map(e),...(V.lin?T.map(l):[])].map(Math.abs).concat([V.b*g**8]).filter(Number.isFinite).map(x=>Math.min(x,V.b*40)));
+  toon(grafiek({v,f:[{f:e},...(V.lin?[{f:l,cls:'g-f2'}]:[])],punten:[{x:0,y:V.b,t:`b = ${V.b}`}],alt:'Lineaire en exponentiële groei'}));
+  $('#vform').textContent=`N = ${V.b} · ${nl(g)}^t`+(V.lin?`  en  N = ${V.b} ${V.a<0?'−':'+'} ${Math.abs(V.a)}t`:'');
+  $('#vtab').innerHTML=T.map(t=>`<tr><td>${t}</td><td>${nlx(e(t),1)}</td><td>${t?'× '+nl(g):''}</td>${V.lin?`<td>${nl(l(t))}</td><td>${t?(V.a<0?'− ':'+ ')+Math.abs(V.a):''}</td>`:''}</tr>`).join('');
+  caption(V.p>0?'Exponentiële toename':V.p<0?'Exponentiële afname':'Geen groei',V.p>0?'Hoe langer je kijkt, hoe sneller de exponentiële grafiek stijgt.':V.p<0?'De grafiek komt steeds dichter bij 0, maar komt er nooit op.':'Groeifactor 1: alles blijft gelijk.');
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Groeifactor',s:[
+    {t:'Procent erbij',p:'Een bedrag groeit met 5% per jaar. Na een jaar heb je 100% + 5% = 105%. Dat is keer <b>1,05</b>. Dat getal heet de <b>groeifactor</b>.',sc:()=>grafiek({v:{x0:0,x1:4,y0:0,y1:140,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.05**t}],punten:[{x:0,y:100,t:'100'},{x:1,y:105,t:'105'}]})},
+    {t:'Procent eraf',p:'Een auto verliest 20% waarde per jaar. Er blijft 100% − 20% = 80% over. De groeifactor is <b>0,8</b>. Een groeifactor kleiner dan 1 betekent afname.',sc:()=>grafiek({v:{x0:0,x1:4,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>100*0.8**t}],punten:[{x:0,y:100,t:'100'},{x:1,y:80,t:'80'}]})}]},
+  {n:'Formule',s:[
+    {t:'Elk jaar keer g',p:'Je zet € 2000 op de bank tegen 3% rente. Na 1 jaar: 2000 · 1,03. Na 2 jaar: 2000 · 1,03 · 1,03 = 2000 · 1,03². Na t jaar: <b>2000 · 1,03<sup>t</sup></b>.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:3000,xnaam:'t',ynaam:'N'},f:[{f:t=>2000*1.03**t}],punten:[{x:0,y:2000,t:'2000'}]})},
+    {t:'N = b · g^t',p:'<b>b</b> is de beginwaarde (bij t = 0), <b>g</b> de groeifactor en <b>t</b> de tijd. Na 10 jaar: 2000 · 1,03<sup>10</sup> ≈ <b>€ 2687,83</b>.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:3000,xnaam:'t',ynaam:'N'},titel:'N = 2000 · 1,03^t',f:[{f:t=>2000*1.03**t}],punten:[{x:0,y:2000,t:'2000'},{x:10,y:2687.83,t:'2687,83'}]})}]},
+  {n:'Andere tijdseenheid',s:[
+    {t:'Groter',p:'De groeifactor per dag is 1,1. Een week is 7 dagen: 7 keer × 1,1 = × 1,1<sup>7</sup> ≈ <b>1,949</b> per week. Dat is een toename van 94,9% per week.',sc:()=>grafiek({v:{x0:0,x1:7,y0:0,y1:220,xnaam:'t (dag)',ynaam:'N'},f:[{f:t=>100*1.1**t}],punten:[{x:0,y:100,t:'100'},{x:7,y:194.87,t:'194,9'}]})},
+    {t:'Kleiner',p:'De groeifactor per jaar is 1,5. Per maand is g<sup>12</sup> = 1,5, dus g = 1,5<sup>1/12</sup> ≈ <b>1,0344</b>. Op de rekenmachine: 1,5 ^ (1 ÷ 12).',sc:()=>grafiek({v:{x0:0,x1:1,y0:0,y1:160,xnaam:'t (jaar)',ynaam:'N'},f:[{f:t=>100*1.5**t}],punten:[{x:0,y:100,t:'100'},{x:1,y:150,t:'150'}]})}]},
+  {n:'Lineair of exponentieel',s:[
+    {t:'Verschillen',p:'Tabel: 20, 26, 32, 38. Er komt steeds <b>6</b> bij. De verschillen zijn gelijk: <b>lineaire</b> groei. N = 20 + 6t.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:60,xnaam:'t',ynaam:'N'},f:[{f:t=>20+6*t,cls:'g-f2'}],punten:[0,1,2,3].map(t=>({x:t,y:20+6*t,t:String(20+6*t)}))})},
+    {t:'Quotiënten',p:'Tabel: 20, 30, 45, 67,5. Steeds <b>× 1,5</b>. De quotiënten zijn gelijk: <b>exponentiële</b> groei. N = 20 · 1,5<sup>t</sup>.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>20*1.5**t}],punten:[0,1,2,3].map(t=>({x:t,y:20*1.5**t,t:nl(20*1.5**t)}))})}]},
+];
+const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
+  leerpadNoot:'Procentuele veranderingen oefen je ook in het <a href="procentenlab/index.html">Procentenlab</a>.',
+  uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
+  doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.','Je kunt de verdubbelingstijd en de halveringstijd met inklemmen berekenen.'],
+  opRij:`<table><thead><tr><th></th><th>Lineair</th><th>Exponentieel</th></tr></thead><tbody>
+    <tr><td>elke stap</td><td>+ a</td><td>× g</td></tr>
+    <tr><td>formule</td><td>N = b + a · t</td><td>N = b · g^t</td></tr>
+    <tr><td>in een tabel</td><td>gelijke verschillen</td><td>gelijke quotiënten</td></tr></tbody></table>
+    <p class="hand">+p% → g = 1 + p/100 · −p% → g = 1 − p/100 · andere tijdseenheid: g tot de macht.</p>`};
+start();
+</script>
+</body>
+</html>

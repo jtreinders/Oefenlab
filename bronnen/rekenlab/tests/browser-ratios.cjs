@@ -1,7 +1,7 @@
 // Productie-bootstrap, .js-worker, onjuiste .mjs-MIME, zelfstandig plaatsen en echte muntontvangst.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
-const {spawn}=require('node:child_process');
+const startBrowserServer=require('./browser-server.cjs');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -13,23 +13,22 @@ async function main(){
  const {skills,ratioIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/skills.mjs')));
  const {ratioOracle:oracle}=await import(pathToFileURL(path.join(root,'bronnen/rekenlab/tests/oracle-ratios.mjs')));
  const {validateResult}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenhuis/results.mjs')));
- const python=`import http.server,functools
-class Host(http.server.SimpleHTTPRequestHandler):
- def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
- def log_message(self,*a): pass
-http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,directory=${JSON.stringify(path.join(root,'site'))})).serve_forever()`;
- server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'ignore'});
+ server=startBrowserServer(port,{wrongModuleMime:true});
  for(let i=0;i<100;i++){try{if((await fetch(base+'/wiskunde/rekenlab/')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
- let serial=0,total=0,sequences=0;const failures=[];
+ const widths=(process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number);
+ const tiers=[1,2,3,4,5],fixturesPerWidth=ratioIds.reduce((count,id)=>count+tiers.length*skills[id].variants.length,2);
+ let total=0,sequences=0;const failures=[];
  for(const [engine,type] of Object.entries({chromium,webkit})){
   if(process.env.REKENLAB_ENGINE&&engine!==process.env.REKENLAB_ENGINE)continue;
   browser=await type.launch(engine==='chromium'&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
-  for(const width of (process.env.REKENLAB_WIDTHS||'375,390,430,1280').split(',').map(Number)){
+  const engineOffset=engine==='webkit'&&!process.env.REKENLAB_ENGINE?widths.length:0;
+  async function checkWidth(width,index){
+   let serial=(engineOffset+index)*fixturesPerWidth;
    const ctx=await browser.newContext({viewport:{width,height:900},hasTouch:width<1000,acceptDownloads:true}),pg=await ctx.newPage();pg.setDefaultTimeout(15000);await ctx.addInitScript(()=>{const set=Storage.prototype.setItem,get=Storage.prototype.getItem;Storage.prototype.setItem=function(k,v){if(k==='rekenhuis_v1'&&get.call(this,'rekenlab_test_fail_reward')==='1')throw Error('opslagproef');return set.call(this,k,v);};});
    pg.on('pageerror',e=>failures.push(engine+': '+e.message));pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(new URL(r.url()).origin!==base&&!r.url().startsWith('data:'))failures.push('extern '+r.url());if(r.url().endsWith('.mjs'))failures.push('mjs geladen '+r.url());});
    async function saved(){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
    async function ready(){await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();await pg.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('rekenlab_v1'))?.session;return !document.getElementById(s?.status==='active'?'exercise':s?'result':'setup').hidden;});}
-   async function load(p){await pg.goto(base+'/wiskunde/rekenlab/');await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.reload();await pg.locator('#prompt').waitFor({state:'visible'});}
+   async function load(p){const url=base+'/wiskunde/rekenlab/';if(pg.url().split('?')[0]!==url)await pg.goto(url);await ready().catch(async e=>{throw Error(e.message+'; opslagmelding: '+await pg.locator('#storage').textContent()+'; fouten: '+JSON.stringify(failures));});await pg.evaluate(s=>localStorage.setItem('rekenlab_v1',JSON.stringify(s)),p.snapshot());await pg.goto(url+'?proef='+serial,{waitUntil:'domcontentloaded'});await pg.locator('#prompt').waitFor({state:'visible'});}
    async function fill(q,method='keyboard'){
     const expected=oracle(q);
     if(q.data.options){const button=pg.locator(`[data-choice="${expected}"]`);if(method==='touch')await button.tap();else await button.press('Enter');}
@@ -41,19 +40,37 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
     catch(error){throw Error(JSON.stringify({engine,width,skillId:q.skillId,tier:q.tier,variant:q.variant,seed:q.seed,expected,feedback:await pg.locator('#feedback').innerText(),pending:(await saved())?.session?.pending})+' '+error.message);}
    }
    let count=0;
-   for(const id of ratioIds)for(const tier of [1,2,3,4,5])for(const variant of skills[id].variants){
-    const p=new Practice();p.start({skillIds:[id],sessionId:'ratio-browser-'+(++serial),seed:122,now:Date.now()});Object.assign(p.session.pending,{tier,variant,seed:Math.imul(serial,2654435761)>>>0});p.internal=null;
-    const q=generate(p.session.pending);await load(p);
-    assert.equal((await saved()).session.pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
-    if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
-     if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
-     if(q.skillId==='rk.v.004'){
-      await pg.locator('.ratio-value').first().fill('1/2');await pg.locator('.ratio-value').nth(1).fill('7,5');await pg.reload();await pg.locator('#prompt').waitFor();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'1/2');assert.equal(await pg.locator('.ratio-value').nth(1).inputValue(),'7,5');await pg.locator('#reset').click();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'');
+   // Hervat de eerste vorm uit opslag. Laat de echte worker in dezelfde
+   // reeks de tweede vorm uitgeven; elke tier houdt beide invoerproeven.
+   for(const id of ratioIds)for(const tier of tiers){
+    assert.equal(skills[id].variants.length,2);
+    const p=new Practice();
+    const seed=Math.imul(++serial,2654435761)>>>0;
+    p.start({skillIds:[id],sessionId:'ratio-browser-'+serial,seed:(seed-2654435761)>>>0,now:Date.now()});
+    p.learner.skills[id].tier=tier;
+    Object.assign(p.session.pending,{tier,variant:skills[id].variants[0],seed});
+    await load(p);
+    for(const [turn,variant] of skills[id].variants.entries()){
+     if(turn){
+      serial++;
+      if(width<1000)await pg.locator('#next').tap();else await pg.locator('#next').press('Enter');
+      await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
      }
+     const pending=(await saved()).session.pending;
+     const q=generate(pending);
+     assert.equal(q.skillId,id);assert.equal(q.variant,variant);assert.equal(q.tier,tier);
+     assert.equal(q.seed,Math.imul(serial,2654435761)>>>0);
+     assert.equal(pending.generatorVersion,generatorVersion);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+width+' '+id+' '+variant);
+     if(!q.data.options){assert.equal(await pg.locator('.ratio-value').count(),q.skillId==='rk.v.004'||tier===4?2:1);assert.ok(await pg.locator('.ratio-value').first().evaluate(e=>e.labels.length>0));
+      if(q.skillId==='rk.v.003')assert.equal(await pg.locator('.ratio-table th[scope="row"]').count(),2);
+      if(q.skillId==='rk.v.004'){
+       await pg.locator('.ratio-value').first().fill('1/2');await pg.locator('.ratio-value').nth(1).fill('7,5');await pg.reload();await pg.locator('#prompt').waitFor();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'1/2');assert.equal(await pg.locator('.ratio-value').nth(1).inputValue(),'7,5');await pg.locator('#reset').click();assert.equal(await pg.locator('.ratio-value').first().inputValue(),'');
+      }
+     }
+     if(process.env.REKENLAB_SCREENSHOTS&&((id==='rk.v.003'&&tier===4)||(id==='rk.v.004'&&tier===5)))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
+     await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,turn+1);assert.equal(s.session.results[turn].correct,true);assert.equal(s.session.results[turn].helped,false);
+     count++;
     }
-    if(process.env.REKENLAB_SCREENSHOTS&&((id==='rk.v.003'&&tier===4)||(id==='rk.v.004'&&tier===5)))await pg.screenshot({path:path.join(process.env.REKENLAB_SCREENSHOTS,`${engine}-${width}-${id}-${variant}.png`),fullPage:true});
-    await fill(q,width<1000?'touch':'keyboard');const s=await saved();assert.equal(s.session.results.length,1);assert.equal(s.session.results[0].correct,true);assert.equal(s.session.results[0].helped,false);
-    count++;
    }
    console.log(`PASS ${engine} ${width}px: ${count} vaardigheid/tier/variantgevallen`);total+=count;
    // Een eindantwoord zonder eenheidswaarde wordt ook via de echte UI afgewezen.
@@ -98,7 +115,10 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    await pg.goto(base+'/wiskunde/rekenhuis/');await pg.locator('#storage-status').filter({hasText:/bewaard/}).waitFor();await pg.locator('#result-import').setInputFiles({name:'rekenlab.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(result))});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);
    assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),progression);
    // Tweede reeks volledig zelfstandig juist: 30 munten en herstel na één mislukte opslag.
-   await pg.goto(base+'/wiskunde/rekenlab/');await ready();await pg.locator('#again').click();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>s.module==='V').length);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
+   await pg.goto(base+'/wiskunde/rekenlab/');await ready();
+   // De beloningsmelding kan de knop nog verplaatsen na het sessieherstel.
+   await pg.locator('#reward-status').filter({hasText:'Beloning verwerkt'}).waitFor();
+   await pg.locator('#again').click();await pg.locator('#setup').waitFor();await pg.locator('#module').selectOption('V');assert.equal(await pg.locator('#skill option').count(),1+Object.values(skills).filter(s=>s.module==='V').length);await pg.locator('#start').click();await pg.locator('#prompt').waitFor();
    for(let i=0;i<10;i++){await fill(generate((await saved()).session.pending));if(i===9)await pg.evaluate(()=>localStorage.setItem('rekenlab_test_fail_reward','1'));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}
    await pg.locator('#reward-retry').waitFor({state:'visible'});assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins);await pg.evaluate(()=>localStorage.removeItem('rekenlab_test_fail_reward'));await pg.locator('#reward-retry').click();await pg.locator('#reward-status').filter({hasText:/munten/}).waitFor();assert.equal(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).coins),coins+30);
    const finalGame=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
@@ -107,6 +127,12 @@ http.server.ThreadingHTTPServer(('127.0.0.1',${port}),functools.partial(Host,dir
    assert.deepEqual(await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')).progression),finalGame.progression);
    sequences+=2;
    await ctx.close();
+  }
+  // Twee onafhankelijke contexten krijgen elk de eigen breedte, seeds en opslag.
+  for(let index=0;index<widths.length;index+=2){
+   const results=await Promise.allSettled(widths.slice(index,index+2).map((width,offset)=>checkWidth(width,index+offset)));
+   const failed=results.find(result=>result.status==='rejected');
+   if(failed)throw failed.reason;
   }
   // Geblokkeerde Rekenlab-opslag blijft oefenen toelaten.
   const ctx=await browser.newContext(),pg=await ctx.newPage();await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}}));await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').waitFor({state:'visible'});await pg.locator('#module').selectOption('V');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();await pg.locator('#storage').filter({hasText:/geblokkeerd/}).waitFor();await ctx.close();

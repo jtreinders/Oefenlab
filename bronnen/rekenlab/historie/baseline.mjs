@@ -9,9 +9,14 @@ import { solve as solve4o } from '../integratie4o/orakel.mjs';
 import { oracle as decimalAnswer } from '../bouwronde2c/orakel.mjs';
 import { oracle as percentAnswer } from '../bouwronde4c/tests/orakel.mjs';
 
+import { oplossingen as antwoorden4s } from '../integratie4s/orakel.mjs';
+import { oplossing as antwoord4t } from '../integratie4t/orakel.mjs';
+
 const worktree = fileURLToPath(new URL('../../../', import.meta.url));
 
 export function answerFor(question) {
+  if (question.data.round4t) return antwoord4t(question);
+  if (question.data.round4s) return antwoorden4s(question)[0];
   if (question.data.fraction4o) return solve4o(question).join(';');
   const a = question.answer;
   if (a.notation === "decimal") return decimalAnswer(question);

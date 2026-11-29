@@ -32,8 +32,8 @@ function maak({ naam }, trek) {
   const trapezium = [[0, 0], [b, 0], [b - 2, h], [schuif, h]];
   const vierhoek = [[0, 0], [b, 1], [b - 2, h], [-1, h + 1]];
   const panel = (punten, titel) => ({ punten, titel, hoekletters: true, draai: trek(1, 5), spiegel: !!trek(0, 1) });
-  const geef = (prompt, panelen, fields, hints, definitie = '') => ({
-    prompt, visual: { panelen, orienteerbaar: true }, fields, hints, definitie
+  const geef = (prompt, panelen, fields, hints, definitie = '', uitleg = '') => ({
+    prompt, visual: { panelen, orienteerbaar: true }, fields, hints, definitie, uitleg
   });
   const opties = ['Figuur A', 'Figuur B', 'Figuur C'];
   // Wissel de volgorde zodat de letter geen aanwijzing geeft.
@@ -106,23 +106,27 @@ function maak({ naam }, trek) {
     case 'parallelle-paren': {
       const punten = trek(0, 1) ? parallellogram : trapezium;
       const k = eigenschappen(punten);
-      return geef('Hoeveel paren evenwijdige zijden heeft de figuur? Welke namen passen?', [panel(punten)], [
+      return geef('Hoeveel paren evenwijdige overstaande zijden heeft de figuur? Welke namen passen?', [panel(punten)], [
         getal('paren', 'Aantal evenwijdige paren', k.paren.length, parallelHints[1]),
         selectie('namen', 'Passende namen', k.categorieen.filter(n => n !== 'vierhoek'),
           ['parallellogram', 'trapezium'], 'Bij twee paren passen beide namen. Bij één paar past alleen trapezium.')
-      ], parallelHints, trapeziumDefinitie);
+      ], parallelHints, trapeziumDefinitie,
+      k.paren.length === 2 ? 'Twee paren evenwijdige overstaande zijden. Beide namen passen.'
+        : 'Eén paar evenwijdige overstaande zijden. De naam trapezium past.');
     }
     case 'vierkant-inclusief':
       return geef('Selecteer alle namen die bij deze figuur horen.', [panel(vierkant)], [
         selectie('namen', 'Passende namen', eigenschappen(vierkant).categorieen, categories,
           'Controleer apart de vier hoeken, de gelijke zijden en de evenwijdige paren. Meer dan één naam kan kloppen.')
-      ], ['Tel de zijden en bekijk de hoeken.', 'Vergelijk alle zijden. Zoek ook de paren evenwijdige zijden.', 'Toets elke naam apart. Een vierkant voldoet ook aan de eisen voor een rechthoek en een ruit.'], trapeziumDefinitie);
+      ], ['Tel de zijden en bekijk de hoeken.', 'Vergelijk alle zijden. Zoek ook de paren evenwijdige zijden.', 'Toets elke naam apart. Een vierkant voldoet ook aan de eisen voor een rechthoek en een ruit.'], trapeziumDefinitie,
+      'Vier rechte hoeken maken dit een rechthoek. Vier gelijke zijden maken dit ook een ruit. Twee paren evenwijdige zijden maken dit ook een parallellogram en een trapezium.');
     case 'trapezium-kiezen': {
       const reeks = vergelijk([trapezium, trek(0, 1) ? ruit : lang, vierhoek]);
       return geef('Selecteer alle trapezia.', toon(reeks), [
         selectie('figuren', 'Trapezia', passend(reeks, k => k.categorieen.includes('trapezium')), opties,
           'Bij minstens één paar evenwijdige overstaande zijden telt de vierhoek mee.')
-      ], [...parallelHints.slice(0, 2), 'Eén paar is genoeg. Een figuur met twee paren telt dus ook mee.'], trapeziumDefinitie);
+      ], [...parallelHints.slice(0, 2), 'Eén paar is genoeg. Een vierhoek met twee paren telt dus ook mee.'], trapeziumDefinitie,
+      'De twee gekozen vierhoeken hebben één of twee paren evenwijdige overstaande zijden. Beide zijn trapezia.');
     }
     case 'stelling-toetsen': {
       const overRuit = !!trek(0, 1);

@@ -1,0 +1,7 @@
+.e-groot{font-size:44px;font-weight:700;fill:var(--ink)}
+.e-klein{font-size:20px;fill:var(--ink)}
+.e-trede{fill:#fff;stroke:var(--ink);stroke-width:2}
+.e-trede.act{fill:#b8c8f3;stroke:var(--vak,#1d4fd8);stroke-width:3}
+.e-trede.tus{fill:#e6ecfb}
+.e-eenh{font-size:20px;font-weight:700;fill:var(--ink)}
+.e-stap{font-size:16px;font-weight:700;fill:var(--muted,#475569)}

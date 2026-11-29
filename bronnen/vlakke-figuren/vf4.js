@@ -62,10 +62,10 @@ function vierScript(box){
 }
 
 /* ================= 7 · alles door elkaar ================= */
-var POOL=[[P1.tekens,'Namen'],[P1.drie,'Namen'],[P1.vier,'Namen'],[P1.raadsel,'Namen'],[P2.som,'Hoeken in driehoeken'],[P2.bijz,'Hoeken in driehoeken'],[P2.gestrekt,'Hoeken in driehoeken'],
+var POOL=[[P1.tekens,'Namen'],[P1.drie,'Namen'],[P1.vier,'Namen'],[P1.raadsel,'Namen'],[P2.som,'Hoeken in driehoeken'],[P2.bijz,'Hoeken in driehoeken'],[P2.gestrekt,'Hoeken in driehoeken'],[P2.lijnen,'Hoeken in driehoeken'],
   [P3.schets,'Driehoeken tekenen'],[P4.eig,'Parallellogram en ruit'],[P4.punt,'Parallellogram en ruit'],[P5.eig,'Vlieger en trapezium'],[P5.welke,'Vlieger en trapezium'],[P5.trap,'Vlieger en trapezium'],
   [P6.som,'Hoeken in vierhoeken'],[P6.eig,'Hoeken in vierhoeken'],[P6.veel,'Hoeken in vierhoeken']];
-function mixMake(){var p=pick(POOL),r=p[0]();r.tag=p[1];return r}
+function mixMake(){var p=pick(POOL.filter(function(q){return LVL==='t'||q[0]!==P2.lijnen})),r=p[0]();r.tag=p[1];return r}
 function tekenMix(){var f=pick([P3.hzh,P3.zhz,P3.zzz,P4.maten]);return f()}
 function welkeScript(box){
   var F,EX=[['ruit',[[0,0],[3,0],[4.6,2.6],[1.6,2.6]]],['gelijkbenig trapezium',[[0,0],[5,0],[3.8,2.4],[1.2,2.4]]],['vlieger',[[0,1.4],[1.4,0],[5,1.4],[1.4,2.8]]]];
@@ -88,7 +88,7 @@ var PDEF={
  p1:{id:'p1',parts:[{id:'tekens',title:'Tekens lezen',goal:4,make:P1.tekens,intro:'Wat vertellen de streepjes, pijltjes en hoekjes?'},{id:'drie',title:'Driehoeken',goal:4,make:P1.drie},{id:'vier',title:'Vierhoeken',goal:5,make:P1.vier},
    {id:'veel',title:'Veelhoeken en ronde figuren',goal:3,make:P1.veel},{id:'raadsel',title:'Raadsels',goal:4,make:P1.raadsel}],
    player:famScript,uitlegExtra:galerij,vrij:function(b){Speelveld(b,{n:[3,4,5,6]})}},
- p2:{id:'p2',parts:[{id:'som',title:'Hoekensom 180°',goal:4,make:P2.som},{id:'bijz',title:'Bijzondere driehoeken',goal:4,make:P2.bijz},{id:'gestrekt',title:'Gestrekte hoek',goal:3,make:P2.gestrekt},{id:'puzzel',title:'Hoekenpuzzels',goal:3,make:P2.puzzel}],
+ p2:{id:'p2',parts:[{id:'som',title:'Hoekensom 180°',goal:4,make:P2.som},{id:'bijz',title:'Bijzondere driehoeken',goal:4,make:P2.bijz},{id:'gestrekt',title:'Gestrekte hoek',goal:3,make:P2.gestrekt},{id:'lijnen',title:'Bijzondere lijnen',goal:4,lv:'t',make:P2.lijnen,intro:'Hoogtelijn, zwaartelijn, deellijn en middelloodlijn.'},{id:'puzzel',title:'Hoekenpuzzels',goal:3,make:P2.puzzel}],
    player:scheurScript,vrij:function(b){Speelveld(b,{n:[3],angles:true,intro:'Sleep de hoekpunten. Kijk wat er met de hoeken gebeurt. Hoe groot zijn ze samen?'})}},
  p3:{id:'p3',parts:[{id:'schets',title:'Eerst een schets',goal:3,make:P3.schets},{id:'hzh',title:'Hoek, zijde, hoek',goal:2,make:P3.hzh,intro:'Je tekent met een liniaal en een koershoekmeter. Sleep de koershoekmeter aan het midden. Draai hem aan de rand of aan de zwarte knop. Draai de rode lijn aan de rode knop.'},
    {id:'zhz',title:'Zijde, hoek, zijde',goal:2,make:P3.zhz,intro:'Je tekent met een liniaal en een koershoekmeter.'},{id:'zzz',title:'Drie zijden',goal:2,make:P3.zzz,intro:'Je tekent met een liniaal en een passer. Stel de opening van de passer in op de liniaal.'},

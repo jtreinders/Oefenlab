@@ -1,0 +1,41 @@
+# Rekenlab-overdracht 4S–4V
+
+## Actuele productiestand
+
+Op `main` is generator **2.19.0** actief met **109 vaardigheden** en **66 volledig gedekte doelen van 162**. De [volledige regressie op main](https://github.com/jtreinders/Oefenlab/actions/runs/46181903245) slaagde op `976d16caced5e4026293888246e8671f28e26b23`. De matrix is op dezelfde commit gereproduceerd met `node bronnen/rekenlab/inventarisatie/maak.mjs --check`. De matrix telt ook 23 gedeeltelijk actieve doelen, 20 doelen met gedeeltelijke runtimeoverlap, 9 bronprototypes en 44 ontbrekende doelen. Voor 96 doelen ontbreekt volledige dekking.
+
+## Gemergde bronpakketten
+
+| PR | Bronacceptatie | PR-head | Mergecommit |
+| --- | --- | --- | --- |
+| [#701](https://github.com/jtreinders/Oefenlab/pull/701) | GO, 42 modeltests | `f0946a66` | `696e8435` |
+| [#702](https://github.com/jtreinders/Oefenlab/pull/702) | GO, 42 modeltests | `1cf51afb` | `340596d2` |
+| [#704](https://github.com/jtreinders/Oefenlab/pull/704) | GO, 40 modeltests | `f98163bb` | `5d425563` |
+| [#705](https://github.com/jtreinders/Oefenlab/pull/705) | GO voor drie kandidaten, 31 modeltests | `48d3272d` | `a0223ae2` |
+| [#708](https://github.com/jtreinders/Oefenlab/pull/708) | GO, 40 modeltests | `be409f4b` | `188dba94` |
+| [#709](https://github.com/jtreinders/Oefenlab/pull/709) | GO, 40 modeltests | `fb3f8177` | `94957acd` |
+
+Elk bronpakket doorliep Chromium en WebKit op 390 en 1280 px met de eigen bronproeven. De snelle Rekenlab- en basiscontroles op de getoonde PR-heads slaagden. De standaard PR-run slaat de zware productieproeven over.
+
+## Integraties en bewijs
+
+| Ronde | PR en commits | Acceptatie |
+| --- | --- | --- |
+| 4S | [#700](https://github.com/jtreinders/Oefenlab/pull/700), head `904c546e`, merge `b2f6994f` | Volledige [run 45580444378](https://github.com/jtreinders/Oefenlab/actions/runs/45580444378) groen met 1.037 modeltests en alle drie browsersuites. 94 vaardigheden, 51 volledig gedekte doelen, versie 2.17.0. |
+| 4T | [#706](https://github.com/jtreinders/Oefenlab/pull/706), head `f5bf4c9e`, merge `d24ea3a1` | 1.056 modellen en alle acht gerichte leerlingroutes geslaagd. De laatste suite van de [oorspronkelijke volledige run](https://github.com/jtreinders/Oefenlab/actions/runs/45665631175) faalde. [#763](https://github.com/jtreinders/Oefenlab/pull/763) en [#777](https://github.com/jtreinders/Oefenlab/pull/777) leverden de vervolgregressie. 102 vaardigheden, 59 volledig gedekte doelen, versie 2.18.0. |
+| 4U | [#762](https://github.com/jtreinders/Oefenlab/pull/762), head `6562172c`, merge `5140e74e` | 1.072 modellen en veertien gerichte leerlingvormen geslaagd. De oorspronkelijke volledige run haalde de limiet in de eerste browserstap. De herstelrun uit #777 bevestigt de integratie. Zeven nieuwe vaardigheden, 66 volledig gedekte doelen, versie 2.19.0. |
+| Herstel 4T en 4U | [#777](https://github.com/jtreinders/Oefenlab/pull/777), head `179395381`, merge `976d16ca` | [Volledige run 45894968179](https://github.com/jtreinders/Oefenlab/actions/runs/45894968179) groen op `c39acfb00282f7d4e8965a93eccd85a4312f4c07`. De modellen, historie, mobiele en desktopproeven, Chromium en WebKit en Rekenhuis-koppeling slaagden. Rekenlab, Rekenhuis, hun tests en de workflow zijn op de mergecommit gelijk aan de geteste commit. De gewijzigde homepage is apart met de relevante uitgangen en terugkeerroutes getoetst. |
+| 4V | [#778](https://github.com/jtreinders/Oefenlab/pull/778), kandidaat 2.20.0, head `566603ca0f28d3c298f8819b83274c27d9efc692` | 1.093 volledige modeltests, historische sessies en bouw geslaagd. De kandidaat telt 115 vaardigheden en 74 volledig gedekte doelen, met zes nieuwe ID's en twee uitbreidingen van bestaande ID's. De [actuele volledige GitHub-run](https://github.com/jtreinders/Oefenlab/actions/runs/46257583328) overschreed de tienminutengrens van de eerste browsersuite. De mobiele en laatste suite werden overgeslagen. De PR blijft concept. |
+
+De historische ijkpunten bewaren achtereenvolgens 61.760 modellen en 86 sessies (2.16.0), 66.880 modellen en 94 sessies (2.17.0), 72.000 modellen en 102 sessies (2.18.0) en 76.480 modellen en 109 sessies (2.19.0). De sessieversie bepaalt de vraagvorm en beheersingsgrens. De eerste antwoorden, hulpstatus, oude G1/G2/G3-registratie en resultaatcontract 1.0 blijven behouden.
+
+Op `acd4cedc` slaagden 948 snelle Rekenlab-tests, beide bouwcontroles, de matrixcontrole, 101 Rekenhuis-modeltests en alle zestien 4V-vormen via Chromium en WebKit op 390 en 1280 px. De [volledige run op die commit](https://github.com/jtreinders/Oefenlab/actions/runs/46207683775) strandde bij de mobiele Chromium-start. Voor `b834d485` zijn 4V-opstart en herladen vóór de 4L-rekenmatrix gezet. De gerichte leerlingroutes slaagden daarna in beide engines. De meetprecisieproef hergebruikt per breedte de modulecache en begint elk geval met lege opslag. Vanaf `7bfd1f34` wacht ook de 4S-fixture op herstel door de lege worker vóór het klaarzetten van een opgave.
+
+De eerste volledige browsersuite slaagde lokaal in 8m42 met geheugenprofielen. De afzonderlijk uitgevoerde mobiele en laatste suites slaagden lokaal op de overeenkomstige eerdere testcommits in 9m13 en 9m04. Op de actuele GitHub-run waren de laatste geslaagde proeven de 390px-classificatiegevallen in beide engines. De log bevestigt geen gekozen profielopslag. Voor de volgende poging vraagt [#780](https://github.com/jtreinders/Oefenlab/issues/780) een meting van die suite op een Ubuntu 24.04-runner met bekende capaciteit, inclusief CPU, I/O-wachttijd, beschikbare `/dev/shm`, profielpad en duur per proef. Een andere runner of workflowwijziging vraagt apart akkoord.
+
+## Openstaand werk
+
+- [#780](https://github.com/jtreinders/Oefenlab/issues/780), [#707](https://github.com/jtreinders/Oefenlab/issues/707) en [#583](https://github.com/jtreinders/Oefenlab/issues/583) horen bij de 4V-vrijgave. De centrale integratie volgt pas bij een volledig groene run op de actuele kandidaat. Volg het herstelbudget uit [de teststrategie](../../overdracht/rekenlab-teststrategie/README.md).
+- [#584](https://github.com/jtreinders/Oefenlab/issues/584) blijft open voor `rk.m.001`. Het T5-meetplan vraagt een beoordeling per antwoordversie van aanpak, aannamen, foutgrenzen en conclusie. De automatische controleberekening levert bewijs voor die berekening. De zeven andere 4U-doelen zijn geïntegreerd.
+- [#585](https://github.com/jtreinders/Oefenlab/issues/585) vraagt zelfstandige interpretatie van de eenheden op beide assen. 4T dekt de numerieke stapgrootte, oorsprong, bereik en schaalkeuze.
+- [#699](https://github.com/jtreinders/Oefenlab/issues/699) bevat de nog uit te voeren leerlingproef voor 4S. De geïntegreerde ronde-issues #653, #698 en #703 zijn gesloten.

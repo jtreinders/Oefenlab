@@ -139,6 +139,21 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 .hv-ecg .lijn-ecg{fill:none;stroke:var(--rijk);stroke-width:3;stroke-linejoin:round}
 .hv-ecg:not(.letters) .ltr{display:none}
 
+/* Buitenaanzicht: lokaal bronbeeld en uitgelijnde, plaatselijke vaatwanduitsnede. */
+.krans-beeld{margin:0;min-width:0}
+.krans-plaat{position:relative}
+.krans-plaat>img{display:block;width:100%;height:auto;border-radius:8px}
+.krans-plaat>svg.krans-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.krans-snede,.krans-detail{display:none}
+.krans-beeld.is-vernauwd .krans-detail{display:block}
+.krans-detail>svg{max-width:240px;border:1px solid var(--ol-line);border-radius:8px}
+.krans-beeld.is-vernauwd .krans-snede{display:inline}
+.krans-beeld figcaption{font-size:1rem;line-height:1.5}
+.krans-beeld figcaption p{margin:.5em 0}
+.krans-beeld summary,.krans-beeld figcaption>a{display:block;min-height:44px;padding:8px 0;box-sizing:border-box}
+.krans-beeld summary{display:list-item;cursor:pointer}
+.krans-beeld dd{margin:0 0 .6em}
+.krans-beeld dt{font-weight:700}
 /* ---------- tekeningen algemeen ---------- */
 .tk{font-family:var(--ol-font)}
 .tk text{fill:var(--ol-ink);font-size:15px}
@@ -334,7 +349,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
     <div class="vrij-grid" id="v-hart" style="margin-top:14px" hidden>
       <div class="ol-card">
         <div class="figuur" id="h-fig"></div>
-        <div class="figuur" id="h-krans" style="max-width:420px;align-self:center;width:100%"></div>
+        <div class="figuur" id="h-krans" style="max-width:680px;align-self:center;width:100%"></div>
       </div>
       <div class="paneel" style="display:flex;flex-direction:column;gap:14px">
         <div class="ol-card">
@@ -428,7 +443,7 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
     <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
   </section>
 
-  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · hartdoorsnede: beeld gemaakt met AI (ChatGPT), bewerkt · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
+  <footer>Bloedsomlooplab · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · hartdoorsnede: beeld gemaakt met AI (ChatGPT), bewerkt · hart buitenaanzicht: aangeleverde AI-illustratie, anatomische beoordeling nog nodig · 3D-torso: hetzelfde model als het Spijsverteringslab (huid: MakeHuman, CC0) · three.js (MIT).</footer>
 </main>
 <script src="bloedsomloop-plaat.js"></script>
 <script src="bloedsomloop-tekeningen.js"></script>
