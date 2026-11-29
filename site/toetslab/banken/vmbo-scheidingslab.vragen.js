@@ -5,7 +5,7 @@ const BB=['vmbo-bk'], KB=['vmbo-kgt'], TL=['vmbo-gt'];
 const BK=[...BB,...KB], KT=[...KB,...TL], ALLE=[...BK,...TL];
 const lab=onderdeel=>[
   `../scheikunde/scheidingslab.html?niveau=vmbo&onderdeel=${onderdeel}&tab=uitleg`,
-  'Bekijk de uitleg in het Scheidingslab',
+  'Bekijk de uitleg bij Scheidingsmethoden',
 ];
 const leerdoelen=[
   {id:'filter',t:'Je kunt met een filter vaste deeltjes uit een vloeistof halen en de producten benoemen.',lab:lab('sf')},
@@ -17,7 +17,7 @@ const leerdoelen=[
   {id:'kiezen',t:'Je kunt een scheidingsmethode kiezen en je keuze onderbouwen met een stofeigenschap.',lab:lab('sch')},
   {id:'stappen',t:'Je kunt een mengsel scheiden door stappen in een geschikte volgorde uit te voeren.',lab:lab('sch')},
   {id:'chromatografie',t:'Je kunt met gegevens over papierchromatografie een proef en een vlekkenpatroon verklaren.',
-    lab:[lab('se')[0],'Herhaal oplosbaarheid en aanhechting in het Scheidingslab']},
+    lab:[lab('se')[0],'Herhaal oplosbaarheid en aanhechting bij Scheidingsmethoden']},
 ];
 
 const mc=(id,niv,rtti,q,opts,a,uitleg,ftag='begrip',extra={})=>({id,niv,rtti,q,type:'mc',opts,a,uitleg,ftag,...extra});

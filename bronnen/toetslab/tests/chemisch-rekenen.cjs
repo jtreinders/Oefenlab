@@ -31,7 +31,7 @@ function laad(){
   return {b:run('TOETSLAB.banken[0]'),score:run('score')};
 }
 
-test('bank: leerdoelen met link naar het Chemisch Rekenlab, velden compleet',()=>{
+test('bank: leerdoelen met link naar het onderdeel Chemisch rekenen, velden compleet',()=>{
   const {b}=laad();
   assert.equal(b.id,'chemisch-rekenen');
   assert.equal(b.leerdoelen.length,7);

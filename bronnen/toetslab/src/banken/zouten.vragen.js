@@ -5,8 +5,8 @@
    drinkwater winnen en ontharden, en een zout herkennen.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
 (function(){
-const ZL=['../scheikunde/zouten/index.html?tab=uitleg','Oefen dit in het Zoutenlab'];
-const FL=['../scheikunde/formulelab.html','Oefen dit in het Formulelab'];
+const ZL=['../scheikunde/zouten/index.html?tab=uitleg','Oefen dit bij Zouten'];
+const FL=['../scheikunde/formulelab.html','Oefen dit bij Formules en namen'];
 
 const TABEL='Gebruik deze stukjes uit de oplosbaarheidstabel (g = goed, m = matig, s = slecht oplosbaar):<br>'+
  '<table style="border-collapse:collapse;text-align:center;margin-top:6px"><tr><th></th><th>Cl<sup>−</sup></th><th>SO<sub>4</sub><sup>2−</sup></th><th>CO<sub>3</sub><sup>2−</sup></th><th>OH<sup>−</sup></th><th>PO<sub>4</sub><sup>3−</sup></th></tr>'+

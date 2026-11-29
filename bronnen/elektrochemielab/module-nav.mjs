@@ -7,8 +7,8 @@ if(current){const opened=new Set(load());opened.add(current.id);save([...opened]
 const style=document.createElement("style");
 style.textContent=".elektro-route{margin:14px auto 18px;max-width:1100px;padding:12px;background:#fff;border:1px solid #d1d9e6;border-radius:12px;font:15px/1.45 Arial,sans-serif;color:#243149}.elektro-route__links{display:flex;flex-wrap:wrap;gap:8px}.elektro-route a{display:inline-flex;align-items:center;padding:10px 12px;min-height:44px;border:2px solid #cbd5e1;border-radius:8px;text-decoration:none;color:#35215f;background:white}.elektro-route a[aria-current=page]{background:#6d28d9;border-color:#6d28d9;color:white;font-weight:bold}.elektro-route a:focus-visible{outline:3px solid #6d28d9;outline-offset:2px}.elektro-route__caption{margin:7px 0 0;color:#56647b;font-size:13px}";document.head.append(style);
 if(current){
- const nav=document.createElement("nav");nav.className="elektro-route";nav.setAttribute("aria-label","Elektrochemielab: onderdelen");
- const title=document.createElement("p");title.textContent="Elektrochemielab · ontwikkelversie";title.style.margin="0 0 8px";title.style.fontWeight="bold";nav.append(title);
+ const nav=document.createElement("nav");nav.className="elektro-route";nav.setAttribute("aria-label","Elektrochemie: onderdelen");
+ const title=document.createElement("p");title.textContent="Elektrochemie · ontwikkelversie";title.style.margin="0 0 8px";title.style.fontWeight="bold";nav.append(title);
  const links=document.createElement("div");links.className="elektro-route__links";
  const back=document.createElement("a");back.href="./index.html";back.textContent="Overzicht";links.append(back);
  MODULES.forEach(m=>{const a=document.createElement("a");a.href="./"+m.file;a.textContent=m.label;if(m.id===current.id)a.setAttribute("aria-current","page");links.append(a)});nav.append(links);

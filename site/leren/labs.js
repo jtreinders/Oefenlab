@@ -19,43 +19,43 @@
 window.LEREN_LABS = [
 
   /* ---------- scheikunde ---------- */
-  { id: 'stoffenlab', titel: 'Stoffenlab', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html', oefen: 'tab',
+  { id: 'stoffenlab', titel: 'Stoffen', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['eig', 'veilig', 'rho', 'deeltjes', 'fasen', 'zuiver', 'traject', 'mengsels', 'reactie'] }] },
 
-  { id: 'stoffenlab-onderbouw', titel: 'Stoffenlab (onderbouw)', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html?niveau=onder', oefen: 'tab',
+  { id: 'stoffenlab-onderbouw', titel: 'Stoffen (onderbouw)', vak: 'scheikunde', bestand: '../scheikunde/stoffenlab.html?niveau=onder', oefen: 'tab',
     banken: [{ bank: 'stoffen-onderbouw', ld: ['herk', 'veilig', 'zuiver', 'helder', 'oplos', 'massa', 'volume', 'eerlijk', 'dicht', 'uitzet'] }] },
 
-  { id: 'scheidingslab', titel: 'Scheidingslab', vak: 'scheikunde', bestand: '../scheikunde/scheidingslab.html',
+  { id: 'scheidingslab', titel: 'Scheidingsmethoden', vak: 'scheikunde', bestand: '../scheikunde/scheidingslab.html',
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['zuiver', 'mengsels', 'scheiden'] }] },
 
-  { id: 'deeltjeslab', titel: 'Deeltjeslab', vak: 'scheikunde', bestand: '../scheikunde/deeltjeslab.html', oefen: 'tab',
+  { id: 'deeltjeslab', titel: 'Atomen en ionen', vak: 'scheikunde', bestand: '../scheikunde/deeltjeslab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }] },
 
-  { id: 'meetlab', titel: 'Meetlab', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
+  { id: 'meetlab', titel: 'Meten en eenheden', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }, { bank: 'water-3tl', ld: ['wconc'] }] },
 
-  { id: 'formulelab', titel: 'Formulelab', vak: 'scheikunde', bestand: '../scheikunde/formulelab.html',
+  { id: 'formulelab', titel: 'Formules en namen', vak: 'scheikunde', bestand: '../scheikunde/formulelab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['zout', 'molnaam'] }] },
 
-  { id: 'reactielab', titel: 'Reactielab', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
+  { id: 'reactielab', titel: 'Reactievergelijkingen', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
 
-  { id: 'chemisch-rekenlab', titel: 'Chemisch Rekenlab', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/index.html', oefen: 'tab',
+  { id: 'chemisch-rekenlab', titel: 'Chemisch rekenen', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'chemisch-rekenen', ld: ['molmassa', 'massaprocent', 'volprocent', 'verhouding', 'tabel', 'overmaat', 'aanpak'] }] },
 
-  { id: 'massalab', titel: 'Massalab', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
+  { id: 'massalab', titel: 'Massa en massapercentage', vak: 'scheikunde', bestand: '../scheikunde/massalab.html',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
-  { id: 'reactiesnelheidslab', titel: 'Reactiesnelheidslab', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
+  { id: 'reactiesnelheidslab', titel: 'Reactiesnelheid', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
-  { id: 'verbrandingslab', titel: 'Verbrandingslab', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
+  { id: 'verbrandingslab', titel: 'Verbranden en blussen', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
-  { id: 'zoutenlab', titel: 'Zoutenlab', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
+  { id: 'zoutenlab', titel: 'Zouten', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
     banken: [{ bank: 'zouten', ld: ['eig', 'tabel', 'regel', 'oplverg', 'samen', 'neerverg', 'tribune', 'maken', 'afscheiden', 'blok', 'zwaar', 'verwijder', 'grondwater', 'opperwater', 'ontharden', 'mac', 'herkennen', 'vlam'] }] },
-  { id: 'koolstoflab', titel: 'Koolstoflab', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
+  { id: 'koolstoflab', titel: 'Aardolie en kunststoffen', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
-  { id: 'schoonmaaklab', titel: 'Schoonmaaklab', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
+  { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
     banken: [{ bank: 'water-3tl', ld: ['wfunctie', 'wsoorten', 'wschoon', 'zeep', 'ontsmet', 'hard', 'kalkzeep', 'cosmbest', 'cosmnoem', 'cosmwerk'] }] },
-  { id: 'zuren-basenlab', titel: 'Zuren-en-basenlab', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
+  { id: 'zuren-basenlab', titel: 'Zuren en basen', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
     banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] },
       { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
 
