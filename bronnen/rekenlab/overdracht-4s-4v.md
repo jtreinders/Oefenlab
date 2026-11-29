@@ -29,6 +29,8 @@ Elk bronpakket doorliep Chromium en WebKit op 390 en 1280 px met de eigen bronpr
 
 De historische ijkpunten bewaren achtereenvolgens 61.760 modellen en 86 sessies (2.16.0), 66.880 modellen en 94 sessies (2.17.0), 72.000 modellen en 102 sessies (2.18.0) en 76.480 modellen en 109 sessies (2.19.0). De sessieversie bepaalt de vraagvorm en beheersingsgrens. De eerste antwoorden, hulpstatus, oude G1/G2/G3-registratie en resultaatcontract 1.0 blijven behouden.
 
+Op `acd4cedc8e3fada06c3eb3708cfc0aeb8045d20c` slaagt de Chromium-start met timerpolling ook bij onderdrukte animatieframes. De oude framepolling loopt in die gerichte proef vast terwijl de startknop beschikbaar is. De limiet blijft acht seconden. Alle zestien 4V-vormen zijn op deze commit via Chromium en WebKit op 390 en 1280 px herbeproefd. Lokaal slaagden 948 snelle Rekenlab-tests, beide bouwcontroles, de matrixcontrole en 101 Rekenhuis-modeltests. De [gerichte diagnose](https://github.com/jtreinders/Oefenlab/issues/780#issuecomment-7248335894) en [volledige vrijgaverun](https://github.com/jtreinders/Oefenlab/actions/runs/46207683775) leggen het browserbewijs vast.
+
 ## Openstaand werk
 
 - [#780](https://github.com/jtreinders/Oefenlab/issues/780), [#707](https://github.com/jtreinders/Oefenlab/issues/707) en [#583](https://github.com/jtreinders/Oefenlab/issues/583) horen bij de 4V-vrijgave. De centrale integratie volgt pas bij een volledig groene run op de actuele kandidaat. Volg het herstelbudget uit [de teststrategie](../../overdracht/rekenlab-teststrategie/README.md).
