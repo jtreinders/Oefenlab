@@ -1,6 +1,11 @@
 """Bouw zonder externe pakketten. Publicatie heeft geen bouwstap nodig."""
 from pathlib import Path
-import re,json,shutil
+import re,json,shutil,sys
+# Gearchiveerd (8-11-2026): dit lab is opgegaan in Stoffen (onderbouw). Bouwen zet de oude app
+# terug over de doorverwijspagina in site/. Daarom stopt het script, tenzij --forceer is meegegeven.
+if '--forceer' not in sys.argv:
+    sys.exit('Gestopt: het Stoffenonderzoekslab is gearchiveerd. Bouwen overschrijft de doorverwijspagina '
+             'site/natuurkunde/stoffenonderzoekslab/index.html. Zie BOUWEN.md. Toch bouwen? Gebruik --forceer.')
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
 TARGET=ROOT/'site/natuurkunde/stoffenonderzoekslab'

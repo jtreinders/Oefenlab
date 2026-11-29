@@ -1,6 +1,6 @@
 > **Gearchiveerd (8-11-2026).** Het Stoffenonderzoekslab is opgegaan in het Stoffenlab (niveau onderbouw,
 > `bronnen/stoffenlab/`). `site/natuurkunde/stoffenonderzoekslab/index.html` stuurt door naar
-> `scheikunde/stoffenlab.html?niveau=onder`. Draai `build.py` hier niet meer: dat zet de oude app terug.
+> `scheikunde/stoffenlab.html?niveau=onder`. Draai `build.py` hier niet meer: dat zet de oude app terug. Het script stopt daarom met een melding, tenzij je `--forceer` meegeeft.
 > De workflows bouwen en testen dit lab niet meer (akkoord JT, 8-11-2026). De oude bestanden blijven staan.
 
 # Stoffenonderzoekslab bouwen
