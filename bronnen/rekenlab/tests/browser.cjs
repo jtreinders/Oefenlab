@@ -1,26 +1,7 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
+require('./browser-test-temp.cjs')();
 const fs=require('node:fs');
-const os=require('node:os');
 const path=require('node:path');
-
-function useMemoryForBrowserProfiles(){
- if(process.platform!=='linux')return;
- const tmpfs=0x01021994;
- const sharedMemory='/dev/shm';
- let directory;
- try{
-  const current=fs.statfsSync(os.tmpdir());
-  const available=fs.statfsSync(sharedMemory);
-  // Kleine container-mounts bieden onvoldoende ruimte voor beide engines.
-  if(current.type===tmpfs||available.type!==tmpfs||available.bavail*available.bsize<1024**3)return;
-  directory=fs.mkdtempSync(path.join(sharedMemory,'rekenlab-browser-'));
- }catch{return;}
- process.env.TMPDIR=directory;
- process.once('exit',()=>fs.rmSync(directory,{recursive:true,force:true}));
-}
-
-// Playwright gebruikt deze locatie voor tijdelijke profielen van beide engines.
-useMemoryForBrowserProfiles();
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');

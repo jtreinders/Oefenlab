@@ -1,4 +1,5 @@
 // Echte UI/worker op een host die .mjs net als de productieserver verkeerd levert.
+require('./browser-test-temp.cjs')();
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
