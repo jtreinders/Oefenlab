@@ -2,7 +2,7 @@
    Eigen vragen, gemaakt naar de leerdoelen. Velden: zie banken/LEESMIJ.txt
    niv weglaten = alle niveaus van deze bank. */
 (function(){
-const LAB=(o,t='Oefen dit in het Stoffenlab')=>[`../scheikunde/stoffenlab.html?onderdeel=${o}&tab=uitleg`,t];
+const LAB=(o,t='Oefen dit bij Stoffen')=>[`../scheikunde/stoffenlab.html?onderdeel=${o}&tab=uitleg`,t];
 const H=['havo'];             // alleen havo/vwo
 const POPCORN='<p><b>Popcorn</b></p><p>Popcorn wordt gemaakt van maiskorrels. Maiskorrels bevatten vooral water en zetmeel. Het ‘poppen’ van maiskorrels kan vereenvoudigd als volgt worden beschreven.</p><p>Wanneer maiskorrels worden verwarmd, verdampt water. Maar de waterdamp blijft in de korrel gevangen, omdat de buitenste schil van de korrel erg stevig is. Wanneer de temperatuur in de korrel 180 °C bereikt, barst de schil: de korrel ‘popt’. Bij het ‘poppen’ komt de waterdamp vrij en wordt het zetmeel opgeblazen tot een soort schuim. Wanneer dit daarna afkoelt, stolt het zetmeel. Zo ontstaat popcorn.</p>';
 const MARA='<p>Mara onderzoekt hoeveel water ontsnapt bij het maken van popcorn. Ze bepaalt eerst de massa van 20 maiskorrels. Dan doet ze de korrels in een bekerglas en verhit deze met behulp van een brander totdat popcorn is ontstaan. Ze gebruikt hierbij een geluidloze blauwe vlam. Als alle 20 maiskorrels ‘gepopt’ zijn, bepaalt ze de massa van de popcorn.</p><table class="tabel"><tr><th></th><th>massa (gram)</th></tr><tr><td>20 maiskorrels</td><td>2,95</td></tr><tr><td>popcorn (20 gepopte korrels)</td><td>2,39</td></tr><tr><td>ontsnapt water</td><td>…</td></tr></table>';
@@ -31,8 +31,8 @@ TOETSLAB.add({
   {id:'traject',t:'Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel.',lab:LAB('kt')},
   {id:'mengsels',t:'Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen.',lab:LAB('mg')},
   {id:'reactie',t:'Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen.',lab:LAB('re')},
-  {id:'procent',rekenminimum:true,t:'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.',lab:['../scheikunde/meetlab.html','Oefen dit in het Meetlab']},
-  {id:'scheiden',rekenminimum:true,t:'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.',lab:['../scheikunde/scheidingslab.html','Oefen dit in het Scheidingslab']},
+  {id:'procent',rekenminimum:true,t:'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.',lab:['../scheikunde/meetlab.html','Oefen dit bij Meten en eenheden']},
+  {id:'scheiden',rekenminimum:true,t:'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.',lab:['../scheikunde/scheidingslab.html','Oefen dit bij Scheidingsmethoden']},
  ],
  vragen:[
  /* ---------- scheikundige ---------- */

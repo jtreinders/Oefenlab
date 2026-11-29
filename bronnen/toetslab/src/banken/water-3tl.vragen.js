@@ -5,9 +5,9 @@
    Zonder ionen en formules: reacties als reactieschema in woorden.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
 (function(){
-const SM=['../scheikunde/schoonmaak/index.html?tab=uitleg','Oefen dit in het Schoonmaaklab'];
-const ML=['../scheikunde/meetlab.html?onderdeel=cn&tab=uitleg','Oefen dit in het Meetlab'];
-const ZB=['../scheikunde/zuren-basen/index.html?niveau=3tl&tab=uitleg','Oefen dit in het Zuren-en-basenlab (3TL)'];
+const SM=['../scheikunde/schoonmaak/index.html?tab=uitleg','Oefen dit bij Zeep en schoonmaken'];
+const ML=['../scheikunde/meetlab.html?onderdeel=cn&tab=uitleg','Oefen dit bij Meten en eenheden'];
+const ZB=['../scheikunde/zuren-basen/index.html?niveau=3tl&tab=uitleg','Oefen dit bij Zuren en basen (3TL)'];
 
 const SPORT='Milan maakt zelf een sportdrankje. Hij lost 12 g suiker en 0,60 g keukenzout op in water. Hij vult aan tot 0,50 L.';
 const AZIJN='Een laborant controleert keukenazijn. Volgens de regels moet er minstens 1000 mg azijnzuur in 25 mL keukenazijn zitten. Ze doet 25 mL keukenazijn in een erlenmeyer, met een paar druppels fenolftaleïne, en titreert met natronloog. Bij het eindpunt heeft ze 17,5 mL natronloog toegevoegd. Gegeven: 1 mL natronloog komt overeen met 60 mg azijnzuur.';

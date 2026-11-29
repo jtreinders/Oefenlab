@@ -3,7 +3,7 @@
 'use strict';
 const tl=['vmbo-gt'];
 const jaren=[3,4];
-const lab=['../scheikunde/massalab.html','Oefen dit in het Massalab'];
+const lab=['../scheikunde/massalab.html','Oefen dit bij Massa en massapercentage'];
 const leerdoelen=[
   {id:'deeltjesmassa', t:'Je kunt de massa van een deeltje of formule-eenheid in u bepalen.'},
   {id:'massapercentage', t:'Je kunt een massapercentage uit een formule bepalen en ermee rekenen.'},
@@ -26,7 +26,7 @@ const procent={eenheid:'%',eenheidConversies:{'%':1}};
 
 const deeltjesmassa=[
   {id:'u-eenheid',type:'mc',rtti:'R',ftag:'begrip',
-    q:'Welke eenheid gebruik je in het Massalab voor de massa van één zuurstofatoom?',
+    q:'Welke eenheid gebruik je bij Massa en massapercentage voor de massa van één zuurstofatoom?',
     opts:['u','g','g/cm³','%'],a:0,uitleg:'De u is de atomaire massa-eenheid en past bij de massa van één atoom of deeltje.'},
   {id:'atoommassa-aflezen',type:'mc',rtti:'R',vaard:'bron',ftag:'aflezen',
     q:'Bij Mg staat atoomnummer 12 en atoommassa 24,3. Welk getal gebruik je voor de massa van één Mg-atoom?',
@@ -146,9 +146,9 @@ const massapercentage=[
     fouten:[[0.39,'0,39 is de uitkomst in g. In mg is het getal duizend keer zo groot.'],[610,'Je hebt het deel berekend dat geen natrium is.']],
     uitleg:'1,0 × 0,39 = 0,39 g natrium, dus 390 mg.'},
   {id:'aandeel-binasprecisie',type:'open',rtti:'I',jaren:[4],p:2,
-    q:'Twee leerlingen berekenen het massapercentage magnesium in MgO. De één gebruikt Mg 24 u, de ander 24,3 u. Beiden gebruiken O 16,0 u. Leg uit hoe hun uitkomsten kunnen verschillen. Welke invoer past bij Massalab?',
-    model:'Afgeronde atoommassa’s veranderen de verhouding. Massalab werkt met atoommassa’s op één decimaal en gebruikt voor Mg dus 24,3 u.',
-    punten:[['Legt uit dat het afronden van Mg de massaverhouding verandert.',1],['Kiest 24,3 u als invoer voor het Massalab.',1]]},
+    q:'Twee leerlingen berekenen het massapercentage magnesium in MgO. De één gebruikt Mg 24 u, de ander 24,3 u. Beiden gebruiken O 16,0 u. Leg uit hoe hun uitkomsten kunnen verschillen. Welke invoer past bij Massa en massapercentage?',
+    model:'Afgeronde atoommassa’s veranderen de verhouding. Massa en massapercentage werkt met atoommassa’s op één decimaal en gebruikt voor Mg dus 24,3 u.',
+    punten:[['Legt uit dat het afronden van Mg de massaverhouding verandert.',1],['Kiest 24,3 u als invoer voor het onderdeel Massa en massapercentage.',1]]},
 ];
 
 const massabehoud=[
@@ -445,7 +445,7 @@ const zoutVergelijken=[
     fouten:[[2.66,'Met één Cu per S reken je voor CuS. Tel hier twee Cu-atomen.'],[0.81,'Dat is ongeveer de massa zwavel.']],
     uitleg:'Massa koper = 4,00 × (2 × 63,5) : (2 × 63,5 + 32,1) = 3,19 g afgerond.'},
   {id:'zout-naam-bij-formule',type:'woord',exact:'naam',rtti:'T1',ftag:'begrip',
-    q:'Hoe heet Fe₃O₄? Gebruik de naam met beide Romeinse cijfers zoals in het Massalab.',
+    q:'Hoe heet Fe₃O₄? Gebruik de naam met beide Romeinse cijfers zoals bij Massa en massapercentage.',
     a:['ijzer(II,III)oxide','ijzer(II, III)oxide','ijzer(II,III)-oxide'],
     uitleg:'In Fe₃O₄ komen Fe²⁺ en Fe³⁺ voor. De naam is ijzer(II,III)oxide.'},
   {id:'zout-onzuiver-monster',type:'mc',rtti:'I',jaren:[4],ftag:'redenering',

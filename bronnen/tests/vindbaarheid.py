@@ -71,7 +71,7 @@ class Vindbaarheid(unittest.TestCase):
             self.assertEqual(pad.read_text(), eerste)
             self.assertIn('2026-11-05T12:00:00+01:00', eerste)  # Map-app: nieuw bestand telt.
             self.assertIn('2026-11-01T10:00:00+01:00', eerste)  # Homepage.
-            self.assertNotIn('2000-01-01', eerste)              # Formulelab: geen geschiedenis, geen datum.
+            self.assertNotIn('2000-01-01', eerste)              # Formules en namen: geen geschiedenis, geen datum.
             self.assertEqual(eerste.count('<lastmod>'), 2)
             self.assertEqual(len(v.sitemap_urls(pad)), 3)
             # Een deployment/documentatiecommit verandert geen paginadatums.

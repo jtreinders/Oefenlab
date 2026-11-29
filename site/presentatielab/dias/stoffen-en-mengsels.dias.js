@@ -3,11 +3,11 @@
    Het Stoffenlab draait live op een paar dia's (tabblad Vrij proberen). Uitleg over de opbouw: LEESMIJ.txt. */
 (function () {
 var SL = '../scheikunde/stoffenlab.html';
-function LAB(o) { return [SL + '?onderdeel=' + o + '&tab=uitleg', 'Oefen dit in het Stoffenlab']; }
+function LAB(o) { return [SL + '?onderdeel=' + o + '&tab=uitleg', 'Oefen dit bij Stoffen']; }
 /* Het Stoffenlab heeft geen kale weergave: dit verbergt op de dia de kop, de terug-link, de onderdeelkeuze,
    de knoppen Uitleg/Oefenen, de tips naar andere labs en de knoppen onderaan. */
 var KAAL = 'header.top,.wrap>a,nav.bottom,.parthead,.golinks,.morelabs,#left .card>p .small';
-function live(o, titel, h) { var src = SL + '?onderdeel=' + o + '&tab=verken'; return { src: src, kaal: KAAL, titel: 'Stoffenlab: ' + titel, h: h || 640, open: src, breed: true }; }
+function live(o, titel, h) { var src = SL + '?onderdeel=' + o + '&tab=verken'; return { src: src, kaal: KAAL, titel: 'Stoffen: ' + titel, h: h || 640, open: src, breed: true }; }
 var H = 'h';
 
 /* gevarensymbolen: dezelfde plaatjes als in het Stoffenlab en het Toetslab */
@@ -25,7 +25,7 @@ function ghsFig(namen) {
 
 PRESENTATIELAB.add({
   id: 'stoffen-en-mengsels', vak: 'scheikunde', titel: 'Stoffen en mengsels', jaren: [2, 3],
-  omschrijving: 'Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels, reacties en scheiden. Met het Stoffenlab live op het bord.',
+  omschrijving: 'Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels, reacties en scheiden. Met het onderdeel Stoffen live op het bord.',
   niveaus: [['g', 'vmbo GT/TL'], ['h', 'havo']],
   toets: 'stoffen-en-mengsels',
   leerdoelen: [
@@ -39,8 +39,8 @@ PRESENTATIELAB.add({
     { id: 'traject',  t: 'Je kunt aan smeltpunt, kookpunt of een traject zien of iets zuiver is of een mengsel.', lab: LAB('kt') },
     { id: 'mengsels', t: 'Je kunt oplossingen, suspensies en emulsies herkennen en uitleggen.', lab: LAB('mg') },
     { id: 'reactie',  t: 'Je kunt uitleggen wat een chemische reactie is en een reactieschema opstellen.', lab: LAB('re') },
-    { id: 'procent',  t: 'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.', lab: ['../scheikunde/meetlab.html', 'Oefen dit in het Meetlab'] },
-    { id: 'scheiden', t: 'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.', lab: ['../scheikunde/scheidingslab.html', 'Oefen dit in het Scheidingslab'] }
+    { id: 'procent',  t: 'Je kunt rekenen met massapercentage en daarvoor gegevens uit een tekst of tabel gebruiken.', lab: ['../scheikunde/meetlab.html', 'Oefen dit bij Meten en eenheden'] },
+    { id: 'scheiden', t: 'Je kunt een scheidingsmethode kiezen en uitleggen waarop die berust.', lab: ['../scheikunde/scheidingslab.html', 'Oefen dit bij Scheidingsmethoden'] }
   ],
   dias: [
 
