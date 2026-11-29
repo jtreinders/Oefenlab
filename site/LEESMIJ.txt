@@ -15,7 +15,7 @@ INDELING
   natuurkunde/krachten/        overzicht, krachten-tekenen, krachten-samenstellen
   natuurkunde/straling/        animatie achter een vraag (zie hieronder)
   gedeeld/oefenlab.css         gedeelde opmaak (nu gebruikt door Geodriehoek en Koershoekmeter)
-  gedeeld/three-r128/          oudere 3D-bibliotheek (Spijsverteringslab heeft nu een eigen kopie)
+  gedeeld/three-r128/          oudere 3D-bibliotheek (Spijsvertering heeft nu een eigen kopie)
   scheikunde/       stoffenlab, scheidingslab, deeltjeslab, meetlab, formulelab, reactielab, massalab, titreerlab
   aardrijkskunde/   boerenlab-sahel, boerenlab-groningen
   biologie/         ecosysteemlab

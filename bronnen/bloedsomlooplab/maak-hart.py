@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maakt de beeldbestanden voor de hartdoorsnede in het Bloedsomlooplab.
+"""Maakt de beeldbestanden voor de hartdoorsnede bij Hart en bloedsomloop.
 
 Bron:   bronnen/bloedsomlooplab/hart-v3/referentie.png  (AI-beeld, door JT gekozen als uitgangspunt)
 Maakt:  site/biologie/bloedsomloop/hart-v3.jpg          het hart zonder ingebakken labels en zonder kleppen, op een lichte achtergrond
@@ -230,7 +230,7 @@ data = {
     'boezems': veld(HOLTES['boezems'], 15), 'kamers': veld(HOLTES['kamers'], 24),
     'slippen': vakken,
 }
-kop = '/* Bloedsomlooplab – gegevens bij de hartdoorsnede. Gemaakt door bronnen/bloedsomlooplab/maak-hart.py; niet met de hand wijzigen. */\n'
+kop = '/* Hart en bloedsomloop – gegevens bij de hartdoorsnede. Gemaakt door bronnen/bloedsomlooplab/maak-hart.py; niet met de hand wijzigen. */\n'
 with open(os.path.join(UIT, 'bloedsomloop-hart-data.js'), 'w', encoding='utf-8') as f:
     f.write(kop + 'window.HART_DATA=' + json.dumps(data, separators=(',', ':')) + ';\n')
 

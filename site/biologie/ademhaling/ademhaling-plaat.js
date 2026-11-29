@@ -23,7 +23,7 @@ var D = {
   middenrif: {naam: 'middenrif', tekst: 'Een stevige, platte pees met spieren, onder de longen. Het scheidt de borstholte van de buikholte. Bij de buikademhaling trekt het middenrif samen en wordt het platter: de borstholte wordt groter en je ademt in. Ontspant het, dan wordt het weer bol en adem je uit.'},
   ademcentrum: {naam: 'ademcentrum', tekst: 'Een deel van je hersenen (in de hersenstam). Het regelt hoe vaak en hoe diep je ademhaalt. Zit er meer koolstofdioxide in je bloed, dan stuurt het ademcentrum meer signalen naar je ademhalingsspieren. Je gaat dan sneller en dieper ademen.'},
   halsslagader: {naam: 'halsslagader', tekst: 'In de halsslagaders zitten zintuigen. Die meten hoeveel koolstofdioxide er in je bloed zit. Ze geven dat door aan je hersenen.'},
-  hart: {naam: 'hart', tekst: 'Hoort bij de bloedsomloop. Het ligt tussen de longen, een beetje naar links. Het hart pompt zuurstofrijk bloed uit de longen naar al je cellen. Kijk ook in het Bloedsomlooplab.'}
+  hart: {naam: 'hart', tekst: 'Hoort bij de bloedsomloop. Het ligt tussen de longen, een beetje naar links. Het hart pompt zuurstofrijk bloed uit de longen naar al je cellen. Kijk ook bij Hart en bloedsomloop.'}
 };
 var VOLGORDE = ['neusholte', 'mondholte', 'keelholte', 'luchtpijp', 'slokdarm', 'bronchien', 'longen', 'longblaasjes', 'ribben', 'tussenribspieren', 'middenrif', 'ademcentrum', 'halsslagader', 'hart'];
 

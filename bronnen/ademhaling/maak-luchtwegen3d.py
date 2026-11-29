@@ -78,7 +78,7 @@ def main(pad):
                               'i': base64.b64encode(f.astype('<u4' if groot32 else '<u2').tobytes()).decode(),
                               'i32': groot32}
         print(naam, len(v), 'punten', len(f), 'vlakjes')
-    kop = ('/* Ademhalingslab - 3D-model van de luchtwegen en longen (vereenvoudigd).\n'
+    kop = ('/* Ademhaling - 3D-model van de luchtwegen en longen (vereenvoudigd).\n'
            '   Bron: NIH 3D, "Respiratory System (Lungs) - Visible Human Male" (3DPX-013408),\n'
            '   gemaakt door Kristen Browne voor het NLM3D-project. Licentie: CC BY 4.0\n'
            '   (https://creativecommons.org/licenses/by/4.0/). Bewerkt: opgesplitst, vereenvoudigd en omgezet.\n'

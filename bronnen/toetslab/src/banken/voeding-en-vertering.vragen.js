@@ -1,7 +1,7 @@
 /* Vragenbank: Voeding en vertering (biologie)
    Eigen vragen, gemaakt naar de leerdoelen van leerjaar 2. */
 (function(){
-const LAB=['../biologie/spijsvertering/spijsverteringslab.html','Oefen dit in het Spijsverteringslab'];
+const LAB=['../biologie/spijsvertering/spijsverteringslab.html','Oefen dit bij Spijsvertering'];
 const KG=['vmbo-kgt','vmbo-gt','havo'], GT=['vmbo-gt','havo'];
 const FIETS='<p>Een broodje levert 170 kcal. Bij fietsen verbruik je ongeveer 10 kcal per minuut.</p>';
 const T_CHAMP='<p>Sommige mensen eten geen vlees. Ze zoeken producten die vlees kunnen vervangen. Per 100 gram:</p><table class="tabel"><tr><th></th><th>eiwit (g)</th><th>vet (g)</th><th>koolhydraten (g)</th><th>energie (kJ)</th></tr><tr><td>champignons</td><td>2,7</td><td>0</td><td>0,3</td><td>71</td></tr><tr><td>rundvlees</td><td>23,8</td><td>3,5</td><td>0</td><td>534</td></tr><tr><td>varkensvlees</td><td>21</td><td>3</td><td>0</td><td>468</td></tr></table>';
