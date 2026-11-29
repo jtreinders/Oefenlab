@@ -450,9 +450,24 @@ RENDER.koppel=(q,el,v,set,done)=>{ const A=v||{}; el.innerHTML=`<div class="rije
   if(done) el.querySelectorAll('select').forEach(s=>{ s.classList.add(q.paren[s.dataset.k][1]===s.value?'ok':'no'); }); };
 SCORE.koppel=(q,v)=>{ const A=v||{}; const g=q.paren.filter((p,k)=>A[k]===p[1]).length; return {pt:Math.round(g/q.paren.length*maxP(q)*2)/2}; };
 /* volgorde: items in de goede volgorde */
-RENDER.volgorde=(q,el,v,set,done)=>{ let o=v||q._ord.slice(); const draw=()=>{ el.innerHTML=`<ol class="volg">${o.map((i,k)=>`<li class="${done?(i===k?'ok':'no'):''}"><span>${q.items[i]}</span>${done?'':`<span class="pijlen"><button type="button" class="ol-btn-ghost" data-u="${k}" ${k===0?'disabled':''} aria-label="omhoog">↑</button><button type="button" class="ol-btn-ghost" data-d="${k}" ${k===o.length-1?'disabled':''} aria-label="omlaag">↓</button></span>`}</li>`).join('')}</ol>`;
-    el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.u; [o[k-1],o[k]]=[o[k],o[k-1]]; set(o.slice()); draw(); });
-    el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.d; [o[k+1],o[k]]=[o[k],o[k+1]]; set(o.slice()); draw(); }); }; draw(); if(!v) set(o.slice()); };
+RENDER.volgorde=(q,el,v,set,done)=>{
+  const o=v||q._ord.slice();
+  const verplaats=(k,delta)=>{
+    const doel=k+delta;
+    [o[k],o[doel]]=[o[doel],o[k]];
+    set(o.slice());
+    draw();
+    const richting=doel===0?'d':doel===o.length-1?'u':delta<0?'u':'d';
+    el.querySelector(`[data-${richting}="${doel}"]`).focus();
+  };
+  const draw=()=>{
+    el.innerHTML=`<ol class="volg">${o.map((i,k)=>`<li class="${done?(i===k?'ok':'no'):''}"><span>${q.items[i]}</span>${done?'':`<span class="pijlen"><button type="button" class="ol-btn-ghost" data-u="${k}" ${k===0?'disabled':''} aria-label="Stap ${k+1} omhoog">↑</button><button type="button" class="ol-btn-ghost" data-d="${k}" ${k===o.length-1?'disabled':''} aria-label="Stap ${k+1} omlaag">↓</button></span>`}</li>`).join('')}</ol>`;
+    el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>verplaats(+b.dataset.u,-1));
+    el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>verplaats(+b.dataset.d,1));
+  };
+  draw();
+  if(!v) set(o.slice());
+};
 SCORE.volgorde=(q,v)=>{ const o=Array.isArray(v)?v:[]; if(o.length!==q.items.length||new Set(o).size!==o.length||o.some(i=>!Number.isInteger(i)||i<0||i>=q.items.length)) return {pt:0}; const g=o.filter((i,k)=>i===k).length; return {pt:g===o.length?maxP(q):Math.round(g/o.length*maxP(q)*2)/2*(o.length>2?1:0)}; };
 /* open vraag: model = antwoordmodel, punten = [[omschrijving, punten]] — de leerling kijkt zelf na */
 RENDER.open=(q,el,v,set,done)=>{ el.innerHTML=`<textarea class="ol-input open" id="oin" rows="4" ${done?'disabled':''} aria-label="jouw antwoord">${esc(v??'')}</textarea>`; const t=$('#oin'); t.oninput=()=>set(t.value.trim()?t.value:null); };
@@ -1675,6 +1690,7 @@ setup('kracht-pijl',interactive(true),K.scorePijl,q=>E(q.model)+K.plot(q,{antwoo
 <script src="banken/verbrandingen.vragen.js"></script>
 <script src="banken/vergelijkingen.vragen.js"></script>
 <script src="banken/vlakke-figuren.vragen.js"></script>
+<script src="banken/vmbo-scheidingslab.vragen.js"></script>
 <script src="banken/voeding-en-vertering.vragen.js"></script>
 <script src="banken/water-3tl.vragen.js"></script>
 <script src="banken/water.vragen.js"></script>

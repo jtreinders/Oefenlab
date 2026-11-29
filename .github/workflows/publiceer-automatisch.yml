@@ -1,4 +1,5 @@
-name: Site publiceren via SFTP
+name: Site publiceren via SFTP (buiten gebruik)
+# Buiten gebruik sinds 29-11-2026: JT publiceert met een ZIP in Plesk (zie AGENTS.md).
 
 # Automatisch publiceren na een merge staat uit (besluit JT 11-11-2026).
 # Publiceren gebeurt alleen nog als iemand deze workflow handmatig start
