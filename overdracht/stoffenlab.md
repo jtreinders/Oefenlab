@@ -1,5 +1,11 @@
 # Overdracht: Stoffenlab-familie (6 labs uit één broncode)
 
+## Oefentoets voor Scheidingslab (#646)
+
+Via **Oefentoets Scheidingsmethoden** ga je vanuit Scheidingslab naar Toetslab.
+Het [dekkingsrapport](toetslab-scheidingslab.md) beschrijft de vragen voor
+vmbo BB, KB en TL en de koppeling met de uitleg in het lab.
+
 De [Stoffenlab-oefentoets voor vmbo BB, KB en TL](toetslab-stoffenlab.md)
 staat in het Toetslab. De vragen over meten en dichtheid verwijzen naar de
 uitleg in de onderbouwstand. Vragen over fasen, deeltjes en kookgedrag
