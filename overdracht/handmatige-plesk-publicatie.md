@@ -16,7 +16,8 @@ De ZIP wordt gemaakt door `tools/maak-site-zip.py`. `versie.json` bevat de volle
 1. Maak zo nodig een herstelkopie van de bestaande `httpdocs`-inhoud; verwijder onbekende hostingbestanden niet blind.
 2. Upload de **binnenste** `oefenlab-site.zip` naar `httpdocs` en pak de bestanden **rechtstreeks** in `httpdocs` uit, niet in `httpdocs/site` of `httpdocs/oefenlab-site`.
 3. Controleer dat het uitpakken volledig is afgerond. Een handmatige ZIP-extractie is niet atomair: bij een onderbreking kunnen oude en nieuwe bestanden door elkaar staan. Start dan niet meteen een volgende wijziging; herstel of pak hetzelfde pakket opnieuw volledig uit.
-4. Let op bestandsrechten en webservertoegang: `versie.json`, `robots.txt` en `sitemap.xml` moeten via HTTPS leesbaar zijn. HTTP 200 met een HTML-foutpagina is geen succes.
+4. Uitpakken verwijdert niets. Bestanden die uit `main` zijn verdwenen, blijven online staan. Haal die zo nodig zelf weg in Plesk. Het pakket is ongeveer 90 MB (2.248 bestanden, stand 29-11-2026).
+5. Let op bestandsrechten en webservertoegang: `versie.json`, `robots.txt` en `sitemap.xml` moeten via HTTPS leesbaar zijn. HTTP 200 met een HTML-foutpagina is geen succes.
 
 ## Alleen-lezen controle na upload (zonder browser)
 
