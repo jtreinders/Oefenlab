@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schoonmaaklab</title>
+<title>Zeep en schoonmaken</title>
 <meta name="description" content="Oefen met water als oplosmiddel en spoelmiddel, soorten water, zeep, ontsmetten, hard en zacht water en cosmetica.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -25,7 +25,7 @@
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Schoonmaaklab <small>water, zeep en verzorging</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Zeep en schoonmaken <small>water, zeep en verzorging</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -46,7 +46,7 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
-    <p><b>Aansluiting.</b> NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: §1 Water is overal (functies van water, soorten water), §2 Schoonmaken met water en zeep (oplosmiddel en spoelmiddel, het zeepmolecuul, emulsie, ontsmetten, hard en zacht water, kalkzeep) en §3 Verzorging van huid, haar en gebit (cosmetica, crème, shampoo, tandpasta). Concentratie (g/L) staat in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>; zure en basische oplossingen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab (niveau 3TL)</a>.</p>
+    <p><b>Aansluiting.</b> NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: §1 Water is overal (functies van water, soorten water), §2 Schoonmaken met water en zeep (oplosmiddel en spoelmiddel, het zeepmolecuul, emulsie, ontsmetten, hard en zacht water, kalkzeep) en §3 Verzorging van huid, haar en gebit (cosmetica, crème, shampoo, tandpasta). Concentratie (g/L) staat bij <a href="../meetlab.html?onderdeel=cn">Meten en eenheden</a>; zure en basische oplossingen bij <a href="../zuren-basen/?niveau=3tl">Zuren en basen (niveau 3TL)</a>.</p>
     <p><b>Model.</b> Alle beelden zijn schematisch. Het zeepmolecuul is getekend als bolletje (kop) met een staart; de schudtest is een model: de hoeveelheid schuim en kalkzeep loopt lineair met de hardheid (0–20 °DH). De uitleg over polair en apolair (water, vet, hydrofiel en hydrofoob) staat als <b>PLUS</b>-stap in de Uitleg; die gaat verder dan 3TL. De opbouw volgt de aantekeningen van JT.</p>
     <p><b>Beeld.</b> Foto's uit de beeldbank van Oefenlab (emulsie, indampen). Alle tekeningen zijn eigen SVG.</p>
   </details>
@@ -247,7 +247,7 @@ function renderOefen(){
       <span class="lvnum">${p.mastered?'✓':l.id}</span>
       <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small">Je voortgang blijft bewaard in deze browser. Concentratie in g/L oefen je in het <a href="../meetlab.html?onderdeel=cn">Meetlab</a>, zuren en basen in het <a href="../zuren-basen/?niveau=3tl">Zuren-en-basenlab</a>. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.</p></section>`;
+    <p class="small">Je voortgang blijft bewaard in deze browser. Concentratie in g/L oefen je bij <a href="../meetlab.html?onderdeel=cn">Meten en eenheden</a>, zuren en basen bij <a href="../zuren-basen/?niveau=3tl">Zuren en basen</a>. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=water-3tl">oefentoets Water, schoonmaken, zuren en basen</a> in het Toetslab.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}

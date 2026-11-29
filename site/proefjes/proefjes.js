@@ -52,7 +52,7 @@
       misvatting: 'Vaak hoor je: "Het gaat om hard en snel duwen." Snelheid helpt wel, maar zonder duim knikt het rietje ook als je heel hard duwt. De opgesloten lucht is het geheim.',
       probeer: ['Werkt het ook met een aardappel?', 'Knip het rietje korter. Gaat het dan makkelijker?', 'Probeer een buigrietje met de knik in het midden.'],
       veilig: ['Houd je hand niet onder de appel.', 'Gebruik geen glazen of metalen rietjes.'],
-      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'Goedkoop en snel. Harde appels werken minder goed dan zachte. Mooie opener voor druk in gassen: laat eerst zonder duim proberen.',
       tek: {
         voor: S(tafel + glas(125, 160, 70, 52) + '<circle class="ap" cx="160" cy="128" r="36"/><path class="l dun" d="M160 92 q4 -10 12 -12"/>' +
@@ -123,7 +123,7 @@
       misvatting: 'Vaak hoor je: "Rook gaat altijd omhoog." Alleen hete rook stijgt. Koude rook kan juist laag blijven hangen, bijvoorbeeld bij een brand in een gebouw nadat de rook is afgekoeld.',
       probeer: ['Maak het buisje langer of korter. Stroomt er meer of minder rook naar beneden?', 'Zet het glas in koud water. Verandert de waterval?'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Doe het onder een afzuigkap of buiten zonder wind.', 'Adem de rook niet in.', 'Houd een bakje water klaar en doof het papier daarin.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Verbrandingslab', '../scheikunde/verbranding/']],
+      past: [['Gassen en druk', '../natuurkunde/gaslab.html'], ['Verbranden en blussen', '../scheikunde/verbranding/']],
       docent: 'Werkt het best met dun printpapier en een strak gerold buisje. Wierookstokjes in een fles met een slangetje geven een rustiger effect. Brandmelders!',
       tek: {
         voor: S(tafel + glas(130, 110, 80, 102) + '<line class="pa" x1="200" y1="150" x2="270" y2="40"/>' + '<path class="l dun" d="M268 44 l-12 -6 M268 44 l6 -12"/>' + tekst(90, 40, 'papieren buisje')),
@@ -195,7 +195,7 @@
       misvatting: 'Vaak hoor je: "De kaars verbruikt de zuurstof, en het water komt op de lege plek." Dat is niet de belangrijkste reden. Het meeste water stijgt pas als de vlam al uit is: door afkoeling.',
       probeer: ['Gebruik twee of drie lichtjes onder hetzelfde glas. Stijgt het water hoger? (Meer warmte, maar niet meer zuurstof!)', 'Zet het glas heel langzaam of juist snel over de vlam. Wat verandert er?'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Haren vast en geen loshangende mouwen.', 'Het glas kan warm worden. Laat het even afkoelen.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Verbrandingslab', '../scheikunde/verbranding/']],
+      past: [['Gassen en druk', '../natuurkunde/gaslab.html'], ['Verbranden en blussen', '../scheikunde/verbranding/']],
       docent: 'Klassieke misconceptie, ook in schoolboeken. Laat leerlingen het moment van stijgen filmen met de telefoon (slow motion). Met meer kaarsjes stijgt het water hoger: een sterk argument tegen de zuurstofverklaring.',
       tek: {
         voor: S('<path class="l" d="M40 190 q120 40 240 0"/><rect class="w" x="50" y="186" width="220" height="12" rx="6"/>' + '<rect class="ka" x="148" y="168" width="24" height="20"/>' + vlam(160, 166) +
@@ -338,7 +338,7 @@
       misvatting: 'Vaak hoor je: "Het water wordt bevroren tot sneeuw." Het voelt koud omdat er water verdampt, maar er is niets bevroren. Het water zit vast in een netwerk.',
       probeer: ['Strooi een snufje zout op de sneeuw. Wat gebeurt er?', 'Vergelijk kraanwater en gedestilleerd water. Welk neemt meer water op?'],
       veilig: ['Adem het poeder niet in en eet het niet.', 'Gooi de sneeuw bij het restafval, niet door de gootsteen of wc: dat geeft verstopping.'],
-      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder']],
       docent: 'Polymeerkorrels zijn ook los te koop als "instant snow". Mooi bij stofeigenschappen, polymeren en bij zouten (osmose).',
       tek: {
         voor: S(tafel + glas(120, 100, 80, 112) + '<g class="kr"><circle cx="140" cy="205" r="2.5"/><circle cx="150" cy="206" r="2.5"/><circle cx="160" cy="205" r="2.5"/><circle cx="170" cy="206" r="2.5"/><circle cx="180" cy="205" r="2.5"/><circle cx="155" cy="200" r="2.5"/><circle cx="165" cy="200" r="2.5"/></g>' +
@@ -373,7 +373,7 @@
       misvatting: 'Vaak hoor je: "Het koper wordt door de magneet aangetrokken." Koper is niet magnetisch. Het draad beweegt alleen omdat er stroom door loopt.',
       probeer: ['Draai het magneetje om. Welke kant draait het hart nu op?', 'Maak een andere vorm: een spiraal of een dubbel hart.'],
       veilig: ['Laat het niet lang aan staan: draad en batterij worden heet.', 'Neodymiummagneten zijn sterk en kunnen je vingers knellen. Houd ze bij kleine kinderen vandaan: inslikken is gevaarlijk.', 'Gebruik nooit een oplaadbare lithiumbatterij.'],
-      past: [['Magnetismelab', '../natuurkunde/magnetismelab/'], ['Verbrandingsmotoren', '../techniek/motorenlab/']],
+      past: [['Magnetisme', '../natuurkunde/magnetismelab/'], ['Verbrandingsmotoren', '../techniek/motorenlab/']],
       docent: 'Gebruik een alkalinebatterij. Het draad moet licht en symmetrisch zijn. Goede instap voor de lorentzkracht en de elektromotor (rechterhandregel in de bovenbouw).',
       tek: {
         voor: S(tafel + '<rect class="ma" x="140" y="196" width="40" height="16" rx="2"/>' + '<rect class="bt" x="145" y="96" width="30" height="100" rx="3"/><rect class="l" x="155" y="90" width="10" height="6"/>' +
@@ -444,7 +444,7 @@
       misvatting: 'Vaak hoor je: "De citroen is de batterij." De energie komt uit het zink dat oplost. Met een aardappel, azijn of zout water werkt het ook.',
       probeer: ['Vervang de citroen door een aardappel of een bakje azijn.', 'Meet de spanning met een multimeter bij één, twee en drie helften.', 'Gebruik twee keer koper. Werkt het dan nog?'],
       veilig: ['Eet de citroen daarna niet op: er zit opgelost zink in.'],
-      past: [['Elektrochemielab', '../scheikunde/elektrochemielab/']],
+      past: [['Elektrochemie', '../scheikunde/elektrochemielab/']],
       docent: 'Laat leerlingen met de multimeter variëren: welk metaalpaar, welke elektrolyt, hoeveel cellen. Mooie onderzoeksopdracht.',
       tek: {
         voor: S(tafel + '<path class="ci" d="M40 210 a50 34 0 0 1 100 0z"/><path class="ci" d="M180 210 a50 34 0 0 1 100 0z"/>' +
@@ -483,7 +483,7 @@
       misvatting: 'Vaak hoor je: "Het glas is leeg." Het glas is niet leeg: het zit vol lucht. Dat is precies waarom het werkt.',
       probeer: ['Houd het glas onder water een beetje schuin. Wat zie je ontsnappen?', 'Plak een strookje papier aan de binnenkant om te zien hoe ver het water komt bij verschillende diepten.'],
       veilig: ['Gebruik een stevig glas of een doorzichtige plastic beker.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Druk', '../natuurkunde/druk.html']],
+      past: [['Gassen en druk', '../natuurkunde/gaslab.html'], ['Druk', '../natuurkunde/druk.html']],
       docent: 'In het filmpje wordt een bankbiljet gebruikt; een zakdoekje werkt net zo goed. Laat leerlingen met een groot doorzichtig glas het waterniveau binnen meten.',
       tek: {
         voor: S('<rect class="w" x="40" y="110" width="240" height="100"/><path class="l" d="M40 60 V210 H280 V60"/>' + glasOm(125, 20, 70, 70) + '<path class="pz" d="M130 24 q30 20 60 0 v18 q-30 12 -60 0z"/>' + pijl(240, 30, 240, 80)),
@@ -555,7 +555,7 @@
       misvatting: 'Vaak hoor je: "Het water maakt het rubber dikker." Het rubber is even dik. Het water voert de warmte af.',
       probeer: ['Probeer een lichte en een donkere ballon. Welke knapt sneller?', 'Meet hoe lang het duurt bij verschillende afstanden van het vergrootglas.'],
       veilig: ['Kijk nooit door het vergrootglas naar de zon.', 'Richt het stipje nooit op huid, kleding, droog gras of papier.', 'Doe het met een volwassene erbij.'],
-      past: [['Materialenlab', '../natuurkunde/materialenlab.html']],
+      past: [['Materiaaleigenschappen', '../natuurkunde/materialenlab.html']],
       docent: 'Koppeling met soortelijke warmte en warmtetransport (stroming). Werkt het best in de zomer rond het middaguur.',
       tek: {
         voor: S('<circle class="zon" cx="40" cy="40" r="18"/>' + '<path class="bal2" d="M200 60 C270 60 280 180 200 186 C120 180 130 60 200 60z"/>' + '<path class="w" d="M138 150 Q200 200 262 150 Q258 182 200 186 Q142 182 138 150z"/>' +
@@ -627,7 +627,7 @@
       misvatting: 'Vaak hoor je: "Er is geen vuur nodig, dus het is geen verbranding." Het is wel een verbranding: een brandstof reageert met een stof die zuurstof levert. Alleen komt de zuurstof hier niet uit de lucht.',
       probeer: ['Docent: vergelijk grove kristallen met fijn poeder. Welke start sneller?', 'Docent: vergelijk koude en kamerwarme glycerol.'],
       veilig: ['Alleen als docentdemonstratie, in de zuurkast of buiten.', 'Veiligheidsbril, handschoenen, afstand; leerlingen niet laten mengen.', 'Bewaar kaliumpermanganaat en glycerol gescheiden en nooit in een afgesloten bakje samen.', 'Volg het veiligheidsblad en de regels van je school.'],
-      past: [['Verbrandingslab', '../scheikunde/verbranding/'], ['Reactiesnelheid', '../scheikunde/reactiesnelheid/'], ['Reactielab', '../scheikunde/reactielab.html']],
+      past: [['Verbranden en blussen', '../scheikunde/verbranding/'], ['Reactiesnelheid', '../scheikunde/reactiesnelheid/'], ['Reactievergelijkingen', '../scheikunde/reactielab.html']],
       docent: 'Kleine hoeveelheden. Glycerol niet uit een grote fles erboven gieten. Afval: laten uitbranden en afkoelen, resten volgens schoolprotocol. In het filmpje ligt het mengsel op houtkrullen; dat geeft een grotere brand en is niet nodig.',
       tek: {
         voor: S('<rect class="bk" x="60" y="190" width="200" height="22"/><path class="kp" d="M110 190 q50 -40 100 0z"/><path class="l dun" d="M150 176 q10 -6 20 0"/>' + '<path class="l" d="M200 60 l-30 80"/><path class="gl" d="M168 146 q-4 8 0 12 q4 -4 0 -12z"/>' + tekst(250, 50, 'glycerol') + tekst(160, 232, 'kaliumpermanganaat')),
@@ -662,7 +662,7 @@
       misvatting: 'Vaak hoor je: "CO₂ is zwaarder dan lucht, dus de laagste kaars dooft eerst." Dat geldt voor koud CO₂. Bij een vlam is het gas heet en stijgt het eerst op.',
       probeer: ['Gebruik een hogere of lagere bak. Verandert de tijd tussen de kaarsen?', 'Waarom is het bij brand slim om laag bij de grond te blijven?'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Zet de kaarsen op een onbrandbare plaat.', 'De bak wordt bovenin warm.'],
-      past: [['Verbrandingslab', '../scheikunde/verbranding/'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Verbranden en blussen', '../scheikunde/verbranding/'], ['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'Sterke koppeling met brandveiligheid: rook en hete gassen vullen een ruimte van boven naar beneden. Laat leerlingen eerst beredeneren met "CO₂ is zwaarder" en daarna de uitkomst verklaren.',
       tek: {
         voor: S(tafel + '<rect class="bk" x="70" y="200" width="180" height="12"/>' + '<rect class="ka" x="95" y="176" width="14" height="24"/><rect class="ka" x="153" y="146" width="14" height="54"/><rect class="ka" x="211" y="116" width="14" height="84"/>' +
@@ -699,7 +699,7 @@
       misvatting: 'Vaak hoor je: "Het kaartje wordt vastgezogen." Er is geen zuigkracht. De lucht buiten duwt het kaartje omhoog.',
       probeer: ['Vul het glas maar half. Werkt het dan ook? Waarom (niet)?', 'Prik een gaatje in de bodem van een plastic beker. Wat gebeurt er dan?', 'Probeer een stukje vliegengaas in plaats van karton.'],
       veilig: ['Gebruik liever een plastic beker als het glas kan vallen.'],
-      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'In het filmpje wordt een fles met een papiertje gebruikt; een glas met karton lukt beter. Mooie start voor luchtdruk (hPa) en de vergelijking met 10 meter water.',
       tek: {
         voor: S(tafel + glas(125, 90, 70, 122, 0.97) + '<rect class="kt" x="112" y="84" width="96" height="6"/>' + tekst(160, 60, 'vol glas, kaartje erop')),
@@ -771,7 +771,7 @@
       misvatting: 'Vaak hoor je: "De melk maakt het licht sterker." Het licht wordt niet sterker. Het wordt opzij gekaatst, zodat jij het kunt zien.',
       probeer: ['Vergelijk suikerwater, zout water en water met melk. Waar zie je de straal?', 'Blaas wat stof of damp in de lucht naast het glas. Zie je de straal dan ook in de lucht?'],
       veilig: ['Alleen een laserpen van klasse 1 of 2 (maximaal 1 milliwatt).', 'Schijn nooit in ogen of naar een spiegel.'],
-      past: [['Stoffenlab (mengsels)', '../scheikunde/stoffenlab.html?onderdeel=zm'], ['Reflections (licht)', '../natuurkunde/reflections.html']],
+      past: [['Stoffen (mengsels)', '../scheikunde/stoffenlab.html?onderdeel=zm'], ['Reflections (licht)', '../natuurkunde/reflections.html']],
       docent: 'Goed bruikbaar bij lichtstralen tekenen (licht gaat rechtdoor) en bij mengsels: oplossing, suspensie, emulsie en colloïd.',
       tek: {
         voor: S(tafel + glas(100, 60, 120, 152, 0.85) + '<rect class="la" x="10" y="140" width="50" height="12" rx="3"/><line class="ls" x1="60" y1="146" x2="102" y2="146"/>' + tekst(160, 40, 'schoon water: straal bijna onzichtbaar')),
@@ -804,7 +804,7 @@
       misvatting: 'Vaak hoor je: "De kleuren stoten elkaar af." Er is geen afstoting. Mengen gaat zonder roeren gewoon heel langzaam.',
       probeer: ['Gebruik koud en warm water. Waar gaat het sneller?', 'Doe er zout water in plaats van gewoon water. Wat verandert er?', 'Leg één snoepje in het midden. Wat gebeurt er nu?'],
       veilig: ['Gebruik geen kokend water.'],
-      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder']],
       docent: 'Mooi bij oplossen, diffusie en het deeltjesmodel. Laat leerlingen een fotoserie maken en de tijd meten bij verschillende watertemperaturen.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="125" rx="130" ry="95"/><ellipse class="l dun" cx="160" cy="125" rx="100" ry="70"/>' +
@@ -840,7 +840,7 @@
       misvatting: 'Vaak hoor je: "De olie gaat koken." Er is niets heet. Het bruisen komt van koolstofdioxide uit het tablet.',
       probeer: ['Gebruik een heel tablet en een half tablet. Wat verandert er?', 'Schijn met een zaklamp van onderen door het glas.', 'Doe er een beetje zout in plaats van een tablet. Gebeurt er ook iets?'],
       veilig: ['Doe geen dop op de fles: het gas moet weg kunnen.', 'Gooi de olie bij het restafval, niet door de gootsteen.'],
-      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zuren en basen', '../scheikunde/zuren-basen/']],
+      past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zuren en basen', '../scheikunde/zuren-basen/']],
       docent: 'Combineert dichtheid, mengbaarheid (polair/apolair) en een gasvormende reactie. Leerlingen kunnen het gas aantonen met kalkwater (bovenbouw).',
       tek: {
         voor: S(tafel + '<rect class="ol" x="113" y="70" width="94" height="96"/><rect class="gw" x="113" y="166" width="94" height="43"/>' + glas(110, 50, 100, 162) + '<rect class="tb" x="150" y="20" width="20" height="8" rx="2"/>' + pijl(160, 32, 160, 60) + tekst(250, 110, 'olie') + tekst(250, 190, 'water')),
@@ -876,7 +876,7 @@
       misvatting: 'Vaak hoor je: "Zeep jaagt de bacteriën weg, net als de peper." Peper is geen bacterie en zeep duwt niets weg. Handen wassen werkt anders: zeep maakt vet en vuil los, en met afspoelen gaat het weg.',
       probeer: ['Werkt het een tweede keer in hetzelfde water? Waarom (niet)?', 'Probeer het met kaneel, glitters of talkpoeder.', 'Wat gebeurt er met een druppel olie in plaats van zeep?'],
       veilig: ['Wrijf geen peper of zeep in je ogen. Was je handen na afloop.'],
-      past: [['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/'], ['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      past: [['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/'], ['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder']],
       docent: 'Werkt maar één keer per bord water: daarna zit er overal zeep. Goede opstap naar de bouw van zeepmoleculen (kop en staart) en micellen.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="130" rx="135" ry="70"/><ellipse class="w" cx="160" cy="130" rx="110" ry="54"/>' + '<g class="pe">' + Array.from({ length: 70 }, (_, i) => { const a = i * 2.4, r = 6 + (i % 10) * 9.5; return `<circle cx="${(160 + Math.cos(a) * r).toFixed(0)}" cy="${(130 + Math.sin(a) * r * 0.48).toFixed(0)}" r="1.8"/>`; }).join('') + '</g>' +
@@ -912,7 +912,7 @@
       misvatting: 'Vaak hoor je: "Het schuim is helemaal veilig om aan te zitten." Met 3% en gist valt het mee, maar er kan nog waterstofperoxide in zitten. Het prikt in je ogen en kan je huid wit maken. Gebruik handschoenen en een bril.',
       probeer: ['Gebruik koud en warm gistwater. Welke gaat sneller? (Enzymen werken het best bij een bepaalde temperatuur.)', 'Probeer een stukje rauwe aardappel in plaats van gist.', 'Houd een gloeiende houtspaan in het schuim: zie je hem opvlammen? (Alleen op school.)'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Gebruik thuis alleen waterstofperoxide van 3%. Sterker is alleen voor school.', 'Veiligheidsbril en handschoenen; niet in je ogen of mond.', 'Spoel het schuim na afloop met veel water door de gootsteen.'],
-      past: [['Reactiesnelheid (katalysator)', '../scheikunde/reactiesnelheid/'], ['Reactielab', '../scheikunde/reactielab.html']],
+      past: [['Reactiesnelheid (katalysator)', '../scheikunde/reactiesnelheid/'], ['Reactievergelijkingen', '../scheikunde/reactielab.html']],
       docent: 'Uitstekend bij katalysatoren en enzymen (ook biologie). Laat de zuurstof aantonen met een gloeiende houtspaan. Met 30% H₂O₂ en KI: alleen docentdemo met gelaatsscherm.',
       tek: {
         voor: S('<rect class="bkb" x="50" y="200" width="220" height="14" rx="3"/>' + '<path class="fl" d="M135 200 Q110 200 110 170 Q110 140 150 125 V60 H170 V125 Q210 140 210 170 Q210 200 185 200z"/>' + '<path class="w" d="M114 175 Q120 140 151 128 H169 Q200 140 206 175 Q206 196 185 197 H135 Q114 196 114 175z"/>' +
@@ -948,7 +948,7 @@
       misvatting: 'Vaak hoor je: "Warmte stijgt op." Warmte zelf stijgt niet. Warme lucht stijgt, omdat koudere, dichtere lucht eronder zakt en haar omhoog duwt.',
       probeer: ['Hang de spiraal hoger en lager. Waar draait hij het snelst?', 'Knip de spiraal andersom. Draait hij nu de andere kant op?', 'Houd de spiraal boven een warme radiator.'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Houd het papier minstens 15 cm boven de vlam en laat het niet alleen.', 'Een spiraal van aluminium is veiliger dan papier.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html'], ['Weer en klimaat (luchtstromen)', '../aardrijkskunde/weerlab/']],
+      past: [['Gassen en druk', '../natuurkunde/gaslab.html'], ['Weer en klimaat (luchtstromen)', '../aardrijkskunde/weerlab/']],
       docent: 'Koppeling met warmtetransport (geleiding, stroming, straling) en met wind en weer. Een spiraal van een aluminium bakje voorkomt brand.',
       tek: {
         voor: S(tafel + '<path class="kl2" d="M135 212 q25 -20 50 0z"/><line class="l" x1="160" y1="200" x2="160" y2="40"/>' + '<rect class="ka" x="196" y="196" width="28" height="14" rx="3"/>' +
@@ -1017,7 +1017,7 @@
       misvatting: 'Vaak hoor je: "De magneet plakt aan het koper." Koper is niet magnetisch; buiten de buis blijft hij niet plakken. De rem ontstaat alleen doordat de magneet beweegt.',
       probeer: ['Gebruik een aluminium buis of een plastic buis. Wat verandert er?', 'Zaag een gleuf in de lengte van een (oude) buis. Valt de magneet dan sneller? Waarom?'],
       veilig: ['Neodymiummagneten zijn sterk en kunnen je vingers knellen of breken.', 'Houd ze uit de buurt van kleine kinderen (inslikken is gevaarlijk), telefoons en bankpassen.'],
-      past: [['Magnetismelab', '../natuurkunde/magnetismelab/']],
+      past: [['Magnetisme', '../natuurkunde/magnetismelab/']],
       docent: 'Bron: R. Tynan, "Alchemy: magic and illusion in science education" (Newton’s Nightmare). Werkt als goocheltruc: laat eerst een gewone plug vallen en verwissel dan stiekem met de magneet. Goed bij inductie en de dynamo.',
       tek: {
         voor: S(tafel + '<rect class="cub" x="140" y="20" width="40" height="190"/><rect class="ma" x="150" y="4" width="20" height="14" rx="2"/>' + tekst(240, 40, 'koperen buis') + tekst(70, 120, 'ijzer: zoef!')),
@@ -1087,7 +1087,7 @@
       misvatting: 'Vaak hoor je: "Een paperclip is zo licht dat hij drijft." Licht is hij wel, maar staal is zwaarder dan water. Het is de oppervlaktespanning die hem draagt.',
       probeer: ['Hoeveel paperclips krijg je drijvend op één kom water?', 'Vul een glas tot de rand en tel hoeveel muntjes erbij kunnen voordat het overloopt. Kijk naar de bolling.', 'Probeer het met zout water of met warm water.'],
       veilig: ['Geen bijzonderheden.'],
-      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder'], ['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/']],
+      past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes). Combineer met "Peper die vlucht voor zeep" en een overvol glas water: drie keer oppervlaktespanning, drie keer zeep.',
       tek: {
         voor: S('<path class="l" d="M40 90 Q40 200 160 200 Q280 200 280 90"/><path class="w" d="M43 110 Q48 197 160 197 Q272 197 277 110z"/>' + '<rect class="pc" x="140" y="40" width="40" height="12" rx="6"/><path class="l dun" d="M120 60 h80"/>' + tekst(160, 30, 'voorzichtig neerleggen')),
@@ -1121,7 +1121,7 @@
       misvatting: 'Vaak hoor je: "De ballon zit vol lucht." Er zit vooral koolstofdioxide in. Houd je een brandende lucifer in het gas uit de ballon, dan dooft hij (alleen op school).',
       probeer: ['Gebruik meer of minder soda. Meet de omtrek van de ballon met een touwtje.', 'Vervang de azijn door citroensap met een scheutje afwasmiddel: wat zie je?', 'Weeg alles voor en na de reactie, met de ballon erop. Blijft de massa gelijk? (Let op: een grote ballon krijgt ook opwaartse kracht van de lucht.)'],
       veilig: ['Houd de opening van de fles niet naar iemands gezicht.', 'Azijn prikt in je ogen; spoel met water.'],
-      past: [['Zuren en basen', '../scheikunde/zuren-basen/'], ['Reactielab', '../scheikunde/reactielab.html']],
+      past: [['Zuren en basen', '../scheikunde/zuren-basen/'], ['Reactievergelijkingen', '../scheikunde/reactielab.html']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes), met de varianten "magic lemon suds" en de vulkaan. Bij massabehoud meten: de opwaartse kracht op de opgeblazen ballon geeft een schijnbaar massaverlies; mooi discussiepunt in de bovenbouw.',
       tek: {
         voor: S(tafel + '<path class="fl" d="M130 212 V150 Q130 130 150 122 V100 H170 V122 Q190 130 190 150 V212z"/><rect class="w" x="133" y="180" width="54" height="29"/>' + '<path class="bal" d="M168 96 q40 0 50 30 q4 18 -16 16 q-24 -6 -34 -40z"/><g class="kr"><circle cx="205" cy="128" r="2"/><circle cx="200" cy="133" r="2"/><circle cx="210" cy="134" r="2"/></g>' + tekst(250, 90, 'soda in de ballon') + tekst(70, 195, 'azijn')),
@@ -1156,7 +1156,7 @@
       misvatting: 'Vaak hoor je: "Zout is warm, daarom smelt het ijs." Het zout geeft geen warmte. Het ijs wordt juist kouder als het smelt.',
       probeer: ['Zet in de vriezer een bekertje water en een bekertje zout water. Welke bevriest eerst?', 'Meet met een thermometer de temperatuur van ijs met en zonder zout.', 'Werkt suiker ook?'],
       veilig: ['Houd ijs met zout niet lang vast: het wordt zo koud dat het pijn doet aan je huid.'],
-      past: [['Stoffenlab', '../scheikunde/stoffenlab.html?niveau=onder']],
+      past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The magic of salt and water"). Met een thermometer in een bekerglas met ijs en zout is de temperatuurdaling goed te meten.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="180" rx="110" ry="24"/><rect class="ijs" x="130" y="130" width="60" height="50" rx="6"/>' + '<path class="dr2" d="M100 60 Q130 140 160 128 Q190 118 220 60"/>' + '<g class="kr"><circle cx="150" cy="128" r="2"/><circle cx="160" cy="125" r="2"/><circle cx="170" cy="128" r="2"/></g>' + tekst(160, 40, 'touwtje en zout')),
@@ -1190,7 +1190,7 @@
       misvatting: 'Vaak hoor je: "Het kanon blaast heel hard." Er komt maar een klein beetje lucht uit. Het geheim is de draaiende vorm, niet de kracht.',
       probeer: ['Maak het gat groter of kleiner. Bij welk gat schiet je het verst?', 'Doe wat rook van een wierookstokje in het bekertje en schiet in een donkere kamer met een lamp erop.', 'Maak een groot kanon van een emmer of doos.'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Zet het lichtje op een onbrandbare ondergrond en haren vast.', 'Schiet niet met rook in een ruimte met een rookmelder.'],
-      past: [['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "Vortex experiment"). Laat leerlingen een onderzoek opzetten: afstand waarop de vlam dooft bij verschillende gatgroottes.',
       tek: {
         voor: S(tafel + '<path class="bk" d="M40 110 L100 90 V170 L40 150z"/><path class="bal" d="M30 108 q-14 22 0 44 l10 -2 V110z"/><rect class="ka" x="250" y="186" width="30" height="14" rx="3"/>' + vlam(265, 184) + tekst(160, 60, 'tik op het ballonvel')),
@@ -1225,7 +1225,7 @@
       misvatting: 'Vaak hoor je: "De lucht moet om de bal heen een langere weg afleggen en gaat daarom sneller." Die uitleg klopt niet (ook niet bij een vliegtuigvleugel). De lucht gaat sneller omdat hij door een smalle opening moet.',
       probeer: ['Zet twee lege blikjes op een bedje van rietjes en blaas ertussen. Wat gebeurt er?', 'Houd twee vellen papier naast elkaar voor je mond en blaas ertussen.', 'Houd de pingpongbal in de straal van een föhn (koude stand). Waarom valt hij niet?'],
       veilig: ['Laat een volwassene de fles doorknippen; de rand is scherp.', 'Blaas niet te lang achter elkaar: je kunt duizelig worden.'],
-      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "Cooly Bernoulli" en "Moving cans"). Let op: de kit legt dit uit met "de lucht legt een langere weg af"; dat is de bekende misvatting van de gelijke doorlooptijd. Hier staat de juiste uitleg.',
       tek: {
         voor: S('<path class="l" d="M180 60 L70 110 V130 L180 180"/><path class="l" d="M20 120 H60"/><circle class="bal3" cx="140" cy="120" r="18"/>' + tekst(240, 60, 'trechter met bal')),
@@ -1260,7 +1260,7 @@
       misvatting: 'Vaak hoor je: "De lucht houdt de krant altijd vast." Duw je langzaam, dan gaat de krant gewoon omhoog. Het werkt alleen bij een snelle klap.',
       probeer: ['Gebruik een half vel en een heel vel krant. Wat maakt het uit?', 'Leg er een vel papier op in plaats van krant.'],
       veilig: ['Alleen met een volwassene erbij of op school.', 'Draag een veiligheidsbril: er kunnen splinters vliegen.', 'Sla met de zijkant van je hand, niet met een hamer.'],
-      past: [['Druk', '../natuurkunde/druk.html'], ['Gaslab', '../natuurkunde/gaslab.html']],
+      past: [['Druk', '../natuurkunde/druk.html'], ['Gassen en druk', '../natuurkunde/gaslab.html']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The newspaper trick"). Laat de leerlingen eerst de kracht van de lucht op de krant uitrekenen (F = p × A).',
       tek: {
         voor: S('<rect class="bk" x="20" y="130" width="200" height="90"/><rect class="lat" x="90" y="122" width="200" height="8"/><path class="kr2" d="M30 128 H200 L195 116 H35z"/>' + pijl(270, 70, 270, 112) + tekst(110, 100, 'krant over de lat')),
@@ -1295,7 +1295,7 @@
       misvatting: 'Vaak hoor je: "Een bel knapt door de lucht erin." De lucht is niet het probleem. Een bel knapt als het vlies ergens te dun wordt: door uitdrogen, door iets droogs of door zwaartekracht.',
       probeer: ['Steek een natte vinger in een bel. En een droge?', 'Blaas een bel in een bel in een bel.', 'Doe een beetje suiker of glycerol in het sop. Blijven de bellen langer heel?'],
       veilig: ['Zeep prikt in je ogen; spoel met water.'],
-      past: [['Schoonmaaklab (zeep)', '../scheikunde/schoonmaak/']],
+      past: [['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The unburstable bubble"). Leuk als goocheltruc: maak je eigen rietje stiekem nat en geef een vrijwilliger een droog rietje.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3b" x1="290" y1="40" x2="215" y2="120"/>' + tekst(80, 60, 'droog rietje: knal!')),

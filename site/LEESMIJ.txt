@@ -125,7 +125,7 @@ GOED OM TE WETEN
   - De startpagina is altijd licht, ook als het apparaat op donker staat.
   - Link per vak: jtreinders.nl/wiskunde, /natuurkunde, /scheikunde, /aardrijkskunde.
   - Open je de site vanaf je eigen computer (dubbelklik op index.html), dan
-    werken de 3D-weergave in Reactielab en Formulelab en de stralingsanimatie
+    werken de 3D-weergave in Reactievergelijkingen en Formules en namen en de stralingsanimatie
     niet of alleen met internet. Op de server werkt alles.
   - De zes lessen van Vergelijkingen zijn ongewijzigd. In de andere onderdelen
     zijn alleen de regels uit a en b hierboven aangepast.

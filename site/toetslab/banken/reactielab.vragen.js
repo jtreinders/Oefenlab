@@ -4,8 +4,8 @@
 const tl=['vmbo-gt'];
 const beide=[3,4];
 const vervolg={jaren:[4]};
-const uitlegLab=['../scheikunde/reactielab.html?tab=uitleg','Bekijk de uitleg in het Reactielab'];
-const oefenLab=['../scheikunde/reactielab.html?tab=oefen','Oefen dit in het Reactielab'];
+const uitlegLab=['../scheikunde/reactielab.html?tab=uitleg','Bekijk de uitleg bij Reactievergelijkingen'];
+const oefenLab=['../scheikunde/reactielab.html?tab=oefen','Oefen dit bij Reactievergelijkingen'];
 const leerdoelen=[
   {id:'herkennen',t:'Je kunt chemische reacties onderscheiden van andere veranderingen.',lab:uitlegLab},
   {id:'stoffenrol',t:'Je kunt beginstoffen en reactieproducten aanwijzen, ook als er andere stoffen aanwezig zijn.',lab:uitlegLab},
@@ -186,7 +186,7 @@ const balans=[
     'Voor de pijl staan twee H-atomen en twee Cl-atomen. Na de pijl staat er van elke soort één. Zet 2 voor HCl.','atoomtelling'),
   getal('coefficient-no','T1','Vul de ontbrekende coëfficiënt in: … NO + O₂ → 2 NO₂.',2,
     'Rechts staan twee N-atomen. Daarvoor heb je links 2 NO nodig. Links en rechts staan dan vier O-atomen.',[[1,'Met één NO staat er links maar één N-atoom.'],[4,'Vier is het totale aantal O-atomen per kant. Tel voor NO eerst N.']]),
-  open('controle-zilveroxide','T1','In het Reactielab zie je: 2 Ag₂O → 4 Ag + O₂. Toon met aantallen aan of de vergelijking klopt.',
+  open('controle-zilveroxide','T1','Bij Reactievergelijkingen zie je: 2 Ag₂O → 4 Ag + O₂. Toon met aantallen aan of de vergelijking klopt.',
     'De vergelijking klopt. Per kant: 4 Ag en 2 O.',
     ['Geeft aan elke kant 4 Ag.','Geeft aan elke kant 2 O en concludeert dat de vergelijking klopt.']),
   mc('verkleinen-kwikoxide','T1','Op het bord staat 4 HgO → 4 Hg + 2 O₂. Wat is de kleinste hele weergave van deze omzetting?',

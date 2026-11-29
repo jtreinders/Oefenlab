@@ -3,8 +3,8 @@
    verbrandingsvoorwaarden, blussen, rekenen aan reacties, (on)volledige verbranding,
    milieuvervuiling en reactiesnelheid. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const MA=['../scheikunde/massalab.html','Oefen dit in het Massalab'];
-const RL=['../scheikunde/reactielab.html?tab=uitleg','Oefen dit in het Reactielab'];
+const MA=['../scheikunde/massalab.html','Oefen dit bij Massa en massapercentage'];
+const RL=['../scheikunde/reactielab.html?tab=uitleg','Oefen dit bij Reactievergelijkingen'];
 
 const CARAVAN='Familie De Vries kampeert in het najaar. Het is koud, dus ze doen alle ramen van de caravan dicht. Ze koken op een gasstel met propaan (C<sub>3</sub>H<sub>8</sub>). Na een tijdje wordt de vlam geel en krijgt vader hoofdpijn.';
 const HOUTSKOOL='Bij de barbecue gebruik je houtskool. Houtskool is bijna zuivere koolstof. De verbranding is: C + O<sub>2</sub> → CO<sub>2</sub>. De massaverhouding is C : O<sub>2</sub> : CO<sub>2</sub> = 12,0 : 32,0 : 44,0.';

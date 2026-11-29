@@ -137,8 +137,8 @@ window.VAKKEN = [
 window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
@@ -146,8 +146,8 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "geluid",
-    titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    titel: "Geluid", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
     tekst: "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
     bestand: "natuurkunde/geluidlab.html"
   },
@@ -436,25 +436,25 @@ window.ONDERDELEN = [
   /* ================= Natuurkunde ================= */
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "Waterlab",
+    titel: "Water",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "NaSk Startlab",
+    titel: "Starten met NaSk",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
-    titel: "Schakelingenlab",
+    titel: "Schakelingen bouwen",
     schooltype: "beide", bouw: "beide", mobiel: false,
     soort: "Simulatie",
     tekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
@@ -466,42 +466,42 @@ window.ONDERDELEN = [
     titel: "Practicum elektriciteit",
     schooltype: "vmbo", bouw: "beide", mobiel: false,
     soort: "Oefenen",
-    tekst: "Opdrachten in het Schakelingenlab: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
+    tekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
     bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
-    titel: "Magnetismelab",
+    titel: "Magnetisme",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
     plaatje: "img/magnetismelab.jpg",
     bestand: "natuurkunde/magnetismelab/"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Bewegingslab",
+    titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.",
     plaatje: "img/bewegingslab.jpg",
     bestand: "natuurkunde/bewegingslab/"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Verkeerslab",
+    titel: "Remweg en veiligheid",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bereken reactieafstand, remweg en stopafstand. Test de tweesecondenregel, de APK-remtest en wat kreukelzone, gordel en airbag doen bij een botsing.",
     plaatje: "img/verkeerslab.jpg",
     bestand: "natuurkunde/verkeerslab.html"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Kracht-en-bewegingslab",
+    titel: "Kracht, beweging en energie",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
     plaatje: "img/kracht-en-beweging.jpg",
     bestand: "natuurkunde/kracht-en-beweging/"
@@ -510,7 +510,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
     plaatje: "img/krachten-tekenen.jpg",
     bestand: "natuurkunde/krachten/krachten-tekenen.html"
@@ -519,7 +519,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Veren en krachtmeters",
     schooltype: "beide",
-    soort: "Oefenen",
+    soort: "Lab",
     niveau: "3/4 vmbo, 3 vwo",
     tekst: "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek. Extra: elastisch of plastisch, en zwaartekracht op de maan. Vwo 3: rekenen met de veerconstante.",
     plaatje: "img/veren-krachtmeters.jpg",
@@ -529,7 +529,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
@@ -538,7 +538,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
@@ -547,7 +547,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Druk",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
@@ -578,7 +578,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "straling",
-    titel: "Animatie Straling",
+    titel: "Straling",
     soort: "Animatie",
     niveau: "4 vmbo",
     tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
@@ -589,18 +589,18 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Gaslab",
+    titel: "Gassen en druk",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
     bestand: "natuurkunde/gaslab.html"
   },
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Materialenlab",
+    titel: "Materiaaleigenschappen",
     schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
@@ -609,25 +609,25 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "heelal",
     titel: "Schaal van het universum",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
     plaatje: "img/schaal-universum.jpg",
     bestand: "natuurkunde/schaal-universum/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "heelal",
-    titel: "Heelallab",
+    titel: "Zon, maan en sterren",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zon, aarde en maan in 3D met verduisteringen, de sterrenhemel en het zonnestelsel, sterrenbeelden in 3D en de Melkweg. Reken ook met de AE.",
     plaatje: "img/heelallab.jpg",
     bestand: "natuurkunde/heelallab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "gravitatie",
-    titel: "Gravitatielab",
+    titel: "Gravitatie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
@@ -636,135 +636,135 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenlab onderbouw",
+    titel: "Stoffen (onderbouw)",
     schooltype: "vmbo", bouw: "onderbouw",
-    soort: "Leerpad",
-    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het Stoffenlab op niveau onderbouw.",
+    soort: "Lab",
+    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het onderdeel Stoffen op niveau onderbouw.",
     plaatje: "img/stoffenlab-onderbouw.jpg",
     bestand: "scheikunde/stoffenlab.html?niveau=onder"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenlab",
+    titel: "Stoffen",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties. Met een leerpad voor vmbo en havo/vwo.",
     plaatje: "img/stoffenlab.jpg",
     bestand: "scheikunde/stoffenlab.html?onderdeel=zm"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Scheidingslab",
+    titel: "Scheidingsmethoden",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.",
     plaatje: "img/scheidingslab.jpg",
     bestand: "scheikunde/scheidingslab.html"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Deeltjeslab",
+    titel: "Atomen en ionen",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
     bestand: "scheikunde/deeltjeslab.html"
   },
   {
     vak: "scheikunde", onderwerp: "formules",
-    titel: "Formulelab",
+    titel: "Formules en namen",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
     plaatje: "img/formulelab.jpg",
     bestand: "scheikunde/formulelab.html"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Reactielab",
+    titel: "Reactievergelijkingen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
     plaatje: "img/reactielab.jpg",
     bestand: "scheikunde/reactielab.html"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Reactiesnelheidslab",
+    titel: "Reactiesnelheid",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren.",
     plaatje: "img/reactiesnelheidslab.jpg",
     bestand: "scheikunde/reactiesnelheid/"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Verbrandingslab",
+    titel: "Verbranden en blussen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.",
     plaatje: "img/verbrandingslab.jpg",
     bestand: "scheikunde/verbranding/"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Meetlab",
+    titel: "Meten en eenheden",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
     plaatje: "img/meetlab.jpg",
     bestand: "scheikunde/meetlab.html"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Massalab",
+    titel: "Massa en massapercentage",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Chemisch Rekenlab",
+    titel: "Chemisch rekenen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
   {
     vak: "scheikunde", onderwerp: "zouten",
-    titel: "Zoutenlab",
+    titel: "Zouten",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Schoonmaaklab",
+    titel: "Zeep en schoonmaken",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
     plaatje: "img/schoonmaaklab.jpg",
     bestand: "scheikunde/schoonmaak/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
-    titel: "Zuren-en-basenlab",
+    titel: "Zuren en basen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
     plaatje: "img/zuren-basenlab.jpg",
     bestand: "scheikunde/zuren-basen/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
-    titel: "Koolstoflab",
+    titel: "Aardolie en kunststoffen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
@@ -798,9 +798,9 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
-    titel: "Titreerlab",
+    titel: "Titreren",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
@@ -810,7 +810,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Buffers",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
@@ -820,7 +820,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Amfolyten",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
     plaatje: "img/amfolyten.jpg",
     bestand: "scheikunde/amfolyten/"
@@ -828,18 +828,18 @@ window.ONDERDELEN = [
 
   {
     vak: "scheikunde", onderwerp: "elektrochemie",
-    titel: "Elektrochemielab",
+    titel: "Elektrochemie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Simulatie", tekst: "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
+    soort: "Lab", tekst: "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
     plaatje: "img/elektrochemielab.jpg",
     bestand: "scheikunde/elektrochemielab/"
   },
 
   {
     vak: "scheikunde", onderwerp: "biochemie",
-    titel: "Enzymlab",
+    titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"

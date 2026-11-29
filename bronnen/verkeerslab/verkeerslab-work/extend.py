@@ -12,7 +12,7 @@ s=s[:pos]+'''<g id="train" visibility="hidden" transform="translate(170 204)"><p
 ''' +s[pos:]
 s=s.replace('<text x="120" y="291">10 m</text>','<text id="scaleLabel" x="120" y="291">10 m</text>')
 s=s.replace('De voorkant van de auto bepaalt de afgelegde afstand. De auto is voor de leesbaarheid vergroot.','De rechterkant van het figuur is het meetpunt. Het figuur is voor de leesbaarheid vergroot.')
-s=s.replace('Verkeerslab · Vereenvoudigd natuurkundig model · Versie 1','Verkeerslab · Vereenvoudigd natuurkundig model · Versie 2')
+s=s.replace('Remweg en veiligheid · Vereenvoudigd natuurkundig model · Versie 1','Remweg en veiligheid · Vereenvoudigd natuurkundig model · Versie 2')
 s=s.replace('<h3>Een eerlijke proef</h3>','<h3>Vier situaties</h3><p>Kies een auto, trein, fietser of hardloper. Elke situatie heeft een eigen bewegend figuur, omgeving en startinstellingen. De trein gebruikt een ruimere afstandsschaal; lees daarom steeds het schaalbalkje.</p><p>De startwaarden zijn gekozen voor onderwijsproeven. Ze zijn geen meetgegevens of gegarandeerde remprestaties van echte voertuigen of personen. Bij fiets en hardloper is de massa inclusief de persoon; bij een trein is het de totale treinmassa.</p><p>Bij de hardloper betekent remmen: de loopsnelheid verminderen tot stilstand. Ook daar rekenen we vereenvoudigd met een constante vertraging. De stopgrens op het spoor is een seinlocatie. Een voetganger staat alleen bij de oversteekplaats voor de auto.</p><h3>Een eerlijke proef</h3>')
 (p/'shell.html').write_text(s)
 s=(p/'app.js').read_text()

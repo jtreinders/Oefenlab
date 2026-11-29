@@ -6,7 +6,7 @@
    Rekenvragen met de transformator alleen voor KB en TL (BB: geen CE-stof).
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const LAB=(n,t='Bekijk dit in het Magnetismelab')=>[`../natuurkunde/magnetismelab/index.html?tab=uitleg&stap=${n}`,t];
+const LAB=(n,t='Bekijk dit bij Magnetisme')=>[`../natuurkunde/magnetismelab/index.html?tab=uitleg&stap=${n}`,t];
 const KT=['vmbo-kgt','vmbo-gt'];
 
 TOETSLAB.add({

@@ -3,11 +3,11 @@
    (periodiek systeem, atoombouw, ionen, zouten en moleculaire stoffen, molecuulmassa en chemisch rekenen).
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const DL=(o,t='Oefen dit in het Deeltjeslab')=>[`../scheikunde/deeltjeslab.html?onderdeel=${o}&tab=uitleg`,t];
-const ML=(o,t='Oefen dit in het Meetlab')=>[`../scheikunde/meetlab.html?onderdeel=${o}&tab=uitleg`,t];
-const FL=['../scheikunde/formulelab.html','Oefen dit in het Formulelab'];
-const MA=['../scheikunde/massalab.html','Oefen dit in het Massalab'];
-const RL=['../scheikunde/reactielab.html?tab=uitleg','Oefen dit in het Reactielab'];
+const DL=(o,t='Oefen dit bij Atomen en ionen')=>[`../scheikunde/deeltjeslab.html?onderdeel=${o}&tab=uitleg`,t];
+const ML=(o,t='Oefen dit bij Meten en eenheden')=>[`../scheikunde/meetlab.html?onderdeel=${o}&tab=uitleg`,t];
+const FL=['../scheikunde/formulelab.html','Oefen dit bij Formules en namen'];
+const MA=['../scheikunde/massalab.html','Oefen dit bij Massa en massapercentage'];
+const RL=['../scheikunde/reactielab.html?tab=uitleg','Oefen dit bij Reactievergelijkingen'];
 
 /* ---------- tekeningen ---------- */
 const INK='#16233b';

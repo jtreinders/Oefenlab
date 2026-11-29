@@ -119,7 +119,7 @@ function renderUitleg(){
    </div>
    <div class="tablewrap"><table><thead><tr><th>Enzym</th><th>Gemaakt in</th><th>Werkt in</th><th>Breekt af</th><th>Tot</th><th>Beste pH</th></tr></thead>
     <tbody>${ENZROWS.map(r=>`<tr><td><b>${en(r[0][0].toUpperCase()+r[0].slice(1))}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table></div>
-   <p class="small">Probeer het zelf in <b>Vrij proberen → Enzymlab</b>.</p>
+   <p class="small">Probeer het zelf in <b>Vrij proberen → Enzymen</b>.</p>
   </div>`;
   const fig=body.cloneNode(true); fig.removeAttribute('id'); fig.setAttribute('viewBox',BASE.join(' '));
   fig.classList.remove('dim','hidelab'); ['#routes','#flow','#bolus'].forEach(s=>{const x=fig.querySelector(s);if(x)x.remove();});

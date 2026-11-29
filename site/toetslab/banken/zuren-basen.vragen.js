@@ -4,7 +4,7 @@
    etsen, ammonia en ammoniak, zuur-basereacties en hun toepassingen, titreren.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode. */
 (function(){
-const ZB=['../scheikunde/zuren-basen/index.html?tab=uitleg','Oefen dit in het Zuren-en-basenlab'];
+const ZB=['../scheikunde/zuren-basen/index.html?tab=uitleg','Oefen dit bij Zuren en basen'];
 
 const AZIJN='Een fabrikant controleert schoonmaakazijn. Een laborant pipetteert 10,0 mL schoonmaakazijn in een erlenmeyer en doet er twee druppels fenolftaleïne bij. Ze titreert met natronloog. Na 13,5 mL natronloog wordt de vloeistof lichtroze. Gegeven: 1 mL van deze natronloog komt overeen met 60 mg azijnzuur.';
 const AMMONIA='Jesse wil weten hoeveel ammoniak er in een fles huishoudammonia zit. Hij doet 20,0 mL ammonia in een erlenmeyer, voegt een indicator toe en titreert met zoutzuur. Hij heeft 12,5 mL zoutzuur nodig. Gegeven: 1 mL van dit zoutzuur komt overeen met 34 mg ammoniak.';
