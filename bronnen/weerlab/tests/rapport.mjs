@@ -52,7 +52,7 @@ const paneel = (top, hoogte, titel, eenheid, min, max, stap, f, extra = () => ''
   return o;
 };
 let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 860" font-family="Atkinson Hyperlegible, Verdana, sans-serif">`;
-svg += `<title>Weerlab fase 1: temperatuur, luchtvochtigheid en regen langs de doorsnede</title><rect width="${W}" height="860" fill="#f3f6fb"/>`;
+svg += `<title>Weer en klimaat fase 1: temperatuur, luchtvochtigheid en regen langs de doorsnede</title><rect width="${W}" height="860" fill="#f3f6fb"/>`;
 svg += `<text x="${L}" y="30" font-size="19" font-weight="700" fill="#16233b">Rekenkern fase 1 — lucht van 15 °C en 80 % waait van zee over de berg</text>`;
 svg += runs.map(({H}, k) => `<rect x="${L + k * 150}" y="44" width="18" height="6" fill="${kleuren[H]}"/><text x="${L + 24 + k * 150}" y="52" font-size="13" fill="#16233b">berg ${H} m</text>`).join('');
 svg += `<text x="${L + 470}" y="52" font-size="13" fill="#55647e">wind →  ·  stippellijn = wolkenbasis</text>`;
