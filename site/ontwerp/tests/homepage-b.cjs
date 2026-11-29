@@ -41,7 +41,7 @@ function contrast(foreground, background) {
   const expectedTitles = list => list.map(x => x.titel).sort();
   async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
   // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
-  // Gebruik de zichtbare vaktegels; Rekenen navigeert naar Reken & Bouw.
+  // Gebruik de zichtbare vaktegels; Rekenen navigeert naar Rekenhuis.
   // Het bestaande Rekenen-filter en typeveld blijven via de DOM toetsbaar.
   const selectFilter = async (id, value) => {
     if (id === 'subject' && value !== 'rekenen') {
@@ -119,7 +119,7 @@ function contrast(foreground, background) {
     assert.equal(await wiskunde.getAttribute('aria-current'), null);
     await checkTitles(catalog);
   });
-  await test('Rekenen-tegel opent Reken & Bouw met muis en Enter', async () => {
+  await test('Rekenen-tegel opent Rekenhuis met muis en Enter', async () => {
     for (const input of ['click', 'Enter']) {
       await page.goto(url);
       const rekenen = page.getByRole('link', { name:'Open Reken & Bouw', exact:true });
@@ -129,7 +129,7 @@ function contrast(foreground, background) {
       assert.equal(await rekenen.getAttribute('aria-current'), null);
       if (input === 'click') await rekenen.click(); else await rekenen.press('Enter');
       await page.waitForURL(base+'/rekenen/start/index.html');
-      assert.equal(await page.locator('h1').innerText(), 'Reken & Bouw');
+      assert.equal(await page.locator('h1').innerText(), 'Rekenhuis');
       for (const [name, destination] of [['Start rekenen','wiskunde/rekenlab/index.html'],['Naar mijn huis','wiskunde/rekenhuis/index.html']]) {
         assert.equal(await page.getByRole('link', { name, exact:false }).evaluate(a=>a.href), base+'/'+destination);
       }
@@ -492,7 +492,7 @@ function contrast(foreground, background) {
     await phone.goto(url);
     await phone.getByRole('link',{name:'Open Reken & Bouw',exact:true}).tap();
     await phone.waitForURL(base+'/rekenen/start/index.html');
-    assert.equal(await phone.locator('h1').innerText(),'Reken & Bouw');
+    assert.equal(await phone.locator('h1').innerText(),'Rekenhuis');
     await phone.goBack();
     await phone.goto(url+'#vak-rekenen');
     assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
