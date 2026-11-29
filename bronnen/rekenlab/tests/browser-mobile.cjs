@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
+const prepare4v=require('../integratie4v/browser.cjs');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
 let server,browser,matrices;
 const followups=[];
@@ -35,14 +36,7 @@ async function runFollowup(engine,answerStates){
   const port=engine==='chromium'?8116:8117;
   await require('./browser-answer-states.cjs')({engine,port}).catch(error=>errors.push(error));
  }
- // Start de 4V-workers vóór de koude start van de vier 4L-contexten.
- const prepare4v=require('../integratie4v/browser.cjs');
- let test4v;
- await require('./browser-arithmetic.cjs')({
-  base,engines:[engine],part:'basis-tweede',
-  prepare:async setup=>{test4v=await prepare4v(setup);},
-  companion:()=>test4v(),
- }).catch(error=>errors.push(error));
+ await require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede'}).catch(error=>errors.push(error));
  return errors;
 }
 
@@ -147,9 +141,17 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    await ctx.addInitScript(corrupt=>{if(corrupt)localStorage.setItem('rekenlab_v1','{kapot');else Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});},corrupt);
    const pg=await ctx.newPage();await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();await pg.locator('#abort').tap();await pg.locator('#result').waitFor();await ctx.close();
   }
-  await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
-  await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
-  await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
+  const browserSetup={browser,base,engine:name};
+  await require('./browser-foundation.cjs')(browserSetup);
+  // Ook herladen tijdens 4V vindt plaats voordat deze engine de 4L-matrix opent.
+  const test4v=await prepare4v(browserSetup);
+  const learnerRoutes=async()=>{
+   await require('./browser-fractions.cjs')(browserSetup);
+   await require('./browser-4o.cjs')(browserSetup);
+  };
+  const outcomes=await Promise.allSettled([test4v(),learnerRoutes()]);
+  const failures=outcomes.filter(outcome=>outcome.status==='rejected');
+  if(failures.length)throw new AggregateError(failures.map(failure=>failure.reason),name+' leerlingroutes mislukt');
   await browser.close();browser=null;
   followups.push(runFollowup(name,true));
  }
