@@ -1,4 +1,4 @@
-# Rekenlab 4U · productiekandidaat 2.19.0
+# Rekenlab 4U · vrijgave 2.19.0 op main
 
 De zeven vrijgegeven bronkandidaten uit [#703](https://github.com/jtreinders/Oefenlab/issues/703)
 komen uit [pakket A](../bouwronde4u-a/acceptatiematrix.md) en
@@ -13,7 +13,7 @@ komen uit [pakket A](../bouwronde4u-a/acceptatiematrix.md) en
 | Meten en maten | Kubusuitslagen en blokken bouwen |
 | Verbanden | Tabelwaarden, verwachte aantallen en opbrengst, conclusiebereik |
 
-De kandidaat telt 109 actieve vaardigheden. Binnen de 162 ontwerpdoelen
+De versie telt 109 actieve vaardigheden. Binnen de 162 ontwerpdoelen
 zijn 66 doelen volledig gedekt volgens het broncontract. De
 [reproduceerbare matrix](../inventarisatie/LEESMIJ.md) geeft de telling per status.
 
@@ -28,8 +28,15 @@ Het [ijkpunt 2.18.0](../historie/v218-baseline.json) legt 72.000 modellen en
 102 hervatbare sessies vast. De productieproef doorloopt beide vormen per
 vaardigheid in Chromium en WebKit op 390 en 1280 px. De proef controleert ook
 modulekeuze, hulp en verbeteren, hervatten, JSON-export volgens contract 1.0
-en een eenmalige beloning in Rekenhuis. Vrijgave volgt op de volledige
-Rekenlab-regressie van [de integratiecommit](https://github.com/jtreinders/Oefenlab/pull/762).
+en een eenmalige beloning in Rekenhuis.
+
+De integratie is gemergd via [#762](https://github.com/jtreinders/Oefenlab/pull/762).
+De [volledige regressie](https://github.com/jtreinders/Oefenlab/actions/runs/45894968179)
+slaagde voor de modellen, de bouw en alle drie browsersuites. De geteste
+Rekenlab- en Rekenhuisbestanden zijn gelijk aan die op main na
+[#777](https://github.com/jtreinders/Oefenlab/pull/777). De tussentijdse
+homepagewijziging is aanvullend getest met Chromium en WebKit via de
+navigatie en bescherming van de lopende oefening.
 
 Voor `rk.m.001` blijft zelfstandige activering geblokkeerd. Leg in [#584](https://github.com/jtreinders/Oefenlab/issues/584)
 bewijs vast voor de zelfstandige keuze van grootheid en eenheid en koppel de
