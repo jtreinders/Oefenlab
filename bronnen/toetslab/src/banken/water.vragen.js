@@ -3,7 +3,7 @@
    fasen van water, neerslag, de thermometer, faseovergangen, koken, smeltpunt en kookpunt.
    Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const LAB=(o,t='Oefen dit in het Waterlab')=>[`../natuurkunde/waterlab/index.html?onderdeel=${o}&tab=uitleg`,t];
+const LAB=(o,t='Oefen dit bij Water')=>[`../natuurkunde/waterlab/index.html?onderdeel=${o}&tab=uitleg`,t];
 
 const SOEP='<p><b>Soep koken</b></p><p>Noor zet een pan water op het vuur. Na een paar minuten ziet ze kleine belletjes op de bodem en tegen de rand. Later ontstaan er grote bellen onderin, die verdwijnen voordat ze boven zijn. Nog later borrelt het water flink. Boven de pan ziet ze een wit wolkje.</p>';
 const WINTER='<p><b>Een koude winternacht</b></p><p>Het vriest ’s nachts. ’s Ochtends zitten er witte ijskristallen op de takken en op de autoruit. Op de stoep ligt een laag sneeuw. Later op de dag schijnt de zon. Het blijft vriezen, maar de laag sneeuw wordt toch langzaam dunner.</p>';

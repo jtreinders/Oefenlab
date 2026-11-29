@@ -1,10 +1,10 @@
 /* Vragenbank: Exponentiële groei (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Groeilab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Groei. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/groeilab.html?tab=oefen','Oefen dit in het Groeilab'];
+const L=['../wiskunde/groeilab.html?tab=oefen','Oefen dit bij Groei'];
 TOETSLAB.add({
  id:'groei', vak:'wiskunde', titel:"Exponentiële groei", jaren:[3], niveaus:['havo'],
  omschrijving:"Groeifactor en procent, formule N = b · g^t, andere tijdseenheid, lineair of exponentieel.",

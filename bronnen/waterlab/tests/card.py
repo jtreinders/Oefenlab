@@ -1,4 +1,4 @@
-"""Maak het kaartplaatje (480 × 240) van het Waterlab: kokend water op de brander, uit het eigen beeld.
+"""Maak het kaartplaatje (480 × 240) van Water: kokend water op de brander, uit het eigen beeld.
 Gebruik: python3 bronnen/waterlab/tests/card.py   (CHROME=/pad/naar/chrome als Playwright er geen eigen heeft)"""
 from pathlib import Path
 import os, subprocess, sys, time

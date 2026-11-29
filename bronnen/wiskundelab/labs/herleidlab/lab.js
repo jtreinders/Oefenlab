@@ -254,7 +254,7 @@ const WALKS=[
     {t:'Halveer het getal bij x',p:'x² + 6x + 2. De helft van 6 is 3. (x + 3)² = x² + 6x + 9.',sc:()=>blad('x² + 6x + 2',['(x + 3)² = x² + 6x + 9'])},
     {t:'Corrigeer',p:'(x + 3)² geeft 9, maar je wilt 2. Dus trek 7 af: x² + 6x + 2 = <b>(x + 3)² − 7</b>.',sc:()=>blad('x² + 6x + 2',['= (x + 3)² − 9 + 2','= (x + 3)² − 7'])}]},
 ];
-const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleidlab',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
+const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleiden',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
   leerpadNoot:'Typ formules zoals x^2 + 5x + 6 of x² + 5x + 6. Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is herleiden?','Herleiden is een formule korter of eenvoudiger opschrijven zonder dat de waarde verandert. Vul je een getal in, dan komt er voor en na het herleiden hetzelfde uit.'],
   doelen:['Je kunt haakjes wegwerken, ook met een min voor de haakjes.','Je kunt twee haakjes en een tweeterm keer een drieterm uitwerken.','Je kunt de merkwaardige producten gebruiken.','Je kunt breuken met letters vereenvoudigen.','Je kunt gebroken vergelijkingen oplossen.','Je kunt wortels herleiden en een wortel uit de noemer wegwerken.','Je kunt wortelvergelijkingen oplossen en controleren.','Je kunt kwadraatafsplitsen.'],

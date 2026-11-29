@@ -70,22 +70,22 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
-  { id: 'magnetismelab', titel: 'Magnetismelab', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
+  { id: 'magnetismelab', titel: 'Magnetisme', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
     banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
 
-  { id: 'heelallab', titel: 'Heelallab', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
+  { id: 'heelallab', titel: 'Zon, maan en sterren', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
 
-  { id: 'waterlab', titel: 'Waterlab', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
+  { id: 'waterlab', titel: 'Water', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
     banken: [{ bank: 'water', ld: ['fasen', 'kristal', 'drijf', 'neerslag', 'thermo', 'soorten', 'ijken', 'overgang', 'koken', 'punten', 'zout', 'diagram'] }] },
 
-  { id: 'bewegingslab', titel: 'Bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
+  { id: 'bewegingslab', titel: 'Bewegingsdiagrammen', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
     banken: [{ bank: 'bewegingen', ld: ['vastleggen', 'stdiagram', 'eenheden', 'eenparig', 'versnelling', 'versneld', 'val', 'vertraagd', 'grafieken'] }] },
 
-  { id: 'verkeerslab', titel: 'Verkeerslab', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
+  { id: 'verkeerslab', titel: 'Remweg en veiligheid', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
     banken: [{ bank: 'bewegingen', ld: ['stopafstand'] }, { bank: 'kracht-en-beweging', ld: ['veiligheid'] }] },
 
-  { id: 'kracht-en-beweging', titel: 'Kracht-en-bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
+  { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },
 
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
@@ -113,48 +113,48 @@ window.LEREN_LABS = [
     uitleg: { maten: '../wiskunde/vlakke-figuren/index.html', samen: '../wiskunde/vlakke-figuren/index.html',
               ontbreekt: '../wiskunde/vlakke-figuren/index.html', schaal: '../wiskunde/vlakke-figuren/index.html' } },
 
-  { id: 'parabolenlab', titel: 'Parabolenlab', vak: 'wiskunde', bestand: '../wiskunde/parabolenlab.html',
+  { id: 'parabolenlab', titel: 'Parabolen', vak: 'wiskunde', bestand: '../wiskunde/parabolenlab.html',
     banken: [{ bank: 'parabolen', ld: ['fw', 'vorm', 'top', 'nul', 'topvorm', 'opst'] }] },
 
-  { id: 'pythagoraslab', titel: 'Pythagoraslab', vak: 'wiskunde', bestand: '../wiskunde/pythagoraslab.html',
+  { id: 'pythagoraslab', titel: 'Stelling van Pythagoras', vak: 'wiskunde', bestand: '../wiskunde/pythagoraslab.html',
     banken: [{ bank: 'pythagoras', ld: ['schuin', 'c', 'a', 'recht', 'toep', 'ruimte'] }] },
 
-  { id: 'goniometrielab', titel: 'Goniometrielab', vak: 'wiskunde', bestand: '../wiskunde/goniometrielab.html',
+  { id: 'goniometrielab', titel: 'Sinus, cosinus, tangens', vak: 'wiskunde', bestand: '../wiskunde/goniometrielab.html',
     banken: [{ bank: 'goniometrie', ld: ['zijden', 'helling', 'tan', 'sincos', 'hoek', 'ruimte'] }] },
 
-  { id: 'gelijkvormigheidslab', titel: 'Gelijkvormigheidslab', vak: 'wiskunde', bestand: '../wiskunde/gelijkvormigheidslab.html',
+  { id: 'gelijkvormigheidslab', titel: 'Gelijkvormigheid', vak: 'wiskunde', bestand: '../wiskunde/gelijkvormigheidslab.html',
     banken: [{ bank: 'gelijkvormigheid', ld: ['factor', 'tabel', 'hoeken', 'zand', 'snavel', 'x', 'ruimte'] }] },
 
-  { id: 'herleidlab', titel: 'Herleidlab', vak: 'wiskunde', bestand: '../wiskunde/herleidlab.html',
+  { id: 'herleidlab', titel: 'Herleiden', vak: 'wiskunde', bestand: '../wiskunde/herleidlab.html',
     banken: [{ bank: 'herleiden', ld: ['haak', 'twee', 'merk', 'breuk', 'gebr', 'wortel', 'wvgl', 'afspl'] }] },
 
-  { id: 'ongelijkhedenlab', titel: 'Ongelijkhedenlab', vak: 'wiskunde', bestand: '../wiskunde/ongelijkhedenlab.html',
+  { id: 'ongelijkhedenlab', titel: 'Ongelijkheden', vak: 'wiskunde', bestand: '../wiskunde/ongelijkhedenlab.html',
     banken: [{ bank: 'ongelijkheden', ld: ['lin', 'int', 'graf', 'kw', 'bijz'] }] },
 
-  { id: 'lijnenlab', titel: 'Lijnenlab', vak: 'wiskunde', bestand: '../wiskunde/lijnenlab.html',
+  { id: 'lijnenlab', titel: 'Lijnen en stelsels', vak: 'wiskunde', bestand: '../wiskunde/lijnenlab.html',
     banken: [{ bank: 'lijnen', ld: ['fw', 'form', 'assen', 'snij', 'pqr', 'stelsel'] }] },
 
-  { id: 'groeilab', titel: 'Groeilab', vak: 'wiskunde', bestand: '../wiskunde/groeilab.html',
+  { id: 'groeilab', titel: 'Groei', vak: 'wiskunde', bestand: '../wiskunde/groeilab.html',
     banken: [{ bank: 'groei', ld: ['factor', 'formule', 'eenheid', 'tabel', 'wanneer'] }] },
 
-  { id: 'verbandenlab', titel: 'Verbandenlab', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
+  { id: 'verbandenlab', titel: 'Periodieke functies en machten', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
     banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] },
 
-  { id: 'statistieklab', titel: 'Statistieklab', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
+  { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
     banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
 
-  { id: 'procentenlab', titel: 'Procentenlab', vak: 'wiskunde', bestand: '../wiskunde/procentenlab/index.html',
+  { id: 'procentenlab', titel: 'Procenten', vak: 'wiskunde', bestand: '../wiskunde/procentenlab/index.html',
     banken: [{ bank: 'procenten', ld: ['deel', 'verandering', 'factor', 'oud', 'totaal', 'punt', 'inter', 'misleid', 'artikel'] }] },
 
-  { id: 'kanslab', titel: 'Kanslab', vak: 'wiskunde', bestand: '../wiskunde/kanslab/index.html',
+  { id: 'kanslab', titel: 'Kans', vak: 'wiskunde', bestand: '../wiskunde/kanslab/index.html',
     banken: [{ bank: 'kans', ld: ['kans', 'relfreq', 'twee', 'rooster', 'telregel'] }] },
 
   { id: 'kwadratische-vergelijkingen', titel: 'Kwadratische vergelijkingen', vak: 'wiskunde', bestand: '../wiskunde/kwadratische-vergelijkingen/index.html',
     banken: [{ bank: 'kwadratische-vergelijkingen', ld: ['factoren', 'kwadraat', 'abc', 'discr', 'methode', 'grafiek', 'context'] }] },
 
-  { id: 'ruimtelab', titel: 'Ruimtelab', vak: 'wiskunde', bestand: '../wiskunde/ruimtelab.html',
+  { id: 'ruimtelab', titel: 'Ruimtefiguren', vak: 'wiskunde', bestand: '../wiskunde/ruimtelab.html',
     banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht', 'perspectief', 'diagonaalvlak', 'coordinaten', 'hoogtelijnen'] }] },
 
-  { id: 'eenhedenlab', titel: 'Eenhedenlab', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
+  { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] }
 ];

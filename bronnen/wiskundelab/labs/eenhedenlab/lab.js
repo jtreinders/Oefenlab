@@ -194,8 +194,8 @@ const WALKS=[
     {t:'Oppervlakte en inhoud',p:'Bij oppervlakte is elke trede × <b>100</b>, bij inhoud × <b>1000</b>. Handig: 1 dm³ = 1 liter en 1 cm³ = 1 ml.',sc:()=>trap(OPP,100,3,5)},
     {t:'Tijd en snelheid',p:'Een uur heeft <b>60</b> minuten: 1,5 uur = 1 uur en 30 minuten. Snelheid: km/u gedeeld door 3,6 geeft m/s. Afstand = snelheid × tijd.',sc:()=>kaart('72 km/u = 20 m/s','72 : 3,6 = 20')}]}];
 
-const LAB={id:'eenhedenlab',titel:'Eenhedenlab',LEVELS,startBeeld,startCap:'Omrekenen met de trap',WALKS,renderVrij,vb:'0 0 560 460',
-  leerpadNoot:'Procenten oefen je in het <a href="procentenlab/index.html">Procentenlab</a>, het gemiddelde in het <a href="statistieklab.html">Statistieklab</a>.',
+const LAB={id:'eenhedenlab',titel:'Afronden en omrekenen',LEVELS,startBeeld,startCap:'Omrekenen met de trap',WALKS,renderVrij,vb:'0 0 560 460',
+  leerpadNoot:'Procenten oefen je bij <a href="procentenlab/index.html">Procenten</a>, het gemiddelde bij <a href="statistieklab.html">Statistiek</a>.',
   uitlegInfo:['Waarom eenheden?','Een getal zonder eenheid zegt weinig. 5 kan 5 mm zijn, of 5 km. Omrekenen helpt je getallen te vergelijken.'],
   doelen:['Je kunt afronden op decimalen, ronde getallen en centen.','Je kunt werken met grote getallen (miljoen, miljard).','Je kunt de wetenschappelijke notatie gebruiken bij grote en kleine getallen.','Je kunt eenheden van lengte en gewicht omrekenen.','Je kunt eenheden van oppervlakte en inhoud omrekenen.','Je kunt rekenen met tijd.','Je kunt snelheid omrekenen en afstand berekenen.','Je kunt een vuistregel gebruiken om te schatten.'],
   opRij:`<table><thead><tr><th>soort</th><th>per trede</th><th>handig</th></tr></thead><tbody>

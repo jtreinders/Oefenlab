@@ -1,10 +1,10 @@
 /* Vragenbank: Tellen en kans (wiskunde, onderbouw)
-   Eigen vragen bij het Kanslab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Kans. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/kanslab/index.html','Oefen dit in het Kanslab'];
+const L=['../wiskunde/kanslab/index.html','Oefen dit bij Kans'];
 TOETSLAB.add({
  id:'kans', vak:'wiskunde', titel:"Tellen en kans", jaren:[2,3], niveaus:['vmbo-gt','havo'],
  omschrijving:"Kansen bij een dobbelsteen of zak knikkers, relatieve frequentie, twee dobbelstenen, rooster en boom, en telregels.",

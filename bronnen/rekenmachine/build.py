@@ -1,7 +1,7 @@
 from pathlib import Path
 from plus_patch import patch
 p=Path('upload/Rekenmachine-bord(2).html').read_text()
-p=p.replace('<title>Rekenmachine voor het bord · prototype</title>','<title>Rekenmachinehelpdesk · fx-82NL+</title><meta name="description" content="Stel je vraag over de fx-82NL+, bekijk de knopstappen en oefen zelf."><link rel="stylesheet" href="../gedeeld/oefenlab.css">')
+p=p.replace('<title>Rekenmachine voor het bord · prototype</title>','<title>Rekenmachine fx-82NL+</title><meta name="description" content="Stel je vraag over de fx-82NL+, bekijk de knopstappen en oefen zelf."><link rel="stylesheet" href="../gedeeld/oefenlab.css">')
 p=p.replace('<body>','<body data-vak="wiskunde">').replace('Rekenmachine voor het bord</strong>','Rekenmachinehelpdesk</strong>').replace('fx-82NL+ · onafhankelijke simulatie · versie 0.12','fx-82NL+ · uitleg met knopstappen')
 p=p.replace("'FORMAT · prototype'","'FORMAT'")
 p=p.replace('Werkversie 0.12: natuurlijke weergave en vereenvoudigde menu’s. Nog geen exacte CASIO-emulator.','Kies een vraag en speel de knopstappen af. Je kunt de toetsen ook zelf bedienen.')

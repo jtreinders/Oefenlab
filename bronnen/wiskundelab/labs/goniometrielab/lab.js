@@ -214,8 +214,8 @@ const WALKS=[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
 ];
-const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Goniometrielab',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
-  leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a>.',
+const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Sinus, cosinus, tangens',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
+  leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>.',
   uitlegInfo:['Wat is goniometrie?','Goniometrie betekent hoekmeting. Je rekent met de verhoudingen tussen de zijden van een rechthoekige driehoek om hoeken en zijden te vinden.'],
   doelen:['Je kunt bij een hoek de overstaande en aanliggende rechthoekszijde en de schuine zijde aanwijzen.','Je kunt rekenen met hellingsgetal en hellingspercentage.','Je kunt met de tangens een zijde en een hellingshoek berekenen.','Je kunt met de sinus en de cosinus een zijde berekenen.','Je kunt met de inverse sinus, cosinus en tangens een hoek berekenen.','Je kunt kiezen welke verhouding je nodig hebt.','Je kunt hoeken berekenen in een balk.'],
   opRij:`<table><thead><tr><th>Verhouding</th><th>Zijden</th></tr></thead><tbody>

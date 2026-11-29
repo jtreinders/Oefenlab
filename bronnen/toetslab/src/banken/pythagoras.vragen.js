@@ -1,10 +1,10 @@
 /* Vragenbank: Stelling van Pythagoras (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Pythagoraslab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Stelling van Pythagoras. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/pythagoraslab.html?tab=oefen','Oefen dit in het Pythagoraslab'];
+const L=['../wiskunde/pythagoraslab.html?tab=oefen','Oefen dit bij Stelling van Pythagoras'];
 TOETSLAB.add({
  id:'pythagoras', vak:'wiskunde', titel:"Stelling van Pythagoras", jaren:[3], niveaus:['havo'],
  omschrijving:"Schuine zijde en rechthoekszijde berekenen, controleren of een driehoek rechthoekig is, toepassen in het vlak en in de ruimte.",

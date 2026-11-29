@@ -1,10 +1,10 @@
 /* Vragenbank: Lineaire functies (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Lijnenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Lijnen en stelsels. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/lijnenlab.html?tab=oefen','Oefen dit in het Lijnenlab'];
+const L=['../wiskunde/lijnenlab.html?tab=oefen','Oefen dit bij Lijnen en stelsels'];
 TOETSLAB.add({
  id:'lijnen', vak:'wiskunde', titel:"Lineaire functies", jaren:[3], niveaus:['havo'],
  omschrijving:"Functiewaarden, formule van een lijn, snijpunten, px + qy = r en stelsels.",

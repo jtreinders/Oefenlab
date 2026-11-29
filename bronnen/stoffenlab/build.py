@@ -36,8 +36,8 @@ APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
  'scheidingslab':('scheikunde','Scheidingslab','mengsels scheiden','Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren, met de opstelling en ingezoomd op de deeltjes.',('meetlab','Meetlab')),
  'meetlab':('scheikunde','Meetlab','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen, rekenen met massa- en volumepercentage en concentratie in g/L.',('deeltjeslab','Deeltjeslab')),
  'deeltjeslab':('scheikunde','Deeltjeslab','atomen, ionen &amp; soorten stoffen','Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.',('formulelab','Formulelab')),
- 'gaslab':('natuurkunde','Gaslab','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materialenlab')),
- 'materialenlab':('natuurkunde','Materialenlab','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
+ 'gaslab':('natuurkunde','Gassen en druk','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materiaaleigenschappen')),
+ 'materialenlab':('natuurkunde','Materiaaleigenschappen','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
 }
 SITE=root.parent.parent/'site'   # gepubliceerde map
 CHECK=sys.argv[1:]==['--check']

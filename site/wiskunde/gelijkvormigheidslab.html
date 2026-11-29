@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gelijkvormigheidslab</title>
+<title>Gelijkvormigheid</title>
 <meta name="description" content="Reken met de vergrotingsfactor en de verhoudingstabel, herken gelijke hoeken bij evenwijdige lijnen en bereken zijden in zandloper- en snavelfiguren.">
 <!-- Gebouwd uit bronnen/wiskundelab/labs/gelijkvormigheidslab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -58,7 +58,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Gelijkvormigheidslab <small>vergroten, zandlopers en snavels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Gelijkvormigheid <small>vergroten, zandlopers en snavels</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -315,7 +315,7 @@ function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
-/* ---------- Gelijkvormigheidslab ---------- */
+/* ---------- Gelijkvormigheid ---------- */
 /* Gelijkvormigheidslab: vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper en snavel. */
 const VB=560,VH=520,f1=n=>+n.toFixed(1);
 const tk=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
@@ -584,8 +584,8 @@ const WALKS=[
     {t:'De figuur',p:'In driehoek ABC is DE ∥ BC. Bij D en B zijn het F-hoeken. Driehoek ADE en driehoek ABC zijn gelijkvormig. Let op: <b>AD hoort bij AB</b>, niet bij DB.',sc:()=>{const s=snavel(8,6,7,.5);return figuur(s,[['A','B','8'],['A','D','4'],['B','C','7'],['D','E','?'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}},
     {t:'x stellen',p:'Is AD onbekend en DB = 4, noem AD = x. Dan AB = x + 4. Met DE = 3 en BC = 7: x : (x + 4) = 3 : 7, dus 7x = 3x + 12 en <b>x = 3</b>.',sc:()=>{const s=snavel(7,6,7,3/7);return figuur(s,[['A','D','x'],['D','B','4'],['B','C','7'],['D','E','3'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}}]},
 ];
-const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheidslab',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
-  leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je in het <a href="pythagoraslab.html">Pythagoraslab</a> en het <a href="goniometrielab.html">Goniometrielab</a>.',
+const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheid',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
+  leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a> en het onderdeel <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',
   uitlegInfo:['Wat is gelijkvormig?','Twee figuren zijn gelijkvormig als ze dezelfde vorm hebben: de hoeken zijn gelijk en de zijden hebben dezelfde verhouding. De grootte mag verschillen.'],
   doelen:['Je kunt de vergrotingsfactor berekenen en gebruiken.','Je kunt kruislings vermenigvuldigen in een verhoudingstabel.','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.','Je kunt zijden berekenen in een zandloperfiguur.','Je kunt zijden berekenen in een snavelfiguur.','Je kunt een lengte berekenen door x te stellen.','Je kunt gelijkvormigheid gebruiken in een ruimtefiguur.','Je kunt bij een bewijs met gelijkvormigheid de redenen geven (plusstof).'],
   opRij:`<table><thead><tr><th>Figuur</th><th>Waarom gelijkvormig</th><th>Let op</th></tr></thead><tbody>

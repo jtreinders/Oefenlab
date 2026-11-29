@@ -12,12 +12,12 @@ PRESENTATIELAB.add({
   omschrijving: 'Kwadratische functies: functiewaarden, dal en berg, de top, nulpuntvorm, topvorm en formules opstellen.',
   toets: 'parabolen',
   leerdoelen: [
-    { id: 'fw',      t: 'Je kunt functiewaarden berekenen bij kwadratische functies.', lab: [O, 'Oefen in: Parabolenlab'] },
-    { id: 'vorm',    t: 'Je kunt aan de formule zien of het een dal- of bergparabool is en waar hij de y-as snijdt.', lab: [O, 'Oefen in: Parabolenlab'] },
-    { id: 'top',     t: 'Je kunt de top van f(x) = ax² + bx + c berekenen.', lab: [O, 'Oefen in: Parabolenlab'] },
-    { id: 'nul',     t: 'Je kunt bij f(x) = a(x − d)(x − e) de nulpunten en de top berekenen.', lab: [O, 'Oefen in: Parabolenlab'] },
-    { id: 'topvorm', t: 'Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.', lab: [O, 'Oefen in: Parabolenlab'] },
-    { id: 'opst',    t: 'Je kunt formules van parabolen opstellen.', lab: [O, 'Oefen in: Parabolenlab'] }
+    { id: 'fw',      t: 'Je kunt functiewaarden berekenen bij kwadratische functies.', lab: [O, 'Oefen in: Parabolen'] },
+    { id: 'vorm',    t: 'Je kunt aan de formule zien of het een dal- of bergparabool is en waar hij de y-as snijdt.', lab: [O, 'Oefen in: Parabolen'] },
+    { id: 'top',     t: 'Je kunt de top van f(x) = ax² + bx + c berekenen.', lab: [O, 'Oefen in: Parabolen'] },
+    { id: 'nul',     t: 'Je kunt bij f(x) = a(x − d)(x − e) de nulpunten en de top berekenen.', lab: [O, 'Oefen in: Parabolen'] },
+    { id: 'topvorm', t: 'Je kunt de grafiek van f(x) = a(x − p)² + q schetsen.', lab: [O, 'Oefen in: Parabolen'] },
+    { id: 'opst',    t: 'Je kunt formules van parabolen opstellen.', lab: [O, 'Oefen in: Parabolen'] }
   ],
   dias: [
 
@@ -115,7 +115,7 @@ PRESENTATIELAB.add({
     { ld: 'opst', titel: 'Welke vorm kies je?',
       tabel: { kop: ['Je weet', 'Begin met'], rijen: [['de nulpunten', '<i>y</i> = <i>a</i>(<i>x</i> − <i>d</i>)(<i>x</i> − <i>e</i>)'], ['de top', '<i>y</i> = <i>a</i>(<i>x</i> − <i>p</i>)² + <i>q</i>']] },
       vraag: ['Een parabool heeft top (−1, 4) en gaat door (1, 0). Stel de formule op.', '<i>y</i> = <i>a</i>(<i>x</i> + 1)² + 4. Vul (1, 0) in: 0 = 4<i>a</i> + 4, dus <i>a</i> = −1. <i>y</i> = −(<i>x</i> + 1)² + 4.'],
-      lab: [O, 'Oefen dit in: Parabolenlab'] }
+      lab: [O, 'Oefen dit in: Parabolen'] }
   ]
 });
 })();

@@ -95,7 +95,7 @@ PRESENTATIELAB.add({
   id: 'statistiek', vak: 'wiskunde', titel: 'Statistiek', jaren: [2, 3], toets: 'statistiek',
   omschrijving: 'Diagrammen aflezen en tekenen (staaf, histogram, steelblad, lijn, cirkel), gemiddelde, gewogen gemiddelde, mediaan en modus, kwartielen, boxplot en klassen. Met diagrammen die je op het bord kunt veranderen.',
   leerdoelen: [
-    { id: 'aflezen',   t: 'Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.', lab: [LAB + '?tab=oefen', 'Oefen in: Statistieklab'] },
+    { id: 'aflezen',   t: 'Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.', lab: [LAB + '?tab=oefen', 'Oefen in: Statistiek'] },
     { id: 'staaf',     t: 'Je kunt een staafdiagram tekenen.' },
     { id: 'histo',     t: 'Je kunt een frequentietabel maken en een histogram tekenen.' },
     { id: 'steelblad', t: 'Je kunt een steelbladdiagram aflezen.' },
@@ -198,7 +198,7 @@ PRESENTATIELAB.add({
       figuur: F.medEven },
     { ld: 'medmod', titel: 'Bereken',
       vraag: ['Bepaal de mediaan en de modus van 7, 3, 9, 7, 5, 8, 7, 4.', 'Op volgorde: 3, 4, 5, 7, 7, 7, 8, 9. Mediaan: (7 + 7) : 2 = 7. Modus: 7.'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistieklab'] },
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistiek'] },
 
     /* ---------- kwartielen ---------- */
     { ld: 'kwartiel', titel: 'Kwartielen', stap: true,
@@ -223,7 +223,7 @@ PRESENTATIELAB.add({
       punten: ['Alle klassen zijn even breed: 10 cm.', '160 – < 170 betekent: van 160 tot 170, maar 170 zelf hoort bij de volgende klasse.', 'Het <b>klassenmidden</b> is het midden van een klasse: (160 + 170) : 2 = 165.'] },
     { ld: 'klassen', titel: 'Bereken',
       vraag: ['Schat met de klassenmiddens de gemiddelde lengte uit de tabel.', '(4 × 155 + 11 × 165 + 9 × 175 + 3 × 185) : 27 = 4565 : 27 ≈ 169,1 cm.'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistieklab'] }
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Statistiek'] }
   ]
 });
 })();

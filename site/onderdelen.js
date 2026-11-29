@@ -137,8 +137,8 @@ window.VAKKEN = [
 window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Quantummechanicalab", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
@@ -146,8 +146,8 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "geluid",
-    titel: "Geluidlab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    titel: "Geluid", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
     tekst: "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
     bestand: "natuurkunde/geluidlab.html"
   },
@@ -257,7 +257,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Geodriehoek",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Meet hoeken met de geodriehoek. Kies eerst of de hoek scherp of stomp is.",
     plaatje: "img/geodriehoek.jpg",
     bestand: "wiskunde/geodriehoek.html"
@@ -266,7 +266,7 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "hoeken",
     titel: "Koershoekmeter",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Meet hoeken en koershoeken op een zeekaart en zet zelf een koers uit.",
     plaatje: "img/koershoekmeter.jpg",
     bestand: "wiskunde/koershoekmeter.html"
@@ -282,9 +282,9 @@ window.ONDERDELEN = [
   },
   {
     vak: "wiskunde", onderwerp: "oppervlakte",
-    titel: "Oppervlaktelab",
+    titel: "Oppervlakte",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Reken ook aan prisma, piramide, cilinder, kegel en bol.",
     plaatje: "img/oppervlaktelab.jpg",
     bestand: "wiskunde/oppervlaktelab.html"
@@ -293,139 +293,139 @@ window.ONDERDELEN = [
     vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Kwadratische vergelijkingen",
     schooltype: "havo/vwo", bouw: "onderbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
     plaatje: "img/kwadratische-vergelijkingen.jpg",
     bestand: "wiskunde/kwadratische-vergelijkingen/index.html"
   },
   {
     vak: "wiskunde", onderwerp: "functies",
-    titel: "Parabolenlab",
+    titel: "Parabolen",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
     plaatje: "img/parabolenlab.jpg",
     bestand: "wiskunde/parabolenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "functies",
-    titel: "Verbandenlab",
+    titel: "Periodieke functies en machten",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
     plaatje: "img/verbandenlab.jpg",
     bestand: "wiskunde/verbandenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
-    titel: "Gelijkvormigheidslab",
+    titel: "Gelijkvormigheid",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Reken met de vergrotingsfactor en de verhoudingstabel, herken F- en Z-hoeken en bereken zijden in zandloper- en snavelfiguren.",
     plaatje: "img/gelijkvormigheidslab.jpg",
     bestand: "wiskunde/gelijkvormigheidslab.html"
   },
   {
     vak: "wiskunde", onderwerp: "functies",
-    titel: "Lijnenlab",
+    titel: "Lijnen en stelsels",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
     plaatje: "img/lijnenlab.jpg",
     bestand: "wiskunde/lijnenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "functies",
-    titel: "Groeilab",
+    titel: "Groei",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
     plaatje: "img/groeilab.jpg",
     bestand: "wiskunde/groeilab.html"
   },
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
-    titel: "Ongelijkhedenlab",
+    titel: "Ongelijkheden",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
     plaatje: "img/ongelijkhedenlab.jpg",
     bestand: "wiskunde/ongelijkhedenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
-    titel: "Herleidlab",
+    titel: "Herleiden",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels en los gebroken vergelijkingen en wortelvergelijkingen op.",
     plaatje: "img/herleidlab.jpg",
     bestand: "wiskunde/herleidlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
-    titel: "Goniometrielab",
+    titel: "Sinus, cosinus, tangens",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
     plaatje: "img/goniometrielab.jpg",
     bestand: "wiskunde/goniometrielab.html"
   },
   {
     vak: "wiskunde", onderwerp: "ruimte",
-    titel: "Ruimtelab",
+    titel: "Ruimtefiguren",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Herken ruimtefiguren, controleer uitslagen van een kubus en kies het juiste aanzicht. Werk met perspectief, diagonaalvlakken, coördinaten in de ruimte en hoogtelijnen.",
     plaatje: "img/ruimtelab.jpg",
     bestand: "wiskunde/ruimtelab.html"
   },
   {
     vak: "wiskunde", onderwerp: "eenheden",
-    titel: "Eenhedenlab",
+    titel: "Afronden en omrekenen",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels.",
     plaatje: "img/eenhedenlab.jpg",
     bestand: "wiskunde/eenhedenlab.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
-    titel: "Pythagoraslab",
+    titel: "Stelling van Pythagoras",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Herken de schuine zijde en bereken zijden met de stelling van Pythagoras. Controleer of een driehoek rechthoekig is en reken in het assenstelsel en in de ruimte.",
     plaatje: "img/pythagoraslab.jpg",
     bestand: "wiskunde/pythagoraslab.html"
   },
   {
     vak: "wiskunde", onderwerp: "procenten",
-    titel: "Procentenlab",
+    titel: "Procenten",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Reken met procentuele veranderingen en vermenigvuldigingsfactoren. Reken terug naar de oude waarde, schat waarden in een tabel en doorzie misleidende diagrammen.",
     plaatje: "img/procentenlab.jpg",
     bestand: "wiskunde/procentenlab/index.html"
   },
   {
     vak: "wiskunde", onderwerp: "procenten",
-    titel: "Statistieklab",
+    titel: "Statistiek",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.",
     plaatje: "img/statistieklab.jpg",
     bestand: "wiskunde/statistieklab.html"
   },
   {
     vak: "wiskunde", onderwerp: "procenten",
-    titel: "Kanslab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    titel: "Kans", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
     tekst: "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Oefen ook tellen met rooster, boomdiagram en telregels. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
     plaatje: "img/kanslab.jpg",
     bestand: "wiskunde/kanslab/index.html"
   },
   {
     vak: "rekenen", onderwerp: "rekenen",
-    titel: "Rekenmachinehelpdesk fx-82NL+",
+    titel: "Rekenmachine fx-82NL+",
     schooltype: "geen", bouw: "geen",
     soort: "Hulpmiddel",
     tekst: "Vind uitleg over je Casio fx-82NL+. Bekijk de knopstappen en oefen met dertig veelgebruikte handelingen.",
@@ -436,25 +436,25 @@ window.ONDERDELEN = [
   /* ================= Natuurkunde ================= */
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "Waterlab",
+    titel: "Water",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
     bestand: "natuurkunde/waterlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
-    titel: "NaSk Startlab",
+    titel: "Starten met NaSk",
     schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "beta",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
-    titel: "Schakelingenlab",
+    titel: "Schakelingen bouwen",
     schooltype: "beide", bouw: "beide", mobiel: false,
     soort: "Simulatie",
     tekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
@@ -466,42 +466,42 @@ window.ONDERDELEN = [
     titel: "Practicum elektriciteit",
     schooltype: "vmbo", bouw: "beide", mobiel: false,
     soort: "Oefenen",
-    tekst: "Opdrachten in het Schakelingenlab: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
+    tekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
     plaatje: "img/practicum.jpg",
     bestand: "natuurkunde/schakelingenlab/practicum.html"
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
-    titel: "Magnetismelab",
+    titel: "Magnetisme",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
     plaatje: "img/magnetismelab.jpg",
     bestand: "natuurkunde/magnetismelab/"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Bewegingslab",
+    titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Maak een stroboscoopfoto van een scooter, sprinter, fietser of vallende bal. Teken het (s,t)-, (v,t)- en (a,t)-diagram en reken met snelheid, versnelling en vertraging.",
     plaatje: "img/bewegingslab.jpg",
     bestand: "natuurkunde/bewegingslab/"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Verkeerslab",
+    titel: "Remweg en veiligheid",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bereken reactieafstand, remweg en stopafstand. Test de tweesecondenregel, de APK-remtest en wat kreukelzone, gordel en airbag doen bij een botsing.",
     plaatje: "img/verkeerslab.jpg",
     bestand: "natuurkunde/verkeerslab.html"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
-    titel: "Kracht-en-bewegingslab",
+    titel: "Kracht, beweging en energie",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zie hoe de nettokracht een beweging verandert. Reken met F = m · a en W = F · s, en volg zwaarte-energie en bewegingsenergie bij een vallende bal en een skateboarder.",
     plaatje: "img/kracht-en-beweging.jpg",
     bestand: "natuurkunde/kracht-en-beweging/"
@@ -510,7 +510,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten tekenen",
     schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Teken een kracht als pijl: kies het aangrijpingspunt, de richting en de juiste lengte. Ook met de geodriehoek.",
     plaatje: "img/krachten-tekenen.jpg",
     bestand: "natuurkunde/krachten/krachten-tekenen.html"
@@ -519,7 +519,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Veren en krachtmeters",
     schooltype: "beide",
-    soort: "Oefenen",
+    soort: "Lab",
     niveau: "3/4 vmbo, 3 vwo",
     tekst: "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek. Extra: elastisch of plastisch, en zwaartekracht op de maan. Vwo 3: rekenen met de veerconstante.",
     plaatje: "img/veren-krachtmeters.jpg",
@@ -529,7 +529,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Krachten samenstellen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Vervang meerdere krachten door één resulterende kracht, of ontbind een kracht. Met kop-staart, parallellogram en examenopgaven.",
     plaatje: "img/krachten-samenstellen.jpg",
     bestand: "natuurkunde/krachten/krachten-samenstellen.html"
@@ -538,7 +538,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
     plaatje: "img/hefbomen-katrollen.jpg",
     bestand: "natuurkunde/hefbomen-katrollen.html"
@@ -547,7 +547,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Druk",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
@@ -578,7 +578,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "straling",
-    titel: "Animatie Straling",
+    titel: "Straling",
     soort: "Animatie",
     niveau: "4 vmbo",
     tekst: "Hoe zit het met radioactieve straling? Zestien korte animaties. Je hebt een toegangscode van je docent nodig.",
@@ -589,18 +589,18 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Gaslab",
+    titel: "Gassen en druk",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
     bestand: "natuurkunde/gaslab.html"
   },
   {
     vak: "natuurkunde", onderwerp: "materie",
-    titel: "Materialenlab",
+    titel: "Materiaaleigenschappen",
     schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
     bestand: "natuurkunde/materialenlab.html"
@@ -609,25 +609,25 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "heelal",
     titel: "Schaal van het universum",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
     plaatje: "img/schaal-universum.jpg",
     bestand: "natuurkunde/schaal-universum/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "heelal",
-    titel: "Heelallab",
+    titel: "Zon, maan en sterren",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zon, aarde en maan in 3D met verduisteringen, de sterrenhemel en het zonnestelsel, sterrenbeelden in 3D en de Melkweg. Reken ook met de AE.",
     plaatje: "img/heelallab.jpg",
     bestand: "natuurkunde/heelallab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "gravitatie",
-    titel: "Gravitatielab",
+    titel: "Gravitatie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
     plaatje: "img/gravitatielab.jpg",
     bestand: "natuurkunde/gravitatielab/index.html"
