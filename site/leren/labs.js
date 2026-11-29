@@ -70,22 +70,22 @@ window.LEREN_LABS = [
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
-  { id: 'magnetismelab', titel: 'Magnetismelab', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
+  { id: 'magnetismelab', titel: 'Magnetisme', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
     banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
 
-  { id: 'heelallab', titel: 'Heelallab', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
+  { id: 'heelallab', titel: 'Zon, maan en sterren', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
 
-  { id: 'waterlab', titel: 'Waterlab', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
+  { id: 'waterlab', titel: 'Water', vak: 'natuurkunde', bestand: '../natuurkunde/waterlab/index.html', oefen: 'tab',
     banken: [{ bank: 'water', ld: ['fasen', 'kristal', 'drijf', 'neerslag', 'thermo', 'soorten', 'ijken', 'overgang', 'koken', 'punten', 'zout', 'diagram'] }] },
 
-  { id: 'bewegingslab', titel: 'Bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
+  { id: 'bewegingslab', titel: 'Bewegingsdiagrammen', vak: 'natuurkunde', bestand: '../natuurkunde/bewegingslab/index.html',
     banken: [{ bank: 'bewegingen', ld: ['vastleggen', 'stdiagram', 'eenheden', 'eenparig', 'versnelling', 'versneld', 'val', 'vertraagd', 'grafieken'] }] },
 
-  { id: 'verkeerslab', titel: 'Verkeerslab', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
+  { id: 'verkeerslab', titel: 'Remweg en veiligheid', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
     banken: [{ bank: 'bewegingen', ld: ['stopafstand'] }, { bank: 'kracht-en-beweging', ld: ['veiligheid'] }] },
 
-  { id: 'kracht-en-beweging', titel: 'Kracht-en-bewegingslab', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
+  { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },
 
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',

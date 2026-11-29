@@ -4,8 +4,8 @@
    arbeid en energie (zwaarte-energie en bewegingsenergie). Opgaven in de stijl van examenopgaven,
    geen overgenomen examenteksten. Velden: zie banken/LEESMIJ.txt. */
 (function(){
-const VL=['../natuurkunde/verkeerslab.html','Oefen dit in het Verkeerslab'];
-const KB=['../natuurkunde/kracht-en-beweging/','Oefen dit in het Kracht-en-bewegingslab'];
+const VL=['../natuurkunde/verkeerslab.html','Oefen dit bij Remweg en veiligheid'];
+const KB=['../natuurkunde/kracht-en-beweging/','Oefen dit bij Kracht, beweging en energie'];
 TOETSLAB.add({
  foutsoorten:{
   half:{t:'Je vergeet de ½ in E<sub>k</sub> = ½ · m · v²',tip:'Bewegingsenergie = 0,5 × m × v². Reken eerst v² uit, dan × m, dan × 0,5.'},

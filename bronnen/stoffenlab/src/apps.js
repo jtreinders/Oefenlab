@@ -18,10 +18,10 @@ const APPS={
   home:'deeltjes',groups:[['Stoffen en elementen',['sv','ps']],['Atomen en ionen',['at','io']],['Soorten stoffen',['sz']],['Herhalen',['door']]]},
  formulelab:{title:'Formulelab',vak:'scheikunde',ext:1,desc:'Namen en formules van zouten en moleculaire stoffen, met Romeinse cijfers en samengestelde ionen.'},
  massalab:{title:'Massalab',vak:'scheikunde',ext:1,desc:'Massa van een deeltje in u, massapercentage en welk zout het is.'},
- gaslab:{title:'Gaslab',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',
+ gaslab:{title:'Gassen en druk',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',
   desc:'Wat doen gasdeeltjes in een afgesloten ruimte? Druk, temperatuur en volume, met de gaswetten voor havo/vwo.',
   home:'gas',groups:[['Gas en druk',['gasv']],['Rekenen (havo/vwo)',['gas:h','pv:h']]]},
- materialenlab:{title:'Materialenlab',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',
+ materialenlab:{title:'Materiaaleigenschappen',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',
   desc:'Cohesie, adhesie en capillaire werking. Voor havo/vwo: relatieve rek, mechanische spanning en elasticiteitsmodulus.',
   home:'cap',groups:[['Moleculen trekken elkaar aan',['co']],['Rekenen (havo/vwo)',['rek:h','spa:h','emod:h']]]},
 };
@@ -30,7 +30,7 @@ const APP_HREF=id=>`../${APPS[id].vak}/${id}.html`;
 /* knoppen naar andere labs, per onderdeel */
 const MORE={
  rho:[['meetlab','Moeite met gram, kilogram of milliliter? Oefen het omrekenen in het Meetlab.']],
- fa:[['gaslab','Wat doen gasdeeltjes in een afgesloten fles? Kijk in het Gaslab.'],['materialenlab','Moleculen trekken elkaar aan. Meer daarover (cohesie en adhesie) in het Materialenlab.']],
+ fa:[['gaslab','Wat doen gasdeeltjes in een afgesloten fles? Kijk bij Gassen en druk.'],['materialenlab','Moleculen trekken elkaar aan. Meer daarover (cohesie en adhesie) bij Materiaaleigenschappen.']],
  kt:[['scheidingslab','Stoffen met een verschillend kookpunt kun je scheiden. Kijk bij indampen en destilleren in het Scheidingslab.']],
  mg:[['scheidingslab','Wil je weten hoe je een mengsel weer uit elkaar haalt? Ga naar het Scheidingslab.'],['meetlab','Hoeveel procent van het mengsel is de stof? Reken het uit in het Meetlab.']],
  zm:[['scheidingslab','Hoe haal je een mengsel weer uit elkaar? Ga naar het Scheidingslab.']],

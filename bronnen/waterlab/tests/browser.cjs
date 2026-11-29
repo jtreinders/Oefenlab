@@ -70,5 +70,5 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
   }
   await b.close(); srv.close();
   if (fout.length) { console.log(fout.join('\n')); process.exit(1); }
-  console.log('Waterlab browsertest in orde: 8 rondes foutloos, Vrij proberen en Uitleg per onderdeel, 1280 en 390 px.');
+  console.log('Water browsertest in orde: 8 rondes foutloos, Vrij proberen en Uitleg per onderdeel, 1280 en 390 px.');
 })();
