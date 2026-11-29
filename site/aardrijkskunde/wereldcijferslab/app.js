@@ -194,8 +194,8 @@ function start(data) {
         ? [element('p', {class: 'compare-warning'}, indicator.missing[area])] : []),
       metadata, sourceList(data, indicator, area, year));
     if (indicator.category === 'population') {
-      intro.append(element('p', {class: 'ol-muted'}, 'In Bevolkingslab verander je geboorte, sterfte en migratie in een fictief scenario.'),
-        element('a', {class: 'action-link', href: bevolkingslabHref}, 'Onderzoek hoe de bevolking verandert in Bevolkingslab'));
+      intro.append(element('p', {class: 'ol-muted'}, 'In Bevolking verander je geboorte, sterfte en migratie in een fictief scenario.'),
+        element('a', {class: 'action-link', href: bevolkingslabHref}, 'Onderzoek hoe de bevolking verandert in Bevolking'));
     }
     const graph = historyGraph(indicator, mode => history(data, indicator, area, mode));
     return element('div', {class: 'counter-detail'}, intro, graph,

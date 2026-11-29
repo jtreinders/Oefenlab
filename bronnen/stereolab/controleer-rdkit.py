@@ -1,4 +1,4 @@
-"""Onafhankelijke controle van de R/S-waarden in het Stereolab.
+"""Onafhankelijke controle van de R/S-waarden bij Stereochemie.
 
 Leest de SMILES uit site/hoger-onderwijs/stereolab/kern.js en laat RDKit
 (nieuwe CIP-labeler) de stereocentra benoemen. De uitvoer is de tabel

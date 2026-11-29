@@ -6,7 +6,7 @@
 'use strict';
 const tl=['vmbo-gt'];
 const jaren=[3,4];
-const lab=['../scheikunde/chemisch-rekenlab/index.html?tab=uitleg','Oefen dit in het Chemisch Rekenlab'];
+const lab=['../scheikunde/chemisch-rekenlab/index.html?tab=uitleg','Oefen dit bij Chemisch rekenen'];
 const leerdoelen=[
   {id:'molmassa', t:'Je kunt een molecuulmassa berekenen met de atoommassa’s uit Binas.'},
   {id:'massaprocent', t:'Je kunt rekenen met het massapercentage van een stof in een mengsel.'},

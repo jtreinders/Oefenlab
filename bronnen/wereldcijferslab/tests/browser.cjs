@@ -176,7 +176,7 @@ async function checkMonitor(browser, save) {
   assert.match(await value('emigration').innerText(), /≈/);
   assert.match(await value('natural').innerText(), /−|-/);
   assert.match(await value('migration').innerText(), /≈/);
-  assert.match(await monitor.getByRole('link', {name:'Onderzoek bevolkingsverandering in Bevolkingslab'}).getAttribute('href'),
+  assert.match(await monitor.getByRole('link', {name:'Onderzoek bevolkingsverandering in Bevolking'}).getAttribute('href'),
     /bevolkingslab\/index\.html$/);
   await page.getByRole('button', {name:'EU-27', exact:true}).click();
   assert.match(await value('current').innerText(), /≈/);

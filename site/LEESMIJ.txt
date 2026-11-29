@@ -15,7 +15,7 @@ INDELING
   natuurkunde/krachten/        overzicht, krachten-tekenen, krachten-samenstellen
   natuurkunde/straling/        animatie achter een vraag (zie hieronder)
   gedeeld/oefenlab.css         gedeelde opmaak (nu gebruikt door Geodriehoek en Koershoekmeter)
-  gedeeld/three-r128/          oudere 3D-bibliotheek (Spijsverteringslab heeft nu een eigen kopie)
+  gedeeld/three-r128/          oudere 3D-bibliotheek (Spijsvertering heeft nu een eigen kopie)
   scheikunde/       stoffenlab, scheidingslab, deeltjeslab, meetlab, formulelab, reactielab, massalab, titreerlab
   aardrijkskunde/   boerenlab-sahel, boerenlab-groningen
   biologie/         ecosysteemlab
@@ -125,7 +125,7 @@ GOED OM TE WETEN
   - De startpagina is altijd licht, ook als het apparaat op donker staat.
   - Link per vak: jtreinders.nl/wiskunde, /natuurkunde, /scheikunde, /aardrijkskunde.
   - Open je de site vanaf je eigen computer (dubbelklik op index.html), dan
-    werken de 3D-weergave in Reactielab en Formulelab en de stralingsanimatie
+    werken de 3D-weergave in Reactievergelijkingen en Formules en namen en de stralingsanimatie
     niet of alleen met internet. Op de server werkt alles.
   - De zes lessen van Vergelijkingen zijn ongewijzigd. In de andere onderdelen
     zijn alleen de regels uit a en b hierboven aangepast.

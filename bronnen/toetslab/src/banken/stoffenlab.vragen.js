@@ -4,7 +4,7 @@ const BB=['vmbo-bk'], KB=['vmbo-kgt'], TL=['vmbo-gt'];
 const BK=[...BB,...KB], KT=[...KB,...TL], ALLE=[...BB,...KB,...TL];
 const LAB=(onderdeel,niveau='onder')=>[
   `../scheikunde/stoffenlab.html?niveau=${niveau}&onderdeel=${onderdeel}&tab=uitleg`,
-  'Oefen dit in het Stoffenlab',
+  'Oefen dit bij Stoffen',
 ];
 const leerdoelen=[
   {id:'veilig',t:'Je kunt een etiket lezen en veilig werken met stoffen.',lab:LAB('ovw')},
@@ -439,7 +439,7 @@ open('kookvergelijking-druk','traject',TL,'I','Dezelfde zuivere vloeistof kookt 
   ['binnen elke proef is de temperatuur constant tijdens het koken','de luchtdruk verschilt tussen de berg en beneden']);
 
 TOETSLAB.add({
-  id:'stoffenlab',vak:'scheikunde',titel:'Stoffenlab',jaren:[2,3],niveaus:ALLE,
+  id:'stoffenlab',vak:'scheikunde',titel:'Stoffen',jaren:[2,3],niveaus:ALLE,
   omschrijving:'Herken stoffen en mengsels, lees metingen af en oefen met dichtheid, fasen en deeltjes.',
   niveauNamen:{'vmbo-bk':'vmbo BB','vmbo-kgt':'vmbo KB','vmbo-gt':'vmbo TL'},
   leerdoelen,vragen,

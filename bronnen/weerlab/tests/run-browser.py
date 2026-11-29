@@ -1,4 +1,4 @@
-"""Start een tijdelijke lokale server voor site/ en draai de browsercontrole van het Weerlab."""
+"""Start een tijdelijke lokale server voor site/ en draai de browsercontrole van het onderdeel Weer en klimaat."""
 from pathlib import Path
 import runpy, subprocess, sys, time
 root = Path(__file__).resolve().parents[3]

@@ -12,7 +12,7 @@
 window.SITE = {
   titel: "Oefenlab",
   ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
-  voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boerenlab (Sahel) is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
+  voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
 /* ---------------------------------------------------------------------
@@ -636,171 +636,171 @@ window.ONDERDELEN = [
   /* ================= Scheikunde ================= */
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenlab onderbouw",
+    titel: "Stoffen (onderbouw)",
     schooltype: "vmbo", bouw: "onderbouw",
-    soort: "Leerpad",
-    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het Stoffenlab op niveau onderbouw.",
+    soort: "Lab",
+    tekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het onderdeel Stoffen op niveau onderbouw.",
     plaatje: "img/stoffenlab-onderbouw.jpg",
     bestand: "scheikunde/stoffenlab.html?niveau=onder"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Stoffenlab",
+    titel: "Stoffen",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties. Met een leerpad voor vmbo en havo/vwo.",
     plaatje: "img/stoffenlab.jpg",
     bestand: "scheikunde/stoffenlab.html?onderdeel=zm"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Scheidingslab",
+    titel: "Scheidingsmethoden",
     schooltype: "beide", bouw: "beide",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren. Met de opstelling én ingezoomd op de deeltjes.",
     plaatje: "img/scheidingslab.jpg",
     bestand: "scheikunde/scheidingslab.html"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Deeltjeslab",
+    titel: "Atomen en ionen",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
     bestand: "scheikunde/deeltjeslab.html"
   },
   {
     vak: "scheikunde", onderwerp: "formules",
-    titel: "Formulelab",
+    titel: "Formules en namen",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Oefen de formules en namen van zouten en moleculaire stoffen, van enkelvoudige tot samengestelde ionen.",
     plaatje: "img/formulelab.jpg",
     bestand: "scheikunde/formulelab.html"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Reactielab",
+    titel: "Reactievergelijkingen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Maak reactievergelijkingen kloppend. Tel de atomen en bouw de reactie met moleculen, met steeds minder hulp.",
     plaatje: "img/reactielab.jpg",
     bestand: "scheikunde/reactielab.html"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Reactiesnelheidslab",
+    titel: "Reactiesnelheid",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren.",
     plaatje: "img/reactiesnelheidslab.jpg",
     bestand: "scheikunde/reactiesnelheid/"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
-    titel: "Verbrandingslab",
+    titel: "Verbranden en blussen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.",
     plaatje: "img/verbrandingslab.jpg",
     bestand: "scheikunde/verbranding/"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Meetlab",
+    titel: "Meten en eenheden",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien en wetenschappelijke notatie, significante cijfers, volume bepalen en rekenen met percentages en een verhoudingstabel.",
     plaatje: "img/meetlab.jpg",
     bestand: "scheikunde/meetlab.html"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Massalab",
+    titel: "Massa en massapercentage",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Oefenen",
+    soort: "Lab",
     tekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
-    titel: "Chemisch Rekenlab",
+    titel: "Chemisch rekenen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
   {
     vak: "scheikunde", onderwerp: "zouten",
-    titel: "Zoutenlab",
+    titel: "Zouten",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
-    titel: "Schoonmaaklab",
+    titel: "Zeep en schoonmaken",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
     plaatje: "img/schoonmaaklab.jpg",
     bestand: "scheikunde/schoonmaak/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
-    titel: "Zuren-en-basenlab",
+    titel: "Zuren en basen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
     plaatje: "img/zuren-basenlab.jpg",
     bestand: "scheikunde/zuren-basen/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
-    titel: "Koolstoflab",
+    titel: "Aardolie en kunststoffen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
   },
   {
     vak: "techniek", onderwerp: "motoren",
-    titel: "Motorenlab",
+    titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
-    titel: "Stereolab",
+    titel: "Stereochemie",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
     bestand: "hoger-onderwijs/stereolab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
-    titel: "Orbitallab",
+    titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
     bestand: "hoger-onderwijs/orbitallab/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
-    titel: "Titreerlab",
+    titel: "Titreren",
     schooltype: "vmbo", bouw: "bovenbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
@@ -810,7 +810,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Buffers",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
@@ -820,7 +820,7 @@ window.ONDERDELEN = [
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Amfolyten",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Leerpad",
+    soort: "Lab",
     tekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
     plaatje: "img/amfolyten.jpg",
     bestand: "scheikunde/amfolyten/"
@@ -828,18 +828,18 @@ window.ONDERDELEN = [
 
   {
     vak: "scheikunde", onderwerp: "elektrochemie",
-    titel: "Elektrochemielab",
+    titel: "Elektrochemie",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Simulatie", tekst: "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
+    soort: "Lab", tekst: "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
     plaatje: "img/elektrochemielab.jpg",
     bestand: "scheikunde/elektrochemielab/"
   },
 
   {
     vak: "scheikunde", onderwerp: "biochemie",
-    titel: "Enzymlab",
+    titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
@@ -848,7 +848,7 @@ window.ONDERDELEN = [
   /* ================= Aardrijkskunde ================= */
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
-    titel: "Boerenlab Sahel",
+    titel: "Boer in de Sahel",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "beta",
     soort: "Spel",
     tekst: "Leid 25 jaar een boerenfamilie in Burkina Faso. Kies je gewassen en dieren en overleef droogte en slechte jaren.",
@@ -857,7 +857,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
-    titel: "Boerenlab Groningen",
+    titel: "Boer in Groningen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "beta",
     soort: "Spel",
     tekst: "Leid 25 jaar een gemengd bedrijf op de Groninger klei, met akkerbouw en melkvee. Vergelijk daarna met de Sahel.",
@@ -866,7 +866,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "weer",
-    titel: "Weerlab",
+    titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
     tekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
@@ -875,16 +875,16 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
-    titel: "Bevolkingslab",
+    titel: "Bevolking",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
   {
     vak: "aardrijkskunde", onderwerp: "bevolking",
-    titel: "Wereldcijferslab",
+    titel: "Wereld in cijfers",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Hulpmiddel",
     tekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
@@ -894,36 +894,36 @@ window.ONDERDELEN = [
   /* ================= Biologie ================= */
   {
     vak: "biologie", onderwerp: "spijsvertering",
-    titel: "Spijsverteringslab",
+    titel: "Spijsvertering",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
     plaatje: "img/spijsvertering.jpg",
     bestand: "biologie/spijsvertering/spijsverteringslab.html"
   },
   {
     vak: "biologie", onderwerp: "bloedsomloop",
-    titel: "Bloedsomlooplab",
+    titel: "Hart en bloedsomloop",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
   },
   {
     vak: "biologie", onderwerp: "ademhaling",
-    titel: "Ademhalingslab",
+    titel: "Ademhaling",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
-    titel: "Ecosysteemlab",
+    titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
     bestand: "biologie/ecosysteemlab.html"
@@ -932,7 +932,7 @@ window.ONDERDELEN = [
   /* ================= Oefentoetsen (alle vakken) ================= */
   {
     vak: "toetslab", onderwerp: "toetsen",
-    titel: "Toetslab",
+    titel: "Oefentoetsen",
     schooltype: "geen", bouw: "geen",
     soort: "Oefentoets",
     tekst: "Maak een oefentoets per onderwerp. Kies je vak, leerjaar en niveau. Na het nakijken zie je per leerdoel wat je nog moet oefenen.",
@@ -943,7 +943,7 @@ window.ONDERDELEN = [
   /* ================= Presentaties (alle vakken) ================= */
   {
     vak: "presentatielab", onderwerp: "presentaties",
-    titel: "Presentatielab",
+    titel: "Presentaties",
     schooltype: "geen", bouw: "geen",
     soort: "Presentatie",
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
@@ -954,7 +954,7 @@ window.ONDERDELEN = [
   /* ================= Proefjes (alle vakken) ================= */
   {
     vak: "proefjes", onderwerp: "proefjes",
-    titel: "Proefjeslab",
+    titel: "Proefjes",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
     soort: "Hulpmiddel",
     tekst: "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",

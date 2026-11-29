@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 BANKEN = {
     'massalab': ('Massa en chemisch rekenen', ('vmbo-gt',), (3, 4)),
     'reactielab': ('Reacties en reactievergelijkingen', ('vmbo-gt',), (3, 4)),
-    'stoffenlab': ('Stoffenlab', ('vmbo-bk', 'vmbo-kgt', 'vmbo-gt'), (2, 3)),
+    'stoffenlab': ('Stoffen', ('vmbo-bk', 'vmbo-kgt', 'vmbo-gt'), (2, 3)),
     'scheidingslab': ('Scheidingsmethoden', ('vmbo-bk', 'vmbo-kgt', 'vmbo-gt'), (2, 3)),
 }
 
@@ -138,7 +138,7 @@ def controleer_scheidingslab(pagina, basis):
     pagina.locator('#oke-0').press('Enter')
     pagina.locator('#next').press('Enter')
     assert pagina.locator('#tot .ol-score b').all_text_contents() == ['1 / 2', '50%', '5,5']
-    pagina.get_by_role('link', name='Bekijk de uitleg in het Scheidingslab').press('Enter')
+    pagina.get_by_role('link', name='Bekijk de uitleg bij Scheidingsmethoden').press('Enter')
     assert pagina.url.endswith('niveau=vmbo&onderdeel=sf&tab=uitleg')
     assert pagina.locator('#tab-uitleg').get_attribute('aria-selected') == 'true'
     assert pagina.locator('#partsel').input_value() == 'sf'

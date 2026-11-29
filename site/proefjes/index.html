@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proefjeslab</title>
+<title>Proefjes</title>
 <meta name="description" content="Proefjes om echt thuis of in de klas te doen: eerst voorspellen, dan uitproberen en daarna begrijpen waarom het werkt.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../gedeeld/lab.css">
@@ -138,7 +138,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Proefjeslab <small>echt uitproberen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Proefjes <small>echt uitproberen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="grow"></span>
     <a class="terugknop hidden" id="naaroverzicht" href="#">← Alle proefjes</a>
   </header>
@@ -169,7 +169,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   /* ---------- overzicht ---------- */
   function overzicht(){
     document.body.dataset.vak='natuurkunde';
-    document.title='Proefjeslab';
+    document.title='Proefjes';
     $('#naaroverzicht').classList.add('hidden');
     const vakken=[...new Set(P.map(p=>p.vak))];
     $('#inhoud').innerHTML=`<section class="card">
@@ -201,7 +201,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   let toon='voor';
   function proef(p){
     document.body.dataset.vak=p.vak;
-    document.title=p.titel+' · Proefjeslab';
+    document.title=p.titel+' · Proefjes';
     $('#naaroverzicht').classList.remove('hidden');
     const keuze=voorsp[p.id];               // index van de gekozen optie, of undefined
     const klaar=keuze!=null;

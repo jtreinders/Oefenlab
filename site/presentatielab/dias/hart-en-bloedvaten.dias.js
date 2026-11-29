@@ -6,7 +6,7 @@
 var LAB = '../biologie/bloedsomloop/bloedsomlooplab.html';
 function link(id) {
   var namen = {nodig:'Waarom een bloedsomloop?', omloop:'Bloedsomloop', hart:'Hart', bloed:'Bloed', transport:'Transport', afweer:'Afweer', ehbo:'EHBO'};
-  return [LAB + '?tab=uitleg&onderwerp=' + id, namen[id] + ' in het Bloedsomlooplab'];
+  return [LAB + '?tab=uitleg&onderwerp=' + id, namen[id] + ' bij Hart en bloedsomloop'];
 }
 var dias = [];
 function dia(ld, titel, inhoud) { dias.push(Object.assign({ld: ld, titel: titel}, inhoud)); }
@@ -17,7 +17,7 @@ function live(ld, titel, tekst, keuze) {
   [['b', 'bb'], ['k', 'k'], ['t', 'tl'], ['h', 'tl']].forEach(function (n) {
     var url = LAB + '?niveau=' + n[1] + '&onderwerp=' + ld + '&' + keuze;
     dia(ld, titel, {lv: n[0], tekst: tekst, live: {
-      src: url, open: url, titel: titel + ' in het Bloedsomlooplab', h: 640, breed: true,
+      src: url, open: url, titel: titel + ' bij Hart en bloedsomloop', h: 640, breed: true,
       kaal: 'header.ol-head,footer,.wrap>a,#v-delen,#u-onderwerpen,#p-uitleg>.ol-card>.ld'
     }});
   });
@@ -100,7 +100,7 @@ vraag('ehbo', 'Wat doe je bij een bloedneus?', 'Een leerling heeft een bloedneus
 
 PRESENTATIELAB.add({
   id: 'hart-en-bloedvaten', vak: 'biologie', titel: 'Hart en bloedvaten', jaren: [2],
-  omschrijving: 'Bloedsomloop, hart, bloed, transport en gaswisseling, afweer en eerste hulp. Met klassikale vragen en het Bloedsomlooplab live op het bord.',
+  omschrijving: 'Bloedsomloop, hart, bloed, transport en gaswisseling, afweer en eerste hulp. Met klassikale vragen en het onderdeel Hart en bloedsomloop live op het bord.',
   niveaus: [['b', 'BB (vmbo-bk)'], ['k', 'Kader (vmbo-kgt)'], ['t', 'TL (vmbo-gt)'], ['h', 'havo']],
   toets: 'hart-en-bloedvaten',
   leerdoelen: [

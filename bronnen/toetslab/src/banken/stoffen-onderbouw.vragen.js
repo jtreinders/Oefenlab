@@ -3,7 +3,7 @@
    stoffen herkennen, veilig werken, zuivere stoffen en mengsels, oplossen en filteren, massa en volume,
    eerlijk vergelijken, dichtheid en uitzetten. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers in de teksten. */
 (function(){
-const LAB=(o,t='Oefen dit in het Stoffenlab (onderbouw)')=>[`../scheikunde/stoffenlab.html?niveau=onder&onderdeel=${o}&tab=uitleg`,t];
+const LAB=(o,t='Oefen dit bij Stoffen (onderbouw)')=>[`../scheikunde/stoffenlab.html?niveau=onder&onderdeel=${o}&tab=uitleg`,t];
 
 const ZANDZOUT='<p><b>Zout uit zand</b></p><p>Sem heeft een bakje met zand en zout door elkaar. Hij wil het zout terug. Hij doet er water bij en roert. Daarna giet hij alles door een filter. Wat door het filter gaat, verwarmt hij in een schaaltje tot al het water weg is.</p>';
 const BLOKJES='<p><b>Drie blokjes</b></p><table class="tabel"><tr><th>blokje</th><th>volume</th><th>massa</th></tr><tr><td>A</td><td>10 cm³</td><td>27,0 g</td></tr><tr><td>B</td><td>10 cm³</td><td>89,6 g</td></tr><tr><td>C</td><td>20 cm³</td><td>54,0 g</td></tr></table>';

@@ -35,7 +35,7 @@ function genereerVraag(template,seed){
         templateId:template.id,seed:s,generatorVersie:template.generatorVersie,generatiePogingen:poging+1,reserve:poging===3});
       delete q.genereer; delete q.valideer;
       if(!template.valideer(q)) throw Error('Onafhankelijke controle mislukt');
-      if(poging) console.warn('Toetslab: hergeneratie',template.id,fouten);
+      if(poging) console.warn('Oefentoetsen: hergeneratie',template.id,fouten);
       return q;
     } catch(e){ fouten.push(e.message); }
   }

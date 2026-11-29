@@ -1,4 +1,4 @@
-Vragenbanken voor het Toetslab
+Vragenbanken voor het onderdeel Oefentoetsen
 ==============================
 Uitbreiding Vlakke figuren, 20 oktober 2026
 ------------------------------------------
@@ -200,5 +200,5 @@ koppel, volgordevragen maximaal 1 punt met de bestaande halve deelpunten.
 
 Eigen voorbeelden; geen geïmporteerde grammatica-annotaties of methodevragen.
 Nederlands gebruikt de schoolgrammatica van Grammaticalab en linkt ernaar.
-Duits en Frans staan als vakken binnen het Toetslab; er zijn geen nieuwe
+Duits en Frans staan als vakken binnen het onderdeel Oefentoetsen; er zijn geen nieuwe
 losse taalapps of homepagekaarten toegevoegd. Zie overdracht/toetslab-talen-onderbouw.md.

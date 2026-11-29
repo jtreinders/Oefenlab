@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Maakt site/biologie/bloedsomloop/bloedsomloop-torso.js uit het torso-model van het Spijsverteringslab.
+"""Maakt site/biologie/bloedsomloop/bloedsomloop-torso.js uit het torso-model van het onderdeel Spijsvertering.
 
 Gebruik (vanaf de repositoryroot):  python3 bronnen/bloedsomlooplab/maak-torso.py
 Nodig: Python 3 met numpy.
 
-- Neemt alleen de organen die het Bloedsomlooplab gebruikt (hart, grote vaten, longen,
+- Neemt alleen de organen die het onderdeel Hart en bloedsomloop gebruikt (hart, grote vaten, longen,
   lever, nieren, maag, darmen, luchtpijp en de huid van het torso).
-- Spiegelt het model in de breedte (x -> -x), net als het Spijsverteringslab:
+- Spiegelt het model in de breedte (x -> -x), net als het onderdeel Spijsvertering:
   in het bronbestand ligt het hart rechts. Na spiegelen ligt het hart links in het lichaam.
 - Geen texturen: de app kleurt elk orgaan zelf. Posities worden 16-bits opgeslagen,
   normalen 8-bits. Zo blijft het bestand klein.
@@ -96,8 +96,8 @@ for node in j['nodes']:
 
 data = base64.b64encode(b''.join(blobs)).decode()
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text('/* Bloedsomlooplab: 3D-torso (gemaakt met bronnen/bloedsomlooplab/maak-torso.py).\n'
-               '   Bron: het torso-model van het Spijsverteringslab ("torso with removable organs"; huid: MakeHuman CC0). */\n'
+OUT.write_text('/* Hart en bloedsomloop: 3D-torso (gemaakt met bronnen/bloedsomlooplab/maak-torso.py).\n'
+               '   Bron: het torso-model van het onderdeel Spijsvertering ("torso with removable organs"; huid: MakeHuman CC0). */\n'
                'window.BLOEDSOMLOOP_TORSO=' + json.dumps({'delen': uit}, ensure_ascii=False) + ';\n'
                'window.BLOEDSOMLOOP_TORSO.data="' + data + '";\n')
 print(OUT, OUT.stat().st_size, 'bytes,', len(uit), 'delen')

@@ -1,4 +1,4 @@
-"""Echte browsercontrole van het Weerlab (fase 2). Verwacht site/ op http://127.0.0.1:8772 (zie run-browser.py)."""
+"""Echte browsercontrole van het onderdeel Weer en klimaat (fase 2). Verwacht site/ op http://127.0.0.1:8772 (zie run-browser.py)."""
 import json, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
