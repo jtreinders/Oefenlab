@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ongelijkhedenlab</title>
+<title>Ongelijkheden</title>
 <meta name="description" content="Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.">
 <!-- Gebouwd uit bronnen/wiskundelab/labs/ongelijkhedenlab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -40,7 +40,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Ongelijkhedenlab <small>lineair, kwadratisch en met grafieken</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Ongelijkheden <small>lineair, kwadratisch en met grafieken</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -298,7 +298,7 @@ function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
-/* ---------- Ongelijkhedenlab ---------- */
+/* ---------- Ongelijkheden ---------- */
 /* Ongelijkhedenlab: lineaire en kwadratische ongelijkheden, intervalnotatie, aflezen bij grafieken. */
 const G=OefenGrafiek,grafiek=G.grafiek,venster=G.venster;
 const OM={'<':'>','>':'<','≤':'≥','≥':'≤'},STRENG=t=>t==='<'||t==='>';
@@ -459,7 +459,7 @@ const WALKS=[
     {t:'Altijd positief',p:'x² + 4 &gt; 0 geldt voor <b>elke x</b>, want x² is nooit negatief. x² + 4 &lt; 0 geldt voor <b>geen enkele x</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:14},f:[{f:x=>x*x+4}],band:[{}],xinterval:[{}]})},
     {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})}]},
 ];
-const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkhedenlab',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
+const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is een ongelijkheid?','Een ongelijkheid is een uitspraak met <, >, ≤ of ≥, zoals 2x + 1 < 7. De oplossing is meestal een heel stuk van de getallenlijn, niet één getal.'],
   doelen:['Je kunt lineaire ongelijkheden oplossen.','Je kunt de intervalnotatie gebruiken.','Je kunt bij grafieken de oplossing van een ongelijkheid aflezen.','Je kunt kwadratische ongelijkheden oplossen.','Je kunt ongelijkheden oplossen waarvan elke x, geen enkele x of x ≠ p de oplossing is.','Je kunt x² < c en x² > c exact oplossen.'],

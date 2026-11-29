@@ -1,10 +1,10 @@
 /* Vragenbank: Herleiden (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Herleidlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Herleiden. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/herleidlab.html?tab=oefen','Oefen dit in het Herleidlab'];
+const L=['../wiskunde/herleidlab.html?tab=oefen','Oefen dit bij Herleiden'];
 TOETSLAB.add({
  id:'herleiden', vak:'wiskunde', titel:"Herleiden", jaren:[3], niveaus:['havo'],
  omschrijving:"Haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen.",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Groeilab</title>
+<title>Groei</title>
 <meta name="description" content="Werk met groeifactoren en procenten, stel formules voor exponentiële groei op, reken met andere tijdseenheden en herken lineaire en exponentiële groei in een tabel.">
 <!-- Gebouwd uit bronnen/wiskundelab/labs/groeilab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -40,7 +40,7 @@
 <body data-vak="wiskunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Groeilab <small>lineaire en exponentiële groei</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Groei <small>lineaire en exponentiële groei</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -61,7 +61,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: leerdoelen en keuzes</summary>
     <p>Dit lab hoort bij exponentiële groei in de onderbouw (havo/vwo leerjaar 3): groeifactor en procentuele verandering, de formule N = b · g<sup>t</sup>, groeifactoren bij andere tijdseenheden en het verschil tussen lineaire en exponentiële groei in een tabel. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
-    <p>Afronden: groeifactoren op 3 of 4 decimalen zoals in de vraag staat, bedragen op 2 decimalen. Het lab rekent een antwoord goed als het binnen de afronding van de vraag ligt. Procentuele veranderingen oefenen leerlingen ook in het <a href="procentenlab/index.html">Procentenlab</a>.</p>
+    <p>Afronden: groeifactoren op 3 of 4 decimalen zoals in de vraag staat, bedragen op 2 decimalen. Het lab rekent een antwoord goed als het binnen de afronding van de vraag ligt. Procentuele veranderingen oefenen leerlingen ook bij <a href="procentenlab/index.html">Procenten</a>.</p>
     <p>Periodieke verbanden en machtsfuncties volgen in een apart lab. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
 <p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
   </details>
@@ -298,7 +298,7 @@ function start(){PROG=lees('voortgang',{});
   if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
-/* ---------- Groeilab ---------- */
+/* ---------- Groei ---------- */
 /* Groeilab: groeifactor, exponentiële groei, andere tijdseenheden, lineair of exponentieel. */
 const G=OefenGrafiek,grafiek=G.grafiek;
 const nlx=(x,d)=>nl(Math.round(x*10**d)/10**d);
@@ -435,8 +435,8 @@ const WALKS=[
     {t:'Verschillen',p:'Tabel: 20, 26, 32, 38. Er komt steeds <b>6</b> bij. De verschillen zijn gelijk: <b>lineaire</b> groei. N = 20 + 6t.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:60,xnaam:'t',ynaam:'N'},f:[{f:t=>20+6*t,cls:'g-f2'}],punten:[0,1,2,3].map(t=>({x:t,y:20+6*t,t:String(20+6*t)}))})},
     {t:'Quotiënten',p:'Tabel: 20, 30, 45, 67,5. Steeds <b>× 1,5</b>. De quotiënten zijn gelijk: <b>exponentiële</b> groei. N = 20 · 1,5<sup>t</sup>.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>20*1.5**t}],punten:[0,1,2,3].map(t=>({x:t,y:20*1.5**t,t:nl(20*1.5**t)}))})}]},
 ];
-const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
-  leerpadNoot:'Procentuele veranderingen oefen je ook in het <a href="procentenlab/index.html">Procentenlab</a>.',
+const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
+  leerpadNoot:'Procentuele veranderingen oefen je ook bij <a href="procentenlab/index.html">Procenten</a>.',
   uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
   doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.','Je kunt de verdubbelingstijd en de halveringstijd met inklemmen berekenen.'],
   opRij:`<table><thead><tr><th></th><th>Lineair</th><th>Exponentieel</th></tr></thead><tbody>

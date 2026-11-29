@@ -134,8 +134,8 @@ const WALKS=[
     {t:'Verschillen',p:'Tabel: 20, 26, 32, 38. Er komt steeds <b>6</b> bij. De verschillen zijn gelijk: <b>lineaire</b> groei. N = 20 + 6t.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:60,xnaam:'t',ynaam:'N'},f:[{f:t=>20+6*t,cls:'g-f2'}],punten:[0,1,2,3].map(t=>({x:t,y:20+6*t,t:String(20+6*t)}))})},
     {t:'Quotiënten',p:'Tabel: 20, 30, 45, 67,5. Steeds <b>× 1,5</b>. De quotiënten zijn gelijk: <b>exponentiële</b> groei. N = 20 · 1,5<sup>t</sup>.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>20*1.5**t}],punten:[0,1,2,3].map(t=>({x:t,y:20*1.5**t,t:nl(20*1.5**t)}))})}]},
 ];
-const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groeilab',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
-  leerpadNoot:'Procentuele veranderingen oefen je ook in het <a href="procentenlab/index.html">Procentenlab</a>.',
+const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
+  leerpadNoot:'Procentuele veranderingen oefen je ook bij <a href="procentenlab/index.html">Procenten</a>.',
   uitlegInfo:['Wat is exponentiële groei?','Bij exponentiële groei vermenigvuldig je elke tijdstap met hetzelfde getal, de groeifactor. Bij lineaire groei tel je er elke stap hetzelfde getal bij op.'],
   doelen:['Je kunt bij een procentuele verandering de groeifactor bepalen, en omgekeerd.','Je kunt bij exponentiële groei de formule N = b · g^t opstellen en gebruiken.','Je kunt de groeifactor bij een andere tijdseenheid berekenen.','Je kunt aan een tabel zien of de groei lineair of exponentieel is, en de formule opstellen.','Je kunt berekenen wanneer een grens voor het eerst wordt gehaald.','Je kunt de verdubbelingstijd en de halveringstijd met inklemmen berekenen.'],
   opRij:`<table><thead><tr><th></th><th>Lineair</th><th>Exponentieel</th></tr></thead><tbody>

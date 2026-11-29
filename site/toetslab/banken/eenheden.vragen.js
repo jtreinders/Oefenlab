@@ -1,10 +1,10 @@
 /* Vragenbank: Eenheden en afronden (wiskunde, onderbouw en 4 TL)
-   Eigen vragen bij het Eenhedenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Afronden en omrekenen. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/eenhedenlab.html?tab=oefen','Oefen dit in het Eenhedenlab'];
+const L=['../wiskunde/eenhedenlab.html?tab=oefen','Oefen dit bij Afronden en omrekenen'];
 TOETSLAB.add({
  id:'eenheden', vak:'wiskunde', titel:"Eenheden en afronden", jaren:[1,2,3,4], niveaus:['vmbo-gt','havo'],
  omschrijving:"Afronden, grote getallen, wetenschappelijke notatie, eenheden van lengte, gewicht, oppervlakte en inhoud, tijd, snelheid en vuistregels.",

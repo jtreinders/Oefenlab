@@ -1,10 +1,10 @@
 /* Vragenbank: Ongelijkheden (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het Ongelijkhedenlab. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Ongelijkheden. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/ongelijkhedenlab.html?tab=oefen','Oefen dit in het Ongelijkhedenlab'];
+const L=['../wiskunde/ongelijkhedenlab.html?tab=oefen','Oefen dit bij Ongelijkheden'];
 TOETSLAB.add({
  id:'ongelijkheden', vak:'wiskunde', titel:"Ongelijkheden", jaren:[3], niveaus:['havo'],
  omschrijving:"Lineaire en kwadratische ongelijkheden, intervalnotatie, aflezen bij grafieken en bijzondere ongelijkheden.",

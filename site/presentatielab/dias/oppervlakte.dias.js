@@ -196,9 +196,9 @@ PRESENTATIELAB.add({
   id: 'oppervlakte', vak: 'wiskunde', titel: 'Oppervlakte', jaren: [2],
   omschrijving: 'Oppervlakte van vlakke figuren (rechthoek tot trapezium, ruit, vlieger en cirkel) en van ruimtefiguren (balk, kubus, prisma, piramide, cilinder, kegel en bol). Met figuren die je op het bord kunt verslepen.',
   leerdoelen: [
-    { id: 'rechthoek', t: 'Je kunt de oppervlakte van een rechthoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlaktelab'] },
-    { id: 'hoogte',    t: 'Je kunt bij een zijde van een driehoek de hoogte aanwijzen.', lab: [LAB + '?tab=uitleg', 'Bekijk de uitleg in: Oppervlaktelab'] },
-    { id: 'driehoek',  t: 'Je kunt de oppervlakte van een driehoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlaktelab'] },
+    { id: 'rechthoek', t: 'Je kunt de oppervlakte van een rechthoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlakte'] },
+    { id: 'hoogte',    t: 'Je kunt bij een zijde van een driehoek de hoogte aanwijzen.', lab: [LAB + '?tab=uitleg', 'Bekijk de uitleg in: Oppervlakte'] },
+    { id: 'driehoek',  t: 'Je kunt de oppervlakte van een driehoek berekenen.', lab: [LAB + '?tab=oefen', 'Oefen in: Oppervlakte'] },
     { id: 'stomp',     t: 'Je kunt de oppervlakte van een stomphoekige driehoek berekenen.' },
     { id: 'par',       t: 'Je kunt de oppervlakte van een parallellogram berekenen.' },
     { id: 'trapezium', t: 'Je kunt de oppervlakte van een trapezium berekenen.' },
@@ -255,7 +255,7 @@ PRESENTATIELAB.add({
       live: vrij('driehoek', 'Vrij proberen: driehoek') },
     { ld: 'driehoek', titel: 'Bereken',
       vraag: ['Een driehoek heeft een zijde van 9 cm. De hoogte bij die zijde is 6 cm. Bereken de oppervlakte.', '0,5 × 9 × 6 = 27 cm².'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlaktelab'] },
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlakte'] },
     { ld: 'driehoek', titel: 'Welke maten gebruik je?',
       vraag: ['Van een driehoek weet je: zijde PQ = 12 cm, zijde QR = 10 cm en de hoogte bij zijde PQ is 5 cm. Bereken de oppervlakte.', 'Je gebruikt zijde PQ en de hoogte die erbij hoort: 0,5 × 12 × 5 = 30 cm². Zijde QR heb je niet nodig.'] },
 
@@ -432,7 +432,7 @@ PRESENTATIELAB.add({
       vraag: ['Een feesthoedje is een kegel zonder bodem. De straal is 6 cm en de schuine zijde is 15 cm. Hoeveel cm² karton is het hoedje? Rond af op één decimaal.', 'Alleen de mantel telt: π × 6 × 15 = 282,743... ≈ 282,7 cm².'] },
     { ld: 'kegelbol', titel: 'Bereken',
       vraag: ['Een voetbal heeft een diameter van 22 cm. Bereken de oppervlakte. Rond af op een heel getal.', 'De straal is 11 cm. 4 × π × 11 × 11 = 1520,530... ≈ 1521 cm².'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlaktelab'] },
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlakte'] },
 
     /* ---------- gemengd ---------- */
     { ld: 'gemengd', titel: 'Rechthoek met een halve cirkel', stap: true,
@@ -447,7 +447,7 @@ PRESENTATIELAB.add({
       vraag: ['Een akker is 1,5 km lang en 400 m breed. Hoeveel hectare is de akker?', '1,5 km = 1500 m. 1500 × 400 = 600.000 m². 600.000 : 10.000 = 60 ha.'] },
     { ld: 'gemengd', titel: 'Bereken',
       vraag: ['Een vierkant heeft een omtrek van 36 cm. Bereken de oppervlakte.', 'De zijde is 36 : 4 = 9 cm. De oppervlakte is 9 × 9 = 81 cm².'],
-      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlaktelab'] }
+      lab: [LAB + '?tab=oefen', 'Oefen dit in: Oppervlakte'] }
   ]
 });
 })();

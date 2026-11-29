@@ -174,8 +174,8 @@ const WALKS=[
     {t:'Diagonaal van het grondvlak',p:'Balk ABCD.EFGH met AB = 4, BC = 3 en BF = 12. In het grondvlak: AC² = 4² + 3² = 25.',sc:()=>balk(4,3,12,1,['AB = 4','BC = 3','BF = 12'])},
     {t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
 ];
-const LAB={id:'pythagoraslab',titel:'Pythagoraslab',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,renderVrij,
-  leerpadNoot:'Oppervlakte van figuren oefen je in het <a href="oppervlaktelab.html">Oppervlaktelab</a>.',
+const LAB={id:'pythagoraslab',titel:'Stelling van Pythagoras',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,renderVrij,
+  leerpadNoot:'Oppervlakte van figuren oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>.',
   uitlegInfo:['Wie was Pythagoras?','Pythagoras was een Griekse wiskundige (ongeveer 570 tot 495 voor Christus). De stelling is naar hem genoemd, maar was al eerder bekend in Babylonië en India.'],
   doelen:['Je kunt in een rechthoekige driehoek de schuine zijde en de rechthoekszijden aanwijzen.','Je kunt met de stelling van Pythagoras de schuine zijde berekenen.','Je kunt met de stelling van Pythagoras een rechthoekszijde berekenen.','Je kunt controleren of een driehoek rechthoekig is.','Je kunt de stelling toepassen in een situatie en in een assenstelsel.','Je kunt de lichaamsdiagonaal van een balk berekenen.'],
   opRij:`<table><thead><tr><th>Gevraagd</th><th>Zo reken je</th></tr></thead><tbody>

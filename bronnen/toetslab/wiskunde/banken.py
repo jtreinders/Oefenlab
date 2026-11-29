@@ -149,6 +149,12 @@ def js_(x):
     if isinstance(x,str): return "'"+x.replace('\\','\\\\').replace("'","\\'")+"'"
     if isinstance(x,list): return '['+','.join(js_(i) for i in x)+']'
     return '{'+','.join(f'{k}:{js_(v)}' for k,v in x.items())+'}'
+# Namen zoals op de startpagina (besluit JT 29-11-2026: onderwerp als naam, geen 'lab')
+LABNAAM={'parabolenlab':'Parabolen','pythagoraslab':'Stelling van Pythagoras','goniometrielab':'Sinus, cosinus, tangens',
+ 'gelijkvormigheidslab':'Gelijkvormigheid','herleidlab':'Herleiden','ongelijkhedenlab':'Ongelijkheden','lijnenlab':'Lijnen en stelsels',
+ 'groeilab':'Groei','verbandenlab':'Periodieke functies en machten','statistieklab':'Statistiek','ruimtelab':'Ruimtefiguren',
+ 'eenhedenlab':'Afronden en omrekenen','oppervlaktelab':'Oppervlakte','procentenlab':'Procenten','kanslab':'Kans'}
+
 def schrijf(B,varianten=None,kop='',check=False,meta=None):
     """varianten: {(bank-id, vraagnummer): [vraag-dict, ...]} extra versies van dezelfde familie.
     meta: {bank-id: {pad, naam, oefen, jaren, niveaus, doelgroep}} voor banken die afwijken van de standaard."""
@@ -156,8 +162,8 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
     out=[]
     for bid,titel,oms,lab,lds,vragen in B:
         m=meta.get(bid,{})
-        pad=m.get('pad',f'../wiskunde/{lab}.html'); naam=m.get('naam',lab[0].upper()+lab[1:-3]+'lab'); oefen=m.get('oefen','?tab=oefen')
-        LAB=f"['{pad}{oefen}','Oefen dit in het {naam}']"
+        pad=m.get('pad',f'../wiskunde/{lab}.html'); naam=m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:-3]+'lab')); oefen=m.get('oefen','?tab=oefen')
+        LAB=f"['{pad}{oefen}','Oefen dit bij {naam}']"
         ld=',\n'.join(f"  {{id:'{i}',t:{js_(t)},lab:L}}" for i,t,_ in lds)
         vs=[]
         for k,v in enumerate(vragen,1):
@@ -169,7 +175,7 @@ def schrijf(B,varianten=None,kop='',check=False,meta=None):
                 w=dict(w); w['id']=f'{fam}-{j}'; w['familie']=fam
                 vs.append('  '+js_(w))
         js=("/* Vragenbank: "+titel+" (wiskunde, "+m.get('doelgroep','havo/vwo leerjaar 3')+")\n"
-            "   Eigen vragen bij het "+m.get('naam',lab[0].upper()+lab[1:])+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
+            "   Eigen vragen bij "+m.get('naam',LABNAAM.get(lab,lab[0].upper()+lab[1:]))+". Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.\n"
             +kop+"*/\n(function(){\nconst L="+LAB+";\nTOETSLAB.add({\n"
             " id:'"+bid+"', vak:'wiskunde', titel:"+json.dumps(titel,ensure_ascii=False)+", jaren:"+js_(m.get('jaren',[3]))+", niveaus:"+js_(m.get('niveaus',['havo']))+",\n"
             " omschrijving:"+json.dumps(oms,ensure_ascii=False)+",\n leerdoelen:[\n"+ld+"\n ],\n vragen:[\n"+',\n'.join(vs)+"\n ]\n});\n})();\n")

@@ -1,10 +1,10 @@
 /* Vragenbank: Kwadratische vergelijkingen (wiskunde, havo/vwo leerjaar 3)
-   Eigen vragen bij het lab Kwadratische vergelijkingen. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
+   Eigen vragen bij Kwadratische vergelijkingen. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit de methode.
    Elke vraag heeft extra versies met dezelfde familie: bij een nieuwe toets kan een andere versie komen (#752).
    Gemaakt met bronnen/toetslab/wiskunde/varianten.py; pas daar aan en draai het opnieuw.
 */
 (function(){
-const L=['../wiskunde/kwadratische-vergelijkingen/index.html','Oefen dit in het lab Kwadratische vergelijkingen'];
+const L=['../wiskunde/kwadratische-vergelijkingen/index.html','Oefen dit bij Kwadratische vergelijkingen'];
 TOETSLAB.add({
  id:'kwadratische-vergelijkingen', vak:'wiskunde', titel:"Kwadratische vergelijkingen", jaren:[3], niveaus:['havo'],
  omschrijving:"Ontbinden, (x + p)² = c en kwadraatafsplitsen, abc-formule en discriminant, methode kiezen, grafieken en contextopgaven.",

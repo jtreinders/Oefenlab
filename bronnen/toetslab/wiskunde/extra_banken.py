@@ -11,7 +11,7 @@ def med(xs):
     s = sorted(xs); n = len(s)
     return s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2
 def kwart(xs):
-    """Zoals het Statistieklab: mediaan van de onderste en de bovenste helft, zonder de middelste waarneming bij een oneven aantal."""
+    """Zoals het onderdeel Statistiek: mediaan van de onderste en de bovenste helft, zonder de middelste waarneming bij een oneven aantal."""
     s = sorted(xs); n = len(s); h = n // 2
     return med(s[:h]), med(s), med(s[n-h:])
 
@@ -110,7 +110,7 @@ def st_klassen(R, midden=True):
               [f'{lo} – < {lo+b}', f'{lo-b} – < {lo}', 'in allebei'], 0, f'– < {lo} betekent: kleiner dan {lo}. Dus {lo} hoort bij de volgende klasse.', 'R')
 
 STAT = dict(
-    bid='statistiek', titel='Statistiek', pad='../wiskunde/statistieklab.html', naam='Statistieklab', oefen='?tab=oefen',
+    bid='statistiek', titel='Statistiek', pad='../wiskunde/statistieklab.html', naam='Statistiek', oefen='?tab=oefen',
     jaren=[1, 2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
     oms='Diagrammen aflezen en tekenen, frequentietabel en histogram, gemiddelde, mediaan en modus, kwartielen, boxplot en klassen.',
     lds=[('aflezen', 'Je kunt een beelddiagram, staafdiagram, lijndiagram en cirkeldiagram aflezen.'), ('staaf', 'Je kunt een staafdiagram tekenen.'),
@@ -207,7 +207,7 @@ def pc_verhouding(R):
               f'{a} + {b} = {a+b} delen. Eén deel = {tot} : {a+b} = {nl(tot/(a+b))}. Sanne: {a} × {nl(tot/(a+b))} = {nl(tot/(a+b)*a)} euro.', eenheid='euro', fouten=[[tot / a, 'Deel door het totaal aantal delen.']])
 
 PROC = dict(
-    bid='procenten', titel='Procenten', pad='../wiskunde/procentenlab/index.html', naam='Procentenlab', oefen='?tab=oefen',
+    bid='procenten', titel='Procenten', pad='../wiskunde/procentenlab/index.html', naam='Procenten', oefen='?tab=oefen',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
     oms='Deel en geheel, procentuele verandering, vermenigvuldigingsfactor, terugrekenen, procentpunt, interpoleren en misleidende gegevens.',
     lds=[('deel', 'Je kunt een deel als percentage van het geheel berekenen.'), ('verandering', 'Je kunt een procentuele verandering berekenen.'),
@@ -283,7 +283,7 @@ def ka_afval(R):
               f'Per wedstrijd valt één speler af. Er moeten {n-1} spelers af, dus {n-1} wedstrijden.', rtti='I', fouten=[[n // 2, 'Dat is alleen de eerste ronde.']])
 
 KANS = dict(
-    bid='kans', titel='Tellen en kans', pad='../wiskunde/kanslab/index.html', naam='Kanslab', oefen='',
+    bid='kans', titel='Tellen en kans', pad='../wiskunde/kanslab/index.html', naam='Kans', oefen='',
     jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
     oms='Kansen bij een dobbelsteen of zak knikkers, relatieve frequentie, twee dobbelstenen, rooster en boom, en telregels.',
     lds=[('kans', 'Je kunt een kans berekenen als gunstige uitkomsten gedeeld door alle uitkomsten.'),
@@ -367,7 +367,7 @@ def kw_context2(R):
               f'x(x + {extra}) = {w*(w+extra)} → x²{sg(extra,"x")} − {w*(w+extra)} = 0 → (x − {w})(x + {w+extra}) = 0 → x = {w} (een negatieve breedte kan niet).', eenheid='m', rtti='T2')
 
 KWAD = dict(
-    bid='kwadratische-vergelijkingen', titel='Kwadratische vergelijkingen', pad='../wiskunde/kwadratische-vergelijkingen/index.html', naam='lab Kwadratische vergelijkingen', oefen='',
+    bid='kwadratische-vergelijkingen', titel='Kwadratische vergelijkingen', pad='../wiskunde/kwadratische-vergelijkingen/index.html', naam='Kwadratische vergelijkingen', oefen='',
     jaren=[3], niveaus=['havo'], doelgroep='havo/vwo leerjaar 3',
     oms='Ontbinden, (x + p)² = c en kwadraatafsplitsen, abc-formule en discriminant, methode kiezen, grafieken en contextopgaven.',
     lds=[('factoren', 'Je kunt kwadratische vergelijkingen oplossen door te ontbinden in factoren.'),
@@ -426,7 +426,7 @@ def ru_steil(R):
     return mc('hoogtelijnen',f'Op een kaart liggen aan de {k[0]} de hoogtelijnen dicht bij elkaar en aan de {k[1]} ver uit elkaar. Waar is de helling het steilst?',[f'aan de {k[0]}',f'aan de {k[1]}','overal even steil'],0,'Hoogtelijnen dicht bij elkaar betekent: op een korte afstand veel hoogteverschil. Dat is steil.','I')
 
 RUIM = dict(
-    bid='ruimtemeetkunde', titel='Ruimtemeetkunde', pad='../wiskunde/ruimtelab.html', naam='Ruimtelab', oefen='?tab=oefen',
+    bid='ruimtemeetkunde', titel='Ruimtemeetkunde', pad='../wiskunde/ruimtelab.html', naam='Ruimtefiguren', oefen='?tab=oefen',
     jaren=[2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
     oms='Ruimtefiguren, uitslagen van een kubus, aanzichten, perspectief, diagonaalvlak, coördinaten in de ruimte en hoogtelijnen.',
     lds=[('figuren','Je kunt ruimtefiguren herkennen en hun hoekpunten, ribben en zijvlakken tellen.'),('uitslag','Je kunt beslissen of een figuur een uitslag van een kubus is.'),
@@ -480,7 +480,7 @@ def ee_vuist(R):
     return gt('vuistregel',f'Per 100 m hoger wordt het ongeveer 0,6 °C kouder. Beneden is het {t} °C. Hoe warm is het op {h} m hoogte?',t-h/100*0.6,f'{t} − {h//100} × 0,6 = {nl(t-h/100*0.6)} °C.',tol=0.01,eenheid='°C',rtti='T2')
 
 EENH = dict(
-    bid='eenheden', titel='Eenheden en afronden', pad='../wiskunde/eenhedenlab.html', naam='Eenhedenlab', oefen='?tab=oefen',
+    bid='eenheden', titel='Eenheden en afronden', pad='../wiskunde/eenhedenlab.html', naam='Afronden en omrekenen', oefen='?tab=oefen',
     jaren=[1, 2, 3, 4], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw en 4 TL',
     oms='Afronden, grote getallen, wetenschappelijke notatie, eenheden van lengte, gewicht, oppervlakte en inhoud, tijd, snelheid en vuistregels.',
     lds=[('afronden','Je kunt afronden op decimalen en ronde getallen.'),('groot','Je kunt werken met grote getallen.'),('notatie','Je kunt de wetenschappelijke notatie gebruiken.'),
