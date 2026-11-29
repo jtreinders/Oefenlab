@@ -894,36 +894,36 @@ window.ONDERDELEN = [
   /* ================= Biologie ================= */
   {
     vak: "biologie", onderwerp: "spijsvertering",
-    titel: "Spijsverteringslab",
+    titel: "Spijsvertering",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.",
     plaatje: "img/spijsvertering.jpg",
     bestand: "biologie/spijsvertering/spijsverteringslab.html"
   },
   {
     vak: "biologie", onderwerp: "bloedsomloop",
-    titel: "Bloedsomlooplab",
+    titel: "Hart en bloedsomloop",
     schooltype: "beide", bouw: "onderbouw",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
   },
   {
     vak: "biologie", onderwerp: "ademhaling",
-    titel: "Ademhalingslab",
+    titel: "Ademhaling",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
-    titel: "Ecosysteemlab",
+    titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
+    soort: "Lab",
     tekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
     bestand: "biologie/ecosysteemlab.html"

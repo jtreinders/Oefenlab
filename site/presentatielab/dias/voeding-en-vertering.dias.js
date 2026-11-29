@@ -3,7 +3,7 @@
    Het Spijsverteringslab draait live op een paar dia's. Uitleg over de opbouw: LEESMIJ.txt. */
 (function () {
 var LABPAD = '../biologie/spijsvertering/spijsverteringslab.html';
-var LAB = [LABPAD, 'Oefen in het Spijsverteringslab'];
+var LAB = [LABPAD, 'Oefen bij Spijsvertering'];
 /* Het Spijsverteringslab heeft geen kale weergave: dit verbergt de kop, de knoppen onderaan en de bronregel op de dia. */
 var KAAL = 'header,nav.pnav,footer,.wrap>a,.subnav';
 var KG = 'kgh', GT = 'gh';
@@ -67,7 +67,7 @@ F.plaat = (function () {
 
 PRESENTATIELAB.add({
   id: 'voeding-en-vertering', vak: 'biologie', titel: 'Voeding en vertering', jaren: [2],
-  omschrijving: 'Voedingsstoffen, energie, gezond eten, voedsel bewaren, het gebit en het verteringsstelsel. Met het Spijsverteringslab live op het bord.',
+  omschrijving: 'Voedingsstoffen, energie, gezond eten, voedsel bewaren, het gebit en het verteringsstelsel. Met het onderdeel Spijsvertering live op het bord.',
   niveaus: [['b', 'vmbo basis'], ['k', 'vmbo kader'], ['g', 'vmbo GT/TL'], ['h', 'havo']],
   toets: 'voeding-en-vertering',
   leerdoelen: [
@@ -185,7 +185,7 @@ PRESENTATIELAB.add({
     /* ---------- 6. verteringsstelsel ---------- */
     { ld: 'stelsel', titel: 'Het verteringsstelsel', stap: true,
       punten: ['Het voedsel gaat door het <b>verteringskanaal</b>: mond, slokdarm, maag, twaalfvingerige darm, dunne darm, dikke darm, endeldarm en anus.', 'Lever, galblaas en alvleesklier zijn <b>hulporganen</b>. Daar gaat geen voedsel doorheen.', 'Klik op een orgaan om in te zoomen. Of laat een hapje reizen.'],
-      live: { src: LABPAD + '#vrij', kaal: KAAL, klik: '.subnav button:nth-child(1)', titel: 'Spijsverteringslab: het verteringsstelsel', h: 640, open: LABPAD + '#vrij', breed: true } },
+      live: { src: LABPAD + '#vrij', kaal: KAAL, klik: '.subnav button:nth-child(1)', titel: 'Spijsvertering: het verteringsstelsel', h: 640, open: LABPAD + '#vrij', breed: true } },
     { ld: 'stelsel', titel: 'Wat doet elk orgaan?', stap: true,
       tabel: { kop: ['orgaan', 'taak'], rijen: [
         ['mond', 'kauwen, speeksel erbij'],
@@ -215,7 +215,7 @@ PRESENTATIELAB.add({
       punten: ['<b>Mechanische vertering</b>: kleiner maken, door kauwen en kneden.', '<b>Chemische vertering</b>: afbreken met verteringssappen. Daarin zitten enzymen.', 'Vitamines, mineralen en water zijn al klein genoeg. Die worden niet verteerd.', 'Vezels kan je lichaam niet verteren.'] },
     { ld: 'vertering', titel: 'De reis van je eten',
       tekst: 'Volg de hap stap voor stap. Let op: wat is mechanisch en wat is chemisch?',
-      live: { src: LABPAD + '#uitleg', kaal: KAAL + ',#p-uitleg>:not(#svsCard)', titel: 'Spijsverteringslab: de reis van je eten', h: 720, open: LABPAD + '#uitleg', breed: true } },
+      live: { src: LABPAD + '#uitleg', kaal: KAAL + ',#p-uitleg>:not(#svsCard)', titel: 'Spijsvertering: de reis van je eten', h: 720, open: LABPAD + '#uitleg', breed: true } },
     { ld: 'vertering', titel: 'Verteringssappen', stap: true,
       tabel: { kop: ['sap', 'gemaakt door', 'wat het doet'], rijen: [
         ['speeksel', 'speekselklieren', 'begint de vertering van zetmeel'],
@@ -229,7 +229,7 @@ PRESENTATIELAB.add({
       figuur: F.buizen },
     { ld: 'vertering', lv: GT, titel: 'Enzymen: slot en sleutel',
       tekst: 'Kies een enzym en een voedingsstof. Past de stof in het enzym?',
-      live: { src: LABPAD + '#vrij', kaal: KAAL, klik: '.subnav button:nth-child(2)', titel: 'Spijsverteringslab: enzymlab', h: 700, open: LABPAD + '#vrij', breed: true } },
+      live: { src: LABPAD + '#vrij', kaal: KAAL, klik: '.subnav button:nth-child(2)', titel: 'Spijsvertering: enzymlab', h: 700, open: LABPAD + '#vrij', breed: true } },
     { ld: 'vertering', titel: 'Opname in het bloed', stap: true,
       punten: ['In de <b>dunne darm</b> gaan de voedingsstoffen het bloed in.', 'De binnenkant zit vol <b>darmvlokken</b>. Zo is het oppervlak heel groot.', 'In elke vlok lopen haarvaten. Het bloed neemt de voedingsstoffen mee door je lichaam.'],
       figuur: F.vlok },

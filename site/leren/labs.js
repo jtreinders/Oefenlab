@@ -60,13 +60,13 @@ window.LEREN_LABS = [
       { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
 
   /* ---------- biologie ---------- */
-  { id: 'bloedsomlooplab', titel: 'Bloedsomlooplab', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
+  { id: 'bloedsomlooplab', titel: 'Hart en bloedsomloop', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
     banken: [{ bank: 'hart-en-bloedvaten', ld: ['omloop', 'hart', 'bloed', 'transport', 'afweer'] }] },
 
-  { id: 'ademhalingslab', titel: 'Ademhalingslab', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
+  { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
-  { id: 'spijsverteringslab', titel: 'Spijsverteringslab', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
+  { id: 'spijsverteringslab', titel: 'Spijsvertering', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */

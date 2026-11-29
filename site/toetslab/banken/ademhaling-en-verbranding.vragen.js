@@ -2,13 +2,13 @@
    Eigen vragen voor de onderbouw: ademhalen, gaswisseling, gezonde longen, verbranding en energie, en ademhaling bij dieren.
    Lichaamstemperatuur zit hier nog niet in. Geen methodenamen of hoofdstuknummers in de teksten. */
 (function(){
-function lab(id) { return ['../biologie/ademhaling/ademhalingslab.html?tab=uitleg&onderwerp=' + id, 'Bekijk dit in het Ademhalingslab']; }
+function lab(id) { return ['../biologie/ademhaling/ademhalingslab.html?tab=uitleg&onderwerp=' + id, 'Bekijk dit bij Ademhaling']; }
 const GT=['vmbo-gt','havo'];
 TOETSLAB.add({
  id:'ademhaling-en-verbranding', vak:'biologie', titel:'Ademhaling en verbranding', jaren:[2], niveaus:['vmbo-bk','vmbo-kgt','vmbo-gt','havo'],
  omschrijving:'Ademhalen, gaswisseling, gezonde longen, verbranding en energie, en ademhaling bij dieren.',
  foutsoorten:{
-  inuit:{t:'Inademen en uitademen omgedraaid',tip:'Inademen: de borstholte wordt groter. De tussenribspieren trekken samen en de ribben gaan omhoog, of het middenrif trekt samen en wordt plat. Bekijk het in het Ademhalingslab.'},
+  inuit:{t:'Inademen en uitademen omgedraaid',tip:'Inademen: de borstholte wordt groter. De tussenribspieren trekken samen en de ribben gaan omhoog, of het middenrif trekt samen en wordt plat. Bekijk het bij Ademhaling.'},
   gassen:{t:'Zuurstof en koolstofdioxide verwisseld',tip:'Zuurstof gaat het bloed in (in de longen) en de cellen in (in de organen). Koolstofdioxide gaat precies de andere kant op.'}
  },
  leerdoelen:[
