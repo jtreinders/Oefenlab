@@ -407,7 +407,7 @@ $('vgo').onclick = veiligStart; $('tgo').onclick = tweeStart; $('ago').onclick =
 /* =====================================================================
    OEFENEN – leerpad + de zeven onderzoeken
    ===================================================================== */
-const LEVELS = [
+const LEVELS_TL = [
   {id: 1, title: 'Reactieafstand', ex: 's = v · t', desc: 'Hoe ver rijd je door voordat je remt?'},
   {id: 2, title: 'Remweg', ex: 'v_gem = v_b / 2', desc: 'Afstand tijdens het remmen, in stappen.'},
   {id: 3, title: 'Stopafstand', ex: 'reactieafstand + remweg', desc: 'Van zien tot stilstaan.'},
@@ -417,6 +417,14 @@ const LEVELS = [
   {id: 7, title: 'Botsen', ex: 'kreukelzone · gordel · airbag', desc: 'Langere afremafstand, kleinere kracht.'},
   {id: 8, title: 'Alles door elkaar', ex: 'kies zelf de aanpak', desc: 'Opgaven uit alle onderdelen.'},
 ];
+/* vwo 3: extra onderdelen (eigen opgaven) */
+const LEVELS_VWO = [
+  {id: 11, title: 'Botsingstijd', ex: 'F = m · Δv / Δt', desc: 'Vwo 3: kracht bij een botsing, kreukelzone, airbag en vangnet.'},
+  {id: 12, title: 'Helm en druk', ex: 'p = F / A', desc: 'Vwo 3: een helm verlengt de remtijd én vergroot het oppervlak.'},
+  {id: 13, title: 'Remweg met v²', ex: 'remweg = v² / (2a)', desc: 'Vwo 3: remweg in één stap en terugrekenen.'},
+];
+let VWO = false, LEVELS = LEVELS_TL.slice();
+const nrVan = id => LEVELS.findIndex(l => l.id === id) + 1;
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 const lees = (k, f) => { try { return JSON.parse(localStorage.getItem('verkeerslab-' + k) || 'null') ?? f; } catch (e) { return f; } };
 const bewaar = (k, v) => { try { localStorage.setItem('verkeerslab-' + k, JSON.stringify(v)); } catch (e) {} };
@@ -467,13 +475,63 @@ const MAAK = {
     return {ask: q[0], big: 'Kies het goede antwoord.', t: q[4].split('.')[0], beeld: {speed: 50}, stappen: [mc('Kies.', q[1], q[1][q[2]], q[3], q[4])]}; },
 };
 MAAK[8] = () => MAAK[rnd(1, 7)]();
+MAAK[11] = () => {
+  const vorm = kies(['paal', 'paal', 'persoon', 'kreukel', 'vangnet', 'mc']);
+  if (vorm === 'paal') { const m = kies([900, 1000, 1200, 1500]), k = kies([36, 54, 72]), v = k / 3.6, dt = kies([.08, .1, .12, .15]), F = m * v / dt;
+    return {ask: `Een auto van ${m} kg rijdt met ${k} km/h tegen een paal en staat na ${G(dt)} s stil.`, big: 'Bereken de gemiddelde kracht op de auto.', t: `F = ${m} × ${G(v)} / ${G(dt)} = ${G(F, 0)} N`, beeld: {speed: k},
+      stappen: [num('Δv in m/s', v, 'm/s', 'De auto staat daarna stil: Δv is de hele snelheid. Deel km/h door 3,6.', `Δv = ${k} / 3,6 = ${G(v)} m/s.`, .01),
+        num('F in N', F, 'N', 'F = m · Δv / Δt.', `F = ${m} × ${G(v)} / ${G(dt)} = ${G(F, 0)} N.`, Math.max(10, F * .01))]}; }
+  if (vorm === 'persoon') { const m = kies([60, 70, 80]), v = kies([10, 15, 20]), dt = kies([.05, .1, .2]), F = m * v / dt;
+    return {ask: `Een inzittende van ${m} kg remt bij een botsing af van ${v} m/s tot stilstand. Met gordel en airbag duurt dat ${G(dt)} s.`, big: 'Bereken de gemiddelde kracht op de inzittende.', t: `F = ${G(F, 0)} N`, beeld: {speed: Math.round(v * 3.6)},
+      stappen: [num('F in N', F, 'N', 'F = m · Δv / Δt. Deel door de tijd, vermenigvuldig er niet mee.', `F = ${m} × ${v} / ${G(dt)} = ${G(F, 0)} N.`, Math.max(5, F * .01))]}; }
+  if (vorm === 'kreukel') { const t1 = kies([.02, .03, .04]), f = kies([3, 4, 5]), t2 = t1 * f;
+    return {ask: `Een auto zonder kreukelzone staat bij een botsing na ${G(t1)} s stil. Met kreukelzone duurt het afremmen ${G(t2)} s. Massa en snelheid zijn gelijk.`, big: 'Hoeveel keer zo klein wordt de kracht door de kreukelzone?', t: `${f} keer zo klein`, beeld: {speed: 50},
+      stappen: [num('Factor', f, '×', 'm en Δv zijn gelijk. Dan is F omgekeerd evenredig met Δt.', `${G(t2)} / ${G(t1)} = ${f}. De kracht wordt ${f} keer zo klein.`, .05)]}; }
+  if (vorm === 'vangnet') { const m = kies([55, 60, 65]), v = kies([10, 12, 14]), tn = kies([.6, .8, 1]), tv = .01, Fn = m * v / tn, Fv = m * v / tv;
+    return {ask: `Een trapezeartiest (${m} kg) valt met ${v} m/s in een vangnet en staat na ${G(tn)} s stil. Op een harde vloer zou dat ${G(tv)} s duren.`, big: 'Bereken de kracht in het net en hoeveel keer zo groot die op de vloer zou zijn.', t: `${G(Fn, 0)} N; ${G(tn / tv, 0)} keer`, beeld: {speed: 40},
+      stappen: [num('Kracht in het net in N', Fn, 'N', 'F = m · Δv / Δt.', `F = ${m} × ${v} / ${G(tn)} = ${G(Fn, 0)} N.`, Math.max(2, Fn * .01)),
+        num('Hoeveel keer zo groot op de vloer?', tn / tv, '×', 'Zelfde m en Δv: de verhouding van de tijden.', `${G(tn)} / ${G(tv)} = ${G(tn / tv, 0)}. Op de vloer zou de kracht ${G(Fv, 0)} N zijn.`, .5)]}; }
+  const q = kies([
+    ['Waarom zorgt een kreukelzone voor een kleinere kracht op de inzittenden?', ['De botsing duurt langer, dus Δt is groter.', 'De snelheidsverandering wordt groter.', 'De massa van de auto wordt kleiner.'], 'De botsing duurt langer, dus Δt is groter.', 'Kijk naar F = m · Δv / Δt. Wat verandert de kreukelzone?', 'm en Δv liggen vast. Door het vervormen duurt het afremmen langer. Een grotere Δt geeft een kleinere F.'],
+    ['Een ei valt op een kussen en blijft heel. Op een tegel breekt het. Waarom?', ['Op het kussen remt het ei langer af, dus de kracht is kleiner.', 'Op het kussen is de snelheid kleiner.', 'Op het kussen werkt er geen zwaartekracht.'], 'Op het kussen remt het ei langer af, dus de kracht is kleiner.', 'Wat is er anders aan Δt?', 'Δv is gelijk. Het kussen maakt Δt groter, dus F = m · Δv / Δt wordt kleiner.'],
+  ]);
+  return {ask: q[0], big: 'Kies het goede antwoord.', t: q[4].split('.')[0], beeld: {speed: 50}, stappen: [mc('Kies.', q[1], q[2], q[3], q[4])]};
+};
+MAAK[12] = () => {
+  const vorm = kies(['helm', 'zonder', 'cm2', 'mc']);
+  if (vorm === 'helm') { const F = kies([600, 900, 1200]), A = kies([.02, .03, .04]), p = F / A;
+    return {ask: `Bij een val drukt een kracht van ${F} N via een helm op het hoofd. De helm verdeelt de kracht over ${G(A)} m².`, big: 'Bereken de druk op het hoofd.', t: `p = ${F} / ${G(A)} = ${G(p, 0)} Pa`, beeld: {speed: 25},
+      stappen: [num('p in Pa', p, 'Pa', 'p = F / A, met A in m².', `p = ${F} / ${G(A)} = ${G(p, 0)} Pa.`, Math.max(5, p * .01))]}; }
+  if (vorm === 'zonder' || vorm === 'cm2') { const F = kies([600, 900, 1200]), cm = kies([2, 3, 4, 5]), A = cm / 10000, p = F / A;
+    return {ask: `Zonder helm komt een kracht van ${F} N op een klein stukje van het hoofd: ${cm} cm².`, big: 'Bereken de druk in Pa.', t: `p = ${G(p, 0)} Pa`, beeld: {speed: 25},
+      stappen: [num('A in m²', A, 'm²', '1 m² = 10 000 cm². Deel door 10 000.', `${cm} cm² = ${G(A, 4)} m².`, A * .01),
+        num('p in Pa', p, 'Pa', 'p = F / A.', `p = ${F} / ${G(A, 4)} = ${G(p, 0)} Pa.`, p * .01)]}; }
+  return {ask: 'Een fietshelm heeft een zachte schuimlaag en een harde schaal.', big: 'Kies bij elk onderdeel wat het doet.', t: 'schuim: langere remtijd; schaal: groter oppervlak', beeld: {speed: 25},
+    stappen: [mc('Wat doet de zachte schuimlaag?', ['Het hoofd remt over een langere tijd af: de kracht wordt kleiner.', 'Het oppervlak wordt groter: de druk wordt kleiner.', 'De helm wordt lichter.'], 'Het hoofd remt over een langere tijd af: de kracht wordt kleiner.', 'Denk aan F = m · Δv / Δt.', 'Het schuim wordt ingedrukt. Daardoor duurt het afremmen langer en wordt de kracht kleiner.'),
+      mc('Wat doet de harde schaal?', ['De kracht wordt over een groter oppervlak verdeeld: de druk wordt kleiner.', 'Het hoofd remt over een langere tijd af.', 'De snelheid wordt kleiner.'], 'De kracht wordt over een groter oppervlak verdeeld: de druk wordt kleiner.', 'Denk aan p = F / A.', 'De schaal verdeelt de kracht over een groot deel van het hoofd. Groter oppervlak: kleinere druk.')]};
+};
+MAAK[13] = () => {
+  const vorm = kies(['remweg', 'remweg', 'stop', 'terug', 'mc']);
+  if (vorm === 'remweg') { const k = kies([36, 54, 72, 90, 108]), v = k / 3.6, a = kies([5, 6, 7, 8]), s = v * v / (2 * a);
+    return {ask: `Een auto rijdt ${k} km/h en remt met een vertraging van ${a} m/s².`, big: 'Bereken de remweg met remweg = v² / (2a).', t: `${G(s, 1)} m`, beeld: {speed: k},
+      stappen: [num('v in m/s', v, 'm/s', 'Deel door 3,6.', `${k} / 3,6 = ${G(v)} m/s.`, .01), num('Remweg in m', s, 'm', 'Eerst v², dan delen door 2 × a.', `${G(v)}² / (2 × ${a}) = ${G(s, 1)} m.`, Math.max(.1, s * .01))]}; }
+  if (vorm === 'stop') { const k = kies([54, 72, 90]), v = k / 3.6, r = kies([.8, 1, 1.2]), a = kies([6, 7, 8]), sr = v * r, sb = v * v / (2 * a);
+    return {ask: `Een automobilist rijdt ${k} km/h. Reactietijd ${G(r)} s, remvertraging ${a} m/s².`, big: 'Bereken de stopafstand.', t: `${G(sr + sb, 1)} m`, beeld: {speed: k},
+      stappen: [num('Reactieafstand in m', sr, 'm', 's = v · t met v in m/s.', `${G(v)} × ${G(r)} = ${G(sr, 1)} m.`, .1), num('Remweg in m', sb, 'm', 'remweg = v² / (2a).', `${G(v)}² / (2 × ${a}) = ${G(sb, 1)} m.`, Math.max(.1, sb * .01)), num('Stopafstand in m', sr + sb, 'm', 'Tel ze op.', `${G(sr, 1)} + ${G(sb, 1)} = ${G(sr + sb, 1)} m.`, .2)]}; }
+  if (vorm === 'terug') { const a = kies([5, 8]), v = kies([10, 15, 20]), s = v * v / (2 * a);
+    return {ask: `Bij een ongeluk meet de politie een remspoor van ${G(s, 2)} m. De remvertraging was ${a} m/s².`, big: 'Hoe hard reed de auto toen hij begon te remmen?', t: `${v} m/s = ${G(v * 3.6, 0)} km/h`, beeld: {speed: Math.round(v * 3.6)},
+      stappen: [num('v in m/s', v, 'm/s', 'remweg = v² / (2a), dus v² = 2 · a · remweg. Neem daarna de wortel.', `v² = 2 × ${a} × ${G(s, 2)} = ${v * v}, dus v = ${v} m/s.`, .1), num('v in km/h', v * 3.6, 'km/h', 'Vermenigvuldig met 3,6.', `${v} × 3,6 = ${G(v * 3.6, 0)} km/h.`, .5)]}; }
+  return {ask: 'De remweg kun je berekenen met remweg = v² / (2a).', big: 'Kies het goede antwoord.', t: 'v² → 4 keer', beeld: {speed: 50},
+    stappen: [mc('Waar komt deze formule vandaan?', ['uit remweg = v_gem · t, met v_gem = v / 2 en t = v / a', 'uit F = m · a', 'uit s = v · t met de beginsnelheid'], 'uit remweg = v_gem · t, met v_gem = v / 2 en t = v / a', 'Combineer de stappen die je bij Remweg hebt geleerd.', 'Remweg = (v / 2) · (v / a) = v² / (2a).'),
+      mc('Een auto rijdt drie keer zo snel. Hoeveel keer zo lang wordt de remweg?', ['9 keer', '3 keer', '6 keer'], '9 keer', 'v staat in het kwadraat.', '3² = 9: de remweg wordt 9 keer zo lang.')]};
+};
 function renderOefen() {
   if (R && R.klaar) return renderResultaat(); if (Q) return renderVraag();
   zetDeel('remmen', true); extra = {}; reset();
   const next = LEVELS.find(l => !PROG[l.id]?.mastered) || LEVELS.at(-1);
   $('dyn').innerHTML = `<section class="card"><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt de hulp?"><span aria-hidden="true">?</span></summary><div><p>Je begint <b>Met hulp</b>. Gaat het goed, dan krijg je <b>Minder hulp</b> en daarna ga je <b>Zelfstandig</b> verder. Maak je een fout, dan krijg je weer meer hulp.</p></div></details></div>
     <p class="hand">Werk van boven naar beneden.</p>
-    <ol class="path">${LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : l.id}</span><div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${SUB(l.ex)}</span></div><div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <ol class="path">${LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}"><span class="lvnum">${p.mastered ? '✓' : nrVan(l.id)}</span><div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${SUB(l.ex)}</span></div><div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Een ronde is ${ROUND_LEN} vragen. Heb je er ${MASTER} in één keer goed, dan beheers je het onderdeel.</p></section>
     <section class="card" id="onderzoeken"><div class="kop"><h2>Onderzoeken met de rijsimulator</h2><span class="tag" id="progress"></span></div>
       <label for="task" class="small">Kies een onderzoek</label><select id="task" style="min-height:44px;border:2px solid var(--line);border-radius:8px;font:inherit;width:100%">${tasks.map((t, i) => `<option value="${i}">${t.title}${completed.includes(i) ? ' ✓' : ''}</option>`).join('')}</select>
@@ -499,7 +557,7 @@ function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span cla
 function hint(t) { if (R.support === 'none') return ''; if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`; return `<p class="hand">${t}</p>`; }
 function renderVraag() {
   const L = LEVELS.find(l => l.id === R.level);
-  let h = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div><div class="prompt"><div class="ask">${SUB(Q.ask)}</div><div class="big">${SUB(Q.big)}</div></div>`;
+  let h = `<div class="qhead"><span>${nrVan(L.id)}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div><div class="prompt"><div class="ask">${SUB(Q.ask)}</div><div class="big">${SUB(Q.big)}</div></div>`;
   Q.stappen.forEach((st, i) => { if (i > Q.stap) return; const klaar = i < Q.stap || Q.af;
     h += `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${SUB(st.l)}</h3>${klaar ? '' : hint(SUB(st.hint))}`;
     if (st.opts) h += `<div class="choices">${st.opts.map((o, k) => `<button type="button" class="choice ${klaar && o === st.a ? 'ok' : ''}" data-k="${k}" ${klaar ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
@@ -534,20 +592,23 @@ const WALK = [
   {t: '6. Veilige snelheid en APK', p: 'Een veilige snelheid hangt af van het <b>soort weg</b>, het <b>andere verkeer</b> en de <b>omstandigheden</b>. Bij de APK controleert de garage de banden (grip) en de remmen: de remvertraging moet minstens <b>5,8 m/s²</b> zijn. Op ijzel remt de auto veel slechter.', doe: () => { zetDeel('apk', true); $('aweg').value = '1'; apkStart(); }},
   {t: '7. Kreukelzone en kooi', p: 'De voor- en achterkant van een auto vervormen bij een botsing: de <b>kreukelzone</b>. Zo wordt de ‘remweg’ bij de botsing langer en de kracht kleiner. De <b>kooiconstructie</b> om de inzittenden vervormt juist niet.', doe: () => { zetDeel('botsing', true); $('bkreukel').checked = true; $('bgordel').checked = true; $('bairbag').checked = true; botsStart(); }},
   {t: '8. Gordel en airbag', p: 'Zonder gordel schiet je naar voren en klap je tegen het stuur: je remt af over een paar centimeter. De <b>gordel</b> en de <b>airbag</b> laten je zo geleidelijk mogelijk afremmen en verdelen de kracht over je lichaam. <span class="formule">F = m · a</span>', doe: () => { zetDeel('botsing', true); $('bgordel').checked = false; $('bairbag').checked = false; botsStart(); }},
+  {vwo: true, t: 'Vwo 3: botsingstijd', p: 'Bij een botsing verandert de snelheid in heel korte tijd. De gemiddelde kracht is <span class="formule">F = m · Δv / Δt</span>. De massa en de snelheidsverandering liggen vast. Een kreukelzone, gordel, airbag of vangnet maakt <b>Δt</b> groter, dus de kracht kleiner. Een helm doet twee dingen: het schuim maakt Δt groter en de schaal verdeelt de kracht over een groter oppervlak, zodat de druk <span class="formule">p = F / A</span> kleiner wordt.', doe: () => uitlegRit(50, 1, 5)},
+  {vwo: true, t: 'Vwo 3: remweg met v²', p: 'Combineer de stappen van de remweg: remweg = v<sub>gem</sub> · t = (v / 2) · (v / a). Dat geeft <span class="formule">remweg = v² / (2a)</span>. Twee keer zo snel: vier keer zo’n lange remweg. Drie keer zo snel: negen keer.', doe: () => uitlegRit(100, 1, 5)},
 ];
+const WL = () => VWO ? WALK : WALK.filter(w => !w.vwo);
 let W = 0, speelAlles = null;
 function uitlegRit(kmh, r, a) { zetDeel('remmen', true); extra = {}; preset({speed: kmh, reaction: r, decel: a}); const c = config(); c.delay = 1; cancel(); run = {c, t: 0, last: A().now(), delay: 1, signalT: null, signalX: null, r, paused: false}; lock(true); $('phase').textContent = 'Je rijdt…'; raf = A().frame(frame); }
 function renderUitleg() {
-  const w = WALK[W];
-  $('dyn').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+  const w = WL()[W];
+  $('dyn').innerHTML = `<section class="card walk"><h2>Stap voor stap</h2><div class="wprog">Stap ${W + 1} van ${WL().length}<span class="wdots">${WL().map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>`;
-  const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(); WALK[W].doe(); caption(WALK[W].t.replace(/^\d+\. /, ''), 'Het beeld speelt de situatie af.'); };
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WL().length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>`;
+  const ga = i => { clearTimeout(speelAlles); W = i; renderUitleg(); WL()[W].doe(); caption(WL()[W].t.replace(/^\d+\. /, ''), 'Het beeld speelt de situatie af.'); };
   $('wvor').onclick = () => ga(W - 1); $('wvol').onclick = () => ga(W + 1);
   $('dyn').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
-  $('wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 12000); }; door(); };
+  $('wspeel').onclick = () => { ga(0); const door = () => { if (W < WL().length - 1) speelAlles = setTimeout(() => { ga(W + 1); door(); }, 12000); }; door(); };
 }
-document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight' && W < WALK.length - 1) $('wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('wvor').click(); });
+document.addEventListener('keydown', e => { if (TAB !== 'uitleg' || e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight' && W < WL().length - 1) $('wvol').click(); if (e.key === 'ArrowLeft' && W > 0) $('wvor').click(); });
 
 /* ---------- knoppen van de rit ---------- */
 $('start').onclick = start; $('reset').onclick = () => { animStop(); if (deel === 'remmen' || deel === 'veilig') reset(); else zetDeel(deel); }; $('pause').onclick = pause; $('replay').onclick = replay;
@@ -563,8 +624,24 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) inter
 
 /* ---------- start ---------- */
 applyVehicle('car'); syncSettings(); renderAttempts(); $('obv').textContent = $('bv').value + ' km/h'; $('ovv').textContent = $('vv').value + ' km/h';
-{ const m = /^#niveau(\d)$/.exec(location.hash || ''), tabUrl = new URLSearchParams(location.search).get('tab');
+function zetNiv(n, opslaan) {
+  VWO = n === 'vwo'; document.body.classList.toggle('niv-vwo', VWO);
+  document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+  LEVELS = VWO ? LEVELS_TL.concat(LEVELS_VWO) : LEVELS_TL.slice();
+  const ll = document.querySelector('.leren-link'); if (ll) ll.href = '../leren/index.html?lab=verkeerslab' + (VWO ? '-vwo3' : '');
+  if (W >= WL().length) W = 0;
+  if (opslaan) bewaar('niveau', n);
+}
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => {
+  if ((b.dataset.n === 'vwo') === VWO) return;
+  zetNiv(b.dataset.n, true); R = null; Q = null; try { window.history.replaceState(null, '', location.pathname + location.search); } catch (e) {} kiesTab(TAB);
+});
+{ const m = /^#niveau(\d+)$/.exec(location.hash || ''), tabUrl = new URLSearchParams(location.search).get('tab');
+  let qn = ''; try { qn = (new URLSearchParams(location.search).get('niveau') || '').toLowerCase(); } catch (e) {}
+  zetNiv((m && +m[1] > 10) || /^vwo/.test(qn) ? 'vwo' : (qn === 'tl' || qn === 'vmbo' ? 'tl' : lees('niveau', 'tl')), false);
   if (m && LEVELS.some(l => l.id === +m[1])) { kiesTab('oefen'); startRonde(+m[1]); }
   else kiesTab(['oefen', 'vrij', 'uitleg'].includes(tabUrl) ? tabUrl : 'vrij'); }
 window.Verkeerslab = {physics, getScene: () => ({...scene3d}), getResult: () => lastResult ? JSON.parse(JSON.stringify(lastResult)) : null, getState: () => ({running: !!run, paused: run?.paused || false, signal: run?.signalT !== null && !!run, reacted: run?.r !== null && !!run, attempts: [...attempts]}), kiesTab, zetDeel, toestand: () => ({TAB, deel, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), botsWaarden, MAAK};
+window.Verkeerslab.oefen = () => Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)};
+window.Verkeerslab.zetNiv = n => zetNiv(n, false);
 if (window.OefenlabAnimatie) OefenlabAnimatie.restart = () => { $('reset').click(); };

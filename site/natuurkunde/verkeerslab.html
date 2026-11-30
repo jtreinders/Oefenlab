@@ -58,6 +58,7 @@ table.tab th:first-child,table.tab td:first-child{text-align:left}
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
     <a class="leren-link" href="../leren/index.html?lab=verkeerslab">Zo leer je dit</a>
   </header>
 
@@ -168,6 +169,7 @@ table.tab th:first-child,table.tab td:first-child{text-align:left}
     <p><b>Model.</b> Reageren: constante snelheid. Remmen: constante vertraging tot stilstand. Remweg = v<sub>gem</sub> · t = v² / (2a). Vlakke weg, geen remopbouwtijd. De remvertraging per wegdek (droog 8, nat 5,5, sneeuw 2,5, ijzel 1 m/s²) en de factoren voor versleten remmen (× 0,6) en banden (× 0,7) zijn onderwijswaarden, geen meetgegevens. Botsing: de inzittende remt gelijkmatig af over kreukelzone (0,6 m; stijve auto 0,1 m) + rek van de gordel (0,2 m) + airbag (0,25 m); zonder gordel raakt hij het stuur pas als de auto al stilstaat. a = v² / (2s), F = m · a. Sterk vereenvoudigd.</p>
     <p><b>Beeld.</b> Voertuigen uit <code>gedeeld/voertuigen.js</code>. De afstandsschaal past bij de grootte van het voertuig (auto 30, fiets 50, hardloper 55, trein 12 beeldpunten per meter). Daardoor zie je echt verschil tussen langzaam en snel. Paaltjes langs de weg staan om de 10 m (trein: 50 m). Snel draaiende wielen worden onscherp getekend, anders lijken ze stil te staan of achteruit te draaien.</p>
     <p><b>Leerpad.</b> Acht onderdelen, rondes van 6, 5 foutloos = beheerst. Daaronder de zeven oorspronkelijke onderzoeken met de rijsimulator (voortgang blijft bewaard onder <code>verkeerslab_completed</code>). Reactiemetingen blijven alleen tijdens de sessie.</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan drie extra onderdelen bij de paragraaf Veiligheid in het verkeer: botsingstijd met F = m · Δv / Δt (paal, inzittende, kreukelzone, vangnet), helm en druk (p = F / A in Pa, cm² omrekenen; schuim én schaal) en de remweg in één stap met v² / (2a), ook terugrekenen vanuit een remspoor. <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau11</code> tot en met <code>#niveau13</code> starten direct een vwo-ronde. Eigen opgaven, geen kopieën uit het boek.</p>
   </details>
   <nav class="row small" aria-label="Andere apps"><a href="bewegingslab/">Bewegingsdiagrammen: snelheid, versnelling en grafieken</a></nav>
 </div>

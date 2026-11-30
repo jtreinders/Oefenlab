@@ -167,5 +167,24 @@
       "wat-is-er-nieuw/logboek.js",
       "wat-is-er-nieuw/logboek.css"
     ]
+  },
+  {
+    "id": "verkeerslab-vwo3",
+    "publicatiedatum": null,
+    "titel": "Remweg en veiligheid op vwo-niveau",
+    "omschrijving": "Kies rechtsboven vwo 3. Je rekent dan met de botsingstijd (F = m · Δv / Δt), met de druk onder een helm en met remweg = v² / (2a).",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/verkeerslab.html",
+      "natuurkunde/verkeerslab-app.js",
+      "leren/labs.js"
+    ]
   }
 ]
