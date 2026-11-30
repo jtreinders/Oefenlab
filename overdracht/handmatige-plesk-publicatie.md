@@ -33,6 +33,12 @@ Gebruik de bestaande inhoudsvalidator `.github/scripts/http_inhoud.py` als uitga
 
 **Afhandeling issue #535:** noteer pakketcommit, publicatiedatum, de gecontroleerde URLs en inhoudsvergelijking. Sluit het issue alleen als de feitelijk gepubliceerde bestanden met de bedoelde release overeenkomen. Bij 403/429, ontbrekend manifest of verkeerde body: status **niet bewezen** en issue openhouden.
 
+## Ontwikkellogboek bevestigen
+
+Na het volledig uitpakken en de geslaagde live controle noteert JT de pakketcommit en de werkelijke publicatiedag in Nederlandse tijd. Geef die gegevens door bij de afsluiting van de publicatie. Neem als releasecontrole ook `/wat-is-er-nieuw/index.html` en `/wat-is-er-nieuw/berichten.json` mee zodra het pakket het logboek bevat.
+
+Een ontwikkelaar of agent haalt actuele main op, voert `python3 tools/logboek.py bevestig <volledige-SHA> --datum JJJJ-MM-DD` uit op een eigen branch en rondt de datumregistratie in één PR af. De opdracht controleert het live pakket op beide hosts en werkt alleen de aantoonbaar uitgeleverde concepten bij. Ga bij een mislukte extractie, niet-kloppende hashes of een onzekere eerste publicatiedag eerst terug naar de publicatiecontrole. Registreer een datum vóór een volgende websiteversie de bewezen pakketcommit vervangt. Zie [ontwikkellogboek](ontwikkellogboek.md).
+
 ## Versienummering en beperkingen
 
 De homepage kan de gepubliceerde commit uit `versie.json` tonen. De PR-gebaseerde versieconventie en SemVer-mijlpalen uit issue #100 zijn **nog niet gekoppeld aan een bewezen succesvolle handmatige publicatie**. Het bestaande script `.github/scripts/controleer_versiemijlpaal.py` bepaalt het hoogste gemergede PR-nummer; dat kan bij handmatige publicatie hoger zijn dan de daadwerkelijk gepubliceerde versie. Gebruik dat script niet als bewijs voor de live versie of als automatische mijlpaaltrigger totdat dit is gecorrigeerd.

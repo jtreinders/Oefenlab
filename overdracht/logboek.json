@@ -1,0 +1,171 @@
+[
+  {
+    "id": "massalab-massaverhoudingen",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Rekenen met massaverhoudingen",
+    "omschrijving": "Gebruik een verhoudingstabel en bereken welke stof na een reactie overblijft.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/massalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      330
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "verbrandingslab",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Onderzoek vuur en blussen",
+    "omschrijving": "Oefen met de branddriehoek, ontdek welk blusmiddel bij een brand past en vergelijk volledige en onvolledige verbranding.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      331,
+      334
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "reactiesnelheidslab",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Wat maakt een reactie sneller?",
+    "omschrijving": "Verander de temperatuur, concentratie of grootte van de stukjes stof. Bekijk in een animatie en grafiek wat er met de reactiesnelheid gebeurt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiesnelheid/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      333,
+      367
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "bewegingslab",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Van beweging naar grafiek",
+    "omschrijving": "Volg bijvoorbeeld een sprinter of een vallende bal. Teken zelf hoe plaats, snelheid en versnelling veranderen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/bewegingslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      342,
+      343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "verkeerslab-stopafstand",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Remweg en verkeersveiligheid oefenen",
+    "omschrijving": "Bereken de stopafstand en bekijk wat een gordel, airbag en kreukelzone doen bij een botsing.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "kracht-en-bewegingslab",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Ontdek hoe kracht beweging verandert",
+    "omschrijving": "Onderzoek wat er met een vallende bal of skateboarder gebeurt. Oefen met kracht, versnelling en energie.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      344
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "weerlab-regios-onderzoeken",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Vergelijk het weer in verschillende regio’s",
+    "omschrijving": "Onderzoek waarom de ene regio natter is dan de andere. Voorspel wat er gebeurt en vergelijk je antwoord met de grafieken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      354,
+      356,
+      357,
+      358,
+      363,
+      364,
+      365,
+      366
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 6 november 2026, GitHub Actions-run 42236318189 (3b9049f7ecba).",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "examentrainer",
+    "publicatiedatum": "2026-11-30",
+    "titel": "Oefen met echte examenvragen",
+    "omschrijving": "Kies vragen per onderwerp of maak een heel examen. Kijk zelf na met het correctievoorschrift. Er zijn vragen voor vmbo en vwo.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      814,
+      822,
+      823
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live pakket c5586d8b479ecd4229cdb377a50879ec7cb6fd3b en bestandsinhoud gecontroleerd op 30 november 2026. De eerste PR is diezelfde dag gemerged.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "wat-is-er-nieuw",
+    "publicatiedatum": null,
+    "titel": "Bekijk wat er is veranderd",
+    "omschrijving": "Op de homepage zie je de laatste wijzigingen. In het logboek kun je alle berichten bekijken en filteren op vak en soort wijziging.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefenlab",
+    "url": "wat-is-er-nieuw/index.html",
+    "type": "nieuw",
+    "prs": [
+      827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wat-is-er-nieuw/index.html",
+      "wat-is-er-nieuw/logboek.js",
+      "wat-is-er-nieuw/logboek.css"
+    ]
+  }
+]

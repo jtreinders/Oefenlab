@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ontdek welke labs, oefeningen en uitleg zijn toegevoegd of verbeterd.">
+  <title>Wat is er nieuw? · Oefenlab</title>
+  <link rel="canonical" href="https://jtreinders.nl/wat-is-er-nieuw/index.html">
+  <link rel="icon" href="../img/homepage/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="logboek.css">
+</head>
+<body class="logboek-pagina">
+<a class="logboek-overslaan" href="#inhoud">Ga naar het logboek</a>
+<header class="logboek-balk">
+  <a class="logboek-merk" href="../index.html" aria-label="Oefenlab, startpagina">
+    <img src="../img/homepage/olifant.svg" width="58" height="41" alt="">
+    <img src="../img/homepage/woordmerk.svg" width="145" height="40" alt="Oefenlab">
+  </a>
+</header>
+<main class="ol-wrap logboek-archief" id="inhoud" tabindex="-1" data-logboek="archief">
+  <header class="logboek-intro">
+    <h1>Wat is er nieuw?</h1>
+    <p class="logboek-ondertitel">Ontwikkellogboek van Oefenlab.</p>
+    <p>Ontdek welke labs, oefeningen en uitleg zijn toegevoegd of verbeterd.</p>
+  </header>
+  <form class="ol-card logboek-filters" aria-label="Filter wijzigingen" hidden>
+    <label for="logboek-vak">Vak
+      <select id="logboek-vak" name="vak" aria-controls="logboek-berichten">
+        <option value="">Alle vakken</option>
+      </select>
+    </label>
+    <label for="logboek-type">Wijzigingstype
+      <select id="logboek-type" name="type" aria-controls="logboek-berichten">
+        <option value="">Alle typen</option>
+      </select>
+    </label>
+    <button class="ol-btn ol-btn-ghost" type="reset">Wis filters</button>
+  </form>
+  <p class="ol-muted logboek-melding" data-melding role="status">Wijzigingen worden geladen…</p>
+  <div id="logboek-berichten" data-berichten></div>
+  <button class="ol-btn ol-btn-ghost logboek-meer" type="button" aria-controls="logboek-berichten" hidden>Meer wijzigingen tonen</button>
+  <noscript><p>Zet JavaScript aan om de wijzigingen te bekijken.</p><style>[data-melding] { display: none; }</style></noscript>
+</main>
+<script src="../onderdelen.js" defer></script>
+<script src="logboek.js" defer></script>
+</body>
+</html>

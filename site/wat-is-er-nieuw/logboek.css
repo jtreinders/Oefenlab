@@ -1,0 +1,101 @@
+.logboek-pagina {
+  color: var(--ol-ink);
+  background: var(--ol-bg);
+}
+.logboek-balk {
+  padding-inline: max(16px, calc((100% - 960px) / 2));
+  border-bottom: 1px solid var(--ol-line);
+  background: var(--ol-surface);
+}
+.logboek-merk, .logboek-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+}
+.logboek-merk { min-height: 66px; }
+.logboek-overslaan {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 16px;
+  padding: 8px 12px;
+  background: var(--ol-surface);
+  transform: translateY(-150%);
+}
+.logboek-overslaan:focus { transform: none; }
+.logboek-archief { max-width: 992px; }
+.logboek-intro h1 {
+  margin: 0;
+  font: 800 clamp(2rem, 5vw, 3rem)/1.12 "Bricolage Grotesque", sans-serif;
+}
+.logboek-intro p { margin: 8px 0 0; }
+.logboek-ondertitel { font-weight: 700; }
+.logboek-home { border-radius: var(--radius, 10px); gap: 0; }
+.logboek-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.logboek-kop h2 { margin: 0; }
+.logboek-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+}
+.logboek-filters label { font-weight: 700; }
+.logboek-filters select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--ol-soft);
+  border-radius: 8px;
+  background: var(--ol-surface);
+  color: var(--ol-ink);
+  font: inherit;
+}
+.logboek-pagina [hidden] { display: none; }
+.logboek-melding { margin: 0; }
+.logboek-groep { gap: 0; }
+.logboek-groep + .logboek-groep { margin-top: 12px; }
+.logboek-lijst { list-style: none; margin: 0; padding: 0; }
+.logboek-datum { margin: 0; font-size: 1.16rem; }
+.logboek-bericht {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 6px 16px;
+  align-items: start;
+  padding-block: 10px;
+}
+.logboek-bericht + .logboek-bericht { border-top: 1px solid var(--ol-line); }
+.logboek-bericht:last-child { padding-bottom: 0; }
+.logboek-meta { display: flex; align-items: flex-start; flex-direction: column; gap: 4px 10px; }
+.logboek-meta time { color: var(--ol-soft); font-size: .96rem; }
+.logboek-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: .92rem;
+  font-weight: 700;
+}
+.logboek-nieuw { background: var(--ol-good-bg); color: var(--ol-good); }
+.logboek-verbeterd { background: var(--ol-bg); color: var(--ol-ink); }
+.logboek-opgelost { background: var(--ol-hint-bg); color: var(--ol-hint); }
+.logboek-inhoud h3 { margin: 0 0 3px; font-size: 1.1rem; }
+.logboek-inhoud a { color: var(--action, var(--ol-ink)); text-underline-offset: .15em; }
+.logboek-inhoud, .logboek-kop { min-width: 0; overflow-wrap: anywhere; }
+.logboek-titel { font-weight: 700; }
+.logboek-inhoud p { margin: 0; max-width: 68ch; }
+.logboek-meer { align-self: flex-start; }
+@media (max-width: 570px) {
+  .logboek-filters, .logboek-bericht { grid-template-columns: minmax(0, 1fr); }
+  .logboek-filters button { justify-self: start; }
+  .logboek-meta { flex-direction: row; align-items: center; flex-wrap: wrap; }
+}

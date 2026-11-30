@@ -9,6 +9,7 @@
   <link rel="icon" href="img/homepage/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gedeeld/oefenlab.css">
   <link rel="stylesheet" href="homepage.css">
+  <link rel="stylesheet" href="wat-is-er-nieuw/logboek.css">
   <link rel="canonical" href="https://jtreinders.nl/">
   <noscript><style>#home-search { display: none; }</style></noscript>
   <script src="gedeeld/onderwijsvisie.js" defer></script>
@@ -100,6 +101,14 @@
       <a class="tool-card" href="examentrainer/index.html"><img src="img/homepage/examentrainer.svg" width="42" height="42" alt=""><span><strong>Examentrainer</strong><span>Oefen met echte examenvragen en kijk zelf na.</span></span></a>
     </div>
   </section>
+  <section class="home-section ol-card logboek-home" data-logboek="home" aria-labelledby="logboekkop">
+    <div class="logboek-kop">
+      <h2 id="logboekkop">Wat is er nieuw?</h2>
+      <a class="logboek-link" href="wat-is-er-nieuw/">Bekijk alle wijzigingen <span aria-hidden="true">→</span></a>
+    </div>
+    <p data-melding role="status" hidden></p>
+    <div data-berichten></div>
+  </section>
   <section class="results-section stack" id="zoekresultaten" aria-labelledby="resultatenkop" hidden>
     <h2 id="resultatenkop" tabindex="-1">Oefenmateriaal</h2>
     <div class="row between">
@@ -117,5 +126,6 @@
 <script src="onderdelen.js" defer></script>
 <script src="homepage-niveaus.js" defer></script>
 <script src="homepage.js" defer></script>
+<script src="wat-is-er-nieuw/logboek.js" defer></script>
 </body>
 </html>

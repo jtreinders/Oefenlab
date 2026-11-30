@@ -58,6 +58,12 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 - Verander workflows alleen als JT daarom vraagt of er expliciet toestemming voor geeft; een agent mag een workflowwijziging wel voorstellen als concept-PR en merget die niet zelf. Nieuwe appcontroles hebben gerichte `paths`, slaan concept-PR's over en gebruiken bij hergebruik een expliciete browserkeuze. De workflows voor het Weerlab-referentiearchief en het Rekenhuis-beoordelingspakket zijn afzonderlijke handmatige hulpmiddelen; zij publiceren de website niet.
 - Schrijf geen tests met vaste aantallen van de hele site; vergelijk met `onderdelen.js`. Voeg geen grote bewijsverzamelingen, screenshots of uitvoerlogs toe aan `overdracht/`; beschrijf testresultaten kort in de PR.
 
+### Ontwikkellogboek bij iedere PR
+
+- Zet in iedere PR-beschrijving **Openbaar logboek** met het bericht-ID of een korte reden waarom er geen bericht nodig is. Beoordeel wat leerlingen en docenten merken. Nieuwe labs, oefeningen, leerstof, betere uitleg, relevante oplossingen en verbeteringen in vormgeving of toegankelijkheid komen in aanmerking. Interne bouw-, test-, onderhouds- en documentatiewijzigingen zonder merkbaar bezoekerseffect blijven intern.
+- Voeg bij een merkbare wijziging in dezelfde PR een begrijpelijk Nederlands concept toe aan `overdracht/logboek.json`, met de PR-referentie en bewijsbestanden. Beoordeel de tekst tijdens de PR-review. Bewaar bij een merge de status `concept`. Streef naar één bericht per lab of onderdeel per publicatiedag. Zie [werkwijze ontwikkellogboek](overdracht/ontwikkellogboek.md).
+- Neem de logboekbevestiging mee in iedere handmatige Plesk-publicatie. Pas na de geslaagde live controle bevestigt een agent de uitgeleverde concepten met de werkelijk vastgelegde publicatiedag. Bevestig meerdere berichten in één administratieve PR en genereer het openbare bestand vanuit de redactiebron. Gebruik hiervoor de [publicatie-instructie](overdracht/handmatige-plesk-publicatie.md).
+
 ## 3a. Open punten en regie (besluit 19-11-2026)
 
 - **GitHub Issues is het enige register** van open werk, vragen en voorstellen. Chats, PR-teksten en projectdocs verwijzen naar issues; ze zijn zelf geen takenlijst.
