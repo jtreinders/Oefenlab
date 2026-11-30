@@ -59,7 +59,12 @@ export function vergelijking(rx){const d=a=>a.map(([n,f])=>(n>1?n+' ':'')+mooi(f
 
 /* ---------- getallen ---------- */
 export const nl=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');
-const decimalen=x=>Math.abs(x)<1?3:Math.abs(x)<10?2:1;
+function decimalen(x){
+  const grootte=Math.abs(x);
+  if(grootte>=10)return 1;
+  if(grootte>=1)return 2;
+  return grootte>0&&grootte<0.001?4:3;
+}
 export const toon=x=>nl(x,decimalen(x));
 function splitsGetal(s){
   return String(s??'').trim().replace(/[−–]/g,'-')

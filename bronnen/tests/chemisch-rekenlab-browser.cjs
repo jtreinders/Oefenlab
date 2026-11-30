@@ -100,6 +100,11 @@ async function controle(engine,w,h,uitgebreid){
     }
     assert.match(await page.locator('#vfb').innerText(),/Beide stoffen/);
     await page.locator('[data-soort=pct]').click();
+    await page.locator('#vpM').fill('0,1');
+    await page.locator('#vpM').press('Enter');
+    await page.locator('#vpp').fill('0,1');
+    await page.locator('#vpp').press('Enter');
+    assert.match(await page.locator('#vfb').innerText(),/0,0001 g suiker/);
     for(const [id,v] of [['vpp','0'],['vpp','100'],['vpp','101']]){
       await page.locator('#'+id).fill(v);
       await page.locator('#'+id).press('Enter');
@@ -186,6 +191,11 @@ async function controle(engine,w,h,uitgebreid){
       await page.goto(base+lokaal);
       await page.getByRole('link',{name:'Zo leer je dit'}).click();
       assert.match(await page.locator('#z-back').textContent(),/Chemisch rekenen/);
+      await page.locator('#z-ldlist input').first().check();
+      await page.locator('[data-s=inoefenen]').click();
+      assert.match(await page.locator('#z-work a[data-venster]').getAttribute('href'),/tab=uitleg&onderdeel=1/);
+      await page.locator('#z-stapklaar').click();
+      assert.match(await page.locator('#z-work a[data-venster]').getAttribute('href'),/tab=oefen&onderdeel=1/);
       await page.locator('#z-back').click();
       assert.equal(await vrij.getAttribute('aria-selected'),'true');
 
