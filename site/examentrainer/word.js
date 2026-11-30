@@ -11,7 +11,7 @@
     if (window.docx) return Promise.resolve(window.docx);
     if (!laden) laden = new Promise(function (ok, fout) {
       var s = document.createElement("script");
-      s.src = "lib/docx.iife.js";
+      s.src = "lib/docx.iife.js?v=bb2908d72f";
       s.onload = function () { ok(window.docx); };
       s.onerror = function () { laden = null; fout(new Error("docx")); };
       document.head.appendChild(s);

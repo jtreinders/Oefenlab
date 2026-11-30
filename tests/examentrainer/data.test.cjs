@@ -121,6 +121,11 @@ for (const map of MAPPEN) {
   }
 }
 
+test('versies achter de eigen bestanden kloppen (geen oude bestanden uit de cache)', () => {
+  const uit = require('node:child_process').spawnSync('python3', [path.join(__dirname, '../../bronnen/examentrainer/versie.py'), '--check'], { encoding: 'utf8' });
+  assert.equal(uit.status, 0, uit.stdout + uit.stderr);
+});
+
 test('opmaak-parser: vet, cursief, tabel en afbeelding', () => {
   const b = K.parseBlocks('**A** tekst *schuin* {img:x.png}\nkop | 1\nrij | 2');
   assert.equal(b.length, 2);

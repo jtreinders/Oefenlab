@@ -18,3 +18,5 @@ Formules: een vak heeft formules als er tussen `$…$` LaTeX staat (`\frac`, `^{
 en worden formules in Word echte vergelijkingen. Bij economie is `$` de dollar; dat blijft gewone tekst.
 
 Een vraag zonder bronvermelding (examen zonder `bron`) toont de trainer niet.
+
+Na elke wijziging aan de code van de trainer (`*.js`, `*.css`, `lib/`): `python3 bronnen/examentrainer/versie.py`. Dat zet een versie achter elk bestand, zodat browsers geen oude kopie gebruiken. De datatest controleert dit.

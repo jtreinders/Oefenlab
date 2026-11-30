@@ -104,3 +104,7 @@
 .et-tekst .katex{font-size:1.05em}
 .et-tekst .katex-display{margin:.4em 0}
 .et-formule{font-family:var(--ol-mono)}
+
+/* niveaus als vinkjes */
+.et-niveaus{display:flex;flex-wrap:wrap;gap:6px 18px}
+.et-niveaus .ol-check{min-height:44px}
