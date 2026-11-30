@@ -51,6 +51,7 @@ window.VAKKEN = [
     { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
+    { id: "quantum",       naam: "Quantum en atomen", icoon: "deeltjes" },
     { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
     { id: "heelal",        naam: "Heelal",        icoon: "ster" }
   ]},
@@ -139,7 +140,7 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
-    vak: "natuurkunde", onderwerp: "materie",
+    vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",

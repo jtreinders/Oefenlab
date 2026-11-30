@@ -1,10 +1,11 @@
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
+require('./browser-test-temp.cjs')();
+const fs=require('node:fs');
+const path=require('node:path');
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
 const runNavigation=require('../../rekenhuis/tests/browser-navigation.cjs');
-const fs=require('node:fs');
-const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8098';
 let server,browser,arithmetic,reading;
@@ -51,8 +52,8 @@ async function main(){
  async function saved(pg){return pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));}
  async function fill(pg,q,method='keyboard'){
   const a=q.answer;
-  if(q.data.round4t||q.data.round4u){
-   const {oplossing}=q.data.round4u?await import('../integratie4u/orakel.mjs'):await import('../integratie4t/orakel.mjs');
+  if(q.data.round4t||q.data.round4u||q.data.round4v){
+   const {oplossing}=await import(q.data.round4v?'../integratie4v/orakel.mjs':q.data.round4u?'../integratie4u/orakel.mjs':'../integratie4t/orakel.mjs');
    const input=oplossing(publicQuestion(q));
    if(q.variant==='samenstellen'){
     for(let i=1;i<=input.aantal;i++){

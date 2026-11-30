@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
-import {skills,defaults,v29Variants,v210Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,defaults,v29Variants,v210Variants,v219CoveragePolicies} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
@@ -13,6 +13,7 @@ import {validateResult} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {arithmeticIds,arithmeticPolicies} from './runtime.mjs';
 import {solveVisible} from './orakel.mjs';
 import {answer} from './antwoord.mjs';
+const historicalDefaults={...defaults,coveragePolicies:v219CoveragePolicies};
 const hash=s=>createHash('sha256').update(s).digest('hex');
 test('4L: bronhashes uit #419 horen bij de aangesloten canonieke makers; historisch cohort afgesloten',()=>{
  const review=JSON.parse(readFileSync(new URL('../bouwronde4j-review/review.json',import.meta.url)));
@@ -23,7 +24,7 @@ test('4L: bronhashes uit #419 horen bij de aangesloten canonieke makers; histori
  for(const id of arithmeticIds)for(const prerequisite of skills[id].prerequisites)assert.ok(skills[prerequisite]);
 });
 for(const id of arithmeticIds)test(`4L: ${id}, 5 tiers × 2 vormen, zichtbaar orakel en elk verplicht veld`,()=>{
- for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants)for(const seed of [0,17,187,0xffffffff]){
+ for(let tier=1;tier<=5;tier++)for(const variant of v210Variants[id])for(const seed of [0,17,187,0xffffffff]){
   const q=generate({skillId:id,tier,variant,seed}),p=publicQuestion(q),raw=answer(q),values=raw.split(';');
   assert.equal(check(q,raw).correct,true,JSON.stringify({id,tier,variant,seed,raw}));
   assert.deepEqual(generate(p),q);assert.equal(q.answer.hints.length,3);
@@ -41,25 +42,33 @@ test('4L: equivalente verkeerde noemer en onvereenvoudigde rest falen in echte h
   p=recover(p.snapshot()).practice;const q=generate(p.question()),good=answer(q),xs=good.split(';');
   if(variant==='naar-breuk'){const [n,d]=xs[0].split('/').map(BigInt);xs[0]=`${n*2n}/${d*2n}`;}else{const [n,d]=xs[2].split('/').map(BigInt);xs[2]=`${n*2n}/${d*2n}`;}
   const result=check(q,xs.join(';'));assert.equal(result.correct,false);assert.deepEqual(Object.fromEntries(Object.keys(result).map(k=>[k,p.submit(q.questionId,xs.join(';'),1001)[k]])),result);
-  const first=structuredClone(p.session.results[0]);assert.equal(p.retry(q,good,1002,'fix').correct,true);assert.deepEqual(p.session.results[0],first);assert.equal(p.session.improvements[0].helped,true);assert.equal(signalEvidence(p.learner.skills[q.skillId],defaults,1002).complete,false);
+  const first=structuredClone(p.session.results[0]);assert.equal(p.retry(q,good,1002,'fix').correct,true);assert.deepEqual(p.session.results[0],first);assert.equal(p.session.improvements[0].helped,true);assert.equal(signalEvidence(p.learner.skills[q.skillId],historicalDefaults,1002).complete,false);
  }
 });
 function respond(p,now,wrong=false,help=false){
  const q=generate(p.question());if(q.data.scale)p.representation('sequential');if(help)p.hint();
  return p.submit(q.questionId,wrong?'onjuist':arithmeticIds.includes(q.skillId)?answer(q):q.answer.value,now);
 }
+function startHistorical(p,options){
+ p.start(options);
+ p.config.coveragePolicies=v219CoveragePolicies;
+ p.session.generatorVersion='2.19.0';
+ p.session.pending=null;
+ p.internal=null;
+ return p.next(options.now);
+}
 function walk(p,id,n,now=1000,mixed=false){
- for(let i=0;i<n;i++){if(!p.session||p.session.status!=='active')p.start({skillIds:mixed?[id,'a.mul']:[id],sessionId:`${id}:${now}:${i}`,now:now+i});else p.next(now+i);respond(p,now+i);}
+ for(let i=0;i<n;i++){if(!p.session||p.session.status!=='active')startHistorical(p,{skillIds:mixed?[id,'a.mul']:[id],sessionId:`${id}:${now}:${i}`,now:now+i});else p.next(now+i);respond(p,now+i);}
  return p;
 }
 for(const id of arithmeticIds)test(`4L bewijs ${id}: verse G3, terugval, verval, gemengde selectie, hervatten en één eerste feit`,()=>{
  let p=walk(new Practice(),id,160),state=p.learner.skills[id];
- assert.equal(state.tier,5);assert.equal(state.mastered,true,JSON.stringify(signalEvidence(state,defaults,1200)));
+ assert.equal(state.tier,5);assert.equal(state.mastered,true,JSON.stringify(signalEvidence(state,historicalDefaults,1200)));
  const fact=structuredClone(p.learner.firstMastery[id]);assert.ok(fact);assert.ok(validateResult(p.summary()));
  p=recover(p.snapshot()).practice;assert.equal(p.learner.skills[id].mastered,true);
- const later=8*86400000+10000;assert.equal(signalEvidence(state,defaults,later).complete,false);walk(p,id,180,later,true);
+ const later=8*86400000+10000;assert.equal(signalEvidence(state,historicalDefaults,later).complete,false);walk(p,id,180,later,true);
  state=p.learner.skills[id];assert.equal(state.review.status,'passed');assert.equal(state.mastered,true);assert.deepEqual(p.learner.firstMastery[id],fact);
- for(let i=0;i<3;i++){if(p.session.status!=='active')p.start({skillIds:[id],sessionId:`fall:${id}:${i}`,now:later+1000+i});else p.next(later+1000+i);if(p.question().skillId!==id){respond(p,later+1000+i);i--;continue;}respond(p,later+1000+i,true);}
+ for(let i=0;i<3;i++){if(p.session.status!=='active')startHistorical(p,{skillIds:[id],sessionId:`fall:${id}:${i}`,now:later+1000+i});else p.next(later+1000+i);if(p.question().skillId!==id){respond(p,later+1000+i);i--;continue;}respond(p,later+1000+i,true);}
  assert.equal(p.learner.skills[id].mastered,false);assert.equal(p.learner.skills[id].tier,4);assert.deepEqual(p.learner.firstMastery[id],fact);
  p.abort();p=recover(p.snapshot()).practice;walk(p,id,160,later+2000);assert.equal(p.learner.skills[id].mastered,true);assert.deepEqual(p.learner.firstMastery[id],fact);
 });
@@ -68,12 +77,12 @@ test('4L bewijs: hoge antwoorden bewijzen geen lagere handelingen; lage antwoord
   const policy=arithmeticPolicies[id].signalPolicy;
   const events=Object.entries(policy.signals).flatMap(([key,rule])=>[1,2].map(n=>({questionId:key+n,first:true,primaryEvidenceEligible:true,tier:rule.tier,at:1000,variant:rule.variant,correct:true,helped:false,contentKey:key+n,coverageKey:rule.variant,coverageSignals:[key]})));
   const state={skillId:id,tier:5,evidenceVersion:2,lastPractice:1000,history:events};
-  assert.equal(mastery({...state,history:events.filter(h=>h.tier===5)}),false);
-  assert.equal(mastery({...state,history:events.filter(h=>h.tier<5)}),false);
-  for(const change of [{helped:true},{first:false},{primaryEvidenceEligible:false},{at:1001}])assert.equal(signalEvidence({...state,history:events.map(h=>({...h,...change}))},defaults,1000).complete,false);
-  assert.equal(signalEvidence(state,defaults,1000,1001).complete,false);
-  assert.equal(signalEvidence(state,defaults,1000+7*86400000).complete,true);
-  assert.equal(signalEvidence(state,defaults,1001+7*86400000).complete,false);
+  assert.equal(mastery({...state,history:events.filter(h=>h.tier===5)},historicalDefaults),false);
+  assert.equal(mastery({...state,history:events.filter(h=>h.tier<5)},historicalDefaults),false);
+  for(const change of [{helped:true},{first:false},{primaryEvidenceEligible:false},{at:1001}])assert.equal(signalEvidence({...state,history:events.map(h=>({...h,...change}))},historicalDefaults,1000).complete,false);
+  assert.equal(signalEvidence(state,historicalDefaults,1000,1001).complete,false);
+  assert.equal(signalEvidence(state,historicalDefaults,1000+7*86400000).complete,true);
+  assert.equal(signalEvidence(state,historicalDefaults,1001+7*86400000).complete,false);
  }
 });
 test('4L: bevroren 2.9.0-vraagmodellen en hervatte historische sessies (volledig)',async()=>{await import('./controleer-290.mjs');});
@@ -82,19 +91,19 @@ test('4L tegenvoorbeeldreview: coprime en verse uitgifte zijn afzonderlijk verpl
   const policy=arithmeticPolicies[id].signalPolicy;
   const state={skillId:id,tier:5,history:[],review:{id:'fresh'}};
   for(const [key,rule]of Object.entries(policy.signals))for(const n of [1,2])state.history.push({questionId:key+n,first:true,primaryEvidenceEligible:true,tier:rule.tier,at:2000,issuedAt:2000,reviewId:'fresh',variant:rule.variant,correct:true,helped:false,contentKey:key+n,coverageKey:rule.variant,coverageSignals:[key]});
-  assert.equal(signalEvidence(state,defaults,2000,2000).complete,true);
-  for(const change of [{issuedAt:1999},{issuedAt:undefined},{issuedAt:2001},{reviewId:null},{reviewId:'old'}])assert.equal(signalEvidence({...state,history:state.history.map(h=>({...h,...change}))},defaults,2000,2000).complete,false);
-  if(id==='rk.g.023')assert.equal(signalEvidence({...state,history:state.history.filter(h=>!h.coverageSignals[0].includes('coprime'))},defaults,2000).complete,false);
+  assert.equal(signalEvidence(state,historicalDefaults,2000,2000).complete,true);
+  for(const change of [{issuedAt:1999},{issuedAt:undefined},{issuedAt:2001},{reviewId:null},{reviewId:'old'}])assert.equal(signalEvidence({...state,history:state.history.map(h=>({...h,...change}))},historicalDefaults,2000,2000).complete,false);
+  if(id==='rk.g.023')assert.equal(signalEvidence({...state,history:state.history.filter(h=>!h.coverageSignals[0].includes('coprime'))},historicalDefaults,2000).complete,false);
  }
  // Werkelijke vóór de G3-start uitgegeven, ná de start ingediende vraag.
  const p=walk(new Practice(),'rk.g.026',160);p.start({skillIds:['rk.g.026'],sessionId:'pre-review',now:2000});const q=p.question();
  const now=8*86400000;p.submit(q.questionId,answer(generate(q)),now);
- const s=p.learner.skills[q.skillId];assert.ok(s.review);assert.equal(signalEvidence(s,defaults,now,s.review.startedAt).complete,false);
- for(const key of generate(q).features.coverageSignals)assert.equal(signalEvidence(s,defaults,now,s.review.startedAt).counts[key],0);
+ const s=p.learner.skills[q.skillId];assert.ok(s.review);assert.equal(signalEvidence(s,historicalDefaults,now,s.review.startedAt).complete,false);
+ for(const key of generate(q).features.coverageSignals)assert.equal(signalEvidence(s,historicalDefaults,now,s.review.startedAt).counts[key],0);
 });
 test('4L: historische lege selectie weigert nieuwe IDs; hints en verbetering geven geen primair bewijs',()=>{
  for(const id of arithmeticIds){
-  let p=new Practice();p.start({skillIds:[id],sessionId:'hint:'+id,now:1000});const q=p.question();p.hint();assert.equal(p.submit(q.questionId,answer(generate(q)),1001).helped,true);assert.equal(signalEvidence(p.learner.skills[id],defaults,1001).complete,false);
+  let p=new Practice();p.start({skillIds:[id],sessionId:'hint:'+id,now:1000});const q=p.question();p.hint();assert.equal(p.submit(q.questionId,answer(generate(q)),1001).helped,true);assert.equal(signalEvidence(p.learner.skills[id],historicalDefaults,1001).complete,false);
   const snapshot=p.snapshot();snapshot.session.generatorVersion='2.9.0';snapshot.session.results=[];snapshot.session.pending=null;snapshot.session.status='active';
   const r=recover(snapshot);assert.ok(r.warning);assert.equal(r.practice.session,null);
  }
@@ -104,7 +113,7 @@ test('4L tegenvoorbeeldreview: verwisselde productfactoren zijn één inhoud, de
  assert.notEqual(a.prompt,b.prompt);assert.equal(a.features.contentKey,b.features.contentKey);
  const p=new Practice();p.start({skillIds:[a.skillId],sessionId:'commutative',now:1000});
  for(const [i,q]of [a,b].entries()){Object.assign(p.session.pending,{tier:1,variant:'product',seed:q.seed});p.internal=null;const pub=p.question();p.submit(pub.questionId,answer(generate(pub)),1000+i);if(i===0)p.next(1001);}
- assert.equal(signalEvidence(p.learner.skills[a.skillId],defaults,1002).counts['rk.g.034:t1:product'],1);
+ assert.equal(signalEvidence(p.learner.skills[a.skillId],historicalDefaults,1002).counts['rk.g.034:t1:product'],1);
 });
 test('4L: alle 61 bestaande definities en bewijsregels blijven exact behouden',()=>{
  const frozen=JSON.parse(readFileSync(new URL('./registry-290.json',import.meta.url)));
@@ -133,6 +142,12 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // 4V voegt gekozen antwoordvormen toe aan twee bestaande vaardigheden.
+  if(file.endsWith('/adaptive.mjs'))source=source.replace('calibratedVersion,generatorVersion','calibratedVersion')
+   .replace(',v219Variants','').replace('(q.generatorVersion===generatorVersion?skills[q.skillId].variants:v219Variants[q.skillId])','skills[q.skillId].variants');
+  if(file.endsWith('/session.mjs'))source=source.replace(',v219Variants,v219CoveragePolicies','')
+   .replace(":s.generatorVersion==='2.19.0'?v219Variants[id]",'').replaceAll(",'2.19.0'",'')
+   .replace(/^  .*this.versionedCoverage.*\n/gm,'');
   // 4U bewaart het volledige 2.18.0-cohort.
   if(file.endsWith('/session.mjs'))source=source.replace(',v218Variants','')
    .replace(":s.generatorVersion==='2.18.0'?v218Variants[id]",'').replaceAll(",'2.18.0'",'');

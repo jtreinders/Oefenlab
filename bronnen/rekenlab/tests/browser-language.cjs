@@ -1,4 +1,5 @@
 // Productie-.js in Chromium en WebKit, twee invoervelden en ongewijzigd bewijs.
+require('./browser-test-temp.cjs')();
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const startBrowserServer=require('./browser-server.cjs');
