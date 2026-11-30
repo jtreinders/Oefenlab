@@ -44,6 +44,10 @@ Leg nog uit te voeren praktijkvalidatie vast als niet-blokkerend vervolgwerk. Ve
 
 **Actualisatie publicatiebeleid:** de verwijzing naar automatische nachtpublicatie in stap 6 hierboven is achterhaald. Sinds 11 november 2026 is publicatie uitsluitend handmatig en alleen op uitdrukkelijk verzoek van JT, zoals vastgelegd in `AGENTS.md`. Mergen start geen publicatie.
 
+## Ontwikkellogboek
+
+Beoordeel bij iedere PR of de wijziging voor leerlingen of docenten merkbaar is. Volg voor het bericht, de review en de registratie na succesvolle publicatie de regels in [AGENTS.md](../AGENTS.md) en de [werkwijze ontwikkellogboek](ontwikkellogboek.md). Dit geldt voor alle ontwikkelaars en agents.
+
 ## 4. Werkvoorraad en volgorde
 
 - **Eerst:** NaSk Startlab; eerst analyse en voorstel, niet implementeren.

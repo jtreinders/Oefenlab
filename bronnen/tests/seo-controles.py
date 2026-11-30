@@ -84,6 +84,9 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     shutil.copytree(SITE, repo/'site')
     (repo/'tools').mkdir()
     shutil.copyfile(ROOT/'tools/controleer.py', repo/'tools/controleer.py')
+    shutil.copyfile(ROOT/'tools/logboek.py', repo/'tools/logboek.py')
+    (repo/'overdracht').mkdir()
+    shutil.copyfile(ROOT/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     home = repo/'site/index.html'
     original = home.read_text()
     cases = [('', True), ('<link rel="stylesheet" href="https://jtreinders.nl/">', False),

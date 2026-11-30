@@ -27,7 +27,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 ROOT = os.path.normpath(ROOT)
 
 # Bestanden die bewust afwijken (zie AGENTS.md, "Bekende uitzonderingen").
-GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$)')  # lessen in het leerpad; vraagpagina heeft eigen link
+# De zelfstandige logboekpagina gebruikt het woordmerk als teruglink naar Oefenlab.
+GEEN_TERUG = re.compile(r'^(wiskunde/vergelijkingen/\d-|natuurkunde/straling/index\.html$|wat-is-er-nieuw/index\.html$)')
 # Vastgelegde bestaande afwijkingen; nieuwe pagina’s erven geen mapuitzondering.
 EIGEN_OPMAAK = {
     'aardrijkskunde/boerenlab-groningen.html',
@@ -200,6 +201,12 @@ try:
                 fout('onderdelen.js', f'{naam}: bestand bestaat niet: {b}')
             if doel.startswith(STRALING_MAP + '/') and doel not in STRALING_INGANGEN:
                 fout('onderdelen.js', f'{naam}: verwijs naar het toegangsscherm van Straling')
+    from pathlib import Path
+    from logboek import controleer as controleer_logboek
+    try:
+        controleer_logboek(Path(ROOT), data)
+    except (OSError, ValueError) as e:
+        fout('overdracht/logboek.json', str(e))
     print(f'onderdelen.js: {len(data["o"])} onderdelen in {len(data["v"])} vakken')
 except FileNotFoundError:
     let_op('onderdelen.js', 'node niet gevonden; onderdelen.js niet gecontroleerd')

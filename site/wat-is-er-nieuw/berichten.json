@@ -1,0 +1,82 @@
+[
+  {
+    "id": "examentrainer",
+    "publicatiedatum": "2026-11-30",
+    "vak": "examentrainer",
+    "type": "nieuw",
+    "titel": "Oefen met echte examenvragen",
+    "omschrijving": "Kies vragen per onderwerp of maak een heel examen. Kijk zelf na met het correctievoorschrift. Er zijn vragen voor vmbo en vwo.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
+    "id": "weerlab-regios-onderzoeken",
+    "publicatiedatum": "2026-11-06",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Vergelijk het weer in verschillende regio’s",
+    "omschrijving": "Onderzoek waarom de ene regio natter is dan de andere. Voorspel wat er gebeurt en vergelijk je antwoord met de grafieken.",
+    "onderdeel": "Weer en klimaat",
+    "url": "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    "id": "kracht-en-bewegingslab",
+    "publicatiedatum": "2026-11-06",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Ontdek hoe kracht beweging verandert",
+    "omschrijving": "Onderzoek wat er met een vallende bal of skateboarder gebeurt. Oefen met kracht, versnelling en energie.",
+    "onderdeel": "Kracht, beweging en energie",
+    "url": "natuurkunde/kracht-en-beweging/"
+  },
+  {
+    "id": "verkeerslab-stopafstand",
+    "publicatiedatum": "2026-11-06",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Remweg en verkeersveiligheid oefenen",
+    "omschrijving": "Bereken de stopafstand en bekijk wat een gordel, airbag en kreukelzone doen bij een botsing.",
+    "onderdeel": "Remweg en veiligheid",
+    "url": "natuurkunde/verkeerslab.html"
+  },
+  {
+    "id": "bewegingslab",
+    "publicatiedatum": "2026-11-06",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Van beweging naar grafiek",
+    "omschrijving": "Volg bijvoorbeeld een sprinter of een vallende bal. Teken zelf hoe plaats, snelheid en versnelling veranderen.",
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": "natuurkunde/bewegingslab/"
+  },
+  {
+    "id": "reactiesnelheidslab",
+    "publicatiedatum": "2026-11-06",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Wat maakt een reactie sneller?",
+    "omschrijving": "Verander de temperatuur, concentratie of grootte van de stukjes stof. Bekijk in een animatie en grafiek wat er met de reactiesnelheid gebeurt.",
+    "onderdeel": "Reactiesnelheid",
+    "url": "scheikunde/reactiesnelheid/"
+  },
+  {
+    "id": "verbrandingslab",
+    "publicatiedatum": "2026-11-06",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Onderzoek vuur en blussen",
+    "omschrijving": "Oefen met de branddriehoek, ontdek welk blusmiddel bij een brand past en vergelijk volledige en onvolledige verbranding.",
+    "onderdeel": "Verbranden en blussen",
+    "url": "scheikunde/verbranding/"
+  },
+  {
+    "id": "massalab-massaverhoudingen",
+    "publicatiedatum": "2026-11-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Rekenen met massaverhoudingen",
+    "omschrijving": "Gebruik een verhoudingstabel en bereken welke stof na een reactie overblijft.",
+    "onderdeel": "Massa en massapercentage",
+    "url": "scheikunde/massalab.html"
+  }
+]

@@ -11,6 +11,9 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-audit-') as temp:
     shutil.copytree(root/'site', repo/'site')
     (repo/'tools').mkdir()
     shutil.copyfile(root/'tools/controleer.py', repo/'tools/controleer.py')
+    shutil.copyfile(root/'tools/logboek.py', repo/'tools/logboek.py')
+    (repo/'overdracht').mkdir()
+    shutil.copyfile(root/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     def check(expected):
         result = subprocess.run([sys.executable, str(repo/'tools/controleer.py')], capture_output=True, text=True)
         assert result.returncode == 1 and expected in result.stdout, result.stdout+result.stderr
