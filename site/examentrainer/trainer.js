@@ -14,7 +14,7 @@
   var SOORTEN = [["open", "Open"], ["gesloten", "Gesloten"]];
   var TIJDEN = [0, 30, 45, 60, 90, 120];
 
-  var S = { index: null, vak: null, bank: null, n: 10, tijd: 0, keuze: leegKeuze(), ronde: null, timer: null, niveau: null, vervallen: null };
+  var S = { index: null, vak: null, bank: null, n: 10, tijd: 0, keuze: leegKeuze(), ronde: null, timer: null, niveaus: [], vervallen: null };
 
   /* Niveaus in vaste volgorde; alleen niveaus met een vak worden getoond. */
   var NIVEAUS = ["BB", "KB", "GL/TL", "havo", "vwo"];
@@ -69,7 +69,10 @@
       var vorig = lees("vak", null);
       var bestaat = idx.vakken.filter(function (v) { return v.id === vorig; })[0];
       var start = bestaat || idx.vakken.filter(function (v) { return v.niveau === "GL/TL"; })[0] || idx.vakken[0];
-      S.niveau = start.niveau;
+      var bewaard = lees("niveaus", null);
+      S.niveaus = Array.isArray(bewaard) ? bewaard.filter(function (n) { return idx.vakken.some(function (v) { return v.niveau === n; }); }) : [];
+      if (!S.niveaus.length) S.niveaus = [start.niveau];
+      if (S.niveaus.indexOf(start.niveau) < 0) start = idx.vakken.filter(function (v) { return S.niveaus.indexOf(v.niveau) >= 0; })[0] || start;
       return kiesVak(start.id);
     }).catch(function () {
       $("laden").textContent = "De examenvragen zijn nog niet geplaatst. Kom later terug.";
@@ -85,7 +88,7 @@
         return bank.formules ? laadKatex().then(function () { return bank; }) : bank;
       })
       .then(function (bank) {
-        S.vak = v; S.bank = bank; S.niveau = v.niveau; S.vervallen = null; S.keuze = leegKeuze(); open = {}; schrijf("vak", v.id);
+        S.vak = v; S.bank = bank; S.vervallen = null; S.keuze = leegKeuze(); open = {}; schrijf("vak", v.id);
         if (bank.algemeneBron) $("algemene-bron").textContent = bank.algemeneBron + ". De vragen en correctievoorschriften zijn ongewijzigd overgenomen.";
         $("laden").hidden = true;
         tekenKiezen(); toon("kiezen");
@@ -97,7 +100,7 @@
     if (window.katex) return Promise.resolve();
     if (!laadKatexBelofte) laadKatexBelofte = new Promise(function (ok) {
       var sc = document.createElement("script");
-      sc.src = "lib/katex/katex.min.js";
+      sc.src = "lib/katex/katex.min.js?v=e8d8855059";
       sc.onload = function () { ok(); };
       sc.onerror = function () { laadKatexBelofte = null; ok(); };   // zonder KaTeX staat de formule als tekst
       document.head.appendChild(sc);
@@ -110,24 +113,40 @@
     return NIVEAUS.filter(function (n) { return S.index.vakken.some(function (v) { return v.niveau === n; }); })
       .concat(S.index.vakken.map(function (v) { return v.niveau; }).filter(function (n, i, a) { return NIVEAUS.indexOf(n) < 0 && a.indexOf(n) === i; }));
   }
-  function kiesNiveau(n) {
-    S.niveau = n; schrijf("niveau", n);
-    var eerste = S.index.vakken.filter(function (v) { return v.niveau === n; })[0];
-    if (S.vak && S.vak.niveau === n) { S.vervallen = null; tekenKiezen(); return; }
-    if (eerste) kiesVak(eerste.id);
+  function zetNiveaus(lijst) {
+    S.niveaus = lijst; schrijf("niveaus", lijst);
+    var zichtbaar = S.index.vakken.filter(function (v) { return !lijst.length || lijst.indexOf(v.niveau) >= 0; });
+    if (S.vak && zichtbaar.some(function (v) { return v.id === S.vak.id; })) { tekenKiezen(); return; }
+    S.vervallen = null;
+    if (zichtbaar.length) kiesVak(zichtbaar[0].id); else tekenKiezen();
   }
   function tekenKiezen() {
     if (!S.bank) return;
-    seg($("niveaus"), niveausMetVak().map(function (n) { return [n, esc(n)]; }), function (n) { return n === S.niveau; }, function (n) {
-      if (n !== S.niveau) kiesNiveau(n);
+    /* niveaus als vinkjes: meer niveaus tegelijk mag; niets aangevinkt = alle niveaus */
+    var nv = $("niveaus");
+    nv.innerHTML = niveausMetVak().map(function (n) {
+      return '<label class="ol-check"><input type="checkbox" value="' + esc(n) + '"' + (S.niveaus.indexOf(n) >= 0 ? " checked" : "") + "><span>" + esc(n) + "</span></label>";
+    }).join("");
+    nv.querySelectorAll("input").forEach(function (cb) {
+      cb.onchange = function () {
+        var lijst = Array.prototype.filter.call(nv.querySelectorAll("input"), function (x) { return x.checked; }).map(function (x) { return x.value; });
+        zetNiveaus(lijst);
+        var terug = nv.querySelector('input[value="' + cb.value + '"]'); if (terug) terug.focus();
+      };
     });
+    var alle = !S.niveaus.length, meer = alle || S.niveaus.length > 1;
+    var opNiveau = function (n) { return alle || S.niveaus.indexOf(n) >= 0; };
     var vk = $("vakken");
-    var hier = S.index.vakken.filter(function (v) { return v.niveau === S.niveau; });
-    var weg = VERVALLEN.filter(function (x) { return x.niveau === S.niveau; });
+    var plek = function (n) { var i = NIVEAUS.indexOf(n); return i < 0 ? 99 : i; };
+    var hier = S.index.vakken.filter(function (v) { return opNiveau(v.niveau); })
+      .map(function (v, i) { return [v, i]; })
+      .sort(function (a, b) { return plek(a[0].niveau) - plek(b[0].niveau) || a[1] - b[1]; })
+      .map(function (x) { return x[0]; });
+    var weg = VERVALLEN.filter(function (x) { return opNiveau(x.niveau); });
     vk.innerHTML = hier.map(function (v) {
-      return '<button type="button" class="ol-btn-ghost" data-vak="' + esc(v.id) + '" aria-pressed="' + (!S.vervallen && v.id === S.vak.id) + '">' + esc(v.naam) + "</button>";
+      return '<button type="button" class="ol-btn-ghost" data-vak="' + esc(v.id) + '" aria-pressed="' + (!S.vervallen && v.id === S.vak.id) + '">' + esc(v.naam) + (meer ? ' <span class="et-aantal">' + esc(v.niveau) + "</span>" : "") + "</button>";
     }).join("") + weg.map(function (x, i) {
-      return '<button type="button" class="ol-btn-ghost is-vervallen" data-vervallen="' + i + '" aria-pressed="' + (S.vervallen === x) + '">' + esc(x.naam) + "</button>";
+      return '<button type="button" class="ol-btn-ghost is-vervallen" data-vervallen="' + i + '" aria-pressed="' + (S.vervallen === x) + '">' + esc(x.naam) + (meer ? ' <span class="et-aantal">' + esc(x.niveau) + "</span>" : "") + "</button>";
     }).join("");
     vk.querySelectorAll("button[data-vak]").forEach(function (b) {
       b.onclick = function () {

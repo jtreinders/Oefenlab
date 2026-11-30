@@ -135,7 +135,7 @@ async def main():
         if len(idx['vakken']) > 1:
             pg = await nieuwe_pagina(b, url, 1280)
             for v in idx['vakken'][1:]:
-                await pg.click(f'#niveaus button[data-w="{v["niveau"]}"]')
+                await pg.check(f'#niveaus input[value="{v["niveau"]}"]')
                 await pg.wait_for_selector(f'#vakken button[data-vak="{v["id"]}"]')
                 await pg.click(f'#vakken button[data-vak="{v["id"]}"]')
                 await pg.wait_for_function(f'document.querySelector(\'#vakken button[data-vak="{v["id"]}"]\').getAttribute("aria-pressed")==="true"')
@@ -186,14 +186,24 @@ async def main():
                 check(xml.count('<m:oMath') >= 4 and '<m:f>' in xml, f'Word: formules als Word-vergelijkingen ({xml.count("<m:oMath")})')
             # NaSk2 op KB: melding dat het vak niet meer bestaat
             if any(v['niveau'] == 'KB' for v in idx['vakken']):
-                await pg.click('#niveaus button[data-w="KB"]')
+                await pg.check('#niveaus input[value="KB"]')
                 await pg.wait_for_selector('#vakken button.is-vervallen')
                 await pg.click('#vakken button.is-vervallen')
                 melding = await pg.inner_text('#vervallen')
                 check('bestaat niet meer' in melding and await pg.is_hidden('#keuze-rest'), 'NaSk2 op KB: melding dat het vak niet meer bestaat')
                 await pg.click('#vakken button[data-vak]')
+                await pg.wait_for_selector('#keuze-rest:not([hidden])', timeout=10000)
                 check(await pg.is_hidden('#vervallen') and not await pg.is_hidden('#keuze-rest'), 'na een ander vak verdwijnt de melding')
-                await pg.click(f'#niveaus button[data-w="{idx["vakken"][-1]["niveau"]}"]')
+                await pg.check(f'#niveaus input[value="{idx["vakken"][-1]["niveau"]}"]')
+                await pg.click(f'#vakken button[data-vak="{idx["vakken"][-1]["id"]}"]')
+                # alleen KB aangevinkt: alleen KB-vakken in beeld
+                for waarde in [await x.get_attribute('value') for x in await pg.query_selector_all('#niveaus input')]:
+                    if waarde != 'KB' and await pg.is_checked(f'#niveaus input[value="{waarde}"]'):
+                        await pg.uncheck(f'#niveaus input[value="{waarde}"]')
+                        await pg.wait_for_timeout(700)
+                namen = [await x.get_attribute('data-vak') for x in await pg.query_selector_all('#vakken button[data-vak]')]
+                check(namen and all(next(v for v in idx['vakken'] if v['id'] == n)['niveau'] == 'KB' for n in namen), f'alleen KB aangevinkt: alleen KB-vakken ({namen})')
+                await pg.check(f'#niveaus input[value="{idx["vakken"][-1]["niveau"]}"]')
                 await pg.click(f'#vakken button[data-vak="{idx["vakken"][-1]["id"]}"]')
                 await pg.wait_for_timeout(500)
             gekozen = await pg.get_attribute('#vakken button[aria-pressed="true"]', 'data-vak')
