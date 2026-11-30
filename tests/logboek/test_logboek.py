@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from logboek import bevestig, digest, projecteer
+from logboek import PUBLIEK, bevestig, digest, projecteer
 
 
 class LogboekTest(unittest.TestCase):
@@ -27,7 +27,8 @@ class LogboekTest(unittest.TestCase):
             'url': None, 'type': 'nieuw', 'prs': [17], 'status': 'concept',
             'publicatiebewijs': None, 'bewijsbestanden': ['lab.html'],
         }
-        self.live = {'index.html': b'Home', 'lab.html': b'Lab'}
+        self.bestanden = {'index.html': b'Home', 'lab.html': b'Lab', PUBLIEK.as_posix(): b'[]'}
+        self.live = dict(self.bestanden)
         self.commit = 'a' * 40
         self.manifest = {
             'commit': self.commit, 'werkmap_gewijzigd': False,
@@ -36,7 +37,7 @@ class LogboekTest(unittest.TestCase):
 
     def publiceer(self, berichten, uitgeleverd):
         return bevestig(berichten, uitgeleverd, self.commit, date(2026, 11, 20),
-                        self.lees_live, {'index.html': b'Home', 'lab.html': b'Lab'}.__getitem__)
+                        self.lees_live, self.bestanden.__getitem__)
 
     def lees_live(self, host, pad):
         return json.dumps(self.manifest).encode() if pad == 'versie.json' else self.live[pad]
@@ -70,6 +71,11 @@ class LogboekTest(unittest.TestCase):
         self.manifest['commit'] = 'b' * 40
         with self.assertRaisesRegex(ValueError, 'schone pakket'):
             self.publiceer([self.concept], [self.concept])
+
+    def test_gepubliceerde_datum_moet_bestaan(self):
+        bevestigd, = self.publiceer([self.concept], [self.concept])
+        with self.assertRaisesRegex(ValueError, '2026-02-31|day is out of range'):
+            self.projecteer(bevestigd | {'publicatiedatum': '2026-02-31'})
 
     def test_sortering_en_groeperingsregel(self):
         zelfde_dag, = self.publiceer([self.concept], [self.concept])

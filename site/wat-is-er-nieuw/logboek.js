@@ -50,9 +50,8 @@
     } else {
       kop.textContent = bericht.onderdeel;
     }
-    const uitleg = element('p');
-    uitleg.append(element('strong', bericht.titel), ' ', bericht.omschrijving);
-    inhoud.append(kop, uitleg);
+    const titel = element('p', bericht.titel, 'logboek-titel');
+    inhoud.append(kop, titel, element('p', bericht.omschrijving));
     rij.append(meta, inhoud);
     return rij;
   }

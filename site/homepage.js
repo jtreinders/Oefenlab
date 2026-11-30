@@ -68,9 +68,11 @@ function mountHome(){
   const url=location.pathname+location.search+hash;
   history[push?"pushState":"replaceState"]({...history.state,oefenlabHome:snapshot()},"",url);
  }
+ const laatsteWijzigingen=document.querySelector(".logboek-home");
  const render=()=>{
   const content=document.createDocumentFragment();let count=0;
   const needle=q.value.trim().toLocaleLowerCase("nl");
+  if(laatsteWijzigingen)laatsteWijzigingen.hidden=Boolean(needle)||[vak,kind,level,bouw].some(filter=>filter.value!=="all");
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
    const matches=catalog.filter(x=>x.vak===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,window.HOME_NIVEAUS.label(x.schooltype,"school"),window.HOME_NIVEAUS.label(x.bouw,"bouw"),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));

@@ -146,5 +146,26 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Live pakket c5586d8b479ecd4229cdb377a50879ec7cb6fd3b en bestandsinhoud gecontroleerd op 30 november 2026. De eerste PR is diezelfde dag gemerged.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "wat-is-er-nieuw",
+    "publicatiedatum": null,
+    "titel": "Bekijk wat er is veranderd",
+    "omschrijving": "Op de homepage zie je de laatste wijzigingen. In het logboek kun je alle berichten bekijken en filteren op vak en soort wijziging.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Oefenlab",
+    "url": "wat-is-er-nieuw/index.html",
+    "type": "nieuw",
+    "prs": [
+      827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wat-is-er-nieuw/index.html",
+      "wat-is-er-nieuw/logboek.js",
+      "wat-is-er-nieuw/logboek.css"
+    ]
   }
 ]

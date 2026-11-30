@@ -1,6 +1,6 @@
 # Ontwikkellogboek van Oefenlab
 
-De homepage toont maximaal vijf wijzigingen. Het volledige logboek op `site/wat-is-er-nieuw/index.html` groepeert op dag, toont nieuwe dagen bovenaan en opent steeds twaalf berichten. Vak en wijzigingstype werken samen. Met **Wis filters** is het hele overzicht weer beschikbaar.
+De homepage toont maximaal vijf wijzigingen na de vakken en tools. Bij actief zoeken of filteren krijgt het oefenmateriaal voorrang. Het volledige logboek op `site/wat-is-er-nieuw/index.html` groepeert op dag, toont nieuwe dagen bovenaan en opent steeds twaalf berichten. Vak en wijzigingstype werken samen. Met **Wis filters** is het hele overzicht weer beschikbaar.
 
 ## Berichten schrijven
 
@@ -22,9 +22,9 @@ Een ontwikkelaar haalt `origin/main` op en draait op een eigen branch:
 python3 tools/logboek.py bevestig <volledige-SHA> --datum JJJJ-MM-DD
 ```
 
-Gebruik de uitgepakte commit en de vastgelegde dag. De commit moet op `origin/main` staan. De opdracht vergelijkt de concepten met die in de uitgepakte commit en controleert de live pakketcommit, de homepage en alle bewijsbestanden op beide hostnamen. De bytes moeten overeenkomen met Git en de hashes in `versie.json`. Bij bewijs dat ontbreekt, een fout of wisseling van pakket blijft de bron onaangeroerd. Een volgende uitvoering behoudt bestaande publicatiedatums en maakt geen extra berichten. Laat een al uitgeleverde concepttekst ongewijzigd tot de datum is geregistreerd.
+Gebruik de uitgepakte commit en de vastgelegde dag. De commit moet op `origin/main` staan. De opdracht vergelijkt de concepten met die in de uitgepakte commit en controleert de live pakketcommit, de homepage, de openbare JSON en alle bewijsbestanden op beide hostnamen. De bytes moeten overeenkomen met Git en de hashes in `versie.json`. Bij bewijs dat ontbreekt, een fout of wisseling van pakket blijft de bron onaangeroerd. Een volgende uitvoering behoudt bestaande publicatiedatums en maakt geen extra berichten. Laat een al uitgeleverde concepttekst ongewijzigd tot de datum is geregistreerd.
 
-Commit de bevestigde bron en de bijbehorende gegenereerde JSON samen in één administratieve PR. Na de merge zit de openbare JSON in het volgende gewone Plesk-pakket. Voor zichtbaarheid direct na registratie kan JT dezelfde gemergede JSON afzonderlijk in `httpdocs/wat-is-er-nieuw/` vervangen nadat de bedoelde commit en bewijsbestanden nogmaals live zijn gecontroleerd. De geregistreerde datum blijft de dag waarop de beschreven wijziging voor het eerst online kwam. Bij een terugzetactie naar een pakket van vóór het logboek blijven extra bestanden in Plesk staan. Ruim de map `wat-is-er-nieuw/` dan op als het logboek van die versie moet verdwijnen.
+Commit de bevestigde bron en de bijbehorende gegenereerde JSON samen in één administratieve PR. Na de merge zit de openbare JSON in het volgende gewone Plesk-pakket. De geregistreerde datum blijft de dag waarop de beschreven wijziging voor het eerst online kwam. Bij een terugzetactie naar een pakket van vóór het logboek blijven extra bestanden in Plesk staan. Ruim de map `wat-is-er-nieuw/` dan op als het logboek van die versie moet verdwijnen.
 
 De handmatige extractie blijft de publicatiehandeling. De bestandscontrole vervangt het controleren van een volledig afgeronde extractie niet. Bij achterstallige registratie of een vervangen live commit is aanvullend publicatiebewijs nodig.
 
@@ -39,7 +39,9 @@ Er zijn acht historische berichten. De labpagina's geven live HTTP 200 en hebben
 
 ## Bestanden en controles
 
-- `site/index.html` en `site/sitemap.xml` ontsluiten het logboek. De pagina, gedeelde weergave, stijl en openbare JSON staan in `site/wat-is-er-nieuw/`.
+- `site/index.html` en `site/sitemap.xml` ontsluiten het logboek. `site/homepage.js` houdt de zoekresultaten vooraan bij actieve filters. De pagina, gedeelde weergave, stijl en openbare JSON staan in `site/wat-is-er-nieuw/`.
 - `overdracht/logboek.json` bewaart de redactiebron. `tools/logboek.py` valideert, exporteert en bevestigt. `tools/controleer.py` en de bestaande audit- en SEO-fixtures bewaken de koppeling.
 - `AGENTS.md`, `ONTWIKKELAFSPRAKEN.md` en `handmatige-plesk-publicatie.md` leggen de werkwijze vast. Claude leest de centrale afspraak automatisch via `CLAUDE.md`.
-- `tests/logboek/test_logboek.py` controleert geldigheid, sortering, catalogusverwijzingen, dubbele ID's en groepen, uitsluiting van concepten, mislukte publicatie en herhaling. De HTML-, browser- en pakketresultaten staan in de PR. Screenshots zijn bij de oplevering beschikbaar.
+- `tests/logboek/test_logboek.py` controleert geldigheid, sortering, catalogusverwijzingen, dubbele ID's en groepen, uitsluiting van concepten, mislukte publicatie en herhaling. De basiscontrole en bestaande audit-, SEO- en indexeringscontroles zijn uitgevoerd. Chromium is gericht getest op 1366, 768 en 390 px, met toetsenbordbediening, gecombineerde filters, zoeken op de homepage, lege resultaten en het laden van extra berichten. Het Plesk-pakket is lokaal gecontroleerd op een geldige manifesthash, uitsluitend openbare berichten en de afwezigheid van de redactiebron. De oudere homepage-browsersuite heeft op ongewijzigde main al afwijkingen met het olifantenpaadje. Zie [#604](https://github.com/jtreinders/Oefenlab/issues/604) en [#684](https://github.com/jtreinders/Oefenlab/issues/684).
+
+Screenshots van de homepage tot en met het logboek en van de volledige archiefpagina staan in [controles/logboek](../controles/logboek/).

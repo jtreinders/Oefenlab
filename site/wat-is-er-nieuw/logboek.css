@@ -89,6 +89,9 @@
 .logboek-verbeterd { background: var(--ol-bg); color: var(--ol-ink); }
 .logboek-opgelost { background: var(--ol-hint-bg); color: var(--ol-hint); }
 .logboek-inhoud h3 { margin: 0 0 3px; font-size: 1.1rem; }
+.logboek-inhoud a { color: var(--action, var(--ol-ink)); text-underline-offset: .15em; }
+.logboek-inhoud, .logboek-kop { min-width: 0; overflow-wrap: anywhere; }
+.logboek-titel { font-weight: 700; }
 .logboek-inhoud p { margin: 0; max-width: 68ch; }
 .logboek-meer { align-self: flex-start; }
 @media (max-width: 570px) {

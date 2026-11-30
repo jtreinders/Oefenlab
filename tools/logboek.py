@@ -161,7 +161,7 @@ def bevestig(berichten, uitgeleverd, commit, datum, lees_live, lees_git):
     if not kandidaten:
         return berichten
 
-    paden = {'index.html'} | {pad for bericht in kandidaten for pad in bericht['bewijsbestanden']}
+    paden = {'index.html', PUBLIEK.as_posix()} | {pad for bericht in kandidaten for pad in bericht['bewijsbestanden']}
     verwacht = {pad: digest(lees_git(pad)) for pad in sorted(paden)}
     for host in HOSTS:
         manifest = json.loads(lees_live(host, 'versie.json'))
@@ -203,7 +203,10 @@ def main():
             datum = dag(args.datum)
             if not re.fullmatch(r'[a-f0-9]{40}', args.commit) or datum > vandaag():
                 raise ValueError('gebruik een volledige commit-SHA en een datum tot en met vandaag')
-            git('merge-base', '--is-ancestor', args.commit, 'origin/main')
+            try:
+                git('merge-base', '--is-ancestor', args.commit, 'origin/main')
+            except subprocess.CalledProcessError as exc:
+                raise ValueError('pakketcommit staat niet op origin/main; haal eerst actuele main op') from exc
             vroegste = datetime.fromisoformat(git('show', '-s', '--format=%cI', args.commit).decode().strip())
             if datum < vroegste.astimezone(ZoneInfo('Europe/Amsterdam')).date():
                 raise ValueError('publicatiedatum valt vóór de pakketcommit')
@@ -219,7 +222,7 @@ def main():
             publiek = projecteer(berichten, site, catalogus)
         (site / PUBLIEK).write_text(jsontekst(publiek), encoding='utf-8')
         print(f'{len(publiek)} openbare logboekberichten')
-    except (OSError, URLError, AttributeError, KeyError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, URLError, AttributeError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f'Logboek: {exc}\n')
 
 
