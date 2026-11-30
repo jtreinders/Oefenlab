@@ -20,7 +20,7 @@
   const help = document.createElement('button'); help.type = 'button'; help.className = 'ol-btn-ghost'; help.textContent = 'Hoe werkt het?';
   const waiting = document.createElement('span'); waiting.setAttribute('role', 'status'); waiting.className = 'spel-wachten';
   header.append(title, waiting, help);
-  const nav = document.createElement('nav'); nav.className = 'spel-nav'; nav.setAttribute('aria-label', 'Reken & Bouw');
+  const nav = document.createElement('nav'); nav.className = 'spel-nav'; nav.setAttribute('aria-label', 'Rekenhuis');
   for (const [id, label, path] of routes) {
     const a = document.createElement('a'); a.href = new URL(path, root); a.textContent = label; a.dataset.bestemming = id;
     if (trial && ['huis', 'winkel'].includes(id)) { const url = new URL(a.href); url.search = location.search; a.href = url; }
@@ -30,7 +30,7 @@
   main.before(skip, header, nav);
   function refresh() {
     const active = page === 'huis' && location.hash === '#winkel' ? 'winkel' : page;
-    title.textContent = 'Reken & Bouw · ' + routes.find(r => r[0] === active)[1] + (trial ? ' · Proefomgeving' : '');
+    title.textContent = 'Rekenhuis · ' + routes.find(r => r[0] === active)[1] + (trial ? ' · Proefomgeving' : '');
     for (const a of nav.children) {
       if (a.dataset.bestemming === active) {
         a.setAttribute('aria-current', 'page');

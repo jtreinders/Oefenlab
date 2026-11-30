@@ -8,7 +8,7 @@ module.exports=async function accessibility(browser,base){
    await pg.goto(base+'/'+route);await pg.locator('.spel-nav').waitFor();
    if(id==='rekenen')await pg.waitForFunction(()=>!document.querySelector('#start').disabled);
    assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}×${height} ${id} reflow`);
-   assert.equal(await pg.getByRole('navigation',{name:'Reken & Bouw',exact:true}).count(),1);
+   assert.equal(await pg.getByRole('navigation',{name:'Rekenhuis',exact:true}).count(),1);
    assert.equal(await pg.locator('.spel-nav [aria-current=page]').getAttribute('data-bestemming'),id);
    for(const link of await pg.locator('.spel-nav a').all())assert((await link.boundingBox()).height>=44);
    await pg.locator('.spel-header button').focus();await pg.keyboard.press('Enter');
