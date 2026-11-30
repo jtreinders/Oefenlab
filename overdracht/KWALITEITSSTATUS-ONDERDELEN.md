@@ -1,54 +1,51 @@
 # Kwaliteitsstatus van Oefenlab-onderdelen
 
-## Betekenis
+Het [centrale kwaliteitsregister](KWALITEITSREGISTER.md) bevat per onderdeel het actuele advies, de beoordelingsgrond en de eerstvolgende actie. De [JSON-versie](kwaliteitsregister.json) is de bron voor de Markdown-weergave. GitHub Issues blijft de werkvoorraad. Het register legt kwaliteitsbevindingen en verwijzingen naar dat werk vast.
 
-- **Geen label:** bestaand onderdeel zonder expliciete kwaliteitsstatus. Dit betekent niet automatisch dat het formeel is goedgekeurd.
-- **Bèta:** bruikbaar, maar inhoud, didactiek, ontwerp of techniek worden nog verbeterd.
-- **Proefversie:** experimenteel; nog niet volledig gevalideerd voor zelfstandig leerlinggebruik.
+## Vier statussen
 
-De status is een afzonderlijk veld `kwaliteitsstatus` in `site/onderdelen.js` met waarde `beta` of `proefversie`. Het bestaande veld `soort` (spel, simulatie, leerpad) blijft ongewijzigd. Een ontbrekende status krijgt geen zichtbaar label, ter bescherming van de huidige site. Voor nieuw toegevoegde onderdelen geldt vanaf nu als redactionele afspraak: standaard `beta`, tenzij expliciet anders beoordeeld. Dit is nog geen automatische validatie in CI.
+| Status | Waarde in `site/onderdelen.js` | Voorwaarden |
+| --- | --- | --- |
+| In ontwikkeling | `ontwikkeling` | Essentiële functionaliteit of leerinhoud ontbreekt, of een wezenlijke tekortkoming verhindert voldoende zelfstandig leerlinggebruik. |
+| Proefversie | `proefversie` | De kern is aanwezig en het concept kan worden uitgeprobeerd. Inhoudelijke, didactische of technische validatie is nog onvoldoende. Substantiële wijzigingen zijn mogelijk. |
+| Bèta | `beta` | De kern werkt aantoonbaar en is verantwoord te gebruiken op het beoogde schoolniveau. Er zijn afgebakende verbeterpunten en geen bekende kritieke blokkades voor normaal leerlinggebruik. |
+| Zonder kwaliteitslabel | veld weglaten | Functionaliteit en inhoud zijn voldoende compleet. De relevante inhoudelijke en technische controles zijn uitgevoerd. Vormgeving, bediening en toegankelijkheid voldoen voldoende. Er zijn geen bekende kritieke of substantiële tekortkomingen. JT keurt definitieve labelverwijdering expliciet goed. |
 
-## Toekenningen 25 oktober 2026
+De afwezigheid van een label is op bestaande tegels een cataloguswaarneming. Formele vrijgave vergt een afzonderlijk besluit. Routes buiten de catalogus hebben geen cataloguslabel. Leg een gedocumenteerde ontwikkelstatus waar beschikbaar apart vast.
 
-- Proefversie: Waterlab, Boerenlab Sahel, Boerenlab Groningen, Ecosysteemlab en Rekenhuis.
-- Bèta: alle vijf bestaande onderdelen met vak-id `wiskunde`: Vergelijkingen oplossen, Geodriehoek, Koershoekmeter, Vlakke figuren en Kwadratische vergelijkingen.
-- De gebruiker noemt 'Rekenlab'. Dat is momenteel geen afzonderlijke catalogustegel; **Rekenhuis** is voorlopig als proefversie gemarkeerd omdat de beschrijving al aangeeft dat het de eerste proefversie is. De Rekenmachinehelpdesk is niet gewijzigd. Als met 'Rekenlab' een andere app wordt bedoeld, moet de status daarvan afzonderlijk worden vastgelegd.
+## Uniforme beoordeling
 
-## Vrijgavecriteria
+| Aspect | Beoordeel |
+| --- | --- |
+| Vakinhoud | Begrippen, modellen, berekeningen, antwoorden en animaties. |
+| Inhoudelijke dekking | Volledigheid tegenover de beoogde leerdoelen. |
+| Didactiek | Doelgroep, instructie, opbouw, begeleiding en feedback. |
+| Vrij proberen | Werking, mogelijkheden en begrijpelijkheid. |
+| Uitleg | Juistheid, volledigheid, voorbeelden en samenhang. |
+| Oefenen | Omvang, variatie, kwaliteit en antwoordcontrole. |
+| Oefentoetsen | Kwaliteit en doelendekking wanneer deze werkvorm of koppeling bij de scope hoort. |
+| Techniek | Werking, foutafhandeling en stabiliteit. |
+| Vormgeving | [LABSTIJL](../LABSTIJL.md) en de [ontwerpstandaard](ONTWERPSTANDAARD.md). |
+| Mobiele bruikbaarheid | Leesbaarheid, bediening, responsiviteit en vergroting. |
+| Toegankelijkheid | Toetsenbord, focus, contrast, semantiek en waar nodig schermlezer en alternatief voor beeld/interactie. |
+| Testdekking | Beschikbare controles, daadwerkelijk uitgevoerde tests en versiegebonden resultaten. |
+| Praktijkvalidatie | Gedocumenteerde ervaringen van docenten of leerlingen. |
+| Onderhoudbaarheid | Bronbestanden, documentatie en reproduceerbaarheid. |
 
-1. Inhoudelijke juistheid: opgaven, oplossingen, feedback, berekeningen en grensgevallen gecontroleerd.
-2. Didactiek: niveau, instructie, opbouw en foutfeedback passend voor leerlingen.
-3. Functioneel: navigatie, reset, voortgang, toetsenbord en foutafhandeling werken.
-4. Visueel: samenhangende vormgeving, mobiel en 200% zoom bruikbaar.
-5. Toegankelijkheid: labels, focus, contrast, semantiek en waar relevant schermlezercontrole.
-6. Regressie: relevante geautomatiseerde tests groen; echte apparaten waar nodig handmatig gecontroleerd.
-7. Expliciete goedkeuring door beheerder voordat het label wordt verwijderd.
+Gebruik **Voldoende**, **Deels voldoende**, **Onvoldoende**, **Niet beoordeeld** of **Niet van toepassing**. Leg de toepasselijkheid aan de hand van de werkvorm en leerdoelen vast. Baseer de status op de zwaarste toepasselijke tekortkomingen en de reikwijdte van het bewijs. Een kritiek vakinhoudelijk of technisch probleem kan zelfstandig doorslaggevend zijn. Gebruik P0 voor kritieke vakinhoudelijke of functionele fouten, P1 voor wezenlijke tekortkomingen voor leerlinggebruik, P2 voor relevante verbeteringen en P3 voor wensen of uitbreidingen. Registreer een bewijsgat afzonderlijk van een geconstateerd gebrek.
 
-## Vervolgadvies
+Bij bewijs noteer je de uitgevoerde controle, de codeversie en de reikwijdte. Gebruik een eerder resultaat na vergelijking van de geteste bestanden, de relevante afhankelijkheden en de test zelf. Documenteer wijzigingen en herhaal alleen het getroffen deel. Houd nieuwe controles, geldig bestaand bewijs en ontbrekend bewijs herkenbaar. Ontbrekende praktijkvalidatie is een afzonderlijke vervolgstap en vormt op zichzelf geen publicatie- of mergeblokkade ([AGENTS.md](../AGENTS.md)).
 
-Voeg later een CI-cataloguscontrole toe die alleen toegestane statuswaarden accepteert en bij nieuwe catalogusonderdelen een status vereist. Maak daarnaast een periodieke kwaliteitsreview van bestaande ongelabelde onderdelen; geen automatische massale heretikettering zonder beoordeling.
+## Uitleg en informatie
 
-## Kwaliteit van uitleg- en informatiepagina's
+Gebruik **Gecontroleerd**, **In ontwikkeling** en **Nog te beoordelen** als afzonderlijke uitlegstatussen voor zelfstandige pagina’s en geïntegreerde uitleg. Leg vindplaats, gekoppeld onderdeel, bewijs, datum en beoordelaar vast. **Gecontroleerd** vereist een expliciete aftekening van vakinhoud, niveau, leerdoelen, voorbeelden, bediening, mobiel gebruik, toegankelijkheid en relevante links. **In ontwikkeling** past bij aantoonbaar onvolledige of actief opgebouwde uitleg. Begin nieuwe uitleg met **Nog te beoordelen**.
 
-De kwaliteit van een uitlegpagina wordt **apart** beoordeeld van de bijbehorende app. Een Bèta-app kan een gecontroleerde uitleg hebben, en een vrijgegeven app kan een uitleg hebben die nog moet worden aangevuld.
+Beoordeel het gevolg voor de labstatus op ernst en gebruikssituatie. Een ontbrekend voorbeeld in aanvullende uitleg heeft een ander effect dan een onjuiste instructie die nodig is voor elke oefening. Uitlegstatussen verschijnen alleen in het register. Een losse informatiepagina draagt geen lablabel.
 
-Gebruik voor uitlegpagina's de interne statussen **gecontroleerd**, **in ontwikkeling** en **nog te beoordelen**. Deze statussen worden voorlopig in de kwaliteitsinventarisatie vastgelegd en **niet** als automatisch label op de homepage getoond. Een subtiele melding 'Deze uitleg wordt nog aangevuld' mag op een aantoonbaar onvolledige uitlegpagina, maar pas na inhoudelijke beoordeling.
+## Nieuwe onderdelen en periodieke herbeoordeling
 
-### Acceptatie uitlegpagina
-
-- Feitelijke juistheid, consistente Nederlandse vaktaal en passend schoolniveau.
-- Leerdoelen, begrippen en stapsgewijze voorbeelden zijn begrijpelijk en toetsbaar.
-- De uitleg helpt daadwerkelijk bij het werken met de bijbehorende applicatie, inclusief de knoppen, opdrachten en feedback.
-- Mobiel leesbaar, toetsenbordbedienbaar en bruikbaar met vergroting; afbeeldingen hebben zinvolle alternatieven.
-- Links naar applicatie, homepage en eventuele bronnen werken; geen dode of verwarrende routes.
-- Een beoordelaar tekent de controle expliciet af met datum en eventuele resterende punten.
-
-### Inventarisatie en afbakening
-
-De bestandsnamen `info.html` en `leren.html` zijn mogelijke uitlegpagina's, maar niet de enige: uitleg kan ook geïntegreerd zijn in `index.html` of een app. Daarom is alleen zoeken op bestandsnaam onvoldoende. Maak eerst een **volledige inventarisatie op basis van de actuele GitHub-tree**, en beoordeel vervolgens per pagina de feitelijke inhoud. Deze inventarisatie is **nog niet uitgevoerd**; er worden geen pagina's op basis van aannames als gecontroleerd aangemerkt.
-
-Voor elke gevonden pagina noteren: pad, bijbehorende app, type uitleg (zelfstandig/geïntegreerd), status, datum laatste controle, beoordelaar, concrete tekortkomingen en link naar verbeter-PR. Wijzig bestaande URL's niet alleen om de bestandsnaam te standaardiseren.
-
-### Nieuwe pagina's
-
-Nieuwe uitlegpagina's beginnen met status **nog te beoordelen**, totdat de inhoud is gelezen. Zodra inhoud actief wordt opgebouwd is de status **in ontwikkeling**. **Gecontroleerd** vereist de volledige acceptatiecheck. Een uitlegstatus wijzigt nooit automatisch de status van de app.
+1. Identificeer de leerlingroute, doelgroep, doelen, gedeelde techniek en relevante werkvormen. Registreer afhankelijke deellabs, aparte uitleg en varianten bij het onderdeel.
+2. Kies bij toevoeging een expliciete catalogusstatus op basis van de criteria. Leg de onderbouwing en ontbrekende controles vast. Gebruik **In ontwikkeling** zolang de kern ontbreekt en **Proefversie** zodra die gereed is voor een begrensde proef.
+3. Herbeoordeel bij wijzigingen aan leerdoelen, modellen, antwoorden, bediening of gedeelde afhankelijkheden. Controleer periodiek de oudste adviezen, open P0/P1-bevindingen, databronnen en ongelabelde onderdelen. Vergelijk eerst met actuele main en open PR’s.
+4. Werk de JSON-records en het bewijs bij. Genereer het overzicht met `python3 overdracht/kwaliteitsregister.py`. Draai `python3 overdracht/kwaliteitsregister.py --controle` voor consistentie en inventarisdekking. Een verschil met inmiddels gewijzigde catalogusdata vraagt actualisatie van de audit en blijft een handmatige signalering voor parallelle PR’s.
+5. Leg voorgenomen labelwijzigingen aan JT voor. Voer goedgekeurde wijzigingen in een gerichte vervolg-PR door. Houd bewijs, labelwijziging en publicatiebesluit traceerbaar. Publicatie volgt het handmatige beleid in [AGENTS.md](../AGENTS.md).
