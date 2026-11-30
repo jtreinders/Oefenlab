@@ -68,6 +68,10 @@
 
   /* ---------- bank voorbereiden ---------- */
   function prepare(bank) {
+    /* Een vraag zonder bronvermelding (examen onbekend of zonder bron) wordt niet getoond. */
+    var voor = bank.vragen.length;
+    bank.vragen = bank.vragen.filter(function (q) { var e = bank.examens[q.ex]; return !!(e && e.bron); });
+    bank.weggelaten = voor - bank.vragen.length;
     bank.byId = {};
     bank.vragen.forEach(function (q, i) { q._i = i; bank.byId[q.id] = q; });
     bank.groepVan = {};
@@ -138,6 +142,17 @@
       return ka !== kb ? ka - kb : a._i - b._i;
     });
   }
+  /* Examens die je als geheel kunt maken: geen verzameling losse vragen, met bron, en bij een vak met
+     een niveau in de naam (bijv. nask1-kb) alleen de examens van dat niveau (een GT-examen in het KB-bestand
+     bevat alleen de gezamenlijke vragen en is dus geen heel examen). */
+  function heleExamens(bank, vakId) {
+    var ids = Object.keys(bank.examens).filter(function (id) {
+      var e = bank.examens[id]; return !e.soort && e.bron && e.vragen && e.vragen.length;
+    });
+    var niveau = String(vakId || "").split("-").pop().toUpperCase();
+    var eigen = ids.filter(function (id) { return id.split("-")[1] === niveau; });
+    return eigen.length ? eigen : ids;
+  }
   function examenVragen(bank, ex) {
     var e = bank.examens[ex];
     return e ? e.vragen.map(function (id) { return bank.byId[id]; }).filter(Boolean) : [];
@@ -145,7 +160,7 @@
 
   var api = { esc: esc, parseInline: parseInline, parseBlocks: parseBlocks, imgNames: imgNames, imgPath: imgPath,
     ctxKey: ctxKey, ctxOf: ctxOf, runsHtml: runsHtml, blocksHtml: blocksHtml, prepare: prepare, bronregel: bronregel,
-    past: past, kandidaten: kandidaten, kies: kies, orden: orden, schud: schud, examenVragen: examenVragen,
+    past: past, kandidaten: kandidaten, kies: kies, orden: orden, schud: schud, examenVragen: examenVragen, heleExamens: heleExamens,
     puntenKlasse: puntenKlasse };
   if (typeof module === "object" && module.exports) module.exports = api; else root.ETKern = api;
 })(typeof window !== "undefined" ? window : this);

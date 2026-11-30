@@ -90,3 +90,7 @@
   .et-ldlijst{padding-left:12px}
   .et-modi .ol-btn,.et-modi .ol-btn-ghost{flex-basis:100%}
 }
+
+/* vakken als raster: past ook met veel vakken op een telefoon */
+#vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#vakken>button{width:100%;min-width:0}

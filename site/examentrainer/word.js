@@ -19,16 +19,29 @@
     return laden;
   }
 
-  /* afbeelding ophalen: bytes en afmetingen (op ca. 150 dpi gemaakt → × 0,64 voor de examengrootte) */
+  /* afbeelding ophalen: bytes en afmetingen (op ca. 150 dpi gemaakt → × 0,64 voor de examengrootte).
+     Word kent geen WebP: zo'n afbeelding wordt in de browser omgezet naar PNG. */
+  function naarPng(blob) {
+    return createImageBitmap(blob).then(function (bmp) {
+      var c = document.createElement("canvas"); c.width = bmp.width; c.height = bmp.height;
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0);
+      return new Promise(function (ok) { c.toBlob(ok, "image/png"); }).then(function (png) {
+        return png.arrayBuffer().then(function (buf) { return { data: new Uint8Array(buf), type: "png", w: bmp.width * 0.64, h: bmp.height * 0.64 }; });
+      });
+    });
+  }
   function haalAfbeelding(pad) {
-    return fetch(pad).then(function (r) { if (!r.ok) throw new Error(pad); return r.arrayBuffer(); }).then(function (buf) {
-      var data = new Uint8Array(buf), type = /\.png$/i.test(pad) ? "png" : /\.jpe?g$/i.test(pad) ? "jpg" : /\.gif$/i.test(pad) ? "gif" : null;
-      var w = 300, h = 200;
-      if (type === "png" && data.length > 24) {
-        w = ((data[16] << 24) | (data[17] << 16) | (data[18] << 8) | data[19]) >>> 0;
-        h = ((data[20] << 24) | (data[21] << 16) | (data[22] << 8) | data[23]) >>> 0;
-      }
-      return { data: data, type: type, w: w * 0.64, h: h * 0.64 };
+    return fetch(pad).then(function (r) { if (!r.ok) throw new Error(pad); return r.blob(); }).then(function (blob) {
+      if (/\.webp$/i.test(pad)) return naarPng(blob);
+      return blob.arrayBuffer().then(function (buf) {
+        var data = new Uint8Array(buf), type = /\.png$/i.test(pad) ? "png" : /\.jpe?g$/i.test(pad) ? "jpg" : /\.gif$/i.test(pad) ? "gif" : null;
+        var w = 300, h = 200;
+        if (type === "png" && data.length > 24) {
+          w = ((data[16] << 24) | (data[17] << 16) | (data[18] << 8) | data[19]) >>> 0;
+          h = ((data[20] << 24) | (data[21] << 16) | (data[22] << 8) | data[23]) >>> 0;
+        }
+        return { data: data, type: type, w: w * 0.64, h: h * 0.64 };
+      });
     });
   }
 

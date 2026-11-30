@@ -59,7 +59,9 @@
     }).then(function (idx) {
       S.index = idx;
       if (!idx.vakken || !idx.vakken.length) throw new Error("geen vakken");
-      return kiesVak(idx.vakken[0].id);
+      var vorig = lees("vak", null);
+      var bestaat = idx.vakken.some(function (v) { return v.id === vorig; });
+      return kiesVak(bestaat ? vorig : idx.vakken[0].id);
     }).catch(function () {
       $("laden").textContent = "De examenvragen zijn nog niet geplaatst. Kom later terug.";
     });
@@ -70,7 +72,7 @@
     return fetch("data/" + encodeURIComponent(v.bestand) + "?v=" + encodeURIComponent(S.index.versie || ""))
       .then(function (r) { if (!r.ok) throw new Error("bestand"); return r.json(); })
       .then(function (bank) {
-        S.vak = v; S.bank = K.prepare(bank); S.keuze = leegKeuze();
+        S.vak = v; S.bank = K.prepare(bank); S.keuze = leegKeuze(); open = {}; schrijf("vak", v.id);
         if (bank.algemeneBron) $("algemene-bron").textContent = bank.algemeneBron + ". De vragen en correctievoorschriften zijn ongewijzigd overgenomen.";
         $("laden").hidden = true;
         tekenKiezen(); toon("kiezen");
@@ -106,6 +108,7 @@
     $("teller").textContent = n + (n === 1 ? " vraag past" : " vragen passen") + " bij je keuze";
     $("melding-kiezen").textContent = n && n < S.n ? "Er passen minder vragen dan je wilt. Je krijgt er " + n + "." : "";
     $("knop-oefenen").disabled = $("knop-word").disabled = !n;
+    $("knop-examen").disabled = !K.heleExamens(S.bank, S.vak.id).length;
   }
   function groepById(id) { return S.bank.groepen.filter(function (g) { return g.id === id; })[0]; }
   function groepGekozen(id) {
@@ -201,10 +204,10 @@
   var kmOpen = {};
   function tekenKenmerken() {
     var k = S.keuze, jaren = [];
-    Object.keys(S.bank.examens).forEach(function (e) { var j = S.bank.examens[e].jaar; if (jaren.indexOf(j) < 0) jaren.push(j); });
+    Object.keys(S.bank.examens).forEach(function (e) { var j = S.bank.examens[e].jaar; if (j && jaren.indexOf(j) < 0) jaren.push(j); });
     jaren.sort();
     var tvs = [];
-    Object.keys(S.bank.examens).forEach(function (e) { var t = S.bank.examens[e].tijdvak; if (tvs.indexOf(t) < 0) tvs.push(t); });
+    Object.keys(S.bank.examens).forEach(function (e) { var t = S.bank.examens[e].tijdvak; if (t && tvs.indexOf(t) < 0) tvs.push(t); });
     tvs.sort();
     var rijen = [
       ["soort", "Soort vraag", SOORTEN],
@@ -271,7 +274,7 @@
   /* ---------- Heel examen ---------- */
   function tekenExamens() {
     $("ex-tijd").textContent = S.tijd ? S.tijd + " minuten" : "uit";
-    var ids = Object.keys(S.bank.examens).sort(function (a, b) {
+    var ids = K.heleExamens(S.bank, S.vak.id).sort(function (a, b) {
       var x = S.bank.examens[a], y = S.bank.examens[b];
       return y.jaar - x.jaar || x.tijdvak - y.tijdvak;
     });
