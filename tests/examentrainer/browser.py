@@ -130,6 +130,42 @@ async def main():
             check(not pg._extern, 'niets van een ander domein ' + ' '.join(pg._extern[:3]))
             await pg.context.close()
 
+        # ander vak kiezen: heel examen toont alleen examens van dat niveau, Word werkt ook met WebP
+        idx = json.load(open(os.path.join(DATA, 'index.json')))
+        if len(idx['vakken']) > 1:
+            pg = await nieuwe_pagina(b, url, 1280)
+            for v in idx['vakken'][1:]:
+                await pg.click(f'#vakken button[data-vak="{v["id"]}"]')
+                await pg.wait_for_function(f'document.querySelector(\'#vakken button[data-vak="{v["id"]}"]\').getAttribute("aria-pressed")==="true"')
+                bk = json.load(open(os.path.join(DATA, v['bestand']), encoding='utf-8'))
+                n_met_bron = sum(1 for q in bk['vragen'] if (bk['examens'].get(q['ex']) or {}).get('bron'))
+                teller = await pg.inner_text('#teller')
+                check(str(n_met_bron) in teller, f'{v["id"]}: teller {teller} (vragen met bron: {n_met_bron})')
+                if not await pg.is_disabled('#knop-examen'):
+                    await pg.click('#knop-examen')
+                    ids = [await x.get_attribute('data-ex') for x in await pg.query_selector_all('#ex-lijst button')]
+                    niveau = v['id'].split('-')[-1].upper()
+                    check(ids and all(not bk['examens'][i].get('soort') for i in ids), f'{v["id"]}: heel examen zonder losse verzamelingen ({len(ids)} examens)')
+                    if any(i.split('-')[1] == niveau for i in bk['examens']):
+                        check(all(i.split('-')[1] == niveau for i in ids), f'{v["id"]}: heel examen alleen niveau {niveau}')
+                    await pg.click('#s-examen [data-terug]')
+            # Word met vragen die een (WebP-)afbeelding hebben: die moet als PNG in het Word-bestand staan
+            v0 = idx['vakken'][0]
+            async with pg.expect_download() as d:
+                await pg.evaluate("""async (v) => {
+                  const bank = ETKern.prepare(await (await fetch('data/' + v.bestand)).json());
+                  const met = bank.vragen.filter(q => ETKern.imgNames(q.tekst).length).slice(0, 2);
+                  await ETWord.maak(bank, v, met, 0);
+                }""", v0)
+            z = zipfile.ZipFile(await (await d.value).path())
+            media = [n for n in z.namelist() if n.startswith('word/media/') and not n.endswith('/')]
+            check(media and all(n.endswith('.png') for n in media), f'Word: afbeeldingen als PNG in het bestand ({len(media)})')
+            await pg.reload(); await pg.wait_for_selector('#s-kiezen:not([hidden])')
+            gekozen = await pg.get_attribute('#vakken button[aria-pressed="true"]', 'data-vak')
+            check(gekozen == idx['vakken'][-1]['id'], f'gekozen vak blijft bewaard na herladen ({gekozen})')
+            check(not pg._fouten, 'vakken wisselen: geen fouten ' + '; '.join(pg._fouten[:2]))
+            await pg.context.close()
+
         # tijdslimiet
         pg = await nieuwe_pagina(b, url, 1280)
         await pg.click('#knop-kenmerken')
