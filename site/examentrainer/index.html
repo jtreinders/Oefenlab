@@ -8,6 +8,7 @@
 <meta name="description" content="Oefen met echte centrale-examenvragen per onderwerp of als heel examen. Kijk zelf na met het correctievoorschrift.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="examentrainer.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
 </head>
 <body data-vak="scheikunde">
 <div class="wrap ol-wrap">
@@ -27,9 +28,15 @@
       <h2 id="h-kiezen" class="ol-sr" tabindex="-1">Kies wat je wilt oefenen</h2>
       <div class="ol-card">
         <div>
+          <h3 class="ol-h2" id="lbl-niveau">Niveau</h3>
+          <div class="ol-seg" id="niveaus" role="group" aria-labelledby="lbl-niveau"></div>
+        </div>
+        <div>
           <h3 class="ol-h2" id="lbl-vak">Vak</h3>
           <div class="ol-keuzekaarten" id="vakken" role="group" aria-labelledby="lbl-vak"></div>
+          <p id="vervallen" class="ol-feedback is-hint" role="status" hidden></p>
         </div>
+        <div id="keuze-rest">
         <div>
           <h3 class="ol-h2" id="lbl-onderwerp">Onderwerp</h3>
           <p class="ol-muted et-klein">Niets gekozen = alle onderwerpen.</p>
@@ -52,6 +59,7 @@
           <button type="button" class="ol-btn-ghost" id="knop-examen">Heel examen</button>
         </div>
         <p id="melding-kiezen" class="et-melding" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 

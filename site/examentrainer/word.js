@@ -45,6 +45,114 @@
     });
   }
 
+
+  /* ---------- formules naar Word-vergelijkingen (OMML) ----------
+     KaTeX maakt van de LaTeX eerst MathML; die zetten we hier om naar Office Math (OMML),
+     zodat Word een echte, bewerkbare vergelijking toont. */
+  var NS_M = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+  var NS_W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var GROOT = { "\u222B": 1, "\u222C": 1, "\u222E": 1, "\u2211": 1, "\u220F": 1 };
+  function x(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function mr(t, rechtop) {
+    if (!t) return "";
+    return "<m:r>" + (rechtop ? '<m:rPr><m:sty m:val="p"/></m:rPr>' : "") +
+      '<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t xml:space="preserve">' + x(t) + "</m:t></m:r>";
+  }
+  function kids(el) { return Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 1; }); }
+  function alle(el) { return reeks(kids(el)); }
+  /* Een integraal of som krijgt de uitdrukking erachter als inhoud (m:e), anders toont Word een leeg vakje.
+     Integraal: tot en met "d" + variabele. Som: tot het volgende +, − of =. Altijd hoogstens tot een =, < of >. */
+  var RELATIE = /^[=<>\u2264\u2265\u2248\u2260]$/;
+  function narySoort(el) {
+    if (!el) return null;
+    var basis = el.localName === "mo" ? el : (/^(msub|msup|msubsup|munder|mover|munderover)$/.test(el.localName) ? kids(el)[0] : null);
+    if (!basis || basis.localName !== "mo") return null;
+    var t = tekstVan(basis).trim();
+    return GROOT[t] ? t : null;
+  }
+  function reeks(lijst) {
+    var uit = "";
+    for (var i = 0; i < lijst.length; i++) {
+      var soort = narySoort(lijst[i]);
+      if (!soort) { uit += omml(lijst[i]); continue; }
+      var inhoud = [], j = i + 1, integraal = soort !== "\u2211" && soort !== "\u220F";
+      for (; j < lijst.length; j++) {
+        var c = lijst[j], t = tekstVan(c).trim();
+        if (c.localName === "mo" && RELATIE.test(t)) break;
+        if (!integraal && inhoud.length && c.localName === "mo" && /^[+\u2212-]$/.test(t)) break;
+        inhoud.push(c);
+        if (integraal && c.localName === "mi" && t === "d" && lijst[j + 1]) { inhoud.push(lijst[j + 1]); j += 2; break; }
+      }
+      uit += nary(lijst[i], reeks(inhoud));
+      i = j - 1;
+    }
+    return uit;
+  }
+  function tekstVan(el) { return (el.textContent || "").replace(/\u2061/g, ""); }
+  function omml(el) {
+    var tag = el.localName, k = kids(el);
+    switch (tag) {
+      case "math": case "mrow": case "mstyle": case "mpadded": case "menclose": case "mphantom": return alle(el);
+      case "semantics": return k.length ? omml(k[0]) : "";
+      case "annotation": case "annotation-xml": return "";
+      case "mi": { var t = tekstVan(el); return mr(t, t.length > 1 || el.getAttribute("mathvariant") === "normal"); }
+      case "mn": return mr(tekstVan(el), true);
+      case "mo": return mr(tekstVan(el), true);
+      case "mtext": return mr(tekstVan(el).replace(/\u00a0/g, " "), true);
+      case "ms": return mr('"' + tekstVan(el) + '"', true);
+      case "mspace": { var w = parseFloat(el.getAttribute("width") || "0"); return w > 0.15 ? mr(" ", true) : ""; }
+      case "mfrac": {
+        var geenStreep = el.getAttribute("linethickness") === "0px" || el.getAttribute("linethickness") === "0";
+        return "<m:f>" + (geenStreep ? '<m:fPr><m:type m:val="noBar"/></m:fPr>' : "") +
+          "<m:num>" + omml(k[0]) + "</m:num><m:den>" + omml(k[1]) + "</m:den></m:f>";
+      }
+      case "msup": return "<m:sSup><m:e>" + omml(k[0]) + "</m:e><m:sup>" + omml(k[1]) + "</m:sup></m:sSup>";
+      case "msub": return "<m:sSub><m:e>" + omml(k[0]) + "</m:e><m:sub>" + omml(k[1]) + "</m:sub></m:sSub>";
+      case "msubsup": return (
+        "<m:sSubSup><m:e>" + omml(k[0]) + "</m:e><m:sub>" + omml(k[1]) + "</m:sub><m:sup>" + omml(k[2]) + "</m:sup></m:sSubSup>");
+      case "msqrt": return '<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>' + alle(el) + "</m:e></m:rad>";
+      case "mroot": return "<m:rad><m:deg>" + omml(k[1]) + "</m:deg><m:e>" + omml(k[0]) + "</m:e></m:rad>";
+      case "munderover": return (
+        "<m:limUpp><m:e><m:limLow><m:e>" + omml(k[0]) + "</m:e><m:lim>" + omml(k[1]) + "</m:lim></m:limLow></m:e><m:lim>" + omml(k[2]) + "</m:lim></m:limUpp>");
+      case "munder": return "<m:limLow><m:e>" + omml(k[0]) + "</m:e><m:lim>" + omml(k[1]) + "</m:lim></m:limLow>";
+      case "mover": {
+        var boven = tekstVan(k[1]);
+        if (/^[\u2192\u20D7\u27F6]$/.test(boven)) return '<m:acc><m:accPr><m:chr m:val="\u20D7"/></m:accPr><m:e>' + omml(k[0]) + "</m:e></m:acc>";
+        if (/^[\u00AF\u203E\u0305_]$/.test(boven)) return '<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>' + omml(k[0]) + "</m:e></m:bar>";
+        if (/^[\^\u02C6\u0302~\u02DC\u0303\u02D9\u0307]$/.test(boven)) return '<m:acc><m:accPr><m:chr m:val="' + x(boven) + '"/></m:accPr><m:e>' + omml(k[0]) + "</m:e></m:acc>";
+        return "<m:limUpp><m:e>" + omml(k[0]) + "</m:e><m:lim>" + omml(k[1]) + "</m:lim></m:limUpp>";
+      }
+      case "mtable": return "<m:m>" + k.map(function (rij) {
+        return "<m:mr>" + kids(rij).map(function (cel) { return "<m:e>" + alle(cel) + "</m:e>"; }).join("") + "</m:mr>";
+      }).join("") + "</m:m>";
+      case "mtr": case "mtd": return alle(el);
+      default: return alle(el);
+    }
+  }
+  function groot(el) { return el && el.localName === "mo" && GROOT[tekstVan(el).trim()]; }
+  function nary(el, inhoud) {
+    var k = el.localName === "mo" ? [el] : kids(el), op = k[0], onder = null, boven = null;
+    if (el.localName === "msub" || el.localName === "munder") onder = k[1];
+    if (el.localName === "msup" || el.localName === "mover") boven = k[1];
+    if (el.localName === "msubsup" || el.localName === "munderover") { onder = k[1]; boven = k[2]; }
+    return '<m:nary><m:naryPr><m:chr m:val="' + x(tekstVan(op).trim()) + '"/><m:limLoc m:val="' + (el.localName.indexOf("under") >= 0 ? "undOvr" : "subSup") + '"/>' +
+      (onder ? "" : '<m:subHide m:val="1"/>') + (boven ? "" : '<m:supHide m:val="1"/>') + "</m:naryPr>" +
+      "<m:sub>" + (onder ? omml(onder) : "") + "</m:sub><m:sup>" + (boven ? omml(boven) : "") + "</m:sup><m:e>" + (inhoud || "") + "</m:e></m:nary>";
+  }
+  function texNaarOmml(tex) {
+    var mathml = window.katex.renderToString(tex, { throwOnError: false, strict: false, output: "mathml" });
+    var doc = new DOMParser().parseFromString(mathml, "text/html");
+    var math = doc.querySelector("math");
+    return '<m:oMath xmlns:m="' + NS_M + '" xmlns:w="' + NS_W + '">' + (math ? omml(math) : mr(tex, true)) + "</m:oMath>";
+  }
+  function formuleWord(D, tex) {
+    try {
+      if (window.katex) { var c = D.ImportedXmlComponent.fromXmlString(texNaarOmml(tex)); return (c.root && c.root[0]) || c; }
+    } catch (e) {}
+    return new D.TextRun({ text: tex, font: "Cambria Math", size: 22 });
+  }
+  window.ETFormule = { texNaarOmml: texNaarOmml };
+
   function maak(bank, vak, vragen, minuten) {
     var cache = {};
     var paden = {};
@@ -71,17 +179,33 @@
       return new D.ImageRun({ type: im.type, data: im.data, transformation: { width: Math.round(w), height: Math.round(h) } });
     };
     var runsOf = function (ex, runs, maxW) {
-      return runs.map(function (x) { return x.img ? imgRun(ex, x.img, maxW) : run(x.t, { bold: !!x.b, italics: !!x.i }); });
+      return runs.map(function (x) {
+        if (x.math) return formuleWord(D, x.math);
+        return x.img ? imgRun(ex, x.img, maxW) : run(x.t, { bold: !!x.b, italics: !!x.i });
+      });
     };
     var blokken = function (ex, text, indent) {
       indent = indent || 0;
-      return K.parseBlocks(text).map(function (b) {
+      return K.parseBlocks(text, bank.formules).map(function (b) {
         if (b.kind === "p") return new D.Paragraph({ children: runsOf(ex, b.runs, PAGEW - indent), spacing: { after: 60 }, indent: { left: indent * 15 } });
         var ncol = Math.max.apply(null, b.rows.map(function (r) { return r.length; }));
+        /* vaste breedtes (in twips), anders klapt de tabel in sommige programma's in elkaar.
+           Is de laatste kolom kort (zoals de punten in een correctievoorschrift), dan krijgt die een smalle kolom. */
+        var totaal = Math.round((PAGEW - indent) * 15);
+        var lengte = function (runs) { return runs.reduce(function (n, r) { return n + (r.t ? r.t.length : r.math ? r.math.length : 8); }, 0); };
+        var kortLaatst = ncol > 1 && b.rows.every(function (r) { return lengte(r[ncol - 1] || []) <= 6; });
+        var breedtes = Array.apply(null, { length: ncol }).map(function () { return Math.floor(totaal / ncol); });
+        if (kortLaatst) {
+          breedtes = breedtes.map(function () { return Math.floor((totaal - 900) / (ncol - 1)); });
+          breedtes[ncol - 1] = 900;
+        }
         return new D.Table({
+          width: { size: totaal, type: D.WidthType.DXA },
+          columnWidths: breedtes,
           rows: b.rows.map(function (cells) {
-            return new D.TableRow({ children: Array.apply(null, { length: ncol }).map(function (_, i) {
-              return new D.TableCell({ children: [new D.Paragraph({ children: runsOf(ex, cells[i] || [], (PAGEW - indent) / ncol - 10) })],
+            return new D.TableRow({ children: breedtes.map(function (bw, i) {
+              return new D.TableCell({ children: [new D.Paragraph({ children: runsOf(ex, cells[i] || [], bw / 15 - 12) })],
+                width: { size: bw, type: D.WidthType.DXA },
                 margins: { top: 40, bottom: 40, left: 80, right: 80 } });
             }) });
           }),

@@ -135,12 +135,24 @@ async def main():
         if len(idx['vakken']) > 1:
             pg = await nieuwe_pagina(b, url, 1280)
             for v in idx['vakken'][1:]:
+                await pg.click(f'#niveaus button[data-w="{v["niveau"]}"]')
+                await pg.wait_for_selector(f'#vakken button[data-vak="{v["id"]}"]')
                 await pg.click(f'#vakken button[data-vak="{v["id"]}"]')
                 await pg.wait_for_function(f'document.querySelector(\'#vakken button[data-vak="{v["id"]}"]\').getAttribute("aria-pressed")==="true"')
                 bk = json.load(open(os.path.join(DATA, v['bestand']), encoding='utf-8'))
                 n_met_bron = sum(1 for q in bk['vragen'] if (bk['examens'].get(q['ex']) or {}).get('bron'))
                 teller = await pg.inner_text('#teller')
                 check(str(n_met_bron) in teller, f'{v["id"]}: teller {teller} (vragen met bron: {n_met_bron})')
+                # formules: bij een vak met LaTeX staat de formule als KaTeX in beeld, niet als $…$
+                if any('\\frac' in q['tekst'] + q['cv'] for q in bk['vragen'][:400]):
+                    await pg.click('#knop-oefenen')
+                    await pg.wait_for_selector('#s-oefenen:not([hidden])')
+                    tekst = await pg.inner_text('#vr-tekst')
+                    for _ in range(5):
+                        if await pg.query_selector('#s-oefenen .katex'): break
+                        await pg.click('#knop-volgende'); tekst = await pg.inner_text('#vr-tekst')
+                    check(await pg.query_selector('#s-oefenen .katex') is not None, f'{v["id"]}: formules als KaTeX in beeld')
+                    await pg.click('#knop-stop'); await pg.click('#knop-nogeen')
                 if not await pg.is_disabled('#knop-examen'):
                     await pg.click('#knop-examen')
                     ids = [await x.get_attribute('data-ex') for x in await pg.query_selector_all('#ex-lijst button')]
@@ -161,6 +173,29 @@ async def main():
             media = [n for n in z.namelist() if n.startswith('word/media/') and not n.endswith('/')]
             check(media and all(n.endswith('.png') for n in media), f'Word: afbeeldingen als PNG in het bestand ({len(media)})')
             await pg.reload(); await pg.wait_for_selector('#s-kiezen:not([hidden])')
+            # Word met formules: echte Word-vergelijkingen (m:oMath)
+            vf = [v for v in idx['vakken'] if 'vwo' in v['niveau']]
+            if vf:
+                async with pg.expect_download() as d:
+                    await pg.evaluate("""async (v) => {
+                      const bank = ETKern.prepare(await (await fetch('data/' + v.bestand)).json());
+                      const met = bank.vragen.filter(q => /\\frac|\\sqrt|\^\{/.test(q.tekst + q.cv)).slice(0, 4);
+                      await ETWord.maak(bank, v, met, 0);
+                    }""", vf[-1])
+                xml = zipfile.ZipFile(await (await d.value).path()).read('word/document.xml').decode('utf-8')
+                check(xml.count('<m:oMath') >= 4 and '<m:f>' in xml, f'Word: formules als Word-vergelijkingen ({xml.count("<m:oMath")})')
+            # NaSk2 op KB: melding dat het vak niet meer bestaat
+            if any(v['niveau'] == 'KB' for v in idx['vakken']):
+                await pg.click('#niveaus button[data-w="KB"]')
+                await pg.wait_for_selector('#vakken button.is-vervallen')
+                await pg.click('#vakken button.is-vervallen')
+                melding = await pg.inner_text('#vervallen')
+                check('bestaat niet meer' in melding and await pg.is_hidden('#keuze-rest'), 'NaSk2 op KB: melding dat het vak niet meer bestaat')
+                await pg.click('#vakken button[data-vak]')
+                check(await pg.is_hidden('#vervallen') and not await pg.is_hidden('#keuze-rest'), 'na een ander vak verdwijnt de melding')
+                await pg.click(f'#niveaus button[data-w="{idx["vakken"][-1]["niveau"]}"]')
+                await pg.click(f'#vakken button[data-vak="{idx["vakken"][-1]["id"]}"]')
+                await pg.wait_for_timeout(500)
             gekozen = await pg.get_attribute('#vakken button[aria-pressed="true"]', 'data-vak')
             check(gekozen == idx['vakken'][-1]['id'], f'gekozen vak blijft bewaard na herladen ({gekozen})')
             check(not pg._fouten, 'vakken wisselen: geen fouten ' + '; '.join(pg._fouten[:2]))

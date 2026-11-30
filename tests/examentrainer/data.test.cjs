@@ -11,6 +11,7 @@ const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
 const K = require('../../site/examentrainer/kern.js');
+const katex = require('../../site/examentrainer/lib/katex/katex.min.js');
 
 const MAPPEN = [path.join(__dirname, 'proefdata'), path.join(__dirname, '../../site/examentrainer/data')];
 const VELDEN = new Set(['id', 'ex', 'nr', 'ctx', 'ld', 'tekst', 'cv', 'p', 'soort', 'vorm', 'medium', 'niv', 'vg']);
@@ -91,6 +92,19 @@ for (const map of MAPPEN) {
           vorige = k;
         });
       }
+    });
+
+    test(`${naam}/${v.bestand}: alle formules zijn geldige LaTeX (KaTeX)`, () => {
+      const fout = [];
+      const doe = (id, t) => K.parseBlocks(t, bank.formules).forEach((bl) =>
+        (bl.kind === 'p' ? [bl.runs] : bl.rows.flat()).forEach((runs) => runs.forEach((r) => {
+          if (!r.math) return;
+          try { katex.renderToString(r.math, { throwOnError: true, strict: false }); } catch (e) { fout.push(`${id}: ${r.math.slice(0, 60)}`); }
+        })));
+      bank.vragen.forEach((q) => { doe(q.id, q.tekst); doe(q.id, q.cv); });
+      Object.entries(bank.contexten).forEach(([k, c]) => doe(k, c.tekst));
+      assert.deepEqual(fout.slice(0, 20), []);
+      if (/economie/.test(v.id)) assert.equal(bank.formules, false, 'bij economie is $ de dollar, geen formule');
     });
 
     test(`${naam}/${v.bestand}: filters op kenmerken`, () => {
