@@ -1,0 +1,110 @@
+/* Examentrainer – alleen wat gedeeld/oefenlab.css niet heeft */
+.ol-wrap{max-width:820px}
+.et-logo{font-family:"Kalam",var(--ol-font);font-weight:700}
+.et-sub{font-size:1.6rem}
+.et-klein{font-size:.9rem}
+#app{display:grid;gap:16px}
+.et-scherm{display:grid;gap:14px}
+.et-kop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.et-kop{flex-wrap:nowrap}
+.et-kop .ol-h2{flex:1 1 0;min-width:0}
+.ol-card h3.ol-h2{margin-bottom:6px}
+
+/* knoppen die een scherm openen (rij met pijl) */
+.et-rijknop{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;
+  border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.et-rijknop:hover{border-color:var(--vak)}
+.et-rechts{font-weight:400;color:var(--ol-soft);white-space:nowrap}
+.et-rechts::after{content:" ›";font-weight:700}
+.et-onderwerpen>button{text-align:left}
+.et-onderwerpen b{margin-right:4px}
+
+.et-teller{margin:0;font-weight:700}
+.et-melding{margin:0}
+.et-melding:empty{display:none}
+.et-modi .ol-btn,.et-modi .ol-btn-ghost{flex:1 1 180px}
+.et-onder{justify-content:flex-end}
+
+/* leerdoelen */
+.et-boom{display:grid;gap:8px}
+.et-groep{border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.et-groepkop{display:flex;align-items:center;gap:6px;padding:4px 8px}
+.et-groepkop .ol-check{flex:1 1 auto;font-weight:700}
+.et-groepkop .et-open{min-height:44px;min-width:44px;border:0;background:none;font:inherit;font-weight:700;color:var(--ol-ink);cursor:pointer;border-radius:8px}
+.et-groepkop .et-open[aria-expanded="true"] .et-pijl{display:inline-block;transform:rotate(90deg)}
+.et-ldlijst{display:grid;gap:2px;padding:0 10px 10px 40px}
+.et-ldlijst .ol-check{align-items:flex-start;min-height:40px;max-width:68ch}
+.et-ldlijst .ol-check input{margin-top:2px;flex:none}
+.et-aantal{color:var(--ol-soft);font-weight:400;font-size:.9rem;white-space:nowrap}
+
+/* meer kenmerken */
+.et-km{display:grid;gap:6px}
+.et-km details{border:1px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.et-km summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:6px 12px;cursor:pointer;font-weight:700;list-style:none}
+.et-km summary::-webkit-details-marker{display:none}
+.et-km summary .et-rechts{font-weight:400}
+.et-km details[open] summary .et-rechts::after{content:" ⌄"}
+.et-km .ol-seg,.et-km .et-jaren{padding:4px 12px 12px}
+.et-jaren{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.et-jaren select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;color:var(--ol-ink)}
+.et-tijd{border-top:1px solid var(--ol-line);padding-top:12px}
+
+/* examenlijst */
+.et-exlijst{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.et-exlijst button{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;text-align:left}
+.et-exlijst .et-aantal{font-weight:400}
+
+/* oefenen */
+.et-oefenkop{justify-content:space-between}
+.et-vrteller{font-weight:700;flex:1 1 auto}
+.et-klok{font:700 1.1rem var(--ol-mono);padding:4px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.et-klok.is-om{border-color:var(--ol-hint);color:var(--ol-hint)}
+.et-balk{height:8px;border-radius:4px;background:var(--ol-line);overflow:hidden}
+.et-balk i{display:block;height:100%;width:0;background:var(--vak)}
+.et-ctx{background:var(--ol-surface);border:1px solid var(--ol-line);border-left:5px solid var(--vak);border-radius:8px;padding:0 14px}
+.et-ctx summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-weight:700;cursor:pointer}
+.et-ctx[open]{padding-bottom:12px}
+.et-tekst{max-width:68ch;overflow-wrap:anywhere}
+.et-tekst p{margin:0 0 .6em}
+.et-tekst p:last-child{margin-bottom:0}
+.et-img{display:block;max-width:100%;height:auto;margin:6px 0;background:#fff}
+.et-tabel{overflow-x:auto;margin:6px 0}
+.et-tabel table{border-collapse:collapse}
+.et-tabel td{border:1px solid var(--ol-line);padding:4px 8px;vertical-align:top}
+.et-antwoord{width:100%;min-height:88px;font:inherit;padding:8px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);resize:vertical}
+.et-cv{border-left:5px solid var(--vak);background:var(--vak-soft);border-radius:8px;padding:12px 14px;display:grid;gap:10px}
+.et-vraag>.ol-btn-ghost{align-self:flex-start}
+.et-bronregel{margin:0;font-size:.85rem;color:var(--ol-soft)}
+#knop-later[aria-pressed="true"]{background:var(--ol-hint-bg);border-color:var(--ol-hint)}
+
+/* einde en voortgang */
+.et-staven{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.et-staaf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.et-staaf span:last-child{font-variant-numeric:tabular-nums;font-weight:700}
+.et-staaf i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--ol-line);overflow:hidden}
+.et-staaf i b{display:block;height:100%;background:var(--vak)}
+.et-voet{border-top:1px solid var(--ol-line);padding-top:8px}
+.et-voet p{margin:0;max-width:68ch}
+
+@media (max-width:480px){
+  .et-ldlijst{padding-left:12px}
+  .et-modi .ol-btn,.et-modi .ol-btn-ghost{flex-basis:100%}
+}
+
+/* vakken als raster: past ook met veel vakken op een telefoon */
+#vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#vakken>button{width:100%;min-width:0}
+
+/* niveau en vervallen vak */
+#keuze-rest{display:flex;flex-direction:column;gap:inherit}
+#keuze-rest[hidden]{display:none}
+#vervallen{margin-top:10px}
+#vakken>button.is-vervallen{border-style:dashed;color:var(--ol-soft)}
+/* formules */
+.et-tekst .katex{font-size:1.05em}
+.et-tekst .katex-display{margin:.4em 0}
+.et-formule{font-family:var(--ol-mono)}
+
+/* niveaus als vinkjes */
+.et-niveaus{display:flex;flex-wrap:wrap;gap:6px 18px}
+.et-niveaus .ol-check{min-height:44px}
