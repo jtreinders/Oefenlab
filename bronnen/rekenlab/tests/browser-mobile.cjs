@@ -1,9 +1,11 @@
 // Echte UI/worker op een host die .mjs net als de productieserver verkeerd levert.
+require('./browser-test-temp.cjs')();
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
+const prepare4v=require('../integratie4v/browser.cjs');
 const root=path.resolve(__dirname,'../../..'),base='http://127.0.0.1:8099';
 let server,browser,matrices;
 const followups=[];
@@ -27,16 +29,10 @@ async function runMatrices(){
  return failures;
 }
 
-async function runFollowup(engine,answerStates){
- // Beide vervolgproeven delen een plaats per engine. Een fout in een proef
- // laat de andere doorlopen en wordt meegenomen in de eindcontrole.
- const errors=[];
- if(answerStates){
-  const port=engine==='chromium'?8116:8117;
-  await require('./browser-answer-states.cjs')({engine,port}).catch(error=>errors.push(error));
- }
- await require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede'}).catch(error=>errors.push(error));
- return errors;
+function runArithmetic(engine){
+ console.log(`START 4L basis-tweede: ${engine}`);
+ return require('./browser-arithmetic.cjs')({base,engines:[engine],part:'basis-tweede'})
+  .then(()=>[],error=>[error]);
 }
 
 async function main(){
@@ -63,14 +59,21 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
  server=spawn(process.env.PYTHON||'python3',['-c',python],{stdio:'inherit'});
  const deadline=Date.now()+10000;
  while(true){try{if((await fetch(base)).ok)break;}catch{}if(Date.now()>deadline)throw Error('Testserver start niet');await new Promise(r=>setTimeout(r,100));}
- matrices=runMatrices();
  for(const engine of [chromium,webkit]){
   const name=engine.name();
   if(process.env.REKENLAB_ENGINE&&process.env.REKENLAB_ENGINE!==name){
-   followups.push(runFollowup(name,false));
+   followups.push(runArithmetic(name));
    continue;
   }
   browser=await engine.launch(engine===chromium&&process.env.REKENLAB_BROWSER?{executablePath:process.env.REKENLAB_BROWSER}:{});
+  const browserSetup={browser,base,engine:name};
+  // Rond 4V inclusief herladen af voordat de vier 4L-contexten starten.
+  // Laat 4L de overige mobiele proeven vergezellen om een lange uitloop te voorkomen.
+  const test4v=await prepare4v(browserSetup);
+  await test4v();
+  matrices??=runMatrices();
+  const arithmetic=runArithmetic(name);
+  followups.push(arithmetic);
   // De oorspronkelijke entry faalt aantoonbaar met dezelfde MIME-fout als live.
   for(const width of [390,1280]){
    const ctx=await browser.newContext({viewport:{width,height:844}}),pg=await ctx.newPage();
@@ -140,12 +143,15 @@ http.server.ThreadingHTTPServer(('127.0.0.1',8099),functools.partial(Host,direct
    await ctx.addInitScript(corrupt=>{if(corrupt)localStorage.setItem('rekenlab_v1','{kapot');else Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd');}});},corrupt);
    const pg=await ctx.newPage();await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#start').tap();await pg.locator('#prompt').waitFor();await pg.locator('#abort').tap();await pg.locator('#result').waitFor();await ctx.close();
   }
-  await require('./browser-foundation.cjs')({browser,base,engine:engine.name()});
-  await require('./browser-fractions.cjs')({browser,base,engine:engine.name()});
-  await require('./browser-4o.cjs')({browser,base,engine:engine.name()});
+  await require('./browser-foundation.cjs')(browserSetup);
+  await require('./browser-fractions.cjs')(browserSetup);
+  await require('./browser-4o.cjs')(browserSetup);
   await browser.close();browser=null;
-  followups.push(runFollowup(name,true));
+  const port=name==='chromium'?8116:8117;
+  followups.push(arithmetic.then(()=>require('./browser-answer-states.cjs')({engine:name,port}))
+   .then(()=>[],error=>[error]));
  }
+ matrices??=runMatrices();
  const errors=(await Promise.all([matrices,...followups])).flat();
  if(errors.length)throw new AggregateError(errors,'Mobiele keten mislukt');
  console.log('PASS mobiele keten: antwoordtoestanden en volledige 4C/4D-matrices');

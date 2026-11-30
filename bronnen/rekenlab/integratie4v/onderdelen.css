@@ -1,0 +1,14 @@
+.round4v table { table-layout: fixed; width: 100%; margin-block: .8rem; }
+.round4v caption { font-weight: 700; }
+.round4v th, .round4v td { overflow-wrap: anywhere; padding: .4rem .25rem; }
+.round4v svg { display: block; width: min(100%, 28rem); height: auto; }
+.round4v :is(.rechthoek, .groepjes) { display: grid; gap: .35rem; width: fit-content; max-width: 100%; }
+.round4v .groepje { display: grid; grid-template-columns: repeat(var(--kolommen), min(5vw, 1.2rem)); gap: .15rem; }
+.round4v .groepjes .groepje { border: 1px solid var(--ol-line); border-radius: .4rem; padding: .3rem; }
+.round4v .groepje span { aspect-ratio: 1; background: var(--vak-soft); border: 1px solid var(--vak); }
+.round4v .groepjes span { border-radius: 50%; }
+.round4v .as4v { stroke: #233763; stroke-width: 2; }
+.round4v .rooster4v { stroke: #9baeca; stroke-width: 1; }
+.round4v .plaats { fill: #1d4fd8; }
+.round4v text { fill: #172747; font: 13px var(--ol-font); text-anchor: middle; }
+.round4v .driehoek { fill: #e3ecff; stroke: #244584; stroke-width: 2; }

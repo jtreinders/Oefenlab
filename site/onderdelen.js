@@ -51,6 +51,7 @@ window.VAKKEN = [
     { id: "geluid",        naam: "Geluid en golven", icoon: "grafiek" },
     { id: "straling",      naam: "Straling",      icoon: "straling" },
     { id: "materie",       naam: "Gassen en materialen", icoon: "deeltjes" },
+    { id: "quantum",       naam: "Quantum en atomen", icoon: "deeltjes" },
     { id: "gravitatie",    naam: "Gravitatie en banen", icoon: "ster" },
     { id: "heelal",        naam: "Heelal",        icoon: "ster" }
   ]},
@@ -91,6 +92,9 @@ window.VAKKEN = [
   ]},
   { id: "proefjes", naam: "Proefjes", kleur: "#16233b", onderwerpen: [
     { id: "proefjes", naam: "Alle vakken", icoon: "kolf" }
+  ]},
+  { id: "examentrainer", naam: "Examentrainer", kleur: "#16233b", onderwerpen: [
+    { id: "examens", naam: "Centrale examens", icoon: "ster" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -136,7 +140,7 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
-    vak: "natuurkunde", onderwerp: "materie",
+    vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",
     tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
@@ -949,6 +953,17 @@ window.ONDERDELEN = [
     tekst: "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
     plaatje: "img/presentatielab.jpg",
     bestand: "presentatielab/index.html"
+  },
+
+  /* ================= Examentrainer (centrale examens) ================= */
+  {
+    vak: "examentrainer", onderwerp: "examens",
+    titel: "Examentrainer",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefentoets",
+    tekst: "Oefen met echte examenvragen per onderwerp of maak een heel examen. Je kijkt zelf na met het correctievoorschrift.",
+    plaatje: "img/examentrainer.jpg",
+    bestand: "examentrainer/index.html"
   },
 
   /* ================= Proefjes (alle vakken) ================= */

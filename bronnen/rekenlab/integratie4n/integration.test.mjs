@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
-import {skills,coveragePolicies,defaults,v211Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,v219CoveragePolicies,v219SkillDefinitions,defaults,v211Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {coverageSatisfied} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
@@ -24,12 +24,12 @@ const restore=snapshot=>{
 test('4N bewaart 74 definities, policies en de gerichte historische beoordelingen en sessies',()=>{
  const baseline=read('./registry-2110.json');
  const [fixture]=read('./v211-baseline.json').fixtures;
- assert.equal(generatorVersion,'2.19.0');
- assert.equal(Object.keys(skills).length,109);
+ assert.equal(generatorVersion,'2.20.0');
+ assert.equal(Object.keys(skills).length,115);
  assert.deepEqual(v211Variants,fixture.cohort);
  for(const [id,skill] of Object.entries(baseline.skills)){
-  assert.deepEqual(skills[id],skill);
-  assert.deepEqual(coveragePolicies[id],baseline.coveragePolicies[id]);
+  assert.deepEqual(v219SkillDefinitions[id],skill);
+  assert.deepEqual(v219CoveragePolicies[id],baseline.coveragePolicies[id]);
  }
  for(const id of ids)assert.throws(()=>generate({skillId:id,generatorVersion:fixture.version}));
  for(const item of fixture.notationCases){

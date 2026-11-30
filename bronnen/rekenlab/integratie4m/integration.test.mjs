@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {generate,publicQuestion,generatorVersion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
-import {skills,coveragePolicies,defaults,v210Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills,v219CoveragePolicies,v219SkillDefinitions,defaults,v210Variants,v211Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
@@ -13,11 +13,11 @@ import {foundationIds} from './runtime.mjs';
 
 test('4M: registry, policies en oude cohortgrenzen',()=>{
   const historical=JSON.parse(readFileSync(new URL('./registry-2100.json',import.meta.url)));
-  assert.equal(generatorVersion,'2.19.0');
-  assert.equal(Object.keys(skills).length,109);
+  assert.equal(generatorVersion,'2.20.0');
+  assert.equal(Object.keys(skills).length,115);
   assert.deepEqual(v210Variants,Object.fromEntries(Object.values(historical.skills).map(s=>[s.id,s.variants])));
-  for(const [id,skill] of Object.entries(historical.skills))assert.deepEqual(skills[id],skill);
-  for(const [id,policy] of Object.entries(historical.coveragePolicies))assert.deepEqual(coveragePolicies[id],policy);
+  for(const [id,skill] of Object.entries(historical.skills))assert.deepEqual(v219SkillDefinitions[id],skill);
+  for(const [id,policy] of Object.entries(historical.coveragePolicies))assert.deepEqual(v219CoveragePolicies[id],policy);
   for(const id of foundationIds){
     assert.deepEqual(skills[id].prerequisites,[]);
     for(const version of ['1.0.0',...Array.from({length:11},(_,i)=>`2.${i}.0`)]){
@@ -28,7 +28,7 @@ test('4M: registry, policies en oude cohortgrenzen',()=>{
 
 for(const id of foundationIds)test(`4M ${id}: zichtbaar orakel, gelijkwaardigheid en verplichte velden in alle vormen`,()=>{
   const positions=new Set();
-  for(let tier=1;tier<=5;tier++)for(const variant of skills[id].variants)for(let seed=0;seed<32;seed++){
+  for(let tier=1;tier<=5;tier++)for(const variant of v211Variants[id])for(let seed=0;seed<32;seed++){
     const q=generate({skillId:id,tier,variant,seed}),p=publicQuestion(q),raw=answer(p);
     assert.deepEqual(generate(p),q);
     for(const key of ['answer','patterns','features','hint'])assert.equal(key in p,false);

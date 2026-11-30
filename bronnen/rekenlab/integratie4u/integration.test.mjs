@@ -3,19 +3,18 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
 import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
-import {generate, generatorVersion, publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
+import {generate, publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
-import {defaults, skills, v218Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {defaults, skills, v218Variants, v219Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {validateResult} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {verifyBaseline} from '../historie/baseline.mjs';
 import {round4uIds, round4uPolicies} from './runtime.mjs';
 import {oplossing} from './orakel.mjs';
 
 test('4U voegt zeven vrijgegeven vaardigheden toe aan 2.18.0', () => {
-  assert.equal(generatorVersion, '2.19.0');
   assert.equal(Object.keys(v218Variants).length, 102);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v218Variants, id)).sort(), [...round4uIds].sort());
+  assert.deepEqual(Object.keys(v219Variants).filter(id => !Object.hasOwn(v218Variants, id)).sort(), [...round4uIds].sort());
   assert.ok(!Object.hasOwn(skills, 'rk.m.001'));
   for (const id of round4uIds) {
     assert.throws(() => generate({skillId: id, generatorVersion: '2.18.0'}));
