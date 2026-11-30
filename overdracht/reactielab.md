@@ -14,7 +14,7 @@ Oefenapp scheikunde: reactievergelijkingen **kloppend maken**. Leerlingen pakken
 
 ## Versie
 Versie 4, 12 oktober 2026. (v1 en v2 werkblad: 11 okt; v3 2D-animatie hersteld: 11 okt.)
-Er is geen build meer: het html-bestand ís de bron. Let op: Massalab bevat een **kopie** van de kern van deze app (stoffen, molecuultekeningen, reactiebank, 2D-weergave). Wijzig je die kern, doe het dan in beide apps.
+Er is geen build. Het html-bestand bevat de oefenlogica en weergave. Elementnamen, stofnamen en reactievergelijkingen komen uit de gedeelde chemiebron. Zie [Overdracht Chemisch Rekenlab](chemisch-rekenlab.md).
 
 ## Opbouw
 - Tabbladen **Oefenen · Vrij proberen · Uitleg**. Weergave rechts in **2D (standaard, werkt offline)** of **3D** (three.js, pas geladen bij kiezen); keuze wordt onthouden.

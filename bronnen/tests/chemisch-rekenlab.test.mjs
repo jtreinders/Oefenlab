@@ -1,6 +1,13 @@
 // Tests voor de kern van het Chemisch Rekenlab. Draai: node --test bronnen/tests/chemisch-rekenlab.test.mjs
 import test from 'node:test';import assert from 'node:assert/strict';
+import {AM,REACTIE,lesReactiebank,vergelijkingAscii} from '../../site/gedeeld/chemiegegevens.js';
 const K=await import('../../site/scheikunde/chemisch-rekenlab/kern.js');
+
+function generator(seed){
+  return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+}
+const rnd=generator(617);
+const maakVraag=(level,sup)=>K.maakVraag(level,sup,rnd);
 
 test('alle reacties zijn kloppend en alle stoffen hebben een naam',()=>{
   for(const rx of K.REACTIES){assert.ok(K.kloptReactie(rx),rx.id);
@@ -24,14 +31,14 @@ test('getallen lezen: komma, punt, eenheid erachter',()=>{
 });
 test('elke gegenereerde vraag is geldig (alle onderdelen en hulpstanden, 300 keer)',()=>{
   for(const L of K.LEVELS)for(const sup of K.SUPPORT)for(let i=0;i<300;i++){
-    const q=K.maakVraag(L.id,sup);
+    const q=maakVraag(L.id,sup);
     assert.ok(q.ask&&(q.big||q.zin)&&q.stappen.length,`L${L.id}`);
     assert.equal(q.stappen.filter(s=>s.kern).length,1,`L${L.id} ${sup}: precies één eindvraag`);
     for(const s of q.stappen){
       if(s.type==='keuze'){assert.ok(s.opties.length>=2);assert.equal(new Set(s.opties).size,s.opties.length,`dubbele optie in ${s.id}`);
         assert.ok(s.goed>=0&&s.goed<s.opties.length,`${s.id}: goed ontbreekt`);}
       else for(const v of s.velden){assert.ok(Number.isFinite(v.goed)&&v.goed>0);
-        assert.ok(K.controleerVeld(v,K.toon(v.goed).replace('.',',')).ok,`${s.id}: afgerond antwoord ${K.toon(v.goed)} wordt afgekeurd`);}}
+        assert.ok(K.controleerVeld(v,(s.id==='herhaal'?K.nl(v.goed,3):K.toon(v.goed))).ok,`${s.id}: afgerond antwoord ${K.toon(v.goed)} wordt afgekeurd`);}}
     if(L.id===3){assert.ok(q.stappen[0].vraagbalk,'stap 1 is altijd: wat moet je uitrekenen');
       const o=q.o;assert.notEqual(o.a,o.b);
       // het afgeronde antwoord moet goed gerekend worden, ook met afgeronde tussenwaarden
@@ -54,14 +61,16 @@ test('foutdiagnose herkent de typische denkfouten',()=>{
   assert.equal(K.diagnose(o2,123).soort,'reken');
 });
 test('afronden: rekenen met 2 decimalen in Binas wordt niet afgekeurd',()=>{
-  const q=K.maakVraag(1,'full');const v={goed:K.molmassa('Fe2O3'),tol:K.tolM(K.molmassa('Fe2O3'))};
+  const v=K.maakVraag(1,'none',()=>10.5/20).stappen[0].velden[0];
+  assert.equal(v.label,'formulemassa Fe₂O₃');
   assert.ok(K.controleerVeld(v,'159,7').ok,'Fe₂O₃ met Fe = 55,85');assert.ok(!K.controleerVeld(v,'143,6').ok,'zonder index blijft fout');
   const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
   assert.equal(K.diagnose(o,19.9*1.025).soort,'afronding');
 });
 test('atoommassa\'s gelijk aan Binas vmbo-KGT tabel 33',()=>{
   const binas={H:1.0,C:12.0,N:14.0,O:16.0,F:19.0,Na:23.0,Mg:24.3,Al:27.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4,Br:79.9,Ag:107.9,Hg:200.6};
-  assert.deepEqual(K.AM,binas);
+  assert.equal(K.AM,AM);
+  for(const [symbool,massa] of Object.entries(binas))assert.equal(K.AM[symbool],massa,symbool);
 });
 test('verhoudingstabel van JT: verhouding → 1 → echte massa, per fase',()=>{
   const rx=K.REACTIES.find(r=>r.id==='mg-o2'),o={rx,a:'Mg',b:'MgO',m:12,eenheid:'g'};
@@ -77,27 +86,41 @@ test('verhoudingstabel van JT: verhouding → 1 → echte massa, per fase',()=>{
     if(f<9)assert.ok(!t.p.includes('19,9'),`fase ${f} verklapt het antwoord`);}
 });
 test('elke stap van een vraag heeft een fase voor de tabel',()=>{
-  for(const sup of K.SUPPORT)for(const s of K.maakVraag(3,sup).stappen)assert.ok(s.id in K.FASE_NA,s.id);
+  for(const sup of K.SUPPORT)for(const s of maakVraag(3,sup).stappen)assert.ok(s.id in K.FASE_NA,s.id);
 });
-test('alle reacties uit het onderdeel Reactievergelijkingen staan erin, zonder dubbele',()=>{
-  const fs=globalThis.process.getBuiltinModule('fs');
-  const s=fs.readFileSync(new URL('../../site/scheikunde/reactielab.html',import.meta.url),'utf8');
-  const i=s.indexOf('const BANK='),chunk=s.slice(i,s.indexOf('};',i));
-  const rl=[...chunk.matchAll(/\['([^']+->[^']+)'/g)].map(m=>m[1].replace(/\s/g,''));
-  const kant=a=>a.map(([n,f])=>(n>1?n:'')+f).join('+');
-  const hier=K.REACTIES.map(r=>kant(r.L)+'->'+kant(r.R));
-  for(const r of rl)assert.ok(hier.includes(r),'ontbreekt: '+r);
-  assert.equal(new Set(hier).size,hier.length,'dubbele reactie');assert.equal(new Set(K.REACTIES.map(r=>r.id)).size,K.REACTIES.length,'dubbel id');
+test('gedeelde reactiebank behoudt formules, niveau-indeling, minimale coëfficiënten en werkbladnummering',()=>{
+  const bank=lesReactiebank(),used=new Set();
+  for(const [groep,regels] of Object.entries(bank)){
+    assert.equal(regels.length,{e:19,m:14,h:13,w1:40,w2:20}[groep],groep);
+    regels.forEach(([eq,,nummer,id],i)=>{
+      const sides=eq.split(' -> ').map(tekst=>tekst.split(' + ').map(stof=>{
+        const [,n,f]=/^(?:(\d+) )?(\S+)(?: \((s|l|g|aq)\))?$/.exec(stof);
+        assert.ok(K.STOF[f],f);
+        return [n?Number(n):1,f];
+      }));
+      assert.ok(K.kloptReactie({L:sides[0],R:sides[1]}),eq);
+      const coefs=sides.flat().map(([n])=>n);
+      const gcd=(x,y)=>y?gcd(y,x%y):x;
+      assert.equal(coefs.reduce(gcd),1,eq);
+      if(groep.startsWith('w'))assert.equal(nummer,i+1);
+      else{
+        assert.equal(vergelijkingAscii(REACTIE[id]),eq);
+        assert.ok(!used.has(id),id);used.add(id);
+      }
+    });
+  }
+  assert.equal(new Set(K.REACTIES.map(r=>r.id)).size,K.REACTIES.length);
+  assert.equal(bank.w2[15][0],'2 H2 (g) + O2 (g) -> 2 H2O (l)');
   for(const r of K.REACTIES)assert.ok(r.groep in K.GROEP,r.id);
 });
 test('Met hulp: alleen eenvoudige reacties en reacties met meer getallen',()=>{
-  for(let i=0;i<200;i++)assert.notEqual(K.maakVraag(3,'full').o.rx.groep,'h');
+  for(let i=0;i<200;i++)assert.notEqual(maakVraag(3,'full').o.rx.groep,'h');
 });
 test('de vraag in gewone taal (voorbeeld van JT)',()=>{
   const rx=K.REACTIES.find(r=>r.id==='c-o2');
   assert.equal(K.vraagZin({rx,a:'C',b:'O2',m:12,eenheid:'g'}),'Hoeveel gram zuurstof is er nodig voor de verbranding van 12 gram koolstof?');
   assert.equal(K.vraagZin({rx,a:'C',b:'CO2',m:12.5,eenheid:'g'}),'Hoeveel gram koolstofdioxide ontstaat er bij de verbranding van 12,5 gram koolstof?');
-  for(let i=0;i<300;i++){const o=K.maakRekenopgave();const z=K.vraagZin(o);assert.ok(z.endsWith('?')&&!z.includes('undefined'),z);
+  for(let i=0;i<300;i++){const o=K.maakRekenopgave(rnd);const z=K.vraagZin(o);assert.ok(z.endsWith('?')&&!z.includes('undefined'),z);
     assert.ok(!z.includes(K.toon(o.want)),'vraag verklapt antwoord: '+z);
     for(const f of K.fasenEen(o))assert.equal(f.model.vraag,z,'de vraag blijft bij elke stap staan');}
 });
@@ -119,7 +142,7 @@ test('overmaat: rekenvoorbeeld 12 g Mg + 6 g O₂',()=>{
 });
 test('overmaat: 300 vragen per hulpstand zijn geldig en duidelijk',()=>{
   for(const sup of K.SUPPORT)for(let i=0;i<300;i++){
-    const q=K.maakVraag(4,sup),om=q.om;
+    const q=maakVraag(4,sup),om=q.om;
     assert.ok(Math.abs(om.my/om.nodigY-1)>0.15,'te dicht bij precies genoeg');
     assert.ok(om.want>0,'antwoord moet positief zijn');
     assert.equal(q.stappen.filter(s=>s.kern).length,1);
@@ -140,18 +163,35 @@ test('percentages: drie soorten vragen, via 1, en de foutdiagnose',()=>{
   const tot=K.procentInfo({soort:'massa',ctx,type:'totaal',M:500,p:8,m:40});assert.equal(tot.want,500);
   assert.equal(K.diagnoseProcent(tot,3.2).soort,'omgekeerd');
   assert.equal(K.procentTekst(K.procentInfo({soort:'massa',ctx:{stof:'ijzer',mengsel:'ijzererts'},type:'deel',M:100,p:50,m:50})).zin,'IJzererts bevat 50 massa% ijzer.');
-  for(const sup of K.SUPPORT)for(const lv of [5,6])for(let i=0;i<200;i++){const q=K.maakVraag(lv,sup);
+  for(const sup of K.SUPPORT)for(const lv of [5,6])for(let i=0;i<200;i++){const q=maakVraag(lv,sup);
     assert.equal(K.diagnoseProcent(q.pr,+K.toon(q.pr.want).replace(',','.')).soort,'goed');
     for(const s of q.stappen)assert.ok(Number.isInteger(s.fase)&&s.fase<q.fasen.length,s.id);
     assert.ok(!(q.zin+q.big).includes(K.toon(q.pr.want)),'verklapt: '+q.big);}
 });
 test('welke aanpak: één overbodig gegeven, juiste aanpak, goed antwoord niet steeds bovenaan',()=>{
   const eerste={};
-  for(let i=0;i<300;i++){const q=K.maakVraag(7);
+  for(let i=0;i<300;i++){const q=maakVraag(7);
     const m=q.stappen.find(s=>s.id==='methode');assert.equal(m.opties[m.goed],K.AANPAK[q.soort]);
     const o=q.stappen.find(s=>s.id==='overbodig');assert.ok(q.vraagTekst.includes(o.opties[o.goed]),'overbodig gegeven staat in de tekst');
     eerste[m.goed]=(eerste[m.goed]||0)+1;}
   assert.ok(Object.keys(eerste).length>=4,'het goede antwoord staat op verschillende plekken');
-  const soorten=new Set(Array.from({length:200},()=>K.maakVraag(8).level));for(const l of [3,4,5,6])assert.ok(soorten.has(l),'mix bevat '+l);
+  const soorten=new Set(Array.from({length:200},()=>maakVraag(8).level));for(const l of [1,2,3,4,5,6])assert.ok(soorten.has(l),'mix bevat '+l);
   assert.deepEqual([...K.LEERPAD].sort(),K.LEVELS.map(l=>l.id).sort(),'leerpad bevat alle onderdelen');
+});
+
+test('getalcontrole weigert verkeerde eenheden en samengestelde invoer; kleine antwoorden blijven onderscheidend',()=>{
+  const veld={goed:0.08,tol:K.tolVoor(0.08),eenheid:'%'};
+  assert.equal(K.controleerVeld(veld,'0,080 %').ok,true);
+  assert.equal(K.controleerVeld(veld,'0,08 g').verkeerdeEenheid,true);
+  assert.equal(K.controleerVeld(veld,'0,08 g').ok,false);
+  assert.equal(K.controleerVeld(veld,'0,08 + 0').leeg,true);
+  assert.equal(K.controleerVeld(veld,'0,04').ok,false);
+  assert.equal(K.controleerVeld(veld,'0,8').ok,false);
+});
+test('vrije overmaatproef kan precies op de massaverhouding staan',()=>{
+  const om=K.overmaatInfo({rx:REACTIE['mg-o2'],x:'Mg',y:'O2',p:'MgO',mx:48.6,my:32,vraag:'product'});
+  assert.equal(om.gelijk,true);
+  assert.equal(om.rest,0);
+  assert.equal(om.product,80.6);
+  assert.match(K.overmaatFasen(om).at(-1).p,/Beide beginstoffen raken op/);
 });

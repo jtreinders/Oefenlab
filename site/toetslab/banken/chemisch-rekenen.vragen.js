@@ -6,16 +6,16 @@
 'use strict';
 const tl=['vmbo-gt'];
 const jaren=[3,4];
-const lab=['../scheikunde/chemisch-rekenlab/index.html?tab=uitleg','Oefen dit bij Chemisch rekenen'];
+const lab=onderdeel=>[`../scheikunde/chemisch-rekenlab/index.html?tab=uitleg&onderdeel=${onderdeel}`,'Oefen dit bij Chemisch rekenen'];
 const leerdoelen=[
-  {id:'molmassa', t:'Je kunt een molecuulmassa berekenen met de atoommassa’s uit Binas.'},
+  {id:'molmassa', t:'Je kunt een molecuulmassa of formulemassa berekenen met de atoommassa’s uit Binas.'},
   {id:'massaprocent', t:'Je kunt rekenen met het massapercentage van een stof in een mengsel.'},
   {id:'volprocent', t:'Je kunt rekenen met het volumepercentage van een stof in een mengsel.'},
   {id:'verhouding', t:'Je kunt uit een kloppende reactievergelijking de massaverhouding bepalen.'},
   {id:'tabel', t:'Je kunt met een verhoudingstabel via 1 de massa van een stof bij een reactie uitrekenen.'},
   {id:'overmaat', t:'Je kunt bepalen welke stof opraakt en daarmee het product of het overschot uitrekenen.'},
   {id:'aanpak', t:'Je kunt bij een rekenopgave kiezen welke aanpak past en welke gegevens je nodig hebt.'},
-].map(ld=>({...ld,lab}));
+].map((ld,i)=>({...ld,lab:lab([1,5,6,2,3,4,7][i])}));
 
 const tiende={dec:1,tol:0.050000001};
 const u={eenheid:'u',eenheidConversies:{u:1}};
@@ -31,6 +31,9 @@ const molmassa=[
   {id:'cr-m-ethanol',type:'getal',rtti:'T1',...u,...tiende,a:46.0,
     q:'Bereken de molecuulmassa van ethanol, C₂H₆O. Gebruik C = 12,0 u, H = 1,0 u en O = 16,0 u.',
     fouten:[[29,'Let op de aantallen: 2 C, 6 H en 1 O.']],uitleg:'2 × 12,0 + 6 × 1,0 + 16,0 = 46,0 u.'},
+  {id:'cr-m-mgo',type:'getal',rtti:'T1',...u,...tiende,a:40.3,
+    q:'MgO is een zout. Bereken de formulemassa van MgO. Gebruik Mg = 24,3 u en O = 16,0 u.',
+    fouten:[[80.6,'Bereken de massa van één formule-eenheid.']],uitleg:'De formule MgO staat voor één Mg en één O. 24,3 + 16,0 = 40,3 u.'},
   {id:'cr-m-binas',type:'mc',rtti:'R',ftag:'begrip',
     q:'Waar zoek je de atoommassa van zwavel op?',
     opts:['in Binas: de lijst van atoomsoorten of het periodiek systeem','in de reactievergelijking','op de verpakking van de stof','in de tabel met dichtheden'],a:0,
@@ -61,6 +64,9 @@ const volprocent=[
   {id:'cr-vp-lucht',type:'getal',rtti:'T1',...L,...tiende,a:10.5,
     q:'Lucht bevat 21 vol% zuurstof. Hoeveel liter zuurstof zit er in 50 L lucht?',
     fouten:[[1050,'Deel nog door 100.']],uitleg:'21 : 100 × 50 = 10,5 L.'},
+  {id:'cr-vp-geheel',type:'getal',rtti:'T2',...L,...tiende,a:40,
+    q:'Lucht bestaat voor 21 vol% uit zuurstof. Hoeveel liter lucht bevat 8,4 L zuurstof?',
+    fouten:[[1.764,'Je zoekt het hele volume. Dat hoort bij 100 %.']],uitleg:'21 % hoort bij 8,4 L. Dus 100 % hoort bij 8,4 : 21 × 100 = 40 L.'},
   {id:'cr-vp-wanneer',type:'mc',rtti:'R',ftag:'begrip',
     q:'Wanneer reken je met een volumepercentage in plaats van een massapercentage?',
     opts:['als de hoeveelheden als volume (mL of L) gegeven zijn','als er een reactie plaatsvindt','als de stof een vaste stof is','altijd als er water in zit'],a:0,
@@ -76,16 +82,16 @@ const verhouding=[
     uitleg:'2 H₂ = 2 × 2,0 = 4,0. O₂ = 2 × 16,0 = 32,0.'},
   {id:'cr-v-kolom',type:'mc',rtti:'R',ftag:'begrip',
     q:'Wat zet je in de eerste kolom van de verhoudingstabel?',
-    opts:['de verhouding: getal vóór de formule × molecuulmassa','de echte massa uit de opgave','het getal 1','het antwoord'],a:0,
+    opts:['de verhouding: getal vóór de formule × massa per deeltje','de echte massa uit de opgave','het getal 1','het antwoord'],a:0,
     uitleg:'De eerste kolom is de verhouding waarin de stoffen reageren. De echte massa komt in de laatste kolom.'},
 ];
 const tabel=[
   {id:'cr-t-mgo',type:'getal',rtti:'T1',...g,...tiende,a:19.9,
     q:'2 Mg + O₂ → 2 MgO. De verhouding Mg : MgO is 48,6 : 80,6. Hoeveel gram MgO ontstaat uit 12,0 g Mg?',
-    fouten:[[7.2,'Je hebt de rijen omgedraaid. 12,0 g hoort in de rij van Mg.']],uitleg:'Via 1: 80,6 : 48,6 × 12,0 = 19,9 g.'},
+    fouten:[[7.2,'Controleer of de gegeven massa in de juiste rij staat. 12,0 g hoort in de rij van Mg.']],uitleg:'Via 1: 80,6 : 48,6 × 12,0 = 19,9 g.'},
   {id:'cr-t-co2',type:'getal',rtti:'T1',...g,...tiende,a:16,
     q:'C + O₂ → CO₂. De verhouding C : O₂ is 12,0 : 32,0. Hoeveel gram zuurstof is er nodig voor de verbranding van 6,0 g koolstof?',
-    fouten:[[2.25,'Je hebt de rijen omgedraaid.']],uitleg:'32,0 : 12,0 × 6,0 = 16 g.'},
+    fouten:[[2.25,'Controleer of de gegeven massa in de juiste rij staat.']],uitleg:'32,0 : 12,0 × 6,0 = 16 g.'},
   {id:'cr-t-pijlen',type:'mc',rtti:'T1',ftag:'begrip',
     q:'In de rij van Mg staat 48,6 → 1 → 12,0. Welke pijlen zet je in de rij van MgO?',
     opts:[': 48,6 en × 12,0',': 80,6 en × 12,0',': 48,6 en × 80,6',': 12,0 en × 48,6'],a:0,
@@ -101,10 +107,10 @@ const overmaat=[
     uitleg:'Er is minder zuurstof dan nodig (6 g in plaats van 7,9 g). Zuurstof is in ondermaat.'},
   {id:'cr-o-mgo',type:'getal',rtti:'T2',...g,...tiende,a:15.1,
     q:'Je laat 12 g magnesium reageren met 6 g zuurstof (2 Mg + O₂ → 2 MgO). Zuurstof raakt op. De verhouding O₂ : MgO is 32,0 : 80,6. Hoeveel gram MgO ontstaat er?',
-    fouten:[[19.9,'Je rekent met magnesium, maar dat is in overmaat.'],[18,'Massa’s optellen mag alleen als alles reageert.']],uitleg:'80,6 : 32,0 × 6 = 15,1 g.'},
+    fouten:[[19.9,'Dit past bij rekenen met magnesium. Zuurstof raakt als eerste op.'],[18,'Massa’s optellen mag alleen als alles reageert.']],uitleg:'80,6 : 32,0 × 6 = 15,1 g.'},
   {id:'cr-o-rest',type:'getal',rtti:'T2',...g,...tiende,a:8,
-    q:'12 g koolstof reageert met 40 g zuurstof. Voor 12 g koolstof is 32 g zuurstof nodig. Hoeveel gram zuurstof blijft over?',
-    fouten:[[32,'Dat is wat er reageert. Trek het af van wat er was.']],uitleg:'40 − 32 = 8 g zuurstof blijft over.'},
+    q:'Je begint met 12 g koolstof en 40 g zuurstof. Voor 12 g koolstof is 32 g zuurstof nodig. Hoeveel gram zuurstof blijft over?',
+    fouten:[[32,'Dit past bij de massa die reageert. Trek het af van wat er was.']],uitleg:'40 − 32 = 8 g zuurstof blijft over.'},
   {id:'cr-o-verder',type:'mc',rtti:'R',ftag:'begrip',
     q:'Met welke stof reken je verder als je weet welke stof in overmaat is?',
     opts:['met de stof die opraakt (ondermaat)','met de stof die overblijft (overmaat)','met de stof met de grootste massa','met het reactieproduct'],a:0,
@@ -116,7 +122,7 @@ const aanpak=[
     opts:['massapercentage','verhoudingstabel bij een reactie','overmaat en ondermaat','volumepercentage'],a:0,
     uitleg:'Een stof in een mengsel, met massa’s en een percentage: massapercentage.'},
   {id:'cr-a-zink',type:'mc',rtti:'T1',ftag:'begrip',
-    q:'“Je laat 10 g zink reageren met 10 g zwavel. Hoeveel gram zinksulfide ontstaat er?” Welke aanpak past?',
+    q:'“Je mengt 10 g zink en 10 g zwavel en laat het mengsel reageren. Hoeveel gram zinksulfide ontstaat er?” Welke aanpak past?',
     opts:['overmaat en ondermaat','verhoudingstabel met één bekende massa','massapercentage','molecuulmassa'],a:0,
     uitleg:'Twee beginstoffen met een massa: kijk eerst welke stof opraakt.'},
   {id:'cr-a-overbodig',type:'mc',rtti:'T1',ftag:'begrip',

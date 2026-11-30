@@ -8,7 +8,7 @@ Oefenapp scheikunde: **massa in u**, **massapercentage**, massa bij een reactie 
 
 ## Versie
 Versie 3, 12 oktober 2026. (v1: 11 okt; v2 met herstelde 2D-animatie: 11 okt.)
-Er is geen build: het html-bestand ís de bron. Het bevat een **kopie van de kern van Reactielab** (stoffen, molecuultekeningen, reactiebank, 2D-weergave); wijzig je die, doe het in beide apps.
+Er is geen build. Het html-bestand bevat de oefenlogica en weergave. Atoommassa’s, atoomnummers, stofnamen en reactievergelijkingen komen uit de gedeelde chemiebron. Zie [Overdracht Chemisch Rekenlab](chemisch-rekenlab.md).
 
 ## Opbouw
 - Tabbladen **Oefenen · Vrij proberen · Uitleg**.
@@ -43,7 +43,7 @@ Niet getest: echt digibord, Chromebook, schermlezer.
 
 ## Bekende fouten en zwakke plekken
 - **Voldoet nog niet aan de nieuwe site-afspraken:** Google Fonts; geen oefenlab.css, geen terug.js, geen data-vak; volgt donkere modus; accent groen i.p.v. scheikunde-paars. (Geen three.js nodig: werkt verder offline.)
-- Dubbele code met Reactielab (zie Versie).
+- Een deel van de molecuultekeningen en 2D-weergave komt ook voor in Reactielab.
 - Zouten als klein groepje ionen getekend; bij Fe₂O₃ valt één O-bol soms deels achter een andere.
 - Voortgang alleen lokaal (`massalab-voortgang`, `-mix`, `-mixopen`); leest ook `reactielab-toestand`.
 

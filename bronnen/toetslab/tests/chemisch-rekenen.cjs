@@ -13,9 +13,9 @@ const nl=x=>String(x).replace('.',',');
 
 // Zelfstandig uitgewerkt uit de vraagtekst (niet uit de bank gelezen).
 const antwoorden={
-  'cr-m-co2':[12+2*16,'u'],'cr-m-ethanol':[2*12+6*1+16,'u'],
+  'cr-m-co2':[12+2*16,'u'],'cr-m-ethanol':[2*12+6*1+16,'u'],'cr-m-mgo':[24.3+16,'u'],
   'cr-mp-limonade':[40/500*100,'%'],'cr-mp-kaas':[30/100*250,'g'],'cr-mp-zeewater':[14/3.5*100,'g'],
-  'cr-vp-bier':[5/100*330,'mL'],'cr-vp-wijn':[90/750*100,'%'],'cr-vp-lucht':[21/100*50,'L'],
+  'cr-vp-bier':[5/100*330,'mL'],'cr-vp-wijn':[90/750*100,'%'],'cr-vp-lucht':[21/100*50,'L'],'cr-vp-geheel':[8.4/21*100,'L'],
   'cr-v-mgo':[2*(24.3+16),'u'],
   'cr-t-mgo':[80.6/48.6*12,'g'],'cr-t-co2':[32/12*6,'g'],'cr-t-ch4':[36/16*8,'g'],
   'cr-o-mgo':[80.6/32*6,'g'],'cr-o-rest':[40-32,'g'],

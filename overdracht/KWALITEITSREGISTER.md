@@ -10,16 +10,16 @@ Gegenereerd uit [kwaliteitsregister.json](kwaliteitsregister.json). De JSON beva
 
 | Labstatus | Catalogus huidig | Catalogus advies | Buiten catalogus advies |
 | --- | --- | --- | --- |
-| In ontwikkeling | 78 | 4 | 67 |
-| Proefversie | 21 | 126 | 85 |
-| Bèta | 13 | 13 | 0 |
+| In ontwikkeling | 77 | 4 | 67 |
+| Proefversie | 21 | 125 | 85 |
+| Bèta | 14 | 14 | 0 |
 | Zonder kwaliteitslabel | 31 | 0 | 0 |
 
 | Uitlegstatus | Huidig | Advies |
 | --- | --- | --- |
-| Gecontroleerd | 0 | 0 |
+| Gecontroleerd | 1 | 1 |
 | In ontwikkeling | 0 | 3 |
-| Nog te beoordelen | 232 | 229 |
+| Nog te beoordelen | 231 | 228 |
 
 | Type onderdeel | Aantal |
 | --- | --- |
@@ -42,7 +42,7 @@ Gegenereerd uit [kwaliteitsregister.json](kwaliteitsregister.json). De JSON beva
 
 ## Verschillen in de catalogus
 
-117 statusadviezen verschillen van het huidige label.
+116 statusadviezen verschillen van het huidige label.
 
 | Vak | Onderdeel | Huidige status | Adviesstatus | Onderbouwing | Prioriteit | Vervolgactie |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -88,7 +88,6 @@ Gegenereerd uit [kwaliteitsregister.json](kwaliteitsregister.json). De JSON beva
 | Scheikunde | [Verbranden en blussen](../site/scheikunde/verbranding/) | Bèta | Proefversie | De kern en gekoppelde toetsdoelen omvatten brandvoorwaarden, blussen en brander. Nabootsing bij leerlinggebruik vraagt expliciete veiligheids- en toegankelijkheidscontrole. Actuele werking van de hele kernroute is onvoldoende aangetoond voor Bèta. | P2 | Laat de instructie door een vakdocent nalopen en toets bediening zonder muis. |
 | Scheikunde | [Meten en eenheden](../site/scheikunde/meetlab.html) | Zonder kwaliteitslabel | Proefversie | Het lab bevat eenheden, aflezen en significante cijfers; de bron-outputcontrole slaagt. Concentratiebeelden en toleranties bij aflezen zijn nog niet actueel afgetekend. | P2 | Controleer significantie, normalisatie van eenheden en afbeeldingregistratie. |
 | Scheikunde | [Massa en massapercentage](../site/scheikunde/massalab.html) | Zonder kwaliteitslabel | Proefversie | Contra- en rekenvoorbeelden zijn aanwezig; een stijlafwijking en onvolledige tegeltekst zijn gemeld. De actuele rekenroute is niet volledig gecontroleerd. | P2 | Controleer afronding en overmaat en stem terminologie af op Chemisch rekenen. |
-| Scheikunde | [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) | In ontwikkeling | Proefversie | De drie werkvormen en een toetsbank met zeven leerdoelen zijn beschikbaar. Dubbele rekenkernen vormen een onderhoudsrisico. | P2 | Controleer molmassa en overmaat met grensgevallen en vergelijk atoommassa’s met Massalab. |
 | Scheikunde | [Zouten](../site/scheikunde/zouten/) | In ontwikkeling | Proefversie | Kern voor oplossen, neerslaan en herkennen plus gekoppelde toetsdoelen aanwezig. Beelddekking en bediening zijn open. | P2 | Toets netto-ionvergelijkingen en de toetsenbordroute van de neerslagproef. |
 | Scheikunde | [Zeep en schoonmaken](../site/scheikunde/schoonmaak/) | In ontwikkeling | Proefversie | Werkvormen en gekoppelde waterbank behandelen water, zeep en verzorging. Eigen beeldmateriaal en praktijkveiligheid verdienen aandacht. | P2 | Controleer hard water, kalkzeep en de afbakening van suggesties voor de praktijk. |
 | Scheikunde | [Zuren en basen](../site/scheikunde/zuren-basen/) | In ontwikkeling | Proefversie | Oefeningen en gekoppelde banken dekken indicatoren en zuur-basereacties. De toetsbank bevat een te absolute pH-tip over verdunnen. | P2 | Controleer pH-noemer, verdunningscontext en feedback in de gekoppelde bank. |
@@ -227,6 +226,7 @@ Geen onderdelen.
 - [Stoffen](../site/scheikunde/stoffenlab.html?onderdeel=zm) · Scheikunde
 - [Scheidingsmethoden](../site/scheikunde/scheidingslab.html) · Scheikunde
 - [Reactievergelijkingen](../site/scheikunde/reactielab.html) · Scheikunde
+- [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) · Scheikunde
 - [Buffers](../site/scheikunde/buffers/) · Scheikunde
 - [Bevolking](../site/aardrijkskunde/bevolkingslab/index.html) · Aardrijkskunde
 - [Wereld in cijfers](../site/aardrijkskunde/wereldcijferslab/index.html) · Aardrijkskunde
@@ -286,7 +286,6 @@ Geen onderdelen.
 - [Verbranden en blussen](../site/scheikunde/verbranding/) · Scheikunde
 - [Meten en eenheden](../site/scheikunde/meetlab.html) · Scheikunde
 - [Massa en massapercentage](../site/scheikunde/massalab.html) · Scheikunde
-- [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) · Scheikunde
 - [Zouten](../site/scheikunde/zouten/) · Scheikunde
 - [Zeep en schoonmaken](../site/scheikunde/schoonmaak/) · Scheikunde
 - [Zuren en basen](../site/scheikunde/zuren-basen/) · Scheikunde
@@ -606,7 +605,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | [Verbranden en blussen](../site/scheikunde/verbranding/) | Actuele kernroute, vakinhoud en toepasselijke interactie aftekenen · Resterende gerichte controle bij vervolgactie · Actuele vak- en bedieningsdekking binnen het geadviseerde schoolniveau bevestigen |
 | [Meten en eenheden](../site/scheikunde/meetlab.html) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren · Gerichte browsercontrole concentratie is lokaal niet gestart |
 | [Massa en massapercentage](../site/scheikunde/massalab.html) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren |
-| [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren |
+| [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) | Praktijkvalidatie met leerlingen · Schermlezer en native schermtoetsenbord op een echt mobiel apparaat |
 | [Zouten](../site/scheikunde/zouten/) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren |
 | [Zeep en schoonmaken](../site/scheikunde/schoonmaak/) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren |
 | [Zuren en basen](../site/scheikunde/zuren-basen/) | Vakinhoud en doelendekking aftekenen · Kernbediening, mobiel waar van toepassing en toegankelijkheid controleren |
@@ -909,7 +908,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | [Uitleg · Verbranden en blussen](../site/scheikunde/verbranding/index.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
 | [Uitleg · Meten en eenheden](../site/scheikunde/meetlab.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
 | [Uitleg · Massa en massapercentage](../site/scheikunde/massalab.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
-| [Uitleg · Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/index.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
+| [Uitleg · Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/index.html) | Praktijkvalidatie met leerlingen · Schermlezer en native schermtoetsenbord op een echt mobiel apparaat |
 | [Uitleg · Zouten](../site/scheikunde/zouten/index.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
 | [Uitleg · Zeep en schoonmaken](../site/scheikunde/schoonmaak/index.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
 | [Uitleg · Zuren en basen](../site/scheikunde/zuren-basen/index.html) | Vakinhoud, doelendekking en voorbeelden aftekenen · Mobiel, vergroting, toetsenbord en links controleren |
@@ -1110,6 +1109,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | Uitgevoerd tijdens audit | Lokale links op zelfstandige uitlegpagina’s | 223 relatieve of site-interne href-paden gecontroleerd, 0 bestaan niet op schijf. Externe doelen en fragmenten zijn buiten scope. | Statische HTML-inspectie met Python HTMLParser |
 | Uitgevoerd tijdens audit | Reactievergelijkingen-toetsbank | Zes tests geslaagd, onder meer 100 vraagfamilies, 540 selecties, aparte antwoordsleutel en atoomcontrole. De check geldt voor de gekoppelde bank. | node --test bronnen/toetslab/tests/reactielab.cjs |
 | Onvoldoende bewijs beschikbaar | Meetlab-concentratiecontrole | Suite startte niet doordat het verwachte Chromium-bestand lokaal ontbreekt. Er is geen Meetlab-browserresultaat geclaimd. | bronnen/stoffenlab/tests/concentratie.cjs |
+| Uitgevoerd bij afronding Chemisch Rekenlab | Vakinhoudelijke, didactische en technische controle Chemisch Rekenlab | 36 gerichte Node-tests, bron-outputcontrole Toetslab en basiscontrole geslaagd. Acht onderdelen en drie werkvormen doorlopen in Chromium op 1440 × 900, 768 × 1024, 390 × 844 en 360 × 800 en in WebKit op 390 × 844. Ook getoetst: zichtbare vraag, tabel, afgeronde antwoorden, begeleiding, tabtoetsen en toetsenbordfocus, contraststeekproef, koppelingen en gerichte Massalab- en Reactielab-regressies. | overdracht/chemisch-rekenlab.md |
 
 - Repository-audit op een vaste commit. De live Plesk-versie en uitgepakte productie-ZIP zijn tijdens deze audit niet gecontroleerd.
 - Er zijn geen nieuwe browsersuites of leerlingproeven gedraaid. Statische signalen voor opmaak, viewport of tabbladen ondersteunen alleen een deelbeoordeling.
@@ -1155,7 +1155,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | [624](https://github.com/jtreinders/Oefenlab/pull/624) | Schaallab: eerste technische zoomproef (nog geen beeldproductie) | Enige open PR bij de inventarisatie. Bevat een aparte bronzoomproef, zonder leerlingroute op beoordeelde main. |
 | [622](https://github.com/jtreinders/Oefenlab/issues/622) | [Schaallab] Bouw schaalgetrouwe interactieve zoomervaring | Gekoppeld aan de relevante registerregels. |
 | [619](https://github.com/jtreinders/Oefenlab/issues/619) | [Wereldcijferslab] Bronactualiteit, periodieke controle en publicatievrijgave | Gekoppeld aan de relevante registerregels. |
-| [617](https://github.com/jtreinders/Oefenlab/issues/617) | [Chemisch Rekenlab] Rekenkern delen met het Massalab | Gekoppeld aan de relevante registerregels. |
+| [617](https://github.com/jtreinders/Oefenlab/issues/617) | [Chemisch Rekenlab] Rekenkern delen met het Massalab | Gedeelde gegevensbron geïmplementeerd en gecontroleerd in PR #826. |
 | [610](https://github.com/jtreinders/Oefenlab/issues/610) | [Bevolkingslab] Aparte werkstand met gemeten CBS-bevolking | Gekoppeld aan de relevante registerregels. |
 | [609](https://github.com/jtreinders/Oefenlab/issues/609) | [Quantummechanicalab] Praktijkvalidatie met vwo-bovenbouw | Gekoppeld aan de relevante registerregels. |
 | [604](https://github.com/jtreinders/Oefenlab/issues/604) | [Homepage] Actualiseer browsertests voor ontwikkellabel en gelijke kaarttitels | De actuele browsertest bevat inmiddels de mapping voor ontwikkeling; de historische melding vraagt herijking. |
@@ -1260,7 +1260,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | Scheikunde | [Verbranden en blussen](../site/scheikunde/verbranding/) | Bèta | Proefversie | De kern en gekoppelde toetsdoelen omvatten brandvoorwaarden, blussen en brander. Nabootsing bij leerlinggebruik vraagt expliciete veiligheids- en toegankelijkheidscontrole. Actuele werking van de hele kernroute is onvoldoende aangetoond voor Bèta. | P2 | Laat de instructie door een vakdocent nalopen en toets bediening zonder muis. |
 | Scheikunde | [Meten en eenheden](../site/scheikunde/meetlab.html) | Zonder kwaliteitslabel | Proefversie | Het lab bevat eenheden, aflezen en significante cijfers; de bron-outputcontrole slaagt. Concentratiebeelden en toleranties bij aflezen zijn nog niet actueel afgetekend. | P2 | Controleer significantie, normalisatie van eenheden en afbeeldingregistratie. |
 | Scheikunde | [Massa en massapercentage](../site/scheikunde/massalab.html) | Zonder kwaliteitslabel | Proefversie | Contra- en rekenvoorbeelden zijn aanwezig; een stijlafwijking en onvolledige tegeltekst zijn gemeld. De actuele rekenroute is niet volledig gecontroleerd. | P2 | Controleer afronding en overmaat en stem terminologie af op Chemisch rekenen. |
-| Scheikunde | [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) | In ontwikkeling | Proefversie | De drie werkvormen en een toetsbank met zeven leerdoelen zijn beschikbaar. Dubbele rekenkernen vormen een onderhoudsrisico. | P2 | Controleer molmassa en overmaat met grensgevallen en vergelijk atoommassa’s met Massalab. |
+| Scheikunde | [Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/) | Bèta | Bèta | De acht onderdelen, drie werkvormen en zeven toetsleerdoelen zijn gecontroleerd voor vmbo-TL/GL. De drie labs gebruiken dezelfde feitelijke chemiegegevens. | P3 | Leg ervaringen uit leerlinggebruik vast. |
 | Scheikunde | [Zouten](../site/scheikunde/zouten/) | In ontwikkeling | Proefversie | Kern voor oplossen, neerslaan en herkennen plus gekoppelde toetsdoelen aanwezig. Beelddekking en bediening zijn open. | P2 | Toets netto-ionvergelijkingen en de toetsenbordroute van de neerslagproef. |
 | Scheikunde | [Zeep en schoonmaken](../site/scheikunde/schoonmaak/) | In ontwikkeling | Proefversie | Werkvormen en gekoppelde waterbank behandelen water, zeep en verzorging. Eigen beeldmateriaal en praktijkveiligheid verdienen aandacht. | P2 | Controleer hard water, kalkzeep en de afbakening van suggesties voor de praktijk. |
 | Scheikunde | [Zuren en basen](../site/scheikunde/zuren-basen/) | In ontwikkeling | Proefversie | Oefeningen en gekoppelde banken dekken indicatoren en zuur-basereacties. De toetsbank bevat een te absolute pH-tip over verdunnen. | P2 | Controleer pH-noemer, verdunningscontext en feedback in de gekoppelde bank. |
@@ -1600,7 +1600,7 @@ Bij 527 regels ontbreekt minstens één inhoudelijke of technische controle. Pra
 | Scheikunde | [Uitleg · Verbranden en blussen](../site/scheikunde/verbranding/index.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Verbranden en blussen staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
 | Scheikunde | [Uitleg · Meten en eenheden](../site/scheikunde/meetlab.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Meten en eenheden staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
 | Scheikunde | [Uitleg · Massa en massapercentage](../site/scheikunde/massalab.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Massa en massapercentage staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
-| Scheikunde | [Uitleg · Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/index.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Chemisch rekenen staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
+| Scheikunde | [Uitleg · Chemisch rekenen](../site/scheikunde/chemisch-rekenlab/index.html) | Gecontroleerd | Gecontroleerd | De acht onderdelen, drie werkvormen en zeven toetsleerdoelen zijn gecontroleerd voor vmbo-TL/GL. De drie labs gebruiken dezelfde feitelijke chemiegegevens. | P3 | Leg ervaringen uit leerlinggebruik vast. |
 | Scheikunde | [Uitleg · Zouten](../site/scheikunde/zouten/index.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Zouten staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
 | Scheikunde | [Uitleg · Zeep en schoonmaken](../site/scheikunde/schoonmaak/index.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Zeep en schoonmaken staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
 | Scheikunde | [Uitleg · Zuren en basen](../site/scheikunde/zuren-basen/index.html) | Nog te beoordelen | Nog te beoordelen | Uitleg bij Zuren en basen staat in de app of de bijbehorende data. De aanwezigheid is bevestigd. Er is geen zelfstandige, actuele aftekening van de uitleg. | P2 | Laat doel, vaktaal, voorbeelden en koppeling met de bediening aftekenen. Controleer lezen, focus en links. |
