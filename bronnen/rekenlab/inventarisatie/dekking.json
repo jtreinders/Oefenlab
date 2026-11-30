@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "baseline": "d24ea3a1157f1202a935168764d1779327735f73",
-  "generatorVersion": "2.19.0",
-  "activeSkillCount": 109,
+  "baseline": "976d16caced5e4026293888246e8671f28e26b23",
+  "generatorVersion": "2.20.0",
+  "activeSkillCount": 115,
   "catalogCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
@@ -897,39 +897,39 @@
         "profile": "basis",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.010"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/rekenen4m/runtime.mjs",
+          "source": "bronnen/rekenlab/bouwronde4v-a/rk-g-010.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie4m/integration.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs."
+          "boundary": "De eerdere leesvormen blijven werken. De leerling bouwt ook zelf de rechthoek en gelijke groepen."
         }
       ],
-      "missing": "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
         ],
-        "implementation": null
+        "implementation": "Twee gekozen bouwmaten plus product en soms uitbreiding"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Rechthoek of gelijke groepen die reageren op leerlinginvoer",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijk_actief",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 708,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "groepjesmodel",
@@ -974,9 +974,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Rechthoeken lezen en uit factoren of totalen reconstrueren; uitsluitend de bevraagde velden, zonder vrije constructie of strategiebewijs."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.05"
         ]
@@ -989,7 +987,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.011",
@@ -1309,39 +1307,39 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.014"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/rekenen4j/runtime.mjs",
+          "source": "bronnen/rekenlab/bouwronde4v-b/rk-g-014.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie4l/integration.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure."
+          "boundary": "De eerdere deelvormen blijven werken. Een juist quotiënt zonder de gevraagde deelstappen is onvoldoende."
         }
       ],
-      "missing": "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
         ],
-        "implementation": null
+        "implementation": "Gekozen splitsing of passend veelvoud met deelstappen en einduitkomst"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Deeltal en deler uit de 4J-maker",
+        "needed": true
       },
       "development": {
-        "status": "gedeeltelijk_actief",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 709,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "exact quotiënt",
@@ -1386,9 +1384,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Exacte deeluitkomst bij gegeven structuur; geen zelfstandige keuze van deelprocedure."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.06"
         ]
@@ -1401,7 +1397,7 @@
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.g.015",
@@ -7535,38 +7531,40 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-v-020.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.v.020"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-b/rk-v-020.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "De terugrekening en de juiste koppeling leveren eigen bewijs."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Overeenkomstige zijde, schaalfactor of ontbrekende lengte"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Gedraaide of gespiegelde driehoeken met gemarkeerde zijden",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 709,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "overeenkomstige zijde",
@@ -7611,22 +7609,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.03"
         ]
       },
       "priority": {
-        "score": 52,
+        "score": 32,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.021",
@@ -7840,38 +7836,40 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-v-023.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.v.023"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-a/rk-v-023.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "De prijzen staan op gelijke hoeveelheid en zijn exact."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Twee eenheidsprijzen en vergelijking, met voorwaarde waar die geldt"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Aanbiedingentabel met kenmerken en aantalsvoorwaarde",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 708,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "eenheidsprijs",
@@ -7921,22 +7919,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.v.08"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.v.024",
@@ -10508,38 +10504,40 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-m-023.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.023"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-a/rk-m-023.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "De corrector beoordeelt de gevraagde centen en de afronding apart."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Betaling uitsplitsen of wisselgeld en eventuele afronding berekenen"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Bon in euro en cent met aangekondigde afrondingsregel",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 708,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "gepast betalen",
@@ -10578,22 +10576,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.06"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.024",
@@ -11467,38 +11463,40 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-m-033.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.033"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-b/rk-m-033.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "De route volgt de kaartoriëntatie en moet de bestemming bereiken."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
           "coordinates"
         ],
-        "implementation": null
+        "implementation": "Bestemming en afstand of kortste geldige route en afstand"
       },
       "visualisation": {
-        "description": null,
+        "description": "Kaart met route, plaatsen en een draaiende noordpijl",
         "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 709,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "routebeschrijving",
@@ -11537,22 +11535,20 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.09"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.m.034",
@@ -12945,39 +12941,41 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-b/rk-b-006.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.006"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-b/rk-b-006.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-b/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "De corrector toetst volgorde en tekens ook bij halve waarden."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "coordinates",
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Geordende paren of aparte x- en y-waarden"
       },
       "visualisation": {
-        "description": null,
+        "description": "Assen met streepjes en punten P en Q",
         "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 709,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-b/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "positief paar",
@@ -13023,22 +13021,20 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.02"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.007",
@@ -15223,38 +15219,40 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "actief_binnen_broncontract",
       "workingGenerator": true,
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4v-a/rk-b-028.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.028"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
           "source": "bronnen/rekenlab/bouwronde4v-a/rk-b-028.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4v-a/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie4v/integration.test.mjs"
           ],
-          "boundary": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
+          "boundary": "Ook twee modi en geen modus komen afzonderlijk aan bod."
         }
       ],
-      "missing": "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
           "choice"
         ],
-        "implementation": null
+        "implementation": "Bepalende middelste waarden en mediaan of alle modi"
       },
       "visualisation": {
-        "description": null,
-        "needed": false
+        "description": "Ongeordende waarnemingen in een tabel",
+        "needed": true
       },
       "development": {
-        "status": "bronprototype",
-        "pr": null,
-        "sourcePr": null,
-        "contentAcceptance": null,
-        "technicalAcceptance": null
+        "status": "actief_binnen_broncontract",
+        "pr": 778,
+        "sourcePr": 708,
+        "contentAcceptance": "bronnen/rekenlab/bouwronde4v-a/acceptatiematrix.md",
+        "technicalAcceptance": "bronnen/rekenlab/integratie4v/acceptatie.md"
       },
       "requiredTaskTypes": [
         "even aantal",
@@ -15295,22 +15293,20 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Bron-GO uit 4V. Technische productieacceptatie en zelfstandige herhaling volgen in #707."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.06"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
-      "selectedForNextRound": true
+      "selectedForNextRound": false
     },
     {
       "id": "rk.b.029",

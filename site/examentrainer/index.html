@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examentrainer</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Oefen met echte centrale-examenvragen per onderwerp of als heel examen. Kijk zelf na met het correctievoorschrift.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="examentrainer.css?v=2f49dc58f5">
+<link rel="stylesheet" href="lib/katex/katex.min.css?v=1909512735">
+</head>
+<body data-vak="scheikunde">
+<div class="wrap ol-wrap">
+  <header class="ol-head">
+    <div>
+      <h1 class="ol-title et-logo">Examentrainer</h1>
+      <p class="ol-lead">Oefen met echte examenvragen. Je kijkt zelf na met het correctievoorschrift.</p>
+    </div>
+    <button type="button" class="ol-btn-ghost" id="knop-voortgang">Mijn voortgang</button>
+  </header>
+
+  <main id="app" aria-live="off">
+    <p id="laden" class="ol-muted">De vragen worden geladen…</p>
+
+    <!-- Kiezen -->
+    <section id="s-kiezen" class="et-scherm" hidden aria-labelledby="h-kiezen">
+      <h2 id="h-kiezen" class="ol-sr" tabindex="-1">Kies wat je wilt oefenen</h2>
+      <div class="ol-card">
+        <div>
+          <h3 class="ol-h2" id="lbl-niveau">Niveau</h3>
+          <p class="ol-muted et-klein">Vink je niveau aan. Meer niveaus mag ook.</p>
+          <div class="et-niveaus" id="niveaus" role="group" aria-labelledby="lbl-niveau"></div>
+        </div>
+        <div>
+          <h3 class="ol-h2" id="lbl-vak">Vak</h3>
+          <div class="ol-keuzekaarten" id="vakken" role="group" aria-labelledby="lbl-vak"></div>
+          <p id="vervallen" class="ol-feedback is-hint" role="status" hidden></p>
+        </div>
+        <div id="keuze-rest">
+        <div>
+          <h3 class="ol-h2" id="lbl-onderwerp">Onderwerp</h3>
+          <p class="ol-muted et-klein">Niets gekozen = alle onderwerpen.</p>
+          <div class="ol-seg et-onderwerpen" id="onderwerpen" role="group" aria-labelledby="lbl-onderwerp"></div>
+        </div>
+        <button type="button" class="et-rijknop" id="knop-leerdoelen"><span>Selecteer leerdoelen</span><span class="et-rechts" id="info-leerdoelen">alle</span></button>
+        <div>
+          <h3 class="ol-h2" id="lbl-aantal">Aantal vragen</h3>
+          <div class="ol-seg" id="aantal" role="group" aria-labelledby="lbl-aantal">
+            <button type="button" data-n="5" aria-pressed="false">5</button>
+            <button type="button" data-n="10" aria-pressed="true">10</button>
+            <button type="button" data-n="20" aria-pressed="false">20</button>
+          </div>
+        </div>
+        <button type="button" class="et-rijknop" id="knop-kenmerken"><span>Meer kenmerken <span class="ol-muted et-klein">vraagvorm, moeilijkheid, jaar</span></span><span class="et-rechts" id="info-kenmerken">alle</span></button>
+        <p class="et-teller" id="teller" role="status" aria-live="polite"></p>
+        <div class="ol-row et-modi">
+          <button type="button" class="ol-btn" id="knop-oefenen">Oefenen</button>
+          <button type="button" class="ol-btn-ghost" id="knop-word">Oefentoets (Word)</button>
+          <button type="button" class="ol-btn-ghost" id="knop-examen">Heel examen</button>
+        </div>
+        <p id="melding-kiezen" class="et-melding" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selecteer leerdoelen -->
+    <section id="s-leerdoelen" class="et-scherm" hidden aria-labelledby="h-leerdoelen">
+      <div class="et-kop">
+        <button type="button" class="ol-btn-ghost" data-terug="kiezen">‹ Terug</button>
+        <h2 id="h-leerdoelen" class="ol-h2" tabindex="-1">Leerdoelen</h2>
+        <span class="ol-muted" id="ld-gekozen"></span>
+      </div>
+      <div class="ol-card">
+        <p class="ol-muted et-klein">Tik op een onderdeel om de leerdoelen te zien. Niets gekozen = alles.</p>
+        <div id="ld-boom" class="et-boom"></div>
+        <div class="ol-row et-onder">
+          <button type="button" class="ol-btn-ghost" id="ld-wis">Alles uit</button>
+          <button type="button" class="ol-btn" id="ld-klaar">Klaar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meer kenmerken -->
+    <section id="s-kenmerken" class="et-scherm" hidden aria-labelledby="h-kenmerken">
+      <div class="et-kop">
+        <button type="button" class="ol-btn-ghost" data-terug="kiezen">‹ Terug</button>
+        <h2 id="h-kenmerken" class="ol-h2" tabindex="-1">Meer kenmerken</h2>
+        <button type="button" class="ol-btn-ghost" id="km-herstel">Herstel</button>
+      </div>
+      <div class="ol-card">
+        <p class="ol-muted et-klein">Kies op welke kenmerken je wilt oefenen. Niets gekozen = alle vragen.</p>
+        <div id="km-lijst" class="et-km"></div>
+        <div class="et-tijd">
+          <h3 class="ol-h2" id="lbl-tijd">Tijdslimiet</h3>
+          <p class="ol-muted et-klein">Bij een oefentoets of heel examen. Uit: oefen zonder klok.</p>
+          <div class="ol-seg" id="tijd" role="group" aria-labelledby="lbl-tijd"></div>
+        </div>
+        <p class="et-teller" id="km-teller" role="status" aria-live="polite"></p>
+        <button type="button" class="ol-btn" id="km-toepassen">Toepassen</button>
+      </div>
+    </section>
+
+    <!-- Kies examen -->
+    <section id="s-examen" class="et-scherm" hidden aria-labelledby="h-examen">
+      <div class="et-kop">
+        <button type="button" class="ol-btn-ghost" data-terug="kiezen">‹ Terug</button>
+        <h2 id="h-examen" class="ol-h2" tabindex="-1">Kies een examen</h2>
+      </div>
+      <div class="ol-card">
+        <p class="ol-muted et-klein">Je maakt het hele examen in de echte volgorde. De tijdslimiet stel je in bij Meer kenmerken: <b id="ex-tijd">uit</b>.</p>
+        <ul id="ex-lijst" class="et-exlijst"></ul>
+      </div>
+    </section>
+
+    <!-- Oefenen -->
+    <section id="s-oefenen" class="et-scherm" hidden aria-labelledby="h-vraag">
+      <div class="et-kop et-oefenkop">
+        <button type="button" class="ol-btn-ghost" id="knop-stop">Stoppen</button>
+        <span id="vr-teller" class="et-vrteller"></span>
+        <span id="klok" class="et-klok" hidden role="timer" aria-live="off"></span>
+      </div>
+      <div class="et-balk" aria-hidden="true"><i id="balk"></i></div>
+      <p id="tijd-om" class="ol-feedback is-hint" hidden><span class="ol-fb-icon">!</span><span><b>De tijd is om.</b> Je mag het examen afmaken, maar kijk hoe ver je kwam.</span></p>
+      <details id="ctx" class="et-ctx" hidden>
+        <summary><span id="ctx-titel"></span> <span id="ctx-zelfde" class="ol-muted et-klein" hidden>· zelfde bron als vorige vraag</span></summary>
+        <div id="ctx-tekst" class="et-tekst"></div>
+      </details>
+      <article class="ol-card et-vraag">
+        <h2 id="h-vraag" class="ol-sr" tabindex="-1">Vraag</h2>
+        <div id="vr-tekst" class="et-tekst"></div>
+        <label class="ol-label" for="antwoord">Jouw antwoord <span class="ol-muted et-klein">(alleen voor jezelf, wordt niet bewaard)</span></label>
+        <textarea id="antwoord" class="et-antwoord" rows="3" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" class="ol-btn-ghost" id="knop-cv" aria-expanded="false" aria-controls="cv">Toon correctievoorschrift</button>
+        <div id="cv" class="et-cv" hidden>
+          <h3 class="ol-h2">Correctievoorschrift</h3>
+          <div id="cv-tekst" class="et-tekst"></div>
+          <div>
+            <p class="ol-label" id="lbl-score">Hoeveel punten heb je?</p>
+            <div class="ol-seg" id="score" role="group" aria-labelledby="lbl-score"></div>
+          </div>
+        </div>
+        <div class="ol-row et-onder">
+          <button type="button" class="ol-btn-ghost" id="knop-later" aria-pressed="false">Later herhalen</button>
+          <button type="button" class="ol-btn" id="knop-volgende">Volgende</button>
+        </div>
+        <p id="vr-bron" class="et-bronregel"></p>
+      </article>
+    </section>
+
+    <!-- Einde ronde -->
+    <section id="s-einde" class="et-scherm" hidden aria-labelledby="h-einde">
+      <div class="ol-card">
+        <h2 id="h-einde" class="ol-title et-logo et-sub" tabindex="-1">Ronde klaar</h2>
+        <div id="eind-score"></div>
+        <div id="eind-onderwerp"></div>
+        <div class="ol-row">
+          <button type="button" class="ol-btn" id="knop-fouten">Herhaal mijn fouten</button>
+          <button type="button" class="ol-btn-ghost" id="knop-nogeen">Nog een ronde</button>
+          <button type="button" class="ol-btn-ghost" id="knop-eindword">Download Word</button>
+        </div>
+        <p id="melding-einde" class="et-melding" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Mijn voortgang -->
+    <section id="s-voortgang" class="et-scherm" hidden aria-labelledby="h-voortgang">
+      <div class="et-kop">
+        <button type="button" class="ol-btn-ghost" data-terug="kiezen">‹ Terug</button>
+        <h2 id="h-voortgang" class="ol-h2" tabindex="-1">Mijn voortgang</h2>
+      </div>
+      <div class="ol-card">
+        <div id="vg-inhoud"></div>
+        <div class="ol-row">
+          <button type="button" class="ol-btn" id="vg-fouten">Herhaal mijn fouten</button>
+          <button type="button" class="ol-btn-ghost" id="vg-wis">Alles wissen</button>
+          <button type="button" class="ol-btn-ghost" id="vg-wis-ja" hidden>Ja, wis alles</button>
+        </div>
+        <p class="ol-muted et-klein">Alleen bewaard in deze browser op dit apparaat. Er gaat niets naar een server.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="et-voet ol-muted et-klein">
+    <p id="algemene-bron">Vragen: Centraal Examen © Staat der Nederlanden, via Examenblad.nl. De vragen en correctievoorschriften zijn ongewijzigd overgenomen.</p>
+  </footer>
+</div>
+<script src="kern.js?v=a52d56b2e8"></script>
+<script src="word.js?v=957d95de77"></script>
+<script src="trainer.js?v=8e7b6e31fc"></script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

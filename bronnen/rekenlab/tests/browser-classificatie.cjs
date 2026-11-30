@@ -37,7 +37,7 @@ module.exports = async function classification({ browser, base, engine }) {
         practice.start({ skillIds: [id], sessionId: `classificatie-browser-${++serial}`, seed: 42 });
         Object.assign(practice.session.pending, { tier, variant, seed: 42 });
         await page.evaluate(snapshot => localStorage.setItem('rekenlab_v1', JSON.stringify(snapshot)), practice.snapshot());
-        await page.reload();
+        await page.goto(url + '?proef=' + serial, { waitUntil: 'domcontentloaded' });
         await geometry.waitFor();
         assert.deepEqual((await saved()).session.pending, practice.session.pending);
         return publicQuestion(generate(practice.session.pending));

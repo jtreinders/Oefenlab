@@ -1,0 +1,22 @@
+import {maakBeeld as pakketA} from '../bouwronde4v-a/beeld.mjs';
+import {maakBeeld as pakketB} from '../bouwronde4v-b/beeld.mjs';
+
+export function mountRound4v(container, vraag, fields) {
+  const root = document.createElement('div');
+  root.className = 'round4v';
+  container.replaceChildren(root);
+  const {id, visual} = vraag;
+  if (id === 'rk.g.010') {
+    let vorige;
+    fields.onChange(({groepen, per}) => {
+      const sleutel = groepen + ';' + per;
+      if (sleutel === vorige) return;
+      vorige = sleutel;
+      root.replaceChildren(...pakketA(visual, {groepen, per}));
+    });
+  } else if (visual.soort === 'tabellen') {
+    root.append(...pakketA(visual, {}));
+  } else {
+    root.append(...pakketB(visual));
+  }
+}

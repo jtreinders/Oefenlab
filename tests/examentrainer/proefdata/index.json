@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "versie": "2026-11-29T20:21",
+ "vakken": [
+  {
+   "id": "nask2-gt",
+   "naam": "NaSk2",
+   "niveau": "GL/TL",
+   "bestand": "nask2-gt.json",
+   "vragen": 95,
+   "examens": 2,
+   "bytes": 82170,
+   "sha256": "3cf8aa32c323a03d05016a0b199553b9890c79d31d23b11f655d366b99306399"
+  }
+ ]
+}

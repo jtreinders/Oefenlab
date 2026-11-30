@@ -17,7 +17,7 @@ function mountHome(){
  const visibleSubjects=original.filter(s=>catalog.some(x=>x.vak===s.id));
  const subjectNav=$("subject-nav");
  const fallbackTiles=new Map([...subjectNav.children].map(tile=>[tile.dataset.vakTegel,tile]));
- const toolIds=new Set(["toetslab","presentatielab"]);
+ const toolIds=new Set(["toetslab","presentatielab","examentrainer"]);
  const tiles=visibleSubjects.filter(s=>!toolIds.has(s.id)).map(subject=>{
   const tile=fallbackTiles.get(subject.id)||el("a","vak-tegel",subject.naam);
   tile.dataset.vakTegel=subject.id;
