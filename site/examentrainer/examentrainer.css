@@ -94,3 +94,13 @@
 /* vakken als raster: past ook met veel vakken op een telefoon */
 #vakken{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 #vakken>button{width:100%;min-width:0}
+
+/* niveau en vervallen vak */
+#keuze-rest{display:flex;flex-direction:column;gap:inherit}
+#keuze-rest[hidden]{display:none}
+#vervallen{margin-top:10px}
+#vakken>button.is-vervallen{border-style:dashed;color:var(--ol-soft)}
+/* formules */
+.et-tekst .katex{font-size:1.05em}
+.et-tekst .katex-display{margin:.4em 0}
+.et-formule{font-family:var(--ol-mono)}

@@ -14,7 +14,14 @@
   var SOORTEN = [["open", "Open"], ["gesloten", "Gesloten"]];
   var TIJDEN = [0, 30, 45, 60, 90, 120];
 
-  var S = { index: null, vak: null, bank: null, n: 10, tijd: 0, keuze: leegKeuze(), ronde: null, timer: null };
+  var S = { index: null, vak: null, bank: null, n: 10, tijd: 0, keuze: leegKeuze(), ronde: null, timer: null, niveau: null, vervallen: null };
+
+  /* Niveaus in vaste volgorde; alleen niveaus met een vak worden getoond. */
+  var NIVEAUS = ["BB", "KB", "GL/TL", "havo", "vwo"];
+  /* Vakken die niet meer bestaan: een leerling die ze zoekt, krijgt een melding in plaats van vragen. */
+  var VERVALLEN = [
+    { naam: "NaSk2", niveau: "KB", melding: "NaSk2 bestaat niet meer in de kaderberoepsgerichte leerweg (KB). Op KB heb je NaSk1. Kies NaSk1, of kies niveau GL/TL als je NaSk2 hebt." }
+  ];
 
   function leegKeuze() {
     return { leerdoelen: new Set(), groepen: new Set(), soort: new Set(), vorm: new Set(), medium: new Set(),
@@ -60,8 +67,10 @@
       S.index = idx;
       if (!idx.vakken || !idx.vakken.length) throw new Error("geen vakken");
       var vorig = lees("vak", null);
-      var bestaat = idx.vakken.some(function (v) { return v.id === vorig; });
-      return kiesVak(bestaat ? vorig : idx.vakken[0].id);
+      var bestaat = idx.vakken.filter(function (v) { return v.id === vorig; })[0];
+      var start = bestaat || idx.vakken.filter(function (v) { return v.niveau === "GL/TL"; })[0] || idx.vakken[0];
+      S.niveau = start.niveau;
+      return kiesVak(start.id);
     }).catch(function () {
       $("laden").textContent = "De examenvragen zijn nog niet geplaatst. Kom later terug.";
     });
@@ -72,24 +81,68 @@
     return fetch("data/" + encodeURIComponent(v.bestand) + "?v=" + encodeURIComponent(S.index.versie || ""))
       .then(function (r) { if (!r.ok) throw new Error("bestand"); return r.json(); })
       .then(function (bank) {
-        S.vak = v; S.bank = K.prepare(bank); S.keuze = leegKeuze(); open = {}; schrijf("vak", v.id);
+        bank = K.prepare(bank);
+        return bank.formules ? laadKatex().then(function () { return bank; }) : bank;
+      })
+      .then(function (bank) {
+        S.vak = v; S.bank = bank; S.niveau = v.niveau; S.vervallen = null; S.keuze = leegKeuze(); open = {}; schrijf("vak", v.id);
         if (bank.algemeneBron) $("algemene-bron").textContent = bank.algemeneBron + ". De vragen en correctievoorschriften zijn ongewijzigd overgenomen.";
         $("laden").hidden = true;
         tekenKiezen(); toon("kiezen");
       });
   }
 
+  var laadKatexBelofte = null;
+  function laadKatex() {
+    if (window.katex) return Promise.resolve();
+    if (!laadKatexBelofte) laadKatexBelofte = new Promise(function (ok) {
+      var sc = document.createElement("script");
+      sc.src = "lib/katex/katex.min.js";
+      sc.onload = function () { ok(); };
+      sc.onerror = function () { laadKatexBelofte = null; ok(); };   // zonder KaTeX staat de formule als tekst
+      document.head.appendChild(sc);
+    });
+    return laadKatexBelofte;
+  }
+
   /* ---------- Kiezen ---------- */
+  function niveausMetVak() {
+    return NIVEAUS.filter(function (n) { return S.index.vakken.some(function (v) { return v.niveau === n; }); })
+      .concat(S.index.vakken.map(function (v) { return v.niveau; }).filter(function (n, i, a) { return NIVEAUS.indexOf(n) < 0 && a.indexOf(n) === i; }));
+  }
+  function kiesNiveau(n) {
+    S.niveau = n; schrijf("niveau", n);
+    var eerste = S.index.vakken.filter(function (v) { return v.niveau === n; })[0];
+    if (S.vak && S.vak.niveau === n) { S.vervallen = null; tekenKiezen(); return; }
+    if (eerste) kiesVak(eerste.id);
+  }
   function tekenKiezen() {
     if (!S.bank) return;
-    var vk = $("vakken");
-    vk.innerHTML = S.index.vakken.map(function (v) {
-      return '<button type="button" class="ol-btn-ghost" data-vak="' + esc(v.id) + '" aria-pressed="' + (v.id === S.vak.id) + '">' +
-        esc(v.naam) + ' <span class="et-aantal">' + esc(v.niveau) + "</span></button>";
-    }).join("");
-    vk.querySelectorAll("button").forEach(function (b) {
-      b.onclick = function () { if (b.getAttribute("data-vak") !== S.vak.id) kiesVak(b.getAttribute("data-vak")); };
+    seg($("niveaus"), niveausMetVak().map(function (n) { return [n, esc(n)]; }), function (n) { return n === S.niveau; }, function (n) {
+      if (n !== S.niveau) kiesNiveau(n);
     });
+    var vk = $("vakken");
+    var hier = S.index.vakken.filter(function (v) { return v.niveau === S.niveau; });
+    var weg = VERVALLEN.filter(function (x) { return x.niveau === S.niveau; });
+    vk.innerHTML = hier.map(function (v) {
+      return '<button type="button" class="ol-btn-ghost" data-vak="' + esc(v.id) + '" aria-pressed="' + (!S.vervallen && v.id === S.vak.id) + '">' + esc(v.naam) + "</button>";
+    }).join("") + weg.map(function (x, i) {
+      return '<button type="button" class="ol-btn-ghost is-vervallen" data-vervallen="' + i + '" aria-pressed="' + (S.vervallen === x) + '">' + esc(x.naam) + "</button>";
+    }).join("");
+    vk.querySelectorAll("button[data-vak]").forEach(function (b) {
+      b.onclick = function () {
+        if (b.getAttribute("data-vak") !== S.vak.id) kiesVak(b.getAttribute("data-vak"));
+        else if (S.vervallen) { S.vervallen = null; tekenKiezen(); }
+      };
+    });
+    vk.querySelectorAll("button[data-vervallen]").forEach(function (b) {
+      b.onclick = function () { S.vervallen = weg[+b.getAttribute("data-vervallen")]; tekenKiezen(); $("vervallen").focus(); };
+    });
+    $("vervallen").hidden = !S.vervallen;
+    $("vervallen").tabIndex = -1;
+    $("vervallen").innerHTML = S.vervallen ? '<span class="ol-fb-icon">!</span><span><b>Dit vak bestaat niet meer.</b> ' + esc(S.vervallen.melding) + "</span>" : "";
+    $("keuze-rest").hidden = !!S.vervallen;
+    if (S.vervallen) return;
     var k = S.keuze;
     var groepItems = S.bank.groepen.map(function (g) { return [g.id, "<b>" + esc(g.code) + "</b> " + esc(g.naam)]; });
     seg($("onderwerpen"), groepItems, function (g) { return groepGekozen(g) === "ja"; }, function (g) {
@@ -315,13 +368,13 @@
       ctx.hidden = false; ctx.open = !zelfde;
       $("ctx-titel").textContent = c.titel || "Bron";
       $("ctx-zelfde").hidden = !zelfde;
-      $("ctx-tekst").innerHTML = K.blocksHtml(q.ex, c.tekst);
+      $("ctx-tekst").innerHTML = K.blocksHtml(q.ex, c.tekst, S.bank.formules);
     } else { ctx.hidden = true; }
-    $("vr-tekst").innerHTML = '<p class="ol-muted et-klein">Vraag ' + esc(q.nr) + "</p>" + K.blocksHtml(q.ex, q.tekst);
+    $("vr-tekst").innerHTML = '<p class="ol-muted et-klein">Vraag ' + esc(q.nr) + "</p>" + K.blocksHtml(q.ex, q.tekst, S.bank.formules);
     schaalAfbeeldingen(document.getElementById("s-oefenen"));
     $("antwoord").value = "";
     $("cv").hidden = true; $("knop-cv").setAttribute("aria-expanded", "false"); $("knop-cv").textContent = "Toon correctievoorschrift";
-    $("cv-tekst").innerHTML = K.blocksHtml(q.ex, q.cv);
+    $("cv-tekst").innerHTML = K.blocksHtml(q.ex, q.cv, S.bank.formules);
     tekenScore();
     $("knop-later").setAttribute("aria-pressed", String(!!R.later[q.id]));
     $("knop-volgende").textContent = R.i === R.vragen.length - 1 ? "Klaar" : "Volgende";

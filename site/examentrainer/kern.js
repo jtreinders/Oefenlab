@@ -11,29 +11,58 @@
   }
 
   /* ---------- opmaak-parser: regels -> blokken ----------
-     {kind:'p', runs:[...]} of {kind:'table', rows:[[runs]]}; runs: {t, b, i} of {img} */
-  function parseInline(s) {
-    var runs = [], re = /\{img:([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g, last = 0, m;
+     {kind:'p', runs:[...]} of {kind:'table', rows:[[runs]]}; runs: {t, b, i}, {img} of {math}
+     metFormules: $…$ is een formule in LaTeX (alleen bij vakken met formules; bij economie is $ de dollar). */
+  function parseInline(s, metFormules) {
+    var runs = [];
+    var re = metFormules ? /\$([^$]+)\$|\{img:([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g
+                         : /()\{img:([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    var last = 0, m;
     while ((m = re.exec(s))) {
       if (m.index > last) runs.push({ t: s.slice(last, m.index) });
-      if (m[1]) runs.push({ img: m[1].trim() });
-      else if (m[2]) runs.push({ t: m[2], b: true });
-      else runs.push({ t: m[3], i: true });
+      if (m[1]) runs.push({ math: m[1] });
+      else if (m[2]) runs.push({ img: m[2].trim() });
+      else if (m[3]) runs.push({ t: m[3], b: true });
+      else runs.push({ t: m[4], i: true });
       last = re.lastIndex;
     }
     if (last < s.length) runs.push({ t: s.slice(last) });
     return runs;
   }
-  function parseBlocks(text) {
+  /* splits een tabelregel op |, maar niet binnen een formule ($…$) */
+  function cellen(line, metFormules) {
+    if (!metFormules) return line.split("|");
+    var uit = [], huidig = "", inFormule = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === "$") inFormule = !inFormule;
+      if (c === "|" && !inFormule) { uit.push(huidig); huidig = ""; } else huidig += c;
+    }
+    uit.push(huidig);
+    return uit;
+  }
+  function parseBlocks(text, metFormules) {
     var blocks = [];
     String(text || "").replace(/\r/g, "").split("\n").forEach(function (line) {
-      if (line.indexOf("|") >= 0) {
-        var cells = line.split("|").map(function (c) { return parseInline(c.trim()); });
+      var cs = cellen(line, metFormules);
+      if (cs.length > 1) {
+        var cells = cs.map(function (c) { return parseInline(c.trim(), metFormules); });
         var prev = blocks[blocks.length - 1];
         if (prev && prev.kind === "table") prev.rows.push(cells); else blocks.push({ kind: "table", rows: [cells] });
-      } else if (line.trim()) blocks.push({ kind: "p", runs: parseInline(line) });
+      } else if (line.trim()) blocks.push({ kind: "p", runs: parseInline(line, metFormules) });
     });
     return blocks;
+  }
+  /* Heeft een vak formules in LaTeX? Alleen als er tussen $…$ een LaTeX-opdracht staat (\frac, ^{…}). */
+  function heeftFormules(bank) {
+    var re = /\$[^$\n]*(\\[a-zA-Z]+|\^\{|_\{)[^$\n]*\$/;
+    return bank.vragen.some(function (q) { return re.test(q.tekst) || re.test(q.cv); });
+  }
+  function formuleHtml(tex) {
+    if (typeof window !== "undefined" && window.katex) {
+      try { return window.katex.renderToString(tex, { throwOnError: false, strict: false, output: "htmlAndMathml" }); } catch (e) {}
+    }
+    return '<span class="et-formule">' + esc(tex) + "</span>";
   }
   function imgNames(text) {
     var out = [], re = /\{img:([^}]+)\}/g, m;
@@ -50,6 +79,7 @@
 
   function runsHtml(ex, runs) {
     return runs.map(function (r) {
+      if (r.math) return formuleHtml(r.math);
       if (r.img) return '<img class="et-img" src="' + esc(imgPath(ex, r.img)) + '" alt="Afbeelding uit het examen" loading="lazy" decoding="async">';
       var t = esc(r.t);
       if (r.b) t = "<b>" + t + "</b>";
@@ -57,8 +87,8 @@
       return t;
     }).join("");
   }
-  function blocksHtml(ex, text) {
-    return parseBlocks(text).map(function (b) {
+  function blocksHtml(ex, text, metFormules) {
+    return parseBlocks(text, metFormules).map(function (b) {
       if (b.kind === "p") return "<p>" + runsHtml(ex, b.runs) + "</p>";
       return '<div class="et-tabel"><table>' + b.rows.map(function (r) {
         return "<tr>" + r.map(function (c) { return "<td>" + runsHtml(ex, c) + "</td>"; }).join("") + "</tr>";
@@ -72,6 +102,7 @@
     var voor = bank.vragen.length;
     bank.vragen = bank.vragen.filter(function (q) { var e = bank.examens[q.ex]; return !!(e && e.bron); });
     bank.weggelaten = voor - bank.vragen.length;
+    bank.formules = heeftFormules(bank);
     bank.byId = {};
     bank.vragen.forEach(function (q, i) { q._i = i; bank.byId[q.id] = q; });
     bank.groepVan = {};
@@ -158,7 +189,7 @@
     return e ? e.vragen.map(function (id) { return bank.byId[id]; }).filter(Boolean) : [];
   }
 
-  var api = { esc: esc, parseInline: parseInline, parseBlocks: parseBlocks, imgNames: imgNames, imgPath: imgPath,
+  var api = { esc: esc, parseInline: parseInline, parseBlocks: parseBlocks, heeftFormules: heeftFormules, formuleHtml: formuleHtml, imgNames: imgNames, imgPath: imgPath,
     ctxKey: ctxKey, ctxOf: ctxOf, runsHtml: runsHtml, blocksHtml: blocksHtml, prepare: prepare, bronregel: bronregel,
     past: past, kandidaten: kandidaten, kies: kies, orden: orden, schud: schud, examenVragen: examenVragen, heleExamens: heleExamens,
     puntenKlasse: puntenKlasse };
