@@ -132,23 +132,30 @@ def controleer(data):
             meldingen.append(f'{r["id"]}: onbekende onderdeel- of bewijsverwijzing')
     js = "global.window={};require(process.argv[1]);console.log(JSON.stringify(window.ONDERDELEN))"
     catalogus = json.loads(subprocess.check_output(["node", "-e", js, str(ROOT / "site/onderdelen.js")], text=True))
-    verwacht = Counter(
-        (o["vak"], o["titel"], "site/" + o["bestand"], o.get("kwaliteitsstatus", "zonder_label"))
-        for o in catalogus
-    )
+    verwacht = Counter()
+    for onderdeel in catalogus:
+        titel = onderdeel["titel"]
+        waarde = onderdeel.get("kwaliteitsstatus")
+        if "kwaliteitsstatus" not in onderdeel:
+            waarde = "zonder_label"
+        elif waarde not in LABSTATUS[:3]:
+            meldingen.append(f"{titel}: onbekende cataloguswaarde {waarde!r}")
+            continue
+        verwacht[onderdeel["vak"], titel, "site/" + onderdeel["bestand"], waarde] += 1
     werkelijk = Counter(
         (r["vak_id"], r["naam"], r["bestandspad"], r["huidige_status"]) for r in records if r["catalogus"]
     )
-    for vak, titel, pad, waarde in verwacht:
-        if waarde not in LABSTATUS or any(o.get("kwaliteitsstatus") == "zonder_label" for o in catalogus if (o["vak"], o["titel"], "site/" + o["bestand"]) == (vak, titel, pad)):
-            meldingen.append(f"{titel}: onbekende cataloguswaarde {waarde!r}")
     for rij in (verwacht - werkelijk).elements():
         meldingen.append(f"Ontbrekende of verouderde catalogusvermelding: {rij}")
     for rij in (werkelijk - verwacht).elements():
         meldingen.append(f"Registervermelding wijkt af van catalogus: {rij}")
-    for pad in data["html_inventaris"]:
+    for pad, route in data["html_inventaris"].items():
         if not (ROOT / pad).is_file():
             meldingen.append(f"Geïnventariseerde HTML-route ontbreekt: {pad}")
+        if set(route["onderdelen"]) - ids.keys():
+            meldingen.append(f"{pad}: onbekende registerverwijzing")
+        if not route["onderdelen"] and route["soort"] != "Compatibiliteitsroute":
+            meldingen.append(f"{pad}: ontbrekende registervermelding")
     for pad in sorted((ROOT / "site").rglob("*.html")):
         lokaal = pad.relative_to(ROOT).as_posix()
         if lokaal not in data["html_inventaris"]:
