@@ -495,6 +495,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/magnetismelab/"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektromotoren",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    plaatje: "img/elektromotorlab.jpg",
+    bestand: "techniek/elektromotorlab/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
@@ -792,6 +801,15 @@ window.ONDERDELEN = [
     tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Elektromotoren",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
+    plaatje: "img/elektromotorlab.jpg",
+    bestand: "techniek/elektromotorlab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",

@@ -535,5 +535,26 @@
       "leren/labs.js",
       "img/duits-grammatica.jpg"
     ]
+  },
+  {
+    "id": "elektromotorlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Elektromotoren",
+    "omschrijving": "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
+    "vak": "techniek",
+    "lab": "techniek/elektromotorlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      856
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/index.html",
+      "techniek/elektromotorlab/app.js",
+      "techniek/elektromotorlab/model.js"
+    ]
   }
 ]
