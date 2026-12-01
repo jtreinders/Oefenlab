@@ -70,6 +70,8 @@ $('btnStart').addEventListener('click',()=>{U.G.oldLog=[];free=snapshot();scene(
 document.addEventListener('click',e=>{if(e.target.closest('.node,[data-sel],[data-chart],.ev')){scene();persist();}});
 if(matchMedia('(max-width:650px)').matches){document.querySelector('.web-details').open=false;$('landscape').open=false;}
 try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(saved&&saved.v===2){done=saved.done||{};if(saved.free){saved.free.st=unpack(saved.free.st);if(saved.free.st)free=saved.free;}if(saved.pr&&missions.some(m=>m.id===saved.pr.id)){saved.pr.snap.st=unpack(saved.pr.snap.st);if(saved.pr.reference)saved.pr.reference=unpack(saved.pr.reference);if(saved.pr.snap.st)pr=saved.pr;}if(['oefenen','vrij','uitleg'].includes(saved.active))active=saved.active;}}catch(e){}
+// Deeplink vanuit Zo leer je dit: ?tab=oefen, ?tab=vrij of ?tab=uitleg
+{const u=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[u])active=m[u];}
 const initial=active;active='uitleg';tab(initial);menu();
 }
 window.ECO_APP={tab,get previous(){return previous;},changed(){if(!busy){scene();persist();}},clearFree(){free=null;U.G.st=null;persist();},missions,begin,get state(){return {active,free,pr,done};}};

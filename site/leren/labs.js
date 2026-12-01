@@ -60,6 +60,9 @@ window.LEREN_LABS = [
       { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
 
   /* ---------- biologie ---------- */
+  { id: 'ecosysteemlab', titel: 'Ecosystemen', vak: 'biologie', bestand: '../biologie/ecosysteemlab.html', oefen: 'tab',
+    banken: [{ bank: 'ecosystemen', ld: ['voedselweb', 'reducenten', 'energie', 'doorwerken', 'abiotisch', 'zuurstof', 'concurrentie'] }] },
+
   { id: 'bloedsomlooplab', titel: 'Hart en bloedsomloop', vak: 'biologie', bestand: '../biologie/bloedsomloop/bloedsomlooplab.html', oefen: 'hash',
     banken: [{ bank: 'hart-en-bloedvaten', ld: ['omloop', 'hart', 'bloed', 'transport', 'afweer'] }] },
 

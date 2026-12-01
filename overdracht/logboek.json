@@ -621,5 +621,27 @@
       "hoger-onderwijs/conformaties/kern.js",
       "hoger-onderwijs/conformaties/oefen.js"
     ]
+  },
+  {
+    "id": "ecosystemen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Ecosystemen",
+    "omschrijving": "Bij het Ecosysteemlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over voedselwebben, kringlopen, energie in de keten en mest en zuurstof in water.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      861
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "toetslab/banken/ecosystemen.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]
