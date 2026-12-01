@@ -1,3 +1,4 @@
+import {labRoot} from './paths.mjs';
 // Transport zonder toegang tot het muntensaldo of de Rekenhuis-opslag.
 // De ontvanger berekent, bewaart en bevestigt de beloning zelfstandig.
 export function deliverResult(result,{timeout=12000}={}){
@@ -20,7 +21,7 @@ export function deliverResult(result,{timeout=12000}={}){
   }
   const timer=setTimeout(()=>finish(Error('Rekenhuis heeft de overdracht nog niet bevestigd. Probeer het opnieuw.')),timeout);
   addEventListener('message',message);
-  frame.src=new URL('../rekenhuis/ontvangst.html',location.href).href;
+  frame.src=new URL('../rekenhuis/ontvangst.html',labRoot).href;
   document.body.append(frame);
  });
 }

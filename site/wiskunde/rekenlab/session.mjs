@@ -6,6 +6,16 @@ import {calibratedVersion} from './versions.mjs';
 import {signalEvidence} from './evidence.mjs';
 import {reviewDefaults} from './review.mjs';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
+export function validScope(scope, skillIds){
+ return Array.isArray(scope) && scope.length > 0 &&
+  scope.every(id => Object.hasOwn(skills, id)) && skillIds.every(id => scope.includes(id));
+}
+function practiceRoute(session, route){
+ return route?.phase === 'practice' && session.scope && !session.scope.includes(route.prerequisite)
+  ? undefined
+  : route;
+}
+
 export class Practice {
  constructor(learner=newLearner(),session=null,config={}){
   this.learner=learner;this.session=session;this.config={...defaults,...reviewDefaults,...config};
@@ -26,14 +36,15 @@ export class Practice {
   delete learner.supportRoute;delete learner.returnTo;
   if(session)delete session.returnTo;
  }
- start({skillIds,mode='adaptive',seed=1,sessionId=crypto.randomUUID(),now=Date.now()}){
+ start({skillIds,scope,mode='adaptive',seed=1,sessionId=crypto.randomUUID(),now=Date.now()}){
   if(!Number.isFinite(now)||!Number.isInteger(seed))throw Error('Ongeldige sessieparameters');
   if(!Array.isArray(skillIds)||!skillIds.length||skillIds.some(id=>!Object.hasOwn(skills,id))||!['lesson','support','adaptive'].includes(mode))throw Error('Ongeldige sessiekeuze');
+  if(scope!==undefined&&!validScope(scope,skillIds))throw Error('Ongeldige selectie voor dit onderdeel');
   if(!validId(sessionId)||this.learner.sessionIds.includes(sessionId))throw Error('Ongeldig of al gebruikt sessie-ID');
   if(this.session?.status==='active')this.abort();
   this.learner.sessionIds.push(sessionId);
   if(this.versionedCoverage)this.config.coveragePolicies=defaults.coveragePolicies;
-  this.session={schema:1,sessionId,identityVersion:2,improvements:[],generatorVersion,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null};this.internal=null;return this.next(now);
+  this.session={schema:1,sessionId,identityVersion:2,improvements:[],generatorVersion,skillIds:[...new Set(skillIds)],mode,seed:seed>>>0,status:'active',results:[],events:[],pending:null,support:null,...(scope?{scope:[...scope]}:{})};this.internal=null;return this.next(now);
  }
  question(){const p=this.session?.pending;if(!p)return null;this.internal??=generate(p);return publicQuestion(this.internal);}
  next(now=Date.now()){
@@ -49,7 +60,7 @@ export class Practice {
    return {id,index,score:planner.turn-planner.last[id]+priority+(planner.routes[id]?.phase==='recheck'?1:0)};
   });
   chosen.sort((a,b)=>b.score-a.score||a.index-b.index);
-  const ownerSkillId=chosen[0].id,route=planner.routes[ownerSkillId];
+  const ownerSkillId=chosen[0].id,route=practiceRoute(s,planner.routes[ownerSkillId]);
   const diagnostic=route?.phase==='practice',id=diagnostic?route.prerequisite:ownerSkillId;
   s.support=route||null;
   const state=skillState(this.learner,id);state.skillId=id;const review=beginReview(state,now,this.config);let tier=state.tier;
@@ -151,7 +162,7 @@ export class Practice {
   s.results.push(entry);
   if(adaptation.firstMastery)s.events.push(adaptation.firstMastery);
   const planner=this.learner.planner,owner=p.ownerSkillId||(p.diagnostic?s.support?.original:null)||q.skillId;
-  const route=planner.routes[owner],independent=result.correct&&!p.helped;
+  const route=practiceRoute(s,planner.routes[owner]),independent=result.correct&&!p.helped;
   planner.last[owner]=++planner.turn;
   if(route&&(p.routePhase==='practice'||(!p.routePhase&&p.diagnostic))){
    route.correct=independent?(route.correct||0)+1:0;route.attempts=(route.attempts||0)+1;
@@ -171,10 +182,10 @@ export class Practice {
    if(planner.cooldowns[owner]>0)planner.cooldowns[owner]--;
    else if(adaptation.decision==='support'||adaptation.diagnostic){
     const prerequisite=q.generatorVersion==='1.0.0'?skills[q.skillId].prerequisites[0]:prerequisiteFor(q.skillId,adaptation.diagnostic);
-    if(prerequisite)planner.routes[owner]={original:owner,prerequisite,correct:0,attempts:0,phase:'practice'};
+    if(prerequisite&&(!s.scope||s.scope.includes(prerequisite)))planner.routes[owner]={original:owner,prerequisite,correct:0,attempts:0,phase:'practice'};
    }
   }
-  s.support=planner.routes[owner]||null;
+  s.support=practiceRoute(s,planner.routes[owner])||null;
   if(adaptation.diagnostic)entry.feedback+=' '+(q.feedbackPatterns?.[adaptation.diagnostic]??patterns[adaptation.diagnostic]??q.hint)+' Dit is een vermoeden. De vervolgvraag helpt het te controleren.';
   s.pending=null;this.internal=null;
   if(s.results.length===10){s.status='completed';s.events.push({eventId:`${s.sessionId}:completed`,type:'session.completed'});}

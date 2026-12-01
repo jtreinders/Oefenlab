@@ -117,6 +117,42 @@ async function main(){
  {const {ctx,pg}=await context(1280);const q=await fixture(pg,'a.mul');await pg.locator('#hint').click();await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);let saved=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(saved.session.results.length,1);assert.equal(saved.session.results[0].correct,false);assert.equal(saved.session.results[0].helped,true);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.locator('#abort').click();await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/afgebroken/);await ctx.close();}
  {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await pg.locator('#abort').click();await pg.locator('#again').click();await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#progress').innerText(),/telt niet mee/);await ctx.close();}
  {const {ctx,pg}=await context(1280);await fixture(pg,'a.mul');for(let i=0;i<10;i++){const pending=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending);await fill(pg,generate(pending));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/Reeks afgerond: 10 van 10/);await ctx.close();}
+ {const {ctx,pg}=await context(390);
+  try{
+   const lab=base+'/wiskunde/rekenlab/';
+   await pg.goto(lab+'index.html?module=B&vaardigheid=b.add&tab=uitleg');
+   await pg.locator('#explain').waitFor();
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   assert.equal(await pg.locator('#module').inputValue(),'B');
+   assert.equal(await pg.locator('#skill').inputValue(),'b.add');
+   await pg.goto(lab+'voorbeelden/breuken.html?module=onbekend&vaardigheid=onbekend&tab=onbekend');
+   await pg.getByRole('heading',{name:'Rekenen, Breuken',exact:true}).waitFor();
+   await pg.locator('#start').filter({hasText:'Probeer een losse opgave'}).waitFor();
+   assert.deepEqual(await pg.locator('#skill option').evaluateAll(options=>options.map(o=>o.value)),['all','b.add','rk.g.025']);
+   await pg.locator('#skill').selectOption('b.add');
+   await pg.locator('#start').click();
+   await pg.locator('#answer').fill('1/2');
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   await pg.locator('#start').click();
+   await pg.locator('#prompt').waitFor();
+   const sessionId=(await saved(pg)).session.sessionId;
+   await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();
+   assert.equal(await pg.locator('#answer').inputValue(),'1/2');
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   assert.equal((await saved(pg)).session.sessionId,sessionId);
+   for(let i=0;i<10;i++){
+    await fill(pg,generate((await saved(pg)).session.pending));
+    await pg.locator('#next').click();
+    if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();
+   }
+   const reward=pg.locator('#reward-status').filter({hasText:'Beloning verwerkt en opgeslagen'});
+   await reward.waitFor();
+   const amount=Number((await reward.innerText()).match(/(\d+) munten verdiend/)[1]);
+   assert.ok(amount>0);
+   await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();
+   await pg.locator('#earned').filter({hasText:`${amount} verdiend`}).waitFor();
+  }finally{await ctx.close();}
+ }
  // G1: een echte worker hervat een hulproute, bewaart zelfstandige successen
  // en keert ook na afbreken terug naar de oorspronkelijke vaardigheid.
  {const {ctx,pg}=await context(1280),p=new Practice();

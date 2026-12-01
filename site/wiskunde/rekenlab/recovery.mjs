@@ -1,4 +1,4 @@
-import {Practice} from './session.mjs';
+import {Practice,validScope} from './session.mjs';
 import {skills} from './skills.mjs';
 import {generate} from './generators.mjs';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -54,6 +54,9 @@ export function recover(saved){
   if(session!==null&&session!==undefined){
    if(!object(session)||session.schema!==1||!id(session.sessionId)||!Array.isArray(session.skillIds)||!session.skillIds.length||session.skillIds.some(key=>!Object.hasOwn(skills,key))||!unique(session.skillIds)||!['lesson','support','adaptive'].includes(session.mode)||!Number.isInteger(session.seed)||!Array.isArray(session.results)||!Array.isArray(session.events))throw Error('sessie');
    session=structuredClone(session);
+   if(session.scope!==undefined&&(!validScope(session.scope,session.skillIds)||
+    session.results.some(row=>!session.scope.includes(row.skillId))||
+    (session.pending&&!session.scope.includes(session.pending.skillId))))throw Error('selectie onderdeel');
    if(session.support&&!route(session.support)){delete session.support;warnings.push('oude sessieroute');}
    if(session.returnTo&&!Object.hasOwn(skills,session.returnTo)){delete session.returnTo;warnings.push('oude sessieterugkeer');}
    const candidate=new Practice(learner,session);validateSummary(candidate.summary());
