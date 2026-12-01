@@ -36,6 +36,9 @@
 .drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .drie div{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:.9rem}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}.uitlees{grid-template-columns:repeat(2,minmax(0,1fr))}.drie{grid-template-columns:1fr}}
+.vtabel{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+.vtabel th,.vtabel td{border:1px solid var(--line);padding:4px 10px;text-align:right}
+.vtabel th{text-align:left;background:var(--wash)}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -49,6 +52,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
     <a class="leren-link" href="../../leren/index.html?lab=kracht-en-beweging">Zo leer je dit</a>
   </header>
 
@@ -75,6 +79,7 @@
     <p><b>Model.</b> Luchtwrijving F = k · v², rolwrijving F = c · m · g (constant zolang het voertuig rijdt). Numerieke integratie met kleine tijdstappen. De halfpipe is een vlakke bodem van 4 m met twee kwartcirkels (straal 3,5 m); wrijving als constante vertraging langs de baan. Vallen met luchtwrijving: twee ballen van gelijke grootte (diameter 22 cm, c<sub>w</sub> = 0,47). In opgaven staat steeds welke g je gebruikt (10 of 9,8 N/kg).</p>
     <p><b>Opgaven.</b> Eigen opgaven in de stijl van de methode en van examenopgaven (skateboarder in een halfpipe, bal van een toren, twee ballen met verschillende massa, hijsen met een kraan). Er zijn geen examenteksten overgenomen.</p>
     <p><b>Leerpad.</b> Negen onderdelen, rondes van 6 opgaven, 5 foutloos = beheerst. Voortgang alleen in deze browser (<code>kracht-en-beweging-voortgang</code>).</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan vier extra onderdelen bij de paragraaf Kracht en versnelling: luchtwrijving aflezen uit een tabel (topsnelheid, versnelling bij een bepaalde snelheid, v²), de vrije val (a = g = 9,8 m/s², parachutist met luchtwrijving), actie en reactie en schuifwrijving, en als verdieping F = ½ · c<sub>w</sub> · ρ · A · v² (ρ<sub>lucht</sub> = 1,2 kg/m³). De vwo-onderdelen rekenen met g = 9,8 N/kg; de bestaande onderdelen houden hun eigen waarde. <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau11</code> tot en met <code>#niveau14</code> starten direct een vwo-ronde. Eigen opgaven, geen kopieën uit het boek.</p>
   </details>
   <nav class="row small" aria-label="Andere apps"><a href="../bewegingslab/">Bewegingsdiagrammen</a> · <a href="../verkeerslab.html">Remweg en veiligheid</a></nav>
 </div>
