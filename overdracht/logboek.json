@@ -2322,5 +2322,25 @@
     "bewijsbestanden": [
       "techniek/motorenlab/index.html"
     ]
+  },
+  {
+    "id": "wat-is-nieuw-knop",
+    "publicatiedatum": null,
+    "titel": "Wat is nieuw staat nu bovenaan",
+    "omschrijving": "Op de startpagina vind je Wat is nieuw nu als knop in de bovenbalk. Op de telefoon staat het in het menu.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wat is er nieuw?",
+    "url": "wat-is-er-nieuw/index.html",
+    "type": "verbeterd",
+    "prs": [
+      922
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.css"
+    ]
   }
 ]
