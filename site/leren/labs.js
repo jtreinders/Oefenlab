@@ -189,4 +189,7 @@ window.LEREN_LABS = [
 
   { id: 'elektrochemielab', titel: 'Elektrochemie', vak: 'scheikunde', bestand: '../scheikunde/elektrochemielab/index.html',
     banken: [{ bank: 'elektrochemie', ld: ['cel', 'stroom', 'halfreacties', 'bronspanning', 'apparaten', 'energie', 'transitie'] }] },
+
+  { id: 'enzymen', titel: 'Enzymen', vak: 'scheikunde', bestand: '../scheikunde/enzymen/index.html',
+    banken: [{ bank: 'enzymen', ld: ['begrip', 'specifiek', 'activering', 'snelheid', 'omstandigheden', 'remmers'] }] },
 ];

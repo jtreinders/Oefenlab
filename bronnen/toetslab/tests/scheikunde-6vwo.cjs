@@ -26,6 +26,9 @@ const BANKEN={
     ec10:[0.34-(-0.76),'V'], ec11:[0.80-(-2.37),'V'], ec12:[1.69-(-0.36),'V'],
     ec17:[1.8/12,'MJ/kg'], ec18:[3.0*3.6,'MJ'], ec19:[0.70*0.55*100,'%'], ec20:[90/250*100,'%'],
   },
+  enzymen:{
+    ez12:[12/4.0,'mmol/min'], ez13:[2**((35-15)/10),'keer'],
+  },
 };
 function laad(ID){
   const opslag=new Map(), elementen=new Map();
