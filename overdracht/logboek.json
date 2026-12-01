@@ -229,5 +229,26 @@
       "natuurkunde/krachten/krachten-tekenen.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "kracht-en-beweging-vwo3",
+    "publicatiedatum": null,
+    "titel": "Kracht en beweging op vwo-niveau",
+    "omschrijving": "Kies rechtsboven vwo 3. Er zijn vier extra onderdelen: luchtwrijving uit een tabel, de vrije val, actie en reactie, en als verdieping de luchtwrijvingsformule.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      832
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/index.html",
+      "natuurkunde/kracht-en-beweging/app.js",
+      "leren/labs.js"
+    ]
   }
 ]

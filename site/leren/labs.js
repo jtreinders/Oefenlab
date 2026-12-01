@@ -88,6 +88,9 @@ window.LEREN_LABS = [
   { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },
 
+  { id: 'kracht-en-beweging-vwo3', titel: 'Kracht, beweging en energie (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/?niveau=vwo3',
+    banken: [{ bank: 'krachten-vwo3', ld: ['fma', 'weerstand', 'val', 'paren'] }] },
+
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
     banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
 
