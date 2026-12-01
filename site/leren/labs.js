@@ -183,4 +183,7 @@ window.LEREN_LABS = [
 
   { id: 'buffers', titel: 'Buffers', vak: 'scheikunde', bestand: '../scheikunde/buffers/index.html',
     banken: [{ bank: 'buffers', ld: ['ph', 'werking', 'phbuffer', 'toevoegen', 'bereiden', 'verdunnen', 'context'] }] },
+
+  { id: 'amfolyten', titel: 'Amfolyten', vak: 'scheikunde', bestand: '../scheikunde/amfolyten/index.html',
+    banken: [{ bank: 'amfolyten', ld: ['herken', 'reacties', 'zuurbase', 'diagram', 'reken', 'context'] }] },
 ];

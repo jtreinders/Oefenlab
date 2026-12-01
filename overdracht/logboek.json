@@ -356,5 +356,24 @@
       "leren/labs.js",
       "scheikunde/buffers/index.html"
     ]
+  },
+  {
+    "id": "amfolyten-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Amfolyten",
+    "omschrijving": "Bij Amfolyten (6 vwo) kun je nu een oefentoets maken over zuur- en basewerking, verdelingsdiagrammen en de pH van een amfolytoplossing, en met Zo leer je dit je leren plannen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/amfolyten.vragen.js",
+      "leren/labs.js",
+      "scheikunde/amfolyten/index.html"
+    ]
   }
 ]
