@@ -1186,5 +1186,24 @@
       "techniek/laslab/index.html",
       "techniek/laslab/kern.js"
     ]
+  },
+  {
+    "id": "warmtepomp-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp: meer onderdelen en uitleg",
+    "omschrijving": "In het Warmtepomplab zie je nu de ventilatoren, de cv-pomp, de motor van de compressor, de filterdroger en bij de airco de vierwegklep. Nieuwe uitleg over druk en kookpunt, oververhitting, ontdooien en veilig werken met propaan.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      917
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html"
+    ]
   }
 ]
