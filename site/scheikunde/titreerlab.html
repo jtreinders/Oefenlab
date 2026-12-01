@@ -33,6 +33,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-b
 nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
 nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
 nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
+.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}.leren-link:hover{border-color:var(--vak)}
 .score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
 
 .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -408,6 +409,7 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
       <button role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
       <button role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../leren/index.html?lab=titreerlab">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -1155,7 +1157,8 @@ function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('na
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[t](); window.scrollTo({top:0}); }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
-setTab('oefen');
+// Deeplink vanuit Zo leer je dit: ?tab=oefen, ?tab=vrij of ?tab=uitleg
+{const t=new URLSearchParams(location.search).get('tab');setTab(['oefen','vrij','uitleg'].includes(t)?t:'oefen');}
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
 window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
 

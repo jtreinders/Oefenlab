@@ -934,5 +934,27 @@
       "onderdelen.js",
       "img/laslab.jpg"
     ]
+  },
+  {
+    "id": "titreerlab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Titreren",
+    "omschrijving": "Bij het Titreerlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over indicatoren, nauwkeurig titreren, de concentratie berekenen en verdunnen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      880
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "toetslab/banken/titreren.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]
