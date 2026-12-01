@@ -2198,9 +2198,9 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -2216,10 +2216,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan."
+          "boundary": "Op hogere niveaus vraagt de opgave een product gevolgd door aftrekken, of aftrekken gevolgd door delen. Opgaven kunnen een overbodig gegeven bevatten."
         }
       ],
-      "missing": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -2232,7 +2232,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2282,7 +2282,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.15"
@@ -3186,16 +3186,17 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "b.order"
+        "b.order",
+        "b.compare"
       ],
       "sourcePrototype": null,
       "evidence": [
@@ -3204,10 +3205,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling."
+          "boundary": "Orden meerdere waarden bij oplopende of aflopende opdrachten. Gebruik Breuken vergelijken voor de gelijkheid van twee waarden."
         }
       ],
-      "missing": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "choice",
@@ -3220,7 +3221,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3264,7 +3265,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.11"
@@ -3289,9 +3290,9 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -3308,10 +3309,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip."
+          "boundary": "De gelijknamige variant oefent beide bewerkingen. De delen houden dezelfde grootte. De aftrekking heeft een niet-negatieve uitkomst."
         }
       ],
-      "missing": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3323,7 +3324,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3379,7 +3380,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -3404,9 +3405,9 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -3423,10 +3424,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra."
+          "boundary": "De ongelijknamige varianten oefenen verhoudingen tussen veelvoudnoemers, gedeelde factoren en onderling ondeelbare noemers."
         }
       ],
-      "missing": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3438,7 +3439,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3501,7 +3502,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -3743,9 +3744,9 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -3761,10 +3762,10 @@
           "tests": [
             "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
+          "boundary": "Bereken het aantal keer dat de ene breukwaarde in de andere past. De omkeerfactor wordt ook apart gevraagd. De deler is nooit nul."
         }
       ],
-      "missing": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3776,7 +3777,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3827,7 +3828,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -4290,9 +4291,9 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -4308,10 +4309,10 @@
           "tests": [
             "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
-          "boundary": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd."
+          "boundary": "Bereken een product of ontbrekende factor. De schattingsvariant vraagt de uitkomst op een heel getal."
         }
       ],
-      "missing": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number"
@@ -4323,7 +4324,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4373,7 +4374,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.13"
@@ -9790,9 +9791,9 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -9808,10 +9809,10 @@
           "tests": [
             "bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs"
           ],
-          "boundary": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
+          "boundary": "Oefen meetstappen, afronden, meetintervallen en de beslissing of een verschil aantoonbaar is. Een open praktijkmeting vraagt eigen beoordeling."
         }
       ],
-      "missing": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -9824,7 +9825,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -9874,7 +9875,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.m.02"
@@ -13562,9 +13563,9 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -13580,10 +13581,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd."
+          "boundary": "Vul een lineaire tussen- of eindwaarde in. Vanaf een hoger niveau varieert ook de stapgrootte in de invoer."
         }
       ],
-      "missing": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "table",
@@ -13597,7 +13598,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13653,7 +13654,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.01"
@@ -13899,17 +13900,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.point",
-        "c.graph"
+        "c.point"
       ],
       "sourcePrototype": null,
       "evidence": [
@@ -13918,10 +13918,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen."
+          "boundary": "Plaats één of twee gegeven punten. De opgaven variëren in assenbereik, kwadrant en hele of halve coördinaten."
         }
       ],
-      "missing": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "coordinates",
@@ -13935,7 +13935,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13986,7 +13986,7 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.02"
@@ -14247,9 +14247,9 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -14265,10 +14265,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit."
+          "boundary": "Vul de tabel in, kies een schaal, plaats vier punten en leg de lijn met twee punten vast."
         }
       ],
-      "missing": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14283,7 +14283,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14353,7 +14353,7 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"

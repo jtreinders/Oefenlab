@@ -152,20 +152,20 @@
     },
     {
       "id": "rk.g.021",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 66,
       "prerequisiteDependents": 4,
       "poVmboRelevance": "po6",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.020"
       ]
@@ -195,20 +195,20 @@
     },
     {
       "id": "rk.g.031",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 66,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po6",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.024",
         "rk.g.008",
@@ -343,40 +343,40 @@
     },
     {
       "id": "rk.g.030",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 62,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "po7",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.029"
       ]
     },
     {
       "id": "rk.g.032",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 62,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "po7",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.027",
         "rk.g.031",
@@ -618,20 +618,20 @@
     },
     {
       "id": "rk.b.004",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 48,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po7",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.b.001",
         "rk.g.012"
@@ -888,20 +888,20 @@
     },
     {
       "id": "rk.g.040",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 42,
       "prerequisiteDependents": 3,
       "poVmboRelevance": "po7",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.036",
         "rk.g.012"
@@ -972,20 +972,20 @@
     },
     {
       "id": "rk.b.007",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 40,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "vo12",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.b.005",
         "rk.g.044"
@@ -2012,20 +2012,20 @@
     },
     {
       "id": "rk.g.035",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 30,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.034",
         "rk.g.013",
@@ -2288,20 +2288,20 @@
     },
     {
       "id": "rk.b.010",
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "score": 24,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "hoog",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.b.005",
         "rk.b.007",
@@ -3070,20 +3070,20 @@
     },
     {
       "id": "rk.m.010",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 12,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "selectedForNextRound": false,
-      "needed": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.m.008",
         "rk.g.038"

@@ -187,7 +187,7 @@ const rows=catalog.map(s=>{
  const activeRuntimeIds=active?[s.id]:reuse?.ids??legacy;
  // Elke actieve route gebruikt de gedeelde hint, antwoordfeedback,
  // Vrij proberen en reeksen met munten. Houd een inhoudelijk tekort apart.
- const practiceReady=active?(!gap||oefenrouteGereed.has(s.id)):Boolean(reuse);
+ const practiceReady=Boolean(reuse)||(active&&(!gap||oefenrouteGereed.has(s.id)));
  const explained=activeRuntimeIds.filter(heeftVakuitleg);
  const vakuitleg={
   aanwezig:activeRuntimeIds.length>0&&explained.length===activeRuntimeIds.length,
