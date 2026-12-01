@@ -436,9 +436,9 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/natuurkunde/spectrumlab/index.html",
-      "site/natuurkunde/spectrumlab/app.js",
-      "site/natuurkunde/spectrumlab/model.js"
+      "natuurkunde/spectrumlab/index.html",
+      "natuurkunde/spectrumlab/app.js",
+      "natuurkunde/spectrumlab/model.js"
     ]
   }
 ]
