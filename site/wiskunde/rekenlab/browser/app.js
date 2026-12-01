@@ -258,6 +258,15 @@ function render(){
  }
  if(p==='structured-fields'){
   structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:(!d.round4s&&!d.round4t&&!d.round4u&&!d.round4v)||!free});
+  if(d.round4xVisual?.soort==='grafiek'){
+   const {lijnen,punten,xStep}=d.round4xVisual;
+   setupGraph('graph-read',{bounds:lijnen,shown:punten,xStep,connectPoints:true});
+   const alternatief=document.createElement('details');
+   alternatief.innerHTML='<summary>Grafiekpunten als tabel</summary>'+
+    table(punten.map(punt=>punt.x),punten.map(punt=>punt.y),false);
+   $('visual').append(alternatief);
+  }
+  if(d.round4xVisual?.soort==='tabellen')mountRound4v($('visual'),{id:q.skillId,visual:d.round4xVisual},structuredFields);
   if(d.round4v)mountRound4v($('visual'),d.round4v,structuredFields);
   if(d.round4u)mountRound4u($('visual'),d.round4u,structuredFields);
   if(d.round4t)mountRound4t($('visual'),d.round4t,structuredFields,{questionId:q.questionId,store:!free});
@@ -397,7 +406,8 @@ function render(){
  $('prompt').focus();
 }
 function setupGraph(p,d){
- graph={points:[],line:[],target:'points',scale:{...d.bounds,xStep:1,yStep:Math.max(1,Math.ceil((d.bounds.yMax-d.bounds.yMin)/10))}};
+ graph={points:[],line:[],target:'points',readOnly:p==='graph-read',connectPoints:d.connectPoints,
+  scale:{...d.bounds,xStep:d.xStep??1,yStep:d.connectPoints?1:Math.max(1,Math.ceil((d.bounds.yMax-d.bounds.yMin)/10))}};
  $('visual').insertAdjacentHTML('beforeend','<div id="graph-box"></div>');
  if(p==='graph-read'){graph.points=d.shown;draw(true);return;}
  const scale=p==='graph'?`<details open><summary>Schaalverdeling kiezen</summary><p>De getallen zijn aswaarden. De stap is de waarde tussen twee roosterlijnen.</p><div class="scale">${[['xMin','x begin'],['xMax','x einde'],['xStep','x stap'],['yMin','y begin'],['yMax','y einde'],['yStep','y stap']].map(([key,label])=>`<label>${label}<input id="scale-${key}" class="ol-input" value="${graph.scale[key]}" inputmode="decimal"></label>`).join('')}</div><button id="apply-scale" type="button" class="ol-btn-ghost">Pas schaal toe</button></details>`:'';
@@ -420,10 +430,14 @@ function draw(readonly=false){
  svg+='<text x="580" y="365">x</text><text x="22" y="22">y</text>';
  if(s.xMin<=0&&s.xMax>=0)svg+=`<line class="axis" x1="${X(0)}" x2="${X(0)}" y1="30" y2="340"/>`;
  if(s.yMin<=0&&s.yMax>=0)svg+=`<line class="axis" y1="${Y(0)}" y2="${Y(0)}" x1="54" x2="564"/>`;
- const line=readonly?[graph.points[0],graph.points.at(-1)]:graph.line;
+ const line=readonly&&!graph.connectPoints?[graph.points[0],graph.points.at(-1)]:graph.line;
+ if(graph.connectPoints){
+  svg+=`<polyline class="line" fill="none" points="${graph.points.map(p=>`${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;
+ }
  if(line.length===2&&line[1].x!==line[0].x){const m=(line[1].y-line[0].y)/(line[1].x-line[0].x),b=line[0].y-m*line[0].x;svg+=`<line clip-path="url(#plot-clip)" class="line" x1="54" y1="${Y(m*s.xMin+b)}" x2="564" y2="${Y(m*s.xMax+b)}"/>`;}
  for(const point of [...graph.points,...graph.line])svg+=`<circle class="point" cx="${X(point.x)}" cy="${Y(point.y)}" r="5"/>`;
  svg+='</svg>';$('graph-box').innerHTML=svg;
+ if(graph.connectPoints)$('plot').setAttribute('aria-label','Lijngrafiek. Onder de grafiek staan de punten in een tabel.');
  if($('placed'))$('placed').textContent='Punten: '+graph.points.map(p=>`(${displayNumber(p.x)}; ${displayNumber(p.y)})`).join(', ')+' · Lijnpunten: '+graph.line.map(p=>`(${displayNumber(p.x)}; ${displayNumber(p.y)})`).join(', ');
  if(!readonly)$('plot').onpointerdown=e=>{const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());if(local.x<51||local.x>567||local.y<27||local.y>343)return;const px=Math.min(564,Math.max(54,local.x)),py=Math.min(340,Math.max(30,local.y));place({x:Math.round((s.xMin+(px-54)/510*(s.xMax-s.xMin))*10)/10,y:Math.round((s.yMin+(340-py)/310*(s.yMax-s.yMin))*10)/10});};
 }
@@ -439,7 +453,7 @@ function showAssessment(result){answered=true;statisticsFields?.showFeedback(res
 function bindExercise(){
 $('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');root.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',$('precision-representation').value);if(representationHelp)await representationHelp;const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;showAssessment(result);});};
 $('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex,lastCheckedAnswer):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
-$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();structuredFields?.reset();statisticsFields?.reset();for(const button of root.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}root.querySelectorAll('#answer-form input:not(.structured-fields input),#answer-form select:not(.structured-fields select),.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){root.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();structuredFields?.reset();statisticsFields?.reset();for(const button of root.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&!graph.readOnly){graph.points=[];graph.line=[];draw();}root.querySelectorAll('#answer-form input:not(.structured-fields input),#answer-form select:not(.structured-fields select),.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){root.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;updatePanels();}else showResults(await rpc('abort'));});
 }

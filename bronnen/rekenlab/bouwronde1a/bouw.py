@@ -50,11 +50,13 @@ FILES += ['bouwronde4v-b/'+name for name in ('beeld.mjs','index.mjs','rk-g-014.m
 FILES += ['integratie4v/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.css')]
 FILES += ['bouwronde4x-a/'+name for name in ('index.mjs','rk-g-047.mjs','rk-g-048.mjs','rk-g-049.mjs','rk-v-021.mjs','rk-v-026.mjs')]
 FILES += ['bouwronde4x-b/'+name for name in ('index.mjs','rk-g-051.mjs','rk-g-052.mjs','rk-g-053.mjs')]
+FILES += ['bouwronde4y-a/'+name for name in ('index.mjs','rk-g-017.mjs','rk-b-002.mjs','rk-b-008.mjs','rk-b-009.mjs')]
+FILES += ['bouwronde4y-b/'+name for name in ('index.mjs','grafiek.mjs','rk-b-011.mjs','rk-b-012.mjs','rk-b-013.mjs')]
 FILES += ['integratie4x/runtime.mjs']
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde4t-a/','bouwronde4t-b/','integratie4t/','bouwronde4u-a/','bouwronde4u-b/','integratie4u/','bouwronde4v-a/','bouwronde4v-b/','integratie4v/','bouwronde4x-a/','bouwronde4x-b/','integratie4x/')):
+  if name.startswith(('bouwronde4t-a/','bouwronde4t-b/','integratie4t/','bouwronde4u-a/','bouwronde4u-b/','integratie4u/','bouwronde4v-a/','bouwronde4v-b/','integratie4v/','bouwronde4x-a/','bouwronde4x-b/','integratie4x/','bouwronde4y-a/','bouwronde4y-b/')):
    folder=Path(name).parent.name
    ronde=folder.removeprefix('bouwronde').removeprefix('integratie').split('-')[0]
    integratie=folder.startswith('integratie')
@@ -64,6 +66,7 @@ def build(check=False):
    if integratie:
     text=text.replace(f"'../bouwronde{ronde}-a/","'./a/").replace(f"'../bouwronde{ronde}-b/","'./b/")
     text=text.replace("'../bouwronde4s-a/","'../opgaven4s/a/")
+    if ronde=='4x':text=text.replace("'../bouwronde4y-a/","'../opgaven4y/a/").replace("'../bouwronde4y-b/","'../opgaven4y/b/")
    else:
     text=text.replace("'../../../site/wiskunde/rekenlab/","'../../").replace("'../bouwronde4s-a/","'../../opgaven4s/a/").replace("'../bouwronde4s-b/","'../../opgaven4s/b/").replace("'../bouwronde4q/","'../../gegevens4q/")
     text=text.replace("'../bouwronde4m/","'../../rekenen4m/").replace("'../bouwronde4j/","'../../rekenen4j/")

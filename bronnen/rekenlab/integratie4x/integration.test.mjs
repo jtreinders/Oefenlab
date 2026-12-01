@@ -11,7 +11,7 @@ import {newGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
 import {verifyBaseline} from '../historie/baseline.mjs';
 import {round4xIds} from './runtime.mjs';
 
-test('4X registreert acht nieuwe vaardigheden bij de bestaande 115',()=>{
+test('4X registreert vijftien nieuwe vaardigheden bij de bestaande 115',()=>{
  assert.equal(generatorVersion,'2.21.0');
  assert.equal(Object.keys(v220Variants).length,115);
  assert.deepEqual(Object.keys(skills).filter(id=>!Object.hasOwn(v220Variants,id)).sort(),[...round4xIds].sort());

@@ -34,7 +34,7 @@ test('2c historie: 492.500 volledige opgaven en 14 actieve saves exact gelijk aa
 function answerOld(p){const q=generate(p.question()),a=q.answer;return p.submit(q.questionId,a.kind==='graph'?{values:a.values,scale:{...q.data.bounds,xStep:1,yStep:1},points:a.points,line:[a.points[0],a.points.at(-1)]}:a.kind==='sequence'?a.values.join(';'):a.value??'onjuist',1000);}
 
 test('2c: 80.000 geïntegreerde vragen; alle 160 tier/variantcombinaties via onafhankelijk exact orakel',()=>{
- assert.equal(Object.keys(skills).length,123);assert.equal(generatorVersion,'2.21.0');let count=0;
+ assert.equal(Object.keys(skills).length,130);assert.equal(generatorVersion,'2.21.0');let count=0;
  for(const id of decimalIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let i=0;i<500;i++){
@@ -105,7 +105,9 @@ test('2c gemengde tien: contract 1.0, stabiele exports, hervatten en afzonderlij
 test('2c G1: alle actieve doelen blijven bereikbaar met sterk verschillende tiers en onderbrekingen',async()=>{
  const {orakels:round4xA}=await import('../bouwronde4x-a/orakel.mjs');
  const {orakels:round4xB}=await import('../bouwronde4x-b/orakel.mjs');
- const round4xOracles={...round4xA,...round4xB};
+ const {orakels:round4xC}=await import('../bouwronde4y-a/orakel.mjs');
+ const {orakels:round4xD}=await import('../bouwronde4y-b/orakel.mjs');
+ const round4xOracles={...round4xA,...round4xB,...round4xC,...round4xD};
  const {oplossing:round4vOracle}=await import('../integratie4v/orakel.mjs');
  const {oplossing:round4uOracle}=await import('../integratie4u/orakel.mjs');
  const {oplossing:round4tOracle}=await import('../integratie4t/orakel.mjs');
@@ -129,7 +131,7 @@ test('2c G1: alle actieve doelen blijven bereikbaar met sterk verschillende tier
   if(p.session?.status!=='active')start(p,ids,1000,500+i);
   const q=generate(p.next(1000));seen.add(q.skillId);
   if(q.data.scale)p.representation('sequential');
-  const expected=round4xOracles[q.skillId]?round4xOracles[q.skillId](publicQuestion(q)):q.data.round4v?round4vOracle(publicQuestion(q)):q.data.round4u?round4uOracle(publicQuestion(q)):q.data.round4t?round4tOracle(publicQuestion(q)):q.data.round4s?round4sOracle(publicQuestion(q))[0]:q.presentation==='statistics-4q'?statisticsOracle(publicQuestion(q)):q.answer.kind==='fields'?answerFor(q):q.data.fraction4o?round4oOracle(publicQuestion(q)).join(';'):q.data.fraction4n?fractionOracle(publicQuestion(q)).join(';'):q.data.foundation4m?foundationOracle(q):q.data.arithmetic4j?arithmeticOracle(q):q.skillId==='rk.m.010'?precisionOracle(q):measureIds.includes(q.skillId)?measureOracle(publicQuestion(q)):q.skillId.startsWith('rk.v.')?ratioOracle(q):decimalIds.includes(q.skillId)?oracle(q):['rk.g.002','rk.g.005'].includes(q.skillId)?readingOracle(q):q.skillId.startsWith('rk.')?integerOracle(q):prototypeOracle(q);
+  const expected=round4xOracles[q.skillId]?round4xOracles[q.skillId]({...publicQuestion(q),visual:structuredClone(q.data.round4xVisual)}):q.data.round4v?round4vOracle(publicQuestion(q)):q.data.round4u?round4uOracle(publicQuestion(q)):q.data.round4t?round4tOracle(publicQuestion(q)):q.data.round4s?round4sOracle(publicQuestion(q))[0]:q.presentation==='statistics-4q'?statisticsOracle(publicQuestion(q)):q.answer.kind==='fields'?answerFor(q):q.data.fraction4o?round4oOracle(publicQuestion(q)).join(';'):q.data.fraction4n?fractionOracle(publicQuestion(q)).join(';'):q.data.foundation4m?foundationOracle(q):q.data.arithmetic4j?arithmeticOracle(q):q.skillId==='rk.m.010'?precisionOracle(q):measureIds.includes(q.skillId)?measureOracle(publicQuestion(q)):q.skillId.startsWith('rk.v.')?ratioOracle(q):decimalIds.includes(q.skillId)?oracle(q):['rk.g.002','rk.g.005'].includes(q.skillId)?readingOracle(q):q.skillId.startsWith('rk.')?integerOracle(q):prototypeOracle(q);
   p.submit(q.questionId,q.skillId==='rk.g.036'?'onjuist':expected,1000);
   if(i%11===0)p=restore(p);
  }

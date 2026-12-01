@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
   "generatorVersion": "2.21.0",
-  "activeSkillCount": 123,
+  "activeSkillCount": 130,
   "catalogCount": 162,
   "completedGoalCount": 1,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
@@ -1714,28 +1714,28 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.remainder"
+        "rk.g.017"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-a/rk-g-017.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "remainder",
@@ -1749,7 +1749,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1799,17 +1799,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.07"
         ]
       },
       "priority": {
-        "score": 62,
+        "score": 42,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -13336,28 +13336,28 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.read"
+        "rk.b.002"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-a/rk-b-002.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "table",
@@ -13371,7 +13371,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13422,17 +13422,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.01"
         ]
       },
       "priority": {
-        "score": 48,
+        "score": 28,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po5",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "middel"
       },
@@ -14011,29 +14011,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.formula",
-        "c.graph"
+        "rk.b.008"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-a/rk-b-008.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14048,7 +14047,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14111,17 +14110,17 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 60,
+        "score": 40,
         "prerequisiteDependents": 6,
         "poVmboRelevance": "vo12",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -14136,28 +14135,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.fill"
+        "rk.b.009"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-a/rk-b-009.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14172,7 +14171,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14222,17 +14221,17 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -14378,28 +14377,28 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.interpret"
+        "rk.b.011"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-b/rk-b-011.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14414,7 +14413,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14463,17 +14462,17 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 52,
+        "score": 32,
         "prerequisiteDependents": 4,
         "poVmboRelevance": "po7",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -14488,28 +14487,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.interpret"
+        "rk.b.012"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-b/rk-b-012.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02)."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02).",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14524,7 +14523,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14569,17 +14568,17 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02)."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 40,
+        "score": 20,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },
@@ -14594,28 +14593,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "c.interpret"
+        "rk.b.013"
       ],
       "sourcePrototype": null,
       "evidence": [
         {
-          "source": "site/wiskunde/rekenlab/generators-v2.mjs",
+          "source": "bronnen/rekenlab/bouwronde4y-b/rk-b-013.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/model.test.mjs"
           ],
-          "boundary": "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie."
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -14630,7 +14629,7 @@
         "needed": true
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14686,17 +14685,17 @@
           "passende toegankelijke representatie beoordelen"
         ],
         "didactic": [
-          "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "gedeeltelijke bestaande maker",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "middel"
       },

@@ -25,7 +25,7 @@ test('4N bewaart 74 definities, policies en de gerichte historische beoordelinge
  const baseline=read('./registry-2110.json');
  const [fixture]=read('./v211-baseline.json').fixtures;
  assert.equal(generatorVersion,'2.21.0');
- assert.equal(Object.keys(skills).length,123);
+ assert.equal(Object.keys(skills).length,130);
  assert.deepEqual(v211Variants,fixture.cohort);
  for(const [id,skill] of Object.entries(baseline.skills)){
   assert.deepEqual(v219SkillDefinitions[id],skill);

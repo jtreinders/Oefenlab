@@ -2,7 +2,10 @@
 import {kandidaten as pakketA} from './a/index.mjs';
 import {kandidaten as pakketB} from './b/index.mjs';
 
-const makers = new Map([...pakketA,...pakketB].map(maker=>[maker.id,maker]));
+import {kandidaten as pakketC} from '../opgaven4y/a/index.mjs';
+import {kandidaten as pakketD} from '../opgaven4y/b/index.mjs';
+
+const makers = new Map([...pakketA,...pakketB,...pakketC,...pakketD].map(maker=>[maker.id,maker]));
 const definities = [
  ['rk.g.047','Machten met gehele exponenten','G',['rk.g.012'],
   ['Kwadraten','Tweede en derde machten','Nul en positieve machten','Grotere positieve machten','Negatieve machten']],
@@ -20,6 +23,20 @@ const definities = [
   ['Haakjes in de teller','Grotere tellers','Ook haakjes in de noemer','Grotere quotiënten','Controle met grotere waarden']],
  ['rk.g.053','Afronden in een situatie','G',['rk.g.038'],
   ['Geld, decimeters en hele kilo’s','Grotere bedragen en maten','Ook centimeters','Grotere contexten','Nauwkeurigheid en veilige grenzen']],
+ ['rk.g.017','Een rest in een situatie interpreteren','G',['a.remainder'],
+  ['Kleine groepen','Meer personen of voorwerpen','Grotere delers','Grotere groepen','Ook grote aantallen']],
+ ['rk.b.002','Tabelgegevens vergelijken','C',['rk.b.001'],
+  ['Vier rijen','Verschillen en uitersten','Vijf rijen','Onregelmatige meetwaarden','Meer variatie in meetwaarden']],
+ ['rk.b.008','Een formule invullen','C',['c.formula'],
+  ['Positieve invoer','Grotere invoer','Ook negatieve invoer','Halve coëfficiënten','Grotere getallen en tekens']],
+ ['rk.b.009','Een lineaire regel opstellen','C',['c.fill'],
+  ['Gegeven beginwaarde','Verandering per eenheid','Ook zonder x = 0','Ongelijke stappen','Grotere verschillen']],
+ ['rk.b.011','Grafiekwaarden en extrema lezen','C',['rk.b.006'],
+  ['Hele coördinaten','Grotere verschillen','Andere horizontale schaal','Ook negatieve waarden','Grotere intervallen']],
+ ['rk.b.012','Grafiekverloop en perioden','C',['rk.b.011'],
+  ['Eén stap','Grotere hoogteverschillen','Andere horizontale schaal','Ook negatieve x-waarden','Grotere perioden']],
+ ['rk.b.013','Verandering over een interval','C',['rk.b.011'],
+  ['Verschil met teken','Meer begin- en eindpunten','Intervallen in meerdere stappen','Exact gemiddelde','Grotere intervallen en tekens']],
 ];
 
 export const round4xIds = [...makers.keys()];
@@ -32,7 +49,7 @@ export const round4xPolicies = Object.fromEntries(round4xRows.map(({id,variants}
 
 export function makeRound4xQuestion(skillId,tier,variant,trek){
  const {vraag,oplossingen,fouten,signalen,hints,uitleg} = makers.get(skillId).make(tier,variant,trek);
- const exactBreuk = skillId==='rk.g.047'||skillId==='rk.v.021';
+ const exactBreuk = ['rk.g.047','rk.v.021','rk.b.013'].includes(skillId);
  const fields = vraag.velden.map(({id,label,options,notation})=>({
   id,label,options,notation,kind:options?'keuze':exactBreuk?'tekst':'decimaal',
  }));
@@ -40,7 +57,7 @@ export function makeRound4xQuestion(skillId,tier,variant,trek){
   prompt:vraag.prompt,
   instruction:exactBreuk?'Vul een exact getal in. Je mag een breuk gebruiken.':'Vul de gevraagde velden in.',
   presentation:'structured-fields',
-  data:{fields},
+  data:{fields,...(vraag.visual?{round4xVisual:vraag.visual}:{})},
   answer:{kind:'round4s-fields',hints,explanation:uitleg,oplossingen,fouten,velden:vraag.velden},
   features:{
    contentKey:vraag.prompt,coverageKey:variant,coverageSignals:signalen,

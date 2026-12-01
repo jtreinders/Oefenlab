@@ -1,21 +1,19 @@
 # Actuele dekking van Rekenlab
 
-Rekenlab telt **123 actieve vaardigheden** bij generator **2.21.0**.
+Rekenlab telt **130 actieve vaardigheden** bij generator **2.21.0**.
 Van de **162 ontwerpdoelen** zijn er **1 af**.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 47 | 1 | 1 |
+| Getallen | 54 | 54 | 1 | 1 |
 | Verhoudingen | 26 | 26 | 0 | 0 |
-| Meten en meetkunde | 42 | 21 | 0 | 0 |
-| Verbanden | 40 | 12 | 0 | 0 |
+| Meten en meetkunde | 42 | 22 | 0 | 0 |
+| Verbanden | 40 | 21 | 0 | 0 |
 
 | Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| wacht op uitleg | 105 |
-| gedeeltelijke runtimeoverlap | 14 |
+| wacht op uitleg | 122 |
 | af | 1 |
-| gedeeltelijk actief | 3 |
 | bronprototype | 3 |
 | ontbreekt | 36 |
 
