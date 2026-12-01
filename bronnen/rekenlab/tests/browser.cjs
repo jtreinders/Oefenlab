@@ -102,21 +102,6 @@ async function main(){
    console.log(`PASS basisscherm ${width}px: ${checked} combinaties`);
   }finally{await ctx.close();}
  }
- const ids=Object.keys(skills);
- const narrow=Promise.allSettled(process.env.REKENLAB_QUICK?[]:[screen(390,ids),screen(768,ids)]);
- const desktop=Promise.allSettled(process.env.REKENLAB_QUICK?[screen(1280,[],true)]:[
-  screen(1280,ids.filter((_,index)=>index%2===0),true),
-  screen(1280,ids.filter((_,index)=>index%2===1)),
- ]);
- // De leesproef hergebruikt de capaciteit zodra de korte matrices klaar zijn.
- reading=narrow.then(()=>require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base}))
-  .then(()=>null,error=>error);
- const screens=(await Promise.all([narrow,desktop])).flat();
- const screenErrors=screens.filter(r=>r.status==='rejected');if(screenErrors.length)throw new AggregateError(screenErrors.map(r=>r.reason),screenErrors.map(r=>r.reason.stack).join('\n'));
- {const {ctx,pg}=await context(390,true);const q=await fixture(pg,'c.graph',2);await fill(pg,q,'touch');await pg.screenshot({path:path.join(root,'../rekenlab-mobiel.png'),fullPage:true});await ctx.close();}
- {const {ctx,pg}=await context(1280);const q=await fixture(pg,'a.mul');await pg.locator('#hint').click();await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);let saved=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(saved.session.results.length,1);assert.equal(saved.session.results[0].correct,false);assert.equal(saved.session.results[0].helped,true);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.locator('#abort').click();await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/afgebroken/);await ctx.close();}
- {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await pg.locator('#abort').click();await pg.locator('#again').click();await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#progress').innerText(),/telt niet mee/);await ctx.close();}
- {const {ctx,pg}=await context(1280);await fixture(pg,'a.mul');for(let i=0;i<10;i++){const pending=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending);await fill(pg,generate(pending));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/Reeks afgerond: 10 van 10/);await ctx.close();}
  {const {ctx,pg}=await context(390);
   try{
    const lab=base+'/wiskunde/rekenlab/';
@@ -128,6 +113,7 @@ async function main(){
    assert.match(await pg.locator('#skill-explanation').innerText(),/Verdeel de afstand van 0 tot 1 in vier gelijke stukken/);
    await pg.locator('#explain-skill').selectOption('b.add');
    await pg.getByRole('heading',{name:'Zo werkt het',exact:true}).waitFor();
+   console.log('PASS vakuitleg: een specifieke vaardigheid toont het voorbeeld; ontbrekende uitleg valt terug op Zo werkt het.');
    await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
    assert.equal(await pg.locator('#module').inputValue(),'B');
    assert.equal(await pg.locator('#skill').inputValue(),'b.add');
@@ -157,6 +143,7 @@ async function main(){
    assert.ok(amount>0);
    await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();
    await pg.locator('#earned').filter({hasText:`${amount} verdiend`}).waitFor();
+   console.log(`PASS rekenonderdeel: directe link, tabinvoer, 10 opgaven en ${amount} munten in Rekenhuis.`);
   }finally{await ctx.close();}
  }
  {const {ctx,pg}=await context(390);
@@ -184,8 +171,24 @@ async function main(){
    await pg.locator('svg.graph polyline').waitFor();
    await pg.reload();
    await pg.locator('svg.graph polyline').waitFor();
+   console.log('PASS grafiekopgave: aflezen, tabel, exacte antwoorden en hervatten.');
   }finally{await ctx.close();}
  }
+ const ids=Object.keys(skills);
+ const narrow=Promise.allSettled(process.env.REKENLAB_QUICK?[]:[screen(390,ids),screen(768,ids)]);
+ const desktop=Promise.allSettled(process.env.REKENLAB_QUICK?[screen(1280,[],true)]:[
+  screen(1280,ids.filter((_,index)=>index%2===0),true),
+  screen(1280,ids.filter((_,index)=>index%2===1)),
+ ]);
+ // De leesproef hergebruikt de capaciteit zodra de korte matrices klaar zijn.
+ reading=narrow.then(()=>require('./browser-reading.cjs')({context,fixture,load,saved,fill,skills,Practice,generate,root,base}))
+  .then(()=>null,error=>error);
+ const screens=(await Promise.all([narrow,desktop])).flat();
+ const screenErrors=screens.filter(r=>r.status==='rejected');if(screenErrors.length)throw new AggregateError(screenErrors.map(r=>r.reason),screenErrors.map(r=>r.reason.stack).join('\n'));
+ {const {ctx,pg}=await context(390,true);const q=await fixture(pg,'c.graph',2);await fill(pg,q,'touch');await pg.screenshot({path:path.join(root,'../rekenlab-mobiel.png'),fullPage:true});await ctx.close();}
+ {const {ctx,pg}=await context(1280);const q=await fixture(pg,'a.mul');await pg.locator('#hint').click();await pg.locator('#answer').fill('fout');await pg.locator('#check').click();await pg.locator('#next').waitFor({state:'visible'});await fill(pg,q);let saved=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')));assert.equal(saved.session.results.length,1);assert.equal(saved.session.results[0].correct,false);assert.equal(saved.session.results[0].helped,true);await pg.reload();await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();await pg.locator('#abort').click();await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/afgebroken/);await ctx.close();}
+ {const {ctx,pg}=await context(390,false,true);await pg.goto(base+'/wiskunde/rekenlab/');await pg.locator('#skill').selectOption('a.mul');await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#storage').innerText(),/geblokkeerd/);await pg.locator('#abort').click();await pg.locator('#again').click();await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();await pg.locator('#start').click();await pg.locator('#prompt').waitFor();assert.match(await pg.locator('#progress').innerText(),/telt niet mee/);await ctx.close();}
+ {const {ctx,pg}=await context(1280);await fixture(pg,'a.mul');for(let i=0;i<10;i++){const pending=await pg.evaluate(()=>JSON.parse(localStorage.getItem('rekenlab_v1')).session.pending);await fill(pg,generate(pending));await pg.locator('#next').click();if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();}await pg.locator('#result').waitFor({state:'visible'});assert.match(await pg.locator('#result-text').innerText(),/Reeks afgerond: 10 van 10/);await ctx.close();}
  // G1: een echte worker hervat een hulproute, bewaart zelfstandige successen
  // en keert ook na afbreken terug naar de oorspronkelijke vaardigheid.
  {const {ctx,pg}=await context(1280),p=new Practice();
