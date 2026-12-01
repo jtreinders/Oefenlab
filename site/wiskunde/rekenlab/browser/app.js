@@ -9,31 +9,234 @@ import {mountFields} from './structured-fields.js';
 import {mountPrecision} from './precision-ui.js';
 import {deliverResult} from './delivery.js';
 import {mountIntegerLine} from './integer-line.js';
-import {skills,modules} from './skills.js';
+import {skills} from './skills.js';
 import {parse} from './rational.js';
-const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import {labRoot} from './paths.js';
+import {heeftVakuitleg,uitlegPerVaardigheid} from './uitleg/index.js';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
+
+export async function startRekenlab(root, {scope, defaultTab = 'practice'} = {}) {
+const $ = id => root.querySelector('#' + id);
+const available = scope ? scope.map(id => skills[id]) : Object.values(skills);
+const params = new URLSearchParams(location.search);
 const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'}),calls=new Map();
 let initializing=true, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0,lastCheckedAnswer,structuredFields=null,statisticsFields=null,representationHelp=null;
-function rpc(method,...args){return new Promise((resolve,reject)=>{if(workerFailed){reject(Error('Rekenkern niet beschikbaar. Vernieuw de pagina.'));return;}const id=++callId;calls.set(id,{resolve,reject});worker.postMessage({id,method,args});});}
-worker.onmessage=({data})=>{const call=calls.get(data.id);if(!call)return;calls.delete(data.id);if(data.error){call.reject(Error(data.error));return;}snapshot=data.snapshot;save();call.resolve(data.value);};
+const readOnlyCalls = new Set(['preview', 'checkPreview', 'summary']);
+const changedSave = 'Je voortgang is gewijzigd op een andere pagina. Vernieuw deze pagina om verder te gaan.';
+let knownSave;
+function hasNewerSave(){
+ try {
+  return knownSave !== undefined && localStorage.getItem('rekenlab_v1') !== knownSave;
+ } catch {
+  return false;
+ }
+}
+function rpc(method,...args){
+ return new Promise((resolve,reject)=>{
+  if(workerFailed){reject(Error('Rekenkern niet beschikbaar. Vernieuw de pagina.'));return;}
+  if(!readOnlyCalls.has(method)&&hasNewerSave()){
+   $('storage').textContent = changedSave;
+   reject(Error(changedSave));
+   return;
+  }
+  const id=++callId;
+  calls.set(id,{resolve,reject,method});
+  worker.postMessage({id,method,args});
+ });
+}
+worker.onmessage=({data})=>{
+ const call=calls.get(data.id);
+ if(!call)return;
+ calls.delete(data.id);
+ if(data.error){call.reject(Error(data.error));return;}
+ if(!readOnlyCalls.has(call.method) && hasNewerSave()){
+  $('storage').textContent = changedSave;
+  call.reject(Error(changedSave));
+  return;
+ }
+ snapshot=data.snapshot;
+ if(!readOnlyCalls.has(call.method)) save();
+ call.resolve(data.value);
+};
 worker.onerror=()=>{workerFailed=true;navigationFailures++;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
-function save(){try{const raw=JSON.stringify(snapshot);localStorage.setItem('rekenlab_v1',raw);snapshotStored=localStorage.getItem('rekenlab_v1')===raw;if(!snapshotStored)throw Error('Opslag niet bevestigd');$('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';}catch{snapshotStored=false;$('storage').textContent='Opslaan is geblokkeerd of niet bevestigd. Je voortgang is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Blijf op deze pagina om verder te oefenen.';}}
+function save(){
+ try {
+  const raw=JSON.stringify(snapshot);
+  localStorage.setItem('rekenlab_v1',raw);
+  knownSave=localStorage.getItem('rekenlab_v1');
+  snapshotStored=knownSave===raw;
+  if(!snapshotStored)throw Error('Opslag niet bevestigd');
+  $('storage').textContent='Je voortgang wordt alleen in deze browser bewaard.';
+ } catch {
+  snapshotStored=false;
+  $('storage').textContent='Opslaan is geblokkeerd of niet bevestigd. Je voortgang is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Blijf op deze pagina om verder te oefenen.';
+ }
+}
 function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
 async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){navigationFailures++;notice('! '+e.message,'hint');}finally{busy=false;}}
-function options(){const mod=$('module').value;$('skill').innerHTML='<option value="all">Alle vaardigheden in deze keuze</option>'+Object.values(skills).filter(s=>mod==='all'||s.module===mod).map(s=>`<option value="${s.id}">${esc(s.label)}</option>`).join('');}
-$('module').addEventListener('change',options);options();
-$('skill-count').textContent=`Deze proef bevat ${Object.keys(skills).length} vaardigheden. `;
-function selected(){return $('skill').value==='all'?Object.values(skills).filter(s=>$('module').value==='all'||s.module===$('module').value).map(s=>s.id):[$('skill').value];}
-for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
- tab=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b===button)));
- $('explain').hidden=tab!=='explain';$('setup').hidden=tab==='explain'||!!q||!!lastSummary;$('exercise').hidden=tab==='explain'||!q;$('result').hidden=tab==='explain'||!!q||!lastSummary;
- if(!q)$('start').textContent=tab==='free'?'Probeer een losse opgave':'Start tien opgaven';
-};
+function options(){
+ const mod = $('module').value;
+ const choices = available.filter(skill => mod === 'all' || skill.module === mod);
+ $('skill').innerHTML = '<option value="all">Alle vaardigheden in deze keuze</option>' +
+  choices.map(skill => `<option value="${skill.id}">${esc(skill.label)}</option>`).join('');
+}
+const moduleSelect = $('module');
+const requestedSkill = available.find(skill => skill.id === params.get('vaardigheid'));
+if(scope){
+ const allowedModules = new Set(available.map(skill => skill.module));
+ for(const option of [...moduleSelect.options]){
+  if(option.value !== 'all' && !allowedModules.has(option.value)) option.remove();
+ }
+ moduleSelect.value = 'all';
+ moduleSelect.closest('label').hidden = allowedModules.size === 1;
+}
+const requestedModule = params.get('module');
+if([...moduleSelect.options].some(option => option.value === requestedModule)) moduleSelect.value = requestedModule;
+if(requestedSkill && requestedModule !== 'all') moduleSelect.value = requestedSkill.module;
+moduleSelect.addEventListener('change', options);
+options();
+if(requestedSkill) $('skill').value = requestedSkill.id;
+$('skill-count').textContent = `Deze proef bevat ${available.length} vaardigheden. `;
+
+const explainSkill = $('explain-skill');
+for(const skill of available) explainSkill.append(new Option(skill.label,skill.id));
+function renderExplanation(){
+ const id = explainSkill.value;
+ const article = $('skill-explanation');
+ const showSkill = heeftVakuitleg(id);
+ $('general-explanation').hidden = showSkill;
+ article.hidden = !showSkill;
+ article.replaceChildren();
+ if(!showSkill) return;
+
+ const {titel,uitleg,voorbeeld,valkuil,animatie} = uitlegPerVaardigheid.get(id);
+ function addText(tag,text){
+  const element = document.createElement(tag);
+  element.textContent = text;
+  article.append(element);
+ }
+ addText('h2',titel);
+ addText('p',uitleg);
+ addText('h3','Voorbeeld');
+ addText('p',voorbeeld);
+ if(valkuil){
+  addText('h3','Let op');
+  addText('p',valkuil);
+ }
+ if(typeof animatie?.bron === 'string' && animatie.bron.trim()){
+  const url = new URL(animatie.bron, labRoot);
+  if(url.origin === labRoot.origin){
+   const video = document.createElement('video');
+   video.src = url.href;
+   video.controls = true;
+   video.playsInline = true;
+   video.preload = 'none';
+   video.setAttribute('aria-label',animatie.titel || titel);
+   article.append(video);
+  }
+ }
+}
+explainSkill.addEventListener('change',()=>{
+ const id = explainSkill.value;
+ const skill = skills[id];
+ if(skill && moduleSelect.value !== 'all' && moduleSelect.value !== skill.module){
+  moduleSelect.value = skill.module;
+  options();
+ }
+ $('skill').value = id;
+ renderExplanation();
+});
+
+function selected(){
+ return $('skill').value === 'all'
+  ? available.filter(skill => moduleSelect.value === 'all' || skill.module === moduleSelect.value).map(skill => skill.id)
+  : [$('skill').value];
+}
+const initialExercise = $('exercise');
+const exerciseTemplate = initialExercise.cloneNode(true);
+const views = new Map([['practice', {element:initialExercise}]]);
+let restoredPractice = null;
+let outsidePractice = false;
+async function transferOutsideResult(summary){
+ outsidePractice = true;
+ $('outside-practice-text').textContent = 'De vorige reeks wordt aan Rekenhuis overgedragen. ';
+ deliveryPending++;
+ try{
+  await deliverResult(summary);
+  outsidePractice = false;
+ }catch{
+  navigationFailures++;
+  $('outside-practice-text').textContent = 'De beloning voor je vorige reeks is nog niet bevestigd. ';
+ }finally{
+  deliveryPending--;
+  updatePanels();
+ }
+}
+function switchExercise(next){
+ const current = free ? 'free' : 'practice';
+ if(next === current) return;
+ views.get(current).state = {q, answered, graph, disposeLine, hintIndex, lastCheckedAnswer,
+  structuredFields, statisticsFields, representationHelp};
+ if(!views.has(next)){
+  views.set(next, {element:exerciseTemplate.cloneNode(true),
+   state:{q:null, answered:false, graph:null, disposeLine:()=>{}, hintIndex:0,
+    lastCheckedAnswer:undefined, structuredFields:null, statisticsFields:null, representationHelp:null}});
+ }
+ const view = views.get(next);
+ views.get(current).element.replaceWith(view.element);
+ ({q, answered, graph, disposeLine, hintIndex, lastCheckedAnswer, structuredFields,
+   statisticsFields, representationHelp} = view.state);
+ free = next === 'free';
+ bindExercise();
+}
+function updatePanels(){
+ const practice = tab === 'practice';
+ $('explain').hidden = tab !== 'explain';
+ $('exercise').hidden = tab === 'explain' || !q;
+ $('result').hidden = !practice || !!q || !lastSummary;
+ $('setup').hidden = tab === 'explain' || !!q || (practice && !!lastSummary);
+ $('outside-practice').hidden = !practice || !outsidePractice;
+ $('start').disabled = workerFailed || initializing || (practice && outsidePractice);
+ $('start').textContent = practice ? 'Start tien opgaven' : 'Probeer een losse opgave';
+}
+async function setTab(next){
+ tab = next;
+ for(const button of root.querySelectorAll('[data-tab]')){
+  button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+ }
+ if(tab === 'explain'){
+  explainSkill.value = $('skill').value;
+  renderExplanation();
+ }else{
+  $('skill-explanation').querySelector('video')?.pause();
+  switchExercise(tab);
+ }
+ if(tab === 'practice' && restoredPractice){
+  const restored = restoredPractice;
+  restoredPractice = null;
+  await resumeExercise(restored);
+ }
+ updatePanels();
+}
+for(const button of root.querySelectorAll('[data-tab]')){
+ button.onclick = () => {
+  if(!initializing) action(() => setTab(button.dataset.tab));
+ };
+}
 $('start').onclick=()=>action(async()=>{
- free=tab==='free';lastSummary=null;$('result').hidden=true;
- q=free?await rpc('preview',{skillId:selected()[0],tier:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]}):await rpc('start',{skillIds:selected(),mode:$('mode').value,seed:crypto.getRandomValues(new Uint32Array(1))[0]});render();
+ if(!free){
+  if(outsidePractice) return;
+  lastSummary=null;
+ }
+ const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+ q=free
+  ? await rpc('preview',{skillId:selected()[0],tier:1,seed})
+  : await rpc('start',{skillIds:selected(),scope,mode:$('mode').value,seed});
+ render();
+ updatePanels();
 });
 const displayNumber=value=>String(value).replace(/(\d)\.(\d)/g,'$1,$2');
 function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${displayNumber(x)}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${displayNumber(xs[i])}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(displayNumber(y))}</td>`).join('')}</tr></tbody></table></div>`;}
@@ -120,7 +323,7 @@ function render(){
  if(!['points','graph','table-input','table-fill','structured-fields','statistics-4q'].includes(p))$('inputs').innerHTML='<label class="answer">Jouw antwoord<input id="answer" class="ol-input" autocomplete="off" spellcheck="false"></label>';
  if(d.options){
   $('inputs').innerHTML='<div class="choice-options" role="group" aria-label="Kies één antwoord">'+d.options.map(o=>`<button type="button" class="ol-btn-ghost" data-choice="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')+'</div><input id="answer" type="hidden" value="">';
-  for(const button of document.querySelectorAll('[data-choice]'))button.onclick=()=>{$('answer').value=button.dataset.choice;for(const other of document.querySelectorAll('[data-choice]'))other.setAttribute('aria-pressed',String(other===button));};
+  for(const button of root.querySelectorAll('[data-choice]'))button.onclick=()=>{$('answer').value=button.dataset.choice;for(const other of root.querySelectorAll('[data-choice]'))other.setAttribute('aria-pressed',String(other===button));};
  }else if(['rk.g.002','rk.g.005'].includes(q.skillId)){$('answer').setAttribute('inputmode','numeric');$('inputs').insertAdjacentHTML('beforeend','<p class="ol-muted">Spaties tussen groepjes van drie cijfers mogen. Gebruik geen punten als duizendtalscheiding.</p>');}
  if(q.answerForm==='number'&&$('answer'))$('answer').setAttribute('inputmode','decimal');
  if(d.measurement4e&&d.fixedUnit&&$('answer')){
@@ -154,7 +357,7 @@ function render(){
    :`<fieldset class="remainder-inputs"><legend>${esc(d.legend||'Van één eenheid naar de gevraagde hoeveelheid')}</legend>${controls}</fieldset>`;
  }
  if(p==='ratio-table'||p==='unit-values'){
-  const fields=[...document.querySelectorAll('.ratio-value')];
+  const fields=[...root.querySelectorAll('.ratio-value')];
   const conditional=d.fields?.some(field=>field.showWhen);
   function updateFields(){
    for(const [i,field] of fields.entries()){
@@ -229,17 +432,20 @@ function saveMeasurementDraft(){if(!q?.data?.fixedUnit)return;try{localStorage.s
 function restoreMeasurementDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_measurement_draft'));if(draft?.questionId===q.questionId&&typeof draft.value==='string'){$('answer').value=draft.value;if(draft.inputMode==='text'){$('answer').inputMode='text';$('fraction-keyboard').setAttribute('aria-pressed','true');$('fraction-keyboard').textContent='Decimaal invoeren';}}}catch{}}
 function saveRemainderDraft(){try{localStorage.setItem('rekenlab_remainder_draft',JSON.stringify({questionId:q.questionId,groups:$('groups').value,remainder:$('remainder').value}));}catch{}}
 function restoreRemainderDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_remainder_draft'));if(draft?.questionId===q.questionId&&typeof draft.groups==='string'&&typeof draft.remainder==='string'){$('groups').value=draft.groups;$('remainder').value=draft.remainder;}}catch{}}
-function saveRatioDraft(){try{localStorage.setItem('rekenlab_ratio_draft',JSON.stringify({questionId:q.questionId,values:[...document.querySelectorAll('.ratio-value')].map(el=>el.value)}));}catch{}}
-function restoreRatioDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_ratio_draft')),fields=[...document.querySelectorAll('.ratio-value')];if(draft?.questionId===q.questionId&&Array.isArray(draft.values)&&draft.values.length===fields.length&&draft.values.every(v=>typeof v==='string'))fields.forEach((el,i)=>el.value=draft.values[i]);}catch{}}
-function answer(){if(statisticsFields)return statisticsFields.answer();if(structuredFields)return structuredFields.values();if(q.presentation==='unit-values')return [...document.querySelectorAll('.ratio-value')].map(el=>el.disabled?'':el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...document.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...document.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
-$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');document.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',document.getElementById('precision-representation').value);if(representationHelp)await representationHelp;const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;showAssessment(result);});};
-function showAssessment(result){answered=true;statisticsFields?.showFeedback(result.components);structuredFields?.showFeedback(result.fieldFeedback);if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')document.querySelectorAll('.ratio-value').forEach((field,i)=>(field.type==='hidden'&&q.data?.placementLine?$('integer-line'):field).setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);}
+function saveRatioDraft(){try{localStorage.setItem('rekenlab_ratio_draft',JSON.stringify({questionId:q.questionId,values:[...root.querySelectorAll('.ratio-value')].map(el=>el.value)}));}catch{}}
+function restoreRatioDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_ratio_draft')),fields=[...root.querySelectorAll('.ratio-value')];if(draft?.questionId===q.questionId&&Array.isArray(draft.values)&&draft.values.length===fields.length&&draft.values.every(v=>typeof v==='string'))fields.forEach((el,i)=>el.value=draft.values[i]);}catch{}}
+function answer(){if(statisticsFields)return statisticsFields.answer();if(structuredFields)return structuredFields.values();if(q.presentation==='unit-values')return [...root.querySelectorAll('.ratio-value')].map(el=>el.disabled?'':el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...root.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...root.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
+function showAssessment(result){answered=true;statisticsFields?.showFeedback(result.components);structuredFields?.showFeedback(result.fieldFeedback);if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')root.querySelectorAll('.ratio-value').forEach((field,i)=>(field.type==='hidden'&&q.data?.placementLine?$('integer-line'):field).setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);}
+function bindExercise(){
+$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');root.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',$('precision-representation').value);if(representationHelp)await representationHelp;const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;showAssessment(result);});};
 $('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex,lastCheckedAnswer):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
-$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();structuredFields?.reset();statisticsFields?.reset();for(const button of document.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}document.querySelectorAll('#answer-form input:not(.structured-fields input),#answer-form select:not(.structured-fields select),.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){document.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
+$('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();structuredFields?.reset();statisticsFields?.reset();for(const button of root.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&q.presentation!=='graph-read'){graph.points=[];graph.line=[];draw();}root.querySelectorAll('#answer-form input:not(.structured-fields input),#answer-form select:not(.structured-fields select),.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){root.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
-$('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;$('exercise').hidden=true;$('setup').hidden=false;}else showResults(await rpc('abort'));});
-function showResults(summary){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
- $('result-title').focus();updateReward(summary);
+$('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;updatePanels();}else showResults(await rpc('abort'));});
+}
+bindExercise();
+function showResults(summary, focus=true){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
+ if(focus)$('result-title').focus();updateReward(summary);
  const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
 let deliveryNumber=0;
 async function updateReward(summary){
@@ -273,11 +479,11 @@ window.RekenBouwNavigatie?.configure({
   if(deliveryUnsafe)return {unsafe:true,message:'Je beloning is niet bevestigd. Probeer de overdracht opnieuw of bewaar resultaten als JSON. Als je nu weggaat, kan de overdracht mislukken.'};
   if(snapshot?.session&&!stored)return {unsafe:true,message:'Je reeks is niet veilig opgeslagen. Als je weggaat, kun je voortgang verliezen. Losse invoer kan ook verdwijnen.'};
   if(active||(q&&!free))return {message:'Je reeks blijft bewaard. Losse invoer op deze vraag kan verdwijnen. Je reeks wordt niet gestopt.'};
-  if(q&&free)return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
+  if((q&&free)||(!free&&views.get('free')?.state?.q))return {unsafe:true,message:'Je werk bij Vrij proberen wordt niet bewaard. Als je weggaat, verdwijnen je vraag en losse invoer.'};
  }
 });
 
-let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
+let saved=null,savedRaw=null,parseFailed=false;try{savedRaw=localStorage.getItem('rekenlab_v1');knownSave=savedRaw;saved=JSON.parse(savedRaw);}catch{parseFailed=!!savedRaw;}
 function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recovery_v1',savedRaw);}catch{}}
 if(parseFailed)preserveRecovery();
 async function resumeExercise(restored){
@@ -288,8 +494,36 @@ async function resumeExercise(restored){
   showAssessment(improvement?.result??last);
  }else{q=restored.question||await rpc('next');render();}
 }
-$('start').disabled=true;
-try{
-try{const restored=await rpc('restore',saved);if(restored.warning||parseFailed)preserveRecovery();if(restored.summary?.status==='active'){await resumeExercise(restored);}else if(restored.summary)showResults(restored.summary);if(restored.warning||parseFailed)$('storage').textContent=restored.warning||'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';}catch{preserveRecovery();await rpc('restore',null);$('storage').textContent='Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';}
-$('start').disabled=false;
-}finally{initializing=false;}
+$('start').disabled = true;
+try {
+ try {
+  const restored = await rpc('restore', saved);
+  if(restored.warning || parseFailed) preserveRecovery();
+  const session = snapshot.session;
+  outsidePractice = Boolean(scope && session?.status === 'active' &&
+   (!session.scope || session.scope.some(id => !scope.includes(id))));
+  if(restored.summary?.status === 'active' && !outsidePractice){
+   restoredPractice = restored;
+  }else if(restored.summary?.status !== 'active' && restored.summary){
+   if(!scope || restored.summary.results.every(row => scope.includes(row.skillId))){
+    showResults(restored.summary, !params.has('tab') || params.get('tab') === 'oefenen');
+   }else if(restored.summary.completedTen){
+    // Laat ook een reeks die op de vorige pagina is afgerond nog ontvangen.
+    void transferOutsideResult(restored.summary);
+   }
+  }
+  if(restored.warning || parseFailed){
+   $('storage').textContent = restored.warning || 'Eerdere opslag is beschadigd. Een herstelkopie is zo mogelijk bewaard.';
+  }
+ }catch(error){
+  if(error.message === changedSave) throw error;
+  preserveRecovery();
+  await rpc('restore',null);
+  $('storage').textContent = 'Eerdere voortgang kon niet worden geladen. Je kunt een nieuwe reeks starten.';
+ }
+ await setTab(tabNames.get(params.get('tab')) || defaultTab);
+}finally{
+ initializing=false;
+ updatePanels();
+}
+}

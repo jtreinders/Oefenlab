@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen, Breuken</title>
+<meta name="description" content="Oefen het optellen en plaatsen van breuken op een getallenlijn.">
+<link rel="stylesheet" href="../../../gedeeld/oefenlab.css">
+<script src="../../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<main id="rekenen" class="ol-wrap">
+ <h1 class="ol-title">Rekenen, Breuken</h1>
+ <p role="status">Rekenlab wordt geladen…</p>
+</main>
+<script type="module">
+ const root = document.getElementById('rekenen');
+ try {
+  const {mountRekenlab} = await import('../browser/onderdeel.js');
+  await mountRekenlab(root, {titel:'Rekenen, Breuken', vaardigheden:['b.add', 'rk.g.025']});
+ } catch {
+  root.querySelector('[role="status"]').textContent = 'Rekenlab kon niet laden. Vernieuw de pagina.';
+ }
+</script>
+<script src="../../../terug.js" defer></script>
+</body>
+</html>

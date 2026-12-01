@@ -8,6 +8,7 @@
 
 /* Begrens de native WebKit-keuzelijst; houd 6px vrij voor de focusrand. */
 .choices>label{min-width:0;overflow:hidden;padding:6px;margin:-6px}
+.choices>label[hidden]{display:none}
 
 /* Geef de eigenlijke opgave meer visueel gewicht dan de bedieningsinstructies. */
 #exercise #prompt{font-size:clamp(1.55rem,3.5vw,2.05rem);line-height:1.35;overflow-wrap:anywhere;margin-block:20px 16px}
@@ -95,3 +96,6 @@
 .geometry-tools { margin-block: .5rem; }
 .geometry-tools input { display: block; accent-color: var(--vak); min-height: 44px; width: 100%; }
 .geometry-note { margin-block: .25rem; }
+
+.explain-choice{max-width:28rem;margin-bottom:1rem}
+#skill-explanation video{display:block;max-width:100%}

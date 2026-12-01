@@ -1024,6 +1024,46 @@
     ]
   },
   {
+    "id": "rekenlab-directe-links",
+    "publicatiedatum": null,
+    "titel": "Deel een link naar een rekenvaardigheid",
+    "omschrijving": "Open Rekenlab direct bij een vaardigheid en een tabblad. Op de voorbeeldpagina Rekenen, Breuken oefen je twee vaardigheden en verdien je munten voor hetzelfde Rekenhuis.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?module=B&vaardigheid=b.add",
+    "type": "verbeterd",
+    "prs": [
+      893
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/voorbeelden/breuken.html"
+    ]
+  },
+  {
+    "id": "rekenlab-vakuitleg",
+    "publicatiedatum": null,
+    "titel": "Vakuitleg per rekenvaardigheid",
+    "omschrijving": "Kies in het tabblad Uitleg een vaardigheid. Bij Breuken op een getallenlijn lees je de rekenstappen, een uitgewerkt voorbeeld en een veelgemaakte fout.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.025&tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      894
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/uitleg/getallen.js",
+      "wiskunde/rekenlab/browser/app.js"
+    ]
+  },
+  {
     "id": "additie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",

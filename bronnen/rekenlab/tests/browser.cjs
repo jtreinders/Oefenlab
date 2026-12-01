@@ -102,6 +102,50 @@ async function main(){
    console.log(`PASS basisscherm ${width}px: ${checked} combinaties`);
   }finally{await ctx.close();}
  }
+ {const {ctx,pg}=await context(390);
+  try{
+   const lab=base+'/wiskunde/rekenlab/';
+   await pg.goto(lab+'index.html?module=B&vaardigheid=b.add&tab=uitleg');
+   await pg.locator('#explain').waitFor();
+   await pg.getByRole('heading',{name:'Zo werkt het',exact:true}).waitFor();
+   await pg.locator('#explain-skill').selectOption('rk.g.025');
+   await pg.locator('#skill-explanation').getByRole('heading',{name:'Breuken op een getallenlijn',exact:true}).waitFor();
+   assert.match(await pg.locator('#skill-explanation').innerText(),/Verdeel de afstand van 0 tot 1 in vier gelijke stukken/);
+   await pg.locator('#explain-skill').selectOption('b.add');
+   await pg.getByRole('heading',{name:'Zo werkt het',exact:true}).waitFor();
+   console.log('PASS vakuitleg: een specifieke vaardigheid toont het voorbeeld; ontbrekende uitleg valt terug op Zo werkt het.');
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   assert.equal(await pg.locator('#module').inputValue(),'B');
+   assert.equal(await pg.locator('#skill').inputValue(),'b.add');
+   await pg.goto(lab+'voorbeelden/breuken.html?module=onbekend&vaardigheid=onbekend&tab=onbekend');
+   await pg.getByRole('heading',{name:'Rekenen, Breuken',exact:true}).waitFor();
+   await pg.locator('#start').filter({hasText:'Probeer een losse opgave'}).waitFor();
+   assert.deepEqual(await pg.locator('#skill option').evaluateAll(options=>options.map(o=>o.value)),['all','b.add','rk.g.025']);
+   await pg.locator('#skill').selectOption('b.add');
+   await pg.locator('#start').click();
+   await pg.locator('#answer').fill('1/2');
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   await pg.locator('#start').click();
+   await pg.locator('#prompt').waitFor();
+   const sessionId=(await saved(pg)).session.sessionId;
+   await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();
+   assert.equal(await pg.locator('#answer').inputValue(),'1/2');
+   await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+   assert.equal((await saved(pg)).session.sessionId,sessionId);
+   for(let i=0;i<10;i++){
+    await fill(pg,generate((await saved(pg)).session.pending));
+    await pg.locator('#next').click();
+    if(i<9)await pg.locator('#progress').filter({hasText:`Opgave ${i+2} van 10`}).waitFor();
+   }
+   const reward=pg.locator('#reward-status').filter({hasText:'Beloning verwerkt en opgeslagen'});
+   await reward.waitFor();
+   const amount=Number((await reward.innerText()).match(/(\d+) munten verdiend/)[1]);
+   assert.ok(amount>0);
+   await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();
+   await pg.locator('#earned').filter({hasText:`${amount} verdiend`}).waitFor();
+   console.log(`PASS rekenonderdeel: directe link, tabinvoer, 10 opgaven en ${amount} munten in Rekenhuis.`);
+  }finally{await ctx.close();}
+ }
  const ids=Object.keys(skills);
  const narrow=Promise.allSettled(process.env.REKENLAB_QUICK?[]:[screen(390,ids),screen(768,ids)]);
  const desktop=Promise.allSettled(process.env.REKENLAB_QUICK?[screen(1280,[],true)]:[

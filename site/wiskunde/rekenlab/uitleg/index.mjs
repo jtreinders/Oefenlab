@@ -1,0 +1,14 @@
+import getallen from './getallen.mjs';
+import verhoudingen from './verhoudingen.mjs';
+import meten from './meten.mjs';
+import verbanden from './verbanden.mjs';
+
+export const uitlegPerVaardigheid = new Map(
+ [getallen, verhoudingen, meten, verbanden].flatMap(domein => Object.entries(domein))
+);
+
+export function heeftVakuitleg(id){
+ const uitleg = uitlegPerVaardigheid.get(id);
+ return Boolean(uitleg && [uitleg.titel, uitleg.uitleg, uitleg.voorbeeld]
+  .every(veld => typeof veld === 'string' && veld.trim()));
+}
