@@ -914,6 +914,73 @@
     ]
   },
   {
+    "id": "laslab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Lassen",
+    "omschrijving": "Bij Techniek kun je nu MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen bekijken. Je herkent de methodes, rekent met het vermogen en de warmte-inbreng, en oefent met veilig lassen en lasfouten.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      881
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js",
+      "onderdelen.js",
+      "img/laslab.jpg"
+    ]
+  },
+  {
+    "id": "titreerlab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Titreren",
+    "omschrijving": "Bij het Titreerlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over indicatoren, nauwkeurig titreren, de concentratie berekenen en verdunnen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      880
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/titreerlab.html",
+      "toetslab/banken/titreren.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "schakelingen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Schakelingen",
+    "omschrijving": "Bij Schakelingen bouwen en het Practicum elektriciteit kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over schema's, serie en parallel, meten, rekenen met U, I, R en P en sensoren.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      883
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "natuurkunde/schakelingenlab/practicum.html",
+      "toetslab/banken/schakelingen.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "spectroscopie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Spectroscopie",

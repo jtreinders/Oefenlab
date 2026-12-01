@@ -80,7 +80,8 @@ window.VAKKEN = [
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
-    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" }
+    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
+    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -866,6 +867,15 @@ window.ONDERDELEN = [
     tekst: "Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
     plaatje: "img/plclab.jpg",
     bestand: "techniek/plclab/"
+  },
+  {
+    vak: "techniek", onderwerp: "verbinden",
+    titel: "Lassen",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
+    plaatje: "img/laslab.jpg",
+    bestand: "techniek/laslab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",

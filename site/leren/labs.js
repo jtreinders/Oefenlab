@@ -55,6 +55,9 @@ window.LEREN_LABS = [
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
     banken: [{ bank: 'water-3tl', ld: ['wfunctie', 'wsoorten', 'wschoon', 'zeep', 'ontsmet', 'hard', 'kalkzeep', 'cosmbest', 'cosmnoem', 'cosmwerk'] }] },
+  { id: 'titreerlab', titel: 'Titreren', vak: 'scheikunde', bestand: '../scheikunde/titreerlab.html', oefen: 'tab',
+    banken: [{ bank: 'titreren', ld: ['omslag', 'kiezen', 'uitvoeren', 'berekenen', 'verdunnen'] }] },
+
   { id: 'zuren-basenlab', titel: 'Zuren en basen', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/index.html', oefen: 'tab',
     banken: [{ bank: 'zuren-basen', ld: ['ph', 'indicator', 'zeig', 'zform', 'zgeleid', 'zelektr', 'zopl', 'etsen', 'beig', 'bconc', 'bform', 'ammonia', 'zbgedrag', 'zbtoep', 'zbverg', 'tituit', 'titrek'] },
       { bank: 'water-3tl', ld: ['zbbekend', 'zbeig', 'zbph', 'zbind', 'zbveilig', 'zbneutr', 'zbschema', 'titeind', 'titrek'] }] },
@@ -126,6 +129,12 @@ window.LEREN_LABS = [
 
   { id: 'druk', titel: 'Druk', vak: 'natuurkunde', bestand: '../natuurkunde/druk.html',
     banken: [{ bank: 'krachten', ld: ['druk'] }] },
+
+  { id: 'schakelingenlab', titel: 'Schakelingen bouwen', vak: 'natuurkunde', bestand: '../natuurkunde/schakelingenlab/schakelingenlab.html',
+    banken: [{ bank: 'schakelingen', ld: ['symbolen', 'kring', 'serieparallel', 'sensoren'] }] },
+
+  { id: 'practicum-elektriciteit', titel: 'Practicum elektriciteit', vak: 'natuurkunde', bestand: '../natuurkunde/schakelingenlab/practicum.html',
+    banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
 
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
     banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
