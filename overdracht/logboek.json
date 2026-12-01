@@ -666,5 +666,28 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "bevolking-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Bevolking",
+    "omschrijving": "Bij het Bevolkingslab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de bevolkingspiramide, groei, migratie, vergrijzing en cohorten.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/bevolkingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      863
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/bevolkingslab/index.html",
+      "aardrijkskunde/bevolkingslab/app.js",
+      "toetslab/banken/bevolking.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]
