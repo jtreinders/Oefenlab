@@ -1103,5 +1103,146 @@
       "techniek/hydraulieklab/index.html",
       "techniek/hydraulieklab/kern.js"
     ]
+  },
+  {
+    "id": "wiskunde-vwo3-herleiden",
+    "publicatiedatum": null,
+    "titel": "Herleiden: breuken optellen en exact rekenen",
+    "omschrijving": "Oefen breuken met letters optellen, aftrekken en vermenigvuldigen. Op vwo-niveau reken je ook exact met wortels in rechthoekige driehoeken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/herleidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/herleidlab.html",
+      "wiskunde/pythagoraslab.html",
+      "toetslab/banken/herleiden.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-goniometrie",
+    "publicatiedatum": null,
+    "titel": "Sinus, cosinus, tangens: hulplijn tekenen",
+    "omschrijving": "Nieuw onderdeel: teken eerst een hoogtelijn en reken dan in de rechthoekige driehoek. De uitleg over toepassen, kijkhoek en de ruimte is uitgebreid.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/goniometrielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/goniometrielab.html",
+      "toetslab/banken/goniometrie.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-gelijkvormigheid",
+    "publicatiedatum": null,
+    "titel": "Gelijkvormigheid: middenparallel en zwaartelijn",
+    "omschrijving": "Op vwo-niveau reken je met de middenparallel en het zwaartepunt. De uitleg behandelt nu ook gelijkvormigheid aantonen, schaal, oppervlakte en inhoud vergroten en de ruimte.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/gelijkvormigheidslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/gelijkvormigheidslab.html",
+      "toetslab/banken/gelijkvormigheid.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-lijnen",
+    "publicatiedatum": null,
+    "titel": "Lijnen en stelsels: vrijmaken en invullen",
+    "omschrijving": "Los een stelsel op met het werkschema vrijmaken en invullen. Controleer getallenparen en teken de lijn px + qy = r met de snijpunten met de assen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/lijnenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/lijnenlab.html",
+      "toetslab/banken/lijnen.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-verbanden",
+    "publicatiedatum": null,
+    "titel": "Periodieke grafiek tekenen",
+    "omschrijving": "Bereken top en dal om een periodieke grafiek te tekenen. Omgekeerd evenredig oefen je nu ook op havo- en vwo-niveau.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/verbandenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/verbandenlab.html",
+      "toetslab/banken/verbanden.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-statistiek",
+    "publicatiedatum": null,
+    "titel": "Statistiek: boxplot tekenen",
+    "omschrijving": "Bepaal uit een frequentietabel de vijfgetallensamenvatting en bouw de boxplot op. Nieuwe uitleg over klassenindeling.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/statistieklab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/statistieklab.html"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-uitleg",
+    "publicatiedatum": null,
+    "titel": "Betere uitleg bij parabolen, groei en ongelijkheden",
+    "omschrijving": "Nieuwe uitlegstappen over werken met een parameter, inklemmen, verdubbelings- en halveringstijd en ongelijkheden zoals x² < 5.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/parabolenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/parabolenlab.html",
+      "wiskunde/groeilab.html",
+      "wiskunde/ongelijkhedenlab.html"
+    ]
   }
 ]
