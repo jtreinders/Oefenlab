@@ -691,6 +691,29 @@
     ]
   },
   {
+    "id": "motorenlab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Verbrandingsmotoren",
+    "omschrijving": "Bij het Motorenlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de viertakt, de dieselmotor, de tweetakt, slagvolume, compressieverhouding en storingen.",
+    "vak": "techniek",
+    "lab": "techniek/motorenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      864
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html",
+      "toetslab/banken/motoren.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "leren/leren.js"
+    ]
+  },
+  {
     "id": "reactiemechanismen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
