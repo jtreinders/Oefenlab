@@ -377,5 +377,26 @@
       "leren/labs.js",
       "scheikunde/amfolyten/index.html"
     ]
+  },
+  {
+    "id": "elektrochemie-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Elektrochemie",
+    "omschrijving": "Bij Elektrochemie (6 vwo) kun je nu een oefentoets maken over cellen, halfreacties, bronspanning, accu's en energie, en met Zo leer je dit je leren plannen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/elektrochemielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      839
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/elektrochemie.vragen.js",
+      "leren/labs.js",
+      "scheikunde/elektrochemielab/index.html"
+    ]
   }
 ]
