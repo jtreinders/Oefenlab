@@ -803,5 +803,26 @@
       "onderdelen.js",
       "img/reactiemechanismen.jpg"
     ]
+  },
+  {
+    "id": "constructielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Bruggen en constructies",
+    "omschrijving": "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/constructielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      870
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/constructielab/index.html",
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/constructielab/model.js"
+    ]
   }
 ]

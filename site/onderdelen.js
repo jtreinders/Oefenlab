@@ -560,6 +560,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Bruggen en constructies",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
+    plaatje: "img/constructielab.jpg",
+    bestand: "natuurkunde/constructielab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
     titel: "Hefbomen en katrollen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",
