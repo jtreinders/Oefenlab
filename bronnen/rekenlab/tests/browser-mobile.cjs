@@ -46,7 +46,7 @@ class Host(http.server.SimpleHTTPRequestHandler):
  disable_nagle_algorithm = True
  def end_headers(self):
   if self.path.endswith((".js",".css",".woff2")):
-   self.send_header("Cache-Control", "public, max-age=600, immutable")
+   self.send_header("Cache-Control", "public, max-age=1800, immutable")
   super().end_headers()
  def do_GET(self):
   if self.path=='/favicon.ico':
