@@ -839,6 +839,15 @@ window.ONDERDELEN = [
     bestand: "hoger-onderwijs/conformaties/"
   },
   {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Reactiemechanismen",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "SN1, SN2, E1 of E2? Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme stap voor stap. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/reactiemechanismen.jpg",
+    bestand: "hoger-onderwijs/reactiemechanismen/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",

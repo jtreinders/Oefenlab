@@ -780,5 +780,28 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "reactiemechanismen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over SN1, SN2, E1 en E2. Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme en het energiediagram stap voor stap. Met uitleg en een leerpad.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/reactiemechanismen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      858
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/reactiemechanismen/index.html",
+      "hoger-onderwijs/reactiemechanismen/kern.js",
+      "hoger-onderwijs/reactiemechanismen/oefen.js",
+      "onderdelen.js",
+      "img/reactiemechanismen.jpg"
+    ]
   }
 ]
