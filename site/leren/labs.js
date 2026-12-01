@@ -121,6 +121,9 @@ window.LEREN_LABS = [
   { id: 'druk', titel: 'Druk', vak: 'natuurkunde', bestand: '../natuurkunde/druk.html',
     banken: [{ bank: 'krachten', ld: ['druk'] }] },
 
+  { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
