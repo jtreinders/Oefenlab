@@ -1002,5 +1002,25 @@
       "onderdelen.js",
       "img/spectroscopie.jpg"
     ]
+  },
+  {
+    "id": "rekenlab-directe-links",
+    "publicatiedatum": null,
+    "titel": "Deel een link naar een rekenvaardigheid",
+    "omschrijving": "Open Rekenlab direct bij een vaardigheid en een tabblad. Op de voorbeeldpagina Rekenen, Breuken oefen je twee vaardigheden en verdien je munten voor hetzelfde Rekenhuis.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?module=B&vaardigheid=b.add",
+    "type": "verbeterd",
+    "prs": [
+      893
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/voorbeelden/breuken.html"
+    ]
   }
 ]
