@@ -912,5 +912,25 @@
       "onderdelen.js",
       "img/transmissielab.jpg"
     ]
+  },
+  {
+    "id": "laslab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Lassen",
+    "omschrijving": "Bij Techniek kun je nu MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen bekijken. Je herkent de methodes, rekent met het vermogen en de warmte-inbreng, en oefent met veilig lassen en lasfouten.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js",
+      "onderdelen.js",
+      "img/laslab.jpg"
+    ]
   }
 ]
