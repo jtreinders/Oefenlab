@@ -979,5 +979,28 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "spectroscopie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Spectroscopie",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over ¹H-NMR en IR. Kies een molecuul en zie welke signalen, integratie en splitsing je verwacht, en welke IR-banden. Daarna oefen je andersom: welk molecuul past bij het spectrum? Met uitleg en een leerpad.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/spectroscopie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      885
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/spectroscopie/index.html",
+      "hoger-onderwijs/spectroscopie/kern.js",
+      "hoger-onderwijs/spectroscopie/oefen.js",
+      "onderdelen.js",
+      "img/spectroscopie.jpg"
+    ]
   }
 ]

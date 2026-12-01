@@ -905,6 +905,15 @@ window.ONDERDELEN = [
     bestand: "hoger-onderwijs/reactiemechanismen/"
   },
   {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Spectroscopie",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "¹H-NMR en IR: voorspel uit de structuur de signalen, integratie, splitsing en IR-banden. Daarna andersom: welk molecuul past bij het spectrum? Voor het eerste jaar hbo/wo.",
+    plaatje: "img/spectroscopie.jpg",
+    bestand: "hoger-onderwijs/spectroscopie/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
