@@ -52,6 +52,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=stereolab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -727,6 +728,8 @@ $('#cBegin').onclick=()=>{if(TAB==='oefen'){if(Q)Q.extra.langs=false;tekenOefen(
 if(!K.MOLECULEN.some(x=>x.id===S.id))S.id='alanine';
 S.m=K.molecuul(S.id);
 render();teken('begin');
+// Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
+{const t=new URLSearchParams(location.search).get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
