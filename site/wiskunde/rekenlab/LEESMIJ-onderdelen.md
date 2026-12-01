@@ -27,3 +27,9 @@ Pas het relatieve importpad aan als de pagina in een submap staat. De webpagina 
 Het onderdeel begint in Vrij proberen en accepteert dezelfde URL-parameters. Een oefenreeks blijft binnen de vaste set. Adaptieve voorvaardigheden kunnen worden aangeboden als ze in die set zitten. Oefenen, Vrij proberen en Uitleg houden de invoer in de geopende pagina bij tabwissels vast.
 
 Open de pagina via HTTP(S) op dezelfde origin als Rekenlab en Rekenhuis. Dezelfde opslag bewaart niveaus en voortgang. Er kan één oefenreeks tegelijk lopen. Een reeks uit dit onderdeel kan je hier of in Rekenlab hervatten. Bij een reeks van buiten deze selectie kun je Vrij proberen en Uitleg gebruiken, en via de link de reeks in Rekenlab voortzetten of stoppen. Een afgeronde reeks wordt via de bestaande ontvangstpagina aan hetzelfde Rekenhuis doorgegeven. De ontvangstbevestiging toont hoeveel munten je hebt verdiend.
+
+## Vakuitleg toevoegen
+
+Voeg in `uitleg/getallen.mjs`, `uitleg/verhoudingen.mjs`, `uitleg/meten.mjs` of `uitleg/verbanden.mjs` een vermelding toe onder het onveranderde runtime-ID. Gebruik `titel`, `uitleg`, `voorbeeld` en `valkuil` als gewone Nederlandse tekst. Zie `rk.g.025` in `uitleg/getallen.mjs`. De algemene tekst ‘Zo werkt het’ is beschikbaar bij vaardigheden waarvoor nog geen vakuitleg met voorbeeld is.
+
+Het optionele veld `animatie: {bron, titel}` verwijst naar een lokale video, bijvoorbeeld `uitleg/breuken.webm`, gerekend vanaf de Rekenlab-map. De leerling start en pauzeert de video zelf. De tekst en het voorbeeld beschrijven de rekenstappen ook zonder video.

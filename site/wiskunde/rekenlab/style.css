@@ -96,3 +96,6 @@
 .geometry-tools { margin-block: .5rem; }
 .geometry-tools input { display: block; accent-color: var(--vak); min-height: 44px; width: 100%; }
 .geometry-note { margin-block: .25rem; }
+
+.explain-choice{max-width:28rem;margin-bottom:1rem}
+#skill-explanation video{display:block;max-width:100%}
