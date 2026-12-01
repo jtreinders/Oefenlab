@@ -638,6 +638,66 @@ def _(R):
     return gt('vgl', f'Inklemmen: {nl(a)}x³ = {c}. Geef x in één decimaal.', r(ant, 1),
               f'x = {nl(r(x1,1))}: {nl(r(a*x1**3,1))}. x = {nl(r(x2,1))}: {nl(r(a*x2**3,1))}. Dichter bij {c} is {nl(r(ant,1))}.', tol=0.05, rtti='T2')
 
+# ---------------- vwo 3-audit (1-12-2026) ----------------
+@gen('herleiden', 13)
+def _(R):
+    p, r_, q = R.randint(1, 6), R.randint(1, 6), R.choice([1, 2, 3, -1, -2])
+    n = f'x {"+" if q > 0 else "−"} {abs(q)}'
+    return gt('breuk', f'Herleid {p} / x + {r_} / ({n}) tot één breuk van de vorm (ax + b) / (x({n})). Wat is a?', p + r_,
+              f'Gelijknamig maken: {p}({n}) / (x({n})) + {r_}x / (x({n})). De teller is {p + r_}x {"+" if p*q > 0 else "−"} {abs(p*q)}. Dus a = {p + r_}.', fouten=[[p, 'Vermenigvuldig ook de tweede teller met x.']])
+@gen('herleiden', 14)
+def _(R):
+    def vorm(n):
+        a, b = 1, n
+        for k in range(int(n ** .5), 1, -1):
+            if n % (k * k) == 0: a, b = k, n // (k * k); break
+        return a, b
+    while True:
+        m, n = R.choice([2, 3, 5, 6, 7, 10, 15, 20]), R.randint(1, 5)
+        t = m + n * n; a, b = vorm(t)
+        if b > 1 and a > 1: break
+    w = lambda a, b: (str(a) if a > 1 else '') + '√' + str(b)
+    o = [w(a, b), f'√{t} ≈ {nl(r(t ** .5, 1))}', w(b, a) if a != b else w(a + 1, b), f'√{m} + {n}']
+    return mc('wortel', f'In driehoek ABC is ∠B = 90°, AB = √{m} en BC = {n}. Wat is AC exact?', o, 0, f'AC² = {m} + {n*n} = {t}, dus AC = √{t} = {w(a, b)}.', 'T1')
+@gen('goniometrie', 13)
+def _(R):
+    s_, al = R.randint(6, 14), R.choice([30, 35, 40, 50, 55, 65])
+    ad = s_ * math.cos(math.radians(al))
+    return gt('sincos', f'Driehoek ABC is gelijkbenig met AC = BC = {s_} en ∠A = ∠B = {al}°. Bereken AB in één decimaal.', r(2 * ad, 1),
+              f'Teken de hoogtelijn CD. AD = cos {al}° × {s_} ≈ {nl(r(ad, 2))}. AB = 2 × AD ≈ {nl(r(2*ad, 1))}.', tol=0.051, fouten=[[r(ad, 1), 'Dat is AD, de helft van AB.']])
+@gen('gelijkvormigheid', 13)
+def _(R):
+    ab = R.randint(6, 24)
+    if R.random() < .5:
+        return gt('snavel', f'In driehoek ABC is P het midden van AC en Q het midden van BC. AB = {ab}. Hoe lang is PQ?', ab / 2,
+                  f'PQ is een middenparallel: △CPQ ~ △CAB met factor ½. PQ = {nl(ab/2)}.', fouten=[[ab * 2, 'De middenparallel is half zo lang als AB.']])
+    return gt('snavel', f'In driehoek ABC is P het midden van AC en Q het midden van BC. PQ = {nl(ab/2)}. Hoe lang is AB?', ab,
+              f'PQ is een middenparallel: half zo lang als AB. AB = 2 × {nl(ab/2)} = {ab}.', fouten=[[ab / 4, 'AB is juist twee keer zo lang als PQ.']])
+@gen('lijnen', 12)
+def _(R):
+    while True:
+        p, q = R.randint(1, 6), R.randint(1, 6); r_ = p * q * R.randint(1, 3)
+        if p != q: break
+    return gt('pqr', f'Gegeven is de lijn {p if p > 1 else ""}x + {q if q > 1 else ""}y = {r_}. In welk punt snijdt de lijn de x-as? Geef de x-coördinaat.', r_ // p,
+              f'Op de x-as is y = 0: {p if p > 1 else ""}x = {r_}, dus x = {r_ // p}.', fouten=[[r_ // q, 'Dat is het snijpunt met de y-as.']])
+@gen('lijnen', 13)
+def _(R):
+    while True:
+        x, y, k, p2, q2 = R.randint(-5, 6), R.randint(-5, 6), R.choice([1, 2, 3, -2, -3]), R.randint(1, 4), R.randint(1, 4)
+        if p2 * (-k) + q2 != 0 and x != y: break
+    r1, r2 = x + k * y, p2 * x + q2 * y
+    e1 = f'x {"+" if k > 0 else "−"} {abs(k) if abs(k) > 1 else ""}y = {nl(r1)}'
+    e2 = f'{p2 if p2 > 1 else ""}x + {q2 if q2 > 1 else ""}y = {nl(r2)}'
+    return gt('stelsel', f'Los op met vrijmaken en invullen: {e1} en {e2}. Wat is y?', y,
+              f'Maak x vrij: x = {nl(r1)} {"−" if k > 0 else "+"} {abs(k) if abs(k) > 1 else ""}y. Vul in en los op: y = {nl(y)}, en dan x = {nl(x)}.', fouten=[[x, 'Dat is x.']])
+@gen('verbanden', 13)
+def _(R):
+    e, A, P = R.choice([2, 5, 6, 10]), R.choice([1, 2, 3, 4]), R.choice([4, 8, 12, 20])
+    vraag = R.choice(['top', 'dal'])
+    t = P / 4 if vraag == 'top' else 3 * P / 4
+    return gt('per', f'Een periodieke grafiek heeft evenwichtsstand {e}, amplitude {A} en periode {P}. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit {"de eerste top" if vraag == "top" else "het eerste dal"}?', t,
+              f'Een periode bestaat uit vier stukken van {nl(P/4)}: top bij t = {nl(P/4)}, evenwichtsstand bij {nl(P/2)}, dal bij t = {nl(3*P/4)}.', fouten=[[P / 2, 'Na een halve periode ben je terug op de evenwichtsstand.']])
+
 def maak(seed=752):
     R = random.Random(seed)
     var = {}

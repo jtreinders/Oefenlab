@@ -175,7 +175,7 @@ const WALKS=[
     {t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
 ];
 const LAB={id:'pythagoraslab',titel:'Stelling van Pythagoras',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,renderVrij,
-  leerpadNoot:'Oppervlakte van figuren oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>.',
+  leerpadNoot:'Oppervlakte van figuren oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. Exact rekenen met wortels (vwo) oefen je bij <a href="herleidlab.html?niveau=vwo">Herleiden</a>.',
   uitlegInfo:['Wie was Pythagoras?','Pythagoras was een Griekse wiskundige (ongeveer 570 tot 495 voor Christus). De stelling is naar hem genoemd, maar was al eerder bekend in Babylonië en India.'],
   doelen:['Je kunt in een rechthoekige driehoek de schuine zijde en de rechthoekszijden aanwijzen.','Je kunt met de stelling van Pythagoras de schuine zijde berekenen.','Je kunt met de stelling van Pythagoras een rechthoekszijde berekenen.','Je kunt controleren of een driehoek rechthoekig is.','Je kunt de stelling toepassen in een situatie en in een assenstelsel.','Je kunt de lichaamsdiagonaal van een balk berekenen.'],
   opRij:`<table><thead><tr><th>Gevraagd</th><th>Zo reken je</th></tr></thead><tbody>

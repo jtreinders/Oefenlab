@@ -58,7 +58,8 @@ B.append(('goniometrie','Goniometrie','Zijden benoemen, hellingen, tangens, sinu
  gt('hoek','Hoek C is recht, BC = 4 en AB = 7. Bereken ∠A op één decimaal.',34.8,'sin A = 4/7, ∠A = sin⁻¹(4/7) ≈ 34,8°.',eenheid='°',fouten=[[55.2,'Dat is ∠B. Kijk vanuit hoek A.']]),
  gt('hoek','Een ladder van 4 m staat 1,2 m van de muur. Bereken de hoek met de grond op één decimaal.',72.5,'cos α = 1,2 / 4, α = cos⁻¹(0,3) ≈ 72,5°.',eenheid='°',rtti='T2'),
  gt('ruimte','Balk ABCD.EFGH: AB = 8, BC = 6, CG = 5. Bereken ∠GAC op één decimaal.',26.6,'AC = 10; tan ∠GAC = 5/10; ∠GAC ≈ 26,6°.',eenheid='°',rtti='T2'),
- gt('hoek','Je staat 30 m van een toren. Je ogen zijn op 1,5 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',33.7,'Hoogteverschil 21,5 − 1,5 = 20. tan(hoek) = 20 : 30, hoek ≈ 33,7°.',eenheid='°',fouten=[[35.6,'Trek eerst je ooghoogte van de hoogte af.']])]))
+ gt('hoek','Je staat 30 m van een toren. Je ogen zijn op 1,5 m hoogte. De toren is 21,5 m hoog. Bereken de hoek waaronder je de top ziet, in graden op één decimaal.',33.7,'Hoogteverschil 21,5 − 1,5 = 20. tan(hoek) = 20 : 30, hoek ≈ 33,7°.',eenheid='°',fouten=[[35.6,'Trek eerst je ooghoogte van de hoogte af.']]),
+ gt('sincos','Driehoek ABC is gelijkbenig met AC = BC = 10 en ∠A = ∠B = 40°. Bereken AB in één decimaal.',15.3,'Teken de hoogtelijn CD. AD = cos 40° × 10 ≈ 7,66. AB = 2 × AD ≈ 15,3.',tol=0.051,fouten=[[7.7,'Dat is AD, de helft van AB.']])]))
 B.append(('gelijkvormigheid','Gelijkvormigheid','Vergrotingsfactor, verhoudingstabel, gelijke hoeken, zandloper, snavel, x stellen en ruimtefiguren.','gelijkvormigheidslab',[
  ('factor','Je kunt de vergrotingsfactor berekenen en gebruiken.',1),('tabel','Je kunt kruislings vermenigvuldigen.',2),('hoeken','Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.',3),
  ('zand','Je kunt zijden berekenen in een zandloper.',4),('snavel','Je kunt zijden berekenen in een snavel.',5),('x','Je kunt een lengte berekenen door x te stellen.',6),('ruimte','Je kunt gelijkvormigheid gebruiken in de ruimte.',8)],[
@@ -73,7 +74,8 @@ B.append(('gelijkvormigheid','Gelijkvormigheid','Vergrotingsfactor, verhoudingst
  gt('x','DE ∥ BC, AD = x, DB = 4, DE = 3, BC = 7. Bereken x.',3,'x : (x + 4) = 3 : 7 → 7x = 3x + 12 → x = 3.',rtti='T2'),
  gt('ruimte','Piramide T.ABCD, AB = 10, TA = 6, PQ ∥ AB met TP = 2,4. Bereken PQ.',4,'Factor 2,4/6 = 0,4: PQ = 4.',rtti='T2'),
  gt('factor','Een kaart heeft schaal 1 : 25 000. Op de kaart is een weg 6 cm. Hoeveel km is de weg in het echt?',1.5,'6 × 25 000 = 150 000 cm = 1,5 km.',tol=0.005,eenheid='km',fouten=[[15,'150 000 cm is 1500 m, dus 1,5 km.']]),
- gt('factor','Een foto wordt vergroot met factor 3. De oppervlakte was 40 cm². Hoe groot is de oppervlakte nu?',360,'Oppervlakte × k² = 40 × 9 = 360 cm².',eenheid='cm²',fouten=[[120,'Bij oppervlakte vermenigvuldig je met k², niet met k.']])]))
+ gt('factor','Een foto wordt vergroot met factor 3. De oppervlakte was 40 cm². Hoe groot is de oppervlakte nu?',360,'Oppervlakte × k² = 40 × 9 = 360 cm².',eenheid='cm²',fouten=[[120,'Bij oppervlakte vermenigvuldig je met k², niet met k.']]),
+ gt('snavel','In driehoek ABC is P het midden van AC en Q het midden van BC. AB = 14. Hoe lang is PQ?',7,'PQ is een middenparallel: △CPQ ~ △CAB met factor ½. PQ = 7.',fouten=[[28,'De middenparallel is half zo lang als AB.']])]))
 B.append(('herleiden','Herleiden','Haakjes wegwerken, merkwaardige producten, breuken met letters, gebroken vergelijkingen, wortels en kwadraatafsplitsen.','herleidlab',[
  ('haak','Je kunt haakjes wegwerken.',1),('twee','Je kunt twee haakjes uitwerken.',2),('merk','Je kunt merkwaardige producten gebruiken.',3),('breuk','Je kunt breuken met letters vereenvoudigen.',5),
  ('gebr','Je kunt gebroken vergelijkingen oplossen.',6),('wortel','Je kunt wortels herleiden.',7),('wvgl','Je kunt wortelvergelijkingen oplossen.',8),('afspl','Je kunt kwadraatafsplitsen.',9)],[
@@ -88,7 +90,9 @@ B.append(('herleiden','Herleiden','Haakjes wegwerken, merkwaardige producten, br
  mc('wortel','6 / √3 = …',['2√3','3√2','√2'],0,'6√3 / 3 = 2√3.','T1'),
  gt('wvgl','Los op: √(x + 3) = 5.',22,'x + 3 = 25, x = 22.'),
  mc('wvgl','√(x + 1) = −4. Wat is de oplossing?',['x = 15','x = 17','geen oplossing'],2,'Een wortel is nooit negatief.','I'),
- gt('afspl','x² + 8x + 5 = (x + 4)² + q. Bereken q.',-11,'(x + 4)² = x² + 8x + 16; 5 − 16 = −11.')]))
+ gt('afspl','x² + 8x + 5 = (x + 4)² + q. Bereken q.',-11,'(x + 4)² = x² + 8x + 16; 5 − 16 = −11.'),
+ gt('breuk','Herleid 3 / x + 2 / (x + 1) tot één breuk van de vorm (ax + b) / (x(x + 1)). Wat is a?',5,'Gelijknamig maken: 3(x + 1) / (x(x + 1)) + 2x / (x(x + 1)) = (5x + 3) / (x(x + 1)). Dus a = 5.',fouten=[[3,'Vermenigvuldig ook de tweede teller met x.']]),
+ mc('wortel','In driehoek ABC is ∠B = 90°, AB = √15 en BC = 3. Wat is AC exact?',['2√6','√24 ≈ 4,9','3√15','6√2'],0,'AC² = 15 + 9 = 24, dus AC = √24 = √(4 · 6) = 2√6.','T1')]))
 B.append(('ongelijkheden','Ongelijkheden','Lineaire en kwadratische ongelijkheden, intervalnotatie, aflezen bij grafieken en bijzondere ongelijkheden.','ongelijkhedenlab',[
  ('lin','Je kunt lineaire ongelijkheden oplossen.',1),('int','Je kunt de intervalnotatie gebruiken.',2),('graf','Je kunt oplossingen aflezen bij grafieken.',3),('kw','Je kunt kwadratische ongelijkheden oplossen.',4),('bijz','Je kunt bijzondere ongelijkheden oplossen.',5)],[
  mc('lin','Los op: −2x + 3 < 9.',['x < −3','x > −3','x > 3'],1,'−2x < 6; delen door −2: teken om: x > −3.','T1'),
@@ -113,7 +117,9 @@ B.append(('lijnen','Lineaire functies','Functiewaarden, formule van een lijn, sn
  gt('stelsel','Los op: x + y = 5 en 2x − y = 4. Geef x.',3,'Optellen: 3x = 9, x = 3 (y = 2).'),
  gt('stelsel','Los op: x + 2y = 8 en x − y = 2. Geef y.',2,'Aftrekken: 3y = 6, y = 2 (x = 4).'),
  gt('fw','De lengte van een boom is L = 4 + 0,5t, met t in jaren en t = 0 in 2015. Hoe lang was de boom in 2011?',2,'2011 is t = −4. L = 4 + 0,5 · −4 = 2.',fouten=[[6,'Vóór 2015 is t negatief.']]),
- gt('form','Bedrijf A rekent K = 20 + 3t en bedrijf B rekent K = 5 + 4t. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = 30?',15,'V = (5 + 4t) − (20 + 3t) = −15 + t. Bij t = 30: V = 15.',fouten=[[-15,'Vul t = 30 in: −15 + 30 = 15.']])]))
+ gt('form','Bedrijf A rekent K = 20 + 3t en bedrijf B rekent K = 5 + 4t. Maak de verschilformule V = K(B) − K(A). Wat is V bij t = 30?',15,'V = (5 + 4t) − (20 + 3t) = −15 + t. Bij t = 30: V = 15.',fouten=[[-15,'Vul t = 30 in: −15 + 30 = 15.']]),
+ gt('pqr','Gegeven is de lijn 2x + 3y = 12. In welk punt snijdt de lijn de x-as? Geef de x-coördinaat.',6,'Op de x-as is y = 0: 2x = 12, dus x = 6.',fouten=[[4,'Dat is het snijpunt met de y-as.']]),
+ gt('stelsel','Los op met vrijmaken en invullen: x − 2y = −1 en 2x + 3y = 12. Wat is y?',2,'x = 2y − 1 invullen: 2(2y − 1) + 3y = 12, dus 7y = 14 en y = 2.',fouten=[[3,'Dat is x.']])]))
 B.append(('groei','Exponentiële groei','Groeifactor en procent, formule N = b · g^t, andere tijdseenheid, lineair of exponentieel.','groeilab',[
  ('factor','Je kunt bij een procentuele verandering de groeifactor bepalen.',1),('formule','Je kunt de formule N = b · g^t opstellen en gebruiken.',2),
  ('eenheid','Je kunt de groeifactor bij een andere tijdseenheid berekenen.',3),('tabel','Je kunt lineaire en exponentiële groei herkennen in een tabel.',4),('wanneer','Je kunt berekenen wanneer een grens wordt gehaald.',5)],[
@@ -142,7 +148,8 @@ B.append(('verbanden','Allerlei verbanden','Periodieke verbanden, machtsfuncties
  mc('vgl','Los op: x⁶ = −5.',['x ≈ −1,31','x ≈ ±1,31','geen oplossing'],2,'Een even macht is nooit negatief.','I'),
  mc('vorm','Bij een omgekeerd evenredig verband is x · y steeds even groot. Welke formule hoort erbij?',['y = 12 : x','y = 12x','y = x + 12'],0,'x · y = 12, dus y = 12 : x.','R'),
  gt('vgl','Los op: 3√x = 18.',36,'√x = 6, dus x = 36.',fouten=[[6,'Je moet nog kwadrateren: √x = 6, dus x = 36.']]),
- gt('vgl','Inklemmen: 2x³ = 100. Geef x in één decimaal.',3.7,'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',tol=0.05,rtti='T2')]))
+ gt('vgl','Inklemmen: 2x³ = 100. Geef x in één decimaal.',3.7,'x = 3,6: 93,3. x = 3,7: 101,3. Dichter bij 100 is 3,7.',tol=0.05,rtti='T2'),
+ gt('per','Een periodieke grafiek heeft evenwichtsstand 6, amplitude 4 en periode 8. Bij t = 0 zit hij op de evenwichtsstand en gaat hij omhoog. Op welk tijdstip zit het eerste dal?',6,'Een periode bestaat uit vier stukken van 2: top bij t = 2, evenwichtsstand bij 4, dal bij t = 6.',fouten=[[4,'Na een halve periode ben je terug op de evenwichtsstand.']])]))
 def js_(x):
     if isinstance(x,bool): return 'true' if x else 'false'
     if isinstance(x,(int,float)): return repr(x)

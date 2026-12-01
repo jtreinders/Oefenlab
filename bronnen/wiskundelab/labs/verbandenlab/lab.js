@@ -192,21 +192,36 @@ function vAsVerdeling(){
     res:`stap ${nl(stap)} per hokje (${hok} hokjes tot ${nl(stap*hok)})`};
 }
 
+/* ---------- periodieke grafiek tekenen (vwo 3, 8.3B) ---------- */
+function vPeriodiekTekenen(){
+  const P=kies([4,6,8,10,12,20]),A=kies([1,2,3,4,5,10]),e=kies([0,2,5,10,20])+A,f=golf('golf',P,e,A),t1=P*2;
+  const st=G.stapVoor(e+A*1.3),v={x0:0,x1:t1,y0:0,y1:Math.ceil((e+A)*1.25/st)*st,xnaam:'t',ynaam:'y'};
+  const pts=[{x:0,y:e,t:'start'},{x:P/4,y:e+A,t:'top'},{x:P/2,y:e},{x:3*P/4,y:e-A,t:'dal'},{x:P,y:e}];
+  return {tag:'periodieke grafiek tekenen',ask:`Een periodiek verband heeft evenwichtsstand ${nl(e)}, amplitude ${nl(A)} en periode ${nl(P)}. Bij t = 0 zit de grafiek op de evenwichtsstand en gaat hij omhoog.`,big:'Bereken de punten die je nodig hebt om de grafiek te tekenen.',
+    cap:['Periodieke grafiek tekenen','Een periode bestaat uit vier gelijke stukken: omhoog naar de top, terug naar de evenwichtsstand, omlaag naar het dal en terug.'],
+    scene:fa=>grafiek({v,f:fa>=2?[{f}]:[],hlijn:[{y:e,t:`evenwichtsstand ${nl(e)}`}],punten:fa>=1?pts:[{x:0,y:e,t:'start'}],alt:'Assenstelsel voor een periodieke grafiek'}),
+    steps:[{t:'Tijdstip van de eerste top',type:'getal',hint:`De top ligt een kwart periode na de start: ${nl(P)} : 4.`,velden:[{l:'t =',a:P/4}],diag:[[P/2,'Dat is een halve periode. De top komt na een kwart.'],[P,'Na een hele periode ben je weer terug bij de start.']],uit:`t = ${nl(P)} : 4 = ${nl(P/4)}`},
+      {t:'Hoogte van de top',type:'getal',hint:'Evenwichtsstand plus amplitude.',velden:[{l:'y =',a:e+A}],diag:[[e+2*A,'De amplitude tel je één keer op bij de evenwichtsstand.'],[A,'Tel de amplitude op bij de evenwichtsstand.']],uit:`top: (${nl(P/4)}, ${nl(e+A)})`},
+      {t:'Tijdstip van het eerste dal',type:'getal',hint:`Het dal ligt drie kwart periode na de start: 3 × ${nl(P)} : 4.`,velden:[{l:'t =',a:3*P/4}],diag:[[P/2,'Na een halve periode ben je terug op de evenwichtsstand. Het dal komt een kwart later.']],uit:`dal: (${nl(3*P/4)}, ${nl(e-A)}). Teken de grafiek door start, top, evenwichtsstand, dal en weer evenwichtsstand.`}],
+    res:`top (${nl(P/4)}, ${nl(e+A)}), dal (${nl(3*P/4)}, ${nl(e-A)})`};
+}
+
 const LEVELS=[
   {id:1,title:'Periode en amplitude',ex:'periode · evenwichtsstand · amplitude',desc:'Lees de kenmerken af van een periodieke grafiek.',maak:vPeriodiek},
+  {id:15,title:'Periodieke grafiek tekenen',ex:'start · top · evenwicht · dal',desc:'Bereken de punten om een periodieke grafiek te tekenen.',maak:vPeriodiekTekenen},
   {id:2,title:'Periodiek vooruit',ex:'t = 47, periode 5: rest 2',desc:'Gebruik de periode om ver vooruit te rekenen.',maak:vVooruit},
   {id:3,niv:['havo', 'vwo'],title:'Vorm van machtsfuncties',ex:'even: dal · oneven: S',desc:'Herken de grafiek van y = axⁿ.',maak:vVorm},
   {id:4,niv:['havo', 'vwo'],title:'Top of symmetriepunt',ex:'a(x − p)ⁿ + q → (p, q)',desc:'Bepaal het bijzondere punt van een verschoven machtsfunctie.',maak:vTop},
   {id:5,niv:['havo', 'vwo'],title:'Hogeremachtsvergelijkingen',ex:'x⁴ = 81 → x = 3 of x = −3',desc:'Los xⁿ = c op, ook na eerst vrijmaken.',maak:vVergelijking},
-  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vVorm,vTop,vVergelijking])()},
+  {id:6,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vOmgekeerd,vVorm,vTop,vVergelijking])()},
   {id:8,niv:['vmbo'],title:'Machtsverband',ex:'G = 0,02L³: tabel, kromme, inklemmen',desc:'Vul een tabel in bij een machtsformule en zoek met inklemmen een waarde.',maak:vMachtsverband},
   {id:9,niv:['vmbo'],title:'Wortelverband',ex:'k = 3,6√h',desc:'Vul een tabel in bij een wortelformule en zoek met inklemmen een waarde.',maak:vWortelverband},
-  {id:10,niv:['vmbo'],title:'Omgekeerd evenredig',ex:'2 keer zo groot → 2 keer zo klein',desc:'Herken het vaste product, vul de tabel aan en kies de formule.',maak:vOmgekeerd},
+  {id:10,title:'Omgekeerd evenredig',ex:'2 keer zo groot → 2 keer zo klein',desc:'Herken het vaste product, vul de tabel aan en kies de formule.',maak:vOmgekeerd},
   {id:11,niv:['vmbo'],title:'Stippen- en trapgrafiek',ex:'begonnen uur telt als heel uur',desc:'Lees prijzen af uit een trapgrafiek en een stippengrafiek.',maak:vTrap},
   {id:13,niv:['vmbo'],title:'Welk verband?',ex:'verschil · quotiënt · product',desc:'Kies bij een tabel het passende verband en reken verder.',maak:vKiesFormule},
   {id:14,niv:['vmbo'],title:'Verdeling van de as',ex:'10 hokjes, max 4300 → 500 per hokje',desc:'Kies een handige verdeling voor de verticale as.',maak:vAsVerdeling},
   {id:12,niv:['vmbo'],title:'Inklemmen',ex:'te weinig · te veel · dichtstbij',desc:'Los een vergelijking op door waarden te proberen.',maak:vInklemmen},
-  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek, inklemmen, verband kiezen en asverdeling door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen,vKiesFormule,vAsVerdeling])()},
+  {id:7,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Periodiek, machts- en wortelverband, omgekeerd evenredig, trapgrafiek, inklemmen, verband kiezen en asverdeling door elkaar.',maak:()=>kies([vPeriodiek,vVooruit,vPeriodiekTekenen,vMachtsverband,vWortelverband,vOmgekeerd,vTrap,vInklemmen,vKiesFormule,vAsVerdeling])()},
 ];
 const startBeeld=()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand'}],alt:'Periodieke grafiek'});
 
@@ -243,7 +258,8 @@ const WALKS=[
   {n:'Periodiek',s:[
     {t:'Herhaling',p:'Bij een <b>periodiek verband</b> herhaalt de grafiek zich steeds. Een stuk dat één keer helemaal voorkomt, heet een <b>periode</b>. De lengte daarvan is ook de periode: hier 8.',sc:()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],vlijn:[{x:2},{x:10,t:'periode 8'}]})},
     {t:'Evenwichtsstand en amplitude',p:'Hoogste punt 10, laagste punt 2. De <b>evenwichtsstand</b> ligt midden: (10 + 2) : 2 = 6. De <b>amplitude</b> is de afstand van de evenwichtsstand tot het hoogste punt: 10 − 6 = 4.',sc:()=>startBeeld()},
-    {t:'Ver vooruit',p:'Periode 8. Wat is y bij t = 50? 50 = 6 × 8 + 2. Dus y(50) = y(2): lees af bij t = 2.',sc:()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],punten:[{x:2,y:10,t:'t = 2'}]})}]},
+    {t:'Ver vooruit',p:'Periode 8. Wat is y bij t = 50? 50 = 6 × 8 + 2. Dus y(50) = y(2): lees af bij t = 2.',sc:()=>grafiek({v:{x0:0,x1:24,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],punten:[{x:2,y:10,t:'t = 2'}]})},
+    {t:'Grafiek tekenen',p:'Evenwichtsstand 6, amplitude 4, periode 8, start op de evenwichtsstand omhoog. Verdeel de periode in <b>vier gelijke stukken</b> van 2. Top bij t = 2 (y = 10), evenwichtsstand bij t = 4, dal bij t = 6 (y = 2), en bij t = 8 weer de evenwichtsstand. Teken een vloeiende golf door deze punten.',sc:()=>grafiek({v:{x0:0,x1:16,y0:0,y1:12,xnaam:'t',ynaam:'y'},f:[{f:golf('golf',8,6,4)}],hlijn:[{y:6,t:'evenwichtsstand 6'}],punten:[{x:0,y:6},{x:2,y:10,t:'top'},{x:4,y:6},{x:6,y:2,t:'dal'},{x:8,y:6}],alt:'Golf met top bij t = 2 en dal bij t = 6'})}]},
   {n:'Machtsfuncties',s:[
     {t:'Even macht',p:'y = x², y = x⁴, y = x⁶: een <b>dalvorm</b>, met een top in (0, 0). Hoe hoger de macht, hoe platter bij 0 en hoe steiler daarbuiten.',sc:()=>grafiek({v:{x0:-3,x1:3,y0:-2,y1:8},f:[{f:x=>x*x,cls:'g-spook'},{f:x=>x**4}],punten:[{x:0,y:0,t:'top (0, 0)',cls:'top'}]})},
     {t:'Oneven macht',p:'y = x³, y = x⁵: een <b>S-vorm</b>. De grafiek is puntsymmetrisch in (0, 0): dat heet het <b>symmetriepunt</b>.',sc:()=>grafiek({v:{x0:-3,x1:3,y0:-8,y1:8},f:[{f:x=>x**3}],punten:[{x:0,y:0,t:'symmetriepunt (0, 0)',cls:'top'}]})},

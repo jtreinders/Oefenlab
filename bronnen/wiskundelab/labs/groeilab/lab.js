@@ -133,6 +133,14 @@ const WALKS=[
   {n:'Lineair of exponentieel',s:[
     {t:'Verschillen',p:'Tabel: 20, 26, 32, 38. Er komt steeds <b>6</b> bij. De verschillen zijn gelijk: <b>lineaire</b> groei. N = 20 + 6t.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:60,xnaam:'t',ynaam:'N'},f:[{f:t=>20+6*t,cls:'g-f2'}],punten:[0,1,2,3].map(t=>({x:t,y:20+6*t,t:String(20+6*t)}))})},
     {t:'Quotiënten',p:'Tabel: 20, 30, 45, 67,5. Steeds <b>× 1,5</b>. De quotiënten zijn gelijk: <b>exponentiële</b> groei. N = 20 · 1,5<sup>t</sup>.',sc:()=>grafiek({v:{x0:0,x1:5,y0:0,y1:120,xnaam:'t',ynaam:'N'},f:[{f:t=>20*1.5**t}],punten:[0,1,2,3].map(t=>({x:t,y:20*1.5**t,t:nl(20*1.5**t)}))})}]},
+  {n:'Wanneer?',s:[
+    {t:'De vraag',p:'Een bedrag van € 2000 groeit met 5% per jaar: N = 2000 · 1,05<sup>t</sup>. Na hoeveel jaar is het voor het eerst meer dan € 3000?',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:4000,xnaam:'t',ynaam:'N'},f:[{f:t=>2000*1.05**t}],hlijn:[{y:3000,t:'3000'}]})},
+    {t:'Probeer t-waarden',p:'Maak een tabel met de rekenmachine. t = 8: 2000 · 1,05⁸ ≈ 2955. t = 9: 2000 · 1,05⁹ ≈ 3103. Dit heet <b>inklemmen</b>.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:4000,xnaam:'t',ynaam:'N'},f:[{f:t=>2000*1.05**t}],hlijn:[{y:3000,t:'3000'}],punten:[{x:8,y:2955,t:'≈ 2955'},{x:9,y:3103,t:'≈ 3103'}]})},
+    {t:'Conclusie',p:'Bij t = 8 nog niet, bij t = 9 wel. Dus na <b>9 jaar</b> is het voor het eerst meer dan € 3000. Geef altijd beide waarden: zo zie je dat de grens ertussen ligt.',sc:()=>grafiek({v:{x0:0,x1:12,y0:0,y1:4000,xnaam:'t',ynaam:'N'},f:[{f:t=>2000*1.05**t}],hlijn:[{y:3000,t:'3000'}],punten:[{x:9,y:3103,t:'t = 9'}]})}]},
+  {n:'Verdubbelen en halveren',s:[
+    {t:'Verdubbelingstijd',p:'De <b>verdubbelingstijd</b> is de tijd waarin een hoeveelheid twee keer zo groot wordt. Bij g = 1,2 per jaar: 1,2³ ≈ 1,73 en 1,2⁴ ≈ 2,07. De verdubbelingstijd is ongeveer <b>4 jaar</b>. De beginwaarde maakt niet uit.',sc:()=>grafiek({v:{x0:0,x1:10,y0:0,y1:700,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.2**t}],hlijn:[{y:200,t:'2 × 100'},{y:400,t:'4 × 100'}]})},
+    {t:'Halveringstijd',p:'Bij afname gebruik je de <b>halveringstijd</b>. Een stof halveert elke 5 uur. Na 15 uur zijn dat 3 halveringen: 800 → 400 → 200 → <b>100 mg</b>.',sc:()=>grafiek({v:{x0:0,x1:20,y0:0,y1:900,xnaam:'t',ynaam:'mg'},f:[{f:t=>800*0.5**(t/5)}],punten:[0,5,10,15].map(t=>({x:t,y:800*0.5**(t/5),t:nl(800*0.5**(t/5))}))})},
+    {t:'Groeifactor erbij',p:'Halveert iets elke 5 uur, dan is de groeifactor per 5 uur 0,5. Per uur is dat 0,5<sup>1/5</sup> ≈ 0,87.',sc:()=>grafiek({v:{x0:0,x1:20,y0:0,y1:900,xnaam:'t',ynaam:'mg'},f:[{f:t=>800*0.5**(t/5)}]})}]},
 ];
 const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
   leerpadNoot:'Procentuele veranderingen oefen je ook bij <a href="procentenlab/index.html">Procenten</a>.',

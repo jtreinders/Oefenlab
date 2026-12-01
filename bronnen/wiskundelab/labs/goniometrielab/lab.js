@@ -148,6 +148,41 @@ function vKijkhoek(){
     res:`kijkhoek ≈ ${heel}°`};
 }
 
+/* ---------- Hulplijn tekenen (vwo 3, 6.5B) ---------- */
+function hulpBeeld(P,Q,R,lab,mat,hulp,alt,hoek,dn='D'){
+  // P, Q onderaan, R boven; hulp = voetpunt D of null; hoek = tekst bij hoekpunt P
+  let o='';
+  if(hoek){const u=(a)=>{const dx=a[0]-P[0],dy=a[1]-P[1],l=Math.hypot(dx,dy);return [dx/l,dy/l];},a=u(Q),c=u(R),m=[a[0]+c[0],a[1]+c[1]],ml=Math.hypot(...m);o+=sT(f1(P[0]+m[0]/ml*46),f1(P[1]+m[1]/ml*46+7),hoek);}
+  o+=sL(P[0],P[1],Q[0],Q[1])+sL(Q[0],Q[1],R[0],R[1])+sL(R[0],R[1],P[0],P[1]);
+  o+=sT(P[0]-14,P[1]+8,lab[0],'end','700')+sT(Q[0]+14,Q[1]+8,lab[1],'start','700')+sT(R[0],R[1]-12,lab[2],'middle','700');
+  if(hulp){o+=sL(R[0],R[1],hulp[0],hulp[1],'7 6',2)+`<polyline points="${hulp[0]+14},${hulp[1]} ${hulp[0]+14},${hulp[1]-14} ${hulp[0]},${hulp[1]-14}" fill="none" stroke="currentColor" stroke-width="2"/>`+sT(hulp[0]-8,hulp[1]+24,dn,'end','700');}
+  mat.forEach(m=>o+=sT(m[0],m[1],m[2],m[3]||'middle'));
+  return svgBeeld(o,alt,'0 0 600 330');
+}
+function vHulplijn(){
+  const n=kies(LETTERS),[A,B,C]=n,Dn=['D','H','P','S'].find(x=>!n.includes(x));
+  if(Math.random()<.5){
+    const s=rnd(5,14),al=rnd(25,70),ad=s*cos(al),ab=2*ad,h=s*sin(al),sc=Math.min(200/ab,170/h)*1.0;
+    const P=[300-ab*sc/2,250],Q=[300+ab*sc/2,250],R=[300,250-h*sc],D=[300,250];
+    return {tag:'hulplijn: gelijkbenig',ask:`Driehoek ${A}${B}${C} is gelijkbenig met ${A}${C} = ${B}${C} = ${s} en ∠${A} = ∠${B} = ${al}°.`,big:`Bereken ${A}${B}. Rond af op één decimaal.`,
+      cap:['Hulplijn tekenen','Er is geen rechte hoek. Teken eerst een hulplijn die een rechthoekige driehoek maakt.'],
+      scene:fa=>hulpBeeld(P,Q,R,[A,B,C],[[(P[0]+R[0])/2-14,(P[1]+R[1])/2,String(s),'end'],[(Q[0]+R[0])/2+14,(Q[1]+R[1])/2,String(s),'start'],[300,312,fa>=2?`${A}${B} ≈ ${nl(r1(ab))}`:`${A}${B} = ?`]],fa>=1?D:null,`Gelijkbenige driehoek ${A}${B}${C}`,`${al}°`,Dn),
+      steps:[{t:'Welke hulplijn?',type:'keuze',hint:'Je wilt een rechte hoek. Welke lijn staat loodrecht op een zijde?',
+          opts:hussel([{t:`de hoogtelijn ${C}${Dn}, loodrecht op ${A}${B}`,ok:true},{t:`de lijn van ${A} naar het midden van ${B}${C}`,f:'Die lijn maakt geen rechte hoek. Je hebt een rechthoekige driehoek nodig.'},{t:'geen hulplijn nodig',f:'Sinus, cosinus en tangens werken alleen in een rechthoekige driehoek. Die is er nog niet.'}]),uit:`${C}${Dn} staat loodrecht op ${A}${B}. In een gelijkbenige driehoek ligt D precies in het midden van ${A}${B}.`},
+        {t:`${A}${Dn}`,tussen:true,type:'getal',hint:`In driehoek ${A}${Dn}${C} ken je de schuine zijde ${A}${C} = ${s} en ∠${A}. ${A}${Dn} is aanliggend: gebruik de cosinus.`,velden:[{l:`${A}${Dn}`,a:ad,tol:T,toon:nl(r1(ad))}],diag:[[s*sin(al),`Je gebruikte de sinus. ${A}${Dn} ligt aan de hoek vast: aanliggend, dus cosinus.`,T]],tip:`${A}${Dn} = cos ${al}° × ${s}`,uit:`${A}${Dn} = cos ${al}° × ${s} ≈ ${nl(r1(ad))}`},
+        {t:`${A}${B}`,type:'getal',hint:`${Dn} ligt in het midden van ${A}${B}. Dus ${A}${B} = 2 × ${A}${Dn}.`,velden:[{l:`${A}${B}`,a:ab,tol:T*2,toon:nl(r1(ab))}],diag:[[ad,`Dat is ${A}${Dn}, de helft van ${A}${B}.`,T]],tip:`2 × ${nl(r1(ad))}`,uit:`${A}${B} = 2 × cos ${al}° × ${s} ≈ ${nl(r1(ab))}`}],
+      res:`${A}${B} ≈ ${nl(r1(ab))}`};}
+  let b,c,al;do{b=rnd(5,12);c=rnd(8,16);al=rnd(30,70);}while(b*cos(al)>c-2);const h=b*sin(al),ax=b*cos(al),opp=c*h/2,sc=Math.min(440/Math.max(c,ax),190/h);
+  const P=[80,250],Q=[80+c*sc,250],R=[80+ax*sc,250-h*sc],D=[R[0],250];
+  return {tag:'hulplijn: oppervlakte',ask:`In driehoek ${A}${B}${C} is ${A}${B} = ${c}, ${A}${C} = ${b} en ∠${A} = ${al}°.`,big:'Bereken de oppervlakte van de driehoek. Rond af op één decimaal.',
+    cap:['Hulplijn tekenen','Voor de oppervlakte heb je de hoogte nodig. Teken de hoogtelijn: dan ontstaat een rechthoekige driehoek.'],
+    scene:fa=>hulpBeeld(P,Q,R,[A,B,C],[[(P[0]+Q[0])/2,312,`${A}${B} = ${c}`],[(P[0]+R[0])/2-12,(P[1]+R[1])/2,String(b),'end']].concat(fa>=2?[[R[0]+10,(R[1]+250)/2,`≈ ${nl(r1(h))}`,'start']]:[]),fa>=1?D:null,`Driehoek ${A}${B}${C}`,`${al}°`,Dn),
+    steps:[{t:'Welke hulplijn?',type:'keuze',hint:'Voor de oppervlakte heb je de hoogte nodig.',opts:hussel([{t:`de hoogtelijn ${C}${Dn}, loodrecht op ${A}${B}`,ok:true},{t:`de lijn van ${C} naar het midden van ${A}${B}`,f:`Dat is een zwaartelijn. Die staat niet loodrecht op ${A}${B}: het is geen hoogte.`},{t:'geen hulplijn nodig',f:'Zonder hoogte kun je de oppervlakte niet berekenen.'}]),uit:`De hoogtelijn ${C}${Dn} maakt driehoek ${A}${Dn}${C} rechthoekig.`},
+      {t:`Hoogte ${C}${Dn}`,tussen:true,type:'getal',hint:`In driehoek ${A}${Dn}${C}: ${A}${C} = ${b} is schuin, ${C}${Dn} is overstaand bij ∠${A}. Gebruik de sinus.`,velden:[{l:`${C}${Dn}`,a:h,tol:T,toon:nl(r1(h))}],diag:[[b*cos(al),`Je gebruikte de cosinus. ${C}${Dn} ligt tegenover hoek ${A}: overstaand, dus sinus.`,T]],tip:`${C}${Dn} = sin ${al}° × ${b}`,uit:`${C}${Dn} = sin ${al}° × ${b} ≈ ${nl(r1(h))}`},
+      {t:'Oppervlakte',type:'getal',hint:`Oppervlakte = ½ × basis × hoogte = ½ × ${c} × ${C}${Dn}. Reken met de niet-afgeronde hoogte.`,velden:[{l:'oppervlakte',a:opp,tol:.06*Math.max(1,c/4),toon:nl(r1(opp))}],diag:[[c*h,'Vergeet de ½ niet.',.5]],tip:`½ × ${c} × ${nl(r2(h))}`,uit:`oppervlakte = ½ × ${c} × sin ${al}° × ${b} ≈ ${nl(r1(opp))}`}],
+    res:`oppervlakte ≈ ${nl(r1(opp))}`};
+}
+
 const LEVELS=[
   {id:1,title:'Zijden benoemen',ex:'overstaand · aanliggend · schuin',desc:'Benoem de zijden bij een hoek.',maak:vBenoemen},
   {id:2,title:'Hellingen',ex:'verticaal : horizontaal',desc:'Reken met hellingsgetal en hellingspercentage.',maak:vHelling},
@@ -156,8 +191,9 @@ const LEVELS=[
   {id:5,title:'Hoek berekenen',ex:'sin⁻¹ · cos⁻¹ · tan⁻¹',desc:'Bereken een hoek met de inverse op je rekenmachine.',maak:vHoek},
   {id:6,title:'Toepassen',ex:'weg, ladder, vlieger',desc:'Zoek de rechthoekige driehoek in een situatie.',maak:vToepassen},
   {id:10,title:'Kijkhoek',ex:'tan α = hoogte boven je ogen : afstand',desc:'Bereken onder welke hoek je omhoog kijkt.',maak:vKijkhoek},
+  {id:11,niv:['havo', 'vwo'],title:'Hulplijn tekenen',ex:'maak zelf een rechte hoek',desc:'Teken een hoogtelijn en reken in de rechthoekige driehoek.',maak:vHulplijn},
   {id:8,title:'In de ruimte',ex:'zoek de rechthoekige driehoek',desc:'Bereken een hoek in een balk.',maak:vRuimte},
-  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte,vKijkhoek])()},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke verhouding past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte,vKijkhoek,vHulplijn])()},
   {id:9,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Zijden, hellingen, tangens, sinus, cosinus, hoeken en de ruimte door elkaar.',maak:()=>kies([vBenoemen,vHelling,vTangens,vSinCos,vHoek,vToepassen,vRuimte,vKijkhoek])()},
 ];
 const VB_DH={n:['A','B','C'],h:0,rot:0,len:[3,4,5]};
@@ -210,6 +246,18 @@ const WALKS=[
   {n:'Hoek berekenen',s:[
     {t:'Verhouding uitrekenen',p:'BC = 4 en AB = 7. Gevraagd: ∠A. BC is overstaand en AB is schuin: <b>sin A = 4 / 7</b> ≈ 0,571.',sc:()=>beeldDh({n:['A','B','C'],h:0,rot:0,len:[4,Math.sqrt(33),7]},['BC = 4',null,'AB = 7'],'?')},
     {t:'Inverse',p:'Met de <b>inverse</b> zoek je de hoek bij de verhouding: ∠A = sin⁻¹(4 / 7) ≈ <b>34,8°</b>. Op de rekenmachine: SHIFT sin. Zet hem op graden (D).',sc:()=>beeldDh({n:['A','B','C'],h:0,rot:0,len:[4,Math.sqrt(33),7]},['BC = 4',null,'AB = 7'],'34,8°')}]},
+  {n:'Toepassen',s:[
+    {t:'Zoek de rechthoekige driehoek',p:'Een ladder van 5 m staat tegen een muur. De voet staat 1,5 m van de muur. Muur en grond maken een <b>rechte hoek</b>. De ladder is de schuine zijde.',sc:()=>beeldDh({n:['V','T','M'],h:0,rot:0,len:[Math.sqrt(25-2.25),1.5,5]},['muur',"1,5 m",'ladder 5 m'],'?')},
+    {t:'Kies de verhouding',p:'Gevraagd: de hoek tussen ladder en grond. Bekend: aanliggend (1,5) en schuin (5). Dus <b>cos</b>: cos α = 1,5 / 5 = 0,3. α = cos⁻¹(0,3) ≈ <b>72,5°</b>.',sc:()=>beeldDh({n:['V','T','M'],h:0,rot:0,len:[Math.sqrt(25-2.25),1.5,5]},['muur','1,5 m','ladder 5 m'],'≈ 72,5°')},
+    {t:'Kijkhoek',p:'Je staat 30 m van een toren van 21,5 m. Je ogen zijn op 1,5 m. Begin de driehoek bij <b>je ogen</b>: hoogteverschil 21,5 − 1,5 = 20. tan α = 20 / 30, dus α ≈ <b>33,7°</b>.',sc:()=>svgBeeld(sL(30,260,570,260)+sL(480,260,480,40,'',6)+sL(60,260,60,236,'',4)+sL(60,236,480,236,'6 6',2)+sL(60,236,480,40,'',2)+sT(270,288,'30 m')+sT(492,150,'20 m boven je ogen','start')+sT(110,228,'α','start'),'Kijkhoek vanaf ooghoogte')}]},
+  {n:'Hulplijn tekenen',s:[
+    {t:'Geen rechte hoek?',p:'Sinus, cosinus en tangens werken alleen in een <b>rechthoekige</b> driehoek. Heeft de driehoek geen rechte hoek, teken dan eerst een <b>hulplijn</b>: meestal een hoogtelijn, loodrecht op een zijde.',sc:()=>hulpBeeld([110,250],[490,250],[300,80],['A','B','C'],[[190,160,'10','end'],[410,160,'10','start']],null,'Gelijkbenige driehoek zonder rechte hoek','40°')},
+    {t:'Teken de hoogtelijn',p:'In de gelijkbenige driehoek ABC teken je de hoogtelijn CD. Nu is driehoek ADC rechthoekig, en D ligt in het midden van AB.',sc:()=>hulpBeeld([110,250],[490,250],[300,80],['A','B','C'],[[190,160,'10','end'],[410,160,'10','start']],[300,250],'Gelijkbenige driehoek met hoogtelijn CD','40°')},
+    {t:'Reken in stappen',p:'AD = cos 40° × 10 ≈ 7,66. AB = 2 × AD ≈ <b>15,3</b>. Rond pas aan het eind af.',sc:()=>hulpBeeld([110,250],[490,250],[300,80],['A','B','C'],[[190,160,'10','end'],[410,160,'10','start'],[300,312,'AB ≈ 15,3']],[300,250],'AB is ongeveer 15,3','40°')}]},
+  {n:'In de ruimte',s:[
+    {t:'Zoek een rechthoekige driehoek',p:'In balk ABCD.EFGH zoek je de hoek tussen AG en het grondvlak. Driehoek ACG is rechthoekig bij C: de ribbe CG staat loodrecht op het grondvlak.',sc:()=>beeldDh({n:['A','G','C'],h:0,rot:0,len:[3,5,Math.sqrt(34)]},['CG = 3','AC = 5',null],'?')},
+    {t:'Eerst een zijde in het grondvlak',p:'Is AC niet gegeven, bereken die dan eerst met Pythagoras in het grondvlak: AC² = AB² + BC². Bij AB = 4 en BC = 3 is AC = 5.',sc:()=>beeldDh({n:['A','C','B'],h:0,rot:0,len:[3,4,5]},['BC = 3','AB = 4','AC = 5'],'')},
+    {t:'Bereken de hoek',p:'CG = 3 is overstaand, AC = 5 aanliggend: tan α = 3 / 5. α = tan⁻¹(0,6) ≈ <b>31,0°</b>.',sc:()=>beeldDh({n:['A','G','C'],h:0,rot:0,len:[3,5,Math.sqrt(34)]},['CG = 3','AC = 5',null],'≈ 31,0°')}]},
   {n:'SOS CAS TOA',s:[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
