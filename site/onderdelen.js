@@ -102,17 +102,20 @@ window.VAKKEN = [
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
@@ -1014,6 +1017,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Engelse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/engels-grammatica.jpg",
+    bestand: "engels/grammatica/index.html"
+  },
+
+  {
     vak: "engels", onderwerp: "werkwoorden",
     titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
@@ -1158,6 +1169,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "frans", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Franse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/frans-grammatica.jpg",
+    bestand: "frans/grammatica/index.html"
+  },
+
+  {
     vak: "frans", onderwerp: "woordsoorten",
     titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
@@ -1283,6 +1302,14 @@ window.ONDERDELEN = [
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Duitse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/duits-grammatica.jpg",
+    bestand: "duits/grammatica/index.html"
   },
 
   {

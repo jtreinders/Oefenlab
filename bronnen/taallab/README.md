@@ -17,6 +17,17 @@ node bronnen/taallab/controleer-zinnen.mjs # zinnen controleren
 python3 tools/controleer.py
 ```
 
+## Grammatica: alles
+
+Per taal bouwt `bouw.py` ook `site/<vak>/grammatica/index.html`: **Grammatica: alles**. Dat is dezelfde motor met
+`<body data-labs="…">` en een keuzelijst van alle onderdelen (per groep, in de volgorde van `LABS`). Een nieuw lab komt
+er vanzelf bij.
+
+- De voortgang per onderdeel is dezelfde als in het kleine lab (`taallab_<vak>_<lab>`). Het laatst gekozen onderdeel
+  staat in `taallab_<vak>_alles`.
+- Deeplink naar één onderdeel: `index.html?onderdeel=<lab>`, eventueel met `&tab=oefen` of `&tab=uitleg`.
+- De kleine labs linken onderaan naar Grammatica: alles. Alle tegels blijven staan (besluit JT 01-12-2026).
+
 ## Notatie van een zin
 
 - Aanklikken: `She [is] my sister.||regel` (meer woorden tussen haken mag).

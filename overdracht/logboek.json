@@ -465,6 +465,78 @@
     ]
   },
   {
+    "id": "engels-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Engels",
+    "omschrijving": "Alle onderdelen van de Engelse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Engels: grammatica.",
+    "vak": "engels",
+    "lab": "engels/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/engels-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/engels-grammatica.jpg"
+    ]
+  },
+  {
+    "id": "frans-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Frans",
+    "omschrijving": "Alle onderdelen van de Franse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Frans: grammatica.",
+    "vak": "frans",
+    "lab": "frans/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/frans-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/frans-grammatica.jpg"
+    ]
+  },
+  {
+    "id": "duits-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Duits",
+    "omschrijving": "Alle onderdelen van de Duitse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Duits: grammatica.",
+    "vak": "duits",
+    "lab": "duits/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/duits-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/duits-grammatica.jpg"
+    ]
+  },
+  {
     "id": "elektromotorlab-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Elektromotoren",

@@ -1,13 +1,25 @@
 // Taallab — gedeelde motor voor de kleine grammaticalabs van Engels, Frans en Duits (één onderdeel per lab).
 // Een lab = een html-bestand met <body data-lab="to-be"> en een databestand <lab>.js met uitleg en zinnen.
+// Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
+// dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const labId = document.body.dataset.lab, vak = document.body.dataset.vak, taal = document.body.dataset.taal || 'en';
-const LAB = (await import(new URL(`${labId}.js`, location.href).href)).default;      // het databestand staat naast de pagina
-// Extra zinnen uit Tatoeba (alleen als de pagina data-extra heeft): <lab>.tatoeba.js, met vertaling en bronvermelding per zin.
-const EXTRA = document.body.dataset.extra ? (await import(new URL(`${labId}.${document.body.dataset.extra}.js`, location.href).href)).default : null;
-const SLEUTEL = `taallab_${vak}_${labId}`;
+const vak = document.body.dataset.vak, taal = document.body.dataset.taal || 'en';
+// Alle onderdelen (alleen op Grammatica: alles). "id:tatoeba" = dat onderdeel heeft ook Tatoeba-zinnen.
+const ALLES = (document.body.dataset.labs || '').split(',').filter(Boolean).map(x => { const [id, extra] = x.split(':'); return { id, extra }; });
+const KEUZE = `taallab_${vak}_alles`;
+let labId, LAB, EXTRA, SLEUTEL, STAPPEN;
+// Laadt het databestand (naast de pagina) en eventueel <lab>.tatoeba.js, met vertaling en bronvermelding per zin.
+let laadNr = 0;
+async function laadLab(id, extra) {
+  const nr = ++laadNr;
+  const [data, ex] = await Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null]);
+  if (nr !== laadNr) return false;                 // intussen is een ander onderdeel gekozen
+  labId = id; LAB = data.default; EXTRA = ex ? ex.default : null; SLEUTEL = `taallab_${vak}_${id}`;
+  STAPPEN = maakStappen(); S = leesStaat();
+  return true;
+}
 const RONDE = 10, GEHAALD = 8;
 const VORMNAAM = { klik: 'aanklikken', kies: 'kiezen', vul: 'invullen', orden: 'volgorde' };
 
@@ -33,7 +45,7 @@ function maakItem(stap, ruw, nr) {
   }
   return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, opties: opties ? opties.split(',') : stap.opties };
 }
-const STAPPEN = LAB.stappen.map((s, i) => {
+const maakStappen = () => LAB.stappen.map((s, i) => {
   const st = { ...s, nr: i + 1 }; st.items = s.zinnen.map((z, k) => maakItem(s, z, k));
   for (const [z, nl, nr, maker, nlNr] of EXTRA?.[s.id] || []) st.items.push({ ...maakItem(s, z, `t${nr}`), nl, bron: { nr, maker, nlNr } });
   return st;
@@ -44,13 +56,16 @@ const TEKENS = { fr: ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ô'
 const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- toestand ----------
-let S = { tab: 'vrij', voortgang: {}, gezien: [], uitleg: 0 };
-try { const o = JSON.parse(localStorage.getItem(SLEUTEL) || 'null'); if (o && typeof o === 'object') S = { ...S, ...o, voortgang: { ...(o.voortgang || {}) }, gezien: Array.isArray(o.gezien) ? o.gezien : [] }; } catch { /* zonder opslag werkt het lab ook */ }
+let S;
+function leesStaat() {
+  let st = { tab: 'vrij', voortgang: {}, gezien: [], uitleg: 0 };
+  try { const o = JSON.parse(localStorage.getItem(SLEUTEL) || 'null'); if (o && typeof o === 'object') st = { ...st, ...o, voortgang: { ...(o.voortgang || {}) }, gezien: Array.isArray(o.gezien) ? o.gezien : [] }; } catch { /* zonder opslag werkt het lab ook */ }
+  if (!['oefen', 'vrij', 'uitleg'].includes(st.tab)) st.tab = 'vrij';
+  return st;
+}
 let opslagWerkt = true;
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); opslagWerkt = true; } catch { opslagWerkt = false; } };
-const tabUitUrl = new URLSearchParams(location.search).get('tab');
-if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
-if (!['oefen', 'vrij', 'uitleg'].includes(S.tab)) S.tab = 'vrij';
+const URLP = new URLSearchParams(location.search), tabUitUrl = URLP.get('tab');
 let R = { oefen: null, vrij: null };          // lopende ronde per werkvorm (niet bewaard)
 
 function kiesItems(stap, aantal) {
@@ -239,7 +254,39 @@ document.querySelectorAll('nav.tabs button').forEach((b, i, alle) => {
 $('#wis-voortgang').onclick = () => {
   const nu = Date.now(), st = $('#docent-status');
   if (!(render.wis && nu - render.wis < 5000)) { render.wis = nu; st.textContent = 'Je voortgang wissen? Klik nog een keer om te bevestigen.'; return; }
+  // Op Grammatica: alles wis je de voortgang van alle onderdelen (die is gedeeld met de kleine labs).
+  for (const { id } of ALLES) try { localStorage.removeItem(`taallab_${vak}_${id}`); } catch { /* geen opslag */ }
   render.wis = 0; S = { tab: S.tab, voortgang: {}, gezien: [], uitleg: 0 }; R = { oefen: null, vrij: null }; render(); st.textContent = 'Voortgang gewist.';
 };
-$('#docent-aantal').textContent = STAPPEN.map(s => `${s.naam.toLowerCase()} ${s.items.length}`).join(', ');
+const docentAantal = () => { $('#docent-aantal').textContent = STAPPEN.map(s => `${s.naam.toLowerCase()} ${s.items.length}`).join(', '); };
+
+// ---------- Grammatica: alles: onderdeel kiezen ----------
+async function kiesOnderdeel(id, focus) {
+  const o = ALLES.find(x => x.id === id) || ALLES[0], tab = S.tab;
+  if (!await laadLab(o.id, o.extra)) return;
+  S.tab = tab; R = { oefen: null, vrij: null };
+  try { localStorage.setItem(KEUZE, JSON.stringify({ lab: o.id })); } catch { /* geen opslag */ }
+  try { const u = new URL(location.href); u.searchParams.set('onderdeel', o.id); u.searchParams.delete('tab'); history.replaceState(null, '', u); } catch { /* bijvoorbeeld file:// */ }
+  $('#onderdeel').value = o.id;
+  const i = ALLES.indexOf(o);
+  $('#onderdeel-vorig').disabled = i === 0; $('#onderdeel-volgend').disabled = i === ALLES.length - 1;
+  docentAantal(); render(); meld(`Onderdeel: ${LAB.titel}`);
+  if (focus) $(focus)?.focus();
+}
+if (ALLES.length) {
+  let start = URLP.get('onderdeel');
+  if (!ALLES.some(x => x.id === start)) { try { start = JSON.parse(localStorage.getItem(KEUZE) || 'null')?.lab; } catch { start = null; } }
+  const o = ALLES.find(x => x.id === start) || ALLES[0];
+  await laadLab(o.id, o.extra);
+  if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+  $('#onderdeel').value = o.id;
+  $('#onderdeel').onchange = e => kiesOnderdeel(e.target.value);
+  const stap = n => { const i = ALLES.findIndex(x => x.id === labId) + n; if (ALLES[i]) kiesOnderdeel(ALLES[i].id, n < 0 ? (i === 0 ? '#onderdeel' : '#onderdeel-vorig') : (i === ALLES.length - 1 ? '#onderdeel' : '#onderdeel-volgend')); };
+  $('#onderdeel-vorig').onclick = () => stap(-1); $('#onderdeel-volgend').onclick = () => stap(1);
+  const i = ALLES.indexOf(o); $('#onderdeel-vorig').disabled = i === 0; $('#onderdeel-volgend').disabled = i === ALLES.length - 1;
+} else {
+  await laadLab(document.body.dataset.lab, document.body.dataset.extra);
+  if (['oefen', 'vrij', 'uitleg'].includes(tabUitUrl)) S.tab = tabUitUrl;
+}
+docentAantal();
 render();
