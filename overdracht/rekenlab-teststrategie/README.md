@@ -2,6 +2,28 @@
 
 **Besluit: 26 november 2026.** Van toepassing op Rekenlab-bronontwikkeling, integratie, herstelwerk en volgende bouwrondes. Lees samen met `AGENTS.md`; deze afspraken veranderen geen verplichte kwaliteits- of mergevoorwaarden.
 
+## Besluit 1 december 2026: lichtere tests
+
+Dit besluit van JT gaat vóór alles hieronder in dit document. Aanleiding: de drie browsersuites duren elk 13 à 16 minuten. Per run valt een willekeurige suite om op de limiet van 15 minuten. Zo blokkeerde de hele integratieketen (#893 t/m #903) zonder dat er een fout in de code was. Dat past niet bij de lichtere definitie van "af" (#886).
+
+**Taakverdeling van de tests**
+- **Modeltests (Node)** bewijzen dat opgaven, antwoorden, feedback, munten en opslag kloppen. Hier hoort de grote matrix (alle vaardigheden × tiers × varianten).
+- **Browsertests** bewijzen alleen dat de bediening werkt: pagina laadt zonder fouten, invoer, Controleer, Hint, Volgende, tabbladen, herladen, toetsenbord en geen horizontaal scrollen.
+
+**Mergevoorwaarde Rekenlab-PR**
+1. `sh bronnen/rekenlab/tests/snel.sh`, de bouwcontroles met `--check` en `python3 tools/controleer.py` zijn groen.
+2. Verandert de leerlingroute of de weergave? Dan ook één korte browserrooktest: **Chromium**, **390 en 1280 px**, per gewijzigde vaardigheid **één** opgave doorlopen.
+3. De volledige browsermatrix is **geen** mergevoorwaarde. Die draait handmatig of na merge. Een fout daarin wordt een issue met een gerichte herstel-PR; de merge wordt niet teruggedraaid tenzij leerlingen er last van hebben.
+
+**Inkorten mag (en is gewenst)**
+- Combinatiematrices in de browser (zoals "basisscherm 140/155 combinaties", "50 vaardigheid/tier/variantgevallen" per breedte) worden een steekproef: per vaardigheid één tier en één variant, wisselend per run via het seed.
+- Schermbreedtes in de browser: 390 en 1280 px. 375, 430 en 768 px alleen in een aparte, handmatige controle.
+- WebKit: één rondgang per suite (starten, één opgave, hint, controleren, herladen). De rest alleen in Chromium.
+- Lange wachttijden (vaste `waitForTimeout`) vervangen door wachten op een element.
+- Doel: elke browsersuite **onder 5 minuten**. De limiet van 15 minuten blijft staan.
+
+Regel 5 onder *Fouten en testruns* ("zonder cases, assertions, browserengines … weg te nemen") en de zin "deze afspraken veranderen geen verplichte kwaliteits- of mergevoorwaarden" gelden niet meer voor de browsersuites. Workflowwijzigingen (`.github/`) vragen nog steeds akkoord van JT.
+
 ## Doel
 
 Beperk Codex-context, agentwerk en GitHub Actions-minuten zonder beheersingsbewijs, historische compatibiliteit of browseracceptatie te verzwakken. GitHub Actions-minuten en Codex-verbruik zijn verschillende grootheden: rapporteer ze afzonderlijk en claim geen exacte tokenbesparing zonder gegevens.
