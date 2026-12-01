@@ -409,7 +409,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      840
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
