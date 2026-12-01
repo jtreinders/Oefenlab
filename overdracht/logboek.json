@@ -189,5 +189,25 @@
       "leren/labs.js",
       "natuurkunde/krachten/veren-krachtmeters.html"
     ]
+  },
+  {
+    "id": "krachten-samenstellen-vwo3",
+    "publicatiedatum": null,
+    "titel": "Krachten samenstellen op vwo-niveau",
+    "omschrijving": "Kies rechtsboven vwo 3. Je oefent dan ook met gewicht en gewichtloosheid, en je rekent wrijving en andere krachten terug als iets met constante snelheid beweegt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      829
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "leren/labs.js"
+    ]
   }
 ]
