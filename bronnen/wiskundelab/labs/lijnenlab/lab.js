@@ -101,14 +101,45 @@ function vTijd(){
     res:`t = ${nl(dt)}: ${DAGEN[d]} ${u}:00`};
 }
 
+/* ---------- vwo 3, 1.5: getallenparen en de grafiek van px + qy = r ---------- */
+function vGetallenpaar(){
+  let p,q,r;do{p=nzi(5);q=nzi(5);const xa=nzi(4),yb=nzi(4);r=p*q*kies([1,2])*(Math.random()<.5?1:-1);}while(r%p||r%q);
+  const xs=r/p,ys=r/q,goed=Math.random()<.5,m=nzi(2),x0=xs+q*m,y0=-p*m+(goed?0:kies([1,-1,2])),v=venster([[xs,0],[0,ys],[x0,y0]]);
+  const isOpl=Math.abs(p*x0+q*y0-r)<1e-9,E=pqr(p,q,r);
+  return {tag:'getallenpaar en grafiek',ask:`Gegeven is de vergelijking ${E}.`,big:`Is (${nl(x0)}, ${nl(y0)}) een oplossing? Bereken daarna de snijpunten met de assen om de lijn te tekenen.`,
+    cap:['Vergelijking met twee variabelen','Elk getallenpaar (x, y) dat klopt, is een oplossing. Samen vormen alle oplossingen een rechte lijn.'],
+    scene:fa=>fa>=1?grafiek({v,f:fa>=2?[{f:t=>(r-p*t)/q}]:[],punten:[{x:x0,y:y0,t:pt(x0,y0)}].concat(fa>=1?[{x:xs,y:0,t:pt(xs,0)},{x:0,y:ys,t:pt(0,ys)}]:[]),alt:`Lijn ${E}`}):leegBeeld(v,E),
+    steps:[{t:'Is het een oplossing?',type:'keuze',hint:`Vul x = ${nl(x0)} en y = ${nl(y0)} in: ${nl(p)} · ${nl(x0)} + ${nl(q)} · ${nl(y0)}. Komt er ${nl(r)} uit?`,
+        opts:[{t:'ja',ok:isOpl,f:`${nl(p*x0+q*y0)} is niet ${nl(r)}. Het punt ligt niet op de lijn.`},{t:'nee',ok:!isOpl,f:`Invullen geeft precies ${nl(r)}: het punt ligt wel op de lijn.`}],uit:`${nl(p)} · ${nl(x0)} + ${nl(q)} · ${nl(y0)} = ${nl(p*x0+q*y0)}: ${isOpl?'wel':'geen'} oplossing.`},
+      {t:'Snijpunt met de x-as',type:'getal',hint:`Op de x-as is y = 0. Dan ${nl(p)}x = ${nl(r)}.`,velden:[{l:'x =',a:xs}],diag:[[ys,'Dat is het snijpunt met de y-as. Op de x-as is y = 0.']].filter(d=>d[0]!==xs),uit:pt(xs,0)},
+      {t:'Snijpunt met de y-as',type:'getal',hint:`Op de y-as is x = 0. Dan ${nl(q)}y = ${nl(r)}.`,velden:[{l:'y =',a:ys}],diag:[[xs,'Op de y-as is x = 0.']].filter(d=>d[0]!==ys),uit:`${pt(0,ys)}. Teken de lijn door ${pt(xs,0)} en ${pt(0,ys)}.`}],
+    res:`${E}: door ${pt(xs,0)} en ${pt(0,ys)}`};
+}
+/* ---------- vwo 3, 1.6B: stelsel oplossen met vrijmaken en invullen ---------- */
+function vInvullen(){
+  const x=nzi(5),y=nzi(5),k=nzi(3),p2=nzi(4);let q2;do{q2=nzi(4);}while(p2*k+q2===0);
+  // vergelijking 1: x + k·y = r1 → x = r1 − k·y
+  const r1=x+k*y,r2=p2*x+q2*y,E1=pqr(1,k,r1),E2=pqr(p2,q2,r2),vrij=`x = ${nl(r1)} ${k>0?'−':'+'} ${Math.abs(k)===1?'':nl(Math.abs(k))}y`;
+  const v=venster([[x,y],[0,r1/k],[0,r2/q2]]);
+  return {tag:'vrijmaken en invullen',ask:`Los het stelsel op: ${E1} en ${E2}.`,big:'Gebruik het werkschema: vrijmaken en invullen.',cap:['Vrijmaken en invullen','Maak in één vergelijking x of y vrij. Vul dat in de andere vergelijking in.'],
+    scene:fa=>fa>=2?grafiek({v,f:[{f:t=>(r1-t)/k},{f:t=>(r2-p2*t)/q2,cls:'g-f2'}],punten:[{x,y,t:pt(x,y)}],alt:'Twee lijnen met hun snijpunt'}):leegBeeld(v,`${E1} en ${E2}`),
+    steps:[{t:'1. Maak x vrij',tussen:true,type:'keuze',hint:`In ${E1} staat x zonder getal ervoor. Breng de y-term naar rechts.`,
+        opts:hussel([{t:vrij,ok:true},{t:`x = ${nl(r1)} ${k>0?'+':'−'} ${Math.abs(k)===1?'':nl(Math.abs(k))}y`,f:'Bij het overbrengen verandert het teken van de y-term.'},{t:`x = ${nl(r1)}`,f:'De y-term verdwijnt niet: breng hem naar rechts.'}]),uit:vrij},
+      {t:'2 en 3. Invullen en y berekenen',type:'getal',hint:`Vervang x in ${E2} door (${vrij.slice(4)}). Werk de haakjes weg en los op.`,velden:[{l:'y =',a:y}],diag:[[x,'Je berekende x. Na het invullen staat alleen y nog in de vergelijking.']].filter(d=>d[0]!==y),tip:`${nl(p2)}(${vrij.slice(4)}) ${q2<0?'−':'+'} ${nl(Math.abs(q2))}y = ${nl(r2)}`,uit:`y = ${nl(y)}`},
+      {t:'4. Bereken x',type:'getal',hint:`Vul y = ${nl(y)} in ${vrij}.`,velden:[{l:'x =',a:x}],tip:`${nl(r1)} ${k>0?'−':'+'} ${nl(Math.abs(k))} · ${nl(y)}`,uit:`x = ${nl(x)}. De oplossing is ${pt(x,y)}.`}],
+    res:`x = ${nl(x)}, y = ${nl(y)}`};
+}
+
 const LEVELS=[
   {id:1,title:'Functiewaarden',ex:'f(x) = 3x − 2 · f(−4)',desc:'Vul een x in en bereken f(x).',maak:vFunctiewaarde},
   {id:2,title:'Formule van een lijn',ex:'a = Δy : Δx, dan b',desc:'Stel de formule op met twee punten.',maak:vOpstellen},
   {id:3,title:'Snijpunten met de assen',ex:'x = 0 · y = 0',desc:'Bereken waar de lijn de assen snijdt.',maak:vAssen},
   {id:4,title:'Snijpunt van twee lijnen',ex:'f(x) = g(x)',desc:'Stel gelijk en bereken het snijpunt.',maak:vSnijpunt},
   {id:5,niv:['havo', 'vwo'],title:'px + qy = r',ex:'maak y vrij',desc:'Schrijf een lijn in de vorm y = ax + b.',maak:vOmzetten},
+  {id:12,niv:['havo', 'vwo'],title:'Getallenparen en grafiek',ex:'(x, y) invullen · snijpunten met de assen',desc:'Controleer een oplossing en teken de lijn px + qy = r.',maak:vGetallenpaar},
+  {id:13,niv:['havo', 'vwo'],title:'Stelsel: vrijmaken en invullen',ex:'x = … , invullen',desc:'Los een stelsel op met het werkschema.',maak:vInvullen},
   {id:6,niv:['havo', 'vwo'],title:'Stelsels oplossen',ex:'twee vergelijkingen, één snijpunt',desc:'Los een stelsel van twee vergelijkingen op.',maak:vStelsel},
-  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel])()},
+  {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFunctiewaarde,vOpstellen,vAssen,vSnijpunt,vOmzetten,vStelsel,vGetallenpaar,vInvullen])()},
   {id:9,niv:['vmbo'],title:'Hetzelfde verband?',ex:'heen en terug, twee keer',desc:'Controleer of twee formules hetzelfde verband beschrijven.',maak:vZelfde},
   {id:10,niv:['vmbo'],title:'Som- en verschilformule',ex:'winst = opbrengst − kosten',desc:'Tel formules op of trek ze af.',maak:vSomVerschil},
   {id:11,niv:['vmbo'],title:'Assenstelsel en tijd',ex:'t = −3: drie uur eerder',desc:'Vertaal een t-waarde naar een dag en tijdstip.',maak:vTijd},
@@ -153,7 +184,14 @@ const WALKS=[
     {t:'Van twee lijnen',p:'f(x) = 2x − 3 en g(x) = −x + 3. Stel gelijk: 2x − 3 = −x + 3, dus 3x = 6 en x = 2. y = f(2) = 1. Snijpunt <b>S(2, 1)</b>.',sc:()=>startBeeld()}]},
   {n:'Stelsels',s:[
     {t:'Twee vergelijkingen',p:'x + y = 5 en 2x − y = 4. Elke vergelijking is een lijn. Een oplossing van allebei is het <b>snijpunt</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],letters:[{x:-6,y:9,t:'x + y = 5',kleur:'var(--green)'},{x:6,y:9,t:'2x − y = 4',kleur:'#b45309'}]})},
-    {t:'Optellen',p:'Tel de vergelijkingen op: y valt weg. 3x = 9, dus x = 3. Vul in: 3 + y = 5, dus y = 2. Oplossing <b>x = 3, y = 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],punten:[{x:3,y:2,t:'(3, 2)'}]})}]},
+    {t:'Vrijmaken',p:'Werkschema: <b>1.</b> Maak in één vergelijking x of y vrij. Bij x − 2y = −1 en 2x + 3y = 12 geeft de eerste: <b>x = 2y − 1</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(x+1)/2},{f:x=>(12-2*x)/3,cls:'g-f2'}],letters:[{x:-6,y:-2,t:'x − 2y = −1',kleur:'var(--green)'},{x:4,y:6,t:'2x + 3y = 12',kleur:'#b45309'}]})},
+    {t:'Invullen',p:'<b>2.</b> Vervang x in de andere vergelijking: 2(2y − 1) + 3y = 12. <b>3.</b> Los op: 4y − 2 + 3y = 12, dus 7y = 14 en <b>y = 2</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(x+1)/2},{f:x=>(12-2*x)/3,cls:'g-f2'}]})},
+    {t:'De andere variabele',p:'<b>4.</b> Vul y = 2 in x = 2y − 1: x = 3. <b>5.</b> De oplossing is <b>(3, 2)</b>: het snijpunt van de twee lijnen. Controleer in beide vergelijkingen.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(x+1)/2},{f:x=>(12-2*x)/3,cls:'g-f2'}],punten:[{x:3,y:2,t:'(3, 2)'}]})},
+    {t:'Of: optellen',p:'Soms kun je ook optellen. Bij x + y = 5 en 2x − y = 4 valt y weg: 3x = 9, dus x = 3 en y = 2.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>5-x},{f:x=>2*x-4,cls:'g-f2'}],punten:[{x:3,y:2,t:'(3, 2)'}]})}]},
+  {n:'px + qy = r',s:[
+    {t:'Getallenparen',p:'Bij 2x + 3y = 12 is (3, 2) een oplossing: 2 · 3 + 3 · 2 = 12. Ook (6, 0) en (0, 4) zijn oplossingen. Alle oplossingen samen vormen een <b>rechte lijn</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:3,y:2,t:'(3, 2)'},{x:6,y:0,t:'(6, 0)'},{x:0,y:4,t:'(0, 4)'}]})},
+    {t:'Tekenen met de assen',p:'Snijpunt met de x-as: neem y = 0, dan 2x = 12 en x = 6. Snijpunt met de y-as: neem x = 0, dan 3y = 12 en y = 4. Teken de lijn door <b>(6, 0) en (0, 4)</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:6,y:0,t:'(6, 0)'},{x:0,y:4,t:'(0, 4)'}]})},
+    {t:'Omzetten naar y = ax + b',p:'2x + 3y = 12. Breng 2x naar rechts: 3y = −2x + 12. Deel door 3: <b>y = −⅔x + 4</b>. Andersom kan ook: vermenigvuldig met 3 en breng de x-term naar links.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:0,y:4,t:'(0, 4)'}]})}]},
 ];
 const LAB={id:'lijnenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Lijnen en stelsels',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
   leerpadNoot:'Lineaire vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a>.',

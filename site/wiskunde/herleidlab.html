@@ -41,6 +41,9 @@
 .h-vak.v2{fill:#e9d5ff}
 .h-vaktxt{font-size:22px;font-weight:700;fill:var(--ink)}
 .h-kop{font-size:22px;font-weight:700;fill:var(--green)}
+.h-drie{fill:none;stroke:var(--ink);stroke-width:3}
+.h-pt{font-size:24px;font-weight:700;fill:var(--ink)}
+.h-maat{font-size:24px;fill:var(--vak,#1d4fd8);font-weight:700}
 .vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
 .niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
 </style>
@@ -72,6 +75,7 @@
     <p>Formules typt de leerling zelf, bijvoorbeeld <i>x^2 + 5x + 6</i>, <i>x² + 5x + 6</i> of <i>2x(x−3)</i>. Het lab controleert of de uitkomst gelijk is aan het goede antwoord (door op een paar plekken in te vullen) én of hij helemaal is uitgewerkt: geen haakjes meer, of geen breuk meer. Een wortel schrijf je met de knop √, bijvoorbeeld <i>5√2</i>; het lab controleert dat er geen kwadraat meer onder het wortelteken staat.</p>
     <p>Het oppervlaktemodel laat zien waarom (a + b)² ≠ a² + b². Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
 <p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+<p>Aanvullingen voor vwo 3: <i>Breuken optellen</i> (gelijknamig maken, optellen, aftrekken en vermenigvuldigen) voor havo/vwo, en <i>Exact rekenen in driehoeken</i> (Pythagoras en oppervlakte met wortels) alleen bij vwo. Kwadraatafsplitsen heeft in de uitleg ook het exact oplossen van een vergelijking.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -500,6 +504,61 @@ function vAfsplitsen(){
       {t:'Het losse getal',type:'getal',hint:`(x ${p<0?'−':'+'} ${Math.abs(p)})² geeft ${p*p} te veel. Trek dat af van ${c}.`,velden:[{l:'q',a:q}],diag:[[c+p*p,`(x ${p<0?'−':'+'} ${Math.abs(p)})² geeft al + ${p*p}. Trek dat eraf.`],[c,`Je moet nog ${p*p} aftrekken.`]],tip:`${c} − ${p*p}`,uit:`${opg} = ${ant}`}],
     res:`${opg} = ${ant}`};
 }
+/* ---------- breuken met letters optellen en vermenigvuldigen (vwo 3, 5.3B) ---------- */
+const plx=q=>`x ${q<0?'−':'+'} ${Math.abs(q)}`;
+function vBreukOptel(){
+  const soort=kies(['gelijk','gelijk','ongelijk','ongelijk','keer']);
+  if(soort==='gelijk'){const q=nz(),a=rnd(1,6),b=rnd(-6,6),d=rnd(-6,6),min=Math.random()<.5,c=min?kies([1,2,3,4,5].filter(v=>v!==a)):rnd(1,5),A=min?a-c:a+c,B=min?b-d:b+d,n=plx(q);
+    const t1=poly([b,a]),t2=poly([d,c]),opg=`(${t1}) / (${n}) ${min?'−':'+'} (${t2}) / (${n})`,teller=poly([B,A])||'0';
+    return {tag:'gelijknamige breuken',ask:`Herleid tot één breuk.`,big:opg,cap:['Gelijknamige breuken','Dezelfde noemer: neem de tellers samen, de noemer blijft gelijk.'],
+      scene:fa=>blad(opg,fa>=1?[`= (${t1} ${min?'−':'+'} (${t2})) / (${n})`,`= (${teller}) / (${n})`]:['= (…) / ('+n+')']),
+      steps:[{t:'De nieuwe teller',type:'getal',hint:min?`Let op: de min staat voor de hele tweede teller. ${t2} wordt ${poly([-d,-c])}.`:'Tel de tellers op. De noemer blijft '+n+'.',
+        velden:[{l:'getal bij x',a:A},{l:'los getal',a:B}],diag:min?[[a-c,b+d,'De min geldt voor de hele teller: ook het losse getal krijgt een ander teken.']]:[],uit:`= (${teller}) / (${n})`}],
+      res:`${opg} = (${teller}) / (${n})`};}
+  if(soort==='ongelijk'){const p=rnd(1,6),r=rnd(1,6),q=nz(),n=plx(q),opg=`${p} / x + ${r} / (${n})`,A=p+r,B=p*q,teller=poly([B,A]);
+    return {tag:'ongelijknamige breuken',ask:'Herleid tot één breuk.',big:opg,cap:['Ongelijknamige breuken','Maak de breuken eerst gelijknamig. De gemeenschappelijke noemer is het product van de noemers.'],
+      scene:fa=>blad(opg,fa>=2?[`= ${p}(${n}) / (x(${n})) + ${r}x / (x(${n}))`,`= (${teller}) / (x(${n}))`]:fa>=1?[`noemer: x(${n})`]:['= … / …']),
+      steps:[{t:'Gemeenschappelijke noemer',tussen:true,type:'keuze',hint:'Welke noemer is deelbaar door x én door '+n+'?',
+          opts:hussel([{t:`x(${n})`,ok:true},{t:`x + (${n})`,f:'Noemers tel je niet op. Vermenigvuldig ze.'},{t:`${n}`,f:'Die noemer is niet deelbaar door x.'}]),uit:`De noemer wordt x(${n}).`},
+        {t:'De nieuwe teller',type:'getal',hint:`${p} / x = ${p}(${n}) / (x(${n})) en ${r} / (${n}) = ${r}x / (x(${n})). Tel de tellers op.`,
+          velden:[{l:'getal bij x',a:A},{l:'los getal',a:B}],diag:[[A,q,`Vermenigvuldig ook het losse getal ${q} met ${p}.`],[p+r,0,`${p}(${n}) geeft ook een los getal: ${p} · ${q}.`]].filter(d=>d[1]!==B),uit:`= (${teller}) / (x(${n}))`}],
+      res:`${opg} = (${teller}) / (x(${n}))`};}
+  const a=rnd(2,6),b=kies([2,3,4,6]),c=b*rnd(1,4),k=a*c/b,opg=`${a}x / ${b} · ${c} / x²`;
+  return {tag:'breuken vermenigvuldigen',ask:'Herleid. Schrijf als k / x.',big:opg,cap:['Breuken vermenigvuldigen','Teller keer teller en noemer keer noemer. Vereenvoudig daarna.'],
+    scene:fa=>blad(opg,fa>=1?[`= ${a*c}x / ${b}x²`,`= ${nl(k)} / x`]:['= … / …']),
+    steps:[{t:'k',type:'getal',hint:`Teller keer teller: ${a}x · ${c} = ${a*c}x. Noemer keer noemer: ${b} · x² = ${b}x². Streep daarna x weg.`,velden:[{l:'k',a:k}],diag:[[a*c,`Deel ook door de ${b} uit de noemer.`]],uit:`${opg} = ${a*c}x / ${b}x² = ${nl(k)} / x`}],
+    res:`${opg} = ${nl(k)} / x`};
+}
+
+/* ---------- exact rekenen in rechthoekige driehoeken (vwo 3, 5.5C) ---------- */
+function driehoekExact(lab,{ab,bc,ac}){
+  const A=[110,400],B=[420,400],C=[420,130];
+  let o=`<polygon points="${A} ${B} ${C}" class="h-drie"/><polyline points="400,400 400,380 420,380" class="h-drie"/>`;
+  o+=tekst(A[0]-18,A[1]+8,lab[0],'h-pt')+tekst(B[0]+20,B[1]+8,lab[1],'h-pt')+tekst(C[0]+16,C[1]-6,lab[2],'h-pt');
+  o+=tekst(265,438,ab,'h-maat')+tekst(450,270,bc,'h-maat','start')+tekst(240,250,ac,'h-maat','end');
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:`Rechthoekige driehoek ${lab}, hoek ${lab[1]} is recht. ${lab[0]}${lab[1]} = ${ab}, ${lab[1]}${lab[2]} = ${bc}, ${lab[0]}${lab[2]} = ${ac}.`};
+}
+function vExact(){
+  const L=kies(['ABC','PQR','KLM']),soort=kies(['schuin','recht','opp']);
+  if(soort==='schuin'){let m,n,tot;do{m=kies([2,3,5,6,7,8,10,12,15,18,20,27]);n=rnd(1,6);tot=m+n*n;}while(Math.sqrt(tot)%1===0);const [a,b]=wortelVorm(tot),[c,d]=wortelVorm(m);
+    return {tag:'exact: schuine zijde',ask:`In driehoek ${L} is ∠${L[1]} = 90°, ${L[0]}${L[1]} = ${wTxt(c,d)} en ${L[1]}${L[2]} = ${n}.`,big:`Bereken ${L[0]}${L[2]} exact.`,cap:['Exact rekenen','Exact betekent: met wortels, niet afronden.'],
+      scene:fa=>driehoekExact(L,{ab:wTxt(c,d),bc:String(n),ac:fa>=1?wTxt(a,b):'?'}),
+      steps:[{t:`${L[0]}${L[2]}²`,tussen:true,type:'getal',hint:`Pythagoras: ${L[0]}${L[2]}² = ${L[0]}${L[1]}² + ${L[1]}${L[2]}². (${wTxt(c,d)})² = ${m}.`,velden:[{l:`${L[0]}${L[2]}² =`,a:tot}],diag:[[c*Math.sqrt(d)+n,'Kwadrateer eerst beide zijden.'],[c*d+n*n,`(${wTxt(c,d)})² = ${c}² · ${d} = ${m}.`]].filter(x=>x[0]!==tot),uit:`${L[0]}${L[2]}² = ${m} + ${n*n} = ${tot}`},
+        {t:`${L[0]}${L[2]} exact`,type:'getal',hint:`${L[0]}${L[2]} = √${tot}. Haal het grootste kwadraat eruit.`,velden:[wortelVeld(`${L[0]}${L[2]} =`,a,b)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,a,b),uit:`${L[0]}${L[2]} = √${tot} = ${wTxt(a,b)}`}],
+      res:`${L[0]}${L[2]} = ${wTxt(a,b)}`};}
+  if(soort==='recht'){let n,M,r;do{n=rnd(1,5);M=n*n+kies([3,5,8,12,18,20,27,32]);r=M-n*n;}while(Math.sqrt(r)%1===0||Math.sqrt(M)%1===0);const [a,b]=wortelVorm(r),[c,d]=wortelVorm(M);
+    return {tag:'exact: rechthoekszijde',ask:`In driehoek ${L} is ∠${L[1]} = 90°, ${L[0]}${L[2]} = ${wTxt(c,d)} en ${L[1]}${L[2]} = ${n}.`,big:`Bereken ${L[0]}${L[1]} exact.`,cap:['Exact rekenen','Schuine zijde: groot min klein.'],
+      scene:fa=>driehoekExact(L,{ab:fa>=1?wTxt(a,b):'?',bc:String(n),ac:wTxt(c,d)}),
+      steps:[{t:`${L[0]}${L[1]}²`,tussen:true,type:'getal',hint:`${L[0]}${L[1]}² = ${L[0]}${L[2]}² − ${L[1]}${L[2]}² = ${M} − ${n*n}.`,velden:[{l:`${L[0]}${L[1]}² =`,a:r}],diag:[[M+n*n,`${L[0]}${L[2]} is de schuine zijde. Trek af in plaats van optellen.`]],uit:`${L[0]}${L[1]}² = ${M} − ${n*n} = ${r}`},
+        {t:`${L[0]}${L[1]} exact`,type:'getal',hint:`${L[0]}${L[1]} = √${r}. Haal het grootste kwadraat eruit.`,velden:[wortelVeld(`${L[0]}${L[1]} =`,a,b)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,a,b),uit:`${L[0]}${L[1]} = √${r} = ${wTxt(a,b)}`}],
+      res:`${L[0]}${L[1]} = ${wTxt(a,b)}`};}
+  let p,q,pr;do{p=kies([2,3,5,6]);q=kies([3,5,6,10,12,15]);pr=p*q;}while(p===q||Math.sqrt(pr)%1===0);const k=2*rnd(1,3),[a,b]=wortelVorm(pr),opp=k/2*a;
+  return {tag:'exact: oppervlakte',ask:`In driehoek ${L} is ∠${L[1]} = 90°, ${L[0]}${L[1]} = ${k}√${p} en ${L[1]}${L[2]} = √${q}.`,big:'Bereken de oppervlakte exact.',cap:['Exacte oppervlakte','Oppervlakte = ½ · rechthoekszijde · rechthoekszijde.'],
+    scene:fa=>driehoekExact(L,{ab:`${k}√${p}`,bc:`√${q}`,ac:''}),
+    steps:[{t:'Oppervlakte',type:'getal',hint:`½ · ${k}√${p} · √${q} = ${k/2} · √${pr}. Haal daarna het kwadraat uit √${pr}.`,velden:[wortelVeld('opp =',opp,b)],knoppen:['√'],diagFn:(w,inv)=>wortelDiag(inv,opp,b),uit:`½ · ${k}√${p} · √${q} = ${k/2}√${pr} = ${wTxt(opp,b)}`}],
+    res:`oppervlakte = ${wTxt(opp,b)}`};
+}
+
 const LEVELS=[
   {id:1,title:'Haakjes wegwerken',ex:'3(x − 4) = 3x − 12',desc:'Eén paar haakjes, ook met een min ervoor.',maak:vHaakjes},
   {id:2,title:'Twee haakjes',ex:'(x + 2)(x + 3)',desc:'Vier producten en dan samennemen.',maak:vTweeHaakjes},
@@ -510,7 +569,9 @@ const LEVELS=[
   {id:7,niv:['havo', 'vwo'],title:'Wortels herleiden',ex:'√50 = 5√2',desc:'Haal kwadraten uit de wortel, ook uit de noemer.',maak:vWortel},
   {id:8,niv:['havo', 'vwo'],title:'Wortelvergelijkingen',ex:'√(x + 3) = 5',desc:'Kwadrateer en controleer.',maak:vWortelVgl},
   {id:9,niv:['havo', 'vwo'],title:'Kwadraatafsplitsen',ex:'x² + 6x + 2 = (x + 3)² − 7',desc:'Schrijf in de vorm (x + p)² + q.',maak:vAfsplitsen},
-  {id:10,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHaakjes,vTweeHaakjes,vMerkwaardig,vDrieterm,vBreuk,vGebroken,vWortel,vWortelVgl,vAfsplitsen])()},
+  {id:12,niv:['havo', 'vwo'],title:'Breuken optellen',ex:'3 / x + 2 / (x + 1)',desc:'Maak breuken gelijknamig, tel op en vermenigvuldig.',maak:vBreukOptel},
+  {id:13,niv:['vwo'],title:'Exact rekenen in driehoeken',ex:'√12 = 2√3',desc:'Pythagoras en oppervlakte exact, met wortels.',maak:vExact},
+  {id:10,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vHaakjes,vTweeHaakjes,vMerkwaardig,vDrieterm,vBreuk,vGebroken,vWortel,vWortelVgl,vAfsplitsen,vBreukOptel].concat(NIV==='vwo'?[vExact]:[]))()},
   {id:11,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Haakjes wegwerken en twee haakjes door elkaar.',maak:()=>kies([vHaakjes,vTweeHaakjes])()},
 ];
 const startBeeld=()=>oppModel(['a','b'],['a','b'],['a²','ab','ab','b²'],[[4,2],[4,2]],'(a + b)² = a² + 2ab + b²');
@@ -546,7 +607,8 @@ const WALKS=[
   {n:'Haakjes',s:[
     {t:'Eén paar haakjes',p:'Bij 3(x − 4) vermenigvuldig je 3 met <b>elke</b> term in de haakjes: 3 · x = 3x en 3 · −4 = −12. Dus 3(x − 4) = <b>3x − 12</b>.',sc:()=>blad('3(x − 4)',['= 3 · x + 3 · −4','= 3x − 12'])},
     {t:'Min voor de haakjes',p:'−2(x − 5) = −2x <b>+ 10</b>. Min keer min is plus. Een min voor de haakjes verandert alle tekens.',sc:()=>blad('−2(x − 5)',['= −2 · x + −2 · −5','= −2x + 10'])},
-    {t:'Twee haakjes',p:'Bij (x + 2)(x + 3) doe je elke term keer elke term: 4 producten. x² + 3x + 2x + 6 = <b>x² + 5x + 6</b>.',sc:()=>oppModel(['x','3'],['x','2'],['x²','3x','2x','6'],[[5,3*.6],[5,2*.6]],'(x + 2)(x + 3)')}]},
+    {t:'Twee haakjes',p:'Bij (x + 2)(x + 3) doe je elke term keer elke term: 4 producten. x² + 3x + 2x + 6 = <b>x² + 5x + 6</b>.',sc:()=>oppModel(['x','3'],['x','2'],['x²','3x','2x','6'],[[5,3*.6],[5,2*.6]],'(x + 2)(x + 3)')},
+    {t:'Tweeterm keer drieterm',p:'Bij (x + 1)(x² − 2x + 3) vermenigvuldig je x met alle drie de termen, en daarna 1 met alle drie de termen. Dat zijn <b>6 producten</b>: x³ − 2x² + 3x + x² − 2x + 3 = <b>x³ − x² + x + 3</b>. Neem gelijksoortige termen samen.',sc:()=>blad('(x + 1)(x² − 2x + 3)',['= x³ − 2x² + 3x','  + x² − 2x + 3','= x³ − x² + x + 3'])}]},
   {n:'Merkwaardig',s:[
     {t:'Kwadraat van een som',p:'(a + b)² = (a + b)(a + b) = a² + ab + ab + b² = <b>a² + 2ab + b²</b>. In het model zie je twee rechthoeken ab.',sc:()=>oppModel(['a','b'],['a','b'],['a²','ab','ab','b²'],[[4,2],[4,2]],'(a + b)²')},
     {t:'Pas op',p:'(x + 3)² is <b>niet</b> x² + 9. Het is x² + 6x + 9. De middelste term 2 · x · 3 = 6x vergeet je snel.',sc:()=>oppModel(['x','3'],['x','3'],['x²','3x','3x','9'],[[5,1.8],[5,1.8]],'(x + 3)² = x² + 6x + 9')},
@@ -555,18 +617,29 @@ const WALKS=[
     {t:'Wegstrepen',p:'Je mag alleen wegstrepen wat met <b>keer</b> vastzit aan de hele teller en de hele noemer. 6x² / 2x = (6 : 2) · (x² : x) = <b>3x</b>.',sc:()=>blad('6x² / 2x',['= 3 · x² / x','= 3x'])},
     {t:'Een som in de teller',p:'(4x + 8) / 4: deel <b>beide</b> termen door 4: x + 2. Je mag niet alleen de 4 en de 8 wegstrepen.',sc:()=>blad('(4x + 8) / 4',['= 4x / 4 + 8 / 4','= x + 2'])},
     {t:'Gebroken vergelijking',p:'12 / x = 3. Kruislings vermenigvuldigen: 3 · x = 12, dus <b>x = 4</b>. Controleer: 12 / 4 = 3.',sc:()=>blad('12 / x = 3',['3x = 12','x = 4'])}]},
+  {n:'Breuken optellen',s:[
+    {t:'Gelijknamig',p:'Breuken met dezelfde noemer heten <b>gelijknamig</b>. Neem de tellers samen, de noemer blijft gelijk: a / (a − 5) + 2 / (a − 5) = <b>(a + 2) / (a − 5)</b>. Staat er een min, dan geldt die voor de hele tweede teller.',sc:()=>blad('a / (a − 5) + 2 / (a − 5)',['= (a + 2) / (a − 5)'])},
+    {t:'Eerst gelijknamig maken',p:'3 / x + 2 / (x + 1). De noemers zijn verschillend. Vermenigvuldig ze: de nieuwe noemer is <b>x(x + 1)</b>. Teller en noemer van elke breuk vermenigvuldig je met hetzelfde.',sc:()=>blad('3 / x + 2 / (x + 1)',['= 3(x + 1) / x(x + 1)','  + 2x / x(x + 1)'])},
+    {t:'Tellers optellen',p:'3(x + 1) + 2x = 3x + 3 + 2x = 5x + 3. Dus 3 / x + 2 / (x + 1) = <b>(5x + 3) / (x(x + 1))</b>.',sc:()=>blad('3 / x + 2 / (x + 1)',['= (3x + 3 + 2x) / x(x + 1)','= (5x + 3) / x(x + 1)'])},
+    {t:'Vermenigvuldigen',p:'Bij vermenigvuldigen doe je <b>teller keer teller</b> en <b>noemer keer noemer</b>. 2x / 3 · 9 / x² = 18x / 3x² = <b>6 / x</b>.',sc:()=>blad('2x / 3 · 9 / x²',['= 18x / 3x²','= 6 / x'])}]},
   {n:'Wortels',s:[
     {t:'Kwadraat eruit halen',p:'√50 = √(25 · 2) = √25 · √2 = <b>5√2</b>. Zoek het grootste kwadraat (4, 9, 16, 25, …) dat in het getal past.',sc:()=>blad('√50',['= √(25 · 2)','= √25 · √2','= 5√2'])},
     {t:'Wortel uit de noemer',p:'6 / √3: vermenigvuldig teller en noemer met √3. Dat geeft 6√3 / 3 = <b>2√3</b>.',sc:()=>blad('6 / √3',['= 6√3 / (√3 · √3)','= 6√3 / 3','= 2√3'])},
     {t:'Wortelvergelijking',p:'√(x + 3) = 5. Kwadrateer beide kanten: x + 3 = 25, dus x = 22. <b>Controleer</b>: √25 = 5. Bij √(…) = −5 is er geen oplossing: een wortel is nooit negatief.',sc:()=>blad('√(x + 3) = 5',['x + 3 = 25','x = 22'])}]},
   {n:'Kwadraatafsplitsen',s:[
     {t:'Halveer het getal bij x',p:'x² + 6x + 2. De helft van 6 is 3. (x + 3)² = x² + 6x + 9.',sc:()=>blad('x² + 6x + 2',['(x + 3)² = x² + 6x + 9'])},
-    {t:'Corrigeer',p:'(x + 3)² geeft 9, maar je wilt 2. Dus trek 7 af: x² + 6x + 2 = <b>(x + 3)² − 7</b>.',sc:()=>blad('x² + 6x + 2',['= (x + 3)² − 9 + 2','= (x + 3)² − 7'])}]},
+    {t:'Corrigeer',p:'(x + 3)² geeft 9, maar je wilt 2. Dus trek 7 af: x² + 6x + 2 = <b>(x + 3)² − 7</b>.',sc:()=>blad('x² + 6x + 2',['= (x + 3)² − 9 + 2','= (x + 3)² − 7'])},
+    {t:'Met een min',p:'x² − 10x + 4. De helft van −10 is −5. (x − 5)² = x² − 10x + 25. Je wilt 4, dus 25 − 21: x² − 10x + 4 = <b>(x − 5)² − 21</b>. Het teken bij x blijft in de haakjes staan.',sc:()=>blad('x² − 10x + 4',['= (x − 5)² − 25 + 4','= (x − 5)² − 21'])},
+    {t:'Vergelijking exact oplossen',p:'Los op: x² + 6x + 2 = 0. Afsplitsen geeft (x + 3)² − 7 = 0, dus (x + 3)² = 7. Dan x + 3 = √7 of x + 3 = −√7. Dus <b>x = −3 + √7 of x = −3 − √7</b>. Zo krijg je een exact antwoord.',sc:()=>blad('x² + 6x + 2 = 0',['(x + 3)² = 7','x + 3 = √7 ∨ x + 3 = −√7','x = −3 ± √7'])}]},
+  {n:'Exact rekenen in driehoeken',s:[
+    {t:'Wat is exact?',p:'Exact betekent: <b>niet afronden</b>. Je laat de wortel staan en herleidt hem. √12 ≈ 3,46 is afgerond, maar <b>√12 = 2√3</b> is exact.',sc:()=>blad('√12',['= √(4 · 3)','= 2√3'])},
+    {t:'Pythagoras met wortels',p:'∠B = 90°, AB = √15 en BC = 3. AC² = (√15)² + 3² = 15 + 9 = 24. Dus AC = √24 = <b>2√6</b>. Let op: (√15)² = 15.',sc:()=>driehoekExact('ABC',{ab:'√15',bc:'3',ac:'2√6'})},
+    {t:'Exacte oppervlakte',p:'AB = 2√3 en BC = √15. Oppervlakte = ½ · 2√3 · √15 = √45 = <b>3√5</b>. Wortels vermenigvuldig je onder één wortelteken: √3 · √15 = √45.',sc:()=>driehoekExact('ABC',{ab:'2√3',bc:'√15',ac:''})}]},
 ];
 const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleiden',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
   leerpadNoot:'Typ formules zoals x^2 + 5x + 6 of x² + 5x + 6. Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
   uitlegInfo:['Wat is herleiden?','Herleiden is een formule korter of eenvoudiger opschrijven zonder dat de waarde verandert. Vul je een getal in, dan komt er voor en na het herleiden hetzelfde uit.'],
-  doelen:['Je kunt haakjes wegwerken, ook met een min voor de haakjes.','Je kunt twee haakjes en een tweeterm keer een drieterm uitwerken.','Je kunt de merkwaardige producten gebruiken.','Je kunt breuken met letters vereenvoudigen.','Je kunt gebroken vergelijkingen oplossen.','Je kunt wortels herleiden en een wortel uit de noemer wegwerken.','Je kunt wortelvergelijkingen oplossen en controleren.','Je kunt kwadraatafsplitsen.'],
+  doelen:['Je kunt haakjes wegwerken, ook met een min voor de haakjes.','Je kunt twee haakjes en een tweeterm keer een drieterm uitwerken.','Je kunt de merkwaardige producten gebruiken.','Je kunt breuken met letters vereenvoudigen.','Je kunt gebroken vergelijkingen oplossen.','Je kunt wortels herleiden en een wortel uit de noemer wegwerken.','Je kunt wortelvergelijkingen oplossen en controleren.','Je kunt kwadraatafsplitsen en daarmee een vergelijking exact oplossen.','Je kunt breuken met letters optellen, aftrekken en vermenigvuldigen.','Je kunt exact rekenen in rechthoekige driehoeken (vwo).'],
   opRij:`<table><thead><tr><th>Regel</th><th>Voorbeeld</th></tr></thead><tbody>
     <tr><td>(a + b)² = a² + 2ab + b²</td><td>(x + 3)² = x² + 6x + 9</td></tr>
     <tr><td>(a − b)² = a² − 2ab + b²</td><td>(x − 4)² = x² − 8x + 16</td></tr>
