@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {round4xRows,round4xPolicies} from './opgaven4x/runtime.js';
 import {round4vRows,round4vPolicies} from './opgaven4v/runtime.js';
 import {round4uRows,round4uPolicies} from './opgaven4u/runtime.js';
 import {round4tRows,round4tPolicies} from './opgaven4t/runtime.js';
@@ -275,6 +276,13 @@ for(const skill of round4vRows){
   skills[skill.id]=skill;
   coveragePolicies[skill.id]=policy;
  }
+}
+export const v220Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const v220CoveragePolicies={...coveragePolicies};
+export const v220SkillDefinitions={...skills};
+for(const skill of round4xRows){
+ skills[skill.id]=skill;
+ coveragePolicies[skill.id]=round4xPolicies[skill.id];
 }
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){

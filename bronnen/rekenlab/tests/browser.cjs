@@ -146,6 +146,34 @@ async function main(){
    console.log(`PASS rekenonderdeel: directe link, tabinvoer, 10 opgaven en ${amount} munten in Rekenhuis.`);
   }finally{await ctx.close();}
  }
+ {const {ctx,pg}=await context(390);
+  try{
+   await pg.goto(base+'/wiskunde/rekenlab/index.html?module=C&vaardigheid=rk.b.013&tab=oefenen');
+   await pg.locator('#start').click();
+   await pg.locator('svg.graph polyline').waitFor();
+   await pg.getByText('Grafiekpunten als tabel',{exact:true}).click();
+   await pg.getByRole('table',{name:'Tabel met x en y'}).waitFor();
+   for(let i=0;i<2;i++){
+    const full=generate((await saved(pg)).session.pending);
+    assert.equal(full.skillId,'rk.b.013');
+    assert.equal(full.variant,['verschil','per-eenheid'][i]);
+    for(const [id,value] of Object.entries(full.answer.oplossingen[0])){
+     await pg.locator(`[data-field="${id}"] input`).fill(String(value));
+    }
+    await pg.locator('#check').click();
+    await pg.locator('#feedback').filter({hasText:'✓ Goed'}).waitFor();
+    if(i===0){
+     await pg.locator('#next').click();
+     await pg.locator('#progress').filter({hasText:'Opgave 2 van 10'}).waitFor();
+    }
+   }
+   await pg.locator('#reset').click();
+   await pg.locator('svg.graph polyline').waitFor();
+   await pg.reload();
+   await pg.locator('svg.graph polyline').waitFor();
+   console.log('PASS grafiekopgave: aflezen, tabel, exacte antwoorden en hervatten.');
+  }finally{await ctx.close();}
+ }
  const ids=Object.keys(skills);
  const narrow=Promise.allSettled(process.env.REKENLAB_QUICK?[]:[screen(390,ids),screen(768,ids)]);
  const desktop=Promise.allSettled(process.env.REKENLAB_QUICK?[screen(1280,[],true)]:[
