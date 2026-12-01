@@ -54,3 +54,5 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .bronregel{margin:.8rem 0 0;font-size:.85rem;color:var(--ol-soft)}
 .vertknop{margin:.2rem 0 .6rem}
 .vertaling:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
+/* Grammatica: alles: keuzelijst met alle onderdelen boven het lab */
+.kiezer{margin:0 0 16px}

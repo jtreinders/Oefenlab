@@ -7,6 +7,9 @@
 Een lab = <vak>/grammatica/<lab>.html (hier gebouwd) + <lab>.js (uitleg en zinnen, met de hand geschreven).
 De motor staat in site/gedeeld/taallab.js en taallab.css. Een nieuw lab: voeg het toe aan LABS, schrijf <lab>.js,
 bouw, en zet een tegel in site/onderdelen.js.
+
+Per taal bouwt dit ook <vak>/grammatica/index.html: Grammatica: alles, met alle onderdelen en een keuzelijst.
+Een nieuw lab komt daar vanzelf bij.
 """
 import sys
 from pathlib import Path
@@ -76,10 +79,19 @@ LABS = [
 GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw']
 
 
+def heeft_tatoeba(vak, lab):
+    # Staat er <lab>.tatoeba.js naast het lab (zie bronnen/taallab/tatoeba/)? Dan laadt de motor die zinnen erbij.
+    return (SITE / vak / 'grammatica' / f'{lab}.tatoeba.js').exists()
+
+
+def per_groep(vak):
+    """De labs van één taal, per groep, in de volgorde van GROEPEN en daarbinnen van LABS."""
+    return [(groep, [x for x in LABS if x[0] == vak and x[2] == groep]) for groep in GROEPEN]
+
+
 def pagina(vak, lab, kop, onder, beschrijving):
     t = TALEN[vak]
-    # Staat er <lab>.tatoeba.js naast het lab (zie bronnen/taallab/tatoeba/)? Dan laadt de motor die zinnen erbij.
-    extra = ' data-extra="tatoeba"' if (SITE / vak / 'grammatica' / f'{lab}.tatoeba.js').exists() else ''
+    extra = ' data-extra="tatoeba"' if heeft_tatoeba(vak, lab) else ''
     delen = []
     for groep in GROEPEN:
         items = ''.join(f'<li><a href="{l}.html"{" aria-current=\"page\"" if l == lab else ""}>{k}</a></li>'
@@ -124,6 +136,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
   <nav class="card andere" aria-label="Andere onderdelen van de {t['bijv']} grammatica">
     <h2>Ander onderdeel oefenen</h2>
     <div class="anderegrid">{''.join(delen)}</div>
+    <p><a href="index.html">Alle onderdelen in één lab: Grammatica: alles →</a></p>
   </nav>
 
   <details class="card docent uitklap">
@@ -143,20 +156,95 @@ def pagina(vak, lab, kop, onder, beschrijving):
 '''
 
 
+ALLES_TEKST = {
+    'engels': 'Oefen alle onderdelen van de Engelse grammatica in één lab: to be, present simple, past simple, voornaamwoorden en meer. Met uitleg en drie stappen.',
+    'frans': 'Oefen alle onderdelen van de Franse grammatica in één lab: être, avoir, werkwoorden op -er, lidwoorden en meer. Met uitleg en drie stappen.',
+    'duits': 'Oefen alle onderdelen van de Duitse grammatica in één lab: sein en haben, Präsens, naamvallen, woordvolgorde en meer. Met uitleg en drie stappen.',
+}
+
+
+def pagina_alles(vak):
+    """Grammatica: alles voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
+    t = TALEN[vak]
+    groepen = [(g, labs) for g, labs in per_groep(vak) if labs]
+    labs = [x for _, ls in groepen for x in ls]
+    data_labs = ','.join(l + (':tatoeba' if heeft_tatoeba(vak, l) else '') for _, l, *_ in labs)
+    opties = ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{l}">{k}</option>' for _, l, _, k, _, _ in ls) + '</optgroup>'
+                     for g, ls in groepen)
+    return f'''<!DOCTYPE html>
+<!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammatica: alles – {t['naam']}</title>
+<meta name="description" content="{ALLES_TEKST[vak]}">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/taallab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="{vak}" data-labs="{data_labs}" data-taal="{t['taal']}">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Grammatica: alles <small>{t['bijv']} grammatica · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab={vak}-grammatica">Zo leer je dit</a>
+  </header>
+
+  <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>({len(labs)} onderdelen)</span></div>
+    <div class="pickrow"><button type="button" class="btn sec" id="onderdeel-vorig" aria-label="Vorig onderdeel">←</button>
+      <select id="onderdeel">{opties}</select>
+      <button type="button" class="btn sec" id="onderdeel-volgend" aria-label="Volgend onderdeel">→</button></div></div>
+
+  <div class="layout">
+    <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
+    <aside class="viewer-card" aria-label="De zin">
+      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
+    <p><b>Opbouw.</b> Alle onderdelen van de {t['bijv'].lower()} grammatica voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen van het gekozen onderdeel, zonder beoordeling.</p>
+    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
+    <p><b>Invullen.</b> Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.</p>
+    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
+    <p class="small" id="docent-status" role="status"></p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="../../gedeeld/taallab.js"></script>
+</body>
+</html>
+'''
+
+
 def main():
     check = '--check' in sys.argv
     fout = 0
-    for vak, lab, _, kop, onder, beschrijving in LABS:
-        pad = SITE / vak / 'grammatica' / f'{lab}.html'
-        nieuw = pagina(vak, lab, kop, onder, beschrijving)
-        if not (pad.parent / f'{lab}.js').exists():
-            print(f'databestand ontbreekt: {vak}/grammatica/{lab}.js'); fout += 1
+    pagina_lijst = [(SITE / vak / 'grammatica' / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
+                    for vak, lab, _, kop, onder, beschrijving in LABS]
+    pagina_lijst += [(SITE / vak / 'grammatica' / 'index.html', pagina_alles(vak), None) for vak in TALEN]
+    for pad, nieuw, lab in pagina_lijst:
+        if lab and not (pad.parent / f'{lab}.js').exists():
+            print(f'databestand ontbreekt: {pad.parent.relative_to(SITE)}/{lab}.js'); fout += 1
         if check:
             if not pad.exists() or pad.read_text(encoding='utf-8') != nieuw:
-                print(f'niet actueel: {vak}/grammatica/{lab}.html'); fout += 1
+                print(f'niet actueel: {pad.relative_to(SITE)}'); fout += 1
         else:
             pad.write_text(nieuw, encoding='utf-8')
-    print(f'{len(LABS)} taallabs ' + ('actueel.' if check and not fout else 'gecontroleerd.' if check else 'gebouwd.'))
+    print(f'{len(LABS)} taallabs en {len(TALEN)} keer Grammatica: alles ' + ('actueel.' if check and not fout else 'gecontroleerd.' if check else 'gebouwd.'))
     sys.exit(1 if fout else 0)
 
 

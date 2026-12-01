@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammatica: alles – Engels</title>
+<meta name="description" content="Oefen alle onderdelen van de Engelse grammatica in één lab: to be, present simple, past simple, voornaamwoorden en meer. Met uitleg en drie stappen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/taallab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="engels" data-labs="to-be:tatoeba,present-simple-s:tatoeba,have-got,present-simple-vragen,present-continuous,simple-of-continuous,past-simple-regelmatig:tatoeba,past-simple-onregelmatig:tatoeba,present-perfect,toekomst:tatoeba,can-must-should,a-an,meervoud,some-any,much-many,voornaamwoorden,trappen,woordvolgorde" data-taal="en">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Grammatica: alles <small>Engelse grammatica · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=engels-grammatica">Zo leer je dit</a>
+  </header>
+
+  <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>(18 onderdelen)</span></div>
+    <div class="pickrow"><button type="button" class="btn sec" id="onderdeel-vorig" aria-label="Vorig onderdeel">←</button>
+      <select id="onderdeel"><optgroup label="Werkwoorden"><option value="to-be">to be</option><option value="present-simple-s">Present simple</option><option value="have-got">have got</option><option value="present-simple-vragen">Vragen en ontkenningen</option><option value="present-continuous">Present continuous</option><option value="simple-of-continuous">Simple of continuous?</option><option value="past-simple-regelmatig">Past simple: regelmatig</option><option value="past-simple-onregelmatig">Past simple: onregelmatig</option><option value="present-perfect">Present perfect</option><option value="toekomst">Toekomst</option><option value="can-must-should">can, must, should</option></optgroup><optgroup label="Woordsoorten"><option value="a-an">a of an</option><option value="meervoud">Meervoud</option><option value="some-any">some en any</option><option value="much-many">much en many</option><option value="voornaamwoorden">Voornaamwoorden</option><option value="trappen">Trappen van vergelijking</option></optgroup><optgroup label="Zinsbouw"><option value="woordvolgorde">Woordvolgorde</option></optgroup></select>
+      <button type="button" class="btn sec" id="onderdeel-volgend" aria-label="Volgend onderdeel">→</button></div></div>
+
+  <div class="layout">
+    <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
+    <aside class="viewer-card" aria-label="De zin">
+      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
+    <p><b>Opbouw.</b> Alle onderdelen van de engelse grammatica voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen van het gekozen onderdeel, zonder beoordeling.</p>
+    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel=to-be</code>.</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent Engels nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
+    <p><b>Invullen.</b> Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.</p>
+    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
+    <p class="small" id="docent-status" role="status"></p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="../../gedeeld/taallab.js"></script>
+</body>
+</html>
