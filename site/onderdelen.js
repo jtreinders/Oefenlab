@@ -812,6 +812,15 @@ window.ONDERDELEN = [
     bestand: "techniek/elektromotorlab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Stoom en warmte",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
+    plaatje: "img/stoomlab.jpg",
+    bestand: "techniek/stoomlab/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Stereochemie",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",

@@ -578,5 +578,27 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "stoom-en-warmte",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Stoom en warmte",
+    "omschrijving": "Bij Techniek kun je nu een stoommachine, een Stirlingmotor en een centrale met stoomturbine in werking zien. Je ziet hoe warmte arbeid wordt en oefent met de energiebalans, het rendement, kelvin en Carnot, en arbeid in het pV-diagram.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      850
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/kern.js",
+      "onderdelen.js",
+      "img/stoomlab.jpg"
+    ]
   }
 ]
