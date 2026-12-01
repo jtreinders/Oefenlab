@@ -138,10 +138,11 @@ function stoommachineSvg(th){
   const xk=pinX-Math.sqrt(SM.L**2-(SM.r*Math.sin(t))**2);
   let o='';
   // uitlaat en condensor (achter de rest)
-  const uitPad=con?[[104,206],[200,206],[200,60],[250,60]]:[[104,206],[200,206],[200,14]];
-  o+=`<g data-deel="uitlaat"><path d="M104 206 H200 V150" fill="none" stroke="#8a929c" stroke-width="10" stroke-dasharray="6 5" opacity=".55"/>`;
-  o+=con?`<path d="M200 150 V60 H252" fill="none" stroke="${ink}" stroke-width="12"/><path d="M200 150 V60 H252" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`
-        :`<path d="M200 150 V10" fill="none" stroke="${ink}" stroke-width="12"/><path d="M200 152 V10" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`;
+  const uitPad=con?[[104,206],[320,206],[320,96]]:[[104,206],[320,206],[320,14]];
+  // de uitlaat loopt achter de machine langs (gestippeld) en komt rechts van de schuifstang omhoog
+  o+=`<g data-deel="uitlaat"><path d="M104 206 H320 V198" fill="none" stroke="#8a929c" stroke-width="10" stroke-dasharray="6 5" opacity=".55"/>`;
+  o+=con?`<path d="M320 200 V94" fill="none" stroke="${ink}" stroke-width="12"/><path d="M320 202 V96" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`
+        :`<path d="M320 200 V10" fill="none" stroke="${ink}" stroke-width="12"/><path d="M320 202 V10" fill="none" stroke="#eef2f7" stroke-width="8"/></g>`;
   if(con){o+=`<g data-deel="condensor"><rect x="252" y="30" width="96" height="64" rx="8" fill="#eef6fd" stroke="${ink}" stroke-width="2"/>`;
     for(let i=0;i<4;i++)o+=`<line x1="262" y1="${42+i*13}" x2="338" y2="${42+i*13}" stroke="${KL.water}" stroke-width="4"/>`;
     o+=tekst(300,24,'condensor',{a:'middle',s:12,b:true})+tekst(300,108,'koelwater',{a:'middle',s:11})+`</g>`;
@@ -295,9 +296,9 @@ function centraleSvg(th){
 /* ---------- onderdelen: namen en markeren ---------- */
 const NAAMPOS={
   stoommachine:[['veiligheidsklep',4,10,'start'],['manometer',196,10,'end'],['ketel',85,40,'middle'],['vuur',85,121,'middle'],
-    ['uitlaat',215,104,'start',[200,118]],['stoomleiding',215,130,'start',[183,128]],['schuif',215,156,'start'],['excentriek',330,156,'start'],['schuif-kast',4,160,'start'],
+    ['uitlaat',336,124,'start',[320,150]],['stoomleiding',215,130,'start',[183,128]],['schuif',215,156,'start'],['excentriek',330,156,'start'],['schuif-kast',4,160,'start'],
     ['zuiger',60,334,'middle'],['zuigerstang',150,334,'middle'],['kruishout',240,334,'middle'],['drijfstang',320,334,'middle'],['kruk',400,334,'middle'],
-    ['cilinder',40,362,'middle'],['kanalen',130,362,'middle'],['pakkingbus',230,362,'middle'],['vliegwiel',410,362,'middle']],
+    ['cilinder',40,362,'middle'],['kanalen',130,362,'middle',[65,208]],['pakkingbus',230,362,'middle'],['vliegwiel',410,362,'middle']],
   stirling:[['regenerator',188,72,'middle'],['zuigerK',250,130,'end'],['koud',456,172,'end'],['vliegwiel',456,230,'end'],['heet',72,214,'start'],['zuigerH',200,236,'start'],
     ['brander',4,372,'start'],['drijfstangen',200,372,'start',()=>MID],['kruk',420,372,'middle']],
   centrale:[['oververhitter',126,12,'middle'],['turbine',270,30,'middle'],['generator',390,56,'middle'],['ketel',70,150,'middle'],['transformator',370,170,'end'],['net',458,199,'end'],
@@ -518,7 +519,7 @@ const WALK=[
   {t:'6. Vier fasen per kant',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'Elke kant van de zuiger doorloopt steeds vier fasen. 1. <b>Inlaat</b>: verse stoom stroomt binnen. 2. <b>Expansie</b>: de schuif is dicht en de stoom zet uit. 3. <b>Uitlaat</b>: de gebruikte stoom gaat weg via de holte in de schuif. 4. <b>Compressie</b>: de schuif sluit vóór het eind, zodat de laatste stoom wordt samengeperst. Dat vangt de zuiger zacht op. In het pV-diagram zie je de vier fasen als vier stukken van de lus.'},
   {t:'7. De schuif en de excentriek',m:'stoommachine',lus:[0,360],markeer:'excentriek',p:'De <b>excentriek</b> is een schijf die niet in het midden van de as zit. Hij beweegt de schuif heen en weer. De excentriek loopt ongeveer een kwart omwenteling vóór op de kruk. Daardoor staat de schuif op het goede moment open.'},
   {t:'8. Vulling en expansie',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'De schuif laat maar een deel van de slag stoom binnen: de <b>vulling</b>. Daarna sluit hij af. De stoom zet dan verder uit (<b>expansie</b>) en duwt nog steeds, maar met steeds minder druk. Zo haal je meer arbeid uit elke gram stoom.'},
-  {t:'9. Dode punt en vliegwiel',m:'stoommachine',hoek:0,markeer:'vliegwiel',p:'Staan zuiger, drijfstang en kruk op één lijn, dan kan de stoom de kruk niet laten draaien: dat is een <b>dode punt</b>. Het zware <b>vliegwiel</b> draait door en neemt de kruk mee over het dode punt. Om <b>achteruit</b> te rijden zet je de excentriek een halve slag anders. Bij een locomotief doet een <b>omsturing</b> dat met een hendel.'},
+  {t:'9. Dode punt en vliegwiel',m:'stoommachine',hoek:0,markeer:'vliegwiel',p:'Staan zuiger, drijfstang en kruk op één lijn, dan kan de stoom de kruk niet laten draaien: dat is een <b>dode punt</b>. Het zware <b>vliegwiel</b> draait door en neemt de kruk mee over het dode punt. Om <b>achteruit</b> te rijden moet de excentriek de kruk ongeveer een kwart omwenteling <b>volgen</b> in plaats van voorlopen. Een locomotief heeft daarvoor twee excentrieken; met een hendel kiest de <b>omsturing</b> welke de schuif bedient.'},
   {t:'10. De condensor',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,uitlaat:'condensor',p:'In een <b>condensor</b> wordt de gebruikte stoom afgekoeld tot water. Daardoor is de druk achter de zuiger laag, lager dan de buitenlucht. De stoom kan dus meer arbeid leveren: de lus in het pV-diagram wordt groter. En het water kan terug naar de ketel.'},
   {t:'11. Arbeid in het pV-diagram',m:'stoommachine',lus:[0,360],pv:true,vulling:0.4,p:'Duwt stoom met een vaste druk p een zuiger weg, dan is de arbeid <span class="formule">W = p · ΔV</span>. Met p in Pa en ΔV in m³ krijg je joule. Handig: <b>1 bar · 1 L = 100 J</b>. Verandert de druk, dan is de arbeid de <b>oppervlakte</b> in het pV-diagram. Bij een kringloop is dat de oppervlakte binnen de lus.'},
   {t:'12. De Stirlingmotor',m:'stirling',lus:[0,360],namen:true,p:'Een <b>Stirlingmotor</b> heeft een vaste hoeveelheid gas die altijd in de motor blijft. Hij wordt van buiten verwarmd door een <b>brander</b>, de zon of iets anders heets. Er is een <b>hete</b> en een <b>koude cilinder</b>. De zuigers zitten met <b>drijfstangen</b> op dezelfde <b>kruk</b>, een kwart omwenteling na elkaar. De hoeveelheid gas blijft gelijk. Hoe dichter de bolletjes bij elkaar zitten, hoe hoger de druk.'},
