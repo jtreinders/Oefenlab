@@ -714,6 +714,29 @@
     ]
   },
   {
+    "id": "orbitallab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Orbitalen",
+    "omschrijving": "Bij het Orbitallab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over kwantumgetallen, de vulvolgorde, elektronenconfiguraties, de regel van Hund en ionen.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/orbitallab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      865
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/orbitallab/index.html",
+      "toetslab/banken/atoombouw.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "leren/leren.js"
+    ]
+  },
+  {
     "id": "reactiemechanismen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
