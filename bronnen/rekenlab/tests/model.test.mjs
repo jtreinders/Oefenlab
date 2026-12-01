@@ -8,10 +8,13 @@ import './integers-regressions.test.mjs';
 import '../getalbegrip/tests/getalbegrip.test.mjs';
 import '../optellen-aftrekken/tests/optellen-aftrekken.test.mjs';
 import './reading-regressions.test.mjs';
+import '../bouwronde4y-b/kern.test.mjs';
 
 import './feedback.test.mjs';
+import '../bouwronde4y-a/kern.test.mjs';
 
 import './language.test.mjs';
+import '../bouwronde4x-b/kern.test.mjs';
 
 import '../bouwronde2a/tests/kommagetallen.test.mjs';
 import '../bouwronde2b/tests/generatoren.test.mjs';
@@ -106,3 +109,5 @@ import '../integratie4t/integration.test.mjs';
 import '../integratie4u/integration.test.mjs';
 
 import '../integratie4v/integration.test.mjs';
+
+import '../bouwronde4x-a/kern.test.mjs';
