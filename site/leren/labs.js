@@ -173,5 +173,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht', 'perspectief', 'diagonaalvlak', 'coordinaten', 'hoogtelijnen'] }] },
 
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
-    banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] }
+    banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
+
+  { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
+    banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 ];
