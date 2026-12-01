@@ -1042,5 +1042,26 @@
       "wiskunde/rekenlab/browser/uitleg/getallen.js",
       "wiskunde/rekenlab/browser/app.js"
     ]
+  },
+  {
+    "id": "rekenlab-nieuwe-rekenvaardigheden",
+    "publicatiedatum": null,
+    "titel": "Nieuwe rekenvaardigheden in Rekenlab",
+    "omschrijving": "Oefen machten, wortels, wisselkoersen, afronden en meer. Je kunt ook formules opstellen en grafieken aflezen, met een tabel bij de nieuwe grafiekvragen.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?module=G",
+    "type": "verbeterd",
+    "prs": [
+      903
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4x/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven4y/b/rk-b-011.js",
+      "wiskunde/rekenlab/browser/app.js"
+    ]
   }
 ]
