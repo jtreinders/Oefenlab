@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warmtepomp en koelkast</title>
+<meta name="description" content="Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm wordt gepompt en reken met de energiebalans en de COP.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.paneel{border-top:2px dashed var(--line);padding:6px 8px}
+.paneel svg{display:block;width:100%;height:auto}
+.paneel .ptitel{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 2px}
+.schuif{display:grid;gap:4px;margin:10px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.knoprij .btn{min-height:44px}
+.status td:first-child{color:var(--muted);width:45%}
+.status td{font-variant-numeric:tabular-nums}
+.fasenaam{font-weight:700;color:var(--vak)}
+.uitleg-opg{margin-top:10px}
+.mtxt{font-family:'Atkinson Hyperlegible',sans-serif}
+.tabelvak{overflow-x:auto;max-width:100%}
+.tabelvak .telling td:first-child{font-weight:700;white-space:nowrap}
+.card h3{margin-top:6px}
+.formule{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:880px){
+  body.vraag-actief.beeld-nodig .stage{height:270px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Warmtepomp en koelkast <small>warmte pompen van koud naar warm</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Kringloop van het koudemiddel">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Kringloop van het koudemiddel"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
+        <button type="button" class="chipbtn" id="chipEnergie" aria-pressed="false">Energie</button>
+        <button type="button" class="chipbtn" id="chipCop" aria-pressed="false">COP-grafiek</button>
+      </div>
+      <div class="paneel" id="paneelEnergie" hidden><p class="ptitel" id="enTitel">Energiestroom</p><svg id="energie" viewBox="0 0 400 150" role="img" aria-label="Energiestroom: elektrische energie en warmte van de koude kant samen naar de warme kant"></svg></div>
+      <div class="paneel" id="paneelCop" hidden><p class="ptitel" id="copTitel">Hoogst haalbare COP</p><svg id="copg" viewBox="0 0 400 160" role="img" aria-label="Grafiek van de COP tegen de temperatuur van de warme kant"></svg></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doelgroep.</b> Mbo (installatietechniek, koudetechniek) en als verdieping bij natuurkunde en NaSk over energie en rendement. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (T-072 en T-073) en volgt op <i>Stoom en warmte</i>.</p>
+    <p><b>Model.</b> Eén dampcompressiekringloop. De verdamper is 6 K kouder dan de koude kant en de condensor 6 K warmer dan de warme kant (modelkeuze). De COP in het lab is de <b>ideale</b> (Carnot-)waarde tussen de verdamper- en de condensortemperatuur. Een echt toestel haalt minder, door verliezen in de compressor, de warmtewisselaars en het expansieventiel. Daar staat bewust geen getal bij. In de opgaven staan de COP-waarden in de vraag zelf.</p>
+    <p><b>Koudemiddel.</b> Propaan (R290). De drukken komen uit afgeronde waarden van de dampspanningstabel (absoluut, verzadigd), tussen de punten logaritmisch geïnterpoleerd. Oververhitting en onderkoeling zitten niet in het model.</p>
+    <p><b>Beeld.</b> Volle bolletjes zijn vloeistof, lichte bolletjes damp. De kleur geeft de temperatuur (blauw koud, oranje warm, rood heet). De verhouding vloeistof en damp is schematisch.</p>
+    <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='warmtepomplab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const komma=K.komma;
+const SUBRE=/([A-Za-zη])_(in|uit|max|warm|koud|w|k)\b/g;
+const fx=t=>esc(t).replace(SUBRE,'$1<sub>$2</sub>');
+const ink='#16233b';
+const KL={koud:'#3b82d6',warm:'#e8913a',heet:'#d9432b'};
+
+/* ---------- toestand ---------- */
+const INST=lees('instellingen',{});
+const A={toestel:K.toestel(INST.toestel||'warmtepomp').id,speelt:!MINDER,snelheid:INST.snelheid||1,namen:!!INST.namen,energie:INST.energie!==false,cop:!!INST.cop,
+  markeer:null,verberg:false,waarden:null,temp:INST.temp||{}};
+const T=()=>K.toestel(A.toestel);
+const tK=()=>A.temp[A.toestel]?.k??T().koud.std, tW=()=>A.temp[A.toestel]?.w??T().warm.std;
+function zetTemp(k,w){A.temp[A.toestel]={k,w};}
+function bewaarInst(){bewaar('instellingen',{toestel:A.toestel,snelheid:A.snelheid,namen:A.namen,energie:A.energie,cop:A.cop,temp:A.temp});}
+
+/* ---------- tekenhulpjes ---------- */
+let tijd=0;
+const beweeg=()=>A.speelt&&!MINDER;
+const SUBSVG=t=>String(t).replace(SUBRE,'$1<tspan baseline-shift="sub" font-size="75%">$2</tspan>');
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${SUBSVG(t)}</text>`;
+const pijlLijn=(x1,y1,x2,y2,k='#b3261e',w=4)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;
+  return `<g aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*0.8}" y2="${y2-Math.sin(a)*h*0.8}" stroke="${k}" stroke-width="${w}"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a)+h*0.55*Math.sin(a)} ${y2-h*Math.sin(a)-h*0.55*Math.cos(a)} L${x2-h*Math.cos(a)-h*0.55*Math.sin(a)} ${y2-h*Math.sin(a)+h*0.55*Math.cos(a)} Z" fill="${k}"/></g>`;};
+function mix(a,b,f){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A1=p(a),B1=p(b);return '#'+A1.map((v,i)=>Math.round(v+(B1[i]-v)*f).toString(16).padStart(2,'0')).join('');}
+
+/* ---------- de kringloop ---------- */
+const zig=(x0,x1,ya,yb)=>{const p=[];const n=8;for(let i=0;i<=n;i++)p.push([x0+(x1-x0)*i/n,i%2?yb:ya]);return p;};
+const STUK=[
+  {d:'ventiel',pt:[[60,172],[60,208]]},
+  {d:'naarV',pt:[[60,208],[60,280],[100,280]]},
+  {d:'verdamper',pt:[[100,280],...zig(110,350,268,292),[360,280]]},
+  {d:'naarC',pt:[[360,280],[400,280],[400,220]]},
+  {d:'compressor',pt:[[400,220],[400,160]]},
+  {d:'naarK',pt:[[400,160],[400,100],[360,100]]},
+  {d:'condensor',pt:[[360,100],...zig(350,110,88,112),[100,100]]},
+  {d:'naarE',pt:[[100,100],[60,100],[60,172]]},
+];
+const lengte=pt=>{let l=0;for(let i=1;i<pt.length;i++)l+=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);return l;};
+STUK.forEach(s=>s.l=lengte(s.pt));
+const TOT=STUK.reduce((a,s)=>a+s.l,0);
+function punt(pt,f){let r=f*lengte(pt);for(let i=1;i<pt.length;i++){const d=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);if(r<=d){const g=d?r/d:0;return [pt[i-1][0]+(pt[i][0]-pt[i-1][0])*g,pt[i-1][1]+(pt[i][1]-pt[i-1][1])*g];}r-=d;}return pt.at(-1);}
+/** Toestand van het koudemiddel: dampfractie x (0–1) en temperatuurniveau (0 koud, 1 warm, 2 heet). */
+function toestand(d,p){
+  switch(d){
+    case 'ventiel':return {x:0.2*p,t:1-p};
+    case 'naarV':return {x:0.2,t:0};
+    case 'verdamper':return {x:0.2+0.8*p,t:0};
+    case 'naarC':return {x:1,t:0};
+    case 'compressor':return {x:1,t:2*p};
+    case 'naarK':return {x:1,t:2};
+    case 'condensor':return {x:1-p,t:2-Math.min(1,p*1.5)};
+    default:return {x:0,t:1};
+  }
+}
+const kleur=t=>t<=1?mix(KL.koud,KL.warm,t):mix(KL.warm,KL.heet,t-1);
+const RND=Array.from({length:60},(_,i)=>((i*0.6180339887)%1));
+function deeltjes(){
+  let o='';const n=46,off=(tijd*0.06*A.snelheid)%1;
+  for(let i=0;i<n;i++){let s=((i/n+off)%1)*TOT,k=0;while(k<STUK.length-1&&s>STUK[k].l){s-=STUK[k].l;k++;}
+    const st=STUK[k],p=s/st.l,[x,y]=punt(st.pt,p),{x:q,t}=toestand(st.d,p),damp=RND[i]<q,c=kleur(t);
+    o+=damp?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="${mix(c,'#ffffff',0.6)}" stroke="${c}" stroke-width="1.6"/>`
+           :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.3" fill="${c}" stroke="${ink}" stroke-width="1"/>`;}
+  return o;
+}
+function kringloopSvg(){
+  const t=T(),k=tK(),w=tW(),tv=K.tVerdamper(k),tc=K.tCondensor(w),warmNuttig=t.nuttig==='warm';
+  let o='';
+  // warme en koude kant
+  const badge=(x,y)=>`<rect x="${x}" y="${y-13}" width="46" height="18" rx="9" fill="#17703f"/>${tekst(x+23,y,'nuttig',{a:'middle',s:11,b:true,k:'#fff'})}`;
+  o+=`<g data-deel="warm"><rect x="20" y="6" width="420" height="52" rx="10" fill="#fdeee6" stroke="#c2410c" stroke-width="1.5"/></g>`+tekst(34,28,`Warme kant: ${t.warm.naam}`,{s:13,b:true,k:'#9a3412'})+tekst(34,46,`${w} °C`,{s:13,k:'#9a3412'});
+  o+=`<g data-deel="koud"><rect x="20" y="320" width="420" height="52" rx="10" fill="#e6f1fb" stroke="#2b6ca3" stroke-width="1.5"/></g>`+tekst(34,342,`Koude kant: ${t.koud.naam}`,{s:13,b:true,k:'#1e4e8c'})+tekst(34,360,`${k} °C`,{s:13,k:'#1e4e8c'});
+  o+=warmNuttig?badge(380,28):badge(380,342);
+  // leidingen
+  const pad=pt=>'M'+pt.map(p=>p.join(' ')).join(' L');
+  for(const s of STUK)if(!['verdamper','condensor'].includes(s.d))o+=`<path d="${pad(s.pt)}" fill="none" stroke="${ink}" stroke-width="11" stroke-linejoin="round"/><path d="${pad(s.pt)}" fill="none" stroke="#f3f5f8" stroke-width="7" stroke-linejoin="round"/>`;
+  // condensor en verdamper
+  const wissel=(d,y0,fill,st)=>`<g data-deel="${d}"><rect x="96" y="${y0}" width="268" height="48" rx="8" fill="${fill}" stroke="${ink}" stroke-width="2"/><path d="${pad(st.pt)}" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><path d="${pad(st.pt)}" fill="none" stroke="#f3f5f8" stroke-width="5" stroke-linejoin="round"/></g>`;
+  o+=wissel('condensor',76,'#fff1e8',STUK[6])+wissel('verdamper',256,'#eaf4fd',STUK[2]);
+  // compressor
+  const a=tijd*4*A.snelheid*(beweeg()?1:0);
+  o+=`<g data-deel="compressor"><rect x="372" y="160" width="56" height="60" rx="12" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/><circle cx="400" cy="190" r="18" fill="#c9ced6" stroke="${ink}" stroke-width="2"/>`;
+  for(let i=0;i<3;i++){const b=a+i*2.094;o+=`<line x1="400" y1="190" x2="${400+15*Math.cos(b)}" y2="${190+15*Math.sin(b)}" stroke="${ink}" stroke-width="3"/>`;}
+  o+=`</g><path d="M446 168 l-9 14 h7 l-5 13 l13 -17 h-7 l5 -10 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(441,214,'W',{a:'middle',s:12,b:true});
+  // expansieventiel
+  o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
+  // warmtestromen
+  for(const x of [150,230,310])o+=pijlLijn(x,74,x,60,'#c2410c',3)+pijlLijn(x,318,x,306,'#2b6ca3',3);
+  o+=tekst(372,72,'Q_warm',{s:12,b:true,k:'#9a3412'})+tekst(372,316,'Q_koud',{s:12,b:true,k:'#1e4e8c'});
+  // waarden
+  o+=tekst(230,140,`${tc} °C · ${komma(K.druk(tc))} bar`,{a:'middle',s:12,b:true,k:'#9a3412'})+tekst(230,250,`${tv} °C · ${komma(K.druk(tv))} bar`,{a:'middle',s:12,b:true,k:'#1e4e8c'});
+  o+=tekst(388,138,'hoge druk',{a:'end',s:11,k:'#55647e'})+tekst(388,244,'lage druk',{a:'end',s:11,k:'#55647e'});
+  if(!A.verberg)o+=deeltjes();
+  return o;
+}
+const NAMEN={links:['expansieventiel','condensor'],rechts:['compressor','verdamper']};
+function tekenBeeld(){
+  const svg=$('#beeld');svg.innerHTML=kringloopSvg()+'<g id="overlay"></g>';
+  let o='';const bb=n=>{const g=svg.querySelector(`[data-deel="${n}"]`);if(!g)return null;try{return g.getBBox();}catch(e){return null;}};
+  if(A.markeer){const b=bb(A.markeer);if(b)o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="8" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}
+  if(A.namen&&!A.verberg){
+    const lab=(n,x,y,anchor)=>{const nm=K.ONDERDELEN[n].naam,w=nm.length*7.4+10,rx=anchor==='end'?x-w:x;return `<rect x="${rx}" y="${y-13}" width="${w}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(rx+5,y+2,nm,{s:13})}`;};
+    o+=lab('condensor',240,96,'start')+lab('verdamper',240,286,'start')+lab('compressor',366,196,'end')+lab('expansieventiel',74,222,'start');
+  }
+  svg.querySelector('#overlay').innerHTML=o;
+  svg.setAttribute('aria-label',`Kringloop van een ${T().kort}. Verdamper ${K.tVerdamper(tK())} graden, condensor ${K.tCondensor(tW())} graden.`);
+}
+
+/* ---------- panelen ---------- */
+function tekenEnergie(){
+  const t=T(),w0=A.waarden,e=w0?{...w0,cop:(t.nuttig==='warm'?w0.Qwarm:w0.Qkoud)/w0.W}:K.energie(t,tK(),tW()),H=100,y0=20,hw=H*e.W/e.Qwarm,hk=H-hw,f=v=>komma(v,2)+' kW';
+  $('#energie').innerHTML=
+    `<path d="M10 ${y0} H90 C140 ${y0} 150 ${y0+12} 200 ${y0+12} H300 V${y0+12+hw} H200 C150 ${y0+12+hw} 140 ${y0+hw} 90 ${y0+hw} H10 Z" fill="#fde68a" stroke="#a16207"/>`+
+    `<path d="M10 ${y0+hw+24} H90 C140 ${y0+hw+24} 150 ${y0+12+hw} 200 ${y0+12+hw} H300 V${y0+12+H} H200 C150 ${y0+12+H} 140 ${y0+H+24} 90 ${y0+H+24} H10 Z" fill="#cfe3f7" stroke="#2b6ca3"/>`+
+    `<path d="M300 ${y0+12} H312 V${y0+12+H} H300 Z" fill="#ef7b54"/>`+
+    tekst(16,y0+Math.max(12,hw/2+4),`W = ${f(e.W)}`,{s:12,b:true})+tekst(16,y0+hw+24+hk/2+4,`Q_koud = ${f(e.Qkoud)}`,{s:12,b:true})+
+    tekst(318,y0+12+H/2-4,'Q_warm',{s:12,b:true,k:'#9a3412'})+tekst(318,y0+12+H/2+12,f(e.Qwarm),{s:12})+
+    tekst(396,148,`COP${w0?'':' (ideaal)'} = ${komma(e.cop)}`,{s:12,b:true,a:'end'});
+  $('#enTitel').textContent=w0?'Energiestroom in deze vraag':`Energiestroom bij ${komma(e.W,2)} kW voor de compressor (ideaal toestel)`;
+}
+function tekenCop(){
+  const t=T(),k=tK(),w=tW(),lo=t.warm.min,hi=t.warm.max,c=x=>K.cop(t,k,x);
+  const cmax=Math.ceil(Math.max(c(lo),c(hi))+1),X=x=>46+340*(x-lo)/(hi-lo),Y=v=>140-120*v/cmax;
+  let d='';for(let x=lo;x<=hi;x+=0.5)d+=(x===lo?'M':'L')+X(x).toFixed(1)+' '+Y(c(x)).toFixed(1);
+  let ticks='';const stapY=cmax>20?10:cmax>8?2:1;for(let v=0;v<=cmax;v+=stapY)ticks+=`<line x1="42" y1="${Y(v)}" x2="46" y2="${Y(v)}" stroke="${ink}"/>${tekst(38,Y(v)+4,v,{a:'end',s:10})}`;
+  for(let x=lo;x<=hi;x+=5)ticks+=`<line x1="${X(x)}" y1="140" x2="${X(x)}" y2="144" stroke="${ink}"/>${tekst(X(x),155,x,{a:'middle',s:10})}`;
+  $('#copg').innerHTML=`<line x1="46" y1="140" x2="395" y2="140" stroke="${ink}"/><line x1="46" y1="140" x2="46" y2="10" stroke="${ink}"/>${ticks}`+
+    tekst(396,132,`warme kant (°C)`,{a:'end',s:11})+tekst(52,16,'COP',{s:11})+`<path d="${d}" fill="none" stroke="#c2410c" stroke-width="2.5"/>`+
+    `<circle cx="${X(w)}" cy="${Y(c(w))}" r="6" fill="#facc15" stroke="${ink}" stroke-width="2"/>`;
+  $('#copTitel').textContent=`Hoogst haalbare COP (${t.nuttig==='warm'?'verwarmen':'koelen'}) bij een koude kant van ${k} °C`;
+}
+function legenda(){
+  const it=[[KL.koud,'koud'],[KL.warm,'warm'],[KL.heet,'heet']];
+  $('#legenda').innerHTML=it.map(([k,t])=>`<span><i style="background:${k};border:1px solid ${ink};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>${t}</span>`).join('')+
+    `<span><i style="background:${KL.koud};border:1px solid ${ink};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>vol bolletje: vloeistof</span><span><i style="background:${mix(KL.koud,'#ffffff',0.6)};border:2px solid ${KL.koud};display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px"></i>licht bolletje: damp</span>`;
+}
+let capNu='';
+function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
+function tekenAlles(){tekenBeeld();$('#paneelEnergie').hidden=!A.energie;$('#paneelCop').hidden=!A.cop;if(A.energie)tekenEnergie();if(A.cop)tekenCop();if(TAB==='vrij')statusBij();}
+
+/* ---------- animatie ---------- */
+let laatst=null;
+function stap(ts){const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
+  if(!document.hidden&&A.speelt&&!MINDER){tijd+=dt;tekenBeeld();}
+  requestAnimationFrame(stap);}
+function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';}
+$('#speel').onclick=()=>zetSpelen(!A.speelt);
+const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
+function syncChips(){[['#chipNamen','namen'],['#chipEnergie','energie'],['#chipCop','cop']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(A[k])));
+  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;['#chipNamen','#chipEnergie','#chipCop'].forEach(id=>$(id).hidden=vraag);}
+chip('#chipNamen','namen');chip('#chipEnergie','energie');chip('#chipCop','cop');
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
+let bewaardBeeld=null;
+function kiesTab(t){
+  if(t===TAB)return;
+  if(TAB==='vrij')bewaardBeeld={toestel:A.toestel,namen:A.namen,energie:A.energie,cop:A.cop,speelt:A.speelt,temp:JSON.parse(JSON.stringify(A.temp))};
+  TAB=t;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  A.markeer=null;A.verberg=false;A.waarden=null;clearTimeout(walkTimer);
+  if(t==='vrij'&&bewaardBeeld){Object.assign(A,bewaardBeeld);zetSpelen(bewaardBeeld.speelt);}
+  if(t!=='vrij'&&bewaardBeeld==null)bewaardBeeld={toestel:A.toestel,namen:A.namen,energie:A.energie,cop:A.cop,speelt:A.speelt,temp:JSON.parse(JSON.stringify(A.temp))};
+  if(t==='uitleg')zetWalkBeeld();
+  if(t==='oefen'&&Q&&!Q.klaar)beeldVoorVraag();
+  render();
+}
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  document.body.classList.toggle('beeld-nodig',TAB==='oefen'&&!!Q&&!!Q.beeld.voorAntwoord);
+  $('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+  syncChips();legenda();tekenAlles();
+}
+
+/* ---------- Vrij proberen ---------- */
+let STAPDEEL=-1;
+function statusBij(){
+  const el=$('#vstatus');if(!el)return;
+  const t=T(),k=tK(),w=tW(),tv=K.tVerdamper(k),tc=K.tCondensor(w),e=K.energie(t,k,w),r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  el.innerHTML=r('Verdamper',`${tv} °C · ${komma(K.druk(tv))} bar`)+r('Condensor',`${tc} °C · ${komma(K.druk(tc))} bar`)+
+    r(`COP (${t.nuttig==='warm'?'verwarmen':'koelen'}, ideaal)`,`<span class="fasenaam">${komma(e.cop)}</span>`)+
+    r('Compressor W',`${komma(e.W,2)} kW`)+r('Warmte uit de koude kant',fx(`Q_koud = ${komma(e.Qkoud,2)} kW`))+r('Warmte naar de warme kant',fx(`Q_warm = ${komma(e.Qwarm,2)} kW`));
+  if(STAPDEEL>=0){const d=K.DELEN[STAPDEEL],O=K.ONDERDELEN[d];caption(O.naam[0].toUpperCase()+O.naam.slice(1),`${O.voor[0].toUpperCase()+O.voor.slice(1)} wordt ${O.na}. ${O.wat}`);}
+  else caption(t.naam,`Het toestel ${t.wat}.`);
+}
+const TOESTELTABEL=`<div class="tabelvak"><table class="telling"><thead><tr><th></th><th>Warmtepomp</th><th>Koelkast</th><th>Airco</th></tr></thead><tbody>
+  <tr><td>Koude kant</td><td>buitenlucht</td><td>binnen in de koelkast</td><td>de kamer</td></tr>
+  <tr><td>Warme kant</td><td>het huis</td><td>de keuken</td><td>buiten</td></tr>
+  <tr><td>Nuttig</td><td>de warmte die het huis in gaat</td><td>de warmte die uit de koelkast gaat</td><td>de warmte die uit de kamer gaat</td></tr>
+  <tr><td>COP</td><td>Q<sub>warm</sub> : W</td><td>Q<sub>koud</sub> : W</td><td>Q<sub>koud</sub> : W</td></tr></tbody></table></div>`;
+function renderVrij(){
+  const t=T();A.verberg=false;A.markeer=STAPDEEL>=0?K.DELEN[STAPDEEL]:null;
+  const opties=K.TOESTELLEN.map(x=>[x.id,x.naam]);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een toestel. Stel de temperaturen in. Met <b>Volg het koudemiddel</b> ga je onderdeel voor onderdeel door de kringloop. Zet <b>Energie</b> of de <b>COP-grafiek</b> aan onder het beeld.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een toestel en kijk hoe het warmte verplaatst.</p>
+    <div class="pick"><div class="picklabel">Kies een toestel <span>(${K.TOESTELLEN.length} toestellen, één kringloop)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig toestel">←</button>
+        <select id="vkies" aria-label="Toestel">${opties.map(([id,n])=>`<option value="${id}" ${id===t.id?'selected':''}>${n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgend toestel">→</button></div></div>
+    <div class="knoprij"><button type="button" class="btn" id="vvolg">Volg het koudemiddel →</button><button type="button" class="btn sec" id="vspeel">${A.speelt?'Pauzeren':'▶ Afspelen'}</button></div>
+    <div class="schuif"><label for="vk">Koude kant (${esc(t.koud.naam)}) <span class="waarde" id="vkw">${tK()} °C</span></label><input type="range" id="vk" min="${t.koud.min}" max="${t.koud.max}" step="1" value="${tK()}"></div>
+    <div class="schuif"><label for="vw">Warme kant (${esc(t.warm.naam)}) <span class="waarde" id="vww">${tW()} °C</span></label><input type="range" id="vw" min="${t.warm.min}" max="${t.warm.max}" step="1" value="${tW()}"></div>
+    <table class="telling status"><tbody id="vstatus"></tbody></table>
+    <p class="small">De COP is die van een ideaal toestel. Een echt toestel haalt minder.</p>
+  </section>
+  <section class="card"><h2>Drie toestellen, één kringloop</h2>${TOESTELTABEL}</section>`;
+  const kies=id=>{A.toestel=id;STAPDEEL=-1;bewaarInst();renderVrij();tekenAlles();};
+  $('#vkies').onchange=e=>kies(e.target.value);
+  const i=opties.findIndex(o=>o[0]===t.id);$('#vvor').onclick=()=>kies(opties[(i+opties.length-1)%opties.length][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%opties.length][0]);
+  $('#vspeel').onclick=()=>zetSpelen(!A.speelt);
+  $('#vvolg').onclick=()=>{STAPDEEL=(STAPDEEL+1)%K.DELEN.length;A.markeer=K.DELEN[STAPDEEL];tekenAlles();};
+  const tempBij=()=>{const k=+$('#vk').value,w=+$('#vw').value;zetTemp(k,w);$('#vkw').textContent=`${k} °C`;$('#vww').textContent=`${w} °C`;bewaarInst();tekenAlles();};
+  $('#vk').oninput=tempBij;$('#vw').oninput=tempBij;
+  statusBij();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. Warmte omhoog pompen',x:'warmtepomp',energie:true,p:'Warmte stroomt vanzelf van warm naar koud. Een <b>warmtepomp</b> laat warmte de andere kant op gaan: van de koude buitenlucht naar het warme huis. Net zoals een waterpomp water omhoog pompt. Dat kost energie: de <b>compressor</b> gebruikt elektriciteit.'},
+  {t:'2. Het koudemiddel',x:'warmtepomp',namen:true,p:'In de buizen stroomt een <b>koudemiddel</b>, bijvoorbeeld propaan. Het kookt al bij een heel lage temperatuur. Het gaat steeds rond door vier onderdelen: <b>verdamper</b>, <b>compressor</b>, <b>condensor</b> en <b>expansieventiel</b>.'},
+  {t:'3. De verdamper',x:'warmtepomp',markeer:'verdamper',p:'In de verdamper is het koudemiddel kouder dan de buitenlucht. Het <b>verdampt</b>. Verdampen kost warmte. Die warmte haalt het uit de buitenlucht. Zelfs lucht van 0 °C bevat nog veel warmte.'},
+  {t:'4. De compressor',x:'warmtepomp',markeer:'compressor',p:'De compressor <b>perst de damp samen</b>. Daardoor stijgen de druk en de temperatuur. De damp wordt heter dan het water van de verwarming. Hiervoor is <b>elektrische energie</b> nodig: W.'},
+  {t:'5. De condensor',x:'warmtepomp',markeer:'condensor',p:'In de condensor geeft de hete damp warmte af aan het water van de verwarming. De damp <b>condenseert</b> tot vloeistof. Bij condenseren komt dezelfde warmte vrij als bij verdampen nodig was.'},
+  {t:'6. Het expansieventiel',x:'warmtepomp',markeer:'expansieventiel',p:'De warme vloeistof gaat door een nauwe opening: het <b>expansieventiel</b>. De druk valt weg. Een deel verdampt meteen en het koudemiddel wordt heel koud. Nu kan het in de verdamper weer warmte opnemen.'},
+  {t:'7. De energiebalans',x:'warmtepomp',energie:true,p:'Alle energie die erin gaat, komt er aan de warme kant weer uit: <span class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></span>. Het huis krijgt dus méér warmte dan er stroom in gaat. De rest komt uit de buitenlucht.'},
+  {t:'8. De COP',x:'warmtepomp',energie:true,p:'De <b>COP</b> (coefficient of performance) zegt hoeveel nuttige warmte je krijgt per joule elektrische energie. Bij verwarmen: <span class="formule">COP = Q<sub>warm</sub> : W</span>. Een COP van 4 betekent: 1 kJ stroom geeft 4 kJ warmte. Een elektrische kachel heeft COP 1.'},
+  {t:'9. Hoe kleiner het verschil, hoe beter',x:'warmtepomp',cop:true,p:'Hoe groter het temperatuurverschil tussen de koude en de warme kant, hoe harder de compressor moet werken. De hoogst haalbare COP is <span class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</span>, in kelvin. Daarom werkt een warmtepomp het best met lauw water (vloerverwarming) en minder goed als het hard vriest.'},
+  {t:'10. Koelkast en airco',x:'koelkast',energie:true,namen:true,p:'Een <b>koelkast</b> is dezelfde kringloop. De verdamper zit binnen in de koelkast, de condensor achterop. Nu is de warmte uit de <b>koude</b> kant nuttig: <span class="formule">COP = Q<sub>koud</sub> : W</span>. Een <b>airco</b> werkt net zo: de verdamper zit binnen en de condensor buiten. Draai je de stroming om, dan verwarmt de airco.'},
+];
+let W=0,walkTimer=null;
+function zetWalkBeeld(){const w=WALK[W];A.toestel=w.x;A.temp={};A.namen=!!w.namen;A.energie=!!w.energie;A.cop=!!w.cop;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
+  caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <h3>De kringloop</h3>
+      <table class="telling"><thead><tr><th>Onderdeel</th><th>Wat gebeurt er</th><th>Druk</th></tr></thead><tbody>
+      ${K.DELEN.map(d=>`<tr><td>${K.ONDERDELEN[d].naam}</td><td>${K.GEBEURT[d]}</td><td>${K.ONDERDELEN[d].druk}</td></tr>`).join('')}</tbody></table>
+      <h3>Formules</h3>
+      <table class="telling"><tbody>
+      <tr><td>Energiebalans</td><td class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></td></tr>
+      <tr><td>COP verwarmen</td><td class="formule">Q<sub>warm</sub> : W</td></tr>
+      <tr><td>COP koelen</td><td class="formule">Q<sub>koud</sub> : W</td></tr>
+      <tr><td>Hoogste COP verwarmen</td><td class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</td></tr>
+      <tr><td>Hoogste COP koelen</td><td class="formule">T<sub>k</sub> : (T<sub>w</sub> − T<sub>k</sub>)</td></tr>
+      <tr><td>Energie</td><td class="formule">E = P · t &nbsp;(kW × h = kWh)</td></tr></tbody></table>
+      <h3>Drie toestellen</h3>${TOESTELTABEL}</section>`;
+  const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- Oefenen ---------- */
+const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function beeldVoorVraag(){
+  const b=Q.beeld;A.toestel=b.toestel;A.temp={};A.waarden=b.waarden||null;A.namen=false;A.energie=false;A.cop=false;A.markeer=b.markeer||null;A.verberg=false;
+  zetSpelen(!MINDER);syncChips();
+  caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.voorAntwoord?'Kijk goed naar het beeld.':'Het beeld hoort bij het onderwerp.');
+}
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  A.markeer=null;A.verberg=false;A.waarden=null;
+  const next=K.NIVEAUS.find(l=>!PROG[l.id]?.mastered)||K.NIVEAUS.at(-1);
+  caption('Oefenen','Kies een onderdeel van het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.NIVEAUS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${fx(l.zin)}</span><span class="ex">${fx(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. Met ${MASTER} foutloos beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
+  Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);
+  if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
+  Q.stap=Q.zicht.indexOf(true);
+  beeldVoorVraag();render();
+  $('#left .choice, #left input')?.focus();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${fx(t)}</p></div>`;
+  return `<p class="hand">${fx(t)}</p>`;
+}
+function fmt(s,v){return komma(v,s.tol===0?0:Math.abs(v)<1?4:1);}
+function stapHtml(s,i){
+  if(!Q.zicht[i]||i>Q.stap&&!Q.klaar)return '';
+  const klaar=i<Q.stap||Q.klaar,nr=Q.zicht.slice(0,i+1).filter(Boolean).length;
+  let inv;
+  if(s.soort==='keuze')inv=`<div class="choices">${s.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${k}" ${klaar?'disabled':''}>${fx(t)}</button>`).join('')}</div>`;
+  else inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${fx(s.titel)}${s.eenheid?` (in ${esc(s.eenheid)})`:''}</label>
+      <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${fmt(s,s.antwoord)}"`:''}><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${fx(s.titel)}</h3>
+    ${!klaar?hint(s.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
+}
+function renderVraag(){
+  const L=K.NIVEAUS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="voordoen">Doe alles voor</button><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${fx(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.4vw,1.8rem)">${fx(Q.groot)}</div></div>
+    ${Q.stappen.map(stapHtml).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;A.markeer=null;A.waarden=null;zetSpelen(!MINDER);render();};
+  $('#voordoen').onclick=voordoen;$('#voordoen').hidden=Q.klaar;
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;
+    if(k===s.goed)return stapGoed(i);
+    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.getalGoed(s,v))return stapGoed(i);
+    Q.fout=true;fb.className='fb bad';
+    const a=s.antwoord,r=v/a;
+    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
+      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+  }));
+  if(Q.klaar)toonAfsluiting();
+}
+function stapGoed(i){
+  const volgende=Q.zicht.findIndex((z,k)=>k>i&&z);
+  if(volgende>0){Q.stap=volgende;renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b> Ga door met de volgende stap.';$(`#left [data-s="${volgende}"], #in${volgende}`)?.focus();return;}
+  Q.klaar=true;afronden();
+}
+function afronden(){
+  const schoon=!Q.fout&&!Q.voorgedaan;R.res.push({ok:schoon,t:Q.kort});schoon?R.goed++:R.fout++;
+  Q.melding=Q.voorgedaan?'':adapt(schoon);
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  if(Q.beeld.markeer)A.namen=true;
+  if(Q.beeld.naEnergie)A.energie=true;
+  if(Q.beeld.naCop)A.cop=true;
+  renderVraag();syncChips();tekenAlles();
+}
+function toonAfsluiting(){
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`<div class="fb ${Q.voorgedaan?'info':'good'}">${Q.voorgedaan?'<b>Voorgedaan.</b> Deze vraag telt niet als foutloos.':'<b>Goed!</b>'} ${fx(Q.kort)}.</div>
+    <div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button><button type="button" class="btn sec" id="legUit" aria-expanded="${Q.voorgedaan?'true':'false'}">Leg uit</button></div>
+    <div class="fb info uitleg-opg" id="opgUitleg" ${Q.voorgedaan?'':'hidden'}>${fx(Q.uitleg)}</div>${Q.melding||''}`;
+  $('#legUit').onclick=()=>{const u=$('#opgUitleg');u.hidden=!u.hidden;$('#legUit').setAttribute('aria-expanded',String(!u.hidden));};
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
+  $('#verder').focus();
+}
+function voordoen(){Q.voorgedaan=true;Q.klaar=true;Q.stap=Q.stappen.length;Q.zicht=Q.stappen.map(()=>true);afronden();}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${fx(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+zetSpelen(A.speelt);render();requestAnimationFrame(stap);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
