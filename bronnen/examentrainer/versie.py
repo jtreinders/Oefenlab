@@ -13,7 +13,7 @@ MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site
 # volgorde: eerst de bestanden die naar andere verwijzen pas na die andere
 VERWIJZINGEN = [
     ('trainer.js', ['lib/katex/katex.min.js']),
-    ('word.js', ['lib/docx.iife.js']),
+    ('word.js', ['lib/docx.iife.js', 'lib/katex/katex.min.js']),
     ('index.html', ['examentrainer.css', 'lib/katex/katex.min.css', 'kern.js', 'word.js', 'trainer.js']),
 ]
 
