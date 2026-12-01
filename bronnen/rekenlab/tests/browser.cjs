@@ -107,6 +107,13 @@ async function main(){
    const lab=base+'/wiskunde/rekenlab/';
    await pg.goto(lab+'index.html?module=B&vaardigheid=b.add&tab=uitleg');
    await pg.locator('#explain').waitFor();
+   await pg.getByRole('heading',{name:'Zo werkt het',exact:true}).waitFor();
+   await pg.locator('#explain-skill').selectOption('rk.g.025');
+   await pg.locator('#skill-explanation').getByRole('heading',{name:'Breuken op een getallenlijn',exact:true}).waitFor();
+   assert.match(await pg.locator('#skill-explanation').innerText(),/Verdeel de afstand van 0 tot 1 in vier gelijke stukken/);
+   await pg.locator('#explain-skill').selectOption('b.add');
+   await pg.getByRole('heading',{name:'Zo werkt het',exact:true}).waitFor();
+   console.log('PASS vakuitleg: een specifieke vaardigheid toont het voorbeeld; ontbrekende uitleg valt terug op Zo werkt het.');
    await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
    assert.equal(await pg.locator('#module').inputValue(),'B');
    assert.equal(await pg.locator('#skill').inputValue(),'b.add');

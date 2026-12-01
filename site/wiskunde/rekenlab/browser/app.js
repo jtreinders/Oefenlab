@@ -11,6 +11,8 @@ import {deliverResult} from './delivery.js';
 import {mountIntegerLine} from './integer-line.js';
 import {skills} from './skills.js';
 import {parse} from './rational.js';
+import {labRoot} from './paths.js';
+import {heeftVakuitleg,uitlegPerVaardigheid} from './uitleg/index.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
 
@@ -99,6 +101,55 @@ options();
 if(requestedSkill) $('skill').value = requestedSkill.id;
 $('skill-count').textContent = `Deze proef bevat ${available.length} vaardigheden. `;
 
+const explainSkill = $('explain-skill');
+for(const skill of available) explainSkill.append(new Option(skill.label,skill.id));
+function renderExplanation(){
+ const id = explainSkill.value;
+ const article = $('skill-explanation');
+ const showSkill = heeftVakuitleg(id);
+ $('general-explanation').hidden = showSkill;
+ article.hidden = !showSkill;
+ article.replaceChildren();
+ if(!showSkill) return;
+
+ const {titel,uitleg,voorbeeld,valkuil,animatie} = uitlegPerVaardigheid.get(id);
+ function addText(tag,text){
+  const element = document.createElement(tag);
+  element.textContent = text;
+  article.append(element);
+ }
+ addText('h2',titel);
+ addText('p',uitleg);
+ addText('h3','Voorbeeld');
+ addText('p',voorbeeld);
+ if(valkuil){
+  addText('h3','Let op');
+  addText('p',valkuil);
+ }
+ if(typeof animatie?.bron === 'string' && animatie.bron.trim()){
+  const url = new URL(animatie.bron, labRoot);
+  if(url.origin === labRoot.origin){
+   const video = document.createElement('video');
+   video.src = url.href;
+   video.controls = true;
+   video.playsInline = true;
+   video.preload = 'none';
+   video.setAttribute('aria-label',animatie.titel || titel);
+   article.append(video);
+  }
+ }
+}
+explainSkill.addEventListener('change',()=>{
+ const id = explainSkill.value;
+ const skill = skills[id];
+ if(skill && moduleSelect.value !== 'all' && moduleSelect.value !== skill.module){
+  moduleSelect.value = skill.module;
+  options();
+ }
+ $('skill').value = id;
+ renderExplanation();
+});
+
 function selected(){
  return $('skill').value === 'all'
   ? available.filter(skill => moduleSelect.value === 'all' || skill.module === moduleSelect.value).map(skill => skill.id)
@@ -156,7 +207,13 @@ async function setTab(next){
  for(const button of root.querySelectorAll('[data-tab]')){
   button.setAttribute('aria-selected', String(button.dataset.tab === tab));
  }
- if(tab !== 'explain') switchExercise(tab);
+ if(tab === 'explain'){
+  explainSkill.value = $('skill').value;
+  renderExplanation();
+ }else{
+  $('skill-explanation').querySelector('video')?.pause();
+  switchExercise(tab);
+ }
  if(tab === 'practice' && restoredPractice){
   const restored = restoredPractice;
   restoredPractice = null;

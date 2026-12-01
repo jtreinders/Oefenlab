@@ -1042,5 +1042,25 @@
       "wiskunde/rekenlab/browser/app.js",
       "wiskunde/rekenlab/voorbeelden/breuken.html"
     ]
+  },
+  {
+    "id": "rekenlab-vakuitleg",
+    "publicatiedatum": null,
+    "titel": "Vakuitleg per rekenvaardigheid",
+    "omschrijving": "Kies in het tabblad Uitleg een vaardigheid. Bij Breuken op een getallenlijn lees je de rekenstappen, een uitgewerkt voorbeeld en een veelgemaakte fout.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.025&tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      894
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/uitleg/getallen.js",
+      "wiskunde/rekenlab/browser/app.js"
+    ]
   }
 ]
