@@ -167,5 +167,27 @@
       "wat-is-er-nieuw/logboek.js",
       "wat-is-er-nieuw/logboek.css"
     ]
+  },
+  {
+    "id": "toetslab-krachten-vwo3",
+    "publicatiedatum": null,
+    "titel": "Oefentoets kracht en beweging voor vwo 3",
+    "omschrijving": "Oefen krachten, veren, evenwicht, F = m × a en veiligheid in het verkeer op vwo-niveau, met g = 9,8 N/kg. Bij Veren en krachtmeters kun je op niveau vwo 3 nu ook Zo leer je dit gebruiken.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      828
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/toetslab.html",
+      "toetslab/banken/krachten-vwo3.vragen.js",
+      "leren/labs.js",
+      "natuurkunde/krachten/veren-krachtmeters.html"
+    ]
   }
 ]
