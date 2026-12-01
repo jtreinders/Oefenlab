@@ -1,0 +1,61 @@
+/* Vragenbank: Quantummechanica (natuurkunde, 6 vwo en hoger onderwijs)
+   Eigen vragen bij het lab Quantummechanica (natuurkunde/quantummechanicalab.html), één leerdoel per onderdeel:
+   dubbelespleet, golfpakket, tunneling, deeltje in een put, atomaire orbitalen en quantumgetallen.
+   Velden: zie banken/LEESMIJ.txt. */
+(function(){
+const L=o=>['../natuurkunde/quantummechanicalab.html?onderdeel='+o+'&tab=uitleg','Oefen dit in het lab Quantummechanica'];
+
+TOETSLAB.add({
+ id:'quantummechanica', vak:'natuurkunde', titel:'Quantummechanica', jaren:[6], niveaus:['vwo'],
+ omschrijving:'Dubbelespleetexperiment, golfpakket en onbepaaldheid, tunneling, deeltje in een put, orbitalen als kansverdeling en quantumgetallen.',
+ foutsoorten:{
+  baan:{t:'Je denkt aan een klassieke baan',tip:'In de quantummechanica beschrijft Ψ een kansverdeling. |Ψ|² geeft de kansdichtheid; een deeltje volgt geen vaste baan.'},
+  evenredig:{t:'Je haalt evenredig en omgekeerd evenredig door elkaar',tip:'Kijk in de formule of de grootheid in de teller of in de noemer staat, en of er een kwadraat in zit.'},
+ },
+ leerdoelen:[
+  {id:'spleten',t:'Je kunt het interferentiepatroon bij twee spleten uitleggen als kansverdeling en rekenen met Δy ≈ λL/d.',lab:L('spleten')},
+  {id:'golfpakket',t:'Je kunt uitleggen wat |Ψ|² betekent, waarom een golfpakket breder wordt en wat Δx·Δp ≥ ℏ/2 zegt.',lab:L('golfpakket')},
+  {id:'tunneling',t:'Je kunt uitleggen wat tunneling is, en hoe de transmissie afhangt van de breedte en hoogte van de barrière.',lab:L('tunneling')},
+  {id:'put',t:'Je kunt rekenen met de energieniveaus Eₙ = n²h²/(8mL²) van een deeltje in een put, en knopen tellen.',lab:L('put')},
+  {id:'orbitalen',t:'Je kunt een orbitaal lezen als kansverdeling, met hoekknopen en radiale knopen.',lab:L('orbitalen')},
+  {id:'quantumgetallen',t:'Je kunt toegestane combinaties van n, l, mₗ en mₛ bepalen en rekenen met Eₙ ≈ −13,6 Z²/n² eV.',lab:L('quantumgetallen')},
+ ],
+ vragen:[
+ /* ---------- spleten ---------- */
+ {id:'qm01',rtti:'R',ld:'spleten',type:'mc',q:'Er gaat één elektron tegelijk door een dubbele spleet. Wat zie je na heel veel elektronen?',opts:['Een interferentiepatroon, opgebouwd uit losse stippen.','Twee strepen achter de spleten.','Eén vlek in het midden.','Niets: één elektron kan niet interfereren.'],a:0,ftag:{1:'baan'},uitleg:'Elke detectie is één stip. Samen vormen de stippen het patroon van |Ψ|².'},
+ {id:'qm02',rtti:'T1',ld:'spleten',type:'getal',q:'Bereken Δy bij λ = 600 nm, L = 1,5 m en d = 0,30 mm. Geef je antwoord in mm.',a:3,tol:0.01,eenheid:'mm',uitleg:'Δy = λL/d = 600·10⁻⁹ × 1,5 / 0,30·10⁻³ = 3,0·10⁻³ m = 3,0 mm.'},
+ {id:'qm03',rtti:'T2',ld:'spleten',type:'mc',q:'Je maakt de afstand d tussen de spleten twee keer zo groot. Wat gebeurt er met Δy?',opts:['Die wordt twee keer zo klein.','Die wordt twee keer zo groot.','Die blijft gelijk.','Die wordt vier keer zo klein.'],a:0,ftag:{1:'evenredig'},uitleg:'d staat in de noemer van λL/d.'},
+ {id:'qm04',rtti:'T2',ld:'spleten',type:'mc',q:'Je meet bij welke spleet elk elektron doorgaat (padinformatie). Wat gebeurt er met het patroon?',opts:['De interferentiestrepen verdwijnen; de diffractie van elke spleet blijft.','Het patroon blijft precies gelijk.','Er komen meer strepen bij.','Er komen helemaal geen elektronen meer aan.'],a:0,uitleg:'Met onderscheidbare paden tel je de kansen op in plaats van de amplitudes.'},
+
+ /* ---------- golfpakket ---------- */
+ {id:'qm05',rtti:'R',ld:'golfpakket',type:'mc',q:'Wat geeft |Ψ|² aan?',opts:['De kansdichtheid om het deeltje op die plek te vinden.','De snelheid van het deeltje.','De energie van het deeltje.','De lading van het deeltje.'],a:0,ftag:{1:'baan'},uitleg:'De oppervlakte onder |Ψ|² tussen twee posities is de kans op een detectie daar.'},
+ {id:'qm06',rtti:'T1',ld:'golfpakket',type:'mc',q:'Je maakt een golfpakket aan het begin smaller (kleinere Δx₀). Wat gebeurt er?',opts:['Δp wordt groter, en het pakket spreidt daarna sneller.','Δp wordt kleiner.','Het pakket blijft altijd smal.','Het pakket beweegt niet meer.'],a:0,ftag:{1:'evenredig'},uitleg:'Bij dit pakket geldt Δp = ℏ/(2Δx₀). Een grotere spreiding in impuls laat het pakket sneller breder worden.'},
+ {id:'qm07',rtti:'R',ld:'golfpakket',type:'mc',q:'Wat zegt Δx·Δp ≥ ℏ/2?',opts:['Plaats en impuls kunnen niet allebei tegelijk een willekeurig kleine spreiding hebben.','Je meetinstrument is altijd te onnauwkeurig.','Een deeltje staat nooit stil.','Impuls en plaats zijn altijd even groot.'],a:0,uitleg:'Het is een eigenschap van de quantumtoestand, niet van een slecht meetinstrument.'},
+ {id:'qm08',rtti:'T2',ld:'golfpakket',type:'getal',q:'Een Gaussisch pakket heeft Δx₀ = 0,50 nm. Bereken Δp/ℏ met Δp = ℏ/(2Δx₀). Geef je antwoord in nm⁻¹.',a:1,tol:0.01,eenheid:'nm⁻¹',uitleg:'1/(2 × 0,50 nm) = 1,0 nm⁻¹.'},
+
+ /* ---------- tunneling ---------- */
+ {id:'qm09',rtti:'R',ld:'tunneling',type:'mc',q:'Wat is tunneling?',opts:['Een deeltje heeft een kans om door een barrière te komen, ook als zijn energie lager is dan de barrière.','Een deeltje gaat altijd over de barrière heen.','Een deeltje boort een gat in de barrière.','Een deeltje wordt altijd teruggekaatst.'],a:0,uitleg:'Klassiek keert het deeltje om. Quantummechanisch is de transmissiekans T groter dan 0.'},
+ {id:'qm10',rtti:'T1',ld:'tunneling',type:'mc',q:'De barrière wordt breder. Wat gebeurt er met de transmissiekans T (bij E < V₀)?',opts:['T wordt veel kleiner.','T wordt groter.','T blijft gelijk.','T wordt precies nul.'],a:0,uitleg:'In de barrière dooft de golf uit. Hoe breder de barrière, hoe minder er aan de andere kant overblijft.'},
+ {id:'qm11',rtti:'T1',ld:'tunneling',type:'getal',q:'Bij een verliesvrije barrière is de reflectiekans R = 0,82. Hoe groot is de transmissiekans T?',a:0.18,tol:0.005,uitleg:'R + T = 1, dus T = 1 − 0,82 = 0,18.'},
+ {id:'qm12',rtti:'T2',ld:'tunneling',type:'mc',q:'De energie van het deeltje is iets hoger dan de barrière (E > V₀). Wordt het deeltje dan altijd doorgelaten?',opts:['Nee, er is ook dan een kans op reflectie.','Ja, altijd.','Nee, het wordt altijd teruggekaatst.','Dat hangt alleen van de massa af.'],a:0,uitleg:'Ook boven de barrière is R meestal groter dan 0, behalve bij transmissieresonanties.'},
+
+ /* ---------- put ---------- */
+ {id:'qm13',rtti:'R',ld:'put',type:'mc',q:'Waarom zijn in een put met vaste wanden alleen bepaalde energieën mogelijk?',opts:['Ψ moet op beide wanden nul zijn, dus er past alleen een geheel aantal halve golflengten.','Het deeltje botst tegen de wanden.','De wanden geven energie af.','Er past maar één deeltje in de put.'],a:0,uitleg:'L = n · λ/2. Bij elke n hoort één golflengte en dus één energie.'},
+ {id:'qm14',rtti:'T1',ld:'put',type:'mc',q:'Hoe verhoudt E₃ zich tot E₁ in een put met vaste wanden?',opts:['E₃ = 9 E₁','E₃ = 3 E₁','E₃ = 6 E₁','E₃ = E₁'],a:0,ftag:{1:'evenredig'},uitleg:'Eₙ is evenredig met n². 3² = 9.'},
+ {id:'qm15',rtti:'T2',ld:'put',type:'mc',q:'De put wordt twee keer zo breed. Wat gebeurt er met E₁?',opts:['Die wordt vier keer zo klein.','Die wordt twee keer zo klein.','Die wordt vier keer zo groot.','Die blijft gelijk.'],a:0,ftag:{1:'evenredig',2:'evenredig'},uitleg:'Eₙ = n²h²/(8mL²): L staat in het kwadraat in de noemer.'},
+ {id:'qm16',rtti:'T1',ld:'put',type:'getal',q:'Hoeveel knopen heeft de toestand n = 4 binnen de put (de wanden niet meegerekend)?',a:3,tol:0,uitleg:'De toestand n heeft n − 1 knopen binnen de put.'},
+
+ /* ---------- orbitalen ---------- */
+ {id:'qm17',rtti:'R',ld:'orbitalen',type:'mc',q:'Wat stelt een stip in de kanswolk van een orbitaal voor?',opts:['Een getrokken mogelijke positie uit de kansverdeling |Ψ|².','De plek van het elektron op één moment in een baan.','Een proton.','Een tweede elektron.'],a:0,ftag:{1:'baan'},uitleg:'Waar veel stippen per volume liggen, is de kansdichtheid groot.'},
+ {id:'qm18',rtti:'T1',ld:'orbitalen',type:'mc',q:'Wat is een radiale knoop?',opts:['Een bolschil rond de kern waar Ψ nul is.','Een vlak door de kern waar Ψ nul is.','De kern zelf.','Het punt met de grootste kans.'],a:0,uitleg:'Een 2s-orbitaal heeft één radiale knoop: een bol rond de kern.'},
+ {id:'qm19',rtti:'T2',ld:'orbitalen',type:'mc',q:'Waarom is de radiale kansdichtheid P(r) vlak bij de kern klein, terwijl |Ψ|² daar voor 1s juist het grootst is?',opts:['Een bolschil vlak bij de kern heeft heel weinig volume.','Het elektron wordt door de kern afgestoten.','Er is daar geen lading.','|Ψ|² is daar nul.'],a:0,uitleg:'P(r) = r²|R(r)|². De factor r² komt van de oppervlakte van de bolschil.'},
+ {id:'qm20',rtti:'T2',ld:'orbitalen',type:'mc',q:'Wat gebeurt er met de afmetingen van een orbitaal als de kernlading Z twee keer zo groot wordt (waterstofachtig ion)?',opts:['Ze worden twee keer zo klein.','Ze worden twee keer zo groot.','Ze blijven gelijk.','Ze worden vier keer zo klein.'],a:0,uitleg:'De karakteristieke lengte schaalt met a₀/Z. Een sterkere kern trekt het elektron dichterbij.'},
+
+ /* ---------- quantumgetallen ---------- */
+ {id:'qm21',rtti:'T1',ld:'quantumgetallen',type:'mc',q:'Welke combinatie (n, l, mₗ, mₛ) is toegestaan?',opts:['(3, 1, −1, +½)','(3, 1, −2, +½)','(2, 2, 0, −½)','(1, 0, 0, 0)'],a:0,uitleg:'l ≤ n − 1, |mₗ| ≤ l en mₛ = ±½. Alleen (3, 1, −1, +½) voldoet.'},
+ {id:'qm22',rtti:'T1',ld:'quantumgetallen',type:'getal',q:'Bereken de energie van het waterstofatoom (Z = 1) in de toestand n = 2 met Eₙ ≈ −13,6 Z²/n² eV.',a:-3.4,tol:0.01,eenheid:'eV',uitleg:'−13,6 × 1/4 = −3,4 eV.'},
+ {id:'qm23',rtti:'T2',ld:'quantumgetallen',type:'getal',q:'Hoeveel energie (in eV) is nodig om een waterstofatoom van n = 1 naar n = 2 te brengen?',a:10.2,tol:0.05,eenheid:'eV',uitleg:'E₂ − E₁ = −3,4 − (−13,6) = 10,2 eV.'},
+ {id:'qm24',rtti:'T2',ld:'quantumgetallen',type:'mc',q:'In waterstof hebben 2s en 2p dezelfde energie. Waarom is dat in helium niet zo?',opts:['De elektronen beïnvloeden elkaar; het eenvoudige één-elektronmodel geldt dan niet meer.','Helium heeft geen 2p.','In helium is n geen geheel getal.','Omdat helium een edelgas is.'],a:0,uitleg:'Bij meer elektronen schermen ze elkaar af. Dan hangt de energie ook af van l.'},
+ ]
+});
+})();

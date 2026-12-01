@@ -91,6 +91,9 @@ window.LEREN_LABS = [
   { id: 'verkeerslab-vwo3', titel: 'Remweg en veiligheid (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html?niveau=vwo3',
     banken: [{ bank: 'krachten-vwo3', ld: ['stop', 'botsing', 'druk'] }] },
 
+  { id: 'quantummechanicalab', titel: 'Quantummechanica', vak: 'natuurkunde', bestand: '../natuurkunde/quantummechanicalab.html', oefen: 'tab',
+    banken: [{ bank: 'quantummechanica', ld: ['spleten', 'golfpakket', 'tunneling', 'put', 'orbitalen', 'quantumgetallen'] }] },
+
   { id: 'gravitatielab', titel: 'Gravitatie', vak: 'natuurkunde', bestand: '../natuurkunde/gravitatielab/index.html',
     banken: [{ bank: 'gravitatie', ld: ['fg', 'g', 'paren', 'energie', 'cirkel', 'satelliet', 'ellips'] }] },
 
