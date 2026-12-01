@@ -51,7 +51,7 @@ for(const id of aanwezig){
     const {bank,run}=laad(id);
     assert.ok(bank,'bank geladen');
     assert.equal(bank.vak,BANKEN[id]);
-    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')).toLowerCase();
+    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')+(q.opts?JSON.stringify(q.opts):'')).toLowerCase();
     const anderen=run(`TOETSLAB.banken.filter(b=>b.id!=="${id}")`).flatMap(b=>b.vragen).map(sleutel);
     const ids=new Set(),gebruikt=new Set(),zelf=new Set();
     for(const q of bank.vragen){
@@ -81,6 +81,9 @@ for(const id of aanwezig){
     for(const q of bank.vragen){
       assert.equal(score(q,goed(q)).pt,q.p||1,q.id);
       assert.equal(score(q,null).pt,0,q.id);
+      // Accenten en umlauts tellen mee: zonder accent is het antwoord fout.
+      const kaal=q.type==='woord'?q.a[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'):null;
+      if(kaal&&kaal!==q.a[0]&&!q.a.includes(kaal))assert.equal(score(q,kaal).pt,0,q.id+' zonder accent');
     }
   });
 
