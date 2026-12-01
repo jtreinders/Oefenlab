@@ -600,5 +600,26 @@
       "onderdelen.js",
       "img/stoomlab.jpg"
     ]
+  },
+  {
+    "id": "conformaties-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Conformaties voor het hoger onderwijs",
+    "omschrijving": "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om en ontdek waarom een groep liever equatoriaal staat. Met uitleg en een leerpad.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/conformaties/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      853
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/conformaties/index.html",
+      "hoger-onderwijs/conformaties/kern.js",
+      "hoger-onderwijs/conformaties/oefen.js"
+    ]
   }
 ]

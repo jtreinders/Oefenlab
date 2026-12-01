@@ -830,6 +830,15 @@ window.ONDERDELEN = [
     bestand: "hoger-onderwijs/stereolab/"
   },
   {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Conformaties",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om: axiaal, equatoriaal en 1,3-diaxiale spanning. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/conformaties.jpg",
+    bestand: "hoger-onderwijs/conformaties/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
