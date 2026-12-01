@@ -302,7 +302,7 @@ const WALK=[
  {t:'Samen: welk molecuul is het?',m:'methylpropanoaat',w:'nmr',p:'Ethylethanoaat en methylpropanoaat hebben allebei de formule C₄H₈O₂ en een C=O van een ester. Het NMR-spectrum maakt het verschil: bij ethylethanoaat ligt de CH₂ (kwartet) naast O, rond 4 ppm. Bij methylpropanoaat ligt de CH₂ naast C=O, rond 2,2 ppm, en is de CH₃ naast O een singlet. Vergelijk ze in Vrij proberen.'},
 ];
 let W=0,speel=null;
-function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];const m=K.molecuul(w.m),sig=signalen(m);
+function zetStap(i,auto){if(!auto){clearTimeout(speel);speel=null;}W=i;const w=WALK[W];const m=K.molecuul(w.m),sig=signalen(m);
   toonMolecuul(m,sig,null,'zacht');renderUitleg();
   $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">Kleur en letter: één signaal.</div>`;}
 function renderUitleg(){
@@ -312,14 +312,15 @@ function renderUitleg(){
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
     <div class="spec"><svg viewBox="${w.w==='nmr'?'0 0 640 250':'0 0 640 245'}" role="img" aria-label="Spectrum van ${esc(m.naam)}">${w.w==='nmr'?nmrSVG(sig):irSVG(K.ir(m))}</svg></div>
     <p class="small">${esc(m.naam)} (${esc(m.cond)})${w.w==='nmr'?' · integratie '+K.verhouding(sig):''}</p>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button></div></section>
   <section class="card naslag"><h2>Naslag: ¹H-NMR (tabel 13.3)</h2><div class="tabelvak"><table><thead><tr><th>omgeving</th><th>ppm</th></tr></thead><tbody>
     ${Object.values(K.GEBIED).map(g=>`<tr><td>${esc(g.naam)}</td><td>${ppm(g.lo)}–${ppm(g.hi)}</td></tr>`).join('')}</tbody></table></div>
     <h2 style="margin-top:14px">Naslag: IR (tabel 12.1 en 19.2)</h2><div class="tabelvak"><table><thead><tr><th>band</th><th>cm⁻¹</th><th>sterkte</th></tr></thead><tbody>
     ${Object.values(K.BAND).map(b=>`<tr><td>${esc(b.naam)}</td><td>${K.bandTekst(b)}</td><td>${b.sterk}${b.breed?', breed':''}</td></tr>`).join('')}</tbody></table></div></section>`;
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
-  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},10000);};door();};
+  $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();return;}
+    const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,true);door();},10000);}else speel=null;renderUitleg();};zetStap(W===WALK.length-1?0:W,true);door();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
