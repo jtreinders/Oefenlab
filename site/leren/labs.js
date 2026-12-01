@@ -160,6 +160,8 @@ window.LEREN_LABS = [
 
   { id: 'procentenlab', titel: 'Procenten', vak: 'wiskunde', bestand: '../wiskunde/procentenlab/index.html',
     banken: [{ bank: 'procenten', ld: ['deel', 'verandering', 'factor', 'oud', 'totaal', 'punt', 'inter', 'misleid', 'artikel'] }] },
+  { id: 'oppervlaktelab', titel: 'Oppervlakte', vak: 'wiskunde', bestand: '../wiskunde/oppervlaktelab.html', oefen: 'tab',
+    banken: [{ bank: 'oppervlakte', ld: ['rechthoek', 'driehoek', 'parallel', 'ruit', 'vierhoek', 'cirkel', 'hoekig', 'rond', 'gemengd'] }] },
 
   { id: 'kanslab', titel: 'Kans', vak: 'wiskunde', bestand: '../wiskunde/kanslab/index.html',
     banken: [{ bank: 'kans', ld: ['kans', 'relfreq', 'twee', 'rooster', 'telregel'] }] },

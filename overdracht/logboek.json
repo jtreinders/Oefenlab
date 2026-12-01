@@ -271,5 +271,26 @@
       "natuurkunde/verkeerslab-app.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "oppervlakte-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Oppervlakte",
+    "omschrijving": "Bij Oppervlakte kun je nu een oefentoets maken en met Zo leer je dit je leren plannen: van rechthoek en cirkel tot prisma, cilinder en bol.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/oppervlaktelab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      834
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/oppervlakte.vragen.js",
+      "leren/labs.js",
+      "wiskunde/oppervlaktelab.html"
+    ]
   }
 ]
