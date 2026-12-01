@@ -11,7 +11,7 @@ const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
-  'geluid':'natuurkunde','ecosystemen':'biologie'};
+  'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde'};
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
 function laad(id){
@@ -95,14 +95,17 @@ for(const id of aanwezig){
     assert.equal(new Set(qs.map(q=>q.ld)).size,bank.leerdoelen.length);
   });
 
-  test(id+': Zo leer je dit gebruikt deze bank met alle leerdoelen',()=>{
+  test(id+': Zo leer je dit gebruikt alle leerdoelen van deze bank',()=>{
     const ctx={window:{}};vm.createContext(ctx);vm.runInContext(lees('leren/labs.js'),ctx);
     const labs=ctx.window.LEREN_LABS.filter(l=>l.banken.some(b=>b.bank===id));
-    assert.equal(labs.length,1,'precies één lab');
+    assert(labs.length>=1,'minstens één lab');
     const {bank}=laad(id);
-    const ld=labs[0].banken.find(b=>b.bank===id).ld;
-    assert.deepEqual(Array.from(ld).sort(),Array.from(bank.leerdoelen,l=>l.id).sort());
-    const bestand=labs[0].bestand.replace(/^\.\.\//,'').split('?')[0];
-    assert.match(lees(bestand.endsWith('/')?bestand+'index.html':bestand),new RegExp('leren/index\\.html\\?lab='+labs[0].id+'"'));
+    const alle=new Set(Array.from(bank.leerdoelen,l=>l.id)),gebruikt=new Set();
+    for(const lab of labs){
+      for(const l of lab.banken.find(b=>b.bank===id).ld){assert(alle.has(l),lab.id+': onbekend leerdoel '+l);gebruikt.add(l);}
+      const bestand=lab.bestand.replace(/^\.\.\//,'').split('?')[0];
+      assert.match(lees(bestand.endsWith('/')?bestand+'index.html':bestand),new RegExp('leren/index\\.html\\?lab='+lab.id+'"'),lab.id+': knop');
+    }
+    assert.deepEqual([...gebruikt].sort(),[...alle].sort(),'niet alle leerdoelen hangen aan een lab');
   });
 }
