@@ -1013,6 +1013,7 @@ function zetNiv(n,opslaan){
   [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
   PLAATSEN[0].g=S.vwo?9.8:10;
   $('vrijPlaneet').innerHTML=PLAATSEN.map(function(p,i){return '<option value="'+i+'"'+(i===VV.plaats?' selected':'')+'>'+hoofd(p.naam)+' (g = '+nl(p.g)+' N/kg)</option>'}).join('');
+  var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=veren-krachtmeters'+(S.vwo?'-vwo3':'');
   if(opslaan)bewaar('niveau',n);
 }
 [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
