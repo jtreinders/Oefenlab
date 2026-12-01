@@ -85,6 +85,9 @@ window.LEREN_LABS = [
   { id: 'verkeerslab', titel: 'Remweg en veiligheid', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html',
     banken: [{ bank: 'bewegingen', ld: ['stopafstand'] }, { bank: 'kracht-en-beweging', ld: ['veiligheid'] }] },
 
+  { id: 'verkeerslab-vwo3', titel: 'Remweg en veiligheid (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/verkeerslab.html?niveau=vwo3',
+    banken: [{ bank: 'krachten-vwo3', ld: ['stop', 'botsing', 'druk'] }] },
+
   { id: 'kracht-en-beweging', titel: 'Kracht, beweging en energie', vak: 'natuurkunde', bestand: '../natuurkunde/kracht-en-beweging/',
     banken: [{ bank: 'kracht-en-beweging', ld: ['voortstuwen', 'fma', 'arbeid', 'energie'] }] },
 
