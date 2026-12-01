@@ -209,5 +209,25 @@
       "natuurkunde/krachten/krachten-samenstellen.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "krachten-tekenen-vwo3",
+    "publicatiedatum": null,
+    "titel": "Zwaartepunt en evenwicht voor vwo 3",
+    "omschrijving": "Kies rechtsboven vwo 3. Je bepaalt dan het zwaartepunt, ook door een voorwerp op te hangen, en herkent stabiel, labiel en indifferent evenwicht.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      830
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "leren/labs.js"
+    ]
   }
 ]

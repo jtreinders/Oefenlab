@@ -26,6 +26,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17p
 
 
 #niveaus{display:none!important}
+body.niv-vwo .alleen-tl{display:none!important}
+body:not(.niv-vwo) .alleen-vwo{display:none!important}
 .niveaus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .niveau{font:inherit;color:inherit;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;min-height:44px}
 .niveau b{font-family:var(--display);font-size:1.5rem;line-height:1;grid-row:span 2;color:var(--muted)}
@@ -195,6 +197,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
       <button class="tab" role="tab" id="tab-vrij" data-m="vrij" aria-selected="false">Vrij proberen</button>
       <button class="tab" role="tab" id="tab-uitleg" data-m="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="tl" aria-pressed="true">vmbo-TL</button><button type="button" data-n="vwo" aria-pressed="false">vwo 3</button></div></div>
     <a class="leren-link" href="../../leren/index.html?lab=krachten-tekenen">Zo leer je dit</a>
   </header>
 
@@ -207,6 +210,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
     <button class="niveau" id="niveau7" data-n="7" aria-pressed="false"><b>6</b><strong>Zelf de schaal kiezen</strong><span>Kies een handige krachtenschaal.</span></button>
     <button class="niveau" id="niveau5" data-n="5" aria-pressed="false"><b>7</b><strong>Pijl meten</strong><span>Meet een pijl en bereken de kracht.</span></button>
     <button class="niveau" id="niveau6" data-n="6" aria-pressed="false"><b>8</b><strong>Krachten optellen</strong><span>Op één lijn en met een parallellogram.</span></button>
+    <button class="niveau alleen-vwo" id="niveau8" data-n="8" aria-pressed="false"><b>9</b><strong>Zwaartepunt en evenwicht</strong><span>Vwo 3: zwaartepunt bepalen, stabiel en labiel.</span></button>
   </nav>
 
   <main class="werk">
@@ -368,7 +372,8 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
     <p><b>Aansluiting.</b> Nova nask 3TL H3 §3.1–3.2 (3.1.1–3.1.4 krachten herkennen en tekenen, zwaartepunt; 3.2.4 eigen krachtenschaal) en §3.3 (3.3.1–3.3.2 evenwicht). 4TL H10 §10.1 (10.1.1 effecten, 10.1.3 vector op schaal, 10.1.4 krachten benoemen, 10.1.6 magneten en lading aantrekken of afstoten). Voor basis en kader: vmbo-B H4 §4.1–4.2 (met verhoudingstabel).</p>
     <p><b>Leerpad.</b> Een ronde is 6 opgaven; 5 in één keer goed is beheerst. Na 2 (Met hulp) of 3 (Minder hulp) goede antwoorden op rij wordt de hulp minder, na een fout weer meer. De hulp gaat over de tip bij de opgave: Met hulp zichtbaar, Minder hulp achter een knop, Zelfstandig weg. De niveaus zelf bouwen de hulp ook af (getal bij de pijl → meten → zelf het punt → zelf de schaal). Doe voor en Toon uitwerking tellen als niet foutloos. Voortgang alleen in deze browser.</p>
     <p><b>Model.</b> Nakijkmarges: aangrijpingspunt 6 px (14 px als je het punt zelf kiest), richting 4°, lengte exact bij "Getal bij de pijl" en 1 mm bij meten. Normaalkracht midden op het contactvlak; opwaartse kracht in het drukkingspunt. Tekeningen zijn schematisch en eigen werk.</p>
-    <p><b>Links.</b> <code>#niveau0</code> tot en met <code>#niveau7</code> starten direct een ronde van dat niveau (de oude links blijven werken); <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad.</p>
+    <p><b>Niveau vwo 3.</b> Kies rechtsboven <i>vwo 3</i>. Het leerpad krijgt dan een extra onderdeel <i>Zwaartepunt en evenwicht</i>, bij de paragrafen Soorten krachten en Resulterende kracht: het zwaartepunt van regelmatige figuren (ook een ring en een driehoek), het zwaartepunt bepalen door twee keer ophangen, stabiel, labiel en indifferent evenwicht, kantelen (valt de verticaal door Z binnen of buiten het steunvlak?) en wat een voorwerp stabieler maakt. De tekenopgaven rekenen ook op vwo 3 met g = 10 N/kg; in dit onderdeel wordt niet gerekend. De opgaven zijn eigen varianten, geen kopieën uit het boek. De keuze blijft bewaard in de browser.</p>
+    <p><b>Links.</b> <code>#niveau0</code> tot en met <code>#niveau7</code> starten direct een ronde van dat niveau (de oude links blijven werken); <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voor vwo 3: <code>?niveau=vwo3</code> opent het lab op dat niveau; <code>#niveau8</code> start direct een ronde Zwaartepunt en evenwicht.</p>
   </details>
   <nav class="vervolg" id="vervolg" aria-label="Andere onderdelen">
     <a href="index.html">← Krachtenoverzicht</a>
@@ -394,7 +399,7 @@ function r1(x){return Math.round(x*10)/10}
 function norm(a){return ((a%360)+360)%360}
 function hoekverschil(a,b){return Math.abs(((a-b)%360+540)%360-180)}
 
-var NIVEAUS={0:{getal:false,geo:false,punt:true,herken:true},7:{getal:false,geo:true,punt:true,schaal:true},1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true},6:{getal:false,geo:true,punt:true,som:true}};
+var NIVEAUS={0:{getal:false,geo:false,punt:true,herken:true},8:{getal:false,geo:false,punt:true,herken:true},7:{getal:false,geo:true,punt:true,schaal:true},1:{getal:true,geo:false,punt:true},2:{getal:false,geo:true,punt:true},3:{getal:true,geo:false,punt:false},4:{getal:false,geo:true,punt:false},5:{getal:false,geo:true,punt:true,meet:true},6:{getal:false,geo:true,punt:true,som:true}};
 
 /* ---------- tekeningen ---------- */
 function sKrachtmeter(){
@@ -639,6 +644,89 @@ function maakPool(){
     vragen:[{vraag:'Trekken ze elkaar aan of stoten ze elkaar af?',opties:['ze trekken elkaar aan','ze stoten elkaar af'],goed:gelijk?1:0,uitleg:uitleg},
             {vraag:'Welke kracht werkt hier?',opties:o,goed:o.indexOf(soort),uitleg:KRACHTUITLEG[soort]}]};
 }
+
+/* ---------- vwo 3: zwaartepunt en evenwicht (eigen opgaven, alleen kiezen; geen rekenwerk) ---------- */
+var LETTERS=['A','B','C','D'];
+function zpPunt(x,y,l){return '<circle class="f-ink" cx="'+r1(x)+'" cy="'+r1(y)+'" r="5"/><text class="scenetekst" x="'+r1(x+9)+'" y="'+r1(y-7)+'">'+l+'</text>'}
+function stip(a,b){return '<path class="lijn" style="stroke-dasharray:8 6" d="M'+r1(a.x)+' '+r1(a.y)+'L'+r1(b.x)+' '+r1(b.y)+'"/>'}
+function veelhoekZp(V){var A=0,cx=0,cy=0;for(var i=0;i<V.length;i++){var a=V[i],b=V[(i+1)%V.length],k=a.x*b.y-b.x*a.y;A+=k;cx+=(a.x+b.x)*k;cy+=(a.y+b.y)*k}A/=2;return{x:cx/(6*A),y:cy/(6*A)}}
+function verspreid(goed,kand){var gekozen=[goed];kand.forEach(function(q){if(gekozen.length<4&&gekozen.every(function(g){return Math.hypot(g.x-q.x,g.y-q.y)>=42})&&q.x>330&&q.x<870&&q.y>110&&q.y<560)gekozen.push(q)});return gekozen.length===4?gekozen:null}
+function puntVraag(goed,kand,vraag,uitleg){
+  var g=verspreid(goed,kand);if(!g)return null;
+  var orde=[0,1,2,3].sort(function(){return Math.random()-0.5}),svg='',goedL;
+  orde.forEach(function(k,i){svg+=zpPunt(g[k].x,g[k].y,LETTERS[i]);if(k===0)goedL=i});
+  return{svg:svg,vraag:{vraag:vraag,opties:LETTERS.map(function(l){return 'punt '+l}),goed:goedL,uitleg:uitleg},goedPunt:g[0]};
+}
+function evTaak(o){return Object.assign({herken:'vwo',vwo:true,punt:null,hoek:0,mm:0,label:'',pijlen:''},o)}
+function maakOphangen(){
+  for(var poging=0;poging<50;poging++){
+    var n=6,V=[],c={x:600,y:350},a0=Math.random()*60;
+    for(var i=0;i<n;i++){var a=rad(a0+i*60+(Math.random()*24-12)),r=110+Math.random()*80;V.push({x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)*0.85})}
+    var Z=veelhoekZp(V),i1=Math.floor(Math.random()*n),i2=(i1+2+Math.floor(Math.random()*2))%n,P1=V[i1],P2=V[i2];
+    var h1=Math.atan2(Z.y-P1.y,Z.x-P1.x),h2=Math.atan2(Z.y-P2.y,Z.x-P2.x),d=Math.abs(((h1-h2)*180/Math.PI%180+180)%180);if(d<35||d>145)continue;
+    function verder(P,f){return{x:Z.x+(Z.x-P.x)*f,y:Z.y+(Z.y-P.y)*f}}
+    var kand=[{x:(P1.x+Z.x)/2,y:(P1.y+Z.y)/2},{x:(P2.x+Z.x)/2,y:(P2.y+Z.y)/2},verder(P1,0.6),verder(P2,0.6),{x:(V[0].x+V[3].x)/2+30,y:(V[0].y+V[3].y)/2-25},{x:c.x+40,y:c.y+45},{x:c.x-45,y:c.y-40}];
+    var pv=puntVraag(Z,kand,'Waar ligt het zwaartepunt van het karton?','Het zwaartepunt hangt altijd recht onder het ophangpunt, dus op elke lijn van het schietlood. Het zwaartepunt is het snijpunt van de twee lijnen.');if(!pv)continue;
+    var sc='<path class="f-karton rand" d="M'+V.map(function(q){return r1(q.x)+' '+r1(q.y)}).join('L')+'Z"/>'+stip(P1,verder(P1,0.9))+stip(P2,verder(P2,0.9))+
+      '<circle class="f-rood rand" cx="'+r1(P1.x)+'" cy="'+r1(P1.y)+'" r="7"/><text class="scenetekst" x="'+r1(P1.x+(P1.x<c.x?-26:12))+'" y="'+r1(P1.y+5)+'">1</text>'+
+      '<circle class="f-rood rand" cx="'+r1(P2.x)+'" cy="'+r1(P2.y)+'" r="7"/><text class="scenetekst" x="'+r1(P2.x+(P2.x<c.x?-26:12))+'" y="'+r1(P2.y+5)+'">2</text>'+pv.svg;
+    return evTaak({scene:sc,tekst:'Je hangt een plat stuk karton op aan punaise 1 en laat het stilhangen. Je trekt een lijn langs het schietlood. Daarna doe je hetzelfde met punaise 2. De twee stippellijnen zijn die lijnen.',
+      vragen:[pv.vraag],tip:'Het zwaartepunt ligt op beide lijnen.',stap0:'Elke stippellijn gaat door het zwaartepunt. Zoek het punt dat op allebei de lijnen ligt.',mark:{x:Z.x,y:Z.y,r:22}});
+  }
+  return maakRegelmatig();
+}
+function maakRegelmatig(){
+  var soort=kies(['rechthoek','cirkel','ring','driehoek']),c={x:600,y:340},sc,Z,kand,uitleg;
+  if(soort==='rechthoek'){var w=kies([240,280,320]),h=kies([120,150,180]);sc='<rect class="f-hout rand" x="'+(c.x-w/2)+'" y="'+(c.y-h/2)+'" width="'+w+'" height="'+h+'"/>';Z=c;
+    kand=[{x:c.x,y:c.y+h/2-14},{x:c.x-w/2+24,y:c.y-h/2+24},{x:c.x+w/4,y:c.y},{x:c.x,y:c.y-h/2-30}];uitleg='Bij een rechthoek ligt het zwaartepunt in het midden: op het snijpunt van de diagonalen.'}
+  else if(soort==='cirkel'){var r=kies([100,120,140]);sc='<circle class="f-staal rand" cx="'+c.x+'" cy="'+c.y+'" r="'+r+'"/>';Z=c;
+    kand=[{x:c.x,y:c.y+r-12},{x:c.x+r*0.55,y:c.y-r*0.4},{x:c.x-r*0.5,y:c.y+r*0.2},{x:c.x+r+28,y:c.y}];uitleg='Bij een schijf ligt het zwaartepunt in het middelpunt.'}
+  else if(soort==='ring'){var R2=kies([120,140]),r2=R2-kies([35,45]);sc='<path class="f-staal rand" fill-rule="evenodd" d="M'+(c.x-R2)+' '+c.y+'a'+R2+' '+R2+' 0 1 0 '+(2*R2)+' 0a'+R2+' '+R2+' 0 1 0 '+(-2*R2)+' 0ZM'+(c.x-r2)+' '+c.y+'a'+r2+' '+r2+' 0 1 0 '+(2*r2)+' 0a'+r2+' '+r2+' 0 1 0 '+(-2*r2)+' 0Z"/>';Z=c;
+    var m=(R2+r2)/2;kand=[{x:c.x,y:c.y+m},{x:c.x,y:c.y-m},{x:c.x+m*0.71,y:c.y+m*0.71},{x:c.x-m,y:c.y}];uitleg='De ring is symmetrisch. Het zwaartepunt ligt in het midden, in het gat. Daar zit geen materiaal, toch is dat het zwaartepunt.'}
+  else{var b=kies([260,300]),hh=kies([210,240]),y0=c.y+hh/2,A={x:c.x-b/2,y:y0},B={x:c.x+b/2,y:y0},C={x:c.x,y:y0-hh};sc='<path class="f-hout rand" d="M'+A.x+' '+A.y+'L'+B.x+' '+B.y+'L'+C.x+' '+C.y+'Z"/>';Z={x:c.x,y:y0-hh/3};
+    kand=[{x:c.x,y:y0-hh/2-20},{x:c.x,y:y0-8},{x:c.x-b/4+10,y:y0-hh/6},{x:c.x,y:y0-hh*0.75}];uitleg='Bij een driehoek ligt het zwaartepunt op het snijpunt van de zwaartelijnen. Dat is op een derde van de hoogte, gemeten vanaf de basis.'}
+  var pv=puntVraag(Z,kand,'Waar ligt het zwaartepunt?',uitleg);
+  var naam={rechthoek:'een rechthoekige plank',cirkel:'een ronde schijf',ring:'een metalen ring',driehoek:'een driehoekige plank (gelijkbenig)'}[soort];
+  return evTaak({scene:sc+pv.svg,tekst:'Je ziet '+naam+'. Het materiaal is overal even dik en even zwaar (homogeen).',vragen:[pv.vraag],tip:'Bij een homogeen, symmetrisch voorwerp ligt het zwaartepunt op de symmetrieas. Bij meer assen: op het snijpunt.',stap0:uitleg,mark:{x:Z.x,y:Z.y,r:22}});
+}
+var EV_OPTIES=['stabiel evenwicht','labiel evenwicht','indifferent evenwicht'];
+function maakSoort(){
+  var v=kies(['kom','bol','vlak','kegelpunt','kegelvoet','kegelzij','hang']),g=460,sc='<path class="lijn" d="M330 '+g+'H870"/>',goed,tekst,uitleg;
+  if(v==='kom'){sc+='<path class="f-licht rand" d="M470 '+(g-140)+'A130 130 0 0 0 730 '+(g-140)+'Z"/><circle class="f-rood rand" cx="600" cy="'+(g-32)+'" r="20"/>';goed=0;tekst='Een knikker ligt onder in een kom.';uitleg='Duw je de knikker een beetje opzij, dan rolt hij terug naar het laagste punt. Het zwaartepunt gaat bij een duwtje omhoog: stabiel evenwicht.'}
+  else if(v==='bol'){sc+='<path class="f-licht rand" d="M470 '+g+'A130 130 0 0 1 730 '+g+'Z"/><circle class="f-rood rand" cx="600" cy="'+(g-150)+'" r="20"/>';goed=1;tekst='Een knikker ligt precies boven op een omgekeerde kom.';uitleg='Na een klein duwtje rolt de knikker weg en komt niet terug. Het zwaartepunt gaat bij een duwtje omlaag: labiel evenwicht.'}
+  else if(v==='vlak'){sc+='<circle class="f-rood rand" cx="600" cy="'+(g-20)+'" r="20"/>';goed=2;tekst='Een knikker ligt op een vlakke, horizontale tafel.';uitleg='Na een duwtje blijft de knikker op elke nieuwe plek liggen. Het zwaartepunt blijft even hoog: indifferent evenwicht.'}
+  else if(v==='kegelpunt'){sc+='<path class="f-hout rand" d="M600 '+g+'L530 '+(g-180)+'H670Z"/>';goed=1;tekst='Een kegel staat precies op zijn punt.';uitleg='Bij het kleinste duwtje valt de kegel om. Het zwaartepunt gaat dan omlaag: labiel evenwicht.'}
+  else if(v==='kegelvoet'){sc+='<path class="f-hout rand" d="M530 '+g+'L600 '+(g-180)+'L670 '+g+'Z"/>';goed=0;tekst='Een kegel staat op zijn grondvlak.';uitleg='Kantel je de kegel een beetje, dan valt hij terug. Het zwaartepunt gaat bij kantelen omhoog: stabiel evenwicht.'}
+  else if(v==='kegelzij'){sc+='<path class="f-hout rand" d="M500 '+g+'L700 '+(g-34)+'L700 '+(g+0)+'Z"/><ellipse class="f-hout rand" cx="700" cy="'+(g-17)+'" rx="10" ry="17"/>';goed=2;tekst='Een kegel ligt op zijn zijkant (de mantel).';uitleg='Rol je de kegel een stukje, dan blijft hij in de nieuwe stand liggen. Het zwaartepunt blijft even hoog: indifferent evenwicht.'}
+  else{sc='<path class="lijn" d="M600 130V150"/><rect class="f-hout rand" x="585" y="140" width="30" height="240" rx="4"/><circle class="f-canvas rand" cx="600" cy="160" r="6"/><path class="f-staal rand" d="M560 130H640V120H560Z"/>';goed=0;tekst='Een lat hangt aan een spijker door een gaatje vlak bij de bovenkant.';uitleg='Het ophangpunt ligt boven het zwaartepunt. Duw je de lat opzij, dan zwaait hij terug: stabiel evenwicht.'}
+  return evTaak({scene:sc,tekst:tekst,vragen:[{vraag:'Welk soort evenwicht is dit?',opties:EV_OPTIES.slice(),goed:goed,uitleg:uitleg}],
+    tip:'Denk aan een klein duwtje. Komt het voorwerp terug (stabiel), valt het weg (labiel) of blijft het in de nieuwe stand (indifferent)?',stap0:'Stel je een klein duwtje voor. Wat gebeurt er met het zwaartepunt: gaat het omhoog, omlaag of blijft het even hoog?'});
+}
+function maakKantel(){
+  var w=90,h=200,K={x:650,y:470},th=kies([10,14,18,32,36,40]),s=Math.sin(rad(th)),co=Math.cos(rad(th));
+  function rot(x,y){return{x:K.x+x*co-y*s,y:K.y+x*s+y*co}}
+  var hoeken=[rot(-w,0),rot(0,0),rot(0,-h),rot(-w,-h)],Z=rot(-w/2,-h/2),om=Z.x>K.x;
+  var sc='<path class="lijn" d="M330 470H870"/><path class="f-hout rand" d="M'+hoeken.map(function(q){return r1(q.x)+' '+r1(q.y)}).join('L')+'Z"/>'+stip(Z,{x:Z.x,y:470})+zpPunt(Z.x,Z.y,'Z')+
+    '<circle class="f-ink" cx="'+K.x+'" cy="'+K.y+'" r="5"/><text class="scenetekst" x="'+(K.x+10)+'" y="'+(K.y+22)+'">K</text>';
+  return evTaak({scene:sc,tekst:'Een smalle kast wordt gekanteld om de onderhoek K. Z is het zwaartepunt. De stippellijn loopt recht naar beneden vanuit Z.',
+    vragen:[{vraag:'Je laat de kast los. Wat gebeurt er?',opties:['de kast valt terug op zijn grondvlak','de kast valt om'],goed:om?1:0,uitleg:om?'De verticale lijn door Z valt rechts van K, buiten het steunvlak. De zwaartekracht laat de kast verder draaien: hij valt om.':'De verticale lijn door Z valt links van K, boven het grondvlak van de kast. De zwaartekracht draait de kast terug.'}],
+    tip:'Kijk waar de stippellijn onder Z de grond raakt: links of rechts van het kantelpunt K?',stap0:'Volg de stippellijn vanuit Z naar beneden en vergelijk met de plaats van K.',mark:{x:Z.x,y:470,r:18}});
+}
+function maakStabieler(){
+  var v=kies(['breed','laag']),g=470,links=Math.random()<0.5,sc='<path class="lijn" d="M330 '+g+'H870"/>',xs=links?[470,730]:[730,470],goedIdx=links?0:1,uitleg;
+  function doos(x,bw,bh,zf,zwaar){var t='<rect class="f-hout rand" x="'+(x-bw/2)+'" y="'+(g-bh)+'" width="'+bw+'" height="'+bh+'"/>';
+    if(zwaar)t+='<rect class="f-staal rand" x="'+(x-bw/2)+'" y="'+(zf<0.5?g-bh*0.35:g-bh)+'" width="'+bw+'" height="'+(bh*0.35)+'"/>';return t+zpPunt(x,g-bh*zf,'Z')}
+  if(v==='breed'){sc+=doos(xs[0],170,100,0.5,false)+doos(xs[1],70,200,0.5,false);uitleg='Voorwerp met het brede steunvlak en het lage zwaartepunt is het stabielst. Je moet het verder kantelen voordat de verticale lijn door Z buiten het steunvlak valt.'}
+  else{sc+=doos(xs[0],90,210,0.3,true)+doos(xs[1],90,210,0.7,true);uitleg='Beide hebben hetzelfde steunvlak. Het voorwerp met het zware deel onderin heeft een lager zwaartepunt en is daardoor stabieler.'}
+  sc+='<text class="scenetekst" x="'+(470-6)+'" y="'+(g+30)+'">A</text><text class="scenetekst" x="'+(730-6)+'" y="'+(g+30)+'">B</text>';
+  return evTaak({scene:sc,tekst:v==='breed'?'Twee blokken van hetzelfde materiaal staan op de grond. Z is steeds het zwaartepunt.':'Twee even grote kasten staan op de grond. In elke kast staat iets zwaars (grijs). Z is steeds het zwaartepunt.',
+    vragen:[{vraag:'Welk voorwerp is het stabielst?',opties:['A','B','ze zijn even stabiel'],goed:goedIdx,uitleg:uitleg}],
+    tip:'Een voorwerp is stabieler als het steunvlak breder is en het zwaartepunt lager ligt.',stap0:'Vergelijk de breedte van het steunvlak en de hoogte van Z.'});
+}
+function maakEvenwicht(){
+  var s;do{s=kies(['ophang','ophang','regel','soort','soort','kantel','stabiel'])}while(s===HERKEN.vorigeVwo&&Math.random()<0.6);HERKEN.vorigeVwo=s;
+  return s==='ophang'?maakOphangen():s==='regel'?maakRegelmatig():s==='soort'?maakSoort():s==='kantel'?maakKantel():maakStabieler();
+}
 function maakHerken(){
   var soort,t;
   do{soort=kies(['kracht','kracht','evenwicht','effect','effect','pool'])}while(soort===HERKEN.vorige&&Math.random()<0.6);HERKEN.vorige=soort;
@@ -665,7 +753,7 @@ function toonHerken(){
   $('pijl').setAttribute('hidden','');$('tray').style.display='none';$('traytekst').textContent='';
   $('oplossing').innerHTML='';$('herkenPijlen').innerHTML=t.pijlen;
   $('opdracht').textContent=t.vragen.length>1?'Beantwoord de vragen hieronder.':t.vragen[0].vraag;
-  $('gegevens').innerHTML='';$('tip').textContent=t.herken==='pool'?'Kijk welke polen of ladingen naar elkaar toe wijzen. Zijn ze gelijk of verschillend?':t.herken==='effect'?'Een kracht kun je niet zien. Je ziet wel wat hij doet.':'Kijk waar de pijl begint en welke kant hij op wijst.';
+  $('gegevens').innerHTML='';$('tip').textContent=t.tip?t.tip:t.herken==='pool'?'Kijk welke polen of ladingen naar elkaar toe wijzen. Zijn ze gelijk of verschillend?':t.herken==='effect'?'Een kracht kun je niet zien. Je ziet wel wat hij doet.':'Kijk waar de pijl begint en welke kant hij op wijst.';
   $('bediening').textContent='Bekijk de tekening en kies bij elke vraag één antwoord.';
   $('keuzes').innerHTML=t.vragen.map(function(v,j){return '<fieldset class="keuzegroep"><legend>'+(t.vragen.length>1?(j+1)+'. ':'')+v.vraag+'</legend><div class="keuzeknoppen">'+v.opties.map(function(o,i){return '<button type="button" class="knop stil" data-v="'+j+'" data-i="'+i+'" aria-pressed="false">'+o.charAt(0).toUpperCase()+o.slice(1)+'</button>'}).join('')+'</div></fieldset>'}).join('');
   $('keuzes').hidden=false;
@@ -679,7 +767,7 @@ function controleerHerken(){
   S.pogingen++;
   var ok=t.vragen.map(function(v,j){return S.keuzes[j]===v.goed}),c=chips(ok.map(function(x,j){return [t.vragen.length>1?'Vraag '+(j+1):'Antwoord',x]}));
   if(ok.every(Boolean)){if(S.pogingen===1)S.goed++;S.gemaakt++;fb.innerHTML=c+'<p class="melding goed">'+(S.pogingen===1?'✓ Goed, in één keer!':'✓ Goed!')+'</p>'+uitlegHerken();sluitAf();return}
-  var tip=t.herken==='pool'?'Gelijke polen of gelijke ladingen stoten elkaar af. Verschillende trekken elkaar aan.':t.herken==='effect'?'Vergelijk het begin en het eind. Gaat het voorwerp sneller of langzamer, een andere kant op, of krijgt het een andere vorm?':
+  var tip=t.tip?t.tip:t.herken==='pool'?'Gelijke polen of gelijke ladingen stoten elkaar af. Verschillende trekken elkaar aan.':t.herken==='effect'?'Vergelijk het begin en het eind. Gaat het voorwerp sneller of langzamer, een andere kant op, of krijgt het een andere vorm?':
     t.herken==='evenwicht'?'Wat raakt het voorwerp aan: een veer, een touw, een ondergrond, water of lucht? Daar komt de andere kracht vandaan.':'Waar begint de pijl en welke kant wijst hij op? Wat raakt het voorwerp daar aan?';
   fb.innerHTML=c+'<p class="melding"><b>✗ Nog niet goed.</b></p><p class="melding">'+tip+'</p>';$('toon').hidden=false;
 }
@@ -687,6 +775,7 @@ function toonUitwerkingHerken(){var t=S.taak;t.vragen.forEach(function(v,j){kies
 function stappenHerken(){var t=S.taak,st=[];
   if(t.herken==='effect')st.push({tekst:'Vergelijk het begin en het eind. '+t.vragen[0].uitleg,doe:doe(function(){kiesHerken(0,t.vragen[0].goed)})});
   else if(t.herken==='pool')st.push({tekst:'Kijk welke polen of ladingen naar elkaar toe wijzen.',doe:function(k){markeer(600,322,40);k()}});
+  else if(t.stap0)st.push({tekst:t.stap0,doe:function(k){if(t.mark)markeer(t.mark.x,t.mark.y,t.mark.r);k()}});
   else st.push({tekst:t.herken==='evenwicht'?'De blauwe pijl is de zwaartekracht. Er moet nog een kracht zijn die omhoog wijst, anders zou het voorwerp vallen.':'Kijk waar de pijl begint en welke kant hij op wijst.',doe:function(k){if(t.punt)markeer(t.punt.x,t.punt.y,16);k()}});
   t.vragen.forEach(function(v,j){if(t.herken==='effect'&&j===0)return;st.push({tekst:v.opties[v.goed].charAt(0).toUpperCase()+v.opties[v.goed].slice(1)+'. '+v.uitleg,doe:doe(function(){kiesHerken(j,v.goed)})})});
   return st}
@@ -937,6 +1026,7 @@ function score(){$('score').textContent='Goed: '+S.goed+' van '+S.gemaakt}
 function nieuweOpgave(){
   if(S.niveau===6){S.taak=maakSom();toonOpgave();return;}
   if(S.niveau===0){S.taak=maakHerken();toonOpgave();return;}
+  if(S.niveau===8){S.taak=maakEvenwicht();toonOpgave();return;}
   if(S.pos>=S.volgorde.length){S.volgorde=schud();S.pos=0}
   S.taak=maak(S.volgorde[S.pos]);toonOpgave();
 }
@@ -1253,15 +1343,15 @@ $('afspelen').addEventListener('click',speelPauze);$('speelknop').addEventListen
 $('ander').addEventListener('click',function(){S.taak=maakVoorbeeld(false);toonOpgave()});
 $('geoknop').addEventListener('click',function(){S.geoAan=!S.geoAan;zetGeo();if(P.y<TOP+64)parkeer();else{grens();tekenPijl()}});
 ['inLengte','inKracht','inSchaal'].forEach(function(id){$(id).addEventListener('keydown',function(e){if(e.key==='Enter')controleer()})});
-$('opnieuw').addEventListener('click',function(){if(S.taak&&S.taak.herken&&!S.klaar){toonOpgave();return}if(S.klaar){S.taak=S.niveau===6?maakSom():(S.niveau===0?maakHerken():maak(S.volgorde[S.pos]));toonOpgave()}else{if(somUI)somUI.reset();parkeer();$('feedback').innerHTML=''}});
-$('volgende').addEventListener('click',function(){if(S.niveau!==6&&S.niveau!==0)S.pos++;S.nr++;nieuweOpgave()});
+$('opnieuw').addEventListener('click',function(){if(S.taak&&S.taak.herken&&!S.klaar){toonOpgave();return}if(S.klaar){S.taak=S.niveau===6?maakSom():(S.niveau===0?maakHerken():(S.niveau===8?maakEvenwicht():maak(S.volgorde[S.pos])));toonOpgave()}else{if(somUI)somUI.reset();parkeer();$('feedback').innerHTML=''}});
+$('volgende').addEventListener('click',function(){if(S.niveau!==6&&S.niveau!==0&&S.niveau!==8)S.pos++;S.nr++;nieuweOpgave()});
 function kiesNiveau(n,metHash){
   afbreken();
   S.niveau=n;
   [].forEach.call(document.querySelectorAll('.niveau'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===n))});
   if(metHash){try{history.replaceState(null,'','#niveau'+n)}catch(e){}}
   if(S.taak&&S.modus==='oefenen'){
-    if(n===0||S.taak.herken){if(n===0&&S.taak.herken)toonOpgave();else nieuweOpgave()}
+    if(n===0||n===8||S.taak.herken){if(n===0&&S.taak.herken&&!S.taak.vwo||n===8&&S.taak.vwo)toonOpgave();else nieuweOpgave()}
     else if(n===6&&!S.taak.som){S.basisTaak=S.taak;nieuweOpgave()}
     else if(n!==6&&S.taak.som){if(S.basisTaak){S.taak=S.basisTaak;toonOpgave()}else nieuweOpgave()}
     else toonOpgave();
@@ -1284,6 +1374,7 @@ var LEVELS=[
  {n:5,title:'Pijl meten',desc:'Meet een pijl en bereken de kracht.',ex:'kracht = lengte × schaal'},
  {n:6,title:'Krachten optellen',desc:'Op één lijn en met een parallellogram.',ex:'de resultante tekenen'}
 ];
+var LEVELS_TL=LEVELS.slice(),LEVEL_VWO={n:8,title:'Zwaartepunt en evenwicht',desc:'Vwo 3: zwaartepunt bepalen, stabiel en labiel evenwicht.',ex:'ophangen: Z ligt op het snijpunt'};
 function levelVan(n){return LEVELS.filter(function(l){return l.n===n})[0]}
 function nummer(n){return LEVELS.indexOf(levelVan(n))+1}
 var ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
@@ -1369,12 +1460,28 @@ $('volgende').addEventListener('click',function(e){
   if(!R.af)return;
   R.i++;
   if(R.i>=ROUND_LEN){R.klaar=true;var p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);zetHash('');oefStaat();window.scrollTo({top:0});return}
-  if(S.niveau!==6&&S.niveau!==0)S.pos++;S.nr++;_nieuw();
+  if(S.niveau!==6&&S.niveau!==0&&S.niveau!==8)S.pos++;S.nr++;_nieuw();
 },true);
 $('controleer').removeEventListener('click',_controleer);$('controleer').addEventListener('click',function(){controleer()});
+function zetNiv(n,opslaan){
+  S.vwo=n==='vwo';document.body.classList.toggle('niv-vwo',S.vwo);
+  [].forEach.call(document.querySelectorAll('#niv button'),function(b){b.setAttribute('aria-pressed',String(b.dataset.n===n))});
+  var i=LEVELS_TL.indexOf(LEVELS_TL.filter(function(l){return l.n===3})[0])+1;
+  LEVELS=S.vwo?LEVELS_TL.slice(0,i).concat([LEVEL_VWO],LEVELS_TL.slice(i)):LEVELS_TL.slice();
+  var ll=document.querySelector('.leren-link');if(ll)ll.href='../../leren/index.html?lab=krachten-tekenen'+(S.vwo?'-vwo3':'');
+  if(opslaan)bewaar('niveau',n);
+}
+[].forEach.call(document.querySelectorAll('#niv button'),function(b){b.addEventListener('click',function(){
+  if((b.dataset.n==='vwo')===!!S.vwo)return;
+  zetNiv(b.dataset.n,true);R=null;zetHash('');
+  if(!S.vwo&&S.niveau===8)kiesNiveau(0,false);
+  if(S.modus==='oefenen')oefStaat();
+})});
 
 somUI=Optellen.mount({task:function(){return S.taak},mode:function(){return S.modus},locked:function(){return S.klaar||!!S.demo||S.modus==='vrij'},sync:tekenPijl,stopDrag:afbreken,check:controleer,newTask:function(){GEN++;S.demo=null;S.somNr=0;S.taak=maakSom();toonOpgave()}});
-var h=location.hash||'',m=/^#niveau([0-7])$/.exec(h);
+var h=location.hash||'',m=/^#niveau([0-8])$/.exec(h),qn='';
+try{qn=(new URLSearchParams(location.search).get('niveau')||'').toLowerCase()}catch(e){}
+zetNiv(m&&m[1]==='8'||/^vwo/.test(qn)?'vwo':(qn==='tl'||qn==='vmbo'?'tl':lees('niveau','tl')),false);
 kiesNiveau(m?+m[1]:0,false);
 zetModus(h==='#vrij'?'vrij':(h==='#uitleg'?'uitleg':'oefenen'),false);
 if(m)startRonde(+m[1],false);
