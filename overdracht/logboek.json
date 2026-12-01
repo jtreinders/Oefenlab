@@ -1127,5 +1127,25 @@
       "onderdelen.js",
       "img/additie.jpg"
     ]
+  },
+  {
+    "id": "stoom-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Stoom en warmte: alle onderdelen in beeld",
+    "omschrijving": "De stoommachine heeft nu een veiligheidsklep en een manometer, en alle onderdelen hebben een naam. In de Stirlingmotor blijft de hoeveelheid gas gelijk. De centrale heeft een oververhitter, transformator en koeltoren. De uitleg gaat nu ook over druk en kookpunt, de vier fasen en het dode punt.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      911
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/kern.js"
+    ]
   }
 ]
