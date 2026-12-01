@@ -1103,5 +1103,29 @@
       "techniek/hydraulieklab/index.html",
       "techniek/hydraulieklab/kern.js"
     ]
+  },
+  {
+    "id": "additie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over additie aan alkenen: HBr, water, broom, waterstof en BH₃. Je ziet het mechanisme als animatie: kromme pijlen, elektronenparen en bindingen die breken en vormen. Met uitleg en een leerpad over Markovnikov, syn en anti.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/additie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      908
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/index.html",
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/additie/animatie.js",
+      "hoger-onderwijs/additie/oefen.js",
+      "onderdelen.js",
+      "img/additie.jpg"
+    ]
   }
 ]
