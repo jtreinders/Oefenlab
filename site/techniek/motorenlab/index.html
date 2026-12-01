@@ -48,6 +48,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=motorenlab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -657,6 +658,8 @@ function renderResultaat(){
 /* ---------- start ---------- */
 $('#chipDiag').textContent=A.motor.takt===4?'Kleppen':'Poorten';
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
+// Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
+{const t=new URLSearchParams(location.search).get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

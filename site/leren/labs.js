@@ -127,6 +127,10 @@ window.LEREN_LABS = [
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
     banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
 
+  /* ---------- techniek ---------- */
+  { id: 'motorenlab', titel: 'Verbrandingsmotoren', vak: 'techniek', bestand: '../techniek/motorenlab/index.html', oefen: 'tab',
+    banken: [{ bank: 'motoren', ld: ['beweging', 'onderdelen', 'slagen', 'kleppen', 'diesel', 'tweetakt', 'rekenen', 'storingen'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
