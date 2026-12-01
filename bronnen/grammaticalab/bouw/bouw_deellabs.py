@@ -48,6 +48,8 @@ def maak(basis, lab):
     start = t.index('<meta name="description" content="')
     einde = t.index('">', start)
     t = t[:start] + f'<meta name="description" content="{beschrijving}' + t[einde:]
+    # Zo leer je dit hoort bij Grammatica: alles; de kleine labs hebben geen eigen planning (besluit JT 01-12-2026).
+    t = vervang(t, '    <a class="leren-link" href="../../leren/index.html?lab=grammaticalab">Zo leer je dit</a>\n', '')
     t = vervang(t, '<body data-vak="nederlands">', f'<body data-vak="nederlands" data-onderwerp="{oid}">')
     t = vervang(t, '<h1 class="logo">Grammatica: alles <small>woordsoorten en zinsdelen</small></h1>',
                 f'<h1 class="logo">{titel} <small>Grammatica · {soort}</small></h1>')
