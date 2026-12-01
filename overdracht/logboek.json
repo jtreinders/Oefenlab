@@ -1083,5 +1083,25 @@
       "wiskunde/rekenlab/browser/opgaven4y/b/rk-b-011.js",
       "wiskunde/rekenlab/browser/app.js"
     ]
+  },
+  {
+    "id": "hydrauliek-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Hydrauliek: krik en hefplatform verbeterd",
+    "omschrijving": "In de krik zit de pomphendel nu vast aan de zuiger en staat de last op een plunjer. Je ziet een zuigklep en een persklep. Alle onderdelen hebben een naam met een lijntje, en de uitleg over kleppen, pompen en symbolen is uitgebreid.",
+    "vak": "techniek",
+    "lab": "techniek/hydraulieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      909
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/kern.js"
+    ]
   }
 ]
