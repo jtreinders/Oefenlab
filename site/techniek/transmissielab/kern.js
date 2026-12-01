@@ -66,6 +66,10 @@ export const ONDERDELEN = {
     tandwielen: {naam: 'tandwielpaar', wat: 'Elk paar geeft een andere overbrengingsverhouding.'},
     mof: {naam: 'schakelmof', wat: 'Zet één tandwiel vast op de as. Zo kies je de versnelling.'},
     koppeling: {naam: 'koppeling', wat: 'Maakt de verbinding met de motor even los, zodat je kunt schakelen.'},
+    achteruit: {naam: 'achteruitversnelling', wat: 'Tandwielpaar voor achteruit, met een extra tandwiel ertussen.'},
+    tussenwiel: {naam: 'tussenwiel', wat: 'Keert de draairichting van de uitgaande as om.'},
+    eind: {naam: 'eindoverbrenging', wat: 'Vast tandwielpaar na de bak. Vertraagt nog eens, hier 4 keer.'},
+    wiel: {naam: 'wiel', wat: 'Draait veel langzamer dan de motor: deel door de versnelling én door de eindoverbrenging.'},
   },
   diff: {
     pignon: {naam: 'pignon', wat: 'Klein tandwiel op de aandrijfas. Drijft het kroonwiel aan.'},
