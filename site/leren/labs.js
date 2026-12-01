@@ -8,7 +8,7 @@
    Per lab:
      id        korte naam, komt in de link: leren/index.html?lab=stoffenlab
      titel     naam van het lab
-     vak       wiskunde | natuurkunde | scheikunde | biologie
+     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits
      bestand   het lab, gezien vanuit deze map
      oefen     (mag weg) hoe je in dat lab naar Oefenen gaat:
                'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
@@ -192,4 +192,8 @@ window.LEREN_LABS = [
 
   { id: 'enzymen', titel: 'Enzymen', vak: 'scheikunde', bestand: '../scheikunde/enzymen/index.html',
     banken: [{ bank: 'enzymen', ld: ['begrip', 'specifiek', 'activering', 'snelheid', 'omstandigheden', 'remmers'] }] },
+
+  /* ---------- talen ---------- */
+  { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
 ];
