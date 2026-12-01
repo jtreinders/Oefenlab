@@ -890,5 +890,25 @@
       "onderdelen.js",
       "img/hydraulieklab.jpg"
     ]
+  },
+  {
+    "id": "transmissielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Overbrengingen",
+    "omschrijving": "Bij Techniek kun je nu tandwielen, een versnellingsbak en een differentieel laten draaien. Je oefent met de overbrengingsverhouding, het toerental, het koppel, de draairichting en de snelheid van een auto.",
+    "vak": "techniek",
+    "lab": "techniek/transmissielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/transmissielab/index.html",
+      "techniek/transmissielab/kern.js",
+      "onderdelen.js",
+      "img/transmissielab.jpg"
+    ]
   }
 ]

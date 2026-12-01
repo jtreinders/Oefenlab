@@ -841,6 +841,15 @@ window.ONDERDELEN = [
     bestand: "techniek/hydraulieklab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Overbrengingen",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.",
+    plaatje: "img/transmissielab.jpg",
+    bestand: "techniek/transmissielab/"
+  },
+  {
     vak: "techniek", onderwerp: "installaties",
     titel: "Warmtepomp en koelkast",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
