@@ -1,0 +1,40 @@
+// Tests voor de kern van Hydrauliek. Draai: node --test bronnen/tests/hydraulieklab.test.mjs
+import test from 'node:test';import assert from 'node:assert/strict';
+const K=await import('../../site/techniek/hydraulieklab/kern.js');
+const bijna=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,`${a} ≠ ${b}`);
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/2**32;};}
+
+test('eenheden: 1 bar op 1 cm² is 10 N, snelheid en vermogen',()=>{
+  bijna(K.kracht(1,1),10);bijna(K.druk(1000,10),10);
+  bijna(K.opp(100),Math.PI/4*100,1e-12);
+  bijna(K.snelheid(60,10),1000/10/100);              // 60 L/min = 1000 cm³/s op 10 cm² = 100 cm/s
+  bijna(K.vermogen(100,60),1e7*1e-3,1e-9);             // 100 bar, 1 L/s = 10 kW
+  bijna(K.vermogen(200,30)/1000,200*30/600,1e-9);      // vuistregel kW = bar · L/min : 600
+});
+test('krik: Pascal, kracht maal weg blijft gelijk',()=>{
+  const k=K.krik(10,50,100,0);
+  bijna(k.factor,25,1e-12);bijna(k.F2,2500,1e-9);bijna(k.s2,2,1e-12);
+  bijna(100*K.KRIK.slag1,k.F2*k.s2,1e-9);
+  assert.equal(K.krik(10,50,100,200).tillen,true);assert.equal(K.krik(10,50,100,300).tillen,false);
+});
+test('hefplatform: drie standen, overdrukventiel en eindstand',()=>{
+  const o={D:63,Q:20,pmax:160,F:20};
+  const u=K.hef(o,'uit',0.5);assert.ok(u.beweegt&&u.v>0);bijna(u.p,K.druk(20000,K.opp(63)),1e-9);
+  const m=K.hef(o,'midden',0.5);assert.equal(m.beweegt,false);assert.equal(m.p,0);
+  const i=K.hef(o,'in',0.5);assert.ok(i.v<0);bijna(Math.abs(i.v)/u.v,K.opp(63)/(K.opp(63)-K.opp(31.5)),1e-9);
+  bijna(Math.abs(i.v)/u.v,4/3,1e-9);
+  const zwaar=K.hef({...o,F:60},'uit',0.5);assert.equal(zwaar.beweegt,false);assert.equal(zwaar.overdruk,true);assert.equal(zwaar.p,160);
+  assert.ok(60>K.maxLast(o)&&20<K.maxLast(o));
+  assert.equal(K.hef(o,'uit',1).overdruk,true,'eindstand: olie over het overdrukventiel');
+  assert.ok(K.slagTijd(o,'in')<K.slagTijd(o,'uit'));
+});
+test('3000 gemaakte vragen: geldig en het antwoord is te halen',()=>{
+  const r=rng(4);
+  for(let i=0;i<3000;i++){const n=1+(i%8),q=K.maakVraag(n,r);
+    assert.ok(q.vraag&&q.groot&&q.uitleg&&q.kort&&q.beeld&&K.INSTALLATIES.some(x=>x.id===q.beeld.inst));
+    for(const s of q.stappen){if(s.soort==='keuze'){assert.ok(s.goed>=0);assert.equal(new Set(s.opties).size,s.opties.length,`dubbel ${s.opties}`);}
+      else{assert.ok(Number.isFinite(s.antwoord)&&s.antwoord>0);const t=s.tol===0?String(s.antwoord):Number(s.antwoord.toPrecision(4)).toString().replace('.',',');
+        assert.ok(K.getalGoed(s,K.leesGetal(t)),`${q.tag} ${s.titel} ${s.antwoord} ${t}`);}}
+    if(q.beeld.markeer)assert.ok(K.ONDERDELEN[q.beeld.inst][q.beeld.markeer]);}
+});
+test('getallen lezen',()=>{assert.equal(K.leesGetal('1,67e-4'),1.67e-4);assert.equal(K.leesGetal('12,5'),12.5);assert.ok(Number.isNaN(K.leesGetal('x')));});
