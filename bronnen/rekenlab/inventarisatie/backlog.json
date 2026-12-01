@@ -1,19 +1,45 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "selection": [],
-  "selectionReason": "De acht kandidaten uit #707 zijn verwerkt. Het bewijs voor rk.m.001 blijft bij #584.",
+  "selectionReason": "Zie #892 voor inhoudelijke pakketten en #887 voor de ontbrekende vakuitleg.",
   "items": [
     {
+      "id": "rk.g.010",
+      "status": "wacht_op_uitleg",
+      "score": 74,
+      "prerequisiteDependents": 13,
+      "poVmboRelevance": "basis",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.001",
+        "rk.g.008"
+      ]
+    },
+    {
       "id": "rk.g.012",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 74,
       "prerequisiteDependents": 11,
       "poVmboRelevance": "po6",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Plaatswaardedelen en product; zelfstandig kiezen en verantwoorden van een strategie ontbreekt.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.003",
         "rk.g.010",
@@ -22,17 +48,63 @@
     },
     {
       "id": "rk.g.013",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 74,
       "prerequisiteDependents": 8,
       "poVmboRelevance": "basis",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Groepsgrootte en aantal groepen afzonderlijk, steeds met uitkomst én betekenis; geen bewijs voor vrije modelkeuze of delen met rest.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.g.014",
+      "status": "wacht_op_uitleg",
+      "score": 74,
+      "prerequisiteDependents": 12,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.013",
+        "rk.g.011"
+      ]
+    },
+    {
+      "id": "rk.g.024",
+      "status": "wacht_op_uitleg",
+      "score": 74,
+      "prerequisiteDependents": 13,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.013"
       ]
     },
     {
@@ -44,6 +116,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim.",
       "dependencies": [
@@ -61,6 +138,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -77,6 +159,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim.",
       "dependencies": [
@@ -93,6 +180,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Enkelvoudige a.context-uitkomst bewijst geen zelfgekozen meerstappenplan.",
       "dependencies": [
@@ -108,6 +200,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord.",
       "dependencies": [
@@ -126,6 +223,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Optellen/aftrekken beschikbaar met niet-negatieve uitkomsten; geen waargenomen eenheidsbegrip.",
       "dependencies": [
@@ -136,15 +238,41 @@
     },
     {
       "id": "rk.g.008",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 62,
       "prerequisiteDependents": 14,
       "poVmboRelevance": "po5",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Eindantwoord observeert geen gekozen optelstrategie.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.007"
+      ]
+    },
+    {
+      "id": "rk.g.009",
+      "status": "wacht_op_uitleg",
+      "score": 62,
+      "prerequisiteDependents": 11,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.003",
         "rk.g.007"
@@ -159,6 +287,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid.",
       "dependencies": [
@@ -175,6 +308,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Beide factorposities beschikbaar; geen strategie- of procedurebewijs.",
       "dependencies": [
@@ -191,6 +329,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Contexten rest/capaciteit beschikbaar; volledige variatie van restbetekenissen niet bewezen.",
       "dependencies": [
@@ -206,6 +349,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie.",
       "dependencies": [
@@ -223,6 +371,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
       "dependencies": [
@@ -238,6 +391,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Begrensde positieve breukbewerkingen; geen algemene getekende breukalgebra.",
       "dependencies": [
@@ -245,6 +403,27 @@
         "rk.g.031",
         "rk.g.023",
         "rk.g.027"
+      ]
+    },
+    {
+      "id": "rk.g.036",
+      "status": "wacht_op_uitleg",
+      "score": 62,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.024"
       ]
     },
     {
@@ -256,6 +435,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -272,6 +456,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Alleen lineaire formules; catalogus beschrijft ruimer gegeven formules.",
       "dependencies": [
@@ -279,6 +468,72 @@
         "rk.g.045",
         "rk.b.004",
         "rk.g.019"
+      ]
+    },
+    {
+      "id": "rk.g.003",
+      "status": "wacht_op_uitleg",
+      "score": 58,
+      "prerequisiteDependents": 7,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.002"
+      ]
+    },
+    {
+      "id": "rk.g.019",
+      "status": "wacht_op_uitleg",
+      "score": 58,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.012",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.020",
+      "status": "wacht_op_uitleg",
+      "score": 58,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.010",
+        "rk.g.013"
       ]
     },
     {
@@ -290,6 +545,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -306,6 +566,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Alleen lineaire grafiek; extrema bij niet-lineaire vormen ontbreken.",
       "dependencies": [
@@ -321,21 +586,52 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584.",
       "dependencies": []
     },
     {
+      "id": "rk.g.041",
+      "status": "wacht_op_uitleg",
+      "score": 50,
+      "prerequisiteDependents": 5,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.014"
+      ]
+    },
+    {
       "id": "rk.g.044",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 50,
       "prerequisiteDependents": 5,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.004",
         "rk.g.005"
@@ -350,6 +646,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -367,6 +668,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -383,6 +689,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Verschil/extremum beschikbaar; conclusiebereik vraagt aanvullende vormen.",
       "dependencies": [
@@ -399,6 +710,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Lineaire regelmatige tabellen; regelrechtvaardiging niet zelfstandig geobserveerd.",
       "dependencies": [
@@ -407,20 +723,104 @@
       ]
     },
     {
+      "id": "rk.v.003",
+      "status": "wacht_op_uitleg",
+      "score": 48,
+      "prerequisiteDependents": 6,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.002",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.001",
+      "status": "wacht_op_uitleg",
+      "score": 46,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "basis",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": []
+    },
+    {
+      "id": "rk.g.004",
+      "status": "wacht_op_uitleg",
+      "score": 46,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.003"
+      ]
+    },
+    {
       "id": "rk.g.045",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 46,
       "prerequisiteDependents": 4,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.044",
         "rk.g.008",
         "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.b.005",
+      "status": "wacht_op_uitleg",
+      "score": 44,
+      "prerequisiteDependents": 7,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.005"
       ]
     },
     {
@@ -432,6 +832,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit.",
       "dependencies": [
@@ -441,16 +846,45 @@
     },
     {
       "id": "rk.v.001",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 44,
       "prerequisiteDependents": 5,
       "poVmboRelevance": "po5",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.v.006",
+      "status": "wacht_op_uitleg",
+      "score": 44,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.014",
+        "rk.g.012",
+        "rk.g.011",
         "rk.g.024"
       ]
     },
@@ -463,6 +897,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -481,6 +920,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -490,45 +934,60 @@
     },
     {
       "id": "rk.g.002",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 42,
       "prerequisiteDependents": 3,
       "poVmboRelevance": "po5",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Getalnaam kiezen is geen vrije spellingproductie.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.001"
       ]
     },
     {
       "id": "rk.g.005",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 42,
       "prerequisiteDependents": 5,
       "poVmboRelevance": "po5",
       "reuse": "actieve maker",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.004"
       ]
     },
     {
       "id": "rk.g.026",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 42,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "po7",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.024",
         "rk.g.016"
@@ -536,15 +995,20 @@
     },
     {
       "id": "rk.g.039",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 42,
       "prerequisiteDependents": 3,
       "poVmboRelevance": "po6",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.036",
         "rk.g.008",
@@ -560,11 +1024,58 @@
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
       "dependencies": [
         "rk.g.036",
         "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.g.050",
+      "status": "wacht_op_uitleg",
+      "score": 42,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.006",
+        "rk.g.008",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.b.001",
+      "status": "wacht_op_uitleg",
+      "score": 40,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.002"
       ]
     },
     {
@@ -576,6 +1087,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Punten plaatsen beschikbaar; grafiekbewijs wordt niet naar dit ID overgedragen.",
       "dependencies": [
@@ -592,6 +1108,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Alleen lineair; periodiek gedrag ontbreekt (eerder fase38 F02).",
       "dependencies": [
@@ -599,31 +1120,124 @@
       ]
     },
     {
+      "id": "rk.v.004",
+      "status": "wacht_op_uitleg",
+      "score": 40,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.001",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.g.006",
+      "status": "wacht_op_uitleg",
+      "score": 38,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.003",
+        "rk.g.004"
+      ]
+    },
+    {
+      "id": "rk.g.007",
+      "status": "wacht_op_uitleg",
+      "score": 38,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "basis",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.001"
+      ]
+    },
+    {
       "id": "rk.g.022",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 38,
       "prerequisiteDependents": 2,
       "poVmboRelevance": "po7",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.014"
       ]
     },
     {
+      "id": "rk.g.038",
+      "status": "wacht_op_uitleg",
+      "score": 38,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.006"
+      ]
+    },
+    {
       "id": "rk.g.042",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 38,
       "prerequisiteDependents": 5,
       "poVmboRelevance": "po6",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.036",
         "rk.g.010",
@@ -639,6 +1253,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -655,6 +1274,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "c.fill vult tabel aan maar vraagt geen zelfstandige formuleproductie.",
       "dependencies": [
@@ -671,12 +1295,76 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "middel",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Lineaire waarde/verandering; geen volledige algemene intervalinterpretatie.",
       "dependencies": [
         "rk.b.011",
         "rk.g.045",
         "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.m.012",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.m.006"
+      ]
+    },
+    {
+      "id": "rk.m.025",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 6,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": []
+    },
+    {
+      "id": "rk.m.026",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 8,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.025"
       ]
     },
     {
@@ -688,6 +1376,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -703,6 +1396,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -712,16 +1410,107 @@
       ]
     },
     {
+      "id": "rk.v.008",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "middel",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.006",
+        "rk.g.033"
+      ]
+    },
+    {
+      "id": "rk.v.009",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.001",
+        "rk.g.036"
+      ]
+    },
+    {
+      "id": "rk.v.011",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.009",
+        "rk.g.040",
+        "rk.v.010"
+      ]
+    },
+    {
+      "id": "rk.v.014",
+      "status": "wacht_op_uitleg",
+      "score": 36,
+      "prerequisiteDependents": 3,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.011",
+        "rk.g.039",
+        "rk.v.010"
+      ]
+    },
+    {
       "id": "rk.g.033",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 34,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "po7",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.024",
         "rk.g.010"
@@ -729,15 +1518,20 @@
     },
     {
       "id": "rk.g.034",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 34,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.024",
         "rk.g.027",
@@ -745,16 +1539,64 @@
       ]
     },
     {
+      "id": "rk.g.037",
+      "status": "wacht_op_uitleg",
+      "score": 34,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.036",
+        "rk.g.005"
+      ]
+    },
+    {
+      "id": "rk.g.043",
+      "status": "wacht_op_uitleg",
+      "score": 34,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.024",
+        "rk.g.036",
+        "rk.g.014"
+      ]
+    },
+    {
       "id": "rk.g.046",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 34,
       "prerequisiteDependents": 1,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.044",
         "rk.g.012",
@@ -770,6 +1612,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -787,6 +1634,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -804,6 +1656,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -821,6 +1678,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -838,6 +1700,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -853,6 +1720,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -870,6 +1742,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -886,6 +1763,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -902,6 +1784,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -919,6 +1806,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -936,6 +1828,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -952,6 +1849,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -968,6 +1870,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -984,6 +1891,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1000,6 +1912,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1017,6 +1934,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1034,6 +1956,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1050,6 +1977,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1068,6 +2000,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1085,6 +2022,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1102,6 +2044,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1110,16 +2057,63 @@
       ]
     },
     {
+      "id": "rk.v.010",
+      "status": "wacht_op_uitleg",
+      "score": 32,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.043",
+        "rk.v.009"
+      ]
+    },
+    {
+      "id": "rk.v.020",
+      "status": "wacht_op_uitleg",
+      "score": 32,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.m.025"
+      ]
+    },
+    {
       "id": "rk.g.023",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 30,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.g.022"
       ]
@@ -1133,12 +2127,59 @@
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
       "dependencies": [
         "rk.g.034",
         "rk.g.013",
         "rk.g.027"
+      ]
+    },
+    {
+      "id": "rk.g.054",
+      "status": "wacht_op_uitleg",
+      "score": 30,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.013",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.b.003",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.001",
+        "rk.g.008"
       ]
     },
     {
@@ -1150,6 +2191,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1166,11 +2212,59 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
         "rk.v.010",
         "rk.v.011"
+      ]
+    },
+    {
+      "id": "rk.m.003",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.042"
+      ]
+    },
+    {
+      "id": "rk.m.017",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 4,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.007",
+        "rk.m.012",
+        "rk.g.052"
       ]
     },
     {
@@ -1182,11 +2276,79 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
         "rk.m.026",
         "rk.m.008"
+      ]
+    },
+    {
+      "id": "rk.v.002",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.001",
+        "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.v.012",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.009",
+        "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.v.015",
+      "status": "wacht_op_uitleg",
+      "score": 28,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.012",
+        "rk.g.039"
       ]
     },
     {
@@ -1198,6 +2360,11 @@
       "reuse": "gedeeltelijke bestaande maker",
       "newPresentation": true,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Lineaire grafiekcomponenten beschikbaar; geen automatische centrale-ID-credit.",
       "dependencies": [
@@ -1217,6 +2384,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1233,6 +2405,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1248,6 +2425,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1264,6 +2446,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1280,6 +2467,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1288,19 +2480,237 @@
       ]
     },
     {
-      "id": "rk.v.025",
-      "status": "gedeeltelijk_actief",
+      "id": "rk.v.007",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.006",
+        "rk.g.014"
+      ]
+    },
+    {
+      "id": "rk.v.013",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.011",
+        "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.v.016",
+      "status": "wacht_op_uitleg",
       "score": 24,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Prijs/tariefvormen; overige samengestelde grootheden niet uitputtend.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.014",
+        "rk.g.041"
+      ]
+    },
+    {
+      "id": "rk.v.018",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.015"
+      ]
+    },
+    {
+      "id": "rk.v.019",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.m.003"
+      ]
+    },
+    {
+      "id": "rk.v.022",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.003",
+        "rk.v.001"
+      ]
+    },
+    {
+      "id": "rk.v.023",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.004",
+        "rk.v.014"
+      ]
+    },
+    {
+      "id": "rk.v.024",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.004",
+        "rk.m.021",
+        "rk.m.003"
+      ]
+    },
+    {
+      "id": "rk.v.025",
+      "status": "wacht_op_uitleg",
+      "score": 24,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.v.004",
         "rk.m.001"
+      ]
+    },
+    {
+      "id": "rk.g.018",
+      "status": "wacht_op_uitleg",
+      "score": 22,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.009",
+        "rk.g.010",
+        "rk.g.013"
+      ]
+    },
+    {
+      "id": "rk.b.026",
+      "status": "wacht_op_uitleg",
+      "score": 20,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.008",
+        "rk.g.014",
+        "rk.g.052"
       ]
     },
     {
@@ -1312,6 +2722,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1327,11 +2742,37 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing.",
       "dependencies": [
         "rk.m.001",
         "rk.g.050"
+      ]
+    },
+    {
+      "id": "rk.m.011",
+      "status": "wacht_op_uitleg",
+      "score": 20,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.003",
+        "rk.g.008"
       ]
     },
     {
@@ -1343,11 +2784,246 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
         "rk.m.011",
         "rk.m.012"
+      ]
+    },
+    {
+      "id": "rk.m.021",
+      "status": "wacht_op_uitleg",
+      "score": 20,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.020",
+        "rk.g.008",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.m.030",
+      "status": "wacht_op_uitleg",
+      "score": 20,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.025"
+      ]
+    },
+    {
+      "id": "rk.b.028",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.004",
+        "rk.b.003"
+      ]
+    },
+    {
+      "id": "rk.b.030",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.010"
+      ]
+    },
+    {
+      "id": "rk.b.031",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.b.030",
+        "rk.g.024"
+      ]
+    },
+    {
+      "id": "rk.m.005",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.042"
+      ]
+    },
+    {
+      "id": "rk.m.006",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.012",
+        "rk.m.012"
+      ]
+    },
+    {
+      "id": "rk.m.007",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.005",
+        "rk.g.012"
+      ]
+    },
+    {
+      "id": "rk.m.023",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.039"
+      ]
+    },
+    {
+      "id": "rk.v.017",
+      "status": "wacht_op_uitleg",
+      "score": 16,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo34",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.v.014",
+        "rk.g.040"
+      ]
+    },
+    {
+      "id": "rk.b.032",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.b.031",
+        "rk.g.040"
       ]
     },
     {
@@ -1359,11 +3035,37 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
         "rk.g.008",
         "rk.g.010"
+      ]
+    },
+    {
+      "id": "rk.m.004",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.001",
+        "rk.g.042"
       ]
     },
     {
@@ -1375,11 +3077,99 @@
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
       "dependencies": [
         "rk.m.008",
         "rk.g.038"
+      ]
+    },
+    {
+      "id": "rk.m.014",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po8",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.012",
+        "rk.g.009"
+      ]
+    },
+    {
+      "id": "rk.m.018",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo34",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.017",
+        "rk.m.013"
+      ]
+    },
+    {
+      "id": "rk.m.020",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 2,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.002"
+      ]
+    },
+    {
+      "id": "rk.m.022",
+      "status": "wacht_op_uitleg",
+      "score": 12,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po6",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.020",
+        "rk.m.021"
       ]
     },
     {
@@ -1391,6 +3181,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1406,6 +3201,11 @@
       "reuse": "nieuwe maker nodig",
       "newPresentation": true,
       "riskOfOverclaim": "hoog",
+      "practiceReady": false,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
       "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
       "dependencies": [
@@ -1416,17 +3216,187 @@
     },
     {
       "id": "rk.v.005",
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "score": 12,
       "prerequisiteDependents": 0,
       "poVmboRelevance": "vo12",
       "reuse": "actieve maker",
       "newPresentation": false,
       "riskOfOverclaim": "hoog",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
       "selectedForNextRound": false,
-      "needed": "Getalscriteria; vrije contextrechtvaardiging niet automatisch beoordeeld.",
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
       "dependencies": [
         "rk.v.003"
+      ]
+    },
+    {
+      "id": "rk.b.021",
+      "status": "wacht_op_uitleg",
+      "score": 8,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.b.003",
+        "rk.b.005"
+      ]
+    },
+    {
+      "id": "rk.m.013",
+      "status": "wacht_op_uitleg",
+      "score": 8,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.012",
+        "rk.m.026",
+        "rk.g.052"
+      ]
+    },
+    {
+      "id": "rk.m.032",
+      "status": "wacht_op_uitleg",
+      "score": 8,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.030"
+      ]
+    },
+    {
+      "id": "rk.m.033",
+      "status": "wacht_op_uitleg",
+      "score": 8,
+      "prerequisiteDependents": 1,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.003"
+      ]
+    },
+    {
+      "id": "rk.b.006",
+      "status": "wacht_op_uitleg",
+      "score": 4,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.b.005",
+        "rk.g.044"
+      ]
+    },
+    {
+      "id": "rk.b.020",
+      "status": "wacht_op_uitleg",
+      "score": 4,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po5",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.g.010",
+        "rk.b.001"
+      ]
+    },
+    {
+      "id": "rk.m.031",
+      "status": "wacht_op_uitleg",
+      "score": 4,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "po7",
+      "reuse": "actieve maker",
+      "newPresentation": true,
+      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.m.030"
+      ]
+    },
+    {
+      "id": "rk.b.039",
+      "status": "wacht_op_uitleg",
+      "score": 0,
+      "prerequisiteDependents": 0,
+      "poVmboRelevance": "vo12",
+      "reuse": "actieve maker",
+      "newPresentation": false,
+      "riskOfOverclaim": "hoog",
+      "practiceReady": true,
+      "vakuitleg": {
+        "aanwezig": false,
+        "runtimeIds": []
+      },
+      "selectedForNextRound": false,
+      "needed": "Vakuitleg met voorbeeld ontbreekt.",
+      "dependencies": [
+        "rk.b.003"
       ]
     }
   ]

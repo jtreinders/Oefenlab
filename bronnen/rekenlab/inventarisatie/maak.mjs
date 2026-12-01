@@ -1,6 +1,16 @@
 // Actuele codekoppelingen; de ontwerpcatalogus blijft ongewijzigd en niet actief.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
 import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';import {generatorVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
+import {heeftVakuitleg} from '../../../site/wiskunde/rekenlab/uitleg/index.mjs';
+
+// De actieve oefening raakt het doel. De bestaande opmerking beschrijft
+// aanvullend strategie-, taal- of representatiebewijs en blijft bij evidence staan.
+const oefenrouteGereed = new Set([
+ 'rk.g.002','rk.g.005','rk.g.008','rk.g.012','rk.g.013','rk.g.022','rk.g.023',
+ 'rk.g.026','rk.g.033','rk.g.034','rk.g.039','rk.g.042','rk.g.044','rk.g.045','rk.g.046',
+ 'rk.v.001','rk.v.005','rk.v.025',
+]);
+
 const round4sPr = 700;
 const round4uPr = 762;
 const round4vPr = 778;
@@ -171,7 +181,19 @@ const rows=catalog.map(s=>{
  const active=Object.hasOwn(skills,s.id),legacy=s.legacySkillIds.filter(id=>Object.hasOwn(skills,id)),candidate=candidates[s.id],binding=manifest[s.id];
  const source=active?(binding?.[0]??sourceFor(s.id)):legacy.length?'site/wiskunde/rekenlab/generators-v2.mjs':candidate?.[0]??null;
  const gap=active?(binding?.[2]??activeGaps[s.id]??null):legacyGaps[s.id]??candidate?.[1]??'Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.';
- const status=active?(gap?'gedeeltelijk_actief':'actief_binnen_broncontract'):candidate?'bronprototype':legacy.length?'gedeeltelijke_runtimeoverlap':'ontbreekt';
+ const activeRuntimeIds=active?[s.id]:legacy;
+ // Elke actieve route gebruikt de gedeelde hint, antwoordfeedback,
+ // Vrij proberen en reeksen met munten. Houd een inhoudelijk tekort apart.
+ const practiceReady=active&&(!gap||oefenrouteGereed.has(s.id));
+ const explained=activeRuntimeIds.filter(heeftVakuitleg);
+ const vakuitleg={
+  aanwezig:activeRuntimeIds.length>0&&explained.length===activeRuntimeIds.length,
+  runtimeIds:explained
+ };
+ const fullGoalCovered=practiceReady&&vakuitleg.aanwezig;
+ const missing=practiceReady?(vakuitleg.aanwezig?null:'Vakuitleg met voorbeeld ontbreekt.'):gap;
+ const status=fullGoalCovered?'af':practiceReady?'wacht_op_uitleg':active?'gedeeltelijk_actief':
+  candidate?'bronprototype':legacy.length?'gedeeltelijke_runtimeoverlap':'ontbreekt';
  const teacher=/motiveer|maak een plan|ontwerp|construe|verklaar|onderbouw|beoordeel|redeneer|conclusie|kies hoofdrekenen/i.test(s.description)||['rk.m.001','rk.m.002','rk.g.021','rk.g.051','rk.b.039'].includes(s.id);
  const release=round4v[s.id]??round4u[s.id]??round4t[s.id]??round4s[s.id];
  const ronde=round4v[s.id]?'4v':round4u[s.id]?'4u':round4t[s.id]?'4t':'4s';
@@ -179,30 +201,37 @@ const rows=catalog.map(s=>{
  const sourcePr=release?{ '4s':{a:696,b:697}, '4t':{a:701,b:702}, '4u':{a:704,b:705}, '4v':{a:708,b:709} }[ronde][release[0]]:null;
  const visual=s.answerKinds.some(x=>['graph','coordinates'].includes(x))||/getallenlijn|diagram|aanzicht|uitslag|spiegel|hoek|figuur|graaf|grafiek|klok/i.test(s.label);
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
- return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),fullGoalCovered:active&&!gap,activeRuntimeIds:active?[s.id]:legacy,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing:gap,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForFullClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:gap?[gap]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
+ return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),practiceReady,vakuitleg,fullGoalCovered,activeRuntimeIds,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForStrategyClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:missing?[missing]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
 const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v219-baseline.json',import.meta.url)));
-const matrix={schemaVersion:1,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
-const backlog={schemaVersion:1,selection:selected,selectionReason:'De acht kandidaten uit #707 zijn verwerkt. Het bewijs voor rk.m.001 blijft bij #584.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
+const matrix={schemaVersion:2,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,completedGoalCount:rows.filter(r=>r.fullGoalCovered).length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
+const backlog={schemaVersion:2,selection:selected,selectionReason:'Zie #892 voor inhoudelijke pakketten en #887 voor de ontbrekende vakuitleg.',items:rows.filter(r=>!r.fullGoalCovered).sort((a,b)=>b.priority.score-a.priority.score||a.id.localeCompare(b.id)).map(r=>({id:r.id,status:r.status,...r.priority,practiceReady:r.practiceReady,vakuitleg:r.vakuitleg,selectedForNextRound:r.selectedForNextRound,needed:r.missing,dependencies:r.prerequisites.map(p=>p.skillId)}))};
 for(const [name,data]of [['dekking.json',matrix],['backlog.json',backlog]]){const target=new URL(name,import.meta.url),text=JSON.stringify(data,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(target,'utf8')!==text)throw Error(name+' verouderd');}else fs.writeFileSync(target,text);}
 const statuses=Object.fromEntries([...new Set(rows.map(r=>r.status))].map(k=>[k,rows.filter(r=>r.status===k).length]));
+const domains=[...new Set(rows.map(r=>r.domain))].map(domain=>{
+ const goals=rows.filter(r=>r.domain===domain);
+ return `| ${domain} | ${goals.length} | ${goals.filter(r=>r.practiceReady).length} | ${goals.filter(r=>r.vakuitleg.aanwezig).length} | ${goals.filter(r=>r.fullGoalCovered).length} |`;
+});
 const readme=`# Actuele dekking van Rekenlab
 
 Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
-De ontwerpcatalogus telt **${rows.length} ontwerpdoelen** in vier domeinen. De stand verwerkt de acht 4V-doelen. Zes zijn nieuw in de registratie. Twee bestaande vaardigheden hebben extra antwoordvormen. De plaatsingsprofielen blijven voorlopig.
-De aantallen volgen uit de runtime en de matrix.
+Van de **${rows.length} ontwerpdoelen** zijn er **${matrix.completedGoalCount} af**.
 
-| Dekking per ontwerp-ID | Aantal |
+| Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
+| --- | ---: | ---: | ---: | ---: |
+${domains.join('\n')}
+
+| Status per ontwerp-ID | Aantal |
 | --- | ---: |
 ${Object.entries(statuses).map(([status,count])=>`| ${status.replaceAll('_',' ')} | ${count} |`).join('\n')}
 
-In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikbaar is,
-wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
-ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
+Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
+haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.
+Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
+Overlap levert geen automatische beheersing op een ander ID op.
 
-Backlog.json houdt de resterende ontwerpdoelen bij.
-Zie [4V](../integratie4v/acceptatie.md) en [ontwerpselectie #707](https://github.com/jtreinders/Oefenlab/issues/707).
-Het zelfstandige bewijs voor \`rk.m.001\` blijft open in [#584](https://github.com/jtreinders/Oefenlab/issues/584).
+Backlog.json houdt de resterende ontwerpdoelen bij. Zie [#886](https://github.com/jtreinders/Oefenlab/issues/886),
+[#887](https://github.com/jtreinders/Oefenlab/issues/887) en [#892](https://github.com/jtreinders/Oefenlab/issues/892).
 Draai \`node bronnen/rekenlab/inventarisatie/maak.mjs --check\`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.
 `;
@@ -210,4 +239,4 @@ const summary=new URL('LEESMIJ.md',import.meta.url);
 if(process.argv.includes('--check')){
  if(fs.readFileSync(summary,'utf8')!==readme)throw Error('LEESMIJ.md verouderd');
 }else fs.writeFileSync(summary,readme);
-console.log(JSON.stringify({catalog:rows.length,active:matrix.activeSkillCount,statuses,selected}));
+console.log(JSON.stringify({catalog:rows.length,active:matrix.activeSkillCount,af:matrix.completedGoalCount,statuses,selected}));
