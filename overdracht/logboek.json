@@ -868,5 +868,27 @@
       "onderdelen.js",
       "img/plclab.jpg"
     ]
+  },
+  {
+    "id": "hydraulieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Hydrauliek",
+    "omschrijving": "Bij Techniek kun je nu een hydraulische krik oppompen en een hefplatform bedienen met pomp, overdrukventiel, stuurventiel en cilinder. Je oefent met druk, kracht, de wet van Pascal, debiet, snelheid en vermogen.",
+    "vak": "techniek",
+    "lab": "techniek/hydraulieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      875
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/kern.js",
+      "onderdelen.js",
+      "img/hydraulieklab.jpg"
+    ]
   }
 ]

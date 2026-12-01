@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrauliek</title>
+<meta name="description" content="Pomp een hydraulische krik op en bedien een hefplatform met pomp, overdrukventiel, stuurventiel en cilinder. Reken met druk, kracht, debiet, snelheid en vermogen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.paneel{border-top:2px dashed var(--line);padding:6px 8px}
+.paneel svg{display:block;width:100%;height:auto}
+.paneel .ptitel{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 2px}
+.schuif{display:grid;gap:4px;margin:10px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.knoprij .btn{min-height:44px}
+.status td:first-child{color:var(--muted);width:45%}
+.status td{font-variant-numeric:tabular-nums}
+.fasenaam{font-weight:700;color:var(--vak)}
+.uitleg-opg{margin-top:10px}
+.mtxt{font-family:'Atkinson Hyperlegible',sans-serif}
+.tabelvak{overflow-x:auto;max-width:100%}
+.tabelvak .telling td:first-child{font-weight:700;white-space:nowrap}
+.card h3{margin-top:6px}
+.formule{font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:880px){
+  body.vraag-actief.beeld-nodig .stage{height:270px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Hydrauliek <small>krik, pomp, ventielen en cilinder</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld van de installatie">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Hydraulische installatie"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
+        <button type="button" class="chipbtn" id="chipWaarden" aria-pressed="true">Waarden</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doelgroep.</b> Mbo (werktuigbouw, mechatronica, mobiele werktuigen) en als verdieping bij natuurkunde en NaSk over druk en kracht. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (cluster Hydrauliek en pneumatiek).</p>
+    <p><b>Krik.</b> Wet van Pascal: de druk is overal gelijk. F₂ = F₁ · A₂ : A₁ en s₂ = s₁ · A₁ : A₂. Slag van de kleine zuiger: 50 mm. De hefboom van de pomphendel zit niet in het model: de kracht in het lab is de kracht op de kleine zuiger.</p>
+    <p><b>Hefplatform.</b> Pomp met een vast debiet, overdrukventiel, 4/3-stuurventiel met tandem-middenstand (P naar T, A en B dicht) en een dubbelwerkende cilinder (stang = helft van de zuigerdiameter, slag 500 mm). Druk bij heffen: p = F : A. Is die hoger dan de instelling van het overdrukventiel, of is de cilinder aan het eind, dan gaat al het debiet over het overdrukventiel. Bij zakken: een vaste tegendruk van 5 bar (model). Olie is onsamendrukbaar. Geen leidingverliezen, lekkage of rendement van de pomp. De symbolen volgen in grote lijnen NEN-ISO 1219.</p>
+    <p><b>Eenheden.</b> 1 bar = 10 N/cm² = 100 000 Pa. Vuistregel: P (kW) = p (bar) · Q (L/min) : 600.</p>
+    <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SUBRE=/([A-Za-z])_(ring|zuiger|stang|in|uit)\b/g;
+const fx=t=>esc(t).replace(SUBRE,'$1<sub>$2</sub>');
+const APP='hydraulieklab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const komma=K.komma;
+const ink='#16233b',OLIE='#d97706',DRUK='#dc2626',RETOUR='#2563eb';
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${esc(t)}</text>`;
+const kN=x=>`${komma(x/1000,1)} kN`;
+
+/* ---------- toestand ---------- */
+const INST=lees('instellingen',{});
+const A={inst:INST.inst==='hef'?'hef':'krik',speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,markeer:null,demo:false,
+  krik:{d1:15,d2:60,F1:200,m:1000,...(INST.krik||{})},hef:{D:63,Q:20,pmax:160,F:20,...(INST.hef||{})},
+  pompen:false,fase:0,hoogte:0,stand:'midden',x:0.2};
+function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,waarden:A.waarden,krik:A.krik,hef:A.hef});}
+let tijd=0;
+function lijn(pt,k,w=6){const d='M'+pt.map(p=>p.join(' ')).join(' L');return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w+3}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linejoin="round"/>`;}
+function langs(pt,t){let tot=0;const l=[];for(let i=1;i<pt.length;i++){const d=Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]);l.push(d);tot+=d;}let r=t*tot;for(let i=0;i<l.length;i++){if(r<=l[i]){const f=l[i]?r/l[i]:0;return [pt[i][0]+(pt[i+1][0]-pt[i][0])*f,pt[i][1]+(pt[i+1][1]-pt[i][1])*f];}r-=l[i];}return pt.at(-1);}
+function stroom(pt,n,k,snel){if(MINDER||!A.speelt)return '';let s='';for(let i=0;i<n;i++){const [x,y]=langs(pt,((tijd*snel+i/n)%1+1)%1);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#fff" stroke="${k}" stroke-width="1.5"/>`;}return s;}
+const klepSym=(x,y,naar)=>{/* terugslagklep: bolletje tegen een zitting, doorlaat in richting naar ('r' of 'o') */
+  return `<g><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="${naar==='r'?`M${x+6} ${y-9} L${x+6} ${y+9}`:`M${x-9} ${y-6} L${x+9} ${y-6}`}" stroke="${ink}" stroke-width="2.5"/></g>`;};
+
+/* ================= KRIK ================= */
+function krikSvg(){
+  const o=A.krik,k=K.krik(o.d1,o.d2,o.F1,o.m),w1=o.d1*1.3,w2=o.d2*1.3,x1=150,x2=300,bodem=330;
+  const slag=Math.max(0,Math.sin(A.fase*Math.PI*2)),y1=170+slag*36,y2=200-A.hoogte;
+  let s='';
+  // reservoir
+  s+=`<g data-deel="reservoir"><rect x="20" y="210" width="70" height="120" rx="4" fill="#fff7ed" stroke="${ink}" stroke-width="2"/><rect x="22" y="250" width="66" height="78" fill="#fcd34d" opacity=".7"/></g>`;
+  // kanalen
+  s+=lijn([[90,320],[x1-w1/2,320]],OLIE,8)+lijn([[x1+w1/2,320],[x2-w2/2,320]],OLIE,8)+lijn([[x2,bodem],[x2,352],[55,352],[55,330]],OLIE,6);
+  s+=`<g data-deel="terugslag">${klepSym(112,320,'r')}${klepSym(212,320,'r')}</g>`;
+  s+=`<g data-deel="aftap"><rect x="150" y="344" width="16" height="16" fill="#9ca3af" stroke="${ink}"/><line x1="158" y1="344" x2="158" y2="334" stroke="${ink}" stroke-width="3"/></g>`;
+  // kleine cilinder
+  s+=`<g data-deel="klein"><rect x="${x1-w1/2-5}" y="150" width="${w1+10}" height="${bodem-150}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x1-w1/2}" y="${y1+10}" width="${w1}" height="${bodem-y1-10}" fill="#fcd34d"/><rect x="${x1-w1/2}" y="${y1}" width="${w1}" height="10" fill="#9ca3af" stroke="${ink}"/><line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y1-40}" stroke="${ink}" stroke-width="4"/></g>`;
+  // hendel
+  const px=x1+40,py=120,hx=40,hy=100+slag*36;
+  s+=`<g data-deel="hendel"><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="5" fill="${ink}"/><line x1="${px}" y1="${py}" x2="${px}" y2="150" stroke="${ink}" stroke-width="4"/></g>`;
+  if(A.waarden)s+=tekst(hx,hy-12,`F₁ = ${o.F1} N`,{s:12,b:true,k:'#9a3412'});
+  // grote cilinder
+  s+=`<g data-deel="groot"><rect x="${x2-w2/2-6}" y="120" width="${w2+12}" height="${bodem-120}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x2-w2/2}" y="${y2+14}" width="${w2}" height="${bodem-y2-14}" fill="#fcd34d"/><rect x="${x2-w2/2}" y="${y2}" width="${w2}" height="14" fill="#9ca3af" stroke="${ink}"/></g>`;
+  // last
+  s+=`<rect x="${x2-50}" y="${y2-46}" width="100" height="46" rx="4" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(x2,y2-18,`${o.m} kg`,{a:'middle',s:14,b:true,k:'#fff'});
+  if(A.pompen&&!MINDER&&A.speelt&&slag>0.05&&k.tillen)s+=stroom([[x1,320],[x2,320]],5,OLIE,1);
+  if(A.waarden){s+=tekst(450,40,`p = ${komma(k.p,1)} bar`,{a:'end',s:13,b:true})+tekst(450,58,`F₂ = ${komma(k.F2,0)} N`,{a:'end',s:13,b:true})+tekst(450,76,`last: ${komma(k.Flast,0)} N`,{a:'end',s:12})+tekst(450,94,`A₂ : A₁ = ${komma(k.factor,1)}`,{a:'end',s:12});
+    if(!k.tillen)s+=tekst(300,112-A.hoogte,'te zwaar: de last komt niet omhoog',{a:'middle',s:12,b:true,k:'#b3261e'});}
+  return s;
+}
+
+/* ================= HEFPLATFORM ================= */
+const HV={cx:380,top:160,bot:300,slag:100,ventX:206};
+function hefSvg(){
+  const o=A.hef,r=K.hef(o,A.stand,A.x),py=HV.bot-10-A.x*HV.slag,rodTop=py-110;
+  const off={uit:44,midden:0,in:-44}[A.stand],vx=HV.ventX;
+  const pK=Math.min(1,r.p/200),kP=r.p>0?DRUK:'#9ca3af';
+  const holdA=A.stand==='midden'?K.druk(o.F*1000,r.Az):0;
+  const kA=A.stand==='uit'?kP:A.stand==='in'?RETOUR:(holdA>0?'#b91c1c':'#9ca3af'),kB=A.stand==='in'?kP:A.stand==='uit'?RETOUR:'#9ca3af';
+  let s='';
+  // leidingen
+  const P=[[110,312],[110,306],[vx-12,306],[vx-12,294]],T=[[vx+12,294],[vx+12,336],[vx+12,352]];
+  const Ap=[[vx-12,250],[vx-12,228],[vx+4,228]],Ap2=[[vx+20,228],[HV.cx-52,228],[HV.cx-52,290],[HV.cx-30,290]],Bp=[[vx+12,250],[vx+12,210],[HV.cx-40,210],[HV.cx-40,172],[HV.cx-30,172]];
+  s+=lijn(P,A.stand==='midden'?RETOUR:kP)+lijn(T,RETOUR)+lijn(Bp,kB)+lijn(Ap,kA)+lijn(Ap2,kA)+`<path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${ink}" stroke-width="9"/><path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${kA}" stroke-width="6"/>`;
+  s+=tekst(vx-24,246,'A',{s:11,b:true})+tekst(vx+24,246,'B',{s:11,b:true})+tekst(vx-24,306,'P',{s:11,b:true})+tekst(vx+24,306,'T',{s:11,b:true});
+  // tanks
+  const tank=(x,y)=>`<path d="M${x-16} ${y} V${y+12} H${x+16} V${y}" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
+  s+=`<g data-deel="tank">${tank(110,360)}</g>`+tank(vx+12,352)+tank(160,360);
+  // pomp en motor
+  s+=lijn([[110,360],[110,348]],'#fde68a',4);
+  const a=A.speelt&&!MINDER?tijd*8:0;
+  s+=`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}<line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
+  // overdrukventiel
+  const open=r.overdruk;
+  s+=lijn([[160,306],[160,318]],kP)+lijn([[160,348],[160,360]],RETOUR);
+  s+=`<g data-deel="overdruk"><rect x="146" y="318" width="28" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${open?156:152} 344 L${open?166:162} 322" stroke="${ink}" stroke-width="2"/><path d="M${open?166:162} 322 l-6 2 l3 4 Z" fill="${ink}"/><path d="M174 326 l8 3 l-8 3 l8 3 l-8 3 l8 3" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M146 333 H136 V306" fill="none" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
+  if(A.waarden)s+=tekst(160,380,`${o.pmax} bar`,{a:'middle',s:11,k:'#55647e'});
+  // manometer
+  s+=lijn([[135,306],[135,284]],kP,3)+`<g data-deel="manometer"><circle cx="135" cy="270" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="135" y1="270" x2="${135-11*Math.cos(Math.PI*(0.1+0.8*pK))}" y2="${270-11*Math.sin(Math.PI*(0.1+0.8*pK))}" stroke="${DRUK}" stroke-width="2.5"/></g>`;
+  if(A.waarden)s+=tekst(124,246,`${komma(r.p,0)} bar`,{s:12,b:true,k:r.p>0?'#b91c1c':'#55647e'});
+  // stuurventiel
+  s+=`<g data-deel="ventiel"><g transform="translate(${off} 0)">`;
+  const box=(x,inh)=>`<rect x="${x}" y="250" width="44" height="44" fill="#fff" stroke="${ink}" stroke-width="2"/>${inh(x)}`;
+  const pijl=(x1,y1,x2,y2)=>{const an=Math.atan2(y2-y1,x2-x1);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ink}" stroke-width="2"/><path d="M${x2} ${y2} l${-7*Math.cos(an)+4*Math.sin(an)} ${-7*Math.sin(an)-4*Math.cos(an)} l${-8*Math.sin(an)} ${8*Math.cos(an)} Z" fill="${ink}"/>`;};
+  const L=vx-22-44,Mx=vx-22,R=vx+22;
+  s+=box(L,x=>pijl(x+10,290,x+10,254)+pijl(x+34,254,x+34,290));
+  s+=box(Mx,x=>`<path d="M${x+10} 294 V284 H${x+34} V294" fill="none" stroke="${ink}" stroke-width="2"/><path d="M${x+5} 262 H${x+15} M${x+10} 250 V262 M${x+29} 262 H${x+39} M${x+34} 250 V262" stroke="${ink}" stroke-width="2"/>`);
+  s+=box(R,x=>pijl(x+10,290,x+34,254)+pijl(x+34,290,x+10,254));
+  s+=`<rect x="${L-16}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${L-16}" y1="282" x2="${L}" y2="262" stroke="${ink}"/><rect x="${R+44}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${R+44}" y1="282" x2="${R+60}" y2="262" stroke="${ink}"/>`;
+  s+=`</g></g>`;
+  // cilinder
+  s+=`<g data-deel="cilinder"><rect x="${HV.cx-30}" y="${HV.top}" width="60" height="${HV.bot-HV.top}" fill="#e5e7eb" stroke="${ink}" stroke-width="2.5"/>`+
+    `<rect x="${HV.cx-26}" y="${py+12}" width="52" height="${HV.bot-py-14}" fill="${A.stand==='uit'?'#fecaca':'#fde68a'}"/><rect x="${HV.cx-26}" y="${HV.top+2}" width="52" height="${py-HV.top-2}" fill="${A.stand==='in'?'#fecaca':'#fde68a'}"/>`+
+    `<rect x="${HV.cx-26}" y="${py}" width="52" height="12" fill="#9ca3af" stroke="${ink}"/><rect x="${HV.cx-6}" y="${rodTop}" width="12" height="${py-rodTop}" fill="#cbd5e1" stroke="${ink}"/></g>`;
+  s+=`<rect x="${HV.cx-60}" y="${rodTop-8}" width="120" height="8" fill="#475569" stroke="${ink}"/><rect x="${HV.cx-40}" y="${rodTop-48}" width="80" height="40" rx="3" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(HV.cx,rodTop-22,`${o.F} kN`,{a:'middle',s:14,b:true,k:'#fff'});
+  // stroming
+  if(A.speelt&&!MINDER){
+    if(A.stand==='midden')s+=stroom([...P.slice(0,3),[vx-12,300],[vx+12,300],...T.slice(1)],6,RETOUR,0.6);
+    else if(r.overdruk)s+=stroom([[110,312],[110,306],[160,306],[160,360]],5,DRUK,0.7);
+    else if(A.stand==='uit')s+=stroom([...P,...Ap,...Ap2],9,DRUK,0.4)+stroom([...Bp].reverse().concat(T.slice(1)),7,RETOUR,0.3);
+    else s+=stroom([...P,...Bp],8,DRUK,0.4)+stroom([...Ap2].reverse().concat([...Ap].reverse(),T.slice(1)),8,RETOUR,0.5);}
+  if(A.waarden){const v=r.beweegt?`v = ${komma(Math.abs(r.v)*100,1)} cm/s`:r.overdruk?'olie over het overdrukventiel':'staat stil';
+    s+=tekst(10,24,K.STANDEN[A.stand].naam[0].toUpperCase()+K.STANDEN[A.stand].naam.slice(1),{s:14,b:true})+tekst(10,42,v,{s:12,b:true,k:r.overdruk?'#b3261e':ink})+
+      tekst(10,60,`nodig: ${komma(r.pNodig,0)} bar`,{s:12})+tekst(10,78,`pomp: ${o.Q} L/min`,{s:12});}
+  return s;
+}
+const NAMEN={krik:[['hendel',60,70],['klein',150,140],['groot',300,108],['reservoir',55,196],['terugslag',212,302],['aftap',158,374]],
+  hef:[['pomp',60,302],['tank',70,350],['overdruk',215,345],['manometer',135,232],['ventiel',206,192],['cilinder',400,318]]};
+function tekenBeeld(){
+  const svg=$('#beeld');svg.innerHTML=(A.inst==='krik'?krikSvg():hefSvg())+'<g id="overlay"></g>';
+  let o='';
+  if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
+  if(A.namen)for(const [d,x,y] of NAMEN[A.inst]){const t=K.ONDERDELEN[A.inst][d].naam,w=t.length*6.8+10;const xx=Math.min(456-w/2,Math.max(4+w/2,x));o+=`<rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;}
+  svg.querySelector('#overlay').innerHTML=o;
+  svg.setAttribute('aria-label',A.inst==='krik'?'Hydraulische krik met een kleine en een grote zuiger.':`Hefplatform. Stuurventiel: ${K.STANDEN[A.stand].naam}.`);
+}
+function legenda(){
+  $('#legenda').innerHTML=A.inst==='krik'?`<span><i style="background:#fcd34d;border:1px solid ${ink};display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px"></i>olie</span>`:
+    `<span><i style="background:${DRUK};display:inline-block;width:14px;height:5px;margin-right:5px;vertical-align:2px"></i>persleiding (druk)</span><span><i style="background:${RETOUR};display:inline-block;width:14px;height:5px;margin-right:5px;vertical-align:2px"></i>retour naar de tank</span><span><i style="background:#9ca3af;display:inline-block;width:14px;height:5px;margin-right:5px;vertical-align:2px"></i>dicht</span>`;
+}
+let capNu='';
+function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
+function tekenAlles(){tekenBeeld();if(TAB==='vrij')statusBij();}
+
+/* ---------- animatie ---------- */
+let laatst=null,demoT=0;
+const DEMOHEF=t=>{const f=t%14;return f<5?'uit':f<7?'midden':f<11?'in':'midden';};
+function stap(ts){
+  const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
+  if(!document.hidden&&A.speelt){tijd+=dt;
+    if(A.inst==='krik'){if(A.pompen){const voor=A.fase;A.fase=(A.fase+dt*0.7)%1;if(voor<0.5&&A.fase>=0.5||voor>A.fase){const k=K.krik(A.krik.d1,A.krik.d2,A.krik.F1,A.krik.m);if(k.tillen)A.hoogte=Math.min(110,A.hoogte+k.s2*0.6*4);}}}
+    else{if(A.demo){demoT+=dt;A.stand=DEMOHEF(demoT);}const r=K.hef(A.hef,A.stand,A.x);A.x=Math.min(1,Math.max(0,A.x+r.v*dt/(K.HEF.slag/1000)));}
+    tekenAlles();}
+  requestAnimationFrame(stap);
+}
+function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';}
+$('#speel').onclick=()=>zetSpelen(!A.speelt);
+const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
+function syncChips(){$('#chipNamen').setAttribute('aria-pressed',String(A.namen));$('#chipWaarden').setAttribute('aria-pressed',String(A.waarden));
+  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipNamen').hidden=vraag;$('#chipWaarden').hidden=vraag;}
+chip('#chipNamen','namen');chip('#chipWaarden','waarden');
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
+let bewaardBeeld=null;
+const kopie=()=>({inst:A.inst,namen:A.namen,waarden:A.waarden,krik:{...A.krik},hef:{...A.hef},stand:A.stand,x:A.x,hoogte:A.hoogte,speelt:A.speelt});
+function kiesTab(t){
+  if(t===TAB)return;
+  if(TAB==='vrij')bewaardBeeld=kopie();
+  TAB=t;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  A.markeer=null;A.demo=false;A.pompen=false;clearTimeout(walkTimer);
+  if(t==='vrij'&&bewaardBeeld){Object.assign(A,bewaardBeeld);A.krik={...bewaardBeeld.krik};A.hef={...bewaardBeeld.hef};zetSpelen(bewaardBeeld.speelt);}
+  if(t!=='vrij'&&!bewaardBeeld)bewaardBeeld=kopie();
+  if(t==='uitleg')zetWalkBeeld();
+  if(t==='oefen'&&Q&&!Q.klaar)beeldVoorVraag();
+  render();
+}
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  document.body.classList.toggle('beeld-nodig',TAB==='oefen'&&!!Q&&!!Q.beeld.voorAntwoord);
+  $('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+  syncChips();legenda();tekenAlles();
+}
+
+/* ---------- Vrij proberen ---------- */
+function statusBij(){
+  const el=$('#vstatus');if(!el)return;const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  if(A.inst==='krik'){const o=A.krik,k=K.krik(o.d1,o.d2,o.F1,o.m);
+    el.innerHTML=r('Oppervlakte klein · groot',`${komma(k.A1,2)} cm² · ${komma(k.A2,1)} cm²`)+r('Druk p = F₁ : A₁',`<b>${komma(k.p,1)} bar</b>`)+r('Kracht op de grote zuiger',`<b>${komma(k.F2,0)} N</b> (${komma(k.factor,1)} × zo groot)`)+
+      r('Gewicht van de last',`${komma(k.Flast,0)} N`)+r('Minstens nodig op de kleine zuiger',`${komma(k.nodigF1,0)} N`)+r('Omhoog per pompslag',`${komma(k.s2,2)} mm`);
+    caption('Hydraulische krik',k.tillen?'De druk is overal gelijk. De grote zuiger krijgt een grotere kracht, maar gaat minder ver.':'De kracht op de grote zuiger is kleiner dan het gewicht: de last komt niet omhoog.');}
+  else{const o=A.hef,h=K.hef(o,A.stand,A.x);
+    el.innerHTML=r('Stuurventiel',`<span class="fasenaam">${K.STANDEN[A.stand].naam}</span>: ${K.STANDEN[A.stand].wat}`)+r('Nodige druk (F : A)',`${komma(h.pNodig,0)} bar`)+r('Manometer',`<b>${komma(h.p,0)} bar</b>`)+
+      r('Snelheid',h.beweegt?`${komma(Math.abs(h.v)*100,1)} cm/s`:'0')+r('Hoogste last bij deze instelling',`${komma(K.maxLast(o),1)} kN`)+r('Vermogen p · Q',`${komma(h.PW/1000,2)} kW`);
+    caption('Hefplatform',h.overdruk?'De druk loopt op tot het overdrukventiel opengaat. Alle olie gaat terug naar de tank.':K.STANDEN[A.stand].wat+'.');}
+}
+const sl=(id,label,min,max,stap,w,eenh)=>`<div class="schuif"><label for="${id}">${label} <span class="waarde" id="${id}w">${w} ${eenh}</span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${w}"></div>`;
+function renderVrij(){
+  A.markeer=null;A.demo=false;
+  const opties=K.INSTALLATIES.map(x=>[x.id,x.naam]);let inh='';
+  if(A.inst==='krik'){const o=A.krik;inh=`<div class="knoprij"><button type="button" class="btn" id="vpomp" aria-pressed="${A.pompen}">${A.pompen?'Stop met pompen':'Pompen'}</button><button type="button" class="btn sec" id="vaftap">Aftapkraan open: laten zakken</button></div>
+    ${sl('vd1','Kleine zuiger',K.KRIK.d1Min,K.KRIK.d1Max,1,o.d1,'mm')}${sl('vd2','Grote zuiger',K.KRIK.d2Min,K.KRIK.d2Max,5,o.d2,'mm')}${sl('vF1','Kracht op de kleine zuiger',K.KRIK.F1Min,K.KRIK.F1Max,10,o.F1,'N')}${sl('vm','Last',K.KRIK.mMin,K.KRIK.mMax,50,o.m,'kg')}`;}
+  else{const o=A.hef;inh=`<div class="knoprij" role="group" aria-label="Stand van het stuurventiel">${Object.values(K.STANDEN).map(x=>`<button type="button" class="btn sec" data-stand="${x.id}" aria-pressed="${A.stand===x.id}">${x.naam[0].toUpperCase()+x.naam.slice(1)}</button>`).join('')}</div>
+    ${sl('vF','Last',K.HEF.Fmin,K.HEF.Fmax,5,o.F,'kN')}${sl('vQ','Debiet van de pomp',K.HEF.Qmin,K.HEF.Qmax,1,o.Q,'L/min')}${sl('vp','Overdrukventiel',K.HEF.pmaxMin,K.HEF.pmaxMax,10,o.pmax,'bar')}${sl('vD','Zuigerdiameter',K.HEF.Dmin,K.HEF.Dmax,1,o.D,'mm')}`;}
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies de krik of het hefplatform. Verander de getallen en kijk wat er gebeurt met de druk, de kracht en de snelheid.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een installatie en probeer het uit.</p>
+    <div class="pick"><div class="picklabel">Kies een installatie <span>(${K.INSTALLATIES.length} installaties)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige installatie">←</button>
+        <select id="vkies" aria-label="Installatie">${opties.map(([id,n])=>`<option value="${id}" ${id===A.inst?'selected':''}>${n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende installatie">→</button></div></div>
+    ${inh}
+    <table class="telling status"><tbody id="vstatus"></tbody></table></section>
+    <section class="card"><h2>Twee regels</h2><table class="telling"><tbody>
+      <tr><td>De <b>last</b> bepaalt de <b>druk</b></td><td class="formule">p = F : A</td></tr>
+      <tr><td>Het <b>debiet</b> bepaalt de <b>snelheid</b></td><td class="formule">v = Q : A</td></tr></tbody></table></section>`;
+  const kies=id=>{A.inst=id;bewaarInst();renderVrij();legenda();tekenAlles();};
+  $('#vkies').onchange=e=>kies(e.target.value);
+  const i=opties.findIndex(o=>o[0]===A.inst);$('#vvor').onclick=()=>kies(opties[(i+1)%2][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%2][0]);
+  const bind=(id,obj,key,eenh)=>{const e=$('#'+id);if(e)e.oninput=()=>{A[obj][key]=+e.value;$('#'+id+'w').textContent=`${e.value} ${eenh}`;bewaarInst();tekenAlles();};};
+  bind('vd1','krik','d1','mm');bind('vd2','krik','d2','mm');bind('vF1','krik','F1','N');bind('vm','krik','m','kg');
+  bind('vF','hef','F','kN');bind('vQ','hef','Q','L/min');bind('vp','hef','pmax','bar');bind('vD','hef','D','mm');
+  if($('#vpomp'))$('#vpomp').onclick=()=>{A.pompen=!A.pompen;if(A.pompen&&!A.speelt)zetSpelen(true);$('#vpomp').setAttribute('aria-pressed',String(A.pompen));$('#vpomp').textContent=A.pompen?'Stop met pompen':'Pompen';};
+  if($('#vaftap'))$('#vaftap').onclick=()=>{A.hoogte=0;A.pompen=false;renderVrij();tekenAlles();};
+  $('#left').querySelectorAll('[data-stand]').forEach(b=>b.onclick=()=>{A.stand=b.dataset.stand;$('#left').querySelectorAll('[data-stand]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tekenAlles();});
+  statusBij();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. Druk',x:'krik',p:'<b>Druk</b> is kracht per oppervlakte: <span class="formule">p = F : A</span>. Duw je met 200 N op een zuiger van 1,77 cm², dan is de druk 113 N/cm². In de techniek reken je in <b>bar</b>: 1 bar = 10 N/cm² = 100 000 Pa.'},
+  {t:'2. De wet van Pascal',x:'krik',pomp:true,p:'In een afgesloten vloeistof is de druk <b>overal even groot</b>. De olie geeft de druk van de kleine zuiger door aan de grote zuiger. De grote zuiger heeft een grotere oppervlakte, dus een grotere kracht: <span class="formule">F₂ = F₁ · A₂ : A₁</span>.'},
+  {t:'3. Kracht maal weg',x:'krik',pomp:true,p:'Je krijgt geen energie cadeau. De olie die de kleine zuiger wegduwt, verdeelt zich over de grote zuiger. Die gaat dus maar een klein stukje omhoog: <span class="formule">s₂ = s₁ · A₁ : A₂</span>. Kracht maal weg is aan beide kanten gelijk. De <b>terugslagkleppen</b> zorgen dat de last niet terugzakt.'},
+  {t:'4. Een hydraulisch systeem',x:'hef',namen:true,stand:'midden',p:'Een <b>pomp</b> zuigt olie uit de <b>tank</b> en pompt die rond. Het <b>stuurventiel</b> stuurt de olie naar de <b>cilinder</b>. Het <b>overdrukventiel</b> beveiligt het systeem. Op de <b>manometer</b> lees je de druk af.'},
+  {t:'5. Het stuurventiel',x:'hef',demo:true,p:'Een 4/3-ventiel heeft 4 aansluitingen (P pomp, T tank, A en B naar de cilinder) en 3 standen. <b>Heffen</b>: P naar A, de olie duwt de zuiger omhoog. <b>Zakken</b>: P naar B. <b>Middenstand</b>: A en B dicht, het platform blijft staan en de pomp draait drukloos rond naar de tank.'},
+  {t:'6. De last bepaalt de druk',x:'hef',demo:true,p:'Een pomp maakt geen druk, maar een <b>debiet</b>: liters per minuut. De druk ontstaat door de last: <span class="formule">p = F : A</span>. Zonder last is de druk bijna 0. Met een zwaardere last loopt de druk op.'},
+  {t:'7. Het overdrukventiel',x:'hef',stand:'uit',F:90,p:'Is de last te zwaar, of staat de cilinder aan het eind, dan kan de olie nergens heen. De druk stijgt tot het <b>overdrukventiel</b> opengaat. Dan gaat alle olie terug naar de tank. Zo knapt er niets. De hoogste last is <span class="formule">F = p<sub>max</sub> · A</span>.'},
+  {t:'8. Debiet en snelheid',x:'hef',demo:true,p:'Het debiet bepaalt hoe snel de cilinder gaat: <span class="formule">v = Q : A</span>. Bij het zakken gaat de olie naar de stangzijde. Daar is minder ruimte (de <b>ringoppervlakte</b>), dus de cilinder gaat sneller in dan uit, maar met minder kracht.'},
+  {t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte.'},
+];
+let W=0,walkTimer=null;
+function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:15,d2:60,F1:200,m:1000};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.markeer=null;A.demo=!!w.demo;demoT=0;
+  A.stand=w.stand||'midden';A.x=w.stand==='uit'?0.05:0.4;A.pompen=!!w.pomp;A.hoogte=0;zetSpelen(!MINDER);
+  caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>
+      <tr><td>Oppervlakte zuiger</td><td class="formule">A = ¼ · π · d²</td></tr>
+      <tr><td>Druk</td><td class="formule">p = F : A &nbsp;(1 bar = 10 N/cm²)</td></tr>
+      <tr><td>Pascal</td><td class="formule">F₂ = F₁ · A₂ : A₁ &nbsp;en&nbsp; s₂ = s₁ · A₁ : A₂</td></tr>
+      <tr><td>Snelheid</td><td class="formule">v = Q : A</td></tr>
+      <tr><td>Ringoppervlakte</td><td class="formule">A<sub>ring</sub> = A<sub>zuiger</sub> − A<sub>stang</sub></td></tr>
+      <tr><td>Vermogen</td><td class="formule">P = p · Q &nbsp;(kW = bar · L/min : 600)</td></tr></tbody></table>
+      <h3>Het stuurventiel (4/3)</h3>
+      <table class="telling"><tbody>${Object.values(K.STANDEN).map(x=>`<tr><td>${x.naam}</td><td>${x.wat}</td></tr>`).join('')}</tbody></table></section>`;
+  const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- Oefenen ---------- */
+const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function beeldVoorVraag(){
+  const b=Q.beeld;A.inst=b.inst;A.krik={d1:b.d1||15,d2:b.d2||60,F1:200,m:1000};A.hef={D:b.D||63,Q:b.Q||20,pmax:160,F:20};
+  A.stand=b.stand||'midden';A.x=0.3;A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.hoogte=0;
+  A.demo=!!b.wachten&&b.inst==='hef';demoT=0;A.pompen=!!b.wachten&&b.inst==='krik';
+  zetSpelen(!MINDER);syncChips();legenda();
+  caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.voorAntwoord?'Kijk goed naar het beeld.':'Het beeld hoort bij het onderwerp.');
+}
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  A.markeer=null;A.demo=false;A.pompen=false;A.waarden=true;
+  const next=K.NIVEAUS.find(l=>!PROG[l.id]?.mastered)||K.NIVEAUS.at(-1);
+  caption('Oefenen','Kies een onderdeel van het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.NIVEAUS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${fx(l.zin)}</span><span class="ex">${fx(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. Met ${MASTER} foutloos beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
+  Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);
+  if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
+  Q.stap=Q.zicht.indexOf(true);
+  beeldVoorVraag();render();
+  $('#left .choice, #left input')?.focus();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${fx(t)}</p></div>`;
+  return `<p class="hand">${fx(t)}</p>`;
+}
+function fmt(s,v){return komma(v,s.tol===0?0:Math.abs(v)<1?4:1);}
+function stapHtml(s,i){
+  if(!Q.zicht[i]||i>Q.stap&&!Q.klaar)return '';
+  const klaar=i<Q.stap||Q.klaar,nr=Q.zicht.slice(0,i+1).filter(Boolean).length;
+  let inv;
+  if(s.soort==='keuze')inv=`<div class="choices">${s.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${k}" ${klaar?'disabled':''}>${fx(t)}</button>`).join('')}</div>`;
+  else inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${fx(s.titel)}${s.eenheid?` (in ${esc(s.eenheid)})`:''}</label>
+      <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${fmt(s,s.antwoord)}"`:''}><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${fx(s.titel)}</h3>
+    ${!klaar?hint(s.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
+}
+function renderVraag(){
+  const L=K.NIVEAUS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="voordoen">Doe alles voor</button><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${fx(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.4vw,1.8rem)">${fx(Q.groot)}</div></div>
+    ${Q.stappen.map(stapHtml).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;A.markeer=null;A.demo=false;A.pompen=false;A.waarden=true;zetSpelen(!MINDER);render();};
+  $('#voordoen').onclick=voordoen;$('#voordoen').hidden=Q.klaar;
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;
+    if(k===s.goed)return stapGoed(i);
+    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.getalGoed(s,v))return stapGoed(i);
+    Q.fout=true;fb.className='fb bad';
+    const a=s.antwoord,r=v/a;
+    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
+      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+  }));
+  if(Q.klaar)toonAfsluiting();
+}
+function stapGoed(i){
+  const volgende=Q.zicht.findIndex((z,k)=>k>i&&z);
+  if(volgende>0){Q.stap=volgende;renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b> Ga door met de volgende stap.';$(`#left [data-s="${volgende}"], #in${volgende}`)?.focus();return;}
+  Q.klaar=true;afronden();
+}
+function afronden(){
+  const schoon=!Q.fout&&!Q.voorgedaan;R.res.push({ok:schoon,t:Q.kort});schoon?R.goed++:R.fout++;
+  Q.melding=Q.voorgedaan?'':adapt(schoon);
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  if(Q.beeld.markeer)A.namen=true;
+  A.waarden=true;
+  renderVraag();syncChips();tekenAlles();
+}
+function toonAfsluiting(){
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`<div class="fb ${Q.voorgedaan?'info':'good'}">${Q.voorgedaan?'<b>Voorgedaan.</b> Deze vraag telt niet als foutloos.':'<b>Goed!</b>'} ${fx(Q.kort)}.</div>
+    <div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button><button type="button" class="btn sec" id="legUit" aria-expanded="${Q.voorgedaan?'true':'false'}">Leg uit</button></div>
+    <div class="fb info uitleg-opg" id="opgUitleg" ${Q.voorgedaan?'':'hidden'}>${fx(Q.uitleg)}</div>${Q.melding||''}`;
+  $('#legUit').onclick=()=>{const u=$('#opgUitleg');u.hidden=!u.hidden;$('#legUit').setAttribute('aria-expanded',String(!u.hidden));};
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
+  $('#verder').focus();
+}
+function voordoen(){Q.voorgedaan=true;Q.klaar=true;Q.stap=Q.stappen.length;Q.zicht=Q.stappen.map(()=>true);afronden();}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${fx(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+zetSpelen(A.speelt);render();requestAnimationFrame(stap);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

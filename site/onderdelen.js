@@ -832,6 +832,15 @@ window.ONDERDELEN = [
     bestand: "techniek/stoomlab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Hydrauliek",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Pomp een hydraulische krik op en bedien een hefplatform met pomp, overdrukventiel, stuurventiel en cilinder. Reken met druk, kracht, debiet en snelheid.",
+    plaatje: "img/hydraulieklab.jpg",
+    bestand: "techniek/hydraulieklab/"
+  },
+  {
     vak: "techniek", onderwerp: "installaties",
     titel: "Warmtepomp en koelkast",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
