@@ -50,4 +50,20 @@ export const hergebruik = {
   ids:['c.graph'],
   grens:'Vul de tabel in, kies een schaal, plaats vier punten en leg de lijn met twee punten vast.',
  },
+ 'rk.g.030': {
+  ids:['b.order','b.compare'],
+  grens:'Orden meerdere waarden bij oplopende of aflopende opdrachten. Gebruik Breuken vergelijken voor de gelijkheid van twee waarden.',
+ },
+ 'rk.g.035': {
+  ids:['rk.g.035'],
+  grens:'Bereken het aantal keer dat de ene breukwaarde in de andere past. De omkeerfactor wordt ook apart gevraagd. De deler is nooit nul.',
+ },
+ 'rk.g.040': {
+  ids:['rk.g.040'],
+  grens:'Bereken een product of ontbrekende factor. De schattingsvariant vraagt de uitkomst op een heel getal.',
+ },
+ 'rk.m.010': {
+  ids:['rk.m.010'],
+  grens:'Oefen meetstappen, afronden, meetintervallen en de beslissing of een verschil aantoonbaar is. Een open praktijkmeting vraagt eigen beoordeling.',
+ },
 };

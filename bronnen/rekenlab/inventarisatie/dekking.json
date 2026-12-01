@@ -3186,16 +3186,17 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "b.order"
+        "b.order",
+        "b.compare"
       ],
       "sourcePrototype": null,
       "evidence": [
@@ -3204,10 +3205,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling."
+          "boundary": "Orden meerdere waarden bij oplopende of aflopende opdrachten. Gebruik Breuken vergelijken voor de gelijkheid van twee waarden."
         }
       ],
-      "missing": "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "choice",
@@ -3220,7 +3221,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3264,7 +3265,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Ordening beschikbaar; expliciete gelijke-waardencontracten vragen aanvulling."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.11"
@@ -3743,9 +3744,9 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -3761,10 +3762,10 @@
           "tests": [
             "bronnen/rekenlab/integratie4l/integration.test.mjs"
           ],
-          "boundary": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
+          "boundary": "Bereken het aantal keer dat de ene breukwaarde in de andere past. De omkeerfactor wordt ook apart gevraagd. De deler is nooit nul."
         }
       ],
-      "missing": "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3776,7 +3777,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3827,7 +3828,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Exact breukquotiënt en omkeerfactor; geen zelfstandig gekozen model voor breukdeling."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.12"
@@ -4290,9 +4291,9 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -4308,10 +4309,10 @@
           "tests": [
             "bronnen/rekenlab/bouwronde2b/tests/generatoren.test.mjs"
           ],
-          "boundary": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd."
+          "boundary": "Bereken een product of ontbrekende factor. De schattingsvariant vraagt de uitkomst op een heel getal."
         }
       ],
-      "missing": "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number"
@@ -4323,7 +4324,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4373,7 +4374,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Exact product; orde-van-groottecontrole niet altijd zelfstandig bevraagd."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.13"
@@ -9710,9 +9711,9 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "gedeeltelijk_actief",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -9728,10 +9729,10 @@
           "tests": [
             "bronnen/rekenlab/meetprecisie-integratie/integration.test.mjs"
           ],
-          "boundary": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
+          "boundary": "Oefen meetstappen, afronden, meetintervallen en de beslissing of een verschil aantoonbaar is. Een open praktijkmeting vraagt eigen beoordeling."
         }
       ],
-      "missing": "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -9744,7 +9745,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijk_actief",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -9794,7 +9795,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Instrumentprecisie en afrondintervallen in de vrijgegeven schaalvormen; open schattingen en vrije rechtvaardiging blijven buiten het bewijs."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.m.02"
