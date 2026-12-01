@@ -174,12 +174,12 @@ async def main():
             check(media and all(n.endswith('.png') for n in media), f'Word: afbeeldingen als PNG in het bestand ({len(media)})')
             await pg.reload(); await pg.wait_for_selector('#s-kiezen:not([hidden])')
             # Word met formules: echte Word-vergelijkingen (m:oMath)
-            vf = [v for v in idx['vakken'] if 'vwo' in v['niveau']]
+            vf = [v for v in idx['vakken'] if '\\frac' in open(os.path.join(DATA, v['bestand']), encoding='utf-8').read()]
             if vf:
                 async with pg.expect_download() as d:
                     await pg.evaluate("""async (v) => {
                       const bank = ETKern.prepare(await (await fetch('data/' + v.bestand)).json());
-                      const met = bank.vragen.filter(q => /\\frac|\\sqrt|\^\{/.test(q.tekst + q.cv)).slice(0, 4);
+                      const met = bank.vragen.filter(q => /\\\\frac|\\\\sqrt|\\^\\{/.test(q.tekst + q.cv)).slice(0, 4);
                       await ETWord.maak(bank, v, met, 0);
                     }""", vf[-1])
                 xml = zipfile.ZipFile(await (await d.value).path()).read('word/document.xml').decode('utf-8')

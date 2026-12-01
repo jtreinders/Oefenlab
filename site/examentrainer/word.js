@@ -19,6 +19,20 @@
     return laden;
   }
 
+  /* KaTeX is nodig om formules om te zetten; normaal heeft de trainer het al geladen */
+  var katexLaden = null;
+  function laadKatex() {
+    if (window.katex) return Promise.resolve();
+    if (!katexLaden) katexLaden = new Promise(function (ok) {
+      var s = document.createElement("script");
+      s.src = "lib/katex/katex.min.js?v=e8d8855059";
+      s.onload = function () { ok(); };
+      s.onerror = function () { katexLaden = null; ok(); };
+      document.head.appendChild(s);
+    });
+    return katexLaden;
+  }
+
   /* afbeelding ophalen: bytes en afmetingen (op ca. 150 dpi gemaakt → × 0,64 voor de examengrootte).
      Word kent geen WebP: zo'n afbeelding wordt in de browser omgezet naar PNG. */
   function naarPng(blob) {
@@ -162,7 +176,7 @@
         K.imgNames(t).forEach(function (n) { paden[q.ex + "|" + n] = K.imgPath(q.ex, n); });
       });
     });
-    return laadDocx().then(function () {
+    return laadDocx().then(function () { return bank.formules ? laadKatex() : null; }).then(function () {
       return Promise.all(Object.keys(paden).map(function (k) {
         return haalAfbeelding(paden[k]).then(function (im) { cache[k] = im; }, function () { cache[k] = null; });
       }));

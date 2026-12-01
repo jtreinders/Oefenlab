@@ -4,7 +4,7 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
 
 1. Haal de nieuwste Toetsenbank op (`jtreinders/toetsenbank`, branch `main`).
 2. Export, vanuit de Toetsenbank-map:
-   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt economie-gt natuurkunde-vwo wiskunde-b-vwo --vervang`
+   `python3 -I scripts/export_web.py <oefenlab>/site/examentrainer/data --vak nask2-gt nask1-gt nask1-kb wiskunde-gt biologie-gt economie-gt aardrijkskunde-gt natuurkunde-vwo wiskunde-b-vwo biologie-vwo aardrijkskunde-vwo nederlands-vwo --vervang`
    (`--vervang` is nodig omdat stap 3 de PNG's vervangt door WebP; het script ruimt dan de oude bestanden op.)
 3. Afbeeldingen naar WebP (besluit JT 30-11-2026):
    `python3 bronnen/examentrainer/webp.py site/examentrainer/data`
