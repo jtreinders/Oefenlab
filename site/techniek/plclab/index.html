@@ -115,11 +115,36 @@ function plcSvg(){
   I0.ingangen.forEach((a,i)=>{o+=led(330+i*40,54,!!IN[a.adres],a.adres);});
   o+=tekst(316,88,'uitgangen',{s:10,k:'#55647e'});
   I0.uitgangen.forEach((a,i)=>{o+=led(330+i*40,100,!!M[a.adres],a.adres);});
+  I0.ingangen.forEach((a,i)=>{o+=`<rect x="303" y="${42+i*14}" width="6" height="8" fill="${ink}"/>`;});
+  I0.uitgangen.forEach((a,i)=>{o+=`<rect x="${396+i*24}" y="133" width="8" height="6" fill="${ink}"/>`;});
   const t1=M.T.T1;if(t1)o+=tekst(444,130,`T1: ${komma(t1.et,1)} s van 0,5 s`,{s:10,k:'#55647e',a:'end'});
   return o+'</g>';
 }
-const knopSvg=(id,x,y,kleur,ingedrukt,label)=>`<g data-deel="${id}"><rect x="${x-20}" y="${y-20}" width="40" height="40" rx="6" fill="#cbd2db" stroke="${ink}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${ingedrukt?11:14}" fill="${kleur}" stroke="${ink}" stroke-width="2"/></g>`+tekst(x,y+34,label,{a:'middle',s:11,b:true});
-const lamp=(id,x,y,aan,kleur,label)=>`<g data-deel="${id}"><circle cx="${x}" cy="${y}" r="13" fill="${aan?kleur:'#f3f4f6'}" stroke="${ink}" stroke-width="2"/>${aan?`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="${kleur}" stroke-width="2" opacity=".5"/>`:''}</g>`+tekst(x,y+30,label,{a:'middle',s:11});
+const knopSvg=(id,x,y,kleur,ingedrukt,label)=>`<g data-deel="${id}"><rect x="${x-20}" y="${y-20}" width="40" height="40" rx="6" fill="#cbd2db" stroke="${ink}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${ingedrukt?11:14}" fill="${kleur}" stroke="${ink}" stroke-width="2"/></g>`+(A.namen?'':tekst(x,y+34,label,{a:'middle',s:11,b:true}));
+const lamp=(id,x,y,aan,kleur,label)=>`<g data-deel="${id}"><circle cx="${x}" cy="${y}" r="13" fill="${aan?kleur:'#f3f4f6'}" stroke="${ink}" stroke-width="2"/>${aan?`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="${kleur}" stroke-width="2" opacity=".5"/>`:''}</g>`+(A.namen?'':tekst(x,y+30,label,{a:'middle',s:11}));
+
+/* ---------- bedrading: elke knop, sensor en uitgang heeft een eigen draad naar de PLC ---------- */
+const DRAAD={
+  band:{i:[[50,150],[110,150],[null,210]],q:[[424,262],[390,157]]},
+  tank:{i:[[326,()=>356-200*K.TANK.laag],[326,()=>356-200*K.TANK.hoog],[65,146]],q:[[90,320],[410,249]]},
+  pers:{i:[[50,310],[410,310],[300,230]],q:[[173,95],[100,137]]},
+};
+function draden(){
+  const d=DRAAD[A.inst];let o='';
+  const lijn=(pt,aan,breuk)=>{const p=pt.map(q=>q.join(' ')).join(' L');return `<path d="M${p}" fill="none" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><path d="M${p}" fill="none" stroke="${aan&&!A.stil?'#22c55e':'#d1d5db'}" stroke-width="2" stroke-linejoin="round"/>`;};
+  const fx0=20+380*(K.BAND.foto[0]+K.BAND.foto[1])/2;
+  // ingangen komen links binnen, uitgangen gaan onder weg
+  d.i.forEach(([x,y],k)=>{x=x??fx0;y=typeof y==='function'?y():y;const ty=46+k*14,lane=144+k*6,pad=[[x,y],[x,lane],[296-k*6,lane],[296-k*6,ty],[306,ty]];
+    const adres=I0.ingangen[k].adres,breuk=A.storing==='stopdraad'&&adres==='I0.1';
+    o+=lijn(pad,!!IN[adres]);if(breuk)o+=`<path d="M${x-8} ${y-10} l16 -6 M${x-8} ${y-4} l16 -6" stroke="#b3261e" stroke-width="3"/>`+`<rect x="${x-4}" y="${y-14}" width="8" height="12" fill="#fff"/>`;});
+  d.q.forEach(([x,y],k)=>{const tx=400+k*24,lane=148+k*6+(A.inst==='band'?0:0),pad=[[tx,136],[tx,lane],[x,lane],[x,y]];
+    const adres=I0.uitgangen[k].adres;let aan=!!M[adres];
+    o+=lijn(pad,aan);
+    if(A.inst==='band'&&k===0){const kapot=A.storing==='motordefect';o+=`<g data-deel="beveiliging"><rect x="${x-9}" y="${(lane+y)/2-8}" width="18" height="16" rx="2" fill="${kapot?'#fecaca':'#fff'}" stroke="${ink}" stroke-width="1.5"/><path d="M${x-5} ${(lane+y)/2+4} l10 -8" stroke="${ink}" stroke-width="1.5"/></g>`;}});
+  // voeding
+  o+=lijn([[290,22],[306,22]],true)+`<g data-deel="voeding"><rect x="236" y="10" width="54" height="24" rx="4" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(263,27,'24 V',{a:'middle',s:12,b:true})}</g>`;
+  return o;
+}
 
 /* ---------- installaties tekenen ---------- */
 function bandSvg(){
@@ -132,10 +157,12 @@ function bandSvg(){
   o+=`<g data-deel="band"><rect x="20" y="268" width="380" height="22" rx="11" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`;
   for(let x=20-24+off;x<400;x+=24)if(x>24&&x<396)o+=`<line x1="${x}" y1="270" x2="${x}" y2="288" stroke="#9ca3af" stroke-width="2"/>`;
   o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/></g>`;
+  o+=`<line x1="389" y1="279" x2="404" y2="279" stroke="${ink}" stroke-width="5"/>`;
   o+=`<g data-deel="motor"><rect x="400" y="262" width="48" height="34" rx="5" fill="${loopt?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${tekst(424,284,'M',{a:'middle',s:15,b:true})}</g>`;
   // fotocel
   const fx0=X((K.BAND.foto[0]+K.BAND.foto[1])/2),ziet=!!IN['I0.2'];
   o+=`<g data-deel="fotocel"><rect x="${fx0-14}" y="210" width="28" height="16" rx="3" fill="#374151" stroke="${ink}"/><line x1="${fx0-12}" y1="226" x2="${fx0-12}" y2="268" stroke="#9ca3af" stroke-width="3"/></g>`;
+  o+=`<g data-deel="reflector"><rect x="${fx0-7}" y="260" width="14" height="6" fill="#fde68a" stroke="${ink}"/></g>`;
   o+=`<line x1="${fx0}" y1="226" x2="${fx0}" y2="266" stroke="${ziet?'#dc2626':'#f87171'}" stroke-width="2" stroke-dasharray="${ziet?'0':'4 3'}"/>`;
   for(const p of S.pakketten)o+=`<g><rect x="${X(p)-18}" y="236" width="36" height="32" rx="2" fill="#d6a76c" stroke="${ink}" stroke-width="1.5"/><line x1="${X(p)-18}" y1="246" x2="${X(p)+18}" y2="246" stroke="#a16207"/></g>`;
   if(S.gevallen)o+=tekst(410,320,`${S.gevallen} van de band gevallen`,{a:'end',s:11,k:'#b3261e',b:true});
@@ -145,50 +172,59 @@ function bandSvg(){
 function tankSvg(){
   const Q=K.werkelijk(M,A.storing),pomp=Q('Q0.0'),y=n=>356-200*n,lvl=y(S.niveau);
   let o=`<g data-deel="automaat"><rect x="30" y="146" width="70" height="44" rx="6" fill="#cbd2db" stroke="${ink}" stroke-width="1.5"/><rect x="${S.knop.automaat?62:38}" y="154" width="30" height="28" rx="4" fill="${S.knop.automaat?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`+tekst(65,206,`automaat ${S.knop.automaat?'aan':'uit'}`,{a:'middle',s:11,b:true});
+  o+=`<g data-deel="voorraad"><rect x="6" y="322" width="44" height="50" rx="3" fill="#f8fafc" stroke="${ink}" stroke-width="2"/><rect x="8" y="336" width="40" height="34" fill="#93c5fd" opacity=".85"/></g>`;
   o+=lamp('lamp',410,262,!!M['Q0.1'],'#3b82f6','tank vol');
   o+=`<g data-deel="tank"><rect x="170" y="150" width="140" height="208" fill="#f8fafc" stroke="${ink}" stroke-width="2.5"/></g>`;
   o+=`<rect x="172" y="${lvl}" width="136" height="${356-lvl}" fill="#93c5fd" opacity=".85"/>`;
   if(S.over)o+=`<path d="M170 152 q-12 10 -10 40 M310 152 q12 10 10 40" stroke="#3b82f6" stroke-width="5" fill="none"/>`+tekst(240,140,'De tank loopt over!',{a:'middle',s:13,b:true,k:'#b3261e'});
   // sensoren
-  const sens=(id,n,naam,adres)=>`<g data-deel="${id}"><rect x="296" y="${y(n)-5}" width="30" height="10" rx="2" fill="#374151" stroke="${ink}"/><circle cx="300" cy="${y(n)}" r="3" fill="${IN[adres]&&!A.stil?LEDAAN:'#9ca3af'}"/></g>`+tekst(332,y(n)+4,naam,{s:11});
+  const sens=(id,n,naam,adres)=>`<g data-deel="${id}"><rect x="296" y="${y(n)-5}" width="30" height="10" rx="2" fill="#374151" stroke="${ink}"/><circle cx="300" cy="${y(n)}" r="3" fill="${IN[adres]&&!A.stil?LEDAAN:'#9ca3af'}"/></g>`+(A.namen?'':tekst(332,y(n)+4,naam,{s:11}));
   o+=sens('laag',K.TANK.laag,'sensor laag','I0.0')+sens('hoog',K.TANK.hoog,'sensor hoog','I0.1');
   // pomp en leiding
   const r=pomp?tijd*6:0;
-  o+=`<path d="M40 340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${ink}" stroke-width="8"/><path d="M40 340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${pomp?'#93c5fd':'#e5e7eb'}" stroke-width="4"/>`;
-  o+=`<g data-deel="pomp"><circle cx="90" cy="340" r="20" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>`<line x1="90" y1="340" x2="${90+14*Math.cos(r+i*2.09)}" y2="${340+14*Math.sin(r+i*2.09)}" stroke="${ink}" stroke-width="3"/>`).join('')}</g>`+tekst(90,374,'pomp',{a:'middle',s:11,b:true});
+  o+=`<path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${ink}" stroke-width="8"/><path d="M28 360 V340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${pomp?'#93c5fd':'#e5e7eb'}" stroke-width="4"/>`;
+  o+=`<g data-deel="pomp"><circle cx="90" cy="340" r="20" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>`<line x1="90" y1="340" x2="${90+14*Math.cos(r+i*2.09)}" y2="${340+14*Math.sin(r+i*2.09)}" stroke="${ink}" stroke-width="3"/>`).join('')}</g>`+(A.namen?'':tekst(90,374,'pomp',{a:'middle',s:11,b:true}));
   // kraan
   o+=`<g data-deel="kraan"><path d="M310 346 H350 V360" fill="none" stroke="${ink}" stroke-width="8"/><rect x="322" y="336" width="14" height="20" fill="${S.kraan?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`;
   if(S.kraan&&S.niveau>0.01)for(let i=0;i<3;i++){const yy=362+((tijd*40+i*6)%16);o+=`<circle cx="350" cy="${yy}" r="2.5" fill="#3b82f6"/>`;}
-  o+=tekst(370,356,`kraan ${S.kraan?'open':'dicht'}`,{s:11});
+  if(!A.namen)o+=tekst(370,356,`kraan ${S.kraan?'open':'dicht'}`,{s:11});
   return o;
 }
 function persSvg(){
   const ry=160+S.ram*120,gevaar=!!M['Q0.1'];
   let o=knopSvg('links',50,330,'#111827',S.knop.links,'knop links')+knopSvg('rechts',410,330,'#111827',S.knop.rechts,'knop rechts');
-  o+=lamp('lamp',230,150,gevaar&&(Math.floor(tijd*3)%2===0||MINDER),'#f59e0b','gevaar');
-  o+=`<g data-deel="pers"><rect x="140" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="306" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="140" y="124" width="180" height="16" fill="#6b7280" stroke="${ink}"/>`+
-    `<rect x="226" y="140" width="8" height="${ry-140}" fill="#6b7280" stroke="${ink}"/><rect x="180" y="${ry}" width="100" height="40" rx="3" fill="#cbd2db" stroke="${ink}" stroke-width="2"/>`+
-    `<rect x="160" y="334" width="140" height="20" fill="#6b7280" stroke="${ink}"/><rect x="200" y="318" width="60" height="16" fill="#d6a76c" stroke="${ink}"/></g>`;
+  o+=lamp('lamp',100,150,gevaar&&(Math.floor(tijd*3)%2===0||MINDER),'#f59e0b','gevaar');
+  o+=`<g data-deel="frame"><rect x="140" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="306" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="140" y="124" width="180" height="16" fill="#6b7280" stroke="${ink}"/>`+
+    `<rect x="160" y="334" width="140" height="20" fill="#6b7280" stroke="${ink}"/><rect x="200" y="318" width="60" height="16" fill="#d6a76c" stroke="${ink}"/></g>`+
+    `<g data-deel="pers"><rect x="226" y="124" width="8" height="${ry-124}" fill="#6b7280" stroke="${ink}"/><rect x="180" y="${ry}" width="100" height="40" rx="3" fill="#cbd2db" stroke="${ink}" stroke-width="2"/>`+
+    `</g>`;
+  // hydraulische cilinder met magneetventiel
+  const omlaag=!!K.werkelijk(M,A.storing)('Q0.0');
+  o+=`<path d="M186 104 H172 V60 H222 M186 86 H200 V68 H222" fill="none" stroke="${ink}" stroke-width="4"/><path d="M186 104 H172 V60 H222" fill="none" stroke="${omlaag?'#dc2626':'#93c5fd'}" stroke-width="2"/>`;
+  o+=`<g data-deel="cilinder"><rect x="216" y="50" width="28" height="74" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="218" y="${54+S.ram*50}" width="24" height="8" fill="#6b7280"/></g>`;
+  o+=`<g data-deel="ventiel"><rect x="160" y="80" width="26" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="150" y="88" width="10" height="14" fill="${omlaag?'#fde3cf':'#dfe3ea'}" stroke="${ink}"/></g>`;
   // lichtscherm
   const vrij=!S.hand;
   o+=`<g data-deel="scherm"><rect x="156" y="230" width="8" height="90" fill="#374151"/><rect x="296" y="230" width="8" height="90" fill="#374151"/></g>`;
   for(let y=240;y<=310;y+=14)o+=`<line x1="164" y1="${y}" x2="${S.hand&&y>=270&&y<=300?190:296}" y2="${y}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="${vrij?'5 4':'0'}" opacity="${vrij?0.55:1}"/>`;
   if(S.hand)o+=`<path d="M60 278 H170 q12 0 12 10 v8 q0 10 -12 10 H60 Z" fill="#f2c8a0" stroke="${ink}" stroke-width="1.5"/>`+tekst(100,272,'hand',{a:'middle',s:11});
-  if(S.raak)o+=tekst(230,112,'Raak! Dit mag nooit gebeuren.',{a:'middle',s:13,b:true,k:'#b3261e'});
+  if(S.raak)o+=tekst(230,30,'Raak! Dit mag nooit gebeuren.',{a:'middle',s:13,b:true,k:'#b3261e'});
   o+=tekst(230,374,M['Q0.0']?'De pers gaat omlaag.':'De pers staat stil of gaat omhoog.',{a:'middle',s:12,b:true,k:M['Q0.0']?'#b3261e':'#55647e'});
   return o;
 }
-const NAMEN={band:[['startknop',66,126],['stopknop',110,226],['fotocel',344,200],['motor',408,312],['band',200,310],['lamp',390,140]],
-  tank:[['automaat',65,140],['pomp',90,310],['laag',240,334],['hoog',240,200],['kraan',330,326],['lamp',410,232]],
-  pers:[['links',50,296],['rechts',410,296],['scherm',230,226],['pers',230,212],['lamp',272,154]]};
-const DEELNAAM={startknop:'startknop (I0.0)',stopknop:'stopknop (I0.1)',fotocel:'fotocel (I0.2)',motor:'motor (Q0.0)',band:'transportband',lamp:'lamp (Q0.1)',
-  automaat:'schakelaar (I0.2)',pomp:'pomp (Q0.0)',laag:'sensor laag (I0.0)',hoog:'sensor hoog (I0.1)',kraan:'kraan (hand)',links:'knop links (I0.0)',rechts:'knop rechts (I0.1)',scherm:'lichtscherm (I0.2)',pers:'pers (Q0.0)',plc:'PLC'};
+const NAMEN={band:[['startknop',4,118,'start'],['stopknop',140,214,'start'],['fotocel',330,198,'end'],['reflector',230,236,'end'],['lamp',456,190,'end'],['beveiliging',456,224,'end'],['motor',456,320,'end'],['band',200,312,'middle']],
+  tank:[['automaat',4,118,'start'],['voorraad',60,306,'start'],['pomp',120,372,'start'],['laag',456,330,'end'],['hoog',456,186,'end'],['kraan',456,372,'end'],['lamp',456,226,'end']],
+  pers:[['ventiel',4,76,'start'],['cilinder',4,40,'start'],['lamp',4,186,'start'],['links',4,286,'start'],['rechts',456,286,'end'],['scherm',456,206,'end'],['pers',456,250,'end']]};
+const DEELNAAM={voeding:'voeding 24 V',reflector:'reflector',beveiliging:'motorbeveiliging',voorraad:'voorraadbak',cilinder:'hydraulische cilinder',ventiel:'magneetventiel (Q0.0)',startknop:'startknop (I0.0)',stopknop:'stopknop (I0.1)',fotocel:'fotocel (I0.2)',motor:'motor (Q0.0)',band:'transportband',lamp:'lamp (Q0.1)',
+  automaat:'schakelaar (I0.2)',pomp:'pomp (Q0.0)',laag:'sensor laag (I0.0)',hoog:'sensor hoog (I0.1)',kraan:'kraan (hand)',links:'knop links (I0.0)',rechts:'knop rechts (I0.1)',scherm:'lichtscherm (I0.2)',pers:'persstempel',plc:'PLC'};
 function tekenBeeld(){
   const svg=$('#beeld');
-  svg.innerHTML=(A.inst==='band'?bandSvg():A.inst==='tank'?tankSvg():persSvg())+plcSvg()+'<g id="overlay"></g>';
+  svg.innerHTML=draden()+(A.inst==='band'?bandSvg():A.inst==='tank'?tankSvg():persSvg())+plcSvg()+'<g id="overlay"></g>';
   let o='';
   if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
-  if(A.namen)for(const [d,x,y] of NAMEN[A.inst]){const t=DEELNAAM[d],w=t.length*6.6+10;o+=`<rect x="${x-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x,y+1,t,{a:'middle',s:11})}`;}
+  if(A.namen)for(const [d,x,y,an] of NAMEN[A.inst]){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),t=DEELNAAM[d],w=t.length*6.6+10;
+    const x0=an==='start'?x:an==='end'?x-w:x-w/2,cx=b.x+b.width/2,cy=b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx,ay=cy<y-12?y-12:cy>y+6?y+6:y-3;
+    o+=`<line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}
   svg.querySelector('#overlay').innerHTML=o;
   svg.setAttribute('aria-label',`${I0.naam} met PLC. Ingangen: ${I0.ingangen.map(a=>`${a.adres} ${IN[a.adres]}`).join(', ')}. Uitgangen: ${I0.uitgangen.map(a=>`${a.adres} ${M[a.adres]?1:0}`).join(', ')}.`);
 }
@@ -342,11 +378,14 @@ const WALK=[
   {t:'3. De scan',x:'band',demo:true,ladder:true,p:'Een PLC werkt in een kringetje, de <b>scan</b>: 1. alle ingangen inlezen, 2. het programma van boven naar beneden uitrekenen, 3. de uitgangen schrijven. Dat gebeurt vele keren per seconde. Hier elke 20 ms.'},
   {t:'4. Het contactplan',x:'band',demo:true,ladder:true,p:'Een veelgebruikte programmeertaal is het <b>contactplan</b> (ladder). Links staat de plus, rechts de min. Elke rij heet een <b>sport</b>. Links in de sport staan <b>contacten</b>, rechts een <b>spoel</b>: de uitgang. Loopt er stroom tot de spoel, dan gaat de uitgang aan.'},
   {t:'5. Maak- en verbreekcontact',x:'band',ladder:true,storing:'stopdraad',p:'Een <b>maakcontact</b> <span class="symbool">| |</span> is dicht als de ingang 1 is. Een <b>verbreekcontact</b> <span class="symbool">|/|</span> is dicht als de ingang 0 is. De stopknop is in het echt aangesloten als verbreekcontact: in rust geeft hij 1. Breekt de draad, dan wordt het 0 en stopt de machine. Dat is <b>draadbreukveilig</b>. Hier zie je zo\'n draadbreuk: de band start niet.'},
-  {t:'6. EN en OF',x:'band',demo:true,ladder:true,p:'Contacten <b>in serie</b> (na elkaar) vormen een <b>EN</b>: ze moeten allemaal dicht zijn. Contacten <b>parallel</b> (naast elkaar) vormen een <b>OF</b>: één dicht contact is genoeg.'},
-  {t:'7. Zelfhouding',x:'band',demo:true,ladder:true,p:'Je drukt maar kort op start. Toch blijft de motor draaien. Dat komt door het contact <b>Q0.0</b> parallel aan de startknop: de uitgang houdt zichzelf vast. Dat heet <b>zelfhouding</b>. De stopknop of de fotocel verbreekt die.'},
-  {t:'8. Een niveauregeling',x:'tank',demo:true,ladder:true,p:'Bij de tank start de pomp als het water onder de lage sensor komt. Met zelfhouding blijft hij pompen tot de hoge sensor. Daartussen gebeurt niets. Zo slaat de pomp niet steeds aan en uit.'},
-  {t:'9. Timers en veiligheid',x:'pers',demo:true,ladder:true,p:'Een <b>TON</b> (inschakelvertraging) zet zijn uitgang pas aan als de ingang een tijdje 1 is. Bij de pers start T1 bij de eerste knop. De pers gaat alleen omlaag als je de tweede knop indrukt vóórdat T1 af is (0,5 s). Zo heb je twee handen nodig en zitten die niet in de pers.'},
-  {t:'10. Storing zoeken',x:'band',demo:true,ladder:true,storing:'fotocelvuil',p:'Zoek een storing met de LED\'s. <b>Ingang</b>: klopt de LED met wat er echt gebeurt? Hier brandt I0.2, maar er ligt geen pakket bij de fotocel: de fout zit vóór de PLC. <b>Uitgang</b>: brandt de LED, maar beweegt er niets? Dan zit de fout na de PLC.'},
+  {t:'6. Aansluiten',x:'band',namen:true,p:'Elke knop en sensor heeft een <b>eigen draad</b> naar een ingang. De voeding geeft 24 V. Is een ingang verbonden met 24 V, dan is het signaal 1 en brandt de LED. Een <b>maakknop</b> (start) maakt de verbinding als je drukt. Een <b>verbreekknop</b> (stop) is in rust dicht en verbreekt de verbinding als je drukt. Elke uitgang heeft ook een eigen draad, naar de motor of de lamp. Bij de motor zit nog een <b>motorbeveiliging</b>.'},
+  {t:'7. EN en OF',x:'band',demo:true,ladder:true,p:'Contacten <b>in serie</b> (na elkaar) vormen een <b>EN</b>: ze moeten allemaal dicht zijn. Contacten <b>parallel</b> (naast elkaar) vormen een <b>OF</b>: één dicht contact is genoeg.'},
+  {t:'8. Zelfhouding',x:'band',demo:true,ladder:true,p:'Je drukt maar kort op start. Toch blijft de motor draaien. Dat komt door het contact <b>Q0.0</b> parallel aan de startknop: de uitgang houdt zichzelf vast. Dat heet <b>zelfhouding</b>. De stopknop of de fotocel verbreekt die.'},
+  {t:'9. Een niveauregeling',x:'tank',demo:true,ladder:true,p:'Bij de tank start de pomp als het water onder de lage sensor komt. Met zelfhouding blijft hij pompen tot de hoge sensor. Daartussen gebeurt niets. Zo slaat de pomp niet steeds aan en uit.'},
+  {t:'10. Timers en veiligheid',x:'pers',demo:true,ladder:true,p:'Een <b>TON</b> (inschakelvertraging) zet zijn uitgang pas aan als de ingang een tijdje 1 is. Bij de pers start T1 bij de eerste knop. De pers gaat alleen omlaag als je de tweede knop indrukt vóórdat T1 af is (0,5 s). Zo heb je twee handen nodig en zitten die niet in de pers.'},
+  {t:'11. Storing zoeken',x:'band',demo:true,ladder:true,storing:'fotocelvuil',p:'Zoek een storing met de LED\'s. <b>Ingang</b>: klopt de LED met wat er echt gebeurt? Hier brandt I0.2, maar er ligt geen pakket bij de fotocel: de fout zit vóór de PLC. <b>Uitgang</b>: brandt de LED, maar beweegt er niets? Dan zit de fout na de PLC.'},
+  {t:'12. De noodstop',x:'pers',namen:true,p:'Een <b>noodstop</b> (rode paddenstoelknop op geel) gaat <b>niet alleen</b> via het programma. Hij is <b>vast bedraad</b>: hij onderbreekt zelf de stroom naar de motoren en kleppen, via een veiligheidsrelais. Zo werkt hij ook als de PLC vastloopt of het programma een fout heeft. Na een noodstop start de machine niet vanzelf: je moet hem eerst ontgrendelen en opnieuw starten.'},
+  {t:'13. Merker of uitgang',x:'band',ladder:true,p:'Een <b>uitgang</b> (Q) is aangesloten op iets echts: een motor of lamp. Een <b>merker</b> (M) is een geheugenplaatsje in de PLC zelf. Je gebruikt een merker om een tussenresultaat te onthouden, bijvoorbeeld "er is een storing geweest". Een merker kun je als contact gebruiken, net als een ingang of uitgang, maar er gaat geen draad naar buiten.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.storing=w.storing||'geen';reset(w.x);A.namen=!!w.namen;A.ladder=w.ladder!==false&&!!w.ladder;A.markeer=w.markeer||null;A.stil=false;A.demo=!!w.demo;tijd=0;zetSpelen(!MINDER);
