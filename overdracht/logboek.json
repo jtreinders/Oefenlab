@@ -643,5 +643,28 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "hoeken-meten-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Geodriehoek en Koershoekmeter",
+    "omschrijving": "Bij de Geodriehoek en de Koershoekmeter kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets Hoeken meten, ook over koershoeken en windrichtingen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/geodriehoek.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      862
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/geodriehoek.html",
+      "wiskunde/koershoekmeter.html",
+      "toetslab/banken/hoeken-meten.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]
