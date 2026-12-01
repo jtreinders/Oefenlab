@@ -1147,5 +1147,24 @@
       "techniek/stoomlab/index.html",
       "techniek/stoomlab/kern.js"
     ]
+  },
+  {
+    "id": "plc-bedrading",
+    "publicatiedatum": null,
+    "titel": "PLC: zie de draden en de aandrijving",
+    "omschrijving": "Elke knop, sensor en uitgang heeft nu een eigen draad naar de PLC. De draad licht op als het signaal 1 is. De pers wordt aangedreven door een hydraulische cilinder. Nieuwe uitleg over aansluiten, de noodstop en het verschil tussen een merker en een uitgang.",
+    "vak": "techniek",
+    "lab": "techniek/plclab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      912
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/plclab/index.html"
+    ]
   }
 ]
