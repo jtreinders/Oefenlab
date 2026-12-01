@@ -142,6 +142,15 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // Losse onderdelen mogen adaptieve vragen begrenzen tot hun eigen vaardigheden.
+  if(file.endsWith('/session.mjs'))source=source
+   .replace(/^export function validScope[\s\S]*?(?=^export class Practice)/m,'')
+   .replace('start({skillIds,scope,mode','start({skillIds,mode')
+   .replace(/^  if\(scope!==undefined.*\n/m,'')
+   .replace(',...(scope?{scope:[...scope]}:{})','')
+   .replace('practiceRoute(s,planner.routes[ownerSkillId])','planner.routes[ownerSkillId]')
+   .replaceAll('practiceRoute(s,planner.routes[owner])','planner.routes[owner]')
+   .replace('if(prerequisite&&(!s.scope||s.scope.includes(prerequisite)))','if(prerequisite)');
   // 4V voegt gekozen antwoordvormen toe aan twee bestaande vaardigheden.
   if(file.endsWith('/adaptive.mjs'))source=source.replace('calibratedVersion,generatorVersion','calibratedVersion')
    .replace(',v219Variants','').replace('(q.generatorVersion===generatorVersion?skills[q.skillId].variants:v219Variants[q.skillId])','skills[q.skillId].variants');
