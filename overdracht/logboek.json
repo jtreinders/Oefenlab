@@ -442,6 +442,29 @@
     ]
   },
   {
+    "id": "grammaticalab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Grammatica",
+    "omschrijving": "Bij Grammatica: alles kun je nu met Zo leer je dit oefenen en plannen, met een leerdoel per woordsoort en zinsdeel. In het Toetslab staat een nieuwe oefentoets over woordsoorten en zinsdelen.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      847
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "leren/leren.js",
+      "nederlands/grammaticalab/index.html"
+    ]
+  },
+  {
     "id": "conformaties-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Conformaties voor het hoger onderwijs",

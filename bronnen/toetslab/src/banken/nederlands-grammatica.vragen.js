@@ -1,0 +1,105 @@
+/* Vragenbank: Nederlands, woordsoorten en zinsdelen (onderbouw)
+   Eigen vragen bij het Grammaticalab. Eén leerdoel per onderdeel van het lab, zodat
+   Zo leer je dit per leerdoel naar het juiste kleine lab kan linken.
+   Begrippen en stappenplannen volgen nederlands/grammaticalab/uitleg.js
+   (eigennaam = zelfstandig naamwoord; zich bij een wederkerend werkwoord hoort bij het gezegde).
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const L=(bestand,naam)=>['../nederlands/grammaticalab/'+bestand+'.html?tab=uitleg','Oefen dit in het Grammaticalab: '+naam];
+const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?a:[a],exact:'taal',taal:'nl',uitleg});
+
+TOETSLAB.add({
+ id:'nederlands-grammatica', vak:'nederlands', titel:'Nederlands: woordsoorten en zinsdelen', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
+ omschrijving:'Zelfstandig naamwoord, lidwoord, bijvoeglijk naamwoord, voornaamwoord, persoonsvorm, werkwoordelijk gezegde, onderwerp, lijdend en meewerkend voorwerp.',
+ foutsoorten:{
+  hoofdletter:{t:'Je kijkt alleen naar de hoofdletter',tip:'Een hoofdletter alleen is geen bewijs. Kijk wat het woord doet in de zin.'},
+  bijwoord:{t:'Je haalt bijvoeglijk naamwoord en bijwoord door elkaar',tip:'Een bijvoeglijk naamwoord zegt iets over een zelfstandig naamwoord. Zegt het woord iets over het werkwoord, dan is het een bijwoord.'},
+  half:{t:'Je neemt niet het hele zinsdeel',tip:'Een zinsdeel kan uit meer woorden bestaan. Neem het lidwoord en het bijvoeglijk naamwoord mee.'},
+  volgorde:{t:'Je zoekt de zinsdelen in de verkeerde volgorde',tip:'Zoek eerst de persoonsvorm en het gezegde, dan het onderwerp, dan het lijdend voorwerp en als laatste het meewerkend voorwerp.'},
+ },
+ leerdoelen:[
+  {id:'zn',t:'Je kunt zelfstandige naamwoorden herkennen: soortnamen en eigennamen.',lab:L('zelfstandig-naamwoord','zelfstandig naamwoord')},
+  {id:'lw',t:'Je kunt de lidwoorden de, het en een herkennen, en ze onderscheiden van voornaamwoorden en telwoorden.',lab:L('lidwoord','lidwoord')},
+  {id:'bn',t:'Je kunt bijvoeglijke naamwoorden herkennen, en ze onderscheiden van bijwoorden.',lab:L('bijvoeglijk-naamwoord','bijvoeglijk naamwoord')},
+  {id:'vn',t:'Je kunt voornaamwoorden herkennen en zeggen welke soort het is.',lab:L('voornaamwoord','voornaamwoord')},
+  {id:'pv',t:'Je kunt de persoonsvorm vinden met de tijdproef, de getalproef of de vraagproef.',lab:L('persoonsvorm','persoonsvorm')},
+  {id:'wg',t:'Je kunt het hele werkwoordelijk gezegde vinden.',lab:L('werkwoordelijk-gezegde','werkwoordelijk gezegde')},
+  {id:'og',t:'Je kunt het hele onderwerp vinden met de vraag: wie of wat + gezegde?',lab:L('onderwerp','onderwerp')},
+  {id:'lv',t:'Je kunt het lijdend voorwerp vinden, of zien dat er geen is.',lab:L('lijdend-voorwerp','lijdend voorwerp')},
+  {id:'mv',t:'Je kunt het meewerkend voorwerp vinden: wie krijgt iets? Je kunt er aan of voor voor zetten.',lab:L('meewerkend-voorwerp','meewerkend voorwerp')},
+ ],
+ vragen:[
+ /* ---------- zelfstandig naamwoord ---------- */
+ {id:'gn01',rtti:'T1',ld:'zn',type:'mm',q:'Welke woorden zijn zelfstandige naamwoorden in: “Emma leest een spannend boek in de trein.”? Kies alle goede antwoorden.',opts:['Emma','boek','trein','spannend','leest'],a:[0,1,2],uitleg:'Boek en trein zijn soortnamen: je kunt er de, het of een voor zetten. Emma is een eigennaam. Ook dat is een zelfstandig naamwoord.'},
+ W('gn02','T1','zn','Typ het zelfstandig naamwoord: “Wij lopen vandaag samen naar het strand.”','strand','Voor strand kun je het zetten. Wij is een voornaamwoord; vandaag en samen zijn bijwoorden.'),
+ {id:'gn03',rtti:'T1',ld:'zn',type:'mc',q:'Is “Groningen” in “Ik woon in Groningen” een zelfstandig naamwoord?',opts:['Ja, het is een eigennaam.','Ja, het is een soortnaam.','Nee, het is een bijvoeglijk naamwoord.','Nee, een naam is geen woordsoort.'],a:0,uitleg:'Groningen is de naam van één bepaalde plaats. Dat is een eigennaam, en een eigennaam is een zelfstandig naamwoord.'},
+ {id:'gn04',rtti:'R',ld:'zn',type:'jo',q:'Juist of onjuist?',rij:[['Een eigennaam is ook een zelfstandig naamwoord.',true],['Een woord met een hoofdletter is altijd een zelfstandig naamwoord.',false],['Voor een soortnaam kun je de, het of een zetten.',true]],p:3,ftag:{1:'hoofdletter'},uitleg:'Aan het begin van een zin heeft elk woord een hoofdletter. En Nederlandse is een bijvoeglijk naamwoord.'},
+ {id:'gn05',rtti:'R',ld:'zn',type:'koppel',q:'Koppel elk woord aan zijn woordsoort.',paren:[['tafel','zelfstandig naamwoord'],['groot','bijvoeglijk naamwoord'],['het','lidwoord'],['wij','voornaamwoord']],p:2,uitleg:'Een tafel is een ding. Groot zegt hoe iets is. Het staat voor een zelfstandig naamwoord. Wij staat in de plaats van namen.'},
+ {id:'gn06',rtti:'T2',ld:'zn',type:'mc',q:'In welke zin is “zwemmen” een zelfstandig naamwoord?',opts:['Het zwemmen in zee is koud.','Wij zwemmen in zee.','Zij willen zwemmen.','Gaan jullie zwemmen?'],a:0,uitleg:'In “het zwemmen” staat een lidwoord voor zwemmen. Dan is het werkwoord een zelfstandig naamwoord geworden.'},
+
+ /* ---------- lidwoord ---------- */
+ {id:'gn07',rtti:'T1',ld:'lw',type:'mm',q:'Welke woorden zijn lidwoorden in: “De kat ligt op een warme deken.”? Kies alle goede antwoorden.',opts:['De','een','op','warme','kat'],a:[0,1],uitleg:'De en een staan voor een zelfstandig naamwoord: de kat, een deken. Warme staat ertussen; dat is een bijvoeglijk naamwoord.'},
+ {id:'gn08',rtti:'T2',ld:'lw',type:'mc',q:'Is “het” in “Het regent al de hele dag” een lidwoord?',opts:['Nee, het hoort niet bij een zelfstandig naamwoord. Het is een voornaamwoord.','Ja, het is altijd een lidwoord.','Ja, want het staat vooraan in de zin.','Nee, het is een werkwoord.'],a:0,uitleg:'Een lidwoord hoort bij een zelfstandig naamwoord. In “Het regent” is dat niet zo.'},
+ {id:'gn09',rtti:'R',ld:'lw',type:'jo',q:'Juist of onjuist?',rij:[['Mijn is een lidwoord.',false],['Een is een onbepaald lidwoord.',true],['De en het zijn bepaalde lidwoorden.',true]],p:3,uitleg:'Er zijn maar drie lidwoorden: de, het en een. Mijn is een bezittelijk voornaamwoord.'},
+ W('gn10','T1','lw','Typ het lidwoord: “Deze jongen koopt een ijsje.”','een','Een staat voor ijsje. Deze is geen lidwoord, maar een aanwijzend voornaamwoord.'),
+ {id:'gn11',rtti:'T1',ld:'lw',type:'getal',q:'Hoeveel lidwoorden staan er in: “Het meisje geeft de hond een bot.”?',a:3,tol:0,uitleg:'Het meisje, de hond, een bot: drie lidwoorden.'},
+ {id:'gn12',rtti:'T2',ld:'lw',type:'mc',q:'In welke zin is “een” een lidwoord?',opts:['Ik eet een appel.','Er staat maar één fiets.','Hij werd nummer één.','Eén plus één is twee.'],a:0,uitleg:'Eén met streepjes is een telwoord. In “een appel” is een een lidwoord.'},
+
+ /* ---------- bijvoeglijk naamwoord ---------- */
+ W('gn13','T1','bn','Typ het bijvoeglijk naamwoord: “Wij wonen in een oud huis.”','oud','Hoe is het huis? Oud. Oud zegt iets over het zelfstandig naamwoord huis.'),
+ {id:'gn14',rtti:'T2',ld:'bn',type:'mc',q:'Is “snel” in “Hij fietst snel” een bijvoeglijk naamwoord?',opts:['Nee, het zegt iets over het fietsen. Het is een bijwoord.','Ja, het zegt iets over hem.','Ja, want je kunt er de voor zetten.','Nee, het is een werkwoord.'],a:0,ftag:{1:'bijwoord'},uitleg:'Snel zegt hoe hij fietst, dus iets over het werkwoord. Dan is het een bijwoord.'},
+ {id:'gn15',rtti:'T1',ld:'bn',type:'mm',q:'Welke woorden zijn bijvoeglijke naamwoorden in: “De kleine jongen draagt een rode muts.”? Kies alle goede antwoorden.',opts:['kleine','rode','jongen','draagt','muts'],a:[0,1],uitleg:'Kleine zegt iets over jongen, rode zegt iets over muts.'},
+ {id:'gn16',rtti:'T2',ld:'bn',type:'mc',q:'In “een heel grote hond” is “heel” …',opts:['een bijwoord','een bijvoeglijk naamwoord','een lidwoord','een zelfstandig naamwoord'],a:0,ftag:{1:'bijwoord'},uitleg:'Heel zegt iets over grote, niet over de hond. Woorden als heel, erg en zeer zijn bijwoorden.'},
+ {id:'gn17',rtti:'R',ld:'bn',type:'jo',q:'Juist of onjuist?',rij:[['Een bijvoeglijk naamwoord kan ook na is staan, zoals in “De soep is heet”.',true],['Bij een bijvoeglijk naamwoord past de vraag: hoe is de …?',true],['Een bijvoeglijk naamwoord staat altijd achter het zelfstandig naamwoord.',false]],p:3,uitleg:'Meestal staat het bijvoeglijk naamwoord vóór het zelfstandig naamwoord, of na is of zijn.'},
+ W('gn18','T1','bn','Typ het bijvoeglijk naamwoord: “Die stoel is nieuw.”','nieuw','Hoe is de stoel? Nieuw. Die is een aanwijzend voornaamwoord.'),
+
+ /* ---------- voornaamwoord ---------- */
+ {id:'gn19',rtti:'R',ld:'vn',type:'koppel',q:'Koppel elk voornaamwoord aan de soort.',paren:[['mijn','bezittelijk'],['deze','aanwijzend'],['wie (in een vraag)','vragend'],['iemand','onbepaald'],['elkaar','wederkerig']],p:3,uitleg:'Mijn zegt van wie iets is. Deze wijst iets aan. Wie stelt een vraag. Iemand is niet één bepaalde persoon. Elkaar gaat over twee kanten.'},
+ {id:'gn20',rtti:'T2',ld:'vn',type:'mc',q:'Welke soort voornaamwoord is “haar” in: “Ik zie haar morgen.”?',opts:['persoonlijk','bezittelijk','aanwijzend','vragend'],a:0,uitleg:'Haar staat hier in de plaats van een persoon. Er volgt geen zelfstandig naamwoord. Dan is het persoonlijk.'},
+ {id:'gn21',rtti:'T2',ld:'vn',type:'mc',q:'Welke soort voornaamwoord is “haar” in: “Haar fiets is kapot.”?',opts:['bezittelijk','persoonlijk','wederkerend','onbepaald'],a:0,uitleg:'Haar zegt van wie de fiets is. Dan is het bezittelijk.'},
+ {id:'gn22',rtti:'T1',ld:'vn',type:'mm',q:'Welke woorden zijn voornaamwoorden in: “Wij geven hem dit boek.”? Kies alle goede antwoorden.',opts:['Wij','hem','dit','geven','boek'],a:[0,1,2],uitleg:'Wij en hem zijn persoonlijke voornaamwoorden. Dit is een aanwijzend voornaamwoord.'},
+ W('gn23','T1','vn','Typ het voornaamwoord: “Sam en Lot helpen elkaar.”','elkaar','Elkaar is een wederkerig voornaamwoord: Sam helpt Lot en Lot helpt Sam.'),
+ {id:'gn24',rtti:'R',ld:'vn',type:'jo',q:'Juist of onjuist?',rij:[['Iedereen is een onbepaald voornaamwoord.',true],['De is een voornaamwoord.',false],['Wie in “Wie heeft mijn pen?” is een vragend voornaamwoord.',true]],p:3,uitleg:'De is een lidwoord. Iedereen is onbepaald; wie in een vraag is vragend.'},
+
+ /* ---------- persoonsvorm ---------- */
+ W('gn25','T1','pv','Typ de persoonsvorm: “Mijn zus speelt elke zaterdag hockey.”','speelt','Tijdproef: mijn zus speelde. Speelt verandert, dus dat is de persoonsvorm.'),
+ W('gn26','T1','pv','Typ de persoonsvorm: “Morgen gaan wij naar de dierentuin.”','gaan','Tijdproef: morgen gingen wij … Gaan verandert. In deze zin staat de persoonsvorm op de tweede plaats.'),
+ W('gn27','T1','pv','Typ de persoonsvorm: “Heb jij mijn sleutels gezien?”','heb','In een vraag staat de persoonsvorm vaak vooraan. Tijdproef: had jij … gezien?'),
+ {id:'gn28',rtti:'R',ld:'pv',type:'mc',q:'Je zet “Ik loop naar huis” in de verleden tijd: “Ik liep naar huis.” Wat laat dat zien?',opts:['Loop is de persoonsvorm, want het verandert.','Ik is de persoonsvorm.','Huis is de persoonsvorm.','De zin heeft geen persoonsvorm.'],a:0,uitleg:'Bij de tijdproef verandert de persoonsvorm.'},
+ {id:'gn29',rtti:'T1',ld:'pv',type:'mc',q:'Welke proef zie je hier? “De kinderen spelen buiten.” → “Het kind speelt buiten.”',opts:['de getalproef','de tijdproef','de vraagproef','de vraag wie of wat'],a:0,uitleg:'Het onderwerp gaat van meervoud naar enkelvoud. De persoonsvorm verandert mee: spelen → speelt.'},
+ W('gn30','T2','pv','Typ de persoonsvorm: “De leraar heeft de toetsen al nagekeken.”','heeft','Er staan twee werkwoorden. Tijdproef: de leraar had … nagekeken. Alleen heeft verandert.'),
+
+ /* ---------- werkwoordelijk gezegde ---------- */
+ W('gn31','T1','wg','Typ het hele werkwoordelijk gezegde: “Ik heb mijn huiswerk gemaakt.”',['heb gemaakt','gemaakt heb'],'Het werkwoordelijk gezegde bestaat uit alle werkwoorden: heb en gemaakt.'),
+ W('gn32','T2','wg','Typ het hele werkwoordelijk gezegde: “Sara ruimt haar kamer op.”',['ruimt op','op ruimt'],'Het werkwoord is opruimen. Het losse deel op hoort ook bij het gezegde.'),
+ W('gn33','T1','wg','Typ het hele werkwoordelijk gezegde: “Wij moeten morgen vroeg opstaan.”',['moeten opstaan','opstaan moeten'],'Moeten is de persoonsvorm. Opstaan is ook een werkwoord en hoort erbij.'),
+ {id:'gn34',rtti:'T2',ld:'wg',type:'mm',q:'Welke woorden horen bij het werkwoordelijk gezegde in: “Ik zit al een uur te wachten.”? Kies alle goede antwoorden.',opts:['zit','te','wachten','uur','al'],a:[0,1,2],uitleg:'Zit en wachten zijn werkwoorden. Te voor een werkwoord hoort er ook bij.'},
+ {id:'gn35',rtti:'T2',ld:'wg',type:'mc',q:'Waarom oefen je “Zij is moe” niet bij het werkwoordelijk gezegde?',opts:['Het is een zin met een naamwoordelijk gezegde.','Er staat geen persoonsvorm in.','Zij is geen onderwerp.','Moe is een zelfstandig naamwoord.'],a:0,uitleg:'Is met een eigenschap (moe) is een naamwoordelijk gezegde. Dat oefen je niet in dit lab.'},
+ W('gn36','T2','wg','Typ het hele werkwoordelijk gezegde: “Mijn opa haast zich naar de bus.”',['haast zich','zich haast'],'Het werkwoord is zich haasten. Zich hoort dan bij het gezegde.'),
+
+ /* ---------- onderwerp ---------- */
+ W('gn37','T1','og','Typ het hele onderwerp: “Mijn oudste broer werkt in een bakkerij.”','mijn oudste broer','Wie werkt? Mijn oudste broer. Neem de hele groep woorden.'),
+ W('gn38','T1','og','Typ het hele onderwerp: “Vandaag komen onze buren eten.”','onze buren','Wie komen eten? Onze buren. Het onderwerp staat hier achter de persoonsvorm.'),
+ W('gn39','T1','og','Typ het hele onderwerp: “Speel jij morgen mee?”','jij','Wie speelt mee? Jij. In een vraag staat het onderwerp vaak achter de persoonsvorm.'),
+ {id:'gn40',rtti:'R',ld:'og',type:'mc',q:'Hoe vind je het onderwerp?',opts:['Vraag: wie of wat + gezegde?','Vraag: aan wie + gezegde?','Zoek het eerste woord van de zin.','Zoek het woord met een hoofdletter.'],a:0,ftag:{3:'hoofdletter'},uitleg:'Zoek eerst het gezegde. Vraag dan: wie of wat + gezegde?'},
+ {id:'gn41',rtti:'T2',ld:'og',type:'mc',q:'Wat is het hele onderwerp in: “Gisteren heeft de postbode een pakje gebracht.”?',opts:['de postbode','gisteren','een pakje','postbode'],a:0,ftag:{3:'half'},uitleg:'Wie heeft gebracht? De postbode. Het lidwoord hoort bij het onderwerp.'},
+ {id:'gn42',rtti:'R',ld:'og',type:'jo',q:'Juist of onjuist?',rij:[['Het onderwerp staat vlak voor of vlak na de persoonsvorm.',true],['Het onderwerp staat altijd vooraan in de zin.',false],['Als het onderwerp meervoud wordt, verandert de persoonsvorm mee.',true]],p:3,uitleg:'Het onderwerp en de persoonsvorm horen bij elkaar. Dat zie je met de getalproef.'},
+
+ /* ---------- lijdend voorwerp ---------- */
+ W('gn43','T1','lv','Typ het hele lijdend voorwerp: “Noor leest een spannend boek.”','een spannend boek','Wat leest Noor? Een spannend boek. Neem het hele zinsdeel.'),
+ {id:'gn44',rtti:'T2',ld:'lv',type:'mc',q:'Wat is het lijdend voorwerp in: “De baby slaapt in zijn bedje.”?',opts:['Er is geen lijdend voorwerp.','in zijn bedje','de baby','zijn bedje'],a:0,uitleg:'Wie of wat slaapt de baby? Daar is geen antwoord op. In zijn bedje is een plaats.'},
+ W('gn45','T1','lv','Typ het hele lijdend voorwerp: “Wij hebben de nieuwe film gisteren gezien.”','de nieuwe film','Wat hebben wij gezien? De nieuwe film.'),
+ {id:'gn46',rtti:'R',ld:'lv',type:'mc',q:'Welke vraag stel je om het lijdend voorwerp te vinden?',opts:['wie of wat + gezegde + onderwerp?','wie of wat + gezegde?','aan wie + gezegde + onderwerp?','waar + gezegde?'],a:0,ftag:{1:'volgorde'},uitleg:'Met wie of wat + gezegde vind je het onderwerp. Zet het onderwerp erachter, dan vind je het lijdend voorwerp.'},
+ {id:'gn47',rtti:'T2',ld:'lv',type:'mc',q:'Is “de hele dag” in “Tim werkt de hele dag” het lijdend voorwerp?',opts:['Nee, het is een tijd. Er is geen lijdend voorwerp.','Ja, want het antwoordt op wat.','Ja, want het staat achter het gezegde.','Nee, het is het onderwerp.'],a:0,uitleg:'Een tijd of een plaats is geen lijdend voorwerp.'},
+ W('gn48','T1','lv','Typ het hele lijdend voorwerp: “Oma geeft de kinderen een cadeautje.”','een cadeautje','Wat geeft oma? Een cadeautje. De kinderen krijgen het; dat is het meewerkend voorwerp.'),
+
+ /* ---------- meewerkend voorwerp ---------- */
+ W('gn49','T1','mv','Typ het hele meewerkend voorwerp: “Oma geeft de kinderen een cadeautje.”','de kinderen','Aan wie geeft oma een cadeautje? Aan de kinderen.'),
+ W('gn50','T1','mv','Typ het hele meewerkend voorwerp: “Ik stuur mijn vriendin een kaart.”','mijn vriendin','Aan wie stuur ik een kaart? Aan mijn vriendin.'),
+ {id:'gn51',rtti:'R',ld:'mv',type:'mc',q:'Hoe controleer je of een zinsdeel het meewerkend voorwerp is?',opts:['Je kunt er aan of voor voor zetten.','Je kunt er de of het voor zetten.','Het verandert mee met de tijd.','Het staat altijd vooraan.'],a:0,uitleg:'Ik geef (aan) mijn moeder bloemen. Het meewerkend voorwerp is wie iets krijgt.'},
+ {id:'gn52',rtti:'T2',ld:'mv',type:'mc',q:'Wat is het meewerkend voorwerp in: “Sem eet een broodje.”?',opts:['Er is geen meewerkend voorwerp.','een broodje','Sem','eet'],a:0,ftag:{1:'volgorde'},uitleg:'Een broodje is het lijdend voorwerp. Niemand krijgt hier iets.'},
+ W('gn53','T2','mv','Typ het meewerkend voorwerp: “De juf leest ons een verhaal voor.”','ons','Voor wie leest de juf een verhaal voor? Voor ons.'),
+ {id:'gn54',rtti:'R',ld:'mv',type:'jo',q:'Juist of onjuist?',rij:[['Een zin met een meewerkend voorwerp heeft bijna altijd ook een lijdend voorwerp.',true],['Het meewerkend voorwerp is wie iets krijgt.',true],['Het meewerkend voorwerp is wie de handeling doet.',false]],p:3,uitleg:'Wie de handeling doet, is het onderwerp.'},
+ ]
+});
+})();
