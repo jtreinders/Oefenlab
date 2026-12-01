@@ -94,11 +94,20 @@ window.LEREN_LABS = [
   { id: 'krachten-tekenen', titel: 'Krachten tekenen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html',
     banken: [{ bank: 'krachten', ld: ['begrip', 'pijlen', 'schalen'] }] },
 
+  { id: 'krachten-tekenen-vwo3', titel: 'Krachten tekenen (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-tekenen.html?niveau=vwo3',
+    banken: [{ bank: 'krachten-vwo3', ld: ['soort', 'pijl', 'zwaartepunt', 'evenwicht'] }] },
+
   { id: 'veren-krachtmeters', titel: 'Veren en krachtmeters', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/veren-krachtmeters.html', oefen: 'hash',
     banken: [{ bank: 'krachten', ld: ['meten', 'zwaarte-veer'] }] },
 
+  { id: 'veren-krachtmeters-vwo3', titel: 'Veren en krachtmeters (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/veren-krachtmeters.html?niveau=vwo3', oefen: 'hash',
+    banken: [{ bank: 'krachten-vwo3', ld: ['fz', 'meten', 'veer'] }] },
+
   { id: 'krachten-samenstellen', titel: 'Krachten samenstellen', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html',
     banken: [{ bank: 'krachten', ld: ['resultante'] }] },
+
+  { id: 'krachten-samenstellen-vwo3', titel: 'Krachten samenstellen (vwo 3)', vak: 'natuurkunde', bestand: '../natuurkunde/krachten/krachten-samenstellen.html?niveau=vwo3',
+    banken: [{ bank: 'krachten-vwo3', ld: ['fres', 'gewicht'] }] },
 
   { id: 'hefbomen-katrollen', titel: 'Hefbomen en katrollen', vak: 'natuurkunde', bestand: '../natuurkunde/hefbomen-katrollen.html',
     banken: [{ bank: 'krachten', ld: ['momenten', 'katrollen'] }] },
