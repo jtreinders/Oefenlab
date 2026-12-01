@@ -292,5 +292,25 @@
       "leren/labs.js",
       "wiskunde/oppervlaktelab.html"
     ]
+  },
+  {
+    "id": "weerlab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Weer en klimaat",
+    "omschrijving": "Bij Weer en klimaat kun je nu een oefentoets maken over wolken, regenschaduw, de waterkringloop en klimaten, en met Zo leer je dit je leren plannen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/weer-en-klimaat.vragen.js",
+      "leren/labs.js",
+      "leren/leren.js",
+      "aardrijkskunde/weerlab/index.html"
+    ]
   }
 ]
