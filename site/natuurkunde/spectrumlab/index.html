@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrumlab</title>
+<meta name="description" content="Laat het elektron van een waterstofatoom springen en zie welk licht er ontstaat. Oefen met c = λ · f, E = h · f, energieniveaus en spectraallijnen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die écht bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:min(66vh,560px)}
+.stage svg{cursor:default}
+.stage svg text{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.stage .baan{cursor:pointer}
+.stage .baan:hover .ring,.stage .baan:focus .ring{stroke:var(--vak);stroke-width:2.5}
+.stage .baan:focus{outline:none}
+.stage .baan:focus-visible .ring{stroke-width:3.5}
+.tabel-uitkomst{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabel-uitkomst th{text-align:left;font-weight:400;color:var(--muted);padding:6px 8px 6px 0;width:42%}
+.tabel-uitkomst td{padding:6px 0;font-weight:700}
+.tabel-uitkomst tr+tr{border-top:1px solid var(--line)}
+.lijnkleur{display:inline-block;width:1.1em;height:1.1em;border-radius:3px;vertical-align:-.15em;margin-right:.35em;border:1px solid var(--ink)}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
+.formules b{display:block;font-size:1.15rem}
+.eenheid{font-weight:700;color:var(--muted);align-self:center}
+@media (max-width:880px){.stage{height:340px}body.vraag-actief .stage{height:230px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Spectrumlab <small>licht uit het waterstofatoom</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vwo" aria-pressed="true">vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Waterstofatoom en spectrum">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 540" role="img" aria-label="Waterstofatoom met banen en een spectrum met lijnen"></svg></div>
+      <div class="vbar">
+        <span class="seg" id="weergave" role="group" aria-label="Weergave van het atoom"><button type="button" data-w="atoom" aria-pressed="true">Atoom</button><button type="button" data-w="niveaus" aria-pressed="false">Energieniveaus</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Model.</b> Waterstof volgens Bohr: Eₙ = −13,6 eV / n² (hbo/wo: −2,179 × 10⁻¹⁸ J / n²), niveaus n = 1 tot 6. De fotonenergie is het verschil tussen twee niveaus, de golflengte volgt uit λ = h · c / E. Constanten zoals in Binas: h = 6,626 × 10⁻³⁴ J s, c = 2,998 × 10⁸ m/s, 1 eV = 1,602 × 10⁻¹⁹ J, N<sub>A</sub> = 6,022 × 10²³ mol⁻¹. Hα komt zo uit op 656 nm, Hβ op 486 nm, Lyman-α op 122 nm.</p>
+    <p><b>Beeld.</b> De banen zijn <i>niet</i> op schaal: echt groeit de straal met n² (n = 6 is 36 keer zo groot als n = 1). Het spectrum heeft een logaritmische golflengte-as van 80 tot 2000 nm, zodat de Lyman-, Balmer- en Paschenreeks naast elkaar passen. Uv- en ir-lijnen hebben een gedempte kleur met een stippellijn: die zie je met het oog niet. Kleuren in het zichtbare deel zijn een benadering van de echte kleur. Het Bohrmodel is een historisch model; de Uitleg noemt de grenzen. Voor orbitalen: het Orbitallab en het Quantummechanicalab.</p>
+    <p><b>Oefenen.</b> Rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Getallen mogen als 4,57e14, 4,57 × 10^14 of 4,57·10¹⁴; marge 1,5%. Tijdens een vraag blijft de kleur van het foton grijs tot het antwoord gegeven is. Niveau hbo/wo voegt <i>Energie per mol fotonen</i> toe en rekent de niveaus in joule.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest het niveau hbo/wo. Voortgang staat alleen in deze browser (<code>spectrumlab-…</code>). Eigen opgaven; leerlijn naar OpenStax <i>Chemistry: Atoms First</i> 2e, §3.1–3.2, en de vwo-stof over het waterstofspectrum.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
