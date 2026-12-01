@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Additie aan alkenen</title>
+<meta name="description" content="HBr, water, Br₂, H₂ en BH₃ aan een alkeen: voorspel het product, Markovnikov of niet, syn of anti, en bekijk het mechanisme als animatie. Voor het eerste jaar hbo/wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.uitslag{font-size:1.2rem;margin:.2em 0 .6em}
+.feiten{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 12px}
+.feiten dt{font-weight:700}
+.feiten dd{margin:0}
+.stapuitleg{min-height:3em;margin:0;padding:10px 14px;border-top:1px dashed var(--line)}
+.ringnoot{margin:0 14px 10px;font-size:.9rem;color:var(--muted)}
+.naslag table{border-collapse:collapse}
+.tabelvak{overflow-x:auto;max-width:100%}
+.naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vbar #stapnr{margin-left:auto}
+/* LABSTIJL §2: op de telefoon blijft het beeld bovenin staan; de staptekst blijft zichtbaar */
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .ringnoot{display:none}
+  body.vrij-actief .vbar{padding:4px 8px}
+  body.vrij-actief .stapuitleg{font-size:.92rem;padding:6px 10px;min-height:0}
+  body.vrij-actief .chipbtn{min-height:44px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Additie aan alkenen <small>Markovnikov, syn en anti</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het mechanisme als animatie">
+      <div class="stage" id="stage"><svg id="ani" viewBox="115 15 370 325" role="img" aria-label="Mechanisme"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="aspeel" aria-pressed="false">▶ Afspelen</button>
+        <button type="button" class="chipbtn" id="avor" aria-label="Vorige stap">← Stap</button>
+        <button type="button" class="chipbtn" id="avol" aria-label="Volgende stap">Stap →</button>
+        <button type="button" class="chipbtn" id="aopn">Opnieuw</button>
+        <span class="small" id="stapnr" aria-live="polite"></span>
+      </div>
+      <p class="stapuitleg" id="stapuitleg" aria-live="polite"></p>
+      <p class="ringnoot" id="ringnoot" hidden>De twee CH₂-groepen achter zijn deel van de ring.</p>
+      <div class="caption"><div class="hand">Zijaanzicht: boven en onder zijn de twee kanten van de dubbele binding. Paarse pijl: een elektronenpaar verschuift.</div></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p>De reacties, regiochemie en stereochemie volgen McMurry, <i>Organic Chemistry</i> (OpenStax): §7.7–7.9 (HX, Markovnikov, carbokationstabiliteit), §8.2 (Br₂: bromoniumion, anti), §8.3 (bromohydrine: Markovnikov en anti), §8.4 (hydratatie met zuur), §8.5 (hydroborering–oxidatie: syn, anti-Markovnikov) en §8.6 (hydrogenering: syn).</p>
+    <p>De animatie is een zijaanzicht. Het linker C-atoom is steeds het minst gesubstitueerde. De substituenten "voor" en "achter" liggen in het vlak van de dubbele binding; boven en onder zijn de twee kanten. Na een additie buigen de substituenten weg van de nieuwe groep. De oxidatiestap van de hydroborering is samengevat in één beeld (geen volledig mechanisme). Bij een ring staan de ring-CH₂-groepen achter; de rest van de ring is weggelaten.</p>
+    <p>Buiten dit lab: omleggingen van carbokationen (§7.11), oxymercurering, radicaaladditie van HBr met peroxide, epoxidatie en dihydroxylering. Bij 3-broombutaan-2-ol uit but-2-een noemt het lab alleen "één paar enantiomeren", zonder R/S-labels.</p>
+    <p>Alle regels en producten staan als test vast in <code>bronnen/tests/additie.test.mjs</code>. De animatiemodule (<code>animatie.js</code>) is bedoeld om ook in Reactiemechanismen te gebruiken. Het boek is alleen gebruikt als leerlijn; er is geen tekst of figuur overgenomen.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+import * as O from './oefen.js';
+import {Afspeler} from './animatie.js';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='additie';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
+
+/* ============================================================
+   AFSPELER
+   ============================================================ */
+const svg=$('#ani');
+const speler=new Afspeler(svg,{stil:STIL,kleur:{vak:VAK},opBeeld:(i,n,speelt)=>{
+  const f=speler.frames?.[i];
+  $('#stapnr').textContent=n?`Beeld ${i+1} van ${n}`:'';
+  $('#aspeel').textContent=speelt?'⏸ Pauzeren':'▶ Afspelen';$('#aspeel').setAttribute('aria-pressed',String(speelt));
+  $('#avor').disabled=!n||i===0;$('#avol').disabled=!n||i>=n-1;
+  $('#stapuitleg').textContent=f?f.tekst:'';
+  svg.setAttribute('aria-label',f?`Mechanisme, beeld ${i+1}: ${f.tekst}`:'Mechanisme');
+  $('#ringnoot').hidden=!f?.ring;
+}});
+$('#aspeel').onclick=()=>{if(!speler.frames)return;speler.speelt?speler.pauze():speler.speel();};
+$('#avor').onclick=()=>speler.vorige();
+$('#avol').onclick=()=>{speler.stop();speler.volgende();};
+$('#aopn').onclick=()=>speler.naar(0);
+function laad(aid,rid,i=0){speler.laad(K.mechanisme(aid,rid));if(i)speler.naar(i);}
+function leeg(tekst){speler.stop();speler.frames=null;svg.innerHTML=`<text x="300" y="170" text-anchor="middle" font-size="20" fill="#5b6558" font-family="Kalam, cursive">${esc(tekst)}</text>`;
+  $('#stapnr').textContent='';$('#stapuitleg').textContent='';['#avor','#avol'].forEach(s=>$(s).disabled=true);$('#aspeel').textContent='▶ Afspelen';$('#ringnoot').hidden=true;}
+
+/* ============================================================
+   TABBLADEN
+   ============================================================ */
+const S={a:lees('a','propeen'),r:lees('r','hbr')};
+if(!K.alkeen(S.a))S.a='propeen';if(!K.reagens(S.r))S.r='hbr';
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  if(TAB==='uitleg'){zetStap(W);return;}render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const kk=[...document.querySelectorAll('nav.tabs button')],i=kk.indexOf(document.activeElement);if(i<0)return;
+  const n=kk[(i+(e.key==='ArrowRight'?1:-1)+kk.length)%kk.length];n.focus();n.click();});
+function render(){document.body.classList.toggle('vrij-actief',TAB!=='oefen'||!!Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Vrij proberen ---------- */
+function renderVrij(){
+  const v=K.voorspel(S.a,S.r);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+    <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
+    <p>Bij een <b>additie</b> breekt de π-binding van C=C. Op elk C-atoom komt een nieuwe groep. Het alkeen wordt verzadigd.</p>
+    <p>Rechts zie je het mechanisme als animatie. De paarse kromme pijlen laten zien waar een elektronenpaar naartoe gaat. De tekening is een zijaanzicht: boven en onder zijn de twee kanten van de dubbele binding.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een alkeen en een reagens.</p>
+    <div class="pick"><div class="picklabel">Alkeen</div><div class="pickrow"><select id="akies" aria-label="Alkeen">${K.ALKENEN.map(x=>`<option value="${x.id}" ${x.id===S.a?'selected':''}>${esc(x.naam)} · ${esc(x.cond)}</option>`).join('')}</select></div></div>
+    <div class="pick" style="margin-top:10px"><div class="picklabel">Reagens</div><div class="pickrow"><select id="rkies" aria-label="Reagens">${K.REAGENTIA.map(x=>`<option value="${x.id}" ${x.id===S.r?'selected':''}>${esc(x.lang)}</option>`).join('')}</select></div></div></section>
+  <section class="card"><h3>Uitkomst</h3>
+    <p class="uitslag"><b>${esc(v.p.naam)}</b> <span class="small">${esc(v.p.cond)}</span></p>
+    <dl class="feiten"><dt>Toegevoegd</dt><dd>${esc(K.toevoeging(v.r))}</dd><dt>Via</dt><dd>${esc(v.r.via)}</dd><dt>Regiochemie</dt><dd>${esc(v.regel)}</dd>
+      <dt>Kant</dt><dd>${esc(K.WIJZE_TEKST[v.r.wijze])}</dd><dt>Stereochemie</dt><dd>${esc(v.stereo)}</dd></dl>
+    <div class="fb info">${esc(v.reden)}</div>
+    <p class="small">Druk rechts op ▶ Afspelen, of loop met Stap → zelf door het mechanisme.</p></section>`;
+  $('#akies').onchange=e=>{S.a=e.target.value;bewaar('a',S.a);renderVrij();};
+  $('#rkies').onchange=e=>{S.r=e.target.value;bewaar('r',S.r);renderVrij();};
+  laad(S.a,S.r);
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+ {t:'Wat is een additie?',a:'etheen',r:'hbr',i:2,p:'Een C=C-binding bestaat uit een σ-binding en een π-binding. De π-elektronen zitten boven en onder het vlak van het molecuul en zijn makkelijk bereikbaar. Bij een <b>additie</b> breekt de π-binding en komt er op elk C-atoom een nieuwe groep. Etheen en HBr worden zo broomethaan.'},
+ {t:'Elektrofiele additie van HBr',a:'propeen',r:'hbr',i:0,p:'HBr is een sterk zuur. Het H-atoom is een <b>elektrofiel</b> (zoekt elektronen). De π-elektronen van C=C vallen H aan: de eerste kromme pijl. De H–Br-binding breekt en Br houdt beide elektronen: de tweede pijl. Druk op ▶ Afspelen.'},
+ {t:'Carbokation en Markovnikov',a:'propeen',r:'hbr',i:1,p:'Na stap 1 is er een <b>carbokation</b>: een C-atoom met maar drie bindingen en een positieve lading. Hoe meer alkylgroepen eraan, hoe stabieler: tertiair > secundair > primair. Daarom gaat H⁺ naar het C-atoom met de meeste H-atomen. Dat is de <b>regel van Markovnikov</b>. Soms schuift een carbokation om naar een stabielere vorm (omlegging, §7.11); dat laat dit lab buiten beschouwing.'},
+ {t:'Hydratatie met zuur',a:'methylpropeen',r:'water',i:0,p:'Met water en een zuur (H₂SO₄) ontstaat een alcohol. Het mechanisme lijkt op dat van HBr: eerst H⁺ erop, dan valt water het carbokation aan, en tot slot gaat er weer een H⁺ af. Het zuur wordt niet verbruikt: het is een <b>katalysator</b>. Ook hier geldt Markovnikov.'},
+ {t:'Br₂: het bromoniumion',a:'cyclohexeen',r:'br2',i:1,p:'Br₂ vormt geen carbokation, maar een <b>bromoniumion</b>: een driering waarin Br beide C-atomen overbrugt. Br zit aan één kant van het vlak. Br⁻ kan dan alleen nog van de andere kant aanvallen. Zo komen de twee Br-atomen tegenover elkaar: <b>anti-additie</b>. Cyclohexeen geeft trans-1,2-dibroomcyclohexaan.'},
+ {t:'Anti-additie en stereo-isomeren',a:'ebuteen',r:'br2',i:2,p:'Bij but-2-een ontstaan twee stereocentra. (E)-but-2-een + Br₂ (anti) geeft één stof: <b>meso</b>-2,3-dibroombutaan. (Z)-but-2-een + Br₂ geeft een <b>racemisch mengsel</b> van (2R,3R) en (2S,3S). Probeer het in Vrij proberen, en gebruik het lab Stereochemie om R en S te controleren.'},
+ {t:'Bromohydrine: water doet mee',a:'methylpropeen',r:'brwater',i:1,p:'Is er veel water, dan valt water het bromoniumion aan in plaats van Br⁻. Dat gebeurt op het <b>meest gesubstitueerde</b> C-atoom: daar is de positieve lading het grootst. Je krijgt een <b>bromohydrine</b>: Br en OH, anti, met OH volgens Markovnikov.'},
+ {t:'Hydrogenering: syn',a:'zbuteen',r:'h2',i:1,p:'Met H₂ en een metaal (Pd op koolstof) wordt een alkeen een alkaan. De reactie gebeurt op het <b>oppervlak</b> van het metaal. Beide H-atomen komen van het metaal, dus van dezelfde kant: <b>syn-additie</b>.'},
+ {t:'Hydroborering: anti-Markovnikov',a:'mcyclohexeen',r:'bh3',i:1,p:'BH₃ voegt B en H in één stap toe, via een vierring en zonder carbokation. B gaat naar het minst gesubstitueerde C-atoom (minder ruimte nodig) en B en H komen aan dezelfde kant: <b>syn</b>. Daarna vervangen H₂O₂ en OH⁻ B door OH, op dezelfde plek. Resultaat: een alcohol <b>tegen Markovnikov in</b>. 1-Methylcyclohexeen geeft zo trans-2-methylcyclohexanol.'},
+ {t:'Overzicht',a:'propeen',r:'bh3',i:3,p:'Kijk bij elke additie naar drie vragen. <b>Wat komt erbij?</b> <b>Op welk C-atoom?</b> (Markovnikov, behalve bij BH₃.) <b>Aan welke kant?</b> (Via een carbokation van twee kanten, via een bromoniumion anti, op een metaal of met BH₃ syn.) De tabel hieronder zet alles op een rij.'},
+];
+let W=0;
+function zetStap(i){W=i;const w=WALK[W];renderUitleg();laad(w.a,w.r,w.i);}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p><p class="small">Rechts: ${esc(K.alkeen(w.a).naam)} + ${esc(K.reagens(w.r).naam)}.</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
+  <section class="card naslag"><h2>Overzicht (H8)</h2><div class="tabelvak"><table><thead><tr><th>reagens</th><th>erbij</th><th>via</th><th>regio</th><th>kant</th></tr></thead><tbody>
+    ${K.REAGENTIA.map(r=>`<tr><td>${esc(r.naam)}</td><td>${esc(K.toevoeging(r))}</td><td>${esc(r.via)}</td><td>${esc(r.regel||'–')}</td><td>${esc(r.wijze)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
+}
+
+/* ============================================================
+   OEFENEN
+   ============================================================ */
+const HULP=['Met hulp','Minder hulp','Zelfstandig'];
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const NIV=id=>O.NIVEAUS.find(n=>n.id===id),NR=id=>O.NIVEAUS.findIndex(n=>n.id===id)+1;
+function renderOefen(){
+  document.body.classList.toggle('vrij-actief',!!Q);
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  leeg('Kies een niveau');
+  const next=O.NIVEAUS.find(n=>!PROG[n.id]?.beheerst)||O.NIVEAUS.at(-1);$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${O.NIVEAUS.map((n,i)=>{const p=PROG[n.id]||{};return `<li class="${p.beheerst?'mastered':''} ${n===next?'next':''}"><span class="lvnum">${p.beheerst?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${esc(n.titel)}</strong><span class="small">${esc(n.zin)}</span><span class="ex">${esc(n.vb)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${n.id}">Start</button><span class="small">${p.beheerst?'beheerst':p.beste!=null?`beste: ${p.beste} van ${O.RONDE}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};leeg('Na je antwoord zie je hier het mechanisme');render();window.scrollTo({top:0});}
+function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
+function renderVraag(){
+  const v=Q.v,n=NIV(R.niveau);
+  let html=`<div class="qhead"><span>${NR(R.niveau)}. ${esc(n.titel)} · vraag ${R.i+1} van ${O.RONDE}</span>${R.niveau==='mix'?`<span class="tag">${esc(NIV(v.niveau).titel)}</span>`:''}<span class="sup">${[0,1,2].map(q=>`<i class="${q<=2-R.hulp?'on':''}"></i>`).join('')} ${HULP[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">Reactie</div><div class="big">${esc(v.titel)}</div></div>`;
+  Q.stappen.forEach((s,q)=>{if(q>Q.stap)return;const af=q<Q.stap||Q.klaar;
+    html+=`<section class="card step ${af?'done':''}"><h3><span class="num">${q+1}</span>${esc(s.vraag)}</h3>${af?'':hintHtml(s)}
+      <div class="choices">${s.opties.map((o,j)=>{const g=Q.gekozen[s.id]||[];const st=g.includes(j)?(o.goed?'ok':'no'):(af&&o.goed?'ok':'');return `<button type="button" class="choice ${st}" data-s="${q}" data-o="${j}" ${af||g.includes(j)?'disabled':''}>${esc(o.t)}</button>`;}).join('')}</div>
+      <div class="fb" id="fb${q}" aria-live="polite"></div>${q===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;});
+  $('#left').innerHTML=html;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{(Q.hintGezien??={})[b.dataset.hint]=true;R.hints++;renderVraag();});
+  $('#left').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>kies(+b.dataset.s,+b.dataset.o));
+}
+function kies(q,j){
+  const s=Q.stappen[q],o=s.opties[j];(Q.gekozen[s.id]??=[]).push(j);
+  if(!o.goed){Q.fout=true;renderVraag();const fb=$('#fb'+q);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.uitleg)} Probeer het nog eens.`;return;}
+  if(q<Q.stappen.length-1){Q.stap++;renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(o.uitleg||'')}`;return;}
+  Q.klaar=true;const schoon=!Q.fout,v=Q.v;laad(v.a,v.r);
+  R.res.push({ok:schoon,t:`${v.titel}: ${o.t}`});schoon?R.goed++:R.fout++;
+  const oud=R.hulp,nu=O.pasHulpAan(R.hulp,R.reeks,schoon);R.hulp=nu.hulp;R.reeks=nu.reeks;
+  const melding=nu.hulp>oud?`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${HULP[nu.hulp]}</b>.</div>`:nu.hulp<oud?`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${HULP[nu.hulp]}</b>.</div>`:'';
+  renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(v.uitleg||o.uitleg||'')} Bekijk rechts het mechanisme.`;
+  const last=R.i===O.RONDE-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${last?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=O.RONDE){R.klaar=true;Q=null;const p=PROG[R.niveau]||{};p.beste=Math.max(p.beste||0,R.goed);if(R.goed>=O.BEHEERST)p.beheerst=true;PROG[R.niveau]=p;bewaar('voortgang',PROG);render();}else nieuweVraag();};
+  $('#verder').focus({preventScroll:true});$('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function renderResultaat(){
+  $('#score').textContent='';leeg('Klaar!');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=O.BEHEERST?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${O.BEHEERST} van de ${O.RONDE} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -921,6 +921,15 @@ window.ONDERDELEN = [
     bestand: "hoger-onderwijs/spectroscopie/"
   },
   {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Additie aan alkenen",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "HBr, water, Br₂, H₂ of BH₃ aan een alkeen: voorspel het product, Markovnikov of niet, syn of anti. Bekijk het mechanisme als animatie, stap voor stap. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/additie.jpg",
+    bestand: "hoger-onderwijs/additie/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
