@@ -30,17 +30,21 @@ export function paar(z1, z2, n1, M1, tussen = false) {
 }
 
 /* ---------- versnellingsbak ---------- */
-export const BAK = {versnellingen: [3.6, 2.1, 1.4, 1.0, 0.8], eind: 4.0, r: 0.30, nMin: 1000, nMax: 6000, Mmotor: 150};
-/** Snelheid (km/h) bij motortoerental n en versnelling g (1–5). */
+export const BAK = {versnellingen: [3.6, 2.1, 1.4, 1.0, 0.8], achteruit: 3.5, eind: 4.0, r: 0.30, nMin: 1000, nMax: 6000, Mmotor: 150};
+/** Overbrenging van versnelling g: 1–5 vooruit, 6 = achteruit (R). */
+export const ACHTERUIT = 6;
+export const iVersnelling = (g, o = BAK) => g === ACHTERUIT ? o.achteruit : o.versnellingen[g - 1];
+/** Snelheid (km/h) bij motortoerental n en versnelling g (1–5, of 6 = achteruit; altijd positief). */
 export function autoSnelheid(n, g, o = BAK) {
-  const iTot = o.versnellingen[g - 1] * o.eind, nWiel = n / iTot;
+  const iTot = iVersnelling(g, o) * o.eind, nWiel = n / iTot;
   return nWiel / 60 * 2 * Math.PI * o.r * 3.6;
 }
 /** Trekkracht (N) aan de wielen in versnelling g bij motorkoppel M. */
-export function trekkracht(M, g, o = BAK) { return M * o.versnellingen[g - 1] * o.eind / o.r; }
+export function trekkracht(M, g, o = BAK) { return M * iVersnelling(g, o) * o.eind / o.r; }
 export function bak(n, g, o = BAK) {
-  const iv = o.versnellingen[g - 1], iTot = iv * o.eind, nUit = n / iv, nWiel = n / iTot;
-  return {iv, iTot, nUit, nWiel, v: autoSnelheid(n, g, o), F: trekkracht(o.Mmotor, g, o), Mwiel: o.Mmotor * iTot};
+  const iv = iVersnelling(g, o), iTot = iv * o.eind, r = g === ACHTERUIT ? -1 : 1;
+  // achteruit: het tussenwiel keert de draairichting om (negatief toerental)
+  return {iv, iTot, nUit: r * n / iv, nWiel: r * n / iTot, achteruit: r < 0, v: autoSnelheid(n, g, o), F: trekkracht(o.Mmotor, g, o), Mwiel: o.Mmotor * iTot};
 }
 
 /* ---------- differentieel ---------- */

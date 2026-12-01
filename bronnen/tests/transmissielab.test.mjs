@@ -31,3 +31,9 @@ test('3000 gemaakte vragen: geldig en het antwoord is te halen',()=>{
       else{assert.ok(Number.isFinite(s.antwoord)&&s.antwoord>0);const t=Number(s.antwoord.toPrecision(4)).toString().replace('.',',');assert.ok(K.getalGoed(s,K.leesGetal(t)),`${q.tag} ${s.titel} ${s.antwoord}`);}}
     if(q.beeld.markeer)assert.ok(K.ONDERDELEN[q.beeld.inst][q.beeld.markeer]);}
 });
+
+test('achteruit: tussenwiel keert draairichting om, snelheid positief',()=>{
+  const b=K.bak(3000,K.ACHTERUIT);assert.ok(b.achteruit);assert.ok(b.nWiel<0&&b.nUit<0);
+  bijna(b.nWiel,-3000/(3.5*4),1e-9);bijna(b.v,K.autoSnelheid(3000,K.ACHTERUIT),1e-12);assert.ok(b.v>0);
+  assert.ok(!K.bak(3000,1).achteruit);
+});

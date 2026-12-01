@@ -1213,14 +1213,15 @@
     "id": "overbrengingen-eind",
     "publicatiedatum": null,
     "titel": "Overbrengingen: van motor tot wiel",
-    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel.",
+    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel. Ook achteruit kun je nu kiezen.",
     "vak": "techniek",
     "lab": "techniek/transmissielab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      918
+      918,
+      926
     ],
     "status": "concept",
     "publicatiebewijs": null,
