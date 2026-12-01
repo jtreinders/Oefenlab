@@ -22,7 +22,7 @@ class Host(http.server.SimpleHTTPRequestHandler):
  disable_nagle_algorithm = True
  def end_headers(self):
   if self.path.endswith((".js",".css",".woff2")):
-   self.send_header("Cache-Control", "public, max-age=600, immutable")
+   self.send_header("Cache-Control", "public, max-age=1800, immutable")
   super().end_headers()
  def guess_type(self,p): return 'application/octet-stream' if p.endswith('.mjs') else super().guess_type(p)
  def log_message(self,*a): pass
