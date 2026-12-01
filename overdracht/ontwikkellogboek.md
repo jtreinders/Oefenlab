@@ -35,7 +35,10 @@ De handmatige extractie blijft de publicatiehandeling. De bestandscontrole verva
 | 6 november 2026 | Massaverhoudingen, verbranden en blussen, reactiesnelheid, bewegingsdiagrammen, remweg en verkeersveiligheid, kracht en beweging, regionaal weeronderzoek | [Geslaagde SFTP-publicatiestap](https://github.com/jtreinders/Oefenlab/actions/runs/42236318189) voor `3b9049f7ecba`. De opgenomen functionaliteit is in die siteversie gecontroleerd. [Live audit van Weerlab](weerlab/fase-a4e/LIVE-AUDIT.md) bevestigt de bestanden op dezelfde dag. |
 | 30 november 2026 | Examentrainer, inclusief extra vmbo- en vwo-vakken | Live commit `c5586d8b479ecd4229cdb377a50879ec7cb6fd3b` op 30 november. De eerste Examentrainer-PR is diezelfde dag gemerged. De live bytes van de pagina en trainer zijn met het pakket gecontroleerd. |
 
-Er zijn acht historische berichten. De labpagina's geven live HTTP 200 en hebben de hashes van het actuele pakket. Voor andere wijzigingen, waaronder wijzigingen uit alleen geslaagde SFTP-proefruns, ontbrak bewijs van de eerste live datum.
+| 17 oktober t/m 25 november 2026 (reconstructie van 1 december) | 50 berichten *Nieuw: …* voor labs die na de start van de repository zijn toegevoegd | Per lab de eerste geslaagde publicatierun (`publiceer.yml`, `publiceer-automatisch.yml`) of het eerste downloadpakket waarvan de commit de toevoeging bevat. De run-ID staat in `publicatiebewijs`. De echte live datum is achteraf niet meer na te meten; tussen 10 en 25 november zijn geen pakketten bewaard, dus labs uit die periode staan op 25 november. |
+| 1 december 2026 | 13 berichten (krachten vwo 3, Zo leer je dit voor acht labs, het logboek zelf) | Live `versie.json` op 1 december toont commit `f0ebadfd4dbc`; die bevat deze PR's. |
+
+Er zijn acht oorspronkelijke historische berichten. De labpagina's geven live HTTP 200 en hebben de hashes van het actuele pakket. Voor andere wijzigingen, waaronder wijzigingen uit alleen geslaagde SFTP-proefruns, ontbrak bewijs van de eerste live datum.
 
 ## Bestanden en controles
 
