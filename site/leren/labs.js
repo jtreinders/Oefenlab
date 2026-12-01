@@ -186,4 +186,7 @@ window.LEREN_LABS = [
 
   { id: 'amfolyten', titel: 'Amfolyten', vak: 'scheikunde', bestand: '../scheikunde/amfolyten/index.html',
     banken: [{ bank: 'amfolyten', ld: ['herken', 'reacties', 'zuurbase', 'diagram', 'reken', 'context'] }] },
+
+  { id: 'elektrochemielab', titel: 'Elektrochemie', vak: 'scheikunde', bestand: '../scheikunde/elektrochemielab/index.html',
+    banken: [{ bank: 'elektrochemie', ld: ['cel', 'stroom', 'halfreacties', 'bronspanning', 'apparaten', 'energie', 'transitie'] }] },
 ];
