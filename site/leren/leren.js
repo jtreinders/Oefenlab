@@ -405,7 +405,7 @@
       uitslag.push({ ld: it.ld.key, goed: r.goed, zeker: z.dataset.z });
       var soort = r.goed ? 'goed' : r.deels ? 'hint' : 'fout';
       var oordeel = r.goed ? 'Goed.' : r.deels ? 'Deels goed.' : 'Niet goed.';
-      var tekst = (r.melding ? esc(r.melding) + ' ' : '') + (!r.goed ? 'Het goede antwoord: ' + r.antwoord + '. ' : '') + (q.uitleg ? q.uitleg : '');
+      var tekst = (r.melding ? esc(r.melding) + ' ' : '') + (!r.goed ? 'Het goede antwoord: ' + r.antwoord + (/[.!?]$/.test(kaal(r.antwoord)) ? ' ' : '. ') : '') + (q.uitleg ? q.uitleg : '');
       $('#z-check').outerHTML = '<button type="button" class="ol-btn" id="z-verder">' + (i + 1 < rij.length ? 'Volgende vraag' : 'Bekijk de uitslag') + '</button>';
       $('#z-qfb').innerHTML = feedback(soort, oordeel, tekst);
       $('#z-verder').addEventListener('click', function () { i++; toon(); });

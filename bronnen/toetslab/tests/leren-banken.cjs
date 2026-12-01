@@ -11,7 +11,7 @@ const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
-  'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','motoren':'techniek'};
+  'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','motoren':'techniek','atoombouw':'hoger-onderwijs'};
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
 function laad(id){
@@ -66,7 +66,7 @@ for(const id of aanwezig){
       if(q.type==='mm')assert(q.a.length>1&&q.a.every(i=>i>=0&&i<q.opts.length),q.id);
       if(q.type==='mc')assert(q.a>=0&&q.a<q.opts.length,q.id);
       if(q.type==='koppel')assert.equal(new Set(q.paren.map(p=>p[1])).size,q.paren.length,q.id+': rechterkant dubbel');
-      if(q.type==='woord')assert.equal(q.exact,'taal',q.id);
+      if(q.type==='woord')assert(['taal','formule','naam'].includes(q.exact),q.id+': woordvraag zonder exact');
       assert(!anderen.includes(sleutel(q)),'vraag staat al in een andere bank: '+q.id);
     }
     for(const l of bank.leerdoelen){
