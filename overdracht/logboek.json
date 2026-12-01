@@ -1205,5 +1205,25 @@
     "bewijsbestanden": [
       "techniek/warmtepomplab/index.html"
     ]
+  },
+  {
+    "id": "overbrengingen-eind",
+    "publicatiedatum": null,
+    "titel": "Overbrengingen: van motor tot wiel",
+    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel.",
+    "vak": "techniek",
+    "lab": "techniek/transmissielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      918
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/transmissielab/index.html",
+      "techniek/transmissielab/kern.js"
+    ]
   }
 ]

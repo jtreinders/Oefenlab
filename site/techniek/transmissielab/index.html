@@ -134,17 +134,24 @@ function bakSvg(){
   const o=A.bak,b=K.bak(o.n,o.g),yi=150,yu=262,d=yu-yi-6;
   let s=`<g data-deel="koppeling"><rect x="20" y="118" width="48" height="64" rx="6" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/>${tekst(44,155,'motor',{a:'middle',s:11,b:true})}<rect x="74" y="122" width="8" height="56" fill="#9ca3af" stroke="${ink}"/><rect x="84" y="122" width="8" height="56" fill="#fdba74" stroke="${ink}"/></g>`;
   const streep=(y,x0,x1,n,deel)=>{const off=(-(tijd*n/400)*20)%20;return `<g data-deel="${deel}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="10" stroke-linecap="round"/><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${DONKER}" stroke-width="6" stroke-dasharray="10 10" stroke-dashoffset="${off.toFixed(1)}"/></g>`;};
-  s+=streep(yi,92,400,o.n,'ingaand')+streep(yu,120,440,b.nUit,'uitgaand');
+  s+=streep(yi,92,380,o.n,'ingaand')+streep(yu,110,412,b.nUit,'uitgaand');
   s+=`<g data-deel="tandwielen">`;
-  K.BAK.versnellingen.forEach((iv,k)=>{const x=140+k*58,rin=d/(1+iv),rout=d*iv/(1+iv),aan=k+1===o.g;
+  K.BAK.versnellingen.forEach((iv,k)=>{const x=122+k*48,rin=d/(1+iv),rout=d*iv/(1+iv),aan=k+1===o.g;
     s+=`<rect x="${x-9}" y="${yi-rin}" width="18" height="${2*rin}" rx="3" fill="${aan?'#fdba74':'#e5e7eb'}" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-rout}" width="18" height="${2*rout}" rx="3" fill="${aan?'#fdba74':'#f3f4f6'}" stroke="${ink}" stroke-width="1.5"/>`;
     s+=tekst(x,366,`${k+1}`,{a:'middle',s:13,b:true,k:aan?VAK:'#55647e'});
     if(A.waarden)s+=tekst(x,yi-rin-6,komma(iv,1),{a:'middle',s:10,k:'#55647e'});});
   s+=`</g>`;
-  const xm=140+(o.g-1)*58+16;s+=`<g data-deel="mof"><rect x="${xm}" y="${yu-14}" width="12" height="28" rx="2" fill="${VAK}" stroke="${ink}"/></g>`;
-  // wiel
-  const wa=tijd*b.nWiel/60*Math.PI*2/6;
-  s+=`<circle cx="430" cy="${yu+60}" r="26" fill="#374151" stroke="${ink}" stroke-width="2"/><circle cx="430" cy="${yu+60}" r="12" fill="${METAAL}" stroke="${ink}"/><line x1="430" y1="${yu+60}" x2="${(430+20*Math.cos(wa)).toFixed(1)}" y2="${(yu+60+20*Math.sin(wa)).toFixed(1)}" stroke="#fff" stroke-width="3"/><line x1="440" y1="${yu}" x2="440" y2="${yu+34}" stroke="${ink}" stroke-width="3" stroke-dasharray="4 3"/>`;
+  // achteruit: drie wielen, het tussenwiel keert de draairichting om
+  {const x=362,ri=d*0.22,ro=d*0.5;
+   s+=`<g data-deel="achteruit"><rect x="${x-9}" y="${yi-ri}" width="18" height="${2*ri}" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-ro}" width="18" height="${2*ro}" rx="3" fill="#f3f4f6" stroke="${ink}" stroke-width="1.5"/></g>`+
+      `<g data-deel="tussenwiel"><rect x="${x+11}" y="${yi+ri-8}" width="14" height="${yu-ro-yi-ri+16}" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"/></g>`+tekst(x,366,'R',{a:'middle',s:13,b:true,k:'#55647e'});}
+  // eindoverbrenging: klein tandwiel op de uitgaande as, groot tandwiel op de wielas
+  {const x=404,re=8,rg=8*K.BAK.eind,yw=yu+re+rg+2;
+   s+=`<g data-deel="eind"><rect x="${x-6}" y="${yu-re}" width="12" height="${2*re}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/><rect x="${x-6}" y="${yw-rg}" width="12" height="${2*rg}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/></g>`;
+   const wa=tijd*b.nWiel/60*Math.PI*2/6;
+   s+=`<line x1="${x}" y1="${yw}" x2="438" y2="${yw}" stroke="${ink}" stroke-width="6"/><g data-deel="wiel"><circle cx="438" cy="${yw}" r="18" fill="#374151" stroke="${ink}" stroke-width="2"/><circle cx="438" cy="${yw}" r="8" fill="${METAAL}" stroke="${ink}"/><line x1="438" y1="${yw}" x2="${(438+14*Math.cos(wa)).toFixed(1)}" y2="${(yw+14*Math.sin(wa)).toFixed(1)}" stroke="#fff" stroke-width="3"/></g>`;
+   if(A.waarden)s+=tekst(404,366,`× ${komma(K.BAK.eind,1)}`,{a:'middle',s:11,k:'#55647e'});}
+  const xm=122+(o.g-1)*48+14;s+=`<g data-deel="mof"><rect x="${xm}" y="${yu-14}" width="12" height="28" rx="2" fill="${VAK}" stroke="${ink}"/></g>`;
   if(A.waarden){s+=tekst(10,26,`${o.g}e versnelling: i = ${komma(b.iv,1)}`,{s:14,b:true})+tekst(10,44,`motor ${o.n} omw/min · ${K.BAK.Mmotor} Nm`,{s:12})+
     tekst(450,26,`${komma(b.v,0)} km/h`,{a:'end',s:18,b:true,k:VAK})+tekst(450,44,`trekkracht ${komma(b.F,0)} N`,{a:'end',s:12});}
   return s;
@@ -153,7 +160,10 @@ function bakSvg(){
 function diffSvg(){
   const o=A.diff,R=o.recht?Infinity:o.R,d=K.diff(R),cy=200,cx=230;
   const wiel=(x,n,naam)=>{const off=(-(tijd*n/60)*24)%24;return `<g><rect x="${x-18}" y="${cy-56}" width="36" height="112" rx="10" fill="#374151" stroke="${ink}" stroke-width="2"/><line x1="${x}" y1="${cy-52}" x2="${x}" y2="${cy+52}" stroke="#9ca3af" stroke-width="30" stroke-dasharray="3 9" stroke-dashoffset="${off.toFixed(1)}"/></g>`+(A.waarden?tekst(x,cy+76,`${komma(n,0)}`,{a:'middle',s:14,b:true})+tekst(x,cy+92,'omw/min',{a:'middle',s:11}):'')+tekst(x,cy-66,naam,{a:'middle',s:11,b:true});};
-  let s=`<line x1="60" y1="${cy}" x2="400" y2="${cy}" stroke="${ink}" stroke-width="8"/>`;
+  let s='';
+  if(!o.recht){const k=Math.min(1,15/o.R);s+=`<path d="M50 ${cy-60} Q50 ${cy-100} ${50-40*k} ${cy-120}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/><path d="M410 ${cy-60} Q410 ${cy-110} ${410-80*k} ${cy-130}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/>`;}
+  else s+=`<path d="M50 ${cy-60} V${cy-120} M410 ${cy-60} V${cy-120}" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="6 5"/>`;
+  s+=`<line x1="60" y1="${cy}" x2="400" y2="${cy}" stroke="${ink}" stroke-width="8"/>`;
   s+=wiel(50,d.nBinnen,o.recht?'links':'links (binnen)')+wiel(410,d.nBuiten,o.recht?'rechts':'rechts (buiten)');
   s+=`<rect x="${cx-48}" y="${cy-52}" width="96" height="104" rx="10" fill="#f3f4f6" stroke="${ink}" stroke-width="2"/>`;
   s+=`<g data-deel="kroonwiel"><rect x="${cx+44}" y="${cy-78}" width="14" height="156" rx="3" fill="#fdba74" stroke="${ink}" stroke-width="2"/>${[...Array(12)].map((_,k)=>`<line x1="${cx+44}" y1="${cy-72+k*12.5}" x2="${cx+40}" y2="${cy-72+k*12.5}" stroke="${ink}" stroke-width="2"/>`).join('')}</g>`;
@@ -166,14 +176,17 @@ function diffSvg(){
     tekst(450,26,o.recht?'beide wielen even snel':`satellieten draaien mee`,{a:'end',s:12,k:'#55647e'})+tekst(450,44,`${komma(d.nBinnen,0)} + ${komma(d.nBuiten,0)} = 2 × ${komma(d.nMid,0)}`,{a:'end',s:12,b:true,k:VAK});}
   return s;
 }
-const NAMEN={paar:[],bak:[['koppeling',60,104],['ingaand',400,128],['uitgaand',400,292],['tandwielen',270,200],['mof',150,300]],
-  diff:[['kroonwiel',330,126],['pignon',170,290],['satellieten',230,140],['zijwielen',150,250]]};
+const NAMEN={paar:[],bak:[['koppeling',20,100,'start',[83,150]],['ingaand',150,66,'start'],['tandwielen',160,200,'start'],['mof',20,300,'start'],['uitgaand',20,326,'start'],['achteruit',250,66,'start'],['tussenwiel',456,94,'end'],['eind',300,350,'start'],['wiel',456,250,'end']],
+  diff:[['kroonwiel',300,104,'start'],['satellieten',110,104,'start',[230,162]],['zijwielen',100,300,'start',[196,200]],['pignon',300,330,'start']]};
 function tekenBeeld(){
   const svg=$('#beeld');svg.innerHTML=(A.inst==='paar'?paarSvg():A.inst==='bak'?bakSvg():diffSvg())+'<g id="overlay"></g>';
   let o='';
   if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
   if(A.namen){const lijst=A.inst==='paar'?[['drijvend'],['gedreven'],...(A.paar.tussen?[['tussenwiel']]:[])].map(([d])=>{const g=svg.querySelector(`[data-deel="${d}"]`);const b=g.getBBox();return [d,b.x+b.width/2,b.y-8];}):NAMEN[A.inst];
-    for(const [d,x,y] of lijst){const t=K.ONDERDELEN[A.inst][d].naam,w=t.length*6.8+10,xx=Math.min(456-w/2,Math.max(4+w/2,x));o+=`<rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;}}
+    for(const [d,x,y,an,doel] of lijst){const t=K.ONDERDELEN[A.inst][d].naam,w=t.length*6.8+10;
+      if(!an){const xx=Math.min(456-w/2,Math.max(4+w/2,x));o+=`<rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;continue;}
+      const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),x0=an==='end'?x-w:x,cx=doel?doel[0]:b.x+b.width/2,cy=doel?doel[1]:b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx;
+      o+=`<line x1="${ax}" y1="${y-3}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}}
   svg.querySelector('#overlay').innerHTML=o;
   svg.setAttribute('aria-label',K.installatie(A.inst).naam);
 }
@@ -274,7 +287,11 @@ const WALK=[
   {t:'5. De versnellingsbak',x:'bak',namen:true,demo:true,p:'Een motor werkt goed tussen ongeveer 1000 en 6000 omw/min. De auto moet van 0 tot meer dan 100 km/h. Daarom heeft een auto een <b>versnellingsbak</b>: een paar tandwielparen met verschillende verhoudingen. De <b>schakelmof</b> zet één paar vast op de as.'},
   {t:'6. Lage en hoge versnelling',x:'bak',demo:true,p:'In de <b>1e versnelling</b> is i groot: de wielen draaien langzaam met veel koppel. Goed om weg te rijden. In de <b>5e</b> is i klein: hoge snelheid bij een laag motortoerental. Na de versnellingsbak komt nog de <b>eindoverbrenging</b>: <span class="formule">i_tot = i_versnelling · i_eind</span>.'},
   {t:'7. De koppeling',x:'bak',markeer:'koppeling',p:'De <b>koppeling</b> zit tussen motor en versnellingsbak. Trap je de koppeling in, dan wordt de verbinding los. Zo kun je stilstaan met een draaiende motor, en zonder geknars schakelen.'},
-  {t:'8. Het differentieel',x:'diff',namen:true,demo:true,p:'In een bocht legt het buitenwiel een langere weg af dan het binnenwiel. Het moet dus sneller draaien. Het <b>differentieel</b> maakt dat mogelijk. Het <b>kroonwiel</b> drijft het huis aan. De <b>satellietwielen</b> draaien in een bocht om hun eigen as en vangen het verschil op: <span class="formule">n_binnen + n_buiten = 2 · n_kroonwiel</span>.'},
+  {t:'8. Synchroniseren',x:'bak',markeer:'mof',p:'Bij het schakelen draaien de schakelmof en het tandwiel eerst niet even snel. Een <b>synchroniseerring</b> wrijft ze eerst op dezelfde snelheid. Pas dan schuift de mof erover. Zo kun je schakelen zonder dat de tanden kraken.'},
+  {t:'9. Achteruit en eindoverbrenging',x:'bak',namen:true,p:'Voor <b>achteruit</b> zit er een extra <b>tussenwiel</b> tussen de twee tandwielen: de uitgaande as draait dan de andere kant op. Na de versnellingsbak komt nog de <b>eindoverbrenging</b>, hier i = 4. De totale overbrenging is <span class="formule">i<sub>tot</sub> = i<sub>versnelling</sub> · i<sub>eind</sub></span>.'},
+  {t:'10. Het differentieel',x:'diff',namen:true,demo:true,p:'In een bocht legt het buitenwiel een langere weg af dan het binnenwiel. Het moet dus sneller draaien. Het <b>differentieel</b> maakt dat mogelijk. Het <b>kroonwiel</b> drijft het huis aan. De <b>satellietwielen</b> draaien in een bocht om hun eigen as en vangen het verschil op: <span class="formule">n_binnen + n_buiten = 2 · n_kroonwiel</span>.'},
+  {t:'11. Sperdifferentieel',x:'diff',namen:true,p:'Een open differentieel stuurt evenveel koppel naar beide wielen. Staat één wiel op ijs, dan draait dat wiel door en staat de auto stil. Een <b>sperdifferentieel</b> kan het differentieel (deels) vastzetten. Dan draaien beide wielen even snel en komt de auto toch vooruit. Bij tractoren zit er vaak een knop voor.'},
+  {t:'12. Ketting, riem en planeetstelsel',x:'paar',paar:{z1:12,z2:36,n1:1200,M1:20,tussen:false},p:'Liggen de assen ver uit elkaar, dan gebruik je een <b>ketting</b> (fiets, brommer) of een <b>riem</b>. Dezelfde formule geldt: i = z<sub>2</sub> : z<sub>1</sub>, of bij een riem i = d<sub>2</sub> : d<sub>1</sub>. Beide wielen draaien dan <b>dezelfde kant</b> op. In automatische bakken en naafversnellingen zit een <b>planeetstelsel</b>: een zonnewiel, planeetwielen en een ringwiel. Door één deel vast te zetten kies je de versnelling.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;if(w.paar)A.paar={...w.paar};A.bak={g:3,n:3000};A.diff={R:15,recht:false};A.namen=!!w.namen;A.waarden=true;A.markeer=w.markeer||null;A.demo=!!w.demo;demoT=0;zetSpelen(!MINDER);
