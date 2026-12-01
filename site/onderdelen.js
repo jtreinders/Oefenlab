@@ -147,6 +147,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
   },
+  {
+    vak: "natuurkunde", onderwerp: "quantum",
+    titel: "Spectrum van waterstof", schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Met een niveau voor hbo/wo.",
+    bestand: "natuurkunde/spectrumlab/",
+    plaatje: "img/spectrumlab.jpg"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "geluid",

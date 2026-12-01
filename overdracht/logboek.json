@@ -419,5 +419,26 @@
       "leren/labs.js",
       "scheikunde/enzymen/index.html"
     ]
+  },
+  {
+    "id": "spectrumlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Spectrumlab voor licht uit het waterstofatoom",
+    "omschrijving": "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn er ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Er is ook een niveau voor hbo/wo.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/spectrumlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      844
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/spectrumlab/index.html",
+      "natuurkunde/spectrumlab/app.js",
+      "natuurkunde/spectrumlab/model.js"
+    ]
   }
 ]
