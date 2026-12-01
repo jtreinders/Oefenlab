@@ -1,3 +1,6 @@
+if (process.env.REKENLAB_BROWSER_VOLLEDIG !== '1') {
+  require('./browser-rooktest.cjs').runSuite('antwoordvormen').catch(error=>{console.error(error);process.exitCode=1;});
+} else {
 // Productie-.js in Chromium en WebKit, twee invoervelden en ongewijzigd bewijs.
 require('./browser-test-temp.cjs')();
 const {chromium,webkit}=require('playwright');
@@ -98,3 +101,4 @@ main().then(async()=>{
  server?.kill();
  await ratioMatrices;
 });
+}
