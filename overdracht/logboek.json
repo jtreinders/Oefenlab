@@ -1004,6 +1004,26 @@
     ]
   },
   {
+    "id": "rekenen-tegel",
+    "publicatiedatum": null,
+    "titel": "Rekenen heeft een eigen tegel",
+    "omschrijving": "Bij Rekenen staat nu een tegel die direct naar de rekenoefeningen gaat. Het Rekenhuis blijft gewoon werken: met tien afgeronde opgaven verdien je nog steeds munten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      890
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "img/rekenen.jpg"
+    ]
+  },
+  {
     "id": "rekenlab-directe-links",
     "publicatiedatum": null,
     "titel": "Deel een link naar een rekenvaardigheid",

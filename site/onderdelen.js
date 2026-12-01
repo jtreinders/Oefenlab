@@ -252,6 +252,13 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "rekenen",
+    titel: "Rekenen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Oefen getallen, breuken, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen.jpg", bestand: "wiskunde/rekenlab/index.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     plaatje: "img/rekenhuis.jpg", bestand: "rekenen/start/index.html"
