@@ -130,6 +130,12 @@ window.LEREN_LABS = [
   { id: 'druk', titel: 'Druk', vak: 'natuurkunde', bestand: '../natuurkunde/druk.html',
     banken: [{ bank: 'krachten', ld: ['druk'] }] },
 
+  { id: 'schakelingenlab', titel: 'Schakelingen bouwen', vak: 'natuurkunde', bestand: '../natuurkunde/schakelingenlab/schakelingenlab.html',
+    banken: [{ bank: 'schakelingen', ld: ['symbolen', 'kring', 'serieparallel', 'sensoren'] }] },
+
+  { id: 'practicum-elektriciteit', titel: 'Practicum elektriciteit', vak: 'natuurkunde', bestand: '../natuurkunde/schakelingenlab/practicum.html',
+    banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
+
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
     banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
 
