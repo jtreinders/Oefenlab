@@ -7,7 +7,7 @@
   'use strict';
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde' };
+  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde', nederlands: 'Nederlands', engels: 'Engels', frans: 'Frans', duits: 'Duits' };
 
   /* ---------- opslag (werkt ook als localStorage geblokkeerd is) ---------- */
   var geheugen = {};
@@ -39,6 +39,8 @@
   var SUBN = function (s) { return String(s || '').replace(/[₀-₉]/g, function (c) { return String(c.charCodeAt(0) - 8320); }).replace(/[⁰¹²³⁴-⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).replace(/[⁺]/g, '+').replace(/[⁻]/g, '-'); };
   var norm = function (s) { return SUBN(kaal(s)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); };
   function lev(a, b) { var m = a.length, n = b.length; if (!m) return n; if (!n) return m; var p = []; for (var k = 0; k <= n; k++) p.push(k); for (var i = 1; i <= m; i++) { var c = [i]; for (var j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+  // exact:'taal' = zoals in het Toetslab: spelling en accenten tellen, hoofdletters alleen bij hoofdletters:true
+  function taalKey(s, hoofdletters) { var t = String(s == null ? '' : s).normalize('NFC').replace(/[’‘]/g, "'").trim().replace(/\s+/g, ' '); return hoofdletters ? t : t.toLocaleLowerCase(); }
   function exactKey(s, m) { s = SUBN(kaal(s)).replace(/[\s\-–]/g, ''); return m === 'formule' ? s : s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function getal(s) { if (s == null) return NaN; var t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-'); if (!t) return NaN; if (/^-?[\d.]+,\d+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(',', '.'); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN; }
 
@@ -385,6 +387,12 @@
         '<div class="ol-row"><button type="button" class="ol-btn" id="z-check">Controleer</button></div><div id="z-qfb"></div></div>';
       $$('#z-zeker button').forEach(function (b) { b.addEventListener('click', function () { $$('#z-zeker button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }); });
       $('#z-check').addEventListener('click', controleer);
+      $$('#z-invoer [data-teken]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var inp = $('#z-woord'), a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, e = inp.selectionEnd == null ? a : inp.selectionEnd;
+          inp.value = inp.value.slice(0, a) + b.dataset.teken + inp.value.slice(e); inp.focus(); inp.setSelectionRange(a + b.dataset.teken.length, a + b.dataset.teken.length);
+        });
+      });
       var eerste = $('#z-invoer input, #z-invoer select'); if (eerste) eerste.focus();
     }
     function controleer() {
@@ -393,7 +401,7 @@
       if (!z) { $('#z-qfb').innerHTML = feedback('hint', 'Kies eerst hoe zeker je bent.', 'Dat hoort bij deze oefening: zo zie je straks of je inschatting klopt.'); $('#z-zeker button').focus(); return; }
       var r = nakijken(q);
       if (r.leeg) { $('#z-qfb').innerHTML = feedback('hint', 'Je hebt nog niets ingevuld.', 'Vul eerst een antwoord in. Weet je het niet? Gok dan en kies "Gok".'); return; }
-      $$('#z-invoer input, #z-invoer select, #z-zeker button').forEach(function (x) { x.disabled = true; });
+      $$('#z-invoer input, #z-invoer select, #z-invoer button, #z-zeker button').forEach(function (x) { x.disabled = true; });
       uitslag.push({ ld: it.ld.key, goed: r.goed, zeker: z.dataset.z });
       var soort = r.goed ? 'goed' : r.deels ? 'hint' : 'fout';
       var oordeel = r.goed ? 'Goed.' : r.deels ? 'Deels goed.' : 'Niet goed.';
@@ -442,7 +450,8 @@
         return '<div class="z-jo" role="radiogroup" aria-label="' + esc(kaal(r[0])) + '"><span>' + r[0] + '</span><label class="ol-check"><input type="radio" name="jo' + k + '" value="1"> Juist</label><label class="ol-check"><input type="radio" name="jo' + k + '" value="0"> Onjuist</label></div>';
       }).join('');
     }
-    if (q.type === 'woord') return '<label class="ol-sr" for="z-woord">Jouw antwoord</label><input class="ol-input" id="z-woord" autocomplete="off" spellcheck="false" style="width:100%;max-width:22em">';
+    if (q.type === 'woord') return '<label class="ol-sr" for="z-woord">Jouw antwoord</label><input class="ol-input" id="z-woord" autocomplete="off" spellcheck="false" style="width:100%;max-width:22em"' + (q.taal ? ' lang="' + esc(q.taal) + '"' : '') + '>' +
+      (q.tekens && q.tekens.length ? '<div class="ol-row" role="group" aria-label="Letters met accent invoegen" style="margin-top:6px">' + q.tekens.map(function (t) { return '<button type="button" class="ol-btn-ghost" data-teken="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '');
     if (q.type === 'getal') return '<div class="ol-row"><label class="ol-sr" for="z-getal">Jouw antwoord</label><input class="ol-input" id="z-getal" inputmode="decimal" autocomplete="off" style="width:8em">' + (q.eenheid ? '<span>' + esc(q.eenheid) + '</span>' : '') + '</div>';
     if (q.type === 'koppel') {
       var rechts = schud(q.paren.map(function (p) { return p[1]; }).concat(q.extra || []).filter(function (r, i, a) { return a.indexOf(r) === i; }));
@@ -471,7 +480,8 @@
     }
     if (q.type === 'woord') {
       var v = $('#z-woord').value; if (!v.trim()) return { leeg: true };
-      var goed = q.exact ? q.a.some(function (a) { return exactKey(a, q.exact) === exactKey(v, q.exact); })
+      var goed = q.exact === 'taal' ? q.a.some(function (a) { return taalKey(a, q.hoofdletters) === taalKey(v, q.hoofdletters); })
+        : q.exact ? q.a.some(function (a) { return exactKey(a, q.exact) === exactKey(v, q.exact); })
         : q.a.some(function (a) { var x = norm(v), y = norm(a); return x === y || (y.length >= 6 && lev(x, y) <= 1) || (y.length >= 10 && lev(x, y) <= 2); });
       return { goed: goed, antwoord: q.a[0] };
     }
