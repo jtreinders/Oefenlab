@@ -110,9 +110,9 @@ async function runSuite(suite){
       assert.equal(q.skillId,id);
       await answer(pg,q,i===0);
       if(i===0){
-       await pg.reload();
-       await pg.locator('#prompt').waitFor({state:'visible'});
        await pg.locator('#next').click();
+       await pg.locator('#prompt').waitFor({state:'visible'});
+       await pg.reload();
        await pg.locator('#prompt').waitFor({state:'visible'});
       }
      }
