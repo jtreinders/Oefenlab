@@ -180,4 +180,7 @@ window.LEREN_LABS = [
 
   { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
+
+  { id: 'buffers', titel: 'Buffers', vak: 'scheikunde', bestand: '../scheikunde/buffers/index.html',
+    banken: [{ bank: 'buffers', ld: ['ph', 'werking', 'phbuffer', 'toevoegen', 'bereiden', 'verdunnen', 'context'] }] },
 ];

@@ -335,5 +335,26 @@
       "leren/labs.js",
       "natuurkunde/gravitatielab/index.html"
     ]
+  },
+  {
+    "id": "buffers-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Buffers",
+    "omschrijving": "Bij Buffers (6 vwo) kun je nu een oefentoets maken over pH, bufferwerking, rekenen na toevoegen en een buffer bereiden, en met Zo leer je dit je leren plannen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/buffers/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      837
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/buffers.vragen.js",
+      "leren/labs.js",
+      "scheikunde/buffers/index.html"
+    ]
   }
 ]
