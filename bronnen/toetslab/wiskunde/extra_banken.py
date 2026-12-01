@@ -488,4 +488,130 @@ EENH = dict(
          ('snelheid','Je kunt snelheid omrekenen en afstand berekenen.'),('vuistregel','Je kunt een vuistregel gebruiken om te schatten.')],
     fams=[ee_afronden,ee_rond,ee_groot,ee_notatie,ee_notatie_klein,ee_lengte,ee_gewicht,ee_opp,ee_inhoud,ee_tijd,ee_duur,ee_snelheid,ee_afstand,ee_vuist])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH]
+# =============================== OPPERVLAKTE ===============================
+PI = math.pi
+def m2(x): return nl(x, 2)
+def op_rechthoek(R):
+    a, b = R.choice([3.5, 4.2, 6, 2.8, 5.5]), R.choice([80, 120, 250, 65, 140])
+    return gt('rechthoek', f'Een rechthoekig kleed is {nl(a)} m lang en {b} cm breed. Bereken de oppervlakte in m².', a*b/100,
+              f'Maak de eenheden gelijk: {b} cm = {nl(b/100)} m. Oppervlakte = {nl(a)} × {nl(b/100)} = {m2(a*b/100)} m².', tol=0.005, eenheid='m²', rtti='T1', fouten=[[a*b, 'Maak eerst de eenheden gelijk: reken cm om naar m.']])
+def op_rechthoek_zijde(R):
+    b = R.choice([4, 5, 6, 8, 12]); a = R.choice([3, 7, 9, 11, 15])
+    return gt('rechthoek', f'Een rechthoekige tuin heeft een oppervlakte van {a*b} m². De tuin is {b} m breed. Hoe lang is de tuin?', a,
+              f'Oppervlakte = lengte × breedte, dus lengte = {a*b} : {b} = {a} m.', tol=0.01, eenheid='m', rtti='T2', fouten=[[a*b*b, 'Je moet delen door de breedte, niet vermenigvuldigen.']])
+def op_driehoek(R):
+    z, h = R.choice([6, 8, 10, 12, 7, 9]), R.choice([4, 5, 7, 3, 11])
+    return gt('driehoek', f'Een driehoek heeft een zijde van {z} cm. De hoogte op die zijde is {h} cm. Bereken de oppervlakte.', 0.5*z*h,
+              f'Oppervlakte = 0,5 × zijde × hoogte = 0,5 × {z} × {h} = {nl(0.5*z*h)} cm².', tol=0.01, eenheid='cm²', rtti='R', fouten=[[z*h, 'Vergeet niet de helft te nemen: 0,5 × zijde × hoogte.']])
+def op_stomp(R):
+    z, h, s = R.choice([4, 5, 6, 8]), R.choice([3, 4, 6, 7]), R.choice([9, 10, 11])
+    return gt('driehoek', f'Driehoek ABC heeft een stompe hoek bij B. Zijde AB = {z} cm. De hoogte vanuit C op het verlengde van AB is {h} cm. Zijde BC = {s} cm. Bereken de oppervlakte.', 0.5*z*h,
+              f'De hoogte hoort bij zijde AB, ook al ligt hij buiten de driehoek. 0,5 × {z} × {h} = {nl(0.5*z*h)} cm².', tol=0.01, eenheid='cm²', rtti='T2', fouten=[[0.5*z*s, 'BC is een schuine zijde, geen hoogte. Gebruik de hoogte die loodrecht op AB staat.']])
+def op_par(R):
+    z, h, s = R.choice([6, 8, 9, 12]), R.choice([3, 4, 5]), R.choice([6, 7])
+    return gt('parallel', f'Een parallellogram heeft een zijde van {z} cm. De hoogte op die zijde is {h} cm. De schuine zijde is {s} cm. Bereken de oppervlakte.', z*h,
+              f'Oppervlakte = zijde × hoogte = {z} × {h} = {z*h} cm². De schuine zijde gebruik je niet.', tol=0.01, eenheid='cm²', rtti='T1', fouten=[[z*s, 'Gebruik de hoogte, niet de schuine zijde.'], [0.5*z*h, 'Bij een parallellogram neem je niet de helft.']])
+def op_trap(R):
+    a, b, h = R.choice([10, 12, 14, 9]), R.choice([4, 6, 5, 7]), R.choice([3, 4, 6, 5])
+    return gt('parallel', f'Een trapezium heeft evenwijdige zijden van {a} m en {b} m. De afstand tussen die zijden (de hoogte) is {h} m. Bereken de oppervlakte.', 0.5*(a+b)*h,
+              f'Oppervlakte = 0,5 × (a + b) × hoogte = 0,5 × ({a} + {b}) × {h} = {nl(0.5*(a+b)*h)} m².', tol=0.01, eenheid='m²', rtti='T1', fouten=[[(a+b)*h, 'Vergeet niet de helft te nemen.'], [a*b*h, 'Tel de evenwijdige zijden op, vermenigvuldig ze niet.']])
+def op_ruit(R):
+    d1, d2 = R.choice([6, 8, 10, 12]), R.choice([4, 5, 7, 9])
+    return gt('ruit', f'De diagonalen van een ruit zijn {d1} cm en {d2} cm. Bereken de oppervlakte.', 0.5*d1*d2,
+              f'Oppervlakte = 0,5 × diagonaal × diagonaal = 0,5 × {d1} × {d2} = {nl(0.5*d1*d2)} cm².', tol=0.01, eenheid='cm²', rtti='T1', fouten=[[d1*d2, 'Neem de helft: de ruit is de helft van de rechthoek om de diagonalen.']])
+def op_vlieger(R):
+    d1, d2 = R.choice([40, 50, 60, 80]), R.choice([30, 35, 45, 70])
+    return gt('ruit', f'Een vlieger (het speelgoed) heeft de vorm van een vlieger. De diagonalen zijn {d1} cm en {d2} cm. Hoeveel cm² stof zit er minstens in?', 0.5*d1*d2,
+              f'0,5 × {d1} × {d2} = {nl(0.5*d1*d2)} cm².', tol=0.01, eenheid='cm²', rtti='T1', fouten=[[d1*d2, 'Neem de helft van diagonaal × diagonaal.']])
+def op_verdeel(R):
+    h = R.choice([3, 4, 5, 6]); d = R.choice([1, 2, 3]); top = R.choice([3, 4, 5]); c = d + top; b = c + R.choice([1, 2, 3])
+    opp = 0.5*(b + top)*h
+    return gt('vierhoek', f'Vierhoek ABCD ligt in een assenstelsel: A(0, 0), B({b}, 0), C({c}, {h}) en D({d}, {h}). Verdeel de vierhoek in een rechthoek en driehoeken en bereken de oppervlakte (in hokjes).', opp,
+              f'Rechthoek {top} × {h} = {top*h}. Driehoek links: 0,5 × {d} × {h} = {nl(0.5*d*h)}. Driehoek rechts: 0,5 × {b-c} × {h} = {nl(0.5*(b-c)*h)}. Samen {nl(opp)} hokjes.', tol=0.01, eenheid='hokjes', rtti='T2', fouten=[[b*h, 'Haal de driehoeken aan de zijkanten eraf: die horen niet helemaal bij de vierhoek.']])
+def op_inlijst(R):
+    W, H = R.choice([6, 7, 8]), R.choice([5, 6]); x1, y2, x3, y4 = R.randint(1, W-1), R.randint(1, H-1), R.randint(1, W-1), R.randint(1, H-1)
+    P = [(x1, 0), (W, y2), (x3, H), (0, y4)]
+    opp = abs(sum(P[i][0]*P[(i+1) % 4][1] - P[(i+1) % 4][0]*P[i][1] for i in range(4)))/2
+    hoeken = [0.5*(W-x1)*y2, 0.5*(W-x3)*(H-y2), 0.5*x3*(H-y4), 0.5*x1*y4]
+    return gt('vierhoek', f'Vierhoek ABCD heeft de hoekpunten A({x1}, 0), B({W}, {y2}), C({x3}, {H}) en D(0, {y4}). Lijst de vierhoek in met een rechthoek van {W} bij {H} en bereken de oppervlakte (in hokjes).', opp,
+              f'Rechthoek: {W} × {H} = {W*H}. Haal de vier driehoeken in de hoeken eraf: {", ".join(nl(x) for x in hoeken)}. {W*H} − {nl(sum(hoeken))} = {nl(opp)} hokjes.', tol=0.01, eenheid='hokjes', rtti='T2', fouten=[[W*H, 'Dat is de rechthoek eromheen. Haal de vier driehoeken in de hoeken eraf.']])
+def op_omtrek(R):
+    if R.random() < 0.5:
+        d = R.choice([8, 12, 20, 35, 50])
+        return gt('cirkel', f'Een rond tafelblad heeft een diameter van {d} cm. Bereken de omtrek. Rond af op één decimaal.', r(PI*d),
+                  f'Omtrek = π × diameter = π × {d} ≈ {nl(PI*d, 1)} cm.', tol=0.05, eenheid='cm', rtti='T1', fouten=[[r(PI*d*d/4), 'Dat is de oppervlakte. De omtrek is π × diameter.'], [r(2*PI*d), 'Je rekende met 2 × π × diameter. Dat is twee keer te veel.']])
+    s = R.choice([3, 5, 7, 15, 25])
+    return gt('cirkel', f'Een cirkel heeft een straal van {s} m. Bereken de omtrek. Rond af op één decimaal.', r(2*PI*s),
+              f'Diameter = 2 × {s} = {2*s} m. Omtrek = π × {2*s} ≈ {nl(2*PI*s, 1)} m.', tol=0.05, eenheid='m', rtti='T1', fouten=[[r(PI*s), 'Gebruik de diameter: dat is twee keer de straal.']])
+def op_cirkelopp(R):
+    if R.random() < 0.5:
+        s = R.choice([3, 4, 6, 9, 12])
+        return gt('cirkel', f'Een cirkel heeft een straal van {s} cm. Bereken de oppervlakte. Rond af op één decimaal.', r(PI*s*s),
+                  f'Oppervlakte = π × straal × straal = π × {s} × {s} ≈ {nl(PI*s*s, 1)} cm².', tol=0.05, eenheid='cm²', rtti='T1', fouten=[[r(2*PI*s), 'Dat is de omtrek. De oppervlakte is π × r × r.']])
+    d = R.choice([10, 14, 20, 30])
+    return gt('cirkel', f'Een rond zwembadje heeft een diameter van {d} dm. Bereken de oppervlakte van de bodem. Rond af op één decimaal.', r(PI*d*d/4),
+              f'Straal = {d} : 2 = {nl(d/2)} dm. Oppervlakte = π × {nl(d/2)} × {nl(d/2)} ≈ {nl(PI*d*d/4, 1)} dm².', tol=0.05, eenheid='dm²', rtti='T2', fouten=[[r(PI*d*d), 'Je rekende met de diameter. Neem eerst de straal: de helft van de diameter.']])
+def op_balk(R):
+    l, b, h = R.choice([5, 6, 8, 10]), R.choice([3, 4, 5]), R.choice([2, 3, 7])
+    o = 2*(l*b + l*h + b*h)
+    return gt('hoekig', f'Een doos (balk) is {l} cm lang, {b} cm breed en {h} cm hoog. Hoeveel cm² karton zit er in de doos (zonder overlap)?', o,
+              f'Er zijn drie paren gelijke zijvlakken: 2 × ({l}×{b} + {l}×{h} + {b}×{h}) = 2 × ({l*b} + {l*h} + {b*h}) = {o} cm².', tol=0.01, eenheid='cm²', rtti='T1', fouten=[[l*b*h, 'Dat is de inhoud. Voor de oppervlakte tel je de zes zijvlakken op.'], [l*b+l*h+b*h, 'Elk zijvlak komt twee keer voor. Vermenigvuldig met 2.']])
+def op_kubus(R):
+    z = R.choice([3, 4, 5, 6, 12])
+    return gt('hoekig', f'Een kubus heeft ribben van {z} cm. Bereken de oppervlakte.', 6*z*z,
+              f'Zes vierkanten van {z} × {z} = {z*z} cm². 6 × {z*z} = {6*z*z} cm².', tol=0.01, eenheid='cm²', rtti='R', fouten=[[z**3, 'Dat is de inhoud.'], [4*z*z, 'Een kubus heeft zes zijvlakken, niet vier.']])
+def op_prisma(R):
+    a, b, c = R.choice([(3, 4, 5), (6, 8, 10), (5, 12, 13)]); L = R.choice([10, 12, 15, 20])
+    o = 2*0.5*a*b + (a+b+c)*L
+    return gt('hoekig', f'Een prisma heeft als grondvlak een rechthoekige driehoek met rechthoekszijden {a} cm en {b} cm en een schuine zijde van {c} cm. Het prisma is {L} cm lang. Bereken de oppervlakte.', o,
+              f'Twee driehoeken: 2 × 0,5 × {a} × {b} = {nl(a*b)}. Drie rechthoeken: ({a} + {b} + {c}) × {L} = {(a+b+c)*L}. Samen {nl(o)} cm².', tol=0.01, eenheid='cm²', rtti='T2', fouten=[[(a+b+c)*L, 'Vergeet de twee driehoekige grondvlakken niet.']])
+def op_piramide(R):
+    a, s = R.choice([6, 8, 10, 12]), R.choice([5, 7, 9, 13])
+    o = a*a + 4*0.5*a*s
+    return gt('hoekig', f'Een piramide heeft een vierkant grondvlak met zijden van {a} cm. Elk zijvlak is een driehoek met een hoogte van {s} cm. Bereken de oppervlakte.', o,
+              f'Grondvlak: {a} × {a} = {a*a}. Vier driehoeken: 4 × 0,5 × {a} × {s} = {nl(2*a*s)}. Samen {nl(o)} cm².', tol=0.01, eenheid='cm²', rtti='T2', fouten=[[4*0.5*a*s, 'Tel het grondvlak er ook bij.'], [a*a + 4*a*s, 'Een zijvlak is een driehoek: neem de helft.']])
+def op_cilinder(R):
+    s, h = R.choice([3, 4, 5, 10]), R.choice([8, 12, 15, 20])
+    o = 2*PI*s*s + 2*PI*s*h
+    return gt('rond', f'Een blik (cilinder) heeft een straal van {s} cm en een hoogte van {h} cm. Bereken de oppervlakte van het blik. Rond af op één decimaal.', r(o),
+              f'Twee cirkels: 2 × π × {s} × {s} ≈ {nl(2*PI*s*s, 1)}. Mantel: omtrek × hoogte = 2 × π × {s} × {h} ≈ {nl(2*PI*s*h, 1)}. Samen ≈ {nl(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(2*PI*s*h), 'Dat is alleen de mantel. Tel de bodem en het deksel erbij.'], [r(PI*s*s*h), 'Dat is de inhoud.']])
+def op_bol(R):
+    s = R.choice([3, 5, 6, 10, 12])
+    return gt('rond', f'Een bal heeft een straal van {s} cm. Bereken de oppervlakte met 4 × π × r × r. Rond af op één decimaal.', r(4*PI*s*s),
+              f'4 × π × {s} × {s} ≈ {nl(4*PI*s*s, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T1', fouten=[[r(PI*s*s), 'Bij een bol doe je 4 × π × r × r.']])
+def op_kegel(R):
+    s, a = R.choice([3, 4, 5, 6]), R.choice([8, 10, 13])
+    o = PI*s*s + PI*s*a
+    return gt('rond', f'Een kegel heeft een grondvlak met straal {s} cm. De schuine zijde (van de punt naar de rand) is {a} cm. De oppervlakte van de mantel is π × r × schuine zijde. Bereken de totale oppervlakte. Rond af op één decimaal.', r(o),
+              f'Grondvlak: π × {s} × {s} ≈ {nl(PI*s*s, 1)}. Mantel: π × {s} × {a} ≈ {nl(PI*s*a, 1)}. Samen ≈ {nl(o, 1)} cm².', tol=0.15, eenheid='cm²', rtti='T2', fouten=[[r(PI*s*a), 'Dat is alleen de mantel. Tel het grondvlak erbij.']])
+def op_hectare(R):
+    l, b = R.choice([250, 400, 180, 320]), R.choice([120, 150, 90, 200])
+    return gt('gemengd', f'Een rechthoekig weiland is {l} m lang en {b} m breed. Hoeveel hectare is dat? (1 ha = 10 000 m²)', l*b/10000,
+              f'{l} × {b} = {l*b} m². {l*b} : 10 000 = {nl(l*b/10000)} ha.', tol=0.005, eenheid='ha', rtti='T2', fouten=[[l*b/100, 'Een hectare is 10 000 m², niet 100 m².']])
+def op_prijs(R):
+    l, b, p = R.choice([4, 5, 6]), R.choice([3, 3.5, 4.5]), R.choice([25, 32, 45])
+    return gt('gemengd', f'Een vloer is {l} m bij {nl(b)} m. Laminaat kost € {p} per m². Wat kost het laminaat voor de hele vloer?', l*b*p,
+              f'Oppervlakte: {l} × {nl(b)} = {nl(l*b)} m². Prijs: {nl(l*b)} × {p} = € {nl(l*b*p)}.', tol=0.005, eenheid='euro', rtti='T1', fouten=[[2*(l+b)*p, 'Je rekende met de omtrek. Laminaat gaat over de oppervlakte.']])
+def op_raam(R):
+    b, h = R.choice([80, 100, 120]), R.choice([100, 120, 150])
+    o = b*h + 0.5*PI*(b/2)**2
+    return gt('gemengd', f'Een raam bestaat uit een rechthoek van {b} cm breed en {h} cm hoog, met daarop een halve cirkel. De diameter van de halve cirkel is {b} cm. Bereken de oppervlakte van het raam. Rond af op hele cm².', round(o),
+              f'Rechthoek: {b} × {h} = {b*h}. Halve cirkel: 0,5 × π × {nl(b/2)} × {nl(b/2)} ≈ {nl(0.5*PI*(b/2)**2, 1)}. Samen ≈ {round(o)} cm².', tol=1, eenheid='cm²', rtti='I', fouten=[[round(b*h + PI*(b/2)**2), 'Het is een halve cirkel: neem de helft.']])
+
+OPP = dict(
+    bid='oppervlakte', titel='Oppervlakte', pad='../wiskunde/oppervlaktelab.html', naam='Oppervlakte', oefen='?tab=oefen',
+    jaren=[1, 2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='onderbouw',
+    oms='Oppervlakte van rechthoek, driehoek, parallellogram, trapezium, ruit, vlieger, cirkel en vierhoeken in een rooster, en van balk, kubus, prisma, piramide, cilinder, kegel en bol.',
+    lds=[('rechthoek', 'Je kunt de oppervlakte van een rechthoek berekenen, ook als je eerst de eenheden gelijk moet maken.'),
+         ('driehoek', 'Je kunt de oppervlakte van een driehoek berekenen met de hoogte die bij de zijde hoort, ook als die buiten de driehoek ligt.'),
+         ('parallel', 'Je kunt de oppervlakte van een parallellogram en een trapezium berekenen.'),
+         ('ruit', 'Je kunt de oppervlakte van een ruit en een vlieger berekenen met de diagonalen.'),
+         ('vierhoek', 'Je kunt de oppervlakte van een vierhoek berekenen door hem te verdelen of in te lijsten.'),
+         ('cirkel', 'Je kunt de omtrek en de oppervlakte van een cirkel berekenen.'),
+         ('hoekig', 'Je kunt de oppervlakte van een balk, kubus, prisma en piramide berekenen door alle zijvlakken op te tellen.'),
+         ('rond', 'Je kunt de oppervlakte van een cilinder, kegel en bol berekenen.'),
+         ('gemengd', 'Je kunt zelf de goede aanpak kiezen, en rekenen met hectare en prijzen.')],
+    fams=[op_rechthoek, op_rechthoek_zijde, op_driehoek, op_stomp, op_par, op_trap, op_ruit, op_vlieger, op_verdeel, op_inlijst, op_omtrek, op_cirkelopp,
+          op_balk, op_kubus, op_prisma, op_piramide, op_cilinder, op_bol, op_kegel, op_hectare, op_prijs, op_raam])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP]
