@@ -735,5 +735,27 @@
       "leren/labs.js",
       "leren/leren.js"
     ]
+  },
+  {
+    "id": "stereolab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Stereochemie",
+    "omschrijving": "Bij het Stereolab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over chirale centra, CIP-prioriteiten, R en S, Fischerprojecties en stereo-isomeren.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/stereolab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      866
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/stereolab/index.html",
+      "toetslab/banken/stereochemie.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]

@@ -135,6 +135,9 @@ window.LEREN_LABS = [
   { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
     banken: [{ bank: 'atoombouw', ld: ['kwantumgetallen', 'vormen', 'vulvolgorde', 'configuratie', 'edelgas', 'hund', 'ionen'] }] },
 
+  { id: 'stereolab', titel: 'Stereochemie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/stereolab/index.html', oefen: 'tab',
+    banken: [{ bank: 'stereochemie', ld: ['herken', 'prio', 'rs3d', 'wig', 'fischer', 'verband'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
