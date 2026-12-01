@@ -83,6 +83,9 @@
   #bar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
   #bar button:hover{background:rgba(255,255,255,.12);border-color:#fff}
   #bar button.danger{color:#FFC2BB}
+#bar .leren-link{display:inline-flex;align-items:center;min-height:34px;box-sizing:border-box;font-size:13.5px;color:#fff;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;padding:7px 12px;text-decoration:none;font-weight:600;white-space:nowrap}
+#bar .leren-link:hover{background:rgba(255,255,255,.12);border-color:#fff}
+#bar .leren-link:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   /* meettabel */
   #meas{position:absolute;right:240px;top:12px;width:310px;background:var(--panel);border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 12px;z-index:4;font-size:13.5px}
@@ -165,6 +168,7 @@
 </div>
 <div id="bar">
   <div class="name">Schakelingen bouwen · gelijkstroom</div>
+  <a class="leren-link" href="../../leren/index.html?lab=schakelingenlab">Zo leer je dit</a>
   <button id="btnTidy" title="Onderdelen uitlijnen en draden netjes recht leggen">✨ Netjes ordenen</button>
   <button id="btnMeas" title="Meettabel en (I,U)-diagram">Meettabel</button>
   <button id="btnSave" title="Schakeling opslaan als bestand">Opslaan</button>

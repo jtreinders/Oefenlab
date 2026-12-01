@@ -956,5 +956,28 @@
       "toetslab/toetslab.html",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "schakelingen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Schakelingen",
+    "omschrijving": "Bij Schakelingen bouwen en het Practicum elektriciteit kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over schema's, serie en parallel, meten, rekenen met U, I, R en P en sensoren.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      883
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "natuurkunde/schakelingenlab/practicum.html",
+      "toetslab/banken/schakelingen.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
   }
 ]
