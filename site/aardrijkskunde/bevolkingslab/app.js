@@ -491,6 +491,11 @@ document.addEventListener('visibilitychange', () => {
 
 createPractice($('#practice'), drawPractice);
 $('#scenario').onchange({ target: $('#scenario') });
+// Deeplink vanuit Zo leer je dit: ?tab=oefen, ?tab=vrij of ?tab=uitleg
+{
+  const gekozen = { oefen: 'tab-practice', vrij: 'tab-free', uitleg: 'tab-explain' }[new URLSearchParams(location.search).get('tab')];
+  if (gekozen) openMode($(`#${gekozen}`));
+}
 
 const initialized = $('#scenario').options.length === SCENARIOS.length
   && $('#age-band').options.length === LABELS.length

@@ -190,6 +190,9 @@ window.LEREN_LABS = [
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
 
+  { id: 'bevolkingslab', titel: 'Bevolking', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/bevolkingslab/index.html', oefen: 'tab',
+    banken: [{ bank: 'bevolking', ld: ['piramide', 'natuurlijk', 'migratie', 'groei', 'vergrijzing', 'cohort', 'voorspellen'] }] },
+
   { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 
