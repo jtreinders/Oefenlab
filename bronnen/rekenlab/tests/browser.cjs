@@ -1,3 +1,6 @@
+if (process.env.REKENLAB_BROWSER_VOLLEDIG !== '1') {
+  require('./browser-rooktest.cjs').runSuite('bediening').catch(error=>{console.error(error);process.exitCode=1;});
+} else {
 // Gebruik: node bronnen/rekenlab/tests/browser.cjs (playwright geïnstalleerd).
 require('./browser-test-temp.cjs')();
 const fs=require('node:fs');
@@ -312,3 +315,4 @@ async function main(){
  console.log(`PASS: ${count} vaardigheid/niveau/variant/schermcombinaties; oorspronkelijke bediening en G1-regressies; 1a: zes nieuwe IDs, module G, zichtbare keuzes, mobiel, geblokkeerde opslag en v2-herstel. G2: modellen boven 1, negatieve halve coördinaten via touch, alternatieve grafiekschaal, ontbrekende noemer, restbetekenis en drie oude sessies via UI/worker. G3: gedeeltelijke herhaling, verbeterlog, actieve export-ID’s en herstel van beschadigde opslag via echte workers. Geen consolefouten, 404 of externe verzoeken.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await reading;await browser?.close();await arithmetic;server?.kill();await navigation;});
+}
