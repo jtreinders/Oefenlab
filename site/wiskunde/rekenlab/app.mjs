@@ -487,7 +487,7 @@ function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recov
 if(parseFailed)preserveRecovery();
 async function resumeExercise(restored){
  const last=restored.summary.results.at(-1);
- if(!restored.question&&(['rekenlab.gegevens4q','rekenlab.opgaven4s','rekenlab.opgaven4t','rekenlab.opgaven4u','rekenlab.opgaven4v'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
+ if(!restored.question&&(['rekenlab.gegevens4q','rekenlab.opgaven4s','rekenlab.opgaven4t','rekenlab.opgaven4u','rekenlab.opgaven4v','rekenlab.opgaven4x'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
   q=await rpc('preview',last);render();
   const improvement=snapshot.session.improvements?.findLast(row=>row.questionId===q.questionId);
   showAssessment(improvement?.result??last);

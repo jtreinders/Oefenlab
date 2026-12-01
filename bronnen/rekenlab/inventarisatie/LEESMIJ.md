@@ -1,23 +1,23 @@
 # Actuele dekking van Rekenlab
 
-Rekenlab telt **115 actieve vaardigheden** bij generator **2.20.0**.
+Rekenlab telt **123 actieve vaardigheden** bij generator **2.21.0**.
 Van de **162 ontwerpdoelen** zijn er **1 af**.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 41 | 1 | 1 |
-| Verhoudingen | 26 | 24 | 0 | 0 |
+| Getallen | 54 | 47 | 1 | 1 |
+| Verhoudingen | 26 | 26 | 0 | 0 |
 | Meten en meetkunde | 42 | 21 | 0 | 0 |
 | Verbanden | 40 | 12 | 0 | 0 |
 
 | Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| wacht op uitleg | 97 |
+| wacht op uitleg | 105 |
 | gedeeltelijke runtimeoverlap | 14 |
 | af | 1 |
 | gedeeltelijk actief | 3 |
-| ontbreekt | 44 |
 | bronprototype | 3 |
+| ontbreekt | 36 |
 
 Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
 haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.

@@ -1,0 +1,53 @@
+// Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+// Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.
+import {kandidaten as pakketA} from './a/index.js';
+import {kandidaten as pakketB} from './b/index.js';
+
+const makers = new Map([...pakketA,...pakketB].map(maker=>[maker.id,maker]));
+const definities = [
+ ['rk.g.047','Machten met gehele exponenten','G',['rk.g.012'],
+  ['Kwadraten','Tweede en derde machten','Nul en positieve machten','Grotere positieve machten','Negatieve machten']],
+ ['rk.g.048','Vierkantswortels berekenen en schatten','G',['rk.g.047'],
+  ['Kleine hoofdwortels','Wortels tot 10','Wortels tot 16','Wortels tot 24','Wortels tot 40']],
+ ['rk.g.049','Grote en kleine getalnotaties','G',['rk.g.042'],
+  ['Hele coëfficiënten','Kommagetallen','Miljard en grotere exponenten','Kleine getallen','Kleine getallen met grotere negatieve exponenten']],
+ ['rk.v.021','Oppervlakte en inhoud bij schalen','V',['rk.v.020','rk.g.047'],
+  ['Kleine vergrotingen','Oppervlakte- en inhoudsfactoren','Grotere factoren','Ook verkleinen','Grotere vergrotingen en verkleiningen']],
+ ['rk.v.026','Wisselkoersen en vaste kosten','V',['rk.v.004'],
+  ['Van euro naar buitenlands geld','Ook naar euro','Grotere bedragen','Nauwkeurigere koers','Grotere bedragen en vaste kosten']],
+ ['rk.g.051','Rekenwijze en hulpmiddel kiezen','G',['rk.g.020'],
+  ['Rekenwijze en middelen','Optellen rond een duizendtal','Grotere vermenigvuldigingen','Grotere getalgebieden','Exact rekenen in verschillende situaties']],
+ ['rk.g.052','Rekenmachine-invoer en uitkomst controleren','G',['rk.g.019'],
+  ['Haakjes in de teller','Grotere tellers','Ook haakjes in de noemer','Grotere quotiënten','Controle met grotere waarden']],
+ ['rk.g.053','Afronden in een situatie','G',['rk.g.038'],
+  ['Geld, decimeters en hele kilo’s','Grotere bedragen en maten','Ook centimeters','Grotere contexten','Nauwkeurigheid en veilige grenzen']],
+];
+
+export const round4xIds = [...makers.keys()];
+export const round4xRows = definities.map(([id,label,module,prerequisites,tiers])=>({
+ id,label,module,prerequisites,tiers,variants:makers.get(id).vormen,
+}));
+export const round4xPolicies = Object.fromEntries(round4xRows.map(({id,variants})=>[
+ id,{minContents:4,minStructures:2,allowedStructures:variants},
+]));
+
+export function makeRound4xQuestion(skillId,tier,variant,trek){
+ const {vraag,oplossingen,fouten,signalen,hints,uitleg} = makers.get(skillId).make(tier,variant,trek);
+ const exactBreuk = skillId==='rk.g.047'||skillId==='rk.v.021';
+ const fields = vraag.velden.map(({id,label,options,notation})=>({
+  id,label,options,notation,kind:options?'keuze':exactBreuk?'tekst':'decimaal',
+ }));
+ return {
+  prompt:vraag.prompt,
+  instruction:exactBreuk?'Vul een exact getal in. Je mag een breuk gebruiken.':'Vul de gevraagde velden in.',
+  presentation:'structured-fields',
+  data:{fields},
+  answer:{kind:'round4s-fields',hints,explanation:uitleg,oplossingen,fouten,velden:vraag.velden},
+  features:{
+   contentKey:vraag.prompt,coverageKey:variant,coverageSignals:signalen,
+   operations:signalen,steps:fields.length,conceptualComplexity:`t${tier}`,
+   contextComplexity:['rk.g.051','rk.g.053','rk.v.021','rk.v.026'].includes(skillId)?1:0,
+  },
+  patterns:[],
+ };
+}

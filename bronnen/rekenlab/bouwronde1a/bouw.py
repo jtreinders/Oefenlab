@@ -48,10 +48,13 @@ FILES += ['integratie4u/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.c
 FILES += ['bouwronde4v-a/'+name for name in ('beeld.mjs','index.mjs','rk-g-010.mjs','rk-v-023.mjs','rk-m-023.mjs','rk-b-028.mjs')]
 FILES += ['bouwronde4v-b/'+name for name in ('beeld.mjs','index.mjs','rk-g-014.mjs','rk-v-020.mjs','rk-m-033.mjs','rk-b-006.mjs')]
 FILES += ['integratie4v/'+name for name in ('runtime.mjs','ui.mjs','onderdelen.css')]
+FILES += ['bouwronde4x-a/'+name for name in ('index.mjs','rk-g-047.mjs','rk-g-048.mjs','rk-g-049.mjs','rk-v-021.mjs','rk-v-026.mjs')]
+FILES += ['bouwronde4x-b/'+name for name in ('index.mjs','rk-g-051.mjs','rk-g-052.mjs','rk-g-053.mjs')]
+FILES += ['integratie4x/runtime.mjs']
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde4t-a/','bouwronde4t-b/','integratie4t/','bouwronde4u-a/','bouwronde4u-b/','integratie4u/','bouwronde4v-a/','bouwronde4v-b/','integratie4v/')):
+  if name.startswith(('bouwronde4t-a/','bouwronde4t-b/','integratie4t/','bouwronde4u-a/','bouwronde4u-b/','integratie4u/','bouwronde4v-a/','bouwronde4v-b/','integratie4v/','bouwronde4x-a/','bouwronde4x-b/','integratie4x/')):
    folder=Path(name).parent.name
    ronde=folder.removeprefix('bouwronde').removeprefix('integratie').split('-')[0]
    integratie=folder.startswith('integratie')

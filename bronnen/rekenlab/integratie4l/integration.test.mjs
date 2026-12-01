@@ -142,6 +142,12 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // 4X bewaart de registratie en het bewijsbeleid van 2.20.0.
+  if(file.endsWith('/adaptive.mjs'))source=source.replace(',v220Variants','')
+   .replace("q.generatorVersion==='2.20.0'?v220Variants[q.skillId]:",'');
+  if(file.endsWith('/session.mjs'))source=source.replace(',v220Variants,v220CoveragePolicies','')
+   .replace(":s.generatorVersion==='2.20.0'?v220Variants[id]",'').replaceAll(",'2.20.0'",'')
+   .replace("session.generatorVersion==='2.20.0'?v220CoveragePolicies:",'');
   // Losse onderdelen mogen adaptieve vragen begrenzen tot hun eigen vaardigheden.
   if(file.endsWith('/session.mjs'))source=source
    .replace(/^export function validScope[\s\S]*?(?=^export class Practice)/m,'')

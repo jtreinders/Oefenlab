@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.20.0",
-  "activeSkillCount": 115,
+  "generatorVersion": "2.21.0",
+  "activeSkillCount": 123,
   "catalogCount": 162,
   "completedGoalCount": 1,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
@@ -5064,18 +5064,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.047"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-a/rk-g-047.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5088,7 +5098,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5133,17 +5143,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.14"
         ]
       },
       "priority": {
-        "score": 74,
+        "score": 54,
         "prerequisiteDependents": 6,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -5158,18 +5168,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.048"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-a/rk-g-048.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5182,7 +5202,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5227,17 +5247,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.14"
         ]
       },
       "priority": {
-        "score": 58,
+        "score": 38,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -5252,18 +5272,28 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.049"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-a/rk-g-049.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5276,7 +5306,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5327,17 +5357,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.01"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -5472,18 +5502,28 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.051"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-b/rk-g-051.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5496,7 +5536,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5551,17 +5591,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.15"
         ]
       },
       "priority": {
-        "score": 38,
+        "score": 18,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
@@ -5576,18 +5616,28 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.052"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-b/rk-g-052.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5600,7 +5650,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5650,17 +5700,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.15"
         ]
       },
       "priority": {
-        "score": 62,
+        "score": 42,
         "prerequisiteDependents": 3,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -5675,18 +5725,28 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.g.053"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-b/rk-g-053.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -5699,7 +5759,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5754,17 +5814,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.15"
         ]
       },
       "priority": {
-        "score": 50,
+        "score": 30,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -8081,18 +8141,28 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.v.021"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-a/rk-v-021.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8105,7 +8175,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8162,17 +8232,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.v.03"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -8642,18 +8712,28 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "wacht_op_uitleg",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "activeRuntimeIds": [
+        "rk.v.026"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4x-a/rk-v-026.mjs",
+          "tests": [
+            "bronnen/rekenlab/tests/model.test.mjs"
+          ],
+          "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
+        }
+      ],
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8666,7 +8746,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8716,17 +8796,17 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.v.08"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
