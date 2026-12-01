@@ -5,15 +5,15 @@ Van de **162 ontwerpdoelen** zijn er **1 af**.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 35 | 1 | 1 |
+| Getallen | 54 | 41 | 1 | 1 |
 | Verhoudingen | 26 | 24 | 0 | 0 |
 | Meten en meetkunde | 42 | 21 | 0 | 0 |
 | Verbanden | 40 | 12 | 0 | 0 |
 
 | Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| wacht op uitleg | 91 |
-| gedeeltelijke runtimeoverlap | 20 |
+| wacht op uitleg | 97 |
+| gedeeltelijke runtimeoverlap | 14 |
 | af | 1 |
 | gedeeltelijk actief | 3 |
 | ontbreekt | 44 |

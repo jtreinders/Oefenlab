@@ -1063,16 +1063,17 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
       },
       "fullGoalCovered": false,
       "activeRuntimeIds": [
-        "a.mul"
+        "a.mul",
+        "a.divide"
       ],
       "sourcePrototype": null,
       "evidence": [
@@ -1081,10 +1082,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid."
+          "boundary": "Tafelproducten en omgekeerde delingen oefenen het tafelnetwerk. Correctheid is geen maat voor automatiseringssnelheid."
         }
       ],
-      "missing": "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number"
@@ -1096,7 +1097,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1146,7 +1147,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Correctheid van tafelantwoord meet geen memoriseren of automatiseringssnelheid."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.05"
@@ -1495,9 +1496,9 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -1513,10 +1514,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Beide factorposities beschikbaar; geen strategie- of procedurebewijs."
+          "boundary": "De ontbrekende factor staat links of rechts. Hogere niveaus werken ook met gesplitste grotere producten."
         }
       ],
-      "missing": "Beide factorposities beschikbaar; geen strategie- of procedurebewijs.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number"
@@ -1528,7 +1529,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1578,7 +1579,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Beide factorposities beschikbaar; geen strategie- of procedurebewijs."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.05"
@@ -1603,9 +1604,9 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -1621,10 +1622,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim."
+          "boundary": "Quotiënt en rest worden apart beoordeeld. De deler is positief en de rest ligt tussen nul en de deler."
         }
       ],
-      "missing": "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "remainder",
@@ -1638,7 +1639,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1688,7 +1689,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Exact q/r-contract beschikbaar voor positieve gehele delers; geen brede contextclaim."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.07"
@@ -2831,9 +2832,9 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -2849,10 +2850,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim."
+          "boundary": "Vul een teller of noemer aan of schrijf een breuk met de gevraagde noemer. Er is geen registratie van de gekozen rekenweg."
         }
       ],
-      "missing": "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2865,7 +2866,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2922,7 +2923,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Componenten en voorgeschreven noemer beschikbaar, zonder volledige curriculumclaim."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.10"
@@ -2947,9 +2948,9 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -2965,10 +2966,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie."
+          "boundary": "De corrector controleert de waarde en of de breuk helemaal is vereenvoudigd."
         }
       ],
-      "missing": "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2981,7 +2982,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3037,7 +3038,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Waarde en irreducibele notatie gecontroleerd; geen waargenomen factorstrategie."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.10"
@@ -3062,9 +3063,9 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "gedeeltelijke_runtimeoverlap",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
         "aanwezig": false,
         "runtimeIds": []
@@ -3080,10 +3081,10 @@
           "tests": [
             "bronnen/rekenlab/tests/g2-regressions.test.mjs"
           ],
-          "boundary": "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord."
+          "boundary": "Vergelijk breuken bij gelijke tellers of noemers, bij ijkpunten en bij ongelijke tellers en noemers."
         }
       ],
-      "missing": "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord.",
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "choice",
@@ -3096,7 +3097,7 @@
         "needed": false
       },
       "development": {
-        "status": "gedeeltelijke_runtimeoverlap",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3160,7 +3161,7 @@
           "bestaande antwoordcontrole"
         ],
         "didactic": [
-          "Vier vergelijkingsstructuren; geen strategieclaim uit eindantwoord."
+          "Vakuitleg met voorbeeld ontbreekt."
         ],
         "candidateFamilies": [
           "gf.g.11"
