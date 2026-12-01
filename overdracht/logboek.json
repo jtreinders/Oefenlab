@@ -857,7 +857,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      873
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
