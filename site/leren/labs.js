@@ -137,6 +137,12 @@ window.LEREN_LABS = [
     uitleg: { maten: '../wiskunde/vlakke-figuren/index.html', samen: '../wiskunde/vlakke-figuren/index.html',
               ontbreekt: '../wiskunde/vlakke-figuren/index.html', schaal: '../wiskunde/vlakke-figuren/index.html' } },
 
+  { id: 'geodriehoek', titel: 'Geodriehoek', vak: 'wiskunde', bestand: '../wiskunde/geodriehoek.html', oefen: 'tab',
+    banken: [{ bank: 'hoeken-meten', ld: ['hoeksoort', 'getallenboog', 'neerleggen', 'tekenen'] }] },
+
+  { id: 'koershoekmeter', titel: 'Koershoekmeter', vak: 'wiskunde', bestand: '../wiskunde/koershoekmeter.html', oefen: 'tab',
+    banken: [{ bank: 'hoeken-meten', ld: ['hoeksoort', 'groot', 'koershoek', 'windrichting', 'koersmeten'] }] },
+
   { id: 'parabolenlab', titel: 'Parabolen', vak: 'wiskunde', bestand: '../wiskunde/parabolenlab.html',
     banken: [{ bank: 'parabolen', ld: ['fw', 'vorm', 'top', 'nul', 'topvorm', 'opst'] }] },
 

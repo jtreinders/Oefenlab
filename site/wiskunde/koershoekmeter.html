@@ -45,6 +45,7 @@ svg text{font-family:var(--ol-font)}
 .h-hit{fill:#000;fill-opacity:0;cursor:move;touch-action:none;outline:none}
 .h-hit:focus-visible{stroke:var(--k-ink);stroke-width:3}
 .lens-hit{fill:#000;fill-opacity:0;cursor:move;touch-action:none}
+.leren-link{display:inline-flex;align-items:center;text-decoration:none;align-self:center}
 </style>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -60,6 +61,7 @@ svg text{font-family:var(--ol-font)}
       <button class="ol-tab" role="tab" id="tab-vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
       <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="ol-btn-ghost leren-link" href="../leren/index.html?lab=koershoekmeter">Zo leer je dit</a>
   </header>
 
   <!-- ============ OEFENEN ============ -->
@@ -589,6 +591,8 @@ $$('#u-steps li').forEach(li=>{const go=()=>uOne(+li.dataset.i);li.onclick=go;li
 newRound(); vNew(); $('#u-reset').onclick();
 let start='oefenen'; try{start=localStorage.getItem('koershoekmeter-tab')||start;}catch(e){}
 const h=location.hash.slice(1); if(TABS.includes(h)) start=h;
+// Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
+{const t=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[t])start=m[t];}
 openTab(TABS.includes(start)?start:'oefenen');
 })();
 </script>
