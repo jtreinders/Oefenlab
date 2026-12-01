@@ -131,6 +131,10 @@ window.LEREN_LABS = [
   { id: 'motorenlab', titel: 'Verbrandingsmotoren', vak: 'techniek', bestand: '../techniek/motorenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'motoren', ld: ['beweging', 'onderdelen', 'slagen', 'kleppen', 'diesel', 'tweetakt', 'rekenen', 'storingen'] }] },
 
+  /* ---------- hoger onderwijs ---------- */
+  { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
+    banken: [{ bank: 'atoombouw', ld: ['kwantumgetallen', 'vormen', 'vulvolgorde', 'configuratie', 'edelgas', 'hund', 'ionen'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],

@@ -68,6 +68,7 @@ body.drie .stage .tip3d{display:block}
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=orbitallab">Zo leer je dit</a>
   </header>
 
   <div class="layout">
@@ -714,6 +715,8 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 /* ---------- start ---------- */
 zetWeergaveKnoppen();$('#cKern').setAttribute('aria-pressed',String(B.inklap));
 render();
+// Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
+{const t=new URLSearchParams(location.search).get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
