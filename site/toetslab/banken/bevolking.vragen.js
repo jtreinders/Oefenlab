@@ -1,0 +1,68 @@
+/* Vragenbank: Bevolking (aardrijkskunde)
+   Eigen vragen bij het Bevolkingslab (aardrijkskunde/bevolkingslab/): de bevolkingspiramide aflezen,
+   natuurlijke groei, migratiesaldo, totale groei, vergrijzing en ontgroening, cohorten en prognoses.
+   Fictieve cijfers. Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const LAB=['../aardrijkskunde/bevolkingslab/index.html?tab=uitleg','Oefen dit in het Bevolkingslab'];
+
+TOETSLAB.add({
+ id:'bevolking', vak:'aardrijkskunde', titel:'Bevolking', jaren:[2,3], niveaus:['vmbo-gt','havo','vwo'],
+ omschrijving:'De bevolkingspiramide, natuurlijke groei, migratie, vergrijzing en ontgroening, cohorten en bevolkingsprognoses.',
+ foutsoorten:{
+  teken:{t:'Je haalt plus en min door elkaar',tip:'Natuurlijke groei = geboorte − sterfte. Migratiesaldo = immigratie − emigratie. Een afname krijgt een minteken.'},
+  aandeel:{t:'Je haalt aantal en aandeel door elkaar',tip:'Een aandeel is een deel van het totaal (in %). Het aantal kan stijgen terwijl het aandeel daalt.'},
+ },
+ leerdoelen:[
+  {id:'piramide',t:'Je kunt een bevolkingspiramide aflezen: mannen links, vrouwen rechts, jongsten onderaan.',lab:LAB},
+  {id:'natuurlijk',t:'Je kunt de natuurlijke groei berekenen: geboorten min sterfgevallen.',lab:LAB},
+  {id:'migratie',t:'Je kunt het migratiesaldo berekenen: immigratie min emigratie.',lab:LAB},
+  {id:'groei',t:'Je kunt de totale bevolkingsgroei berekenen met alle vier de stromen.',lab:LAB},
+  {id:'vergrijzing',t:'Je kunt uitleggen wat vergrijzing en ontgroening zijn, en het verschil tussen aantal en aandeel.',lab:LAB},
+  {id:'cohort',t:'Je kunt een cohort volgen: dezelfde mensen worden elk jaar één jaar ouder.',lab:LAB},
+  {id:'voorspellen',t:'Je kunt voorspellen hoe de piramide verandert bij meer geboorten, sterfte of migratie, en uitleggen waarom een prognose onzeker is.',lab:LAB},
+ ],
+ vragen:[
+ /* ---------- piramide ---------- */
+ {id:'bv01',rtti:'R',ld:'piramide',type:'mc',q:'Waar staan in een bevolkingspiramide de jongste inwoners?',opts:['onderaan','bovenaan','links','rechts'],a:0,uitleg:'Onderaan staan de jongsten (0–4 jaar), bovenaan de oudsten.'},
+ {id:'bv02',rtti:'R',ld:'piramide',type:'mc',q:'Wat staat er links en rechts in een bevolkingspiramide?',opts:['Links de mannen, rechts de vrouwen.','Links de jongeren, rechts de ouderen.','Links de geboorten, rechts de sterfgevallen.','Links het begin, rechts het eind van het jaar.'],a:0,uitleg:'Links staan de mannen en rechts de vrouwen, per leeftijdsgroep.'},
+ {id:'bv03',rtti:'T1',ld:'piramide',type:'getal',q:'In de groep 15–19 jaar wonen 2400 mannen en 2300 vrouwen. Hoeveel inwoners zijn er in die groep?',a:4700,tol:0,eenheid:'inwoners',uitleg:'Tel links en rechts op: 2400 + 2300 = 4700.'},
+ {id:'bv04',rtti:'T2',ld:'piramide',type:'getal',q:'Een plaats heeft 40 000 inwoners. De groep 65–69 jaar telt 1000 mannen en 1000 vrouwen. Welk percentage van de inwoners is 65–69 jaar?',a:5,tol:0.05,eenheid:'%',ftag:'aandeel',uitleg:'1000 + 1000 = 2000. 2000 : 40 000 × 100 = 5%.'},
+
+ /* ---------- natuurlijke groei ---------- */
+ {id:'bv05',rtti:'R',ld:'natuurlijk',type:'mc',q:'Wat is natuurlijke groei?',opts:['Geboorten min sterfgevallen.','Immigratie min emigratie.','Geboorten plus immigratie.','Het aantal inwoners op 1 januari.'],a:0,uitleg:'Natuurlijke groei = geboorten − sterfgevallen.'},
+ {id:'bv06',rtti:'T1',ld:'natuurlijk',type:'getal',q:'Er worden 520 kinderen geboren en er overlijden 430 mensen. Hoe groot is de natuurlijke groei?',a:90,tol:0,eenheid:'inwoners',fouten:[[-90,'Andersom: geboorte min sterfte.']],ftag:'teken',uitleg:'520 − 430 = 90.'},
+ {id:'bv07',rtti:'T2',ld:'natuurlijk',type:'getal',q:'Er worden 300 kinderen geboren en er overlijden 410 mensen. Hoe groot is de natuurlijke groei? Gebruik een minteken bij afname.',a:-110,tol:0,eenheid:'inwoners',fouten:[[110,'Er overlijden meer mensen dan er geboren worden: de groei is negatief.']],ftag:'teken',uitleg:'300 − 410 = −110. Er is een sterfteoverschot.'},
+ {id:'bv08',rtti:'R',ld:'natuurlijk',type:'mc',q:'Hoe heet het als er meer mensen overlijden dan er geboren worden?',opts:['een sterfteoverschot','een geboorteoverschot','een migratieoverschot','vergrijzing'],a:0,uitleg:'Meer sterfte dan geboorte heet een sterfteoverschot.'},
+
+ /* ---------- migratie ---------- */
+ {id:'bv09',rtti:'R',ld:'migratie',type:'koppel',q:'Koppel het begrip aan de betekenis.',paren:[['immigratie','mensen die in het gebied komen wonen'],['emigratie','mensen die uit het gebied vertrekken'],['migratiesaldo','immigratie min emigratie']],p:2,uitleg:'Im- = naar binnen, e- = naar buiten. Het saldo is het verschil.'},
+ {id:'bv10',rtti:'T1',ld:'migratie',type:'getal',q:'Er komen 800 mensen wonen en er vertrekken 650 mensen. Hoe groot is het migratiesaldo?',a:150,tol:0,eenheid:'inwoners',ftag:'teken',uitleg:'800 − 650 = 150.'},
+ {id:'bv11',rtti:'T2',ld:'migratie',type:'getal',q:'Er komen 200 mensen wonen en er vertrekken 340 mensen. Hoe groot is het migratiesaldo? Gebruik een minteken bij afname.',a:-140,tol:0,eenheid:'inwoners',fouten:[[140,'Er vertrekken meer mensen dan er komen: het saldo is negatief.']],ftag:'teken',uitleg:'200 − 340 = −140.'},
+ {id:'bv12',rtti:'T2',ld:'migratie',type:'mc',q:'Er komen vooral jongvolwassenen een stad wonen. Welk deel van de piramide wordt breder?',opts:['het midden, rond 20–35 jaar','alleen de onderste balk','de bovenste balken','de hele piramide evenveel'],a:0,uitleg:'Immigranten zijn vaak jongvolwassenen. Dan worden de middelste balken langer.'},
+
+ /* ---------- totale groei ---------- */
+ {id:'bv13',rtti:'T1',ld:'groei',type:'getal',q:'De natuurlijke groei is 20 en het migratiesaldo is −10. Hoeveel groeit de bevolking?',a:10,tol:0,eenheid:'inwoners',ftag:'teken',uitleg:'Totale groei = natuurlijke groei + migratiesaldo = 20 + (−10) = 10.'},
+ {id:'bv14',rtti:'T2',ld:'groei',type:'getal',q:'In een jaar: 400 geboorten, 350 sterfgevallen, 600 immigranten en 500 emigranten. Hoeveel groeit de bevolking?',a:150,tol:0,eenheid:'inwoners',ftag:'teken',uitleg:'(400 − 350) + (600 − 500) = 50 + 100 = 150.'},
+ {id:'bv15',rtti:'T2',ld:'groei',type:'getal',q:'Een plaats heeft op 1 januari 12 000 inwoners. In dat jaar is de natuurlijke groei −40 en het migratiesaldo 90. Hoeveel inwoners zijn er een jaar later?',a:12050,tol:0,eenheid:'inwoners',uitleg:'12 000 − 40 + 90 = 12 050.'},
+ {id:'bv16',rtti:'I',ld:'groei',type:'mc',q:'Er overlijden meer mensen dan er geboren worden. Toch groeit de bevolking. Hoe kan dat?',opts:['Er komen meer mensen wonen dan er vertrekken.','Er vertrekken meer mensen dan er komen.','De mensen worden ouder.','Dat kan niet.'],a:0,uitleg:'Een positief migratiesaldo kan een sterfteoverschot goedmaken.'},
+
+ /* ---------- vergrijzing ---------- */
+ {id:'bv17',rtti:'R',ld:'vergrijzing',type:'mc',q:'Wat is vergrijzing?',opts:['Het aandeel ouderen in de bevolking stijgt.','Het aantal kinderen stijgt.','De bevolking krimpt.','Er vertrekken veel ouderen.'],a:0,uitleg:'Vergrijzing: het aandeel ouderen (65+) wordt groter.'},
+ {id:'bv18',rtti:'R',ld:'vergrijzing',type:'mc',q:'Wat is ontgroening?',opts:['Het aandeel jongeren in de bevolking daalt.','Er worden minder bomen geplant.','Het aandeel ouderen daalt.','Jongeren verhuizen naar het platteland.'],a:0,uitleg:'Ontgroening: het aandeel jongeren wordt kleiner.'},
+ {id:'bv19',rtti:'T1',ld:'vergrijzing',type:'getal',q:'Een dorp heeft 5000 inwoners. Daarvan zijn er 1250 65 jaar of ouder. Hoe groot is het aandeel 65-plussers?',a:25,tol:0.05,eenheid:'%',ftag:'aandeel',uitleg:'1250 : 5000 × 100 = 25%.'},
+ {id:'bv20',rtti:'I',ld:'vergrijzing',type:'mc',q:'Het aantal jongeren in een stad stijgt van 20 000 naar 21 000. Toch is er ontgroening. Hoe kan dat?',opts:['De totale bevolking groeit sneller, dus het aandeel jongeren daalt.','Dat kan niet: meer jongeren is geen ontgroening.','Er worden minder kinderen geboren.','De jongeren worden ouder.'],a:0,ftag:{1:'aandeel'},uitleg:'Ontgroening gaat over het aandeel. Dat kan dalen terwijl het aantal stijgt.'},
+
+ /* ---------- cohort ---------- */
+ {id:'bv21',rtti:'R',ld:'cohort',type:'mc',q:'Wat is een cohort?',opts:['Een groep mensen die in dezelfde periode geboren is.','Alle inwoners van een stad.','De mensen die in één jaar overlijden.','Een groep immigranten.'],a:0,uitleg:'Een cohort is een groep uit dezelfde geboortetijd.'},
+ {id:'bv22',rtti:'T1',ld:'cohort',type:'mc',q:'Je volgt de inwoners die nu 10–14 jaar zijn. In welke groep zitten zij over vijf jaar?',opts:['15–19 jaar','10–14 jaar','5–9 jaar','20–24 jaar'],a:0,uitleg:'Ze worden elk jaar één jaar ouder. Na vijf jaar schuiven ze één groep op.'},
+ {id:'bv23',rtti:'T2',ld:'cohort',type:'mc',q:'Waardoor wordt een cohort kleiner?',opts:['door sterfte en vertrek','door geboorten','doordat het cohort ouder wordt','door immigratie'],a:0,uitleg:'Sterfte en emigratie halen mensen uit het cohort. Nieuwe immigranten horen niet bij het gevolgde cohort.'},
+ {id:'bv24',rtti:'I',ld:'cohort',type:'mc',q:'Rond 1950 werden veel kinderen geboren. Waar zie je die groep in een piramide van 2025?',opts:['als brede balken rond 70–79 jaar','als brede balken onderaan','als brede balken rond 20–29 jaar','nergens meer'],a:0,uitleg:'Wie rond 1950 geboren is, is in 2025 ongeveer 75 jaar.'},
+
+ /* ---------- voorspellen ---------- */
+ {id:'bv25',rtti:'T1',ld:'voorspellen',type:'mc',q:'Het gemiddeld aantal kinderen per vrouw stijgt. Welke balk wordt het eerst langer?',opts:['0–4 jaar','20–24 jaar','65–69 jaar','alle balken tegelijk'],a:0,uitleg:'Extra geboorten komen eerst in de onderste groep.'},
+ {id:'bv26',rtti:'T2',ld:'voorspellen',type:'mc',q:'De sterftekansen worden lager, bijvoorbeeld door betere zorg. Wat zie je na een aantal jaren?',opts:['De bovenste balken worden langer.','De onderste balk wordt korter.','De piramide wordt smaller in het midden.','Er verandert niets.'],a:0,uitleg:'Meer mensen worden oud. De bovenkant van de piramide wordt breder: vergrijzing.'},
+ {id:'bv27',rtti:'R',ld:'voorspellen',type:'mc',q:'Waarom is een bevolkingsprognose onzeker?',opts:['Geboorten, sterfte en migratie kunnen in de toekomst anders worden dan aangenomen.','Omdat je de huidige bevolking niet kunt tellen.','Omdat een piramide altijd hetzelfde blijft.','Omdat sterfte niet meetelt.'],a:0,uitleg:'Een prognose rekent met aannames. Als de stromen veranderen, verandert de uitkomst.'},
+ {id:'bv28',rtti:'T2',ld:'voorspellen',type:'mc',q:'Twee scenario’s beginnen met dezelfde bevolking. Alleen de emigratie verschilt. Wat kun je vergelijken?',opts:['Welk effect alleen de emigratie heeft op de piramide.','Welk scenario echt gaat gebeuren.','Hoeveel kinderen er geboren worden.','Niets, want ze zijn gelijk.'],a:0,uitleg:'Als je maar één ding verandert, zie je het effect van precies dat ene ding.'},
+ ]
+});
+})();
