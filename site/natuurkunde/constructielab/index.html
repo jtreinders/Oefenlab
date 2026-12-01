@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruggen en constructies</title>
+<meta name="description" content="Bouw een vakwerkbrug, een tuibrug of een balk en zie welke onderdelen op trek en op druk worden belast. Ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;aspect-ratio:640/400;max-height:62vh;background:#fff}
+.stage svg text{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.stage .vakklik{cursor:pointer}
+.stage .vakklik:hover rect,.stage .vakklik:focus rect{fill:var(--vak);fill-opacity:.08;stroke:var(--vak);stroke-width:2}
+.stage .vakklik:focus{outline:none}
+.schuif{display:grid;gap:2px;margin:10px 0}
+.schuif label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.schuif .waarde{font-variant-numeric:tabular-nums;color:var(--vak)}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.vakken{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.vakken label{display:grid;gap:2px;font-size:.85rem;color:var(--muted);font-weight:700}
+.vakken select{min-height:44px;width:100%}
+.meters{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:6px}
+.meters th{text-align:left;font-weight:400;color:var(--muted);padding:5px 8px 5px 0;width:48%}
+.meters td{padding:5px 0;font-weight:700}
+.meters tr+tr{border-top:1px solid var(--line)}
+.tabelvak{overflow-x:auto;max-width:100%}
+.mattabel{border-collapse:collapse;font-size:.92rem;min-width:620px}
+.mattabel th,.mattabel td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.mattabel th{color:var(--muted);font-weight:700}
+.mattabel td:first-child{font-weight:700;white-space:nowrap}
+.eenheid{font-weight:700;color:var(--muted);align-self:center}
+@media (max-width:880px){body.vraag-actief .stage{height:240px;aspect-ratio:auto}.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Bruggen en constructies <small>trek, druk en driehoeken</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De constructie in beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 480" role="img" aria-label="Brug met krachten in de staven"><g id="teken"></g><g id="klik"></g></svg></div>
+      <div class="vbar">
+        <span class="seg" id="scenekeuze" role="group" aria-label="Soort constructie"><button type="button" data-s="vakwerk" aria-pressed="true">Vakwerkbrug</button><button type="button" data-s="tui" aria-pressed="false">Tuibrug</button><button type="button" data-s="balk" aria-pressed="false">Balk</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipGetal" aria-pressed="false">Getallen</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doelgroep.</b> Vmbo-TL bovenbouw, NaSk1: trek en druk in constructies, driehoeksverbanden, belasting, materiaaleigenschappen en ontwerpen. Eén niveau. Leerdoelen methode-onafhankelijk geformuleerd. Krachten tekenen en samenstellen staan in de andere krachtenlabs; hier gaat het om wat een constructie met een last doet.</p>
+    <p><b>Vakwerk.</b> Staven met scharnieren in de knopen, opgelost met de verplaatsingsmethode (alle staven even stijf). Positief = trek (blauw, letter T), negatief = druk (rood, letter D); kleur is nooit het enige kenmerk. Zonder schoor in een vak kan de brug vervormen zonder dat een staaf langer of korter wordt: het lab toont dan hoe hij inklapt. Het gewicht van de brug zelf is weggelaten; de last van de vrachtwagen wordt naar rato over de twee dichtstbijzijnde knopen verdeeld (Fz = m · g, g = 10 N/kg).</p>
+    <p><b>Tuibrug.</b> Elke dekknoop hangt aan een eigen kabel naar een ingeklemde pyloon; het dek weegt 80 kN per knoop (model). Kabel: T = V / sin α. De horizontale trek van de kabels duwt het dek naar de pyloon toe (druk). Buiging van de pyloon bij een eenzijdige last is weggelaten.</p>
+    <p><b>Materialen.</b> Sterktes in orde van grootte van gangbare sterkteklassen: staal S235, naaldhout C24, beton C20/25 (Eurocode-klassen; trek van beton ≈ 2,2 N/mm²). Gewapend beton: het staal neemt de trek op (modelwaarde). Het draagvermogen per staaf in de vakwerkbrug is een afgeronde modelwaarde met dezelfde verhoudingen; lange staven op druk zijn lager gezet vanwege knik. Dichtheden zoals in de tabellenboeken (afgerond). Prijs, milieu en isolatie zijn kwalitatief.</p>
+    <p><b>Balk.</b> Plank van 200 × 50 mm over 4 m, last in het midden. Buigspanning σ = M / W, doorbuiging δ = F · L³ / (48 · E · I). Op zijn kant is W 4 keer en I 16 keer zo groot. De doorbuiging is in het beeld 3 keer vergroot.</p>
+    <p><b>Oefenen.</b> Zes onderdelen, rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Links: <code>#oefen</code>, <code>#vrij</code>, <code>#uitleg</code> en <code>?scene=vakwerk|tui|balk</code>. Voortgang alleen in deze browser (<code>constructielab-…</code>). Eigen opgaven.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
