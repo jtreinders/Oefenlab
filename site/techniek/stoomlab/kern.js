@@ -194,6 +194,14 @@ export const ONDERDELEN = {
     vliegwiel: {naam: 'vliegwiel', wat: 'Zwaar wiel dat blijft draaien en de beweging gelijkmatig maakt.'},
     excentriek: {naam: 'excentriek', wat: 'Schijf die niet in het midden van de as zit. Beweegt de schuif heen en weer.'},
     uitlaat: {naam: 'uitlaat', wat: 'Hierdoor gaat de gebruikte stoom weg.'},
+    'schuif-kast': {naam: 'schuifkast', wat: 'Kast vol stoom uit de ketel. De schuif bedekt hierin de stoomkanalen.'},
+    kanalen: {naam: 'stoomkanalen', wat: 'Twee kanalen van de schuifkast naar beide kanten van de cilinder.'},
+    stoomleiding: {naam: 'stoomleiding', wat: 'Brengt de stoom van de ketel naar de schuifkast.'},
+    zuigerstang: {naam: 'zuigerstang', wat: 'Verbindt de zuiger met het kruishoofd.'},
+    pakkingbus: {naam: 'pakkingbus', wat: 'Dichting waar de zuigerstang de cilinder uit gaat. Zo lekt er geen stoom.'},
+    kruk: {naam: 'kruk', wat: 'Arm op de as. Maakt van heen en weer een draaiing.'},
+    veiligheidsklep: {naam: 'veiligheidsklep', wat: 'Gaat open als de druk in de ketel te hoog wordt. Zo kan de ketel niet ontploffen.'},
+    manometer: {naam: 'manometer', wat: 'Meet de druk van de stoom.'},
   },
   stirling: {
     heet: {naam: 'hete cilinder', wat: 'Wordt van buiten verwarmd. Het gas zet hier uit.'},
@@ -201,7 +209,10 @@ export const ONDERDELEN = {
     koud: {naam: 'koude cilinder', wat: 'Wordt gekoeld met ribben. Het gas wordt hier samengeperst.'},
     regenerator: {naam: 'regenerator', wat: 'Slaat warmte tijdelijk op als het gas naar de koude kant gaat, en geeft die terug.'},
     vliegwiel: {naam: 'vliegwiel', wat: 'Houdt de motor draaiend tussen de arbeidsslagen.'},
-    zuigers: {naam: 'zuiger', wat: 'Het gas duwt erop. Beide zuigers zitten op dezelfde kruk.'},
+    zuigerH: {naam: 'hete zuiger', wat: 'Zuiger in de hete cilinder. Het hete gas duwt hem weg.'},
+    zuigerK: {naam: 'koude zuiger', wat: 'Zuiger in de koude cilinder. Perst het koude gas samen.'},
+    drijfstangen: {naam: 'drijfstangen', wat: 'Verbinden beide zuigers met dezelfde kruk, een kwart omwenteling na elkaar.'},
+    kruk: {naam: 'kruk', wat: 'Arm op de as van het vliegwiel. Beide drijfstangen zitten eraan vast.'},
   },
   centrale: {
     ketel: {naam: 'ketel', wat: 'Maakt van water stoom met een hoge druk en temperatuur.'},
@@ -209,6 +220,10 @@ export const ONDERDELEN = {
     generator: {naam: 'generator', wat: 'Maakt van de draaiing elektrische energie.'},
     condensor: {naam: 'condensor', wat: 'Koelt de stoom af tot water. Daardoor is de druk hier laag.'},
     pomp: {naam: 'pomp', wat: 'Pompt het water terug naar de ketel.'},
+    oververhitter: {naam: 'oververhitter', wat: 'Buizen in de hete rookgassen. Maken de stoom nog heter, zodat er geen druppels in de turbine komen.'},
+    transformator: {naam: 'transformator', wat: 'Maakt de spanning van de generator heel hoog voor het transport.'},
+    net: {naam: 'stroomnet', wat: 'Brengt de elektrische energie naar de gebruikers.'},
+    koeltoren: {naam: 'koeltoren', wat: 'Koelt het koelwater met buitenlucht. De warme waterdamp gaat de lucht in.'},
   },
 };
 export const onderdelenVan = id => Object.keys(ONDERDELEN[id]);

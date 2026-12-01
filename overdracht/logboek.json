@@ -1105,6 +1105,108 @@
     ]
   },
   {
+    "id": "additie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over additie aan alkenen: HBr, water, broom, waterstof en BH₃. Je ziet het mechanisme als animatie: kromme pijlen, elektronenparen en bindingen die breken en vormen. Met uitleg en een leerpad over Markovnikov, syn en anti.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/additie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      908
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/index.html",
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/additie/animatie.js",
+      "hoger-onderwijs/additie/oefen.js",
+      "onderdelen.js",
+      "img/additie.jpg"
+    ]
+  },
+  {
+    "id": "stoom-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Stoom en warmte: alle onderdelen in beeld",
+    "omschrijving": "De stoommachine heeft nu een veiligheidsklep en een manometer, en alle onderdelen hebben een naam. In de Stirlingmotor blijft de hoeveelheid gas gelijk. De centrale heeft een oververhitter, transformator en koeltoren. De uitleg gaat nu ook over druk en kookpunt, de vier fasen en het dode punt.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      911
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/kern.js"
+    ]
+  },
+  {
+    "id": "plc-bedrading",
+    "publicatiedatum": null,
+    "titel": "PLC: zie de draden en de aandrijving",
+    "omschrijving": "Elke knop, sensor en uitgang heeft nu een eigen draad naar de PLC. De draad licht op als het signaal 1 is. De pers wordt aangedreven door een hydraulische cilinder. Nieuwe uitleg over aansluiten, de noodstop en het verschil tussen een merker en een uitgang.",
+    "vak": "techniek",
+    "lab": "techniek/plclab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      912
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/plclab/index.html"
+    ]
+  },
+  {
+    "id": "lassen-stroomkring",
+    "publicatiedatum": null,
+    "titel": "Lassen: zie de hele stroomkring",
+    "omschrijving": "Bij Lassen staat nu een lasapparaat met plus en min, een gasfles en de draadaanvoer. De kabels lichten op als de boog brandt. Je last twee platen aan elkaar. Nieuwe uitleg over polariteit, beschermgas, lasnaden en de stand van de toorts.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      915
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js"
+    ]
+  },
+  {
+    "id": "warmtepomp-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp: meer onderdelen en uitleg",
+    "omschrijving": "In het Warmtepomplab zie je nu de ventilatoren, de cv-pomp, de motor van de compressor, de filterdroger en bij de airco de vierwegklep. Nieuwe uitleg over druk en kookpunt, oververhitting, ontdooien en veilig werken met propaan.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      917
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
     "id": "wiskunde-vwo3-herleiden",
     "publicatiedatum": null,
     "titel": "Herleiden: breuken optellen en exact rekenen",

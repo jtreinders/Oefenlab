@@ -152,10 +152,13 @@ function stoommachineSvg(th){
   o+=`<g data-deel="ketel"><rect x="15" y="22" width="140" height="80" rx="34" fill="#eef4fa" stroke="${ink}" stroke-width="2.5"/>`+
      `<path d="M17 62 H153 V70 Q153 100 121 100 H49 Q17 100 17 70 Z" fill="#cfe3f7"/><line x1="18" y1="62" x2="152" y2="62" stroke="${KL.water}" stroke-width="2"/></g>`;
   o+=wolk(30,66,110,30,12,KL.water,0,2.6)+wolk(36,32,100,26,9,KL.vers,20,2.6);
-  o+=tekst(85,18,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:12,b:true});
+  o+=tekst(85,94,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:12,b:true});
+  // veiligheidsklep met gewicht aan een hefboom, en een manometer op de stoomleiding
+  o+=`<g data-deel="veiligheidsklep"><rect x="36" y="14" width="10" height="10" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><line x1="30" y1="12" x2="78" y2="12" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="12" r="2.5" fill="${ink}"/><rect x="72" y="8" width="12" height="12" rx="2" fill="#5b6470" stroke="${ink}"/></g>`;
+  o+=`<g data-deel="manometer"><line x1="168" y1="38" x2="168" y2="30" stroke="${ink}" stroke-width="3"/><circle cx="168" cy="21" r="10" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="168" y1="21" x2="${168-7*Math.cos(Math.PI*pk/14)}" y2="${21-7*Math.sin(Math.PI*pk/14)}" stroke="#b3261e" stroke-width="2"/></g>`;
   o+=`<g data-deel="vuur"><rect x="28" y="104" width="114" height="30" rx="4" fill="#3f3a36" stroke="${ink}" stroke-width="2"/>${A.verberg?'':vlammen(36,134,132,26)}</g>`;
   // stoomleiding naar de schuifkast
-  o+=`<path d="M155 44 H183 V172 H168" fill="none" stroke="${ink}" stroke-width="12"/><path d="M152 44 H183 V172 H166" fill="none" stroke="#eaf4fb" stroke-width="8"/>`;
+  o+=`<g data-deel="stoomleiding"><path d="M155 44 H183 V172 H168" fill="none" stroke="${ink}" stroke-width="12"/><path d="M152 44 H183 V172 H166" fill="none" stroke="#eaf4fb" stroke-width="8"/></g>`;
   if(inlaat&&!A.verberg)o+=stroom([[150,44],[183,44],[183,172],[166,172]],6,KL.vers,0.8,2.8);
   // schuifkast met schuif
   o+=`<g data-deel="schuif-kast"><rect x="40" y="150" width="128" height="47" fill="#eaf4fb" stroke="${ink}" stroke-width="2.5"/></g>`;
@@ -164,7 +167,7 @@ function stoommachineSvg(th){
   o+=`<g data-deel="cilinder"><rect x="40" y="197" width="128" height="96" fill="${wand}" stroke="${ink}" stroke-width="2.5"/><rect x="${SM.b0}" y="${SM.ytop-1}" width="${SM.b1-SM.b0}" height="${SM.ybot-SM.ytop+2}" fill="#fbfdff" stroke="${ink}" stroke-width="1.5"/></g>`;
   const kanaal=(pts,kleur)=>`<path d="M${pts.map(p=>p.join(' ')).join(' L')} Z" fill="${kleur}" stroke="${ink}" stroke-width="1.5"/>`;
   const pk2=(p,f)=>p==='stoom'?KL.vers:p==='uitlaat'?KL.gebruikt:faseKleur(f);
-  o+=kanaal([[70,197],[80,197],[56.4,219],[50,219]],pk2(pnl,fl))+kanaal([[128,197],[138,197],[158,219],[151.6,219]],pk2(pnr,fr));
+  o+=`<g data-deel="kanalen">`+kanaal([[70,197],[80,197],[56.4,219],[50,219]],pk2(pnl,fl))+kanaal([[128,197],[138,197],[158,219],[151.6,219]],pk2(pnr,fr))+`</g>`;
   o+=`<rect x="98" y="197" width="12" height="13" fill="${KL.gebruikt}" stroke="${ink}" stroke-width="1.5"/>`;
   // gas in de cilinder
   const kamer=(x0,x1,p,fa,st)=>{const w=x1-x0;let r=`<rect x="${x0}" y="${SM.ytop}" width="${Math.max(0,w)}" height="${SM.ybot-SM.ytop}" fill="${faseKleur(fa)}" opacity="${(0.12+0.35*p/12).toFixed(2)}"/>`;
@@ -177,11 +180,12 @@ function stoommachineSvg(th){
   o+=`<g data-deel="schuif"><path d="M${xv-42} 197 V175 H${xv+42} V197 H${xv+24} V186 H${xv-24} V197 Z" fill="${metaal2}" stroke="${ink}" stroke-width="2"/>`+
      `<rect x="${xv-24}" y="186" width="48" height="11" fill="${KL.gebruikt}" opacity=".6"/><line x1="${xv+42}" y1="181" x2="${xv+110}" y2="181" stroke="${ink}" stroke-width="5"/></g>`;
   o+=`<rect x="164" y="176" width="8" height="10" fill="${metaal}" stroke="${ink}"/>`;
+  o+=`<g data-deel="pakkingbus"><rect x="166" y="${SM.YC-8}" width="10" height="16" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/></g>`;
   // zuiger, stang, kruishoofd
   o+=`<line x1="168" y1="${SM.YC}" x2="${xk}" y2="${SM.YC}" stroke="${ink}" stroke-width="2"/>`;
   o+=`<g data-deel="zuiger"><rect x="${xp}" y="${SM.ytop}" width="${SM.px}" height="${SM.ybot-SM.ytop}" fill="${metaal}" stroke="${ink}" stroke-width="2"/>`+
-     [4,8,12].map(d=>`<line x1="${xp+d}" y1="${SM.ytop}" x2="${xp+d}" y2="${SM.ybot}" stroke="${ink}" stroke-width=".8"/>`).join('')+
-     `<line x1="${xr}" y1="${SM.YC}" x2="${xk-12}" y2="${SM.YC}" stroke="${ink}" stroke-width="7"/><line x1="${xr}" y1="${SM.YC}" x2="${xk-12}" y2="${SM.YC}" stroke="${metaal}" stroke-width="4"/></g>`;
+     [4,8,12].map(d=>`<line x1="${xp+d}" y1="${SM.ytop}" x2="${xp+d}" y2="${SM.ybot}" stroke="${ink}" stroke-width=".8"/>`).join('')+`</g>`+
+     `<g data-deel="zuigerstang"><line x1="${xr}" y1="${SM.YC}" x2="${xk-12}" y2="${SM.YC}" stroke="${ink}" stroke-width="7"/><line x1="${xr}" y1="${SM.YC}" x2="${xk-12}" y2="${SM.YC}" stroke="${metaal}" stroke-width="4"/></g>`;
   o+=`<line x1="172" y1="230" x2="282" y2="230" stroke="${ink}" stroke-width="3"/><line x1="172" y1="260" x2="282" y2="260" stroke="${ink}" stroke-width="3"/>`;
   o+=`<g data-deel="kruishout"><rect x="${xk-12}" y="232" width="24" height="26" rx="3" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><circle cx="${xk}" cy="${SM.YC}" r="4" fill="${ink}"/></g>`;
   // vliegwiel
@@ -193,13 +197,14 @@ function stoommachineSvg(th){
      `<circle cx="${ex}" cy="${ey}" r="24" fill="#e3c36b" stroke="${ink}" stroke-width="2"/><circle cx="${xv+110}" cy="181" r="4" fill="${ink}"/></g>`;
   // drijfstang en kruk
   o+=`<g data-deel="drijfstang"><line x1="${xk}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="12" stroke-linecap="round"/><line x1="${xk}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal2}" stroke-width="8" stroke-linecap="round"/></g>`;
-  o+=`<line x1="${SM.XC}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="16" stroke-linecap="round"/><line x1="${SM.XC}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal}" stroke-width="12" stroke-linecap="round"/>`+
-     `<circle cx="${SM.XC}" cy="${SM.YC}" r="8" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><circle cx="${pinX}" cy="${pinY}" r="6" fill="${metaal2}" stroke="${ink}" stroke-width="2"/>`;
+  o+=`<g data-deel="kruk"><line x1="${SM.XC}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="16" stroke-linecap="round"/><line x1="${SM.XC}" y1="${SM.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal}" stroke-width="12" stroke-linecap="round"/>`+
+     `<circle cx="${SM.XC}" cy="${SM.YC}" r="8" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><circle cx="${pinX}" cy="${pinY}" r="6" fill="${metaal2}" stroke="${ink}" stroke-width="2"/></g>`;
   if(A.pijl){const rechts=K.richting(th)==='naar rechts',x0=(xp+xr)/2;o+=rechts?pijlLijn(x0-24,312,x0+26,312):pijlLijn(x0+24,312,x0-26,312);}
   return o;
 }
 
 /* ================= STIRLINGMOTOR ================= */
+let MID=[0,0];
 const SR={XC:330,YC:290,r:36,L:180,pl:30,b:28,dd:14.4,pxL:720};
 function stirlingSvg(th){
   const Th=K.kelvin(A.th),Tk=K.kelvin(A.tk),t=th*Math.PI/180;
@@ -207,7 +212,7 @@ function stirlingSvg(th){
   const dh=SR.r*Math.cos(t)+Math.sqrt(SR.L**2-(SR.r*Math.sin(t))**2),dc=SR.r*Math.sin(t)+Math.sqrt(SR.L**2-(SR.r*Math.cos(t))**2);
   const hhead=SR.XC-(SR.r+SR.L)-SR.pl-SR.dd,chead=SR.YC-(SR.r+SR.L)-SR.pl-SR.dd;
   const hcrown=SR.XC-dh-SR.pl,ccrown=SR.YC-dc-SR.pl,g=K.gasVerdeling(th,Th,Tk),p=K.drukStirling(th,Th,Tk);
-  const nGas=Math.round(48*p);
+  const nGas=48; // vaste hoeveelheid gas: de dichtheid laat de druk zien, niet het aantal bolletjes
   let o='';
   // regenerator en leiding
   o+=`<path d="M62 258 V36 H302" fill="none" stroke="${ink}" stroke-width="13"/><path d="M62 260 V36 H304" fill="none" stroke="#f3f0f6" stroke-width="9"/>`;
@@ -228,12 +233,12 @@ function stirlingSvg(th){
   let sp='';for(let i=0;i<6;i++){const a=t+i*Math.PI/3;sp+=`<line x1="${SR.XC}" y1="${SR.YC}" x2="${SR.XC-60*Math.cos(a)}" y2="${SR.YC-60*Math.sin(a)}" stroke="${metaal2}" stroke-width="6"/>`;}
   o+=`<g data-deel="vliegwiel"><circle cx="${SR.XC}" cy="${SR.YC}" r="68" fill="none" stroke="${ink}" stroke-width="12"/><circle cx="${SR.XC}" cy="${SR.YC}" r="68" fill="none" stroke="#7b8592" stroke-width="9"/>${sp}</g>`;
   // zuigers en drijfstangen
-  const wh=SR.XC-dh,wc=SR.YC-dc;
-  o+=`<g data-deel="zuigers"><rect x="${hcrown}" y="263" width="${SR.pl}" height="54" fill="${metaal}" stroke="${ink}" stroke-width="2"/><rect x="${SR.XC-27}" y="${ccrown}" width="54" height="${SR.pl}" fill="${metaal}" stroke="${ink}" stroke-width="2"/>`+
+  const wh=SR.XC-dh,wc=SR.YC-dc;MID=[(wh+pinX)/2,(SR.YC+pinY)/2];
+  o+=`<g data-deel="zuigerH"><rect x="${hcrown}" y="263" width="${SR.pl}" height="54" fill="${metaal}" stroke="${ink}" stroke-width="2"/></g><g data-deel="zuigerK"><rect x="${SR.XC-27}" y="${ccrown}" width="54" height="${SR.pl}" fill="${metaal}" stroke="${ink}" stroke-width="2"/></g><g data-deel="drijfstangen">`+
      `<line x1="${wh}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="10" stroke-linecap="round"/><line x1="${wh}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal2}" stroke-width="6" stroke-linecap="round"/>`+
      `<line x1="${SR.XC}" y1="${wc}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="10" stroke-linecap="round"/><line x1="${SR.XC}" y1="${wc}" x2="${pinX}" y2="${pinY}" stroke="${metaal2}" stroke-width="6" stroke-linecap="round"/>`+
      `<circle cx="${wh}" cy="${SR.YC}" r="4" fill="${ink}"/><circle cx="${SR.XC}" cy="${wc}" r="4" fill="${ink}"/></g>`;
-  o+=`<line x1="${SR.XC}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="14" stroke-linecap="round"/><line x1="${SR.XC}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal}" stroke-width="10" stroke-linecap="round"/><circle cx="${SR.XC}" cy="${SR.YC}" r="7" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><circle cx="${pinX}" cy="${pinY}" r="6" fill="${metaal2}" stroke="${ink}" stroke-width="2"/>`;
+  o+=`<g data-deel="kruk"><line x1="${SR.XC}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${ink}" stroke-width="14" stroke-linecap="round"/><line x1="${SR.XC}" y1="${SR.YC}" x2="${pinX}" y2="${pinY}" stroke="${metaal}" stroke-width="10" stroke-linecap="round"/><circle cx="${SR.XC}" cy="${SR.YC}" r="7" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><circle cx="${pinX}" cy="${pinY}" r="6" fill="${metaal2}" stroke="${ink}" stroke-width="2"/></g>`;
   o+=tekst(113,376,`${A.th} °C`,{a:'middle',s:13,b:true,k:'#9a3412'})+tekst(SR.XC+50,12,`${A.tk} °C`,{s:13,b:true,k:'#1e4e8c'});
   if(A.pijl){const hGroter=K.volHeet(th+2)>K.volHeet(th),cGroter=K.volKoud(th+2)>K.volKoud(th),xm=hcrown+SR.pl/2,ym=ccrown+SR.pl/2;
     o+=hGroter?pijlLijn(xm-22,240,xm+24,240):pijlLijn(xm+22,240,xm-24,240);
@@ -244,44 +249,59 @@ function stirlingSvg(th){
 /* ================= CENTRALE ================= */
 function centraleSvg(th){
   let o='';const rot=th*Math.PI/180*4;
-  // leidingen
-  const stoomPad=[[70,70],[70,44],[176,44],[176,95],[196,95]],uitPad=[[300,128],[300,190]],waterPad=[[270,280],[270,334],[168,334]],terug=[[132,334],[8,334],[8,210],[20,210]];
-  const buis=(pt,k)=>`<path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${ink}" stroke-width="12"/><path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${k}" stroke-width="8"/>`;
-  o+=buis(stoomPad,'#fdf0e9')+buis(uitPad,'#eef2f7')+buis(waterPad,'#d6e8fa')+buis(terug,'#d6e8fa');
+  // leidingen: ketel → oververhitter → turbine → condensor → pomp → ketel; koelwater naar de koeltoren
+  const stoomPad=[[70,64],[70,44],[176,44],[176,95],[196,95]],uitPad=[[300,128],[300,190]],waterPad=[[270,280],[270,334],[168,334]],terug=[[132,334],[8,334],[8,210],[20,210]];
+  const koelHeen=[[340,214],[398,214],[398,300]],koelTerug=[[386,366],[360,366],[360,262],[340,262]];
+  const buis=(pt,k,w=12)=>`<path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${ink}" stroke-width="${w}"/><path d="M${pt.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${k}" stroke-width="${w-4}"/>`;
+  o+=buis(stoomPad,'#fdf0e9')+buis(uitPad,'#eef2f7')+buis(waterPad,'#d6e8fa')+buis(terug,'#d6e8fa')+buis(koelHeen,'#d6e8fa',10)+buis(koelTerug,'#d6e8fa',10);
   // ketel
   o+=`<g data-deel="ketel"><rect x="20" y="64" width="100" height="190" rx="10" fill="#eef4fa" stroke="${ink}" stroke-width="2.5"/><rect x="22" y="160" width="96" height="92" rx="8" fill="#cfe3f7"/>`;
   for(let i=0;i<5;i++)o+=`<line x1="${34+i*18}" y1="90" x2="${34+i*18}" y2="246" stroke="#9aa6b8" stroke-width="3"/>`;
   o+=`</g>`+wolk(26,168,88,80,14,KL.water,0,2.6)+wolk(28,80,84,70,10,KL.vers,30,2.6);
   o+=`<g data-deel="vuur-c"><rect x="24" y="258" width="92" height="40" rx="4" fill="#3f3a36" stroke="${ink}" stroke-width="2"/>${A.verberg?'':vlammen(30,110,296,30)}</g>`;
+  // oververhitter: buizen in de hete rookgassen maken de stoom nog heter
+  o+=`<g data-deel="oververhitter"><rect x="92" y="31" width="64" height="26" rx="4" fill="#fde7da" stroke="${ink}" stroke-width="2"/><path d="M96 44 l6 -8 l6 16 l6 -16 l6 16 l6 -16 l6 16 l6 -16 l6 16 l4 -8" fill="none" stroke="#c2410c" stroke-width="2.5"/></g>`;
   // turbine
   o+=`<g data-deel="turbine"><path d="M196 75 L320 52 L320 138 L196 115 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/>`;
   for(let i=0;i<6;i++){const x=208+i*19,h=20+(x-196)/124*23-4;
     const off=((rot*12+i*5)%8+8)%8;o+=`<line x1="${x}" y1="${95-h}" x2="${x}" y2="${95+h}" stroke="#5b6470" stroke-width="5" stroke-dasharray="5 3" stroke-dashoffset="${off}"/>`;}
-  o+=`<line x1="196" y1="95" x2="345" y2="95" stroke="${ink}" stroke-width="6"/></g>`;
+  o+=`<line x1="196" y1="95" x2="320" y2="95" stroke="${ink}" stroke-width="6"/></g><line x1="320" y1="95" x2="345" y2="95" stroke="${ink}" stroke-width="6"/>`;
   // generator
   o+=`<g data-deel="generator"><rect x="345" y="70" width="90" height="50" rx="8" fill="#e8edf4" stroke="${ink}" stroke-width="2.5"/>`;
   for(let i=0;i<4;i++){const a=rot+i*Math.PI/2;o+=`<line x1="390" y1="95" x2="${390+18*Math.cos(a)}" y2="${95+18*Math.sin(a)}" stroke="#5b6470" stroke-width="4"/>`;}
-  o+=`<circle cx="390" cy="95" r="20" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M402 128 l-10 14 h8 l-6 14 l14 -18 h-8 l6 -10 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/></g>`;
+  o+=`<circle cx="390" cy="95" r="20" fill="none" stroke="${ink}" stroke-width="1.5"/></g>`;
+  // transformator en hoogspanningsnet
+  o+=`<line x1="390" y1="120" x2="390" y2="134" stroke="#a16207" stroke-width="3"/><g data-deel="transformator"><rect x="376" y="134" width="28" height="30" rx="3" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="386" cy="149" r="7" fill="none" stroke="${ink}" stroke-width="1.8"/><circle cx="394" cy="149" r="7" fill="none" stroke="${ink}" stroke-width="1.8"/></g>`;
+  o+=`<path d="M404 149 H436" stroke="#a16207" stroke-width="3"/><g data-deel="net"><path d="M436 182 L446 130 L456 182 M440 160 H452 M442 146 H450 M434 138 H458" fill="none" stroke="${ink}" stroke-width="2"/></g>`;
   // condensor
   o+=`<g data-deel="condensor"><rect x="200" y="190" width="140" height="90" rx="8" fill="#eef6fd" stroke="${ink}" stroke-width="2.5"/>`;
   for(let r=0;r<3;r++)for(let c=0;c<6;c++)o+=`<circle cx="${218+c*21}" cy="${212+r*20}" r="5" fill="${KL.water}" stroke="${ink}" stroke-width="1"/>`;
-  o+=`</g>`+pijlLijn(390,218,346,218,'#2b6ca3',3)+pijlLijn(346,256,390,256,'#2b6ca3',3)+tekst(392,240,'koelwater',{s:11});
+  o+=`</g>`;
+  // koeltoren
+  o+=`<g data-deel="koeltoren"><path d="M378 372 Q396 330 390 296 H446 Q440 330 458 372 Z" fill="#eef2f7" stroke="${ink}" stroke-width="2.5"/><rect x="384" y="356" width="68" height="14" fill="#cfe3f7"/></g>`;
+  if(!A.verberg)for(let i=0;i<3;i++){const f=((tijd*0.25+i/3)%1+1)%1;o+=`<circle cx="${410+i*9+f*8}" cy="${290-f*26}" r="${5+f*5}" fill="#fff" stroke="#aab4c3" opacity="${(1-f).toFixed(2)}"/>`;}
   // pomp
   const pa=rot*2;
   o+=`<g data-deel="pomp"><circle cx="150" cy="334" r="18" fill="#e8edf4" stroke="${ink}" stroke-width="2.5"/><path d="M150 334 L${150+12*Math.cos(pa)} ${334+12*Math.sin(pa)} M150 334 L${150+12*Math.cos(pa+2.1)} ${334+12*Math.sin(pa+2.1)} M150 334 L${150+12*Math.cos(pa+4.2)} ${334+12*Math.sin(pa+4.2)}" stroke="${ink}" stroke-width="3"/></g>`;
   // stroming
-  if(!A.verberg){o+=stroom(stoomPad,7,KL.vers,0.5,3)+stroom([[200,95],[318,95]],6,KL.vers,1.1,3)+stroom(uitPad,3,KL.gebruikt,0.6,3)+stroom([[220,198],[320,270]],5,i=>i<2?KL.gebruikt:KL.water,0.4,2.8)+stroom(waterPad,4,KL.water,0.35,3)+stroom(terug,5,KL.water,0.35,3);}
+  if(!A.verberg){o+=stroom(stoomPad,7,KL.vers,0.5,3)+stroom([[200,95],[318,95]],6,KL.vers,1.1,3)+stroom(uitPad,3,KL.gebruikt,0.6,3)+stroom([[220,198],[320,270]],5,i=>i<2?KL.gebruikt:KL.water,0.4,2.8)+stroom(waterPad,4,KL.water,0.35,3)+stroom(terug,5,KL.water,0.35,3)+
+    stroom(koelHeen,4,'#e08a5a',0.4,2.4)+stroom(koelTerug,5,KL.water,0.4,2.4);}
   // temperaturen en energie
-  o+=tekst(124,36,`${A.cth} °C`,{a:'middle',s:13,b:true,k:'#9a3412'})+tekst(282,300,`${A.ctk} °C`,{s:13,b:true,k:'#1e4e8c'});
-  o+=tekst(122,290,'Q_in',{s:12,b:true})+tekst(410,200,'Q_uit',{a:'middle',s:12,b:true})+tekst(415,168,'W',{a:'middle',s:12,b:true});
+  o+=tekst(182,26,`${A.cth} °C`,{s:13,b:true,k:'#9a3412'})+tekst(282,300,`${A.ctk} °C`,{s:13,b:true,k:'#1e4e8c'});
+  o+=tekst(122,290,'Q_in',{s:12,b:true})+tekst(418,284,'Q_uit',{a:'middle',s:12,b:true})+tekst(332,124,'W',{a:'middle',s:12,b:true});
   return o;
 }
 
 /* ---------- onderdelen: namen en markeren ---------- */
-const NAAMLIJST={
-  stoommachine:{links:['ketel','vuur','cilinder','zuiger'],rechts:['uitlaat','condensor','schuif','excentriek','vliegwiel','kruishout','drijfstang']},
-  stirling:{links:['regenerator','heet','brander'],rechts:['koud','zuigers','vliegwiel']},
-  centrale:{links:['ketel','pomp'],rechts:['turbine','generator','condensor']},
+const NAAMPOS={
+  stoommachine:[['veiligheidsklep',4,10,'start'],['manometer',196,10,'end'],['ketel',85,40,'middle'],['vuur',85,121,'middle'],
+    ['uitlaat',215,104,'start',[200,118]],['stoomleiding',215,130,'start',[183,128]],['schuif',215,156,'start'],['excentriek',330,156,'start'],['schuif-kast',4,160,'start'],
+    ['zuiger',60,334,'middle'],['zuigerstang',150,334,'middle'],['kruishout',240,334,'middle'],['drijfstang',320,334,'middle'],['kruk',400,334,'middle'],
+    ['cilinder',40,362,'middle'],['kanalen',130,362,'middle'],['pakkingbus',230,362,'middle'],['vliegwiel',410,362,'middle']],
+  stirling:[['regenerator',188,72,'middle'],['zuigerK',250,130,'end'],['koud',456,172,'end'],['vliegwiel',456,230,'end'],['heet',72,214,'start'],['zuigerH',200,236,'start'],
+    ['brander',4,372,'start'],['drijfstangen',200,372,'start',()=>MID],['kruk',420,372,'middle']],
+  centrale:[['oververhitter',126,12,'middle'],['turbine',270,30,'middle'],['generator',390,56,'middle'],['ketel',70,150,'middle'],['transformator',370,170,'end'],['net',458,199,'end'],
+    ['condensor',190,302,'start'],['koeltoren',418,342,'middle'],['pomp',150,372,'middle']],
 };
 const naamVan=(m,n)=>(K.ONDERDELEN[m][n]||{naam:n==='condensor'?'condensor':n}).naam;
 function tekenBeeld(){
@@ -290,14 +310,9 @@ function tekenBeeld(){
   let o='';
   const bb=naam=>{const g=svg.querySelector(`[data-deel="${naam}"]`);if(!g)return null;try{return g.getBBox();}catch(e){return null;}};
   if(A.markeer){const b=bb(A.markeer);if(b)o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}
-  if(A.namen&&!A.verberg){
-    const L=NAAMLIJST[m];
-    const doe=(lijst,kant)=>{let vorige=-99;const items=lijst.map(n=>[n,bb(n)]).filter(([,b])=>b).map(([n,b])=>({n,b,y:b.y+b.height/2})).sort((p,q)=>p.y-q.y);
-      for(const it of items){let y=Math.max(it.y,vorige+22);vorige=y;const tx=kant<0?4:456,ex=kant<0?it.b.x+Math.min(14,it.b.width/2):it.b.x+it.b.width-Math.min(14,it.b.width/2);
-        const nm=naamVan(m,it.n),w=nm.length*7.4+10,rx=kant<0?tx:tx-w;
-        o+=`<line x1="${kant<0?rx+w:rx}" y1="${y}" x2="${ex}" y2="${it.y}" stroke="${ink}" stroke-width="1.2"/><rect x="${rx}" y="${y-11}" width="${w}" height="20" rx="4" fill="#fff" stroke="${ink}"/><text x="${rx+5}" y="${y+4}" font-size="13" fill="${ink}" class="mtxt">${esc(nm)}</text>`;}};
-    doe(L.links,-1);doe(L.rechts,1);
-  }
+  if(A.namen&&!A.verberg)for(const [n,x,y,an,doel] of NAAMPOS[m]){const b=bb(n);if(!b)continue;const nm=naamVan(m,n),w=nm.length*7+10;
+    const x0=an==='start'?x:an==='end'?x-w:x-w/2,d=typeof doel==='function'?doel():doel,cx=d?d[0]:b.x+b.width/2,cy=d?d[1]:b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx,ay=cy<y-11?y-11:cy>y+9?y+9:y;
+    o+=`<line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-11}" width="${w}" height="20" rx="4" fill="#fff" stroke="${ink}"/><text x="${x0+w/2}" y="${y+4}" font-size="12" text-anchor="middle" fill="${ink}" class="mtxt">${esc(nm)}</text>`;}
   svg.querySelector('#overlay').innerHTML=o;
   svg.setAttribute('aria-label',`${K.machine(m).naam}. ${m!=='centrale'?`Krukhoek ${Math.round(th)} graden. `:''}${faseTekst()[0]}.`);
 }
@@ -497,16 +512,19 @@ function stirRijen(k){const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
 const WALK=[
   {t:'1. Warmte wordt arbeid',m:'centrale',lus:[0,3600],energie:true,p:'Een <b>warmtemotor</b> krijgt warmte van iets heets, bijvoorbeeld een vuur. Een deel van die warmte wordt <b>arbeid</b>: beweging. De rest gaat als warmte naar iets kouds, bijvoorbeeld koelwater of de buitenlucht. Energie gaat niet verloren: <span class="formule">Q<sub>in</sub> = W + Q<sub>uit</sub></span>.'},
   {t:'2. Water wordt stoom',m:'stoommachine',hoek:60,namen:true,p:'In de <b>ketel</b> kookt water. 1 g water wordt bij 1 bar ongeveer 1,67 L stoom: <b>1700 keer zo veel ruimte</b>. In een dichte ketel stijgt daardoor de druk. Bij 8 bar kookt water pas bij ongeveer 170 °C.'},
-  {t:'3. De stoommachine',m:'stoommachine',lus:[0,360],namen:true,p:'De stoom gaat van de ketel naar de <b>schuifkast</b>. De <b>schuif</b> stuurt hem naar één kant van de <b>zuiger</b>. De zuigerstang, het <b>kruishoofd</b> en de <b>drijfstang</b> laten de krukas draaien. Het zware <b>vliegwiel</b> houdt de beweging gelijkmatig.'},
-  {t:'4. Dubbelwerkend',m:'stoommachine',lus:[0,360],pv:false,p:'De stoom duwt eerst van links: de zuiger gaat naar rechts. Dan duwt de stoom van rechts. Aan de andere kant stroomt de gebruikte stoom steeds weg. Zo levert de machine <b>twee arbeidsslagen per omwenteling</b>.'},
-  {t:'5. De schuif en de excentriek',m:'stoommachine',lus:[0,360],markeer:'excentriek',p:'De <b>excentriek</b> is een schijf die niet in het midden van de as zit. Hij beweegt de schuif heen en weer. De excentriek loopt ongeveer een kwart omwenteling vóór op de kruk. Daardoor staat de schuif op het goede moment open.'},
-  {t:'6. Vulling en expansie',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'De schuif laat maar een deel van de slag stoom binnen: de <b>vulling</b>. Daarna sluit hij af. De stoom zet dan verder uit (<b>expansie</b>) en duwt nog steeds, maar met steeds minder druk. Zo haal je meer arbeid uit elke gram stoom.'},
-  {t:'7. De condensor',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,uitlaat:'condensor',p:'In een <b>condensor</b> wordt de gebruikte stoom afgekoeld tot water. Daardoor is de druk achter de zuiger laag, lager dan de buitenlucht. De stoom kan dus meer arbeid leveren: de lus in het pV-diagram wordt groter. En het water kan terug naar de ketel.'},
-  {t:'8. Arbeid in het pV-diagram',m:'stoommachine',lus:[0,360],pv:true,vulling:0.4,p:'Duwt stoom met een vaste druk p een zuiger weg, dan is de arbeid <span class="formule">W = p · ΔV</span>. Met p in Pa en ΔV in m³ krijg je joule. Handig: <b>1 bar · 1 L = 100 J</b>. Verandert de druk, dan is de arbeid de <b>oppervlakte</b> in het pV-diagram. Bij een kringloop is dat de oppervlakte binnen de lus.'},
-  {t:'9. De Stirlingmotor',m:'stirling',lus:[0,360],namen:true,p:'Een <b>Stirlingmotor</b> heeft een vaste hoeveelheid gas die altijd in de motor blijft. Hij wordt van buiten verwarmd door een <b>brander</b>, de zon of iets anders heets. Er is een <b>hete</b> en een <b>koude cilinder</b>. De zuigers zitten op dezelfde kruk, een kwart omwenteling na elkaar.'},
-  {t:'10. Vier stappen',m:'stirling',lus:[0,360],pv:true,p:'1. <b>Verwarmen</b>: het gas schuift naar de hete kant. 2. <b>Uitzetten</b>: het hete gas heeft een hoge druk en duwt de zuigers weg. 3. <b>Afkoelen</b>: het gas schuift naar de koude kant. 4. <b>Samenpersen</b>: het koude gas heeft een lage druk en is makkelijk samen te persen. Uitzetten levert meer arbeid dan samenpersen kost. De <b>regenerator</b> bewaart warmte tussen stap 3 en stap 1.'},
-  {t:'11. Rendement en Carnot',m:'stirling',lus:[0,360],energie:true,p:'Het <b>rendement</b> is het deel van de warmte dat arbeid wordt: <span class="formule">η = W : Q<sub>in</sub></span>. Er is een grens: <span class="formule">η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub></span>, met de temperaturen in <b>kelvin</b> (T = t + 273). Dat is het <b>Carnot-rendement</b>. Hoe heter de hete kant en hoe kouder de koude kant, hoe hoger. Een ideale Stirlingmotor haalt precies dit maximum.'},
-  {t:'12. De stoomturbine in een centrale',m:'centrale',lus:[0,3600],namen:true,energie:true,p:'In een centrale stroomt stoom langs de schoepen van een <b>turbine</b>. De turbine drijft een <b>generator</b> aan. In de <b>condensor</b> wordt de stoom weer water, en de <b>pomp</b> brengt dat water terug naar de ketel. De warmte uit de condensor gaat naar koelwater of een koeltoren. Ook een perfecte centrale moet die warmte kwijt: dat zegt het Carnot-rendement.'},
+  {t:'3. Druk en kookpunt',m:'stoommachine',hoek:60,markeer:'veiligheidsklep',p:'Hoe hoger de druk boven het water, hoe hoger het <b>kookpunt</b>. Bij 1 bar kookt water bij 100 °C, bij 8 bar pas bij ongeveer 170 °C. Op de <b>manometer</b> lees je de druk af. Wordt de druk te hoog, dan gaat de <b>veiligheidsklep</b> open: een gewicht aan een hefboom houdt hem dicht tot de stoom hard genoeg duwt. Zo kan de ketel niet ontploffen.'},
+  {t:'4. De stoommachine',m:'stoommachine',lus:[0,360],namen:true,p:'De stoom gaat van de ketel naar de <b>schuifkast</b>. De <b>schuif</b> stuurt hem naar één kant van de <b>zuiger</b>. De zuigerstang, het <b>kruishoofd</b> en de <b>drijfstang</b> laten de krukas draaien. Het zware <b>vliegwiel</b> houdt de beweging gelijkmatig.'},
+  {t:'5. Dubbelwerkend',m:'stoommachine',lus:[0,360],pv:false,p:'De stoom duwt eerst van links: de zuiger gaat naar rechts. Dan duwt de stoom van rechts. Aan de andere kant stroomt de gebruikte stoom steeds weg. Zo levert de machine <b>twee arbeidsslagen per omwenteling</b>.'},
+  {t:'6. Vier fasen per kant',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'Elke kant van de zuiger doorloopt steeds vier fasen. 1. <b>Inlaat</b>: verse stoom stroomt binnen. 2. <b>Expansie</b>: de schuif is dicht en de stoom zet uit. 3. <b>Uitlaat</b>: de gebruikte stoom gaat weg via de holte in de schuif. 4. <b>Compressie</b>: de schuif sluit vóór het eind, zodat de laatste stoom wordt samengeperst. Dat vangt de zuiger zacht op. In het pV-diagram zie je de vier fasen als vier stukken van de lus.'},
+  {t:'7. De schuif en de excentriek',m:'stoommachine',lus:[0,360],markeer:'excentriek',p:'De <b>excentriek</b> is een schijf die niet in het midden van de as zit. Hij beweegt de schuif heen en weer. De excentriek loopt ongeveer een kwart omwenteling vóór op de kruk. Daardoor staat de schuif op het goede moment open.'},
+  {t:'8. Vulling en expansie',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'De schuif laat maar een deel van de slag stoom binnen: de <b>vulling</b>. Daarna sluit hij af. De stoom zet dan verder uit (<b>expansie</b>) en duwt nog steeds, maar met steeds minder druk. Zo haal je meer arbeid uit elke gram stoom.'},
+  {t:'9. Dode punt en vliegwiel',m:'stoommachine',hoek:0,markeer:'vliegwiel',p:'Staan zuiger, drijfstang en kruk op één lijn, dan kan de stoom de kruk niet laten draaien: dat is een <b>dode punt</b>. Het zware <b>vliegwiel</b> draait door en neemt de kruk mee over het dode punt. Om <b>achteruit</b> te rijden zet je de excentriek een halve slag anders. Bij een locomotief doet een <b>omsturing</b> dat met een hendel.'},
+  {t:'10. De condensor',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,uitlaat:'condensor',p:'In een <b>condensor</b> wordt de gebruikte stoom afgekoeld tot water. Daardoor is de druk achter de zuiger laag, lager dan de buitenlucht. De stoom kan dus meer arbeid leveren: de lus in het pV-diagram wordt groter. En het water kan terug naar de ketel.'},
+  {t:'11. Arbeid in het pV-diagram',m:'stoommachine',lus:[0,360],pv:true,vulling:0.4,p:'Duwt stoom met een vaste druk p een zuiger weg, dan is de arbeid <span class="formule">W = p · ΔV</span>. Met p in Pa en ΔV in m³ krijg je joule. Handig: <b>1 bar · 1 L = 100 J</b>. Verandert de druk, dan is de arbeid de <b>oppervlakte</b> in het pV-diagram. Bij een kringloop is dat de oppervlakte binnen de lus.'},
+  {t:'12. De Stirlingmotor',m:'stirling',lus:[0,360],namen:true,p:'Een <b>Stirlingmotor</b> heeft een vaste hoeveelheid gas die altijd in de motor blijft. Hij wordt van buiten verwarmd door een <b>brander</b>, de zon of iets anders heets. Er is een <b>hete</b> en een <b>koude cilinder</b>. De zuigers zitten met <b>drijfstangen</b> op dezelfde <b>kruk</b>, een kwart omwenteling na elkaar. De hoeveelheid gas blijft gelijk. Hoe dichter de bolletjes bij elkaar zitten, hoe hoger de druk.'},
+  {t:'13. Vier stappen',m:'stirling',lus:[0,360],pv:true,p:'1. <b>Verwarmen</b>: het gas schuift naar de hete kant. 2. <b>Uitzetten</b>: het hete gas heeft een hoge druk en duwt de zuigers weg. 3. <b>Afkoelen</b>: het gas schuift naar de koude kant. 4. <b>Samenpersen</b>: het koude gas heeft een lage druk en is makkelijk samen te persen. Uitzetten levert meer arbeid dan samenpersen kost. De <b>regenerator</b> bewaart warmte tussen stap 3 en stap 1.'},
+  {t:'14. Rendement en Carnot',m:'stirling',lus:[0,360],energie:true,p:'Het <b>rendement</b> is het deel van de warmte dat arbeid wordt: <span class="formule">η = W : Q<sub>in</sub></span>. Er is een grens: <span class="formule">η<sub>max</sub> = 1 − T<sub>k</sub> : T<sub>h</sub></span>, met de temperaturen in <b>kelvin</b> (T = t + 273). Dat is het <b>Carnot-rendement</b>. Hoe heter de hete kant en hoe kouder de koude kant, hoe hoger. Een ideale Stirlingmotor haalt precies dit maximum.'},
+  {t:'15. De stoomturbine in een centrale',m:'centrale',lus:[0,3600],namen:true,energie:true,p:'In een centrale stroomt stoom langs de schoepen van een <b>turbine</b>. De turbine drijft een <b>generator</b> aan. In de <b>condensor</b> wordt de stoom weer water, en de <b>pomp</b> brengt dat water terug naar de ketel. Een <b>oververhitter</b> in de hete rookgassen maakt de stoom eerst nog heter, zodat er geen druppels tegen de schoepen slaan. Een <b>transformator</b> maakt de spanning hoog voor het <b>stroomnet</b>. De warmte uit de condensor gaat met koelwater naar een rivier of een <b>koeltoren</b>. Ook een perfecte centrale moet die warmte kwijt: dat zegt het Carnot-rendement.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){
@@ -523,6 +541,7 @@ function renderUitleg(){
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
+      <h3>Druk en kookpunt van water</h3><table class="telling"><tbody>${[1,2,4,8,16].map(p=>`<tr><td>${p} bar</td><td>${Math.round(K.kookpunt(p))} °C</td></tr>`).join('')}</tbody></table>
       <h3>Formules</h3>
       <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>
       <tr><td>Energiebalans</td><td class="formule">Q<sub>in</sub> = W + Q<sub>uit</sub></td></tr>
