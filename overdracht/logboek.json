@@ -314,5 +314,26 @@
       "leren/leren.js",
       "aardrijkskunde/weerlab/index.html"
     ]
+  },
+  {
+    "id": "gravitatie-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Gravitatie",
+    "omschrijving": "Bij Gravitatie (vwo) kun je nu een oefentoets maken over gravitatiekracht, valversnelling, cirkelbanen, satellieten en energie, en met Zo leer je dit je leren plannen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/gravitatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      836
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/gravitatie.vragen.js",
+      "leren/labs.js",
+      "natuurkunde/gravitatielab/index.html"
+    ]
   }
 ]
