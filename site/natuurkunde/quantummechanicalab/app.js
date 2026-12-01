@@ -330,4 +330,11 @@ minderBeweging.addEventListener('change', () => {
     toonUitleg();
   }
 });
+// Deeplink vanuit Zo leer je dit: ?onderdeel=… en ?tab=oefen, ?tab=vrij of ?tab=uitleg
+{
+  const u = new URLSearchParams(location.search), o = u.get('onderdeel');
+  const t = { oefen: 'oefenen', oefenen: 'oefenen', vrij: 'vrij', uitleg: 'uitleg' }[u.get('tab')];
+  if (onderdelen.includes(o)) { onderdeel = o; moduleKeuze.value = o; }
+  if (t) werkvorm = t;
+}
 toonWerkvorm();
