@@ -846,5 +846,25 @@
       "onderdelen.js",
       "img/warmtepomplab.jpg"
     ]
+  },
+  {
+    "id": "plclab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Besturen met een PLC",
+    "omschrijving": "Bij Techniek kun je nu een transportband, een tank met pomp en een pers bedienen met een PLC. Je leest het contactplan, leert maak- en verbreekcontacten, zelfhouding en timers, en zoekt storingen met de LED's.",
+    "vak": "techniek",
+    "lab": "techniek/plclab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/plclab/index.html",
+      "techniek/plclab/kern.js",
+      "onderdelen.js",
+      "img/plclab.jpg"
+    ]
   }
 ]

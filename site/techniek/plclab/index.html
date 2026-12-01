@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besturen met een PLC</title>
+<meta name="description" content="Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's van de ingangen en uitgangen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.paneel{border-top:2px dashed var(--line);padding:6px 8px}
+.paneel svg{display:block;width:100%;height:auto}
+.paneel .ptitel{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 2px}
+.schuif{display:grid;gap:4px;margin:10px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.knoprij .btn{min-height:44px}
+.knoprij .btn[aria-pressed=true]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.status td:first-child{color:var(--muted)}
+.status td{font-variant-numeric:tabular-nums}
+.led{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid #16233b;vertical-align:-2px;margin-right:6px;background:#e5e7eb}
+.led.aan{background:#22c55e}
+.fasenaam{font-weight:700;color:var(--vak)}
+.uitleg-opg{margin-top:10px}
+.mtxt{font-family:'Atkinson Hyperlegible',sans-serif}
+.tabelvak{overflow-x:auto;max-width:100%}
+.card h3{margin-top:6px}
+.formule{font-weight:700}
+.symbool{font-family:'Share Tech Mono',monospace;font-weight:700;white-space:nowrap}
+@media (max-width:880px){
+  body.vraag-actief.beeld-nodig .stage{height:270px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend,body.vrij-actief #paneelLadder{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Besturen met een PLC <small>ingangen, programma en uitgangen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Installatie en PLC">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Installatie met PLC"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipNamen" aria-pressed="false">Namen</button>
+        <button type="button" class="chipbtn" id="chipLadder" aria-pressed="true">Programma</button>
+      </div>
+      <div class="paneel" id="paneelLadder"><p class="ptitel" id="ladTitel">Programma (contactplan)</p><svg id="ladder" viewBox="0 0 400 200" role="img" aria-label="Contactplan van het programma"></svg></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doelgroep.</b> Mbo (mechatronica, elektrotechniek, procestechniek) en vmbo PIE/BWI als kennismaking. Het lab werkt zonder niveaukeuze. Het hoort bij het ideeënregister Techniek (cluster 14, Regeltechniek en automatisering).</p>
+    <p><b>PLC.</b> Een kleine PLC die een contactplan uitvoert zoals in IEC 61131-3 (LD): maakcontact, verbreekcontact, spoel en inschakelvertraging (TON). Elke scan: ingangen inlezen, sporten van boven naar beneden uitrekenen, uitgangen schrijven. De adressen (I0.0, Q0.0) volgen de gangbare Siemens-notatie. Een scan duurt in het lab 20 ms.</p>
+    <p><b>Installaties.</b> Transportband met start/stop en zelfhouding. De stopknop is een verbreekcontact (draadbreukveilig). Tank met pomp: zelfhouding tussen de lage en de hoge sensor (hysterese). Pers met tweehandsbediening: beide knoppen binnen 0,5 s en een vrij lichtscherm. Dit is een <b>lesvoorbeeld</b>. Een echte tweehandsbediening en een echt lichtscherm moeten met veiligheidscomponenten volgens de machinerichtlijn (onder andere NEN-EN-ISO 13851) worden gebouwd, niet alleen met een gewone PLC.</p>
+    <p><b>Storingen.</b> Zeven storingen. Bij elke storing kloppen de LED's met wat de PLC echt ziet. Zo leer je zoeken: vergelijk de LED van de ingang met de werkelijkheid, en de LED van de uitgang met wat de machine doet.</p>
+    <p><b>Nog te controleren.</b> De vakinhoud is geschreven uit algemene vakkennis en is nog niet door een collega techniek gelezen.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fx=esc;
+const APP='plclab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const komma=K.komma;
+const ink='#16233b',GROEN='#17703f',LEDAAN='#22c55e';
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${esc(t)}</text>`;
+
+/* ---------- toestand ---------- */
+const INST=lees('instellingen',{});
+const A={inst:K.installatie(INST.inst||'band').id,speelt:!MINDER,namen:!!INST.namen,ladder:INST.ladder!==false,markeer:null,storing:'geen',stil:false,vast:false,demo:false,dt0:0};
+let I0=K.installatie(A.inst),S=K.nieuweToestand(A.inst),M=K.nieuwGeheugen(I0),IN=K.ingangen(I0,S);
+function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,ladder:A.ladder});}
+function reset(id=A.inst){A.inst=id;I0=K.installatie(id);S=K.nieuweToestand(id);M=K.nieuwGeheugen(I0);IN=K.ingangen(I0,S,A.storing);A.dt0=0;A.vast=false;}
+let tijd=0;
+/** Knop kort indrukken (puls). */
+function puls(k){S.knop[k]=1;setTimeout(()=>{S.knop[k]=0;},450);}
+/** Automatische bediening voor de uitleg en de vragen. */
+const DEMO={
+  band:t=>{const f=t%14;if(f<0.05&&!S.pakketten.length)S.pakketten=[0.08];if(Math.abs(f-1)<0.03)puls('start');if(Math.abs(f-10)<0.03)S.pakketten=[];},
+  tank:()=>{S.kraan=true;},
+  pers:t=>{const f=t%5;S.knop.links=f>0.8&&f<3.2?1:0;S.knop.rechts=f>1&&f<3.2?1:0;},
+};
+
+/* ---------- de PLC met LED's ---------- */
+function plcSvg(){
+  let o=`<g data-deel="plc"><rect x="306" y="8" width="146" height="128" rx="8" fill="#e8edf4" stroke="${ink}" stroke-width="2"/>`+tekst(316,26,'PLC',{s:13,b:true})+tekst(444,26,`scan 20 ms`,{s:10,a:'end',k:'#55647e'});
+  const led=(x,y,aan,naam)=>`<circle cx="${x}" cy="${y}" r="7" fill="${aan&&!A.stil?LEDAAN:'#e5e7eb'}" stroke="${ink}" stroke-width="1.5"/>`+tekst(x,y+20,naam,{a:'middle',s:10,b:true});
+  o+=tekst(316,42,'ingangen',{s:10,k:'#55647e'});
+  I0.ingangen.forEach((a,i)=>{o+=led(330+i*40,54,!!IN[a.adres],a.adres);});
+  o+=tekst(316,88,'uitgangen',{s:10,k:'#55647e'});
+  I0.uitgangen.forEach((a,i)=>{o+=led(330+i*40,100,!!M[a.adres],a.adres);});
+  const t1=M.T.T1;if(t1)o+=tekst(444,130,`T1: ${komma(t1.et,1)} s van 0,5 s`,{s:10,k:'#55647e',a:'end'});
+  return o+'</g>';
+}
+const knopSvg=(id,x,y,kleur,ingedrukt,label)=>`<g data-deel="${id}"><rect x="${x-20}" y="${y-20}" width="40" height="40" rx="6" fill="#cbd2db" stroke="${ink}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${ingedrukt?11:14}" fill="${kleur}" stroke="${ink}" stroke-width="2"/></g>`+tekst(x,y+34,label,{a:'middle',s:11,b:true});
+const lamp=(id,x,y,aan,kleur,label)=>`<g data-deel="${id}"><circle cx="${x}" cy="${y}" r="13" fill="${aan?kleur:'#f3f4f6'}" stroke="${ink}" stroke-width="2"/>${aan?`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="${kleur}" stroke-width="2" opacity=".5"/>`:''}</g>`+tekst(x,y+30,label,{a:'middle',s:11});
+
+/* ---------- installaties tekenen ---------- */
+function bandSvg(){
+  const Q=K.werkelijk(M,A.storing),loopt=Q('Q0.0'),X=p=>20+p*380;
+  let o=knopSvg('startknop',50,170,'#22a34a',S.knop.start,'start')+knopSvg('stopknop',110,170,'#dc2626',S.knop.stop,'stop');
+  o+=`<rect x="22" y="138" width="116" height="66" rx="8" fill="none" stroke="#9aa6b8" stroke-dasharray="4 3"/>`;
+  o+=lamp('lamp',390,170,!!M['Q0.1'],'#f59e0b','pakket klaar');
+  // band
+  const off=loopt?(tijd*K.BAND.v*380)%24:0;
+  o+=`<g data-deel="band"><rect x="20" y="268" width="380" height="22" rx="11" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`;
+  for(let x=20-24+off;x<400;x+=24)if(x>24&&x<396)o+=`<line x1="${x}" y1="270" x2="${x}" y2="288" stroke="#9ca3af" stroke-width="2"/>`;
+  o+=`<circle cx="31" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/><circle cx="389" cy="279" r="9" fill="#9ca3af" stroke="${ink}"/></g>`;
+  o+=`<g data-deel="motor"><rect x="400" y="262" width="48" height="34" rx="5" fill="${loopt?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${tekst(424,284,'M',{a:'middle',s:15,b:true})}</g>`;
+  // fotocel
+  const fx0=X((K.BAND.foto[0]+K.BAND.foto[1])/2),ziet=!!IN['I0.2'];
+  o+=`<g data-deel="fotocel"><rect x="${fx0-14}" y="210" width="28" height="16" rx="3" fill="#374151" stroke="${ink}"/><line x1="${fx0-12}" y1="226" x2="${fx0-12}" y2="268" stroke="#9ca3af" stroke-width="3"/></g>`;
+  o+=`<line x1="${fx0}" y1="226" x2="${fx0}" y2="266" stroke="${ziet?'#dc2626':'#f87171'}" stroke-width="2" stroke-dasharray="${ziet?'0':'4 3'}"/>`;
+  for(const p of S.pakketten)o+=`<g><rect x="${X(p)-18}" y="236" width="36" height="32" rx="2" fill="#d6a76c" stroke="${ink}" stroke-width="1.5"/><line x1="${X(p)-18}" y1="246" x2="${X(p)+18}" y2="246" stroke="#a16207"/></g>`;
+  if(S.gevallen)o+=tekst(410,320,`${S.gevallen} van de band gevallen`,{a:'end',s:11,k:'#b3261e',b:true});
+  o+=tekst(20,350,loopt?'De band draait.':M['Q0.0']?'Q0.0 is aan, maar de band draait niet!':'De band staat stil.',{s:13,b:true,k:loopt?GROEN:M['Q0.0']?'#b3261e':'#55647e'});
+  return o;
+}
+function tankSvg(){
+  const Q=K.werkelijk(M,A.storing),pomp=Q('Q0.0'),y=n=>356-200*n,lvl=y(S.niveau);
+  let o=`<g data-deel="automaat"><rect x="30" y="146" width="70" height="44" rx="6" fill="#cbd2db" stroke="${ink}" stroke-width="1.5"/><rect x="${S.knop.automaat?62:38}" y="154" width="30" height="28" rx="4" fill="${S.knop.automaat?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`+tekst(65,206,`automaat ${S.knop.automaat?'aan':'uit'}`,{a:'middle',s:11,b:true});
+  o+=lamp('lamp',410,262,!!M['Q0.1'],'#3b82f6','tank vol');
+  o+=`<g data-deel="tank"><rect x="170" y="150" width="140" height="208" fill="#f8fafc" stroke="${ink}" stroke-width="2.5"/></g>`;
+  o+=`<rect x="172" y="${lvl}" width="136" height="${356-lvl}" fill="#93c5fd" opacity=".85"/>`;
+  if(S.over)o+=`<path d="M170 152 q-12 10 -10 40 M310 152 q12 10 10 40" stroke="#3b82f6" stroke-width="5" fill="none"/>`+tekst(240,140,'De tank loopt over!',{a:'middle',s:13,b:true,k:'#b3261e'});
+  // sensoren
+  const sens=(id,n,naam,adres)=>`<g data-deel="${id}"><rect x="296" y="${y(n)-5}" width="30" height="10" rx="2" fill="#374151" stroke="${ink}"/><circle cx="300" cy="${y(n)}" r="3" fill="${IN[adres]&&!A.stil?LEDAAN:'#9ca3af'}"/></g>`+tekst(332,y(n)+4,naam,{s:11});
+  o+=sens('laag',K.TANK.laag,'sensor laag','I0.0')+sens('hoog',K.TANK.hoog,'sensor hoog','I0.1');
+  // pomp en leiding
+  const r=pomp?tijd*6:0;
+  o+=`<path d="M40 340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${ink}" stroke-width="8"/><path d="M40 340 H70 M110 340 H140 V138 H200 V150" fill="none" stroke="${pomp?'#93c5fd':'#e5e7eb'}" stroke-width="4"/>`;
+  o+=`<g data-deel="pomp"><circle cx="90" cy="340" r="20" fill="${pomp?'#fde3cf':'#dfe3ea'}" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>`<line x1="90" y1="340" x2="${90+14*Math.cos(r+i*2.09)}" y2="${340+14*Math.sin(r+i*2.09)}" stroke="${ink}" stroke-width="3"/>`).join('')}</g>`+tekst(90,374,'pomp',{a:'middle',s:11,b:true});
+  // kraan
+  o+=`<g data-deel="kraan"><path d="M310 346 H350 V360" fill="none" stroke="${ink}" stroke-width="8"/><rect x="322" y="336" width="14" height="20" fill="${S.kraan?'#22a34a':'#9ca3af'}" stroke="${ink}"/></g>`;
+  if(S.kraan&&S.niveau>0.01)for(let i=0;i<3;i++){const yy=362+((tijd*40+i*6)%16);o+=`<circle cx="350" cy="${yy}" r="2.5" fill="#3b82f6"/>`;}
+  o+=tekst(370,356,`kraan ${S.kraan?'open':'dicht'}`,{s:11});
+  return o;
+}
+function persSvg(){
+  const ry=160+S.ram*120,gevaar=!!M['Q0.1'];
+  let o=knopSvg('links',50,330,'#111827',S.knop.links,'knop links')+knopSvg('rechts',410,330,'#111827',S.knop.rechts,'knop rechts');
+  o+=lamp('lamp',230,150,gevaar&&(Math.floor(tijd*3)%2===0||MINDER),'#f59e0b','gevaar');
+  o+=`<g data-deel="pers"><rect x="140" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="306" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="140" y="124" width="180" height="16" fill="#6b7280" stroke="${ink}"/>`+
+    `<rect x="226" y="140" width="8" height="${ry-140}" fill="#6b7280" stroke="${ink}"/><rect x="180" y="${ry}" width="100" height="40" rx="3" fill="#cbd2db" stroke="${ink}" stroke-width="2"/>`+
+    `<rect x="160" y="334" width="140" height="20" fill="#6b7280" stroke="${ink}"/><rect x="200" y="318" width="60" height="16" fill="#d6a76c" stroke="${ink}"/></g>`;
+  // lichtscherm
+  const vrij=!S.hand;
+  o+=`<g data-deel="scherm"><rect x="156" y="230" width="8" height="90" fill="#374151"/><rect x="296" y="230" width="8" height="90" fill="#374151"/></g>`;
+  for(let y=240;y<=310;y+=14)o+=`<line x1="164" y1="${y}" x2="${S.hand&&y>=270&&y<=300?190:296}" y2="${y}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="${vrij?'5 4':'0'}" opacity="${vrij?0.55:1}"/>`;
+  if(S.hand)o+=`<path d="M60 278 H170 q12 0 12 10 v8 q0 10 -12 10 H60 Z" fill="#f2c8a0" stroke="${ink}" stroke-width="1.5"/>`+tekst(100,272,'hand',{a:'middle',s:11});
+  if(S.raak)o+=tekst(230,112,'Raak! Dit mag nooit gebeuren.',{a:'middle',s:13,b:true,k:'#b3261e'});
+  o+=tekst(230,374,M['Q0.0']?'De pers gaat omlaag.':'De pers staat stil of gaat omhoog.',{a:'middle',s:12,b:true,k:M['Q0.0']?'#b3261e':'#55647e'});
+  return o;
+}
+const NAMEN={band:[['startknop',66,126],['stopknop',110,226],['fotocel',344,200],['motor',408,312],['band',200,310],['lamp',390,140]],
+  tank:[['automaat',65,140],['pomp',90,310],['laag',240,334],['hoog',240,200],['kraan',330,326],['lamp',410,232]],
+  pers:[['links',50,296],['rechts',410,296],['scherm',230,226],['pers',230,212],['lamp',272,154]]};
+const DEELNAAM={startknop:'startknop (I0.0)',stopknop:'stopknop (I0.1)',fotocel:'fotocel (I0.2)',motor:'motor (Q0.0)',band:'transportband',lamp:'lamp (Q0.1)',
+  automaat:'schakelaar (I0.2)',pomp:'pomp (Q0.0)',laag:'sensor laag (I0.0)',hoog:'sensor hoog (I0.1)',kraan:'kraan (hand)',links:'knop links (I0.0)',rechts:'knop rechts (I0.1)',scherm:'lichtscherm (I0.2)',pers:'pers (Q0.0)',plc:'PLC'};
+function tekenBeeld(){
+  const svg=$('#beeld');
+  svg.innerHTML=(A.inst==='band'?bandSvg():A.inst==='tank'?tankSvg():persSvg())+plcSvg()+'<g id="overlay"></g>';
+  let o='';
+  if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
+  if(A.namen)for(const [d,x,y] of NAMEN[A.inst]){const t=DEELNAAM[d],w=t.length*6.6+10;o+=`<rect x="${x-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x,y+1,t,{a:'middle',s:11})}`;}
+  svg.querySelector('#overlay').innerHTML=o;
+  svg.setAttribute('aria-label',`${I0.naam} met PLC. Ingangen: ${I0.ingangen.map(a=>`${a.adres} ${IN[a.adres]}`).join(', ')}. Uitgangen: ${I0.uitgangen.map(a=>`${a.adres} ${M[a.adres]?1:0}`).join(', ')}.`);
+}
+
+/* ---------- contactplan ---------- */
+const NAAMVAN=v=>{const a=[...I0.ingangen,...I0.uitgangen].find(x=>x.adres===v);return a?a.naam:v==='T1'?'timer 0,5 s':'';};
+function lad(el,x,y,aan,mem){
+  // geeft {w,h,uit,s}
+  const W=58,H=58;
+  if(el.type==='contact'){const g=K.geleidt(el,mem),uit=aan&&g,kl=A.stil?'#94a3b8':uit?GROEN:'#94a3b8',dicht=!A.stil&&g;
+    let s=`<line x1="${x}" y1="${y}" x2="${x+20}" y2="${y}" stroke="${A.stil?'#94a3b8':aan?GROEN:'#94a3b8'}" stroke-width="3"/><line x1="${x+38}" y1="${y}" x2="${x+W}" y2="${y}" stroke="${kl}" stroke-width="3"/>`+
+      `<line x1="${x+20}" y1="${y-11}" x2="${x+20}" y2="${y+11}" stroke="${ink}" stroke-width="2.5"/><line x1="${x+38}" y1="${y-11}" x2="${x+38}" y2="${y+11}" stroke="${ink}" stroke-width="2.5"/>`;
+    if(dicht)s+=`<rect x="${x+21}" y="${y-9}" width="16" height="18" fill="#bbf7d0"/>`;
+    if(el.nc)s+=`<line x1="${x+18}" y1="${y+12}" x2="${x+40}" y2="${y-12}" stroke="${ink}" stroke-width="2"/>`;
+    s+=tekst(x+29,y-15,el.v,{a:'middle',s:10,b:true})+tekst(x+29,y+25,NAAMVAN(el.v).slice(0,10),{a:'middle',s:9,k:'#55647e'});
+    return {w:W,h:H,uit,s};}
+  if(el.type==='serie'){let s='',cx=x,cur=aan,h=0;for(const i of el.items){const r=lad(i,cx,y,cur,mem);s+=r.s;cx+=r.w;cur=r.uit;h=Math.max(h,r.h);}return {w:cx-x,h,uit:cur,s};}
+  let s='',cy=y,w=0,uit=false;const rs=[];
+  for(const i of el.items){const r=lad(i,x+8,cy,aan,mem);rs.push([r,cy]);w=Math.max(w,r.w);cy+=r.h;uit=uit||r.uit;}
+  for(const [r,yy] of rs){s+=r.s;if(r.w<w)s+=`<line x1="${x+8+r.w}" y1="${yy}" x2="${x+8+w}" y2="${yy}" stroke="${!A.stil&&r.uit?GROEN:'#94a3b8'}" stroke-width="3"/>`;
+    s+=`<line x1="${x}" y1="${yy}" x2="${x+8}" y2="${yy}" stroke="${!A.stil&&aan?GROEN:'#94a3b8'}" stroke-width="3"/><line x1="${x+8+w}" y1="${yy}" x2="${x+16+w}" y2="${yy}" stroke="${!A.stil&&r.uit?GROEN:'#94a3b8'}" stroke-width="3"/>`;}
+  const yl=rs.at(-1)[1];
+  s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${yl}" stroke="${!A.stil&&aan?GROEN:'#94a3b8'}" stroke-width="3"/><line x1="${x+16+w}" y1="${y}" x2="${x+16+w}" y2="${yl}" stroke="${!A.stil&&uit?GROEN:'#94a3b8'}" stroke-width="3"/>`;
+  return {w:w+16,h:cy-y,uit,s};
+}
+function tekenLadder(){
+  let s='',y=28;const mem=M;
+  for(const r of I0.sporten){
+    const res=lad(r.pad,16,y,true,mem),xe=16+res.w,on=!A.stil&&res.uit;
+    s+=`<line x1="${xe}" y1="${y}" x2="${r.timer?330:346}" y2="${y}" stroke="${on?GROEN:'#94a3b8'}" stroke-width="3"/>`+res.s;
+    if(r.timer){const t=mem.T[r.timer]||{et:0};s+=`<rect x="330" y="${y-16}" width="56" height="32" rx="3" fill="${on?'#dcfce7':'#fff'}" stroke="${ink}" stroke-width="2"/>`+tekst(358,y-2,`TON ${r.timer}`,{a:'middle',s:10,b:true})+tekst(358,y+11,A.stil?'0,5 s':`${komma(t.et,1)}/0,5 s`,{a:'middle',s:9});}
+    else{s+=`<rect x="346" y="${y-12}" width="20" height="24" rx="3" fill="${on?'#bbf7d0':'#fff'}"/><path d="M349 ${y-12} q-7 12 0 24 M363 ${y-12} q7 12 0 24" fill="none" stroke="${ink}" stroke-width="2.5"/>`+
+      tekst(356,y-18,r.uit,{a:'middle',s:10,b:true})+tekst(356,y+26,NAAMVAN(r.uit).slice(0,14),{a:'middle',s:9,k:'#55647e'});}
+    s+=`<line x1="${r.timer?386:368}" y1="${y}" x2="394" y2="${y}" stroke="#94a3b8" stroke-width="3"/>`;
+    y+=res.h+18;
+  }
+  s=`<line x1="16" y1="8" x2="16" y2="${y-10}" stroke="${A.stil?'#94a3b8':GROEN}" stroke-width="4"/><line x1="394" y1="8" x2="394" y2="${y-10}" stroke="${ink}" stroke-width="4"/>`+s;
+  const svg=$('#ladder');svg.setAttribute('viewBox',`0 0 400 ${y}`);svg.innerHTML=s;
+  $('#ladTitel').textContent=A.stil?'Programma (contactplan): lees het zelf':'Programma (contactplan): groen = er loopt stroom';
+}
+function legenda(){
+  $('#legenda').innerHTML=`<span><i class="led aan"></i>LED aan: signaal 1</span><span><i class="led"></i>LED uit: signaal 0</span><span class="symbool">| |</span> maakcontact <span class="symbool">|/|</span> verbreekcontact <span class="symbool">( )</span> spoel`;
+}
+let capNu='';
+function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
+function tekenAlles(){tekenBeeld();$('#paneelLadder').hidden=!A.ladder;if(A.ladder)tekenLadder();if(TAB==='vrij')statusBij();}
+
+/* ---------- animatie: PLC en proces ---------- */
+let laatst=null;
+function stap(ts){
+  const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
+  if(!document.hidden&&A.speelt&&!A.stil&&!A.vast){
+    A.dt0+=dt;tijd+=dt;
+    while(A.dt0>=0.02){A.dt0-=0.02;if(A.demo)DEMO[A.inst](tijd);IN=K.ingangen(I0,S,A.storing);K.scan(I0,M,IN,0.02);K.proces(I0,S,M,0.02,A.storing);}
+    tekenAlles();
+  }
+  requestAnimationFrame(stap);
+}
+function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';const v=$('#vspeel');if(v)v.textContent=aan?'Pauzeren':'▶ Afspelen';}
+$('#speel').onclick=()=>zetSpelen(!A.speelt);
+const chip=(id,sl)=>{$(id).onclick=()=>{A[sl]=!A[sl];$(id).setAttribute('aria-pressed',String(A[sl]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
+function syncChips(){$('#chipNamen').setAttribute('aria-pressed',String(A.namen));$('#chipLadder').setAttribute('aria-pressed',String(A.ladder));
+  const vraag=TAB==='oefen'&&!!Q&&!Q.klaar;$('#chipNamen').hidden=vraag;$('#chipLadder').hidden=vraag;}
+chip('#chipNamen','namen');chip('#chipLadder','ladder');
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();kiesTab(n.dataset.tab);}};});
+let bewaardBeeld=null;
+function kiesTab(t){
+  if(t===TAB)return;
+  if(TAB==='vrij')bewaardBeeld={inst:A.inst,namen:A.namen,ladder:A.ladder,storing:A.storing,speelt:A.speelt,S,M};
+  TAB=t;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  A.markeer=null;A.stil=false;A.demo=false;clearTimeout(walkTimer);
+  if(t==='vrij'){if(bewaardBeeld){const b=bewaardBeeld;A.inst=b.inst;I0=K.installatie(b.inst);S=b.S;M=b.M;A.namen=b.namen;A.ladder=b.ladder;A.storing=b.storing;zetSpelen(b.speelt);}else{A.storing='geen';reset();}}
+  else A.storing='geen';
+  if(t==='uitleg')zetWalkBeeld();
+  if(t==='oefen'&&Q&&!Q.klaar)beeldVoorVraag();
+  if(t==='oefen'&&!Q){A.storing='geen';reset();}
+  render();
+}
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  document.body.classList.toggle('beeld-nodig',TAB==='oefen'&&!!Q&&!!Q.beeld.voorAntwoord);
+  $('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+  syncChips();legenda();tekenAlles();
+}
+
+/* ---------- Vrij proberen ---------- */
+let VZAAK=false;
+function statusBij(){
+  const el=$('#vstatus');if(!el)return;
+  const led=x=>`<i class="led ${x?'aan':''}"></i>${x?1:0}`;
+  el.innerHTML=I0.ingangen.map(a=>`<tr><td>${a.adres}</td><td>${esc(a.naam)}<br><span class="small">${esc(a.soort)}</span></td><td>${led(IN[a.adres])}</td></tr>`).join('')+
+    I0.uitgangen.map(a=>`<tr><td>${a.adres}</td><td>${esc(a.naam)}</td><td>${led(M[a.adres])}</td></tr>`).join('');
+  const st=K.storing(A.storing);
+  caption(I0.naam,st.id==='geen'?I0.wat:'Er is een storing. Vergelijk de LED\'s met wat er echt gebeurt.');
+  // knopstanden bijwerken
+  for(const b of document.querySelectorAll('[data-vast]'))b.setAttribute('aria-pressed',String(!!(b.dataset.vast==='hand'?S.hand:b.dataset.vast==='kraan'?S.kraan:S.knop[b.dataset.vast])));
+}
+function bediening(){
+  if(A.inst==='band')return `<button type="button" class="btn" data-puls="start">Start</button><button type="button" class="btn sec" data-puls="stop">Stop</button><button type="button" class="btn sec" id="vnieuw">Nieuw pakket</button><button type="button" class="btn sec" id="vweg">Pakket weghalen</button>`;
+  if(A.inst==='tank')return `<button type="button" class="btn sec" data-vast="automaat" aria-pressed="${!!S.knop.automaat}">Automaat aan</button><button type="button" class="btn sec" data-vast="kraan" aria-pressed="${!!S.kraan}">Kraan open</button><button type="button" class="btn sec" id="vleeg">Tank bijna leeg</button>`;
+  return `<button type="button" class="btn sec" data-vast="links" aria-pressed="${!!S.knop.links}">Knop links ingedrukt</button><button type="button" class="btn sec" data-vast="rechts" aria-pressed="${!!S.knop.rechts}">Knop rechts ingedrukt</button><button type="button" class="btn" id="vbeide">Beide tegelijk indrukken</button><button type="button" class="btn sec" id="vlos">Loslaten</button><button type="button" class="btn sec" data-vast="hand" aria-pressed="${!!S.hand}">Hand in de pers</button>`;
+}
+function renderVrij(){
+  A.markeer=null;A.stil=false;A.demo=false;
+  const opties=K.INSTALLATIES.map(x=>[x.id,x.naam]),sts=K.storingenVan(A.inst),st=K.storing(A.storing);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een installatie. Bedien hem met de knoppen hieronder. Kijk naar de LED's op de PLC en naar het programma: groen betekent dat er stroom loopt.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Bedien de installatie en kijk wat de PLC doet.</p>
+    <div class="pick"><div class="picklabel">Kies een installatie <span>(${K.INSTALLATIES.length} installaties)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige installatie">←</button>
+        <select id="vkies" aria-label="Installatie">${opties.map(([id,n])=>`<option value="${id}" ${id===A.inst?'selected':''}>${n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende installatie">→</button></div></div>
+    <h3>Bediening</h3><div class="knoprij">${bediening()}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="vspeel">${A.speelt?'Pauzeren':'▶ Afspelen'}</button><button type="button" class="btn sec" id="vreset">Opnieuw beginnen</button></div>
+    <table class="telling status"><thead><tr><th>Adres</th><th>Aansluiting</th><th>LED</th></tr></thead><tbody id="vstatus"></tbody></table>
+  </section>
+  <section class="card"><div class="kop"><h2>Storing zoeken</h2>
+      <details class="info"><summary aria-label="Hoe zoek je een storing?"><span aria-hidden="true">?</span></summary><div><p>Kies een storing en bedien de installatie. Vergelijk elke LED met wat er echt gebeurt. Klopt een ingang niet? Dan zit de fout vóór de PLC. Is een uitgang aan, maar gebeurt er niets? Dan zit de fout na de PLC.</p></div></details></div>
+    <label class="small" for="vstor">Kies een storing (${sts.length-1} bij deze installatie)</label>
+    <select id="vstor">${sts.map(x=>`<option value="${x.id}" ${x===st?'selected':''}>${esc(x.id==='geen'?x.naam:'Storing '+(sts.indexOf(x)))}</option>`).join('')}</select>
+    ${st.id!=='geen'?`<div class="fb hint"><b>Wat merk je?</b> ${esc(st.merk)}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="vzaakk" aria-expanded="${VZAAK}">${VZAAK?'Verberg de oorzaak':'Toon de oorzaak'}</button></div>
+    <div class="fb info" id="vzaak" ${VZAAK?'':'hidden'}><p><b>${esc(st.naam)}.</b> ${esc(st.uitleg)}</p><p style="margin-top:6px"><b>Wat doe je?</b> ${esc(st.doe)}</p></div>`:'<p class="small">Alles werkt. Kies een storing en zoek de oorzaak met de LED\'s.</p>'}
+  </section>`;
+  const kies=id=>{A.storing='geen';VZAAK=false;reset(id);bewaarInst();renderVrij();tekenAlles();};
+  $('#vkies').onchange=e=>kies(e.target.value);
+  const i=opties.findIndex(o=>o[0]===A.inst);$('#vvor').onclick=()=>kies(opties[(i+opties.length-1)%opties.length][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%opties.length][0]);
+  $('#vspeel').onclick=()=>zetSpelen(!A.speelt);$('#vreset').onclick=()=>{reset();tekenAlles();};
+  $('#left').querySelectorAll('[data-puls]').forEach(b=>b.onclick=()=>puls(b.dataset.puls));
+  $('#left').querySelectorAll('[data-vast]').forEach(b=>b.onclick=()=>{const k=b.dataset.vast;if(k==='hand'){S.hand=!S.hand;S.raak=false;}else if(k==='kraan')S.kraan=!S.kraan;else S.knop[k]=S.knop[k]?0:1;statusBij();});
+  if($('#vnieuw'))$('#vnieuw').onclick=()=>{if(!S.pakketten.some(x=>x<0.25))S.pakketten.push(0.08);};
+  if($('#vweg'))$('#vweg').onclick=()=>{S.pakketten=S.pakketten.filter(x=>x<0.6);};
+  if($('#vleeg'))$('#vleeg').onclick=()=>{S.niveau=0.1;S.over=false;};
+  if($('#vbeide'))$('#vbeide').onclick=()=>{S.knop.links=1;S.knop.rechts=1;statusBij();};
+  if($('#vlos'))$('#vlos').onclick=()=>{S.knop.links=0;S.knop.rechts=0;statusBij();};
+  $('#vstor').onchange=e=>{A.storing=e.target.value;VZAAK=false;reset();renderVrij();tekenAlles();};
+  if($('#vzaakk'))$('#vzaakk').onclick=()=>{VZAAK=!VZAAK;$('#vzaak').hidden=!VZAAK;$('#vzaakk').setAttribute('aria-expanded',String(VZAAK));$('#vzaakk').textContent=VZAAK?'Verberg de oorzaak':'Toon de oorzaak';};
+  statusBij();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. Wat is een PLC?',x:'band',demo:true,namen:true,p:'Een <b>PLC</b> (programmable logic controller) is een kleine computer die een machine bestuurt. Hij leest <b>ingangen</b> (knoppen en sensoren), rekent met een <b>programma</b> en zet <b>uitgangen</b> aan of uit (motoren, lampen, kleppen).'},
+  {t:'2. Ingangen en uitgangen',x:'band',demo:true,markeer:'plc',p:'Elke aansluiting heeft een <b>adres</b>. Ingangen beginnen met I, uitgangen met Q. Op de PLC zit bij elke aansluiting een <b>LED</b>. Brandt de LED, dan is het signaal 1.'},
+  {t:'3. De scan',x:'band',demo:true,ladder:true,p:'Een PLC werkt in een kringetje, de <b>scan</b>: 1. alle ingangen inlezen, 2. het programma van boven naar beneden uitrekenen, 3. de uitgangen schrijven. Dat gebeurt vele keren per seconde. Hier elke 20 ms.'},
+  {t:'4. Het contactplan',x:'band',demo:true,ladder:true,p:'Een veelgebruikte programmeertaal is het <b>contactplan</b> (ladder). Links staat de plus, rechts de min. Elke rij heet een <b>sport</b>. Links in de sport staan <b>contacten</b>, rechts een <b>spoel</b>: de uitgang. Loopt er stroom tot de spoel, dan gaat de uitgang aan.'},
+  {t:'5. Maak- en verbreekcontact',x:'band',ladder:true,storing:'stopdraad',p:'Een <b>maakcontact</b> <span class="symbool">| |</span> is dicht als de ingang 1 is. Een <b>verbreekcontact</b> <span class="symbool">|/|</span> is dicht als de ingang 0 is. De stopknop is in het echt aangesloten als verbreekcontact: in rust geeft hij 1. Breekt de draad, dan wordt het 0 en stopt de machine. Dat is <b>draadbreukveilig</b>. Hier zie je zo\'n draadbreuk: de band start niet.'},
+  {t:'6. EN en OF',x:'band',demo:true,ladder:true,p:'Contacten <b>in serie</b> (na elkaar) vormen een <b>EN</b>: ze moeten allemaal dicht zijn. Contacten <b>parallel</b> (naast elkaar) vormen een <b>OF</b>: één dicht contact is genoeg.'},
+  {t:'7. Zelfhouding',x:'band',demo:true,ladder:true,p:'Je drukt maar kort op start. Toch blijft de motor draaien. Dat komt door het contact <b>Q0.0</b> parallel aan de startknop: de uitgang houdt zichzelf vast. Dat heet <b>zelfhouding</b>. De stopknop of de fotocel verbreekt die.'},
+  {t:'8. Een niveauregeling',x:'tank',demo:true,ladder:true,p:'Bij de tank start de pomp als het water onder de lage sensor komt. Met zelfhouding blijft hij pompen tot de hoge sensor. Daartussen gebeurt niets. Zo slaat de pomp niet steeds aan en uit.'},
+  {t:'9. Timers en veiligheid',x:'pers',demo:true,ladder:true,p:'Een <b>TON</b> (inschakelvertraging) zet zijn uitgang pas aan als de ingang een tijdje 1 is. Bij de pers start T1 bij de eerste knop. De pers gaat alleen omlaag als je de tweede knop indrukt vóórdat T1 af is (0,5 s). Zo heb je twee handen nodig en zitten die niet in de pers.'},
+  {t:'10. Storing zoeken',x:'band',demo:true,ladder:true,storing:'fotocelvuil',p:'Zoek een storing met de LED\'s. <b>Ingang</b>: klopt de LED met wat er echt gebeurt? Hier brandt I0.2, maar er ligt geen pakket bij de fotocel: de fout zit vóór de PLC. <b>Uitgang</b>: brandt de LED, maar beweegt er niets? Dan zit de fout na de PLC.'},
+];
+let W=0,walkTimer=null;
+function zetWalkBeeld(){const w=WALK[W];A.storing=w.storing||'geen';reset(w.x);A.namen=!!w.namen;A.ladder=w.ladder!==false&&!!w.ladder;A.markeer=w.markeer||null;A.stil=false;A.demo=!!w.demo;tijd=0;zetSpelen(!MINDER);
+  if(w.x==='band'&&w.storing)S.pakketten=[];
+  caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <table class="telling"><thead><tr><th>Symbool</th><th>Naam</th><th>Dicht of aan als…</th></tr></thead><tbody>
+      <tr><td class="symbool">—| |—</td><td>maakcontact</td><td>de ingang 1 is</td></tr>
+      <tr><td class="symbool">—|/|—</td><td>verbreekcontact</td><td>de ingang 0 is</td></tr>
+      <tr><td class="symbool">—( )—</td><td>spoel (uitgang)</td><td>er stroom tot de spoel loopt</td></tr>
+      <tr><td class="symbool">[TON]</td><td>inschakelvertraging</td><td>de ingang de ingestelde tijd 1 is</td></tr></tbody></table>
+      <h3>Logica</h3>
+      <table class="telling"><tbody><tr><td>Contacten in serie</td><td>EN</td></tr><tr><td>Contacten parallel</td><td>OF</td></tr><tr><td>Verbreekcontact</td><td>NIET</td></tr><tr><td>Contact van de eigen uitgang parallel aan start</td><td>zelfhouding</td></tr></tbody></table>
+      <h3>Storing zoeken</h3>
+      <ol><li>Wat merk je? Wat doet de machine wel en niet?</li><li>Klopt elke ingangs-LED met de werkelijkheid? Nee: fout vóór de PLC (sensor, knop, kabel).</li><li>Is de uitgangs-LED aan, maar gebeurt er niets? Dan zit de fout na de PLC (zekering, motor, klep).</li><li>Kloppen alle LED's en toch gaat het mis? Kijk dan in het programma.</li></ol></section>`;
+  const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
+  $('#wvor').onclick=()=>ga2(W-1);$('#wvol').onclick=()=>ga2(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga2(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga2(0);const door=()=>{if(W<WALK.length-1){walkTimer=setTimeout(()=>{ga2(W+1);door();},MINDER?6000:9000);}};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- Oefenen ---------- */
+const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function beeldVoorVraag(){
+  const b=Q.beeld;A.storing=b.storing||'geen';reset(b.inst);A.namen=false;A.ladder=!!b.ladder;A.markeer=null;
+  A.demo=!b.ladder||!!b.storing;A.stil=!!b.ladder&&!b.storing;tijd=0;
+  if(b.storing&&b.inst==='tank')S.niveau=0.15;
+  if(b.storing&&b.inst==='band')S.pakketten=b.storing==='motordefect'?[0.3]:[];
+  zetSpelen(!MINDER);syncChips();
+  caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.storing?'Kijk naar de LED\'s en naar de machine.':A.stil?'Lees het programma. Na je antwoord zie je waar stroom loopt.':'Het beeld hoort bij het onderwerp.');
+}
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  A.markeer=null;A.stil=false;A.vast=false;
+  const next=K.NIVEAUS.find(l=>!PROG[l.id]?.mastered)||K.NIVEAUS.at(-1);
+  caption('Oefenen','Kies een onderdeel van het leerpad.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.NIVEAUS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${fx(l.zin)}</span><span class="ex">${fx(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. Met ${MASTER} foutloos beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
+  Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);
+  if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
+  Q.stap=Q.zicht.indexOf(true);
+  beeldVoorVraag();render();
+  $('#left .choice, #left input')?.focus();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${fx(t)}</p></div>`;
+  return `<p class="hand">${fx(t)}</p>`;
+}
+function fmt(s,v){return komma(v,s.tol===0?0:Math.abs(v)<1?4:1);}
+function stapHtml(s,i){
+  if(!Q.zicht[i]||i>Q.stap&&!Q.klaar)return '';
+  const klaar=i<Q.stap||Q.klaar,nr=Q.zicht.slice(0,i+1).filter(Boolean).length;
+  let inv;
+  if(s.soort==='keuze')inv=`<div class="choices">${s.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${k}" ${klaar?'disabled':''}>${fx(t)}</button>`).join('')}</div>`;
+  else inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${fx(s.titel)}${s.eenheid?` (in ${esc(s.eenheid)})`:''}</label>
+      <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${fmt(s,s.antwoord)}"`:''}><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${fx(s.titel)}</h3>
+    ${!klaar?hint(s.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
+}
+function renderVraag(){
+  const L=K.NIVEAUS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="voordoen">Doe alles voor</button><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${fx(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.4vw,1.8rem)">${fx(Q.groot)}</div></div>
+    ${Q.stappen.map(stapHtml).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;A.storing='geen';A.stil=false;reset();zetSpelen(!MINDER);render();};
+  $('#voordoen').onclick=voordoen;$('#voordoen').hidden=Q.klaar;
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;
+    if(k===s.goed)return stapGoed(i);
+    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.getalGoed(s,v))return stapGoed(i);
+    Q.fout=true;fb.className='fb bad';
+    const a=s.antwoord,r=v/a;
+    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
+      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+  }));
+  if(Q.klaar)toonAfsluiting();
+}
+function stapGoed(i){
+  const volgende=Q.zicht.findIndex((z,k)=>k>i&&z);
+  if(volgende>0){Q.stap=volgende;renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b> Ga door met de volgende stap.';$(`#left [data-s="${volgende}"], #in${volgende}`)?.focus();return;}
+  Q.klaar=true;afronden();
+}
+function afronden(){
+  const schoon=!Q.fout&&!Q.voorgedaan;R.res.push({ok:schoon,t:Q.kort});schoon?R.goed++:R.fout++;
+  Q.melding=Q.voorgedaan?'':adapt(schoon);
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  if(A.stil){A.stil=false;A.ladder=true;if(Q.beeld.io){IN={...Q.beeld.io};M=K.nieuwGeheugen(I0);M['Q0.0']=!!Q.beeld.vorige;K.scan(I0,M,IN,0.02);A.vast=true;}else A.demo=true;}
+  A.namen=true;
+  renderVraag();syncChips();tekenAlles();
+}
+function toonAfsluiting(){
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`<div class="fb ${Q.voorgedaan?'info':'good'}">${Q.voorgedaan?'<b>Voorgedaan.</b> Deze vraag telt niet als foutloos.':'<b>Goed!</b>'} ${fx(Q.kort)}.</div>
+    <div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button><button type="button" class="btn sec" id="legUit" aria-expanded="${Q.voorgedaan?'true':'false'}">Leg uit</button></div>
+    <div class="fb info uitleg-opg" id="opgUitleg" ${Q.voorgedaan?'':'hidden'}>${fx(Q.uitleg)}</div>${Q.melding||''}`;
+  $('#legUit').onclick=()=>{const u=$('#opgUitleg');u.hidden=!u.hidden;$('#legUit').setAttribute('aria-expanded',String(!u.hidden));};
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};
+  $('#verder').focus();
+}
+function voordoen(){Q.voorgedaan=true;Q.klaar=true;Q.stap=Q.stappen.length;Q.zicht=Q.stappen.map(()=>true);afronden();}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${fx(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;A.storing='geen';reset();render();};
+}
+
+/* ---------- start ---------- */
+zetSpelen(A.speelt);render();requestAnimationFrame(stap);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

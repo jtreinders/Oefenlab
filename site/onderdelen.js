@@ -79,7 +79,8 @@ window.VAKKEN = [
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
-    { id: "installaties", naam: "Energie en installaties", icoon: "druppel" }
+    { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
+    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -838,6 +839,15 @@ window.ONDERDELEN = [
     tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
     plaatje: "img/warmtepomplab.jpg",
     bestand: "techniek/warmtepomplab/"
+  },
+  {
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Besturen met een PLC",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
+    plaatje: "img/plclab.jpg",
+    bestand: "techniek/plclab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
