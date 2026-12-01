@@ -1,0 +1,32 @@
+import {startRekenlab} from './app.mjs';
+import {skills} from './skills.mjs';
+
+import {labRoot} from './paths.mjs';
+
+export async function mountRekenlab(el, {titel, vaardigheden}){
+ if(!(el instanceof HTMLElement) || typeof titel !== 'string' || !titel.trim() ||
+  !Array.isArray(vaardigheden) || !vaardigheden.length ||
+  vaardigheden.some(id => !Object.hasOwn(skills, id))){
+  throw new TypeError('Geef een element, een titel en geldige Rekenlab-vaardigheden op.');
+ }
+
+ const response = await fetch(new URL('index.html', labRoot));
+ if(!response.ok) throw new Error('De Rekenlab-interface kon niet worden geladen.');
+ const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+ const main = page.querySelector('main');
+ main.querySelector('h1').textContent = titel;
+ for(const link of main.querySelectorAll('a[href]')){
+  link.href = new URL(link.getAttribute('href'), labRoot);
+ }
+ for(const source of page.querySelectorAll('link[rel="stylesheet"]')){
+  const url = new URL(source.getAttribute('href'), labRoot).href;
+  if([...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href === url)) continue;
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = url;
+  document.head.append(stylesheet);
+ }
+ el.classList.add(...main.classList);
+ el.replaceChildren(...main.childNodes);
+ await startRekenlab(el, {scope:[...new Set(vaardigheden)], defaultTab:'free'});
+}

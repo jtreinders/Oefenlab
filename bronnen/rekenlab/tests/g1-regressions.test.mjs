@@ -189,3 +189,17 @@ test('G1: twintig gekozen vaardigheden blijven bereikbaar bij blijvend noodzakel
   assert.ok(indices.slice(1).every((index,i)=>index-indices[i]<=2*ids.length+2),id+' wacht te lang');
  }
 });
+
+test('een rekenonderdeel hervat binnen zijn vaste set en bewaart de gewone hulproute',()=>{
+ const practice=new Practice();
+ practice.learner.planner.routes['b.add']={
+  original:'b.add',prerequisite:'b.equivalent',correct:0,attempts:0,phase:'practice'
+ };
+ const first=practice.start({skillIds:['b.add'],scope:['b.add','rk.g.025']});
+ assert.equal(first.skillId,'b.add');
+ const resumed=new Practice(practice.snapshot().learner,practice.snapshot().session);
+ resumed.submit(first.questionId,'onjuist');
+ assert.equal(resumed.next().skillId,'b.add');
+ assert.equal(resumed.learner.planner.routes['b.add'].prerequisite,'b.equivalent');
+ assert.equal(resumed.start({skillIds:['b.add']}).skillId,'b.equivalent');
+});
