@@ -737,6 +737,51 @@
     ]
   },
   {
+    "id": "stereolab-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Stereochemie",
+    "omschrijving": "Bij het Stereolab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over chirale centra, CIP-prioriteiten, R en S, Fischerprojecties en stereo-isomeren.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/stereolab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      866
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/stereolab/index.html",
+      "toetslab/banken/stereochemie.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "quantummechanica-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Quantummechanica",
+    "omschrijving": "Bij het lab Quantummechanica kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de dubbelespleet, golfpakketten, tunneling, de put, orbitalen en quantumgetallen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/quantummechanicalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      867
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab.html",
+      "natuurkunde/quantummechanicalab/app.js",
+      "toetslab/banken/quantummechanica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "reactiemechanismen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
