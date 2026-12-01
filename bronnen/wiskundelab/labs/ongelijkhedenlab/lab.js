@@ -156,7 +156,9 @@ const WALKS=[
     {t:'Schets en lees af',p:'Een dalparabool door −2 en 3. Hij ligt <b>onder</b> de x-as tussen de nulpunten. Oplossing: <b>−2 &lt; x &lt; 3</b>.',sc:()=>startBeeld()}]},
   {n:'Bijzonder',s:[
     {t:'Altijd positief',p:'x² + 4 &gt; 0 geldt voor <b>elke x</b>, want x² is nooit negatief. x² + 4 &lt; 0 geldt voor <b>geen enkele x</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:14},f:[{f:x=>x*x+4}],band:[{}],xinterval:[{}]})},
-    {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})}]},
+    {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})},
+    {t:'x² < c exact',p:'Los op: x² &lt; 5. Los eerst x² = 5 op: x = √5 of x = −√5. De dalparabool y = x² ligt onder de lijn y = 5 <b>tussen</b> die waarden. Dus <b>−√5 &lt; x &lt; √5</b>.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{van:-Math.sqrt(5),tot:Math.sqrt(5),openL:true,openR:true}]})},
+    {t:'x² > c exact',p:'Los op: x² &gt; 5. Nu ligt de parabool <b>boven</b> de lijn: buiten de snijpunten. Dus <b>x &lt; −√5 of x &gt; √5</b>. Let op: x² &gt; −3 geldt voor elke x, en x² &lt; −3 voor geen enkele x.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{tot:-Math.sqrt(5),openR:true},{van:Math.sqrt(5),openL:true}]})}]},
 ];
 const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',

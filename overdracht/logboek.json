@@ -1083,5 +1083,288 @@
       "wiskunde/rekenlab/browser/opgaven4y/b/rk-b-011.js",
       "wiskunde/rekenlab/browser/app.js"
     ]
+  },
+  {
+    "id": "hydrauliek-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Hydrauliek: krik en hefplatform verbeterd",
+    "omschrijving": "In de krik zit de pomphendel nu vast aan de zuiger en staat de last op een plunjer. Je ziet een zuigklep en een persklep. Alle onderdelen hebben een naam met een lijntje, en de uitleg over kleppen, pompen en symbolen is uitgebreid.",
+    "vak": "techniek",
+    "lab": "techniek/hydraulieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      909
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html",
+      "techniek/hydraulieklab/kern.js"
+    ]
+  },
+  {
+    "id": "additie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over additie aan alkenen: HBr, water, broom, waterstof en BH₃. Je ziet het mechanisme als animatie: kromme pijlen, elektronenparen en bindingen die breken en vormen. Met uitleg en een leerpad over Markovnikov, syn en anti.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/additie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      908
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/index.html",
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/additie/animatie.js",
+      "hoger-onderwijs/additie/oefen.js",
+      "onderdelen.js",
+      "img/additie.jpg"
+    ]
+  },
+  {
+    "id": "stoom-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Stoom en warmte: alle onderdelen in beeld",
+    "omschrijving": "De stoommachine heeft nu een veiligheidsklep en een manometer, en alle onderdelen hebben een naam. In de Stirlingmotor blijft de hoeveelheid gas gelijk. De centrale heeft een oververhitter, transformator en koeltoren. De uitleg gaat nu ook over druk en kookpunt, de vier fasen en het dode punt.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      911
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/kern.js"
+    ]
+  },
+  {
+    "id": "plc-bedrading",
+    "publicatiedatum": null,
+    "titel": "PLC: zie de draden en de aandrijving",
+    "omschrijving": "Elke knop, sensor en uitgang heeft nu een eigen draad naar de PLC. De draad licht op als het signaal 1 is. De pers wordt aangedreven door een hydraulische cilinder. Nieuwe uitleg over aansluiten, de noodstop en het verschil tussen een merker en een uitgang.",
+    "vak": "techniek",
+    "lab": "techniek/plclab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      912
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/plclab/index.html"
+    ]
+  },
+  {
+    "id": "lassen-stroomkring",
+    "publicatiedatum": null,
+    "titel": "Lassen: zie de hele stroomkring",
+    "omschrijving": "Bij Lassen staat nu een lasapparaat met plus en min, een gasfles en de draadaanvoer. De kabels lichten op als de boog brandt. Je last twee platen aan elkaar. Nieuwe uitleg over polariteit, beschermgas, lasnaden en de stand van de toorts.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      915
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js"
+    ]
+  },
+  {
+    "id": "warmtepomp-onderdelen",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp: meer onderdelen en uitleg",
+    "omschrijving": "In het Warmtepomplab zie je nu de ventilatoren, de cv-pomp, de motor van de compressor, de filterdroger en bij de airco de vierwegklep. Nieuwe uitleg over druk en kookpunt, oververhitting, ontdooien en veilig werken met propaan.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      917
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html"
+    ]
+  },
+  {
+    "id": "overbrengingen-eind",
+    "publicatiedatum": null,
+    "titel": "Overbrengingen: van motor tot wiel",
+    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel.",
+    "vak": "techniek",
+    "lab": "techniek/transmissielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      918
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/transmissielab/index.html",
+      "techniek/transmissielab/kern.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-herleiden",
+    "publicatiedatum": null,
+    "titel": "Herleiden: breuken optellen en exact rekenen",
+    "omschrijving": "Oefen breuken met letters optellen, aftrekken en vermenigvuldigen. Op vwo-niveau reken je ook exact met wortels in rechthoekige driehoeken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/herleidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/herleidlab.html",
+      "wiskunde/pythagoraslab.html",
+      "toetslab/banken/herleiden.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-goniometrie",
+    "publicatiedatum": null,
+    "titel": "Sinus, cosinus, tangens: hulplijn tekenen",
+    "omschrijving": "Nieuw onderdeel: teken eerst een hoogtelijn en reken dan in de rechthoekige driehoek. De uitleg over toepassen, kijkhoek en de ruimte is uitgebreid.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/goniometrielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/goniometrielab.html",
+      "toetslab/banken/goniometrie.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-gelijkvormigheid",
+    "publicatiedatum": null,
+    "titel": "Gelijkvormigheid: middenparallel en zwaartelijn",
+    "omschrijving": "Op vwo-niveau reken je met de middenparallel en het zwaartepunt. De uitleg behandelt nu ook gelijkvormigheid aantonen, schaal, oppervlakte en inhoud vergroten en de ruimte.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/gelijkvormigheidslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/gelijkvormigheidslab.html",
+      "toetslab/banken/gelijkvormigheid.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-lijnen",
+    "publicatiedatum": null,
+    "titel": "Lijnen en stelsels: vrijmaken en invullen",
+    "omschrijving": "Los een stelsel op met het werkschema vrijmaken en invullen. Controleer getallenparen en teken de lijn px + qy = r met de snijpunten met de assen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/lijnenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/lijnenlab.html",
+      "toetslab/banken/lijnen.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-verbanden",
+    "publicatiedatum": null,
+    "titel": "Periodieke grafiek tekenen",
+    "omschrijving": "Bereken top en dal om een periodieke grafiek te tekenen. Omgekeerd evenredig oefen je nu ook op havo- en vwo-niveau.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/verbandenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/verbandenlab.html",
+      "toetslab/banken/verbanden.vragen.js"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-statistiek",
+    "publicatiedatum": null,
+    "titel": "Statistiek: boxplot tekenen",
+    "omschrijving": "Bepaal uit een frequentietabel de vijfgetallensamenvatting en bouw de boxplot op. Nieuwe uitleg over klassenindeling.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/statistieklab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/statistieklab.html"
+    ]
+  },
+  {
+    "id": "wiskunde-vwo3-uitleg",
+    "publicatiedatum": null,
+    "titel": "Betere uitleg bij parabolen, groei en ongelijkheden",
+    "omschrijving": "Nieuwe uitlegstappen over werken met een parameter, inklemmen, verdubbelings- en halveringstijd en ongelijkheden zoals x² < 5.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/parabolenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      916
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/parabolenlab.html",
+      "wiskunde/groeilab.html",
+      "wiskunde/ongelijkhedenlab.html"
+    ]
   }
 ]

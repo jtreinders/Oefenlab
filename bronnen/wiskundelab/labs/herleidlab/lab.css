@@ -7,3 +7,6 @@
 .h-vak.v2{fill:#e9d5ff}
 .h-vaktxt{font-size:22px;font-weight:700;fill:var(--ink)}
 .h-kop{font-size:22px;font-weight:700;fill:var(--green)}
+.h-drie{fill:none;stroke:var(--ink);stroke-width:3}
+.h-pt{font-size:24px;font-weight:700;fill:var(--ink)}
+.h-maat{font-size:24px;fill:var(--vak,#1d4fd8);font-weight:700}

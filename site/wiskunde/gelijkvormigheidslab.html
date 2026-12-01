@@ -81,6 +81,7 @@
     <p>Dit lab hoort bij gelijkvormigheid in de onderbouw (havo/vwo leerjaar 3): vergrotingsfactor, kruislings vermenigvuldigen in een verhoudingstabel, gelijke hoeken (overstaande hoeken, F-hoeken, Z-hoeken), zandloper- en snavelfiguren en lengtes berekenen door x te stellen. De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>De figuren zijn op schaal getekend met de gegeven lengtes. Antwoorden op één decimaal tellen goed. Gelijkvormigheid in een piramide staat in <i>In de ruimte</i>; <i>Bewijzen (plus)</i> laat leerlingen bij elke stap de reden kiezen. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
 <p>Boven het leerpad kiest de leerling een niveau: <b>vmbo-TL</b>, <b>havo</b> of <b>vwo</b> (standaard havo). Bij vmbo-TL ziet de leerling alleen de onderdelen die daar gangbaar zijn, met een eigen <i>Alles door elkaar</i>. <i>Bewijzen (plus)</i> staat alleen bij vwo. Met <code>?niveau=vmbo</code>, <code>?niveau=havo</code> of <code>?niveau=vwo</code> in de link zet je het niveau vast.</p>
+<p>Bij vwo staat ook <i>Middenparallel en zwaartelijn (plus)</i>: de middenparallel is half zo lang als de derde zijde, en het zwaartepunt verdeelt een zwaartelijn in 2 : 1. De uitleg behandelt ook gelijkvormigheid aantonen (hh), schaal, k² en k³ en de ruimte.</p>
   </details>
 </div>
 <script src="../terug.js" defer></script>
@@ -525,6 +526,32 @@ function vVergroten(){
     res:`${nl(oud)} ${e} × ${nl(k**dim)} = ${nl(nieuw)} ${e}`};
 }
 
+/* ---------- Middenparallel en zwaartelijn (vwo 3, 2.4 plus) ---------- */
+function middenFig(soort,lab){
+  const [A,B,C]=uitZijden(9,7,8),P={A,B,C};
+  if(soort==='mp'){P.P=mul(add(A,C),.5);P.Q=mul(add(B,C),.5);
+    return figuur(P,[['A','B',lab.AB],['A','C'],['B','C'],['P','Q',lab.PQ,'ev'],['A','P',null,'deel'],['P','C',null,'deel']],{vlakken:[['A','B','C','v1'],['P','Q','C','v2']],alt:'Driehoek ABC met middenparallel PQ'});}
+  const M=mul(add(A,B),.5),N=mul(add(B,C),.5),Z=mul(add(add(A,B),C),1/3);P.M=M;P.N=N;P.Z=Z;
+  return figuur(P,[['A','B'],['A','C'],['B','C'],['C','M',lab.CM],['A','N',null,'deel'],['C','Z',lab.CZ,'ev'],['Z','M',lab.ZM,'ev']],{vlakken:[['A','B','C','v1']],alt:'Driehoek ABC met zwaartelijnen CM en AN die elkaar snijden in Z'});
+}
+function vMidden(){
+  const soort=kies(['mp','mp','zw','zw']);
+  if(soort==='mp'){const ab=rnd(5,20),omgekeerd=Math.random()<.5,pq=ab/2;
+    return {tag:'middenparallel',ask:`In driehoek ABC is P het midden van AC en Q het midden van BC. ${omgekeerd?`PQ = ${nl(pq)}.`:`AB = ${ab}.`}`,big:`Bereken ${omgekeerd?'AB':'PQ'}.`,cap:['Middenparallel','Een middenparallel verbindt de middens van twee zijden. Hij is evenwijdig aan de derde zijde en half zo lang.'],
+      scene:fa=>middenFig('mp',{AB:omgekeerd?(fa>=2?String(ab):'?'):String(ab),PQ:omgekeerd?nl(pq):(fa>=2?nl(pq):'?')}),
+      steps:[{t:'Waarom?',tussen:true,type:'keuze',hint:'Kijk naar driehoek CPQ en driehoek CAB.',opts:hussel([{t:'driehoek CPQ ~ driehoek CAB met factor ½',ok:true},{t:'PQ is even lang als AB',f:'P en Q liggen halverwege: de kleine driehoek is een verkleining met factor ½.'},{t:'driehoek CPQ ~ driehoek CAB met factor 2',f:'De kleine driehoek is kleiner: de factor is ½.'}]),uit:'CP : CA = CQ : CB = ½, dus PQ = ½ AB.'},
+        {t:omgekeerd?'AB':'PQ',type:'getal',hint:omgekeerd?'AB is twee keer zo lang als PQ.':'PQ is de helft van AB.',velden:[{l:omgekeerd?'AB':'PQ',a:omgekeerd?ab:pq}],diag:[[omgekeerd?pq/2:ab*2,'Andersom: de middenparallel is de kortste van de twee.']],uit:omgekeerd?`AB = 2 × ${nl(pq)} = ${ab}`:`PQ = ${ab} : 2 = ${nl(pq)}`}],
+      res:omgekeerd?`AB = ${ab}`:`PQ = ${nl(pq)}`};}
+  const cm=3*rnd(2,8),cz=2*cm/3,zm=cm/3,vraag=kies(['CZ','ZM','CM']);
+  const geg=vraag==='CM'?`ZM = ${nl(zm)}`:`CM = ${cm}`,ant={CZ:cz,ZM:zm,CM:cm}[vraag];
+  return {tag:'zwaartelijn',ask:`CM en AN zijn zwaartelijnen van driehoek ABC: M is het midden van AB en N het midden van BC. Ze snijden elkaar in het zwaartepunt Z. ${geg}.`,big:`Bereken ${vraag}.`,
+    cap:['Zwaartelijn','De zwaartelijnen van een driehoek gaan door één punt: het zwaartepunt Z. Z verdeelt elke zwaartelijn in de verhouding 2 : 1.'],
+    scene:fa=>middenFig('zw',{CM:vraag==='CM'?(fa>=2?String(cm):'?'):String(cm),CZ:vraag==='CZ'&&fa>=2?nl(cz):null,ZM:vraag==='CM'?nl(zm):(vraag==='ZM'&&fa>=2?nl(zm):null)}),
+    steps:[{t:'De verhouding',tussen:true,type:'keuze',hint:'Het stuk van het hoekpunt naar Z is het langste stuk.',opts:hussel([{t:'CZ : ZM = 2 : 1',ok:true},{t:'CZ : ZM = 1 : 1',f:'Z ligt niet in het midden van CM. Het zwaartepunt ligt dichter bij de zijde.'},{t:'CZ : ZM = 1 : 2',f:'Andersom: het stuk vanaf het hoekpunt is het langst.'}]),uit:'CZ = ⅔ CM en ZM = ⅓ CM'},
+      {t:vraag,type:'getal',hint:vraag==='CM'?'CM = 3 × ZM.':vraag==='CZ'?`CZ = ⅔ × ${cm}.`:`ZM = ⅓ × ${cm}.`,velden:[{l:vraag,a:ant}],diag:[[cm/2,'Z ligt niet in het midden: de verhouding is 2 : 1.']].filter(d=>d[0]!==ant),uit:`${vraag} = ${nl(ant)}`}],
+    res:`${vraag} = ${nl(ant)}`};
+}
+
 const LEVELS=[
   {id:1,title:'Vergrotingsfactor',ex:'nieuw : oud',desc:'Bereken de factor en een ontbrekende zijde.',maak:vFactor},
   {id:2,title:'Verhoudingstabel',ex:'kruislings vermenigvuldigen',desc:'Bereken x in een verhoudingstabel.',maak:vTabel},
@@ -536,6 +563,7 @@ const LEVELS=[
   {id:6,niv:['havo', 'vwo'],title:'x stellen',ex:'AD = x, AB = x + DB',desc:'Noem een onbekende lengte x en los op.',maak:()=>vSnavel(true)},
   {id:8,niv:['havo', 'vwo'],title:'In de ruimte',ex:'snavel in een zijvlak',desc:'Bereken een lengte in een piramide met een doorsnede.',maak:vRuimte},
   {id:9,niv:['vwo'],title:'Bewijzen (plus)',ex:'stap + reden',desc:'Geef bij elke stap van een bewijs de reden.',maak:vBewijs},
+  {id:13,niv:['vwo'],title:'Middenparallel en zwaartelijn (plus)',ex:'PQ = ½ AB · CZ : ZM = 2 : 1',desc:'Reken met de middenparallel en het zwaartepunt.',maak:vMidden},
   {id:7,niv:['havo', 'vwo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),()=>vSnavel(true),vRuimte,vSchaal,vVergroten])()},
   {id:10,niv:['vmbo'],title:'Alles door elkaar',ex:'welke aanpak past?',desc:'Vergroten, verhoudingstabel, hoeken, zandloper en snavel door elkaar.',maak:()=>kies([vFactor,vTabel,vHoeken,vZandloper,()=>vSnavel(false),vSchaal,vVergroten])()},
 ];
@@ -583,6 +611,21 @@ const WALKS=[
   {n:'Snavel',s:[
     {t:'De figuur',p:'In driehoek ABC is DE ∥ BC. Bij D en B zijn het F-hoeken. Driehoek ADE en driehoek ABC zijn gelijkvormig. Let op: <b>AD hoort bij AB</b>, niet bij DB.',sc:()=>{const s=snavel(8,6,7,.5);return figuur(s,[['A','B','8'],['A','D','4'],['B','C','7'],['D','E','?'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}},
     {t:'x stellen',p:'Is AD onbekend en DB = 4, noem AD = x. Dan AB = x + 4. Met DE = 3 en BC = 7: x : (x + 4) = 3 : 7, dus 7x = 3x + 12 en <b>x = 3</b>.',sc:()=>{const s=snavel(7,6,7,3/7);return figuur(s,[['A','D','x'],['D','B','4'],['B','C','7'],['D','E','3'],['A','C',null]],{vlakken:[['A','B','C','v1'],['A','D','E','v2']]});}}]},
+  {n:'Gelijkvormig aantonen',s:[
+    {t:'Twee paar gelijke hoeken',p:'Twee driehoeken zijn gelijkvormig als <b>twee paar hoeken</b> gelijk zijn. Het derde paar is dan vanzelf gelijk, want de hoeken zijn samen 180°. Dit heet het kenmerk <b>hh</b>.',sc:()=>startBeeld()},
+    {t:'Zo schrijf je het op',p:'Zandloper: ∠ASB = ∠CSD (overstaande hoeken) en ∠BAS = ∠DCS (Z-hoeken, want AB ∥ CD). <b>Dus △SAB ~ △SCD (hh)</b>. Zet de letters in dezelfde volgorde: A hoort bij C, B bij D.',sc:()=>startBeeld()},
+    {t:'Een bewijs (plus)',p:'Bij een bewijs geef je bij <b>elke stap een reden</b>: gegeven, overstaande hoeken, F-hoeken, Z-hoeken of een gemeenschappelijke hoek. De laatste stap is de conclusie.',sc:()=>figuur(snavel(8,7,7,.5),[['A','B'],['A','C'],['B','C'],['D','E']],{vlakken:[['A','B','C','v1'],['A','D','E','v2']],alt:'Snavel met DE evenwijdig aan BC'})}]},
+  {n:'Schaal en vergroten',s:[
+    {t:'Schaal',p:'Schaal 1 : 25 000 betekent: 1 cm op de kaart is 25 000 cm in het echt. 6 cm op de kaart is 6 × 25 000 = 150 000 cm = <b>1,5 km</b>. Onthoud: 1 km = 100 000 cm.',sc:()=>tabelBeeld(['1 cm','6 cm'],['25 000 cm','x'],'Schaal 1 : 25 000','x = 150 000 cm = 1,5 km')},
+    {t:'Oppervlakte × k²',p:'Vergroot je met factor k, dan wordt een lengte k keer zo groot, maar een oppervlakte <b>k² keer</b> zo groot. Factor 3: oppervlakte × 9. Een vierkant van 2 bij 2 wordt 6 bij 6: van 4 naar 36.',sc:()=>tabelBeeld(['lengte','oppervlakte'],['× 3','× 9'],'Vergroten met factor 3','')},
+    {t:'Inhoud × k³',p:'Een inhoud wordt <b>k³ keer</b> zo groot. Factor 2: inhoud × 8. Terugrekenen: inhoud 27 keer zo groot? Dan is k = ∛27 = 3.',sc:()=>tabelBeeld(['lengte','inhoud'],['× 2','× 8'],'Vergroten met factor 2','')}]},
+  {n:'In de ruimte',s:[
+    {t:'Zoek een vlakke figuur',p:'In piramide T.ABCD is PQRS evenwijdig aan het grondvlak. In het zijvlak TAB zie je een <b>snavel</b>: PQ ∥ AB.',sc:()=>piramide(8,.5,{AB:'8',TA:'10',TP:'5',PQ:'?'})},
+    {t:'Reken in de snavel',p:'△TPQ ~ △TAB. TP = 5 hoort bij TA = 10: factor ½. Dus PQ = ½ × 8 = <b>4</b>.',sc:()=>piramide(8,.5,{AB:'8',TA:'10',TP:'5',PQ:'4'})}]},
+  {n:'Middenparallel en zwaartelijn',s:[
+    {t:'Middenparallel',p:'P is het midden van AC en Q het midden van BC. PQ heet een <b>middenparallel</b>. △CPQ ~ △CAB met factor ½. Dus PQ ∥ AB en <b>PQ = ½ AB</b>.',sc:()=>middenFig('mp',{AB:'9',PQ:'4,5'})},
+    {t:'Zwaartelijn',p:'Een <b>zwaartelijn</b> gaat van een hoekpunt naar het midden van de overstaande zijde. De drie zwaartelijnen gaan door één punt: het <b>zwaartepunt</b> Z.',sc:()=>middenFig('zw',{CM:'12',CZ:null,ZM:null})},
+    {t:'De verhouding 2 : 1',p:'Z verdeelt elke zwaartelijn in de verhouding <b>2 : 1</b>, met het lange stuk aan de kant van het hoekpunt. CM = 12 geeft CZ = 8 en ZM = 4.',sc:()=>middenFig('zw',{CM:'12',CZ:'8',ZM:'4'})}]},
 ];
 const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheid',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
   leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a> en het onderdeel <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',

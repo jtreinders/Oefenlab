@@ -52,7 +52,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld van de installatie">
-      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Hydraulische installatie"></svg></div>
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 400" role="img" aria-label="Hydraulische installatie"></svg></div>
       <div class="vbar">
         <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
@@ -93,7 +93,7 @@ const kN=x=>`${komma(x/1000,1)} kN`;
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
 const A={inst:INST.inst==='hef'?'hef':'krik',speelt:!MINDER,namen:!!INST.namen,waarden:INST.waarden!==false,markeer:null,demo:false,
-  krik:{d1:15,d2:60,F1:200,m:1000,...(INST.krik||{})},hef:{D:63,Q:20,pmax:160,F:20,...(INST.hef||{})},
+  krik:{d1:12,d2:80,F1:200,m:800,...(INST.krik||{})},hef:{D:63,Q:20,pmax:160,F:20,...(INST.hef||{})},
   pompen:false,fase:0,hoogte:0,stand:'midden',x:0.2};
 function bewaarInst(){bewaar('instellingen',{inst:A.inst,namen:A.namen,waarden:A.waarden,krik:A.krik,hef:A.hef});}
 let tijd=0;
@@ -105,28 +105,32 @@ const klepSym=(x,y,naar)=>{/* terugslagklep: bolletje tegen een zitting, doorlaa
 
 /* ================= KRIK ================= */
 function krikSvg(){
-  const o=A.krik,k=K.krik(o.d1,o.d2,o.F1,o.m),w1=o.d1*1.3,w2=o.d2*1.3,x1=150,x2=300,bodem=330;
-  const slag=Math.max(0,Math.sin(A.fase*Math.PI*2)),y1=170+slag*36,y2=200-A.hoogte;
+  const o=A.krik,k=K.krik(o.d1,o.d2,o.F1,o.m),w1=o.d1*1.3,w2=o.d2*1.3,x1=150,x2=320,bodem=330;
+  const slag=Math.max(0,Math.sin(A.fase*Math.PI*2)),y1=180+slag*24,y2=262-A.hoogte,plat=y2-122;
   let s='';
   // reservoir
   s+=`<g data-deel="reservoir"><rect x="20" y="210" width="70" height="120" rx="4" fill="#fff7ed" stroke="${ink}" stroke-width="2"/><rect x="22" y="250" width="66" height="78" fill="#fcd34d" opacity=".7"/></g>`;
-  // kanalen
-  s+=lijn([[90,320],[x1-w1/2,320]],OLIE,8)+lijn([[x1+w1/2,320],[x2-w2/2,320]],OLIE,8)+lijn([[x2,bodem],[x2,352],[55,352],[55,330]],OLIE,6);
-  s+=`<g data-deel="terugslag">${klepSym(112,320,'r')}${klepSym(212,320,'r')}</g>`;
-  s+=`<g data-deel="aftap"><rect x="150" y="344" width="16" height="16" fill="#9ca3af" stroke="${ink}"/><line x1="158" y1="344" x2="158" y2="334" stroke="${ink}" stroke-width="3"/></g>`;
-  // kleine cilinder
-  s+=`<g data-deel="klein"><rect x="${x1-w1/2-5}" y="150" width="${w1+10}" height="${bodem-150}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x1-w1/2}" y="${y1+10}" width="${w1}" height="${bodem-y1-10}" fill="#fcd34d"/><rect x="${x1-w1/2}" y="${y1}" width="${w1}" height="10" fill="#9ca3af" stroke="${ink}"/><line x1="${x1}" y1="${y1}" x2="${x1}" y2="${y1-40}" stroke="${ink}" stroke-width="4"/></g>`;
-  // hendel
-  const px=x1+40,py=120,hx=40,hy=100+slag*36;
-  s+=`<g data-deel="hendel"><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="5" fill="${ink}"/><line x1="${px}" y1="${py}" x2="${px}" y2="150" stroke="${ink}" stroke-width="4"/></g>`;
-  if(A.waarden)s+=tekst(hx,hy-12,`F₁ = ${o.F1} N`,{s:12,b:true,k:'#9a3412'});
-  // grote cilinder
-  s+=`<g data-deel="groot"><rect x="${x2-w2/2-6}" y="120" width="${w2+12}" height="${bodem-120}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x2-w2/2}" y="${y2+14}" width="${w2}" height="${bodem-y2-14}" fill="#fcd34d"/><rect x="${x2-w2/2}" y="${y2}" width="${w2}" height="14" fill="#9ca3af" stroke="${ink}"/></g>`;
-  // last
-  s+=`<rect x="${x2-50}" y="${y2-46}" width="100" height="46" rx="4" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(x2,y2-18,`${o.m} kg`,{a:'middle',s:14,b:true,k:'#fff'});
+  // kanalen: reservoir → zuigklep → kleine cilinder → persklep → grote cilinder; aftap terug naar het reservoir
+  s+=lijn([[90,320],[x1-w1/2-5,320]],OLIE,8)+lijn([[x1+w1/2+5,320],[x2-w2/2-6,320]],OLIE,8)+lijn([[x2,bodem],[x2,362],[55,362],[55,330]],OLIE,6);
+  s+=`<g data-deel="zuigklep">${klepSym(112,320,'r')}</g><g data-deel="persklep">${klepSym(232,320,'r')}</g>`;
+  s+=`<g data-deel="aftap"><rect x="236" y="354" width="16" height="16" fill="#9ca3af" stroke="${ink}"/><line x1="244" y1="370" x2="244" y2="378" stroke="${ink}" stroke-width="3"/><line x1="236" y1="378" x2="252" y2="378" stroke="${ink}" stroke-width="3"/></g>`;
+  // kleine cilinder met zuiger en zuigerstang
+  const pin=y1-40;
+  s+=`<g data-deel="klein"><rect x="${x1-w1/2-5}" y="150" width="${w1+10}" height="${bodem-150}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x1-w1/2}" y="${y1+10}" width="${w1}" height="${bodem-y1-10}" fill="#fcd34d"/><rect x="${x1-w1/2}" y="${y1}" width="${w1}" height="10" fill="#9ca3af" stroke="${ink}"/><line x1="${x1}" y1="${y1}" x2="${x1}" y2="${pin}" stroke="${ink}" stroke-width="4"/></g>`;
+  // pomphendel: draaipunt op een steun, de zuigerstang hangt scharnierend aan de hendel
+  const px=x1+60,py=118,an=Math.atan2(pin-py,x1-px),L=170,hx=px+L*Math.cos(an),hy=py+L*Math.sin(an);
+  s+=`<path d="M${px} ${py} V150 H${x1+w1/2+5}" fill="none" stroke="${ink}" stroke-width="4"/>`;
+  s+=`<g data-deel="hendel"><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="9" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="6" fill="${ink}"/><circle cx="${x1}" cy="${pin}" r="4.5" fill="#fff" stroke="${ink}" stroke-width="2"/></g>`;
+  // grote cilinder met plunjer, plateau en last
+  const wr=Math.max(14,w2*0.55);
+  s+=`<g data-deel="groot"><rect x="${x2-w2/2-6}" y="150" width="${w2+12}" height="${bodem-150}" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><rect x="${x2-w2/2}" y="${y2+14}" width="${w2}" height="${bodem-y2-14}" fill="#fcd34d"/><rect x="${x2-w2/2}" y="${y2}" width="${w2}" height="14" fill="#9ca3af" stroke="${ink}"/>`+
+    `<rect x="${x2-wr/2}" y="${plat}" width="${wr}" height="${y2-plat}" fill="#cbd5e1" stroke="${ink}" stroke-width="1.5"/><rect x="${x2-w2/2-6}" y="146" width="${(w2+12-wr)/2}" height="8" fill="${ink}"/><rect x="${x2+wr/2}" y="146" width="${(w2+12-wr)/2}" height="8" fill="${ink}"/><rect x="${x2-55}" y="${plat-8}" width="110" height="8" fill="#475569" stroke="${ink}"/></g>`;
+  s+=`<rect x="${x2-46}" y="${plat-50}" width="92" height="42" rx="4" fill="#64748b" stroke="${ink}" stroke-width="2"/>`+tekst(x2,plat-23,`${o.m} kg`,{a:'middle',s:14,b:true,k:'#fff'});
   if(A.pompen&&!MINDER&&A.speelt&&slag>0.05&&k.tillen)s+=stroom([[x1,320],[x2,320]],5,OLIE,1);
-  if(A.waarden){s+=tekst(450,40,`p = ${komma(k.p,1)} bar`,{a:'end',s:13,b:true})+tekst(450,58,`F₂ = ${komma(k.F2,0)} N`,{a:'end',s:13,b:true})+tekst(450,76,`last: ${komma(k.Flast,0)} N`,{a:'end',s:12})+tekst(450,94,`A₂ : A₁ = ${komma(k.factor,1)}`,{a:'end',s:12});
-    if(!k.tillen)s+=tekst(300,112-A.hoogte,'te zwaar: de last komt niet omhoog',{a:'middle',s:12,b:true,k:'#b3261e'});}
+  if(A.pompen&&!MINDER&&A.speelt&&slag<0.05)s+=stroom([[55,320],[x1,320]],3,OLIE,1);
+  if(A.waarden){s+=tekst(10,24,`F₁ = ${o.F1} N op de kleine zuiger`,{s:12,b:true,k:'#9a3412'})+tekst(10,42,`p = ${komma(k.p,1)} bar · A₂ : A₁ = ${komma(k.factor,1)}`,{s:12,b:true})+
+    tekst(10,60,`F₂ = ${komma(k.F2,0)} N · last ${komma(k.Flast,0)} N`,{s:12,b:true})+tekst(10,78,`per pompslag ${komma(k.s2,2)} mm omhoog`,{s:12,k:'#55647e'});
+    if(!k.tillen)s+=tekst(10,96,'Te zwaar: de last komt niet omhoog.',{s:12,b:true,k:'#b3261e'});}
   return s;
 }
 
@@ -142,7 +146,7 @@ function hefSvg(){
   // leidingen
   const P=[[110,312],[110,306],[vx-12,306],[vx-12,294]],T=[[vx+12,294],[vx+12,336],[vx+12,352]];
   const Ap=[[vx-12,250],[vx-12,228],[vx+4,228]],Ap2=[[vx+20,228],[HV.cx-52,228],[HV.cx-52,290],[HV.cx-30,290]],Bp=[[vx+12,250],[vx+12,210],[HV.cx-40,210],[HV.cx-40,172],[HV.cx-30,172]];
-  s+=lijn(P,A.stand==='midden'?RETOUR:kP)+lijn(T,RETOUR)+lijn(Bp,kB)+lijn(Ap,kA)+lijn(Ap2,kA)+`<path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${ink}" stroke-width="9"/><path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${kA}" stroke-width="6"/>`;
+  s+=lijn(P,A.stand==='midden'?RETOUR:kP)+lijn(T,RETOUR)+`<g data-deel="filter"><path d="M${vx+12} 316 l11 11 l-11 11 l-11 -11 Z" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="${vx+1}" y1="327" x2="${vx+23}" y2="327" stroke="${ink}" stroke-dasharray="3 2"/></g>`+lijn(Bp,kB)+lijn(Ap,kA)+lijn(Ap2,kA)+`<path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${ink}" stroke-width="9"/><path d="M${vx+4} 228 A8 8 0 0 1 ${vx+20} 228" fill="none" stroke="${kA}" stroke-width="6"/>`;
   s+=tekst(vx-24,246,'A',{s:11,b:true})+tekst(vx+24,246,'B',{s:11,b:true})+tekst(vx-24,306,'P',{s:11,b:true})+tekst(vx+24,306,'T',{s:11,b:true});
   // tanks
   const tank=(x,y)=>`<path d="M${x-16} ${y} V${y+12} H${x+16} V${y}" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
@@ -150,12 +154,11 @@ function hefSvg(){
   // pomp en motor
   s+=lijn([[110,360],[110,348]],'#fde68a',4);
   const a=A.speelt&&!MINDER?tijd*8:0;
-  s+=`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}<line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
+  s+=`<g data-deel="pomp"><circle cx="110" cy="330" r="18" fill="#fff" stroke="${ink}" stroke-width="2.5"/><path d="M110 314 L102 326 L118 326 Z" fill="${ink}"/></g><line x1="72" y1="330" x2="92" y2="330" stroke="${ink}" stroke-width="3"/><g data-deel="motor"><circle cx="56" cy="330" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(56,335,'M',{a:'middle',s:13,b:true})}</g><line x1="${56+10*Math.cos(a)}" y1="${330+10*Math.sin(a)}" x2="${56-10*Math.cos(a)}" y2="${330-10*Math.sin(a)}" stroke="${ink}" stroke-width="1" opacity=".0"/>`;
   // overdrukventiel
   const open=r.overdruk;
   s+=lijn([[160,306],[160,318]],kP)+lijn([[160,348],[160,360]],RETOUR);
   s+=`<g data-deel="overdruk"><rect x="146" y="318" width="28" height="30" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${open?156:152} 344 L${open?166:162} 322" stroke="${ink}" stroke-width="2"/><path d="M${open?166:162} 322 l-6 2 l3 4 Z" fill="${ink}"/><path d="M174 326 l8 3 l-8 3 l8 3 l-8 3 l8 3" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M146 333 H136 V306" fill="none" stroke="${ink}" stroke-dasharray="3 2"/></g>`;
-  if(A.waarden)s+=tekst(160,380,`${o.pmax} bar`,{a:'middle',s:11,k:'#55647e'});
   // manometer
   s+=lijn([[135,306],[135,284]],kP,3)+`<g data-deel="manometer"><circle cx="135" cy="270" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="135" y1="270" x2="${135-11*Math.cos(Math.PI*(0.1+0.8*pK))}" y2="${270-11*Math.sin(Math.PI*(0.1+0.8*pK))}" stroke="${DRUK}" stroke-width="2.5"/></g>`;
   if(A.waarden)s+=tekst(124,246,`${komma(r.p,0)} bar`,{s:12,b:true,k:r.p>0?'#b91c1c':'#55647e'});
@@ -167,7 +170,8 @@ function hefSvg(){
   s+=box(L,x=>pijl(x+10,290,x+10,254)+pijl(x+34,254,x+34,290));
   s+=box(Mx,x=>`<path d="M${x+10} 294 V284 H${x+34} V294" fill="none" stroke="${ink}" stroke-width="2"/><path d="M${x+5} 262 H${x+15} M${x+10} 250 V262 M${x+29} 262 H${x+39} M${x+34} 250 V262" stroke="${ink}" stroke-width="2"/>`);
   s+=box(R,x=>pijl(x+10,290,x+34,254)+pijl(x+34,290,x+10,254));
-  s+=`<rect x="${L-16}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${L-16}" y1="282" x2="${L}" y2="262" stroke="${ink}"/><rect x="${R+44}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${R+44}" y1="282" x2="${R+60}" y2="262" stroke="${ink}"/>`;
+  s+=`<rect x="${L-16}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${L-16}" y1="282" x2="${L}" y2="262" stroke="${ink}"/><rect x="${R+44}" y="262" width="16" height="20" fill="#fff" stroke="${ink}" stroke-width="1.5"/><line x1="${R+44}" y1="282" x2="${R+60}" y2="262" stroke="${ink}"/>`+
+    `<path d="M${L-16} 272 l-3 -6 l-3 12 l-3 -12 l-3 12 l-2 -6" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M${R+60} 272 l3 -6 l3 12 l3 -12 l3 12 l2 -6" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
   s+=`</g></g>`;
   // cilinder
   s+=`<g data-deel="cilinder"><rect x="${HV.cx-30}" y="${HV.top}" width="60" height="${HV.bot-HV.top}" fill="#e5e7eb" stroke="${ink}" stroke-width="2.5"/>`+
@@ -182,16 +186,18 @@ function hefSvg(){
     else s+=stroom([...P,...Bp],8,DRUK,0.4)+stroom([...Ap2].reverse().concat([...Ap].reverse(),T.slice(1)),8,RETOUR,0.5);}
   if(A.waarden){const v=r.beweegt?`v = ${komma(Math.abs(r.v)*100,1)} cm/s`:r.overdruk?'olie over het overdrukventiel':'staat stil';
     s+=tekst(10,24,K.STANDEN[A.stand].naam[0].toUpperCase()+K.STANDEN[A.stand].naam.slice(1),{s:14,b:true})+tekst(10,42,v,{s:12,b:true,k:r.overdruk?'#b3261e':ink})+
-      tekst(10,60,`nodig: ${komma(r.pNodig,0)} bar`,{s:12})+tekst(10,78,`pomp: ${o.Q} L/min`,{s:12});}
+      tekst(10,60,`nodig: ${komma(r.pNodig,0)} bar`,{s:12})+tekst(10,78,`pomp: ${o.Q} L/min`,{s:12})+tekst(10,96,`overdrukventiel: ${o.pmax} bar`,{s:12});}
   return s;
 }
-const NAMEN={krik:[['hendel',60,70],['klein',150,140],['groot',300,108],['reservoir',55,196],['terugslag',212,302],['aftap',158,374]],
-  hef:[['pomp',60,302],['tank',70,350],['overdruk',215,345],['manometer',135,232],['ventiel',206,192],['cilinder',400,318]]};
+const NAMEN={krik:[['hendel',20,110,'start'],['klein',96,140,'end'],['groot',440,180,'end'],['reservoir',20,196,'start'],['zuigklep',70,392,'middle'],['persklep',232,292,'middle'],['aftap',268,388,'start']],
+  hef:[['motor',10,300,'start'],['pomp',10,392,'start'],['tank',90,392,'start'],['overdruk',140,392,'start'],['manometer',135,240,'middle'],['ventiel',206,190,'middle'],['filter',250,346,'start'],['cilinder',456,330,'end']]};
 function tekenBeeld(){
   const svg=$('#beeld');svg.innerHTML=(A.inst==='krik'?krikSvg():hefSvg())+'<g id="overlay"></g>';
   let o='';
   if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
-  if(A.namen)for(const [d,x,y] of NAMEN[A.inst]){const t=K.ONDERDELEN[A.inst][d].naam,w=t.length*6.8+10;const xx=Math.min(456-w/2,Math.max(4+w/2,x));o+=`<rect x="${xx-w/2}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(xx,y+1,t,{a:'middle',s:11})}`;}
+  if(A.namen)for(const [d,x,y,an] of NAMEN[A.inst]){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),t=K.ONDERDELEN[A.inst][d].naam,w=t.length*6.8+10;
+    const x0=an==='start'?x:an==='end'?x-w:x-w/2,cx=b.x+b.width/2,cy=b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx;
+    o+=`<line x1="${ax}" y1="${y-3}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-12}" width="${w}" height="18" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x0+w/2,y+1,t,{a:'middle',s:11})}`;}
   svg.querySelector('#overlay').innerHTML=o;
   svg.setAttribute('aria-label',A.inst==='krik'?'Hydraulische krik met een kleine en een grote zuiger.':`Hefplatform. Stuurventiel: ${K.STANDEN[A.stand].naam}.`);
 }
@@ -209,7 +215,7 @@ const DEMOHEF=t=>{const f=t%14;return f<5?'uit':f<7?'midden':f<11?'in':'midden';
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
   if(!document.hidden&&A.speelt){tijd+=dt;
-    if(A.inst==='krik'){if(A.pompen){const voor=A.fase;A.fase=(A.fase+dt*0.7)%1;if(voor<0.5&&A.fase>=0.5||voor>A.fase){const k=K.krik(A.krik.d1,A.krik.d2,A.krik.F1,A.krik.m);if(k.tillen)A.hoogte=Math.min(110,A.hoogte+k.s2*0.6*4);}}}
+    if(A.inst==='krik'){if(A.pompen){const voor=A.fase;A.fase=(A.fase+dt*0.7)%1;if(voor<0.5&&A.fase>=0.5||voor>A.fase){const k=K.krik(A.krik.d1,A.krik.d2,A.krik.F1,A.krik.m);if(k.tillen)A.hoogte=Math.min(60,A.hoogte+k.s2*0.6*4);}}}
     else{if(A.demo){demoT+=dt;A.stand=DEMOHEF(demoT);}const r=K.hef(A.hef,A.stand,A.x);A.x=Math.min(1,Math.max(0,A.x+r.v*dt/(K.HEF.slag/1000)));}
     tekenAlles();}
   requestAnimationFrame(stap);
@@ -295,16 +301,17 @@ function renderVrij(){
 const WALK=[
   {t:'1. Druk',x:'krik',p:'<b>Druk</b> is kracht per oppervlakte: <span class="formule">p = F : A</span>. Duw je met 200 N op een zuiger van 1,77 cm², dan is de druk 113 N/cm². In de techniek reken je in <b>bar</b>: 1 bar = 10 N/cm² = 100 000 Pa.'},
   {t:'2. De wet van Pascal',x:'krik',pomp:true,p:'In een afgesloten vloeistof is de druk <b>overal even groot</b>. De olie geeft de druk van de kleine zuiger door aan de grote zuiger. De grote zuiger heeft een grotere oppervlakte, dus een grotere kracht: <span class="formule">F₂ = F₁ · A₂ : A₁</span>.'},
-  {t:'3. Kracht maal weg',x:'krik',pomp:true,p:'Je krijgt geen energie cadeau. De olie die de kleine zuiger wegduwt, verdeelt zich over de grote zuiger. Die gaat dus maar een klein stukje omhoog: <span class="formule">s₂ = s₁ · A₁ : A₂</span>. Kracht maal weg is aan beide kanten gelijk. De <b>terugslagkleppen</b> zorgen dat de last niet terugzakt.'},
-  {t:'4. Een hydraulisch systeem',x:'hef',namen:true,stand:'midden',p:'Een <b>pomp</b> zuigt olie uit de <b>tank</b> en pompt die rond. Het <b>stuurventiel</b> stuurt de olie naar de <b>cilinder</b>. Het <b>overdrukventiel</b> beveiligt het systeem. Op de <b>manometer</b> lees je de druk af.'},
-  {t:'5. Het stuurventiel',x:'hef',demo:true,p:'Een 4/3-ventiel heeft 4 aansluitingen (P pomp, T tank, A en B naar de cilinder) en 3 standen. <b>Heffen</b>: P naar A, de olie duwt de zuiger omhoog. <b>Zakken</b>: P naar B. <b>Middenstand</b>: A en B dicht, het platform blijft staan en de pomp draait drukloos rond naar de tank.'},
+  {t:'3. Kracht maal weg',x:'krik',pomp:true,p:'Je krijgt geen energie cadeau. De olie die de kleine zuiger wegduwt, verdeelt zich over de grote zuiger. Die gaat dus maar een klein stukje omhoog: <span class="formule">s₂ = s₁ · A₁ : A₂</span>. Kracht maal weg is aan beide kanten gelijk. Twee <b>terugslagkleppen</b> laten de olie maar één kant op: bij het omhoog halen van de hendel zuigt de <b>zuigklep</b> olie uit het reservoir, bij het omlaag duwen gaat die via de <b>persklep</b> naar de grote cilinder. De last zakt pas als je de <b>aftapkraan</b> opendraait.',namen:true},
+  {t:'4. Een hydraulisch systeem',x:'hef',namen:true,stand:'midden',p:'Een <b>pomp</b> zuigt olie uit de <b>tank</b> en pompt die rond. Het <b>stuurventiel</b> stuurt de olie naar de <b>cilinder</b>. Het <b>overdrukventiel</b> beveiligt het systeem. Op de <b>manometer</b> lees je de druk af. Een <b>retourfilter</b> houdt de olie schoon. De pomp is meestal een <b>tandwielpomp</b>: twee tandwielen nemen olie mee langs de buitenkant en persen die eruit. Hij levert per omwenteling een vast volume.'},
+  {t:'5. Het stuurventiel',x:'hef',demo:true,p:'Een 4/3-ventiel heeft 4 aansluitingen (P pomp, T tank, A en B naar de cilinder) en 3 standen. <b>Heffen</b>: P naar A, de olie duwt de zuiger omhoog. <b>Zakken</b>: P naar B. <b>Middenstand</b>: A en B dicht, het platform blijft staan en de pomp draait drukloos rond naar de tank. <b>Veren</b> aan beide kanten zetten het ventiel terug in de middenstand als de spoelen geen stroom krijgen.'},
   {t:'6. De last bepaalt de druk',x:'hef',demo:true,p:'Een pomp maakt geen druk, maar een <b>debiet</b>: liters per minuut. De druk ontstaat door de last: <span class="formule">p = F : A</span>. Zonder last is de druk bijna 0. Met een zwaardere last loopt de druk op.'},
   {t:'7. Het overdrukventiel',x:'hef',stand:'uit',F:90,p:'Is de last te zwaar, of staat de cilinder aan het eind, dan kan de olie nergens heen. De druk stijgt tot het <b>overdrukventiel</b> opengaat. Dan gaat alle olie terug naar de tank. Zo knapt er niets. De hoogste last is <span class="formule">F = p<sub>max</sub> · A</span>.'},
   {t:'8. Debiet en snelheid',x:'hef',demo:true,p:'Het debiet bepaalt hoe snel de cilinder gaat: <span class="formule">v = Q : A</span>. Bij het zakken gaat de olie naar de stangzijde. Daar is minder ruimte (de <b>ringoppervlakte</b>), dus de cilinder gaat sneller in dan uit, maar met minder kracht.'},
-  {t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte.'},
+  {t:'9. Vermogen',x:'hef',demo:true,p:'Het vermogen van de olie is druk maal debiet: <span class="formule">P = p · Q</span> (Pa × m³/s = W). Een handige vuistregel: P (kW) = p (bar) × Q (L/min) : 600. Gaat de olie over het overdrukventiel, dan wordt al dat vermogen warmte: de olie wordt heet. Daarom laat je een cilinder niet lang tegen de eindstand drukken.'},
+  {t:'10. Schema lezen',x:'hef',namen:true,stand:'midden',p:'Een hydraulisch schema tekent elk onderdeel als <b>symbool</b> (NEN-ISO 1219). Een cirkel met een dicht driehoekje is een <b>pomp</b>, een cirkel met M een <b>elektromotor</b>, een open bak een <b>tank</b>. Een vierkantje met een pijl en een veer is een <b>overdrukventiel</b>, een ruit een <b>filter</b>. Elk vakje van het stuurventiel is één stand. Volg de olie altijd van P (pomp) naar T (tank).'},
 ];
 let W=0,walkTimer=null;
-function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:15,d2:60,F1:200,m:1000};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.markeer=null;A.demo=!!w.demo;demoT=0;
+function zetWalkBeeld(){const w=WALK[W];A.inst=w.x;A.krik={d1:12,d2:80,F1:200,m:800};A.hef={D:63,Q:20,pmax:160,F:w.F||20};A.namen=!!w.namen;A.waarden=true;A.markeer=null;A.demo=!!w.demo;demoT=0;
   A.stand=w.stand||'midden';A.x=w.stand==='uit'?0.05:0.4;A.pompen=!!w.pomp;A.hoogte=0;zetSpelen(!MINDER);
   caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
 function renderUitleg(){
@@ -321,6 +328,7 @@ function renderUitleg(){
       <tr><td>Snelheid</td><td class="formule">v = Q : A</td></tr>
       <tr><td>Ringoppervlakte</td><td class="formule">A<sub>ring</sub> = A<sub>zuiger</sub> − A<sub>stang</sub></td></tr>
       <tr><td>Vermogen</td><td class="formule">P = p · Q &nbsp;(kW = bar · L/min : 600)</td></tr></tbody></table>
+      <h3>Symbolen (NEN-ISO 1219)</h3><table class="telling"><tbody><tr><td>cirkel met dicht driehoekje</td><td>pomp</td></tr><tr><td>cirkel met M</td><td>elektromotor</td></tr><tr><td>open bak</td><td>tank</td></tr><tr><td>vierkant met schuine pijl en veer</td><td>overdrukventiel</td></tr><tr><td>ruit</td><td>filter</td></tr><tr><td>cirkel met wijzer</td><td>manometer</td></tr><tr><td>rijtje vakjes met pijlen</td><td>stuurventiel: één vakje per stand</td></tr><tr><td>bolletje tegen een zitting</td><td>terugslagklep</td></tr></tbody></table>
       <h3>Het stuurventiel (4/3)</h3>
       <table class="telling"><tbody>${Object.values(K.STANDEN).map(x=>`<tr><td>${x.naam}</td><td>${x.wat}</td></tr>`).join('')}</tbody></table></section>`;
   const ga2=i=>{clearTimeout(walkTimer);W=i;zetWalkBeeld();renderUitleg();tekenAlles();};
@@ -335,7 +343,7 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
 function beeldVoorVraag(){
-  const b=Q.beeld;A.inst=b.inst;A.krik={d1:b.d1||15,d2:b.d2||60,F1:200,m:1000};A.hef={D:b.D||63,Q:b.Q||20,pmax:160,F:20};
+  const b=Q.beeld;A.inst=b.inst;A.krik={d1:b.d1||12,d2:b.d2||80,F1:200,m:800};A.hef={D:b.D||63,Q:b.Q||20,pmax:160,F:20};
   A.stand=b.stand||'midden';A.x=0.3;A.markeer=b.markeer||null;A.namen=false;A.waarden=false;A.hoogte=0;
   A.demo=!!b.wachten&&b.inst==='hef';demoT=0;A.pompen=!!b.wachten&&b.inst==='krik';
   zetSpelen(!MINDER);syncChips();legenda();
