@@ -558,6 +558,28 @@
     ]
   },
   {
+    "id": "geluid-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Geluid",
+    "omschrijving": "Bij het lab Geluid kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over frequentie, amplitude, klankkleur, trillingstijd en golflengte.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      860
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "toetslab/banken/geluid.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "conformaties-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Conformaties voor het hoger onderwijs",

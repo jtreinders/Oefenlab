@@ -1,6 +1,6 @@
 'use strict';
-// Controle van de grammaticabanken bij de Grammaticalabs (Zo leer je dit).
-// Draai: node --test bronnen/toetslab/tests/grammatica-banken.cjs
+// Controle van de vragenbanken die voor Zo leer je dit zijn gemaakt (sinds 01-12-2026).
+// Voeg een nieuwe bank toe aan BANKEN (bank-id: vak). Draai: node --test bronnen/toetslab/tests/leren-banken.cjs
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -10,7 +10,8 @@ const vm=require('node:vm');
 const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
-const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits'};
+const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
+  'geluid':'natuurkunde'};
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
 function laad(id){
@@ -44,7 +45,7 @@ function goed(q){
   }
 }
 
-test('er is minstens één grammaticabank',()=>assert(aanwezig.length>0));
+test('alle banken uit de lijst bestaan',()=>assert.deepEqual(aanwezig,Object.keys(BANKEN)));
 
 for(const id of aanwezig){
   test(id+': geldige vragen, leerdoelen en lablinks',()=>{
