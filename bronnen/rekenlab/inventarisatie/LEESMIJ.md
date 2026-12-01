@@ -1,23 +1,28 @@
 # Actuele dekking van Rekenlab
 
-Rekenlab telt **115 actieve vaardigheden** bij generator **2.20.0**.
-De ontwerpcatalogus telt **162 ontwerpdoelen** in vier domeinen. De stand verwerkt de acht 4V-doelen. Zes zijn nieuw in de registratie. Twee bestaande vaardigheden hebben extra antwoordvormen. De plaatsingsprofielen blijven voorlopig.
-De aantallen volgen uit de runtime en de matrix.
+Rekenlab telt **130 actieve vaardigheden** bij generator **2.21.0**.
+Van de **162 ontwerpdoelen** zijn er **1 af**.
 
-| Dekking per ontwerp-ID | Aantal |
+| Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
+| --- | ---: | ---: | ---: | ---: |
+| Getallen | 54 | 54 | 1 | 1 |
+| Verhoudingen | 26 | 26 | 0 | 0 |
+| Meten en meetkunde | 42 | 22 | 0 | 0 |
+| Verbanden | 40 | 21 | 0 | 0 |
+
+| Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| actief binnen broncontract | 74 |
-| gedeeltelijk actief | 21 |
-| gedeeltelijke runtimeoverlap | 20 |
-| ontbreekt | 44 |
+| wacht op uitleg | 122 |
+| af | 1 |
 | bronprototype | 3 |
+| ontbreekt | 36 |
 
-In dekking.json staat per ontwerp welke runtimevaardigheid of bronvorm beschikbaar is,
-wat een antwoord aantoont en wat nog ontbreekt. Overlap geeft geen beheersing op een
-ander ID. De catalogus en de app geven geen volledige curriculum- of referentieniveaudekking.
+Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
+haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.
+Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
+Overlap levert geen automatische beheersing op een ander ID op.
 
-Backlog.json houdt de resterende ontwerpdoelen bij.
-Zie [4V](../integratie4v/acceptatie.md) en [ontwerpselectie #707](https://github.com/jtreinders/Oefenlab/issues/707).
-Het zelfstandige bewijs voor `rk.m.001` blijft open in [#584](https://github.com/jtreinders/Oefenlab/issues/584).
+Backlog.json houdt de resterende ontwerpdoelen bij. Zie [#886](https://github.com/jtreinders/Oefenlab/issues/886),
+[#887](https://github.com/jtreinders/Oefenlab/issues/887) en [#892](https://github.com/jtreinders/Oefenlab/issues/892).
 Draai `node bronnen/rekenlab/inventarisatie/maak.mjs --check`
 voor de reproduceerbaarheidscontrole van de matrix, backlog en deze samenvatting.

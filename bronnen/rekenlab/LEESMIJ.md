@@ -1,3 +1,10 @@
+# Rekenlab 4X en 4Y · kandidaatversie 2.21.0
+
+De release integreert vijftien nieuwe vaardigheden uit vier bronpakketten.
+De kandidaat telt 130 actieve vaardigheden en 123 gereedstaande oefenroutes.
+Bij één doel is ook vakuitleg met voorbeeld aanwezig. Zie de
+[acceptatie](integratie4x/acceptatie.md) en de [actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4V · kandidaatversie 2.20.0
 
 De kandidaat telt 115 actieve vaardigheden en dekt 74 ontwerpdoelen binnen

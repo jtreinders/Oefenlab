@@ -114,8 +114,10 @@ function replay({ generate, recover }, sessions) {
 export async function verifyBaseline(fixture, checkCurrent = false) {
   const runtime = await modules(worktree);
   const historical = fixture.version !== runtime.generatorVersion;
-  const definitions = historical ? runtime.v219SkillDefinitions : runtime.skills;
-  const policies = historical ? runtime.v219CoveragePolicies : runtime.coveragePolicies;
+  const definitions = !historical ? runtime.skills : fixture.version==='2.20.0'
+    ? runtime.v220SkillDefinitions : runtime.v219SkillDefinitions;
+  const policies = !historical ? runtime.coveragePolicies : fixture.version==='2.20.0'
+    ? runtime.v220CoveragePolicies : runtime.v219CoveragePolicies;
   for (const [skillId, definition] of Object.entries(fixture.skills)) {
     assert.deepEqual(definitions[skillId], definition);
     assert.deepEqual(policies[skillId], fixture.coveragePolicies[skillId]);

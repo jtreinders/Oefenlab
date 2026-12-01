@@ -1,6 +1,6 @@
 import {signalEvidence,rememberSignals} from './evidence.mjs';
 import {calibratedVersion,generatorVersion} from './versions.mjs';
-import {skills,defaults,legacyVariants,v219Variants} from './skills.mjs';
+import {skills,defaults,legacyVariants,v219Variants,v220Variants} from './skills.mjs';
 import {reviewDefaults,reviewDue,beginReview,recordReview} from './review.mjs';
 export {beginReview};
 export function newLearner(){return {schema:1,skills:{},firstMastery:{}};}
@@ -48,7 +48,7 @@ export function record(learner,q,result,helped,now,config=defaults,issued=null){
  s.skillId=q.skillId;
  if(config.coveragePolicies[q.skillId]?.signalPolicy)s.signalTurn=(s.signalTurn??s.history.length)+1;
  s.history.push({questionId:q.questionId,tier:q.tier,variant:q.variant,correct:result.correct,helped,candidate:result.candidate,at:now,...(config.coveragePolicies[q.skillId]?.signalPolicy?{first:true,primaryEvidenceEligible:q.features.primaryEvidenceEligible===true,representations:issued.representations||[],...(config.coveragePolicies[q.skillId].signalPolicy.requireFreshIssue?{issuedAt:issued.issuedAt,reviewId:issued.reviewId??null}:{})}:{}),...(calibrated?{generatorVersion:q.generatorVersion,contentKey:q.features.contentKey,coverageKey:q.features.coverageKey,...(Array.isArray(q.features.coverageSignals)?{coverageSignals:[...q.features.coverageSignals]}:{})}:{})});rememberSignals(s,s.history.at(-1),config);s.history=s.history.slice(-100);
- const variants=calibrated?(q.generatorVersion===generatorVersion?skills[q.skillId].variants:v219Variants[q.skillId]):legacyVariants[q.skillId];s.nextVariant=(variants.indexOf(q.variant)+1)%variants.length;
+ const variants=calibrated?(q.generatorVersion===generatorVersion?skills[q.skillId].variants:q.generatorVersion==='2.20.0'?v220Variants[q.skillId]:v219Variants[q.skillId]):legacyVariants[q.skillId];s.nextVariant=(variants.indexOf(q.variant)+1)%variants.length;
  if(calibrated&&q.skillId==='a.mul')tableRecord(s,q,result,helped,config);
  s.lastPractice=now;s.streak=result.correct&&!helped&&q.tier>=s.tier?s.streak+1:0;s.errors=!result.correct?s.errors+1:0;
  const recent=s.history.slice(-4),repeats=result.candidate?recent.filter(h=>h.candidate===result.candidate).length:0;

@@ -111,3 +111,4 @@ import '../integratie4u/integration.test.mjs';
 import '../integratie4v/integration.test.mjs';
 
 import '../bouwronde4x-a/kern.test.mjs';
+import '../integratie4x/integration.test.mjs';

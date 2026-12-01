@@ -6,18 +6,18 @@ import {signalEvidence} from '../../../site/wiskunde/rekenlab/evidence.mjs';
 import {generate, generatorVersion, publicQuestion} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
-import {defaults, skills, v219Variants, coveragePolicies} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {defaults, skills, v220SkillDefinitions, v219Variants, coveragePolicies} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {validateResult} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {answerFor, verifyBaseline} from '../historie/baseline.mjs';
 import {round4vIds, round4vVariants, round4vPolicies} from './runtime.mjs';
 import {oplossingen} from './orakel.mjs';
 
 test('4V voegt zes vaardigheden toe en breidt twee bestaande vormen uit', () => {
-  assert.equal(generatorVersion, '2.20.0');
+  assert.equal(generatorVersion, '2.21.0');
   assert.equal(Object.keys(v219Variants).length, 109);
-  assert.equal(Object.keys(skills).length, 115);
+  assert.equal(Object.keys(v220SkillDefinitions).length, 115);
   assert.deepEqual(round4vIds.filter(id => Object.hasOwn(v219Variants, id)).sort(), ['rk.g.010', 'rk.g.014']);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v219Variants, id)).sort(),
+  assert.deepEqual(Object.keys(v220SkillDefinitions).filter(id => !Object.hasOwn(v219Variants, id)).sort(),
     round4vIds.filter(id => !Object.hasOwn(v219Variants, id)).sort());
   assert.ok(!Object.hasOwn(skills, 'rk.m.001'));
   for (const id of round4vIds) {
@@ -124,7 +124,7 @@ for (const id of ['rk.g.010', 'rk.g.014']) {
     assert.equal(restored.warning, null);
     const upgraded = restored.practice;
     upgraded.start({skillIds: [id], seed: now, now});
-    assert.equal(upgraded.session.generatorVersion, '2.20.0');
+    assert.equal(upgraded.session.generatorVersion, generatorVersion);
     const staat = upgraded.learner.skills[id];
     const oudeBewijs = signalEvidence(staat, defaults, now);
     for (const signaal of Object.keys(round4vPolicies[id].signalPolicy.signals)) {
