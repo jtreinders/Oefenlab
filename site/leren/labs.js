@@ -121,6 +121,9 @@ window.LEREN_LABS = [
   { id: 'druk', titel: 'Druk', vak: 'natuurkunde', bestand: '../natuurkunde/druk.html',
     banken: [{ bank: 'krachten', ld: ['druk'] }] },
 
+  { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
@@ -196,4 +199,13 @@ window.LEREN_LABS = [
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
+
+  { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
+    banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },
+
+  { id: 'frans-grammatica', titel: 'Grammatica: alles (Frans)', vak: 'frans', bestand: '../frans/grammatica/index.html', oefen: 'tab',
+    banken: [{ bank: 'frans-grammatica', ld: ['etre', 'avoir', 'werkwoorden-er', 'aller-faire', 'futur-proche', 'passe-compose-avoir', 'passe-compose-etre', 'wederkerend', 'lidwoorden', 'bijvoeglijk-naamwoord', 'bezittelijk', 'meervoud', 'delend-lidwoord', 'a-de-lidwoord', 'ontkenning', 'vragen'] }] },
+
+  { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
+    banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] }] },
 ];

@@ -465,6 +465,164 @@
     ]
   },
   {
+    "id": "engels-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Engels",
+    "omschrijving": "Alle onderdelen van de Engelse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Engels: grammatica.",
+    "vak": "engels",
+    "lab": "engels/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/engels-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/engels-grammatica.jpg"
+    ]
+  },
+  {
+    "id": "frans-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Frans",
+    "omschrijving": "Alle onderdelen van de Franse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Frans: grammatica.",
+    "vak": "frans",
+    "lab": "frans/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "frans/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/frans-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/frans-grammatica.jpg"
+    ]
+  },
+  {
+    "id": "duits-grammatica-alles",
+    "publicatiedatum": null,
+    "titel": "Grammatica: alles bij Duits",
+    "omschrijving": "Alle onderdelen van de Duitse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Duits: grammatica.",
+    "vak": "duits",
+    "lab": "duits/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      857
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "duits/grammatica/index.html",
+      "gedeeld/taallab.js",
+      "toetslab/banken/duits-grammatica.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js",
+      "img/duits-grammatica.jpg"
+    ]
+  },
+  {
+    "id": "elektromotorlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Elektromotoren",
+    "omschrijving": "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
+    "vak": "techniek",
+    "lab": "techniek/elektromotorlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      856
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/index.html",
+      "techniek/elektromotorlab/app.js",
+      "techniek/elektromotorlab/model.js"
+    ]
+  },
+  {
+    "id": "geluid-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Geluid",
+    "omschrijving": "Bij het lab Geluid kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over frequentie, amplitude, klankkleur, trillingstijd en golflengte.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      860
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "toetslab/banken/geluid.vragen.js",
+      "toetslab/toetslab.html",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "stoom-en-warmte",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Stoom en warmte",
+    "omschrijving": "Bij Techniek kun je nu een stoommachine, een Stirlingmotor en een centrale met stoomturbine in werking zien. Je ziet hoe warmte arbeid wordt en oefent met de energiebalans, het rendement, kelvin en Carnot, en arbeid in het pV-diagram.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      850
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html",
+      "techniek/stoomlab/kern.js",
+      "onderdelen.js",
+      "img/stoomlab.jpg"
+    ]
+  },
+  {
+    "id": "conformaties-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Conformaties voor het hoger onderwijs",
+    "omschrijving": "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om en ontdek waarom een groep liever equatoriaal staat. Met uitleg en een leerpad.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/conformaties/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      853
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/conformaties/index.html",
+      "hoger-onderwijs/conformaties/kern.js",
+      "hoger-onderwijs/conformaties/oefen.js"
+    ]
+  },
+  {
     "id": "reactiemechanismen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",

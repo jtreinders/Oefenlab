@@ -102,17 +102,20 @@ window.VAKKEN = [
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
+    { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
@@ -492,6 +495,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/magnetismelab/"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektromotoren",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    plaatje: "img/elektromotorlab.jpg",
+    bestand: "techniek/elektromotorlab/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
@@ -791,6 +803,24 @@ window.ONDERDELEN = [
     bestand: "techniek/motorenlab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Elektromotoren",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
+    plaatje: "img/elektromotorlab.jpg",
+    bestand: "techniek/elektromotorlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Stoom en warmte",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
+    plaatje: "img/stoomlab.jpg",
+    bestand: "techniek/stoomlab/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Stereochemie",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
@@ -798,6 +828,15 @@ window.ONDERDELEN = [
     tekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
     bestand: "hoger-onderwijs/stereolab/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Conformaties",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om: axiaal, equatoriaal en 1,3-diaxiale spanning. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/conformaties.jpg",
+    bestand: "hoger-onderwijs/conformaties/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
@@ -1005,6 +1044,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Engelse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/engels-grammatica.jpg",
+    bestand: "engels/grammatica/index.html"
+  },
+
+  {
     vak: "engels", onderwerp: "werkwoorden",
     titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
@@ -1149,6 +1196,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "frans", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Franse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/frans-grammatica.jpg",
+    bestand: "frans/grammatica/index.html"
+  },
+
+  {
     vak: "frans", onderwerp: "woordsoorten",
     titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
@@ -1274,6 +1329,14 @@ window.ONDERDELEN = [
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "grammatica",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van de Duitse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/duits-grammatica.jpg",
+    bestand: "duits/grammatica/index.html"
   },
 
   {

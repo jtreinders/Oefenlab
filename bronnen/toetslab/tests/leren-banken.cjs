@@ -1,6 +1,6 @@
 'use strict';
-// Controle van de grammaticabanken bij de Grammaticalabs (Zo leer je dit).
-// Draai: node --test bronnen/toetslab/tests/grammatica-banken.cjs
+// Controle van de vragenbanken die voor Zo leer je dit zijn gemaakt (sinds 01-12-2026).
+// Voeg een nieuwe bank toe aan BANKEN (bank-id: vak). Draai: node --test bronnen/toetslab/tests/leren-banken.cjs
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -10,7 +10,8 @@ const vm=require('node:vm');
 const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
-const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits'};
+const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
+  'geluid':'natuurkunde'};
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
 function laad(id){
@@ -44,14 +45,14 @@ function goed(q){
   }
 }
 
-test('er is minstens één grammaticabank',()=>assert(aanwezig.length>0));
+test('alle banken uit de lijst bestaan',()=>assert.deepEqual(aanwezig,Object.keys(BANKEN)));
 
 for(const id of aanwezig){
   test(id+': geldige vragen, leerdoelen en lablinks',()=>{
     const {bank,run}=laad(id);
     assert.ok(bank,'bank geladen');
     assert.equal(bank.vak,BANKEN[id]);
-    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')).toLowerCase();
+    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')+(q.opts?JSON.stringify(q.opts):'')).toLowerCase();
     const anderen=run(`TOETSLAB.banken.filter(b=>b.id!=="${id}")`).flatMap(b=>b.vragen).map(sleutel);
     const ids=new Set(),gebruikt=new Set(),zelf=new Set();
     for(const q of bank.vragen){
@@ -81,6 +82,9 @@ for(const id of aanwezig){
     for(const q of bank.vragen){
       assert.equal(score(q,goed(q)).pt,q.p||1,q.id);
       assert.equal(score(q,null).pt,0,q.id);
+      // Accenten en umlauts tellen mee: zonder accent is het antwoord fout.
+      const kaal=q.type==='woord'?q.a[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'):null;
+      if(kaal&&kaal!==q.a[0]&&!q.a.includes(kaal))assert.equal(score(q,kaal).pt,0,q.id+' zonder accent');
     }
   });
 

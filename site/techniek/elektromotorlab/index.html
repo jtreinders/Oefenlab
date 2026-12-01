@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektromotoren</title>
+<meta name="description" content="Kijk hoe een gelijkstroommotor, een borstelloze motor en een draaistroommotor werken. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:min(66vh,560px);background:#fff}
+.stage svg text{font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.schuif{display:grid;gap:2px;margin:10px 0}
+.schuif label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.schuif .waarde{font-variant-numeric:tabular-nums;color:var(--vak)}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.meters{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:6px}
+.meters th{text-align:left;font-weight:400;color:var(--muted);padding:5px 8px 5px 0;width:48%}
+.meters td{padding:5px 0;font-weight:700}
+.meters tr+tr{border-top:1px solid var(--line)}
+.storing{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}
+.storing select{width:100%}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
+.formules b{display:block;font-size:1.15rem}
+.eenheid{font-weight:700;color:var(--muted);align-self:center}
+body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
+@media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:250px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Elektromotoren <small>gelijkstroom, borstelloos en draaistroom</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De motor in beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 540" role="img" aria-label="Elektromotor van voren gezien"></svg></div>
+      <div class="vbar">
+        <span class="seg" id="motorkeuze" role="group" aria-label="Soort motor"><button type="button" data-m="dc" aria-pressed="true">Gelijkstroom</button><button type="button" data-m="bl" aria-pressed="false">Borstelloos</button><button type="button" data-m="ds" aria-pressed="false">Draaistroom</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipVeld" aria-pressed="true">Veldlijnen</button>
+        <button type="button" class="chipbtn" id="chipKracht" aria-pressed="true">Krachten</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doelgroep.</b> Techniek (mbo-niveau) en als verdieping bij natuurkunde. Eén niveau, zonder niveauknop. De basis (veldlijnen, elektromagneet, dynamo, transformator) staat in het lab <a href="../../natuurkunde/magnetismelab/">Magnetisme</a>; de transformator komt in een eigen lab.</p>
+    <p><b>Rechterhandregel.</b> Strek je rechterhand: vingers langs het magneetveld B (van N naar S), duim langs de stroom I; de kracht F komt loodrecht uit de handpalm (F = I × B). ⊙ is stroom naar je toe, ⊗ van je af.</p>
+    <p><b>Gelijkstroommotor.</b> Eén spoel in een homogeen veld, van voren gezien, met een commutator van twee halve ringen. Het model rekent met echte waarden van een kleine 6 V-motor (wikkeling 2 Ω, motorconstante 0,015 V s/rad) en met de tegenspanning (de motor werkt ook als dynamo): I = (U − E<sub>tegen</sub>) / R. Daardoor daalt de stroom als de motor op toeren komt, en stijgt hij bij belasting. Het beeld draait 40 keer vertraagd; het toerental in de tabel is het echte. De temperatuur loopt versneld op.</p>
+    <p><b>Stroom.</b> Voor de tegenspanning rekent het model met het gemiddelde van een anker met veel spoelen; het beeld toont één spoel. De temperatuur volgt de gemiddelde stroom van de laatste seconden.</p>
+    <p><b>Borstelloze motor.</b> Vereenvoudigd: zes statorpolen, telkens één spoelpaar aan, 60° tot 120° vóór de rotor uit. Echte regelaars zetten vaak twee fasen tegelijk aan.</p>
+    <p><b>Draaistroommotor.</b> Asynchrone motor met kooianker, één poolpaar, 50 Hz (draaiveld 3000 omw/min). Koppelkromme volgens Kloss (kipkoppel 2,5 × nominaal, kipslip 0,3), genormaliseerde stroom. Bij een lijnonderbreking ontstaat een wisselveld: geen aanloopkoppel; een draaiende motor loopt door met hogere stroom (in het lab: √3 × in de twee overgebleven lijnen). Klemmenbord U1 V1 W1 boven, W2 U2 V2 onder.</p>
+    <p><b>Vergelijking met de verbrandingsmotor.</b> Volgens de Amerikaanse overheid (fueleconomy.gov, <i>All-Electric Vehicles</i> en <i>Where the Energy Goes</i>) zet een elektrische auto meer dan 77% van de energie van het net om in aandrijving van de wielen, een benzineauto ongeveer 12 tot 30% van de energie in de brandstof. Zie ook het lab <a href="../motorenlab/">Verbrandingsmotoren</a>.</p>
+    <p><b>Oefenen.</b> Zeven onderdelen, rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Bij <i>Zelfstandig</i> vallen tussenstappen weg. Links: <code>#oefen</code>, <code>#vrij</code>, <code>#uitleg</code>, en <code>?motor=dc|bl|ds</code> kiest de motor. Voortgang staat alleen in deze browser (<code>elektromotorlab-…</code>). Eigen opgaven.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
