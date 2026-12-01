@@ -346,7 +346,9 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      837
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
