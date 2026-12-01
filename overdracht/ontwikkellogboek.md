@@ -1,6 +1,6 @@
 # Ontwikkellogboek van Oefenlab
 
-De homepage toont maximaal vijf wijzigingen na de vakken en tools. Bij actief zoeken of filteren krijgt het oefenmateriaal voorrang. Het volledige logboek op `site/wat-is-er-nieuw/index.html` groepeert op dag, toont nieuwe dagen bovenaan en opent steeds twaalf berichten. Vak en wijzigingstype werken samen. Met **Wis filters** is het hele overzicht weer beschikbaar.
+De bovenbalk van de homepage heeft een knop **Wat is nieuw** (besluit JT 1 december 2026); in het menu op de telefoon staat dezelfde link. Het blok met wijzigingen onderaan de homepage is vervallen. Het volledige logboek op `site/wat-is-er-nieuw/index.html` groepeert op dag, toont nieuwe dagen bovenaan en opent steeds twaalf berichten. Vak en wijzigingstype werken samen. Met **Wis filters** is het hele overzicht weer beschikbaar.
 
 ## Berichten schrijven
 

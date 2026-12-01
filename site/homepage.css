@@ -53,6 +53,8 @@ a { color: inherit; text-underline-offset: .2em; }
 .home-nav, .search-shortcut { display: flex; align-items: center; gap: clamp(8px, 2vw, 30px); }
 .home-nav a, .search-shortcut, .home-menu summary, .home-menu a { display: flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
 .home-nav a:hover, .search-shortcut:hover, .home-menu a:hover { text-decoration: underline; }
+.home-nav a.nav-nieuw { padding: 0 16px; border: 2px solid currentColor; border-radius: 999px; }
+.home-nav a.nav-nieuw:hover { text-decoration: none; background: rgba(0,0,0,.05); }
 .search-shortcut { gap: 8px; min-width: 44px; justify-content: center; }
 .home-menu { position: relative; display: none; }
 .home-menu summary { justify-content: center; min-width: 44px; cursor: pointer; list-style: none; }
