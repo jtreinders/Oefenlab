@@ -157,6 +157,13 @@ function kringloopSvg(){
   o+=`<g data-deel="warm"><rect x="20" y="6" width="420" height="52" rx="10" fill="#fdeee6" stroke="#c2410c" stroke-width="1.5"/></g>`+tekst(34,28,`Warme kant: ${t.warm.naam}`,{s:13,b:true,k:'#9a3412'})+tekst(34,46,`${w} °C`,{s:13,k:'#9a3412'});
   o+=`<g data-deel="koud"><rect x="20" y="320" width="420" height="52" rx="10" fill="#e6f1fb" stroke="#2b6ca3" stroke-width="1.5"/></g>`+tekst(34,342,`Koude kant: ${t.koud.naam}`,{s:13,b:true,k:'#1e4e8c'})+tekst(34,360,`${k} °C`,{s:13,k:'#1e4e8c'});
   o+=warmNuttig?badge(380,28):badge(380,342);
+  // wat er aan beide kanten gebeurt: ventilator voor lucht, cv-pomp voor water
+  const draai=tijd*8*(beweeg()?1:0);
+  const fan=(d,x,y)=>`<g data-deel="${d}"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>{const b=draai+i*2.094;return `<path d="M${x} ${y} Q${x+12*Math.cos(b-0.5)} ${y+12*Math.sin(b-0.5)} ${x+13*Math.cos(b)} ${y+13*Math.sin(b)}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>`;}).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${ink}"/></g>`;
+  const cvpomp=(x,y)=>`<g data-deel="cvpomp"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-6} ${y+7} L${x} ${y-8} L${x+6} ${y+7} Z" fill="${ink}"/></g>`;
+  const lucht=n=>/lucht|kamer/.test(n);
+  if(lucht(t.warm.naam))o+=fan('ventilatorW',250,32);else if(t.id==='warmtepomp')o+=cvpomp(250,32);
+  if(lucht(t.koud.naam))o+=fan('ventilatorK',250,346);
   // leidingen
   const pad=pt=>'M'+pt.map(p=>p.join(' ')).join(' L');
   for(const s of STUK)if(!['verdamper','condensor'].includes(s.d))o+=`<path d="${pad(s.pt)}" fill="none" stroke="${ink}" stroke-width="11" stroke-linejoin="round"/><path d="${pad(s.pt)}" fill="none" stroke="#f3f5f8" stroke-width="7" stroke-linejoin="round"/>`;
@@ -167,7 +174,12 @@ function kringloopSvg(){
   const a=tijd*4*A.snelheid*(beweeg()?1:0);
   o+=`<g data-deel="compressor"><rect x="372" y="160" width="56" height="60" rx="12" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/><circle cx="400" cy="190" r="18" fill="#c9ced6" stroke="${ink}" stroke-width="2"/>`;
   for(let i=0;i<3;i++){const b=a+i*2.094;o+=`<line x1="400" y1="190" x2="${400+15*Math.cos(b)}" y2="${190+15*Math.sin(b)}" stroke="${ink}" stroke-width="3"/>`;}
-  o+=`</g><path d="M446 168 l-9 14 h7 l-5 13 l13 -17 h-7 l5 -10 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(441,214,'W',{a:'middle',s:12,b:true});
+  o+=`</g><g data-deel="motor"><circle cx="442" cy="190" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(442,195,'M',{a:'middle',s:12,b:true})}</g><line x1="428" y1="190" x2="430" y2="190" stroke="${ink}" stroke-width="3"/>`+
+    `<path d="M448 150 l-7 11 h6 l-4 10 l11 -14 h-6 l4 -7 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(436,160,'W',{a:'end',s:12,b:true});
+  // filterdroger in de vloeistofleiding
+  o+=`<g data-deel="filterdroger"><rect x="51" y="122" width="18" height="30" rx="5" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><line x1="51" y1="137" x2="69" y2="137" stroke="${ink}" stroke-dasharray="2 2"/></g>`;
+  // vierwegklep (airco): draait de kringloop om om te verwarmen
+  if(t.id==='airco')o+=`<g data-deel="vierwegklep"><rect x="386" y="112" width="28" height="30" rx="4" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M392 120 h16 M392 134 h16 M396 120 v14 M404 120 v14" stroke="${ink}" stroke-width="1.5"/></g>`;
   // expansieventiel
   o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
   // warmtestromen
@@ -187,6 +199,10 @@ function tekenBeeld(){
   if(A.namen&&!A.verberg){
     const lab=(n,x,y,anchor)=>{const nm=K.ONDERDELEN[n].naam,w=nm.length*7.4+10,rx=anchor==='end'?x-w:x;return `<rect x="${rx}" y="${y-13}" width="${w}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(rx+5,y+2,nm,{s:13})}`;};
     o+=lab('condensor',240,96,'start')+lab('verdamper',240,286,'start')+lab('compressor',366,196,'end')+lab('expansieventiel',74,222,'start');
+    const extra=(d,x,y,nm,tx,ty)=>bb(d)?`<line x1="${x}" y1="${y-3}" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.2"/><rect x="${x}" y="${y-13}" width="${nm.length*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(x+5,y+2,nm,{s:13})}`:'';
+    o+=extra('filterdroger',76,166,'filterdroger',62,146)+extra('motor',386,250,'motor',442,202);
+    if(bb('vierwegklep'))o+=`<line x1="391" y1="155" x2="398" y2="142" stroke="${ink}" stroke-width="1.2"/><rect x="300" y="147" width="${11*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(305,162,'vierwegklep',{s:13})}`;
+    for(const [d,y] of [['ventilatorW',36],['ventilatorK',350],['cvpomp',36]])if(bb(d))o+=`<rect x="270" y="${y-13}" width="${(d==='cvpomp'?7:10)*7.4+10}" height="20" rx="4" fill="#fff" stroke="${ink}"/>${tekst(275,y+2,d==='cvpomp'?'cv-pomp':'ventilator',{s:13})}`;
   }
   svg.querySelector('#overlay').innerHTML=o;
   svg.setAttribute('aria-label',`Kringloop van een ${T().kort}. Verdamper ${K.tVerdamper(tK())} graden, condensor ${K.tCondensor(tW())} graden.`);
@@ -312,10 +328,14 @@ const WALK=[
   {t:'4. De compressor',x:'warmtepomp',markeer:'compressor',p:'De compressor <b>perst de damp samen</b>. Daardoor stijgen de druk en de temperatuur. De damp wordt heter dan het water van de verwarming. Hiervoor is <b>elektrische energie</b> nodig: W.'},
   {t:'5. De condensor',x:'warmtepomp',markeer:'condensor',p:'In de condensor geeft de hete damp warmte af aan het water van de verwarming. De damp <b>condenseert</b> tot vloeistof. Bij condenseren komt dezelfde warmte vrij als bij verdampen nodig was.'},
   {t:'6. Het expansieventiel',x:'warmtepomp',markeer:'expansieventiel',p:'De warme vloeistof gaat door een nauwe opening: het <b>expansieventiel</b>. De druk valt weg. Een deel verdampt meteen en het koudemiddel wordt heel koud. Nu kan het in de verdamper weer warmte opnemen.'},
-  {t:'7. De energiebalans',x:'warmtepomp',energie:true,p:'Alle energie die erin gaat, komt er aan de warme kant weer uit: <span class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></span>. Het huis krijgt dus méér warmte dan er stroom in gaat. De rest komt uit de buitenlucht.'},
-  {t:'8. De COP',x:'warmtepomp',energie:true,p:'De <b>COP</b> (coefficient of performance) zegt hoeveel nuttige warmte je krijgt per joule elektrische energie. Bij verwarmen: <span class="formule">COP = Q<sub>warm</sub> : W</span>. Een COP van 4 betekent: 1 kJ stroom geeft 4 kJ warmte. Een elektrische kachel heeft COP 1.'},
-  {t:'9. Hoe kleiner het verschil, hoe beter',x:'warmtepomp',cop:true,p:'Hoe groter het temperatuurverschil tussen de koude en de warme kant, hoe harder de compressor moet werken. De hoogst haalbare COP is <span class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</span>, in kelvin. Daarom werkt een warmtepomp het best met lauw water (vloerverwarming) en minder goed als het hard vriest.'},
-  {t:'10. Koelkast en airco',x:'koelkast',energie:true,namen:true,p:'Een <b>koelkast</b> is dezelfde kringloop. De verdamper zit binnen in de koelkast, de condensor achterop. Nu is de warmte uit de <b>koude</b> kant nuttig: <span class="formule">COP = Q<sub>koud</sub> : W</span>. Een <b>airco</b> werkt net zo: de verdamper zit binnen en de condensor buiten. Draai je de stroming om, dan verwarmt de airco.'},
+  {t:'7. Druk bepaalt het kookpunt',x:'warmtepomp',namen:true,p:'Hoe hoger de druk, hoe hoger het <b>kookpunt</b>. Propaan kookt bij 1 bar al bij −42 °C. In de verdamper is de druk laag: het koudemiddel kookt daar onder de temperatuur van de buitenlucht. In de condensor is de druk hoog: daar condenseert het pas boven de temperatuur van het verwarmingswater. Kijk naar de temperaturen en drukken in het beeld.'},
+  {t:'8. Oververhitting en onderkoeling',x:'warmtepomp',namen:true,p:'Uit de verdamper komt de damp een paar graden warmer dan zijn kookpunt: <b>oververhitting</b>. Zo komen er geen druppels in de compressor; die kan geen vloeistof samenpersen. Uit de condensor komt de vloeistof een paar graden kouder dan het kookpunt: <b>onderkoeling</b>. Zo komt er geen damp in het expansieventiel. De <b>filterdroger</b> houdt vocht en vuil uit de kringloop.'},
+  {t:'9. De energiebalans',x:'warmtepomp',energie:true,p:'Alle energie die erin gaat, komt er aan de warme kant weer uit: <span class="formule">Q<sub>warm</sub> = W + Q<sub>koud</sub></span>. Het huis krijgt dus méér warmte dan er stroom in gaat. De rest komt uit de buitenlucht.'},
+  {t:'10. De COP',x:'warmtepomp',energie:true,p:'De <b>COP</b> (coefficient of performance) zegt hoeveel nuttige warmte je krijgt per joule elektrische energie. Bij verwarmen: <span class="formule">COP = Q<sub>warm</sub> : W</span>. Een COP van 4 betekent: 1 kJ stroom geeft 4 kJ warmte. Een elektrische kachel heeft COP 1.'},
+  {t:'11. Hoe kleiner het verschil, hoe beter',x:'warmtepomp',cop:true,p:'Hoe groter het temperatuurverschil tussen de koude en de warme kant, hoe harder de compressor moet werken. De hoogst haalbare COP is <span class="formule">T<sub>w</sub> : (T<sub>w</sub> − T<sub>k</sub>)</span>, in kelvin. Daarom werkt een warmtepomp het best met lauw water (vloerverwarming) en minder goed als het hard vriest.'},
+  {t:'12. Koelkast en airco',x:'koelkast',energie:true,namen:true,p:'Een <b>koelkast</b> is dezelfde kringloop. De verdamper zit binnen in de koelkast, de condensor achterop. Nu is de warmte uit de <b>koude</b> kant nuttig: <span class="formule">COP = Q<sub>koud</sub> : W</span>. Een <b>airco</b> werkt net zo: de verdamper zit binnen en de condensor buiten. Draai je de stroming om, dan verwarmt de airco.'},
+  {t:'13. Omdraaien en ontdooien',x:'airco',namen:true,p:'Een airco heeft een <b>vierwegklep</b>. Die stuurt de hete damp de andere kant op. Dan wordt de binnenunit de condensor en verwarmt de airco de kamer. Een warmtepomp met buitenlucht doet dat ook om te <b>ontdooien</b>: bij een paar graden boven nul bevriest het vocht op de verdamper. Even omdraaien smelt het ijs weg.'},
+  {t:'14. Veilig werken',x:'warmtepomp',p:'Propaan is een goed koudemiddel, maar het is <b>brandbaar</b>. Daarom zit er maar een kleine hoeveelheid in, staat het deel met propaan vaak buiten, en mag alleen een erkende monteur de kringloop openen. Oudere koudemiddelen zijn niet brandbaar, maar wel sterke broeikasgassen als ze weglekken.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.toestel=w.x;A.temp={};A.namen=!!w.namen;A.energie=!!w.energie;A.cop=!!w.cop;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
