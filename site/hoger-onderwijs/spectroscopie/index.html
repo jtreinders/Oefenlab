@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectroscopie</title>
+<meta name="description" content="¹H-NMR en IR: voorspel uit de structuur hoeveel signalen, welke integratie, splitsing en ligging, en welke IR-banden. Daarna andersom: welk molecuul past bij het spectrum? Voor het eerste jaar hbo/wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.stage>canvas{cursor:grab}
+.stage>canvas:active{cursor:grabbing}
+.stage .uitklapper{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Kalam,cursive;font-size:1.4rem;color:var(--muted);display:none}
+.spec svg{width:100%;height:auto;display:block}
+.spec .piek{cursor:pointer}
+.spec .piek:focus{outline:3px solid var(--vak);outline-offset:2px}
+.sig{border-collapse:collapse;width:100%}
+.sig td,.sig th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sig tr[data-i]{cursor:pointer}
+.sig tr[data-i]:focus{outline:3px solid var(--vak);outline-offset:-3px}
+.sig tr.aan{background:var(--vak-soft)}
+.let{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700}
+.naslag table{border-collapse:collapse}
+.tabelvak{overflow-x:auto;max-width:100%}
+.naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prompt .spec{margin-top:10px;background:#fff;border-radius:10px}
+/* LABSTIJL §2: op de telefoon blijft het beeld klein bovenin staan */
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:190px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+  body.vrij-actief .vbar{padding:4px 8px}
+  body.vrij-actief .chipbtn{min-height:44px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Spectroscopie <small>¹H-NMR en IR</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het molecuul">
+      <div class="stage" id="stage"><div class="uitklapper" id="tip"></div></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="cBegin">Beginbeeld</button><span class="small">Sleep om te draaien.</span></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>¹H-NMR.</b> Gelijkwaardige H-atomen bepaalt het lab uit de structuur (topologische symmetrie). Alleen moleculen zonder stereocentrum en zonder diastereotope H staan in de lijst. De ligging is het gebied uit tabel 13.3 van McMurry; de piek staat in het midden van dat gebied, niet op de echte waarde. Echte waarden kunnen een paar tienden ppm anders zijn (2-broompropaan: CH bij 4,28 ppm, net boven het tabelgebied 2,5–4,0). Signalen in hetzelfde gebied schuift het lab een stukje uit elkaar; hun volgorde zegt dan niets.</p>
+    <p><b>Splitsing</b> volgt de n+1-regel (§13.6, tabel 13.4): n = H-atomen op naburige C-atomen die niet gelijkwaardig zijn. O–H splitst niet en is een breed singlet (§17.11). Zijn de buren niet gelijkwaardig (zoals bij de middelste CH₂ van 1-broompropaan), dan noemt het lab n+1 met een sterretje: een benadering. Aromatische H tekent het lab als één multiplet, behalve als ze allemaal gelijkwaardig zijn (benzeen, p-xyleen: singlet). Zwakke koppeling over een π-binding (bijvoorbeeld in 2-methylpropeen) laat het lab weg.</p>
+    <p><b>IR.</b> Banden uit tabel 12.1 en, voor C=O, tabel 19.2 en 21.3 (keton 1715, aldehyde 1730, aromatisch aldehyde 1705, ester 1735, carbonzuur 1710 cm⁻¹). Het IR-spectrum is een schets: dalen op de tabelwaarden, met een diepte naar de opgegeven sterkte. C–O van ethers en esters (1050–1150, vingerafdrukgebied) laat het lab weg.</p>
+    <p>In Oefenen komen alleen vragen die eenduidig uit de tabellen volgen: geen sextet-benaderingen, en geen tellen van overlappende aromatische signalen. Alle regels staan als test vast in <code>bronnen/tests/spectroscopie.test.mjs</code>. Sluit aan bij McMurry, <i>Organic Chemistry</i> (OpenStax), H12–13. Het boek is alleen gebruikt als leerlijn en voor de tabelwaarden; er is geen tekst of figuur overgenomen. Massaspectrometrie en ¹³C-NMR vallen buiten dit lab.</p>
+  </details>
+</div>
+<script type="importmap">
+{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import * as K from './kern.js';
+import * as O from './oefen.js';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='spectroscopie';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KLEUR={H:'#f4f4f0',C:'#4a4a4a',N:'#4d8fe0',O:'#ef6a6a',F:'#b6e88f',S:'#f1d03a',Cl:'#5cc35c',Br:'#a8503a',I:'#8a4cc4'};
+const DONKER=new Set(['C','Br','I','N']);
+const STRAAL={H:.24,C:.36,N:.35,O:.34,F:.32,S:.45,Cl:.44,Br:.5,I:.56};
+const NAAM={H:'waterstof',C:'koolstof',N:'stikstof',O:'zuurstof',Cl:'chloor',Br:'broom'};
+const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
+// kleuren per signaal; nooit de enige aanwijzing (er staat ook een letter bij)
+const PAL=['#6d28d9','#0f766e','#b45309','#be185d','#1d4ed8','#4d7c0f'];
+const LET='abcdef';
+const k=x=>K.komma(x);
+const ppm=x=>k(x.toFixed(1));
+
+class Beeld{
+  constructor(host){
+    this.host=host;
+    this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    this.r.domElement.setAttribute('role','img');this.r.domElement.setAttribute('aria-label','Draaibaar 3D-model van het molecuul');
+    host.prepend(this.r.domElement);
+    this.scene=new THREE.Scene();
+    this.cam=new THREE.PerspectiveCamera(35,1,.1,200);this.cam.position.set(0,0,14);
+    this.ctl=new OrbitControls(this.cam,this.r.domElement);
+    Object.assign(this.ctl,{enableDamping:!STIL,enablePan:false,minDistance:4,maxDistance:40});
+    this.scene.add(new THREE.HemisphereLight(0xffffff,0x9aa4b0,1.5));
+    const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(4,8,10);this.cam.add(d);this.scene.add(this.cam);
+    this.root=new THREE.Group();this.scene.add(this.root);
+    this.bol=new THREE.SphereGeometry(1,36,24);this.cil=new THREE.CylinderGeometry(1,1,1,16);
+    const g=new Uint8Array([95,165,220,255]);this.grad=new THREE.DataTexture(g,4,1,THREE.RedFormat);
+    this.grad.minFilter=this.grad.magFilter=THREE.NearestFilter;this.grad.needsUpdate=true;
+    this.rand=new THREE.MeshBasicMaterial({color:0x1d211c,side:THREE.BackSide});
+    this.mats={};this.tex={};this.klikbaar=[];this.tween=null;
+    new ResizeObserver(()=>this.maat()).observe(host);this.maat();
+    const ray=new THREE.Raycaster(),muis=new THREE.Vector2();let neer=null;
+    this.r.domElement.addEventListener('pointerdown',e=>{neer=[e.clientX,e.clientY];});
+    this.r.domElement.addEventListener('pointerup',e=>{
+      if(!neer||Math.hypot(e.clientX-neer[0],e.clientY-neer[1])>6)return;
+      const b=this.r.domElement.getBoundingClientRect();muis.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+      ray.setFromCamera(muis,this.cam);const h=ray.intersectObjects(this.klikbaar,false)[0];
+      if(h&&this.opKlik)this.opKlik(h.object.userData.atoom);
+    });
+    const lus=t=>{this.stap(t);this.ctl.update();this.r.render(this.scene,this.cam);requestAnimationFrame(lus);};
+    requestAnimationFrame(lus);
+  }
+  maat(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix();}
+  mat(kleur,extra){const k=kleur+JSON.stringify(extra||{});return this.mats[k]??=new THREE.MeshToonMaterial({color:kleur,gradientMap:this.grad,...extra});}
+  bal(g,kleur,r,p,atoom){
+    const m=new THREE.Mesh(this.bol,this.mat(kleur));m.scale.setScalar(r);m.position.set(...p);
+    const o=new THREE.Mesh(this.bol,this.rand);o.scale.setScalar(r+.04);o.position.set(...p);
+    if(atoom!==undefined){m.userData.atoom=atoom;this.klikbaar.push(m);}
+    g.add(o,m);return m;
+  }
+  staaf(g,a,b,dikte=.11,kleur='#e9e3d3'){
+    const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),mid=A.clone().add(B).multiplyScalar(.5),d=B.clone().sub(A),l=d.length();
+    const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+    const m=new THREE.Mesh(this.cil,this.mat(kleur));m.scale.set(dikte,l,dikte);m.position.copy(mid);m.quaternion.copy(q);
+    const o=new THREE.Mesh(this.cil,this.rand);o.scale.set(dikte+.045,l,dikte+.045);o.position.copy(mid);o.quaternion.copy(q);
+    g.add(o,m);
+  }
+  tekstTex(tekst,{fg='#1d211c',bg=null,rand='#1d211c'}={}){
+    const k=[tekst,fg,bg].join('|');if(this.tex[k])return this.tex[k];
+    const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    if(bg){x.fillStyle=bg;x.strokeStyle=rand;x.lineWidth=8;x.beginPath();x.arc(64,64,56,0,7);x.fill();x.stroke();}
+    x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font=`700 ${tekst.length>1?62:76}px "Atkinson Hyperlegible", system-ui, sans-serif`;x.fillText(tekst,64,68);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return this.tex[k]=t;
+  }
+  label(g,tekst,p,schaal,opt={}){
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.tekstTex(tekst,opt),transparent:true,depthWrite:false,depthTest:!opt.voorop}));
+    s.scale.set(schaal,schaal,1);s.position.set(...p);s.renderOrder=opt.voorop?5:2;g.add(s);return s;
+  }
+  afstand(){const v=Math.tan(17.5*Math.PI/180),h=v*this.cam.aspect;return Math.max(6,1.12*Math.max(this.half[0]/h,this.half[1]/v));}
+  naar(pos,op,direct,doel=new THREE.Vector3(0,0,0)){
+    const van={p:this.cam.position.clone(),u:this.cam.up.clone(),t:this.ctl.target.clone()};
+    if(direct||STIL){this.tween=null;this.cam.position.copy(pos);this.cam.up.copy(op);this.ctl.target.copy(doel);this.cam.lookAt(doel);return;}
+    this.tween={van,naar:{p:pos,u:op,t:doel},t0:performance.now(),duur:700};
+  }
+  stap(t){
+    if(this.keuzeRing)this.keuzeRing.lookAt(this.cam.position);
+    for(const L of this.volg||[]){const cl=L.s.parent.worldToLocal(this.cam.position.clone());L.s.position.copy(L.basis).add(cl.sub(L.basis).normalize().multiplyScalar(L.r*1.02));}
+    if(!this.tween)return;const w=this.tween;let f=Math.min(1,(t-w.t0)/w.duur);f=f<.5?2*f*f:1-((-2*f+2)**2)/2;
+    // via bolcoördinaten rond het doel, zodat de camera niet door het molecuul gaat
+    const tgt=w.van.t.clone().lerp(w.naar.t,f);
+    const a=w.van.p.clone().sub(w.van.t),b=w.naar.p.clone().sub(w.naar.t),la=a.length(),lb=b.length();
+    const q=new THREE.Quaternion().setFromUnitVectors(a.clone().normalize(),b.clone().normalize());
+    const qf=new THREE.Quaternion().slerp(q,f);
+    this.cam.position.copy(tgt.clone().add(a.normalize().applyQuaternion(qf).multiplyScalar(la+(lb-la)*f)));
+    this.cam.up.copy(w.van.u.clone().lerp(w.naar.u,f).normalize());this.ctl.target.copy(tgt);this.cam.lookAt(tgt);
+    if(f>=1)this.tween=null;
+  }
+}
+
+/* ---------- molecuul tekenen in 3D ---------- */
+// kleur: map atoomindex → kleur; letter: map atoomindex → letter
+Beeld.prototype.toonM=function(m,{kleur={},letter={},sym=true}={}){
+  this.root.clear();this.klikbaar=[];this.volg=[];const g=new THREE.Group();
+  m.atomen.forEach((a,i)=>{
+    const e=a.e,r=STRAAL[e],kl=kleur[i]||KLEUR[e];
+    this.bal(g,kl,r,m.pos[i],i);
+    const t=e==='H'?letter[i]:(sym?e:null);
+    if(t){const s=this.label(g,t,m.pos[i],r*1.2,{fg:e==='H'?'#fff':DONKER.has(e)?'#fff':'#1d211c'});this.volg.push({s,basis:new THREE.Vector3(...m.pos[i]),r});}
+  });
+  for(const b of m.bindingen){
+    if(b.o===1)this.staaf(g,m.pos[b.a],m.pos[b.b]);
+    else{const A=m.pos[b.a],B=m.pos[b.b],d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]];
+      // schuif sideways voor dubbele/drievoudige binding
+      let n=[d[1],-d[0],0];if(Math.hypot(...n)<1e-3)n=[0,d[2],-d[1]];const l=Math.hypot(...n);n=n.map(x=>x/l*.14);
+      const off=b.o===2?[-.5,.5]:[-1,0,1];
+      for(const f of off)this.staaf(g,A.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),B.map((x,q)=>x+n[q]*f*(b.o===2?1:1.4)),.07);}
+  }
+  this.root.add(g);
+  // midden in beeld
+  const c=[0,1,2].map(q=>m.pos.reduce((t,p)=>t+p[q],0)/m.pos.length);g.position.set(-c[0],-c[1],-c[2]);
+  const r=Math.max(...m.pos.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])))+.5;this.half=[r,r];
+};
+Beeld.prototype.begin=function(direct,richting=[0.35,0.55,1],op=[0,1,0]){const d=new THREE.Vector3(...richting).normalize().multiplyScalar(this.afstand());this.naar(d,new THREE.Vector3(...op),direct);};
+const beeld=new Beeld($('#stage'));
+
+/* ---------- spectra (SVG) ---------- */
+const F='font-family="Atkinson Hyperlegible, system-ui, sans-serif"';
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" dominant-baseline="${o.b||'central'}" font-size="${o.s||13}" font-weight="${o.w||400}" fill="${o.c||'#1d211c'}" ${o.extra||''}>${t}</text>`;
+// sig: [{ppm,int,mult,pieken,breed,kleur,letter,aromMult}]
+function nmrSVG(sig,{actief=null,klik=false}={}){
+  const W=640,H=250,L=30,R=610,Y0=200,X=p=>R-(p/12)*(R-L),maxI=Math.max(...sig.map(s=>s.int));
+  let s=`<line x1="${L}" y1="${Y0}" x2="${R}" y2="${Y0}" stroke="#1d211c" stroke-width="1.5"/>`;
+  for(let p=0;p<=12;p++){s+=`<line x1="${X(p)}" y1="${Y0}" x2="${X(p)}" y2="${Y0+5}" stroke="#1d211c"/>`+T(X(p),Y0+16,p,{s:12});}
+  s+=T((L+R)/2,Y0+36,'δ (ppm) — chemische verschuiving',{s:12,c:'#5b6558'})+`<line x1="${X(0)}" y1="${Y0}" x2="${X(0)}" y2="${Y0-22}" stroke="#9aa4b0" stroke-dasharray="3 3"/>`+T(X(0)-2,Y0-30,'TMS',{s:11,c:'#5b6558',a:'end'});
+  sig.forEach((g,i)=>{
+    const h=30+120*g.int/maxI,x=X(g.ppm),kl=g.kleur||'#1d211c',op=actief==null||actief===i?1:.3;
+    let lijnen='';
+    if(g.breed){lijnen=`<path d="M ${x-14} ${Y0} Q ${x} ${Y0-h*1.4} ${x+14} ${Y0}" fill="${kl}" fill-opacity=".25" stroke="${kl}" stroke-width="2"/>`;}
+    else if(g.aromMult){for(const [dx,f] of [[-9,.55],[-5,.9],[-1,.7],[3,1],[7,.6],[11,.4]])lijnen+=`<line x1="${x+dx}" y1="${Y0}" x2="${x+dx}" y2="${Y0-h*f}" stroke="${kl}" stroke-width="2"/>`;}
+    else{const p=g.pieken,mx=Math.max(...p),d=Math.min(6,40/p.length);p.forEach((v,q)=>{const xx=x+(q-(p.length-1)/2)*d;lijnen+=`<line x1="${xx}" y1="${Y0}" x2="${xx}" y2="${Y0-Math.max(3,h*v/mx)}" stroke="${kl}" stroke-width="2"/>`;});}
+    const top=Y0-h-12;
+    s+=`<g class="piek" data-i="${i}" opacity="${op}" ${klik?`tabindex="0" role="button" aria-label="Signaal ${g.letter||i+1}: ${esc(g.mult)} bij ongeveer ${ppm(g.ppm)} ppm, ${g.int} delen"`:''}><rect x="${x-26}" y="${top-20}" width="52" height="${Y0-top+20}" fill="transparent"/>${lijnen}${T(x,top,g.letter?`${g.letter}`:'',{s:14,w:700,c:kl})}${T(x,top-15,`${g.int}`,{s:11,c:'#5b6558'})}</g>`;
+  });
+  return `<g ${F}>${s}</g>`;
+}
+function irSVG(banden){
+  const L=40,R=620,Y0=30,Y1=190,X=n=>L+(4000-n)/(4000-400)*(R-L);
+  const diep={sterk:.75,middel:.45,zwak:.2};
+  let d='';for(let n=4000;n>=400;n-=5){let t=1;for(const b of banden){const c=(b.lo+b.hi)/2,w=b.breed?(b.hi-b.lo)/2.2:Math.max(18,(b.hi-b.lo)/2.5);t*=1-diep[b.sterk]*Math.exp(-(((n-c)/w)**2));}
+    d+=`${n===4000?'M':'L'} ${X(n).toFixed(1)} ${(Y0+(1-t)*(Y1-Y0)*1.15).toFixed(1)} `;}
+  let s=`<rect x="${X(1500)}" y="${Y0-8}" width="${X(400)-X(1500)}" height="${Y1-Y0+14}" fill="#eef0f2"/>`+T((X(1500)+X(400))/2,Y0-2,'vingerafdrukgebied',{s:11,c:'#5b6558'});
+  s+=`<line x1="${L}" y1="${Y1+12}" x2="${R}" y2="${Y1+12}" stroke="#1d211c" stroke-width="1.5"/>`;
+  for(const n of [4000,3500,3000,2500,2000,1500,1000,500])s+=`<line x1="${X(n)}" y1="${Y1+12}" x2="${X(n)}" y2="${Y1+17}" stroke="#1d211c"/>`+T(X(n),Y1+28,n,{s:12});
+  s+=T((L+R)/2,Y1+46,'golfgetal (cm⁻¹)',{s:12,c:'#5b6558'})+`<text x="14" y="${(Y0+Y1)/2}" transform="rotate(-90 14 ${(Y0+Y1)/2})" text-anchor="middle" font-size="12" fill="#5b6558">doorlating →</text>`;
+  s+=`<path d="${d}" fill="none" stroke="#1d211c" stroke-width="2"/>`;
+  const gelabeld=[];
+  for(const b of banden.filter(b=>K.KENMERKEND.includes(b.id)||b.id==='ring')){const c=(b.lo+b.hi)/2,x=X(c);let y=Y0+diep[b.sterk]*(Y1-Y0)*1.15+16;
+    while(gelabeld.some(g=>Math.abs(g.x-x)<70&&Math.abs(g.y-y)<14))y+=15;gelabeld.push({x,y});
+    s+=T(x,Math.min(y,Y1+2),esc(b.naam.replace(/ \(.*\)/,'')),{s:12,w:700,c:VAK});}
+  return `<g ${F}>${s}</g>`;
+}
+
+/* ---------- toestand ---------- */
+const S={id:lees('m','ethylacetaat'),w:lees('w','nmr'),actief:null};
+if(!K.MOLECULEN.some(d=>d.id===S.id))S.id='ethylacetaat';
+function signalen(m){return K.nmr(m).map((s,i)=>({...s,kleur:PAL[i%PAL.length],letter:LET[i]}));}
+function kleurMap(sig,actief){const kl={},lt={};sig.forEach((s,i)=>{if(actief!=null&&actief!==i)return;s.h.forEach(h=>{kl[h]=s.kleur;lt[h]=s.letter;});});return {kleur:kl,letter:lt};}
+function toonMolecuul(m,sig,actief,camera){beeld.toonM(m,sig?kleurMap(sig,actief):{});if(camera)beeld.begin(camera==='direct',[0.35,0.55,1]);}
+
+/* ============================================================
+   TABBLADEN
+   ============================================================ */
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;clearTimeout(speel);
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  if(TAB==='uitleg'){zetStap(W);return;}render(true);});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const kk=[...document.querySelectorAll('nav.tabs button')],i=kk.indexOf(document.activeElement);if(i<0)return;
+  const n=kk[(i+(e.key==='ArrowRight'?1:-1)+kk.length)%kk.length];n.focus();n.click();});
+function render(camera){document.body.classList.toggle('vrij-actief',TAB!=='oefen'||!!Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB](camera);}
+$('#cBegin').onclick=()=>beeld.begin(false,[0.35,0.55,1]);
+beeld.opKlik=i=>{if(TAB!=='vrij')return;const m=K.molecuul(S.id);if(m.atomen[i].e!=='H')return;const n=signalen(m).findIndex(s=>s.h.includes(i));kiesSignaal(S.actief===n?null:n);};
+
+/* ---------- Vrij proberen ---------- */
+function renderVrij(camera){
+  const m=K.molecuul(S.id),sig=signalen(m),b=K.ir(m);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+    <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
+    <p>Kies een molecuul. Het lab voorspelt het ¹H-NMR-spectrum en de belangrijkste IR-banden uit de structuur.</p>
+    <p>De plaats van een NMR-piek is het midden van het gebied uit tabel 13.3 van McMurry. Echte waarden kunnen een paar tienden ppm anders zijn. Splitsing en integratie volgen de regels uit §13.5–13.6.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score.</p>
+    <div class="pick"><div class="picklabel">Molecuul</div><div class="pickrow"><select id="mkies" aria-label="Molecuul">${K.MOLECULEN.map(d=>`<option value="${d.id}" ${d.id===S.id?'selected':''}>${esc(d.naam)} · ${esc(d.cond)}</option>`).join('')}</select></div>
+      <p class="small" style="margin:.4em 0 0">${m.formule} · ${esc(K.groep(m))}</p></div>
+    <div class="seg" role="group" aria-label="Spectrum" style="margin-top:12px"><button type="button" data-sw="nmr" aria-pressed="${S.w==='nmr'}">¹H-NMR</button><button type="button" data-sw="ir" aria-pressed="${S.w==='ir'}">IR</button></div></section>
+  <section class="card"><h3>${S.w==='nmr'?'¹H-NMR-spectrum (schematisch)':'IR-spectrum (schematisch)'}</h3>
+    <div class="spec"><svg id="spec" viewBox="${S.w==='nmr'?'0 0 640 250':'0 0 640 245'}" role="img" aria-label="${S.w==='nmr'?'NMR-spectrum':'IR-spectrum'}">${S.w==='nmr'?nmrSVG(sig,{actief:S.actief,klik:true}):irSVG(b)}</svg></div>
+    ${S.w==='nmr'?`<p class="small">Klik op een piek, een regel of een H-atoom in het model.</p>
+    <div class="tabelvak"><table class="sig"><thead><tr><th></th><th>ppm (gebied)</th><th>H</th><th>splitsing</th><th>omgeving</th></tr></thead><tbody>
+    ${sig.map((s,i)=>`<tr data-i="${i}" tabindex="0" class="${S.actief===i?'aan':''}"><td><span class="let" style="background:${s.kleur}">${s.letter}</span></td><td>${ppm(s.lo)}–${ppm(s.hi)}</td><td>${s.n}</td><td>${esc(s.mult)}${s.benadering?' *':''}</td><td>${esc(s.gebied.naam)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Integratie: ${K.verhouding(sig)}${sig.some(s=>s.benadering)?' · * ongeveer: de buren zijn niet gelijkwaardig (§13.6)':''}${sig.some(s=>s.samen)?' · de aromatische H overlappen tot één multiplet':''}</p>
+    ${S.actief!=null?`<div class="fb info">${uitlegSignaal(m,sig[S.actief])}</div>`:''}`
+    :`<div class="tabelvak"><table class="sig"><thead><tr><th>band</th><th>cm⁻¹</th><th>sterkte</th></tr></thead><tbody>${b.map(x=>`<tr><td>${esc(x.naam)}</td><td>${K.bandTekst(x)}</td><td>${x.sterk}${x.breed?', breed':''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Waarden uit tabel 12.1 en 19.2. Onder 1500 cm⁻¹ liggen veel banden door elkaar: dat gebied gebruik je vooral om stoffen te vergelijken.</p>`}</section>`;
+  $('#mkies').onchange=e=>{S.id=e.target.value;S.actief=null;bewaar('m',S.id);renderVrij('zacht');};
+  $('#left').querySelectorAll('[data-sw]').forEach(x=>x.onclick=()=>{S.w=x.dataset.sw;bewaar('w',S.w);renderVrij();});
+  $('#left').querySelectorAll('[data-i]').forEach(x=>{x.onclick=()=>kiesSignaal(S.actief===+x.dataset.i?null:+x.dataset.i);x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click();}};});
+  toonMolecuul(m,sig,S.actief,camera===true?'direct':camera==='zacht'?'zacht':null);
+  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${S.actief!=null?`Signaal ${sig[S.actief].letter}: ${sig[S.actief].n} H`:'Elke kleur en letter is één signaal.'}</div>`;
+}
+function kiesSignaal(i){S.actief=i;renderVrij();const r=$(`tr[data-i="${i}"]`);if(r)r.focus({preventScroll:true});}
+function uitlegSignaal(m,s){
+  const naar=s.breed?`De H van ${s.soort==='zuur'?'een carbonzuur':'een alcohol'} wisselt snel uit met andere moleculen. Daardoor splitst het signaal meestal niet: een breed singlet (§17.11).`
+    :s.aromMult?'Aromatische H-atomen koppelen met elkaar en overlappen: een multiplet.'
+    :s.buren===0?'Op de C-buren zitten geen andere H-atomen (H aan O telt niet mee): een singlet.'
+    :`Op de C-buren zitten ${s.buren} H-atomen die niet gelijkwaardig zijn aan deze H: ${s.buren}+1 = ${s.buren+1} pieken, een <b>${esc(s.mult)}</b>${s.benadering?'. Die buren zijn niet allemaal gelijk; de n+1-regel is hier een benadering':''}.`;
+  return `<b>Signaal ${s.letter}:</b> ${s.n} H, ${esc(s.gebied.naam)}, tabel 13.3: ${ppm(s.lo)}–${ppm(s.hi)} ppm. ${naar}`;
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+ {t:'Wat meet ¹H-NMR?',m:'chloorethaan',w:'nmr',p:'Een H-kern gedraagt zich als een klein magneetje. In een sterk magneetveld neemt hij radiogolven op. De precieze frequentie hangt af van de elektronen om de kern: elke <b>omgeving</b> geeft een eigen signaal. De plaats geef je aan als <b>chemische verschuiving</b> δ in ppm, gemeten vanaf de referentiestof TMS (0 ppm). Links in het spectrum is hoge ppm.'},
+ {t:'Gelijkwaardige H: aantal signalen',m:'ether',w:'nmr',p:'H-atomen in precies dezelfde omgeving zijn <b>gelijkwaardig</b> en geven samen één signaal. Diethylether heeft tien H-atomen, maar door de symmetrie maar twee soorten: de CH₃-groepen en de CH₂-groepen. Dus twee signalen. Kies in Vrij proberen ook p-xyleen of 2,2-dimethylpropaan.'},
+ {t:'Integratie: hoeveel H',m:'ethylacetaat',w:'nmr',p:'De <b>oppervlakte</b> onder een signaal is evenredig met het aantal H-atomen. Het apparaat geeft een verhouding, geen absolute aantallen. Ethylethanoaat geeft 3 : 3 : 2 (in de volgorde van het spectrum). Met de molecuulformule reken je terug naar echte aantallen.'},
+ {t:'Ligging: de omgeving telt',m:'broompropaan1',w:'nmr',p:'Een elektronegatief atoom (O, Cl, Br) trekt elektronen weg bij naburige H-atomen. Die H-kernen zijn minder <b>afgeschermd</b> en komen bij hogere ppm. In 1-broompropaan ligt de CH₂ naast Br rond 3 ppm, de CH₃ verderop rond 1 ppm. H aan een benzeenring (6,5–8) en H van een aldehyde (9,7–10) liggen nog hoger.'},
+ {t:'Splitsing: de n+1-regel',m:'broompropaan2',w:'nmr',p:'De H-atomen op een naburig C-atoom beïnvloeden het magneetveld een beetje. Heeft een H <b>n</b> gelijkwaardige buur-H-atomen, dan splitst het signaal in <b>n+1</b> pieken. In 2-broompropaan heeft de CH zes buren: een <b>septet</b>. De twee CH₃-groepen hebben één buur: een <b>doublet</b>. De verhouding van de piekhoogtes volgt de driehoek van Pascal.'},
+ {t:'Wanneer splitst het niet?',m:'ethanol',w:'nmr',p:'Drie gevallen geven <b>geen</b> splitsing. Gelijkwaardige H-atomen splitsen elkaar niet. H-atomen die meer dan twee C-atomen uit elkaar zitten, koppelen meestal niet. En de H van O–H wisselt snel uit: in ethanol is dat een <b>breed singlet</b>, en de CH₂ is een kwartet (alleen door de CH₃).'},
+ {t:'Een benadering: buren die verschillen',m:'broompropaan1',w:'nmr',p:'De middelste CH₂ van 1-broompropaan heeft vijf buren: drie aan de ene kant en twee aan de andere. Die zijn niet gelijkwaardig. Als de koppelingen toevallig even groot zijn, zie je toch n+1 = 6 pieken: een <b>sextet</b>. Het lab zet bij zo’n signaal een sterretje: de n+1-regel is hier een benadering.'},
+ {t:'Wat meet IR?',m:'aceton',w:'ir',p:'Bindingen trillen. Infraroodstraling met precies de goede energie laat een binding sterker trillen; die straling wordt geabsorbeerd. Je ziet dan een dal in het spectrum. De plaats geef je aan als <b>golfgetal</b> in cm⁻¹. Elke soort binding heeft een eigen gebied. Boven 1500 cm⁻¹ herken je functionele groepen; daaronder ligt het <b>vingerafdrukgebied</b>.'},
+ {t:'IR: O–H en C=O herkennen',m:'azijnzuur',w:'ir',p:'Een O–H van een alcohol geeft een brede, sterke band bij 3400–3650 cm⁻¹. Een O–H van een carbonzuur is nog breder: 2500–3100. Een C=O geeft een scherpe, sterke band rond 1700: keton 1715, aldehyde 1730, ester 1735, carbonzuur 1710. Conjugatie met een ring verlaagt dat met 20–30 cm⁻¹ (benzaldehyde: 1705).'},
+ {t:'Samen: welk molecuul is het?',m:'methylpropanoaat',w:'nmr',p:'Ethylethanoaat en methylpropanoaat hebben allebei de formule C₄H₈O₂ en een C=O van een ester. Het NMR-spectrum maakt het verschil: bij ethylethanoaat ligt de CH₂ (kwartet) naast O, rond 4 ppm. Bij methylpropanoaat ligt de CH₂ naast C=O, rond 2,2 ppm, en is de CH₃ naast O een singlet. Vergelijk ze in Vrij proberen.'},
+];
+let W=0,speel=null;
+function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];const m=K.molecuul(w.m),sig=signalen(m);
+  toonMolecuul(m,sig,null,'zacht');renderUitleg();
+  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">Kleur en letter: één signaal.</div>`;}
+function renderUitleg(){
+  const w=WALK[W],m=K.molecuul(w.m),sig=signalen(m);
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="spec"><svg viewBox="${w.w==='nmr'?'0 0 640 250':'0 0 640 245'}" role="img" aria-label="Spectrum van ${esc(m.naam)}">${w.w==='nmr'?nmrSVG(sig):irSVG(K.ir(m))}</svg></div>
+    <p class="small">${esc(m.naam)} (${esc(m.cond)})${w.w==='nmr'?' · integratie '+K.verhouding(sig):''}</p>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card naslag"><h2>Naslag: ¹H-NMR (tabel 13.3)</h2><div class="tabelvak"><table><thead><tr><th>omgeving</th><th>ppm</th></tr></thead><tbody>
+    ${Object.values(K.GEBIED).map(g=>`<tr><td>${esc(g.naam)}</td><td>${ppm(g.lo)}–${ppm(g.hi)}</td></tr>`).join('')}</tbody></table></div>
+    <h2 style="margin-top:14px">Naslag: IR (tabel 12.1 en 19.2)</h2><div class="tabelvak"><table><thead><tr><th>band</th><th>cm⁻¹</th><th>sterkte</th></tr></thead><tbody>
+    ${Object.values(K.BAND).map(b=>`<tr><td>${esc(b.naam)}</td><td>${K.bandTekst(b)}</td><td>${b.sterk}${b.breed?', breed':''}</td></tr>`).join('')}</tbody></table></div></section>`;
+  $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
+  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},10000);};door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
+
+/* ============================================================
+   OEFENEN
+   ============================================================ */
+const HULP=['Met hulp','Minder hulp','Zelfstandig'];
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const NIV=id=>O.NIVEAUS.find(n=>n.id===id),NR=id=>O.NIVEAUS.findIndex(n=>n.id===id)+1;
+function verbergMolecuul(tekst){beeld.root.clear();beeld.klikbaar=[];$('#tip').textContent=tekst;$('#tip').style.display='block';}
+function renderOefen(){
+  document.body.classList.toggle('vrij-actief',!!Q);$('#tip').style.display='none';
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  toonMolecuul(K.molecuul('ethylacetaat'),null,null,'direct');$('#caption').innerHTML='<div class="f">Kies een niveau</div>';
+  const next=O.NIVEAUS.find(n=>!PROG[n.id]?.beheerst)||O.NIVEAUS.at(-1);$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${O.NIVEAUS.map((n,i)=>{const p=PROG[n.id]||{};return `<li class="${p.beheerst?'mastered':''} ${n===next?'next':''}"><span class="lvnum">${p.beheerst?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${esc(n.titel)}</strong><span class="small">${esc(n.zin)}</span><span class="ex">${esc(n.vb)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${n.id}">Start</button><span class="small">${p.beheerst?'beheerst':p.beste!=null?`beste: ${p.beste} van ${O.RONDE}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
+}
+function tekenVraagBeeld(){
+  const v=Q.v;$('#tip').style.display='none';
+  if(v.niveau==='structuur'&&!Q.klaar){verbergMolecuul('Welk molecuul is het?');$('#caption').innerHTML=`<div class="f">${esc(v.formule)}</div><div class="hand">Na je antwoord zie je hier het molecuul.</div>`;return;}
+  const m=K.molecuul(v.m||v.antwoord);
+  if(Q.klaar)toonMolecuul(m,signalen(m),null,'direct');
+  else if(v.markeer){const kl={},lt={};v.markeer.forEach(h=>{kl[h]=VAK;lt[h]='?';});beeld.toonM(m,{kleur:kl,letter:lt});beeld.begin(true,[0.35,0.55,1]);}
+  else toonMolecuul(m,null,null,'direct');
+  $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${Q.klaar?'Kleur en letter: één signaal.':v.markeer?'De vraag gaat over de paarse H-atomen (?).':'Draai het model om de symmetrie te zien.'}</div>`;
+}
+function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenVraagBeeld();window.scrollTo({top:0});}
+function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
+function gegevensHtml(v){
+  if(v.niveau!=='structuur')return '';
+  const sig=v.tabel.map((s,i)=>({...s,lo:s.ppm,hi:s.ppm,letter:LET[i],kleur:'#1d211c',pieken:K.pascal(Math.max(0,K.MULT.indexOf(s.mult))),aromMult:s.mult==='multiplet'}));
+  return `<div class="spec"><svg viewBox="0 0 640 250" role="img" aria-label="NMR-spectrum">${nmrSVG(sig)}</svg></div>
+    <div class="tabelvak"><table class="sig"><thead><tr><th></th><th>δ (ppm)</th><th>integratie</th><th>splitsing</th></tr></thead><tbody>${v.tabel.map((s,i)=>`<tr><td><b>${LET[i]}</b></td><td>≈ ${ppm(s.ppm)}</td><td>${s.int}</td><td>${esc(s.mult)}</td></tr>`).join('')}</tbody></table></div>
+    ${v.ir?`<p><b>IR:</b> ${esc(v.ir)}</p>`:''}`;
+}
+function renderVraag(){
+  const v=Q.v,n=NIV(R.niveau);
+  let html=`<div class="qhead"><span>${NR(R.niveau)}. ${esc(n.titel)} · vraag ${R.i+1} van ${O.RONDE}</span>${R.niveau==='mix'?`<span class="tag">${esc(NIV(v.niveau).titel)}</span>`:''}<span class="sup">${[0,1,2].map(q=>`<i class="${q<=2-R.hulp?'on':''}"></i>`).join('')} ${HULP[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${v.niveau==='structuur'?'Molecuulformule':'Molecuul'}</div><div class="big">${esc(v.niveau==='structuur'?v.formule:`${v.titel} · ${v.formule}`)}</div>${gegevensHtml(v)}</div>`;
+  Q.stappen.forEach((s,q)=>{if(q>Q.stap)return;const af=q<Q.stap||Q.klaar;
+    html+=`<section class="card step ${af?'done':''}"><h3><span class="num">${q+1}</span>${esc(s.vraag)}</h3>${af?'':hintHtml(s)}
+      <div class="choices">${s.opties.map((o,j)=>{const g=Q.gekozen[s.id]||[];const st=g.includes(j)?(o.goed?'ok':'no'):(af&&o.goed?'ok':'');return `<button type="button" class="choice ${st}" data-s="${q}" data-o="${j}" ${af||g.includes(j)?'disabled':''}>${esc(o.t)}</button>`;}).join('')}</div>
+      <div class="fb" id="fb${q}" aria-live="polite"></div>${q===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;});
+  $('#left').innerHTML=html;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{(Q.hintGezien??={})[b.dataset.hint]=true;R.hints++;renderVraag();});
+  $('#left').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>kies(+b.dataset.s,+b.dataset.o));
+}
+function kies(q,j){
+  const s=Q.stappen[q],o=s.opties[j];(Q.gekozen[s.id]??=[]).push(j);
+  if(!o.goed){Q.fout=true;renderVraag();const fb=$('#fb'+q);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.uitleg)} Probeer het nog eens.`;return;}
+  if(q<Q.stappen.length-1){Q.stap++;renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(o.uitleg||'')}`;return;}
+  Q.klaar=true;const schoon=!Q.fout,v=Q.v;tekenVraagBeeld();
+  R.res.push({ok:schoon,t:`${v.niveau==='structuur'?v.formule:v.titel}: ${o.t}`});schoon?R.goed++:R.fout++;
+  const oud=R.hulp,nu=O.pasHulpAan(R.hulp,R.reeks,schoon);R.hulp=nu.hulp;R.reeks=nu.reeks;
+  const melding=nu.hulp>oud?`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${HULP[nu.hulp]}</b>.</div>`:nu.hulp<oud?`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${HULP[nu.hulp]}</b>.</div>`:'';
+  renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(v.uitleg||o.uitleg||'')}`;
+  const last=R.i===O.RONDE-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${last?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=O.RONDE){R.klaar=true;Q=null;const p=PROG[R.niveau]||{};p.beste=Math.max(p.beste||0,R.goed);if(R.goed>=O.BEHEERST)p.beheerst=true;PROG[R.niveau]=p;bewaar('voortgang',PROG);render();}else nieuweVraag();};
+  $('#verder').focus({preventScroll:true});$('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=O.BEHEERST?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${O.BEHEERST} van de ${O.RONDE} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+render(true);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
