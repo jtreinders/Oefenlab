@@ -398,5 +398,26 @@
       "leren/labs.js",
       "scheikunde/elektrochemielab/index.html"
     ]
+  },
+  {
+    "id": "enzymen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Oefentoets en Zo leer je dit bij Enzymen",
+    "omschrijving": "Bij Enzymen (6 vwo) kun je nu een oefentoets maken over het actieve centrum, activeringsenergie, temperatuur, pH en remmers, en met Zo leer je dit je leren plannen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      840
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/enzymen.vragen.js",
+      "leren/labs.js",
+      "scheikunde/enzymen/index.html"
+    ]
   }
 ]
