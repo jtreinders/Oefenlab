@@ -78,7 +78,8 @@ window.VAKKEN = [
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
-    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" }
+    { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
+    { id: "installaties", naam: "Energie en installaties", icoon: "druppel" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -828,6 +829,15 @@ window.ONDERDELEN = [
     tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
     plaatje: "img/stoomlab.jpg",
     bestand: "techniek/stoomlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Warmtepomp en koelkast",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
+    plaatje: "img/warmtepomplab.jpg",
+    bestand: "techniek/warmtepomplab/"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",

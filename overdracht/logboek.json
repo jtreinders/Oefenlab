@@ -824,5 +824,25 @@
       "natuurkunde/constructielab/app.js",
       "natuurkunde/constructielab/model.js"
     ]
+  },
+  {
+    "id": "warmtepomplab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Warmtepomp en koelkast",
+    "omschrijving": "Bij Techniek kun je nu het koudemiddel volgen door een warmtepomp, een koelkast en een airco. Je ziet hoe warmte van koud naar warm gaat en oefent met de energiebalans, de COP, kelvin en de kosten van stroom.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "techniek/warmtepomplab/kern.js",
+      "onderdelen.js",
+      "img/warmtepomplab.jpg"
+    ]
   }
 ]
