@@ -26,4 +26,28 @@ export const hergebruik = {
   ids:['b.compare'],
   grens:'Vergelijk breuken bij gelijke tellers of noemers, bij ijkpunten en bij ongelijke tellers en noemers.',
  },
+ 'rk.g.021': {
+  ids:['a.context'],
+  grens:'Op hogere niveaus vraagt de opgave een product gevolgd door aftrekken, of aftrekken gevolgd door delen. Opgaven kunnen een overbodig gegeven bevatten.',
+ },
+ 'rk.g.031': {
+  ids:['b.add','b.subtract'],
+  grens:'De gelijknamige variant oefent beide bewerkingen. De delen houden dezelfde grootte. De aftrekking heeft een niet-negatieve uitkomst.',
+ },
+ 'rk.g.032': {
+  ids:['b.add','b.subtract'],
+  grens:'De ongelijknamige varianten oefenen verhoudingen tussen veelvoudnoemers, gedeelde factoren en onderling ondeelbare noemers.',
+ },
+ 'rk.b.004': {
+  ids:['c.fill'],
+  grens:'Vul een lineaire tussen- of eindwaarde in. Vanaf een hoger niveau varieert ook de stapgrootte in de invoer.',
+ },
+ 'rk.b.007': {
+  ids:['c.point'],
+  grens:'Plaats één of twee gegeven punten. De opgaven variëren in assenbereik, kwadrant en hele of halve coördinaten.',
+ },
+ 'rk.b.010': {
+  ids:['c.graph'],
+  grens:'Vul de tabel in, kies een schaal, plaats vier punten en leg de lijn met twee punten vast.',
+ },
 };
