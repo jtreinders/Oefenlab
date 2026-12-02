@@ -2389,5 +2389,27 @@
       "toetslab/banken/evenwicht.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "energie-bij-reacties-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Energie bij reacties",
+    "omschrijving": "Kijk in een energiediagram hoe een reactie over de activeringsenergie heen gaat en of er energie vrijkomt. Reken de reactiewarmte uit met vormingswarmten (wet van Hess), en oefen met specifieke CO₂-emissie, de calorimeter en rendement. Met Zo leer je dit en een oefentoets.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/energie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      938
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/index.html",
+      "scheikunde/energie/app.js",
+      "scheikunde/energie/model.js",
+      "toetslab/banken/energie-bij-reacties.vragen.js"
+    ]
   }
 ]
