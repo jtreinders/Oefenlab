@@ -751,6 +751,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/verbranding/"
   },
   {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Ontleden en aantonen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontleed stoffen met warmte, licht of stroom en vergelijk ontleden met verbranden. Toon zuurstof, waterstof, koolstofdioxide en water aan en voorspel verbrandingsproducten.",
+    plaatje: "img/ontledenlab.jpg",
+    bestand: "scheikunde/ontleden/"
+  },
+  {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meten en eenheden",
     schooltype: "vmbo", bouw: "bovenbouw",
