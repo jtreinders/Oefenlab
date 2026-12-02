@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemisch evenwicht</title>
+<meta name="description" content="Zie een evenwicht ontstaan uit heen- en terugreacties. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiving na een verstoring.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px 10px 4px}
+.stage canvas{width:100%;height:auto;display:block}
+.toestand{font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.gwrap{padding:4px 14px 0}
+.gwrap svg{display:block;width:100%;height:auto}
+.gwrap text{font-size:10.5px;fill:#1d211c;font-family:inherit}
+.gwrap .ax{stroke:#1d211c;stroke-width:1.2}
+.gwrap .grid{stroke:#d9e2d3;stroke-width:1}
+.gwrap .mark{stroke:#5b6558;stroke-width:1;stroke-dasharray:3 3}
+.qk{padding:2px 14px 6px;display:grid;gap:2px}
+.qk svg{display:block;width:100%;height:auto}
+.qk text{font-size:11px;fill:#1d211c;font-family:inherit;font-weight:700}
+.qktekst{font-size:.92rem;font-variant-numeric:tabular-nums}
+.tempo{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em}
+.frac>span{padding:0 .25em;white-space:nowrap}
+.frac>span:first-child{border-bottom:2px solid currentColor}
+.uitdr{white-space:nowrap}
+.choice .uitdr{font-size:1.1rem}
+.prompt .mid{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:700;line-height:1.35}
+.prompt .gegeven{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-variant-numeric:tabular-nums}
+.boe{border-collapse:collapse;margin:8px auto 0;font-variant-numeric:tabular-nums;background:var(--card);border-radius:8px}
+.boe td,.boe th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.boe th{font-weight:700;font-size:.9rem}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.knoppen .btn{flex:1 1 130px}
+.rij{display:grid;gap:4px}
+.rij>label,.rij>span.lbl{font-weight:700}
+.tempwaarde{font-variant-numeric:tabular-nums;color:var(--vak);font-weight:700}
+.ico{display:inline-block;vertical-align:middle;margin-right:2px}
+.telling td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.reslist li{flex-wrap:nowrap}
+.gwrap .seg{margin-bottom:4px}.gwrap .seg button{min-height:40px;font-size:.85rem;padding:.1em .8em}
+.formule{font-size:1.15rem;font-weight:700;text-align:center;padding:6px;background:var(--wash);border-radius:8px}
+@media (max-width:880px){body.vraag-actief .gwrap,body.vraag-actief .qk,body.vraag-actief .tempo{display:none}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Chemisch evenwicht <small>heen en terug</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo/vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=evenwicht">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Deeltjes in het vat, grafiek en concentratiebreuk">
+      <div class="stage" id="stage"><canvas id="vat" role="img" aria-label="Bewegende deeltjes in een gesloten vat"></canvas></div>
+      <div class="vbar">
+        <span class="toestand" id="toestand"></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="gwrap"><div class="seg" id="gm" role="group" aria-label="Soort diagram"><button type="button" data-gm="conc" aria-pressed="true">concentraties</button><button type="button" data-gm="snel" aria-pressed="false">reactiesnelheden</button></div><svg id="graf" viewBox="0 0 360 150" role="img" aria-label="Grafiek: concentraties tegen de tijd"></svg></div>
+      <div class="qk" id="qk"><svg id="qksvg" viewBox="0 0 360 44" aria-hidden="true"></svg><div class="qktekst" id="qktekst" aria-live="off"></div><div class="tempo" id="tempo"></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Chemisch evenwicht vwo (en havo): aflopende en omkeerbare reacties, dynamisch evenwicht en insteltijd, concentratiebreuk Q en evenwichtsconstante K, evenwichtsvoorwaarde (vaste stoffen en vloeistoffen tellen als 1), ligging van het evenwicht, rekenen met een omzettingstabel, oplosbaarheidsproduct Ks, verdelingsconstante Kv en de evenwichtsbeschouwing bij concentratie, volume, verdunnen, temperatuur, een edelgas en een katalysator. Het vat toont zowel het concentratie-tijddiagram als het reactiesnelheid-tijddiagram (s→ en s←). Begrippen en notatie (ΔE, omzettingstabel) zoals gebruikelijk in de vwo-bovenbouw; methodeonafhankelijk, eigen teksten en opgaven. Het niveau hbo/wo voegt ΔG = RT·ln(Q/K), ΔG° = −RT·ln K en van 't Hoff toe; leerlijn naar OpenStax <i>Chemistry 2e</i>, hoofdstuk 13.</p>
+    <p><b>Model.</b> Elk getekend deeltje is een vaste hoeveelheid stof (NO₂ en HI: 0,01 mol; FeSCN: 0,1 mmol). Heen- en terugreacties gebeuren als losse, toevallige gebeurtenissen; de kans volgt de wet van massawerking. Met zo weinig deeltjes schommelen de aantallen rond het evenwicht. Dat is echt zo bij kleine aantallen; in een echt vat zijn het er zoveel dat je de schommeling niet meet. Q en K in beeld zijn Kc-waarden (mol/L).</p>
+    <p><b>Waarden.</b> 2 NO₂ ⇌ N₂O₄: ΔH° = −57,2 kJ en Kp = 6,75 bar⁻¹ bij 298 K (uit ΔfH° en ΔfG° van de NBS-tabellen); Kc = Kp·RT, dus Kc ≈ 167 L/mol bij 25 °C en ≈ 30 bij 50 °C. H₂ + I₂ ⇌ 2 HI: Kc = 54 bij 425 °C (698 K), ΔH° = −9,5 kJ (met I₂ als gas). De temperatuur werkt via van 't Hoff met een constante ΔH°. Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺: K = 300 L/mol is een <b>modelwaarde</b>; gemeten waarden hangen sterk af van de ionsterkte. Bij dit evenwicht staat de temperatuur vast.</p>
+    <p><b>Andere K-waarden.</b> In lesmateriaal en Binas (tabel 51) staan voor gasevenwichten soms andere waarden, bijvoorbeeld K = 0,112 voor N₂O₄ ⇌ 2 NO₂ bij 298 K. Het lab rekent met Kc in mol/L uit thermodynamische tabellen; voor dit evenwicht is dat 1/167 ≈ 0,006. In opgaven rekenen leerlingen met de gegeven of de Binas-waarde. De Ks-waarden in Oefenen worden steeds in de vraag gegeven.</p>
+    <p><b>Tempo.</b> Hoe snel het evenwicht zich instelt, is een modelkeuze (gekozen snelheidsconstanten, Ea = 50 kJ/mol voor de invloed van de temperatuur). Een katalysator maakt heen en terug hier 4 keer zo snel. De ligging hangt daar niet van af.</p>
+    <p><b>Oefenen.</b> Rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Getallen mogen als 1,7e-5, 1,7 × 10^-5 of 1,7·10⁻⁵; marge 2% (van 't Hoff 3%). K wordt zonder eenheid gevraagd. In de evenwichtsvoorwaarde laat het lab vaste stoffen (s) en water als vloeistof (l) weg; water als gas (g) telt wel mee. Bij de vragen over verschuiving speelt het vat de verandering pas af nadat de leerling heeft geantwoord.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo. Voortgang staat alleen in deze browser (<code>evenwicht-…</code>). Het lab begint in Vrij proberen.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
