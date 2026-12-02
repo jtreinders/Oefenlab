@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broeikaseffect</title>
+<meta name="description" content="Ontdek hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Oefen met gevolgen, maatregelen en het berekenen van CO₂-uitstoot.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage svg{display:block;width:100%;height:auto}
+.straal{stroke-dasharray:8 6;animation:straal 1.4s linear infinite}
+@keyframes straal{to{stroke-dashoffset:-28}}
+.stage.stil .straal{animation:none!important}
+@media (prefers-reduced-motion:reduce){.straal{animation:none}}
+.proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.proefknoppen .btn{flex:1 1 140px}
+.uitleg table{width:100%}
+.vinkjes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
+.vinkjes label{display:flex;align-items:center;gap:6px;min-height:44px}
+.vinkjes input{width:22px;height:22px}
+@media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Broeikaseffect <small>broeikasgassen, gevolgen en maatregelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=broeikaslab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="model" aria-pressed="true">Dampkring</button><button type="button" data-m="ijs" aria-pressed="false">Zee-ijs</button><button type="button" data-m="reken" aria-pressed="false">Rekenen</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="stage" id="stage"><div id="beeld" role="img" aria-label="Beeld"></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aansluiting, model en bronnen</summary>
+    <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Chemische reacties, paragraaf over het versterkte broeikaseffect: drie broeikasgassen, hoe het versterkte broeikaseffect ontstaat, gevolgen en maatregelen, plus het rekenvoorbeeld met benzine. De 5 leerdoelen staan bij Oefentoetsen (bank <i>Broeikaseffect</i>) en in <i>Zo leer je dit</i>. Zure regen, cfk’s en stikstofverbindingen (4 vmbo-TL) staan bij <a href="../verbranding/">Verbranden en blussen</a>.</p>
+    <p><b>Model.</b> Het beeld laat alleen zien of er <i>meer of minder</i> warmte wordt vastgehouden. Het geeft geen temperatuur en is geen klimaatvoorspelling. CO₂-gehaltes: 0,028 vol.% (vóór de industriële revolutie) en ruim 0,04 vol.% (methode: 0,041 vol.%).</p>
+    <p><b>Rekenen.</b> Molecuulmassa’s met atoommassa’s op één decimaal (C 12,0; H 1,0; O 16,0), zoals in <a href="../chemisch-rekenlab/">Chemisch rekenen</a>. Daarmee geeft 28 kg benzine 86,5 kg CO₂. De methode rondt tussendoor af en komt op 88 kg. Dichtheid benzine 0,70 kg/L (40 L = 28 kg).</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='broeikaslab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const groot=s=>s[0].toUpperCase()+s.slice(1);
+
+/* =====================================================================
+   BEELD
+   ===================================================================== */
+const B={modus:'model',co2:1,ch4:true,n2o:true,stap:5,b:'octaan',kg:28,toon:2,gepauzeerd:false};
+const SVG0='<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>';
+const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${esc(t)}</text>`;
+const pijl=(x1,y1,x2,y2,kl,cl='')=>`<path class="${cl}" d="M${x1} ${y1} L${x2} ${y2}" stroke="${kl}" stroke-width="3.5" fill="none" marker-end="url(#pk${kl.slice(1)})"/>`;
+const marker=kl=>`<marker id="pk${kl.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${kl}"/></marker>`;
+function tekenModel(){
+  const st=B.stap,v=K.vasthouden({co2:B.co2,ch4:B.ch4,n2o:B.n2o});let s=SVG0+`<defs>${marker('#e0a800')}${marker('#c2410c')}</defs>`;
+  s+=`<path d="M0 200 Q180 150 360 200 V260 H0 Z" fill="#7fae6a"/><path d="M0 200 Q180 150 360 200" fill="none" stroke="#1d211c" stroke-width="2"/>`;
+  s+=`<path d="M0 120 Q180 60 360 120 V150 Q180 92 0 150 Z" fill="#dbeafe" fill-opacity=".8"/>`+T(352,112,'dampkring',{a:'end',s:11,c:'#334155'});
+  s+=`<circle cx="36" cy="34" r="22" fill="#fde047" stroke="#1d211c" stroke-width="1.5"/>`+T(36,72,'zon',{a:'middle',s:12});
+  if(st>=1)s+=pijl(60,44,130,172,'#e0a800','straal')+pijl(70,30,200,166,'#e0a800','straal');
+  const n=Math.round((v-1)*10)+3;
+  if(st>=3){for(let i=0;i<n;i++){const x=20+((i*67)%320),t=x/360,y=120*(1-t+t*t)+8+((i*29)%18);s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${i%5===3&&B.ch4?'#a3a3a3':i%7===5&&B.n2o?'#60a5fa':'#4a4a4a'}" stroke="#1d211c" stroke-width=".8"/>`;}}
+  if(st>=2){s+=pijl(240,168,300,20,'#c2410c','straal');const terug=Math.max(1,Math.round((v-.6)*3));for(let i=0;i<terug;i++){const x=150+i*36;s+=pijl(x,172,x+16,118,'#c2410c','straal')+pijl(x+18,116,x+26,164,'#c2410c','straal');}}
+  const h=Math.min(100,30+(v-1)*70);s+=`<rect x="320" y="150" width="16" height="100" rx="8" fill="#fff" stroke="#1d211c"/><rect x="322" y="${250-h}" width="12" height="${h-2}" rx="6" fill="#dc2626"/>`;
+  s+=T(180,250,st>=3?K.oordeel(v):K.WERKING[Math.max(0,Math.min(st,5)-1)].t,{a:'middle',s:12,w:700});
+  return [s+'</svg>',`Aarde en dampkring. Gele pijlen: straling van de zon. Rode pijlen: warmte die de aarde uitstraalt; een deel wordt vastgehouden. ${st>=3?K.oordeel(v):''}`];
+}
+function tekenIjs(){
+  const st=B.stap;let s=SVG0+`<defs>${marker('#e0a800')}${marker('#c2410c')}</defs>`;
+  const ijs=Math.max(0,200-st*60);
+  s+=`<rect x="0" y="150" width="360" height="110" fill="#1e3a5f"/><rect x="${180-ijs/2}" y="142" width="${ijs}" height="16" rx="6" fill="#f8fafc" stroke="#1d211c"/>`;
+  s+=`<circle cx="36" cy="34" r="22" fill="#fde047" stroke="#1d211c" stroke-width="1.5"/>`;
+  s+=pijl(60,50,150,140,'#e0a800','straal');
+  if(ijs>100)s+=pijl(150,140,230,60,'#e0a800','straal')+T(236,58,'weerkaatst',{s:12});
+  if(st>=1)s+=pijl(70,56,300,170,'#e0a800','straal')+T(250,200,'opgenomen door water',{a:'middle',s:12,c:'#fff'});
+  const L=['Wit ijs weerkaatst veel zonlicht.','De temperatuur stijgt: het ijs smelt.','Het donkere water neemt meer zonlicht op.','Het wordt nog warmer: het ijs smelt sneller.'];
+  s+=T(180,250,L[Math.min(st,3)],{a:'middle',s:12,w:700,c:'#fff'});
+  return [s+'</svg>',`Zee-ijs: ${L[Math.min(st,3)]}`];
+}
+function tekenReken(){
+  const b=K.BRANDSTOFREKEN.find(x=>x.id===B.b),v=K.verhouding(b),uit=K.co2Van(b,B.kg);let s=SVG0;
+  s+=T(180,28,b.vgl,{a:'middle',w:700,s:14});
+  const rij=(y,naam,a,c,d)=>`<rect x="20" y="${y}" width="320" height="44" fill="#fff" stroke="#c9d3e0"/>`+T(30,y+28,naam,{w:700})+T(170,y+28,a,{a:'middle'})+T(230,y+28,c,{a:'middle'})+T(300,y+28,d,{a:'middle',w:700});
+  s+=T(170,66,'verhouding',{a:'middle',s:11,c:'#555'})+T(230,66,'1',{a:'middle',s:11,c:'#555'})+T(300,66,'echt (kg)',{a:'middle',s:11,c:'#555'});
+  s+=rij(76,b.f,B.toon>=1?K.fmt(v.links,0):'?',B.toon>=2?'1':'',String(B.kg).replace('.',','));
+  s+=rij(124,'CO₂',B.toon>=1?K.fmt(v.rechts,0):'?',B.toon>=2?K.fmt(v.rechts/v.links,2):'',B.toon>=2?K.fmt(uit):'?');
+  s+=T(180,200,`${b.kb} × ${K.fmt(b.mb)} u  :  ${b.kc} × 44,0 u`,{a:'middle',s:12});
+  if(b.dichtheid)s+=T(180,224,`dichtheid ${b.naam.split(' ')[0]}: ${String(b.dichtheid).replace('.',',')} kg/L`,{a:'middle',s:12,c:'#555'});
+  return [s+'</svg>',`Verhoudingstabel voor ${b.naam}: ${B.kg} kg geeft ${B.toon>=2?K.fmt(uit)+' kg':'?'} CO₂.`];
+}
+function tekenBeeld(){const f={model:tekenModel,ijs:tekenIjs,reken:tekenReken}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
+  document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
+function zetBeeld(b={}){Object.assign(B,{co2:1,ch4:true,n2o:true,stap:b.modus==='ijs'?0:5,toon:2},b);tekenBeeld();}
+function naStap(na){if(!na)return;Object.assign(B,na);tekenBeeld();}
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;if(B.modus==='ijs')B.stap=Math.min(B.stap,3);tekenBeeld();if(TAB==='vrij'){V.onderdeel=B.modus;bewaar('vrij',V);startVrij();renderVrij();}});
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+const params=new URLSearchParams(location.search),TABS=['oefen','vrij','uitleg'];
+let TAB=TABS.includes(params.get('tab'))?params.get('tab'):TABS.includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
+function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
+  if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
+document.querySelectorAll('nav.tabs button').forEach((b,i,all)=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=all[(i+d+all.length)%all.length];n.focus();kiesTab(n.dataset.tab);}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();if(Q)return renderVraag();
+  const next=K.LEVELS.find(l=>!PROG[l.id]?.mastered)||K.LEVELS.at(-1);
+  zetBeeld({modus:'model',co2:1});caption('Broeikaseffect','Kies een onderdeel. In het beeld zie je de aarde en de dampkring.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=broeikaseffect">oefentoets Broeikaseffect</a>.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.st=K.stappenBijHulp(Q,R.support);Q.focus=false;zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHTML(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;return `<p class="hand">${esc(t)}</p>`;}
+function stapHTML(s,k){const klaar=k<Q.stap,actief=k===Q.stap;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${k+1}</span>${esc(s.titel)}</h3>${actief?hintHTML(s.hint):''}
+    <div class="choices">${s.opties.map((o,i)=>`<button type="button" class="choice ${klaar&&i===s.goed?'ok':''}" data-k="${k}" data-o="${i}" ${!actief?'disabled':''}>${esc(o)}</button>`).join('')}</div><div class="fb" id="fb${k}" aria-live="polite"></div></section>`;}
+function renderVraag(){
+  const L=K.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.2rem,3.2vw,1.6rem)">${esc(Q.big)}</div></div>
+    ${Q.st.slice(0,Q.stap+1).map((s,k)=>stapHTML(s,k)).join('')}<div id="nextwrap"></div>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=+b.dataset.o,s=Q.st[k];
+    if(o===s.goed){b.classList.add('ok');stapGoed(k);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+k);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fb?.[o]||'Kijk nog eens naar de hint.')} Kies een ander antwoord.`;const h=b.closest('.step').querySelector('[data-hint]');if(h)h.click();}});
+  if(Q.focus)$('#left').querySelector('.choice:not(:disabled)')?.focus();
+}
+function stapGoed(k){const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
+  if(Q.stap<Q.st.length){renderVraag();const fb=$('#fb'+k);fb.className='fb good';fb.innerHTML='<b>Goed!</b>';return;}
+  const schoon=!Q.fout,last=Q.st.at(-1);R.res.push({ok:schoon,t:`${Q.tag}: ${last.opties[last.goed]}`});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';
+  caption(esc(last.opties[last.goed]),'Kijk naar het beeld.');
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}
+function adapt(schoon){const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}return '';}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul><div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();}
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+let V=lees('vrij',{onderdeel:'model',co2:1,ch4:true,n2o:true,stap:0,b:'octaan',kg:28});
+if(!['model','ijs','reken'].includes(V.onderdeel))V.onderdeel='model';
+const ONDERDELEN=[['model','Dampkring: meer of minder broeikasgassen'],['ijs','Zee-ijs: een proces dat zichzelf versterkt'],['reken','CO₂-uitstoot berekenen']];
+function startVrij(){const o=V.onderdeel;
+  if(o==='model')zetBeeld({modus:'model',co2:V.co2,ch4:V.ch4,n2o:V.n2o});
+  if(o==='ijs')zetBeeld({modus:'ijs',stap:V.stap||0});
+  if(o==='reken')zetBeeld({modus:'reken',b:V.b,kg:V.kg,toon:2});
+  caption(esc(ONDERDELEN.find(x=>x[0]===o)[1]),'Hier zijn geen opgaven en geen score.');}
+function renderVrij(){
+  const o=V.onderdeel;let extra='';
+  if(o==='model')extra=`<label class="small" for="vco2">Hoeveel CO₂ in de lucht?</label><select id="vco2">${K.CO2_NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===V.co2?'selected':''}>${esc(n.naam)} (${esc(n.vol)})</option>`).join('')}</select>
+    <div class="vinkjes"><label><input type="checkbox" id="vch4" ${V.ch4?'checked':''}> methaan (CH₄)</label><label><input type="checkbox" id="vn2o" ${V.n2o?'checked':''}> lachgas (N₂O)</label></div>
+    <p class="hand" id="voordeel"></p>`;
+  if(o==='ijs')extra=`<div class="proefknoppen"><button type="button" class="btn sec" id="vvor" ${(V.stap||0)<=0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="vvol" ${(V.stap||0)>=3?'disabled':''}>Volgende →</button></div>`;
+  if(o==='reken')extra=`<label class="small" for="vb">Brandstof</label><select id="vb">${K.BRANDSTOFREKEN.map(b=>`<option value="${b.id}" ${b.id===V.b?'selected':''}>${esc(b.naam)} (${b.f})</option>`).join('')}</select>
+    <label class="small" for="vkg">Massa brandstof (kg)</label><input id="vkg" type="number" min="0" max="1000" step="0.1" value="${V.kg}" inputmode="decimal">
+    <p class="small" id="vliter"></p>`;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Zet broeikasgassen aan of uit en kijk hoeveel warmte de dampkring vasthoudt. Het beeld laat alleen meer of minder zien, geen echte temperatuur.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (3 keuzes).</p>
+    <div class="pick"><label class="small" for="vond">Onderdeel</label><select id="vond">${ONDERDELEN.map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></div>
+    ${extra}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
+  $('#vond').onchange=e=>{V.onderdeel=e.target.value;V.stap=0;bewaar('vrij',V);startVrij();renderVrij();};
+  if(o==='model'){const zet=()=>{V.co2=+$('#vco2').value;V.ch4=$('#vch4').checked;V.n2o=$('#vn2o').checked;bewaar('vrij',V);startVrij();const v=K.vasthouden(V);$('#voordeel').textContent=`De dampkring houdt ${V.co2===0&&!V.ch4&&!V.n2o?'minder':'meer'} warmte vast: ${K.oordeel(v)}.`;caption(esc(K.oordeel(v)),'Hoe meer broeikasgassen, hoe meer warmte er wordt vastgehouden.');};
+    ['#vco2','#vch4','#vn2o'].forEach(s=>$(s).onchange=zet);zet();}
+  if(o==='ijs'){const ga=d=>{V.stap=(V.stap||0)+d;bewaar('vrij',V);startVrij();renderVrij();$(d>0?'#vvol':'#vvor')?.focus();};$('#vvor').onclick=()=>ga(-1);$('#vvol').onclick=()=>ga(1);}
+  if(o==='reken'){const zet=()=>{V.b=$('#vb').value;const kg=parseFloat(String($('#vkg').value).replace(',','.'));if(Number.isFinite(kg)&&kg>=0)V.kg=kg;bewaar('vrij',V);startVrij();const b=K.BRANDSTOFREKEN.find(x=>x.id===V.b);
+      $('#vliter').textContent=b.dichtheid?`${String(V.kg).replace('.',',')} kg ${b.naam.split(' ')[0]} is ongeveer ${K.fmt(V.kg/b.dichtheid)} liter.`:'';
+      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${String(V.kg).replace('.',',')} kg ${esc(b.naam)} geeft ${K.fmt(K.co2Van(b,V.kg))} kg CO₂.</b>`;caption(`${K.fmt(K.co2Van(b,V.kg))} kg CO₂`,esc(b.vgl));};
+    $('#vb').onchange=zet;$('#vkg').oninput=zet;zet();}
+}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALK=[
+  {t:'1. Straling van de zon',p:'De zon straalt energie naar de aarde. Die <b>warmt het aardoppervlak op</b>.',b:{modus:'model',stap:1},f:'zon → aarde'},
+  {t:'2. De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt <b>warmte</b> (infrarode straling) weer uit.',b:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},f:'aarde → ruimte'},
+  {t:'3. Broeikasgassen',p:'<b>Koolstofdioxide, methaan en lachgas</b> in de dampkring absorberen een deel van die warmte. Daardoor is het op aarde gemiddeld 15 °C: het broeikaseffect.',b:{modus:'model',stap:3,co2:0},f:'CO₂ · CH₄ · N₂O'},
+  {t:'4. Meer broeikasgassen',p:'Door het verbranden van <b>fossiele brandstoffen</b> stijgt het CO₂-gehalte: van 0,028 vol.% naar ruim 0,04 vol.%. Methaan komt vooral uit de landbouw (koeien).',b:{modus:'model',stap:3,co2:1},na:{co2:2},f:'0,028 → 0,041 vol.% CO₂'},
+  {t:'5. Het versterkte broeikaseffect',p:'Er wordt meer warmte vastgehouden en de temperatuur stijgt. Het deel dat door de mens komt, heet het <b>versterkte broeikaseffect</b>.',b:{modus:'model',stap:5,co2:2},f:'versterkt broeikaseffect'},
+  {t:'6. Gevolg: ijs smelt',p:'Wit ijs weerkaatst zonlicht. Smelt het, dan neemt het donkere water meer zonlicht op en wordt het nog warmer. Zo <b>versterkt het proces zichzelf</b>.',b:{modus:'ijs',stap:0},na:{stap:3},f:'temperatuur stijgt ↔ ijs smelt'},
+  {t:'7. Andere gevolgen',p:'De <b>zeespiegel stijgt</b>: warm water zet uit en landijs smelt. Er is vaker langdurige <b>droogte</b>.',b:{modus:'model',stap:5,co2:2},f:'zeespiegel · droogte'},
+  {t:'8. Maatregelen',p:'Minder fossiele brandstoffen verbranden: isoleren, de thermostaat lager, minder elektriciteit, fietsen. Minder <b>rundvlees en kaas</b> geeft minder methaan.',b:{modus:'model',stap:5,co2:1},na:{co2:0},f:'minder uitstoot'},
+  {t:'9. Uitstoot berekenen',p:'Met de kloppende vergelijking bepaal je de <b>massaverhouding</b>. 2 C₈H₁₈ : 16 CO₂ = 228 : 704. Dus 28 kg benzine (40 L) geeft 86,5 kg CO₂.',b:{modus:'reken',b:'octaan',kg:28,toon:2},f:'28 kg benzine → 86,5 kg CO₂'},
+];
+let W=0,speel=null;
+function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
+  if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:900);if(!stil)renderUitleg();}
+function renderUitleg(){const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card uitleg"><h2>Broeikasgassen</h2><table><thead><tr><th>gas</th><th>formule</th><th>belangrijkste bron</th></tr></thead><tbody>${K.BROEIKASGASSEN.map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.f)}</td><td>${esc(g.bron)}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card uitleg"><h2>Gevolgen</h2><ul>${K.GEVOLGEN.map(g=>`<li><b>${esc(g.t)}</b> ${esc(g.uitleg)}</li>`).join('')}</ul></section>
+  <section class="card uitleg"><h2>Maatregelen</h2><table><thead><tr><th>maatregel</th><th>minder uitstoot door</th></tr></thead><tbody>${K.MAATREGELEN.map(m=>`<tr><td>${esc(m.t)}</td><td>${esc(m.bron)}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card uitleg"><h2>Stappenplan: CO₂-uitstoot berekenen</h2><ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Bereken de massaverhouding: coëfficiënt × molecuulmassa (Binas).</li><li>Zet de verhouding in een verhoudingstabel.</li><li>Reken via 1 uit hoeveel kg CO₂ er ontstaat.</li></ol><p class="small">Meer oefenen: <a href="../chemisch-rekenlab/">Chemisch rekenen</a>.</p></section>`;
+  const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
+
+/* ---------- start ---------- */
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+if(TAB==='vrij')startVrij();if(TAB==='uitleg')gaWalk(0,true);
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
