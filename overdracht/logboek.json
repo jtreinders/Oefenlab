@@ -2366,5 +2366,29 @@
       "wiskunde/rekenlab/browser/app.js",
       "wiskunde/rekenlab/browser/uitleg/getallen.js"
     ]
+  },
+  {
+    "id": "voortplanting-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Voortplanting",
+    "omschrijving": "Bekijk de geslachtsorganen, schuif door de menstruatiecyclus en volg de bevruchting in een animatie. Zie hoe een baby groeit, ontdek hoe voorbehoedsmiddelen werken en oefen met acht onderwerpen.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      934
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/voortplantingslab.html",
+      "biologie/voortplanting/vp-app.js",
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-uitleg.js",
+      "biologie/voortplanting/vp-vragen.js",
+      "img/voortplantingslab.jpg"
+    ]
   }
 ]
