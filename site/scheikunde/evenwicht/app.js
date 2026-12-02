@@ -530,7 +530,12 @@ function nieuweVraag() {
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
   // het beeld: bij een verschuivingsvraag het juiste evenwicht, verder het NO₂-vat zonder getallen
   if (g.soort === 'verschuiving' && g.reactie) { lab.toonGetallen = true; kies(g.reactie, {van: 'evenwicht', V: g.reactie === 'fescn' ? 0.1 : undefined}); caption(g.vgl, 'Het evenwicht is ingesteld. Wat gebeurt er na de verandering?'); }
-  else { lab.toonGetallen = false; if (lab.id !== 'no2') kies('no2', {van: 'evenwicht'}); caption(lab.r.vgl, 'Het beeld geeft geen antwoord. Na je antwoord kun je verder kijken.'); }
+  else {
+    lab.toonGetallen = false;
+    const zelfde = g.rx && M.REACTIES[g.rx.id] ? g.rx.id : 'no2';   // reactie uit de databank die ook in het vat zit
+    if (lab.id !== zelfde) kies(zelfde, {van: 'evenwicht'});
+    caption(lab.r.vgl, 'Het beeld geeft geen antwoord. Na je antwoord kun je verder kijken.');
+  }
   render();
 }
 /* Elke vraag: prompt + stappen. Een stap: {titel, hint, toon, soort:'keuze'|'getal', ...} */
