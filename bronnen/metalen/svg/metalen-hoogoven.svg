@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260">
+  <defs>
+    <clipPath id="binnenruimte"><path d="M150 76 H210 L239 143 L219 178 V211 H141 V178 L121 143 Z"/></clipPath>
+  </defs>
+  <g stroke="#1d211c" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <g id="oven">
+      <path d="M139 65 H221 V79 L252 143 L231 180 V222 H129 V180 L108 143 L139 79 Z" fill="#d5d8dc"/>
+      <path d="M150 76 H210 L239 143 L219 178 V211 H141 V178 L121 143 Z" fill="#f3f6fb"/>
+      <path d="M148 65 L158 49 H202 L212 65 Z" fill="#d5d8dc"/>
+      <path d="M139 65 H221 M112 150 L123 154 M237 154 L248 150 M129 222 H231" fill="none"/>
+    </g>
+    <g id="heteZone" clip-path="url(#binnenruimte)">
+      <path d="M115 143 H245 L224 180 H136 Z" fill="#efb16b" stroke="none"/>
+    </g>
+    <g id="vulling" clip-path="url(#binnenruimte)">
+      <path d="M119 76 H241 V90 L214 94 L180 89 L151 95 L119 91 Z" fill="#a65d42"/>
+      <path d="M119 91 L151 95 L180 89 L214 94 L241 90 V105 L210 109 L179 104 L150 110 L119 106 Z" fill="#57595b"/>
+      <path d="M119 106 L150 110 L179 104 L210 109 L241 105 V120 L211 123 L179 119 L147 124 L119 121 Z" fill="#a65d42"/>
+      <path d="M119 121 L147 124 L179 119 L211 123 L241 120 V135 L218 139 L183 134 L148 139 L119 135 Z" fill="#57595b"/>
+      <path d="M119 135 L148 139 L183 134 L218 139 L241 135 V146 L213 150 L181 145 L148 151 L119 146 Z" fill="#a65d42"/>
+      <g fill="none" stroke-width="1.1">
+        <path d="M163 79 l5 5 m26 -4 l-4 5 M156 99 l6 4 m30 -7 l5 5 M143 114 l6 4 m24 -5 l-3 5 m35 -4 l5 5 M136 130 l5 4 m30 -6 l6 5 m26 -5 l5 4 m16 -5 l-4 5 M146 142 l5 4 m43 -5 l4 4"/>
+      </g>
+    </g>
+    <g id="ruwijzer">
+      <path d="M141 194 H219 V211 H141 Z" fill="#e58b36"/>
+      <path d="M219 201 H232 L271 217 H302 V223 H269 L230 207 H219 Z" fill="#e58b36"/>
+    </g>
+    <g id="slak">
+      <path d="M141 181 H219 V194 H141 Z" fill="#a4a7aa"/>
+      <path d="M219 184 H232 L260 193 H285 V199 H259 L231 190 H219 Z" fill="#a4a7aa"/>
+    </g>
+    <g id="heteLucht">
+      <path d="M61 154 H104 L140 168 L135 179 L101 165 H61 Z M299 154 H256 L220 168 L225 179 L259 165 H299 Z" fill="#d5d8dc"/>
+      <g fill="#a94c25" stroke="#a94c25">
+        <path d="M76 159 H102 L132 172" fill="none" stroke-width="2.3"/>
+        <path d="M132 172 L122 171 L125 164 Z"/>
+        <path d="M284 159 H258 L228 172" fill="none" stroke-width="2.3"/>
+        <path d="M228 172 L238 171 L235 164 Z"/>
+      </g>
+    </g>
+    <g id="hoogovengas">
+      <path d="M215 79 H241 V57 H293 V69 H253 V91 H219 Z" fill="#d5d8dc"/>
+      <path d="M235 84 H247 V63 H284" fill="none" stroke="#555b62" stroke-width="2"/>
+      <path d="M284 63 L276 59 V67 Z" fill="#555b62" stroke="#555b62"/>
+    </g>
+  </g>
+</svg>

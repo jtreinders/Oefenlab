@@ -120,7 +120,7 @@ const kies=a=>a[Math.floor(RNG()*a.length)];
 const hussel=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 function mk(goed,afl,fb={}){const uniek=[...new Set([goed,...afl.filter(x=>x!==goed)])].slice(0,5),o=hussel(uniek);return {opties:o,goed:o.indexOf(goed),fb:Object.fromEntries(o.map((x,i)=>[i,fb[x]]).filter(([,v])=>v))};}
 const keuze=(titel,goed,afl,{hint='',fb={},kern=false,na=null}={})=>({titel,type:'keuze',...mk(goed,afl,fb),hint,kern,na});
-const groot=s=>s[0].toUpperCase()+s.slice(1);
+const groot=s=>s.startsWith('ij')?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
 
 export const LEVELS=[
   {id:1,title:'Eigenschappen, edel en onedel',ex:'goud · ijzer · natrium',desc:'Wat hebben metalen gemeen? Welke metalen zijn edel, onedel of zeer onedel?'},

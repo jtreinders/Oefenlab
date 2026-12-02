@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" stroke="#1d211c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <g id="bak">
+    <path d="M43 118 H67 V209 H293 V118 H317 V230 H43 Z" fill="#d5d8dc"/>
+    <path d="M55 118 H67 V209 H293 V118 H305 V218 H55 Z" fill="#4a4a4a"/>
+    <path d="M43 118 H67 M293 118 H317" fill="none"/>
+  </g>
+  <g id="smelt">
+    <path d="M67 139 H293 V188 H67 Z" fill="#dbe5ed" class="kleurbaar"/>
+  </g>
+  <g id="aluminium">
+    <path d="M67 188 H293 V209 H67 Z" fill="#b1b8c0"/>
+  </g>
+  <g id="stroom" fill="none">
+    <path d="M164 65 H115 V88 M115 84 H235 V88 M175 84 V88" stroke-width="2.5"/>
+    <path d="M196 65 H331 V217 H305" stroke-width="2.5"/>
+    <rect x="164" y="51" width="32" height="28" rx="3" fill="#e2d6f7"/>
+    <path d="M305 217 H295" stroke-width="3"/>
+  </g>
+  <g id="elektroden">
+    <path d="M115 88 V110 M175 88 V110 M235 88 V110" fill="none" stroke-width="6" stroke="#777b80"/>
+    <rect x="99" y="106" width="32" height="55" rx="1" fill="#4a4a4a"/>
+    <rect x="159" y="106" width="32" height="55" rx="1" fill="#4a4a4a"/>
+    <rect x="219" y="106" width="32" height="55" rx="1" fill="#4a4a4a"/>
+  </g>
+  <g id="co2" fill="#f3f6fb" stroke-width="1.4">
+    <circle cx="93" cy="156.0" r="3"/><circle cx="87" cy="146.0" r="4"/><circle cx="94" cy="143.0" r="3"/>
+    <circle cx="137" cy="158.0" r="3"/><circle cx="143" cy="147.0" r="4"/>
+    <circle cx="153" cy="154.0" r="3"/><circle cx="198" cy="159.0" r="3"/><circle cx="204" cy="148.0" r="4"/>
+    <circle cx="213" cy="155.0" r="3"/><circle cx="258" cy="155.0" r="4"/><circle cx="264" cy="144.0" r="3"/><circle cx="258" cy="143.0" r="3"/>
+  </g>
+</svg>

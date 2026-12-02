@@ -22,6 +22,10 @@
 .proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .proefknoppen .btn{flex:1 1 140px}
 .uitleg table{width:100%}
+.illus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.illus figure{margin:0}
+.illus img{width:100%;height:auto;border-radius:8px;border:1px solid var(--ol-line);background:#fff}
+.illus figcaption{font-size:.85rem;color:var(--ol-soft)}
 .uitleg td,.uitleg th{overflow-wrap:anywhere}
 .schema{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .schema span{border:1.5px solid var(--ol-ink);border-radius:6px;padding:4px 8px;background:#fff;font-size:.9rem}
@@ -62,11 +66,12 @@ input[type=range]{width:100%;min-height:44px}
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Metalen: eigenschappen, edel en onedel, legeringen en karaat, zware metalen; corrosie, reactievergelijkingen en beschermen (verf, vet, rvs, gegalvaniseerd ijzer, blik); ertsen, blokschema, elektrolyse van aluminiumoxide, de hoogoven en staal; niet-hernieuwbare ertsen en recycling. De 15 leerdoelen staan ook bij Oefentoetsen (bank <i>Metalen</i>) en in <i>Zo leer je dit</i>.</p>
     <p><b>Indeling edel/onedel.</b> Volgt de methode: edel = goud, zilver, platina; zeer onedel = natrium, kalium, barium, calcium; onedel = onder andere ijzer, lood, aluminium, koper en zink. Koper heet in andere bronnen soms ‘half-edel’.</p>
     <p><b>Vergelijkingen.</b> De hoogovenreactie staat hier als Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g) en de elektrode als C(s) + O₂(g) → CO₂(g). In de methode staat CO(s) en C(g); dat zijn drukfouten. Oxideformules van zink, lood, natrium, kalium, calcium en barium staan niet in de methode; ze komen uit Binas.</p>
-    <p><b>Model.</b> Hoe snel een plaatje aangetast wordt, is een lesmodel zonder meetwaarden: edel = niet, zeer onedel = heftig met water, aluminium en zink vormen een beschermend oxidelaagje, ijzer roest het snelst in zeewater. Samenstellingen van legeringen zijn typische waarden. Formules oefenen: <a href="../formulelab.html">Formules en namen</a>; kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>.</p>
+    <p><b>Model.</b> Hoe snel een plaatje aangetast wordt, is een lesmodel zonder meetwaarden: edel = niet, zeer onedel = heftig met water, aluminium en zink vormen een beschermend oxidelaagje, ijzer roest het snelst in zeewater. Samenstellingen van legeringen zijn typische waarden. Tekeningen: ontworpen met ChatGPT op aanwijzing van JT, als SVG met lagen (bron: <code>bronnen/metalen/svg/</code>, bouwen met <code>bronnen/metalen/bouw.py</code>). De realistische illustraties onder Uitleg zijn ook met AI gemaakt; het zijn geen foto’s. Formules oefenen: <a href="../formulelab.html">Formules en namen</a>; kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>.</p>
   </details>
 </div>
 <script type="module">
 import * as K from './kern.js';
+import {SVG as TEKENING} from './beelden.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -75,7 +80,7 @@ const APP='metalenlab';
 const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
 const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
-const groot=s=>s[0].toUpperCase()+s.slice(1);
+const groot=s=>s.startsWith('ij')?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
 const fmt=x=>String(x).replace('.',',');
 
 /* =====================================================================
@@ -83,26 +88,27 @@ const fmt=x=>String(x).replace('.',',');
    ===================================================================== */
 const B={modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'geen',tijd:0,legering:'brons',karaat:null,vraag:false,stap:0,gepauzeerd:false};
 const SVG0='<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>';
-const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${esc(t)}</text>`;
+const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" stroke="none">${esc(t)}</text>`;
+/* Tekening met lagen: alleen de laag-id's in `aan` zijn zichtbaar. */
+function laag(naam,aan,{kleur=null,roest=null}={}){
+  const svg=new DOMParser().parseFromString(TEKENING[naam],'image/svg+xml').documentElement;
+  svg.querySelectorAll('g[id]').forEach(g=>{if(aan.includes(g.id))g.removeAttribute('display');else g.setAttribute('display','none');});
+  if(kleur)svg.querySelectorAll('.kleurbaar').forEach(e=>e.setAttribute('fill',kleur));
+  if(roest)svg.querySelectorAll('g[id^="roest-"]').forEach(e=>e.setAttribute('fill',roest));
+  return new XMLSerializer().serializeToString(svg);
+}
+const metLabels=(svg,labels)=>svg.replace(/<\/svg>\s*$/,labels+'</svg>');
+const binnen=naam=>TEKENING[naam].replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
 function vlekken(n,kleur,x0,y0,w,h){let s='';for(let i=0;i<n;i++){const x=x0+((i*53)%w),y=y0+((i*37)%h),r=4+(i*7)%9;s+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" fill="${kleur}" fill-opacity=".9"/>`;}return s;}
 function tekenCorrosie(){
-  const m=K.metaal(B.metaal),a=K.aantasting(B.metaal,B.omg,B.besch),t=B.tijd?1:0,nat=['zee','water'].includes(B.omg);
-  let s=SVG0;
-  if(nat)s+=`<path d="M70 120 H290 V226 Q290 240 276 240 H84 Q70 240 70 226 Z" fill="${B.omg==='zee'?'#cfe3ef':'#dcecf7'}"/><path d="M64 60 H70 V226 Q70 242 86 242 H274 Q290 242 290 226 V60 H296" fill="none" stroke="#1d211c" stroke-width="3"/>`;
-  else s+=B.omg==='vochtig'?vlekken(14,'#bcd7ea',40,40,280,40):'';
-  const x=110,y=nat?150:110,w=140,h=60;
-  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${m.kleur}" stroke="#1d211c" stroke-width="2"/>`;
-  const lg={verf:['#3f6fb5',.95],vet:['#e8d48a',.6],zink:['#b8c0c8',.95],tin:['#e3e6ea',.95]}[B.besch];
-  if(lg)s+=`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" rx="6" fill="${lg[0]}" fill-opacity="${lg[1]}" stroke="#1d211c" stroke-width="1"/>`;
-  if(t&&a.mate>0&&!lg){
-    if(a.laag)s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${m.oxideKleur}" fill-opacity=".55" stroke="#8a8f96" stroke-dasharray="3 2"/>`;
-    else s+=vlekken(Math.round(4+a.mate*26),m.oxideKleur||'#a3521f',x+8,y+6,w-16,h-12);
-    if(a.heftig)for(let i=0;i<8;i++)s+=`<circle class="bel" cx="${x+10+i*17}" cy="${y-6}" r="${3+i%3}" fill="#fff" stroke="#1d211c" stroke-width="1" style="animation-delay:${(i%5)*.3}s"/>`;
-  }
-  s+=T(180,32,`${groot(m.naam)} (${m.s}) · ${K.OMGEVINGEN.find(o=>o.id===B.omg).naam}`,{a:'middle',w:700,s:14});
-  s+=T(180,y+h+30,t?(a.mate===0?'na lange tijd: geen aantasting':a.laag?`na lange tijd: dun laagje ${m.oxideNaam}`:a.heftig?'reageert heftig: waterstofgas':`na lange tijd: ${m.oxideNaam||'aangetast'}`):'nieuw plaatje',{a:'middle'});
-  if(lg)s+=T(180,y-14,`beschermd met: ${K.BESCHERMINGEN.find(b=>b.id===B.besch).naam}`,{a:'middle',s:12});
-  return [s+'</svg>',`Plaatje ${m.naam} in ${K.OMGEVINGEN.find(o=>o.id===B.omg).naam}. ${t?a.uitleg:'Nog niet aangetast.'}`];
+  const m=K.metaal(B.metaal),a=K.aantasting(B.metaal,B.omg,B.besch),t=B.tijd?1:0,omg=K.OMGEVINGEN.find(o=>o.id===B.omg);
+  const aan=['plaatje','omgeving-'+B.omg];if(B.besch!=='geen')aan.push('laag-'+B.besch);
+  if(t&&a.mate>0&&B.besch==='geen'){if(a.laag)aan.push('oxidelaag');else if(a.heftig)aan.push('gasbellen');else aan.push('roest-'+(a.mate<.34?1:a.mate<.67?2:3));}
+  const status=t?(a.mate===0?'na lange tijd: geen aantasting':a.laag?`na lange tijd: dun laagje ${m.oxideNaam}`:a.heftig?'reageert heftig: waterstofgas':`na lange tijd: ${m.oxideNaam||'aangetast'}`):'nieuw plaatje';
+  let lab=T(180,30,`${groot(m.naam)} (${m.s}) · ${omg.naam}`,{a:'middle',w:700,s:14})+T(180,252,status,{a:'middle'});
+  if(B.besch!=='geen')lab+=T(180,50,`beschermd met: ${K.BESCHERMINGEN.find(b=>b.id===B.besch).naam}`,{a:'middle',s:12});
+  const svg=metLabels(laag('corrosie',aan,{kleur:m.kleur,roest:m.oxideKleur&&m.id!=='fe'?m.oxideKleur:null}),lab);
+  return [svg,`Plaatje ${m.naam} in ${omg.naam}. ${t?a.uitleg:'Nog niet aangetast.'}`];
 }
 function tekenLegering(){
   let s=SVG0;
@@ -114,26 +120,27 @@ function tekenLegering(){
   if(!L||B.vraag){s+=T(180,130,'Welke metalen zitten erin?',{a:'middle',w:700,s:16})+T(180,160,'?',{a:'middle',w:700,s:40});return [s+'</svg>','Een legering waarvan de samenstelling nog geheim is.'];}
   s+=T(180,30,L.naam,{a:'middle',w:700,s:16})+T(180,50,L.toepassing,{a:'middle',s:12});
   let x=20;for(const [d,p] of L.delen){const w=320*p/100;s+=`<rect x="${x}" y="70" width="${w}" height="70" fill="${K.DEELKLEUR[d]||'#999'}" stroke="#1d211c"/>`;if(w>34)s+=T(x+w/2,110,`${p}%`,{a:'middle',w:700,c:d==='koolstof'?'#fff':'#1d211c'});x+=w;}
-  L.delen.forEach(([d,p],i)=>{s+=`<rect x="${24+(i%3)*110}" y="${160+Math.floor(i/3)*26}" width="14" height="14" fill="${K.DEELKLEUR[d]}" stroke="#1d211c"/>`+T(44+(i%3)*110,172+Math.floor(i/3)*26,`${d} ${p}%`,{s:12});});
-  s+=T(180,232,'typische samenstelling (massa%)',{a:'middle',s:11,c:'#555'});
+  L.delen.forEach(([d,p],i)=>{s+=`<rect x="24" y="${156+i*20}" width="14" height="14" fill="${K.DEELKLEUR[d]}" stroke="#1d211c"/>`+T(44,168+i*20,`${d} ${p}%`,{s:12});});
+  const cel={brons:[0,0],messing:[120,0],amalgaam:[240,0],soldeer:[0,130],rvs:[120,130],goud14:[240,130]}[L.id];
+  if(cel)s+=`<svg x="220" y="146" width="120" height="104" viewBox="${cel[0]} ${cel[1]+8} 120 112">${binnen('legeringen')}</svg>`;
+  s+=T(24,250,'typische samenstelling (massa%)',{s:11,c:'#555'});
   return [s+'</svg>',`${L.naam}: ${L.delen.map(([d,p])=>`${p}% ${d}`).join(', ')}.`];
 }
 function tekenHoogoven(){
-  const st=B.stap;let s=SVG0;
-  s+=`<path d="M130 30 H230 L262 150 L240 220 H120 L98 150 Z" fill="#f1ede6" stroke="#1d211c" stroke-width="3"/>`;
-  for(let i=0;i<6;i++)s+=`<rect x="${138+(i%2)*4}" y="${40+i*16}" width="${84-(i%2)*8}" height="10" fill="${i%2?'#3a3a3a':'#a3521f'}" fill-opacity="${st>=0?.85:.3}"/>`;
-  if(st>=1)s+=`<path d="M60 175 H110" stroke="#c2410c" stroke-width="5" marker-end="url(#pk)"/><path d="M300 175 H250" stroke="#c2410c" stroke-width="5" marker-end="url(#pk)"/>`+T(18,168,'hete lucht',{s:12})+T(286,168,'hete lucht',{s:12});
-  if(st>=1)s+=`<ellipse class="gloed" cx="180" cy="168" rx="52" ry="16" fill="#f59e0b" fill-opacity=".6"/>`;
-  if(st>=2)s+=`<rect x="128" y="190" width="104" height="24" fill="#e07a2e"/>`+T(180,207,'ruwijzer (l)',{a:'middle',s:12,w:700});
-  if(st>=3)s+=`<rect x="128" y="180" width="104" height="10" fill="#8d8f86"/>`+`<path d="M232 206 H300" stroke="#e07a2e" stroke-width="6"/>`+T(304,210,'ruwijzer',{s:12})+`<path d="M232 184 H300" stroke="#8d8f86" stroke-width="6"/>`+T(304,188,'slak',{s:12});
-  if(st>=4)s+=`<path d="M180 30 V8" stroke="#64748b" stroke-width="5"/>`+T(188,16,'hoogovengas',{s:12});
-  s+=`<defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker></defs>`;
-  s+=T(18,40,'ijzererts',{s:12,c:'#a3521f',w:700})+T(18,56,'+ cokes',{s:12,w:700});
-  const H=K.HOOGOVEN[Math.min(st,4)];s+=T(180,248,H.f,{a:'middle',s:12,w:700});
-  return [s+'</svg>',`Hoogoven, stap ${Math.min(st,4)+1}: ${H.p}`];
+  const st=Math.min(B.stap,4),aan=['oven','vulling'];
+  if(st>=1)aan.push('heteLucht','heteZone');if(st>=2)aan.push('ruwijzer');if(st>=3)aan.push('slak');if(st>=4)aan.push('hoogovengas');
+  let lab=T(14,24,'ijzererts',{s:12,c:'#a3521f',w:700})+T(14,40,'+ cokes',{s:12,w:700});
+  if(st>=1)lab+=T(14,150,'hete lucht',{s:12})+T(346,150,'hete lucht',{s:12,a:'end'});
+  if(st>=3)lab+=T(290,198,'slak',{s:12});if(st>=2)lab+=T(304,222,'ruwijzer',{s:12});
+  if(st>=4)lab+=T(356,50,'hoogovengas',{s:12,a:'end'});
+  const H=K.HOOGOVEN[st];lab+=T(180,252,H.f,{a:'middle',s:12,w:700});
+  return [metLabels(laag('hoogoven',aan),lab),`Hoogoven, stap ${st+1}: ${H.p}`];
 }
 function tekenAluminium(){
-  const st=B.stap;let s=SVG0;
+  const st=B.stap;
+  if(st===3){const lab=T(180,24,'elektrolyse van gesmolten aluminiumoxide',{a:'middle',w:700,s:13})+T(180,178,'gesmolten aluminiumoxide',{a:'middle',s:11})+T(180,200,'aluminium (l)',{a:'middle',s:11,w:700})+T(180,252,K.VGL.elektrolyse,{a:'middle',s:12,w:700});
+    return [metLabels(laag('elektrolyse',['bak','smelt','aluminium','stroom','elektroden','co2']),lab),`Elektrolyse: ${K.ALUMINIUM[3].p}`];}
+  let s=SVG0;
   K.ALUMINIUM.forEach((A,i)=>{const y=10+i*49,zicht=i<=st;s+=`<rect x="100" y="${y}" width="160" height="34" rx="6" fill="${zicht&&i===st?'#ede4fb':'#fff'}" stroke="#1d211c" stroke-width="1.6"/>`+T(180,y+22,zicht?A.blok:'?',{a:'middle',w:700});
     if(i<4)s+=`<path d="M180 ${y+34} V${y+49}" stroke="#1d211c" stroke-width="1.6"/>`;
     if(A.uit&&zicht)s+=`<path d="M260 ${y+17} H300" stroke="#1d211c" stroke-width="1.6"/><path d="M300 ${y+17} l-6 -4 v8 z" fill="#1d211c"/>`+T(304,y+21,A.uit,{s:12});});
@@ -272,6 +279,10 @@ const WALK=[
   {t:'10. Aluminium',p:'<b>Bauxiet</b> is aluminiumoxide met roest. Na het scheiden smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
   {t:'11. Recycling',p:'Ertsen zijn <b>niet-hernieuwbaar</b>. Metalen recyclen bespaart energie (vooral bij aluminium), voorkomt tekorten en vervuiling bij mijnbouw. Zo maak je een <b>gesloten kringloop</b>.',b:{modus:'aluminium',stap:0},f:'gesloten kringloop'},
 ];
+const ILLUSTRATIES=[['corrosie','IJzer roest: nieuw, een beetje en sterk gecorrodeerd.','Drie ijzeren plaatjes: blank, met roestvlekken en helemaal verroest.'],
+  ['hoogoven','Doorsnede van een hoogoven met laagjes erts en cokes, hete lucht en het aftappen van ruwijzer en slak.','Doorsnede van een hoogoven.'],
+  ['elektrolyse','Elektrolysebak met koolstofblokken in gesmolten aluminiumoxide; onderin vloeibaar aluminium.','Doorsnede van een elektrolysebak voor aluminium.'],
+  ['legeringen','Brons, messing, amalgaam, soldeertin, rvs en goud in het dagelijks leven.','Een bronzen beeld, een messing kraan, een kies met amalgaam, een soldeerbout, een rvs-spoelbak en een gouden ring.']];
 let W=0,speel=null;
 function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
   if(w.na)speel=setTimeout(()=>naStap(w.na),minder()?0:900);if(!stil)renderUitleg();}
@@ -290,7 +301,9 @@ function renderUitleg(){const w=WALK[W];
     <h3>Aluminium</h3><div class="schema">${K.ALUMINIUM.map(a=>`<span>${esc(a.blok)}</span>`).join('<i>→</i>')}</div><p class="small">Afvoer: roest (bij scheiden) en CO₂ (bij de elektrolyse). ${esc(K.VGL.elektrolyse)}</p>
     <h3>IJzer</h3><p class="small">${esc(K.VGL.co)}<br>${esc(K.VGL.hoogoven)}</p>
     <table><thead><tr><th>staalsoort</th><th>ijzer</th><th>koolstof</th><th>kenmerk</th></tr></thead><tbody>${K.STAAL.map(s=>`<tr><td>${esc(s.naam)}</td><td>${esc(s.fe)}</td><td>${esc(s.c)}</td><td>${esc(s.eig)}</td></tr>`).join('')}</tbody></table>
-    <p class="small">Een <b>blokschema</b> lees je van links naar rechts (of van boven naar beneden): in een blok staat een proces, bij de pijlen de stoffen.</p></section>`;
+    <p class="small">Een <b>blokschema</b> lees je van links naar rechts (of van boven naar beneden): in een blok staat een proces, bij de pijlen de stoffen.</p></section>
+  <section class="card uitleg"><h2>Zo ziet het eruit</h2><p class="small">Illustraties gemaakt met AI: geen foto’s. Echte hoogovens en elektrolysebakken zijn veel groter.</p>
+    <div class="illus">${ILLUSTRATIES.map(([f,t,alt])=>`<figure><img src="beeld/${f}-illustratie.webp" alt="${esc(alt)}" loading="lazy" width="960" height="640"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
