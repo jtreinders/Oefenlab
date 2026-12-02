@@ -17,6 +17,8 @@ function fb(soort, oordeel, tekst) {
 }
 function seg(sel, attr, waarde) { $$(sel + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === String(waarde) ? 'true' : 'false'); }); }
 function knoppen(sel, attr, cb) { $$(sel + ' button').forEach(function (b) { b.addEventListener('click', function () { cb(b.dataset[attr]); }); }); }
+var BRON_ANA = '<p class="bron">Tekening: Tsaitgaist, bewerkt door Sciencia58, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Uitsnede en Nederlandse namen: Oefenlab.</p>';
+function delenVan(fig, wie) { return fig === 'anatomie' ? F.anaDelen(wie) : VP.delen[fig]; }
 var ALLE_DELEN = {}; ['vrouw', 'man', 'uitwendig'].forEach(function (k) { var d = VP.delen[k]; Object.keys(d).forEach(function (id) { ALLE_DELEN[id] = d[id]; }); });
 
 /* ================= tabbladen ================= */
@@ -49,7 +51,7 @@ function toonFig(doos, naam, opt, cap) {
   var o = {}; Object.keys(opt).forEach(function (k) { o[k] = opt[k]; });
   if (cap) { cap.textContent = ''; o.bijschrift = cap; }
   var fig = F[naam](o);
-  doos.innerHTML = VP.uniek(fig.svg);
+  doos.innerHTML = VP.uniek(fig.svg) + (naam === 'anatomie' ? BRON_ANA : '');
   return fig.start ? fig.start(doos) : null;
 }
 
@@ -121,28 +123,35 @@ wegTab.vrij = stopVrij;
 
 /* --- geslachtsorganen: bekijken, volg de cel, benoemen --- */
 function vOrganen() {
-  var wie = vt('wie', 'vrouw'), modus = vt('modus', 'bekijk');
-  if (wie === 'uitwendig' && modus === 'volg') modus = 'bekijk';
+  var wie = vt('wie', 'vrouw'), modus = vt('modus', 'bekijk'), ana = wie !== 'uitwendig' && vt('ana', false);
+  if ((wie === 'uitwendig' || ana) && modus === 'volg') modus = 'bekijk';
+  var figNaam = ana ? 'anatomie' : wie;
   $('#v-boven').innerHTML = '<div class="ol-seg" role="group" aria-label="Welke organen?" id="o-wie" style="margin-bottom:10px">' +
     '<button data-w="vrouw">Inwendig vrouw</button><button data-w="man">Inwendig man</button><button data-w="uitwendig">Uitwendig</button></div>';
   seg('#o-wie', 'w', wie);
   knoppen('#o-wie', 'w', function (w) { vzet('wie', w); tekenDeel(); });
+  if (wie !== 'uitwendig') {
+    $('#v-boven').insertAdjacentHTML('beforeend', '<div class="ol-seg" role="group" aria-label="Weergave" id="o-ana" style="margin-bottom:10px"><button data-a="0">Schema</button><button data-a="1">Anatomie (van opzij)</button></div>');
+    seg('#o-ana', 'a', ana ? '1' : '0');
+    knoppen('#o-ana', 'a', function (a) { vzet('ana', a === '1'); tekenDeel(); });
+  }
   var p = $('#v-paneel');
-  p.innerHTML = '<div class="ol-seg" role="group" aria-label="Wat wil je doen?" id="o-modus"><button data-m="bekijk">Bekijken</button>' + (wie !== 'uitwendig' ? '<button data-m="volg">' + (wie === 'man' ? 'Volg de zaadcellen' : 'Volg de eicel') + '</button>' : '') + '<button data-m="benoem">Benoemen</button></div><div id="o-inhoud" style="display:flex;flex-direction:column;gap:10px"></div>';
+  p.innerHTML = '<div class="ol-seg" role="group" aria-label="Wat wil je doen?" id="o-modus"><button data-m="bekijk">Bekijken</button>' + (wie !== 'uitwendig' && !ana ? '<button data-m="volg">' + (wie === 'man' ? 'Volg de zaadcellen' : 'Volg de eicel') + '</button>' : '') + '<button data-m="benoem">Benoemen</button></div><div id="o-inhoud" style="display:flex;flex-direction:column;gap:10px"></div>';
   seg('#o-modus', 'm', modus);
   knoppen('#o-modus', 'm', function (m) { vzet('modus', m); tekenDeel(); });
-  var inh = $('#o-inhoud'), D = VP.delen[wie];
+  var inh = $('#o-inhoud'), D = delenVan(figNaam, wie);
   if (modus === 'bekijk') {
     inh.innerHTML = '<div class="info" id="o-info" aria-live="polite"><p class="ol-muted" style="margin:0">Klik op een orgaan of op een naam. Of gebruik Tab en Enter.</p></div>' +
-      (wie === 'man' ? '<details class="vraagje"><summary>Waarom zie ik de blaas en het schaambeen?</summary><p>Die horen niet bij de voortplantingsorganen. Ze helpen je om te zien waar alles in het lichaam ligt. De voorkant van het lichaam is links.</p></details>' : '') +
+      (ana ? '<details class="vraagje"><summary>Waarom ziet dit er anders uit dan het schema?</summary><p>Dit is een tekening van opzij, met de organen op hun echte plek tussen de blaas en de endeldarm. In het schema zijn de organen uit elkaar gelegd, zodat je ze beter ziet.</p></details>' : '') +
+      (wie === 'man' && !ana ? '<details class="vraagje"><summary>Waarom zie ik de blaas en het schaambeen?</summary><p>Die horen niet bij de voortplantingsorganen. Ze helpen je om te zien waar alles in het lichaam ligt. De voorkant van het lichaam is links.</p></details>' : '') +
       (wie === 'uitwendig' ? '<details class="vraagje"><summary>Ziet het er bij iedereen zo uit?</summary><p>Nee. Dit is een sterk vereenvoudigde tekening. Geslachtsorganen verschillen in vorm, kleur en grootte. Dat is normaal.</p></details>' : '');
-    vStop = toonFig($('#v-fig'), wie, {klik: function (id, d) { $('#o-info').innerHTML = '<h3>' + esc(hoofd(d.naam)) + '</h3><p>' + esc(d.tekst) + '</p>'; }});
+    vStop = toonFig($('#v-fig'), figNaam, {wie: wie, klik: function (id, d) { $('#o-info').innerHTML = '<h3>' + esc(hoofd(d.naam)) + '</h3><p>' + esc(d.tekst) + '</p>'; }});
   } else if (modus === 'volg') {
     inh.innerHTML = '<p style="margin:0">' + (wie === 'man' ? 'Volg de weg van de zaadcellen bij een zaadlozing.' : 'Volg de eicel van de eierstok naar de baarmoeder.') + ' Druk op ▶ om opnieuw af te spelen.</p>' +
       '<details class="vraagje"><summary>Gaat het in het echt ook zo snel?</summary><p>Nee. ' + (wie === 'man' ? 'Een zaadlozing duurt maar een paar seconden. De zaadcellen zijn in het echt veel kleiner en er zijn er miljoenen.' : 'De eicel doet een paar dagen over de weg door de eileider. Hier is dat sterk versneld.') + '</p></details>';
     vStop = toonFig($('#v-fig'), 'weg', {wie: wie}, $('#v-cap'));
   } else {
-    var ids = Object.keys(D).filter(function (id) { return id !== 'blaas' && id !== 'schaambeen' && id !== 'anus'; });
+    var ids = Object.keys(D).filter(function (id) { return ['blaas', 'schaambeen', 'anus', 'endeldarm'].indexOf(id) < 0; });
     var reeks = schud(ids), ri = 0, score = 0, wacht = false;
     inh.innerHTML = '<p style="margin:0">De namen zijn weg. Klik op het onderdeel dat gevraagd wordt.</p><p class="vraag" id="o-doel" aria-live="polite"></p><div id="o-bfb" aria-live="polite"></div><div class="ol-row"><button class="ol-btn-ghost" id="o-bopn">Opnieuw</button><span class="ol-muted" id="o-bscore"></span></div>';
     var doos = $('#v-fig');
@@ -151,7 +160,7 @@ function vOrganen() {
       $('#o-doel').textContent = 'Klik op: ' + D[reeks[ri]].naam + '.';
       $('#o-bscore').textContent = (ri + 1) + ' van de ' + reeks.length;
     }
-    vStop = toonFig(doos, wie, {namen: false, klik: function (id) {
+    vStop = toonFig(doos, figNaam, {wie: wie, namen: false, klik: function (id) {
       if (wacht || ri >= reeks.length) return;
       var doel = reeks[ri], svg = $('svg', doos);
       $$('.vp-hit', svg).forEach(function (g) { g.classList.remove('goed', 'fout', 'gekozen'); });
@@ -381,6 +390,10 @@ function plaatVragen() {
   [['vrouw', ['eierstok', 'eileider', 'baarmoeder', 'slijmvlies', 'baarmoedermond', 'vagina']], ['man', ['teelbal', 'bijbal', 'zaadleider', 'zaadblaasje', 'prostaat', 'plasbuis', 'zwellichaam', 'eikel']], ['uitwendig', ['clitoris', 'vaginaopening', 'binnenschaamlippen', 'voorhuid_u', 'balzak_u']]].forEach(function (x) {
     x[1].forEach(function (id) { r.push({o: 'organen', type: 'wijs', fig: x[0], q: 'Klik in de tekening op: ' + VP.delen[x[0]][id].naam + '.', a: id}); });
   });
+  [['vrouw', ['eierstok', 'eileider', 'baarmoeder', 'baarmoederhals', 'vagina']], ['man', ['teelbal', 'bijbal', 'zaadleider', 'zaadblaasje', 'prostaat', 'plasbuis']]].forEach(function (x) {
+    var D = F.anaDelen(x[0]);
+    x[1].forEach(function (id) { r.push({o: 'organen', type: 'wijs', fig: 'anatomie', wie: x[0], q: 'Deze tekening is van opzij. Klik op: ' + D[id].naam + '.', a: id}); });
+  });
   return r;
 }
 function nieuweRonde() {
@@ -437,7 +450,7 @@ function toonVraag() {
     antw = true;
   } else if (v.type === 'wijs') {
     fd = document.createElement('div'); fd.className = 'figuur vraagfig'; inEl.appendChild(fd);
-    toonFig(fd, v.fig, {namen: false, klik: function (id) {
+    toonFig(fd, v.fig, {wie: v.wie, namen: false, klik: function (id) {
       if (nagekeken) return; antw = id;
       $('#o-fb').innerHTML = '<p class="ol-muted" style="margin:0">Gekozen. Klik op Controleer.</p>';
     }});
@@ -457,7 +470,7 @@ function toonVraag() {
       uitleg = ok ? 'Alles staat op de goede plek.' : aantalGoed + ' van de ' + v.items.length + ' staan goed. De goede volgorde is: ' + v.items.join(' → ') + '.';
     } else {
       if (antw == null) { $('#o-fb').innerHTML = fb('hint', 'Klik eerst op een onderdeel in de tekening.'); return; }
-      var D = VP.delen[v.fig];
+      var D = delenVan(v.fig, v.wie);
       ok = antw === v.a || D[antw].naam === D[v.a].naam;
       var svg = $('svg', fd);
       $$('.vp-hit', svg).forEach(function (g) { g.classList.remove('gekozen'); if (g.dataset.id === v.a) g.classList.add('goed'); else if (g.dataset.id === antw) g.classList.add('fout'); });
@@ -480,7 +493,7 @@ function toonVraag() {
       if (fout.length > 1) { var w = fout[Math.floor(Math.random() * fout.length)]; w.disabled = true; w.style.opacity = .4; if (antw === +w.dataset.i) antw = null; t = 'Eén fout antwoord is weggehaald.'; }
       else t = 'Er zijn nog maar twee antwoorden over. Denk goed na!';
     } else if (v.type === 'volgorde') t = 'De eerste is: ' + v.items[0] + '. De laatste is: ' + v.items[v.items.length - 1] + '.';
-    else t = VP.delen[v.fig][v.a].tekst.split('. ')[0] + '.';
+    else t = delenVan(v.fig, v.wie)[v.a].tekst.split('. ')[0] + '.';
     $('#o-fb').innerHTML = fb('hint', 'Hint.', t);
   }
   $('#o-controle').addEventListener('click', controleer);

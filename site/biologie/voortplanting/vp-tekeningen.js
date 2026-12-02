@@ -336,6 +336,49 @@ F.uitwendig = function (opt) {
   return {svg: s, start: function (root) { return koppelDelen(root, opt, UIT_DELEN); }};
 };
 
+/* ======================================================================
+   3b. Anatomie van opzij: tekening van Wikimedia Commons (CC BY-SA 4.0) met eigen Nederlandse namen
+   Tekening: Tsaitgaist, bewerkt door Sciencia58, "Anatomy of male and female human genitalia - blanc".
+   De app gebruikt een uitsnede (man of vrouw) en legt er klikbare punten en namen overheen.
+   ====================================================================== */
+var ANA_EXTRA = {
+  endeldarm: {naam: 'endeldarm', tekst: 'Hoort niet bij de voortplantingsorganen. Het is het laatste stuk van je darmen. In de tekening ligt de endeldarm achter de geslachtsorganen.'},
+  clitoris_a: {naam: 'clitoris', tekst: 'Het zichtbare deel, de eikel, is heel gevoelig. De rest van de clitoris ligt binnen in het lichaam en heeft zwellichamen, net als de penis.'},
+  schaamlippen_a: {naam: 'schaamlippen', tekst: 'Huidplooien die de openingen van de vagina en de plasbuis beschermen.'}
+};
+var ANA = {
+  man: {beeld: 'vp-anatomie-man.jpg', alt: 'Mannelijke geslachtsorganen van opzij gezien, als doorsnede. De voorkant van het lichaam is links.', punten: [
+    ['zaadleider', 305, 430, 'L', 300], ['schaambeen', 275, 440, 'L', 410], ['zwellichaam', 230, 515, 'L', 510], ['plasbuis', 330, 568, 'L', 600],
+    ['penis', 150, 640, 'L', 690], ['eikel', 150, 748, 'L', 770], ['balzak', 250, 800, 'L', 850],
+    ['blaas', 470, 375, 'R', 300], ['zaadblaasje', 597, 412, 'R', 390], ['prostaat', 480, 485, 'R', 480], ['endeldarm', 650, 560, 'R', 570],
+    ['bijbal', 325, 668, 'R', 660], ['teelbal', 300, 745, 'R', 790]]},
+  vrouw: {beeld: 'vp-anatomie-vrouw.jpg', alt: 'Vrouwelijke geslachtsorganen van opzij gezien, als doorsnede. De voorkant van het lichaam is links.', punten: [
+    ['eileider', 345, 212, 'L', 200], ['blaas', 380, 455, 'L', 380], ['schaambeen', 230, 470, 'L', 480], ['clitoris_a', 256, 602, 'L', 580], ['schaamlippen_a', 330, 648, 'L', 680],
+    ['eierstok', 415, 232, 'R', 160], ['baarmoeder', 520, 345, 'R', 260], ['slijmvlies', 452, 322, 'R', 340], ['baarmoederhals', 540, 425, 'R', 420], ['vagina', 470, 535, 'R', 500], ['endeldarm', 600, 560, 'R', 590]]}
+};
+function anaDelen(wie) {
+  var D = {}, bron = wie === 'man' ? MAN_DELEN : VROUW_DELEN;
+  ANA[wie].punten.forEach(function (p) { D[p[0]] = bron[p[0]] || MAN_DELEN[p[0]] || ANA_EXTRA[p[0]]; });
+  return D;
+}
+F.anatomie = function (opt) {
+  opt = opt || {};
+  var wie = opt.wie === 'man' ? 'man' : 'vrouw', A = ANA[wie], D = anaDelen(wie);
+  var s = svgOpen('-200 40 1440 840', A.alt, 'vp-plaat vp-ana' + (opt.namen === false ? ' zonder-namen' : '') + (opt.klik ? ' klik' : ''));
+  s += '<image href="' + A.beeld + '" x="0" y="0" width="900" height="934"/>';
+    A.punten.forEach(function (p) {
+    s += '<g class="vp-hit vp-anapunt" data-id="' + p[0] + '"><circle cx="' + p[1] + '" cy="' + p[2] + '" r="22" class="vp-hitvlak"/><circle cx="' + p[1] + '" cy="' + p[2] + '" r="9" class="vp-anabol"/></g>';
+  });
+  s += '<g class="vp-namen">' + A.punten.map(function (p) {
+    var links = p[3] === 'L', x = links ? 62 : 912, naam = D[p[0]].naam;
+    return deel(p[0], naam, '<g class="vp-lbl"><path class="vp-lijn vp-analijn" d="M' + (links ? x + 6 : x - 6) + ' ' + (p[4] - 9) + ' L' + p[1] + ' ' + p[2] + '"/><text class="halo" x="' + x + '" y="' + p[4] + '" text-anchor="' + (links ? 'end' : 'start') + '">' + naam + '</text></g>');
+  }).join('') + '</g>';
+  s += T(62, 80, '← voorkant', 'end', 'zacht');
+  s += '</svg>';
+  return {svg: s, start: function (root) { return koppelDelen(root, opt, D); }};
+};
+F.anaDelen = anaDelen;
+
 /* klikken en toetsenbord op de delen van een plaat */
 function koppelDelen(root, opt, D) {
   var svg = q(root, 'svg');

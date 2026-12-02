@@ -2388,7 +2388,9 @@
       "biologie/voortplanting/vp-tekeningen.js",
       "biologie/voortplanting/vp-uitleg.js",
       "biologie/voortplanting/vp-vragen.js",
-      "img/voortplantingslab.jpg"
+      "img/voortplantingslab.jpg",
+      "biologie/voortplanting/vp-anatomie-man.jpg",
+      "biologie/voortplanting/vp-anatomie-vrouw.jpg"
     ]
   }
 ]
