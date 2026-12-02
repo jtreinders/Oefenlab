@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energie bij reacties</title>
+<meta name="description" content="Exotherm en endotherm, het energiediagram, reactiewarmte uit vormingswarmten met de wet van Hess, specifieke CO₂-emissie, de calorimeter en rendement.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:10px}
+.stage svg{display:block;width:100%;height:auto}
+.stage text{font-family:inherit;fill:#1d211c}
+.stage .lvl{stroke:#1d211c;stroke-width:3}
+.stage .ax{stroke:#1d211c;stroke-width:1.4;fill:none}
+.stage .curve{fill:none;stroke:var(--vak);stroke-width:2.6}
+.stage .kat{fill:none;stroke:#b45309;stroke-width:2.2;stroke-dasharray:6 4}
+.stage .hulp{stroke:#5b6558;stroke-width:1;stroke-dasharray:3 3}
+.stage .pijl{stroke:#1d211c;stroke-width:1.8;fill:none}
+.stage .fase{font-size:11px;fill:var(--vak);font-weight:700}
+.stage-msg b{font-size:3.4rem}
+.stage-msg[hidden]{display:none}
+.stage.leegbeeld{min-height:220px}
+@media (max-width:880px){body.vraag-actief .stage svg{height:100%}body.vraag-actief .stage{min-height:150px}body.vraag-actief .stage.leegbeeld{min-height:120px;height:120px}}
+.formule{font-size:1.1rem;font-weight:700;text-align:center;padding:6px;background:var(--wash);border-radius:8px;overflow-wrap:anywhere}
+.telling td:nth-child(n+2),.telling th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.telling tr.sum td{font-weight:700;border-top:2px solid var(--line)}
+.telling .kop td{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--wash)}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.prompt .gegeven{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-variant-numeric:tabular-nums}
+.prompt .gegeven span{white-space:nowrap}
+.rij{display:grid;gap:4px}.rij>.lbl{font-weight:700}
+.reslist li{flex-wrap:nowrap}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Energie bij reacties <small>exotherm of endotherm?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo/vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=energie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Energiediagram">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 360 290" role="img" aria-label="Energiediagram"></svg><div class="stage-msg" id="leeg" hidden><div><b>?</b>Het diagram verschijnt na je antwoord.</div></div></div>
+      <div class="vbar">
+        <span class="seg" id="weergave" role="group" aria-label="Weergave"><button type="button" data-w="diagram" aria-pressed="true">energiediagram</button><button type="button" data-w="hess" aria-pressed="false">wet van Hess</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="speel">▶ Speel af</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Energie bij reacties voor havo/vwo: energie-effect, exotherm en endotherm, energiediagram met geactiveerde toestand, activeringsenergie en reactiewarmte ΔE, vormingswarmte (elementen 0), de wet van Hess (ΔE = ΣEf(reactieproducten) − ΣEf(beginstoffen)), verbrandingswarmte, specifieke CO₂-emissie (g CO₂ per MJ), de calorimeter (Q = c·m·ΔT) en rendement. Notatie zoals gebruikelijk in de vwo-bovenbouw: ΔE in J mol⁻¹, waarden als × 10⁵. Het niveau hbo/wo voegt ΔH°, de wet van Hess met deelreacties en ΔG° = ΔH° − TΔS° toe; leerlijn naar OpenStax <i>Chemistry 2e</i>, hoofdstuk 5 en 16. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Waarden.</b> Vormingswarmten en S° bij 298 K uit de NBS-tabellen, afgerond zoals in tabellenboeken (bijvoorbeeld H₂O(l) −2,86 × 10⁵ en H₂O(g) −2,42 × 10⁵ J mol⁻¹). Kleine verschillen met Binas (tabel 57) in de laatste decimaal zijn mogelijk; in opgaven geeft het lab de waarden altijd zelf. Op niveau havo/vwo heet de reactiewarmte ΔE; op niveau hbo/wo ΔH° (bij constante druk; voor deze reacties zijn de verschillen klein).</p>
+    <p><b>Het diagram.</b> Het energiediagram is een schets: de hoogte van de top (activeringsenergie) is niet op schaal en er staan geen getallen bij Eₐ. De afstand tussen beginstoffen en producten groeit met ΔE, maar ook die is niet op schaal. In de weergave <i>wet van Hess</i> staan de niveaus wel op schaal, ten opzichte van de elementen (0). De bal laat het verloop zien: eerst bindingen verbreken (energie nodig), dan nieuwe bindingen vormen (energie komt vrij).</p>
+    <p><b>Calorimeter.</b> c = 4,18 × 10³ J kg⁻¹ K⁻¹; de massa is die van het water (of zoutzuur). De temperatuurverandering in de opgave is berekend uit tabelwaarden van de oploswarmte en dan afgerond op 0,1 °C, net als een echte meting.</p>
+    <p><b>Oefenen.</b> Rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Getallen mogen als −8,90e5, −8,90 × 10^5 of −8,90·10⁵; marge 2%. Het beeld verklapt het teken van ΔE niet: tijdens een rekenvraag verschijnt het diagram pas na het antwoord.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo. Voortgang staat alleen in deze browser (<code>energie-…</code>).</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
