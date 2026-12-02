@@ -50,9 +50,22 @@ function toonFig(doos, naam, opt, cap) {
   opt = opt || {};
   var o = {}; Object.keys(opt).forEach(function (k) { o[k] = opt[k]; });
   if (cap) { cap.textContent = ''; o.bijschrift = cap; }
+  if (naam === 'plaat') return toonPlaat(doos, o);
   var fig = F[naam](o);
   doos.innerHTML = VP.uniek(fig.svg) + (naam === 'anatomie' ? BRON_ANA : '');
   return fig.start ? fig.start(doos) : null;
+}
+/* een plaat van Wikimedia Commons, met legenda en bron; sommige platen staan achter een knop */
+function toonPlaat(doos, o) {
+  var f = F.plaat(o), P = f.plaat;
+  function echt() {
+    doos.innerHTML = f.svg + (P.legenda ? '<ol class="vp-legenda">' + P.legenda.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>' : '') + '<p class="bron">' + P.bron + '</p>';
+  }
+  if (P.verborgen && !o.open) {
+    doos.innerHTML = '<div class="vp-verborgen"><p>Deze tekening is een doorsnede van opzij, zoals in een lesboek. Je ziet hoe de penis bij geslachtsgemeenschap in de vagina zit en waar het sperma terechtkomt.</p><button class="ol-btn-ghost" type="button">Toon de tekening</button></div>';
+    $('button', doos).addEventListener('click', function () { echt(); var sv = $('svg', doos); if (sv) { sv.setAttribute('tabindex', '-1'); sv.focus(); } });
+  } else echt();
+  return null;
 }
 
 /* ================= UITLEG ================= */
@@ -183,6 +196,19 @@ function vOrganen() {
 
 /* --- erectie --- */
 function vErectie() {
+  var w = vt('erw', 'doorsnede');
+  $('#v-boven').innerHTML = '<div class="ol-seg" role="group" aria-label="Wat wil je zien?" id="e-w8" style="margin-bottom:10px"><button data-w="doorsnede">Doorsnede</button><button data-w="opzij">Van opzij</button><button data-w="homologie">Clitoris en penis</button><button data-w="clitoris">De hele clitoris</button></div>';
+  seg('#e-w8', 'w', w);
+  knoppen('#e-w8', 'w', function (x) { vzet('erw', x); tekenDeel(); });
+  if (w !== 'doorsnede') {
+    toonFig($('#v-fig'), 'plaat', {id: w === 'opzij' ? 'erectie' : w});
+    $('#v-paneel').innerHTML = {
+      opzij: '<h2 class="ol-h2">Van opzij</h2><p style="margin:0">Boven zie je een penis in rust en bij een erectie. Onder zie je een doorsnede in de lengte. De zwellichamen lopen over de hele lengte van de penis. De plasbuis loopt door het onderste zwellichaam.</p>',
+      homologie: '<h2 class="ol-h2">Clitoris en penis</h2><p style="margin:0">De clitoris en de penis ontstaan bij een ongeboren kind uit hetzelfde weefsel. Daarom zijn ze op dezelfde manier gebouwd: delen met dezelfde kleur horen bij elkaar.</p><p style="margin:0">Bij de penis zit het meeste buiten het lichaam. Bij de clitoris zie je alleen de eikel. De rest ligt binnen in het lichaam.</p>',
+      clitoris: '<h2 class="ol-h2">De hele clitoris</h2><p style="margin:0">Van buiten zie je alleen de eikel van de clitoris. Binnen in het lichaam lopen zwellichamen en twee benen om de plasbuisopening en de vaginaopening heen. Bij opwinding lopen ze vol bloed, net als bij de penis.</p>'
+    }[w];
+    return;
+  }
   var b = vt('bloed', 0);
   $('#v-paneel').innerHTML = '<h2 class="ol-h2">Bloed in de zwellichamen</h2><p style="margin:0">De tekening is een doorsnede van een penis. Schuif om meer bloed in de zwellichamen te laten stromen.</p>' +
     '<div class="meter"><label for="e-b">Bloed</label><input type="range" id="e-b" min="0" max="100" step="1" value="' + Math.round(b * 100) + '"><span class="getal" id="e-w"></span></div>' +

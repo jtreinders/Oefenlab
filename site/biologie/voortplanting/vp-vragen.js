@@ -97,6 +97,7 @@ window.VRAGEN = [
 {o: 'voorbehoed', type: 'mc', q: 'Waaraan moet een goed voorbehoedsmiddel voldoen?', opts: ['betrouwbaar, makkelijk te gebruiken en niet schadelijk', 'goedkoop, klein en zonder hormonen', 'alleen betrouwbaar', 'het moet tegen soa’s beschermen'], a: 0, uitleg: 'Dit zijn de drie eisen voor een goed voorbehoedsmiddel.'},
 
 {o: 'voorbehoed', type: 'mc', q: 'Hoe werkt het koperspiraaltje?', opts: ['Koper werkt slecht voor zaadcellen en een bevruchte eicel kan zich niet innestelen.', 'Het vangt het sperma op.', 'Het sluit de eileiders af.', 'Het voorkomt dat de teelballen zaadcellen maken.'], a: 0, uitleg: 'Een arts plaatst het spiraaltje in de baarmoeder. Het werkt jarenlang.'},
+{o: 'voorbehoed', type: 'mc', q: 'Is terugtrekken vóór de zaadlozing een betrouwbare manier om zwangerschap te voorkomen?', opts: ['Nee, ook in voorvocht kunnen zaadcellen zitten.', 'Ja, zonder zaadlozing komen er geen zaadcellen vrij.', 'Ja, maar alleen tijdens de menstruatie.'], a: 0, vast: 1, uitleg: 'Terugtrekken is geen voorbehoedsmiddel. Gebruik een condoom of een ander middel.'},
 {o: 'voorbehoed', type: 'mc', q: 'Welk middel moet je elke dag gebruiken?', opts: ['de pil', 'het spiraaltje', 'de prikpil', 'sterilisatie'], a: 0, uitleg: 'Je slikt de pil elke dag op ongeveer dezelfde tijd.'},
 
 /* ---------- soa ---------- */

@@ -379,6 +379,45 @@ F.anatomie = function (opt) {
 };
 F.anaDelen = anaDelen;
 
+/* ======================================================================
+   3c. Platen van Wikimedia Commons, vertaald of met Nederlandse namen erover.
+   Licenties gecontroleerd op 2 december 2026 (Commons-API). Elke plaat heeft een eigen bronregel.
+   ====================================================================== */
+function cc(naam, url) { return '<a href="' + url + '">' + naam + '</a>'; }
+var BYSA4 = cc('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.nl'), BYSA3 = cc('CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.nl');
+function commons(bestand) { return cc('Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:' + bestand); }
+var PLATEN = {
+  homologie: {beeld: 'vp-homologie.webp', w: 1500, h: 850, grootte: 34,
+    alt: 'Penis en clitoris naast elkaar. Delen met dezelfde kleur zijn uit hetzelfde weefsel ontstaan: de schacht, de eikel, de bol en de benen. Bij de clitoris ligt het grootste deel binnen in het lichaam.',
+    labels: [[700, 106, 'schacht (zwellichaam)'], [700, 226, 'voorhuid'], [700, 306, 'eikel'], [700, 442, 'bol (zwellichaam)'], [700, 576, 'been (zwellichaam)'], [612, 720, 'huid van de balzak', 'end'], [700, 720, 'buitenste schaamlippen'], [235, 795, 'penis', 'middle', 1.5], [1205, 795, 'clitoris', 'middle', 1.5]],
+    bron: 'Tekening: Sciencia58, ' + commons('Clitoris_Penis_Homology_2.png') + ', CC0 (publiek domein). Nederlandse namen: Oefenlab.'},
+  clitoris: {beeld: 'vp-clitoris.webp', w: 810, h: 707, grootte: 20,
+    alt: 'De clitoris als geheel. Alleen de eikel is van buiten te zien. De zwellichamen en de benen liggen binnen in het lichaam, om de plasbuisopening en de vaginaopening heen.',
+    labels: [[140, 135, 'eikel van de clitoris'], [116, 278, 'zwellichaam'], [32, 390, 'clitorisbeen'], [550, 283, 'plasbuis-'], [550, 305, 'opening'], [615, 338, 'bol'], [615, 359, '(zwellichaam)'], [673, 401, 'vagina-'], [673, 423, 'opening']],
+    bron: 'Tekening: Amphis, bewerkt door Jesielt, ' + commons('Clitoris_anatomy_labeled-pt.jpg') + ', publiek domein. Portugese namen vervangen door Nederlandse: Oefenlab.'},
+  erectie: {beeld: 'vp-erectie.webp', w: 1009, h: 867,
+    alt: 'Een penis van opzij, in rust en bij een erectie. Daaronder een doorsnede in de lengte met de zwellichamen, de plasbuis en de bloedvaten.',
+    bron: 'Tekening: Hariadhi, ' + commons('Erection.svg') + ', ' + BYSA4 + '. Vertaald naar het Nederlands en bijgesneden: Oefenlab (de bewerking valt ook onder CC BY-SA 4.0).'},
+  manbinnen: {beeld: 'vp-man-binnen.webp', w: 1300, h: 610,
+    alt: 'Mannelijke geslachtsorganen van opzij, met het aandeel van elk orgaan in het sperma: zaadblaasjes 65 tot 75 procent, prostaat 20 tot 30 procent, teelballen 1 tot 5 procent, klier van Cowper minder dan 1 procent.',
+    bron: 'Tekening: RWhitwam, ' + commons('Male_genitalia,_internal.svg') + ', ' + BYSA4 + '. Vertaald naar het Nederlands: Oefenlab (de bewerking valt ook onder CC BY-SA 4.0).'},
+  cyclusschema: {beeld: 'vp-cyclus-schema.webp', w: 1100, h: 1387,
+    alt: 'Schema van de menstruatiecyclus van 28 dagen. Van boven naar beneden: wat er in de eierstok gebeurt, de lichaamstemperatuur, de hormonen FSH, LH, oestrogeen en progesteron, en de dikte van het baarmoederslijmvlies. De eisprong is rond dag 14.',
+    bron: 'Schema: Chris 73 e.a., ' + commons('Cycle_menstruel_fr.svg') + ', ' + BYSA3 + '. Vertaald naar het Nederlands: Oefenlab (de bewerking valt ook onder CC BY-SA 3.0).'},
+  gemeenschap: {beeld: 'vp-geslachtsgemeenschap.webp', w: 1100, h: 1030, verborgen: true,
+    alt: 'Doorsnede van opzij van een man en een vrouw tijdens geslachtsgemeenschap. De penis zit in de vagina. De zaadcellen gaan van de teelbal via de zaadleider naar de plasbuis en komen bij de baarmoedermond terecht. De organen hebben nummers.',
+    legenda: ['eikel van de clitoris', 'clitoris (zwellichaam)', 'kliertjes bij de plasbuis', 'baarmoeder', 'eileider', 'eierstok', 'vagina', 'schaamlippen', 'zaadblaasje', 'zaadleider (laatste stuk)', 'spuitkanaal', 'prostaat', 'bol van de penis (zwellichaam)', 'plasbuis', 'bijbal', 'teelbal', 'balzak', 'schacht van de penis (zwellichaam)', 'eikel van de penis'],
+    bron: 'Tekening: Robert L. Dickinson en Avereanu, ' + commons('Human_sexual_intercourse_(drawing).png') + ', ' + BYSA4 + '. Verkleind; legenda in het Nederlands: Oefenlab.'}
+};
+F.plaat = function (opt) {
+  var P = PLATEN[opt.id], g = P.grootte || 20;
+  var s = '<svg class="tk vp-foto" viewBox="0 0 ' + P.w + ' ' + P.h + '" role="img" aria-label="' + P.alt.replace(/"/g, '&quot;') + '"><image href="' + P.beeld + '" x="0" y="0" width="' + P.w + '" height="' + P.h + '"/>';
+  (P.labels || []).forEach(function (l) { s += '<text x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + (l[3] || 'start') + '" style="font-size:' + f1(g * (l[4] || 1)) + 'px" class="vp-fotolbl' + (l[4] ? ' vet' : '') + '">' + l[2] + '</text>'; });
+  s += '</svg>';
+  return {svg: s, plaat: P};
+};
+F.PLATEN = PLATEN;
+
 /* klikken en toetsenbord op de delen van een plaat */
 function koppelDelen(root, opt, D) {
   var svg = q(root, 'svg');
