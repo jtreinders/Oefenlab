@@ -2391,6 +2391,46 @@
     ]
   },
   {
+    "id": "metalenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Metalen",
+    "omschrijving": "Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met een oefentoets en Zo leer je dit.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      940
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/index.html",
+      "scheikunde/metalen/kern.js"
+    ]
+  },
+  {
+    "id": "ontledenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Ontleden en aantonen",
+    "omschrijving": "Ontleed stoffen met warmte, licht of stroom, vergelijk ontleden met verbranden en toon zuurstof, waterstof, koolstofdioxide en water aan.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      941
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
+  },
+  {
     "id": "energie-bij-reacties-lab",
     "publicatiedatum": null,
     "titel": "Nieuw: Energie bij reacties",
