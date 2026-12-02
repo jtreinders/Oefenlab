@@ -2346,5 +2346,25 @@
       "index.html",
       "homepage.css"
     ]
+  },
+  {
+    "id": "rekenlab-basisrekenen-uitleg",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij tien basisrekendoelen",
+    "omschrijving": "Van plaatswaarde tot schatten: bekijk in het tabblad Uitleg een voorbeeld met rekenstappen. Bij elk doel lees je waar je op moet letten en hoe je verder kunt oefenen.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.008&tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      928
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/browser/uitleg/getallen.js"
+    ]
   }
 ]

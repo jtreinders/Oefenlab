@@ -111,19 +111,38 @@ function renderExplanation(){
  article.replaceChildren();
  if(!showSkill) return;
 
- const {titel,uitleg,voorbeeld,valkuil,animatie} = uitlegPerVaardigheid.get(id);
+ const {titel,voorkennis,uitleg,voorbeeld,stappen,valkuil,oefenen,toepassen,herhalen,animatie} = uitlegPerVaardigheid.get(id);
  function addText(tag,text){
   const element = document.createElement(tag);
   element.textContent = text;
   article.append(element);
  }
  addText('h2',titel);
+ if(voorkennis){
+  addText('h3','Dit weet je al');
+  addText('p',voorkennis);
+ }
  addText('p',uitleg);
  addText('h3','Voorbeeld');
  addText('p',voorbeeld);
+ if(stappen?.length){
+  const lijst = document.createElement('ol');
+  for(const stap of stappen){
+   const item = document.createElement('li');
+   item.textContent = stap;
+   lijst.append(item);
+  }
+  article.append(lijst);
+ }
  if(valkuil){
   addText('h3','Let op');
   addText('p',valkuil);
+ }
+ for(const [kop,tekst] of [['Oefenen',oefenen],['Toepassen',toepassen],['Herhalen',herhalen]]){
+  if(tekst){
+   addText('h3',kop);
+   addText('p',tekst);
+  }
  }
  if(typeof animatie?.bron === 'string' && animatie.bron.trim()){
   const url = new URL(animatie.bron, labRoot);
