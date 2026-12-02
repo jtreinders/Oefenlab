@@ -1,0 +1,28 @@
+// Tests voor de kern van het lab Metalen. Draai: node --test bronnen/tests/metalen.test.mjs
+import test from 'node:test';import assert from 'node:assert/strict';
+const K=await import('../../site/scheikunde/metalen/kern.js');
+test('elke gegenereerde vraag is geldig (alle onderdelen, 400 keer)',()=>{
+  for(const L of K.LEVELS)for(let i=0;i<400;i++){const q=K.maakVraag(L.id);
+    assert.ok(q.ask&&q.big&&q.stappen.length,`L${L.id} leeg`);assert.ok(q.stappen.some(s=>s.kern),`L${L.id} ${q.tag}: geen kernstap`);
+    for(const s of q.stappen){assert.ok(s.opties.length>=2,`${q.tag}: te weinig opties`);assert.equal(new Set(s.opties).size,s.opties.length,`${q.tag}: dubbel`);
+      assert.ok(s.goed>=0&&s.goed<s.opties.length,`${q.tag}: goed buiten bereik`);
+      // bij een vergelijking is alleen het goede antwoord kloppend
+      if(s.opties.every(o=>o.includes(' → ')))s.opties.forEach((o,k)=>{const losO=/(^|\+ )(\d+ )?O(\(| |$)/.test(o);/* losse O-atomen i.p.v. O₂ zijn fout, ook als het telt */
+        assert.equal(K.klopt(o)&&!losO,k===s.goed,`${q.tag}: ${o}`);});}
+    if(q.beeld.metaal)K.metaal(q.beeld.metaal);}
+});
+test('oxidatievergelijkingen en procesvergelijkingen kloppen',()=>{
+  for(const m of K.METALEN.filter(x=>x.oxide))assert.ok(K.klopt(K.oxidatieVgl(m)),m.id);
+  assert.equal(K.oxidatieVgl(K.metaal('fe')),'4 Fe + 3 O₂ → 2 Fe₂O₃');assert.equal(K.oxidatieVgl(K.metaal('zn')),'2 Zn + O₂ → 2 ZnO');
+  for(const v of Object.values(K.VGL))assert.ok(K.klopt(v),v);
+});
+test('indeling, karaat en legeringen',()=>{
+  assert.deepEqual(K.METALEN.filter(m=>m.soort==='edel').map(m=>m.naam).sort(),['goud','platina','zilver']);
+  assert.equal(K.karaatNaarProcent(14),58.3);assert.equal(K.karaatNaarProcent(18),75);assert.equal(K.procentNaarKaraat(50),12);
+  for(const L of K.LEGERINGEN)assert.equal(L.delen.reduce((a,[,p])=>a+p,0),100,L.id);
+});
+test('corrosiemodel: edel niet, zeer onedel heftig in water, beschermd niet',()=>{
+  assert.equal(K.aantasting('au','zee').mate,0);assert.ok(K.aantasting('na','water').heftig);
+  assert.equal(K.aantasting('fe','zee','verf').mate,0);assert.ok(K.aantasting('fe','zee').mate>K.aantasting('fe','droog').mate);
+  assert.ok(K.aantasting('al','vochtig').laag);
+});
