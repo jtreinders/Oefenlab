@@ -26,3 +26,13 @@ test('corrosiemodel: edel niet, zeer onedel heftig in water, beschermd niet',()=
   assert.equal(K.aantasting('fe','zee','verf').mate,0);assert.ok(K.aantasting('fe','zee').mate>K.aantasting('fe','droog').mate);
   assert.ok(K.aantasting('al','vochtig').laag);
 });
+test('de tekeningen hebben alle lagen die het lab gebruikt',async()=>{
+  const {SVG}=await import('../../site/scheikunde/metalen/beelden.js');
+  const ids=t=>new Set([...t.matchAll(/<g id="([^"]+)"/g)].map(m=>m[1]));
+  const c=ids(SVG.corrosie);for(const id of ['plaatje','roest-1','roest-2','roest-3','oxidelaag','gasbellen',...K.OMGEVINGEN.map(o=>'omgeving-'+o.id),...K.BESCHERMINGEN.filter(b=>b.id!=='geen').map(b=>'laag-'+b.id)])assert.ok(c.has(id),id);
+  assert.match(SVG.corrosie,/class="kleurbaar"/);
+  const h=ids(SVG.hoogoven);for(const id of ['oven','vulling','heteLucht','heteZone','ruwijzer','slak','hoogovengas'])assert.ok(h.has(id),id);
+  const e=ids(SVG.elektrolyse);for(const id of ['bak','smelt','aluminium','stroom','elektroden','co2'])assert.ok(e.has(id),id);
+  const l=ids(SVG.legeringen);for(const L of K.LEGERINGEN)assert.ok(l.has(L.id),L.id);
+  for(const t of Object.values(SVG))assert.doesNotMatch(t,/<(image|script|text|foreignObject)|linearGradient|radialGradient|<filter/);
+});
