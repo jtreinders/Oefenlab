@@ -2386,5 +2386,25 @@
       "scheikunde/metalen/index.html",
       "scheikunde/metalen/kern.js"
     ]
+  },
+  {
+    "id": "ontledenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Ontleden en aantonen",
+    "omschrijving": "Ontleed stoffen met warmte, licht of stroom, vergelijk ontleden met verbranden en toon zuurstof, waterstof, koolstofdioxide en water aan.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      941
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
   }
 ]
