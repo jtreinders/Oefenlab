@@ -2366,5 +2366,26 @@
       "wiskunde/rekenlab/browser/app.js",
       "wiskunde/rekenlab/browser/uitleg/getallen.js"
     ]
+  },
+  {
+    "id": "chemisch-evenwicht-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Chemisch evenwicht",
+    "omschrijving": "Kijk hoe deeltjes heen en terug reageren tot er een evenwicht is. Verander de concentratie, het volume of de temperatuur en zie welke kant het evenwicht op schuift. Oefen met de evenwichtsvoorwaarde, K en de reactietabel, voor havo/vwo en hbo/wo.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      929
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/index.html",
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/evenwicht/model.js"
+    ]
   }
 ]
