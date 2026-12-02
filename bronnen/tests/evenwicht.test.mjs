@@ -118,3 +118,76 @@ test('reactietabel: K uit de tabel klopt met de concentraties', () => {
     dichtbij(M.rekenK(t.u, cc), t.K, 1e-9);
   }
 });
+
+test('evenwichtsbeschouwing: de regels kloppen met hoe Q verandert (alle reacties uit de databank)', () => {
+  const rng = zaad(5);
+  for (const rx of M.DATABANK) {
+    const u = M.voorwaarde(rx), c = {};
+    for (const s of [...rx.links, ...rx.rechts]) if (M.telt(s)) c[s[0]] = 0.1 + rng();
+    const q = cc => M.rekenK(u, cc);
+    const verschil = cc => Math.log(q(cc) / q(c));
+    const verwacht = d => Math.abs(d) < 1e-9 ? 'geen' : d < 0 ? 'rechts' : 'links';
+    for (const s of [...rx.links, ...rx.rechts]) {
+      if (s[0] === 'H₂O' && s[1] === 'l') continue;
+      const plus = {...c}, min = {...c};
+      if (M.telt(s)) { plus[s[0]] *= 1.5; min[s[0]] *= 0.5; }
+      assert.equal(M.regelRichting(rx, {soort: 'plus', stof: s[0]}), verwacht(verschil(plus)), `${rx.id} + ${s[0]}`);
+      if (M.telt(s)) assert.equal(M.regelRichting(rx, {soort: 'min', stof: s[0]}), verwacht(verschil(min)), `${rx.id} − ${s[0]}`);
+    }
+    const schaal = (f, fase) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, [...rx.links, ...rx.rechts].find(s => s[0] === k)[1] === fase ? v * f : v]));
+    if ([...rx.links, ...rx.rechts].some(s => s[1] === 'g')) {
+      assert.equal(M.regelRichting(rx, {soort: 'volume', kleiner: true}), verwacht(verschil(schaal(2, 'g'))), `${rx.id} volume kleiner`);
+      assert.equal(M.regelRichting(rx, {soort: 'volume', kleiner: false}), verwacht(verschil(schaal(0.5, 'g'))), `${rx.id} volume groter`);
+    }
+    if ([...rx.links, ...rx.rechts].some(s => s[1] === 'aq')) assert.equal(M.regelRichting(rx, {soort: 'verdun'}), verwacht(verschil(schaal(0.5, 'aq'))), `${rx.id} verdunnen`);
+    if (rx.dE !== undefined) {
+      assert.equal(M.regelRichting(rx, {soort: 'temp', hoger: true}), rx.dE > 0 ? 'rechts' : 'links', `${rx.id} warmer`);
+      assert.equal(M.regelRichting(rx, {soort: 'temp', hoger: false}), rx.dE > 0 ? 'links' : 'rechts', `${rx.id} kouder`);
+    }
+    assert.equal(M.regelRichting(rx, {soort: 'kat'}), 'geen');
+  }
+});
+
+test('Ks: antwoorden kloppen met de evenwichtsvoorwaarde', () => {
+  const rng = zaad(17);
+  for (let i = 0; i < 200; i++) {
+    const g = M.genKs(rng), z = g.z;
+    if (g.vorm === 'zuiver') { const x = g.antwoord; dichtbij(x * (z.b * x) ** z.b, z.Ks, 1e-9); }
+    if (g.vorm === 'ion') dichtbij(g.antwoord * g.c ** z.b, z.Ks, 1e-9);
+    if (g.vorm === 'terug') dichtbij(g.antwoord, g.x * (z.b * g.x) ** z.b, 1e-9);
+    assert.ok(g.antwoord > 0);
+  }
+  dichtbij(M.genKs(() => 0).antwoord, Math.sqrt(1.1e-10), 1e-9); // BaSO₄ in zuiver water
+});
+
+test('Kv en ligging', () => {
+  const rng = zaad(23);
+  for (let i = 0; i < 100; i++) {
+    const g = M.genKv(rng); assert.ok(g.antwoord > 0 && Number.isFinite(g.antwoord));
+    if (g.c2) dichtbij(g.antwoord, g.c2 / g.c1, 1e-9); else dichtbij(g.antwoord, g.Kv * g.c1, 1e-9);
+    const l = M.genLigging(rng); assert.equal(l.antwoord, l.K > 1 ? 'rechts' : 'links');
+    const b = M.genBeschouwing(rng); assert.ok(['rechts', 'links', 'geen'].includes(b.v.antwoord));
+  }
+});
+
+test('reactiesnelheden: bij evenwicht is s→ gelijk aan s←', () => {
+  for (const id of ['no2', 'hi', 'fescn']) {
+    const r = M.REACTIES[id], T = r.T ? M.kelvin(r.T.start) : r.Tref, ev = M.evenwicht(r, {...r.start}, r.V0, T);
+    const s = M.snelheden(r, ev, r.V0, T, false); dichtbij(s.heen, s.terug, 1e-6);
+    const k = M.snelheden(r, ev, r.V0, T, true); dichtbij(k.heen, 4 * s.heen, 1e-9);
+  }
+});
+
+test('Toetslab-bank evenwicht: rekenantwoorden onafhankelijk nagerekend', async () => {
+  const fs = await import('node:fs'), vm = await import('node:vm');
+  let bank; const ctx = {TOETSLAB: {add: b => { bank = b; }}};
+  vm.createContext(ctx); vm.runInContext(fs.readFileSync(new URL('../../site/toetslab/banken/evenwicht.vragen.js', import.meta.url), 'utf8'), ctx);
+  const na = {
+    ev09: 0.15 ** 2 / (0.02 * 0.02), ev10: 1.2 ** 2 / (0.4 ** 2 * 0.2), ev13: Math.sqrt(0.04 * 0.5),
+    ev14: 0.8 ** 2 / (0.1 * 0.1), ev15: 1.0 - 0.40 / 2, ev16: 0.4 ** 2 / (0.8 * 2.4 ** 3), ev17: 2 * 0.30,
+    ev18: (1.0 / 5 * 1.0 / 5) / (0.5 / 5 * 0.5 / 5), ev20: Math.sqrt(1.1e-10) / 1e-5, ev21: 1.8e-10 / 0.10 / 1e-9, ev22: 0.83 * 0.040,
+  };
+  const getallen = bank.vragen.filter(q => q.type === 'getal');
+  assert.equal(JSON.stringify(getallen.map(q => q.id).sort()), JSON.stringify(Object.keys(na).sort()));
+  for (const q of getallen) assert.ok(Math.abs(q.a - na[q.id]) <= Math.abs(na[q.id]) * 0.005, `${q.id}: ${q.a} ≠ ${na[q.id]}`);
+});

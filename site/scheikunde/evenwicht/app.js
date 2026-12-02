@@ -20,27 +20,7 @@ const RICHTING = {rechts: 'naar rechts', links: 'naar links', geen: 'geen versch
 /* =====================================================================
    Het vat: Box uit gedeeld/deeltjes.js, met zuiger (gas) of vloeistofniveau (oplossing)
    ===================================================================== */
-const KL = {O: '#e8343c', N: '#4d8fe0', I: '#8a4cc4', S: '#f1d03a', C: '#4a4a4a', Fe: '#a9531f'};
-function tekenDeeltje(c, p) {
-  const {x, y} = p, a = p.a || 0, off = (ang, d, cx = x, cy = y) => [cx + Math.cos(a + ang) * d, cy + Math.sin(a + ang) * d];
-  const ball = (bx, by, r, fill) => { c.beginPath(); c.arc(bx, by, r, 0, 7); c.fillStyle = fill; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#1d211c'; c.stroke(); };
-  const hb = (bx, by) => { c.beginPath(); c.arc(bx, by, 2.8, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = '#1d211c'; c.stroke(); };
-  const lad = (t, dx, dy) => { c.fillStyle = '#1d211c'; c.font = '700 9.5px system-ui,sans-serif'; c.fillText(t, x + dx, y + dy); };
-  switch (p.type) {
-    case 'no2': ball(...off(Math.PI / 2 - 1.17, 6.6), 4.3, KL.O); ball(...off(Math.PI / 2 + 1.17, 6.6), 4.3, KL.O); ball(x, y, 5, KL.N); break;
-    case 'n2o4': {
-      const n1 = off(Math.PI, 4.2), n2 = off(0, 4.2);
-      ball(...off(Math.PI - 1.0, 6.4, ...n1), 4.1, KL.O); ball(...off(Math.PI + 1.0, 6.4, ...n1), 4.1, KL.O);
-      ball(...off(-1.0, 6.4, ...n2), 4.1, KL.O); ball(...off(1.0, 6.4, ...n2), 4.1, KL.O);
-      ball(...n1, 4.6, KL.N); ball(...n2, 4.6, KL.N); break;
-    }
-    case 'i2': ball(...off(Math.PI, 4.4), 5.8, KL.I); ball(...off(0, 4.4), 5.8, KL.I); break;
-    case 'hi': hb(...off(Math.PI, 7)); ball(...off(0, 1.2), 5.8, KL.I); break;
-    case 'scn': ball(...off(Math.PI, 7.2), 4.6, KL.S); ball(x, y, 3.9, KL.C); ball(...off(0, 7), 4.2, KL.N); lad('−', 9, -6); break;
-    case 'fescn': ball(...off(0, 16.5), 4.4, KL.S); ball(...off(0, 9.8), 3.8, KL.C); ball(...off(0, 3.2), 4.2, KL.N); ball(...off(Math.PI, 5), 7, KL.Fe); lad('2+', -14, -9); break;
-    default: tekenStandaard(c, p);
-  }
-}
+const tekenDeeltje = tekenStandaard;   // alle deeltjes staan in gedeeld/deeltjes.js
 function tekenIcoon(canvas, type) {
   const dpr = Math.min(2, window.devicePixelRatio || 1), w = type === 'fescn' ? 40 : type === 'fe3' ? 32 : 28, h = 24;
   canvas.width = w * dpr; canvas.height = h * dpr; canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
@@ -207,7 +187,7 @@ class Lab {
   plan(sec, f) { this.plannen.push({t: this.t + sec, f}); }
   monster() {
     const a = this.tel(), c = {}; for (const s in a) c[s] = this.c(s, a);
-    this.data.push({t: this.t, c}); while (this.data.length && this.data[0].t < this.t - 62) this.data.shift();
+    this.data.push({t: this.t, c, s: M.snelheden(this.r, a, this.V, this.T, this.kat)}); while (this.data.length && this.data[0].t < this.t - 62) this.data.shift();
   }
   kleur() {
     const r = this.r, c = this.c(r.kleurStof), f = Math.min(1, c / r.kleurMax), [R, G, B] = r.kleurRGB;
@@ -227,6 +207,7 @@ class Lab {
       const Tc = Math.round(this.T - 273.15) + (v.dT ?? 0), doel = v.Tc ?? Tc;
       this.T = M.kelvin(doel); label = `${doel} °C`;
     } else if (v.soort === 'kat') { this.kat = v.aan ?? true; label = this.kat ? 'katalysator' : 'zonder kat.'; }
+    else if (v.soort === 'edelgas') { for (let i = 0; i < 6; i++) this.voegToe('ne', true); label = '+ Ne'; legenda(); }
     const na = this.tel(), Qn = M.Q(r, na, this.V), Kn = this.K;
     const d = (Math.log(Qn) - Math.log(Kn)) - (Math.log(Qv) - Math.log(Kv));
     const richting = !Number.isFinite(d) ? (Qn === Infinity ? 'links' : 'rechts') : Math.abs(d) < 1e-6 ? 'geen' : d < 0 ? 'rechts' : 'links';
@@ -247,43 +228,45 @@ function toestand() {
 }
 function legenda() {
   const box = $('#legenda'); box.innerHTML = '';
-  for (const s of M.stoffenVan(lab.r)) {
+  for (const s of [...M.stoffenVan(lab.r), ...(lab.vat.P.some(p => p.type === 'ne') ? ['ne'] : [])]) {
     const sp = document.createElement('span'), cv = document.createElement('canvas');
     cv.className = 'ico'; cv.setAttribute('aria-hidden', 'true'); tekenIcoon(cv, s);
-    sp.append(cv, ` ${ST[s].f}`); box.append(sp);
+    sp.append(cv, ` ${ST[s]?.f || 'Ne (edelgas)'}`); box.append(sp);
   }
   const e = document.createElement('span'); e.className = 'small';
   e.textContent = `· 1 deeltje = ${lab.r.eenheid >= 0.01 ? komma(lab.r.eenheid) + ' mol' : komma(lab.r.eenheid * 1000, 1) + ' mmol'}`;
   box.append(e);
 }
 function mooiMax(x) { const e = 10 ** Math.floor(Math.log10(x)), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; }
-let yMax = 0, yId = '';
+let yMax = 0, yId = '', GM = 'conc';
+const LIJNEN = {heen: {f: 's→ (heen)', kleur: '#6d28d9', streep: ''}, terug: {f: 's← (terug)', kleur: '#b45309', streep: '7 4'}};
 function grafiek() {
-  const svg = $('#graf'), d = lab.data; if (!d.length) return;
+  const svg = $('#graf'), d0 = lab.data; if (!d0.length) return;
+  const snel = GM === 'snel', d = snel ? d0.map(p => ({t: p.t, c: p.s})) : d0;
   const x0 = 44, x1 = 300, y0 = 126, y1 = 20, tEind = Math.max(60, lab.t), tBegin = tEind - 60;
-  const soorten = M.stoffenVan(lab.r);
+  const soorten = snel ? ['heen', 'terug'] : M.stoffenVan(lab.r), STL = snel ? LIJNEN : ST;
   let m = 0; for (const p of d) for (const s of soorten) m = Math.max(m, p.c[s]);
-  const doel = mooiMax(Math.max(m * 1.08, lab.r.eenheid * 4 / lab.V));
-  if (yId !== lab.id || doel > yMax || doel < yMax / 2.2) { yMax = doel; yId = lab.id; }
+  const doel = mooiMax(Math.max(m * 1.08, snel ? 1e-6 : lab.r.eenheid * 4 / lab.V));
+  if (yId !== lab.id + GM || doel > yMax || doel < yMax / 2.2) { yMax = doel; yId = lab.id + GM; }
   const X = t => x0 + (t - tBegin) / 60 * (x1 - x0), Y = c => y0 - c / yMax * (y0 - y1);
   let h = '';
   for (let i = 0; i <= 5; i++) { const y = y0 - i * (y0 - y1) / 5; h += `<line class="grid" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/><text x="${x0 - 4}" y="${y + 3.5}" text-anchor="end">${fmt(yMax * i / 5, 2)}</text>`; }
   for (let t = Math.ceil(tBegin / 10) * 10; t <= tEind; t += 10) h += `<text x="${X(t)}" y="${y0 + 13}" text-anchor="middle">${Math.round(t)}</text>`;
   h += `<line class="ax" x1="${x0}" x2="${x0}" y1="${y1}" y2="${y0}"/><line class="ax" x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}"/>`;
-  h += `<text x="4" y="10">c (mol/L)</text><text x="${x1}" y="${y0 + 24}" text-anchor="end">t (s)</text>`;
+  h += `<text x="4" y="10">${snel ? 's (mol L⁻¹ s⁻¹)' : 'c (mol/L)'}</text><text x="${x1}" y="${y0 + 24}" text-anchor="end">t (s)</text>`;
   lab.markers.filter(mk => mk.t >= tBegin).forEach((mk, i) => { h += `<line class="mark" x1="${X(mk.t)}" x2="${X(mk.t)}" y1="${y1}" y2="${y0}"/><text x="${X(mk.t) + 3}" y="${y1 + 9 + (i % 3) * 11}">${esc(mk.label)}</text>`; });
   const eind = [];
   for (const s of soorten) {
     const pts = d.filter(p => p.t >= tBegin).map(p => `${X(p.t).toFixed(1)},${Y(p.c[s]).toFixed(1)}`).join(' ');
-    h += `<polyline fill="none" stroke="${ST[s].kleur}" stroke-width="2.4" stroke-linejoin="round" ${ST[s].streep ? `stroke-dasharray="${ST[s].streep}"` : ''} points="${pts}"/>`;
+    h += `<polyline fill="none" stroke="${STL[s].kleur}" stroke-width="2.4" stroke-linejoin="round" ${STL[s].streep ? `stroke-dasharray="${STL[s].streep}"` : ''} points="${pts}"/>`;
     eind.push({s, y: Y(d.at(-1).c[s])});
   }
   eind.sort((a, b) => a.y - b.y); for (let i = 1; i < eind.length; i++) if (eind[i].y - eind[i - 1].y < 11) eind[i].y = eind[i - 1].y + 11;
-  for (const e of eind) h += `<text x="${x1 + 4}" y="${Math.min(y0 + 4, e.y + 3.5)}" style="fill:${ST[e.s].kleur};font-weight:700">${ST[e.s].f}</text>`;
+  for (const e of eind) h += `<text x="${x1 + 4}" y="${Math.min(y0 + 4, e.y + 3.5)}" style="fill:${STL[e.s].kleur};font-weight:700">${STL[e.s].f.replace(/ \(.*\)/, '')}</text>`;
   svg.innerHTML = h;
   grafiek.n = (grafiek.n || 0) + 1;
   if (grafiek.n % 8 === 1) {
-    svg.setAttribute('aria-label', `Grafiek: concentraties tegen de tijd. Nu: ${soorten.map(s => `${ST[s].f} ${fmt(d.at(-1).c[s], 2)} mol/L`).join(', ')}.`);
+    svg.setAttribute('aria-label', snel ? `Reactiesnelheid-tijddiagram. Nu: heen ${fmt(d.at(-1).c.heen, 2)}, terug ${fmt(d.at(-1).c.terug, 2)} mol L⁻¹ s⁻¹.` : `Concentratie-tijddiagram. Nu: ${soorten.map(s => `${ST[s].f} ${fmt(d.at(-1).c[s], 2)} mol/L`).join(', ')}.`);
   }
 }
 function voorwaardeTekst(r) {
@@ -310,8 +293,10 @@ function qk() {
   const h = lab.gebeurd.filter(g => g.kant === 'heen').length, t = lab.gebeurd.length - h, sp = Math.min(30, lab.t);
   $('#tempo').textContent = sp < 5 ? 'Reacties per minuut: even meten …' : `Reacties per minuut (laatste ${Math.round(sp)} s): heen ${Math.round(h / sp * 60)} · terug ${Math.round(t / sp * 60)}`;
 }
+function zetGrafiek(m) { GM = m; document.querySelectorAll('#gm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gm === m))); grafiek(); }
+document.querySelectorAll('#gm button').forEach(b => b.onclick = () => zetGrafiek(b.dataset.gm));
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
-function kies(id, opt) { const nieuw = id !== lab.id; lab.start(id, opt); if (nieuw) legenda(); }
+function kies(id, opt) { lab.start(id, opt); legenda(); }
 $('#pauze').onclick = () => { const aan = !lab.gepauzeerd; lab.pauzeer(aan); $('#pauze').setAttribute('aria-pressed', String(aan)); $('#pauze').textContent = aan ? 'Verder' : 'Pauzeren'; };
 
 /* =====================================================================
@@ -353,7 +338,7 @@ function renderVrij() {
   const knop = (s, teken) => `<button type="button" class="btn sec" data-conc="${s}" data-d="${teken > 0 ? 6 : -4}">${teken > 0 ? '+' : '−'} ${ST[s].f}<small style="display:block;font-weight:400;font-size:.75rem">${teken > 0 ? 'erbij' : 'weghalen'}</small></button>`;
   const temp = r.T ? `<div class="rij"><label for="vtemp">Temperatuur: <span class="tempwaarde" id="vtw">${Math.round(lab.T - 273.15)} °C</span></label>
       <input type="range" id="vtemp" min="${r.T.min}" max="${r.T.max}" step="${r.T.stap}" value="${Math.round(lab.T - 273.15)}" aria-describedby="vtuit">
-      <span class="small" id="vtuit">De heenreactie is exotherm (ΔH = ${komma(r.dH / 1000, 1)} kJ). Laat de schuif los om de temperatuur te veranderen.</span></div>` : '';
+      <span class="small" id="vtuit">De heenreactie is exotherm (${r.dETekst}). Laat de schuif los om de temperatuur te veranderen.</span></div>` : '';
   const vol = r.fase === 'gas'
     ? `<div class="rij"><span class="lbl" id="vvl">Volume (zuiger)</span><div class="seg" role="group" aria-labelledby="vvl">${r.volumes.map(v => `<button type="button" data-vol="${v}" aria-pressed="${Math.abs(v - lab.V) < 1e-9}">${komma(v)} L</button>`).join('')}</div></div>`
     : `<div class="knoppen"><button type="button" class="btn sec" id="vwater" ${lab.V >= lab.Vmax - 1e-9 ? 'disabled' : ''}>+ water<small style="display:block;font-weight:400;font-size:.75rem">verdunnen tot ${komma(Math.min(lab.Vmax, lab.V + 0.05))} L</small></button></div>`;
@@ -371,7 +356,7 @@ function renderVrij() {
   <section class="card"><h3>Verander iets</h3>
     <label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
     <select id="vpred"><option value="">Welke kant verschuift het evenwicht op?</option><option value="rechts" ${V.voorspel === 'rechts' ? 'selected' : ''}>Naar rechts</option><option value="links" ${V.voorspel === 'links' ? 'selected' : ''}>Naar links</option><option value="geen" ${V.voorspel === 'geen' ? 'selected' : ''}>Geen verschuiving</option></select>
-    <div class="knoppen">${r.toevoegen.map(s => knop(s, 1)).join('')}${r.weghalen.map(s => knop(s, -1)).join('')}</div>
+    <div class="knoppen">${r.toevoegen.map(s => knop(s, 1)).join('')}${r.weghalen.map(s => knop(s, -1)).join('')}${r.fase === 'gas' ? `<button type="button" class="btn sec" id="vne">+ Ne<small style="display:block;font-weight:400;font-size:.75rem">edelgas, zelfde volume</small></button>` : ''}</div>
     ${vol}${temp}
     <div class="actions"><button type="button" class="chipbtn" id="vkat" aria-pressed="${lab.kat}">Katalysator</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
@@ -393,6 +378,7 @@ function renderVrij() {
   $('#vwater')?.addEventListener('click', () => { doe({soort: 'volume', V: Math.min(lab.Vmax, +(lab.V + 0.05).toFixed(2))}); renderVrij(); });
   const tr = $('#vtemp');
   if (tr) { tr.oninput = () => $('#vtw').textContent = `${tr.value} °C`; tr.onchange = () => { if (+tr.value !== Math.round(lab.T - 273.15)) doe({soort: 'temp', Tc: +tr.value}); }; }
+  $('#vne')?.addEventListener('click', () => doe({soort: 'edelgas'}));
   $('#vkat').onclick = () => { doe({soort: 'kat', aan: !lab.kat}); $('#vkat').setAttribute('aria-pressed', String(lab.kat)); };
   caption(r.vgl, r.kleurTekst);
   renderVrijToestand();
@@ -400,7 +386,8 @@ function renderVrij() {
 function meld(res, v) {
   const fb = $('#vfb'); if (!fb) return;
   let t;
-  if (v.soort === 'kat') t = lab.kat ? 'Met een katalysator gaan heen en terug allebei sneller. Q en K veranderen niet: geen verschuiving.' : 'Zonder katalysator gaat alles weer langzamer. De ligging verandert niet.';
+  if (v.soort === 'edelgas') t = 'Neon reageert niet mee. De concentraties van de andere gassen blijven gelijk, dus Q verandert niet: geen verschuiving.';
+  else if (v.soort === 'kat') t = lab.kat ? 'Met een katalysator gaan heen en terug allebei sneller: de insteltijd wordt korter. Q en K veranderen niet: geen verschuiving.' : 'Zonder katalysator gaat alles weer langzamer. De ligging verandert niet.';
   else if (v.soort === 'temp') t = `K werd ${res.Kn < res.Kv ? 'kleiner' : 'groter'} (van ${fmt(res.Kv, 3)} naar ${fmt(res.Kn, 3)}). Q is nog even groot. Het evenwicht verschuift ${RICHTING[res.richting]}${res.richting !== 'geen' ? `, naar de ${res.richting === 'links' ? 'endotherme' : 'exotherme'} kant` : ''}.`;
   else if (res.richting === 'geen') t = 'Q verandert niet ten opzichte van K. Er is geen verschuiving.';
   else t = `Q werd ${res.richting === 'rechts' ? 'kleiner' : 'groter'} dan K. Het evenwicht verschuift ${RICHTING[res.richting]} tot Q weer gelijk is aan K.`;
@@ -419,16 +406,20 @@ setInterval(renderVrijToestand, 500);
    Uitleg: stap voor stap (het beeld loopt mee)
    ===================================================================== */
 const WALK = [
-  {t: 'Twee kanten op', id: 'no2', van: 'links', p: 'In een gesloten vat zit bruin <b>NO₂</b>. Twee NO₂-moleculen kunnen samen één N₂O₄-molecuul vormen. Dat is de <b>heenreactie</b>. Kijk naar de gele kringetjes.'},
-  {t: 'Ook terug', id: 'no2', van: 'rechts', p: 'N₂O₄ kan ook weer uit elkaar vallen in twee NO₂. Dat is de <b>terugreactie</b>. Begin je met alleen N₂O₄, dan ontstaat er toch NO₂. Je komt bij hetzelfde mengsel uit.'},
-  {t: 'Dynamisch evenwicht', id: 'no2', van: 'evenwicht', p: 'Na een tijdje veranderen de concentraties niet meer. De reacties gaan wél door: heen en terug zijn even snel. Dat heet een <b>dynamisch evenwicht</b>. Kijk naar de teller onder het vat.'},
-  {t: 'De evenwichtsvoorwaarde', id: 'no2', van: 'evenwicht', p: 'Bij evenwicht geldt: K = [N₂O₄] / [NO₂]². Boven de streep staat de stof rechts van de pijl, onder de streep de stof links. De coëfficiënt wordt een macht. Dezelfde breuk heet bij elk mengsel de <b>concentratiebreuk Q</b>. Bij evenwicht is <b>Q = K</b>.'},
-  {t: 'Meer NO₂ erbij', id: 'no2', van: 'evenwicht', v: {soort: 'conc', stof: 'no2', d: 8}, p: 'Je voegt NO₂ toe. Nu is Q kleiner dan K. Er reageert meer heen dan terug, tot Q weer gelijk is aan K. Het evenwicht <b>verschuift naar rechts</b>.'},
-  {t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert. Alle concentraties verdubbelen. Omdat [NO₂] in het kwadraat staat, wordt Q kleiner dan K. Het evenwicht verschuift naar de kant met de <b>minste gasdeeltjes</b>: rechts.'},
-  {t: 'Temperatuur hoger', id: 'no2', van: 'evenwicht', v: {soort: 'temp', Tc: 90}, p: 'De heenreactie is exotherm. Bij verwarmen wordt <b>K kleiner</b>; Q blijft eerst gelijk. Het evenwicht verschuift naar de <b>endotherme kant</b>: links. Het mengsel wordt bruiner.'},
-  {t: 'Een katalysator', id: 'no2', van: 'evenwicht', v: {soort: 'kat', aan: true}, p: 'Een katalysator maakt de heen- én de terugreactie sneller. Er gebeuren meer reacties per minuut, maar Q en K veranderen niet. Het evenwicht <b>verschuift niet</b>; het stelt zich alleen sneller in.'},
+  {t: 'Omkeerbaar of aflopend?', id: 'no2', van: 'links', p: 'In een gesloten vat zit bruin <b>NO₂</b>. Twee NO₂-moleculen kunnen samen één N₂O₄-molecuul vormen: de <b>heengaande reactie</b>. Kijk naar de gele kringetjes. Een reactie die ook terug kan, heet een <b>omkeerbare reactie</b>. Een <b>aflopende reactie</b> gaat door tot een beginstof op is.'},
+  {t: 'Ook terug', id: 'no2', van: 'rechts', p: 'N₂O₄ kan ook weer uit elkaar vallen in twee NO₂: de <b>teruggaande reactie</b>. Begin je met alleen N₂O₄, dan ontstaat er toch NO₂. Je komt bij hetzelfde mengsel uit.'},
+  {t: 'Chemisch evenwicht', id: 'no2', van: 'links', p: 'Na een tijdje veranderen de concentraties niet meer. Op microniveau gaan de reacties wél door: heen en terug zijn even snel. Dat heet een <b>chemisch evenwicht</b> (dynamisch evenwicht). De tijd tot het evenwicht er is, heet de <b>insteltijd</b>.'},
+  {t: 'Reactiesnelheden', id: 'no2', van: 'links', gm: 'snel', p: 'Dit is het <b>reactiesnelheid-tijddiagram</b>. In het begin is s→ (heen) groot en s← (terug) nul. s→ daalt, s← stijgt, tot ze <b>even groot</b> zijn. Vanaf dat moment is er evenwicht.'},
+  {t: 'De evenwichtsvoorwaarde', id: 'no2', van: 'evenwicht', p: 'Bij evenwicht geldt: [N₂O₄] / [NO₂]² = K. Boven de streep staan de reactieproducten, onder de streep de beginstoffen. De coëfficiënt wordt een macht. Vaste stoffen en vloeistoffen tellen als 1. De breuk heet de <b>concentratiebreuk Q</b>. Bij evenwicht is <b>Q = K</b>.'},
+  {t: 'Ligging van het evenwicht', id: 'no2', van: 'evenwicht', Tc: 25, p: 'De waarde van K zegt waar het evenwicht ligt. Is K ≫ 1, dan is er bij evenwicht veel meer product: het evenwicht <b>ligt rechts</b>. Is K ≪ 1, dan ligt het links. Bij 25 °C is K hier ongeveer 170: bijna alles is N₂O₄.'},
+  {t: 'Meer NO₂ erbij', id: 'no2', van: 'evenwicht', v: {soort: 'conc', stof: 'no2', d: 8}, p: 'Je voegt NO₂ toe. Nu is Q kleiner dan K. De heengaande reactie gaat tijdelijk sneller, tot Q weer gelijk is aan K. Het evenwicht <b>verschuift naar rechts</b>. K blijft gelijk.'},
+  {t: 'Volume kleiner', id: 'no2', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'De zuiger gaat erin: het volume halveert en alle concentraties verdubbelen. Omdat [NO₂] in het kwadraat staat, wordt Q kleiner dan K. Het evenwicht verschuift naar de kant met de <b>minste gasdeeltjes</b>: rechts.'},
+  {t: 'Een edelgas erbij', id: 'no2', van: 'evenwicht', v: {soort: 'edelgas'}, p: 'Je voegt neon toe, maar het volume blijft gelijk. Neon reageert niet mee. De concentraties van NO₂ en N₂O₄ veranderen niet, dus Q ook niet. Er is <b>geen verschuiving</b>.'},
+  {t: 'Temperatuur hoger', id: 'no2', van: 'evenwicht', v: {soort: 'temp', Tc: 90}, p: 'De heengaande reactie is exotherm (ΔE &lt; 0). Bij verwarmen wordt <b>K kleiner</b>; Q blijft eerst gelijk. Het evenwicht verschuift naar de <b>endotherme kant</b>: links. Het mengsel wordt bruiner. Er stelt zich een nieuw evenwicht in met een nieuwe K.'},
+  {t: 'Een katalysator', id: 'no2', van: 'evenwicht', gm: 'snel', v: {soort: 'kat', aan: true}, p: 'Een katalysator maakt s→ én s← even veel groter. Q en K veranderen niet: het evenwicht <b>verschuift niet</b>. Wel wordt de <b>insteltijd korter</b>.'},
   {t: 'Evenveel gasdeeltjes', id: 'hi', van: 'evenwicht', v: {soort: 'volume', V: 0.5}, p: 'Bij H₂ + I₂ ⇌ 2 HI staan links en rechts evenveel gasdeeltjes. Een kleiner volume verandert Q dan niet. Het evenwicht <b>verschuift niet</b>, ook al worden alle concentraties groter.'},
-  {t: 'Verdunnen', id: 'fescn', van: 'evenwicht', v: {soort: 'volume', V: 0.2}, p: 'Verdun je een oplossing, dan worden alle concentraties kleiner. Links staan twee opgeloste deeltjes, rechts één. Q wordt groter dan K en het evenwicht verschuift naar <b>links</b>. De kleur wordt lichter dan door alleen verdunnen.'},
+  {t: 'Verdunnen', id: 'fescn', van: 'evenwicht', v: {soort: 'volume', V: 0.2}, p: 'Verdun je een oplossing, dan worden alle concentraties kleiner. Links staan twee opgeloste deeltjes, rechts één. Q wordt groter dan K en het evenwicht verschuift naar de kant met de <b>meeste deeltjes</b>: links. De kleur wordt lichter dan door alleen verdunnen.'},
+  {t: 'Een stof weghalen', id: 'fescn', van: 'evenwicht', v: {soort: 'conc', stof: 'fe3', d: -5}, p: 'Met een beetje natronloog slaat een deel van de Fe³⁺ neer. [Fe³⁺] daalt, Q wordt groter dan K en het evenwicht verschuift naar <b>dezelfde kant</b>: links. Haal je een stof steeds weg, dan kan de reactie aflopend worden.'},
   {t: 'Q, K en ΔG', hbo: true, id: 'no2', van: 'links', p: 'De Gibbs-energie van de reactie hangt af van Q: <b>ΔG = RT·ln(Q/K)</b>. Is Q &lt; K, dan is ΔG &lt; 0 en verloopt de heenreactie vanzelf. Bij evenwicht is ΔG = 0. Kijk onder het vat hoe ΔG naar 0 gaat.'},
   {t: 'ΔG° en K', hbo: true, id: 'no2', van: 'evenwicht', p: 'Voor de standaardtoestand geldt <b>ΔG° = −RT·ln K</b>. Een negatieve ΔG° hoort bij K &gt; 1. Let op: deze K is dimensieloos. Voor gassen hoort hij bij drukken in bar (Kp); het vat rekent met Kc in mol/L.'},
   {t: "Van 't Hoff", hbo: true, id: 'no2', van: 'evenwicht', Tc: 25, v: {soort: 'temp', Tc: 100}, p: "Hoe sterk K met de temperatuur verandert, hangt af van ΔH°: <b>ln(K₂/K₁) = −ΔH°/R · (1/T₂ − 1/T₁)</b>. Bij deze exotherme reactie wordt K van 25 °C naar 100 °C bijna 100 keer kleiner."},
@@ -437,7 +428,7 @@ const walk = () => WALK.filter(w => !w.hbo || NIV === 'hbo');
 let W = 0, speel = null;
 function gaStap(i) {
   W = i; const w = walk()[W];
-  kies(w.id, {van: w.van, Tc: w.Tc});
+  kies(w.id, {van: w.van, Tc: w.Tc}); zetGrafiek(w.gm || 'conc');
   if (w.v) lab.plan(w.van === 'evenwicht' ? 3 : 6, () => lab.verstoor(w.v));
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
 }
@@ -449,7 +440,7 @@ function renderUitleg() {
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? '■ Stoppen' : '▶ Speel alles af'}</button></div></section>
   <section class="card uitleg"><h2>De evenwichtsvoorwaarde</h2>
-    <ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Boven de streep: de stoffen <b>rechts</b> van de pijl. Onder de streep: de stoffen <b>links</b>.</li><li>De coëfficiënt wordt een <b>macht</b>. Concentraties vermenigvuldig je.</li><li>Laat vaste stoffen (s) en water als vloeistof (l) weg.</li></ol>
+    <ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Boven de streep: de stoffen <b>rechts</b> van de pijl. Onder de streep: de stoffen <b>links</b>.</li><li>De coëfficiënt wordt een <b>macht</b>. Concentraties vermenigvuldig je.</li><li>Vaste stoffen (s) en vloeistoffen (l) tellen als 1: je laat ze weg.</li></ol>
     <p>Voorbeeld: N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g) geeft ${uHTML({boven: [['NH₃', 2]], onder: [['N₂', 1], ['H₂', 3]]})}</p></section>
   <section class="card uitleg"><div class="kop"><h2>Welke kant op?</h2>
       <details class="info"><summary aria-label="Meer over Le Chatelier"><span aria-hidden="true">?</span></summary><div><p>Dit heet ook het <b>principe van Le Chatelier</b>: na een verandering verschuift het evenwicht zo, dat de verandering voor een deel wordt tegengewerkt. Met Q en K kun je het altijd narekenen.</p></div></details></div>
@@ -460,8 +451,14 @@ function renderUitleg() {
       <tr><td>Volume kleiner (gas)</td><td>Q verandert als links en rechts niet evenveel gasdeeltjes staan</td><td>naar de kant met de minste gasdeeltjes</td></tr>
       <tr><td>Verdunnen (oplossing)</td><td>Q verandert als links en rechts niet evenveel opgeloste deeltjes staan</td><td>naar de kant met de meeste opgeloste deeltjes</td></tr>
       <tr><td>Temperatuur hoger</td><td>K verandert</td><td>naar de endotherme kant</td></tr>
-      <tr><td>Katalysator</td><td>Q en K blijven gelijk</td><td>geen</td></tr></tbody></table></section>
-  <section class="card uitleg"><h2>Rekenen met een reactietabel</h2>
+      <tr><td>Katalysator</td><td>Q en K blijven gelijk; insteltijd korter</td><td>geen</td></tr>
+      <tr><td>Edelgas (zelfde volume)</td><td>Q en K blijven gelijk</td><td>geen</td></tr>
+      <tr><td>Vaste stof erbij</td><td>staat niet in Q</td><td>geen</td></tr></tbody></table>
+    <p>In een <b>evenwichtsbeschouwing</b> leg je met Q en K uit welke kant het evenwicht op schuift.</p></section>
+  <section class="card uitleg"><h2>Bijzondere evenwichten</h2>
+    <p><b>Oplosbaarheidsproduct Ks.</b> In een verzadigde oplossing is een zout in evenwicht met zijn ionen. De vaste stof staat niet in de voorwaarde: BaSO₄(s) ⇌ Ba²⁺(aq) + SO₄²⁻(aq) geeft Ks = [Ba²⁺]·[SO₄²⁻]. Een kleine Ks betekent: slecht oplosbaar.</p>
+    <p><b>Verdelingsconstante Kv.</b> Een stof kan zich verdelen over twee fasen, bijvoorbeeld CO₂(g) ⇌ CO₂(aq) in een fles frisdrank. Kv = [CO₂(aq)] / [CO₂(g)].</p></section>
+  <section class="card uitleg"><h2>Rekenen met een omzettingstabel</h2>
     <p>In 1,0 L doe je 0,50 mol H₂ en 0,50 mol I₂. Bij evenwicht is er 0,78 mol HI.</p>
     <table class="boe"><thead><tr><th></th><th>H₂</th><th>I₂</th><th>HI</th></tr></thead><tbody>
       <tr><th>begin (mol)</th><td>0,50</td><td>0,50</td><td>0</td></tr><tr><th>omgezet (mol)</th><td>−0,39</td><td>−0,39</td><td>+0,78</td></tr><tr><th>evenwicht (mol)</th><td>0,11</td><td>0,11</td><td>0,78</td></tr></tbody></table>
@@ -491,16 +488,17 @@ function uHTML(u) {
   return `<span class="uitdr" role="img" aria-label="${esc(M.uitdrukkingTekst(u))}"><span aria-hidden="true">K = ${k}</span></span>`;
 }
 const LEVELS = [
-  {id: 1, title: 'Dynamisch evenwicht', ex: 'heen en terug even snel', desc: 'Juist of onjuist? Wat gebeurt er in een evenwicht?', soort: ['uitspraak']},
+  {id: 1, title: 'Aflopend of evenwicht?', ex: 'heen en terug even snel', desc: 'Juist of onjuist? En waar ligt het evenwicht bij deze K?', soort: ['uitspraak', 'uitspraak', 'ligging']},
   {id: 2, title: 'Evenwichtsvoorwaarde', ex: 'K = [NH₃]² / ([N₂]·[H₂]³)', desc: 'Stel de evenwichtsvoorwaarde op uit de reactievergelijking.', soort: ['voorwaarde']},
   {id: 3, title: 'K uitrekenen', ex: 'concentraties invullen', desc: 'Reken K uit met de concentraties bij evenwicht.', soort: ['krekenen']},
-  {id: 4, title: 'Welke kant op?', ex: 'Q < K → naar rechts', desc: 'Er verandert iets. Welke kant verschuift het evenwicht op?', soort: ['verschuiving']},
-  {id: 5, title: 'Reactietabel', ex: 'begin · omgezet · evenwicht', desc: 'Reken K uit met de beginhoeveelheden en één hoeveelheid bij evenwicht.', soort: ['tabel']},
-  {id: 6, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['uitspraak', 'voorwaarde', 'krekenen', 'verschuiving', 'tabel']},
-  {id: 7, title: 'Q en K', ex: 'is dit mengsel in evenwicht?', desc: 'Reken Q uit en vergelijk met K.', soort: ['q'], hbo: true},
-  {id: 8, title: 'ΔG° en K', ex: 'ΔG° = −RT·ln K', desc: 'Reken van K naar ΔG° en terug.', soort: ['dg'], hbo: true},
-  {id: 9, title: "Van 't Hoff", ex: 'K bij een andere temperatuur', desc: 'Reken K uit bij een andere temperatuur met ΔH°.', soort: ['vanthoff'], hbo: true},
-  {id: 10, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['voorwaarde', 'krekenen', 'verschuiving', 'tabel', 'q', 'dg', 'vanthoff'], hbo: true},
+  {id: 4, title: 'Concentratiebreuk', ex: 'Q < K → naar rechts', desc: 'Reken Q uit. Is het mengsel in evenwicht, en zo niet: welke kant reageert het op?', soort: ['q']},
+  {id: 5, title: 'Omzettingstabel', ex: 'begin · omgezet · evenwicht', desc: 'Reken K uit met de beginhoeveelheden en één hoeveelheid bij evenwicht.', soort: ['tabel']},
+  {id: 6, title: 'Ks en Kv', ex: 'Ks = [Ba²⁺]·[SO₄²⁻]', desc: 'Reken met het oplosbaarheidsproduct en met de verdelingsconstante.', soort: ['ks', 'ks', 'kv']},
+  {id: 7, title: 'Evenwichtsbeschouwing', ex: 'welke kant op?', desc: 'Er verandert iets. Welke kant verschuift het evenwicht op?', soort: ['verschuiving']},
+  {id: 8, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['uitspraak', 'ligging', 'voorwaarde', 'krekenen', 'q', 'tabel', 'ks', 'kv', 'verschuiving', 'verschuiving']},
+  {id: 9, title: 'ΔG° en K', ex: 'ΔG° = −RT·ln K', desc: 'Reken van K naar ΔG° en terug.', soort: ['dg'], hbo: true},
+  {id: 10, title: "Van 't Hoff", ex: 'K bij een andere temperatuur', desc: 'Reken K uit bij een andere temperatuur met ΔH°.', soort: ['vanthoff'], hbo: true},
+  {id: 11, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['voorwaarde', 'krekenen', 'q', 'tabel', 'ks', 'verschuiving', 'dg', 'vanthoff'], hbo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.hbo || NIV === 'hbo');
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
@@ -512,7 +510,7 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${L.map(l => { const p = PROG[l.id] || {}; return `${l.id === 7 ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+    <ol class="path">${L.map(l => { const p = PROG[l.id] || {}; return `${l.id === 9 ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
@@ -521,16 +519,17 @@ function renderOefen() {
 }
 function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
 
-const GEN = {uitspraak: M.genUitspraak, voorwaarde: M.genVoorwaarde, krekenen: M.genKRekenen, verschuiving: M.genVerschuiving, tabel: M.genTabel, q: M.genQ, dg: M.genDG, vanthoff: M.genVantHoff};
+const GEN = {uitspraak: M.genUitspraak, ligging: M.genLigging, voorwaarde: M.genVoorwaarde, krekenen: M.genKRekenen, verschuiving: M.genVerschuiving, tabel: M.genTabel, q: M.genQ, ks: M.genKs, kv: M.genKv, dg: M.genDG, vanthoff: M.genVantHoff};
+const sleutelVraag = g => JSON.stringify([g.soort, g.vgl || g.tekst || g.vraag || g.T, g.v?.t]);
 function nieuweVraag() {
   const L = LEVELS.find(l => l.id === R.level);
   let g, n = 0;
-  do { g = GEN[L.soort[Math.floor(Math.random() * L.soort.length)]](); n++; } while (n < 8 && R.vorige && JSON.stringify(g.vgl || g.tekst || g.v?.id || g.T) === R.vorige);
-  R.vorige = JSON.stringify(g.vgl || g.tekst || g.v?.id || g.T);
+  do { g = GEN[L.soort[Math.floor(Math.random() * L.soort.length)]](); n++; } while (n < 8 && R.vorige && sleutelVraag(g) === R.vorige);
+  R.vorige = sleutelVraag(g);
   Q = bouwVraag(g); Q.g = g; Q.stap = 0; Q.fout = false;
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
   // het beeld: bij een verschuivingsvraag het juiste evenwicht, verder het NO₂-vat zonder getallen
-  if (g.soort === 'verschuiving') { lab.toonGetallen = true; kies(g.reactie, {van: 'evenwicht', V: g.reactie === 'fescn' ? 0.1 : undefined}); caption(g.vgl, 'Het evenwicht is ingesteld. Wat gebeurt er na de verandering?'); }
+  if (g.soort === 'verschuiving' && g.reactie) { lab.toonGetallen = true; kies(g.reactie, {van: 'evenwicht', V: g.reactie === 'fescn' ? 0.1 : undefined}); caption(g.vgl, 'Het evenwicht is ingesteld. Wat gebeurt er na de verandering?'); }
   else { lab.toonGetallen = false; if (lab.id !== 'no2') kies('no2', {van: 'evenwicht'}); caption(lab.r.vgl, 'Het beeld geeft geen antwoord. Na je antwoord kun je verder kijken.'); }
   render();
 }
@@ -547,6 +546,28 @@ function bouwVraag(g) {
     case 'uitspraak': return {
       prompt: `<div class="ask">Juist of onjuist?</div><div class="mid">${g.tekst}</div>`, resTekst: g.tekst,
       stappen: [keuze('Wat vind jij?', 'Denk aan heen- en terugreactie: gaan die door bij evenwicht?', 'altijd', ['Juist', 'Onjuist'], g.juist ? 0 : 1, [g.uitleg, g.uitleg], {uitleg: g.uitleg})],
+    };
+    case 'ligging': return {
+      prompt: `<div class="ask">Waar ligt dit evenwicht?</div><div class="mid">${g.vgl}</div><div class="gegeven"><span>K = ${fmt(g.K, 2)}</span></div>`, resTekst: `K = ${fmt(g.K, 2)} → evenwicht ligt ${g.antwoord}`,
+      stappen: [keuze('Waar ligt het evenwicht?', 'Bij K ≫ 1 is er bij evenwicht veel meer product (rechts) dan beginstof.', 'altijd', ['Links', 'Rechts'], g.antwoord === 'links' ? 0 : 1,
+        ['K is veel groter dan 1: er is bij evenwicht veel meer van de stoffen rechts. Het evenwicht ligt rechts.', 'K is veel kleiner dan 1: er is bij evenwicht veel meer van de stoffen links. Het evenwicht ligt links.'])],
+    };
+    case 'ks': {
+      const z = g.z, terug = g.vorm === 'terug';
+      const hint = g.vorm === 'zuiver' ? `Noem [${z.kat}] = x. Dan is [${z.an}] = ${z.b > 1 ? z.b + 'x' : 'x'}. Vul in: ${M.ksTekst(z)}.` : g.vorm === 'ion' ? `[${z.an}] ligt vast. Deel Ks door [${z.an}]${z.b > 1 ? '²' : ''}.` : `Bereken eerst [${z.an}] met de verhouding uit de vergelijking. Vul dan in: ${M.ksTekst(z)}.`;
+      return {
+        prompt: `<div class="ask">${g.vraag}</div><div class="mid">${g.vgl}</div>`, resTekst: `${g.vraag} → ${fmt(g.antwoord, 2)}`,
+        stappen: [keuze('Wat is de evenwichtsvoorwaarde?', 'De vaste stof staat niet in de concentratiebreuk. De coëfficiënt wordt een macht.', 'full',
+          [`${M.ksTekst(z)}`, `Ks = [${z.kat}]·[${z.an}] / [${z.f}]`, z.b > 1 ? `Ks = [${z.kat}]·[${z.an}]` : `Ks = [${z.kat}] + [${z.an}]`], 0,
+          ['', 'Een vaste stof staat niet in de evenwichtsvoorwaarde (de concentratie telt als 1).', z.b > 1 ? 'De coëfficiënt 2 wordt een macht: [Cl⁻]².' : 'Concentraties vermenigvuldig je.']),
+          getal(terug ? 'Bereken Ks' : `Bereken [${z.kat}]`, hint, 'altijd', g.antwoord, {eenheid: terug ? '' : 'mol L⁻¹', antwoord: `${terug ? 'Ks' : '[' + z.kat + ']'} = ${fmt(g.antwoord, 2)}${terug ? '' : ' mol L⁻¹'}`,
+            fout: v => z.b > 1 && g.vorm === 'zuiver' && M.isGoed(v, Math.sqrt(z.Ks)) ? `Bij ${z.f} is [${z.an}] twee keer zo groot als [${z.kat}]. Dan geldt Ks = x·(2x)² = 4x³.` : z.b > 1 && g.vorm === 'terug' && M.isGoed(v, g.x * g.x * 2) ? 'Het getal 2 is een macht van [Cl⁻], en [Cl⁻] is zelf ook 2x.' : 'Schrijf eerst de evenwichtsvoorwaarde op en vul dan in.'})],
+      };
+    }
+    case 'kv': return {
+      prompt: `<div class="ask">${g.vraag}</div><div class="mid">${g.vgl}</div>`, resTekst: `${g.vraag} → ${fmt(g.antwoord, 2)}`,
+      stappen: [getal(g.c2 ? 'Bereken Kv' : `Bereken [${g.d.x}] in ${g.d.naar}`, `Kv = [${g.d.x} in ${g.d.naar}] / [${g.d.x} in ${g.d.van}]. Rechts van de pijl komt boven de streep.`, 'altijd', g.antwoord,
+        {eenheid: g.c2 ? '' : 'mol L⁻¹', antwoord: fmt(g.antwoord, 2), fout: v => M.isGoed(v, g.c2 ? g.c1 / g.c2 : g.c1 / g.Kv) ? 'Je hebt de breuk omgedraaid. De stof rechts van de pijl staat boven de streep.' : 'Gebruik Kv = [rechts] / [links].'})],
     };
     case 'voorwaarde': {
       const heeftVast = [...g.rx.links, ...g.rx.rechts].some(s => !M.telt(s));
@@ -568,15 +589,17 @@ function bouwVraag(g) {
     };
     case 'verschuiving': {
       const v = g.v, qi = {kleiner: 0, groter: 1, gelijk: 2, K: 3}[v.Q];
-      const qhint = {conc: 'Staat de stof boven of onder de breukstreep?', volume: 'Alle concentraties veranderen. Tel de machten boven en onder de streep.', temp: 'Alleen de temperatuur verandert de waarde van K.', kat: 'Verandert een katalysator een concentratie?'}[v.soort];
+      const qhint = {conc: 'Staat de stof boven of onder de breukstreep? Een vaste stof staat er niet in.', volume: 'Alle concentraties veranderen. Tel de deeltjes (de machten) boven en onder de streep.', temp: 'Alleen de temperatuur verandert de waarde van K.', kat: 'Verandert dit een concentratie in Q?', edelgas: 'Verandert dit een concentratie in Q?'}[v.soort];
       const rfout = {conc: 'Kijk of Q groter of kleiner wordt dan K. Bij Q < K reageert er meer heen (naar rechts).', volume: v.Q === 'gelijk' ? 'Links en rechts staan evenveel deeltjes: Q verandert niet.' : 'Het evenwicht verschuift naar de kant met de minste gasdeeltjes (of bij verdunnen: de meeste opgeloste deeltjes).', temp: 'Verwarmen bevoordeelt de endotherme kant. Is de heenreactie exotherm, dan is dat de terugreactie (links).', kat: 'Een katalysator maakt heen en terug even veel sneller. Er verschuift niets.'}[v.soort];
+      const regelFout = {plus: 'Komt er een stof bij aan één kant, dan verschuift het evenwicht naar de andere kant. Een vaste stof telt niet mee.', min: 'Haal je een stof weg, dan verschuift het evenwicht naar díe kant.', volume: v.Q === 'gelijk' ? 'Links en rechts staan evenveel gasdeeltjes: Q verandert niet.' : 'Kleiner volume: naar de kant met de minste gasdeeltjes. Groter volume: naar de kant met de meeste.', verdun: 'Verdunnen: naar de kant met de meeste opgeloste deeltjes.', temp: 'Hogere temperatuur: naar de endotherme kant. Lagere temperatuur: naar de exotherme kant.', kat: 'Een katalysator maakt heen en terug even veel sneller. Er verschuift niets.', edelgas: 'Een edelgas reageert niet mee en verandert geen concentraties. Er verschuift niets.'};
+      const rf = v.regel ? regelFout[v.regel] : (v.soort === 'edelgas' ? regelFout.edelgas : rfout);
       return {
         prompt: `<div class="ask">${v.t}</div><div class="mid">${g.vgl}</div><div class="kind">het evenwicht was ingesteld</div>`, resTekst: `${g.vgl}: ${v.t} → ${RICHTING[v.antwoord]}`,
         stappen: [
           keuze('Wat gebeurt er direct na de verandering?', qhint, 'medium', ['Q wordt kleiner dan K', 'Q wordt groter dan K', 'Q blijft gelijk aan K', 'K verandert, Q nog niet'], qi,
             ['Q wordt dan kleiner dan K: alleen als er meer stof onder de streep komt.', 'Q wordt groter dan K: alleen als er meer stof boven de streep komt.', 'Dan verandert er niets. Kijk of de verandering een concentratie of K raakt.', 'Alleen de temperatuur verandert K.']),
-          keuze('Welke kant verschuift het evenwicht op?', 'Bij Q < K reageert er netto meer heen: naar rechts. Bij Q > K naar links.', 'altijd', ['Naar rechts', 'Naar links', 'Geen verschuiving'], ['rechts', 'links', 'geen'].indexOf(v.antwoord), [rfout, rfout, rfout])],
-        naGoed: () => { lab.verstoor(v); caption(g.vgl, `${v.t} Het evenwicht verschuift ${RICHTING[v.antwoord]}. Kijk naar de grafiek en naar Q.`); },
+          keuze('Welke kant verschuift het evenwicht op?', 'Bij Q < K reageert er netto meer heen: naar rechts. Bij Q > K naar links.', 'altijd', ['Naar rechts', 'Naar links', 'Geen verschuiving'], ['rechts', 'links', 'geen'].indexOf(v.antwoord), [rf, rf, rf])],
+        naGoed: g.reactie ? () => { lab.verstoor(v); caption(g.vgl, `${v.t} Het evenwicht verschuift ${RICHTING[v.antwoord]}. Kijk naar de grafiek en naar Q.`); } : null,
       };
     }
     case 'tabel': {

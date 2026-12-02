@@ -39,6 +39,7 @@ export const REACTIES = {
     start: {no2: 30, n2o4: 0}, toevoegen: ['no2', 'n2o4'], weghalen: ['no2'],
     kleurStof: 'no2', kleurRGB: [139, 69, 19], kleurMax: 0.25,
     kleurTekst: 'NO₂ is bruin, N₂O₄ is kleurloos. Hoe bruiner het mengsel, hoe meer NO₂.',
+    dETekst: 'ΔE = −57 kJ per mol N₂O₄',
   },
   hi: {
     id: 'hi', naam: 'Waterstofjodide (gas)', vgl: 'H₂(g) + I₂(g) ⇌ 2 HI(g)',
@@ -50,6 +51,7 @@ export const REACTIES = {
     start: {h2: 20, i2: 20, hi: 0}, toevoegen: ['h2', 'i2', 'hi'], weghalen: [],
     kleurStof: 'i2', kleurRGB: [107, 47, 166], kleurMax: 0.2,
     kleurTekst: 'Joodgas is paars. H₂ en HI zijn kleurloos.',
+    dETekst: 'ΔE = −9,5 kJ per 2 mol HI',
   },
   fescn: {
     id: 'fescn', naam: 'IJzer(III) en thiocyanaat (oplossing)', vgl: 'Fe³⁺(aq) + SCN⁻(aq) ⇌ FeSCN²⁺(aq)',
@@ -86,6 +88,12 @@ export function Q(r, aantallen, V) {
   const boven = product(r, r.rechts, aantallen, V);
   if (onder === 0) return boven === 0 ? NaN : Infinity;
   return boven / onder;
+}
+
+/* Reactiesnelheden in mol L⁻¹ s⁻¹ (wet van massawerking, zonder toeval) */
+export function snelheden(r, aantallen, V, T, kat) {
+  const kf = kHeen(r, T, kat), kr = kf / K(r, T);
+  return {heen: kf * product(r, r.links, aantallen, V), terug: kr * product(r, r.rechts, aantallen, V)};
 }
 
 /* Kansen per seconde op één heen- of terugreactie (aantal gebeurtenissen per seconde).
@@ -195,22 +203,23 @@ export const isGoed = (in_, juist, marge = 0.02) => Number.isFinite(in_) && Math
    ===================================================================== */
 /* soorten: ['NH₃','aq',2] = formule, fase, coëfficiënt */
 export const DATABANK = [
-  {id: 'nh3', links: [['N₂', 'g', 1], ['H₂', 'g', 3]], rechts: [['NH₃', 'g', 2]]},
-  {id: 'so3', links: [['SO₂', 'g', 2], ['O₂', 'g', 1]], rechts: [['SO₃', 'g', 2]]},
-  {id: 'hi', links: [['H₂', 'g', 1], ['I₂', 'g', 1]], rechts: [['HI', 'g', 2]]},
-  {id: 'no2', links: [['NO₂', 'g', 2]], rechts: [['N₂O₄', 'g', 1]]},
-  {id: 'meoh', links: [['CO', 'g', 1], ['H₂', 'g', 2]], rechts: [['CH₃OH', 'g', 1]]},
-  {id: 'pcl5', links: [['PCl₅', 'g', 1]], rechts: [['PCl₃', 'g', 1], ['Cl₂', 'g', 1]]},
-  {id: 'no', links: [['NO', 'g', 2], ['O₂', 'g', 1]], rechts: [['NO₂', 'g', 2]]},
-  {id: 'wgs', links: [['CO', 'g', 1], ['H₂O', 'g', 1]], rechts: [['CO₂', 'g', 1], ['H₂', 'g', 1]]},
+  {id: 'nh3', links: [['N₂', 'g', 1], ['H₂', 'g', 3]], rechts: [['NH₃', 'g', 2]], dE: -92},
+  {id: 'so3', links: [['SO₂', 'g', 2], ['O₂', 'g', 1]], rechts: [['SO₃', 'g', 2]], dE: -198},
+  {id: 'hi', links: [['H₂', 'g', 1], ['I₂', 'g', 1]], rechts: [['HI', 'g', 2]], dE: -9.5},
+  {id: 'no2', links: [['NO₂', 'g', 2]], rechts: [['N₂O₄', 'g', 1]], dE: -57},
+  {id: 'meoh', links: [['CO', 'g', 1], ['H₂', 'g', 2]], rechts: [['CH₃OH', 'g', 1]], dE: -92},
+  {id: 'pcl5', links: [['PCl₅', 'g', 1]], rechts: [['PCl₃', 'g', 1], ['Cl₂', 'g', 1]], dE: 88},
+  {id: 'no', links: [['NO', 'g', 2], ['O₂', 'g', 1]], rechts: [['NO₂', 'g', 2]], dE: -114},
+  {id: 'wgs', links: [['CO', 'g', 1], ['H₂O', 'g', 1]], rechts: [['CO₂', 'g', 1], ['H₂', 'g', 1]], dE: -41},
+  {id: 'etoh', links: [['C₂H₄', 'g', 1], ['H₂O', 'g', 1]], rechts: [['C₂H₅OH', 'g', 1]], dE: -46},
   {id: 'hac', links: [['CH₃COOH', 'aq', 1], ['H₂O', 'l', 1]], rechts: [['CH₃COO⁻', 'aq', 1], ['H₃O⁺', 'aq', 1]]},
   {id: 'nh3aq', links: [['NH₃', 'aq', 1], ['H₂O', 'l', 1]], rechts: [['NH₄⁺', 'aq', 1], ['OH⁻', 'aq', 1]]},
   {id: 'fescn', links: [['Fe³⁺', 'aq', 1], ['SCN⁻', 'aq', 1]], rechts: [['FeSCN²⁺', 'aq', 1]]},
-  {id: 'caco3', links: [['CaCO₃', 's', 1]], rechts: [['CaO', 's', 1], ['CO₂', 'g', 1]]},
+  {id: 'caco3', links: [['CaCO₃', 's', 1]], rechts: [['CaO', 's', 1], ['CO₂', 'g', 1]], dE: 178},
   {id: 'agcl', links: [['AgCl', 's', 1]], rechts: [['Ag⁺', 'aq', 1], ['Cl⁻', 'aq', 1]]},
   {id: 'cro4', links: [['CrO₄²⁻', 'aq', 2], ['H₃O⁺', 'aq', 2]], rechts: [['Cr₂O₇²⁻', 'aq', 1], ['H₂O', 'l', 3]]},
   {id: 'cunh3', links: [['Cu²⁺', 'aq', 1], ['NH₃', 'aq', 4]], rechts: [['Cu(NH₃)₄²⁺', 'aq', 1]]},
-  {id: 'c', links: [['C', 's', 1], ['CO₂', 'g', 1]], rechts: [['CO', 'g', 2]]},
+  {id: 'c', links: [['C', 's', 1], ['CO₂', 'g', 1]], rechts: [['CO', 'g', 2]], dE: 172},
 ];
 export const telt = ([, fase]) => fase === 'g' || fase === 'aq';
 export const vglTekst = rx => {
@@ -274,7 +283,25 @@ export const UITSPRAKEN = [
   ['Bij een aflopende reactie is na afloop minstens één beginstof op.', true, 'Een aflopende reactie gaat maar één kant op.'],
   ['Na een verstoring komt het evenwicht precies terug bij dezelfde concentraties als ervoor.', false, 'Er stelt zich een nieuw evenwicht in, met andere concentraties. Alleen Q = K geldt weer.'],
   ['Bij een exotherme heenreactie verschuift het evenwicht naar links als je verwarmt.', true, 'Verwarmen bevoordeelt de endotherme kant. Bij een exotherme heenreactie is dat de terugreactie.'],
+  ['Alle reacties zijn omkeerbaar.', false, 'Sommige reacties zijn niet omkeerbaar, zoals het bakken van een cake of de volledige verbranding van suiker.'],
+  ['Een omkeerbare reactie kan onder bepaalde omstandigheden toch aflopend zijn.', true, 'Als de terugreactie (vrijwel) niet plaatsvindt, gedraagt de reactie zich als een aflopende reactie.'],
+  ['De insteltijd is de tijd die nodig is om een evenwicht te bereiken.', true, 'Een katalysator of een hogere temperatuur maakt de insteltijd korter.'],
+  ['Een katalysator maakt de insteltijd korter.', true, 'Heen- en terugreactie gaan allebei sneller. Het evenwicht is sneller bereikt, maar ligt op dezelfde plek.'],
+  ['Als K veel groter is dan 1, ligt het evenwicht links.', false, 'Bij K ≫ 1 is er bij evenwicht veel meer product dan beginstof. Het evenwicht ligt dan rechts.'],
+  ['Je kunt een evenwicht aflopend maken door een reactieproduct steeds weg te halen.', true, 'De terugreactie kan dan niet meer plaatsvinden, dus de reactie loopt af naar rechts.'],
+  ['Extra vaste stof toevoegen verschuift een evenwicht.', false, 'Een vaste stof staat niet in de concentratiebreuk (de concentratie telt als 1). Q verandert dus niet.'],
+  ['Neon toevoegen bij gelijkblijvend volume verschuift een gasevenwicht.', false, 'Neon reageert niet mee en de concentraties van de andere gassen blijven gelijk. Q verandert niet.'],
+  ['Bij volumevergroting verschuift een gasevenwicht naar de kant met de meeste gasdeeltjes.', true, 'Alle concentraties worden kleiner. De kant met de meeste deeltjes heeft daar het meeste last van in Q.'],
+  ['Na een verandering van de concentratie stelt zich een nieuw evenwicht in met dezelfde K.', true, 'Alleen de temperatuur verandert K.'],
 ];
+
+/* Ligging van het evenwicht uit de waarde van K */
+export function genLigging(rng = Math.random) {
+  const rx = kies(DATABANK.filter(d => d.dE !== undefined), rng);
+  const e = (rng() < .5 ? -1 : 1) * (2 + Math.floor(rng() * 9));
+  const KK = Number(((1 + rng() * 8) * 10 ** e).toPrecision(2));
+  return {soort: 'ligging', rx, vgl: vglTekst(rx), K: KK, antwoord: e > 0 ? 'rechts' : 'links', label: 'ligging'};
+}
 export function genUitspraak(rng = Math.random) {
   const [t, juist, uitleg] = kies(UITSPRAKEN, rng);
   return {soort: 'uitspraak', tekst: t, juist, uitleg, label: 'juist of onjuist'};
@@ -306,6 +333,7 @@ export const VERSTORINGEN = {
     {id: 'warm', t: 'Je verwarmt het mengsel. De heenreactie is exotherm.', soort: 'temp', dT: 40, antwoord: 'links', Q: 'K'},
     {id: 'koud', t: 'Je koelt het mengsel af. De heenreactie is exotherm.', soort: 'temp', dT: -40, antwoord: 'rechts', Q: 'K'},
     {id: 'kat', t: 'Je voegt een katalysator toe.', soort: 'kat', antwoord: 'geen', Q: 'gelijk'},
+    {id: 'ne', t: 'Je voegt neon (een edelgas) toe. Het volume blijft gelijk.', soort: 'edelgas', antwoord: 'geen', Q: 'gelijk'},
   ],
   hi: [
     {id: 'plus-h2', t: 'Je voegt H₂ toe.', soort: 'conc', stof: 'h2', d: 8, antwoord: 'rechts', Q: 'kleiner'},
@@ -314,17 +342,101 @@ export const VERSTORINGEN = {
     {id: 'v-klein', t: 'Je maakt het volume twee keer zo klein.', soort: 'volume', V: 0.5, antwoord: 'geen', Q: 'gelijk'},
     {id: 'kat', t: 'Je voegt een katalysator toe.', soort: 'kat', antwoord: 'geen', Q: 'gelijk'},
     {id: 'warm', t: 'Je verwarmt het mengsel. De heenreactie is exotherm.', soort: 'temp', dT: 75, antwoord: 'links', Q: 'K'},
+    {id: 'ne', t: 'Je voegt neon (een edelgas) toe. Het volume blijft gelijk.', soort: 'edelgas', antwoord: 'geen', Q: 'gelijk'},
   ],
   fescn: [
     {id: 'plus-fe', t: 'Je voegt een paar druppels ijzer(III)chloride-oplossing toe (Fe³⁺).', soort: 'conc', stof: 'fe3', d: 8, antwoord: 'rechts', Q: 'kleiner'},
     {id: 'plus-scn', t: 'Je voegt een paar druppels kaliumthiocyanaat-oplossing toe (SCN⁻).', soort: 'conc', stof: 'scn', d: 8, antwoord: 'rechts', Q: 'kleiner'},
     {id: 'water', t: 'Je verdunt de oplossing met water tot het dubbele volume.', soort: 'volume', V: 0.2, antwoord: 'links', Q: 'groter'},
+    {id: 'min-fe', t: 'Je voegt een beetje natronloog toe. De OH⁻-ionen vormen een neerslag met een deel van de Fe³⁺-ionen.', soort: 'conc', stof: 'fe3', d: -4, antwoord: 'links', Q: 'groter'},
   ],
 };
 export function genVerschuiving(rng = Math.random) {
+  if (rng() < .5) return genBeschouwing(rng);
   const id = kies(Object.keys(VERSTORINGEN), rng);
   const v = kies(VERSTORINGEN[id], rng);
-  return {soort: 'verschuiving', reactie: id, vgl: REACTIES[id].vgl, v, label: 'verschuiving'};
+  return {soort: 'verschuiving', reactie: id, vgl: REACTIES[id].vgl, v, label: 'evenwichtsbeschouwing'};
+}
+/* Regels van de evenwichtsbeschouwing voor een reactie uit de databank.
+   v: {soort:'plus'|'min', stof} · {soort:'volume', kleiner} · {soort:'verdun'} · {soort:'temp', hoger} · {soort:'kat'|'edelgas'} */
+const deeltjesKant = (kant, fase) => kant.filter(s => s[1] === fase).reduce((n, s) => n + s[2], 0);
+export function regelRichting(rx, v) {
+  if (v.soort === 'kat' || v.soort === 'edelgas') return 'geen';
+  if (v.soort === 'plus' || v.soort === 'min') {
+    const s = [...rx.links, ...rx.rechts].find(x => x[0] === v.stof);
+    if (!telt(s)) return 'geen';
+    const links = rx.links.includes(s);
+    return (v.soort === 'plus') === links ? 'rechts' : 'links';
+  }
+  if (v.soort === 'volume' || v.soort === 'verdun') {
+    const fase = v.soort === 'verdun' ? 'aq' : 'g';
+    const d = deeltjesKant(rx.rechts, fase) - deeltjesKant(rx.links, fase);
+    if (d === 0) return 'geen';
+    const naarMinste = d < 0 ? 'rechts' : 'links';
+    return v.soort === 'volume' && v.kleiner ? naarMinste : naarMinste === 'rechts' ? 'links' : 'rechts';
+  }
+  if (v.soort === 'temp') { const endoRechts = rx.dE > 0; return v.hoger === endoRechts ? 'rechts' : 'links'; }
+  return 'geen';
+}
+export function genBeschouwing(rng = Math.random) {
+  const rx = kies(DATABANK.filter(d => d.dE !== undefined || d.links.concat(d.rechts).some(s => s[1] === 'aq')), rng);
+  const alle = [...rx.links, ...rx.rechts], opties = [];
+  for (const s of alle) {
+    if (s[0] === 'H₂O' && s[1] === 'l') continue;
+    opties.push({soort: 'plus', stof: s[0], t: s[1] === 's' ? `Je voegt extra vaste ${s[0]} toe.` : `Je voegt extra ${s[0]} toe.`});
+    if (telt(s)) opties.push({soort: 'min', stof: s[0], t: `Je haalt een deel van het ${s[0]} weg.`});
+  }
+  if (alle.some(s => s[1] === 'g')) {
+    opties.push({soort: 'volume', kleiner: true, t: 'Je maakt het volume kleiner (de druk wordt groter). De temperatuur blijft gelijk.'});
+    opties.push({soort: 'volume', kleiner: false, t: 'Je maakt het volume groter. De temperatuur blijft gelijk.'});
+    opties.push({soort: 'edelgas', t: 'Je voegt neon toe. Het volume en de temperatuur blijven gelijk.'});
+  }
+  if (alle.some(s => s[1] === 'aq')) opties.push({soort: 'verdun', t: 'Je verdunt de oplossing met water.'});
+  if (rx.dE !== undefined) {
+    const tekst = `De heenreactie is ${rx.dE > 0 ? 'endotherm' : 'exotherm'}.`;
+    opties.push({soort: 'temp', hoger: true, t: `Je verhoogt de temperatuur. ${tekst}`}, {soort: 'temp', hoger: false, t: `Je verlaagt de temperatuur. ${tekst}`});
+  }
+  opties.push({soort: 'kat', t: 'Je voegt een katalysator toe.'});
+  const v = kies(opties, rng), antwoord = regelRichting(rx, v);
+  const Qwat = v.soort === 'temp' ? 'K' : antwoord === 'geen' ? 'gelijk' : antwoord === 'rechts' ? 'kleiner' : 'groter';
+  const vsoort = {plus: 'conc', min: 'conc', volume: 'volume', verdun: 'volume', temp: 'temp', kat: 'kat', edelgas: 'kat'}[v.soort];
+  return {soort: 'verschuiving', reactie: null, rx, vgl: vglTekst(rx), v: {...v, soort: vsoort, regel: v.soort, antwoord, Q: Qwat}, label: 'evenwichtsbeschouwing'};
+}
+
+/* Oplosbaarheidsproduct Ks. a, b: aantal kationen en anionen in de formule. Ks-waarden worden gegeven. */
+export const ZOUTEN = [
+  {f: 'BaSO₄', kat: 'Ba²⁺', an: 'SO₄²⁻', a: 1, b: 1, Ks: 1.1e-10},
+  {f: 'CaCO₃', kat: 'Ca²⁺', an: 'CO₃²⁻', a: 1, b: 1, Ks: 4.7e-9},
+  {f: 'AgCl', kat: 'Ag⁺', an: 'Cl⁻', a: 1, b: 1, Ks: 1.8e-10},
+  {f: 'PbCl₂', kat: 'Pb²⁺', an: 'Cl⁻', a: 1, b: 2, Ks: 1.7e-5},
+];
+export const ksTekst = z => `Ks = [${z.kat}]${z.a > 1 ? '^' + z.a : ''}·[${z.an}]${z.b > 1 ? '²' : ''}`;
+export function genKs(rng = Math.random) {
+  const z = kies(ZOUTEN, rng), vorm = kies(['zuiver', 'zuiver', 'ion', 'terug'], rng);
+  const vgl = `${z.f}(s) ⇌ ${z.a > 1 ? z.a + ' ' : ''}${z.kat}(aq) + ${z.b > 1 ? z.b + ' ' : ''}${z.an}(aq)`;
+  if (vorm === 'zuiver') { // [kation] in een verzadigde oplossing in zuiver water: Ks = x·(b·x)^b
+    const x = (z.Ks / (z.b ** z.b)) ** (1 / (1 + z.b));
+    return {soort: 'ks', vorm, z, vgl, antwoord: x, vraag: `Bereken [${z.kat}] in een verzadigde oplossing van ${z.f} in zuiver water. Ks = ${fmt(z.Ks, 2)}.`, label: 'oplosbaarheidsproduct'};
+  }
+  if (vorm === 'ion') { // [anion] ligt vast (gemeenschappelijk ion)
+    const c = Number((0.05 + rng() * 0.5).toPrecision(2));
+    return {soort: 'ks', vorm, z, vgl, c, antwoord: z.Ks / c ** z.b, vraag: `In een oplossing is [${z.an}] = ${fmt(c, 2)} mol L⁻¹. Er is ook vast ${z.f}. Bereken [${z.kat}].`, label: 'oplosbaarheidsproduct'};
+  }
+  const x = Number((((z.Ks / (z.b ** z.b)) ** (1 / (1 + z.b))) * (0.8 + rng() * 0.4)).toPrecision(2));
+  return {soort: 'ks', vorm, z, vgl, x, antwoord: x * (z.b * x) ** z.b, vraag: `In een verzadigde oplossing van ${z.f} in zuiver water is [${z.kat}] = ${fmt(x, 2)} mol L⁻¹. Bereken Ks.`, label: 'oplosbaarheidsproduct'};
+}
+/* Verdelingsconstante Kv = [X in fase 2] / [X in fase 1]; waarden worden gegeven */
+export const VERDELING = [
+  {x: 'I₂', van: 'water', naar: 'hexaan', vgl: 'I₂(aq) ⇌ I₂(hexaan)'},
+  {x: 'CO₂', van: 'de gasfase', naar: 'water', vgl: 'CO₂(g) ⇌ CO₂(aq)'},
+  {x: 'cafeïne', van: 'water', naar: 'dichloormethaan', vgl: 'cafeïne(aq) ⇌ cafeïne(dichloormethaan)'},
+];
+export function genKv(rng = Math.random) {
+  const d = kies(VERDELING, rng), Kv = Number((d.x === 'CO₂' ? 0.6 + rng() * 0.4 : 4 + rng() * 80).toPrecision(2));
+  const c1 = Number((0.002 + rng() * 0.05).toPrecision(2));
+  if (rng() < .5) return {soort: 'kv', d, Kv, c1, vgl: d.vgl, antwoord: Kv * c1, vraag: `Kv = ${fmt(Kv, 2)}. In ${d.van} is [${d.x}] = ${fmt(c1, 2)} mol L⁻¹. Bereken [${d.x}] in ${d.naar} bij evenwicht.`, label: 'verdelingsevenwicht'};
+  const c2 = Number((Kv * c1).toPrecision(2));
+  return {soort: 'kv', d, c1, c2, vgl: d.vgl, antwoord: c2 / c1, vraag: `Bij evenwicht is [${d.x}] in ${d.van} ${fmt(c1, 2)} mol L⁻¹ en in ${d.naar} ${fmt(c2, 2)} mol L⁻¹. Bereken Kv.`, label: 'verdelingsevenwicht'};
 }
 
 /* 5. Rekenen met een reactietabel (begin – omgezet – evenwicht) */
@@ -345,7 +457,7 @@ export function genTabel(rng = Math.random) {
   const u = voorwaarde(rx), cc = {};
   for (const f of Object.keys(ev)) cc[f] = ev[f] / V;
   return {soort: 'tabel', rx, vgl: vglTekst(rx), V, begin, x, ev, gegeven, beginstof,
-    omgezet: rondaf(beginstof[2] * x, 4), u, K: rekenK(u, cc), label: 'reactietabel'};
+    omgezet: rondaf(beginstof[2] * x, 4), u, K: rekenK(u, cc), label: 'omzettingstabel'};
 }
 
 /* 7. (hbo/wo) Q uitrekenen en de richting bepalen */

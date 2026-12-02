@@ -18,6 +18,7 @@
      basen   oxide (O²⁻) · nh3 · co3 · oh                   overig          nh4 · h2 · co2 · o2 · suiker
      metaal-ionen  ca · mg · k · ba · fe (Fe²⁺) · zn · cu (Cu²⁺)
    Zoutenlab (november 2026): fe3 · al · ag · pb · hg · cd · sr · li en br · i · s2 (S²⁻) · f · po4
+   Chemisch evenwicht (december 2026): no2 · n2o4 · i2 (jood) · hi · scn (SCN⁻) · fescn (FeSCN²⁺) · ne (edelgas)
    Elk deeltje heeft een naam en formule in DEELTJES; tekenIcoon(canvas,type) tekent een legenda-icoon.
    Extra gedrag per deeltje (zet het op het object dat add() teruggeeft):
      p.stijg = true  → stijgt op als gasbelletje en verdwijnt bovenin (H₂, CO₂)
@@ -91,7 +92,7 @@ export class Box{
 
 
 /* ---------- meer deeltjes: tekenen, namen en legenda ---------- */
-const AK={C:'#4a4a4a',N:'#4d8fe0',O:'#e8343c',S:'#f1d03a',Cl:'#7a2d8f'}; // O en Cl zoals water en Cl⁻ in het vat
+const AK={C:'#4a4a4a',N:'#4d8fe0',O:'#e8343c',S:'#f1d03a',Cl:'#7a2d8f',I:'#8a4cc4',Fe:'#a9531f'}; // O en Cl zoals water en Cl⁻ in het vat
 const ION={ca:['#e3a63b','2+'],mg:['#b9c6d3','2+'],k:['#e07b9b','+'],ba:['#6fb5a5','2+'],fe:['#d9824f','2+'],zn:['#93a1ae','2+'],cu:['#4aa3c9','2+'],
   fe3:['#a9531f','3+'],al:['#e9b3b3','3+'],ag:['#eef1f4','+'],pb:['#5f6873','2+'],hg:['#8ea2c8','2+'],cd:['#d8c06a','2+'],sr:['#e2574c','2+'],li:['#f3a3b5','+'],
   br:['#a8503a','−'],i:['#8a4cc4','−'],s2:['#f1d03a','2−'],f:['#b6e88f','−']};
@@ -107,6 +108,8 @@ export const DEELTJES={
   fe3:{naam:'ijzer(III)-ion',f:'Fe³⁺'},al:{naam:'aluminium-ion',f:'Al³⁺'},ag:{naam:'zilver-ion',f:'Ag⁺'},pb:{naam:'lood(II)-ion',f:'Pb²⁺'},
   hg:{naam:'kwik(II)-ion',f:'Hg²⁺'},cd:{naam:'cadmium-ion',f:'Cd²⁺'},sr:{naam:'strontium-ion',f:'Sr²⁺'},li:{naam:'lithium-ion',f:'Li⁺'},
   br:{naam:'bromide-ion',f:'Br⁻'},i:{naam:'jodide-ion',f:'I⁻'},s2:{naam:'sulfide-ion',f:'S²⁻'},f:{naam:'fluoride-ion',f:'F⁻'},po4:{naam:'fosfaat-ion',f:'PO₄³⁻'},
+  no2:{naam:'stikstofdioxide',f:'NO₂'},n2o4:{naam:'distikstoftetraoxide',f:'N₂O₄'},i2:{naam:'jood',f:'I₂'},hi:{naam:'waterstofjodide',f:'HI'},
+  scn:{naam:'thiocyanaat-ion',f:'SCN⁻'},fescn:{naam:'ijzer(III)thiocyanaat-ion',f:'FeSCN²⁺'},ne:{naam:'neonatoom (edelgas)',f:'Ne'},
 };
 // De vaste deeltjes van het Titreerlab en Buffers (ongewijzigd) en daarna de nieuwe.
 export function tekenStandaard(c,p){
@@ -152,6 +155,16 @@ export function tekenDeeltje(c,p){
     case 'co2':ball(...off(Math.PI,7.4),4.4,AK.O);ball(...off(0,7.4),4.4,AK.O);ball(x,y,4.6,AK.C);break;
     case 'suiker':{c.beginPath();for(let i=0;i<6;i++){const q=off(i*Math.PI/3,9);i?c.lineTo(...q):c.moveTo(...q);}c.closePath();c.fillStyle='#e9e4d4';c.fill();c.lineWidth=1.4;c.strokeStyle='#1d211c';c.stroke();
       for(let i=0;i<6;i+=2)ball(...off(i*Math.PI/3,9),2.6,AK.O);break;}
+    // chemisch evenwicht
+    case 'no2':ball(...off(Math.PI/2-1.17,6.6),4.3,AK.O);ball(...off(Math.PI/2+1.17,6.6),4.3,AK.O);ball(x,y,5,AK.N);break;
+    case 'n2o4':{const n1=off(Math.PI,4.2),n2=off(0,4.2);
+      ball(...off(Math.PI-1,6.4,...n1),4.1,AK.O);ball(...off(Math.PI+1,6.4,...n1),4.1,AK.O);ball(...off(-1,6.4,...n2),4.1,AK.O);ball(...off(1,6.4,...n2),4.1,AK.O);
+      ball(...n1,4.6,AK.N);ball(...n2,4.6,AK.N);break;}
+    case 'i2':ball(...off(Math.PI,4.4),5.8,AK.I);ball(...off(0,4.4),5.8,AK.I);break;
+    case 'hi':hb(...off(Math.PI,7));ball(...off(0,1.2),5.8,AK.I);break;
+    case 'scn':ball(...off(Math.PI,7.2),4.6,AK.S);ball(x,y,3.9,AK.C);ball(...off(0,7),4.2,AK.N);lad('−',9,-6);break;
+    case 'fescn':ball(...off(0,16.5),4.4,AK.S);ball(...off(0,9.8),3.8,AK.C);ball(...off(0,3.2),4.2,AK.N);ball(...off(Math.PI,5),7,AK.Fe);lad('2+',-14,-9);break;
+    case 'ne':ball(x,y,4.5,'#d7dde3');break;
   }
 }
 // Legenda-icoon: tekent één stilstaand deeltje midden in een (klein) canvas.
