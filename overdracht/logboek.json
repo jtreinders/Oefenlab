@@ -2389,5 +2389,25 @@
       "toetslab/banken/evenwicht.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "metalenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Metalen",
+    "omschrijving": "Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met een oefentoets en Zo leer je dit.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      940
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/index.html",
+      "scheikunde/metalen/kern.js"
+    ]
   }
 ]
