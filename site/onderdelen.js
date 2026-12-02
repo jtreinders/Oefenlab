@@ -61,6 +61,7 @@ window.VAKKEN = [
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
     { id: "zouten",      naam: "Zouten",              icoon: "kolf" },
+    { id: "metalen",     naam: "Metalen",             icoon: "kolf" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
     { id: "koolstof",    naam: "Koolstofchemie",      icoon: "kolf" },
     { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
@@ -768,6 +769,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/verbranding/"
   },
   {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Ontleden en aantonen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontleed stoffen met warmte, licht of stroom en vergelijk ontleden met verbranden. Toon zuurstof, waterstof, koolstofdioxide en water aan en voorspel verbrandingsproducten.",
+    plaatje: "img/ontledenlab.jpg",
+    bestand: "scheikunde/ontleden/"
+  },
+  {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meten en eenheden",
     schooltype: "vmbo", bouw: "bovenbouw",
@@ -802,6 +812,15 @@ window.ONDERDELEN = [
     tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "metalen",
+    titel: "Metalen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Edel of onedel? Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met staal en recycling.",
+    plaatje: "img/metalenlab.jpg",
+    bestand: "scheikunde/metalen/"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
