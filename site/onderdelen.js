@@ -752,6 +752,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
+    titel: "Energie bij reacties",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo.",
+    plaatje: "img/energie.jpg",
+    bestand: "scheikunde/energie/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
     titel: "Verbranden en blussen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",

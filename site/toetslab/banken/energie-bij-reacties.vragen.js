@@ -1,0 +1,60 @@
+/* Vragenbank: Energie bij reacties (scheikunde, havo/vwo bovenbouw)
+   Eigen vragen bij het lab Energie bij reacties: exotherm en endotherm, energiediagram, reactiewarmte uit
+   vormingswarmten (wet van Hess), specifieke CO₂-emissie, calorimeter en rendement.
+   Vormingswarmten staan steeds in de vraag. Velden: zie banken/LEESMIJ.txt. Geen hoofdstuknummers en geen tekst uit een methode. */
+(function(){
+const L=['../scheikunde/energie/','Oefen dit bij Energie bij reacties'];
+
+TOETSLAB.add({
+ foutsoorten:{
+  teken:{t:'Je zet het verkeerde teken bij ΔE',tip:'ΔE = Σ producten − Σ beginstoffen. Komt er energie vrij (exotherm), dan is ΔE negatief.'},
+  coef:{t:'Je vergeet de coëfficiënten',tip:'Vermenigvuldig elke vormingswarmte met de coëfficiënt uit de kloppende vergelijking. Deel aan het eind door de coëfficiënt van de stof waar het om gaat.'},
+  eenheid:{t:'Je rekent niet goed met de eenheden',tip:'Massa in kg bij Q = c·m·ΔT. 1 MJ = 10⁶ J.'},
+ },
+ id:'energie-bij-reacties', vak:'scheikunde', titel:'Energie bij reacties', jaren:[4,5], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},
+ omschrijving:'Exotherm en endotherm, het energiediagram, reactiewarmte uit vormingswarmten, specifieke CO₂-emissie, de calorimeter en rendement.',
+ leerdoelen:[
+  {id:'exoendo',t:'Je kunt uitleggen of een proces exotherm of endotherm is, met bindingen verbreken en vormen.',lab:L},
+  {id:'diagram',t:'Je kunt een energiediagram tekenen en aflezen: beginstoffen, producten, geactiveerde toestand, Eₐ en ΔE.',lab:L},
+  {id:'reactiewarmte',rekenminimum:true,t:'Je kunt de reactiewarmte berekenen met vormingswarmten, en omgekeerd.',lab:L},
+  {id:'co2',rekenminimum:true,t:'Je kunt de specifieke CO₂-emissie van een brandstof berekenen en gebruiken.',lab:L},
+  {id:'calorimeter',rekenminimum:true,t:'Je kunt met Q = c·m·ΔT uit een meting in een calorimeter de reactiewarmte berekenen.',lab:L},
+  {id:'rendement',rekenminimum:true,t:'Je kunt rekenen met het rendement van een energieomzetting.',lab:L},
+ ],
+ vragen:[
+ /* ---------- exotherm en endotherm ---------- */
+ {id:'en01',rtti:'R',ld:'exoendo',type:'jo',q:'Exotherm of endotherm? Kies juist als het proces exotherm is.',rij:[['Aardgas verbrandt.',true],['Water verdampt.',false],['Waterdamp condenseert.',true],['Kalksteen wordt in een oven ontleed.',false]],uitleg:'Verbranden en condenseren leveren energie. Verdampen en ontleden van kalksteen kosten energie.'},
+ {id:'en02',rtti:'T1',ld:'exoendo',type:'mc',q:'Je lost ammoniumchloride op in water. De temperatuur daalt van 20 °C naar 15 °C. Wat is juist?',opts:['Het oplossen is endotherm: de oplossing neemt warmte op.','Het oplossen is exotherm: er komt warmte vrij.','Het oplossen is exotherm, want de temperatuur verandert.','Er is geen energie-effect.'],a:0,ftag:{1:'teken',2:'teken'},uitleg:'De oplossing koelt af: het proces neemt energie op. Dus endotherm (ΔE > 0).'},
+ {id:'en03',rtti:'T1',ld:'exoendo',type:'mc',q:'Bij een reactie kost het verbreken van de bindingen 2,0 × 10⁵ J en levert het vormen van nieuwe bindingen 2,8 × 10⁵ J op. Wat is juist?',opts:['De reactie is exotherm; ΔE = −0,8 × 10⁵ J.','De reactie is endotherm; ΔE = +0,8 × 10⁵ J.','De reactie is exotherm; ΔE = −4,8 × 10⁵ J.','De reactie is endotherm; ΔE = +4,8 × 10⁵ J.'],a:0,ftag:{1:'teken'},uitleg:'Er komt 0,8 × 10⁵ J meer vrij dan er nodig is. Dus exotherm, ΔE = −0,8 × 10⁵ J.'},
+ {id:'en04',rtti:'R',ld:'exoendo',type:'mc',q:'Wat betekent ΔE = +1,78 × 10⁵ J mol⁻¹?',opts:['De reactie is endotherm: de producten hebben meer chemische energie.','De reactie is exotherm: de producten hebben minder chemische energie.','De reactie heeft een hoge activeringsenergie.','De reactie verloopt vanzelf.'],a:0,ftag:{1:'teken'},uitleg:'Een positieve ΔE: er is energie nodig. Endotherm.'},
+
+ /* ---------- energiediagram ---------- */
+ {id:'en05',rtti:'R',ld:'diagram',type:'mc',q:'In een energiediagram ligt het niveau van de producten lager dan dat van de beginstoffen. Wat is juist?',opts:['De reactie is exotherm (ΔE < 0).','De reactie is endotherm (ΔE > 0).','De activeringsenergie is negatief.','De reactie heeft een katalysator nodig.'],a:0,ftag:{1:'teken'},uitleg:'Producten lager: er is chemische energie omgezet in een andere vorm, meestal warmte.'},
+ {id:'en06',rtti:'R',ld:'diagram',type:'koppel',q:'Koppel elk begrip aan wat het in een energiediagram is.',paren:[['activeringsenergie','van het niveau van de beginstoffen tot de top'],['reactiewarmte ΔE','van het niveau van de beginstoffen tot dat van de producten'],['geactiveerde toestand','de top van de curve']],uitleg:'Eₐ loopt naar de top; ΔE is het verschil tussen producten en beginstoffen.'},
+ {id:'en07',rtti:'T1',ld:'diagram',type:'mc',q:'Je voegt een katalysator toe. Wat verandert er in het energiediagram?',opts:['De top wordt lager; ΔE blijft gelijk.','ΔE wordt kleiner; de top blijft gelijk.','De top en ΔE worden allebei kleiner.','Er verandert niets.'],a:0,uitleg:'Een katalysator verlaagt de activeringsenergie. De niveaus van beginstoffen en producten blijven gelijk.'},
+ {id:'en08',rtti:'T2',ld:'diagram',type:'mc',q:'Aardgas verbrandt niet vanzelf bij kamertemperatuur, maar wel na een vonkje. Hoe verklaar je dat met het energiediagram?',opts:['De activeringsenergie is groot; de vonk brengt de stoffen in de geactiveerde toestand. Daarna levert de reactie zelf genoeg energie.','De reactie is endotherm; de vonk levert de reactiewarmte.','De producten liggen hoger dan de beginstoffen.','Zonder vonk is ΔE positief.'],a:0,uitleg:'De verbranding is exotherm, maar er is eerst activeringsenergie nodig. De vrijgekomen energie activeert daarna nieuwe moleculen.'},
+
+ /* ---------- reactiewarmte ---------- */
+ {id:'en09',rtti:'T1',ld:'reactiewarmte',type:'getal',q:'Bereken ΔE voor CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l) in J per mol CH₄. Gegeven: Ef(CH₄) = −0,75 × 10⁵, Ef(CO₂) = −3,935 × 10⁵, Ef(H₂O(l)) = −2,86 × 10⁵ J mol⁻¹. Geef het getal vóór × 10⁵ J mol⁻¹.',a:-8.905,eenheid:'× 10⁵ J mol⁻¹',dec:2,fouten:[[8.905,'Let op het teken: producten min beginstoffen.'],[-6.045,'Vermenigvuldig Ef(H₂O) met de coëfficiënt 2.']],ftag:'teken',uitleg:'Producten: −3,935 + 2 × −2,86 = −9,655. Beginstoffen: −0,75. ΔE = −9,655 − (−0,75) = −8,91 × 10⁵ J mol⁻¹.'},
+ {id:'en10',rtti:'T2',ld:'reactiewarmte',type:'getal',q:'Bereken ΔE voor 2 H₂S(g) + 3 O₂(g) → 2 SO₂(g) + 2 H₂O(g) in J per mol H₂S. Gegeven: Ef(H₂S) = −0,206 × 10⁵, Ef(SO₂) = −2,97 × 10⁵, Ef(H₂O(g)) = −2,42 × 10⁵ J mol⁻¹. Geef het getal vóór × 10⁵ J mol⁻¹.',a:-5.184,eenheid:'× 10⁵ J mol⁻¹',dec:2,fouten:[[-10.368,'Dat is ΔE voor 2 mol H₂S. Deel nog door 2.'],[5.184,'Let op het teken: producten min beginstoffen.']],ftag:'coef',uitleg:'Producten: 2 × −2,97 + 2 × −2,42 = −10,78. Beginstoffen: 2 × −0,206 = −0,412. ΔE = −10,37 × 10⁵ J per 2 mol, dus −5,18 × 10⁵ J per mol H₂S.'},
+ {id:'en11',rtti:'T2',ld:'reactiewarmte',type:'getal',q:'De verbrandingswarmte van ethanol is −13,67 × 10⁵ J mol⁻¹: C₂H₅OH(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(l). Gegeven: Ef(CO₂) = −3,935 × 10⁵, Ef(H₂O(l)) = −2,86 × 10⁵ J mol⁻¹. Bereken de vormingswarmte van ethanol. Geef het getal vóór × 10⁵ J mol⁻¹.',a:-2.78,eenheid:'× 10⁵ J mol⁻¹',dec:2,fouten:[[2.78,'Let op het teken: Ef(ethanol) = Σ producten − ΔE.']],ftag:'teken',uitleg:'Σ producten = 2 × −3,935 + 3 × −2,86 = −16,45. Ef(ethanol) = −16,45 − (−13,67) = −2,78 × 10⁵ J mol⁻¹.'},
+ {id:'en12',rtti:'R',ld:'reactiewarmte',type:'mc',q:'Wat is de vormingswarmte van O₂(g)?',opts:['0 J mol⁻¹, want O₂ is een element.','−2,86 × 10⁵ J mol⁻¹','Dat hangt af van de reactie.','Die staat niet in de tabel, dus je kunt niet rekenen.'],a:0,uitleg:'De vormingswarmte van elementen is per afspraak 0.'},
+ {id:'en13',rtti:'T1',ld:'reactiewarmte',type:'mc',q:'Waarom komt er bij de verbranding van methaan meer warmte vrij als het water als vloeistof ontstaat dan als gas?',opts:['Bij het condenseren van waterdamp komt nog energie vrij.','Vloeibaar water heeft een hogere vormingswarmte.','Waterdamp reageert verder met zuurstof.','Er ontstaat dan meer CO₂.'],a:0,uitleg:'Ef(H₂O(l)) = −2,86 × 10⁵ is lager dan Ef(H₂O(g)) = −2,42 × 10⁵ J mol⁻¹: het verschil is de condensatiewarmte.'},
+
+ /* ---------- specifieke CO₂-emissie ---------- */
+ {id:'en14',rtti:'T1',ld:'co2',type:'getal',q:'Bij de verbranding van 1 mol methaan komt 8,90 × 10⁵ J vrij en ontstaat 1 mol CO₂ (44,01 g). Bereken de specifieke CO₂-emissie in g CO₂ per MJ.',a:49.4,eenheid:'g MJ⁻¹',dec:0,fouten:[[4.945e-5,'Reken de energie om naar MJ: 8,90 × 10⁵ J = 0,890 MJ.']],ftag:'eenheid',uitleg:'44,01 g / 0,890 MJ = 49 g CO₂ per MJ.'},
+ {id:'en15',rtti:'T2',ld:'co2',type:'getal',q:'Propaan: C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. De verbrandingswarmte is −22,2 × 10⁵ J mol⁻¹. Bereken de specifieke CO₂-emissie in g CO₂ per MJ (M(CO₂) = 44,01 g mol⁻¹).',a:59.47,eenheid:'g MJ⁻¹',dec:0,fouten:[[19.82,'Per mol propaan ontstaat 3 mol CO₂.']],ftag:'coef',uitleg:'3 × 44,01 = 132,0 g CO₂ per 2,22 MJ = 59 g CO₂ per MJ.'},
+ {id:'en16',rtti:'T1',ld:'co2',type:'mc',q:'De specifieke CO₂-emissie van waterstof is 0 g/MJ. Toch kan het rijden op waterstof CO₂ uitstoten. Hoe kan dat?',opts:['Bij het maken van de waterstof (bijvoorbeeld uit aardgas) komt CO₂ vrij.','Waterstof bevat koolstof.','Bij verbranding van waterstof ontstaat CO₂.','Waterstof reageert met CO₂ uit de lucht.'],a:0,uitleg:'Kijk ook naar de productie en het vervoer van een brandstof, niet alleen naar de verbranding.'},
+
+ /* ---------- calorimeter ---------- */
+ {id:'en17',rtti:'T1',ld:'calorimeter',type:'getal',q:'In een calorimeter met 100,0 g water stijgt de temperatuur 6,0 °C. c = 4,18 × 10³ J kg⁻¹ K⁻¹. Hoeveel warmte (Q) is er vrijgekomen? Geef het antwoord in J.',a:2508,eenheid:'J',dec:0,fouten:[[2508000,'De massa moet in kg: 100,0 g = 0,1000 kg.']],ftag:'eenheid',uitleg:'Q = 4,18 × 10³ × 0,1000 × 6,0 = 2,5 × 10³ J.'},
+ {id:'en18',rtti:'T2',ld:'calorimeter',type:'getal',q:'Je lost 4,00 g natriumhydroxide (M = 40,00 g mol⁻¹) op in 100,0 g water. De temperatuur stijgt van 20,0 °C naar 30,6 °C. c = 4,18 × 10³ J kg⁻¹ K⁻¹. Bereken ΔE in J per mol NaOH. Geef het getal vóór × 10⁴ J mol⁻¹.',a:-4.431,eenheid:'× 10⁴ J mol⁻¹',dec:2,fouten:[[4.431,'De temperatuur stijgt: er komt energie vrij, dus ΔE is negatief.']],ftag:'teken',uitleg:'Q = 4,18 × 10³ × 0,1000 × 10,6 = 4431 J. n = 0,100 mol. ΔE = −4431 / 0,100 = −4,43 × 10⁴ J mol⁻¹.'},
+ {id:'en19',rtti:'T2',ld:'calorimeter',type:'mc',q:'De gemeten ΔE in een calorimeter is vaak kleiner (minder negatief) dan de tabelwaarde. Wat is de beste verklaring?',opts:['Er gaat warmte verloren aan de omgeving en aan de calorimeter zelf.','De tabelwaarde is fout.','Water heeft een te grote soortelijke warmte.','De reactie gaat in de calorimeter te snel.'],a:0,uitleg:'Een deel van de warmte verwarmt het vat en de lucht. Dan meet je een te kleine ΔT.'},
+
+ /* ---------- rendement ---------- */
+ {id:'en20',rtti:'T1',ld:'rendement',type:'getal',q:'Een gasturbine zet 250 MJ chemische energie om in 95 MJ elektrische energie. Bereken het rendement in %.',a:38,eenheid:'%',dec:0,fouten:[[0.38,'Vermenigvuldig nog met 100%.']],uitleg:'η = 95 / 250 × 100% = 38%.'},
+ {id:'en21',rtti:'T2',ld:'rendement',type:'getal',q:'Een centrale levert 80 MJ elektrische energie per seconde. Het rendement is 38%. Bereken hoeveel mol methaan per seconde verbrandt (verbrandingswarmte −8,90 × 10⁵ J mol⁻¹).',a:236.5,eenheid:'mol',dec:0,fouten:[[34.16,'Deel de nuttige energie door het rendement, niet vermenigvuldigen.']],uitleg:'Chemische energie = 80 × 10⁶ / 0,38 = 2,11 × 10⁸ J. n = 2,11 × 10⁸ / 8,90 × 10⁵ = 2,4 × 10² mol per seconde.'},
+ {id:'en22',rtti:'I',ld:'rendement',type:'mc',q:'Waarom is het rendement van een verbrandingsmotor (ongeveer 35%) veel lager dan dat van een elektromotor (ongeveer 90%)?',opts:['In de verbrandingsmotor wordt chemische energie eerst warmte, en warmte is maar voor een deel om te zetten in beweging.','Een elektromotor heeft geen wrijving.','Benzine bevat weinig energie.','Een verbrandingsmotor gebruikt een katalysator.'],a:0,uitleg:'Warmte is energie van lage kwaliteit; die kun je nooit helemaal omzetten in arbeid.'},
+ ],
+});
+})();
