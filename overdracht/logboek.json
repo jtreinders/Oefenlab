@@ -2406,5 +2406,25 @@
       "scheikunde/ontleden/index.html",
       "scheikunde/ontleden/kern.js"
     ]
+  },
+  {
+    "id": "broeikaslab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Broeikaseffect",
+    "omschrijving": "Zie hoe broeikasgassen warmte vasthouden, wat de gevolgen zijn en welke maatregelen helpen. Reken uit hoeveel CO₂ er ontstaat bij het verbranden van benzine.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      942
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js"
+    ]
   }
 ]
