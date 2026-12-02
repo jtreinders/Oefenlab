@@ -2368,6 +2368,29 @@
     ]
   },
   {
+    "id": "chemisch-evenwicht-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Chemisch evenwicht",
+    "omschrijving": "Kijk hoe deeltjes heen en terug reageren tot er een evenwicht is, in een concentratie- en een reactiesnelheid-tijddiagram. Verander de concentratie, het volume of de temperatuur en zie welke kant het evenwicht op schuift. Oefen met de evenwichtsvoorwaarde, K en Q, de omzettingstabel, Ks en Kv. Met Zo leer je dit en een oefentoets.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      929
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/index.html",
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/evenwicht/model.js",
+      "toetslab/banken/evenwicht.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "metalenlab",
     "publicatiedatum": null,
     "titel": "Nieuw: Metalen",
