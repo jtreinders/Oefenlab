@@ -1,0 +1,131 @@
+/* Voortplanting – uitleg per onderwerp (onderbouw vmbo-basis t/m havo/vwo). Op de site staan bewust geen methodenamen of hoofdstuknummers.
+   Eigen teksten. fig = naam van een tekening (VP.fig); opt = opties voor die tekening.
+   Stappen met th: true zijn extra stof die vooral vmbo-t, havo en vwo behandelen. */
+window.UITLEG = [
+{
+  id: 'puberteit', kort: 'Puberteit', titel: 'Puberteit',
+  leerdoelen: ['uitleggen dat je lichaam verandert in de puberteit.', 'primaire, secundaire en tertiaire geslachtskenmerken herkennen.', 'uitleggen hoe hormonen de puberteit regelen.', 'uitleggen wat de groeispurt is.'],
+  stappen: [
+    {titel: 'Je lichaam verandert', fig: 'hormonen',
+      tekst: '<p>Ergens tussen je 9e en 15e jaar begint de <b>puberteit</b>. Je lichaam verandert dan van een kinderlichaam in een volwassen lichaam. Na de puberteit kun je kinderen krijgen: je bent <b>vruchtbaar</b>.</p><p>Bij meisjes begint de puberteit meestal wat eerder dan bij jongens. Het gaat niet bij iedereen even snel. Dat is normaal.</p><p>Ook je gevoelens veranderen. Je kunt bijvoorbeeld verliefd worden of sneller boos of verdrietig zijn.</p>'},
+    {titel: 'Geslachtskenmerken', fig: 'uitwendig',
+      tekst: '<p>Geslachtskenmerken zijn verschillen tussen mannen en vrouwen.</p><ul><li><b>Primaire geslachtskenmerken</b> zie je al bij de geboorte: een penis en balzak of een vulva.</li><li><b>Secundaire geslachtskenmerken</b> ontstaan in de puberteit, zoals schaamhaar, borstgroei, een lagere stem en een baard.</li><li><b>Tertiaire geslachtskenmerken</b> zijn geen lichaamskenmerken, maar verschillen in bijvoorbeeld kleding en gedrag. Die hangen af van de cultuur waarin je opgroeit.</li></ul>'},
+    {titel: 'Hormonen regelen het', fig: 'hormonen',
+      tekst: '<p><b>Hormonen</b> zijn regelstoffen. Hormoonklieren geven ze af aan het bloed. Alleen de organen waarvoor een hormoon bedoeld is, reageren erop.</p><p>In de puberteit geeft de <b>hypofyse</b>, een hormoonklier onder je hersenen, een hormoon af. Dat zet de teelballen of de eierstokken aan om <b>geslachtshormonen</b> te maken:</p><ul><li>teelballen maken vooral <b>testosteron</b>;</li><li>eierstokken maken vooral <b>oestrogeen</b>.</li></ul><p>De geslachtshormonen zorgen voor de secundaire geslachtskenmerken.</p>'},
+    {titel: 'De groeispurt', fig: 'groei',
+      tekst: '<p>In de puberteit groei je ineens veel sneller: de <b>groeispurt</b>. De hypofyse maakt dan extra veel groeihormoon.</p><p>Je botten groeien vanuit de <b>groeischijven</b>, aan de uiteinden van je lange botten. Aan het eind van de puberteit verbenen de groeischijven. Dan stop je met groeien.</p><p>Meisjes hebben hun groeispurt meestal eerder dan jongens. Jongens groeien daarna wel langer door.</p>'}
+  ]
+},
+{
+  id: 'organen', kort: 'Geslachtsorganen', titel: 'Geslachtsorganen',
+  leerdoelen: ['de uitwendige geslachtsorganen en hun functie benoemen.', 'de inwendige geslachtsorganen van de vrouw en de man en hun functie benoemen.', 'de weg van de zaadcellen bij een zaadlozing beschrijven.', 'uitleggen wat er gebeurt bij een erectie.'],
+  stappen: [
+    {titel: 'Uitwendige geslachtsorganen', fig: 'uitwendig',
+      tekst: '<p>De <b>uitwendige</b> geslachtsorganen zie je aan de buitenkant. Ze hebben twee functies: plassen en voortplanting mogelijk maken.</p><p>Bij een vrouw heten ze samen de <b>vulva</b>: de schaamlippen, de eikel van de clitoris, de plasbuisopening en de vaginaopening.</p><p>Bij een man zijn het de <b>penis</b> met de eikel en de voorhuid, en de <b>balzak</b> met de teelballen.</p>'},
+    {titel: 'Inwendig bij de vrouw', fig: 'vrouw', opt: {dik: 0.7},
+      tekst: '<ul><li>De <b>eierstokken</b> maken eicellen en vrouwelijke geslachtshormonen.</li><li>De <b>eileider</b> vervoert de eicel naar de baarmoeder. Hier vindt de bevruchting plaats.</li><li>In de <b>baarmoeder</b> kan een bevruchte eicel uitgroeien tot een baby.</li><li>De <b>baarmoederhals</b> met de <b>baarmoedermond</b> sluit de baarmoeder af van de vagina.</li><li>De <b>vagina</b> is de buis van de baarmoedermond naar buiten.</li></ul>'},
+    {titel: 'Inwendig bij de man', fig: 'man',
+      tekst: '<ul><li>De <b>teelballen</b> maken zaadcellen en testosteron.</li><li>In de <b>bijballen</b> worden zaadcellen bewaard.</li><li>De <b>zaadleiders</b> vervoeren de zaadcellen.</li><li>De <b>zaadblaasjes</b> en de <b>prostaat</b> maken vocht dat de zaadcellen in leven houdt.</li><li>De <b>plasbuis</b> vervoert urine en sperma.</li></ul><p class="kader">De tekening is van opzij. De voorkant van het lichaam is links.</p>'},
+    {titel: 'De weg van de zaadcellen', fig: 'weg', opt: {wie: 'man'},
+      tekst: '<p>Bij een <b>zaadlozing</b> komen miljoenen zaadcellen vrij. Ze gaan van de bijbal door de zaadleider. Onderweg komt er vocht bij uit de zaadblaasjes en de prostaat.</p><p>Zaadcellen met dit vocht heet <b>sperma</b>. Het sperma gaat door de plasbuis naar buiten.</p><p>Een jongen is <b>vruchtbaar</b> na zijn eerste zaadlozing.</p>'},
+    {titel: 'Een erectie', fig: 'erectie', opt: {bloed: 1},
+      tekst: '<p>In de penis en de clitoris zitten <b>zwellichamen</b>. Dat is sponsachtig weefsel.</p><p>Als je seksueel opgewonden raakt, stroomt er veel bloed in de zwellichamen. Er kan maar weinig bloed weg. De zwellichamen zwellen op: een <b>erectie</b>. De penis wordt groter en stijf.</p><p>Een erectie is nodig om bij geslachtsgemeenschap de penis in de vagina te brengen. Bij de clitoris zie je een erectie minder, omdat het grootste deel binnen in het lichaam ligt.</p>'}
+  ]
+},
+{
+  id: 'bevruchting', kort: 'Bevruchting', titel: 'Geslachtscellen en bevruchting',
+  leerdoelen: ['de verschillen tussen een eicel en een zaadcel noemen.', 'uitleggen wat de eisprong is.', 'uitleggen hoe een eicel wordt bevrucht en waar dat gebeurt.', 'uitleggen wat innesteling is.'],
+  stappen: [
+    {titel: 'Eicellen en zaadcellen', fig: 'cellen',
+      tekst: '<p>Eicellen en zaadcellen zijn <b>geslachtscellen</b>.</p><ul><li>Een <b>eicel</b> is groot en rond. Hij kan zelf niet bewegen. Bij de geboorte heeft een meisje al alle eicellen. Vanaf de puberteit rijpt er elke maand meestal één.</li><li>Een <b>zaadcel</b> is heel klein. Met zijn <b>zweepstaartje</b> kan hij zwemmen. Vanaf de puberteit maken de teelballen er elke dag miljoenen.</li></ul>'},
+    {titel: 'De eisprong', fig: 'weg', opt: {wie: 'vrouw'},
+      tekst: '<p>In de eierstok rijpt een eicel in een blaasje. Na ongeveer twee weken springt de rijpe eicel uit de eierstok: de <b>eisprong</b> (ovulatie).</p><p>De trechter van de eileider vangt de eicel op. De eicel blijft 12 tot 24 uur in leven. Komt er in die tijd geen zaadcel, dan sterft hij.</p>'},
+    {titel: 'De bevruchting', fig: 'bevruchting',
+      tekst: '<p>Na een zaadlozing in de vagina zwemmen de zaadcellen door de baarmoedermond en de baarmoeder naar de eileiders.</p><p>Zit er in een eileider een rijpe eicel, dan kan één zaadcel de eicel binnendringen. De kern van de zaadcel smelt samen met de kern van de eicel. Dat is de <b>bevruchting</b>.</p><p class="kader">Druk op ▶ om de animatie af te spelen.</p>'},
+    {titel: 'Innesteling', fig: 'bevruchting', opt: {start: 18},
+      tekst: '<p>De bevruchte eicel gaat meteen delen: 2, 4, 8 cellen… Het klompje cellen gaat door de eileider naar de baarmoeder. Dat duurt ongeveer vijf dagen.</p><p>In de baarmoeder groeit het klompje vast in het dikke slijmvlies: de <b>innesteling</b>. Vanaf nu heet het een <b>embryo</b>. De vrouw is <b>zwanger</b>.</p><div class="vraagje-in"><b>Extra:</b> het embryo maakt het hormoon <b>HCG</b>. Daardoor wordt het slijmvlies niet afgestoten. Een zwangerschapstest meet HCG in de urine.</div>'}
+  ]
+},
+{
+  id: 'cyclus', kort: 'Menstruatiecyclus', titel: 'De menstruatiecyclus',
+  leerdoelen: ['uitleggen wat er gebeurt in de menstruatiecyclus.', 'uitleggen wat menstruatie is.', 'uitrekenen wanneer de eisprong en de volgende menstruatie zijn.', 'de rol van oestrogeen en progesteron beschrijven (havo/vwo).'],
+  stappen: [
+    {titel: 'Een cyclus van ongeveer 28 dagen', fig: 'cyclus', opt: {dag: 1, L: 28},
+      tekst: '<p>Vanaf de puberteit gebeurt er bij een vrouw elke maand ongeveer hetzelfde. Dat heet de <b>menstruatiecyclus</b>. Gemiddeld duurt een cyclus 28 dagen, maar bij veel vrouwen is dat korter of langer.</p><p><b>Dag 1</b> is de eerste dag van de <b>menstruatie</b>: dan word je ongesteld.</p>'},
+    {titel: 'De menstruatie', fig: 'cyclus', opt: {dag: 3, L: 28},
+      tekst: '<p>Bij de menstruatie laat het dikke deel van het <b>baarmoederslijmvlies</b> los. Slijm en bloed verlaten het lichaam via de vagina. Dat duurt ongeveer vier tot vijf dagen.</p><p>Je vangt het bloed op met bijvoorbeeld maandverband, een tampon of een menstruatiecup.</p>'},
+    {titel: 'Een eicel rijpt', fig: 'cyclus', opt: {dag: 9, L: 28},
+      tekst: '<p>Ondertussen rijpt er in een eierstok een eicel in een blaasje.</p><p>Het baarmoederslijmvlies wordt weer dikker. Er groeien slijmklieren en bloedvaten in. Zo wordt de baarmoeder klaargemaakt voor een embryo.</p>'},
+    {titel: 'De eisprong', fig: 'cyclus', opt: {dag: 14, L: 28},
+      tekst: '<p>Rond <b>dag 14</b> is de <b>eisprong</b>. De eicel komt in de eileider.</p><p>Zaadcellen kunnen een paar dagen in het lichaam leven. De eicel leeft 12 tot 24 uur. Daarom kan een vrouw zwanger worden van een paar dagen vóór tot een dag na de eisprong. Dat zijn de <b>vruchtbare dagen</b> (geel in de ring).</p>'},
+    {titel: 'Na de eisprong', fig: 'cyclus', opt: {dag: 21, L: 28},
+      tekst: '<p>Na de eisprong blijft het slijmvlies dik en goed doorbloed.</p><ul><li><b>Wordt de eicel bevrucht?</b> Dan nestelt het embryo zich in het slijmvlies. Het slijmvlies blijft zitten. Er komt geen menstruatie.</li><li><b>Wordt de eicel niet bevrucht?</b> Dan sterft hij. Ongeveer 14 dagen na de eisprong laat het slijmvlies los. De volgende cyclus begint.</li></ul>'},
+    {titel: 'Rekenen met de cyclus', fig: 'cyclus', opt: {dag: 18, L: 32},
+      tekst: '<p>Van de eisprong tot de volgende menstruatie duurt het bijna altijd ongeveer <b>14 dagen</b>. Het eerste deel van de cyclus verschilt per vrouw.</p><p class="kader">Voorbeeld: een cyclus van 32 dagen. De eisprong is dan ongeveer op dag 32 − 14 = <b>dag 18</b>.</p><p>Andersom kan ook: weet je wanneer de eisprong was, dan begint de volgende menstruatie ongeveer 14 dagen later.</p>'},
+    {titel: 'Hormonen in de cyclus', fig: 'cyclus', opt: {dag: 14, L: 28, hormonen: true}, th: true,
+      tekst: '<p>De cyclus wordt geregeld door hormonen van de <b>hypofyse</b> en van de eierstokken.</p><ul><li>Hypofysehormonen laten een blaasje met een eicel (een <b>follikel</b>) groeien.</li><li>De follikel maakt <b>oestrogeen</b>. Oestrogeen laat het slijmvlies dikker worden en zorgt mee voor de eisprong.</li><li>Na de eisprong wordt de lege follikel het <b>gele lichaam</b>. Dat maakt <b>progesteron</b>. Progesteron houdt het slijmvlies dik en goed doorbloed.</li><li>Daalt het progesteron, dan laat het slijmvlies los: de menstruatie.</li></ul>'}
+  ]
+},
+{
+  id: 'zwangerschap', kort: 'Zwangerschap', titel: 'Zwangerschap',
+  leerdoelen: ['uitleggen hoe een embryo uitgroeit tot een foetus.', 'de functie van placenta, navelstreng, vruchtvliezen en vruchtwater beschrijven.', 'uitleggen waarom schadelijke stoffen gevaarlijk zijn voor een ongeboren kind.', 'voorbeelden geven van onderzoek tijdens de zwangerschap.', 'het verschil tussen een eeneiige en een twee-eiige tweeling uitleggen.'],
+  stappen: [
+    {titel: 'Van embryo naar foetus', fig: 'zwanger', opt: {week: 6},
+      tekst: '<p>Na de innesteling groeit het embryo snel. Na ongeveer drie weken klopt er al een hartje.</p><p>Ongeveer <b>acht weken</b> na de bevruchting zijn alle organen aangelegd. Vanaf dan heet het ongeboren kind een <b>foetus</b>. De organen groeien nog verder. De longen werken bijvoorbeeld nog niet.</p>'},
+    {titel: 'Placenta en navelstreng', fig: 'placenta',
+      tekst: '<p>De <b>placenta</b> (moederkoek) zit vast aan de wand van de baarmoeder. De <b>navelstreng</b> verbindt de placenta met het kind.</p><p>In de placenta liggen het bloed van de moeder en het bloed van het kind dicht bij elkaar, maar ze mengen niet.</p><ul><li>Zuurstof en voedingsstoffen gaan van de moeder naar het kind.</li><li>Koolstofdioxide en andere afvalstoffen gaan van het kind naar de moeder.</li></ul>'},
+    {titel: 'Vruchtvliezen en vruchtwater', fig: 'zwanger', opt: {week: 16},
+      tekst: '<p>Om de foetus liggen de <b>vruchtvliezen</b>. Ze beschermen tegen ziekteverwekkers.</p><p>Binnen de vliezen zit <b>vruchtwater</b>. Dat beschermt tegen stoten, uitdrogen en grote verschillen in temperatuur.</p>'},
+    {titel: 'Schadelijke stoffen', fig: 'placenta', opt: {stof: 'alcohol'},
+      tekst: '<p>Niet alleen nuttige stoffen gaan door de placenta. Ook <b>schadelijke stoffen</b> komen bij het kind, zoals alcohol, nicotine uit sigaretten, drugs en sommige medicijnen.</p><p>Het kind kan daardoor te klein blijven, te vroeg geboren worden of blijvende schade oplopen, bijvoorbeeld aan de hersenen. Daarom drinkt een zwangere vrouw geen alcohol en rookt ze niet.</p>'},
+    {titel: 'Groeien tot de geboorte', fig: 'zwanger', opt: {week: 32},
+      tekst: '<p>Een zwangerschap duurt ongeveer negen maanden. Het kind groeit van een klompje cellen tot een baby van ongeveer 50 centimeter.</p><p>Aan het eind ligt het kind meestal met het <b>hoofd naar beneden</b>. Zo is het klaar voor de geboorte.</p><p class="kader">Bij Vrij proberen schuif je door de weken van de zwangerschap.</p>'},
+    {titel: 'Onderzoek tijdens de zwangerschap', fig: 'zwanger', opt: {week: 18},
+      tekst: '<p>Een verloskundige of arts volgt hoe het kind groeit.</p><ul><li>Met een <b>echo</b> bekijk je het kind met geluidsgolven. Na ongeveer negen weken zie je het hartje kloppen. Bij de 20-wekenecho wordt gekeken of het kind goed groeit.</li><li>Bij een <b>vlokkentest</b> of een <b>vruchtwaterpunctie</b> onderzoekt een arts cellen van het kind op erfelijke aandoeningen.</li></ul>'},
+    {titel: 'Tweelingen', fig: 'tweeling',
+      tekst: '<ul><li>Een <b>twee-eiige tweeling</b> ontstaat als er twee eicellen vrijkomen en elk door een andere zaadcel wordt bevrucht. Ze lijken op elkaar zoals gewone broers en zussen.</li><li>Een <b>eeneiige tweeling</b> ontstaat uit één bevruchte eicel. Het klompje cellen splitst kort na de bevruchting in tweeën. Ze lijken heel erg op elkaar.</li></ul>'}
+  ]
+},
+{
+  id: 'geboorte', kort: 'Bevalling', titel: 'De bevalling',
+  leerdoelen: ['de drie fasen van de bevalling beschrijven.', 'uitleggen wat weeën zijn.', 'uitleggen wat de nageboorte is.'],
+  stappen: [
+    {titel: 'Ontsluiting', fig: 'bevalling', opt: {fase: 1},
+      tekst: '<p>Na ongeveer negen maanden begint de bevalling met <b>weeën</b>. Bij een wee trekken de spieren van de baarmoederwand samen.</p><p>Door de weeën gaat de baarmoedermond steeds verder open. Dat heet <b>ontsluiting</b>. De vruchtvliezen breken en er loopt vruchtwater weg.</p>'},
+    {titel: 'Uitdrijving', fig: 'bevalling', opt: {fase: 2},
+      tekst: '<p>Is de baarmoedermond ver genoeg open, dan begint de <b>uitdrijving</b>. Sterke <b>persweeën</b> duwen de baby door de baarmoedermond en de vagina naar buiten.</p><p>Na de geboorte wordt de navelstreng doorgeknipt. De baby voelt daar niets van. Er blijft een navel over.</p>'},
+    {titel: 'Nageboorte', fig: 'bevalling', opt: {fase: 3},
+      tekst: '<p>Na de baby laat de placenta los van de baarmoederwand. Een wee duwt de placenta met de vruchtvliezen en de rest van de navelstreng naar buiten. Dat is de <b>nageboorte</b>.</p><p class="kader">Soms kan een baby niet via de vagina geboren worden. Dan haalt een arts de baby met een operatie uit de buik: een keizersnede.</p>'}
+  ]
+},
+{
+  id: 'voorbehoed', kort: 'Voorbehoedsmiddelen', titel: 'Voorbehoedsmiddelen',
+  leerdoelen: ['noemen waaraan een goed voorbehoedsmiddel voldoet.', 'beschrijven hoe condoom, pil en spiraaltje werken.', 'uitleggen welk voorbehoedsmiddel ook tegen soa’s beschermt.', 'uitleggen wat je kunt doen na onveilige seks.'],
+  stappen: [
+    {titel: 'Zwangerschap voorkomen', fig: 'middel', opt: {middel: 'condoom'},
+      tekst: '<p>Wil je (nog) geen kind? Dan gebruik je een <b>voorbehoedsmiddel</b>. Een goed voorbehoedsmiddel:</p><ol style="padding-left:1.3em;max-width:68ch"><li>voorkomt een zwangerschap (het is betrouwbaar);</li><li>is makkelijk te gebruiken;</li><li>is niet schadelijk voor je gezondheid.</li></ol><p>Elk middel onderbreekt de weg naar een zwangerschap op een andere plek. In de tekening zie je de vier stappen van die weg.</p>'},
+    {titel: 'Het condoom', fig: 'middel', opt: {middel: 'condoom'},
+      tekst: '<p>Een <b>condoom</b> is een hoesje van rubber dat je om de stijve penis rolt. Het vangt het sperma op.</p><p>Het condoom is het enige voorbehoedsmiddel dat ook beschermt tegen <b>soa’s</b>. Er is ook een vrouwencondoom.</p>'},
+    {titel: 'De pil', fig: 'middel', opt: {middel: 'pil'},
+      tekst: '<p>De <b>pil</b> bevat hormonen. Je slikt hem elke dag. Er rijpt dan geen eicel en er is geen eisprong.</p><p>De pil beschermt niet tegen soa’s. Wil je dat ook, gebruik dan daarnaast een condoom.</p><p>Pil vergeten? Kijk in de bijsluiter wat je moet doen.</p>'},
+    {titel: 'Het spiraaltje', fig: 'middel', opt: {middel: 'koperspiraal'},
+      tekst: '<p>Een <b>spiraaltje</b> is een klein T-vormig voorwerp dat een arts in de baarmoeder plaatst. Het werkt jarenlang.</p><ul><li>Een <b>koperspiraal</b> geeft langzaam koper af. Dat werkt slecht voor zaadcellen, en een bevruchte eicel kan zich niet innestelen.</li><li>Een <b>hormoonspiraal</b> maakt het slijm in de baarmoedermond dik. Zaadcellen komen er dan moeilijk door.</li></ul>'},
+    {titel: 'Sterilisatie en noodgevallen', fig: 'middel', opt: {middel: 'morningafter'},
+      tekst: '<p>Bij <b>sterilisatie</b> sluit een arts de zaadleiders of de eileiders af. Dat is bijna niet terug te draaien.</p><p>Is het condoom gescheurd of de pil vergeten? Dan kun je de <b>morning-afterpil</b> nemen, zo snel mogelijk na de seks. Hij stelt de eisprong uit. Je koopt hem zonder recept bij de drogist of apotheek. Het is een noodmiddel, geen gewoon voorbehoedsmiddel.</p>'}
+  ]
+},
+{
+  id: 'soa', kort: 'Soa’s', titel: 'Soa’s',
+  leerdoelen: ['uitleggen wat een soa is en hoe je die krijgt.', 'klachten van een soa noemen.', 'uitleggen welke soa’s je kunt genezen en welke niet.', 'uitleggen hoe je een soa voorkomt en wanneer je je laat testen.'],
+  stappen: [
+    {titel: 'Wat is een soa?', fig: 'soa',
+      tekst: '<p>Een <b>soa</b> is een seksueel overdraagbare aandoening: een infectie die je bij seks kunt oplopen. Soa’s gaan over via sperma, voorvocht, vocht uit de vagina en soms via bloed.</p><p>Soa’s worden veroorzaakt door <b>bacteriën</b> of <b>virussen</b>.</p>'},
+    {titel: 'Wat merk je ervan?', fig: 'soa', opt: {soa: 'chlamydia'},
+      tekst: '<p>Vaak merk je <b>niets</b> van een soa. Toch kun je anderen besmetten.</p><p>Mogelijke klachten zijn pijn bij het plassen, pijn in je onderbuik, en afscheiding uit penis, vagina of anus die er anders uitziet of vies ruikt.</p><p><b>Chlamydia</b> komt in Nederland het meest voor. Onbehandeld kan een vrouw er onvruchtbaar door worden.</p>'},
+    {titel: 'Bacterie of virus?', fig: 'soa', opt: {soa: 'hiv'},
+      tekst: '<ul><li>Soa’s door <b>bacteriën</b> (chlamydia, gonorroe, syfilis) zijn te genezen met <b>antibiotica</b>.</li><li>Soa’s door <b>virussen</b> (herpes, hiv, HPV) zijn moeilijk te bestrijden of gaan nooit meer weg. Hiv gaat niet over. Met medicijnen kun je er wel goed mee leven. Zonder medicijnen kan hiv je afweer verzwakken: dan heb je <b>aids</b>.</li></ul>'},
+    {titel: 'Voorkomen en testen', fig: 'middel', opt: {middel: 'condoom'},
+      tekst: '<ul><li>Gebruik een <b>condoom</b>. Dat is het enige voorbehoedsmiddel dat ook tegen soa’s beschermt.</li><li>Tegen <b>HPV</b> kun je je laten vaccineren, vanaf je 10e jaar.</li><li>Twijfel je of heb je klachten? Laat je <b>testen</b> bij de huisarts of de GGD. Dat is vertrouwelijk.</li></ul>'}
+  ]
+}
+];

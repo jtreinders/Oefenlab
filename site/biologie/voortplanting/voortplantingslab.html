@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voortplanting</title>
+<meta name="description" content="Bekijk de geslachtsorganen, volg de menstruatiecyclus, de bevruchting en de groei van een baby, en ontdek hoe voorbehoedsmiddelen werken. Met oefenrondes per onderwerp.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+.titel{font-family:"Kalam",var(--ol-font);font-weight:700;font-size:2.3rem}
+h2,h3{margin:0;line-height:1.3}
+h2.ol-h2{font-family:"Kalam",var(--ol-font)}
+.ol-head{align-items:center}
+.ol-tabs{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips>button{min-height:44px;padding:6px 14px;border:2px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.chips>button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);font-weight:700}
+.chips>button:hover{border-color:var(--vak)}
+.ld{margin:0;padding:10px 14px 10px 36px;background:var(--vak-soft);border-radius:8px;max-width:68ch}
+.ld li{margin:2px 0}
+.ld-kop{font-weight:700;margin:0 0 2px -22px;list-style:none}
+.twee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+@media (max-width:860px){.twee{grid-template-columns:minmax(0,1fr)}}
+.figuur{position:relative;background:#fbfcfe;border:1px solid var(--ol-line);border-radius:10px;padding:8px;min-width:0}
+.figuur svg{display:block;width:100%;height:auto;max-height:min(78vh,720px)}
+.figuur .speel{position:absolute;top:8px;right:8px;z-index:2}
+.speel{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:700 1rem var(--ol-font);cursor:pointer;display:grid;place-items:center}
+.speel:hover{border-color:var(--vak)}
+.bijschrift{margin:8px 4px 0;font-weight:700;color:var(--vak);max-width:68ch;min-height:1.5em}
+.stapnr{color:var(--ol-soft);font-size:.95rem;margin:0}
+.stapnr .th{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:var(--ol-hint-bg);color:var(--ol-hint);font-weight:700;font-size:.85rem}
+.staptekst p{margin:0 0 .7em;max-width:68ch}
+.staptekst ul,.staptekst ol{margin:0 0 .7em;padding-left:1.3em;max-width:68ch}
+.staptekst li{margin:2px 0}
+.bolletjes{display:flex;flex-wrap:wrap;gap:4px}
+.bolletjes button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ol-line);background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.bolletjes button[aria-current="step"]{background:var(--vak);border-color:var(--vak);color:#fff;font-weight:700}
+.kader,.vraagje-in{border-left:4px solid var(--vak);background:var(--vak-soft);padding:8px 12px;border-radius:6px;max-width:68ch}
+footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
+
+/* ---------- tekeningen ---------- */
+.tk{font-family:var(--ol-font)}
+.tk text{fill:var(--ol-ink);font-size:15px}
+.vp-plaat text{font-size:17px}
+.tk .k{font-size:15px}
+.tk .vet{font-weight:700}
+.tk .groot{font-size:26px;font-weight:700}
+.tk .zacht{fill:var(--ol-soft)}
+.tk .wit{fill:#fff;font-weight:700}
+.tk .halo,.tk text.halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.vp-lijn{stroke:var(--ol-ink);stroke-width:1.2;fill:none}
+.vp-punt{fill:var(--ol-ink)}
+.vp-plaat.zonder-namen .vp-namen{display:none}
+.vp-deel{cursor:pointer}
+.vp-deel:focus{outline:none}
+.vp-deel:focus-visible text{text-decoration:underline;font-weight:700}
+.vp-deel:hover .vp-punt,.vp-deel:focus-visible .vp-punt{fill:#ffe600;stroke:var(--ol-ink);r:6px}
+.vp-deel.gekozen text{font-weight:700}
+.vp-deel.gekozen .vp-punt{fill:var(--vak);stroke:#fff;r:6px}
+.vp-plaat.dim .vp-deel{opacity:.35}
+.vp-plaat.dim .vp-deel.aan{opacity:1}
+.vp-plaat.dim .vp-deel.aan text{font-weight:700}
+.vp-hitvlak{fill:transparent;stroke:transparent;stroke-width:2}
+.vp-hitlijn{fill:none;stroke:transparent;stroke-width:20;stroke-linecap:round}
+.vp-plaat.klik .vp-hit{cursor:pointer}
+.vp-plaat.klik .vp-hit:hover .vp-hitvlak{fill:rgba(255,255,255,.3);stroke:var(--ol-ink);stroke-dasharray:6 4}
+.vp-plaat.klik .vp-hit:hover .vp-hitlijn{stroke:rgba(22,35,59,.18)}
+.vp-hit.gekozen .vp-hitvlak{fill:rgba(255,226,122,.45);stroke:var(--ol-ink);stroke-width:3}
+.vp-hit.gekozen .vp-hitlijn{stroke:rgba(255,200,40,.55)}
+.vp-hit.goed .vp-hitvlak{fill:rgba(23,112,63,.25);stroke:var(--ol-good);stroke-width:4}
+.vp-hit.goed .vp-hitlijn{stroke:rgba(23,112,63,.45)}
+.vp-hit.fout .vp-hitvlak{fill:rgba(179,38,30,.18);stroke:var(--ol-bad);stroke-width:4;stroke-dasharray:8 5}
+.vp-hit.fout .vp-hitlijn{stroke:rgba(179,38,30,.35)}
+.vp-nu{stroke:var(--ol-ink);stroke-width:3}
+
+/* ---------- vrij proberen ---------- */
+.vrij-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.vrij-grid{grid-template-columns:minmax(0,1fr)}}
+.paneel{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.paneel{position:static}}
+.paneel .ol-card{display:flex;flex-direction:column;gap:10px}
+.info h3{font-size:1.2rem}
+.info p{margin:6px 0 0;max-width:68ch}
+.knoplijst{display:flex;flex-wrap:wrap;gap:6px}
+.knoplijst button{min-height:44px}
+.meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meter input[type=range]{width:min(320px,100%);accent-color:var(--vak);min-height:44px}
+.meter select{min-height:44px;font:inherit;padding:4px 8px;border:2px solid var(--ol-line);border-radius:8px;background:#fff}
+.getal{font:700 1.1rem var(--ol-font);font-variant-numeric:tabular-nums}
+.vraagje{border:2px solid var(--ol-line);border-radius:10px;padding:0 12px;background:var(--ol-surface)}
+.vraagje>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700}
+.vraagje>summary::before{content:"?";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vak-soft);color:var(--vak);font-weight:700;flex:none}
+.vraagje[open]{background:var(--vak-soft)}
+.vraagje p{margin:0 0 10px;max-width:68ch}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid var(--ol-line);font-weight:700;margin:2px 6px 2px 0}
+.badge.ja{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.badge.nee{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+details.docent{border:2px dashed var(--ol-line);border-radius:10px;padding:0 14px;background:var(--ol-surface);margin-top:18px}
+details.docent>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.docent p,details.docent li{max-width:80ch}
+
+/* ---------- oefenen ---------- */
+.vraagkaart{gap:16px}
+.vraag{font-size:1.15rem;font-weight:700;margin:0;max-width:68ch}
+.opties{display:flex;flex-direction:column;gap:8px;max-width:640px}
+.opties button{text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
+.opties button[aria-pressed="true"]{border-color:var(--vak);background:var(--vak-soft);font-weight:700}
+.opties button.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.opties button.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.opties button:disabled{cursor:default;opacity:1}
+.volg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:640px}
+.volg li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.volg li .t{flex:1}
+.volg li .n{font:700 1rem var(--ol-mono);color:var(--ol-soft);min-width:1.6em}
+.volg li.goed{border-color:var(--ol-good);background:var(--ol-good-bg)}
+.volg li.fout{border-color:var(--ol-bad);background:var(--ol-bad-bg)}
+.volg button{min-width:44px;min-height:44px;border:2px solid var(--ol-line);border-radius:8px;background:#fff;font:700 1rem var(--ol-font);color:var(--ol-ink);cursor:pointer}
+.voortgang{display:flex;gap:4px;flex-wrap:wrap}
+.voortgang i{width:22px;height:10px;border-radius:5px;background:var(--ol-line)}
+.voortgang i.g{background:var(--ol-good)}.voortgang i.f{background:var(--ol-bad)}.voortgang i.n{outline:2px solid var(--ol-ink)}
+.vraagfig{max-width:560px}
+.beste{color:var(--ol-soft);font-size:.95rem}
+.ol-feedback{max-width:68ch}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<main class="ol-wrap wrap">
+  <header class="ol-head">
+    <div>
+      <h1 class="ol-title titel">Voortplanting</h1><oefenlab-visie></oefenlab-visie>
+      <p class="ol-lead">Bekijk de geslachtsorganen en volg de menstruatiecyclus, de bevruchting en de groei van een baby. Ontdek hoe voorbehoedsmiddelen werken.</p>
+    </div>
+    <div class="ol-tabs" role="tablist" aria-label="Onderdelen">
+      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="false">Oefenen</button>
+      <button class="ol-tab" role="tab" id="tab-vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
+      <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+    </div>
+  </header>
+
+  <!-- ================= UITLEG ================= -->
+  <section id="p-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+    <div class="ol-card">
+      <div class="chips" id="u-onderwerpen" role="group" aria-label="Kies een onderwerp"></div>
+      <ul class="ld" id="u-ld"></ul>
+      <div class="twee">
+        <div class="ol-text staptekst" style="display:flex;flex-direction:column;gap:10px">
+          <p class="stapnr" id="u-stapnr"></p>
+          <h2 class="ol-h2" id="u-titel" tabindex="-1"></h2>
+          <div id="u-tekst"></div>
+          <div class="ol-row">
+            <button class="ol-btn-ghost" id="u-vorige">← Vorige</button>
+            <button class="ol-btn" id="u-volgende">Volgende →</button>
+          </div>
+          <div class="bolletjes" id="u-bol" role="group" aria-label="Ga naar stap"></div>
+        </div>
+        <div>
+          <div class="figuur" id="u-fig"></div>
+          <p class="bijschrift" id="u-cap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VRIJ PROBEREN ================= -->
+  <section id="p-vrij" role="tabpanel" aria-labelledby="tab-vrij" hidden>
+    <p style="margin:0 0 10px">Hier zijn geen opgaven en geen score. Kies wat je wilt bekijken en probeer het zelf.</p>
+    <div class="chips" id="v-delen" role="group" aria-label="Kies wat je wilt proberen"></div>
+    <div class="vrij-grid">
+      <div class="ol-card">
+        <div id="v-boven"></div>
+        <div class="figuur" id="v-fig"></div>
+        <p class="bijschrift" id="v-cap" aria-live="polite"></p>
+      </div>
+      <div class="paneel"><div class="ol-card" id="v-paneel"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= OEFENEN ================= -->
+  <section id="p-oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
+    <div class="ol-card">
+      <div>
+        <p class="ol-label" style="margin:0 0 6px">Waar wil je mee oefenen?</p>
+        <div class="chips" id="o-kies" role="group" aria-label="Kies een onderwerp"></div>
+      </div>
+      <div class="ol-row">
+        <label class="ol-check"><input type="checkbox" id="o-extra"> Ook extra stof (vmbo-t, havo, vwo)</label>
+      </div>
+      <div class="ol-row" style="justify-content:space-between">
+        <div class="voortgang" id="o-voortgang" aria-hidden="true"></div>
+        <div class="ol-score">
+          <div><b id="o-goed">0</b><span>goed</span></div>
+          <div><b id="o-nr">1/10</b><span>vraag</span></div>
+        </div>
+      </div>
+      <p class="beste" id="o-beste"></p>
+    </div>
+    <div class="ol-card vraagkaart" id="o-kaart" style="margin-top:14px"></div>
+  </section>
+
+  <details class="docent">
+    <summary>Voor de docent</summary>
+    <ul>
+      <li><b>Leerstof:</b> onderbouw biologie, voortplanting: puberteit, geslachtsorganen, geslachtscellen en bevruchting, menstruatiecyclus, zwangerschap, bevalling, voorbehoedsmiddelen en soa’s. Eén niveau voor vmbo-basis t/m havo/vwo. Stof die vooral vmbo-t, havo en vwo behandelen (tertiaire geslachtskenmerken, groeischijven, HCG, oestrogeen en progesteron in de cyclus, vlokkentest) heeft in de uitleg het label <i>extra</i> en staat bij Oefenen alleen aan met het vinkje <i>Ook extra stof</i>.</li>
+      <li><b>Nog niet in dit lab:</b> seksualiteit, relaties, wensen en grenzen; seksuele oriëntatie en genderidentiteit; abortus; erfelijkheid, chromosomen en celdeling (meiose/mitose); voortplanting bij dieren. Die vragen een eigen didactische keuze en komen eventueel in een apart onderdeel.</li>
+      <li><b>Tekeningen:</b> alle tekeningen zijn eigen werk: schematische doorsneden met namen, zoals in een lesboek. De uitwendige geslachtsorganen zijn bewust sterk vereenvoudigd. Er zijn geen foto’s en er wordt niets van buiten geladen.</li>
+      <li><b>Modelgrenzen:</b> de cyclus is het lesboekmodel: eisprong ongeveer 14 dagen vóór de volgende menstruatie, menstruatie 5 dagen, vruchtbare dagen = 5 dagen vóór tot 1 dag na de eisprong. De hormoonlijnen tonen alleen het verloop, geen meetwaarden. De animaties zijn sterk vertraagd en niet op schaal; er komen in het echt veel meer zaadcellen vrij.</li>
+      <li><b>Getallen:</b> lengte van het ongeboren kind per week <i>na de bevruchting</i> (lesboekwaarden van 8 tot 32 weken, daarna afgerond tot ongeveer 50 cm). Let op: de zwangerschapsduur wordt meestal vanaf de laatste menstruatie geteld en is dan ongeveer 2 weken langer. Lesboeken verschillen in het moment waarop een embryo foetus heet (8 weken na de bevruchting of 10–12 weken zwangerschap); dit lab gebruikt ongeveer 8 weken na de bevruchting.</li>
+      <li><b>Morning-afterpil:</b> sommige oudere lesboeken schrijven dat hij de innesteling voorkomt. Volgens de huidige richtlijnen stelt hij vooral de eisprong uit; dat staat in dit lab.</li>
+    </ul>
+  </details>
+  <footer>Voortplanting · gemaakt door Jan Tiemen Reinders · alle tekeningen eigen werk.</footer>
+</main>
+<script src="vp-tekeningen.js"></script>
+<script src="vp-uitleg.js"></script>
+<script src="vp-vragen.js"></script>
+<script src="vp-app.js"></script>
+
+<script src="../../terug.js" defer></script>
+</body>
+</html>

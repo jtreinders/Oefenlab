@@ -70,6 +70,7 @@ window.VAKKEN = [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
+    { id: "voortplanting",  naam: "Voortplanting", icoon: "blad" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -1060,6 +1061,15 @@ window.ONDERDELEN = [
     tekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "voortplanting",
+    titel: "Voortplanting",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Ontdek hoe voorbehoedsmiddelen werken en test jezelf.",
+    plaatje: "img/voortplantingslab.jpg",
+    bestand: "biologie/voortplanting/voortplantingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
