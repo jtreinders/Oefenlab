@@ -32,4 +32,6 @@ Open de pagina via HTTP(S) op dezelfde origin als Rekenlab en Rekenhuis. Dezelfd
 
 Voeg in `uitleg/getallen.mjs`, `uitleg/verhoudingen.mjs`, `uitleg/meten.mjs` of `uitleg/verbanden.mjs` een vermelding toe onder het onveranderde runtime-ID. Gebruik `titel`, `uitleg`, `voorbeeld` en `valkuil` als gewone Nederlandse tekst. Zie `rk.g.025` in `uitleg/getallen.mjs`. De algemene tekst ‘Zo werkt het’ is beschikbaar bij vaardigheden waarvoor nog geen vakuitleg met voorbeeld is.
 
+Bij basisrekenen staat `voorkennis` vóór de uitleg. Zet de uitwerking in `stappen` als lijst met teksten. Gebruik `oefenen` om aan te geven welke opgaven en niveaus aansluiten, en `toepassen` en `herhalen` voor een korte toepassings- en herhaalopdracht. Zie `rk.g.008` voor een voorbeeld.
+
 Het optionele veld `animatie: {bron, titel}` verwijst naar een lokale video, bijvoorbeeld `uitleg/breuken.webm`, gerekend vanaf de Rekenlab-map. De leerling start en pauzeert de video zelf. De tekst en het voorbeeld beschrijven de rekenstappen ook zonder video.
