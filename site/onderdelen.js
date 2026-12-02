@@ -743,6 +743,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
+    titel: "Chemisch evenwicht",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo.",
+    plaatje: "img/evenwicht.jpg",
+    bestand: "scheikunde/evenwicht/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
     titel: "Verbranden en blussen",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",
