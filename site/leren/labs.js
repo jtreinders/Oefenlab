@@ -55,6 +55,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'metalen', ld: ['eig', 'edel', 'legering', 'zwaar', 'corrosie', 'corrverg', 'beschermen', 'blik', 'erts', 'blokschema', 'elektrolyse', 'hoogoven', 'staal', 'grondstof', 'recycling'] }] },
   { id: 'ontledenlab', titel: 'Ontleden en aantonen', vak: 'scheikunde', bestand: '../scheikunde/ontleden/index.html', oefen: 'tab',
     banken: [{ bank: 'ontleden', ld: ['reactie', 'verschijnsel', 'ontlverbr', 'organisch', 'lyse', 'ontleedbaar', 'dynamiet', 'waterstof', 'aluminium', 'producten', 'aantonengas', 'reagens'] }] },
+  { id: 'broeikaslab', titel: 'Broeikaseffect', vak: 'scheikunde', bestand: '../scheikunde/broeikaseffect/index.html', oefen: 'tab',
+    banken: [{ bank: 'broeikaseffect', ld: ['gassen', 'werking', 'gevolgen', 'maatregelen', 'uitstoot'] }] },
   { id: 'koolstoflab', titel: 'Aardolie en kunststoffen', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',

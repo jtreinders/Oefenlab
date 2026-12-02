@@ -760,6 +760,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/ontleden/"
   },
   {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Broeikaseffect",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.",
+    plaatje: "img/broeikaslab.jpg",
+    bestand: "scheikunde/broeikaseffect/"
+  },
+  {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Meten en eenheden",
     schooltype: "vmbo", bouw: "bovenbouw",
