@@ -2411,5 +2411,27 @@
       "scheikunde/energie/model.js",
       "toetslab/banken/energie-bij-reacties.vragen.js"
     ]
+  },
+  {
+    "id": "reactiesnelheid-vwo",
+    "publicatiedatum": null,
+    "titel": "Reactiesnelheid voor havo/vwo en hbo/wo",
+    "omschrijving": "Zie waterstof en jood botsen in een vat. Alleen botsingen met genoeg energie geven een reactie. Verander de concentratie, de temperatuur of zet een katalysator in, en bekijk de energieverdeling. Oefen met de gemiddelde reactiesnelheid en, voor hbo/wo, met orde, halfwaardetijd en Arrhenius.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiesnelheid/",
+    "onderdeel": null,
+    "url": "scheikunde/reactiesnelheid/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      943
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/vwo.html",
+      "scheikunde/reactiesnelheid/vwo-app.js",
+      "scheikunde/reactiesnelheid/vwo-model.js",
+      "toetslab/banken/reactiesnelheid-vwo.vragen.js"
+    ]
   }
 ]
