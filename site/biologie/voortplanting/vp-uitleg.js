@@ -51,8 +51,16 @@ window.UITLEG = [
       tekst: '<p>Bij <b>geslachtsgemeenschap</b> brengt de stijve penis het sperma in de vagina. Bij een zaadlozing komt het sperma bovenin de vagina terecht, vlak bij de baarmoedermond.</p><p>Vanaf daar zwemmen de zaadcellen verder. Is er rond die tijd een eisprong geweest, dan kan de vrouw zwanger worden.</p><p>Let op: ook in het vocht dat vóór een zaadlozing uit de penis komt (voorvocht) kunnen zaadcellen zitten. Terugtrekken voor de zaadlozing is dus geen betrouwbare manier om zwangerschap te voorkomen.</p><p class="kader">De tekening staat achter een knop. Het is een doorsnede van de organen, zoals in een lesboek.</p>'},
     {titel: 'De bevruchting', fig: 'bevruchting',
       tekst: '<p>Na een zaadlozing in de vagina zwemmen de zaadcellen door de baarmoedermond en de baarmoeder naar de eileiders.</p><p>Zit er in een eileider een rijpe eicel, dan kan één zaadcel de eicel binnendringen. De kern van de zaadcel smelt samen met de kern van de eicel. Dat is de <b>bevruchting</b>.</p><p class="kader">Druk op ▶ om de animatie af te spelen.</p>'},
+    {titel: 'De bevruchting van dichtbij', fig: 'plaat', opt: {id: 'bevrucht'},
+      tekst: '<p>Op deze tekening zie je de hele weg. De eicel springt uit de eierstok en komt in de eileider. De zaadcellen zwemmen door de baarmoeder omhoog naar de eileiders.</p><p>In de eileider komen ze de eicel tegen. Rechtsboven is dat vergroot: veel zaadcellen rond één eicel. Maar er komt maar één zaadcel binnen.</p>'},
     {titel: 'Innesteling', fig: 'bevruchting', opt: {start: 18},
-      tekst: '<p>De bevruchte eicel gaat meteen delen: 2, 4, 8 cellen… Het klompje cellen gaat door de eileider naar de baarmoeder. Dat duurt ongeveer vijf dagen.</p><p>In de baarmoeder groeit het klompje vast in het dikke slijmvlies: de <b>innesteling</b>. Vanaf nu heet het een <b>embryo</b>. De vrouw is <b>zwanger</b>.</p><div class="vraagje-in"><b>Extra:</b> het embryo maakt het hormoon <b>HCG</b>. Daardoor wordt het slijmvlies niet afgestoten. Een zwangerschapstest meet HCG in de urine.</div>'}
+      tekst: '<p>De bevruchte eicel gaat meteen delen: 2, 4, 8 cellen… Het klompje cellen gaat door de eileider naar de baarmoeder. Dat duurt ongeveer vijf dagen.</p><p>In de baarmoeder groeit het klompje vast in het dikke slijmvlies: de <b>innesteling</b>. Vanaf nu heet het een <b>embryo</b>. De vrouw is <b>zwanger</b>.</p><div class="vraagje-in"><b>Extra:</b> het embryo maakt het hormoon <b>HCG</b>. Daardoor wordt het slijmvlies niet afgestoten. Een zwangerschapstest meet HCG in de urine.</div>'},
+    {titel: 'Van bevruchting tot innesteling', fig: 'plaat', opt: {id: 'reis'},
+      tekst: '<p>Lees de tekening van rechts naar links. Op dag 0 wordt de eicel bevrucht in de eileider. Op dag 1 is er één cel: de <b>zygote</b>.</p><p>Daarna deelt de cel zich steeds: 2, 4, 8 cellen. Ondertussen gaat het klompje door de eileider naar de baarmoeder.</p><p>Op dag 5 is het een hol bolletje: het <b>kiemblaasje</b>. Op dag 8 of 9 nestelt het zich in het slijmvlies.</p>'},
+    {titel: 'Echte foto’s door de microscoop', fig: 'plaat', opt: {id: 'embryofotos'},
+      tekst: '<p>Deze foto’s zijn gemaakt met een microscoop, bij een ivf-behandeling. Bij <b>ivf</b> bevrucht een arts de eicel buiten het lichaam.</p><p>Links zie je een bevruchte eicel. Binnenin liggen twee kernen: één van de eicel en één van de zaadcel. Daarna deelt de cel zich in 2, 4 en 8 cellen.</p><p>Een eicel is ongeveer 0,1 millimeter groot. Je kunt hem net zien met het blote oog.</p>'},
+    {titel: 'Innesteling van dichtbij', fig: 'plaat', opt: {id: 'innesteling'}, th: true,
+      tekst: '<p>Het kiemblaasje groeit het slijmvlies van de baarmoeder in. Daarna groeit het slijmvlies er helemaal omheen. Zo zit het embryo stevig vast.</p><p>Meestal nestelt een embryo zich bovenin, in de achterwand van de baarmoeder.</p>'}
   ]
 },
 {
@@ -85,12 +93,16 @@ window.UITLEG = [
       tekst: '<p>Na de innesteling groeit het embryo snel. Na ongeveer drie weken klopt er al een hartje.</p><p>Ongeveer <b>acht weken</b> na de bevruchting zijn alle organen aangelegd. Vanaf dan heet het ongeboren kind een <b>foetus</b>. De organen groeien nog verder. De longen werken bijvoorbeeld nog niet.</p>'},
     {titel: 'Placenta en navelstreng', fig: 'placenta',
       tekst: '<p>De <b>placenta</b> (moederkoek) zit vast aan de wand van de baarmoeder. De <b>navelstreng</b> verbindt de placenta met het kind.</p><p>In de placenta liggen het bloed van de moeder en het bloed van het kind dicht bij elkaar, maar ze mengen niet.</p><ul><li>Zuurstof en voedingsstoffen gaan van de moeder naar het kind.</li><li>Koolstofdioxide en andere afvalstoffen gaan van het kind naar de moeder.</li></ul>'},
+    {titel: 'De placenta van dichtbij', fig: 'plaat', opt: {id: 'placenta'}, th: true,
+      tekst: '<p>Links zie je een jong embryo in de baarmoeder. Rechts is een stukje placenta vergroot.</p><p>De bloedvaten van het kind lopen via de navelstreng tot in de <b>vlokken</b> van de placenta. Om de vlokken heen stroomt het bloed van de moeder. Stoffen gaan door de dunne wand van de vlokken. Zo mengt het bloed niet.</p><p>Om het kind liggen twee vruchtvliezen: het <b>amnion</b> (binnen) en het <b>chorion</b> (buiten). De <b>dooierzak</b> is bij de mens klein en verdwijnt later.</p>'},
     {titel: 'Vruchtvliezen en vruchtwater', fig: 'zwanger', opt: {week: 16},
       tekst: '<p>Om de foetus liggen de <b>vruchtvliezen</b>. Ze beschermen tegen ziekteverwekkers.</p><p>Binnen de vliezen zit <b>vruchtwater</b>. Dat beschermt tegen stoten, uitdrogen en grote verschillen in temperatuur.</p>'},
     {titel: 'Schadelijke stoffen', fig: 'placenta', opt: {stof: 'alcohol'},
       tekst: '<p>Niet alleen nuttige stoffen gaan door de placenta. Ook <b>schadelijke stoffen</b> komen bij het kind, zoals alcohol, nicotine uit sigaretten, drugs en sommige medicijnen.</p><p>Het kind kan daardoor te klein blijven, te vroeg geboren worden of blijvende schade oplopen, bijvoorbeeld aan de hersenen. Daarom drinkt een zwangere vrouw geen alcohol en rookt ze niet.</p>'},
     {titel: 'Groeien tot de geboorte', fig: 'zwanger', opt: {week: 32},
       tekst: '<p>Een zwangerschap duurt ongeveer negen maanden. Het kind groeit van een klompje cellen tot een baby van ongeveer 50 centimeter.</p><p>Aan het eind ligt het kind meestal met het <b>hoofd naar beneden</b>. Zo is het klaar voor de geboorte.</p><p class="kader">Bij Vrij proberen schuif je door de weken van de zwangerschap.</p>'},
+    {titel: 'De baarmoeder groeit mee', fig: 'plaat', opt: {id: 'trimester'},
+      tekst: '<p>Je verdeelt een zwangerschap vaak in drie delen van ongeveer drie maanden. Zo’n deel heet een <b>trimester</b>.</p><p>De baarmoeder groeit mee met het kind. Na drie maanden is hij nog klein en zit hij laag in de buik. Na negen maanden reikt hij bijna tot aan de ribben.</p>'},
     {titel: 'Onderzoek tijdens de zwangerschap', fig: 'zwanger', opt: {week: 18},
       tekst: '<p>Een verloskundige of arts volgt hoe het kind groeit.</p><ul><li>Met een <b>echo</b> bekijk je het kind met geluidsgolven. Na ongeveer negen weken zie je het hartje kloppen. Bij de 20-wekenecho wordt gekeken of het kind goed groeit.</li><li>Bij een <b>vlokkentest</b> of een <b>vruchtwaterpunctie</b> onderzoekt een arts cellen van het kind op erfelijke aandoeningen.</li></ul>'},
     {titel: 'Tweelingen', fig: 'tweeling',
@@ -106,7 +118,9 @@ window.UITLEG = [
     {titel: 'Uitdrijving', fig: 'bevalling', opt: {fase: 2},
       tekst: '<p>Is de baarmoedermond ver genoeg open, dan begint de <b>uitdrijving</b>. Sterke <b>persweeën</b> duwen de baby door de baarmoedermond en de vagina naar buiten.</p><p>Na de geboorte wordt de navelstreng doorgeknipt. De baby voelt daar niets van. Er blijft een navel over.</p>'},
     {titel: 'Nageboorte', fig: 'bevalling', opt: {fase: 3},
-      tekst: '<p>Na de baby laat de placenta los van de baarmoederwand. Een wee duwt de placenta met de vruchtvliezen en de rest van de navelstreng naar buiten. Dat is de <b>nageboorte</b>.</p><p class="kader">Soms kan een baby niet via de vagina geboren worden. Dan haalt een arts de baby met een operatie uit de buik: een keizersnede.</p>'}
+      tekst: '<p>Na de baby laat de placenta los van de baarmoederwand. Een wee duwt de placenta met de vruchtvliezen en de rest van de navelstreng naar buiten. Dat is de <b>nageboorte</b>.</p><p class="kader">Soms kan een baby niet via de vagina geboren worden. Dan haalt een arts de baby met een operatie uit de buik: een keizersnede.</p>'},
+    {titel: 'De bevalling op een rij', fig: 'plaat', opt: {id: 'bevalling'},
+      tekst: '<p>Hier zie je de drie fasen van de bevalling onder elkaar.</p><ol><li><b>Ontsluiting:</b> de baarmoedermond gaat open tot ruim 10 centimeter.</li><li><b>Uitdrijving:</b> eerst komt het hoofd. Het kind draait. Dan komen de schouders en de rest van het lichaam.</li><li><b>Nageboorte:</b> de placenta laat los en komt naar buiten.</li></ol>'}
   ]
 },
 {

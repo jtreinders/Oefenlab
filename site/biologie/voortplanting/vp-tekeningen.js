@@ -385,6 +385,8 @@ F.anaDelen = anaDelen;
    ====================================================================== */
 function cc(naam, url) { return '<a href="' + url + '">' + naam + '</a>'; }
 var BYSA4 = cc('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.nl'), BYSA3 = cc('CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/deed.nl');
+var BY3 = cc('CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/deed.nl'), BY4 = cc('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.nl'), BYSA2 = cc('CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0/deed.nl');
+var LIBRE = 'Overgenomen via <i>General Human Anatomy</i> (Jennifer Lange e.a., LibreTexts). Engelse tekst vervangen door Nederlandse: Oefenlab.';
 function commons(bestand) { return cc('Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:' + bestand); }
 var PLATEN = {
   homologie: {beeld: 'vp-homologie.webp', w: 1500, h: 850, grootte: 34,
@@ -404,6 +406,34 @@ var PLATEN = {
   cyclusschema: {beeld: 'vp-cyclus-schema.webp', w: 1100, h: 1387,
     alt: 'Schema van de menstruatiecyclus van 28 dagen. Van boven naar beneden: wat er in de eierstok gebeurt, de lichaamstemperatuur, de hormonen FSH, LH, oestrogeen en progesteron, en de dikte van het baarmoederslijmvlies. De eisprong is rond dag 14.',
     bron: 'Schema: Chris 73 e.a., ' + commons('Cycle_menstruel_fr.svg') + ', ' + BYSA3 + '. Vertaald naar het Nederlands: Oefenlab (de bewerking valt ook onder CC BY-SA 3.0).'},
+  bevrucht: {beeld: 'vp-bevrucht.webp', w: 1165, h: 900, grootte: 30,
+    alt: 'De eicel springt uit de eierstok en komt in de eileider. Zaadcellen zwemmen door de baarmoeder omhoog naar de eileider. Rechtsboven is ingezoomd: veel zaadcellen rond één eicel.',
+    labels: [[759, 58, 'bevruchting', 'middle'], [990, 122, 'zaadcel'], [996, 250, 'eicel'], [163, 233, 'eisprong', 'end'], [168, 385, 'eierstok', 'end'], [428, 500, 'eileider', 'end'], [562, 577, 'baarmoeder', 'end'], [484, 652, 'zaadcellen'], [484, 686, 'zwemmen naar'], [484, 720, 'de eileiders']],
+    bron: 'Tekening: Blausen.com staff (2014), “Blausen 0404 – Fertilization”, ' + BY3 + '. ' + LIBRE},
+  reis: {beeld: 'vp-reis.webp', w: 1117, h: 900, grootte: 22,
+    alt: 'De eerste negen dagen na de bevruchting. Op dag 0 wordt de eicel bevrucht in de eileider. Daarna deelt de cel zich: 2 cellen op dag 2, dan 4 en 8 cellen op dag 3 tot 4. Op dag 5 is het een kiemblaasje in de baarmoeder. Op dag 8 tot 9 nestelt het zich in het slijmvlies.',
+    labels: [[370, 296, 'dag 3–4'], [678, 304, 'dag 2 (2 cellen)'], [474, 327, '4 cellen'], [306, 364, '8 cellen'], [916, 377, 'dag 1 (zygote)'], [62, 474, 'dag 5'], [62, 498, 'kiemblaasje'], [196, 471, 'wordt het embryo'], [158, 553, 'holte', 'end'], [1113, 585, 'dag 0', 'end'], [1113, 609, 'bevruchting', 'end'], [38, 679, 'dag 8–9'], [38, 703, '(innesteling)'], [971, 740, 'eicel'], [560, 884, 'eierstok', 'middle', 1.1], [955, 300, 'eileider', 'start', 1.1], [40, 330, 'baarmoeder', 'start', 1.1]],
+    bron: 'Tekening: OpenStax (CNX), “Figure 43 07 01”, ' + BY4 + '. ' + LIBRE},
+  embryofotos: {beeld: 'vp-embryofotos.webp', w: 1320, h: 490, grootte: 26,
+    alt: 'Drie foto’s door een microscoop. Links een bevruchte eicel met binnenin twee kernen. In het midden een embryo van vier cellen. Rechts een embryo van acht cellen.',
+    labels: [[210, 466, 'bevruchte eicel', 'middle'], [660, 466, '4 cellen (dag 2)', 'middle'], [1110, 466, '8 cellen (dag 3)', 'middle']],
+    bron: 'Foto’s: Nina Sesina, “Zygote 1”, ' + BYSA4 + '; ZEISS Microscopy, “Early Human Embryos”, ' + BYSA2 + '; Ekem, “Embryo 8-cells”, publiek domein. Via Wikimedia Commons en <i>General Human Anatomy</i> (Jennifer Lange e.a., LibreTexts). Bijgesneden en naast elkaar gezet: Oefenlab.'},
+  innesteling: {beeld: 'vp-innesteling.webp', w: 1438, h: 1800, grootte: 32,
+    alt: 'De innesteling in drie stappen. 1: het kiemblaasje groeit het slijmvlies in. 2: het slijmvlies groeit om het embryo heen. 3: het embryo groeit verder in de baarmoederwand. Rechts: meestal nestelt een embryo zich in de achterwand van de baarmoeder.',
+    labels: [[124, 26, 'slijmvlies', 'middle'], [366, 26, 'baarmoederholte', 'middle'], [570, 164, 'cellen van het slijmvlies'], [568, 456, 'Het kiemblaasje groeit'], [568, 494, 'in het slijmvlies.'], [568, 904, 'Het slijmvlies groeit'], [568, 942, 'om het embryo heen.'], [568, 1502, 'Het embryo groeit verder'], [568, 1540, 'in de baarmoederwand.'], [568, 1578, '(hier 7 tot 8 weken)'], [1020, 1662, 'van voren', 'middle'], [1292, 1662, 'van opzij', 'middle'], [1172, 1736, 'Paars: hier nestelt een', 'middle'], [1172, 1774, 'embryo zich het vaakst.', 'middle']],
+    bron: 'Tekening: OpenStax College, “Implantation”, ' + BY3 + '. ' + LIBRE},
+  placenta: {beeld: 'vp-placenta.webp', w: 1735, h: 900, grootte: 30,
+    alt: 'Links een jong embryo in de baarmoeder, met placenta, dooierzak, vruchtwater, navelstreng en de vruchtvliezen amnion en chorion. Rechts een stukje placenta vergroot: de vlokken met bloedvaten van het kind liggen in het bloed van de moeder.',
+    labels: [[737, 191, 'placenta'], [730, 264, 'dooierzak'], [700, 336, 'vruchtwater'], [747, 544, 'baarmoeder'], [739, 626, 'chorion'], [695, 706, 'navelstreng'], [742, 787, 'amnion'], [1070, 98, 'vlokken', 'middle'], [1200, 58, 'bloedvaten van'], [1200, 94, 'de baarmoeder'], [1424, 24, 'bloed van'], [1424, 60, 'de moeder'], [1424, 96, 'tussen de vlokken'], [1733, 528, 'baar-', 'end'], [1733, 562, 'moeder', 'end'], [824, 846, 'ader in de'], [824, 882, 'navelstreng'], [1129, 846, 'slagader in'], [1129, 882, 'de navelstreng'], [1460, 846, 'placenta']],
+    bron: 'Tekening: OpenStax College, “The Placenta”, ' + BY3 + '. ' + LIBRE},
+  trimester: {beeld: 'vp-trimester.webp', w: 1350, h: 1800, grootte: 32,
+    alt: 'Een vrouwenlichaam met drie cirkels: hoe groot de baarmoeder is na 3, 6 en 9 maanden zwangerschap. Na 9 maanden reikt de baarmoeder bijna tot aan de ribben.',
+    labels: [[8, 900, 'na 9'], [8, 940, 'maanden'], [8, 1088, 'na 6'], [8, 1128, 'maanden'], [8, 1320, 'na 3'], [8, 1360, 'maanden']],
+    bron: 'Tekening: OpenStax, “Size of Uterus Throughout Pregnancy” (Anatomy and Physiology, fig. 28.18), ' + BY4 + '. ' + LIBRE},
+  bevalling: {beeld: 'vp-bevalling.webp', w: 1150, h: 1800, grootte: 26,
+    alt: 'De drie fasen van de bevalling. Fase 1, ontsluiting: de baarmoedermond gaat open tot ruim 10 centimeter. Fase 2, uitdrijving: eerst het hoofd, dan draait het kind en komen de schouders, daarna de rest van het lichaam en de navelstreng. Fase 3, nageboorte: de placenta laat los en komt via de vagina naar buiten.',
+    labels: [[4, 46, 'Fase 1:', 'start', 1], [4, 78, 'ontsluiting', 'start', 1], [460, 350, 'vruchtwater in'], [460, 380, 'de baarmoeder'], [456, 470, 'baarmoedermond'], [456, 528, 'vagina'], [260, 580, 'baarmoedermond dicht', 'middle'], [928, 566, 'baarmoedermond open', 'middle'], [928, 598, '(ruim 10 cm)', 'middle'], [4, 686, 'Fase 2:', 'start', 1], [4, 718, 'uitdrijving', 'start', 1], [188, 686, 'het hoofd komt eerst'], [754, 686, 'het kind draait;'], [754, 716, 'een schouder komt'], [182, 1064, 'de andere schouder komt'], [754, 1066, 'de rest van het lichaam'], [754, 1096, 'en de navelstreng'], [4, 1482, 'Fase 3:', 'start', 1], [4, 1514, 'nageboorte', 'start', 1], [476, 1490, 'de placenta laat los'], [476, 1520, 'en komt via de vagina'], [476, 1550, 'naar buiten']],
+    bron: 'Tekening: OpenStax, “Stages of Childbirth” (Anatomy and Physiology, fig. 28.21), ' + BY4 + '. Foto van de placenta weggelaten. ' + LIBRE},
   gemeenschap: {beeld: 'vp-geslachtsgemeenschap.webp', w: 1100, h: 1030, verborgen: true,
     alt: 'Doorsnede van opzij van een man en een vrouw tijdens geslachtsgemeenschap. De penis zit in de vagina. De zaadcellen gaan van de teelbal via de zaadleider naar de plasbuis en komen bij de baarmoedermond terecht. De organen hebben nummers.',
     legenda: ['eikel van de clitoris', 'clitoris (zwellichaam)', 'kliertjes bij de plasbuis', 'baarmoeder', 'eileider', 'eierstok', 'vagina', 'schaamlippen', 'zaadblaasje', 'zaadleider (laatste stuk)', 'spuitkanaal', 'prostaat', 'bol van de penis (zwellichaam)', 'plasbuis', 'bijbal', 'teelbal', 'balzak', 'schacht van de penis (zwellichaam)', 'eikel van de penis'],
