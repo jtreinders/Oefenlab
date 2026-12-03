@@ -15,3 +15,9 @@ test('het model wordt warmer met meer broeikasgassen',()=>{
   assert.ok(K.vasthouden({co2:2})>K.vasthouden({co2:1}));assert.ok(K.vasthouden({co2:1})>K.vasthouden({co2:0}));
   assert.ok(K.vasthouden({co2:1,ch4:false,n2o:false})<K.vasthouden({co2:1}));
 });
+test('alle reacties in het lab kloppen en kunnen als deeltjes worden afgespeeld',async()=>{
+  const A=await import('../../site/gedeeld/reactie-animatie.js');
+  for(const r of K.REACTIES){assert.ok(A.klopt(r.vgl),r.id);A.maakScene(r.vgl);}
+  for(const b of K.BRANDSTOFREKEN)assert.ok(K.reactie('brand-'+b.id),b.id);
+  for(const L of K.LEVELS)for(let i=0;i<200;i++){const q=K.maakVraag(L.id);if(q.reactie)assert.ok(K.reactie(q.reactie),q.reactie);}
+});

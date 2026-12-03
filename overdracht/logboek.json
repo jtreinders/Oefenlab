@@ -2433,6 +2433,125 @@
     ]
   },
   {
+    "id": "ontleden-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Ontleden en aantonen: reacties met deeltjes",
+    "omschrijving": "Bij Ontleden en aantonen kun je nu elke reactie als deeltjes bekijken: van suiker ontleden tot kalkwater dat troebel wordt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      961
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-verhoudingen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle verhoudingen en procenten",
+    "omschrijving": "In Rekenen heeft elke vaardigheid over verhoudingen, procenten, schaal en snelheid nu een eigen uitleg. Je ziet een uitgewerkt voorbeeld in stappen en een veelgemaakte fout. Er staat ook een opdracht om het toe te passen en te herhalen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      952
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/verhoudingen.mjs"
+    ]
+  },
+  {
+    "id": "broeikas-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: verbranden met deeltjes",
+    "omschrijving": "Bij Broeikaseffect zie je nu met deeltjes hoe aardgas, propaan, benzine en steenkool verbranden. Elk koolstofatoom eindigt in een CO₂-molecuul.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      964
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js"
+    ]
+  },
+  {
+    "id": "bindingen-nieuw-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Bindingen en roosters",
+    "omschrijving": "Draai metaalroosters, zoutkristallen, ijs en diamant in 3D. Verschuif een laag en zie waarom een metaal buigt en een zout breekt. Laat een stof smelten en zie welke binding verbreekt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      965
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/index.html",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-getallen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle getallen, breuken en kommagetallen",
+    "omschrijving": "In Rekenen heeft nu elke vaardigheid over getallen een eigen uitleg met een uitgewerkt voorbeeld en een veelgemaakte fout. Dat geldt voor breuken, kommagetallen, negatieve getallen, machten en wortels, en de bewerkingsvolgorde.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/getallen.mjs"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-meten-verbanden",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij meten, tabellen, grafieken en kans",
+    "omschrijving": "In Rekenen hebben nu ook de vaardigheden over maten, omtrek, oppervlakte en inhoud een eigen uitleg met een voorbeeld. Dat geldt ook voor klokkijken, tabellen, grafieken, gemiddelde en kans.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      957
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/meten.mjs",
+      "wiskunde/rekenlab/uitleg/verbanden.mjs"
+    ]
+  },
+  {
     "id": "krachten-tabwissel",
     "publicatiedatum": null,
     "titel": "Krachten tekenen: tekening blijft staan op je telefoon",

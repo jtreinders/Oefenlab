@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bindingen en roosters</title>
+<meta name="description" content="Atoombinding, vanderwaalsbinding, waterstofbruggen, metaalbinding en ionbinding. Bekijk metaalroosters, ionroosters, molecuulroosters en atoomroosters in 3D.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{cursor:grab;background:#fbfaf6}
+.stage:active{cursor:grabbing}
+.stage-msg[hidden]{display:none}
+.stage.leegbeeld canvas{visibility:hidden}
+.legend .dot{border-width:1px}
+.legend .lijn{display:inline-block;width:1.4em;height:0;border-top:3px solid #5b6558;vertical-align:.25em;margin-right:4px}
+.legend .lijn.brug{border-top:3px dashed #1f8fb4}
+.eig td:first-child{font-weight:700;width:40%}
+.formule{font-size:1.1rem;font-weight:700;text-align:center;padding:6px;background:var(--wash);border-radius:8px;overflow-wrap:anywhere}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.prompt .gegeven{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-variant-numeric:tabular-nums}
+.prompt .gegeven span{white-space:nowrap}
+.rij{display:grid;gap:4px}.rij>.lbl{font-weight:700}
+.reslist li{flex-wrap:nowrap}
+.bindtabel td,.bindtabel th{vertical-align:top}
+@media (max-width:880px){body.vraag-actief .stage.leegbeeld{height:110px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script type="importmap">
+{"imports":{"three":"../../gedeeld/three/three.module.min.js","three/addons/":"../../gedeeld/three/addons/"}}
+</script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Bindingen en roosters <small>wat houdt een stof bij elkaar?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo/vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=bindingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Rooster in 3D">
+      <div class="stage" id="stage" role="img" aria-label="Rooster in 3D"><div class="stage-msg" id="leeg" hidden><div><b>?</b>Het rooster verschijnt na je antwoord.</div></div></div>
+      <div class="vbar">
+        <span class="seg" id="fase" role="group" aria-label="Toestand"><button type="button" data-f="0" aria-pressed="true">vast</button><button type="button" data-f="1" aria-pressed="false">vloeibaar</button><button type="button" data-f="2" aria-pressed="false">gas</button></span>
+        <button type="button" class="chipbtn" id="schuif">Verschuif een laag</button>
+        <button type="button" class="chipbtn" id="cel" aria-pressed="false">Eenheidscel</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="links" aria-label="Draai naar links">⟲</button>
+        <button type="button" class="chipbtn" id="rechts" aria-label="Draai naar rechts">⟳</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Chemische bindingen voor havo/vwo (bovenbouw): de drie soorten stoffen (metalen, zouten, moleculaire stoffen), atoombinding en covalentie, vanderwaalsbinding en waterstofbruggen, de dipool van water, hydrofiel en hydrofoob, metaalbinding en legeringen, ionbinding en het ionrooster, atoomroosters (diamant, SiO₂), en welke bindingen verbroken worden bij faseovergangen, oplossen en reacties. Het niveau hbo/wo voegt eenheidscellen (Z en coördinatiegetal), de dichtheid uit de roosterparameter en de roosterenergie toe; leerlijn naar OpenStax <i>Chemistry 2e</i>, hoofdstuk 10. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Het 3D-beeld.</b> De roosters zijn op schaal wat betreft de plaatsen van de deeltjes: roosterparameters bij kamertemperatuur (Cu 361,5 pm, Fe 286,7 pm, NaCl 564,0 pm, MgO 421,2 pm, diamant 356,7 pm). De bollen zijn kleiner getekend dan de echte atoom- en ionstralen, zodat je in het rooster kunt kijken. Vast CO₂ en jood staan in een vereenvoudigd kubisch molecuulrooster (CO₂ zoals in droogijs; echt vast jood is orthorombisch). IJs staat als kubisch ijs (ijs Ic) met de ijsregels: elk O-atoom heeft twee H-atomen dichtbij en twee waterstofbruggen. SiO₂ staat als cristobaliet: elk Si zit aan vier O, elk O aan twee Si. Messing is een koperrooster waarin ongeveer een derde van de plaatsen zink is.</p>
+    <p><b>Toestanden.</b> Bij vloeibaar en gas bewegen de deeltjes los van elkaar. Moleculen blijven heel: alleen de bindingen tussen de moleculen worden verbroken. Bij atoomroosters gaan de atoombindingen zelf kapot. Het beeld is een model: de afstanden in een vloeistof en een gas zijn niet op schaal. CO₂ sublimeert bij normale druk; de knop vloeibaar laat dan het model zien.</p>
+    <p><b>Verschuiven.</b> Bij een metaal schuift de bovenste helft één atoomafstand op en blijft het rooster heel. Bij messing gaat dat moeizamer. Bij een zout komen na één ionafstand gelijke ladingen tegenover elkaar; het rooster breekt.</p>
+    <p><b>Waarden.</b> Smelt- en kookpunten bij standaarddruk, afgerond (zoals in tabellenboeken). In de opgaven staan de benodigde gegevens altijd in de vraag.</p>
+    <p><b>Oefenen.</b> Rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Bij vragen over de soort stof of de binding verschijnt het rooster pas na het antwoord. Getallen mogen met een komma; marge 2%.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo; <code>?stof=nacl</code> (of cu, fe, messing, mgo, i2, co2, ijs, diamant, sio2) kiest een stof bij Vrij proberen. Voortgang staat alleen in deze browser (<code>bindingen-…</code>).</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
