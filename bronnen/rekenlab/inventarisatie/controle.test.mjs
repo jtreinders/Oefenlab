@@ -7,6 +7,7 @@ test('Inventarisatie: unieke bestaande ontwerp-IDs en controleerbare code-/testv
  for(const row of matrix.rows){for(const id of row.activeRuntimeIds)assert.ok(Object.hasOwn(skills,id));if(row.status==='gedeeltelijke_runtimeoverlap')assert.equal(row.fullGoalCovered,false);for(const e of row.evidence)for(const p of [e.source,...e.tests])assert.ok(fs.existsSync(new URL('../../../'+p,import.meta.url)),p);if(row.sourcePrototype)assert.ok(fs.existsSync(new URL('../../../'+row.sourcePrototype,import.meta.url)));assert.deepEqual(row.referenceLevels.validatedClaims,[]);}
  for(const id of backlog.selection){const row=matrix.rows.find(x=>x.id===id);assert.ok(row);assert.equal(row.fullGoalCovered,false);assert.equal(row.selectedForNextRound,true);}
  assert.equal(matrix.activeSkillCount,Object.keys(skills).length);
+ assert.equal(matrix.practiceReadyGoalCount,matrix.rows.filter(row=>row.practiceReady).length);
  assert.equal(matrix.completedGoalCount,matrix.rows.filter(row=>row.fullGoalCovered).length);
  for(const row of matrix.rows){
   const explained=row.activeRuntimeIds.filter(heeftVakuitleg);

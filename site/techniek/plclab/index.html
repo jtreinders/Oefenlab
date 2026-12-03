@@ -127,10 +127,12 @@ const lamp=(id,x,y,aan,kleur,label)=>`<g data-deel="${id}"><circle cx="${x}" cy=
 const DRAAD={
   band:{i:[[50,150],[110,150],[null,210]],q:[[424,262],[390,157]]},
   tank:{i:[[326,()=>356-200*K.TANK.laag],[326,()=>356-200*K.TANK.hoog],[65,146]],q:[[90,320],[410,249]]},
-  pers:{i:[[50,310],[410,310],[300,230]],q:[[173,95],[100,137]]},
+  pers:{i:[[50,310],[410,310],[300,230]],q:[[173,95],[70,187]]},
 };
 function draden(){
   const d=DRAAD[A.inst];let o='';
+  // bij de pers lopen de draden door een kabelgoot vóór het frame
+  if(A.inst==='pers')o+=`<g data-deel="kabelgoot"><rect x="30" y="139" width="396" height="24" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="1.5" opacity=".95"/></g>`;
   const lijn=(pt,aan,breuk)=>{const p=pt.map(q=>q.join(' ')).join(' L');return `<path d="M${p}" fill="none" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/><path d="M${p}" fill="none" stroke="${aan&&!A.stil?'#22c55e':'#d1d5db'}" stroke-width="2" stroke-linejoin="round"/>`;};
   const fx0=20+380*(K.BAND.foto[0]+K.BAND.foto[1])/2;
   // ingangen komen links binnen, uitgangen gaan onder weg
@@ -193,7 +195,7 @@ function tankSvg(){
 function persSvg(){
   const ry=160+S.ram*120,gevaar=!!M['Q0.1'];
   let o=knopSvg('links',50,330,'#111827',S.knop.links,'knop links')+knopSvg('rechts',410,330,'#111827',S.knop.rechts,'knop rechts');
-  o+=lamp('lamp',100,150,gevaar&&(Math.floor(tijd*3)%2===0||MINDER),'#f59e0b','gevaar');
+  o+=lamp('lamp',70,200,gevaar&&(Math.floor(tijd*3)%2===0||MINDER),'#f59e0b','gevaar');
   o+=`<g data-deel="frame"><rect x="140" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="306" y="130" width="14" height="230" fill="#9ca3af" stroke="${ink}"/><rect x="140" y="124" width="180" height="16" fill="#6b7280" stroke="${ink}"/>`+
     `<rect x="160" y="334" width="140" height="20" fill="#6b7280" stroke="${ink}"/><rect x="200" y="318" width="60" height="16" fill="#d6a76c" stroke="${ink}"/></g>`+
     `<g data-deel="pers"><rect x="226" y="124" width="8" height="${ry-124}" fill="#6b7280" stroke="${ink}"/><rect x="180" y="${ry}" width="100" height="40" rx="3" fill="#cbd2db" stroke="${ink}" stroke-width="2"/>`+
@@ -214,12 +216,12 @@ function persSvg(){
 }
 const NAMEN={band:[['startknop',4,118,'start'],['stopknop',140,214,'start'],['fotocel',330,198,'end'],['reflector',230,236,'end'],['lamp',456,190,'end'],['beveiliging',456,224,'end'],['motor',456,320,'end'],['band',200,312,'middle']],
   tank:[['automaat',4,118,'start'],['voorraad',60,306,'start'],['pomp',120,372,'start'],['laag',456,330,'end'],['hoog',456,186,'end'],['kraan',456,372,'end'],['lamp',456,226,'end']],
-  pers:[['ventiel',4,76,'start'],['cilinder',4,40,'start'],['lamp',4,186,'start'],['links',4,286,'start'],['rechts',456,286,'end'],['scherm',456,206,'end'],['pers',456,250,'end']]};
-const DEELNAAM={voeding:'voeding 24 V',reflector:'reflector',beveiliging:'motorbeveiliging',voorraad:'voorraadbak',cilinder:'hydraulische cilinder',ventiel:'magneetventiel (Q0.0)',startknop:'startknop (I0.0)',stopknop:'stopknop (I0.1)',fotocel:'fotocel (I0.2)',motor:'motor (Q0.0)',band:'transportband',lamp:'lamp (Q0.1)',
+  pers:[['ventiel',4,76,'start'],['cilinder',4,40,'start'],['lamp',4,240,'start'],['kabelgoot',220,116,'start'],['links',4,286,'start'],['rechts',456,286,'end'],['scherm',456,206,'end'],['pers',456,250,'end']]};
+const DEELNAAM={kabelgoot:'kabelgoot',voeding:'voeding 24 V',reflector:'reflector',beveiliging:'motorbeveiliging',voorraad:'voorraadbak',cilinder:'hydraulische cilinder',ventiel:'magneetventiel (Q0.0)',startknop:'startknop (I0.0)',stopknop:'stopknop (I0.1)',fotocel:'fotocel (I0.2)',motor:'motor (Q0.0)',band:'transportband',lamp:'lamp (Q0.1)',
   automaat:'schakelaar (I0.2)',pomp:'pomp (Q0.0)',laag:'sensor laag (I0.0)',hoog:'sensor hoog (I0.1)',kraan:'kraan (hand)',links:'knop links (I0.0)',rechts:'knop rechts (I0.1)',scherm:'lichtscherm (I0.2)',pers:'persstempel',plc:'PLC'};
 function tekenBeeld(){
   const svg=$('#beeld');
-  svg.innerHTML=draden()+(A.inst==='band'?bandSvg():A.inst==='tank'?tankSvg():persSvg())+plcSvg()+'<g id="overlay"></g>';
+  svg.innerHTML=(A.inst==='pers'?persSvg()+draden():draden()+(A.inst==='band'?bandSvg():tankSvg()))+plcSvg()+'<g id="overlay"></g>';
   let o='';
   if(A.markeer){const g=svg.querySelector(`[data-deel="${A.markeer}"]`);if(g){const b=g.getBBox();o+=`<rect x="${b.x-5}" y="${b.y-5}" width="${b.width+10}" height="${b.height+10}" rx="6" fill="none" stroke="#f0b414" stroke-width="5" stroke-dasharray="9 5"/>`;}}
   if(A.namen)for(const [d,x,y,an] of NAMEN[A.inst]){const g=svg.querySelector(`[data-deel="${d}"]`);if(!g)continue;const b=g.getBBox(),t=DEELNAAM[d],w=t.length*6.6+10;

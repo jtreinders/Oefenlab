@@ -61,6 +61,7 @@ window.VAKKEN = [
     { id: "reacties",    naam: "Reacties",            icoon: "reactie" },
     { id: "rekenen",     naam: "Rekenen",             icoon: "procent" },
     { id: "zouten",      naam: "Zouten",              icoon: "kolf" },
+    { id: "metalen",     naam: "Metalen",             icoon: "kolf" },
     { id: "zuren-basen", naam: "Zuren en basen",      icoon: "druppel" },
     { id: "koolstof",    naam: "Koolstofchemie",      icoon: "kolf" },
     { id: "elektrochemie", naam: "Elektrochemie", icoon: "bliksem" },
@@ -734,11 +735,29 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Reactiesnelheid",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",
-    tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren.",
+    tekst: "Ontdek hoe soort stof, verdelingsgraad, concentratie, temperatuur en een katalysator een reactie sneller maken. Met metingen in een grafiek en voedsel bewaren. Ook voor havo/vwo en hbo/wo: botsende deeltjes en activeringsenergie.",
     plaatje: "img/reactiesnelheidslab.jpg",
     bestand: "scheikunde/reactiesnelheid/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Chemisch evenwicht",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo.",
+    plaatje: "img/evenwicht.jpg",
+    bestand: "scheikunde/evenwicht/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Energie bij reacties",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo.",
+    plaatje: "img/energie.jpg",
+    bestand: "scheikunde/energie/"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
@@ -748,6 +767,24 @@ window.ONDERDELEN = [
     tekst: "Oefen met de branddriehoek, blussen en brandklassen, en volledige en onvolledige verbranding met de gasbrander. Met de CO-melder in de caravan en verbrandingsvergelijkingen.",
     plaatje: "img/verbrandingslab.jpg",
     bestand: "scheikunde/verbranding/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Ontleden en aantonen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontleed stoffen met warmte, licht of stroom en vergelijk ontleden met verbranden. Toon zuurstof, waterstof, koolstofdioxide en water aan en voorspel verbrandingsproducten.",
+    plaatje: "img/ontledenlab.jpg",
+    bestand: "scheikunde/ontleden/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "reacties",
+    titel: "Broeikaseffect",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.",
+    plaatje: "img/broeikaslab.jpg",
+    bestand: "scheikunde/broeikaseffect/"
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
@@ -784,6 +821,15 @@ window.ONDERDELEN = [
     tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "metalen",
+    titel: "Metalen",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Edel of onedel? Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met staal en recycling.",
+    plaatje: "img/metalenlab.jpg",
+    bestand: "scheikunde/metalen/"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",

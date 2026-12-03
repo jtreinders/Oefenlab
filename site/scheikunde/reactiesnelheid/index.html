@@ -27,6 +27,7 @@
 .duo>div{border:2px solid var(--ol-line,#d9e2d3);border-radius:10px;padding:10px;text-align:center;font-weight:700}
 .qgraf{max-width:420px}
 @media (max-width:880px){body.vraag-actief .gwrap{display:none}}
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
 #wvideo figure{margin:8px 0 0}
 #wvideo video{width:100%;height:auto;max-height:360px;object-fit:contain;background:#000;border-radius:8px}
 #wvideo figcaption{font-size:15px;color:var(--ol-soft);margin-top:6px}
@@ -38,6 +39,7 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Reactiesnelheid <small>sneller of langzamer?</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" aria-pressed="true">vmbo</button><a class="nivlink" href="vwo.html?niveau=havo">havo/vwo</a><a class="nivlink" href="vwo.html?niveau=hbo">hbo/wo</a></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
       <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>

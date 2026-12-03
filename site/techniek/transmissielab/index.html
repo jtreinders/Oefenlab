@@ -142,18 +142,19 @@ function bakSvg(){
     if(A.waarden)s+=tekst(x,yi-rin-6,komma(iv,1),{a:'middle',s:10,k:'#55647e'});});
   s+=`</g>`;
   // achteruit: drie wielen, het tussenwiel keert de draairichting om
-  {const x=362,ri=d*0.22,ro=d*0.5;
-   s+=`<g data-deel="achteruit"><rect x="${x-9}" y="${yi-ri}" width="18" height="${2*ri}" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-ro}" width="18" height="${2*ro}" rx="3" fill="#f3f4f6" stroke="${ink}" stroke-width="1.5"/></g>`+
-      `<g data-deel="tussenwiel"><rect x="${x+11}" y="${yi+ri-8}" width="14" height="${yu-ro-yi-ri+16}" rx="3" fill="#e5e7eb" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"/></g>`+tekst(x,366,'R',{a:'middle',s:13,b:true,k:'#55647e'});}
+  {const x=362,ri=d*0.22,ro=d*0.5,aan=o.g===K.ACHTERUIT,kl=aan?'#fdba74':'#e5e7eb';
+   s+=`<g data-deel="achteruit"><rect x="${x-9}" y="${yi-ri}" width="18" height="${2*ri}" rx="3" fill="${kl}" stroke="${ink}" stroke-width="1.5"/><rect x="${x-9}" y="${yu-ro}" width="18" height="${2*ro}" rx="3" fill="${aan?kl:'#f3f4f6'}" stroke="${ink}" stroke-width="1.5"/></g>`+
+      `<g data-deel="tussenwiel"><rect x="${x+11}" y="${yi+ri-8}" width="14" height="${yu-ro-yi-ri+16}" rx="3" fill="${kl}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 2"/></g>`+tekst(x,366,'R',{a:'middle',s:13,b:true,k:aan?VAK:'#55647e'});
+   if(A.waarden)s+=tekst(x,yi-ri-6,komma(K.BAK.achteruit,1),{a:'middle',s:10,k:'#55647e'});}
   // eindoverbrenging: klein tandwiel op de uitgaande as, groot tandwiel op de wielas
   {const x=404,re=8,rg=8*K.BAK.eind,yw=yu+re+rg+2;
    s+=`<g data-deel="eind"><rect x="${x-6}" y="${yu-re}" width="12" height="${2*re}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/><rect x="${x-6}" y="${yw-rg}" width="12" height="${2*rg}" rx="2" fill="#fdba74" stroke="${ink}" stroke-width="1.5"/></g>`;
    const wa=tijd*b.nWiel/60*Math.PI*2/6;
    s+=`<line x1="${x}" y1="${yw}" x2="438" y2="${yw}" stroke="${ink}" stroke-width="6"/><g data-deel="wiel"><circle cx="438" cy="${yw}" r="18" fill="#374151" stroke="${ink}" stroke-width="2"/><circle cx="438" cy="${yw}" r="8" fill="${METAAL}" stroke="${ink}"/><line x1="438" y1="${yw}" x2="${(438+14*Math.cos(wa)).toFixed(1)}" y2="${(yw+14*Math.sin(wa)).toFixed(1)}" stroke="#fff" stroke-width="3"/></g>`;
    if(A.waarden)s+=tekst(404,366,`× ${komma(K.BAK.eind,1)}`,{a:'middle',s:11,k:'#55647e'});}
-  const xm=122+(o.g-1)*48+14;s+=`<g data-deel="mof"><rect x="${xm}" y="${yu-14}" width="12" height="28" rx="2" fill="${VAK}" stroke="${ink}"/></g>`;
-  if(A.waarden){s+=tekst(10,26,`${o.g}e versnelling: i = ${komma(b.iv,1)}`,{s:14,b:true})+tekst(10,44,`motor ${o.n} omw/min · ${K.BAK.Mmotor} Nm`,{s:12})+
-    tekst(450,26,`${komma(b.v,0)} km/h`,{a:'end',s:18,b:true,k:VAK})+tekst(450,44,`trekkracht ${komma(b.F,0)} N`,{a:'end',s:12});}
+  const xm=o.g===K.ACHTERUIT?362+14:122+(o.g-1)*48+14;s+=`<g data-deel="mof"><rect x="${xm}" y="${yu-14}" width="12" height="28" rx="2" fill="${VAK}" stroke="${ink}"/></g>`;
+  if(A.waarden){s+=tekst(10,26,b.achteruit?`Achteruit: i = ${komma(b.iv,1)}`:`${o.g}e versnelling: i = ${komma(b.iv,1)}`,{s:14,b:true})+tekst(10,44,`motor ${o.n} omw/min · ${K.BAK.Mmotor} Nm`,{s:12})+
+    tekst(450,26,`${b.achteruit?'achteruit ':''}${komma(b.v,0)} km/h`,{a:'end',s:18,b:true,k:VAK})+tekst(450,44,`trekkracht ${komma(b.F,0)} N`,{a:'end',s:12});}
   return s;
 }
 /* ================= DIFFERENTIEEL ================= */
@@ -244,8 +245,8 @@ function statusBij(){
     el.innerHTML=r('Overbrengingsverhouding i = z₂ : z₁',`<b>${komma(p.i,2)}</b> (${p.soort})`)+r('Toerental uit n₂ = n₁ : i',`${komma(p.n2,0)} omw/min`)+r('Koppel uit M₂ = M₁ · i',`${komma(p.M2,1)} Nm`)+r('Vermogen in en uit',`${komma(p.P1,0)} W`)+r('Draairichting uit',p.richting===1?'zelfde als in':'tegengesteld');
     caption('Tandwielpaar',p.i>1?'Het gedreven wiel is groter: het draait langzamer, maar met meer koppel.':p.i<1?'Het gedreven wiel is kleiner: het draait sneller, maar met minder koppel.':'Even grote wielen: gelijk toerental en koppel.');}
   else if(A.inst==='bak'){const o=A.bak,b=K.bak(o.n,o.g);
-    el.innerHTML=r('Versnelling',`<b>${o.g}</b>: i = ${komma(b.iv,1)}`)+r('Totaal met eindoverbrenging',`i = ${komma(b.iv,1)} × ${komma(K.BAK.eind,1)} = ${komma(b.iTot,2)}`)+r('Toerental wiel',`${komma(b.nWiel,0)} omw/min`)+r('Snelheid',`<b>${komma(b.v,0)} km/h</b>`)+r('Koppel op de wielen',`${komma(b.Mwiel,0)} Nm`)+r('Trekkracht',`${komma(b.F,0)} N`);
-    caption('Versnellingsbak',o.g<=2?'Lage versnelling: veel trekkracht, lage snelheid.':o.g>=4?'Hoge versnelling: hoge snelheid, weinig trekkracht.':'Middelste versnelling.');}
+    el.innerHTML=r('Versnelling',`<b>${b.achteruit?'R':o.g}</b>: i = ${komma(b.iv,1)}${b.achteruit?' (tussenwiel: draairichting omgekeerd)':''}`)+r('Totaal met eindoverbrenging',`i = ${komma(b.iv,1)} × ${komma(K.BAK.eind,1)} = ${komma(b.iTot,2)}`)+r('Toerental wiel',`${komma(Math.abs(b.nWiel),0)} omw/min${b.achteruit?', andersom':''}`)+r('Snelheid',`<b>${komma(b.v,0)} km/h</b>`)+r('Koppel op de wielen',`${komma(b.Mwiel,0)} Nm`)+r('Trekkracht',`${komma(b.F,0)} N`);
+    caption('Versnellingsbak',b.achteruit?'Achteruit: het tussenwiel keert de draairichting om.':o.g<=2?'Lage versnelling: veel trekkracht, lage snelheid.':o.g>=4?'Hoge versnelling: hoge snelheid, weinig trekkracht.':'Middelste versnelling.');}
   else{const o=A.diff,d=K.diff(o.recht?Infinity:o.R);
     el.innerHTML=r('Kroonwiel',`${komma(d.nMid,0)} omw/min`)+r('Binnenwiel (links)',`${komma(d.nBinnen,0)} omw/min`)+r('Buitenwiel (rechts)',`${komma(d.nBuiten,0)} omw/min`)+r('Samen',`${komma(d.nBinnen+d.nBuiten,0)} = 2 × ${komma(d.nMid,0)}`);
     caption('Differentieel',o.recht?'Rechtdoor: beide wielen draaien even snel. De satellietwielen draaien niet om hun eigen as.':'In de bocht draait het buitenwiel sneller. De satellietwielen draaien om hun eigen as en vangen het verschil op.');}
@@ -256,7 +257,7 @@ function renderVrij(){
   const opties=K.INSTALLATIES.map(x=>[x.id,x.naam]);let inh='';
   if(A.inst==='paar'){const o=A.paar;inh=`${sl('vz1','Drijvend tandwiel z₁',K.PAAR.zMin,K.PAAR.zMax,1,o.z1,'tanden')}${sl('vz2','Gedreven tandwiel z₂',K.PAAR.zMin,K.PAAR.zMax,1,o.z2,'tanden')}${sl('vn1','Toerental in n₁',K.PAAR.nMin,K.PAAR.nMax,100,o.n1,'omw/min')}${sl('vM1','Koppel in M₁',K.PAAR.MMin,K.PAAR.MMax,5,o.M1,'Nm')}
     <div class="knoprij"><button type="button" class="btn sec" id="vtussen" aria-pressed="${o.tussen}">Tussenwiel</button></div>`;}
-  else if(A.inst==='bak'){const o=A.bak;inh=`<div class="knoprij" role="group" aria-label="Versnelling">${[1,2,3,4,5].map(g=>`<button type="button" class="btn sec" data-g="${g}" aria-pressed="${o.g===g}">${g}</button>`).join('')}</div>${sl('vn','Motortoerental',K.BAK.nMin,K.BAK.nMax,100,o.n,'omw/min')}`;}
+  else if(A.inst==='bak'){const o=A.bak;inh=`<div class="knoprij" role="group" aria-label="Versnelling">${[1,2,3,4,5,6].map(g=>`<button type="button" class="btn sec" data-g="${g}" aria-pressed="${o.g===g}"${g===6?' aria-label="Achteruit"':''}>${g===6?'R':g}</button>`).join('')}</div>${sl('vn','Motortoerental',K.BAK.nMin,K.BAK.nMax,100,o.n,'omw/min')}`;}
   else{const o=A.diff;inh=`<div class="knoprij"><button type="button" class="btn sec" id="vrecht" aria-pressed="${o.recht}">Rechtdoor</button></div>${sl('vR','Bochtstraal',K.DIFF.Rmin,K.DIFF.Rmax,1,o.R,'m')}`;}
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een onderdeel. Verander het aantal tanden, het toerental, de versnelling of de bocht. Kijk wat er gebeurt met het toerental en het koppel.</p></div></details></div>

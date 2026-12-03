@@ -149,7 +149,7 @@
   },
   {
     "id": "wat-is-er-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Bekijk wat er is veranderd",
     "omschrijving": "Op de homepage zie je de laatste wijzigingen. In het logboek kun je alle berichten bekijken en filteren op vak en soort wijziging.",
     "vak": null,
@@ -160,8 +160,8 @@
     "prs": [
       827
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "wat-is-er-nieuw/index.html",
       "wat-is-er-nieuw/logboek.js",
@@ -170,7 +170,7 @@
   },
   {
     "id": "toetslab-krachten-vwo3",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets kracht en beweging voor vwo 3",
     "omschrijving": "Oefen krachten, veren, evenwicht, F = m × a en veiligheid in het verkeer op vwo-niveau, met g = 9,8 N/kg. Bij Veren en krachtmeters kun je op niveau vwo 3 nu ook Zo leer je dit gebruiken.",
     "vak": "toetslab",
@@ -181,8 +181,8 @@
     "prs": [
       828
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/toetslab.html",
       "toetslab/banken/krachten-vwo3.vragen.js",
@@ -192,7 +192,7 @@
   },
   {
     "id": "krachten-samenstellen-vwo3",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Krachten samenstellen op vwo-niveau",
     "omschrijving": "Kies rechtsboven vwo 3. Je oefent dan ook met gewicht en gewichtloosheid, en je rekent wrijving en andere krachten terug als iets met constante snelheid beweegt.",
     "vak": "natuurkunde",
@@ -203,8 +203,8 @@
     "prs": [
       829
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "natuurkunde/krachten/krachten-samenstellen.html",
       "leren/labs.js"
@@ -212,7 +212,7 @@
   },
   {
     "id": "krachten-tekenen-vwo3",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Zwaartepunt en evenwicht voor vwo 3",
     "omschrijving": "Kies rechtsboven vwo 3. Je bepaalt dan het zwaartepunt, ook door een voorwerp op te hangen, en herkent stabiel, labiel en indifferent evenwicht.",
     "vak": "natuurkunde",
@@ -223,8 +223,8 @@
     "prs": [
       830
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "natuurkunde/krachten/krachten-tekenen.html",
       "leren/labs.js"
@@ -232,7 +232,7 @@
   },
   {
     "id": "kracht-en-beweging-vwo3",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Kracht en beweging op vwo-niveau",
     "omschrijving": "Kies rechtsboven vwo 3. Er zijn vier extra onderdelen: luchtwrijving uit een tabel, de vrije val, actie en reactie, en als verdieping de luchtwrijvingsformule.",
     "vak": "natuurkunde",
@@ -243,8 +243,8 @@
     "prs": [
       832
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "natuurkunde/kracht-en-beweging/index.html",
       "natuurkunde/kracht-en-beweging/app.js",
@@ -253,7 +253,7 @@
   },
   {
     "id": "verkeerslab-vwo3",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Remweg en veiligheid op vwo-niveau",
     "omschrijving": "Kies rechtsboven vwo 3. Je rekent dan met de botsingstijd (F = m · Δv / Δt), met de druk onder een helm en met remweg = v² / (2a).",
     "vak": "natuurkunde",
@@ -264,8 +264,8 @@
     "prs": [
       833
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "natuurkunde/verkeerslab.html",
       "natuurkunde/verkeerslab-app.js",
@@ -274,7 +274,7 @@
   },
   {
     "id": "oppervlakte-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Oppervlakte",
     "omschrijving": "Bij Oppervlakte kun je nu een oefentoets maken en met Zo leer je dit je leren plannen: van rechthoek en cirkel tot prisma, cilinder en bol.",
     "vak": "wiskunde",
@@ -285,8 +285,8 @@
     "prs": [
       834
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/oppervlakte.vragen.js",
       "leren/labs.js",
@@ -295,7 +295,7 @@
   },
   {
     "id": "weerlab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Weer en klimaat",
     "omschrijving": "Bij Weer en klimaat kun je nu een oefentoets maken over wolken, regenschaduw, de waterkringloop en klimaten, en met Zo leer je dit je leren plannen.",
     "vak": "aardrijkskunde",
@@ -306,8 +306,8 @@
     "prs": [
       835
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/weer-en-klimaat.vragen.js",
       "leren/labs.js",
@@ -317,7 +317,7 @@
   },
   {
     "id": "gravitatie-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Gravitatie",
     "omschrijving": "Bij Gravitatie (vwo) kun je nu een oefentoets maken over gravitatiekracht, valversnelling, cirkelbanen, satellieten en energie, en met Zo leer je dit je leren plannen.",
     "vak": "natuurkunde",
@@ -328,8 +328,8 @@
     "prs": [
       836
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/gravitatie.vragen.js",
       "leren/labs.js",
@@ -338,7 +338,7 @@
   },
   {
     "id": "buffers-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Buffers",
     "omschrijving": "Bij Buffers (6 vwo) kun je nu een oefentoets maken over pH, bufferwerking, rekenen na toevoegen en een buffer bereiden, en met Zo leer je dit je leren plannen.",
     "vak": "scheikunde",
@@ -349,8 +349,8 @@
     "prs": [
       837
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/buffers.vragen.js",
       "leren/labs.js",
@@ -359,7 +359,7 @@
   },
   {
     "id": "amfolyten-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Amfolyten",
     "omschrijving": "Bij Amfolyten (6 vwo) kun je nu een oefentoets maken over zuur- en basewerking, verdelingsdiagrammen en de pH van een amfolytoplossing, en met Zo leer je dit je leren plannen.",
     "vak": "scheikunde",
@@ -370,8 +370,8 @@
     "prs": [
       838
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/amfolyten.vragen.js",
       "leren/labs.js",
@@ -380,7 +380,7 @@
   },
   {
     "id": "elektrochemie-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Elektrochemie",
     "omschrijving": "Bij Elektrochemie (6 vwo) kun je nu een oefentoets maken over cellen, halfreacties, bronspanning, accu's en energie, en met Zo leer je dit je leren plannen.",
     "vak": "scheikunde",
@@ -391,8 +391,8 @@
     "prs": [
       839
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/elektrochemie.vragen.js",
       "leren/labs.js",
@@ -401,7 +401,7 @@
   },
   {
     "id": "enzymen-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-01",
     "titel": "Oefentoets en Zo leer je dit bij Enzymen",
     "omschrijving": "Bij Enzymen (6 vwo) kun je nu een oefentoets maken over het actieve centrum, activeringsenergie, temperatuur, pH en remmers, en met Zo leer je dit je leren plannen.",
     "vak": "scheikunde",
@@ -412,8 +412,8 @@
     "prs": [
       840
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op 1 december 2026 toont commit f0ebadfd4dbc; die bevat deze wijziging. Reconstructie achteraf.",
     "bewijsbestanden": [
       "toetslab/banken/enzymen.vragen.js",
       "leren/labs.js",
@@ -1139,7 +1139,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      911
+      911,
+      923
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -1159,7 +1160,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      912
+      912,
+      925
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -1178,7 +1180,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      915
+      915,
+      924
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -1210,14 +1213,15 @@
     "id": "overbrengingen-eind",
     "publicatiedatum": null,
     "titel": "Overbrengingen: van motor tot wiel",
-    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel.",
+    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel. Ook achteruit kun je nu kiezen.",
     "vak": "techniek",
     "lab": "techniek/transmissielab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      918
+      918,
+      926
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -1365,6 +1369,1153 @@
       "wiskunde/parabolenlab.html",
       "wiskunde/groeilab.html",
       "wiskunde/ongelijkhedenlab.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-nask-startlab",
+    "publicatiedatum": "2026-10-20",
+    "titel": "Nieuw: Starten met NaSk",
+    "omschrijving": "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      9
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 39477752643 (publiceer.yml) (commit b97b671c1e4d). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-presentatielab",
+    "publicatiedatum": "2026-10-20",
+    "titel": "Nieuw: Presentaties",
+    "omschrijving": "Alle leerdoelen van een onderwerp dia voor dia, voor het digibord of om thuis te herhalen. Op sommige dia's werkt een lab echt mee.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      43
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 39498822938 (publiceer.yml) (commit 23ab7a754019). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "presentatielab/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-rekenlab",
+    "publicatiedatum": "2026-10-20",
+    "titel": "Nieuw: Rekenen",
+    "omschrijving": "Oefen getallen, breuken, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      45
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 39498822938 (publiceer.yml) (commit 23ab7a754019). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-biologie-bloedsomloop-bloedsomlooplab",
+    "publicatiedatum": "2026-10-21",
+    "titel": "Nieuw: Hart en bloedsomloop",
+    "omschrijving": "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
+    "vak": "biologie",
+    "lab": "biologie/bloedsomloop/bloedsomlooplab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      56
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 39633457470 (publiceer.yml) (commit 88f3d64ef0b7). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "biologie/bloedsomloop/bloedsomlooplab.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-waterlab",
+    "publicatiedatum": "2026-10-23",
+    "titel": "Nieuw: Water",
+    "omschrijving": "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      98
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40016255230 (publiceer.yml) (commit fb95eb5e43a4). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-kwadratische-vergelijkingen",
+    "publicatiedatum": "2026-10-24",
+    "titel": "Nieuw: Kwadratische vergelijkingen",
+    "omschrijving": "Los kwadratische vergelijkingen op met ontbinden, kwadraat afsplitsen en de abc-formule. Kies zelf de handigste methode en bekijk de nulpunten in de grafiek.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/kwadratische-vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      144
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40106075209 (publiceer.yml) (commit 37d25c88c271). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/kwadratische-vergelijkingen/index.html"
+    ]
+  },
+  {
+    "id": "hist-rekenen-start",
+    "publicatiedatum": "2026-10-26",
+    "titel": "Nieuw: Rekenhuis",
+    "omschrijving": "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
+    "vak": "rekenen",
+    "lab": "rekenen/start/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      223
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40390663741 (publiceer.yml) (commit 1ed812151fa3). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "rekenen/start/index.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-krachten-veren-krachtmeters",
+    "publicatiedatum": "2026-10-27",
+    "titel": "Nieuw: Veren en krachtmeters",
+    "omschrijving": "Hang gewichtjes aan een veer, lees krachtmeters af en maak een grafiek. Extra: elastisch of plastisch, en zwaartekracht op de maan. Vwo 3: rekenen met de veerconstante.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/veren-krachtmeters.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      271
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40586692303 (publiceer-automatisch.yml) (commit a13de1f468e2). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/krachten/veren-krachtmeters.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-schaal-universum",
+    "publicatiedatum": "2026-11-07",
+    "titel": "Nieuw: Schaal van het universum",
+    "omschrijving": "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      378
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 42376059606 (publiceer.yml) (commit 0fc14127aea0). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/schaal-universum/index.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-heelallab",
+    "publicatiedatum": "2026-11-10",
+    "titel": "Nieuw: Zon, maan en sterren",
+    "omschrijving": "Zon, aarde en maan in 3D met verduisteringen, de sterrenhemel en het zonnestelsel, sterrenbeelden in 3D en de Melkweg. Reken ook met de AE.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/heelallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      430
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 42886390507 (publiceer.yml) (commit 35744fb1bbc4). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/heelallab/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-procentenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Procenten",
+    "omschrijving": "Reken met procentuele veranderingen en vermenigvuldigingsfactoren. Reken terug naar de oude waarde, schat waarden in een tabel en doorzie misleidende diagrammen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/procentenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      463
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/procentenlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-koolstof",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Aardolie en kunststoffen",
+    "omschrijving": "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/koolstof/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      503
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/koolstof/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-zouten",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Zouten",
+    "omschrijving": "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zouten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      501
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/zouten/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-zuren-basen",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Zuren en basen",
+    "omschrijving": "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      499
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/zuren-basen/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-statistieklab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Statistiek",
+    "omschrijving": "Lees diagrammen af en teken ze zelf: staafdiagram, histogram, lijndiagram en cirkeldiagram. Bereken het gemiddelde, de mediaan en de modus.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/statistieklab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      566
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/statistieklab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-kanslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Kans",
+    "omschrijving": "Experimenteer met kop of munt, dobbelstenen en een Galtonbord. Vergelijk gemeten frequenties met theoretische kansen. Oefen ook tellen met rooster, boomdiagram en telregels. Voor vmbo-TL klas 2–4 en havo/vwo onderbouw.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/kanslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      594
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/kanslab/index.html"
+    ]
+  },
+  {
+    "id": "hist-aardrijkskunde-wereldcijferslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Wereld in cijfers",
+    "omschrijving": "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldcijferslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      613
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldcijferslab/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-chemisch-rekenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Chemisch rekenen",
+    "omschrijving": "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/chemisch-rekenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      618
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/chemisch-rekenlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-schoonmaak",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Zeep en schoonmaken",
+    "omschrijving": "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      634
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html"
+    ]
+  },
+  {
+    "id": "hist-biologie-ademhaling-ademhalingslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Ademhaling",
+    "omschrijving": "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhalingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      688
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhalingslab.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-magnetismelab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Magnetisme",
+    "omschrijving": "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetismelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      682
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-eenhedenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Afronden en omrekenen",
+    "omschrijving": "Rond af, werk met grote getallen en de wetenschappelijke notatie, en reken eenheden om met de trap. Ook tijd, snelheid en vuistregels.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/eenhedenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      730
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/eenhedenlab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-goniometrielab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Sinus, cosinus, tangens",
+    "omschrijving": "Benoem de zijden bij een hoek, reken met hellingen en bereken zijden en hoeken met tangens, sinus en cosinus.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/goniometrielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      730
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/goniometrielab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-groeilab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Groei",
+    "omschrijving": "Werk met groeifactoren en procenten, stel formules voor exponentiële groei op en herken lineaire en exponentiële groei in een tabel.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/groeilab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      733
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/groeilab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-herleidlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Herleiden",
+    "omschrijving": "Werk haakjes weg, gebruik de merkwaardige producten, vereenvoudig breuken met letters en wortels en los gebroken vergelijkingen en wortelvergelijkingen op.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/herleidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      732
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/herleidlab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-lijnenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Lijnen en stelsels",
+    "omschrijving": "Werk met lineaire functies: stel de formule van een lijn op, bereken snijpunten, zet px + qy = r om en los stelsels van twee vergelijkingen op.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/lijnenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      733
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/lijnenlab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-ongelijkhedenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Ongelijkheden",
+    "omschrijving": "Los lineaire en kwadratische ongelijkheden op, gebruik de intervalnotatie en lees oplossingen af bij grafieken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/ongelijkhedenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      733
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/ongelijkhedenlab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-parabolenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Parabolen",
+    "omschrijving": "Werk met kwadratische functies: bereken functiewaarden en de top, lees nulpunten af en schets de grafiek. Stel zelf formules van parabolen op.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/parabolenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      727
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/parabolenlab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-pythagoraslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Stelling van Pythagoras",
+    "omschrijving": "Herken de schuine zijde en bereken zijden met de stelling van Pythagoras. Controleer of een driehoek rechthoekig is en reken in het assenstelsel en in de ruimte.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/pythagoraslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      730
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/pythagoraslab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-verbandenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Periodieke functies en machten",
+    "omschrijving": "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/verbandenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      733
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/verbandenlab.html"
+    ]
+  },
+  {
+    "id": "hist-proefjes",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Proefjes",
+    "omschrijving": "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      722
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "proefjes/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-gelijkvormigheidslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Gelijkvormigheid",
+    "omschrijving": "Reken met de vergrotingsfactor en de verhoudingstabel, herken F- en Z-hoeken en bereken zijden in zandloper- en snavelfiguren.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/gelijkvormigheidslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      737
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/gelijkvormigheidslab.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-ruimtelab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Ruimtefiguren",
+    "omschrijving": "Herken ruimtefiguren, controleer uitslagen van een kubus en kies het juiste aanzicht. Werk met perspectief, diagonaalvlakken, coördinaten in de ruimte en hoogtelijnen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/ruimtelab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      774
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/ruimtelab.html"
+    ]
+  },
+  {
+    "id": "hist-grammatica-duits",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: grammatica Duits",
+    "omschrijving": "Oefen 17 grammaticaonderwerpen Duits, elk met uitleg en oefeningen met steeds minder hulp.",
+    "vak": "duits",
+    "lab": null,
+    "onderdeel": "Grammatica Duits",
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      454
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629. Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "duits/grammatica/bezittelijk.html",
+      "duits/grammatica/dativ.html",
+      "duits/grammatica/keuzevoorzetsels.html"
+    ]
+  },
+  {
+    "id": "hist-grammatica-engels",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: grammatica Engels",
+    "omschrijving": "Oefen 18 grammaticaonderwerpen Engels, elk met uitleg en oefeningen met steeds minder hulp.",
+    "vak": "engels",
+    "lab": null,
+    "onderdeel": "Grammatica Engels",
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      454
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629. Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "engels/grammatica/a-an.html",
+      "engels/grammatica/can-must-should.html",
+      "engels/grammatica/have-got.html"
+    ]
+  },
+  {
+    "id": "hist-grammatica-frans",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: grammatica Frans",
+    "omschrijving": "Oefen 16 grammaticaonderwerpen Frans, elk met uitleg en oefeningen met steeds minder hulp.",
+    "vak": "frans",
+    "lab": null,
+    "onderdeel": "Grammatica Frans",
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      454
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629. Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "frans/grammatica/a-de-lidwoord.html",
+      "frans/grammatica/aller-faire.html",
+      "frans/grammatica/avoir.html"
+    ]
+  },
+  {
+    "id": "hist-aardrijkskunde-weerlab",
+    "publicatiedatum": "2026-10-24",
+    "titel": "Nieuw: Weer en klimaat",
+    "omschrijving": "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      135
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40106075209 (publiceer.yml) (commit 37d25c88c271). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-amfolyten",
+    "publicatiedatum": "2026-10-25",
+    "titel": "Nieuw: Amfolyten",
+    "omschrijving": "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      202
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40234340511 (publiceer.yml) (commit c02a4fd0e54c). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-buffers",
+    "publicatiedatum": "2026-10-25",
+    "titel": "Nieuw: Buffers",
+    "omschrijving": "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/buffers/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      199
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40234340511 (publiceer.yml) (commit c02a4fd0e54c). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/buffers/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-elektrochemielab",
+    "publicatiedatum": "2026-10-25",
+    "titel": "Nieuw: Elektrochemie",
+    "omschrijving": "Bouw cellen, accu's en brandstofcellen en kijk hoe elektronen en ionen bewegen. Oefen met halfreacties, bronspanning, energiedichtheid en examenopgaven.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/elektrochemielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      210
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40234340511 (publiceer.yml) (commit c02a4fd0e54c). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/elektrochemielab/index.html"
+    ]
+  },
+  {
+    "id": "hist-scheikunde-enzymen",
+    "publicatiedatum": "2026-10-26",
+    "titel": "Nieuw: Enzymen",
+    "omschrijving": "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/enzymen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      207
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 40390663741 (publiceer.yml) (commit 1ed812151fa3). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "scheikunde/enzymen/index.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-gravitatielab",
+    "publicatiedatum": "2026-11-06",
+    "titel": "Nieuw: Gravitatie",
+    "omschrijving": "Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/gravitatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      312
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 42236318189 (publiceer.yml) (commit 3b9049f7ecba). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/gravitatielab/index.html"
+    ]
+  },
+  {
+    "id": "hist-nederlands-grammaticalab",
+    "publicatiedatum": "2026-11-10",
+    "titel": "Nieuw: Grammatica: alles",
+    "omschrijving": "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      425
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, publicatierun 42886390507 (publiceer.yml) (commit 35744fb1bbc4). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/index.html"
+    ]
+  },
+  {
+    "id": "hist-wiskunde-oppervlaktelab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Oppervlakte",
+    "omschrijving": "Bereken de oppervlakte van vlakke figuren, van rechthoek en driehoek tot trapezium, ruit, vlieger en cirkel. Reken ook aan prisma, piramide, cilinder, kegel en bol.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/oppervlaktelab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      485
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "wiskunde/oppervlaktelab.html"
+    ]
+  },
+  {
+    "id": "hist-hoger-onderwijs-stereolab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Stereochemie",
+    "omschrijving": "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/stereolab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      569
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "hoger-onderwijs/stereolab/index.html"
+    ]
+  },
+  {
+    "id": "hist-aardrijkskunde-bevolkingslab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Bevolking",
+    "omschrijving": "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/bevolkingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      611
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "aardrijkskunde/bevolkingslab/index.html"
+    ]
+  },
+  {
+    "id": "hist-hoger-onderwijs-orbitallab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Orbitalen",
+    "omschrijving": "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/orbitallab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      600
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "hoger-onderwijs/orbitallab/index.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-geluidlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Geluid",
+    "omschrijving": "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      602
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html"
+    ]
+  },
+  {
+    "id": "hist-natuurkunde-quantummechanicalab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Quantummechanica",
+    "omschrijving": "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/quantummechanicalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      608
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab.html"
+    ]
+  },
+  {
+    "id": "hist-techniek-motorenlab",
+    "publicatiedatum": "2026-11-25",
+    "titel": "Nieuw: Verbrandingsmotoren",
+    "omschrijving": "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    "vak": "techniek",
+    "lab": "techniek/motorenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      679
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Reconstructie achteraf: eerste geslaagde publicatie na toevoeging, downloadpakket run 45705237629 (commit a91d7055d734). Live datum niet meer na te meten.",
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html"
+    ]
+  },
+  {
+    "id": "wat-is-nieuw-knop",
+    "publicatiedatum": null,
+    "titel": "Wat is nieuw staat nu bovenaan",
+    "omschrijving": "Op de startpagina vind je Wat is nieuw nu als knop in de bovenbalk. Op de telefoon staat het in het menu.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Wat is er nieuw?",
+    "url": "wat-is-er-nieuw/index.html",
+    "type": "verbeterd",
+    "prs": [
+      922
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.css"
+    ]
+  },
+  {
+    "id": "rekenlab-basisrekenen-uitleg",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij tien basisrekendoelen",
+    "omschrijving": "Van plaatswaarde tot schatten: bekijk in het tabblad Uitleg een voorbeeld met rekenstappen. Bij elk doel lees je waar je op moet letten en hoe je verder kunt oefenen.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.008&tab=uitleg",
+    "type": "verbeterd",
+    "prs": [
+      928
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/browser/uitleg/getallen.js"
+    ]
+  },
+  {
+    "id": "chemisch-evenwicht-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Chemisch evenwicht",
+    "omschrijving": "Kijk hoe deeltjes heen en terug reageren tot er een evenwicht is, in een concentratie- en een reactiesnelheid-tijddiagram. Verander de concentratie, het volume of de temperatuur en zie welke kant het evenwicht op schuift. Oefen met de evenwichtsvoorwaarde, K en Q, de omzettingstabel, Ks en Kv. Met Zo leer je dit en een oefentoets.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/evenwicht/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      929
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/index.html",
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/evenwicht/model.js",
+      "toetslab/banken/evenwicht.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "metalenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Metalen",
+    "omschrijving": "Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met een oefentoets en Zo leer je dit.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      940
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/index.html",
+      "scheikunde/metalen/kern.js"
+    ]
+  },
+  {
+    "id": "ontledenlab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Ontleden en aantonen",
+    "omschrijving": "Ontleed stoffen met warmte, licht of stroom, vergelijk ontleden met verbranden en toon zuurstof, waterstof, koolstofdioxide en water aan.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      941
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
+  },
+  {
+    "id": "broeikaslab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Broeikaseffect",
+    "omschrijving": "Zie hoe broeikasgassen warmte vasthouden, wat de gevolgen zijn en welke maatregelen helpen. Reken uit hoeveel CO₂ er ontstaat bij het verbranden van benzine.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      942
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js"
+    ]
+  },
+  {
+    "id": "energie-bij-reacties-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Energie bij reacties",
+    "omschrijving": "Kijk in een energiediagram hoe een reactie over de activeringsenergie heen gaat en of er energie vrijkomt. Reken de reactiewarmte uit met vormingswarmten (wet van Hess), en oefen met specifieke CO₂-emissie, de calorimeter en rendement. Met Zo leer je dit en een oefentoets.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/energie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      938
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/energie/index.html",
+      "scheikunde/energie/app.js",
+      "scheikunde/energie/model.js",
+      "toetslab/banken/energie-bij-reacties.vragen.js"
+    ]
+  },
+  {
+    "id": "reactiesnelheid-vwo",
+    "publicatiedatum": null,
+    "titel": "Reactiesnelheid voor havo/vwo en hbo/wo",
+    "omschrijving": "Zie waterstof en jood botsen in een vat. Alleen botsingen met genoeg energie geven een reactie. Verander de concentratie, de temperatuur of zet een katalysator in, en bekijk de energieverdeling. Oefen met de gemiddelde reactiesnelheid en, voor hbo/wo, met orde, halfwaardetijd en Arrhenius.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Reactiesnelheid (havo/vwo)",
+    "url": "scheikunde/reactiesnelheid/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      943
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiesnelheid/vwo.html",
+      "scheikunde/reactiesnelheid/vwo-app.js",
+      "scheikunde/reactiesnelheid/vwo-model.js",
+      "toetslab/banken/reactiesnelheid-vwo.vragen.js"
+    ]
+  },
+  {
+    "id": "toetslab-vijf-nieuwe-labs",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij vijf labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Spectrum van waterstof, Bruggen en constructies, Elektromotoren, Stoom en warmte en Voortplanting. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      951
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/spectrum.vragen.js",
+      "toetslab/banken/constructies.vragen.js",
+      "toetslab/banken/elektromotoren.vragen.js",
+      "toetslab/banken/stoom-en-warmte.vragen.js",
+      "toetslab/banken/voortplanting.vragen.js",
+      "leren/labs.js"
     ]
   }
 ]

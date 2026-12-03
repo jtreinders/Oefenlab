@@ -47,10 +47,18 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
   { id: 'reactiesnelheidslab', titel: 'Reactiesnelheid', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
+  { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',
+    banken: [{ bank: 'reactiesnelheid-vwo', ld: ['snelheid', 'botsing', 'factoren', 'verdeling'] }] },
   { id: 'verbrandingslab', titel: 'Verbranden en blussen', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['voorw', 'versch', 'brandstof', 'blussen', 'onvol', 'milieu'] }] },
   { id: 'zoutenlab', titel: 'Zouten', vak: 'scheikunde', bestand: '../scheikunde/zouten/index.html', oefen: 'tab',
     banken: [{ bank: 'zouten', ld: ['eig', 'tabel', 'regel', 'oplverg', 'samen', 'neerverg', 'tribune', 'maken', 'afscheiden', 'blok', 'zwaar', 'verwijder', 'grondwater', 'opperwater', 'ontharden', 'mac', 'herkennen', 'vlam'] }] },
+  { id: 'metalenlab', titel: 'Metalen', vak: 'scheikunde', bestand: '../scheikunde/metalen/index.html', oefen: 'tab',
+    banken: [{ bank: 'metalen', ld: ['eig', 'edel', 'legering', 'zwaar', 'corrosie', 'corrverg', 'beschermen', 'blik', 'erts', 'blokschema', 'elektrolyse', 'hoogoven', 'staal', 'grondstof', 'recycling'] }] },
+  { id: 'ontledenlab', titel: 'Ontleden en aantonen', vak: 'scheikunde', bestand: '../scheikunde/ontleden/index.html', oefen: 'tab',
+    banken: [{ bank: 'ontleden', ld: ['reactie', 'verschijnsel', 'ontlverbr', 'organisch', 'lyse', 'ontleedbaar', 'dynamiet', 'waterstof', 'aluminium', 'producten', 'aantonengas', 'reagens'] }] },
+  { id: 'broeikaslab', titel: 'Broeikaseffect', vak: 'scheikunde', bestand: '../scheikunde/broeikaseffect/index.html', oefen: 'tab',
+    banken: [{ bank: 'broeikaseffect', ld: ['gassen', 'werking', 'gevolgen', 'maatregelen', 'uitstoot'] }] },
   { id: 'koolstoflab', titel: 'Aardolie en kunststoffen', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
@@ -72,12 +80,21 @@ window.LEREN_LABS = [
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
+  { id: 'voortplantingslab', titel: 'Voortplanting', vak: 'biologie', bestand: '../biologie/voortplanting/voortplantingslab.html', oefen: 'hash',
+    banken: [{ bank: 'voortplanting', ld: ['puberteit', 'organen', 'bevruchting', 'cyclus', 'zwangerschap', 'geboorte', 'voorbehoed', 'soa'] }] },
+
   { id: 'spijsverteringslab', titel: 'Spijsvertering', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
   { id: 'magnetismelab', titel: 'Magnetisme', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
     banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
+
+  { id: 'spectrumlab', titel: 'Spectrum van waterstof', vak: 'natuurkunde', bestand: '../natuurkunde/spectrumlab/', oefen: 'hash',
+    banken: [{ bank: 'spectrum', ld: ['niveaus', 'foton', 'golflengte', 'gebied', 'reeksen', 'absorptie', 'eenheden'] }] },
+
+  { id: 'constructielab', titel: 'Bruggen en constructies', vak: 'natuurkunde', bestand: '../natuurkunde/constructielab/', oefen: 'hash',
+    banken: [{ bank: 'constructies', ld: ['trekdruk', 'balk', 'driehoek', 'belasting', 'materialen', 'gewapend', 'ontwerpen'] }] },
 
   { id: 'heelallab', titel: 'Zon, maan en sterren', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
@@ -142,6 +159,12 @@ window.LEREN_LABS = [
   /* ---------- techniek ---------- */
   { id: 'motorenlab', titel: 'Verbrandingsmotoren', vak: 'techniek', bestand: '../techniek/motorenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'motoren', ld: ['beweging', 'onderdelen', 'slagen', 'kleppen', 'diesel', 'tweetakt', 'rekenen', 'storingen'] }] },
+
+  { id: 'elektromotorlab', titel: 'Elektromotoren', vak: 'techniek', bestand: '../techniek/elektromotorlab/', oefen: 'hash',
+    banken: [{ bank: 'elektromotoren', ld: ['regel', 'draai', 'commutator', 'vermogen', 'belasting', 'borstelloos', 'draaistroom', 'storingen'] }] },
+
+  { id: 'stoomlab', titel: 'Stoom en warmte', vak: 'techniek', bestand: '../techniek/stoomlab/', oefen: 'hash',
+    banken: [{ bank: 'stoom-en-warmte', ld: ['warmtemotor', 'stoom', 'stoommachine', 'vulling', 'arbeid', 'stirling', 'rendement', 'centrale'] }] },
 
   /* ---------- hoger onderwijs ---------- */
   { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
@@ -219,6 +242,10 @@ window.LEREN_LABS = [
   { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 
+  { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
+    banken: [{ bank: 'evenwicht', ld: ['begrip', 'voorwaarde', 'kq', 'tabel', 'ksv', 'beschouwing'] }] },
+  { id: 'energie', titel: 'Energie bij reacties', vak: 'scheikunde', bestand: '../scheikunde/energie/index.html', oefen: 'hash',
+    banken: [{ bank: 'energie-bij-reacties', ld: ['exoendo', 'diagram', 'reactiewarmte', 'co2', 'calorimeter', 'rendement'] }] },
   { id: 'buffers', titel: 'Buffers', vak: 'scheikunde', bestand: '../scheikunde/buffers/index.html',
     banken: [{ bank: 'buffers', ld: ['ph', 'werking', 'phbuffer', 'toevoegen', 'bereiden', 'verdunnen', 'context'] }] },
 
