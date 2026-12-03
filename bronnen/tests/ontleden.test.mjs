@@ -20,3 +20,10 @@ test('aantonen en verbrandingsproducten',()=>{
   assert.equal(K.atoomsoorten('Co'),1);assert.equal(K.atoomsoorten('CO'),2);assert.equal(K.atoomsoorten('O₂'),1);
   for(const [f] of K.ELEMENTEN)assert.equal(K.atoomsoorten(f),1,f);for(const [f] of K.VERBINDINGEN)assert.ok(K.atoomsoorten(f)>1,f);
 });
+test('alle reacties in het lab kloppen en kunnen als deeltjes worden afgespeeld',async()=>{
+  const A=await import('../../site/gedeeld/reactie-animatie.js');
+  for(const r of K.REACTIES){assert.ok(A.klopt(r.vgl),r.id);A.maakScene(r.vgl);}
+  for(const s of K.STOFFEN)for(const e of K.ENERGIE){const r=K.reactieVanProef(s.id,e.id);if(r)assert.ok(K.reactie(r),r);else assert.equal(K.probeer(s.id,e.id).soort,'niets');}
+  for(const b of K.BRANDSTOFFEN)assert.ok(K.reactie('brand-'+b.id),b.id);
+  for(const L of K.LEVELS)for(let i=0;i<200;i++){const q=K.maakVraag(L.id);if(q.reactie)assert.ok(K.reactie(q.reactie),q.reactie);}
+});
