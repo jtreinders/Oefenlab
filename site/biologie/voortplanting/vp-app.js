@@ -401,7 +401,7 @@ function vSoa() {
 /* ================= OEFENEN ================= */
 var oKeuze = lees('o_keuze', 'alles'), oExtra = lees('o_extra', false), ronde = null;
 function tekenOefenChips() {
-  var OND = [{id: 'alles', kort: 'Alles door elkaar'}].concat(U.map(function (o) { return {id: o.id, kort: o.kort}; }));
+  var OND = [{id: 'alles', kort: 'Alles door elkaar'}].concat(U.filter(function (o) { return !o.geenScore; }).map(function (o) { return {id: o.id, kort: o.kort}; }));
   if (!OND.some(function (o) { return o.id === oKeuze; })) oKeuze = 'alles';
   $('#o-kies').innerHTML = OND.map(function (o) { return '<button aria-pressed="' + (o.id === oKeuze) + '" data-o="' + o.id + '">' + esc(o.kort) + '</button>'; }).join('');
   $$('#o-kies button').forEach(function (b) { b.addEventListener('click', function () { oKeuze = b.dataset.o; bewaar('o_keuze', oKeuze); tekenOefenChips(); nieuweRonde(); }); });

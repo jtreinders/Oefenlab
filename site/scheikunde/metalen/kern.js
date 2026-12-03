@@ -269,6 +269,30 @@ function l7(){
       keuze('Waarom is een chipszak met een laagje aluminium lastig te recyclen?','Plastic en aluminium zijn niet van elkaar te scheiden.',['Plastic en aluminium zijn niet van elkaar te scheiden.','Aluminium kun je niet smelten.','Er zit te veel zout op.'],{hint:'De zak wordt in zijn geheel verbrand.'})]};
 }
 
+/* ---------- reacties die je met deeltjes kunt bekijken (gedeeld/reactie-animatie.js) ---------- */
+export const REACTIES=[
+  ...METALEN.filter(m=>m.oxide).map(m=>({id:'ox-'+m.id,naam:`${m.naam} + zuurstof → ${m.oxideNaam.replace(' (roest)','')}`,vgl:oxidatieVgl(m,{fasen:true}),groep:'Corrosie'})),
+  {id:'cr',naam:'chroom + zuurstof → chroomoxide (rvs)',vgl:'4 Cr(s) + 3 O₂(g) → 2 Cr₂O₃(s)',groep:'Corrosie'},
+  {id:'na-water',naam:'natrium + water → natronloog + waterstof',vgl:'2 Na(s) + 2 H₂O(l) → 2 NaOH(aq) + H₂(g)',groep:'Zeer onedel'},
+  {id:'k-water',naam:'kalium + water → kaliloog + waterstof',vgl:'2 K(s) + 2 H₂O(l) → 2 KOH(aq) + H₂(g)',groep:'Zeer onedel'},
+  {id:'hoog-co',naam:'hoogoven: koolstof + zuurstof → koolstofmonoxide',vgl:VGL.co,groep:'IJzer en staal'},
+  {id:'hoog-fe',naam:'hoogoven: ijzeroxide + koolstofmonoxide → ijzer',vgl:VGL.hoogoven,groep:'IJzer en staal'},
+  {id:'staal',naam:'staal maken: koolstof uit ruwijzer verbrandt',vgl:'C(s) + O₂(g) → CO₂(g)',groep:'IJzer en staal'},
+  {id:'elektrolyse',naam:'elektrolyse van aluminiumoxide',vgl:VGL.elektrolyse,groep:'Aluminium'},
+  {id:'elektrode',naam:'koolstofelektrode + zuurstof → koolstofdioxide',vgl:VGL.elektrode,groep:'Aluminium'},
+];
+export const reactie=id=>REACTIES.find(r=>r.id===id);
+/* welke reactie hoort bij een vraag (of geen) */
+function reactieBij(q){const b=q.beeld||{};
+  if(q.tag==='vergelijking')return 'ox-'+b.metaal;
+  if(['roesten','corrosie'].includes(q.tag))return 'ox-fe';
+  if(q.tag==='aluminium')return 'ox-al';
+  if(q.tag==='rvs')return 'cr';
+  if(q.tag==='zeer onedel')return b.metaal+'-water';
+  if(q.tag==='hoogoven')return b.stap===1?'hoog-co':'hoog-fe';
+  if(q.tag==='elektrolyse'||q.tag==='blokschema')return 'elektrolyse';
+  if(q.tag==='staal')return 'staal';
+  return null;}
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6,7:l7};
-export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;return q;}
+export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}
