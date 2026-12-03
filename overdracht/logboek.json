@@ -2390,5 +2390,26 @@
       "wiskunde/construeren/app.js",
       "wiskunde/construeren/model.js"
     ]
+  },
+  {
+    "id": "letterslab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rekenen met letters",
+    "omschrijving": "Oefen stap voor stap met gelijksoortige termen, termen vermenigvuldigen, haakjes wegwerken, machten, breuken met letters en de wetenschappelijke notatie. Je typt de formule zelf en krijgt gerichte feedback.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/letterslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      962
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/letterslab.html",
+      "toetslab/banken/rekenen-met-letters.vragen.js",
+      "img/letterslab.jpg"
+    ]
   }
 ]
