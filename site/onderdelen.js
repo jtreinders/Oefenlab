@@ -307,6 +307,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/vlakke-figuren/index.html"
   },
   {
+    vak: "wiskunde", onderwerp: "figuren",
+    titel: "Meetkundig construeren",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Construeer zelf met passer, liniaal en geodriehoek: afstand van een punt tot een lijn, middelloodlijn, bissectrice, omgeschreven en ingeschreven cirkel, zwaartelijn en hoogtelijn.",
+    plaatje: "img/construeren.jpg",
+    bestand: "wiskunde/construeren/"
+  },
+  {
     vak: "wiskunde", onderwerp: "oppervlakte",
     titel: "Oppervlakte",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "beta",

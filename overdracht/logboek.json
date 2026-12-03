@@ -2536,5 +2536,24 @@
     "bewijsbestanden": [
       "wiskunde/rekenlab/browser/app.js"
     ]
+  },
+  {
+    "id": "construeren-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Meetkundig construeren",
+    "omschrijving": "Construeer zelf met passer, liniaal en geodriehoek. Na elke stap krijg je feedback. Met de afstand van een punt tot een lijn, middelloodlijn, bissectrice, omgeschreven en ingeschreven cirkel, zwaartelijn en hoogtelijn.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/construeren/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/construeren/index.html",
+      "wiskunde/construeren/app.js",
+      "wiskunde/construeren/model.js"
+    ]
   }
 ]
