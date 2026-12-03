@@ -36,3 +36,8 @@ test('de tekeningen hebben alle lagen die het lab gebruikt',async()=>{
   const l=ids(SVG.legeringen);for(const L of K.LEGERINGEN)assert.ok(l.has(L.id),L.id);
   for(const t of Object.values(SVG))assert.doesNotMatch(t,/<(image|script|text|foreignObject)|linearGradient|radialGradient|<filter/);
 });
+test('alle reacties in het lab kloppen en kunnen als deeltjes worden afgespeeld',async()=>{
+  const A=await import('../../site/gedeeld/reactie-animatie.js');
+  for(const r of K.REACTIES){assert.ok(A.klopt(r.vgl),r.id);A.maakScene(r.vgl);}
+  for(const L of K.LEVELS)for(let i=0;i<200;i++){const q=K.maakVraag(L.id);if(q.reactie)assert.ok(K.reactie(q.reactie),q.reactie);}
+});
