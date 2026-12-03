@@ -1,0 +1,7 @@
+{
+  "datum": "2026-12-03",
+  "bestanden": [],
+  "status": "niet_opgeslagen",
+  "reden": "Facet beperkt verveelvoudiging en openbaarmaking. Schriftelijke toestemming voor onderzoeksopnames en opname in Git is niet vastgesteld.",
+  "bewijs": ["../catalogus/proef.json", "../analyse/technische-architectuur.md", "../analyse/hulpmiddelen.md", "../analyse/vraagtypen.md"]
+}

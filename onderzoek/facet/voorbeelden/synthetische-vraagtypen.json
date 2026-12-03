@@ -1,0 +1,176 @@
+[
+  {
+    "id": "syn-keuze",
+    "versie": "1",
+    "bron": {
+      "soort": "synthetisch",
+      "toestemming": "toegestaan",
+      "vermelding": "Voor dit onderzoek verzonnen."
+    },
+    "inhoud": {
+      "formaat": "tekst",
+      "waarde": "Welk getal ligt tussen 6 en 8?"
+    },
+    "interacties": [
+      {
+        "id": "keuze",
+        "type": "keuze-een",
+        "configuratie": {
+          "opties": [
+            {
+              "id": "a",
+              "label": {
+                "formaat": "tekst",
+                "waarde": "7"
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "formaat": "tekst",
+                "waarde": "9"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "punten": 1,
+    "beoordeling": {
+      "status": "automatisch",
+      "regels": [
+        {
+          "interactieId": "keuze",
+          "regel": "keuzematch",
+          "verwachteWaarden": [
+            "a"
+          ],
+          "punten": 1
+        }
+      ]
+    },
+    "classificatie": {
+      "rtti": "R",
+      "bron": "synthetisch"
+    }
+  },
+  {
+    "id": "syn-getal",
+    "versie": "1",
+    "bron": {
+      "soort": "synthetisch",
+      "toestemming": "toegestaan",
+      "vermelding": "Voor dit onderzoek verzonnen."
+    },
+    "inhoud": {
+      "formaat": "tekst",
+      "waarde": "Bereken 150 cm in meter."
+    },
+    "interacties": [
+      {
+        "id": "waarde",
+        "type": "getal",
+        "configuratie": {
+          "eenheid": "m"
+        }
+      }
+    ],
+    "punten": 1,
+    "beoordeling": {
+      "status": "automatisch",
+      "regels": [
+        {
+          "interactieId": "waarde",
+          "regel": "getal",
+          "verwachteWaarden": [
+            1.5
+          ],
+          "tolerantie": 0.001,
+          "eenheid": "m",
+          "punten": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-uitleg",
+    "versie": "1",
+    "bron": {
+      "soort": "synthetisch",
+      "toestemming": "toegestaan",
+      "vermelding": "Voor dit onderzoek verzonnen."
+    },
+    "inhoud": {
+      "formaat": "tekst",
+      "waarde": "Leg uit waarom 1,5 m langer is dan 1 m."
+    },
+    "contextIds": [
+      "bron-1"
+    ],
+    "interacties": [
+      {
+        "id": "uitleg",
+        "type": "lange-tekst",
+        "configuratie": {}
+      }
+    ],
+    "punten": 2,
+    "beoordeling": {
+      "status": "handmatig",
+      "regels": [
+        {
+          "interactieId": "uitleg",
+          "regel": "rubriek",
+          "criteria": [
+            {
+              "beschrijving": "Vergelijkt in dezelfde eenheid",
+              "punten": 1
+            },
+            {
+              "beschrijving": "Beschrijft het verschil van een halve meter",
+              "punten": 1
+            }
+          ],
+          "punten": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "syn-grafiek",
+    "versie": "1",
+    "bron": {
+      "soort": "synthetisch",
+      "toestemming": "toegestaan",
+      "vermelding": "Voor dit onderzoek verzonnen."
+    },
+    "inhoud": {
+      "formaat": "tekst",
+      "waarde": "Zet het punt (2, 3) in het assenstelsel."
+    },
+    "interacties": [
+      {
+        "id": "tekening",
+        "type": "extern",
+        "configuratie": {
+          "component": "grafiekeditor",
+          "versie": "concept",
+          "configuratie": {
+            "x": [
+              0,
+              5
+            ],
+            "y": [
+              0,
+              5
+            ]
+          }
+        }
+      }
+    ],
+    "punten": null,
+    "beoordeling": {
+      "status": "onbekend"
+    }
+  }
+]

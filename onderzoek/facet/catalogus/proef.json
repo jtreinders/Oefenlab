@@ -1,0 +1,2647 @@
+[
+  {
+    "bron_id": "facet:e9685850e8ff11f90c14f20232654f429388cf5dbea0d469365e99cf4b320dcb",
+    "titel": "VMBO BB wiskunde 2026 - examenvariant",
+    "vak": "wiskunde",
+    "fase": "geluid",
+    "fout": "speler_meldt_onverwachte_fout",
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 22,
+      "max_score": 54.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 3
+    },
+    "verzoeken": [
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [],
+    "stop_bij_itemlimiet": false,
+    "antwoordmodel": null,
+    "beoordelingsregels": null
+  },
+  {
+    "bron_id": "facet:9afbc3d0837cef33a8e905792df5a1049e08863863ea8ee328ad551c6de3cab5",
+    "titel": "VMBO KB natuur- en scheikunde 1 2026 - examenvariant 2",
+    "vak": "nask i",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 37,
+      "max_score": 60.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid",
+      "stemkeuze",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 3,
+      "image/png": 1
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 2
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 4
+      },
+      {
+        "route": "control/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "197f30b73bdc66085cf160d611529ede45f44a7b208765e8e3a926b836d20633",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 3,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "a9c1a1a6563cdab08b535f16b263dd7b6f2f94c92af8fa041e8576cd76155bcb",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-inline-choice-interaction": 2,
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 9,
+          "math": 26,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 2,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 3,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      }
+    ],
+    "stop_bij_itemlimiet": false,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:72589f0d23355e6ef0d21930335979cc5a0a0b97d135146f87ef7a2bfb090c7d",
+    "titel": "VMBO BB Nederlands 2026 - examenvariant 2 - dos - MET spellingcontrole",
+    "vak": "nederlands",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 27,
+      "max_score": 40.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid",
+      "stemkeuze",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 2
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "control/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 4
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "4dca177b7361349aee9f2784ccda8978821dc3775ac11bc3aa5f317158c799af",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 6,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "c6444697c00c627dd943c5bb5c47550863d4277ca8432f6b306735f480d8a3d5",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "145842c65dc71a1080c324ed8a160b30f64cfeac72d6ede115e4382494f7cb50",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 4,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "de436c8e1453fd948a495ba52f3fc058eac50bccb428b30ea691062fc26d94d1",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-match-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "multiple",
+          "single"
+        ],
+        "basistypen": [
+          "directedPair",
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 13,
+          "p": 7,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:4bd313193882116c88b23f4c837b854612d90d1b0fe3f429548de94640c389f2",
+    "titel": "VMBO KB Engels 2026 - examenvariant - dos",
+    "vak": "engels",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 36,
+      "max_score": 41.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 2,
+      "video/webm": 7
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "control/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 8
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "9619524b8b88223e2bdec951029494d6bb05bcbbf82a797c72c415d19ffb4f49",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 3,
+          "p": 1,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-stylesheet": 1
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      },
+      {
+        "item_id": "4b03fa80a7ae1899f26505d1c261330ae42ad4e691ca6c1d265941aab6789ca0",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1,
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 5,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 2,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 1
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      },
+      {
+        "item_id": "976a4800a8a4185b195dc4f5a14152e8b75ba211a40c8b69f1ed49b49cde0331",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1,
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 5,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 2,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 1
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      },
+      {
+        "item_id": "c67b8fae7028feb455a5705adcd72046e91b8a5d27de8edb156279c6eacbb3ef",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-match-interaction": 1,
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "multiple",
+          "single"
+        ],
+        "basistypen": [
+          "directedPair",
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 5,
+          "p": 8,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 2,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 1
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:cc56709b597df465346c39260766e2a4368de117e69098226b8f95ef4d08bf82",
+    "titel": "VMBO BB biologie 2026 - examenvariant 2",
+    "vak": "biologie",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 39,
+      "max_score": 40.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 60,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 1,
+      "image/jpeg": 3
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 9
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "77e9f46dd713f34dfef74ebe47aeefab98343fa5dc22a37c351e94d68659be42",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 1,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "8b89df77d2f6fb379f4e734927a7c945d67b3922e93d5d9789259d59b264d4dd",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-hotspot-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 4,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      },
+      {
+        "item_id": "45c0bb21d1c5ff0454d01157407dc7c65b70a7c12b915a6607526abf5cfbfbd7",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-extended-text-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer",
+          "string"
+        ],
+        "structurele_elementen": {
+          "div": 10,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "img": 1
+        },
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "11d6f61e0766c2371bbe70e817f9e5b46ff9614d3b64bd72c3d4f6fc7de14dcf",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-extended-text-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer",
+          "string"
+        ],
+        "structurele_elementen": {
+          "div": 10,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "img": 1
+        },
+        "mogelijke_bron_elementen": []
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:fa78398932b4354e9fdc41fe363bbb685a1247f193e682c24897efc8180846c4",
+    "titel": "VMBO KB aardrijkskunde 2026 - examenvariant",
+    "vak": "aardrijkskunde",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 45,
+      "max_score": 54.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid",
+      "stemkeuze",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 2,
+      "image/gif": 5
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 2
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 4
+      },
+      {
+        "route": "control/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "c2c5518d7257c5bdf195dd88496bb6596ff10a306d6d21ca5e1f923b0922a069",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 8,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {
+          "img": 5
+        },
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "93c2a0246841fb6d4715a81ce531d83dbacf04be6483f4848ab2d0fa19c88ca4",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-inline-choice-interaction": 2,
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 9,
+          "p": 7,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 2,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 3,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      }
+    ],
+    "stop_bij_itemlimiet": false,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:fca0bd73e39e984cc1bb72430c1dac693e5a025f65a9feaf773db3ef3445b0a4",
+    "titel": "VMBO KB economie 2026 - examenvariant 2",
+    "vak": "economie",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 37,
+      "max_score": 48.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 90,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "geluid",
+      "stemkeuze",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 3,
+      "image/jpeg": 3,
+      "image/png": 2
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "control/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 1
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 9
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "96713b3eb50bb786901b2a65f95b95d4508626004033abaa1590143aa817fdd4",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 12,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "img": 5
+        },
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "2bf5480ee6d5880c19ac6508264c2ea148aff4ed9b273bda29fc596c8c7afbd5",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemDepXml": {
+            "xml_parseerbaar": true,
+            "namespace": "anders"
+          },
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-extended-text-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer",
+          "string"
+        ],
+        "structurele_elementen": {
+          "div": 11,
+          "p": 4,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "b9bea5fb0722c2b947e5ec18bc27ef3596a2458d6d02c15f9dcabc06193b9e72",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemDepXml": {
+            "xml_parseerbaar": true,
+            "namespace": "anders"
+          },
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-extended-text-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer",
+          "string"
+        ],
+        "structurele_elementen": {
+          "div": 14,
+          "p": 4,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4,
+          "table": 1
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "1f50a03e0f01b155a7c29e411a855a522e3727fae2d2603f36262bdf44b30952",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-choice-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "identifier"
+        ],
+        "structurele_elementen": {
+          "div": 6,
+          "p": 24,
+          "qti-assessment-item": 1,
+          "qti-correct-response": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 2,
+          "qti-response-declaration": 1,
+          "qti-response-processing": 1,
+          "qti-stylesheet": 4,
+          "table": 1
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": "structuur_bij_enkele_items",
+    "beoordelingsregels": "structuur_bij_enkele_items"
+  },
+  {
+    "bron_id": "facet:dc2a63044e39c5d67a5b0eb6bb3d9074099822636b4657a2bceff26def17a53b",
+    "titel": "HAVO kunst (dans/drama/muziek/bv/alg) 2026 tijdvak 2",
+    "vak": "kunst algemeen",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 29,
+      "max_score": 64.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 180,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 1,
+      "image/jpeg": 2
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "e17e33691dfa3a5d6a3d14c39f54e09553669b471ac6f31a539fb6fd95414d47",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 4,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "74c117bf3abe89334ffc9e0718ff310314da24ad7474233e86399d6267a67c21",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 3,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {
+          "img": 1
+        },
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "f50336592d2fdb452f888f2638011b56ffd6ca9b09e63f038293f2f9a2889144",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 7,
+          "p": 2,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "0129c3880f9e94481254d7101622f74a8258a02cb35718b066ebe16b636facfd",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 10,
+          "p": 10,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "img": 1
+        },
+        "mogelijke_bron_elementen": []
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": null,
+    "beoordelingsregels": null
+  },
+  {
+    "bron_id": "facet:028b4459c492115fa16f602bac5abe4866ac039f560750f09b2a934e1ad83f6f",
+    "titel": "VWO muziek 2026 tijdvak 1",
+    "vak": "muziek",
+    "fase": "vraagscherm",
+    "fout": null,
+    "startpad": "/facet-player-openbaar/setup",
+    "metadata": {
+      "aantal_vragen": 43,
+      "max_score": 80.0,
+      "examenjaar_metadata": 2026,
+      "multimedia": true,
+      "duur_metadata": 150,
+      "aantal_onderdelen": 1,
+      "aantal_aiding_tools": 0
+    },
+    "schermen": [
+      "controle",
+      "start"
+    ],
+    "opslag_aantal_sleutels": [
+      0,
+      1
+    ],
+    "gegevensstructuur": {
+      "examens_metadata": [
+        "actualTestPartIds",
+        "aidingTools",
+        "audioVideo",
+        "displayOptions",
+        "duration",
+        "examHulpmiddelMetadata",
+        "examVariantId",
+        "examYear",
+        "hasAdaptiveTestParts",
+        "maxScore",
+        "numberOfQuestions",
+        "packageName",
+        "reportFeatures",
+        "requirements",
+        "schoolTypes"
+      ],
+      "testonderdeel": [
+        "id",
+        "isLinear",
+        "numberOfItems",
+        "submissionMode",
+        "title"
+      ]
+    },
+    "mediaresponses_speler_en_portaal": {
+      "audio/ogg": 1,
+      "image/png": 2
+    },
+    "verzoeken": [
+      {
+        "route": "(overig)",
+        "methode": "GET",
+        "status": 200,
+        "mime": "",
+        "aantal": 4
+      },
+      {
+        "route": "assessment/hasTextToSpeech",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "assessment/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 6
+      },
+      {
+        "route": "examenvarianten",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "exams/metadata",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "items/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 5
+      },
+      {
+        "route": "items/…",
+        "methode": "PUT",
+        "status": 202,
+        "mime": "application/json",
+        "aantal": 3
+      },
+      {
+        "route": "logevent",
+        "methode": "POST",
+        "status": 201,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "setup",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "testparts/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 2
+      },
+      {
+        "route": "tools/volume",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tools/…",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 4
+      },
+      {
+        "route": "tts/is-legacy",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      },
+      {
+        "route": "tts/voices/list",
+        "methode": "GET",
+        "status": 200,
+        "mime": "application/json",
+        "aantal": 1
+      }
+    ],
+    "vragen": [],
+    "item_xml": [
+      {
+        "item_id": "d8b2423ca2421c9642a08a95b6fc14bdf4ebe672a5fdfca3231c1150abba7ff4",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 13,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 4,
+          "table": 1
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "e514fc405510639fb7111beee070080a0934c5b3ab7fb80e7495fa8f2b8d977f",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {},
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [],
+        "basistypen": [],
+        "structurele_elementen": {
+          "div": 4,
+          "p": 2,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-stylesheet": 3
+        },
+        "media_elementen": {},
+        "mogelijke_bron_elementen": []
+      },
+      {
+        "item_id": "210b6352b6d2b6e32052f49a31e7366fef1b94b27be962a5af3aa521d6e6e0ef",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 9,
+          "p": 5,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      },
+      {
+        "item_id": "1af856b37ce672d252d5d1166953b6a490fb0277cd508d04b637d9d56ac13b2b",
+        "element": "qti-assessment-item",
+        "namespace": "http://www.imsglobal.org/xsd/imsqtiasi_v3p0",
+        "velden": [
+          "hulpmiddelen",
+          "itemDepXml",
+          "itemResultXml",
+          "itemXml"
+        ],
+        "hulp_xml": {
+          "itemResultXml": {
+            "xml_parseerbaar": true,
+            "namespace": "http://www.imsglobal.org/xsd/imsqti_result_v3p0"
+          }
+        },
+        "itembody": true,
+        "tekst_in_itembody": true,
+        "interacties": {
+          "qti-media-interaction": 1
+        },
+        "onbekende_interacties": 0,
+        "keuze_cardinaliteiten": [
+          "single"
+        ],
+        "basistypen": [
+          "float",
+          "integer"
+        ],
+        "structurele_elementen": {
+          "div": 11,
+          "p": 7,
+          "qti-assessment-item": 1,
+          "qti-item-body": 1,
+          "qti-outcome-declaration": 3,
+          "qti-response-declaration": 1,
+          "qti-rubric-block": 2,
+          "qti-stylesheet": 4
+        },
+        "media_elementen": {
+          "img": 2,
+          "object": 1
+        },
+        "mogelijke_bron_elementen": [
+          "object"
+        ]
+      }
+    ],
+    "stop_bij_itemlimiet": true,
+    "antwoordmodel": null,
+    "beoordelingsregels": null
+  }
+]

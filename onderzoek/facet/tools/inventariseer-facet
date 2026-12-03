@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Catalogus en begrensde proef via de normale knoppen van het openbare portaal."""
+import argparse
+import asyncio
+import re
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+from facet_data import (
+    API, CATALOG, ORIGIN, PORTAL, deduplicate, export_catalog, normalize,
+    public_path, read_json, write_json,
+)
+
+MENU = '[data-test="niveau-item"]'
+SUBJECTS = (
+    ("vmbo-bb", "wiskunde"), ("vmbo-kb", "nask i"), ("vmbo-kb", "nask ii"),
+    ("vmbo-bb", "nederlands"), ("vmbo-kb", "engels"), ("vmbo-bb", "biologie"),
+    ("vmbo-kb", "aardrijkskunde"), ("vmbo-kb", "economie"),
+    ("havo", "kunst"), ("vwo", "muziek"), ("vmbo-tl", "dans"),
+)
+
+
+async def menu_item(page, index):
+    await page.get_by_role('button', name='Examens oefenen').click()
+    await page.locator(MENU).nth(index).click()
+
+
+async def collect(page, cache, refresh):
+    await page.get_by_role('button', name='Examens oefenen').click()
+    menu = page.locator(MENU)
+    labels = [label.strip() for label in await menu.all_text_contents()]
+    if not labels:
+        raise ValueError("Geen catalogusgroepen gevonden")
+    await page.get_by_role('button', name='Examens oefenen').click()
+    groups, errors = [], []
+    date = datetime.now(ZoneInfo("Europe/Amsterdam")).date().isoformat()
+    for i, label in enumerate(labels):
+        path = cache / f"group-{i}.json"
+        try:
+            if path.exists() and not refresh:
+                record = read_json(path)
+                if record["menu"] == labels:
+                    groups.append(record)
+                    continue
+            async with page.expect_response(
+                lambda response: urlsplit(response.url).path == CATALOG and response.ok,
+                timeout=20000,
+            ) as event:
+                await menu_item(page, i)
+            rows = normalize(await (await event.value).json(), page.url, date)
+            record = {"index": i, "menu": labels, "rows": rows}
+            write_json(path, record)
+            groups.append(record)
+            print(f"Groep {i + 1}/{len(labels)} {label}: {len(rows)}", flush=True)
+            await asyncio.sleep(1.2)
+        except (ValueError, BrowserError) as error:
+            errors.append({"groep_index": i, "label": label, "fout": type(error).__name__})
+            await page.goto(PORTAL, wait_until='domcontentloaded')
+    write_json(cache / "catalogus-fouten.json", errors)
+    return groups, errors
+
+
+def previews(groups):
+    for level, subject in SUBJECTS:
+        matches = [(group, row) for group in groups for row in group['rows']
+                   if (row['niveau'] or row['schooltype'] or '').casefold().removeprefix('vo-') == level and row['vak'] == subject]
+        if not matches and level in ('vwo', 'havo'):
+            matches = [(group, row) for group in groups for row in group['rows']
+                       if (row['niveau'] or row['schooltype'] or '').casefold().removeprefix('vo-') == level and subject in (row['vak'] or '')]
+        if matches:
+            yield max(matches, key=lambda match: (
+                'examenvariant' in match[1]['titel'].casefold(),
+                match[1]['examenjaar'] or 0, match[1]['titel']
+            ))
+
+
+async def analyse(page, group, row):
+    from analyse_exam import Observation, inspect_exam
+
+    observation = Observation(row)
+    def record(response):
+        observation.responses.append(response)
+
+    page.on('response', record)
+    try:
+        await page.goto(PORTAL, wait_until='domcontentloaded')
+        await menu_item(page, group['index'])
+        observation.phase = 'vak_selecteren'
+        main = page.get_by_role('main')
+        # De vaknaam komt uit de echte catalogus. Geen afgeleide startlinks.
+        await main.get_by_text(re.compile(r'^\s*' + re.escape(row['vak']) + r'\s*$', re.I)).click()
+        observation.phase = 'examen_selecteren'
+        title = main.get_by_text(row['titel'], exact=True)
+        for _ in range(8):
+            await main.locator('tbody td').first.wait_for()
+            if await title.count():
+                break
+            next_page = main.get_by_role('button', name=re.compile(r'volgende\s*pagina', re.I))
+            if not await next_page.count():
+                break
+            visible_rows = main.locator('tbody tr')
+            previous = await visible_rows.all_inner_texts()
+            await next_page.click()
+            await page.wait_for_function(
+                "old => [...document.querySelectorAll('main tbody tr')].map(e=>e.innerText).join('\\n') !== old",
+                arg='\n'.join(previous),
+            )
+        await title.click()
+        observation.phase = 'startlink'
+        link = main.get_by_role('link', name='Start', exact=True)
+        href = await link.get_attribute('href')
+        if not href or urlsplit(href).path != '/facet-player-openbaar/setup':
+            raise ValueError("Startlink heeft gewijzigd formaat")
+        observation.entry = urlsplit(href).path
+        await link.click()
+        observation.phase = 'speler'
+        await inspect_exam(page, observation)
+    except (BrowserError, ValueError) as error:
+        observation.error = type(error).__name__
+    finally:
+        page.remove_listener('response', record)
+    return await observation.summary()
+
+
+async def run(args):
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(executable_path=args.browser)
+        context = await browser.new_context(service_workers='block')
+        page = await context.new_page()
+        page.set_default_timeout(12000)
+        session = await context.new_cdp_session(page)
+        await session.send('Network.enable')
+        await session.send('Network.setBlockedURLs', {
+            'urls': ['*://stats.duo.rijkscloud.nl/*'],
+        })
+        await page.goto(PORTAL, wait_until='domcontentloaded')
+        groups, errors = await collect(page, args.cache, args.refresh)
+        rows = deduplicate(group["rows"] for group in groups)
+        if rows:
+            export_catalog(args.output, rows)
+        if args.proef:
+            samples = []
+            for group, row in list(previews(groups))[:args.proef]:
+                path = args.cache / "proef" / f"{row['bron_id'].split(':')[1]}.json"
+                result = read_json(path) if path.exists() and not args.refresh else None
+                if result is None or 'item_xml' not in result or (result['fout'] and args.herhaal_fouten):
+                    print(f"Proef {row['titel']}", flush=True)
+                    result = await analyse(page, group, row)
+                    write_json(path, result)
+                    await asyncio.sleep(2)
+                samples.append(result)
+            write_json(args.output / "proef.json", samples)
+            from analyse_exam import enrich_catalog
+            export_catalog(args.output, enrich_catalog(rows, samples))
+        return 2 if errors else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", help="Pad naar een Chromium-installatie")
+    parser.add_argument("--cache", type=Path, default=Path(".lokaal/cache"))
+    parser.add_argument("--output", type=Path, default=Path(".lokaal/export"))
+    parser.add_argument("--herhaal-fouten", action="store_true", help="Hervat mislukte examenstarts")
+    parser.add_argument("--refresh", action="store_true", help="Catalogus en proef opnieuw ophalen")
+    parser.add_argument("--proef", type=int, choices=range(0, 12), default=0,
+                        metavar="0–11", help="Maximumaantal examens dat de speler opent")
+    args = parser.parse_args()
+    try:
+        return asyncio.run(run(args))
+    except (ValueError, BrowserError) as error:
+        print(f"Inventarisatie afgebroken ({type(error).__name__}).")
+        return 2
+
+
+if __name__ == '__main__':
+    from playwright.async_api import Error as BrowserError, async_playwright
+    raise SystemExit(main())

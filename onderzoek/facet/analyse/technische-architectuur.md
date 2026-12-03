@@ -1,0 +1,19 @@
+# Technische architectuur van het openbare VO-portaal
+
+Waarnemingen op 3 december 2026 met Playwright en Chromium op de openbare VO-host. Via het menu **Examens oefenen** zijn negen openbare groepen doorlopen. De browsersessie las de catalogusresponses die na gewone menukeuzes ontstonden. De speler werd alleen via de knop **Start** benaderd. De Cloud-browser had aanvankelijk geen vertrouwen in de beheerde proxy-CA. Met de aanwezige Cloud-CA's in een tijdelijk Chromium-profiel werkte normale TLS-validatie.
+
+| Fase | Waargenomen bron | Bevinding |
+| --- | --- | --- |
+| Portaal | `/facet-openbaar-portaal/` | HTTP 200, klein HTML-document met `facet-openbaar-portaal` als root, CSS en JavaScript-modules/chunks. De vaklijst staat in de gerenderde applicatie. |
+| Vakcatalogus | GET `/api/facet-service-openbaar/examenvarianten` | HTTP 200, JSON-array. De speler van de catalogus gebruikt per menukeuze een gefilterde lijst. Rapportage laat querystrings weg. |
+| Start | `/facet-player-openbaar/setup` | De link verschijnt na keuze van een variant. Het document gaf HTTP 404 in de eerste probe en startte toch de zoom-/iframe-shell via scripts uit de response. De waarneming rechtvaardigt geen generieke classificatie van 404 als succes. |
+| Spelershell | `/facet-player-openbaar/main/mainIndex.html` | HTTP 200, een zoomomhulsel met een iframe voor de speler op dezelfde host. De player heeft eigen JS- en CSS-bundels. |
+| Configuratie en controles | `config.json`, `setup`, `tts/is-legacy`, `assessment/hasTextToSpeech` | Configuratieberoep en JSON-responsevormen gezien. Een JSON-header garandeert geen JSON-object. Enkele responses waren leeg of bevatten een scalar. |
+| Examenoverzicht | GET `exams/metadata` en `testparts/…` | JSON-object voor examenmetadata. Onderdeelmetadata komt in een object dat op bron-ID is geïndexeerd. |
+| Hulpmiddelen | `tools`, `tools/volume`, `tts/voices/list`, MathJax-script | Dynamisch geladen capaciteit, geluid en stemkeuze. Een MathJax-script bewijst geen specifiek formuleformaat op itemniveau. |
+| Itemlaag | GET `items/…` | HTTP 200 JSON. De browser ontvangt per item onder meer `itemXml`, `itemDepXml`, `itemResultXml` en `hulpmiddelen`. Eén endpointklasse levert meer dan één responsevorm. |
+| Gegevensstromen rond afname | `control/…` en normale spelerverzoeken | Routeklassen staan in het meetbestand. Er zijn geen sessie-ID's, cookies, headers met tokens, of tijdelijke responsewaarden geëxporteerd. |
+
+De transportlaag gebruikt JSON, met XML als ingesloten tekst voor losse items. Waargenomen item-XML heeft de root `qti-assessment-item` en namespace `http://www.imsglobal.org/xsd/imsqtiasi_v3p0`. Bij itemresultaat-XML is ook `http://www.imsglobal.org/xsd/imsqti_result_v3p0` waargenomen. Dat is bewijs van QTI 3.0-markup op itemniveau. Conformiteit van een volledig pakket, QTI 2.x in oudere varianten, IMS Content Packaging en een publiek downloadmanifest zijn hiermee niet vastgesteld. De term `packageName` beschrijft een intern pakketlabel. De browser toont afzonderlijke items in een afnamecontext. Een complete publieke examenzip is niet waargenomen. De GUIs voor de oefenomgeving, DUO-beheeromgeving en inplanbare voorbeeldexamens zijn verschillende gebruikscontexten. [DUO over Facet](https://www.duo.nl/zakelijk/voortgezet-onderwijs/examens-en-diplomas/facet/over-facet.jsp) · [CvTE-achtergrondinformatie](https://www.examenblad.nl/system/files/2026-04/achtergrondinformatie-bb-en-kb-flex-2026.pdf) · [1EdTech QTI-specificaties](https://www.1edtech.org/standards/qti/index)
+
+De portaalrespons gaf `X-Frame-Options: SAMEORIGIN`. Afspelen in een Oefenlab-iframe is daarmee geen ondersteunde integratie. De generieke startpadcomponent is vastgelegd als technische waarneming. Een complete start-URL bevat runtimeparameters en blijft buiten de export. Een gewone link naar de openbare catalogus is wel beschikbaar.

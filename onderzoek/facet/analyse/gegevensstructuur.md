@@ -1,0 +1,16 @@
+# Gegevensstructuur en herkomst
+
+| Laag | Direct aangeleverde velden of vorm | Interpretatie |
+| --- | --- | --- |
+| Catalogus | JSON-array met `variantId`, `examenvariantnaam`, `examenstatus`, `leerweg`, `opleidingniveau`, `profiel`, `vakcode`, `vakomschrijving`. | Bron-ID is een string. De export gebruikt een hash. Havo/vwo kunnen een lege leerweg hebben. Een leerweg kan een gecombineerde labelwaarde zijn. |
+| Examen | JSON-object. `examVariantId` en `packageName` zijn strings. `examYear`, `duration` en `numberOfQuestions` zijn numeriek. `maxScore` is numeriek. `audioVideo` is boolean en `schoolTypes` een lijst. | De score geldt voor het hele examen. De mediavlag bewijst geen toegankelijkheid of hergebruik van losse bestanden. De totale vraagomvang is geen gelezen vraagaantal. |
+| Onderdeel | `actualTestPartIds` is een lijst van strings. `testparts/…` heeft onder meer `id`, `title`, `numberOfItems`, `isLinear` en `submissionMode`. | Onderdeelmetadata beschrijft vraagomvang en beleid. De volgorde van de IDs ligt in de metadata. |
+| Presentatie | `displayOptions`, `requirements`, `examHulpmiddelMetadata`, `reportFeatures`; aparte controles voor verklanking. | Instellingen en capaciteit zijn aparte lagen. De aanwezigheid van een instelling garandeert geen identieke bediening in elke variant. |
+| Titelafleiding | Jaar, tijdvak, variant en aanduidingen als opgavenset of voorbeeld. | Afgeleid zolang alleen de titel is gebruikt. Een titel kan een herexamenaanduiding of meerdere jaren bevatten. |
+| Runtime | De speler toont waarschuwingen, keuze- en instructieschermen. Opslag is gemeten als aantal sleutels. | Een opslagwaarde kan tijdelijk of sessiegebonden zijn. De inhoud wordt niet verzameld. |
+| Item | JSON-object met XML-strings `itemXml`, `itemDepXml`, `itemResultXml`; `hulpmiddelen` is een object. QTI 3-itemdocumenten bevatten een itemroot en body. | Een item kan een informatie- of instructiescherm zijn. Kijk voor het onderscheid naar de interacties én responsdeclaraties. |
+| Vragen, antwoorden en scoringsregels | Zie proefextractie voor het bereikte niveau. | Tel de door het systeem gemelde vragen los van daadwerkelijk herkende vragen. Een ontbrekend model blijft onbekend. |
+
+Voor een volledig model moet een examen geordende onderdelen, contexten, vragen en deelvragen kunnen verwijzen. Een vraag kan meerdere interacties hebben. Beoordeling en feedback zijn afzonderlijke definities. De metadata van een examen geeft onvoldoende informatie over bronafbakening, HTML van de vraag, wiskunde- en chemienotatie, opties, antwoordvelden, toleranties, eenheden, afrondingsregels, rubrics, tabellen, grafieken, animaties en interactieve objecten. Metingen op de itemlaag bevestigen tekst, presentatie-elementen, bronnen en responsdeclaraties in een beperkt deel van de steekproef. Voor volledige equivalentie zijn de itemvolgorde, alle bronbestanden en de complete beoordeling nodig.
+
+De conceptdefinitie reserveert afzonderlijke mediarecords, gedeelde contexten, ondersteunde interacties en een open componenttype. Schema's en voorbeelden zijn leverancier-onafhankelijk. [Examen](../schema/examen.schema.json) · [Vraag](../schema/vraag.schema.json) · [Synthetische afname](../schema/afname.schema.json)

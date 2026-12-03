@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Lees de metingen van één eerder openbaar geopende examenvermelding."""
+import argparse
+import json
+
+from facet_data import read_json
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("meting", help="Pad naar een proef.json")
+parser.add_argument("bron_id", help="Volledig Facet-bron-ID uit examens.json")
+args = parser.parse_args()
+try:
+    result = next((row for row in read_json(args.meting) if row['bron_id'] == args.bron_id), None)
+except (OSError, ValueError):
+    parser.error("Kan het proefbestand niet lezen")
+if result is None:
+    parser.error("Dit bron-ID ontbreekt in de proef")
+print(json.dumps(result, indent=2, ensure_ascii=False))
