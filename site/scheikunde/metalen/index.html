@@ -17,6 +17,9 @@
 @keyframes gloed{0%{opacity:.55}100%{opacity:1}}
 .stage.stil .bel,.stage.stil .gloed{animation:none!important}
 @media (prefers-reduced-motion:reduce){.bel,.gloed{animation:none}}
+.dctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.dctrl button{min-height:44px}
+.deeltjesknop{margin-top:8px}
 .rij2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.rij2{grid-template-columns:1fr}}
 .proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -34,6 +37,7 @@ input[type=range]{width:100%;min-height:44px}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js"></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -52,7 +56,7 @@ input[type=range]{width:100%;min-height:44px}
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld">
       <div class="vbar">
-        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="corrosie" aria-pressed="true">Corrosie</button><button type="button" data-m="legering" aria-pressed="false">Legering</button><button type="button" data-m="hoogoven" aria-pressed="false">Hoogoven</button><button type="button" data-m="aluminium" aria-pressed="false">Aluminium</button></span>
+        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="corrosie" aria-pressed="true">Corrosie</button><button type="button" data-m="legering" aria-pressed="false">Legering</button><button type="button" data-m="hoogoven" aria-pressed="false">Hoogoven</button><button type="button" data-m="aluminium" aria-pressed="false">Aluminium</button><button type="button" data-m="deeltjes" aria-pressed="false">Deeltjes</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
@@ -66,12 +70,13 @@ input[type=range]{width:100%;min-height:44px}
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Metalen: eigenschappen, edel en onedel, legeringen en karaat, zware metalen; corrosie, reactievergelijkingen en beschermen (verf, vet, rvs, gegalvaniseerd ijzer, blik); ertsen, blokschema, elektrolyse van aluminiumoxide, de hoogoven en staal; niet-hernieuwbare ertsen en recycling. De 15 leerdoelen staan ook bij Oefentoetsen (bank <i>Metalen</i>) en in <i>Zo leer je dit</i>.</p>
     <p><b>Indeling edel/onedel.</b> Volgt de methode: edel = goud, zilver, platina; zeer onedel = natrium, kalium, barium, calcium; onedel = onder andere ijzer, lood, aluminium, koper en zink. Koper heet in andere bronnen soms ‘half-edel’.</p>
     <p><b>Vergelijkingen.</b> De hoogovenreactie staat hier als Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g) en de elektrode als C(s) + O₂(g) → CO₂(g). In de methode staat CO(s) en C(g); dat zijn drukfouten. Oxideformules van zink, lood, natrium, kalium, calcium en barium staan niet in de methode; ze komen uit Binas.</p>
-    <p><b>Model.</b> Hoe snel een plaatje aangetast wordt, is een lesmodel zonder meetwaarden: edel = niet, zeer onedel = heftig met water, aluminium en zink vormen een beschermend oxidelaagje, ijzer roest het snelst in zeewater. Samenstellingen van legeringen zijn typische waarden. Tekeningen: ontworpen met ChatGPT op aanwijzing van JT, als SVG met lagen (bron: <code>bronnen/metalen/svg/</code>, bouwen met <code>bronnen/metalen/bouw.py</code>). De realistische illustraties onder Uitleg zijn ook met AI gemaakt; het zijn geen foto’s. Formules oefenen: <a href="../formulelab.html">Formules en namen</a>; kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>.</p>
+    <p><b>Model.</b> Hoe snel een plaatje aangetast wordt, is een lesmodel zonder meetwaarden: edel = niet, zeer onedel = heftig met water, aluminium en zink vormen een beschermend oxidelaagje, ijzer roest het snelst in zeewater. Samenstellingen van legeringen zijn typische waarden. Tekeningen: ontworpen met ChatGPT op aanwijzing van JT, als SVG met lagen (bron: <code>bronnen/metalen/svg/</code>, bouwen met <code>bronnen/metalen/bouw.py</code>). De realistische illustraties onder Uitleg zijn ook met AI gemaakt; het zijn geen foto’s. <b>Deeltjes:</b> elke reactie kan als deeltjesanimatie (gedeeld/reactie-animatie.js). Metalen en metaaloxiden staan daarin als losse formule-eenheden, niet als rooster. Natrium/kalium + water (natronloog, kaliloog) gaat iets verder dan de leerstof. Formules oefenen: <a href="../formulelab.html">Formules en namen</a>; kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>.</p>
   </details>
 </div>
 <script type="module">
 import * as K from './kern.js';
 import {SVG as TEKENING} from './beelden.js';
+import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -86,7 +91,7 @@ const fmt=x=>String(x).replace('.',',');
 /* =====================================================================
    BEELD
    ===================================================================== */
-const B={modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'geen',tijd:0,legering:'brons',karaat:null,vraag:false,stap:0,gepauzeerd:false};
+const B={reactie:'hoog-fe',t:0,modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'geen',tijd:0,legering:'brons',karaat:null,vraag:false,stap:0,gepauzeerd:false};
 const SVG0='<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>';
 const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" stroke="none">${esc(t)}</text>`;
 /* Tekening met lagen: alleen de laag-id's in `aan` zijn zichtbaar. */
@@ -147,12 +152,31 @@ function tekenAluminium(){
   if(st>=3)s+=T(40,10+3*49+22,'stroom',{a:'middle',s:12,c:'#c2410c',w:700})+`<path class="gloed" d="M60 ${10+3*49+17} H98" stroke="#c2410c" stroke-width="3"/>`;
   return [s+'</svg>',`Blokschema aluminiumproductie, stap ${Math.min(st,4)+1}: ${K.ALUMINIUM[Math.min(st,4)].p}`];
 }
-function tekenBeeld(){const f={corrosie:tekenCorrosie,legering:tekenLegering,hoogoven:tekenHoogoven,aluminium:tekenAluminium}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
+/* ---------- deeltjes: elke reactie met atomen die loslaten en opnieuw binden ---------- */
+let stopDeeltjes=()=>{},SCENES={};
+const scene=id=>SCENES[id]||(SCENES[id]=maakScene(K.reactie(id).vgl));
+function tekenDeeltjes(){
+  const r=K.reactie(B.reactie)||K.REACTIES[0];
+  $('#beeld').innerHTML=`<div id="dsvg">${tekenScene(scene(r.id),B.t)}</div><div class="dctrl"><button type="button" class="btn" data-d="speel">▶ Speel af</button><button type="button" class="btn sec" data-d="voor" aria-pressed="${B.t===0}">Vóór</button><button type="button" class="btn sec" data-d="na" aria-pressed="${B.t===1}">Na</button></div>`;
+  $('#beeld').setAttribute('aria-label',`Deeltjes: ${r.naam}. ${r.vgl}`);
+  $('#beeld').querySelector('[data-d=speel]').onclick=()=>speelDeeltjes();
+  $('#beeld').querySelector('[data-d=voor]').onclick=()=>{stopDeeltjes();B.t=0;tekenBeeld();};
+  $('#beeld').querySelector('[data-d=na]').onclick=()=>{stopDeeltjes();B.t=1;tekenBeeld();};
+  caption(esc(r.vgl),esc(r.naam));
+}
+function speelDeeltjes(){stopDeeltjes();if(B.gepauzeerd)$('#pauze').click();const el=$('#dsvg');if(!el)return;
+  stopDeeltjes=speelReactie(el,scene(B.reactie),{klaar(){B.t=1;$('#beeld').querySelectorAll('[data-d=voor],[data-d=na]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d==='na')));}});}
+function toonDeeltjes(id,speel=true){if(!K.reactie(id))return;B.modus='deeltjes';B.reactie=id;B.t=0;tekenBeeld();
+  if(matchMedia('(max-width:880px)').matches)$('.viewer-card').scrollIntoView({block:'start',behavior:'smooth'});if(speel)speelDeeltjes();}
+const deeltjesKnop=id=>id&&K.reactie(id)?`<button type="button" class="btn sec deeltjesknop" data-deeltjes="${id}">▶ Bekijk de deeltjes</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-deeltjes]');if(b)toonDeeltjes(b.dataset.deeltjes);});
+function tekenBeeld(){stopDeeltjes();if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
+  const f={corrosie:tekenCorrosie,legering:tekenLegering,hoogoven:tekenHoogoven,aluminium:tekenAluminium}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
   document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
-function zetBeeld(b={}){Object.assign(B,{besch:'geen',tijd:0,karaat:null,vraag:false,stap:0},b);tekenBeeld();}
+function zetBeeld(b={}){Object.assign(B,{besch:'geen',tijd:0,karaat:null,vraag:false,stap:0,t:0},b);tekenBeeld();}
 function naStap(na){if(!na)return;Object.assign(B,na);if(na.legering)B.vraag=false;tekenBeeld();}
-document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;if(B.modus==='legering'&&!B.legering)B.legering='brons';B.vraag=false;tekenBeeld();if(TAB==='vrij'){V.modus=B.modus;bewaar('vrij',V);renderVrij();}});
-$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;B.t=0;if(B.modus==='legering'&&!B.legering)B.legering='brons';B.vraag=false;tekenBeeld();if(TAB==='vrij'){V.modus=B.modus;if(B.modus==='deeltjes')V.reactie=B.reactie;bewaar('vrij',V);renderVrij();}});
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;window.OefenlabAnimatie?.pause(B.gepauzeerd);$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* =====================================================================
@@ -208,7 +232,7 @@ function stapGoed(k){const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
   const melding=adapt(schoon);renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';
   caption(esc(last.opties[last.goed]),'Kijk naar het beeld.');
   const laatste=R.i===ROUND_LEN-1;
-  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px">${deeltjesKnop(Q.reactie)}<button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
   $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
   $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}
 function adapt(schoon){const i=SUPPORT.indexOf(R.support);
@@ -225,9 +249,10 @@ function renderResultaat(){$('#score').textContent='';
    VRIJ PROBEREN
    ===================================================================== */
 let V=lees('vrij',{modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'geen',legering:'brons',karaat:14,stap:0});
-if(!['corrosie','legering','hoogoven','aluminium'].includes(V.modus))V.modus='corrosie';
-const MODI=[['corrosie','Corrosie: laat een metaal een tijd staan'],['legering','Legeringen en karaat'],['hoogoven','De hoogoven: van erts naar ijzer'],['aluminium','Aluminium maken: het blokschema']];
-function startVrij(){zetBeeld({modus:V.modus,metaal:V.metaal,omg:V.omg,besch:V.besch,legering:V.legering,stap:V.stap||0,karaat:V.modus==='legering'&&V.karaatAan?V.karaat:null});caption(esc(groot(V.modus)),'Hier zijn geen opgaven en geen score.');}
+if(!['corrosie','legering','hoogoven','aluminium','deeltjes'].includes(V.modus))V.modus='corrosie';
+if(!K.reactie(V.reactie))V.reactie='hoog-fe';
+const MODI=[['corrosie','Corrosie: laat een metaal een tijd staan'],['legering','Legeringen en karaat'],['hoogoven','De hoogoven: van erts naar ijzer'],['aluminium','Aluminium maken: het blokschema'],['deeltjes','Reacties met deeltjes']];
+function startVrij(){if(V.modus==='deeltjes'){zetBeeld({modus:'deeltjes',reactie:V.reactie});return;}zetBeeld({modus:V.modus,metaal:V.metaal,omg:V.omg,besch:V.besch,legering:V.legering,stap:V.stap||0,karaat:V.modus==='legering'&&V.karaatAan?V.karaat:null});caption(esc(groot(V.modus)),'Hier zijn geen opgaven en geen score.');}
 function renderVrij(){
   let extra='';
   if(V.modus==='corrosie')extra=`<div class="rij2"><label class="small">Metaal<br><select id="vm">${K.METALEN.map(m=>`<option value="${m.id}" ${m.id===V.metaal?'selected':''}>${esc(m.naam)} (${m.s})</option>`).join('')}</select></label>
@@ -239,18 +264,22 @@ function renderVrij(){
       <h3>Karaat</h3><p class="small">Schuif: hoeveel van de 24 delen zijn goud?</p><input type="range" id="vk" min="1" max="24" step="1" value="${V.karaat}" aria-label="Aantal karaat"><p id="vkt" class="hand"></p>`;
   if(V.modus==='hoogoven'||V.modus==='aluminium'){const L=V.modus==='hoogoven'?K.HOOGOVEN:K.ALUMINIUM,st=Math.min(V.stap||0,L.length-1);
     extra=`<p class="hand"><b>${st+1}. ${esc(L[st].t)}.</b> ${esc(L[st].p)}</p><div class="proefknoppen"><button type="button" class="btn sec" id="vvor" ${st===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="vvol" ${st===L.length-1?'disabled':''}>Volgende →</button></div>
-      ${V.modus==='hoogoven'?`<p class="small">Vergelijkingen: ${esc(K.VGL.co)} · ${esc(K.VGL.hoogoven)}</p>`:`<p class="small">Vergelijkingen: ${esc(K.VGL.elektrolyse)} · ${esc(K.VGL.elektrode)}</p>`}`;}
+      ${V.modus==='hoogoven'?`<p class="small">Vergelijkingen: ${esc(K.VGL.co)} · ${esc(K.VGL.hoogoven)}</p>${st===1?deeltjesKnop('hoog-co'):st>=2?deeltjesKnop('hoog-fe'):''}`:`<p class="small">Vergelijkingen: ${esc(K.VGL.elektrolyse)} · ${esc(K.VGL.elektrode)}</p>${st===3?deeltjesKnop('elektrolyse')+' '+deeltjesKnop('elektrode'):''}`}`;}
+  if(V.modus==='deeltjes'){const groepen=[...new Set(K.REACTIES.map(r=>r.groep))];
+    extra=`<label class="small" for="vr">Reactie (${K.REACTIES.length} reacties)</label><select id="vr">${groepen.map(g=>`<optgroup label="${esc(g)}">${K.REACTIES.filter(r=>r.groep===g).map(r=>`<option value="${r.id}" ${r.id===V.reactie?'selected':''}>${esc(r.naam)}</option>`).join('')}</optgroup>`).join('')}</select>
+      <p class="hand" id="vrvgl"></p><p class="small">Druk op <b>▶ Speel af</b> onder het beeld. De atomen laten los en vormen nieuwe stoffen. Tel: van elke atoomsoort zijn er vóór en na evenveel.</p>`;}
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies wat je wilt onderzoeken. Bij Corrosie laat je een plaatje metaal een tijd staan. Bij Legeringen zie je de samenstelling. Bij de hoogoven en aluminium loop je stap voor stap door het proces.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (4 keuzes).</p>
+    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (5 keuzes).</p>
     <div class="pick"><label class="small" for="vmodus">Onderdeel</label><select id="vmodus">${MODI.map(([v,t])=>`<option value="${v}" ${v===V.modus?'selected':''}>${t}</option>`).join('')}</select></div>
     ${extra}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
   $('#vmodus').onchange=e=>{V.modus=e.target.value;V.stap=0;V.karaatAan=false;bewaar('vrij',V);startVrij();renderVrij();};
+  if(V.modus==='deeltjes'){const zet=()=>{V.reactie=$('#vr').value;bewaar('vrij',V);$('#vrvgl').textContent=K.reactie(V.reactie).vgl;toonDeeltjes(V.reactie,false);};$('#vr').onchange=zet;$('#vrvgl').textContent=K.reactie(V.reactie).vgl;}
   if(V.modus==='corrosie'){
     const zet=()=>{V.metaal=$('#vm').value;V.omg=$('#vo').value;V.besch=$('#vb').value;bewaar('vrij',V);startVrij();$('#vfb').className='fb';$('#vfb').textContent='';};
     ['#vm','#vo','#vb'].forEach(s=>$(s).onchange=zet);$('#vreset').onclick=zet;
     $('#vgo').onclick=()=>{B.tijd=1;tekenBeeld();const a=K.aantasting(V.metaal,V.omg,V.besch),m=K.metaal(V.metaal),p=$('#vpred').value,uit=a.mate===0?'niet':a.heftig?'heftig':'langzaam';
-      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(a.uitleg)}</b>${a.mate>0&&m.oxide&&V.besch==='geen'?` ${esc(K.oxidatieVgl(m))}`:''}${p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}`;
+      $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>${esc(a.uitleg)}</b>${a.mate>0&&m.oxide&&V.besch==='geen'?` ${esc(K.oxidatieVgl(m))}`:''}${p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}${a.mate>0&&V.besch==='geen'?'<br>'+deeltjesKnop(a.heftig?V.metaal+'-water':'ox-'+V.metaal):''}`;
       caption(esc(a.mate>0&&m.oxide&&V.besch==='geen'?K.oxidatieVgl(m):m.naam),esc(a.uitleg));$('#vpred').value='';};}
   if(V.modus==='legering'){
     const tk=()=>{$('#vkt').textContent=`${V.karaat} karaat = ${V.karaat} : 24 × 100% = ${fmt(K.karaatNaarProcent(V.karaat))}% goud.`;};tk();
@@ -268,19 +297,21 @@ function renderVrij(){
    ===================================================================== */
 const WALK=[
   {t:'1. Wat metalen gemeen hebben',p:'Metalen <b>geleiden stroom en warmte</b>, glanzen en zijn vervormbaar. Bijna alle metalen zijn vast bij kamertemperatuur. Kwik is vloeibaar.',b:{modus:'corrosie',metaal:'au',omg:'droog',tijd:1},f:'goud · lood · kwik'},
-  {t:'2. Edel en onedel',p:'Een <b>edelmetaal</b> reageert niet met lucht en water: goud, zilver, platina. Een <b>onedel</b> metaal wordt aangetast door zuurstof en water, zoals ijzer. <b>Zeer onedele</b> metalen zoals natrium reageren heftig met water.',b:{modus:'corrosie',metaal:'na',omg:'water',tijd:1},f:'natrium + water: heftig'},
+  {t:'2. Edel en onedel',reactie:'na-water',p:'Een <b>edelmetaal</b> reageert niet met lucht en water: goud, zilver, platina. Een <b>onedel</b> metaal wordt aangetast door zuurstof en water, zoals ijzer. <b>Zeer onedele</b> metalen zoals natrium reageren heftig met water.',b:{modus:'corrosie',metaal:'na',omg:'water',tijd:1},f:'natrium + water: heftig'},
   {t:'3. Legeringen',p:'Samengesmolten metalen vormen een <b>legering</b>: een homogeen mengsel. Brons (koper en tin) is harder dan de losse metalen. Messing is koper en zink.',b:{modus:'legering',legering:'brons'},f:'brons: koper + tin'},
   {t:'4. Karaat',p:'Zuiver goud is <b>24 karaat</b>. 14-karaats goud bevat 14 : 24 × 100% = 58% goud. De rest is zilver en koper.',b:{modus:'legering',karaat:14},f:'14 : 24 × 100% = 58%'},
   {t:'5. Zware metalen',p:'<b>Cadmium, kwik, lood en tin</b> zijn zware metalen: ze hebben een grote dichtheid en zijn giftig. Ze hopen zich op, bijvoorbeeld kwik in vis.',b:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},f:'cadmium · kwik · lood · tin'},
-  {t:'6. Corrosie',p:'<b>Corrosie</b> is het aantasten van een metaal door een chemische reactie. Een metaal reageert met zuurstof tot een <b>metaaloxide</b>. Bij ijzer heet dat <b>roesten</b>.',b:{modus:'corrosie',metaal:'fe',omg:'zee',tijd:0},na:{tijd:1},f:'4 Fe + 3 O₂ → 2 Fe₂O₃'},
+  {t:'6. Corrosie',reactie:'ox-fe',p:'<b>Corrosie</b> is het aantasten van een metaal door een chemische reactie. Een metaal reageert met zuurstof tot een <b>metaaloxide</b>. Bij ijzer heet dat <b>roesten</b>.',b:{modus:'corrosie',metaal:'fe',omg:'zee',tijd:0},na:{tijd:1},f:'4 Fe + 3 O₂ → 2 Fe₂O₃'},
   {t:'7. Beschermen',p:'Verf of vet sluit het metaal af van lucht en water. <b>Rvs</b> is ijzer met chroom en nikkel. <b>Gegalvaniseerd ijzer</b> heeft een laagje zink, <b>blik</b> is ijzer met een laagje tin. Aluminium beschermt zichzelf met een dun oxidelaagje.',b:{modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'zink'},na:{tijd:1},f:'gegalvaniseerd ijzer'},
-  {t:'8. De hoogoven',p:'In de hoogoven maak je ijzer uit <b>ijzererts</b> en <b>cokes</b>. Hete lucht maakt koolstofmonoxide. Dat haalt de zuurstof uit het ijzeroxide. Onderin tap je <b>ruwijzer</b> en <b>slak</b> af.',b:{modus:'hoogoven',stap:2},f:'Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g)'},
-  {t:'9. Van ruwijzer naar staal',p:'Ruwijzer bevat ongeveer 4% koolstof: hard en breekbaar. Blaas je er zuurstof door, dan gaat koolstof eruit. <b>Constructiestaal</b> bevat nog 0,3% koolstof.',b:{modus:'hoogoven',stap:4},f:'ruwijzer → staal'},
-  {t:'10. Aluminium',p:'<b>Bauxiet</b> is aluminiumoxide met roest. Na het scheiden smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
+  {t:'8. De hoogoven',reactie:'hoog-fe',p:'In de hoogoven maak je ijzer uit <b>ijzererts</b> en <b>cokes</b>. Hete lucht maakt koolstofmonoxide. Dat haalt de zuurstof uit het ijzeroxide. Onderin tap je <b>ruwijzer</b> en <b>slak</b> af.',b:{modus:'hoogoven',stap:2},f:'Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g)'},
+  {t:'9. Van ruwijzer naar staal',reactie:'staal',p:'Ruwijzer bevat ongeveer 4% koolstof: hard en breekbaar. Blaas je er zuurstof door, dan gaat koolstof eruit. <b>Constructiestaal</b> bevat nog 0,3% koolstof.',b:{modus:'hoogoven',stap:4},f:'ruwijzer → staal'},
+  {t:'10. Aluminium',reactie:'elektrolyse',p:'<b>Bauxiet</b> is aluminiumoxide met roest. Na het scheiden smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
   {t:'11. Recycling',p:'Ertsen zijn <b>niet-hernieuwbaar</b>. Metalen recyclen bespaart energie (vooral bij aluminium), voorkomt tekorten en vervuiling bij mijnbouw. Zo maak je een <b>gesloten kringloop</b>.',b:{modus:'aluminium',stap:0},f:'gesloten kringloop'},
 ];
 const ILLUSTRATIES=[['corrosie','IJzer roest: nieuw, een beetje en sterk gecorrodeerd.','Drie ijzeren plaatjes: blank, met roestvlekken en helemaal verroest.'],
   ['hoogoven','Doorsnede van een hoogoven met laagjes erts en cokes, hete lucht en het aftappen van ruwijzer en slak.','Doorsnede van een hoogoven.'],
+  ['hoogoven-zones','Uitgebreider: de zones en reacties in de hoogoven, met kalksteen. In de hoogoven ontstaat CO in twee stappen: C + O₂ → CO₂ en CO₂ + C → 2 CO.','Hoogoven met zones, temperaturen, grondstoffen en reacties.'],
+  ['hoogoven-onderdelen','Uitgebreider: de onderdelen van een hoogoven uit elkaar getrokken.','Exploded view van een hoogoven met laadsysteem, mantel, bekleding, haard en blaasmonden.'],
   ['elektrolyse','Elektrolysebak met koolstofblokken in gesmolten aluminiumoxide; onderin vloeibaar aluminium.','Doorsnede van een elektrolysebak voor aluminium.'],
   ['legeringen','Brons, messing, amalgaam, soldeertin, rvs en goud in het dagelijks leven.','Een bronzen beeld, een messing kraan, een kies met amalgaam, een soldeerbout, een rvs-spoelbak en een gouden ring.']];
 let W=0,speel=null;
@@ -289,7 +320,7 @@ function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);ca
 function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Edel en onedel</h2><table><thead><tr><th>edel</th><th>onedel</th><th>zeer onedel</th></tr></thead><tbody><tr><td>goud, zilver, platina</td><td>ijzer, lood, aluminium, koper, zink</td><td>natrium, kalium, barium, calcium</td></tr></tbody></table>
     <p class="small">Zware metalen: cadmium, kwik, lood en tin.</p></section>
@@ -303,7 +334,7 @@ function renderUitleg(){const w=WALK[W];
     <table><thead><tr><th>staalsoort</th><th>ijzer</th><th>koolstof</th><th>kenmerk</th></tr></thead><tbody>${K.STAAL.map(s=>`<tr><td>${esc(s.naam)}</td><td>${esc(s.fe)}</td><td>${esc(s.c)}</td><td>${esc(s.eig)}</td></tr>`).join('')}</tbody></table>
     <p class="small">Een <b>blokschema</b> lees je van links naar rechts (of van boven naar beneden): in een blok staat een proces, bij de pijlen de stoffen.</p></section>
   <section class="card uitleg"><h2>Zo ziet het eruit</h2><p class="small">Illustraties gemaakt met AI: geen foto’s. Echte hoogovens en elektrolysebakken zijn veel groter.</p>
-    <div class="illus">${ILLUSTRATIES.map(([f,t,alt])=>`<figure><img src="beeld/${f}-illustratie.webp" alt="${esc(alt)}" loading="lazy" width="960" height="640"><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`;
+    <div class="illus">${ILLUSTRATIES.map(([f,t,alt])=>`<figure><a href="beeld/${f}-illustratie.webp" target="_blank" rel="noopener"><img src="beeld/${f}-illustratie.webp" alt="${esc(alt)}" loading="lazy" width="960" height="640"></a><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div></section>`;
   const ga=i=>gaWalk(i);$('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
   $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{ga(W+1);door();},minder()?2500:5500);};door();};}
