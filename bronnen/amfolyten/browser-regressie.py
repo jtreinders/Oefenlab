@@ -116,7 +116,7 @@ def run():
     page.locator('#animPlay').click();page.get_by_role('tab',name='Uitleg',exact=True).click();expect(page.locator('#animPlay')).to_have_text('Speel af')
     page.emulate_media(reduced_motion='reduce');page.get_by_role('tab',name='Vrij proberen',exact=True).click();page.locator('#animPlay').click()
     expect(page.locator('#animCanvas')).to_contain_text('Producten van protonoverdracht')
-    link=page.get_by_role('link',name='Alle onderdelen');expect(link).to_have_attribute('href',base+'/index.html#scheikunde')
+    link=page.get_by_role('link',name='Terug naar Scheikunde');expect(link).to_have_attribute('href',base+'/index.html#vak-scheikunde')
     assert not errors,errors
     assert not external,external
     assert not missing,missing
@@ -126,7 +126,7 @@ def run():
    for mode in ['geblokkeerd','beschadigd']:
     context=browser.new_context();page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('blocked','SecurityError')}})" if mode=='geblokkeerd' else "for(const key of ['rekenen','casussen','contexten','begrip'])localStorage.setItem('amfolyten_'+key,'{ kapot')")
-    page.goto(base+'/scheikunde/amfolyten/',wait_until='networkidle');page.locator('#rekenInvoer').fill('3,98e-6');page.locator('#rekenCheck').click();expect(page.locator('#rekenVolgende')).to_be_enabled();assert not errors,errors;context.close()
+    page.goto(base+'/scheikunde/amfolyten/#oefenen',wait_until='networkidle');page.locator('#rekenInvoer').fill('3,98e-6');page.locator('#rekenCheck').click();expect(page.locator('#rekenVolgende')).to_be_enabled();assert not errors,errors;context.close()
    (OUT/'browser.json').write_text(json.dumps({'browser':browser.version,'resultaten':results,'opslag':'geblokkeerd en beschadigd geslaagd'},indent=2)+'\n')
    browser.close()
  finally:

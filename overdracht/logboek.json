@@ -2688,5 +2688,24 @@
       "examentrainer/digitaal.html",
       "examentrainer/digitaal.js"
     ]
+  },
+  {
+    "id": "amfolyten-labopmaak",
+    "publicatiedatum": null,
+    "titel": "Amfolyten: tabbladen zoals in de andere labs",
+    "omschrijving": "Oefenen, Vrij proberen en Uitleg staan nu rechtsboven, net als in de andere labs. Je begint bij het verdelingsdiagram.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      981
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html"
+    ]
   }
 ]

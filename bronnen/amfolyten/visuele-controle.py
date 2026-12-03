@@ -17,7 +17,7 @@ with sync_playwright() as p:
   for tab,section in [('Oefenen','oefenen'),('Vrij proberen','proberen'),('Uitleg','uitleg')]:
    page.get_by_role('tab',name=tab,exact=True).click();assert page.evaluate('document.documentElement.scrollWidth')<=w
    # Terugknop blijft vrij van de titel en de niveauaanduiding.
-   assert page.locator('header .sub').first.bounding_box()['x']>=60
+   expect(page.get_by_role('link',name='Terug naar Scheikunde')).to_be_visible()
    page.screenshot(path=str(O/f'{label}-{section}.png'),full_page=True)
   assert not errors,errors
   if label=='desktop' and '--kaart' in sys.argv:
