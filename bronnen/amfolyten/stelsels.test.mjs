@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {STELSELS,AMFOLYTEN,KW,constanten,amfolytOplossing,benadering,fracties} from './stelsels.mjs';
+import {fosfaatUitNaH2PO4} from './fosfaat-model.mjs';
+import {SYSTEMEN} from './app.mjs';
+test('zelfde pKz-waarden als in het verdelingsdiagram',()=>{for(const id of Object.keys(SYSTEMEN))assert.deepEqual(SYSTEMEN[id].pKas,STELSELS[id].pKas,id)});
+test('NaH2PO4 geeft dezelfde pH als het bestaande fosfaatmodel',()=>{for(const c of [.001,.01,.1,1])assert.ok(Math.abs(amfolytOplossing('h2po4',c).pH-fosfaatUitNaH2PO4(c).pH)<1e-9,c)});
+test('ladingsbalans en massabalans kloppen voor alle amfolyten',()=>{for(const a of AMFOLYTEN)for(const c of [.001,.1,1]){const r=amfolytOplossing(a.id,c),s=STELSELS[a.stelsel],H=10**-r.pH;
+ const lading=H+a.kation*c+c*r.fracties.reduce((t,x,i)=>t+x*s.ladingen[i],0)-KW/H;assert.ok(Math.abs(lading)<1e-9*Math.max(c,1e-7),a.id+' '+c);
+ assert.ok(Math.abs(r.fracties.reduce((x,y)=>x+y)-1)<1e-12)}});
+test('zuur of basisch volgt uit Kz en Kb, en past bij de berekende pH',()=>{const verwacht={hco3:'base',h2po4:'zuur',hpo4:'base',hgly:'zuur',hso4:'zuur'};
+ for(const a of AMFOLYTEN){const k=constanten(a.id);assert.equal(k.overheerst,verwacht[a.id]);assert.equal(amfolytOplossing(a.id,.1).pH<7,k.overheerst==='zuur',a.id)}});
+test('benadering ½(pKz₁ + pKz₂) klopt bij 0,10 mol/L, behalve bij HSO₄⁻',()=>{for(const id of ['hco3','h2po4','hpo4','hgly'])assert.ok(Math.abs(benadering(id)-amfolytOplossing(id,.1).pH)<.1,id);
+ assert.ok(Math.abs(benadering('hso4')-amfolytOplossing('hso4',.1).pH)>1)});
+test('fracties: bij pH = pKz zijn de twee aangrenzende vormen gelijk',()=>{for(const s of Object.values(STELSELS))s.pKas.forEach((p,i)=>{const f=fracties(p,s.pKas);if(p>0)assert.ok(Math.abs(f[i]/f[i+1]-1)<1e-9)})});
+test('ongeldige invoer geweigerd',()=>{assert.throws(()=>amfolytOplossing('h2po4',0));assert.throws(()=>amfolytOplossing('h2po4',5));assert.throws(()=>constanten('xyz'))});

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Volledige Amfolyten-acceptatie via HTTP; optioneel CHROMIUM_EXECUTABLE instellen."""
-import json,os
+import json,os,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -45,11 +45,24 @@ def run():
     page.keyboard.press('End');expect(page.locator('#uitleg')).to_be_visible()
     page.keyboard.press('ArrowLeft');expect(page.locator('#proberen')).to_be_visible()
     page.get_by_role('tab',name='Oefenen',exact=True).click()
-    # Alle vier begripsvragen: goed én fout, zonder inhoud te verwijderen.
-    for i in range(4):
-     page.locator('#keuzen button').nth(1).click();expect(page.locator('#feedback')).to_contain_text('✗')
-     page.locator('#keuzen button').first.click();expect(page.locator('#feedback')).to_contain_text('✓')
-     page.locator('#nieuweVraag').click()
+    # Leerpad: zes stappen in beeld; één volledige ronde (eerste vraag fout, daarna goed) en één beheerste ronde.
+    expect(page.locator('#leerpad .path li')).to_have_count(6)
+    def ronde(stap,eerste_fout):
+     page.locator(f'[data-start={stap}]').click()
+     for i in range(6):
+      q=page.evaluate('window.__amfolytLeerpad.vraag()')
+      fout=eerste_fout and i==0
+      if q['soort']=='keuze':
+       page.locator('#leerpad [data-k]').nth((q['goed']+1)%len(q['opties']) if fout else q['goed']).click()
+      else:
+       page.locator('#lpIn').fill('1' if fout else f"{q['antwoord']:.6g}".replace('.',','));page.locator('#lpIn').press('Enter')
+      expect(page.locator('#lpFb')).to_contain_text('✗' if fout else '✓')
+      page.locator('#lpVerder').click()
+     expect(page.locator('#leerpad h3')).to_contain_text(('5' if eerste_fout else '6')+' van 6')
+     page.locator('#lpTerug').click()
+    ronde('herken',True);ronde('rekenen',False)
+    expect(page.locator('#leerpad [data-start=rekenen]').locator('xpath=../..')).to_have_class(re.compile('mastered'))
+    page.reload(wait_until='networkidle');expect(page.locator('#leerpad .mastered')).to_have_count(2)
     # Het volledige rekenleerpad: iedere stap moet door de echte UI.
     tasks=page.evaluate("async()=>{const m=await import('./rekenen.js');return Array.from({length:6},(_,i)=>m.maakOpgave(i))}")
     for i,task in enumerate(tasks):

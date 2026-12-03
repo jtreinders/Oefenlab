@@ -1,6 +1,6 @@
 # Amfolyten – proefversie 6 vwo
 
-`bronnen/amfolyten/` bevat de volledige appbron. `build.py` kopieert uitsluitend de tien appbronnen plus negen .js-varianten voor hosting naar `site/scheikunde/amfolyten/`. Bewerk de bron en bouw opnieuw; `--check` schrijft niets.
+`bronnen/amfolyten/` bevat de volledige appbron. Sinds 03-12-2026 (#982): `stelsels.mjs` (gedeelde pKz-waarden en het algemene amfolytmodel met massa- en ladingsbalans), `leerpad.mjs` + `leerpad-ui.mjs` (zes stappen met gegenereerde vragen), `uitleg-walk.mjs` (uitleg stap voor stap) en `zuurbasisch-ui.mjs` (voorspellen in Vrij proberen). De vaste begripsvragen zitten nu in het leerpad. `build.py` kopieert uitsluitend de appbronnen (zie FILES in build.py) plus de .js-varianten voor hosting naar `site/scheikunde/amfolyten/`. Bewerk de bron en bouw opnieuw; `--check` schrijft niets.
 
 ```sh
 python3 bronnen/amfolyten/build.py
