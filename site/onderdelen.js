@@ -715,6 +715,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/deeltjeslab.html"
   },
   {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Bindingen en roosters",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Draai metaalroosters, ionroosters, ijs en diamant in 3D. Verschuif een laag, laat een stof smelten en zie welke binding verbreekt. Met waterstofbruggen en een niveau voor hbo/wo.",
+    plaatje: "img/bindingen.jpg",
+    bestand: "scheikunde/bindingen/"
+  },
+  {
     vak: "scheikunde", onderwerp: "formules",
     titel: "Formules en namen",
     schooltype: "vmbo", bouw: "bovenbouw",
