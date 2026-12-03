@@ -23,6 +23,12 @@ export const DEELTJES = {
   h: {naam: 'waterstofatoom', f: 'H', kleur: '#ffffff', r: 32},
   si: {naam: 'siliciumatoom', f: 'Si', kleur: '#d9b36a', r: 80},
   e: {naam: 'vrij elektron', f: 'e⁻', kleur: '#1f5fae', r: 18},
+  n: {naam: 'stikstofatoom', f: 'N', kleur: '#3050f8', r: 60},
+  f: {naam: 'fluooratoom', f: 'F', kleur: '#7cc94a', r: 55},
+  b: {naam: 'booratoom', f: 'B', kleur: '#f0a0a0', r: 65},
+  s: {naam: 'zwavelatoom', f: 'S', kleur: '#e6c32e', r: 85},
+  p: {naam: 'fosforatoom', f: 'P', kleur: '#ff8000', r: 85},
+  cla: {naam: 'chlooratoom', f: 'Cl', kleur: '#1fb81f', r: 85},
 };
 
 /* binnen: binding binnen de deeltjes · tussen: binding tussen de deeltjes */
@@ -313,3 +319,98 @@ export const isGoed = (v, juist, marge = 0.02) => Number.isFinite(v) && Math.abs
 export const komma = (x, d = 2) => x.toFixed(d).replace('.', ',').replace('-', '−');
 /* Z en CN voor de stoffen in Vrij proberen (hbo/wo) */
 export const CEL = {cu: {Z: 4, CN: 12, cel: 'fcc'}, fe: {Z: 2, CN: 8, cel: 'bcc'}, nacl: {Z: 4, CN: 6, cel: 'steenzout'}, mgo: {Z: 4, CN: 6, cel: 'steenzout'}, diamant: {Z: 8, CN: 4, cel: 'diamant'}};
+
+/* =====================================================================
+   Polariteit en ruimtelijke bouw (vwo)
+   Elektronegativiteit zoals in tabellenboeken (Pauling, één decimaal).
+   Vuistregel: ΔEN ≤ 0,4 apolair; tussen niet-metalen altijd een atoombinding (polair als ΔEN > 0,4);
+   metaal met niet-metaal en ΔEN ≥ 1,7: ionbinding.
+   ===================================================================== */
+export const EN = {h: 2.1, li: 1.0, b: 2.0, c: 2.5, n: 3.0, o: 3.5, f: 4.0, na: 0.9, mg: 1.2, al: 1.5, si: 1.8, p: 2.1, s: 2.5, cla: 3.0, k: 0.8, ca: 1.0, br: 2.8, i: 2.5};
+export const SYMBOOL = {h: 'H', li: 'Li', b: 'B', c: 'C', n: 'N', o: 'O', f: 'F', na: 'Na', mg: 'Mg', al: 'Al', si: 'Si', p: 'P', s: 'S', cla: 'Cl', k: 'K', ca: 'Ca', br: 'Br', i: 'I'};
+const METALEN = new Set(['li', 'na', 'mg', 'al', 'k', 'ca']);
+export const dEN = (a, b) => Math.round(Math.abs(EN[a] - EN[b]) * 10) / 10;
+export function bindingType(a, b) {
+  const d = dEN(a, b), metaal = METALEN.has(a) !== METALEN.has(b);
+  if (metaal && d >= 1.7) return 'ionbinding';
+  return d <= 0.4 ? 'apolaire atoombinding' : 'polaire atoombinding';
+}
+/* moleculen: centraal atoom c, liganden [soort, bindingslengte in pm, bindingsorde], vrije elektronenparen vp op het centrale atoom */
+export const MOLECULEN = [
+  {id: 'ch4', naam: 'methaan', f: 'CH₄', c: 'c', lig: [['h', 109, 1], ['h', 109, 1], ['h', 109, 1], ['h', 109, 1]], vp: 0, hoek: '109,5'},
+  {id: 'nh3', naam: 'ammoniak', f: 'NH₃', c: 'n', lig: [['h', 101, 1], ['h', 101, 1], ['h', 101, 1]], vp: 1, hoek: 'ongeveer 107'},
+  {id: 'h2o', naam: 'water', f: 'H₂O', c: 'o', lig: [['h', 96, 1], ['h', 96, 1]], vp: 2, hoek: 'ongeveer 104,5'},
+  {id: 'co2m', naam: 'koolstofdioxide', f: 'CO₂', c: 'c', lig: [['o', 116, 2], ['o', 116, 2]], vp: 0, hoek: '180'},
+  {id: 'hcn', naam: 'waterstofcyanide', f: 'HCN', c: 'c', lig: [['n', 116, 3], ['h', 107, 1]], vp: 0, hoek: '180'},
+  {id: 'bf3', naam: 'boortrifluoride', f: 'BF₃', c: 'b', lig: [['f', 131, 1], ['f', 131, 1], ['f', 131, 1]], vp: 0, hoek: '120'},
+  {id: 'ch2o', naam: 'methanal', f: 'CH₂O', c: 'c', lig: [['o', 121, 2], ['h', 110, 1], ['h', 110, 1]], vp: 0, hoek: 'ongeveer 120'},
+  {id: 'so2', naam: 'zwaveldioxide', f: 'SO₂', c: 's', lig: [['o', 143, 2], ['o', 143, 2]], vp: 1, hoek: 'ongeveer 119'},
+  {id: 'so3', naam: 'zwaveltrioxide', f: 'SO₃', c: 's', lig: [['o', 142, 2], ['o', 142, 2], ['o', 142, 2]], vp: 0, hoek: '120'},
+  {id: 'ccl4', naam: 'tetrachloormethaan', f: 'CCl₄', c: 'c', lig: [['cla', 177, 1], ['cla', 177, 1], ['cla', 177, 1], ['cla', 177, 1]], vp: 0, hoek: '109,5'},
+  {id: 'chcl3', naam: 'trichloormethaan (chloroform)', f: 'CHCl₃', c: 'c', lig: [['h', 109, 1], ['cla', 177, 1], ['cla', 177, 1], ['cla', 177, 1]], vp: 0, hoek: 'ongeveer 109,5'},
+  {id: 'pcl3', naam: 'fosfortrichloride', f: 'PCl₃', c: 'p', lig: [['cla', 204, 1], ['cla', 204, 1], ['cla', 204, 1]], vp: 1, hoek: 'ongeveer 100'},
+  {id: 'of2', naam: 'zuurstofdifluoride', f: 'OF₂', c: 'o', lig: [['f', 141, 1], ['f', 141, 1]], vp: 2, hoek: 'ongeveer 103'},
+  {id: 'sih4', naam: 'silaan', f: 'SiH₄', c: 'si', lig: [['h', 148, 1], ['h', 148, 1], ['h', 148, 1], ['h', 148, 1]], vp: 0, hoek: '109,5'},
+  {id: 'cs2', naam: 'koolstofdisulfide', f: 'CS₂', c: 'c', lig: [['s', 155, 2], ['s', 155, 2]], vp: 0, hoek: '180'},
+];
+export const mol = id => MOLECULEN.find(m => m.id === id);
+export const omringingsgetal = m => m.lig.length + m.vp;
+export const BOUW = {2: 'lineair', 3: 'vlakke driehoek', 4: 'tetraëder'};
+export const IDEAAL = {2: '180', 3: '120', 4: '109,5'};
+/* richtingen van de elektronenparen; vrije paren nemen de eerste plaatsen in */
+const T = 1 / Math.sqrt(3);
+export const RICHTINGEN = {
+  2: [[0, 0, 1], [0, 0, -1]],
+  3: [[0, 0, 1], [Math.sqrt(3) / 2, 0, -.5], [-Math.sqrt(3) / 2, 0, -.5]],
+  4: [[0, 0, 1], [Math.sqrt(8 / 9), 0, -1 / 3], [-Math.sqrt(2 / 9), Math.sqrt(2 / 3), -1 / 3], [-Math.sqrt(2 / 9), -Math.sqrt(2 / 3), -1 / 3]],
+};
+void T;
+/* welke plaatsen krijgen de liganden en de vrije paren? Bij twee vrije paren liggen de liganden in het xz-vlak (goed in beeld) */
+export function plaatsen(m) {
+  const r = RICHTINGEN[omringingsgetal(m)];
+  return m.vp === 2 ? {lig: r.slice(0, 2), vp: r.slice(2)} : {lig: r.slice(m.vp), vp: r.slice(0, m.vp)};
+}
+/* lading per atoom: −1 (δ−), +1 (δ+) of 0, en de som van de bindingsdipolen (van δ+ naar δ−) */
+export function polariteit(m) {
+  const r = plaatsen(m).lig, lad = [0, ...m.lig.map(() => 0)], som = [0, 0, 0];
+  m.lig.forEach(([t], k) => {
+    if (bindingType(m.c, t) === 'apolaire atoombinding') return;
+    const teken = Math.sign(EN[t] - EN[m.c]);           // + : ligand trekt harder (ligand δ−)
+    lad[k + 1] = -teken; lad[0] = teken;
+    for (let q = 0; q < 3; q++) som[q] += teken * dEN(m.c, t) * r[k][q];
+  });
+  const grootte = Math.hypot(...som);
+  return {ladingen: lad, som, dipool: grootte > 1e-6, polaireBindingen: lad.some(x => x !== 0)};
+}
+export function molecuul(id) {
+  const m = mol(id), pl = plaatsen(m);
+  const deeltjes = [{t: m.c, p: [0, 0, 0]}], bindingen = [];
+  m.lig.forEach(([t, l, orde], k) => { const d = pl.lig[k]; deeltjes.push({t, p: d.map(x => x * l)}); bindingen.push([0, k + 1, orde]); });
+  const vrijeParen = pl.vp.map(d => d.map(x => x * 70));
+  const pol = polariteit(m);
+  return {deeltjes, bindingen, vrijeParen, ladingen: pol.ladingen, dipool: pol.dipool ? pol.som : null, molecuul: true};
+}
+
+/* ---------- vraaggeneratoren (vwo) ---------- */
+export const PAREN = [['h', 'cla'], ['h', 'o'], ['c', 'h'], ['c', 'o'], ['n', 'h'], ['c', 'cla'], ['s', 'o'], ['c', 's'], ['na', 'cla'], ['mg', 'o'], ['k', 'f'], ['ca', 'cla'],
+  ['h', 'f'], ['p', 'h'], ['c', 'i'], ['h', 'h'], ['b', 'f'], ['li', 'f'], ['c', 'n'], ['s', 'h'], ['o', 'f'], ['si', 'o']];
+export function genPolair(rng = Math.random) {
+  const [a, b] = kies(PAREN, rng), type = bindingType(a, b), d = dEN(a, b);
+  return {soort: 'polair', a, b, d, type, negatief: type === 'polaire atoombinding' ? (EN[a] > EN[b] ? a : b) : null, label: 'polaire binding'};
+}
+export function genBouw(rng = Math.random) { const m = kies(MOLECULEN, rng); return {soort: 'bouw', m, n: omringingsgetal(m), label: 'ruimtelijke bouw'}; }
+export function genDipool(rng = Math.random) { const m = kies(MOLECULEN, rng), p = polariteit(m); return {soort: 'dipool', m, polaire: p.polaireBindingen, dipool: p.dipool, label: 'dipoolmolecuul'}; }
+export function vormNaam(m) {
+  const n = omringingsgetal(m);
+  if (!m.vp) return BOUW[n];
+  return n === 4 && m.vp === 1 ? 'piramide (tetraëder met één vrij elektronenpaar)' : n === 4 ? 'gebogen (tetraëder met twee vrije elektronenparen)' : 'gebogen (vlakke driehoek met één vrij elektronenpaar)';
+}
+export function dipoolUitleg(m) {
+  const p = polariteit(m);
+  if (!p.polaireBindingen) return `Alle bindingen in ${m.f} zijn apolair (ΔEN ≤ 0,4). Er zijn geen partiële ladingen: geen dipoolmolecuul.`;
+  if (p.dipool) return `${m.f} heeft polaire bindingen, en door de ruimtelijke bouw ligt de δ+-kant tegenover de δ−-kant. Het is een dipoolmolecuul.`;
+  return `${m.f} heeft wel polaire bindingen, maar de bouw is symmetrisch: het midden van de δ+ en van de δ− valt samen. Het is geen dipoolmolecuul.`;
+}
+/* valentie-elektronen van het centrale atoom: vrije paren = (valentie − som bindingsordes) / 2 */
+export const VALENTIE = {b: 3, c: 4, si: 4, n: 5, p: 5, o: 6, s: 6};
+export const vrijeParenUit = m => (VALENTIE[m.c] - m.lig.reduce((t, l) => t + l[2], 0)) / 2;

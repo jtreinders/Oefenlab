@@ -250,7 +250,7 @@ window.LEREN_LABS = [
   { id: 'energie', titel: 'Energie bij reacties', vak: 'scheikunde', bestand: '../scheikunde/energie/index.html', oefen: 'hash',
     banken: [{ bank: 'energie-bij-reacties', ld: ['exoendo', 'diagram', 'reactiewarmte', 'co2', 'calorimeter', 'rendement'] }] },
   { id: 'bindingen', titel: 'Bindingen en roosters', vak: 'scheikunde', bestand: '../scheikunde/bindingen/index.html', oefen: 'hash',
-    banken: [{ bank: 'bindingen', ld: ['soort', 'atoombinding', 'molecuul', 'hbrug', 'metaal', 'ion', 'verbreken'] }] },
+    banken: [{ bank: 'bindingen', ld: ['soort', 'atoombinding', 'polair', 'bouw', 'molecuul', 'hbrug', 'metaal', 'ion', 'verbreken'] }] },
   { id: 'buffers', titel: 'Buffers', vak: 'scheikunde', bestand: '../scheikunde/buffers/index.html',
     banken: [{ bank: 'buffers', ld: ['ph', 'werking', 'phbuffer', 'toevoegen', 'bereiden', 'verdunnen', 'context'] }] },
 
