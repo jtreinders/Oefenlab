@@ -1,0 +1,733 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json",
+  "$defs": {
+    "bron": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "soort",
+        "toestemming"
+      ],
+      "properties": {
+        "soort": {
+          "enum": [
+            "papier",
+            "digitaal",
+            "school",
+            "methode",
+            "ai",
+            "oefening",
+            "import",
+            "synthetisch"
+          ]
+        },
+        "bronId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "vermelding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licentie": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rechthebbende": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bewijsUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "toestemming": {
+          "enum": [
+            "onbekend",
+            "alleen-eigen-gebruik",
+            "toegestaan",
+            "beperkt",
+            "uitgesloten"
+          ]
+        }
+      }
+    },
+    "inhoud": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formaat",
+        "waarde"
+      ],
+      "properties": {
+        "formaat": {
+          "enum": [
+            "tekst",
+            "html",
+            "mathml"
+          ]
+        },
+        "waarde": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "versie",
+    "bron",
+    "inhoud",
+    "interacties",
+    "beoordeling"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+    },
+    "versie": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bron": {
+      "$ref": "#/$defs/bron"
+    },
+    "inhoud": {
+      "$ref": "#/$defs/inhoud"
+    },
+    "deelvragen": {
+      "type": "array",
+      "items": {
+        "$ref": "#"
+      },
+      "minItems": 1
+    },
+    "interacties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "configuratie"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "type": {
+            "enum": [
+              "keuze-een",
+              "keuze-meer",
+              "korte-tekst",
+              "lange-tekst",
+              "getal",
+              "open",
+              "extern"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "configuratie": {
+            "type": "object"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "keuze-een"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "opties"
+                  ],
+                  "properties": {
+                    "opties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+                          },
+                          "label": {
+                            "$ref": "#/$defs/inhoud"
+                          }
+                        }
+                      },
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "keuze-meer"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "opties"
+                  ],
+                  "properties": {
+                    "opties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "label"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+                          },
+                          "label": {
+                            "$ref": "#/$defs/inhoud"
+                          }
+                        }
+                      },
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "korte-tekst"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [],
+                  "properties": {
+                    "maxLengte": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "lange-tekst"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [],
+                  "properties": {
+                    "maxLengte": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "getal"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [],
+                  "properties": {
+                    "eenheid": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "toegestaneEenheden": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "open"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [],
+                  "properties": {}
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "extern"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "configuratie": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "component",
+                    "versie"
+                  ],
+                  "properties": {
+                    "component": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+                    },
+                    "versie": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "configuratie": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "contextIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+      },
+      "uniqueItems": true
+    },
+    "mediaIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+      },
+      "uniqueItems": true
+    },
+    "punten": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "beoordeling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "onbekend",
+            "automatisch",
+            "handmatig",
+            "gemengd"
+          ]
+        },
+        "regels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "interactieId",
+              "regel"
+            ],
+            "properties": {
+              "interactieId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+              },
+              "regel": {
+                "enum": [
+                  "exact",
+                  "getal",
+                  "rubriek",
+                  "keuzematch"
+                ]
+              },
+              "verwachteWaarden": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "array"
+                  ]
+                }
+              },
+              "tolerantie": {
+                "type": "number",
+                "minimum": 0
+              },
+              "eenheid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "afronding": {
+                "type": "string",
+                "minLength": 1
+              },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "beschrijving",
+                    "punten"
+                  ],
+                  "properties": {
+                    "beschrijving": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "punten": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "punten": {
+                "type": "number",
+                "minimum": 0
+              },
+              "deelpunten": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "waarde",
+                    "punten"
+                  ],
+                  "properties": {
+                    "waarde": {
+                      "type": [
+                        "string",
+                        "number",
+                        "array"
+                      ]
+                    },
+                    "punten": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "regel": {
+                      "const": "getal"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "verwachteWaarden",
+                    "tolerantie"
+                  ],
+                  "properties": {
+                    "verwachteWaarden": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "regel": {
+                      "const": "rubriek"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "criteria"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "regel": {
+                      "enum": [
+                        "exact",
+                        "keuzematch"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "verwachteWaarden"
+                  ]
+                }
+              }
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "onbekend"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "regels"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "regels"
+            ]
+          }
+        }
+      ]
+    },
+    "feedback": {
+      "$ref": "#/$defs/inhoud"
+    },
+    "classificatie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "rtti": {
+          "enum": [
+            "R",
+            "T1",
+            "T2",
+            "I"
+          ]
+        },
+        "obit": {
+          "enum": [
+            "O",
+            "B",
+            "I",
+            "T"
+          ]
+        },
+        "referentieniveaus": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "leerdoelen": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "uniqueItems": true
+        },
+        "moeilijkheid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "bron": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toetsterm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vaardigheid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fouttag": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "psychometrie": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "populatie",
+          "methode"
+        ],
+        "properties": {
+          "populatie": {
+            "type": "string",
+            "minLength": 1
+          },
+          "methode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pWaarde": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "discriminatie": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "aantal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "meetdatum": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "toetslab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "bankId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+        },
+        "vraagId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+        },
+        "groep": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+        },
+        "familie": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "properties": {
+        "interacties": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "deelvragen"
+      ]
+    }
+  ]
+}

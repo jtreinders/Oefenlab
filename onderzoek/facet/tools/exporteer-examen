@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Exporteer een neutrale observatie van een openbare examenvermelding."""
+import argparse
+
+from facet_data import read_json, write_json
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("catalogus")
+parser.add_argument("proef")
+parser.add_argument("bron_id")
+parser.add_argument("uitvoer")
+args = parser.parse_args()
+try:
+    row = next((r for r in read_json(args.catalogus) if r['bron_id'] == args.bron_id), None)
+    if row is None:
+        parser.error("Bron-ID ontbreekt in de catalogus")
+    sample = next((r for r in read_json(args.proef) if r['bron_id'] == args.bron_id), None)
+    write_json(args.uitvoer, {
+        'versie': '0.1',
+        'soort': 'examenobservatie',
+        'bron': {key: row.get(key) for key in ('bron_id', 'openbare_url', 'gebruiksvoorwaarden')},
+        'examenmetadata': {key: row.get(key) for key in (
+            'titel', 'vak', 'schooltype', 'niveau', 'examenjaar', 'variant', 'tijdvak',
+            'aantal_vragen', 'aantal_onderdelen', 'max_score', 'multimedia',
+        )},
+        'observatie': sample,
+        'toetsinhoud': None,
+        'beoordeling': None,
+    })
+except (OSError, ValueError):
+    parser.error("Kan de invoer of uitvoer niet verwerken")

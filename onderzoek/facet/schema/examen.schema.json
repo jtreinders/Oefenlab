@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jtreinders.nl/schema/onderzoek/facet/examen-v0.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersie",
+    "id",
+    "titel",
+    "bron",
+    "onderdelen",
+    "vragen"
+  ],
+  "properties": {
+    "schemaVersie": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+    },
+    "titel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bron": {
+      "$ref": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json#/$defs/bron"
+    },
+    "vak": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schooltype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "niveau": {
+      "type": "string",
+      "minLength": 1
+    },
+    "examenjaar": {
+      "type": "integer",
+      "minimum": 1900
+    },
+    "tijdvak": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maximaleScore": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "presentatie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "taal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duurSeconden": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "toonScore": {
+          "type": "boolean"
+        },
+        "bronNaastVraag": {
+          "type": "boolean"
+        },
+        "navigatie": {
+          "enum": [
+            "lineair",
+            "vrij"
+          ]
+        }
+      }
+    },
+    "hulpmiddelen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "onderdelen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vraagIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "titel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vraagIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "lineair": {
+            "type": "boolean"
+          },
+          "contextIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+            },
+            "uniqueItems": true
+          },
+          "hulpmiddelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "contexten": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "inhoud"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "inhoud": {
+            "$ref": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json#/$defs/inhoud"
+          },
+          "mediaIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "vragen": {
+      "type": "array",
+      "items": {
+        "$ref": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json"
+      },
+      "minItems": 1
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "mime",
+          "bron"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$"
+          },
+          "mime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bron": {
+            "$ref": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json#/$defs/bron"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transcript": {
+            "$ref": "https://jtreinders.nl/schema/onderzoek/facet/vraag-v0.json#/$defs/inhoud"
+          },
+          "pad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "afnamebeleid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "pauze": {
+          "type": "boolean"
+        },
+        "hervatten": {
+          "type": "boolean"
+        },
+        "antwoordenWijzigen": {
+          "type": "boolean"
+        },
+        "uitsluitendSynthetischeGegevens": {
+          "type": "boolean"
+        }
+      }
+    },
+    "psychometrie": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "populatie",
+          "methode"
+        ],
+        "properties": {
+          "populatie": {
+            "type": "string",
+            "minLength": 1
+          },
+          "methode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pWaarde": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "discriminatie": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "aantal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "meetdatum": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

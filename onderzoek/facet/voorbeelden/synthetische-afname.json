@@ -1,0 +1,13 @@
+{
+  "id": "syn-afname-1",
+  "examenId": "syn-examen",
+  "examenVersie": "0.1",
+  "synthetisch": true,
+  "antwoorden": [
+    {
+      "vraagId": "syn-keuze",
+      "interactieId": "keuze",
+      "waarde": "a"
+    }
+  ]
+}
