@@ -67,10 +67,10 @@ export const AANTONEN={o2:['gloeiende houtspaander','gaat feller gloeien'],h2:['
 
 /* ---------- verbrandingsproducten voorspellen ---------- */
 export const BRANDSTOFFEN=[
-  {naam:'methaan (aardgas)',f:'CH₄',el:['C','H']},{naam:'propaan',f:'C₃H₈',el:['C','H']},{naam:'butaan',f:'C₄H₁₀',el:['C','H']},
-  {naam:'octaan (in benzine)',f:'C₈H₁₈',el:['C','H']},{naam:'ethanol (alcohol)',f:'C₂H₆O',el:['C','H','O']},{naam:'glucose',f:'C₆H₁₂O₆',el:['C','H','O']},
-  {naam:'waterstof',f:'H₂',el:['H']},{naam:'koolstof',f:'C',el:['C']},{naam:'zwavel',f:'S',el:['S']},{naam:'waterstofsulfide',f:'H₂S',el:['H','S']},
-  {naam:'koolstofdisulfide',f:'CS₂',el:['C','S']},
+  {naam:'methaan (aardgas)',f:'CH₄',id:'methaan',vgl:'CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(g)',el:['C','H']},{naam:'propaan',f:'C₃H₈',id:'propaan',vgl:'C₃H₈(g) + 5 O₂(g) → 3 CO₂(g) + 4 H₂O(g)',el:['C','H']},{naam:'butaan',f:'C₄H₁₀',id:'butaan',vgl:'2 C₄H₁₀(g) + 13 O₂(g) → 8 CO₂(g) + 10 H₂O(g)',el:['C','H']},
+  {naam:'octaan (in benzine)',f:'C₈H₁₈',id:'octaan',vgl:'2 C₈H₁₈(l) + 25 O₂(g) → 16 CO₂(g) + 18 H₂O(g)',el:['C','H']},{naam:'ethanol (alcohol)',f:'C₂H₆O',id:'ethanol',vgl:'C₂H₆O(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(g)',el:['C','H','O']},{naam:'glucose',f:'C₆H₁₂O₆',id:'glucose',vgl:'C₆H₁₂O₆(s) + 6 O₂(g) → 6 CO₂(g) + 6 H₂O(g)',el:['C','H','O']},
+  {naam:'waterstof',f:'H₂',id:'waterstof',vgl:'2 H₂(g) + O₂(g) → 2 H₂O(g)',el:['H']},{naam:'koolstof',f:'C',id:'koolstof',vgl:'C(s) + O₂(g) → CO₂(g)',el:['C']},{naam:'zwavel',f:'S',id:'zwavel',vgl:'S(s) + O₂(g) → SO₂(g)',el:['S']},{naam:'waterstofsulfide',f:'H₂S',id:'h2s',vgl:'2 H₂S(g) + 3 O₂(g) → 2 H₂O(g) + 2 SO₂(g)',el:['H','S']},
+  {naam:'koolstofdisulfide',f:'CS₂',id:'cs2',vgl:'CS₂(l) + 3 O₂(g) → CO₂(g) + 2 SO₂(g)',el:['C','S']},
 ];
 export const OXIDE={C:'koolstofdioxide',H:'water',S:'zwaveldioxide'};
 export const OXIDEF={C:'CO₂',H:'H₂O',S:'SO₂'};
@@ -208,7 +208,37 @@ function l7(){
       keuze('Kies de verbrandingsproducten.',goed,alles,{kern:true,hint:'C → koolstofdioxide (CO₂), H → water (H₂O), S → zwaveldioxide (SO₂).'})]};
 }
 
+/* ---------- reacties die je met deeltjes kunt bekijken (gedeeld/reactie-animatie.js) ---------- */
+export const REACTIES=[
+  {id:'ontl-suiker',naam:'suiker ontleden (vereenvoudigd)',vgl:'C₁₂H₂₂O₁₁(s) → 12 C(s) + 11 H₂O(g)',groep:'Ontleden met warmte',model:'De brandbare walm is weggelaten.'},
+  {id:'ontl-hout',naam:'hout, brood of papier ontleden (model: cellulose)',vgl:'C₆H₁₀O₅(s) → 6 C(s) + 5 H₂O(g)',groep:'Ontleden met warmte',model:'Hout, brood en papier zijn mengsels; het model gebruikt één bouwsteen van cellulose. De witte rook is weggelaten.'},
+  {id:'ontl-hgo',naam:'kwikoxide ontleden',vgl:'2 HgO(s) → 2 Hg(l) + O₂(g)',groep:'Ontleden met warmte'},
+  {id:'ontl-kclo3',naam:'kaliumchloraat ontleden',vgl:'2 KClO₃(s) → 2 KCl(s) + 3 O₂(g)',groep:'Ontleden met warmte'},
+  {id:'ontl-agcl',naam:'zilverchloride ontleden (fotolyse)',vgl:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)',groep:'Ontleden met licht'},
+  {id:'ontl-water',naam:'water ontleden (elektrolyse)',vgl:'2 H₂O(l) → 2 H₂(g) + O₂(g)',groep:'Ontleden met stroom'},
+  {id:'ontl-nacl',naam:'gesmolten natriumchloride ontleden',vgl:'2 NaCl(l) → 2 Na(l) + Cl₂(g)',groep:'Ontleden met stroom'},
+  {id:'ontl-al2o3',naam:'gesmolten aluminiumoxide ontleden',vgl:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)',groep:'Ontleden met stroom'},
+  {id:'nitro',naam:'nitroglycerine ontleedt (ontploffing)',vgl:NITRO.vgl,groep:'Toepassingen'},
+  {id:'verbr-suiker',naam:'suiker verbranden',vgl:'C₁₂H₂₂O₁₁(s) + 12 O₂(g) → 12 CO₂(g) + 11 H₂O(g)',groep:'Verbranden'},
+  {id:'verbr-hout',naam:'hout verbranden (model: cellulose)',vgl:'C₆H₁₀O₅(s) + 6 O₂(g) → 6 CO₂(g) + 5 H₂O(g)',groep:'Verbranden',model:'Hout is een mengsel; het model gebruikt één bouwsteen van cellulose.'},
+  ...BRANDSTOFFEN.map(b=>({id:'brand-'+b.id,naam:`${b.naam} verbranden`,vgl:b.vgl,groep:'Verbranden'})),
+  {id:'aant-o2',naam:'zuurstof aantonen: de gloeiende houtspaander (koolstof) verbrandt feller',vgl:'C(s) + O₂(g) → CO₂(g)',groep:'Aantonen'},
+  {id:'aant-co2',naam:'koolstofdioxide aantonen: kalkwater wordt troebel',vgl:'CO₂(g) + Ca(OH)₂(aq) → CaCO₃(s) + H₂O(l)',groep:'Aantonen',model:'Kalkwater is een oplossing van calciumhydroxide; het witte troebel is calciumcarbonaat.'},
+  {id:'aant-h2o',naam:'water aantonen: wit kopersulfaat wordt blauw',vgl:'CuSO₄(s) + 5 H₂O(l) → CuSO₄·5H₂O(s)',groep:'Aantonen',model:'Blauw kopersulfaat bevat kristalwater.'},
+];
+export const reactie=id=>REACTIES.find(r=>r.id===id);
+/* welke reactie hoort bij een labtafelproef */
+export function reactieVanProef(stofId,energieId){const s=stof(stofId),r=probeer(stofId,energieId);
+  if(r.soort==='verbranding')return s.id==='suiker'?'verbr-suiker':s.org?'verbr-hout':'brand-'+s.id;
+  if(r.soort==='ontleding')return s.org&&s.id!=='suiker'?'ontl-hout':'ontl-'+s.id;return null;}
+function reactieBij(q){const b=q.beeld||{},a=q.ask||'';
+  if(q.level===2&&q.tag==='ontleding of verbranding'){if(a.includes('methaan'))return 'brand-methaan';if(a.includes('zwavel(s)'))return 'brand-zwavel';if(a.includes('HgO'))return 'ontl-hgo';if(a.includes('suiker'))return 'ontl-suiker';if(a.includes('hout(s) + zuurstof'))return 'verbr-hout';return 'ontl-hout';}
+  if(b.modus==='labtafel'&&b.stof&&b.energie)return reactieVanProef(b.stof,b.energie);
+  if(b.modus==='toepassing')return b.wat==='dynamiet'?'nitro':b.wat==='waterstof'?'ontl-water':'ontl-al2o3';
+  if(b.modus==='aantonen')return {o2:'aant-o2',h2:'brand-waterstof',co2:'aant-co2',h2o:'aant-h2o'}[b.gas]||null;
+  if(q.tag==='verbrandingsproducten'){const br=BRANDSTOFFEN.find(x=>x.f===b.f);return br?'brand-'+br.id:null;}
+  return null;}
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6,7:l7};
-export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;return q;}
+export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}
 export {ENERGIE_ID};

@@ -17,6 +17,9 @@
 @keyframes flak{0%{transform:scaleY(.92)}100%{transform:scaleY(1.06)}}
 .stage.stil .bel,.stage.stil .flak{animation:none!important}
 @media (prefers-reduced-motion:reduce){.bel,.flak{animation:none}}
+.dctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.dctrl button{min-height:44px}
+.deeltjesknop{margin-top:8px}
 .rij2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.rij2{grid-template-columns:1fr}}
 .proefknoppen{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -26,6 +29,7 @@
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js"></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
@@ -44,7 +48,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld">
       <div class="vbar">
-        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="labtafel" aria-pressed="true">Labtafel</button><button type="button" data-m="aantonen" aria-pressed="false">Aantonen</button><button type="button" data-m="toepassing" aria-pressed="false">Toepassing</button></span>
+        <span class="seg vseg" role="group" aria-label="Beeld"><button type="button" data-m="labtafel" aria-pressed="true">Labtafel</button><button type="button" data-m="aantonen" aria-pressed="false">Aantonen</button><button type="button" data-m="toepassing" aria-pressed="false">Toepassing</button><button type="button" data-m="deeltjes" aria-pressed="false">Deeltjes</button></span>
         <span class="grow"></span>
         <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
       </div>
@@ -56,12 +60,13 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Nieuwe stoffen maken: stoffen veranderen (reactie, ontleding of verbranding, organische stoffen, zeven reactieverschijnselen), ontleden door warmte, licht en stroom, ontleedbare en niet-ontleedbare stoffen, en toepassingen (dynamiet, groene waterstof, aluminium uit bauxiet). Uit het hoofdstuk Chemische reacties: verbrandingsproducten voorspellen en aantoningsreacties. De 12 leerdoelen staan bij Oefentoetsen (bank <i>Ontleden en aantonen</i>) en in <i>Zo leer je dit</i>.</p>
-    <p><b>Model.</b> De labtafel laat per stof alleen de ontleding uit de leerstof zien; andere energiesoorten geven ‘er gebeurt niets’. Bij de elektrolyse van water is in de praktijk een beetje zout of zuur nodig om stroom te geleiden. Natriumchloride en aluminiumoxide worden gesmolten ontleed. Kaliumchloraat en kwikoxide: alleen als demonstratie; kwik is giftig. De zeven reactieverschijnselen volgen de methode (kleur, geur, smaak, warmte, rook, vlammen, licht).</p>
+    <p><b>Model.</b> De labtafel laat per stof alleen de ontleding uit de leerstof zien; andere energiesoorten geven ‘er gebeurt niets’. Bij de elektrolyse van water is in de praktijk een beetje zout of zuur nodig om stroom te geleiden. Natriumchloride en aluminiumoxide worden gesmolten ontleed. <b>Deeltjes:</b> elke reactie kan als deeltjesanimatie (gedeeld/reactie-animatie.js). Hout, brood en papier zijn mengsels; de animatie gebruikt één bouwsteen van cellulose (C₆H₁₀O₅) en laat de witte rook weg. Bij suiker ontbreekt de brandbare walm. Zouten en metalen staan als losse formule-eenheden. Kaliumchloraat en kwikoxide: alleen als demonstratie; kwik is giftig. De zeven reactieverschijnselen volgen de methode (kleur, geur, smaak, warmte, rook, vlammen, licht).</p>
     <p><b>Verder.</b> Kloppend maken: <a href="../reactielab.html">Reactievergelijkingen</a>; verbranden en blussen: <a href="../verbranding/">Verbranden en blussen</a>; aluminium en de hoogoven: <a href="../metalen/">Metalen</a>.</p>
   </details>
 </div>
 <script type="module">
 import * as K from './kern.js';
+import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -75,7 +80,7 @@ const groot=s=>s[0].toUpperCase()+s.slice(1);
 /* =====================================================================
    BEELD
    ===================================================================== */
-const B={modus:'labtafel',stof:'suiker',energie:'warmte',klaar:false,gas:'o2',test:'spaander',wat:'dynamiet',stap:0,f:'',naam:'',toon:false,gepauzeerd:false};
+const B={reactie:'ontl-water',t:0,modus:'labtafel',stof:'suiker',energie:'warmte',klaar:false,gas:'o2',test:'spaander',wat:'dynamiet',stap:0,f:'',naam:'',toon:false,gepauzeerd:false};
 const SVG0='<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="260" fill="#fff"/>';
 const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${esc(t)}</text>`;
 const bellen=(x,y,n,r=3)=>Array.from({length:n},(_,i)=>`<circle class="bel" cx="${x+(i%3)*6-6}" cy="${y-(i%4)*4}" r="${r}" fill="#fff" stroke="#1d211c" stroke-width="1" style="animation-delay:${(i%5)*.35}s"/>`).join('');
@@ -150,12 +155,31 @@ function tekenFormule(){
   else svg+=T(180,160,B.f,{a:'middle',w:700,s:44});
   return [svg+'</svg>',`Formule ${B.f}${B.toon?`: ${K.atoomsoorten(B.f)} atoomsoort(en)`:''}.`];
 }
-function tekenBeeld(){const f={labtafel:tekenLabtafel,aantonen:tekenAantonen,toepassing:tekenToepassing,formule:tekenFormule}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
+/* ---------- deeltjes: elke reactie met atomen die loslaten en opnieuw binden ---------- */
+let stopDeeltjes=()=>{},SCENES={};
+const scene=id=>SCENES[id]||(SCENES[id]=maakScene(K.reactie(id).vgl));
+function tekenDeeltjes(){
+  const r=K.reactie(B.reactie)||K.REACTIES[0];
+  $('#beeld').innerHTML=`<div id="dsvg">${tekenScene(scene(r.id),B.t)}</div><div class="dctrl"><button type="button" class="btn" data-d="speel">▶ Speel af</button><button type="button" class="btn sec" data-d="voor" aria-pressed="${B.t===0}">Vóór</button><button type="button" class="btn sec" data-d="na" aria-pressed="${B.t===1}">Na</button></div>`;
+  $('#beeld').setAttribute('aria-label',`Deeltjes: ${r.naam}. ${r.vgl}`);
+  $('#beeld').querySelector('[data-d=speel]').onclick=()=>speelDeeltjes();
+  $('#beeld').querySelector('[data-d=voor]').onclick=()=>{stopDeeltjes();B.t=0;tekenBeeld();};
+  $('#beeld').querySelector('[data-d=na]').onclick=()=>{stopDeeltjes();B.t=1;tekenBeeld();};
+  caption(esc(r.vgl),esc(r.naam+(r.model?'. '+r.model:'')));
+}
+function speelDeeltjes(){stopDeeltjes();if(B.gepauzeerd)$('#pauze').click();const el=$('#dsvg');if(!el)return;
+  stopDeeltjes=speelReactie(el,scene(B.reactie),{klaar(){B.t=1;$('#beeld').querySelectorAll('[data-d=voor],[data-d=na]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d==='na')));}});}
+function toonDeeltjes(id,speel=true){if(!K.reactie(id))return;B.modus='deeltjes';B.reactie=id;B.t=0;tekenBeeld();
+  if(matchMedia('(max-width:880px)').matches)$('.viewer-card').scrollIntoView({block:'start',behavior:'smooth'});if(speel)speelDeeltjes();}
+const deeltjesKnop=id=>id&&K.reactie(id)?`<button type="button" class="btn sec deeltjesknop" data-deeltjes="${id}">▶ Bekijk de deeltjes</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-deeltjes]');if(b)toonDeeltjes(b.dataset.deeltjes);});
+function tekenBeeld(){stopDeeltjes();if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
+  const f={labtafel:tekenLabtafel,aantonen:tekenAantonen,toepassing:tekenToepassing,formule:tekenFormule}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
   document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
-function zetBeeld(b={}){Object.assign(B,{klaar:false,stap:0,toon:false,verberg:false},b);tekenBeeld();}
+function zetBeeld(b={}){Object.assign(B,{klaar:false,stap:0,toon:false,verberg:false,t:0},b);tekenBeeld();}
 function naStap(na){if(!na)return;Object.assign(B,na);tekenBeeld();}
-document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;tekenBeeld();if(TAB==='vrij'){V.onderdeel={labtafel:'labtafel',aantonen:'aantonen',toepassing:'toepassing'}[B.modus];bewaar('vrij',V);renderVrij();}});
-$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;B.t=0;tekenBeeld();if(TAB==='vrij'){V.onderdeel=B.modus;if(B.modus==='deeltjes')V.reactie=B.reactie;bewaar('vrij',V);renderVrij();}});
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;window.OefenlabAnimatie?.pause(B.gepauzeerd);$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* =====================================================================
@@ -212,7 +236,7 @@ function stapGoed(k){const s=Q.st[k];naStap(s.na);Q.stap=k+1;Q.focus=true;
   const melding=adapt(schoon);renderVraag();$('#fb'+k).className='fb good';$('#fb'+k).innerHTML='<b>Goed!</b>';
   caption(esc(last.opties[last.goed]),'Kijk naar het beeld.');
   const laatste=R.i===ROUND_LEN-1;
-  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px">${deeltjesKnop(Q.reactie)}<button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
   $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
   $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}
 function adapt(schoon){const i=SUPPORT.indexOf(R.support);
@@ -229,13 +253,15 @@ function renderResultaat(){$('#score').textContent='';
    VRIJ PROBEREN
    ===================================================================== */
 let V=lees('vrij',{onderdeel:'labtafel',stof:'suiker',energie:'warmte',gas:'o2',test:'spaander',brandstof:0,wat:'dynamiet',stap:0});
-const ONDERDELEN=[['labtafel','Labtafel: ontleden of verbranden'],['aantonen','Stoffen aantonen'],['verbranden','Verbrandingsproducten voorspellen'],['toepassing','Toepassingen: dynamiet, waterstof, aluminium']];
+const ONDERDELEN=[['labtafel','Labtafel: ontleden of verbranden'],['aantonen','Stoffen aantonen'],['verbranden','Verbrandingsproducten voorspellen'],['toepassing','Toepassingen: dynamiet, waterstof, aluminium'],['deeltjes','Reacties met deeltjes']];
+if(!K.reactie(V.reactie))V.reactie='ontl-water';
 if(!ONDERDELEN.some(o=>o[0]===V.onderdeel))V.onderdeel='labtafel';
 function startVrij(){const o=V.onderdeel;
   if(o==='labtafel')zetBeeld({modus:'labtafel',stof:V.stof,energie:V.energie});
   if(o==='aantonen')zetBeeld({modus:'aantonen',gas:V.gas,test:V.test});
   if(o==='verbranden'){const b=K.BRANDSTOFFEN[V.brandstof]||K.BRANDSTOFFEN[0];zetBeeld({modus:'formule',f:b.f,naam:b.naam});}
   if(o==='toepassing')zetBeeld({modus:'toepassing',wat:V.wat,stap:V.stap||0});
+  if(o==='deeltjes')zetBeeld({modus:'deeltjes',reactie:V.reactie});
   caption(esc(ONDERDELEN.find(x=>x[0]===o)[1]),'Hier zijn geen opgaven en geen score.');}
 const sel=(id,lijst,waarde,label)=>`<label class="small">${label}<br><select id="${id}">${lijst.map(([v,t])=>`<option value="${v}" ${String(v)===String(waarde)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
 function renderVrij(){
@@ -251,25 +277,29 @@ function renderVrij(){
     <div class="proefknoppen"><button type="button" class="btn" id="vgo">Verbrand volledig</button></div>`;
   if(o==='toepassing'){const max={dynamiet:2,waterstof:2,aluminium:K.ALU_STAPPEN.length-1}[V.wat];
     extra=`${sel('vw',[['dynamiet','Dynamiet (nitroglycerine)'],['waterstof','Groene waterstof'],['aluminium','Aluminium uit bauxiet']],V.wat,'Toepassing')}
-    <div class="proefknoppen"><button type="button" class="btn sec" id="vvor" ${(V.stap||0)<=0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="vvol" ${(V.stap||0)>=max?'disabled':''}>Volgende →</button></div>`;}
+    <div class="proefknoppen"><button type="button" class="btn sec" id="vvor" ${(V.stap||0)<=0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="vvol" ${(V.stap||0)>=max?'disabled':''}>Volgende →</button></div>${deeltjesKnop({dynamiet:'nitro',waterstof:'ontl-water',aluminium:'ontl-al2o3'}[V.wat])}`;}
+  if(o==='deeltjes'){const groepen=[...new Set(K.REACTIES.map(r=>r.groep))];
+    extra=`<label class="small" for="vr">Reactie (${K.REACTIES.length} reacties)</label><select id="vr">${groepen.map(g=>`<optgroup label="${esc(g)}">${K.REACTIES.filter(r=>r.groep===g).map(r=>`<option value="${r.id}" ${r.id===V.reactie?'selected':''}>${esc(r.naam)}</option>`).join('')}</optgroup>`).join('')}</select>
+      <p class="hand" id="vrvgl"></p><p class="small">Druk op <b>▶ Speel af</b> onder het beeld. De atomen laten los en vormen nieuwe stoffen. Van elke atoomsoort zijn er vóór en na evenveel.</p>`;}
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Op de labtafel kies je een stof en een soort energie. Ontleedt de stof, verbrandt hij of gebeurt er niets? Bij Aantonen test je een gas met een reagens.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (4 keuzes).</p>
+    <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (5 keuzes).</p>
     <div class="pick"><label class="small" for="vond">Onderdeel</label><select id="vond">${ONDERDELEN.map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></div>
     ${extra}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
   $('#vond').onchange=e=>{V.onderdeel=e.target.value;V.stap=0;bewaar('vrij',V);startVrij();renderVrij();};
   const fb=(h)=>{$('#vfb').className='fb info';$('#vfb').innerHTML=h;};
+  if(o==='deeltjes'){const tk=()=>{const r=K.reactie(V.reactie);$('#vrvgl').textContent=r.vgl+(r.model?' — '+r.model:'');};tk();$('#vr').onchange=()=>{V.reactie=$('#vr').value;bewaar('vrij',V);tk();toonDeeltjes(V.reactie,false);};}
   if(o==='labtafel'){const zet=()=>{V.stof=$('#vs').value;V.energie=$('#ve').value;bewaar('vrij',V);startVrij();$('#vfb').className='fb';$('#vfb').textContent='';};
     $('#vs').onchange=zet;$('#ve').onchange=zet;$('#vreset').onclick=zet;
     $('#vgo').onclick=()=>{naStap({klaar:true});const r=K.probeer(V.stof,V.energie),p=$('#vpred').value;
-      fb(`<b>${esc(r.uitleg)}</b>${r.schema?` ${esc(r.schema)}`:''}${r.versch?.length?` Reactieverschijnselen: ${esc(r.versch.join(', '))}.`:''}${p?(p===r.soort?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}`);
+      fb(`<b>${esc(r.uitleg)}</b>${r.schema?` ${esc(r.schema)}`:''}${r.versch?.length?` Reactieverschijnselen: ${esc(r.versch.join(', '))}.`:''}${p?(p===r.soort?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}${r.soort!=='niets'?'<br>'+deeltjesKnop(K.reactieVanProef(V.stof,V.energie)):''}`);
       caption(esc(r.schema||'er gebeurt niets'),esc(r.soort==='ontleding'?r.lyse:r.soort));$('#vpred').value='';};}
   if(o==='aantonen'){const zet=()=>{V.gas=$('#vg').value;V.test=$('#vt').value;bewaar('vrij',V);startVrij();$('#vfb').className='fb';$('#vfb').textContent='';};
     $('#vg').onchange=zet;$('#vt').onchange=zet;
-    $('#vgo').onclick=()=>{naStap({klaar:true});const r=K.test(V.gas,V.test);fb(`<b>${esc(r.tekst)}</b> ${r.positief?'De test is positief.':'De test is negatief.'}`);caption(esc(r.tekst),esc(K.TESTEN.find(t=>t.id===V.test).naam));};}
+    $('#vgo').onclick=()=>{naStap({klaar:true});const r=K.test(V.gas,V.test);fb(`<b>${esc(r.tekst)}</b> ${r.positief?'De test is positief.':'De test is negatief.'}${r.positief?'<br>'+deeltjesKnop({o2:'aant-o2',h2:'brand-waterstof',co2:'aant-co2',h2o:'aant-h2o'}[V.gas]):''}`);caption(esc(r.tekst),esc(K.TESTEN.find(t=>t.id===V.test).naam));};}
   if(o==='verbranden'){$('#vb').onchange=e=>{V.brandstof=+e.target.value;bewaar('vrij',V);startVrij();$('#vfb').className='fb';$('#vfb').textContent='';};
     $('#vgo').onclick=()=>{const b=K.BRANDSTOFFEN[V.brandstof],pr=K.productenVan(b),p=$('#vpred').value;naStap({toon:true});
-      fb(`<b>${esc(groot(pr.join(' en ')))}.</b> ${esc(b.el.filter(e=>K.OXIDE[e]).map(e=>`${e} → ${K.OXIDEF[e]}`).join(', '))}.${p?(p===pr.join(' en ')?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}`);caption(esc(b.f),esc(pr.join(' en ')));};}
+      fb(`<b>${esc(groot(pr.join(' en ')))}.</b> ${esc(b.el.filter(e=>K.OXIDE[e]).map(e=>`${e} → ${K.OXIDEF[e]}`).join(', '))}.${p?(p===pr.join(' en ')?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):''}<br>${esc(b.vgl)}<br>${deeltjesKnop('brand-'+b.id)}`);caption(esc(b.f),esc(pr.join(' en ')));};}
   if(o==='toepassing'){$('#vw').onchange=e=>{V.wat=e.target.value;V.stap=0;bewaar('vrij',V);startVrij();renderVrij();};
     const ga=d=>{V.stap=(V.stap||0)+d;bewaar('vrij',V);zetBeeld({modus:'toepassing',wat:V.wat,stap:V.stap});renderVrij();$(d>0?'#vvol':'#vvor')?.focus();};$('#vvor').onclick=()=>ga(-1);$('#vvol').onclick=()=>ga(1);}
 }
@@ -278,18 +308,18 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Een chemische reactie',p:'Bij een <b>chemische reactie</b> verdwijnen de beginstoffen en ontstaan nieuwe stoffen. Verhit je hout in een reageerbuis, dan ontstaan koolstof, water en witte rook.',b:{modus:'labtafel',stof:'hout',energie:'warmte'},na:{klaar:true},f:'hout(s) → koolstof(s) + water(l) + witte rook(g)'},
+  {t:'1. Een chemische reactie',reactie:'ontl-hout',p:'Bij een <b>chemische reactie</b> verdwijnen de beginstoffen en ontstaan nieuwe stoffen. Verhit je hout in een reageerbuis, dan ontstaan koolstof, water en witte rook.',b:{modus:'labtafel',stof:'hout',energie:'warmte'},na:{klaar:true},f:'hout(s) → koolstof(s) + water(l) + witte rook(g)'},
   {t:'2. Reactieverschijnselen',p:'Een reactie merk je aan <b>zeven reactieverschijnselen</b>: verandering van kleur, geur en smaak, warmte, rook, vlammen en licht.',b:{modus:'labtafel',stof:'hout',energie:'vlam'},na:{klaar:true},f:'kleur · geur · smaak · warmte · rook · vlammen · licht'},
-  {t:'3. Ontleding of verbranding',p:'Bij een <b>ontleding</b> valt één stof uiteen in twee of meer nieuwe stoffen. Er is geen zuurstof nodig, maar je moet blijven verhitten. Bij een <b>verbranding</b> is <b>zuurstof</b> nodig; die gaat vanzelf door.',b:{modus:'labtafel',stof:'papier',energie:'warmte'},na:{klaar:true},f:'één beginstof → twee of meer producten'},
+  {t:'3. Ontleding of verbranding',reactie:'verbr-hout',p:'Bij een <b>ontleding</b> valt één stof uiteen in twee of meer nieuwe stoffen. Er is geen zuurstof nodig, maar je moet blijven verhitten. Bij een <b>verbranding</b> is <b>zuurstof</b> nodig; die gaat vanzelf door.',b:{modus:'labtafel',stof:'papier',energie:'warmte'},na:{klaar:true},f:'één beginstof → twee of meer producten'},
   {t:'4. Organische stoffen',p:'Hout, brood, papier en suiker zijn <b>organische stoffen</b>. Bij ontleden ontstaan steeds koolstof, water en witte rook.',b:{modus:'labtafel',stof:'brood',energie:'warmte'},na:{klaar:true},f:'organische stof(s) → koolstof(s) + water(l) + witte rook(g)'},
-  {t:'5. Drie soorten ontleding',p:'Voor ontleden is energie nodig. Met warmte: <b>thermolyse</b>. Met licht: <b>fotolyse</b> (zilverchloride op fotopapier). Met elektrische stroom: <b>elektrolyse</b> (water).',b:{modus:'labtafel',stof:'agcl',energie:'licht'},na:{klaar:true},f:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)'},
-  {t:'6. Elektrolyse van water',p:'Leid je stroom door water, dan ontstaan <b>waterstof</b> en <b>zuurstof</b>. Er ontstaat twee keer zoveel waterstof als zuurstof.',b:{modus:'labtafel',stof:'water',energie:'stroom'},na:{klaar:true},f:'2 H₂O(l) → 2 H₂(g) + O₂(g)'},
+  {t:'5. Drie soorten ontleding',reactie:'ontl-agcl',p:'Voor ontleden is energie nodig. Met warmte: <b>thermolyse</b>. Met licht: <b>fotolyse</b> (zilverchloride op fotopapier). Met elektrische stroom: <b>elektrolyse</b> (water).',b:{modus:'labtafel',stof:'agcl',energie:'licht'},na:{klaar:true},f:'2 AgCl(s) → 2 Ag(s) + Cl₂(g)'},
+  {t:'6. Elektrolyse van water',reactie:'ontl-water',p:'Leid je stroom door water, dan ontstaan <b>waterstof</b> en <b>zuurstof</b>. Er ontstaat twee keer zoveel waterstof als zuurstof.',b:{modus:'labtafel',stof:'water',energie:'stroom'},na:{klaar:true},f:'2 H₂O(l) → 2 H₂(g) + O₂(g)'},
   {t:'7. Ontleedbaar of niet',p:'<b>Elementen</b> (één atoomsoort) kun je niet ontleden: niet-ontleedbare stoffen. <b>Verbindingen</b> (twee of meer atoomsoorten) wel. Let op: Co is kobalt (één atoomsoort), CO is koolstofmonoxide (twee).',b:{modus:'formule',f:'CO',naam:'koolstofmonoxide',toon:true},f:'Co ≠ CO'},
-  {t:'8. Dynamiet',p:'De werkzame stof in dynamiet is <b>nitroglycerine</b>. Bij de ontleding ontstaan alleen gassen. Uit een beetje vloeistof ontstaat heel snel veel gas: een grote <b>explosieve kracht</b>.',b:{modus:'toepassing',wat:'dynamiet',stap:0},na:{stap:1},f:'4 C₃H₅N₃O₉(l) → 12 CO₂(g) + 10 H₂O(g) + 6 N₂(g) + O₂(g)'},
+  {t:'8. Dynamiet',reactie:'nitro',p:'De werkzame stof in dynamiet is <b>nitroglycerine</b>. Bij de ontleding ontstaan alleen gassen. Uit een beetje vloeistof ontstaat heel snel veel gas: een grote <b>explosieve kracht</b>.',b:{modus:'toepassing',wat:'dynamiet',stap:0},na:{stap:1},f:'4 C₃H₅N₃O₉(l) → 12 CO₂(g) + 10 H₂O(g) + 6 N₂(g) + O₂(g)'},
   {t:'9. Groene waterstof',p:'Waterstof maak je met de elektrolyse van water. Dat kost veel elektrische energie. Komt die stroom van wind of zon, dan heet het <b>groene waterstof</b>.',b:{modus:'toepassing',wat:'waterstof',stap:1},na:{stap:2},f:'groene waterstof'},
-  {t:'10. Aluminium uit bauxiet',p:'Uit <b>bauxiet</b> haal je eerst de roest. Het aluminiumoxide smelt je en ontleed je met <b>elektrolyse</b>.',b:{modus:'toepassing',wat:'aluminium',stap:5},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
-  {t:'11. Aantonen',p:'Zuurstof: een gloeiende houtspaander gaat <b>feller gloeien</b>. Waterstof: een <b>plofje</b>. Koolstofdioxide: helder kalkwater wordt <b>troebel</b>. Water: wit kopersulfaat wordt <b>blauw</b>.',b:{modus:'aantonen',gas:'co2',test:'kalkwater'},na:{klaar:true},f:'kalkwater wordt troebel'},
-  {t:'12. Verbrandingsproducten',p:'Kijk naar de atoomsoorten in de brandstof. <b>C</b> wordt koolstofdioxide, <b>H</b> wordt water en <b>S</b> wordt zwaveldioxide.',b:{modus:'formule',f:'CH₄',naam:'methaan',toon:true},f:'CH₄ + 2 O₂ → CO₂ + 2 H₂O'},
+  {t:'10. Aluminium uit bauxiet',reactie:'ontl-al2o3',p:'Uit <b>bauxiet</b> haal je eerst de roest. Het aluminiumoxide smelt je en ontleed je met <b>elektrolyse</b>.',b:{modus:'toepassing',wat:'aluminium',stap:5},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
+  {t:'11. Aantonen',reactie:'aant-co2',p:'Zuurstof: een gloeiende houtspaander gaat <b>feller gloeien</b>. Waterstof: een <b>plofje</b>. Koolstofdioxide: helder kalkwater wordt <b>troebel</b>. Water: wit kopersulfaat wordt <b>blauw</b>.',b:{modus:'aantonen',gas:'co2',test:'kalkwater'},na:{klaar:true},f:'kalkwater wordt troebel'},
+  {t:'12. Verbrandingsproducten',reactie:'brand-methaan',p:'Kijk naar de atoomsoorten in de brandstof. <b>C</b> wordt koolstofdioxide, <b>H</b> wordt water en <b>S</b> wordt zwaveldioxide.',b:{modus:'formule',f:'CH₄',naam:'methaan',toon:true},f:'CH₄ + 2 O₂ → CO₂ + 2 H₂O'},
 ];
 let W=0,speel=null;
 function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);caption(esc(w.f),esc(w.t));
@@ -297,7 +327,7 @@ function gaWalk(i,stil){clearTimeout(speel);W=i;const w=WALK[W];zetBeeld(w.b);ca
 function renderUitleg(){const w=WALK[W];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Soorten ontleding</h2><table><thead><tr><th>energie</th><th>naam</th><th>voorbeeld</th></tr></thead><tbody>
     <tr><td>warmte</td><td>thermolyse</td><td>suiker(s) → koolstof(s) + water(g) + brandbare walm(g)</td></tr>
