@@ -422,7 +422,7 @@
   },
   {
     "id": "spectrumlab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Spectrumlab voor licht uit het waterstofatoom",
     "omschrijving": "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn er ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Er is ook een niveau voor hbo/wo.",
     "vak": "natuurkunde",
@@ -433,8 +433,8 @@
     "prs": [
       844
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "natuurkunde/spectrumlab/index.html",
       "natuurkunde/spectrumlab/app.js",
@@ -443,7 +443,7 @@
   },
   {
     "id": "grammaticalab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Grammatica",
     "omschrijving": "Bij Grammatica: alles kun je nu met Zo leer je dit oefenen en plannen, met een leerdoel per woordsoort en zinsdeel. In het Toetslab staat een nieuwe oefentoets over woordsoorten en zinsdelen.",
     "vak": "nederlands",
@@ -454,8 +454,8 @@
     "prs": [
       847
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "toetslab/banken/nederlands-grammatica.vragen.js",
       "toetslab/toetslab.html",
@@ -466,7 +466,7 @@
   },
   {
     "id": "engels-grammatica-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Grammatica: alles bij Engels",
     "omschrijving": "Alle onderdelen van de Engelse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Engels: grammatica.",
     "vak": "engels",
@@ -477,8 +477,8 @@
     "prs": [
       857
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "engels/grammatica/index.html",
       "gedeeld/taallab.js",
@@ -490,7 +490,7 @@
   },
   {
     "id": "frans-grammatica-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Grammatica: alles bij Frans",
     "omschrijving": "Alle onderdelen van de Franse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Frans: grammatica.",
     "vak": "frans",
@@ -501,8 +501,8 @@
     "prs": [
       857
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "frans/grammatica/index.html",
       "gedeeld/taallab.js",
@@ -514,7 +514,7 @@
   },
   {
     "id": "duits-grammatica-alles",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Grammatica: alles bij Duits",
     "omschrijving": "Alle onderdelen van de Duitse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Duits: grammatica.",
     "vak": "duits",
@@ -525,8 +525,8 @@
     "prs": [
       857
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "duits/grammatica/index.html",
       "gedeeld/taallab.js",
@@ -538,7 +538,7 @@
   },
   {
     "id": "elektromotorlab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Elektromotoren",
     "omschrijving": "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
     "vak": "techniek",
@@ -549,8 +549,8 @@
     "prs": [
       856
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/elektromotorlab/index.html",
       "techniek/elektromotorlab/app.js",
@@ -559,7 +559,7 @@
   },
   {
     "id": "geluid-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Geluid",
     "omschrijving": "Bij het lab Geluid kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over frequentie, amplitude, klankkleur, trillingstijd en golflengte.",
     "vak": "natuurkunde",
@@ -570,8 +570,8 @@
     "prs": [
       860
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "natuurkunde/geluidlab.html",
       "toetslab/banken/geluid.vragen.js",
@@ -581,19 +581,21 @@
   },
   {
     "id": "stoom-en-warmte",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Stoom en warmte",
-    "omschrijving": "Bij Techniek kun je nu een stoommachine, een Stirlingmotor en een centrale met stoomturbine in werking zien. Je ziet hoe warmte arbeid wordt en oefent met de energiebalans, het rendement, kelvin en Carnot, en arbeid in het pV-diagram.",
+    "omschrijving": "Bij Techniek kun je nu een stoommachine, een Stirlingmotor en een centrale met stoomturbine in werking zien. Je ziet hoe warmte arbeid wordt en oefent met de energiebalans, het rendement, kelvin en Carnot, en arbeid in het pV-diagram. Alle onderdelen hebben een naam, met veiligheidsklep, manometer, oververhitter en koeltoren.",
     "vak": "techniek",
     "lab": "techniek/stoomlab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      850
+      850,
+      911,
+      923
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/stoomlab/index.html",
       "techniek/stoomlab/kern.js",
@@ -603,7 +605,7 @@
   },
   {
     "id": "conformaties-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Conformaties voor het hoger onderwijs",
     "omschrijving": "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om en ontdek waarom een groep liever equatoriaal staat. Met uitleg en een leerpad.",
     "vak": "hoger-onderwijs",
@@ -614,8 +616,8 @@
     "prs": [
       853
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/conformaties/index.html",
       "hoger-onderwijs/conformaties/kern.js",
@@ -624,7 +626,7 @@
   },
   {
     "id": "ecosystemen-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Ecosystemen",
     "omschrijving": "Bij het Ecosysteemlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over voedselwebben, kringlopen, energie in de keten en mest en zuurstof in water.",
     "vak": "biologie",
@@ -635,8 +637,8 @@
     "prs": [
       861
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "biologie/ecosysteemlab.html",
       "toetslab/banken/ecosystemen.vragen.js",
@@ -646,7 +648,7 @@
   },
   {
     "id": "hoeken-meten-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Geodriehoek en Koershoekmeter",
     "omschrijving": "Bij de Geodriehoek en de Koershoekmeter kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets Hoeken meten, ook over koershoeken en windrichtingen.",
     "vak": "wiskunde",
@@ -657,8 +659,8 @@
     "prs": [
       862
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/geodriehoek.html",
       "wiskunde/koershoekmeter.html",
@@ -669,7 +671,7 @@
   },
   {
     "id": "bevolking-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Bevolking",
     "omschrijving": "Bij het Bevolkingslab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de bevolkingspiramide, groei, migratie, vergrijzing en cohorten.",
     "vak": "aardrijkskunde",
@@ -680,8 +682,8 @@
     "prs": [
       863
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/index.html",
       "aardrijkskunde/bevolkingslab/app.js",
@@ -692,7 +694,7 @@
   },
   {
     "id": "motorenlab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Verbrandingsmotoren",
     "omschrijving": "Bij het Motorenlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de viertakt, de dieselmotor, de tweetakt, slagvolume, compressieverhouding en storingen.",
     "vak": "techniek",
@@ -703,8 +705,8 @@
     "prs": [
       864
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/motorenlab/index.html",
       "toetslab/banken/motoren.vragen.js",
@@ -715,7 +717,7 @@
   },
   {
     "id": "orbitallab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Orbitalen",
     "omschrijving": "Bij het Orbitallab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over kwantumgetallen, de vulvolgorde, elektronenconfiguraties, de regel van Hund en ionen.",
     "vak": "hoger-onderwijs",
@@ -726,8 +728,8 @@
     "prs": [
       865
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/orbitallab/index.html",
       "toetslab/banken/atoombouw.vragen.js",
@@ -738,7 +740,7 @@
   },
   {
     "id": "stereolab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Stereochemie",
     "omschrijving": "Bij het Stereolab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over chirale centra, CIP-prioriteiten, R en S, Fischerprojecties en stereo-isomeren.",
     "vak": "hoger-onderwijs",
@@ -749,8 +751,8 @@
     "prs": [
       866
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/stereolab/index.html",
       "toetslab/banken/stereochemie.vragen.js",
@@ -760,7 +762,7 @@
   },
   {
     "id": "quantummechanica-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Quantummechanica",
     "omschrijving": "Bij het lab Quantummechanica kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de dubbelespleet, golfpakketten, tunneling, de put, orbitalen en quantumgetallen.",
     "vak": "natuurkunde",
@@ -771,8 +773,8 @@
     "prs": [
       867
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "natuurkunde/quantummechanicalab.html",
       "natuurkunde/quantummechanicalab/app.js",
@@ -783,7 +785,7 @@
   },
   {
     "id": "reactiemechanismen-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
     "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over SN1, SN2, E1 en E2. Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme en het energiediagram stap voor stap. Met uitleg en een leerpad.",
     "vak": "hoger-onderwijs",
@@ -794,8 +796,8 @@
     "prs": [
       858
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/reactiemechanismen/index.html",
       "hoger-onderwijs/reactiemechanismen/kern.js",
@@ -806,7 +808,7 @@
   },
   {
     "id": "constructielab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Bruggen en constructies",
     "omschrijving": "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
     "vak": "natuurkunde",
@@ -817,8 +819,8 @@
     "prs": [
       870
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "natuurkunde/constructielab/index.html",
       "natuurkunde/constructielab/app.js",
@@ -827,19 +829,20 @@
   },
   {
     "id": "warmtepomplab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Warmtepomp en koelkast",
-    "omschrijving": "Bij Techniek kun je nu het koudemiddel volgen door een warmtepomp, een koelkast en een airco. Je ziet hoe warmte van koud naar warm gaat en oefent met de energiebalans, de COP, kelvin en de kosten van stroom.",
+    "omschrijving": "Bij Techniek kun je nu het koudemiddel volgen door een warmtepomp, een koelkast en een airco. Je ziet hoe warmte van koud naar warm gaat en oefent met de energiebalans, de COP, kelvin en de kosten van stroom. Je ziet ook de ventilatoren, de filterdroger en bij de airco de vierwegklep.",
     "vak": "techniek",
     "lab": "techniek/warmtepomplab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      871
+      871,
+      917
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/warmtepomplab/index.html",
       "techniek/warmtepomplab/kern.js",
@@ -849,19 +852,21 @@
   },
   {
     "id": "plclab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Besturen met een PLC",
-    "omschrijving": "Bij Techniek kun je nu een transportband, een tank met pomp en een pers bedienen met een PLC. Je leest het contactplan, leert maak- en verbreekcontacten, zelfhouding en timers, en zoekt storingen met de LED's.",
+    "omschrijving": "Bij Techniek kun je nu een transportband, een tank met pomp en een pers bedienen met een PLC. Je leest het contactplan, leert maak- en verbreekcontacten, zelfhouding en timers, en zoekt storingen met de LED's. Elke knop en sensor heeft een eigen draad naar de PLC, die oplicht bij signaal 1.",
     "vak": "techniek",
     "lab": "techniek/plclab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      873
+      873,
+      912,
+      925
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/plclab/index.html",
       "techniek/plclab/kern.js",
@@ -871,19 +876,20 @@
   },
   {
     "id": "hydraulieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Hydrauliek",
-    "omschrijving": "Bij Techniek kun je nu een hydraulische krik oppompen en een hefplatform bedienen met pomp, overdrukventiel, stuurventiel en cilinder. Je oefent met druk, kracht, de wet van Pascal, debiet, snelheid en vermogen.",
+    "omschrijving": "Bij Techniek kun je nu een hydraulische krik oppompen en een hefplatform bedienen met pomp, overdrukventiel, stuurventiel en cilinder. Je oefent met druk, kracht, de wet van Pascal, debiet, snelheid en vermogen. Alle onderdelen hebben een naam met een aanwijslijn.",
     "vak": "techniek",
     "lab": "techniek/hydraulieklab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      875
+      875,
+      909
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/hydraulieklab/index.html",
       "techniek/hydraulieklab/kern.js",
@@ -893,19 +899,21 @@
   },
   {
     "id": "transmissielab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Overbrengingen",
-    "omschrijving": "Bij Techniek kun je nu tandwielen, een versnellingsbak en een differentieel laten draaien. Je oefent met de overbrengingsverhouding, het toerental, het koppel, de draairichting en de snelheid van een auto.",
+    "omschrijving": "Bij Techniek kun je nu tandwielen, een versnellingsbak en een differentieel laten draaien. Je oefent met de overbrengingsverhouding, het toerental, het koppel, de draairichting en de snelheid van een auto. De versnellingsbak heeft een eindoverbrenging en een achteruitversnelling die je kunt kiezen.",
     "vak": "techniek",
     "lab": "techniek/transmissielab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      877
+      877,
+      918,
+      926
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/transmissielab/index.html",
       "techniek/transmissielab/kern.js",
@@ -915,19 +923,21 @@
   },
   {
     "id": "laslab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw lab: Lassen",
-    "omschrijving": "Bij Techniek kun je nu MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen bekijken. Je herkent de methodes, rekent met het vermogen en de warmte-inbreng, en oefent met veilig lassen en lasfouten.",
+    "omschrijving": "Bij Techniek kun je nu MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen bekijken. Je herkent de methodes, rekent met het vermogen en de warmte-inbreng, en oefent met veilig lassen en lasfouten. Je ziet de hele stroomkring met lasapparaat, gasfles en draadaanvoer.",
     "vak": "techniek",
     "lab": "techniek/laslab/",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      881
+      881,
+      915,
+      924
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "techniek/laslab/index.html",
       "techniek/laslab/kern.js",
@@ -937,7 +947,7 @@
   },
   {
     "id": "titreerlab-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Titreren",
     "omschrijving": "Bij het Titreerlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over indicatoren, nauwkeurig titreren, de concentratie berekenen en verdunnen.",
     "vak": "scheikunde",
@@ -948,8 +958,8 @@
     "prs": [
       880
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/titreerlab.html",
       "toetslab/banken/titreren.vragen.js",
@@ -959,7 +969,7 @@
   },
   {
     "id": "schakelingen-zo-leer-je-dit",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Oefentoets en Zo leer je dit bij Schakelingen",
     "omschrijving": "Bij Schakelingen bouwen en het Practicum elektriciteit kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over schema's, serie en parallel, meten, rekenen met U, I, R en P en sensoren.",
     "vak": "natuurkunde",
@@ -970,8 +980,8 @@
     "prs": [
       883
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "natuurkunde/schakelingenlab/schakelingenlab.html",
       "natuurkunde/schakelingenlab/practicum.html",
@@ -982,7 +992,7 @@
   },
   {
     "id": "spectroscopie-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw bij Hoger onderwijs: Spectroscopie",
     "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over ¹H-NMR en IR. Kies een molecuul en zie welke signalen, integratie en splitsing je verwacht, en welke IR-banden. Daarna oefen je andersom: welk molecuul past bij het spectrum? Met uitleg en een leerpad.",
     "vak": "hoger-onderwijs",
@@ -993,8 +1003,8 @@
     "prs": [
       885
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/spectroscopie/index.html",
       "hoger-onderwijs/spectroscopie/kern.js",
@@ -1005,7 +1015,7 @@
   },
   {
     "id": "rekenen-tegel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Rekenen heeft een eigen tegel",
     "omschrijving": "Bij Rekenen staat nu een tegel die direct naar de rekenoefeningen gaat. Het Rekenhuis blijft gewoon werken: met tien afgeronde opgaven verdien je nog steeds munten.",
     "vak": "rekenen",
@@ -1016,97 +1026,42 @@
     "prs": [
       890
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "onderdelen.js",
       "img/rekenen.jpg"
     ]
   },
   {
-    "id": "rekenlab-directe-links",
-    "publicatiedatum": null,
-    "titel": "Deel een link naar een rekenvaardigheid",
-    "omschrijving": "Open Rekenlab direct bij een vaardigheid en een tabblad. Op de voorbeeldpagina Rekenen, Breuken oefen je twee vaardigheden en verdien je munten voor hetzelfde Rekenhuis.",
-    "vak": "wiskunde",
-    "lab": null,
-    "onderdeel": "Rekenlab",
-    "url": "wiskunde/rekenlab/index.html?module=B&vaardigheid=b.add",
-    "type": "verbeterd",
-    "prs": [
-      893
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenlab/browser/app.js",
-      "wiskunde/rekenlab/voorbeelden/breuken.html"
-    ]
-  },
-  {
-    "id": "rekenlab-vakuitleg",
-    "publicatiedatum": null,
-    "titel": "Vakuitleg per rekenvaardigheid",
-    "omschrijving": "Kies in het tabblad Uitleg een vaardigheid. Bij Breuken op een getallenlijn lees je de rekenstappen, een uitgewerkt voorbeeld en een veelgemaakte fout.",
-    "vak": "wiskunde",
-    "lab": null,
-    "onderdeel": "Rekenlab",
-    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.025&tab=uitleg",
-    "type": "verbeterd",
-    "prs": [
-      894
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenlab/browser/uitleg/getallen.js",
-      "wiskunde/rekenlab/browser/app.js"
-    ]
-  },
-  {
     "id": "rekenlab-nieuwe-rekenvaardigheden",
-    "publicatiedatum": null,
-    "titel": "Nieuwe rekenvaardigheden in Rekenlab",
-    "omschrijving": "Oefen machten, wortels, wisselkoersen, afronden en meer. Je kunt ook formules opstellen en grafieken aflezen, met een tabel bij de nieuwe grafiekvragen.",
+    "publicatiedatum": "2026-12-02",
+    "titel": "Rekenlab: nieuwe vaardigheden en uitleg",
+    "omschrijving": "Oefen machten, wortels, wisselkoersen, afronden, formules en grafieken. In het tabblad Uitleg lees je per vaardigheid de rekenstappen, een uitgewerkt voorbeeld en een veelgemaakte fout, ook bij tien basisrekendoelen. Je kunt ook een link delen die direct bij een vaardigheid opent.",
     "vak": "wiskunde",
     "lab": null,
     "onderdeel": "Rekenlab",
     "url": "wiskunde/rekenlab/index.html?module=G",
     "type": "verbeterd",
     "prs": [
-      903
+      903,
+      893,
+      894,
+      928
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/rekenlab/browser/opgaven4x/runtime.js",
       "wiskunde/rekenlab/browser/opgaven4y/b/rk-b-011.js",
-      "wiskunde/rekenlab/browser/app.js"
-    ]
-  },
-  {
-    "id": "hydrauliek-onderdelen",
-    "publicatiedatum": null,
-    "titel": "Hydrauliek: krik en hefplatform verbeterd",
-    "omschrijving": "In de krik zit de pomphendel nu vast aan de zuiger en staat de last op een plunjer. Je ziet een zuigklep en een persklep. Alle onderdelen hebben een naam met een lijntje, en de uitleg over kleppen, pompen en symbolen is uitgebreid.",
-    "vak": "techniek",
-    "lab": "techniek/hydraulieklab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      909
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/hydraulieklab/index.html",
-      "techniek/hydraulieklab/kern.js"
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/voorbeelden/breuken.html",
+      "wiskunde/rekenlab/browser/uitleg/getallen.js"
     ]
   },
   {
     "id": "additie-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",
     "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over additie aan alkenen: HBr, water, broom, waterstof en BH₃. Je ziet het mechanisme als animatie: kromme pijlen, elektronenparen en bindingen die breken en vormen. Met uitleg en een leerpad over Markovnikov, syn en anti.",
     "vak": "hoger-onderwijs",
@@ -1117,8 +1072,8 @@
     "prs": [
       908
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "hoger-onderwijs/additie/index.html",
       "hoger-onderwijs/additie/kern.js",
@@ -1129,110 +1084,8 @@
     ]
   },
   {
-    "id": "stoom-onderdelen",
-    "publicatiedatum": null,
-    "titel": "Stoom en warmte: alle onderdelen in beeld",
-    "omschrijving": "De stoommachine heeft nu een veiligheidsklep en een manometer, en alle onderdelen hebben een naam. In de Stirlingmotor blijft de hoeveelheid gas gelijk. De centrale heeft een oververhitter, transformator en koeltoren. De uitleg gaat nu ook over druk en kookpunt, de vier fasen en het dode punt.",
-    "vak": "techniek",
-    "lab": "techniek/stoomlab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      911,
-      923
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/stoomlab/index.html",
-      "techniek/stoomlab/kern.js"
-    ]
-  },
-  {
-    "id": "plc-bedrading",
-    "publicatiedatum": null,
-    "titel": "PLC: zie de draden en de aandrijving",
-    "omschrijving": "Elke knop, sensor en uitgang heeft nu een eigen draad naar de PLC. De draad licht op als het signaal 1 is. De pers wordt aangedreven door een hydraulische cilinder. Nieuwe uitleg over aansluiten, de noodstop en het verschil tussen een merker en een uitgang.",
-    "vak": "techniek",
-    "lab": "techniek/plclab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      912,
-      925
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/plclab/index.html"
-    ]
-  },
-  {
-    "id": "lassen-stroomkring",
-    "publicatiedatum": null,
-    "titel": "Lassen: zie de hele stroomkring",
-    "omschrijving": "Bij Lassen staat nu een lasapparaat met plus en min, een gasfles en de draadaanvoer. De kabels lichten op als de boog brandt. Je last twee platen aan elkaar. Nieuwe uitleg over polariteit, beschermgas, lasnaden en de stand van de toorts.",
-    "vak": "techniek",
-    "lab": "techniek/laslab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      915,
-      924
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/laslab/index.html",
-      "techniek/laslab/kern.js"
-    ]
-  },
-  {
-    "id": "warmtepomp-onderdelen",
-    "publicatiedatum": null,
-    "titel": "Warmtepomp: meer onderdelen en uitleg",
-    "omschrijving": "In het Warmtepomplab zie je nu de ventilatoren, de cv-pomp, de motor van de compressor, de filterdroger en bij de airco de vierwegklep. Nieuwe uitleg over druk en kookpunt, oververhitting, ontdooien en veilig werken met propaan.",
-    "vak": "techniek",
-    "lab": "techniek/warmtepomplab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      917
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html"
-    ]
-  },
-  {
-    "id": "overbrengingen-eind",
-    "publicatiedatum": null,
-    "titel": "Overbrengingen: van motor tot wiel",
-    "omschrijving": "In de versnellingsbak zie je nu ook de achteruitversnelling met tussenwiel, de eindoverbrenging en het wiel. Bij het differentieel wijzen de namen naar de juiste tandwielen. Nieuwe uitleg over synchroniseren, het sperdifferentieel, ketting en riem en het planeetstelsel. Ook achteruit kun je nu kiezen.",
-    "vak": "techniek",
-    "lab": "techniek/transmissielab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      918,
-      926
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/transmissielab/index.html",
-      "techniek/transmissielab/kern.js"
-    ]
-  },
-  {
     "id": "wiskunde-vwo3-herleiden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Herleiden: breuken optellen en exact rekenen",
     "omschrijving": "Oefen breuken met letters optellen, aftrekken en vermenigvuldigen. Op vwo-niveau reken je ook exact met wortels in rechthoekige driehoeken.",
     "vak": "wiskunde",
@@ -1243,8 +1096,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/herleidlab.html",
       "wiskunde/pythagoraslab.html",
@@ -1253,7 +1106,7 @@
   },
   {
     "id": "wiskunde-vwo3-goniometrie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Sinus, cosinus, tangens: hulplijn tekenen",
     "omschrijving": "Nieuw onderdeel: teken eerst een hoogtelijn en reken dan in de rechthoekige driehoek. De uitleg over toepassen, kijkhoek en de ruimte is uitgebreid.",
     "vak": "wiskunde",
@@ -1264,8 +1117,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/goniometrielab.html",
       "toetslab/banken/goniometrie.vragen.js"
@@ -1273,7 +1126,7 @@
   },
   {
     "id": "wiskunde-vwo3-gelijkvormigheid",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Gelijkvormigheid: middenparallel en zwaartelijn",
     "omschrijving": "Op vwo-niveau reken je met de middenparallel en het zwaartepunt. De uitleg behandelt nu ook gelijkvormigheid aantonen, schaal, oppervlakte en inhoud vergroten en de ruimte.",
     "vak": "wiskunde",
@@ -1284,8 +1137,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/gelijkvormigheidslab.html",
       "toetslab/banken/gelijkvormigheid.vragen.js"
@@ -1293,7 +1146,7 @@
   },
   {
     "id": "wiskunde-vwo3-lijnen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Lijnen en stelsels: vrijmaken en invullen",
     "omschrijving": "Los een stelsel op met het werkschema vrijmaken en invullen. Controleer getallenparen en teken de lijn px + qy = r met de snijpunten met de assen.",
     "vak": "wiskunde",
@@ -1304,8 +1157,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/lijnenlab.html",
       "toetslab/banken/lijnen.vragen.js"
@@ -1313,7 +1166,7 @@
   },
   {
     "id": "wiskunde-vwo3-verbanden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Periodieke grafiek tekenen",
     "omschrijving": "Bereken top en dal om een periodieke grafiek te tekenen. Omgekeerd evenredig oefen je nu ook op havo- en vwo-niveau.",
     "vak": "wiskunde",
@@ -1324,8 +1177,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/verbandenlab.html",
       "toetslab/banken/verbanden.vragen.js"
@@ -1333,7 +1186,7 @@
   },
   {
     "id": "wiskunde-vwo3-statistiek",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Statistiek: boxplot tekenen",
     "omschrijving": "Bepaal uit een frequentietabel de vijfgetallensamenvatting en bouw de boxplot op. Nieuwe uitleg over klassenindeling.",
     "vak": "wiskunde",
@@ -1344,15 +1197,15 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/statistieklab.html"
     ]
   },
   {
     "id": "wiskunde-vwo3-uitleg",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Betere uitleg bij parabolen, groei en ongelijkheden",
     "omschrijving": "Nieuwe uitlegstappen over werken met een parameter, inklemmen, verdubbelings- en halveringstijd en ongelijkheden zoals x² < 5.",
     "vak": "wiskunde",
@@ -1363,8 +1216,8 @@
     "prs": [
       916
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "wiskunde/parabolenlab.html",
       "wiskunde/groeilab.html",
@@ -2329,7 +2182,7 @@
   },
   {
     "id": "wat-is-nieuw-knop",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Wat is nieuw staat nu bovenaan",
     "omschrijving": "Op de startpagina vind je Wat is nieuw nu als knop in de bovenbalk. Op de telefoon staat het in het menu.",
     "vak": null,
@@ -2340,36 +2193,16 @@
     "prs": [
       922
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "index.html",
       "homepage.css"
     ]
   },
   {
-    "id": "rekenlab-basisrekenen-uitleg",
-    "publicatiedatum": null,
-    "titel": "Uitleg bij tien basisrekendoelen",
-    "omschrijving": "Van plaatswaarde tot schatten: bekijk in het tabblad Uitleg een voorbeeld met rekenstappen. Bij elk doel lees je waar je op moet letten en hoe je verder kunt oefenen.",
-    "vak": "wiskunde",
-    "lab": null,
-    "onderdeel": "Rekenlab",
-    "url": "wiskunde/rekenlab/index.html?vaardigheid=rk.g.008&tab=uitleg",
-    "type": "verbeterd",
-    "prs": [
-      928
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenlab/browser/app.js",
-      "wiskunde/rekenlab/browser/uitleg/getallen.js"
-    ]
-  },
-  {
     "id": "chemisch-evenwicht-lab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Chemisch evenwicht",
     "omschrijving": "Kijk hoe deeltjes heen en terug reageren tot er een evenwicht is, in een concentratie- en een reactiesnelheid-tijddiagram. Verander de concentratie, het volume of de temperatuur en zie welke kant het evenwicht op schuift. Oefen met de evenwichtsvoorwaarde, K en Q, de omzettingstabel, Ks en Kv. Met Zo leer je dit en een oefentoets.",
     "vak": "scheikunde",
@@ -2380,8 +2213,8 @@
     "prs": [
       929
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/evenwicht/index.html",
       "scheikunde/evenwicht/app.js",
@@ -2392,7 +2225,7 @@
   },
   {
     "id": "metalenlab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Metalen",
     "omschrijving": "Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met een oefentoets en Zo leer je dit.",
     "vak": "scheikunde",
@@ -2403,8 +2236,8 @@
     "prs": [
       940
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/metalen/index.html",
       "scheikunde/metalen/kern.js"
@@ -2412,7 +2245,7 @@
   },
   {
     "id": "ontledenlab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Ontleden en aantonen",
     "omschrijving": "Ontleed stoffen met warmte, licht of stroom, vergelijk ontleden met verbranden en toon zuurstof, waterstof, koolstofdioxide en water aan.",
     "vak": "scheikunde",
@@ -2423,8 +2256,8 @@
     "prs": [
       941
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/ontleden/index.html",
       "scheikunde/ontleden/kern.js"
@@ -2432,7 +2265,7 @@
   },
   {
     "id": "broeikaslab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Broeikaseffect",
     "omschrijving": "Zie hoe broeikasgassen warmte vasthouden, wat de gevolgen zijn en welke maatregelen helpen. Reken uit hoeveel CO₂ er ontstaat bij het verbranden van benzine.",
     "vak": "scheikunde",
@@ -2443,8 +2276,8 @@
     "prs": [
       942
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/broeikaseffect/index.html",
       "scheikunde/broeikaseffect/kern.js"
@@ -2452,7 +2285,7 @@
   },
   {
     "id": "energie-bij-reacties-lab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Nieuw: Energie bij reacties",
     "omschrijving": "Kijk in een energiediagram hoe een reactie over de activeringsenergie heen gaat en of er energie vrijkomt. Reken de reactiewarmte uit met vormingswarmten (wet van Hess), en oefen met specifieke CO₂-emissie, de calorimeter en rendement. Met Zo leer je dit en een oefentoets.",
     "vak": "scheikunde",
@@ -2463,8 +2296,8 @@
     "prs": [
       938
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/energie/index.html",
       "scheikunde/energie/app.js",
@@ -2474,7 +2307,7 @@
   },
   {
     "id": "reactiesnelheid-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-02",
     "titel": "Reactiesnelheid voor havo/vwo en hbo/wo",
     "omschrijving": "Zie waterstof en jood botsen in een vat. Alleen botsingen met genoeg energie geven een reactie. Verander de concentratie, de temperatuur of zet een katalysator in, en bekijk de energieverdeling. Oefen met de gemiddelde reactiesnelheid en, voor hbo/wo, met orde, halfwaardetijd en Arrhenius.",
     "vak": "scheikunde",
@@ -2485,8 +2318,8 @@
     "prs": [
       943
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Live versie.json op jtreinders.nl toont commit 59b284c14291 (gecontroleerd 3 december 2026 via WebFetch; de shell kan de site niet bereiken). Uitgepakt in Plesk op 2 december volgens JT.",
     "bewijsbestanden": [
       "scheikunde/reactiesnelheid/vwo.html",
       "scheikunde/reactiesnelheid/vwo-app.js",
