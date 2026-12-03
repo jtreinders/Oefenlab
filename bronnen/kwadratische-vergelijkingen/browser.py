@@ -312,7 +312,7 @@ with sync_playwright() as p:
   screenshots_niveaus(page,width)
   screenshots_fase3(page,width)
   screenshots_fase4(page,width)
-  assert page.locator('a').filter(has_text='Alle onderdelen').count()==1
+  assert page.locator('a').filter(has_text='Terug naar Wiskunde').count()==1
   assert not errors and not external and not missing,(errors,external,missing)
   page.close();print(f'PASS: {width}px, interactie, score, opslag, grafiek, netwerk en console')
  page=browser.new_page();mass_errors=[];page.on('pageerror',lambda e:mass_errors.append(str(e)));page.goto(base+'wiskunde/kwadratische-vergelijkingen/index.html')
