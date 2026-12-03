@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekenen met letters</title>
+<meta name="description" content="Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg, reken met machten en breuken met letters, en reken in de wetenschappelijke notatie.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/letterslab/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+.h-titel{font-size:30px;font-weight:700;fill:var(--ink)}
+.h-onder{font-size:22px;font-weight:700;fill:var(--green)}
+.h-regel{font-size:26px;fill:var(--ink)}
+.h-regel.laatst{font-weight:700;fill:var(--green)}
+.h-vak{stroke:var(--ink);stroke-width:2}
+.h-vak.v0{fill:var(--wash)}
+.h-vak.v1{fill:#fef3c7}
+.h-vak.v2{fill:#e9d5ff}
+.h-vaktxt{font-size:24px;font-weight:700;fill:var(--ink)}
+.h-kop{font-size:24px;font-weight:700;fill:var(--green)}
+.t-a2{fill:#bfdbfe;stroke:#1e3a8a;stroke-width:2}
+.t-ab{fill:#ddd6fe;stroke:#4c1d95;stroke-width:2}
+.t-a{fill:#93c5fd;stroke:#1e3a8a;stroke-width:2}
+.t-b{fill:#bbf7d0;stroke:#14532d;stroke-width:2}
+.t-1{fill:#fde68a;stroke:#78350f;stroke-width:2}
+.t-a2.neg,.t-ab.neg,.t-a.neg,.t-b.neg,.t-1.neg{fill:#fecaca;stroke:#991b1b;stroke-dasharray:5 3}
+.t-txt{font-size:20px;font-weight:700;fill:var(--ink)}
+.t-fac{stroke:var(--ink);stroke-width:2}
+.t-fac.g0{fill:#dbeafe}.t-fac.g1{fill:#fef3c7}.t-fac.g2{fill:#dcfce7}
+.t-boog{fill:none;stroke:var(--green);stroke-width:3}
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rekenen met letters <small>termen, haakjes en machten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=letterslab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het rekenblad">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Het rekenblad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Dit lab hoort bij algebraïsche vaardigheden in de onderbouw (havo leerjaar 2): gelijksoortige termen, termen vermenigvuldigen, haakjes wegwerken, rekenregels voor machten, eenvoudige breuken met letters en rekenen in de wetenschappelijke notatie. Methode-onafhankelijk geformuleerd; de leerdoelen staan bij Uitleg onder <i>Dit leer je</i>. Herleiden met alleen x, merkwaardige producten en wortels staan in <a href="herleidlab.html">Herleiden</a> (leerjaar 3); het opschrijven van grote getallen in <a href="eenhedenlab.html">Afronden en omrekenen</a>.</p>
+    <p><b>Nakijken.</b> De leerling typt de formule zelf, bijvoorbeeld <i>3a^2 + 2ab</i>, <i>3a² + 2ab</i> of <i>5a/6</i>. Het lab herleidt de invoer exact tot een veelterm in meerdere letters en vergelijkt die met het goede antwoord. Daarna controleert het of het antwoord helemaal is uitgewerkt: geen haakjes, elke letter één keer per term, hooguit één getal per term, geen gelijksoortige termen meer en een breuk die niet verder te vereenvoudigen is. Bij bekende fouten (exponenten vermenigvuldigen bij keer, het getal vergeten bij (2a)³, a en b samennemen, een min voor de haakjes) volgt gerichte feedback. Wetenschappelijke notatie: getal tussen 1 en 10 keer een macht van 10, in te typen als <i>4,5 · 10^6</i> of met de knoppen.</p>
+    <p><b>Vrij proberen.</b> Typ een formule; het lab herleidt hem en toont bij termen met a, b, a², ab en getallen de algebra-tegels. Met de schuiven vul je a en b in: voor en na herleiden komt er hetzelfde uit.</p>
+    <p><b>Oefenen.</b> Zeven onderdelen, rondes van 6 vragen, 5 foutloos is beheerst. Eén niveau (havo); de opbouw is modulair, zodat een vmbo-TL- of vwo-variant later kan worden toegevoegd.</p>
+  </details>
+</div>
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='letterslab';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Rekenen met letters ---------- */
+/* Rekenen met letters (havo leerjaar 2): gelijksoortige termen, producten van termen, haakjes wegwerken,
+   machten, breuken met letters en rekenen in de wetenschappelijke notatie.
+   Eigen nakijker: de invoer wordt exact herleid tot een veelterm in meerdere letters. Een antwoord is goed
+   als het gelijk is aan het goede antwoord én helemaal herleid: geen haakjes, elke letter één keer per term,
+   hooguit één getal per term en geen gelijksoortige termen meer. */
+const VB=560,VH=520;
+const f1=n=>+n.toFixed(1);
+const tekst=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" class="${c}">${esc(t)}</text>`;
+
+/* =====================================================================
+   VEELTERMEN IN MEERDERE LETTERS
+   Een veelterm is een Map van sleutel → {c: coëfficiënt, e: {letter: exponent}}.
+   ===================================================================== */
+const sleutelVan=e=>Object.keys(e).filter(k=>e[k]).sort().map(k=>k+e[k]).join('');
+function vt(termen){const m=new Map();for(const [c,e] of termen)voegToe(m,c,e);return m;}
+function voegToe(m,c,e){const e2={};for(const k in e)if(e[k])e2[k]=e[k];const s=sleutelVan(e2),o=m.get(s);
+  if(o){o.c+=c;if(Math.abs(o.c)<1e-12)m.delete(s);}else if(Math.abs(c)>1e-12)m.set(s,{c,e:e2});}
+const getalVT=c=>vt([[c,{}]]);
+const letterVT=l=>vt([[1,{[l]:1}]]);
+function som(a,b,teken=1){const m=new Map();for(const t of a.values())voegToe(m,t.c,t.e);for(const t of b.values())voegToe(m,teken*t.c,t.e);return m;}
+function prod(a,b){const m=new Map();for(const s of a.values())for(const t of b.values()){const e={...s.e};for(const k in t.e)e[k]=(e[k]||0)+t.e[k];voegToe(m,s.c*t.c,e);}return m;}
+function macht(a,n){if(!Number.isInteger(n))return null;if(n<0){if(a.size!==1)return null;const [t]=a.values(),e={};for(const k in t.e)e[k]=t.e[k]*n;return vt([[Math.pow(t.c,n),e]]);}let r=getalVT(1);for(let i=0;i<n;i++)r=prod(r,a);return r;}
+function deel(a,b){if(b.size!==1)return null;const [t]=b.values();if(!t.c)return null;const inv=new Map(),e={};for(const k in t.e)e[k]=-t.e[k];inv.set(sleutelVan(e),{c:1/t.c,e});return prod(a,inv);}
+function gelijkVT(a,b){if(!a||!b)return false;const ks=new Set([...a.keys(),...b.keys()]);for(const k of ks){const x=a.get(k)?.c||0,y=b.get(k)?.c||0;if(Math.abs(x-y)>1e-9*(1+Math.abs(y)))return false;}return true;}
+
+/* ---------- lezen ---------- */
+const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+function normaal(s){return String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(c=>SUP[c]).join('')).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/:/g,'/').replace(/,/g,'.').toLowerCase();}
+// Lees een formule als veelterm. Geeft null bij onleesbare invoer of iets dat geen veelterm is.
+function leesVT(invoer){
+  const s=normaal(invoer);if(!s||/[^0-9a-z.+\-*/^()]/.test(s))return null;
+  let i=0;const kijk=()=>s[i];
+  function expr(){let v=term();if(!v)return null;while(kijk()==='+'||kijk()==='-'){const op=s[i++],w=term();if(!w)return null;v=som(v,w,op==='+'?1:-1);}return v;}
+  function term(){let v=factor();if(!v)return null;
+    while(true){const c=kijk();
+      if(c==='*'||c==='/'){i++;const w=factor();if(!w)return null;v=c==='*'?prod(v,w):deel(v,w);if(!v)return null;}
+      else if(c&&(/[a-z(]/.test(c))){const w=factor();if(!w)return null;v=prod(v,w);}
+      else return v;}}
+  function factor(){if(kijk()==='-'){i++;const v=factor();return v?prod(getalVT(-1),v):null;}if(kijk()==='+'){i++;return factor();}
+    let v=primair();if(!v)return null;
+    if(kijk()==='^'){i++;const m=s.slice(i).match(/^-?\d+/);if(!m)return null;i+=m[0].length;v=macht(v,+m[0]);}
+    return v;}
+  function primair(){const c=kijk();
+    if(c==='('){i++;const v=expr();if(kijk()!==')')return null;i++;return v;}
+    if(c&&/[a-z]/.test(c)){i++;if(/[0-9]/.test(kijk()||''))return null;return letterVT(c);}  // a2 is onduidelijk: schrijf a^2
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(m){i+=m[0].length;return getalVT(+m[0]);}
+    return null;}
+  const v=expr();return v&&i===s.length?v:null;
+}
+
+/* ---------- netjes schrijven ---------- */
+const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supTxt=n=>(n<0?'⁻':'')+String(Math.abs(n)).split('').map(d=>SUPS[+d]).join('');
+const graad=t=>Object.values(t.e).reduce((a,b)=>a+b,0);
+function breukTxt(c){for(const d of [1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,24]){const n=c*d;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),d];}return [c,1];}
+function termTxt(t,eerste){
+  const neg=t.c<0,[n,d]=breukTxt(Math.abs(t.c));
+  const pos=Object.keys(t.e).filter(k=>t.e[k]>0).sort().map(k=>k+(t.e[k]>1?supTxt(t.e[k]):'')).join('');
+  const negL=Object.keys(t.e).filter(k=>t.e[k]<0).sort().map(k=>k+(t.e[k]<-1?supTxt(-t.e[k]):'')).join('');
+  let teller=(n===1&&pos?'':nl(n))+pos;if(!teller)teller='1';
+  const noemer=(d>1?nl(d):'')+negL;
+  const body=noemer?`${teller}/${noemer}`:teller;
+  return (eerste?(neg?'−':''):(neg?' − ':' + '))+body;
+}
+function toonVT(m){
+  const ts=[...m.values()].sort((a,b)=>graad(b)-graad(a)||sleutelVan(a.e).localeCompare(sleutelVan(b.e)));
+  if(!ts.length)return '0';return ts.map((t,i)=>termTxt(t,i===0)).join('');
+}
+
+/* ---------- is het helemaal herleid? ---------- */
+// Splits op + en − buiten haakjes en controleer elke term.
+function vorm(invoer,{breuk=false}={}){
+  const s=normaal(invoer);
+  if(/[()]/.test(s))return 'haakjes';
+  const termen=s.replace(/^[+-]/,'').split(/(?<=[a-z0-9.])[+-]/).filter(Boolean);
+  for(const t of termen){
+    const delen=t.split('/');if(delen.length>2)return 'breuk2';if(delen.length===2&&!breuk)return 'breuk';
+    const letters=[];let getallen=0;
+    for(const [di,d] of delen.entries()){
+      const toks=d.split('*').filter(Boolean);let gGetal=0;
+      for(const tok of toks){const m=tok.match(/^(\d*\.?\d+)?((?:[a-z](?:\^-?\d+)?)*)$/);if(!m)return 'onleesbaar';
+        if(m[1]){gGetal++;getallen++;}
+        for(const l of (m[2]||'').match(/[a-z]/g)||[]){if(letters.includes(l))return 'letter';letters.push(l);}}
+      if(gGetal>1)return 'getallen';
+      if(di===1&&!d)return 'onleesbaar';
+    }
+    if(delen.length===2){const a=(delen[0].match(/^\d*\.?\d+/)||['1'])[0],b=(delen[1].match(/^\d*\.?\d+/)||['1'])[0];if(Number.isInteger(+a)&&Number.isInteger(+b)&&ggd(+a,+b)>1)return 'vereenvoudig';}
+  }
+  return {termen:termen.length};
+}
+const VORMFOUT={haakjes:'Dat klopt, maar er staan nog haakjes. Werk ze weg.',letter:'Dat klopt, maar een letter staat twee keer in één term. Schrijf a · a als a².',getallen:'Dat klopt, maar er staan twee getallen in één term. Reken ze uit.',breuk:'Dat klopt, maar schrijf het zonder breuk.',breuk2:'Schrijf het als één breuk.',vereenvoudig:'Dat klopt, maar de breuk kan nog eenvoudiger: deel teller en noemer door hetzelfde getal.',onleesbaar:'Dat kan ik niet lezen. Schrijf bijvoorbeeld 3a² + 2ab of 5a/6.'};
+// Veld dat een formule nakijkt.
+function formuleVeld(l,goed,{breuk=false}={}){
+  const n=goed.size||1;
+  return {l,tekst:true,toon:toonVT(goed),a:0,check:t=>{const v=leesVT(t);if(!v||!gelijkVT(v,goed))return false;const f=vorm(t,{breuk});return typeof f==='object'&&f.termen<=n;}};
+}
+// Waarom is het niet goed?
+function formuleDiag(inv,goed,fouten=[],{breuk=false}={}){
+  const t=inv[0],v=leesVT(t);
+  if(!v)return /[a-z]\d/i.test(normaal(t))?'Schrijf een macht met ^ of met de knop ², bijvoorbeeld a^2 of a².':VORMFOUT.onleesbaar;
+  if(gelijkVT(v,goed)){const f=vorm(t,{breuk});if(typeof f==='string')return VORMFOUT[f];return 'Dat klopt, maar neem gelijksoortige termen nog samen.';}
+  for(const [h,m] of fouten)if(h&&gelijkVT(v,h))return m;
+  if(gelijkVT(v,prod(getalVT(-1),goed)))return 'Let op de tekens: alles is precies andersom.';
+  return null;
+}
+const KNOP=['²','³','·','(',')','/'];
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+function blad(titel,regels,extra=''){
+  let o=tekst(VB/2,70,titel,'h-titel');
+  regels.forEach((r,i)=>o+=tekst(VB/2,140+i*54,r,i===regels.length-1&&regels.length>1?'h-regel laatst':'h-regel'));
+  return {svg:o+extra,vb:`0 0 ${VB} ${VH}`,alt:titel+'. '+regels.join('. ')};
+}
+// Algebra-tegels: a², a, b, ab en 1, positief of negatief.
+const TEGEL={a2:{w:86,h:86,k:'t-a2',t:'a²'},ab:{w:86,h:64,k:'t-ab',t:'ab'},a:{w:26,h:86,k:'t-a',t:'a'},b:{w:26,h:64,k:'t-b',t:'b'},'1':{w:26,h:26,k:'t-1',t:''}};
+function soortVan(t){const k=sleutelVan(t.e);return k==='a2'?'a2':k==='a1b1'?'ab':k==='a1'?'a':k==='b1'?'b':k===''?'1':null;}
+function tegels(m,titel,ondertitel=''){
+  let o=tekst(VB/2,50,titel,'h-titel');if(ondertitel)o+=tekst(VB/2,84,ondertitel,'h-onder');
+  let y=110;
+  for(const s of ['a2','ab','a','b','1']){
+    const t=[...m.values()].find(t=>soortVan(t)===s);if(!t)continue;
+    const n=Math.round(Math.abs(t.c)),neg=t.c<0,T=TEGEL[s];if(!n)continue;
+    let x=40,rij=0;
+    for(let i=0;i<n;i++){if(x+T.w>VB-40){x=40;rij++;}
+      const yy=y+rij*(T.h+10);
+      o+=`<rect x="${x}" y="${yy}" width="${T.w}" height="${T.h}" rx="5" class="${T.k}${neg?' neg':''}"/>`;
+      if(T.t)o+=tekst(x+T.w/2,yy+T.h/2+7,(neg?'−':'')+T.t,'t-txt');else if(neg)o+=tekst(x+T.w/2,yy+T.h/2+7,'−','t-txt');
+      x+=T.w+8;}
+    y+=(rij+1)*(T.h+10)+12;
+  }
+  return {svg:o,vb:`0 0 ${VB} ${Math.max(VH,y+20)}`,alt:titel+': tegels per soort term.'};
+}
+const kanTegels=m=>[...m.values()].every(t=>soortVan(t)&&Math.abs(t.c)<=8&&Number.isInteger(t.c));
+// Een macht uitgeschreven als losse factoren.
+function factorRij(titel,groepen,uitkomst){
+  let o=tekst(VB/2,70,titel,'h-titel');
+  const alle=groepen.flat(),w=Math.min(52,(VB-60)/Math.max(1,alle.length+groepen.length-1)),tot=alle.length*w+(groepen.length-1)*w*.6;let x=(VB-tot)/2;
+  groepen.forEach((g,gi)=>{const x0=x;g.forEach(f=>{o+=`<rect x="${f1(x+2)}" y="190" width="${f1(w-4)}" height="54" rx="8" class="t-fac g${gi%3}"/>`+tekst(x+w/2,226,f,'t-txt');x+=w;});
+    o+=`<path d="M${f1(x0+4)} 256 q ${f1((x-x0)/2-4)} 22 ${f1(x-x0-8)} 0" class="t-boog"/>`;x+=w*.6;});
+  if(uitkomst)o+=tekst(VB/2,330,uitkomst,'h-regel laatst');
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:titel+(uitkomst?'. '+uitkomst:'')};
+}
+// Rechthoekmodel voor a(b + c).
+function rechthoek(links,boven,cellen,titel){
+  const x0=150,y0=150,h=150,ws=boven.map(()=>300/boven.length);let o=tekst(VB/2,70,titel,'h-titel'),x=x0;
+  boven.forEach((b,i)=>{o+=`<rect x="${x}" y="${y0}" width="${ws[i]}" height="${h}" class="h-vak v${i%3}"/>`+tekst(x+ws[i]/2,y0-14,b,'h-kop');if(cellen[i])o+=tekst(x+ws[i]/2,y0+h/2+8,cellen[i],'h-vaktxt');x+=ws[i];});
+  o+=tekst(x0-14,y0+h/2+8,links,'h-kop','end');
+  return {svg:o,vb:`0 0 ${VB} ${VH}`,alt:'Rechthoekmodel: '+titel};
+}
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const L=(s)=>leesVT(s);
+const sg=k=>k<0?'−':'+';
+const co=(k,v)=>v===''?nl(k):(k===1?'':k===-1?'−':nl(k))+v;     // coëfficiënt + variabele, voor de opgave
+const sterm=(k,v,eerste)=>eerste?co(k,v):` ${sg(k)} ${co(Math.abs(k),v)}`;
+const opgave=termen=>termen.map(([k,v],i)=>sterm(k,v,i===0)).join('');
+const asc=t=>t.replace(/−/g,'-').replace(/·/g,'*').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').replace(/⁶/g,'^6').replace(/⁷/g,'^7').replace(/⁸/g,'^8').replace(/⁹/g,'^9');
+const nz=(a=1,b=6)=>kies([-1,1])*rnd(a,b);
+
+function vTermen(){
+  for(let i=0;i<50;i++){const q=vTermen1();if(q)return q;}
+  return vTermen1(true);
+}
+function vTermen1(forceer){
+  const soort=forceer?0:rnd(0,3);let ts,fouten=[],uitleg;
+  if(soort===0){const v=kies(['a','x','p']);ts=[[rnd(2,9),v],[rnd(2,9),v],[-rnd(1,6),v]];uitleg=`Alle termen hebben ${v}: tel de getallen op.`;}
+  else if(soort===1){ts=hussel([[rnd(2,7),'a'],[rnd(2,6),'b'],[-rnd(1,4),'a'],[nz(1,5),'b']]);uitleg='Neem de termen met a samen en de termen met b samen.';}
+  else if(soort===2){ts=hussel([[rnd(2,5),'a²'],[rnd(2,6),'a'],[-1,'a²'],[nz(1,4),'a']]);uitleg='a² en a zijn niet gelijksoortig. Neem de a²-termen samen en de a-termen samen.';}
+  else{const v=kies(['x','a']);ts=hussel([[rnd(2,8),v],[rnd(2,9),''],[-rnd(1,4),v],[nz(1,6),'']]);uitleg=`Neem de termen met ${v} samen en de getallen samen.`;}
+  if(ts[0][0]<0)ts.unshift(ts.splice(ts.findIndex(t=>t[0]>0),1)[0]);
+  const opg=opgave(ts.map(([k,v])=>[k,v||''])),goed=L(asc(opg));
+  if(!goed||goed.size!==new Set(ts.map(x=>x[1])).size||[...goed.values()].some(x=>x.c===1&&!forceer&&false))return null;
+  const ks=[...goed.values()],totaal=ks.reduce((a,t)=>a+t.c,0);
+  if(goed.size>1)fouten.push([vt([[totaal,Object.assign({},...ks.map(t=>t.e))]]),'Je mag alleen gelijksoortige termen samennemen. Termen met verschillende letters of machten blijven apart staan.']);
+  ts.filter(t=>t[0]<0).forEach(t=>{const zonder=L(asc(opgave(ts.map(x=>x===t?[-x[0],x[1]]:x))));fouten.push([zonder,`Let op het minteken bij ${co(Math.abs(t[0]),t[1])}.`]);});
+  const eerste=ks.sort((a,b)=>graad(b)-graad(a))[0],ev=Object.keys(eerste.e).map(k=>k+(eerste.e[k]>1?supTxt(eerste.e[k]):'')).join('')||'getal';
+  return {tag:'gelijksoortige termen',ask:'Herleid: neem gelijksoortige termen samen.',big:opg,cap:['Gelijksoortige termen','Termen met precies dezelfde letters en machten mag je samennemen.'],
+    scene:fa=>kanTegels(goed)&&kanTegels(L(asc(opg)))?(fa>=1?tegels(goed,opg,'= '+toonVT(goed)):tegels(L(asc(opg)),opg,'= ?')):blad(opg,fa>=1?['= '+toonVT(goed)]:['= ?']),
+    steps:[{t:`Hoeveel is het getal bij ${ev} samen?`,tussen:true,type:'getal',hint:uitleg,velden:[{l:`getal bij ${ev}`,a:eerste.c}],tip:uitleg,uit:`Samen ${nl(eerste.c)}${ev==='getal'?'':ev}.`},
+      {t:'Schrijf zo kort mogelijk',type:'getal',hint:uitleg,velden:[formuleVeld('=',goed)],knoppen:KNOP,diagFn:(w,inv)=>formuleDiag(inv,goed,fouten),tip:uitleg,uit:`${opg} = ${toonVT(goed)}`}],
+    res:`${opg} = ${toonVT(goed)}`};
+}
+
+function vProduct(){
+  const soort=rnd(0,3);let opg;
+  if(soort===0)opg=`${rnd(2,6)}a · ${rnd(2,6)}b`;
+  else if(soort===1){const v=kies(['a','x']);opg=`${rnd(2,6)}${v} · ${rnd(2,6)}${v}`;}
+  else if(soort===2)opg=`${nz(2,5)}x · ${rnd(2,5)}xy`.replace(/^-/,'−');
+  else opg=`${rnd(2,4)}a · ${rnd(2,5)}b · ${kies(['a','b'])}`;
+  const goed=L(asc(opg)),[t]=goed.values(),getallen=(opg.match(/−?\d+/g)||[]).map(x=>+x.replace('−','-'));
+  const plus=getallen.reduce((a,b)=>a+b,0),fouten=[[vt([[plus,t.e]]),'Bij keer vermenigvuldig je de getallen: niet optellen.']];
+  if(Object.values(t.e).some(e=>e>1)){const e1={};for(const k in t.e)e1[k]=1;fouten.push([vt([[t.c,e1]]),`Een letter die twee keer voorkomt, schrijf je als kwadraat: a · a = a².`]);}
+  return {tag:'termen vermenigvuldigen',ask:'Herleid.',big:opg,cap:['Termen vermenigvuldigen','Vermenigvuldig de getallen. Zet de letters op alfabet erachter; dezelfde letter wordt een macht.'],
+    scene:fa=>blad(opg,fa>=1?[`= ${nl(t.c)} · ${Object.keys(t.e).sort().map(k=>Array(t.e[k]).fill(k).join(' · ')).join(' · ')}`,'= '+toonVT(goed)]:['= ?']),
+    steps:[{t:'Getallen keer elkaar',tussen:true,type:'getal',hint:`Reken ${getallen.map(nl).join(' · ')} uit.`,velden:[{l:'getal',a:t.c}],tip:'Vermenigvuldig alleen de getallen.',uit:`${getallen.map(nl).join(' · ')} = ${nl(t.c)}`},
+      {t:'Schrijf het product',type:'getal',hint:'Zet het getal voorop en dan de letters op alfabet. Komt een letter twee keer voor, schrijf dan een macht.',velden:[formuleVeld('=',goed)],knoppen:KNOP,diagFn:(w,inv)=>formuleDiag(inv,goed,fouten),tip:'Getal voorop, dan de letters.',uit:`${opg} = ${toonVT(goed)}`}],
+    res:`${opg} = ${toonVT(goed)}`};
+}
+
+function vHaakjes(){
+  const soort=rnd(0,3);let opg,fouten=[],sc;
+  if(soort===0){const k=nz(2,5),p=rnd(2,6),q=nz(1,7),v=kies(['a','x']);opg=`${k<0?'−':''}${Math.abs(k)}(${p}${v} ${sg(q)} ${Math.abs(q)})`;
+    fouten.push([L(asc(`${k}*${p}${v}+${q}`)),`Vermenigvuldig ook ${nl(q)} met ${nl(k)}.`],[L(asc(`${p}${v}+${k*q}`)),`Vermenigvuldig ook ${p}${v} met ${nl(k)}.`]);
+    sc=fa=>rechthoek(nl(k),[`${p}${v}`,nl(q)],fa>=1?[`${nl(k*p)}${v}`,nl(k*q)]:[null,null],opg);}
+  else if(soort===1){const q=rnd(2,7),v=kies(['b','c']);opg=`a(${v} ${kies(['+','−'])} ${q})`;
+    sc=fa=>rechthoek('a',[v,opg.includes('−')?'−'+q:String(q)],fa>=1?[`a${v}`,`${opg.includes('−')?'−':''}${q}a`]:[null,null],opg);
+    fouten.push([L(asc(`a${v}${opg.includes('−')?'-':'+'}${q}`)),`Vermenigvuldig ook ${q} met a.`]);}
+  else if(soort===2){const k=rnd(2,4),p=rnd(2,5),v=kies(['b','a']),min=Math.random()<.5,tw=v==='a'?'1':'b';opg=`${k}a(${p}a ${min?'−':'+'} ${tw})`;
+    sc=fa=>blad(opg,fa>=1?['= '+toonVT(L(asc(opg)))]:['= ?']);fouten.push([som(vt([[k*p,{a:1}]]),L(asc(`${k}a*${tw}`)),min?-1:1),'a · a = a², niet a.']);}
+  else{const k=rnd(2,5),p=nz(1,5),m=rnd(2,4),q=nz(1,5),v=kies(['a','x']);opg=`${k}(${v} ${sg(p)} ${Math.abs(p)}) − ${m}(${v} ${sg(q)} ${Math.abs(q)})`;
+    fouten.push([L(asc(`${k}*(${v}+(${p}))-${m}*${v}+(${m*q})`)),`Let op: −${m} · ${q<0?'−':''}${Math.abs(q)} = ${nl(-m*q)}. De min hoort bij ${m}.`]);
+    sc=fa=>blad(opg,fa>=1?[`= ${nl(k)}${v} ${sg(k*p)} ${nl(Math.abs(k*p))} ${sg(-m)} ${m}${v} ${sg(-m*q)} ${nl(Math.abs(m*q))}`,'= '+toonVT(L(asc(opg)))]:['= ?']);}
+  const goed=L(asc(opg));
+  const stappen=[{t:'Schrijf zonder haakjes en herleid',type:'getal',hint:'Vermenigvuldig wat voor de haakjes staat met elke term erin. Let op de tekens. Neem daarna gelijksoortige termen samen.',velden:[formuleVeld('=',goed)],knoppen:KNOP,diagFn:(w,inv)=>formuleDiag(inv,goed,fouten),tip:'Elke term in de haakjes keer wat ervoor staat.',uit:`${opg} = ${toonVT(goed)}`}];
+  if(soort===3)stappen.unshift({t:'Werk eerst alle haakjes weg (nog niet samennemen)',tussen:true,type:'getal',hint:'Doe beide haakjes apart. De min voor het tweede deel hoort bij het getal.',velden:[{l:'=',tekst:true,toon:'(alle termen)',a:0,check:t=>{const v2=leesVT(t);return !!v2&&gelijkVT(v2,goed)&&!/[()]/.test(t);}}],knoppen:KNOP,diagFn:(w,inv)=>formuleDiag(inv,goed,fouten)||(/[()]/.test(inv[0])?VORMFOUT.haakjes:null),tip:'Vier termen zonder haakjes.',uit:'Alle haakjes zijn weg.'});
+  return {tag:'haakjes wegwerken',ask:'Werk de haakjes weg en herleid.',big:opg,cap:['Haakjes wegwerken','Wat voor de haakjes staat, gaat keer elke term in de haakjes.'],scene:sc,steps:stappen,res:`${opg} = ${toonVT(goed)}`};
+}
+
+function vMachten(){
+  const soort=rnd(0,5),v=kies(['a','x','p']);let opg,fouten=[],sc,regel;
+  const m=rnd(2,5),n=rnd(2,4),k=rnd(2,3),k2=rnd(2,5);
+  if(soort===0){opg=`${v}${supTxt(m)} · ${v}${supTxt(n)}`;regel=`${v}ᵐ · ${v}ⁿ = ${v}ᵐ⁺ⁿ: tel de exponenten op.`;fouten.push([vt([[1,{[v]:m*n}]]),'Bij keer tel je de exponenten op, niet vermenigvuldigen.'],[vt([[2,{[v]:m+n}]]),`Er staat maar één ${v}${supTxt(m+n)}: geen 2 ervoor.`]);
+    sc=fa=>factorRij(opg,[Array(m).fill(v),Array(n).fill(v)],fa>=1?`= ${v}${supTxt(m+n)}`:'');}
+  else if(soort===1){opg=`(${v}${supTxt(m)})${supTxt(n)}`;regel=`(${v}ᵐ)ⁿ = ${v}ᵐ·ⁿ: vermenigvuldig de exponenten.`;fouten.push([vt([[1,{[v]:m+n}]]),'Bij een macht van een macht vermenigvuldig je de exponenten.']);
+    sc=fa=>factorRij(opg,Array(n).fill(Array(m).fill(v)),fa>=1?`= ${v}${supTxt(m*n)}`:'');}
+  else if(soort===2){opg=`(${k}${v})${supTxt(n)}`;regel=`(k${v})ⁿ = kⁿ · ${v}ⁿ: ook het getal gaat tot de macht.`;fouten.push([vt([[k,{[v]:n}]]),`Ook ${k} gaat tot de macht ${n}: ${k}${supTxt(n)} = ${k**n}.`],[vt([[k*n,{[v]:n}]]),`${k}${supTxt(n)} is ${k} · ${k}${n>2?' · '+k:''}, niet ${k} · ${n}.`]);
+    sc=fa=>factorRij(opg,Array(n).fill([String(k),v]),fa>=1?`= ${k**n}${v}${supTxt(n)}`:'');}
+  else if(soort===3){opg=`${k}${v}${supTxt(m)} · ${k2}${v}${supTxt(n)}`;regel='Getallen keer elkaar, exponenten optellen.';fouten.push([vt([[k+k2,{[v]:m+n}]]),'De getallen vermenigvuldig je.'],[vt([[k*k2,{[v]:m*n}]]),'De exponenten tel je op.']);
+    sc=fa=>blad(opg,fa>=1?[`= ${k} · ${k2} · ${v}${supTxt(m)} · ${v}${supTxt(n)}`,`= ${k*k2}${v}${supTxt(m+n)}`]:['= ?']);}
+  else if(soort===4){opg=`${k}${v}${supTxt(m)} + ${k2}${v}${supTxt(m)}`;regel='Bij optellen blijft de macht gelijk: alleen gelijksoortige termen tel je op.';fouten.push([vt([[k+k2,{[v]:2*m}]]),'Bij optellen blijft de exponent gelijk. Alleen bij keer tel je exponenten op.'],[vt([[k*k2,{[v]:2*m}]]),'Dit is optellen, geen vermenigvuldigen.']);
+    sc=fa=>blad(opg,fa>=1?[`= ${k+k2}${v}${supTxt(m)}`]:['= ?']);}
+  else{opg=`${v}${supTxt(m)} · ${v} + ${k}${v}${supTxt(m+1)}`;regel=`Eerst keer: ${v}${supTxt(m)} · ${v} = ${v}${supTxt(m+1)}. Dan optellen.`;fouten.push([vt([[k,{[v]:m+1}],[1,{[v]:m}]]),`${v} betekent ${v}¹. ${v}${supTxt(m)} · ${v} = ${v}${supTxt(m+1)}.`]);
+    sc=fa=>blad(opg,fa>=1?[`= ${v}${supTxt(m+1)} + ${k}${v}${supTxt(m+1)}`,`= ${k+1}${v}${supTxt(m+1)}`]:['= ?']);}
+  const goed=L(asc(opg));
+  return {tag:'machten',ask:'Herleid.',big:opg,cap:['Rekenen met machten',regel],scene:sc,
+    steps:[{t:'Kies de regel',tussen:true,type:'keuze',hint:'Kijk of er keer, tot de macht of plus staat.',opts:hussel([
+        {t:'Keer: exponenten optellen',ok:soort===0||soort===3||soort===5,f:'Staat er wel keer tussen dezelfde letters?'},
+        {t:'Macht van een macht: exponenten vermenigvuldigen',ok:soort===1,f:'Staat er een macht om haakjes met een macht erin?'},
+        {t:'Macht van een product: alles tot de macht',ok:soort===2,f:'Staat er een getal en een letter samen tussen haakjes?'},
+        {t:'Plus: macht blijft gelijk, getallen optellen',ok:soort===4,f:'Staat er een plus tussen twee termen?'}]),uit:regel},
+      {t:'Schrijf zo kort mogelijk',type:'getal',hint:regel,velden:[formuleVeld('=',goed)],knoppen:['²','³','⁴','⁵','⁶','^','·'],diagFn:(w,inv)=>formuleDiag(inv,goed,fouten),tip:regel,uit:`${opg} = ${toonVT(goed)}`}],
+    res:`${opg} = ${toonVT(goed)}`};
+}
+
+function vBreuk(){
+  const soort=rnd(0,4);let opg,fouten=[],tussen=null,regel;
+  if(soort===0){const n=kies([5,7,9]),p=rnd(1,3),q=rnd(1,3);opg=`${p===1?'':p}a/${n} + ${q===1?'':q}a/${n}`;regel='Gelijknamig: tel de tellers op, de noemer blijft.';fouten.push([vt([[(p+q)/(2*n),{a:1}]]),'De noemer blijft gelijk: tel de noemers niet op.']);}
+  else if(soort===1){const p=rnd(2,7),q=rnd(1,5),v=kies(['a','x']);opg=`${p}/${v} + ${q}/${v}`;regel=`Gelijknamig: tel de tellers op, ${v} blijft in de noemer.`;fouten.push([vt([[(p+q)/2,{[v]:-1}]]),'De noemer blijft gelijk: tel de noemers niet op.']);}
+  else if(soort===2){const [d1,d2]=kies([[2,3],[3,4],[2,5],[4,6],[3,6]]),D=d1*d2/ggd(d1,d2);opg=`a/${d1} + a/${d2}`;regel=`Maak eerst gelijknamig: noemer ${D}.`;fouten.push([vt([[2/(d1+d2),{a:1}]]),'Je mag niet de tellers en de noemers apart optellen. Maak eerst gelijknamig.']);
+    tussen={t:'Welke noemer maak je?',tussen:true,type:'getal',hint:`Zoek het kleinste getal dat deelbaar is door ${d1} en door ${d2}.`,velden:[{l:'noemer',a:D}],tip:`Een veelvoud van ${d1} en ${d2}.`,uit:`a/${d1} = ${D/d1}a/${D} en a/${d2} = ${D/d2}a/${D}`};}
+  else if(soort===3){const p=rnd(2,5),q=kies([3,4,6]),r=q*rnd(1,3);opg=`${p}a/${q} · ${r}/a`;regel='Teller keer teller, noemer keer noemer, en dan vereenvoudigen.';fouten.push([vt([[p*r/q,{a:2}]]),'a in de teller en a in de noemer vallen tegen elkaar weg.']);}
+  else{const p=rnd(1,3),q=kies([2,3,4]),r=rnd(2,4);opg=`${p===1?'':p}a/${q} : ${r}`;regel=`Delen door ${r}: de noemer wordt ${r} keer zo groot.`;fouten.push([vt([[p*r/q,{a:1}]]),`Delen door ${r} is niet hetzelfde als keer ${r}.`]);}
+  const goed=L(asc(opg));
+  const st=[{t:'Schrijf als één breuk, zo eenvoudig mogelijk',type:'getal',hint:regel,velden:[formuleVeld('=',goed,{breuk:true})],knoppen:['/','²','·'],diagFn:(w,inv)=>formuleDiag(inv,goed,fouten,{breuk:true}),tip:regel,uit:`${opg} = ${toonVT(goed)}`}];
+  if(tussen)st.unshift(tussen);
+  return {tag:'breuken met letters',ask:'Herleid. Schrijf een breuk als teller/noemer, bijvoorbeeld 5a/6.',big:opg,cap:['Breuken met letters',regel],
+    scene:fa=>blad(opg,fa>=st.length?['= '+toonVT(goed)]:soort===2&&fa>=1?[`= ${(()=>{const [d1,d2]=opg.match(/\d+/g).map(Number),D=d1*d2/ggd(d1,d2);return `${D/d1}a/${D} + ${D/d2}a/${D}`;})()}`]:['= ?']),
+    steps:st,res:`${opg} = ${toonVT(goed)}`};
+}
+
+/* ---------- wetenschappelijke notatie ---------- */
+function leesWet(s){
+  const t=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(c=>SUP[c]).join('')).replace(',','.');
+  const m=t.match(/^(-?\d+(?:\.\d+)?)[*·x×]10\^?\(?(-?\d+)\)?$/i);if(m)return {m:+m[1],e:+m[2]};
+  const g=t.match(/^-?\d+(?:\.\d+)?$/);if(g)return {m:+t,e:0,gewoon:true};
+  return null;
+}
+const wetTxt=(m,e)=>`${nl(m)} · 10${supTxt(e)}`;
+function wetVeld(l,M,E){return {l,tekst:true,toon:wetTxt(M,E),a:0,check:t=>{const w=leesWet(t);return !!w&&!w.gewoon&&Math.abs(w.m-M)<1e-9&&w.e===E;}};}
+function wetDiag(inv,M,E){
+  const w=leesWet(inv[0]);if(!w)return 'Schrijf het als getal · 10^macht, bijvoorbeeld 4,5 · 10^6 of met de knoppen.';
+  const waarde=w.m*Math.pow(10,w.e),goed=M*Math.pow(10,E);
+  if(Math.abs(waarde-goed)<=1e-9*Math.abs(goed)){if(w.gewoon)return 'Dat getal klopt, maar schrijf het in de wetenschappelijke notatie.';return `Dat is gelijk, maar het getal voor de 10-macht moet tussen 1 en 10 liggen. Schrijf ${nl(w.m)} als ${wetTxt(w.m/Math.pow(10,Math.floor(Math.log10(Math.abs(w.m)))),Math.floor(Math.log10(Math.abs(w.m))))}.`;}
+  if(Math.abs(w.m-M)<1e-9)return w.e===-E?'Let op het teken van de exponent: bij een getal kleiner dan 1 is de exponent negatief.':'Het getal klopt, maar de exponent niet. Tel hoeveel plaatsen de komma opschuift.';
+  return null;
+}
+function vWetenschap(){
+  const soort=rnd(0,4);
+  if(soort<=1){
+    let M,E,getal;
+    if(soort===0){M=kies([2.5,3.2,4.5,6.8,7.05,1.2,9.3]);E=rnd(4,8);getal=Math.round(M*Math.pow(10,E));}
+    else{M=kies([3.2,4.5,2.7,8.1,1.6]);E=-rnd(3,6);getal=M*Math.pow(10,E);}
+    const gTxt=soort===0?String(getal).replace(/\B(?=(\d{3})+(?!\d))/g,' '):nl(+getal.toFixed(-E+2)).replace(/0+$/,'');
+    return {tag:'wetenschappelijke notatie',ask:'Schrijf in de wetenschappelijke notatie.',big:gTxt,cap:['Wetenschappelijke notatie','Een getal tussen 1 en 10, keer een macht van 10.'],
+      scene:fa=>blad(gTxt,fa>=1?['= '+wetTxt(M,E)]:['= … · 10^…']),
+      steps:[{t:'Schrijf het getal',type:'getal',hint:soort===0?'Zet de komma na het eerste cijfer. Tel hoeveel plaatsen hij opschuift: dat is de exponent.':'Zet de komma na het eerste cijfer dat geen 0 is. Schuift hij naar rechts, dan is de exponent negatief.',velden:[wetVeld('=',M,E)],knoppen:['·','10','^','−','⁻'],diagFn:(w,inv)=>wetDiag(inv,M,E),tip:'Een getal tussen 1 en 10 keer 10 tot een macht.',uit:`${gTxt} = ${wetTxt(M,E)}`}],
+      res:`${gTxt} = ${wetTxt(M,E)}`};
+  }
+  let a,b,ea,eb,opg,M,E,tus;
+  if(soort===2){a=rnd(2,4);b=rnd(2,4);ea=rnd(2,6);eb=rnd(2,6);opg=`(${a} · 10${supTxt(ea)}) · (${b} · 10${supTxt(eb)})`;M=a*b;E=ea+eb;tus=[{l:'getal',a:a*b},{l:'exponent',a:ea+eb}];}
+  else if(soort===3){a=kies([4,5,6,8]);b=kies([5,6,4]);ea=rnd(2,5);eb=rnd(2,5);opg=`(${a} · 10${supTxt(ea)}) · (${b} · 10${supTxt(eb)})`;M=a*b;E=ea+eb;tus=[{l:'getal',a:a*b},{l:'exponent',a:ea+eb}];}
+  else{b=kies([2,4]);a=b*rnd(2,4);ea=rnd(5,9);eb=rnd(1,4);opg=`(${a} · 10${supTxt(ea)}) : (${b} · 10${supTxt(eb)})`;M=a/b;E=ea-eb;tus=[{l:'getal',a:a/b},{l:'exponent',a:ea-eb}];}
+  while(M>=10){M/=10;E++;}
+  return {tag:'rekenen met machten van 10',ask:'Bereken. Schrijf het antwoord in de wetenschappelijke notatie.',big:opg,cap:['Rekenen in de wetenschappelijke notatie','Getallen met elkaar, machten van 10 met de regels voor machten.'],
+    scene:fa=>blad(opg,fa>=2?[`= ${nl(tus[0].a)} · 10${supTxt(tus[1].a)}`,'= '+wetTxt(M,E)]:fa>=1?[`= ${nl(tus[0].a)} · 10${supTxt(tus[1].a)}`]:['= ?']),
+    steps:[{t:'Getallen apart, machten van 10 apart',tussen:true,type:'getal',hint:soort===4?'Deel de getallen. Bij delen trek je de exponenten van elkaar af.':'Vermenigvuldig de getallen. Bij keer tel je de exponenten op.',velden:tus,tip:soort===4?'10ᵐ : 10ⁿ = 10ᵐ⁻ⁿ':'10ᵐ · 10ⁿ = 10ᵐ⁺ⁿ',uit:`${nl(tus[0].a)} · 10${supTxt(tus[1].a)}`},
+      {t:'Schrijf in de wetenschappelijke notatie',type:'getal',hint:'Ligt het getal voor de 10-macht niet tussen 1 en 10? Schuif de komma en pas de exponent aan.',velden:[wetVeld('=',M,E)],knoppen:['·','10','^','⁻'],diagFn:(w,inv)=>wetDiag(inv,M,E),tip:'Getal tussen 1 en 10.',uit:`${opg} = ${wetTxt(M,E)}`}],
+    res:`${opg} = ${wetTxt(M,E)}`};
+}
+
+const LEVELS=[
+  {id:1,title:'Gelijksoortige termen',ex:'3a + 5a − 2a = 6a',desc:'Neem termen met dezelfde letters en machten samen.',maak:vTermen},
+  {id:2,title:'Termen vermenigvuldigen',ex:'3a · 4b = 12ab',desc:'Getallen keer elkaar, letters erachter.',maak:vProduct},
+  {id:3,title:'Haakjes wegwerken',ex:'−2(x − 4) = −2x + 8',desc:'Wat voor de haakjes staat, keer elke term erin.',maak:vHaakjes},
+  {id:4,title:'Machten',ex:'a³ · a⁴ = a⁷',desc:'Keer, macht van een macht, macht van een product, en optellen.',maak:vMachten},
+  {id:5,title:'Breuken met letters',ex:'a/2 + a/3 = 5a/6',desc:'Optellen, vermenigvuldigen en delen.',maak:vBreuk},
+  {id:6,title:'Wetenschappelijke notatie',ex:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷',desc:'Schrijven en rekenen met machten van 10.',maak:vWetenschap},
+  {id:7,title:'Alles door elkaar',ex:'welke regel past?',desc:'Alle onderdelen door elkaar.',maak:()=>kies([vTermen,vProduct,vHaakjes,vMachten,vBreuk,vWetenschap])()},
+];
+const startBeeld=()=>tegels(vt([[2,{a:2}],[3,{a:1}],[2,{b:1}],[4,{}]]),'2a² + 3a + 2b + 4','vier soorten termen');
+
+/* =====================================================================
+   VRIJ PROBEREN: typ een formule, het lab herleidt
+   ===================================================================== */
+let V=Object.assign({f:'3(a + 2) − 2(a − 1) + a²',a:2,b:3},lees('vrij',{}));
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Typ een formule met letters. Het lab herleidt hem: haakjes weg, gelijksoortige termen samen, machten uitgerekend. Met de schuiven vul je getallen in voor a en b. Voor en na het herleiden komt er hetzelfde uit.</p>','Typ een formule en kijk wat er na het herleiden overblijft.')}
+    <label class="veld" style="display:grid"><span><b>Formule</b></span><input id="vf" type="text" autocomplete="off" spellcheck="false" style="width:100%" value="${esc(V.f)}"></label>
+    <div class="actions toetsen">${['²','³','·','(',')','/'].map(t=>`<button type="button" class="chipbtn" data-vins="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <p class="formule" id="vform" aria-live="polite"></p>
+    ${schuif('a','a',-5,5,1,V.a)}${schuif('b','b',-5,5,1,V.b)}
+    <table class="telling"><tbody id="vtab"></tbody></table>
+    <p class="small">Voorbeelden: <button type="button" class="link" data-vb="2a · 3a²">2a · 3a²</button> · <button type="button" class="link" data-vb="(2a)³">(2a)³</button> · <button type="button" class="link" data-vb="4a + 3b − a + 2b">4a + 3b − a + 2b</button> · <button type="button" class="link" data-vb="a/2 + a/3">a/2 + a/3</button> · <button type="button" class="link" data-vb="(a + b)(a − b)">(a + b)(a − b)</button></p></section>`;
+  const inp=$('#vf');inp.oninput=()=>{V.f=inp.value;vrijBeeld();};
+  $('#left').querySelectorAll('[data-vins]').forEach(b=>b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.vins+inp.value.slice(inp.selectionEnd??p);inp.focus();V.f=inp.value;vrijBeeld();});
+  $('#left').querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.vb;V.f=inp.value;vrijBeeld();});
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{V[s.id.slice(2)]=+s.value;$('#o_'+s.id.slice(2)).textContent=nl(+s.value);vrijBeeld();});
+  vrijBeeld();
+}
+function waardeVT(m,w){let s=0;for(const t of m.values()){let p=t.c;for(const k in t.e){const x=w[k]??0;if(x===0&&t.e[k]<0)return NaN;p*=Math.pow(x,t.e[k]);}s+=p;}return s;}
+function vrijBeeld(){
+  bewaar('vrij',V);const rw=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  const m=leesVT(V.f);
+  if(!m){$('#vform').textContent='Dat kan ik (nog) niet lezen.';$('#vtab').innerHTML=rw('tip','Schrijf bijvoorbeeld 3a² + 2ab of 2(a + 1). Een macht met ² of ^.');toon(blad(V.f||'…',['?']));caption('Herleiden','Typ een formule met letters.');return;}
+  const uit=toonVT(m),w={a:V.a,b:V.b},letters=[...new Set([...m.values()].flatMap(t=>Object.keys(t.e)))].sort();
+  $('#vform').textContent=`${V.f} = ${uit}`;
+  const voor=waardeVT(m,w);
+  $('#vtab').innerHTML=rw('herleid',uit)+rw('aantal termen',m.size)+rw('letters',letters.join(', ')||'geen')+
+    rw(`invullen a = ${nl(V.a)}, b = ${nl(V.b)}`,Number.isFinite(voor)?`voor en na: ${nl(Math.round(voor*1000)/1000)}`:'kan niet (delen door 0)');
+  toon(kanTegels(m)?tegels(m,V.f,'= '+uit):blad(V.f,['= '+uit]));
+  caption('Herleiden',m.size===1?'Er blijft één term over.':`Er blijven ${m.size} termen over: die zijn niet gelijksoortig.`);
+}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALKS=[
+  {n:'Termen',s:[
+    {t:'Wat is een term?',p:'In 3a + 2b − 5 zijn <b>3a</b>, <b>2b</b> en <b>−5</b> de termen. Het getal voor de letter heet de <b>coëfficiënt</b>. Bij a staat eigenlijk 1a.',sc:()=>tegels(vt([[3,{a:1}],[2,{b:1}],[-5,{}]]),'3a + 2b − 5','drie termen')},
+    {t:'Gelijksoortige termen',p:'Termen met <b>precies dezelfde letters en machten</b> zijn gelijksoortig. Die mag je samennemen: 3a + 5a − 2a = <b>6a</b>. Je telt alleen de getallen op.',sc:()=>tegels(vt([[6,{a:1}]]),'3a + 5a − 2a','= 6a')},
+    {t:'Niet gelijksoortig',p:'a en b zijn niet gelijksoortig, en a en a² ook niet. 4a + 3b − a + 2b = <b>3a + 5b</b>. En 2a² + 3a kun je niet korter schrijven.',sc:()=>tegels(vt([[3,{a:1}],[5,{b:1}]]),'4a + 3b − a + 2b','= 3a + 5b')}]},
+  {n:'Vermenigvuldigen',s:[
+    {t:'Getallen en letters',p:'3a · 4b = 3 · 4 · a · b = <b>12ab</b>. Vermenigvuldig de getallen en zet de letters op alfabet erachter. Het keerteken laat je weg.',sc:()=>blad('3a · 4b',['= 3 · 4 · a · b','= 12ab'])},
+    {t:'Dezelfde letter',p:'2a · 5a = 2 · 5 · a · a = <b>10a²</b>. Een letter die twee keer voorkomt, schrijf je als kwadraat. Niet 10a en niet 7a².',sc:()=>blad('2a · 5a',['= 2 · 5 · a · a','= 10a²'])},
+    {t:'Met een min',p:'−3x · 4xy = <b>−12x²y</b>. Min keer plus is min.',sc:()=>blad('−3x · 4xy',['= −3 · 4 · x · x · y','= −12x²y'])}]},
+  {n:'Haakjes',s:[
+    {t:'Haakjes wegwerken',p:'a(b + 3) = a · b + a · 3 = <b>ab + 3a</b>. Wat voor de haakjes staat, gaat keer <b>elke</b> term in de haakjes. Je ziet het in het rechthoekmodel.',sc:()=>rechthoek('a',['b','3'],['ab','3a'],'a(b + 3)')},
+    {t:'Een min voor de haakjes',p:'−2(x − 4) = −2x <b>+ 8</b>. Min keer min is plus. Een min voor de haakjes verandert alle tekens.',sc:()=>rechthoek('−2',['x','−4'],['−2x','+8'],'−2(x − 4)')},
+    {t:'Wegwerken en herleiden',p:'3(a + 2) − 2(a − 1) = 3a + 6 − 2a + 2 = <b>a + 8</b>. Werk eerst alle haakjes weg. Neem daarna gelijksoortige termen samen.',sc:()=>blad('3(a + 2) − 2(a − 1)',['= 3a + 6 − 2a + 2','= a + 8'])}]},
+  {n:'Machten',s:[
+    {t:'Keer: exponenten optellen',p:'a³ · a⁴ = (a · a · a) · (a · a · a · a) = <b>a⁷</b>. Dezelfde letter keer elkaar: tel de exponenten op.',sc:()=>factorRij('a³ · a⁴',[['a','a','a'],['a','a','a','a']],'= a⁷')},
+    {t:'Macht van een macht',p:'(a³)² = a³ · a³ = <b>a⁶</b>. Vermenigvuldig de exponenten.',sc:()=>factorRij('(a³)²',[['a','a','a'],['a','a','a']],'= a⁶')},
+    {t:'Macht van een product',p:'(2a)³ = 2a · 2a · 2a = <b>8a³</b>. Ook het getal gaat tot de macht: 2³ = 8.',sc:()=>factorRij('(2a)³',[['2','a'],['2','a'],['2','a']],'= 8a³')},
+    {t:'Optellen is anders',p:'a³ + a³ = <b>2a³</b>, en a³ · a³ = <b>a⁶</b>. Bij optellen blijft de exponent gelijk; alleen bij keer tel je exponenten op. a² + a³ kun je niet korter schrijven.',sc:()=>blad('a³ + a³ en a³ · a³',['a³ + a³ = 2a³','a³ · a³ = a⁶'])}]},
+  {n:'Breuken',s:[
+    {t:'Gelijknamige breuken',p:'a/5 + 2a/5 = <b>3a/5</b>. De noemers zijn gelijk: tel de tellers op, de noemer blijft.',sc:()=>blad('a/5 + 2a/5',['= (a + 2a)/5','= 3a/5'])},
+    {t:'Eerst gelijknamig maken',p:'a/2 + a/3: maak de noemers gelijk. 6 is deelbaar door 2 en 3. a/2 = 3a/6 en a/3 = 2a/6. Samen <b>5a/6</b>.',sc:()=>blad('a/2 + a/3',['= 3a/6 + 2a/6','= 5a/6'])},
+    {t:'Vermenigvuldigen',p:'2a/3 · 6/a = 12a/3a = <b>4</b>. Teller keer teller, noemer keer noemer. Daarna vereenvoudigen: a valt tegen a weg.',sc:()=>blad('2a/3 · 6/a',['= 12a/3a','= 4'])}]},
+  {n:'Wetenschappelijke notatie',s:[
+    {t:'Grote getallen',p:'4 500 000 = <b>4,5 · 10⁶</b>. Zet de komma na het eerste cijfer. De komma schuift 6 plaatsen: dat is de exponent. Het getal voor de 10-macht ligt <b>tussen 1 en 10</b>.',sc:()=>blad('4 500 000',['= 4,5 · 1 000 000','= 4,5 · 10⁶'])},
+    {t:'Kleine getallen',p:'0,00032 = <b>3,2 · 10⁻⁴</b>. De komma schuift 4 plaatsen naar rechts: de exponent is negatief.',sc:()=>blad('0,00032',['= 3,2 · 0,0001','= 3,2 · 10⁻⁴'])},
+    {t:'Rekenen',p:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷. Getallen met elkaar, en 10⁴ · 10³ = 10⁷ (exponenten optellen). Komt er 20 · 10⁷ uit, schrijf dan <b>2 · 10⁸</b>.',sc:()=>blad('(4 · 10⁵) · (5 · 10²)',['= 20 · 10⁷','= 2 · 10⁸'])}]},
+];
+
+const LAB={id:'letterslab',titel:'Rekenen met letters',LEVELS,startBeeld,startCap:'Rekenen met letters',WALKS,renderVrij,
+  leerpadNoot:'Typ formules zoals 3a^2 + 2ab of 3a² + 2ab, en een breuk als 5a/6. Herleiden met haakjes in leerjaar 3 oefen je bij <a href="herleidlab.html">Herleiden</a>.',
+  uitlegInfo:['Wat is herleiden?','Herleiden is een formule zo kort mogelijk opschrijven zonder dat de waarde verandert. Vul je getallen in voor de letters, dan komt er voor en na het herleiden hetzelfde uit.'],
+  doelen:['Je kunt gelijksoortige termen herkennen en samennemen.','Je kunt termen met letters vermenigvuldigen.','Je kunt haakjes wegwerken en daarna herleiden.','Je kunt rekenen met machten: keer, macht van een macht, macht van een product en optellen.','Je kunt breuken met letters optellen, vermenigvuldigen en delen.','Je kunt getallen in de wetenschappelijke notatie schrijven en ermee rekenen.'],
+  opRij:`<table><thead><tr><th>Regel</th><th>Voorbeeld</th></tr></thead><tbody>
+    <tr><td>gelijksoortige termen samennemen</td><td>3a + 5a − 2a = 6a</td></tr>
+    <tr><td>getallen keer, letters erachter</td><td>3a · 4b = 12ab</td></tr>
+    <tr><td>a(b + c) = ab + ac</td><td>−2(x − 4) = −2x + 8</td></tr>
+    <tr><td>aᵐ · aⁿ = aᵐ⁺ⁿ</td><td>a³ · a⁴ = a⁷</td></tr>
+    <tr><td>(aᵐ)ⁿ = aᵐ·ⁿ</td><td>(a³)² = a⁶</td></tr>
+    <tr><td>(ab)ⁿ = aⁿbⁿ</td><td>(2a)³ = 8a³</td></tr>
+    <tr><td>10ᵐ · 10ⁿ = 10ᵐ⁺ⁿ</td><td>(3 · 10⁴) · (2 · 10³) = 6 · 10⁷</td></tr></tbody></table>`};
+/* testhaak voor modeltests */
+if(typeof window!=='undefined')window.Letterslab={leesVT,toonVT,gelijkVT,vorm,leesWet,LEVELS,formuleVeld,formuleDiag};
+start();
+</script>
+</body>
+</html>

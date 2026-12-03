@@ -1,0 +1,20 @@
+.h-titel{font-size:30px;font-weight:700;fill:var(--ink)}
+.h-onder{font-size:22px;font-weight:700;fill:var(--green)}
+.h-regel{font-size:26px;fill:var(--ink)}
+.h-regel.laatst{font-weight:700;fill:var(--green)}
+.h-vak{stroke:var(--ink);stroke-width:2}
+.h-vak.v0{fill:var(--wash)}
+.h-vak.v1{fill:#fef3c7}
+.h-vak.v2{fill:#e9d5ff}
+.h-vaktxt{font-size:24px;font-weight:700;fill:var(--ink)}
+.h-kop{font-size:24px;font-weight:700;fill:var(--green)}
+.t-a2{fill:#bfdbfe;stroke:#1e3a8a;stroke-width:2}
+.t-ab{fill:#ddd6fe;stroke:#4c1d95;stroke-width:2}
+.t-a{fill:#93c5fd;stroke:#1e3a8a;stroke-width:2}
+.t-b{fill:#bbf7d0;stroke:#14532d;stroke-width:2}
+.t-1{fill:#fde68a;stroke:#78350f;stroke-width:2}
+.t-a2.neg,.t-ab.neg,.t-a.neg,.t-b.neg,.t-1.neg{fill:#fecaca;stroke:#991b1b;stroke-dasharray:5 3}
+.t-txt{font-size:20px;font-weight:700;fill:var(--ink)}
+.t-fac{stroke:var(--ink);stroke-width:2}
+.t-fac.g0{fill:#dbeafe}.t-fac.g1{fill:#fef3c7}.t-fac.g2{fill:#dcfce7}
+.t-boog{fill:none;stroke:var(--green);stroke-width:3}
