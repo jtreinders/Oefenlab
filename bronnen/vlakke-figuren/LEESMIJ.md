@@ -15,7 +15,8 @@ De pagina's in `site/wiskunde/vlakke-figuren/` worden gebouwd uit deze bestanden
 | vf3.js | Onderdelen 4 en 5 |
 | vf4.js | Onderdelen 6 en 7, plus `PDEF` (welke tabjes per pagina) en de start |
 | base.css, extra.css, fig.css | Opmaak (altijd licht). Laadt naast `../../gedeeld/oefenlab.css` |
-| index_vf.tpl | Overzichtspagina |
+| index_vf.tpl | Overzichtspagina in labopmaak (`gedeeld/lab.css`): tabbladen Oefenen (leerpad) · Vrij proberen (Speelveld) · Uitleg (kern per onderdeel) |
+| hub.css | Aanvullende opmaak voor de overzichtspagina; de build voegt fig.css toe en zet lib.js, fig.js en tools.js erin |
 | build_vf.py | Build. Hier staan ook de uitlegteksten per pagina, de tabel met vierhoek-eigenschappen en de lijst `SITE` (titels, bestandsnamen, doelen per tabje) |
 | tests/ | Playwright-scripts die zijn gebruikt. De paden erin wijzen naar de oude werkmap |
 

@@ -2570,5 +2570,24 @@
       "natuurkunde/krachten/krachten-tekenen.html",
       "natuurkunde/krachten/krachten-samenstellen.html"
     ]
+  },
+  {
+    "id": "vlakke-figuren-overzicht",
+    "publicatiedatum": null,
+    "titel": "Vlakke figuren: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vlakke figuren zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen sleep je zelf de hoekpunten van een figuur. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      968
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/index.html"
+    ]
   }
 ]
