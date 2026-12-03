@@ -416,7 +416,8 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
 window.VL={OPST,vergelijking};
-render();
+// Begin op Vrij proberen (besluit JT 31-10-2026). Een tab in de link (#oefen, #vrij, #uitleg) gaat voor; wie al geoefend heeft, gaat verder met Oefenen.
+{const h=location.hash.slice(1).replace('oefenen','oefen'),start=['oefen','vrij','uitleg'].includes(h)?h:(Object.keys(PROG||{}).length?'oefen':'vrij');if(start==='oefen')render();else document.querySelector('nav.tabs [data-tab="'+start+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
