@@ -12,6 +12,9 @@ const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' 
 const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) { } };
 const graden = v => v == null ? '–' : typeof v === 'number' ? `${String(v).replace('-', '−')} °C` : `${v} °C`;
 const {komma} = M;
+const groot = t => t[0].toUpperCase() + t.slice(1);
+const naamVan = id => M.mol(id) ? `${groot(M.mol(id).naam)} (${M.mol(id).f})` : M.stof(id).naam;
+const ALLE = [...M.STOFFEN.map(s => ({...s, kind: 'rooster'})), ...M.MOLECULEN.map(m => ({...m, kind: 'molecuul', naam: naamVan(m.id)}))];
 
 /* =====================================================================
    Beeld: stof, toestand, verschuiven, eenheidscel
@@ -22,16 +25,18 @@ function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><di
 function zetBeeld(o = {}) {
   const nieuw = o.id && o.id !== BE.id;
   Object.assign(BE, o);
-  $('#leeg').hidden = !BE.verborgen; $('#leeg').innerHTML = `<div><b>?</b>${o.melding || 'Het rooster verschijnt na je antwoord.'}</div>`;
+  $('#leeg').hidden = !BE.verborgen; $('#leeg').innerHTML = `<div><b>?</b>${o.melding || 'Het beeld verschijnt na je antwoord.'}</div>`;
   if (NIV !== 'hbo') { $('#cel').setAttribute('aria-pressed', 'false'); B.zetCel(false); } $('#stage').classList.toggle('leegbeeld', BE.verborgen);
   if (nieuw || o.opnieuw) { B.toon(BE.id); BE.f = o.f || 0; }
   B.fase(BE.f);
-  const s = M.stof(BE.id);
-  $('#stage').setAttribute('aria-label', BE.verborgen ? 'Het rooster verschijnt na je antwoord.' : `${s.naam}: ${s.rooster}, ${['vaste toestand', 'vloeibaar', 'gas'][BE.f]}.`);
+  const s = M.stof(BE.id), m = M.mol(BE.id), mm = !!m && !BE.verborgen;
+  $('#stage').setAttribute('aria-label', BE.verborgen ? 'Het beeld verschijnt na je antwoord.' : m ? `${naamVan(m.id)}: ${M.vormNaam(m)}${$('#lad').getAttribute('aria-pressed') === 'true' ? '. ' + M.dipoolUitleg(m) : ''}` : `${s.naam}: ${s.rooster}, ${['vaste toestand', 'vloeibaar', 'gas'][BE.f]}.`);
+  const bezig = TAB === 'oefen' && Q && Q.stap < Q.stappen.length;   // tijdens een vraag geen δ-knop: die verraadt het antwoord
+  $('#lad').hidden = !mm || !!bezig; $('#paren').hidden = !mm || !m.vp;
   document.querySelectorAll('#fase button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.f === BE.f)));
   $('#schuif').hidden = BE.verborgen || !B.kanSchuiven(); $('#schuif').textContent = B.isVerschoven() ? 'Zet terug' : 'Verschuif een laag';
   $('#cel').hidden = BE.verborgen || !B.heeftCel() || NIV !== 'hbo';
-  $('#fase').hidden = BE.verborgen;
+  $('#fase').hidden = BE.verborgen || !!m;
   legenda();
 }
 function legenda() {
@@ -39,7 +44,9 @@ function legenda() {
   const i = B.inhoud();
   $('#legenda').innerHTML = i.soorten.map(t => `<span><i class="dot" style="background:${M.DEELTJES[t].kleur}"></i>${esc(M.DEELTJES[t].naam)}</span>`).join('')
     + (i.elektronen ? `<span><i class="dot" style="background:${M.DEELTJES.e.kleur}"></i>vrij elektron</span>` : '')
-    + (i.banden ? '<span><i class="lijn"></i>atoombinding</span>' : '') + (i.bruggen ? '<span><i class="lijn brug"></i>waterstofbrug</span>' : '');
+    + (i.banden ? '<span><i class="lijn"></i>atoombinding</span>' : '') + (i.bruggen ? '<span><i class="lijn brug"></i>waterstofbrug</span>' : '')
+    + (i.paren ? '<span><i class="vp"></i>vrij elektronenpaar</span>' : '') + (i.ladingen ? '<span><span class="dplus">δ+</span> / <span class="dmin">δ−</span> partiële lading</span>' : '')
+    + (i.pijl ? '<span><i class="lijn pijl"></i>dipool: van δ+ naar δ−</span>' : '');
 }
 function faseTekst(s, f) {
   const net = s.soort.startsWith('atoomrooster'), mol = s.soort === 'moleculaire stof', met = s.soort === 'metaal' || s.soort === 'legering';
@@ -57,7 +64,7 @@ function faseTekst(s, f) {
 }
 document.querySelectorAll('#fase button').forEach(b => b.onclick = () => {
   zetBeeld({f: +b.dataset.f});
-  caption(M.stof(BE.id).naam, faseTekst(M.stof(BE.id), BE.f));
+  caption(naamVan(BE.id), faseTekst(M.stof(BE.id), BE.f));
   if (TAB === 'vrij') $('#vfb') && ($('#vfb').className = 'fb', $('#vfb').textContent = '');
 });
 const SCHUIF_TEKST = {
@@ -67,11 +74,14 @@ const SCHUIF_TEKST = {
 };
 function doeSchuif() {
   const r = B.schuif(); BE.f = 0; zetBeeld({});
-  if (r === 'terug') { caption(M.stof(BE.id).naam, 'Het rooster staat weer in de beginstand.'); return r; }
+  if (r === 'terug') { caption(naamVan(BE.id), 'Het rooster staat weer in de beginstand.'); return r; }
   if (r) caption('Een laag verschuiven', SCHUIF_TEKST[r]);
   return r;
 }
 $('#schuif').onclick = () => { const r = doeSchuif(); if (TAB === 'vrij') schuifFeedback(r); };
+function zetLad(aan) { $('#lad').setAttribute('aria-pressed', String(aan)); B.zetLadingen(aan); zetBeeld({}); }
+$('#lad').onclick = () => { zetLad($('#lad').getAttribute('aria-pressed') !== 'true'); if (TAB === 'vrij' && M.mol(BE.id)) toonDipool(); };
+$('#paren').onclick = () => { const aan = $('#paren').getAttribute('aria-pressed') !== 'true'; $('#paren').setAttribute('aria-pressed', String(aan)); B.zetParen(aan); zetBeeld({}); };
 $('#cel').onclick = () => { const aan = $('#cel').getAttribute('aria-pressed') !== 'true'; $('#cel').setAttribute('aria-pressed', String(aan)); B.zetCel(aan); };
 let gepauzeerd = false;
 $('#pauze').onclick = () => { gepauzeerd = !gepauzeerd; B.pauze(gepauzeerd); $('#pauze').setAttribute('aria-pressed', String(gepauzeerd)); $('#pauze').textContent = gepauzeerd ? 'Verder' : 'Pauzeren'; };
@@ -109,21 +119,38 @@ function render() {
 /* =====================================================================
    Vrij proberen
    ===================================================================== */
-const startStof = M.stof(zoek.get('stof')) ? zoek.get('stof') : 'nacl';
-let V = {i: M.STOFFEN.findIndex(s => s.id === startStof), voorspel: ''};
-function vrijBeeld() { zetBeeld({id: M.STOFFEN[V.i].id, verborgen: false, f: 0, opnieuw: true}); caption(M.STOFFEN[V.i].naam, faseTekst(M.STOFFEN[V.i], 0)); }
+const startStof = ALLE.some(x => x.id === zoek.get('stof')) ? zoek.get('stof') : 'nacl';
+let V = {i: ALLE.findIndex(s => s.id === startStof), voorspel: ''};
+function vrijBeeld() {
+  const x = ALLE[V.i];
+  if (x.kind === 'molecuul') { zetBeeld({id: x.id, verborgen: false, f: 0, opnieuw: true}); zetLad(false); caption(x.naam, 'Voorspel: is dit een dipoolmolecuul? Klik dan op δ+ en δ−.'); }
+  else { zetBeeld({id: x.id, verborgen: false, f: 0, opnieuw: true}); caption(x.naam, faseTekst(x, 0)); }
+}
+const keuzeLijst = () => `<optgroup label="Roosters">${ALLE.map((x, i) => x.kind === 'rooster' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>
+  <optgroup label="Losse moleculen (polariteit en bouw)">${ALLE.map((x, i) => x.kind === 'molecuul' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>`;
 function renderVrij() {
-  const s = M.STOFFEN[V.i], hbo = NIV === 'hbo', cel = M.CEL[s.id], d = M.DICHT.find(x => x.f === {cu: 'Cu', fe: 'Fe', nacl: 'NaCl', mgo: 'MgO'}[s.id]);
-  const rij = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  const x = ALLE[V.i];
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een stof. Draai het rooster met je muis of vinger, of met ⟲ en ⟳. Kies vast, vloeibaar of gas en kijk welke bindingen verbroken worden. Bij metalen en zouten kun je een laag verschuiven.</p></div></details></div>
-    <p>Hier zijn geen opgaven en geen score. Kies een stof en bekijk het rooster.</p>
-    <div class="pick"><div class="picklabel">Kies een stof <span>(${M.STOFFEN.length} stoffen)</span></div>
-      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige stof">←</button>
-        <select id="vkies" aria-label="Stof">${M.STOFFEN.map((x, i) => `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>`).join('')}</select>
-        <button type="button" class="btn sec" id="vvol" aria-label="Volgende stof">→</button></div></div>
-    <div class="formule">${s.formule}</div>
-    ${s.schuif ? `<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een stof of een los molecuul. Draai het beeld met je muis of vinger, of met ⟲ en ⟳. Bij roosters kies je vast, vloeibaar of gas en kun je bij metalen en zouten een laag verschuiven. Bij moleculen zie je de ruimtelijke bouw, de vrije elektronenparen en de partiële ladingen.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies iets en bekijk het.</p>
+    <div class="pick"><div class="picklabel">Kies een stof of molecuul <span>(${ALLE.length})</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige">←</button>
+        <select id="vkies" aria-label="Stof of molecuul">${keuzeLijst()}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende">→</button></div></div>
+    <div class="formule">${x.kind === 'molecuul' ? x.f : x.formule}</div>
+    ${x.kind === 'molecuul' ? vrijMolecuul(x) : vrijRooster(x)}`;
+  const kies = i => { V = {i, voorspel: ''}; vrijBeeld(); renderVrij(); };
+  $('#vkies').onchange = e => kies(+e.target.value);
+  $('#vvor').onclick = () => kies((V.i - 1 + ALLE.length) % ALLE.length);
+  $('#vvol').onclick = () => kies((V.i + 1) % ALLE.length);
+  if ($('#vpred')) $('#vpred').onchange = e => V.voorspel = e.target.value;
+  if ($('#vschuif')) $('#vschuif').onclick = () => schuifFeedback(doeSchuif());
+  if ($('#vdip')) $('#vdip').onclick = () => { zetLad(true); toonDipool(); };
+}
+function vrijRooster(s) {
+  const hbo = NIV === 'hbo', cel = M.CEL[s.id], d = M.DICHT.find(x => x.f === {cu: 'Cu', fe: 'Fe', nacl: 'NaCl', mgo: 'MgO'}[s.id]);
+  const rij = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  return `${s.schuif ? `<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
     <select id="vpred"><option value="">Wat gebeurt er als je een laag verschuift?</option><option value="heel" ${V.voorspel === 'heel' ? 'selected' : ''}>Het rooster blijft heel</option><option value="breekt" ${V.voorspel === 'breekt' ? 'selected' : ''}>Het rooster breekt</option></select>
     <div class="actions"><button type="button" class="btn" id="vschuif">${B.isVerschoven() ? 'Zet terug' : 'Verschuif een laag'}</button></div>` : '<p class="small">Bij deze stof kun je geen laag verschuiven: het is geen metaal en geen zout. Kies vast, vloeibaar of gas onder het beeld.</p>'}
     <div class="fb" id="vfb" aria-live="polite"></div>
@@ -136,12 +163,36 @@ function renderVrij() {
       ${hbo && cel ? rij('Eenheidscel', `${cel.cel}; Z = ${cel.Z}, coördinatiegetal ${cel.CN}`) : ''}
       ${hbo && d ? rij('Dichtheid uit de cel', `ρ = Z·M / (N<sub>A</sub>·a³) = ${komma(M.dichtheid(d))} g cm⁻³ (a = ${komma(d.a, 1)} pm)`) : ''}
     </tbody></table></section>`;
-  const kies = i => { V = {i, voorspel: ''}; vrijBeeld(); renderVrij(); };
-  $('#vkies').onchange = e => kies(+e.target.value);
-  $('#vvor').onclick = () => kies((V.i - 1 + M.STOFFEN.length) % M.STOFFEN.length);
-  $('#vvol').onclick = () => kies((V.i + 1) % M.STOFFEN.length);
-  if ($('#vpred')) $('#vpred').onchange = e => V.voorspel = e.target.value;
-  if ($('#vschuif')) $('#vschuif').onclick = () => schuifFeedback(doeSchuif());
+}
+const en = x => String(x).replace('.', ',');
+function vrijMolecuul(m) {
+  const n = M.omringingsgetal(m), sym = t => M.SYMBOOL[t], c = sym(m.c), soorten = [...new Set(m.lig.map(l => l[0] + l[2]))];
+  const rij = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  return `<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <select id="vpred"><option value="">Is ${m.f} een dipoolmolecuul?</option><option value="ja" ${V.voorspel === 'ja' ? 'selected' : ''}>Ja, een dipoolmolecuul</option><option value="nee" ${V.voorspel === 'nee' ? 'selected' : ''}>Nee, geen dipoolmolecuul</option></select>
+    <div class="actions"><button type="button" class="btn" id="vdip">Toon δ+ en δ−</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+  </section>
+  <section class="card"><h3>Ruimtelijke bouw</h3>
+    <table class="eig"><tbody>
+      ${rij('Centraal atoom', c)}${rij('Gebonden atomen', m.lig.length)}${rij('Vrije elektronenparen', m.vp)}
+      ${rij('Omringingsgetal', `${m.lig.length} + ${m.vp} = <b>${n}</b>`)}${rij('Rangschikking', `${M.BOUW[n]} (ideale hoek ${M.IDEAAL[n]}°)`)}
+      ${rij('Vorm van het molecuul', M.vormNaam(m))}${rij('Bindingshoek', `${m.hoek}°`)}
+    </tbody></table>
+    ${m.lig.some(l => l[2] > 1) ? '<p class="small">Een dubbele of drievoudige binding telt als één elektronengroep.</p>' : ''}</section>
+  <section class="card"><h3>Polaire bindingen?</h3>
+    <table class="polar"><thead><tr><th>Binding</th><th>EN</th><th>EN</th><th>ΔEN</th><th>Soort</th></tr></thead><tbody>
+      ${soorten.map(k => { const t = k.slice(0, -1), o = +k.slice(-1); return `<tr><td>${c}${['', '–', '=', '≡'][o]}${sym(t)}</td><td>${en(M.EN[m.c])}</td><td>${en(M.EN[t])}</td><td>${en(M.dEN(m.c, t))}</td><td>${M.bindingType(m.c, t).replace(' atoombinding', '')}</td></tr>`; }).join('')}
+    </tbody></table>
+    <p class="small">Vuistregel: ΔEN ≤ 0,4 apolair; groter dan 0,4 polair. Het atoom met de grootste EN krijgt δ−.</p></section>`;
+}
+function toonDipool() {
+  const m = M.mol(BE.id), fb = $('#vfb'); if (!m) return;
+  const ja = M.polariteit(m).dipool;
+  let t = M.dipoolUitleg(m);
+  if (V.voorspel) t += (V.voorspel === 'ja') === ja ? ' Je voorspelling klopt.' : ' Je voorspelling klopte niet.';
+  caption(naamVan(m.id), M.dipoolUitleg(m));
+  if (fb) { fb.className = 'fb info'; fb.textContent = t; } V.voorspel = ''; if ($('#vpred')) $('#vpred').value = '';
 }
 function schuifFeedback(r) {
   const fb = $('#vfb'); if (!fb) return;
@@ -158,6 +209,11 @@ function schuifFeedback(r) {
 const WALK = [
   {t: 'Drie soorten stoffen', id: 'cu', p: 'Er zijn drie soorten stoffen. <b>Metalen</b> bestaan alleen uit metaalatomen. <b>Zouten</b> bestaan uit ionen: meestal metaal plus niet-metaal. <b>Moleculaire stoffen</b> bestaan uit moleculen van niet-metaalatomen. Elke soort heeft zijn eigen binding.'},
   {t: 'De atoombinding', id: 'co2', p: 'In een molecuul houden atomen elkaar vast met een <b>gemeenschappelijk elektronenpaar</b>: de atoombinding. Het aantal bindingen dat een atoom vormt, is de <b>covalentie</b>: H 1, O 2, N 3, C 4. In CO₂ zit C met twee dubbele bindingen aan twee O-atomen.'},
+  {t: 'Elektronegativiteit (vwo)', id: 'h2o', lad: true, p: 'Niet elk atoom trekt even hard aan een gedeeld elektronenpaar. De <b>elektronegativiteit</b> (EN) geeft aan hoe hard: H 2,1, C 2,5, N 3,0, O 3,5, F 4,0. Is het verschil <b>ΔEN</b> groter dan 0,4, dan is de binding <b>polair</b>: het atoom met de grootste EN krijgt een partiële negatieve lading δ−, het andere δ+. Een O–H-binding (ΔEN = 1,4) is polair; C–H (0,4) is apolair.'},
+  {t: 'Ruimtelijke bouw (vwo)', id: 'ch4', p: 'Elektronenparen rond een atoom stoten elkaar af en gaan zo ver mogelijk uit elkaar (VSEPR). Tel de gebonden atomen en de vrije elektronenparen: dat is het <b>omringingsgetal</b>. 2: lineair (180°). 3: vlakke driehoek (120°). 4: tetraëder (109,5°). Een dubbele of drievoudige binding telt als één. Methaan: omringingsgetal 4, een tetraëder.'},
+  {t: 'Vrije elektronenparen (vwo)', id: 'nh3', p: 'Vrije elektronenparen tellen mee voor het omringingsgetal, maar je ziet ze niet in de vorm van het molecuul. NH₃ heeft 3 H-atomen en 1 vrij paar: omringingsgetal 4, een tetraëder, maar het molecuul zelf is een <b>piramide</b>. H₂O heeft 2 vrije paren: het molecuul is <b>gebogen</b>. Vrije paren duwen iets harder, daarom is de hoek kleiner dan 109,5°.'},
+  {t: 'Dipoolmoleculen (vwo)', id: 'h2o', lad: true, p: 'In water liggen de δ+ op de H-atomen aan de ene kant en de δ− op het O-atoom aan de andere kant. Water is een <b>dipoolmolecuul</b>. De paarse pijl wijst van de δ+-kant naar de δ−-kant. Dipoolmoleculen trekken elkaar extra aan: de <b>dipool-dipoolbinding</b>. Daarom hebben ze een hoger kookpunt dan apolaire moleculen van dezelfde grootte.'},
+  {t: 'Polair, maar geen dipool (vwo)', id: 'co2m', lad: true, p: 'CO₂ heeft twee polaire C=O-bindingen. Maar het molecuul is lineair: de twee δ− liggen precies tegenover elkaar, en het midden van de δ− valt samen met de δ+ op C. CO₂ is <b>geen dipoolmolecuul</b>. Je hebt dus twee dingen nodig: polaire bindingen én een ruimtelijke bouw met een δ+-kant en een δ−-kant. Vergelijk BF₃ en CCl₄ met NH₃ en CHCl₃ bij Vrij proberen.'},
   {t: 'Het molecuulrooster', id: 'i2', p: 'In een moleculaire vaste stof liggen de moleculen netjes gestapeld: een <b>molecuulrooster</b>. Tussen de moleculen werkt de <b>vanderwaalsbinding</b>. Die is zwak. Hoe groter de molecuulmassa en het contactoppervlak, hoe sterker hij is.'},
   {t: 'Smelten en koken', id: 'i2', f: 2, p: 'Bij smelten en koken van een moleculaire stof worden alleen de <b>bindingen tussen de moleculen</b> verbroken. De moleculen zelf blijven heel: de atoombindingen blijven. Daarom hebben moleculaire stoffen meestal een laag smelt- en kookpunt.'},
   {t: 'De waterstofbrug', id: 'ijs', p: 'Een O-atoom trekt harder aan de elektronen dan een H-atoom. Water is een <b>dipool</b>: O is een beetje negatief (δ−), H een beetje positief (δ+). Een H van het ene molecuul trekt een O van het andere aan: een <b>waterstofbrug</b>. Die kan alleen bij een OH- of NH-groep.'},
@@ -182,6 +238,7 @@ function gaStap(i) {
   clearTimeout(stapTimer);
   zetBeeld({id: w.id, verborgen: false, f: 0, opnieuw: true});
   if (w.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); }
+  if (M.mol(w.id)) zetLad(!!w.lad);
   caption(w.t, w.p.replace(/<[^>]+>/g, ''));
   if (w.f) stapTimer = setTimeout(() => zetBeeld({f: w.f}), 900);
   if (w.schuif) stapTimer = setTimeout(() => doeSchuif(), 900);
@@ -190,6 +247,7 @@ function stopSpeel() { clearInterval(speelInt); speelInt = null; }
 const BINDTABEL = `<table class="bindtabel"><thead><tr><th>Binding</th><th>Tussen welke deeltjes</th><th>Sterkte</th></tr></thead><tbody>
   <tr><td>atoombinding</td><td>atomen in een molecuul of netwerk (gemeenschappelijk elektronenpaar)</td><td>sterk</td></tr>
   <tr><td>vanderwaalsbinding</td><td>moleculen</td><td>zwak; sterker bij grotere massa en groter oppervlak</td></tr>
+  <tr><td>dipool-dipoolbinding</td><td>dipoolmoleculen (vwo)</td><td>zwak; iets sterker dan vanderwaals bij gelijke massa</td></tr>
   <tr><td>waterstofbrug</td><td>moleculen met OH- of NH-groepen</td><td>sterker dan vanderwaals, zwakker dan atoombinding</td></tr>
   <tr><td>metaalbinding</td><td>positieve atoomresten en vrije elektronen</td><td>sterk</td></tr>
   <tr><td>ionbinding</td><td>positieve en negatieve ionen</td><td>sterk; sterker bij grotere lading en kleinere afstand</td></tr></tbody></table>`;
@@ -226,16 +284,19 @@ const LEVELS = [
   {id: 4, title: 'Smelt- en kookpunt', ex: 'vergelijken en verklaren', desc: 'Welke stof smelt of kookt hoger, en waarom?', soort: ['vergelijk']},
   {id: 5, title: 'Eigenschappen', ex: 'geleiden, vervormen, oplossen', desc: 'Verklaar eigenschappen met de bouw van de stof.', soort: ['eigenschap']},
   {id: 6, title: 'Bindingen verbreken', ex: 'smelten, oplossen, reageren', desc: 'Welke bindingen worden verbroken, en welke vergelijking hoort erbij?', soort: ['verbreken']},
-  {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['soort', 'binding', 'hbrug', 'vergelijk', 'eigenschap', 'verbreken']},
+  {id: 12, title: 'Polaire binding', ex: 'ΔEN en δ+ / δ−', desc: 'Is de binding apolair, polair of een ionbinding?', soort: ['polair']},
+  {id: 13, title: 'Ruimtelijke bouw (vwo)', ex: 'omringingsgetal', desc: 'Voorspel de bouw van een molecuul met de VSEPR-methode.', soort: ['bouw']},
+  {id: 14, title: 'Dipoolmolecuul? (vwo)', ex: 'polair en niet symmetrisch', desc: 'Is het molecuul een dipool?', soort: ['dipool']},
+  {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['soort', 'binding', 'hbrug', 'vergelijk', 'eigenschap', 'verbreken', 'polair', 'bouw', 'dipool']},
   {id: 8, title: 'Eenheidscel', ex: 'Z en coördinatiegetal', desc: 'Tel de deeltjes per cel en de naaste buren.', soort: ['cel'], hbo: true},
   {id: 9, title: 'Dichtheid uit de cel', ex: 'ρ = Z·M / (N_A·a³)', desc: 'Reken de dichtheid uit met de ribbe van de eenheidscel.', soort: ['dichtheid'], hbo: true},
   {id: 10, title: 'Roosterenergie', ex: 'q₊·q₋ / (r₊ + r₋)', desc: 'Welk zout heeft de sterkste ionbinding?', soort: ['roosterenergie'], hbo: true},
-  {id: 11, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['vergelijk', 'eigenschap', 'verbreken', 'cel', 'dichtheid', 'roosterenergie'], hbo: true},
+  {id: 11, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['vergelijk', 'eigenschap', 'verbreken', 'dipool', 'cel', 'dichtheid', 'roosterenergie'], hbo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.hbo || NIV === 'hbo');
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = lees('voortgang', {}), R = null, Q = null;
-const GEN = {soort: M.genSoort, binding: M.genWelkeBinding, hbrug: M.genHbrug, vergelijk: M.genVergelijk, eigenschap: M.genEigenschap, verbreken: M.genVerbreken, cel: M.genCel, dichtheid: M.genDichtheid, roosterenergie: M.genRooster};
+const GEN = {soort: M.genSoort, binding: M.genWelkeBinding, hbrug: M.genHbrug, vergelijk: M.genVergelijk, eigenschap: M.genEigenschap, verbreken: M.genVerbreken, cel: M.genCel, dichtheid: M.genDichtheid, roosterenergie: M.genRooster, polair: M.genPolair, bouw: M.genBouw, dipool: M.genDipool};
 
 /* welk rooster past bij een vraag (op trefwoord); null = geen beeld */
 const BEELDEN = [[/legering|messing/i, 'messing'], [/diamant/i, 'diamant'], [/SiO₂|zand/i, 'sio2'], [/MgO|Mg²⁺|magnesiumoxide/i, 'mgo'], [/keukenzout|natriumchloride|NaCl|calciumchloride|zout|ion/i, 'nacl'],
@@ -251,15 +312,15 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${L.map(l => { const p = PROG[l.id] || {}; return `${l.id === 8 ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+    <ol class="path">${L.map((l, k) => { const p = PROG[l.id] || {}; return `${l.hbo && !L[k - 1].hbo ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : k + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
 function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
-const sleutel = g => JSON.stringify([g.soort, g.formule, g.vraag, g.naam, [g.A, g.B].sort().join(), g.tekst, g.t, g.c?.naam, g.wat, g.d?.stof, g.keus?.map(z => z[0]).join()]);
+const sleutel = g => JSON.stringify([g.soort, g.formule, g.vraag, g.naam, [g.A, g.B].sort().join(), g.tekst, g.t, g.c?.naam, g.wat, g.d?.stof, g.keus?.map(z => z[0]).join(), g.m?.id, g.a && g.a + g.b]);
 function nieuweVraag() {
   const L = LEVELS.find(l => l.id === R.level);
   let g, n = 0;
@@ -267,8 +328,8 @@ function nieuweVraag() {
   R.gehad.push(sleutel(g));
   Q = bouwVraag(g); Q.g = g; Q.stap = 0; Q.fout = false;
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
-  if (Q.beeldTijdens) { zetBeeld({id: Q.beeldTijdens, verborgen: false, f: 0, opnieuw: true}); if (Q.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); } caption(Q.capTitel || M.stof(Q.beeldTijdens).naam, Q.capTijdens || 'Draai het rooster om het goed te bekijken.'); }
-  else { const na = !!Q.beeldNa; zetBeeld({verborgen: true, melding: na ? '' : 'Bij deze vraag hoort geen rooster.'}); caption(g.label[0].toUpperCase() + g.label.slice(1), na ? 'Het rooster verschijnt na je antwoord.' : 'Denk aan de deeltjes en de bindingen ertussen.'); }
+  if (Q.beeldTijdens) { zetBeeld({id: Q.beeldTijdens, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldTijdens)) zetLad(!!Q.ladTijdens); if (Q.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); } caption(Q.capTitel || naamVan(Q.beeldTijdens), Q.capTijdens || 'Draai het rooster om het goed te bekijken.'); }
+  else { const na = !!Q.beeldNa && !Q.geenBeeld; zetBeeld({verborgen: true, melding: na ? '' : 'Bij deze vraag hoort geen 3D-beeld.'}); caption(g.label[0].toUpperCase() + g.label.slice(1), na ? 'Het rooster verschijnt na je antwoord.' : 'Denk aan de deeltjes en de bindingen ertussen.'); }
   render();
 }
 const keuze = (titel, hint, toon, opties, goed, fouten = [], extra = {}) => ({titel, hint, toon, soort: 'keuze', opties, goed, fouten, ...extra});
@@ -318,6 +379,36 @@ function bouwVraag(g) {
             M.VERBREKEN.map((_, k) => k === 0 ? 'Er ontstaat geen nieuwe stof: de moleculen blijven heel.' : k === 1 ? 'Kijk wat voor stof het is. Is het wel een moleculaire stof, en blijven de moleculen heel?' : k === 2 ? 'Metaalbinding zit alleen in metalen.' : 'Ionbinding zit alleen in zouten.')),
           keuze('Welke vergelijking hoort erbij?', 'Kijk naar de toestanden en of de deeltjes heel blijven.', 'medium', g.vglOpties, g.vglOpties.indexOf(g.vgl), g.vglOpties.map(() => 'Deze vergelijking klopt niet bij het proces. Blijven de deeltjes heel?'), {uitleg: g.vgl})]};
     }
+    case 'polair': {
+      const A = M.SYMBOOL[g.a], Bs = M.SYMBOOL[g.b], typen = ['apolaire atoombinding', 'polaire atoombinding', 'ionbinding'], st = [];
+      st.push(getal('Bereken ΔEN', 'ΔEN = de grootste EN min de kleinste EN.', 'full', g.d, {marge: .001, fout: v => Math.abs(v + g.d) < .01 ? 'ΔEN is altijd positief: neem de grootste min de kleinste.' : '', antwoord: `ΔEN = ${en(g.d)}.`}));
+      st.push(keuze('Wat voor binding is het?', 'ΔEN ≤ 0,4: apolair. Groter: polair. Alleen tussen een metaal en een niet-metaal met ΔEN ≥ 1,7: ionbinding.', 'altijd', typen, typen.indexOf(g.type),
+        typen.map(t => t === 'ionbinding' ? 'Een ionbinding zit alleen tussen een metaal en een niet-metaal. Tussen twee niet-metalen is het altijd een atoombinding.' : t.startsWith('apolair') ? `ΔEN = ${en(g.d)}. Is dat 0,4 of minder?` : `ΔEN = ${en(g.d)}. Vergelijk met de grenzen 0,4 en 1,7, en kijk of er een metaal bij is.`), {uitleg: `ΔEN = ${en(g.d)}: ${g.type}.`}));
+      if (g.negatief) st.push(keuze('Welk atoom krijgt δ−?', 'Het atoom met de grootste elektronegativiteit trekt het elektronenpaar naar zich toe.', 'medium', [A, Bs], g.negatief === g.a ? 0 : 1, ['Kijk welk atoom de grootste EN heeft.', 'Kijk welk atoom de grootste EN heeft.'], {uitleg: `${M.SYMBOOL[g.negatief]} heeft de grootste EN en krijgt δ−.`}));
+      return {prompt: `<div class="ask">Wat voor binding zit er tussen deze atomen?</div><div class="mid">${A} en ${Bs}</div>
+        <div class="gegeven"><span>EN(${A}) = ${en(M.EN[g.a])}</span><span>EN(${Bs}) = ${en(M.EN[g.b])}</span><span>ΔEN ≤ 0,4 apolair · groter polair · metaal + niet-metaal en ΔEN ≥ 1,7: ion</span></div>`,
+        resTekst: `${A}–${Bs}: ΔEN = ${en(g.d)}, ${g.type}`, stappen: st, geenBeeld: true};
+    }
+    case 'bouw': {
+      const m = g.m, c = M.SYMBOOL[m.c], vorm = ['lineair', 'vlakke driehoek', 'tetraëder'], hoeken = ['180°', '120°', '109,5°'], k = g.n - 2;
+      const bindingen = m.lig.map(l => ['', 'enkele', 'dubbele', 'drievoudige'][l[2]] + ' binding naar ' + M.SYMBOOL[l[0]]);
+      const tel = Object.entries(bindingen.reduce((o, b) => (o[b] = (o[b] || 0) + 1, o), {})).map(([b, n]) => `${n} × ${b}`).join(', ');
+      return {prompt: `<div class="ask">Voorspel de ruimtelijke bouw.</div><div class="mid">${m.f} (${m.naam})</div><div class="gegeven"><span>centraal atoom: ${c}</span><span>${tel}</span></div>`,
+        resTekst: `${m.f}: omringingsgetal ${g.n}, ${vorm[k]}`, beeldNa: m.id, ladNa: false, capNa: `Omringingsgetal ${g.n}: ${M.BOUW[g.n]}. Vorm van het molecuul: ${M.vormNaam(m)}; hoek ${m.hoek}°.`,
+        stappen: [getal(`Hoeveel vrije elektronenparen heeft ${c}?`, `${c} heeft ${M.VALENTIE[m.c]} valentie-elektronen. Elke binding gebruikt er één per streepje (dubbel: 2, drievoudig: 3). Wat overblijft, deel je door 2.`, 'full', m.vp, {marge: 0, antwoord: `(${M.VALENTIE[m.c]} − ${m.lig.reduce((t, l) => t + l[2], 0)}) / 2 = ${m.vp}.`, fout: v => v === M.VALENTIE[m.c] - m.lig.reduce((t, l) => t + l[2], 0) ? 'Dat is het aantal elektronen. Deel nog door 2.' : ''}),
+          getal('Wat is het omringingsgetal?', 'Omringingsgetal = aantal gebonden atomen + aantal vrije elektronenparen. Een dubbele of drievoudige binding telt als één.', 'medium', g.n, {marge: 0, antwoord: `${m.lig.length} + ${m.vp} = ${g.n}.`,
+            fout: v => v === m.lig.reduce((t, l) => t + l[2], 0) + m.vp ? 'Een dubbele of drievoudige binding telt als één.' : v === m.lig.length ? 'Tel de vrije elektronenparen ook mee.' : ''}),
+          keuze('Welke rangschikking hoort erbij?', '2: lineair. 3: vlakke driehoek. 4: tetraëder.', 'altijd', vorm, k, vorm.map(() => `Bepaal eerst het omringingsgetal: ${m.lig.length} gebonden atomen + ${m.vp} vrije paren.`)),
+          keuze('Welke ideale bindingshoek hoort daarbij?', 'Lineair 180°, vlakke driehoek 120°, tetraëder 109,5°.', 'medium', hoeken, k, hoeken.map(() => 'Kijk naar de rangschikking die je net hebt gekozen.'), {uitleg: m.vp ? `Door de vrije elektronenparen is de echte hoek iets kleiner: ${m.hoek}°.` : ''})]};
+    }
+    case 'dipool': {
+      const m = g.m, at = [...new Set([m.c, ...m.lig.map(l => l[0])])];
+      const st = [keuze('Zijn er polaire bindingen?', 'Bereken ΔEN voor elke soort binding. Groter dan 0,4: polair.', 'full', ['Ja', 'Nee'], g.polaire ? 0 : 1, ['Reken ΔEN nog eens uit.', 'Reken ΔEN nog eens uit.'])];
+      if (g.polaire) st.push(keuze('Valt het midden van de δ+ en de δ− samen?', 'Kijk naar de bouw. Is het molecuul symmetrisch (alle liganden gelijk, geen vrije paren), dan heffen de bindingsdipolen elkaar op.', 'medium', ['Ja, de bouw is symmetrisch', 'Nee, er is een δ+-kant en een δ−-kant'], g.dipool ? 1 : 0, ['Draai het molecuul. Zijn alle uiteinden gelijk, zonder vrije paren?', 'Draai het molecuul. Zijn alle uiteinden gelijk, zonder vrije paren?']));
+      st.push(keuze('Is het een dipoolmolecuul?', 'Je hebt polaire bindingen nodig én een bouw met een δ+-kant en een δ−-kant.', 'altijd', ['Ja', 'Nee'], g.dipool ? 0 : 1, [M.dipoolUitleg(m), M.dipoolUitleg(m)], {uitleg: M.dipoolUitleg(m)}));
+      return {prompt: `<div class="ask">Is dit een dipoolmolecuul?</div><div class="mid">${m.f} (${m.naam})</div><div class="gegeven">${at.map(t => `<span>EN(${M.SYMBOOL[t]}) = ${en(M.EN[t])}</span>`).join('')}</div>`,
+        resTekst: `${m.f}: ${g.dipool ? 'wel' : 'geen'} dipoolmolecuul`, beeldTijdens: m.id, ladTijdens: false, ladNa: true, capTitel: naamVan(m.id), capTijdens: `Omringingsgetal ${M.omringingsgetal(m)}: ${M.vormNaam(m)}. Draai het molecuul.`, stappen: st};
+    }
     case 'cel': {
       const c = g.c, wat = g.wat === 'Z' ? `Hoeveel ${c.eenheid || 'atomen'} horen bij één eenheidscel?` : 'Wat is het coördinatiegetal (aantal naaste buren)?';
       return {prompt: `<div class="ask">${wat}</div><div class="mid">${c.naam} (bijvoorbeeld ${c.vb})</div>`, resTekst: `${c.naam}: ${g.wat === 'Z' ? 'Z' : 'coördinatiegetal'} = ${g.antwoord}`,
@@ -354,7 +445,7 @@ function hint(tekst) {
 }
 function renderVraag() {
   const L = LEVELS.find(l => l.id === R.level), g = Q.g, klaar = Q.stap >= Q.stappen.length;
-  let html = `<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${g.label}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  let html = `<div class="qhead"><span>${levels().indexOf(L) + 1}. ${L.title} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${g.label}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt">${Q.prompt}</div>`;
   Q.stappen.forEach((s, i) => {
     if (i > Q.stap) return;
@@ -387,8 +478,9 @@ function stapGoed(i) {
   Q.stap = i + 1; Q.focus = true;
   if (Q.stap >= Q.stappen.length) {
     const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.resTekst}); schoon ? R.goed++ : R.fout++; Q.melding = adapt(schoon);
-    if (Q.beeldNa) { zetBeeld({id: Q.beeldNa, verborgen: false, f: 0, opnieuw: true}); caption(M.stof(Q.beeldNa).naam, Q.capNa || faseTekst(M.stof(Q.beeldNa), 0)); }
-    else if (Q.beeldTijdens && Q.faseNa) { zetBeeld({f: Q.faseNa}); caption(M.stof(BE.id).naam, faseTekst(M.stof(BE.id), Q.faseNa)); }
+    if (Q.beeldNa) { zetBeeld({id: Q.beeldNa, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldNa)) zetLad(Q.ladNa !== false); caption(naamVan(Q.beeldNa), Q.capNa || faseTekst(M.stof(Q.beeldNa), 0)); }
+    else if (Q.ladNa) { zetLad(true); caption(naamVan(BE.id), M.dipoolUitleg(M.mol(BE.id))); }
+    else if (Q.beeldTijdens && Q.faseNa) { zetBeeld({f: Q.faseNa}); caption(naamVan(BE.id), faseTekst(M.stof(BE.id), Q.faseNa)); }
   }
   renderVraag();
 }

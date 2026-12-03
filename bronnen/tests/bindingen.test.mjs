@@ -142,3 +142,67 @@ test('getallen lezen met komma en macht van tien', () => {
   assert.equal(M.leesGetal('8,94'), 8.94); assert.equal(M.leesGetal('4,72e-23'), 4.72e-23); assert.equal(M.leesGetal('4,72 × 10^-23'), 4.72e-23);
   assert.ok(Number.isNaN(M.leesGetal('acht'))); assert.ok(M.isGoed(2.17, 2.16)); assert.ok(!M.isGoed(2.3, 2.16));
 });
+
+/* ---------- polariteit en ruimtelijke bouw (vwo) ---------- */
+test('elektronegativiteit en bindingstype volgens de vuistregel', () => {
+  assert.equal(M.dEN('h', 'o'), 1.4); assert.equal(M.dEN('c', 'h'), 0.4); assert.equal(M.dEN('n', 'c'), 0.5);
+  assert.equal(M.bindingType('c', 'h'), 'apolaire atoombinding');      // grens 0,4 hoort bij apolair
+  assert.equal(M.bindingType('h', 'cla'), 'polaire atoombinding');
+  assert.equal(M.bindingType('h', 'f'), 'polaire atoombinding');       // twee niet-metalen: nooit een ionbinding
+  assert.equal(M.bindingType('na', 'cla'), 'ionbinding');
+  for (const [a, b] of M.PAREN) assert.ok(M.EN[a] && M.EN[b] && M.SYMBOOL[a] && M.SYMBOOL[b], a + b);
+});
+
+test('omringingsgetal en vrije paren kloppen met de valentie-elektronen', () => {
+  for (const m of M.MOLECULEN) {
+    assert.equal(M.vrijeParenUit(m), m.vp, m.f);
+    assert.ok([2, 3, 4].includes(M.omringingsgetal(m)), m.f);
+  }
+  const bouw = id => M.BOUW[M.omringingsgetal(M.mol(id))];
+  assert.equal(bouw('co2m'), 'lineair'); assert.equal(bouw('hcn'), 'lineair'); assert.equal(bouw('bf3'), 'vlakke driehoek');
+  assert.equal(bouw('so2'), 'vlakke driehoek'); assert.equal(bouw('h2o'), 'tetraëder'); assert.equal(bouw('nh3'), 'tetraëder');
+});
+
+test('ruimtelijke richtingen: eenheidsvectoren met de ideale hoeken', () => {
+  const hoek = (a, b) => Math.acos(a.reduce((s, x, k) => s + x * b[k], 0)) * 180 / Math.PI;
+  for (const [n, h] of [[2, 180], [3, 120], [4, 109.47]]) {
+    const r = M.RICHTINGEN[n];
+    r.forEach(v => dichtbij(Math.hypot(...v), 1, 1e-9));
+    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) dichtbij(hoek(r[i], r[j]), h, 1e-3);
+  }
+});
+
+test('dipoolmoleculen: polaire bindingen én een niet-symmetrische bouw', () => {
+  const dip = id => M.polariteit(M.mol(id)).dipool;
+  for (const id of ['h2o', 'nh3', 'hcn', 'ch2o', 'so2', 'chcl3', 'pcl3', 'of2']) assert.equal(dip(id), true, id);
+  for (const id of ['co2m', 'bf3', 'so3', 'ccl4', 'ch4', 'sih4', 'cs2']) assert.equal(dip(id), false, id);
+  // polair maar geen dipool
+  for (const id of ['co2m', 'bf3', 'ccl4']) assert.equal(M.polariteit(M.mol(id)).polaireBindingen, true, id);
+});
+
+test('3D-molecuul: bindingslengtes, δ− op het atoom met de grootste EN, dipool van δ+ naar δ−', () => {
+  for (const m of M.MOLECULEN) {
+    const r = M.molecuul(m.id);
+    r.bindingen.forEach(([i, j], k) => dichtbij(M.afstand(r.deeltjes[i].p, r.deeltjes[j].p), m.lig[k][1], 1e-9));
+    assert.equal(r.vrijeParen.length, m.vp);
+    m.lig.forEach(([t], k) => {
+      const l = r.ladingen[k + 1];
+      if (M.bindingType(m.c, t) === 'apolaire atoombinding') assert.equal(l, 0);
+      else assert.equal(l, M.EN[t] > M.EN[m.c] ? -1 : 1, m.f + t);
+    });
+    if (r.dipool) {
+      // de pijl wijst naar de kant met de meeste δ−: som van lading × positie ligt tegen de pijl in
+      const zw = [0, 1, 2].map(q => r.deeltjes.reduce((s, d, i) => s + r.ladingen[i] * d.p[q], 0));
+      assert.ok(zw.reduce((s, x, q) => s + x * r.dipool[q], 0) < 0, m.f);
+    }
+  }
+});
+
+test('vraaggeneratoren polariteit en bouw', () => {
+  for (let s = 1; s < 100; s++) {
+    const p = M.genPolair(zaad(s)); assert.equal(p.d, M.dEN(p.a, p.b));
+    if (p.type === 'polaire atoombinding') assert.equal(M.EN[p.negatief], Math.max(M.EN[p.a], M.EN[p.b])); else assert.equal(p.negatief, null);
+    const b = M.genBouw(zaad(s)); assert.equal(b.n, b.m.lig.length + b.m.vp);
+    const d = M.genDipool(zaad(s)); assert.ok(!d.dipool || d.polaire);
+  }
+});

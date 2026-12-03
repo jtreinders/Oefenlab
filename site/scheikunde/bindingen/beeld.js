@@ -12,7 +12,7 @@ const BOL = 0.62, BOL_ROOSTER = 0.5;   // metaal- en ionroosters: kleinere bolle
 const minder = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
 let renderer = null, scene, camera, controls, groep, stage, klok, werkt = false;
-let deel = [], banden = [], bruggen = [], elek = [], celLijn = null, stof = null, R = null;
+let molDraai = null, deel = [], banden = [], bruggen = [], elek = [], celLijn = null, stof = null, R = null, molModus = false, ladAan = true, parenAan = true, molDelen = {lad: [], paren: [], pijl: null};
 let doelFase = 0, faseF = 0, schuifT = -1, schuifRicht = 1, gepauzeerd = false, celAan = false, grens = null, midY = 0, schuifL = 1;
 const BOLGEO = new THREE.SphereGeometry(1, 24, 16), CILGEO = new THREE.CylinderGeometry(1, 1, 1, 10), PUNTGEO = new THREE.SphereGeometry(1, 8, 6);
 const mats = {};
@@ -59,15 +59,21 @@ export function toon(id) {
   zijaanzicht(false);
   if (groep) { scene.remove(groep); groep.traverse(o => o.geometry && o.geometry !== BOLGEO && o.geometry !== CILGEO && o.geometry !== PUNTGEO && o.geometry.dispose()); }
   groep = new THREE.Group(); scene.add(groep);
-  stof = M.stof(id); R = M.rooster(id);
+  molModus = !!M.mol(id);
+  stof = molModus ? {id, naam: M.mol(id).naam, soort: 'molecuul'} : M.stof(id); R = molModus ? M.molecuul(id) : M.rooster(id);
+  molDelen = {lad: [], paren: [], pijl: null};
   deel = []; banden = []; bruggen = []; elek = []; celLijn = null;
   doelFase = faseF = 0; schuifT = -1;
   // model (x, y, z) → scène (x, z, y): de z-as van het model wordt "omhoog"
   const pos = R.deeltjes.map(d => new THREE.Vector3(d.p[0] * S, d.p[2] * S, d.p[1] * S));
+  // een dipoolmolecuul rechtop zetten: de dipool verticaal
+  molDraai = new THREE.Quaternion();
+  if (molModus && R.dipool) { const d = new THREE.Vector3(R.dipool[0], R.dipool[2], R.dipool[1]).normalize(); molDraai.setFromUnitVectors(d, new THREE.Vector3(0, d.y < -1e-6 ? -1 : 1, 0)); pos.forEach(p => p.applyQuaternion(molDraai)); }
   const box = new THREE.Box3().setFromPoints(pos), mid = box.getCenter(new THREE.Vector3());
   pos.forEach(p => p.sub(mid)); grens = box.clone().translate(mid.clone().negate());
   midY = 0;
   // componenten: atomen die met atoombindingen verbonden zijn (een molecuul) bewegen samen
+  if (molModus) { grens.expandByScalar(.6); bouwMolecuul(pos); pasIn(); return; }
   const netwerk = stof.soort.startsWith('atoomrooster'), ouder = pos.map((_, i) => i);
   const vind = i => ouder[i] === i ? i : (ouder[i] = vind(ouder[i]));
   if (!netwerk) for (const [i, j] of R.bindingen) ouder[vind(i)] = vind(j);
@@ -110,10 +116,61 @@ export function toon(id) {
   schuifL = stof.schuif ? (stof.schuif === 'zout' ? R.a / 2 : R.a) * S : 1;
   zetCel(celAan); plaats(0); pasIn();
 }
+/* een los molecuul: bindingen (ook dubbel en drievoudig), vrije elektronenparen, δ+ en δ−, dipoolpijl */
+function bouwMolecuul(pos) {
+  R.deeltjes.forEach((d, i) => {
+    const t = M.DEELTJES[d.t], m = new THREE.Mesh(BOLGEO, mat(t.kleur));
+    m.scale.setScalar(Math.max(.17, t.r * S * .5)); m.position.copy(pos[i]); groep.add(m); deel.push({m, base: pos[i].clone(), t: d.t});
+  });
+  for (const [i, j, orde = 1] of R.bindingen) {
+    const a = pos[i], b = pos[j], as = b.clone().sub(a).normalize();
+    const loodrecht = new THREE.Vector3().crossVectors(as, Math.abs(as.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize();
+    for (let k = 0; k < orde; k++) {
+      const v = loodrecht.clone().multiplyScalar((k - (orde - 1) / 2) * .16), m = new THREE.Mesh(CILGEO, mat('#5b6558'));
+      cil(m, a.clone().add(v), b.clone().add(v), orde > 1 ? .04 : .055); groep.add(m);
+    }
+  }
+  const midden = pos[0];
+  for (const p of R.vrijeParen) {
+    const d = new THREE.Vector3(p[0], p[2], p[1]).normalize().applyQuaternion(molDraai), m = new THREE.Mesh(BOLGEO, mat('#8fb0dd', {transparent: true, opacity: .5, depthWrite: false}));
+    m.scale.set(.16, .34, .16); m.quaternion.setFromUnitVectors(Y, d); m.position.copy(midden).addScaledVector(d, .5); groep.add(m); molDelen.paren.push(m);
+    for (const z of [-1, 1]) { const e = new THREE.Mesh(PUNTGEO, mat('#1f5fae')); e.scale.setScalar(.06); const q = new THREE.Vector3().crossVectors(d, Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : Y).normalize(); e.position.copy(midden).addScaledVector(d, .62).addScaledVector(q, z * .07); groep.add(e); molDelen.paren.push(e); }
+  }
+  R.ladingen.forEach((l, i) => {
+    if (!l) return;
+    const uit = i ? pos[i].clone().sub(midden).normalize() : new THREE.Vector3(.85, .2, .5).normalize();
+    const sp = tekstSprite(l < 0 ? 'δ−' : 'δ+', l < 0 ? '#b3261e' : '#1d4fd8');
+    sp.position.copy(pos[i]).addScaledVector(uit, Math.max(.17, M.DEELTJES[R.deeltjes[i].t].r * S * .5) + .3); groep.add(sp); molDelen.lad.push(sp);
+  });
+  if (R.dipool) {
+    // de pijl loopt dwars door het molecuul, van de δ+-kant naar de δ−-kant, en is altijd zichtbaar
+    const d = new THREE.Vector3(R.dipool[0], R.dipool[2], R.dipool[1]).normalize().applyQuaternion(molDraai), L = Math.max(...pos.map(p => p.length())) * 2 + .7;
+    const pijl = new THREE.ArrowHelper(d, midden.clone().addScaledVector(d, -L / 2), L, 0x6d28d9, .38, .24);
+    for (const o of [pijl.line, pijl.cone]) { o.material.depthTest = false; o.renderOrder = 4; }
+    const staart = new THREE.Mesh(CILGEO, new THREE.MeshBasicMaterial({color: 0x6d28d9, depthTest: false}));
+    const q = new THREE.Vector3().crossVectors(d, Math.abs(d.y) > .9 ? new THREE.Vector3(1, 0, 0) : Y).normalize(), t0 = midden.clone().addScaledVector(d, -L / 2 + .25);
+    cil(staart, t0.clone().addScaledVector(q, -.14), t0.clone().addScaledVector(q, .14), .025); staart.renderOrder = 4;   // het plusje aan de staart
+    const lijn = new THREE.Mesh(CILGEO, new THREE.MeshBasicMaterial({color: 0x6d28d9, depthTest: false}));
+    cil(lijn, midden.clone().addScaledVector(d, -L / 2), midden.clone().addScaledVector(d, L / 2 - .38), .025); lijn.renderOrder = 4;
+    pijl.line.visible = false;
+    const g = new THREE.Group(); g.add(pijl, staart, lijn); groep.add(g); molDelen.pijl = g; molDelen.lad.push(g);
+  }
+  zetLadingen(ladAan); zetParen(parenAan);
+}
+function tekstSprite(t, kleur) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 80;
+  const g = c.getContext('2d'); g.font = 'bold 60px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 8; g.strokeStyle = '#fbfaf6'; g.strokeText(t, 64, 42); g.fillStyle = kleur; g.fillText(t, 64, 42);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), depthTest: false, transparent: true}));
+  sp.scale.set(.56, .35, 1); sp.renderOrder = 5; return sp;
+}
+export function zetLadingen(aan) { ladAan = aan; molDelen.lad.forEach(o => o.visible = aan); }
+export function zetParen(aan) { parenAan = aan; molDelen.paren.forEach(o => o.visible = aan); }
+export const isMolecuul = () => molModus;
 export const heeftCel = () => !!celLijn;
 export const kanSchuiven = () => !!stof?.schuif;
 export function zetCel(aan) { celAan = aan; if (celLijn) celLijn.visible = aan && faseF < .05 && schuifT < 0; }
-export function fase(f) { doelFase = f; if (f) schuifT = -1; if (minder()) faseF = f; zetCel(celAan); }
+export function fase(f) { if (molModus) f = 0; doelFase = f; if (f) schuifT = -1; if (minder()) faseF = f; zetCel(celAan); }
 export function pauze(aan) { gepauzeerd = aan; if (controls) controls.autoRotate = !aan && !zij && !minder(); }
 export function draai(stapje) {
   if (!werkt) return;
@@ -156,7 +213,7 @@ function stap() {
     for (const k of ['x', 'y', 'z']) if (e.p[k] < e.b.min[k] || e.p[k] > e.b.max[k]) { e.v[k] *= -1; e.p[k] = THREE.MathUtils.clamp(e.p[k], e.b.min[k], e.b.max[k]); }
     e.m.position.copy(e.p);
   }
-  if (beweegt && deel.length) plaats(tijd);
+  if (beweegt && deel.length && !molModus) plaats(tijd);
   controls.update(); renderer.render(scene, camera);
 }
 function plaats(t) {
@@ -188,6 +245,7 @@ function plaats(t) {
 /* wat zit er in het beeld (voor de legenda) */
 export function inhoud() {
   if (!R) return {soorten: [], banden: false, bruggen: false, elektronen: false};
-  return {soorten: [...new Set(R.deeltjes.map(d => d.t))], banden: R.bindingen.length > 0, bruggen: (R.hbrug || []).length > 0, elektronen: !!R.elektronen};
+  return {soorten: [...new Set(R.deeltjes.map(d => d.t))], banden: R.bindingen.length > 0, bruggen: (R.hbrug || []).length > 0, elektronen: !!R.elektronen,
+    paren: molModus && R.vrijeParen.length > 0 && parenAan, ladingen: molModus && ladAan && R.ladingen.some(x => x), pijl: molModus && ladAan && !!R.dipool};
 }
 export const actief = () => werkt;
