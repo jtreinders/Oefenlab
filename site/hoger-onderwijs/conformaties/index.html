@@ -43,6 +43,7 @@ input[type=range]{accent-color:var(--vak);min-height:44px}
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=conformaties">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -471,6 +472,8 @@ $('#cBegin').onclick=()=>{if(TAB==='oefen'){tekenOefen('begin');return;}S.modus=
 if(!K.KETENS.some(k=>k.id===S.keten))S.keten='butaan';if(!K.RINGEN.some(r=>r.id===S.ring))S.ring='methyl';
 S.phi=K.hoek(K.keten(S.keten));
 render();teken('begin');
+// Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
+{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

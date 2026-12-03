@@ -48,6 +48,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=spectroscopie">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -402,6 +403,8 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 render(true);
+// Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
+{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

@@ -170,6 +170,11 @@ window.LEREN_LABS = [
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
     banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
 
+  { id: 'gaslab', titel: 'Gassen en druk', vak: 'natuurkunde', bestand: '../natuurkunde/gaslab.html', oefen: 'tab',
+    banken: [{ bank: 'gassen', ld: ['deeltjes', 'wetten', 'algemeen'] }] },
+  { id: 'materialenlab', titel: 'Materiaaleigenschappen', vak: 'natuurkunde', bestand: '../natuurkunde/materialenlab.html', oefen: 'tab',
+    banken: [{ bank: 'materiaaleigenschappen', ld: ['cohesie', 'rek', 'spanning', 'emod'] }] },
+
   /* ---------- techniek ---------- */
   { id: 'motorenlab', titel: 'Verbrandingsmotoren', vak: 'techniek', bestand: '../techniek/motorenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'motoren', ld: ['beweging', 'onderdelen', 'slagen', 'kleppen', 'diesel', 'tweetakt', 'rekenen', 'storingen'] }] },
@@ -197,6 +202,15 @@ window.LEREN_LABS = [
 
   { id: 'stereolab', titel: 'Stereochemie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/stereolab/index.html', oefen: 'tab',
     banken: [{ bank: 'stereochemie', ld: ['herken', 'prio', 'rs3d', 'wig', 'fischer', 'verband'] }] },
+
+  { id: 'conformaties', titel: 'Conformaties', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/conformaties/', oefen: 'hash',
+    banken: [{ bank: 'conformaties', ld: ['newman', 'spanning', 'stoel', 'eengroep', 'cistrans'] }] },
+  { id: 'reactiemechanismen', titel: 'Reactiemechanismen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/reactiemechanismen/', oefen: 'hash',
+    banken: [{ bank: 'reactiemechanismen', ld: ['substraat', 'reagens', 'mechanisme', 'snelheid', 'product'] }] },
+  { id: 'spectroscopie', titel: 'Spectroscopie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/spectroscopie/', oefen: 'hash',
+    banken: [{ bank: 'spectroscopie', ld: ['tellen', 'integratie', 'splitsing', 'ligging', 'ir', 'structuur'] }] },
+  { id: 'additie', titel: 'Additie aan alkenen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/additie/', oefen: 'hash',
+    banken: [{ bank: 'additie', ld: ['kation', 'product', 'regel', 'stereo', 'reagens'] }] },
 
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
@@ -263,6 +277,9 @@ window.LEREN_LABS = [
 
   { id: 'eenhedenlab', titel: 'Afronden en omrekenen', vak: 'wiskunde', bestand: '../wiskunde/eenhedenlab.html',
     banken: [{ bank: 'eenheden', ld: ['afronden', 'groot', 'notatie', 'lengte', 'oppinh', 'tijd', 'snelheid', 'vuistregel'] }] },
+
+  { id: 'construeren', titel: 'Meetkundig construeren', vak: 'wiskunde', bestand: '../wiskunde/construeren/', oefen: 'hash',
+    banken: [{ bank: 'construeren', ld: ['afstand', 'middelloodlijn', 'bissectrice', 'zwaartehoogte', 'plaatsen'] }] },
 
   { id: 'bevolkingslab', titel: 'Bevolking', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/bevolkingslab/index.html', oefen: 'tab',
     banken: [{ bank: 'bevolking', ld: ['piramide', 'natuurlijk', 'migratie', 'groei', 'vergrijzing', 'cohort', 'voorspellen'] }] },
