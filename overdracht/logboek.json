@@ -2782,5 +2782,26 @@
       "img/geluidlab.jpg",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "amfolyten-uitbreiding",
+    "publicatiedatum": null,
+    "titel": "Amfolyten: leerpad, uitleg stap voor stap en zuur of basisch?",
+    "omschrijving": "Amfolyten heeft nu een leerpad van zes stappen met steeds minder hulp, een uitleg stap voor stap met plaatjes, en een opdracht waarbij je voorspelt of een oplossing zuur of basisch wordt. Glycine (een aminozuur) en HSO₄⁻ zijn erbij gekomen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      991
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html",
+      "scheikunde/amfolyten/leerpad.js",
+      "scheikunde/amfolyten/stelsels.js"
+    ]
   }
 ]

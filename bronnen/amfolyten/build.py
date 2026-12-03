@@ -9,7 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'bronnen/amfolyten'
 TARGET=ROOT/'site/scheikunde/amfolyten'
-FILES=['index.html','app.mjs','casus-ui.mjs','casussen.mjs','fosfaat-model.mjs','fosfaat-ui.mjs','proton-animatie.mjs','reken-ui.mjs','rekenen.mjs','voortgang.mjs']
+FILES=['index.html','app.mjs','stelsels.mjs','leerpad.mjs','leerpad-ui.mjs','uitleg-walk.mjs','zuurbasisch-ui.mjs','casus-ui.mjs','casussen.mjs','fosfaat-model.mjs','fosfaat-ui.mjs','proton-animatie.mjs','reken-ui.mjs','rekenen.mjs','voortgang.mjs']
 def uitvoer():
     out={name:(SOURCE/name).read_bytes() for name in FILES}
     for name in FILES:
