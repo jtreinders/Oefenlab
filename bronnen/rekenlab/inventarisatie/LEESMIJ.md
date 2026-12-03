@@ -1,21 +1,21 @@
 # Actuele dekking van Rekenlab
 
 Rekenlab telt **130 actieve vaardigheden** bij generator **2.21.0**.
-Van de **162 ontwerpdoelen** hebben er **123** een beschikbare oefenroute en zijn er **37 af**.
+Van de **162 ontwerpdoelen** hebben er **123** een beschikbare oefenroute en zijn er **80 af**.
 De routekolom telt ontwerpdoelen. Eén doel kan verschillende bestaande routes gebruiken of een route delen met een ander doel.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 54 | 11 | 11 |
+| Getallen | 54 | 54 | 54 | 54 |
 | Verhoudingen | 26 | 26 | 26 | 26 |
 | Meten en meetkunde | 42 | 22 | 0 | 0 |
 | Verbanden | 40 | 21 | 0 | 0 |
 
 | Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| wacht op uitleg | 86 |
-| af | 37 |
+| af | 80 |
 | bronprototype | 3 |
+| wacht op uitleg | 43 |
 | ontbreekt | 36 |
 
 Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
