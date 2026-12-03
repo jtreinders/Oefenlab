@@ -35,7 +35,7 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   anders afbeeldingen die op `u.webp` eindigen) met selecteren/verplaatsen, punt, lijn, pijl, vrije lijn, tekst, symbolen en gum;
   met het toetsenbord via een kruis en Enter. Zonder uitwerkbijlage: leeg raster (5 mm).
 - Schakelingen (de vraag noemt "schakel"): palet met 31 symbolen en draadstukken zoals bij het digitale examen (`SYMBOLEN`
-  in `digitaal-teken.js`). Een geplaatst symbool krijgt ↶ ↷ ✕ (of R / Delete). Lijnen klikken binnen 2 mm vast aan aansluitingen.
+  in `digitaal-teken.js`, nagetekend naar het palet van het digitale examen; zwart, lijndikte 2,6). Een geplaatst symbool krijgt ↶ ↷ ✕ (of R / Delete). Lijnen klikken binnen 2 mm vast aan aansluitingen.
   "Hokjes": symbolen vallen in een hokje; bij een leeg schakelschema staan hokjes van 1,25 cm aan (symbolen vullen het hokje).
   Vormen worden bewaard in pixels van de originele afbeelding: `{ b: {afbeelding: [vormen]}, t: toelichting }`.
 - Schaal: de afbeeldingen zijn 150 dpi (gecontroleerd met de pijl van 3,0 cm in het cv van KB 2023 vraag 3);

@@ -14,41 +14,51 @@
   var KLEUR = "#0b3fb3";         // pen
 
   /* Elektrische symbolen in een hokje van 60 × 60 (−30…30); aansluitingen standaard op (±30, 0).
-     Volgorde en keuze zoals het palet van het digitale examen NaSk1. */
-  var D = "M-30 0H-13M13 0H30";              // aansluitdraden bij een rond symbool (r = 13)
-  var R = "M-30 0H-16M16 0H30M-16-6H16V6H-16Z";   // weerstandshuisje
+     Volgorde, vorm en verhoudingen zoals het palet van het digitale examen NaSk1 (nagetekend naar
+     schermafbeeldingen van JT, 03-12-2026). Lijndikte 2,6; rondjes r = 3,6; huisjes 32 × 16. */
+  var D = "M-30 0H-16M16 0H30";                    // aansluitdraden bij een rond symbool (r = 16)
+  var HUIS = "M-16-8H16V8H-16Z";                    // weerstandshuisje
+  var R = "M-30 0H-16M16 0H30" + HUIS;
+  function pijlpunt(x1, y1, x2, y2, l, b) {         // gevulde pijlpunt aan het eind van (x1,y1)→(x2,y2)
+    var dx = x2 - x1, dy = y2 - y1, n = Math.hypot(dx, dy); dx /= n; dy /= n;
+    var bx = x2 - dx * l, by = y2 - dy * l;
+    return "M" + x2 + " " + y2 + "L" + (bx - dy * b).toFixed(1) + " " + (by + dx * b).toFixed(1) + "L" + (bx + dy * b).toFixed(1) + " " + (by - dx * b).toFixed(1) + "Z";
+  }
   var SYMBOLEN = {
-    batterij: { naam: "Spanningsbron (batterij)", d: "M-30 0H-4M4 0H30M-4-15V15M-13-19h6M-10-22v6M7-19h6", dik: "M4-8V8" },
-    zoemer: { naam: "Zoemer", d: "M-30 6H-12M12 6H30M-12 6A12 12 0 0 1 12 6ZM0-6V-10" },
-    wissel: { naam: "Wisselspanningsbron", d: "M-30 0H-15M15 0H30M-6 0c1.5-5 4.5-5 6 0s4.5 5 6 0M-17 5l6-10M11 5l6-10", rondjes: [[-12, 0], [12, 0]] },
-    gelijk: { naam: "Aansluitpunten spanningsbron", d: "M-30 0H-15M15 0H30M-17 5l6-10M11 5l6-10", rondjes: [[-12, 0], [12, 0]] },
-    condensator: { naam: "Condensator", d: "M-30 0H-4M4 0H30M-4-13V13M4-13V13" },
-    schakelaar: { naam: "Schakelaar", d: "M-30 0H-15M15 0H30M-10-2L12-11", rondjes: [[-12, 0], [12, 0]] },
-    drukknop: { naam: "Drukschakelaar", d: "M-30 0H-15M15 0H30M-14-7H14M0-7V-20M-3-12l3 5 3-5", rondjes: [[-12, 0], [12, 0]] },
-    omschakelaar: { naam: "Wisselschakelaar", d: "M-30 0H-15M-10-2L10-12M12-12V-30M12 9V30", rondjes: [[-12, 0], [12, -14], [12, 6]], aans: [[-30, 0], [12, -30], [12, 30]] },
-    reed: { naam: "Reedcontact", d: "M-30 0H-17M17 0H30M-10 7H10A7 7 0 0 0 10-7H-10A7 7 0 0 0-10 7ZM-13 0H-5L6-4M13 0H6" },
-    relaisspoel: { naam: "Relaisspoel", d: "M0-30V-10M0 10V30M-11-10H11V10H-11ZM-11 10L11-10", aans: [[0, -30], [0, 30]] },
-    transistor: { naam: "Transistor", d: "M-30 0H-7M-7-10V10M-7-4L9-14V-30M-7 4L9 14V30M3 7l6 7-9 1", cirkel: 17, aans: [[-30, 0], [9, -30], [9, 30]] },
+    batterij: { naam: "Spanningsbron (batterij)", d: "M-30 0H-3M4 0H30M-3-16V16", dik: "M4-11V11", teken: "M-22.5-18.5h9M-18-23v9M13-18.5h9" },
+    zoemer: { naam: "Zoemer", d: "M-30 0H-5V-7M5-7V0H30M-15-7A15 13 0 0 1 15-7Z" },
+    wissel: { naam: "Wisselspanningsbron", d: "M-30 0H-17M17 0H30M-5 0c1.7-3.5 3.3-3.5 5 0s3.3 3.5 5 0M-19 6l11-11M8 6l11-11", rondjes: [[-13.5, 0], [13.5, 0]] },
+    gelijk: { naam: "Aansluitpunten spanningsbron", d: "M-30 0H-17M17 0H30M-19 6l11-11M8 6l11-11", rondjes: [[-13.5, 0], [13.5, 0]] },
+    condensator: { naam: "Condensator", d: "M-30 0H-4M4 0H30M-4-17V17M4-17V17" },
+    schakelaar: { naam: "Schakelaar", d: "M-30 0H-17M17 0H30M-10.5-2L12-11", rondjes: [[-13.5, 0], [13.5, 0]] },
+    drukknop: { naam: "Drukschakelaar", d: "M-30 0H-17M17 0H30M-17-7.5H17M0-23V-14", vulling: pijlpunt(0, -23, 0, -9.5, 5.5, 3.2), rondjes: [[-13.5, 0], [13.5, 0]] },
+    omschakelaar: { naam: "Wisselschakelaar", d: "M-30 0H-24M-17.5-1.5L5-11M0-17V-30M0 17V30", rondjes: [[-20.5, 0], [0, -13.5], [0, 13.5]], aans: [[-30, 0], [0, -30], [0, 30]] },
+    reed: { naam: "Reedcontact", d: "M-30 0H-5L3-4.5M5 0H30M-8-8H8A8 8 0 0 1 8 8H-8A8 8 0 0 1-8-8Z" },
+    relaisspoel: { naam: "Relaisspoel", d: "M0-30V-8M0 8V30" + HUIS + "M-5 8L4-8", aans: [[0, -30], [0, 30]] },
+    transistor: { naam: "Transistor", d: "M-30 0H-13M-13-8V8M-13-4L0-12V-30M-13 4L0 12V30", cirkel: 19.5,
+      vulling: pijlpunt(-13, 4, 0, 12, 6, 2.8), aans: [[-30, 0], [0, -30], [0, 30]] },
     weerstand: { naam: "Weerstand", d: R },
-    potmeter: { naam: "Regelbare weerstand (schuif)", d: R + "M0-22V-6M-4-11l4 5 4-5", aans: [[-30, 0], [30, 0], [0, -30]], extra: "M0-22V-30" },
-    variabel: { naam: "Variabele weerstand", d: R + "M-14 14L14-14M8-14h6v6" },
-    ldr: { naam: "LDR", d: R + "M-16-22l7 9m-6-1 6 1-1-6M-4-22l7 9m-6-1 6 1-1-6" },
-    ntc: { naam: "NTC", d: R + "M-16 14L10-12h8", rondjes: [[-16, 14]] },
-    zekering: { naam: "Zekering", d: "M-30 0H30M-15-6H15V6H-15Z" },
-    ampere: { naam: "Stroommeter (A)", d: D, cirkel: 13, letter: "A" },
-    volt: { naam: "Spanningsmeter (V)", d: D, cirkel: 13, letter: "V" },
-    lamp: { naam: "Lampje", d: D + "M-9.2-9.2L9.2 9.2M-9.2 9.2L9.2-9.2", cirkel: 13 },
-    led: { naam: "Led", d: "M-30 0H-8M8 0H30M-8-9V9L8 0ZM8-9V9M0-12l6-9m-4 1 4-1 0 4M6-11l6-9m-4 1 4-1 0 4" },
-    diode: { naam: "Diode", d: "M-30 0H-8M8 0H30M-8-9V9L8 0ZM8-9V9" },
-    motor: { naam: "Motor", d: D, cirkel: 13, letter: "M" },
-    generator: { naam: "Generator (dynamo)", d: D, cirkel: 13, letter: "G" },
-    spoel: { naam: "Spoel", d: "M-30 4H-20a5 5 0 0 1 10 0a5 5 0 0 1 10 0a5 5 0 0 1 10 0a5 5 0 0 1 10 0H30" },
+    potmeter: { naam: "Regelbare weerstand (schuif)", d: R + "M0-27V-15", vulling: pijlpunt(0, -27, 0, -9.5, 6, 3.2) },
+    variabel: { naam: "Variabele weerstand", d: R + "M-20 19.5L14-14", vulling: pijlpunt(-20, 19.5, 18.6, -18.6, 6.5, 3.2) },
+    ldr: { naam: "LDR", d: R + "M-25-24L-15-14.5M-26.5-13L-21-8.5",
+      vulling: pijlpunt(-25, -24, -12, -11.5, 5, 2.6) + pijlpunt(-26.5, -13, -18, -5.5, 5, 2.6) },
+    ntc: { naam: "NTC", d: R + "M-19-16L11 14H19.4M21.5 13.6h4", rondjes: [[23.5, 13.6]] },
+    zekering: { naam: "Zekering", d: "M-30 0H30" + HUIS },
+    ampere: { naam: "Stroommeter (A)", d: D, cirkel: 16, letter: "A" },
+    volt: { naam: "Spanningsmeter (V)", d: D, cirkel: 16, letter: "V" },
+    lamp: { naam: "Lampje", d: D + "M-11.3-11.3L11.3 11.3M-11.3 11.3L11.3-11.3", cirkel: 16 },
+    led: { naam: "Led", d: "M-30 0H-9M9 0H30M-9-10.5V10.5L9 0ZM9-12.5V12.5M-5-11L2-24M0-9.5L7-21.5",
+      vulling: pijlpunt(-5, -11, 3.6, -27, 5, 2.4) + pijlpunt(0, -9.5, 9.7, -23.6, 5, 2.4) },
+    diode: { naam: "Diode", d: "M-30 0H-8M9 0H30M-8-10.5V10.5L9 0ZM9-12.5V12.5" },
+    motor: { naam: "Motor", d: D, cirkel: 16, letter: "M" },
+    generator: { naam: "Generator (dynamo)", d: D, cirkel: 16, letter: "G" },
+    spoel: { naam: "Spoel", d: "M-30 0H-23.6a5.9 6 0 0 1 11.8 0a5.9 6 0 0 1 11.8 0a5.9 6 0 0 1 11.8 0a5.9 6 0 0 1 11.8 0H30M-19.5-12H19.5" },
     draad: { naam: "Draad (recht)", d: "M-30 0H30", draad: true },
     hoek: { naam: "Draad (hoek)", d: "M-30 0H0V-30", aans: [[-30, 0], [0, -30]], draad: true },
-    tsplitsing: { naam: "Draad (splitsing)", d: "M-30 0H30M0 0V-30", aans: [[-30, 0], [30, 0], [0, -30]], draad: true, knoop: true },
-    kruis: { naam: "Draad (kruising, verbonden)", d: "M-30 0H30M0-30V30", aans: [[-30, 0], [30, 0], [0, -30], [0, 30]], draad: true, knoop: true },
-    relais: { naam: "Relais", d: "M-30 0H-11M11 0H30M-11-10H11V10H-11ZM-11 10L11-10M0-10V-30M0 10V30", aans: [[-30, 0], [30, 0], [0, -30], [0, 30]] },
-    relaisschakelaar: { naam: "Relaisschakelaar", d: "M-30 0H-15M15 0H30M-10-2L12-11M0-6V30", rondjes: [[-12, 0], [12, 0]], streep: true }
+    tsplitsing: { naam: "Draad (splitsing)", d: "M-30 0H30M0 0V-30", aans: [[-30, 0], [30, 0], [0, -30]], draad: true },
+    kruis: { naam: "Draad (kruising)", d: "M-30 0H30M0-30V30", aans: [[-30, 0], [30, 0], [0, -30], [0, 30]], draad: true },
+    relais: { naam: "Relais", d: "M0-30V-8M0 8V30M16 0H30" + HUIS + "M-5 8L4-8", aans: [[0, -30], [0, 30], [30, 0]] },
+    relaisschakelaar: { naam: "Relaisschakelaar", d: "M-30 0H-17M17 0H30M-10.5-2L12-11M0 1V12M0 18V30", rondjes: [[-13.5, 0], [13.5, 0]] }
   };
   var VOLGORDE = Object.keys(SYMBOLEN);
 
@@ -65,14 +75,13 @@
   function symboolInhoud(g, s, draai) {
     if (s.cirkel) el("circle", { r: s.cirkel, fill: "#fff" }, g);
     el("path", { d: s.d }, g);
-    if (s.extra) el("path", { d: s.extra }, g);
-    if (s.dik) el("path", { d: s.dik, "stroke-width": 6 }, g);
-    if (s.streep) el("path", { d: "M0-6V30", "stroke-dasharray": "4 4" }, g);
-    (s.rondjes || []).forEach(function (p) { el("circle", { cx: p[0], cy: p[1], r: 3, fill: "#fff" }, g); });
-    if (s.knoop) el("circle", { r: 3.5, fill: "currentColor", stroke: "none" }, g);
+    if (s.dik) el("path", { d: s.dik, "stroke-width": 5, "stroke-linecap": "butt" }, g);
+    if (s.vulling) el("path", { d: s.vulling, fill: "currentColor", stroke: "none" }, g);
+    if (s.teken) el("path", { d: s.teken, "stroke-width": 2.8 }, g);
+    (s.rondjes || []).forEach(function (p) { el("circle", { cx: p[0], cy: p[1], r: 3.6, fill: "#fff" }, g); });
     if (s.letter) {
-      var l = el("text", { "font-size": 16, "text-anchor": "middle", "dominant-baseline": "central", fill: "currentColor", stroke: "none",
-        "font-family": "Arial,sans-serif", "font-weight": "700", transform: "rotate(" + -(draai || 0) + ")" }, g);
+      var l = el("text", { "font-size": 19, "text-anchor": "middle", "dominant-baseline": "central", fill: "currentColor", stroke: "none",
+        "font-family": "Arial,Helvetica,sans-serif", "font-weight": "700", transform: "rotate(" + -(draai || 0) + ")" }, g);
       l.textContent = s.letter;
     }
   }
@@ -98,6 +107,7 @@
     var vormen = (o.vormen || []).slice(), lezen = !!o.alleenLezen;
     var tool = "pijl", symbool = "batterij", draai = 0, raster = !!o.raster, gekozen = -1;
     var HOK = o.cel || CEL, GROOT = HOK / CEL;   // hokjesmaat; symbolen in hokjes worden even groot als een hokje
+    var kleur = o.schakel ? "#2b2b2b" : KLEUR;   // schakelingen zwart zoals bij het digitale examen; anders blauwe pen
     var B = o.breed, H = o.hoog, cursor = { x: B / 2, y: H / 2 }, bezig = null;
     var wrap = document.createElement("div");
     wrap.className = "dg-teken" + (lezen ? " is-lezen" : "");
@@ -126,7 +136,7 @@
     var svg = el("svg", { viewBox: "0 0 " + B + " " + H, class: "dg-tekensvg", "aria-hidden": "true" }, doek);
     var defs = el("defs", {}, svg);
     var mk = el("marker", { id: "pk" + Math.random().toString(36).slice(2), markerWidth: "8", markerHeight: "8", refX: "7", refY: "4", orient: "auto", markerUnits: "strokeWidth" }, defs);
-    el("path", { d: "M0 0 8 4 0 8 2 4z", fill: KLEUR }, mk);
+    el("path", { d: "M0 0 8 4 0 8 2 4z", fill: kleur }, mk);
     var laag = el("g", {}, svg), voorbeeld = el("g", { class: "dg-voorbeeld" }, svg), keuze = el("g", { class: "dg-keuze" }, svg);
     var kruis = el("g", { class: "dg-kruis" }, svg);
     el("path", { d: "M-12 0H12M0-12V12", stroke: "#c00", "stroke-width": "2" }, kruis);
@@ -137,26 +147,26 @@
 
     /* palet: symbolen tekenen */
     wrap.querySelectorAll(".dg-palet svg").forEach(function (s) {
-      var k = s.parentNode.getAttribute("data-sym"), g = el("g", { stroke: "currentColor", "stroke-width": 3.4, fill: "none", "stroke-linecap": "round" }, s);
+      var k = s.parentNode.getAttribute("data-sym"), g = el("g", { stroke: "currentColor", "stroke-width": 2.6, fill: "none", "stroke-linecap": "butt" }, s);
       symboolInhoud(g, SYMBOLEN[k], 0);
     });
 
     function tekenVorm(v, i, ouder) {
-      var g = el("g", { "data-i": i }, ouder), sw = 3.2;
-      if (v.t === "p") el("circle", { cx: v.x, cy: v.y, r: 5.5, fill: KLEUR }, g);
+      var g = el("g", { "data-i": i }, ouder), sw = o.schakel ? 2.6 * GROOT : 3.2;
+      if (v.t === "p") el("circle", { cx: v.x, cy: v.y, r: 5.5, fill: kleur }, g);
       else if (v.t === "l" || v.t === "a") {
-        el("line", { x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2, stroke: KLEUR, "stroke-width": sw, "stroke-linecap": "round", "marker-end": v.t === "a" ? "url(#" + mk.id + ")" : "" }, g);
+        el("line", { x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2, stroke: kleur, "stroke-width": sw, "stroke-linecap": "round", "marker-end": v.t === "a" ? "url(#" + mk.id + ")" : "" }, g);
         el("line", { x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2, stroke: "transparent", "stroke-width": 18, class: "dg-raak" }, g);
       } else if (v.t === "k") {
         var d = v.pts.map(function (p, j) { return (j ? "L" : "M") + p[0] + " " + p[1]; }).join("");
-        el("path", { d: d, fill: "none", stroke: KLEUR, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+        el("path", { d: d, fill: "none", stroke: kleur, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
         el("path", { d: d, fill: "none", stroke: "transparent", "stroke-width": 18, class: "dg-raak" }, g);
       } else if (v.t === "x") {
-        var t = el("text", { x: v.x, y: v.y, fill: KLEUR, "font-size": 30, "font-family": "Atkinson Hyperlegible, Verdana, sans-serif", "dominant-baseline": "middle" }, g);
+        var t = el("text", { x: v.x, y: v.y, fill: kleur, "font-size": 30, "font-family": "Atkinson Hyperlegible, Verdana, sans-serif", "dominant-baseline": "middle" }, g);
         t.textContent = v.tekst;
       } else if (v.t === "s") {
         var s = SYMBOLEN[v.naam]; if (!s) return g;
-        var sg = el("g", { transform: "translate(" + v.x + " " + v.y + ") rotate(" + (v.r || 0) + ")" + (v.g ? " scale(" + v.g + ")" : ""), stroke: KLEUR, color: KLEUR, "stroke-width": 2.8, fill: "none", "stroke-linecap": "round" }, g);
+        var sg = el("g", { transform: "translate(" + v.x + " " + v.y + ") rotate(" + (v.r || 0) + ")" + (v.g ? " scale(" + v.g + ")" : ""), stroke: kleur, color: kleur, "stroke-width": 2.6, fill: "none", "stroke-linecap": "butt" }, g);
         el("rect", { x: -30, y: -30, width: 60, height: 60, fill: "transparent", stroke: "none", class: "dg-raak" }, sg);
         symboolInhoud(sg, s, v.r);
       }
