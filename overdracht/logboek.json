@@ -2530,5 +2530,25 @@
     "bewijsbestanden": [
       "wiskunde/rekenlab/uitleg/getallen.mjs"
     ]
+  },
+  {
+    "id": "rekenlab-uitleg-meten-verbanden",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij meten, tabellen, grafieken en kans",
+    "omschrijving": "In Rekenen hebben nu ook de vaardigheden over maten, omtrek, oppervlakte en inhoud een eigen uitleg met een voorbeeld. Dat geldt ook voor klokkijken, tabellen, grafieken, gemiddelde en kans.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      957
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/meten.mjs",
+      "wiskunde/rekenlab/uitleg/verbanden.mjs"
+    ]
   }
 ]
