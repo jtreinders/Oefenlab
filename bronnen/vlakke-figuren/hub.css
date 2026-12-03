@@ -1,0 +1,21 @@
+/* Overzichtspagina in labopmaak. Alleen aanvullingen op gedeeld/lab.css; variabelen die fig.css en tools.js nodig hebben. */
+:root{--pen:var(--vak);--pen-soft:var(--vak-soft);--on-pen:#fff;--panel:#fff;
+  --ui:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math",Cambria,"STIX Two Text","Times New Roman",Times,serif}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .4em}
+.lvtxt .kies{justify-self:start;text-align:left;padding:0;min-height:44px;color:var(--ink);text-decoration:none}
+.lvtxt .kies strong{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lvtxt .kies[aria-pressed="true"] strong{text-decoration-color:var(--vak);text-decoration-thickness:3px}
+.lvact .btn{text-decoration:none}
+#detail h2{margin:0}
+#detail p{margin:0}
+.werkvormen{display:flex;flex-wrap:wrap;gap:8px}
+.werkvormen .btn{text-decoration:none;display:inline-flex;align-items:center}
+.uitdeel{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.uitdeel h3{display:flex;align-items:center;gap:.5em}
+.uitdeel p{margin:.3em 0}
+.intro{margin:0 0 12px;color:var(--muted);max-width:68ch}.intro:empty{display:none}
+.dpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.dpick button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.dpick button[aria-pressed="true"]{border-color:var(--vak);background:var(--vak);color:#fff}
+#vrij .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}

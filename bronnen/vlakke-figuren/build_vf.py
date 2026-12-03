@@ -89,8 +89,8 @@ HEAD='''<!DOCTYPE html>
 '''
 def page(p):
     return HEAD.format(title='Vlakke figuren · '+p['t'],css=css)+f'''<main class="wrap">
-  <nav class="top" aria-label="Navigatie"><a href="index.html">Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
-  <header><h1>{p['t']}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p></header>
+  <nav class="top" aria-label="Navigatie"><a href="index.html#oefen">← Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
+  <header><h1>{p['t']}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p><p><a class="navbtn" href="../../leren/index.html?lab=vlakke-figuren">Zo leer je dit</a></p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">
     <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
@@ -118,8 +118,11 @@ var SITE={NAV}, THIS='{p['id']}';
 </html>
 '''
 for p in SITE: BOUW['wiskunde/vlakke-figuren/'+p['f']]=page(p).encode('utf-8')
-meta=[dict(f=p['f'],t=p['t'],k=p['k'],id=p['id'],lv=p['lv'],extra=False,parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
-idx=rd('index_vf.tpl').replace('/*CSS*/',css).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
+meta=[dict(f=p['f'],t=p['t'],k=p['k'],lead=p['lead'],id=p['id'],lv=p['lv'],extra=False,parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
+# Overzichtspagina: labopmaak (gedeeld/lab.css) plus wat Vrij proberen (Speelveld) nodig heeft.
+hubcss=rd('hub.css')+rd('fig.css')
+hublib=rd('lib.js')+rd('fig.js')+rd('tools.js')
+idx=rd('index_vf.tpl').replace('/*CSS*/',hubcss).replace('/*LIB*/',hublib).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
 BOUW['wiskunde/vlakke-figuren/index.html']=idx.encode('utf-8')
 BOUW['wiskunde/koershoekmeter-instrument.js']=open(SRC+'koershoekmeter-instrument.js','rb').read()
 # Niet gegenereerd en dus niet gecontroleerd: wiskunde/vlakke-figuren/info.html (handmatig beheerd).
