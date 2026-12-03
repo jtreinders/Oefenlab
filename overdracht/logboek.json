@@ -2648,5 +2648,25 @@
     "bewijsbestanden": [
       "wiskunde/kwadratische-vergelijkingen/index.html"
     ]
+  },
+  {
+    "id": "zelf-uitleggen-pilot",
+    "publicatiedatum": null,
+    "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
+    "omschrijving": "Bij Reactievergelijkingen kun je nu ook kiezen voor Zelf uitleggen. Je legt in je eigen woorden uit waarom iets zo is. Daarna vergelijk je met de kernpunten en een voorbeeldantwoord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      973
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/leren.js",
+      "leren/labs.js"
+    ]
   }
 ]
