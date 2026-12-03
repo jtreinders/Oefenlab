@@ -25,17 +25,34 @@
   var GAT = /\[([^\[\]\n]+?\s\/\s[^\[\]\n]+?)\]/g;
   function norm(s) { return String(s || "").toLowerCase().replace(/[*•|.;:!?]/g, " ").replace(/\s+/g, " ").trim(); }
 
+  /* Meerkeuze met de antwoorden in een plaatje: standaard A–D. Afwijkend aantal, met de hand nagelopen
+     in de plaatjes (fase 3, 03-12-2026). */
+  var AANTAL_LETTERS = {
+    "NA1-KB-2021-1-16": 3, "NA1-KB-2021-1-24": 3, "NA1-KB-2019-1-04": 3, "NA1-KB-2019-1-32": 3, "NA1-KB-2018-1-26": 6,
+    "NA1-KB-2017-2-17": 3, "NA1-KB-2016-2-36": 3, "NA1-KB-2015-2-12": 3, "NA1-KB-2014-2-18": 3, "NA1-KB-2013-1-11": 3
+  };
   function soortVan(q) {
     if (q._soort) return q._soort;
     var regels = String(q.tekst || "").split("\n"), opties = [], stam = [];
     regels.forEach(function (r) {
-      var m = r.trim().match(MK_REGEL);
+      var m = r.indexOf("|") < 0 && r.trim().match(MK_REGEL);   // tabelregels (**A** | **B**) zijn geen opties
       if (m) opties.push({ l: m[1], t: m[2] }); else stam.push(r);
     });
     var cvLetter = (String(q.cv || "").trim().match(/^\**\s*([A-H])\b/) || [])[1];
     var letters = opties.map(function (o) { return o.l; }).join("");
     if (opties.length >= 2 && "ABCDEFGH".indexOf(letters) === 0 && cvLetter && letters.indexOf(cvLetter) >= 0) {
       return (q._soort = { type: "mk", stam: stam.join("\n"), opties: opties, goed: cvLetter });
+    }
+    /* een uitwerkbijlage om in te schrijven of te tekenen (niet als die alleen "gegeven uit vraag N" is) */
+    var bijl = bijlagen(q), eigen = bijl.filter(function (n) { var m = n.match(/_v0*(\d+)[a-z]?u\.\w+$/); return m && +m[1] === parseInt(q.nr, 10); });
+    if (eigen.length) bijl = eigen;   // een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie
+    var eigenBijlage = eigen.length > 0 || (bijl.length > 0 && !/\*Gegeven uit vraag/i.test(q.tekst));
+    if (q.vorm === "meerkeuze" && eigenBijlage) return (q._soort = { type: "invul", bijlagen: bijl, schakel: /schakel/i.test(q.tekst), start: "tekst" });
+    /* meerkeuze waarbij de antwoorden in plaatjes of een tabel staan: alleen letters kiezen */
+    if (q.vorm === "meerkeuze" && cvLetter) {
+      var n = Math.max(AANTAL_LETTERS[q.id] || 4, "ABCDEFGH".indexOf(cvLetter) + 1);
+      return (q._soort = { type: "mk", stam: q.tekst, alleenLetters: true, goed: cvLetter,
+        opties: "ABCDEFGH".slice(0, n).split("").map(function (l) { return { l: l, t: "" }; }) });
     }
     var gaten = [], m;
     GAT.lastIndex = 0;
@@ -44,10 +61,11 @@
       var goed = goedeKeuzes(gaten, q.cv);
       return (q._soort = { type: "kl", gaten: gaten, goed: goed });
     }
-    if (q.vorm === "berekenen") return (q._soort = { type: "reken" });
-    if (q.vorm === "tekenen" || (q.vorm === "invullen" && /\{img:/.test(q.tekst))) {
-      return (q._soort = { type: q.vorm === "tekenen" ? "teken" : "invul", bijlagen: bijlagen(q), schakel: /schakel/i.test(q.tekst) });
+    if (q.vorm === "tekenen" || (q.vorm === "invullen" && /\{img:/.test(q.tekst)) || eigenBijlage) {
+      return (q._soort = { type: q.vorm === "tekenen" ? "teken" : "invul", bijlagen: bijl, schakel: /schakel/i.test(q.tekst), reken: q.vorm === "berekenen",
+        start: /schakel/i.test(q.tekst) ? "symbool" : q.vorm !== "tekenen" ? "tekst" : /meetpunt|grafiek|diagram/i.test(q.tekst) ? "punt" : /kracht|vector|pijl/i.test(q.tekst) ? "pijl" : "lijn" });
     }
+    if (q.vorm === "berekenen") return (q._soort = { type: "reken" });
     return (q._soort = { type: "open" });
   }
   /* Goede keuze per gat uit het correctievoorschrift. Eerst per opsommingsregel (één regel per gat),
@@ -303,9 +321,9 @@
     var a = S.st.antw[q.id], h = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + "</p>";
     if (s.type === "mk") {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, s.stam, f) + "</div>" +
-        '<div class="dg-mk" role="radiogroup" aria-label="Antwoordmogelijkheden">' + s.opties.map(function (o) {
+        '<div class="dg-mk' + (s.alleenLetters ? " dg-mk-letters" : "") + '" role="radiogroup" aria-label="Antwoordmogelijkheden">' + s.opties.map(function (o) {
           return '<label class="dg-optie"><input type="radio" name="mk" value="' + o.l + '"' + (a === o.l ? " checked" : "") + (dicht ? " disabled" : "") +
-            "><b>" + o.l + '</b><span>' + K.runsHtml(q.ex, K.parseInline(o.t, f)) + "</span></label>";
+            "><b>" + o.l + '</b><span>' + (o.t ? K.runsHtml(q.ex, K.parseInline(o.t, f)) : '<span class="ol-sr">antwoord ' + o.l + "</span>") + "</span></label>";
         }).join("") + "</div>";
     } else if (s.type === "kl") {
       h += '<div class="et-tekst">' + kleurGaten(q, s, a, dicht) + "</div>";
@@ -315,8 +333,8 @@
       var html = K.blocksHtml(q.ex, tekst, f).replace(/\u0002(\d+)\u0002/g, function (_, k) { return '<span class="dg-bijlage" data-k="' + k + '"></span>'; });
       if (!plekken.length) { plekken = [null]; html += '<span class="dg-bijlage" data-k="0"></span>'; }
       h += '<div class="et-tekst">' + html + "</div>";
-      h += '<p class="dg-label" id="lbl-veld">Toelichting <span class="ol-muted et-klein">(alleen als de vraag erom vraagt)</span></p>' +
-        '<textarea class="dg-veld dg-veld-kort" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(ta.t) + "</textarea>";
+      h += (s.reken ? '<p class="dg-label" id="lbl-veld">Jouw berekening</p>' : '<p class="dg-label" id="lbl-veld">Toelichting <span class="ol-muted et-klein">(alleen als de vraag erom vraagt)</span></p>') +
+        '<textarea class="dg-veld' + (s.reken ? "" : " dg-veld-kort") + '" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(ta.t) + "</textarea>";
       S.plekken = plekken;
     } else {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.tekst, f) + "</div>";
@@ -338,7 +356,7 @@
     var plekken = S.plekken || [], ta = tekenAntw(S.st.antw[q.id]);
     $("dg-vraaginhoud").querySelectorAll(".dg-bijlage").forEach(function (span) {
       var naam = plekken[+span.getAttribute("data-k")], sleutel = naam || "_leeg";
-      var opties = { vormen: ta.b[sleutel] || [], schakel: s.schakel, alleenLezen: dicht,
+      var opties = { vormen: ta.b[sleutel] || [], schakel: s.schakel, start: s.start, alleenLezen: dicht,
         wijzig: function (v) {
           var nu = tekenAntw(S.st.antw[q.id]); nu.b[sleutel] = v; S.st.antw[q.id] = nu; bewaar(); werkNummersBij();
         } };

@@ -280,7 +280,7 @@
       else { wisKnop.setAttribute("data-zeker", "1"); wisKnop.textContent = "Zeker? Klik nog eens"; setTimeout(function () { wisKnop.removeAttribute("data-zeker"); wisKnop.textContent = "Wis alles"; }, 3000); }
     };
     kiesSymbool("batterij");
-    kies(o.schakel ? "symbool" : "pijl");
+    kies(o.start || (o.schakel ? "symbool" : "pijl"));
 
     /* ---------- tekst invoeren ---------- */
     var invoer = null;
