@@ -16,7 +16,7 @@ VERWIJZINGEN = [
     ('word.js', ['lib/docx.iife.js', 'lib/katex/katex.min.js']),
     ('index.html', ['examentrainer.css', 'lib/katex/katex.min.css', 'kern.js', 'word.js', 'trainer.js']),
     ('digitaal.js', ['lib/katex/katex.min.js']),
-    ('digitaal.html', ['examentrainer.css', 'digitaal.css', 'lib/katex/katex.min.css', 'kern.js', 'digitaal.js']),
+    ('digitaal.html', ['examentrainer.css', 'digitaal.css', 'lib/katex/katex.min.css', 'kern.js', 'digitaal-teken.js', 'digitaal.js']),
 ]
 
 

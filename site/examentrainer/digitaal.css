@@ -184,3 +184,36 @@ body.dg-bezig{overflow:hidden}
   .dg-num{width:44px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ---------- tekenen op de uitwerkbijlage (fase 2) ---------- */
+.dg-bijlagehouder{margin:8px 0}
+.dg-teken{display:grid;gap:6px}
+.dg-tekenbalk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px;border:2px solid #333;border-bottom:0;background:#ececec;max-width:100%}
+.dg-tk{width:44px;height:44px;display:grid;place-items:center;border:1px solid #888;border-radius:4px;background:linear-gradient(#fafafa,#d8d8d8);cursor:pointer;color:var(--ol-ink);padding:0}
+.dg-tk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dg-tk[aria-pressed="true"]{background:var(--dg-paars);color:#fff;border-color:var(--dg-paars)}
+.dg-tk:focus-visible,.dg-klein:focus-visible{outline:3px solid var(--dg-paars-2);outline-offset:1px}
+.dg-tksym select{min-height:44px;font:inherit;font-size:.95rem;border:1px solid #888;border-radius:4px;background:#fff;color:var(--ol-ink);max-width:14em}
+.dg-tkscheid{flex:1 1 0}
+.dg-teken .dg-klein{min-height:44px}
+.dg-tekenvlak{overflow:auto;border:2px solid #333;background:#fff;max-width:100%}
+.dg-teken.is-lezen .dg-tekenvlak{border-width:1px}
+.dg-doek{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.dg-teken.is-lezen .dg-doek{cursor:default;touch-action:auto}
+.dg-doek.is-gum{cursor:not-allowed}
+.dg-doek.is-tekst{cursor:text}
+.dg-doek:focus-visible{outline:3px solid var(--dg-paars-2);outline-offset:-3px}
+.dg-doek img,.dg-raster-leeg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dg-raster-leeg{background-color:#fff;background-image:linear-gradient(#e3e3e3 1px,transparent 1px),linear-gradient(90deg,#e3e3e3 1px,transparent 1px);background-size:18.9px 18.9px}
+.dg-tekensvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dg-teken.is-lezen .dg-tekensvg{pointer-events:none}
+.dg-voorbeeld{opacity:.6;pointer-events:none}
+.dg-kruis{pointer-events:none}
+.dg-tkinvoer{position:absolute;z-index:2;min-width:8em;font:inherit;font-size:1rem;padding:2px 4px;border:2px solid var(--dg-paars);border-radius:2px;background:#fff}
+.dg-tekenhint{margin:0;font-size:.9rem;color:var(--ol-soft);max-width:68ch}
+.dg-veld-kort{min-height:70px}
+.dg-rubric{border:1px solid var(--dg-paars-licht);border-radius:6px;padding:6px 12px 10px;margin:0;background:#fff;display:grid;gap:2px}
+.dg-rubric legend{font-weight:700;padding:0 4px}
+.dg-rubric .ol-check{align-items:flex-start;min-height:44px;max-width:68ch}
+.dg-rubric input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--dg-paars)}
+.dg-rubp{white-space:nowrap;color:var(--dg-paars)}

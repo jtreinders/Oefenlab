@@ -45,8 +45,9 @@
       return (q._soort = { type: "kl", gaten: gaten, goed: goed });
     }
     if (q.vorm === "berekenen") return (q._soort = { type: "reken" });
-    if (q.vorm === "tekenen") return (q._soort = { type: "teken" });
-    if (q.vorm === "invullen" && /\{img:/.test(q.tekst)) return (q._soort = { type: "invul" });
+    if (q.vorm === "tekenen" || (q.vorm === "invullen" && /\{img:/.test(q.tekst))) {
+      return (q._soort = { type: q.vorm === "tekenen" ? "teken" : "invul", bijlagen: bijlagen(q), schakel: /schakel/i.test(q.tekst) });
+    }
     return (q._soort = { type: "open" });
   }
   /* Goede keuze per gat uit het correctievoorschrift. Eerst per opsommingsregel (één regel per gat),
@@ -74,10 +75,25 @@
     uit = gaten.map(function (g) { return zoek(g, heel); });
     return uit.every(function (x) { return x >= 0; }) ? uit : null;
   }
+  /* afbeeldingen van de uitwerkbijlage: na "*Uitwerkbijlage:*", anders namen die op u eindigen (…_v03u.webp) */
+  function bijlagen(q) {
+    var t = String(q.tekst || ""), i = t.indexOf("*Uitwerkbijlage:*");
+    var na = i >= 0 ? K.imgNames(t.slice(i)) : [];
+    return na.length ? na : K.imgNames(t).filter(function (n) { return /u\.\w+$/.test(n); });
+  }
+  /* een teken-/invulantwoord: { b: {afbeelding: [vormen]}, t: "toelichting" } (oude antwoorden: tekst) */
+  function tekenAntw(a) {
+    if (a && typeof a === "object" && !Array.isArray(a)) return { b: a.b || {}, t: a.t || "" };
+    return { b: {}, t: typeof a === "string" ? a : "" };
+  }
   function beantwoord(q) {
     var a = S.st.antw[q.id];
     if (a == null) return false;
     if (Array.isArray(a)) return a.some(function (x) { return x != null && x !== ""; });
+    if (typeof a === "object") {
+      var ta = tekenAntw(a);
+      return !!ta.t.trim() || Object.keys(ta.b).some(function (k) { return ta.b[k] && ta.b[k].length; });
+    }
     return String(a).trim() !== "";
   }
   /* voorstel voor de score bij meerkeuze en keuzelijst; null = zelf nakijken */
@@ -269,7 +285,7 @@
       (e.duur ? "<li>Het examen duurt " + e.duur + " minuten." + (S.st.eind ? " De klok rechtsboven loopt." : " Je oefent zonder klok.") + "</li>" : "") +
       (e.hulpmiddelen ? "<li>Toegestane hulpmiddelen bij het echte examen: " + esc(e.hulpmiddelen) + ".</li>" : "") +
       "<li>Met de nummers onderin ga je naar een vraag. In het <b>Overzicht</b> zie je welke vragen je nog moet maken. Daar lever je ook in.</li>" +
-      "<li>Dit examen is op papier gemaakt. Moet je tekenen of invullen op een uitwerkbijlage? Dat kan hier nog niet: maak die vraag op papier.</li></ul>" +
+      "<li>Dit examen is op papier gemaakt. Moet je tekenen of invullen op een uitwerkbijlage? Dat doe je hier in het plaatje, met de tekenknoppen erboven.</li></ul>" +
       (S.st.ingeleverd ? '<p class="dg-melding">Je hebt dit examen ingeleverd. Je ziet nu bij elke vraag het correctievoorschrift.</p>' : "");
     $("dg-begin").textContent = S.st.ingeleverd ? "Naar vraag 1 (nakijken)" : "Naar vraag 1";
   }
@@ -293,12 +309,17 @@
         }).join("") + "</div>";
     } else if (s.type === "kl") {
       h += '<div class="et-tekst">' + kleurGaten(q, s, a, dicht) + "</div>";
+    } else if (s.type === "teken" || s.type === "invul") {
+      var ta = tekenAntw(a), tekst = q.tekst, plekken = s.bijlagen.slice();
+      plekken.forEach(function (n, k) { tekst = tekst.split("{img:" + n + "}").join("\u0002" + k + "\u0002"); });
+      var html = K.blocksHtml(q.ex, tekst, f).replace(/\u0002(\d+)\u0002/g, function (_, k) { return '<span class="dg-bijlage" data-k="' + k + '"></span>'; });
+      if (!plekken.length) { plekken = [null]; html += '<span class="dg-bijlage" data-k="0"></span>'; }
+      h += '<div class="et-tekst">' + html + "</div>";
+      h += '<p class="dg-label" id="lbl-veld">Toelichting <span class="ol-muted et-klein">(alleen als de vraag erom vraagt)</span></p>' +
+        '<textarea class="dg-veld dg-veld-kort" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(ta.t) + "</textarea>";
+      S.plekken = plekken;
     } else {
       h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.tekst, f) + "</div>";
-      if (s.type === "teken" || s.type === "invul") {
-        h += '<p class="dg-later"><b>Op papier.</b> ' + (s.type === "teken" ? "Tekenen" : "Invullen") +
-          " op de uitwerkbijlage kan hier nog niet. Maak deze vraag op papier, of schrijf hieronder kort je antwoord.</p>";
-      }
       if (s.type === "reken") {
         h += '<p class="dg-label" id="lbl-veld">Jouw berekening</p><div class="dg-rekenbalk" role="toolbar" aria-label="Rekenvak">' +
           '<button type="button" class="dg-klein" id="neem-over"' + (dicht ? " disabled" : "") + '>Uitkomst rekenmachine invoegen</button></div>';
@@ -306,10 +327,29 @@
       h += '<textarea class="dg-veld" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(a || "") + "</textarea>";
     }
     $("dg-vraaginhoud").innerHTML = h;
+    if (s.type === "teken" || s.type === "invul") maakTekenvlakken(q, s, dicht);
     schaalAfbeeldingen(scherm);
     koppelInvoer(q, s);
     $("dg-bronregel").textContent = K.bronregel(S.bank, q);
     tekenNakijk(q);
+  }
+  /* zet op elke plek van een uitwerkbijlage een tekenvlak (of een leeg raster als er geen bijlage is) */
+  function maakTekenvlakken(q, s, dicht) {
+    var plekken = S.plekken || [], ta = tekenAntw(S.st.antw[q.id]);
+    $("dg-vraaginhoud").querySelectorAll(".dg-bijlage").forEach(function (span) {
+      var naam = plekken[+span.getAttribute("data-k")], sleutel = naam || "_leeg";
+      var opties = { vormen: ta.b[sleutel] || [], schakel: s.schakel, alleenLezen: dicht,
+        wijzig: function (v) {
+          var nu = tekenAntw(S.st.antw[q.id]); nu.b[sleutel] = v; S.st.antw[q.id] = nu; bewaar(); werkNummersBij();
+        } };
+      var houder = document.createElement("div"); houder.className = "dg-bijlagehouder";
+      span.replaceWith(houder);
+      if (!naam) { opties.breed = 1050; opties.hoog = 620; window.DGTeken.maak(houder, opties); return; }
+      var img = new Image();
+      img.onload = function () { opties.src = img.src; opties.breed = img.naturalWidth; opties.hoog = img.naturalHeight; window.DGTeken.maak(houder, opties); };
+      img.onerror = function () { houder.innerHTML = '<p class="dg-later">De uitwerkbijlage kon niet worden geladen.</p>'; };
+      img.src = K.imgPath(q.ex, naam);
+    });
   }
   function kleurGaten(q, s, a, dicht) {
     var n = 0, html = K.blocksHtml(q.ex, q.tekst.replace(GAT, function () { return "\u0001" + (n++) + "\u0001"; }), S.bank.formules);
@@ -338,9 +378,13 @@
         };
       });
     } else {
-      var v = $("veld"), wacht = null;
-      v.oninput = function () { clearTimeout(wacht); wacht = setTimeout(function () { zet(v.value); }, 250); };
-      v.onblur = function () { clearTimeout(wacht); zet(v.value); };
+      var v = $("veld"), wacht = null, teken = s.type === "teken" || s.type === "invul";
+      var zetTekst = function () {
+        if (!teken) return zet(v.value);
+        var nu = tekenAntw(S.st.antw[q.id]); nu.t = v.value; zet(nu);
+      };
+      v.oninput = function () { clearTimeout(wacht); wacht = setTimeout(zetTekst, 250); };
+      v.onblur = function () { clearTimeout(wacht); zetTekst(); };
       if ($("neem-over")) $("neem-over").onclick = function () { voegIn(v, RK.uitkomst || ""); };
     }
   }
@@ -427,19 +471,49 @@
     } catch (e) {}
   }
 
-  /* ---------- nakijken per vraag ---------- */
+  /* ---------- nakijken per vraag ----------
+     Rubric: de regels "• … | punten" uit het correctievoorschrift worden vinkjes. Beginnen alle regels met
+     "indien", dan is het één keuze (bijv. indien drie juist | 2, indien twee juist | 1). */
+  function rubric(q) {
+    var regels = [], rest = [];
+    String(q.cv || "").split("\n").forEach(function (r) {
+      var m = r.match(/^\s*[•\-–]\s*(.+?)\s*\|\s*(\d+)\s*$/);
+      if (m) regels.push({ tekst: m[1], p: +m[2] }); else rest.push(r);
+    });
+    if (!regels.length) return null;
+    return { regels: regels, rest: rest.join("\n"), enkel: regels.every(function (r) { return /^indien\b/i.test(r.tekst); }) };
+  }
   function tekenNakijk(q) {
     var vak = $("dg-nakijk");
     if (!S.st.ingeleverd) { vak.hidden = true; vak.innerHTML = ""; return; }
     var s = soortVan(q), auto = autoScore(q), h = "<h3>Correctievoorschrift</h3>";
     if (s.type === "mk") h += '<p class="dg-auto">' + (S.st.antw[q.id] === s.goed ? "✓ Goed: " : "✗ Het goede antwoord is ") + s.goed +
       (S.st.antw[q.id] && S.st.antw[q.id] !== s.goed ? ". Jij koos " + esc(S.st.antw[q.id]) + "." : S.st.antw[q.id] ? "." : ". Je hebt niets gekozen.") + "</p>";
-    h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.cv, S.bank.formules) + "</div>";
-    h += '<p class="dg-label" id="lbl-score">' + (auto != null ? "Punten (automatisch nagekeken; pas aan als het niet klopt)" : "Hoeveel punten geef je jezelf?") + "</p>" +
+    var rb = auto == null ? rubric(q) : null;
+    h += '<div class="et-tekst">' + K.blocksHtml(q.ex, rb ? rb.rest : q.cv, S.bank.formules) + "</div>";
+    if (rb) {
+      var gekozen = S.st.rub && S.st.rub[q.id] || [];
+      h += '<fieldset class="dg-rubric"><legend>' + (rb.enkel ? "Kies wat bij jouw antwoord past" : "Vink aan wat goed is in jouw antwoord") + "</legend>" +
+        rb.regels.map(function (r, i) {
+          return '<label class="ol-check"><input type="' + (rb.enkel ? "radio" : "checkbox") + '" name="rub" value="' + i + '"' + (gekozen.indexOf(i) >= 0 ? " checked" : "") + "> <span>" +
+            K.runsHtml(q.ex, K.parseInline(r.tekst, S.bank.formules)) + ' <b class="dg-rubp">' + r.p + "p</b></span></label>";
+        }).join("") + "</fieldset>";
+    }
+    h += '<p class="dg-label" id="lbl-score">' + (auto != null ? "Punten (automatisch nagekeken; pas aan als het niet klopt)" : rb ? "Punten (telt op uit de vinkjes; pas aan als het nodig is)" : "Hoeveel punten geef je jezelf?") + "</p>" +
       '<div class="ol-seg" id="score" role="group" aria-labelledby="lbl-score"></div>';
     vak.innerHTML = h; vak.hidden = false;
+    var seg = $("score");
     schaalAfbeeldingen(vak);
-    var seg = $("score"), items = [];
+    if (rb) vak.querySelectorAll('input[name="rub"]').forEach(function (inp) {
+      inp.onchange = function () {
+        var aan = Array.prototype.filter.call(vak.querySelectorAll('input[name="rub"]'), function (x) { return x.checked; }).map(function (x) { return +x.value; });
+        S.st.rub = S.st.rub || {}; S.st.rub[q.id] = aan;
+        var p = Math.min(q.p, aan.reduce(function (t, i) { return t + rb.regels[i].p; }, 0));
+        S.st.score[q.id] = p; bewaar(); naarTrainer(q, p);
+        seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.getAttribute("data-p") === p)); });
+      };
+    });
+    var items = [];
     for (var p = 0; p <= q.p; p++) items.push(p);
     seg.innerHTML = items.map(function (p) { return '<button type="button" data-p="' + p + '" aria-pressed="' + (S.st.score[q.id] === p) + '">' + p + "</button>"; }).join("");
     seg.querySelectorAll("button").forEach(function (b) {
@@ -456,6 +530,7 @@
     S.zoom = ZOOMS[(ZOOMS.indexOf(S.zoom) + 1) % ZOOMS.length];
     $("dg-inhoud").style.zoom = S.zoom === 1 ? "" : String(S.zoom);
     $("t-loep").setAttribute("aria-pressed", String(S.zoom !== 1));
+    if (!$("meetlat").hidden) zetLat();
     $("t-loep").title = "Vergroten (nu " + Math.round(S.zoom * 100) + "%)";
     $("t-loep").setAttribute("aria-label", "Vergroten, nu " + Math.round(S.zoom * 100) + " procent");
   };
@@ -693,8 +768,9 @@
     reken: "<b>Rekenvraag.</b> Schrijf je berekening op: de formule, de ingevulde getallen en de uitkomst met de eenheid. " +
       "Met <i>Uitkomst rekenmachine invoegen</i> zet je de laatste uitkomst van de rekenmachine in je antwoord.",
     open: "<b>Open vraag.</b> Typ je antwoord in het vak. Schrijf in hele zinnen als dat gevraagd wordt.",
-    teken: "<b>Tekenvraag.</b> Tekenen op de uitwerkbijlage kan hier nog niet. Maak deze vraag op papier of beschrijf je tekening.",
-    invul: "<b>Invullen op de uitwerkbijlage.</b> Dat kan hier nog niet in het plaatje. Schrijf je antwoorden in het vak, in de goede volgorde."
+    teken: "<b>Tekenvraag.</b> Teken in de uitwerkbijlage. Kies boven het plaatje: punt, rechte lijn, pijl, vrije lijn, tekst" +
+      " of een symbool (bij schakelingen). Met de gum haal je iets weg. Meet lengtes met de meetlat. Met het toetsenbord: pijltjes verplaatsen het kruis, Enter tekent.",
+    invul: "<b>Invullen op de uitwerkbijlage.</b> Kies <i>Tekst of kruisje</i>, klik op de plek in het plaatje, typ je antwoord en druk op Enter."
   };
   function tekenHelp() {
     var q = S.pagina === "vraag" ? S.vragen[S.i] : null;
@@ -702,7 +778,7 @@
       '<ul class="dg-uitleglijst"><li>Met <b>Vorige</b>, <b>Volgende</b> en de nummers onderin ga je naar een andere vraag.</li>' +
       "<li><b>Overzicht</b> laat zien welke vragen je hebt beantwoord of gemarkeerd. Daar lever je ook in.</li>" +
       "<li>De <b>meetlat</b> verschuif je door hem te slepen. Met de rode stip draai je hem. Met het toetsenbord: pijltjes om te schuiven, R om te draaien.</li>" +
-      "<li>De meetlat meet op examengrootte. Op een klein scherm of als je vergroot, worden plaatjes kleiner of groter; meten klopt dan niet.</li>" +
+      "<li>De meetlat meet op examengrootte en wordt mee groter als je vergroot. Uitwerkbijlagen staan altijd op examengrootte; op een smal scherm schuif je ze opzij.</li>" +
       "<li>Vensters verschuif je aan de titelbalk. Sluiten kan met × of met Esc.</li></ul>";
   }
 
@@ -719,7 +795,7 @@
   })();
   function zetLat() {
     var el = $("meetlat");
-    el.style.transform = "translate(" + ML.x + "px," + ML.y + "px) rotate(" + ML.hoek + "deg)";
+    el.style.transform = "translate(" + ML.x + "px," + ML.y + "px) rotate(" + ML.hoek + "deg)" + (S.zoom !== 1 ? " scale(" + S.zoom + ")" : "");
     el.setAttribute("aria-valuenow", String(Math.round(ML.hoek)));
     el.setAttribute("aria-valuetext", Math.round(((ML.hoek % 360) + 360) % 360) + " graden");
   }
@@ -734,7 +810,7 @@
       var draai = e.target.classList.contains("dg-draai");
       el.setPointerCapture(e.pointerId); e.preventDefault();
       var sx = e.clientX, sy = e.clientY, x0 = ML.x, y0 = ML.y;
-      var draaiL = e.target.id === "draai-l", L = ML.cm * PX_PER_CM, rad = ML.hoek * Math.PI / 180;
+      var draaiL = e.target.id === "draai-l", L = ML.cm * PX_PER_CM * S.zoom, rad = ML.hoek * Math.PI / 180;
       // draaipunt: het nulpunt (rechter stip) of het 10-cm-punt (linker stip)
       var nx = ML.x + 24, ny = ML.y + 6, ex = nx + L * Math.cos(rad), ey = ny + L * Math.sin(rad);
       function zet(ev) {

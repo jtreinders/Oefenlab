@@ -30,7 +30,14 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
 
 - De vraagsoort wordt afgeleid uit de tekst (`soortVan` in `digitaal.js`): meerkeuze (`**A**`-regels + letter in het cv),
   keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken), rekenvak (vorm berekenen),
-  tekenen/invullen op de uitwerkbijlage (nog op papier) en een tekstvak.
+  tekenen/invullen op de uitwerkbijlage en een tekstvak.
+- Tekenen en invullen (`digitaal-teken.js`, fase 2): op de afbeelding van de uitwerkbijlage (tekst na `*Uitwerkbijlage:*`,
+  anders afbeeldingen die op `u.webp` eindigen) met punt, lijn, pijl, vrije lijn, tekst, symbolen (alleen als de vraag
+  over een schakeling gaat) en gum; met het toetsenbord via een kruis en Enter. Zonder uitwerkbijlage: leeg raster (5 mm).
+  Vormen worden bewaard in pixels van de originele afbeelding: `{ b: {afbeelding: [vormen]}, t: toelichting }`.
+- Schaal: de afbeeldingen zijn 150 dpi (gecontroleerd met de pijl van 3,0 cm in het cv van KB 2023 vraag 3);
+  0,64 × = examengrootte. Uitwerkbijlagen worden nooit kleiner getoond (smal scherm: opzij schuiven).
+- Rubric bij nakijken: regels `• … | punten` uit het cv worden vinkjes; allemaal "indien …" = één keuze.
 - Antwoorden in localStorage (`examendigitaal_<vak>_<examen>`); na inleveren gaan de punten ook naar Mijn voortgang van de trainer.
 - De formulekaart staat in `digitaal.js` (`FORMULEKAART`, nu alleen `nask1-kb`).
 - De meetlat meet op examengrootte: 1 cm = 96/2,54 px, net als de plaatjes (150 dpi × 0,64).
