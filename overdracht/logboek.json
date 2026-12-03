@@ -2761,5 +2761,26 @@
       "toetslab/banken/materiaaleigenschappen.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "geluidlab-vernieuwd",
+    "publicatiedatum": null,
+    "titel": "Geluid: vernieuwd lab met oor, echo en decibel",
+    "omschrijving": "Het lab Geluid is opnieuw opgebouwd en alle knoppen werken weer. Oefen in zeven stappen met trillingen, je oor, toonhoogte, echo, decibel en gehoorschade. Probeer tien proeven uit, zoals een snaar, een echolood en het gehoorbereik van dieren.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/geluidlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      989
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/geluidlab.html",
+      "img/geluidlab.jpg",
+      "onderdelen.js"
+    ]
   }
 ]
