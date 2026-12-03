@@ -8,7 +8,8 @@ Getest:
 2. examen KB 2023 openen, meerkeuze en keuzelijst beantwoorden, markeren, antwoord typen met het letterplankje,
    rekenmachine (eigen parser) en uitkomst invoegen, formulekaart, meetlat, vergroten;
 3. antwoorden blijven bewaard na herladen;
-4. inleveren: meerkeuze en keuzelijst automatisch nagekeken, zelf punten geven, score in het overzicht,
+   tekenen op de uitwerkbijlage (pijl, punt, gum, symbolen, tekst; toetsenbord) op examengrootte;
+4. inleveren: meerkeuze en keuzelijst automatisch nagekeken, rubric-vinkjes, zelf punten geven, score in het overzicht,
    punten ook in Mijn voortgang van de Examentrainer;
 5. op 1280 en 390 px: geen JavaScript-fouten, niets van een ander domein, geen horizontaal scrollen;
 6. werkt als localStorage geblokkeerd is.
@@ -137,6 +138,53 @@ async def hoofd(b, basis):
     await pg.click('#t-loep'); await pg.click('#t-loep')
     await pg.click('#t-help'); check('Maak de zin compleet' not in await pg.inner_text('#help-inhoud') and 'Rekenvraag' in await pg.inner_text('#help-inhoud'), 'uitleg past bij de vraagsoort')
     await pg.click('#p-help .dg-sluit')
+    print('2b. tekenen en invullen op de uitwerkbijlage')
+    await naar_vraag(pg, '3')
+    await pg.wait_for_selector('.dg-doek img')
+    await pg.wait_for_function('document.querySelector(".dg-doek img").complete')
+    breedte = await pg.evaluate('document.querySelector(".dg-doek").getBoundingClientRect().width')
+    check(abs(breedte - 1051 * 0.64) < 2, f'uitwerkbijlage op examengrootte ({breedte:.0f} px)')
+    check(await pg.get_attribute('.dg-tk[data-tool="pijl"]', 'aria-pressed') == 'true', 'tekenvraag start met de pijl')
+    doos = await pg.eval_on_selector('.dg-doek', 'd=>{const r=d.getBoundingClientRect();return [r.left,r.top]}')
+    x0, y0 = doos[0] + 300, doos[1] + 100
+    await pg.mouse.move(x0, y0); await pg.mouse.down(); await pg.mouse.move(x0, y0 + 60, steps=5); await pg.mouse.move(x0, y0 + 3 * 96 / 2.54, steps=5); await pg.mouse.up()
+    vorm = await pg.evaluate(f'(()=>{{const a=DGTest.staat().st.antw["{EX}-03"];return a&&a.b&&Object.values(a.b)[0]}})()')
+    check(bool(vorm) and vorm[0]['t'] == 'a' and abs((vorm[0]['y2'] - vorm[0]['y1']) - 3 * 150 / 2.54) < 3, 'pijl van 3,0 cm getekend en bewaard')
+    await pg.click('.dg-tk[data-tool="gum"]')
+    await pg.mouse.click(x0, y0 + 50)
+    check(await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-03"].b)[0].length') == 0, 'gum haalt de pijl weg')
+    await pg.click('[data-actie="terug"]')
+    await pg.click('.dg-tk[data-tool="punt"]')
+    await pg.focus('.dg-doek'); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('Enter')
+    check(await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-03"].b)[0].length') == 1, 'toetsenbord: Enter zet een punt')
+    await pg.click('.dg-tk[data-tool="pijl"]')
+    await pg.mouse.move(x0, y0); await pg.mouse.down(); await pg.mouse.move(x0, y0 + 3 * 96 / 2.54, steps=8); await pg.mouse.up()
+    await foto(pg, '1280-tekenen')
+    # schakelschema met symbolen
+    await naar_vraag(pg, '15')
+    await pg.wait_for_selector('.dg-doek img')
+    check(await pg.get_attribute('.dg-tk[data-tool="symbool"]', 'aria-pressed') == 'true', 'schakelvraag: symbolen beschikbaar')
+    await pg.select_option('.dg-tksym select', 'weerstand')
+    d = await pg.eval_on_selector('.dg-doek', 'd=>{const r=d.getBoundingClientRect();return [r.left,r.top]}')
+    await pg.mouse.click(d[0] + 200, d[1] + 120); await pg.click('.dg-tkdraai'); await pg.mouse.click(d[0] + 300, d[1] + 120)
+    v15 = await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-15"].b)[0]')
+    check(len(v15) == 2 and v15[0]['naam'] == 'weerstand' and v15[1]['r'] == 90, 'twee weerstanden geplaatst, de tweede gedraaid')
+    await foto(pg, '1280-schakelschema')
+    # invullen met tekst
+    await naar_vraag(pg, '16')
+    await pg.wait_for_selector('.dg-doek img')
+    await pg.click('.dg-tk[data-tool="tekst"]')
+    d = await pg.eval_on_selector('.dg-doek', 'd=>{const r=d.getBoundingClientRect();return [r.left,r.top]}')
+    await pg.mouse.click(d[0] + 120, d[1] + 60)
+    await pg.keyboard.type('chemische energie'); await pg.keyboard.press('Enter')
+    v16 = await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-16"].b)[0]')
+    check(len(v16) == 1 and v16[0]['tekst'] == 'chemische energie', 'tekst in de uitwerkbijlage gezet')
+    check(await pg.evaluate('document.querySelector("#dg-numlijst [data-i=\'15\']").classList.contains("is-antw")'), 'invulvraag staat op beantwoord')
+    await foto(pg, '1280-invullen')
+    # meetlat groeit mee met vergroten
+    await pg.click('#t-meetlat'); await pg.click('#t-loep')
+    check('scale(1.25)' in await pg.evaluate('document.getElementById("meetlat").style.transform'), 'meetlat wordt mee groter bij vergroten')
+    await pg.click('#t-loep'); await pg.click('#t-loep'); await pg.click('#t-meetlat')
     check(not pg._fouten, f'geen JavaScript-fouten ({pg._fouten[:2]})')
     check(not pg._extern, f'niets van een ander domein ({pg._extern[:2]})')
 
@@ -147,6 +195,8 @@ async def hoofd(b, basis):
     check(waarden == ['1', '0', '2'], 'keuzelijsten bewaard')
     await naar_vraag(pg, '9')
     check(await pg.is_checked('input[value="C"]'), 'meerkeuze bewaard')
+    await naar_vraag(pg, '3'); await pg.wait_for_selector('.dg-doek img')
+    check(await pg.evaluate('document.querySelectorAll(".dg-tekensvg g[data-i]").length') == 2, 'tekening bewaard (punt en pijl)')
 
     print('4. inleveren en nakijken')
     await pg.click('#n-overzicht')
@@ -161,12 +211,19 @@ async def hoofd(b, basis):
     await pg.click(f'#dg-numlijst [data-i="{reken}"]')
     await pg.click('#score button[data-p="1"]')
     await foto(pg, '1280-nakijken')
+    await naar_vraag(pg, '3'); await pg.wait_for_selector('.dg-teken')
+    check(await pg.evaluate('!!document.querySelector(".dg-teken.is-lezen") && !document.querySelector(".dg-tekenbalk")'), 'na inleveren: tekening alleen bekijken')
+    rub = await pg.query_selector_all('.dg-rubric input[type="checkbox"]')
+    check(len(rub) == 2, 'rubric: twee scoreregels als vinkjes')
+    await rub[0].check()
+    check(await pg.get_attribute('#score button[data-p="1"]', 'aria-pressed') == 'true', 'rubric: één vinkje = 1 punt')
+    await foto(pg, '1280-rubric')
     await pg.click('#n-overzicht')
-    check('Score: 4 van' in await pg.inner_text('#dg-inlever'), 'zelf gegeven punt telt mee')
+    check('Score: 5 van' in await pg.inner_text('#dg-inlever'), 'zelf gegeven punten tellen mee')
     vg = await pg.evaluate('JSON.parse(localStorage.getItem("examentrainer_voortgang_nask1-kb")||"{}")')
     check(vg.get(f'{EX}-09', [None])[0] == 1, 'punten staan ook in Mijn voortgang van de Examentrainer')
     await pg.click('#stop'); await pg.wait_for_selector('#kies:not([hidden])')
-    check('nagekeken: 4 van' in await pg.inner_text(f'#ex-lijst button[data-ex="{EX}"]'), 'startscherm toont de score')
+    check('nagekeken: 5 van' in await pg.inner_text(f'#ex-lijst button[data-ex="{EX}"]'), 'startscherm toont de score')
     await pg.close()
 
     print('5. telefoon (390 px)')
@@ -180,6 +237,8 @@ async def hoofd(b, basis):
     await naar_vraag(pg, '24'); await geen_hscroll(pg, 'keuzelijst')
     await foto(pg, '390-keuzelijst')
     await pg.click('#t-reken'); await foto(pg, '390-rekenmachine'); await pg.click('#p-reken .dg-sluit')
+    await naar_vraag(pg, '3'); await pg.wait_for_selector('.dg-doek img'); await geen_hscroll(pg, 'tekenvraag')
+    await foto(pg, '390-tekenen')
     await pg.click('#n-overzicht'); await geen_hscroll(pg, 'overzicht'); await foto(pg, '390-overzicht')
     knoppen = await pg.evaluate('[...document.querySelectorAll(".dg-tool,.dg-navknop,.dg-num")].filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect().height).filter(h=>h<44).length')
     check(knoppen == 0, 'knoppen in de balken minstens 44 px hoog')
