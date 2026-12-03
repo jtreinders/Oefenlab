@@ -2392,6 +2392,26 @@
     ]
   },
   {
+    "id": "metalen-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Metalen: reacties met deeltjes",
+    "omschrijving": "Bij Metalen kun je nu elke reactie als deeltjes bekijken: de atomen laten los en vormen nieuwe stoffen. Ook nieuw: twee grote illustraties van de hoogoven.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      958
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/index.html",
+      "gedeeld/reactie-animatie.js"
+    ]
+  },
+  {
     "id": "bindingen-nieuw-lab",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Bindingen en roosters",

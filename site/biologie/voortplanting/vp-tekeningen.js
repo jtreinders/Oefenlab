@@ -981,6 +981,53 @@ F.hormonen = function (opt) {
   s += '</svg>';
   return {svg: s};
 };
+/* ======================================================================
+   14. Relaties, seksualiteit, wensen en grenzen (schema's zonder lichaam)
+   ====================================================================== */
+F.relaties = function (opt) {
+  opt = opt || {};
+  var th = opt.thema || 'relatie';
+  function vak(x, y, w, h, t1, t2, kl) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (kl || '#fff') + '" stroke="var(--ol-line)" stroke-width="2"/>' + T(x + w / 2, y + h / 2 - (t2 ? 4 : -5), t1, 'middle', 'vet') + (t2 ? T(x + w / 2, y + h / 2 + 18, t2, 'middle', 'k zacht') : ''); }
+  var s;
+  if (th === 'relatie') {
+    s = svgOpen('0 0 760 360', 'Om jou heen staan vriendschap, verliefdheid, een relatie en seksualiteit. Ze hangen met elkaar samen, maar het een hoeft niet tot het ander te leiden.');
+    s += vak(300, 140, 160, 80, 'jij', 'je gevoelens, je keuzes', '#eef1f6');
+    [[40, 30, 'vriendschap', 'samen lachen, steunen'], [520, 30, 'verliefd', 'kriebels, aan iemand denken'], [40, 250, 'relatie', 'samen, gelijkwaardig'], [520, 250, 'seksualiteit', 'aanraken, zoenen, seks']].forEach(function (v) {
+      s += '<line x1="' + (v[0] + 100) + '" y1="' + (v[1] + 40) + '" x2="380" y2="180" stroke="var(--ol-line)" stroke-width="2"/>' + vak(v[0], v[1], 200, 80, v[2], v[3], '#fff');
+    });
+  } else if (th === 'orientatie') {
+    s = svgOpen('0 0 760 360', 'Seksuele oriëntatie gaat over op wie je verliefd wordt of op wie je valt: op iemand van een ander geslacht, van hetzelfde geslacht, op allebei, of op niemand.');
+    s += vak(230, 16, 300, 64, 'Op wie val je?', 'seksuele oriëntatie', '#eef1f6');
+    [[20, 'hetero', 'een ander geslacht'], [205, 'homo of lesbisch', 'hetzelfde geslacht'], [390, 'biseksueel', 'beide'], [575, 'aseksueel', 'weinig of geen zin in seks']].forEach(function (v) {
+      s += pijl(380, 82, v[0] + 82, 150) + vak(v[0], 152, 165, 84, v[1], v[2], '#fff');
+    });
+    s += T(380, 290, 'Het is iets wat je bent, geen keuze. Je mag er de tijd voor nemen om het te ontdekken.', 'middle', 'k zacht');
+    s += T(380, 318, 'Discriminatie om wie je bent is in Nederland verboden.', 'middle', 'k zacht');
+  } else if (th === 'gender') {
+    s = svgOpen('0 0 760 360', 'Drie verschillende dingen: je lichaam bij de geboorte, je genderidentiteit (hoe je je voelt) en je genderexpressie (hoe je je laat zien).');
+    [[20, 'lichaam', 'geslachtsorganen, chromosomen', 'bij de geboorte: jongen, meisje of intersekse', '#e1eafa'], [270, 'genderidentiteit', 'wie je voelt dat je bent', 'man, vrouw, allebei of geen van beide', '#fbe4e2'], [520, 'genderexpressie', 'hoe je je laat zien', 'kleding, haar, gedrag', '#eef6e8']].forEach(function (v) {
+      s += vak(v[0], 40, 220, 90, v[1], v[2], v[4]) + T(v[0] + 110, 160, v[3], 'middle', 'k zacht');
+    });
+    s += vak(130, 210, 500, 110, '', '', '#fff');
+    s += T(380, 245, 'Past je genderidentiteit niet bij je lichaam?', 'middle', 'vet');
+    s += T(380, 273, 'Dan ben je transgender. Voel je je geen man of vrouw:', 'middle', 'k');
+    s += T(380, 299, 'dan noem je jezelf misschien non-binair.', 'middle', 'k');
+  } else if (th === 'grenzen') {
+    s = svgOpen('0 0 760 360', 'Een stoplicht: groen betekent dat iemand duidelijk ja zegt. Oranje is twijfel, en twijfel betekent nee. Rood betekent nee of stop. Je mag altijd van gedachten veranderen.');
+    s += '<rect x="60" y="20" width="120" height="320" rx="24" fill="#3f3a36"/>';
+    [[80, '#16a34a', 'Ja, ik wil dit.', 'Duidelijk, zonder druk. Alleen ja is ja.'], [180, '#f59e0b', 'Ik weet het niet zo …', 'Twijfel betekent nee. Vraag het, wacht.'], [280, '#dc2626', 'Nee. Stop.', 'Je stopt meteen. Ook als je al bezig was.']].forEach(function (v) {
+      s += '<circle cx="120" cy="' + v[0] + '" r="40" fill="' + v[1] + '"/>' + T(220, v[0] - 6, v[2], 'start', 'vet') + T(220, v[0] + 20, v[3], 'start', 'k zacht');
+    });
+  } else {
+    s = svgOpen('0 0 760 360', 'Waar je terecht kunt met vragen: iemand die je vertrouwt, de huisarts, de mentor of vertrouwenspersoon op school, en de GGD.');
+    s += vak(260, 140, 240, 80, 'Ik heb een vraag', 'of ik maak me zorgen', '#eef1f6');
+    [[30, 24, 'iemand die je vertrouwt', 'ouder, vriend(in), familie'], [500, 24, 'huisarts', 'vertrouwelijk, ook zonder ouders'], [30, 256, 'school', 'mentor of vertrouwenspersoon'], [500, 256, 'GGD', 'soa-test en vragen over seks']].forEach(function (v) {
+      s += '<line x1="' + (v[0] + 115) + '" y1="' + (v[1] + 40) + '" x2="380" y2="180" stroke="var(--ol-line)" stroke-width="2"/>' + vak(v[0], v[1], 230, 80, v[2], v[3], '#fff');
+    });
+  }
+  s += '</svg>';
+  return {svg: s};
+};
 F.groei = function (opt) {
   opt = opt || {};
   var s = svgOpen('0 0 760 340', 'Hoeveel je per jaar groeit. Meisjes hebben hun groeispurt meestal eerder dan jongens. Schematisch, zonder echte meetwaarden.');
