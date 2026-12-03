@@ -2733,5 +2733,31 @@
       "toetslab/banken/lassen.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "toetslab-zeven-labs-0312",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij zeven labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Conformaties, Reactiemechanismen, Spectroscopie, Additie aan alkenen, Meetkundig construeren, Gassen en druk en Materiaaleigenschappen. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      986
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/conformaties.vragen.js",
+      "toetslab/banken/reactiemechanismen.vragen.js",
+      "toetslab/banken/spectroscopie.vragen.js",
+      "toetslab/banken/additie.vragen.js",
+      "toetslab/banken/construeren.vragen.js",
+      "toetslab/banken/gassen.vragen.js",
+      "toetslab/banken/materiaaleigenschappen.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
