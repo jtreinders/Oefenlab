@@ -2709,5 +2709,29 @@
     "bewijsbestanden": [
       "scheikunde/amfolyten/index.html"
     ]
+  },
+  {
+    "id": "toetslab-vijf-techniek-labs",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij vijf techniek-labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Hydrauliek, Overbrengingen, Warmtepomp en koelkast, Besturen met een PLC en Lassen. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      985
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/hydrauliek.vragen.js",
+      "toetslab/banken/overbrengingen.vragen.js",
+      "toetslab/banken/warmtepomp.vragen.js",
+      "toetslab/banken/plc.vragen.js",
+      "toetslab/banken/lassen.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
