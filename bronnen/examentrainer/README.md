@@ -45,3 +45,9 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
 - De formulekaart staat in `digitaal.js` (`FORMULEKAART`, nu alleen `nask1-kb`).
 - De meetlat meet op examengrootte: 1 cm = 96/2,54 px, net als de plaatjes (150 dpi × 0,64).
 - Test: `python3 tests/examentrainer/digitaal.py [map-voor-schermafbeeldingen]`.
+- Fase 3 (nalopen, 03-12-2026): alle 33 hele KB-examens (1315 vragen) zijn in de browser doorlopen met
+  `python3 tests/examentrainer/digitaal_alle_examens.py nask1-kb` (ca. 8 minuten): geen fouten. Meerkeuze met de
+  antwoorden in een plaatje of tabel krijgt alleen letters; het aantal is A–D, behalve de met de hand nagelopen
+  uitzonderingen in `AANTAL_LETTERS`. Een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie; je tekent
+  op de uitwerkbijlage met het eigen vraagnummer (`…_v19u.webp` bij vraag 19). Bekend: dubbele of afgesneden
+  plaatjes in de data (#993).

@@ -15,15 +15,17 @@
      metFormules: $…$ is een formule in LaTeX (alleen bij vakken met formules; bij economie is $ de dollar). */
   function parseInline(s, metFormules) {
     var runs = [];
-    var re = metFormules ? /\$([^$]+)\$|\{img:([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g
-                         : /()\{img:([^}]+)\}|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    /* ook vet met cursief erin: ***tijd* (min)** = vet "tijd" cursief + vet " (min)" (#977) */
+    var re = metFormules ? /\$([^$]+)\$|\{img:([^}]+)\}|\*\*\*([^*]+)\*([^*]*)\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*/g
+                         : /()\{img:([^}]+)\}|\*\*\*([^*]+)\*([^*]*)\*\*|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
     var last = 0, m;
     while ((m = re.exec(s))) {
       if (m.index > last) runs.push({ t: s.slice(last, m.index) });
       if (m[1]) runs.push({ math: m[1] });
       else if (m[2]) runs.push({ img: m[2].trim() });
-      else if (m[3]) runs.push({ t: m[3], b: true });
-      else runs.push({ t: m[4], i: true });
+      else if (m[3]) { runs.push({ t: m[3], b: true, i: true }); if (m[4]) runs.push({ t: m[4], b: true }); }
+      else if (m[5]) runs.push({ t: m[5], b: true });
+      else runs.push({ t: m[6], i: true });
       last = re.lastIndex;
     }
     if (last < s.length) runs.push({ t: s.slice(last) });
