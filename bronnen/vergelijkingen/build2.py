@@ -80,8 +80,8 @@ def page(p):
 </head>
 <body>
 <div class="wrap">
-  <nav class="top" aria-label="Navigatie"><a href="index.html">← Alle onderdelen</a><span class="nr" id="lesnr"></span></nav>
-  <header><h1>{p['t']}{vd}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p></header>
+  <nav class="top" aria-label="Navigatie"><a href="index.html#oefen">← Alle onderdelen</a><span class="nr" id="lesnr"></span></nav>
+  <header><h1>{p['t']}{vd}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p><p><a class="navbtn" href="../../leren/index.html?lab=vergelijkingen">Zo leer je dit</a></p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">
     <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
@@ -108,8 +108,8 @@ $$('[data-lv]').forEach(function(e){{e.hidden=e.dataset.lv.indexOf(LVL)<0}});
 </html>
 '''
 for p in SITE: open(OUT+p['f'],'w').write(page(p))
-meta=[dict(f=p['f'],t=p['t'],k=p['k'],id=p['id'],lv=p['lv'],extra=p['extra'],parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
-index=open('index.tpl').read().replace('/*CSS*/',css).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
+meta=[dict(f=p['f'],t=p['t'],k=p['k'],lead=re.sub(r'<[^>]+>','',p['lead']),id=p['id'],lv=p['lv'],extra=p['extra'],parts=[dict(id=q[0],g=q[1],lv=(q[2] if len(q)>2 else '')) for q in p['parts']]) for p in SITE]
+index=open('index.tpl').read().replace('/*CSS*/',open('hub.css').read()).replace('/*META*/',json.dumps(meta,ensure_ascii=False))
 open(OUT+'index.html','w').write(index)
 shutil.copy(root/'balansmethode.html',OUT+'balansmethode.html')
 for bestand in [p['f'] for p in SITE] + ['index.html', 'balansmethode.html']:

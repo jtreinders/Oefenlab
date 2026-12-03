@@ -1,0 +1,16 @@
+/* Overzichtspagina in labopmaak. Alleen aanvullingen op gedeeld/lab.css. */
+:root{--pen:var(--vak);--pen-soft:var(--vak-soft);--on-pen:#fff;--panel:#fff}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .4em}
+.lvtxt .kies{justify-self:start;text-align:left;padding:0;min-height:44px;color:var(--ink);text-decoration:none}
+.lvtxt .kies strong{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lvtxt .kies[aria-pressed="true"] strong{text-decoration-color:var(--vak);text-decoration-thickness:3px}
+.lvact .btn{text-decoration:none}
+#detail h2{margin:0}
+#detail p{margin:0}
+.werkvormen{display:flex;flex-wrap:wrap;gap:8px}
+.werkvormen .btn{text-decoration:none;display:inline-flex;align-items:center}
+.uitdeel{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.uitdeel h3{display:flex;align-items:center;gap:.5em}
+.uitdeel p{margin:.3em 0}
+.intro{margin:0 0 12px;color:var(--muted);max-width:68ch}.intro:empty{display:none}
+.appframe{width:100%;border:0;display:block;height:820px;background:transparent}

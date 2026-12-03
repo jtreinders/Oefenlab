@@ -311,7 +311,8 @@ function initPage(page){
   page.parts.forEach(function(p){if(p.id===h)part=p});
   var any=page.parts.some(function(p){return getCount(page.id,p.id)>0});
   CUR=part||page.parts[0];
-  showView(h==='uitleg'||h==='vrij'?h:(part||any?'oefen':'uitleg'));
+  // Start (besluit 31-10-2026): een gekozen tab of deel in de link gaat voor; wie al geoefend heeft, gaat verder met Oefenen; anders Vrij proberen.
+  showView(h==='uitleg'||h==='vrij'||h==='oefen'?h:(part||any?'oefen':'vrij'));
 }
 function showView(v){
   $$('#views button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});
