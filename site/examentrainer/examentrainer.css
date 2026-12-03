@@ -108,3 +108,5 @@
 /* niveaus als vinkjes */
 .et-niveaus{display:flex;flex-wrap:wrap;gap:6px 18px}
 .et-niveaus .ol-check{min-height:44px}
+.et-digitaal{margin:0}
+.et-digitaal a{color:var(--ol-ink);white-space:nowrap}

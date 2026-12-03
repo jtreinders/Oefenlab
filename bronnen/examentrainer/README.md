@@ -20,3 +20,18 @@ en worden formules in Word echte vergelijkingen. Bij economie is `$` de dollar; 
 Een vraag zonder bronvermelding (examen zonder `bron`) toont de trainer niet.
 
 Na elke wijziging aan de code van de trainer (`*.js`, `*.css`, `lib/`): `python3 bronnen/examentrainer/versie.py`. Dat zet een versie achter elk bestand, zodat browsers geen oude kopie gebruiken. De datatest controleert dit.
+
+## Digitaal examen oefenen (`digitaal.html`)
+
+Een heel examen maken in een omgeving zoals bij digitale examens: kopbalk met hulpmiddelen (vergroten, markeren,
+voorlezen, uitleg, rekenmachine, formulekaart, meetlat, letterplankje), vraagnummers onderin, overzicht en inleveren.
+Gebruikt `kern.js` en dezelfde data. Paarse balken: besluit JT 03-12-2026 (alleen op deze pagina).
+Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
+
+- De vraagsoort wordt afgeleid uit de tekst (`soortVan` in `digitaal.js`): meerkeuze (`**A**`-regels + letter in het cv),
+  keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken), rekenvak (vorm berekenen),
+  tekenen/invullen op de uitwerkbijlage (nog op papier) en een tekstvak.
+- Antwoorden in localStorage (`examendigitaal_<vak>_<examen>`); na inleveren gaan de punten ook naar Mijn voortgang van de trainer.
+- De formulekaart staat in `digitaal.js` (`FORMULEKAART`, nu alleen `nask1-kb`).
+- De meetlat meet op examengrootte: 1 cm = 96/2,54 px, net als de plaatjes (150 dpi × 0,64).
+- Test: `python3 tests/examentrainer/digitaal.py [map-voor-schermafbeeldingen]`.

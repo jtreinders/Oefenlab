@@ -346,6 +346,7 @@
   /* ---------- Heel examen ---------- */
   function tekenExamens() {
     $("ex-tijd").textContent = S.tijd ? S.tijd + " minuten" : "uit";
+    $("link-digitaal").href = "digitaal.html?vak=" + encodeURIComponent(S.vak.id);
     var ids = K.heleExamens(S.bank, S.vak.id).sort(function (a, b) {
       var x = S.bank.examens[a], y = S.bank.examens[b];
       return y.jaar - x.jaar || x.tijdvak - y.tijdvak;
