@@ -2589,5 +2589,24 @@
     "bewijsbestanden": [
       "wiskunde/vlakke-figuren/index.html"
     ]
+  },
+  {
+    "id": "vergelijkingen-overzicht",
+    "publicatiedatum": null,
+    "titel": "Vergelijkingen oplossen: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vergelijkingen oplossen zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen bouw je zelf een balans. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      969
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vergelijkingen/index.html"
+    ]
   }
 ]
