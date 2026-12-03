@@ -2470,5 +2470,25 @@
     "bewijsbestanden": [
       "wiskunde/rekenlab/uitleg/verhoudingen.mjs"
     ]
+  },
+  {
+    "id": "broeikas-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: verbranden met deeltjes",
+    "omschrijving": "Bij Broeikaseffect zie je nu met deeltjes hoe aardgas, propaan, benzine en steenkool verbranden. Elk koolstofatoom eindigt in een CO₂-molecuul.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      964
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js"
+    ]
   }
 ]
