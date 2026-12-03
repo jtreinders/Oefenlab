@@ -2668,5 +2668,25 @@
       "leren/leren.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "examentrainer-digitaal",
+    "publicatiedatum": null,
+    "titel": "Oefen een examen zoals op de computer",
+    "omschrijving": "Maak een oud examen met dezelfde knoppen als bij een digitaal examen: rekenmachine, formulekaart, meetlat, markeren en een overzicht. Meerkeuzevragen worden meteen nagekeken.",
+    "vak": "examentrainer",
+    "lab": "examentrainer/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      978
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "examentrainer/digitaal.html",
+      "examentrainer/digitaal.js"
+    ]
   }
 ]
