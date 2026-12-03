@@ -2572,6 +2572,44 @@
     ]
   },
   {
+    "id": "vlakke-figuren-overzicht",
+    "publicatiedatum": null,
+    "titel": "Vlakke figuren: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vlakke figuren zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen sleep je zelf de hoekpunten van een figuur. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      968
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vlakke-figuren/index.html"
+    ]
+  },
+  {
+    "id": "vergelijkingen-overzicht",
+    "publicatiedatum": null,
+    "titel": "Vergelijkingen oplossen: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vergelijkingen oplossen zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen bouw je zelf een balans. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      969
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/vergelijkingen/index.html"
+    ]
+  },
+  {
     "id": "bindingen-polariteit",
     "publicatiedatum": null,
     "titel": "Bindingen en roosters: polaire bindingen en ruimtelijke bouw",

@@ -47,12 +47,12 @@ const expected = {
 };
 for (const level of ['k','t','h']) {
   let a = boot('index.html', level);
-  const files = [...a.d.querySelectorAll('#cards a')].map(e => e.getAttribute('href'));
+  const files = [...a.d.querySelectorAll('#path .lvact a')].map(e => e.getAttribute('href').split('#')[0]);
   assert.deepEqual(files, expected[level]);
   for (const l of ['k','t','h']) {
     a.d.querySelector(`[data-l="${l}"]`).click();
     assert.equal(a.w.localStorage.getItem('vergelijkingen-niveau'), l);
-    assert.equal(a.d.querySelectorAll('#cards a').length, expected[l].length);
+    assert.equal(a.d.querySelectorAll('#path .lvact a').length, expected[l].length);
   }
   a.close();
   for (const [index, file] of files.entries()) {
@@ -119,7 +119,7 @@ for(const file of ['grafieken.html','inklemmen.html','lijnen.html']) {
 // Werken zonder opslag; bestaande voortgangsleutels blijven bruikbaar.
 for(const file of ['index.html','grafieken.html','inklemmen.html','lijnen.html','balansmethode.html']) {
   const a=boot(file,'t',true,null,file==='balansmethode.html'?'#n=2&kgt=1':'#oefen');
-  if(file==='index.html'){a.d.querySelector('[data-l="k"]').click();assert.equal(a.d.querySelectorAll('#cards a').length,7);}
+  if(file==='index.html'){a.d.querySelector('[data-l="k"]').click();assert.equal(a.d.querySelectorAll('#path .lvact a').length,7);}
   else if(file!=='balansmethode.html') {
     assert(a.w.PG);assert.equal(a.w.LVL,'t');
     a.d.querySelector('#views [data-v="oefen"]').click();

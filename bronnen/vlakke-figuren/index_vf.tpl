@@ -4,54 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlakke figuren</title>
+<meta name="description" content="Leer de namen van vlakke figuren, reken met hoeken en teken driehoeken en vierhoeken. Met een leerpad, vrij proberen en uitleg.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
 /*CSS*/</style>
   <link rel="canonical" href="https://jtreinders.nl/wiskunde/vlakke-figuren/index.html">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="wiskunde">
-<main class="wrap">
-  <header><h1>Vlakke figuren</h1><oefenlab-visie></oefenlab-visie><p>Kies eerst je niveau. Dan krijg je opgaven die bij jou passen. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Je voortgang wordt op dit apparaat bewaard.</p><p><a class="navbtn" href="../../leren/index.html?lab=vlakke-figuren">Zo leer je dit</a></p></header>
-  <section class="panel" aria-labelledby="nivh"><h2 id="nivh">Mijn niveau</h2>
-    <div class="niv" id="niv" role="group" aria-label="Niveau">
-      <button type="button" data-l="k" aria-pressed="false"><b>vmbo kader/TL</b><span>kader en theoretische leerweg</span></button>
-      <button type="button" data-l="t" aria-pressed="false"><b>TL</b><span>theoretische leerweg</span></button>
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Vlakke figuren <small>namen, hoeken en tekenen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="p-oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=vlakke-figuren">Zo leer je dit</a>
+  </header>
+
+  <section id="p-oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden>
+    <div class="layout">
+      <main class="left">
+        <section class="card"><h2>Leerpad</h2>
+          <div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span>
+            <div class="seg" id="niv" role="group" aria-labelledby="niv-lbl">
+              <button type="button" data-l="k" aria-pressed="false">vmbo kader/TL</button>
+              <button type="button" data-l="t" aria-pressed="false">TL</button>
+            </div>
+          </div>
+          <p class="small" id="nivMsg" aria-live="polite"></p>
+          <p class="hand">Werk van boven naar beneden. Elk onderdeel heeft Oefenen, Vrij proberen en Uitleg. Klik op de naam om te zien wat erin zit.</p>
+          <ol class="path" id="path"></ol>
+          <p class="small">Je voortgang blijft bewaard op dit apparaat. <button type="button" class="link" id="wis">Voortgang wissen</button> <span id="wisMsg" role="status"></span></p>
+        </section>
+      </main>
+      <aside class="viewer-card pad" id="detail" aria-label="Gekozen onderdeel"></aside>
     </div>
-    <p class="muted" id="nivMsg" aria-live="polite"></p>
   </section>
-  <ol class="cards" id="cards"></ol>
-  <div class="bar"><button type="button" class="btn" id="wis">Voortgang wissen</button><span class="muted" id="wisMsg" role="status"></span></div>
-</main>
+
+  <section id="p-vrij" role="tabpanel" aria-labelledby="tab-vrij" hidden>
+    <section class="card"><h2>Vrij proberen</h2>
+      <div id="vrij"></div>
+      <p class="small">Hier is geen score. Elk onderdeel in het leerpad heeft ook een eigen Vrij proberen, bijvoorbeeld tekenen met de koershoekmeter en de passer.</p>
+    </section>
+  </section>
+
+  <section id="p-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+    <section class="card"><h2>Uitleg</h2>
+      <p>Hieronder staat per onderdeel de kern. De volledige uitleg met een voorbeeld stap voor stap vind je in het onderdeel zelf.</p>
+      <div id="uitlijst"></div>
+    </section>
+  </section>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: opbouw en niveaus</summary>
+    <p>Dit lab heeft zeven onderdelen. Elk onderdeel is een eigen pagina met Oefenen (opgaven met steeds minder hulp), Vrij proberen en Uitleg met een voorbeeld stap voor stap. Het laatste onderdeel zet alles door elkaar.</p>
+    <p>Bij vmbo kader/TL vallen de bijzondere lijnen en de opgaven <i>Kan het?</i> weg. TL krijgt alles. Het niveau en de voortgang staan alleen in deze browser.</p>
+    <p><a href="info.html">Meer informatie over dit lab</a></p>
+  </details>
+</div>
+<script src="../koershoekmeter-instrument.js"></script>
+<script>
+/*LIB*/
+</script>
 <script>
 var PAGES=/*META*/;
-var PKEY='vlakke-figuren-voortgang', LKEY='vlakke-figuren-niveau', LNAME={k:'vmbo kader/TL',t:'TL'};
-function loadP(){try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}}
-function getL(){try{var v=localStorage.getItem(LKEY);if(!v){v=localStorage.getItem('vergelijkingen-niveau');v=v?(v==='k'?'k':'t'):null}return v}catch(e){return null}}
-var L=getL();
-function draw(){
-  var lv=L||'t', P=loadP(), h='', n=0;
-  document.querySelectorAll('#niv button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
-  document.getElementById('nivMsg').textContent=L?'Je ziet de onderdelen voor '+LNAME[L]+'. Je kunt dit altijd veranderen.':'Je hebt nog geen niveau gekozen. Je ziet nu de onderdelen voor TL.';
-  PAGES.forEach(function(p){
-    if(p.lv.indexOf(lv)<0) return; n++;
-    var parts=p.parts.filter(function(q){return !q.lv||q.lv.indexOf(lv)>=0}), done=0;
-    parts.forEach(function(q){if(((P[p.id]||{})[q.id]||0)>=q.g)done++});
-    var all=parts.length&&done===parts.length;
-    h+='<li><a href="'+p.f+'"><span class="nr">'+n+'</span><h2>'+p.t+(p.extra?' <span class="vd">verdieping</span>':'')+'</h2><p>'+p.k+'</p>'+
-       '<div class="meter"><i style="width:'+Math.round(100*done/Math.max(1,parts.length))+'%"></i></div>'+
-       '<span class="vg'+(all?' klaar':'')+'">'+(all?'✓ Klaar':done+' van '+parts.length+' onderdelen klaar')+'</span></a></li>';
-  });
-  document.getElementById('cards').innerHTML=h;
+var LKIES=LVset()?LV():null;
+function lv(){return LKIES||'t'}
+function zichtbaar(){return PAGES.filter(function(p){return p.lv.indexOf(lv())>=0})}
+function stand(p){
+  var P=loadP(), parts=p.parts.filter(function(q){return !q.lv||q.lv.indexOf(lv())>=0}), done=0;
+  parts.forEach(function(q){if(((P[p.id]||{})[q.id]||0)>=q.g)done++});
+  return {done:done,n:parts.length,klaar:parts.length>0&&done===parts.length,begonnen:parts.some(function(q){return ((P[p.id]||{})[q.id]||0)>0})};
 }
-document.getElementById('niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem(LKEY,L)}catch(_){}draw()};
+var KEUZE=null;
+function tekenDetail(){
+  var L=zichtbaar(), p=L.filter(function(x){return x.id===KEUZE})[0]||L.filter(function(x){return !stand(x).klaar})[0]||L[L.length-1];
+  if(!p) return; KEUZE=p.id; var s=stand(p), nr=L.indexOf(p)+1;
+  $('#detail').innerHTML='<h2>'+nr+'. '+esc(p.t)+'</h2><p>'+esc(p.lead)+'</p>'+
+    '<p class="small">'+(s.klaar?'✓ Klaar: alle '+s.n+' delen gedaan.':s.done+' van '+s.n+' delen klaar.')+'</p>'+
+    '<div class="werkvormen">'+
+      '<a class="btn" href="'+p.f+'#oefen">Oefenen</a>'+
+      '<a class="btn sec" href="'+p.f+'#vrij">Vrij proberen</a>'+
+      '<a class="btn sec" href="'+p.f+'#uitleg">Uitleg</a>'+
+    '</div>';
+}
+function tekenPad(){
+  var L=zichtbaar(), volgende=L.filter(function(x){return !stand(x).klaar})[0];
+  $$('#niv button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===LKIES)});
+  $('#nivMsg').textContent=LKIES?'Je ziet de onderdelen voor '+LNAME[LKIES]+'. Je kunt dit altijd veranderen.':'Je hebt nog geen niveau gekozen. Je ziet nu de onderdelen voor TL.';
+  $('#path').innerHTML=L.map(function(p,i){
+    var s=stand(p);
+    return '<li class="'+(s.klaar?'mastered ':'')+(p===volgende?'next':'')+'">'+
+      '<span class="lvnum">'+(s.klaar?'✓':i+1)+'</span>'+
+      '<div class="lvtxt"><button type="button" class="link kies" data-id="'+p.id+'" aria-pressed="'+(p.id===KEUZE)+'"><strong>'+esc(p.t)+'</strong></button><span class="small">'+esc(p.k)+'</span></div>'+
+      '<div class="lvact"><a class="btn sec" href="'+p.f+'#oefen" aria-label="Start '+esc(p.t)+'">Start</a><span class="small">'+(s.klaar?'klaar':s.done+' van '+s.n+' klaar')+'</span></div></li>';
+  }).join('');
+  tekenDetail();
+  $$('#path li').forEach(function(li){var b=$('.kies',li);b.setAttribute('aria-pressed',b.dataset.id===KEUZE)});
+}
+function tekenUitleg(){
+  $('#uitlijst').innerHTML=zichtbaar().map(function(p,i){
+    return '<section class="uitdeel"><h3><span class="num">'+(i+1)+'</span>'+esc(p.t)+'</h3><p>'+esc(p.lead)+'</p><p><a href="'+p.f+'#uitleg">Lees de uitleg en bekijk het voorbeeld</a></p></section>';
+  }).join('');
+}
+function teken(){tekenPad();tekenUitleg()}
+$('#path').onclick=function(e){var b=e.target.closest('.kies');if(!b)return;KEUZE=b.dataset.id;tekenPad();$('.kies[data-id="'+KEUZE+'"]').focus();
+  if(window.matchMedia('(max-width:880px)').matches)$('#detail').scrollIntoView({block:'nearest'})};
+$('#niv').onclick=function(e){var b=e.target.closest('button');if(!b)return;LKIES=b.dataset.l;try{localStorage.setItem(LKEY,LKIES)}catch(_){}KEUZE=null;teken()};
 var arm=false;
-document.getElementById('wis').onclick=function(){
-  var m=document.getElementById('wisMsg');
-  if(!arm){arm=true;this.textContent='Zeker weten? Tik nog een keer';return}
-  try{localStorage.removeItem(PKEY)}catch(e){} arm=false;this.textContent='Voortgang wissen';m.textContent='Gewist.';draw();
+$('#wis').onclick=function(){
+  var m=$('#wisMsg');
+  if(!arm){arm=true;this.textContent='Zeker weten? Tik nog een keer';m.textContent='';return}
+  try{localStorage.removeItem(PKEY)}catch(e){} arm=false;this.textContent='Voortgang wissen';m.textContent='Gewist.';teken();
 };
-draw();
+var GEMAAKT={};
+function toonTab(t,stil){
+  $$('nav.tabs [role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t)});
+  ['oefen','vrij','uitleg'].forEach(function(k){$('#p-'+k).hidden=k!==t});
+  if(t==='vrij'&&!GEMAAKT.vrij){GEMAAKT.vrij=true;Speelveld($('#vrij'),{n:[3,4,5,6],diag:true,angles:true})}
+  if(!stil){try{history.replaceState(null,'','#'+t)}catch(e){}}
+}
+$$('nav.tabs [role=tab]').forEach(function(b){b.onclick=function(){toonTab(b.dataset.tab)}});
+teken();
+(function(){
+  var h=location.hash.slice(1);
+  var begonnen=PAGES.some(function(p){return stand(p).begonnen});
+  toonTab(['oefen','vrij','uitleg'].indexOf(h)>=0?h:(begonnen?'oefen':'vrij'),true);
+})();
 </script>
 <script src="../../terug.js" defer></script>
 </body>

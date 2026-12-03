@@ -31,9 +31,11 @@ def maak_site(html):
         'Vergelijkingen · Oplossen met grafieken': 'Los vergelijkingen op met tabellen en grafieken. Teken lijnen en zoek het snijpunt.',
         'Vergelijkingen · Inklemmen': 'Los vergelijkingen op door getallen uit te proberen en de oplossing steeds verder in te klemmen.',
         'Vergelijkingen · Formules en lijnen': 'Oefen formules bij grafieken en tabellen, het begingetal, het stijggetal en lineaire formules.',
+        'Vergelijkingen oplossen': 'Los vergelijkingen op met grafieken, inklemmen en de balansmethode. Met een leerpad, vrij proberen op de balans en uitleg.',
     }.get(titel, 'Oefen stap voor stap met ' + titel.replace('Vergelijkingen · ', '').lower() + '.')
     html = html.replace('</head>', '<meta name="description" content="' + escape(omschrijving, quote=True) + '">\n</head>')
-    html = html.replace('<style>', '<link rel="stylesheet" href="../../gedeeld/oefenlab.css">\n<style>', 1)
+    if 'gedeeld/oefenlab.css' not in html:
+        html = html.replace('<style>', '<link rel="stylesheet" href="../../gedeeld/oefenlab.css">\n<style>', 1)
     html = html.replace('</head>', '''<style>
 :root{--paper:var(--ol-bg);--panel:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);--pen:var(--vak);--good:var(--ol-good);--bad:var(--ol-bad);--ui:var(--ol-font);color-scheme:light}
 </style>
