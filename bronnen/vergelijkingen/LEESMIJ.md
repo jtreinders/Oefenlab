@@ -15,7 +15,8 @@ De pagina's in `site/wiskunde/vergelijkingen/` worden gebouwd uit deze bestanden
 | p1.js … p7.js, pg.js, pk.js, pl.js | Script per pagina |
 | base.css, extra.css | Opmaak |
 | fonts.css | Atkinson Hyperlegible als base64 |
-| index.tpl | Startpagina |
+| index.tpl | Overzichtspagina in labopmaak (`gedeeld/lab.css`): tabbladen Oefenen (leerpad) · Vrij proberen (balans in een iframe) · Uitleg (kern per onderdeel) |
+| hub.css | Aanvullende opmaak voor de overzichtspagina |
 | build.py | Oude build. Wordt nog gebruikt omdat build2.py er de paginateksten uit leest |
 | build2.py | De echte build |
 | tests/ | Playwright-tests die tijdens het maken zijn gebruikt. De paden erin wijzen naar de oude werkmap; pas ze aan |
