@@ -205,11 +205,15 @@
     { id: 'toets', naam: 'Oefentoets', kort: 'Vragen zoals in de toets. Hoe zeker ben je?' },
     { id: 'inoefenen', naam: 'Begeleid inoefenen', kort: 'Voorbeeld, oefenen met hulp, dan zonder hulp.' }
   ];
+  /* Pilot Zelf uitleggen (#545): alleen bij labs met waarom-vragen in labs.js. */
+  function uitlegVragen(l) { return (LAB.uitleggen && LAB.uitleggen[l.id]) || []; }
+  if (LAB.uitleggen) STRAT.push({ id: 'uitleggen', naam: 'Zelf uitleggen', kort: 'Leg in je eigen woorden uit waarom. Vergelijk daarna.' });
   var huidige = null;
   function beschikbaar(id, lds) {
     if (!lds.length) return 'Vink eerst een leerdoel aan.';
     if (id === 'flashcards' && !lds.some(function (l) { return l.kaarten.length; })) return 'Bij deze leerdoelen zijn nog geen kaartjes.';
     if (id === 'inoefenen' && lds.length !== 1) return 'Kies één leerdoel.';
+    if (id === 'uitleggen' && !lds.some(function (l) { return uitlegVragen(l).length; })) return 'Bij deze leerdoelen zijn nog geen waarom-vragen.';
     return '';
   }
   function tekenStrategieen() {
@@ -230,6 +234,7 @@
     else if (id === 'flashcards') flashcards(w, lds);
     else if (id === 'toets') toets(w, lds);
     else if (id === 'inoefenen') inoefenen(w, lds[0]);
+    else if (id === 'uitleggen') uitleggen(w, lds);
     var h = w.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); }
   }
 
@@ -291,6 +296,64 @@
         (heeftKaarten && !zonder ? '<div class="ol-row" style="margin-top:8px"><button type="button" class="ol-btn" id="z-naarkaart">Naar de flashcards</button></div>' : '');
       var n = $('#z-naarkaart'); if (n) n.addEventListener('click', function () { kiesStrategie('flashcards', lds); });
     });
+  }
+
+  /* ---------- ZELF UITLEGGEN (pilot #545) ----------
+     De leerling schrijft eerst zelf een uitleg, ziet daarna de kernpunten en een voorbeeldantwoord
+     en vinkt eerlijk aan welke kernpunten in de uitleg stonden. Niets wordt automatisch nagekeken
+     en de tekst wordt niet bewaard; alleen het oordeel per leerdoel (zoals bij de braindump). */
+  function uitleggen(w, lds) {
+    stopKlok();
+    var rij = [];
+    lds.forEach(function (l) { uitlegVragen(l).forEach(function (q) { rij.push({ l: l, q: q }); }); });
+    var i = 0, scores = [];
+    function focusKop() { var h = w.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } }
+    function toon() {
+      var r = rij[i];
+      w.innerHTML = '<h3 class="ol-h2">Zelf uitleggen</h3>' +
+        '<p class="ol-text" style="margin:0">Vraag ' + (i + 1) + ' van ' + rij.length + '. Schrijf je uitleg alsof je het aan een klasgenoot vertelt. Kijk niet in je boek.</p>' +
+        '<p class="ol-text z-uvraag"><b>' + esc(r.q.v) + '</b></p>' +
+        '<label class="ol-label" for="z-uit">Jouw uitleg (wordt niet bewaard)</label><textarea class="z-text" id="z-uit" placeholder="Het komt doordat …"></textarea>' +
+        '<div class="ol-row"><button type="button" class="ol-btn" id="z-uitvgl">Vergelijk met de kernpunten</button></div><div id="z-uitcheck"></div>';
+      $('#z-uitvgl').addEventListener('click', vergelijkUitleg);
+    }
+    function vergelijkUitleg() {
+      var r = rij[i], tekst = $('#z-uit').value.trim();
+      if (tekst.length < 15) {
+        $('#z-uitcheck').innerHTML = feedback('hint', 'Schrijf eerst je eigen uitleg.', 'Eén of twee zinnen is genoeg. Juist het zelf onder woorden brengen helpt je onthouden.');
+        $('#z-uit').focus(); return;
+      }
+      $('#z-uit').readOnly = true; $('#z-uitvgl').disabled = true;
+      $('#z-uitcheck').innerHTML = '<fieldset class="ol-card" style="padding:12px"><legend class="ol-label">Welke kernpunten stonden in jouw uitleg? Wees eerlijk.</legend>' +
+        '<div class="z-opts">' + r.q.kern.map(function (k, j) { return '<label class="ol-check"><input type="checkbox" data-kern="' + j + '"> <span>' + esc(k) + '</span></label>'; }).join('') + '</div>' +
+        '<details><summary>Bekijk een voorbeeldantwoord</summary><p class="ol-text">' + esc(r.q.model) + '</p></details></fieldset>' +
+        '<div class="ol-row"><button type="button" class="ol-btn" id="z-uitvolg">' + (i < rij.length - 1 ? 'Volgende vraag' : 'Klaar') + '</button></div>';
+      $('#z-uitcheck input').focus();
+      $('#z-uitvolg').addEventListener('click', function () {
+        scores.push({ l: r.l, deel: $$('#z-uitcheck input:checked').length / r.q.kern.length });
+        if (i < rij.length - 1) { i++; toon(); focusKop(); } else klaar();
+      });
+    }
+    function klaar() {
+      var perLd = {}, zwak = 0;
+      scores.forEach(function (s) { (perLd[s.l.key] = perLd[s.l.key] || []).push(s.deel); });
+      Object.keys(perLd).forEach(function (k) {
+        var g = perLd[k].reduce(function (a, b) { return a + b; }, 0) / perLd[k].length;
+        var o = g >= 0.8 ? 'goed' : g >= 0.4 ? 'half' : 'niet';
+        if (o !== 'goed') zwak++;
+        zetStatus(k, o, 'zelf uitleggen');
+      });
+      w.innerHTML = '<h3 class="ol-h2">Zelf uitleggen</h3>' +
+        feedback(zwak ? 'hint' : 'goed', zwak ? 'Je weet al veel, maar nog niet alles.' : 'Goed gedaan.',
+          (zwak ? 'Lees de uitleg in het lab nog eens. Probeer het over een paar dagen opnieuw. ' : 'Je kon de kernpunten zelf uitleggen. ') +
+          'Maak daarna een oefentoets: kun je het ook toepassen?') +
+        '<p class="ol-muted" style="margin:8px 0 0">Dit is een proef. Werkt deze manier voor jou? Vertel het je docent.</p>' +
+        '<div class="ol-row"><button type="button" class="ol-btn" id="z-uitnaartoets">Naar de oefentoets</button><button type="button" class="ol-btn-ghost" id="z-uitnogmaals">Nog een keer</button></div>';
+      $('#z-uitnogmaals').addEventListener('click', function () { uitleggen(w, lds); focusKop(); });
+      $('#z-uitnaartoets').addEventListener('click', function () { kiesStrategie('toets', lds); });
+      focusKop();
+    }
+    toon();
   }
 
   /* ---------- FLASHCARDS (Leitner: bak 0 t/m 5) ---------- */
