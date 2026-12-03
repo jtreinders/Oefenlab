@@ -1,3 +1,6 @@
+if (process.env.REKENLAB_BROWSER_VOLLEDIG !== '1') {
+  require('./browser-rooktest.cjs').runSuite('mobiel').catch(error=>{console.error(error);process.exitCode=1;});
+} else {
 // Echte UI/worker op een host die .mjs net als de productieserver verkeerd levert.
 require('./browser-test-temp.cjs')();
 const {chromium,webkit}=require('playwright');
@@ -161,3 +164,4 @@ main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{
  await Promise.allSettled([matrices,...followups]);
  server?.kill();
 });
+}

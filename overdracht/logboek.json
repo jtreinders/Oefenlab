@@ -2517,5 +2517,24 @@
       "toetslab/banken/voortplanting.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "rekenlab-tabblad-na-herladen",
+    "publicatiedatum": null,
+    "titel": "Rekenlab onthoudt het gekozen tabblad bij herladen",
+    "omschrijving": "Wissel je van tabblad? Dan opent de link het gekozen tabblad, ook als je de pagina herlaadt of de link deelt.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      910
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js"
+    ]
   }
 ]
