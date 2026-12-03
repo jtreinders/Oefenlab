@@ -1,0 +1,767 @@
+/* Digitaal examen oefenen – een oud centraal examen maken in een omgeving zoals bij digitale examens.
+   Gebruikt kern.js en de data van de Examentrainer. Antwoorden alleen in localStorage (prefix examendigitaal_),
+   altijd in try/catch. Er gaat niets naar een server.
+   URL: digitaal.html?vak=nask1-kb&ex=NA1-KB-2023-1 (beide optioneel). */
+(function () {
+  "use strict";
+  var K = window.ETKern, esc = K.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var PX_PER_CM = 96 / 2.54;
+
+  var S = { index: null, vak: null, bank: null, ex: null, vragen: [], i: -1, pagina: "info", st: null, timer: null, zoom: 1, ans: null };
+
+  /* ---------- opslag ---------- */
+  function lees(k, d) { try { var v = JSON.parse(localStorage.getItem("examendigitaal_" + k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function schrijf(k, v) { try { localStorage.setItem("examendigitaal_" + k, JSON.stringify(v)); } catch (e) {} }
+  function wis(k) { try { localStorage.removeItem("examendigitaal_" + k); } catch (e) {} }
+  function sleutel(ex) { return S.vak.id + "_" + ex; }
+  function leegStaat() { return { antw: {}, mark: {}, eind: 0, ingeleverd: false, score: {} }; }
+  function bewaar() { schrijf(sleutel(S.ex), S.st); }
+
+  /* ---------- vraagsoorten ----------
+     De oude examens zijn op papier gemaakt. Uit de tekst en het correctievoorschrift wordt afgeleid hoe
+     de leerling antwoordt: meerkeuze, keuzelijst in een zin, rekenvak, tekstvak of (nog) tekenen op papier. */
+  var MK_REGEL = /^\*\*([A-H])\*\*\s+(.*)$/;
+  var GAT = /\[([^\[\]\n]+?\s\/\s[^\[\]\n]+?)\]/g;
+  function norm(s) { return String(s || "").toLowerCase().replace(/[*•|.;:!?]/g, " ").replace(/\s+/g, " ").trim(); }
+
+  function soortVan(q) {
+    if (q._soort) return q._soort;
+    var regels = String(q.tekst || "").split("\n"), opties = [], stam = [];
+    regels.forEach(function (r) {
+      var m = r.trim().match(MK_REGEL);
+      if (m) opties.push({ l: m[1], t: m[2] }); else stam.push(r);
+    });
+    var cvLetter = (String(q.cv || "").trim().match(/^\**\s*([A-H])\b/) || [])[1];
+    var letters = opties.map(function (o) { return o.l; }).join("");
+    if (opties.length >= 2 && "ABCDEFGH".indexOf(letters) === 0 && cvLetter && letters.indexOf(cvLetter) >= 0) {
+      return (q._soort = { type: "mk", stam: stam.join("\n"), opties: opties, goed: cvLetter });
+    }
+    var gaten = [], m;
+    GAT.lastIndex = 0;
+    while ((m = GAT.exec(q.tekst))) gaten.push({ opties: m[1].split(" / ").map(function (s) { return s.trim(); }) });
+    if (gaten.length) {
+      var goed = goedeKeuzes(gaten, q.cv);
+      return (q._soort = { type: "kl", gaten: gaten, goed: goed });
+    }
+    if (q.vorm === "berekenen") return (q._soort = { type: "reken" });
+    if (q.vorm === "tekenen") return (q._soort = { type: "teken" });
+    if (q.vorm === "invullen" && /\{img:/.test(q.tekst)) return (q._soort = { type: "invul" });
+    return (q._soort = { type: "open" });
+  }
+  /* Goede keuze per gat uit het correctievoorschrift. Eerst per opsommingsregel (één regel per gat),
+     anders de enige optie van dat gat die in het cv staat. Lukt het niet voor elk gat: null (zelf nakijken). */
+  function goedeKeuzes(gaten, cv) {
+    var tekst = String(cv || "").split(/\n\s*\*?Opmerking/i)[0];
+    var delen = tekst.split(/\n|•|,(?![^()]*\))/).map(norm).filter(function (s) { return s && !/^\d+$/.test(s); });
+    function zoek(gat, hooi) {
+      var hits = [];
+      gat.opties.forEach(function (o, i) { if (hooi.indexOf(norm(o)) >= 0) hits.push(i); });
+      if (hits.length > 1) {   // kies de langste (bijv. "omhoog gericht" boven "0 N"? alleen als één de ander bevat)
+        hits.sort(function (a, b) { return gat.opties[b].length - gat.opties[a].length; });
+        var langste = norm(gat.opties[hits[0]]);
+        if (hits.slice(1).every(function (i) { return langste.indexOf(norm(gat.opties[i])) >= 0; })) return hits[0];
+        return -1;
+      }
+      return hits.length ? hits[0] : -1;
+    }
+    var uit = [];
+    if (delen.length === gaten.length) {
+      uit = gaten.map(function (g, i) { return zoek(g, delen[i]); });
+      if (uit.every(function (x) { return x >= 0; })) return uit;
+    }
+    var heel = norm(tekst);
+    uit = gaten.map(function (g) { return zoek(g, heel); });
+    return uit.every(function (x) { return x >= 0; }) ? uit : null;
+  }
+  function beantwoord(q) {
+    var a = S.st.antw[q.id];
+    if (a == null) return false;
+    if (Array.isArray(a)) return a.some(function (x) { return x != null && x !== ""; });
+    return String(a).trim() !== "";
+  }
+  /* voorstel voor de score bij meerkeuze en keuzelijst; null = zelf nakijken */
+  function autoScore(q) {
+    var s = soortVan(q), a = S.st.antw[q.id];
+    if (s.type === "mk") return a === s.goed ? q.p : 0;
+    if (s.type === "kl" && s.goed) {
+      var goed = s.goed.filter(function (g, i) { return a && String(a[i]) === String(g); }).length;
+      if (q.p === s.gaten.length) return goed;
+      return goed === s.gaten.length ? q.p : 0;
+    }
+    return null;
+  }
+
+  /* ---------- laden ---------- */
+  var laadKatexBelofte = null;
+  function laadKatex() {
+    if (window.katex) return Promise.resolve();
+    if (!laadKatexBelofte) laadKatexBelofte = new Promise(function (ok) {
+      var sc = document.createElement("script");
+      sc.src = "lib/katex/katex.min.js?v=e8d8855059";
+      sc.onload = function () { ok(); };
+      sc.onerror = function () { laadKatexBelofte = null; ok(); };
+      document.head.appendChild(sc);
+    });
+    return laadKatexBelofte;
+  }
+  var params = new URLSearchParams(location.search);
+  function laad() {
+    fetch("data/index.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("geen index"); return r.json();
+    }).then(function (idx) {
+      S.index = idx;
+      var gewenst = params.get("vak") || lees("vak", "nask1-kb");
+      var v = idx.vakken.filter(function (x) { return x.id === gewenst; })[0] ||
+              idx.vakken.filter(function (x) { return x.niveau === "KB"; })[0] || idx.vakken[0];
+      return kiesVak(v.id).then(function () {
+        var ex = params.get("ex");
+        if (ex && S.bank.examens[ex]) openExamen(ex);
+      });
+    }).catch(function () { $("laden").textContent = "De examens konden niet worden geladen. Probeer het later opnieuw."; });
+  }
+  function kiesVak(id) {
+    var v = S.index.vakken.filter(function (x) { return x.id === id; })[0];
+    $("laden").hidden = false; $("laden").textContent = "De examens van " + v.naam + " worden geladen…";
+    return fetch("data/" + encodeURIComponent(v.bestand) + "?v=" + encodeURIComponent(S.index.versie || ""))
+      .then(function (r) { if (!r.ok) throw new Error("bestand"); return r.json(); })
+      .then(function (bank) {
+        S.vak = v; S.bank = K.prepare(bank); schrijf("vak", v.id);
+        return S.bank.formules ? laadKatex() : null;
+      }).then(function () { $("laden").hidden = true; $("kies").hidden = false; tekenStart(); });
+  }
+
+  /* ---------- startscherm ---------- */
+  var NIV = ["BB", "KB", "GL/TL", "havo", "vwo"];
+  function tekenStart() {
+    var vakken = S.index.vakken.slice().sort(function (a, b) { return NIV.indexOf(a.niveau) - NIV.indexOf(b.niveau) || a.naam.localeCompare(b.naam); });
+    $("vakken").innerHTML = vakken.map(function (v) {
+      return '<button type="button" data-v="' + esc(v.id) + '" aria-pressed="' + (v.id === S.vak.id) + '">' + esc(v.naam) + " " + esc(v.niveau) + "</button>";
+    }).join("");
+    $("vakken").querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { if (b.getAttribute("data-v") !== S.vak.id) kiesVak(b.getAttribute("data-v")); };
+    });
+    $("met-tijd").checked = !!lees("mettijd", false);
+    $("met-tijd").onchange = function () { schrijf("mettijd", $("met-tijd").checked); };
+    var ids = K.heleExamens(S.bank, S.vak.id).sort(function (a, b) {
+      var x = S.bank.examens[a], y = S.bank.examens[b]; return y.jaar - x.jaar || x.tijdvak - y.tijdvak;
+    });
+    $("ex-lijst").innerHTML = ids.map(function (id) {
+      var e = S.bank.examens[id], vr = K.examenVragen(S.bank, id), p = vr.reduce(function (a, q) { return a + q.p; }, 0);
+      var st = lees(sleutel(id), null), status = "";
+      if (st && st.ingeleverd) {
+        var sc = vr.reduce(function (a, q) { return a + (st.score[q.id] || 0); }, 0);
+        status = '<span class="dg-exstatus">nagekeken: ' + sc + " van " + p + " punten</span>";
+      } else if (st && Object.keys(st.antw || {}).length) status = '<span class="dg-exstatus">bezig</span>';
+      return '<li><button type="button" class="ol-btn-ghost" data-ex="' + esc(id) + '"><span>' + e.jaar + ", tijdvak " + e.tijdvak + "</span>" +
+        '<span class="et-aantal">' + vr.length + " vragen · " + p + " punten" + (e.duur ? " · " + e.duur + " min" : "") + "</span>" + status + "</button></li>";
+    }).join("") || '<li class="ol-muted">Dit vak heeft geen hele examens.</li>';
+    $("ex-lijst").querySelectorAll("button").forEach(function (b) { b.onclick = function () { openExamen(b.getAttribute("data-ex")); }; });
+  }
+
+  /* ---------- examen openen ---------- */
+  var vorigeFocus = null;
+  function openExamen(ex) {
+    S.ex = ex; S.vragen = K.examenVragen(S.bank, ex);
+    S.st = lees(sleutel(ex), null) || leegStaat();
+    ["antw", "mark", "score"].forEach(function (k) { if (!S.st[k] || typeof S.st[k] !== "object") S.st[k] = {}; });
+    if (!S.st.eind && $("met-tijd").checked && !S.st.ingeleverd && S.bank.examens[ex].duur) {
+      S.st.eind = Date.now() + S.bank.examens[ex].duur * 60000;
+    }
+    bewaar();
+    var e = S.bank.examens[ex];
+    $("dg-extitel").textContent = (e.titel || e.bron) + (S.st.ingeleverd ? " · nakijken" : "");
+    history.replaceState(null, "", "?vak=" + encodeURIComponent(S.vak.id) + "&ex=" + encodeURIComponent(ex));
+    $("start").hidden = true; $("examen").hidden = false; document.body.classList.add("dg-bezig");
+    $("t-formule").disabled = !FORMULEKAART[S.vak.id];
+    $("t-formule").title = FORMULEKAART[S.vak.id] ? "Formulekaart" : "Voor dit vak is er geen formulekaart";
+    startKlok();
+    tekenNummers();
+    toonPagina("info");
+  }
+  function sluitExamen() {
+    stopKlok(); stopLezen();
+    document.querySelectorAll(".dg-paneel").forEach(function (p) { p.hidden = true; });
+    $("meetlat").hidden = true;
+    $("examen").hidden = true; $("start").hidden = false; document.body.classList.remove("dg-bezig");
+    history.replaceState(null, "", "?vak=" + encodeURIComponent(S.vak.id));
+    tekenStart();
+  }
+
+  /* ---------- klok ---------- */
+  function startKlok() {
+    stopKlok();
+    $("dg-tijdom").hidden = true;
+    if (!S.st.eind || S.st.ingeleverd) { $("dg-klok").hidden = true; return; }
+    $("dg-klok").hidden = false; tik(); S.timer = setInterval(tik, 1000);
+  }
+  function tik() {
+    var rest = Math.max(0, Math.round((S.st.eind - Date.now()) / 1000)), u = Math.floor(rest / 3600), m = Math.floor(rest / 60) % 60, s = rest % 60;
+    $("dg-klok").textContent = (u ? u + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    $("dg-klok").setAttribute("aria-label", "Nog " + Math.floor(rest / 60) + " minuten");
+    if (!rest) { stopKlok(); $("dg-klok").classList.add("is-om"); $("dg-tijdom").hidden = false; }
+  }
+  function stopKlok() { if (S.timer) clearInterval(S.timer); S.timer = null; $("dg-klok").classList.remove("is-om"); }
+
+  /* ---------- navigatie ---------- */
+  function tekenNummers() {
+    $("dg-numlijst").innerHTML = S.vragen.map(function (q, i) {
+      return '<button type="button" class="dg-num" data-i="' + i + '">' + esc(q.nr) + "</button>";
+    }).join("");
+    $("dg-numlijst").querySelectorAll("button").forEach(function (b) { b.onclick = function () { gaNaar(+b.getAttribute("data-i")); }; });
+    werkNummersBij();
+  }
+  function werkNummersBij() {
+    $("dg-numlijst").querySelectorAll("button").forEach(function (b) {
+      var i = +b.getAttribute("data-i"), q = S.vragen[i], antw = beantwoord(q), mark = !!S.st.mark[q.id];
+      b.classList.toggle("is-antw", antw); b.classList.toggle("is-mark", mark);
+      if (S.pagina === "vraag" && i === S.i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.setAttribute("aria-label", "Vraag " + q.nr + (antw ? ", beantwoord" : ", onbeantwoord") + (mark ? ", gemarkeerd" : ""));
+    });
+    if (S.pagina === "info") $("n-info").setAttribute("aria-current", "step"); else $("n-info").removeAttribute("aria-current");
+    $("n-vorige").disabled = S.pagina === "info";
+    $("n-volgende").disabled = S.pagina === "overzicht";
+    var huidig = S.pagina === "vraag" ? $("dg-numlijst").querySelector('[data-i="' + S.i + '"]') : null;
+    if (huidig) {
+      var lijst = $("dg-nummers"), l = huidig.offsetLeft, r = l + huidig.offsetWidth;
+      if (l < lijst.scrollLeft || r > lijst.scrollLeft + lijst.clientWidth) lijst.scrollLeft = l - lijst.clientWidth / 2 + huidig.offsetWidth / 2;
+    }
+  }
+  function gaNaar(i) { S.i = i; toonPagina("vraag"); }
+  $("n-info").onclick = function () { toonPagina("info"); };
+  $("n-overzicht").onclick = function () { toonPagina("overzicht"); };
+  $("dg-begin").onclick = function () { gaNaar(0); };
+  $("n-vorige").onclick = function () {
+    if (S.pagina === "overzicht") gaNaar(S.vragen.length - 1);
+    else if (S.pagina === "vraag" && S.i > 0) gaNaar(S.i - 1);
+    else toonPagina("info");
+  };
+  $("n-volgende").onclick = function () {
+    if (S.pagina === "info") gaNaar(0);
+    else if (S.pagina === "vraag" && S.i < S.vragen.length - 1) gaNaar(S.i + 1);
+    else toonPagina("overzicht");
+  };
+
+  function toonPagina(p) {
+    stopLezen();
+    S.pagina = p;
+    $("dg-vraagscherm").hidden = p !== "vraag"; $("dg-info").hidden = p !== "info"; $("dg-overzicht").hidden = p !== "overzicht";
+    var heeftVraag = p === "vraag";
+    ["t-markeer", "t-lees"].forEach(function (id) { $(id).disabled = !heeftVraag; });
+    if (p === "vraag") tekenVraag();
+    else {
+      $("dg-vrnr").textContent = p === "info" ? "Informatie" : "Overzicht"; $("dg-p").textContent = "";
+      $("t-markeer").setAttribute("aria-pressed", "false");
+      if (p === "info") tekenInfo(); else tekenOverzicht();
+    }
+    werkNummersBij();
+    $("dg-inhoud").scrollTop = 0;
+    var h = p === "vraag" ? $("h-vraag") : p === "info" ? $("h-info") : $("h-overzicht");
+    h.focus({ preventScroll: true });
+  }
+
+  /* ---------- info ---------- */
+  function tekenInfo() {
+    var e = S.bank.examens[S.ex], p = S.vragen.reduce(function (a, q) { return a + q.p; }, 0);
+    $("dg-infotekst").innerHTML =
+      "<p><b>" + esc(e.titel || e.bron) + "</b></p>" +
+      '<ul class="dg-uitleglijst"><li>Dit examen bestaat uit ' + S.vragen.length + " vragen. Je kunt maximaal " + p + " punten halen.</li>" +
+      (e.duur ? "<li>Het examen duurt " + e.duur + " minuten." + (S.st.eind ? " De klok rechtsboven loopt." : " Je oefent zonder klok.") + "</li>" : "") +
+      (e.hulpmiddelen ? "<li>Toegestane hulpmiddelen bij het echte examen: " + esc(e.hulpmiddelen) + ".</li>" : "") +
+      "<li>Met de nummers onderin ga je naar een vraag. In het <b>Overzicht</b> zie je welke vragen je nog moet maken. Daar lever je ook in.</li>" +
+      "<li>Dit examen is op papier gemaakt. Moet je tekenen of invullen op een uitwerkbijlage? Dat kan hier nog niet: maak die vraag op papier.</li></ul>" +
+      (S.st.ingeleverd ? '<p class="dg-melding">Je hebt dit examen ingeleverd. Je ziet nu bij elke vraag het correctievoorschrift.</p>' : "");
+    $("dg-begin").textContent = S.st.ingeleverd ? "Naar vraag 1 (nakijken)" : "Naar vraag 1";
+  }
+
+  /* ---------- vraag ---------- */
+  function tekenVraag() {
+    var q = S.vragen[S.i], s = soortVan(q), c = K.ctxOf(S.bank, q), f = S.bank.formules, dicht = S.st.ingeleverd;
+    $("dg-vrnr").textContent = "Vraag " + (S.i + 1) + " van " + S.vragen.length;
+    $("dg-p").textContent = q.p + "p";
+    $("h-vraag").textContent = "Vraag " + q.nr;
+    $("t-markeer").setAttribute("aria-pressed", String(!!S.st.mark[q.id]));
+    var scherm = $("dg-vraagscherm");
+    scherm.classList.toggle("zonder-bron", !c);
+    $("dg-bron").innerHTML = c ? "<h3>" + esc(c.titel || "Bron") + '</h3><div class="et-tekst">' + K.blocksHtml(q.ex, c.tekst, f) + "</div>" : "";
+    var a = S.st.antw[q.id], h = '<p class="dg-vraagnr">' + q.p + "p · vraag " + esc(q.nr) + "</p>";
+    if (s.type === "mk") {
+      h += '<div class="et-tekst">' + K.blocksHtml(q.ex, s.stam, f) + "</div>" +
+        '<div class="dg-mk" role="radiogroup" aria-label="Antwoordmogelijkheden">' + s.opties.map(function (o) {
+          return '<label class="dg-optie"><input type="radio" name="mk" value="' + o.l + '"' + (a === o.l ? " checked" : "") + (dicht ? " disabled" : "") +
+            "><b>" + o.l + '</b><span>' + K.runsHtml(q.ex, K.parseInline(o.t, f)) + "</span></label>";
+        }).join("") + "</div>";
+    } else if (s.type === "kl") {
+      h += '<div class="et-tekst">' + kleurGaten(q, s, a, dicht) + "</div>";
+    } else {
+      h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.tekst, f) + "</div>";
+      if (s.type === "teken" || s.type === "invul") {
+        h += '<p class="dg-later"><b>Op papier.</b> ' + (s.type === "teken" ? "Tekenen" : "Invullen") +
+          " op de uitwerkbijlage kan hier nog niet. Maak deze vraag op papier, of schrijf hieronder kort je antwoord.</p>";
+      }
+      if (s.type === "reken") {
+        h += '<p class="dg-label" id="lbl-veld">Jouw berekening</p><div class="dg-rekenbalk" role="toolbar" aria-label="Rekenvak">' +
+          '<button type="button" class="dg-klein" id="neem-over"' + (dicht ? " disabled" : "") + '>Uitkomst rekenmachine invoegen</button></div>';
+      } else h += '<p class="dg-label" id="lbl-veld">Jouw antwoord</p>';
+      h += '<textarea class="dg-veld" id="veld" aria-labelledby="lbl-veld" spellcheck="false"' + (dicht ? " disabled" : "") + ">" + esc(a || "") + "</textarea>";
+    }
+    $("dg-vraaginhoud").innerHTML = h;
+    schaalAfbeeldingen(scherm);
+    koppelInvoer(q, s);
+    $("dg-bronregel").textContent = K.bronregel(S.bank, q);
+    tekenNakijk(q);
+  }
+  function kleurGaten(q, s, a, dicht) {
+    var n = 0, html = K.blocksHtml(q.ex, q.tekst.replace(GAT, function () { return "\u0001" + (n++) + "\u0001"; }), S.bank.formules);
+    return html.replace(/\u0001(\d+)\u0001/g, function (_, i) {
+      i = +i; var g = s.gaten[i], gekozen = a ? a[i] : null, klasse = "", merk = "";
+      if (dicht && s.goed) {
+        var ok = String(gekozen) === String(s.goed[i]);
+        klasse = ok ? " is-goed" : " is-fout";
+        merk = '<span class="dg-merk' + klasse + '" aria-hidden="true">' + (ok ? "✓" : "✗") + "</span>";
+      }
+      return '<select class="dg-gat' + klasse + '" data-gat="' + i + '" aria-label="Keuze ' + (i + 1) + '"' + (dicht ? " disabled" : "") + '><option value="">&nbsp;</option>' +
+        g.opties.map(function (o, j) { return '<option value="' + j + '"' + (String(gekozen) === String(j) ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" + merk;
+    });
+  }
+  function koppelInvoer(q, s) {
+    if (S.st.ingeleverd) return;
+    var zet = function (v) { S.st.antw[q.id] = v; bewaar(); werkNummersBij(); };
+    if (s.type === "mk") {
+      $("dg-vraaginhoud").querySelectorAll('input[name="mk"]').forEach(function (r) { r.onchange = function () { zet(r.value); }; });
+    } else if (s.type === "kl") {
+      var sel = $("dg-vraaginhoud").querySelectorAll("select.dg-gat");
+      sel.forEach(function (x) {
+        x.onchange = function () {
+          var lijst = Array.prototype.map.call(sel, function (y) { return y.value === "" ? null : +y.value; });
+          zet(lijst);
+        };
+      });
+    } else {
+      var v = $("veld"), wacht = null;
+      v.oninput = function () { clearTimeout(wacht); wacht = setTimeout(function () { zet(v.value); }, 250); };
+      v.onblur = function () { clearTimeout(wacht); zet(v.value); };
+      if ($("neem-over")) $("neem-over").onclick = function () { voegIn(v, RK.uitkomst || ""); };
+    }
+  }
+  /* afbeeldingen zijn op ca. 150 dpi gemaakt: tonen op 0,64 × = examengrootte (96 px per inch) */
+  function schaalAfbeeldingen(root) {
+    root.querySelectorAll("img.et-img").forEach(function (img) {
+      var zet = function () { if (img.naturalWidth) img.style.width = Math.round(img.naturalWidth * 0.64) + "px"; };
+      if (img.complete) zet(); else img.addEventListener("load", zet, { once: true });
+    });
+  }
+
+  /* ---------- overzicht en inleveren ---------- */
+  function tekenOverzicht() {
+    var max = S.vragen.reduce(function (a, q) { return a + q.p; }, 0), open = S.vragen.filter(function (q) { return !beantwoord(q); }).length;
+    var dicht = S.st.ingeleverd;
+    $("dg-ovtekst").innerHTML = dicht ? "Klik op een vraagnummer om je antwoord en het correctievoorschrift te zien."
+      : "Controleer of alle vragen beantwoord zijn. Klik op het vraagnummer om meteen naar de vraag te gaan.<br>Maximaal aantal punten voor dit examen: " + max;
+    $("dg-raster").innerHTML = S.vragen.map(function (q, i) {
+      var antw = beantwoord(q), mark = !!S.st.mark[q.id], sc = S.st.score[q.id], rechts;
+      if (dicht) rechts = sc == null ? '<span>? / ' + q.p + "p</span>" : '<span class="' + (sc === q.p ? "is-goed" : "") + '">' + sc + " / " + q.p + "p</span>";
+      else rechts = "<span>" + q.p + "p</span>";
+      return '<div class="dg-vak"><button type="button" data-i="' + i + '" class="' + (antw ? "is-antw " : "") + (mark ? "is-mark" : "") + '" aria-label="Vraag ' + esc(q.nr) +
+        (antw ? ", beantwoord" : ", onbeantwoord") + (mark ? ", gemarkeerd" : "") + '">' + esc(q.nr) + "</button>" + rechts + "</div>";
+    }).join("");
+    var n = S.vragen.length, kol = Math.max(1, Math.floor(($("dg-raster").clientWidth + 22) / 146));
+    $("dg-raster").style.gridTemplateRows = "repeat(" + Math.max(Math.min(8, n), Math.ceil(n / kol)) + ",auto)";
+    $("dg-raster").querySelectorAll("button").forEach(function (b) { b.onclick = function () { gaNaar(+b.getAttribute("data-i")); }; });
+    var h;
+    if (!dicht) {
+      h = "<p>" + (open ? "Je hebt nog <b>" + open + (open === 1 ? " vraag" : " vragen") + "</b> niet beantwoord." : "Je hebt alle vragen beantwoord.") +
+        " Lever je in, dan kun je je antwoorden niet meer veranderen. Daarna kijk je zelf na met het correctievoorschrift.</p>" +
+        '<div class="dg-knoprij"><button type="button" class="dg-knop" id="lever-in">Inleveren</button>' +
+        '<button type="button" class="dg-knop is-licht" id="stop">Stoppen (later verder)</button></div>' +
+        '<div id="zeker" class="dg-knoprij" hidden><p>Weet je het zeker?</p><button type="button" class="dg-knop" id="lever-ja">Ja, inleveren</button>' +
+        '<button type="button" class="dg-knop is-licht" id="lever-nee">Nee, terug</button></div>';
+    } else {
+      var behaald = 0, nagekeken = 0;
+      S.vragen.forEach(function (q) { if (S.st.score[q.id] != null) { behaald += S.st.score[q.id]; nagekeken++; } });
+      h = "<p><b>Score: " + behaald + " van " + max + " punten.</b> " + (nagekeken < S.vragen.length ? "Nog " + (S.vragen.length - nagekeken) +
+        " vragen zelf nakijken: open de vraag en kies je punten." : "Alle vragen zijn nagekeken.") + "</p>" + onderwerpen() +
+        '<div class="dg-knoprij"><button type="button" class="dg-knop" id="opnieuw">Opnieuw maken</button>' +
+        '<button type="button" class="dg-knop is-licht" id="stop">Ander examen</button></div>' +
+        '<div id="zeker" class="dg-knoprij" hidden><p>Al je antwoorden en punten van dit examen worden gewist.</p><button type="button" class="dg-knop" id="wis-ja">Ja, wis en begin opnieuw</button>' +
+        '<button type="button" class="dg-knop is-licht" id="lever-nee">Nee</button></div>';
+    }
+    $("dg-inlever").innerHTML = h;
+    $("stop").onclick = sluitExamen;
+    if ($("lever-in")) $("lever-in").onclick = function () { $("zeker").hidden = false; $("lever-ja").focus(); };
+    if ($("opnieuw")) $("opnieuw").onclick = function () { $("zeker").hidden = false; $("wis-ja").focus(); };
+    if ($("lever-nee")) $("lever-nee").onclick = function () { $("zeker").hidden = true; };
+    if ($("lever-ja")) $("lever-ja").onclick = inleveren;
+    if ($("wis-ja")) $("wis-ja").onclick = function () {
+      wis(sleutel(S.ex)); var ex = S.ex; S.st = null; openExamen(ex);
+    };
+  }
+  function onderwerpen() {
+    var per = {};
+    S.vragen.forEach(function (q) {
+      var g = q._groepen[0] || "overig", sc = S.st.score[q.id];
+      if (sc == null) return;
+      per[g] = per[g] || [0, 0]; per[g][0] += sc; per[g][1] += q.p;
+    });
+    var ids = Object.keys(per).sort();
+    if (!ids.length) return "";
+    var naam = {}; S.bank.groepen.forEach(function (g) { naam[g.id] = g.code + " " + g.naam; });
+    return '<ul class="et-staven dg-staven">' + ids.map(function (g) {
+      var p = per[g], pc = Math.round(100 * p[0] / p[1]);
+      return '<li class="et-staaf"><span>' + esc(naam[g] || g) + "</span><span>" + p[0] + " / " + p[1] + '</span><i><b style="width:' + pc + '%"></b></i></li>';
+    }).join("") + "</ul>";
+  }
+  function inleveren() {
+    S.st.ingeleverd = true; S.st.ingeleverdOp = Date.now();
+    S.vragen.forEach(function (q) { var a = autoScore(q); if (a != null) S.st.score[q.id] = a; });
+    bewaar(); stopKlok(); $("dg-klok").hidden = true; $("dg-tijdom").hidden = true;
+    S.vragen.forEach(function (q) { if (S.st.score[q.id] != null) naarTrainer(q, S.st.score[q.id]); });
+    $("dg-extitel").textContent += " · nakijken";
+    toonPagina("overzicht");
+  }
+  /* De punten tellen ook mee in Mijn voortgang van de Examentrainer (zelfde vorm: {Bank-ID: [punten, max, tijd]}). */
+  function naarTrainer(q, p) {
+    try {
+      var k = "examentrainer_voortgang_" + S.vak.id, v = JSON.parse(localStorage.getItem(k) || "{}") || {};
+      v[q.id] = [p, q.p, Date.now()]; localStorage.setItem(k, JSON.stringify(v));
+    } catch (e) {}
+  }
+
+  /* ---------- nakijken per vraag ---------- */
+  function tekenNakijk(q) {
+    var vak = $("dg-nakijk");
+    if (!S.st.ingeleverd) { vak.hidden = true; vak.innerHTML = ""; return; }
+    var s = soortVan(q), auto = autoScore(q), h = "<h3>Correctievoorschrift</h3>";
+    if (s.type === "mk") h += '<p class="dg-auto">' + (S.st.antw[q.id] === s.goed ? "✓ Goed: " : "✗ Het goede antwoord is ") + s.goed +
+      (S.st.antw[q.id] && S.st.antw[q.id] !== s.goed ? ". Jij koos " + esc(S.st.antw[q.id]) + "." : S.st.antw[q.id] ? "." : ". Je hebt niets gekozen.") + "</p>";
+    h += '<div class="et-tekst">' + K.blocksHtml(q.ex, q.cv, S.bank.formules) + "</div>";
+    h += '<p class="dg-label" id="lbl-score">' + (auto != null ? "Punten (automatisch nagekeken; pas aan als het niet klopt)" : "Hoeveel punten geef je jezelf?") + "</p>" +
+      '<div class="ol-seg" id="score" role="group" aria-labelledby="lbl-score"></div>';
+    vak.innerHTML = h; vak.hidden = false;
+    schaalAfbeeldingen(vak);
+    var seg = $("score"), items = [];
+    for (var p = 0; p <= q.p; p++) items.push(p);
+    seg.innerHTML = items.map(function (p) { return '<button type="button" data-p="' + p + '" aria-pressed="' + (S.st.score[q.id] === p) + '">' + p + "</button>"; }).join("");
+    seg.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () {
+        var p = +b.getAttribute("data-p"); S.st.score[q.id] = p; bewaar(); naarTrainer(q, p);
+        seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      };
+    });
+  }
+
+  /* ---------- hulpmiddel: vergroten ---------- */
+  var ZOOMS = [1, 1.25, 1.5];
+  $("t-loep").onclick = function () {
+    S.zoom = ZOOMS[(ZOOMS.indexOf(S.zoom) + 1) % ZOOMS.length];
+    $("dg-inhoud").style.zoom = S.zoom === 1 ? "" : String(S.zoom);
+    $("t-loep").setAttribute("aria-pressed", String(S.zoom !== 1));
+    $("t-loep").title = "Vergroten (nu " + Math.round(S.zoom * 100) + "%)";
+    $("t-loep").setAttribute("aria-label", "Vergroten, nu " + Math.round(S.zoom * 100) + " procent");
+  };
+
+  /* ---------- hulpmiddel: markeren ---------- */
+  $("t-markeer").onclick = function () {
+    var q = S.vragen[S.i]; if (!q) return;
+    if (S.st.mark[q.id]) delete S.st.mark[q.id]; else S.st.mark[q.id] = 1;
+    bewaar(); $("t-markeer").setAttribute("aria-pressed", String(!!S.st.mark[q.id])); werkNummersBij();
+  };
+
+  /* ---------- hulpmiddel: voorlezen (spraak van de browser zelf) ---------- */
+  var spraak = window.speechSynthesis;
+  if (!spraak) ["t-lees", "t-leesselectie"].forEach(function (id) { $(id).disabled = true; $(id).title = "Voorlezen werkt niet in deze browser"; });
+  function stopLezen() {
+    if (spraak) spraak.cancel();
+    ["t-lees", "t-leesselectie"].forEach(function (id) { $(id).setAttribute("aria-pressed", "false"); });
+  }
+  function lees_voor(tekst, knop) {
+    if (!spraak) return;
+    var bezig = knop.getAttribute("aria-pressed") === "true";
+    stopLezen();
+    if (bezig || !tekst.trim()) return;
+    var u = new SpeechSynthesisUtterance(tekst.replace(/\s+/g, " "));
+    u.lang = "nl-NL";
+    var stem = spraak.getVoices().filter(function (v) { return /^nl/i.test(v.lang); })[0];
+    if (stem) u.voice = stem;
+    u.rate = 0.95;
+    u.onend = u.onerror = function () { knop.setAttribute("aria-pressed", "false"); };
+    knop.setAttribute("aria-pressed", "true");
+    spraak.speak(u);
+  }
+  $("t-lees").onclick = function () {
+    var kloon = $("dg-vraaginhoud").cloneNode(true);
+    kloon.querySelectorAll("select").forEach(function (s) { s.replaceWith(" … "); });
+    kloon.querySelectorAll("textarea,.dg-rekenbalk").forEach(function (x) { x.remove(); });
+    lees_voor(kloon.textContent, $("t-lees"));
+  };
+  var laatsteSelectie = "";
+  document.addEventListener("selectionchange", function () { var s = String(window.getSelection() || ""); if (s.trim()) laatsteSelectie = s; });
+  $("t-leesselectie").onmousedown = function (e) { e.preventDefault(); };
+  $("t-leesselectie").onclick = function () {
+    var s = String(window.getSelection() || "") || laatsteSelectie;
+    if (!s.trim() && $("t-leesselectie").getAttribute("aria-pressed") !== "true") {
+      melding("Selecteer eerst een stukje tekst. Tik daarna op deze knop."); return;
+    }
+    lees_voor(s, $("t-leesselectie"));
+  };
+  function melding(t) {
+    var el = $("dg-tijdom").cloneNode(false); el.removeAttribute("id"); el.hidden = false; el.setAttribute("role", "status"); el.textContent = t;
+    $("dg-inhoud").insertBefore(el, $("dg-inhoud").firstChild);
+    setTimeout(function () { el.remove(); }, 4000);
+  }
+
+  /* ---------- vensters (verschuifbaar) ---------- */
+  var KNOP_VAN = { "p-reken": "t-reken", "p-formule": "t-formule", "p-letter": "t-letter", "p-help": "t-help" };
+  function wissel(paneelId) {
+    var p = $(paneelId), knop = $(KNOP_VAN[paneelId]), open = p.hidden;
+    p.hidden = !open; knop.setAttribute("aria-expanded", String(open));
+    if (open) {
+      if (paneelId === "p-help") tekenHelp();
+      if (paneelId === "p-formule") tekenFormulekaart(null);
+      var eerste = p.querySelector(paneelId === "p-reken" ? "#rk-invoer" : ".dg-paneelinhoud button, .dg-sluit");
+      if (eerste) eerste.focus();
+    } else knop.focus();
+  }
+  Object.keys(KNOP_VAN).forEach(function (pid) {
+    $(KNOP_VAN[pid]).onclick = function () { wissel(pid); };
+    $(pid).querySelector(".dg-sluit").onclick = function () { wissel(pid); };
+    $(pid).addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); wissel(pid); } });
+    sleepbaar($(pid), $(pid).querySelector(".dg-paneelkop"));
+  });
+  function sleepbaar(el, greep) {
+    greep.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
+      if (window.matchMedia("(max-width:820px)").matches) return;
+      var r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      greep.setPointerCapture(e.pointerId);
+      function zet(ev) {
+        el.style.left = Math.max(0, Math.min(window.innerWidth - 60, ev.clientX - dx)) + "px";
+        el.style.top = Math.max(0, Math.min(window.innerHeight - 40, ev.clientY - dy)) + "px";
+      }
+      function los() { greep.removeEventListener("pointermove", zet); greep.removeEventListener("pointerup", los); }
+      greep.addEventListener("pointermove", zet); greep.addEventListener("pointerup", los);
+    });
+  }
+
+  /* ---------- letterplankje ---------- */
+  var LETTERS = ["€", "è", "é", "ë", "ê", "ï", "ö", "à", "á", "§", "±", "+", "°", "²", "³", "Ω", "η", "ρ", "½", "¼", "¾", "μ", "·", "×", "÷", "≈", "Δ", "→", "≙"];
+  var laatsteVeld = null;
+  document.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("textarea.dg-veld, #rk-invoer")) laatsteVeld = e.target; });
+  $("lp-toetsen").innerHTML = LETTERS.map(function (l) { return '<button type="button" aria-label="Teken ' + l + '">' + l + "</button>"; }).join("");
+  $("lp-toetsen").querySelectorAll("button").forEach(function (b) {
+    b.onmousedown = function (e) { e.preventDefault(); };
+    b.onclick = function () {
+      var v = laatsteVeld && document.body.contains(laatsteVeld) && !laatsteVeld.disabled ? laatsteVeld : $("veld");
+      if (!v || v.disabled) { melding("Klik eerst in een antwoordvak."); return; }
+      voegIn(v, b.textContent);
+    };
+  });
+  function voegIn(v, t) {
+    var a = v.selectionStart == null ? v.value.length : v.selectionStart, b = v.selectionEnd == null ? a : v.selectionEnd;
+    v.value = v.value.slice(0, a) + t + v.value.slice(b);
+    v.focus(); v.selectionStart = v.selectionEnd = a + t.length;
+    v.dispatchEvent(new Event("input"));
+  }
+
+  /* ---------- rekenmachine (eigen parser, geen eval) ---------- */
+  var RK = { uitkomst: "" };
+  var TOETSEN = [["7"], ["8"], ["9"], ["÷", "op"], ["C", "op"], ["4"], ["5"], ["6"], ["×", "op"], ["⌫", "op"], ["1"], ["2"], ["3"], ["−", "op"], ["(", "op"],
+    ["0"], [","], ["^", "op"], ["+", "op"], [")", "op"], ["√", "op"], ["x²", "op"], ["π", "op"], ["E", "op"], ["=", "is"]];
+  $("rk-toetsen").innerHTML = TOETSEN.map(function (t) {
+    var label = { "÷": "delen", "×": "keer", "−": "min", "⌫": "wis laatste teken", "C": "wis alles", "^": "macht", "√": "wortel", "x²": "kwadraat", "E": "maal tien tot de macht" }[t[0]];
+    return '<button type="button" class="' + (t[1] ? "is-" + t[1] : "") + '"' + (label ? ' aria-label="' + label + '"' : "") + ">" + t[0] + "</button>";
+  }).join("");
+  $("rk-toetsen").querySelectorAll("button").forEach(function (b) {
+    b.onclick = function () {
+      var t = b.textContent, inv = $("rk-invoer");
+      if (t === "C") { inv.value = ""; $("rk-uit").textContent = "0"; }
+      else if (t === "⌫") inv.value = inv.value.slice(0, -1);
+      else if (t === "=") reken();
+      else if (t === "x²") inv.value += "^2";
+      else if (t === "√") inv.value += "√(";
+      else inv.value += t;
+      if (t !== "=") inv.focus();
+    };
+  });
+  $("rk-invoer").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); reken(); } });
+  function reken() {
+    var w = bereken($("rk-invoer").value);
+    if (w === null || !isFinite(w)) { $("rk-uit").textContent = "Fout"; return; }
+    var t = toonGetal(w);
+    $("rk-uit").textContent = t; RK.uitkomst = t;
+  }
+  function toonGetal(w) {
+    var t = Math.abs(w) >= 1e10 || (Math.abs(w) < 1e-6 && w !== 0) ? w.toExponential(6).replace(/\.?0+e/, "e") : String(parseFloat(w.toPrecision(10)));
+    return t.replace(".", ",").replace("e+", "E").replace("e-", "E-");
+  }
+  function bereken(s) {
+    s = String(s).replace(/\s+/g, "").replace(/,/g, ".").replace(/[×*·]/g, "*").replace(/[÷:\/]/g, "/").replace(/[−–]/g, "-").replace(/²/g, "^2").replace(/³/g, "^3");
+    var i = 0;
+    function kijk() { return s[i]; }
+    function getal() {
+      var m = s.slice(i).match(/^(\d+\.?\d*|\.\d+)(E[+-]?\d+)?/i);
+      if (!m) return null;
+      i += m[0].length; return parseFloat(m[1] + (m[2] ? "e" + m[2].slice(1) : ""));
+    }
+    function primair() {
+      var c = kijk();
+      if (c === "(") { i++; var w = som(); if (kijk() !== ")") { if (i < s.length) throw 0; } else i++; return w; }
+      if (c === "π") { i++; return Math.PI; }
+      var g = getal(); if (g === null) throw 0; return g;
+    }
+    function eenterm() {
+      var c = kijk();
+      if (c === "-") { i++; return -eenterm(); }
+      if (c === "+") { i++; return eenterm(); }
+      if (c === "√") { i++; return Math.sqrt(eenterm()); }
+      var b = primair();
+      if (kijk() === "^") { i++; return Math.pow(b, eenterm()); }
+      return b;
+    }
+    function term() {
+      var w = eenterm();
+      while (kijk() === "*" || kijk() === "/" || kijk() === "(" || kijk() === "π" || kijk() === "√") {
+        var op = kijk();
+        if (op === "*" || op === "/") { i++; var r = eenterm(); w = op === "*" ? w * r : w / r; }
+        else w *= eenterm();   // 2(3) of 2π
+      }
+      return w;
+    }
+    function som() {
+      var w = term();
+      while (kijk() === "+" || kijk() === "-") { var op = s[i++], r = term(); w = op === "+" ? w + r : w - r; }
+      return w;
+    }
+    try { if (!s) return null; var w = som(); return i === s.length ? w : null; } catch (e) { return null; }
+  }
+  window.DGTest = { reken: bereken, soort: function (q) { return soortVan(q); }, staat: function () { return S; } };   // voor de test
+
+  /* ---------- formulekaart ---------- */
+  function br(t, n) { return '<span class="dg-br"><span>' + t + "</span><span>" + n + "</span></span>"; }
+  var NASK1 = [
+    ["Beweging en kracht", [
+      ["beweging met constante snelheid", ["s<sub>e</sub> − s<sub>b</sub> = v · t", "s = v · t"]],
+      ["gemiddelde snelheid", ["v<sub>gem</sub> = " + br("s<sub>e</sub> − s<sub>b</sub>", "t"), "v<sub>gem</sub> = " + br("s", "t")]],
+      ["zwaartekracht", ["F<sub>z</sub> = m · g"]],
+      ["druk", ["p = " + br("F", "A")]],
+      ["kinetische energie (bewegingsenergie)", ["E<sub>k</sub> = <span class=n>0,5</span> · m · v<sup>2</sup>"]],
+      ["potentiële energie (zwaarte-energie)", ["E<sub>z</sub> = m · g · h"]],
+      ["moment", ["M = F · l"]]]],
+    ["Geluid", [
+      ["geluidssnelheid", ["v<sub>geluid</sub> = " + br("s", "t")]],
+      ["frequentie", ["f = " + br("<span class=n>1</span>", "T")]],
+      ["trillingstijd", ["T = " + br("<span class=n>1</span>", "f")]]]],
+    ["Vaste stoffen, vloeistoffen en gassen", [
+      ["dichtheid", ["ρ = " + br("m", "V")]]]],
+    ["Energie", [
+      ["capaciteit", ["C = I · t"]],
+      ["vermogen", ["P = " + br("E", "t")]],
+      ["rendement", ["η = " + br("P<sub>af</sub>", "P<sub>op</sub>") + " <span class=n>× 100%</span>", "η = " + br("E<sub>af</sub>", "E<sub>op</sub>") + " <span class=n>× 100%</span>"]]]],
+    ["Elektriciteit", [
+      ["weerstand", ["R = " + br("U", "I")]],
+      ["vermogen", ["P = U · I"]],
+      ["energie", ["E = P · t"]],
+      ["serieschakeling", ["R<sub>v</sub> = R<sub>1</sub> + R<sub>2</sub> + …"]],
+      ["stroomvertakkingen", ["I = I<sub>1</sub> + I<sub>2</sub>"]],
+      ["parallelschakeling", [br("<span class=n>1</span>", "R<sub>v</sub>") + " = " + br("<span class=n>1</span>", "R<sub>1</sub>") + " + " + br("<span class=n>1</span>", "R<sub>2</sub>"),
+        "R<sub>v</sub> = " + br("R<sub>1</sub> · R<sub>2</sub>", "R<sub>1</sub> + R<sub>2</sub>")]],
+      ["transformator", [br("n<sub>p</sub>", "n<sub>s</sub>") + " = " + br("U<sub>p</sub>", "U<sub>s</sub>")]],
+      ["vermogen bij een ideale trafo", ["P<sub>p</sub> = P<sub>s</sub>"]]]]
+  ];
+  var FORMULEKAART = { "nask1-kb": NASK1 };
+  function tekenFormulekaart(deel) {
+    var kaart = FORMULEKAART[S.vak.id], inh = $("fk-inhoud");
+    if (!kaart) { inh.innerHTML = "<p>Voor dit vak is er geen formulekaart.</p>"; return; }
+    $("ph-formule").textContent = deel == null ? "Formulekaart" : "Formulekaart › " + kaart[deel][0];
+    if (deel == null) {
+      inh.innerHTML = kaart.map(function (d, i) { return '<button type="button" class="dg-fkknop" data-d="' + i + '">' + d[0] + "</button>"; }).join("") +
+        '<p class="ol-muted et-klein">Formules zoals op de formulekaart bij de digitale examens. Bij de oude papieren examens gebruikte je de Binas.</p>';
+      inh.querySelectorAll("button").forEach(function (b) { b.onclick = function () { tekenFormulekaart(+b.getAttribute("data-d")); }; });
+    } else {
+      inh.innerHTML = '<button type="button" class="dg-fkknop is-terug" id="fk-terug">‹ Formulekaart</button>' + kaart[deel][1].map(function (r) {
+        return '<div class="dg-fkrij"><span>' + r[0] + ":</span><span>" + r[1].map(function (f) { return '<span class="dg-fk">' + f + "</span>"; }).join("<br>") + "</span></div>";
+      }).join("");
+      $("fk-terug").onclick = function () { tekenFormulekaart(null); $("fk-inhoud").querySelector("button").focus(); };
+      $("fk-terug").focus();
+    }
+  }
+
+  /* ---------- uitleg ---------- */
+  var HULP = {
+    mk: "<b>Meerkeuzevraag.</b> Klik op het goede antwoord. Je kunt je keuze veranderen tot je inlevert.",
+    kl: "<b>Maak de zin compleet.</b> Klik op een keuzelijst in de zin en kies het goede woord. Doe dat bij elke keuzelijst.",
+    reken: "<b>Rekenvraag.</b> Schrijf je berekening op: de formule, de ingevulde getallen en de uitkomst met de eenheid. " +
+      "Met <i>Uitkomst rekenmachine invoegen</i> zet je de laatste uitkomst van de rekenmachine in je antwoord.",
+    open: "<b>Open vraag.</b> Typ je antwoord in het vak. Schrijf in hele zinnen als dat gevraagd wordt.",
+    teken: "<b>Tekenvraag.</b> Tekenen op de uitwerkbijlage kan hier nog niet. Maak deze vraag op papier of beschrijf je tekening.",
+    invul: "<b>Invullen op de uitwerkbijlage.</b> Dat kan hier nog niet in het plaatje. Schrijf je antwoorden in het vak, in de goede volgorde."
+  };
+  function tekenHelp() {
+    var q = S.pagina === "vraag" ? S.vragen[S.i] : null;
+    $("help-inhoud").innerHTML = (q ? "<p>" + HULP[soortVan(q).type] + "</p>" : "") +
+      '<ul class="dg-uitleglijst"><li>Met <b>Vorige</b>, <b>Volgende</b> en de nummers onderin ga je naar een andere vraag.</li>' +
+      "<li><b>Overzicht</b> laat zien welke vragen je hebt beantwoord of gemarkeerd. Daar lever je ook in.</li>" +
+      "<li>De <b>meetlat</b> verschuif je door hem te slepen. Met de rode stip draai je hem. Met het toetsenbord: pijltjes om te schuiven, R om te draaien.</li>" +
+      "<li>De meetlat meet op examengrootte. Op een klein scherm of als je vergroot, worden plaatjes kleiner of groter; meten klopt dan niet.</li>" +
+      "<li>Vensters verschuif je aan de titelbalk. Sluiten kan met × of met Esc.</li></ul>";
+  }
+
+  /* ---------- meetlat ---------- */
+  var ML = { x: 120, y: 160, hoek: 0, cm: 10 };
+  (function tekenLat() {
+    var w = ML.cm * PX_PER_CM, s = '<svg width="' + (w + 24) + '" height="42" aria-hidden="true">';
+    for (var mm = 0; mm <= ML.cm * 10; mm++) {
+      var x = 12 + mm * PX_PER_CM / 10, l = mm % 10 === 0 ? 16 : mm % 5 === 0 ? 11 : 7;
+      s += '<line x1="' + x.toFixed(2) + '" y1="0" x2="' + x.toFixed(2) + '" y2="' + l + '" stroke="#222" stroke-width="' + (mm % 10 ? 0.7 : 1.1) + '"/>';
+      if (mm % 10 === 0) s += '<text x="' + x.toFixed(2) + '" y="31" font-size="11" text-anchor="middle" font-family="Arial,sans-serif" fill="#222">' + (mm / 10) + (mm === 0 ? " cm" : "") + "</text>";
+    }
+    $("lat").innerHTML = s + "</svg>";
+  })();
+  function zetLat() {
+    var el = $("meetlat");
+    el.style.transform = "translate(" + ML.x + "px," + ML.y + "px) rotate(" + ML.hoek + "deg)";
+    el.setAttribute("aria-valuenow", String(Math.round(ML.hoek)));
+    el.setAttribute("aria-valuetext", Math.round(((ML.hoek % 360) + 360) % 360) + " graden");
+  }
+  $("t-meetlat").onclick = function () {
+    var el = $("meetlat"), aan = el.hidden;
+    el.hidden = !aan; $("t-meetlat").setAttribute("aria-pressed", String(aan));
+    if (aan) { ML.x = Math.max(8, Math.min(ML.x, window.innerWidth - 80)); ML.y = Math.max(60, Math.min(ML.y, window.innerHeight - 120)); zetLat(); el.focus(); }
+  };
+  (function () {
+    var el = $("meetlat");
+    el.addEventListener("pointerdown", function (e) {
+      var draai = e.target.classList.contains("dg-draai");
+      el.setPointerCapture(e.pointerId); e.preventDefault();
+      var sx = e.clientX, sy = e.clientY, x0 = ML.x, y0 = ML.y;
+      var draaiL = e.target.id === "draai-l", L = ML.cm * PX_PER_CM, rad = ML.hoek * Math.PI / 180;
+      // draaipunt: het nulpunt (rechter stip) of het 10-cm-punt (linker stip)
+      var nx = ML.x + 24, ny = ML.y + 6, ex = nx + L * Math.cos(rad), ey = ny + L * Math.sin(rad);
+      function zet(ev) {
+        if (!draai) { ML.x = x0 + ev.clientX - sx; ML.y = y0 + ev.clientY - sy; }
+        else if (!draaiL) { ML.hoek = Math.atan2(ev.clientY - ny, ev.clientX - nx) * 180 / Math.PI; }
+        else {
+          var h = Math.atan2(ey - ev.clientY, ex - ev.clientX);
+          ML.hoek = h * 180 / Math.PI;
+          ML.x = ex - L * Math.cos(h) - 24; ML.y = ey - L * Math.sin(h) - 6;
+        }
+        zetLat();
+      }
+      function los() { el.removeEventListener("pointermove", zet); el.removeEventListener("pointerup", los); el.style.cursor = ""; }
+      el.addEventListener("pointermove", zet); el.addEventListener("pointerup", los);
+      el.style.cursor = "grabbing";
+    });
+    el.addEventListener("keydown", function (e) {
+      var st = e.shiftKey ? 10 : 1;
+      if (e.key === "ArrowLeft") ML.x -= st; else if (e.key === "ArrowRight") ML.x += st;
+      else if (e.key === "ArrowUp") ML.y -= st; else if (e.key === "ArrowDown") ML.y += st;
+      else if (e.key === "r" || e.key === "R") ML.hoek += e.shiftKey ? -15 : 1;
+      else if (e.key === "Escape") { $("t-meetlat").click(); $("t-meetlat").focus(); return; }
+      else return;
+      e.preventDefault(); zetLat();
+    });
+  })();
+
+  window.addEventListener("pagehide", function () { if (S.st && S.ex) bewaar(); });
+  laad();
+})();

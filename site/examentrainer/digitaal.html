@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitaal examen oefenen</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Maak een oud centraal examen op de computer, met dezelfde knoppen en hulpmiddelen als bij een digitaal examen.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="examentrainer.css?v=5e483bb9ba">
+<link rel="stylesheet" href="digitaal.css?v=81f6732579">
+<link rel="stylesheet" href="lib/katex/katex.min.css?v=1909512735">
+</head>
+<body data-vak="scheikunde" class="dg">
+
+<!-- ================= Startscherm ================= -->
+<div class="wrap ol-wrap" id="start">
+  <header class="ol-head">
+    <div>
+      <h1 class="ol-title et-logo">Digitaal examen oefenen</h1>
+      <p class="ol-lead">Maak een oud centraal examen op de computer. De knoppen en hulpmiddelen lijken op die van het digitale examen.</p>
+    </div>
+  </header>
+  <main class="dg-start">
+    <p id="laden" class="ol-muted">De examens worden geladen…</p>
+    <section class="ol-card" id="kies" hidden aria-labelledby="h-kies">
+      <h2 class="ol-sr" id="h-kies" tabindex="-1">Kies een examen</h2>
+      <div>
+        <h3 class="ol-h2" id="lbl-vak">Vak</h3>
+        <div class="ol-seg dg-vakken" id="vakken" role="group" aria-labelledby="lbl-vak"></div>
+      </div>
+      <label class="ol-check dg-tijdkeuze"><input type="checkbox" id="met-tijd"> <span>Met examentijd (de klok loopt)</span></label>
+      <div>
+        <h3 class="ol-h2" id="lbl-ex">Examen</h3>
+        <ul class="et-exlijst" id="ex-lijst" aria-labelledby="lbl-ex"></ul>
+      </div>
+      <p class="ol-muted et-klein">Je antwoorden blijven bewaard in deze browser, ook als je stopt. Er gaat niets naar een server.
+        Wil je per onderwerp oefenen? Gebruik dan de <a href="index.html">Examentrainer</a>.</p>
+    </section>
+  </main>
+  <footer class="et-voet ol-muted et-klein">
+    <p>Vragen: Centraal Examen © Staat der Nederlanden, via Examenblad.nl. Dit is een eigen oefenomgeving van Oefenlab, niet de officiële examensoftware.</p>
+  </footer>
+</div>
+
+<!-- ================= Examenscherm ================= -->
+<div class="dg-examen" id="examen" hidden>
+  <header class="dg-kop">
+    <div class="dg-titel">
+      <span class="dg-extitel" id="dg-extitel"></span>
+      <span class="dg-vrnr"><b id="dg-vrnr"></b><span id="dg-p"></span></span>
+    </div>
+    <div class="dg-tools" role="toolbar" aria-label="Hulpmiddelen">
+      <button type="button" class="dg-tool" id="t-loep" aria-pressed="false" title="Vergroten" aria-label="Vergroten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M9.6 14.4 3.5 20.5"/></svg></button>
+      <button type="button" class="dg-tool" id="t-markeer" aria-pressed="false" title="Markeer deze vraag" aria-label="Markeer deze vraag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4L17 12H6"/></svg></button>
+      <button type="button" class="dg-tool" id="t-lees" aria-pressed="false" title="Lees de vraag voor" aria-label="Lees de vraag voor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      <button type="button" class="dg-tool" id="t-leesselectie" aria-pressed="false" title="Lees de geselecteerde tekst voor" aria-label="Lees de geselecteerde tekst voor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h9l3 3v6M4 3v18h7M7 8h6M7 11h5M7 14h3"/><path d="M13 15h2.5l3-2.5v9l-3-2.5H13z"/></svg></button>
+      <button type="button" class="dg-tool" id="t-help" title="Uitleg" aria-label="Uitleg" aria-expanded="false" aria-controls="p-help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.6 2.8c-.6.2-.8.7-.8 1.3v.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
+      <span class="dg-scheid" aria-hidden="true"></span>
+      <button type="button" class="dg-tool" id="t-reken" title="Rekenmachine" aria-label="Rekenmachine" aria-expanded="false" aria-controls="p-reken">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><rect x="7.5" y="5" width="9" height="4"/><path d="M8 12.5h.01M12 12.5h.01M16 12.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01M8 18.5h.01M12 18.5h.01M16 18.5h.01" stroke-width="2.4"/></svg></button>
+      <button type="button" class="dg-tool" id="t-formule" title="Formulekaart" aria-label="Formulekaart" aria-expanded="false" aria-controls="p-formule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12.5 7.5c-1.6-.4-2.3.4-2.5 1.7l-1.3 7.6c-.2 1.3-.9 2-2.4 1.7M7.8 11h4.4M13 12l4 4.5M17 12l-4 4.5"/></svg></button>
+      <button type="button" class="dg-tool" id="t-meetlat" aria-pressed="false" title="Meetlat" aria-label="Meetlat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 11.5l2 2M9.5 9l1.5 1.5M12 6.5l2 2M14.5 4.5 16 6"/></svg></button>
+      <button type="button" class="dg-tool" id="t-letter" title="Letterplankje" aria-label="Letterplankje" aria-expanded="false" aria-controls="p-letter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15.5 16.5c-.8.6-1.8 1-2.9 1-2.4 0-3.9-1.8-3.9-4.2s1.5-4.3 3.7-4.3 3.4 1.8 3.4 4H8.8"/><circle cx="10" cy="6" r=".5" fill="currentColor"/><circle cx="14" cy="6" r=".5" fill="currentColor"/></svg></button>
+    </div>
+    <span class="dg-klok" id="dg-klok" role="timer" hidden></span>
+  </header>
+
+  <main class="dg-inhoud" id="dg-inhoud">
+    <p class="dg-melding" id="dg-tijdom" hidden><b>De tijd is om.</b> Je mag het examen afmaken, maar kijk hoe ver je kwam.</p>
+
+    <!-- vraag -->
+    <section class="dg-vraagscherm" id="dg-vraagscherm" aria-labelledby="h-vraag">
+      <div class="dg-bron" id="dg-bron"></div>
+      <div class="dg-vraag" id="dg-vraag">
+        <h2 class="ol-sr" id="h-vraag" tabindex="-1">Vraag</h2>
+        <div id="dg-vraaginhoud"></div>
+        <div id="dg-nakijk" class="dg-nakijk" hidden></div>
+        <p class="et-bronregel" id="dg-bronregel"></p>
+      </div>
+    </section>
+
+    <!-- info -->
+    <section class="dg-pagina" id="dg-info" hidden aria-labelledby="h-info">
+      <h2 class="dg-h" id="h-info" tabindex="-1">Informatie</h2>
+      <div id="dg-infotekst"></div>
+      <h3 class="dg-h3">Hulpmiddelen in de bovenbalk</h3>
+      <ul class="dg-uitleglijst">
+        <li><b>Vergroten:</b> maakt tekst en plaatjes groter. Tik nog eens voor nog groter.</li>
+        <li><b>Markeren:</b> zet een vlag bij de vraag. In het overzicht zie je welke vragen je hebt gemarkeerd.</li>
+        <li><b>Voorlezen:</b> leest de vraag voor. De tweede knop leest alleen de tekst die je hebt geselecteerd.</li>
+        <li><b>Rekenmachine</b>, <b>formulekaart</b>, <b>meetlat</b> en <b>letterplankje</b> openen in een venster dat je kunt verschuiven.</li>
+      </ul>
+      <p><button type="button" class="dg-knop" id="dg-begin">Naar vraag 1</button></p>
+    </section>
+
+    <!-- overzicht -->
+    <section class="dg-pagina" id="dg-overzicht" hidden aria-labelledby="h-overzicht">
+      <h2 class="dg-h" id="h-overzicht" tabindex="-1">Overzicht</h2>
+      <p id="dg-ovtekst"></p>
+      <div class="dg-raster" id="dg-raster"></div>
+      <div class="dg-legenda" aria-label="Legenda">
+        <span><i class="dg-lg"></i> Onbeantwoord</span>
+        <span><i class="dg-lg is-antw"></i> Beantwoord</span>
+        <span><i class="dg-lg is-mark"><span aria-hidden="true">⚑</span></i> Gemarkeerd</span>
+      </div>
+      <div id="dg-inlever" class="dg-inlever"></div>
+    </section>
+  </main>
+
+  <nav class="dg-voet" aria-label="Vragen">
+    <button type="button" class="dg-navknop" id="n-vorige"><span aria-hidden="true">‹</span><span class="dg-navtekst">Vorige</span></button>
+    <div class="dg-nummers" id="dg-nummers">
+      <button type="button" class="dg-num dg-info" id="n-info" aria-label="Informatie" title="Informatie"><span aria-hidden="true">i</span></button>
+      <span id="dg-numlijst" class="dg-numlijst"></span>
+    </div>
+    <button type="button" class="dg-navknop" id="n-overzicht"><span aria-hidden="true">☰</span><span class="dg-navtekst">Overzicht</span></button>
+    <button type="button" class="dg-navknop dg-volgende" id="n-volgende"><span class="dg-navtekst">Volgende</span><span aria-hidden="true">›</span></button>
+  </nav>
+
+  <!-- vensters -->
+  <div class="dg-paneel" id="p-reken" role="dialog" aria-modal="false" aria-labelledby="ph-reken" hidden>
+    <div class="dg-paneelkop"><h2 id="ph-reken">Rekenmachine</h2><button type="button" class="dg-sluit" aria-label="Sluit de rekenmachine">×</button></div>
+    <div class="dg-paneelinhoud">
+      <label class="ol-sr" for="rk-invoer">Som</label>
+      <input id="rk-invoer" class="dg-rkinvoer" autocomplete="off" spellcheck="false" inputmode="decimal">
+      <output id="rk-uit" class="dg-rkuit" aria-live="polite">0</output>
+      <div class="dg-rktoetsen" id="rk-toetsen"></div>
+    </div>
+  </div>
+  <div class="dg-paneel dg-paneel-breed" id="p-formule" role="dialog" aria-modal="false" aria-labelledby="ph-formule" hidden>
+    <div class="dg-paneelkop"><h2 id="ph-formule">Formulekaart</h2><button type="button" class="dg-sluit" aria-label="Sluit de formulekaart">×</button></div>
+    <div class="dg-paneelinhoud" id="fk-inhoud"></div>
+  </div>
+  <div class="dg-paneel dg-paneel-breed" id="p-letter" role="dialog" aria-modal="false" aria-labelledby="ph-letter" hidden>
+    <div class="dg-paneelkop"><h2 id="ph-letter">Letterplankje</h2><button type="button" class="dg-sluit" aria-label="Sluit het letterplankje">×</button></div>
+    <div class="dg-paneelinhoud"><div class="dg-letters" id="lp-toetsen"></div>
+      <p class="ol-muted et-klein">Klik eerst in je antwoord en daarna op een teken.</p></div>
+  </div>
+  <div class="dg-paneel dg-paneel-breed" id="p-help" role="dialog" aria-modal="false" aria-labelledby="ph-help" hidden>
+    <div class="dg-paneelkop"><h2 id="ph-help">Uitleg</h2><button type="button" class="dg-sluit" aria-label="Sluit de uitleg">×</button></div>
+    <div class="dg-paneelinhoud" id="help-inhoud"></div>
+  </div>
+  <div class="dg-meetlat" id="meetlat" hidden tabindex="0" role="slider" aria-label="Meetlat. Versleep de lat; draai hem met de rode stip. Met het toetsenbord: pijltjes om te schuiven, R en Shift+R om te draaien." aria-valuetext="0 graden">
+    <div class="dg-lat" id="lat"></div>
+    <span class="dg-draai dg-draai-l" id="draai-l" aria-hidden="true"></span>
+    <span class="dg-draai dg-draai-r" id="draai-r" aria-hidden="true"></span>
+  </div>
+</div>
+
+<script src="kern.js?v=a52d56b2e8"></script>
+<script src="digitaal.js?v=ee5e45d1c0"></script>
+<script src="../terug.js" defer></script>
+</body>
+</html>
