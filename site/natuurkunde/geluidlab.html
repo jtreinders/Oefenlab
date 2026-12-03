@@ -1,63 +1,1282 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geluid</title>
-<meta name="description" content="Onderzoek frequentie, amplitude en golfvorm met een echte toongenerator, golfanimaties en een niet-medische gehoorcheck.">
+<meta name="description" content="Onderzoek geluid: trillingen, je oor, toonhoogte, oscilloscoop, echo, decibel en gehoorschade. Met toongenerator, microfoon en een niet-medische gehoorcheck.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
 <style>
-:root{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#202c25;background:#f8fbf7}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:20px}h1{margin:0 0 8px}h2{margin:0 0 12px}p{line-height:1.5}.card{background:white;border:1px solid #d4e2d8;border-radius:16px;padding:20px;margin:16px 0}.tabs,.actions,.choices{display:flex;flex-wrap:wrap;gap:9px}button,select{font:inherit;border:1px solid #8ba999;border-radius:9px;padding:10px 14px;background:white;cursor:pointer}button[aria-selected=true],button.primary{background:#176c4b;color:white}button:focus-visible,input:focus-visible{outline:3px solid #247bc1;outline-offset:2px}label{display:block;margin:16px 0 5px;font-weight:650}input[type=range]{width:100%;max-width:530px;accent-color:#176c4b}canvas{width:100%;height:210px;display:block;background:#f2f8f5;border-radius:12px}#particles{height:135px}small,.muted{color:#52665b}.warning{border-left:5px solid #b66e21;background:#fff7e9;padding:12px;border-radius:7px}.status{font-weight:700;min-height:1.5em}.hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:12px}}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #d4e2d8;text-align:left}button:disabled{opacity:.5;cursor:not-allowed}.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #8ba999;border-radius:9px;background:white;color:#202c25;font-weight:700;text-decoration:none}.leren-link:hover{border-color:#176c4b}.leren-link:focus-visible{outline:3px solid #247bc1;outline-offset:2px}
-</style></head><body><main>
-<p><a href="../index.html">← Terug naar Oefenlab</a></p><h1>Geluid</h1><p>Onderzoek hoe trillingen geluid veroorzaken. Verander frequentie, amplitude en golfvorm en bekijk wat er gebeurt.</p>
-<nav class="tabs" aria-label="Werkvormen"><button id="tab-free" aria-selected="true">Vrij proberen</button><button id="tab-practice" aria-selected="false">Oefenen</button><button id="tab-mic" aria-selected="false">Microfoon & spectrum</button><button id="tab-test" aria-selected="false">Gehoorcheck</button><button id="tab-info" aria-selected="false">Uitleg</button><a class="leren-link" href="../leren/index.html?lab=geluidlab">Zo leer je dit</a></nav>
-<section id="free">
-<div class="card"><h2>Toongenerator</h2><p class="warning"><strong>Let op:</strong> begin met het volume van je apparaat laag. Gebruik geen hoog volume of langdurige tonen, zeker niet met een hoofdtelefoon. Stop bij ongemak of oorsuizen.</p>
-<div class="grid"><div><label for="frequency">Frequentie: <output id="freqOut">440</output> Hz</label><input id="frequency" type="range" min="0" max="1000" value="448" step="1"><small>Logaritmische schaal: nauwkeurig instellen kan ook hieronder.</small><label for="freqNumber">Frequentie exact (Hz)</label><input id="freqNumber" type="number" min="20" max="20000" value="440" step="1"><label for="volume">Relatief volume: <output id="volOut">10</output>%</label><input id="volume" type="range" min="0" max="25" value="10"><label for="wave">Golfvorm</label><select id="wave"><option value="sine">Sinus</option><option value="triangle">Driehoek</option><option value="square">Blok</option><option value="sawtooth">Zaagtand</option></select><p class="muted">De volumeregelaar is relatief en geen gekalibreerde dB-meter. Het apparaatvolume bepaalt mede hoe hard het klinkt.</p><div class="actions"><button class="primary" id="play">Start toon</button><button id="stop">Stop toon</button></div><p class="status" id="audioStatus" role="status">Geluid staat uit.</p></div><div><h3>Golfvorm (schematisch)</h3><canvas id="scope" aria-label="Grafiek van de trilling"></canvas><h3>Luchtdeeltjes</h3><canvas id="particles" aria-label="Model van luchtdeeltjes die rond hun evenwichtspositie trillen"></canvas><small>Deeltjes trillen heen en weer; de golf plant zich voort. De weergave is schematisch en niet op schaal.</small></div></div></div>
-</section>
-<section id="practice" class="hidden"><div class="card"><h2>Oefenen met geluid</h2><p>Bereken trillingstijd en golflengte. Neem voor geluid in lucht een snelheid van 340 m/s.</p><p id="practiceQuestion"></p><label for="practiceAnswer">Jouw antwoord</label><input id="practiceAnswer" type="number" step="any" inputmode="decimal"><span id="practiceUnit"></span><div class="actions"><button id="practiceCheck" class="primary">Controleer</button><button id="practiceHint">Hint</button><button id="practiceNext">Volgende</button></div><p id="practiceFeedback" role="status"></p><p id="practiceProgress"></p></div></section>
-<section id="mic" class="hidden"><div class="card"><h2>Microfoon en frequentiespectrum</h2><p>Bekijk het geluid van je eigen stem of een muziekinstrument. Je browser vraagt toestemming voor de microfoon. Het geluid wordt alleen lokaal geanalyseerd, niet opgenomen, opgeslagen of verzonden.</p><p class="warning">Zet de toongenerator uit en gebruik bij voorkeur geen luidsprekers vlak bij de microfoon om rondzingen te voorkomen. Dit is geen gekalibreerde geluidsmeter.</p><div class="actions"><button id="micStart" class="primary">Microfoon aan</button><button id="micStop">Microfoon uit</button></div><p id="micStatus" role="status">Microfoon staat uit.</p><h3>Trilling in de tijd</h3><canvas id="micScope" aria-label="Oscillogram van het microfoonsignaal"></canvas><h3>Frequentiespectrum</h3><canvas id="micSpectrum" aria-label="Frequentiespectrum van het microfoonsignaal"></canvas><p class="muted">De horizontale as toont frequentie van 0 tot 5000 Hz; de verticale as toont relatieve signaalsterkte. Het spectrum is geen absolute dB-meting.</p></div></section>
-<section id="test" class="hidden"><div class="card"><h2>Welke frequenties hoor je?</h2><p class="warning"><strong>Dit is geen medische gehoortest.</strong> Zonder gekalibreerde apparatuur en geluidsniveau kunnen we geen gehoorverlies of gehoordrempel bepalen. Luidsprekers en hoofdtelefoons geven vooral hoge en lage tonen niet altijd goed weer. Begin op laag volume, verhoog het volume niet om een toon alsnog te horen, en stop bij ongemak.</p><p>Je krijgt zestien korte sinustonen (iedere frequentie tweemaal) en twee stille controleproeven, in willekeurige volgorde. Iedere proef duurt maximaal één seconde, met zachte in- en uitfading. Kies wat je waarnam. De test bewaart niets buiten deze pagina. Ook bij een stille proef geef je aan of je iets hoorde.</p><div class="actions"><button class="primary" id="beginTest">Begin gehoorcheck</button><button id="abortTest">Stop test</button></div><div id="testRunning" class="hidden"><p id="progress" aria-live="polite"></p><div class="actions"><button id="hearPlay">Speel toon af</button><button id="heard">Gehoord</button><button id="notHeard">Niet gehoord</button></div><p id="testStatus" role="status"></p></div><div id="testResults" class="hidden"><h3>Jouw waarnemingen</h3><table><thead><tr><th>Frequentie</th><th>Antwoord</th></tr></thead><tbody id="resultsBody"></tbody></table><p>Herhaalde antwoorden geven een indruk van consistentie. Een antwoord ‘gehoord’ bij een stille controle wijst op een onbetrouwbare meting. Dit zijn alleen jouw antwoorden bij deze apparatuur en volume-instelling; geen audiogram of medische diagnose.</p></div></div></section>
-<section id="info" class="hidden"><div class="card"><h2>Uitleg</h2><p><strong>Frequentie</strong> is het aantal trillingen per seconde (Hz). Een hogere frequentie klinkt bij hoorbare tonen doorgaans hoger.</p><p><strong>Amplitude</strong> is de maximale uitwijking van de trilling. Bij dezelfde omstandigheden hangt een grotere drukamplitude samen met een hogere geluidssterkte.</p><p><strong>Golfvorm</strong> beïnvloedt de klankkleur. Een sinus bevat één frequentie; blok- en zaagtandgolven bevatten daarnaast hogere harmonischen.</p><p>Bij de animatie worden trillingen sterk vertraagd en uitvergroot; de getekende golfvorm is geen meting van de luidsprekeruitgang.</p><p>Geluid in lucht is een longitudinale drukgolf. Luchtdeeltjes bewegen rond hun evenwichtsstand; de verstoring verplaatst zich door de lucht.</p><p>Het menselijk gehoor wordt vaak globaal beschreven als ongeveer 20 Hz tot 20 kHz, maar het werkelijk hoorbare bereik verschilt per persoon, leeftijd, apparaat en geluidsniveau.</p></div></section>
-</main><script>
-"use strict";
-const $=id=>document.getElementById(id);
-let context=null,osc=null,gain=null,playing=false,raf=0,testTimer=null,mode="free",sequence=[],index=0,answers=[],playedThisStep=false,audioToken=0,micStream=null,micSource=null,micAnalyser=null,micToken=0,practiceIndex=0,practiceCorrect=0,practiceAnswered=false;
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css */
+.stage{height:min(58vh,480px);min-height:280px}
+.stage canvas{cursor:default}
+.stage canvas.klikbaar{cursor:pointer}
+@media (max-width:880px){.stage{height:300px}body.vraag-actief .stage{height:230px}}
+.inrow .unit{align-self:center;font-weight:700;font-size:1.1rem;min-width:2.5em}
+.ctlgrid{display:grid;gap:10px}
+.ctlgrid label{font-weight:700}
+.ctlgrid output{font-variant-numeric:tabular-nums}
+.ctlgrid input[type=number]{font-size:1.1rem;padding:.35em .6em;border:2px solid var(--line);border-radius:10px;background:var(--paper);width:100%;max-width:12em;min-height:44px}
+.uitlees{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.uitlees div{background:var(--wash);border-radius:10px;padding:8px 10px}
+.uitlees b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.uitlees span{font-size:.85rem;color:var(--muted)}
+.delen{display:flex;flex-wrap:wrap;gap:6px}
+.delen .chipbtn{font-size:.95rem}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--vak);flex:none}
+.checks .cat{margin-left:auto;font-size:.85rem;font-weight:700;color:var(--vak)}
+.formule{font-size:1.3rem;font-weight:700;text-align:center;padding:8px;background:var(--wash);border-radius:10px}
+.naslag table{border-collapse:collapse;width:100%;font-size:.95rem}
+.naslag td,.naslag th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.naslag th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.naslag td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabelscroll{overflow-x:auto}
+.decide .c{background:color-mix(in srgb,var(--an) 35%,var(--card))}
+.voorspel{display:grid;gap:6px}
+.docent ul{margin:0;padding-left:1.2em}
+</style>
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Geluid <small>trillen, horen en meten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=geluidlab">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld bij de opdracht">
+      <div class="stage" id="stage"><canvas id="beeld" role="img" aria-label="Beeld"></canvas></div>
+      <div class="vbar"><span class="zlabel" id="vtitel">Beeld</span><span class="grow"></span><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen, model en bronnen</summary>
+    <p><b>Aansluiting.</b> Nova NaSk 4 basis H9 Geluid (9.1 trillingen en tussenstof, 9.2 geluidssnelheid en echo, 9.3 hoog en laag, 9.4 hard en zacht, 9.5 geluidshinder). Nova NaSk1 4 kader en 4 GT H13 Geluid (13.1 geluidsbronnen, 13.2 toonhoogte, 13.3 geluidssterkte, 13.4 geluidshinder). Explora biologie-nask havo/vwo 1, H2 Communiceren: §2.2 Geluid maken en horen (oor, gehoorbereik, f = 1/T, geluidssnelheid) en §2.3 Geluidssterkte (dB, gehoordrempel, gehoorschade, overlast, zeedieren).</p>
+    <p><b>Biologie in dit lab.</b> Bouw en werking van het oor (oorschelp tot gehoorzenuw, evenwichtsorgaan, buis van Eustachius), gehoorbereik van mens en dieren, ouder worden, richting horen, echolocatie bij vleermuizen, echoscopie en geluidsoverlast voor zeedieren.</p>
+    <p><b>Leerpad.</b> Zeven onderdelen. Een ronde is 6 vragen; 5 foutloos is beheerst. De hulp past zich aan: Met hulp (hint zichtbaar, tussenstappen), Minder hulp (hint achter een knop), Zelfstandig (geen hint, minder tussenstappen). Een uitwerking bekijken telt als niet foutloos. Vragen met het label havo/vwo (golflengte, afstand en dB) komen uit Explora of uit de Toetslab-bank Geluid; ze staan niet in Nova vmbo.</p>
+    <p><b>Getallen.</b> Geluidssnelheden uit Explora bron 11 (lucht 20 °C 343 m/s, water 1484 m/s, ijzer 5100 m/s); in rekenvragen staat de snelheid er steeds bij (lucht 340 m/s, zeewater 1510 m/s zoals Nova met Binas tabel 20). Gehoorbereik van dieren en de bovenste gehoorgrens per leeftijd zijn afgerond afgelezen uit Explora bron 5 en 6; andere bronnen geven andere grenzen. dB-voorbeelden uit Nova (10 dB heel zacht, 55 dB één zingende leerling, 80 dB kans op gehoorschade, 85 dB juichende supporter, 110 dB popconcert, 140 dB(A) pijngrens). Rekenregels: 2× zoveel bronnen +3 dB (Nova 13.3.7), 2× zo ver weg −6 dB (Explora §2.3, alleen bij een bron die naar alle kanten uitstraalt).</p>
+    <p><b>Model.</b> De oscilloscoop is berekend, geen meting. Het deeltjesmodel is sterk vertraagd en vergroot; de snelheden van de golf in lucht, water en ijzer zijn niet op schaal. De snaar volgt f = (1/2L)·√(F/μ) met drie vaste massa's per meter. Het oor is een schematische tekening.</p>
+    <p><b>Geluid en privacy.</b> De toongenerator is begrensd op een laag niveau, maar het apparaatvolume telt mee. Laat leerlingen beginnen met het volume laag. De gehoorcheck is geen medische test: niet gekalibreerd, geen audiogram. De microfoon wordt alleen in de browser geanalyseerd; er wordt niets opgenomen, bewaard of verstuurd. Voortgang staat alleen in deze browser (localStorage).</p>
+  </details>
+</div>
+
+<script>
+'use strict';
+(()=>{
+/* ================= hulpjes ================= */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='geluidlab';
+const lees=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(APP+'-'+k)||'null');return v??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+const schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const frequencies=[125,250,500,1000,2000,4000,6000,8000];
-function showMode(next){stopAudio();if(next!=="mic")stopMic();if(mode==="test"&&next!=="test"){playedThisStep=false;$("testRunning").classList.add("hidden");}mode=next;for(const m of ["free","practice","mic","test","info"]){$(m).classList.toggle("hidden",m!==next);$("tab-"+m).setAttribute("aria-selected",String(m===next));}}
-for(const m of ["free","test","info"])$("tab-"+m).addEventListener("click",()=>showMode(m));
-function freq(){return clamp(Number($("freqNumber").value)||440,20,20000)}
-function updateFreq(v){v=clamp(Math.round(v),20,20000);$("freqNumber").value=v;$("freqOut").textContent=v;$("frequency").value=Math.round(1000*Math.log(v/20)/Math.log(1000));if(osc&&mode==="free")osc.frequency.setTargetAtTime(v,context.currentTime,.015)}
-$("frequency").addEventListener("input",()=>{const t=Number($("frequency").value)/1000;updateFreq(20*Math.pow(1000,t))});
-$("freqNumber").addEventListener("change",()=>updateFreq(freq()));
-$("volume").addEventListener("input",()=>{$("volOut").textContent=$("volume").value;if(gain&&mode==="free")gain.gain.setTargetAtTime(Number($("volume").value)/100*.025,context.currentTime,.02)});
-$("wave").addEventListener("change",()=>{if(osc&&mode==="free")osc.type=$("wave").value});
-async function ensureAudio(){if(!context){const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)throw Error("Deze browser ondersteunt geen Web Audio.");context=new AudioContextClass()}await context.resume()}
-function stopAudio(){audioToken++;if(testTimer){clearTimeout(testTimer);testTimer=null}if(gain&&context){const oldOsc=osc,oldGain=gain;try{oldGain.gain.cancelScheduledValues(context.currentTime);oldGain.gain.setTargetAtTime(0,context.currentTime,.012);oldOsc.stop(context.currentTime+.12)}catch{}setTimeout(()=>{try{oldOsc.disconnect();oldGain.disconnect()}catch{}},200)}osc=null;gain=null;playing=false;$("audioStatus").textContent="Geluid staat uit."}
-function tone(hz,vol,type,duration){stopAudio();osc=context.createOscillator();gain=context.createGain();osc.type=type;osc.frequency.value=hz;gain.gain.value=0;osc.connect(gain).connect(context.destination);const now=context.currentTime;const level=clamp(vol,0,.025);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(level,now+.035);if(duration){gain.gain.setValueAtTime(level,now+Math.max(.04,duration-.09));gain.gain.linearRampToValueAtTime(0,now+duration);osc.start(now);osc.stop(now+duration+.01);const currentToken=audioToken;testTimer=setTimeout(()=>{if(currentToken!==audioToken)return;osc=null;gain=null;playing=false;testTimer=null},(duration+.06)*1000)}else{osc.start();playing=true}}
-$("play").addEventListener("click",async()=>{const token=audioToken;try{await ensureAudio();if(token!==audioToken||mode!=="free")return;tone(freq(),Number($("volume").value)/100*.025,$("wave").value,0);$("audioStatus").textContent="Toon speelt. Stop na kort luisteren."}catch(e){$("audioStatus").textContent=e.message}});
-$("stop").addEventListener("click",stopAudio);
-function begin(){stopAudio();playedThisStep=false;sequence=[...frequencies,...frequencies,0,0];for(let i=sequence.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}index=0;answers=[];$("testResults").classList.add("hidden");$("testRunning").classList.remove("hidden");progress()}
-function progress(){playedThisStep=false;$("hearPlay").disabled=false;$("heard").disabled=true;$("notHeard").disabled=true;$("progress").textContent="Toon "+(index+1)+" van "+sequence.length;$("testStatus").textContent="Klik op ‘Speel toon af’ en geef daarna je antwoord."}
-$("beginTest").addEventListener("click",begin);
-$("abortTest").addEventListener("click",()=>{stopAudio();playedThisStep=false;$("heard").disabled=true;$("notHeard").disabled=true;$("hearPlay").disabled=false;$("testRunning").classList.add("hidden");$("testStatus").textContent="Test gestopt."});
-$("hearPlay").addEventListener("click",async()=>{const token=audioToken,step=index;try{await ensureAudio();if(token!==audioToken||mode!=="test"||step!==index||$("testRunning").classList.contains("hidden"))return;if(sequence[index]===0)stopAudio();else tone(sequence[index],.008,"sine",1);const trialToken=audioToken;playedThisStep=false;$("heard").disabled=true;$("notHeard").disabled=true;$("hearPlay").disabled=true;$("testStatus").textContent="Luister gedurende één seconde…";setTimeout(()=>{if(trialToken!==audioToken||mode!=="test"||step!==index||$("testRunning").classList.contains("hidden"))return;playedThisStep=true;$("heard").disabled=false;$("notHeard").disabled=false;$("hearPlay").disabled=false;$("testStatus").textContent="Heb je een toon gehoord?"},1100)}catch(e){$("testStatus").textContent=e.message}});
-function answer(heard){if(!playedThisStep||mode!=="test"||$("testRunning").classList.contains("hidden"))return;stopAudio();answers.push({hz:sequence[index],heard});index++;if(index<sequence.length){progress();return}$("testRunning").classList.add("hidden");$("testResults").classList.remove("hidden");$("resultsBody").replaceChildren();for(const hz of [...frequencies,0]){const trials=answers.filter(a=>a.hz===hz),tr=document.createElement("tr"),f=document.createElement("td"),v=document.createElement("td");f.textContent=hz===0?"Stille controle":hz+" Hz";v.textContent=trials.filter(a=>a.heard).length+" van "+trials.length+" keer ‘gehoord’";tr.append(f,v);$("resultsBody").append(tr)}}
-$("heard").addEventListener("click",()=>answer(true));$("notHeard").addEventListener("click",()=>answer(false));
+function nl(x,d=3){
+  if(!Number.isFinite(x))return '–';
+  let s=String(+x.toFixed(d));if(s.includes('e'))s=x.toPrecision(3);
+  let [i,f]=s.split('.');const neg=i.startsWith('-');if(neg)i=i.slice(1);
+  if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  return (neg?'−':'')+i+(f?','+f:'');
+}
+const getal=s=>{s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-');return s===''?NaN:Number(s);};
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CS=getComputedStyle(document.body);
+const KL={vak:CS.getPropertyValue('--vak').trim()||'#c2410c',ink:CS.getPropertyValue('--ol-ink').trim()||'#16233b',soft:CS.getPropertyValue('--ol-soft').trim()||'#4a5a72',line:CS.getPropertyValue('--ol-line').trim()||'#c9d4e5',good:'#17703f',bad:'#b3261e'};
+const FONT='"Atkinson Hyperlegible",system-ui,sans-serif';
+const fnt=(px,w=400)=>`${w} ${px}px ${FONT}`;
 
-const practiceItems=[{q:"Een toon heeft een frequentie van 200 Hz. Bereken de trillingstijd in milliseconden.",a:5,u:"ms",hint:"Gebruik T = 1/f en reken seconden om naar milliseconden."},{q:"Een geluidsgolf heeft een frequentie van 170 Hz. Bereken de golflengte in lucht.",a:2,u:"m",hint:"Gebruik λ = v/f met v = 340 m/s."},{q:"Een trilling duurt 4 ms. Bereken de frequentie.",a:250,u:"Hz",hint:"Zet 4 ms eerst om naar 0,004 s. Gebruik f = 1/T."},{q:"Een geluidsgolf heeft een golflengte van 0,5 m. Bereken de frequentie in lucht.",a:680,u:"Hz",hint:"Gebruik f = v/λ."},{q:"Een toon heeft een frequentie van 1000 Hz. Bereken de trillingstijd in milliseconden.",a:1,u:"ms",hint:"T = 1/1000 s; hoeveel milliseconden is dat?"},{q:"Een geluidsgolf heeft een frequentie van 680 Hz. Bereken de golflengte in lucht.",a:.5,u:"m",hint:"Deel de geluidssnelheid door de frequentie."}];
-function renderPractice(){const p=practiceItems[practiceIndex%practiceItems.length];practiceAnswered=false;$("practiceQuestion").textContent="Vraag "+(practiceIndex+1)+": "+p.q;$("practiceUnit").textContent=" "+p.u;$("practiceAnswer").value="";$("practiceFeedback").textContent="";$("practiceProgress").textContent="Goed: "+practiceCorrect+" van "+practiceIndex+" afgeronde vragen."}
-$("practiceCheck").addEventListener("click",()=>{if(practiceAnswered)return;const p=practiceItems[practiceIndex%practiceItems.length],v=Number($("practiceAnswer").value.replace(",","."));if(!$("practiceAnswer").value.trim()||!Number.isFinite(v)){$("practiceFeedback").textContent="Vul eerst een getal in.";return}if(Math.abs(v-p.a)<=Math.max(.00001,Math.abs(p.a)*.015)){practiceCorrect++;practiceAnswered=true;$("practiceFeedback").textContent="Goed. Antwoord: "+p.a+" "+p.u+"."}else $("practiceFeedback").textContent="Nog niet goed. Gebruik de hint en probeer opnieuw."});
-$("practiceHint").addEventListener("click",()=>{$("practiceFeedback").textContent=practiceItems[practiceIndex%practiceItems.length].hint});
-$("practiceNext").addEventListener("click",()=>{practiceIndex++;renderPractice()});renderPractice();
-// Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
-{const t=new URLSearchParams(location.search).get("tab");if(t==="oefen")showMode("practice");else if(t==="uitleg")showMode("info");}
-function stopMic(){micToken++;if(micSource){try{micSource.disconnect()}catch{}micSource=null}if(micStream){micStream.getTracks().forEach(track=>track.stop());micStream=null}micAnalyser=null;$("micStatus").textContent="Microfoon staat uit."}
-$("micStart").addEventListener("click",async()=>{stopAudio();stopMic();const token=micToken;try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error("Microfoon niet beschikbaar. Gebruik HTTPS en een geschikte browser.");const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(token!==micToken||mode!=="mic"){stream.getTracks().forEach(t=>t.stop());return}micStream=stream;await ensureAudio();if(token!==micToken||mode!=="mic"){stopMic();return}micSource=context.createMediaStreamSource(stream);micAnalyser=context.createAnalyser();micAnalyser.fftSize=2048;micAnalyser.smoothingTimeConstant=.75;micSource.connect(micAnalyser);$("micStatus").textContent="Microfoon actief. Analyse gebeurt uitsluitend in deze browser."}catch(e){stopMic();$("micStatus").textContent="Microfoon niet gestart: "+e.message}});
-$("micStop").addEventListener("click",stopMic);
-function drawMic(){if(!micAnalyser)return;const a=micAnalyser,buffer=new Uint8Array(a.fftSize);a.getByteTimeDomainData(buffer);draw($("micScope"),(c,w,h)=>{c.strokeStyle="#c2410c";c.lineWidth=2;c.beginPath();for(let i=0;i<buffer.length;i++){const x=i/(buffer.length-1)*w,y=buffer[i]/255*h;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()});const bins=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(bins);draw($("micSpectrum"),(c,w,h)=>{const limit=Math.min(bins.length,Math.floor(5000*a.fftSize/context.sampleRate)),count=Math.max(1,limit);c.fillStyle="#c2410c";for(let i=0;i<count;i++){const x=i/count*w,bh=bins[i]/255*h;c.fillRect(x,h-bh,Math.max(1,w/count),bh)}})}
+/* ================= geluid (Web Audio) ================= */
+const AU={ctx:null,osc:null,gain:null,token:0};
+const MAXGAIN=.025;
+async function audioAan(){
+  if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Deze browser kan hier geen geluid maken.');AU.ctx=new C();}
+  await AU.ctx.resume();
+}
+function toonStatus(){const el=$('#toonstatus');if(el)el.textContent=AU.osc?'Er speelt een toon. Zet hem uit na kort luisteren.':'Geluid staat uit.';const b=$('#toonknop');if(b)b.textContent=AU.osc?'Stop toon':'Start toon';}
+function stopToon(){
+  AU.token++;const {ctx,osc,gain}=AU;
+  if(osc&&ctx){try{gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setTargetAtTime(0,ctx.currentTime,.012);osc.stop(ctx.currentTime+.12);}catch(e){}
+    setTimeout(()=>{try{osc.disconnect();gain.disconnect();}catch(e){}},220);}
+  AU.osc=null;AU.gain=null;toonStatus();
+}
+const vormFactor=v=>v==='square'||v==='sawtooth'?.5:1;
+function speelToon(hz,vol,vorm,duur){
+  stopToon();const ctx=AU.ctx;const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=vorm||'sine';osc.frequency.value=clamp(hz,20,20000);gain.gain.value=0;osc.connect(gain).connect(ctx.destination);
+  const nu=ctx.currentTime,lvl=clamp(vol,0,1)*MAXGAIN*vormFactor(vorm);
+  gain.gain.setValueAtTime(0,nu);gain.gain.linearRampToValueAtTime(lvl,nu+.035);
+  osc.start(nu);
+  if(duur){gain.gain.setValueAtTime(lvl,nu+Math.max(.05,duur-.08));gain.gain.linearRampToValueAtTime(0,nu+duur);osc.stop(nu+duur+.05);}AU.osc=osc;AU.gain=gain;
+  osc.onended=()=>{if(AU.osc===osc){AU.osc=null;AU.gain=null;toonStatus();}};
+  toonStatus();
+}
+function zetToon(hz,vol,vorm){
+  if(!AU.osc)return;const t=AU.ctx.currentTime;
+  AU.osc.frequency.setTargetAtTime(clamp(hz,20,20000),t,.015);
+  if(vorm&&AU.osc.type!==vorm)AU.osc.type=vorm;
+  AU.gain.gain.setTargetAtTime(clamp(vol,0,1)*MAXGAIN*vormFactor(vorm||AU.osc.type),t,.02);
+}
+async function startToon(hz,vol,vorm,duur,meldEl){
+  const tk=++AU.token;
+  try{await audioAan();if(tk!==AU.token)return false;speelToon(hz,vol,vorm,duur);return true;}
+  catch(e){if(meldEl)meldEl.textContent=e.message;return false;}
+}
 
-function draw(canvas,render){const dpr=Math.min(devicePixelRatio||1,2),rect=canvas.getBoundingClientRect();if(!rect.width)return;const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}const c=canvas.getContext("2d");c.clearRect(0,0,width,height);c.save();c.scale(dpr,dpr);render(c,rect.width,rect.height);c.restore()}
-let start=performance.now();const reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function animate(t){drawMic();const hz=freq(),amplitude=Number($("volume").value)/25,phase=(context&&playing?context.currentTime:(t-start)/1000)*2*Math.PI*Math.min(hz,5);draw($("scope"),(c,w,h)=>{c.strokeStyle="#a9bcb0";c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();c.strokeStyle="#167a65";c.lineWidth=2.5;c.beginPath();for(let x=0;x<w;x++){const q=x/w*2*Math.PI*Math.min(hz/110,12),s=$("wave").value;let v=s==="sine"?Math.sin(q):s==="square"?(Math.sin(q)>=0?1:-1):s==="triangle"?2/Math.PI*Math.asin(Math.sin(q)):2*(q/(2*Math.PI)%1)-1;const y=h/2-v*amplitude*h*.38;if(x===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke()});draw($("particles"),(c,w,h)=>{const n=22,rows=3;for(let j=0;j<rows;j++)for(let i=0;i<n;i++){const base=(i+.5)*w/n;const shift=(playing&&!reduceMotion?1:0)*amplitude*7*Math.sin(phase-i*.65);c.beginPath();c.arc(base+shift,(j+.5)*h/rows,3.5,0,2*Math.PI);c.fillStyle="#367eb2";c.fill()}});raf=requestAnimationFrame(animate)}
-raf=requestAnimationFrame(animate);
-document.addEventListener("visibilitychange",()=>{if(document.hidden){stopAudio();stopMic()}});window.addEventListener("pagehide",()=>{stopAudio();stopMic();cancelAnimationFrame(raf)});
-</script><script src="../terug.js" defer></script></body></html>
+/* ================= microfoon ================= */
+const MIC={stream:null,src:null,an:null,token:0};
+function stopMic(){
+  MIC.token++;if(MIC.src){try{MIC.src.disconnect();}catch(e){}MIC.src=null;}
+  if(MIC.stream){MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null;}
+  MIC.an=null;const el=$('#micstatus');if(el)el.textContent='Microfoon staat uit.';
+}
+async function startMic(){
+  stopToon();stopMic();const tk=MIC.token;const el=$('#micstatus');
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('Microfoon niet beschikbaar. Gebruik een beveiligde pagina (https) en een geschikte browser.');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+    if(tk!==MIC.token){stream.getTracks().forEach(t=>t.stop());return;}
+    MIC.stream=stream;await audioAan();if(tk!==MIC.token){stopMic();return;}
+    MIC.src=AU.ctx.createMediaStreamSource(stream);MIC.an=AU.ctx.createAnalyser();MIC.an.fftSize=2048;MIC.an.smoothingTimeConstant=.75;MIC.src.connect(MIC.an);
+    if(el)el.textContent='Microfoon staat aan. Het geluid blijft in deze browser.';
+  }catch(e){stopMic();const m=$('#micstatus');if(m)m.textContent='Microfoon niet gestart: '+(e&&e.name==='NotAllowedError'?'je gaf geen toestemming.':e.message);}
+}
+let PTIMER=null;
+function stilAlles(){clearTimeout(PTIMER);stopToon();stopMic();stopCheck();}
+
+/* ================= vaste gegevens ================= */
+const STOFFEN={
+  lucht:{n:'lucht',v:343,vis:55,dx:24,r:'#9cc3e6'},
+  water:{n:'water',v:1484,vis:120,dx:17,r:'#5aa0d8'},
+  ijzer:{n:'ijzer',v:5100,vis:230,dx:13,r:'#9aa1aa'},
+  vacuum:{n:'vacuüm',v:0}
+};
+const SNELHEID=[['lucht (0 °C)',332],['lucht (20 °C)',343],['lucht (40 °C)',354],['helium (0 °C)',965],['water (20 °C)',1484],['zeewater',1510],['beton',4300],['ijzer',5100]];
+const DIKTE={dun:{n:'dun',mu:.0004,lw:2},middel:{n:'middel',mu:.0015,lw:3.5},dik:{n:'dik',mu:.006,lw:6}};
+const snaarF=p=>1/(2*p.L)*Math.sqrt(p.F/DIKTE[p.dikte].mu);
+const DIEREN=[
+  {id:'mens',n:'Mens',lo:20,hi:20000},
+  {id:'hond',n:'Hond',lo:20,hi:50000},
+  {id:'vleermuis',n:'Vleermuis',lo:1000,hi:200000},
+  {id:'olifant',n:'Olifant',lo:5,hi:20000,onder:true},
+  {id:'duif',n:'Duif',lo:5,hi:20000,onder:true},
+  {id:'dolfijn',n:'Dolfijn',lo:100,hi:150000}
+];
+const LEEFTIJD=[[10,20000],[20,18000],[30,16500],[40,15500],[50,15000],[60,14000],[65,12000],[70,9000],[80,6000]];
+function bovengrens(j){j=clamp(j,10,80);for(let i=1;i<LEEFTIJD.length;i++){const [a,fa]=LEEFTIJD[i-1],[b,fb]=LEEFTIJD[i];if(j<=b)return fa+(fb-fa)*(j-a)/(b-a);}return 6000;}
+const DBMARK=[[0,'gehoordrempel'],[10,'heel zacht geluid'],[55,'één zingende leerling'],[80,'vanaf hier kans op gehoorschade'],[85,'juichende supporter'],[110,'popconcert'],[140,'pijngrens']];
+const OOR={
+  oorschelp:{n:'oorschelp',f:'vangt het geluid op en leidt het de gehoorgang in'},
+  gehoorgang:{n:'gehoorgang',f:'leidt het geluid naar het trommelvlies; hier wordt oorsmeer gemaakt'},
+  trommelvlies:{n:'trommelvlies',f:'gaat trillen als het geluid ertegenaan komt'},
+  hamer:{n:'hamer',f:'gehoorbeentje: geeft de trilling van het trommelvlies door'},
+  aambeeld:{n:'aambeeld',f:'gehoorbeentje: geeft de trilling door van hamer naar stijgbeugel'},
+  stijgbeugel:{n:'stijgbeugel',f:'gehoorbeentje: geeft de trilling door aan het slakkenhuis'},
+  trommelholte:{n:'trommelholte',f:'ruimte met lucht waarin de gehoorbeentjes liggen'},
+  slakkenhuis:{n:'slakkenhuis',f:'zintuigcellen met haartjes zetten de trilling om in impulsen'},
+  evenwicht:{n:'evenwichtsorgaan',f:'helpt je je evenwicht te houden; het hoort niet bij horen'},
+  gehoorzenuw:{n:'gehoorzenuw',f:'brengt de impulsen naar je hersenen'},
+  eustachius:{n:'buis van Eustachius',f:'verbindt de trommelholte met je keelholte, zodat de luchtdruk aan beide kanten van het trommelvlies gelijk blijft'}
+};
+const MAATR=[
+  {id:'asfalt',n:'Fluisterasfalt op de snelweg',c:'bron'},
+  {id:'snelheid',n:'Een lagere maximumsnelheid',c:'bron'},
+  {id:'banden',n:'Stillere autobanden',c:'bron'},
+  {id:'scherm',n:'Een geluidsscherm langs de weg',c:'tussenstof'},
+  {id:'wal',n:'Een geluidswal van aarde',c:'tussenstof'},
+  {id:'glas',n:'Dubbel glas in de ramen',c:'ontvanger'},
+  {id:'oordop',n:'Oordoppen in',c:'ontvanger'}
+];
+const CATN={bron:'bij de bron',tussenstof:'in de tussenstof',ontvanger:'bij de ontvanger'};
+
+/* ================= het beeld ================= */
+const canvas=$('#beeld');
+let VIEW={naam:'leeg',p:{},start:0};
+let T=0,lastTs=null,PAUZE=RM;
+function zetPauze(v){PAUZE=v;const b=$('#pauze');b.setAttribute('aria-pressed',String(v));b.textContent=v?'Afspelen':'Pauzeren';}
+zetPauze(RM);
+$('#pauze').onclick=()=>zetPauze(!PAUZE);
+function beeld(naam,p,titel,f,uitleg,aria){
+  VIEW={naam,p:p||{},start:T};
+  $('#vtitel').textContent=titel||'Beeld';
+  caption(f,uitleg);
+  canvas.setAttribute('aria-label',aria||((titel||'Beeld')+(f?': '+String(f).replace(/<[^>]+>/g,''):'')));
+  canvas.classList.toggle('klikbaar',naam==='oor'&&!!VIEW.p.klik);
+}
+function caption(f,t){$('#caption').innerHTML=(f?`<div class="f">${f}</div>`:'')+(t?`<div class="hand">${t}</div>`:'');}
+
+function teken(ts){
+  if(lastTs!==null&&!PAUZE&&!document.hidden)T+=Math.min(.1,(ts-lastTs)/1000);
+  lastTs=ts;
+  const r=canvas.getBoundingClientRect();
+  if(r.width>0&&r.height>0){
+    const dpr=Math.min(window.devicePixelRatio||1,2),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+    const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);
+    c.fillStyle='#fff';c.fillRect(0,0,r.width,r.height);
+    const t=T-VIEW.start;
+    try{(TEKEN[VIEW.naam]||TEKEN.leeg)(c,r.width,r.height,t,VIEW.p);}catch(e){console.error(e);}
+  }
+  requestAnimationFrame(teken);
+}
+function tekst(c,s,x,y,o={}){c.font=fnt(o.px||14,o.w||400);c.fillStyle=o.kl||KL.ink;c.textAlign=o.al||'left';c.textBaseline=o.bl||'alphabetic';c.fillText(s,x,y);}
+function pijl(c,x1,y1,x2,y2,kl,dubbel){
+  c.strokeStyle=kl;c.fillStyle=kl;c.lineWidth=2;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+  const kop=(xa,ya,xb,yb)=>{const a=Math.atan2(yb-ya,xb-xa);c.beginPath();c.moveTo(xb,yb);c.lineTo(xb-9*Math.cos(a-.4),yb-9*Math.sin(a-.4));c.lineTo(xb-9*Math.cos(a+.4),yb-9*Math.sin(a+.4));c.closePath();c.fill();};
+  kop(x1,y1,x2,y2);if(dubbel)kop(x2,y2,x1,y1);
+}
+function golfwaarde(vorm,ph){
+  const x=ph-Math.floor(ph);
+  if(vorm==='square')return x<.5?1:-1;
+  if(vorm==='triangle')return x<.25?4*x:x<.75?2-4*x:4*x-4;
+  if(vorm==='sawtooth')return x<.5?2*x:2*x-2;
+  return Math.sin(2*Math.PI*x);
+}
+
+/* --- oscilloscoop --- */
+function scope(c,x0,y0,w,h,p){
+  const nx=10,ny=8,lab=p.labels!==false?26:6;
+  const cell=Math.max(8,Math.min((w-12)/nx,(h-lab-10)/ny));
+  const gw=cell*nx,gh=cell*ny,gx=x0+(w-gw)/2,gy=y0+4;
+  c.fillStyle='#f7fbf8';c.fillRect(gx,gy,gw,gh);
+  c.lineWidth=1;c.strokeStyle='#d7e3db';
+  for(let i=0;i<=nx;i++){c.beginPath();c.moveTo(gx+i*cell,gy);c.lineTo(gx+i*cell,gy+gh);c.stroke();}
+  for(let j=0;j<=ny;j++){c.beginPath();c.moveTo(gx,gy+j*cell);c.lineTo(gx+gw,gy+j*cell);c.stroke();}
+  c.strokeStyle='#9fb3a7';c.beginPath();c.moveTo(gx,gy+gh/2);c.lineTo(gx+gw,gy+gh/2);c.moveTo(gx+gw/2,gy);c.lineTo(gx+gw/2,gy+gh);c.stroke();
+  for(let i=0;i<=nx*5;i++){const x=gx+i*cell/5;c.beginPath();c.moveTo(x,gy+gh/2-3);c.lineTo(x,gy+gh/2+3);c.stroke();}
+  for(let j=0;j<=ny*5;j++){const y=gy+j*cell/5;c.beginPath();c.moveTo(gx+gw/2-3,y);c.lineTo(gx+gw/2+3,y);c.stroke();}
+  c.strokeStyle=KL.ink;c.lineWidth=2;c.strokeRect(gx,gy,gw,gh);
+  const td=p.tdiv||1;
+  const spoor=(f,amp,vorm,kl,dash)=>{
+    c.save();c.beginPath();c.rect(gx,gy,gw,gh);c.clip();
+    c.strokeStyle=kl;c.lineWidth=3;c.setLineDash(dash||[]);c.beginPath();
+    const per=(1000/f)/td*cell;const stap=Math.max(.5,Math.min(2,per/40));
+    for(let px=0;px<=gw;px+=stap){const ph=px/per;const y=gy+gh/2-golfwaarde(vorm,ph)*amp*cell;px===0?c.moveTo(gx+px,y):c.lineTo(gx+px,y);}
+    c.stroke();c.restore();
+  };
+  if(p.twee)spoor(p.twee.f,p.twee.amp,p.twee.vorm||'sine','#1d4fd8',[9,6]);
+  if(p.f)spoor(p.f,p.amp??2,p.vorm||'sine',KL.vak);
+  if(p.twee){
+    c.font=fnt(14,700);
+    c.fillStyle=KL.vak;c.fillRect(gx+8,gy+8,26,4);tekst(c,p.naamA||'toon A',gx+40,gy+15,{px:14,w:700,kl:KL.vak});
+    c.strokeStyle='#1d4fd8';c.lineWidth=3;c.setLineDash([9,6]);c.beginPath();c.moveTo(gx+8,gy+30);c.lineTo(gx+34,gy+30);c.stroke();c.setLineDash([]);
+    tekst(c,p.naamB||'toon B',gx+40,gy+35,{px:14,w:700,kl:'#1d4fd8'});
+  }
+  if(p.markT&&p.f){
+    const per=(1000/p.f)/td*cell,y=gy+gh/2-(p.amp??2)*cell-12;
+    pijl(c,gx,Math.max(gy+10,y),gx+per,Math.max(gy+10,y),'#8a5a00',true);
+    tekst(c,'1 trilling',gx+per/2,Math.max(gy+10,y)-6,{px:13,w:700,kl:'#8a5a00',al:'center'});
+  }
+  if(p.markA&&p.f){
+    const per=(1000/p.f)/td*cell,x=gx+per/4;
+    pijl(c,x,gy+gh/2,x,gy+gh/2-(p.amp??2)*cell,'#8a5a00');
+    tekst(c,'amplitude',x+8,gy+gh/2-(p.amp??2)*cell/2,{px:13,w:700,kl:'#8a5a00'});
+  }
+  if(p.labels!==false){
+    const t1=`tijdbasis: ${nl(td)} ms per hokje`,t2=p.vdiv?`gevoeligheid: ${nl(p.vdiv)} mV per hokje`:'';
+    tekst(c,t1,gx,gy+gh+18,{px:13,kl:KL.soft});
+    if(t2)tekst(c,t2,gx+gw,gy+gh+18,{px:13,kl:KL.soft,al:'right'});
+  }
+  return {gx,gy,gw,gh,cell};
+}
+
+/* --- deeltjes in een stof --- */
+function deeltjes(c,x0,y0,w,h,t,p){
+  const S=STOFFEN[p.stof||'lucht'];
+  const fvis=.45+1.4*clamp(Math.log10((p.f||440)/20)/3,0,1);
+  const a=p.amp??.6;
+  const bx=x0+10,by=y0+h/2,hh=Math.min(h*.36,70);
+  const kegel=a*6*Math.sin(2*Math.PI*fvis*t);
+  c.fillStyle=KL.ink;c.fillRect(bx,by-hh*.3,14,hh*.6);
+  c.fillStyle='#e8ecf3';c.strokeStyle=KL.ink;c.lineWidth=2;
+  c.beginPath();c.moveTo(bx+14,by-hh*.22);c.lineTo(bx+34+kegel,by-hh);c.lineTo(bx+34+kegel,by+hh);c.lineTo(bx+14,by+hh*.22);c.closePath();c.fill();c.stroke();
+  tekst(c,'bron',bx+2,y0+h-6,{px:12,kl:KL.soft});
+  const ex=x0+w-24;
+  c.strokeStyle=KL.ink;c.lineWidth=2.5;c.beginPath();c.arc(ex,by,16,-1.9,1.9);c.stroke();c.beginPath();c.arc(ex+2,by,7,-1.6,1.6);c.stroke();
+  tekst(c,'ontvanger',x0+w-4,y0+h-6,{px:12,kl:KL.soft,al:'right'});
+  const xa=bx+46,xb=ex-26;
+  if(p.stof==='vacuum'){
+    c.setLineDash([6,6]);c.strokeStyle=KL.soft;c.lineWidth=1.5;c.strokeRect(xa,by-hh,xb-xa,2*hh);c.setLineDash([]);
+    tekst(c,'vacuüm: geen deeltjes',(xa+xb)/2,by-6,{px:15,w:700,al:'center'});
+    tekst(c,'de trilling kan niet verder',(xa+xb)/2,by+16,{px:14,kl:KL.soft,al:'center'});
+    return;
+  }
+  const dx=S.dx,lam=S.vis/fvis,front=S.vis*t+4;
+  const rijen=Math.max(3,Math.floor(2*hh/dx)),y1=by-(rijen-1)*dx/2;
+  const kolom=Math.floor((xb-xa)/dx);
+  for(let x=xa;x<xb;x+=4){
+    const rel=x-xa;if(rel>front)break;
+    const comp=-Math.cos(2*Math.PI*(fvis*t-rel/lam));
+    if(comp>0){c.fillStyle=`rgba(194,65,12,${(.16*comp*a/.6).toFixed(3)})`;c.fillRect(x,by-hh-4,4,2*hh+8);}
+  }
+  for(let i=0;i<=kolom;i++){
+    const rel=i*dx,act=rel<front?1:0;
+    const d=act*a*dx*.42*Math.sin(2*Math.PI*(fvis*t-rel/lam));
+    for(let j=0;j<rijen;j++){
+      const jit=((i*7+j*13)%5-2)*.6;
+      const x=xa+rel+d,y=y1+j*dx+jit;
+      const hl=i===4&&j===Math.floor(rijen/2);
+      c.beginPath();c.arc(x,y,dx*.27,0,2*Math.PI);c.fillStyle=hl?'#d62d20':S.r;c.fill();c.lineWidth=1.2;c.strokeStyle=KL.ink;c.stroke();
+      if(hl){c.strokeStyle='#d62d20';c.lineWidth=2;c.beginPath();c.moveTo(xa+rel,y+dx*.45);c.lineTo(xa+rel,y+dx*.75);c.stroke();}
+    }
+  }
+  tekst(c,`${S.n} · ${nl(S.v,0)} m/s`,(xa+xb)/2,y0+16,{px:14,w:700,al:'center'});
+}
+
+/* --- snaar --- */
+function snaar(c,w,h,t,p){
+  const f=snaarF(p),D=DIKTE[p.dikte];
+  const m=30,maxL=w-2*m-50,len=maxL*clamp(p.L,.3,1)/1;
+  const x1=m,x2=m+len,y=h*.42;
+  c.fillStyle='#e9d8bd';c.strokeStyle=KL.ink;c.lineWidth=1.5;c.fillRect(m-14,y+28,maxL+64,36);c.strokeRect(m-14,y+28,maxL+64,36);
+  c.fillStyle=KL.ink;c.fillRect(x1-4,y-4,8,32);c.fillRect(x2-4,y-4,8,32);
+  const kat=m+maxL+30;
+  c.strokeStyle=KL.ink;c.lineWidth=2;c.beginPath();c.arc(kat,y+10,10,0,2*Math.PI);c.stroke();
+  c.lineWidth=D.lw;c.beginPath();c.moveTo(x2,y);c.lineTo(kat,y);c.stroke();
+  c.lineWidth=1.5;c.beginPath();c.moveTo(kat+10,y+10);c.lineTo(kat+10,y+90);c.stroke();
+  const gm=12+p.F/12;c.fillStyle='#6b7280';c.fillRect(kat+10-gm/2,y+90,gm,gm*.9);
+  tekst(c,`${nl(p.F,0)} N`,kat+10,y+90+gm+16,{px:13,w:700,al:'center'});
+  const ouder=T-(p.pluk??-99);const A=p.pluk==null?0:18*Math.exp(-ouder/1.6);
+  const fvis=clamp(f/55,1.2,7);
+  c.strokeStyle=KL.vak;c.lineWidth=D.lw;c.beginPath();
+  for(let x=x1;x<=x2;x+=2){const u=(x-x1)/len;const yy=y-A*Math.sin(Math.PI*u)*Math.cos(2*Math.PI*fvis*ouder);x===x1?c.moveTo(x,yy):c.lineTo(x,yy);}
+  c.stroke();
+  pijl(c,x1,y+80,x2,y+80,KL.soft,true);
+  tekst(c,`lengte ${nl(p.L*100,0)} cm`,(x1+x2)/2,y+100,{px:13,w:700,al:'center'});
+  tekst(c,`snaar: ${D.n}`,x1,y-26,{px:13,w:700});
+  if(p.toonF!==false)tekst(c,`f ≈ ${nl(f,0)} Hz`,x2,y-26,{px:15,w:700,kl:KL.vak,al:'right'});
+}
+
+/* --- echo, echolood, vleermuis, echoscopie, onweer --- */
+function echo(c,w,h,t,p){
+  const mode=p.mode||'muur',D=2.6;
+  const u=p.start==null?-1:(T-p.start)/D;
+  const verticaal=mode==='zee'||mode==='scopie';
+  const enkel=mode==='onweer';
+  const totaal=enkel?p.d/p.v:2*p.d/p.v;
+  let A,B;
+  if(!verticaal){
+    A={x:60,y:h*.55};B={x:w-60,y:h*.55};
+    if(mode==='muur'){
+      c.strokeStyle=KL.ink;c.lineWidth=3;c.beginPath();c.arc(A.x,A.y-58,10,0,2*Math.PI);c.moveTo(A.x,A.y-48);c.lineTo(A.x,A.y-6);c.moveTo(A.x,A.y-6);c.lineTo(A.x-10,A.y+22);c.moveTo(A.x,A.y-6);c.lineTo(A.x+10,A.y+22);c.moveTo(A.x,A.y-38);c.lineTo(A.x+14,A.y-30);c.stroke();
+      c.fillStyle='#c97b5a';c.fillRect(B.x,h*.2,22,h*.6);c.strokeStyle='#fff';c.lineWidth=1.5;
+      for(let y=h*.2;y<h*.8;y+=14){c.beginPath();c.moveTo(B.x,y);c.lineTo(B.x+22,y);c.stroke();}
+      c.strokeStyle=KL.ink;c.strokeRect(B.x,h*.2,22,h*.6);
+      tekst(c,'muur',B.x+11,h*.2-8,{px:13,al:'center',w:700});
+    }else if(mode==='vleermuis'){
+      c.fillStyle=KL.ink;c.beginPath();c.moveTo(A.x-34,A.y-14);c.quadraticCurveTo(A.x-16,A.y-2,A.x,A.y-6);c.quadraticCurveTo(A.x+16,A.y-2,A.x+34,A.y-14);c.quadraticCurveTo(A.x+22,A.y+10,A.x+6,A.y+4);c.lineTo(A.x,A.y+12);c.lineTo(A.x-6,A.y+4);c.quadraticCurveTo(A.x-22,A.y+10,A.x-34,A.y-14);c.fill();
+      tekst(c,'vleermuis',A.x,A.y+34,{px:13,al:'center',w:700});
+      c.fillStyle='#8a6a4a';c.beginPath();c.ellipse(B.x,B.y,10,5,0,0,2*Math.PI);c.fill();c.fillStyle='rgba(200,200,220,.8)';c.beginPath();c.ellipse(B.x-3,B.y-8,8,5,-.5,0,2*Math.PI);c.fill();
+      tekst(c,'mot',B.x,B.y+26,{px:13,al:'center',w:700});
+    }else if(mode==='onweer'){
+      c.strokeStyle=KL.ink;c.lineWidth=3;c.beginPath();c.arc(A.x,A.y-58,10,0,2*Math.PI);c.moveTo(A.x,A.y-48);c.lineTo(A.x,A.y-6);c.lineTo(A.x-10,A.y+22);c.moveTo(A.x,A.y-6);c.lineTo(A.x+10,A.y+22);c.stroke();
+      c.fillStyle='#9aa3b2';c.beginPath();c.ellipse(B.x,h*.16,46,18,0,0,2*Math.PI);c.fill();
+      const flits=p.start!=null&&u>=0&&u<.12;
+      c.strokeStyle=flits?'#e0a800':'#b9c0cc';c.lineWidth=4;c.beginPath();c.moveTo(B.x,h*.22);c.lineTo(B.x-12,h*.38);c.lineTo(B.x+4,h*.4);c.lineTo(B.x-8,h*.58);c.stroke();
+      tekst(c,'bliksem',B.x,h*.16+5,{px:13,al:'center',w:700});
+    }
+    c.strokeStyle=KL.ink;c.lineWidth=1;c.beginPath();c.moveTo(20,h*.8+20);c.lineTo(w-20,h*.8+20);c.stroke();
+    pijl(c,A.x,h*.8+8,B.x,h*.8+8,KL.soft,true);
+    tekst(c,p.toonD===false?'afstand = ?':`afstand ${nl(p.d,2)} m`,(A.x+B.x)/2,h*.8,{px:13,w:700,al:'center'});
+  }else{
+    A={x:w*.45,y:mode==='zee'?h*.2:h*.16};B={x:w*.45,y:h*.82};
+    if(mode==='zee'){
+      c.fillStyle='#e6f1fa';c.fillRect(0,h*.2,w,h*.62);
+      c.fillStyle='#d8c08a';c.beginPath();c.moveTo(0,h*.84);for(let x=0;x<=w;x+=20)c.lineTo(x,h*.82+4*Math.sin(x/30));c.lineTo(w,h);c.lineTo(0,h);c.fill();
+      c.fillStyle=KL.ink;c.beginPath();c.moveTo(A.x-60,h*.2-16);c.lineTo(A.x+60,h*.2-16);c.lineTo(A.x+44,h*.2+6);c.lineTo(A.x-44,h*.2+6);c.closePath();c.fill();c.fillRect(A.x-14,h*.2-34,24,18);
+      tekst(c,'schip met echolood',A.x,h*.2+24,{px:13,w:700,al:'center'});tekst(c,'zeebodem',w-12,h*.95,{px:13,w:700,al:'right'});
+    }else{
+      c.fillStyle='#f6dcc8';c.fillRect(0,h*.16,w,h*.84);c.fillStyle='#efc7a9';c.beginPath();c.ellipse(B.x,B.y+10,w*.3,32,0,0,2*Math.PI);c.fill();
+      c.strokeStyle=KL.ink;c.lineWidth=1.5;c.stroke();
+      c.fillStyle=KL.ink;c.fillRect(A.x-12,A.y-34,24,30);tekst(c,'kop van het echoapparaat',A.x+22,A.y-14,{px:13,w:700});
+      tekst(c,'orgaan of baby',B.x,B.y+14,{px:13,w:700,al:'center'});
+    }
+    pijl(c,w*.82,A.y+8,w*.82,B.y-6,KL.soft,true);
+    const eenh=mode==='scopie'?'cm':'m',dd=mode==='scopie'?p.d*100:p.d;
+    tekst(c,p.toonD===false?'diepte = ?':`diepte ${nl(dd,2)} ${eenh}`,w*.82-8,(A.y+B.y)/2,{px:13,w:700,al:'right'});
+  }
+  if(p.start!=null&&u>=0){
+    const heen=enkel?Math.min(u,1):Math.min(u*2,1),terug=enkel?0:clamp(u*2-1,0,1);
+    const pos=(s)=>({x:A.x+(B.x-A.x)*s,y:A.y+(B.y-A.y)*s});
+    const ang=Math.atan2(B.y-A.y,B.x-A.x);
+    const bogen=(pt,richting,alpha)=>{c.strokeStyle=`rgba(194,65,12,${alpha})`;c.lineWidth=3;for(let k=0;k<3;k++){c.beginPath();c.arc(pt.x-Math.cos(richting)*k*9,pt.y-Math.sin(richting)*k*9,16+k*4,richting-.7,richting+.7);c.stroke();}};
+    if(u<(enkel?1:.5))bogen(pos(heen),ang,1);
+    else if(!enkel&&u<1)bogen(pos(1-terug),ang+Math.PI,.8);
+    const tsim=Math.min(u,1)*totaal;
+    if(p.toonT!==false){
+      c.fillStyle='rgba(255,255,255,.9)';c.fillRect(w-170,8,162,30);c.strokeStyle=KL.line;c.strokeRect(w-170,8,162,30);
+      tekst(c,mode==='scopie'?`tijd: ${nl(tsim*1000,3)} ms`:`tijd: ${nl(tsim,3)} s`,w-89,29,{px:15,w:700,al:'center',kl:KL.vak});
+    }
+    if(u>=1)tekst(c,enkel?'Nu hoor je de donder.':(mode==='vleermuis'?'De vleermuis hoort de echo.':'De echo is terug.'),10,28,{px:15,w:700});
+  }else if(p.knop){
+    tekst(c,'Druk op de knop om een geluid te sturen.',w/2,h-8,{px:13,al:'center',kl:KL.soft});
+  }
+}
+
+/* --- het oor --- */
+const OORLBL={
+  oorschelp:[48,95,44,26],gehoorgang:[175,192,150,262],trommelvlies:[258,205,205,300],hamer:[288,142,214,50],aambeeld:[316,132,292,34],
+  stijgbeugel:[338,172,342,72],trommelholte:[328,228,372,300],slakkenhuis:[420,222,452,282],evenwicht:[408,104,430,34],
+  gehoorzenuw:[540,166,530,236],eustachius:[292,300,372,338]
+};
+function oor(c,w,h,t,p){
+  const s=Math.min(w/610,h/345),ox=(w-610*s)/2,oy=(h-345*s)/2;
+  c.save();c.translate(ox,oy);c.scale(s,s);
+  const hl=new Set([].concat(p.hl||[]));
+  const an=p.anim!==false;
+  const tril=an?Math.sin(2*Math.PI*1.6*t):0;
+  const deel=(id,pad,vul,lijn=1.6)=>{c.beginPath();pad();if(vul){c.fillStyle=vul;c.fill();}c.strokeStyle=KL.ink;c.lineWidth=lijn;c.stroke();
+    if(hl.has(id)){c.save();c.beginPath();pad();c.strokeStyle=KL.vak;c.lineWidth=6;c.globalAlpha=.85;c.stroke();c.fillStyle='rgba(194,65,12,.25)';if(vul)c.fill();c.restore();}};
+  c.fillStyle='#f4efe3';c.beginPath();c.roundRect?c.roundRect(236,50,370,262,18):c.rect(236,50,370,262);c.fill();
+  deel('oorschelp',()=>{c.moveTo(70,40);c.quadraticCurveTo(8,60,20,150);c.quadraticCurveTo(26,232,72,300);c.quadraticCurveTo(102,322,112,282);c.quadraticCurveTo(82,242,96,206);c.lineTo(112,194);c.lineTo(112,152);c.quadraticCurveTo(70,122,96,82);c.quadraticCurveTo(112,50,70,40);c.closePath();},'#f3c9a8');
+  deel('gehoorgang',()=>{c.moveTo(108,152);c.lineTo(255,158);c.lineTo(255,198);c.lineTo(108,194);c.closePath();},'#fbe3d0');
+  deel('trommelholte',()=>{c.moveTo(262,118);c.lineTo(354,118);c.lineTo(354,240);c.lineTo(262,240);c.closePath();},'#eaf1fb',1.2);
+  deel('eustachius',()=>{c.moveTo(296,240);c.lineTo(276,334);c.lineTo(300,336);c.lineTo(318,240);},'#fbe3d0');
+  deel('trommelvlies',()=>{c.ellipse(258,178,4+2*tril,26,0,0,2*Math.PI);},'#e48b7d');
+  const buis=(id,pad,kl,lw)=>{
+    if(hl.has(id)){c.beginPath();pad();c.strokeStyle=KL.vak;c.lineWidth=lw+9;c.globalAlpha=.6;c.stroke();c.globalAlpha=1;}
+    c.beginPath();pad();c.lineCap='round';c.strokeStyle=KL.ink;c.lineWidth=lw+3;c.stroke();c.strokeStyle=kl;c.lineWidth=lw;c.stroke();c.lineCap='butt';};
+  const bj=1.4*tril;
+  buis('hamer',()=>{c.moveTo(262+bj,176);c.lineTo(292+bj,140);},'#f7f2e4',6);
+  deel('hamer',()=>{c.arc(296+bj,134,10,0,2*Math.PI);},'#f7f2e4',1.6);
+  deel('aambeeld',()=>{c.moveTo(304+bj,124);c.quadraticCurveTo(322+bj,118,330+bj,136);c.lineTo(326+bj,160);c.lineTo(316+bj,164);c.lineTo(314+bj,146);c.quadraticCurveTo(306+bj,142,304+bj,124);c.closePath();},'#f7f2e4');
+  buis('stijgbeugel',()=>{c.moveTo(320+bj,162);c.lineTo(348+bj,168);c.moveTo(320+bj,166);c.lineTo(348+bj,188);},'#f7f2e4',3.5);
+  buis('stijgbeugel',()=>{c.moveTo(350+bj,164);c.lineTo(350+bj,192);},'#f7f2e4',5);
+  buis('evenwicht',()=>{c.ellipse(388,118,18,24,-.3,0,2*Math.PI);c.moveTo(440,112);c.ellipse(418,112,22,16,.2,0,2*Math.PI);c.moveTo(452,138);c.ellipse(432,138,20,14,0,0,2*Math.PI);},'#bfe0f2',5);
+  buis('slakkenhuis',()=>{const cx=410,cy=196;for(let a=0;a<=3.4*Math.PI;a+=.1){const r=42-10.5*a/Math.PI;const x=cx+r*Math.cos(a+Math.PI),y=cy+r*Math.sin(a+Math.PI);a===0?c.moveTo(x,y):c.lineTo(x,y);}},'#bfe0f2',10);
+  buis('gehoorzenuw',()=>{c.moveTo(452,196);c.bezierCurveTo(490,190,520,160,590,150);},'#f1d03a',5);
+  if(an){
+    c.strokeStyle='rgba(214,45,32,.9)';c.lineWidth=3;
+    for(let k=0;k<4;k++){const x=30+((t*70+k*55)%225);if(x<248){c.beginPath();c.arc(x,176,15,-.9,.9);c.stroke();}}
+    for(let k=0;k<3;k++){const u=((t*.6+k/3)%1);const x=450+u*140,y=196-u*44+Math.sin(u*Math.PI)*-6;c.fillStyle='#e0a800';c.beginPath();c.arc(x,y,4,0,2*Math.PI);c.fill();}
+  }
+  tekst(c,'naar de hersenen →',604,132,{px:13,al:'right',kl:KL.soft});
+  tekst(c,'naar de keelholte',272,346,{px:12,al:'right',kl:KL.soft});
+  for(const [id,[ax,ay,tx,ty]] of Object.entries(OORLBL)){
+    const toon=p.labels!==false||(p.toonIds&&p.toonIds.includes(id));
+    const vraag=!toon&&hl.has(id)&&p.vraag;
+    if(!toon&&!vraag)continue;
+    c.strokeStyle=hl.has(id)?KL.vak:KL.soft;c.lineWidth=1.2;c.beginPath();c.moveTo(ax,ay);c.lineTo(tx,ty-4);c.stroke();
+    c.fillStyle=hl.has(id)?KL.vak:KL.ink;c.beginPath();c.arc(ax,ay,2.5,0,2*Math.PI);c.fill();
+    tekst(c,vraag?'?':OOR[id].n,tx,ty+6,{px:vraag?20:14,w:700,al:'center',kl:hl.has(id)?KL.vak:KL.ink});
+  }
+  c.restore();
+  VIEW.oorSchaal={s,ox,oy};
+}
+
+/* --- gehoorbereik --- */
+function bereik(c,w,h,t,p){
+  const lmin=Math.log10(2),lmax=Math.log10(300000);
+  const L=104,R=w-14,top=26,bot=h-40;
+  const X=f=>L+(Math.log10(f)-lmin)/(lmax-lmin)*(R-L);
+  c.fillStyle='#eef2f8';c.fillRect(L,top,X(20)-L,bot-top);c.fillRect(X(20000),top,R-X(20000),bot-top);
+  tekst(c,'infrageluid',(L+X(20))/2,top-8,{px:12,w:700,al:'center',kl:KL.soft});
+  tekst(c,'ultrageluid',(X(20000)+R)/2,top-8,{px:12,w:700,al:'center',kl:KL.soft});
+  c.strokeStyle=KL.line;c.lineWidth=1;
+  for(const [f,s] of [[10,'10 Hz'],[100,'100'],[1000,'1 kHz'],[10000,'10 kHz'],[100000,'100 kHz']]){const x=X(f);c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.stroke();tekst(c,s,x,bot+16,{px:12,al:'center',kl:KL.soft});}
+  tekst(c,'frequentie (Hz) →',R,bot+33,{px:12,al:'right',kl:KL.soft});
+  const n=DIEREN.length,rh=(bot-top)/n;
+  DIEREN.forEach((d,i)=>{
+    const y=top+i*rh+rh*.22,bh=rh*.56;
+    const hi=d.id==='mens'&&p.leeftijd?bovengrens(p.leeftijd):d.hi;
+    const sel=p.hl===d.id;
+    c.fillStyle=sel?KL.vak:(d.id==='mens'?'#e7a37f':'#a9cbe8');c.fillRect(X(d.lo),y,X(hi)-X(d.lo),bh);
+    c.strokeStyle=KL.ink;c.lineWidth=sel?2.5:1.2;c.strokeRect(X(d.lo),y,X(hi)-X(d.lo),bh);
+    if(d.onder){c.fillStyle='#fff';for(let k=0;k<3;k++){c.fillRect(X(d.lo)+k*5,y,2,bh);}}
+    tekst(c,d.id==='mens'&&p.leeftijd?`Mens (${p.leeftijd} jaar)`:d.n,L-8,y+bh/2+5,{px:13,w:sel?700:400,al:'right'});
+  });
+  if(p.mark){const x=X(clamp(p.mark,2,300000));c.strokeStyle='#8a5a00';c.lineWidth=3;c.setLineDash([6,4]);c.beginPath();c.moveTo(x,top);c.lineTo(x,bot);c.stroke();c.setLineDash([]);
+    tekst(c,`${nl(p.mark,0)} Hz`,clamp(x,L+30,R-30),top+12,{px:13,w:700,al:'center',kl:'#8a5a00'});}
+}
+
+/* --- decibel --- */
+function decibel(c,w,h,t,p){
+  const top=22,bot=h-22,L=58,Y=db=>bot-(clamp(db,0,150)/150)*(bot-top);
+  c.fillStyle='#fbe5e4';c.fillRect(L,Y(150),26,Y(80)-Y(150));
+  c.fillStyle='#e3f0dd';c.fillRect(L,Y(80),26,Y(0)-Y(80));
+  c.strokeStyle=KL.ink;c.lineWidth=1.5;c.strokeRect(L,top,26,bot-top);
+  for(let d=0;d<=150;d+=10){const y=Y(d);c.beginPath();c.moveTo(L-6,y);c.lineTo(L,y);c.stroke();if(d%20===0)tekst(c,String(d),L-10,y+5,{px:12,al:'right',kl:KL.soft});}
+  tekst(c,'dB',L+13,top-6,{px:12,w:700,al:'center'});
+  const tx=L+40,maxw=w-tx-8;
+  const ys=DBMARK.map(([d])=>Y(d));for(let i=1;i<ys.length;i++)if(ys[i-1]-ys[i]<17)ys[i]=ys[i-1]-17;
+  DBMARK.forEach(([d,s],i)=>{const y=Y(d),yl=ys[i];c.strokeStyle=KL.line;c.lineWidth=1;c.beginPath();c.moveTo(L+26,y);c.lineTo(tx-10,y);c.lineTo(tx-4,yl);c.stroke();
+    const vet=d===80||d===140||d===0;c.font=fnt(13,vet?700:400);let txt=`${d} dB: ${s}`;while(c.measureText(txt).width>maxw&&txt.length>8)txt=txt.slice(0,-2)+'…';tekst(c,txt,tx,yl+4,{px:13,w:vet?700:400});});
+  if(p.niveau!=null){
+    const y=Y(p.niveau);c.fillStyle=KL.vak;c.beginPath();c.moveTo(L-4,y);c.lineTo(L-18,y-8);c.lineTo(L-18,y+8);c.closePath();c.fill();
+    c.strokeStyle=KL.vak;c.lineWidth=3;c.beginPath();c.moveTo(L,y);c.lineTo(L+26,y);c.stroke();
+    if(w>=520){const bw=150,bx=w-bw-8,by=clamp(y-18,top,bot-34);
+    c.fillStyle='#fff';c.fillRect(bx,by,bw,32);c.strokeStyle=KL.vak;c.lineWidth=2;c.strokeRect(bx,by,bw,32);
+    tekst(c,p.niveauTekst||`${nl(p.niveau,0)} dB`,bx+bw/2,by+22,{px:16,w:700,al:'center',kl:KL.vak});}
+  }
+  if(p.bronnen){
+    const n=Math.min(p.bronnen,32),kol=8,r=6,bx=w-8-kol*16,by=bot-Math.ceil(n/kol)*16-4;
+    for(let i=0;i<n;i++){const x=bx+(i%kol)*16+8,y=by+Math.floor(i/kol)*16+8;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle='#e7a37f';c.fill();c.strokeStyle=KL.ink;c.lineWidth=1;c.stroke();}
+    tekst(c,`${p.bronnen} ${p.bronnen===1?'bron':'bronnen'}`,w-8,by-6,{px:12,w:700,al:'right'});
+  }
+}
+
+/* --- geluidshinder --- */
+function hinder(c,w,h,t,p){
+  const m=p.m||{};const g=Math.min(h*.7,h-60);
+  const zones=[[0,w*.36,'BRON'],[w*.36,w*.66,'TUSSENSTOF'],[w*.66,w,'ONTVANGER']];
+  zones.forEach(([a,b,s],i)=>{c.fillStyle=i%2?'#f6f8fb':'#fff';c.fillRect(a,0,b-a,h);tekst(c,s,(a+b)/2,20,{px:13,w:700,al:'center',kl:p.hl===['bron','tussenstof','ontvanger'][i]?KL.vak:KL.soft});});
+  c.fillStyle=m.asfalt?'#5b6470':'#3a3f47';c.fillRect(8,g,w*.34,10);
+  if(m.asfalt)tekst(c,'fluisterasfalt',w*.18,g+26,{px:12,al:'center',kl:KL.soft});
+  const cx=w*.12;c.fillStyle='#1d4fd8';c.beginPath();c.roundRect?c.roundRect(cx-34,g-30,68,24,6):c.rect(cx-34,g-30,68,24);c.fill();
+  c.fillStyle=KL.ink;c.beginPath();c.arc(cx-20,g-4,7,0,2*Math.PI);c.arc(cx+20,g-4,7,0,2*Math.PI);c.fill();
+  if(m.snelheid){c.fillStyle='#fff';c.strokeStyle=KL.bad;c.lineWidth=4;c.beginPath();c.arc(w*.3,g-56,16,0,2*Math.PI);c.fill();c.stroke();tekst(c,'80',w*.3,g-51,{px:13,w:700,al:'center'});c.fillStyle=KL.ink;c.fillRect(w*.3-1,g-40,3,40);}
+  if(m.banden){tekst(c,'stille banden',cx,g-38,{px:12,al:'center',kl:KL.soft});}
+  const xs=w*.5;
+  if(m.wal){c.fillStyle='#8fbf7a';c.beginPath();c.moveTo(xs-50,g+10);c.quadraticCurveTo(xs,g-90,xs+50,g+10);c.fill();c.strokeStyle=KL.ink;c.lineWidth=1.2;c.stroke();}
+  if(m.scherm){c.fillStyle='#9aa1aa';c.fillRect(xs-5+(m.wal?-34:0),g-80,10,90);c.strokeStyle=KL.ink;c.strokeRect(xs-5+(m.wal?-34:0),g-80,10,90);}
+  c.fillStyle='#4a4f58';c.fillRect(0,g+10,w,4);
+  const hx=w*.74;c.fillStyle='#f3e3c8';c.fillRect(hx,g-90,w*.22,100);c.strokeStyle=KL.ink;c.lineWidth=1.5;c.strokeRect(hx,g-90,w*.22,100);
+  c.fillStyle='#b4403a';c.beginPath();c.moveTo(hx-8,g-90);c.lineTo(hx+w*.11,g-130);c.lineTo(hx+w*.22+8,g-90);c.closePath();c.fill();
+  c.fillStyle='#cfe6f5';c.fillRect(hx+10,g-70,30,30);c.strokeStyle=KL.ink;c.lineWidth=m.glas?4:1.5;c.strokeRect(hx+10,g-70,30,30);if(m.glas){c.lineWidth=1.5;c.strokeRect(hx+14,g-66,22,22);}
+  const px=hx+w*.15;c.strokeStyle=KL.ink;c.lineWidth=2.5;c.beginPath();c.arc(px,g-62,8,0,2*Math.PI);c.moveTo(px,g-54);c.lineTo(px,g-24);c.lineTo(px-7,g-2);c.moveTo(px,g-24);c.lineTo(px+7,g-2);c.stroke();
+  if(m.oordop){c.fillStyle='#e0a800';c.beginPath();c.arc(px-8,g-62,3.5,0,2*Math.PI);c.arc(px+8,g-62,3.5,0,2*Math.PI);c.fill();}
+  let sterk=1;['asfalt','snelheid','banden'].forEach(k=>{if(m[k])sterk*=.72;});
+  const tus=(m.scherm||m.wal)?.35:1,ont=(m.glas?.5:1)*(m.oordop?.5:1);
+  const per=1.6,n=4;
+  for(let k=0;k<n;k++){
+    const u=((t/per+k/n)%1);const x=cx+30+u*(px-cx-30);
+    let a=sterk*(1-u*.4);if(x>xs-20)a*=tus;if(x>hx)a*=ont;
+    if(a<.04)continue;
+    c.strokeStyle=`rgba(194,65,12,${a.toFixed(2)})`;c.lineWidth=2+3*sterk;c.beginPath();c.arc(x,g-30,14+u*30,-.8,.8);c.stroke();
+    if((m.scherm||m.wal)&&x>xs-30&&x<xs+10){c.strokeStyle=`rgba(29,79,216,${(.6*sterk).toFixed(2)})`;c.lineWidth=2;c.beginPath();c.arc(xs-30,g-90-(x-xs+30),12,Math.PI*.9,Math.PI*1.6);c.stroke();}
+  }
+  const totaal=Math.round(100*sterk*tus*ont);
+  tekst(c,`geluid bij het oor: ${totaal >= 99 ? 'veel' : totaal > 40 ? 'minder' : 'weinig'}`,w-6,g+34,{px:13,w:700,al:'right'});
+}
+
+/* --- microfoon --- */
+function micBeeld(c,w,h,t,p){
+  const half=h*.48;
+  c.strokeStyle=KL.line;c.lineWidth=1;c.strokeRect(10,22,w-20,half-30);c.strokeRect(10,half+24,w-20,h-half-50);
+  tekst(c,'trilling in de tijd',12,16,{px:13,w:700});tekst(c,'frequentiespectrum (0–5000 Hz)',12,half+18,{px:13,w:700});
+  tekst(c,'0 Hz',12,h-10,{px:12,kl:KL.soft});tekst(c,'5000 Hz',w-12,h-10,{px:12,kl:KL.soft,al:'right'});
+  if(!MIC.an){tekst(c,'Zet de microfoon aan.',w/2,half/2+16,{px:15,al:'center',kl:KL.soft});return;}
+  const a=MIC.an,buf=new Uint8Array(a.fftSize);a.getByteTimeDomainData(buf);
+  c.strokeStyle=KL.vak;c.lineWidth=2;c.beginPath();
+  const H1=half-30;for(let i=0;i<buf.length;i++){const x=10+i/(buf.length-1)*(w-20),y=22+buf[i]/255*H1;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+  const bins=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(bins);
+  const lim=Math.max(1,Math.min(bins.length,Math.floor(5000*a.fftSize/AU.ctx.sampleRate))),H2=h-half-50;
+  c.fillStyle=KL.vak;for(let i=0;i<lim;i++){const x=10+i/lim*(w-20),bh=bins[i]/255*H2;c.fillRect(x,half+24+H2-bh,Math.max(1,(w-20)/lim),bh);}
+}
+
+/* --- gehoorcheck --- */
+function checkBeeld(c,w,h,t,p){
+  const cx=w/2,cy=h/2;
+  c.strokeStyle=KL.ink;c.lineWidth=3;c.beginPath();c.arc(cx,cy-10,60,Math.PI,2*Math.PI);c.stroke();
+  c.fillStyle=KL.ink;c.fillRect(cx-74,cy-14,24,48);c.fillRect(cx+50,cy-14,24,48);
+  if(CHK.speelt){const u=(T*1.2)%1;c.strokeStyle=`rgba(194,65,12,${1-u})`;c.lineWidth=3;for(const s of [-1,1]){c.beginPath();c.arc(cx+s*62,cy+10,30+u*40,s>0?-.6:Math.PI-.6,s>0?.6:Math.PI+.6);c.stroke();}}
+  tekst(c,CHK.bezig?`toon ${Math.min(CHK.i+1,CHK.rij.length)} van ${CHK.rij.length}`:'Gehoorcheck',cx,cy+80,{px:16,w:700,al:'center'});
+  tekst(c,'geen medische test',cx,cy+102,{px:13,al:'center',kl:KL.soft});
+}
+
+const TEKEN={
+  leeg:(c,w,h)=>{tekst(c,'?',w/2,h/2,{px:64,w:700,al:'center',kl:KL.line});},
+  scope:(c,w,h,t,p)=>scope(c,0,8,w,h-8,p),
+  toon:(c,w,h,t,p)=>{scope(c,0,6,w,h*.62,p);c.strokeStyle=KL.line;c.setLineDash([5,5]);c.beginPath();c.moveTo(8,h*.64);c.lineTo(w-8,h*.64);c.stroke();c.setLineDash([]);deeltjes(c,0,h*.66,w,h*.34,t,{stof:'lucht',f:p.f,amp:clamp((p.amp??2)/3,0,1)});},
+  deeltjes:(c,w,h,t,p)=>deeltjes(c,0,0,w,h,t,p),
+  snaar, echo, oor, bereik, db:decibel, hinder, mic:micBeeld, check:checkBeeld
+};
+canvas.addEventListener('click',e=>{
+  if(VIEW.naam!=='oor'||!VIEW.p.klik||!VIEW.oorSchaal)return;
+  const r=canvas.getBoundingClientRect(),{s,ox,oy}=VIEW.oorSchaal;
+  const x=(e.clientX-r.left-ox)/s,y=(e.clientY-r.top-oy)/s;
+  let best=null,bd=1e9;for(const [id,[ax,ay]] of Object.entries(OORLBL)){const d=Math.hypot(ax-x,ay-y);if(d<bd){bd=d;best=id;}}
+  if(best&&bd<55)VIEW.p.klik(best);
+});
+
+/* ================= tabbladen ================= */
+let TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+tabs.forEach((b,i)=>{
+  b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{let j=i;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else return;e.preventDefault();tabs[j].focus();zetTab(tabs[j].dataset.tab);};
+});
+function zetTab(t){
+  const nieuw=t!==TAB;if(nieuw){stilAlles();clearTimeout(WSPEEL);}
+  TAB=t;if(nieuw&&t==='uitleg')toonStap();tabs.forEach(x=>{const on=x.dataset.tab===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;});
+  render();
+}
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+}
+
+/* ================= Oefenen ================= */
+const LEVELS=[
+  {id:1,title:'Geluid maken en doorgeven',desc:'Geluidsbron, tussenstof en ontvanger. Wat doen de deeltjes?',ex:'bron → tussenstof → ontvanger'},
+  {id:2,title:'Je oor en je gehoor',desc:'Biologie: de weg van het geluid in je oor, en wie wat kan horen.',ex:'trommelvlies → gehoorbeentjes → slakkenhuis'},
+  {id:3,title:'Toonhoogte en trillingstijd',desc:'Frequentie, de snaar en de oscilloscoop aflezen.',ex:'f = 1 / T'},
+  {id:4,title:'Geluidssnelheid en echo',desc:'Rekenen met afstand en tijd: onweer, echo, echolood en vleermuis.',ex:'s = v · t'},
+  {id:5,title:'Geluidssterkte en decibel',desc:'Amplitude, dB en dB(A), gehoordrempel en pijngrens.',ex:'2× zoveel bronnen → 3 dB erbij'},
+  {id:6,title:'Gehoorschade en geluidshinder',desc:'Je gehoor beschermen en maatregelen tegen lawaai.',ex:'bron · tussenstof · ontvanger'},
+  {id:7,title:'Alles door elkaar',desc:'Vragen uit alle onderdelen.',ex:'gemengd'}
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+
+const mc=(title,juist,fout,x={})=>{const opts=x.vast?[juist,...fout].sort((a,b)=>x.vast.indexOf(a)-x.vast.indexOf(b)):schud([juist,...fout]);return {type:'mc',title,opts,a:opts.indexOf(juist),...x};};
+const num=(title,label,a,unit,x={})=>({type:'num',title,label,a,unit,...x});
+const bijna=(v,a,tol=.025)=>Math.abs(v-a)<=Math.max(1e-9,Math.abs(a)*tol);
+const FORMULE='Welke formule gebruik je?';
+
+/* ---- onderdeel 1 ---- */
+const SCEN=[
+  {t:'Je hoort een merel zingen in het park.',bron:'de merel',tus:'lucht',stof:'lucht'},
+  {t:'Je legt je oor op de rails. Je hoort een trein aankomen.',bron:'de trein',tus:'het ijzer van de rails',stof:'ijzer'},
+  {t:'Een dolfijn roept naar een andere dolfijn.',bron:'de dolfijn die roept',tus:'water',stof:'water'},
+  {t:'Je zingt onder de douche.',bron:'je stembanden',tus:'lucht',stof:'lucht'},
+  {t:'Een walvis zingt. Een walvis verderop hoort het.',bron:'de walvis die zingt',tus:'water',stof:'water'}
+];
+const G1=[
+  ()=>({key:'ontstaan',ask:'Geluid',big:'Hoe ontstaat geluid?',view:['deeltjes',{stof:'lucht',f:300,amp:.7},'Geluid in lucht','Kijk naar de bron links.'],
+    steps:[mc('Kies het goede antwoord','Doordat een geluidsbron trilt.',['Doordat lucht wegstroomt.','Doordat iets warm wordt.','Doordat licht weerkaatst.'],{hint:'Kijk naar de luidspreker in het beeld. Wat doet de conus?',why:'Een snaar, je stembanden of de conus van een luidspreker trillen. Die trilling is geluid.'})],res:'Hoe ontstaat geluid?'}),
+  ()=>({key:'vacuum',ask:'Een wekker in een glazen stolp',big:'Je pompt alle lucht uit de stolp. Wat hoor je dan?',view:['deeltjes',{stof:'lucht',f:600,amp:.6},'Geluid in een stolp','Nu zit er nog lucht in de stolp.'],
+    steps:[mc('Kies het goede antwoord','Niets: er is geen tussenstof meer.',['Hetzelfde geluid.','Een harder geluid.','Een hoger geluid.'],{hint:'Geluid heeft deeltjes nodig die de trilling doorgeven.',why:'Geluid heeft een tussenstof nodig, zoals lucht, water of een vaste stof. In vacuüm kan de trilling niet verder.',na:()=>beeld('deeltjes',{stof:'vacuum',f:600,amp:.6},'Geluid in een stolp','Vacuüm','Zonder deeltjes kan de trilling niet verder.')})],res:'Geluid in vacuüm'}),
+  ()=>({key:'deeltjes',ask:'Een luidspreker speelt een toon',big:'Wat doen de luchtdeeltjes als het geluid voorbijkomt?',view:['deeltjes',{stof:'lucht',f:300,amp:.8},'Geluid in lucht','Volg het rode deeltje.'],
+    steps:[mc('Kies het goede antwoord','Ze trillen heen en weer rond hun eigen plek.',['Ze reizen mee naar je oor.','Ze staan stil.','Ze draaien in rondjes.'],{hint:'Volg het rode deeltje in het beeld. Komt het verder dan het rode streepje?',why:'De deeltjes blijven in de buurt van hun plek. Alleen de trilling reist verder.',wm:{'Ze reizen mee naar je oor.':'Het rode deeltje blijft bij het rode streepje. Alleen de trilling reist verder.'}})],res:'Wat doen de deeltjes?'}),
+  ()=>{const s=kies(SCEN),andere=schud(SCEN.filter(x=>x.bron!==s.bron)).slice(0,2).map(x=>x.bron);
+    const tussen=schud(['lucht','water','het ijzer van de rails','vacuüm','je trommelvlies'].filter(x=>x!==s.tus)).slice(0,3);
+    return {key:'rol'+s.bron,ask:s.t,big:'Bron en tussenstof',view:['deeltjes',{stof:s.stof,f:400,amp:.6},'Geluid onderweg','Bron, tussenstof en ontvanger.'],
+      steps:[mc('Wat is de geluidsbron?',s.bron,[...andere,'je oor'],{hint:'De geluidsbron is het ding dat trilt en het geluid maakt.',wm:{'je oor':'Je oor is de ontvanger: het vangt het geluid op.'}}),
+             mc('Wat is de tussenstof?',s.tus,tussen,{hint:'De tussenstof is de stof waar het geluid doorheen gaat.',why:'Bron → tussenstof → ontvanger.',wm:{'vacuüm':'In vacuüm gaat geluid niet. Kies een stof.','je trommelvlies':'Je trommelvlies hoort bij de ontvanger.'}})],res:s.t};},
+  ()=>({key:'snelst',ask:'Geluidssnelheid',big:'In welke stof gaat geluid het snelst?',view:['deeltjes',{stof:'lucht',f:400,amp:.6},'Geluid in een stof','Kies hieronder.'],
+    steps:[mc('Kies het goede antwoord','ijzer',['lucht','water','vacuüm'],{hint:'Denk aan je oor op de rails: je hoort de trein eerder door het ijzer dan door de lucht.',why:'In ijzer ongeveer 5100 m/s, in water ongeveer 1480 m/s en in lucht ongeveer 340 m/s.',wm:{'vacuüm':'In vacuüm gaat geluid helemaal niet.'},na:()=>beeld('deeltjes',{stof:'ijzer',f:400,amp:.6},'Geluid in ijzer','ijzer: 5100 m/s','De deeltjes zitten dicht op elkaar en geven de trilling snel door.')})],res:'Snelste stof'}),
+  ()=>({key:'luidspreker',ask:'Een luidspreker',big:'Hoe brengt een luidspreker de lucht in trilling?',view:['deeltjes',{stof:'lucht',f:200,amp:.9},'Luidspreker','Kijk naar de conus links.'],
+    steps:[mc('Kies het goede antwoord','De conus beweegt snel heen en weer.',['De magneet blaast lucht naar buiten.','De luidspreker wordt warm en zet uit.','De stroom springt over naar de lucht.'],{hint:'De conus is het dunne ronde vel van de luidspreker.',why:'Aan de conus zit een spoel. De spoel wordt een elektromagneet met polen die steeds omwisselen. De magneet trekt de spoel aan en stoot hem af. Zo gaat de conus heen en weer.'})],res:'Luidspreker'}),
+  ()=>({key:'verdichting',ask:'Een geluidsgolf',big:'Wat is een verdichting?',view:['deeltjes',{stof:'lucht',f:300,amp:.9},'Geluid in lucht','De gekleurde banden lopen mee met de golf.'],
+    steps:[mc('Kies het goede antwoord','Een plek waar de deeltjes dicht op elkaar zitten. De druk is daar iets hoger.',['Een plek zonder deeltjes.','Een plek waar de deeltjes stilstaan.','Een plek waar het geluid ophoudt.'],{hint:'Kijk naar de gekleurde banden. Hoe staan de deeltjes daar?',why:'Geluid bestaat uit plekken met iets hogere en iets lagere druk: verdichtingen en verdunningen.'})],res:'Verdichting'})
+];
+/* ---- onderdeel 2 (biologie) ---- */
+const KETEN=['oorschelp','gehoorgang','trommelvlies','gehoorbeentjes','slakkenhuis','gehoorzenuw','hersenen'];
+const KETENHL={oorschelp:['oorschelp'],gehoorgang:['gehoorgang'],trommelvlies:['trommelvlies'],gehoorbeentjes:['hamer','aambeeld','stijgbeugel'],slakkenhuis:['slakkenhuis'],gehoorzenuw:['gehoorzenuw'],hersenen:[]};
+const G2=[
+  ()=>{const ids=['oorschelp','gehoorgang','trommelvlies','hamer','aambeeld','stijgbeugel','slakkenhuis','gehoorzenuw','evenwicht','eustachius'];
+    const id=kies(ids),andere=schud(ids.filter(x=>x!==id)).slice(0,3);
+    const zelfdeF=x=>OOR[x].f.split(':')[0]===OOR[id].f.split(':')[0];
+    const fout=schud(Object.keys(OOR).filter(x=>x!==id&&!(['hamer','aambeeld','stijgbeugel'].includes(x)&&['hamer','aambeeld','stijgbeugel'].includes(id))&&!zelfdeF(x))).slice(0,3).map(x=>OOR[x].f);
+    return {key:'deel'+id,ask:'Het oor',big:'Welk deel is gekleurd?',view:['oor',{hl:[id],labels:false,vraag:true},'Het oor','Kijk naar het gekleurde deel.'],
+      steps:[mc('Welk deel is gekleurd?',OOR[id].n,andere.map(x=>OOR[x].n),{hint:'Volg de weg van het geluid: van buiten naar binnen.',na:()=>{VIEW.p.labels=true;}}),
+             mc('Wat doet dit deel?',OOR[id].f,fout,{hint:'Denk aan wat er met de trilling gebeurt op deze plek.'})],res:'Deel van het oor: '+OOR[id].n};},
+  ()=>{const i=rnd(0,5),nu=KETEN[i],nxt=KETEN[i+1];const fout=schud(KETEN.filter(x=>x!==nxt&&x!==nu)).slice(0,3);
+    return {key:'keten'+i,ask:`Het geluid is bij: ${nu}.`,big:'Waar gaat de trilling daarna heen?',view:['oor',{hl:KETENHL[nu],labels:true},'De weg van het geluid',`Het geluid is bij: ${nu}.`],
+      steps:[mc('Kies het goede antwoord',nxt,fout,{hint:'oorschelp → gehoorgang → trommelvlies → gehoorbeentjes → slakkenhuis → gehoorzenuw → hersenen',na:()=>{VIEW.p.hl=KETENHL[nxt];}})],res:`Na ${nu} komt ${nxt}`};},
+  ()=>({key:'beentjes',ask:'De gehoorbeentjes',big:'Welke volgorde hebben ze, vanaf het trommelvlies?',view:['oor',{hl:['hamer','aambeeld','stijgbeugel'],labels:false,vraag:true},'De gehoorbeentjes','Drie kleine botjes in de trommelholte.'],
+    steps:[mc('Kies het goede antwoord','hamer – aambeeld – stijgbeugel',['aambeeld – hamer – stijgbeugel','stijgbeugel – aambeeld – hamer','hamer – stijgbeugel – aambeeld'],{hint:'De stijgbeugel zit tegen het slakkenhuis aan.',na:()=>{VIEW.p.labels=true;}})],res:'Volgorde gehoorbeentjes'}),
+  ()=>({key:'impulsen',ask:'Het binnenoor',big:'Waar wordt de trilling omgezet in impulsen voor je hersenen?',view:['oor',{labels:true},'Het oor','Waar zitten de zintuigcellen?'],
+    steps:[mc('Kies het goede antwoord','in het slakkenhuis',['in het trommelvlies','in de gehoorgang','in de oorschelp'],{hint:'Zoek de zintuigcellen met haartjes.',why:'In het slakkenhuis zitten zintuigcellen met haartjes. Ze bewegen mee met de trilling. Hoe sneller de haartjes bewegen, hoe hoger de toon die je hoort.',na:()=>{VIEW.p.hl=['slakkenhuis'];}})],res:'Impulsen in het slakkenhuis'}),
+  ()=>({key:'bereikmens',ask:'Gehoorbereik',big:'Welke tonen kan een jong mens ongeveer horen?',view:['oor',{labels:true},'Het oor',''],
+    steps:[mc('Kies het goede antwoord','van 20 Hz tot 20 000 Hz',['van 0 Hz tot 2000 Hz','van 200 Hz tot 200 000 Hz','van 20 Hz tot 2000 Hz'],{hint:'De bovenste gehoorgrens is 20 kHz. Dat is 20 000 Hz.',why:'20 Hz is de onderste gehoorgrens, 20 000 Hz de bovenste.',na:()=>beeld('bereik',{hl:'mens'},'Gehoorbereik','Mens: 20 Hz tot 20 000 Hz','Lagere tonen: infrageluid. Hogere tonen: ultrageluid.')})],res:'Gehoorbereik mens'}),
+  ()=>{const v=kies([{f:30000,j:'hond',fo:['mens','olifant','duif'],soort:'ultrageluid'},{f:120000,j:kies(['vleermuis','dolfijn']),fo:['mens','hond','olifant'],soort:'ultrageluid'},{f:10,j:kies(['olifant','duif']),fo:['mens','hond','vleermuis'],soort:'infrageluid'}]);
+    const N=id=>DIEREN.find(d=>d.id===id).n.toLowerCase();
+    return {key:'dier'+v.f,ask:`Een toon van ${nl(v.f,0)} Hz`,big:'Wie kan deze toon horen?',view:['bereik',{mark:v.f},'Gehoorbereik','Lees af in het diagram.'],
+      steps:[mc('Lees het diagram af',N(v.j),v.fo.map(N),{hint:'Zoek de stippellijn. Welke balk loopt door tot die lijn?',na:()=>{VIEW.p.hl=v.j;}}),
+             mc(`Hoe heet geluid van ${nl(v.f,0)} Hz?`,v.soort,[v.soort==='ultrageluid'?'infrageluid':'ultrageluid','een echo','een boventoon'],{hint:'Onder 20 Hz: infrageluid. Boven 20 000 Hz: ultrageluid.'})],res:`Wie hoort ${nl(v.f,0)} Hz?`};},
+  ()=>({key:'leeftijd',ask:'Ouder worden',big:'Wat gebeurt er met je bovenste gehoorgrens als je ouder wordt?',view:['bereik',{leeftijd:15,hl:'mens'},'Gehoorbereik','Mens van 15 jaar.'],
+    steps:[mc('Kies het goede antwoord','Die wordt lager: hoge tonen hoor je minder goed.',['Die wordt hoger.','Die blijft gelijk.','Je hoort juist lage tonen niet meer.'],{hint:'Denk aan een opa of oma: horen ze de hoge pieptonen nog?',why:'Je trommelvlies wordt minder soepel. De onderste gehoorgrens verandert bijna niet.',na:()=>beeld('bereik',{leeftijd:75,hl:'mens'},'Gehoorbereik','Mens van 75 jaar','De bovenste gehoorgrens is veel lager.')})],res:'Gehoor en leeftijd'}),
+  ()=>({key:'richting',ask:'Twee oren',big:'Hoe weet je uit welke richting een geluid komt?',view:['oor',{labels:true},'Het oor',''],
+    steps:[mc('Kies het goede antwoord','Het geluid komt bij het ene oor net iets eerder aan dan bij het andere.',['Je ziet waar het geluid vandaan komt.','Het geluid klinkt in je ene oor hoger.','Je trommelvlies draait naar het geluid.'],{hint:'Het verschil is heel klein: minder dan een duizendste seconde.',why:'Je hersenen gebruiken dat kleine tijdsverschil om de richting te bepalen.'})],res:'Richting horen'}),
+  ()=>({key:'evenwicht',ask:'Het binnenoor',big:'Welk deel van je binnenoor hoort níet bij horen?',view:['oor',{hl:['evenwicht'],labels:false,vraag:true},'Het oor',''],
+    steps:[mc('Kies het goede antwoord','het evenwichtsorgaan',['het slakkenhuis','de gehoorzenuw','het trommelvlies'],{hint:'Het gekleurde deel helpt je rechtop te blijven.',na:()=>{VIEW.p.labels=true;}})],res:'Evenwichtsorgaan'})
+];
+/* ---- onderdeel 3 ---- */
+function scopeKeuze(){
+  for(let k=0;k<50;k++){const n=kies([2,2.5,4,5,8]),td=kies([.1,.2,.5,1,2,5]),T=n*td,f=1000/T;if(f>=25&&f<=10000&&Math.abs(f-Math.round(f*10)/10)<1e-9)return {n,td,T,f};}
+  return {n:4,td:.5,T:2,f:500};
+}
+const G3=[
+  ()=>{const f1=kies([200,300,400]),r=kies([2,3]),hoogA=Math.random()<.5;const fa=hoogA?f1*r:f1,fb=hoogA?f1:f1*r;
+    return {key:'hoogst'+fa+fb,ask:'Twee tonen op de oscilloscoop',big:'Welke toon is het hoogst?',view:['scope',{f:fa,amp:2.4,twee:{f:fb,amp:2.4},tdiv:1},'Oscilloscoop','Tel de trillingen.'],
+      steps:[mc('Kies het goede antwoord',hoogA?'toon A':'toon B',[hoogA?'toon B':'toon A','ze zijn even hoog'],{vast:['toon A','toon B','ze zijn even hoog'],hint:'Een hoge toon trilt vaker per seconde. Tel de trillingen op het scherm.',why:'Meer trillingen in dezelfde tijd: een hogere frequentie en dus een hogere toon.'})],res:'Hoogste toon'};},
+  ()=>{const s=scopeKeuze();
+    return {key:'scope'+s.n+s.td,ask:`Tijdbasis: ${nl(s.td)} ms per hokje`,big:'Bepaal T en f',view:['scope',{f:s.f,amp:2.5,tdiv:s.td},'Oscilloscoop',`${nl(s.td)} ms per hokje`],
+      steps:[num('Tel de hokjes','Hoeveel hokjes is één trilling?',s.n,'hokjes',{help:true,hint:'Zoek twee toppen naast elkaar. Tel de hokjes ertussen.',na:()=>{VIEW.p.markT=true;}}),
+             num('Bereken de trillingstijd','T =',s.T,'ms',{hint:`Trillingstijd = aantal hokjes × ${nl(s.td)} ms.`,uitw:`T = ${nl(s.n)} × ${nl(s.td)} ms = ${nl(s.T)} ms`,wf:v=>bijna(v,s.n)?'Dat is het aantal hokjes. Vermenigvuldig met de tijdbasis.':bijna(v,s.T/1000)?'Dat is in seconden. Hier vragen we milliseconden.':''}),
+             num('Bereken de frequentie','f =',s.f,'Hz',{hint:'f = 1 / T. Zet T eerst om naar seconden: deel door 1000.',uitw:`T = ${nl(s.T)} ms = ${nl(s.T/1000,5)} s; f = 1 / ${nl(s.T/1000,5)} = ${nl(s.f)} Hz`,wf:v=>bijna(v,1/s.T)?'Je rekende met milliseconden. Zet T eerst om naar seconden.':''})],res:`Oscilloscoop: f = ${nl(s.f)} Hz`};},
+  ()=>{const f=kies([50,100,125,200,250,400,500,800,1000,2000,2500,4000,5000]);const ms=Math.random()<.5;const Ts=1/f;
+    const tT=ms?`${nl(Ts*1000,4)} ms`:`${nl(Ts,6)} s`;
+    return {key:'fuitT'+f,ask:`Een toon heeft een trillingstijd van ${tT}.`,big:'Bereken de frequentie.',view:['scope',{f,amp:2,tdiv:Ts*1000*10>=50?20:Ts*1000*10>=10?5:Ts*1000*10>=4?1:.2,labels:false},'Oscilloscoop',''],
+      steps:[mc(FORMULE,'f = 1 / T',['f = T','f = T × 1000','T = 1 / f'],{help:true,hint:'Je zoekt f. Die moet links van het =-teken staan.',wm:{'T = 1 / f':'Die formule geeft T. Jij zoekt f.'}}),
+             num('Bereken','f =',f,'Hz',{hint:ms?'Zet de milliseconden eerst om naar seconden: deel door 1000.':'Deel 1 door de trillingstijd.',uitw:`T = ${nl(Ts,6)} s; f = 1 / ${nl(Ts,6)} = ${nl(f)} Hz`,wf:v=>ms&&bijna(v,1/(Ts*1000))?'Je rekende met milliseconden. Zet T eerst om naar seconden.':''})],res:`T = ${tT} → f = ${nl(f)} Hz`};},
+  ()=>{const f=kies([50,125,200,250,400,440,500,1000,2000,4000]);const T=1000/f;
+    return {key:'Tuitf'+f,ask:`Een toon heeft een frequentie van ${nl(f)} Hz.`,big:'Bereken de trillingstijd in ms.',view:['scope',{f,amp:2,tdiv:T>=10?5:T>=2?1:.2},'Oscilloscoop',''],
+      steps:[mc(FORMULE,'T = 1 / f',['T = f','T = f × 1000','f = 1 / T'],{help:true,hint:'Je zoekt T. Die moet links van het =-teken staan.',wm:{'f = 1 / T':'Die formule geeft f. Jij zoekt T.'}}),
+             num('Bereken','T =',T,'ms',{hint:'T = 1 / f geeft seconden. Keer 1000 geeft milliseconden.',uitw:`T = 1 / ${nl(f)} = ${nl(1/f,6)} s = ${nl(T,4)} ms`,wf:v=>bijna(v,1/f)?'Dat is in seconden. Keer 1000 voor milliseconden.':''})],res:`f = ${nl(f)} Hz → T = ${nl(T,4)} ms`};},
+  ()=>{const v=kies([
+      {t:'De gitarist drukt de snaar halverwege in. Het trillende deel wordt korter.',a:'De toon wordt hoger.',voor:{L:.66,dikte:'middel',F:80},na:{L:.33,dikte:'middel',F:80}},
+      {t:'De gitarist draait aan de stemknop. De snaar komt strakker te staan.',a:'De toon wordt hoger.',voor:{L:.66,dikte:'middel',F:60},na:{L:.66,dikte:'middel',F:140}},
+      {t:'De gitarist tokkelt een dikkere snaar, even lang en even strak.',a:'De toon wordt lager.',voor:{L:.66,dikte:'dun',F:80},na:{L:.66,dikte:'dik',F:80}},
+      {t:'De snaar wordt slapper.',a:'De toon wordt lager.',voor:{L:.66,dikte:'middel',F:140},na:{L:.66,dikte:'middel',F:60}},
+      {t:'Je spant een langere snaar, even dik en even strak.',a:'De toon wordt lager.',voor:{L:.4,dikte:'middel',F:80},na:{L:.9,dikte:'middel',F:80}}]);
+    return {key:'snaar'+v.t.length,ask:v.t,big:'Wat gebeurt er met de toon?',view:['snaar',{...v.voor,toonF:false,pluk:T},'Snaar','Zo was het eerst.'],
+      steps:[mc('Kies het goede antwoord',v.a,['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'].filter(x=>x!==v.a),{vast:['De toon wordt hoger.','De toon wordt lager.','De toon blijft even hoog.'],hint:'Korter, strakker of dunner: hoger. Langer, slapper of dikker: lager.',why:'Lengte, dikte en spanning bepalen de toonhoogte van een snaar.',na:()=>beeld('snaar',{...v.na,pluk:T},'Snaar','Na de verandering',`f ≈ ${nl(snaarF(v.na),0)} Hz`)})],res:'Snaar en toonhoogte'};},
+  ()=>({key:'drie',ask:'Een snaar',big:'Welke drie dingen bepalen de toonhoogte van een snaar?',view:['snaar',{L:.66,dikte:'middel',F:80,pluk:T},'Snaar',''],
+    steps:[mc('Kies het goede antwoord','lengte, dikte en spanning',['lengte, kleur en spanning','dikte, kleur en de klankkast','lengte, dikte en hoe hard je tokkelt'],{hint:'Kleur maakt niet uit.',wm:{'lengte, dikte en hoe hard je tokkelt':'Hoe hard je tokkelt bepaalt hoe hard de toon klinkt, niet hoe hoog.'}})],res:'Drie factoren van een snaar'}),
+  ()=>{const osc=Math.random()<.5;
+    return {key:'apparaat'+osc,ask:osc?'De oscilloscoop':'De toongenerator',big:osc?'Wat doet een oscilloscoop?':'Wat doet een toongenerator?',view:['scope',{f:500,amp:2,tdiv:.5},'Oscilloscoop',''],
+      steps:[mc('Kies het goede antwoord',osc?'Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.':'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.',
+        [osc?'Hij maakt een elektrisch signaal met een frequentie die je kunt instellen.':'Hij laat een elektrisch signaal zien: horizontaal de tijd, verticaal de uitwijking.','Hij meet hoe hard een geluid is in dB.','Hij neemt geluid op en bewaart het.'],{hint:osc?'Het beeld rechts is een oscilloscoop.':'Met een luidspreker erop hoor je een toon met dezelfde frequentie.'})],res:osc?'Oscilloscoop':'Toongenerator'};},
+  ()=>({key:'piep',ask:'Twee tonen: 50 Hz en 10 000 Hz',big:'Welke toon is een hoge pieptoon?',view:['bereik',{},'Gehoorbereik',''],
+    steps:[mc('Kies het goede antwoord','10 000 Hz',['50 Hz','allebei','geen van beide'],{vast:['50 Hz','10 000 Hz','allebei','geen van beide'],hint:'Hoe hoger de frequentie, hoe hoger de toon.',why:'50 Hz is een lage bromtoon, 10 000 Hz een hoge pieptoon.',na:()=>{VIEW.p.mark=10000;}})],res:'Hoge en lage tonen'})
+];
+/* ---- onderdeel 4 ---- */
+const G4=[
+  ()=>{const t=kies([1.5,2,3,4.5,6]),s=340*t;
+    return {key:'onweer'+t,ask:`Je ziet de bliksem. ${nl(t)} s later hoor je de donder. Het geluid gaat 340 m/s.`,big:'Hoe ver weg is het onweer?',view:['echo',{mode:'onweer',d:s,v:340,toonD:false,start:null},'Onweer','Het licht is er vrijwel meteen.'],
+      steps:[mc(FORMULE,'s = v · t',['s = v / t','s = t / v','v = s · t'],{help:true,hint:'Afstand = snelheid × tijd.'}),
+             num('Bereken de afstand','s =',s,'m',{hint:'Vermenigvuldig de snelheid met de tijd.',uitw:`s = 340 × ${nl(t)} = ${nl(s)} m`,wf:v=>bijna(v,340/t)||bijna(v,t/340)?'Je deelde. Vermenigvuldig de snelheid met de tijd.':'',na:()=>{VIEW.p.toonD=true;VIEW.p.start=T;}})],res:`Onweer na ${nl(t)} s: ${nl(s)} m`};},
+  ()=>{const s=kies([170,680,1020,1700]),t=s/340;
+    return {key:'tijd'+s,ask:`Geluid moet ${nl(s)} m afleggen door de lucht (340 m/s).`,big:'Hoe lang duurt dat?',view:['echo',{mode:'onweer',d:s,v:340,start:null},'Geluid onderweg',''],
+      steps:[mc(FORMULE,'t = s / v',['t = s · v','t = v / s','s = v · t'],{help:true,hint:'Je zoekt de tijd. Die moet links van het =-teken staan.'}),
+             num('Bereken de tijd','t =',t,'s',{hint:'Deel de afstand door de snelheid.',uitw:`t = ${nl(s)} / 340 = ${nl(t)} s`,wf:v=>bijna(v,s*340)?'Je vermenigvuldigde. Deel de afstand door de snelheid.':bijna(v,340/s)?'Andersom: afstand gedeeld door snelheid.':'',na:()=>{VIEW.p.start=T;}})],res:`${nl(s)} m duurt ${nl(t)} s`};},
+  ()=>{const d=kies([34,51,68,85,170]),tot=2*d,t=tot/340;
+    return {key:'muur'+d,ask:`Je staat ${d} m voor een hoge muur en klapt in je handen. Geluid gaat 340 m/s.`,big:'Na hoeveel seconden hoor je de echo?',view:['echo',{mode:'muur',d,v:340,start:null,toonT:true},'Echo',''],
+      steps:[num('Hoe ver gaat het geluid?','Afstand heen en terug:',tot,'m',{help:true,hint:'Het geluid gaat naar de muur én weer terug.',wf:v=>bijna(v,d)?'Het geluid moet ook terug.':''}),
+             num('Bereken de tijd','t =',t,'s',{hint:'t = afstand heen en terug / 340',uitw:`t = 2 × ${d} / 340 = ${nl(t)} s`,wf:v=>bijna(v,d/340)?'Je vergat dat het geluid heen én terug gaat.':'',na:()=>{VIEW.p.start=T;}})],res:`Echo bij ${d} m: ${nl(t)} s`};},
+  ()=>{const t=kies([.2,.4,.6,.8,1.2]),tot=1510*t,d=tot/2;
+    return {key:'lood'+t,ask:`Een echolood meet ${nl(t)} s tussen uitzenden en terugkomen. Geluid gaat in zeewater 1510 m/s.`,big:'Hoe diep is de zee?',view:['echo',{mode:'zee',d,v:1510,toonD:false,start:null},'Echolood',''],
+      steps:[num('Hoe ver ging de puls?','Afstand heen en terug:',tot,'m',{help:true,hint:'s = v · t met de hele tijd.'}),
+             num('Bereken de diepte','diepte =',d,'m',{hint:'De puls ging naar de bodem én terug. Deel door 2.',uitw:`s = 1510 × ${nl(t)} = ${nl(tot)} m; diepte = ${nl(tot)} / 2 = ${nl(d)} m`,wf:v=>bijna(v,tot)?'Dat is heen én terug. Deel door 2.':'',na:()=>{VIEW.p.toonD=true;VIEW.p.start=T;}})],res:`Echolood ${nl(t)} s: ${nl(d)} m diep`};},
+  ()=>{const t=kies([.01,.02,.03,.04]),d=340*t/2;
+    return {key:'vleer'+t,ask:`Een vleermuis hoort de echo van een mot ${nl(t)} s na zijn roep. Geluid gaat 340 m/s.`,big:'Hoe ver is de mot?',view:['echo',{mode:'vleermuis',d,v:340,toonD:false,start:null},'Vleermuis','Vleermuizen jagen met de echo van hun eigen hoge tonen.'],
+      steps:[num('Hoe ver ging het geluid?','Afstand heen en terug:',340*t,'m',{help:true,hint:'s = v · t'}),
+             num('Bereken de afstand tot de mot','s =',d,'m',{hint:'Heen en terug: deel door 2.',uitw:`s = 340 × ${nl(t)} / 2 = ${nl(d)} m`,wf:v=>bijna(v,340*t)?'Dat is heen én terug. Deel door 2.':'',na:()=>{VIEW.p.toonD=true;VIEW.p.start=T;}})],res:`Vleermuis: mot op ${nl(d)} m`};},
+  ()=>({key:'later',ask:'Een echo',big:'Waarom hoor je een echo later dan het geluid zelf?',view:['echo',{mode:'muur',d:85,v:340,start:T},'Echo',''],
+    steps:[mc('Kies het goede antwoord','Het weerkaatste geluid legt een langere weg af.',['Weerkaatst geluid gaat langzamer.','De muur houdt het geluid even vast.','Je oor moet eerst wennen aan het geluid.'],{hint:'Kijk naar de weg van het geluid in het beeld.'})],res:'Waarom een echo later komt'}),
+  ()=>{const bat=Math.random()<.5;
+    return {key:'bio'+bat,ask:bat?'Een vleermuis in het donker':'Echoscopie in het ziekenhuis',big:bat?'Hoe vindt een vleermuis in het donker een mot?':'Hoe maakt een arts een echo van een baby in de buik?',view:['echo',{mode:bat?'vleermuis':'scopie',d:bat?3.4:.08,v:bat?340:1540,start:T},bat?'Vleermuis':'Echoscopie',''],
+      steps:[mc('Kies het goede antwoord',bat?'Hij roept hoge tonen en luistert naar de echo.':'Met geluid dat weerkaatst in het lichaam. Een computer maakt er een beeld van.',
+        bat?['Hij ziet heel goed in het donker.','Hij ruikt de mot van ver.','Hij voelt de trillingen van de vleugels van de mot.']:['Met röntgenstraling.','Met licht dat door de huid schijnt.','Met een microfoon die het hart hoort.'],{hint:'Denk aan een echo.',why:bat?'Uit de tijd tot de echo weet de vleermuis hoe ver de mot is. Die tonen zijn zo hoog dat jij ze niet hoort: ultrageluid.':'Een beeld maken met weerkaatst geluid heet echoscopie.'})],res:bat?'Vleermuis jaagt met echo':'Echoscopie'};},
+  ()=>{const f=kies([170,340,680,850,1700]),l=340/f;
+    return {key:'golf'+f,ask:`Een toon van ${nl(f)} Hz in lucht (340 m/s).`,big:'Bereken de golflengte.',kind:'havo/vwo',view:['deeltjes',{stof:'lucht',f,amp:.7},'Golflengte','De afstand tussen twee verdichtingen.'],
+      steps:[mc(FORMULE,'λ = v / f',['λ = v · f','λ = f / v','λ = 1 / f'],{help:true,hint:'De golflengte λ is de afstand die het geluid aflegt in één trillingstijd.'}),
+             num('Bereken','λ =',l,'m',{hint:'Deel de snelheid door de frequentie.',uitw:`λ = 340 / ${nl(f)} = ${nl(l)} m`,wf:v=>bijna(v,340*f)?'Je vermenigvuldigde. Deel de snelheid door de frequentie.':''})],res:`λ bij ${nl(f)} Hz: ${nl(l)} m`};}
+];
+/* ---- onderdeel 5 ---- */
+const G5=[
+  ()=>{const groot=Math.random()<.5;
+    return {key:'hardst'+groot,ask:'Twee tonen op de oscilloscoop',big:'Welke toon is het hardst?',view:['scope',{f:400,amp:groot?3:1.2,twee:{f:400,amp:groot?1.2:3},tdiv:1},'Oscilloscoop',''],
+      steps:[mc('Kies het goede antwoord',groot?'toon A':'toon B',[groot?'toon B':'toon A','ze zijn even hard'],{vast:['toon A','toon B','ze zijn even hard'],hint:'Kijk hoe hoog de golf uitslaat.',why:'Een grotere amplitude geeft een harder geluid. Beide tonen zijn even hoog: dezelfde frequentie.'})],res:'Hardste toon'};},
+  ()=>{const n=kies([1,1.5,2,2.5,3]),vd=kies([2,5,10,20]),A=n*vd;
+    return {key:'amp'+n+vd,ask:`Gevoeligheid: ${vd} mV per hokje`,big:'Bepaal de amplitude',view:['scope',{f:250,amp:n,tdiv:1,vdiv:vd},'Oscilloscoop',`${vd} mV per hokje`],
+      steps:[num('Tel de hokjes','Hoeveel hokjes is de amplitude?',n,'hokjes',{help:true,hint:'Tel vanaf de middenlijn tot de top.',wf:v=>bijna(v,2*n)?'Dat is van dal tot top. De amplitude meet je vanaf de middenlijn.':'',na:()=>{VIEW.p.markA=true;}}),
+             num('Bereken de amplitude','amplitude =',A,'mV',{hint:`Amplitude = aantal hokjes × ${vd} mV.`,uitw:`${nl(n)} × ${vd} mV = ${nl(A)} mV`,wf:v=>bijna(v,2*A)?'Dat is van dal tot top. De amplitude meet je vanaf de middenlijn.':bijna(v,n)?'Dat is het aantal hokjes. Vermenigvuldig met de gevoeligheid.':''})],res:`Amplitude ${nl(A)} mV`};},
+  ()=>{const L=kies([50,55,60,65]),k=rnd(1,5),N=2**k,uit=L+3*k;const omg=Math.random()<.35;
+    if(omg)return {key:'dbN'+L+k,ask:`Eén zingende leerling geeft ${L} dB. Je wilt ${uit} dB meten.`,big:'Hoeveel leerlingen moeten er zingen?',view:['db',{niveau:L,bronnen:1},'Decibel',''],
+      steps:[num('Hoeveel keer verdubbelen?','Aantal keer 3 dB erbij:',k,'keer',{help:true,hint:`${uit} − ${L} = ${uit-L} dB. Elke 3 dB is één verdubbeling.`}),
+             num('Bereken het aantal leerlingen','aantal =',N,'leerlingen',{hint:'1 → 2 → 4 → 8 → …',uitw:`${k}× verdubbelen: 1 → ${N}`,wf:v=>bijna(v,k)?'Dat is het aantal verdubbelingen. Hoeveel leerlingen zijn dat?':'',na:()=>{VIEW.p.niveau=uit;VIEW.p.bronnen=N;}})],res:`${uit} dB: ${N} leerlingen`};
+    return {key:'db'+L+k,ask:`Eén zingende leerling geeft ${L} dB. Nu zingen er ${N} leerlingen.`,big:'Hoeveel dB meet je?',view:['db',{niveau:L,bronnen:1},'Decibel',''],
+      steps:[num('Hoe vaak verdubbelt het aantal?','Aantal verdubbelingen:',k,'keer',{help:true,hint:'1 → 2 → 4 → 8: tel de stappen.'}),
+             num('Bereken de geluidssterkte','geluidssterkte =',uit,'dB',{hint:'Elke verdubbeling van het aantal bronnen: 3 dB erbij.',uitw:`${L} + ${k} × 3 = ${uit} dB`,wf:v=>bijna(v,L*N)?'De decibelschaal is geen gewone schaal. Elke verdubbeling geeft 3 dB erbij.':bijna(v,L+3*N)?'Je telde 3 dB per leerling. Het is 3 dB per verdubbeling.':'',na:()=>{VIEW.p.niveau=uit;VIEW.p.bronnen=N;}})],res:`${N} leerlingen: ${uit} dB`};},
+  ()=>({key:'dbA',ask:'Een decibelmeter met A-filter',big:'Waarom meet je geluidshinder in dB(A)?',view:['db',{},'Decibel',''],
+    steps:[mc('Kies het goede antwoord','Je oor hoort lage en heel hoge tonen minder goed. dB(A) houdt daar rekening mee.',['dB(A) is nauwkeuriger bij harde geluiden.','dB(A) meet alleen lage tonen.','In dB(A) zijn de getallen altijd groter.'],{hint:'Het A-filter maakt de meter minder gevoelig voor lage en heel hoge tonen.',why:'dB(A) geeft aan hoe hard mensen een geluid ervaren. Daarom gebruik je het voor hinder.',wm:{'In dB(A) zijn de getallen altijd groter.':'Bij lage en heel hoge tonen is het getal in dB(A) juist kleiner.'}})],res:'dB en dB(A)'}),
+  ()=>{const v=kies([
+      {b:'Wat is de gehoordrempel?',j:'Het zachtste geluid dat je nog net kunt horen.',f:['Het hardste geluid dat je kunt verdragen.','De hoogste toon die je kunt horen.','Het geluid waarbij gehoorschade begint.'],n:0},
+      {b:'Wat is de pijngrens?',j:'De geluidssterkte waarboven geluid pijn doet aan je oren.',f:['Het zachtste geluid dat je kunt horen.','De hoogste toon die je kunt horen.','Het geluid waarbij je doof wordt.'],n:140},
+      {b:'Bij hoeveel dB(A) ligt de pijngrens?',j:'140 dB(A)',f:['80 dB(A)','110 dB(A)','200 dB(A)'],n:140,vast:['80 dB(A)','110 dB(A)','140 dB(A)','200 dB(A)']}]);
+    return {key:'grens'+v.n+v.b.length,ask:'Grenzen van je gehoor',big:v.b,view:['db',{},'Decibel',''],
+      steps:[mc('Kies het goede antwoord',v.j,v.f,{vast:v.vast,hint:'Kijk naar de schaal in het beeld.',na:()=>{VIEW.p.niveau=v.n;}})],res:v.b};},
+  ()=>{const L=kies([80,86,90,94]),k=kies([1,2,3]),r=2**k,uit=L-6*k;
+    return {key:'afst'+L+k,ask:`Op 1 m van een luidspreker meet je ${L} dB. Je gaat op ${r} m afstand staan.`,big:'Hoeveel dB meet je daar?',kind:'havo/vwo',view:['db',{niveau:L},'Decibel',''],
+      steps:[num('Hoe vaak verdubbelt de afstand?','Aantal verdubbelingen:',k,'keer',{help:true,hint:'1 m → 2 m → 4 m → 8 m'}),
+             num('Bereken de geluidssterkte','geluidssterkte =',uit,'dB',{hint:'Elke verdubbeling van de afstand: 6 dB minder.',uitw:`${L} − ${k} × 6 = ${uit} dB`,wf:v=>bijna(v,L/r)?'De decibelschaal is geen gewone schaal. Elke verdubbeling van de afstand geeft 6 dB minder.':bijna(v,L-3*k)?'3 dB hoort bij het aantal bronnen. Bij afstand is het 6 dB per verdubbeling.':'',na:()=>{VIEW.p.niveau=uit;}})],res:`${r} m: ${uit} dB`};},
+  ()=>({key:'volume',ask:'Je draait de volumeknop hoger.',big:'Wat verandert er aan de trilling?',view:['scope',{f:400,amp:1.2,tdiv:1},'Oscilloscoop','Zo is het eerst.'],
+    steps:[mc('Kies het goede antwoord','De amplitude wordt groter.',['De frequentie wordt groter.','De trillingstijd wordt groter.','De geluidssnelheid wordt groter.'],{hint:'Harder of zachter: amplitude. Hoger of lager: frequentie.',why:'De toon wordt harder, maar niet hoger.',wm:{'De frequentie wordt groter.':'Dan wordt de toon hoger, niet harder.'},na:()=>{VIEW.p.amp=3;}})],res:'Volume en amplitude'})
+];
+/* ---- onderdeel 6 ---- */
+const G6=[
+  ()=>{const m=kies(MAATR);
+    return {key:'maatr'+m.id,ask:m.n,big:'Waar neem je deze maatregel tegen geluidshinder?',view:['hinder',{m:{}},'Geluidshinder','Snelweg en huis.'],
+      steps:[mc('Kies het goede antwoord',CATN[m.c],Object.values(CATN).filter(x=>x!==CATN[m.c]),{vast:Object.values(CATN),hint:'Bron: minder geluid maken. Tussenstof: geluid tegenhouden onderweg. Ontvanger: het geluid bij het oor tegenhouden.',na:()=>{VIEW.p.m={[m.id]:true};VIEW.p.hl=m.c;}})],res:m.n};},
+  ()=>{const abs=Math.random()<.5;
+    return {key:'mat'+abs,ask:abs?'Een muziekstudio wil weinig galm.':'Langs de snelweg komt een geluidsscherm. Het moet geluid terugkaatsen.',big:abs?'Welk materiaal absorbeert geluid goed?':'Welk materiaal kies je?',view:['hinder',{m:abs?{}:{scherm:true}},'Geluidshinder',''],
+      steps:[mc('Kies het goede antwoord',abs?'zacht materiaal, zoals schuimrubber of dikke gordijnen':'hard materiaal met een glad oppervlak',abs?['hard en glad materiaal, zoals glas','dun metaal','gladde tegels']:['zacht schuimrubber','dikke gordijnen','een dunne laag stof'],{hint:'Zacht materiaal neemt de trilling op. Hard en glad materiaal kaatst het geluid terug, zoals een spiegel licht.'})],res:abs?'Geluid absorberen':'Geluid terugkaatsen'};},
+  ()=>({key:'schade',ask:'Gehoorschade',big:'Waar hangt het van af of je gehoorschade oploopt?',view:['db',{niveau:85},'Decibel',''],
+    steps:[mc('Kies het goede antwoord','Van hoe hard het geluid is én hoe lang je het hoort.',['Alleen van hoe hoog de toon is.','Alleen van hoe hard het geluid is.','Alleen van je leeftijd.'],{hint:'Er zijn twee dingen die tellen.',why:'Hoe harder het geluid, hoe korter je het veilig kunt horen. Volgens Nova kan je gehoor 85 dB ongeveer 8 uur verdragen.',wm:{'Alleen van hoe hard het geluid is.':'Ook de tijd telt. Lang luisteren naar minder hard geluid kan ook schade geven.'}})],res:'Sterkte en tijd'}),
+  ()=>({key:'vanaf',ask:'Gehoorschade',big:'Vanaf ongeveer hoeveel dB is er kans op gehoorschade?',view:['db',{},'Decibel',''],
+    steps:[mc('Kies het goede antwoord','80 dB',['30 dB','55 dB','140 dB'],{vast:['30 dB','55 dB','80 dB','140 dB'],hint:'Een gewoon gesprek geeft nog geen schade. Een concert wel.',wm:{'140 dB':'Bij 140 dB doet het al pijn. Schade kan al veel eerder ontstaan.'},na:()=>{VIEW.p.niveau=80;}})],res:'Kans op schade vanaf 80 dB'}),
+  ()=>({key:'piep',ask:'Na een concert hoor je de hele avond een piep.',big:'Wat betekent dat?',view:['db',{niveau:110},'Decibel','Popconcert: ongeveer 110 dB.'],
+    steps:[mc('Kies het goede antwoord','Je oren hebben te veel geluid gehad. Het is een waarschuwing voor gehoorschade.',['Je oren zijn extra goed gaan horen.','Er zit water in je oor.','Je oren raken gewend aan muziek.'],{hint:'Was het geluid veilig of te hard?',why:'Vaak gaat de piep weer over, maar de schade kan blijvend zijn. Gehoorschade merk je vaak pas als het te laat is.'})],res:'Piep na een concert'}),
+  ()=>({key:'festival',ask:'Je gaat naar een festival.',big:'Wat helpt het best om je gehoor te beschermen?',view:['hinder',{m:{oordop:true},hl:'ontvanger'},'Je gehoor beschermen',''],
+    steps:[mc('Kies het goede antwoord','Oordoppen in en niet vlak bij de speakers staan.',['Vooraan staan, dan hoor je het goed.','Af en toe je handen op je oren doen.','Alleen bij het laatste nummer oordoppen in.'],{hint:'Minder geluid bij je oor, de hele tijd.'})],res:'Gehoor beschermen'}),
+  ()=>({key:'dolfijn',ask:'Lawaai op zee',big:'Waarom is lawaai van motorboten een probleem voor dolfijnen?',view:['deeltjes',{stof:'water',f:300,amp:.7},'Geluid in water',''],
+    steps:[mc('Kies het goede antwoord','Dolfijnen communiceren met geluid. Het lawaai overstemt dat.',['Het lawaai maakt het water warmer.','Dolfijnen horen onder water niets.','Onder water gaat geluid langzamer.'],{hint:'Geluid gaat onder water ver en snel.',why:'Dolfijnen en walvissen mijden lawaaiige kusten. Daardoor vinden ze minder voedsel.',wm:{'Onder water gaat geluid langzamer.':'Onder water gaat geluid juist sneller dan in lucht.'}})],res:'Lawaai en dolfijnen'})
+];
+const GENS={1:G1,2:G2,3:G3,4:G4,5:G5,6:G6};
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  beeld('oor',{labels:true},'Het oor','Leerpad','Kies een onderdeel. Bij elke vraag hoort een beeld.');
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>
+      <details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Een ronde heeft ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel.</p><p>Bij rekenvragen mag je een komma of een punt gebruiken.</p></div></details></div>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],gezien:new Set()};nieuweVraag();}
+function nieuweVraag(){
+  let q=null;
+  for(let k=0;k<25;k++){const lv=R.level===7?rnd(1,6):R.level;const g=kies(GENS[lv]);const c=g();if(!R.gezien.has(c.key)||k===24){q=c;break;}}
+  R.gezien.add(q.key);
+  q.steps=q.steps.filter(s=>!(s.help&&R.support==='none'));
+  q.steps.forEach(s=>{s.fouten=[];s.pogingen=0;});
+  q.stap=0;q.fout=false;q.klaar=false;Q=q;
+  const [n,p,ti,cap]=q.view;beeld(n,p,ti,cap||'',q.kind?q.kind:'');
+  render();
+  const f=$('#left .step:last-of-type input, #left .step:last-of-type .choice');if(f)f.focus({preventScroll:true});
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hintHtml(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;return `<p class="hand">${t}</p>`;}
+function stapHtml(s,i){
+  const done=i<Q.stap;let b='';
+  if(!done)b+=hintHtml(s.hint);
+  if(s.type==='mc'){
+    b+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&k===s.a?'ok':''} ${s.fouten.includes(k)?'no':''}" data-s="${i}" data-k="${k}" ${done||s.fouten.includes(k)?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  }else{
+    b+=`<form class="inrow" data-s="${i}"><label class="small" for="in${i}" style="width:100%">${s.label}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${done?`disabled value="${esc(s.gegeven??'')}"`:''}><span class="unit">${s.unit||''}</span><button class="btn" ${done?'disabled':''}>Controleer</button></form>`;
+    if(!done&&s.pogingen>=2)b+=`<div><button type="button" class="link" data-uitw="${i}">Bekijk de uitwerking</button></div>`;
+  }
+  b+=`<div class="fb ${s.fbk||''}" aria-live="polite">${s.fbt||''}</div>`;
+  return `<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${s.title}</h3>${b}</section>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  const laatste=R.i===ROUND_LEN-1;
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span>${Q.kind?`<span class="tag">${Q.kind}</span>`:''}${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big" style="font-size:clamp(1.25rem,3.2vw,1.7rem)">${esc(Q.big)}</div></div>
+    ${Q.steps.slice(0,Q.stap+1).map((s,i)=>s?stapHtml(s,i):'').join('')}
+    ${Q.klaar?`<div>${Q.melding||''}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`:''}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b=>b.onclick=()=>kiesOptie(+b.dataset.s,+b.dataset.k));
+  $('#left').querySelectorAll('form.inrow').forEach(f=>f.onsubmit=e=>{e.preventDefault();controleer(+f.dataset.s,f.querySelector('input').value);});
+  $('#left').querySelectorAll('[data-uitw]').forEach(b=>b.onclick=()=>{const s=Q.steps[+b.dataset.uitw];Q.fout=true;s.gegeven=nl(s.a);s.fbk='info';s.fbt=`<b>Uitwerking:</b> ${s.uitw||`het antwoord is ${nl(s.a,5)} ${s.unit||''}`}`;volgende();});
+  if(Q.klaar){$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};}
+  $('#score').textContent=`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`;
+}
+function kiesOptie(si,k){
+  const s=Q.steps[si];if(si!==Q.stap)return;
+  if(k===s.a){s.fbk='good';s.fbt=`<b>Goed!</b> ${s.why||''}`;volgende();return;}
+  Q.fout=true;s.fouten.push(k);s.fbk='bad';
+  s.fbt=`<b>Niet goed.</b> ${(s.wm&&s.wm[s.opts[k]])||'Lees de vraag nog eens en kies opnieuw.'}`;
+  renderVraag();
+  const nb=$(`#left .choice[data-s="${si}"]:not(:disabled)`);if(nb)nb.focus();
+}
+function controleer(si,raw){
+  const s=Q.steps[si];if(si!==Q.stap)return;
+  const v=getal(raw);
+  if(!Number.isFinite(v)){s.fbk='hint';s.fbt='Vul een getal in.';renderVraag();$(`#in${si}`)?.focus();return;}
+  s.gegeven=raw;
+  if(bijna(v,s.a)){s.fbk='good';s.fbt=`<b>Goed!</b> ${nl(s.a,5)} ${s.unit||''}. ${s.why||''}`;volgende();return;}
+  Q.fout=true;s.pogingen++;s.fbk='bad';
+  const spec=s.wf?s.wf(v):'';
+  s.fbt=`<b>Niet goed.</b> ${spec||'Controleer je berekening en probeer het opnieuw.'}${!spec&&R.support==='medium'&&s.hint?' Tip: '+s.hint:''}`;
+  renderVraag();const inp=$(`#in${si}`);if(inp){inp.value=raw;inp.focus();inp.select();}
+}
+function volgende(){
+  const s=Q.steps[Q.stap];if(s.na)s.na();
+  Q.stap++;
+  if(Q.stap>=Q.steps.length){
+    Q.stap=Q.steps.length;Q.klaar=true;const schoon=!Q.fout;
+    R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);
+  }
+  renderVraag();
+  if(Q.klaar)$('#verder')?.focus();
+  else{const f=$(`#in${Q.stap}`)||$(`#left .choice[data-s="${Q.stap}"]`);if(f)f.focus();}
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').hidden=true;
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button><button class="btn sec" id="nogeens">Dit onderdeel opnieuw</button></div></section>`;
+  const lv=R.level;$('#terug').onclick=()=>{R=null;render();};$('#nogeens').onclick=()=>startRonde(lv);
+  $('#terug').focus();
+}
+
+/* ================= Vrij proberen ================= */
+const PROEVEN=[
+  {id:'toon',n:'Toongenerator en oscilloscoop'},
+  {id:'stof',n:'Geluid door een stof'},
+  {id:'snaar',n:'Een snaar laten trillen'},
+  {id:'echo',n:'Echo: afstand meten'},
+  {id:'oor',n:'Het oor: de weg van het geluid'},
+  {id:'bereik',n:'Wie hoort wat? Gehoorbereik'},
+  {id:'db',n:'Geluidssterkte en decibel'},
+  {id:'hinder',n:'Geluidshinder aanpakken'},
+  {id:'mic',n:'Microfoon en spectrum'},
+  {id:'check',n:'Welke tonen hoor jij? (geen medische test)'}
+];
+const V=Object.assign({proef:'toon',f:440,vol:.4,vorm:'sine',tdiv:'auto',stof:'lucht',sf:440,samp:.7,
+  L:.65,dikte:'middel',F:80,pluk:null,voorspel:'',vorigF:null,
+  emode:'muur',ed:85,estart:null,
+  oordeel:null,oorlabels:true,
+  leeftijd:15,dier:null,testf:1000,
+  dbN:1,dbAfst:1,
+  m:{}},lees('vrij',{}));
+if(!PROEVEN.some(p=>p.id===V.proef))V.proef='toon';
+const bewaarV=()=>{const {estart,pluk,...rest}=V;bewaar('vrij',rest);};
+function autoTdiv(f){const per=1000/f;for(const t of [.05,.1,.2,.5,1,2,5,10,20])if(per/t<=4.5)return t;return 20;}
+const EMODES={muur:{n:'Muur',v:340,min:17,max:340,stap:17,eenh:'m'},zee:{n:'Echolood',v:1510,min:50,max:2000,stap:50,eenh:'m'},vleermuis:{n:'Vleermuis',v:340,min:1,max:20,stap:.5,eenh:'m'},scopie:{n:'Echoscopie',v:1540,min:.02,max:.2,stap:.01,eenh:'m'}};
+
+function renderVrij(){
+  stilAlles();
+  const P=PROEVEN.find(p=>p.id===V.proef);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een proef. Verander de instellingen en kijk wat er in het beeld gebeurt.</p><p>Bij proeven met geluid: zet eerst het volume van je apparaat laag.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een proef en onderzoek wat er gebeurt.</p>
+    <div class="pick"><div class="picklabel">Kies een proef <span>(${PROEVEN.length} proeven)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="pvor" aria-label="Vorige proef">←</button>
+        <select id="pkies" aria-label="Proef">${PROEVEN.map(p=>`<option value="${p.id}" ${p.id===V.proef?'selected':''}>${p.n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="pvol" aria-label="Volgende proef">→</button></div></div></section>
+    <div id="proef" style="display:grid;gap:14px"></div>`;
+  const ga=id=>{V.proef=id;bewaarV();renderVrij();$('#pkies').focus();};
+  const idx=PROEVEN.indexOf(P);
+  $('#pkies').onchange=e=>ga(e.target.value);
+  $('#pvor').onclick=()=>ga(PROEVEN[(idx-1+PROEVEN.length)%PROEVEN.length].id);
+  $('#pvol').onclick=()=>ga(PROEVEN[(idx+1)%PROEVEN.length].id);
+  PROEF[V.proef]($('#proef'));
+}
+const WAARSCHUW='<div class="fb warn"><b>Let op je oren.</b> Zet het volume van je apparaat eerst laag. Luister kort. Stop bij ongemak of piepen in je oren.</div>';
+const PROEF={
+  toon(el){
+    const sl=f=>Math.round(1000*Math.log(f/20)/Math.log(1000));
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Stel de toon in</h3>${WAARSCHUW}
+      <div class="ctlgrid">
+        <label for="fr">Frequentie: <output id="frout">${nl(V.f,0)}</output> Hz</label>
+        <input id="fr" type="range" min="0" max="1000" value="${sl(V.f)}" aria-describedby="frhelp">
+        <span class="small" id="frhelp">Schuif naar rechts voor een hogere toon. De schaal loopt van 20 Hz tot 20 000 Hz.</span>
+        <label for="frn">Frequentie precies (Hz)</label><input id="frn" type="number" min="20" max="20000" step="1" value="${Math.round(V.f)}">
+        <label for="vol">Volume (amplitude): <output id="volout">${Math.round(V.vol*100)}</output>%</label>
+        <input id="vol" type="range" min="0" max="100" value="${Math.round(V.vol*100)}">
+        <label for="vorm">Golfvorm (klankkleur)</label>
+        <select id="vorm"><option value="sine">Sinus: zuivere toon</option><option value="triangle">Driehoek</option><option value="square">Blok</option><option value="sawtooth">Zaagtand</option></select>
+        <label for="td">Tijdbasis van de oscilloscoop</label>
+        <select id="td"><option value="auto">Automatisch</option>${[.05,.1,.2,.5,1,2,5,10,20].map(t=>`<option value="${t}">${nl(t)} ms per hokje</option>`).join('')}</select>
+      </div>
+      <div class="actions"><button type="button" class="btn" id="toonknop">Start toon</button></div>
+      <p class="small" id="toonstatus" role="status">Geluid staat uit.</p></section>
+      <section class="card"><h3><span class="num">2</span>Lees af</h3><div class="uitlees" id="lees"></div>
+      <p class="small">Een hogere frequentie geeft een hogere toon en een kortere trillingstijd. Een grotere amplitude geeft een hardere toon.</p></section>`;
+    $('#vorm').value=V.vorm;$('#td').value=String(V.tdiv);
+    const upd=()=>{
+      const td=V.tdiv==='auto'?autoTdiv(V.f):+V.tdiv;const amp=.4+3.2*V.vol;
+      beeld('toon',{f:V.f,amp,vorm:V.vorm,tdiv:td},'Oscilloscoop en luchtdeeltjes',`f = ${nl(V.f,0)} Hz · T = ${nl(1000/V.f,3)} ms`,'Boven: de trilling in de tijd. Onder: luchtdeeltjes (sterk vertraagd).');
+      $('#lees').innerHTML=`<div><span>frequentie</span><b>${nl(V.f,0)} Hz</b></div><div><span>trillingstijd</span><b>${nl(1000/V.f,3)} ms</b></div><div><span>hokjes per trilling</span><b>${nl((1000/V.f)/td,2)}</b></div><div><span>hoorbaar voor mensen?</span><b>${V.f>=20&&V.f<=20000?'ja, meestal':'nee'}</b></div>`;
+      zetToon(V.f,V.vol,V.vorm);bewaarV();
+    };
+    $('#fr').oninput=e=>{V.f=Math.round(20*Math.pow(1000,+e.target.value/1000));$('#frout').textContent=nl(V.f,0);$('#frn').value=V.f;upd();};
+    $('#frn').onchange=e=>{V.f=clamp(Math.round(getal(e.target.value)||440),20,20000);e.target.value=V.f;$('#frout').textContent=nl(V.f,0);$('#fr').value=sl(V.f);upd();};
+    $('#vol').oninput=e=>{V.vol=+e.target.value/100;$('#volout').textContent=e.target.value;upd();};
+    $('#vorm').onchange=e=>{V.vorm=e.target.value;upd();};
+    $('#td').onchange=e=>{V.tdiv=e.target.value==='auto'?'auto':+e.target.value;upd();};
+    $('#toonknop').onclick=async()=>{if(AU.osc){stopToon();return;}await startToon(V.f,V.vol,V.vorm,0,$('#toonstatus'));};
+    upd();toonStatus();
+  },
+  stof(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Kies de tussenstof</h3>
+      <div class="vseg" role="group" aria-label="Tussenstof">${['lucht','water','ijzer','vacuum'].map(s=>`<button type="button" data-stof="${s}" aria-pressed="${V.stof===s}">${STOFFEN[s].n}</button>`).join('')}</div>
+      <div class="ctlgrid"><label for="sf">Toonhoogte</label><div class="vseg" role="group" aria-label="Toonhoogte" id="sf">${[[100,'laag'],[440,'midden'],[4000,'hoog']].map(([f,n])=>`<button type="button" data-f="${f}" aria-pressed="${V.sf===f}">${n}</button>`).join('')}</div>
+      <label for="samp">Amplitude</label><input id="samp" type="range" min="10" max="100" value="${Math.round(V.samp*100)}"></div>
+      <p class="hand" id="stoftxt"></p></section>
+      <section class="card naslag"><div class="kop"><h3>Geluidssnelheid</h3><details class="info"><summary aria-label="Waar komen deze getallen vandaan?"><span aria-hidden="true">?</span></summary><div><p>De snelheid hangt af van de stof en van de temperatuur. Geluid in lucht van 20 °C gaat ongeveer 343 m/s. In rekenvragen gebruik je vaak 340 m/s.</p></div></details></div>
+      <table><thead><tr><th>Stof</th><th>Snelheid</th></tr></thead><tbody>${SNELHEID.map(([s,v])=>`<tr><td>${s}</td><td class="n">${nl(v,0)} m/s</td></tr>`).join('')}</tbody></table></section>`;
+    const upd=()=>{
+      el.querySelectorAll('[data-stof]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stof===V.stof)));
+      el.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f===V.sf)));
+      const S=STOFFEN[V.stof];
+      const txt=V.stof==='vacuum'?'Geen deeltjes: de trilling kan niet verder. In vacuüm hoor je niets.':`Het rode deeltje trilt heen en weer rond het streepje. De trilling reist door de ${S.n} met ${nl(S.v,0)} m/s.`;
+      $('#stoftxt').textContent=txt;
+      beeld('deeltjes',{stof:V.stof,f:V.sf,amp:V.samp},'Geluid door een stof',V.stof==='vacuum'?'vacuüm':`${S.n}: ${nl(S.v,0)} m/s`,'Gekleurde band: verdichting (deeltjes dicht op elkaar). Sterk vertraagd, snelheden niet op schaal.');
+      bewaarV();
+    };
+    el.querySelectorAll('[data-stof]').forEach(b=>b.onclick=()=>{V.stof=b.dataset.stof;upd();});
+    el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{V.sf=+b.dataset.f;upd();});
+    $('#samp').oninput=e=>{V.samp=+e.target.value/100;upd();};
+    upd();
+  },
+  snaar(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Voorspel eerst</h3>
+      <div class="voorspel"><label class="small" for="vsp">Wat doet de toon als je straks iets verandert? (mag je overslaan)</label>
+      <select id="vsp"><option value="">Ik voorspel niets</option><option value="hoger">De toon wordt hoger</option><option value="lager">De toon wordt lager</option><option value="gelijk">De toon blijft gelijk</option></select></div></section>
+      <section class="card"><h3><span class="num">2</span>Verander de snaar</h3>
+      <div class="ctlgrid">
+        <label for="sl">Lengte: <output id="slo">${nl(V.L*100,0)}</output> cm</label><input id="sl" type="range" min="30" max="100" value="${Math.round(V.L*100)}">
+        <span id="sdl" style="font-weight:700">Dikte</span><div class="vseg" role="group" aria-labelledby="sdl">${Object.keys(DIKTE).map(k=>`<button type="button" data-d="${k}" aria-pressed="${V.dikte===k}">${DIKTE[k].n}</button>`).join('')}</div>
+        <label for="sF">Spanning: <output id="sFo">${V.F}</output> N</label><input id="sF" type="range" min="40" max="160" step="5" value="${V.F}">
+      </div>
+      <div class="actions"><button type="button" class="btn" id="tokkel">Tokkel de snaar</button></div>
+      <div class="fb" id="sfb" aria-live="polite"></div><p class="small" id="toonstatus" role="status">Geluid staat uit.</p></section>
+      ${WAARSCHUW}`;
+    const upd=(veranderd)=>{
+      const f=snaarF(V);
+      if(veranderd&&V.vorigF!=null){const r=f>V.vorigF*1.005?'hoger':f<V.vorigF/1.005?'lager':'gelijk';const fb=$('#sfb');fb.className='fb info';
+        fb.textContent=`De toon werd ${r==='gelijk'?'niet anders':r}: van ${nl(V.vorigF,0)} Hz naar ${nl(f,0)} Hz.`+(V.voorspel?(V.voorspel===r?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');V.voorspel='';$('#vsp').value='';}
+      V.vorigF=f;
+      el.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===V.dikte)));
+      beeld('snaar',{L:V.L,dikte:V.dikte,F:V.F,pluk:V.pluk},'Snaar',`f ≈ ${nl(f,0)} Hz`,'Korter, strakker of dunner: hoger. Langer, slapper of dikker: lager.');
+      bewaarV();
+    };
+    $('#vsp').onchange=e=>{V.voorspel=e.target.value;};
+    $('#sl').oninput=e=>{V.L=+e.target.value/100;$('#slo').textContent=e.target.value;};
+    $('#sl').onchange=()=>upd(true);
+    el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{V.dikte=b.dataset.d;upd(true);});
+    $('#sF').oninput=e=>{V.F=+e.target.value;$('#sFo').textContent=V.F;};
+    $('#sF').onchange=()=>upd(true);
+    $('#tokkel').onclick=async()=>{V.pluk=T;VIEW.p.pluk=T;const f=snaarF(V);await startToon(f,.6,'triangle',1.4,$('#toonstatus'));};
+    V.vorigF=null;upd(false);
+  },
+  echo(el){
+    const M=()=>EMODES[V.emode];
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Kies de situatie</h3>
+      <div class="vseg" role="group" aria-label="Situatie">${Object.entries(EMODES).map(([k,m])=>`<button type="button" data-m="${k}" aria-pressed="${V.emode===k}">${m.n}</button>`).join('')}</div>
+      <p class="hand" id="etxt"></p>
+      <div class="ctlgrid"><label for="ed">Afstand: <output id="edo"></output></label><input id="ed" type="range"></div>
+      <div class="actions"><button type="button" class="btn" id="zend">Stuur een geluid</button></div><div class="fb" id="ezfb" aria-live="polite"></div></section>
+      <section class="card" id="ekaart"><h3><span class="num">2</span>Reken terug</h3><p>Gebruik de tijd die je meet. Bereken de afstand.</p>
+      <div class="formule">afstand = v · t / 2</div>
+      <form class="inrow" id="ef"><label class="small" for="ein" style="width:100%">Jouw afstand (<span id="eeh">m</span>)</label><input id="ein" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>
+      <div class="fb" id="efb" aria-live="polite"></div></section>`;
+    const TXT={muur:'Je klapt in je handen voor een muur. Je hoort de echo even later. Geluid in lucht: 340 m/s.',zee:'Een echolood stuurt een geluidspuls naar de zeebodem. Geluid in zeewater: 1510 m/s.',vleermuis:'Een vleermuis roept hoge tonen (ultrageluid) en hoort de echo van een mot. Geluid in lucht: 340 m/s.',scopie:'Bij echoscopie stuurt een apparaat ultrageluid het lichaam in. Geluid in het lichaam: ongeveer 1540 m/s.'};
+    const toonD=()=>V.emode==='scopie'?`${nl(V.ed*100,0)} cm`:`${nl(V.ed,1)} m`;
+    const upd=(reset)=>{
+      const m=M();el.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===V.emode)));
+      $('#etxt').textContent=TXT[V.emode];$('#ekaart').hidden=V.emode==='scopie';$('#edo').textContent=toonD();$('#eeh').textContent=V.emode==='scopie'?'cm':'m';
+      if(reset)V.estart=null;
+      beeld('echo',{mode:V.emode,d:V.ed,v:m.v,start:V.estart,toonD:true,knop:true},'Echo',`v = ${nl(m.v,0)} m/s`,'Het geluid gaat heen én terug. De tijd telt mee in de animatie.');
+      bewaarV();
+    };
+    const zetSlider=()=>{const m=M(),s=$('#ed');s.min=m.min;s.max=m.max;s.step=m.stap;V.ed=clamp(V.ed,m.min,m.max);s.value=V.ed;};
+    el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{V.emode=b.dataset.m;const m=M();V.ed=V.emode==='muur'?85:V.emode==='zee'?400:V.emode==='vleermuis'?3.4:.08;zetSlider();for(const x of ['#efb','#ezfb']){$(x).className='fb';$(x).textContent='';}upd(true);});
+    $('#ed').oninput=e=>{V.ed=+e.target.value;upd(true);};
+    $('#zend').onclick=()=>{V.estart=T;VIEW.p.start=T;const m=M();const t=2*V.ed/m.v;const fb=$('#ezfb');fb.className='fb info';fb.innerHTML=V.emode==='scopie'?`De echo is terug na <b>${nl(t*1000,3)} ms</b>. Uit al die echo's maakt een computer een beeld.`:`De echo is terug na <b>${nl(t,3)} s</b>. Bereken nu de afstand.`;};
+    $('#ef').onsubmit=e=>{e.preventDefault();const v=getal($('#ein').value),fb=$('#efb');const m=M();const juist=V.emode==='scopie'?V.ed*100:V.ed;
+      if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
+      if(bijna(v,juist,.03)){fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${toonD()}.`;}
+      else if(bijna(v,2*juist,.03)){fb.className='fb bad';fb.innerHTML='<b>Niet goed.</b> Dat is heen én terug. Deel door 2.';}
+      else{fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> Vermenigvuldig ${nl(m.v,0)} m/s met de tijd en deel door 2.`;}};
+    zetSlider();upd(true);
+  },
+  oor(el){
+    const ids=['oorschelp','gehoorgang','trommelvlies','hamer','aambeeld','stijgbeugel','trommelholte','slakkenhuis','gehoorzenuw','evenwicht','eustachius'];
+    el.innerHTML=`<section class="card"><div class="kop"><h3>Klik op een deel</h3><details class="info"><summary aria-label="Uitleg bij het oor"><span aria-hidden="true">?</span></summary><div><p>Je kunt ook in het beeld op een deel klikken.</p><p>Biologie: horen is een zintuig. Je oor zet trillingen om in impulsen. Je hersenen maken daar geluid van.</p></div></details></div>
+      <div class="delen">${ids.map(id=>`<button type="button" class="chipbtn" data-o="${id}" aria-pressed="${V.oordeel===id}">${OOR[id].n}</button>`).join('')}</div>
+      <div class="fb info" id="ofb" aria-live="polite"></div>
+      <div class="actions"><button type="button" class="btn" id="weg">▶ Volg de weg van het geluid</button><button type="button" class="btn sec" id="namen" aria-pressed="${V.oorlabels}">${V.oorlabels?'Namen verbergen':'Namen tonen'}</button></div></section>`;
+    const kiesDeel=(id)=>{if(!$('#ofb'))return;V.oordeel=id;el.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===id)));
+      const fb=$('#ofb');if(id){fb.className='fb info';fb.innerHTML=`<b>${OOR[id].n}:</b> ${OOR[id].f}.`;}else{fb.className='fb';fb.textContent='';}
+      VIEW.p.hl=id?[id]:[];caption(id?OOR[id].n:'Het oor',id?OOR[id].f+'.':'De rode boogjes zijn de trillingen van de lucht. De gele bolletjes zijn impulsen naar de hersenen.');bewaarV();};
+    beeld('oor',{labels:V.oorlabels,hl:V.oordeel?[V.oordeel]:[],klik:(id)=>{clearTimeout(PTIMER);kiesDeel(id);}},'Het oor','Het oor','');
+    el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{clearTimeout(PTIMER);kiesDeel(b.dataset.o);});
+    $('#namen').onclick=e=>{V.oorlabels=!V.oorlabels;VIEW.p.labels=V.oorlabels;e.target.textContent=V.oorlabels?'Namen verbergen':'Namen tonen';e.target.setAttribute('aria-pressed',String(V.oorlabels));bewaarV();};
+    const route=['oorschelp','gehoorgang','trommelvlies','hamer','aambeeld','stijgbeugel','slakkenhuis','gehoorzenuw'];
+    $('#weg').onclick=()=>{clearTimeout(PTIMER);let i=0;const stap=()=>{kiesDeel(route[i]);i++;if(i<route.length)PTIMER=setTimeout(stap,2200);};stap();};
+    kiesDeel(V.oordeel);
+  },
+  bereik(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Mensen en dieren</h3>
+      <p>Het gehoorbereik loopt van de laagste tot de hoogste toon die je kunt horen.</p>
+      <div class="delen">${DIEREN.map(d=>`<button type="button" class="chipbtn" data-dier="${d.id}" aria-pressed="${V.dier===d.id}">${d.n}</button>`).join('')}</div>
+      <div class="fb info" id="bfb" aria-live="polite"></div></section>
+      <section class="card"><h3><span class="num">2</span>Ouder worden</h3>
+      <div class="ctlgrid"><label for="lft">Leeftijd: <output id="lfto">${V.leeftijd}</output> jaar</label><input id="lft" type="range" min="10" max="80" value="${V.leeftijd}"></div>
+      <p class="hand" id="lfttxt"></p></section>
+      <section class="card"><h3><span class="num">3</span>Probeer een toon</h3>${WAARSCHUW}
+      <div class="ctlgrid"><label for="tf">Frequentie (Hz)</label><input id="tf" type="number" min="20" max="20000" step="1" value="${V.testf}"></div>
+      <div class="actions"><button type="button" class="btn" id="tspeel">Speel 1 seconde</button></div><p class="small" id="toonstatus" role="status">Geluid staat uit.</p>
+      <p class="small">Hoge tonen hoor je soms niet doordat je luidspreker ze niet goed weergeeft. Dit is geen gehoortest.</p></section>`;
+    const upd=()=>{
+      el.querySelectorAll('[data-dier]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dier===V.dier)));
+      const d=DIEREN.find(x=>x.id===V.dier);const fb=$('#bfb');
+      if(d){fb.className='fb info';fb.innerHTML=`<b>${d.n}:</b> ${d.onder?'lager dan 20 Hz':nl(d.lo,0)+' Hz'} tot ${nl(d.hi,0)} Hz (ongeveer).${d.hi>20000?' Dit dier hoort ultrageluid.':''}${d.onder?' Dit dier hoort infrageluid.':''}`;}else{fb.className='fb';fb.textContent='';}
+      const g=bovengrens(V.leeftijd);$('#lfttxt').textContent=`Op ${V.leeftijd} jaar ligt de bovenste gehoorgrens rond ${nl(Math.round(g/500)*500,0)} Hz. De onderste gehoorgrens verandert bijna niet.`;
+      beeld('bereik',{leeftijd:V.leeftijd,hl:V.dier,mark:V.testf},'Gehoorbereik','Gehoorbereik van mens en dieren','Onder 20 Hz: infrageluid. Boven 20 000 Hz: ultrageluid.');
+      bewaarV();
+    };
+    el.querySelectorAll('[data-dier]').forEach(b=>b.onclick=()=>{V.dier=V.dier===b.dataset.dier?null:b.dataset.dier;upd();});
+    $('#lft').oninput=e=>{V.leeftijd=+e.target.value;$('#lfto').textContent=V.leeftijd;upd();};
+    $('#tf').onchange=e=>{V.testf=clamp(Math.round(getal(e.target.value)||1000),20,20000);e.target.value=V.testf;upd();};
+    $('#tspeel').onclick=()=>startToon(V.testf,.35,'sine',1,$('#toonstatus'));
+    upd();
+  },
+  db(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Meer geluidsbronnen</h3>
+      <p>Eén zingende leerling geeft 55 dB. Laat meer leerlingen zingen.</p>
+      <div class="voorspel"><label class="small" for="dvsp">Voorspel: hoeveel dB komt erbij als het aantal twee keer zo groot wordt? (mag je overslaan)</label>
+      <select id="dvsp"><option value="">Ik voorspel niets</option><option value="3">3 dB erbij</option><option value="55">55 dB erbij</option><option value="2x">het aantal dB wordt 2×</option></select></div>
+      <div class="actions"><button type="button" class="btn sec" id="nmin">÷ 2</button><button type="button" class="btn" id="nplus">× 2 leerlingen</button></div>
+      <div class="fb" id="dfb" aria-live="polite"></div></section>
+      <section class="card"><h3><span class="num">2</span>Verder weg <span class="tag">havo/vwo</span></h3>
+      <p>Twee keer zo ver van de bron: 6 dB minder. Dit geldt bij een bron die naar alle kanten geluid geeft.</p>
+      <div class="actions"><button type="button" class="btn sec" id="amin">dichterbij</button><button type="button" class="btn sec" id="aplus">2× zo ver</button></div></section>
+      <section class="card"><div class="uitlees" id="dlees"></div></section>`;
+    const L=()=>55+3*Math.log2(V.dbN)-6*Math.log2(V.dbAfst);
+    const upd=()=>{
+      const l=L();
+      $('#dlees').innerHTML=`<div><span>aantal leerlingen</span><b>${V.dbN}</b></div><div><span>afstand</span><b>${V.dbAfst} m</b></div><div><span>geluidssterkte</span><b>${nl(l,0)} dB</b></div>`;
+      beeld('db',{niveau:l,bronnen:V.dbN},'Decibel',`${nl(l,0)} dB`,l>=80?'Boven 80 dB: kans op gehoorschade als je het lang hoort.':'2× zoveel bronnen: 3 dB erbij.');
+      $('#nmin').disabled=V.dbN<=1;$('#nplus').disabled=V.dbN>=32;$('#amin').disabled=V.dbAfst<=1;$('#aplus').disabled=V.dbAfst>=16;bewaarV();
+    };
+    const meld=(oud)=>{const fb=$('#dfb'),p=$('#dvsp').value;const verschil=L()-oud;fb.className='fb info';
+      fb.textContent=`Van ${nl(oud,0)} dB naar ${nl(L(),0)} dB: ${verschil>0?'+':''}${nl(verschil,0)} dB.`+(p?(p==='3'?' Je voorspelling klopt.':' Je voorspelling klopte niet: elke verdubbeling geeft 3 dB erbij.'):'');$('#dvsp').value='';};
+    $('#nplus').onclick=()=>{const o=L();V.dbN=Math.min(32,V.dbN*2);upd();meld(o);};
+    $('#nmin').onclick=()=>{const o=L();V.dbN=Math.max(1,V.dbN/2);upd();meld(o);};
+    $('#aplus').onclick=()=>{V.dbAfst=Math.min(16,V.dbAfst*2);upd();};
+    $('#amin').onclick=()=>{V.dbAfst=Math.max(1,V.dbAfst/2);upd();};
+    upd();
+  },
+  hinder(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Kies maatregelen</h3>
+      <p>Langs een snelweg staan huizen. Wat helpt tegen het lawaai? Zet maatregelen aan en kijk naar het beeld.</p>
+      <div class="checks">${MAATR.map(m=>`<label><input type="checkbox" data-mt="${m.id}" ${V.m[m.id]?'checked':''}><span>${m.n}</span><span class="cat" id="cat-${m.id}">${V.m[m.id]?CATN[m.c]:''}</span></label>`).join('')}</div>
+      <div class="fb" id="hfb" aria-live="polite"></div></section>
+      <section class="card"><div class="decide"><div class="a"><b>Bij de bron</b><br>minder geluid maken</div><div class="b"><b>In de tussenstof</b><br>geluid onderweg tegenhouden</div><div class="c"><b>Bij de ontvanger</b><br>geluid bij het oor tegenhouden</div></div>
+      <p class="small">De beste manier: zorgen dat er minder geluid wordt gemaakt.</p></section>`;
+    const upd=(id)=>{
+      beeld('hinder',{m:{...V.m},hl:id?MAATR.find(x=>x.id===id).c:null},'Geluidshinder','Bron · tussenstof · ontvanger','Hoe minder boogjes bij het huis, hoe minder hinder.');
+      if(id){const m=MAATR.find(x=>x.id===id),fb=$('#hfb');fb.className='fb info';fb.innerHTML=V.m[id]?`<b>${m.n}</b> is een maatregel <b>${CATN[m.c]}</b>.`:`${m.n} staat weer uit.`;$('#cat-'+id).textContent=V.m[id]?CATN[m.c]:'';}
+      bewaarV();
+    };
+    el.querySelectorAll('[data-mt]').forEach(c=>c.onchange=()=>{V.m[c.dataset.mt]=c.checked;upd(c.dataset.mt);});
+    upd(null);
+  },
+  mic(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Je eigen geluid bekijken</h3>
+      <p>Bekijk het geluid van je stem, een fluitje of een muziekinstrument. Je browser vraagt toestemming voor de microfoon.</p>
+      <div class="fb hint">Het geluid wordt alleen in deze browser bekeken. Er wordt niets opgenomen, bewaard of verstuurd. Dit is geen geluidsmeter.</div>
+      <div class="actions"><button type="button" class="btn" id="micaan">Microfoon aan</button><button type="button" class="btn sec" id="micuit">Microfoon uit</button></div>
+      <p class="small" id="micstatus" role="status">Microfoon staat uit.</p></section>
+      <section class="card"><h3><span class="num">2</span>Onderzoek</h3><ul>
+      <li>Zing een lage en een hoge toon. Waar komt de piek in het spectrum?</li><li>Zing zacht en hard. Wat verandert er aan de trilling?</li><li>Fluit en zeg "sss". Welk geluid heeft één piek?</li></ul></section>`;
+    beeld('mic',{},'Microfoon','Microfoon en spectrum','Boven: de trilling. Onder: welke frequenties erin zitten.');
+    $('#micaan').onclick=startMic;$('#micuit').onclick=stopMic;
+  },
+  check(el){
+    el.innerHTML=`<section class="card"><h3><span class="num">1</span>Welke tonen hoor jij?</h3>
+      <div class="fb warn"><b>Dit is geen medische gehoortest.</b> De meting is niet gekalibreerd. Luidsprekers en koptelefoons geven hoge en lage tonen niet altijd goed weer. Begin met een laag volume. Zet het volume niet hoger om een toon toch te horen. Stop bij ongemak.</div>
+      <p>Je krijgt ${CHK_FREQ.length*2} korte tonen (elke frequentie 2 keer) en 2 stille proeven, in willekeurige volgorde. Een toon duurt 1 seconde. Ook bij een stille proef geef je aan of je iets hoorde.</p>
+      <div class="actions"><button type="button" class="btn" id="cstart">Begin</button><button type="button" class="btn sec" id="cstop">Stop</button></div>
+      <div id="cbezig" hidden><p id="cvoortgang" aria-live="polite"></p>
+      <div class="actions"><button type="button" class="btn" id="cspeel">Speel de toon af</button><button type="button" class="btn sec" id="cja" disabled>Gehoord</button><button type="button" class="btn sec" id="cnee" disabled>Niet gehoord</button></div>
+      <p class="small" id="cstatus" role="status"></p></div>
+      <div id="cuitslag" hidden><h3>Jouw antwoorden</h3><table class="telling"><thead><tr><th>Toon</th><th>Antwoord</th></tr></thead><tbody id="cbody"></tbody></table>
+      <p class="small">Twee keer hetzelfde antwoord: je meting is consequent. "Gehoord" bij een stille proef: de meting is niet betrouwbaar. Dit zijn alleen je antwoorden bij dit apparaat en dit volume.</p></div></section>`;
+    beeld('check',{},'Gehoorcheck','Gehoorcheck','Geen medische test.');
+    $('#cstart').onclick=beginCheck;$('#cstop').onclick=()=>{stopCheck();$('#cstatus')&&($('#cstatus').textContent='Gestopt.');};
+    $('#cspeel').onclick=speelCheck;$('#cja').onclick=()=>antwoordCheck(true);$('#cnee').onclick=()=>antwoordCheck(false);
+  }
+};
+/* gehoorcheck (zelfde opzet als eerst: 8 frequenties × 2 + 2 stille proeven) */
+const CHK_FREQ=[125,250,500,1000,2000,4000,6000,8000];
+const CHK={bezig:false,rij:[],i:0,ant:[],klaarVoor:false,speelt:false,tm:null};
+function stopCheck(){clearTimeout(CHK.tm);CHK.tm=null;CHK.bezig=false;CHK.speelt=false;CHK.klaarVoor=false;stopToon();const b=$('#cbezig');if(b)b.hidden=true;}
+function beginCheck(){stopCheck();CHK.rij=schud([...CHK_FREQ,...CHK_FREQ,0,0]);CHK.i=0;CHK.ant=[];CHK.bezig=true;$('#cuitslag').hidden=true;$('#cbezig').hidden=false;checkStap();$('#cspeel').focus();}
+function checkStap(){CHK.klaarVoor=false;$('#cspeel').disabled=false;$('#cja').disabled=true;$('#cnee').disabled=true;$('#cvoortgang').textContent=`Toon ${CHK.i+1} van ${CHK.rij.length}`;$('#cstatus').textContent='Klik op "Speel de toon af". Geef daarna je antwoord.';}
+async function speelCheck(){
+  if(!CHK.bezig)return;const stap=CHK.i;
+  try{await audioAan();}catch(e){$('#cstatus').textContent=e.message;return;}
+  if(!CHK.bezig||stap!==CHK.i)return;
+  const hz=CHK.rij[CHK.i];if(hz===0)stopToon();else speelToon(hz,.32,'sine',1);
+  const tk=AU.token;CHK.speelt=true;
+  $('#cspeel').disabled=true;$('#cja').disabled=true;$('#cnee').disabled=true;$('#cstatus').textContent='Luister één seconde…';
+  CHK.tm=setTimeout(()=>{CHK.speelt=false;if(!CHK.bezig||stap!==CHK.i)return;CHK.klaarVoor=true;$('#cspeel').disabled=false;$('#cja').disabled=false;$('#cnee').disabled=false;$('#cstatus').textContent='Heb je een toon gehoord?';$('#cja').focus();},1100);
+}
+function antwoordCheck(ja){
+  if(!CHK.bezig||!CHK.klaarVoor)return;stopToon();CHK.ant.push({hz:CHK.rij[CHK.i],ja});CHK.i++;
+  if(CHK.i<CHK.rij.length){checkStap();$('#cspeel').focus();return;}
+  CHK.bezig=false;$('#cbezig').hidden=true;$('#cuitslag').hidden=false;
+  $('#cbody').innerHTML=[...CHK_FREQ,0].map(hz=>{const a=CHK.ant.filter(x=>x.hz===hz);return `<tr><td>${hz===0?'stille proef':nl(hz,0)+' Hz'}</td><td>${a.filter(x=>x.ja).length} van ${a.length} keer "gehoord"</td></tr>`;}).join('');
+}
+
+/* ================= Uitleg ================= */
+const WALK=[
+  {t:'1. Geluid begint bij een trilling',p:'Alle geluid komt uit een <b>geluidsbron</b>. Een geluidsbron <b>trilt</b>: je stembanden, een snaar of de conus van een luidspreker.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Geluidsbron']},
+  {t:'2. Geluid heeft een tussenstof nodig',p:'De trilling gaat via een <b>tussenstof</b> naar de <b>ontvanger</b>, bijvoorbeeld je oor. De deeltjes trillen heen en weer rond hun plek. Er ontstaan <b>verdichtingen</b> en <b>verdunningen</b>. In vacuüm hoor je niets.',v:['deeltjes',{stof:'lucht',f:300,amp:.8},'Bron → tussenstof → ontvanger']},
+  {t:'3. Snel, maar niet even snel',p:'Geluid gaat in lucht ongeveer <b>340 m/s</b>, in water ongeveer 1480 m/s en in ijzer ongeveer 5100 m/s. Met <b>s = v · t</b> reken je de afstand uit.',v:['deeltjes',{stof:'water',f:300,amp:.8},'Geluid in water']},
+  {t:'4. Je oor vangt de trilling op',p:'Oorschelp → gehoorgang → <b>trommelvlies</b> → gehoorbeentjes (<b>hamer, aambeeld, stijgbeugel</b>) → <b>slakkenhuis</b>. Zintuigcellen met haartjes maken er <b>impulsen</b> van. De gehoorzenuw brengt die naar je hersenen.',v:['oor',{labels:true,hl:['trommelvlies']},'Het oor']},
+  {t:'5. Frequentie en toonhoogte',p:'De <b>frequentie</b> is het aantal trillingen per seconde, in <b>hertz (Hz)</b>. Hoe hoger de frequentie, hoe <b>hoger de toon</b>. Een jong mens hoort van <b>20 Hz tot 20 000 Hz</b>.',v:['scope',{f:250,amp:2.2,twee:{f:750,amp:2.2},tdiv:1,naamA:'lage toon',naamB:'hoge toon'},'Oscilloscoop']},
+  {t:'6. De trillingstijd aflezen',p:'De <b>trillingstijd T</b> is de tijd van één trilling. Tel de hokjes van één trilling en vermenigvuldig met de tijdbasis. Dan geldt <b>f = 1 / T</b> (T in seconden).',v:['scope',{f:250,amp:2.2,tdiv:1,markT:true},'Oscilloscoop']},
+  {t:'7. Amplitude en geluidssterkte',p:'De <b>amplitude</b> is de grootste uitwijking, gemeten vanaf de middenlijn. Hoe groter de amplitude, hoe <b>harder</b> het geluid. De toon wordt er niet hoger van.',v:['scope',{f:250,amp:3,twee:{f:250,amp:1.2},tdiv:1,markA:true,naamA:'hard',naamB:'zacht'},'Oscilloscoop']},
+  {t:'8. Echo',p:'Geluid kaatst terug tegen een muur of de zeebodem: een <b>echo</b>. De echo hoor je later, want het geluid gaat heen én terug. Een <b>echolood</b>, een vleermuis en <b>echoscopie</b> gebruiken dit.',v:['echo',{mode:'muur',d:85,v:340,start:0},'Echo'],start:true},
+  {t:'9. Decibel en je gehoor',p:'Geluidssterkte meet je in <b>decibel (dB)</b>. Tweemaal zoveel bronnen: <b>3 dB erbij</b>. De <b>gehoordrempel</b> is 0 dB, de <b>pijngrens</b> 140 dB(A). Vanaf <b>80 dB</b> is er kans op gehoorschade.',v:['db',{niveau:80},'Decibel']},
+  {t:'10. Geluidshinder aanpakken',p:'Je kunt lawaai aanpakken <b>bij de bron</b> (stiller asfalt), <b>in de tussenstof</b> (geluidsscherm) of <b>bij de ontvanger</b> (dubbel glas, oordoppen). Gehoorschade hangt af van hoe hard én hoe lang.',v:['hinder',{m:{asfalt:true,scherm:true,glas:true}},'Geluidshinder']}
+];
+let W=0,WSPEEL=null;
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card naslag"><h2>Formules</h2>
+      <table><thead><tr><th>Wat</th><th>Formule</th><th>Eenheden</th></tr></thead><tbody>
+      <tr><td>frequentie</td><td class="n">f = 1 / T</td><td>f in Hz, T in s</td></tr>
+      <tr><td>trillingstijd</td><td class="n">T = 1 / f</td><td>1 s = 1000 ms</td></tr>
+      <tr><td>afstand</td><td class="n">s = v · t</td><td>s in m, v in m/s, t in s</td></tr>
+      <tr><td>echo</td><td class="n">afstand = v · t / 2</td><td>t = tijd heen én terug</td></tr>
+      <tr><td>golflengte <span class="tag">havo/vwo</span></td><td class="n">λ = v / f</td><td>λ in m</td></tr></tbody></table></section>
+    <section class="card naslag"><h2>Het oor</h2>
+      <div class="tabelscroll"><table><thead><tr><th>Deel</th><th>Wat doet het?</th></tr></thead><tbody>
+      ${['oorschelp','gehoorgang','trommelvlies','hamer','aambeeld','stijgbeugel','slakkenhuis','gehoorzenuw','evenwicht','eustachius'].map(id=>`<tr><td><button type="button" class="see" data-oor="${id}">${OOR[id].n}</button></td><td>${OOR[id].f}</td></tr>`).join('')}</tbody></table></div></section>
+    <section class="card naslag"><h2>Geluidssterkte</h2>
+      <table><thead><tr><th>dB</th><th>Voorbeeld</th></tr></thead><tbody>${DBMARK.map(([d,s])=>`<tr><td class="n">${d}</td><td>${s}</td></tr>`).join('')}</tbody></table>
+      <p class="small">dB(A): gemeten met een A-filter. Dat filter houdt rekening met je oor: lage en heel hoge tonen hoor je minder goed. Hinder meet je in dB(A).</p></section>
+    <section class="card"><h2>Geluidshinder</h2><div class="decide"><div class="a"><b>Bij de bron</b><br>fluisterasfalt, lagere snelheid, stillere banden</div><div class="b"><b>In de tussenstof</b><br>geluidsscherm, geluidswal</div><div class="c"><b>Bij de ontvanger</b><br>dubbel glas, oordoppen, gehoorkappen</div></div>
+      <p class="small">Zacht materiaal (schuimrubber, gordijnen) absorbeert geluid. Hard en glad materiaal kaatst het terug.</p></section>`;
+  const ga=i=>{clearTimeout(WSPEEL);W=i;toonStap();renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(W<WALK.length-1)WSPEEL=setTimeout(()=>{W++;toonStap();renderUitleg();door();},5000);};door();};
+  $('#left').querySelectorAll('[data-oor]').forEach(b=>b.onclick=()=>{clearTimeout(WSPEEL);const id=b.dataset.oor;beeld('oor',{labels:true,hl:[id]},'Het oor',OOR[id].n,OOR[id].f+'.');});
+}
+function toonStap(){const w=WALK[W];const [n,p,ti]=w.v;const pp={...p};if(w.start)pp.start=T;beeld(n,pp,ti,w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol')?.click();if(e.key==='ArrowLeft'&&W>0)$('#wvor')?.click();});
+
+/* ================= start ================= */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stilAlles();}});
+window.addEventListener('pagehide',stilAlles);
+{const t=new URLSearchParams(location.search).get('tab');
+  if(t==='oefen'||t==='oefenen')TAB='oefen';else if(t==='uitleg')TAB='uitleg';else TAB='vrij';
+  if(TAB==='uitleg')toonStap();
+  tabs.forEach(x=>{const on=x.dataset.tab===TAB;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;});
+  render();}
+requestAnimationFrame(teken);
+})();
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

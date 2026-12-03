@@ -167,7 +167,8 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "geluid",
     titel: "Geluid", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Onderzoek geluidsgolven met een echte toongenerator, oscillogram en een niet-medische gehoorcheck.",
+    tekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
+    plaatje: "img/geluidlab.jpg",
     bestand: "natuurkunde/geluidlab.html"
   },
 
