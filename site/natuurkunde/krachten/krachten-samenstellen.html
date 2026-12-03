@@ -1476,7 +1476,7 @@ var PROG=lees('voortgang',{}),RONDE=null;
 function info(label,html){return '<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>'}
 function zetHash(h){try{history.replaceState(null,'',h||(location.pathname+location.search))}catch(e){}}
 function oefStaat(){
-  var oef=S.modus==='oefenen',pad=oef&&(!RONDE||RONDE.klaar);
+  var oef=S.modus==='oefenen',pad=oef&&(!RONDE||!!RONDE.klaar);
   $('leerpad').hidden=!pad;$('taakblok').hidden=pad;$('rondekop').hidden=!(oef&&RONDE&&!RONDE.klaar);document.body.classList.toggle('leerpad-actief',pad);
   if(pad){S.demo=null;GEN++;$('scene').innerHTML=blok({x:600,y:300});['richt','lijnen','vast','punten','oplossing','notities','markering','pijlen'].forEach(function(id){var e=$(id);if(e)e.innerHTML=''});$('bediening').textContent='Kies links een onderdeel. In deze tekening teken je straks de krachten.'}
   if(oef&&!RONDE)renderLeerpad();else if(oef&&RONDE&&RONDE.klaar)renderResultaat();

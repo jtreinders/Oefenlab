@@ -31,7 +31,7 @@ with sync_playwright() as w:
       const assert=(b,msg)=>{if(!b)throw Error(msg)},near=(a,b)=>Math.abs(a-b)<1e-8;
       const S=KT.S,P=KT.P,el=id=>document.getElementById(id);
       let count=0,rejected=0,accepted=0,nonWhole=0;const seen=new Set(),orient=new Set(),scales={},signatures={};
-      assert(KT.bank.length===25,'25 varianten');assert(Array.from(el('niveaus').children).slice(0,5).map(b=>b.dataset.n).join(',')==='1,2,3,4,5','bestaande vijf niveaus');
+      assert(KT.bank.length===25,'25 varianten');assert([1,2,3,4,5].every(n=>el('niveau'+n)&&+el('niveau'+n).dataset.n===n),'bestaande vijf niveaus');
       function check(t,level,mutate,expected){
         S.klaar=false;S.demo=null;S.pogingen=0;
         Object.assign(P,{x:t.punt.x,y:t.punt.y,hoek:t.hoek,mm:t.mm});
@@ -42,7 +42,7 @@ with sync_playwright() as w:
         else{rejected++;assert(S.gemaakt===score,'fout telt niet als gemaakt');}
       }
       for(let level=1;level<=5;level++){
-        el('niveau'+level).click();
+        KT.niveau(level);  // de niveauknoppen zijn sinds het leerpad verborgen
         for(let i=0;i<KT.bank.length;i++)for(let n=0;n<8;n++){
           KT.toon(i);const t=S.taak;count++;seen.add(i);orient.add(t.hoek);
           [t.mm,t.schaal,t.F,t.m,t.punt.x,t.punt.y,t.hoek].forEach(v=>assert(Number.isFinite(v),'eindig'));
@@ -109,13 +109,13 @@ with sync_playwright() as w:
         page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(BASE+'/natuurkunde/krachten/krachten-tekenen.html');page.wait_for_function('window.KT')
         for level in range(1,6):
-            page.locator(f'#niveau{level}').click()
+            page.evaluate('n=>KT.start(n)',level)
             for i in range(12,25):
                 page.evaluate('(i)=>KT.toon(i)',i)
-                assert page.locator('#scene').evaluate('el=>el.getBBox().width>0')
+                assert page.locator('#scene').evaluate('el=>el.getBBox().width>0'),(width,level,i,page.evaluate('[KT.S.modus,KT.S.niveau,!!KT.S.taak,document.getElementById("scene").childElementCount]'))
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         # Keep a review image for each new context, with correct drawings on level 1.
-        page.locator('#niveau1').click()
+        page.evaluate('KT.start(1)')
         for i in [12,14,16,17,18,19,20,21,22,23]:
             page.evaluate('i=>{KT.toon(i);const t=KT.S.taak;Object.assign(KT.P,{x:t.punt.x,y:t.punt.y,hoek:t.hoek,mm:t.mm});KT.teken()}',i)
             page.locator('#tekenvenster').evaluate('el=>el.scrollLeft=el.scrollWidth/2-el.clientWidth/2')
@@ -123,7 +123,7 @@ with sync_playwright() as w:
         ctx.close()
     # Exercise the actual demonstration of all new variants and the corrected boat.
     # Virtual browser time keeps the original animation clock, steps and pause behaviour.
-    p.clock.install();p.locator('#tab-oefenen').click();p.locator('#niveau4').click()
+    p.clock.install();p.locator('#tab-oefenen').click();p.evaluate('KT.start(4)')
     for i in range(11,25):
         p.evaluate('(i)=>KT.toon(i)',i);p.locator('#doevoor').click()
         for _ in range(15):

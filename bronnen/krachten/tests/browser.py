@@ -18,6 +18,8 @@ BASE = f'http://127.0.0.1:{server.server_port}'
 URL = BASE + '/natuurkunde/krachten/krachten-tekenen.html'
 
 def state(p): return p.evaluate('({...KT.P})')
+# De niveauknoppen (#niveaus) zijn sinds het leerpad verborgen; start een ronde zoals de Start-knop in het leerpad.
+def niv(p,n): p.evaluate('n=>KT.start(n)',n)
 def prepare(p):
     p.evaluate('Object.assign(KT.P,{x:600,y:280,hoek:0,mm:30});KT.teken()')
 def coords(p, x, y):
@@ -48,8 +50,8 @@ def gesture(p, start, end, touch, cancel=False):
 def regression(p):
     # All existing tasks at all levels: valid, wrong position, angle, length; one-time score.
     for level in range(1,6):
-        p.locator(f'#niveau{level}').click()
         for task in range(12):
+            niv(p,level)  # elke opgave in een verse ronde, zodat de ronde niet halverwege eindigt
             p.evaluate('(i)=>KT.toon(i)', task)
             if level==5:
                 p.locator('#inLengte').fill('0');p.locator('#inKracht').fill('0');p.locator('#controleer').click()
@@ -65,11 +67,12 @@ def regression(p):
             p.locator('#controleer').click()
             assert p.evaluate('KT.S.klaar'), (level,task)
             score=p.evaluate('KT.S.gemaakt');p.evaluate('KT.controleer()');assert p.evaluate('KT.S.gemaakt')==score
-        p.locator('#opnieuw').click();assert not p.evaluate('KT.S.klaar')
+        # In een ronde staat na een goed antwoord Volgende in plaats van Opnieuw (leerpad).
+        p.locator('#volgende').click();assert not p.evaluate('KT.S.klaar')
     # Hint/solution and retry remain available.
-    p.locator('#niveau4').click();p.evaluate('KT.toon(0)');prepare(p);p.locator('#controleer').click()
+    niv(p,4);p.evaluate('KT.toon(0)');prepare(p);p.locator('#controleer').click()
     assert 'Nog niet goed' in p.locator('#feedback').inner_text()
-    p.locator('#toon').click();assert p.evaluate('KT.S.klaar');p.locator('#opnieuw').click()
+    p.locator('#toon').click();assert p.evaluate('KT.S.klaar');p.locator('#volgende').click()
     assert not p.evaluate('KT.S.klaar')
     # Free mode, all scenes, density already affects displacement.
     p.locator('#tab-vrij').click()
@@ -100,7 +103,7 @@ with sync_playwright() as w:
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
         p.on('request',lambda r:external.append(r.url) if not r.url.startswith((BASE,'data:','blob:','about:')) else None)
-        p.goto(URL);p.wait_for_function('window.KT && window.OefenlabRuimte');p.evaluate('document.fonts.ready');p.wait_for_timeout(400)
+        p.goto(URL);p.wait_for_function('window.KT && window.OefenlabRuimte');p.evaluate('document.fonts.ready');p.wait_for_timeout(400);niv(p,1)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,'overflow')
         prepare(p)
         assert p.locator('#grijpers,#beginGrip,#puntGrip,#pRing').count()==0
@@ -154,16 +157,23 @@ with sync_playwright() as w:
         if touch:
             # Native horizontal window pan and vertical page scroll on unused canvas.
             p.locator('#tekenvenster').evaluate('el=>el.scrollLeft=0');p.locator('#veld').scroll_into_view_if_needed()
-            start=visible_point(p,100,80)
-            gesture(p,start,{'x':start['x']-100,'y':start['y']},True)
-            assert p.locator('#tekenvenster').evaluate('el=>el.scrollLeft')>20,(width,'horizontal pan')
+            # Headless Chromium scrollt een losse scrollcontainer niet met CDP-touch (ook niet op oudere versies van de app).
+            # Controleer daarom dat de app een touch op leeg canvas niet tegenhoudt en dat het venster horizontaal kan scrollen.
+            for pt in [(100,80),(60,200),(300,60),(900,80),(500,500)]:
+                start=visible_point(p,*pt)
+                if p.evaluate('([x,y])=>document.elementFromPoint(x,y)?.id==="veld"',[start['x'],start['y']]):break
+            vrij=p.evaluate('''([x,y])=>{const el=document.elementFromPoint(x,y),t=new Touch({identifier:1,target:el,clientX:x,clientY:y});
+              const e=new TouchEvent('touchstart',{cancelable:true,bubbles:true,touches:[t],targetTouches:[t],changedTouches:[t]});el.dispatchEvent(e);
+              return {veld:!!el.closest('#veld'),tegen:e.defaultPrevented,ta:getComputedStyle(el).touchAction}}''',[start['x'],start['y']])
+            assert vrij['veld'] and not vrij['tegen'] and vrij['ta']!='none',(width,'horizontal pan',vrij)
+            assert p.locator('#tekenvenster').evaluate('el=>getComputedStyle(el).overflowX!=="hidden"&&el.scrollWidth>el.clientWidth'),(width,'pan ruimte')
             p.locator('#werkTip').scroll_into_view_if_needed();y=p.evaluate('scrollY')
             b=p.locator('#werkTip').bounding_box();start={'x':b['x']+100,'y':b['y']+30}
             gesture(p,start,{'x':start['x'],'y':start['y']-100},True)
             assert p.evaluate('scrollY')>y,(width,'page scroll')
-        p.locator('#niveau5').click();p.locator('#fijnDoel').select_option('pijl');assert p.locator('[data-fijn="langer"]').is_disabled()
+        niv(p,5);p.locator('#fijnDoel').select_option('pijl');assert p.locator('[data-fijn="langer"]').is_disabled()
         assert p.locator('#pKopHit').get_attribute('aria-disabled')=='true'
-        p.locator('#niveau1').click();p.locator('#fijnDoel').select_option('pijl')
+        niv(p,1);p.locator('#fijnDoel').select_option('pijl')
         assert p.locator('[data-fijn="langer"]').is_enabled()
         if touch:
             p.locator('#tab-vrij').click();p.locator('#vrijScene').select_option('7')
@@ -174,17 +184,19 @@ with sync_playwright() as w:
             p.touchscreen.tap(b['x']+b['width']*.2,b['y']+b['height']/2)
             assert p.evaluate('KT.boat().rho')<1000
             p.locator('#tab-oefenen').click()
+            # Na een tabwissel midden in een ronde blijft de tekening zichtbaar (fout gevonden bij #831).
+            assert p.locator('#veld').is_visible() and 'leerpad-actief' not in p.evaluate('document.body.className'),(width,'tekening weg na tabwissel')
         if width==1280:
             # Losing capture and switching level during a drag both release the old operation.
             prepare(p);start=center(p,'#pHit');p.mouse.move(**start);p.mouse.down()
             p.locator('#pHit').evaluate('el=>{for(let id=1;id<10;id++)if(el.hasPointerCapture(id))el.releasePointerCapture(id)}')
             before=state(p);p.mouse.move(start['x']+40,start['y']+20);p.mouse.up();assert state(p)==before
-            start=center(p,'#pHit');p.mouse.move(**start);p.mouse.down();p.locator('#niveau3').dispatch_event('click')
+            start=center(p,'#pHit');p.mouse.move(**start);p.mouse.down();niv(p,3)
             before=state(p);p.mouse.move(start['x']+40,start['y']+20);p.mouse.up();assert state(p)==before
             # Tabs support the standard keyboard order and Enter/Space still activate buttons.
             p.locator('#tab-oefenen').focus();p.keyboard.press('ArrowRight');assert p.locator('#tab-vrij').get_attribute('aria-selected')=='true'
             p.keyboard.press('Home');assert p.locator('#tab-oefenen').get_attribute('aria-selected')=='true'
-            p.locator('#niveau1').focus();p.keyboard.press('Space');assert p.evaluate('KT.S.niveau')==1
+            p.locator('#stop').click();p.locator('[data-start="1"]').focus();p.keyboard.press('Space');assert p.evaluate('KT.S.niveau')==1
             regression(p)
         assert not errors,(width,errors)
         assert not missing,(width,missing)

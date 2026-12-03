@@ -49,14 +49,16 @@ with sync_playwright() as w:
         p.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
         p.on('request',lambda r:external.append(r.url) if not r.url.startswith((BASE,'data:','blob:','about:')) else None)
         p.goto(URL);p.wait_for_function('window.KT && window.OefenlabRuimte');p.evaluate('document.fonts.ready');p.wait_for_timeout(400)
+        # De niveauknoppen zijn sinds het leerpad verborgen: start een ronde en wissel daarna van niveau zoals de knoppen deden.
+        p.evaluate('KT.start(1)')
         original=p.evaluate('JSON.stringify(KT.S.taak)')
-        p.locator('#niveau6').click();assert p.locator('#somTools').is_visible()
+        p.evaluate('KT.niveau(6)');assert p.locator('#somTools').is_visible()
         assert not p.evaluate('KT.S.taak.som.schuin')
         pupil(p);p.locator('#controleer').click();assert p.evaluate('KT.S.klaar')
         score=p.evaluate('KT.S.gemaakt');p.evaluate('KT.controleer()');assert p.evaluate('KT.S.gemaakt')==score
-        p.locator('#niveau1').click();assert p.evaluate('JSON.stringify(KT.S.taak)')==original
+        p.evaluate('KT.niveau(1)');assert p.evaluate('JSON.stringify(KT.S.taak)')==original
         assert p.locator('#somTools').is_hidden() and p.locator('#pijl').is_visible()
-        p.locator('#niveau6').click();p.locator('#somSoort').select_option('lijn')
+        p.evaluate('KT.niveau(6)');p.locator('#somSoort').select_option('lijn')
         # Same zin, opposite zin, then zero; grade all as separate actual exercises.
         for kind in [0,2,4]:
             t=data(p);assert t['som']['kind']==kind
@@ -82,7 +84,8 @@ with sync_playwright() as w:
         p.locator('#somLijn').click();gesture(p,t['som']['vectors'][1]['tip'],t['som']['result']['tip'],touch)
         pupil(p);p.locator('#controleer').click();assert p.evaluate('KT.S.klaar')
         assert p.locator('#somLijn').is_disabled()
-        p.locator('#opnieuw').click();assert not p.evaluate('KT.S.klaar') and not data(p)['som']['lijnen']
+        # In een ronde staat na een goed antwoord Volgende in plaats van Opnieuw (leerpad).
+        p.locator('#volgende').click();assert not p.evaluate('KT.S.klaar') and not data(p)['som']['lijnen']
         # Cancel a touch drag, draw again, and switch modes while construction is active.
         t=data(p)
         if touch:
@@ -90,10 +93,10 @@ with sync_playwright() as w:
             assert not data(p)['som']['lijnen']
             gesture(p,t['som']['vectors'][0]['tip'],t['som']['result']['tip'],True)
             assert len(data(p)['som']['lijnen'])==1
-        p.locator('#somLijn').click();p.locator('#niveau5').dispatch_event('click')
+        p.locator('#somLijn').click();p.evaluate('KT.niveau(5)')
         assert p.locator('#somVang').is_hidden() and p.locator('#somHulp').inner_html()==''
         assert p.locator('#invoer').is_visible()
-        p.locator('#niveau6').click();p.locator('#somSoort').select_option('schuin')
+        p.evaluate('KT.niveau(6)');p.locator('#somSoort').select_option('schuin')
         if width in [1280,390]:
             t=data(p)
             for v in t['som']['vectors']:
@@ -120,6 +123,8 @@ with sync_playwright() as w:
     for mode in ['lijn','schuin']:
         p.locator('#somSoort').select_option(mode)
         for _ in range(5 if mode=='lijn' else 3):
+            if p.evaluate('!KT.ronde()||KT.ronde().klaar'):  # een ronde telt 6 opgaven; start zo nodig een nieuwe
+                p.evaluate('KT.start(6)');p.locator('#somSoort').select_option(mode)
             p.locator('#doevoor').click()
             # Local pause/resume uses the shared animation clock.
             p.locator('#afspelen').dispatch_event('click')
