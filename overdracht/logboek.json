@@ -2433,6 +2433,45 @@
     ]
   },
   {
+    "id": "ontleden-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Ontleden en aantonen: reacties met deeltjes",
+    "omschrijving": "Bij Ontleden en aantonen kun je nu elke reactie als deeltjes bekijken: van suiker ontleden tot kalkwater dat troebel wordt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      961
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-verhoudingen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle verhoudingen en procenten",
+    "omschrijving": "In Rekenen heeft elke vaardigheid over verhoudingen, procenten, schaal en snelheid nu een eigen uitleg. Je ziet een uitgewerkt voorbeeld in stappen en een veelgemaakte fout. Er staat ook een opdracht om het toe te passen en te herhalen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      952
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/verhoudingen.mjs"
+    ]
+  },
+  {
     "id": "bindingen-nieuw-lab",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Bindingen en roosters",
