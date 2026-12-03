@@ -15,6 +15,8 @@
                'hash' = voeg #oefen toe
      banken    [{ bank: id van de vragenbank, ld: [leerdoelen uit die bank] }]
      uitleg    (mag weg) link per leerdoel als de bank er geen heeft
+     uitleggen (mag weg, pilot #545) waarom-vragen per leerdoel voor de strategie Zelf uitleggen:
+               { <leerdoel-id>: [{ v: vraag, kern: [kernpunten], model: voorbeeldantwoord }] }
    ===================================================================== */
 window.LEREN_LABS = [
 
@@ -38,7 +40,19 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['zout', 'molnaam'] }] },
 
   { id: 'reactielab', titel: 'Reactievergelijkingen', vak: 'scheikunde', bestand: '../scheikunde/reactielab.html', oefen: 'tab',
-    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }] },
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['kloppend'] }],
+    /* Pilot Zelf uitleggen (#545, besluit JT 21-11-2026). */
+    uitleggen: { kloppend: [
+      { v: 'Waarom moet een reactievergelijking kloppen?',
+        kern: ['Bij een reactie verdwijnen er geen atomen en er komen er geen bij.', 'De atomen worden alleen anders gegroepeerd.', 'Dus staan er voor en na de pijl evenveel atomen van elke soort.'],
+        model: 'Bij een reactie gaan de atomen niet verloren en er komen ook geen nieuwe bij. Ze gaan alleen op een andere manier aan elkaar vast. Daarom moet je van elke atoomsoort voor de pijl even veel atomen hebben als na de pijl.' },
+      { v: 'Waarom mag je bij het kloppend maken alleen de grote getallen vóór de formules veranderen, en niet de kleine cijfers in een formule?',
+        kern: ['De kleine cijfers zeggen hoe één molecuul is opgebouwd.', 'Verander je een klein cijfer, dan krijg je een andere stof.', 'Het grote getal zegt alleen hoeveel moleculen er meedoen.'],
+        model: 'De kleine cijfers horen bij de stof zelf. H₂O is water, maar H₂O₂ is een andere stof. Met het grote getal vóór de formule kies je alleen hoeveel moleculen er zijn, bijvoorbeeld 2 H₂O. De stof blijft dan dezelfde.' },
+      { v: 'Waarom tel je na elk getal dat je invult opnieuw álle atomen?',
+        kern: ['Een getal vóór een formule telt voor alle atomen in die formule.', 'Daardoor kan een atoomsoort die al klopte, weer niet meer kloppen.'],
+        model: 'Zet je 2 voor H₂O, dan verdubbel je de H-atomen én de O-atomen. Klopten de O-atomen eerst, dan kloppen ze daarna misschien niet meer. Daarom tel je na elke stap alles opnieuw.' }
+    ] } },
 
   { id: 'chemisch-rekenlab', titel: 'Chemisch rekenen', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'chemisch-rekenen', ld: ['molmassa', 'massaprocent', 'volprocent', 'verhouding', 'tabel', 'overmaat', 'aanpak'] }] },
