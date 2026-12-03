@@ -1,5 +1,435 @@
 [
   {
+    "id": "reactiesnelheid-vwo",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Reactiesnelheid voor havo/vwo en hbo/wo",
+    "omschrijving": "Zie waterstof en jood botsen in een vat. Alleen botsingen met genoeg energie geven een reactie. Verander de concentratie, de temperatuur of zet een katalysator in, en bekijk de energieverdeling. Oefen met de gemiddelde reactiesnelheid en, voor hbo/wo, met orde, halfwaardetijd en Arrhenius.",
+    "onderdeel": "Reactiesnelheid (havo/vwo)",
+    "url": "scheikunde/reactiesnelheid/vwo.html"
+  },
+  {
+    "id": "energie-bij-reacties-lab",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Energie bij reacties",
+    "omschrijving": "Kijk in een energiediagram hoe een reactie over de activeringsenergie heen gaat en of er energie vrijkomt. Reken de reactiewarmte uit met vormingswarmten (wet van Hess), en oefen met specifieke CO₂-emissie, de calorimeter en rendement. Met Zo leer je dit en een oefentoets.",
+    "onderdeel": "Energie bij reacties",
+    "url": "scheikunde/energie/"
+  },
+  {
+    "id": "broeikaslab",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Broeikaseffect",
+    "omschrijving": "Zie hoe broeikasgassen warmte vasthouden, wat de gevolgen zijn en welke maatregelen helpen. Reken uit hoeveel CO₂ er ontstaat bij het verbranden van benzine.",
+    "onderdeel": "Broeikaseffect",
+    "url": "scheikunde/broeikaseffect/"
+  },
+  {
+    "id": "ontledenlab",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Ontleden en aantonen",
+    "omschrijving": "Ontleed stoffen met warmte, licht of stroom, vergelijk ontleden met verbranden en toon zuurstof, waterstof, koolstofdioxide en water aan.",
+    "onderdeel": "Ontleden en aantonen",
+    "url": "scheikunde/ontleden/"
+  },
+  {
+    "id": "metalenlab",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Metalen",
+    "omschrijving": "Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met een oefentoets en Zo leer je dit.",
+    "onderdeel": "Metalen",
+    "url": "scheikunde/metalen/"
+  },
+  {
+    "id": "chemisch-evenwicht-lab",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Chemisch evenwicht",
+    "omschrijving": "Kijk hoe deeltjes heen en terug reageren tot er een evenwicht is, in een concentratie- en een reactiesnelheid-tijddiagram. Verander de concentratie, het volume of de temperatuur en zie welke kant het evenwicht op schuift. Oefen met de evenwichtsvoorwaarde, K en Q, de omzettingstabel, Ks en Kv. Met Zo leer je dit en een oefentoets.",
+    "onderdeel": "Chemisch evenwicht",
+    "url": "scheikunde/evenwicht/"
+  },
+  {
+    "id": "wat-is-nieuw-knop",
+    "publicatiedatum": "2026-12-02",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Wat is nieuw staat nu bovenaan",
+    "omschrijving": "Op de startpagina vind je Wat is nieuw nu als knop in de bovenbalk. Op de telefoon staat het in het menu.",
+    "onderdeel": "Wat is er nieuw?",
+    "url": "wat-is-er-nieuw/index.html"
+  },
+  {
+    "id": "wiskunde-vwo3-uitleg",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Betere uitleg bij parabolen, groei en ongelijkheden",
+    "omschrijving": "Nieuwe uitlegstappen over werken met een parameter, inklemmen, verdubbelings- en halveringstijd en ongelijkheden zoals x² < 5.",
+    "onderdeel": "Parabolen",
+    "url": "wiskunde/parabolenlab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-statistiek",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Statistiek: boxplot tekenen",
+    "omschrijving": "Bepaal uit een frequentietabel de vijfgetallensamenvatting en bouw de boxplot op. Nieuwe uitleg over klassenindeling.",
+    "onderdeel": "Statistiek",
+    "url": "wiskunde/statistieklab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-verbanden",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Periodieke grafiek tekenen",
+    "omschrijving": "Bereken top en dal om een periodieke grafiek te tekenen. Omgekeerd evenredig oefen je nu ook op havo- en vwo-niveau.",
+    "onderdeel": "Periodieke functies en machten",
+    "url": "wiskunde/verbandenlab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-lijnen",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Lijnen en stelsels: vrijmaken en invullen",
+    "omschrijving": "Los een stelsel op met het werkschema vrijmaken en invullen. Controleer getallenparen en teken de lijn px + qy = r met de snijpunten met de assen.",
+    "onderdeel": "Lijnen en stelsels",
+    "url": "wiskunde/lijnenlab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-gelijkvormigheid",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Gelijkvormigheid: middenparallel en zwaartelijn",
+    "omschrijving": "Op vwo-niveau reken je met de middenparallel en het zwaartepunt. De uitleg behandelt nu ook gelijkvormigheid aantonen, schaal, oppervlakte en inhoud vergroten en de ruimte.",
+    "onderdeel": "Gelijkvormigheid",
+    "url": "wiskunde/gelijkvormigheidslab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-goniometrie",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Sinus, cosinus, tangens: hulplijn tekenen",
+    "omschrijving": "Nieuw onderdeel: teken eerst een hoogtelijn en reken dan in de rechthoekige driehoek. De uitleg over toepassen, kijkhoek en de ruimte is uitgebreid.",
+    "onderdeel": "Sinus, cosinus, tangens",
+    "url": "wiskunde/goniometrielab.html"
+  },
+  {
+    "id": "wiskunde-vwo3-herleiden",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Herleiden: breuken optellen en exact rekenen",
+    "omschrijving": "Oefen breuken met letters optellen, aftrekken en vermenigvuldigen. Op vwo-niveau reken je ook exact met wortels in rechthoekige driehoeken.",
+    "onderdeel": "Herleiden",
+    "url": "wiskunde/herleidlab.html"
+  },
+  {
+    "id": "additie-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Nieuw bij Hoger onderwijs: Additie aan alkenen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over additie aan alkenen: HBr, water, broom, waterstof en BH₃. Je ziet het mechanisme als animatie: kromme pijlen, elektronenparen en bindingen die breken en vormen. Met uitleg en een leerpad over Markovnikov, syn en anti.",
+    "onderdeel": "Additie aan alkenen",
+    "url": "hoger-onderwijs/additie/"
+  },
+  {
+    "id": "rekenlab-nieuwe-rekenvaardigheden",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Rekenlab: nieuwe vaardigheden en uitleg",
+    "omschrijving": "Oefen machten, wortels, wisselkoersen, afronden, formules en grafieken. In het tabblad Uitleg lees je per vaardigheid de rekenstappen, een uitgewerkt voorbeeld en een veelgemaakte fout, ook bij tien basisrekendoelen. Je kunt ook een link delen die direct bij een vaardigheid opent.",
+    "onderdeel": "Rekenlab",
+    "url": "wiskunde/rekenlab/index.html?module=G"
+  },
+  {
+    "id": "rekenen-tegel",
+    "publicatiedatum": "2026-12-02",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenen heeft een eigen tegel",
+    "omschrijving": "Bij Rekenen staat nu een tegel die direct naar de rekenoefeningen gaat. Het Rekenhuis blijft gewoon werken: met tien afgeronde opgaven verdien je nog steeds munten.",
+    "onderdeel": "Rekenen",
+    "url": "wiskunde/rekenlab/index.html"
+  },
+  {
+    "id": "spectroscopie-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Nieuw bij Hoger onderwijs: Spectroscopie",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over ¹H-NMR en IR. Kies een molecuul en zie welke signalen, integratie en splitsing je verwacht, en welke IR-banden. Daarna oefen je andersom: welk molecuul past bij het spectrum? Met uitleg en een leerpad.",
+    "onderdeel": "Spectroscopie",
+    "url": "hoger-onderwijs/spectroscopie/"
+  },
+  {
+    "id": "schakelingen-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Schakelingen",
+    "omschrijving": "Bij Schakelingen bouwen en het Practicum elektriciteit kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over schema's, serie en parallel, meten, rekenen met U, I, R en P en sensoren.",
+    "onderdeel": "Schakelingen bouwen",
+    "url": "natuurkunde/schakelingenlab/schakelingenlab.html"
+  },
+  {
+    "id": "titreerlab-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Titreren",
+    "omschrijving": "Bij het Titreerlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over indicatoren, nauwkeurig titreren, de concentratie berekenen en verdunnen.",
+    "onderdeel": "Titreren",
+    "url": "scheikunde/titreerlab.html"
+  },
+  {
+    "id": "laslab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Lassen",
+    "omschrijving": "Bij Techniek kun je nu MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen bekijken. Je herkent de methodes, rekent met het vermogen en de warmte-inbreng, en oefent met veilig lassen en lasfouten. Je ziet de hele stroomkring met lasapparaat, gasfles en draadaanvoer.",
+    "onderdeel": "Lassen",
+    "url": "techniek/laslab/"
+  },
+  {
+    "id": "transmissielab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Overbrengingen",
+    "omschrijving": "Bij Techniek kun je nu tandwielen, een versnellingsbak en een differentieel laten draaien. Je oefent met de overbrengingsverhouding, het toerental, het koppel, de draairichting en de snelheid van een auto. De versnellingsbak heeft een eindoverbrenging en een achteruitversnelling die je kunt kiezen.",
+    "onderdeel": "Overbrengingen",
+    "url": "techniek/transmissielab/"
+  },
+  {
+    "id": "hydraulieklab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Hydrauliek",
+    "omschrijving": "Bij Techniek kun je nu een hydraulische krik oppompen en een hefplatform bedienen met pomp, overdrukventiel, stuurventiel en cilinder. Je oefent met druk, kracht, de wet van Pascal, debiet, snelheid en vermogen. Alle onderdelen hebben een naam met een aanwijslijn.",
+    "onderdeel": "Hydrauliek",
+    "url": "techniek/hydraulieklab/"
+  },
+  {
+    "id": "plclab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Besturen met een PLC",
+    "omschrijving": "Bij Techniek kun je nu een transportband, een tank met pomp en een pers bedienen met een PLC. Je leest het contactplan, leert maak- en verbreekcontacten, zelfhouding en timers, en zoekt storingen met de LED's. Elke knop en sensor heeft een eigen draad naar de PLC, die oplicht bij signaal 1.",
+    "onderdeel": "Besturen met een PLC",
+    "url": "techniek/plclab/"
+  },
+  {
+    "id": "warmtepomplab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Warmtepomp en koelkast",
+    "omschrijving": "Bij Techniek kun je nu het koudemiddel volgen door een warmtepomp, een koelkast en een airco. Je ziet hoe warmte van koud naar warm gaat en oefent met de energiebalans, de COP, kelvin en de kosten van stroom. Je ziet ook de ventilatoren, de filterdroger en bij de airco de vierwegklep.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "constructielab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Bruggen en constructies",
+    "omschrijving": "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
+    "onderdeel": "Bruggen en constructies",
+    "url": "natuurkunde/constructielab/"
+  },
+  {
+    "id": "reactiemechanismen-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over SN1, SN2, E1 en E2. Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme en het energiediagram stap voor stap. Met uitleg en een leerpad.",
+    "onderdeel": "Reactiemechanismen",
+    "url": "hoger-onderwijs/reactiemechanismen/"
+  },
+  {
+    "id": "quantummechanica-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Quantummechanica",
+    "omschrijving": "Bij het lab Quantummechanica kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de dubbelespleet, golfpakketten, tunneling, de put, orbitalen en quantumgetallen.",
+    "onderdeel": "Quantummechanica",
+    "url": "natuurkunde/quantummechanicalab.html"
+  },
+  {
+    "id": "stereolab-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Stereochemie",
+    "omschrijving": "Bij het Stereolab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over chirale centra, CIP-prioriteiten, R en S, Fischerprojecties en stereo-isomeren.",
+    "onderdeel": "Stereochemie",
+    "url": "hoger-onderwijs/stereolab/"
+  },
+  {
+    "id": "orbitallab-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Orbitalen",
+    "omschrijving": "Bij het Orbitallab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over kwantumgetallen, de vulvolgorde, elektronenconfiguraties, de regel van Hund en ionen.",
+    "onderdeel": "Orbitalen",
+    "url": "hoger-onderwijs/orbitallab/"
+  },
+  {
+    "id": "motorenlab-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Verbrandingsmotoren",
+    "omschrijving": "Bij het Motorenlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de viertakt, de dieselmotor, de tweetakt, slagvolume, compressieverhouding en storingen.",
+    "onderdeel": "Verbrandingsmotoren",
+    "url": "techniek/motorenlab/"
+  },
+  {
+    "id": "bevolking-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Bevolking",
+    "omschrijving": "Bij het Bevolkingslab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over de bevolkingspiramide, groei, migratie, vergrijzing en cohorten.",
+    "onderdeel": "Bevolking",
+    "url": "aardrijkskunde/bevolkingslab/index.html"
+  },
+  {
+    "id": "hoeken-meten-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Geodriehoek en Koershoekmeter",
+    "omschrijving": "Bij de Geodriehoek en de Koershoekmeter kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets Hoeken meten, ook over koershoeken en windrichtingen.",
+    "onderdeel": "Geodriehoek",
+    "url": "wiskunde/geodriehoek.html"
+  },
+  {
+    "id": "ecosystemen-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Ecosystemen",
+    "omschrijving": "Bij het Ecosysteemlab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over voedselwebben, kringlopen, energie in de keten en mest en zuurstof in water.",
+    "onderdeel": "Ecosystemen",
+    "url": "biologie/ecosysteemlab.html"
+  },
+  {
+    "id": "conformaties-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Nieuw: Conformaties voor het hoger onderwijs",
+    "omschrijving": "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om en ontdek waarom een groep liever equatoriaal staat. Met uitleg en een leerpad.",
+    "onderdeel": "Conformaties",
+    "url": "hoger-onderwijs/conformaties/"
+  },
+  {
+    "id": "stoom-en-warmte",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Stoom en warmte",
+    "omschrijving": "Bij Techniek kun je nu een stoommachine, een Stirlingmotor en een centrale met stoomturbine in werking zien. Je ziet hoe warmte arbeid wordt en oefent met de energiebalans, het rendement, kelvin en Carnot, en arbeid in het pV-diagram. Alle onderdelen hebben een naam, met veiligheidsklep, manometer, oververhitter en koeltoren.",
+    "onderdeel": "Stoom en warmte",
+    "url": "techniek/stoomlab/"
+  },
+  {
+    "id": "geluid-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Geluid",
+    "omschrijving": "Bij het lab Geluid kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over frequentie, amplitude, klankkleur, trillingstijd en golflengte.",
+    "onderdeel": "Geluid",
+    "url": "natuurkunde/geluidlab.html"
+  },
+  {
+    "id": "elektromotorlab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw: Elektromotoren",
+    "omschrijving": "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
+    "onderdeel": "Elektromotoren",
+    "url": "techniek/elektromotorlab/"
+  },
+  {
+    "id": "duits-grammatica-alles",
+    "publicatiedatum": "2026-12-02",
+    "vak": "duits",
+    "type": "nieuw",
+    "titel": "Grammatica: alles bij Duits",
+    "omschrijving": "Alle onderdelen van de Duitse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Duits: grammatica.",
+    "onderdeel": "Grammatica: alles",
+    "url": "duits/grammatica/index.html"
+  },
+  {
+    "id": "frans-grammatica-alles",
+    "publicatiedatum": "2026-12-02",
+    "vak": "frans",
+    "type": "nieuw",
+    "titel": "Grammatica: alles bij Frans",
+    "omschrijving": "Alle onderdelen van de Franse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Frans: grammatica.",
+    "onderdeel": "Grammatica: alles",
+    "url": "frans/grammatica/index.html"
+  },
+  {
+    "id": "engels-grammatica-alles",
+    "publicatiedatum": "2026-12-02",
+    "vak": "engels",
+    "type": "nieuw",
+    "titel": "Grammatica: alles bij Engels",
+    "omschrijving": "Alle onderdelen van de Engelse grammatica staan nu ook samen in één lab: kies een onderdeel en oefen verder. Met Zo leer je dit plan je je leren, en in het Toetslab staat een nieuwe oefentoets Engels: grammatica.",
+    "onderdeel": "Grammatica: alles",
+    "url": "engels/grammatica/index.html"
+  },
+  {
+    "id": "grammaticalab-zo-leer-je-dit",
+    "publicatiedatum": "2026-12-02",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Oefentoets en Zo leer je dit bij Grammatica",
+    "omschrijving": "Bij Grammatica: alles kun je nu met Zo leer je dit oefenen en plannen, met een leerdoel per woordsoort en zinsdeel. In het Toetslab staat een nieuwe oefentoets over woordsoorten en zinsdelen.",
+    "onderdeel": "Grammatica: alles",
+    "url": "nederlands/grammaticalab/index.html"
+  },
+  {
+    "id": "spectrumlab-nieuw",
+    "publicatiedatum": "2026-12-02",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Spectrumlab voor licht uit het waterstofatoom",
+    "omschrijving": "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn er ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Er is ook een niveau voor hbo/wo.",
+    "onderdeel": "Spectrum van waterstof",
+    "url": "natuurkunde/spectrumlab/"
+  },
+  {
     "id": "enzymen-zo-leer-je-dit",
     "publicatiedatum": "2026-12-01",
     "vak": "scheikunde",
