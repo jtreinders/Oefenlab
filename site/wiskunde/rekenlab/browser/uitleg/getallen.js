@@ -145,12 +145,12 @@ export default {
   voorbeeld: 'Schat 287 × 41. Rond het eerste getal af op honderdtallen en het tweede op tientallen.',
   stappen: [
    'Rond 287 af naar 300. Rond 41 af naar 40.',
-   'Vermenigvuldig 300 × 40. Gebruik 3 × 4 = 12 en vermenigvuldig ook met 100 en met 10. Je schatting is 12 000.',
-   'Als je later exact rekent, kun je de grootte vergelijken. 287 × 41 = 11 767. Dat ligt in de buurt van 12 000.'
+   'Vermenigvuldig 300 × 40. Gebruik 3 × 4 = 12 en vermenigvuldig ook met 100 en met 10. Je schatting is 12 000.',
+   'Als je later exact rekent, kun je de grootte vergelijken. 287 × 41 = 11 767. Dat ligt in de buurt van 12 000.'
   ],
   valkuil: 'Een schatting van 1200 mist een factor 10. Denk aan 3 honderdtallen maal 4 tientallen. Dat zijn 12 duizendtallen.',
   oefenen: 'Begin met optellen met afgeronde tientallen. Op hogere niveaus schat je producten met grotere afrondstappen. Vul afgeronde getallen en een schatting in of kies de passende berekening en grootte.',
-  toepassen: 'Schat eerst het totaal bij 287 stapels van 41 kaartjes. Met ongeveer 12 000 kun je straks zien of je exacte antwoord een nul te veel heeft.',
+  toepassen: 'Schat eerst het totaal bij 287 stapels van 41 kaartjes. Met ongeveer 12 000 kun je straks zien of je exacte antwoord een nul te veel heeft.',
   herhalen: 'Maak later een nieuwe schatting en bespreek welke cijfers bepaalden of je naar boven of beneden afrondde.'
  },
  'rk.g.025': {
@@ -158,5 +158,650 @@ export default {
   uitleg: 'De noemer zegt in hoeveel gelijke stukken je de afstand van 0 tot 1 verdeelt. De teller zegt hoeveel van die stukken je vanaf 0 naar rechts gaat.',
   voorbeeld: 'Zet 3/4 op de getallenlijn. Verdeel de afstand van 0 tot 1 in vier gelijke stukken. Tel vanaf 0 drie stukken naar rechts. Daar ligt 3/4.',
   valkuil: 'Tel de stukjes tussen de streepjes. Het streepje bij 0 is je startpunt.'
+ },
+ 'rk.g.001': {
+  titel: 'Aantallen en nul begrijpen',
+  voorkennis: 'Elk ding tel je één keer. Het laatste getal dat je zegt, is het aantal.',
+  uitleg: 'Tel elk fiche precies één keer. Wijs aan of zet een streepje bij wat je al geteld hebt. Het laatste getal is het aantal. Is er niets? Dan is het aantal nul.',
+  voorbeeld: 'In een rij liggen fiches: drie rondjes en twee vierkantjes. Hoeveel rondjes zie je?',
+  stappen: [
+   'Kijk alleen naar de rondjes. De vierkantjes tel je niet mee.',
+   'Wijs elk rondje één keer aan en tel: 1, 2, 3.',
+   'Het laatste getal is 3. Er zijn 3 rondjes. Zijn er geen rondjes? Dan is het antwoord 0.'
+  ],
+  valkuil: 'Tel geen fiche twee keer en sla er geen over. Werk van links naar rechts en houd bij waar je bent.',
+  oefenen: 'Je telt fiches, of je maakt zelf een verzameling met het gevraagde aantal. Op hogere niveaus tel je alleen één soort fiche.',
+  toepassen: 'Bij een tafel horen 4 stoelen. Staan er geen stoelen? Dan zijn er 0 stoelen.',
+  herhalen: 'Tel morgen de pennen in je etui. Leg er eerst één neer voor elke pen die je telt.'
+ },
+ 'rk.g.002': {
+  titel: 'Gehele getallen lezen en schrijven',
+  voorkennis: 'Een getal bestaat uit cijfers. Elk cijfer staat op een plaats: eenheden, tientallen, honderdtallen, duizendtallen.',
+  uitleg: 'Een getalnaam lees je van groot naar klein. Bij getallen onder de honderd zeg je eerst de eenheden en daarna de tientallen: zevenentwintig is 7 en 20. Ontbreekt een plaats? Schrijf daar een 0.',
+  voorbeeld: 'Schrijf in cijfers: tweeduizend vierhonderdvijf.',
+  stappen: [
+   'Tweeduizend: 2 duizendtallen.',
+   'Vierhonderd: 4 honderdtallen. Vijf: 5 eenheden.',
+   'Er zijn geen tientallen. Daar komt een 0. Het getal is 2405.'
+  ],
+  valkuil: 'Schrijf niet 200045 of 20004005. Elke plaats krijgt één cijfer. Een lege plaats wordt 0.',
+  oefenen: 'Je schrijft een getalnaam in cijfers, of je kiest de juiste getalnaam bij een getal. Op hogere niveaus zijn de getallen groter.',
+  toepassen: 'Op een cheque of bij een bankoverschrijving schrijf je een bedrag soms in woorden en in cijfers.',
+  herhalen: 'Schrijf morgen je huisnummer en je geboortejaar in woorden.'
+ },
+ 'rk.g.004': {
+  titel: 'Gehele getallen vergelijken en ordenen',
+  voorkennis: '< betekent "is kleiner dan" en > betekent "is groter dan". De punt wijst naar het kleinste getal.',
+  uitleg: 'Heeft een getal meer cijfers? Dan is het groter. Hebben de getallen evenveel cijfers? Vergelijk dan van links naar rechts. Het eerste cijfer dat verschilt, beslist.',
+  voorbeeld: 'Vergelijk 5104 en 5041.',
+  stappen: [
+   'Beide getallen hebben vier cijfers.',
+   'De duizendtallen zijn gelijk: 5 en 5. Bij de honderdtallen staat 1 tegenover 0.',
+   '1 is groter dan 0. Dus 5104 > 5041.'
+  ],
+  valkuil: 'Kijk niet naar het laatste cijfer. In 5041 staat een 4 achteraan, maar de honderdtallen beslissen eerder.',
+  oefenen: 'Je vult <, > of = in, of je zet getallen van klein naar groot. Op hogere niveaus lijken de getallen veel op elkaar.',
+  toepassen: 'Een fiets kost 1250 euro en een andere 1205 euro. Bij de honderdtallen is het gelijk. Bij de tientallen is 5 groter dan 0, dus de eerste fiets is duurder.',
+  herhalen: 'Zet morgen vijf jaartallen in de goede volgorde.'
+ },
+ 'rk.g.005': {
+  titel: 'Gehele getallen op een getallenlijn',
+  voorkennis: 'Op een getallenlijn liggen de streepjes op gelijke afstand. Naar rechts worden de getallen groter.',
+  uitleg: 'Zoek twee streepjes met een getal erbij. Tel hoeveel stappen ertussen zitten. Deel het verschil door het aantal stappen. Dan weet je hoe groot één stap is. Tel daarna vanaf een bekend getal door.',
+  voorbeeld: 'Bij twee streepjes staan 6000 en 7000. Daartussen zitten 10 stappen. De pijl staat 9 stappen na 6000. Welk getal is dat?',
+  stappen: [
+   'Het verschil is 7000 − 6000 = 1000.',
+   'Eén stap is 1000 : 10 = 100.',
+   '9 stappen na 6000 is 6000 + 900 = 6900.'
+  ],
+  valkuil: 'Een stap is niet altijd 1. Reken eerst uit hoe groot één stap is.',
+  oefenen: 'Je leest af welk getal bij een pijl hoort, of je vult een ontbrekend getal in. Op hogere niveaus is de stap 10, 100 of meer.',
+  toepassen: 'Een thermometer of een liniaal is ook een getallenlijn. Kijk eerst hoe groot één streepje is.',
+  herhalen: 'Teken morgen een getallenlijn van 0 tot 500 met stappen van 50.'
+ },
+ 'rk.g.007': {
+  titel: 'Optel- en aftrekfeiten tot 20',
+  voorkennis: 'Je kent de splitsingen van 10: 1 + 9, 2 + 8, 3 + 7, 4 + 6 en 5 + 5.',
+  uitleg: 'Ga bij sommen over de 10 eerst naar 10. Daarna tel je de rest erbij of haal je de rest eraf. Bij een ontbrekend getal draai je de som om.',
+  voorbeeld: 'Bereken 8 + 7. Bereken ook 15 − 7.',
+  stappen: [
+   'Splits 7 in 2 en 5. 8 + 2 = 10.',
+   '10 + 5 = 15. Dus 8 + 7 = 15.',
+   'Voor 15 − 7 ga je eerst naar 10: 15 − 5 = 10. Daarna 10 − 2 = 8.'
+  ],
+  valkuil: 'Bij 11 − ? = 6 is het antwoord niet 6. Vraag je af: wat haal je van 11 af om op 6 te komen? Dat is 5.',
+  oefenen: 'Je rekent een som uit, of je vult een ontbrekend getal in. Probeer snel te antwoorden zonder op je vingers te tellen.',
+  toepassen: 'Je hebt 8 euro en krijgt er 7 bij. Je hebt nu 15 euro.',
+  herhalen: 'Oefen morgen de sommen met 9: 9 + 3, 9 + 6, 9 + 8. Ga steeds eerst naar 10.'
+ },
+ 'a.missing': {
+  titel: 'Ontbrekende factor',
+  voorkennis: 'Vermenigvuldigen en delen horen bij elkaar. 6 × 21 = 126, dus 126 : 6 = 21.',
+  uitleg: 'Zoek je een getal in een vermenigvuldiging? Deel de uitkomst door het getal dat je wel kent. Controleer daarna met vermenigvuldigen.',
+  voorbeeld: '? × 6 = 126. Welk getal ontbreekt?',
+  stappen: [
+   'Je kent de uitkomst 126 en de factor 6.',
+   'Deel: 126 : 6. Splits 126 in 120 en 6. 120 : 6 = 20 en 6 : 6 = 1. Samen 21.',
+   'Controleer: 21 × 6 = 126. Het ontbrekende getal is 21.'
+  ],
+  valkuil: 'Trek niet 6 af van 126. Het is een keersom, dus je deelt.',
+  oefenen: 'De ontbrekende factor staat links of rechts. Op hogere niveaus is de uitkomst groter dan 100.',
+  toepassen: 'Er zijn 126 stoelen in rijen van 6. Hoeveel rijen? 126 : 6 = 21 rijen.',
+  herhalen: 'Bedenk morgen drie keersommen met een vraagteken. Controleer je antwoord steeds met de keersom.'
+ },
+ 'a.remainder': {
+  titel: 'Delen met rest',
+  voorkennis: 'Bij delen maak je gelijke groepjes. Soms blijft er iets over. Dat heet de rest.',
+  uitleg: 'Zoek hoeveel volle groepjes je kunt maken. Gebruik daarvoor de tafel. De rest is wat er dan nog over is. De rest is altijd kleiner dan de grootte van één groepje.',
+  voorbeeld: 'Verpak 80 kaarten in pakjes van 6. Hoeveel volle pakjes? Hoeveel kaarten blijven over?',
+  stappen: [
+   'Zoek in de tafel van 6 het grootste getal tot en met 80. 13 × 6 = 78. 14 × 6 = 84 is te veel.',
+   'Je maakt 13 volle pakjes.',
+   'Rest: 80 − 78 = 2 kaarten. Controleer: 13 × 6 + 2 = 80.'
+  ],
+  valkuil: 'Een rest van 6 of meer kan niet. Daar kun je nog een pakje van maken. Kijk dan of je één groepje meer kunt vullen.',
+  oefenen: 'Je geeft het aantal volle groepjes en de rest. Soms staat de som in een verhaal. Op hogere niveaus zijn de getallen groter.',
+  toepassen: 'Je hebt 50 snoepjes voor 8 kinderen. Ieder krijgt er 6, want 6 × 8 = 48. Er blijven 2 over.',
+  herhalen: 'Deel morgen 100 door 3, 7 en 9. Schrijf steeds de rest op.'
+ },
+ 'rk.g.017': {
+  titel: 'Een rest in een situatie gebruiken',
+  voorkennis: '65 : 14 = 4 rest 9, want 4 × 14 = 56 en 65 − 56 = 9.',
+  uitleg: 'Na een deling met rest moet je kijken wat de vraag is. Gaat het om de rest? Om het aantal volle groepen? Of moet iedereen mee? Dan heb je één groep extra nodig voor de rest.',
+  voorbeeld: '65 mensen gaan mee. In een busje passen 14 mensen. Hoeveel busjes zijn nodig?',
+  stappen: [
+   '65 : 14 = 4 rest 9. Vier busjes zijn vol, met 56 mensen.',
+   'Er zijn nog 9 mensen over. Die moeten ook mee.',
+   'Je hebt dus 4 + 1 = 5 busjes nodig.'
+  ],
+  valkuil: 'Bij "hoeveel busjes nodig" is 4 te weinig, want 9 mensen blijven achter. Bij "hoeveel volle zakjes" is 4 wel goed. Lees de vraag goed.',
+  oefenen: 'Je krijgt drie soorten vragen: hoeveel blijft er over, hoeveel volle groepen zijn er, en hoeveel groepen heb je minimaal nodig.',
+  toepassen: 'Een klas van 29 leerlingen gaat in auto\'s met 4 plekken voor kinderen. 29 : 4 = 7 rest 1. Je hebt 8 auto\'s nodig.',
+  herhalen: 'Bedenk morgen bij 30 : 4 drie vragen: een met de rest, een met volle groepen en een met groepen nodig.'
+ },
+ 'rk.g.018': {
+  titel: 'Eigenschappen van bewerkingen gebruiken',
+  voorkennis: '3 + 5 = 5 + 3 en 3 × 5 = 5 × 3. Maar 5 − 3 is niet 3 − 5.',
+  uitleg: 'Bij optellen en vermenigvuldigen mag je de getallen verwisselen. Bij aftrekken en delen niet. Je mag een vermenigvuldiging ook splitsen: 7 × 38 = 7 × 40 − 7 × 2. Dat heet de verdeeleigenschap.',
+  voorbeeld: 'Bereken 7 × 38 handig.',
+  stappen: [
+   '38 ligt dicht bij 40. Schrijf 38 als 40 − 2.',
+   '7 × 38 = 7 × 40 − 7 × 2 = 280 − 14.',
+   '280 − 14 = 266.'
+  ],
+  valkuil: 'Vergeet niet ook de 2 met 7 te vermenigvuldigen. 7 × 40 − 2 = 278 is fout.',
+  oefenen: 'Je vult een leeg vak in zodat twee sommen gelijk zijn, en je kiest de rekenregel. Of je beoordeelt of verwisselen mag.',
+  toepassen: '4 pakken van 2,99 euro: 4 × 3 − 4 × 0,01 = 12 − 0,04 = 11,96 euro.',
+  herhalen: 'Reken morgen 6 × 49 en 9 × 21 handig uit met splitsen.'
+ },
+ 'rk.g.019': {
+  titel: 'Bewerkingsvolgorde toepassen',
+  voorkennis: 'Een som met meer bewerkingen reken je in een vaste volgorde uit.',
+  uitleg: 'De volgorde is: 1. haakjes, 2. machten en wortels, 3. keer en delen van links naar rechts, 4. plus en min van links naar rechts.',
+  voorbeeld: 'Bereken 3 + 4 × 5. Bereken ook (3 + 4) × 5.',
+  stappen: [
+   'In 3 + 4 × 5 gaat keer voor plus. Eerst 4 × 5 = 20.',
+   'Dan 3 + 20 = 23.',
+   'In (3 + 4) × 5 gaan de haakjes voor. 3 + 4 = 7 en 7 × 5 = 35.'
+  ],
+  valkuil: 'Reken niet zomaar van links naar rechts. 3 + 4 × 5 is niet 35.',
+  oefenen: 'Je kiest welke bewerking eerst gaat en rekent de uitkomst uit. Of je vergelijkt twee sommen met en zonder haakjes.',
+  toepassen: 'Je koopt 3 broodjes van 2 euro en een drankje van 1 euro: 3 × 2 + 1 = 7 euro.',
+  herhalen: 'Zet morgen haakjes in 2 + 6 × 3 zodat de uitkomst 24 wordt.'
+ },
+ 'rk.g.020': {
+  titel: 'Een bewerking bij een situatie kiezen',
+  voorkennis: 'Er zijn vier bewerkingen: plus, min, keer en delen.',
+  uitleg: 'Lees het verhaal en vraag je af wat er gebeurt. Komt er iets bij? Plus. Gaat er iets af, of zoek je het verschil? Min. Zijn er meer gelijke groepen? Keer. Verdeel je of maak je groepen? Delen.',
+  voorbeeld: 'Er zijn 63 kaartjes. In een doos passen 9 kaartjes. Hoeveel volle dozen kun je maken?',
+  stappen: [
+   'Je maakt groepen van 9 uit 63. Dat is delen.',
+   'De som is 63 : 9.',
+   '63 : 9 = 7 dozen.'
+  ],
+  valkuil: 'Kies niet de bewerking alleen om de getallen. Het woord "samen" kan bij plus horen, maar ook bij keer. Kijk wat er in het verhaal gebeurt.',
+  oefenen: 'Je kiest de bewerking bij een verhaal, of je kiest een verhaal bij een som.',
+  toepassen: 'Je spaart 5 euro per week, 8 weken lang. Dat zijn gelijke groepen: 8 × 5 = 40 euro.',
+  herhalen: 'Bedenk morgen bij 24 : 4 en bij 24 − 4 een eigen verhaal.'
+ },
+ 'a.context': {
+  titel: 'Een rekenprobleem in stappen oplossen',
+  voorkennis: 'Een verhaal kan meer dan één bewerking nodig hebben.',
+  uitleg: 'Lees wat er gevraagd wordt. Zoek welke stappen je nodig hebt. Reken elke stap apart uit en schrijf de tussenuitkomst op. Controleer of je antwoord past bij de vraag.',
+  voorbeeld: 'Er zijn 6 dozen met elk 2 boeken. Er worden 6 boeken uitgedeeld. Hoeveel boeken blijven over?',
+  stappen: [
+   'Stap 1: hoeveel boeken zijn er? 6 × 2 = 12.',
+   'Stap 2: er gaan er 6 af. 12 − 6 = 6.',
+   'Er blijven 6 boeken over.'
+  ],
+  valkuil: 'Gebruik niet alleen de getallen die je ziet. Bij 6 − 2 vergeet je dat er 6 dozen zijn met elk 2 boeken.',
+  oefenen: 'Je rekent eerst een keer- of deelsom uit. Op hogere niveaus komt er een tweede stap bij, zoals iets weghalen of eerst apart leggen.',
+  toepassen: 'Je hebt 20 euro. Je koopt 3 tijdschriften van 4 euro. Je houdt 20 − 12 = 8 euro over.',
+  herhalen: 'Schrijf morgen een verhaal dat twee stappen nodig heeft. Laat iemand anders het oplossen.'
+ },
+ 'rk.g.022': {
+  titel: 'Deelbaarheid en veelvouden',
+  voorkennis: 'Een veelvoud van 4 zit in de tafel van 4: 4, 8, 12, 16, …',
+  uitleg: 'Een getal is deelbaar door een ander getal als de deling geen rest heeft. Snelle kenmerken: door 2 als het getal even is, door 5 als het eindigt op 0 of 5, door 10 als het eindigt op 0, door 3 als de som van de cijfers deelbaar is door 3.',
+  voorbeeld: 'Is 44 deelbaar door 12? Wat is het eerstvolgende veelvoud van 12?',
+  stappen: [
+   '3 × 12 = 36 en 4 × 12 = 48. 44 ligt ertussen.',
+   '44 − 36 = 8. Er is een rest van 8, dus 44 is niet deelbaar door 12.',
+   'Het eerstvolgende veelvoud is 48.'
+  ],
+  valkuil: 'Een even getal is niet altijd deelbaar door 4 of 12. Reken de rest echt uit.',
+  oefenen: 'Je onderzoekt of een getal deelbaar is, met de rest erbij. Of je zoekt het kleinste veelvoud dat even groot is als het getal of groter.',
+  toepassen: 'Bekers worden verkocht per 6. Je hebt 44 bekers nodig. Je koopt er 48, want 44 is geen veelvoud van 6.',
+  herhalen: 'Zoek morgen alle getallen tot 50 die deelbaar zijn door 3 én door 4.'
+ },
+ 'rk.g.023': {
+  titel: 'Gemeenschappelijke delers en veelvouden',
+  voorkennis: 'Delers van 12 zijn 1, 2, 3, 4, 6 en 12.',
+  uitleg: 'De grootste gemeenschappelijke deler (ggd) is het grootste getal waar alle getallen door deelbaar zijn. Het kleinste gemeenschappelijke veelvoud (kgv) is het kleinste getal dat in alle tafels voorkomt.',
+  voorbeeld: 'Bepaal de ggd van 12 en 18. Bepaal ook het kgv van 4 en 6.',
+  stappen: [
+   'Delers van 12: 1, 2, 3, 4, 6, 12. Delers van 18: 1, 2, 3, 6, 9, 18.',
+   'De grootste deler die in beide rijen staat is 6. De ggd is 6.',
+   'Veelvouden van 4: 4, 8, 12, 16 … Veelvouden van 6: 6, 12, 18 … Het eerste getal in beide is 12. Het kgv is 12.'
+  ],
+  valkuil: 'Het kgv is niet altijd de getallen keer elkaar. 4 × 6 = 24 is een veelvoud, maar 12 is kleiner.',
+  oefenen: 'Je bepaalt de ggd of het kgv van twee of drie getallen. Op hogere niveaus zijn de getallen groter.',
+  toepassen: 'De ene bus komt elke 4 minuten, de andere elke 6 minuten. Na 12 minuten komen ze weer tegelijk.',
+  herhalen: 'Zoek morgen de ggd en het kgv van 8 en 12.'
+ },
+ 'rk.g.024': {
+  titel: 'Het geheel kiezen en de breuk bepalen',
+  voorkennis: 'Een breuk zegt welk deel je hebt van een geheel. De noemer is het aantal gelijke stukken van het geheel.',
+  uitleg: 'Bepaal eerst wat het geheel is. Tel hoeveel even grote stukken in dat geheel passen. Dat is de noemer. Tel de gekleurde stukken. Dat is de teller. Kies je een ander geheel? Dan verandert de breuk.',
+  voorbeeld: 'Een strook heeft 5 even grote stukken. Er zijn 2 stukken gekleurd. Welke breuk is gekleurd? En als het geheel een strook van 4 van die stukken is?',
+  stappen: [
+   'Geheel = de strook van 5 stukken. Noemer 5.',
+   'Gekleurd: 2 stukken. De breuk is 2/5.',
+   'Is het geheel een strook van 4 stukken? Dan is hetzelfde gekleurde deel 2/4.'
+  ],
+  valkuil: 'Tel alleen even grote stukken. Zijn de stukken niet even groot? Dan kun je de breuk niet zomaar aflezen.',
+  oefenen: 'Je kiest welk kader het geheel is en leest de breuk af. Op hogere niveaus wissel je van geheel.',
+  toepassen: 'Een pizza in 8 stukken: 3 stukken zijn 3/8. Twee pizza\'s als geheel? Dan zijn 3 stukken 3/16.',
+  herhalen: 'Teken morgen een strook van 6 stukken en kleur 2 stukken. Welke breuk is dat? Welke breuk als het geheel 3 stukken is?'
+ },
+ 'rk.g.026': {
+  titel: 'Gemengde en onechte breuken omzetten',
+  voorkennis: 'Een onechte breuk is groter dan 1, zoals 13/5. Een gemengd getal is gehelen plus een breuk, zoals 2 3/5.',
+  uitleg: 'Van gemengd naar breuk: vermenigvuldig de gehelen met de noemer en tel de teller erbij. Van breuk naar gemengd: deel de teller door de noemer. Het aantal keer is het aantal gehelen. De rest wordt de nieuwe teller.',
+  voorbeeld: 'Schrijf 2 3/5 als één breuk. Schrijf 17/5 als gemengd getal.',
+  stappen: [
+   '2 gehelen = 2 × 5 = 10 vijfden. Plus 3 vijfden = 13/5.',
+   '17 : 5 = 3 rest 2.',
+   '17/5 = 3 2/5.'
+  ],
+  valkuil: 'Schrijf 2 3/5 niet als 23/5 of 5/5. Je rekent 2 × 5 + 3 = 13.',
+  oefenen: 'Je zet een gemengd getal om naar een breuk of andersom. Op hogere niveaus zijn de getallen ook negatief. Het minteken geldt dan voor het hele getal.',
+  toepassen: 'Je hebt 2 1/2 pizza. Elk halfje is één stuk. Dat zijn 5/2, dus 5 halve pizza\'s.',
+  herhalen: 'Zet morgen 1 3/4, 3 1/3 en 11/4 om.'
+ },
+ 'b.equivalent': {
+  titel: 'Gelijkwaardige breuken',
+  voorkennis: '1/2 en 2/4 zijn even groot. Het zijn gelijkwaardige breuken.',
+  uitleg: 'Een breuk blijft even groot als je teller en noemer met hetzelfde getal vermenigvuldigt of door hetzelfde getal deelt. Zoek het getal waarmee de noemer verandert. Doe hetzelfde met de teller.',
+  voorbeeld: '1/4 = ?/12. Welke teller ontbreekt?',
+  stappen: [
+   'Van noemer 4 naar 12 is × 3.',
+   'Doe de teller ook × 3: 1 × 3 = 3.',
+   '1/4 = 3/12.'
+  ],
+  valkuil: 'Tel niet op. 1/4 is niet 9/12, omdat 4 + 8 = 12. Gebruik dezelfde keer- of deelstap.',
+  oefenen: 'Je vult de ontbrekende teller of noemer in. Op hogere niveaus vereenvoudig je eerst, zoals 6/48 = 1/8 = 5/40.',
+  toepassen: 'Een halve liter is 5/10 liter. Twee kwartjes zijn een halve euro.',
+  herhalen: 'Schrijf morgen bij 2/3 drie gelijkwaardige breuken.'
+ },
+ 'b.simplify': {
+  titel: 'Breuken vereenvoudigen',
+  voorkennis: 'Vereenvoudigen is teller en noemer door hetzelfde getal delen.',
+  uitleg: 'Zoek het grootste getal waar teller en noemer allebei door deelbaar zijn. Deel allebei door dat getal. Lukt dat in één keer niet? Deel dan een paar keer na elkaar.',
+  voorbeeld: 'Vereenvoudig 36/32 zo ver mogelijk.',
+  stappen: [
+   '36 en 32 zijn allebei deelbaar door 4.',
+   '36 : 4 = 9 en 32 : 4 = 8.',
+   '9 en 8 hebben geen gemeenschappelijke deler meer. 36/32 = 9/8.'
+  ],
+  valkuil: 'Stop niet te vroeg. 36/32 → 18/16 is goed, maar nog niet zo ver mogelijk. Deel nog eens door 2.',
+  oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1.',
+  toepassen: '12 van de 16 leerlingen komen op de fiets. 12/16 = 3/4 van de klas.',
+  herhalen: 'Vereenvoudig morgen 15/25, 24/36 en 18/12.'
+ },
+ 'b.compare': {
+  titel: 'Breuken vergelijken',
+  voorkennis: 'Bij dezelfde noemer is de breuk met de grootste teller het grootst.',
+  uitleg: 'Zijn de noemers gelijk? Vergelijk de tellers. Zijn de tellers gelijk? Dan is de breuk met de kleinste noemer het grootst, want de stukken zijn groter. Anders maak je de noemers gelijk, of vergelijk je met 1/2 of 1.',
+  voorbeeld: 'Vul <, = of > in: 3/4 … 5/8.',
+  stappen: [
+   'De noemers zijn verschillend. Maak van 3/4 achtsten: 3/4 = 6/8.',
+   'Vergelijk 6/8 met 5/8.',
+   '6 is groter dan 5. Dus 3/4 > 5/8.'
+  ],
+  valkuil: 'Een grotere noemer betekent niet een grotere breuk. 9/10 is kleiner dan 9/8, want tienden zijn kleiner dan achtsten.',
+  oefenen: 'Je vergelijkt breuken met dezelfde noemer, dezelfde teller of allebei verschillend. Soms vergelijk je met 1.',
+  toepassen: 'Wat is meer pizza: 2/3 of 3/4? 8/12 tegen 9/12. Dus 3/4 is meer.',
+  herhalen: 'Vergelijk morgen 2/5 en 3/8. Doe het met gelijke noemers.'
+ },
+ 'b.order': {
+  titel: 'Breuken ordenen',
+  voorkennis: 'Met gelijke noemers zie je meteen welke breuk het grootst is.',
+  uitleg: 'Maak alle breuken gelijknamig, of vergelijk ze twee aan twee. Hebben ze dezelfde teller? Dan hoort de grootste noemer bij de kleinste breuk.',
+  voorbeeld: 'Zet 7/6, 7/8 en 7/5 van klein naar groot.',
+  stappen: [
+   'De tellers zijn gelijk: 7.',
+   'Achtsten zijn het kleinst, dan zesden, dan vijfden.',
+   'Van klein naar groot: 7/8 ; 7/6 ; 7/5.'
+  ],
+  valkuil: 'Lees goed of je van klein naar groot of van groot naar klein moet ordenen.',
+  oefenen: 'Je ordent drie breuken van klein naar groot of van groot naar klein. Scheid de breuken met een puntkomma.',
+  toepassen: 'Drie flessen zijn 1/2, 2/3 en 3/4 vol. Gelijknamig: 6/12, 8/12 en 9/12. De laatste fles is het volst.',
+  herhalen: 'Orden morgen 1/3, 2/5 en 3/10.'
+ },
+ 'b.add': {
+  titel: 'Breuken optellen',
+  voorkennis: 'Breuken met dezelfde noemer heten gelijknamig.',
+  uitleg: 'Je kunt alleen gelijke stukken optellen. Zijn de noemers gelijk? Tel de tellers op en houd de noemer. Zijn ze niet gelijk? Maak ze eerst gelijknamig. Vereenvoudig daarna als dat kan.',
+  voorbeeld: 'Bereken 1/4 + 1/6.',
+  stappen: [
+   'Een noemer die bij 4 en 6 past, is 12.',
+   '1/4 = 3/12 en 1/6 = 2/12.',
+   '3/12 + 2/12 = 5/12.'
+  ],
+  valkuil: 'Tel de noemers niet op. 1/4 + 1/6 is niet 2/10. Dan krijg je een kleinere breuk dan 1/4, en dat kan niet.',
+  oefenen: 'Je telt breuken op met gelijke en ongelijke noemers. Op hogere niveaus is de uitkomst groter dan 1.',
+  toepassen: 'Je drinkt 1/4 liter en daarna 1/2 liter. Samen 1/4 + 2/4 = 3/4 liter.',
+  herhalen: 'Bereken morgen 1/3 + 1/4 en 2/5 + 1/2.'
+ },
+ 'b.subtract': {
+  titel: 'Breuken aftrekken',
+  voorkennis: 'Gelijknamige breuken hebben dezelfde noemer.',
+  uitleg: 'Maak de breuken gelijknamig. Trek de tellers van elkaar af en houd de noemer. Vereenvoudig daarna als dat kan.',
+  voorbeeld: 'Bereken 3/4 − 1/6.',
+  stappen: [
+   'Een noemer die bij 4 en 6 past, is 12.',
+   '3/4 = 9/12 en 1/6 = 2/12.',
+   '9/12 − 2/12 = 7/12.'
+  ],
+  valkuil: 'Trek de noemers niet van elkaar af. Alleen de tellers. De noemer zegt hoe groot de stukken zijn.',
+  oefenen: 'Je trekt breuken af met gelijke en ongelijke noemers. Op hogere niveaus is de eerste breuk groter dan 1.',
+  toepassen: 'Er is 3/4 taart. Jij eet 1/8 taart. Er blijft 6/8 − 1/8 = 5/8 taart over.',
+  herhalen: 'Bereken morgen 5/6 − 1/3 en 1 − 3/8.'
+ },
+ 'rk.g.033': {
+  titel: 'Een breuk herhaald nemen',
+  voorkennis: '3 × 2/5 is 2/5 + 2/5 + 2/5.',
+  uitleg: 'Vermenigvuldig je een breuk met een heel getal? Vermenigvuldig dan alleen de teller. De noemer blijft gelijk. Vereenvoudig daarna, of schrijf als gemengd getal. Bij een gemengd getal maak je eerst één breuk.',
+  voorbeeld: 'Je neemt 4 keer 2 3/5 liter. Hoeveel liter is dat?',
+  stappen: [
+   'Schrijf 2 3/5 als één breuk: 2 × 5 + 3 = 13, dus 13/5.',
+   '13/5 × 4 = 52/5.',
+   '52/5 = 10 2/5 liter.'
+  ],
+  valkuil: 'Vermenigvuldig de noemer niet ook. 2/5 × 3 is niet 6/15. Dat is gewoon 2/5.',
+  oefenen: 'Je rekent een product uit of een verhaal met herhalen. Op hogere niveaus staat er een gemengd getal in.',
+  toepassen: 'Je gebruikt 3/4 kopje melk per pannenkoek. Voor 6 pannenkoeken is dat 18/4 = 4 1/2 kopje.',
+  herhalen: 'Bereken morgen 5 × 3/8 en 3 × 1 1/2.'
+ },
+ 'rk.g.034': {
+  titel: 'Breuken vermenigvuldigen',
+  voorkennis: '2/3 × 3/4 betekent: 2/3 deel van 3/4.',
+  uitleg: 'Vermenigvuldig teller met teller en noemer met noemer. Vereenvoudig daarna. Staat er een gemengd getal? Maak er eerst één breuk van.',
+  voorbeeld: 'Bereken 2/3 × 3/4. Bereken ook 1 1/2 × 2/3.',
+  stappen: [
+   'Tellers: 2 × 3 = 6. Noemers: 3 × 4 = 12. Je krijgt 6/12 = 1/2.',
+   '1 1/2 = 3/2.',
+   '3/2 × 2/3 = 6/6 = 1.'
+  ],
+  valkuil: 'Bij een gemengd getal mag je niet alleen de breukdelen vermenigvuldigen. 1 1/2 × 2/3 is niet 1 + 1/2 × 2/3. Maak eerst een onechte breuk.',
+  oefenen: 'Je rekent een product uit, soms met teller en noemer apart. Op hogere niveaus zijn het gemengde getallen.',
+  toepassen: 'Een recept vraagt 3/4 kilo bloem. Je maakt 2/3 deel van het recept. Dat is 2/3 × 3/4 = 1/2 kilo.',
+  herhalen: 'Bereken morgen 3/5 × 5/6 en 2 1/2 × 2/5.'
+ },
+ 'rk.g.035': {
+  titel: 'Breuken delen',
+  voorkennis: 'Het omgekeerde van 1/8 is 8/1 = 8.',
+  uitleg: 'Delen door een breuk is hetzelfde als vermenigvuldigen met het omgekeerde van die breuk. Draai dus de deler om. Bij gemengde getallen maak je eerst gewone breuken.',
+  voorbeeld: 'Bereken 3/4 : 1/8.',
+  stappen: [
+   'Het omgekeerde van 1/8 is 8.',
+   '3/4 : 1/8 = 3/4 × 8.',
+   '3/4 × 8 = 24/4 = 6. Controle: 6 × 1/8 = 6/8 = 3/4.'
+  ],
+  valkuil: 'Draai niet de eerste breuk om, maar de tweede. En vergeet niet van delen keer te maken.',
+  oefenen: 'Je rekent een deling uit. Soms vul je eerst de omkeerfactor in. Op hogere niveaus staan er gemengde getallen.',
+  toepassen: 'Hoeveel glazen van 1/4 liter vul je met 3 liter? 3 : 1/4 = 3 × 4 = 12 glazen.',
+  herhalen: 'Bereken morgen 2 : 1/3 en 5/6 : 1/2.'
+ },
+ 'rk.g.036': {
+  titel: 'Decimale plaatswaarde',
+  voorkennis: 'Rechts van de komma staan tienden, honderdsten en duizendsten.',
+  uitleg: 'De plaats van een cijfer bepaalt de waarde. Het eerste cijfer na de komma zijn tienden, het tweede honderdsten, het derde duizendsten. Nullen achteraan veranderen de waarde niet: 7,5 = 7,50.',
+  voorbeeld: 'Welke waarde heeft de 4 in 57,004?',
+  stappen: [
+   'Na de komma staan 0, 0 en 4.',
+   'De 4 staat op de derde plaats na de komma: de duizendsten.',
+   'De waarde is 4 duizendsten = 0,004.'
+  ],
+  valkuil: 'Lees 57,004 niet als "57 komma 4". De nullen zijn belangrijk. Zonder nullen staat de 4 op een andere plaats.',
+  oefenen: 'Je geeft de waarde van een cijfer, je maakt een getal uit delen, of je kiest een getal dat even groot is.',
+  toepassen: 'Een sprong van 4,05 meter is 4 meter en 5 centimeter. De 5 staat bij de honderdsten van een meter.',
+  herhalen: 'Schrijf morgen 3 eenheden, 0 tienden en 7 honderdsten als kommagetal.'
+ },
+ 'rk.g.037': {
+  titel: 'Kommagetallen vergelijken en plaatsen',
+  voorkennis: '0,5 = 0,50 = 0,500. Je mag nullen achteraan toevoegen.',
+  uitleg: 'Vergelijk eerst de gehelen. Zijn die gelijk? Maak dan evenveel cijfers achter de komma en vergelijk van links naar rechts. Op een getallenlijn bereken je eerst hoe groot één stap is.',
+  voorbeeld: 'Vul <, = of > in: 18,007 … 18,07.',
+  stappen: [
+   'De gehelen zijn gelijk: 18.',
+   'Maak evenveel decimalen: 18,007 en 18,070.',
+   '7 duizendsten is minder dan 70 duizendsten. Dus 18,007 < 18,07.'
+  ],
+  valkuil: 'Meer cijfers achter de komma betekent niet een groter getal. 18,007 is kleiner dan 18,07.',
+  oefenen: 'Je vergelijkt getallen, kiest het grootste, leest een getallenlijn af, bepaalt de stap of plaatst een getal. Op hogere niveaus is de stap 0,025 of kleiner.',
+  toepassen: 'Bij een sportwedstrijd wint 9,58 seconden van 9,6 seconden, want 9,58 < 9,60.',
+  herhalen: 'Zet morgen 0,4 ; 0,35 ; 0,405 van klein naar groot.'
+ },
+ 'rk.g.038': {
+  titel: 'Kommagetallen afronden',
+  voorkennis: 'Bij afronden kijk je naar het cijfer direct rechts van de afrondplek.',
+  uitleg: 'Zoek de plaats waarop je afrondt. Kijk naar het cijfer rechts ervan. Is dat 0 tot en met 4? Dan blijft het cijfer gelijk. Is het 5 tot en met 9? Dan gaat het cijfer 1 omhoog. Laat de cijfers daarna weg.',
+  voorbeeld: 'Rond 48,9823 af op één decimaal.',
+  stappen: [
+   'Eén decimaal: de tienden. Daar staat een 9.',
+   'Rechts ervan staat een 8. Dat is 5 of meer, dus de 9 gaat omhoog.',
+   '9 + 1 = 10 tienden = 1 heel. 48,9 wordt 49,0.'
+  ],
+  valkuil: 'Rond niet in stapjes af van achteren naar voren. Kijk alleen naar het cijfer direct rechts van de afrondplek.',
+  oefenen: 'Je rondt af, je beoordeelt of iemand goed afrondde, of je zoekt het kleinste of grootste getal dat nog op een bepaalde uitkomst uitkomt. Bijvoorbeeld: het kleinste getal met twee decimalen dat 7,3 wordt is 7,25.',
+  toepassen: 'Een tijd van 12,46 seconden rond je af op 12,5 seconden.',
+  herhalen: 'Rond morgen 3,449 af op één en op twee decimalen. Waarom verschillen de uitkomsten?'
+ },
+ 'rk.g.039': {
+  titel: 'Kommagetallen optellen en aftrekken',
+  voorkennis: 'Bij kommagetallen zet je de komma\'s onder elkaar.',
+  uitleg: 'Zet komma onder komma. Vul lege plaatsen aan met nullen. Reken dan zoals met gehele getallen en zet de komma op dezelfde plek in het antwoord.',
+  voorbeeld: 'Bereken 4,09 + 7,898.',
+  stappen: [
+   'Zet onder elkaar: 4,090 en 7,898. De komma\'s staan onder elkaar.',
+   'Tel op van rechts naar links: 0 + 8 = 8, 9 + 9 = 18, 0 + 8 + 1 = 9, 4 + 7 = 11.',
+   'Het antwoord is 11,988.'
+  ],
+  valkuil: 'Zet de getallen niet rechts tegen elkaar. Dan staan tienden onder honderdsten.',
+  oefenen: 'Je telt op, trekt af, zoekt een ontbrekend getal of rekent handig, zoals 6,999 + 4,348 = 7 + 4,348 − 0,001. Soms staat de som in een verhaal.',
+  toepassen: 'Je koopt iets van 3,95 euro en iets van 2,50 euro. Samen 6,45 euro.',
+  herhalen: 'Bereken morgen 10 − 3,45. Schrijf 10 eerst als 10,00.'
+ },
+ 'rk.g.040': {
+  titel: 'Kommagetallen vermenigvuldigen',
+  voorkennis: '0,4 is 4 tienden. 8 × 4 tienden = 32 tienden = 3,2.',
+  uitleg: 'Reken eerst zonder komma\'s. Tel daarna hoeveel cijfers er samen achter de komma staan in de getallen van de som. Zoveel cijfers zet je ook achter de komma in het antwoord. Schat altijd even of het antwoord past.',
+  voorbeeld: 'Bereken 2,5 × 0,3.',
+  stappen: [
+   'Zonder komma\'s: 25 × 3 = 75.',
+   'Achter de komma staan samen 2 cijfers: één in 2,5 en één in 0,3.',
+   'Het antwoord is 0,75. Schatting: 0,3 is ongeveer een derde, en een derde van 2,5 is iets minder dan 1. Dat klopt.'
+  ],
+  valkuil: 'Keer een getal kleiner dan 1 maakt het kleiner. 8 × 0,4 is minder dan 8. Het antwoord is 3,2, niet 32.',
+  oefenen: 'Je rekent een product uit, zoekt een ontbrekende factor, schat, of rekent in een verhaal. Geef de exacte uitkomst.',
+  toepassen: 'Je koopt 1,5 kilo kaas van 12 euro per kilo. Dat is 18 euro.',
+  herhalen: 'Bereken morgen 0,6 × 0,6 en 1,2 × 0,5. Schat eerst.'
+ },
+ 'rk.g.041': {
+  titel: 'Kommagetallen delen',
+  voorkennis: 'Als je beide getallen van een deling met hetzelfde getal vermenigvuldigt, blijft de uitkomst gelijk.',
+  uitleg: 'Maak de deler een heel getal. Schuif daarvoor de komma bij beide getallen evenveel plaatsen naar rechts. Deel daarna. Moet je afronden? Reken eerst één cijfer verder en rond dan pas af.',
+  voorbeeld: 'Bereken 0,594 : 0,54.',
+  stappen: [
+   'Vermenigvuldig beide getallen met 100: 59,4 : 54.',
+   '54 past 1 keer in 59,4. Er blijft 5,4 over.',
+   '5,4 : 54 = 0,1. Samen 1,1. Controle: 1,1 × 0,54 = 0,594.'
+  ],
+  valkuil: 'Schuif de komma niet bij maar één van de getallen. Dan verandert de uitkomst.',
+  oefenen: 'Je deelt exact, of je rondt af op een gevraagd aantal decimalen. Soms staat de deling in een verhaal.',
+  toepassen: '26,4 liter sap verdeel je in porties van 8 liter: 26,4 : 8 = 3,3 porties.',
+  herhalen: 'Bereken morgen 7,5 : 0,5 en 1,2 : 0,04.'
+ },
+ 'rk.g.042': {
+  titel: 'Vermenigvuldigen en delen door 10, 100 en 1000',
+  voorkennis: 'Bij × 10 wordt elk cijfer tien keer zoveel waard. Het schuift één plaats naar links.',
+  uitleg: 'Bij × 10, × 100 of × 1000 schuiven de cijfers 1, 2 of 3 plaatsen naar links. De komma lijkt naar rechts te gaan. Bij delen schuiven de cijfers naar rechts. Vul zo nodig nullen aan.',
+  voorbeeld: 'Bereken 72,5 : 1000.',
+  stappen: [
+   ': 1000 is drie plaatsen.',
+   'Schuif de komma drie plaatsen naar links. Vul aan met een nul: 0,0725.',
+   'Controle: 0,0725 × 1000 = 72,5.'
+  ],
+  valkuil: 'Bij delen door 1000 zet je geen nullen achter het getal. 72,5 : 1000 is niet 72 500. Dat wordt kleiner, niet groter.',
+  oefenen: 'Je vermenigvuldigt, deelt, zoekt de ontbrekende factor, of je zegt naar welke plaats een cijfer schuift.',
+  toepassen: '1 liter = 1000 ml. 0,75 liter is dus 750 ml.',
+  herhalen: 'Reken morgen 3,6 om naar honderdvoud en naar een duizendste deel.'
+ },
+ 'rk.g.043': {
+  titel: 'Breuk en kommagetal verbinden',
+  voorkennis: '0,3 is 3 tienden: 3/10. 0,12 is 12 honderdsten: 12/100.',
+  uitleg: 'Van breuk naar kommagetal: maak een noemer van 10, 100 of 1000, of deel de teller door de noemer. Van kommagetal naar breuk: schrijf het als tienden of honderdsten en vereenvoudig.',
+  voorbeeld: 'Zet 3/25 om naar een kommagetal. Schrijf 0,12 als eenvoudige breuk.',
+  stappen: [
+   'Maak van de noemer 25 de noemer 100: × 4. 3/25 = 12/100.',
+   '12/100 = 0,12.',
+   'Andersom: 0,12 = 12/100. Deel door 4: 3/25.'
+  ],
+  valkuil: '3/25 is niet 3,25 of 0,325. Een breuk is een deling: 3 : 25.',
+  oefenen: 'Je zet om in beide richtingen, vult een ontbrekende teller in, of je benadert een breuk zoals 1/6 ≈ 0,17.',
+  toepassen: 'Een kwart van de prijs is 1/4 = 0,25 = 25%.',
+  herhalen: 'Zet morgen 1/8, 3/5 en 7/20 om naar kommagetallen.'
+ },
+ 'rk.g.044': {
+  titel: 'Negatieve getallen vergelijken',
+  voorkennis: 'Getallen onder nul hebben een minteken: −5 is 5 onder nul.',
+  uitleg: 'Op een getallenlijn liggen negatieve getallen links van 0. Hoe verder naar links, hoe kleiner. −6 is dus kleiner dan −5. De afstand tot nul is het getal zonder minteken.',
+  voorbeeld: 'Zet −6, 6, 4 en −5 van klein naar groot.',
+  stappen: [
+   'De negatieve getallen zijn het kleinst. −6 ligt verder links dan −5.',
+   'Dan de positieve getallen: 4 en 6.',
+   'Van klein naar groot: −6, −5, 4, 6.'
+  ],
+  valkuil: '−6 is niet groter dan −5, ook al is 6 groter dan 5. Onder nul draait het om.',
+  oefenen: 'Je leest een getal af op een getallenlijn, je ordent getallen, of je geeft de afstand tot nul.',
+  toepassen: 'Bij −6 °C is het kouder dan bij −5 °C.',
+  herhalen: 'Zet morgen vijf temperaturen van een winterweek in volgorde.'
+ },
+ 'rk.g.045': {
+  titel: 'Optellen en aftrekken met negatieve getallen',
+  voorkennis: 'Optellen is naar rechts op de getallenlijn. Aftrekken is naar links.',
+  uitleg: 'Plus een negatief getal is hetzelfde als min: −6 + (−2) = −6 − 2. Min een negatief getal is hetzelfde als plus: −6 − (−2) = −6 + 2. Gebruik daarna de getallenlijn.',
+  voorbeeld: 'Bereken −6 − (−2).',
+  stappen: [
+   'Min een negatief getal wordt plus: −6 + 2.',
+   'Begin bij −6 en ga 2 stappen naar rechts.',
+   'Je komt uit bij −4.'
+  ],
+  valkuil: '−6 − (−2) is niet −8. Twee mintekens achter elkaar worden plus.',
+  oefenen: 'Je telt op en trekt af met negatieve getallen. Op hogere niveaus zijn beide getallen negatief.',
+  toepassen: 'Het is −3 °C en het wordt 5 graden warmer: −3 + 5 = 2 °C.',
+  herhalen: 'Bereken morgen 4 − 9, −4 − 9 en −4 − (−9).'
+ },
+ 'rk.g.046': {
+  titel: 'Vermenigvuldigen en delen met negatieve getallen',
+  voorkennis: '3 × 4 = 12. Bij negatieve getallen reken je hetzelfde, maar je let op het teken.',
+  uitleg: 'Reken eerst zonder mintekens. Bepaal dan het teken. Zijn de tekens gelijk? Dan is de uitkomst positief. Zijn ze verschillend? Dan is de uitkomst negatief. Keer 0 of 0 delen geeft 0.',
+  voorbeeld: 'Bereken −8 × 4 en −32 ÷ (−4).',
+  stappen: [
+   '8 × 4 = 32. Eén minteken: verschillende tekens. −8 × 4 = −32.',
+   '32 ÷ 4 = 8.',
+   'Twee mintekens: gelijke tekens. −32 ÷ (−4) = 8.'
+  ],
+  valkuil: 'Het teken van het grootste getal beslist niet. Kijk alleen of de tekens gelijk of verschillend zijn.',
+  oefenen: 'Je vermenigvuldigt en deelt met negatieve getallen. Op hogere niveaus reken je twee sommen, ook met 0.',
+  toepassen: 'Je rekening gaat 4 keer 8 euro omlaag: 4 × −8 = −32 euro.',
+  herhalen: 'Bereken morgen −5 × −5, 5 × −5 en −25 ÷ 5.'
+ },
+ 'rk.g.047': {
+  titel: 'Machten met gehele exponenten',
+  voorkennis: '5² betekent 5 × 5. De 2 heet de exponent. In het lab staat 5^(2) voor 5².',
+  uitleg: 'De exponent zegt hoe vaak je het grondtal met zichzelf vermenigvuldigt. 2⁵ = 2 × 2 × 2 × 2 × 2. Een exponent 0 geeft 1. Een negatieve exponent geeft een breuk: 2⁻³ = 1/2³ = 1/8.',
+  voorbeeld: 'Bereken 3⁴. Welke exponent hoort bij 6^? = 36?',
+  stappen: [
+   '3⁴ = 3 × 3 × 3 × 3.',
+   '3 × 3 = 9, 9 × 3 = 27, 27 × 3 = 81.',
+   '6 × 6 = 36. Dus de exponent is 2.'
+  ],
+  valkuil: '3⁴ is niet 3 × 4 = 12. Het is 3 vier keer met zichzelf vermenigvuldigd.',
+  oefenen: 'Je berekent een macht of zoekt de ontbrekende exponent. Een breuk mag als antwoord.',
+  toepassen: 'Een kubus met ribben van 4 cm heeft een inhoud van 4³ = 64 cm³.',
+  herhalen: 'Schrijf morgen de machten van 2 op tot 2¹⁰.'
+ },
+ 'rk.g.048': {
+  titel: 'Wortels berekenen en schatten',
+  voorkennis: 'Een kwadraat is een getal keer zichzelf: 5² = 25. De wortel draait dat om: √25 = 5.',
+  uitleg: 'Zoek welk getal keer zichzelf het getal onder het wortelteken geeft. Is het geen kwadraat? Zoek dan de kwadraten er net onder en net boven. De wortel ligt daartussen.',
+  voorbeeld: 'Tussen welke twee hele getallen ligt √29?',
+  stappen: [
+   '5² = 25 en 6² = 36.',
+   '29 ligt tussen 25 en 36.',
+   'Dus √29 ligt tussen 5 en 6.'
+  ],
+  valkuil: '√29 is niet 29 : 2. Een wortel is geen helft.',
+  oefenen: 'Je berekent de wortel van een kwadraat, zoals √289 = 17, of je geeft twee hele getallen waar de wortel tussen ligt.',
+  toepassen: 'Een vierkant tegelvloer is 49 m². Elke zijde is √49 = 7 m.',
+  herhalen: 'Leer morgen de kwadraten van 11 tot en met 20 uit je hoofd.'
+ },
+ 'rk.g.049': {
+  titel: 'Grote en kleine getallen noteren',
+  voorkennis: '1 miljoen = 1 000 000 (zes nullen). 1 miljard = 1 000 000 000 (negen nullen). In het lab staat 10^(5) voor 10⁵.',
+  uitleg: 'Bij × 10⁵ schuif je de komma 5 plaatsen naar rechts. Bij × 10⁻⁵ schuif je de komma 5 plaatsen naar links. Vul de lege plaatsen met nullen.',
+  voorbeeld: 'Schrijf 1,89 miljoen en 1,89 × 10⁻⁵ als gewoon getal.',
+  stappen: [
+   '1,89 miljoen = 1,89 × 1 000 000. Schuif de komma 6 plaatsen naar rechts: 1 890 000.',
+   'Bij 10⁻⁵ schuif je de komma 5 plaatsen naar links.',
+   '1,89 × 10⁻⁵ = 0,0000189.'
+  ],
+  valkuil: 'Tel niet alleen nullen achter 189. Bij 1,89 miljoen staan er al twee cijfers achter de komma. Daarom komen er nog maar 4 nullen bij.',
+  oefenen: 'Je schrijft miljoenen en miljarden als gewoon getal, of getallen met een macht van tien.',
+  toepassen: 'Nederland heeft ongeveer 18 miljoen inwoners: 18 000 000.',
+  herhalen: 'Schrijf morgen 2,5 miljard en 4 × 10⁻³ als gewoon getal.'
+ },
+ 'rk.g.051': {
+  titel: 'Rekenwijze en hulpmiddel kiezen',
+  voorkennis: 'Je kunt uit je hoofd rekenen, op papier, met een rekenmachine of door te schatten.',
+  uitleg: 'Kies de aanpak die past bij de getallen en de vraag. Zijn de getallen handig? Reken dan uit je hoofd. Moet iemand je stappen nakijken? Gebruik papier. Heb je alleen ongeveer een antwoord nodig? Schat.',
+  voorbeeld: 'Bereken 202 × 25. Welke aanpak past?',
+  stappen: [
+   '202 ligt dicht bij 200. Dat is handig uit je hoofd.',
+   '200 × 25 = 5000 en 2 × 25 = 50.',
+   'Samen 5050. Uit het hoofd met splitsen is hier snel en exact.'
+  ],
+  valkuil: 'De rekenmachine is niet altijd het beste. Bij handige getallen ben je uit je hoofd vaak sneller. Als je stappen nodig hebt op papier, helpt de rekenmachine ook niet.',
+  oefenen: 'Je kiest een passende aanpak bij een situatie, soms met de exacte uitkomst erbij.',
+  toepassen: 'Bij de kassa wil je weten of 20 euro genoeg is. Een schatting is dan genoeg.',
+  herhalen: 'Bedenk morgen bij 99 × 6, 347 × 28 en 1000 − 1 welke aanpak het snelst is.'
+ },
+ 'rk.g.052': {
+  titel: 'Rekenmachine-invoer en uitkomst controleren',
+  voorkennis: 'Een rekenmachine volgt de bewerkingsvolgorde: eerst keer en delen, dan plus en min.',
+  uitleg: 'Staat er een breukstreep met een som erboven of eronder? Zet die som dan tussen haakjes. Controleer de uitkomst altijd met een schatting.',
+  voorbeeld: 'Bereken (29 + 7) gedeeld door 3 met de rekenmachine. De rekenmachine geeft 13. Klopt dat?',
+  stappen: [
+   'De invoer moet zijn: ( 29 + 7 ) ÷ 3.',
+   '29 + 7 = 36 en 36 : 3 = 12.',
+   '13 klopt dus niet. Misschien is er een toets verkeerd ingedrukt. Zonder haakjes rekent de machine 29 + 7 : 3, en dat is ongeveer 31,3.'
+  ],
+  valkuil: 'Vergeet de haakjes niet bij een breukstreep. Anders deelt de rekenmachine alleen het laatste getal.',
+  oefenen: 'Je kiest de juiste invoer bij een breuk, of je controleert een uitkomst van de rekenmachine en geeft de goede uitkomst.',
+  toepassen: 'Het gemiddelde van 7, 8 en 9 tik je in als (7 + 8 + 9) ÷ 3 = 8.',
+  herhalen: 'Bedenk morgen een som waarbij je zonder haakjes een ander antwoord krijgt. Probeer het met je rekenmachine.'
+ },
+ 'rk.g.053': {
+  titel: 'Afronden in een situatie',
+  voorkennis: 'Afronden op centen is twee decimalen. Op decimeters is één decimaal bij meters.',
+  uitleg: 'De situatie bepaalt hoe je afrondt. Bij geld rond je af op centen. Bij een meting noteer je zo nauwkeurig als gevraagd. Bij een veilige grens rond je altijd naar de veilige kant af, ook als je normaal naar boven zou afronden.',
+  voorbeeld: 'Op een plank mag maximaal 20,8 kg. Op het bord mag alleen een heel aantal kg. Wat zet je op het bord?',
+  stappen: [
+   'Gewoon afronden zou 21 kg geven.',
+   'Maar 21 kg is meer dan de grens van 20,8 kg. Dat is niet veilig.',
+   'Rond naar beneden af: 20 kg.'
+  ],
+  valkuil: 'Rond bij een grens niet zomaar af volgens de regel. Kijk welke kant veilig is.',
+  oefenen: 'Je rondt af bij geld, bij metingen of bij een veiligheidsgrens.',
+  toepassen: 'Een prijsberekening van 20,883 euro komt op de bon als 20,88 euro.',
+  herhalen: 'Bedenk morgen een situatie waarin je altijd naar boven moet afronden, zoals het aantal tafels voor een feest.'
+ },
+ 'rk.g.054': {
+  titel: 'Eerlijk verdelen met een breuk als uitkomst',
+  voorkennis: 'Een breukstreep kun je lezen als delen: 3/8 = 3 : 8.',
+  uitleg: 'Verdeel je hele dingen eerlijk over een groep? Dan krijgt iedereen aantal dingen / aantal personen. Is het aantal dingen groter dan het aantal personen? Dan krijgt ieder meer dan één heel.',
+  voorbeeld: 'Verdeel 3 repen eerlijk over 8 leerlingen. Hoeveel reep krijgt ieder?',
+  stappen: [
+   'Je deelt 3 repen door 8 leerlingen: 3 : 8.',
+   'Als breuk is dat 3/8.',
+   'Controle: 8 leerlingen × 3/8 = 24/8 = 3 repen.'
+  ],
+  valkuil: 'Draai de breuk niet om. 8/3 zou betekenen dat ieder meer dan twee repen krijgt, en dat kan niet met 3 repen voor 8 leerlingen.',
+  oefenen: 'Je verdeelt repen eerlijk en schrijft de breuk op. Op hogere niveaus verandert het aantal repen en verdeel je opnieuw.',
+  toepassen: '10 pizza\'s voor 7 kinderen: ieder krijgt 10/7 = 1 3/7 pizza.',
+  herhalen: 'Verdeel morgen 5 koeken eerlijk over 4 mensen. Schrijf het antwoord als breuk en als gemengd getal.'
  }
 };

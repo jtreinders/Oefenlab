@@ -2511,5 +2511,24 @@
       "scheikunde/bindingen/app.js",
       "toetslab/banken/bindingen.vragen.js"
     ]
+  },
+  {
+    "id": "rekenlab-uitleg-getallen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle getallen, breuken en kommagetallen",
+    "omschrijving": "In Rekenen heeft nu elke vaardigheid over getallen een eigen uitleg met een uitgewerkt voorbeeld en een veelgemaakte fout. Dat geldt voor breuken, kommagetallen, negatieve getallen, machten en wortels, en de bewerkingsvolgorde.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/getallen.mjs"
+    ]
   }
 ]

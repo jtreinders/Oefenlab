@@ -5,7 +5,7 @@
   "activeSkillCount": 130,
   "catalogCount": 162,
   "practiceReadyGoalCount": 123,
-  "completedGoalCount": 37,
+  "completedGoalCount": 54,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -17,14 +17,16 @@
         "profile": "basis",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.001"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.001"
       ],
@@ -38,7 +40,7 @@
           "boundary": "Tellen en een verzameling samenstellen. Nul moet expliciet worden gegeven."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -51,7 +53,7 @@
         "needed": true
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": 706,
         "sourcePr": 701,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
@@ -87,9 +89,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.01"
         ]
@@ -113,14 +113,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.002"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.002"
       ],
@@ -134,7 +136,7 @@
           "boundary": "Getalnaam kiezen is geen vrije spellingproductie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -147,7 +149,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -190,9 +192,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.01"
         ]
@@ -319,14 +319,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.004"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.004"
       ],
@@ -340,7 +342,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -354,7 +356,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -397,9 +399,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.02"
         ]
@@ -423,14 +423,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.005"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.005"
       ],
@@ -444,7 +446,7 @@
           "boundary": "Aflezen en ontbrekend label; niet iedere vorm vraagt zelfstandig plaatsen."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -458,7 +460,7 @@
         "needed": true
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -501,9 +503,7 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.02"
         ]
@@ -636,14 +636,16 @@
         "profile": "basis",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.007"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.007"
       ],
@@ -657,7 +659,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -669,7 +671,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -712,9 +714,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.03"
         ]
@@ -1498,14 +1498,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "a.missing"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "a.missing"
       ],
@@ -1519,7 +1521,7 @@
           "boundary": "De ontbrekende factor staat links of rechts. Hogere niveaus werken ook met gesplitste grotere producten."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -1531,7 +1533,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1580,9 +1582,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.05"
         ]
@@ -1606,14 +1606,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "a.remainder"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "a.remainder"
       ],
@@ -1627,7 +1629,7 @@
           "boundary": "Quotiënt en rest worden apart beoordeeld. De deler is positief en de rest ligt tussen nul en de deler."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "remainder",
@@ -1641,7 +1643,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1690,9 +1692,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.07"
         ]
@@ -1716,14 +1716,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.017"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.017"
       ],
@@ -1737,7 +1739,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "remainder",
@@ -1751,7 +1753,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -1800,9 +1802,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.07"
         ]
@@ -1826,14 +1826,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.018"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.018"
       ],
@@ -1847,7 +1849,7 @@
           "boundary": "Verwisselen, groeperen en verdelen worden afzonderlijk gevraagd."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -1860,7 +1862,7 @@
         "needed": true
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": 706,
         "sourcePr": 701,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
@@ -1921,9 +1923,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.08"
         ]
@@ -1947,14 +1947,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.019"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.019"
       ],
@@ -1968,7 +1970,7 @@
           "boundary": "De gekozen eerste stap en de tussenuitkomst tellen apart mee."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -1981,7 +1983,7 @@
         "needed": true
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
@@ -2048,9 +2050,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.08"
         ]
@@ -2074,14 +2074,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.020"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.020"
       ],
@@ -2095,7 +2097,7 @@
           "boundary": "Som, verschil, product, verdelen en groeperen krijgen eigen signalen."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -2108,7 +2110,7 @@
         "needed": true
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
@@ -2174,9 +2176,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
@@ -2200,14 +2200,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "a.context"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "a.context"
       ],
@@ -2221,7 +2223,7 @@
           "boundary": "Op hogere niveaus vraagt de opgave een product gevolgd door aftrekken, of aftrekken gevolgd door delen. Opgaven kunnen een overbodig gegeven bevatten."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -2234,7 +2236,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2283,9 +2285,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
@@ -2309,14 +2309,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.022"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.022"
       ],
@@ -2330,7 +2332,7 @@
           "boundary": "Delers en veelvouden binnen afgebakende vormen; geen vrije redenering over deelbaarheid."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -2342,7 +2344,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2390,9 +2392,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.06"
         ]
@@ -2416,14 +2416,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.023"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.023"
       ],
@@ -2437,7 +2439,7 @@
           "boundary": "Ggd en kgv, ook bij onderling prieme getallen; geen bewijs voor de gebruikte methode."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -2449,7 +2451,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2487,9 +2489,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.06"
         ]
@@ -2513,14 +2513,16 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.024"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.024"
       ],
@@ -2534,7 +2536,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2547,7 +2549,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2590,9 +2592,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
@@ -2725,14 +2725,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.026"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.026"
       ],
@@ -2746,7 +2748,7 @@
           "boundary": "Breuk en gemengd getal in beide richtingen, met vereiste notatie; geen vrije modeltoelichting."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2759,7 +2761,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2808,9 +2810,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
@@ -2834,14 +2834,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.equivalent"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.equivalent"
       ],
@@ -2855,7 +2857,7 @@
           "boundary": "Vul een teller of noemer aan of schrijf een breuk met de gevraagde noemer. Er is geen registratie van de gekozen rekenweg."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2868,7 +2870,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -2924,9 +2926,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.10"
         ]
@@ -2950,14 +2950,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.simplify"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.simplify"
       ],
@@ -2971,7 +2973,7 @@
           "boundary": "De corrector controleert de waarde en of de breuk helemaal is vereenvoudigd."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2984,7 +2986,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3039,9 +3041,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.10"
         ]
@@ -3065,14 +3065,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.compare"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.compare"
       ],
@@ -3086,7 +3088,7 @@
           "boundary": "Vergelijk breuken bij gelijke tellers of noemers, bij ijkpunten en bij ongelijke tellers en noemers."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -3099,7 +3101,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3162,9 +3164,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.11"
         ]
@@ -3188,14 +3188,17 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.order",
+          "b.compare"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.order",
         "b.compare"
@@ -3210,7 +3213,7 @@
           "boundary": "Orden meerdere waarden bij oplopende of aflopende opdrachten. Gebruik Breuken vergelijken voor de gelijkheid van twee waarden."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -3223,7 +3226,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3266,9 +3269,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.11"
         ]
@@ -3292,14 +3293,17 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.add",
+          "b.subtract"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.add",
         "b.subtract"
@@ -3314,7 +3318,7 @@
           "boundary": "De gelijknamige variant oefent beide bewerkingen. De delen houden dezelfde grootte. De aftrekking heeft een niet-negatieve uitkomst."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3326,7 +3330,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3381,9 +3385,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.12"
         ]
@@ -3407,14 +3409,17 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "b.add",
+          "b.subtract"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "b.add",
         "b.subtract"
@@ -3429,7 +3434,7 @@
           "boundary": "De ongelijknamige varianten oefenen verhoudingen tussen veelvoudnoemers, gedeelde factoren en onderling ondeelbare noemers."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3441,7 +3446,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3503,9 +3508,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.12"
         ]
@@ -3529,14 +3532,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.033"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.033"
       ],
@@ -3550,7 +3555,7 @@
           "boundary": "Breuk maal geheel als herhaald nemen; geen zelfstandig gekozen herhaalmodel of schaalfactor."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3562,7 +3567,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3611,9 +3616,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.12"
         ]
@@ -3637,14 +3640,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.034"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.034"
       ],
@@ -3658,7 +3663,7 @@
           "boundary": "Exact breukproduct en expliciet gevraagde onderdelen; geen vrije uitleg van de vermenigvuldiging."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3670,7 +3675,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3720,9 +3725,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.12"
         ]
@@ -3746,14 +3749,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.035"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.035"
       ],
@@ -3767,7 +3772,7 @@
           "boundary": "Bereken het aantal keer dat de ene breukwaarde in de andere past. De omkeerfactor wordt ook apart gevraagd. De deler is nooit nul."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction"
@@ -3779,7 +3784,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3829,9 +3834,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.12"
         ]
@@ -3855,14 +3858,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.036"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.036"
       ],
@@ -3876,7 +3881,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -3888,7 +3893,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3937,9 +3942,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -3963,14 +3966,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.037"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.037"
       ],
@@ -3984,7 +3989,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -3996,7 +4001,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4045,9 +4050,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4071,14 +4074,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.038"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.038"
       ],
@@ -4092,7 +4097,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4104,7 +4109,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4153,9 +4158,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4179,14 +4182,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.039"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.039"
       ],
@@ -4200,7 +4205,7 @@
           "boundary": "Exacte som/verschil; uitlijnen van plaatswaarden niet waarneembaar uit eindantwoord."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4212,7 +4217,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4267,9 +4272,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4293,14 +4296,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.040"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.040"
       ],
@@ -4314,7 +4319,7 @@
           "boundary": "Bereken een product of ontbrekende factor. De schattingsvariant vraagt de uitkomst op een heel getal."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4326,7 +4331,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4375,9 +4380,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4401,14 +4404,16 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.041"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.041"
       ],
@@ -4422,7 +4427,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4434,7 +4439,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4483,9 +4488,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4509,14 +4512,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.042"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.042"
       ],
@@ -4530,7 +4535,7 @@
           "boundary": "Schalen numeriek getoetst; zelf plaatswaarde-effect verklaren niet automatisch beoordeeld."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4542,7 +4547,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4597,9 +4602,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4623,14 +4626,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.043"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.043"
       ],
@@ -4644,7 +4649,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -4656,7 +4661,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4716,9 +4721,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.13"
         ]
@@ -4742,14 +4745,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.044"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.044"
       ],
@@ -4763,7 +4768,7 @@
           "boundary": "Positie, ordening, tegengetal en afstand; tekstalternatief bewijst tellen vanaf een ijkpunt maar geen visueel aflezen."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -4776,7 +4781,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4821,9 +4826,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.14"
         ]
@@ -4847,14 +4850,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.045"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.045"
       ],
@@ -4868,7 +4873,7 @@
           "boundary": "Getekende sommen, temperatuurverandering en ontbrekend getal; een uitkomst toont geen gekozen strategie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -4881,7 +4886,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -4931,9 +4936,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.14"
         ]
@@ -4957,14 +4960,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.046"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.046"
       ],
@@ -4978,7 +4983,7 @@
           "boundary": "Exacte producten en quotiënten met tekens en nul; geen afzonderlijk bewijs voor een gekozen tekenredenering."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -4991,7 +4996,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5041,9 +5046,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.14"
         ]
@@ -5067,14 +5070,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.047"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.047"
       ],
@@ -5088,7 +5093,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5101,7 +5106,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5145,9 +5150,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.14"
         ]
@@ -5171,14 +5174,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.048"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.048"
       ],
@@ -5192,7 +5197,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5205,7 +5210,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5249,9 +5254,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.14"
         ]
@@ -5275,14 +5278,16 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.049"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.049"
       ],
@@ -5296,7 +5301,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5309,7 +5314,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5359,9 +5364,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.01"
         ]
@@ -5505,14 +5508,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.051"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.051"
       ],
@@ -5526,7 +5531,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5539,7 +5544,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5593,9 +5598,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
@@ -5619,14 +5622,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.052"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.052"
       ],
@@ -5640,7 +5645,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5653,7 +5658,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5702,9 +5707,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
@@ -5728,14 +5731,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.053"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.053"
       ],
@@ -5749,7 +5754,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -5762,7 +5767,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5816,9 +5821,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.15"
         ]
@@ -5842,14 +5845,16 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "wacht_op_uitleg",
+      "status": "af",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.g.054"
+        ]
       },
-      "fullGoalCovered": false,
+      "fullGoalCovered": true,
       "activeRuntimeIds": [
         "rk.g.054"
       ],
@@ -5863,7 +5868,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": "Vakuitleg met voorbeeld ontbreekt.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "fraction",
@@ -5876,7 +5881,7 @@
         "needed": false
       },
       "development": {
-        "status": "wacht_op_uitleg",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -5925,9 +5930,7 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Vakuitleg met voorbeeld ontbreekt."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.g.09"
         ]
@@ -5951,16 +5954,14 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.001"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.001"
       ],
@@ -5974,7 +5975,7 @@
           "boundary": "Begrensde verhoudingsinterpretatie; vrije toelichting vraagt docent."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -5987,7 +5988,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6030,7 +6031,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.01"
         ]
@@ -6054,16 +6057,14 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.002"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.002"
       ],
@@ -6077,7 +6078,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -6090,7 +6091,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6139,7 +6140,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.01"
         ]
@@ -6163,16 +6166,14 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.003"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.003"
       ],
@@ -6186,7 +6187,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "table",
@@ -6199,7 +6200,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6248,7 +6249,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.02"
         ]
@@ -6272,16 +6275,14 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.004"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.004"
       ],
@@ -6295,7 +6296,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "table",
@@ -6308,7 +6309,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6357,7 +6358,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.02"
         ]
@@ -6381,16 +6384,14 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.005"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.005"
       ],
@@ -6404,7 +6405,7 @@
           "boundary": "Getalscriteria; vrije contextrechtvaardiging niet automatisch beoordeeld."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "table",
@@ -6417,7 +6418,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6460,7 +6461,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.02"
         ]
@@ -6484,16 +6487,14 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.006"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.006"
       ],
@@ -6507,7 +6508,7 @@
           "boundary": "Eenheidsbreuk en meerdere delen worden in discrete en continue contexten gevraagd."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -6520,7 +6521,7 @@
         "needed": true
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": 706,
         "sourcePr": 701,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4t-a/acceptatiematrix.md",
@@ -6592,7 +6593,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.04"
         ]
@@ -6616,16 +6619,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.007"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.007"
       ],
@@ -6639,7 +6640,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -6652,7 +6653,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6701,7 +6702,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.04"
         ]
@@ -6725,16 +6728,14 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.008"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.008"
       ],
@@ -6748,7 +6749,7 @@
           "boundary": "Een factor toepassen, zelfstandig bepalen en omkeren leveren eigen bewijs. Deel-van-antwoorden uit b.quantity leveren hier geen bewijs."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -6761,7 +6762,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6810,7 +6811,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.04"
         ]
@@ -6834,16 +6837,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.009"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.009"
       ],
@@ -6857,7 +6858,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -6871,7 +6872,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -6920,7 +6921,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -6944,16 +6947,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.010"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.010"
       ],
@@ -6967,7 +6968,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -6981,7 +6982,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7030,7 +7031,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -7054,16 +7057,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.011"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.011"
       ],
@@ -7077,7 +7078,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7091,7 +7092,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7146,7 +7147,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -7170,16 +7173,14 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.012"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.012"
       ],
@@ -7193,7 +7194,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7207,7 +7208,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7256,7 +7257,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -7280,16 +7283,14 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.013"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.013"
       ],
@@ -7303,7 +7304,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7317,7 +7318,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7366,7 +7367,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.05"
         ]
@@ -7390,16 +7393,14 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.014"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.014"
       ],
@@ -7413,7 +7414,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7426,7 +7427,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7482,7 +7483,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.06"
         ]
@@ -7506,16 +7509,14 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.015"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.015"
       ],
@@ -7529,7 +7530,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7542,7 +7543,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7586,7 +7587,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.06"
         ]
@@ -7610,16 +7613,14 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.016"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.016"
       ],
@@ -7633,7 +7634,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7646,7 +7647,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7690,7 +7691,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.06"
         ]
@@ -7714,16 +7717,14 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.017"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.017"
       ],
@@ -7737,7 +7738,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7750,7 +7751,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7799,7 +7800,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.06"
         ]
@@ -7823,16 +7826,14 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.018"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.018"
       ],
@@ -7846,7 +7847,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -7859,7 +7860,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -7897,7 +7898,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.01"
         ]
@@ -7921,16 +7924,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.019"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.019"
       ],
@@ -7944,7 +7945,7 @@
           "boundary": "Beide richtingen, schaalbalk gebruiken en de factor voor oppervlakte onderscheiden."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -7957,7 +7958,7 @@
         "needed": true
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": 700,
         "sourcePr": 697,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4s-b/acceptatiematrix.md",
@@ -8011,7 +8012,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.03"
         ]
@@ -8035,16 +8038,14 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.020"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.020"
       ],
@@ -8058,7 +8059,7 @@
           "boundary": "De terugrekening en de juiste koppeling leveren eigen bewijs."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8071,7 +8072,7 @@
         "needed": true
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": 778,
         "sourcePr": 709,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4v-b/acceptatiematrix.md",
@@ -8120,7 +8121,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.03"
         ]
@@ -8144,16 +8147,14 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.021"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.021"
       ],
@@ -8167,7 +8168,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8180,7 +8181,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8236,7 +8237,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.03"
         ]
@@ -8260,16 +8263,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.022"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.022"
       ],
@@ -8283,7 +8284,7 @@
           "boundary": "Beide ingrediënten worden apart beoordeeld."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8296,7 +8297,7 @@
         "needed": true
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": 762,
         "sourcePr": 704,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4u-a/acceptatiematrix.md",
@@ -8345,7 +8346,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.08"
         ]
@@ -8369,16 +8372,14 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.023"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.023"
       ],
@@ -8392,7 +8393,7 @@
           "boundary": "De prijzen staan op gelijke hoeveelheid en zijn exact."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8405,7 +8406,7 @@
         "needed": true
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": 778,
         "sourcePr": 708,
         "contentAcceptance": "bronnen/rekenlab/bouwronde4v-a/acceptatiematrix.md",
@@ -8459,7 +8460,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.08"
         ]
@@ -8483,16 +8486,14 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.024"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.024"
       ],
@@ -8507,7 +8508,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8520,7 +8521,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8581,7 +8582,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.07"
         ]
@@ -8605,16 +8608,14 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.025"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.025"
       ],
@@ -8629,7 +8630,7 @@
           "boundary": "Prijs/tariefvormen; overige samengestelde grootheden niet uitputtend."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8642,7 +8643,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8691,7 +8692,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.07"
         ]
@@ -8715,16 +8718,14 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "wacht_op_uitleg",
       "workingGenerator": true,
       "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.v.026"
-        ]
+        "aanwezig": false,
+        "runtimeIds": []
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.v.026"
       ],
@@ -8738,7 +8739,7 @@
           "boundary": "Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie."
         }
       ],
-      "missing": null,
+      "missing": "Vakuitleg met voorbeeld ontbreekt.",
       "answerForm": {
         "catalog": [
           "number",
@@ -8751,7 +8752,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "wacht_op_uitleg",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8800,7 +8801,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "Vakuitleg met voorbeeld ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.v.08"
         ]
