@@ -8,7 +8,7 @@
 <meta name="description" content="Maak een oud centraal examen op de computer, met dezelfde knoppen en hulpmiddelen als bij een digitaal examen.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="examentrainer.css?v=5e483bb9ba">
-<link rel="stylesheet" href="digitaal.css?v=3073aa4a7f">
+<link rel="stylesheet" href="digitaal.css?v=7dea495dc1">
 <link rel="stylesheet" href="lib/katex/katex.min.css?v=1909512735">
 </head>
 <body data-vak="scheikunde" class="dg">
@@ -53,8 +53,8 @@
     <div class="dg-tools" role="toolbar" aria-label="Hulpmiddelen">
       <button type="button" class="dg-tool" id="t-loep" aria-pressed="false" title="Vergroten" aria-label="Vergroten">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M9.6 14.4 3.5 20.5"/></svg></button>
-      <button type="button" class="dg-tool" id="t-markeer" aria-pressed="false" title="Markeer deze vraag" aria-label="Markeer deze vraag">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4L17 12H6"/></svg></button>
+      <button type="button" class="dg-tool" id="t-markeer" aria-pressed="false" title="Markeer opgave" aria-label="Markeer opgave">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="15" height="15" rx="1.5"/><path d="M8 12l3.5 3.5L21 4"/></svg></button>
       <button type="button" class="dg-tool" id="t-lees" aria-pressed="false" title="Lees de vraag voor" aria-label="Lees de vraag voor">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
       <button type="button" class="dg-tool" id="t-leesselectie" aria-pressed="false" title="Lees de geselecteerde tekst voor" aria-label="Lees de geselecteerde tekst voor">
@@ -95,7 +95,7 @@
       <h3 class="dg-h3">Hulpmiddelen in de bovenbalk</h3>
       <ul class="dg-uitleglijst">
         <li><b>Vergroten:</b> maakt tekst en plaatjes groter. Tik nog eens voor nog groter.</li>
-        <li><b>Markeren:</b> zet een vlag bij de vraag. In het overzicht zie je welke vragen je hebt gemarkeerd.</li>
+        <li><b>Markeer opgave:</b> zet een geel lipje bij de vraag, zodat je hem makkelijk terugvindt in het overzicht.</li>
         <li><b>Voorlezen:</b> leest de vraag voor. De tweede knop leest alleen de tekst die je hebt geselecteerd.</li>
         <li><b>Rekenmachine</b>, <b>formulekaart</b>, <b>meetlat</b> en <b>letterplankje</b> openen in een venster dat je kunt verschuiven.</li>
       </ul>
@@ -110,7 +110,7 @@
       <div class="dg-legenda" aria-label="Legenda">
         <span><i class="dg-lg"></i> Onbeantwoord</span>
         <span><i class="dg-lg is-antw"></i> Beantwoord</span>
-        <span><i class="dg-lg is-mark"><span aria-hidden="true">⚑</span></i> Gemarkeerd</span>
+        <span><i class="dg-lg is-mark"></i> Gemarkeerd</span>
       </div>
       <div id="dg-inlever" class="dg-inlever"></div>
     </section>
@@ -157,8 +157,8 @@
 </div>
 
 <script src="kern.js?v=a52d56b2e8"></script>
-<script src="digitaal-teken.js?v=360bf4e02c"></script>
-<script src="digitaal.js?v=524a1616b8"></script>
+<script src="digitaal-teken.js?v=a83951b45f"></script>
+<script src="digitaal.js?v=706f2c2554"></script>
 <script src="../terug.js" defer></script>
 </body>
 </html>

@@ -344,7 +344,10 @@
         } };
       var houder = document.createElement("div"); houder.className = "dg-bijlagehouder";
       span.replaceWith(houder);
-      if (!naam) { opties.breed = 1050; opties.hoog = 620; window.DGTeken.maak(houder, opties); return; }
+      if (!naam) {   // leeg vlak; bij een schakeling hokjes van 1 cm, zoals bij het digitale examen
+        if (s.schakel) { opties.cel = 75; opties.breed = 12 * 75; opties.hoog = 8 * 75; opties.raster = true; } else { opties.breed = 1050; opties.hoog = 620; }
+        window.DGTeken.maak(houder, opties); return;
+      }
       var img = new Image();
       img.onload = function () { opties.src = img.src; opties.breed = img.naturalWidth; opties.hoog = img.naturalHeight; window.DGTeken.maak(houder, opties); };
       img.onerror = function () { houder.innerHTML = '<p class="dg-later">De uitwerkbijlage kon niet worden geladen.</p>'; };
@@ -768,8 +771,9 @@
     reken: "<b>Rekenvraag.</b> Schrijf je berekening op: de formule, de ingevulde getallen en de uitkomst met de eenheid. " +
       "Met <i>Uitkomst rekenmachine invoegen</i> zet je de laatste uitkomst van de rekenmachine in je antwoord.",
     open: "<b>Open vraag.</b> Typ je antwoord in het vak. Schrijf in hele zinnen als dat gevraagd wordt.",
-    teken: "<b>Tekenvraag.</b> Teken in de uitwerkbijlage. Kies boven het plaatje: punt, rechte lijn, pijl, vrije lijn, tekst" +
-      " of een symbool (bij schakelingen). Met de gum haal je iets weg. Meet lengtes met de meetlat. Met het toetsenbord: pijltjes verplaatsen het kruis, Enter tekent.",
+    teken: "<b>Tekenvraag.</b> Teken in de uitwerkbijlage. Kies boven het plaatje: selecteren, punt, rechte lijn, pijl, vrije lijn, tekst" +
+      " of een symbool (bij schakelingen). Een geplaatst symbool draai je met ↶ ↷. Een draad klikt vast aan een symbool. Met de gum haal je iets weg." +
+      " Meet lengtes met de meetlat. Met het toetsenbord: pijltjes verplaatsen het kruis, Enter tekent; R draait een gekozen symbool.",
     invul: "<b>Invullen op de uitwerkbijlage.</b> Kies <i>Tekst of kruisje</i>, klik op de plek in het plaatje, typ je antwoord en druk op Enter."
   };
   function tekenHelp() {

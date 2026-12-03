@@ -32,8 +32,11 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   keuzelijst (`[a / b / c]` in de tekst; goede keuzes uit het cv, anders zelf nakijken), rekenvak (vorm berekenen),
   tekenen/invullen op de uitwerkbijlage en een tekstvak.
 - Tekenen en invullen (`digitaal-teken.js`, fase 2): op de afbeelding van de uitwerkbijlage (tekst na `*Uitwerkbijlage:*`,
-  anders afbeeldingen die op `u.webp` eindigen) met punt, lijn, pijl, vrije lijn, tekst, symbolen (alleen als de vraag
-  over een schakeling gaat) en gum; met het toetsenbord via een kruis en Enter. Zonder uitwerkbijlage: leeg raster (5 mm).
+  anders afbeeldingen die op `u.webp` eindigen) met selecteren/verplaatsen, punt, lijn, pijl, vrije lijn, tekst, symbolen en gum;
+  met het toetsenbord via een kruis en Enter. Zonder uitwerkbijlage: leeg raster (5 mm).
+- Schakelingen (de vraag noemt "schakel"): palet met 31 symbolen en draadstukken zoals bij het digitale examen (`SYMBOLEN`
+  in `digitaal-teken.js`). Een geplaatst symbool krijgt ↶ ↷ ✕ (of R / Delete). Lijnen klikken binnen 2 mm vast aan aansluitingen.
+  "Hokjes": symbolen vallen in een hokje; bij een leeg schakelschema staan hokjes van 1,25 cm aan (symbolen vullen het hokje).
   Vormen worden bewaard in pixels van de originele afbeelding: `{ b: {afbeelding: [vormen]}, t: toelichting }`.
 - Schaal: de afbeeldingen zijn 150 dpi (gecontroleerd met de pijl van 3,0 cm in het cv van KB 2023 vraag 3);
   0,64 × = examengrootte. Uitwerkbijlagen worden nooit kleiner getoond (smal scherm: opzij schuiven).
