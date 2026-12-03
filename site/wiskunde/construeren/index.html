@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetkundig construeren</title>
+<meta name="description" content="Construeer zelf met passer, liniaal en geodriehoek: afstand van een punt tot een lijn, middelloodlijn, bissectrice, omgeschreven en ingeschreven cirkel, zwaartelijn en hoogtelijn.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{height:auto;aspect-ratio:4/3;max-height:72vh;background:#fff;cursor:crosshair}
+.stage svg text{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;pointer-events:none}
+#gereedschap button{display:inline-flex;align-items:center;gap:6px}
+#gereedschap svg{width:22px;height:22px;flex:none}
+.stappen{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.stappen li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+.stappen li .nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+.stappen li.af{opacity:.75}
+.stappen li.af .nr{background:var(--good,#17703f);border-color:var(--good,#17703f);color:#fff}
+.stappen li.nu{border:2px solid var(--vak);background:var(--wash)}
+.stappen li.nu .nr{border-color:var(--vak);color:var(--vak)}
+.toetsenbord{padding:8px 10px;border-top:1px solid var(--line)}
+.toetsenbord .rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.toetsenbord select{min-height:44px;max-width:100%}
+.eenheid{font-weight:700;color:var(--muted);align-self:center}
+@media (max-width:880px){.stage{height:auto}#gereedschap button span{font-size:.85rem}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Meetkundig construeren <small>met passer, liniaal en geodriehoek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Tekenblad">
+      <div class="stage" id="stage"><svg id="bord" viewBox="0 0 640 480" role="img" aria-label="Tekenblad op ruitjespapier"><g id="raster"></g><g id="teken"></g><g id="punten"></g><g id="voorbeeld"></g></svg></div>
+      <div class="vbar">
+        <span class="seg" id="gereedschap" role="group" aria-label="Gereedschap"></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="ongedaan">↶ Ongedaan maken</button>
+        <button type="button" class="chipbtn" id="wis">Wis</button>
+        <button type="button" class="chipbtn" id="opening" aria-pressed="false" hidden>Zelfde opening</button>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false" hidden>Pauzeren</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <details class="toetsenbord">
+        <summary>Bedienen met het toetsenbord</summary>
+        <div class="rij"><label for="kbPunt">Punt</label><select id="kbPunt"></select><button type="button" class="btn sec" id="kbKies">Kies dit punt</button></div>
+        <div class="rij" id="kbLijnRij"><label for="kbLijn">Lijn</label><select id="kbLijn"></select><button type="button" class="btn sec" id="kbKiesLijn">Kies deze lijn</button></div>
+      </details>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: wat er gebeurt en hoe er wordt nagekeken</summary>
+    <p><b>Doelgroep.</b> Havo leerjaar 2 (ook bruikbaar voor vmbo-t en vwo). Leerdoelen methode-onafhankelijk: afstand van een punt tot een lijn, middelloodlijn en omgeschreven cirkel, bissectrice en ingeschreven cirkel, zwaartelijn en hoogtelijn, en de meetkundige plaatsen die daarbij horen. Driehoeken tekenen uit gegeven maten staat in <a href="../vlakke-figuren/driehoeken-tekenen.html">Driehoeken tekenen</a>.</p>
+    <p><b>Gereedschap.</b> De leerling construeert zelf. Met de <b>liniaal</b> trek je alleen een lijn door twee punten die er al zijn (gegeven punten of snijpunten). Met de <b>passer</b> zet je de punt in een bestaand punt en kies je de opening; <i>Zelfde opening</i> houdt de opening vast. Met de <b>geodriehoek</b> teken je een loodlijn: kies een lijn en een punt. De <b>meetlat</b> meet in cm (1 hokje = 1 cm). Een correcte middelloodlijn of bissectrice kan dus alleen ontstaan uit snijpunten van bogen.</p>
+    <p><b>Nakijken.</b> Elke opdracht heeft stappen. Na elke handeling kijkt het lab of de handeling helpt (bijvoorbeeld: passer in A of B, opening groter dan de helft van AB, dezelfde opening, lijn door de snijpunten) en geeft het gerichte feedback. Precisie 0,06 cm en 1°. Een foute handeling blijft staan; de leerling kan hem ongedaan maken. Een opdracht telt als foutloos als er geen foute handeling of foutieve meting was.</p>
+    <p><b>Oefenen.</b> Constructieopdrachten in rondes van 3 of 4 (een constructie kost meer tijd dan een vraag), meetkundige plaatsen in rondes van 6. Hulp: met hulp staan alle stappen in beeld, met minder hulp alleen de opdracht en een hintknop, zelfstandig alleen de opdracht. Links: <code>#oefen</code>, <code>#vrij</code>, <code>#uitleg</code>. Voortgang alleen in deze browser (<code>construeren-…</code>). Eigen opdrachten; figuren worden steeds nieuw gemaakt.</p>
+    <p><b>Toetsenbord.</b> Onder het tekenblad kies je punten en lijnen uit een lijst; zo is elke constructie ook zonder muis te maken.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
