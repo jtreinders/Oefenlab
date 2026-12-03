@@ -2493,5 +2493,27 @@
       "scheikunde/reactiesnelheid/vwo-model.js",
       "toetslab/banken/reactiesnelheid-vwo.vragen.js"
     ]
+  },
+  {
+    "id": "toetslab-vijf-nieuwe-labs",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij vijf labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Spectrum van waterstof, Bruggen en constructies, Elektromotoren, Stoom en warmte en Voortplanting. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/spectrum.vragen.js",
+      "toetslab/banken/constructies.vragen.js",
+      "toetslab/banken/elektromotoren.vragen.js",
+      "toetslab/banken/stoom-en-warmte.vragen.js",
+      "toetslab/banken/voortplanting.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
