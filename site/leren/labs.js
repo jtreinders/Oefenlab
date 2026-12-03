@@ -80,12 +80,21 @@ window.LEREN_LABS = [
   { id: 'ademhalingslab', titel: 'Ademhaling', vak: 'biologie', bestand: '../biologie/ademhaling/ademhalingslab.html', oefen: 'hash',
     banken: [{ bank: 'ademhaling-en-verbranding', ld: ['waarom', 'route', 'spieren', 'regeling', 'longblaasjes', 'weefsel', 'lucht', 'fijnstof', 'roken', 'ziekten', 'energie', 'schema', 'kringloop', 'dieren'] }] },
 
+  { id: 'voortplantingslab', titel: 'Voortplanting', vak: 'biologie', bestand: '../biologie/voortplanting/voortplantingslab.html', oefen: 'hash',
+    banken: [{ bank: 'voortplanting', ld: ['puberteit', 'organen', 'bevruchting', 'cyclus', 'zwangerschap', 'geboorte', 'voorbehoed', 'soa'] }] },
+
   { id: 'spijsverteringslab', titel: 'Spijsvertering', vak: 'biologie', bestand: '../biologie/spijsvertering/spijsverteringslab.html', oefen: 'hash',
     banken: [{ bank: 'voeding-en-vertering', ld: ['stelsel', 'vertering'] }] },
 
   /* ---------- natuurkunde ---------- */
   { id: 'magnetismelab', titel: 'Magnetisme', vak: 'natuurkunde', bestand: '../natuurkunde/magnetismelab/index.html', oefen: 'tab',
     banken: [{ bank: 'magnetisme', ld: ['eig', 'veld', 'toep', 'em', 'sterkte', 'stroom', 'opwek', 'freq', 'dynamo', 'trafo', 'trafoeig', 'traforeken', 'relais', 'reed'] }] },
+
+  { id: 'spectrumlab', titel: 'Spectrum van waterstof', vak: 'natuurkunde', bestand: '../natuurkunde/spectrumlab/', oefen: 'hash',
+    banken: [{ bank: 'spectrum', ld: ['niveaus', 'foton', 'golflengte', 'gebied', 'reeksen', 'absorptie', 'eenheden'] }] },
+
+  { id: 'constructielab', titel: 'Bruggen en constructies', vak: 'natuurkunde', bestand: '../natuurkunde/constructielab/', oefen: 'hash',
+    banken: [{ bank: 'constructies', ld: ['trekdruk', 'balk', 'driehoek', 'belasting', 'materialen', 'gewapend', 'ontwerpen'] }] },
 
   { id: 'heelallab', titel: 'Zon, maan en sterren', vak: 'natuurkunde', bestand: '../natuurkunde/heelallab/index.html', oefen: 'tab',
     banken: [{ bank: 'heelal', ld: ['zon', 'dagnacht', 'seizoen', 'fasen', 'verduister', 'hemel', 'planeet', 'stelsel', 'ae', 'omloop', 'soorten', 'onderzoek', 'ster', 'beeld', 'melkweg', 'komeet', 'satelliet', 'exo'] }] },
@@ -150,6 +159,12 @@ window.LEREN_LABS = [
   /* ---------- techniek ---------- */
   { id: 'motorenlab', titel: 'Verbrandingsmotoren', vak: 'techniek', bestand: '../techniek/motorenlab/index.html', oefen: 'tab',
     banken: [{ bank: 'motoren', ld: ['beweging', 'onderdelen', 'slagen', 'kleppen', 'diesel', 'tweetakt', 'rekenen', 'storingen'] }] },
+
+  { id: 'elektromotorlab', titel: 'Elektromotoren', vak: 'techniek', bestand: '../techniek/elektromotorlab/', oefen: 'hash',
+    banken: [{ bank: 'elektromotoren', ld: ['regel', 'draai', 'commutator', 'vermogen', 'belasting', 'borstelloos', 'draaistroom', 'storingen'] }] },
+
+  { id: 'stoomlab', titel: 'Stoom en warmte', vak: 'techniek', bestand: '../techniek/stoomlab/', oefen: 'hash',
+    banken: [{ bank: 'stoom-en-warmte', ld: ['warmtemotor', 'stoom', 'stoommachine', 'vulling', 'arbeid', 'stirling', 'rendement', 'centrale'] }] },
 
   /* ---------- hoger onderwijs ---------- */
   { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
