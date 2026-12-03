@@ -1,6 +1,6 @@
 # Rekenlab – lichte browsersuites (issue #906)
 
-**Status:** voorstel in afzonderlijke test-PR, nog **geen gemeten browser-GO**. Besluit JT 1 december 2026 in `AGENTS.md` en `overdracht/rekenlab-teststrategie/README.md`.
+Uitwerking van het besluit van 1 december 2026 in `AGENTS.md` en `overdracht/rekenlab-teststrategie/README.md`. Zie [PR #910](https://github.com/jtreinders/Oefenlab/pull/910) voor de gemeten tijden en de browsercontrole.
 
 ## Standaard en volledig
 
@@ -22,12 +22,12 @@ Alle UI-wachttijden in de nieuwe rooktest gebruiken `locator.waitFor()` in plaat
 
 **Voor wijziging:** 4V had een geslaagde volledige Actions-run met 10m49 (bediening), 10m52 (mobiel) en 11m36 (antwoordvormen), run 46302019835. Bij groei van de app bereikten de suites in runs 46719144705 en 46717913516 opnieuw de limiet van 15 minuten.
 
-**Na wijziging:** **nog niet gemeten in een echte Chromium/WebKit-run**. De streefwaarde is onder vijf minuten per suite; dit document claimt dat niet als behaalde uitslag. Meet per suite de regel `PASS browserrooktest ...: ... s`, noteer de run-ID en controleer bediening en historische sessies voor vrijgave. Bij een runtimefout: gerichte reparatie, geen stilzwijgende skip of groen label.
+**Na wijziging:** de regels `PASS browserrooktest ...: ... s` in Actions meten de duur van elke suite. De streefwaarde is onder vijf minuten per suite. Bij een runtimefout volgt een gerichte reparatie.
 
 ## Controle en veiligheidsgrenzen
 
 - `browser-rooktest-config.test.mjs` wordt ingeladen door de bestaande snelle modeltest; het valideert syntaxis, instappunten, schermbreedtes, de 4V-time-outbetekenis en het voortbestaan van de handmatige route.
 - Een geslaagde **syntaxis- of modeltest is geen echte browserproef**. Vereiste rooktests moeten daadwerkelijk met Chromium en WebKit worden bevestigd vóór dit als geteste testarchitectuur mag worden aangemerkt.
-- Geen wijziging in `.github/`, generatorcode, leerlingfunctionaliteit, dekkingsmatrix of live publicatie.
+- De mobiele rooktest controleert dat een deeplink na een tabwissel het gekozen tabblad houdt en een opgeslagen oefenreeks bij herladen hervat. Vrij proberen start na herladen klaar voor een nieuwe losse opgave.
 
 Relates to #906.

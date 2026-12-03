@@ -15,6 +15,7 @@ import {labRoot} from './paths.js';
 import {heeftVakuitleg,uitlegPerVaardigheid} from './uitleg/index.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
+const tabParams = new Map(Array.from(tabNames, ([param, name]) => [name, param]));
 
 export async function startRekenlab(root, {scope, defaultTab = 'practice'} = {}) {
 const $ = id => root.querySelector('#' + id);
@@ -242,7 +243,16 @@ async function setTab(next){
 }
 for(const button of root.querySelectorAll('[data-tab]')){
  button.onclick = () => {
-  if(!initializing) action(() => setTab(button.dataset.tab));
+  if(!initializing) action(async()=>{
+   const next = button.dataset.tab;
+   await setTab(next);
+   const url = new URL(location.href);
+   const param = tabParams.get(next);
+   if(url.searchParams.get('tab') !== param){
+    url.searchParams.set('tab', param);
+    history.replaceState(history.state, '', url);
+   }
+  });
  };
 }
 $('start').onclick=()=>action(async()=>{

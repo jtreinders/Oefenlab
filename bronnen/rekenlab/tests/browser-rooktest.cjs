@@ -41,6 +41,7 @@ async function runSuite(suite){
 
   async function context(engine,width){
    const ctx=await engine.newContext({viewport:{width,height:900},hasTouch:width<1000});
+   ctx.setDefaultTimeout(15000);
    const pg=await ctx.newPage();
    pg.on('pageerror',error=>errors.push('JavaScript '+error.message));
    pg.on('response',response=>{
@@ -60,8 +61,10 @@ async function runSuite(suite){
    Object.assign(p.session.pending,{tier,variant,seed:questionSeed});
    p.internal=null;
    const url=base+'/wiskunde/rekenlab/';
-   await pg.goto(url,{waitUntil:'domcontentloaded'});
-   await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
+   if(pg.url()==='about:blank'){
+    await pg.goto(url,{waitUntil:'domcontentloaded'});
+    await pg.locator('#storage').filter({hasText:/bewaard/}).waitFor();
+   }
    await pg.evaluate(snapshot=>localStorage.setItem('rekenlab_v1',JSON.stringify(snapshot)),p.snapshot());
    await pg.goto(url+'?rook='+serial,{waitUntil:'domcontentloaded'});
    await pg.locator('#prompt').waitFor({state:'visible'});
@@ -112,7 +115,7 @@ async function runSuite(suite){
       if(i===0){
        await pg.locator('#next').click();
        await pg.locator('#prompt').waitFor({state:'visible'});
-       await pg.reload();
+       await pg.reload({waitUntil:'domcontentloaded'});
        await pg.locator('#prompt').waitFor({state:'visible'});
       }
      }
@@ -128,12 +131,27 @@ async function runSuite(suite){
      await pg.goto(base+'/wiskunde/rekenlab/index.html?module=A&vaardigheid=a.mul&tab=uitleg');
      await pg.locator('#explain').waitFor({state:'visible'});
      await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();
+     await pg.waitForURL(url=>url.searchParams.get('tab')==='vrij');
+     const params=new URL(pg.url()).searchParams;
+     assert.equal(params.get('module'),'A');
+     assert.equal(params.get('vaardigheid'),'a.mul');
      await pg.locator('#start').click();
      await pg.locator('#prompt').waitFor({state:'visible'});
      await pg.locator('#hint').click();
      await pg.locator('#feedback').waitFor({state:'visible'});
-     await pg.reload();
+     await pg.reload({waitUntil:'domcontentloaded'});
+     await pg.locator('[data-tab="free"][aria-selected="true"]').waitFor();
+     await pg.getByRole('button',{name:'Probeer een losse opgave',exact:true}).waitFor({state:'visible'});
+     await pg.locator('#prompt').waitFor({state:'hidden'});
+
+     await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+     await pg.waitForURL(url=>url.searchParams.get('tab')==='oefenen');
+     await pg.locator('#start').click();
      await pg.locator('#prompt').waitFor({state:'visible'});
+     const prompt=await pg.locator('#prompt').textContent();
+     await pg.reload({waitUntil:'domcontentloaded'});
+     await pg.locator('#prompt').waitFor({state:'visible'});
+     assert.equal(await pg.locator('#prompt').textContent(),prompt);
      assert.equal(await pg.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true);
      const id='a.mul',q=await prepare(pg,id,1,skills[id].variants[0],seed);
      await answer(pg,q);
@@ -166,7 +184,7 @@ async function runSuite(suite){
    const id=suite==='bediening'?'rk.g.047':suite==='mobiel'?'a.mul':'rk.g.052';
    const q=await prepare(pg,id,1,skills[id].variants[0],seed);
    await answer(pg,q,true);
-   await pg.reload();
+   await pg.reload({waitUntil:'domcontentloaded'});
    await pg.locator('#prompt').waitFor({state:'visible'});
   }finally{await ctx.close();}
   assert.deepEqual(errors,[]);
