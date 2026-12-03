@@ -122,7 +122,7 @@ function contrast(foreground, background) {
   await test('Rekenen-tegel opent Rekenhuis met muis en Enter', async () => {
     for (const input of ['click', 'Enter']) {
       await page.goto(url);
-      const rekenen = page.getByRole('link', { name:'Open Reken & Bouw', exact:true });
+      const rekenen = page.getByRole('navigation',{name:'Kies een vak'}).getByRole('link', { name:'Rekenen', exact:true });
       assert.equal(await rekenen.innerText(), 'Rekenen');
       assert.equal(await rekenen.getAttribute('href'), 'rekenen/start/index.html');
       assert.equal(await rekenen.getAttribute('data-filter-vak'), null);
@@ -406,7 +406,7 @@ function contrast(foreground, background) {
     assert.equal(await page.locator('#result-count[role="status"][aria-atomic="true"]').count(),1);
     if(finalHome){
       assert.equal(await page.getByRole('navigation',{name:'Kies een vak'}).count(),1);
-      assert.equal(await page.getByRole('link',{name:'Open Reken & Bouw'}).count(),1);
+      assert.equal(await page.getByRole('navigation',{name:'Kies een vak'}).getByRole('link',{name:'Rekenen',exact:true}).count(),1);
       assert.equal(await page.locator('#subject:visible,#kind:visible').count(),0);
       await page.locator('#q').focus();
       await page.keyboard.press('Tab');
@@ -490,7 +490,7 @@ function contrast(foreground, background) {
     const phone=await mobile.newPage();
     const errors=[];phone.on('pageerror',e=>errors.push(e.message));
     await phone.goto(url);
-    await phone.getByRole('link',{name:'Open Reken & Bouw',exact:true}).tap();
+    await phone.getByRole('navigation',{name:'Kies een vak'}).getByRole('link',{name:'Rekenen',exact:true}).tap();
     await phone.waitForURL(base+'/rekenen/start/index.html');
     assert.equal(await phone.locator('h1').innerText(),'Rekenhuis');
     await phone.goBack();
