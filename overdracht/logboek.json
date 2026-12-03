@@ -2570,5 +2570,26 @@
       "natuurkunde/krachten/krachten-tekenen.html",
       "natuurkunde/krachten/krachten-samenstellen.html"
     ]
+  },
+  {
+    "id": "bindingen-polariteit",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: polaire bindingen en ruimtelijke bouw",
+    "omschrijving": "Bekijk moleculen zoals water, ammoniak en CO₂ in 3D, met vrije elektronenparen en δ+ en δ−. Voorspel of een molecuul een dipool is en oefen met elektronegativiteit en de ruimtelijke bouw.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      974
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/app.js",
+      "scheikunde/bindingen/beeld.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
   }
 ]
