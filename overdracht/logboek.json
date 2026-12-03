@@ -2550,5 +2550,25 @@
       "wiskunde/rekenlab/uitleg/meten.mjs",
       "wiskunde/rekenlab/uitleg/verbanden.mjs"
     ]
+  },
+  {
+    "id": "krachten-tabwissel",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: tekening blijft staan op je telefoon",
+    "omschrijving": "Ging je tijdens een ronde naar Vrij proberen en weer terug, dan verdween op een telefoon de tekening. Dat is opgelost in Krachten tekenen en Krachten samenstellen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      971
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-samenstellen.html"
+    ]
   }
 ]

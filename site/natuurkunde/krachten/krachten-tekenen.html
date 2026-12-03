@@ -1382,7 +1382,7 @@ var PROG=lees('voortgang',{}),R=null;
 function info(label,html){return '<details class="info"><summary aria-label="'+esc(label)+'"><span aria-hidden="true">?</span></summary><div>'+html+'</div></details>'}
 function zetHash(h){try{history.replaceState(null,'',h||(location.pathname+location.search))}catch(e){}}
 function oefStaat(){
-  var oef=S.modus==='oefenen',pad=oef&&(!R||R.klaar);
+  var oef=S.modus==='oefenen',pad=oef&&(!R||!!R.klaar);
   $('leerpad').hidden=!pad;$('taakblok').hidden=pad;document.body.classList.toggle('leerpad-actief',pad);
   if(pad){afbreken();$('scene').innerHTML=sDoos();['herkenPijlen','punten','oplossing','notities','markering'].forEach(function(id){$(id).innerHTML=''});$('bediening').textContent='Kies links een onderdeel. In deze tekening teken je straks de krachtpijlen.'}$('rondekop').hidden=!(oef&&R&&!R.klaar);
   if(oef&&!R)renderLeerpad();else if(oef&&R&&R.klaar)renderResultaat();
