@@ -118,6 +118,14 @@ function l5(){
     stappen:[keuze('Wat is de massaverhouding brandstof : CO₂?',`${fmt(v.links,0)} : ${fmt(v.rechts,0)}`,[`${fmt(v.links,0)} : ${fmt(v.rechts,0)}`,`${fmt(b.mb,0)} : ${fmt(MCO2,0)}`,`${b.kb} : ${b.kc}`,`${fmt(v.rechts,0)} : ${fmt(v.links,0)}`],{hint:`Coëfficiënt × molecuulmassa: ${b.kb} × ${fmt(b.mb)} u en ${b.kc} × 44,0 u.`,na:{toon:1}}),
       keuze('Bereken de massa CO₂.',`${fmt(uit)} kg`,fout.map(x=>x+' kg'),{kern:true,hint:`massa CO₂ = ${kg} × ${fmt(v.rechts,0)} : ${fmt(v.links,0)}.`,na:{toon:2}})]};
 }
+/* ---------- reacties die je met deeltjes kunt bekijken (gedeeld/reactie-animatie.js) ---------- */
+const FASE={octaan:'(l)',methaan:'(g)',propaan:'(g)'};
+export const REACTIES=[
+  ...BRANDSTOFREKEN.map(b=>({id:'brand-'+b.id,naam:`${b.naam} verbranden`,vgl:b.vgl.replace(/(\d+ )?([A-Z][^ ]*)/g,(m,n,f)=>(n||'')+f+(f===b.f?FASE[b.id]:'(g)')),groep:'Fossiele brandstoffen'})),
+  {id:'brand-steenkool',naam:'steenkool (koolstof) verbranden',vgl:'C(s) + O₂(g) → CO₂(g)',groep:'Fossiele brandstoffen'},
+];
+export const reactie=id=>REACTIES.find(r=>r.id===id);
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5};
-export function maakVraag(level){const id=level===6?kies([1,2,3,4,5]):level;const q=GEN[id]();q.level=id;return q;}
+export function maakVraag(level){const id=level===6?kies([1,2,3,4,5]):level;const q=GEN[id]();q.level=id;
+  if(q.beeld?.modus==='reken')q.reactie='brand-'+q.beeld.b;else if(q.tag==='CO₂-gehalte'||q.tag==='bron'&&q.ask.startsWith('Koolstofdioxide'))q.reactie='brand-methaan';return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}
