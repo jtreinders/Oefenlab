@@ -2431,5 +2431,25 @@
       "toetslab/banken/rekenen-met-letters.vragen.js",
       "img/letterslab.jpg"
     ]
+  },
+  {
+    "id": "ontleden-deeltjes",
+    "publicatiedatum": null,
+    "titel": "Ontleden en aantonen: reacties met deeltjes",
+    "omschrijving": "Bij Ontleden en aantonen kun je nu elke reactie als deeltjes bekijken: van suiker ontleden tot kalkwater dat troebel wordt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/ontleden/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      961
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/ontleden/index.html",
+      "scheikunde/ontleden/kern.js"
+    ]
   }
 ]
