@@ -397,6 +397,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/herleidlab.html"
   },
   {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Rekenen met letters",
+    schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg en reken met machten, breuken met letters en de wetenschappelijke notatie.",
+    plaatje: "img/letterslab.jpg",
+    bestand: "wiskunde/letterslab.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Sinus, cosinus, tangens",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",

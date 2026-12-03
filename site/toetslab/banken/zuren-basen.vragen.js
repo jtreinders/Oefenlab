@@ -12,7 +12,7 @@ const ONTKALKEN='In de waterkoker van Noor zit een witte laag kalkaanslag. Kalka
 
 TOETSLAB.add({
  foutsoorten:{
-  phrichting:{t:'Je haalt de richting van de pH-schaal door elkaar',tip:'Onder 7 is zuur, 7 is neutraal, boven 7 is basisch. Hoe zuurder, hoe lager de pH. Verdunnen schuift de pH altijd richting 7.'},
+  phrichting:{t:'Je haalt de richting van de pH-schaal door elkaar',tip:'Onder 7 is zuur, 7 is neutraal, boven 7 is basisch. Hoe zuurder, hoe lager de pH. Verdunnen met water brengt de pH dichter bij 7, maar nooit voorbij 7.'},
   ammonia:{t:'Je haalt ammoniak en ammonia door elkaar',tip:'Ammoniak is het gas NH₃(g). Ammonia is een oplossing van dat gas in water: NH₃(aq).'},
   zbdeeltje:{t:'Je kiest het verkeerde zuur- of basedeeltje',tip:'Het zuurdeeltje is H⁺. Het basedeeltje is OH⁻, O²⁻, CO₃²⁻ of NH₃. Na⁺, Ca²⁺, Cl⁻ en NO₃⁻ doen niet mee: dat zijn tribune-ionen.'},
   titratie:{t:'Je slaat een stap over bij het titratiestappenplan',tip:'Reken eerst het aantal mg uit (verbruik × mg per mL). Deel dan door het aantal mL in de erlenmeyer. Reken pas daarna om naar de gevraagde eenheid.'},

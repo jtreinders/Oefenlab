@@ -204,6 +204,9 @@ window.LEREN_LABS = [
   { id: 'herleidlab', titel: 'Herleiden', vak: 'wiskunde', bestand: '../wiskunde/herleidlab.html',
     banken: [{ bank: 'herleiden', ld: ['haak', 'twee', 'merk', 'breuk', 'gebr', 'wortel', 'wvgl', 'afspl'] }] },
 
+  { id: 'letterslab', titel: 'Rekenen met letters', vak: 'wiskunde', bestand: '../wiskunde/letterslab.html', oefen: 'tab',
+    banken: [{ bank: 'rekenen-met-letters', ld: ['termen', 'product', 'haakjes', 'machten', 'breuken', 'wetnot'] }] },
+
   { id: 'ongelijkhedenlab', titel: 'Ongelijkheden', vak: 'wiskunde', bestand: '../wiskunde/ongelijkhedenlab.html',
     banken: [{ bank: 'ongelijkheden', ld: ['lin', 'int', 'graf', 'kw', 'bijz'] }] },
 
