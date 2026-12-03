@@ -180,6 +180,17 @@ window.LEREN_LABS = [
   { id: 'stoomlab', titel: 'Stoom en warmte', vak: 'techniek', bestand: '../techniek/stoomlab/', oefen: 'hash',
     banken: [{ bank: 'stoom-en-warmte', ld: ['warmtemotor', 'stoom', 'stoommachine', 'vulling', 'arbeid', 'stirling', 'rendement', 'centrale'] }] },
 
+  { id: 'hydraulieklab', titel: 'Hydrauliek', vak: 'techniek', bestand: '../techniek/hydraulieklab/', oefen: 'hash',
+    banken: [{ bank: 'hydrauliek', ld: ['onderdelen', 'ventiel', 'druk', 'pascal', 'debiet', 'vermogen', 'storingen'] }] },
+  { id: 'transmissielab', titel: 'Overbrengingen', vak: 'techniek', bestand: '../techniek/transmissielab/', oefen: 'hash',
+    banken: [{ bank: 'overbrengingen', ld: ['onderdelen', 'richting', 'verhouding', 'toerental', 'koppel', 'versnelling', 'differentieel'] }] },
+  { id: 'warmtepomplab', titel: 'Warmtepomp en koelkast', vak: 'techniek', bestand: '../techniek/warmtepomplab/', oefen: 'hash',
+    banken: [{ bank: 'warmtepomp', ld: ['onderdelen', 'kringloop', 'balans', 'cop', 'kelvin', 'kosten', 'begrip'] }] },
+  { id: 'plclab', titel: 'Besturen met een PLC', vak: 'techniek', bestand: '../techniek/plclab/', oefen: 'hash',
+    banken: [{ bank: 'plc', ld: ['io', 'contact', 'logica', 'zelfhouding', 'timer', 'lezen', 'storing'] }] },
+  { id: 'laslab', titel: 'Lassen', vak: 'techniek', bestand: '../techniek/laslab/', oefen: 'hash',
+    banken: [{ bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
+
   /* ---------- hoger onderwijs ---------- */
   { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
     banken: [{ bank: 'atoombouw', ld: ['kwantumgetallen', 'vormen', 'vulvolgorde', 'configuratie', 'edelgas', 'hund', 'ionen'] }] },
