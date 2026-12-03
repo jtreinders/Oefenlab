@@ -2451,5 +2451,24 @@
       "scheikunde/ontleden/index.html",
       "scheikunde/ontleden/kern.js"
     ]
+  },
+  {
+    "id": "rekenlab-uitleg-verhoudingen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle verhoudingen en procenten",
+    "omschrijving": "In Rekenen heeft elke vaardigheid over verhoudingen, procenten, schaal en snelheid nu een eigen uitleg. Je ziet een uitgewerkt voorbeeld in stappen en een veelgemaakte fout. Er staat ook een opdracht om het toe te passen en te herhalen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      952
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/verhoudingen.mjs"
+    ]
   }
 ]
