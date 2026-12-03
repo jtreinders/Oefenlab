@@ -2629,5 +2629,24 @@
       "scheikunde/bindingen/beeld.js",
       "toetslab/banken/bindingen.vragen.js"
     ]
+  },
+  {
+    "id": "kwadratische-labopmaak",
+    "publicatiedatum": null,
+    "titel": "Kwadratische vergelijkingen: tabbladen zoals in de andere labs",
+    "omschrijving": "Oefenen, Vrij proberen en Uitleg staan nu rechtsboven, net als in de andere labs. Je begint bij de paraboolverkenner.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/kwadratische-vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      972
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/kwadratische-vergelijkingen/index.html"
+    ]
   }
 ]
