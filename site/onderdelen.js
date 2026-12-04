@@ -1694,6 +1694,14 @@ window.ONDERDELEN = [
     tekst: "Volg een wetsvoorstel van idee tot Staatsblad. Dien amendementen in en ontdek wat de Eerste Kamer mag.",
     plaatje: "img/wetgeving.jpg",
     bestand: "maatschappijleer/wetgeving/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Bestuurslagen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Gemeente, waterschap, provincie, Rijk en Europese Unie: wie is gekozen, wie bestuurt en wie gaat waarover?",
+    plaatje: "img/bestuurslagen.jpg",
+    bestand: "maatschappijleer/bestuurslagen/"
   }
 
 

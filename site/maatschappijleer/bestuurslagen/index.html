@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestuurslagen</title>
+<meta name="description" content="Gemeente, provincie, waterschap, Rijk en Europese Unie: wie beslist waarover, wie is gekozen en wie is benoemd?">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto}
+.stage svg g.laag{cursor:pointer}
+.stage svg g.laag:focus{outline:none}
+.stage svg g.laag:focus-visible rect.band{stroke:#16233b;stroke-width:3}
+dl.feiten{display:grid;grid-template-columns:minmax(9em,auto) 1fr;gap:6px 14px;margin:8px 0}
+dl.feiten dt{font-weight:700;color:var(--muted)}
+dl.feiten dd{margin:0}
+ul.taken{columns:2;column-gap:24px;margin:6px 0;padding-left:1.2em}
+table.over{width:100%;border-collapse:collapse;font-size:.9rem}
+table.over th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:5px;border-bottom:1px solid var(--line)}
+table.over td{padding:5px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap{overflow-x:auto}
+@media (max-width:520px){dl.feiten{grid-template-columns:1fr}dl.feiten dd{margin-bottom:6px}ul.taken{columns:1}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Bestuurslagen <small>wie beslist waarover?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De bestuurslagen">
+      <div class="stage" id="stage"><svg id="lagen" viewBox="0 0 400 420" role="img" aria-label="Vijf bestuurslagen"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Wat het lab laat zien.</b> Vijf bestuurslagen met per laag de gekozen volksvertegenwoordiging, het dagelijks bestuur, de benoemde voorzitter, voorbeelden van taken en eigen belastingen. Kiezers kiezen de gemeenteraad, Provinciale Staten, het algemeen bestuur van het waterschap, de Tweede Kamer en het Europees Parlement. De leden van Provinciale Staten kiezen samen met de kiescolleges (Caribisch Nederland en Nederlanders in het buitenland) de Eerste Kamer. Burgemeester, Commissaris van de Koning en dijkgraaf worden benoemd door de Kroon.</p>
+    <p><b>Vereenvoudigingen.</b> Taken zijn voorbeelden; veel onderwerpen worden door meer lagen samen geregeld (bijvoorbeeld: de wet komt van het Rijk, de uitvoering bij de gemeente). In de oefenvragen staat alleen de laag die het onderwerp in de praktijk regelt of uitvoert. Caribisch Nederland (openbare lichamen) en de gemeenschappelijke regelingen tussen gemeenten zitten er niet in.</p>
+    <p><b>Bronnen.</b> Rijksoverheid (taken van gemeenten, provincies en waterschappen); Parlement.com; Eerste Kamer en Kiesraad (verkiezing Eerste Kamer en kiescolleges). Leerdoelen: examenprogramma maatschappijleer en SLO-kerndoelen burgerschap.</p>
+  </details>
+</div>
+<script type="module">
+import {maakOefenen,keuzestap,schud,kies} from '../oefenkern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='bestuurslagen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+
+/* ---------- inhoud ---------- */
+const LAGEN=[
+  {id:'eu',naam:'Europese Unie',kort:'EU',kleur:'#1e3a8a',
+   gekozen:{naam:'Europees Parlement',door:'de kiezers in alle EU-landen',termijn:'elke 5 jaar'},
+   bestuur:{naam:'Europese Commissie',uitleg:'Doet voorstellen voor Europese regels en controleert of landen zich eraan houden.'},
+   voorzitter:{naam:'Voorzitter van de Europese Commissie',door:'voorgedragen door de regeringsleiders, gekozen door het Europees Parlement'},
+   extra:'De Raad van de EU (ministers van alle landen) beslist samen met het Europees Parlement over Europese wetten.',
+   taken:['Regels voor de interne markt: vrij handelen tussen EU-landen','Handelsverdragen met landen buiten de EU','Geen extra kosten voor bellen in een ander EU-land (roaming)','Landbouwsubsidies (het gemeenschappelijk landbouwbeleid)','Eisen voor de veiligheid van producten'],
+   belasting:[]},
+  {id:'rijk',naam:'Rijk',kort:'Rijk',kleur:'#86198f',
+   gekozen:{naam:'Tweede Kamer',door:'de kiezers',termijn:'elke 4 jaar (of eerder)'},
+   gekozen2:{naam:'Eerste Kamer',door:'de leden van Provinciale Staten en de kiescolleges',termijn:'elke 4 jaar'},
+   bestuur:{naam:'Regering (Koning en ministers)',uitleg:'Het kabinet (ministers en staatssecretarissen) bestuurt het land en maakt wetsvoorstellen.'},
+   voorzitter:{naam:'Minister-president',door:'benoemd door de Koning na de kabinetsformatie'},
+   taken:['Defensie (het leger)','De AOW (pensioen van de overheid)','Wetten over onderwijs en geld voor scholen','De nationale politie','Buitenlandse zaken en ambassades'],
+   belasting:['Inkomstenbelasting','Btw (belasting op wat je koopt)']},
+  {id:'prov',naam:'Provincie',kort:'Provincie',kleur:'#0e7490',
+   gekozen:{naam:'Provinciale Staten',door:'de kiezers in de provincie',termijn:'elke 4 jaar'},
+   bestuur:{naam:'Gedeputeerde Staten',uitleg:'De gedeputeerden en de Commissaris van de Koning besturen de provincie.'},
+   voorzitter:{naam:'Commissaris van de Koning',door:'benoemd door de Kroon (de regering)'},
+   taken:['Provinciale wegen','Natuurgebieden','Streekbussen en regionale treinen (concessies)','Toezicht op de gemeenten','Ruimte in de regio: waar komen wegen, natuur en windmolens'],
+   belasting:['Opcenten op de motorrijtuigenbelasting (wegenbelasting)']},
+  {id:'water',naam:'Waterschap',kort:'Waterschap',kleur:'#0369a1',
+   gekozen:{naam:'Algemeen bestuur',door:'de kiezers in het gebied van het waterschap',termijn:'elke 4 jaar, op dezelfde dag als Provinciale Staten'},
+   bestuur:{naam:'Dagelijks bestuur',uitleg:'Het dagelijks bestuur en de dijkgraaf zorgen voor het werk van het waterschap.'},
+   voorzitter:{naam:'Dijkgraaf',door:'benoemd door de Kroon (de regering)'},
+   taken:['Dijken onderhouden','Het waterpeil in sloten en kanalen regelen','Afvalwater uit het riool zuiveren','Zorgen voor schoon oppervlaktewater'],
+   belasting:['Waterschapsbelasting']},
+  {id:'gem',naam:'Gemeente',kort:'Gemeente',kleur:'#a16207',
+   gekozen:{naam:'Gemeenteraad',door:'de kiezers in de gemeente',termijn:'elke 4 jaar'},
+   bestuur:{naam:'College van burgemeester en wethouders',uitleg:'De burgemeester en de wethouders besturen de gemeente. De gemeenteraad kiest de wethouders.'},
+   voorzitter:{naam:'Burgemeester',door:'benoemd door de Kroon (de regering), op aanbeveling van de gemeenteraad'},
+   taken:['Een paspoort of id-kaart aanvragen','Bijstand (een uitkering als je geen inkomen hebt)','Afval ophalen','Speeltuinen en parken','Jeugdzorg','Hulp in huis voor ouderen en mensen met een beperking','Vergunning om een dakkapel te bouwen'],
+   belasting:['Onroerendezaakbelasting (ozb)','Afvalstoffenheffing','Hondenbelasting']},
+];
+const L=id=>LAGEN.find(l=>l.id===id);
+/* Functies: wie kiest of benoemt ze? */
+const FUNCTIES=[
+  {f:'Gemeenteraad',l:'gem',w:'kiezers'},{f:'Provinciale Staten',l:'prov',w:'kiezers'},{f:'Tweede Kamer',l:'rijk',w:'kiezers'},
+  {f:'Europees Parlement',l:'eu',w:'kiezers'},{f:'Algemeen bestuur van het waterschap',l:'water',w:'kiezers'},
+  {f:'Burgemeester',l:'gem',w:'kroon'},{f:'Commissaris van de Koning',l:'prov',w:'kroon'},{f:'Dijkgraaf',l:'water',w:'kroon'},
+  {f:'Eerste Kamer',l:'rijk',w:'ps'},{f:'Wethouders',l:'gem',w:'raad'},{f:'Gedeputeerden',l:'prov',w:'staten'},
+];
+const WIE={kiezers:'Gekozen door de kiezers',kroon:'Benoemd door de Kroon (de regering)',ps:'Gekozen door de leden van Provinciale Staten (en de kiescolleges)',raad:'Gekozen door de gemeenteraad',staten:'Gekozen door Provinciale Staten'};
+const ORGANEN=[
+  {o:'Gemeenteraad',l:'gem',r:'vv'},{o:'College van burgemeester en wethouders',l:'gem',r:'best'},
+  {o:'Provinciale Staten',l:'prov',r:'vv'},{o:'Gedeputeerde Staten',l:'prov',r:'best'},
+  {o:'Algemeen bestuur van het waterschap',l:'water',r:'vv'},{o:'Dagelijks bestuur van het waterschap',l:'water',r:'best'},
+  {o:'Tweede Kamer',l:'rijk',r:'vv'},{o:'Eerste Kamer',l:'rijk',r:'vv'},{o:'Ministerraad',l:'rijk',r:'best'},
+  {o:'Europees Parlement',l:'eu',r:'vv'},{o:'Europese Commissie',l:'eu',r:'best'},
+];
+
+/* ---------- niveau en tabbladen ---------- */
+let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
+zetNiv(NIV);
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
+function kiesTab(t){TAB=t;clearTimeout(speel);speel=null;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- het beeld: vijf lagen ---------- */
+/** opties: actief (laag-id), verberg (true = geen namen in de vakjes, voor oefenvragen), pijlEK */
+function lagen({actief=null,verberg=false,pijlEK=false,klik=false}={}){
+  const x0=10,w=380,h=66,gap=10;let s='';
+  LAGEN.forEach((l,i)=>{const y=6+i*(h+gap),on=l.id===actief,dim=actief&&!on;
+    s+=`<g class="laag" data-laag="${l.id}" ${klik?`tabindex="0" role="button" aria-label="${esc(l.naam)}"`:''} opacity="${dim?.45:1}">
+      <rect class="band" x="${x0}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on?'#f7e6f6':'#fff'}" stroke="${on?'#86198f':'#c8cfdb'}" stroke-width="${on?3:1.5}"/>
+      <rect x="${x0}" y="${y}" width="10" height="${h}" rx="4" fill="${l.kleur}"/>
+      <text x="${x0+20}" y="${y+22}" font-size="15" font-weight="700" fill="#16233b">${esc(l.naam)}</text>
+      <rect x="${x0+20}" y="${y+30}" width="168" height="28" rx="6" fill="#fff" stroke="${l.kleur}" stroke-width="1.5"/>
+      <text x="${x0+104}" y="${y+48}" font-size="11.5" text-anchor="middle" fill="#16233b">${verberg?'gekozen: ?':esc(l.gekozen.naam)}</text>
+      <rect x="${x0+198}" y="${y+30}" width="172" height="28" rx="6" fill="${l.kleur}" fill-opacity=".12" stroke="${l.kleur}" stroke-width="1.5"/>
+      <text x="${x0+284}" y="${y+48}" font-size="11.5" text-anchor="middle" fill="#16233b">${verberg?'bestuur: ?':esc(l.bestuur.naam.replace('College van burgemeester en wethouders','Burgemeester en wethouders').replace(' (Koning en ministers)',''))}</text>
+      <text x="${x0+w-10}" y="${y+22}" font-size="11" text-anchor="end" fill="#475569">${verberg?'':esc(l.gekozen.termijn.split(',')[0])}</text></g>`;});
+  if(pijlEK){const yP=6+2*(h+gap)+44,yR=6+1*(h+gap)+44;s+=`<path d="M${x0+30} ${yP-14} C ${x0-4} ${yP-30}, ${x0-4} ${yR+20}, ${x0+30} ${yR+14}" fill="none" stroke="#86198f" stroke-width="2.5" marker-end="url(#pk)"/><text x="${x0+110}" y="${6+2*(h+gap)+22}" font-size="11" font-weight="700" fill="#86198f">↑ kiezen de Eerste Kamer</text>`;}
+  $('#lagen').innerHTML=`<defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#86198f"/></marker></defs>`+s;
+  $('#lagen').setAttribute('aria-label','Vijf bestuurslagen van groot naar klein: Europese Unie, Rijk, provincie, waterschap, gemeente'+(actief?`. Gekozen: ${L(actief).naam}`:''));
+  if(klik)$('#lagen').querySelectorAll('g.laag').forEach(g=>{g.onclick=()=>{V.laag=g.dataset.laag;bewaar('vrij',V);renderVrij();};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();}};});
+}
+
+/* ---------- Vrij proberen ---------- */
+let V=lees('vrij',null);if(!V||!L(V.laag))V={laag:'gem',taak:''};
+const ALLE_TAKEN=LAGEN.flatMap(l=>l.taken.map(t=>({t,l:l.id}))).sort((a,b)=>a.t.localeCompare(b.t,'nl'));
+function renderVrij(){
+  const l=L(V.laag),gevonden=ALLE_TAKEN.find(x=>x.t===V.taak);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een laag in de lijst of klik op een laag in het schema. Je ziet wie er gekozen is, wie bestuurt en welke taken die laag heeft. Of zoek een taak op en kijk wie erover gaat.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Ontdek wie waarover beslist.</p>
+    <div class="pick"><div class="picklabel">Kies een bestuurslaag <span>(${LAGEN.length} lagen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige laag">←</button>
+      <select id="vkies" aria-label="Bestuurslaag">${LAGEN.map(x=>`<option value="${x.id}" ${x.id===l.id?'selected':''}>${esc(x.naam)}</option>`).join('')}</select>
+      <button type="button" class="btn sec" id="vvolg" aria-label="Volgende laag">→</button></div></div></section>
+  <section class="card"><h2>${esc(l.naam)}</h2>
+    <dl class="feiten">
+      <dt>Gekozen</dt><dd><b>${esc(l.gekozen.naam)}</b>, door ${esc(l.gekozen.door)}, ${esc(l.gekozen.termijn)}.</dd>
+      ${l.gekozen2?`<dt>Ook gekozen</dt><dd><b>${esc(l.gekozen2.naam)}</b>, door ${esc(l.gekozen2.door)}, ${esc(l.gekozen2.termijn)}.</dd>`:''}
+      <dt>Bestuur</dt><dd><b>${esc(l.bestuur.naam)}</b>. ${esc(l.bestuur.uitleg)}</dd>
+      <dt>Voorzitter</dt><dd><b>${esc(l.voorzitter.naam)}</b>, ${esc(l.voorzitter.door)}.</dd>
+      ${l.extra&&NIV==='havo'?`<dt>Let op</dt><dd>${esc(l.extra)}</dd>`:''}
+      <dt>Eigen belasting</dt><dd>${l.belasting.length?l.belasting.map(esc).join(', '):'Geen belasting die burgers rechtstreeks aan de EU betalen.'}</dd>
+    </dl>
+    <h3>Voorbeelden van taken</h3><ul class="taken">${l.taken.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+  <section class="card"><h2>Wie gaat erover?</h2><p>Kies een taak. Het schema laat zien welke laag het regelt.</p>
+    <select id="taak" class="field" aria-label="Taak" style="width:100%;min-height:44px;font:inherit;padding:.4em;border:2px solid var(--line);border-radius:10px"><option value="">Kies een taak…</option>${ALLE_TAKEN.map(x=>`<option ${x.t===V.taak?'selected':''}>${esc(x.t)}</option>`).join('')}</select>
+    <div class="fb ${gevonden?'info':''}" aria-live="polite">${gevonden?`<b>${esc(L(gevonden.l).naam)}.</b> Dit regelt ${lidwoord(L(gevonden.l))}: ${esc(gevonden.t.toLowerCase())}.`:''}</div></section>`;
+  lagen({actief:gevonden?gevonden.l:l.id,klik:true,pijlEK:l.id==='rijk'||l.id==='prov'});
+  caption(gevonden?L(gevonden.l).naam:l.naam,'Klik op een laag in het schema om die te bekijken.');
+  const zet=id=>{V.laag=id;V.taak='';bewaar('vrij',V);renderVrij();};
+  $('#vkies').onchange=e=>zet(e.target.value);
+  const i=LAGEN.indexOf(l);$('#vvor').onclick=()=>zet(LAGEN[(i-1+LAGEN.length)%LAGEN.length].id);$('#vvolg').onclick=()=>zet(LAGEN[(i+1)%LAGEN.length].id);
+  $('#taak').onchange=e=>{V.taak=e.target.value;const g=ALLE_TAKEN.find(x=>x.t===V.taak);if(g)V.laag=g.l;bewaar('vrij',V);renderVrij();$('#taak').focus();};
+}
+
+/* ---------- Oefenen ---------- */
+const lagenKeuze=(goedId,uitleg)=>LAGEN.map(l=>({t:l.naam,ok:l.id===goedId,fout:uitleg?uitleg(l):''}));
+const lidwoord=l=>({eu:'de Europese Unie',rijk:'het Rijk',prov:'de provincie',water:'het waterschap',gem:'de gemeente'})[l.id];
+function vraag(type,niv){
+  if(type==='taak'){const x=kies(ALLE_TAKEN),l=L(x.l);
+    return {tag:'taken',ask:'Welke bestuurslaag regelt dit?',big:x.t,samenvatting:`${x.t}: ${l.naam}`,
+      beeld(){lagen({verberg:false});caption('Welke laag?','Denk aan de schaal: gaat het om je straat, je regio, het hele land of heel Europa?');},
+      na(){lagen({actief:l.id});caption(l.naam,x.t);},
+      stappen:[keuzestap('Kies de bestuurslaag','Klein en dichtbij (je straat, je huis) is vaak de gemeente. Het hele land is het Rijk. Water en dijken: het waterschap.',
+        lagenKeuze(l.id,k=>`Dit regelt niet ${lidwoord(k)}.`),{goedTekst:`${x.t}: dat regelt ${lidwoord(l)}.`})]};}
+  if(type==='kiezen'){const L2=FUNCTIES.filter(f=>niv==='havo'||!['Gedeputeerden'].includes(f.f)),x=kies(L2);
+    const opties=Object.entries(WIE).filter(([k])=>niv==='havo'||k!=='staten');
+    const fout=schud(opties.filter(([k])=>k!==x.w)).slice(0,3);
+    return {tag:'gekozen of benoemd',ask:`Hoe komt iemand in deze functie?`,big:x.f,samenvatting:`${x.f}: ${WIE[x.w].toLowerCase()}`,
+      beeld(){lagen({actief:x.l});caption(L(x.l).naam,x.f);},na(){lagen({actief:x.l,pijlEK:x.w==='ps'});},
+      stappen:[keuzestap('Kies het juiste antwoord','Volksvertegenwoordigers (raad, Staten, Kamer, parlement) kiezen de kiezers. Voorzitters zoals de burgemeester worden benoemd.',
+        [{t:WIE[x.w],ok:true},...fout.map(([,t])=>({t}))])]};}
+  if(type==='orgaan'){const x=kies(ORGANEN),l=L(x.l);
+    return {tag:'organen',ask:'Bij welke bestuurslaag hoort dit?',big:x.o,samenvatting:`${x.o}: ${l.naam}`,
+      beeld(){lagen({verberg:true});caption('Bij welke laag?','De namen in het schema zijn verborgen.');},na(){lagen({actief:l.id});caption(l.naam,x.o);},
+      stappen:[keuzestap('Kies de bestuurslaag','Staten horen bij de provincie, de Kamers bij het Rijk, de raad bij de gemeente.',lagenKeuze(l.id))]};}
+  if(type==='belasting'){const L2=LAGEN.flatMap(l=>l.belasting.map(b=>({b,l:l.id}))),x=kies(L2),l=L(x.l);
+    return {tag:'belastingen',ask:'Wie heft deze belasting?',big:x.b,samenvatting:`${x.b}: ${l.naam}`,
+      beeld(){lagen({verberg:true});caption('Wie heft het?','');},na(){lagen({actief:l.id});caption(l.naam,x.b);},
+      stappen:[keuzestap('Kies de bestuurslaag','Belasting op je huis en je afval: gemeente. Op je inkomen en je boodschappen: Rijk. Voor water: waterschap.',lagenKeuze(l.id).filter(o=>o.t!=='Europese Unie'))]};}
+  // rol: volksvertegenwoordiging of bestuur?
+  const x=kies(ORGANEN),l=L(x.l);
+  return {tag:'rol',ask:`${x.o} (${l.naam.toLowerCase()})`,big:'Volksvertegenwoordiging of bestuur?',samenvatting:`${x.o}: ${x.r==='vv'?'volksvertegenwoordiging':'bestuur'}`,
+    beeld(){lagen({actief:l.id});caption(l.naam,'');},
+    stappen:[keuzestap('Kies de rol','De volksvertegenwoordiging is gekozen en controleert. Het bestuur voert uit en neemt dagelijkse beslissingen.',
+      [{t:'Volksvertegenwoordiging: gekozen, stelt regels vast en controleert',ok:x.r==='vv',fout:'Dit orgaan voert uit; het is niet zelf gekozen door de kiezers.'},{t:'Bestuur: voert uit en beslist over dagelijkse zaken',ok:x.r==='best',fout:'Dit orgaan is gekozen en controleert het bestuur.'}])]};
+}
+const LEVELS=[
+  {id:1,title:'Wie gaat erover?',ex:'paspoort → gemeente',desc:'Welke laag regelt deze taak?',type:'taak'},
+  {id:2,title:'Gekozen of benoemd?',ex:'burgemeester: benoemd',desc:'Hoe komt iemand in deze functie?',type:'kiezen'},
+  {id:3,title:'Welke laag?',ex:'Provinciale Staten → provincie',desc:'Bij welke laag hoort dit orgaan?',type:'orgaan'},
+  {id:4,title:'Belastingen',ex:'ozb → gemeente',desc:'Wie heft deze belasting?',type:'belasting'},
+  {id:5,title:'Controleren of besturen?',ex:'gemeenteraad: controleert',desc:'Volksvertegenwoordiging of bestuur?',type:'rol'},
+  {id:6,title:'Alles door elkaar',ex:'gemengd',desc:'Vragen uit alle onderdelen.',type:'mix'},
+];
+const OEF=maakOefenen({app:APP,levels:LEVELS,maakVraag:vraag,links:$('#left'),scoreEl:$('#score'),niveau:()=>NIV,
+  beeldStart(){lagen();caption('Oefenen','Kies een onderdeel.');}});
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+  {t:'Vijf bestuurslagen',p:'Nederland wordt bestuurd op vijf niveaus: de <b>gemeente</b>, het <b>waterschap</b>, de <b>provincie</b>, het <b>Rijk</b> en de <b>Europese Unie</b>. Hoe groter het gebied, hoe hoger de laag.',b:{}},
+  {t:'De gemeente',p:'De gemeente is het dichtst bij je. Je kiest de <b>gemeenteraad</b>. De raad kiest de wethouders. De <b>burgemeester</b> wordt benoemd door de Kroon. De gemeente regelt bijvoorbeeld je paspoort, het afval en de bijstand.',b:{actief:'gem'}},
+  {t:'Het waterschap',p:'Een groot deel van Nederland ligt onder zeeniveau. Het <b>waterschap</b> zorgt voor dijken, het waterpeil en schoon water. Je kiest het algemeen bestuur. De <b>dijkgraaf</b> wordt benoemd door de Kroon.',b:{actief:'water'}},
+  {t:'De provincie',p:'Er zijn 12 provincies. Je kiest <b>Provinciale Staten</b>. De provincie regelt provinciale wegen, natuur en streekbussen. De <b>Commissaris van de Koning</b> wordt benoemd door de Kroon.',b:{actief:'prov'}},
+  {t:'Provinciale Staten kiezen de Eerste Kamer',p:'De leden van Provinciale Staten kiezen samen met de kiescolleges de <b>Eerste Kamer</b>. Daarom gaat de verkiezing voor Provinciale Staten ook over de landelijke politiek.',b:{actief:'prov',pijlEK:true}},
+  {t:'Het Rijk',p:'Het Rijk bestuurt heel Nederland. Je kiest de <b>Tweede Kamer</b>. De <b>regering</b> (Koning en ministers) bestuurt. Het Rijk regelt bijvoorbeeld defensie, de AOW en de inkomstenbelasting.',b:{actief:'rijk',pijlEK:true}},
+  {t:'De Europese Unie',p:'Nederland is lid van de <b>Europese Unie</b>. Elke vijf jaar kies je het <b>Europees Parlement</b>. De <b>Europese Commissie</b> doet voorstellen. Europese regels gaan bijvoorbeeld over handel tussen landen en de veiligheid van producten.',b:{actief:'eu'}},
+  {t:'Gekozen en benoemd',p:'In elke laag is er een <b>gekozen volksvertegenwoordiging</b> die regels vaststelt en het bestuur <b>controleert</b>. Het <b>bestuur</b> voert uit. De voorzitters van gemeente, provincie en waterschap worden niet gekozen, maar <b>benoemd</b> door de Kroon.',b:{}},
+];
+let W=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+  <section class="card"><h2>Overzicht</h2><div class="tablewrap"><table class="over"><thead><tr><th>Laag</th><th>Gekozen</th><th>Bestuur</th><th>Voorzitter</th></tr></thead><tbody>
+    ${LAGEN.slice().reverse().map(l=>`<tr><td><b>${esc(l.naam)}</b></td><td>${esc(l.gekozen.naam)}${l.gekozen2?' en '+esc(l.gekozen2.naam)+' (indirect)':''}</td><td>${esc(l.bestuur.naam)}</td><td>${esc(l.voorzitter.naam)}</td></tr>`).join('')}
+  </tbody></table></div></section>`;
+  lagen(w.b);caption(w.t,w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');
+  const ga=i=>{W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};const stop=()=>{clearTimeout(speel);speel=null;};
+  $('#wvor').onclick=()=>{stop();ga(W-1);};$('#wvol').onclick=()=>{stop();ga(W+1);};
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}W=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(W<WALK.length-1)speel=setTimeout(()=>{W++;renderUitleg();door();},reduce?1500:4000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1){clearTimeout(speel);speel=null;W++;renderUitleg();}if(e.key==='ArrowLeft'&&W>0){clearTimeout(speel);speel=null;W--;renderUitleg();}});
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
