@@ -460,6 +460,11 @@ function vBoxplot(){
   return {tag:'boxplot aflezen',ask:`De boxplot hoort bij de lengtes van ${vraag==='ka'?'':N+' '}leerlingen.`,big,cap:['Boxplot','De doos loopt van Q1 tot Q3; de streep in de doos is de mediaan.'],
     scene:()=>dBoxplot({titel:'Lengte van leerlingen',k,eenheid:'lengte (cm)',van:Math.floor(k.min/10)*10-5,tot:Math.ceil(k.max/10)*10+5}),steps,res:vraag==='ka'?`kwartielafstand ${nl(k.q3-k.q1)} cm`:`${pct}%`};
 }
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
 function vBoxTekenen(){
   // frequentietabel → vijfgetallensamenvatting → boxplot tekenen (vwo 3, 9.3B)
   const C=kies([{wat:'Aantal doelpunten per wedstrijd',e:'doelpunten',v:[0,1,2,3,4,5,6]},{wat:'Cijfer voor een toets',e:'cijfer',v:[3,4,5,6,7,8,9]},{wat:'Aantal broers en zussen',e:'aantal',v:[0,1,2,3,4,5]}]);
@@ -731,6 +736,10 @@ const WALKS=[
     {t:'1. Vijf getallen',p:'Bereken eerst de <b>vijfgetallensamenvatting</b>: minimum, Q1, mediaan, Q3 en maximum. Bij een frequentietabel tel je de frequenties op om de middelste waarneming te vinden.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
     {t:'2. Getallenlijn',p:'Teken een getallenlijn met een handige verdeling, van iets onder het minimum tot iets boven het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16,toon:false})},
     {t:'3. Doos en snorharen',p:'Teken de <b>doos</b> van Q1 tot Q3, met een streep bij de mediaan. Teken de <b>snorharen</b> van het minimum naar Q1 en van Q3 naar het maximum.',sc:()=>dBoxplot({titel:'Boxplot tekenen',k:kwartielen([3,5,6,7,8,9,10,12,15]),van:0,tot:16})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:'Eerst sorteren',p:'De mediaan is het <b>middelste getal na sorteren</b>. Bij 7, 2, 9, 4, 5 sorteer je eerst: 2, 4, 5, 7, 9. De mediaan is 5.',sc:()=>foutBeeld('7, 2, 9, 4, 5\nmediaan = 9','2, 4, 5, 7, 9\nmediaan = 5')},
+    {t:'Even aantal',p:'Bij een even aantal zijn er twee middelste getallen. Neem het <b>gemiddelde</b> van die twee: bij 3, 5, 8, 10 is de mediaan (5 + 8) : 2 = 6,5.',sc:()=>foutBeeld('3, 5, 8, 10\nmediaan = 5','3, 5, 8, 10\nmediaan = (5 + 8) : 2 = 6,5')},
+    {t:'Spreidingsbreedte',p:'Spreidingsbreedte = grootste − kleinste. Kwartielafstand = Q3 − Q1. Het zijn <b>verschillen</b>, geen getallen uit de rij.',sc:()=>foutBeeld('min 2, max 9\nspreidingsbreedte = 9','min 2, max 9\nspreidingsbreedte = 9 − 2 = 7')}]},
 ];
 let WI=0,W=0,speel=null;
 function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}

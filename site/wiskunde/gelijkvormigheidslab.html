@@ -119,6 +119,12 @@ function getal(s){
 const svg=$('#beeld');
 let SCENE=null;
 function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
 
@@ -626,6 +632,10 @@ const WALKS=[
     {t:'Middenparallel',p:'P is het midden van AC en Q het midden van BC. PQ heet een <b>middenparallel</b>. △CPQ ~ △CAB met factor ½. Dus PQ ∥ AB en <b>PQ = ½ AB</b>.',sc:()=>middenFig('mp',{AB:'9',PQ:'4,5'})},
     {t:'Zwaartelijn',p:'Een <b>zwaartelijn</b> gaat van een hoekpunt naar het midden van de overstaande zijde. De drie zwaartelijnen gaan door één punt: het <b>zwaartepunt</b> Z.',sc:()=>middenFig('zw',{CM:'12',CZ:null,ZM:null})},
     {t:'De verhouding 2 : 1',p:'Z verdeelt elke zwaartelijn in de verhouding <b>2 : 1</b>, met het lange stuk aan de kant van het hoekpunt. CM = 12 geeft CZ = 8 en ZM = 4.',sc:()=>middenFig('zw',{CM:'12',CZ:'8',ZM:'4'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Hele zijde gebruiken",p:"Snavel: AD = 4, DB = 6, DE = 5. De grote driehoek heeft zijde AB = 4 + 6 = 10. Factor 10 : 4, dus BC = <b>12,5</b>.",sc:()=>foutBeeld("BC = 5 · 6 : 4 = 7,5","AB = 4 + 6 = 10\nBC = 5 · 10 : 4 = 12,5")},
+    {t:"Oppervlakte × k²",p:"Vergroot je met factor 3, dan wordt de oppervlakte <b>9 keer</b> zo groot. Een lengte gaat × 3, een oppervlakte × 3².",sc:()=>foutBeeld("opp. 20 cm², k = 3\nnieuw = 60 cm²","opp. 20 cm², k = 3\nnieuw = 20 · 9 = 180 cm²")},
+    {t:"Letters in de goede volgorde",p:"Bij △ABC ~ △PQR hoort A bij P, B bij Q en C bij R. Koppel zijden via de <b>hoeken</b>, niet via de plek in de tekening.",sc:()=>foutBeeld("AB hoort bij QR","AB hoort bij PQ")}]},
 ];
 const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheid',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
   leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a> en het onderdeel <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',

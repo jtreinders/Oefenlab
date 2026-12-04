@@ -244,7 +244,12 @@ const WALKS=[
     {t:'Diagonaalvlak',p:'Het vlak <b>ACGE</b> gaat door twee tegenover elkaar liggende ribben. Het is een <b>rechthoek</b> met zijden AC en AE. AC bereken je met Pythagoras in het grondvlak.',sc:()=>startBeeld()},
     {t:'Coördinaten in de ruimte',p:'Zet A in de oorsprong. Dan heeft G de coördinaten (lengte, breedte, hoogte). Eerst x (opzij), dan y (naar achteren), dan z (omhoog).',sc:()=>{const m=balkModel(5,3,4);const ax=assen(5,3,4);m.lijnen.push(...ax.lijnen);m.letters=m.letters.slice(1).concat(ax.letters);return ruimte(m,'Balk in assenstelsel');}}]},
   {n:'Hoogtelijnen',s:[
-    {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]}];
+    {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Vooraanzicht of bovenaanzicht",p:"Het <b>vooraanzicht</b> zie je als je recht van voren kijkt. Het bovenaanzicht zie je van boven. Een blokje achteraan zie je in het vooraanzicht niet apart.",sc:()=>foutBeeld("vooraanzicht = wat je\nvan boven ziet","vooraanzicht = wat je\nrecht van voren ziet")},
+    {t:"Uitslag met overlap",p:"Bij een uitslag van een kubus mogen twee vlakken na het vouwen <b>niet op elkaar</b> komen. Een rij van 4 met boven en onder elk één vlak werkt wel.",sc:()=>foutBeeld("5 vlakken op een rij","4 op een rij\n+ 1 erboven en 1 eronder")},
+    {t:"Volgorde van coördinaten",p:"Een punt in de ruimte schrijf je als <b>(x, y, z)</b>. De z-coördinaat is de hoogte en staat altijd als laatste.",sc:()=>foutBeeld("P = (hoogte, x, y)","P = (x, y, z)\nz = hoogte")}]},
+];
 
 const LAB={id:'ruimtelab',titel:'Ruimtefiguren',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,renderVrij,
   leerpadNoot:'Oppervlakte en inhoud oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. De lichaamsdiagonaal en "over drie ribben" bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>, hoeken in de ruimte bij <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',
