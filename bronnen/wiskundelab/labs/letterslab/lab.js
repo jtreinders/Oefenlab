@@ -374,6 +374,12 @@ const WALKS=[
     {t:'Grote getallen',p:'4 500 000 = <b>4,5 · 10⁶</b>. Zet de komma na het eerste cijfer. De komma schuift 6 plaatsen: dat is de exponent. Het getal voor de 10-macht ligt <b>tussen 1 en 10</b>.',sc:()=>blad('4 500 000',['= 4,5 · 1 000 000','= 4,5 · 10⁶'])},
     {t:'Kleine getallen',p:'0,00032 = <b>3,2 · 10⁻⁴</b>. De komma schuift 4 plaatsen naar rechts: de exponent is negatief.',sc:()=>blad('0,00032',['= 3,2 · 0,0001','= 3,2 · 10⁻⁴'])},
     {t:'Rekenen',p:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷. Getallen met elkaar, en 10⁴ · 10³ = 10⁷ (exponenten optellen). Komt er 20 · 10⁷ uit, schrijf dan <b>2 · 10⁸</b>.',sc:()=>blad('(4 · 10⁵) · (5 · 10²)',['= 20 · 10⁷','= 2 · 10⁸'])}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Plus of keer",p:"Bij <b>optellen</b> blijft de macht gelijk: a³ + a³ = 2a³. Bij <b>vermenigvuldigen</b> tel je de exponenten op: a³ · a³ = a⁶.",sc:()=>foutBeeld("a³ + a³ = a⁶","a³ + a³ = 2a³\na³ · a³ = a⁶")},
+    {t:"Exponenten bij keer",p:"a³ · a⁴: tel de exponenten op, vermenigvuldig ze niet. Schrijf het uit als je twijfelt: 3 + 4 = 7 factoren.",sc:()=>foutBeeld("a³ · a⁴ = a¹²","a³ · a⁴ = a⁷")},
+    {t:"Getal tot de macht",p:"Bij (2a)³ gaat ook de 2 tot de derde macht: 2³ = 8.",sc:()=>foutBeeld("(2a)³ = 2a³","(2a)³ = 8a³")},
+    {t:"a en b samennemen",p:"3a + 2b kun je niet korter schrijven: a en b zijn <b>niet gelijksoortig</b>.",sc:()=>foutBeeld("3a + 2b = 5ab","3a + 2b blijft 3a + 2b")},
+    {t:"Min voor haakjes",p:"De min geldt voor <b>alle</b> termen tussen de haakjes.",sc:()=>foutBeeld("−(a − 5) = −a − 5","−(a − 5) = −a + 5")}]},
 ];
 
 const LAB={id:'letterslab',titel:'Rekenen met letters',LEVELS,startBeeld,startCap:'Rekenen met letters',WALKS,renderVrij,

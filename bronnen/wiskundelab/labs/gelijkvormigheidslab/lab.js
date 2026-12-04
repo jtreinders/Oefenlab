@@ -307,6 +307,10 @@ const WALKS=[
     {t:'Middenparallel',p:'P is het midden van AC en Q het midden van BC. PQ heet een <b>middenparallel</b>. △CPQ ~ △CAB met factor ½. Dus PQ ∥ AB en <b>PQ = ½ AB</b>.',sc:()=>middenFig('mp',{AB:'9',PQ:'4,5'})},
     {t:'Zwaartelijn',p:'Een <b>zwaartelijn</b> gaat van een hoekpunt naar het midden van de overstaande zijde. De drie zwaartelijnen gaan door één punt: het <b>zwaartepunt</b> Z.',sc:()=>middenFig('zw',{CM:'12',CZ:null,ZM:null})},
     {t:'De verhouding 2 : 1',p:'Z verdeelt elke zwaartelijn in de verhouding <b>2 : 1</b>, met het lange stuk aan de kant van het hoekpunt. CM = 12 geeft CZ = 8 en ZM = 4.',sc:()=>middenFig('zw',{CM:'12',CZ:'8',ZM:'4'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Hele zijde gebruiken",p:"Snavel: AD = 4, DB = 6, DE = 5. De grote driehoek heeft zijde AB = 4 + 6 = 10. Factor 10 : 4, dus BC = <b>12,5</b>.",sc:()=>foutBeeld("BC = 5 · 6 : 4 = 7,5","AB = 4 + 6 = 10\nBC = 5 · 10 : 4 = 12,5")},
+    {t:"Oppervlakte × k²",p:"Vergroot je met factor 3, dan wordt de oppervlakte <b>9 keer</b> zo groot. Een lengte gaat × 3, een oppervlakte × 3².",sc:()=>foutBeeld("opp. 20 cm², k = 3\nnieuw = 60 cm²","opp. 20 cm², k = 3\nnieuw = 20 · 9 = 180 cm²")},
+    {t:"Letters in de goede volgorde",p:"Bij △ABC ~ △PQR hoort A bij P, B bij Q en C bij R. Koppel zijden via de <b>hoeken</b>, niet via de plek in de tekening.",sc:()=>foutBeeld("AB hoort bij QR","AB hoort bij PQ")}]},
 ];
 const LAB={id:'gelijkvormigheidslab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Gelijkvormigheid',LEVELS,startBeeld,startCap:'Gelijkvormigheid',WALKS,renderVrij,
   leerpadNoot:'Rekenen in rechthoekige driehoeken oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a> en het onderdeel <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',

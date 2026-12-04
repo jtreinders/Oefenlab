@@ -120,6 +120,12 @@ function getal(s){
 const svg=$('#beeld');
 let SCENE=null;
 function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
 
@@ -694,6 +700,12 @@ const WALKS=[
     {t:'Grote getallen',p:'4 500 000 = <b>4,5 · 10⁶</b>. Zet de komma na het eerste cijfer. De komma schuift 6 plaatsen: dat is de exponent. Het getal voor de 10-macht ligt <b>tussen 1 en 10</b>.',sc:()=>blad('4 500 000',['= 4,5 · 1 000 000','= 4,5 · 10⁶'])},
     {t:'Kleine getallen',p:'0,00032 = <b>3,2 · 10⁻⁴</b>. De komma schuift 4 plaatsen naar rechts: de exponent is negatief.',sc:()=>blad('0,00032',['= 3,2 · 0,0001','= 3,2 · 10⁻⁴'])},
     {t:'Rekenen',p:'(3 · 10⁴) · (2 · 10³) = 6 · 10⁷. Getallen met elkaar, en 10⁴ · 10³ = 10⁷ (exponenten optellen). Komt er 20 · 10⁷ uit, schrijf dan <b>2 · 10⁸</b>.',sc:()=>blad('(4 · 10⁵) · (5 · 10²)',['= 20 · 10⁷','= 2 · 10⁸'])}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Plus of keer",p:"Bij <b>optellen</b> blijft de macht gelijk: a³ + a³ = 2a³. Bij <b>vermenigvuldigen</b> tel je de exponenten op: a³ · a³ = a⁶.",sc:()=>foutBeeld("a³ + a³ = a⁶","a³ + a³ = 2a³\na³ · a³ = a⁶")},
+    {t:"Exponenten bij keer",p:"a³ · a⁴: tel de exponenten op, vermenigvuldig ze niet. Schrijf het uit als je twijfelt: 3 + 4 = 7 factoren.",sc:()=>foutBeeld("a³ · a⁴ = a¹²","a³ · a⁴ = a⁷")},
+    {t:"Getal tot de macht",p:"Bij (2a)³ gaat ook de 2 tot de derde macht: 2³ = 8.",sc:()=>foutBeeld("(2a)³ = 2a³","(2a)³ = 8a³")},
+    {t:"a en b samennemen",p:"3a + 2b kun je niet korter schrijven: a en b zijn <b>niet gelijksoortig</b>.",sc:()=>foutBeeld("3a + 2b = 5ab","3a + 2b blijft 3a + 2b")},
+    {t:"Min voor haakjes",p:"De min geldt voor <b>alle</b> termen tussen de haakjes.",sc:()=>foutBeeld("−(a − 5) = −a − 5","−(a − 5) = −a + 5")}]},
 ];
 
 const LAB={id:'letterslab',titel:'Rekenen met letters',LEVELS,startBeeld,startCap:'Rekenen met letters',WALKS,renderVrij,

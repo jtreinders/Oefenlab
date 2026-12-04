@@ -268,6 +268,10 @@ const WALKS=[
     {t:'Even macht',p:'x⁴ = 81. Zowel 3⁴ als (−3)⁴ is 81. Dus <b>x = 3 of x = −3</b>. En x⁴ = −16 heeft <b>geen</b> oplossing.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-20,y1:100},f:[{f:x=>x**4},{f:()=>81,cls:'g-f2'}],punten:[{x:3,y:81,t:'x = 3'},{x:-3,y:81,t:'x = −3'}]})},
     {t:'Oneven macht',p:'x³ = −64 heeft precies één oplossing: <b>x = −4</b>. Bij een oneven macht kan c ook negatief zijn.',sc:()=>grafiek({v:{x0:-5,x1:5,y0:-80,y1:80},f:[{f:x=>x**3},{f:()=>-64,cls:'g-f2'}],punten:[{x:-4,y:-64,t:'x = −4'}]})},
     {t:'Eerst vrijmaken',p:'2x⁵ + 3 = 67. Eerst x⁵ vrijmaken: 2x⁵ = 64, x⁵ = 32. Dan x = 32^(1/5) = <b>2</b>.',sc:()=>leegBeeld({x0:-3,x1:3,y0:-40,y1:40},'2x⁵ + 3 = 67')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Periode aflezen",p:"De periode is de tijd van <b>top tot top</b>. Van top tot dal is maar een halve periode.",sc:()=>foutBeeld("top bij 2, dal bij 6\nperiode = 4","top bij 2, volgende top bij 10\nperiode = 8")},
+    {t:"Amplitude",p:"Hoogste waarde 10, laagste 2. De amplitude is de afstand van de evenwichtsstand tot de top: (10 − 2) : 2 = <b>4</b>.",sc:()=>foutBeeld("amplitude = 10 − 2 = 8","amplitude = (10 − 2) : 2 = 4")},
+    {t:"Macht eerst",p:"y = 2x³ bij x = 3. Eerst de macht, dan keer 2: 2 · 27 = <b>54</b>.",sc:()=>foutBeeld("2x³ = (2 · 3)³ = 216","2x³ = 2 · 3³ = 2 · 27 = 54")}]},
 ];
 WALKS.push({n:'Formules in een context',s:[
     {t:'Machtsverband',p:'In G = 0,02L³ staat een macht bij de variabele L. Dat is een <b>machtsverband</b>. Maak een tabel, zet de punten in een assenstelsel en teken een <b>vloeiende kromme</b> erdoorheen.',sc:()=>grafiek({v:{x0:0,x1:25,y0:0,y1:350,xnaam:'L (cm)',ynaam:'G (gram)'},f:[{f:L=>0.02*L**3,van:0}],punten:[0,5,10,15,20,25].map(L=>({x:L,y:0.02*L**3}))})},

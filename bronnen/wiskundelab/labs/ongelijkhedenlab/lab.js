@@ -159,6 +159,10 @@ const WALKS=[
     {t:'Een kwadraat',p:'(x − 3)² &gt; 0 geldt voor alle x behalve 3: <b>x ≠ 3</b>. Bij x = 3 is het kwadraat 0.',sc:()=>grafiek({v:{x0:-3,x1:9,y0:-3,y1:12},f:[{f:x=>(x-3)**2}],xinterval:[{tot:3,openR:true},{van:3,openL:true}]})},
     {t:'x² < c exact',p:'Los op: x² &lt; 5. Los eerst x² = 5 op: x = √5 of x = −√5. De dalparabool y = x² ligt onder de lijn y = 5 <b>tussen</b> die waarden. Dus <b>−√5 &lt; x &lt; √5</b>.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{van:-Math.sqrt(5),tot:Math.sqrt(5),openL:true,openR:true}]})},
     {t:'x² > c exact',p:'Los op: x² &gt; 5. Nu ligt de parabool <b>boven</b> de lijn: buiten de snijpunten. Dus <b>x &lt; −√5 of x &gt; √5</b>. Let op: x² &gt; −3 geldt voor elke x, en x² &lt; −3 voor geen enkele x.',sc:()=>grafiek({v:{x0:-4,x1:4,y0:-2,y1:12},f:[{f:x=>x*x},{f:x=>5,cls:'g-f2'}],xinterval:[{tot:-Math.sqrt(5),openR:true},{van:Math.sqrt(5),openL:true}]})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Delen door een negatief getal",p:"−2x < 6. Deel je door −2, dan <b>draait het teken om</b>: x > −3. Controleer met x = 0: −2 · 0 < 6 klopt.",sc:()=>foutBeeld("−2x < 6\nx < −3","−2x < 6\nx > −3")},
+    {t:"Twee kanten",p:"x² > 9 geldt voor x < −3 <b>of</b> x > 3. Vergeet de negatieve kant niet.",sc:()=>foutBeeld("x² > 9\nx > 3","x² > 9\nx < −3 ∨ x > 3")},
+    {t:"Open of dicht",p:"Bij &lt; en &gt; hoort de grens er <b>niet</b> bij: open bolletje. Bij ≤ en ≥ wel: dicht bolletje.",sc:()=>foutBeeld("x < 4: 4 hoort erbij","x < 4: 4 hoort er niet bij\nx ≤ 4: 4 hoort erbij")}]},
 ];
 const LAB={id:'ongelijkhedenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Ongelijkheden',LEVELS,startBeeld,startCap:'Ongelijkheden',WALKS,renderVrij,
   leerpadNoot:'Vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a> en <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',

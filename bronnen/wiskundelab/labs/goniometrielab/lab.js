@@ -261,6 +261,10 @@ const WALKS=[
   {n:'SOS CAS TOA',s:[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Rekenmachine op graden",p:"Staat je rekenmachine op RAD, dan krijg je onzin. Zet hem op <b>DEG</b> (graden). Controle: tan 45° = 1.",sc:()=>foutBeeld("tan 30 ≈ −6,41 (RAD)","tan 30° ≈ 0,577 (DEG)")},
+    {t:"De goede verhouding",p:"Kijk vanuit de hoek: <b>s</b>in = <b>o</b>verstaand : <b>s</b>chuin, <b>c</b>os = <b>a</b>anliggend : <b>s</b>chuin, <b>t</b>an = <b>o</b>verstaand : <b>a</b>anliggend.",sc:()=>foutBeeld("sin α = aanliggend : schuin","sin α = overstaand : schuin")},
+    {t:"Hoek terugrekenen",p:"tan α = 0,75. De hoek vind je met de <b>inverse</b>: α = tan⁻¹(0,75) ≈ 36,9°.",sc:()=>foutBeeld("α = tan(0,75)","α = tan⁻¹(0,75) ≈ 36,9°")}]},
 ];
 const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Sinus, cosinus, tangens',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>.',

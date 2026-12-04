@@ -192,6 +192,10 @@ const WALKS=[
     {t:'Getallenparen',p:'Bij 2x + 3y = 12 is (3, 2) een oplossing: 2 · 3 + 3 · 2 = 12. Ook (6, 0) en (0, 4) zijn oplossingen. Alle oplossingen samen vormen een <b>rechte lijn</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:3,y:2,t:'(3, 2)'},{x:6,y:0,t:'(6, 0)'},{x:0,y:4,t:'(0, 4)'}]})},
     {t:'Tekenen met de assen',p:'Snijpunt met de x-as: neem y = 0, dan 2x = 12 en x = 6. Snijpunt met de y-as: neem x = 0, dan 3y = 12 en y = 4. Teken de lijn door <b>(6, 0) en (0, 4)</b>.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:6,y:0,t:'(6, 0)'},{x:0,y:4,t:'(0, 4)'}]})},
     {t:'Omzetten naar y = ax + b',p:'2x + 3y = 12. Breng 2x naar rechts: 3y = −2x + 12. Deel door 3: <b>y = −⅔x + 4</b>. Andersom kan ook: vermenigvuldig met 3 en breng de x-term naar links.',sc:()=>grafiek({v:G.VAST,f:[{f:x=>(12-2*x)/3}],punten:[{x:0,y:4,t:'(0, 4)'}]})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Richtingscoëfficiënt andersom",p:"Door (1, 3) en (3, 7): a = verschil in y : verschil in x = 4 : 2 = <b>2</b>. Deel niet andersom.",sc:()=>foutBeeld("a = (3 − 1) : (7 − 3) = ½","a = (7 − 3) : (3 − 1) = 2")},
+    {t:"Begingetal uit een tabel",p:"De tabel begint bij x = 2 met y = 7, en a = 2. Het begingetal hoort bij <b>x = 0</b>: 7 − 2 · 2 = <b>3</b>.",sc:()=>foutBeeld("x = 2, y = 7\nb = 7","x = 2, y = 7, a = 2\nb = 7 − 2 · 2 = 3")},
+    {t:"Delen vergeten",p:"2x + 3y = 12. Breng 2x naar rechts én deel <b>alles</b> door 3: y = −⅔x + 4.",sc:()=>foutBeeld("3y = −2x + 12\ny = −2x + 4","3y = −2x + 12\ny = −⅔x + 4")}]},
 ];
 const LAB={id:'lijnenlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Lijnen en stelsels',LEVELS,startBeeld,startCap:'Lineaire functies',WALKS,renderVrij,
   leerpadNoot:'Lineaire vergelijkingen oplossen oefen je in <a href="vergelijkingen/index.html">Vergelijkingen</a>.',

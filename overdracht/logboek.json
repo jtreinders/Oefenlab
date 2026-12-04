@@ -2827,6 +2827,29 @@
     ]
   },
   {
+    "id": "wiskunde-veelgemaakte-fouten",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: uitleg met veelgemaakte fouten",
+    "omschrijving": "Bij Uitleg zie je nu per lab de fouten die leerlingen vaak maken, met de goede aanpak ernaast. Bijvoorbeeld delen door een negatief getal of (x + 3)² = x² + 9.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      997,
+      1006
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/herleidlab.html",
+      "wiskunde/letterslab.html",
+      "wiskunde/ongelijkhedenlab.html",
+      "wiskunde/statistieklab.html"
+    ]
+  },
+  {
     "id": "aromatische-substitutie-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw bij Hoger onderwijs: Aromatische substitutie",

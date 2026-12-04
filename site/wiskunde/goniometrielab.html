@@ -115,6 +115,12 @@ function getal(s){
 const svg=$('#beeld');
 let SCENE=null;
 function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
 
@@ -639,6 +645,10 @@ const WALKS=[
   {n:'SOS CAS TOA',s:[
     {t:'Ezelsbruggetje',p:'<b>SOS</b>: sinus = overstaand / schuin. <b>CAS</b>: cosinus = aanliggend / schuin. <b>TOA</b>: tangens = overstaand / aanliggend.',sc:()=>beeldDh(D(0),['o','a','s'],'hoek A')},
     {t:'Zo kies je',p:'1. Markeer de hoek. 2. Welke twee zijden doen mee (gegeven en gevraagd)? 3. Benoem ze vanuit de hoek. 4. Kies de verhouding met precies die twee zijden.',sc:()=>beeldDh(D(0,30),['o','a','s'],'hoek A')}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Rekenmachine op graden",p:"Staat je rekenmachine op RAD, dan krijg je onzin. Zet hem op <b>DEG</b> (graden). Controle: tan 45° = 1.",sc:()=>foutBeeld("tan 30 ≈ −6,41 (RAD)","tan 30° ≈ 0,577 (DEG)")},
+    {t:"De goede verhouding",p:"Kijk vanuit de hoek: <b>s</b>in = <b>o</b>verstaand : <b>s</b>chuin, <b>c</b>os = <b>a</b>anliggend : <b>s</b>chuin, <b>t</b>an = <b>o</b>verstaand : <b>a</b>anliggend.",sc:()=>foutBeeld("sin α = aanliggend : schuin","sin α = overstaand : schuin")},
+    {t:"Hoek terugrekenen",p:"tan α = 0,75. De hoek vind je met de <b>inverse</b>: α = tan⁻¹(0,75) ≈ 36,9°.",sc:()=>foutBeeld("α = tan(0,75)","α = tan⁻¹(0,75) ≈ 36,9°")}]},
 ];
 const LAB={id:'goniometrielab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Sinus, cosinus, tangens',LEVELS,startBeeld,startCap:'Goniometrie',WALKS,renderVrij,
   leerpadNoot:'Eerst de stelling van Pythagoras? Die oefen je bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>.',
