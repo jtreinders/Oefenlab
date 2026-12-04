@@ -2914,5 +2914,45 @@
       "wiskunde/rekenlab/browser/opgaven4z/runtime.js",
       "wiskunde/rekenlab/browser/opgaven4z/beeld.js"
     ]
+  },
+  {
+    "id": "rekenlab-ruimtelijke-meetkunde-5a",
+    "publicatiedatum": null,
+    "titel": "Oefen ruimtelijke meetkunde en opslagmaten",
+    "omschrijving": "Spiegel of draai punten op een rooster. Reken met rechthoekige driehoeken, inhoud en digitale opslagmaten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1016
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5a/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5a/ruimtebeeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-grafieken-statistiek-5b",
+    "publicatiedatum": null,
+    "titel": "Oefen grafieken, verbanden en statistiek",
+    "omschrijving": "Vergelijk grafieken, lees cirkeldiagrammen en controleer conclusies over gegevens. Oefen ook groei, gewogen gemiddelden en spreiding.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1020
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5b/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5b/cirkeldiagram.js"
+    ]
   }
 ]

@@ -6,7 +6,7 @@ import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
 import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
-import { v221Variants, skills } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { v221Variants, v222Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { heeftVakuitleg } from '../../../site/wiskunde/rekenlab/uitleg/index.mjs';
 import { meetkundeIds } from '../../../site/wiskunde/rekenlab/opgaven4z/runtime.mjs';
 import { reward } from '../../../site/wiskunde/rekenhuis/rewards.mjs';
@@ -37,7 +37,7 @@ test('2.21.0 genereert dezelfde opgaven en hervat een reeks na een eerder antwoo
 });
 
 test('De nieuwe meetdoelen zitten alleen in de nieuwe generatorversie', () => {
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v221Variants, id)), meetkundeIds);
+  assert.deepEqual(Object.keys(v222Variants).filter(id => !Object.hasOwn(v221Variants, id)), meetkundeIds);
   for (const skillId of meetkundeIds) {
     assert.throws(() => generate({ skillId, generatorVersion: '2.21.0' }), /Ongeldige opgaveparameters/);
     const preview = publicQuestion(generate({ skillId, seed: 4213 }));

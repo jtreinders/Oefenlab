@@ -1,4 +1,6 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {dataUitleg} from '../opgaven5b/runtime.js';
+import {ruimteUitleg} from '../opgaven5a/runtime.js';
 import {meetkundeUitleg} from '../opgaven4z/runtime.js';
 import getallen from './getallen.js';
 import verhoudingen from './verhoudingen.js';
@@ -6,7 +8,7 @@ import meten from './meten.js';
 import verbanden from './verbanden.js';
 
 export const uitlegPerVaardigheid = new Map(
- [getallen, verhoudingen, meten, verbanden, meetkundeUitleg].flatMap(domein => Object.entries(domein))
+ [getallen, verhoudingen, meten, verbanden, meetkundeUitleg, ruimteUitleg, dataUitleg].flatMap(domein => Object.entries(domein))
 );
 
 export function heeftVakuitleg(id){
