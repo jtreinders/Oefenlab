@@ -1,3 +1,17 @@
+# Rekenlab 5B · 159 vaardigheden en generator 2.24.0
+
+Twaalf nieuwe vaardigheden onder **Verbanden** oefenen grafieken, modellen,
+exponentiële groei en afname, en statistische conclusies. Zie
+[acceptatie en overdracht](integratie5b/acceptatie.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 5A · 147 vaardigheden en generator 2.23.0
+
+Acht nieuwe vaardigheden onder **Meten en maten** oefenen met
+transformaties, constructies, rechthoekige driehoeken, inhoud en opslagmaten.
+Zie de [acceptatie en overdracht](integratie5a/acceptatie.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4Z · 139 vaardigheden en generator 2.22.0
 
 Negen nieuwe vaardigheden onder **Meten en maten** oefenen met temperatuur,

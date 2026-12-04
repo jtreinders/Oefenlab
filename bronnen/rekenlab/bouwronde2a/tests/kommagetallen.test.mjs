@@ -309,8 +309,8 @@ test('Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden
  assert.throws(()=>generate({skillId:'rk.g.036',tier:6,seed:1}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1.5}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1,variant:'bestaat-niet'}));
- assert.equal(proposedGeneratorVersion,'2.3.0');assert.equal(actieveVersie,'2.22.0');
- assert.equal(Object.keys(productie).length,139);for(const id of decimalIds)assert.equal(id in productie,true);
+ assert.equal(proposedGeneratorVersion,'2.3.0');assert.equal(actieveVersie,'2.24.0');
+ assert.equal(Object.keys(productie).length,159);for(const id of decimalIds)assert.equal(id in productie,true);
  for(const r of decimalRows){assert.equal(r.tiers.length,5);assert.ok(r.variants.length>=2);assert.equal(r.module,'G');assert.deepEqual(r.prerequisites,[]);}
  for(const id of decimalIds)assert.equal(decimalPolicies[id].minStructures,decimalCoverage[id].length);
  // Bestaande 28 vaardigheden genereren en controleren nog steeds.

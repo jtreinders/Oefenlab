@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.22.0",
-  "activeSkillCount": 139,
+  "generatorVersion": "2.24.0",
+  "activeSkillCount": 159,
   "catalogCount": 162,
-  "practiceReadyGoalCount": 132,
-  "completedGoalCount": 132,
+  "practiceReadyGoalCount": 152,
+  "completedGoalCount": 152,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -12416,18 +12416,30 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.034"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.034"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -12440,7 +12452,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12488,18 +12500,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.09"
         ]
       },
       "priority": {
-        "score": 12,
+        "score": -8,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "hoog"
       },
@@ -12514,18 +12524,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.035"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.035"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -12538,7 +12560,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12582,18 +12604,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.09"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -12608,18 +12628,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.036"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.036"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -12632,7 +12664,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12676,18 +12708,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.09"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -12702,18 +12732,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.037"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.037"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -12726,7 +12768,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12783,18 +12825,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.10"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -12809,18 +12849,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.038"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.038"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -12833,7 +12885,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12884,18 +12936,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.10"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -13024,18 +13074,30 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.040"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.040"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -13047,7 +13109,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13097,18 +13159,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.11"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -13123,18 +13183,30 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.041"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.041"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -13147,7 +13219,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13196,18 +13268,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.01"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po8",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -13222,18 +13292,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.042"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.042"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5a-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5a/integration.test.mjs"
+          ],
+          "boundary": "Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -13246,7 +13328,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -13301,18 +13383,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 12,
+        "score": -8,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "hoog"
       },
@@ -14805,18 +14885,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.014"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.014"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -14831,7 +14923,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14887,18 +14979,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 2,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -14913,18 +15003,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.015"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.015"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -14939,7 +15041,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -14993,18 +15095,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.03"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15019,18 +15119,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.016"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.016"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15044,7 +15156,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15100,18 +15212,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15126,18 +15236,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.017"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.017"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15151,7 +15273,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15207,18 +15329,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15233,18 +15353,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.018"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.018"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15258,7 +15390,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15313,18 +15445,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15339,18 +15469,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.019"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.019"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15364,7 +15506,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15407,18 +15549,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15656,18 +15796,30 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.022"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.022"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15680,7 +15832,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15734,18 +15886,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15760,18 +15910,30 @@
         "profile": "po8",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.023"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.023"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15784,7 +15946,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15838,18 +16000,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "po8",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15864,18 +16024,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.024"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.024"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15888,7 +16060,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -15938,18 +16110,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -15964,18 +16134,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.025"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.025"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -15988,7 +16170,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -16038,18 +16220,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.05"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -16184,18 +16364,30 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.027"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.027"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -16208,7 +16400,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -16252,18 +16444,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.06"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -16383,18 +16573,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.029"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.029"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5b-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5b/integration.test.mjs"
+          ],
+          "boundary": "Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -16407,7 +16609,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -16457,18 +16659,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.06"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
