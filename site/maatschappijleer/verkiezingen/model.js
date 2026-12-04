@@ -78,15 +78,15 @@ export const THEMAS = [
 
 /* ---------- partijen (fictief) ---------- */
 export const PARTIJEN = [
-  { id: 'SF', naam: 'Sociaal Front',      stroming: 'socialistisch',                   kleur: '#b91c1c', prog: [-2, -2, -2,  0,  0,  1] },
-  { id: 'OL', naam: 'Open Land',          stroming: 'progressief (sociaal-liberaal)',  kleur: '#0e7490', prog: [ 0, -1,  0, -2, -2, -1] },
-  { id: 'GT', naam: 'Groene Toekomst',    stroming: 'groen',                           kleur: '#4d7c0f', prog: [-1, -2, -1, -2, -1, -1] },
-  { id: 'VK', naam: 'Vrije Keuze',        stroming: 'liberaal (rechts-liberaal)',      kleur: '#1d4ed8', prog: [ 2,  1,  2, -1,  0, -1] },
-  { id: 'TO', naam: 'Traditie en Orde',   stroming: 'conservatief',                    kleur: '#334155', prog: [ 1,  1,  1,  2,  1,  0] },
-  { id: 'GP', naam: 'Gemeenschapspartij', stroming: 'confessioneel',                   kleur: '#7c3aed', prog: [ 0,  0, -1,  1,  2, -1] },
-  { id: 'SV', naam: 'Stem van het Volk',  stroming: 'populistisch (links-conservatief)', kleur: '#b45309', prog: [-1, -1, -1,  2,  1,  2] },
-  { id: 'ZP', naam: 'Zilveren Partij',    stroming: 'doelgroep: ouderen',              kleur: '#64748b', prog: [-1, -2,  0,  1,  0,  1], doelgroep: true },
-  { id: 'LD', naam: 'Land en Dorp',       stroming: 'doelgroep: platteland en boeren', kleur: '#65a30d', prog: [ 1,  0,  1,  1,  1,  1], doelgroep: true },
+  { id: 'SF', naam: 'Sociaal Front',      lijsttrekker: 'Wilma Doornbos', slogan: 'Eerlijk delen, samen sterk', stroming: 'socialistisch',                   kleur: '#b91c1c', prog: [-2, -2, -2,  0,  0,  1] },
+  { id: 'OL', naam: 'Open Land',          lijsttrekker: 'Glenn Wijngaarde', slogan: 'Een open land voor iedereen', stroming: 'progressief (sociaal-liberaal)',  kleur: '#0e7490', prog: [ 0, -1,  0, -2, -2, -1] },
+  { id: 'GT', naam: 'Groene Toekomst',    lijsttrekker: 'Bram Veenstra', slogan: 'Kies voor morgen', stroming: 'groen',                           kleur: '#4d7c0f', prog: [-1, -2, -1, -2, -1, -1] },
+  { id: 'VK', naam: 'Vrije Keuze',        lijsttrekker: 'Anjali Ramdat', slogan: 'Jij bepaalt', stroming: 'liberaal (rechts-liberaal)',      kleur: '#1d4ed8', prog: [ 2,  1,  2, -1,  0, -1] },
+  { id: 'TO', naam: 'Traditie en Orde',   lijsttrekker: 'Monique Brugman', slogan: 'Veilig en vertrouwd', stroming: 'conservatief',                    kleur: '#334155', prog: [ 1,  1,  1,  2,  1,  0] },
+  { id: 'GP', naam: 'Gemeenschapspartij', lijsttrekker: 'Emmanuel Owusu', slogan: 'Samen zorgen voor elkaar', stroming: 'confessioneel',                   kleur: '#7c3aed', prog: [ 0,  0, -1,  1,  2, -1] },
+  { id: 'SV', naam: 'Stem van het Volk',  lijsttrekker: 'Erwin Hulshof', slogan: 'Eindelijk weer luisteren', stroming: 'populistisch (links-conservatief)', kleur: '#b45309', prog: [-1, -1, -1,  2,  1,  2] },
+  { id: 'ZP', naam: 'Zilveren Partij',    lijsttrekker: 'Gülay Arslan', slogan: 'Zekerheid voor later', stroming: 'doelgroep: ouderen',              kleur: '#64748b', prog: [-1, -2,  0,  1,  0,  1], doelgroep: true },
+  { id: 'LD', naam: 'Land en Dorp',       lijsttrekker: 'Sjoerd Kingma', slogan: 'Een sterk platteland', stroming: 'doelgroep: platteland en boeren', kleur: '#65a30d', prog: [ 1,  0,  1,  1,  1,  1], doelgroep: true },
 ];
 
 /* ---------- kiezersgroepen (aandeel in %, plek op econ/cult/vertr, belang per thema) ---------- */
@@ -139,10 +139,10 @@ export function nieuwSpel({ seed = String(Date.now() % 1e9), partijSpeler = null
   const r = rng(seed);
   const dg = doelgroep || (r() < 0.5 ? 'ZP' : 'LD');
   const partijen = PARTIJEN.filter(p => !p.doelgroep || p.id === dg).map(p => ({
-    id: p.id, naam: p.naam, stroming: p.stroming, kleur: p.kleur, prog: p.prog.slice(), bekend: p.doelgroep ? 0.55 : 0.8, vertrouwen: 0, bonus: {},
+    id: p.id, naam: p.naam, stroming: p.stroming, kleur: p.kleur, prog: p.prog.slice(), lijsttrekker: p.lijsttrekker, slogan: p.slogan, bekend: p.doelgroep ? 0.55 : 0.8, vertrouwen: 0, bonus: {},
   }));
   if (partijSpeler === 'EIGEN') {
-    partijen.push({ id: 'JIJ', naam: 'Jouw partij', stroming: 'eigen partij', kleur: '#86198f', prog: (eigenProgramma || [0, 0, 0, 0, 0, 0]).slice(), bekend: 0.45, vertrouwen: 0.1, bonus: {} });
+    partijen.push({ id: 'JIJ', naam: 'Jouw partij', stroming: 'eigen partij', kleur: '#86198f', lijsttrekker: 'Jij', slogan: '', prog: (eigenProgramma || [0, 0, 0, 0, 0, 0]).slice(), bekend: 0.45, vertrouwen: 0.1, bonus: {} });
   }
   // kiezers: per groep een wolk van PER_GROEP kiezers (vaste trekking uit de seed)
   const kiezers = [];
@@ -206,7 +206,9 @@ export function doeActie(s, pi, actieId, extra = {}) {
   if (a.vertrouwen) p.vertrouwen += a.vertrouwen;
   if (a.media) GROEPEN.forEach(g => { if (g.media === a.media) p.bonus[g.id] = (p.bonus[g.id] || 0) + a.bonus; });
   if (a.groep) { const g = GROEPEN[extra.groep ?? 0]; p.bonus[g.id] = (p.bonus[g.id] || 0) + a.bonus; tekst = `${p.naam} ging langs de deuren bij: ${g.naam.toLowerCase()}.`; }
-  if (a.risico === true) {
+  if (a.risico === true && extra.debat) {
+    const r = debatEffect(s, pi, extra.debat.thema, extra.debat.keuze); tekst = r.tekst; toon = r.toon;
+  } else if (a.risico === true) {
     const x = rand(s);
     if (x < 0.55) { p.vertrouwen += 0.18; tekst = `${p.naam} deed het sterk in het tv-debat.`; toon = 'good'; }
     else if (x < 0.82) { tekst = `${p.naam} deed het gemiddeld in het tv-debat.`; }
@@ -214,6 +216,44 @@ export function doeActie(s, pi, actieId, extra = {}) {
   } else if (a.risico === 'klein' && rand(s) < 0.12) { p.vertrouwen -= 0.15; tekst = `Een filmpje van ${p.naam} leidt tot een rel op social media.`; toon = 'bad'; }
   return { tekst, toon };
 }
+/* ---------- debatmoment ---------- */
+export const DEBATVRAGEN = [
+  'Moeten mensen met een hoog inkomen meer belasting betalen, zodat er meer geld is voor mensen met weinig geld?',
+  'De zorg wordt steeds duurder. Moet de overheid meer betalen, of moeten mensen meer zelf betalen?',
+  'Jongeren vinden geen huis. Moet de overheid zelf bouwen, of moeten bouwers meer vrijheid krijgen?',
+  'Moet Nederland meer of minder mensen toelaten die hier willen wonen?',
+  'Wat werkt beter tegen criminaliteit: zwaarder straffen of meer voorkomen?',
+  'Moeten burgers vaker zelf beslissen via een referendum?',
+];
+/** Antwoord in het debat: 'eigen' (je eigen standpunt), 'midden' (een middenweg) of 'ontwijken'.
+ *  Eigen: kiezers dicht bij je standpunt waarderen dat, kiezers ver weg haken iets af; je wint wat vertrouwen.
+ *  Midden: kiezers in het midden van dat thema waarderen dat; je eigen achterban twijfelt als je standpunt uitgesproken is.
+ *  Ontwijken: kost vertrouwen. */
+export function debatEffect(s, pi, ti, keuze) {
+  const p = s.partijen[pi], t = THEMAS[ti], st = p.prog[ti];
+  const bij = (g, v) => { p.bonus[g.id] = (p.bonus[g.id] || 0) + v; };
+  if (keuze === 'ontwijken') { p.vertrouwen -= 0.12; return { tekst: `${p.naam} ontweek de vraag over ${t.naam.toLowerCase()} in het tv-debat. Kijkers vonden dat zwak.`, toon: 'bad' }; }
+  let plus = 0, min = 0;
+  GROEPEN.forEach(g => {
+    const x = g.pos[t.dim] + s.schuif[t.dim], w = g.belang[ti];
+    if (keuze === 'eigen') { const d = Math.abs(x - st); if (d < 1) { bij(g, 0.3 * w); plus++; } else if (d >= 2) { bij(g, -0.15 * w); min++; } }
+    else { if (Math.abs(x) < 0.8) { bij(g, 0.22 * w); plus++; } if (Math.abs(st) === 2 && Math.abs(x - st) < 1) { bij(g, -0.15 * w); min++; } }
+  });
+  if (keuze === 'eigen') p.vertrouwen += 0.06;
+  const tekst = keuze === 'eigen'
+    ? `${p.naam} gaf in het tv-debat een duidelijk antwoord over ${t.naam.toLowerCase()}. ${plus} kiezersgroepen vonden dat sterk${min ? `, ${min} groepen haakten af` : ''}.`
+    : `${p.naam} koos in het tv-debat een middenweg over ${t.naam.toLowerCase()}. ${plus} groepen in het midden vonden dat verstandig${min ? `, maar ${min} groepen van de eigen achterban twijfelen` : ''}.`;
+  return { tekst, toon: plus > min ? 'good' : plus < min ? 'bad' : 'info' };
+}
+
+/** Exitpoll: de uitslag plus een afwijking van ongeveer 1 tot 2 zetels per partij. */
+export function exitpoll(s, zetels) {
+  const z = zetels.map(v => Math.max(0, v + Math.round(normaal(() => rand(s)) * 1.3)));
+  let som = z.reduce((a, b) => a + b, 0);
+  while (som !== 150) { const i = Math.floor(rand(s) * z.length); if (som > 150 && z[i] > 0) { z[i]--; som--; } else if (som < 150) { z[i]++; som++; } }
+  return z;
+}
+
 /** Framing: de partij zet een thema op de agenda. Dat thema wordt voor alle kiezers iets belangrijker. */
 export function framing(s, pi, themaIndex) { s.belang[themaIndex] = Math.min(2.5, s.belang[themaIndex] + 0.18); }
 
