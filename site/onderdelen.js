@@ -739,7 +739,7 @@ window.ONDERDELEN = [
     titel: "Bindingen en roosters",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",
-    tekst: "Draai metaalroosters, ionroosters, ijs en diamant in 3D. Verschuif een laag, laat een stof smelten en zie welke binding verbreekt. Met waterstofbruggen, polaire bindingen, ruimtelijke bouw van moleculen en een niveau voor hbo/wo.",
+    tekst: "Draai metaalroosters, ionroosters, ijs en diamant in 3D. Verschuif een laag, laat een stof smelten en zie welke binding verbreekt. Met lewisstructuren tekenen, waterstofbruggen, polaire bindingen, ruimtelijke bouw en een niveau voor hbo/wo.",
     plaatje: "img/bindingen.jpg",
     bestand: "scheikunde/bindingen/"
   },
