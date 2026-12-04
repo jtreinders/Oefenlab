@@ -1,3 +1,10 @@
+# Rekenlab 4Z · 139 vaardigheden en generator 2.22.0
+
+Negen nieuwe vaardigheden onder **Meten en maten** oefenen met temperatuur,
+afmetingen, buitenoppervlak, budget, hoeken en cirkels. Bekijk de
+[acceptatie en overdracht](integratie4z/acceptatie.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 4X en 4Y · kandidaatversie 2.21.0
 
 De release integreert vijftien nieuwe vaardigheden uit vier bronpakketten.

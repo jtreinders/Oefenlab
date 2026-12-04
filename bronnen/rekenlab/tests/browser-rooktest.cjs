@@ -8,7 +8,7 @@ const {chromium,webkit}=require('playwright');
 const startBrowserServer=require('./browser-server.cjs');
 
 const root=path.resolve(__dirname,'../../..');
-const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121};
+const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121,meten:8122};
 const integerSeed=()=>{
  const value=Number(process.env.REKENLAB_ROOKTEST_SEED??17);
  if(!Number.isSafeInteger(value)||value<0||value>0xffffffff)throw Error('Ongeldige rooktestseed');
@@ -102,15 +102,29 @@ async function runSuite(suite){
    count++;
   }
 
-  async function newSkillMatrix(){
+  async function newSkillMatrix(ids,naam){
    for(const width of [390,1280]){
     const {ctx,pg}=await context(browser,width);
     try{
-     for(let i=0;i<round4xIds.length;i++){
-      const id=round4xIds[i],variants=skills[id].variants;
-      const tier=1+(seed+i)%5,variant=variants[(seed+i)%variants.length];
+     for(let i=0;i<ids.length;i++){
+      const id=ids[i],variants=skills[id].variants;
+      const tier=1+(seed+i)%5;
+      const vasteVorm=suite==='meten'?{
+       'rk.m.009':'aflezen','rk.m.019':'uitslag','rk.m.024':'begroting','rk.m.027':'construeren',
+       'rk.m.028':'driehoek','rk.m.029':'herkennen',
+      }[id]:null;
+      const variant=vasteVorm??variants[(seed+i)%variants.length];
       const q=await prepare(pg,id,tier,variant,(seed+i*7919)>>>0);
       assert.equal(q.skillId,id);
+      if(q.data.meetbeeld)await pg.locator('#visual svg').waitFor({state:'visible'});
+      if(id==='rk.m.027'&&suite==='meten'){
+       const beeld=pg.locator('svg.meetbeeld-interactief');
+       const box=await beeld.boundingBox();
+       const doel=q.answer.oplossingen[0].waarde;
+       const rad=(q.data.meetbeeld.links?180-doel:doel)*Math.PI/180;
+       await pg.mouse.click(box.x+(180+141*Math.cos(rad))*box.width/360,box.y+(161-141*Math.sin(rad))*box.height/183);
+       assert.equal(await pg.locator('[data-field="waarde"] input').inputValue(),String(doel));
+      }
       await answer(pg,q,i===0);
       if(i===0){
        await pg.locator('#next').click();
@@ -119,7 +133,7 @@ async function runSuite(suite){
        await pg.locator('#prompt').waitFor({state:'visible'});
       }
      }
-     console.log('PASS 4X/4Y rooktest '+width+'px: '+round4xIds.length+' vaardigheden, één wisselende tier/variant per ID');
+     console.log('PASS '+naam+' rooktest '+width+'px: '+ids.length+' vaardigheden, één opgave per ID');
     }finally{await ctx.close();}
    }
   }
@@ -173,7 +187,13 @@ async function runSuite(suite){
    }
   }
 
-  if(suite==='bediening')await newSkillMatrix();
+  if(suite==='meten'){
+   const {meetkundeIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/opgaven4z/runtime.mjs')).href);
+   await newSkillMatrix(meetkundeIds,'Meten en meetkunde');
+   assert.deepEqual(errors,[]);
+   return;
+  }
+  if(suite==='bediening')await newSkillMatrix(round4xIds,'4X/4Y');
   if(suite==='mobiel')await commonInteraction();
   if(suite==='antwoordvormen')await answerForms();
 
