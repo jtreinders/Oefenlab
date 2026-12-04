@@ -4,6 +4,7 @@ const startServer = require('../tests/browser-server.cjs');
 
 async function run() {
  const {generate} = await import('../../../site/wiskunde/rekenlab/generators.mjs');
+ const {oplossing} = await import('./orakel.mjs');
  const server = startServer(8126);
  const browser = await chromium.launch({executablePath:process.env.REKENLAB_BROWSER});
  try {
@@ -29,7 +30,7 @@ async function run() {
    assert.equal(pending.skillId,skillId);
    const q = generate(pending);
    assert.equal(await page.locator('#prompt:visible').innerText(),q.prompt);
-   const answer = q.answer.oplossingen[0];
+   const answer = oplossing(q);
    for(const field of q.data.fields) {
     const control=page.locator('[data-field="'+field.id+'"] :is(input,select):visible');
     if(field.options) await control.selectOption(answer[field.id]);
@@ -43,6 +44,28 @@ async function run() {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.locator('#next:visible').click();
    await page.locator('#progress:visible').filter({hasText:'Opgave 2'}).waitFor();
+   if(skillId==='rk.m.008'){
+    // Aanvullende hervatproef voor een hogere tier, na de normale startingang.
+    const params={skillId,tier:5,variant:'startwaarde',seed:0};
+    let vervolg;
+    do {params.seed++;vervolg=generate(params);} while(!oplossing(vervolg).waarde.includes(',') ||
+      vervolg.data.meetbeeld.schaal.orientation!==(width===390?'vertical':'horizontal'));
+    await page.evaluate(params=>{
+     const saved=JSON.parse(localStorage.getItem('rekenlab_v1'));
+     Object.assign(saved.session.pending,params);
+     localStorage.setItem('rekenlab_v1',JSON.stringify(saved));
+    },params);
+    await page.reload();
+    await page.locator('#visual svg:visible').waitFor();
+    const input=page.locator('[data-field="waarde"] input:visible');
+    assert.equal(await input.getAttribute('inputmode'),'decimal');
+    await input.fill('9999');
+    await page.locator('#check:visible').click();
+    await page.locator('#feedback:visible').waitFor();
+    await input.fill(oplossing(vervolg).waarde);
+    await page.locator('#check:visible').click();
+    await page.locator('#feedback:visible').filter({hasText:'✓ Goed'}).waitFor();
+   }
    assert.deepEqual(errors,[]);
    console.log(width,skillId,'vrij, hint, reeks, hervatten en controleren geslaagd');
    await page.close();

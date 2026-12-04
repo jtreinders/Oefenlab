@@ -3156,5 +3156,25 @@
       "wiskunde/rekenlab/browser/opgaven5c/runtime.js",
       "wiskunde/rekenlab/browser/opgaven5c/modelbeeld.js"
     ]
+  },
+  {
+    "id": "rekenlab-meetdoelen-5d",
+    "publicatiedatum": null,
+    "titel": "Oefen met meeteenheden, referentiematen en meetschalen",
+    "omschrijving": "Kies wat je meet en welke eenheid past. Schat met een bekende maat of lees de pijl op een meetschaal af. Met een afgeronde oefenreeks verdien je munten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1039
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5d/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5d/index.js"
+    ]
   }
 ]

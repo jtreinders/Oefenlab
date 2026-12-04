@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {v225Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
@@ -36,4 +38,29 @@ for (const skillId of ['rk.m.001','rk.m.002','rk.m.008']) test(skillId + ' werkt
   assert.ok(receipt.total > 0);
   assert.equal(game.earnedCoins, receipt.total);
   assert.throws(() => reward(game, summary), /al beloond/);
+});
+
+
+test('2.25.0 behoudt de opgaven en correctie van main vóór 5D',()=>{
+ const hash=createHash('sha256');
+ for(const [skillId,variants] of Object.entries(v225Variants)) for(const variant of variants) for(const tier of [1,3,5]){
+  const q=generate({skillId,variant,tier,seed:123456789,generatorVersion:'2.25.0'});
+  hash.update(JSON.stringify([q,check(q,'ongeldig')])+'\n');
+ }
+ assert.equal(hash.digest('hex'),'09dd08a7e73fa4a570d84cc82b3e3ee5e36a27f29cb8469981d2cd3aecb1ea0e');
+});
+
+test('De begrensde meetvragen zijn oplosbaar vanuit de leerlingweergave',()=>{
+ for(const [skillId,varianten] of Object.entries({'rk.m.001':['grootheid','eenheid'],'rk.m.002':['referentie','grootteorde'],'rk.m.008':['aflezen','schaalstap','startwaarde']})){
+  for(const variant of varianten) for(const tier of [1,2,3,4,5]) for(let seed=0;seed<32;seed++){
+   const q=generate({skillId,variant,tier,seed});
+   const antwoord=oplossing(publicQuestion(q));
+   assert.ok(check(q,antwoord).correct);
+   const veld=q.data.fields[0];
+   const fout=veld.options?veld.options.find(optie=>optie!==antwoord[veld.id]):'99999';
+   const beoordeling=check(q,{[veld.id]:fout});
+   assert.equal(beoordeling.correct,false);
+   assert.ok(beoordeling.fieldFeedback[veld.id]);
+  }
+ }
 });
