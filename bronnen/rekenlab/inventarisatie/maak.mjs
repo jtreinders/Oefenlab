@@ -145,7 +145,15 @@ const ruimtePakketten = {
  a:['rk.m.034','rk.m.035','rk.m.036','rk.m.042'],
  b:['rk.m.037','rk.m.038','rk.m.040','rk.m.041'],
 };
+const dataPakketten = {
+ a:['rk.b.014','rk.b.015','rk.b.016','rk.b.017','rk.b.018','rk.b.019'],
+ b:['rk.b.022','rk.b.023','rk.b.024','rk.b.025','rk.b.027','rk.b.029'],
+};
 const manifest={
+ ...Object.fromEntries(Object.entries(dataPakketten).flatMap(([pakket,ids])=>ids.map(id=>[
+  id,[`bronnen/rekenlab/bouwronde5b-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5b/integration.test.mjs',null,
+   'Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein.']
+ ]))),
  ...Object.fromEntries(Object.entries(ruimtePakketten).flatMap(([pakket,ids])=>ids.map(id=>[
   id,[`bronnen/rekenlab/bouwronde5a-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5a/integration.test.mjs',null,
    'Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld.']

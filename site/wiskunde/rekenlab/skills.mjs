@@ -1,3 +1,4 @@
+import {dataRows,dataPolicies} from './opgaven5b/runtime.mjs';
 import {ruimteRows,ruimtePolicies} from './opgaven5a/runtime.mjs';
 import {meetkundeRows,meetkundePolicies} from './opgaven4z/runtime.mjs';
 import {round4xRows,round4xPolicies} from './opgaven4x/runtime.mjs';
@@ -297,6 +298,12 @@ export const v222CoveragePolicies={...coveragePolicies};
 for(const skill of ruimteRows){
  skills[skill.id]=skill;
  coveragePolicies[skill.id]=ruimtePolicies[skill.id];
+}
+export const v223Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const v223CoveragePolicies={...coveragePolicies};
+for(const skill of dataRows){
+ skills[skill.id]=skill;
+ coveragePolicies[skill.id]=dataPolicies[skill.id];
 }
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){

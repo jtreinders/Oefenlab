@@ -123,3 +123,7 @@ import '../integratie4z/integration.test.mjs';
 import '../bouwronde5a-a/model.test.mjs';
 import '../bouwronde5a-b/model.test.mjs';
 import '../integratie5a/integration.test.mjs';
+
+import '../bouwronde5b-a/model.test.mjs';
+import '../bouwronde5b-b/model.test.mjs';
+import '../integratie5b/integration.test.mjs';

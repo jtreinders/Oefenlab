@@ -1,10 +1,12 @@
+import {schaalVoorReeksen} from './opgaven5b/grafiekmodel.mjs';
+import {tekenCirkeldiagram} from './opgaven5b/cirkeldiagram.mjs';
 import {tekenRuimtebeeld} from './opgaven5a/ruimtebeeld.mjs';
 import {tekenMeetbeeld} from './opgaven4z/beeld.mjs';
 import {mountRound4v} from './opgaven4v/ui.mjs';
 import {mountRound4u} from './opgaven4u/ui.mjs';
 import {mountRound4t} from './opgaven4t/ui.mjs';
 import {mountRound4s} from './opgaven4s/ui.mjs';
-import {mountStatistics} from './gegevens4q/onderdelen.mjs';
+import {mountStatistics,barDiagram,frequencyTable} from './gegevens4q/onderdelen.mjs';
 import {mountGeometry} from './meetkunde4p/geometry-ui.mjs';
 import {mountFields} from './structured-fields.mjs';
 import {mountPrecision} from './precision-ui.mjs';
@@ -293,6 +295,7 @@ function render(){
    const teken=['coordinaten','rechthoekige-driehoek'].includes(d.meetbeeld.soort)?tekenRuimtebeeld:tekenMeetbeeld;
    $('visual').append(teken(d.meetbeeld,structuredFields));
   }
+  if(d.verbandbeeld) toonVerbandbeeld(d.verbandbeeld);
   if(d.round4xVisual?.soort==='grafiek'){
    const {lijnen,punten,xStep}=d.round4xVisual;
    setupGraph('graph-read',{bounds:lijnen,shown:punten,xStep,connectPoints:true});
@@ -440,9 +443,37 @@ function render(){
  if(!free&&snapshot.session?.mode==='support')notice('! Je oefent een stap rustiger. Gebruik Hint als je hulp nodig hebt.','hint');
  $('prompt').focus();
 }
+function toonVerbandbeeld(beeld){
+ if(beeld.soort==='cirkeldiagram'){
+  $('visual').append(tekenCirkeldiagram(beeld));
+  return;
+ }
+ if(beeld.soort==='staven'){
+  const {min, waarden, yLabel}=beeld;
+  const bereik=Math.max(...waarden.map(([,waarde])=>waarde))-min;
+  const step=Math.ceil(bereik/9);
+  const ticks=Array.from({length:Math.ceil(bereik/step)+1},(_,i)=>min+i*step);
+  const chart={min,max:ticks.at(-1),step,ticks,valueLabel:yLabel,categoryLabel:'Periode',
+   bars:waarden.map(([label,value])=>({label,value}))};
+  $('visual').insertAdjacentHTML('beforeend',barDiagram(chart,{},0));
+  return;
+ }
+ const scale=schaalVoorReeksen(beeld.reeksen);
+ setupGraph('graph-read',{bounds:scale,xStep:scale.xStep,yStep:scale.yStep,series:beeld.reeksen,
+  xLabel:beeld.xLabel,yLabel:beeld.yLabel,shown:[],connectPoints:true});
+ const alternatief=document.createElement('details');
+ const bestanden=beeld.reeksen.map(({naam,punten})=>({
+  caption:naam ? 'Reeks '+naam : 'Meetpunten',columns:[beeld.xLabel,beeld.yLabel],rows:punten.map(({x,y})=>[x,y]),
+ }));
+ alternatief.innerHTML='<summary>Grafiekpunten als tabel</summary>'+bestanden.map(t=>frequencyTable(t)).join('');
+ $('visual').append(alternatief);
+ for(const tabel of beeld.tafels??[]) $('visual').insertAdjacentHTML('beforeend',frequencyTable(tabel));
+}
+
 function setupGraph(p,d){
  graph={points:[],line:[],target:'points',readOnly:p==='graph-read',connectPoints:d.connectPoints,
-  scale:{...d.bounds,xStep:d.xStep??1,yStep:d.connectPoints?1:Math.max(1,Math.ceil((d.bounds.yMax-d.bounds.yMin)/10))}};
+  series:d.series,xLabel:d.xLabel,yLabel:d.yLabel,
+  scale:{...d.bounds,xStep:d.xStep??1,yStep:d.yStep??(d.connectPoints?1:Math.max(1,Math.ceil((d.bounds.yMax-d.bounds.yMin)/10)))}};
  $('visual').insertAdjacentHTML('beforeend','<div id="graph-box"></div>');
  if(p==='graph-read'){graph.points=d.shown;draw(true);return;}
  const scale=p==='graph'?`<details open><summary>Schaalverdeling kiezen</summary><p>De getallen zijn aswaarden. De stap is de waarde tussen twee roosterlijnen.</p><div class="scale">${[['xMin','x begin'],['xMax','x einde'],['xStep','x stap'],['yMin','y begin'],['yMax','y einde'],['yStep','y stap']].map(([key,label])=>`<label>${label}<input id="scale-${key}" class="ol-input" value="${graph.scale[key]}" inputmode="decimal"></label>`).join('')}</div><button id="apply-scale" type="button" class="ol-btn-ghost">Pas schaal toe</button></details>`:'';
@@ -462,17 +493,30 @@ function draw(readonly=false){
  let svg='<svg id="plot" class="graph" viewBox="0 0 600 390" role="img" aria-label="Assenstelsel. Gebruik de invoervelden om punten met het toetsenbord te plaatsen."><defs><clipPath id="plot-clip"><rect x="54" y="30" width="510" height="310"/></clipPath></defs>';
  for(let x=s.xMin,i=0;x<=s.xMax+1e-8&&i<=60;x+=s.xStep,i++)svg+=`<line class="grid" x1="${X(x)}" y1="30" x2="${X(x)}" y2="340"/><text x="${X(x)}" y="365" text-anchor="middle">${displayNumber(Math.round(x*1000)/1000)}</text>`;
  for(let y=s.yMin,i=0;y<=s.yMax+1e-8&&i<=60;y+=s.yStep,i++)svg+=`<line class="grid" x1="54" y1="${Y(y)}" x2="564" y2="${Y(y)}"/><text x="45" y="${Y(y)+4}" text-anchor="end">${displayNumber(Math.round(y*1000)/1000)}</text>`;
- svg+='<text x="580" y="365">x</text><text x="22" y="22">y</text>';
+ svg+=graph.series
+  ? `<text x="564" y="22" text-anchor="end">${esc(graph.xLabel)}</text><text x="15" y="22">${esc(graph.yLabel)}</text>`
+  : '<text x="580" y="365">x</text><text x="22" y="22">y</text>';
  if(s.xMin<=0&&s.xMax>=0)svg+=`<line class="axis" x1="${X(0)}" x2="${X(0)}" y1="30" y2="340"/>`;
  if(s.yMin<=0&&s.yMax>=0)svg+=`<line class="axis" y1="${Y(0)}" y2="${Y(0)}" x1="54" x2="564"/>`;
  const line=readonly&&!graph.connectPoints?[graph.points[0],graph.points.at(-1)]:graph.line;
- if(graph.connectPoints){
+ if(graph.series){
+  graph.series.forEach(({naam,punten},index)=>{
+   const klasse=index?' graph-second':'';
+   svg+=`<polyline class="line${klasse}" fill="none" points="${punten.map(p=>`${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;
+   for(const {x,y} of punten){
+    svg+=`<circle class="point${klasse}" cx="${X(x)}" cy="${Y(y)}" r="5"><title>${displayNumber(x)}; ${displayNumber(y)}</title></circle>`;
+   }
+   if(naam&&graph.series.length>1)svg+=`<text x="${X(punten.at(-1).x)+10}" y="${Y(punten.at(-1).y)+5}">${esc(naam)}</text>`;
+  });
+ }else if(graph.connectPoints){
   svg+=`<polyline class="line" fill="none" points="${graph.points.map(p=>`${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;
  }
  if(line.length===2&&line[1].x!==line[0].x){const m=(line[1].y-line[0].y)/(line[1].x-line[0].x),b=line[0].y-m*line[0].x;svg+=`<line clip-path="url(#plot-clip)" class="line" x1="54" y1="${Y(m*s.xMin+b)}" x2="564" y2="${Y(m*s.xMax+b)}"/>`;}
  for(const point of [...graph.points,...graph.line])svg+=`<circle class="point" cx="${X(point.x)}" cy="${Y(point.y)}" r="5"/>`;
  svg+='</svg>';$('graph-box').innerHTML=svg;
- if(graph.connectPoints)$('plot').setAttribute('aria-label','Lijngrafiek. Onder de grafiek staan de punten in een tabel.');
+ if(graph.connectPoints)$('plot').setAttribute('aria-label',graph.series
+  ? `Lijngrafiek. Horizontale as: ${graph.xLabel}. Verticale as: ${graph.yLabel}. Punten staan ook in een tabel.`
+  : 'Lijngrafiek. Onder de grafiek staan de punten in een tabel.');
  if($('placed'))$('placed').textContent='Punten: '+graph.points.map(p=>`(${displayNumber(p.x)}; ${displayNumber(p.y)})`).join(', ')+' · Lijnpunten: '+graph.line.map(p=>`(${displayNumber(p.x)}; ${displayNumber(p.y)})`).join(', ');
  if(!readonly)$('plot').onpointerdown=e=>{const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse());if(local.x<51||local.x>567||local.y<27||local.y>343)return;const px=Math.min(564,Math.max(54,local.x)),py=Math.min(340,Math.max(30,local.y));place({x:Math.round((s.xMin+(px-54)/510*(s.xMax-s.xMin))*10)/10,y:Math.round((s.yMin+(340-py)/310*(s.yMax-s.yMin))*10)/10});};
 }
