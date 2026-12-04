@@ -2871,5 +2871,28 @@
       "techniek/logische-schakelingen/beeld.js",
       "img/logische-schakelingen.jpg"
     ]
+  },
+  {
+    "id": "aromatische-substitutie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw bij Hoger onderwijs: Aromatische substitutie",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over bromeren, nitreren en Friedel-Crafts aan benzeen. Je ziet het σ-complex als animatie, met de positieve lading die door de ring schuift. Zo ontdek je waarom een groep naar ortho/para of naar meta stuurt. Met uitleg en een leerpad.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/aromatische-substitutie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1000
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/aromatische-substitutie/index.html",
+      "hoger-onderwijs/aromatische-substitutie/kern.js",
+      "hoger-onderwijs/aromatische-substitutie/oefen.js",
+      "onderdelen.js",
+      "img/aromatische-substitutie.jpg"
+    ]
   }
 ]
