@@ -1686,6 +1686,14 @@ window.ONDERDELEN = [
     tekst: "Leid een partij: kies je programma, voer campagne en win zetels. Vorm daarna een coalitie met een meerderheid.",
     plaatje: "img/verkiezingen.jpg",
     bestand: "maatschappijleer/verkiezingen/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Hoe komt een wet tot stand", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Volg een wetsvoorstel van idee tot Staatsblad. Dien amendementen in en ontdek wat de Eerste Kamer mag.",
+    plaatje: "img/wetgeving.jpg",
+    bestand: "maatschappijleer/wetgeving/"
   }
 
 

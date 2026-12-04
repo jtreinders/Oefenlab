@@ -3056,5 +3056,25 @@
       "maatschappijleer/verkiezingen/index.html",
       "maatschappijleer/verkiezingen/model.js"
     ]
+  },
+  {
+    "id": "maatschappijleer-wetgeving",
+    "publicatiedatum": null,
+    "titel": "Hoe komt een wet tot stand?",
+    "omschrijving": "Volg een wetsvoorstel van idee tot Staatsblad. Dien amendementen in en ontdek waarom de Eerste Kamer een wet wel kan tegenhouden, maar niet kan veranderen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/wetgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1035
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/wetgeving/index.html",
+      "maatschappijleer/oefenkern.js"
+    ]
   }
 ]
