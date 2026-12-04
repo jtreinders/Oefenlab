@@ -3,7 +3,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import {test} from 'node:test';
 import {validateData, getIndicator} from '../../../site/aardrijkskunde/wereldcijferslab/data.js';
 import {history, compareAreas, recentHistory, showValue, formatNumber, populationBalance} from '../../../site/aardrijkskunde/wereldcijferslab/berekeningen.js';
-import {annualEstimate, annualReading, counterReading, currentPopulationReading, solarEstimate, utcYear} from '../../../site/aardrijkskunde/wereldcijferslab/tellers.js';
+import {annualEstimate, annualReading, counterReading, currentPopulationReading, estimateDescription, solarEstimate, utcYear} from '../../../site/aardrijkskunde/wereldcijferslab/tellers.js';
 import {formatAxis, plotDomain} from '../../../site/aardrijkskunde/wereldcijferslab/grafieken.js';
 import {buildQuestions, checkAnswer} from '../../../site/aardrijkskunde/wereldcijferslab/opdrachten.js';
 import {bevolkingslabHref} from '../../../site/aardrijkskunde/wereldcijferslab/bevolking.js';
@@ -154,7 +154,14 @@ test('broncijfers blijven vast en verouderde jaartotalen stoppen met doorlopen',
   assert.equal(read('births', 'NLD', 2026).value, '0');
   assert.equal(read('births', 'NLD', 2026, 6).type, 'estimate');
   assert.equal(read('births', 'NLD', 2100).type, 'source-estimate');
-  assert.deepEqual(read('population', 'NLD', 2026), read('population', 'NLD', 2027));
+  assert.equal(read('population', 'NLD', 2026, 6).type, 'estimate');
+  assert.equal(read('population', 'NLD', 2027).type, 'source');
+  assert.deepEqual(read('population', 'NLD', 2027), read('population', 'NLD', 2028));
+  assert.equal(read('age65', 'NLD', 2026, 6).type, 'source-estimate');
+  assert.equal(read('co2', 'NLD', 2026, 6).unit, 'ton CO₂');
+  assert.equal(read('co2', 'NLD', 2100).unit, 'Mt CO₂');
+  assert.equal(read('traffic', 'WLD', 2026, 6).base, 2019);
+  assert.notEqual(read('traffic', 'WLD', 2028).type, 'estimate');
   assert.equal(read('immigration', 'WLD', 2026).type, 'missing');
   assert.equal(read('undernourishment', 'EUU', 2026).type, 'bounded');
   assert.equal(read('solar', 'NLD', 2026).type, 'missing');
@@ -162,7 +169,7 @@ test('broncijfers blijven vast en verouderde jaartotalen stoppen met doorlopen',
   assert.equal(formatNumber(3.4, 1), '3,4');
 });
 
-test('wereldgeboorten en sterfte veranderen zichtbaar in één minuut, met een vast bronjaar', () => {
+test('wereldgeboorten en sterfte veranderen zichtbaar binnen één seconde, met een vast bronjaar', () => {
   const start = Date.UTC(2026, 0, 1);
   const end = Date.UTC(2027, 0, 1);
   const time = Date.UTC(2026, 10, 20, 12);
@@ -172,15 +179,19 @@ test('wereldgeboorten en sterfte veranderen zichtbaar in één minuut, met een v
     const baseline = points.at(-1);
     const before = counterReading(data, indicator, 'WLD', points, time);
     const after = counterReading(data, indicator, 'WLD', points, time + 60000);
-    const expected = Math.trunc(baseline.value * (time - start) / (end - start) / 100) * 100;
+    const expected = Math.trunc(baseline.value * (time - start) / (end - start));
     assert.equal(before.value, formatNumber(expected));
     assert.equal(before.base, baseline.year);
     assert.ok(Number(after.value.replaceAll('.', '')) > expected);
+    const second = counterReading(data, indicator, 'WLD', points, time + 1000);
+    assert.ok(Number(second.value.replaceAll('.', '')) > expected, 'verandert binnen één seconde');
   }
   const year = utcYear(Date.UTC(2026, 6, 1));
   const net = annualReading('NLD', {year: 2024, value: -8760}, year);
   assert.equal(net.perHour, -1);
   assert.match(net.value, /-4\.344/);
+  assert.equal(estimateDescription(net), 'Modeltempo −1 per uur');
+  assert.equal(estimateDescription({perHour: 7200, unit: 'ton'}), 'Modeltempo +2 ton per seconde');
   assert.equal(annualReading('NLD', {year: 2025, value: -8760}, utcYear(end)).value, '0');
 });
 
@@ -193,7 +204,7 @@ test('huidige stand volgt twee opeenvolgende medio-jaarstanden en verloopt na an
     const span = reference - Date.UTC(previous.year, 6, 1);
     const expected = latest.value + (latest.value - previous.value) * elapsed / span;
     const reading = currentPopulationReading(points, reference + elapsed);
-    assert.equal(reading.value, formatNumber(Math.trunc(expected / 100) * 100));
+    assert.equal(reading.value, formatNumber(Math.trunc(expected)));
     assert.equal(reading.base, latest.year);
     assert.equal(reading.previous, previous.year);
     assert.equal(currentPopulationReading(points, reference - 1), null);
@@ -214,7 +225,7 @@ test('zonne-energie volgt uit vermogen × duur en heeft geen historische metinge
   const first = counterReading(data, pick('solar'), 'WLD', [], time);
   const second = counterReading(data, pick('solar'), 'WLD', [], time + 60000);
   assert.equal(first.type, 'estimate');
-  assert.ok(Number(second.value) > Number(first.value));
+  assert.ok(Number(second.value.replaceAll('.', '')) > Number(first.value.replaceAll('.', '')));
   assert.deepEqual(history(data, pick('solar'), 'WLD'), []);
 });
 
