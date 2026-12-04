@@ -3115,5 +3115,25 @@
       "maatschappijleer/verkiezingen/index.html",
       "maatschappijleer/verkiezingen/model.js"
     ]
+  },
+  {
+    "id": "rekenlab-algebra-modellen-5c",
+    "publicatiedatum": null,
+    "titel": "Oefen patronen, vergelijkingen en modellen",
+    "omschrijving": "Zet patronen voort, stel vergelijkingen op en controleer modellen. Je kunt ook formules vergelijken en routes in een netwerk oefenen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1022
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5c/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5c/modelbeeld.js"
+    ]
   }
 ]
