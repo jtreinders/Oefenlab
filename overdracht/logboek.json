@@ -3117,6 +3117,27 @@
     ]
   },
   {
+    "id": "wereldcijfers-live-tellers",
+    "publicatiedatum": null,
+    "titel": "Wereld in cijfers: tellers lopen live",
+    "omschrijving": "Bij Wereld in cijfers lopen bijna alle cijfers nu als teller mee met de klok, zoals geboorten, CO₂-uitstoot en de wereldbevolking. Zo zie je hoe snel het gaat. Het zijn berekende schattingen, geen live metingen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldcijferslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1031
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldcijferslab/tellers.js",
+      "aardrijkskunde/wereldcijferslab/app.js",
+      "aardrijkskunde/wereldcijferslab/indicatoren.json"
+    ]
+  },
+  {
     "id": "rekenlab-algebra-modellen-5c",
     "publicatiedatum": null,
     "titel": "Oefen patronen, vergelijkingen en modellen",

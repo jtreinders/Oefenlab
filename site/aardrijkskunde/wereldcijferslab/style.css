@@ -102,6 +102,7 @@ a { color: var(--vak); text-underline-offset: 3px; }
   white-space: nowrap;
 }
 
+.hero-published { font-size: .9rem; color: var(--ol-soft); }
 .feature-copy .action-link { padding-inline: 0; margin-top: 5px; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 6px; }
 .info-question { position: relative; }
