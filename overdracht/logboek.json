@@ -3095,5 +3095,25 @@
     "bewijsbestanden": [
       "maatschappijleer/bestuurslagen/index.html"
     ]
+  },
+  {
+    "id": "maatschappijleer-verkiezingen-beelden",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen met posters, debat en uitslagavond",
+    "omschrijving": "Het verkiezingsspel heeft nu illustraties, lijsttrekkers en posters. Maak je eigen verkiezingsposter, beantwoord vragen in het tv-debat, volg de exitpoll en de uitslagavond en lees wat kiezers online zeggen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
   }
 ]
