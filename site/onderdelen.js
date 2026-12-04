@@ -71,6 +71,7 @@ window.VAKKEN = [
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
+    { id: "voortplanting",  naam: "Voortplanting", icoon: "blad" },
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
@@ -742,7 +743,7 @@ window.ONDERDELEN = [
     titel: "Bindingen en roosters",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",
-    tekst: "Draai metaalroosters, ionroosters, ijs en diamant in 3D. Verschuif een laag, laat een stof smelten en zie welke binding verbreekt. Met waterstofbruggen, polaire bindingen, ruimtelijke bouw van moleculen en een niveau voor hbo/wo.",
+    tekst: "Draai metaalroosters, ionroosters, ijs en diamant in 3D. Verschuif een laag, laat een stof smelten en zie welke binding verbreekt. Met lewisstructuren tekenen, waterstofbruggen, polaire bindingen, ruimtelijke bouw en een niveau voor hbo/wo.",
     plaatje: "img/bindingen.jpg",
     bestand: "scheikunde/bindingen/"
   },
@@ -1156,6 +1157,15 @@ window.ONDERDELEN = [
     tekst: "Volg je bloed door hart en bloedvaten, in een schema of in een 3D-lichaam. Ontdek waar bloed uit bestaat, hoe je afweer werkt en test jezelf.",
     plaatje: "img/bloedsomlooplab.jpg",
     bestand: "biologie/bloedsomloop/bloedsomlooplab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "voortplanting",
+    titel: "Voortplanting",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Ontdek hoe voorbehoedsmiddelen werken en test jezelf.",
+    plaatje: "img/voortplantingslab.jpg",
+    bestand: "biologie/voortplanting/voortplantingslab.html"
   },
   {
     vak: "biologie", onderwerp: "ademhaling",

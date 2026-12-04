@@ -17,6 +17,7 @@ function fb(soort, oordeel, tekst) {
 }
 function seg(sel, attr, waarde) { $$(sel + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === String(waarde) ? 'true' : 'false'); }); }
 function knoppen(sel, attr, cb) { $$(sel + ' button').forEach(function (b) { b.addEventListener('click', function () { cb(b.dataset[attr]); }); }); }
+var BRON_UIT = '<p class="bron">Vulva: Cancer Research UK, “Diagram showing the anatomy of the vulva”, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Uitsnede zonder Engelse namen, Nederlandse namen: Oefenlab. Penis en balzak: eigen tekening.</p>';
 var BRON_ANA = '<p class="bron">Tekening: Tsaitgaist, bewerkt door Sciencia58, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>. Uitsnede en Nederlandse namen: Oefenlab.</p>';
 function delenVan(fig, wie) { return fig === 'anatomie' ? F.anaDelen(wie) : VP.delen[fig]; }
 var ALLE_DELEN = {}; ['vrouw', 'man', 'uitwendig'].forEach(function (k) { var d = VP.delen[k]; Object.keys(d).forEach(function (id) { ALLE_DELEN[id] = d[id]; }); });
@@ -52,7 +53,7 @@ function toonFig(doos, naam, opt, cap) {
   if (cap) { cap.textContent = ''; o.bijschrift = cap; }
   if (naam === 'plaat') return toonPlaat(doos, o);
   var fig = F[naam](o);
-  doos.innerHTML = VP.uniek(fig.svg) + (naam === 'anatomie' ? BRON_ANA : '');
+  doos.innerHTML = VP.uniek(fig.svg) + (naam === 'anatomie' ? BRON_ANA : naam === 'uitwendig' ? BRON_UIT : '');
   return fig.start ? fig.start(doos) : null;
 }
 /* een plaat van Wikimedia Commons, met legenda en bron; sommige platen staan achter een knop */
@@ -210,13 +211,14 @@ function vErectie() {
     return;
   }
   var b = vt('bloed', 0);
-  $('#v-paneel').innerHTML = '<h2 class="ol-h2">Bloed in de zwellichamen</h2><p style="margin:0">De tekening is een doorsnede van een penis. Schuif om meer bloed in de zwellichamen te laten stromen.</p>' +
+  $('#v-paneel').innerHTML = '<h2 class="ol-h2">Bloed in de zwellichamen</h2><p style="margin:0">Boven zie je een doorsnede van een penis, onder de penis van opzij. Schuif om meer bloed in de zwellichamen te laten stromen.</p>' +
     '<div class="meter"><label for="e-b">Bloed</label><input type="range" id="e-b" min="0" max="100" step="1" value="' + Math.round(b * 100) + '"><span class="getal" id="e-w"></span></div>' +
     '<div id="e-tekst" aria-live="polite"></div>' +
     '<details class="vraagje"><summary>Heeft een clitoris ook zwellichamen?</summary><p>Ja. De clitoris en de penis zijn op dezelfde manier gebouwd. Bij opwinding lopen ook de zwellichamen van de clitoris vol bloed. Je ziet het minder, omdat het grootste deel van de clitoris binnen in het lichaam ligt.</p></details>';
   function teken() {
     b = $('#e-b').value / 100; vzet('bloed', b);
     toonFig($('#v-fig'), 'erectie', {bloed: b});
+    $('#v-fig').insertAdjacentHTML('beforeend', VP.uniek(F.man({e: b}).svg));
     $('#e-w').textContent = b < 0.2 ? 'weinig' : b > 0.8 ? 'veel' : 'meer';
     $('#e-tekst').innerHTML = b < 0.2 ? '<p style="margin:0">In rust stroomt er weinig bloed in de zwellichamen. Het bloed kan makkelijk weg via de aders.</p>' :
       b > 0.8 ? '<p style="margin:0"><b>Erectie.</b> De zwellichamen zitten vol bloed. Ze drukken de aders dicht, zodat het bloed er niet uit kan. De penis is groter en stijf.</p>' :

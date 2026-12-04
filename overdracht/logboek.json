@@ -2956,6 +2956,68 @@
     ]
   },
   {
+    "id": "bindingen-lewis",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: lewisstructuren tekenen",
+    "omschrijving": "Teken zelf lewisstructuren: klik op een binding of een atoom en zie meteen of elk atoom een oktet heeft. Bepaal formele ladingen, kies de stabielste structuur en bekijk mesomerie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/lewis.js",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
+    "id": "deeltjeslab-isotopen",
+    "publicatiedatum": null,
+    "titel": "Atomen en ionen: isotopen en gemiddelde atoommassa",
+    "omschrijving": "Nieuw in Atomen en ionen: oefen met isotopen en de notatie met massagetal en atoomnummer. Op havo/vwo reken je ook de gemiddelde atoommassa uit en lees je een massaspectrum af.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/deeltjeslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1024
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html",
+      "toetslab/banken/isotopen.vragen.js"
+    ]
+  },
+  {
+    "id": "voortplantingslab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Voortplanting",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1026
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/voortplantingslab.html",
+      "onderdelen.js",
+      "img/voortplantingslab.jpg"
+    ]
+  },
+  {
     "id": "maatschappijleer-zetels-verdelen",
     "publicatiedatum": null,
     "titel": "Nieuw vak Maatschappijleer: zetels verdelen",
