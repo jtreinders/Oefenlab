@@ -3076,5 +3076,24 @@
       "maatschappijleer/wetgeving/index.html",
       "maatschappijleer/oefenkern.js"
     ]
+  },
+  {
+    "id": "maatschappijleer-bestuurslagen",
+    "publicatiedatum": null,
+    "titel": "Wie beslist waarover?",
+    "omschrijving": "Ontdek wat de gemeente, het waterschap, de provincie, het Rijk en de Europese Unie doen. Wie kies je zelf en wie wordt benoemd?",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/bestuurslagen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1036
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/bestuurslagen/index.html"
+    ]
   }
 ]
