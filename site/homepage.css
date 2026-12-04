@@ -119,7 +119,7 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 [data-vak-tegel="natuurkunde"], [data-vak-tegel="scheikunde"] { --tile-bg: var(--lilac); }
 [data-vak-tegel="biologie"], [data-vak-tegel="aardrijkskunde"] { --tile-bg: var(--green); }
 [data-vak-tegel="nederlands"], [data-vak-tegel="engels"], [data-vak-tegel="duits"], [data-vak-tegel="frans"] { --tile-bg: var(--yellow); }
-[data-vak-tegel="techniek"], [data-vak-tegel="hoger-onderwijs"] { --tile-bg: var(--rose); }
+[data-vak-tegel="techniek"], [data-vak-tegel="hoger-onderwijs"], [data-vak-tegel="maatschappijleer"] { --tile-bg: var(--rose); }
 .vak-tegel[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .vak-tegel[aria-current="true"]::after { content: "✓"; position: absolute; top: 4px; right: 6px; font-size: .85rem; }
 .vak-tegel:hover, .tool-card:hover { border-color: var(--turquoise); box-shadow: var(--shadow); }

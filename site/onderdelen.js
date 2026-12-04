@@ -101,6 +101,9 @@ window.VAKKEN = [
   { id: "examentrainer", naam: "Examentrainer", kleur: "#16233b", onderwerpen: [
     { id: "examens", naam: "Centrale examens", icoon: "ster" }
   ]},
+  { id: "maatschappijleer", naam: "Maatschappijleer", kleur: "#86198f", onderwerpen: [
+    { id: "politiek", naam: "Politiek en democratie", icoon: "balans" }
+  ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
@@ -1657,6 +1660,14 @@ window.ONDERDELEN = [
     tekst: "Niet of geen? Kies nicht, kein of keine.",
     plaatje: "img/duits-nicht-kein.jpg",
     bestand: "duits/grammatica/nicht-kein.html"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Zetels verdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Hoe worden stemmen zetels? Reken met de kiesdeler, volle zetels en restzetels, en maak een coalitie met een meerderheid.",
+    plaatje: "img/zetels-verdelen.jpg",
+    bestand: "maatschappijleer/zetels-verdelen/"
   }
 
 
