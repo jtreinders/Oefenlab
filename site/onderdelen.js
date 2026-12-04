@@ -1682,7 +1682,7 @@ window.ONDERDELEN = [
 
   {
     vak: "maatschappijleer", onderwerp: "politiek",
-    titel: "Verkiezingen en coalitie", soort: "Spel", schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "proefversie",
+    titel: "Verkiezingen en coalitie", soort: "Spel", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Leid een partij: kies je programma, voer campagne en win zetels. Vorm daarna een coalitie met een meerderheid.",
     plaatje: "img/verkiezingen.jpg",
     bestand: "maatschappijleer/verkiezingen/"
