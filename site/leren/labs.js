@@ -31,7 +31,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['zuiver', 'mengsels', 'scheiden'] }] },
 
   { id: 'deeltjeslab', titel: 'Atomen en ionen', vak: 'scheikunde', bestand: '../scheikunde/deeltjeslab.html', oefen: 'tab',
-    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }] },
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }, { bank: 'isotopen', ld: ['iso', 'gam'] }] },
 
   { id: 'meetlab', titel: 'Meten en eenheden', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }, { bank: 'water-3tl', ld: ['wconc'] }] },
@@ -292,7 +292,7 @@ window.LEREN_LABS = [
   { id: 'energie', titel: 'Energie bij reacties', vak: 'scheikunde', bestand: '../scheikunde/energie/index.html', oefen: 'hash',
     banken: [{ bank: 'energie-bij-reacties', ld: ['exoendo', 'diagram', 'reactiewarmte', 'co2', 'calorimeter', 'rendement'] }] },
   { id: 'bindingen', titel: 'Bindingen en roosters', vak: 'scheikunde', bestand: '../scheikunde/bindingen/index.html', oefen: 'hash',
-    banken: [{ bank: 'bindingen', ld: ['soort', 'atoombinding', 'polair', 'bouw', 'molecuul', 'hbrug', 'metaal', 'ion', 'verbreken'] }] },
+    banken: [{ bank: 'bindingen', ld: ['soort', 'atoombinding', 'lewis', 'polair', 'bouw', 'molecuul', 'hbrug', 'metaal', 'ion', 'verbreken'] }] },
   { id: 'buffers', titel: 'Buffers', vak: 'scheikunde', bestand: '../scheikunde/buffers/index.html',
     banken: [{ bank: 'buffers', ld: ['ph', 'werking', 'phbuffer', 'toevoegen', 'bereiden', 'verdunnen', 'context'] }] },
 

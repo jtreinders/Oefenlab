@@ -62,7 +62,7 @@ export function populationMonitor(container, data, area) {
     element('summary', {}, 'Hoe rekenen we?'),
     element('p', {}, 'De jaarstand begint op 1 januari, 00.00 uur UTC. Elke seconde telt hetzelfde deel van een recent bronjaartotaal mee. Natuurlijke groei en migratiesaldo zijn verschillen tussen stromen uit hetzelfde bronjaar.'),
     element('p', {}, 'Voor de huidige bevolking trekken we de verandering tussen twee opeenvolgende medio-jaarstanden door, tot maximaal anderhalf jaar na de laatste stand. Het model neemt 1 juli als peildatum. Dit is een aparte schatting op basis van de totale groei.'),
-    element('p', {}, 'Een rekenstap bepaalt wanneer het getal verspringt. Het modeltempo geeft aan hoeveel het cijfer per uur verandert. Beide zijn schattingen.'),
+    element('p', {}, 'De tellers lopen mee met de klok van je apparaat. Het modeltempo geeft aan hoeveel het cijfer per seconde, minuut of uur verandert. Het is een gemiddelde, geen meting.'),
     element('p', {}, 'Bronnen · ', ...sources));
   container.replaceChildren(
     element('h3', {id: 'monitor-title'}, `Bevolkingsmonitor · ${data.catalog.areas[area]}`),

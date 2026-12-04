@@ -26,7 +26,7 @@ ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-tite
 <script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
 '''
 LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
-jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','onderbouw.js']
+jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','isotopen.js','onderbouw.js']
 js='\n'.join((d/f).read_text() for f in jsfiles)
 MEDIA=(d/'ghs.js').read_text()+'\n'+(d/'fotos.js').read_text()
 STUB='const GHS={},BORD={},FOTO={};\n'

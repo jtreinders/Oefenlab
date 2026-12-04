@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zetels verdelen</title>
+<meta name="description" content="Reken uit hoe stemmen zetels worden in de Tweede Kamer: kiesdeler, volle zetels, restzetels, voorkeurstemmen en een meerderheid van 76 zetels.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px 10px 0}
+.stage>svg{height:auto}
+.zetelteller{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;margin:-4px 0 6px}
+.legend .pk{display:inline-block;width:.85em;height:.85em;border-radius:50%;border:1.3px solid var(--ink);margin-right:4px;vertical-align:-1px}
+.tablewrap{overflow-x:auto;margin:8px 0}
+table.uitslag{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.uitslag th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:right;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.uitslag td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.uitslag th:first-child,table.uitslag td:first-child{text-align:left}
+table.uitslag td input{width:8.5em;font:inherit;text-align:right;padding:.35em .45em;border:2px solid var(--line);border-radius:8px;background:var(--paper);min-height:40px}
+table.uitslag td input:focus{border-color:var(--vak);outline:none}
+table.uitslag tr.nee td{color:var(--muted)}
+table.uitslag tr.winnaar td{background:var(--wash)}
+table.uitslag tfoot td{font-weight:700;border-bottom:0}
+.gem{display:grid;gap:4px;margin:8px 0}
+.gem div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.gem .b{height:14px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.gem .b span{display:block;height:100%}
+.gem div.top{font-weight:700}
+.coalitie{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.coalitie label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:.25em .8em;min-height:44px;cursor:pointer;font-weight:700}
+.coalitie label:has(input:checked){border-color:var(--vak);background:var(--wash)}
+.coalitie input{width:1.1em;height:1.1em;accent-color:var(--vak)}
+.gegevens{display:grid;grid-template-columns:auto auto;gap:2px 14px;justify-content:center;margin:10px auto 0;font-variant-numeric:tabular-nums;text-align:left}
+.gegevens dt{color:var(--muted)}
+.gegevens dd{margin:0;font-weight:700;text-align:right}
+.formule{font-weight:700;background:var(--vak-soft);border-radius:8px;padding:2px 10px;display:inline-block;margin:2px 0}
+.multi{display:grid;gap:8px;margin:6px 0}
+.multi label{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px;align-items:center;font-weight:700}
+.multi input{font:inherit;font-size:1.15rem;padding:.3em .5em;border:2px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;min-width:0}
+@media (max-width:520px){table.uitslag td input{width:7em}.gem div{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zetels verdelen <small>van stemmen naar zetels</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Zetels in de Tweede Kamer">
+      <div class="stage" id="stage"><svg id="kamer" viewBox="0 0 400 214" role="img" aria-label="Halfrond met 150 zetels"></svg></div>
+      <div class="zetelteller" id="teller" aria-live="polite"></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Wat het lab rekent.</b> De zetelverdeling van de Tweede Kamer: kiesdeler = geldige stemmen ÷ 150. Blanco en ongeldige stemmen tellen niet mee. Een partij die de kiesdeler niet haalt, krijgt geen zetel, ook geen restzetel. Volle zetels = stemmen ÷ kiesdeler, naar beneden afgerond. Restzetels gaan één voor één naar het grootste gemiddelde: stemmen ÷ (zetels + 1). Dat is het stelsel van de grootste gemiddelden (D'Hondt). Een kandidaat met meer dan 25% van de kiesdeler aan voorkeurstemmen is op eigen kracht gekozen. Een meerderheid is 76 van de 150 zetels.</p>
+    <p><b>Wat het lab niet doet.</b> Lijstencombinaties bestaan sinds 2017 niet meer en zitten er niet in. Bij precies gelijke gemiddelden beslist in het echt het lot; de oefenvragen vermijden dat, en Vrij proberen meldt het. Gemeenteraden met minder dan 19 zetels gebruiken voor restzetels een andere methode (grootste overschotten) en de Eerste Kamer wordt door de Provinciale Staten gekozen; die horen bij andere onderdelen. Alle partijen zijn verzonnen.</p>
+    <p><b>Kanttekening.</b> De Kiesraad merkt op dat het stelsel van de grootste gemiddelden in het voordeel van grote partijen werkt. In Vrij proberen kun je dat laten zien met de uitslag "Kleine partijen rond de kiesdeler".</p>
+    <p><b>Bronnen.</b> Tweede Kamer, <i>Stemmen tellen: hoeveel zetels krijgt iedere partij?</i> (tweedekamer.nl); Parlement.com, <i>Zetelverdeling na verkiezingen</i>; Kiesraad, advies over restzetelverdeling bij het afschaffen van lijstencombinaties (2015); Kieswet. Leerdoelen: examenprogramma maatschappijleer (politieke besluitvorming) en de SLO-kerndoelen burgerschap.</p>
+  </details>
+</div>
+<script type="module">
+import {verdeel,volleZetels,haaltKiesdeler,gemiddelde,voorkeursdrempel,gekozenMetVoorkeur,heeftMeerderheid,halfrond,stoelStraal,MEERDERHEID} from './zetels.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='zetels-verdelen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+const nl=(x,d=0)=>Number(x).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nl2=x=>Number.isInteger(x)?nl(x):nl(x,2);
+/** Lees een getal zoals leerlingen het typen: 50.000 · 50000 · 66.666,67 · 66666.67 */
+function getal(t){
+  t=String(t).trim().replace(/\s/g,'');if(!t)return NaN;
+  if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');
+  return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN;
+}
+const LETTERS='ABCDEFGHIJKLMNOP';
+const KLEUR=['#0f766e','#c2410c','#4338ca','#a16207','#be123c','#0369a1','#65a30d','#7e22ce','#475569','#0e7490','#9d174d','#854d0e','#15803d','#6d28d9','#b91c1c','#334155'];
+const naam=i=>'Partij '+LETTERS[i];
+const ZACHT='#e7e9ef';
+
+/* ---------- het beeld: halfrond met 150 zetels ---------- */
+const STOEL=halfrond(150,400), STR=stoelStraal(150,400);
+/** zetels: aantal per partij (in volgorde); rest: aantal restzetels per partij (worden met een ring gemarkeerd);
+ *  geel: index van de partij die net een zetel kreeg (geel kringetje om die stoel). */
+function kamer({zetels=[],rest=[],kleuren=KLEUR,geel=-1,label=''}={}){
+  let k=0;const uit=[];let geelStoel=null;
+  zetels.forEach((n,p)=>{const vol=n-(rest[p]||0);
+    for(let j=0;j<n&&k<150;j++,k++){const s=STOEL[k],isRest=j>=vol;
+      uit.push(`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="${kleuren[p%kleuren.length]}" stroke="#16233b" stroke-width="${isRest?2.6:1}"${isRest?' stroke-dasharray="2 1.6"':''}/>`);
+      if(p===geel&&j===n-1)geelStoel=s;}});
+  for(;k<150;k++){const s=STOEL[k];uit.push(`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="${ZACHT}" stroke="#b8bfcc" stroke-width="1"/>`);}
+  if(geelStoel)uit.push(`<circle cx="${geelStoel.x.toFixed(1)}" cy="${geelStoel.y.toFixed(1)}" r="${(STR*2.3).toFixed(1)}" fill="none" stroke="rgb(240,180,20)" stroke-width="3"/>`);
+  const svg=$('#kamer');svg.innerHTML=uit.join('');
+  const bezet=zetels.reduce((a,b)=>a+b,0);
+  svg.setAttribute('aria-label',label||`Halfrond met 150 zetels, ${bezet} verdeeld`);
+  $('#teller').textContent=`${bezet} van 150 zetels verdeeld`;
+}
+function legenda(items){ // items: [{i,tekst}]
+  $('#legenda').innerHTML=items.map(x=>`<span><i class="pk" style="background:${KLEUR[x.i%KLEUR.length]}"></i>${esc(x.tekst)}</span>`).join('')+
+    (items.length?`<span><i class="pk" style="background:${ZACHT};border-style:dashed"></i>gestippelde rand = restzetel</span>`:'');
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- niveau ---------- */
+let NIV=lees('niveau','vmbo');if(NIV!=='havo')NIV='vmbo';
+function zetNiveau(n){NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));}
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(Q)return; zetNiveau(b.dataset.n);render();});
+zetNiveau(NIV);
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const params=new URLSearchParams(location.search);if(['oefen','vrij','uitleg'].includes(params.get('tab')))TAB=params.get('tab');
+function kiesTab(t){TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&R&&!R.klaar);
+  document.querySelectorAll('#niv button').forEach(b=>b.disabled=!!(TAB==='oefen'&&Q));
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* =====================================================================
+   Willekeurige uitslagen
+   ===================================================================== */
+/** n partijen; vmbo: kiesdeler een rond getal (hele duizenden), havo: willekeurige getallen. */
+function maakUitslag(n){
+  const aandelen=Array.from({length:n},(_,i)=>Math.pow(Math.random(),1.6)*(i<3?2.2:1)+0.02).sort((a,b)=>b-a);
+  const som=aandelen.reduce((a,b)=>a+b,0);
+  let totaal,afr;
+  if(NIV==='vmbo'){const kd=1000*rnd(45,70);totaal=150*kd;afr=1000;}
+  else{totaal=rnd(7200000,10600000);afr=1;}
+  const stemmen=aandelen.map(a=>Math.max(afr,Math.round(totaal*a/som/afr)*afr));
+  stemmen[0]+=totaal-stemmen.reduce((a,b)=>a+b,0);
+  return stemmen;
+}
+const nogEens=(f,ok,max=200)=>{for(let i=0;i<max;i++){const x=f();if(ok(x))return x;}return f();};
+
+/* =====================================================================
+   Oefenen
+   ===================================================================== */
+const LEVELS=[
+  {id:1,title:'De kiesdeler',ex:'geldige stemmen ÷ 150',desc:'Hoeveel stemmen is één zetel waard?',type:'kiesdeler'},
+  {id:2,title:'Volle zetels',ex:'stemmen ÷ kiesdeler → naar beneden',desc:'Reken uit hoeveel hele zetels een partij krijgt.',type:'volle'},
+  {id:3,title:'Haalt de partij een zetel?',ex:'minstens één kiesdeler',desc:'Een kleine partij: komt die in de Kamer?',type:'drempel'},
+  {id:4,title:'De eerste restzetel',ex:'stemmen ÷ (zetels + 1)',desc:'Welke partij heeft het grootste gemiddelde?',type:'rest1'},
+  {id:5,title:'Alle restzetels',ex:'gemiddelde steeds opnieuw',desc:'Verdeel alle restzetels, één voor één.',type:'restalle',havo:true},
+  {id:6,title:'Voorkeurstemmen',ex:'meer dan 25% van de kiesdeler',desc:'Komt een kandidaat lager op de lijst er toch in?',type:'voorkeur'},
+  {id:7,title:'Een meerderheid',ex:'76 van de 150 zetels',desc:'Hebben deze partijen samen een meerderheid?',type:'meerderheid'},
+  {id:8,title:'Alles door elkaar',ex:'gemengd',desc:'Vragen uit alle onderdelen.',type:'mix'},
+];
+const levels=()=>LEVELS.filter(l=>!l.havo||NIV==='havo');
+const ROUND_LEN=6, MASTER=5, SUPPORT=['full','medium','none'], SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}), R=null, Q=null;
+const pkey=id=>NIV+'-'+id;
+
+function renderOefen(){
+  if(R&&R.klaar) return renderResultaat();
+  if(Q) return renderVraag();
+  const L=levels(),next=L.find(l=>!PROG[pkey(l.id)]?.mastered)||L.at(-1);
+  kamer({});legenda([]);caption('150 zetels','Kies een onderdeel. In het halfrond zie je de zetels.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map((l,n)=>{const p=PROG[pkey(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':n+1}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Niveau: <b>${NIV==='havo'?'havo/vwo':'vmbo'}</b>. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+
+/* --- vraaggenerators. Elke vraag: {tag, ask, big, gegevens, stappen:[...], beeld(){}, na(){} , samenvatting} ---
+   Een stap is {titel, hint, soort:'keuze'|'getal'|'multi', keuzes, goed, check(v)->{ok,uitleg}, alleenMetHulp} */
+function vraagKiesdeler(){
+  const stemmen=maakUitslag(rnd(6,10)),geldig=stemmen.reduce((a,b)=>a+b,0),kd=geldig/150;
+  const blanco=rnd(15,60)*1000+(NIV==='havo'?rnd(0,999):0),ongeldig=rnd(8,40)*1000+(NIV==='havo'?rnd(0,999):0);
+  const uitgebracht=geldig+blanco+ongeldig;
+  return {tag:'kiesdeler',ask:'Bereken de kiesdeler.',big:'Hoeveel stemmen is één zetel waard?',
+    gegevens:[['Uitgebrachte stemmen',nl(uitgebracht)],['waarvan blanco',nl(blanco)],['waarvan ongeldig',nl(ongeldig)]],
+    stappen:[
+      {titel:'Welke stemmen tellen mee?',alleenMetHulp:true,soort:'keuze',hint:'Blanco en ongeldige stemmen tellen wel voor de opkomst, maar niet voor de zetels.',
+       keuzes:['Alle uitgebrachte stemmen','Uitgebracht min ongeldig (blanco telt mee)','Alleen de geldige stemmen'],goed:2,goedTekst:'Alleen geldige stemmen tellen mee voor de zetels.',
+       fout:['Ongeldige stemmen tellen niet mee voor de zetels.','Een blanco stem is geen stem op een partij. Die telt niet mee voor de zetels.']},
+      {titel:'Bereken de kiesdeler',soort:'getal',hint:`Geldige stemmen = ${nl(uitgebracht)} − ${nl(blanco)} − ${nl(ongeldig)}. Deel dat door 150.`,
+       label:'Kiesdeler',
+       check:v=>{if(Math.abs(v-kd)<=0.5)return{ok:true,uitleg:`${nl(geldig)} ÷ 150 = ${nl2(kd)}.`};
+         if(Math.abs(v-uitgebracht/150)<=0.5)return{ok:false,uitleg:'Je deelde alle uitgebrachte stemmen. Haal eerst de blanco en ongeldige stemmen eraf.'};
+         if(Math.abs(v-(geldig+blanco)/150)<=0.5)return{ok:false,uitleg:'Je telde de blanco stemmen mee. Die tellen niet mee voor de zetels.'};
+         if(Math.abs(v-geldig)<=1)return{ok:false,uitleg:'Dit zijn de geldige stemmen. Deel ze nog door 150.'};
+         return{ok:false,uitleg:'Reken het nog eens na: geldige stemmen ÷ 150.'};}}],
+    beeld(){kamer({});caption('Kiesdeler = ? ','geldige stemmen ÷ 150 zetels');},
+    na(){kamer({});caption(`Kiesdeler = ${nl2(kd)}`,`Voor elke ${nl2(kd)} stemmen krijgt een partij één zetel.`);},
+    samenvatting:`kiesdeler ${nl2(kd)}`};
+}
+function vraagVolle(){
+  const x=nogEens(()=>{const s=maakUitslag(rnd(6,10)),T=s.reduce((a,b)=>a+b,0),i=rnd(0,Math.min(4,s.length-1));return{s,T,i,q:s[i]*150/T};},
+    o=>o.q>=1.2&&Math.abs(o.q-Math.round(o.q))>0.08&&o.q%1>(Math.random()<.6?0.5:0.1));
+  const kd=x.T/150,v=x.s[x.i],vol=volleZetels(v,x.T),q=v/kd,p=naam(x.i);
+  return {tag:'volle zetels',ask:`${p} kreeg ${nl(v)} stemmen.`,big:`Hoeveel volle zetels krijgt ${p}?`,
+    gegevens:[['Kiesdeler',nl2(kd)],[`Stemmen ${p}`,nl(v)]],
+    stappen:[
+      {titel:'Deel de stemmen door de kiesdeler',alleenMetHulp:true,soort:'getal',label:'Uitkomst (1 decimaal is genoeg)',
+       hint:`${nl(v)} ÷ ${nl2(kd)} = …`,check:w=>Math.abs(w-q)<=0.06?{ok:true,uitleg:`${nl(v)} ÷ ${nl2(kd)} = ${nl(q,2)}.`}:{ok:false,uitleg:'Deel de stemmen van de partij door de kiesdeler.'}},
+      {titel:'Hoeveel volle zetels?',soort:'getal',label:'Volle zetels',hint:'Een volle zetel is een hele zetel. Rond altijd naar beneden af.',
+       check:w=>w===vol?{ok:true,uitleg:`${nl(q,2)} → ${vol} volle zetels. Het stukje achter de komma telt mee voor de restzetels.`}:
+         w===vol+1?{ok:false,uitleg:'Je rondde naar boven af. Volle zetels rond je altijd naar beneden af.'}:{ok:false,uitleg:`Deel ${nl(v)} door ${nl2(kd)} en neem alleen het hele getal.`}}],
+    beeld(){kamer({});caption(`${p}: ${nl(v)} stemmen`,'Hoeveel keer past de kiesdeler erin?');},
+    na(){const z=x.s.map((_,j)=>j===x.i?vol:0);kamer({zetels:z,label:`${p} heeft ${vol} volle zetels`});legenda([{i:x.i,tekst:`${p}: ${vol} volle zetels`}]);caption(`${nl(v)} ÷ ${nl2(kd)} = ${nl(q,2)}`,`${vol} volle zetels`);},
+    samenvatting:`${p}: ${vol} volle zetels`};
+}
+function vraagDrempel(){
+  const s=maakUitslag(rnd(7,10)),T0=s.reduce((a,b)=>a+b,0),kd0=T0/150;
+  // vervang de laatste partij door een kleine partij rond de kiesdeler
+  let f=Math.random()<.5?0.55+Math.random()*0.42:1.03+Math.random()*0.6;
+  let v=Math.round(kd0*f/(NIV==='vmbo'?1000:1))*(NIV==='vmbo'?1000:1);
+  const i=s.length-1;s[0]+=s[i]-v;s[i]=v;
+  const T=s.reduce((a,b)=>a+b,0),kd=T/150,ja=haaltKiesdeler(v,T),u=verdeel(s),p=naam(i);
+  return {tag:'kiesdeler halen',ask:`${p} is een kleine partij met ${nl(v)} stemmen.`,big:`Krijgt ${p} een zetel?`,
+    gegevens:[['Kiesdeler',nl2(kd)],[`Stemmen ${p}`,nl(v)]],
+    stappen:[{titel:'Kies je antwoord',soort:'keuze',hint:'Vergelijk de stemmen van de partij met de kiesdeler.',
+      keuzes:['Ja, minstens één zetel','Nee, geen zetel'],goed:ja?0:1,goedTekst:ja?`${nl(v)} is meer dan de kiesdeler (${nl2(kd)}). De partij krijgt ${u.zetels[i]} zetel${u.zetels[i]===1?'':'s'}.`:`${nl(v)} is minder dan de kiesdeler (${nl2(kd)}). Geen zetel, ook geen restzetel.`,
+      fout:ja?['','De partij heeft meer stemmen dan de kiesdeler. Dan krijgt ze minstens één zetel.']
+             :['De partij heeft minder stemmen dan de kiesdeler. Dan krijgt ze geen zetel, ook geen restzetel.','']}],
+    beeld(){kamer({});caption(`${p}: ${nl(v)} stemmen`,`Kiesdeler: ${nl2(kd)}`);},
+    na(){kamer({zetels:u.zetels,rest:u.rest});legenda(u.zetels.map((z,j)=>({i:j,tekst:`${naam(j)}: ${z}`})));
+      caption(ja?`${p}: ${u.zetels[i]} zetel${u.zetels[i]===1?'':'s'}`:`${p}: 0 zetels`,ja?'De partij haalt de kiesdeler.':'Minder dan één kiesdeler: geen zetel, ook geen restzetel.');},
+    samenvatting:`${p}: ${ja?'ja':'nee'}`};
+}
+function restSituatie(n){
+  return nogEens(()=>{const s=maakUitslag(n||rnd(6,9));const u=verdeel(s);return{s,u};},
+    o=>o.u.restzetels>=2&&!o.u.stappen.some(x=>x.gelijkspel)&&o.u.gehaald.filter(Boolean).length>=4&&
+      (()=>{const g=o.u.stappen[0].gemiddelden.filter(x=>x!==null).sort((a,b)=>b-a);return g[0]-g[1]>g[0]*0.002;})());
+}
+function vraagRest1(){
+  const {s,u}=restSituatie(),win=u.stappen[0].partij;
+  // toon de winnaar en de andere partijen met de hoogste gemiddelden (max 5)
+  const kand=s.map((v,i)=>i).filter(i=>u.gehaald[i]).sort((a,b)=>u.stappen[0].gemiddelden[b]-u.stappen[0].gemiddelden[a]).slice(0,NIV==='vmbo'?4:5).sort((a,b)=>a-b);
+  const reken=kies(kand.filter(i=>i!==win)),kd=u.totaal/150;
+  return {tag:'restzetel',ask:`Na de volle zetels zijn er nog ${u.restzetels} restzetels.`,big:'Wie krijgt de eerste restzetel?',
+    tabel:`<div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th><th>Volle zetels</th></tr></thead><tbody>${kand.map(i=>`<tr><td>${naam(i)}</td><td>${nl(s[i])}</td><td>${u.volle[i]}</td></tr>`).join('')}</tbody></table></div>`,
+    gegevens:[['Kiesdeler',nl2(kd)]],
+    stappen:[
+      {titel:`Bereken het gemiddelde van ${naam(reken)}`,alleenMetHulp:true,soort:'getal',label:'Gemiddelde (afronden mag)',
+       hint:`${nl(s[reken])} ÷ (${u.volle[reken]} + 1) = …`,
+       check:w=>{const g=gemiddelde(s[reken],u.volle[reken]);return Math.abs(w-g)<=1?{ok:true,uitleg:`${nl(s[reken])} ÷ ${u.volle[reken]+1} = ${nl(g,2)}.`}:
+         Math.abs(w-s[reken]/Math.max(1,u.volle[reken]))<=1?{ok:false,uitleg:'Je vergat de +1. Deel door het aantal zetels plus één.'}:{ok:false,uitleg:'Deel de stemmen door (volle zetels + 1).'};}},
+      {titel:'Welke partij krijgt de restzetel?',soort:'keuze',hint:'Reken voor elke partij stemmen ÷ (volle zetels + 1). Het grootste gemiddelde wint.',
+       keuzes:kand.map(naam),goed:kand.indexOf(win),goedTekst:`${naam(win)} heeft het grootste gemiddelde: ${nl(s[win])} ÷ ${u.volle[win]+1} = ${nl(u.stappen[0].gemiddelden[win],0)}.`,
+       foutf:k=>{const i=kand[k];return i===kand.reduce((a,b)=>s[a]>s[b]?a:b)&&i!==win?'De grootste partij krijgt niet vanzelf de restzetel. Kijk naar het gemiddelde, niet naar het aantal stemmen.':
+         `${naam(i)} heeft een gemiddelde van ${nl(u.stappen[0].gemiddelden[i],0)}. Er is een partij met een groter gemiddelde.`;}}],
+    beeld(){kamer({zetels:u.volle});legenda([]);caption(`${u.volle.reduce((a,b)=>a+b,0)} volle zetels`,`Nog ${u.restzetels} restzetels te verdelen.`);},
+    na(){const z=u.volle.slice();z[win]++;const r=s.map((_,i)=>i===win?1:0);kamer({zetels:z,rest:r,geel:win});
+      legenda([{i:win,tekst:`${naam(win)} krijgt de restzetel`}]);
+      caption(`${naam(win)}: ${nl(s[win])} ÷ ${u.volle[win]+1} = ${nl(u.stappen[0].gemiddelden[win],0)}`,'Het grootste gemiddelde krijgt de restzetel.');},
+    samenvatting:`1e restzetel: ${naam(win)}`};
+}
+function vraagRestAlle(){
+  const {s,u}=nogEens(()=>restSituatie(rnd(4,6)),o=>o.u.restzetels<=5);
+  const kand=s.map((v,i)=>i).filter(i=>u.gehaald[i]),kd=u.totaal/150;
+  return {tag:'restzetels',ask:`Er zijn ${u.restzetels} restzetels.`,big:'Hoeveel restzetels krijgt elke partij?',
+    tabel:`<div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th><th>Volle zetels</th></tr></thead><tbody>${kand.map(i=>`<tr><td>${naam(i)}</td><td>${nl(s[i])}</td><td>${u.volle[i]}</td></tr>`).join('')}</tbody></table></div>`,
+    gegevens:[['Kiesdeler',nl2(kd)]],
+    stappen:[{titel:'Verdeel de restzetels',soort:'multi',velden:kand.map(naam),
+      hint:'Geef de eerste restzetel aan het grootste gemiddelde: stemmen ÷ (zetels + 1). Tel bij die partij 1 zetel op en reken haar gemiddelde opnieuw. Herhaal.',
+      check:vs=>{const goed=kand.map(i=>u.rest[i]);const som=vs.reduce((a,b)=>a+b,0);
+        if(vs.every((v,k)=>v===goed[k]))return{ok:true,uitleg:`Volgorde: ${u.stappen.map(x=>naam(x.partij).replace('Partij ','')).join(' → ')}.`};
+        if(som!==u.restzetels)return{ok:false,uitleg:`Je verdeelde ${som} restzetels. Het moeten er ${u.restzetels} zijn.`};
+        return{ok:false,uitleg:`De eerste restzetel gaat naar ${naam(u.stappen[0].partij)}. Reken daarna het gemiddelde van die partij opnieuw uit.`};}}],
+    beeld(){kamer({zetels:u.volle});legenda([]);caption(`Nog ${u.restzetels} restzetels`,'Stemmen ÷ (zetels + 1), en na elke restzetel opnieuw.');},
+    na(){kamer({zetels:u.zetels,rest:u.rest});legenda(kand.map(i=>({i,tekst:`${naam(i)}: ${u.volle[i]} + ${u.rest[i]}`})));caption('Alle 150 zetels verdeeld',`Volgorde van de restzetels: ${u.stappen.map(x=>naam(x.partij).replace('Partij ','')).join(' → ')}`);},
+    samenvatting:`restzetels ${kand.map(i=>naam(i).replace('Partij ','')+u.rest[i]).join(' ')}`};
+}
+function vraagVoorkeur(){
+  const kd=NIV==='vmbo'?1000*rnd(45,70):rnd(48000,70000)+Math.random();
+  const dr=voorkeursdrempel(kd);
+  const f=Math.random()<.5?0.45+Math.random()*0.45:1.05+Math.random()*0.7;
+  const st=Math.round(dr*f/(NIV==='vmbo'?100:1))*(NIV==='vmbo'?100:1),zet=rnd(4,20),plek=zet+rnd(2,12),ja=gekozenMetVoorkeur(st,kd);
+  const kdt=NIV==='vmbo'?nl(kd):nl(kd,2);
+  return {tag:'voorkeurstemmen',ask:`Partij D krijgt ${zet} zetels. Kandidaat nummer ${plek} kreeg ${nl(st)} voorkeurstemmen.`,big:`Is nummer ${plek} gekozen?`,
+    gegevens:[['Kiesdeler',kdt],['Zetels Partij D',zet],[`Stemmen op nummer ${plek}`,nl(st)]],
+    stappen:[
+      {titel:'Bereken de voorkeursdrempel',alleenMetHulp:true,soort:'getal',label:'Voorkeursdrempel',hint:'De drempel is 25% van de kiesdeler: deel de kiesdeler door 4.',
+       check:w=>Math.abs(w-dr)<=0.6?{ok:true,uitleg:`25% van ${kdt} = ${nl2(Math.round(dr*100)/100)}.`}:{ok:false,uitleg:'25% is een kwart. Deel de kiesdeler door 4.'}},
+      {titel:'Gekozen met voorkeurstemmen?',soort:'keuze',hint:'Heeft de kandidaat meer stemmen dan 25% van de kiesdeler? Dan is ze gekozen, ook al staat ze laag op de lijst.',
+       keuzes:['Ja, met voorkeurstemmen gekozen','Nee, niet gekozen'],goed:ja?0:1,goedTekst:ja?`${nl(st)} is meer dan de drempel van ${nl2(Math.round(dr*100)/100)}.`:`${nl(st)} is niet meer dan de drempel van ${nl2(Math.round(dr*100)/100)}.`,
+       fout:ja?['','Ze heeft meer stemmen dan de drempel. Dan is ze op eigen kracht gekozen, ook al staat ze lager dan plek '+zet+'.']
+              :['Ze heeft minder stemmen dan de drempel. Ze staat op plek '+plek+' en de partij heeft maar '+zet+' zetels.','']}],
+    beeld(){kamer({});caption(`Nummer ${plek} op de lijst`,`De partij heeft ${zet} zetels.`);},
+    na(){kamer({});caption(`Drempel: ${nl2(Math.round(dr*100)/100)} stemmen`,ja?'Meer dan de drempel: gekozen met voorkeurstemmen.':'Minder dan de drempel: niet gekozen.');},
+    samenvatting:`nummer ${plek}: ${ja?'gekozen':'niet gekozen'}`};
+}
+function vraagMeerderheid(){
+  const x=nogEens(()=>{const s=maakUitslag(rnd(7,11)),u=verdeel(s);const met=u.zetels.map((z,i)=>i).filter(i=>u.zetels[i]>0);
+    const k=met.slice().sort(()=>Math.random()-.5).slice(0,rnd(2,4)).sort((a,b)=>a-b);const som=k.reduce((a,i)=>a+u.zetels[i],0);return{u,k,som};},
+    o=>o.som>=66&&o.som<=86&&o.som!==76);
+  const {u,k,som}=x,ja=heeftMeerderheid(som);
+  return {tag:'meerderheid',ask:`${k.map(naam).join(', ').replace(/, ([^,]*)$/,' en $1')} willen samen een kabinet vormen.`,big:'Hebben ze een meerderheid?',
+    tabel:`<div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Zetels</th></tr></thead><tbody>${u.zetels.map((z,i)=>z?`<tr${k.includes(i)?' class="winnaar"':''}><td>${naam(i)}${k.includes(i)?' ✓':''}</td><td>${z}</td></tr>`:'').join('')}</tbody></table></div>`,
+    gegevens:[],
+    stappen:[
+      {titel:'Tel de zetels van deze partijen',alleenMetHulp:true,soort:'getal',label:'Samen',hint:`Tel op: ${k.map(i=>u.zetels[i]).join(' + ')}.`,
+       check:w=>w===som?{ok:true,uitleg:`Samen ${som} zetels.`}:{ok:false,uitleg:'Tel alleen de partijen met een ✓.'}},
+      {titel:'Meerderheid?',soort:'keuze',hint:'Een meerderheid is meer dan de helft: minstens 76 van de 150 zetels.',
+       keuzes:['Ja, een meerderheid','Nee, geen meerderheid'],goed:ja?0:1,goedTekst:ja?`${som} zetels: minstens ${MEERDERHEID}.`:`${som} zetels: minder dan ${MEERDERHEID}.`,
+       fout:ja?['',`${som} is meer dan 75. Dat is een meerderheid.`]:[`${som} is minder dan 76. Dat is geen meerderheid.`,'']}],
+    beeld(){kamer({});caption('Coalitie','Tel de zetels.');},
+    na(){const z=u.zetels.map((v,i)=>k.includes(i)?v:0);const order=k;kamer({zetels:z,label:`Samen ${som} zetels`});
+      legenda(order.map(i=>({i,tekst:`${naam(i)}: ${u.zetels[i]}`})));caption(`Samen ${som} zetels`,ja?`Minstens ${MEERDERHEID}: een meerderheid.`:`Minder dan ${MEERDERHEID}: geen meerderheid.`);},
+    samenvatting:`samen ${som}: ${ja?'meerderheid':'geen meerderheid'}`};
+}
+const GEN={kiesdeler:vraagKiesdeler,volle:vraagVolle,drempel:vraagDrempel,rest1:vraagRest1,restalle:vraagRestAlle,voorkeur:vraagVoorkeur,meerderheid:vraagMeerderheid};
+
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  let type=L.type;if(type==='mix')type=kies(levels().filter(l=>l.type!=='mix').map(l=>l.type));
+  const g=GEN[type]();
+  g.actief=g.stappen.filter(st=>!(st.alleenMetHulp&&R.support==='none'));
+  Q={...g,stap:0,fout:false};
+  Q.beeld();render();
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
+  return `<p class="hand">${t}</p>`;
+}
+function stapHtml(st,n){
+  const klaar=Q.stap>n,nu=Q.stap===n,dis=klaar?'disabled':'';
+  let invoer='';
+  if(st.soort==='keuze')invoer=`<div class="choices">${st.keuzes.map((t,k)=>`<button type="button" class="choice ${klaar&&k===st.goed?'ok':''}" data-k="${k}" data-s="${n}" ${dis}>${esc(t)}</button>`).join('')}</div>`;
+  else if(st.soort==='getal')invoer=`<form class="inrow" data-f="${n}"><label class="small" for="in${n}" style="width:100%">${esc(st.label)}</label><input id="in${n}" inputmode="decimal" autocomplete="off" ${dis} value="${klaar?esc(st.gegeven??''):''}"><button class="btn" ${dis}>Controleer</button></form>`;
+  else invoer=`<form data-f="${n}"><div class="multi">${st.velden.map((v,k)=>`<label>${esc(v)}<input id="m${n}-${k}" inputmode="numeric" autocomplete="off" ${dis} value="${klaar?esc(st.gegeven?.[k]??''):''}"></label>`).join('')}</div><div class="actions"><button class="btn" ${dis}>Controleer</button></div></form>`;
+  return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':n+1}</span>${esc(st.titel)}</h3>${nu?hint(st.hint):''}${invoer}<div class="fb" id="fb${n}" aria-live="polite"></div>${n===Q.actief.length-1?'<div id="nextwrap"></div>':''}</section>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),n=levels().indexOf(L)+1;
+  const geg=Q.gegevens.length?`<dl class="gegevens">${Q.gegevens.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:'';
+  $('#left').innerHTML=`<div class="qhead"><span>${n}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${geg}</div>${Q.tabel||''}
+    ${Q.actief.slice(0,Q.stap+1).map((st,k)=>stapHtml(st,k)).join('')}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.s,st=Q.actief[n],k=+b.dataset.k;
+    if(k===st.goed){b.classList.add('ok');st.uitleg=st.goedTekst||'';stapGoed(n);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+n);fb.className='fb bad';
+      fb.innerHTML=`<b>Niet goed.</b> ${esc(st.foutf?st.foutf(k):(st.fout?.[k]||'Kijk nog eens naar de hint.'))} Probeer het nog eens.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const n=+f.dataset.f,st=Q.actief[n],fb=$('#fb'+n);
+    let v;
+    if(st.soort==='multi'){v=st.velden.map((_,k)=>getal($(`#m${n}-${k}`).value));
+      if(v.some(x=>!Number.isInteger(x)||x<0)){fb.className='fb hint';fb.textContent='Vul bij elke partij een heel getal in (0 mag ook).';return;}}
+    else{v=getal($('#in'+n).value);if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Een komma of punt mag.';return;}}
+    const r=st.check(v);
+    if(!r.ok){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(r.uitleg)}`;return;}
+    st.gegeven=st.soort==='multi'?v:$('#in'+n).value;st.uitleg=r.uitleg;stapGoed(n);
+  }));
+  if(Q.stap>0){const vorige=Q.actief[Q.stap-1];if(vorige.uitleg){const fb=$('#fb'+(Q.stap-1));fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(vorige.uitleg)}`;}}
+  $('#score').textContent=`${R.goed} van ${R.i} foutloos`;
+}
+function stapGoed(n){
+  const st=Q.actief[n];Q.stap=n+1;
+  if(Q.stap<Q.actief.length){renderVraag();const vol=$(`#in${Q.stap}`)||$(`#m${Q.stap}-0`)||$(`.choice[data-s="${Q.stap}"]`);vol?.focus();return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.samenvatting});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);Q.na();renderVraag();
+  const fb=$('#fb'+n);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(st.uitleg||'')}`;
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder" type="button">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const k=pkey(R.level),p=PROG[k]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[k]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug" type="button">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* =====================================================================
+   Vrij proberen
+   ===================================================================== */
+const UITLEG=[2180000,1640000,1375000,980000,640000,546000,95000,44000];
+const UITSLAGEN=[
+  {n:'Voorbeeld uit de uitleg',s:UITLEG},
+  {n:'Versplinterd: 14 partijen',s:[1450000,1220000,1010000,880000,760000,640000,520000,410000,330000,250000,170000,95000,62000,38000]},
+  {n:'Twee grote partijen',s:[3350000,3120000,640000,310000,180000]},
+  {n:'Eén partij met bijna de helft',s:[3600000,1300000,900000,700000,450000,250000,100000]},
+  {n:'Kleine partijen rond de kiesdeler',s:[2200000,1900000,1500000,900000,99000,76000,58000,52000,47000,41000]},
+  {n:'Zelf invullen',s:[1000000,1000000,1000000,1000000,1000000]},
+];
+let V=lees('vrij',null);
+if(!V||!Array.isArray(V.s)||!V.s.length)V={i:0,s:UITSLAGEN[0].s.slice(),toon:0,coal:[],voorspel:''};
+const bewaarV=()=>bewaar('vrij',{i:V.i,s:V.s,toon:V.toon,coal:V.coal,voorspel:''});
+let speel=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function uitslagV(){const s=V.s.map(x=>Math.max(0,Math.round(x)||0));return s.some(x=>x>0)?verdeel(s):null;}
+function tussenstand(u,toon){ // zetels na 'toon' restzetels
+  const z=u.volle.slice(),r=u.volle.map(()=>0);u.stappen.slice(0,toon).forEach(x=>{z[x.partij]++;r[x.partij]++;});return{z,r};}
+function renderVrij(){
+  const u=uitslagV();
+  const pick=`<div class="pick"><div class="picklabel">Kies een uitslag <span>(${UITSLAGEN.length} uitslagen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige uitslag">←</button>
+        <select id="vkies" aria-label="Uitslag">${UITSLAGEN.map((x,i)=>`<option value="${i}" ${i===V.i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende uitslag">→</button></div></div>`;
+  if(!u){$('#left').innerHTML=`<section class="card"><h2>Vrij proberen</h2>${pick}<div class="fb hint">Geef minstens één partij stemmen.</div>${tabelV(null)}</section>`;koppelV();kamer({});legenda([]);caption('Geen stemmen','Vul stemmen in.');return;}
+  V.toon=Math.min(V.toon,u.restzetels);
+  const {z,r}=tussenstand(u,V.toon),volleSom=u.volle.reduce((a,b)=>a+b,0);
+  const stap=V.toon<u.restzetels?u.stappen[V.toon]:null;
+  const gelijk=u.stappen.some(x=>x.gelijkspel);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een uitslag of verander de stemmen. Het lab rekent de kiesdeler en de volle zetels meteen uit. De restzetels verdeel je zelf, één voor één. Daarna kun je een coalitie maken.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Verander de stemmen en kijk wat er met de zetels gebeurt.</p>
+    ${pick}
+    <dl class="gegevens"><dt>Geldige stemmen</dt><dd>${nl(u.totaal)}</dd><dt>Kiesdeler (÷ 150)</dt><dd>${nl2(Math.round(u.kiesdeler*100)/100)}</dd><dt>Volle zetels</dt><dd>${volleSom}</dd><dt>Restzetels</dt><dd>${u.restzetels}</dd></dl>
+    ${tabelV(u,z,r,stap)}
+    ${gelijk?'<div class="fb hint">Twee partijen hebben bij een restzetel precies hetzelfde gemiddelde. In het echt beslist dan het lot. Het lab kiest de eerste partij in de lijst.</div>':''}
+  </section>
+  <section class="card"><div class="kop"><h2>Restzetels</h2>
+      <details class="info"><summary aria-label="Hoe werkt het grootste gemiddelde?"><span aria-hidden="true">?</span></summary><div><p>Reken voor elke partij die de kiesdeler haalt: <b>stemmen ÷ (zetels + 1)</b>. Dat is het gemiddelde aantal stemmen per zetel als die partij er nog een zetel bij krijgt. Het grootste gemiddelde krijgt de restzetel. Tel daarna 1 zetel op bij die partij en reken opnieuw.</p>${NIV==='havo'?'<p>Dit heet ook de methode-D\'Hondt. Grote partijen hebben er een klein voordeel van: hun gemiddelde daalt maar weinig als ze een zetel krijgen.</p>':''}</div></details></div>
+    <p>${V.toon} van de ${u.restzetels} restzetels verdeeld.</p>
+    ${stap?gemHtml(u,z,stap):'<div class="fb good"><b>Klaar.</b> Alle 150 zetels zijn verdeeld.</div>'}
+    ${V.toon===0&&stap?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+      <select id="vpred"><option value="">Wie krijgt de eerste restzetel?</option>${u.gehaald.map((g,i)=>g?`<option value="${i}">${naam(i)}</option>`:'').join('')}</select>`:''}
+    <div class="actions">${stap?`<button type="button" class="btn" id="vstap">Volgende restzetel →</button><button type="button" class="btn sec" id="valle">Alle restzetels</button>`:''}
+      ${V.toon>0?`<button type="button" class="btn sec" id="vterug">Opnieuw</button>`:''}${stap&&V.toon<u.restzetels-1?`<button type="button" class="btn sec" id="vspeel">▶ Speel af</button>`:''}</div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+  </section>
+  <section class="card"><div class="kop"><h2>Maak een coalitie</h2>
+      <details class="info"><summary aria-label="Wat is een coalitie?"><span aria-hidden="true">?</span></summary><div><p>Een coalitie is een groep partijen die samen een kabinet steunen. Ze hebben samen minstens ${MEERDERHEID} van de 150 zetels nodig. Anders kan de Tweede Kamer elk plan wegstemmen.</p></div></details></div>
+    ${V.toon<u.restzetels?'<p class="small">Tip: verdeel eerst alle restzetels. De coalitie telt met de zetels die nu verdeeld zijn.</p>':''}
+    <div class="coalitie">${z.map((n,i)=>n?`<label><input type="checkbox" data-c="${i}" ${V.coal.includes(i)?'checked':''}>${naam(i)} (${n})</label>`:'').join('')}</div>
+    <div class="fb" id="cfb" aria-live="polite"></div>
+  </section>`;
+  koppelV(u);
+  toonCoalitie(z);
+  kamer({zetels:z,rest:r,geel:V.laatste??-1});V.laatste=-1;
+  legenda(z.map((n,i)=>({i,tekst:`${naam(i)}: ${n}`})).filter(x=>V.s[x.i]>0));
+  caption(stap?`${volleSom+V.toon} van 150 zetels`:'Alle 150 zetels verdeeld',stap?`Volgende restzetel: grootste gemiddelde.`:`Grootste partij: ${naam(z.indexOf(Math.max(...z)))} met ${Math.max(...z)} zetels.`);
+}
+function tabelV(u,z,r,stap){
+  const rij=(v,i)=>{const ok=u?u.gehaald[i]:true;return `<tr class="${ok?'':'nee'} ${stap&&stap.partij===i?'winnaar':''}">
+    <td><i class="pk" style="display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.3px solid #16233b;background:${KLEUR[i%KLEUR.length]};vertical-align:-1px;margin-right:4px"></i>${naam(i)}</td>
+    <td><input aria-label="Stemmen ${naam(i)}" inputmode="numeric" data-v="${i}" value="${nl(v)}"></td>
+    ${u?`<td>${nl(v/u.kiesdeler,2)}</td><td>${ok?u.volle[i]:'✗ 0'}</td><td>${r[i]?'+'+r[i]:''}</td><td><b>${z[i]}</b></td>`:''}</tr>`;};
+  return `<div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th>${u?'<th>÷ kiesdeler</th><th>Volle</th><th>Rest</th><th>Zetels</th>':''}</tr></thead>
+    <tbody>${V.s.map(rij).join('')}</tbody></table></div>
+    <div class="actions"><button type="button" class="btn sec" id="vplus" ${V.s.length>=16?'disabled':''}>+ Partij</button><button type="button" class="btn sec" id="vmin" ${V.s.length<=2?'disabled':''}>− Partij</button></div>
+    ${u?'<p class="small">✗ = haalt de kiesdeler niet: geen zetel, ook geen restzetel.</p>':''}`;
+}
+function gemHtml(u,z,stap){
+  const rij=u.gehaald.map((g,i)=>g?{i,g:gemiddelde(V.s[i],z[i])}:null).filter(Boolean).sort((a,b)=>b.g-a.g).slice(0,NIV==='havo'?6:4);
+  const max=rij[0].g;
+  return `<p class="small">Gemiddelde = stemmen ÷ (zetels + 1). De ${rij.length} hoogste:</p><div class="gem">${rij.map((x,k)=>`<div class="${k===0?'top':''}"><span>${naam(x.i)}</span><span class="b"><span style="width:${(100*x.g/max).toFixed(1)}%;background:${KLEUR[x.i%KLEUR.length]}"></span></span><span>${nl(x.g,0)}${k===0?' ★':''}</span></div>`).join('')}</div>
+    ${NIV==='havo'?`<p class="small">${naam(rij[0].i)}: ${nl(V.s[rij[0].i])} ÷ (${z[rij[0].i]} + 1) = ${nl(rij[0].g,2)}</p>`:''}`;
+}
+function toonCoalitie(z){
+  V.coal=V.coal.filter(i=>z[i]>0);
+  const som=V.coal.reduce((a,i)=>a+z[i],0),fb=$('#cfb');
+  if(!V.coal.length){fb.className='fb info';fb.textContent=`Kies partijen. Je hebt er samen ${MEERDERHEID} zetels nodig.`;return;}
+  const ja=heeftMeerderheid(som);
+  fb.className='fb '+(ja?'good':'bad');fb.innerHTML=ja?`<b>Meerderheid.</b> Samen ${som} zetels: ${som-75} meer dan de helft.`:`<b>Geen meerderheid.</b> Samen ${som} zetels. Je hebt er nog ${MEERDERHEID-som} nodig.`;
+}
+function kiesUitslag(i){clearTimeout(speel);V={i,s:UITSLAGEN[i].s.slice(),toon:0,coal:[]};bewaarV();renderVrij();}
+function koppelV(u){
+  $('#vkies').onchange=e=>kiesUitslag(+e.target.value);
+  $('#vvor').onclick=()=>kiesUitslag((V.i-1+UITSLAGEN.length)%UITSLAGEN.length);
+  $('#vvol').onclick=()=>kiesUitslag((V.i+1)%UITSLAGEN.length);
+  $('#left').querySelectorAll('input[data-v]').forEach(inp=>inp.onchange=()=>{const x=getal(inp.value);
+    if(Number.isFinite(x)&&x>=0&&x<=20000000){V.s[+inp.dataset.v]=Math.round(x);V.toon=0;V.i=UITSLAGEN.length-1;bewaarV();renderVrij();
+      document.querySelector(`input[data-v="${inp.dataset.v}"]`)?.focus();}
+    else{inp.value=nl(V.s[+inp.dataset.v]);}});
+  $('#vplus').onclick=()=>{V.s.push(100000);V.toon=0;V.i=UITSLAGEN.length-1;bewaarV();renderVrij();};
+  $('#vmin').onclick=()=>{V.s.pop();V.toon=0;V.coal=V.coal.filter(i=>i<V.s.length);V.i=UITSLAGEN.length-1;bewaarV();renderVrij();};
+  if(!u)return;
+  const stapEen=()=>{const st=u.stappen[V.toon];V.laatste=st.partij;
+    const p=$('#vpred')?.value;V.toon++;bewaarV();renderVrij();
+    const fb=$('#vfb');fb.className='fb info';
+    fb.innerHTML=`${naam(st.partij)} krijgt restzetel ${V.toon}: het grootste gemiddelde (${nl(st.gemiddelden[st.partij],0)}).`+(p!==''&&p!==undefined?(+p===st.partij?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):'');};
+  $('#vstap')&&($('#vstap').onclick=()=>{clearTimeout(speel);stapEen();$('#vstap')?.focus();});
+  $('#valle')&&($('#valle').onclick=()=>{clearTimeout(speel);V.toon=u.restzetels;bewaarV();renderVrij();});
+  $('#vterug')&&($('#vterug').onclick=()=>{clearTimeout(speel);V.toon=0;bewaarV();renderVrij();});
+  $('#vspeel')&&($('#vspeel').onclick=()=>{
+    if(reduce){V.toon=u.restzetels;bewaarV();renderVrij();return;}
+    const door=()=>{if(TAB!=='vrij'||V.toon>=u.restzetels)return;stapEen();
+      const knop=$('#vspeel');if(knop){knop.textContent='Pauzeren';knop.onclick=()=>{clearTimeout(speel);renderVrij();};}
+      speel=setTimeout(door,1400);};door();});
+  $('#left').querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{const i=+c.dataset.c;V.coal=c.checked?[...V.coal,i]:V.coal.filter(x=>x!==i);bewaarV();
+    const {z}=tussenstand(u,V.toon);toonCoalitie(z);
+    const zz=z.map((n,j)=>V.coal.includes(j)?n:0);
+    if(V.coal.length){const order=V.coal.slice().sort((a,b)=>a-b);kamer({zetels:order.map(j=>z[j]),kleuren:order.map(j=>KLEUR[j%KLEUR.length]),label:`Coalitie met ${zz.reduce((a,b)=>a+b,0)} zetels`});
+      legenda(order.map(j=>({i:j,tekst:`${naam(j)}: ${z[j]}`})));caption(`Coalitie: ${zz.reduce((a,b)=>a+b,0)} zetels`,`${MEERDERHEID} nodig voor een meerderheid.`);}
+    else renderVrij();});
+}
+
+/* =====================================================================
+   Uitleg: stap voor stap (rekent met hetzelfde voorbeeld als Vrij proberen)
+   ===================================================================== */
+const UV=verdeel(UITLEG),UKD=UV.kiesdeler;
+const restVolg=UV.stappen.map(x=>naam(x.partij).replace('Partij ','')).join(' → ');
+const WALK=[
+  {t:'1. 150 zetels',p:'De Tweede Kamer heeft <b>150 zetels</b>. Elke partij krijgt zetels naar verhouding van haar stemmen. Dat heet <b>evenredige vertegenwoordiging</b>: 10% van de stemmen geeft ongeveer 10% van de zetels.',b:{}},
+  {t:'2. Tel de geldige stemmen',p:`In dit voorbeeld zijn er <b>${nl(UV.totaal)}</b> geldige stemmen. Een <b>blanco</b> stem (op niemand) en een <b>ongeldige</b> stem (fout ingevuld) tellen mee voor de opkomst, maar niet voor de zetels.`,b:{}},
+  {t:'3. De kiesdeler',p:`De <b>kiesdeler</b> is het aantal stemmen voor één zetel: geldige stemmen ÷ 150.<br><span class="formule">${nl(UV.totaal)} ÷ 150 = ${nl(UKD)}</span>`,b:{}},
+  {t:'4. Volle zetels',p:`Deel de stemmen van elke partij door de kiesdeler. Rond <b>naar beneden</b> af. Partij A: ${nl(UITLEG[0])} ÷ ${nl(UKD)} = ${nl(UITLEG[0]/UKD,1)} → <b>${UV.volle[0]}</b> volle zetels. Samen zijn er ${UV.volle.reduce((a,b)=>a+b,0)} volle zetels.`,b:{zetels:UV.volle}},
+  {t:'5. Geen kiesdeler, geen zetel',p:`Partij H heeft ${nl(UITLEG[7])} stemmen. Dat is minder dan de kiesdeler van ${nl(UKD)}. Partij H krijgt <b>geen zetel</b>, ook geen restzetel. De kiesdeler is dus ook de <b>kiesdrempel</b>.`,b:{zetels:UV.volle}},
+  {t:'6. De eerste restzetel',p:`Er zijn nog <b>${UV.restzetels} restzetels</b>. Reken voor elke partij het <b>gemiddelde</b>: stemmen ÷ (zetels + 1). Partij B: ${nl(UITLEG[1])} ÷ ${UV.volle[1]+1} = ${nl(UV.stappen[0].gemiddelden[1],0)}. Dat is het grootste gemiddelde, dus Partij B krijgt de eerste restzetel.`,b:{zetels:UV.volle.map((v,i)=>i===1?v+1:v),rest:UV.volle.map((_,i)=>i===1?1:0),geel:1}},
+  {t:'7. Alle restzetels',p:`Na elke restzetel reken je het gemiddelde van die partij opnieuw uit. Zo gaan de restzetels naar: <b>${restVolg}</b>. Nu zijn alle 150 zetels verdeeld.`,b:{zetels:UV.zetels,rest:UV.rest}},
+  {t:'8. Wie komt erin?',p:`Een partij met 20 zetels stuurt de nummers 1 tot en met 20 van haar lijst. Behalve als iemand lager op de lijst veel <b>voorkeurstemmen</b> krijgt: meer dan 25% van de kiesdeler. Hier is dat meer dan ${nl(UKD/4)} stemmen.`,b:{zetels:UV.zetels,rest:UV.rest}},
+  {t:'9. Een meerderheid',p:`Een kabinet wil steun van de meerderheid van de Kamer: minstens <b>${MEERDERHEID} zetels</b>. Geen partij heeft dat alleen. Partij A, B en D hebben samen ${UV.zetels[0]+UV.zetels[1]+UV.zetels[3]} zetels. Zij kunnen samen een <b>coalitie</b> vormen.`,b:{zetels:[UV.zetels[0],UV.zetels[1],UV.zetels[3]],kleuren:[KLEUR[0],KLEUR[1],KLEUR[3]]},leg:[0,1,3]},
+];
+let W=0,wspeel=null;
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${wspeel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card"><h2>Stappenplan</h2><ol>
+      <li>Tel de <b>geldige</b> stemmen (zonder blanco en ongeldig).</li>
+      <li><b>Kiesdeler</b> = geldige stemmen ÷ 150.</li>
+      <li>Partij onder de kiesdeler? Dan <b>geen zetel</b>.</li>
+      <li><b>Volle zetels</b> = stemmen ÷ kiesdeler, naar beneden afgerond.</li>
+      <li><b>Restzetels</b>: één voor één naar het grootste gemiddelde, stemmen ÷ (zetels + 1).</li>
+      <li><b>Meerderheid</b>: minstens ${MEERDERHEID} van de 150 zetels.</li></ol></section>
+    <section class="card"><h2>Het voorbeeld</h2><div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th><th>÷ kiesdeler</th><th>Volle</th><th>Rest</th><th>Zetels</th></tr></thead><tbody>
+      ${UITLEG.map((v,i)=>`<tr class="${UV.gehaald[i]?'':'nee'}"><td>${naam(i)}</td><td>${nl(v)}</td><td>${nl(v/UKD,2)}</td><td>${UV.gehaald[i]?UV.volle[i]:'✗ 0'}</td><td>${UV.rest[i]?'+'+UV.rest[i]:''}</td><td><b>${UV.zetels[i]}</b></td></tr>`).join('')}
+      </tbody><tfoot><tr><td>Totaal</td><td>${nl(UV.totaal)}</td><td></td><td>${UV.volle.reduce((a,b)=>a+b,0)}</td><td>+${UV.restzetels}</td><td>150</td></tr></tfoot></table></div>
+      <p class="small">Dit voorbeeld kun je ook openen bij Vrij proberen. Daar kun je de stemmen veranderen.</p></section>`;
+  kamer(w.b);
+  legenda((w.leg||(w.b.zetels?UITLEG.map((_,i)=>i).filter(i=>UV.zetels[i]):[])).map(i=>({i,tekst:`${naam(i)}${w.b.zetels?': '+(w.leg?UV.zetels[i]:w.b.zetels[i]):''}`})));
+  caption(w.t,w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');
+  const ga=i=>{W=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  $('#wvor').onclick=()=>{stopSpeel();ga(W-1);};$('#wvol').onclick=()=>{stopSpeel();ga(W+1);};
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stopSpeel();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(wspeel){stopSpeel();renderUitleg();return;}W=0;
+    const door=()=>{if(TAB!=='uitleg'){stopSpeel();return;}if(W<WALK.length-1){wspeel=setTimeout(()=>{W++;renderUitleg();door();},reduce?1500:4000);}else{wspeel=null;renderUitleg();}};
+    wspeel=1;renderUitleg();door();};
+}
+function stopSpeel(){clearTimeout(wspeel);wspeel=null;}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1){stopSpeel();W++;renderUitleg();}if(e.key==='ArrowLeft'&&W>0){stopSpeel();W--;renderUitleg();}});
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{clearTimeout(speel);stopSpeel();}));
+
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

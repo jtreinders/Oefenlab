@@ -142,6 +142,18 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // 5C bewaart de registratie en het bewijsbeleid van 2.24.0.
+  if(file.endsWith('/adaptive.mjs'))source=source.replace(',v224Variants','')
+   .replace("q.generatorVersion==='2.24.0'?v224Variants[q.skillId]:",'');
+  if(file.endsWith('/session.mjs'))source=source.replace(',v224Variants,v224CoveragePolicies','')
+   .replace(":s.generatorVersion==='2.24.0'?v224Variants[id]",'').replaceAll(",'2.24.0'",'')
+   .replace("session.generatorVersion==='2.24.0'?v224CoveragePolicies:",'');
+  // 5B bewaart de registratie en het bewijsbeleid van 2.23.0.
+  if(file.endsWith('/adaptive.mjs'))source=source.replace(',v223Variants','')
+   .replace("q.generatorVersion==='2.23.0'?v223Variants[q.skillId]:",'');
+  if(file.endsWith('/session.mjs'))source=source.replace(',v223Variants,v223CoveragePolicies','')
+   .replace(":s.generatorVersion==='2.23.0'?v223Variants[id]",'').replaceAll(",'2.23.0'",'')
+   .replace("session.generatorVersion==='2.23.0'?v223CoveragePolicies:",'');
   // 5A bewaart de registratie en het bewijsbeleid van 2.22.0.
   if(file.endsWith('/adaptive.mjs'))source=source.replace(',v222Variants','')
    .replace("q.generatorVersion==='2.22.0'?v222Variants[q.skillId]:",'');

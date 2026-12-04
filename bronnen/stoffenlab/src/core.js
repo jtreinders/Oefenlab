@@ -51,6 +51,8 @@ const ALL_LEVELS={
  sv:{title:'Elementen en verbindingen',desc:'Herhaling: mengsel of zuivere stof, scheiden of ontleden, element of verbinding. Namen en symbolen.',ex:'CO₂ is ontleedbaar, O₂ niet'},
  ps:{title:'Het periodiek systeem',desc:'Groep en periode opzoeken, metalen en niet-metalen, edelgassen en halogenen, de zeven twee-atomige elementen.',ex:'koolstof: groep 14, periode 2 · broom: Br₂(l)'},
  at:{title:'Het atoommodel',desc:'Protonen, neutronen en elektronen. Atoomnummer, massagetal en de massa in u. Een tekening van een atoom aflezen.',ex:'Mn: 25 protonen, 55 − 25 = 30 neutronen'},
+ iso:{title:'Isotopen',desc:'Atomen van hetzelfde element met een ander aantal neutronen. De notatie met massagetal en atoomnummer.',ex:'³⁵₁₇Cl en ³⁷₁₇Cl: 18 en 20 neutronen'},
+ gam:{title:'Gemiddelde atoommassa',desc:'Isotopenmassa, het massaspectrum en de gewogen gemiddelde atoommassa. Ook terugrekenen naar het percentage.',ex:'chloor: 34,969 · 0,7576 + 36,966 · 0,2424 = 35,45 u'},
  io:{title:'Ionen',desc:'Elektronen afstaan of opnemen. De lading uit de groep, namen van ionen (-ide) en samengestelde ionen.',ex:'Na → Na⁺ · Cl → Cl⁻ (chloride-ion) · SO₄²⁻'},
  sz:{title:'Metaal, moleculaire stof of zout?',desc:'Kleur de atomen: geel + blauw is een zout, alleen geel een moleculaire stof, alleen blauw een metaal. Ionen of moleculen?',ex:'CaNO₃ → zout · PCl₅ → moleculaire stof'},
  oopl:{title:'Oplossen en filteren',desc:'Haal zout uit een mengsel van zand en zout: oplossen, filtreren, indampen. PLUS: alcohol als oplosmiddel.',ex:'zand blijft in het filter, zout zit in het filtraat'},

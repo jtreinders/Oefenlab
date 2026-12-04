@@ -4,6 +4,7 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as B from './beeld.js';
+import * as L from './lewis.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -13,8 +14,8 @@ const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.string
 const graden = v => v == null ? '–' : typeof v === 'number' ? `${String(v).replace('-', '−')} °C` : `${v} °C`;
 const {komma} = M;
 const groot = t => t[0].toUpperCase() + t.slice(1);
-const naamVan = id => M.mol(id) ? `${groot(M.mol(id).naam)} (${M.mol(id).f})` : M.stof(id).naam;
-const ALLE = [...M.STOFFEN.map(s => ({...s, kind: 'rooster'})), ...M.MOLECULEN.map(m => ({...m, kind: 'molecuul', naam: naamVan(m.id)}))];
+const naamVan = id => M.lewis(id) ? `${groot(M.lewis(id).naam)} (${M.lewis(id).f})` : M.mol(id) ? `${groot(M.mol(id).naam)} (${M.mol(id).f})` : M.stof(id).naam;
+const ALLE = [...M.STOFFEN.map(s => ({...s, kind: 'rooster'})), ...M.MOLECULEN.map(m => ({...m, kind: 'molecuul', naam: naamVan(m.id)})), ...M.LEWIS.map(d => ({...d, kind: 'lewis', naam: naamVan(d.id)}))];
 
 /* =====================================================================
    Beeld: stof, toestand, verschuiven, eenheidscel
@@ -23,6 +24,8 @@ const BE = {id: 'nacl', f: 0, verborgen: false};
 B.start($('#stage'));
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
 function zetBeeld(o = {}) {
+  if (o.id || 'verborgen' in o) { BE.lewis = false; lewisModus(false); }
+  else if (BE.lewis) return;
   const nieuw = o.id && o.id !== BE.id;
   Object.assign(BE, o);
   $('#leeg').hidden = !BE.verborgen; $('#leeg').innerHTML = `<div><b>?</b>${o.melding || 'Het beeld verschijnt na je antwoord.'}</div>`;
@@ -38,6 +41,55 @@ function zetBeeld(o = {}) {
   $('#cel').hidden = BE.verborgen || !B.heeftCel() || NIV !== 'hbo';
   $('#fase').hidden = BE.verborgen || !!m;
   legenda();
+}
+/* ---------- lewisstructuren in het beeldvak ---------- */
+let LS = null, mesoInt = null;
+function lewisModus(aan) {
+  $('#stage').classList.toggle('lewismodus', aan); $('#lewis').hidden = !aan;
+  if (aan) { ['#fase', '#schuif', '#cel', '#lad', '#paren', '#links', '#rechts'].forEach(k => $(k).hidden = true); $('#leeg').hidden = true; $('#stage').classList.remove('leegbeeld'); }
+  else { $('#links').hidden = $('#rechts').hidden = false; clearInterval(mesoInt); }
+}
+function zetLewis(st) { LS = st; BE.lewis = true; lewisModus(true); tekenLewis(); }
+function tekenLewis(focus) {
+  const s = LS, opt = {toonLading: s.lading, markeer: s.markeer, toonOktet: s.toonOktet};
+  if (s.interactief) {
+    opt.klikAtoom = i => { s.lp[i] = (s.lp[i] + 1) % 5; tekenLewis(`[data-a="${i}"]`); };
+    opt.klikBinding = k => { s.ord[k] = s.ord[k] % 3 + 1; tekenLewis(`[data-b="${k}"]`); };
+  }
+  const c = L.teken($('#lewis'), s.d, s.ord, s.lp, opt);
+  if (focus) $('#lewis').querySelector(focus)?.focus();
+  $('#stage').setAttribute('aria-label', `Lewisstructuur van ${s.d.f}${s.interactief ? '. Gebruik Tab om een binding of atoom te kiezen en Enter om het te veranderen.' : ''}`);
+  $('#legenda').innerHTML = '<span><b aria-hidden="true">••</b>&nbsp;vrij elektronenpaar</span><span><i class="lijn"></i>gedeeld elektronenpaar (binding)</span>' + (s.lading ? '<span>omcirkeld: formele lading</span>' : '') + (s.interactief ? '<span>klik op een binding of een atoom</span>' : '');
+  s.naTekenen?.(c);
+  return c;
+}
+const LAD = x => x === 0 ? '0' : `${x > 0 ? '+' : '−'}${Math.abs(x)}`;
+const atoomNaam = (d, i) => { const t = d.atomen[i][0], zelfde = d.atomen.filter(a => a[0] === t).length; return M.SYMBOOL[t] + (zelfde > 1 ? ` (${d.atomen.slice(0, i + 1).filter(a => a[0] === t).length})` : ''); };
+function lewisTelling(d, c, metLading = true) {
+  const zwaar = d.atomen.map((x, i) => i).filter(i => d.atomen[i][0] !== 'h'), hOk = d.atomen.every(([t], i) => t !== 'h' || c.oktet[i]);
+  return `<p>Valentie-elektronen geplaatst: <b>${c.geplaatst} van ${c.nodig}</b>${d.lading ? ` (atomen samen ${c.nodig + d.lading}, lading ${LAD(d.lading)})` : ''}.</p>
+    <table class="lstat"><thead><tr><th>Atoom</th><th>Elektronen eromheen</th><th>Oktet</th>${metLading ? '<th>Formele lading</th>' : ''}</tr></thead><tbody>
+    ${zwaar.map(i => `<tr><td>${atoomNaam(d, i)}</td><td>${c.rond[i]}</td><td>${c.oktet[i] ? '✓' : '✗'}</td>${metLading ? `<td>${LAD(c.fc[i])}</td>` : ''}</tr>`).join('')}
+    ${d.atomen.some(([t]) => t === 'h') ? `<tr><td>H</td><td>2 nodig</td><td>${hOk ? '✓' : '✗'}</td>${metLading ? '<td>–</td>' : ''}</tr>` : ''}</tbody></table>`;
+}
+/* oordeel over een getekende structuur */
+function lewisOordeel(d, ord, lp) {
+  const c = M.lewisCheck(d, ord, lp), sym = i => atoomNaam(d, i);
+  if (c.geplaatst !== c.nodig) {
+    const extra = c.geplaatst > c.nodig ? 'Te veel elektronen: maak een binding dubbel en haal twee vrije paren weg, of haal een vrij paar weg.' : 'Te weinig elektronen: voeg vrije paren toe.';
+    return {ok: false, html: `Je hebt <b>${c.geplaatst}</b> elektronen geplaatst; het deeltje heeft er <b>${c.nodig}</b>${d.lading ? ` (de lading ${LAD(d.lading)} telt mee)` : ''}. ${extra}`};
+  }
+  const geen = c.oktet.map((x, i) => x ? null : i).filter(x => x !== null);
+  if (geen.length) return {ok: false, html: `Het aantal elektronen klopt, maar niet elk atoom heeft een oktet: ${geen.map(i => `${sym(i)} heeft ${c.rond[i]}`).join(', ')}. Verschuif een vrij paar naar een binding (dubbel maken) of andersom.`};
+  const lad = c.fc.map((x, i) => x ? `${sym(i)}: ${LAD(x)}` : null).filter(Boolean);
+  const ladTekst = lad.length ? `Formele ladingen: ${lad.join(', ')}; samen ${LAD(c.somFc)}, gelijk aan de lading van het deeltje.` : 'Er zijn geen formele ladingen.';
+  if (!M.isStabielst(d, c.fc)) {
+    const b = M.stabielste(d)[0], mijn = M.lewisScore(d, c.fc);
+    const waarom = mijn[0] > b.score[0] ? `Deze structuur heeft ${mijn[0]} formele ladingen; het kan met ${b.score[0]}.` : 'De minlading zit niet op het atoom met de grootste elektronegativiteit.';
+    return {ok: false, geldig: true, html: `Elk atoom heeft een oktet en het aantal elektronen klopt. ${ladTekst} Maar dit is niet de stabielste structuur: ${waarom}`};
+  }
+  const n = M.stabielste(d).length;
+  return {ok: true, html: `Elk atoom heeft een oktet en het aantal elektronen klopt. ${ladTekst}${n > 1 ? ` Er zijn ${n} even stabiele grensstructuren: mesomerie.` : ''}`};
 }
 function legenda() {
   if (BE.verborgen) { $('#legenda').innerHTML = ''; return; }
@@ -123,13 +175,19 @@ const startStof = ALLE.some(x => x.id === zoek.get('stof')) ? zoek.get('stof') :
 let V = {i: ALLE.findIndex(s => s.id === startStof), voorspel: ''};
 function vrijBeeld() {
   const x = ALLE[V.i];
+  if (x.kind === 'lewis') {
+    zetLewis({d: x, ...L.leeg(x), interactief: true, lading: V.lewisLading === true, toonOktet: true, naTekenen: c => { if ($('#lstat')) $('#lstat').innerHTML = lewisTelling(x, c, LS.lading); }});
+    caption(x.naam, 'Elke binding staat op enkel. Klik op een binding of een atoom om de lewisstructuur af te maken.'); return;
+  }
   if (x.kind === 'molecuul') { zetBeeld({id: x.id, verborgen: false, f: 0, opnieuw: true}); zetLad(false); caption(x.naam, 'Voorspel: is dit een dipoolmolecuul? Klik dan op δ+ en δ−.'); }
   else { zetBeeld({id: x.id, verborgen: false, f: 0, opnieuw: true}); caption(x.naam, faseTekst(x, 0)); }
 }
 const keuzeLijst = () => `<optgroup label="Roosters">${ALLE.map((x, i) => x.kind === 'rooster' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>
-  <optgroup label="Losse moleculen (polariteit en bouw)">${ALLE.map((x, i) => x.kind === 'molecuul' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>`;
+  <optgroup label="Losse moleculen (polariteit en bouw)">${ALLE.map((x, i) => x.kind === 'molecuul' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>
+  <optgroup label="Lewisstructuren tekenen (vwo)">${ALLE.map((x, i) => x.kind === 'lewis' ? `<option value="${i}" ${i === V.i ? 'selected' : ''}>${esc(x.naam)}</option>` : '').join('')}</optgroup>`;
 function renderVrij() {
   const x = ALLE[V.i];
+  if (x.kind === 'lewis' && (!BE.lewis || LS?.d.id !== x.id)) vrijBeeld();
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een stof of een los molecuul. Draai het beeld met je muis of vinger, of met ⟲ en ⟳. Bij roosters kies je vast, vloeibaar of gas en kun je bij metalen en zouten een laag verschuiven. Bij moleculen zie je de ruimtelijke bouw, de vrije elektronenparen en de partiële ladingen.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies iets en bekijk het.</p>
@@ -137,8 +195,8 @@ function renderVrij() {
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige">←</button>
         <select id="vkies" aria-label="Stof of molecuul">${keuzeLijst()}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende">→</button></div></div>
-    <div class="formule">${x.kind === 'molecuul' ? x.f : x.formule}</div>
-    ${x.kind === 'molecuul' ? vrijMolecuul(x) : vrijRooster(x)}`;
+    <div class="formule">${x.kind === 'rooster' ? x.formule : x.f}</div>
+    ${x.kind === 'lewis' ? vrijLewis(x) : x.kind === 'molecuul' ? vrijMolecuul(x) : vrijRooster(x)}`;
   const kies = i => { V = {i, voorspel: ''}; vrijBeeld(); renderVrij(); };
   $('#vkies').onchange = e => kies(+e.target.value);
   $('#vvor').onclick = () => kies((V.i - 1 + ALLE.length) % ALLE.length);
@@ -146,6 +204,29 @@ function renderVrij() {
   if ($('#vpred')) $('#vpred').onchange = e => V.voorspel = e.target.value;
   if ($('#vschuif')) $('#vschuif').onclick = () => schuifFeedback(doeSchuif());
   if ($('#vdip')) $('#vdip').onclick = () => { zetLad(true); toonDipool(); };
+  if (x.kind === 'lewis') {
+    $('#lstat').innerHTML = lewisTelling(x, M.lewisCheck(x, LS.ord, LS.lp), LS.lading);
+    const fb = (cls, h) => { $('#vfb').className = 'fb ' + cls; $('#vfb').innerHTML = h; };
+    $('#lvul').onclick = () => { LS.lp = L.vulAan(x, LS.ord); tekenLewis(); fb('info', 'Elk atoom is aangevuld met vrije paren tot een oktet. Kijk of het aantal elektronen klopt.'); };
+    $('#lnul').onclick = () => { Object.assign(LS, L.leeg(x)); tekenLewis(); fb('', ''); };
+    $('#llad').onclick = () => { LS.lading = V.lewisLading = !LS.lading; $('#llad').setAttribute('aria-pressed', String(LS.lading)); tekenLewis(); };
+    $('#lcheck').onclick = () => { const o = lewisOordeel(x, LS.ord, LS.lp); fb(o.ok ? 'good' : o.geldig ? 'hint' : 'bad', `<b>${o.ok ? '✓ Goed.' : o.geldig ? '! Bijna.' : '✗ Nog niet goed.'}</b> ${o.html}`); };
+    let k = 0;
+    $('#lbest').onclick = () => {
+      const b = M.stabielste(x), s = b[k % b.length]; k++;
+      LS.ord = [...s.ord]; LS.lp = [...s.lp]; LS.lading = true; $('#llad').setAttribute('aria-pressed', 'true'); tekenLewis();
+      fb('info', `Een stabielste structuur${b.length > 1 ? ` (grensstructuur ${(k - 1) % b.length + 1} van ${b.length}; klik nog eens voor de volgende)` : ''}. ${lewisOordeel(x, s.ord, s.lp).html}`);
+    };
+  }
+}
+function vrijLewis(d) {
+  return `<p class="small">Het skelet staat er al; elke binding is enkel. Klik op een <b>binding</b>: enkel, dubbel, drievoudig. Klik op een <b>atoom</b>: een vrij elektronenpaar erbij (na vier weer nul). Met het toetsenbord: Tab en Enter. Een rode stippelrand betekent: nog geen oktet.</p>
+    <div class="actions"><button type="button" class="btn" id="lcheck">Controleer</button><button type="button" class="btn sec" id="lvul">Vul aan tot oktet</button><button type="button" class="btn sec" id="lnul">Begin opnieuw</button></div>
+    <div class="actions"><button type="button" class="btn sec" id="llad" aria-pressed="${!!LS?.lading}">Formele ladingen tonen</button><button type="button" class="btn sec" id="lbest">Toon de stabielste structuur</button></div>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+  </section>
+  <section class="card"><h3>Telling</h3><div id="lstat"></div>
+    <p class="small">Formele lading = valentie-elektronen − 2 × vrije paren − aantal bindingen. Een binding telt voor één elektron, een vrij paar voor twee.</p></section>`;
 }
 function vrijRooster(s) {
   const hbo = NIV === 'hbo', cel = M.CEL[s.id], d = M.DICHT.find(x => x.f === {cu: 'Cu', fe: 'Fe', nacl: 'NaCl', mgo: 'MgO'}[s.id]);
@@ -164,7 +245,7 @@ function vrijRooster(s) {
       ${hbo && d ? rij('Dichtheid uit de cel', `ρ = Z·M / (N<sub>A</sub>·a³) = ${komma(M.dichtheid(d))} g cm⁻³ (a = ${komma(d.a, 1)} pm)`) : ''}
     </tbody></table></section>`;
 }
-const en = x => String(x).replace('.', ',');
+const en = x => (+x).toFixed(1).replace('.', ',');
 function vrijMolecuul(m) {
   const n = M.omringingsgetal(m), sym = t => M.SYMBOOL[t], c = sym(m.c), soorten = [...new Set(m.lig.map(l => l[0] + l[2]))];
   const rij = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
@@ -209,6 +290,12 @@ function schuifFeedback(r) {
 const WALK = [
   {t: 'Drie soorten stoffen', id: 'cu', p: 'Er zijn drie soorten stoffen. <b>Metalen</b> bestaan alleen uit metaalatomen. <b>Zouten</b> bestaan uit ionen: meestal metaal plus niet-metaal. <b>Moleculaire stoffen</b> bestaan uit moleculen van niet-metaalatomen. Elke soort heeft zijn eigen binding.'},
   {t: 'De atoombinding', id: 'co2', p: 'In een molecuul houden atomen elkaar vast met een <b>gemeenschappelijk elektronenpaar</b>: de atoombinding. Het aantal bindingen dat een atoom vormt, is de <b>covalentie</b>: H 1, O 2, N 3, C 4. In CO₂ zit C met twee dubbele bindingen aan twee O-atomen.'},
+  {t: 'Lewisstructuur (vwo)', lewis: 'l-h2o2', p: 'In een <b>lewisstructuur</b> teken je alle valentie-elektronen. Een gedeeld elektronenpaar is een streepje; een <b>vrij (niet-bindend) elektronenpaar</b> zijn twee puntjes. Volgens de <b>oktetregel</b> heeft elk atoom acht elektronen om zich heen (vier paren); H heeft genoeg aan twee. Bindende en vrije paren tellen allebei mee.'},
+  {t: 'Stappenplan (vwo)', lewis: 'l-ch2o', p: '1. Teken de structuurformule en geef elk atoom zo veel mogelijk zijn eigen covalentie. 2. Vul aan met vrije elektronenparen, tot elk atoom een oktet heeft. 3. Bepaal de formele ladingen en controleer: samen geven ze de lading van het deeltje. Methanal: C=O, en geen formele ladingen.'},
+  {t: 'Formele lading (vwo)', lewis: 'l-oh', p: 'Een atoom krijgt een <b>formele lading</b> als het aantal elektronen op het atoom afwijkt van zijn aantal valentie-elektronen. Een binding telt voor één elektron, een vrij paar voor twee. In OH⁻ heeft O 3 vrije paren en 1 binding: 3 × 2 + 1 = 7 elektronen. O heeft 6 valentie-elektronen. Formele lading: 6 − 7 = −1. Je tekent hem omcirkeld.'},
+  {t: 'Formele ladingen in een molecuul (vwo)', lewis: 'l-co', p: 'Ook een neutraal molecuul kan formele ladingen hebben. In CO heeft elk atoom een oktet met een drievoudige binding. C: 1 vrij paar en 3 bindingen = 5 elektronen; C heeft er 4, dus −1. O: ook 5; O heeft er 6, dus +1. Samen 0. Een formele lading is iets anders dan een partiële lading (δ).'},
+  {t: 'De stabielste structuur (vwo)', lewis: 'l-scn', p: 'Vaak kun je meer lewisstructuren tekenen. De stabielste heeft zo min mogelijk formele ladingen, en een minlading zit op het atoom met de grootste elektronegativiteit. Bij SCN⁻ kan de minlading op S of op N zitten. N (3,0) trekt harder dan S (2,5): de structuur met de minlading op N is het stabielst.'},
+  {t: 'Mesomerie (vwo)', lewis: 'l-co3', meso: true, p: 'Van het carbonaation kun je drie even stabiele lewisstructuren tekenen: de dubbele binding kan bij elk O-atoom zitten. Dat heet <b>mesomerie</b>; de structuren heten <b>grensstructuren</b>. Het echte deeltje is een soort gemiddelde: de drie C–O-bindingen zijn even lang. Mesomerie maakt een deeltje stabieler.'},
   {t: 'Elektronegativiteit (vwo)', id: 'h2o', lad: true, p: 'Niet elk atoom trekt even hard aan een gedeeld elektronenpaar. De <b>elektronegativiteit</b> (EN) geeft aan hoe hard: H 2,1, C 2,5, N 3,0, O 3,5, F 4,0. Is het verschil <b>ΔEN</b> groter dan 0,4, dan is de binding <b>polair</b>: het atoom met de grootste EN krijgt een partiële negatieve lading δ−, het andere δ+. Een O–H-binding (ΔEN = 1,4) is polair; C–H (0,4) is apolair.'},
   {t: 'Ruimtelijke bouw (vwo)', id: 'ch4', p: 'Elektronenparen rond een atoom stoten elkaar af en gaan zo ver mogelijk uit elkaar (VSEPR). Tel de gebonden atomen en de vrije elektronenparen: dat is het <b>omringingsgetal</b>. 2: lineair (180°). 3: vlakke driehoek (120°). 4: tetraëder (109,5°). Een dubbele of drievoudige binding telt als één. Methaan: omringingsgetal 4, een tetraëder.'},
   {t: 'Vrije elektronenparen (vwo)', id: 'nh3', p: 'Vrije elektronenparen tellen mee voor het omringingsgetal, maar je ziet ze niet in de vorm van het molecuul. NH₃ heeft 3 H-atomen en 1 vrij paar: omringingsgetal 4, een tetraëder, maar het molecuul zelf is een <b>piramide</b>. H₂O heeft 2 vrije paren: het molecuul is <b>gebogen</b>. Vrije paren duwen iets harder, daarom is de hoek kleiner dan 109,5°.'},
@@ -235,7 +322,14 @@ const walk = () => WALK.filter(x => !x.hbo || NIV === 'hbo');
 let W = 0, speelInt = null, stapTimer = null;
 function gaStap(i) {
   W = i; const w = walk()[W];
-  clearTimeout(stapTimer);
+  clearTimeout(stapTimer); clearInterval(mesoInt);
+  if (w.lewis) {
+    const d = M.lewis(w.lewis), b = M.stabielste(d); let k = 0;
+    zetLewis({d, ord: [...b[0].ord], lp: [...b[0].lp], lading: true});
+    caption(w.t, w.p.replace(/<[^>]+>/g, ''));
+    if (w.meso && b.length > 1 && !B.minder()) mesoInt = setInterval(() => { if (gepauzeerd) return; k = (k + 1) % b.length; Object.assign(LS, {ord: [...b[k].ord], lp: [...b[k].lp]}); tekenLewis(); }, 2500);
+    return;
+  }
   zetBeeld({id: w.id, verborgen: false, f: 0, opnieuw: true});
   if (w.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); }
   if (M.mol(w.id)) zetLad(!!w.lad);
@@ -287,7 +381,11 @@ const LEVELS = [
   {id: 12, title: 'Polaire binding', ex: 'ΔEN en δ+ / δ−', desc: 'Is de binding apolair, polair of een ionbinding?', soort: ['polair']},
   {id: 13, title: 'Ruimtelijke bouw (vwo)', ex: 'omringingsgetal', desc: 'Voorspel de bouw van een molecuul met de VSEPR-methode.', soort: ['bouw']},
   {id: 14, title: 'Dipoolmolecuul? (vwo)', ex: 'polair en niet symmetrisch', desc: 'Is het molecuul een dipool?', soort: ['dipool']},
-  {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['soort', 'binding', 'hbrug', 'vergelijk', 'eigenschap', 'verbreken', 'polair', 'bouw', 'dipool']},
+  {id: 15, title: 'Valentie-elektronen (vwo)', ex: 'ook bij ionen', desc: 'Hoeveel valentie-elektronen heeft een molecuul of ion?', soort: ['valentie']},
+  {id: 16, title: 'Formele lading (vwo)', ex: 'valentie − elektronen op het atoom', desc: 'Bepaal de formele lading van een atoom in een lewisstructuur.', soort: ['formeel']},
+  {id: 17, title: 'Lewisstructuur tekenen (vwo)', ex: 'oktet en formele lading', desc: 'Maak de lewisstructuur af: bindingen en vrije elektronenparen.', soort: ['tekenen']},
+  {id: 18, title: 'Stabielste structuur (vwo)', ex: 'formele ladingen en EN', desc: 'Welke lewisstructuur is het stabielst?', soort: ['grens']},
+  {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['soort', 'binding', 'hbrug', 'vergelijk', 'eigenschap', 'verbreken', 'polair', 'bouw', 'dipool', 'valentie', 'formeel', 'grens']},
   {id: 8, title: 'Eenheidscel', ex: 'Z en coördinatiegetal', desc: 'Tel de deeltjes per cel en de naaste buren.', soort: ['cel'], hbo: true},
   {id: 9, title: 'Dichtheid uit de cel', ex: 'ρ = Z·M / (N_A·a³)', desc: 'Reken de dichtheid uit met de ribbe van de eenheidscel.', soort: ['dichtheid'], hbo: true},
   {id: 10, title: 'Roosterenergie', ex: 'q₊·q₋ / (r₊ + r₋)', desc: 'Welk zout heeft de sterkste ionbinding?', soort: ['roosterenergie'], hbo: true},
@@ -296,7 +394,7 @@ const LEVELS = [
 const levels = () => LEVELS.filter(l => !l.hbo || NIV === 'hbo');
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = lees('voortgang', {}), R = null, Q = null;
-const GEN = {soort: M.genSoort, binding: M.genWelkeBinding, hbrug: M.genHbrug, vergelijk: M.genVergelijk, eigenschap: M.genEigenschap, verbreken: M.genVerbreken, cel: M.genCel, dichtheid: M.genDichtheid, roosterenergie: M.genRooster, polair: M.genPolair, bouw: M.genBouw, dipool: M.genDipool};
+const GEN = {soort: M.genSoort, binding: M.genWelkeBinding, hbrug: M.genHbrug, vergelijk: M.genVergelijk, eigenschap: M.genEigenschap, verbreken: M.genVerbreken, cel: M.genCel, dichtheid: M.genDichtheid, roosterenergie: M.genRooster, polair: M.genPolair, bouw: M.genBouw, dipool: M.genDipool, valentie: M.genValentie, formeel: M.genFormeel, tekenen: M.genTekenen, grens: M.genGrens};
 
 /* welk rooster past bij een vraag (op trefwoord); null = geen beeld */
 const BEELDEN = [[/legering|messing/i, 'messing'], [/diamant/i, 'diamant'], [/SiO₂|zand/i, 'sio2'], [/MgO|Mg²⁺|magnesiumoxide/i, 'mgo'], [/keukenzout|natriumchloride|NaCl|calciumchloride|zout|ion/i, 'nacl'],
@@ -320,7 +418,7 @@ function renderOefen() {
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
 function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
-const sleutel = g => JSON.stringify([g.soort, g.formule, g.vraag, g.naam, [g.A, g.B].sort().join(), g.tekst, g.t, g.c?.naam, g.wat, g.d?.stof, g.keus?.map(z => z[0]).join(), g.m?.id, g.a && g.a + g.b]);
+const sleutel = g => JSON.stringify([g.soort, g.formule, g.vraag, g.naam, [g.A, g.B].sort().join(), g.tekst, g.t, g.c?.naam, g.wat, g.d?.stof, g.keus?.map(z => z[0]).join(), g.m?.id, g.a && g.a + g.b, g.d?.id, g.i]);
 function nieuweVraag() {
   const L = LEVELS.find(l => l.id === R.level);
   let g, n = 0;
@@ -328,8 +426,9 @@ function nieuweVraag() {
   R.gehad.push(sleutel(g));
   Q = bouwVraag(g); Q.g = g; Q.stap = 0; Q.fout = false;
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
-  if (Q.beeldTijdens) { zetBeeld({id: Q.beeldTijdens, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldTijdens)) zetLad(!!Q.ladTijdens); if (Q.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); } caption(Q.capTitel || naamVan(Q.beeldTijdens), Q.capTijdens || 'Draai het rooster om het goed te bekijken.'); }
-  else { const na = !!Q.beeldNa && !Q.geenBeeld; zetBeeld({verborgen: true, melding: na ? '' : 'Bij deze vraag hoort geen 3D-beeld.'}); caption(g.label[0].toUpperCase() + g.label.slice(1), na ? 'Het rooster verschijnt na je antwoord.' : 'Denk aan de deeltjes en de bindingen ertussen.'); }
+  if (Q.lewis) { zetLewis(Q.lewis); caption(Q.g.d.f, Q.lewis.interactief ? 'Elke binding staat op enkel. Maak de structuur af.' : 'Het gemarkeerde atoom heeft een gele achtergrond.'); }
+  else if (Q.beeldTijdens) { zetBeeld({id: Q.beeldTijdens, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldTijdens)) zetLad(!!Q.ladTijdens); if (Q.cel) { $('#cel').setAttribute('aria-pressed', 'true'); B.zetCel(true); } caption(Q.capTitel || naamVan(Q.beeldTijdens), Q.capTijdens || 'Draai het rooster om het goed te bekijken.'); }
+  else { const na = (!!Q.beeldNa || !!Q.lewisNa) && !Q.geenBeeld; zetBeeld({verborgen: true, melding: Q.g.soort === 'grens' ? 'Vergelijk de twee structuren links.' : na ? '' : Q.lewisNa ? 'De lewisstructuur verschijnt na je antwoord.' : 'Bij deze vraag hoort geen 3D-beeld.'}); caption(g.label[0].toUpperCase() + g.label.slice(1), na ? 'Het rooster verschijnt na je antwoord.' : 'Denk aan de deeltjes en de bindingen ertussen.'); }
   render();
 }
 const keuze = (titel, hint, toon, opties, goed, fouten = [], extra = {}) => ({titel, hint, toon, soort: 'keuze', opties, goed, fouten, ...extra});
@@ -409,6 +508,38 @@ function bouwVraag(g) {
       return {prompt: `<div class="ask">Is dit een dipoolmolecuul?</div><div class="mid">${m.f} (${m.naam})</div><div class="gegeven">${at.map(t => `<span>EN(${M.SYMBOOL[t]}) = ${en(M.EN[t])}</span>`).join('')}</div>`,
         resTekst: `${m.f}: ${g.dipool ? 'wel' : 'geen'} dipoolmolecuul`, beeldTijdens: m.id, ladTijdens: false, ladNa: true, capTitel: naamVan(m.id), capTijdens: `Omringingsgetal ${M.omringingsgetal(m)}: ${M.vormNaam(m)}. Draai het molecuul.`, stappen: st};
     }
+    case 'valentie': {
+      const d = g.d, tel = {}; d.atomen.forEach(([t]) => tel[t] = (tel[t] || 0) + 1);
+      const som = Object.entries(tel).reduce((s, [t, n]) => s + n * M.VAL[t], 0), uitsom = Object.entries(tel).map(([t, n]) => `${n} × ${M.VAL[t]} (${M.SYMBOOL[t]})`).join(' + ');
+      const st = [];
+      if (d.lading) st.push(getal('Valentie-elektronen van de atomen samen (zonder lading)', 'Het aantal valentie-elektronen van een atoom = het aantal elektronen in de buitenste schil. H 1, C 4, N 5, O 6, S 6, Cl en Br 7.', 'full', som, {marge: 0, antwoord: `${uitsom} = ${som}.`}));
+      st.push(getal('Hoeveel valentie-elektronen heeft het deeltje?', d.lading ? `Een negatieve lading betekent extra elektronen, een positieve lading minder. Lading ${LAD(d.lading)}.` : 'Tel de valentie-elektronen van alle atomen op. H 1, C 4, N 5, O 6, S 6, Cl en Br 7.', 'altijd', g.antwoord,
+        {marge: 0, antwoord: `${uitsom}${d.lading ? ` ${d.lading < 0 ? '+' : '−'} ${Math.abs(d.lading)}` : ''} = ${g.antwoord}.`, fout: v => d.lading && v === som ? 'Vergeet de lading niet.' : d.lading && v === som + d.lading ? 'Andersom: een negatieve lading betekent extra elektronen.' : ''}));
+      const b = M.stabielste(d)[0];
+      return {prompt: `<div class="ask">Hoeveel valentie-elektronen heeft dit deeltje?</div><div class="mid">${d.f} (${d.naam})</div>`, resTekst: `${d.f}: ${g.antwoord} valentie-elektronen`, stappen: st, geenBeeld: true,
+        lewisNa: {d, ord: [...b.ord], lp: [...b.lp], lading: true}, capNa: `De lewisstructuur van ${d.f}: ${g.antwoord} elektronen = ${g.antwoord / 2} paren.`};
+    }
+    case 'formeel': {
+      const d = g.d, s = g.s, i = g.i, nb = s.ord.reduce((t, o, k) => t + (d.bindingen[k].includes(i) ? o : 0), 0), e = 2 * s.lp[i] + nb, t = d.atomen[i][0];
+      return {prompt: `<div class="ask">Wat is de formele lading van het gemarkeerde atoom?</div><div class="mid">${M.SYMBOOL[t]} in ${d.f}</div><div class="gegeven"><span>Typ bijvoorbeeld +1, −1 of 0.</span></div>`,
+        resTekst: `${M.SYMBOOL[t]} in ${d.f}: formele lading ${LAD(g.antwoord)}`, lewis: {d, ord: [...s.ord], lp: [...s.lp], lading: false, markeer: i}, lewisNa: {d, ord: [...s.ord], lp: [...s.lp], lading: true}, capNa: 'De formele ladingen staan nu omcirkeld in de structuur.',
+        stappen: [getal('Hoeveel elektronen tellen voor dit atoom?', 'Een binding telt voor één elektron, een vrij paar voor twee. Een dubbele binding telt dus voor twee.', 'medium', e, {marge: 0, antwoord: `${s.lp[i]} × 2 + ${nb} = ${e}.`, fout: v => v === 2 * s.lp[i] + 2 * nb ? 'Een binding telt hier maar voor één elektron.' : ''}),
+          getal('Formele lading', `Formele lading = valentie-elektronen (${M.SYMBOOL[t]}: ${M.VAL[t]}) − elektronen op het atoom.`, 'altijd', g.antwoord, {marge: 0, antwoord: `${M.VAL[t]} − ${e} = ${LAD(g.antwoord)}.`, fout: v => v === -g.antwoord && v ? 'Het teken klopt niet: valentie-elektronen min de elektronen op het atoom.' : ''})]};
+    }
+    case 'tekenen': {
+      const d = g.d;
+      return {prompt: `<div class="ask">Maak de lewisstructuur af.</div><div class="mid">${d.f} (${d.naam})</div>${d.lading ? `<div class="gegeven"><span>lading van het deeltje: ${LAD(d.lading)}</span></div>` : ''}`,
+        resTekst: `Lewisstructuur van ${d.f}`, lewis: {d, ...L.leeg(d), interactief: true, lading: false, toonOktet: R.support !== 'none'},
+        stappen: [{titel: 'Teken de bindingen en de vrije elektronenparen', hint: 'Stappenplan: 1. geef elk atoom zo veel mogelijk zijn covalentie (dubbele of drievoudige bindingen). 2. Vul aan tot een oktet (H: twee). 3. Controleer de formele ladingen: samen zijn ze de lading van het deeltje.', toon: 'altijd', soort: 'lewis'}]};
+    }
+    case 'grens': {
+      const d = g.d, mini = st => { const div = document.createElement('div'); L.teken(div, d, st.ord, st.lp, {toonLading: true, label: 'lewisstructuur'}); return `<span class="lewis-mini">${div.innerHTML}</span>`; };
+      const goed = g.goed ? g.B : g.A, slecht = g.goed ? g.A : g.B, reden = slecht.score[0] > goed.score[0] ? 0 : 1, redenen = ['Deze structuur heeft minder formele ladingen.', 'Hier zit de minlading op het atoom met de grootste elektronegativiteit.', 'Deze structuur heeft meer dubbele bindingen.'];
+      return {prompt: `<div class="ask">Welke lewisstructuur is het stabielst?</div><div class="mid">${d.f} (${d.naam})</div><div class="gegeven">${[...new Set(d.atomen.map(a => a[0]))].filter(t => t !== 'h').map(t => `<span>EN(${M.SYMBOOL[t]}) = ${en(M.EN[t])}</span>`).join('')}</div>`,
+        resTekst: `${d.f}: stabielste structuur gekozen`, geenBeeld: true, lewisNa: {d, ord: [...goed.ord], lp: [...goed.lp], lading: true}, capNa: 'De stabielste structuur.',
+        stappen: [keuze('Kies de stabielste structuur', 'Eerst: zo min mogelijk formele ladingen. Daarna: een minlading op het atoom met de grootste EN.', 'altijd', [`Structuur A${mini(g.A)}`, `Structuur B${mini(g.B)}`], g.goed, ['Tel de formele ladingen in beide structuren.', 'Tel de formele ladingen in beide structuren.']),
+          keuze('Waarom?', 'Vergelijk eerst het aantal formele ladingen.', 'medium', redenen, reden, redenen.map((_, k) => k === 2 ? 'Het aantal bindingen is geen regel voor stabiliteit.' : 'Tel de formele ladingen in beide structuren nog eens.'))]};
+    }
     case 'cel': {
       const c = g.c, wat = g.wat === 'Z' ? `Hoeveel ${c.eenheid || 'atomen'} horen bij één eenheidscel?` : 'Wat is het coördinatiegetal (aantal naaste buren)?';
       return {prompt: `<div class="ask">${wat}</div><div class="mid">${c.naam} (bijvoorbeeld ${c.vb})</div>`, resTekst: `${c.naam}: ${g.wat === 'Z' ? 'Z' : 'coördinatiegetal'} = ${g.antwoord}`,
@@ -452,6 +583,7 @@ function renderVraag() {
     const af = i < Q.stap;
     html += `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${s.titel}</h3>${af ? '' : hint(s.hint)}`;
     if (s.soort === 'keuze') html += `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''} ${(s.fouteKeuzes || []).includes(k) ? 'no' : ''}" data-s="${i}" data-k="${k}" ${af || (s.fouteKeuzes || []).includes(k) ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
+    else if (s.soort === 'lewis') html += af ? '' : `<div class="actions"><button type="button" class="btn" id="lchk">Controleer</button>${R.support !== 'none' ? '<button type="button" class="btn sec" id="lvul">Vul aan tot oktet</button>' : ''}<button type="button" class="btn sec" id="lnul">Begin opnieuw</button></div>${R.support === 'full' ? '<div id="lstat"></div>' : ''}<p class="small">Klik in het beeld op een binding (enkel, dubbel, drievoudig) of een atoom (vrij paar erbij). Met het toetsenbord: Tab en Enter.</p>`;
     else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${s.eenheid ? `Antwoord (${s.eenheid})` : 'Antwoord'}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${af ? `disabled value="${esc(s.ingevuld || '')}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
     html += `<div class="fb ${af ? 'good' : ''}" id="fb${i}" aria-live="polite">${af ? `<b>Goed!</b> ${s.goedTekst || ''}` : ''}</div>`;
     if (i === Q.stappen.length - 1) html += `<div id="nextwrap"></div>`;
@@ -471,6 +603,18 @@ function renderVraag() {
     if (!M.isGoed(v, s.juist, s.marge)) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} Probeer het nog eens.`; return; }
     s.ingevuld = inp.value; s.goedTekst = s.antwoord || ''; stapGoed(i);
   }));
+  if ($('#lchk')) {
+    const i = Q.stappen.findIndex(s => s.soort === 'lewis'), s = Q.stappen[i], d = Q.g.d, fb = $('#fb' + i);
+    LS.naTekenen = c => { if ($('#lstat')) $('#lstat').innerHTML = lewisTelling(d, c, LS.lading); };
+    LS.naTekenen(M.lewisCheck(d, LS.ord, LS.lp));
+    $('#lchk').onclick = () => {
+      const o = lewisOordeel(d, LS.ord, LS.lp);
+      if (o.ok) { s.goedTekst = o.html; LS.interactief = false; LS.lading = true; stapGoed(i); return; }
+      Q.fout = true; fb.className = 'fb ' + (o.geldig ? 'hint' : 'bad'); fb.innerHTML = `<b>${o.geldig ? '! Bijna.' : '✗ Nog niet goed.'}</b> ${o.html}`;
+    };
+    if ($('#lvul')) $('#lvul').onclick = () => { LS.lp = L.vulAan(d, LS.ord); tekenLewis(); };
+    $('#lnul').onclick = () => { Object.assign(LS, L.leeg(d)); tekenLewis(); fb.className = 'fb'; fb.textContent = ''; };
+  }
   if (!klaar && Q.focus) ($('#left').querySelector(`[data-s="${Q.stap}"]:not(:disabled)`) || $(`#in${Q.stap}`))?.focus();
   if (klaar) eindVraag();
 }
@@ -478,7 +622,9 @@ function stapGoed(i) {
   Q.stap = i + 1; Q.focus = true;
   if (Q.stap >= Q.stappen.length) {
     const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.resTekst}); schoon ? R.goed++ : R.fout++; Q.melding = adapt(schoon);
-    if (Q.beeldNa) { zetBeeld({id: Q.beeldNa, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldNa)) zetLad(Q.ladNa !== false); caption(naamVan(Q.beeldNa), Q.capNa || faseTekst(M.stof(Q.beeldNa), 0)); }
+    if (Q.lewisNa) { zetLewis(Q.lewisNa); caption(Q.g.d.f, Q.capNa || ''); }
+    else if (Q.lewis) { LS.interactief = false; LS.lading = true; LS.toonOktet = false; tekenLewis(); caption(Q.g.d.f, 'Klaar. De formele ladingen staan omcirkeld.'); }
+    else if (Q.beeldNa) { zetBeeld({id: Q.beeldNa, verborgen: false, f: 0, opnieuw: true}); if (M.mol(Q.beeldNa)) zetLad(Q.ladNa !== false); caption(naamVan(Q.beeldNa), Q.capNa || faseTekst(M.stof(Q.beeldNa), 0)); }
     else if (Q.ladNa) { zetLad(true); caption(naamVan(BE.id), M.dipoolUitleg(M.mol(BE.id))); }
     else if (Q.beeldTijdens && Q.faseNa) { zetBeeld({f: Q.faseNa}); caption(naamVan(BE.id), faseTekst(M.stof(BE.id), Q.faseNa)); }
   }
@@ -509,6 +655,6 @@ function renderResultaat() {
 }
 
 /* ---------- start ---------- */
-zetBeeld({id: startStof, opnieuw: true});
+zetBeeld({id: M.lewis(startStof) ? 'nacl' : startStof, opnieuw: true});
 zetNiveau(NIV);
 zetTab(TAB);

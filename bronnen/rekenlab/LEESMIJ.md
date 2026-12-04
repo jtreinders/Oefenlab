@@ -1,3 +1,17 @@
+# Rekenlab 5C · 166 vaardigheden en generator 2.25.0
+
+Zeven nieuwe vaardigheden onder **Verbanden** oefenen patronen, algoritmen,
+vergelijkingen, modellen, equivalente formules en netwerken. Zie
+[acceptatie en overdracht](integratie5c/acceptatie.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
+# Rekenlab 5B · 159 vaardigheden en generator 2.24.0
+
+Twaalf nieuwe vaardigheden onder **Verbanden** oefenen grafieken, modellen,
+exponentiële groei en afname, en statistische conclusies. Zie
+[acceptatie en overdracht](integratie5b/acceptatie.md) en de
+[actuele dekkingsmatrix](inventarisatie/LEESMIJ.md).
+
 # Rekenlab 5A · 147 vaardigheden en generator 2.23.0
 
 Acht nieuwe vaardigheden onder **Meten en maten** oefenen met

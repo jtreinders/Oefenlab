@@ -4,7 +4,7 @@ import {getIndicator, loadData} from './data.js';
 import {historyGraph, sparkline} from './grafieken.js';
 import {mountResearch} from './onderzoek.js';
 import {button, element, sourceLink} from './interface.js';
-import {counterReading, estimateDescription, makeClock} from './tellers.js';
+import {counterReading, currentPopulationReading, estimateDescription, makeClock} from './tellers.js';
 import {comparison} from './vergelijken.js';
 
 const $ = selector => document.querySelector(selector);
@@ -68,6 +68,7 @@ function start(data) {
   const liveRows = [];
   const pause = $('#pauze');
   let updateMonitor;
+  let updateHero;
   let displayTime = Date.now();
   const population = getIndicator(data, 'population');
   const comparisonTitle = $('#comparison-title');
@@ -121,11 +122,26 @@ function start(data) {
     const view = population.views.absolute;
     const open = button('Bekijk bevolkingscijfer', () => showIndicator('population'));
     open.className = 'action-link feature-link';
+    const number = element('div', {class: 'hero-number'}, latest ? showValue(view, latest.value) : '—');
+    const label = element('p', {}, latest ? `inwoners · ${yearLabel(population, latest.year).toLowerCase()} · Wereldbank` : defaultMissing);
+    const published = element('p', {class: 'hero-published', hidden: ''},
+      latest ? `Gepubliceerd: ${showValue(view, latest.value)} inwoners · ${yearLabel(population, latest.year).toLowerCase()} · Wereldbank` : '');
+    let live = null;
+    updateHero = timestamp => {
+      const reading = latest ? currentPopulationReading(points, timestamp) : null;
+      const text = reading ? reading.value : (latest ? showValue(view, latest.value) : '—');
+      if (number.textContent !== text) number.textContent = text;
+      if (Boolean(reading) === live) return;
+      live = Boolean(reading);
+      label.textContent = reading
+        ? `inwoners nu · berekende schatting, geen realtime registratie`
+        : (latest ? `inwoners · ${yearLabel(population, latest.year).toLowerCase()} · Wereldbank` : defaultMissing);
+      published.hidden = !reading;
+    };
     $('#uitgelicht').replaceChildren(
       element('div', {class: 'feature-copy'},
         element('h2', {}, 'Totale bevolking'),
-        element('div', {class: 'hero-number'}, latest ? showValue(view, latest.value) : '—'),
-        element('p', {}, latest ? `inwoners · ${yearLabel(population, latest.year).toLowerCase()} · Wereldbank` : defaultMissing),
+        number, label, published,
         open),
       element('div', {class: 'feature-graph'}, element('p', {}, `Bevolkingsontwikkeling · ${areas[area]}`),
         sparkline(points, view, `Bevolking ${areas[area]} van ${points[0]?.year} tot ${latest?.year}`)));
@@ -138,13 +154,14 @@ function start(data) {
     if (previous?.value !== reading.value) {
       row.number.textContent = reading.value ?? '';
     }
+    if (reading.unit && previous?.unit !== reading.unit) row.unit.textContent = reading.unit;
     row.current = reading;
     if (previous?.type === reading.type && previous.period === reading.period && previous.base === reading.base) return;
     const available = reading.value !== null;
     row.value.hidden = !available;
     row.absent.hidden = available;
     row.absent.textContent = reading.type === 'bounded' ? 'Minder dan 2,5% · geen exact aantal' : defaultMissing;
-    row.period.textContent = reading.base && reading.type === 'estimate'
+    row.period.textContent = reading.base && reading.type === 'estimate' && reading.previous === undefined
       ? `${reading.period} · Bronjaar ${reading.base}` : reading.period;
     row.rate.textContent = reading.perHour === undefined ? '' : estimateDescription(reading);
     row.badge.textContent = tags[reading.type] ?? '';
@@ -165,9 +182,12 @@ function start(data) {
     let lastValue = latest ? `${showValue(view, latest.value)} ${view.unit} · ${yearLabel(indicator, latest.year)}` : defaultMissing;
     if (current.type === 'bounded') lastValue = `Minder dan 2,5% in ${year}. Het aantal personen is onbekend.`;
     if (indicator.counter === 'solar' && area === 'WLD') lastValue = 'Zie de berekende teller hierboven. Het model heeft geen historische metingen.';
-    const method = indicator.counter === 'annual'
-      ? `${indicator.method} Lopende teller: meest recente geldige jaartotaal × verstreken deel van het UTC-kalenderjaar. Het bronjaar is maximaal drie jaar oud.`
-      : indicator.method;
+    const methods = {
+      annual: `Lopende teller: meest recente geldige jaartotaal × verstreken deel van het UTC-kalenderjaar. Het bronjaar is maximaal ${indicator.counterMaxAge ?? 3} jaar oud.`,
+      trend: 'Lopende teller: de verandering tussen de laatste twee jaarstanden wordt gelijkmatig doorgetrokken tot nu. Peildatum is 1 juli.',
+    };
+    const liveUnit = indicator.live ? ` De teller toont ${indicator.live.unit} in plaats van ${view.unit}, zodat je hem ziet lopen.` : '';
+    const method = methods[indicator.counter] ? `${indicator.method} ${methods[indicator.counter]}${liveUnit}` : indicator.method;
     const fields = [
       ['Laatste beschikbare bronwaarde', lastValue],
       ['Meetperiode en soort cijfer', `${indicator.period} · ${indicator.kind}`],
@@ -205,7 +225,8 @@ function start(data) {
 
   function buildCounter(indicator) {
     const number = element('strong', {class: 'counter-number'});
-    const value = element('span', {class: 'counter-value'}, number, indicator.views.absolute.unit);
+    const unit = element('span', {class: 'counter-unit'}, indicator.views.absolute.unit);
+    const value = element('span', {class: 'counter-value'}, number, unit);
     const absent = element('span', {class: 'counter-missing'});
     const period = element('span');
     const dot = element('span', {'aria-hidden': 'true'}, '·');
@@ -217,7 +238,7 @@ function start(data) {
       element('summary', {},
         element('span', {class: 'counter-heading'}, title, value, absent, meta, rate),
         element('span', {class: 'counter-plus', 'aria-hidden': 'true'})));
-    const row = {indicator, area, number, value, absent, period, badge, dot, meta, rate, points: history(data, indicator, area)};
+    const row = {indicator, area, number, unit, value, absent, period, badge, dot, meta, rate, points: history(data, indicator, area)};
     updateMeter(row, displayTime);
     if (indicator.counter) liveRows.push(row);
     if (openCodes.has(indicator.code)) {
@@ -243,6 +264,7 @@ function start(data) {
     monitor.hidden = category !== 'population';
     updateMonitor = monitor.hidden ? null : populationMonitor(monitor, data, area);
     updateMonitor?.(displayTime);
+    updateHero(displayTime);
     liveRows.length = 0;
     counters.replaceChildren(...data.catalog.indicators.filter(item => item.category === category).map(buildCounter));
   }
@@ -257,6 +279,7 @@ function start(data) {
   makeClock(now => {
     displayTime = now;
     updateMonitor?.(now);
+    updateHero(now);
     for (const row of liveRows) updateMeter(row, now);
   }, pause);
   $('a[href="#vergelijken"]').addEventListener('click', () => comparisonTitle.focus({preventScroll: true}));
