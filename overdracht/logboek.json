@@ -2825,5 +2825,26 @@
       "hoger-onderwijs/reactiemechanismen/animaties.js",
       "hoger-onderwijs/additie/animatie.js"
     ]
+  },
+  {
+    "id": "wiskunde-veelgemaakte-fouten",
+    "publicatiedatum": null,
+    "titel": "Wiskunde: uitleg met veelgemaakte fouten",
+    "omschrijving": "Bij Uitleg zie je nu per lab de fouten die leerlingen vaak maken, met de goede aanpak ernaast. Bijvoorbeeld delen door een negatief getal of (x + 3)² = x² + 9.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Wiskundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      997
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/ongelijkhedenlab.html",
+      "wiskunde/herleidlab.html",
+      "wiskunde/statistieklab.html"
+    ]
   }
 ]
