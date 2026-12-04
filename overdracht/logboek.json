@@ -2954,5 +2954,26 @@
       "wiskunde/rekenlab/browser/opgaven5b/runtime.js",
       "wiskunde/rekenlab/browser/opgaven5b/cirkeldiagram.js"
     ]
+  },
+  {
+    "id": "bindingen-lewis",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: lewisstructuren tekenen",
+    "omschrijving": "Teken zelf lewisstructuren: klik op een binding of een atoom en zie meteen of elk atoom een oktet heeft. Bepaal formele ladingen, kies de stabielste structuur en bekijk mesomerie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/lewis.js",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
   }
 ]
