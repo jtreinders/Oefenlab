@@ -1,0 +1,153 @@
+import { kandidaat, getal, keuze } from '../bouwronde4s-a/opgave.mjs';
+import { table, shuffle } from '../bouwronde4q/gegevens.mjs';
+
+const toon = n => String(n).replace('.', ',');
+const grafiek = (xLabel, yLabel, reeksen) => ({
+  soort: 'reeksgrafiek', xLabel, yLabel,
+  reeksen: reeksen.map(([naam, rijen]) => ({ naam, punten: rijen.map(([x, y]) => ({ x, y })) })),
+});
+const tabellen = (...tafels) => ({ soort: 'tabellen', tafels });
+const punten = (f, n = 6, start = 0) => Array.from({ length: n }, (_, i) => [start + i, f(start + i)]);
+const keuzeVeld = (label, opties, hint) => keuze('waarde', label, hint, opties);
+const getalVeld = (label, hint) => getal('waarde', label, hint);
+const antwoord = (variant, prompt, veld, waarde, hint, uitleg, visual) => ({
+  prompt, velden: [veld], oplossingen: { waarde }, signalen: [variant],
+  hints: [hint], uitleg, ...(visual ? { visual } : {}),
+});
+
+const representaties = kandidaat('rk.b.014', ['tabel-grafiek', 'formule-tekst', 'domein'], (tier, variant, trek) => {
+  const start = trek(2, 4 + tier * 4);
+  const stap = trek(2, 4 + tier);
+  if (variant === 'tabel-grafiek') {
+    const goed = punten(x => start + stap * x);
+    const opties = shuffle([goed, punten(x => start + (stap + 1) * x), punten(x => start + 1 + stap * x)], trek);
+    const namen = ['A', 'B', 'C'];
+    const hint = 'Zoek bij twee x-waarden de y-waarde in de grafiek. Vergelijk met de tabellen.';
+    return antwoord(variant, 'Welke tabel past bij de grafiek? Controleer meer dan één rij.',
+      keuzeVeld('Tabel', namen, hint), namen[opties.indexOf(goed)], hint,
+      `Bij x = 0 lees je y = ${start}. Een stap verder stijgt y met ${stap}.`,
+      { ...grafiek('x', 'y', [['', goed]]), tafels: opties.map((rijen, i) => table('Tabel ' + namen[i], ['x', 'y'], rijen)) });
+  }
+  if (variant === 'formule-tekst') {
+    const juist = `K = ${start} + ${stap} × t`;
+    const opties = shuffle([juist, `K = ${stap} + ${start + 1} × t`, `K = ${stap} × t`], trek);
+    const hint = 'Vul t = 0 in. Het startbedrag moet overblijven. Kijk daarna wat één extra uur kost.';
+    return antwoord(variant, `Een atelier kost € ${start} om te reserveren en € ${stap} per uur. K is de totale prijs in euro en t is het aantal uren. Welke formule hoort erbij?`,
+      keuzeVeld('Formule', opties, hint), juist, hint, `Je betaalt altijd € ${start} en voegt € ${stap} toe per uur.`);
+  }
+  const dozen = trek(3, 10 + tier);
+  const stuk = trek(2, 7 + tier);
+  const juist = `Hele aantallen van 0 tot en met ${dozen}`;
+  const hint = 'Een aantal volle dozen is een geheel getal. Er zijn maar zoveel dozen beschikbaar.';
+  return antwoord(variant, `Een magazijn heeft ${dozen} volle dozen met elk ${stuk} glazen. Voor d meegenomen dozen geeft G = ${stuk} × d het aantal glazen. Welke waarden voor d passen bij het magazijn?`,
+    keuzeVeld('Mogelijke waarden', [juist, 'Elk getal vanaf 0', `Hele aantallen van 0 tot en met ${dozen * stuk}`], hint), juist, hint,
+    `d telt dozen. Het mag van 0 tot en met ${dozen} lopen, in hele stappen.`);
+});
+
+const vergelijken = kandidaat('rk.b.015', ['snijpunt', 'voor-en-na'], (tier, variant, trek) => {
+  const snijpunt = trek(2, tier + 4);
+  const start = trek(2, tier * 4 + 8);
+  const stap = trek(1, tier + 3);
+  const verschil = trek(1, tier + 2);
+  const a = punten(x => start + (stap + verschil) * x, snijpunt + 3);
+  const b = punten(x => start + verschil * snijpunt + stap * x, snijpunt + 3);
+  const visual = grafiek('Tijd (uur)', 'Kosten (euro)', [['A', a], ['B', b]]);
+  const hint = 'De lijnen snijden waar de kosten gelijk zijn. Vergelijk links en rechts van dat punt de hoogtes van de lijnen.';
+  if (variant === 'snijpunt') {
+    return antwoord(variant, 'Na hoeveel uur kosten de twee tarieven evenveel?',
+      getalVeld('Tijd in uren', hint), snijpunt, hint, `Bij ${snijpunt} uur kruisen de lijnen.`, visual);
+  }
+  const eerder = trek(0, 1) === 1;
+  return antwoord(variant, `Welk tarief is goedkoper ${eerder ? 'vóór' : 'na'} het snijpunt, binnen het getoonde interval?`,
+    keuzeVeld('Goedkoper tarief', ['A', 'B', 'Even duur'], hint), eerder ? 'A' : 'B', hint,
+    `De lijn van ${eerder ? 'A' : 'B'} ligt daar lager.`, visual);
+});
+
+const exponentieel = kandidaat('rk.b.016', ['factor', 'beginwaarde', 'herhaalde-factor'], (tier, variant, trek) => {
+  const factor = [0.5, 2, 3, 1.5][trek(0, tier > 2 ? 3 : 2)];
+  const n = trek(2, tier < 3 ? 3 : 4);
+  const start = 16 * trek(2, tier + 6);
+  const richting = factor < 1 ? 'neemt af' : 'groeit';
+  const eenheid = factor === 3 ? 'kiemplantjes' : 'milligram kleurstof';
+  const hint = 'Bij elke stap vermenigvuldig je met dezelfde factor. Bij terugrekenen deel je door die factor.';
+  if (variant === 'factor') {
+    const visual = tabellen(table('Metingen', ['Dag', 'Hoeveelheid (' + eenheid + ')'],
+      punten(t => toon(start * factor ** t), n + 1)));
+    return antwoord(variant, `De hoeveelheid ${richting} met een vaste factor per dag. Wat is de factor?`,
+      getalVeld('Groeifactor per dag', 'Deel een waarde door de waarde van de dag ervoor.'), factor, hint,
+      `${toon(start * factor)} ÷ ${start} = ${toon(factor)}.`, visual);
+  }
+  if (variant === 'beginwaarde') {
+    return antwoord(variant, `De hoeveelheid ${richting} per dag met factor ${toon(factor)}. Na ${n} dagen is er ${toon(start * factor ** n)} ${eenheid}. Hoeveel was er bij de start?`,
+      getalVeld('Hoeveelheid bij de start (' + eenheid + ')', hint), start, hint,
+      `Deel ${toon(start * factor ** n)} precies ${n} keer door ${toon(factor)}. Je komt uit op ${start}.`);
+  }
+  const waarde = start * factor ** n;
+  return antwoord(variant, `Er is eerst ${start} ${eenheid}. De hoeveelheid ${richting} per dag met factor ${toon(factor)}. Hoeveel is er na ${n} dagen?`,
+    getalVeld('Hoeveelheid (' + eenheid + ')', hint), waarde, hint, `${start} × ${toon(factor)}^${n} = ${toon(waarde)}.`);
+});
+
+const machtWortel = kandidaat('rk.b.017', ['kwadraat', 'derde-macht', 'wortel'], (tier, variant, trek) => {
+  const factor = trek(1, tier + 3);
+  const wortel = variant === 'wortel';
+  const macht = variant === 'derde-macht' ? 3 : 2;
+  const formule = wortel ? `y = ${factor} × √x` : `y = ${factor} × x${macht === 2 ? '²' : '³'}`;
+  const k = trek(2, tier + 5);
+  const x = wortel ? k ** 2 : k;
+  const y = factor * (wortel ? k : k ** macht);
+  const hint = wortel ? 'Neem eerst de vierkantswortel van x. Vermenigvuldig pas daarna met de factor.'
+    : `Bereken eerst de ${macht === 2 ? 'tweede' : 'derde'} macht van x. Vermenigvuldig daarna met de factor.`;
+  if (tier > 2 && trek(0, 1) === 1) {
+    const rijen = punten(i => factor * i ** macht, 5).map(([i, y]) => wortel ? [i ** 2, factor * i] : [i, y]);
+    const juist = wortel ? 'Wortelverband' : macht === 2 ? 'Kwadratisch verband' : 'Derde-machtsverband';
+    return antwoord(variant, 'Welk type verband past bij de getoonde tabel en de bijbehorende grafiek?',
+      keuzeVeld('Verband', ['Kwadratisch verband', 'Derde-machtsverband', 'Wortelverband', 'Lineair verband'], 'Vergelijk de punten bij x = 1 en x = 4.'), juist,
+      'Wat gebeurt er met y als je x verviervoudigt vanaf 1?',
+      `De waarden volgen ${formule}.`, { ...grafiek('x', 'y', [['', rijen]]), tafels: [table('Waarden', ['x', 'y'], rijen)] });
+  }
+  return antwoord(variant, `Gebruik ${formule}. Welke y hoort bij x = ${x}?`,
+    getalVeld('y-waarde', hint), y, hint, `Na invullen krijg je y = ${y}.`);
+});
+
+const omgekeerd = kandidaat('rk.b.018', ['product', 'ontbrekende-waarde', 'domein'], (tier, variant, trek) => {
+  const schaal = trek(2, 6 + tier * 3);
+  const x = [1, 2, 3, 4, 6, 8, 12][trek(0, tier + 1)];
+  const vast = 24 * schaal;
+  const hint = 'Bij een omgekeerd evenredig verband blijft het product van x en y gelijk.';
+  if (variant === 'domein') {
+    return antwoord(variant, `Een ploeg verdeelt ${vast} meter werk gelijk over x mensen. Elke persoon doet ${vast} ÷ x meter. Waarom past x = 0 niet in dit verband?`,
+      keuzeVeld('Reden', ['Delen door nul kan niet.', 'De uitkomst is dan nul meter.', 'De teller moet dan negatief zijn.'], 'Denk aan wat x in de breuk voorstelt.'),
+      'Delen door nul kan niet.', hint, 'Er is niemand om het werk onder te verdelen. In de formule zou je door nul delen.');
+  }
+  const visual = tabellen(table('Omgekeerd evenredig', ['x', 'y'], [
+    [2, vast / 2], [4, vast / 4], ...(variant === 'ontbrekende-waarde' && ![2, 4].includes(x) ? [[x, '?']] : []),
+  ]));
+  const product = variant === 'product';
+  const gevraagd = [2, 4].includes(x) ? 6 : x;
+  return antwoord(variant, product ? 'Welk product van x en y blijft gelijk?' : `Bereken y bij x = ${gevraagd}.`,
+    getalVeld(product ? 'Vast product' : 'y-waarde', hint), product ? vast : vast / gevraagd,
+    hint, product ? `2 × ${vast / 2} = ${vast}.` : `${vast} ÷ ${gevraagd} = ${vast / gevraagd}.`,
+    product || ![2, 4].includes(x) ? visual : tabellen(table('Omgekeerd evenredig', ['x', 'y'], [[2, vast / 2], [4, vast / 4], [6, '?']])));
+});
+
+const periodiek = kandidaat('rk.b.019', ['periode', 'voorspellen', 'amplitude'], (tier, variant, trek) => {
+  const stap = trek(1, tier + 2);
+  const middellijn = trek(5, 8 + tier * 3);
+  const amplitude = trek(2, Math.min(middellijn, tier + 5));
+  const patroon = [middellijn - amplitude, middellijn, middellijn + amplitude, middellijn];
+  const rijen = punten(i => patroon[i % 4], 9).map(([x, y]) => [x * stap, y]);
+  const visual = grafiek('Tijd (s)', 'Hoogte (dm)', [['', rijen]]);
+  const volgende = trek(1, 4);
+  const opgaven = {
+    periode: ['Hoeveel seconden duurt één volledige herhaling?', 'Periode in seconden', 4 * stap, 'Vergelijk twee opeenvolgende toppen of twee opeenvolgende dalen.'],
+    voorspellen: [`De beweging gaat op dezelfde manier verder. Welke hoogte hoort bij t = ${(8 + volgende) * stap} seconden?`, 'Hoogte in dm', patroon[volgende % 4], 'Ga één periode terug om een getoond tijdstip met dezelfde hoogte te vinden.'],
+    amplitude: ['Hoe groot is de uitslag van de middellijn tot een top? Dat heet de amplitude.', 'Amplitude in dm', amplitude, 'Neem de helft van het verschil tussen de hoogste en de laagste waarde.'],
+  };
+  const [prompt, label, waarde, hint] = opgaven[variant];
+  return antwoord(variant, prompt, getalVeld(label, hint), waarde, hint,
+    variant === 'periode' ? `De top bij ${2 * stap} s herhaalt zich bij ${6 * stap} s. Dat is ${4 * stap} s later.`
+      : variant === 'amplitude' ? `(${middellijn + amplitude} − ${middellijn - amplitude}) ÷ 2 = ${amplitude} dm.`
+        : `De hoogte herhaalt zich elke ${4 * stap} s. Op hetzelfde punt van de vorige herhaling lees je ${waarde} dm af.`, visual);
+});
+
+export const kandidaten = [representaties, vergelijken, exponentieel, machtWortel, omgekeerd, periodiek];
