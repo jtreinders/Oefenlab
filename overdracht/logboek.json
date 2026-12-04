@@ -2837,13 +2837,15 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      997
+      997,
+      1006
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "wiskunde/ongelijkhedenlab.html",
       "wiskunde/herleidlab.html",
+      "wiskunde/letterslab.html",
+      "wiskunde/ongelijkhedenlab.html",
       "wiskunde/statistieklab.html"
     ]
   }
