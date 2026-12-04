@@ -2894,5 +2894,25 @@
       "onderdelen.js",
       "img/aromatische-substitutie.jpg"
     ]
+  },
+  {
+    "id": "rekenlab-meten-meetkunde-4z",
+    "publicatiedatum": null,
+    "titel": "Oefen temperatuur, budget, hoeken en cirkels",
+    "omschrijving": "Lees thermometers en gradenbogen af, reken met een budget en onderzoek afmetingen, omtrek en oppervlakte.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1011
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4z/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven4z/beeld.js"
+    ]
   }
 ]

@@ -1,10 +1,11 @@
+import {meetkundeUitleg} from '../opgaven4z/runtime.mjs';
 import getallen from './getallen.mjs';
 import verhoudingen from './verhoudingen.mjs';
 import meten from './meten.mjs';
 import verbanden from './verbanden.mjs';
 
 export const uitlegPerVaardigheid = new Map(
- [getallen, verhoudingen, meten, verbanden].flatMap(domein => Object.entries(domein))
+ [getallen, verhoudingen, meten, verbanden, meetkundeUitleg].flatMap(domein => Object.entries(domein))
 );
 
 export function heeftVakuitleg(id){

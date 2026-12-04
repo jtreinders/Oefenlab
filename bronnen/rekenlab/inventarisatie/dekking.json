@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.21.0",
-  "activeSkillCount": 130,
+  "generatorVersion": "2.22.0",
+  "activeSkillCount": 139,
   "catalogCount": 162,
-  "practiceReadyGoalCount": 123,
-  "completedGoalCount": 123,
+  "practiceReadyGoalCount": 132,
+  "completedGoalCount": 132,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -9697,18 +9697,30 @@
         "profile": "po6",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.009"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.009"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -9721,7 +9733,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -9770,18 +9782,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.02"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po6",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -10353,18 +10363,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.015"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.015"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -10377,7 +10399,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -10432,18 +10454,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -10458,18 +10478,30 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.016"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.016"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -10482,7 +10514,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -10537,18 +10569,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.03"
         ]
       },
       "priority": {
-        "score": 20,
+        "score": 0,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
@@ -10782,18 +10812,30 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.019"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.019"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -10806,7 +10848,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -10856,18 +10898,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.04"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11315,18 +11355,30 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.024"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.024"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -11339,7 +11391,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11393,18 +11445,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.06"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11618,18 +11668,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.027"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.027"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -11642,7 +11704,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11691,18 +11753,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 28,
+        "score": 8,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11717,18 +11777,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.028"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.028"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -11741,7 +11813,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11790,18 +11862,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -11816,18 +11886,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.029"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.029"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "choice",
@@ -11840,7 +11922,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11883,18 +11965,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.07"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -12830,18 +12910,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.039"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.039"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+          ],
+          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number"
@@ -12853,7 +12945,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -12908,18 +13000,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.11"
         ]
       },
       "priority": {
-        "score": 36,
+        "score": 16,
         "prerequisiteDependents": 1,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },

@@ -1,3 +1,4 @@
+import {tekenMeetbeeld} from './opgaven4z/beeld.mjs';
 import {mountRound4v} from './opgaven4v/ui.mjs';
 import {mountRound4u} from './opgaven4u/ui.mjs';
 import {mountRound4t} from './opgaven4t/ui.mjs';
@@ -286,6 +287,7 @@ function render(){
  }
  if(p==='structured-fields'){
   structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:(!d.round4s&&!d.round4t&&!d.round4u&&!d.round4v)||!free});
+  if(d.meetbeeld) $('visual').append(tekenMeetbeeld(d.meetbeeld,structuredFields));
   if(d.round4xVisual?.soort==='grafiek'){
    const {lijnen,punten,xStep}=d.round4xVisual;
    setupGraph('graph-read',{bounds:lijnen,shown:punten,xStep,connectPoints:true});
