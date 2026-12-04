@@ -86,7 +86,8 @@ window.VAKKEN = [
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
-    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" }
+    { id: "atoombouw", naam: "Atoombouw", icoon: "deeltjes" },
+    { id: "digitale-techniek", naam: "Digitale techniek", icoon: "rekenmachine" }
   ]},
   { id: "toetslab", naam: "Oefentoetsen", kleur: "#16233b", onderwerpen: [
     { id: "toetsen", naam: "Alle vakken", icoon: "ster" }
@@ -950,6 +951,15 @@ window.ONDERDELEN = [
     bestand: "techniek/plclab/"
   },
   {
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Logische schakelingen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "EN, OF, NOR en NAND op het systeembord, met sensoren, comparator, geheugencel en teller. Daarna Booleaanse algebra: waarheidstabellen, De Morgan en de opteller.",
+    plaatje: "img/logische-schakelingen.jpg",
+    bestand: "techniek/logische-schakelingen/"
+  },
+  {
     vak: "techniek", onderwerp: "verbinden",
     titel: "Lassen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
@@ -1020,6 +1030,15 @@ window.ONDERDELEN = [
     tekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
     bestand: "hoger-onderwijs/orbitallab/"
+  },
+  {
+    vak: "hoger-onderwijs", onderwerp: "digitale-techniek",
+    titel: "Digitale techniek",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen. Vereenvoudig zelf en zie de groepen. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/logische-schakelingen.jpg",
+    bestand: "techniek/logische-schakelingen/index.html?niveau=3"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
