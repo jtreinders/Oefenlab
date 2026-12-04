@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verkiezingen en coalitie</title>
+<meta name="description" content="Speel een verkiezing: kies een partij en een programma, voer campagne, bekijk de uitslag en vorm een coalitie met een meerderheid.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto;max-height:min(60vh,480px)}
+.fases{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:.85rem;font-weight:700}
+.fases li{border:2px solid var(--line);border-radius:999px;padding:.15em .75em;color:var(--muted);background:var(--card)}
+.fases li.nu{border-color:var(--vak);background:var(--vak);color:#fff}
+.fases li.klaar{border-color:var(--vak);color:var(--ink)}
+.partijen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.partij{display:grid;gap:4px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;cursor:pointer;min-height:44px;font:inherit;color:inherit}
+.partij:hover,.partij:focus-visible{border-color:var(--vak)}
+.partij .nm{font-weight:700;display:flex;gap:8px;align-items:center}
+.partij .sm{font-size:.85rem;color:var(--muted)}
+.logo-p{display:inline-grid;place-items:center;min-width:2.1em;height:1.6em;border-radius:6px;color:#fff;font-weight:700;font-size:.8rem;padding:0 4px}
+.thema{border-top:1px solid var(--line);padding:10px 0}
+.thema:first-of-type{border-top:0}
+.thema h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.schaal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.schaal button{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px;font:inherit;font-size:.82rem;line-height:1.25;cursor:pointer;text-align:left;position:relative}
+.schaal button[aria-pressed="true"]{border-color:var(--vak);background:var(--wash);font-weight:700}
+.schaal .wie{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+.schaal .wie span{font-size:.7rem;color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
+.schaal-uit{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:2px}
+.acties{display:grid;gap:8px}
+.actie{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.actie:has(input:checked){border-color:var(--vak);background:var(--wash)}
+.actie input{width:1.2em;height:1.2em;margin-top:4px;accent-color:var(--vak)}
+.actie b{display:block}
+.actie span{font-size:.9rem}
+.bars{display:grid;gap:6px;margin:6px 0}
+.bar{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.bar .b{height:16px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden;position:relative}
+.bar .b span{display:block;height:100%}
+.bar .b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bar.jij{font-weight:700}
+.nieuws{border-left:5px solid var(--vak);background:var(--wash);border-radius:8px;padding:10px 14px}
+.nieuws b{display:block;font-size:1.1rem}
+ul.verslag{margin:6px 0;padding-left:1.2em}
+ul.verslag li.good::marker{content:'▲ ';color:var(--good,#17703f)}
+ul.verslag li.bad::marker{content:'▼ ';color:var(--bad,#b3261e)}
+table.uitslag{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+table.uitslag th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+table.uitslag td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}
+table.uitslag th:first-child,table.uitslag td:first-child{text-align:left}
+table.uitslag tr.jij td{font-weight:700;background:var(--wash)}
+.tablewrap{overflow-x:auto}
+.coalitie{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.coalitie label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:.25em .8em;min-height:44px;cursor:pointer;font-weight:700}
+.coalitie label:has(input:checked){border-color:var(--vak);background:var(--wash)}
+.coalitie label.nee{border-style:dashed;color:var(--muted)}
+.coalitie input{width:1.1em;height:1.1em;accent-color:var(--vak)}
+.tevreden{display:grid;gap:6px}
+.score3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.score3 div{border:2px solid var(--line);border-radius:12px;padding:10px}
+.score3 b{display:block;font-size:1.8rem;color:var(--vak)}
+select.groot{font:inherit;font-size:1.05rem;padding:.4em .6em;border:2px solid var(--vak);border-radius:10px;background:var(--card);min-height:44px;max-width:100%}
+.inrow input{font:inherit}
+.illu{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;margin:4px 0 12px;background:var(--wash)}
+.illu.klein{max-width:340px}
+.actie{grid-template-columns:auto 96px minmax(0,1fr)}
+.actie img{width:96px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.partij .kop2{display:flex;gap:10px;align-items:center}
+.partij img.portret{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:none}
+.poster{position:relative;aspect-ratio:2/3;width:100%;max-width:300px;margin:0 auto;border-radius:10px;overflow:hidden;border:1.5px solid #16233b;background:#f3f6fb}
+.poster img.achter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .band{position:absolute;left:0;right:0;bottom:0;height:34%;padding:10px 12px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.poster img.portret{position:absolute;right:10px;bottom:25%;width:34%;aspect-ratio:1;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff}
+.poster .pn{font-family:'Bricolage Grotesque','Atkinson Hyperlegible',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.05;padding-right:36%}
+.poster .sl{font-weight:700;font-size:1rem;line-height:1.2}
+.poster .lt{font-size:.8rem;opacity:.92}
+#posterview{padding:4px 0}
+.keuzerij{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.keuzerij button{border:3px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer;min-height:44px}
+.keuzerij button[aria-pressed="true"]{border-color:var(--vak)}
+.keuzerij img{display:block;width:64px;height:64px;object-fit:cover;border-radius:7px}
+.keuzerij.staand img{width:56px;height:84px}
+.feed{display:grid;gap:8px;margin:6px 0}
+.post{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
+.post img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.post .wie{font-size:.82rem;color:var(--muted);font-weight:700}
+.post p{margin:2px 0 0}
+.antwoorden{display:grid;gap:8px;margin:8px 0}
+.antwoorden button{text-align:left;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font:inherit;cursor:pointer}
+.antwoorden button:hover,.antwoorden button:focus-visible{border-color:var(--vak)}
+.antwoorden button b{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+@media (max-width:520px){.schaal{grid-template-columns:1fr}.actie{grid-template-columns:auto 72px minmax(0,1fr)}.actie img{width:72px;height:48px}.score3{grid-template-columns:1fr}.bar{grid-template-columns:minmax(6em,auto) minmax(0,1fr) 3.6em}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Verkiezingen en coalitie <small>speel een verkiezing</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <ol class="fases" id="fases" aria-label="Fases van het spel"></ol>
+    <button type="button" class="btn sec" id="nieuw" style="margin-left:auto">Nieuw spel</button>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Kaart, peiling en Kamer">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 400 400" role="img" aria-label=""></svg><div id="posterview" hidden></div></div>
+      <div class="vbar">
+        <span class="seg vseg" role="group" aria-label="Weergave"><button type="button" data-v="kaart" aria-pressed="true">Kaart</button><button type="button" data-v="peiling" aria-pressed="false">Peiling</button><button type="button" data-v="kamer" aria-pressed="false">Kamer</button><button type="button" data-v="poster" aria-pressed="false">Poster</button></span>
+        <span class="grow"></span>
+        <label class="small" for="assen" id="assenlabel">Assen</label>
+        <select id="assen" aria-labelledby="assenlabel"><option value="0,1">economie × cultuur</option><option value="0,2">economie × vertrouwen</option><option value="1,2">cultuur × vertrouwen</option></select>
+      </div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, neutraliteit en bronnen</summary>
+    <p><b>Doel.</b> Leerlingen ervaren hoe een programma, campagne en nieuws de uitslag beïnvloeden, waarom een peiling geen uitslag is, hoe zetels worden verdeeld en waarom partijen compromissen moeten sluiten om een meerderheid van 76 zetels te halen. Dit is de vmbo-versie voor één speler (fase 1 tot en met 4), met een eigen verkiezingsposter, een debatmoment, de verkiezingsavond (stembureau, exitpoll, tellen) en een social-mediafeed. Duo- en klasmodus, havo/vwo, de Eerste Kamer en de begroting volgen later.</p>
+    <p><b>Neutraliteit.</b> Alle partijen, kandidaten en gebeurtenissen zijn verzonnen. De partijen volgen herkenbare stromingen (socialistisch, progressief, groen, liberaal, conservatief, confessioneel, populistisch en een doelgroeppartij). Bij elk thema staan argumenten van beide kanten. Er is geen score voor de mening van een partij: je scoort op zetels, een akkoord en het nakomen van beloftes.</p>
+    <p><b>Model.</b> Partijen en kiezers hebben een plek op drie dimensies: economie (links–rechts), cultuur (progressief–conservatief) en vertrouwen in de politiek. Er zijn 14 verzonnen kiezersgroepen. Elke groep is een wolk van kiezers, geen punt: binnen een groep verschillen mensen. Een kiezer kiest met een kansmodel (logit) op grond van afstand per thema (gewogen naar wat die groep belangrijk vindt), binding met een partij, vertrouwen en bekendheid. Een kiezer twijfelt dus vaak tussen partijen.</p>
+    <p><b>Balans.</b> Bij de start plaatst een groot deel van de kiezers zich in het midden, met een lichte voorsprong voor rechts/conservatief. Dat sluit aan bij zelfplaatsingsonderzoek (Ipsos; Nationaal Kiezersonderzoek). In een modeltest met 400 spellen zonder speler haalt het rechts/conservatieve blok vaker een meerderheid dan het linkse blok, maar lang niet altijd. Gebeurtenissen en campagnekeuzes kunnen de uitslag flink verschuiven. De blokindeling (economie + cultuur) is een vereenvoudiging.</p>
+    <p><b>Wat het model niet doet.</b> Geen echte peilingen of verkiezingsuitslagen, geen opkomst per groep, geen lijsttrekkers met eigen eigenschappen. Effecten van acties zijn verzonnen en klein gehouden; ze zijn bedoeld om het mechanisme te laten zien, niet om echte campagnes te voorspellen.</p>
+    <p><b>Beelden.</b> De illustraties zijn met ChatGPT gemaakt volgens een vaste stijl- en neutraliteitsopdracht: verzonnen personen en gebouwen, geen tekst, geen logo's en geen echte politici. Bij het nieuwsbeeld over oorlog is de kaart op de televisie onscherp gemaakt, zodat het niet naar een echt conflict verwijst. De berichten in de social-mediafeed zijn verzonnen en volgen uit het model.</p>
+    <p><b>Spelcode.</b> Met dezelfde spelcode krijgt iedereen dezelfde kiezers en dezelfde gebeurtenissen (zolang ze dezelfde keuzes maken). Handig om in de klas uitslagen te vergelijken.</p>
+    <p><b>Bronnen.</b> Kiesraad en Tweede Kamer (zetelverdeling, zie het onderdeel Zetels verdelen); Nationaal Kiezersonderzoek (blokken en wisselen tussen partijen); Ipsos, zelfplaatsing op de links-rechtsschaal. Leerdoelen: examenprogramma maatschappijleer en SLO-kerndoelen burgerschap.</p>
+  </details>
+</div>
+<script type="module">
+import * as M from './model.js';
+import {halfrond,stoelStraal,MEERDERHEID} from '../zetels-verdelen/zetels.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='verkiezingen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const nl=(x,d=0)=>Number(x).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const logo=p=>`<span class="logo-p" style="background:${p.kleur}">${esc(p.id)}</span>`;
+const IMG=(n,alt,cls='illu')=>`<img class="${cls}" src="beeld/${n}.webp" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`;
+const ALT={
+  'nieuws-energie':'Een stel aan de keukentafel kijkt bezorgd naar rekeningen en de thermostaat.',
+  'nieuws-wachtlijst':'Mensen wachten in een ziekenhuiswachtkamer.',
+  'nieuws-woningnood':'Een jonge vrouw met een verhuisdoos staat bij haar ouders in de deur; op de achtergrond wordt gebouwd.',
+  'nieuws-asiel':'Mensen met tassen wachten in de rij bij een opvanglocatie; medewerkers helpen.',
+  'nieuws-geweld':'Een agent praat met buurtbewoners bij afzetlint in een stadsstraat.',
+  'nieuws-krimp':'Werknemers pakken hun spullen in dozen in een werkplaats.',
+  'nieuws-meevaller':'Mensen rond een grote spaarpot wijzen naar school, ziekenhuis, weg en portemonnee.',
+  'nieuws-oorlog':'Mensen in een kantine bij een tankstation kijken bezorgd naar het nieuws op tv.',
+  'nieuws-pandemie':'Zorgpersoneel met mondkapjes aan het werk in een ziekenhuisgang.',
+  'nieuws-schandaal':'Journalisten met camera’s en microfoons rond een politicus bij een overheidsgebouw.',
+  'nieuws-debatwinst':'Een politicus praat met open gebaren in een tv-studio; de presentator luistert.',
+  'nieuws-rustig':'Een zonnige dorpsstraat met fietsers en iemand die een verkiezingsposter plakt.',
+  'actie-debat':'Tv-debat met sprekers achter pulten.','actie-social':'Een jongere kijkt naar berichten op een telefoon.',
+  'actie-krant':'Een radio-interview met microfoons en een krant op tafel.','actie-deuren':'Vrijwilligers met folders bij de voordeur van een rijtjeshuis.',
+  'actie-reclame':'Een gezin kijkt naar een reclame op tv.',
+  'debat-studio':'Een tv-studio met een presentator tussen twee sprekerspulten.','debat-publiek':'Publiek op de tribune reageert: sommigen klappen, anderen twijfelen.',
+  'stembureau':'Een stembureau in een gymzaal: een kiezer in een stemhokje en leden van het stembureau bij de stembus.',
+  'exitpoll':'Een gezin kijkt gespannen naar de exitpoll op tv.',
+  'uitslagavond':'Aanhangers juichen bij een groot scherm met de uitslag.','uitslag-verlies':'Een bijna lege zaal laat op de uitslagavond.',
+  'formatie-tafel':'Onderhandelaars aan een lange tafel met papieren.','formatie-akkoord':'Onderhandelaars geven elkaar een hand boven het akkoord.',
+  'formatie-mislukt':'Een onderhandelaar staat op en vertrekt; de anderen kijken teleurgesteld.',
+};
+const SLOGANS=[
+  ['De sterkste schouders, de zwaarste lasten','Eerlijker verdelen','Rust in je portemonnee','Werken moet lonen','Meer geld in je eigen zak'],
+  ['Zorg is gratis voor iedereen','Zorg die je kunt betalen','Goede zorg, dichtbij','Kies je eigen zorg','Zelf kiezen, zelf betalen'],
+  ['Een betaalbaar huis voor iedereen','Meer betaalbare huizen','Een huis voor elke starter','Minder regels, meer huizen','Vrij bouwen, snel wonen'],
+  ['Iedereen is welkom','Ruimhartig en goed geregeld','Eerlijk en duidelijk','Strenger waar het moet','Minder instroom, meer grip'],
+  ['Voorkomen is beter dan straffen','Hulp en een wijkagent','Veilig in je eigen buurt','Meer agenten op straat','Hard optreden tegen criminelen'],
+  ['Vertrouw op kennis','Samen beslissen in het parlement','Een overheid die luistert','Jij beslist mee','Geef de macht terug aan de burger'],
+];
+function posterVan(p){
+  const P=G.poster&&G.s&&p.id===G.s.speler?G.poster:null;
+  return {beeld:P?.beeld||(p.id==='JIJ'?'posterbeeld-1':'poster-'+p.id),portret:P?.portret||(p.id==='JIJ'?'lijsttrekker-eigen-1':'lijsttrekker-'+p.id),
+    slogan:P?.slogan??p.slogan??'',naam:p.naam,lt:p.lijsttrekker&&p.lijsttrekker!=='Jij'?p.lijsttrekker:'',kleur:p.kleur};
+}
+function posterHtml(p){const v=posterVan(p);
+  return `<div class="poster" role="img" aria-label="Verkiezingsposter van ${esc(v.naam)}${v.slogan?': '+esc(v.slogan):''}">
+    <img class="achter" src="beeld/${v.beeld}.webp" alt="" onerror="this.remove()">
+    <div class="band" style="background:${v.kleur}"><span class="pn">${esc(v.naam)}</span><span class="sl">${esc(v.slogan||'')}</span>${v.lt?`<span class="lt">Lijsttrekker: ${esc(v.lt)}</span>`:''}</div>
+    <img class="portret" src="beeld/${v.portret}.webp" alt="" onerror="this.remove()"></div>`;}
+const FASES=[['start','Partij kiezen'],['programma','Programma'],['campagne','Campagne'],['uitslag','Uitslag'],['formatie','Formatie'],['terugblik','Terugblik']];
+
+/* ---------- spelstand ---------- */
+let G=lees('spel',null);
+if(!G||!G.fase||!FASES.some(f=>f[0]===G.fase))G={fase:'start',code:nieuweCode()};
+let VIEW='kaart';
+function nieuweCode(){const w=['BIJ','DIJK','POLDER','MOLEN','TULP','FIETS','HAVEN','DUIN','GRACHT','KAAS'];return w[Math.floor(Math.random()*w.length)]+'-'+Math.floor(100+Math.random()*900);}
+const opslaan=()=>bewaar('spel',G);
+const S=()=>G.s;
+const ik=()=>G.s.partijen.findIndex(p=>p.id===G.s.speler);
+
+/* ---------- beeld ---------- */
+function zetView(v){if(v==='poster'&&!G.s)v='kaart';VIEW=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));$('#assen').hidden=$('#assenlabel').hidden=v!=='kaart';tekenBeeld();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>zetView(b.dataset.v));
+$('#assen').onchange=()=>tekenBeeld();
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+function tekenBeeld(){
+  const svg=$('#beeld'),pv=$('#posterview');
+  const toonPoster=VIEW==='poster'&&G.s;svg.hidden=!!toonPoster;pv.hidden=!toonPoster;
+  if(toonPoster){const p=G.s.partijen[ik()];pv.innerHTML=posterHtml(p);$('#legenda').innerHTML='<span>Je poster maak je bij Programma.</span>';return;}
+  if(!G.s){ // startscherm: kaart van alle partijen van dit spel
+    const s=M.nieuwSpel({seed:G.code});return kaart(svg,s,-1);
+  }
+  if(VIEW==='kaart')return kaart(svg,G.s,ik());
+  if(VIEW==='peiling')return peilingBeeld(svg);
+  return kamerBeeld(svg);
+}
+function kaart(svg,s,mij){
+  const [dx,dy]=$('#assen').value.split(',').map(Number);
+  const D=M.DIMENSIES,W=400,pad=46,sc=v=>pad+(v+2.4)/4.8*(W-2*pad);
+  const X=v=>sc(v),Y=v=>W-sc(v);
+  let h=`<rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${W-2*pad}" fill="#fff" stroke="#c8cfdb"/>
+    <line x1="${X(0)}" y1="${pad}" x2="${X(0)}" y2="${W-pad}" stroke="#c8cfdb" stroke-dasharray="4 4"/><line x1="${pad}" y1="${Y(0)}" x2="${W-pad}" y2="${Y(0)}" stroke="#c8cfdb" stroke-dasharray="4 4"/>
+    <text x="${pad}" y="${W-pad+16}" font-size="11" fill="#475569">← ${esc(D[dx].links)}</text><text x="${W-pad}" y="${W-pad+16}" font-size="11" fill="#475569" text-anchor="end">${esc(D[dx].rechts)} →</text>
+    <text x="${W/2}" y="${W-8}" font-size="12" font-weight="700" fill="#16233b" text-anchor="middle">${esc(D[dx].naam)}</text>
+    <text transform="translate(14 ${W/2}) rotate(-90)" font-size="12" font-weight="700" fill="#16233b" text-anchor="middle">${esc(D[dy].naam)}</text>
+    <text x="${pad+4}" y="${pad-8}" font-size="11" fill="#475569">↑ ${esc(D[dy].rechts)}</text><text x="${pad+4}" y="${W-pad-6}" font-size="11" fill="#475569">↓ ${esc(D[dy].links)}</text>`;
+  M.GROEPEN.forEach(g=>{const r=6+Math.sqrt(g.aandeel)*4.2;const x=X(g.pos[dx]+s.schuif[dx]),y=Y(g.pos[dy]+s.schuif[dy]);
+    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#86198f" fill-opacity=".08" stroke="#86198f" stroke-opacity=".35"><title>${esc(g.naam)} (${g.aandeel}% van de kiezers)</title></circle>`;});
+  s.partijen.forEach((p,i)=>{const pos=M.positie(p),x=X(pos[dx]),y=Y(pos[dy]);
+    h+=`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===mij?15:12}" fill="${p.kleur}" stroke="#16233b" stroke-width="${i===mij?3.5:1.3}"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">${esc(p.id)}</text><title>${esc(p.naam)}</title></g>`;});
+  svg.setAttribute('viewBox','0 0 400 400');svg.innerHTML=h;
+  svg.setAttribute('aria-label',`Kaart met partijen en kiezersgroepen op de assen ${D[dx].naam} en ${D[dy].naam}.`);
+  $('#legenda').innerHTML=s.partijen.map(p=>`<span><i class="pk" style="display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.3px solid #16233b;background:${p.kleur};vertical-align:-1px;margin-right:3px"></i>${esc(p.id)} = ${esc(p.naam)}</span>`).join('')+`<span>○ = kiezersgroep (groter = meer kiezers)</span>`;
+}
+function peilingBeeld(svg){
+  const s=G.s,pl=s.peilingen.at(-1)||(G.startPeiling),vorig=s.peilingen.length>1?s.peilingen.at(-2):G.startPeiling;
+  const n=s.partijen.length,H=30*n+40;let h='';const max=Math.max(...pl,30);
+  s.partijen.forEach((p,i)=>{const y=20+i*30,w=pl[i]/max*250;
+    h+=`<text x="4" y="${y+15}" font-size="12" font-weight="${i===ik()?700:400}" fill="#16233b">${esc(p.id)}</text><rect x="40" y="${y}" width="${w.toFixed(1)}" height="20" fill="${p.kleur}" stroke="#16233b"/>
+      ${vorig?`<line x1="${(40+vorig[i]/max*250).toFixed(1)}" x2="${(40+vorig[i]/max*250).toFixed(1)}" y1="${y-3}" y2="${y+23}" stroke="#16233b" stroke-width="2"/>`:''}
+      <text x="${(46+w).toFixed(1)}" y="${y+15}" font-size="12" fill="#16233b">${pl[i]}${vorig?` (${pl[i]-vorig[i]>=0?'+':''}${pl[i]-vorig[i]})`:''}</text>`;});
+  svg.setAttribute('viewBox',`0 0 400 ${H}`);svg.innerHTML=h;
+  svg.setAttribute('aria-label','Peiling in zetels per partij: '+s.partijen.map((p,i)=>`${p.naam} ${pl[i]}`).join(', '));
+  $('#legenda').innerHTML='<span>Streepje = vorige peiling. Een peiling heeft een foutmarge van ongeveer 2 zetels.</span>';
+}
+const STOEL=halfrond(150,400),STR=stoelStraal(150,400);
+function kamerBeeld(svg){
+  const s=G.s,z=G.avond==='exitpoll'&&G.exit?G.exit:G.uitslag?G.uitslag.zetels:(s.peilingen.at(-1)||G.startPeiling);const lim=G.avond==='tellen'?(G.tel??150):150;
+  const volg=s.partijen.map((p,i)=>({i,x:M.positie(p)[0]+M.positie(p)[1]})).sort((a,b)=>a.x-b.x).map(o=>o.i);
+  const coal=G.formatie?.partners?new Set([ik(),...G.formatie.partners]):null;
+  let k=0,h='';
+  volg.forEach(i=>{for(let j=0;j<z[i]&&k<lim;j++,k++){const st=STOEL[k];const dim=coal&&!coal.has(i);
+    h+=`<circle cx="${st.x.toFixed(1)}" cy="${st.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="${s.partijen[i].kleur}" fill-opacity="${dim?.25:1}" stroke="#16233b" stroke-width="1"/>`;}});
+  for(;k<150;k++){const st=STOEL[k];h+=`<circle cx="${st.x.toFixed(1)}" cy="${st.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="#e7e9ef" stroke="#b8bfcc"/>`;}
+  svg.setAttribute('viewBox','0 0 400 214');svg.innerHTML=h;
+  svg.setAttribute('aria-label',(G.avond==='exitpoll'?'Exitpoll in zetels: ':G.uitslag?'Zetels na de verkiezingen: ':'Zetels volgens de laatste peiling: ')+s.partijen.map((p,i)=>`${p.naam} ${z[i]}`).join(', '));
+  $('#legenda').innerHTML=volg.map(i=>`<span><i class="pk" style="display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.3px solid #16233b;background:${s.partijen[i].kleur};vertical-align:-1px;margin-right:3px"></i>${esc(s.partijen[i].id)} ${z[i]}</span>`).join('')+(coal?'<span>Fel = in de coalitie</span>':'');
+}
+
+/* ---------- fases ---------- */
+function render(){
+  const fi=FASES.findIndex(f=>f[0]===G.fase);
+  $('#fases').innerHTML=FASES.map(([id,n],i)=>`<li class="${i===fi?'nu':i<fi?'klaar':''}" ${i===fi?'aria-current="step"':''}>${i+1}. ${n}</li>`).join('');
+  ({start:fStart,programma:fProgramma,campagne:fCampagne,uitslag:fUitslag,formatie:fFormatie,terugblik:fTerugblik})[G.fase]();
+  tekenBeeld();opslaan();
+}
+$('#nieuw').onclick=()=>{if(G.s&&G.fase!=='terugblik'&&!confirmNieuw())return;G={fase:'start',code:nieuweCode()};zetView('kaart');render();};
+function confirmNieuw(){ // geen pop-up: tweede klik bevestigt
+  const b=$('#nieuw');if(b.dataset.zeker){delete b.dataset.zeker;b.textContent='Nieuw spel';return true;}
+  b.dataset.zeker='1';b.textContent='Zeker? Klik nog eens';setTimeout(()=>{delete b.dataset.zeker;b.textContent='Nieuw spel';},4000);return false;
+}
+
+/* 1. Partij kiezen */
+function fStart(){
+  const s=M.nieuwSpel({seed:G.code}),u=M.uitslag(s);
+  $('#left').innerHTML=`<section class="card"><h2>Kies je partij</h2>
+    <p>Jij leidt een politieke partij. Over vier weken zijn er verkiezingen voor de Tweede Kamer. Haal zoveel mogelijk zetels en vorm daarna een coalitie met minstens ${MEERDERHEID} van de 150 zetels.</p>
+    <p class="small">Alle partijen zijn verzonnen. Ze volgen wel echte stromingen. Het getal is de peiling van nu.</p>
+    <div class="partijen">${s.partijen.map((p,i)=>`<button type="button" class="partij" data-p="${p.id}"><span class="kop2">${IMG('lijsttrekker-'+p.id,'','portret')}<span><span class="nm">${logo(p)} ${esc(p.naam)}</span><span class="sm">Lijsttrekker: ${esc(p.lijsttrekker)}</span></span></span><span class="sm">${esc(p.stroming)}</span><span class="sm">Peiling: ${u.zetels[i]} zetels</span></button>`).join('')}
+      <button type="button" class="partij" data-p="EIGEN"><span class="nm"><span class="logo-p" style="background:#86198f">JIJ</span> Eigen partij</span><span class="sm">Begin een nieuwe partij. Niemand kent je nog.</span><span class="sm">Peiling: onbekend</span></button></div></section>
+  <section class="card"><div class="kop"><h2>Spelcode</h2><details class="info"><summary aria-label="Wat is een spelcode?"><span aria-hidden="true">?</span></summary><div><p>Met dezelfde spelcode krijgen jullie dezelfde kiezers en hetzelfde nieuws. Zo kunnen jullie in de klas uitslagen vergelijken.</p></div></details></div>
+    <form class="inrow" id="codeform"><label class="small" for="code" style="width:100%">Spelcode van de docent (mag je leeg laten)</label><input id="code" value="${esc(G.code)}" autocomplete="off" maxlength="20"><button class="btn sec">Gebruik</button></form></section>`;
+  caption('Het politieke landschap','Partijen (gekleurde rondjes) en kiezersgroepen (lichte cirkels). Kies twee andere assen hieronder.');
+  $('#codeform').onsubmit=e=>{e.preventDefault();const c=$('#code').value.trim().toUpperCase();if(c){G.code=c;render();}};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+    const keuze=b.dataset.p;
+    G.s=M.nieuwSpel({seed:G.code,partijSpeler:keuze==='EIGEN'?'EIGEN':keuze,eigenProgramma:[0,0,0,0,0,0]});
+    G.origineel=G.s.partijen[ik()].prog.slice();G.poster=null;
+    G.startPeiling=M.uitslag(G.s).zetels;G.fase='programma';render();});
+}
+
+/* 2. Programma */
+function fProgramma(){
+  const s=S(),p=s.partijen[ik()],eigen=p.id==='JIJ';
+  const P=G.poster||(G.poster={beeld:posterVan(p).beeld,portret:posterVan(p).portret,slogan:p.slogan||SLOGANS[0][p.prog[0]+2],sloganThema:p.slogan?null:0});
+  if(P.sloganThema!=null)P.slogan=SLOGANS[P.sloganThema][p.prog[P.sloganThema]+2];
+  const wijz=p.prog.reduce((a,v,i)=>a+Math.abs(v-G.origineel[i]),0);
+  $('#left').innerHTML=`<section class="card"><h2>${logo(p)} Jouw programma</h2>
+    <p>${eigen?'Kies per thema je standpunt.':'Dit is het programma van je partij. Je mag standpunten aanpassen.'} Kijk op de kaart hoe je partij verschuift.</p>
+    ${eigen?'':`<div class="fb ${wijz>3?'bad':'info'}">${wijz>3?'<b>Pas op.</b> ':''}Je hebt ${wijz} stap${wijz===1?'':'pen'} van het oude programma afgeweken. Kiezers vertrouwen een partij minder als die ineens veel van mening verandert.</div>`}
+    ${M.THEMAS.map((t,i)=>`<div class="thema"><h3>${esc(t.naam)} <details class="info"><summary aria-label="Argumenten bij ${esc(t.naam)}"><span aria-hidden="true">?</span></summary><div><p>${esc(t.argumenten[0])}</p><p>${esc(t.argumenten[1])}</p></div></details></h3>
+      <div class="schaal" role="group" aria-label="${esc(t.naam)}">${t.standpunten.map((st,k)=>`<button type="button" data-t="${i}" data-k="${k-2}" aria-pressed="${p.prog[i]===k-2}">${esc(st)}</button>`).join('')}</div>
+      <div class="schaal-uit"><span>← ${esc(M.DIMENSIES[t.dim].links)}</span><span>${esc(M.DIMENSIES[t.dim].rechts)} →</span></div></div>`).join('')}
+    </section>
+  <section class="card"><div class="kop"><h2>Jouw verkiezingsposter</h2><details class="info"><summary aria-label="Waarom een slogan?"><span aria-hidden="true">?</span></summary><div><p>Een slogan vat je boodschap samen in een paar woorden. Zo bepaal je hoe kiezers naar je partij kijken: dat heet <b>framing</b>. Kies je een slogan over een thema, dan zet je dat thema bij de start van de campagne meteen op de agenda.</p></div></details></div>
+    ${eigen?`<label class="small" for="pnaam">Naam van je partij</label><input id="pnaam" class="groot" maxlength="24" value="${esc(p.naam)}" autocomplete="off" style="width:100%">
+      <p class="small" style="margin-top:10px">Kies een beeld</p><div class="keuzerij staand" role="group" aria-label="Posterbeeld">${[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-pb="${n}" aria-pressed="${posterVan(p).beeld==='posterbeeld-'+n}" aria-label="Beeld ${n}">${IMG('posterbeeld-'+n,'','')}</button>`).join('')}</div>
+      <p class="small">Kies je lijsttrekker</p><div class="keuzerij" role="group" aria-label="Lijsttrekker">${[1,2,3].map(n=>`<button type="button" data-pt="${n}" aria-pressed="${posterVan(p).portret==='lijsttrekker-eigen-'+n}" aria-label="Lijsttrekker ${n}">${IMG('lijsttrekker-eigen-'+n,'','')}</button>`).join('')}</div>`:''}
+    <label class="small" for="slogan">Kies je slogan</label>
+    <select id="slogan" class="groot" style="width:100%">${p.slogan?`<option value="-1" ${G.poster?.sloganThema==null?'selected':''}>${esc(p.slogan)} (slogan van de partij)</option>`:''}${M.THEMAS.map((t,i)=>`<option value="${i}" ${G.poster?.sloganThema===i?'selected':''}>${esc(SLOGANS[i][p.prog[i]+2])} (${esc(t.naam.toLowerCase())})</option>`).join('')}</select>
+    <div style="margin-top:12px">${posterHtml(p)}</div>
+    <div class="actions"><button type="button" class="btn" id="naarCampagne">Start de campagne →</button></div></section>`;
+  caption(p.naam,'Het grote rondje met dikke rand is jouw partij. Je poster zie je ook onder Poster.');
+  const herteken=()=>{const y=scrollY;render();scrollTo(0,y);};
+  $('#slogan').onchange=e=>{const v=+e.target.value;P.sloganThema=v<0?null:v;P.slogan=v<0?p.slogan:SLOGANS[v][p.prog[v]+2];herteken();$('#slogan').focus();};
+  $('#pnaam')&&($('#pnaam').onchange=e=>{p.naam=e.target.value.trim().slice(0,24)||'Jouw partij';herteken();});
+  document.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>{P.beeld='posterbeeld-'+b.dataset.pb;herteken();document.querySelector(`[data-pb="${b.dataset.pb}"]`)?.focus();});
+  document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{P.portret='lijsttrekker-eigen-'+b.dataset.pt;herteken();document.querySelector(`[data-pt="${b.dataset.pt}"]`)?.focus();});
+  document.querySelectorAll('.schaal button').forEach(b=>b.onclick=()=>{p.prog[+b.dataset.t]=+b.dataset.k;if(G.poster?.sloganThema===+b.dataset.t)G.poster.slogan=SLOGANS[+b.dataset.t][p.prog[+b.dataset.t]+2];const y=scrollY;render();scrollTo(0,y);document.querySelector(`.schaal button[data-t="${b.dataset.t}"][data-k="${b.dataset.k}"]`)?.focus();});
+  $('#naarCampagne').onclick=()=>{
+    if(!eigen){const w=p.prog.reduce((a,v,i)=>a+Math.abs(v-G.origineel[i]),0);p.vertrouwen-=Math.max(0,w-2)*0.06;}
+    if(G.poster?.sloganThema!=null)M.framing(s,ik(),G.poster.sloganThema);
+    G.startPeiling=M.uitslag(s).zetels;G.fase='campagne';G.ronde=null;zetView('peiling');render();};
+}
+
+/* 3. Campagne */
+function fCampagne(){
+  const s=S(),mij=ik(),p=s.partijen[mij];
+  if(G.ronde){return rondeVerslag();}
+  if(G.debatStap)return debatScherm();
+  const r=s.ronde+1;
+  const kz=G.keuze||(G.keuze={thema:0,acties:[],groep:0,waarom:0});
+  const pl=s.peilingen.at(-1)||G.startPeiling;
+  $('#left').innerHTML=`<section class="card"><h2>Ronde ${r} van ${s.rondes}</h2>
+    <p>${logo(p)} ${esc(p.naam)} staat in de peiling op <b>${pl[mij]} zetels</b>. Kies wat je deze week doet.</p>
+    <h3><span class="num">1</span>Welk thema zet je centraal?</h3>
+    <p class="hand">Waar je het over hebt, wordt voor kiezers belangrijker. Kies een thema waar jouw standpunt veel kiezers aanspreekt.</p>
+    <select class="groot" id="thema" aria-label="Thema">${M.THEMAS.map((t,i)=>`<option value="${i}" ${kz.thema===i?'selected':''}>${esc(t.naam)}: ${esc(t.standpunten[p.prog[i]+2])}</option>`).join('')}</select>
+    <h3><span class="num">2</span>Kies twee acties</h3>
+    <div class="acties">${M.ACTIES.map(a=>`<label class="actie"><input type="checkbox" data-a="${a.id}" ${kz.acties.includes(a.id)?'checked':''}>${IMG('actie-'+a.id,'','')}<span><b>${esc(a.naam)}</b><span>${esc(a.uitleg)}</span></span></label>`).join('')}</div>
+    ${kz.acties.includes('deuren')?`<label class="small" for="groep">Bij welke kiezersgroep ga je langs de deuren?</label><select class="groot" id="groep">${M.GROEPEN.map((g,i)=>`<option value="${i}" ${kz.groep===i?'selected':''}>${esc(g.naam)}</option>`).join('')}</select>`:''}
+    <div class="fb" id="cfb" aria-live="polite"></div>
+    <div class="actions"><button type="button" class="btn" id="speel">Speel ronde ${r} →</button></div></section>
+  <section class="card"><div class="kop"><h2>Waarom stemt deze groep zo?</h2><details class="info"><summary aria-label="Uitleg"><span aria-hidden="true">?</span></summary><div><p>Kiezers kijken naar de standpunten die zij belangrijk vinden. Ze letten ook op vertrouwen en bekendheid. Binnen een groep verschillen mensen: niet iedereen stemt hetzelfde.</p></div></details></div>
+    <select class="groot" id="waarom" aria-label="Kiezersgroep">${M.GROEPEN.map((g,i)=>`<option value="${i}" ${kz.waarom===i?'selected':''}>${esc(g.naam)} (${g.aandeel}%)</option>`).join('')}</select>
+    <div id="waaromuit"></div></section>`;
+  caption(`Ronde ${r} van ${s.rondes}`,'Zet de weergave op Kaart om te zien waar de kiezersgroepen zitten.');
+  $('#thema').onchange=e=>{kz.thema=+e.target.value;opslaan();};
+  document.querySelectorAll('[data-a]').forEach(c=>c.onchange=()=>{const id=c.dataset.a;
+    if(c.checked&&kz.acties.length>=2){c.checked=false;const fb=$('#cfb');fb.className='fb hint';fb.textContent='Je kunt maar twee acties per ronde doen. Haal eerst een vinkje weg.';return;}
+    kz.acties=c.checked?[...kz.acties,id]:kz.acties.filter(x=>x!==id);render();});
+  $('#groep')&&($('#groep').onchange=e=>{kz.groep=+e.target.value;opslaan();});
+  $('#waarom').onchange=e=>{kz.waarom=+e.target.value;opslaan();waarom();};waarom();
+  $('#speel').onclick=()=>{
+    if(kz.acties.length!==2){const fb=$('#cfb');fb.className='fb hint';fb.textContent='Kies precies twee acties.';return;}
+    if(kz.acties.includes('debat')){G.debatStap={thema:(s.ronde*5+kz.thema+1)%M.THEMAS.length};render();window.scrollTo(0,0);return;}
+    speelNu(null);};
+}
+function speelNu(debat){
+  const s=S(),mij=ik(),kz=G.keuze;
+  const voorG=M.stemmen(s).perGroep.map(g=>g[mij]);
+  const eigen=[];M.framing(s,mij,kz.thema);
+  kz.acties.forEach(a=>eigen.push(M.doeActie(s,mij,a,{groep:kz.groep,debat:a==='debat'?debat:null})));
+  const voor=(s.peilingen.at(-1)||G.startPeiling)[mij];
+  const res=M.speelRonde(s,mij);
+  const naG=M.stemmen(s).perGroep.map(g=>g[mij]);
+  G.ronde={thema:kz.thema,eigen,debat:!!debat,ev:res.gebeurtenis,verslag:res.verslag.filter(v=>v.toon!=='info').slice(0,5),voor,na:res.peiling.zetels[mij],
+    feed:maakFeed(s,mij,voorG,naG,kz.thema,eigen,res.gebeurtenis)};
+  G.keuze={thema:kz.thema,acties:[],groep:kz.groep,waarom:kz.waarom};render();
+}
+function debatScherm(){
+  const s=S(),mij=ik(),p=s.partijen[mij],ti=G.debatStap.thema,t=M.THEMAS[ti];
+  const ander=M.THEMAS[(ti+2)%M.THEMAS.length].naam.toLowerCase();
+  const opties=[
+    {k:'eigen',kop:'Jouw standpunt',t:t.standpunten[p.prog[ti]+2]+'.'},
+    {k:'midden',kop:'Een middenweg',t:`We moeten een middenweg zoeken. ${t.standpunten[2]}, met kleine aanpassingen.`},
+    {k:'ontwijken',kop:'De vraag ontwijken',t:`Dat is een goede vraag, maar laten we het eerst hebben over ${ander}.`}];
+  $('#left').innerHTML=`<section class="card"><h2>Tv-debat</h2>${IMG('debat-studio',ALT['debat-studio'])}
+    <p class="small">De presentator vraagt:</p><p style="font-size:1.15rem;font-weight:700">"${esc(M.DEBATVRAGEN[ti])}"</p>
+    <p class="hand">Kies je antwoord. Een duidelijk antwoord spreekt kiezers aan die het met je eens zijn, maar kan anderen afschrikken. Een middenweg spreekt het midden aan. Ontwijken kost vertrouwen.</p>
+    <div class="antwoorden">${opties.map(o=>`<button type="button" data-d="${o.k}"><b>${esc(o.kop)}</b>${esc(o.t)}</button>`).join('')}</div></section>`;
+  caption('Tv-debat',t.naam);
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d={thema:ti,keuze:b.dataset.d};G.debatStap=null;speelNu(d);});
+  document.querySelector('[data-d]').focus();
+}
+function maakFeed(s,mij,voorG,naG,thema,eigen,ev){
+  const p=s.partijen[mij],P=p.naam,posts=[],r=s.ronde;
+  const tl=M.THEMAS[thema].naam.toLowerCase();
+  const verschil=naG.map((v,i)=>({i,d:v-voorG[i]})).sort((a,b)=>b.d-a.d);
+  const bel=gi=>M.THEMAS.map((t,i)=>({t,b:M.GROEPEN[gi].belang[i]*s.belang[i]})).sort((a,b)=>b.b-a.b)[0].t.naam.toLowerCase();
+  const POS=[`Goed dat ${P} het over ${tl} heeft. Daar maak ik me ook zorgen over.`,`Sterk verhaal van ${P} deze week. Ik twijfel minder.`,`${P} lijkt te snappen wat mensen zoals ik nodig hebben.`];
+  const NEG=gi=>[`${P} praat veel, maar over ${bel(gi)} hoor ik ze bijna niet.`,`Ik dacht aan ${P}, maar ik weet het nu niet meer zo zeker.`,`${P} zegt mooie dingen, maar wat levert het mij op?`];
+  if(verschil[0].d>0.004)posts.push({g:verschil[0].i,t:POS[(r+verschil[0].i)%3]});
+  const laag=verschil.at(-1);if(laag.d<-0.004)posts.push({g:laag.i,t:NEG(laag.i)[(r+laag.i)%3]});
+  const kand=M.GROEPEN.map((g,i)=>i).filter(i=>M.GROEPEN[i].belang[thema]>=1.1&&!posts.some(x=>x.g===i));
+  if(kand.length){const gi=kand[(r*7+thema)%kand.length],g=M.GROEPEN[gi],st=M.THEMAS[thema].standpunten[p.prog[thema]+2];
+    const eens=Math.abs(g.pos[M.THEMAS[thema].dim]+s.schuif[M.THEMAS[thema].dim]-p.prog[thema])<1;
+    posts.push({g:gi,t:eens?`"${st}." Eindelijk zegt iemand het. Goed van ${P}.`:`"${st}"? Daar ben ik het niet mee eens, ${P}.`});}
+  if(eigen.some(v=>v.toon==='bad'&&/social media/.test(v.tekst)))posts.push({g:0,t:`Heb je dat filmpje van ${P} gezien? Niet handig...`});
+  if(ev.schandaal&&ev.partij===mij)posts.push({g:13,t:`Eerst maar eens uitleggen wat er aan de hand is, ${P}.`});
+  return posts.slice(0,4);
+}
+function waarom(){
+  const s=S(),gi=G.keuze.waarom,g=M.GROEPEN[gi],mij=ik(),p=s.partijen[mij];
+  const pg=M.stemmen(s).perGroep[gi];
+  const top=s.partijen.map((q,i)=>({q,i,a:pg[i]})).sort((a,b)=>b.a-a.a);
+  const belangrijk=M.THEMAS.map((t,i)=>({t,i,b:g.belang[i]*s.belang[i]})).sort((a,b)=>b.b-a.b).slice(0,2);
+  const verschil=M.THEMAS.map((t,i)=>({t,i,d:Math.abs(g.pos[t.dim]+s.schuif[t.dim]-p.prog[i])*g.belang[i]*s.belang[i]})).sort((a,b)=>b.d-a.d)[0];
+  const richting=(g.pos[verschil.t.dim]+s.schuif[verschil.t.dim])>p.prog[verschil.i]?M.DIMENSIES[verschil.t.dim].rechts:M.DIMENSIES[verschil.t.dim].links;
+  $('#waaromuit').innerHTML=`<div class="bars">${top.slice(0,4).map(x=>`<div class="bar ${x.i===mij?'jij':''}"><span>${esc(x.q.naam)}</span><span class="b"><span style="width:${(x.a*100/top[0].a).toFixed(0)}%;background:${x.q.kleur}"></span></span><span>${nl(x.a*100)}%</span></div>`).join('')}</div>
+    <p>Deze groep vindt <b>${esc(belangrijk[0].t.naam.toLowerCase())}</b> en <b>${esc(belangrijk[1].t.naam.toLowerCase())}</b> het belangrijkst.
+    ${pg[mij]>=top[0].a*0.8?'Jouw partij doet het hier goed.':`Het grootste verschil met jouw partij zit bij <b>${esc(verschil.t.naam.toLowerCase())}</b>: deze kiezers willen het meer richting <i>${esc(richting)}</i>.`}
+    ${g.binding?` Een deel van deze groep voelt zich sterk verbonden met één partij.`:''} Ze volgen het nieuws vooral via <b>${esc(M.MEDIA[g.media])}</b>.</p>`;
+}
+function rondeVerslag(){
+  const s=S(),R=G.ronde,mij=ik(),p=s.partijen[mij],d=R.na-R.voor,laatste=s.ronde>=s.rondes;
+  $('#left').innerHTML=`<section class="card"><h2>Na ronde ${s.ronde}</h2>
+    ${IMG('nieuws-'+R.ev.id,ALT['nieuws-'+R.ev.id]||'')}<div class="nieuws"><b>Nieuws: ${esc(R.ev.titel)}</b>${esc(R.ev.tekst)}</div>
+    <h3>Jouw acties</h3><ul class="verslag">${R.eigen.map(v=>`<li class="${v.toon}">${esc(v.tekst)}</li>`).join('')}<li>Je zette <b>${esc(M.THEMAS[R.thema].naam.toLowerCase())}</b> centraal.</li></ul>
+    ${R.debat?IMG('debat-publiek',ALT['debat-publiek'],'illu klein'):''}
+    ${R.feed?.length?`<h3>Wat kiezers online zeggen</h3><div class="feed">${R.feed.map(f=>`<div class="post">${IMG('groep-'+M.GROEPEN[f.g].id,'','')}<div><span class="wie">${esc(M.GROEPEN[f.g].naam)}</span><p>${esc(f.t)}</p></div></div>`).join('')}</div><p class="small">Verzonnen berichten. Ze laten zien hoe verschillende kiezersgroepen op je campagne reageren.</p>`:''}
+    ${R.verslag.length?`<h3>Andere partijen</h3><ul class="verslag">${R.verslag.map(v=>`<li class="${v.toon}">${esc(v.tekst)}</li>`).join('')}</ul>`:''}
+    <div class="fb ${d>0?'good':d<0?'bad':'info'}"><b>Nieuwe peiling: ${R.na} zetels</b> (${d>=0?'+':''}${d}). Let op: een peiling heeft een foutmarge van ongeveer 2 zetels. Kleine verschuivingen kunnen toeval zijn.</div>
+    <div class="actions"><button type="button" class="btn" id="verder">${laatste?'Naar de verkiezingen →':'Volgende ronde →'}</button></div></section>`;
+  caption(`Peiling na ronde ${s.ronde}`,`${p.naam}: ${R.na} zetels`);
+  $('#verder').onclick=()=>{G.ronde=null;if(laatste){G.uitslag=M.uitslag(s);G.exit=M.exitpoll(s,G.uitslag.zetels);G.avond='stembureau';G.fase='uitslag';zetView('kamer');}render();window.scrollTo(0,0);};
+  $('#verder').focus();
+}
+
+/* 4. Uitslag */
+let telTimer=null;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fUitslag(){
+  const s=S(),u=G.uitslag,mij=ik(),pl=s.peilingen.at(-1);
+  if(G.avond==='stembureau'){
+    $('#left').innerHTML=`<section class="card"><h2>Verkiezingsdag</h2>${IMG('stembureau',ALT['stembureau'])}
+      <p>Vandaag zijn de verkiezingen voor de Tweede Kamer. Kiezers nemen hun <b>stempas</b> en een <b>identiteitsbewijs</b> mee naar het stembureau. In het stemhokje kleuren ze met een <b>rood potlood</b> één vakje: één kandidaat van één partij. Niemand ziet wat je stemt.</p>
+      <p>Om 21.00 uur sluiten de stembureaus. Daarna wordt er geteld.</p>
+      <div class="actions"><button type="button" class="btn" id="verder">Het is 21.00 uur →</button></div></section>`;
+    caption('Verkiezingsdag','De stembureaus zijn open.');
+    $('#verder').onclick=()=>{G.avond='exitpoll';render();};return;}
+  if(G.avond==='exitpoll'){
+    const volg=s.partijen.map((q,i)=>i).sort((a,b)=>G.exit[b]-G.exit[a]);
+    $('#left').innerHTML=`<section class="card"><h2>De exitpoll</h2>${IMG('exitpoll',ALT['exitpoll'])}
+      <p>Om 21.00 uur verschijnt de <b>exitpoll</b>. Onderzoekers hebben de hele dag bij stembureaus gevraagd wat mensen hebben gestemd. Een exitpoll zit er meestal dicht bij, maar het is een <b>schatting</b>, geen uitslag.</p>
+      <div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Exitpoll</th></tr></thead><tbody>${volg.map(i=>`<tr class="${i===mij?'jij':''}"><td>${logo(s.partijen[i])} ${esc(s.partijen[i].naam)}</td><td>${G.exit[i]}</td></tr>`).join('')}</tbody></table></div>
+      <div class="actions"><button type="button" class="btn" id="verder">Volg het tellen →</button></div></section>`;
+    caption('Exitpoll',`${s.partijen[mij].naam}: ${G.exit[mij]} zetels (schatting)`);
+    $('#verder').onclick=()=>{G.avond='tellen';G.tel=reduceMotion?150:0;render();startTellen();};return;}
+  if(G.avond==='tellen'){
+    const blij=u.zetels[mij]>=G.startPeiling[mij],klaar=(G.tel??150)>=150;
+    $('#left').innerHTML=`<section class="card"><h2>De uitslagavond</h2>${IMG(blij?'uitslagavond':'uitslag-verlies',ALT[blij?'uitslagavond':'uitslag-verlies'])}
+      <p>De stemmen worden geteld. In het halfrond zie je de zetels binnenkomen.</p>
+      <div class="actions">${klaar?'':`<button type="button" class="btn sec" id="pauze">${telTimer?'Pauzeren':'▶ Verder tellen'}</button><button type="button" class="btn sec" id="alles">Toon alles</button>`}<button type="button" class="btn" id="verder" ${klaar?'':'disabled'}>Bekijk de uitslag →</button></div></section>`;
+    caption('De uitslagavond',`${G.tel??150} van 150 zetels binnen`);
+    $('#pauze')&&($('#pauze').onclick=()=>{if(telTimer){clearInterval(telTimer);telTimer=null;render();}else startTellen();});
+    $('#alles')&&($('#alles').onclick=()=>{clearInterval(telTimer);telTimer=null;G.tel=150;render();});
+    $('#verder').onclick=()=>{G.avond=null;render();};return;}
+  const volg=s.partijen.map((p,i)=>i).sort((a,b)=>u.zetels[b]-u.zetels[a]);
+  $('#left').innerHTML=`<section class="card"><h2>De uitslag</h2>
+    <p>Er zijn ${nl(u.totaal)} geldige stemmen. De kiesdeler is ${nl(u.totaal)} ÷ 150 = <b>${nl(u.kiesdeler,2)}</b> stemmen per zetel.</p>
+    <div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Stemmen</th><th>%</th><th>Zetels</th><th>Laatste peiling</th></tr></thead><tbody>
+      ${volg.map(i=>`<tr class="${i===mij?'jij':''}"><td>${logo(s.partijen[i])} ${esc(s.partijen[i].naam)}</td><td>${nl(u.stemmen[i])}</td><td>${nl(u.stemmen[i]/u.totaal*100,1)}</td><td>${u.zetels[i]}${u.rest[i]?` <span class="small">(+${u.rest[i]} rest)</span>`:''}</td><td>${pl[i]}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="fb info">${logo(s.partijen[mij])} ${esc(s.partijen[mij].naam)} haalt <b>${u.zetels[mij]} zetels</b>. Bij de start van de campagne stond je op ${G.startPeiling[mij]}. ${Math.abs(u.zetels[mij]-pl[mij])>=2?'De uitslag wijkt af van de laatste peiling: een peiling is geen uitslag.':''}</div>
+    <p class="small">Hoe stemmen zetels worden, oefen je bij <a href="../zetels-verdelen/index.html">Zetels verdelen</a>.</p>
+    <div class="actions"><button type="button" class="btn" id="verder">Naar de formatie →</button></div></section>`;
+  caption('150 zetels verdeeld',`Grootste partij: ${s.partijen[volg[0]].naam} (${u.zetels[volg[0]]})`);
+  $('#verder').onclick=()=>{G.fase='formatie';G.formatie={stap:'partners',partners:[]};render();};
+}
+
+/* 5. Formatie */
+function fFormatie(){
+  const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],F=G.formatie;
+  const grootste=s.partijen.map((q,i)=>i).sort((a,b)=>u.zetels[b]-u.zetels[a])[0];
+  const som=[mij,...F.partners].reduce((a,i)=>a+u.zetels[i],0);
+  if(F.stap==='partners'){
+    $('#left').innerHTML=`<section class="card"><h2>Zoek partners</h2>${IMG(F.melding?'formatie-mislukt':'formatie-tafel',ALT[F.melding?'formatie-mislukt':'formatie-tafel'])}
+      <p>${grootste===mij?'Jouw partij is de grootste. De verkenner adviseert dat jij de formatie leidt.':`De grootste partij is ${esc(s.partijen[grootste].naam)}. In het echt begint de formatie meestal bij de grootste partij. In dit spel probeer jij het.`}</p>
+      <p>Kies partijen tot je samen minstens <b>${MEERDERHEID} zetels</b> hebt. Een partij die te ver van je af staat, wil niet praten.</p>
+      <div class="coalitie">${s.partijen.map((q,i)=>{if(i===mij||!u.zetels[i])return'';const weg=(F.weg||[]).includes(i),ok=M.wilPraten(p,q)&&!weg;
+        return `<label class="${ok?'':'nee'}"><input type="checkbox" data-c="${i}" ${F.partners.includes(i)?'checked':''} ${ok?'':'disabled'}>${esc(q.naam)} (${u.zetels[i]})${weg?' – stapte op':ok?'':' ✗'}</label>`;}).join('')}</div>
+      <div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th>${M.DIMENSIES.map(d=>`<th>${esc(d.naam.split(' ')[0])}</th>`).join('')}<th>Praten?</th></tr></thead><tbody>
+        ${s.partijen.map((q,i)=>{if(i===mij||!u.zetels[i])return'';const a=M.afstand(p,q);return `<tr><td>${esc(q.naam)}</td>${a.per.map(v=>`<td>${v<0.75?'dichtbij':v<1.75?'redelijk':v<3?'ver':'heel ver'}</td>`).join('')}<td>${(F.weg||[]).includes(i)?'stapte op':M.wilPraten(p,q)?'✓ ja':'✗ nee'}</td></tr>`;}).join('')}
+      </tbody></table></div>
+      <div class="fb ${som>=MEERDERHEID?'good':'info'}" aria-live="polite">${som>=MEERDERHEID?`<b>Samen ${som} zetels.</b> Genoeg voor een meerderheid.`:`Samen ${som} zetels. Je hebt er nog ${MEERDERHEID-som} nodig.`}</div>
+      ${F.melding?`<div class="fb bad">${esc(F.melding)}</div>`:''}
+      ${maxMogelijk()<MEERDERHEID?`<div class="fb hint">Met de partijen die willen praten, haal je geen ${MEERDERHEID} zetels. Dan lukt het niet: een andere partij gaat de formatie leiden. <button type="button" class="link" id="opgeven">Bekijk de terugblik</button></div>`:''}
+      <div class="actions"><button type="button" class="btn" id="onderhandel" ${som>=MEERDERHEID?'':'disabled'}>Ga onderhandelen →</button></div></section>`;
+    caption('Formatie',`Zetels van jouw coalitie: ${som} van ${MEERDERHEID} nodig`);
+    document.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{const i=+c.dataset.c;F.partners=c.checked?[...F.partners,i]:F.partners.filter(x=>x!==i);F.melding='';render();});
+    $('#opgeven')&&($('#opgeven').onclick=()=>{G.akkoord=null;G.fase='terugblik';render();});
+    $('#onderhandel').onclick=()=>{const leden=[mij,...F.partners];F.akkoord=M.compromis(leden.map(i=>s.partijen[i]),leden.map(i=>u.zetels[i]));F.stap='akkoord';render();};
+    return;
+  }
+  // onderhandelen
+  const leden=[mij,...F.partners];
+  $('#left').innerHTML=`<section class="card"><h2>Onderhandelen</h2>
+    <p>Per thema staat al een compromis klaar. Je kunt het verschuiven. Let op de tevredenheid van je partners: onder 50% of bij een geschonden <b>breekpunt</b> stappen ze op.</p>
+    <div class="tevreden">${leden.map(i=>{const q=s.partijen[i],t=M.tevredenheid(q,F.akkoord),st=M.stapTOp(q,F.akkoord);
+      return `<div class="bar ${i===mij?'jij':''}"><span>${esc(q.naam)}</span><span class="b"><span style="width:${t}%;background:${q.kleur}"></span><i style="left:50%"></i></span><span>${t}%${i!==mij&&st.weg?' ⚠':''}</span></div>`;}).join('')}</div>
+    <p class="small">Streepje = 50%. ⚠ = deze partij stapt op als je zo afsluit.</p>
+    ${M.THEMAS.map((t,ti)=>`<div class="thema"><h3>${esc(t.naam)}</h3>
+      <div class="schaal" role="group" aria-label="${esc(t.naam)}">${t.standpunten.map((st,k)=>{const v=k-2;const wie=leden.filter(i=>s.partijen[i].prog[ti]===v);
+        return `<button type="button" data-t="${ti}" data-k="${v}" aria-pressed="${F.akkoord[ti]===v}">${esc(st)}<span class="wie">${wie.map(i=>`<span style="background:${s.partijen[i].kleur}" title="${esc(s.partijen[i].naam)}${M.breekpunten(s.partijen[i]).includes(ti)?' (breekpunt)':''}">${esc(s.partijen[i].id)}${M.breekpunten(s.partijen[i]).includes(ti)?'!':''}</span>`).join('')}</span></button>`;}).join('')}</div></div>`).join('')}
+    <p class="small">Een uitroepteken (bijvoorbeeld SF!) betekent: dit is een breekpunt voor die partij.</p>
+    <div class="fb" id="afb" aria-live="polite"></div>
+    <div class="actions"><button type="button" class="btn" id="sluit">Sluit het akkoord</button><button type="button" class="btn sec" id="terugP">← Andere partners</button></div></section>`;
+  caption('Onderhandelen','Fel gekleurd in de Kamer = jouw coalitie.');
+  document.querySelectorAll('.schaal button').forEach(b=>b.onclick=()=>{F.akkoord[+b.dataset.t]=+b.dataset.k;const y=scrollY;render();scrollTo(0,y);document.querySelector(`.schaal button[data-t="${b.dataset.t}"][data-k="${b.dataset.k}"]`)?.focus();});
+  $('#terugP').onclick=()=>{F.stap='partners';render();};
+  $('#sluit').onclick=()=>{
+    const weg=F.partners.filter(i=>M.stapTOp(s.partijen[i],F.akkoord).weg);
+    if(weg.length){const q=s.partijen[weg[0]],st=M.stapTOp(q,F.akkoord);
+      const ti=st.kapot[0],tegen=ti!==undefined?leden.find(i=>i!==weg[0]&&M.breekpunten(s.partijen[i]).includes(ti)&&s.partijen[i].prog[ti]*q.prog[ti]<0):undefined;
+      F.partners=F.partners.filter(i=>i!==weg[0]);F.weg=[...(F.weg||[]),weg[0]];F.stap='partners';
+      F.melding=`${q.naam} stapt op: ${ti!==undefined?`het breekpunt over ${M.THEMAS[ti].naam.toLowerCase()} is geschonden`:'dit akkoord lijkt te weinig op hun programma'}.${tegen!==undefined?` ${s.partijen[tegen].naam} heeft daar het tegenovergestelde breekpunt: die twee passen niet samen.`:''} Zoek een andere partner.`;
+      render();return;}
+    G.akkoord={partners:F.partners.slice(),tekst:F.akkoord.slice(),zetels:leden.reduce((a,i)=>a+u.zetels[i],0)};G.fase='terugblik';render();};
+}
+function startTellen(){
+  if(telTimer||G.tel>=150)return;
+  telTimer=setInterval(()=>{G.tel=Math.min(150,(G.tel||0)+3);if(VIEW==='kamer')tekenBeeld();$('#caption .hand')&&($('#caption .hand').textContent=`${G.tel} van 150 zetels binnen`);
+    if(G.tel>=150||G.fase!=='uitslag'||G.avond!=='tellen'){clearInterval(telTimer);telTimer=null;render();}},60);
+  render();
+}
+function maxMogelijk(){const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],weg=G.formatie.weg||[];return u.zetels[mij]+s.partijen.reduce((a,q,i)=>a+(i!==mij&&!weg.includes(i)&&M.wilPraten(p,q)?u.zetels[i]:0),0);}
+
+/* 6. Terugblik */
+function fTerugblik(){
+  const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],A=G.akkoord;
+  const tev=A?M.tevredenheid(p,A.tekst):0,d=u.zetels[mij]-G.startPeiling[mij];
+  $('#left').innerHTML=`<section class="card"><h2>Terugblik</h2>${IMG(A?'formatie-akkoord':'formatie-mislukt',ALT[A?'formatie-akkoord':'formatie-mislukt'])}
+    <div class="score3"><div><b>${u.zetels[mij]}</b>zetels (${d>=0?'+':''}${d} t.o.v. de start)</div><div><b>${A?'✓':'✗'}</b>${A?`akkoord met ${A.zetels} zetels`:'geen akkoord'}</div><div><b>${A?tev+'%':'–'}</b>van je programma in het akkoord</div></div>
+    ${A?`<p>Jouw coalitie: ${[mij,...A.partners].map(i=>`${logo(s.partijen[i])} ${esc(s.partijen[i].naam)}`).join(', ')}.</p>`:`<p>Er kwam geen coalitie met jouw partij. ${esc(p.naam)} gaat in de oppositie. Dat is ook een belangrijke rol: de oppositie controleert het kabinet.</p>`}
+    <h3>Wat heb je gezien?</h3>
+    <ul><li><b>Programma:</b> partijen verschillen op meer dan één as. Kiezers ook.</li>
+      <li><b>Campagne en nieuws:</b> waar het over gaat, bepaalt mee wat kiezers belangrijk vinden (agendasetting).</li>
+      <li><b>Peiling:</b> een schatting met een foutmarge, geen uitslag.</li>
+      <li><b>Zetelverdeling:</b> kiesdeler, volle zetels en restzetels. Oefen het bij <a href="../zetels-verdelen/index.html">Zetels verdelen</a>.</li>
+      <li><b>Coalitie:</b> geen partij heeft alleen een meerderheid. Je moet samenwerken en compromissen sluiten.</li></ul>
+    <p class="small">Spelcode: <b>${esc(G.code)}</b>. Vergelijk je uitslag met klasgenoten die dezelfde code gebruikten.</p>
+    <div class="actions"><button type="button" class="btn" id="opnieuw">Speel opnieuw met deze code</button><button type="button" class="btn sec" id="anders">Nieuw spel</button></div></section>`;
+  caption('Terugblik',A?`Coalitie met ${A.zetels} zetels`:'Geen coalitie');
+  $('#opnieuw').onclick=()=>{G={fase:'start',code:G.code};zetView('kaart');render();};
+  $('#anders').onclick=()=>{G={fase:'start',code:nieuweCode()};zetView('kaart');render();};
+}
+
+zetView(G.fase==='uitslag'||G.fase==='formatie'||G.fase==='terugblik'?'kamer':G.fase==='campagne'?'peiling':'kaart');
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

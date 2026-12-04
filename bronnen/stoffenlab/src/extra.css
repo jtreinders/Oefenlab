@@ -106,3 +106,9 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 /* concentratie (Meetlab): foto's in de uitleg en twee bekerglazen naast elkaar */
 .cnfoto{margin:0;display:grid;gap:6px;justify-items:center}.cnfoto img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line)}.cnfoto figcaption{font-size:.9rem}
 .cnduo{margin:0;display:grid;justify-items:center;gap:4px;font-weight:700}.cnduo .svgwrap svg{max-height:220px}
+/* notatie van een isotoop: massagetal boven, atoomnummer onder (Isotopen, #597) */
+.nucw{display:inline-flex;align-items:center;white-space:nowrap}
+.nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1.02;margin-right:.08em}
+.isotab{border-collapse:collapse;margin:6px auto}
+.isotab th,.isotab td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right}
+.isotab th:first-child,.isotab td:first-child{text-align:left}

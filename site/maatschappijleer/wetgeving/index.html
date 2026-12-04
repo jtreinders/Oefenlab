@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe komt een wet tot stand</title>
+<meta name="description" content="Volg een wetsvoorstel van idee tot Staatsblad: ministerraad, Raad van State, Tweede Kamer met amendementen, Eerste Kamer en novelle.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto}
+.stembalk{padding:0 14px 8px}
+.stembalk .rij{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums;margin:4px 0}
+.stembalk .b{position:relative;height:18px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;display:flex;overflow:hidden}
+.stembalk .b span{height:100%}
+.stembalk .b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.am{display:grid;gap:8px;margin:8px 0}
+.am label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.am label:has(input:checked){border-color:var(--vak);background:var(--wash)}
+.am input{width:1.2em;height:1.2em;margin-top:3px;accent-color:var(--vak)}
+.am .small{display:block}
+table.stand{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+table.stand th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:5px;border-bottom:1px solid var(--line)}
+table.stand td{padding:5px;border-bottom:1px solid var(--line)}
+.tablewrap{overflow-x:auto}
+.pd{display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.3px solid #16233b;vertical-align:-1px;margin-right:4px}
+dl.begrippen{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:6px 14px}
+dl.begrippen dt{font-weight:700}
+dl.begrippen dd{margin:0}
+@media (max-width:520px){dl.begrippen{grid-template-columns:1fr}dl.begrippen dd{margin-bottom:6px}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Hoe komt een wet tot stand <small>van idee tot Staatsblad</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De route van een wetsvoorstel">
+      <div class="stage" id="stage"><svg id="route" viewBox="0 0 420 430" role="img" aria-label="Route van een wetsvoorstel"></svg></div>
+      <div class="stembalk" id="stembalk" aria-live="polite"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Wat het lab laat zien.</b> De gewone route van een wetsvoorstel van de regering: ministerie, (internetconsultatie), ministerraad, advies van de Raad van State met nader rapport, indiening bij de Tweede Kamer, behandeling met amendementen en stemming, behandeling in de Eerste Kamer (alleen aannemen of verwerpen, eventueel een novelle), bekrachtiging door Koning en minister en bekendmaking in het Staatsblad. Kamerleden kunnen ook zelf een initiatiefwetsvoorstel indienen.</p>
+    <p><b>Vereenvoudigingen.</b> In Vrij proberen zijn alle Kamerleden aanwezig en stemt een fractie als één blok. Een amendement wordt aangenomen als de partijen die het steunen samen een meerderheid hebben. Partijen A tot en met F en hun zetels zijn verzonnen. Grondwetswijzigingen (twee lezingen, tweederdemeerderheid) en spoedprocedures zitten er niet in.</p>
+    <p><b>Bronnen.</b> Rijksoverheid, <i>Hoe komt een wet tot stand?</i>; Tweede Kamer, <i>Hoe wordt een wet gemaakt?</i>; Eerste Kamer, <i>Bekrachtiging, bekendmaking en inwerkingtreding</i>; Parlement.com, <i>De weg van een wetsvoorstel</i>. Leerdoelen: examenprogramma maatschappijleer (politieke besluitvorming) en SLO-kerndoelen burgerschap.</p>
+  </details>
+</div>
+<script type="module">
+import {maakOefenen,keuzestap,schud,kies} from '../oefenkern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='wetgeving';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ---------- inhoud ---------- */
+const STAPPEN=[
+  {id:'idee',naam:'Idee of probleem',wie:'Minister of Kamerleden',t:'Een wet begint met een probleem of een goed idee. Meestal maakt een <b>minister</b> het wetsvoorstel. Tweede Kamerleden mogen ook zelf een wetsvoorstel maken: een <b>initiatiefwetsvoorstel</b>.'},
+  {id:'ministerie',naam:'Ministerie schrijft',wie:'Ambtenaren',t:'Ambtenaren van het ministerie schrijven de tekst. Vaak mag iedereen via internet reageren: de <b>internetconsultatie</b>.'},
+  {id:'ministerraad',naam:'Ministerraad',wie:'Alle ministers',t:'Alle ministers bespreken het voorstel in de <b>ministerraad</b>. Zijn ze akkoord, dan gaat het voorstel naar de Raad van State.'},
+  {id:'rvs',naam:'Raad van State',wie:'Raad van State',t:'De <b>Raad van State</b> geeft advies: is de wet uitvoerbaar en past hij bij de Grondwet? Het advies is niet bindend. De minister legt in het <b>nader rapport</b> uit wat hij met het advies doet.'},
+  {id:'indienen',naam:'Naar de Tweede Kamer',wie:'Regering',t:'Het voorstel gaat naar de Tweede Kamer, samen met de <b>memorie van toelichting</b> (de uitleg) en het advies van de Raad van State.'},
+  {id:'tk',naam:'Tweede Kamer',wie:'Tweede Kamer (150 leden)',t:'Kamerleden stellen eerst schriftelijk vragen. Daarna volgt een debat. Kamerleden kunnen het voorstel veranderen met een <b>amendement</b>. Dan stemt de Kamer. Is de meerderheid voor, dan gaat het naar de Eerste Kamer.'},
+  {id:'ek',naam:'Eerste Kamer',wie:'Eerste Kamer (75 leden)',t:'De <b>Eerste Kamer</b> kijkt vooral of de wet uitvoerbaar is en goed in elkaar zit. Ze mag de wet <b>niet veranderen</b>: alleen aannemen of verwerpen. Wil de Eerste Kamer een verandering, dan kan de minister een <b>novelle</b> maken: een wijziging die eerst weer langs de Tweede Kamer gaat.'},
+  {id:'teken',naam:'Ondertekenen',wie:'Koning en minister',t:'De <b>Koning</b> en de verantwoordelijke <b>minister</b> ondertekenen de wet. Dat heet <b>bekrachtiging</b>.'},
+  {id:'staatsblad',naam:'Staatsblad',wie:'Bekendmaking',t:'De wet wordt bekendgemaakt in het <b>Staatsblad</b>. Daarna gaat de wet in op een vastgestelde datum.'},
+];
+const BEGRIPPEN=[
+  {b:'amendement',d:'Een voorstel van een Tweede Kamerlid om een wetsvoorstel te veranderen.'},
+  {b:'motie',d:'Een verzoek of uitspraak van de Kamer aan de regering. De regering hoeft die niet uit te voeren.'},
+  {b:'novelle',d:'Een wijziging van een wetsvoorstel die al bij de Eerste Kamer ligt. Die wijziging gaat eerst langs de Tweede Kamer.'},
+  {b:'initiatiefwetsvoorstel',d:'Een wetsvoorstel dat Tweede Kamerleden zelf hebben gemaakt, niet de regering.'},
+  {b:'memorie van toelichting',d:'De uitleg bij een wetsvoorstel: waarom is de wet nodig en wat verandert er?'},
+  {b:'Staatsblad',d:'De officiële krant waarin nieuwe wetten worden bekendgemaakt.'},
+  {b:'nader rapport',d:'De reactie van de minister op het advies van de Raad van State.',havo:true},
+  {b:'bekrachtiging',d:'Het ondertekenen van een aangenomen wet door de Koning en de minister.',havo:true},
+  {b:'internetconsultatie',d:'Iedereen mag via internet reageren op een wetsvoorstel dat nog wordt voorbereid.',havo:true},
+];
+/* Verzonnen Kamer. Coalitie A, B, C heeft een meerderheid in de Tweede Kamer, maar niet in de Eerste Kamer. */
+const PARTIJEN=[
+  {id:'A',kleur:'#1d4ed8',tk:34,ek:15},{id:'B',kleur:'#b91c1c',tk:25,ek:10},{id:'C',kleur:'#7c3aed',tk:20,ek:8},
+  {id:'D',kleur:'#0e7490',tk:28,ek:16},{id:'E',kleur:'#b45309',tk:22,ek:14},{id:'F',kleur:'#4d7c0f',tk:21,ek:12}];
+const COALITIE=['A','B','C'];
+const WETTEN=[
+  {n:'Fietshelm verplicht voor kinderen tot 12 jaar',voor:['A','B','C'],
+   am:[{t:'De helm is alleen verplicht op weg naar school, niet in de vrije tijd.',steun:['A','B','C','E'],wordtVoor:['E']},
+       {t:'Ouders krijgen een gratis helm van de overheid.',steun:['C','D','F'],wordtVoor:['F'],wordtTegen:['A']}]},
+  {n:'Gratis ontbijt op school',voor:['B','C','D','F'],
+   am:[{t:'Alleen op scholen in wijken met veel armoede.',steun:['A','B','C','E'],wordtVoor:['A','E'],wordtTegen:['D']},
+       {t:'Ook gratis lunch.',steun:['B','D','F'],wordtTegen:['C']}]},
+  {n:'Verbod op vuurwerk voor particulieren',voor:['B','D','F'],
+   am:[{t:'Gemeenten mogen plekken aanwijzen waar vuurwerk wel mag.',steun:['B','C','D','F'],wordtVoor:['C']},
+       {t:'Het verbod geldt pas over drie jaar.',steun:['A','E','B'],wordtVoor:['A']}]},
+  {n:'Zwaardere straffen voor geweld tegen hulpverleners',voor:['A','C','E','F'],
+   am:[{t:'De rechter mag in bijzondere gevallen lager straffen.',steun:['A','B','C','D'],wordtVoor:['B'],wordtTegen:['F']},
+       {t:'Ook zwaardere straffen voor schelden tegen hulpverleners.',steun:['E','F'],wordtVoor:[]}]},
+];
+
+/* ---------- niveau en tabbladen ---------- */
+let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
+zetNiv(NIV);
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
+function kiesTab(t){TAB=t;clearTimeout(speel);speel=null;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- het beeld: de route ---------- */
+function route(nu=-1,{klaar=-1,terug=false,gestopt=-1}={}){
+  const x0=24,w=352,h=36,gap=11;let s='';
+  STAPPEN.forEach((st,i)=>{const y=8+i*(h+gap);const isNu=i===nu,isKlaar=i<=klaar,isStop=i===gestopt;
+    const fill=isStop?'#fbe5e4':isNu?'var(--wash,#f7e6f6)':'#fff',stroke=isStop?'#b3261e':isNu?'#86198f':isKlaar?'#86198f':'#c8cfdb';
+    s+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isNu||isStop?3:1.5}"/>
+      <circle cx="${x0+20}" cy="${y+h/2}" r="11" fill="${isKlaar?'#86198f':'#fff'}" stroke="${isKlaar||isNu?'#86198f':'#94a3b8'}" stroke-width="2"/>
+      <text x="${x0+20}" y="${y+h/2+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="${isKlaar?'#fff':'#16233b'}">${isKlaar?'✓':i+1}</text>
+      <text x="${x0+42}" y="${y+h/2+5}" font-size="14" font-weight="700" fill="#16233b">${esc(st.naam)}</text>
+      <text x="${x0+w-10}" y="${y+h/2+4.5}" font-size="11" fill="#475569" text-anchor="end">${esc(st.wie)}</text>`;
+    if(i<STAPPEN.length-1)s+=`<path d="M${x0+20} ${y+h} v${gap}" stroke="#94a3b8" stroke-width="2" marker-end="url(#pijl)"/>`;});
+  if(terug){const y1=8+6*(h+gap)+h/2,y2=8+5*(h+gap)+h/2;s+=`<path d="M${x0+w} ${y1} q22 0 22 -${(y1-y2)/2} t-22 -${(y1-y2)/2}" fill="none" stroke="#86198f" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#pijl2)"/><text x="${x0+w+2}" y="${(y1+y2)/2+4}" font-size="10" fill="#86198f" transform="rotate(90 ${x0+w+12} ${(y1+y2)/2})">novelle</text>`;}
+  $('#route').innerHTML=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 0 L5 10 z" fill="#94a3b8"/></marker><marker id="pijl2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#86198f"/></marker></defs>`+s;
+  $('#route').setAttribute('aria-label','Route van een wetsvoorstel in 9 stappen'+(nu>=0?`. Nu bij stap ${nu+1}: ${STAPPEN[nu].naam}`:''));
+}
+function stembalk(kamer,voor){ // kamer: 'tk'|'ek'
+  if(!kamer){$('#stembalk').innerHTML='';return;}
+  const tot=kamer==='tk'?150:75,nodig=Math.floor(tot/2)+1;
+  const v=PARTIJEN.filter(p=>voor.includes(p.id)),t=PARTIJEN.filter(p=>!voor.includes(p.id));
+  const sv=v.reduce((a,p)=>a+p[kamer],0);
+  const seg=ps=>ps.map(p=>`<span style="width:${(p[kamer]/tot*100).toFixed(2)}%;background:${p.kleur}" title="${p.id}: ${p[kamer]}"></span>`).join('');
+  $('#stembalk').innerHTML=`<div class="rij"><b>${kamer==='tk'?'Tweede Kamer':'Eerste Kamer'}</b><span class="b">${seg(v)}<span style="flex:1;background:repeating-linear-gradient(45deg,#fff 0 5px,#e7e9ef 5px 10px)"></span><i style="left:${(nodig/tot*100).toFixed(1)}%"></i></span><span>${sv} van ${tot}</span></div>
+    <p class="small">Voor: ${v.map(p=>p.id).join(', ')||'niemand'} · tegen: ${t.map(p=>p.id).join(', ')||'niemand'} · nodig: ${nodig}. Het streepje is de meerderheid.</p>`;
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- Vrij proberen: een wetsvoorstel volgen ---------- */
+let V=lees('vrij',null);if(!V||typeof V.w!=='number')V={w:0,stap:0,am:[],novelle:false,ekVoor:null};
+const bewaarV=()=>bewaar('vrij',V);
+const tel=(ids,k)=>PARTIJEN.filter(p=>ids.includes(p.id)).reduce((a,p)=>a+p[k],0);
+function aangenomenAm(w){return V.am.filter(i=>tel(w.am[i].steun,'tk')>=76);}
+function voorNu(w,ams){let v=new Set(w.voor);ams.forEach(i=>{(w.am[i].wordtVoor||[]).forEach(x=>v.add(x));(w.am[i].wordtTegen||[]).forEach(x=>v.delete(x));});return [...v];}
+function renderVrij(){
+  const w=WETTEN[V.w],st=STAPPEN[V.stap];
+  const amA=aangenomenAm(w),voor=voorNu(w,amA),tkV=tel(voor,'tk'),ekV=tel(voor,'ek');
+  let extra='',knoppen=`<button type="button" class="btn" id="vol">Volgende stap →</button>`;
+  if(st.id==='tk'){
+    extra=`<h3>Amendementen</h3><p class="hand">Kies amendementen die je wilt indienen. Een amendement gaat alleen door als een meerderheid van de Tweede Kamer het steunt.</p>
+      <div class="am">${w.am.map((a,i)=>{const s=tel(a.steun,'tk');return `<label><input type="checkbox" data-am="${i}" ${V.am.includes(i)?'checked':''}><span>${esc(a.t)}<span class="small">Steun: ${a.steun.join(', ')} = ${s} zetels → ${s>=76?'✓ aangenomen':'✗ verworpen'}</span></span></label>`;}).join('')}</div>
+      <div class="fb ${tkV>=76?'good':'bad'}"><b>Stemming Tweede Kamer:</b> ${tkV} voor, ${150-tkV} tegen. ${tkV>=76?'Aangenomen: door naar de Eerste Kamer.':'Verworpen. Probeer een amendement waardoor meer partijen voor stemmen.'}</div>`;
+    if(tkV<76)knoppen=`<button type="button" class="btn" id="vol" disabled>Volgende stap →</button>`;
+  }
+  if(st.id==='ek'){
+    const ok=ekV>=38;
+    extra=`<div class="fb ${ok?'good':'bad'}"><b>Stemming Eerste Kamer:</b> ${ekV} voor, ${75-ekV} tegen. ${ok?'Aangenomen.':`Verworpen. De coalitie (${COALITIE.join(', ')}) heeft in de Eerste Kamer maar ${tel(COALITIE,'ek')} van de 75 zetels.`}</div>
+      ${ok?'':`<p>De Eerste Kamer mag de wet niet veranderen. De minister kan wel een <b>novelle</b> maken: een wijziging die eerst opnieuw langs de Tweede Kamer gaat. Kies daarvoor een ander amendement bij de Tweede Kamer.</p>`}`;
+    knoppen=ok?knoppen:`<button type="button" class="btn" id="novelle">Novelle: terug naar de Tweede Kamer</button>`;
+  }
+  if(V.stap===STAPPEN.length-1)knoppen=`<div class="fb good"><b>Klaar!</b> De wet "${esc(w.n)}" ${amA.length?`(met ${amA.length===1?'het amendement':'de amendementen'}) `:''}staat in het Staatsblad.</div>`;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een wetsvoorstel en loop de route stap voor stap. In de Tweede Kamer kun je amendementen indienen. Let op: de coalitie heeft wel een meerderheid in de Tweede Kamer, maar niet in de Eerste Kamer.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Volg een wetsvoorstel langs alle stappen.</p>
+    <div class="pick"><div class="picklabel">Kies een wetsvoorstel <span>(${WETTEN.length} voorstellen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorig voorstel">←</button>
+      <select id="vkies" aria-label="Wetsvoorstel">${WETTEN.map((x,i)=>`<option value="${i}" ${i===V.w?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+      <button type="button" class="btn sec" id="vvolg" aria-label="Volgend voorstel">→</button></div></div>
+  </section>
+  <section class="card"><h2><span class="num">${V.stap+1}</span> ${esc(st.naam)}</h2><p>${st.t}</p>${V.novelle&&st.id==='tk'?'<div class="fb info">Dit is de behandeling van de <b>novelle</b>: de minister heeft de wet aangepast.</div>':''}${extra}
+    <div class="actions">${V.stap>0?'<button type="button" class="btn sec" id="vor">← Vorige stap</button>':''}${knoppen}<button type="button" class="btn sec" id="opn">Opnieuw</button></div></section>
+  <section class="card"><h2>De Kamers</h2><div class="tablewrap"><table class="stand"><thead><tr><th>Partij</th><th>Tweede Kamer</th><th>Eerste Kamer</th><th>Nu</th></tr></thead><tbody>
+    ${PARTIJEN.map(p=>`<tr><td><i class="pd" style="background:${p.kleur}"></i>Partij ${p.id}${COALITIE.includes(p.id)?' (coalitie)':''}</td><td>${p.tk}</td><td>${p.ek}</td><td>${voor.includes(p.id)?'voor':'tegen'}</td></tr>`).join('')}
+    </tbody></table></div></section>`;
+  route(V.stap,{klaar:V.stap-1,terug:V.novelle&&V.stap<=6});
+  stembalk(st.id==='tk'?'tk':st.id==='ek'?'ek':V.stap>6?'ek':null,voor);
+  caption(`Stap ${V.stap+1}: ${st.naam}`,w.n);
+  const kiesW=i=>{V={w:i,stap:0,am:[],novelle:false};bewaarV();renderVrij();};
+  $('#vkies').onchange=e=>kiesW(+e.target.value);
+  $('#vvor').onclick=()=>kiesW((V.w-1+WETTEN.length)%WETTEN.length);$('#vvolg').onclick=()=>kiesW((V.w+1)%WETTEN.length);
+  $('#opn').onclick=()=>kiesW(V.w);
+  $('#vor')&&($('#vor').onclick=()=>{V.stap--;bewaarV();renderVrij();});
+  $('#vol')&&($('#vol').onclick=()=>{V.stap++;bewaarV();renderVrij();$('#vol')?.focus();});
+  $('#novelle')&&($('#novelle').onclick=()=>{V.stap=5;V.novelle=true;bewaarV();renderVrij();});
+  document.querySelectorAll('[data-am]').forEach(c=>c.onchange=()=>{const i=+c.dataset.am;V.am=c.checked?[...V.am,i]:V.am.filter(x=>x!==i);bewaarV();renderVrij();document.querySelector(`[data-am="${i}"]`)?.focus();});
+}
+
+/* ---------- Oefenen ---------- */
+const ORGANEN=['Ministerraad','Raad van State','Tweede Kamer','Eerste Kamer','Koning en minister','Het ministerie (ambtenaren)'];
+const TAKEN=[
+  {t:'geeft advies over elk wetsvoorstel van de regering',o:'Raad van State'},
+  {t:'kijkt of een wetsvoorstel past bij de Grondwet en uitvoerbaar is, en geeft daarover advies',o:'Raad van State'},
+  {t:'mag een wetsvoorstel veranderen met een amendement',o:'Tweede Kamer'},
+  {t:'stemt als eerste Kamer over het wetsvoorstel',o:'Tweede Kamer'},
+  {t:'mag een wetsvoorstel alleen aannemen of verwerpen',o:'Eerste Kamer'},
+  {t:'wordt gekozen door de leden van Provinciale Staten',o:'Eerste Kamer'},
+  {t:'bespreekt het wetsvoorstel met alle ministers en stemt ermee in',o:'Ministerraad'},
+  {t:'ondertekent de wet nadat beide Kamers hebben ingestemd',o:'Koning en minister'},
+  {t:'schrijft de tekst van een wetsvoorstel van de regering',o:'Het ministerie (ambtenaren)'},
+];
+const SITUATIES=[
+  {s:'Een Tweede Kamerlid wil één artikel uit een wetsvoorstel schrappen.',a:'Een amendement indienen',f:['Een motie indienen','Een novelle maken','Naar de Raad van State gaan']},
+  {s:'De Tweede Kamer wil dat de regering iets laat onderzoeken. Er is geen wetsvoorstel.',a:'Een motie indienen',f:['Een amendement indienen','Een novelle maken','Het Staatsblad aanpassen']},
+  {s:'De Eerste Kamer heeft bezwaar tegen één artikel. Zonder wijziging stemt ze tegen.',a:'De minister maakt een novelle',f:['De Eerste Kamer dient een amendement in','De Koning verandert de wet','De Raad van State verandert de wet']},
+  {s:'Een paar Tweede Kamerleden willen zelf een nieuwe wet maken.',a:'Een initiatiefwetsvoorstel indienen',f:['Een novelle maken','De Eerste Kamer vragen','Een motie in de Eerste Kamer indienen']},
+  {s:'De Raad van State vindt dat een wetsvoorstel in strijd is met de Grondwet.',a:'De minister reageert in het nader rapport en past het voorstel eventueel aan',f:['Het voorstel is automatisch van tafel','De Raad van State verandert de tekst zelf','De Eerste Kamer beslist meteen'],havo:true},
+  {s:'Beide Kamers hebben de wet aangenomen.',a:'Koning en minister ondertekenen, daarna komt de wet in het Staatsblad',f:['De Raad van State moet nog stemmen','De ministerraad stemt opnieuw','De wet gaat meteen in zonder bekendmaking']},
+];
+function vraag(type,niv){
+  if(type==='volgorde'){const i=rnd(0,STAPPEN.length-2),goed=STAPPEN[i+1];
+    const fout=schud(STAPPEN.filter((_,k)=>k!==i&&k!==i+1)).slice(0,3);
+    return {tag:'volgorde',ask:`Stap: ${STAPPEN[i].naam}.`,big:'Wat is de volgende stap?',samenvatting:`na ${STAPPEN[i].naam}: ${goed.naam}`,
+      beeld(){route(i,{klaar:i-1});caption(`Stap ${i+1}: ${STAPPEN[i].naam}`,'Wat komt hierna?');},
+      na(){route(i+1,{klaar:i});caption(`Stap ${i+2}: ${goed.naam}`,goed.wie);},
+      stappen:[keuzestap('Kies de volgende stap','Denk aan de route: ministerie → ministerraad → Raad van State → Tweede Kamer → Eerste Kamer → Koning → Staatsblad.',
+        [{t:goed.naam,ok:true},...fout.map(f=>({t:f.naam,fout:STAPPEN.indexOf(f)<i?'Die stap is al geweest.':'Die stap komt later.'}))],{goedTekst:goed.t.replace(/<[^>]+>/g,'')})]};}
+  if(type==='wie'){const x=kies(TAKEN);const fout=schud(ORGANEN.filter(o=>o!==x.o)).slice(0,3);
+    return {tag:'wie doet wat',ask:'Wie doet dit?',big:x.t[0].toUpperCase()+x.t.slice(1)+'.',samenvatting:`${x.o}: ${x.t}`,
+      beeld(){route(-1);caption('Wie doet wat?','Kijk naar de route.');},na(){const i={'Het ministerie (ambtenaren)':1,'Ministerraad':2,'Raad van State':3,'Tweede Kamer':5,'Eerste Kamer':6,'Koning en minister':7}[x.o];route(i);caption(x.o,STAPPEN[i].naam);},
+      stappen:[keuzestap('Kies wie dit doet','Kijk naar de route rechts. Wie zit bij welke stap?',[{t:x.o,ok:true},...fout.map(f=>({t:f}))])]};}
+  if(type==='begrip'){const L=BEGRIPPEN.filter(b=>!b.havo||niv==='havo'),x=kies(L),fout=schud(L.filter(b=>b!==x)).slice(0,3);
+    return {tag:'begrippen',ask:'Welk begrip hoort hierbij?',big:x.d,samenvatting:x.b,beeld(){route(-1);caption('Begrippen','');},
+      stappen:[keuzestap('Kies het begrip','Lees de omschrijving goed. Wie doet het en bij welke stap?',[{t:x.b,ok:true},...fout.map(f=>({t:f.b,fout:`${f.b[0].toUpperCase()+f.b.slice(1)}: ${f.d}`}))])]};}
+  if(type==='stemming'){const ek=Math.random()<.5,tot=ek?75:150,nodig=Math.floor(tot/2)+1,helft=String(tot/2).replace('.',',');
+    let voor;do{voor=rnd(Math.round(tot*.38),Math.round(tot*.62));}while(voor===tot/2);
+    const ja=voor>=nodig,naamK=ek?'Eerste Kamer':'Tweede Kamer';
+    return {tag:'stemmen',ask:`In de ${naamK} stemmen ${voor} leden voor en ${tot-voor} leden tegen. Alle leden zijn aanwezig.`,big:'Is het wetsvoorstel aangenomen?',samenvatting:`${naamK} ${voor}–${tot-voor}: ${ja?'aangenomen':'verworpen'}`,
+      beeld(){route(ek?6:5);caption(naamK,`${tot} leden`);},
+      stappen:[{titel:'Hoeveel stemmen zijn er minstens nodig?',alleenMetHulp:true,soort:'getal',label:'Minstens nodig',hint:`Een meerderheid is meer dan de helft. De ${naamK} heeft ${tot} leden; de helft is ${helft}.`,
+          check:v=>v===nodig?{ok:true,uitleg:`De helft van ${tot} is ${helft}. Je hebt er minstens ${nodig} nodig.`}:v===Math.floor(tot/2)?{ok:false,uitleg:'Precies de helft is geen meerderheid. Je hebt er één meer nodig.'}:{ok:false,uitleg:`Neem de helft van ${tot}. Je hebt het eerste hele getal dat daarboven ligt nodig.`}},
+        keuzestap('Aangenomen of verworpen?','Vergelijk het aantal stemmen voor met het aantal dat nodig is.',[{t:'Aangenomen',ok:ja,fout:`${voor} is minder dan ${nodig}.`},{t:'Verworpen',ok:!ja,fout:`${voor} is genoeg: minstens ${nodig}.`}],{goedTekst:ja?`${voor} voor: een meerderheid.`:`${voor} voor: geen meerderheid.`})]};}
+  // situatie
+  const L=SITUATIES.filter(x=>!x.havo||niv==='havo'),x=kies(L);
+  return {tag:'wat kan je doen?',ask:x.s,big:'Wat gebeurt er, of wat kan er?',samenvatting:x.a,beeld(){route(-1);caption('Wat kan je doen?','');},
+    stappen:[keuzestap('Kies het beste antwoord','Denk aan wie wat mag: alleen de Tweede Kamer kan amenderen, de Eerste Kamer kan alleen ja of nee zeggen.',[{t:x.a,ok:true},...x.f.map(f=>({t:f}))])]};
+}
+const LEVELS=[
+  {id:1,title:'De route',ex:'ministerraad → Raad van State → …',desc:'Welke stap komt hierna?',type:'volgorde'},
+  {id:2,title:'Wie doet wat?',ex:'Raad van State: advies',desc:'Koppel een taak aan de juiste instelling.',type:'wie'},
+  {id:3,title:'Begrippen',ex:'amendement, motie, novelle',desc:'Welk begrip hoort bij de uitleg?',type:'begrip'},
+  {id:4,title:'Stemmen',ex:'meer dan de helft',desc:'Is een wetsvoorstel aangenomen?',type:'stemming'},
+  {id:5,title:'Wat kan je doen?',ex:'amendement of motie?',desc:'Kies wat er in een situatie gebeurt.',type:'situatie'},
+  {id:6,title:'Alles door elkaar',ex:'gemengd',desc:'Vragen uit alle onderdelen.',type:'mix'},
+];
+const OEF=maakOefenen({app:APP,levels:LEVELS,maakVraag:vraag,links:$('#left'),scoreEl:$('#score'),niveau:()=>NIV,
+  beeldStart(){route(-1);stembalk(null);caption('Oefenen','Kies een onderdeel.');},onVraagWissel(){stembalk(null);}});
+
+/* ---------- Uitleg ---------- */
+let W=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderUitleg(){
+  const st=STAPPEN[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${STAPPEN.length}<span class="wdots">${STAPPEN.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${W+1}. ${esc(st.naam)}</h3><p>${st.t}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===STAPPEN.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+  <section class="card"><h2>Tweede en Eerste Kamer</h2><div class="decide"><div class="a"><b>Tweede Kamer</b><br>150 leden, gekozen door de kiezers.<br>Mag een wetsvoorstel veranderen (amendement).<br>Mag zelf wetten voorstellen (initiatief).</div><div class="b"><b>Eerste Kamer</b><br>75 leden, gekozen door de leden van Provinciale Staten en de kiescolleges.<br>Mag niets veranderen: alleen aannemen of verwerpen.</div></div></section>
+  <section class="card"><h2>Begrippen</h2><dl class="begrippen">${BEGRIPPEN.filter(b=>!b.havo||NIV==='havo').map(b=>`<dt>${esc(b.b)}</dt><dd>${esc(b.d)}</dd>`).join('')}</dl></section>`;
+  route(W,{klaar:W-1,terug:W===6});stembalk(null);caption(`Stap ${W+1}: ${st.naam}`,st.wie);
+  const ga=i=>{W=Math.max(0,Math.min(STAPPEN.length-1,i));renderUitleg();};
+  const stop=()=>{clearTimeout(speel);speel=null;};
+  $('#wvor').onclick=()=>{stop();ga(W-1);};$('#wvol').onclick=()=>{stop();ga(W+1);};
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}W=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(W<STAPPEN.length-1)speel=setTimeout(()=>{W++;renderUitleg();door();},reduce?1500:4000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&W<STAPPEN.length-1){clearTimeout(speel);speel=null;W++;renderUitleg();}if(e.key==='ArrowLeft'&&W>0){clearTimeout(speel);speel=null;W--;renderUitleg();}});
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{clearTimeout(speel);speel=null;}));
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

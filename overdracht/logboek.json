@@ -2954,5 +2954,166 @@
       "wiskunde/rekenlab/browser/opgaven5b/runtime.js",
       "wiskunde/rekenlab/browser/opgaven5b/cirkeldiagram.js"
     ]
+  },
+  {
+    "id": "bindingen-lewis",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: lewisstructuren tekenen",
+    "omschrijving": "Teken zelf lewisstructuren: klik op een binding of een atoom en zie meteen of elk atoom een oktet heeft. Bepaal formele ladingen, kies de stabielste structuur en bekijk mesomerie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/lewis.js",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
+    "id": "deeltjeslab-isotopen",
+    "publicatiedatum": null,
+    "titel": "Atomen en ionen: isotopen en gemiddelde atoommassa",
+    "omschrijving": "Nieuw in Atomen en ionen: oefen met isotopen en de notatie met massagetal en atoomnummer. Op havo/vwo reken je ook de gemiddelde atoommassa uit en lees je een massaspectrum af.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/deeltjeslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1024
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/deeltjeslab.html",
+      "toetslab/banken/isotopen.vragen.js"
+    ]
+  },
+  {
+    "id": "voortplantingslab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Voortplanting",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1026
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/voortplantingslab.html",
+      "onderdelen.js",
+      "img/voortplantingslab.jpg"
+    ]
+  },
+  {
+    "id": "maatschappijleer-zetels-verdelen",
+    "publicatiedatum": null,
+    "titel": "Nieuw vak Maatschappijleer: zetels verdelen",
+    "omschrijving": "Reken uit hoe stemmen zetels worden in de Tweede Kamer: kiesdeler, volle zetels, restzetels en voorkeurstemmen. Verdeel zelf de restzetels en maak een coalitie met een meerderheid.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/zetels-verdelen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1027
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/zetels-verdelen/index.html",
+      "maatschappijleer/zetels-verdelen/zetels.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-verkiezingen",
+    "publicatiedatum": null,
+    "titel": "Speel een verkiezing",
+    "omschrijving": "Leid een verzonnen partij: kies je programma, voer vier weken campagne en kijk hoe de peilingen bewegen. Vorm daarna een coalitie met een meerderheid.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1032
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-wetgeving",
+    "publicatiedatum": null,
+    "titel": "Hoe komt een wet tot stand?",
+    "omschrijving": "Volg een wetsvoorstel van idee tot Staatsblad. Dien amendementen in en ontdek waarom de Eerste Kamer een wet wel kan tegenhouden, maar niet kan veranderen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/wetgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1035
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/wetgeving/index.html",
+      "maatschappijleer/oefenkern.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-bestuurslagen",
+    "publicatiedatum": null,
+    "titel": "Wie beslist waarover?",
+    "omschrijving": "Ontdek wat de gemeente, het waterschap, de provincie, het Rijk en de Europese Unie doen. Wie kies je zelf en wie wordt benoemd?",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/bestuurslagen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1036
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/bestuurslagen/index.html"
+    ]
+  },
+  {
+    "id": "maatschappijleer-verkiezingen-beelden",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen met posters, debat en uitslagavond",
+    "omschrijving": "Het verkiezingsspel heeft nu illustraties, lijsttrekkers en posters. Maak je eigen verkiezingsposter, beantwoord vragen in het tv-debat, volg de exitpoll en de uitslagavond en lees wat kiezers online zeggen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
   }
 ]

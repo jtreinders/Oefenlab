@@ -1,6 +1,6 @@
 /* Voortplanting – tekeningen (eigen werk, inline SVG) en een kleine afspeler voor animaties.
    Elke tekening: VP.fig.naam(opties) → {svg:'<svg…>', start:function(root){… return stopFunctie}}.
-   Alles is schematisch, zoals in een schoolboek: doorsneden met namen, geen realistische afbeeldingen.
+   Schematisch zoals in een schoolboek, maar met vormen die op de echte organen lijken. De vulva komt van Cancer Research UK (CC BY-SA 4.0).
    De afspeler is dezelfde als in het Ademhalingslab en het Bloedsomlooplab. */
 (function () {
 'use strict';
@@ -94,38 +94,74 @@ var F = {};
    ====================================================================== */
 var VX = 380; /* midden */
 function vx(d) { return VX + d; }
-/* eileider links, van baarmoeder naar trechter */
-var EILEIDER_L = 'M' + vx(-40) + ' 150 C' + vx(-66) + ' 140 ' + vx(-86) + ' 118 ' + vx(-112) + ' 110 C' + vx(-142) + ' 101 ' + vx(-178) + ' 104 ' + vx(-194) + ' 128 C' + vx(-202) + ' 140 ' + vx(-204) + ' 152 ' + vx(-200) + ' 162';
+/* eileider links, van de baarmoederhoorn naar de trechter bij de eierstok.
+   Het begin ligt achter de baarmoederwand (die wordt erover getekend). */
+var EILEIDER_L = 'M' + vx(-44) + ' 150 C' + vx(-58) + ' 142 ' + vx(-70) + ' 126 ' + vx(-92) + ' 112 C' + vx(-120) + ' 96 ' + vx(-168) + ' 94 ' + vx(-194) + ' 112 C' + vx(-210) + ' 124 ' + vx(-212) + ' 146 ' + vx(-201) + ' 163';
+/* het brede, buitenste deel van de eileider (ampulla) */
+var AMPULLA_L = 'M' + vx(-120) + ' 99 C' + vx(-150) + ' 92 ' + vx(-178) + ' 98 ' + vx(-194) + ' 112 C' + vx(-210) + ' 124 ' + vx(-212) + ' 146 ' + vx(-201) + ' 163';
 /* dezelfde weg andersom: van trechter naar de baarmoederholte (voor de eicel) */
-var EIWEG_L = 'M' + vx(-200) + ' 162 C' + vx(-204) + ' 152 ' + vx(-202) + ' 140 ' + vx(-194) + ' 128 C' + vx(-178) + ' 104 ' + vx(-142) + ' 101 ' + vx(-112) + ' 110 C' + vx(-86) + ' 118 ' + vx(-66) + ' 140 ' + vx(-40) + ' 150 L' + vx(-20) + ' 168';
-var SLIJM = 'M' + vx(-42) + ' 150 C' + vx(-15) + ' 142 ' + vx(15) + ' 142 ' + vx(42) + ' 150 C' + vx(34) + ' 196 ' + vx(16) + ' 232 ' + vx(4) + ' 262 L' + vx(-4) + ' 262 C' + vx(-16) + ' 232 ' + vx(-34) + ' 196 ' + vx(-42) + ' 150 Z';
+var EIWEG_L = 'M' + vx(-201) + ' 163 C' + vx(-212) + ' 146 ' + vx(-210) + ' 124 ' + vx(-194) + ' 112 C' + vx(-168) + ' 94 ' + vx(-120) + ' 96 ' + vx(-92) + ' 112 C' + vx(-70) + ' 126 ' + vx(-58) + ' 142 ' + vx(-44) + ' 150 L' + vx(-20) + ' 168';
+/* baarmoederholte met slijmvlies: omgekeerde driehoek met holle zijkanten */
+var SLIJM = 'M' + vx(-52) + ' 146 C' + vx(-24) + ' 141 ' + vx(24) + ' 141 ' + vx(52) + ' 146 C' + vx(38) + ' 172 ' + vx(18) + ' 214 ' + vx(5) + ' 254 L' + vx(-5) + ' 254 C' + vx(-18) + ' 214 ' + vx(-38) + ' 172 ' + vx(-52) + ' 146 Z';
+/* buitenkant baarmoeder: peervorm met bolle bodem (fundus), smalle hals en een
+   baarmoedermond die in de vagina uitsteekt */
+function bmHelft(z) {
+  return 'C' + vx(z * 34) + ' 109 ' + vx(z * 60) + ' 114 ' + vx(z * 68) + ' 132 C' + vx(z * 82) + ' 156 ' + vx(z * 80) + ' 190 ' + vx(z * 66) + ' 214 C' + vx(z * 54) + ' 236 ' + vx(z * 38) + ' 250 ' + vx(z * 32) + ' 262 L' + vx(z * 29) + ' 290 C' + vx(z * 29) + ' 304 ' + vx(z * 22) + ' 312 ' + vx(z * 10) + ' 313';
+}
+var BAARMOEDER = 'M' + VX + ' 111 ' + bmHelft(1) + ' L' + vx(-10) + ' 313 C' + vx(-22) + ' 312 ' + vx(-29) + ' 304 ' + vx(-29) + ' 290 L' + vx(-32) + ' 262 C' + vx(-38) + ' 250 ' + vx(-54) + ' 236 ' + vx(-66) + ' 214 C' + vx(-80) + ' 190 ' + vx(-82) + ' 156 ' + vx(-68) + ' 132 C' + vx(-60) + ' 114 ' + vx(-34) + ' 109 ' + VX + ' 111 Z';
+var BM_LICHAAM = 'M' + VX + ' 111 C' + vx(34) + ' 109 ' + vx(60) + ' 114 ' + vx(68) + ' 132 C' + vx(82) + ' 156 ' + vx(80) + ' 190 ' + vx(66) + ' 214 C' + vx(54) + ' 236 ' + vx(38) + ' 250 ' + vx(32) + ' 262 L' + vx(-32) + ' 262 C' + vx(-38) + ' 250 ' + vx(-54) + ' 236 ' + vx(-66) + ' 214 C' + vx(-80) + ' 190 ' + vx(-82) + ' 156 ' + vx(-68) + ' 132 C' + vx(-60) + ' 114 ' + vx(-34) + ' 109 ' + VX + ' 111 Z';
+var VAGINA = 'M' + vx(-29) + ' 274 C' + vx(-40) + ' 278 ' + vx(-49) + ' 290 ' + vx(-48) + ' 306 C' + vx(-46) + ' 350 ' + vx(-38) + ' 400 ' + vx(-31) + ' 444 L' + vx(31) + ' 444 C' + vx(38) + ' 400 ' + vx(46) + ' 350 ' + vx(48) + ' 306 C' + vx(49) + ' 290 ' + vx(40) + ' 278 ' + vx(29) + ' 274 Z';
+var VAGHOLTE = 'M' + vx(-28) + ' 296 C' + vx(-36) + ' 293 ' + vx(-40) + ' 302 ' + vx(-38) + ' 314 C' + vx(-32) + ' 352 ' + vx(-15) + ' 400 ' + vx(-11) + ' 444 L' + vx(11) + ' 444 C' + vx(15) + ' 400 ' + vx(32) + ' 352 ' + vx(38) + ' 314 C' + vx(40) + ' 302 ' + vx(36) + ' 293 ' + vx(28) + ' 296 Z';
 function vrouwHelft() {
-  var tr = vx(-200), ty = 162;
+  var tr = vx(-201), ty = 163;
+  /* franjes: vingers die over de eierstok heen grijpen */
+  var franje = [[-16, 9], [-12, 18], [-4, 24], [5, 25], [13, 21], [19, 14]].map(function (p) {
+    var d = 'M' + tr + ' ' + ty + ' q' + f1(p[0] * 0.4) + ' ' + f1(p[1] * 0.6) + ' ' + p[0] + ' ' + p[1];
+    return '<path d="' + d + '" stroke="' + K.spierRand + '" stroke-width="7" stroke-linecap="round" fill="none"/><path d="' + d + '" stroke="' + K.spier + '" stroke-width="4.4" stroke-linecap="round" fill="none"/>';
+  }).join('');
+  /* één lange franje ligt vast op de eierstok */
+  var lang = 'M' + tr + ' ' + ty + ' C' + vx(-192) + ' 178 ' + vx(-182) + ' 184 ' + vx(-170) + ' 184';
   return '' +
-    /* eierstokband */
-    '<path d="M' + vx(-118) + ' 190 L' + vx(-60) + ' 176" stroke="#dcaab0" stroke-width="5" stroke-linecap="round"/>' +
-    /* eileider: buis met holte */
-    '<g class="vp-p-eileider"><path d="' + EILEIDER_L + '" stroke="' + K.spierRand + '" stroke-width="13" fill="none" stroke-linecap="round"/>' +
-    '<path d="' + EILEIDER_L + '" stroke="' + K.spier + '" stroke-width="10" fill="none" stroke-linecap="round"/>' +
-    '<path d="' + EILEIDER_L + '" stroke="' + K.holte + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
-    /* trechter met franjes */
-    [[-14, 10], [-8, 16], [1, 18], [10, 14], [15, 7]].map(function (p) { return '<path d="M' + tr + ' ' + ty + ' L' + (tr + p[0]) + ' ' + (ty + p[1]) + '" stroke="' + K.spierRand + '" stroke-width="6.5" stroke-linecap="round"/><path d="M' + tr + ' ' + ty + ' L' + (tr + p[0]) + ' ' + (ty + p[1]) + '" stroke="' + K.spier + '" stroke-width="4" stroke-linecap="round"/>'; }).join('') + '</g>' +
+    /* eierstokband: van de eierstok naar de baarmoeder */
+    '<path d="M' + vx(-120) + ' 196 C' + vx(-100) + ' 190 ' + vx(-84) + ' 184 ' + vx(-66) + ' 182" stroke="#d9a4aa" stroke-width="6" fill="none" stroke-linecap="round"/>' +
     /* eierstok */
-    '<g class="vp-p-eierstok"><ellipse cx="' + vx(-150) + '" cy="198" rx="37" ry="22" transform="rotate(-16 ' + vx(-150) + ' 198)" fill="' + K.eierstok + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
-    '<circle cx="' + vx(-170) + '" cy="203" r="3.5" fill="#fbe9d6" stroke="#c99a70"/><circle cx="' + vx(-130) + '" cy="197" r="3" fill="#fbe9d6" stroke="#c99a70"/><circle cx="' + vx(-150) + '" cy="208" r="2.6" fill="#fbe9d6" stroke="#c99a70"/></g>';
+    '<g class="vp-p-eierstok"><ellipse cx="' + vx(-150) + '" cy="198" rx="38" ry="23" transform="rotate(-18 ' + vx(-150) + ' 198)" fill="' + K.eierstok + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
+    '<circle cx="' + vx(-170) + '" cy="204" r="3.5" fill="#fbe9d6" stroke="#c99a70"/><circle cx="' + vx(-130) + '" cy="194" r="3" fill="#fbe9d6" stroke="#c99a70"/><circle cx="' + vx(-148) + '" cy="210" r="2.6" fill="#fbe9d6" stroke="#c99a70"/><circle cx="' + vx(-156) + '" cy="190" r="2.2" fill="#fbe9d6" stroke="#c99a70"/></g>' +
+    /* eileider: smal bij de baarmoeder, breder naar de trechter toe */
+    '<g class="vp-p-eileider"><path d="' + EILEIDER_L + '" stroke="' + K.spierRand + '" stroke-width="11" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + AMPULLA_L + '" stroke="' + K.spierRand + '" stroke-width="16" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + EILEIDER_L + '" stroke="' + K.spier + '" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + AMPULLA_L + '" stroke="' + K.spier + '" stroke-width="13" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + EILEIDER_L + '" stroke="' + K.holte + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + AMPULLA_L + '" stroke="' + K.holte + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+    /* trechter met franjes */
+    '<path d="' + lang + '" stroke="' + K.spierRand + '" stroke-width="6" fill="none" stroke-linecap="round"/><path d="' + lang + '" stroke="' + K.spier + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+    franje + '</g>';
 }
 function vrouwSvg(opt) {
   opt = opt || {};
   var dik = opt.dik == null ? 0.7 : opt.dik; /* dikte slijmvlies 0..1 */
   var f = 1 - (0.12 + 0.5 * dik), cy = 196;
   var s = '';
-  s += '<g class="vp-p-vagina"><path d="M' + vx(-31) + ' 300 C' + vx(-36) + ' 340 ' + vx(-33) + ' 400 ' + vx(-29) + ' 444 L' + vx(29) + ' 444 C' + vx(33) + ' 400 ' + vx(36) + ' 340 ' + vx(31) + ' 300 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>' +
-    '<path d="M' + vx(-9) + ' 303 C' + vx(-13) + ' 340 ' + vx(-12) + ' 400 ' + vx(-11) + ' 444 L' + vx(11) + ' 444 C' + vx(12) + ' 400 ' + vx(13) + ' 340 ' + vx(9) + ' 303 Z" fill="' + K.holte + '"/></g>';
+  /* vagina met plooien in de wand; de baarmoedermond steekt er bovenin uit */
+  var plooi = '';
+  for (var y = 322; y < 440; y += 17) {
+    var b = lerp(37, 13, (y - 288) / 156) , w = lerp(10, 16, (y - 322) / 118);
+    plooi += '<path d="M' + vx(-b - w) + ' ' + y + ' q' + f1(w / 2) + ' -4 ' + w + ' 0 M' + vx(b) + ' ' + y + ' q' + f1(w / 2) + ' -4 ' + w + ' 0" stroke="' + K.spierRand + '" stroke-width="1.3" fill="none" opacity=".45"/>';
+  }
+  s += '<g class="vp-p-vagina"><path d="' + VAGINA + '" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>' +
+    '<path d="' + VAGHOLTE + '" fill="' + K.holte + '" stroke="' + K.spierRand + '" stroke-width="1" stroke-opacity=".5"/>' + plooi + '</g>';
   s += vrouwHelft() + '<g transform="matrix(-1 0 0 1 ' + (2 * VX) + ' 0)">' + vrouwHelft() + '</g>';
-  s += '<g class="vp-p-baarmoeder"><path d="M' + VX + ' 118 C' + vx(52) + ' 116 ' + vx(78) + ' 138 ' + vx(76) + ' 172 C' + vx(73) + ' 214 ' + vx(46) + ' 238 ' + vx(33) + ' 268 L' + vx(31) + ' 302 L' + vx(-31) + ' 302 L' + vx(-33) + ' 268 C' + vx(-46) + ' 238 ' + vx(-73) + ' 214 ' + vx(-76) + ' 172 C' + vx(-78) + ' 138 ' + vx(-52) + ' 116 ' + VX + ' 118 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/></g>';
+  s += '<g class="vp-p-baarmoeder"><path d="' + BAARMOEDER + '" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>' +
+    /* overgang lichaam – hals */
+    '<path d="M' + vx(-31) + ' 263 C' + vx(-12) + ' 268 ' + vx(12) + ' 268 ' + vx(31) + ' 263" stroke="' + K.spierRand + '" stroke-width="1.2" fill="none" opacity=".45"/></g>';
   s += '<g class="vp-p-slijmvlies"><path d="' + SLIJM + '" fill="' + K.slijm + '"/></g>';
   s += '<path class="vp-holte" d="' + SLIJM + '" fill="' + K.holte + '" transform="translate(' + f1(VX * (1 - f)) + ' ' + f1(cy * (1 - f)) + ') scale(' + f1(f * 100) / 100 + ')"/>';
-  s += '<rect x="' + vx(-4) + '" y="258" width="8" height="46" fill="' + K.holte + '"/>';
+  /* kanaal door de baarmoederhals, met slijmklieren */
+  s += '<path d="M' + vx(-4) + ' 252 L' + vx(-3) + ' 312 L' + vx(3) + ' 312 L' + vx(4) + ' 252 Z" fill="' + K.holte + '"/>' +
+    '<path d="M' + vx(-4) + ' 270 l-6 -4 M' + vx(-4) + ' 284 l-6 -3 M' + vx(-3) + ' 298 l-6 -3 M' + vx(4) + ' 270 l6 -4 M' + vx(4) + ' 284 l6 -3 M' + vx(3) + ' 298 l6 -3" stroke="' + K.spierRand + '" stroke-width="1.2" opacity=".55"/>';
+  /* baarmoedermond: de opening onderaan de hals */
+  s += '<ellipse cx="' + VX + '" cy="313" rx="6" ry="2.6" fill="#8d3a44"/>';
   return s;
 }
 var VROUW_DELEN = {
@@ -140,11 +176,11 @@ var VROUW_DELEN = {
 function vrouwLabels() {
   return deel('eileider', 'eileider', lbl(vx(232), 50, 'eileider', 'start', vx(150), 103)) +
     deel('eierstok', 'eierstok', lbl(vx(-232), 236, 'eierstok', 'end', vx(-160), 212)) +
-    deel('baarmoeder', 'baarmoeder', lbl(vx(232), 98, 'baarmoeder', 'start', vx(52), 132)) +
+    deel('baarmoeder', 'baarmoeder', lbl(vx(232), 98, 'baarmoeder', 'start', vx(58), 140)) +
     deel('slijmvlies', 'baarmoederslijmvlies', lbl(vx(232), 192, 'baarmoeder-', 'start', vx(28), 186) + '<text class="halo" x="' + vx(232) + '" y="210">slijmvlies</text>') +
-    deel('baarmoederhals', 'baarmoederhals', lbl(vx(232), 276, 'baarmoederhals', 'start', vx(30), 280)) +
-    deel('baarmoedermond', 'baarmoedermond', lbl(vx(232), 314, 'baarmoedermond', 'start', vx(6), 302)) +
-    deel('vagina', 'vagina', lbl(vx(232), 400, 'vagina', 'start', vx(24), 400));
+    deel('baarmoederhals', 'baarmoederhals', lbl(vx(232), 276, 'baarmoederhals', 'start', vx(22), 284)) +
+    deel('baarmoedermond', 'baarmoedermond', lbl(vx(232), 322, 'baarmoedermond', 'start', vx(5), 314)) +
+    deel('vagina', 'vagina', lbl(vx(232), 400, 'vagina', 'start', vx(26), 400));
 }
 /* klikvlakken over de organen */
 function vrouwHits() {
@@ -152,13 +188,13 @@ function vrouwHits() {
   h += '<g class="vp-hit" data-id="eileider"><path d="' + EILEIDER_L + '" class="vp-hitlijn"/><path d="' + EILEIDER_L + '" class="vp-hitlijn" transform="matrix(-1 0 0 1 ' + (2 * VX) + ' 0)"/></g>';
   h += '<g class="vp-hit" data-id="eierstok"><ellipse cx="' + vx(-150) + '" cy="198" rx="40" ry="25" class="vp-hitvlak"/><ellipse cx="' + vx(150) + '" cy="198" rx="40" ry="25" class="vp-hitvlak"/></g>';
   h += '<g class="vp-hit" data-id="slijmvlies"><path d="' + SLIJM + '" class="vp-hitvlak"/></g>';
-  h += '<g class="vp-hit" data-id="baarmoederhals"><rect x="' + vx(-33) + '" y="262" width="66" height="30" class="vp-hitvlak"/></g>';
-  h += '<g class="vp-hit" data-id="baarmoedermond"><rect x="' + vx(-33) + '" y="292" width="66" height="16" class="vp-hitvlak"/></g>';
-  h += '<g class="vp-hit" data-id="vagina"><rect x="' + vx(-34) + '" y="310" width="68" height="134" class="vp-hitvlak"/></g>';
+  h += '<g class="vp-hit" data-id="vagina"><path d="' + VAGINA + '" class="vp-hitvlak"/></g>';
+  h += '<g class="vp-hit" data-id="baarmoederhals"><rect x="' + vx(-32) + '" y="262" width="64" height="40" class="vp-hitvlak"/></g>';
+  h += '<g class="vp-hit" data-id="baarmoedermond"><rect x="' + vx(-22) + '" y="302" width="44" height="18" class="vp-hitvlak"/></g>';
   return h;
 }
 function baarmoederHitVoor() {
-  return '<g class="vp-hit" data-id="baarmoeder"><path d="M' + VX + ' 118 C' + vx(52) + ' 116 ' + vx(78) + ' 138 ' + vx(76) + ' 172 C' + vx(73) + ' 214 ' + vx(46) + ' 238 ' + vx(33) + ' 262 L' + vx(-33) + ' 262 C' + vx(-46) + ' 238 ' + vx(-73) + ' 214 ' + vx(-76) + ' 172 C' + vx(-78) + ' 138 ' + vx(-52) + ' 116 ' + VX + ' 118 Z" class="vp-hitvlak"/></g>';
+  return '<g class="vp-hit" data-id="baarmoeder"><path d="' + BM_LICHAAM + '" class="vp-hitvlak"/></g>';
 }
 
 F.vrouw = function (opt) {
@@ -175,12 +211,98 @@ F.vrouw = function (opt) {
 
 /* ======================================================================
    2. Mannelijke voortplantingsorganen, zijaanzicht (doorsnede)
+   De penis is berekend: e = 0 is slap (hangt omlaag), e = 1 is een erectie.
    ====================================================================== */
 var ZAADLEIDER = 'M418 446 C444 420 444 372 424 346 C398 316 338 300 326 262 C312 214 312 120 372 98 C440 74 494 120 480 172 L468 204 C458 224 438 238 418 248';
-var PLASBUIS = 'M400 214 L400 270 C399 292 386 304 368 312 L298 418';
-var ZAADWEG = 'M394 414 C404 400 416 396 424 404 C432 414 430 436 418 446 ' + ZAADLEIDER.replace(/^M418 446 /, '') + ' L402 262 L400 272 C399 292 386 304 368 312 L290 422';
+var PLASBUIS_IN = 'M400 214 L400 270 C399 292 388 304 372 310';
+var ZAADWEG_IN = 'M394 414 C404 400 416 396 424 404 C432 414 430 436 418 446 ' + ZAADLEIDER.replace(/^M418 446 /, '') + ' L402 262 L400 272 C399 292 388 304 372 310';
+var PB = {x: 372, y: 310}, PE = {x: 330, y: 300}; /* wortel in het lichaam, plek waar de penis naar buiten komt */
+function penisVorm(e) {
+  e = zacht(klem(e, 0, 1));
+  /* slap: kort, hangt voor de balzak; stijf: langer en dikker, schuin omhoog */
+  /* het vrije deel als een buigende lijn: beginrichting, totale buiging en lengte hangen af van e */
+  var a0 = lerp(222, 158, e) * Math.PI / 180, buig = lerp(56, 0, e) * Math.PI / 180, lang = lerp(128, 166, e);
+  var pts = [];
+  for (var i = 0; i <= 4; i++) pts.push({x: lerp(PB.x, PE.x, i / 4), y: lerp(PB.y, PE.y, i / 4)});
+  var x = PE.x, y = PE.y, N = 24;
+  for (var j = 1; j <= N; j++) {
+    var t = (j - 0.5) / N, a = a0 + buig * Math.pow(t, 1.4);
+    x += Math.cos(a) * lang / N; y -= Math.sin(a) * lang / N;
+    pts.push({x: x, y: y});
+  }
+  pts.forEach(function (p, k) {
+    var a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    p.tx = (b.x - a.x) / l; p.ty = (b.y - a.y) / l; p.nx = -p.ty; p.ny = p.tx; /* n wijst naar de rugkant van de penis */
+  });
+  return {e: e, pts: pts, dik: lerp(24, 33, e), eikel: lerp(15, 19, e), kl: lerp(0, 1, e)};
+}
+function lijnDoor(pts, off, van, tot) {
+  var d = '';
+  for (var k = van; k <= tot; k++) { var p = pts[k]; d += (k === van ? 'M' : ' L') + f1(p.x + p.nx * off) + ' ' + f1(p.y + p.ny * off); }
+  return d;
+}
+function penisSvg(e) {
+  var P = penisVorm(e), pts = P.pts, n = pts.length - 1, w = P.dik, tip = pts[n];
+  var kz = 'rgb(' + Math.round(lerp(236, 192, P.kl)) + ',' + Math.round(lerp(182, 44, P.kl)) + ',' + Math.round(lerp(182, 54, P.kl)) + ')';
+  var ks = 'rgb(' + Math.round(lerp(240, 205, P.kl)) + ',' + Math.round(lerp(196, 92, P.kl)) + ',' + Math.round(lerp(196, 98, P.kl)) + ')';
+  var schacht = lijnDoor(pts, 0, 3, n - 2);
+  var ea = Math.atan2(tip.ty, tip.tx) * 180 / Math.PI, gx = tip.x - tip.tx * 2, gy = tip.y - tip.ty * 2;
+  var s = '';
+  /* huid van de schacht */
+  s += '<g class="vp-p-penis"><path d="' + schacht + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 4) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="' + schacht + '" stroke="' + K.huid + '" stroke-width="' + f1(w) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  /* zwellichamen: twee grote aan de rugkant, één om de plasbuis */
+  s += '<g class="vp-p-zwellichaam"><path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="' + kz + '" stroke-width="' + f1(w * 0.42) + '" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + lijnDoor(pts, -w * 0.24, 2, n - 1) + '" stroke="' + ks + '" stroke-width="' + f1(w * 0.26) + '" fill="none" stroke-linecap="round"/></g>';
+  /* eikel */
+  s += '<g class="vp-p-eikel"><ellipse cx="' + f1(gx) + '" cy="' + f1(gy) + '" rx="' + f1(P.eikel * 1.15) + '" ry="' + f1(w * 0.55) + '" transform="rotate(' + f1(ea) + ' ' + f1(gx) + ' ' + f1(gy) + ')" fill="#e8a5a1" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
+  /* voorhuid: bij een slappe penis over de eikel, bij een erectie teruggeschoven */
+  var vh = lerp(P.eikel * 0.55, P.eikel * 0.05, P.e), m = pts[n - 3], vx2 = m.x + m.tx * vh, vy2 = m.y + m.ty * vh;
+  var vhd = 'M' + f1(m.x - m.tx * 6) + ' ' + f1(m.y - m.ty * 6) + ' L' + f1(vx2) + ' ' + f1(vy2);
+  s += '<g class="vp-p-voorhuid"><path d="' + vhd + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 6) + '" fill="none"/><path d="' + vhd + '" stroke="#f0c6ad" stroke-width="' + f1(w + 2) + '" fill="none"/></g>';
+  /* plasbuis */
+  var pb = PLASBUIS_IN + ' ' + lijnDoor(pts, -w * 0.24, 1, n).replace(/^M/, 'L') + ' L' + f1(tip.x + tip.tx * (P.eikel * 0.9) - w * 0.1 * tip.nx) + ' ' + f1(tip.y + tip.ty * (P.eikel * 0.9) - w * 0.1 * tip.ny);
+  s += '<g class="vp-p-plasbuis"><path d="' + pb + '" stroke="#b39436" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pb + '" stroke="' + K.plasbuis + '" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  return {svg: s, P: P, plasbuis: pb};
+}
+/* punten voor de aanwijslijntjes van de penisdelen */
+function penisPunten(P) {
+  var pts = P.pts, n = pts.length - 1, w = P.dik, mid = pts[Math.round(n * 0.55)], t = pts[n], v = pts[n - 4], z = pts[Math.round(n * 0.4)], pl = pts[Math.round(n * 0.75)];
+  return {
+    penis: {x: mid.x - mid.nx * w * 0.42, y: mid.y - mid.ny * w * 0.42},
+    zwellichaam: {x: z.x + z.nx * w * 0.16, y: z.y + z.ny * w * 0.16},
+    plasbuis: {x: pl.x - pl.nx * w * 0.24, y: pl.y - pl.ny * w * 0.24},
+    eikel: {x: t.x + t.tx * 6, y: t.y + t.ty * 6},
+    voorhuid: {x: v.x + v.nx * (w * 0.5 + 1), y: v.y + v.ny * (w * 0.5 + 1)}
+  };
+}
+function balzakSvg() {
+  /* balzak: zak van huid met rimpels, hangt achter de penis */
+  var zak = 'M352 330 C340 356 334 400 342 432 C350 466 380 480 404 476 C432 472 452 448 452 414 C452 380 444 352 430 334 C410 318 372 316 352 330 Z';
+  var s = '<g class="vp-p-balzak"><path d="' + zak + '" fill="#efc3ab" stroke="' + K.huidRand + '" stroke-width="2"/>';
+  [[348, 372, 10], [345, 402, 12], [350, 436, 12], [364, 462, 10], [444, 380, -10], [448, 412, -11], [440, 446, -11], [420, 468, -9]].forEach(function (r) {
+    s += '<path d="M' + r[0] + ' ' + r[1] + ' q' + f1(r[2] * 0.6) + ' -3 ' + r[2] + ' 1 q' + f1(r[2] * 0.4) + ' 3 ' + f1(r[2] * 0.8) + ' -1" stroke="' + K.huidRand + '" stroke-width="1.3" fill="none" opacity=".5"/>';
+  });
+  /* opengeknipt venster: hier kijk je naar binnen */
+  s += '<ellipse cx="402" cy="414" rx="47" ry="48" fill="#f6e4d8" stroke="' + K.huidRand + '" stroke-width="1.2" stroke-dasharray="4 3"/></g>';
+  return s;
+}
+function zaadblaasjeSvg() {
+  /* een langwerpige, kronkelige klier met bobbels */
+  var cx = 470, cy = 212, n = 40, d = '';
+  for (var i = 0; i <= n; i++) {
+    var a = i / n * Math.PI * 2, r = 1 + 0.12 * Math.sin(a * 7) + 0.05 * Math.sin(a * 13 + 1);
+    var x = Math.cos(a) * 16 * r, y = Math.sin(a) * 42 * r;
+    d += (i ? ' L' : 'M') + f1(x) + ' ' + f1(y);
+  }
+  var s = '<g class="vp-p-zaadblaasje"><g transform="translate(' + cx + ' ' + cy + ') rotate(-30)"><path d="' + d + 'Z" fill="' + K.zaadblaasje + '" stroke="' + K.zaadblaasjeRand + '" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M-4 -34 q10 5 2 12 q-10 7 0 14 q10 7 0 14 q-10 7 0 14 q8 6 2 12" stroke="' + K.zaadblaasjeRand + '" stroke-width="1.4" fill="none" opacity=".6"/>' +
+    '<path d="M2 40 L2 52" stroke="' + K.zaadblaasjeRand + '" stroke-width="5" stroke-linecap="round"/></g></g>';
+  return s;
+}
 function manSvg(opt) {
   opt = opt || {};
+  var e = opt.e != null ? opt.e : (opt.erectie ? 1 : 0);
   var s = '';
   /* lichaamscontour */
   s += '<path d="M250 40 C236 130 252 222 318 290 M560 40 C584 150 566 276 500 330 C478 346 452 352 430 352" fill="none" stroke="#c9cfdb" stroke-width="2" stroke-dasharray="6 6"/>';
@@ -188,90 +310,93 @@ function manSvg(opt) {
   s += '<g class="vp-p-schaambeen"><rect x="282" y="198" width="38" height="78" rx="18" transform="rotate(-24 301 237)" fill="' + K.bot + '" stroke="' + K.botRand + '" stroke-width="2"/></g>';
   /* blaas */
   s += '<g class="vp-p-blaas"><ellipse cx="398" cy="164" rx="60" ry="52" fill="' + K.blaas + '" stroke="' + K.blaasRand + '" stroke-width="2"/></g>';
-  /* zaadblaasje */
-  s += '<g class="vp-p-zaadblaasje"><ellipse cx="468" cy="214" rx="15" ry="36" transform="rotate(-28 468 214)" fill="' + K.zaadblaasje + '" stroke="' + K.zaadblaasjeRand + '" stroke-width="2"/>' +
-    '<path d="M462 200 q8 6 0 12 q-8 6 0 12" stroke="' + K.zaadblaasjeRand + '" stroke-width="1.2" fill="none" opacity=".6"/></g>';
+  s += zaadblaasjeSvg();
   /* prostaat */
-  s += '<g class="vp-p-prostaat"><ellipse cx="402" cy="252" rx="34" ry="24" fill="' + K.prostaat + '" stroke="' + K.prostaatRand + '" stroke-width="2"/></g>';
-  /* balzak en teelbal */
-  s += '<g class="vp-p-balzak"><ellipse cx="388" cy="412" rx="50" ry="54" fill="' + K.huid + '" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
-  s += '<g class="vp-p-teelbal"><ellipse cx="390" cy="416" rx="26" ry="33" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
-    '<path d="M378 400 q8 -6 14 2 q6 8 -2 14 q-8 6 -2 14 M382 420 q6 4 12 -2" stroke="#d4a978" stroke-width="1.5" fill="none"/></g>';
-  s += '<g class="vp-p-bijbal"><path d="M406 386 C434 392 436 440 412 450 C422 430 422 400 406 386 Z" fill="' + K.bijbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.6"/></g>';
-  /* penis met zwellichaam, eikel en voorhuid */
-  s += '<g class="vp-p-penis"><path d="M346 300 L271 404 C266 416 290 432 299 425 L376 322 Z" fill="' + K.huid + '" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
-  s += '<g class="vp-p-zwellichaam"><path d="M350 316 L284 408 L294 414 L362 322 Z" fill="' + (opt.erectie ? '#c64a52' : K.zwel) + '" stroke="#b5636a" stroke-width="1"/></g>';
-  s += '<g class="vp-p-eikel"><ellipse cx="281" cy="428" rx="21" ry="16" transform="rotate(-54 281 428)" fill="#e9a6a2" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
-  s += '<g class="vp-p-voorhuid"><path d="M268 408 C266 420 284 436 298 428" stroke="' + K.huidRand + '" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M268 408 C266 420 284 436 298 428" stroke="' + K.huid + '" stroke-width="8.5" fill="none" stroke-linecap="round"/></g>';
-  /* plasbuis */
-  s += '<g class="vp-p-plasbuis"><path d="' + PLASBUIS + ' L285 437" stroke="#b39436" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + PLASBUIS + ' L285 437" stroke="' + K.plasbuis + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
-  /* zaadleider */
+  s += '<g class="vp-p-prostaat"><path d="M370 246 C372 228 432 226 436 246 C440 268 420 280 402 280 C384 280 368 266 370 246 Z" fill="' + K.prostaat + '" stroke="' + K.prostaatRand + '" stroke-width="2"/></g>';
+  /* balzak met daarin teelbal en bijbal */
+  s += balzakSvg();
+  s += '<g class="vp-p-teelbal"><ellipse cx="392" cy="418" rx="25" ry="32" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
+    '<path d="M380 402 q8 -6 14 2 q6 8 -2 14 q-8 6 -2 14 M384 422 q6 4 12 -2" stroke="#d4a978" stroke-width="1.5" fill="none"/></g>';
+  s += '<g class="vp-p-bijbal"><path d="M408 388 C436 394 438 442 414 452 C424 432 424 402 408 388 Z" fill="' + K.bijbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.6"/></g>';
+  /* zaadleider (achter de penis langs) */
   s += '<g class="vp-p-zaadleider"><path d="' + ZAADLEIDER + '" stroke="#34508f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + ZAADLEIDER + '" stroke="' + K.zaadleider + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+  /* penis */
+  s += '<g class="vp-penis">' + penisSvg(e).svg + '</g>';
   return s;
 }
 var MAN_DELEN = {
   teelbal: {naam: 'teelbal', tekst: 'Vanaf de puberteit maken de teelballen (zaadballen) elke dag miljoenen zaadcellen. Ze maken ook mannelijke geslachtshormonen, zoals testosteron.'},
   bijbal: {naam: 'bijbal', tekst: 'Ligt tegen de teelbal aan. Hier worden de zaadcellen tijdelijk bewaard tot een zaadlozing.'},
-  balzak: {naam: 'balzak', tekst: 'Huidzak met de twee teelballen. De balzak hangt buiten het lichaam. Daar is het iets koeler, en dat is beter voor het maken van zaadcellen.'},
+  balzak: {naam: 'balzak', tekst: 'Huidzak met de twee teelballen. De balzak hangt buiten het lichaam. Daar is het iets koeler, en dat is beter voor het maken van zaadcellen. In de tekening is een stukje weggeknipt, zodat je de teelbal ziet.'},
   zaadleider: {naam: 'zaadleider', tekst: 'Een buis van de bijbal naar de plasbuis. Bij een zaadlozing gaan de zaadcellen hierdoor naar de plasbuis.'},
-  zaadblaasje: {naam: 'zaadblaasje', tekst: 'Maakt een vocht met suikers. Dat geeft de zaadcellen energie om te zwemmen.'},
+  zaadblaasje: {naam: 'zaadblaasje', tekst: 'Een kronkelige klier achter de blaas. Hij maakt een vocht met suikers. Dat geeft de zaadcellen energie om te zwemmen.'},
   prostaat: {naam: 'prostaat', tekst: 'Een klier onder de blaas. Hij maakt vocht dat de zaadcellen in leven houdt. Zaadcellen met dit vocht heet sperma.'},
   plasbuis: {naam: 'plasbuis', tekst: 'Een buis van de blaas door de prostaat en de penis naar buiten. Door de plasbuis gaan urine én sperma, maar nooit tegelijk.'},
-  penis: {naam: 'penis', tekst: 'Hiermee plas je. Bij geslachtsgemeenschap brengt de stijve penis het sperma in de vagina.'},
+  penis: {naam: 'penis', tekst: 'Hiermee plas je. Meestal is de penis slap en hangt hij omlaag. Bij opwinding wordt hij groter en stijf. Bij geslachtsgemeenschap brengt de stijve penis het sperma in de vagina.'},
   zwellichaam: {naam: 'zwellichaam', tekst: 'Sponsachtig weefsel in de penis. Bij opwinding loopt het vol bloed. De penis wordt dan groter en stijf: een erectie.'},
   eikel: {naam: 'eikel', tekst: 'Het voorste, gevoeligste deel van de penis. Hier zit de plasbuisopening.'},
-  voorhuid: {naam: 'voorhuid', tekst: 'Een plooi huid over de eikel. Hij beschermt de gevoelige eikel.'},
+  voorhuid: {naam: 'voorhuid', tekst: 'Een plooi huid over de eikel. Hij beschermt de gevoelige eikel. Bij een erectie schuift hij terug.'},
   blaas: {naam: 'urineblaas', tekst: 'Hoort niet bij de voortplantingsorganen. Hier wordt urine bewaard. De plasbuis begint onder de blaas.'},
   schaambeen: {naam: 'schaambeen', tekst: 'Een deel van je bekken. Het hoort niet bij de voortplantingsorganen, maar helpt je om je te oriënteren in de tekening.'}
 };
-function manLabels() {
-  return deel('blaas', 'urineblaas', lbl(560, 78, 'urineblaas', 'start', 430, 128)) +
-    deel('zaadleider', 'zaadleider', lbl(180, 120, 'zaadleider', 'end', 318, 170)) +
-    deel('zaadblaasje', 'zaadblaasje', lbl(560, 196, 'zaadblaasje', 'start', 478, 206)) +
-    deel('prostaat', 'prostaat', lbl(560, 270, 'prostaat', 'start', 428, 258)) +
-    deel('schaambeen', 'schaambeen', lbl(180, 232, 'schaambeen', 'end', 296, 236)) +
-    deel('plasbuis', 'plasbuis', lbl(180, 300, 'plasbuis', 'end', 370, 311)) +
-    deel('zwellichaam', 'zwellichaam', lbl(180, 350, 'zwellichaam', 'end', 318, 364)) +
-    deel('voorhuid', 'voorhuid', lbl(180, 404, 'voorhuid', 'end', 268, 410)) +
-    deel('eikel', 'eikel', lbl(180, 452, 'eikel', 'end', 276, 438)) +
-    deel('penis', 'penis', lbl(560, 330, 'penis', 'start', 360, 322)) +
-    deel('bijbal', 'bijbal', lbl(560, 400, 'bijbal', 'start', 428, 410)) +
-    deel('teelbal', 'teelbal', lbl(560, 440, 'teelbal', 'start', 398, 432)) +
-    deel('balzak', 'balzak', lbl(560, 470, 'balzak', 'start', 418, 458));
+/* namen links: hoogte verschilt bij slap (0) en stijf (1) */
+var MAN_LINKS = {zaadleider: [110, 110], schaambeen: [200, 170], zwellichaam: [290, 214], plasbuis: [334, 258], voorhuid: [400, 330], eikel: [446, 372]};
+function manLbl(id, e, P) {
+  var pp = penisPunten(P), D = MAN_DELEN[id];
+  var vast = {zaadleider: [318, 170], schaambeen: [296, 236], blaas: [430, 128], zaadblaasje: [480, 206], prostaat: [430, 254], bijbal: [430, 412], teelbal: [400, 434], balzak: [440, 466]};
+  var doel = pp[id] ? [pp[id].x, pp[id].y] : vast[id];
+  if (MAN_LINKS[id]) return lbl(134, lerp(MAN_LINKS[id][0], MAN_LINKS[id][1], P.e), D.naam, 'end', doel[0], doel[1]);
+  var rechts = {blaas: 78, zaadblaasje: 196, prostaat: 268, penis: 330, bijbal: 404, teelbal: 440, balzak: 472};
+  return lbl(560, rechts[id], D.naam, 'start', doel[0], doel[1]);
 }
-function manHits() {
-  var h = '';
+var MAN_VOLGORDE = ['blaas', 'zaadleider', 'zaadblaasje', 'prostaat', 'schaambeen', 'plasbuis', 'zwellichaam', 'voorhuid', 'eikel', 'penis', 'bijbal', 'teelbal', 'balzak'];
+function manLabels(e) {
+  var P = penisVorm(e);
+  return MAN_VOLGORDE.map(function (id) { return deel(id, MAN_DELEN[id].naam, manLbl(id, e, P)); }).join('');
+}
+function manHits(e) {
+  var h = '', P = penisVorm(e), n = P.pts.length - 1, w = P.dik, pts = P.pts, t = pts[n];
   function v(id, inhoud) { h += '<g class="vp-hit" data-id="' + id + '">' + inhoud + '</g>'; }
-  v('balzak', '<path d="M338 412 C338 360 438 360 438 412 C438 470 338 470 338 412 Z" class="vp-hitvlak"/>');
-  v('penis', '<path d="M346 300 L271 404 C266 416 290 432 299 425 L376 322 Z" class="vp-hitvlak"/>');
+  v('balzak', '<path d="M352 330 C340 356 334 400 342 432 C350 466 380 480 404 476 C432 472 452 448 452 414 C452 380 444 352 430 334 C410 318 372 316 352 330 Z" class="vp-hitvlak"/>');
+  v('penis', '<path d="' + lijnDoor(pts, 0, 0, n - 2) + '" stroke="#000" stroke-width="' + f1(w) + '" fill="none" opacity="0"/>');
   v('blaas', '<ellipse cx="398" cy="164" rx="60" ry="52" class="vp-hitvlak"/>');
   v('schaambeen', '<rect x="282" y="198" width="38" height="78" rx="18" transform="rotate(-24 301 237)" class="vp-hitvlak"/>');
-  v('zaadblaasje', '<ellipse cx="468" cy="214" rx="17" ry="38" transform="rotate(-28 468 214)" class="vp-hitvlak"/>');
-  v('prostaat', '<ellipse cx="402" cy="252" rx="34" ry="24" class="vp-hitvlak"/>');
-  v('teelbal', '<ellipse cx="390" cy="416" rx="26" ry="33" class="vp-hitvlak"/>');
-  v('bijbal', '<path d="M406 386 C434 392 436 440 412 450 C422 430 422 400 406 386 Z" class="vp-hitvlak"/>');
-  v('zwellichaam', '<path d="M350 316 L284 408 L294 414 L362 322 Z" class="vp-hitvlak"/>');
-  v('eikel', '<ellipse cx="281" cy="430" rx="18" ry="13" transform="rotate(-54 281 430)" class="vp-hitvlak"/>');
-  v('voorhuid', '<path d="M268 408 C266 420 284 436 298 428" class="vp-hitlijn"/>');
-  v('plasbuis', '<path d="' + PLASBUIS + '" class="vp-hitlijn"/>');
+  v('zaadblaasje', '<ellipse cx="470" cy="212" rx="18" ry="46" transform="rotate(-30 470 212)" class="vp-hitvlak"/>');
+  v('prostaat', '<ellipse cx="403" cy="254" rx="34" ry="26" class="vp-hitvlak"/>');
+  v('teelbal', '<ellipse cx="392" cy="418" rx="25" ry="32" class="vp-hitvlak"/>');
+  v('bijbal', '<path d="M408 388 C436 394 438 442 414 452 C424 432 424 402 408 388 Z" class="vp-hitvlak"/>');
+  v('zwellichaam', '<path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="#000" stroke-width="' + f1(w * 0.42) + '" fill="none" opacity="0"/>');
+  v('eikel', '<circle cx="' + f1(t.x) + '" cy="' + f1(t.y) + '" r="' + f1(P.eikel) + '" class="vp-hitvlak"/>');
+  v('voorhuid', '<circle cx="' + f1(pts[n - 3].x) + '" cy="' + f1(pts[n - 3].y) + '" r="' + f1(w * 0.55) + '" class="vp-hitvlak"/>');
+  v('plasbuis', '<path d="' + PLASBUIS_IN + '" class="vp-hitlijn"/>');
   v('zaadleider', '<path d="' + ZAADLEIDER + '" class="vp-hitlijn"/>');
   return h;
 }
+function zaadweg(e) { return ZAADWEG_IN + ' ' + penisSvg(e).plasbuis.replace(PLASBUIS_IN + ' ', '').replace(/^L/, 'L'); }
 F.man = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 760 480', 'Mannelijke voortplantingsorganen, van opzij gezien, in doorsnede. De voorkant van het lichaam is links.', 'vp-plaat' + (opt.namen === false ? ' zonder-namen' : '') + (opt.klik ? ' klik' : ''));
-  s += manSvg(opt);
-  s += '<path class="vp-route" d="' + ZAADWEG + '" fill="none" stroke="none"/>';
+  var e = opt.e != null ? opt.e : (opt.erectie ? 1 : 0);
+  var s = svgOpen('0 0 760 490', 'Mannelijke voortplantingsorganen, van opzij gezien, in doorsnede. De voorkant van het lichaam is links. ' + (e > 0.5 ? 'De penis is stijf.' : 'De penis is slap en hangt omlaag.'), 'vp-plaat' + (opt.namen === false ? ' zonder-namen' : '') + (opt.klik ? ' klik' : ''));
+  s += manSvg({e: e});
+  s += '<path class="vp-route" d="' + zaadweg(1) + '" fill="none" stroke="none"/>';
   s += '<g class="vp-laag"></g>';
-  if (opt.klik) s += manHits();
-  s += '<g class="vp-namen">' + manLabels() + '</g>';
+  if (opt.klik) s += manHits(e);
+  s += '<g class="vp-namen">' + manLabels(e) + '</g>';
   s += T(40, 30, '← voorkant', 'start', 'k zacht');
   s += '</svg>';
   return {svg: s, start: function (root) { return koppelDelen(root, opt, MAN_DELEN); }};
 };
+/* penis en namen opnieuw tekenen (voor de animatie) */
+function zetPenis(svg, e) {
+  q(svg, '.vp-penis').innerHTML = penisSvg(e).svg;
+  var P = penisVorm(e);
+  ['penis', 'zwellichaam', 'plasbuis', 'eikel', 'voorhuid', 'zaadleider', 'schaambeen'].forEach(function (id) {
+    var g = q(svg, '.vp-namen .vp-deel[data-id="' + id + '"]'); if (g) g.innerHTML = manLbl(id, e, P);
+  });
+}
 
 /* ======================================================================
-   3. Uitwendige geslachtsorganen (schematisch)
+   3. Uitwendige geslachtsorganen: vulva (Cancer Research UK) en penis met balzak (eigen tekening)
    ====================================================================== */
 var UIT_DELEN = {
   schaamlippen: {naam: 'buitenste schaamlippen', tekst: 'Twee huidplooien aan de buitenkant van de vulva. Ze beschermen de openingen erbinnen.'},
@@ -286,51 +411,65 @@ var UIT_DELEN = {
   plasopening_m: {naam: 'plasbuisopening', tekst: 'Hier komen urine en sperma naar buiten, nooit tegelijk.'},
   balzak_u: {naam: 'balzak met teelballen', tekst: 'In de balzak liggen de twee teelballen. Die maken zaadcellen en testosteron.'}
 };
+/* vulva: tekening van Cancer Research UK (Wikimedia Commons, CC BY-SA 4.0), zonder de Engelse namen */
+var VULVA_CRUK = '<path fill="#F9ECE6" d="M310.953,62.469c-1.662-1.107-3.5-2.584-4.977-3.877c-1.846-1.661-3.692-3.322-4.983-5.723 c-1.847-3.323-3.693-7.015-4.801-10.707c-1.662-5.539-1.291-10.893-0.369-16.615l-151.878-0.246 c0.923,5.723,1.292,11.076-0.369,16.615c-1.108,3.691-2.955,7.384-4.8,10.706c-1.293,2.4-3.139,4.063-4.985,5.723 c-1.477,1.293-3.076,2.523-4.738,3.631l-0.597,0.555c-3.272,1.456-6.492,3.124-9.618,4.86c-7.938,4.246-15.692,9.784-22.337,15.692 c-2.77,2.583-5.354,5.354-7.938,7.938c-1.662,1.661-3.508,3.507-4.8,5.352l51.444,112.303c11.526-7.597,20.202-14.109,26.863-19.788 l1.196-0.396c2.018-1.846,8.271-1.846,11.096-1.846c3.428,0,7.261-0.184,10.891-0.37c7.666-0.738,15.331-0.924,22.391-4.062 c3.631-1.662,7.866-5.168,9.481-8.677c1.614-4.062,2.888-8.307,2.687-12.368l0.143,0.246c-0.201,4.062,1.073,8.307,2.687,12.369 c1.614,3.508,5.85,7.015,9.48,8.675c7.062,3.14,14.726,3.323,22.393,4.062c3.631,0.185,7.465,0.369,10.893,0.369 c2.822,0,9.078,0,11.095,1.847l0.771,0.034c6.717,5.762,15.517,12.39,27.288,20.15l51.443-112.301 c-1.293-1.847-3.14-3.693-4.801-5.354c-2.584-2.584-5.169-5.354-7.938-7.938c-6.646-5.908-14.396-11.445-22.337-15.692 c-3.012-1.674-6.114-3.285-9.265-4.702L310.953,62.469z"/> <g> <g> <path fill="#E5AB97" d="M208.094,75.381c1.313,6.563-3.983,11.569-6.029,17.354c-1.262,3.569-1.768,7.424-2.927,11.04 c-1.136,3.543-1.931,6.874-1.887,10.616c0.038,3.255,0.935,6.298,1.922,9.37c1.073,3.338,1.253,6.902,2.697,10.123 c2.32,5.176,6.903,9.126,11.829,11.802c0.405,0.22,0.897-0.351,0.511-0.663c-2.212-1.783-4.66-3.219-6.797-5.111 c-2.419-2.141-4.126-4.802-5.233-7.821c-1.198-3.266-1.594-6.806-2.699-10.127c-1.203-3.617-1.69-7.267-1.399-11.07 c0.296-3.867,1.907-7.507,2.853-11.237c0.861-3.395,1.336-6.746,2.915-9.911c2.337-4.686,5.598-8.893,4.436-14.415 C208.257,75.206,208.07,75.259,208.094,75.381L208.094,75.381z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M219.203,82.74c-0.084,1.16-1.344,2.861-1.741,3.992c-0.669,1.903-0.799,3.837-1.874,5.59 c-1.299,2.118-3.134,3.646-3.203,6.293c-0.007,0.261,0.41,0.325,0.46,0.063c0.576-2.994,2.807-4.553,3.867-7.241 c0.685-1.737,0.928-3.627,1.537-5.399c0.472-1.372,1.351-1.867,1.445-3.299C219.716,82.423,219.226,82.426,219.203,82.74 L219.203,82.74z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M219.163,91.314c-2.291,2.4-4.716,4.665-6.288,7.627c-0.494,0.931-1.291,2.149-1.278,3.257 c0.014,1.192-0.726,1.664-1.031,2.709c-0.3,1.028-0.287,1.785,0.023,2.822c0.48,1.606-1.219,4.155-1.404,5.813 c-0.38,3.398,0.544,6.48,2.272,9.396c0.183,0.309,0.641,0.037,0.479-0.28c-1.817-3.543-2.851-6.748-1.945-10.739 c0.292-1.284,1.01-2.329,1.24-3.629c0.037-0.207-0.077-0.609-0.094-0.711c-0.243-1.451,0.008-2.929,1.131-3.963 c0.072-0.066,0.102-0.183,0.073-0.276c-0.625-2.024,1.099-4.409,2.128-6.054c1.332-2.129,3.223-3.916,4.899-5.768 C219.492,91.381,219.292,91.178,219.163,91.314L219.163,91.314z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M209.933,120.32c-1.191,2.879-0.413,5.771,1.132,8.355c2.034,3.402,4.782,6.113,6.464,9.783 c0.142,0.31,0.665,0.088,0.55-0.232c-0.938-2.595-2.469-4.814-4.171-6.965c-2.518-3.182-5.17-6.511-3.403-10.783 C210.651,120.125,210.077,119.972,209.933,120.32L209.933,120.32z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M217.604,96.904c-0.676,3.281-2.671,6.024-3.834,9.133c-1.181,3.155-1.237,6.72-0.809,10.021 c0.849,6.538,4.885,12.082,5.448,18.741c0.032,0.382,0.588,0.392,0.602,0c0.207-6.154-3.736-11.542-5.26-17.316 c-0.978-3.708-0.743-7.71,0.418-11.335c1.023-3.194,3.129-5.814,3.803-9.142C218.022,96.765,217.654,96.662,217.604,96.904 L217.604,96.904z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M231.609,75.33c-1.095,5.201,1.733,9.411,4.109,13.792c1.669,3.079,2.232,6.302,3.029,9.67 c0.832,3.517,2.195,6.891,2.848,10.445c0.73,3.977,0.245,8.095-0.927,11.928c-1.019,3.334-1.726,6.682-2.647,10.033 c-1.861,6.767-7.274,9.74-12.341,13.824c-0.387,0.311,0.105,0.882,0.511,0.663c4.694-2.549,9.133-6.293,11.529-11.128 c1.567-3.163,1.775-6.676,2.755-10.018c0.999-3.412,2.006-6.567,2.165-10.148c0.148-3.334-0.546-6.62-1.596-9.764 c-1.231-3.687-2.108-7.467-3.022-11.243c-1.533-6.334-7.632-10.963-6.226-18.002C231.822,75.259,231.635,75.206,231.609,75.33 L231.609,75.33z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M220.196,82.74c0.057,0.857,0.208,1.289,0.737,1.977c1.292,1.679,1.463,4.144,2.01,6.121 c0.815,2.948,3.499,4.689,4.104,7.841c0.05,0.262,0.467,0.198,0.46-0.063c-0.066-2.573-1.814-4.287-3.203-6.293 c-0.981-1.417-1.193-3.134-1.624-4.761c-0.391-1.476-1.885-3.344-1.992-4.822C220.665,82.426,220.175,82.423,220.196,82.74 L220.196,82.74z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M220.524,91.518c1.506,1.665,3.056,3.273,4.413,5.067c1.233,1.63,3.265,4.649,2.616,6.755 c-0.028,0.093,0.001,0.209,0.073,0.276c1.509,1.391,1.024,2.946,1.024,4.599c0,1.206,0.922,2.616,1.251,3.704 c1.151,3.814-0.222,7.379-1.944,10.739c-0.163,0.317,0.295,0.589,0.479,0.28c1.575-2.658,2.498-5.474,2.362-8.582 c-0.073-1.687-0.66-3.285-1.307-4.821c-0.613-1.46,0.286-3.08-0.165-4.628c-0.231-0.792-1.049-1.185-1.038-2.077 c0.014-1.243-0.418-2.25-0.976-3.345c-1.63-3.2-4.133-5.603-6.584-8.172C220.599,91.178,220.4,91.381,220.524,91.518 L220.524,91.518z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M229.387,120.479c1.76,4.25-0.864,7.627-3.403,10.783c-1.715,2.132-3.236,4.378-4.169,6.965 c-0.115,0.32,0.408,0.542,0.55,0.232c1.551-3.388,3.784-6.236,6.021-9.187c1.938-2.556,2.832-5.915,1.574-8.951 C229.814,119.972,229.24,120.125,229.387,120.479L229.387,120.479z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M221.919,97.006c0.612,3.031,2.354,5.48,3.492,8.311c1.556,3.868,1.647,8.136,0.728,12.166 c-1.342,5.888-5.469,11.076-5.259,17.316c0.013,0.392,0.569,0.382,0.602,0c0.563-6.659,4.598-12.203,5.448-18.741 c0.442-3.404,0.243-6.75-0.809-10.021c-1.022-3.182-3.151-5.816-3.833-9.133C222.239,96.662,221.871,96.765,221.919,97.006 L221.919,97.006z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M219.38,98.917c-1.111,0.87-1.646,2.118-1.257,3.503c0.303,1.081,1.228,1.882,2.33,2.021 c1.491,0.188,2.374-1.1,2.669-2.368c0.145-0.62,0.19-1.333-0.229-1.859c-0.595-0.748-1.538-1.057-2.135-1.8 c-0.086-0.107-0.237-0.092-0.347-0.045c-0.126,0.056-0.253,0.11-0.38,0.165c-0.357,0.154-0.042,0.734,0.312,0.533 c0.12-0.068,0.239-0.136,0.358-0.204c-0.116-0.015-0.231-0.03-0.347-0.045c0.771,0.772,2.338,1.217,2.435,2.436 c0.108,1.368-0.736,2.705-2.147,2.839c-1.058,0.102-1.879-0.866-2.199-1.762c-0.443-1.24,0.132-2.468,1.075-3.277 C219.615,98.972,219.477,98.841,219.38,98.917L219.38,98.917z"/> </g> </g> <g> <path fill="#E8B29E" d="M219.819,100.647c-0.923,2.214,2.031,2.03,1.107,0.185c-0.184,0-0.37-0.185-0.554-0.369 c-0.369-0.185-0.186,0.185-0.369,0.369"/> <g> <path fill="#B1877B" d="M219.612,100.59c-0.226,0.542-0.349,1.238,0.13,1.685c0.327,0.305,0.866,0.317,1.219,0.057 c0.458-0.337,0.467-0.947,0.26-1.432c-0.052-0.122-0.086-0.266-0.229-0.306c-0.3-0.083-0.406-0.443-0.733-0.456 c-0.381-0.015-0.416,0.335-0.496,0.626c-0.055,0.197,0.183,0.415,0.367,0.282c0.148-0.106,0.214-0.204,0.248-0.387 c0.004-0.025,0.009-0.051,0.014-0.077c-0.123,0.149-0.098,0.255,0.075,0.316c0.067,0.052,0.277,0.105,0.31,0.188 c0.106,0.268,0.147,0.64-0.122,0.827c-0.184,0.128-0.438,0.122-0.608-0.024c-0.33-0.284-0.143-0.854-0.02-1.187 C220.124,100.44,219.715,100.341,219.612,100.59L219.612,100.59z"/> </g> </g> <g> <radialGradient id="vpVulvaGrad" cx="220.3579" cy="126.2524" r="5.1506" gradientUnits="userSpaceOnUse"> <stop offset="0" style="stop-color:#FFFFFF"/> <stop offset="0.3202" style="stop-color:#F7E4D1"/> <stop offset="1" style="stop-color:#E3B6AD"/> </radialGradient> <path fill="url(#vpVulvaGrad)" d="M219.449,109.692c-1.477-0.739-2.584,1.477-2.584,2.77c0,0.922,0.369,1.107,0.185,2.031 c-0.185,0.553-0.554,1.107-0.738,1.661c-0.554,1.293-0.369,2.4-0.738,3.877c-0.554,1.846,0,2.769,0.554,4.431 c0.369,1.477,0.553,2.4,2.03,3.323c1.108,0.738,2.954,0.923,4.062,0c0.923-0.738,1.108-2.031,1.662-2.954 c0.737-1.477,0.553-2.215,0.367-3.876c-0.184-1.293,0.556-2.954,0-4.431c-0.184-0.739-0.737-1.108-0.921-1.847 c0-0.554,0.184-1.107,0.184-1.846c0-0.923-0.923-2.401-1.661-2.954c-0.554-0.554-1.293-0.554-2.215-0.554"/> <g> <path fill="#E5AB97" d="M219.506,109.485c-1.434-0.416-2.176,0.591-2.693,1.826c-0.531,1.267,0.228,2.554-0.345,3.887 c-0.458,1.066-0.753,2.046-0.888,3.201c-0.146,1.25-0.723,2.696-0.381,3.979c0.336,1.263,0.721,2.559,1.174,3.786 c0.621,1.682,2.477,2.458,4.131,2.509c2.215,0.068,2.811-2.131,3.6-3.713c1.031-2.069,0.452-4.673,0.656-6.919 c0.096-1.056-0.309-2.024-0.846-2.901c-0.438-0.715,0-2.543-0.306-3.462c-0.652-1.954-2.095-2.65-3.973-2.823 c-0.6-0.055-0.609,0.978,0,0.938c2.475-0.163,3.706,2.05,3.393,4.229c-0.125,0.869,0.143,1.288,0.647,2.031 c1.002,1.475,0.166,3.977,0.378,5.664c0.224,1.778-0.544,3.263-1.23,4.847c-1.551,3.579-5.637,0.762-6.304-1.567 c-0.603-2.102-0.985-3.508-0.54-5.745c0.144-0.72,0.188-1.569,0.315-2.274c0.22-1.217,0.721-1.387,1.003-2.416 c0.3-1.089-1.117-5.487,2.094-4.662C219.66,109.969,219.771,109.563,219.506,109.485L219.506,109.485z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M184.063,70.1c4.986-3.15,11-4.415,16.641-5.916c6.373-1.697,12.944-1.798,19.488-1.489 c12.43,0.587,24.799,3.867,36.296,8.479c0.279,0.112,0.439-0.325,0.198-0.471c-5.363-3.25-12.071-4.404-18.08-5.887 c-6.014-1.484-12.22-2.425-18.414-2.784c-6.31-0.366-12.618-0.108-18.783,1.344c-3.091,0.729-6.156,1.749-9.201,2.654 c-2.961,0.88-5.78,2.005-8.259,3.876C183.835,69.99,183.936,70.18,184.063,70.1L184.063,70.1z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M176.527,77.295c5.298,5.581,8.021,13.348,10.504,20.497c2.659,7.651,4.723,14.952,5.005,23.107 c0.282,8.167-0.816,16.343-2.512,24.315c-1.5,7.05-3.225,13.925-7.051,20.112c-9.504,15.366-24.327,26.759-38.928,36.962 c-2.833,1.98-5.683,3.938-8.544,5.876c-0.434,0.294-0.034,0.997,0.414,0.708c16.511-10.638,33.647-22.86,45.126-39.113 c2.191-3.102,4.197-6.353,5.715-9.838c2.951-6.777,4.268-14.618,5.409-21.881c1.186-7.546,1.483-15.171,0.753-22.775 c-0.701-7.3-3.475-14.356-6.159-21.121c-2.405-6.061-4.917-12.305-9.544-17.037C176.595,76.984,176.409,77.171,176.527,77.295 L176.527,77.295z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M83.834,96.257c2.174-2.9,4.897-5.34,7.444-7.903c2.621-2.637,5.266-5.204,8.126-7.582 c5.611-4.665,11.656-8.81,18.018-12.383c6.046-3.396,12.514-7.04,19.312-8.635c4.802-1.127,9.866-1.335,14.78-1.53 c0.523-0.021,0.525-0.797,0-0.813c-4.978-0.141-10.138,0.48-14.982,1.608c-6.86,1.598-13.349,5.407-19.448,8.789 c-6.427,3.564-12.428,7.873-18.057,12.586c-2.848,2.385-5.426,5.037-7.997,7.711c-2.517,2.618-5.205,5.116-7.337,8.068 C83.63,96.261,83.772,96.34,83.834,96.257L83.834,96.257z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M143.791,25.185c0.569,3.688,0.921,7.346,0.636,11.075c-0.305,3.985-1.725,7.682-3.395,11.271 c-1.404,3.018-2.946,5.994-5.27,8.406c-2.082,2.161-4.542,3.855-6.891,5.698c-0.235,0.185,0.066,0.549,0.312,0.405 c6.092-3.561,9.808-8.787,12.684-15.075c3.253-7.112,3.436-14.248,2.231-21.864C144.067,24.896,143.759,24.983,143.791,25.185 L143.791,25.185z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M163.397,188.465c2.056-1.608,5.222-1.6,7.705-1.698c2.568-0.101,5.144-0.003,7.713-0.046 c6.729-0.112,13.581-0.543,20.219-1.68c6.045-1.036,11.52-3.302,15.836-7.735c3.84-3.945,5.686-10.901,5.341-16.292 c-0.033-0.509-0.789-0.518-0.797,0c-0.112,7.094-2.301,13.886-8.05,18.317c-5.292,4.079-12.328,5.032-18.771,5.723 c-6.199,0.665-12.443,1.144-18.679,1.188c-3.333,0.024-8.008-0.245-10.777,1.963C162.952,188.354,163.213,188.608,163.397,188.465 L163.397,188.465z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M219.928,150.649c-1.101-0.266-1.543,0.286-1.216,1.34c0.103,0.33,0.233,0.648,0.325,0.982 c0.12,0.431-0.68,0.662-0.954,0.79c-0.614,0.289-0.758,0.912-0.742,1.528c0.004,0.18,0.131,0.404,0.328,0.432 c0.876,0.124,1.522-0.169,2.101-0.847c-0.214,0-0.429,0-0.644,0c0.194,0.154,0.331,0.214,0.571,0.301 c-0.106-0.187-0.212-0.374-0.318-0.561c-0.12,0.821-1.371,4.596,0.438,4.549c0.958-0.025,1.587-0.737,1.464-1.673 c-0.072-0.545-0.31-1.054-0.51-1.561c-0.088-0.223-0.157-0.447-0.21-0.681c0.026,0.114,0.795,0.297,1.01,0.385 c0.192,0.079,0.376-0.085,0.439-0.25c0.032-0.068,0.065-0.137,0.097-0.206c0.096-0.116,0.161-0.305,0.057-0.442 c-0.673-0.885-1.35-1.313-2.462-0.978c0.186,0.141,0.371,0.283,0.556,0.424c0.075-0.655,0.944-1.083,1.354-1.53 c0.208-0.228,0.152-0.683-0.197-0.747c-0.722-0.132-1.238-0.046-1.825,0.407c0.184,0.238,0.367,0.476,0.551,0.714 c0.45-0.51,0.752-0.998,0.858-1.676c0.038-0.244-0.058-0.498-0.321-0.565c-0.529-0.135-1.076-0.299-1.385,0.244 c-0.189,0.333,0.199,0.761,0.54,0.54c0.2,0.034,0.4,0.068,0.601,0.102c-0.107-0.188-0.214-0.376-0.321-0.565 c-0.018,0.496-0.223,0.922-0.616,1.276c-0.394,0.452,0.188,0.999,0.644,0.644c0.345-0.086,0.691-0.173,1.037-0.26 c-0.066-0.249-0.131-0.498-0.197-0.747c-0.724,0.813-1.474,0.983-1.601,2.162c-0.03,0.283,0.304,0.501,0.556,0.424 c0.642-0.198,1.624-0.107,1.386,0.588c0.146-0.083,0.293-0.167,0.439-0.25c-0.508-0.195-1.517-0.738-1.958-0.119 c-0.377,0.529,0.013,1.242,0.222,1.757c0.159,0.393,0.403,0.886,0.344,1.322c-0.063,0.462-0.535,0.262-0.565-0.045 c-0.021-0.216,0-0.439,0.014-0.655c0.052-0.804,0.329-1.559,0.44-2.349c0.037-0.261-0.061-0.468-0.318-0.561 c-0.057-0.022-0.113-0.044-0.169-0.066c-0.182-0.143-0.47-0.205-0.644,0c-0.305,0.487-0.751,0.69-1.338,0.612 c0.149,0.149,0.298,0.298,0.447,0.447c-0.044-1.18,1.378-0.79,1.632-1.73c0.078-0.289,0.054-0.525-0.001-0.816 c-0.041-0.215-0.663-1.417-0.157-1.303C220.224,151.556,220.443,150.773,219.928,150.649L219.928,150.649z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M263.054,77.354c-4.669,4.771-7.024,10.98-9.545,17.037c-2.806,6.742-5.308,13.842-6.156,21.121 c-0.884,7.569-0.364,15.262,0.751,22.775c1.077,7.25,2.47,15.13,5.409,21.882c6.56,15.068,20.183,26.667,32.905,36.395 c5.801,4.435,11.8,8.601,17.937,12.555c0.448,0.289,0.848-0.414,0.414-0.708c-16.563-11.221-34.129-23.136-45.588-39.93 c-7.323-10.734-9.889-24.119-11.104-36.885c-0.761-8.002-0.524-16.191,1.524-23.989c1.941-7.39,4.801-14.846,8.051-21.754 c1.436-3.05,3.265-5.863,5.589-8.311C263.359,77.417,263.174,77.231,263.054,77.354L263.054,77.354z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M356.076,96.42c-1.955-2.705-4.384-5.002-6.693-7.398c-2.795-2.898-5.579-5.764-8.643-8.382 c-5.583-4.771-11.668-8.97-18.056-12.586c-6.109-3.458-12.598-7.048-19.448-8.788c-4.786-1.215-10.048-1.749-14.981-1.609 c-0.524,0.015-0.522,0.792,0,0.813c4.941,0.196,9.934,0.493,14.779,1.531c6.805,1.457,13.272,5.313,19.311,8.634 c6.39,3.515,12.393,7.754,18.018,12.383c2.631,2.165,5.065,4.508,7.469,6.919c2.765,2.772,5.748,5.424,8.103,8.565 C355.996,96.586,356.139,96.507,356.076,96.42L356.076,96.42z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M295.67,25.345c-1.217,7.7-0.923,14.656,2.231,21.865c2.786,6.368,6.838,11.747,12.922,15.323 c0.246,0.145,0.547-0.22,0.313-0.405c-2.242-1.772-4.507-3.463-6.595-5.421c-2.442-2.29-3.926-5.153-5.407-8.108 c-3.796-7.57-4.435-14.883-3.155-23.169C296.01,25.229,295.702,25.141,295.67,25.345L295.67,25.345z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M276.633,188.45c-2.662-2.121-7.075-1.909-10.283-1.957c-6.11-0.09-12.182-0.517-18.262-1.102 c-6.585-0.634-13.422-1.584-19.032-5.346c-6.261-4.199-8.586-11.527-8.701-18.787c-0.008-0.518-0.764-0.509-0.797,0 c-0.336,5.268,1.448,11.616,4.816,15.708c3.877,4.712,9.667,6.945,15.469,8.151c6.577,1.366,13.5,1.61,20.194,1.823 c2.67,0.085,5.341,0.01,8.011,0.055c2.645,0.045,6.136,0.003,8.325,1.714C276.557,188.854,276.818,188.598,276.633,188.45 L276.633,188.45z"/> </g> </g> <g> <path fill="#F9ECE6" d="M218.65,90.985c0.369,1.662-1.108,3.508,1.106,3.877c0.739,0.184,1.479-0.185,1.846-0.923 c0.554-1.108-0.367-1.662-0.553-2.77"/> <g> <path fill="#E5AB97" d="M218.455,91.04c0.16,0.952-0.254,1.859-0.181,2.805c0.061,0.779,0.73,1.119,1.413,1.272 c0.923,0.208,1.698-0.238,2.153-1.038c0.579-1.018-0.241-2.022-0.542-2.977c-0.083-0.265-0.544-0.231-0.506,0.068 c0.085,0.673,0.475,1.181,0.674,1.817c0.432,1.382-1.374,1.902-2.322,1.416c-0.6-0.308-0.378-1.233-0.306-1.753 c0.081-0.58,0.124-1.142,0.009-1.719C218.795,90.672,218.412,90.785,218.455,91.04L218.455,91.04z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M216.552,123.461c1.522,3.102,5.731,2.299,7.687,0.01c0.207-0.241-0.107-0.556-0.348-0.348 c-2.033,1.756-5.393,3.082-7.19,0.25C216.64,123.28,216.503,123.362,216.552,123.461L216.552,123.461z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M217.672,121.676c1.732,1.304,5.687,2.414,6.546-0.462c0.094-0.314-0.357-0.494-0.521-0.22 c-1.258,2.102-4.107,1.618-5.958,0.567C217.663,121.519,217.605,121.626,217.672,121.676L217.672,121.676z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M217.522,119.163c1.877,2,5.649,1.622,6.731-1.091c0.074-0.185-0.2-0.326-0.327-0.19 c-0.761,0.818-1.396,1.518-2.474,1.931c-1.333,0.51-2.762,0.143-3.804-0.776C217.563,118.96,217.442,119.078,217.522,119.163 L217.522,119.163z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M218.202,116.564c1.563,1.426,4.565,0.929,5.334-1.131c0.068-0.181-0.211-0.35-0.333-0.193 c-1.029,1.323-3.148,2.135-4.554,0.877C218.346,115.846,217.899,116.289,218.202,116.564L218.202,116.564z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M218.959,113.768c1.393,1.098,3.312,0.476,4.367-0.804c0.117-0.142-0.065-0.333-0.204-0.204 c-1.086,1.009-2.667,1.794-4.049,0.861C218.985,113.561,218.875,113.702,218.959,113.768L218.959,113.768z"/> </g> </g> <g> <g> <path fill="#E5AB97" d="M219.658,111.931c0.787,0.5,1.669,0.249,2.466-0.097c0.213-0.092,0.058-0.417-0.153-0.364 c-0.713,0.179-1.428,0.545-2.139,0.164C219.636,111.529,219.471,111.812,219.658,111.931L219.658,111.931z"/> </g> </g> <g> <g> <path fill="#FFFFFF" d="M220.375,93.068c-0.035,0.327-0.186,0.489-0.505,0.51c-0.228,0.016-0.477-0.268-0.626-0.409 c-0.232-0.218-0.579,0-0.516,0.3c0.137,0.655,0.697,0.952,1.334,0.857c0.548-0.082,0.813-0.79,0.812-1.259 C220.874,92.739,220.408,92.754,220.375,93.068L220.375,93.068z"/> </g> </g> <g> <g> <path fill="#FFFFFF" d="M219.107,101.611c0.049-0.361,0.2-0.653,0.331-0.988c0.115-0.295,0.373-0.305,0.678-0.333 c0.277-0.026,0.536,0.017,0.799,0.102c0.25,0.081,0.383,0.297,0.609,0.411c0.267,0.134,0.694-0.023,0.658-0.378 c-0.093-0.933-1.291-1.198-2.066-1.138c-0.414,0.032-0.833,0.175-1.156,0.439c-0.449,0.368-0.368,1.299-0.344,1.819 C218.628,101.813,219.067,101.902,219.107,101.611L219.107,101.611z"/> </g> </g> <path fill="none" stroke="#1D1D1B" stroke-width="0.5" d="M323.154,137.694"/>';
+/* plaats in de tekening: uitsnede 185..255 × 70..165 van het origineel, vergroot 3,3 keer */
+function vu(u, v) { return [106.5 + (u - 185) * 3.3, 58 + (v - 70) * 3.3]; }
+function mv(x, y) { return [612 + (x - 572) * 0.88, 52 + (y - 46) * 0.88]; }
+var UIT_V = {clitoris: vu(220, 92.4), plasopening_v: vu(220, 101.4), vaginaopening: vu(220, 117.5), binnenschaamlippen: vu(211.2, 116), schaamlippen: vu(200.5, 112), anus: vu(220, 153.6)};
+var MAN_VOOR = (function () {
+  var mx = 572, R = '#E5AB97', H = '#F9ECE6', s = '';
+  /* onderbuik en bovenbenen */
+  s += '<path d="M432 46 L712 46 L716 432 L428 432 Z" fill="' + H + '"/>';
+  s += '<path d="M466 84 C492 124 512 158 532 196 M678 84 C652 124 632 158 612 196" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M524 232 C512 300 508 370 506 432 M620 232 C632 300 636 370 638 432" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  /* balzak met naad en rimpels */
+  s += '<g class="vp-u-balzak"><path d="M534 190 C518 232 516 290 534 318 C548 340 566 340 572 330 C578 340 596 340 610 318 C628 290 626 232 610 190 Z" fill="#F4DDD2" stroke="' + R + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+    '<path d="M572 268 q-4 10 0 20 q4 10 0 20 q-3 8 0 20" stroke="' + R + '" stroke-width="1.6" fill="none"/>' +
+    [[534, 258, 12], [532, 290, 12], [544, 318, 10], [610, 258, -12], [612, 290, -12], [600, 318, -10]].map(function (r) { return '<path d="M' + r[0] + ' ' + r[1] + ' q' + f1(r[2] * 0.5) + ' -4 ' + r[2] + ' 0" stroke="' + R + '" stroke-width="1.4" fill="none" opacity=".8"/>'; }).join('') + '</g>';
+  /* penis: hangt slap omlaag, voorhuid over een deel van de eikel */
+  s += '<path d="M555 112 C554 170 552 226 553 262 L591 262 C592 226 590 170 589 112 Z" fill="' + H + '"/>';
+  s += '<path d="M555 124 C554 176 552 228 553 262 M589 124 C590 176 592 228 591 262" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M556 270 C553 292 563 306 572 306 C581 306 591 292 588 270 Z" fill="#EFC3B6" stroke="' + R + '" stroke-width="2.6" stroke-linejoin="round"/>';
+  s += '<path d="M553 250 L553 274 C560 288 584 288 591 274 L591 250 Z" fill="' + H + '"/><path d="M553 250 L553 274 C560 288 584 288 591 274 L591 250" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linejoin="round"/>';
+  s += '<path d="M566 279 q6 3 12 0" stroke="' + R + '" stroke-width="1.4" fill="none"/>';
+  s += '<path d="M572 296 L572 304" stroke="#B1877B" stroke-width="3" stroke-linecap="round"/>';
+  return s;
+})();
 F.uitwendig = function (opt) {
   opt = opt || {};
-  var s = svgOpen('0 0 760 440', 'Uitwendige geslachtsorganen, schematisch. Links de vulva van onderen gezien, rechts de penis en de balzak van voren gezien.', 'vp-plaat' + (opt.namen === false ? ' zonder-namen' : '') + (opt.klik ? ' klik' : ''));
-  var cx = 200;
+  var s = svgOpen('0 0 800 440', 'Uitwendige geslachtsorganen. Links de vulva van onderen gezien, rechts de penis en de balzak van voren gezien.', 'vp-plaat' + (opt.namen === false ? ' zonder-namen' : '') + (opt.klik ? ' klik' : ''));
+  var cx = 222, mx = 612, V = UIT_V;
+  s += '<svg x="106.5" y="58" width="231" height="313.5" viewBox="185 70 70 95" overflow="hidden">' + VULVA_CRUK + '</svg>';
   s += T(cx, 26, 'vulva (van onderen gezien)', 'middle', 'vet');
-  s += '<path d="M' + cx + ' 58 C' + (cx - 78) + ' 92 ' + (cx - 86) + ' 300 ' + cx + ' 348 C' + (cx + 86) + ' 300 ' + (cx + 78) + ' 92 ' + cx + ' 58 Z" fill="' + K.huid + '" stroke="' + K.huidRand + '" stroke-width="2"/>';
-  s += '<path d="M' + cx + ' 96 C' + (cx - 44) + ' 132 ' + (cx - 46) + ' 278 ' + cx + ' 318 C' + (cx + 46) + ' 278 ' + (cx + 44) + ' 132 ' + cx + ' 96 Z" fill="#e7a3a3" stroke="#b5636a" stroke-width="1.6"/>';
-  s += '<path d="M' + cx + ' 128 C' + (cx - 20) + ' 162 ' + (cx - 21) + ' 268 ' + cx + ' 300 C' + (cx + 21) + ' 268 ' + (cx + 20) + ' 162 ' + cx + ' 128 Z" fill="#f8dada"/>';
-  s += '<path d="M' + (cx - 12) + ' 122 Q' + cx + ' 102 ' + (cx + 12) + ' 122" stroke="#b5636a" stroke-width="2" fill="none"/><circle cx="' + cx + '" cy="124" r="6.5" fill="#d36b78" stroke="#a24855"/>';
-  s += '<ellipse cx="' + cx + '" cy="170" rx="2.6" ry="4.5" fill="#7a3440"/>';
-  s += '<ellipse cx="' + cx + '" cy="236" rx="12" ry="27" fill="#b9545e" stroke="#8d3a44" stroke-width="1.5"/>';
-  s += '<circle cx="' + cx + '" cy="392" r="10" fill="#d9a48c" stroke="' + K.huidRand + '" stroke-width="1.6"/><circle cx="' + cx + '" cy="392" r="3" fill="#8a5a48"/>';
-  var mx = 572;
+  s += '<g transform="translate(612 52) scale(.88) translate(-572 -46)">' + MAN_VOOR + '</g>';
   s += T(mx, 26, 'penis en balzak (van voren)', 'middle', 'vet');
-  s += '<ellipse cx="' + (mx - 38) + '" cy="236" rx="40" ry="48" fill="#ebbaa3" stroke="' + K.huidRand + '" stroke-width="2"/><ellipse cx="' + (mx + 38) + '" cy="236" rx="40" ry="48" fill="#ebbaa3" stroke="' + K.huidRand + '" stroke-width="2"/>';
-  s += '<ellipse cx="' + (mx - 38) + '" cy="240" rx="22" ry="29" fill="none" stroke="' + K.huidRand + '" stroke-width="1.4" stroke-dasharray="4 4"/><ellipse cx="' + (mx + 38) + '" cy="240" rx="22" ry="29" fill="none" stroke="' + K.huidRand + '" stroke-width="1.4" stroke-dasharray="4 4"/>';
-  s += '<path d="M' + (mx - 22) + ' 72 L' + (mx - 22) + ' 268 L' + (mx + 22) + ' 268 L' + (mx + 22) + ' 72 Z" fill="' + K.huid + '" stroke="' + K.huidRand + '" stroke-width="2"/>';
-  s += '<ellipse cx="' + mx + '" cy="290" rx="25" ry="28" fill="#e9a6a2" stroke="' + K.huidRand + '" stroke-width="2"/>';
-  s += '<path d="M' + (mx - 25) + ' 268 C' + (mx - 26) + ' 286 ' + (mx + 26) + ' 286 ' + (mx + 25) + ' 268 L' + (mx + 22) + ' 262 L' + (mx - 22) + ' 262 Z" fill="' + K.huid + '" stroke="' + K.huidRand + '" stroke-width="2"/>';
-  s += '<path d="M' + mx + ' 306 L' + mx + ' 316" stroke="#7a3440" stroke-width="3" stroke-linecap="round"/>';
   if (opt.klik) {
-    s += '<g class="vp-hit" data-id="schaamlippen"><path d="M' + cx + ' 58 C' + (cx - 78) + ' 92 ' + (cx - 86) + ' 300 ' + cx + ' 348 C' + (cx + 86) + ' 300 ' + (cx + 78) + ' 92 ' + cx + ' 58 Z" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="binnenschaamlippen"><path d="M' + cx + ' 96 C' + (cx - 44) + ' 132 ' + (cx - 46) + ' 278 ' + cx + ' 318 C' + (cx + 46) + ' 278 ' + (cx + 44) + ' 132 ' + cx + ' 96 Z" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="vaginaopening"><ellipse cx="' + cx + '" cy="236" rx="15" ry="30" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="plasopening_v"><circle cx="' + cx + '" cy="170" r="10" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="clitoris"><circle cx="' + cx + '" cy="122" r="12" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="anus"><circle cx="' + cx + '" cy="392" r="14" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="balzak_u"><path d="M' + (mx - 78) + ' 236 C' + (mx - 78) + ' 170 ' + (mx + 78) + ' 170 ' + (mx + 78) + ' 236 C' + (mx + 78) + ' 300 ' + (mx - 78) + ' 300 ' + (mx - 78) + ' 236 Z" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="penis_u"><rect x="' + (mx - 22) + '" y="72" width="44" height="186" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="voorhuid_u"><rect x="' + (mx - 26) + '" y="258" width="52" height="22" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="eikel_u"><ellipse cx="' + mx + '" cy="296" rx="22" ry="16" class="vp-hitvlak"/></g>';
-    s += '<g class="vp-hit" data-id="plasopening_m"><circle cx="' + mx + '" cy="314" r="9" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="schaamlippen"><ellipse cx="' + f1(V.schaamlippen[0]) + '" cy="' + f1(V.schaamlippen[1]) + '" rx="16" ry="40" class="vp-hitvlak"/><ellipse cx="' + f1(2 * cx - V.schaamlippen[0]) + '" cy="' + f1(V.schaamlippen[1]) + '" rx="16" ry="40" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="binnenschaamlippen"><ellipse cx="' + f1(V.binnenschaamlippen[0]) + '" cy="' + f1(V.binnenschaamlippen[1]) + '" rx="10" ry="34" class="vp-hitvlak"/><ellipse cx="' + f1(2 * cx - V.binnenschaamlippen[0]) + '" cy="' + f1(V.binnenschaamlippen[1]) + '" rx="10" ry="34" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="vaginaopening"><ellipse cx="' + cx + '" cy="' + f1(V.vaginaopening[1]) + '" rx="12" ry="24" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="plasopening_v"><circle cx="' + cx + '" cy="' + f1(V.plasopening_v[1]) + '" r="10" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="clitoris"><circle cx="' + cx + '" cy="' + f1(V.clitoris[1]) + '" r="11" class="vp-hitvlak"/></g>';
+    s += '<g class="vp-hit" data-id="anus"><circle cx="' + cx + '" cy="' + f1(V.anus[1]) + '" r="16" class="vp-hitvlak"/></g>';
+    s += '<g transform="translate(612 52) scale(.88) translate(-572 -46)">' +
+      '<g class="vp-hit" data-id="balzak_u"><path d="M534 190 C518 232 516 290 534 318 C548 340 566 340 572 330 C578 340 596 340 610 318 C628 290 626 232 610 190 Z" class="vp-hitvlak"/></g>' +
+      '<g class="vp-hit" data-id="penis_u"><rect x="552" y="112" width="40" height="138" class="vp-hitvlak"/></g>' +
+      '<g class="vp-hit" data-id="voorhuid_u"><rect x="550" y="250" width="44" height="32" class="vp-hitvlak"/></g>' +
+      '<g class="vp-hit" data-id="eikel_u"><ellipse cx="572" cy="294" rx="16" ry="10" class="vp-hitvlak"/></g>' +
+      '<g class="vp-hit" data-id="plasopening_m"><circle cx="572" cy="302" r="7" class="vp-hitvlak"/></g></g>';
   }
   s += '<g class="vp-namen">' +
-    deel('clitoris', 'eikel van de clitoris', lbl(cx - 110, 112, 'eikel van de', 'end', cx - 6, 122) + '<text class="halo" x="' + (cx - 110) + '" y="130" text-anchor="end">clitoris</text>') +
-    deel('plasopening_v', 'plasbuisopening', lbl(cx + 110, 160, 'plasbuisopening', 'start', cx + 3, 170)) +
-    deel('binnenschaamlippen', 'binnenste schaamlippen', lbl(cx - 110, 200, 'binnenste', 'end', cx - 30, 210) + '<text class="halo" x="' + (cx - 110) + '" y="218" text-anchor="end">schaamlip</text>') +
-    deel('vaginaopening', 'vaginaopening', lbl(cx + 110, 244, 'vaginaopening', 'start', cx + 11, 240)) +
-    deel('schaamlippen', 'buitenste schaamlippen', lbl(cx - 110, 290, 'buitenste', 'end', cx - 58, 284) + '<text class="halo" x="' + (cx - 110) + '" y="308" text-anchor="end">schaamlip</text>') +
-    deel('anus', 'anus', lbl(cx + 110, 396, 'anus', 'start', cx + 10, 392)) +
-    deel('penis_u', 'penis', lbl(mx - 100, 130, 'penis', 'end', mx - 20, 130)) +
-    deel('voorhuid_u', 'voorhuid', lbl(mx + 100, 262, 'voorhuid', 'start', mx + 24, 272)) +
-    deel('eikel_u', 'eikel', lbl(mx - 100, 300, 'eikel', 'end', mx - 18, 296)) +
-    deel('plasopening_m', 'plasbuisopening', lbl(mx - 100, 350, 'plasbuisopening', 'end', mx - 2, 314)) +
-    deel('balzak_u', 'balzak met teelballen', lbl(mx + 100, 196, 'balzak met', 'start', mx + 62, 206) + '<text class="halo" x="' + (mx + 100) + '" y="214">teelballen</text>') +
+    deel('clitoris', 'eikel van de clitoris', lbl(cx - 122, 150, 'eikel van de', 'end', V.clitoris[0], V.clitoris[1]) + '<text class="halo" x="' + (cx - 122) + '" y="168" text-anchor="end">clitoris</text>') +
+    deel('plasopening_v', 'plasbuisopening', lbl(cx + 124, 172, 'plasbuisopening', 'start', V.plasopening_v[0] + 2, V.plasopening_v[1])) +
+    deel('binnenschaamlippen', 'binnenste schaamlippen', lbl(cx - 122, 222, 'binnenste', 'end', V.binnenschaamlippen[0], V.binnenschaamlippen[1] - 8) + '<text class="halo" x="' + (cx - 122) + '" y="240" text-anchor="end">schaamlip</text>') +
+    deel('vaginaopening', 'vaginaopening', lbl(cx + 124, 262, 'vaginaopening', 'start', V.vaginaopening[0] + 4, V.vaginaopening[1])) +
+    deel('schaamlippen', 'buitenste schaamlippen', lbl(cx - 122, 300, 'buitenste', 'end', V.schaamlippen[0], V.schaamlippen[1] + 20) + '<text class="halo" x="' + (cx - 122) + '" y="318" text-anchor="end">schaamlip</text>') +
+    deel('anus', 'anus', lbl(cx + 124, 376, 'anus', 'start', V.anus[0] + 4, V.anus[1])) +
+    deel('penis_u', 'penis', lbl(708, 150, 'penis', 'start', mv(589, 170)[0], mv(589, 170)[1])) +
+    deel('balzak_u', 'balzak met teelballen', lbl(708, 214, 'balzak met', 'start', mv(612, 250)[0], mv(612, 250)[1]) + '<text class="halo" x="708" y="232">teelballen</text>') +
+    deel('voorhuid_u', 'voorhuid', lbl(708, 290, 'voorhuid', 'start', mv(591, 266)[0], mv(591, 266)[1])) +
+    deel('plasopening_m', 'plasbuisopening', lbl(708, 350, 'plasbuis-', 'start', mv(572, 302)[0] + 1, mv(572, 302)[1]) + '<text class="halo" x="708" y="368">opening</text>') +
+    deel('eikel_u', 'eikel', lbl(506, 330, 'eikel', 'end', mv(562, 294)[0], mv(562, 294)[1])) +
     '</g>';
   s += '</svg>';
   return {svg: s, start: function (root) { return koppelDelen(root, opt, UIT_DELEN); }};
@@ -485,12 +624,14 @@ F.weg = function (opt) {
       [0.62, 'Wordt de eicel niet bevrucht, dan sterft hij na 12 tot 24 uur.', ['eileider']],
       [0.9, 'Het baarmoederslijmvlies is dik geworden. Hierin kan een bevruchte eicel innestelen.', ['baarmoeder', 'slijmvlies']]
     ] : [
-      [0, 'In de teelbal ontstaan zaadcellen.', ['teelbal']],
-      [0.08, 'In de bijbal worden de zaadcellen bewaard.', ['bijbal']],
-      [0.18, 'Bij een zaadlozing gaan ze door de zaadleider omhoog.', ['zaadleider']],
-      [0.62, 'Het zaadblaasje voegt vocht toe met suikers.', ['zaadblaasje']],
-      [0.73, 'De prostaat voegt vocht toe. Zaadcellen met vocht heet nu sperma.', ['prostaat']],
-      [0.8, 'Het sperma gaat door de plasbuis in de penis naar buiten.', ['plasbuis', 'penis']]
+      [0, 'Bij opwinding stroomt er extra bloed naar de zwellichamen van de penis.', ['zwellichaam']],
+      [0.11, 'De zwellichamen lopen vol bloed. De penis wordt groter en stijf en komt omhoog: een erectie.', ['zwellichaam', 'penis']],
+      [0.25, 'In de teelbal ontstaan zaadcellen.', ['teelbal']],
+      [0.31, 'In de bijbal worden de zaadcellen bewaard.', ['bijbal']],
+      [0.38, 'Bij een zaadlozing gaan ze door de zaadleider omhoog.', ['zaadleider']],
+      [0.7, 'Het zaadblaasje voegt vocht toe met suikers.', ['zaadblaasje']],
+      [0.78, 'De prostaat voegt vocht toe. Zaadcellen met vocht heet nu sperma.', ['prostaat']],
+      [0.83, 'Het sperma gaat door de plasbuis in de stijve penis naar buiten.', ['plasbuis', 'penis']]
     ];
     var n = opt.wie === 'vrouw' ? 1 : 9, cellen = [];
     for (var i = 0; i < n; i++) {
@@ -505,7 +646,7 @@ F.weg = function (opt) {
       follikel.setAttribute('cx', vx(-166)); follikel.setAttribute('cy', 194); follikel.setAttribute('fill', '#fbe9d6'); follikel.setAttribute('stroke', '#c99a70');
       laag.insertBefore(follikel, laag.firstChild);
     }
-    var duur = 14, vorige = -1;
+    var duur = opt.wie === 'vrouw' ? 14 : 20, vorige = -1, ePen = -1;
     function tick(t) {
       var p = t / duur, stap = 0;
       STAP.forEach(function (s, k) { if (p >= s[0]) stap = k; });
@@ -527,14 +668,19 @@ F.weg = function (opt) {
         c.setAttribute('opacity', p > 0.62 ? f1(Math.max(0.15, 1 - fase(p, 0.62, 0.8))) : 1);
         return;
       }
+      /* eerst de erectie, dan de zaadcellen */
+      var e = zacht(fase(t, 0.6, 4.6));
+      if (Math.abs(e - ePen) > 0.004) { ePen = e; zetPenis(svg, e); }
+      var pz = fase(t, 5, duur);
       cellen.forEach(function (c, k) {
-        var pp = klem(p * 1.1 - k * 0.012, 0, 1), d = L * pp, a = route.getPointAtLength(d), b = route.getPointAtLength(Math.min(L, d + 2));
+        c.setAttribute('opacity', t < 5 ? 0 : 1);
+        var pp = klem(pz * 1.1 - k * 0.012, 0, 1), d = L * pp, a = route.getPointAtLength(d), b = route.getPointAtLength(Math.min(L, d + 2));
         var hoek = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
         var golf = Math.sin(t * 9 + k) * 2.2;
         zetZaad(c, a.x + golf * Math.cos((hoek + 90) * Math.PI / 180), a.y + golf * Math.sin((hoek + 90) * Math.PI / 180), hoek, 1.15);
       });
-      var dv = p > 0.62 ? '<circle cx="470" cy="210" r="' + f1(6 + 10 * fase(p, 0.62, 0.7)) + '" fill="#c9b8e8" opacity=".55"/>' : '';
-      dv += p > 0.73 ? '<circle cx="402" cy="256" r="' + f1(6 + 10 * fase(p, 0.73, 0.8)) + '" fill="#e3c9e0" opacity=".6"/>' : '';
+      var dv = pz > 0.62 ? '<circle cx="470" cy="214" r="' + f1(6 + 10 * fase(pz, 0.62, 0.7)) + '" fill="#c9b8e8" opacity=".55"/>' : '';
+      dv += pz > 0.73 ? '<circle cx="402" cy="256" r="' + f1(6 + 10 * fase(pz, 0.73, 0.8)) + '" fill="#e3c9e0" opacity=".6"/>' : '';
       vocht.innerHTML = dv;
     }
     var sp = speler(root, tick, {duur: duur, stil: duur * 0.85, knop: opt.knop});
@@ -768,32 +914,49 @@ function kindje(s, w) {
     '<circle cx="' + f1(-s * 0.22) + '" cy="' + f1(-s * 0.28) + '" r="' + f1(Math.max(1.2, s * 0.016)) + '" fill="#5a3a2a"/>' +
     '<path d="M' + P(-0.02, -0.26) + ' q' + f1(s * 0.03) + ' ' + f1(s * 0.03) + ' 0 ' + f1(s * 0.06) + '" stroke="' + rand + '" stroke-width="1.4" fill="none"/>';
 }
+/* omtrek van de baarmoeder als peer: hals onderaan op (cx, yh), bolle bovenkant op yh - H, halve breedte W */
+function peer(cx, yh, W, H, hals) {
+  var t = yh - H;
+  return 'M' + f1(cx - hals) + ' ' + f1(yh) +
+    ' C' + f1(cx - hals - W * 0.25) + ' ' + f1(yh - H * 0.12) + ' ' + f1(cx - W) + ' ' + f1(yh - H * 0.34) + ' ' + f1(cx - W) + ' ' + f1(yh - H * 0.6) +
+    ' C' + f1(cx - W) + ' ' + f1(t + H * 0.12) + ' ' + f1(cx - W * 0.55) + ' ' + f1(t) + ' ' + f1(cx) + ' ' + f1(t) +
+    ' C' + f1(cx + W * 0.55) + ' ' + f1(t) + ' ' + f1(cx + W) + ' ' + f1(t + H * 0.12) + ' ' + f1(cx + W) + ' ' + f1(yh - H * 0.6) +
+    ' C' + f1(cx + W) + ' ' + f1(yh - H * 0.34) + ' ' + f1(cx + hals + W * 0.25) + ' ' + f1(yh - H * 0.12) + ' ' + f1(cx + hals) + ' ' + f1(yh) + ' Z';
+}
 F.zwanger = function (opt) {
   opt = opt || {};
-  var w = klem(opt.week || 8, 4, 38), cm = lengte(w);
-  var s = svgOpen('0 0 760 470', 'Een ongeboren kind van ' + w + ' weken na de bevruchting in de baarmoeder. Het is ongeveer ' + String(Math.round(cm * 10) / 10).replace('.', ',') + ' centimeter lang.');
-  var cx = 250, cy = 236, R = 70 + 125 * Math.pow((w - 4) / 34, 0.8);
-  s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f1(R + 14) + '" ry="' + f1(R * 1.08 + 14) + '" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
-  s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + f1(R) + '" ry="' + f1(R * 1.08) + '" fill="' + K.water + '" stroke="#7aa6d6" stroke-width="2" stroke-dasharray="' + (w < 8 ? '0' : '0') + '"/>';
-  /* baarmoederhals onderaan */
-  s += '<rect x="' + (cx - 16) + '" y="' + f1(cy + R * 1.08 + 8) + '" width="32" height="' + f1(Math.max(14, 470 - (cy + R * 1.08 + 8))) + '" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
-  s += '<rect x="' + (cx - 3) + '" y="' + f1(cy + R * 1.08 + 8) + '" width="6" height="' + f1(Math.max(14, 470 - (cy + R * 1.08 + 8))) + '" fill="' + K.holte + '"/>';
-  /* placenta rechtsboven aan de wand */
-  var pa = -0.7, px0 = cx + Math.cos(pa) * R * 0.94, py0 = cy + Math.sin(pa) * R * 1.02, pr = Math.max(10, R * 0.32);
-  s += '<ellipse cx="' + f1(px0) + '" cy="' + f1(py0) + '" rx="' + f1(pr) + '" ry="' + f1(pr * 0.42) + '" transform="rotate(' + f1(pa * 180 / Math.PI + 90) + ' ' + f1(px0) + ' ' + f1(py0) + ')" fill="' + K.placenta + '" stroke="#7d2a40" stroke-width="2"/>';
-  var sz = Math.min(R * 1.7, 4 + 5.2 * cm), omlaag = w >= 32;
-  var kx = cx - R * 0.05, ky = cy + (omlaag ? R * 0.12 : 0);
-  /* navelstreng */
+  var w = klem(opt.week || 8, 4, 38), cm = lengte(w), g = Math.pow((w - 4) / 34, 0.85);
+  var s = svgOpen('0 0 760 470', 'Een ongeboren kind van ' + w + ' weken na de bevruchting in de baarmoeder. Het is ongeveer ' + String(Math.round(cm * 10) / 10).replace('.', ',') + ' centimeter lang. De baarmoeder groeit mee: aan het begin is hij klein als een peer, aan het eind reikt hij bijna tot de ribben.');
+  var cx = 250, yh = 392;                      /* hier gaat de baarmoeder over in de hals */
+  var W = 62 + 145 * g, H = 112 + 250 * g;     /* buitenmaat */
+  var wand = lerp(15, 10, g), hals = 24;
+  /* vagina en baarmoederhals onderaan */
+  s += '<path d="M' + (cx - 40) + ' 470 C' + (cx - 44) + ' 450 ' + (cx - 44) + ' 430 ' + (cx - 26) + ' 420 L' + (cx + 26) + ' 420 C' + (cx + 44) + ' 430 ' + (cx + 44) + ' 450 ' + (cx + 40) + ' 470 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
+  s += '<path d="M' + (cx - 30) + ' 470 C' + (cx - 34) + ' 452 ' + (cx - 32) + ' 438 ' + (cx - 24) + ' 434 L' + (cx + 24) + ' 434 C' + (cx + 32) + ' 438 ' + (cx + 34) + ' 452 ' + (cx + 30) + ' 470 Z" fill="' + K.holte + '"/>';
+  s += '<path class="vp-bm" d="' + peer(cx, yh, W, H, hals) + ' M' + (cx - hals) + ' ' + yh + ' L' + (cx - 22) + ' 432 C' + (cx - 22) + ' 444 ' + (cx - 12) + ' 448 ' + cx + ' 448 C' + (cx + 12) + ' 448 ' + (cx + 22) + ' 444 ' + (cx + 22) + ' 432 L' + (cx + hals) + ' ' + yh + ' Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
+  /* kanaal in de hals met slijmprop, en de baarmoedermond */
+  s += '<rect x="' + (cx - 3) + '" y="' + (yh - 4) + '" width="6" height="' + (448 - yh + 4) + '" fill="#efd9a8"/><ellipse cx="' + cx + '" cy="448" rx="6" ry="2.6" fill="#8d3a44"/>';
+  /* binnenkant: vruchtzak met vruchtwater */
+  var Wi = W - wand, Hi = H - wand * 1.6, yi = yh - wand * 0.6;
+  s += '<path d="' + peer(cx, yi, Wi, Hi, 6) + '" fill="' + K.water + '" stroke="#7aa6d6" stroke-width="2"/>';
+  /* placenta rechtsboven tegen de wand */
+  var pr = Math.max(9, Wi * 0.34), pcx = cx + Wi * 0.52, pcy = (yi - Hi) + Hi * 0.04 + pr * 0.3;
+  s += '<ellipse cx="' + f1(pcx) + '" cy="' + f1(pcy) + '" rx="' + f1(pr) + '" ry="' + f1(pr * 0.38) + '" transform="rotate(16 ' + f1(pcx) + ' ' + f1(pcy) + ')" fill="' + K.placenta + '" stroke="#7d2a40" stroke-width="2"/>';
+  /* kindje in het midden van de vruchtzak */
+  var midY = yi - Hi * 0.5, ruimte = Math.min(Wi * 1.7, Hi * 0.9);
+  var sz = Math.min(ruimte, 4 + 5.2 * cm), omlaag = w >= 32;
+  var kx = cx - Wi * 0.05, ky = midY + (omlaag ? Hi * 0.08 : 0);
   var bx = kx + (omlaag ? sz * 0.02 : -sz * 0.02), by = ky + (omlaag ? -sz * 0.2 : sz * 0.2);
-  s += '<path d="M' + f1(bx) + ' ' + f1(by) + ' C' + f1(bx + R * 0.35) + ' ' + f1(by + R * 0.3) + ' ' + f1(px0 - R * 0.1) + ' ' + f1(py0 + R * 0.45) + ' ' + f1(px0 - pr * 0.25) + ' ' + f1(py0 + pr * 0.1) + '" stroke="#9c6fc0" stroke-width="' + f1(Math.max(3, sz * 0.035)) + '" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M' + f1(bx) + ' ' + f1(by) + ' C' + f1(bx + Wi * 0.35) + ' ' + f1(by + Hi * 0.15) + ' ' + f1(pcx - Wi * 0.1) + ' ' + f1(pcy + Hi * 0.25) + ' ' + f1(pcx - pr * 0.25) + ' ' + f1(pcy + pr * 0.1) + '" stroke="#9c6fc0" stroke-width="' + f1(Math.max(3, sz * 0.035)) + '" fill="none" stroke-linecap="round"/>';
   s += '<g transform="translate(' + f1(kx) + ' ' + f1(ky) + ')' + (omlaag ? ' rotate(180)' : '') + '">' + kindje(sz, w) + '</g>';
-  s += lbl(560, 70, 'baarmoederwand', 'start', cx + R * 0.72 + 10, cy - R * 0.85);
-  s += lbl(560, 120, 'placenta', 'start', px0 + 4, py0);
-  s += lbl(560, 180, 'navelstreng', 'start', px0 - R * 0.2, py0 + R * 0.4);
-  s += lbl(560, 240, 'vruchtvliezen', 'start', cx + R * 0.99, cy + R * 0.2);
-  s += lbl(560, 300, 'vruchtwater', 'start', cx + R * 0.7, cy + R * 0.55);
+  /* namen */
+  s += lbl(560, 70, 'baarmoederwand', 'start', cx + W - wand * 0.5, yh - H * 0.6);
+  s += lbl(560, 120, 'placenta', 'start', pcx + 4, pcy);
+  s += lbl(560, 180, 'navelstreng', 'start', (bx + pcx) / 2 + Wi * 0.1, (by + pcy) / 2 + Hi * 0.1);
+  s += lbl(560, 240, 'vruchtvliezen', 'start', cx + Wi - 1, yi - Hi * 0.45);
+  s += lbl(560, 300, 'vruchtwater', 'start', cx + Wi * 0.55, yi - Hi * 0.2);
   s += lbl(560, 360, w < 8 ? 'embryo' : 'foetus', 'start', kx + sz * 0.2, ky);
-  s += lbl(560, 430, 'baarmoedermond', 'start', cx + 14, 460);
+  s += lbl(560, 420, 'baarmoedermond', 'start', cx + 6, 448);
   s += '</svg>';
   return {svg: s, cm: cm, vrucht: vrucht(cm)};
 };
@@ -905,11 +1068,61 @@ var MIDDELEN = {
   sterilisatie_v: {naam: 'sterilisatie (vrouw)', blok: [3], soa: false, tekst: 'Een arts sluit de eileiders af. Zaadcel en eicel kunnen elkaar niet meer bereiken.', gebruik: 'Een operatie. Bijna niet terug te draaien.'},
   morningafter: {naam: 'morning-afterpil', blok: [1], soa: false, nood: true, tekst: 'Een noodmiddel na onveilige seks. Hij stelt de eisprong uit. Zo kunnen zaadcellen de eicel niet bevruchten.', gebruik: 'Zo snel mogelijk na de seks, uiterlijk binnen 3 tot 5 dagen. Zonder recept bij drogist of apotheek. Geen gewoon voorbehoedsmiddel.'}
 };
+/* voorbeelden: hoe zien de middelen eruit? (eigen tekeningen) */
+function middelPlaatje(k) {
+  var r = '#5b6474', s = '';
+  function bij(x, y, t) { return T(x, y, t, 'middle', 'k zacht'); }
+  function spiraal(x, y, koper) {
+    var g = '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<path d="M-38 -44 C-20 -54 20 -54 38 -44" stroke="' + r + '" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-38 -44 C-20 -54 20 -54 38 -44" stroke="#f4f4f4" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+      '<rect x="-4.5" y="-50" width="9" height="88" rx="4" fill="#f4f4f4" stroke="' + r + '" stroke-width="1.4"/>';
+    if (koper) for (var i = 0; i < 9; i++) g += '<path d="M-6 ' + (-34 + i * 7) + ' l12 3" stroke="#b8732e" stroke-width="3" stroke-linecap="round"/>';
+    else g += '<rect x="-8" y="-38" width="16" height="50" rx="7" fill="#e8eef7" stroke="#7d8db0" stroke-width="1.6"/>';
+    g += '<path d="M-1 38 C-4 56 2 70 -3 86 M2 38 C5 56 0 70 4 86" stroke="#6b4a2a" stroke-width="1.3" fill="none"/></g>';
+    return g;
+  }
+  if (k === 'condoom') {
+    s += '<g transform="translate(220 92)"><rect x="-52" y="-52" width="104" height="104" rx="8" fill="#3a63b8"/><path d="M-52 -52 h104 v8 h-104z M-52 44 h104 v8 h-104z" fill="#2c4d93"/><circle r="30" fill="none" stroke="#5e82cc" stroke-width="6"/><circle r="22" fill="none" stroke="#5e82cc" stroke-width="2"/></g>' + bij(220, 170, 'verpakt');
+    s += '<g transform="translate(380 92)"><circle r="34" fill="#f3e9c8" stroke="#b9a46a" stroke-width="2"/><circle r="24" fill="#fff" stroke="#b9a46a" stroke-width="1.5"/><circle r="27" fill="none" stroke="#d8c78f" stroke-width="5"/><circle r="9" fill="#f3e9c8" stroke="#b9a46a" stroke-width="1.5"/></g>' + bij(380, 170, 'opgerold');
+    s += '<g transform="translate(540 92)"><path d="M-20 52 L-20 -38 C-20 -58 20 -58 20 -38 L20 52" fill="#f3e9c8" fill-opacity=".85" stroke="#b9a46a" stroke-width="2"/><path d="M-9 -52 C-9 -66 9 -66 9 -52" fill="#f3e9c8" stroke="#b9a46a" stroke-width="2"/><rect x="-26" y="48" width="52" height="10" rx="5" fill="#e6d59e" stroke="#b9a46a" stroke-width="2"/></g>' + bij(540, 170, 'uitgerold');
+  } else if (k === 'vrouwencondoom') {
+    s += '<g transform="translate(380 90)"><ellipse cx="-120" cy="0" rx="14" ry="44" fill="none" stroke="#b9a46a" stroke-width="5"/><path d="M-120 -44 C-40 -52 60 -40 104 -22 C124 -12 124 12 104 22 C60 40 -40 52 -120 44" fill="#f3e9c8" fill-opacity=".7" stroke="#b9a46a" stroke-width="2"/><ellipse cx="96" cy="0" rx="9" ry="20" fill="none" stroke="#b9a46a" stroke-width="4"/></g>' + bij(260, 170, 'buitenste ring (blijft buiten)') + bij(476, 170, 'binnenste ring (gaat naar binnen)');
+  } else if (k === 'pil' || k === 'morningafter') {
+    if (k === 'pil') {
+      s += '<g transform="translate(220 22)"><rect width="320" height="136" rx="12" fill="#e9edf3" stroke="#9aa3b2" stroke-width="2"/>';
+      var dagen = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
+      for (var rr = 0; rr < 3; rr++) for (var c = 0; c < 7; c++) {
+        var x = 30 + c * 43, y = 34 + rr * 40, op = rr === 0 && c < 4;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + (op ? '#d5dbe4' : '#f7f2fb') + '" stroke="#9aa3b2" stroke-width="1.5"' + (op ? ' stroke-dasharray="3 3"' : '') + '/>' + (op ? '' : '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#e0b6e6"/>');
+        if (rr === 0) s += '<text x="' + x + '" y="14" text-anchor="middle" class="k zacht" style="font-size:11px">' + dagen[c] + '</text>';
+      }
+      s += '</g>' + bij(380, 178, 'strip met 21 pillen: elke dag één');
+    } else {
+      s += '<g transform="translate(300 92)"><rect x="-70" y="-46" width="140" height="92" rx="8" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><rect x="-70" y="-46" width="140" height="22" rx="8" fill="#e8b04a"/><rect x="-40" y="-6" width="80" height="36" rx="8" fill="#e9edf3" stroke="#9aa3b2"/><circle cx="0" cy="12" r="10" fill="#f6f1e4" stroke="#b9a46a" stroke-width="1.5"/></g>' + bij(300, 170, 'doosje met één pil');
+      s += '<g transform="translate(470 92)"><circle r="16" fill="#f6f1e4" stroke="#b9a46a" stroke-width="2"/><path d="M-10 0 h20" stroke="#b9a46a" stroke-width="1.5"/></g>' + bij(470, 170, 'de pil (zonder recept)');
+    }
+  } else if (k === 'koperspiraal') {
+    s += spiraal(380, 76, true) + bij(380, 178, 'koperspiraal: koperdraad om de steel (ongeveer 3 cm)');
+  } else if (k === 'hormoonspiraal') {
+    s += spiraal(380, 76, false) + bij(380, 178, 'hormoonspiraal: houdertje met hormoon (ongeveer 3 cm)');
+  } else if (k === 'prikpil') {
+    s += '<g transform="translate(220 92) rotate(-30)"><rect x="-50" y="-11" width="80" height="22" rx="4" fill="#eef3fa" stroke="#7d8db0" stroke-width="2"/><rect x="-46" y="-8" width="44" height="16" fill="#d9c7ef"/><rect x="30" y="-4" width="20" height="8" fill="#c8ced8" stroke="#7d8db0"/><path d="M50 0 L84 0" stroke="#7d8db0" stroke-width="2"/><rect x="-66" y="-14" width="16" height="28" rx="3" fill="#c8ced8" stroke="#7d8db0" stroke-width="2"/></g>' + bij(220, 170, 'prikpil');
+    s += '<g transform="translate(390 92)"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="#efd6c6" stroke="#b98a6c" stroke-width="2"/><rect x="-28" y="-28" width="56" height="56" rx="8" fill="#f6e5da" stroke="#d9b39a" stroke-dasharray="4 3"/></g>' + bij(390, 170, 'pleister');
+    s += '<g transform="translate(550 92)"><ellipse rx="44" ry="44" fill="none" stroke="#c8ced8" stroke-width="10"/><ellipse rx="44" ry="44" fill="none" stroke="#9aa3b2" stroke-width="1.5"/></g>' + bij(550, 170, 'vaginale ring');
+  } else if (k === 'sterilisatie_m' || k === 'sterilisatie_v') {
+    var kl = k === 'sterilisatie_m' ? K.zaadleider : K.spier, rd = k === 'sterilisatie_m' ? '#34508f' : K.spierRand;
+    s += '<path d="M150 92 C230 60 290 92 350 92 M410 92 C470 92 530 124 610 92" stroke="' + rd + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M150 92 C230 60 290 92 350 92 M410 92 C470 92 530 124 610 92" stroke="' + kl + '" stroke-width="11" fill="none" stroke-linecap="round"/>';
+    s += '<rect x="344" y="78" width="10" height="28" rx="3" fill="#6b7280"/><rect x="406" y="78" width="10" height="28" rx="3" fill="#6b7280"/><path d="M366 70 L394 114 M394 70 L366 114" stroke="#b3261e" stroke-width="3"/>';
+    s += bij(380, 160, (k === 'sterilisatie_m' ? 'zaadleider' : 'eileider') + ' doorgeknipt en afgesloten');
+  }
+  return s;
+}
 F.middel = function (opt) {
   opt = opt || {};
   var m = MIDDELEN[opt.middel || 'condoom'];
   var st = [['Eicel rijpt,', 'eisprong'], ['Zaadcellen in', 'de baarmoeder'], ['Zaadcel bereikt', 'de eicel: bevruchting'], ['Innesteling in', 'het slijmvlies']];
-  var s = svgOpen('0 0 760 330', 'De weg naar een zwangerschap in vier stappen. ' + m.naam + ' onderbreekt de weg bij stap ' + m.blok.join(' en ') + '.');
+  var s = svgOpen('0 0 760 530', 'Zo ziet ' + m.naam + ' eruit. Daaronder: de weg naar een zwangerschap in vier stappen. ' + m.naam + ' onderbreekt de weg bij stap ' + m.blok.join(' en ') + '.');
+  s += '<rect x="20" y="6" width="720" height="186" rx="14" fill="#f8f9fb" stroke="var(--ol-line)"/>' + middelPlaatje(opt.middel || 'condoom') + '<g transform="translate(0 200)">';
   st.forEach(function (x, i) {
     var cx = 95 + i * 190, cy = 120, geblokt = m.blok.indexOf(i + 1) >= 0;
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="62" fill="' + (geblokt ? '#fbe5e4' : '#fff') + '" stroke="' + (geblokt ? '#b3261e' : 'var(--ol-line)') + '" stroke-width="' + (geblokt ? 4 : 2) + '"/>';
@@ -923,7 +1136,7 @@ F.middel = function (opt) {
     if (i < 3) s += pijl(cx + 66, cy, cx + 124, cy, geblokt ? '#b3261e' : K.inkt, 3);
   });
   s += T(380, 300, m.naam + ': ' + (m.blok.length > 1 ? 'werkt bij stap ' + m.blok.join(' en ') : 'werkt bij stap ' + m.blok[0]), 'middle', 'vet');
-  s += '</svg>';
+  s += '</g></svg>';
   return {svg: s};
 };
 F.MIDDELEN = MIDDELEN;
