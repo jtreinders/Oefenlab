@@ -98,7 +98,7 @@ gedeeld/lettertypen.css + lettertypen/   alle lettertypen, lokaal
 gedeeld/three/        three.js 0.160 (module)
 gedeeld/three-r128/   three.js r128 (oud, niet-module) + GLTFLoader
 img/                  kaartplaatjes 480 x 240 (jpg)
-wiskunde/  natuurkunde/  scheikunde/  biologie/  aardrijkskunde/  engels/  nederlands/  frans/  duits/
+wiskunde/  natuurkunde/  scheikunde/  biologie/  aardrijkskunde/  engels/  nederlands/  frans/  duits/  maatschappijleer/
 toetslab/             oefentoetsen voor alle vakken; vragenbanken in toetslab/banken/ (zie LEESMIJ.txt daar)
 leren/                Zo leer je dit: leerstrategieën en planning per lab; welke leerdoelen bij welk lab horen staat in leren/labs.js
 ```
@@ -123,7 +123,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 ```
 
-- `<body data-vak="scheikunde">` met één van: `wiskunde`, `natuurkunde`, `scheikunde`, `biologie`, `aardrijkskunde`, `engels`, `nederlands`, `frans`, `duits`.
+- `<body data-vak="scheikunde">` met één van: `wiskunde`, `natuurkunde`, `scheikunde`, `biologie`, `aardrijkskunde`, `engels`, `nederlands`, `frans`, `duits`, `maatschappijleer`.
 - Vlak boven `</body>`: `<script src="../terug.js" defer></script>`.
   Bij een schermvullende app mag `data-plek="linksboven|rechtsboven|linksonder|rechtsonder"` erbij.
   Maak zelf geen eigen terugknop naar de startpagina; links naar andere apps (vorige/volgende) mogen wel, met relatieve paden.
@@ -150,7 +150,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Gebruik de variabelen en klassen uit `oefenlab.css` (`--ol-ink`, `--ol-soft`, `--ol-bg`, `--ol-line`, `--ol-good`, `--ol-bad`,
   `--ol-hint`, `--vak`, `--vak-soft`, `.ol-wrap`, `.ol-card`, enzovoort). Overschrijf ze niet.
 - Vakkleuren: wiskunde `#1d4fd8`, natuurkunde `#c2410c`, scheikunde `#6d28d9`, biologie `#15803d`,
-  aardrijkskunde `#7a5a12`, engels `#be185d`, nederlands `#9f1239`, frans `#3730a3`, duits `#4d7c0f`. Goed `#17703f`, fout `#b3261e`, hint `#8a5a00`.
+  aardrijkskunde `#7a5a12`, engels `#be185d`, nederlands `#9f1239`, frans `#3730a3`, duits `#4d7c0f`, maatschappijleer `#86198f`. Goed `#17703f`, fout `#b3261e`, hint `#8a5a00`.
 - **Altijd licht.** Geen donkere modus toevoegen.
 - Tekst 17 px, regelafstand 1,5, tekstblokken maximaal 68 tekens breed.
   Atkinson Hyperlegible voor tekst en knoppen; een eigen letter (bijvoorbeeld Kalam) alleen voor de titel
