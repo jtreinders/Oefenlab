@@ -108,3 +108,8 @@
 .pie-chart { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-inline: 0; }
 .pie-chart svg { display: block; width: min(100%, 240px); }
 .pie-chart ul { margin-block: 0; padding-inline-start: 1.25rem; }
+
+.graph-series-legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: .4rem; padding: 0; list-style: none; }
+.graph-series-legend li { display: flex; align-items: center; gap: .35rem; }
+.graph-series-legend li::before { content: ''; width: 2rem; border-top: 3px solid var(--vak); }
+.graph-series-legend li.graph-second::before { border-top: 3px dashed #8753ad; }
