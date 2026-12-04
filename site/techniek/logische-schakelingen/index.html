@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logische schakelingen</title>
+<meta name="description" content="Oefen met logische poorten op drie niveaus: het systeembord (EN, OF, invertor, comparator, geheugencel, teller), Booleaanse algebra (NAND, NOR, XOR, De Morgan, opteller) en digitale techniek (Karnaugh, flipflops, tellers, toestandsdiagrammen).">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{height:auto;min-height:0;padding:8px;display:flex;align-items:center;justify-content:center}
+.stage svg{display:block;width:100%;height:auto;max-height:min(66vh,560px)}
+.top .nivwrap .seg button{font-size:.9rem;padding:.2em .8em}
+.tabelvak{overflow-x:auto;max-width:100%}
+.wt{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0}
+.wt th,.wt td{border-bottom:1px solid var(--line);padding:4px 10px;text-align:center;min-width:2.2em}
+.wt th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.wt td.uitk{font-weight:700}
+.wt tr.gekozen td{background:var(--wash)}
+.wt button.bit,.kgrid button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;cursor:pointer}
+.wt button.bit[aria-pressed=true],.kgrid button[aria-pressed=true]{background:var(--wash);border-color:var(--vak)}
+.wt button.bit.no,.kgrid button.no{border-color:var(--bad);background:var(--badwash)}
+.kgrid{display:grid;gap:4px;align-items:center;justify-items:center;margin:8px 0}
+.kgrid .kl{font-size:.85rem;color:var(--muted);font-weight:700}
+.symbolen{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.symbolen button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700;font-size:1.1rem;cursor:pointer}
+.formule-in{font-family:'Atkinson Hyperlegible',sans-serif;letter-spacing:.02em}
+.preview{min-height:1.5em}
+.prompt .tabelvak{display:flex;justify-content:center}
+.schuif{display:grid;gap:2px;margin:8px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .rij{display:flex;justify-content:space-between;font-weight:700}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.knoprij .btn{min-height:44px}
+.knoprij .btn[aria-pressed=true]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.formule-groot{font-size:1.35rem;font-weight:700;color:var(--vak);overflow-wrap:anywhere}
+.reglijst li{margin:4px 0}
+.mono{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.vbar .seg button{min-height:36px;font-size:.85rem}
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px}
+  body.vrij-actief .caption,body.vraag-actief .caption{display:none}
+  .stage svg{max-height:100%}
+}
+@media (max-width:520px){.top .nivwrap{width:100%}.top .nivwrap .seg{flex:1}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Logische schakelingen <small>poorten, systeembord en digitale techniek</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau">
+      <button type="button" data-n="1" aria-pressed="false">Systeembord</button><button type="button" data-n="2" aria-pressed="false">Booleaanse algebra</button><button type="button" data-n="3" aria-pressed="false">Digitale techniek</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Schakeling">
+      <div class="stage" id="stage"></div>
+      <div class="vbar">
+        <span class="small">Symbolen</span>
+        <span class="seg" id="symstijl" role="group" aria-label="Soort poortsymbolen"><button type="button" data-s="iec" aria-pressed="true">IEC (&amp;, ≥1)</button><button type="button" data-s="ansi" aria-pressed="false">ANSI (vormen)</button></span>
+      </div>
+      <div class="legend" id="legenda"><span><svg width="28" height="10" aria-hidden="true"><path d="M2 5H26" stroke="#c2410c" stroke-width="4"/></svg> hoog (1)</span><span><svg width="28" height="10" aria-hidden="true"><path d="M2 5H26" stroke="#8792a2" stroke-width="2.2"/></svg> laag (0)</span><span><svg width="28" height="10" aria-hidden="true"><path d="M2 5H26" stroke="#16233b" stroke-width="2" stroke-dasharray="5 4"/></svg> nog onbekend (?)</span></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: niveaus, modellen en bronnen</summary>
+    <p><b>Drie niveaus.</b> <em>Systeembord</em> sluit aan bij de automatische systemen uit de natuurkunde (onderbouw vwo en het oude programma van havo/vwo). In het huidige examenprogramma natuurkunde vwo (vanaf 2016) komen het systeembord en logische poorten niet meer voor. <em>Booleaanse algebra</em> hoort bij informatica havo/vwo, keuzethema Computerarchitectuur (eindtermen 42 en 43: rekenen met Booleaanse algebra en digitale schakelingen op bitniveau). <em>Digitale techniek</em> volgt de eerstejaarsvakken van hbo elektrotechniek en wo informatica/KI: talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsmachines.</p>
+    <p><b>Model.</b> Het systeembord is vereenvoudigd: hoog = 5 V = 1, laag = 0 V = 0. De comparator is hoog als de sensorspanning hoger is dan de referentiespanning. In de geheugencel wint reset van set. De teller telt bij een opgaande flank en loopt na 15 weer naar 0. Echte sensoren zijn niet lineair; daar gaat dit lab niet op in. Vertragingstijden (propagatietijd) en elektrische eigenschappen van poorten zitten niet in het model.</p>
+    <p><b>Notatie.</b> In het lab staat ¬A voor NIET A. Leerlingen mogen ook A', !A, A̅, NIET A, A·B, AB, A&amp;B, A EN B, A + B, A OF B, A ⊕ B en A XOR B typen. Symbolen: IEC 60617 (rechthoeken met &amp;, ≥1, 1 en =1) of de Amerikaanse vormen (ANSI/IEEE 91), te kiezen onder het beeld.</p>
+    <p><b>Nakijken.</b> Formules worden nagekeken op gelijkwaardigheid met een waarheidstabel. Bij Vereenvoudigen moet het aantal termen en letters ook minimaal zijn; elke kortste vorm is goed. Vragen worden steeds nieuw gemaakt. Een ronde is 6 vragen; 5 foutloos is beheerst.</p>
+    <p><b>Bronnen.</b> Examenprogramma natuurkunde vwo vanaf CE 2016 en conceptexamenprogramma natuurkunde vwo (SLO, maart 2025); examenprogramma informatica havo/vwo vanaf 2019 (examenblad.nl); vakbeschrijvingen Digitale Techniek 1 en Digitale Elektronica (Hanzehogeschool); Computersystemen en tentamens Digitale techniek (UvA).</p>
+  </details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module">
+import * as K from './kern.js';
+import * as Q from './vragen.js';
+import {teken} from './beeld.js';
+
+/* ---------- hulpjes ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const APP = 'logische-schakelingen';
+const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
+const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
+const komma = x => String(Math.round(x * 10) / 10).replace('.', ',');
+const STIL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INST = lees('instellingen', {stijl: 'iec'});
+const NIVNAAM = {1: 'Systeembord', 2: 'Booleaanse algebra', 3: 'Digitale techniek'};
+
+/* ---------- het beeld ---------- */
+let BEELD = null, KLIK = null;
+function toon(spec, klik = null) {
+  BEELD = spec; KLIK = klik;
+  $('#stage').innerHTML = spec ? teken(spec, {stijl: INST.stijl, klik: !!klik}) : '<div class="stage-msg">?</div>';
+  if (klik) $('#stage').querySelectorAll('[data-klik]').forEach(g => {
+    g.addEventListener('click', () => klik(g.dataset.klik));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); klik(g.dataset.klik); } });
+  });
+}
+function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div>${t ? `<div class="hand">${t}</div>` : ''}`; }
+function zetStijl(s) {
+  INST.stijl = s; bewaar('instellingen', INST);
+  document.querySelectorAll('#symstijl button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+  if (BEELD) { const fokus = document.activeElement?.dataset?.klik; toon(BEELD, KLIK); if (fokus) $(`#stage [data-klik="${fokus}"]`)?.focus(); }
+}
+document.querySelectorAll('#symstijl button').forEach(b => b.onclick = () => zetStijl(b.dataset.s));
+
+/* ---------- niveau en tabbladen ---------- */
+const url = new URLSearchParams(location.search);
+let NIV = +(url.get('niveau') || lees('niveau', 1)); if (![1, 2, 3].includes(NIV)) NIV = 1;
+let TAB = ['oefen', 'vrij', 'uitleg'].includes(url.get('tab')) ? url.get('tab') : 'vrij';
+function zetNiveau(n) {
+  NIV = n; bewaar('niveau', n);
+  document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
+  render();
+}
+document.querySelectorAll('#niv button').forEach(b => b.onclick = () => zetNiveau(+b.dataset.n));
+const tabs = [...document.querySelectorAll('nav.tabs button')];
+function zetTab(t) { TAB = t; tabs.forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t))); render(); }
+tabs.forEach((b, i) => {
+  b.onclick = () => zetTab(b.dataset.tab);
+  b.onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = tabs[(i + d + 3) % 3]; n.focus(); zetTab(n.dataset.tab); } };
+});
+function render() {
+  stopAuto();
+  const r = RONDE[NIV];
+  document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!r?.q);
+  document.body.classList.toggle('vrij-actief', TAB === 'vrij');
+  $('#score').hidden = !(TAB === 'oefen' && r && !r.klaar);
+  ({oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg})[TAB]();
+}
+
+/* =====================================================================
+   Oefenen
+   ===================================================================== */
+const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
+let PROG = lees('voortgang', {1: {}, 2: {}, 3: {}});
+const RONDE = {1: null, 2: null, 3: null};
+const levels = () => Q.LEERPAD[NIV];
+
+function renderOefen() {
+  const R = RONDE[NIV];
+  if (R && R.klaar) return renderResultaat();
+  if (R && R.q) return renderVraag();
+  const P = PROG[NIV] || {}, next = levels().find(l => !P[l.id]?.mastered) || levels().at(-1);
+  toon(voorbeeldBeeld());
+  caption(NIVNAAM[NIV], 'Kies een onderdeel. Het beeld laat bij elke vraag de schakeling zien.');
+  $('#left').innerHTML = `<section class="card"><h2>Leerpad · ${NIVNAAM[NIV]}</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${levels().map(l => { const p = P[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l === next ? '' : 'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best != null ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
+    <p class="small">Een ronde is ${ROUND_LEN} vragen. Heb je er ${MASTER} foutloos, dan beheers je het onderdeel. Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
+}
+function voorbeeldBeeld() {
+  if (NIV === 1) return {soort: 'bord', net: SB[0].net, inp: {S: 1.6, 'C.ref': 2.5}};
+  if (NIV === 2) { const f = K.leesFormule('¬(A·B) + C'); return {soort: 'poorten', net: K.naarSchakeling(f), inp: {A: 1, B: 1, C: 0}}; }
+  return {soort: 'kmap', n: 3, vars: ['A', 'B', 'C'], cellen: [0, 1, 0, 1, 1, 1, 0, 1], groepen: K.vereenvoudig(3, [1, 3, 4, 5, 7])};
+}
+function startRonde(id) { RONDE[NIV] = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
+function nieuweVraag() {
+  const R = RONDE[NIV], L = levels().find(l => l.id === R.level), q = L.gen();
+  const stappen = q.stappen.filter(s => R.support === 'full' || !s.tussen);
+  R.q = {...q, stappen, stap: 0, fout: false, inv: stappen.map(s => (s.soort === 'tabel' || s.soort === 'kmap' ? s.antwoord.map(() => 0) : '')), fb: stappen.map(() => null), uit: stappen.map(() => new Set())};
+  render();
+  $('#left .prompt')?.scrollIntoView({block: 'nearest'});
+}
+function supportDots(R) { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
+function hintHtml(R, tekst, j) {
+  if (!tekst || R.support === 'none') return '';
+  if (R.support === 'medium') return `<div><button class="link hintbtn" type="button" data-hint="${j}">Hint</button><p class="hand" hidden>${esc(tekst)}</p></div>`;
+  return `<p class="hand">${esc(tekst)}</p>`;
+}
+function tabelHtml(kop, rijen, extra = '') {
+  return `<div class="tabelvak"><table class="wt"><thead><tr>${kop.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${rijen.map((r, i) => `<tr>${r.map((c, j) => `<td class="${j === r.length - 1 && !extra ? 'uitk' : ''}">${c}</td>`).join('')}${extra ? extra(i) : ''}</tr>`).join('')}</tbody></table></div>`;
+}
+function kmapInvoer(st, waarden, klaar, j) {
+  const k = K.karnaugh(st.n), rv = st.vars.slice(0, k.rb).join(''), cv = st.vars.slice(k.rb).join('');
+  let h = `<div class="kgrid" style="grid-template-columns:auto repeat(${k.kols.length},48px)"><span class="kl">${rv} \\ ${cv}</span>${k.kols.map(c => `<span class="kl">${c}</span>`).join('')}`;
+  k.rijen.forEach((r, i) => {
+    h += `<span class="kl">${r}</span>`;
+    k.kols.forEach((_, c) => { const m = k.vak(i, c), aan = !!waarden[m];
+      h += `<button type="button" data-cel="${m}" data-stap="${j}" aria-pressed="${aan}" aria-label="${st.vars.map((v, x) => `${v}=${(m >> (st.n - 1 - x)) & 1}`).join(' ')}" ${klaar ? 'disabled' : ''}>${aan ? 1 : 0}</button>`; });
+  });
+  return h + '</div>';
+}
+function stapHtml(R, s, j) {
+  const q = R.q, klaar = j < q.stap, nu = j === q.stap, fb = q.fb[j];
+  let invoer = '';
+  if (s.soort === 'keuze') {
+    invoer = `<div class="choices">${s.opties.map((t, i) => `<button type="button" class="choice ${klaar && i === s.goed ? 'ok' : q.uit[j].has(i) ? 'no' : ''}" data-k="${i}" data-stap="${j}" ${klaar || q.uit[j].has(i) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+  } else if (s.soort === 'getal' || s.soort === 'formule') {
+    const id = 'in' + j, ph = s.soort === 'formule' ? 'bijvoorbeeld ¬A·B + C' : s.grondtal === 2 ? 'alleen 0 en 1' : s.grondtal === 16 ? '0–9 en A–F' : '';
+    invoer = `<form class="inrow" data-form="${j}"><label class="small" for="${id}" style="width:100%">${esc(s.label || 'Antwoord')}${s.grondtal === 2 ? ' (binair)' : s.grondtal === 16 ? ' (hex)' : ''}</label>
+      <input id="${id}" class="${s.soort === 'formule' ? 'formule-in' : ''}" autocomplete="off" autocapitalize="characters" spellcheck="false" ${s.soort === 'getal' && s.grondtal === 10 ? 'inputmode="numeric"' : ''} placeholder="${ph}" value="${esc(q.inv[j])}" ${klaar ? 'disabled' : ''}>
+      <button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>
+      ${s.soort === 'formule' && !klaar ? `<div class="symbolen" aria-label="Tekens invoegen">${['¬', '·', '+', '(', ')', ...s.vars].map(t => `<button type="button" data-sym="${t}" data-stap="${j}" aria-label="Voeg ${t === '¬' ? 'NIET' : t === '·' ? 'EN' : t === '+' ? 'OF' : t} in">${t}</button>`).join('')}</div>
+      <div class="preview small" id="pv${j}" aria-live="polite"></div>` : ''}`;
+  } else if (s.soort === 'tabel') {
+    invoer = tabelHtml(s.kop, s.rijen, i => `<td><button type="button" class="bit" data-rij="${i}" data-stap="${j}" aria-pressed="${!!q.inv[j][i]}" aria-label="Rij ${i + 1}: ${s.kop.at(-1)} is ${q.inv[j][i] ? 1 : 0}" ${klaar ? 'disabled' : ''}>${q.inv[j][i] ? 1 : 0}</button></td>`);
+    invoer += klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`;
+  } else if (s.soort === 'kmap') {
+    invoer = kmapInvoer(s, q.inv[j], klaar, j) + (klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`);
+  }
+  return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${klaar ? '✓' : j + 1}</span>${esc(s.titel)}</h3>
+    ${nu ? hintHtml(R, s.hint, j) : ''}${invoer}<div class="fb ${fb ? fb.c : ''}" id="fb${j}" aria-live="polite">${fb ? fb.h : ''}</div>${j === q.stappen.length - 1 ? '<div id="nextwrap"></div>' : ''}</section>`;
+}
+function renderVraag() {
+  const R = RONDE[NIV], q = R.q, L = levels().find(l => l.id === R.level);
+  toon(q.klaar ? onthul(q) : q.beeld);
+  caption(esc(q.tag), q.klaar ? esc(q.kort) : 'Het antwoord verschijnt hier pas als je het zelf hebt gegeven.');
+  const tv = q.tabelInVraag ? tabelHtml(q.tabelInVraag.kop, q.tabelInVraag.rijen) : '';
+  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${esc(L.title)} · vraag ${R.i + 1} van ${ROUND_LEN}</span><span class="tag">${esc(q.tag)}</span>${supportDots(R)}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(q.ask)}</div>${tv}<div class="big" style="font-size:clamp(1.25rem,3.6vw,1.9rem)">${esc(q.big)}</div></div>
+    ${q.stappen.slice(0, q.stap + 1).map((s, j) => stapHtml(R, s, j)).join('')}`;
+  { const n = R.i + (q.klaar ? 1 : 0); $('#score').textContent = n ? `${R.goed} van ${n} foutloos` : ''; }
+  $('#stop').onclick = () => { RONDE[NIV] = null; render(); };
+  koppelStappen(R);
+  if (q.klaar) toonVolgende(R);
+}
+function koppelStappen(R) {
+  const q = R.q, L = $('#left');
+  L.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
+  L.querySelectorAll('.choice[data-k]').forEach(b => b.onclick = () => antwoord(R, +b.dataset.stap, +b.dataset.k));
+  L.querySelectorAll('[data-form]').forEach(f => {
+    const j = +f.dataset.form, inp = f.querySelector('input'), s = q.stappen[j];
+    const pv = () => { q.inv[j] = inp.value; const el = $('#pv' + j); if (!el) return;
+      if (!inp.value.trim()) { el.textContent = ''; return; }
+      try { el.textContent = 'Je typte: ' + K.schrijf(K.leesFormule(inp.value)); } catch (e) { el.textContent = e.message; } };
+    inp.addEventListener('input', pv); pv();
+    f.addEventListener('submit', e => { e.preventDefault(); antwoord(R, j, inp.value); });
+    void s;
+  });
+  L.querySelectorAll('[data-sym]').forEach(b => b.onclick = () => {
+    const inp = $('#in' + b.dataset.stap), a = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? a;
+    inp.value = inp.value.slice(0, a) + b.dataset.sym + inp.value.slice(e); inp.focus(); inp.setSelectionRange(a + b.dataset.sym.length, a + b.dataset.sym.length);
+    inp.dispatchEvent(new Event('input'));
+  });
+  L.querySelectorAll('button.bit[data-rij]').forEach(b => b.onclick = () => {
+    const j = +b.dataset.stap, i = +b.dataset.rij; q.inv[j][i] = q.inv[j][i] ? 0 : 1;
+    b.setAttribute('aria-pressed', String(!!q.inv[j][i])); b.textContent = q.inv[j][i]; b.classList.remove('no');
+    b.setAttribute('aria-label', `Rij ${i + 1}: ${q.stappen[j].kop.at(-1)} is ${q.inv[j][i]}`);
+  });
+  L.querySelectorAll('.kgrid button[data-cel]').forEach(b => b.onclick = () => {
+    const j = +b.dataset.stap, m = +b.dataset.cel; q.inv[j][m] = q.inv[j][m] ? 0 : 1;
+    b.setAttribute('aria-pressed', String(!!q.inv[j][m])); b.textContent = q.inv[j][m]; b.classList.remove('no');
+  });
+  L.querySelectorAll('[data-check]').forEach(b => b.onclick = () => antwoord(R, +b.dataset.check, q.inv[+b.dataset.check]));
+  const nu = q.stappen[q.stap];
+  if (!q.klaar && nu && (nu.soort === 'getal' || nu.soort === 'formule') && document.activeElement?.tagName !== 'INPUT') {/* geen automatische focus bij laden: dat scrollt op een telefoon weg */}
+}
+function antwoord(R, j, invoer) {
+  const q = R.q, s = q.stappen[j], r = Q.controleer(s, invoer);
+  if (r.opnieuw) { q.fb[j] = {c: 'hint', h: esc(r.melding)}; renderVraag(); $('#in' + j)?.focus(); return; }
+  if (!r.ok) {
+    q.fout = true;
+    if (s.soort === 'keuze') q.uit[j].add(invoer);
+    q.fb[j] = {c: 'bad', h: `<b>Niet goed.</b> ${esc(r.melding || '')} ${esc(s.hint ? 'Tip: ' + s.hint : 'Probeer het nog eens.')}`};
+    renderVraag();
+    if (s.soort === 'tabel' || s.soort === 'kmap') {
+      // markeer foute vakjes
+      s.antwoord.forEach((w, i) => { if ((q.inv[j][i] ? 1 : 0) !== w) $(`#left [data-stap="${j}"][data-${s.soort === 'tabel' ? 'rij' : 'cel'}="${i}"]`)?.classList.add('no'); });
+    }
+    (s.soort === 'getal' || s.soort === 'formule') && $('#in' + j)?.focus();
+    return;
+  }
+  q.fb[j] = {c: 'good', h: `<b>Goed!</b>${s.soort === 'formule' ? ' ' + esc(K.schrijf(K.leesFormule(invoer))) : ''}`};
+  q.stap = j + 1;
+  if (q.stap >= q.stappen.length) {
+    q.klaar = true;
+    const schoon = !q.fout; R.res.push({ok: schoon, t: q.kort}); schoon ? R.goed++ : R.fout++;
+    q.melding = adapt(R, schoon);
+  }
+  renderVraag();
+  if (!q.klaar) { const v = $(`#left .step:last-of-type`); v?.scrollIntoView({block: 'nearest'}); (v?.querySelector('input:not([disabled]),.choice:not([disabled]),button.bit,.kgrid button'))?.focus(); }
+}
+function onthul(q) {
+  if (q.na) return q.na;
+  const b = {...q.beeld};
+  if (Array.isArray(b.verberg)) b.verberg = []; else b.verberg = typeof b.verberg === 'string' ? '' : false;
+  return b;
+}
+function toonVolgende(R) {
+  const laatste = R.i === ROUND_LEN - 1;
+  $('#nextwrap').innerHTML = `${R.q.melding || ''}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick = () => { R.i++; if (R.i >= ROUND_LEN) { R.klaar = true; R.q = null; bewaarRonde(R); render(); } else nieuweVraag(); };
+  $('#verder').focus({preventScroll: true});
+}
+function adapt(R, schoon) {
+  const i = SUPPORT.indexOf(R.support);
+  if (schoon) { R.streak++; const nodig = R.support === 'full' ? 2 : 3; if (i < 2 && R.streak >= nodig) { R.support = SUPPORT[i + 1]; R.streak = 0; return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  else { R.streak = 0; if (i > 0) { R.support = SUPPORT[i - 1]; return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`; } }
+  return '';
+}
+function bewaarRonde(R) { const P = PROG[NIV] = PROG[NIV] || {}, p = P[R.level] || {}; p.best = Math.max(p.best || 0, R.goed); if (R.goed >= MASTER) p.mastered = true; P[R.level] = p; bewaar('voortgang', PROG); }
+function renderResultaat() {
+  const R = RONDE[NIV];
+  $('#score').textContent = '';
+  $('#left').innerHTML = `<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed >= MASTER ? `<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>` : `<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r => `<li><span class="mk ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓' : '✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick = () => { RONDE[NIV] = null; render(); };
+  $('#terug').focus({preventScroll: true});
+}
+
+/* =====================================================================
+   Vrij proberen
+   ===================================================================== */
+const bron = (id, label) => ({id, t: 'in', label});
+const SB = [
+  {n: 'Nachtlampje', uitleg: 'Een lichtsensor en een comparator. De invertor zet de lamp aan als het donker is.',
+    net: [{id: 'S', t: 'sensor', label: 'lichtsensor'}, {id: 'C', t: 'comp', in: ['S'], ref: 2.5}, {id: 'N', t: 'NOT', in: ['C']}, {id: 'L', t: 'uit', in: ['N'], label: 'lamp'}], inp: {S: 3.4, 'C.ref': 2.5}},
+  {n: 'Inbraakalarm in het donker', uitleg: 'De zoemer gaat alleen als de deur open is én het donker is.',
+    net: [bron('D', 'deurcontact'), {id: 'S', t: 'sensor', label: 'lichtsensor'}, {id: 'C', t: 'comp', in: ['S'], ref: 2.0}, {id: 'N', t: 'NOT', in: ['C']}, {id: 'E', t: 'AND', in: ['D', 'N']}, {id: 'Z', t: 'uit', in: ['E'], label: 'zoemer'}], inp: {D: 0, S: 1.2, 'C.ref': 2.0}},
+  {n: 'Thermostaat', uitleg: 'Is het kouder dan ingesteld, dan gaat de verwarming aan.',
+    net: [{id: 'S', t: 'sensor', label: 'temperatuursensor'}, {id: 'C', t: 'comp', in: ['S'], ref: 2.8}, {id: 'N', t: 'NOT', in: ['C']}, {id: 'L', t: 'uit', in: ['N'], label: 'relais verwarming'}], inp: {S: 2.2, 'C.ref': 2.8}},
+  {n: 'NOR maken: OF + invertor', uitleg: 'Het systeembord heeft geen NOR-poort. Je maakt hem met een OF-poort en een invertor.',
+    net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'OR', in: ['A', 'B']}, {id: 'N', t: 'NOT', in: ['P']}, {id: 'L', t: 'uit', in: ['N'], label: 'led'}], inp: {A: 0, B: 0}},
+  {n: 'NAND maken: EN + invertor', uitleg: 'Een EN-poort met een invertor erachter is een NAND.',
+    net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'AND', in: ['A', 'B']}, {id: 'N', t: 'NOT', in: ['P']}, {id: 'L', t: 'uit', in: ['N'], label: 'led'}], inp: {A: 1, B: 0}},
+  {n: 'Alarm dat blijft afgaan', uitleg: 'De geheugencel onthoudt dat de deur even open was. Alleen reset zet de zoemer uit.',
+    net: [{id: 'Sd', t: 'in', label: 'deurcontact (set)', kort: true}, {id: 'Rs', t: 'in', label: 'resetknop', kort: true}, {id: 'M', t: 'mem', in: ['Sd', 'Rs']}, {id: 'Z', t: 'uit', in: ['M'], label: 'zoemer'}], inp: {}},
+  {n: 'Teller met vier leds', uitleg: 'Elke puls telt één op. De leds tonen de stand als 8 + 4 + 2 + 1.',
+    net: [{id: 'P', t: 'puls', label: 'pulsgenerator', kort: true}, {id: 'Rs', t: 'in', label: 'resetknop', kort: true}, {id: 'T', t: 'teller', in: ['P', 'Rs'], mod: 16},
+      ...[3, 2, 1, 0].map(b => ({id: 'b' + b, t: 'bit', in: ['T'], bit: b, label: 'led ' + (1 << b)}))], inp: {}},
+  {n: 'Zelf bouwen', uitleg: 'Kies zelf de twee poorten. Probeer alle combinaties van A, B en C.', zelf: true},
+];
+const ZELF_OPT = [['AND', 'EN-poort'], ['OR', 'OF-poort'], ['NAND', 'NAND (EN + invertor)'], ['NOR', 'NOR (OF + invertor)'], ['XOR', 'XOR']];
+let VB = {i: 0, inp: {...SB[0].inp}, st: {}, p1: 'OR', p2: 'AND', inv: false};
+let AUTO = null;
+function stopAuto() { if (AUTO) { clearInterval(AUTO); AUTO = null; } }
+function sbNet() {
+  const s = SB[VB.i];
+  if (!s.zelf) return s.net;
+  const net = [bron('A', 'schakelaar A'), bron('B', 'schakelaar B'), bron('C', 'schakelaar C'), {id: 'P', t: VB.p1, in: ['A', 'B']}, {id: 'G', t: VB.p2, in: ['P', 'C']}];
+  if (VB.inv) net.push({id: 'N', t: 'NOT', in: ['G']});
+  net.push({id: 'L', t: 'uit', in: [VB.inv ? 'N' : 'G'], label: 'led'});
+  return net;
+}
+function sbKies(i) { stopAuto(); VB = {...VB, i, inp: {...(SB[i].inp || {})}, st: {}}; renderVrij(); }
+function sbKlik(id) {
+  const net = sbNet(), k = net.find(x => x.id === id);
+  if (!k) return;
+  if (k.kort) { VB.inp[id] = 1; K.evalueer(net, VB.inp, VB.st); VB.inp[id] = 0; }
+  else VB.inp[id] = VB.inp[id] ? 0 : 1;
+  sbTeken(id);
+}
+function sbTeken(fokus) {
+  const net = sbNet(), v = K.evalueer(net, VB.inp, VB.st);
+  toon({soort: 'bord', net, inp: VB.inp, st: VB.st, v}, sbKlik);
+  if (fokus) $(`#stage [data-klik="${fokus}"]`)?.focus();
+  const rij = net.filter(k => k.t !== 'sensor').map(k => {
+    const w = v[k.id], naam = k.label || ({comp: 'comparator', mem: 'geheugencel', teller: 'teller', NOT: 'invertor', AND: 'EN-poort', OR: 'OF-poort', NAND: 'NAND', NOR: 'NOR', XOR: 'XOR'}[k.t] || k.id);
+    return `<tr><td>${esc(naam)}</td><td>${k.t === 'teller' ? 'stand ' + w : k.t === 'sensor' ? komma(w) + ' V' : w ? '<b>hoog (1)</b>' : 'laag (0)'}</td></tr>`;
+  }).join('');
+  const t = $('#sbtel'); if (t) t.innerHTML = rij;
+  const uit = net.filter(k => k.t === 'uit' || k.t === 'bit').map(k => `${k.label}: ${v[k.id] ? 'aan' : 'uit'}`).join(' · ');
+  caption(esc(SB[VB.i].n), esc(uit));
+}
+function vrijSysteembord() {
+  const s = SB[VB.i], net = sbNet();
+  const knoppen = net.filter(k => k.t === 'in' || k.t === 'puls');
+  const sensoren = net.filter(k => k.t === 'sensor'), comps = net.filter(k => k.t === 'comp');
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een schakeling. Druk op de schakelaars in het beeld of hieronder, en schuif met de sensorspanning. Kijk welke leds op de blokken gaan branden.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Bedien de invoer en kijk wat de uitvoer doet.</p>
+    <div class="pick"><div class="picklabel">Kies een schakeling <span>(${SB.length} schakelingen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige schakeling">←</button>
+        <select id="vkies" aria-label="Schakeling">${SB.map((x, i) => `<option value="${i}" ${i === VB.i ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende schakeling">→</button></div></div>
+    <p class="hand">${esc(s.uitleg)}</p>
+    ${s.zelf ? `<div class="schuif"><label for="p1">Poort 1 (A en B → P)</label><select id="p1">${ZELF_OPT.map(([t, n]) => `<option value="${t}" ${VB.p1 === t ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="schuif"><label for="p2">Poort 2 (P en C → uitgang)</label><select id="p2">${ZELF_OPT.map(([t, n]) => `<option value="${t}" ${VB.p2 === t ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <label class="small"><input type="checkbox" id="pinv" ${VB.inv ? 'checked' : ''}> Invertor voor de led</label>` : ''}
+    ${sensoren.map(k => `<div class="schuif"><div class="rij"><label for="s_${k.id}">${esc(k.label)}</label><span id="sv_${k.id}">${komma(VB.inp[k.id] ?? 0)} V</span></div><input type="range" id="s_${k.id}" min="0" max="5" step="0.1" value="${VB.inp[k.id] ?? 0}"></div>`).join('')}
+    ${comps.map(k => `<div class="schuif"><div class="rij"><label for="r_${k.id}">referentiespanning comparator</label><span id="rv_${k.id}">${komma(VB.inp[k.id + '.ref'] ?? k.ref)} V</span></div><input type="range" id="r_${k.id}" min="0" max="5" step="0.1" value="${VB.inp[k.id + '.ref'] ?? k.ref}"></div>`).join('')}
+    <div class="knoprij">${knoppen.map(k => `<button type="button" class="btn sec" data-knop="${k.id}" ${k.kort ? '' : `aria-pressed="${!!VB.inp[k.id]}"`}>${esc(k.kort ? (k.t === 'puls' ? 'Geef één puls' : 'Druk op ' + k.label) : k.label)}</button>`).join('')}
+      ${net.some(k => k.t === 'puls') ? `<button type="button" class="btn sec" id="auto" aria-pressed="false">${STIL ? 'Automatisch (uit bij minder beweging)' : 'Automatisch pulsen'}</button>` : ''}
+      <button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <table class="telling"><thead><tr><th>Blok</th><th>Uitgang</th></tr></thead><tbody id="sbtel"></tbody></table>
+  </section>`;
+  $('#vkies').onchange = e => sbKies(+e.target.value);
+  $('#vvor').onclick = () => sbKies((VB.i - 1 + SB.length) % SB.length); $('#vvol').onclick = () => sbKies((VB.i + 1) % SB.length);
+  $('#vreset').onclick = () => sbKies(VB.i);
+  sensoren.forEach(k => $('#s_' + k.id).oninput = e => { VB.inp[k.id] = +e.target.value; $('#sv_' + k.id).textContent = komma(VB.inp[k.id]) + ' V'; sbTeken(); });
+  comps.forEach(k => $('#r_' + k.id).oninput = e => { VB.inp[k.id + '.ref'] = +e.target.value; $('#rv_' + k.id).textContent = komma(VB.inp[k.id + '.ref']) + ' V'; sbTeken(); });
+  $('#left').querySelectorAll('[data-knop]').forEach(b => b.onclick = () => { sbKlik(b.dataset.knop); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(!!VB.inp[b.dataset.knop])); });
+  if (s.zelf) {
+    $('#p1').onchange = e => { VB.p1 = e.target.value; VB.st = {}; vrijSysteembord(); };
+    $('#p2').onchange = e => { VB.p2 = e.target.value; VB.st = {}; vrijSysteembord(); };
+    $('#pinv').onchange = e => { VB.inv = e.target.checked; vrijSysteembord(); };
+  }
+  const ab = $('#auto');
+  if (ab) { if (STIL) ab.disabled = true; ab.onclick = () => { if (AUTO) { stopAuto(); ab.setAttribute('aria-pressed', 'false'); ab.textContent = 'Automatisch pulsen'; } else { AUTO = setInterval(() => { if (!document.hidden) sbKlik('P'); }, 800); ab.setAttribute('aria-pressed', 'true'); ab.textContent = 'Pauzeren'; } }; }
+  sbTeken();
+}
+
+/* --- niveau 2: formules --- */
+const VOORBEELDEN = [['De Morgan', '¬(A·B)'], ['XOR', 'A·¬B + ¬A·B'], ['Meerderheid', 'A·B + A·C + B·C'], ['Halve opteller: som', 'A ⊕ B'], ['Absorptie', 'A + A·B'], ['Te vereenvoudigen', '¬A·¬B·C + ¬A·B·C + A·B·C']];
+let VF = {f: '¬(A·B) + C', g: '', env: {}};
+function vrijFormule() {
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Hoe typ ik een formule?"><span aria-hidden="true">?</span></summary><div><p>Gebruik letters A tot en met D. NIET: ¬A, A' of !A. EN: A·B, AB of A&amp;B. OF: A + B. XOR: A ⊕ B of A^B. Haakjes mogen. Je mag ook de woorden NIET, EN, OF en XOR typen.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Typ een formule. Je ziet de schakeling, de waarheidstabel en de kortste vorm.</p>
+    <div class="pick"><div class="picklabel">Kies een voorbeeld <span>(${VOORBEELDEN.length} voorbeelden)</span></div>
+      <div class="pickrow"><select id="fvb" aria-label="Voorbeeld"><option value="">— zelf typen —</option>${VOORBEELDEN.map(([n, f], i) => `<option value="${i}">${esc(n)}: ${esc(f)}</option>`).join('')}</select></div></div>
+    <form class="inrow" id="ff"><label class="small" for="fin" style="width:100%">Q =</label><input id="fin" class="formule-in" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(VF.f)}"></form>
+    <div class="symbolen">${['¬', '·', '+', '⊕', '(', ')', 'A', 'B', 'C', 'D'].map(t => `<button type="button" data-sym="${t}">${t}</button>`).join('')}</div>
+    <div class="fb" id="ffb" aria-live="polite"></div>
+    <div id="fuit"></div>
+    <h3>Vergelijk met een tweede formule</h3>
+    <form class="inrow" id="fg"><label class="small" for="gin" style="width:100%">Is deze formule gelijk aan Q?</label><input id="gin" class="formule-in" autocomplete="off" spellcheck="false" value="${esc(VF.g)}" placeholder="bijvoorbeeld ¬A + ¬B"><button class="btn">Vergelijk</button></form>
+    <div class="fb" id="gfb" aria-live="polite"></div></section>`;
+  const inp = $('#fin');
+  $('#fvb').onchange = e => { if (e.target.value === '') return; VF.f = VOORBEELDEN[+e.target.value][1]; inp.value = VF.f; VF.env = {}; werk(); };
+  inp.oninput = () => { VF.f = inp.value; werk(); };
+  $('#ff').onsubmit = e => { e.preventDefault(); werk(); };
+  $('#left').querySelectorAll('[data-sym]').forEach(b => b.onclick = () => { const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a; inp.value = inp.value.slice(0, a) + b.dataset.sym + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + 1, a + 1); VF.f = inp.value; werk(); });
+  $('#fg').onsubmit = e => { e.preventDefault(); VF.g = $('#gin').value; vergelijk(); };
+  werk(); if (VF.g) vergelijk();
+}
+function werk() {
+  let f;
+  try { f = K.leesFormule(VF.f); } catch (e) { $('#ffb').className = 'fb hint'; $('#ffb').textContent = e.message; return; }
+  $('#ffb').className = 'fb'; $('#ffb').textContent = '';
+  const vars = K.letters(f).length ? K.letters(f) : ['A'];
+  if (vars.length > 4) { $('#ffb').className = 'fb hint'; $('#ffb').textContent = 'Gebruik hoogstens vier letters (A tot en met D).'; return; }
+  vars.forEach(v => { VF.env[v] = VF.env[v] ? 1 : 0; });
+  const t = K.tabel(f, vars), en = t.flatMap((w, i) => (w ? [i] : [])), kort = K.somTekst(K.vereenvoudig(vars.length, en), vars);
+  const huidig = K.omgevingen(vars).findIndex(e => vars.every(v => e[v] === VF.env[v]));
+  $('#fuit').innerHTML = `<p class="formule-groot">Q = ${esc(K.schrijf(f))}</p>
+    <p>Kortste vorm (som van producten): <b>${esc(kort)}</b>${kort.length < K.schrijf(f).length ? '' : ''}</p>
+    <p class="small">Klik op een rij of op een ingang in het beeld om die combinatie te zien.</p>
+    ${tabelHtml([...vars, 'Q'], K.omgevingen(vars).map((e, i) => [...vars.map(v => e[v]), t[i]]))}`;
+  $('#fuit').querySelectorAll('tbody tr').forEach((tr, i) => {
+    tr.tabIndex = 0; tr.style.cursor = 'pointer'; if (i === huidig) tr.classList.add('gekozen');
+    const kiesRij = () => { const e = K.omgevingen(vars)[i]; vars.forEach(v => VF.env[v] = e[v]); werk(); };
+    tr.onclick = kiesRij; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); kiesRij(); $('#fuit tbody').children[i]?.focus(); } };
+  });
+  const net = K.naarSchakeling(f);
+  toon({soort: 'poorten', net, inp: VF.env}, id => { VF.env[id] = VF.env[id] ? 0 : 1; werk(); $(`#stage [data-klik="${id}"]`)?.focus(); });
+  caption('Q = ' + esc(K.schrijf(f)), `${vars.map(v => v + ' = ' + VF.env[v]).join(', ')} → Q = ${K.waarde(f, VF.env)}`);
+}
+function vergelijk() {
+  const fb = $('#gfb');
+  let f, g;
+  try { f = K.leesFormule(VF.f); g = K.leesFormule(VF.g); } catch (e) { fb.className = 'fb hint'; fb.textContent = e.message; return; }
+  if (K.gelijk(f, g)) { fb.className = 'fb good'; fb.innerHTML = `<b>Gelijk.</b> ${esc(K.schrijf(g))} geeft in elke rij dezelfde uitkomst als Q.`; return; }
+  const vars = [...new Set([...K.letters(f), ...K.letters(g)])].sort(), e = K.omgevingen(vars).find(x => K.waarde(f, x) !== K.waarde(g, x));
+  fb.className = 'fb bad'; fb.innerHTML = `<b>Niet gelijk.</b> Bij ${vars.map(v => v + ' = ' + e[v]).join(', ')} is Q = ${K.waarde(f, e)}, maar ${esc(K.schrijf(g))} = ${K.waarde(g, e)}.`;
+}
+
+/* --- niveau 3: Karnaugh, flipflop, teller, toestanden --- */
+const GEREEDSCHAP = [['kmap', 'Karnaugh'], ['ff', 'Flipflop'], ['teller', 'Teller'], ['fsm', 'Toestanden']];
+let V3 = {g: 'kmap', n: 3, cellen: [0, 1, 0, 1, 1, 1, 0, 1], toon: false,
+  ff: {type: 'JK', q: 0, x: {J: 1, K: 0, D: 0, T: 1, S: 0, R: 0}, hist: []},
+  tel: {bits: 3, op: true, mod: 8, stand: 0, hist: [0]},
+  fsm: {m: 0, s: 'S0', inv: []}};
+function vrijTechniek() {
+  const seg = `<div class="seg" role="group" aria-label="Gereedschap">${GEREEDSCHAP.map(([g, n]) => `<button type="button" data-g="${g}" aria-pressed="${V3.g === g}">${n}</button>`).join('')}</div>`;
+  let body = '';
+  if (V3.g === 'kmap') {
+    const vars = ['A', 'B', 'C', 'D'].slice(0, V3.n), k = K.karnaugh(V3.n);
+    body = `<div class="schuif"><label for="kn">Aantal variabelen</label><select id="kn">${[2, 3, 4].map(n => `<option ${n === V3.n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <p class="small">Klik een vakje: 0 → 1 → x (maakt niet uit) → 0.</p>
+      <div class="kgrid" style="grid-template-columns:auto repeat(${k.kols.length},48px)"><span class="kl">${vars.slice(0, k.rb).join('')} \\ ${vars.slice(k.rb).join('')}</span>${k.kols.map(c => `<span class="kl">${c}</span>`).join('')}
+      ${k.rijen.map((r, i) => `<span class="kl">${r}</span>` + k.kols.map((_, c) => { const m = k.vak(i, c), w = V3.cellen[m]; return `<button type="button" data-cel="${m}" aria-pressed="${w === 1}" aria-label="vakje ${m}: ${w === 'x' ? 'x' : w}">${w === 'x' ? 'x' : w}</button>`; }).join('')).join('')}</div>
+      <div class="knoprij"><button type="button" class="btn" id="ktoon" aria-pressed="${V3.toon}">${V3.toon ? 'Verberg de groepen' : 'Toon de groepen'}</button><button type="button" class="btn sec" id="kleeg">Alles 0</button><button type="button" class="btn sec" id="krnd">Willekeurig</button></div>
+      <div class="fb info" id="kfb" aria-live="polite"></div>`;
+  } else if (V3.g === 'ff') {
+    const F = V3.ff, ins = K.FLIPFLOP[F.type].ingangen;
+    body = `<div class="schuif"><label for="fft">Soort</label><select id="fft">${Object.entries(K.FLIPFLOP).map(([t, d]) => `<option value="${t}" ${t === F.type ? 'selected' : ''}>${d.naam}</option>`).join('')}</select></div>
+      <p class="hand">${esc(K.FLIPFLOP[F.type].regel[F.type])}</p>
+      <div class="knoprij">${ins.map(i => `<button type="button" class="btn sec" data-ffin="${i}" aria-pressed="${!!F.x[i]}">${i} = ${F.x[i] ? 1 : 0}</button>`).join('')}
+        <button type="button" class="btn" id="klok">${F.type === 'SR' ? 'Toepassen' : 'Klokflank ↑'}</button><button type="button" class="btn sec" id="ffreset">Opnieuw</button></div>
+      <div class="fb" id="fffb" aria-live="polite"></div>
+      ${F.hist.length ? tabelHtml(['flank', ...ins, 'Q ervoor', 'Q erna'], F.hist.map((h, i) => [i + 1, ...ins.map(x => h.x[x]), h.q, h.q2])) : '<p class="small">Nog geen klokflanken gegeven.</p>'}`;
+  } else if (V3.g === 'teller') {
+    const T = V3.tel;
+    body = `<div class="schuif"><label for="tb">Teller</label><select id="tb">
+        <option value="3o" ${T.bits === 3 && T.op ? 'selected' : ''}>3 bits, optellen (0–7)</option><option value="3a" ${T.bits === 3 && !T.op ? 'selected' : ''}>3 bits, aftellen</option>
+        <option value="4o" ${T.bits === 4 && T.mod === 16 && T.op ? 'selected' : ''}>4 bits, optellen (0–15)</option><option value="4d" ${T.mod === 10 ? 'selected' : ''}>Decadeteller (0–9)</option></select></div>
+      <div class="knoprij"><button type="button" class="btn" id="tpuls">Klokpuls</button><button type="button" class="btn sec" id="tauto" aria-pressed="false" ${STIL ? 'disabled' : ''}>Automatisch</button><button type="button" class="btn sec" id="treset">Reset</button></div>
+      <p class="formule-groot mono">stand ${T.stand} = ${K.bin(T.stand, T.bits)}</p>
+      <p class="small">Kijk in het beeld: QA klapt bij elke puls om, QB bij elke tweede, QC bij elke vierde. Zo telt de teller binair.</p>`;
+  } else {
+    const F = V3.fsm, m = Q.MACHINES[F.m];
+    body = `<div class="schuif"><label for="fm">Machine</label><select id="fm">${Q.MACHINES.map((x, i) => `<option value="${i}" ${i === F.m ? 'selected' : ''}>${esc(x.naam)}</option>`).join('')}</select></div>
+      <div class="knoprij"><button type="button" class="btn" data-bit="0">Invoer 0</button><button type="button" class="btn" data-bit="1">Invoer 1</button><button type="button" class="btn sec" id="fmreset">Opnieuw</button></div>
+      <p class="formule-groot">${esc(F.s)} · uitgang ${m.uit[F.s]}</p><p class="small">Invoer tot nu toe: ${F.inv.length ? F.inv.join(' ') : 'nog niets'}</p>`;
+  }
+  $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een gereedschap. Karnaugh: vul een diagram en laat de groepen zien. Flipflop en teller: geef klokpulsen. Toestanden: geef bits en volg de machine.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een gereedschap en probeer het uit.</p>${seg}${body}</section>`;
+  $('#left').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { stopAuto(); V3.g = b.dataset.g; vrijTechniek(); $(`[data-g="${V3.g}"]`).focus(); });
+  ({kmap: koppelKmap, ff: koppelFf, teller: koppelTeller, fsm: koppelFsm})[V3.g]();
+}
+function koppelKmap() {
+  const n = V3.n, vars = ['A', 'B', 'C', 'D'].slice(0, n);
+  const en = [], dc = []; V3.cellen.forEach((w, m) => { if (w === 1) en.push(m); else if (w === 'x') dc.push(m); });
+  const imp = K.vereenvoudig(n, en, dc);
+  toon({soort: 'kmap', n, vars, cellen: V3.cellen, groepen: V3.toon ? imp : null});
+  const f = 'Q = ' + K.somTekst(imp, vars);
+  caption(V3.toon ? esc(f) : 'Q = ?', V3.toon ? `${imp.length} ${imp.length === 1 ? 'groep' : 'groepen'}` : 'Bedenk eerst zelf de groepen. Druk dan op Toon de groepen.');
+  $('#kfb').innerHTML = V3.toon ? `<b>${esc(f)}</b>` : 'Maak de groepen zo groot mogelijk (1, 2, 4 of 8 vakjes). De randen lopen door.';
+  $('#kn').onchange = e => { V3.n = +e.target.value; V3.cellen = Array(1 << V3.n).fill(0); vrijTechniek(); };
+  $('#left').querySelectorAll('.kgrid [data-cel]').forEach(b => b.onclick = () => { const m = +b.dataset.cel, w = V3.cellen[m]; V3.cellen[m] = w === 0 ? 1 : w === 1 ? 'x' : 0; vrijTechniek(); $(`.kgrid [data-cel="${m}"]`).focus(); });
+  $('#ktoon').onclick = () => { V3.toon = !V3.toon; vrijTechniek(); $('#ktoon').focus(); };
+  $('#kleeg').onclick = () => { V3.cellen = Array(1 << n).fill(0); vrijTechniek(); };
+  $('#krnd').onclick = () => { const k = Q.willekeurigeKaart(n); V3.cellen = Array.from({length: 1 << n}, (_, m) => (k.enen.includes(m) ? 1 : k.dc.includes(m) ? 'x' : 0)); V3.toon = false; vrijTechniek(); };
+}
+function koppelFf() {
+  const F = V3.ff;
+  toon({soort: 'ff', type: F.type, q: F.q, x: F.x, verberg: true});
+  caption(K.FLIPFLOP[F.type].naam, `Q = ${F.q}. Wat wordt Q bij de volgende ${F.type === 'SR' ? 'stap' : 'klokflank'}?`);
+  $('#fft').onchange = e => { F.type = e.target.value; F.hist = []; vrijTechniek(); };
+  $('#left').querySelectorAll('[data-ffin]').forEach(b => b.onclick = () => { const i = b.dataset.ffin; F.x[i] = F.x[i] ? 0 : 1; vrijTechniek(); $(`[data-ffin="${i}"]`).focus(); });
+  $('#klok').onclick = () => {
+    const a = K.ffActie(F.type, F.x);
+    if (a === 'verboden') { $('#fffb').className = 'fb bad'; $('#fffb').innerHTML = '<b>Verboden.</b> S en R mogen niet allebei 1 zijn. Q is dan niet bepaald.'; return; }
+    const q2 = K.ffVolgende(F.type, F.q, F.x);
+    F.hist.push({x: {...F.x}, q: F.q, q2}); if (F.hist.length > 8) F.hist.shift(); F.q = q2;
+    vrijTechniek(); $('#klok').focus();
+    $('#fffb').className = 'fb info'; $('#fffb').textContent = `${K.ACTIE_TEKST[a]}: Q is nu ${q2}.`;
+  };
+  $('#ffreset').onclick = () => { F.q = 0; F.hist = []; vrijTechniek(); };
+}
+function koppelTeller() {
+  const T = V3.tel, venster = T.hist.slice(-13);
+  toon({soort: 'teller', bits: T.bits, start: venster[0], pulsen: venster.length - 1, mod: T.mod, op: T.op, verberg: false});
+  caption(`stand ${T.stand} = ${K.bin(T.stand, T.bits)}`, `${T.hist.length - 1} pulsen gegeven`);
+  $('#tb').onchange = e => { stopAuto(); const v = e.target.value; Object.assign(T, {bits: +v[0], op: v[1] !== 'a', mod: v === '4d' ? 10 : 1 << +v[0], stand: 0, hist: [0]}); vrijTechniek(); };
+  const puls = () => { T.stand = K.tellerStap(T.stand, T); T.hist.push(T.stand); if (T.hist.length > 60) T.hist.splice(0, T.hist.length - 60); };
+  $('#tpuls').onclick = () => { puls(); vrijTechniek(); $('#tpuls').focus(); };
+  $('#treset').onclick = () => { stopAuto(); T.stand = 0; T.hist = [0]; vrijTechniek(); };
+  $('#tauto').onclick = () => {
+    if (AUTO) { stopAuto(); vrijTechniek(); return; }
+    AUTO = setInterval(() => { if (document.hidden) return; puls(); const a = AUTO; AUTO = null; vrijTechniek(); AUTO = a; $('#tauto').setAttribute('aria-pressed', 'true'); $('#tauto').textContent = 'Pauzeren'; }, 900);
+    $('#tauto').setAttribute('aria-pressed', 'true'); $('#tauto').textContent = 'Pauzeren';
+  };
+  if (AUTO) { $('#tauto').setAttribute('aria-pressed', 'true'); $('#tauto').textContent = 'Pauzeren'; }
+}
+function koppelFsm() {
+  const F = V3.fsm, m = Q.MACHINES[F.m];
+  toon({soort: 'fsm', fsm: m, huidig: F.s, invoer: F.inv.slice(-8), verberg: false});
+  caption(esc(m.naam), `Toestand ${F.s}, uitgang ${m.uit[F.s]}.`);
+  $('#fm').onchange = e => { F.m = +e.target.value; F.s = Q.MACHINES[F.m].toestanden[0]; F.inv = []; vrijTechniek(); };
+  $('#left').querySelectorAll('[data-bit]').forEach(b => b.onclick = () => { const x = +b.dataset.bit; F.inv.push(x); F.s = m.over[F.s][x]; vrijTechniek(); $(`[data-bit="${x}"]`).focus(); });
+  $('#fmreset').onclick = () => { F.s = m.toestanden[0]; F.inv = []; vrijTechniek(); };
+}
+function renderVrij() { ({1: vrijSysteembord, 2: vrijFormule, 3: vrijTechniek})[NIV](); }
+
+/* =====================================================================
+   Uitleg: stap voor stap
+   ===================================================================== */
+const f2 = s => { const f = K.leesFormule(s); return K.naarSchakeling(f); };
+const WALK = {
+  1: [
+    {t: '1. Hoog en laag', p: 'Op het systeembord is elk signaal **hoog** (5 V, we schrijven 1) of **laag** (0 V, we schrijven 0). Een lampje op een blok laat zien of de uitgang hoog is.',
+      b: {soort: 'bord', net: [bron('A', 'drukschakelaar'), {id: 'L', t: 'uit', in: ['A'], label: 'led'}], inp: {A: 1}}},
+    {t: '2. Invoer, verwerking, uitvoer', p: 'Links staat de **invoer**: schakelaars en sensoren. In het midden de **verwerking**: poorten en andere blokken. Rechts de **uitvoer**: led, zoemer of relais.',
+      b: {soort: 'bord', net: SB[0].net, inp: {S: 1.6, 'C.ref': 2.5}}},
+    {t: '3. Sensor en comparator', p: 'Een sensor geeft een spanning tussen 0 en 5 V. De **comparator** vergelijkt die met de **referentiespanning**. Is de sensorspanning hoger, dan is de uitgang hoog.',
+      b: {soort: 'bord', net: [{id: 'S', t: 'sensor', label: 'lichtsensor'}, {id: 'C', t: 'comp', in: ['S'], ref: 2.5}, {id: 'L', t: 'uit', in: ['C'], label: 'led'}], inp: {S: 3.1}}},
+    {t: '4. De EN-poort', p: 'De uitgang van een **EN-poort** is alleen hoog als **alle** ingangen hoog zijn. Hier is A hoog en B laag. De led blijft dus uit.',
+      b: {soort: 'bord', net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'AND', in: ['A', 'B']}, {id: 'L', t: 'uit', in: ['P'], label: 'led'}], inp: {A: 1, B: 0}}},
+    {t: '5. De OF-poort', p: 'De uitgang van een **OF-poort** is hoog als **minstens één** ingang hoog is. Met A hoog en B laag brandt de led.',
+      b: {soort: 'bord', net: [bron('A', 'drukschakelaar A'), bron('B', 'drukschakelaar B'), {id: 'P', t: 'OR', in: ['A', 'B']}, {id: 'L', t: 'uit', in: ['P'], label: 'led'}], inp: {A: 1, B: 0}}},
+    {t: '6. Invertor en NOR', p: 'Een **invertor** draait het signaal om: hoog wordt laag. Een OF-poort met een invertor erachter heet een **NOR**. Die is alleen hoog als alle ingangen laag zijn.',
+      b: {soort: 'bord', net: SB[3].net, inp: {A: 0, B: 0}}},
+    {t: '7. Geheugencel', p: 'Een **geheugencel** onthoudt. Een korte puls op set maakt de uitgang hoog. Die blijft hoog, ook als je loslaat. Alleen **reset** maakt hem weer laag.',
+      b: {soort: 'bord', net: SB[5].net, inp: {}, st: {M: 1}}},
+    {t: '8. Teller', p: 'Een **teller** telt pulsen. De vier leds geven de stand binair: 8, 4, 2 en 1. Stand 6 = 4 + 2: die twee leds branden.',
+      b: {soort: 'bord', net: SB[6].net, inp: {}, st: {T: {n: 6, vorig: 0}}}},
+  ],
+  2: [
+    {t: '1. Notatie', p: 'In Booleaanse algebra zijn er alleen 0 en 1. **A·B** is A EN B. **A + B** is A OF B. **¬A** is NIET A. Je ziet ook A̅, A\' of !A voor NIET A.',
+      b: {soort: 'poorten', net: f2('A·B'), inp: {A: 1, B: 1}}},
+    {t: '2. Volgorde', p: 'Net als bij rekenen geldt een volgorde: eerst **¬**, dan **·**, dan **+**. Dus A + B·C betekent A + (B·C). Haakjes gaan altijd voor.',
+      b: {soort: 'poorten', net: f2('A + B·C'), inp: {A: 0, B: 1, C: 1}}},
+    {t: '3. Poortsymbolen', p: 'In Europa gebruik je rechthoeken: **&** = AND, **≥1** = OR, **1** = NOT, **=1** = XOR. Een **rondje** aan de uitgang draait de uitkomst om. Onder het beeld kun je de Amerikaanse vormen kiezen.',
+      b: {soort: 'poorten', net: f2('¬A·B'), inp: {A: 0, B: 1}}},
+    {t: '4. NAND en NOR', p: '**NAND** = NIET (A·B): alleen 0 als alles 1 is. **NOR** = NIET (A + B): alleen 1 als alles 0 is. Met alleen NAND-poorten kun je elke schakeling bouwen.',
+      b: {soort: 'poorten', net: f2('¬(A·B)'), inp: {A: 1, B: 1}}},
+    {t: '5. XOR', p: '**XOR** (exclusieve OF) is 1 als de ingangen **verschillen**. A ⊕ B = A·¬B + ¬A·B. XOR zit in elke opteller.',
+      b: {soort: 'poorten', net: f2('A ⊕ B'), inp: {A: 1, B: 0}}},
+    {t: '6. De Morgan', p: '**¬(A·B) = ¬A + ¬B** en **¬(A + B) = ¬A·¬B**. Breek de streep, en verander · in + (of + in ·). Zo kun je een NAND omschrijven naar een OF met omgekeerde ingangen.',
+      b: {soort: 'poorten', net: f2('¬A + ¬B'), inp: {A: 1, B: 1}}},
+    {t: '7. De volle opteller', p: 'Een **volle opteller** telt drie bits op: A, B en de carry Cᵢₙ. De som **S** = A ⊕ B ⊕ Cᵢₙ. De carry **Cᵤᵢₜ** is 1 bij twee of meer enen. Vier optellers achter elkaar tellen twee getallen van 4 bits op.',
+      b: {soort: 'poorten', net: Q.VOLLE_OPTELLER, inp: {A: 1, B: 1, Ci: 0}}},
+  ],
+  3: [
+    {t: '1. Talstelsels', p: 'Een **bit** is 0 of 1. Van rechts naar links tellen de plekken 1, 2, 4, 8, … mee. 4 bits vormen één **hexadecimaal** cijfer (0–9, A–F).',
+      b: {soort: 'bits', waarde: 0b10110110, verberg: ''}},
+    {t: '2. Van tabel naar formule', p: 'Elke rij met Q = 1 is een **minterm**, zoals ¬A·B·C. Tel ze op met +. Dat heet een **som van producten**. Hij klopt altijd, maar is vaak te lang.',
+      b: {soort: 'kmap', n: 3, vars: ['A', 'B', 'C'], cellen: [0, 0, 0, 1, 0, 1, 1, 1]}},
+    {t: '3. Het Karnaugh-diagram', p: 'In een **Karnaugh-diagram** staan de rijen van de tabel als vakjes. De volgorde is **00, 01, 11, 10** (Gray-code). Naast elkaar verschilt steeds maar één bit. Het kleine getal in een vakje is het rijnummer.',
+      b: {soort: 'kmap', n: 4, vars: ['A', 'B', 'C', 'D'], cellen: [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1]}},
+    {t: '4. Groepen maken', p: 'Omcirkel enen in groepen van **1, 2, 4 of 8**, zo groot mogelijk. De randen lopen door, ook de vier hoeken. Per groep houd je alleen de letters die niet veranderen.',
+      b: {soort: 'kmap', n: 4, vars: ['A', 'B', 'C', 'D'], cellen: [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1], groepen: K.vereenvoudig(4, [0, 2, 5, 7, 8, 10, 13, 15])}},
+    {t: '5. Latch en flipflop', p: 'Een **latch** reageert zolang de enable hoog is. Een **flipflop** reageert alleen op de **klokflank** (het moment dat de klok van 0 naar 1 gaat). Daardoor verandert alles in een schakeling tegelijk.',
+      b: {soort: 'ff', type: 'D', q: 0, x: {D: 1}, verberg: false}},
+    {t: '6. D, T en JK', p: '**D**: Q wordt D. **T**: bij T = 1 klapt Q om. **JK**: J zet, K wist, J = K = 1 klapt om. De **SR-latch** mag niet S = R = 1 krijgen.',
+      b: {soort: 'ff', type: 'JK', q: 0, x: {J: 1, K: 1}, verberg: false}},
+    {t: '7. Tellers', p: 'Zet T-flipflops met T = 1 achter elkaar. **QA** klapt bij elke puls om, **QB** bij elke tweede, **QC** bij elke vierde. Samen tellen ze binair: 000, 001, 010, …',
+      b: {soort: 'teller', bits: 3, start: 0, pulsen: 8, mod: 8, op: true, verberg: false}},
+    {t: '8. Toestandsmachines', p: 'Een **toestandsmachine** onthoudt in welke toestand hij is. Bij elke klokpuls kiest hij met de invoer de volgende toestand. Deze machine geeft 1 als hij twee enen achter elkaar ziet.',
+      b: {soort: 'fsm', fsm: Q.MACHINES[0], huidig: 'S2', invoer: [0, 1, 1], verberg: false}},
+  ],
+};
+const NASLAG = {
+  1: `<section class="card"><h2>De blokken op een rij</h2><div class="tabelvak"><table class="wt" style="text-align:left"><thead><tr><th>Blok</th><th>Wat doet het?</th></tr></thead><tbody>
+    <tr><td>comparator</td><td style="text-align:left">hoog als de spanning hoger is dan de referentiespanning</td></tr>
+    <tr><td>EN-poort</td><td style="text-align:left">hoog als alle ingangen hoog zijn</td></tr>
+    <tr><td>OF-poort</td><td style="text-align:left">hoog als minstens één ingang hoog is</td></tr>
+    <tr><td>invertor</td><td style="text-align:left">draait om: hoog wordt laag en laag wordt hoog</td></tr>
+    <tr><td>geheugencel</td><td style="text-align:left">set maakt hoog, reset maakt laag; onthoudt</td></tr>
+    <tr><td>pulsgenerator</td><td style="text-align:left">geeft steeds een korte hoge puls</td></tr>
+    <tr><td>teller</td><td style="text-align:left">telt pulsen; leds 8, 4, 2, 1 geven de stand</td></tr></tbody></table></div>
+    <h3>Stappenplan: een schakeling ontwerpen</h3><ol class="reglijst"><li>Schrijf op wat de invoer is en wat de uitvoer moet doen.</li><li>Zet een sensor om in hoog/laag met een comparator.</li><li>Zoek de woorden: <b>en</b> → EN-poort, <b>of</b> → OF-poort, <b>niet</b> of <b>geen</b> → invertor.</li><li>Moet iets blijven aan staan? Gebruik een geheugencel.</li><li>Controleer met een waarheidstabel.</li></ol></section>`,
+  2: `<section class="card"><h2>Alle poorten</h2>${tabelHtml(['poort', 'formule', '00', '01', '10', '11'], ['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'].map(t => [t, {AND: 'A·B', OR: 'A + B', NAND: '¬(A·B)', NOR: '¬(A + B)', XOR: 'A ⊕ B', XNOR: '¬(A ⊕ B)'}[t], ...[[0, 0], [0, 1], [1, 0], [1, 1]].map(x => K.poort(t, x))]))}
+    <h3>Rekenregels</h3><ul class="reglijst"><li>A + 0 = A · A·1 = A · A + 1 = 1 · A·0 = 0</li><li>A + A = A · A·A = A · A + ¬A = 1 · A·¬A = 0</li><li>¬¬A = A (dubbele ontkenning)</li><li>A + A·B = A · A·(A + B) = A (absorptie)</li><li>A·(B + C) = A·B + A·C (distributief)</li><li>¬(A·B) = ¬A + ¬B · ¬(A + B) = ¬A·¬B (De Morgan)</li></ul></section>`,
+  3: `<section class="card"><h2>Flipflops op een rij</h2>${tabelHtml(['soort', 'ingangen', 'wat gebeurt er bij de klokflank?'], [['D', 'D', 'Q wordt D'], ['T', 'T', 'T = 1: omklappen · T = 0: blijven'], ['JK', 'J, K', '00 blijven · 10 Q=1 · 01 Q=0 · 11 omklappen'], ['SR-latch', 'S, R', 'S zet, R wist, 11 verboden (geen klok)']])}
+    <h3>Stappenplan Karnaugh</h3><ol class="reglijst"><li>Zet de enen uit de waarheidstabel in het diagram (let op 00, 01, 11, 10).</li><li>Maak groepen van 1, 2, 4 of 8 enen. Zo groot mogelijk, zo weinig mogelijk.</li><li>Een x (maakt niet uit) mag je meenemen als dat een groep groter maakt.</li><li>Per groep: schrijf de letters die gelijk blijven. 0 → met ¬, 1 → zonder.</li><li>Zet + tussen de groepen.</li></ol></section>`,
+};
+let W = {1: 0, 2: 0, 3: 0}, speel = null;
+const vet = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function renderUitleg() {
+  const lijst = WALK[NIV], w = W[NIV], x = lijst[w];
+  $('#left').innerHTML = `<section class="card walk"><h2>Stap voor stap · ${NIVNAAM[NIV]}</h2>
+    <div class="wprog">Stap ${w + 1} van ${lijst.length}<span class="wdots">${lijst.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < w ? 'done' : ''} ${i === w ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${esc(x.t)}</h3><p>${vet(x.p)}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${w === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${w === lijst.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel ? 'Pauzeren' : '▶ Speel alles af'}</button></div></section>
+    ${NASLAG[NIV]}`;
+  toon(x.b); caption(esc(x.t), '');
+  const ga = i => { W[NIV] = i; renderUitleg(); };
+  $('#wvor').onclick = () => { stopSpeel(); ga(w - 1); $('#wvor')?.focus(); };
+  $('#wvol').onclick = () => { stopSpeel(); ga(w + 1); ($('#wvol:not([disabled])') || $('#wvor'))?.focus(); };
+  $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { stopSpeel(); ga(+b.dataset.w); });
+  $('#wspeel').onclick = () => {
+    if (speel) { stopSpeel(); renderUitleg(); return; }
+    ga(0); const door = () => { speel = setTimeout(() => { if (W[NIV] < WALK[NIV].length - 1 && TAB === 'uitleg') { ga(W[NIV] + 1); door(); } else { stopSpeel(); TAB === 'uitleg' && renderUitleg(); } }, STIL ? 6000 : 4500); };
+    speel = 1; door(); renderUitleg(); $('#wspeel').focus();
+  };
+}
+function stopSpeel() { if (speel) { clearTimeout(speel); speel = null; } }
+document.addEventListener('keydown', e => {
+  if (TAB !== 'uitleg' || e.target.closest('input,select,textarea,[role=tab]')) return;
+  if (e.key === 'ArrowRight') $('#wvol:not([disabled])')?.click();
+  if (e.key === 'ArrowLeft') $('#wvor:not([disabled])')?.click();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); });
+
+/* ---------- start (direct in de beginwerkvorm, zonder klik-na-laden) ---------- */
+document.querySelectorAll('#niv button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === NIV)));
+tabs.forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB)));
+zetStijl(INST.stijl || 'iec');
+render();
+</script>
+</body>
+</html>
