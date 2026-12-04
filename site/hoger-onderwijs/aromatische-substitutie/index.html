@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aromatische substitutie</title>
+<meta name="description" content="Bromeren, nitreren, sulfoneren en Friedel-Crafts aan benzeen: het σ-complex als animatie, en waarom een substituent naar ortho/para of meta stuurt. Voor het eerste jaar hbo/wo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.uitslag{font-size:1.2rem;margin:.2em 0 .6em}
+.feiten{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 12px}
+.feiten dt{font-weight:700}
+.feiten dd{margin:0}
+.stapuitleg{min-height:3em;margin:0;padding:10px 14px;border-top:1px dashed var(--line)}
+.balk{width:100%;max-width:330px;height:auto;display:block;margin:4px 0 10px}
+.naslag table{border-collapse:collapse}
+.tabelvak{overflow-x:auto;max-width:100%}
+.naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vbar #stapnr{margin-left:auto}
+/* LABSTIJL §2: op de telefoon blijft het beeld bovenin staan; de staptekst blijft zichtbaar */
+@media (max-width:880px){
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption{display:none}
+  body.vrij-actief .vbar{padding:4px 8px}
+  body.vrij-actief .stapuitleg{font-size:.92rem;padding:6px 10px;min-height:0}
+  body.vrij-actief .chipbtn{min-height:44px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Aromatische substitutie <small>σ-complex, ortho/para en meta</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het mechanisme als animatie">
+      <div class="stage" id="stage"><svg id="ani" viewBox="110 20 400 330" role="img" aria-label="Mechanisme"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="aspeel" aria-pressed="false">▶ Afspelen</button>
+        <button type="button" class="chipbtn" id="avor" aria-label="Vorige stap">← Stap</button>
+        <button type="button" class="chipbtn" id="avol" aria-label="Volgende stap">Stap →</button>
+        <button type="button" class="chipbtn" id="aopn">Opnieuw</button>
+        <span class="small" id="stapnr" aria-live="polite"></span>
+      </div>
+      <p class="stapuitleg" id="stapuitleg" aria-live="polite"></p>
+      <div class="caption"><div class="hand">Skeletnotatie: de hoekpunten van de ring zijn C-atomen. Paarse pijl: een elektronenpaar verschuift. ⊕: de positieve lading.</div></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p>Leerlijn en gegevens: McMurry, <i>Organic Chemistry</i> (OpenStax), H16. §16.1–16.3: bromering, chlorering, nitrering, sulfonering en Friedel-Crafts. Figuur 16.9: geen Friedel-Crafts bij een sterk elektronenzuigende groep. §16.4 en figuur 16.12: de drie groepen substituenten. Tabel 16.1: de verdeling ortho/meta/para bij nitrering (gemeten percentages). De snelheidsfactoren (–OH ongeveer 1000× sneller, –NO₂ meer dan 10⁷× langzamer bij nitrering) staan ook in §16.4.</p>
+    <p>De animatie gebruikt skeletnotatie. Een ortho/para-sturende groep staat para ten opzichte van de aanval, een meta-sturende groep meta: zo zie je het product dat echt ontstaat (bij o/p-groepen ontstaat ook het ortho-product). Bij groepen met een vrij elektronenpaar (OH, OCH₃, NHCOCH₃, halogenen) toont de animatie de extra resonantievorm met C=Y⁺. De vorming van het elektrofiel staat als tekst, niet als aparte animatie.</p>
+    <p>Buiten dit lab: Friedel-Crafts op fenol, anisool en acetanilide (het lab geeft daar geen voorspelling), anilines (protonering), omleggingen bij alkylering (alleen genoemd), meervoudig gesubstitueerde aromaten, nucleofiele aromatische substitutie en benzyn. Bij de percentages: alleen stoffen uit tabel 16.1.</p>
+    <p>Alle regels staan als test vast in <code>bronnen/tests/aromatische-substitutie.test.mjs</code>. De animatiemodule is dezelfde als in Additie aan alkenen en Reactiemechanismen. Het boek is alleen gebruikt als leerlijn en voor de tabelwaarden; er is geen tekst of figuur overgenomen.</p>
+  </details>
+</div>
+<script type="module">
+import * as K from './kern.js';
+import * as O from './oefen.js';
+import {Afspeler} from '../additie/animatie.js';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='aromatische-substitutie';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
+
+/* ============================================================
+   AFSPELER
+   ============================================================ */
+const svg=$('#ani');
+const speler=new Afspeler(svg,{stil:STIL,kleur:{vak:VAK},opBeeld:(i,n,speelt)=>{
+  const f=speler.frames?.[i];
+  $('#stapnr').textContent=n?`Beeld ${i+1} van ${n}`:'';
+  $('#aspeel').textContent=speelt?'⏸ Pauzeren':'▶ Afspelen';$('#aspeel').setAttribute('aria-pressed',String(speelt));
+  $('#avor').disabled=!n||i===0;$('#avol').disabled=!n||i>=n-1;
+  $('#stapuitleg').textContent=f?f.tekst:'';
+  svg.setAttribute('aria-label',f?`Mechanisme, beeld ${i+1}: ${f.tekst}`:'Mechanisme');
+  
+}});
+$('#aspeel').onclick=()=>{if(!speler.frames)return;speler.speelt?speler.pauze():speler.speel();};
+$('#avor').onclick=()=>speler.vorige();
+$('#avol').onclick=()=>{speler.stop();speler.volgende();};
+$('#aopn').onclick=()=>speler.naar(0);
+function laad(sid,rid,i=0){const f=K.mechanisme(sid,rid);if(!f){leeg('Geen reactie');return;}speler.laad(f);if(i)speler.naar(i);}
+function leeg(tekst){speler.stop();speler.frames=null;svg.innerHTML=`<text x="300" y="170" text-anchor="middle" font-size="20" fill="#5b6558" font-family="Kalam, cursive">${esc(tekst)}</text>`;
+  $('#stapnr').textContent='';$('#stapuitleg').textContent='';['#avor','#avol'].forEach(s=>$(s).disabled=true);$('#aspeel').textContent='▶ Afspelen';}
+
+/* ============================================================
+   TABBLADEN
+   ============================================================ */
+const S={s:lees('s','tolueen'),r:lees('r','nitr')};
+if(!K.substraat(S.s))S.s='tolueen';if(!K.reactie(S.r))S.r='nitr';
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+  if(TAB==='uitleg'){zetStap(W);return;}render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const kk=[...document.querySelectorAll('nav.tabs button')],i=kk.indexOf(document.activeElement);if(i<0)return;
+  const n=kk[(i+(e.key==='ArrowRight'?1:-1)+kk.length)%kk.length];n.focus();n.click();});
+function render(){document.body.classList.toggle('vrij-actief',TAB!=='oefen'||!!Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- balkjes tabel 16.1 ---------- */
+function balkjes(t){
+  const rij=(n,v,y)=>`<text x="0" y="${y+12}" font-size="15">${n}</text><rect x="70" y="${y}" width="${Math.max(1,v*2.4)}" height="18" fill="${VAK}" rx="3"/><text x="${78+v*2.4}" y="${y+14}" font-size="15" font-weight="700">${v}%</text>`;
+  return `<svg class="balk" viewBox="0 0 330 82" role="img" aria-label="Nitrering: ortho ${t.o}%, meta ${t.m}%, para ${t.p}%"><g font-family="Atkinson Hyperlegible, system-ui, sans-serif" fill="#1d211c">${rij('ortho',t.o,2)}${rij('meta',t.m,30)}${rij('para',t.p,58)}</g></svg>`;
+}
+
+/* ---------- Vrij proberen ---------- */
+function renderVrij(){
+  const v=K.voorspel(S.s,S.r);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+    <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
+    <p>Bij een <b>elektrofiele aromatische substitutie</b> vervangt een elektrofiel (E⁺) een H-atoom van de ring. De ring blijft aromatisch.</p>
+    <p>Rechts zie je het mechanisme als animatie, met het tussenproduct (het σ-complex) in drie resonantievormen. Let op waar de positieve lading staat.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een aromaat en een reactie.</p>
+    <div class="pick"><div class="picklabel">Aromaat</div><div class="pickrow"><select id="skies" aria-label="Aromaat">${K.SUBSTRATEN.map(x=>`<option value="${x.id}" ${x.id===S.s?'selected':''}>${esc(x.naam)} · ${esc(x.cond)}</option>`).join('')}</select></div></div>
+    <div class="pick" style="margin-top:10px"><div class="picklabel">Reactie</div><div class="pickrow"><select id="rkies" aria-label="Reactie">${K.REACTIES.map(x=>`<option value="${x.id}" ${x.id===S.r?'selected':''}>${esc(x.naam)} · ${esc(x.reagens)}</option>`).join('')}</select></div></div></section>
+  <section class="card"><h3>Uitkomst</h3>
+    ${v.reactie?`<p class="uitslag"><b>${esc(v.naam||v.prod)}</b>${v.naam?` <span class="small">${esc(v.prod)}</span>`:''}</p>
+    <dl class="feiten"><dt>Elektrofiel</dt><dd>${esc(v.r.eNaam)}</dd>${v.s.klasse?`<dt>Substituent</dt><dd>${esc(v.s.y)}: ${esc(K.KLASSE_TEKST[v.s.klasse])}</dd>`:''}<dt>Plaats</dt><dd>${esc(v.plek)}</dd><dt>Snelheid</dt><dd>${esc(v.snelheid)}</dd></dl>
+    ${v.tabel?`<p class="small" style="margin:0">Gemeten bij nitrering (tabel 16.1):</p>${balkjes(v.tabel)}`:''}
+    <div class="fb info">${esc(v.reden)}</div>
+    <p class="small">Druk rechts op ▶ Afspelen, of loop met Stap → zelf door het mechanisme.</p>`
+    :`<div class="fb ${v.reactie===false?'bad':'hint'}"><b>${v.reactie===false?'Geen reactie.':'Geen voorspelling.'}</b> ${esc(v.reden.replace(/^Geen (reactie|voorspelling in dit lab)\. /,''))}</div>`}</section>`;
+  $('#skies').onchange=e=>{S.s=e.target.value;bewaar('s',S.s);renderVrij();};
+  $('#rkies').onchange=e=>{S.r=e.target.value;bewaar('r',S.r);renderVrij();};
+  laad(S.s,S.r);
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+ {t:'Substitutie, geen additie',s:'benzeen',r:'brom',i:0,p:'Benzeen heeft drie C=C in de ring, maar reageert niet zoals een alkeen. De π-elektronen zijn over de hele ring verdeeld: de ring is <b>aromatisch</b> en extra stabiel. Met Br₂ alleen gebeurt er niets. Met een katalysator (FeBr₃) wordt Br₂ een sterk <b>elektrofiel</b>. Dan wordt één H vervangen door Br: <b>substitutie</b>. Zo blijft de ring aromatisch.'},
+ {t:'Het σ-complex',s:'benzeen',r:'brom',i:1,p:'De π-elektronen vallen het elektrofiel aan. Er ontstaat een carbokation: het <b>σ-complex</b> (areniumion). Het C-atoom met E en H heeft vier bindingen. De positieve lading is verdeeld over drie C-atomen: de twee ortho-posities en de para-positie ten opzichte van E. Druk op Stap → om de resonantievormen te zien.'},
+ {t:'Terug naar aromatisch',s:'benzeen',r:'brom',i:3,p:'Een base (hier FeBr₄⁻) neemt het H⁺ weg van het C-atoom met E. De elektronen van die C–H-binding gaan terug in de ring. De ring is weer aromatisch. De eerste stap (het σ-complex maken) is de langzame stap.'},
+ {t:'Nitreren en sulfoneren',s:'benzeen',r:'nitr',i:0,p:'Met salpeterzuur en zwavelzuur ontstaat het <b>nitroniumion</b> NO₂⁺. Met rokend zwavelzuur ontstaat HSO₃⁺. Het mechanisme is steeds hetzelfde: σ-complex, dan H⁺ eraf. Sulfoneren is omkeerbaar.'},
+ {t:'Friedel-Crafts',s:'benzeen',r:'acyl',i:0,p:'AlCl₃ maakt van een alkylhalogenide een carbokation (<b>alkylering</b>) of van een zuurchloride een acyliumion (<b>acylering</b>). Alkylering heeft drie nadelen: het product reageert verder (polyalkylering), het carbokation kan omleggen, en het lukt niet bij een ring met een sterk elektronenzuigende groep. Acylering heeft de eerste twee problemen niet.'},
+ {t:'Activerende groepen: ortho en para',s:'fenol',r:'brom',i:3,p:'Bij fenol valt E aan op ortho of para. In één resonantievorm staat de + dan op het C-atoom met OH. Het vrije elektronenpaar van O kan die lading opvangen: een extra resonantievorm, waarin elk atoom een octet heeft. Het σ-complex is daardoor stabieler. Gevolg: de reactie is sneller (<b>activerend</b>) en gaat naar ortho en para.'},
+ {t:'Alkylgroepen',s:'tolueen',r:'nitr',i:2,p:'Een CH₃-groep heeft geen vrij elektronenpaar. Maar bij aanval op ortho of para staat de + in één resonantievorm op het C-atoom met CH₃: een <b>tertiair</b> carbokation, het stabielst. Daarom is CH₃ ook activerend en ortho/para-sturend. Tabel 16.1: ortho 63%, meta 3%, para 34%.'},
+ {t:'Meta-sturende groepen',s:'nitrobenzeen',r:'brom',i:2,p:'NO₂, CN en C=O-groepen trekken elektronen weg. Bij aanval op ortho of para zou de + op het C-atoom naast die groep komen: heel ongunstig. Bij meta-aanval gebeurt dat nooit. Daarom gaat de reactie naar <b>meta</b>, maar wel veel langzamer dan bij benzeen: <b>deactiverend</b>.'},
+ {t:'Halogenen: de uitzondering',s:'chloorbenzeen',r:'nitr',i:3,p:'Halogenen trekken elektronen weg (ze zijn elektronegatief): de ring wordt langzamer, dus <b>deactiverend</b>. Maar ze hebben ook vrije elektronenparen die het σ-complex bij ortho/para-aanval kunnen helpen. Gevolg: deactiverend, maar toch <b>ortho/para</b>-sturend.'},
+ {t:'Overzicht',s:'tolueen',r:'nitr',i:0,p:'Kijk eerst naar het atoom aan de ring. Heeft het een vrij elektronenpaar (O, N) of is het een alkylgroep: activerend, ortho/para. Is het een halogeen: deactiverend, ortho/para. Zit er een C=O, C≡N of NO₂ aan de ring: deactiverend, meta. Er bestaan geen meta-sturende activerende groepen.'},
+];
+let W=0;
+function zetStap(i){W=i;const w=WALK[W];renderUitleg();laad(w.s,w.r,w.i);}
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p><p class="small">Rechts: ${esc(K.substraat(w.s).naam)} + ${esc(K.reactie(w.r).reagens)}.</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
+  <section class="card naslag"><h2>Overzicht substituenten</h2><div class="tabelvak"><table><thead><tr><th>groep</th><th>soort</th><th>o / m / p (%) bij nitrering</th></tr></thead><tbody>
+    ${K.SUBSTRATEN.filter(s=>s.y).map(s=>`<tr><td>${esc(s.y)}</td><td>${esc(K.KLASSE_TEKST[s.klasse])}</td><td>${s.nitro?s.nitro.join(' / '):'–'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Percentages: tabel 16.1. Indeling: figuur 16.12.</p></section>`;
+  $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
+}
+
+/* ============================================================
+   OEFENEN
+   ============================================================ */
+const HULP=['Met hulp','Minder hulp','Zelfstandig'];
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const NIV=id=>O.NIVEAUS.find(n=>n.id===id),NR=id=>O.NIVEAUS.findIndex(n=>n.id===id)+1;
+function renderOefen(){
+  document.body.classList.toggle('vrij-actief',!!Q);
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  leeg('Kies een niveau');
+  const next=O.NIVEAUS.find(n=>!PROG[n.id]?.beheerst)||O.NIVEAUS.at(-1);$('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${O.NIVEAUS.map((n,i)=>{const p=PROG[n.id]||{};return `<li class="${p.beheerst?'mastered':''} ${n===next?'next':''}"><span class="lvnum">${p.beheerst?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${esc(n.titel)}</strong><span class="small">${esc(n.zin)}</span><span class="ex">${esc(n.vb)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${n.id}">Start</button><span class="small">${p.beheerst?'beheerst':p.beste!=null?`beste: ${p.beste} van ${O.RONDE}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};leeg('Na je antwoord zie je hier het mechanisme');render();window.scrollTo({top:0});}
+function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
+function renderVraag(){
+  const v=Q.v,n=NIV(R.niveau);
+  let html=`<div class="qhead"><span>${NR(R.niveau)}. ${esc(n.titel)} · vraag ${R.i+1} van ${O.RONDE}</span>${R.niveau==='mix'?`<span class="tag">${esc(NIV(v.niveau).titel)}</span>`:''}<span class="sup">${[0,1,2].map(q=>`<i class="${q<=2-R.hulp?'on':''}"></i>`).join('')} ${HULP[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">Vraag</div><div class="big">${esc(v.titel)}</div></div>`;
+  Q.stappen.forEach((s,q)=>{if(q>Q.stap)return;const af=q<Q.stap||Q.klaar;
+    html+=`<section class="card step ${af?'done':''}"><h3><span class="num">${q+1}</span>${esc(s.vraag)}</h3>${af?'':hintHtml(s)}
+      <div class="choices">${s.opties.map((o,j)=>{const g=Q.gekozen[s.id]||[];const st=g.includes(j)?(o.goed?'ok':'no'):(af&&o.goed?'ok':'');return `<button type="button" class="choice ${st}" data-s="${q}" data-o="${j}" ${af||g.includes(j)?'disabled':''}>${esc(o.t)}</button>`;}).join('')}</div>
+      <div class="fb" id="fb${q}" aria-live="polite"></div>${q===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;});
+  $('#left').innerHTML=html;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{(Q.hintGezien??={})[b.dataset.hint]=true;R.hints++;renderVraag();});
+  $('#left').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>kies(+b.dataset.s,+b.dataset.o));
+}
+function kies(q,j){
+  const s=Q.stappen[q],o=s.opties[j];(Q.gekozen[s.id]??=[]).push(j);
+  if(!o.goed){Q.fout=true;renderVraag();const fb=$('#fb'+q);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.uitleg)} Probeer het nog eens.`;return;}
+  if(q<Q.stappen.length-1){Q.stap++;renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(o.uitleg||'')}`;return;}
+  Q.klaar=true;const schoon=!Q.fout,v=Q.v;laad(v.s,v.r||'brom');
+  R.res.push({ok:schoon,t:`${v.titel}: ${o.t}`});schoon?R.goed++:R.fout++;
+  const oud=R.hulp,nu=O.pasHulpAan(R.hulp,R.reeks,schoon);R.hulp=nu.hulp;R.reeks=nu.reeks;
+  const melding=nu.hulp>oud?`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${HULP[nu.hulp]}</b>.</div>`:nu.hulp<oud?`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${HULP[nu.hulp]}</b>.</div>`:'';
+  renderVraag();const fb=$('#fb'+q);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(v.uitleg||o.uitleg||'')} Bekijk rechts het mechanisme.`;
+  const last=R.i===O.RONDE-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${last?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=O.RONDE){R.klaar=true;Q=null;const p=PROG[R.niveau]||{};p.beste=Math.max(p.beste||0,R.goed);if(R.goed>=O.BEHEERST)p.beheerst=true;PROG[R.niveau]=p;bewaar('voortgang',PROG);render();}else nieuweVraag();};
+  $('#verder').focus({preventScroll:true});$('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function renderResultaat(){
+  $('#score').textContent='';leeg('Klaar!');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=O.BEHEERST?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${O.BEHEERST} van de ${O.RONDE} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

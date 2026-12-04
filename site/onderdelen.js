@@ -1004,6 +1004,15 @@ window.ONDERDELEN = [
     bestand: "hoger-onderwijs/additie/"
   },
   {
+    vak: "hoger-onderwijs", onderwerp: "organische-chemie",
+    titel: "Aromatische substitutie",
+    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Bekijk het σ-complex als animatie en ontdek waarom een groep naar ortho/para of naar meta stuurt. Voor het eerste jaar hbo/wo.",
+    plaatje: "img/aromatische-substitutie.jpg",
+    bestand: "hoger-onderwijs/aromatische-substitutie/"
+  },
+  {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
