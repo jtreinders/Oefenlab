@@ -2848,5 +2848,28 @@
       "wiskunde/ongelijkhedenlab.html",
       "wiskunde/statistieklab.html"
     ]
+  },
+  {
+    "id": "logische-schakelingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Logische schakelingen",
+    "omschrijving": "Oefen met logische poorten op drie niveaus. Op het systeembord bouw je met sensoren, een comparator, EN, OF en de invertor; je maakt ook zelf een NOR of NAND. Bij Booleaanse algebra oefen je waarheidstabellen, De Morgan en de opteller. Digitale techniek gaat over Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.",
+    "vak": "techniek",
+    "lab": "techniek/logische-schakelingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1002
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/logische-schakelingen/index.html",
+      "techniek/logische-schakelingen/kern.js",
+      "techniek/logische-schakelingen/vragen.js",
+      "techniek/logische-schakelingen/beeld.js",
+      "img/logische-schakelingen.jpg"
+    ]
   }
 ]
