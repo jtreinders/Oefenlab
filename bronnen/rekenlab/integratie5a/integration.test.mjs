@@ -6,7 +6,7 @@ import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
 import { generate, publicQuestion } from '../../../site/wiskunde/rekenlab/generators.mjs';
 import { Practice } from '../../../site/wiskunde/rekenlab/session.mjs';
 import { recover } from '../../../site/wiskunde/rekenlab/recovery.mjs';
-import { v222Variants, skills } from '../../../site/wiskunde/rekenlab/skills.mjs';
+import { v222Variants, v223Variants } from '../../../site/wiskunde/rekenlab/skills.mjs';
 import { heeftVakuitleg } from '../../../site/wiskunde/rekenlab/uitleg/index.mjs';
 import { ruimteIds } from '../../../site/wiskunde/rekenlab/opgaven5a/runtime.mjs';
 import { reward } from '../../../site/wiskunde/rekenhuis/rewards.mjs';
@@ -22,7 +22,7 @@ test('2.22.0 bewaart opgaven en correctie in drie tiers van alle varianten', () 
     }
   }
   assert.equal(hash.digest('hex'), sha256);
-  assert.deepEqual(Object.keys(skills).filter(id => !Object.hasOwn(v222Variants, id)), ruimteIds);
+  assert.deepEqual(Object.keys(v223Variants).filter(id => !Object.hasOwn(v222Variants, id)), ruimteIds);
 });
 
 for (const skillId of ruimteIds) test(skillId + ' werkt in een hervatte oefenreeks met munten', () => {

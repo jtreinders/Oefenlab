@@ -8,7 +8,7 @@ const {chromium,webkit}=require('playwright');
 const startBrowserServer=require('./browser-server.cjs');
 
 const root=path.resolve(__dirname,'../../..');
-const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121,meten:8122,ruimte:8123};
+const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121,meten:8122,ruimte:8123,data:8124};
 const integerSeed=()=>{
  const value=Number(process.env.REKENLAB_ROOKTEST_SEED??17);
  if(!Number.isSafeInteger(value)||value<0||value>0xffffffff)throw Error('Ongeldige rooktestseed');
@@ -115,11 +115,19 @@ async function runSuite(suite){
       }[id]:suite==='ruimte'?{
        'rk.m.034':'spiegelen','rk.m.035':'draaien','rk.m.037':'schuine-zijde','rk.m.038':'zijde',
        'rk.m.042':'loodrecht-construeren',
+      }[id]:suite==='data'?{
+       'rk.b.014':'tabel-grafiek','rk.b.015':'snijpunt','rk.b.019':'periode','rk.b.022':'meting',
+       'rk.b.023':'aandeel','rk.b.025':'asafsnijding',
       }[id]:null;
       const variant=vasteVorm??variants[(seed+i)%variants.length];
       const q=await prepare(pg,id,tier,variant,(seed+i*7919)>>>0);
       assert.equal(q.skillId,id);
-      if(q.data.meetbeeld)await pg.locator('#visual svg').waitFor({state:'visible'});
+      if(q.data.meetbeeld||q.data.verbandbeeld)await pg.locator('#visual svg').waitFor({state:'visible'});
+      if(q.data.verbandbeeld?.soort==='reeksgrafiek'){
+       assert.equal(await pg.locator('#plot polyline').count(),q.data.verbandbeeld.reeksen.length);
+       await pg.getByText('Grafiekpunten als tabel',{exact:true}).click();
+       await pg.locator('#visual details table').first().waitFor({state:'visible'});
+      }
       if(id==='rk.m.027'&&suite==='meten'){
        const beeld=pg.locator('svg.meetbeeld-interactief');
        const box=await beeld.boundingBox();
@@ -201,6 +209,12 @@ async function runSuite(suite){
    }
   }
 
+  if(suite==='data'){
+   const {dataIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/opgaven5b/runtime.mjs')).href);
+   await newSkillMatrix(dataIds,'Grafieken en statistiek');
+   assert.deepEqual(errors,[]);
+   return;
+  }
   if(suite==='ruimte'){
    const {ruimteIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/opgaven5a/runtime.mjs')).href);
    await newSkillMatrix(ruimteIds,'Ruimtelijke meetkunde');

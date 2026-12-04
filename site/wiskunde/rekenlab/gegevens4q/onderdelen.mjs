@@ -67,7 +67,7 @@ function geometry(chart) {
   return {left, width, y};
 }
 
-function barDiagram(chart, draft, index) {
+export function barDiagram(chart, draft, index) {
   const {left, width, y} = geometry(chart);
   const values = chart.bars.map(bar => bar.field ? barValue(draft.bars[bar.field], chart.min, chart.max) : bar.value);
   const interactive = chart.bars.some(bar => bar.field);
