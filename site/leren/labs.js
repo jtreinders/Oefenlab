@@ -317,4 +317,7 @@ window.LEREN_LABS = [
 
   { id: 'duits-grammatica', titel: 'Grammatica: alles (Duits)', vak: 'duits', bestand: '../duits/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'duits-grammatica', ld: ['sein-haben', 'praesens', 'sterke-werkwoorden', 'modale-werkwoorden', 'perfekt', 'praeteritum-sein-haben', 'lidwoorden', 'nominativ-akkusativ', 'dativ', 'voorzetsels-vaste-naamval', 'keuzevoorzetsels', 'bezittelijk', 'persoonlijke-voornaamwoorden', 'meervoud', 'scheidbare-werkwoorden', 'woordvolgorde', 'nicht-kein'] }] },
+
+  { id: 'letterslab', titel: 'Rekenen met letters', vak: 'wiskunde', bestand: '../wiskunde/letterslab.html',
+    banken: [{ bank: 'rekenen-met-letters', ld: ['samen', 'keer', 'machten', 'plusofkeer', 'haakjes', 'breuken'] }] },
 ];

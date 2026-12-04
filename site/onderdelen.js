@@ -390,6 +390,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "wiskunde", onderwerp: "vergelijkingen",
+    titel: "Rekenen met letters",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Neem termen samen, reken met machten (keer, delen, macht van een macht), werk haakjes weg en reken met breuken met letters.",
+    plaatje: "img/letterslab.jpg",
+    bestand: "wiskunde/letterslab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "vergelijkingen",
     titel: "Herleiden",
     schooltype: "havo/vwo", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
     soort: "Lab",

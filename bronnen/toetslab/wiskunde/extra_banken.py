@@ -614,4 +614,47 @@ OPP = dict(
     fams=[op_rechthoek, op_rechthoek_zijde, op_driehoek, op_stomp, op_par, op_trap, op_ruit, op_vlieger, op_verdeel, op_inlijst, op_omtrek, op_cirkelopp,
           op_balk, op_kubus, op_prisma, op_piramide, op_cilinder, op_bol, op_kegel, op_hectare, op_prijs, op_raam])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP]
+# =============================== REKENEN MET LETTERS ===============================
+SUPV = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+def tm(c, l, n=1):
+    k = '' if c == 1 else ('−' if c == -1 else str(c).replace('-', '−'))
+    return k + l + ('' if n == 1 else str(n).translate(SUPV))
+def le_samen(R):
+    a, b, c, d = R.randint(2, 9), R.randint(1, 9), R.randint(1, 6), R.randint(1, 6)
+    return gt('samen', f'Neem samen: {a}p + {b}q − {c}p + {d}q. Wat is het getal bij p?', a - c,
+              f'p-termen: {a}p − {c}p = {tm(a-c,"p") if a!=c else "0"}. q-termen: {b}q + {d}q = {b+d}q.', fouten=[[a + c, 'De min hoort bij de term erachter: −' + str(c) + 'p.']])
+def le_keer(R):
+    a, b = R.randint(2, 7), R.randint(2, 6)
+    return mc('keer', f'Vermenigvuldig: {a}a · {b}a.', [f'{a*b}a²', f'{a*b}a', f'{a+b}a²', f'{a+b}a'], 0, f'{a} · {b} = {a*b} en a · a = a². Dus {a*b}a².', 'R')
+def le_machtkeer(R):
+    m, n = R.randint(2, 6), R.randint(2, 6)
+    return gt('machten', f'a{str(m).translate(SUPV)} · a{str(n).translate(SUPV)} = aⁿ. Wat is n?', m + n, f'Bij vermenigvuldigen tel je de exponenten op: {m} + {n} = {m+n}.', fouten=[[m * n, 'Je vermenigvuldigde de exponenten. Bij keer tel je ze op.']])
+def le_machtmacht(R):
+    c, m, n = R.choice([2, 3]), R.randint(2, 4), R.choice([2, 3])
+    return mc('machten', f'Schrijf zo kort mogelijk: ({c}a{str(m).translate(SUPV)}){str(n).translate(SUPV)}.', [tm(c**n, 'a', m*n), tm(c, 'a', m*n), tm(c**n, 'a', m+n), tm(c*n, 'a', m*n)], 0,
+              f'{c}{str(n).translate(SUPV)} = {c**n} en de exponenten vermenigvuldig je: {m} · {n} = {m*n}.', 'T1')
+def le_deel(R):
+    k, b, n, d = R.randint(2, 6), R.randint(1, 4), R.randint(1, 3), R.randint(1, 4)
+    m = n + d
+    return gt('machten', f'{k*b}a{str(m).translate(SUPV)} : {b if b > 1 else ""}a{"" if n == 1 else str(n).translate(SUPV)} = k · aⁿ. Wat is n?', d, f'Bij delen trek je de exponenten af: {m} − {n} = {d}.', fouten=[[m // n, 'Bij delen trek je de exponenten af.']] if m % n == 0 and m // n != d else [])
+def le_plus(R):
+    m = R.randint(2, 6)
+    return mc('plusofkeer', f'Wat is a{str(m).translate(SUPV)} + a{str(m).translate(SUPV)}?', [tm(2, 'a', m), tm(1, 'a', 2*m), tm(2, 'a', 2*m)], 0, f'Je hebt 2 stuks a{str(m).translate(SUPV)}. Bij optellen blijft de macht gelijk.', 'I')
+def le_haakjes(R):
+    c, p, q = R.choice([2, 3, 4, 5, -2, -3]), R.randint(1, 5), R.randint(1, 9)
+    return gt('haakjes', f'Werk de haakjes weg: {str(c).replace("-","−")}({tm(p,"x")} − {q}). Wat is het losse getal?', -c * q,
+              f'{str(c).replace("-","−")} · −{q} = {str(-c*q).replace("-","−")}.', fouten=[[c * q, 'Let op het teken: min keer min is plus.']])
+def le_breuk(R):
+    c, n, k = R.randint(1, 4), R.choice([2, 3, 4, 5]), R.choice([2, 3, 4])
+    return gt('breuken', f'Bereken: {tm(c,"a")}/{n} : a/{n*k}.', c * k, f'Keer de tweede breuk om: {tm(c,"a")}/{n} · {n*k}/a = {c*k}.', fouten=[[c / k, 'Keer de tweede breuk om en vermenigvuldig.']])
+
+LETT = dict(
+    bid='rekenen-met-letters', titel='Rekenen met letters', pad='../wiskunde/letterslab.html', naam='Rekenen met letters', oefen='?tab=oefen',
+    jaren=[2, 3], niveaus=['vmbo-gt', 'havo'], doelgroep='leerjaar 2 en 3',
+    oms='Termen samennemen, vermenigvuldigen, rekenregels voor machten, haakjes wegwerken en breuken met letters.',
+    lds=[('samen', 'Je kunt gelijksoortige termen samennemen.'), ('keer', 'Je kunt termen met letters vermenigvuldigen.'),
+         ('machten', 'Je kunt machten vermenigvuldigen, delen en een macht van een macht herleiden.'), ('plusofkeer', 'Je kunt machten optellen en het verschil met vermenigvuldigen zien.'),
+         ('haakjes', 'Je kunt haakjes wegwerken.'), ('breuken', 'Je kunt breuken met letters vermenigvuldigen en delen.')],
+    fams=[le_samen, le_keer, le_machtkeer, le_machtmacht, le_deel, le_plus, le_haakjes, le_breuk])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, LETT]

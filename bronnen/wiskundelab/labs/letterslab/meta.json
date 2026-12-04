@@ -1,6 +1,7 @@
 {
  "titel": "Rekenen met letters",
- "ondertitel": "termen, haakjes en machten",
- "beschrijving": "Neem gelijksoortige termen samen, vermenigvuldig termen, werk haakjes weg, reken met machten en breuken met letters, en reken in de wetenschappelijke notatie.",
- "beeldnaam": "Het rekenblad"
+ "ondertitel": "termen, machten, haakjes en breuken",
+ "beschrijving": "Neem gelijksoortige termen samen, vermenigvuldig en deel machten met letters, werk haakjes weg en reken met breuken met letters.",
+ "beeldnaam": "Het rekenblad",
+ "delen": ["driehoek"]
 }
