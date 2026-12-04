@@ -115,3 +115,7 @@ import '../integratie4x/integration.test.mjs';
 
 // 906: standaard lichte browserrooktest, volledige suites blijven handmatig.
 import './browser-rooktest-config.test.mjs';
+
+import '../bouwronde4z-a/model.test.mjs';
+import '../bouwronde4z-b/model.test.mjs';
+import '../integratie4z/integration.test.mjs';

@@ -99,3 +99,6 @@
 
 .explain-choice{max-width:28rem;margin-bottom:1rem}
 #skill-explanation video{display:block;max-width:100%}
+
+.meetbeeld { display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; }
+.meetbeeld-interactief { cursor: crosshair; }
