@@ -38,6 +38,7 @@ function oplossing({ id, variant, prompt, visual, velden }) {
     case 'rk.b.036': {
       if (variant === 'onbekende') return velden[0].options.find(optie => optie.startsWith('Het aantal'));
       const [vast, per, totaal] = cijfers;
+      if (variant === 'opstellen') return { factor: per, vast, totaal };
       return `${per}x + ${vast} = ${totaal}`;
     }
     default:
@@ -51,14 +52,16 @@ for (const kandidaat of kandidaten) test(kandidaat.id + ' levert controleerbare 
     const taken = new Set();
     for (let i = 1; i <= 30; i++) {
       const model = kandidaat.generate(tier, vorm, Math.imul(i, 2654435761) >>> 0);
-      const waarde = oplossing(model.vraag);
-      assert.deepEqual(model.oplossingen, [{ waarde }]);
+      const oplossingModel = oplossing(model.vraag);
+      const juist = typeof oplossingModel === 'object' ? oplossingModel : { waarde: oplossingModel };
+      assert.deepEqual(model.oplossingen, [juist]);
       assert.ok(model.hints[0] && model.uitleg);
-      assert.ok(beoordeel(model, { waarde }).correct);
-      const fout = typeof waarde === 'number' ? waarde + 1 : model.vraag.velden[0].options.find(optie => optie !== waarde);
-      const oordeel = beoordeel(model, { waarde: fout });
+      assert.ok(beoordeel(model, juist).correct);
+      const { id, options } = model.vraag.velden[0];
+      const fout = options ? options.find(optie => optie !== juist[id]) : juist[id] + 1;
+      const oordeel = beoordeel(model, { ...juist, [id]: fout });
       assert.equal(oordeel.correct, false);
-      assert.ok(oordeel.feedback.waarde);
+      assert.ok(oordeel.feedback[id]);
       taken.add(JSON.stringify([model.vraag.prompt, model.vraag.visual]));
     }
     assert.ok(taken.size >= 4);

@@ -79,7 +79,7 @@ const vergelijkingen = kandidaat('rk.b.035', ['oplossen', 'balans', 'controleren
     `${a - c}x = ${d - b}. Delen door ${a - c} geeft x = ${x}.`);
 });
 
-const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking'], (tier, variant, trek) => {
+const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking', 'opstellen'], (tier, variant, trek) => {
   const vast = trek(3, 10 + tier * 4);
   const per = trek(2, tier + 8);
   const aantal = trek(2, 5 + tier);
@@ -94,6 +94,14 @@ const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking'], (tier, va
   if (variant === 'onbekende') return antwoord(variant, `${basis} Wat stelt x in ${lineair(per, vast)} = ${totaal} voor?`,
     [opties('Betekenis van x', [`Het aantal ${eenheid}`, 'Het bedrag per eenheid', 'Het vaste bedrag'], hint)],
     { waarde: `Het aantal ${eenheid}` }, hint, `De bedragen zijn gegeven. Het aantal ${eenheid} zoek je nog.`);
+  if (variant === 'opstellen') {
+    return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}. Vul jouw vergelijking in: … × x + … = … .`,
+      [
+        getal('factor', 'Getal vóór x', 'Gebruik het bedrag per eenheid.'),
+        getal('vast', 'Getal na het plusteken', 'Gebruik het bedrag dat je altijd kwijt bent.'),
+        getal('totaal', 'Getal na het gelijkteken', 'Gebruik alles wat de klant betaalt.'),
+      ], { factor: per, vast, totaal }, hint, `De vergelijking is ${lineair(per, vast)} = ${totaal}.`);
+  }
   const juist = `${lineair(per, vast)} = ${totaal}`;
   const verwisseld = per === vast ? vast + 1 : vast;
   return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}. Welke vergelijking past?`,
