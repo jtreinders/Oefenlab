@@ -31,7 +31,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-mengsels', ld: ['zuiver', 'mengsels', 'scheiden'] }] },
 
   { id: 'deeltjeslab', titel: 'Atomen en ionen', vak: 'scheikunde', bestand: '../scheikunde/deeltjeslab.html', oefen: 'tab',
-    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }] },
+    banken: [{ bank: 'stoffen-en-deeltjes', ld: ['elem', 'ps', 'atoom', 'ion', 'soort'] }, { bank: 'isotopen', ld: ['iso', 'gam'] }] },
 
   { id: 'meetlab', titel: 'Meten en eenheden', vak: 'scheikunde', bestand: '../scheikunde/meetlab.html', oefen: 'tab',
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['reken'] }, { bank: 'stoffen-en-mengsels', ld: ['procent'] }, { bank: 'water-3tl', ld: ['wconc'] }] },
