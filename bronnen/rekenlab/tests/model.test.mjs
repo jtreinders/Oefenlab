@@ -131,3 +131,6 @@ import '../integratie5b/integration.test.mjs';
 import '../bouwronde5c-a/model.test.mjs';
 import '../bouwronde5c-b/model.test.mjs';
 import '../integratie5c/integration.test.mjs';
+
+import '../integratie5d/integration.test.mjs';
+import '../bouwronde5d-a/model.test.mjs';

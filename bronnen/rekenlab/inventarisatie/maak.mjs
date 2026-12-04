@@ -154,6 +154,11 @@ const algebraPakketten = {
  b:['rk.b.037','rk.b.038','rk.b.040'],
 };
 const manifest={
+ ...Object.fromEntries([
+  ['rk.m.001','Grootheid en passende eenheid kiezen. Vrije meetplannen krijgen uitsluitend docentfeedback (#584).'],
+  ['rk.m.002','Referentiekeuze en grootteorde. Vrije schattingen en toelichting krijgen uitsluitend docentfeedback (#1021).'],
+  ['rk.m.008','Aflezing, schaalstap en startwaarde. Geen krediet voor meetprecisie op rk.m.010.']
+ ].map(([id,grens])=>[id,[id==='rk.m.008'?'bronnen/rekenlab/bouwronde5d-a/index.mjs':'bronnen/rekenlab/integratie5d/runtime.mjs','bronnen/rekenlab/integratie5d/integration.test.mjs',null,grens]])),
  ...Object.fromEntries(Object.entries(algebraPakketten).flatMap(([pakket,ids])=>ids.map(id=>[
   id,[`bronnen/rekenlab/bouwronde5c-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5c/integration.test.mjs',null,
    'De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking.']
