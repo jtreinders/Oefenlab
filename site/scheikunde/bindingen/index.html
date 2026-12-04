@@ -20,6 +20,30 @@
 .legend .vp{display:inline-block;width:.7em;height:1.1em;border-radius:50%;background:#8fb0dd;vertical-align:-.2em;margin-right:4px}
 .polar td:nth-child(n+2),.polar th:nth-child(n+2){text-align:center}
 .dmin{color:#b3261e;font-weight:700}.dplus{color:#1d4fd8;font-weight:700}
+/* lewisstructuren */
+.stage.lewismodus{cursor:default}
+.stage.lewismodus canvas{visibility:hidden}
+.lewis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px}
+.lewis[hidden]{display:none}
+.lewis-svg{width:100%;height:100%;max-height:100%}
+.lewis-svg .streep{stroke:var(--ol-ink,#1b1b1b);stroke-width:3.4;stroke-linecap:round}
+.lewis-svg .raak{fill:transparent;stroke:none}
+.lewis-svg .sym{font:700 34px "Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink,#1b1b1b)}
+.lewis-svg .punt{fill:var(--ol-ink,#1b1b1b)}
+.lewis-svg .achter{fill:transparent}
+.lewis-svg .markeer .achter{fill:#fde68a}
+.lewis-svg .geenoktet .achter{fill:none;stroke:#b3261e;stroke-width:2.5;stroke-dasharray:5 4}
+.lewis-svg .flc{fill:#fff;stroke-width:2}.lewis-svg .flc.min{stroke:#b3261e}.lewis-svg .flc.plus{stroke:#1d4fd8}
+.lewis-svg .fl{font:700 17px "Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink,#1b1b1b)}
+.lewis-svg .dlad{font:700 26px "Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink,#1b1b1b)}
+.lewis-svg [role=button]{cursor:pointer}
+.lewis-svg [role=button]:hover .achter,.lewis-svg [role=button]:hover .raak{fill:var(--vak-soft,#ede9fe)}
+.lewis-svg [role=button]:focus{outline:none}
+.lewis-svg [role=button]:focus-visible .achter{stroke:var(--vak,#6d28d9);stroke-width:3;fill:var(--vak-soft,#ede9fe)}
+.lewis-svg .lb[role=button]:focus-visible .raak{fill:var(--vak-soft,#ede9fe);stroke:var(--vak,#6d28d9);stroke-width:3}
+.choice .lewis-mini{display:block;width:100%;max-width:300px;height:170px;margin:4px auto 0}
+.choice .lewis-mini svg{width:100%;height:100%}
+.lstat td,.lstat th{text-align:center}.lstat td:first-child{font-weight:700}
 .eig td:first-child{font-weight:700;width:40%}
 .formule{font-size:1.1rem;font-weight:700;text-align:center;padding:6px;background:var(--wash);border-radius:8px;overflow-wrap:anywhere}
 .prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
@@ -52,7 +76,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Rooster in 3D">
-      <div class="stage" id="stage" role="img" aria-label="Rooster in 3D"><div class="stage-msg" id="leeg" hidden><div><b>?</b>Het rooster verschijnt na je antwoord.</div></div></div>
+      <div class="stage" id="stage" role="img" aria-label="Rooster in 3D"><div class="lewis" id="lewis" hidden></div><div class="stage-msg" id="leeg" hidden><div><b>?</b>Het rooster verschijnt na je antwoord.</div></div></div>
       <div class="vbar">
         <span class="seg" id="fase" role="group" aria-label="Toestand"><button type="button" data-f="0" aria-pressed="true">vast</button><button type="button" data-f="1" aria-pressed="false">vloeibaar</button><button type="button" data-f="2" aria-pressed="false">gas</button></span>
         <button type="button" class="chipbtn" id="schuif">Verschuif een laag</button>
@@ -76,9 +100,10 @@
     <p><b>Toestanden.</b> Bij vloeibaar en gas bewegen de deeltjes los van elkaar. Moleculen blijven heel: alleen de bindingen tussen de moleculen worden verbroken. Bij atoomroosters gaan de atoombindingen zelf kapot. Het beeld is een model: de afstanden in een vloeistof en een gas zijn niet op schaal. CO₂ sublimeert bij normale druk; de knop vloeibaar laat dan het model zien.</p>
     <p><b>Verschuiven.</b> Bij een metaal schuift de bovenste helft één atoomafstand op en blijft het rooster heel. Bij messing gaat dat moeizamer. Bij een zout komen na één ionafstand gelijke ladingen tegenover elkaar; het rooster breekt.</p>
     <p><b>Polariteit en ruimtelijke bouw (vwo).</b> Elektronegativiteit volgens Pauling, met één decimaal zoals in tabellenboeken (H 2,1; C 2,5; N 3,0; O 3,5; Cl 3,0). Vuistregel in het lab: ΔEN ≤ 0,4 apolair; tussen twee niet-metalen altijd een atoombinding, polair als ΔEN groter is dan 0,4 (ook H–F); metaal met niet-metaal en ΔEN ≥ 1,7 is een ionbinding. Sommige bronnen leggen de grenzen iets anders; in de opgaven staat de regel er steeds bij. De ruimtelijke bouw volgt uit het omringingsgetal (VSEPR): 2 lineair, 3 vlakke driehoek, 4 tetraëder; een dubbele of drievoudige binding telt als één. Het beeld tekent de ideale hoeken; de echte hoeken (bijvoorbeeld 104,5° bij water) staan in de tekst. De paarse pijl is de som van de bindingsdipolen en wijst van de δ+-kant naar de δ−-kant (met een plusje aan de staart). Apolaire bindingen (zoals C–H) tellen in het model niet mee. Moleculen waarbij de vuistregel een ander antwoord geeft dan de meting (zoals H₂S) staan er bewust niet in.</p>
+    <p><b>Lewisstructuren (vwo).</b> De tekenaar volgt het gebruikelijke stappenplan: structuurformule, aanvullen met vrije elektronenparen tot een oktet (H: twee elektronen), formele ladingen bepalen en controleren met de lading van het deeltje. Formele lading = valentie-elektronen − 2 × vrije paren − aantal bindingen. Een structuur is goed als elk atoom een oktet heeft, het aantal elektronen klopt en hij het stabielst is: zo min mogelijk formele ladingen, en een minlading op het atoom met de grootste elektronegativiteit. Bij meer even stabiele structuren (O₃, NO₂⁻, CO₃²⁻, ethanoaat, HNO₃) is elke grensstructuur goed. De uitgebreide oktetregel en radicalen zitten er niet in. Het skelet (welk atoom aan welk atoom) is gegeven.</p>
     <p><b>Waarden.</b> Smelt- en kookpunten bij standaarddruk, afgerond (zoals in tabellenboeken). In de opgaven staan de benodigde gegevens altijd in de vraag.</p>
     <p><b>Oefenen.</b> Rondes van 6 vragen, 5 foutloos = beheerst, met adaptieve hulp. Bij vragen over de soort stof of de binding verschijnt het rooster pas na het antwoord. Getallen mogen met een komma; marge 2%.</p>
-    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo; <code>?stof=nacl</code> (of cu, fe, messing, mgo, i2, co2, ijs, diamant, sio2, of een molecuul zoals h2o, nh3, co2m, bf3) kiest een stof bij Vrij proberen. Voortgang staat alleen in deze browser (<code>bindingen-…</code>).</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo; <code>?stof=nacl</code> (of cu, fe, messing, mgo, i2, co2, ijs, diamant, sio2, of een molecuul zoals h2o, nh3, co2m, bf3, of een lewisstructuur zoals l-scn, l-co3) kiest een stof bij Vrij proberen. Voortgang staat alleen in deze browser (<code>bindingen-…</code>).</p>
   </details>
 </div>
 <script type="module" src="app.js"></script>
