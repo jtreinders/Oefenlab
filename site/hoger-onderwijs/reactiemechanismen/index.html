@@ -19,10 +19,14 @@
 .naslag table{border-collapse:collapse}
 .tabelvak{overflow-x:auto;max-width:100%}
 .naslag td,.naslag th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.vbar .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+#stapknoppen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1}
+#stapknoppen[hidden]{display:none}
+#stapnr{margin-left:auto}
+.stapuitleg{min-height:3em;margin:0;padding:10px 14px;border-top:1px dashed var(--line)}
 @media (max-width:880px){
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
-  body.vrij-actief .stage{height:190px;min-height:0}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .stapuitleg{font-size:.92rem;padding:6px 10px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
   body.vrij-actief .vbar{padding:4px 8px}
   body.vrij-actief .chipbtn,body.vrij-actief .vseg button{min-height:44px}
@@ -48,8 +52,9 @@
       <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Mechanisme"></svg></div>
       <div class="vbar">
         <span class="seg vseg" role="group" aria-label="Weergave"><button type="button" data-w="mech" aria-pressed="true">Mechanisme</button><button type="button" data-w="energie" aria-pressed="false">Energie</button></span>
-        <span class="sep" aria-hidden="true"></span><span id="stapknoppen"></span>
+        <span id="stapknoppen"><button type="button" class="chipbtn" id="aspeel" aria-pressed="false">▶ Afspelen</button><button type="button" class="chipbtn" id="avor" aria-label="Vorige stap">← Stap</button><button type="button" class="chipbtn" id="avol" aria-label="Volgende stap">Stap →</button><button type="button" class="chipbtn" id="aopn">Opnieuw</button><span class="small" id="stapnr" aria-live="polite"></span></span>
       </div>
+      <p class="stapuitleg" id="stapuitleg" aria-live="polite"></p>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
@@ -57,13 +62,15 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p>De voorspellingen volgen de samenvatting in McMurry, <i>Organic Chemistry</i> (OpenStax), §11.12. Het boek zegt daar zelf dat er geen harde regels zijn, alleen trends. Combinaties waarvoor het boek geen duidelijke voorspelling geeft (bijvoorbeeld gewoon secundair in ethanol zonder base, of tertiair met NaI in aceton), toont het lab als "geen duidelijke voorspelling", met de reden. Die combinaties komen niet in Oefenen.</p>
     <p>De stereochemie bij S<sub>N</sub>2 (inversie) wordt per product uitgerekend met de CIP-kern van Stereochemie: inversie is een ruimtelijke omklap, het label R/S volgt daarna uit de prioriteiten. Voorbeeld uit het boek (11.1): (R)-1-broom-1-fenylethaan + CN⁻ → (S)-2-fenylpropaannitril. Bij S<sub>N</sub>1 meldt het lab "vooral racemisch"; volgens het boek is de racemisatie meestal niet volledig (ionparen).</p>
-    <p>Bij E2 met een grote, gehinderde base (KOC(CH₃)₃) en 2-broombutaan voorspelt het lab geen hoofdproduct: de regel van Zaitsev geldt "meestal, niet altijd". De mechanismetekeningen en energiediagrammen zijn schematisch (R¹, R², R³ voor de groepen). E1cB valt buiten dit lab.</p>
+    <p>Bij E2 met een grote, gehinderde base (KOC(CH₃)₃) en 2-broombutaan voorspelt het lab geen hoofdproduct: de regel van Zaitsev geldt "meestal, niet altijd". De mechanismen zijn geanimeerd (kromme pijlen, elektronenparen, bindingen die breken en vormen; met afspelen, pauzeren en stap voor stap) en schematisch: R¹ tot R⁴ voor de groepen, Br als vertrekkende groep. Bij <i>prefers-reduced-motion</i> springt het beeld zonder beweging. In de animatie staat Et voor CH₃CH₂ en tBu voor (CH₃)₃C. De animatiemodule is dezelfde als in Additie aan alkenen. De energiediagrammen zijn schematisch. E1cB valt buiten dit lab.</p>
     <p>Alle regels staan als test vast in <code>bronnen/tests/reactiemechanismen.test.mjs</code>. Sluit aan bij McMurry, hoofdstuk 11. Het boek is alleen gebruikt als leerlijn; er is geen tekst of figuur overgenomen.</p>
   </details>
 </div>
 <script type="module">
 import * as K from './kern.js';
 import * as O from './oefen.js';
+import * as AN from './animaties.js';
+import {Afspeler} from '../additie/animatie.js';
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -86,49 +93,6 @@ const streep=(x1,y1,x2,y2)=>{let s='';const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy
 const pijl=(x1,y1,x2,y2,h=-40)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,cx=mx-dy/l*h,cy=my+dx/l*h;return `<path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${VAK}" stroke-width="2.6" marker-end="url(#kop)"/>`;};
 const DEFS=`<defs><marker id="kop" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${VAK}"/></marker></defs>`;
 const uitleg=(t)=>txt(300,300,t,{s:15,w:400,c:'#5b6558'});
-function mechSVG(mech,stap,nu='Nu⁻',base='B⁻'){
-  const C=[300,150];let s='',titel='';
-  if(mech==='SN2'){
-    if(stap===0){titel='Stap 1 van 3 · het nucleofiel valt aan';
-      s+=txt(110,150,nu,{c:'#1d4fd8'})+lijn(300,150,390,150)+txt(420,150,'Br')+txt(300,150,'C',{s:22})+lijn(290,138,250,90)+txt(238,76,'R¹')+wig(292,160,250,205)+txt(238,220,'R²')+streep(286,152,228,165)+txt(212,170,'R³');
-      s+=pijl(140,135,272,140,-45)+pijl(345,145,415,132,-30)+uitleg('Het nucleofiel komt van de achterkant, tegenover Br.');}
-    else if(stap===1){titel='Stap 2 van 3 · overgangstoestand';
-      s+=txt(130,150,'Nu',{c:'#1d4fd8'})+lijn(160,150,282,150,{d:1})+lijn(318,150,410,150,{d:1})+txt(440,150,'Br')+txt(300,150,'C',{s:22})+lijn(300,138,300,75)+txt(300,58,'R¹')+lijn(290,160,250,215)+txt(240,232,'R²')+lijn(310,160,350,215)+txt(360,232,'R³');
-      s+=`<path d="M 105 40 L 95 40 L 95 260 L 105 260 M 495 40 L 505 40 L 505 260 L 495 260" fill="none" stroke="#1d211c" stroke-width="2"/>`+txt(520,40,'‡',{s:22});
-      s+=txt(130,118,'δ−',{s:15,w:400})+txt(440,118,'δ−',{s:15,w:400})+uitleg('Eén stap: de nieuwe binding vormt zich terwijl C–Br breekt.');}
-    else{titel='Stap 3 van 3 · product: inversie';
-      s+=txt(150,150,'Nu',{c:'#1d4fd8'})+lijn(180,150,284,150)+txt(300,150,'C',{s:22})+lijn(310,138,350,90)+txt(362,76,'R¹')+wig(308,160,350,205)+txt(362,220,'R²')+streep(314,152,372,165)+txt(388,170,'R³')+txt(490,150,'Br⁻');
-      s+=uitleg('De drie groepen zijn omgeklapt, als een paraplu in de wind.');}
-  }else if(mech==='SN1'||mech==='E1'){
-    if(stap===0){titel=`Stap 1 van 3 · Br vertrekt (langzaam)`;
-      s+=lijn(300,150,390,150)+txt(420,150,'Br')+txt(300,150,'C',{s:22})+lijn(290,138,250,90)+txt(238,76,'R¹')+wig(292,160,250,205)+txt(238,220,'R²')+streep(286,152,228,165)+txt(212,170,'R³');
-      s+=pijl(345,145,415,132,-30)+uitleg('Langzaamste stap: alleen het substraat doet mee.');}
-    else if(stap===1&&mech==='SN1'){titel='Stap 2 van 3 · vlak carbokation';
-      s+=txt(300,150,'C⁺',{s:22})+lijn(300,136,300,80)+txt(300,62,'R¹')+lijn(288,158,240,195)+txt(226,210,'R²')+lijn(312,158,360,195)+txt(374,210,'R³')+txt(500,150,'Br⁻');
-      s+=txt(140,95,nu,{c:'#1d4fd8'})+pijl(160,105,282,140,-30)+txt(140,215,nu,{c:'#1d4fd8'})+pijl(160,205,282,162,30);
-      s+=uitleg('Het kation is vlak: het nucleofiel kan van twee kanten komen.');}
-    else if(stap===1){titel='Stap 2 van 3 · een base neemt een β-H weg';
-      s+=txt(330,150,'C⁺',{s:22})+lijn(342,160,390,200)+txt(404,214,'R')+lijn(342,140,390,100)+txt(404,86,'R')+lijn(305,150,225,150)+txt(205,150,'C')+lijn(205,135,205,90)+txt(205,74,'H')+lijn(190,158,150,190)+txt(138,204,'R');
-      s+=txt(110,74,base,{c:'#1d4fd8'})+pijl(132,74,192,74,-20)+pijl(205,110,275,145,-30)+uitleg('Het oplosmiddel of een zwakke base neemt een H⁺ weg naast C⁺.');}
-    else if(mech==='SN1'){titel='Stap 3 van 3 · twee spiegelbeelden';
-      s+=txt(110,150,'Nu',{c:'#1d4fd8'})+lijn(132,150,188,150)+txt(200,150,'C',{s:22})+lijn(210,138,240,95)+txt(250,80,'R¹')+wig(208,160,240,205)+txt(252,220,'R²')+streep(214,152,262,165)+txt(276,172,'R³');
-      s+=lijn(300,40,300,260,{d:1,c:'#9aa4b0'})+txt(490,150,'Nu',{c:'#1d4fd8'})+lijn(412,150,468,150)+txt(400,150,'C',{s:22})+lijn(390,138,360,95)+txt(350,80,'R¹')+wig(392,160,360,205)+txt(348,220,'R²')+streep(386,152,338,165)+txt(324,172,'R³');
-      s+=uitleg('Vooral racemisch (vaak iets meer inversie).');}
-    else{titel='Stap 3 van 3 · het alkeen';
-      s+=txt(250,150,'C',{s:22})+lijn(262,144,338,144)+lijn(262,156,338,156)+txt(350,150,'C',{s:22})+lijn(240,140,200,100)+txt(188,86,'H')+lijn(240,160,200,200)+txt(188,214,'R')+lijn(360,140,400,100)+txt(412,86,'R')+lijn(360,160,400,200)+txt(412,214,'R');
-      s+=uitleg('Volgens Zaitsev vooral het meer gesubstitueerde alkeen.');}
-  }else if(mech==='E2'){
-    if(stap===0){titel='Stap 1 van 2 · alles in één stap';
-      s+=txt(230,150,'C',{s:22})+lijn(245,150,355,150)+txt(370,150,'C',{s:22})+lijn(230,135,230,85)+txt(230,68,'H')+lijn(370,165,370,215)+txt(370,232,'Br')+lijn(218,158,180,195)+txt(168,210,'R')+lijn(382,142,420,105)+txt(432,92,'R');
-      s+=txt(110,60,base,{c:'#1d4fd8'})+pijl(132,62,215,66,-18)+pijl(238,105,300,142,-30)+pijl(375,175,392,220,-25);
-      s+=txt(300,20,'H en Br anti-periplanair (tegenover elkaar)',{s:14,w:400,c:'#5b6558'})+uitleg('De base neemt een β-H weg terwijl Br vertrekt.');}
-    else{titel='Stap 2 van 2 · het alkeen';
-      s+=txt(250,150,'C',{s:22})+lijn(262,144,338,144)+lijn(262,156,338,156)+txt(350,150,'C',{s:22})+lijn(240,160,200,200)+txt(188,214,'R')+lijn(360,140,400,100)+txt(412,86,'R')+txt(120,60,'B–H',{c:'#1d4fd8'})+txt(490,230,'Br⁻');
-      s+=uitleg('Volgens Zaitsev vooral het meer gesubstitueerde alkeen.');}
-  }
-  return {svg:`<g ${F}>${DEFS}${txt(300,-14,titel,{s:16,c:VAK})}${s}</g>`,stappen:MECHSTAPPEN[mech]};
-}
-const MECHSTAPPEN={SN2:3,SN1:3,E1:3,E2:2};
 /* ---------- energiediagram ---------- */
 function energieSVG(mech){
   const twee=mech==='SN1'||mech==='E1',X=x=>60+x*460,Y=y=>250-y*200;let d,s='';
@@ -143,20 +107,37 @@ function energieSVG(mech){
 /* ============================================================
    BEELD
    ============================================================ */
-const S={s:lees('s','2brbu'),r:lees('r','naoet'),weergave:'mech',stap:0,mech:null};
+const S={s:lees('s','2brbu'),r:lees('r','naoet'),weergave:'mech',mech:null,naarBeeld:null};
+const STIL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const speler=new Afspeler($('#beeld'),{stil:STIL,kleur:{vak:VAK},opBeeld:(i,n,speelt)=>{
+  const f=speler.frames?.[i];
+  $('#stapnr').textContent=n?`Beeld ${i+1} van ${n}`:'';
+  $('#aspeel').textContent=speelt?'⏸ Pauzeren':'▶ Afspelen';$('#aspeel').setAttribute('aria-pressed',String(speelt));
+  $('#avor').disabled=!n||i===0;$('#avol').disabled=!n||i>=n-1;
+  $('#stapuitleg').innerHTML=f?sub(f.tekst):'';
+  $('#beeld').setAttribute('aria-label',f?`Mechanisme ${S.mech}, beeld ${i+1}: ${f.tekst}`:'Mechanisme');
+}});
+$('#aspeel').onclick=()=>{if(!speler.frames)return;speler.speelt?speler.pauze():speler.speel();};
+$('#avor').onclick=()=>speler.vorige();
+$('#avol').onclick=()=>{speler.stop();speler.volgende();};
+$('#aopn').onclick=()=>speler.naar(0);
+let geladen='';
 function teken(){
   const svg=$('#beeld'),m=S.mech;
   document.querySelectorAll('.vseg button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.w===S.weergave));b.disabled=!m;});
-  $('#stapknoppen').innerHTML=m&&S.weergave==='mech'?`<button type="button" class="chipbtn" id="svor" ${S.stap===0?'disabled':''}>← Stap</button><button type="button" class="chipbtn" id="svol" ${S.stap>=MECHSTAPPEN[m]-1?'disabled':''}>Stap →</button>`:'';
-  $('#svor')?.addEventListener('click',()=>{S.stap--;teken();});$('#svol')?.addEventListener('click',()=>{S.stap++;teken();});
+  const ani=!!m&&S.weergave==='mech';
+  $('#stapknoppen').hidden=!ani;$('#stapuitleg').hidden=!ani;
+  if(!ani){speler.stop();speler.frames=null;geladen='';}
   if(!m){svg.setAttribute('viewBox','0 -30 600 340');const leeg=TAB!=='vrij'?['Hier komt het mechanisme','Eerst jouw antwoord.']:['Geen duidelijke voorspelling','Er is hier geen mechanisme om te tonen.'];
-    svg.innerHTML=`<g ${F}>${txt(300,130,leeg[0],{s:20,c:'#5b6558'})}${txt(300,165,leeg[1],{s:15,w:400,c:'#5b6558'})}</g>`;return;}
-  svg.setAttribute('viewBox','0 -30 600 350');
-  svg.innerHTML=S.weergave==='mech'?mechSVG(m,S.stap,S.nu,S.base).svg:energieSVG(m);
-  svg.setAttribute('aria-label',S.weergave==='mech'?`Mechanisme ${m}, stap ${S.stap+1}`:`Energiediagram ${m}`);
+    svg.innerHTML=`<g ${F}>${txt(300,130,leeg[0],{s:20,c:'#5b6558'})}${txt(300,165,leeg[1],{s:15,w:400,c:'#5b6558'})}</g>`;svg.setAttribute('aria-label',leeg[0]);return;}
+  if(!ani){svg.setAttribute('viewBox','0 -30 600 350');svg.innerHTML=energieSVG(m);svg.setAttribute('aria-label',`Energiediagram ${m}`);return;}
+  svg.setAttribute('viewBox',AN.VIEWBOX);
+  const sleutel=[m,S.nu,S.base].join('|');
+  if(sleutel!==geladen){speler.laad(AN.frames(m,S.nu,S.base));geladen=sleutel;}
+  if(S.naarBeeld!=null){speler.naar(S.naarBeeld);S.naarBeeld=null;}
 }
 document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{S.weergave=b.dataset.w;teken();});
-function zetMech(m,nu,base){S.mech=m;S.stap=0;S.nu=nu||'Nu⁻';S.base=base||'B⁻';teken();}
+function zetMech(m,nu,base){S.mech=m;S.nu=nu||'Nu⁻';S.base=base||'B⁻';teken();}
 
 /* ============================================================
    TABBLADEN
@@ -212,7 +193,7 @@ const WALK=[
  {t:'Overzicht (§11.12)',m:null,p:'Er zijn geen harde regels, wel deze trends uit McMurry §11.12. <b>Primair:</b> S<sub>N</sub>2 met een goed nucleofiel; E2 met een sterke, gehinderde base. <b>Secundair:</b> S<sub>N</sub>2 met een zwak basisch nucleofiel in een polair aprotisch oplosmiddel; E2 met een sterke base; allylisch of benzylisch ook S<sub>N</sub>1/E1 in een protisch oplosmiddel. <b>Tertiair:</b> E2 met een base; S<sub>N</sub>1 en E1 samen onder neutrale omstandigheden. <b>Methyl:</b> alleen S<sub>N</sub>2 (geen β-H).'},
 ];
 let W=0,speel=null;
-function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];S.weergave=w.weergave||'mech';zetMech(w.m,'Nu⁻',w.m==='E1'?'B:':'B⁻');S.stap=w.stap||0;teken();renderUitleg();
+function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];S.weergave=w.weergave||'mech';S.naarBeeld=w.stap||0;zetMech(w.m,'Nu⁻',w.m==='E1'?'B':'B⁻');renderUitleg();
   $('#caption').innerHTML=`<div class="f">${w.m?sub(w.m)+' · schematisch':'Overzicht'}</div><div class="hand">R¹, R², R³: de groepen aan het C-atoom.</div>`;}
 function renderUitleg(){
   const w=WALK[W];

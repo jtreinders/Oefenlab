@@ -2804,5 +2804,26 @@
       "scheikunde/amfolyten/leerpad.js",
       "scheikunde/amfolyten/stelsels.js"
     ]
+  },
+  {
+    "id": "reactiemechanismen-animatie",
+    "publicatiedatum": null,
+    "titel": "Reactiemechanismen: SN1, SN2, E1 en E2 als animatie",
+    "omschrijving": "In Reactiemechanismen zie je de mechanismen nu als animatie: de kromme pijlen tekenen zich, elektronenparen verschuiven en bindingen breken en vormen. Je kunt afspelen, pauzeren en stap voor stap door het mechanisme lopen.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/reactiemechanismen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      996
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/reactiemechanismen/index.html",
+      "hoger-onderwijs/reactiemechanismen/animaties.js",
+      "hoger-onderwijs/additie/animatie.js"
+    ]
   }
 ]

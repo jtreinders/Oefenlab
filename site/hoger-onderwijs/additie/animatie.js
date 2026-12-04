@@ -8,6 +8,8 @@
              een elektronenpaar (twee stippen) loopt langs elke pijl;
      fase 2: atomen schuiven, bindingen vervagen of verschijnen,
              ladingen wisselen.
+   Optie anker:'eind'|'begin' bij een atoom: het label loopt naar links of
+   rechts weg en de binding sluit aan op het bindende atoom (bijv. EtO–).
    Ook gebruikt door Reactiemechanismen.
    ===================================================================== */
 const FONT='font-family="Atkinson Hyperlegible, system-ui, sans-serif"';
@@ -47,7 +49,7 @@ function lijnen(p,q,orde,o,stip,kleur){
 export function teken(frames,i,t=0,{vak='#6d28d9',inkt='#1d211c'}={}){
   const A=frames[i],B=frames[i+1];if(!B)t=0;
   const fase1=Math.min(1,t/.45),u=t<=.45?0:glad((t-.45)/.55);
-  const P=id=>{const p=pos(A,B,id,u);const la=A.atomen[id]?.t,lb=B?.atomen[id]?.t;p.r=straal(u<.5?la??lb:lb??la);return p;};
+  const P=id=>{const p=pos(A,B,id,u);const la=A.atomen[id]?.t,lb=B?.atomen[id]?.t;const an=(u<.5?A.atomen[id]??B?.atomen[id]:B?.atomen[id]??A.atomen[id])?.anker;p.r=an?9:straal(u<.5?la??lb:lb??la);return p;};
   let s='';
   // bindingen
   const ba=new Map(A.bindingen.map(b=>[sleutel(b[0],b[1]),b])),bb=new Map((B?.bindingen||[]).map(b=>[sleutel(b[0],b[1]),b]));
@@ -60,9 +62,9 @@ export function teken(frames,i,t=0,{vak='#6d28d9',inkt='#1d211c'}={}){
   for(const id of new Set([...Object.keys(A.atomen),...Object.keys(B?.atomen||{})])){
     const a=A.atomen[id],b=B?.atomen[id],p=P(id);
     const o=a&&b?1:a?1-u:u;if(o<=0.01)continue;
-    const label=(z,op)=>z&&op>0.01?`<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${z.klein?15:19}" font-weight="700" fill="${z.kleur||(z.zwak?'#8a929c':inkt)}" opacity="${op.toFixed(2)}">${z.t}</text>`:'';
+    const label=(z,op)=>z&&op>0.01?`<text x="${(p.x+(z.anker==='eind'?8:z.anker==='begin'?-8:0)).toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="${z.anker==='eind'?'end':z.anker==='begin'?'start':'middle'}" dominant-baseline="central" font-size="${z.klein?15:19}" font-weight="700" fill="${z.kleur||(z.zwak?'#8a929c':inkt)}" opacity="${op.toFixed(2)}">${z.t}</text>`:'';
     if(a&&b&&a.t===b.t&&a.kleur===b.kleur&&a.zwak===b.zwak)s+=label(a,1);else{s+=label(a,(a?1-u:0)*(b?1:o));s+=label(b,(b?u:0)*(a?1:o));}
-    const lx=(z)=>z?.t==='C'?p.x:p.x+p.r+3,ly=(z)=>z?.t==='C'?p.y+24:p.y-13;
+    const lx=(z)=>z?.t==='C'?p.x:z?.anker?p.x+(z.anker==='eind'?12:-12):p.x+p.r+3,ly=(z)=>z?.t==='C'?p.y+24:p.y-13;
     const lading=(z,op)=>z?.q&&op>0.01?`<g opacity="${op.toFixed(2)}"><circle cx="${lx(z).toFixed(1)}" cy="${ly(z).toFixed(1)}" r="8" fill="#fff" stroke="${inkt}" stroke-width="1.4"/><text x="${lx(z).toFixed(1)}" y="${(ly(z)+.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="${inkt}">${z.q==='+'?'+':'−'}</text></g>`:'';
     if((a?.q||'')===(b?.q||''))s+=lading(a||b,o);else{s+=lading(a,(1-u)*(a&&!b?o:1));s+=lading(b,u*(b&&!a?o:1));}
   }

@@ -53,3 +53,21 @@ test('Oefenen: elke vraag klopt en heeft uitleg',()=>{
     assert.equal(O.stappenBij(q,2).length,1);
   }
 });
+
+test('animatie: beelden kloppen voor SN2, SN1, E1 en E2',async()=>{
+  const AN=await import('../../site/hoger-onderwijs/reactiemechanismen/animaties.js');
+  const A=await import('../../site/hoger-onderwijs/additie/animatie.js');
+  for(const m of ['SN2','SN1','E1','E2'])for(const nu of ['I⁻','CN⁻','H₂O','CH₃CH₂O⁻']){
+    const fr=AN.frames(m,nu,nu);assert.ok(fr.length>=2,m);
+    fr.forEach((f,i)=>{for(const b of f.bindingen)assert.ok(f.atomen[b[0]]&&f.atomen[b[1]],`${m} beeld ${i}: binding ${b}`);
+      for(const p of f.pijlen||[])for(const r of [p.van,p.naar])for(const id of r.slice(1))assert.ok(f.atomen[id],`${m} beeld ${i}: pijl ${id}`);
+      for(const t of [0,.3,.7])assert.ok(!A.teken(fr,i,t).includes('NaN'));});
+  }
+  // SN2: inversie — de groepen staan na afloop aan de andere kant van C
+  const s=AN.frames('SN2','I⁻');assert.ok(s[0].atomen.R1.x<300&&s.at(-1).atomen.R1.x>300);
+  // E2: H en Br anti-periplanair (H boven, Br onder) en eindbeeld C=C
+  const e=AN.frames('E2','OH⁻');assert.ok(e[0].atomen.H.y<165&&e[0].atomen.X.y>165);assert.ok(e.at(-1).bindingen.some(b=>b[0]==='Cb'&&b[1]==='Ca'&&b[2]===2));
+  // SN1: vlak kation met lading, en beide kanten in beeld
+  const n=AN.frames('SN1','H₂O');assert.equal(n[1].atomen.C.q,'+');assert.ok(n[2].atomen.Nu&&n[3].atomen.Nu2);
+  assert.deepEqual(AN.deeltje('I⁻'),{t:'I',r:'I',q:'-'});assert.deepEqual(AN.deeltje('H₂O'),{t:'H₂O',r:'OH₂'});assert.equal(AN.deeltje('CH₃CH₂O⁻').t,'EtO');
+});
