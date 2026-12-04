@@ -2995,5 +2995,26 @@
       "scheikunde/deeltjeslab.html",
       "toetslab/banken/isotopen.vragen.js"
     ]
+  },
+  {
+    "id": "voortplantingslab",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Voortplanting",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1026
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/voortplantingslab.html",
+      "onderdelen.js",
+      "img/voortplantingslab.jpg"
+    ]
   }
 ]
