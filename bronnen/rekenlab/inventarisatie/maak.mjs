@@ -137,7 +137,15 @@ for(const id of Object.keys(round4q))candidates[id]=[
  `bronnen/rekenlab/bouwronde4q/${id.replaceAll('.','-')}.mjs`,
  'Zelfstandige bronmaker voor 4Q. Productie-integratie en beoordeling volgen afzonderlijk.'
 ];
+const meetkundePakketten = {
+ a:['rk.m.009','rk.m.015','rk.m.016','rk.m.019','rk.m.024'],
+ b:['rk.m.027','rk.m.028','rk.m.029','rk.m.039'],
+};
 const manifest={
+ ...Object.fromEntries(Object.entries(meetkundePakketten).flatMap(([pakket,ids])=>ids.map(id=>[
+  id,[`bronnen/rekenlab/bouwronde4z-${pakket}/index.mjs`,'bronnen/rekenlab/integratie4z/integration.test.mjs',null,
+   'De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld.']
+ ]))),
  ...Object.fromEntries(Object.entries(round4u).map(([id,[pakket,,,bewijs]])=>[
   id,[`bronnen/rekenlab/bouwronde4u-${pakket}/${id.replaceAll('.','-')}.mjs`,'bronnen/rekenlab/integratie4u/integration.test.mjs',null,bewijs]
  ])),

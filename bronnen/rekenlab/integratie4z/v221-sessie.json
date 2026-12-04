@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "schema": 1,
+    "learner": {
+      "schema": 1,
+      "skills": {
+        "rk.b.013": {
+          "tier": 1,
+          "streak": 1,
+          "errors": 0,
+          "history": [
+            {
+              "questionId": "v221-grafiekcontrole:q1",
+              "tier": 1,
+              "variant": "verschil",
+              "correct": true,
+              "helped": false,
+              "candidate": null,
+              "at": 1001,
+              "generatorVersion": "2.21.0",
+              "contentKey": "rk.b.013:Volg de grafiek van x = 0 tot x = 4. Bereken de verandering van y met teken.",
+              "coverageKey": "verschil",
+              "coverageSignals": [
+                "verschil"
+              ]
+            }
+          ],
+          "skillId": "rk.b.013",
+          "mastered": false,
+          "lastPractice": 1001,
+          "reviewPassedAt": null,
+          "legacyBridge": false,
+          "evidenceVersion": 2,
+          "nextVariant": 1
+        }
+      },
+      "firstMastery": {},
+      "sessionIds": [
+        "v221-grafiekcontrole"
+      ],
+      "planner": {
+        "turn": 1,
+        "last": {
+          "rk.b.013": 1
+        },
+        "routes": {},
+        "scaffolds": {},
+        "cooldowns": {}
+      }
+    },
+    "session": {
+      "schema": 1,
+      "sessionId": "v221-grafiekcontrole",
+      "identityVersion": 2,
+      "improvements": [],
+      "generatorVersion": "2.21.0",
+      "skillIds": [
+        "rk.b.013"
+      ],
+      "mode": "adaptive",
+      "seed": 42,
+      "status": "active",
+      "results": [
+        {
+          "eventId": "v221-grafiekcontrole:answer:v221-grafiekcontrole:q1",
+          "questionId": "v221-grafiekcontrole:q1",
+          "skillId": "rk.b.013",
+          "generatorId": "rekenlab.opgaven4x",
+          "generatorVersion": "2.21.0",
+          "seed": 2654435803,
+          "tier": 1,
+          "variant": "verschil",
+          "features": {
+            "numberRange": [
+              0,
+              9
+            ],
+            "contentKey": "rk.b.013:Volg de grafiek van x = 0 tot x = 4. Bereken de verandering van y met teken.",
+            "coverageKey": "verschil",
+            "coverageSignals": [
+              "verschil"
+            ],
+            "operations": [
+              "verschil"
+            ],
+            "steps": 1,
+            "conceptualComplexity": "t1",
+            "contextComplexity": 0,
+            "representation": "structured-fields",
+            "variant": "verschil",
+            "prerequisiteSkills": [
+              "rk.b.011"
+            ],
+            "priorKnowledge": [
+              "rk.b.011"
+            ],
+            "tierBasis": "vaardigheidsspecifieke descriptor; geen leerjaar of referentieniveau"
+          },
+          "difficultyRelation": "appropriate",
+          "helped": false,
+          "correct": true,
+          "numericCorrect": true,
+          "notationCorrect": true,
+          "components": {
+            "verschil": true
+          },
+          "candidate": null,
+          "category": "correct",
+          "feedback": "✓ Goed. Je kunt verder. Uitleg: De verandering is 8 − (5) = 3.",
+          "hint": "Goed. Je kunt verder. Uitleg: De verandering is 8 − (5) = 3.",
+          "fieldFeedback": {},
+          "adaptation": {
+            "decision": "continue",
+            "diagnostic": null,
+            "firstMastery": null
+          },
+          "at": 1001
+        }
+      ],
+      "events": [],
+      "pending": {
+        "questionId": "v221-grafiekcontrole:q2",
+        "generatorVersion": "2.21.0",
+        "skillId": "rk.b.013",
+        "tier": 1,
+        "seed": 1013904268,
+        "variant": "per-eenheid",
+        "difficultyRelation": "appropriate",
+        "helped": false,
+        "diagnostic": false,
+        "ownerSkillId": "rk.b.013",
+        "routePhase": null,
+        "issuedAt": 1002,
+        "reviewId": null
+      },
+      "support": null,
+      "scope": [
+        "rk.b.013"
+      ]
+    }
+  },
+  "view": {
+    "prompt": "Volg de grafiek van x = 2 tot x = 5. Bereken de verandering van y met teken. Bereken ook de gemiddelde verandering van y per x-eenheid. Geef een exact getal. Een breuk mag.",
+    "instruction": "Vul een exact getal in. Je mag een breuk gebruiken.",
+    "presentation": "structured-fields",
+    "data": {
+      "fields": [
+        {
+          "id": "verschil",
+          "label": "Verandering van y",
+          "kind": "tekst"
+        },
+        {
+          "id": "gemiddeld",
+          "label": "Gemiddelde verandering per x-eenheid",
+          "kind": "tekst"
+        }
+      ],
+      "round4xVisual": {
+        "soort": "grafiek",
+        "punten": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 3
+          }
+        ],
+        "lijnen": {
+          "xMin": 0,
+          "xMax": 5,
+          "yMin": 0,
+          "yMax": 5
+        },
+        "xStep": 1
+      }
+    },
+    "questionId": "v221-grafiekcontrole:q2",
+    "generatorId": "rekenlab.opgaven4x",
+    "generatorVersion": "2.21.0",
+    "skillId": "rk.b.013",
+    "variant": "per-eenheid",
+    "tier": 1,
+    "seed": 1013904268,
+    "prerequisites": [
+      "rk.b.011"
+    ],
+    "rules": {
+      "numeric": "exact-rational",
+      "geometricTolerance": 0.12
+    },
+    "answerForm": "round4s-fields",
+    "answerInstruction": "Vul een exact getal in. Je mag een breuk gebruiken."
+  }
+}
