@@ -1,3 +1,4 @@
+import {tekenRuimtebeeld} from './opgaven5a/ruimtebeeld.mjs';
 import {tekenMeetbeeld} from './opgaven4z/beeld.mjs';
 import {mountRound4v} from './opgaven4v/ui.mjs';
 import {mountRound4u} from './opgaven4u/ui.mjs';
@@ -78,11 +79,12 @@ function save(){
 }
 function notice(message,kind='info'){$('feedback').hidden=false;$('feedback').className=`ol-feedback is-${kind}`;$('feedback').textContent=message;}
 async function action(fn){if(busy)return;busy=true;try{await fn();}catch(e){navigationFailures++;notice('! '+e.message,'hint');}finally{busy=false;}}
+const skillLabel = skill => skill.leerweg ? `${skill.label} (${skill.leerweg})` : skill.label;
 function options(){
  const mod = $('module').value;
  const choices = available.filter(skill => mod === 'all' || skill.module === mod);
  $('skill').innerHTML = '<option value="all">Alle vaardigheden in deze keuze</option>' +
-  choices.map(skill => `<option value="${skill.id}">${esc(skill.label)}</option>`).join('');
+  choices.map(skill => `<option value="${skill.id}">${esc(skillLabel(skill))}</option>`).join('');
 }
 const moduleSelect = $('module');
 const requestedSkill = available.find(skill => skill.id === params.get('vaardigheid'));
@@ -103,7 +105,7 @@ if(requestedSkill) $('skill').value = requestedSkill.id;
 $('skill-count').textContent = `Deze proef bevat ${available.length} vaardigheden. `;
 
 const explainSkill = $('explain-skill');
-for(const skill of available) explainSkill.append(new Option(skill.label,skill.id));
+for(const skill of available) explainSkill.append(new Option(skillLabel(skill),skill.id));
 function renderExplanation(){
  const id = explainSkill.value;
  const article = $('skill-explanation');
@@ -287,7 +289,10 @@ function render(){
  }
  if(p==='structured-fields'){
   structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:(!d.round4s&&!d.round4t&&!d.round4u&&!d.round4v)||!free});
-  if(d.meetbeeld) $('visual').append(tekenMeetbeeld(d.meetbeeld,structuredFields));
+  if(d.meetbeeld){
+   const teken=['coordinaten','rechthoekige-driehoek'].includes(d.meetbeeld.soort)?tekenRuimtebeeld:tekenMeetbeeld;
+   $('visual').append(teken(d.meetbeeld,structuredFields));
+  }
   if(d.round4xVisual?.soort==='grafiek'){
    const {lijnen,punten,xStep}=d.round4xVisual;
    setupGraph('graph-read',{bounds:lijnen,shown:punten,xStep,connectPoints:true});

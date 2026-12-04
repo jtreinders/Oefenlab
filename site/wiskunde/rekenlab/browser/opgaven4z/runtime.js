@@ -30,7 +30,11 @@ export const meetkundePolicies = Object.fromEntries(meetkundeRows.map(({ id, var
 ]));
 
 export function makeMeetkundeQuestion(id, tier, variant, trek) {
-  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = makers.get(id).make(tier, variant, trek);
+  return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0);
+}
+
+export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity) {
+  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = maker.make(tier, variant, trek);
   const fields = vraag.velden.map(({ id, label, options }) => ({
     id, label, options, kind: options ? 'keuze' : 'decimaal',
   }));
@@ -54,7 +58,7 @@ export function makeMeetkundeQuestion(id, tier, variant, trek) {
       operations: signalen,
       steps: fields.length,
       conceptualComplexity: 't' + tier,
-      contextComplexity: ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0,
+      contextComplexity,
     },
     patterns: [],
   };

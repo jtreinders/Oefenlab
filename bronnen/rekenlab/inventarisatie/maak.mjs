@@ -141,7 +141,15 @@ const meetkundePakketten = {
  a:['rk.m.009','rk.m.015','rk.m.016','rk.m.019','rk.m.024'],
  b:['rk.m.027','rk.m.028','rk.m.029','rk.m.039'],
 };
+const ruimtePakketten = {
+ a:['rk.m.034','rk.m.035','rk.m.036','rk.m.042'],
+ b:['rk.m.037','rk.m.038','rk.m.040','rk.m.041'],
+};
 const manifest={
+ ...Object.fromEntries(Object.entries(ruimtePakketten).flatMap(([pakket,ids])=>ids.map(id=>[
+  id,[`bronnen/rekenlab/bouwronde5a-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5a/integration.test.mjs',null,
+   'Automatische controle van de gevraagde coördinaten, uitkomst of keuze. Vrije redeneringen worden niet beoordeeld.']
+ ]))),
  ...Object.fromEntries(Object.entries(meetkundePakketten).flatMap(([pakket,ids])=>ids.map(id=>[
   id,[`bronnen/rekenlab/bouwronde4z-${pakket}/index.mjs`,'bronnen/rekenlab/integratie4z/integration.test.mjs',null,
    'De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld.']

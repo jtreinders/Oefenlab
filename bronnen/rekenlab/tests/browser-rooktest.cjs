@@ -8,7 +8,7 @@ const {chromium,webkit}=require('playwright');
 const startBrowserServer=require('./browser-server.cjs');
 
 const root=path.resolve(__dirname,'../../..');
-const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121,meten:8122};
+const poorten={bediening:8119,mobiel:8120,antwoordvormen:8121,meten:8122,ruimte:8123};
 const integerSeed=()=>{
  const value=Number(process.env.REKENLAB_ROOKTEST_SEED??17);
  if(!Number.isSafeInteger(value)||value<0||value>0xffffffff)throw Error('Ongeldige rooktestseed');
@@ -112,6 +112,9 @@ async function runSuite(suite){
       const vasteVorm=suite==='meten'?{
        'rk.m.009':'aflezen','rk.m.019':'uitslag','rk.m.024':'begroting','rk.m.027':'construeren',
        'rk.m.028':'driehoek','rk.m.029':'herkennen',
+      }[id]:suite==='ruimte'?{
+       'rk.m.034':'spiegelen','rk.m.035':'draaien','rk.m.037':'schuine-zijde','rk.m.038':'zijde',
+       'rk.m.042':'loodrecht-construeren',
       }[id]:null;
       const variant=vasteVorm??variants[(seed+i)%variants.length];
       const q=await prepare(pg,id,tier,variant,(seed+i*7919)>>>0);
@@ -124,6 +127,17 @@ async function runSuite(suite){
        const rad=(q.data.meetbeeld.links?180-doel:doel)*Math.PI/180;
        await pg.mouse.click(box.x+(180+141*Math.cos(rad))*box.width/360,box.y+(161-141*Math.sin(rad))*box.height/183);
        assert.equal(await pg.locator('[data-field="waarde"] input').inputValue(),String(doel));
+      }
+      if(q.data.meetbeeld?.soort==='coordinaten'&&q.data.meetbeeld.plaatsen){
+       const { x, y }=q.answer.oplossingen[0];
+       const max=Math.max(5,...q.data.meetbeeld.punten.flatMap(({positie})=>positie.map(Math.abs)));
+       const stap=157/Math.min(24,Math.max(max+9,2*max));
+       const beeld=pg.locator('svg.meetbeeld-interactief');
+       await beeld.scrollIntoViewIfNeeded();
+       const box=await beeld.boundingBox();
+       await beeld.click({position:{x:(180+x*stap)*box.width/360,y:(180-y*stap)*box.height/360}});
+       assert.equal(await pg.locator('[data-field="x"] input').inputValue(),String(x));
+       assert.equal(await pg.locator('[data-field="y"] input').inputValue(),String(y));
       }
       await answer(pg,q,i===0);
       if(i===0){
@@ -187,6 +201,12 @@ async function runSuite(suite){
    }
   }
 
+  if(suite==='ruimte'){
+   const {ruimteIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/opgaven5a/runtime.mjs')).href);
+   await newSkillMatrix(ruimteIds,'Ruimtelijke meetkunde');
+   assert.deepEqual(errors,[]);
+   return;
+  }
   if(suite==='meten'){
    const {meetkundeIds}=await import(pathToFileURL(path.join(root,'site/wiskunde/rekenlab/opgaven4z/runtime.mjs')).href);
    await newSkillMatrix(meetkundeIds,'Meten en meetkunde');

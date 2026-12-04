@@ -322,94 +322,6 @@
       ]
     },
     {
-      "id": "rk.m.037",
-      "status": "ontbreekt",
-      "score": 32,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo34kg",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.026",
-        "rk.g.047",
-        "rk.g.048",
-        "rk.g.052"
-      ]
-    },
-    {
-      "id": "rk.m.038",
-      "status": "ontbreekt",
-      "score": 32,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo34kg",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.026",
-        "rk.v.003",
-        "rk.g.052"
-      ]
-    },
-    {
-      "id": "rk.m.040",
-      "status": "ontbreekt",
-      "score": 32,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo34",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.017",
-        "rk.m.039",
-        "rk.g.052"
-      ]
-    },
-    {
-      "id": "rk.m.041",
-      "status": "ontbreekt",
-      "score": 32,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po8",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.001",
-        "rk.g.042"
-      ]
-    },
-    {
       "id": "rk.b.022",
       "status": "ontbreekt",
       "score": 28,
@@ -493,48 +405,6 @@
       ]
     },
     {
-      "id": "rk.m.035",
-      "status": "ontbreekt",
-      "score": 24,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.026",
-        "rk.m.033"
-      ]
-    },
-    {
-      "id": "rk.m.036",
-      "status": "ontbreekt",
-      "score": 24,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.025",
-        "rk.v.020"
-      ]
-    },
-    {
       "id": "rk.b.034",
       "status": "ontbreekt",
       "score": 20,
@@ -594,48 +464,6 @@
       "dependencies": [
         "rk.g.008",
         "rk.g.010"
-      ]
-    },
-    {
-      "id": "rk.m.034",
-      "status": "ontbreekt",
-      "score": 12,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po6",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "hoog",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.026"
-      ]
-    },
-    {
-      "id": "rk.m.042",
-      "status": "ontbreekt",
-      "score": 12,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "vo12",
-      "reuse": "nieuwe maker nodig",
-      "newPresentation": true,
-      "riskOfOverclaim": "hoog",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
-      },
-      "selectedForNextRound": false,
-      "needed": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
-      "dependencies": [
-        "rk.m.025",
-        "rk.m.026",
-        "rk.m.027"
       ]
     }
   ]
