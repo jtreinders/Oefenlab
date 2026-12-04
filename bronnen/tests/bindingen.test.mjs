@@ -206,3 +206,56 @@ test('vraaggeneratoren polariteit en bouw', () => {
     const d = M.genDipool(zaad(s)); assert.ok(!d.dipool || d.polaire);
   }
 });
+
+/* ---------- lewisstructuren en formele lading (vwo) ---------- */
+const best = id => M.stabielste(M.lewis(id));
+test('valentie-elektronen tellen, met de lading van het deeltje', () => {
+  const v = id => M.valentieTotaal(M.lewis(id));
+  assert.equal(v('l-h2o'), 8); assert.equal(v('l-co2'), 16); assert.equal(v('l-oh'), 8); assert.equal(v('l-nh4'), 8);
+  assert.equal(v('l-co3'), 24); assert.equal(v('l-scn'), 16); assert.equal(v('l-hno3'), 24);
+});
+
+test('elk deeltje heeft minstens één structuur met oktet; formele ladingen tellen op tot de lading', () => {
+  for (const d of M.LEWIS) {
+    const b = M.stabielste(d); assert.ok(b.length >= 1, d.f);
+    for (const s of M.alleStructuren(d)) {
+      const c = M.lewisCheck(d, s.ord, s.lp);
+      assert.ok(c.geldig, d.f); assert.equal(c.somFc, d.lading, d.f);
+      d.atomen.forEach(([t], i) => assert.equal(c.fc[i], M.VAL[t] - 2 * s.lp[i] - c.som[i]));
+    }
+  }
+});
+
+test('stabielste structuren zoals in de leerstof', () => {
+  const ord = id => best(id)[0].ord, fc = id => best(id)[0].fc;
+  assert.deepEqual(ord('l-co2'), [2, 2]); assert.deepEqual(fc('l-co2'), [0, 0, 0]);
+  assert.deepEqual(ord('l-hcn'), [1, 3]); assert.deepEqual(ord('l-n2'), [3]);
+  assert.deepEqual(fc('l-oh'), [-1, 0]);                                   // O heeft 7 elektronen: 6 − 7 = −1
+  assert.deepEqual(ord('l-co'), [3]); assert.deepEqual(fc('l-co'), [-1, 1]); // C⁻≡O⁺
+  assert.deepEqual(fc('l-scn'), [0, 0, -1]);                               // minlading op N (EN 3,0), niet op S
+  assert.deepEqual(fc('l-ch2n2'), [0, 0, 0, 1, -1]);                       // H₂C=N⁺=N⁻
+  assert.deepEqual(fc('l-nh4'), [1, 0, 0, 0, 0]);
+});
+
+test('mesomerie: meer even stabiele grensstructuren', () => {
+  assert.equal(best('l-o3').length, 2); assert.equal(best('l-no2').length, 2); assert.equal(best('l-co3').length, 3);
+  assert.equal(best('l-ch3coo').length, 2); assert.equal(best('l-hno3').length, 2);
+  assert.equal(best('l-scn').length, 1); assert.equal(best('l-co2').length, 1);
+});
+
+test('lewisCheck herkent fouten: te veel of te weinig elektronen, geen oktet, niet de stabielste', () => {
+  const d = M.lewis('l-co2');
+  assert.equal(M.lewisCheck(d, [1, 1], [0, 0, 0]).geldig, false);           // te weinig elektronen
+  const c = M.lewisCheck(d, [1, 1], [3, 2, 3]); assert.equal(c.geplaatst, 20); assert.equal(c.geldig, false);
+  const drie = M.lewisCheck(d, [1, 3], [3, 0, 1]); assert.equal(drie.geldig, true);   // O⁻–C≡O⁺: geldig maar niet stabielst
+  assert.equal(M.isStabielst(d, drie.fc), false); assert.equal(M.isStabielst(d, [0, 0, 0]), true);
+});
+
+test('generatoren lewis', () => {
+  for (let s = 1; s < 120; s++) {
+    const v = M.genValentie(zaad(s)); assert.equal(v.antwoord, M.valentieTotaal(v.d));
+    const f = M.genFormeel(zaad(s)); assert.notEqual(f.d.atomen[f.i][0], 'h'); assert.equal(f.antwoord, f.s.fc[f.i]);
+    const g = M.genGrens(zaad(s)), goed = g.goed ? g.B : g.A, fout = g.goed ? g.A : g.B;
+    assert.ok(M.isStabielst(g.d, goed.fc)); assert.ok(!M.isStabielst(g.d, fout.fc));
+  }
+});
