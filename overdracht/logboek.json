@@ -2934,5 +2934,25 @@
       "wiskunde/rekenlab/browser/opgaven5a/runtime.js",
       "wiskunde/rekenlab/browser/opgaven5a/ruimtebeeld.js"
     ]
+  },
+  {
+    "id": "rekenlab-grafieken-statistiek-5b",
+    "publicatiedatum": null,
+    "titel": "Oefen grafieken, verbanden en statistiek",
+    "omschrijving": "Vergelijk grafieken, lees cirkeldiagrammen en controleer conclusies over gegevens. Oefen ook groei, gewogen gemiddelden en spreiding.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1020
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5b/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5b/cirkeldiagram.js"
+    ]
   }
 ]
