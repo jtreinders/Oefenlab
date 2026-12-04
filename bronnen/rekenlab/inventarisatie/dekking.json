@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.25.0",
-  "activeSkillCount": 166,
+  "generatorVersion": "2.26.0",
+  "activeSkillCount": 169,
   "catalogCount": 162,
-  "practiceReadyGoalCount": 159,
-  "completedGoalCount": 159,
+  "practiceReadyGoalCount": 162,
+  "completedGoalCount": 162,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -8827,26 +8827,30 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "af",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.001"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4g/index.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.001"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4g/index.mjs",
+          "source": "bronnen/rekenlab/integratie5d/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4g/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie5d/integration.test.mjs"
           ],
-          "boundary": "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584."
+          "boundary": "Grootheid en passende eenheid kiezen. Vrije meetplannen krijgen uitsluitend docentfeedback (#584)."
         }
       ],
-      "missing": "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -8859,7 +8863,7 @@
         "needed": false
       },
       "development": {
-        "status": "bronprototype",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -8895,18 +8899,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "4G T1–T3 en 4I T4/T5. Vrijgave vraagt zelfstandig leerlingbewijs voor de keuze van grootheid en eenheid en gekoppelde docentbeoordeling van het open meetplan. Zie #584."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.01"
         ]
       },
       "priority": {
-        "score": 52,
+        "score": 32,
         "prerequisiteDependents": 8,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
@@ -8921,26 +8923,30 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
+      "status": "af",
       "workingGenerator": true,
-      "practiceReady": false,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.002"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/schatten-prototype/tasks.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.002"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/schatten-prototype/tasks.mjs",
+          "source": "bronnen/rekenlab/integratie5d/runtime.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/model.test.mjs"
+            "bronnen/rekenlab/integratie5d/integration.test.mjs"
           ],
-          "boundary": "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing."
+          "boundary": "Referentiekeuze en grootteorde. Vrije schattingen en toelichting krijgen uitsluitend docentfeedback (#1021)."
         }
       ],
-      "missing": "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -8953,7 +8959,7 @@
         "needed": false
       },
       "development": {
-        "status": "bronprototype",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -9002,18 +9008,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Open schattingen vereisen docentbeoordeling; geen automatische schattingsbeheersing."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.02"
         ]
       },
       "priority": {
-        "score": 20,
+        "score": 0,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
@@ -9584,27 +9588,30 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "bronprototype",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.m.008"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
-      "sourcePrototype": "bronnen/rekenlab/bouwronde4h/meetprecisie.mjs",
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.m.008"
+      ],
+      "sourcePrototype": null,
       "evidence": [
         {
-          "source": "bronnen/rekenlab/bouwronde4h/meetprecisie.mjs",
+          "source": "bronnen/rekenlab/bouwronde5d-a/index.mjs",
           "tests": [
-            "bronnen/rekenlab/bouwronde4h/tests/antipatronen.test.mjs",
-            "bronnen/rekenlab/bouwronde4h/tests/generatoren.test.mjs"
+            "bronnen/rekenlab/integratie5d/integration.test.mjs"
           ],
-          "boundary": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit."
+          "boundary": "Aflezing, schaalstap en startwaarde. Geen krediet voor meetprecisie op rk.m.010."
         }
       ],
-      "missing": "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit.",
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -9617,7 +9624,7 @@
         "needed": false
       },
       "development": {
-        "status": "bronprototype",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -9671,18 +9678,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "T1-overlap uit .010; afzonderlijke .008-generator ontbreekt, geen dubbele credit."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.m.02"
         ]
       },
       "priority": {
-        "score": 44,
+        "score": 24,
         "prerequisiteDependents": 3,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },

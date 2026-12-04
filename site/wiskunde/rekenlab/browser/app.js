@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {renderScale as tekenMeetschaal} from './meetprecisie/schaal.js';
 import {tekenStippenpatroon,tekenNetwerk} from './opgaven5c/modelbeeld.js';
 import {schaalVoorReeksen} from './opgaven5b/grafiekmodel.js';
 import {tekenCirkeldiagram} from './opgaven5b/cirkeldiagram.js';
@@ -293,7 +294,9 @@ function render(){
  }
  if(p==='structured-fields'){
   structuredFields=mountFields($('inputs'),q.questionId,d.fields,{store:(!d.round4s&&!d.round4t&&!d.round4u&&!d.round4v)||!free});
-  if(d.meetbeeld){
+  if(d.meetbeeld?.soort==='meetschaal'){
+   tekenMeetschaal($('visual'),d.meetbeeld.schaal,d.meetbeeld.eenheid);
+  }else if(d.meetbeeld){
    const teken=['coordinaten','rechthoekige-driehoek'].includes(d.meetbeeld.soort)?tekenRuimtebeeld:tekenMeetbeeld;
    $('visual').append(teken(d.meetbeeld,structuredFields));
   }

@@ -61,10 +61,14 @@ FILES += [f'bouwronde5b-{pakket}/{naam}.mjs' for pakket in ('a','b') for naam in
 FILES += ['integratie5b/'+naam for naam in ('runtime.mjs','grafiekmodel.mjs','cirkeldiagram.mjs')]
 FILES += [f'bouwronde5c-{pakket}/{naam}.mjs' for pakket in ('a','b') for naam in ('index','uitleg')]
 FILES += ['integratie5c/'+naam for naam in ('runtime.mjs','modelbeeld.mjs')]
+FILES += ['bouwronde5d-a/index.mjs','bouwronde5d-a/uitleg.mjs','integratie5d/runtime.mjs']
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde5c-a/','bouwronde5c-b/','integratie5c/')):
+  if name.startswith(('bouwronde5d-a/','integratie5d/')):
+   dest=TARGET.parent/'opgaven5d'/Path(name).name
+   text=text.replace('../bouwronde5d-a/','./').replace('../bouwronde4s-a/','../opgaven4s/a/')
+  elif name.startswith(('bouwronde5c-a/','bouwronde5c-b/','integratie5c/')):
    folder=Path(name).parent.name
    dest=TARGET.parent/'opgaven5c'
    if folder.startswith('bouwronde'):dest/=folder[-1]

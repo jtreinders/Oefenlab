@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {meetRows} from './opgaven5d/runtime.js';
 import {algebraRows,algebraPolicies} from './opgaven5c/runtime.js';
 import {dataRows,dataPolicies} from './opgaven5b/runtime.js';
 import {ruimteRows,ruimtePolicies} from './opgaven5a/runtime.js';
@@ -312,6 +313,12 @@ export const v224CoveragePolicies={...coveragePolicies};
 for(const skill of algebraRows){
  skills[skill.id]=skill;
  coveragePolicies[skill.id]=algebraPolicies[skill.id];
+}
+export const v225Variants=Object.fromEntries(Object.values(skills).map(s=>[s.id,[...s.variants]]));
+export const v225CoveragePolicies={...coveragePolicies};
+for(const skill of meetRows){
+ skills[skill.id]=skill;
+ coveragePolicies[skill.id]={minContents:4,minStructures:2,allowedStructures:skill.variants};
 }
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){

@@ -13,13 +13,13 @@ import {round4vIds, round4vVariants, round4vPolicies} from './runtime.mjs';
 import {oplossingen} from './orakel.mjs';
 
 test('4V voegt zes vaardigheden toe en breidt twee bestaande vormen uit', () => {
-  assert.equal(generatorVersion, '2.25.0');
+  assert.equal(generatorVersion, '2.26.0');
   assert.equal(Object.keys(v219Variants).length, 109);
   assert.equal(Object.keys(v220SkillDefinitions).length, 115);
   assert.deepEqual(round4vIds.filter(id => Object.hasOwn(v219Variants, id)).sort(), ['rk.g.010', 'rk.g.014']);
   assert.deepEqual(Object.keys(v220SkillDefinitions).filter(id => !Object.hasOwn(v219Variants, id)).sort(),
     round4vIds.filter(id => !Object.hasOwn(v219Variants, id)).sort());
-  assert.ok(!Object.hasOwn(skills, 'rk.m.001'));
+  assert.ok(!Object.hasOwn(v220SkillDefinitions, 'rk.m.001'));
   for (const id of round4vIds) {
     assert.deepEqual(skills[id].variants, [...v219Variants[id] ?? [], ...round4vVariants[id]]);
     for (const variant of round4vVariants[id]) assert.throws(() => generate({skillId: id, variant, generatorVersion: '2.19.0'}));

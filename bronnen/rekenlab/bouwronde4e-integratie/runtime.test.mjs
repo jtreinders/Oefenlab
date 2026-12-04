@@ -74,7 +74,7 @@ test('zelfde inhoud in andere taakvariant geeft geen tweede inhoudsbewijs; uitge
   if(id!=='rk.m.021'||!qs[0].features.coverageKey.endsWith(':eenheden'))assert.equal(new Set(qs.map(q=>q.features.contentKey)).size,1,`${id} ${tier} ${seed}`);
   assert.ok(qs.every(q=>q.features.contentKey.startsWith(id+':')));
  }
- for(const id of ['rk.m.001','rk.m.002'])assert.equal(Object.hasOwn(skills,id),false);
+ for(const id of ['rk.m.001','rk.m.002'])assert.equal(measureIds.includes(id),false);
  for(const id of ['rk.m.001','rk.m.002','rk.v.008']){assert.throws(()=>generate({skillId:id,tier:1,seed:1,generatorVersion:version}));}
  assert.throws(()=>generate({skillId:'rk.m.010',generatorVersion:version})); // 2.8.0-cohort blijft bevroren.
  for(const id of measureIds)assert.throws(()=>generate({skillId:id,tier:1,seed:1,generatorVersion:'2.7.0'}));

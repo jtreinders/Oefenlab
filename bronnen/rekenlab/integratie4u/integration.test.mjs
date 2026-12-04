@@ -15,7 +15,7 @@ import {oplossing} from './orakel.mjs';
 test('4U voegt zeven vrijgegeven vaardigheden toe aan 2.18.0', () => {
   assert.equal(Object.keys(v218Variants).length, 102);
   assert.deepEqual(Object.keys(v219Variants).filter(id => !Object.hasOwn(v218Variants, id)).sort(), [...round4uIds].sort());
-  assert.ok(!Object.hasOwn(skills, 'rk.m.001'));
+  assert.ok(!Object.hasOwn(v219Variants, 'rk.m.001'));
   for (const id of round4uIds) {
     assert.throws(() => generate({skillId: id, generatorVersion: '2.18.0'}));
     assert.ok(skills[id].prerequisites.every(prior => Object.hasOwn(skills, prior)));
