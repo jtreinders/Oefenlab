@@ -42,8 +42,11 @@ async function checkPage(engine, browser, data, tasks) {
   await page.clock.setFixedTime(time);
   await go();
   const heroNumber = area => new Intl.NumberFormat('nl-NL').format(data.snapshot.series.population.observations[area].at(-1)[1]);
-  const latest = page.locator('.hero-number');
-  assert.equal(await latest.innerText(), heroNumber('NLD'));
+  // Het grote getal is een lopende schatting; de gepubliceerde stand staat eronder.
+  const latest = page.locator('.hero-published');
+  const digits = text => Number(text.replace(/\D/g, ''));
+  assert.match(await latest.innerText(), new RegExp(heroNumber('NLD').replaceAll('.', '\\.')));
+  assert.ok(digits(await page.locator('.hero-number').innerText()) > digits(heroNumber('NLD')));
   assert.equal(await page.locator('#pauze').innerText(), 'Tellers laten lopen');
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://jtreinders.nl/' + path);
   assert.match(await page.getByRole('link', {name: /Terug naar Aardrijkskunde/}).getAttribute('href'), /index.html#vak-aardrijkskunde$/);
@@ -52,7 +55,7 @@ async function checkPage(engine, browser, data, tasks) {
     await page.setViewportSize({width, height: 1020});
     await checkLayout(page, width, 'bevolkingsoverzicht');
     await page.locator('#gebieden').getByRole('button', {name:'Wereld'}).click();
-    assert.equal(await latest.innerText(), heroNumber('WLD'));
+    assert.match(await latest.innerText(), new RegExp(heroNumber('WLD').replaceAll('.', '\\.')));
     await page.locator('#teller-population > summary').press('Enter');
     await page.locator('#teller-population .history').waitFor();
     await checkLayout(page, width, 'wereldcijfers met grafiek');
@@ -92,7 +95,7 @@ async function checkPage(engine, browser, data, tasks) {
   assert.equal(await graph.locator('tbody tr').last().locator('td').innerText(), heroNumber('NLD'));
   assert.ok(await population.getByRole('link', {name: /Wereldbank WDI/}).count());
   await checkAxe(page, engine + ' Vrij proberen met grafiek en open informatiepaneel');
-  const populationLink = population.getByRole('link', {name:/Onderzoek hoe de bevolking verandert in Bevolkingslab/});
+  const populationLink = population.getByRole('link', {name:/Onderzoek hoe de bevolking verandert in Bevolking/});
   const href = new URL(await populationLink.getAttribute('href'), page.url());
   assert.equal(href.pathname, '/aardrijkskunde/bevolkingslab/index.html');
   // Het doel blijft bereikbaar onafhankelijk van de afzonderlijke startreparatie daar.
@@ -185,7 +188,7 @@ async function checkMonitor(browser, save) {
   assert.match(await monitor.innerText(), /EU-buitengrens/);
   await page.getByRole('button', {name:'Wereld', exact:true}).click();
   assert.match(await monitor.innerText(), /Bronjaar 2024/);
-  assert.match(await monitor.innerText(), /Modeltempo.*per uur/);
+  assert.match(await monitor.innerText(), /Modeltempo.*per seconde/);
   assert.match(await monitor.innerText(), /De wereld heeft geen buitengrens/);
   const official = await value('population').innerText();
   const initial = await Promise.all(['current', 'births', 'deaths'].map(code => value(code).innerText()));

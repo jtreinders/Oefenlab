@@ -251,7 +251,8 @@
       "uncertainty": "De stand kan op een telling, register of bevolkingsschatting berusten. Nationale januari-standen kunnen afwijken.",
       "period": "midden van het jaar",
       "estimate": false,
-      "compare": true
+      "compare": true,
+      "counter": "trend"
     },
     {
       "code": "births",
@@ -491,7 +492,8 @@
       "compare": false,
       "missing": {
         "EUU": "Het OICA-totaal omvat EU-27 én het Verenigd Koninkrijk."
-      }
+      },
+      "counter": "annual"
     },
     {
       "code": "books",
@@ -514,7 +516,8 @@
       "uncertainty": "Dit is één Nederlandse momentopname uit de Makersmonitor. Een gelijk afgebakende reeks voor de EU-27 of de wereld ontbreekt.",
       "period": "kalenderjaar",
       "estimate": false,
-      "compare": false
+      "compare": false,
+      "counter": "annual"
     },
     {
       "code": "co2",
@@ -545,7 +548,12 @@
       "uncertainty": "EDGAR schat uitstoot uit activiteit en emissiefactoren. De reeks telt territoriale uitstoot, met een aparte wereldscope voor internationale transportbronnen.",
       "period": "kalenderjaar",
       "estimate": false,
-      "compare": true
+      "compare": true,
+      "counter": "annual",
+      "live": {
+        "unit": "ton CO₂",
+        "factor": 1000000
+      }
     },
     {
       "code": "energy",
@@ -577,7 +585,12 @@
       "uncertainty": "Het totaal is een afleiding uit een gemiddelde per inwoner. Brandstoffen voor internationaal vervoer vallen buiten de IEA-definitie.",
       "period": "kalenderjaar",
       "estimate": false,
-      "compare": true
+      "compare": true,
+      "counter": "annual",
+      "live": {
+        "unit": "GJ",
+        "factor": 1000000
+      }
     },
     {
       "code": "renewable",
@@ -623,7 +636,13 @@
       "uncertainty": "AQUASTAT vult ontbrekende of weinig frequente nationale opgaven waar mogelijk aan.",
       "period": "kalenderjaar",
       "estimate": false,
-      "compare": true
+      "compare": true,
+      "counter": "annual",
+      "live": {
+        "unit": "m³ zoetwater",
+        "factor": 1000000000
+      },
+      "counterMaxAge": 8
     },
     {
       "code": "forest",
@@ -646,7 +665,12 @@
       "uncertainty": "Detectie veranderde tussen 2011 en 2015. Dit kan latere verliezen hoger doen lijken. Het cijfer omvat tijdelijke verliezen en boomplantages.",
       "period": "kalenderjaar",
       "estimate": true,
-      "compare": true
+      "compare": true,
+      "counter": "annual",
+      "live": {
+        "unit": "m² boombedekking",
+        "factor": 10000
+      }
     },
     {
       "code": "solar",
@@ -706,7 +730,9 @@
       "uncertainty": "De WHO maakt modelramingen bij onderregistratie of afwijkende definities. De gekozen internationale reeks loopt achter op nationale tellingen.",
       "period": "kalenderjaar",
       "estimate": true,
-      "compare": true
+      "compare": true,
+      "counter": "annual",
+      "counterMaxAge": 8
     },
     {
       "code": "child-mortality",
@@ -737,7 +763,8 @@
       "uncertainty": "UN IGME combineert bronnen met een statistisch model. De uitkomst heeft een onzekerheidsmarge.",
       "period": "kalenderjaar",
       "estimate": true,
-      "compare": true
+      "compare": true,
+      "counter": "annual"
     },
     {
       "code": "obesity",
@@ -798,7 +825,8 @@
       "compare": true,
       "missing": {
         "EUU": "De beschikbare Eurostat-reeks voor 16- tot 74-jarigen heeft een andere noemer dan deze ITU-reeks."
-      }
+      },
+      "counter": "trend"
     },
     {
       "code": "undernourishment",
