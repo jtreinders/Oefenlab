@@ -58,3 +58,17 @@ test('formatie: breekpunten, tevredenheid en praten', () => {
   const c = M.compromis([SF, VK], [30, 30]);
   assert.equal(c.length, M.THEMAS.length);
 });
+
+test('debat: een duidelijk antwoord helpt groepen dichtbij, ontwijken kost vertrouwen; exitpoll telt op tot 150', () => {
+  const s = M.nieuwSpel({ seed: 'debat' });
+  const p = s.partijen[0], v0 = p.vertrouwen;
+  M.debatEffect(s, 0, 0, 'eigen');
+  const dichtbij = M.GROEPEN.filter(g => Math.abs(g.pos[0] - p.prog[0]) < 1);
+  assert.ok(dichtbij.length > 0 && dichtbij.every(g => (p.bonus[g.id] || 0) > 0));
+  const q = s.partijen[1], w0 = q.vertrouwen;
+  M.debatEffect(s, 1, 2, 'ontwijken');
+  assert.ok(q.vertrouwen < w0);
+  assert.ok(p.vertrouwen > v0);
+  const ex = M.exitpoll(s, M.uitslag(s).zetels);
+  assert.equal(ex.reduce((a, b) => a + b, 0), 150);
+});
