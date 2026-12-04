@@ -1,4 +1,4 @@
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,v29Variants,v210Variants,v211Variants,v212Variants,v213Variants,v214Variants,v215Variants,v216Variants,v217Variants,v218Variants,v219Variants,v219CoveragePolicies,v220Variants,v220CoveragePolicies,v221Variants,v221CoveragePolicies,v222Variants,v222CoveragePolicies,v223Variants,v223CoveragePolicies,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,v29Variants,v210Variants,v211Variants,v212Variants,v213Variants,v214Variants,v215Variants,v216Variants,v217Variants,v218Variants,v219Variants,v219CoveragePolicies,v220Variants,v220CoveragePolicies,v221Variants,v221CoveragePolicies,v222Variants,v222CoveragePolicies,v223Variants,v223CoveragePolicies,v224Variants,v224CoveragePolicies,measureIds,percentChangeIds,prerequisiteFor} from './skills.mjs';
 import {generate,publicQuestion,generatorVersion} from './generators.mjs';
 import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
@@ -27,7 +27,7 @@ export class Practice {
   for(const [id,state] of Object.entries(learner.skills))state.skillId=id;
   if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
   this.versionedCoverage=!Object.hasOwn(config??{},'coveragePolicies');
-  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:v219CoveragePolicies;
+  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:session.generatorVersion==='2.24.0'?v224CoveragePolicies:v219CoveragePolicies;
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
   const legacy=learner.supportRoute||session?.support,returnTo=learner.returnTo||session?.returnTo;
@@ -72,12 +72,12 @@ export class Practice {
   const candidateFocus=calibratedVersion(s.generatorVersion)&&id==='a.mul'&&!route?focusedTable(state):null;
   const focus=candidateFocus&&candidateFocus.tier<=tier?candidateFocus:null;
   if(focus)tier=Math.min(tier,focus.tier);
-  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:s.generatorVersion==='2.8.0'?v28Variants[id]:s.generatorVersion==='2.9.0'?v29Variants[id]:s.generatorVersion==='2.10.0'?v210Variants[id]:s.generatorVersion==='2.11.0'?v211Variants[id]:s.generatorVersion==='2.12.0'?v212Variants[id]:s.generatorVersion==='2.13.0'?v213Variants[id]:s.generatorVersion==='2.14.0'?v214Variants[id]:s.generatorVersion==='2.15.0'?v215Variants[id]:s.generatorVersion==='2.16.0'?v216Variants[id]:s.generatorVersion==='2.17.0'?v217Variants[id]:s.generatorVersion==='2.18.0'?v218Variants[id]:s.generatorVersion==='2.19.0'?v219Variants[id]:s.generatorVersion==='2.20.0'?v220Variants[id]:s.generatorVersion==='2.21.0'?v221Variants[id]:s.generatorVersion==='2.22.0'?v222Variants[id]:s.generatorVersion==='2.23.0'?v223Variants[id]:skills[id].variants,last=state.history.at(-1);
+  const variants=s.generatorVersion==='1.0.0'?legacyVariants[id]:s.generatorVersion==='2.0.0'?v2Variants[id]:s.generatorVersion==='2.1.0'?v21Variants[id]:s.generatorVersion==='2.2.0'?v22Variants[id]:s.generatorVersion==='2.3.0'?v23Variants[id]:s.generatorVersion==='2.4.0'?v24Variants[id]:s.generatorVersion==='2.5.0'?v25Variants[id]:s.generatorVersion==='2.6.0'?v26Variants[id]:s.generatorVersion==='2.7.0'?v27Variants[id]:s.generatorVersion==='2.8.0'?v28Variants[id]:s.generatorVersion==='2.9.0'?v29Variants[id]:s.generatorVersion==='2.10.0'?v210Variants[id]:s.generatorVersion==='2.11.0'?v211Variants[id]:s.generatorVersion==='2.12.0'?v212Variants[id]:s.generatorVersion==='2.13.0'?v213Variants[id]:s.generatorVersion==='2.14.0'?v214Variants[id]:s.generatorVersion==='2.15.0'?v215Variants[id]:s.generatorVersion==='2.16.0'?v216Variants[id]:s.generatorVersion==='2.17.0'?v217Variants[id]:s.generatorVersion==='2.18.0'?v218Variants[id]:s.generatorVersion==='2.19.0'?v219Variants[id]:s.generatorVersion==='2.20.0'?v220Variants[id]:s.generatorVersion==='2.21.0'?v221Variants[id]:s.generatorVersion==='2.22.0'?v222Variants[id]:s.generatorVersion==='2.23.0'?v223Variants[id]:s.generatorVersion==='2.24.0'?v224Variants[id]:skills[id].variants,last=state.history.at(-1);
   let variant=variants[(state.nextVariant??(last?(variants.indexOf(last.variant)+1)%variants.length:0))%variants.length];
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0',generatorVersion].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0',generatorVersion].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -103,7 +103,7 @@ export class Practice {
   }
   // Nieuwe meettaken gebruiken dezelfde planner en drempels. Zoek binnen de
   // werkelijke tier zowel ontbrekende handelingen als concrete eenheidsrelaties.
-  if(measureIds.includes(id)&&['2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0',generatorVersion].includes(s.generatorVersion)&&tier>=3){
+  if(measureIds.includes(id)&&['2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0',generatorVersion].includes(s.generatorVersion)&&tier>=3){
    const policy=this.config.coveragePolicies[id],recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window).filter(h=>h.correct&&!h.helped);
    const structures=policy.allowedStructures.filter(key=>key.startsWith(variant+':'));
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];

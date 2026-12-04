@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+import {tekenStippenpatroon,tekenNetwerk} from './opgaven5c/modelbeeld.js';
 import {schaalVoorReeksen} from './opgaven5b/grafiekmodel.js';
 import {tekenCirkeldiagram} from './opgaven5b/cirkeldiagram.js';
 import {tekenRuimtebeeld} from './opgaven5a/ruimtebeeld.js';
@@ -296,6 +297,11 @@ function render(){
    const teken=['coordinaten','rechthoekige-driehoek'].includes(d.meetbeeld.soort)?tekenRuimtebeeld:tekenMeetbeeld;
    $('visual').append(teken(d.meetbeeld,structuredFields));
   }
+  if(d.modelbeeld?.soort==='stippenpatroon')$('visual').append(tekenStippenpatroon(d.modelbeeld));
+  if(d.modelbeeld?.soort==='netwerk'){
+   $('visual').append(tekenNetwerk(d.modelbeeld));
+   for(const tabel of d.modelbeeld.tafels)$('visual').insertAdjacentHTML('beforeend',frequencyTable(tabel));
+  }
   if(d.verbandbeeld) toonVerbandbeeld(d.verbandbeeld);
   if(d.round4xVisual?.soort==='grafiek'){
    const {lijnen,punten,xStep}=d.round4xVisual;
@@ -459,6 +465,17 @@ function toonVerbandbeeld(beeld){
   $('visual').insertAdjacentHTML('beforeend',barDiagram(chart,{},0));
   return;
  }
+ if(beeld.reeksen.length>1){
+  const legenda=document.createElement('ul');
+  legenda.className='graph-series-legend';
+  for(const [index,{naam}] of beeld.reeksen.entries()){
+   const regel=document.createElement('li');
+   regel.className=index?'graph-second':'';
+   regel.textContent=naam;
+   legenda.append(regel);
+  }
+  $('visual').append(legenda);
+ }
  const scale=schaalVoorReeksen(beeld.reeksen);
  setupGraph('graph-read',{bounds:scale,xStep:scale.xStep,yStep:scale.yStep,series:beeld.reeksen,
   xLabel:beeld.xLabel,yLabel:beeld.yLabel,shown:[],connectPoints:true});
@@ -501,13 +518,12 @@ function draw(readonly=false){
  if(s.yMin<=0&&s.yMax>=0)svg+=`<line class="axis" y1="${Y(0)}" y2="${Y(0)}" x1="54" x2="564"/>`;
  const line=readonly&&!graph.connectPoints?[graph.points[0],graph.points.at(-1)]:graph.line;
  if(graph.series){
-  graph.series.forEach(({naam,punten},index)=>{
+  graph.series.forEach(({punten},index)=>{
    const klasse=index?' graph-second':'';
    svg+=`<polyline class="line${klasse}" fill="none" points="${punten.map(p=>`${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;
    for(const {x,y} of punten){
     svg+=`<circle class="point${klasse}" cx="${X(x)}" cy="${Y(y)}" r="5"><title>${displayNumber(x)}; ${displayNumber(y)}</title></circle>`;
    }
-   if(naam&&graph.series.length>1)svg+=`<text x="${X(punten.at(-1).x)+10}" y="${Y(punten.at(-1).y)+5}">${esc(naam)}</text>`;
   });
  }else if(graph.connectPoints){
   svg+=`<polyline class="line" fill="none" points="${graph.points.map(p=>`${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;

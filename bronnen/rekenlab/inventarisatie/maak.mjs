@@ -149,7 +149,15 @@ const dataPakketten = {
  a:['rk.b.014','rk.b.015','rk.b.016','rk.b.017','rk.b.018','rk.b.019'],
  b:['rk.b.022','rk.b.023','rk.b.024','rk.b.025','rk.b.027','rk.b.029'],
 };
+const algebraPakketten = {
+ a:['rk.b.033','rk.b.034','rk.b.035','rk.b.036'],
+ b:['rk.b.037','rk.b.038','rk.b.040'],
+};
 const manifest={
+ ...Object.fromEntries(Object.entries(algebraPakketten).flatMap(([pakket,ids])=>ids.map(id=>[
+  id,[`bronnen/rekenlab/bouwronde5c-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5c/integration.test.mjs',null,
+   'De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking.']
+ ]))),
  ...Object.fromEntries(Object.entries(dataPakketten).flatMap(([pakket,ids])=>ids.map(id=>[
   id,[`bronnen/rekenlab/bouwronde5b-${pakket}/index.mjs`,'bronnen/rekenlab/integratie5b/integration.test.mjs',null,
    'Aflezen, rekenen en conclusies uit aangeboden opties kiezen. De resultaten gelden voor de getoonde gegevens en het opgegeven domein.']

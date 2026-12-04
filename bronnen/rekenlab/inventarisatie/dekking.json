@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.24.0",
-  "activeSkillCount": 159,
+  "generatorVersion": "2.25.0",
+  "activeSkillCount": 166,
   "catalogCount": 162,
-  "practiceReadyGoalCount": 152,
-  "completedGoalCount": 152,
+  "practiceReadyGoalCount": 159,
+  "completedGoalCount": 159,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -16992,18 +16992,30 @@
         "profile": "po5",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.033"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.033"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17017,7 +17029,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17072,18 +17084,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.08"
         ]
       },
       "priority": {
-        "score": 12,
+        "score": -8,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po5",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "hoog"
       },
@@ -17098,18 +17108,30 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.034"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.034"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17123,7 +17145,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17172,18 +17194,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.08"
         ]
       },
       "priority": {
-        "score": 20,
+        "score": 0,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "po7",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "hoog"
       },
@@ -17198,18 +17218,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.035"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.035"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17222,7 +17254,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17273,18 +17305,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.09"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -17299,18 +17329,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.036"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.036"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-a/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17323,7 +17365,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17367,18 +17409,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.09"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -17393,18 +17433,30 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.037"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.037"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17417,7 +17469,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17472,18 +17524,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.09"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo12",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -17498,18 +17548,30 @@
         "profile": "vo34kg",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.038"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.038"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17522,7 +17584,7 @@
         "needed": false
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17571,18 +17633,16 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.09"
         ]
       },
       "priority": {
-        "score": 32,
+        "score": 12,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34kg",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": false,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
@@ -17701,18 +17761,30 @@
         "profile": "vo34",
         "status": "provisional"
       },
-      "status": "ontbreekt",
-      "workingGenerator": false,
-      "practiceReady": false,
+      "status": "af",
+      "workingGenerator": true,
+      "practiceReady": true,
       "vakuitleg": {
-        "aanwezig": false,
-        "runtimeIds": []
+        "aanwezig": true,
+        "runtimeIds": [
+          "rk.b.040"
+        ]
       },
-      "fullGoalCovered": false,
-      "activeRuntimeIds": [],
+      "fullGoalCovered": true,
+      "activeRuntimeIds": [
+        "rk.b.040"
+      ],
       "sourcePrototype": null,
-      "evidence": [],
-      "missing": "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen.",
+      "evidence": [
+        {
+          "source": "bronnen/rekenlab/bouwronde5c-b/index.mjs",
+          "tests": [
+            "bronnen/rekenlab/integratie5c/integration.test.mjs"
+          ],
+          "boundary": "De gevraagde getallen, tussenstap, keuze of modelcomponenten worden gecontroleerd. De toets beoordeelt geen vrije uitwerking."
+        }
+      ],
+      "missing": null,
       "answerForm": {
         "catalog": [
           "number",
@@ -17725,7 +17797,7 @@
         "needed": true
       },
       "development": {
-        "status": "ontbreekt",
+        "status": "af",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -17764,18 +17836,16 @@
           "bestaande corrector",
           "passende toegankelijke representatie beoordelen"
         ],
-        "didactic": [
-          "Geen zelfstandige generator voor dit ontwerpdoel aangetroffen."
-        ],
+        "didactic": [],
         "candidateFamilies": [
           "gf.b.10"
         ]
       },
       "priority": {
-        "score": 24,
+        "score": 4,
         "prerequisiteDependents": 0,
         "poVmboRelevance": "vo34",
-        "reuse": "nieuwe maker nodig",
+        "reuse": "actieve maker",
         "newPresentation": true,
         "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen"
       },
