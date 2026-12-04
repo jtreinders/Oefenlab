@@ -1678,6 +1678,14 @@ window.ONDERDELEN = [
     tekst: "Hoe worden stemmen zetels? Reken met de kiesdeler, volle zetels en restzetels, en maak een coalitie met een meerderheid.",
     plaatje: "img/zetels-verdelen.jpg",
     bestand: "maatschappijleer/zetels-verdelen/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Verkiezingen en coalitie", soort: "Spel", schooltype: "vmbo", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Leid een partij: kies je programma, voer campagne en win zetels. Vorm daarna een coalitie met een meerderheid.",
+    plaatje: "img/verkiezingen.jpg",
+    bestand: "maatschappijleer/verkiezingen/"
   }
 
 

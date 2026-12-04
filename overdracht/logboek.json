@@ -3036,5 +3036,25 @@
       "maatschappijleer/zetels-verdelen/index.html",
       "maatschappijleer/zetels-verdelen/zetels.js"
     ]
+  },
+  {
+    "id": "maatschappijleer-verkiezingen",
+    "publicatiedatum": null,
+    "titel": "Speel een verkiezing",
+    "omschrijving": "Leid een verzonnen partij: kies je programma, voer vier weken campagne en kijk hoe de peilingen bewegen. Vorm daarna een coalitie met een meerderheid.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1032
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
   }
 ]
