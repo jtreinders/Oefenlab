@@ -414,3 +414,94 @@ export function dipoolUitleg(m) {
 /* valentie-elektronen van het centrale atoom: vrije paren = (valentie − som bindingsordes) / 2 */
 export const VALENTIE = {b: 3, c: 4, si: 4, n: 5, p: 5, o: 6, s: 6};
 export const vrijeParenUit = m => (VALENTIE[m.c] - m.lig.reduce((t, l) => t + l[2], 0)) / 2;
+
+/* =====================================================================
+   Lewisstructuren en formele lading (vwo)
+   Een deeltje heeft een skelet (atomen met 2D-plaats, bindingen). Een structuur = bindingsorde per binding
+   + aantal vrije elektronenparen per atoom. Formele lading = valentie-elektronen − 2·vrije paren − aantal bindingen.
+   Stabielst: zo min mogelijk formele ladingen; daarna de minlading op het meest elektronegatieve atoom.
+   ===================================================================== */
+export const VAL = {h: 1, b: 3, c: 4, si: 4, n: 5, p: 5, o: 6, s: 6, f: 7, cla: 7, br: 7};
+const a = (t, x, y) => [t, x, y];
+export const LEWIS = [
+  {id: 'l-h2o', naam: 'water', f: 'H₂O', lading: 0, atomen: [a('h', 0, 1), a('o', 1, 0.3), a('h', 2, 1)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-nh3', naam: 'ammoniak', f: 'NH₃', lading: 0, atomen: [a('n', 1, 0.6), a('h', 0, 1.2), a('h', 1, 1.7), a('h', 2, 1.2)], bindingen: [[0, 1], [0, 2], [0, 3]]},
+  {id: 'l-co2', naam: 'koolstofdioxide', f: 'CO₂', lading: 0, atomen: [a('o', 0, 0), a('c', 1, 0), a('o', 2, 0)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-hcn', naam: 'waterstofcyanide', f: 'HCN', lading: 0, atomen: [a('h', 0, 0), a('c', 1, 0), a('n', 2, 0)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-ch2o', naam: 'methanal', f: 'CH₂O', lading: 0, atomen: [a('c', 1, 1), a('o', 1, 0), a('h', 0, 1.6), a('h', 2, 1.6)], bindingen: [[0, 1], [0, 2], [0, 3]]},
+  {id: 'l-ch3oh', naam: 'methanol', f: 'CH₃OH', lading: 0, atomen: [a('c', 1, 1), a('h', 1, 0), a('h', 0, 1), a('h', 1, 2), a('o', 2, 1), a('h', 3, 1)], bindingen: [[0, 1], [0, 2], [0, 3], [0, 4], [4, 5]]},
+  {id: 'l-h2o2', naam: 'waterstofperoxide', f: 'H₂O₂', lading: 0, atomen: [a('h', 0, 0), a('o', 1, 0), a('o', 2, 0), a('h', 3, 0)], bindingen: [[0, 1], [1, 2], [2, 3]]},
+  {id: 'l-n2', naam: 'stikstof', f: 'N₂', lading: 0, atomen: [a('n', 0, 0), a('n', 1, 0)], bindingen: [[0, 1]]},
+  {id: 'l-br2', naam: 'broom', f: 'Br₂', lading: 0, atomen: [a('br', 0, 0), a('br', 1, 0)], bindingen: [[0, 1]]},
+  {id: 'l-c2h4', naam: 'etheen', f: 'C₂H₄', lading: 0, atomen: [a('c', 1, 0.8), a('c', 2, 0.8), a('h', 0.2, 0.1), a('h', 0.2, 1.5), a('h', 2.8, 0.1), a('h', 2.8, 1.5)], bindingen: [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5]]},
+  {id: 'l-c2h2', naam: 'ethyn', f: 'C₂H₂', lading: 0, atomen: [a('h', 0, 0), a('c', 1, 0), a('c', 2, 0), a('h', 3, 0)], bindingen: [[0, 1], [1, 2], [2, 3]]},
+  {id: 'l-oh', naam: 'hydroxide-ion', f: 'OH⁻', lading: -1, atomen: [a('o', 0, 0), a('h', 1, 0)], bindingen: [[0, 1]]},
+  {id: 'l-nh4', naam: 'ammoniumion', f: 'NH₄⁺', lading: 1, atomen: [a('n', 1, 1), a('h', 1, 0), a('h', 0, 1), a('h', 2, 1), a('h', 1, 2)], bindingen: [[0, 1], [0, 2], [0, 3], [0, 4]]},
+  {id: 'l-h3o', naam: 'oxoniumion', f: 'H₃O⁺', lading: 1, atomen: [a('o', 1, 0.6), a('h', 0, 1.2), a('h', 1, 1.7), a('h', 2, 1.2)], bindingen: [[0, 1], [0, 2], [0, 3]]},
+  {id: 'l-co', naam: 'koolstofmonoxide', f: 'CO', lading: 0, atomen: [a('c', 0, 0), a('o', 1, 0)], bindingen: [[0, 1]]},
+  {id: 'l-cn', naam: 'cyanide-ion', f: 'CN⁻', lading: -1, atomen: [a('c', 0, 0), a('n', 1, 0)], bindingen: [[0, 1]]},
+  {id: 'l-o3', naam: 'ozon', f: 'O₃', lading: 0, atomen: [a('o', 0, 1), a('o', 1, 0.3), a('o', 2, 1)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-scn', naam: 'thiocyanaation', f: 'SCN⁻', lading: -1, atomen: [a('s', 0, 0), a('c', 1, 0), a('n', 2, 0)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-no2', naam: 'nitrietion', f: 'NO₂⁻', lading: -1, atomen: [a('o', 0, 1), a('n', 1, 0.3), a('o', 2, 1)], bindingen: [[0, 1], [1, 2]]},
+  {id: 'l-co3', naam: 'carbonaation', f: 'CO₃²⁻', lading: -2, atomen: [a('c', 1, 1), a('o', 1, 0), a('o', 0.1, 1.6), a('o', 1.9, 1.6)], bindingen: [[0, 1], [0, 2], [0, 3]]},
+  {id: 'l-ch3coo', naam: 'ethanoaation', f: 'CH₃COO⁻', lading: -1, atomen: [a('c', 1, 1), a('h', 1, 0), a('h', 0, 1), a('h', 1, 2), a('c', 2, 1), a('o', 2.7, 0.3), a('o', 2.7, 1.7)], bindingen: [[0, 1], [0, 2], [0, 3], [0, 4], [4, 5], [4, 6]]},
+  {id: 'l-hno3', naam: 'salpeterzuur', f: 'HNO₃', lading: 0, atomen: [a('h', 0, 1), a('o', 1, 1), a('n', 2, 1), a('o', 2, 0), a('o', 3, 1.5)], bindingen: [[0, 1], [1, 2], [2, 3], [2, 4]]},
+  {id: 'l-ch2n2', naam: 'diazomethaan', f: 'CH₂N₂', lading: 0, atomen: [a('c', 1, 1), a('h', 0.2, 0.4), a('h', 0.2, 1.6), a('n', 2, 1), a('n', 3, 1)], bindingen: [[0, 1], [0, 2], [0, 3], [3, 4]]},
+];
+export const lewis = id => LEWIS.find(d => d.id === id);
+export const valentieTotaal = d => d.atomen.reduce((s, [t]) => s + VAL[t], 0) - d.lading;
+export function lewisCheck(d, ord, lp) {
+  const som = d.atomen.map(() => 0);
+  d.bindingen.forEach(([i, j], k) => { som[i] += ord[k]; som[j] += ord[k]; });
+  const rond = d.atomen.map((_, i) => 2 * som[i] + 2 * lp[i]);
+  const oktet = d.atomen.map(([t], i) => rond[i] === (t === 'h' ? 2 : 8));
+  const fc = d.atomen.map(([t], i) => VAL[t] - 2 * lp[i] - som[i]);
+  const nodig = valentieTotaal(d), geplaatst = 2 * ord.reduce((s, x) => s + x, 0) + 2 * lp.reduce((s, x) => s + x, 0);
+  return {som, rond, oktet, fc, nodig, geplaatst, somFc: fc.reduce((s, x) => s + x, 0), geldig: nodig === geplaatst && oktet.every(Boolean)};
+}
+/* stabiliteit: [aantal formele ladingen, −(EN van de atomen met een minlading)] — kleiner is stabieler */
+export const lewisScore = (d, fc) => [fc.reduce((s, x) => s + Math.abs(x), 0), -fc.reduce((s, x, i) => s + (x < 0 ? -x * EN[d.atomen[i][0]] : 0), 0)];
+const kleiner = (p, q) => p[0] !== q[0] ? p[0] < q[0] : p[1] < q[1] - 1e-9;
+/* alle structuren met een oktet (H: duet) en het juiste aantal elektronen; vrije paren volgen uit de bindingsordes */
+export function alleStructuren(d) {
+  const uit = [], n = d.bindingen.length, ord = new Array(n).fill(1);
+  const metH = d.bindingen.map(([i, j]) => d.atomen[i][0] === 'h' || d.atomen[j][0] === 'h');
+  const stap = k => {
+    if (k === n) {
+      const som = d.atomen.map(() => 0); d.bindingen.forEach(([i, j], q) => { som[i] += ord[q]; som[j] += ord[q]; });
+      const lp = d.atomen.map(([t], i) => (t === 'h' ? 2 : 8) / 2 - som[i]);
+      if (lp.some(x => x < 0)) return;
+      const c = lewisCheck(d, ord, lp);
+      if (c.geldig) uit.push({ord: [...ord], lp, fc: c.fc, score: lewisScore(d, c.fc)});
+      return;
+    }
+    for (let o = 1; o <= (metH[k] ? 1 : 3); o++) { ord[k] = o; stap(k + 1); }
+  };
+  stap(0);
+  return uit;
+}
+export function stabielste(d) {
+  const alle = alleStructuren(d); if (!alle.length) return [];
+  let best = alle[0].score; for (const s of alle) if (kleiner(s.score, best)) best = s.score;
+  return alle.filter(s => !kleiner(best, s.score) && !kleiner(s.score, best));
+}
+export const isStabielst = (d, fc) => { const b = stabielste(d)[0]; return !!b && !kleiner(b.score, lewisScore(d, fc)); };
+
+/* ---------- vraaggeneratoren lewis (vwo) ---------- */
+export function genValentie(rng = Math.random) { const d = kies(LEWIS, rng); return {soort: 'valentie', d, antwoord: valentieTotaal(d), label: 'valentie-elektronen'}; }
+export function genFormeel(rng = Math.random) {
+  for (let p = 0; p < 40; p++) {
+    const d = kies(LEWIS, rng), s = kies(stabielste(d), rng), zwaar = d.atomen.map((x, i) => i).filter(i => d.atomen[i][0] !== 'h');
+    const metLading = zwaar.filter(i => s.fc[i] !== 0), i = metLading.length && rng() < .7 ? kies(metLading, rng) : kies(zwaar, rng);
+    return {soort: 'formeel', d, s, i, antwoord: s.fc[i], label: 'formele lading'};
+  }
+}
+const MET_LADING = ['l-oh', 'l-nh4', 'l-h3o', 'l-co', 'l-cn', 'l-o3', 'l-scn', 'l-no2', 'l-co3', 'l-ch3coo', 'l-hno3', 'l-ch2n2'];
+export function genTekenen(rng = Math.random) { const d = lewis(kies(rng() < .5 ? MET_LADING : LEWIS.map(x => x.id), rng)); return {soort: 'tekenen', d, label: 'lewisstructuur'}; }
+/* twee geldige structuren: de stabielste en een minder stabiele */
+export function genGrens(rng = Math.random) {
+  const kandidaten = LEWIS.filter(d => { const a = alleStructuren(d), b = stabielste(d); return a.length > b.length; });
+  const d = kies(kandidaten, rng), b = stabielste(d), rest = alleStructuren(d).filter(s => kleiner(b[0].score, s.score));
+  const goed = kies(b, rng), fout = kies(rest, rng), eerst = rng() < .5;
+  return {soort: 'grens', d, A: eerst ? goed : fout, B: eerst ? fout : goed, goed: eerst ? 0 : 1, label: 'stabielste structuur'};
+}

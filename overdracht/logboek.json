@@ -2956,6 +2956,27 @@
     ]
   },
   {
+    "id": "bindingen-lewis",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: lewisstructuren tekenen",
+    "omschrijving": "Teken zelf lewisstructuren: klik op een binding of een atoom en zie meteen of elk atoom een oktet heeft. Bepaal formele ladingen, kies de stabielste structuur en bekijk mesomerie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/lewis.js",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
     "id": "deeltjeslab-isotopen",
     "publicatiedatum": null,
     "titel": "Atomen en ionen: isotopen en gemiddelde atoommassa",

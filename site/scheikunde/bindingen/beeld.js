@@ -249,3 +249,4 @@ export function inhoud() {
     paren: molModus && R.vrijeParen.length > 0 && parenAan, ladingen: molModus && ladAan && R.ladingen.some(x => x), pijl: molModus && ladAan && !!R.dipool};
 }
 export const actief = () => werkt;
+export { minder };
