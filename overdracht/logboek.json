@@ -3016,5 +3016,25 @@
       "onderdelen.js",
       "img/voortplantingslab.jpg"
     ]
+  },
+  {
+    "id": "maatschappijleer-zetels-verdelen",
+    "publicatiedatum": null,
+    "titel": "Nieuw vak Maatschappijleer: zetels verdelen",
+    "omschrijving": "Reken uit hoe stemmen zetels worden in de Tweede Kamer: kiesdeler, volle zetels, restzetels en voorkeurstemmen. Verdeel zelf de restzetels en maak een coalitie met een meerderheid.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/zetels-verdelen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1027
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/zetels-verdelen/index.html",
+      "maatschappijleer/zetels-verdelen/zetels.js"
+    ]
   }
 ]
