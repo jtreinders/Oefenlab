@@ -127,6 +127,12 @@ function getal(s){
 const svg=$('#beeld');
 let SCENE=null;
 function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
 
@@ -634,7 +640,12 @@ const WALKS=[
     {t:'Diagonaalvlak',p:'Het vlak <b>ACGE</b> gaat door twee tegenover elkaar liggende ribben. Het is een <b>rechthoek</b> met zijden AC en AE. AC bereken je met Pythagoras in het grondvlak.',sc:()=>startBeeld()},
     {t:'Coördinaten in de ruimte',p:'Zet A in de oorsprong. Dan heeft G de coördinaten (lengte, breedte, hoogte). Eerst x (opzij), dan y (naar achteren), dan z (omhoog).',sc:()=>{const m=balkModel(5,3,4);const ax=assen(5,3,4);m.lijnen.push(...ax.lijnen);m.letters=m.letters.slice(1).concat(ax.letters);return ruimte(m,'Balk in assenstelsel');}}]},
   {n:'Hoogtelijnen',s:[
-    {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]}];
+    {t:'Kaart lezen',p:'Een <b>hoogtelijn</b> verbindt punten die even hoog liggen. Bij elke lijn staat de hoogte. Liggen de lijnen <b>dicht bij elkaar</b>, dan is de helling <b>steil</b>.',sc:()=>hoogteBeeld(5,10,0,20,[0,0],false)}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Vooraanzicht of bovenaanzicht",p:"Het <b>vooraanzicht</b> zie je als je recht van voren kijkt. Het bovenaanzicht zie je van boven. Een blokje achteraan zie je in het vooraanzicht niet apart.",sc:()=>foutBeeld("vooraanzicht = wat je\nvan boven ziet","vooraanzicht = wat je\nrecht van voren ziet")},
+    {t:"Uitslag met overlap",p:"Bij een uitslag van een kubus mogen twee vlakken na het vouwen <b>niet op elkaar</b> komen. Een rij van 4 met boven en onder elk één vlak werkt wel.",sc:()=>foutBeeld("5 vlakken op een rij","4 op een rij\n+ 1 erboven en 1 eronder")},
+    {t:"Volgorde van coördinaten",p:"Een punt in de ruimte schrijf je als <b>(x, y, z)</b>. De z-coördinaat is de hoogte en staat altijd als laatste.",sc:()=>foutBeeld("P = (hoogte, x, y)","P = (x, y, z)\nz = hoogte")}]},
+];
 
 const LAB={id:'ruimtelab',titel:'Ruimtefiguren',LEVELS,startBeeld,startCap:'Ruimtefiguren',WALKS,renderVrij,
   leerpadNoot:'Oppervlakte en inhoud oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. De lichaamsdiagonaal en "over drie ribben" bij <a href="pythagoraslab.html">Stelling van Pythagoras</a>, hoeken in de ruimte bij <a href="goniometrielab.html">Sinus, cosinus, tangens</a>.',

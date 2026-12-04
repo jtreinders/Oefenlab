@@ -141,6 +141,10 @@ const WALKS=[
     {t:'Verdubbelingstijd',p:'De <b>verdubbelingstijd</b> is de tijd waarin een hoeveelheid twee keer zo groot wordt. Bij g = 1,2 per jaar: 1,2³ ≈ 1,73 en 1,2⁴ ≈ 2,07. De verdubbelingstijd is ongeveer <b>4 jaar</b>. De beginwaarde maakt niet uit.',sc:()=>grafiek({v:{x0:0,x1:10,y0:0,y1:700,xnaam:'t',ynaam:'N'},f:[{f:t=>100*1.2**t}],hlijn:[{y:200,t:'2 × 100'},{y:400,t:'4 × 100'}]})},
     {t:'Halveringstijd',p:'Bij afname gebruik je de <b>halveringstijd</b>. Een stof halveert elke 5 uur. Na 15 uur zijn dat 3 halveringen: 800 → 400 → 200 → <b>100 mg</b>.',sc:()=>grafiek({v:{x0:0,x1:20,y0:0,y1:900,xnaam:'t',ynaam:'mg'},f:[{f:t=>800*0.5**(t/5)}],punten:[0,5,10,15].map(t=>({x:t,y:800*0.5**(t/5),t:nl(800*0.5**(t/5))}))})},
     {t:'Groeifactor erbij',p:'Halveert iets elke 5 uur, dan is de groeifactor per 5 uur 0,5. Per uur is dat 0,5<sup>1/5</sup> ≈ 0,87.',sc:()=>grafiek({v:{x0:0,x1:20,y0:0,y1:900,xnaam:'t',ynaam:'mg'},f:[{f:t=>800*0.5**(t/5)}]})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Groeifactor",p:"5% erbij: groeifactor <b>1,05</b>. 5% eraf: groeifactor <b>0,95</b>. Niet 5 en niet 0,05.",sc:()=>foutBeeld("5% groei: g = 0,05","5% groei: g = 1,05\n5% afname: g = 0,95")},
+    {t:"Procenten niet optellen",p:"3 jaar lang 10% erbij is niet 30%. 1,1³ = 1,331, dus <b>33,1%</b> erbij.",sc:()=>foutBeeld("3 × 10% = 30%","1,1³ = 1,331 → 33,1%")},
+    {t:"Per maand",p:"Groeifactor 1,12 per jaar. Per maand is dat 1,12<sup>1/12</sup> ≈ <b>1,0095</b>, niet 1,12 : 12.",sc:()=>foutBeeld("g per maand = 1,12 : 12","g per maand = 1,12^(1/12) ≈ 1,0095")}]},
 ];
 const LAB={id:'groeilab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Groei',LEVELS,startBeeld,startCap:'Groei',WALKS,renderVrij,
   leerpadNoot:'Procentuele veranderingen oefen je ook bij <a href="procentenlab/index.html">Procenten</a>.',

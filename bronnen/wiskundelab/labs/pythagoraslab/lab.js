@@ -173,6 +173,10 @@ const WALKS=[
   {n:'In de ruimte',s:[
     {t:'Diagonaal van het grondvlak',p:'Balk ABCD.EFGH met AB = 4, BC = 3 en BF = 12. In het grondvlak: AC² = 4² + 3² = 25.',sc:()=>balk(4,3,12,1,['AB = 4','BC = 3','BF = 12'])},
     {t:'Lichaamsdiagonaal',p:'Driehoek ACG is rechthoekig bij C. AG² = AC² + CG² = 25 + 144 = 169, dus AG = √169 = <b>13</b>.',sc:()=>balk(4,3,12,2,['AB = 4','BC = 3','BF = 12'])}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Rechthoekszijde",p:"Is de schuine zijde gegeven, dan <b>trek je af</b>: AB² = 13² − 5² = 144, dus AB = 12.",sc:()=>foutBeeld("AB² = 13² + 5² = 194","AB² = 13² − 5² = 144\nAB = 12")},
+    {t:"Wortel vergeten",p:"AC² = 25 is nog niet het antwoord. Neem de wortel: AC = <b>5</b>.",sc:()=>foutBeeld("AC² = 25\nAC = 25","AC² = 25\nAC = √25 = 5")},
+    {t:"Niet zomaar optellen",p:"De schuine zijde is korter dan de twee andere samen: bij 3 en 4 is die <b>5</b>, niet 7.",sc:()=>foutBeeld("schuin = 3 + 4 = 7","schuin = √(3² + 4²) = 5")}]},
 ];
 const LAB={id:'pythagoraslab',titel:'Stelling van Pythagoras',LEVELS,startBeeld,startCap:'De stelling van Pythagoras',WALKS,renderVrij,
   leerpadNoot:'Oppervlakte van figuren oefen je bij <a href="oppervlaktelab.html">Oppervlakte</a>. Exact rekenen met wortels (vwo) oefen je bij <a href="herleidlab.html?niveau=vwo">Herleiden</a>.',

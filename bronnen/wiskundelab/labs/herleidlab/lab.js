@@ -322,6 +322,11 @@ const WALKS=[
     {t:'Wat is exact?',p:'Exact betekent: <b>niet afronden</b>. Je laat de wortel staan en herleidt hem. √12 ≈ 3,46 is afgerond, maar <b>√12 = 2√3</b> is exact.',sc:()=>blad('√12',['= √(4 · 3)','= 2√3'])},
     {t:'Pythagoras met wortels',p:'∠B = 90°, AB = √15 en BC = 3. AC² = (√15)² + 3² = 15 + 9 = 24. Dus AC = √24 = <b>2√6</b>. Let op: (√15)² = 15.',sc:()=>driehoekExact('ABC',{ab:'√15',bc:'3',ac:'2√6'})},
     {t:'Exacte oppervlakte',p:'AB = 2√3 en BC = √15. Oppervlakte = ½ · 2√3 · √15 = √45 = <b>3√5</b>. Wortels vermenigvuldig je onder één wortelteken: √3 · √15 = √45.',sc:()=>driehoekExact('ABC',{ab:'2√3',bc:'√15',ac:''})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Kwadraat van een som",p:"(x + 3)² = (x + 3)(x + 3) = x² + 6x + 9. De <b>dubbele term</b> 6x vergeet je snel.",sc:()=>foutBeeld("(x + 3)² = x² + 9","(x + 3)² = x² + 6x + 9")},
+    {t:"Min voor haakjes",p:"−(2x − 5): de min geldt voor <b>alle</b> termen tussen de haakjes. −(2x − 5) = −2x + 5.",sc:()=>foutBeeld("−(2x − 5) = −2x − 5","−(2x − 5) = −2x + 5")},
+    {t:"Wortel van een som",p:"√(9 + 16) = √25 = 5. Je mag de wortel <b>niet</b> over een plus verdelen.",sc:()=>foutBeeld("√(9 + 16) = 3 + 4 = 7","√(9 + 16) = √25 = 5")},
+    {t:"Wegstrepen",p:"In (x + 6) : 3 mag je alleen wegstrepen als <b>alle</b> termen deelbaar zijn: (x + 6) : 3 = ⅓x + 2.",sc:()=>foutBeeld("(x + 6) : 3 = x + 2","(x + 6) : 3 = ⅓x + 2")}]},
 ];
 const LAB={id:'herleidlab',NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',titel:'Herleiden',LEVELS,startBeeld,startCap:'Herleiden',WALKS,renderVrij,
   leerpadNoot:'Typ formules zoals x^2 + 5x + 6 of x² + 5x + 6. Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',

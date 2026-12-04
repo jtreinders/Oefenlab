@@ -361,6 +361,10 @@ const WALKS=[
     {t:'Een punt invullen',p:'De grafiek gaat door A(2, 13). Vul x = 2 en y = 13 in: 4 + 2p + 3 = 13. Dus 2p = 6 en <b>p = 3</b>.',sc:()=>grafiek({v:{x0:-6,x1:6,y0:-4,y1:20},f:[{f:x=>x*x+3*x+3}],punten:[{x:2,y:13,t:'A(2, 13)'}]})},
     {t:'De top',p:'Bij f(x) = x² + px + 3 ligt de top bij x = −p / 2. Moet de top op de lijn x = 4 liggen, dan −p / 2 = 4, dus <b>p = −8</b>.',sc:()=>grafiek({v:{x0:-2,x1:10,y0:-16,y1:10},f:[{f:x=>x*x-8*x+3}],punten:[{x:4,y:-13,t:'top'}]})},
     {t:'Aantal oplossingen',p:'x² + 6x + p = 0. De discriminant is D = b² − 4ac = 36 − 4p. <b>D &gt; 0</b>: twee oplossingen, dus p &lt; 9. <b>D = 0</b>: één oplossing, p = 9. <b>D &lt; 0</b>: geen oplossingen, p &gt; 9.',sc:()=>grafiek({v:{x0:-8,x1:3,y0:-6,y1:10},f:[{f:x=>x*x+6*x+5},{f:x=>x*x+6*x+9,cls:'g-f2'},{f:x=>x*x+6*x+13,cls:'g-f3'}],alt:'Parabolen met twee, één en geen snijpunten met de x-as'})}]},
+  {n:'Veelgemaakte fouten',s:[
+    {t:"Min en kwadraat",p:"y = −x² bij x = −3. Eerst kwadrateren, dan de min: −(−3)² = <b>−9</b>.",sc:()=>foutBeeld("−x² bij x = −3\n= 9","−x² bij x = −3\n= −(9) = −9")},
+    {t:"Teken bij de top",p:"y = 2x² − 8x. De top ligt bij x = −b : 2a = −(−8) : 4 = <b>2</b>. Let op de min voor b.",sc:()=>foutBeeld("x = −8 : 4 = −2","x = −(−8) : 4 = 2")},
+    {t:"Twee oplossingen",p:"x² = 9 heeft <b>twee</b> oplossingen: x = 3 of x = −3. De parabool snijdt de lijn twee keer.",sc:()=>foutBeeld("x² = 9\nx = 3","x² = 9\nx = 3 ∨ x = −3")}]},
 ];
 const LAB={id:'parabolenlab',titel:'Parabolen',LEVELS,NIVEAUS:[['vmbo','vmbo-TL'],['havo','havo'],['vwo','vwo']],standaardNiveau:'havo',startBeeld,startCap:'Parabolen',WALKS,renderVrij,
   leerpadNoot:'Kwadratische vergelijkingen oplossen oefen je in <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
