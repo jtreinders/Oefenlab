@@ -64,14 +64,14 @@ function breuk(it){
  const b = Math.max(String(teller).length, String(noemer).length) * grootte * .62 + 10;
  const tk = nadruk === 'teller' ? ' sb-nadruk' : '', nk = nadruk === 'noemer' ? ' sb-nadruk' : '';
  return `<g opacity="${r(zicht)}">` +
-  `<text class="sb-tekst sb-vet${tk}" x="${r(x)}" y="${r(y - 8)}" font-size="${grootte}" text-anchor="middle">${esc(teller)}</text>` +
+  `<text class="sb-tekst sb-vet${tk}" x="${r(x)}" y="${r(y - 8)}" style="font-size:${grootte}px" text-anchor="middle">${esc(teller)}</text>` +
   `<line class="sb-breukstreep" x1="${r(x - b / 2)}" y1="${r(y)}" x2="${r(x + b / 2)}" y2="${r(y)}"/>` +
-  `<text class="sb-tekst sb-vet${nk}" x="${r(x)}" y="${r(y + grootte * .95)}" font-size="${grootte}" text-anchor="middle">${esc(noemer)}</text></g>`;
+  `<text class="sb-tekst sb-vet${nk}" x="${r(x)}" y="${r(y + grootte * .95)}" style="font-size:${grootte}px" text-anchor="middle">${esc(noemer)}</text></g>`;
 }
 
 function tekst(it){
- const {x=300,y=40,t='',grootte=20,anker='middle',zicht=1,vet=false,nadruk=false} = it;
- return `<text class="sb-tekst${vet ? ' sb-vet' : ''}${nadruk ? ' sb-nadruk' : ''}" x="${r(x)}" y="${r(y)}" font-size="${grootte}" text-anchor="${anker}" opacity="${r(zicht)}">${esc(t)}</text>`;
+ const {x=300,y=40,t='',grootte=22,anker='middle',zicht=1,vet=false,nadruk=false} = it;
+ return `<text class="sb-tekst${vet ? ' sb-vet' : ''}${nadruk ? ' sb-nadruk' : ''}" x="${r(x)}" y="${r(y)}" style="font-size:${grootte}px" text-anchor="${anker}" opacity="${r(zicht)}">${esc(t)}</text>`;
 }
 
 function pijl(it){
@@ -81,8 +81,8 @@ function pijl(it){
  const kop = (a) => `${r(x2 - 11 * Math.cos(hoek + a))} ${r(y2 - 11 * Math.sin(hoek + a))}`;
  let s = `<g opacity="${r(zicht)}"><path class="sb-pijl" d="M${r(x1)} ${r(y1)} Q${r(mx)} ${r(my)} ${r(x2)} ${r(y2)}"/>`;
  s += `<path class="sb-pijlkop" d="M${r(x2)} ${r(y2)} L${kop(.45)} L${kop(-.45)} z"/>`;
- if(t && boog) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx + boog * .35 + 8)}" y="${r(my + 6)}" font-size="18">${esc(t)}</text>`;
- else if(t) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx)}" y="${r(my - 12)}" font-size="18" text-anchor="middle">${esc(t)}</text>`;
+ if(t && boog) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx + boog * .35 + 8)}" y="${r(my + 6)}" style="font-size:20px">${esc(t)}</text>`;
+ else if(t) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx)}" y="${r(my - 12)}" style="font-size:20px" text-anchor="middle">${esc(t)}</text>`;
  return s + '</g>';
 }
 
@@ -91,7 +91,40 @@ function lijnstuk(it){
  return `<line class="sb-hulplijn${stippel ? ' sb-stippel' : ''}" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" opacity="${r(zicht)}"/>`;
 }
 
-export const bouwers = {strook, getallenlijn, breuk, tekst, pijl, lijnstuk};
+function sector(cx, cy, straal, van, tot){
+ // hoeken in graden, 0 = boven, met de klok mee
+ const p = g => [cx + straal * Math.sin(g * Math.PI / 180), cy - straal * Math.cos(g * Math.PI / 180)];
+ const [x1, y1] = p(van), [x2, y2] = p(tot);
+ const groot = tot - van > 180 ? 1 : 0;
+ return `M${r(cx)} ${r(cy)} L${r(x1)} ${r(y1)} A${r(straal)} ${r(straal)} 0 ${groot} 1 ${r(x2)} ${r(y2)} Z`;
+}
+
+function taart(it){
+ const {cx=300,cy=120,straal=80,delen=1,gekleurd=0,markeer=0,nummers=false,label='',zicht=1} = it;
+ const n = Math.max(1, Math.round(delen));
+ const deel = Math.max(1e-9, delen);
+ const f = Math.max(0, Math.min(gekleurd / deel, 1));
+ let s = `<g class="sb-taart" opacity="${r(zicht)}">`;
+ s += `<circle class="sb-leeg" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal)}"/>`;
+ if(f >= .999) s += `<circle class="sb-vul" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal)}"/>`;
+ else if(f > 0) s += `<path class="sb-vul" d="${sector(cx, cy, straal, 0, f * 360)}"/>`;
+ if(n > 1) for(let i = 0; i < n; i++){
+  const g = i * 360 / n * Math.PI / 180;
+  s += `<line class="sb-deel" x1="${r(cx)}" y1="${r(cy)}" x2="${r(cx + straal * Math.sin(g))}" y2="${r(cy - straal * Math.cos(g))}"/>`;
+ }
+ s += `<circle class="sb-rand" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal)}"/>`;
+ const m = Math.max(0, Math.min(markeer / deel, 1));
+ if(m > 0 && m < .999) s += `<path class="sb-markeer" d="${sector(cx, cy, straal + 5, 0, m * 360)}"/>`;
+ else if(m >= .999) s += `<circle class="sb-markeer" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal + 5)}"/>`;
+ if(nummers && n <= 12) for(let i = 0; i < n; i++){
+  const g = (i + .5) * 360 / n * Math.PI / 180;
+  s += `<text class="sb-klein sb-vet" x="${r(cx + straal * .66 * Math.sin(g))}" y="${r(cy - straal * .66 * Math.cos(g) + 5)}" text-anchor="middle">${i + 1}</text>`;
+ }
+ if(label) s += `<text class="sb-tekst" x="${r(cx)}" y="${r(cy + straal + 24)}" text-anchor="middle">${esc(label)}</text>`;
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');

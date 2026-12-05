@@ -11,9 +11,19 @@ function rustigeBeweging(){
  try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 }
 
+const MODELNAMEN = {strook:'Strook', taart:'Taart'};
+const MODEL_SLEUTEL = 'rekenlab_beeldmodel';
+function leesModel(){ try { return localStorage.getItem(MODEL_SLEUTEL); } catch { return null; } }
+function bewaarModel(m){ try { localStorage.setItem(MODEL_SLEUTEL, m); } catch {} }
+
+// beelden: een lijst scènes, of per model een lijst, bijvoorbeeld {strook:[...], taart:[...]}.
 export function maakStappenspeler({titel = '', inleiding = '', stappen = [], beelden = []}){
  const teksten = [inleiding || 'Bekijk het voorbeeld. Klik op Volgende of Speel af.', ...stappen];
- const totaal = Math.min(teksten.length, beelden.length);
+ const varianten = Array.isArray(beelden) ? {standaard: beelden} : beelden;
+ const modellen = Object.keys(varianten);
+ let model = modellen.includes(leesModel()) ? leesModel() : modellen[0];
+ beelden = varianten[model];
+ const totaal = Math.min(teksten.length, ...modellen.map(m => varianten[m].length));
  const fig = document.createElement('figure');
  fig.className = 'stappenspeler';
  const svgNS = 'http://www.w3.org/2000/svg';
@@ -39,6 +49,28 @@ export function maakStappenspeler({titel = '', inleiding = '', stappen = [], bee
  const volgende = maakKnop('Volgende');
  const opnieuw = maakKnop('Opnieuw');
  cap.append(teller, tekst, knoppen);
+ if(modellen.length > 1){
+  const keuze = document.createElement('div');
+  keuze.className = 'sp-model';
+  keuze.setAttribute('role', 'group');
+  keuze.setAttribute('aria-label', 'Kies de tekening');
+  const label = document.createElement('span');
+  label.textContent = 'Tekening:';
+  keuze.append(label);
+  for(const m of modellen){
+   const k = document.createElement('button');
+   k.type = 'button'; k.className = 'ol-btn-ghost'; k.dataset.model = m;
+   k.textContent = MODELNAMEN[m] || m;
+   k.setAttribute('aria-pressed', String(m === model));
+   k.addEventListener('click', () => {
+    model = m; beelden = varianten[m]; bewaarModel(m); cancelAnimationFrame(animatie);
+    for(const b of keuze.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.model === m));
+    teken(beelden[stap]);
+   });
+   keuze.append(k);
+  }
+  fig.append(keuze);
+ }
  fig.append(svg, cap);
 
  let stap = 0, animatie = 0, klok = 0, speelt = false;

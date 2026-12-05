@@ -25,5 +25,7 @@ export const stappenbeelden = new Map([beeldenBreuken].flatMap(groep => Object.e
 export function heeftStappenbeelden(id){
  const uitleg = uitlegPerVaardigheid.get(id);
  const beelden = stappenbeelden.get(id);
- return Boolean(uitleg?.stappen?.length && beelden && beelden.length === uitleg.stappen.length + 1);
+ if(!uitleg?.stappen?.length || !beelden) return false;
+ const lijsten = Array.isArray(beelden) ? [beelden] : Object.values(beelden);
+ return lijsten.length > 0 && lijsten.every(lijst => Array.isArray(lijst) && lijst.length === uitleg.stappen.length + 1);
 }

@@ -15,8 +15,8 @@
 .sb-as-punt{fill:var(--ol-ink)}
 .sb-sprong{fill:none;stroke:var(--vak);stroke-width:2.5}
 .sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}
-.sb-tekst{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px}
-.sb-klein{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:15px}
+.sb-tekst{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:22px}
+.sb-klein{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px}
 .sb-vet{font-weight:700}
 .sb-nadruk{fill:#8a5a00}
 .sb-breukstreep{stroke:var(--ol-ink);stroke-width:2.5}
@@ -25,3 +25,6 @@
 .sb-hulplijn{stroke:var(--ol-soft);stroke-width:2}
 .sb-stippel{stroke-dasharray:5 5}
 .stap-tekstlijst{margin-top:6px}
+.stappenspeler .sp-model{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.stappenspeler .sp-model button{min-height:44px}
+.stappenspeler .sp-model button[aria-pressed="true"]{background:var(--vak);border-color:var(--vak);color:#fff}
