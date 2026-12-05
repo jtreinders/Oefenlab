@@ -3416,5 +3416,25 @@
       "wiskunde/rekenhuis/assets/groningen-stadion.webp",
       "wiskunde/rekenhuis/assets/groningen-parket.webp"
     ]
+  },
+  {
+    "id": "rekenen-door-elkaar",
+    "publicatiedatum": null,
+    "titel": "Onder elkaar: door elkaar oefenen",
+    "omschrijving": "Bij Onder elkaar oefenen in de labs Optellen en aftrekken en Delen kies je nu Door elkaar. Je krijgt dan sommen van verschillende soorten. Het lab houdt bij wat vaak fout gaat, zoals het onthouden of het lenen. Daarvan krijg je extra sommen.",
+    "vak": "rekenen",
+    "lab": "rekenen/delen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1068
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/cijferen.js",
+      "rekenen/delen.html"
+    ]
   }
 ]

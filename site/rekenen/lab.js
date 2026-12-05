@@ -51,7 +51,7 @@ export async function startRekenLab(labId){
   const titel = root.querySelector('h1');
   if(titel) titel.after(blok); else root.prepend(blok);
   // Onder elkaar rekenen met feedback per stap (los van de motor, #927).
-  const cijferen = {'optellen-aftrekken':['optellen','aftrekken'], tafels:['vermenigvuldigen'], delen:['staartdeling']}[labId];
+  const cijferen = {'optellen-aftrekken':['optellen', 'aftrekken', 'door elkaar'], tafels:['vermenigvuldigen'], delen:['staartdeling', 'optellen', 'aftrekken', 'vermenigvuldigen', 'door elkaar']}[labId];
   if(cijferen) import('./cijferen.js').then(m => m.startCijferen(root, cijferen)).catch(() => {});
   const zelfKiezen = {meten:'grootheid', grafieken:'assen'}[labId];
   if(zelfKiezen) import('./keuzes.js').then(m => m.startKeuzes(root, zelfKiezen)).catch(() => {});
