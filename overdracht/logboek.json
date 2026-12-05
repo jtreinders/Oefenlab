@@ -3519,5 +3519,25 @@
       "maatschappijleer/verkiezingen/index.html",
       "maatschappijleer/verkiezingen/regeren.js"
     ]
+  },
+  {
+    "id": "verkiezingen-modi",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: speel tegen elkaar",
+    "omschrijving": "Speel het verkiezingsspel nu ook met z'n tweeën tegen elkaar of met de hele klas in groepen op het digibord. Op havo/vwo zijn er extra thema's over klimaat, natuur en Europa, en reken je zelf de zetels uit.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1077
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
   }
 ]
