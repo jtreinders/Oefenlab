@@ -11,6 +11,7 @@
   ];
   const page = document.body.dataset.spel;
   if (!page) return;
+  const compact = page === 'huis' && document.body.hasAttribute('data-huis-start');
   const trial = page === 'huis' && /(?:tuinproef|boomproef|ontwerpproef)=1/.test(location.search);
   let adapter = {}, leaving = false, pending = false;
   const main = document.querySelector('main');
@@ -27,7 +28,9 @@
     nav.append(a);
   }
   const skip = document.createElement('a'); skip.className = 'spel-skip'; skip.href = '#' + main.id; skip.textContent = 'Ga naar spelinhoud';
-  main.before(skip, header, nav);
+  if (compact) main.before(skip);
+  else main.before(skip, header, nav);
+  const waitMessage = compact ? document.getElementById('huis-wachten') : waiting;
   function refresh() {
     const active = page === 'huis' && location.hash === '#winkel' ? 'winkel' : page;
     title.textContent = 'Rekenhuis · ' + routes.find(r => r[0] === active)[1] + (trial ? ' · Proefomgeving' : '');
@@ -46,7 +49,7 @@
   const heading = document.createElement('h2'); heading.textContent = 'Hoe werkt het?'; heading.tabIndex = -1;
   const content = document.createElement('div');
   const close = document.createElement('button'); close.type = 'button'; close.className = 'ol-btn-ghost'; close.textContent = 'Terug naar het spel';
-  explanation.append(heading, content, close); header.after(explanation);
+  explanation.append(heading, content, close); if (!compact) header.after(explanation);
   let returnFocus;
   help.onclick = () => {
     if (!explanation.hidden) { close.click(); return; }
@@ -84,7 +87,7 @@
   async function request(url, label) {
     if (pending) return;
     pending = true;
-    if(adapter.busy?.())waiting.textContent = 'Even wachten tot je actie klaar is…';
+    if(adapter.busy?.())waitMessage.textContent = 'Even wachten tot je actie klaar is…';
     const failure = adapter.failure?.() ?? 0;
     try {
       while (adapter.busy?.()) await new Promise(r => setTimeout(r, 30));
@@ -92,7 +95,7 @@
       const risk = adapter.risk?.(url);
       if (risk && !await confirm(risk.message, risk.unsafe, label)) return;
       leaving = true; location.assign(url);
-    } finally { pending = false; waiting.textContent = ''; }
+    } finally { pending = false; waitMessage.textContent = ''; }
   }
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href]');
@@ -109,9 +112,9 @@
     if (!leaving && (adapter.busy?.() || adapter.risk?.())) { event.preventDefault(); event.returnValue = ''; }
   });
   const measure = () => {
-    document.documentElement.style.setProperty('--spel-nav-hoogte', nav.getBoundingClientRect().height + 'px');
-    document.documentElement.style.setProperty('--spel-header-hoogte', header.getBoundingClientRect().height + 'px');
+    document.documentElement.style.setProperty('--spel-nav-hoogte', (compact ? 0 : nav.getBoundingClientRect().height) + 'px');
+    document.documentElement.style.setProperty('--spel-header-hoogte', (compact ? document.getElementById('huis-bovenbalk') : header).getBoundingClientRect().height + 'px');
   };
-  const observer = new ResizeObserver(measure); observer.observe(nav); observer.observe(header); measure();
+  const observer = new ResizeObserver(measure); if (compact) observer.observe(document.getElementById('huis-bovenbalk')); else { observer.observe(nav); observer.observe(header); } measure();
   window.RekenBouwNavigatie = { configure(value) { adapter = value; }, refresh };
 })();
