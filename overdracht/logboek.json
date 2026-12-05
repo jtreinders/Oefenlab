@@ -3499,5 +3499,25 @@
       "maatschappijleer/rijksbegroting/index.html",
       "maatschappijleer/rijksbegroting/begroting.js"
     ]
+  },
+  {
+    "id": "verkiezingen-regeren",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: nu ook regeren",
+    "omschrijving": "Na de formatie regeer je zelf: maak de begroting, krijg je wetten door de Tweede en de Eerste Kamer, overleef de Provinciale Statenverkiezing en houd je coalitie bij elkaar.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1076
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/regeren.js"
+    ]
   }
 ]
