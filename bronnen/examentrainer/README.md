@@ -34,6 +34,8 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
 - Tekenen en invullen (`digitaal-teken.js`, fase 2): op de afbeelding van de uitwerkbijlage (tekst na `*Uitwerkbijlage:*`,
   anders afbeeldingen die op `u.webp` eindigen) met selecteren/verplaatsen, punt, lijn, pijl, vrije lijn, tekst, symbolen en gum;
   met het toetsenbord via een kruis en Enter. Zonder uitwerkbijlage: leeg raster (5 mm).
+- Kromme lijn zoals bij het digitale examen: eerst recht van punt naar punt (vorm `q`, kwadratische bezier), daarna
+  het blauwe rondje in het midden opzij trekken; de kromme gaat door dat punt. Toetsenbord: pijltjes buigen. Oude vrije lijnen (`k`) worden nog getoond.
 - Schakelingen (de vraag noemt "schakel"): palet met 31 symbolen en draadstukken zoals bij het digitale examen (`SYMBOLEN`
   in `digitaal-teken.js`, nagetekend naar het palet van het digitale examen; zwart, lijndikte 2,6). Een geplaatst symbool krijgt ↶ ↷ ✕ (of R / Delete). Lijnen klikken binnen 2 mm vast aan aansluitingen.
   "Hokjes": symbolen vallen in een hokje; bij een leeg schakelschema staan hokjes van 1,25 cm aan (symbolen vullen het hokje).

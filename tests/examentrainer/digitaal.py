@@ -210,6 +210,20 @@ async def hoofd(b, basis):
     check(len(v16) == 1 and v16[0]['tekst'] == 'chemische energie', 'tekst in de uitwerkbijlage gezet')
     check(await pg.evaluate('document.querySelector("#dg-numlijst [data-i=\'15\']").classList.contains("is-antw")'), 'invulvraag staat op beantwoord')
     await foto(pg, '1280-invullen')
+    # kromme zoals bij het digitale examen: eerst recht van punt naar punt, dan het midden opzij trekken
+    await naar_vraag(pg, '21'); await pg.wait_for_selector('.dg-doek img')
+    await pg.click('.dg-tk[data-tool="kromme"]')
+    d = await pg.eval_on_selector('.dg-doek', 'd=>{const r=d.getBoundingClientRect();return [r.left,r.top]}')
+    await pg.mouse.move(d[0] + 150, d[1] + 300); await pg.mouse.down(); await pg.mouse.move(d[0] + 350, d[1] + 100, steps=6); await pg.mouse.up()
+    k = await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-21"].b)[0]')
+    check(len(k) == 1 and k[0]['t'] == 'q' and abs(k[0]['cx'] - (k[0]['x1'] + k[0]['x2']) / 2) < 0.2, 'kromme begint als rechte lijn')
+    check(await pg.is_visible('.dg-greep'), 'kromme: greep in het midden zichtbaar')
+    g = await pg.eval_on_selector('.dg-greep', 'c=>{const r=c.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}')
+    await pg.mouse.move(g[0], g[1]); await pg.mouse.down(); await pg.mouse.move(g[0] - 60, g[1] - 40, steps=6); await pg.mouse.up()
+    k = await pg.evaluate(f'Object.values(DGTest.staat().st.antw["{EX}-21"].b)[0]')
+    mx = (k[0]['x1'] + 2 * k[0]['cx'] + k[0]['x2']) / 4 * 0.64 + d[0]; my = (k[0]['y1'] + 2 * k[0]['cy'] + k[0]['y2']) / 4 * 0.64 + d[1]
+    check(len(k) == 1 and abs(mx - (g[0] - 60)) < 3 and abs(my - (g[1] - 40)) < 3, 'midden opzij getrokken: de kromme gaat door dat punt')
+    await foto(pg, '1280-kromme')
     # meetlat groeit mee met vergroten
     await pg.click('#t-meetlat'); await pg.click('#t-loep')
     check('scale(1.25)' in await pg.evaluate('document.getElementById("meetlat").style.transform'), 'meetlat wordt mee groter bij vergroten')
