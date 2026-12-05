@@ -10,6 +10,7 @@ import verbanden from './verbanden.mjs';
 import beeldenBreuken from './beelden-breuken.mjs';
 import beeldenGetallen from './beelden-getallen.mjs';
 import beeldenGetallen2 from './beelden-getallen2.mjs';
+import beeldenVerhoudingen from './beelden-verhoudingen.mjs';
 import aanvullingen from './aanvullingen.mjs';
 
 export const uitlegPerVaardigheid = new Map(
@@ -31,7 +32,7 @@ export function heeftVakuitleg(id){
 }
 
 // Stappenbeelden voor de stappenspeler: één beginbeeld plus één beeld per stap.
-export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen, beeldenGetallen2].flatMap(groep => Object.entries(groep)));
+export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen, beeldenGetallen2, beeldenVerhoudingen].flatMap(groep => Object.entries(groep)));
 
 export function heeftStappenbeelden(id){
  const uitleg = uitlegPerVaardigheid.get(id);

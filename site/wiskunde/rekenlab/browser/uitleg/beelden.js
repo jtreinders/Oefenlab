@@ -220,7 +220,67 @@ function regels(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels};
+// Verhoudingstabel: rijen met een label links, kolommen met waarden, pijlen tussen kolommen.
+function vtabel(it){
+ const {x=150,y=70,rijlabels=[],kolommen=[],cel=96,h=42,pijlen=[],nadruk=-1,zicht=1} = it;
+ const lw = rijlabels.length ? 120 : 0;
+ let s = `<g opacity="${r(zicht)}">`;
+ rijlabels.forEach((l, j) => {
+  s += `<rect class="sb-kaartkop" x="${r(x)}" y="${r(y + j * h)}" width="${lw}" height="${h}"/>`;
+  s += `<text class="sb-klein sb-vet" x="${r(x + 8)}" y="${r(y + j * h + h / 2 + 6)}">${esc(l)}</text>`;
+ });
+ kolommen.forEach((kol, i) => {
+  const kx = x + lw + i * cel;
+  kol.forEach((waarde, j) => {
+   s += `<rect class="sb-leeg sb-kaartcel${i === nadruk ? ' sb-kaartnadruk' : ''}" x="${r(kx)}" y="${r(y + j * h)}" width="${cel}" height="${h}"/>`;
+   if(waarde !== '') s += `<text class="sb-tekst sb-vet" x="${r(kx + cel / 2)}" y="${r(y + j * h + h / 2 + 8)}" text-anchor="middle">${esc(waarde)}</text>`;
+  });
+ });
+ const rijen = Math.max(1, ...kolommen.map(k => k.length));
+ for(const {van=0,naar=1,t='',onder=false,zicht: pz=1} of pijlen){
+  const x1 = x + lw + (van + .5) * cel, x2 = x + lw + (naar + .5) * cel;
+  const yy = onder ? y + rijen * h + 4 : y - 4;
+  const top = onder ? yy + 30 : yy - 30;
+  const hoek = Math.atan2(yy - top, x2 - (x1 + x2) / 2);
+  s += `<g opacity="${r(pz)}"><path class="sb-pijl" d="M${r(x1)} ${r(yy)} Q${r((x1 + x2) / 2)} ${r(top)} ${r(x2)} ${r(yy)}"/>`;
+  const kop = a => `${r(x2 - 10 * Math.cos(hoek + a))} ${r(yy - 10 * Math.sin(hoek + a))}`;
+  s += `<path class="sb-pijlkop" d="M${r(x2)} ${r(yy)} L${kop(.5)} L${kop(-.5)} z"/>`;
+  if(t) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r((x1 + x2) / 2)}" y="${r(onder ? top + 18 : top - 2)}" text-anchor="middle" style="font-size:20px">${esc(t)}</text></g>`;
+  else s += '</g>';
+ }
+ return s + '</g>';
+}
+
+// Dubbele strook: bovenaan percentages of breuken, onderaan hoeveelheden, met gevuld deel.
+function dubbelstrook(it){
+ const {x=60,y=96,b=460,h=40,vul=0,boven=[],onder=[],zicht=1,markeerVan=null,markeerTot=null} = it;
+ let s = `<g opacity="${r(zicht)}">`;
+ s += `<rect class="sb-leeg" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${h}" rx="4"/>`;
+ if(vul > 0) s += `<rect class="sb-vul" x="${r(x)}" y="${r(y)}" width="${r(Math.min(vul, 1.6) * b)}" height="${h}" rx="4"/>`;
+ if(markeerVan !== null && markeerTot !== null) s += `<rect class="sb-markeer" x="${r(x + markeerVan * b)}" y="${r(y - 4)}" width="${r((markeerTot - markeerVan) * b)}" height="${h + 8}" rx="6"/>`;
+ s += `<rect class="sb-rand" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${h}" rx="4"/>`;
+ for(const {v,t,zicht: z=1} of boven){
+  s += `<g opacity="${r(z)}"><line class="sb-streep" x1="${r(x + v * b)}" y1="${r(y - 8)}" x2="${r(x + v * b)}" y2="${r(y)}"/>`;
+  s += `<text class="sb-klein sb-vet" x="${r(x + v * b)}" y="${r(y - 14)}" text-anchor="middle">${esc(t)}</text></g>`;
+ }
+ for(const {v,t,zicht: z=1} of onder){
+  s += `<g opacity="${r(z)}"><line class="sb-streep" x1="${r(x + v * b)}" y1="${r(y + h)}" x2="${r(x + v * b)}" y2="${r(y + h + 8)}"/>`;
+  s += `<text class="sb-klein sb-vet" x="${r(x + v * b)}" y="${r(y + h + 28)}" text-anchor="middle">${esc(t)}</text></g>`;
+ }
+ return s + '</g>';
+}
+
+// Veelhoek met hoekpunten en labels (bijv. driehoeken of rechthoeken bij gelijkvormigheid).
+function veelhoek(it){
+ const {punten=[],labels=[],vul=true,zicht=1} = it;
+ if(!punten.length) return '';
+ const d = punten.map(([px, py], i) => `${i ? 'L' : 'M'}${r(px)} ${r(py)}`).join(' ') + ' Z';
+ let s = `<g opacity="${r(zicht)}"><path class="${vul ? 'sb-vlak1' : 'sb-leeg'} sb-celrand" d="${d}"/>`;
+ for(const {x: lx, y: ly, t, nadruk} of labels) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
