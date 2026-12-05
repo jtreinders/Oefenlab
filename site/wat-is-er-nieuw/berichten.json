@@ -166,7 +166,7 @@
     "type": "verbeterd",
     "titel": "Rekenen heeft een eigen tegel",
     "omschrijving": "Bij Rekenen staat nu een tegel die direct naar de rekenoefeningen gaat. Het Rekenhuis blijft gewoon werken: met tien afgeronde opgaven verdien je nog steeds munten.",
-    "onderdeel": "Rekenen",
+    "onderdeel": "Alle onderwerpen",
     "url": "wiskunde/rekenlab/index.html"
   },
   {
@@ -1036,8 +1036,8 @@
     "type": "nieuw",
     "titel": "Nieuw: Rekenhuis",
     "omschrijving": "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
-    "onderdeel": "Rekenhuis",
-    "url": "rekenen/start/index.html"
+    "onderdeel": "Bouw je rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
   },
   {
     "id": "hist-scheikunde-elektrochemielab",
@@ -1116,7 +1116,7 @@
     "type": "nieuw",
     "titel": "Nieuw: Rekenen",
     "omschrijving": "Oefen getallen, breuken, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
-    "onderdeel": "Rekenen",
+    "onderdeel": "Alle onderwerpen",
     "url": "wiskunde/rekenlab/index.html"
   },
   {

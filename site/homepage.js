@@ -21,10 +21,8 @@ function mountHome(){
  const tiles=visibleSubjects.filter(s=>!toolIds.has(s.id)).map(subject=>{
   const tile=fallbackTiles.get(subject.id)||el("a","vak-tegel",subject.naam);
   tile.dataset.vakTegel=subject.id;
-  if(subject.id!=="rekenen"){
-   tile.href="#vak-"+encodeURIComponent(subject.id);
-   tile.dataset.filterVak=subject.id;
-  }
+  tile.href="#vak-"+encodeURIComponent(subject.id);
+  tile.dataset.filterVak=subject.id;
   return tile;
  });
  subjectNav.replaceChildren(...tiles);
