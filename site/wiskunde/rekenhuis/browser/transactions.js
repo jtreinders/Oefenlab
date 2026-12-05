@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {mergeGroningen} from './groningen-finishes.js';
 import {storageFence} from './storage-fence.js';
 import {mergeBonus} from './permanent-bonus.js';
 import {refreshProgression,mergeProgression} from './progression.js';
@@ -68,7 +69,7 @@ export function mergeRewardHistory(incoming,current){
   if(old&&old.catalogId!==item.catalogId)throw Error('Tegenstrijdig eigendom in import.');
   if(!old)next.inventory.push({...structuredClone(item),placement:null});
  }
- next.spentCoins=Math.max(next.spentCoins,current.spentCoins);
+ next.spentCoins=mergeGroningen(next,current);
  next.coins=next.startCoins+next.earnedCoins-next.spentCoins;
  mergeProgression(next,current);
  return validateGame(next);

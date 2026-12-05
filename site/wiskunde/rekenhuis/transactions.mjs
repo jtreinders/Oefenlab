@@ -1,3 +1,4 @@
+import {mergeGroningen} from './groningen-finishes.mjs';
 import {storageFence} from './storage-fence.mjs';
 import {mergeBonus} from './permanent-bonus.mjs';
 import {refreshProgression,mergeProgression} from './progression.mjs';
@@ -67,7 +68,7 @@ export function mergeRewardHistory(incoming,current){
   if(old&&old.catalogId!==item.catalogId)throw Error('Tegenstrijdig eigendom in import.');
   if(!old)next.inventory.push({...structuredClone(item),placement:null});
  }
- next.spentCoins=Math.max(next.spentCoins,current.spentCoins);
+ next.spentCoins=mergeGroningen(next,current);
  next.coins=next.startCoins+next.earnedCoins-next.spentCoins;
  mergeProgression(next,current);
  return validateGame(next);

@@ -1,3 +1,4 @@
+import {validateGroningen} from './groningen-finishes.mjs';
 import {building,houseRules,collections,floorFinishes,wallFinishes} from './config.mjs';
 import {fits,doorCells} from './world.mjs';
 import {houseBlocked,OUTSIDE} from './estate.mjs';
@@ -39,14 +40,16 @@ export function planBuild(state,type,{projectId,anchorId,direction='east',connec
  const edge=sharedEdge(anchor,room),width=connection==='passage'?2:1,candidates=[];
  for(let at=edge.start;at+width<=edge.end;at++)candidates.push(at);
  candidates.sort((a,b)=>Math.abs(a+width/2-(edge.start+edge.end)/2)-Math.abs(b+width/2-(edge.start+edge.end)/2));
+ let clubIssue='';
  for(const at of candidates){
   const door={id:'door:'+projectId,from:anchor.id,to:room.id,...edge,at,width,kind:connection};delete door.start;delete door.end;
   const future={...state,world:{...world,rooms:[...world.rooms,room],doors:[...world.doors,door]}};
+  try{validateGroningen(future);}catch(e){clubIssue=e.message;continue;}
   const cells=doorCells(future.world,anchor.id);
   if(new Set(cells.map(p=>p.x+','+p.y)).size!==cells.length)continue;
   if(state.inventory.every(i=>!i.placement||i.placement.roomId===OUTSIDE||fits(future,i,i.placement.roomId,i.placement.x,i.placement.y,i.placement.rotation)))return {room,door};
  }
- throw Error('Maak bij de aansluitende wand ruimte vrij voor een deur of doorgang.');
+ throw Error(clubIssue||'Maak bij de aansluitende wand ruimte vrij voor een deur of doorgang.');
 }
 export function build(state,type,options){
  const plan=planBuild(state,type,options),price=building[type].price;
