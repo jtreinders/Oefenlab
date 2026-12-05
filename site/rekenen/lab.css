@@ -2,3 +2,9 @@
 .rk-leerlijn{margin:0 0 16px;padding:12px 16px}
 .rk-leerlijn .rk-rij{margin:2px 0;line-height:1.6}
 .rk-lablink{color:var(--vak);font-weight:700}
+.rk-tabrij{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rk-tabrij .ol-tabs{margin:0}
+.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ol-line);border-radius:999px;background:#fff;color:var(--ol-ink);font-weight:700;text-decoration:none}
+.leren-link:hover{border-color:var(--vak)}
+.leren-link:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
+.rk-zoleer{margin-top:0}

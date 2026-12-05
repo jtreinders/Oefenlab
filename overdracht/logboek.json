@@ -3305,5 +3305,26 @@
       "rekenen/kans.html",
       "wiskunde/rekenlab/uitleg/beelden-verbanden.mjs"
     ]
+  },
+  {
+    "id": "rekenen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Zo leer je dit bij alle rekenlabs",
+    "omschrijving": "Elk lab bij Rekenen heeft nu de knop Zo leer je dit. Daar kies je leerdoelen en leer je met flashcards, een oefentoets of een planning. In het Toetslab staan twee nieuwe oefentoetsen: Rekenen: getallen en Rekenen: toepassen.",
+    "vak": "rekenen",
+    "lab": "rekenen/breuken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/labs.js",
+      "toetslab/banken/rekenen-getallen.vragen.js",
+      "toetslab/banken/rekenen-toepassen.vragen.js"
+    ]
   }
 ]
