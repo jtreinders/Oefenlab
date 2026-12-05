@@ -4,16 +4,16 @@ import {readFile} from 'node:fs/promises';
 import {catalog} from '../../../site/wiskunde/rekenhuis/config.mjs';
 import {resolveVisual} from '../../../site/wiskunde/rekenhuis/visual-resolver.mjs';
 import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
-test('Cozy-profiel behoudt geometrie en laat overige collecties en standaardbeelden intact',async()=>{
+test('Cozy-proef behoudt originele SVG-geometrie en laat andere proefbeelden intact',async()=>{
  for(const item of catalog)for(let r=0;r<4;r++){
-  const standard=resolveVisual(item,r),trial=resolveVisual(item,r,'cozy-trial');
-  assert.equal(standard.href,item.visual.views[r]);
-  assert.deepEqual(trial.size,standard.size);assert.deepEqual(trial.anchor,standard.anchor);
+  const fallback=resolveVisual(item,r,'fallback'),trial=resolveVisual(item,r,'cozy-trial');
+  assert.equal(fallback.href,item.visual.views[r]);
+  assert.deepEqual(trial.size,item.visual.size);assert.deepEqual(trial.anchor,item.visual.anchor);
   if(item.id==='garden-path'){
    const svg=await readFile(new URL('../../../site/wiskunde/rekenhuis/'+trial.href,import.meta.url),'utf8');
    assert.match(svg,/viewBox="-512 -240 1024 768"/);continue;
   }
-  if(item.style!=='cozy-nature'){assert.deepEqual(trial,standard);continue;}
+  if(item.style!=='cozy-nature'){assert.deepEqual(trial,fallback);continue;}
   const svg=await readFile(new URL('../../../site/wiskunde/rekenhuis/'+trial.href,import.meta.url),'utf8');
   assert.match(svg,/viewBox="-160 -180 320 320"/);assert.doesNotMatch(svg,/<script|https?:\/\/(?!www.w3.org)/);
  }

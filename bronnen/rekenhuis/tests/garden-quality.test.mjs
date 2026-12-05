@@ -19,7 +19,7 @@ test('4D bewaart acht artikelcontracten, normale beeldpaden en 4C-boommetadata',
  }
  for(let r=0;r<4;r++)assert.deepEqual(resolveVisual(product('garden-tree'),r,'garden-4d'),treeViews[r]);
  const stage=product('sport-pool');assert.equal(resolveVisual(stage,2,'garden-4d',{phase:1}).href,stage.stages[0].views[2]);
- for(const item of catalog.filter(i=>!gardenIds.includes(i.id))){assert.equal(resolveVisual(item,0,'garden-4d').href,item.visual.views[0]);assert.equal(thumbnail(item,0,'garden-4d'),thumbnail(item));}
+ for(const item of catalog.filter(i=>!gardenIds.includes(i.id))){assert.equal(resolveVisual(item,0,'garden-4d').href,item.visual.views[0]);assert.equal(thumbnail(item,0,'garden-4d'),thumbnail(item,0,'unknown'));}
 });
 test('4D-proefopslag raakt gewone voortgang niet, ook niet bij import of beschadigde proef',()=>{
  const map=new Map([[KEY,exportGame(gardenReviewState())]]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};
