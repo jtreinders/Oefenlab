@@ -34,3 +34,10 @@ test('maatregelen remmen onware berichten', () => {
 test('een label verandert niets aan een waar bericht', () => {
   assert.equal(M.gemiddeld(net, B('brand'), R({ label: true })).gezien, M.gemiddeld(net, B('brand'), R()).gezien);
 });
+
+test('18 berichten: de helft klopt, elk heeft een uitleg, onware berichten hebben geen betrouwbare bron', () => {
+  assert.equal(M.BERICHTEN.length, 18);
+  assert.equal(M.BERICHTEN.filter(b => b.waar).length, 9);
+  assert.equal(new Set(M.BERICHTEN.map(b => b.id)).size, 18);
+  M.BERICHTEN.forEach(b => { assert.ok(b.waarom && b.afzender && b.tekst, b.id); if (!b.waar) assert.notEqual(b.bron, 'betrouwbaar', b.id); });
+});

@@ -11,7 +11,7 @@
 <style>
 .stage{height:auto;min-height:0;padding:10px}
 .stage>svg{height:auto;max-height:min(58vh,460px)}
-.berichten{display:grid;gap:8px}
+.berichten{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .bericht{display:grid;gap:4px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
 .bericht[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
 .bericht .af{font-size:.82rem;color:var(--muted)}
@@ -135,9 +135,9 @@ function regelsHtml(){const r=V.regels;
 function renderVrij(){
   const b=B(V.b);
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Kies een bericht</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een bericht en plaats het. Rechts zie je ronde voor ronde wie het bericht ziet en wie het deelt. Verander daarna de regels van het platform en kijk wat er verandert. Alle berichten en accounts zijn verzonnen.</p></div></details></div>
-    <div class="berichten" role="group" aria-label="Berichten">${BERICHTEN.map(x=>`<button type="button" class="bericht" data-b="${x.id}" aria-pressed="${x.id===V.b}"><b>${esc(x.titel)}</b><span class="af">${esc(x.afzender)}</span></button>`).join('')}</div>
+    <p class="small">${BERICHTEN.length} verzonnen berichten. De helft klopt, de helft niet. Kun jij zien welke?</p><div class="berichten" role="group" aria-label="Berichten">${BERICHTEN.map(x=>`<button type="button" class="bericht" data-b="${x.id}" aria-pressed="${x.id===V.b}"><b>${esc(x.titel)}</b><span class="af">${esc(x.afzender)}</span></button>`).join('')}</div>
     <div class="post"><div class="af">${esc(b.afzender)}</div><p>${esc(b.tekst)}</p></div>
-    <details class="info"><summary aria-label="Klopt dit bericht?"><span aria-hidden="true">?</span></summary><div><p>${b.waar?'Dit bericht klopt (in dit verzonnen voorbeeld).':'Dit bericht klopt niet.'} Emotie: ${b.emotie>=0.7?'hoog':b.emotie>=0.35?'gemiddeld':'laag'}. Bron: ${esc(BRONNAAM[b.bron])}.</p></div></details>
+    <details class="info"><summary aria-label="Klopt dit bericht?"><span aria-hidden="true">?</span></summary><div><p>${b.waar?'Dit bericht klopt (in dit verzonnen voorbeeld).':'Dit bericht klopt niet.'} ${esc(b.waarom)} Emotie: ${b.emotie>=0.7?'hoog':b.emotie>=0.35?'gemiddeld':'laag'}. Bron: ${esc(BRONNAAM[b.bron])}.</p></div></details>
     <div class="actions"><button type="button" class="btn" id="plaats">Plaats het bericht</button><button type="button" class="btn sec" id="opnieuw">Nog een keer (ander toeval)</button></div></section>
   <section class="card"><h2>Jij ontwerpt het platform</h2>${regelsHtml()}
     <div class="actions"><button type="button" class="btn sec" id="vergelijk">Vergelijk alle berichten (40 keer)</button></div><div id="verg" aria-live="polite"></div></section>`;
@@ -185,7 +185,7 @@ function vraag(type,niv){
       stappen:[keuzestap('Kies wat je eerst doet','Factcheckers blijven niet in het bericht zelf hangen. Ze zoeken op wat andere, betrouwbare bronnen zeggen. Dat heet lateraal lezen.',
         [{t:x.ok,ok:true},...LATERAAL_FOUT.map(t=>({t,fout:'Zo weet je nog steeds niet of het klopt. Kijk wat andere bronnen zeggen.'}))])]};}
   if(type==='viraal'){
-    const paren=[['citroen','bieb','emotie'],['sporthal','slaap','emotie'],['brand','bieb','emotie']];const [a,b]=kies(paren).map(B);
+    const paren=[];BERICHTEN.forEach(x=>BERICHTEN.forEach(y=>{if(x.emotie-y.emotie>=0.45)paren.push([x,y]);}));const [a,b]=schud(kies(paren));
     const feed=kies(['tijd','reacties']),regels={...STANDAARD,feed},ga=gemiddeld(NET,a,regels,30).gezien,gb=gemiddeld(NET,b,regels,30).gezien,wint=ga>=gb?a:b;
     return {tag:'viraal',ask:`Feed: ${feed==='tijd'?'nieuwste bovenaan':'meeste reacties bovenaan'}. Welk bericht komt waarschijnlijk bij de meeste mensen?`,big:`${a.titel} of ${b.titel}?`,samenvatting:`${a.id}-${b.id}-${feed}`,
       beeld(){demoNet();caption('Welk bericht gaat verder?',`${a.titel}: "${a.tekst.slice(0,60)}…" — ${b.titel}: "${b.tekst.slice(0,60)}…"`);},
@@ -193,6 +193,11 @@ function vraag(type,niv){
       stappen:[keuzestap('Kies het bericht','Berichten die veel emotie oproepen (schrik, boosheid, verbazing) worden vaker gedeeld. Of het klopt, maakt daarbij minder uit.',
         [{t:`${a.titel}: ${a.tekst}`,ok:wint===a,fout:'Dit bericht roept minder emotie op, dus wordt het minder vaak gedeeld.'},{t:`${b.titel}: ${b.tekst}`,ok:wint===b,fout:'Dit bericht roept minder emotie op, dus wordt het minder vaak gedeeld.'}],
         {goedTekst:`In het model zagen gemiddeld ${Math.round(Math.max(ga,gb))} mensen "${wint.titel}", tegen ${Math.round(Math.min(ga,gb))} voor het andere bericht.`})]};}
+  if(type==='klopt'){const x=kies(BERICHTEN);
+    return {tag:'klopt het?',ask:`${x.afzender}:`,big:x.tekst,samenvatting:x.id,
+      beeld(){demoNet();caption('Klopt dit bericht?','Kijk naar de afzender, het bewijs en de toon.');},
+      stappen:[keuzestap('Wat is je oordeel?','Stel de drie vragen: wie zegt het, welk bewijs is er, en wat zeggen andere bronnen?',
+        [{t:'Waarschijnlijk betrouwbaar',ok:x.waar,fout:x.waar?'':x.waarom},{t:'Eerst controleren: dit lijkt op nepnieuws',ok:!x.waar,fout:x.waar?x.waarom:''}],{goedTekst:x.waarom})]};}
   if(type==='maatregel'){const x=kies(MAATREGELEN),fout=schud(MAATREGELEN.filter(m=>m!==x)).slice(0,2);
     return {tag:'maatregelen',ask:'Wat doet deze maatregel van een platform?',big:x.m,samenvatting:x.m,
       beeld(){demoNet();caption('Maatregelen','Probeer ze uit bij Vrij proberen.');},
@@ -207,6 +212,7 @@ const LEVELS=[
   {id:1,title:'Wie zegt het?',ex:'account zonder naam → twijfelachtig',desc:'Is deze afzender betrouwbaar?',type:'afzender'},
   {id:2,title:'Signalen van nepnieuws',ex:'"Deel voordat het verwijderd wordt!"',desc:'Herken waarschuwingssignalen.',type:'signaal'},
   {id:3,title:'Wat doe je eerst?',ex:'kijk wat andere bronnen zeggen',desc:'Broncontrole: lateraal lezen.',type:'lateraal'},
+  {id:8,title:'Klopt dit bericht?',ex:'"Zeg het voort!" → eerst controleren',desc:'Beoordeel een heel bericht.',type:'klopt'},
   {id:4,title:'Wat gaat viraal?',ex:'veel emotie → vaker gedeeld',desc:'Welk bericht verspreidt zich verder?',type:'viraal'},
   {id:5,title:'Maatregelen',ex:'doorstuurgrens → langzamer',desc:'Wat doet een maatregel van een platform?',type:'maatregel'},
   {id:6,title:'Begrippen',ex:'filterbubbel, desinformatie',desc:'Ken de begrippen.',type:'begrip',havo:true},
