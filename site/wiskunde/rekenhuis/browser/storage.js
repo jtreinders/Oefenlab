@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {validateGroningen} from './groningen-finishes.js';
 import {createBonus,validateBonus} from './permanent-bonus.js';
 import {createProgression,migrateProgression,validateProgression} from './progression.js';
 import {rules,product,collections} from './config.js';
@@ -16,7 +17,7 @@ function validateCore(s){
  // Oude formaten moeten eerst hun oorspronkelijke wereldcontract doorstaan.
  const room=s.world?.rooms?.[0];
  if(s.schemaVersion<3&&(s.world?.rooms?.length!==1||room.id!=='room-1'||room.width!==6||room.depth!==6||room.floorId!=='floor-1'||s.world.floors?.length!==1||s.world.floors[0].id!=='floor-1'||s.world.floors[0].plotId!=='plot-1'||s.world.plots?.length!==1||s.world.plots[0].id!=='plot-1'))throw Error('Onbekende wereldindeling.');
- if(s.schemaVersion>=3)validateHouse(s);
+ if(s.schemaVersion>=3){validateHouse(s);validateGroningen(s);}
  if(!s.boosters||!s.boosters.stock||!Object.keys(rules.boosters).every(k=>integer(s.boosters.stock[k])))throw Error('Ongeldige boosters.');
  const active=s.boosters.active;
  if(active!==null && (!active||!Object.hasOwn(rules.boosters,active.type)||!Number.isInteger(active.remaining)||active.remaining<1||active.remaining>rules.boosters[active.type].series))throw Error('Ongeldige actieve booster.');

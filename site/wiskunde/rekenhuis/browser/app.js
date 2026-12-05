@@ -73,11 +73,12 @@ function tell(text,error=false){
  const verdict=document.createElement('strong');verdict.textContent=error?'! Let op. ':'✓ ';$('feedback').replaceChildren(verdict,document.createTextNode(text));$('feedback').classList.toggle('error',error);
 }
 
-async function transact(fn){
+async function transact(fn,{requiresVerifiedStorage=false}={}){
  if(transactionBusy)return {ok:false};
  setTransactionBusy(true);
  try{
   if(externalChange)throw Error('Een ander tabblad heeft dit spel gewijzigd. Herlaad deze pagina eerst.');
+  if(!writable&&requiresVerifiedStorage)throw Error('Opslag is niet beschikbaar. De afwerking is niet gekocht.');
   if(!writable){
    // Blijven inrichten zonder opslag kan nog; beloningen lopen altijd via receiveResult.
    const next=structuredClone(state),result=fn(next);exportGame(next);unsavedChanges=true;state=next;render();return {ok:true,result};

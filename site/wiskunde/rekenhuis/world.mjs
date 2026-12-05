@@ -1,3 +1,4 @@
+import {groningenConflicts} from './groningen-finishes.mjs';
 import {product} from './config.mjs';
 export function doorCells(world,roomId){
  const r=world.rooms.find(r=>r.id===roomId);if(!r)return [];
@@ -15,7 +16,7 @@ export function fits(state,instance,roomId,x,y,rotation) {
  if(!room||!item||!item.locations.includes('indoor')||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
  const [w,d]=footprint(item,rotation);
  if(x<0||y<0||x+w>room.width||y+d>room.depth)return false;
- if(item.layer==='wall' && (rotation%2===0?y!==0:x!==0))return false;
+ if(item.layer==='wall' && ((rotation%2===0?y!==0:x!==0)||groningenConflicts(room,x,y,w,d,rotation)))return false;
  // Alleen nieuwe opt-in wandartikelen: bestaande wanddecoratie/saves blijven geldig.
  if(item.avoidWindows&&rotation===3&&hasWestWindow(room,state.world)&&y+.18<3.3&&y+d-.18>.75)return false;
  if(item.layer!=='floor'&&doorCells(state.world,roomId).some(p=>p.x>=x&&p.x<x+w&&p.y>=y&&p.y<y+d))return false;
