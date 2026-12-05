@@ -1,0 +1,244 @@
+// Onder elkaar rekenen met invoer en feedback per stap (#927).
+// Los van de Rekenlab-motor: geen munten, geen opslag van antwoorden.
+// Gebruik: startCijferen(element, ['optellen','aftrekken','vermenigvuldigen','staartdeling'])
+
+const NAMEN = {optellen:'Optellen', aftrekken:'Aftrekken', vermenigvuldigen:'Vermenigvuldigen', staartdeling:'Staartdeling'};
+const PLEK = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen', 'tienduizendtallen', 'honderdduizendtallen'];
+let magFocus = false;
+const focus = v => { if(magFocus) v?.focus({preventScroll:true}); };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const cijfers = (n, lengte) => String(n).padStart(lengte, ' ').split('');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+
+// ---------- opgaven ----------
+function maakOpgave(soort){
+ if(soort === 'optellen'){
+  const a = rnd(1000, 8999), b = rnd(100, 9999 - a > 999 ? 999 : 9999 - a);
+  return {soort, a, b, uitkomst:a + b};
+ }
+ if(soort === 'aftrekken'){
+  // Vaak met lenen, soms over een nul.
+  const a = Math.random() < .4 ? rnd(1, 9) * 1000 + rnd(0, 9) : rnd(1200, 9999);
+  const b = rnd(100, Math.min(a - 1, 999 + (a > 3000 ? 1000 : 0)));
+  return {soort, a, b, uitkomst:a - b};
+ }
+ if(soort === 'vermenigvuldigen'){
+  if(Math.random() < .5){ const a = rnd(23, 489), b = rnd(3, 9); return {soort, a, b, uitkomst:a * b}; }
+  const a = rnd(23, 89), b = rnd(12, 48); return {soort, a, b, uitkomst:a * b};
+ }
+ const d = rnd(3, 9), q = rnd(102, 999), r = rnd(0, d - 1);
+ return {soort:'staartdeling', a:q * d + r, b:d, quotient:q, rest:r};
+}
+
+// ---------- kolomsommen (optellen, aftrekken, vermenigvuldigen met één cijfer) ----------
+function kolomSom(o){
+  const n = Math.max(String(o.a).length, String(o.b).length, String(o.uitkomst).length);
+ // onthouden[i]: wat naar kolom i (van rechts, 0 = eenheden) wordt meegenomen
+ const onthoud = Array(n + 1).fill(0), juist = String(o.uitkomst).padStart(n, ' ').split('').reverse();
+ const A = String(o.a).split('').reverse().map(Number), B = String(o.b).split('').reverse().map(Number);
+ const uitleg = [];
+ if(o.soort === 'optellen'){
+  for(let i = 0; i < n; i++){
+   const x = A[i] || 0, y = B[i] || 0, s = x + y + onthoud[i];
+   onthoud[i + 1] = Math.floor(s / 10);
+   uitleg[i] = `${x} + ${y}${onthoud[i] ? ` + ${onthoud[i]} (onthouden)` : ''} = ${s}. Schrijf ${s % 10}${s >= 10 ? ', onthoud 1' : ''}.`;
+  }
+ } else if(o.soort === 'aftrekken'){
+  const a = [...A];
+  for(let i = 0; i < n; i++){
+   const y = B[i] || 0;
+   if(a[i] === undefined) break;
+   if(a[i] < y){
+    let j = i + 1; while(a[j] === 0) j++;
+    const over = j - i > 1;
+    a[j]--; for(let k = j - 1; k > i; k--) a[k] = 9; a[i] += 10;
+    uitleg[i] = `${a[i] - 10} is kleiner dan ${y}. Leen 1 bij de ${PLEK[j]}${over ? (j - i > 2 ? ' (de nullen ertussen worden 9)' : ' (de nul ertussen wordt 9)') : ''}. ${a[i]} − ${y} = ${a[i] - y}.`;
+   } else uitleg[i] = `${a[i]} − ${y} = ${a[i] - y}.`;
+  }
+ } else {
+  for(let i = 0; i < n; i++){
+   const x = A[i] || 0, p = x * o.b + onthoud[i];
+   onthoud[i + 1] = Math.floor(p / 10);
+   if(i < A.length) uitleg[i] = `${x} × ${o.b}${onthoud[i] ? ` + ${onthoud[i]} (onthouden)` : ''} = ${p}. Schrijf ${p % 10}${p >= 10 ? `, onthoud ${Math.floor(p / 10)}` : ''}.`;
+   else uitleg[i] = `Schrijf het onthouden cijfer ${onthoud[i]} op.`;
+  }
+ }
+ return {n, onthoud, juist, uitleg};
+}
+
+function tekenKolom(el, o, klaar){
+ const k = kolomSom(o), n = k.n, teken = {optellen:'+', aftrekken:'−', vermenigvuldigen:'×'}[o.soort];
+ const metOnthoud = o.soort !== 'aftrekken';
+ const rij = (cellen, klasse = '') => `<div class="cf-rij ${klasse}">${cellen}</div>`;
+ const vast = (c) => `<span class="cf-cel">${esc(c.trim())}</span>`;
+ const kol = i => PLEK[i] || `kolom ${i + 1}`;
+ let html = '<div class="cf-som" role="group" aria-label="Som onder elkaar">';
+ if(metOnthoud){
+  let c = '<span class="cf-cel cf-teken"></span>';
+  for(let i = n - 1; i >= 0; i--) c += (i > 0 && k.onthoud[i] !== undefined && i < n) ? `<input class="cf-cel cf-klein" data-onthoud="${i}" inputmode="numeric" maxlength="1" aria-label="Onthouden naar de ${kol(i)}" autocomplete="off">` : '<span class="cf-cel"></span>';
+  html += rij(c, 'cf-onthoud');
+ }
+ html += rij('<span class="cf-cel cf-teken"></span>' + cijfers(o.a, n).map(vast).join(''));
+ html += rij(`<span class="cf-cel cf-teken">${teken}</span>` + cijfers(o.b, n).map(vast).join(''), 'cf-streep');
+ let u = '<span class="cf-cel cf-teken">=</span>';
+ for(let i = n - 1; i >= 0; i--) u += `<input class="cf-cel" data-kolom="${i}" inputmode="numeric" maxlength="1" aria-label="Uitkomst bij de ${kol(i)}" autocomplete="off">`;
+ html += rij(u) + '</div>';
+ el.innerHTML = html;
+ const velden = [...el.querySelectorAll('input')];
+ // Rechts beginnen: eerst eenheden, dan onthouden naar tientallen, enzovoort.
+ const volgorde = [];
+ for(let i = 0; i < n; i++){
+  const v = el.querySelector(`[data-kolom="${i}"]`); if(v) volgorde.push(v);
+  const t = el.querySelector(`[data-onthoud="${i + 1}"]`); if(t) volgorde.push(t);
+ }
+ volgorde.forEach((v, i) => v.addEventListener('input', () => { v.value = v.value.replace(/\D/g, '').slice(-1); if(v.value && volgorde[i + 1]) volgorde[i + 1].focus(); }));
+ focus(volgorde[0]);
+ return {
+  controleer(){
+   velden.forEach(v => v.classList.remove('cf-fout', 'cf-goed'));
+   for(let i = 0; i < n; i++){
+    const v = el.querySelector(`[data-kolom="${i}"]`), moet = k.juist[i].trim();
+    const t = metOnthoud ? el.querySelector(`[data-onthoud="${i + 1}"]`) : null;
+    const moetT = k.onthoud[i + 1] || 0;
+    if(!v.value && moet !== ''){ v.classList.add('cf-fout'); return {goed:false, tekst:`Vul eerst de ${kol(i)} in.`, uitleg:'Begin rechts en werk naar links.', veld:v}; }
+    if((v.value || '') !== moet){
+     if(moet === '' && v.value === '0') continue;
+     v.classList.add('cf-fout');
+     return {goed:false, tekst:`Kijk bij de ${kol(i)}.`, uitleg:k.uitleg[i] || `Hier hoort ${moet || 'niets'}.`, veld:v};
+    }
+    v.classList.add('cf-goed');
+    if(t && i + 1 < n && String(moetT || '') !== (t.value || '') && !(moetT === 0 && t.value === '0')){
+     t.classList.add('cf-fout');
+     return {goed:false, tekst:`Het onthouden cijfer naar de ${kol(i + 1)} klopt niet.`, uitleg:k.uitleg[i], veld:t};
+    }
+   }
+   return {goed:true, tekst:`${o.a} ${teken} ${o.b} = ${o.uitkomst}.`, uitleg:'Elke kolom klopt.'};
+  }
+ };
+}
+
+// ---------- vermenigvuldigen met twee cijfers: deelproducten ----------
+function tekenDeelproducten(el, o){
+ const e = o.b % 10, t = Math.floor(o.b / 10) * 10;
+ const regels = [
+  {id:'p1', vraag:`${o.a} × ${e} =`, juist:o.a * e, uitleg:`Eerst met de eenheden: ${o.a} × ${e} = ${o.a * e}.`},
+  {id:'p2', vraag:`${o.a} × ${t} =`, juist:o.a * t, uitleg:`Dan met de tientallen: ${o.a} × ${t} = ${o.a * t}. Let op de nul: je rekent met ${t}, niet met ${t / 10}.`, fout:[o.a * (t / 10)]},
+  {id:'tot', vraag:'Tel de twee deelproducten op =', juist:o.uitkomst, uitleg:`Tel de deelproducten op: ${o.a * e} + ${o.a * t} = ${o.uitkomst}.`}
+ ];
+ el.innerHTML = `<p class="cf-opgave"><strong>${o.a} × ${o.b}</strong>. Splits ${o.b} in ${t} en ${e}.</p>` + regels.map((r, i) =>
+  `<p class="ol-row cf-stap"><label for="cf-${r.id}">${esc(r.vraag)}</label> <input class="ol-input cf-breed" id="cf-${r.id}" inputmode="numeric" autocomplete="off"></p>`).join('');
+ focus(el.querySelector('input'));
+ return {
+  controleer(){
+   for(const r of regels){
+    const v = el.querySelector('#cf-' + r.id), x = Number(v.value.replace(/\s/g, ''));
+    v.classList.remove('cf-fout', 'cf-goed');
+    if(v.value.trim() === ''){ v.classList.add('cf-fout'); return {goed:false, tekst:'Vul deze stap eerst in.', uitleg:'', veld:v}; }
+    if(x !== r.juist){
+     v.classList.add('cf-fout');
+     if(r.fout && x === r.fout[0]) return {goed:false, tekst:'Let op de plaats.', uitleg:`Je vergat de nul: ${o.a} × ${t} = ${r.juist}, niet ${x}.`, veld:v};
+     return {goed:false, tekst:'Deze stap klopt nog niet.', uitleg:r.uitleg, veld:v};
+    }
+    v.classList.add('cf-goed');
+   }
+   return {goed:true, tekst:`${o.a} × ${o.b} = ${o.uitkomst}.`, uitleg:'Alle deelproducten en het totaal kloppen.'};
+  }
+ };
+}
+
+// ---------- staartdeling ----------
+function staartStappen(o){
+ const s = String(o.a), stappen = [];
+ let deel = 0, i = 0;
+ // Begin met zoveel cijfers dat de deler erin past.
+ while(i < s.length && deel * 10 + Number(s[i]) < o.b && i < s.length - 1){ deel = deel * 10 + Number(s[i]); i++; }
+ for(; i < s.length; i++){
+  deel = deel * 10 + Number(s[i]);
+  const q = Math.floor(deel / o.b);
+  stappen.push({deel, q, product:q * o.b, rest:deel - q * o.b, volgende:s[i + 1]});
+  deel = deel - q * o.b;
+ }
+ return stappen;
+}
+
+function tekenStaart(el, o){
+ const stappen = staartStappen(o);
+ let stap = 0, deelstap = 0;
+ const lijst = document.createElement('ol'); lijst.className = 'cf-staart';
+ el.innerHTML = `<p class="cf-opgave"><strong>${o.a} : ${o.b}</strong>. Werk van links naar rechts. Vul elke stap in en druk op Controleer.</p>`;
+ el.append(lijst);
+ const antwoordRij = document.createElement('p'); antwoordRij.className = 'cf-antwoord'; el.append(antwoordRij);
+ const quotient = () => stappen.slice(0, stap).map(s => s.q).join('').replace(/^0+(?=\d)/, '');
+ function toon(){
+  lijst.innerHTML = '';
+  stappen.forEach((s, k) => {
+   if(k > stap) return;
+   const li = document.createElement('li');
+   const af = k < stap;
+   const veld = (id, n) => af || n < deelstap || k < stap ? `<strong>${{q:s.q, p:s.product, r:s.rest}[id]}</strong>` : n === deelstap ? `<input class="ol-input cf-breed" data-stap="${id}" inputmode="numeric" autocomplete="off" aria-label="${{q:'Hoe vaak past het', p:'Product', r:'Rest'}[id]}">` : '…';
+   li.innerHTML = `Hoe vaak past ${o.b} in <strong>${s.deel}</strong>? ${veld('q', 0)} keer. &nbsp; ${o.b} × ${af || deelstap > 0 ? s.q : '…'} = ${veld('p', 1)}. &nbsp; ${s.deel} − ${af || deelstap > 1 ? s.product : '…'} = ${veld('r', 2)}.` +
+    (af && s.volgende !== undefined ? ` <span class="ol-muted">Haal de ${s.volgende} erbij.</span>` : '');
+   lijst.append(li);
+  });
+  antwoordRij.innerHTML = stap ? `Uitkomst tot nu toe: <strong>${quotient()}</strong>` : '';
+  focus(lijst.querySelector('input'));
+ }
+ toon();
+ return {
+  controleer(){
+   if(stap >= stappen.length) return {goed:true, tekst:`${o.a} : ${o.b} = ${o.quotient}${o.rest ? ` rest ${o.rest}` : ''}.`, uitleg:`Controle: ${o.quotient} × ${o.b}${o.rest ? ` + ${o.rest}` : ''} = ${o.a}.`};
+   const s = stappen[stap], v = lijst.querySelector('input'), x = Number((v?.value || '').trim());
+   const id = ['q', 'p', 'r'][deelstap], moet = {q:s.q, p:s.product, r:s.rest}[id];
+   if(v && v.value.trim() === ''){ v.classList.add('cf-fout'); return {goed:false, tekst:'Vul deze stap eerst in.', uitleg:'', veld:v}; }
+   if(!v || x !== moet){
+    v?.classList.add('cf-fout');
+    const uitleg = id === 'q' ? (x * o.b > s.deel ? `${x} × ${o.b} = ${x * o.b}. Dat is meer dan ${s.deel}. Kies een kleiner getal.` : `${o.b} past ${moet} keer in ${s.deel}, want ${moet} × ${o.b} = ${moet * o.b} en ${moet + 1} × ${o.b} = ${(moet + 1) * o.b} is te veel.${moet === 0 ? ' Schrijf dan een 0 in de uitkomst.' : ''}`)
+     : id === 'p' ? `Reken ${o.b} × ${s.q} uit.` : `Trek af: ${s.deel} − ${s.product}.`;
+    return {goed:false, tekst:'Deze stap klopt nog niet.', uitleg, veld:v};
+   }
+   deelstap++;
+   if(deelstap > 2){ deelstap = 0; stap++; }
+   toon();
+   if(stap >= stappen.length) return {goed:true, tekst:`${o.a} : ${o.b} = ${o.quotient}${o.rest ? ` rest ${o.rest}` : ''}.`, uitleg:`Controle: ${o.quotient} × ${o.b}${o.rest ? ` + ${o.rest}` : ''} = ${o.a}.`};
+   return {goed:null};
+  }
+ };
+}
+
+// ---------- blok ----------
+export function startCijferen(root, soorten){
+ const kaart = document.createElement('section');
+ kaart.className = 'ol-card cf';
+ kaart.setAttribute('aria-labelledby', 'cf-kop');
+ kaart.innerHTML = `<h2 id="cf-kop">Onder elkaar oefenen</h2>
+  <p class="ol-muted">Reken stap voor stap. Je krijgt bij elke stap uitleg. Deze sommen tellen niet mee voor munten.</p>
+  ${soorten.length > 1 ? `<div class="ol-seg" role="group" aria-label="Soort som">${soorten.map((s, i) => `<button type="button" data-soort="${s}" aria-pressed="${i === 0}">${NAMEN[s]}</button>`).join('')}</div>` : ''}
+  <div class="cf-werk"></div>
+  <div class="cf-knoppen"><button type="button" class="ol-btn" data-actie="controleer">Controleer</button> <button type="button" class="ol-btn-ghost" data-actie="nieuw">Nieuwe som</button></div>
+  <div class="cf-fb" aria-live="polite"></div>`;
+ root.append(kaart);
+ const werk = kaart.querySelector('.cf-werk'), fb = kaart.querySelector('.cf-fb');
+ let soort = soorten[0], som;
+ function nieuw(){
+  const o = maakOpgave(soort); fb.innerHTML = '';
+  som = o.soort === 'staartdeling' ? tekenStaart(werk, o) : o.soort === 'vermenigvuldigen' && o.b >= 10 ? tekenDeelproducten(werk, o) : tekenKolom(werk, o);
+ }
+ function melding(r){
+  if(r.goed === null){ fb.innerHTML = ''; return; }
+  fb.innerHTML = `<div class="ol-feedback ${r.goed ? 'is-goed' : 'is-fout'}"><span class="ol-fb-icon" aria-hidden="true">${r.goed ? '✓' : '✗'}</span><p><strong>${r.goed ? 'Goed.' : 'Nog niet.'}</strong> ${esc(r.tekst)} ${esc(r.uitleg)}${r.goed ? ' Kies Nieuwe som om verder te oefenen.' : ' Verbeter en controleer opnieuw.'}</p></div>`;
+  r.veld?.focus();
+ }
+ kaart.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  magFocus = true;
+  if(b.dataset.soort){ soort = b.dataset.soort; kaart.querySelectorAll('[data-soort]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); nieuw(); }
+  else if(b.dataset.actie === 'nieuw') nieuw();
+  else if(b.dataset.actie === 'controleer') melding(som.controleer());
+ });
+ kaart.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('input')){ e.preventDefault(); magFocus = true; melding(som.controleer()); } });
+ nieuw();
+ return kaart;
+}
+
+// Voor tests.
+export const _test = {maakOpgave, kolomSom, staartStappen};

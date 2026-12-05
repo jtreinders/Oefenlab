@@ -42,7 +42,7 @@
   // exact:'taal' = zoals in het Toetslab: spelling en accenten tellen, hoofdletters alleen bij hoofdletters:true
   function taalKey(s, hoofdletters) { var t = String(s == null ? '' : s).normalize('NFC').replace(/[’‘]/g, "'").trim().replace(/\s+/g, ' '); return hoofdletters ? t : t.toLocaleLowerCase(); }
   function exactKey(s, m) { s = SUBN(kaal(s)).replace(/[\s\-–]/g, ''); return m === 'formule' ? s : s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  function getal(s) { if (s == null) return NaN; var t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-'); if (!t) return NaN; if (/^-?[\d.]+,\d+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(',', '.'); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN; }
+  function getal(s) { if (s == null) return NaN; var t = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-'); if (!t) return NaN; var br = /^(-?\d+)\/(\d+)$/.exec(t); if (br) return +br[2] ? (+br[1]) / (+br[2]) : NaN; if (/^-?[\d.]+,\d+$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(',', '.'); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN; }
 
   /* ---------- lab bepalen ---------- */
   var param = new URLSearchParams(location.search).get('lab');

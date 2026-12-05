@@ -22,7 +22,7 @@ export const LABS = [
  L('delers-veelvouden','Delers en veelvouden','getallen','rk.g.022 rk.g.023',{klaar:true}),
  L('breuken','Breuken','getallen','b.recognize rk.g.024 rk.g.025 rk.g.054 b.equivalent b.simplify b.compare b.order rk.g.026',
   {klaar:true, extraVoorkennis:['delen']}),
- L('rekenen-met-breuken','Rekenen met breuken','getallen','b.add b.subtract rk.g.033 rk.g.034 rk.g.035',{klaar:true}),
+ L('rekenen-met-breuken','Rekenen met breuken','getallen','b.add b.subtract rk.g.033 rk.g.034 rk.g.035',{klaar:true, extraVoorkennis:['delers-veelvouden']}),
  L('kommagetallen','Kommagetallen','getallen','rk.g.036 rk.g.037 rk.g.038 rk.g.042 rk.g.043',{klaar:true, extraVoorkennis:['hele-getallen','breuken']}),
  L('rekenen-met-kommagetallen','Rekenen met kommagetallen','getallen','rk.g.039 rk.g.040 rk.g.041',{klaar:true, extraVoorkennis:['kommagetallen']}),
  L('negatieve-getallen','Negatieve getallen','getallen','rk.g.044 rk.g.045 rk.g.046 rk.m.009',{klaar:true, extraVoorkennis:['hele-getallen']}),
