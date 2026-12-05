@@ -3479,5 +3479,147 @@
       "onderdelen.js",
       "rekenen/info.html"
     ]
+  },
+  {
+    "id": "maatschappijleer-rijksbegroting",
+    "publicatiedatum": null,
+    "titel": "Jij bent minister van Financiën",
+    "omschrijving": "Maak zelf de Rijksbegroting met de echte cijfers van de Miljoenennota 2027. Kies welke belastingen omhoog of omlaag gaan, verdeel de uitgaven en blijf binnen de Europese regels.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/rijksbegroting/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1075
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/rijksbegroting/index.html",
+      "maatschappijleer/rijksbegroting/begroting.js"
+    ]
+  },
+  {
+    "id": "verkiezingen-regeren",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: nu ook regeren",
+    "omschrijving": "Na de formatie regeer je zelf: maak de begroting, krijg je wetten door de Tweede en de Eerste Kamer, overleef de Provinciale Statenverkiezing en houd je coalitie bij elkaar.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1076
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/regeren.js"
+    ]
+  },
+  {
+    "id": "verkiezingen-modi",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: speel tegen elkaar",
+    "omschrijving": "Speel het verkiezingsspel nu ook met z'n tweeën tegen elkaar of met de hele klas in groepen op het digibord. Op havo/vwo zijn er extra thema's over klimaat, natuur en Europa, en reken je zelf de zetels uit.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1077
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
+  },
+  {
+    "id": "toetslab-politiek-en-democratie",
+    "publicatiedatum": null,
+    "titel": "Oefentoets Politiek en democratie",
+    "omschrijving": "Oefen voor maatschappijleer met een nieuwe oefentoets over verkiezingen, de formatie, hoe een wet ontstaat, de bestuurslagen en de Rijksbegroting. Bij vier labs staat nu ook Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1078
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/politiek-en-democratie.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-gemeente",
+    "publicatiedatum": null,
+    "titel": "Jij bent wethouder van Financiën",
+    "omschrijving": "Maak de begroting van een gemeente sluitend: kies wat er met de ozb, het afval en het parkeergeld gebeurt, waar je meer of minder aan uitgeeft, en krijg een meerderheid in de gemeenteraad.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/gemeente/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1082
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/gemeente/index.html",
+      "maatschappijleer/gemeente/gemeente.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-nieuws",
+    "publicatiedatum": null,
+    "titel": "Hoe gaat een bericht viraal?",
+    "omschrijving": "Zie hoe een bericht zich verspreidt in een netwerk, controleer bronnen en ontwerp zelf de regels van een platform. Met een nieuwe oefentoets Nieuws en nepnieuws.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/nieuws/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1083
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/nieuws/index.html",
+      "maatschappijleer/nieuws/netwerk.js"
+    ]
+  },
+  {
+    "id": "voorpagina-uitgelicht",
+    "publicatiedatum": null,
+    "titel": "Een overzichtelijke voorpagina",
+    "omschrijving": "De voorpagina toont nu acht uitgelichte labs en de nieuwste onderdelen. Wil je alles zien? Kies een vak of de tegel Alle vakken.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Voorpagina",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      1079
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "img/homepage/alle-vakken.svg"
+    ]
   }
 ]

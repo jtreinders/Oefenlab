@@ -8,7 +8,7 @@
    Per lab:
      id        korte naam, komt in de link: leren/index.html?lab=stoffenlab
      titel     naam van het lab
-     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits
+     vak       wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | nederlands | engels | frans | duits | maatschappijleer
      bestand   het lab, gezien vanuit deze map
      oefen     (mag weg) hoe je in dat lab naar Oefenen gaat:
                'tab'  = de link naar Uitleg eindigt op tab=uitleg; vervang door tab=oefen
@@ -422,6 +422,25 @@ window.LEREN_LABS = [
 
   { id: 'enzymen', titel: 'Enzymen', vak: 'scheikunde', bestand: '../scheikunde/enzymen/index.html',
     banken: [{ bank: 'enzymen', ld: ['begrip', 'specifiek', 'activering', 'snelheid', 'omstandigheden', 'remmers'] }] },
+
+  /* ---------- maatschappijleer ---------- */
+  { id: 'zetels-verdelen', titel: 'Zetels verdelen', vak: 'maatschappijleer', bestand: '../maatschappijleer/zetels-verdelen/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['kiesstelsel', 'kiesdeler', 'voorkeur', 'formatie'] }] },
+
+  { id: 'wetgeving', titel: 'Wetgeving', vak: 'maatschappijleer', bestand: '../maatschappijleer/wetgeving/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['wetsroute', 'rechten', 'machten'] }] },
+
+  { id: 'bestuurslagen', titel: 'Bestuurslagen', vak: 'maatschappijleer', bestand: '../maatschappijleer/bestuurslagen/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['lagen', 'organen'] }] },
+
+  { id: 'rijksbegroting', titel: 'Rijksbegroting', vak: 'maatschappijleer', bestand: '../maatschappijleer/rijksbegroting/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['begroting', 'tekort'] }] },
+
+  { id: 'gemeente', titel: 'Gemeente', vak: 'maatschappijleer', bestand: '../maatschappijleer/gemeente/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['gemeente', 'lagen', 'organen'] }] },
+
+  { id: 'nieuws', titel: 'Nieuws en nepnieuws', vak: 'maatschappijleer', bestand: '../maatschappijleer/nieuws/index.html', oefen: 'tab',
+    banken: [{ bank: 'nieuws-en-media', ld: ['bron', 'signalen', 'verspreiding', 'maatregelen'] }] },
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
