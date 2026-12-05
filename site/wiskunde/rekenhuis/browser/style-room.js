@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),style=document.body.dataset.style,key=st
 const {assets}=await import(`./production-${style}.js`);
 let storage;try{storage=localStorage}catch{}
 const loaded=loadStyleRoom(storage,style);let game=loaded.state,writable=loaded.writable,selected='',drag=null,skipClick=false;
-const visual=(item,r,p,opts)=>$('compare').checked?resolveVisual(item,r,p,opts):assets[item.id]?.[r]??resolveVisual(item,r,p,opts);
+const visual=(item,r,p,opts)=>$('compare').checked?resolveVisual(item,r,p,{...opts,legacy:true}):assets[item.id]?.[r]??resolveVisual(item,r,p,opts);
 function tell(text){$('status').textContent=text;}
 function persist(){if(!writable){tell('Opslag is geblokkeerd of beschadigd. Deze vensterproef blijft speelbaar. Exporteer je kamer om haar te bewaren.');return;}try{storage.setItem(key,exportGame(game))}catch{writable=false;tell('Opslaan lukt niet. Exporteer je kamer om haar te bewaren.')}}
 function render(){

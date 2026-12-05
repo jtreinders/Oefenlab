@@ -1,15 +1,17 @@
 // Pure presentatiekeuze. Geen spelregels, opslag of DOM-nabewerking.
 import {gardenAssets} from './visual-assets.mjs';
 import {refreshAssets} from './production-gaming-cozy.mjs';
+import {urbanRefreshAssets} from './production-urban-refresh.mjs';
 import {product} from './config.mjs';
 export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
-export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0}={}){
+export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0,legacy=false}={}){
  if(profile==='cozy-trial'&&item.style==='cozy-nature')return {href:`assets/cozy-trial/${item.asset}-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  if(profile==='cozy-trial'&&item.id==='garden-path')return {href:`assets/cozy-trial/cozy-garden-path-${rotation}.svg`,size:item.visual.size,anchor:item.visual.anchor};
  // Alleen het bestaande artikel zelf krijgt de beeldupdate. Een andere
  // collectie of een expliciet gegeven beeldset behoudt haar eigen presentatie.
- const original=profile==='standard'?product(item.id):null;
- const refreshed=original?.style===item.style&&original?.visual===item.visual?refreshAssets[item.id]?.[rotation]:null;
+ const original=!legacy&&['standard','urban-trial'].includes(profile)?product(item.id):null;
+ const refreshed=original?.style===item.style&&original?.visual===item.visual
+  ?urbanRefreshAssets[item.id]?.[rotation]??(profile==='standard'?refreshAssets[item.id]?.[rotation]:null):null;
  const view=refreshed??visualProfiles[profile]?.[item.id]?.[rotation];
  if(view)return view;
  const v=item.visual;

@@ -89,7 +89,7 @@ test('explicit trials still take their old visual paths and unrelated products a
   }
   const gardenPath = product('garden-path');
   assert.equal(resolveVisual(gardenPath, 0, 'cozy-trial').href, 'assets/cozy-trial/cozy-garden-path-0.svg');
-  for (const id of ['urban-sofa', 'urban-sport-poster']) {
+  for (const id of ['garden-bench', 'garden-tree']) {
     const item = product(id);
     for (const r of item.rotations) assert.deepEqual(resolveVisual(item, r), legacy(item, r), id);
   }
