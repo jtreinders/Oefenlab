@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuws en nepnieuws</title>
+<meta name="description" content="Zie hoe een bericht zich verspreidt in een netwerk, controleer bronnen en ontdek wat de regels van een platform veranderen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto;max-height:min(58vh,460px)}
+.berichten{display:grid;gap:8px}
+.bericht{display:grid;gap:4px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.bericht[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
+.bericht .af{font-size:.82rem;color:var(--muted)}
+.post{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;margin:6px 0}
+.post .af{font-size:.85rem;color:var(--muted);font-weight:700}
+.regels{display:grid;gap:8px}
+.regels label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.regels label:has(input:checked){border-color:var(--vak);background:var(--wash)}
+.regels input{width:1.2em;height:1.2em;margin-top:3px;accent-color:var(--vak)}
+.regels span small{display:block;color:var(--muted)}
+.teller{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;padding:4px 14px}
+.teller div{border:2px solid var(--line);border-radius:10px;padding:6px}
+.teller b{display:block;font-size:1.4rem;color:var(--vak);font-variant-numeric:tabular-nums}
+.vbar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:4px 14px}
+.vbar2 input[type=range]{flex:1;min-width:120px;accent-color:var(--vak)}
+.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:10px}
+.bars{display:grid;gap:6px;margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(8em,auto) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bar .b{height:16px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.bar .b span{display:block;height:100%}
+@media (max-width:520px){.bar{grid-template-columns:minmax(6em,auto) minmax(0,1fr) 2.6em}.teller b{font-size:1.15rem}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Nieuws en nepnieuws <small>hoe gaat een bericht viraal?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=nieuws">Zo leer je dit</a>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Het netwerk">
+      <div class="stage" id="stage"><svg id="net" viewBox="0 0 400 384" role="img" aria-label=""></svg></div>
+      <div class="teller" id="teller" aria-live="polite"></div>
+      <div class="vbar2" id="speler"></div>
+      <div class="legend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Wat het lab laat zien.</b> Een verzonnen netwerk van 150 accounts in vijf groepen (klasgenoten, sportclub, gamers, buurtapp, ouders). Binnen een groep zijn veel verbindingen, tussen groepen weinig. Een bericht verspreidt zich ronde voor ronde: wie het ziet, deelt het met een bepaalde kans. Die kans is groter als het bericht veel emotie oproept en bij de groep past. Een deel van de mensen controleert de bron; een onwaar bericht van een onbetrouwbare bron delen zij niet.</p>
+    <p><b>Platformregels.</b> <i>Feed op meeste reacties</i>: emotionele berichten krijgen meer deelkans en het platform toont populaire berichten ook aan mensen die de afzender niet volgen. <i>Label na factcheck</i>: vanaf ronde 3 halveert de deelkans van een onwaar bericht. <i>Eerst lezen</i>: een vraag of je het bericht hebt gelezen en of het klopt; iets minder delen en meer broncontrole. <i>Doorstuurgrens</i>: elk account stuurt hoogstens naar 5 contacten door.</p>
+    <p><b>Wat het model niet doet.</b> De getallen zijn verzonnen en gekozen om het mechanisme te laten zien. Het lab voorspelt niets over echte platforms of echte berichten. Ook ware berichten kunnen zich snel verspreiden als ze emotie oproepen (zie het bericht over de brand); dat is bewust zo. Alle berichten, accounts en de gemeente Lindedam zijn verzonnen; er zit geen echte politiek in.</p>
+    <p><b>Onderbouwing.</b> Vosoughi, Roy en Aral (2018), <i>The spread of true and false news online</i>, Science 359: onware berichten verspreidden zich op Twitter verder, sneller en breder dan ware; ze waren vaker nieuw en riepen vaker verrassing, angst en afkeer op. Pennycook en anderen (2021), <i>Shifting attention to accuracy can reduce misinformation online</i>, Nature 592: een vraag over juistheid vermindert het delen van onware berichten. Wineburg en McGrew (Stanford History Education Group): factcheckers lezen lateraal, ze verlaten de site om te kijken wat andere bronnen zeggen. Leerdoelen: SLO-kerndoelen burgerschap (mediawijsheid) en het examenprogramma maatschappijleer (media en beïnvloeding).</p>
+  </details>
+</div>
+<script type="module">
+import {maakNetwerk,simuleer,gemiddeld,GROEPEN,BERICHTEN,STANDAARD,AFZENDERS,SIGNALEN,N} from './netwerk.js';
+import {maakOefenen,keuzestap,schud,kies} from '../oefenkern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='nieuws';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const NET=maakNetwerk();
+const B=id=>BERICHTEN.find(b=>b.id===id);
+const BRONNAAM={betrouwbaar:'bekende afzender',onbekend:'onbekende afzender',anoniem:'anoniem'};
+
+/* ---------- niveau en tabbladen ---------- */
+let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+const zetNiv=n=>{NIV=n;bewaar('niveau',n);document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
+zetNiv(NIV);
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'&&OEF.bezig())return;zetNiv(b.dataset.n);render();});
+let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
+function kiesTab(t){TAB=t;stopAlles();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){document.body.classList.remove('vraag-actief');$('#score').hidden=true;document.querySelectorAll('#niv button').forEach(b=>b.disabled=TAB==='oefen'&&OEF.bezig());({oefen:()=>OEF.render(),vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- het netwerk tekenen ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RUN=null,STAP=0,anim=null;
+function teken(status,{rest=false}={}){
+  let s='';
+  NET.forEach(k=>k.buren.forEach(j=>{if(j>k.i){const a=status&&status[k.i]===2&&status[j]>0,b=status&&status[j]===2&&status[k.i]>0;
+    s+=`<line x1="${k.x.toFixed(1)}" y1="${k.y.toFixed(1)}" x2="${NET[j].x.toFixed(1)}" y2="${NET[j].y.toFixed(1)}" stroke="${a||b?'#86198f':'#cbd5e1'}" stroke-opacity="${a||b?.6:.5}" stroke-width="${a||b?1.4:.7}"/>`;}}));
+  NET.forEach(k=>{const st=status?status[k.i]:(rest?1:0),c=GROEPEN[k.g].kleur;
+    if(st===0)s+=`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="4.2" fill="#e2e8f0" stroke="#94a3b8" stroke-width=".8"/>`;
+    else if(st===1)s+=`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="4.6" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="1"/>`;
+    else if(st===2)s+=`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="5.6" fill="${c}" stroke="#16233b" stroke-width="1.3"/>`;
+    else s+=`<g><circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="5.4" fill="#fff" stroke="#16233b" stroke-width="1.3"/><path d="M${(k.x-2.6).toFixed(1)} ${(k.y).toFixed(1)}l1.8 2l3.2-3.6" fill="none" stroke="#16233b" stroke-width="1.3"/></g>`;});
+  GROEPEN.forEach((g,gi)=>{const h=-Math.PI/2+gi*2*Math.PI/GROEPEN.length,x=200+118*Math.cos(h),y=192+118*Math.sin(h)+(Math.sin(h)<0?-60:64);
+    s+=`<text x="${x.toFixed(0)}" y="${(y+4).toFixed(0)}" font-size="12" font-weight="700" fill="${g.kleur}" text-anchor="middle">${esc(g.naam)}</text>`;});
+  $('#net').innerHTML=s;
+  const zien=status?status.filter(x=>x>0).length:0,deel=status?status.filter(x=>x===2).length:0,ctr=status?status.filter(x=>x===3).length:0;
+  $('#net').setAttribute('aria-label',status?`Netwerk van ${N} accounts. ${zien} zagen het bericht, ${deel} deelden het${ctr?`, ${ctr} controleerden de bron en deelden het niet`:''}.`:`Netwerk van ${N} accounts in ${GROEPEN.length} groepen.`);
+  $('#teller').innerHTML=status?`<div><b>${zien}</b>zagen het</div><div><b>${deel}</b>deelden het</div><div><b>${ctr}</b>checkten de bron</div>`:'';
+  $('#legenda').innerHTML=`<span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#e2e8f0" stroke="#94a3b8"/></svg>niet gezien</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#86198f" fill-opacity=".35" stroke="#86198f"/></svg>gezien</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#86198f" stroke="#16233b"/></svg>gedeeld</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#16233b"/><path d="M4.5 7l1.8 2l3.2-3.6" fill="none" stroke="#16233b"/></svg>bron gecheckt, niet gedeeld</span>`;
+}
+function stopAlles(){clearInterval(anim);anim=null;}
+function spelerHtml(){
+  if(!RUN){$('#speler').innerHTML='';return;}
+  const n=RUN.rondes.length;
+  $('#speler').innerHTML=`<button type="button" class="btn sec" id="pauze">${anim?'Pauzeren':'▶ Afspelen'}</button><label class="small" for="rstap">Ronde</label><input type="range" id="rstap" min="1" max="${n}" value="${STAP+1}" aria-valuetext="ronde ${STAP+1} van ${n}"><span class="small">${STAP+1} / ${n}</span>`;
+  $('#rstap').oninput=e=>{stopAlles();STAP=+e.target.value-1;toonStap();};
+  $('#pauze').onclick=()=>{if(anim){stopAlles();spelerHtml();}else speelAf(STAP>=n-1?0:STAP);};
+}
+function toonStap(){teken(RUN.rondes[STAP].status);spelerHtml();}
+function speelAf(vanaf=0){stopAlles();STAP=vanaf;if(reduce){STAP=RUN.rondes.length-1;toonStap();return;}
+  toonStap();anim=setInterval(()=>{if(STAP>=RUN.rondes.length-1){stopAlles();spelerHtml();return;}STAP++;toonStap();},650);spelerHtml();}
+
+/* ---------- Vrij proberen ---------- */
+let V=lees('vrij',{b:'citroen',regels:{...STANDAARD},run:1});
+function regelsHtml(){const r=V.regels;
+  return `<div class="regels"><div><span class="small" id="feedl"><b>Volgorde van de feed</b></span><br><span class="seg" role="group" aria-labelledby="feedl"><button type="button" data-feed="tijd" aria-pressed="${r.feed==='tijd'}">Nieuwste bovenaan</button><button type="button" data-feed="reacties" aria-pressed="${r.feed==='reacties'}">Meeste reacties bovenaan</button></span></div>
+    <label><input type="checkbox" data-r="label" ${r.label?'checked':''}><span>Label na een factcheck<small>Na een paar rondes krijgt een onwaar bericht het label "Klopt niet volgens factcheckers".</small></span></label>
+    <label><input type="checkbox" data-r="lees" ${r.lees?'checked':''}><span>Eerst lezen<small>Voor je deelt vraagt de app: "Heb je het gelezen? Denk je dat het klopt?"</small></span></label>
+    <label><input type="checkbox" data-r="limiet" ${r.limiet?'checked':''}><span>Doorstuurgrens<small>Je kunt een bericht naar hoogstens 5 contacten doorsturen.</small></span></label></div>`;}
+function renderVrij(){
+  const b=B(V.b);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Kies een bericht</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een bericht en plaats het. Rechts zie je ronde voor ronde wie het bericht ziet en wie het deelt. Verander daarna de regels van het platform en kijk wat er verandert. Alle berichten en accounts zijn verzonnen.</p></div></details></div>
+    <div class="berichten" role="group" aria-label="Berichten">${BERICHTEN.map(x=>`<button type="button" class="bericht" data-b="${x.id}" aria-pressed="${x.id===V.b}"><b>${esc(x.titel)}</b><span class="af">${esc(x.afzender)}</span></button>`).join('')}</div>
+    <div class="post"><div class="af">${esc(b.afzender)}</div><p>${esc(b.tekst)}</p></div>
+    <details class="info"><summary aria-label="Klopt dit bericht?"><span aria-hidden="true">?</span></summary><div><p>${b.waar?'Dit bericht klopt (in dit verzonnen voorbeeld).':'Dit bericht klopt niet.'} Emotie: ${b.emotie>=0.7?'hoog':b.emotie>=0.35?'gemiddeld':'laag'}. Bron: ${esc(BRONNAAM[b.bron])}.</p></div></details>
+    <div class="actions"><button type="button" class="btn" id="plaats">Plaats het bericht</button><button type="button" class="btn sec" id="opnieuw">Nog een keer (ander toeval)</button></div></section>
+  <section class="card"><h2>Jij ontwerpt het platform</h2>${regelsHtml()}
+    <div class="actions"><button type="button" class="btn sec" id="vergelijk">Vergelijk alle berichten (40 keer)</button></div><div id="verg" aria-live="polite"></div></section>`;
+  if(RUN&&RUN.b===V.b)toonStap();else{RUN=null;teken(null);spelerHtml();}
+  caption(b.titel,`${b.waar?'Waar':'Onwaar'} · emotie ${b.emotie>=0.7?'hoog':b.emotie>=0.35?'gemiddeld':'laag'} · ${BRONNAAM[b.bron]}`);
+  const save=()=>bewaar('vrij',V);
+  document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{V.b=x.dataset.b;save();stopAlles();RUN=null;renderVrij();document.querySelector(`[data-b="${V.b}"]`)?.focus();});
+  const plaats=()=>{RUN={...simuleer(NET,B(V.b),V.regels,V.run),b:V.b};speelAf(0);};
+  $('#plaats').onclick=plaats;
+  $('#opnieuw').onclick=()=>{V.run=(V.run%999)+1;save();plaats();};
+  document.querySelectorAll('[data-feed]').forEach(x=>x.onclick=()=>{V.regels.feed=x.dataset.feed;save();stopAlles();RUN=null;renderVrij();document.querySelector(`[data-feed="${V.regels.feed}"]`)?.focus();});
+  document.querySelectorAll('[data-r]').forEach(x=>x.onchange=()=>{V.regels[x.dataset.r]=x.checked;save();stopAlles();RUN=null;teken(null);spelerHtml();$('#verg').innerHTML='';});
+  $('#vergelijk').onclick=()=>{const res=BERICHTEN.map(x=>({x,g:gemiddeld(NET,x,V.regels,40).gezien})),max=Math.max(...res.map(r=>r.g),1);
+    $('#verg').innerHTML=`<p class="small">Gemiddeld aantal mensen (van de ${N}) dat het bericht zag, met de regels hierboven:</p><div class="bars">${res.map(r=>`<div class="bar"><span>${esc(r.x.titel)} ${r.x.waar?'':'<b>(onwaar)</b>'}</span><span class="b"><span style="width:${(r.g/max*100).toFixed(0)}%;background:${r.x.waar?'#17703f':'#b3261e'}"></span></span><span>${Math.round(r.g)}</span></div>`).join('')}</div>
+      <p class="small">Groen = klopt, rood = klopt niet. Verander een regel en vergelijk opnieuw.</p>`;};
+}
+
+/* ---------- Oefenen ---------- */
+const MAATREGELEN=[
+  {m:'Een label "Klopt niet volgens factcheckers"',w:'Mensen zien dat het bericht is gecontroleerd en delen het minder.'},
+  {m:'Een vraag "Heb je het gelezen? Denk je dat het klopt?"',w:'Mensen denken even na en checken vaker de bron.'},
+  {m:'Een grens aan doorsturen',w:'Een bericht gaat per keer naar minder mensen, dus verspreidt het zich langzamer.'},
+  {m:'De feed op tijd in plaats van op meeste reacties',w:'Emotionele berichten krijgen geen extra plek bovenaan.'},
+];
+const LATERAAL=[
+  {s:'Je ziet een filmpje met de tekst: "Morgen geen school, alle scholen in Lindedam dicht!"',ok:'Op de website van je school of de gemeente kijken of dat klopt'},
+  {s:'Een account zonder naam beweert dat een bekend drankje gevaarlijk is.',ok:'Zoeken wat betrouwbare nieuwsmedia en deskundigen erover zeggen'},
+  {s:'Een website die je niet kent, meldt groot nieuws over je sportclub.',ok:'Zoeken wie achter die website zit en of anderen het nieuws ook melden'},
+];
+const LATERAAL_FOUT=['Het bericht nog een keer heel goed lezen','Kijken hoeveel mensen het al hebben geliket','Het delen en vragen wat anderen ervan vinden'];
+function demoNet(){teken(null);$('#speler').innerHTML='';}
+function vraag(type,niv){
+  if(type==='afzender'){const x=kies(AFZENDERS);
+    return {tag:'wie zegt het?',ask:'Een bericht komt van deze afzender. Hoe betrouwbaar is dat?',big:x.t,samenvatting:x.t,
+      beeld(){demoNet();caption('Wie zegt het?','Vraag je altijd af: wie zit erachter, en kun je die persoon of organisatie erop aanspreken?');},
+      stappen:[keuzestap('Kies je oordeel','Een betrouwbare afzender heeft een naam, je weet wie het is en die kan fouten herstellen.',
+        [{t:'Waarschijnlijk betrouwbaar',ok:x.betr,fout:x.betr?'':x.waarom},{t:'Twijfelachtig: eerst controleren',ok:!x.betr,fout:x.betr?x.waarom:''}],{goedTekst:x.waarom})]};}
+  if(type==='signaal'){const goed=kies(SIGNALEN.filter(s=>s.sig)),fout=schud(SIGNALEN.filter(s=>!s.sig)).slice(0,3);
+    return {tag:'signalen',ask:'Welk kenmerk is een waarschuwingssignaal voor nepnieuws?',big:'Kies het signaal',samenvatting:goed.t,
+      beeld(){demoNet();caption('Signalen','Let op schreeuwerige taal, haast en een onbekende afzender.');},
+      stappen:[keuzestap('Kies het waarschuwingssignaal','Drie van de vier kenmerken passen juist bij betrouwbaar nieuws.',[{t:goed.t,ok:true},...fout.map(f=>({t:f.t,fout:'Dit past juist bij betrouwbaar nieuws.'}))])]};}
+  if(type==='lateraal'){const x=kies(LATERAAL);
+    return {tag:'broncontrole',ask:x.s,big:'Wat doe je eerst?',samenvatting:x.s,
+      beeld(){demoNet();caption('Lateraal lezen','Factcheckers kijken eerst wat andere bronnen zeggen.');},
+      stappen:[keuzestap('Kies wat je eerst doet','Factcheckers blijven niet in het bericht zelf hangen. Ze zoeken op wat andere, betrouwbare bronnen zeggen. Dat heet lateraal lezen.',
+        [{t:x.ok,ok:true},...LATERAAL_FOUT.map(t=>({t,fout:'Zo weet je nog steeds niet of het klopt. Kijk wat andere bronnen zeggen.'}))])]};}
+  if(type==='viraal'){
+    const paren=[['citroen','bieb','emotie'],['sporthal','slaap','emotie'],['brand','bieb','emotie']];const [a,b]=kies(paren).map(B);
+    const feed=kies(['tijd','reacties']),regels={...STANDAARD,feed},ga=gemiddeld(NET,a,regels,30).gezien,gb=gemiddeld(NET,b,regels,30).gezien,wint=ga>=gb?a:b;
+    return {tag:'viraal',ask:`Feed: ${feed==='tijd'?'nieuwste bovenaan':'meeste reacties bovenaan'}. Welk bericht komt waarschijnlijk bij de meeste mensen?`,big:`${a.titel} of ${b.titel}?`,samenvatting:`${a.id}-${b.id}-${feed}`,
+      beeld(){demoNet();caption('Welk bericht gaat verder?',`${a.titel}: "${a.tekst.slice(0,60)}…" — ${b.titel}: "${b.tekst.slice(0,60)}…"`);},
+      na(){RUN={...simuleer(NET,wint,regels,3),b:wint.id};STAP=RUN.rondes.length-1;toonStap();caption(wint.titel,`Gemiddeld ${Math.round(Math.max(ga,gb))} tegen ${Math.round(Math.min(ga,gb))} mensen.`);},
+      stappen:[keuzestap('Kies het bericht','Berichten die veel emotie oproepen (schrik, boosheid, verbazing) worden vaker gedeeld. Of het klopt, maakt daarbij minder uit.',
+        [{t:`${a.titel}: ${a.tekst}`,ok:wint===a,fout:'Dit bericht roept minder emotie op, dus wordt het minder vaak gedeeld.'},{t:`${b.titel}: ${b.tekst}`,ok:wint===b,fout:'Dit bericht roept minder emotie op, dus wordt het minder vaak gedeeld.'}],
+        {goedTekst:`In het model zagen gemiddeld ${Math.round(Math.max(ga,gb))} mensen "${wint.titel}", tegen ${Math.round(Math.min(ga,gb))} voor het andere bericht.`})]};}
+  if(type==='maatregel'){const x=kies(MAATREGELEN),fout=schud(MAATREGELEN.filter(m=>m!==x)).slice(0,2);
+    return {tag:'maatregelen',ask:'Wat doet deze maatregel van een platform?',big:x.m,samenvatting:x.m,
+      beeld(){demoNet();caption('Maatregelen','Probeer ze uit bij Vrij proberen.');},
+      stappen:[keuzestap('Kies wat de maatregel doet','Denk na: verandert de maatregel wat mensen zien, hoe snel het gaat, of of mensen nadenken?',[{t:x.w,ok:true},...fout.map(f=>({t:f.w,fout:'Dat doet een andere maatregel.'}))])]};}
+  // begrippen (havo/vwo)
+  const BEG=[{b:'Filterbubbel',u:'Je ziet vooral berichten die passen bij wat je al vindt, omdat het algoritme dat voor je kiest.'},{b:'Desinformatie',u:'Onjuiste informatie die met opzet wordt verspreid, bijvoorbeeld om mensen te misleiden.'},{b:'Misinformatie',u:'Onjuiste informatie die iemand verspreidt zonder te weten dat het niet klopt.'},{b:'Algoritme',u:'Rekenregels van een platform die bepalen welke berichten je ziet en in welke volgorde.'},{b:'Factcheck',u:'Een controle door journalisten of een bewering klopt.'}];
+  const x=kies(BEG),fout=schud(BEG.filter(y=>y!==x)).slice(0,3);
+  return {tag:'begrippen',ask:'Wat betekent dit begrip?',big:x.b,samenvatting:x.b,beeld(){demoNet();caption('Begrippen','');},
+    stappen:[keuzestap('Kies de betekenis','Let op het verschil tussen met opzet en per ongeluk.',[{t:x.u,ok:true},...fout.map(f=>({t:f.u,fout:`Dat is ${f.b.toLowerCase()}.`}))])]};
+}
+const LEVELS=[
+  {id:1,title:'Wie zegt het?',ex:'account zonder naam → twijfelachtig',desc:'Is deze afzender betrouwbaar?',type:'afzender'},
+  {id:2,title:'Signalen van nepnieuws',ex:'"Deel voordat het verwijderd wordt!"',desc:'Herken waarschuwingssignalen.',type:'signaal'},
+  {id:3,title:'Wat doe je eerst?',ex:'kijk wat andere bronnen zeggen',desc:'Broncontrole: lateraal lezen.',type:'lateraal'},
+  {id:4,title:'Wat gaat viraal?',ex:'veel emotie → vaker gedeeld',desc:'Welk bericht verspreidt zich verder?',type:'viraal'},
+  {id:5,title:'Maatregelen',ex:'doorstuurgrens → langzamer',desc:'Wat doet een maatregel van een platform?',type:'maatregel'},
+  {id:6,title:'Begrippen',ex:'filterbubbel, desinformatie',desc:'Ken de begrippen.',type:'begrip',havo:true},
+  {id:7,title:'Alles door elkaar',ex:'gemengd',desc:'Vragen uit alle onderdelen.',type:'mix'},
+];
+const OEF=maakOefenen({app:APP,levels:LEVELS,maakVraag:vraag,links:$('#left'),scoreEl:$('#score'),niveau:()=>NIV,
+  beeldStart(){RUN=null;teken(null);$('#speler').innerHTML='';caption('Oefenen','Kies een onderdeel.');}});
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+  {t:'Nieuws, misinformatie en desinformatie',p:'Niet alles wat je online ziet, klopt. <b>Misinformatie</b> is onjuiste informatie die iemand per ongeluk doorgeeft. <b>Desinformatie</b> is onjuiste informatie die iemand met opzet verspreidt, bijvoorbeeld om mensen bang of boos te maken, of om geld te verdienen.',d:null},
+  {t:'Een netwerk',p:'Iedereen zit in groepen: je klas, je sportclub, een buurtapp. Binnen een groep heb je veel contacten, met andere groepen minder. Een bericht verspreidt zich via die contacten: wie het deelt, laat het zien aan zijn eigen contacten.',d:{b:'bieb',r:{...STANDAARD}}},
+  {t:'Emotie en nieuwigheid',p:'Berichten die schrik, boosheid of verbazing oproepen, worden vaker gedeeld. Onderzoek naar berichten op Twitter liet zien dat onware berichten zich verder en sneller verspreidden dan ware: ze waren vaker nieuw en verrassend.',d:{b:'sporthal',r:{...STANDAARD}}},
+  {t:'Het algoritme',p:'Een platform kiest met rekenregels, een <b>algoritme</b>, welke berichten bovenaan je feed staan. Staan berichten met de meeste reacties bovenaan, dan krijgen emotionele berichten een extra duw. Ze komen ook bij mensen die de afzender niet volgen. Zie je steeds berichten die passen bij wat je al vindt, dan zit je in een <b>filterbubbel</b>.',d:{b:'sporthal',r:{...STANDAARD,feed:'reacties'}}},
+  {t:'Broncontrole',p:'Stel drie vragen. <b>Wie</b> zegt het? Welk <b>bewijs</b> is er? Wat zeggen <b>andere bronnen</b>? Factcheckers blijven niet in het bericht hangen, maar zoeken meteen wat anderen erover zeggen. Dat heet <b>lateraal lezen</b>.',d:{b:'citroen',r:{...STANDAARD,lees:true}}},
+  {t:'Maatregelen van platforms',p:'Platforms kunnen iets doen: een label na een <b>factcheck</b>, een vraag om eerst te lezen, een grens aan doorsturen, of een feed op tijd. Elke maatregel heeft ook een nadeel: ook belangrijk, waar nieuws gaat dan langzamer. Probeer het uit bij Vrij proberen.',d:{b:'citroen',r:{feed:'reacties',label:true,lees:true,limiet:true}}},
+  {t:'Waarom dit belangrijk is',p:'In een democratie kiezen mensen op basis van informatie. Daarom zijn <b>vrije pers</b> en betrouwbaar nieuws belangrijk. Desinformatie kan mensen tegen elkaar opzetten of verkiezingen beïnvloeden. Jij kunt helpen: controleer voor je deelt.',d:null},
+];
+let WI=0,speel=null;
+function stopW(){clearTimeout(speel);speel=null;}
+function renderUitleg(){
+  const w=WALK[WI];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card"><h2>Drie vragen voor je deelt</h2><ol><li><b>Wie</b> zegt het? Is de afzender bekend en aanspreekbaar?</li><li>Welk <b>bewijs</b> is er? Een bron, een datum, een link?</li><li>Wat zeggen <b>andere bronnen</b>? Melden betrouwbare media hetzelfde?</li></ol></section>`;
+  stopAlles();if(w.d){RUN={...simuleer(NET,B(w.d.b),w.d.r,2),b:null};STAP=RUN.rondes.length-1;toonStap();}else{RUN=null;teken(null);$('#speler').innerHTML='';}
+  caption(w.t,w.d?`Bericht: ${B(w.d.b).titel}`:'');
+  const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  $('#wvor').onclick=()=>{stopW();ga(WI-1);};$('#wvol').onclick=()=>{stopW();ga(WI+1);};
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stopW();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stopW();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stopW();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:6000);else{stopW();renderUitleg();}};speel=1;renderUitleg();door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&WI<WALK.length-1){stopW();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stopW();WI--;renderUitleg();}});
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
