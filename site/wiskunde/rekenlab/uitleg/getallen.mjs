@@ -156,7 +156,27 @@ export default {
   titel: 'Breuken op een getallenlijn',
   uitleg: 'De noemer zegt in hoeveel gelijke stukken je de afstand van 0 tot 1 verdeelt. De teller zegt hoeveel van die stukken je vanaf 0 naar rechts gaat.',
   voorbeeld: 'Zet 3/4 op de getallenlijn. Verdeel de afstand van 0 tot 1 in vier gelijke stukken. Tel vanaf 0 drie stukken naar rechts. Daar ligt 3/4.',
+  stappen: [
+   'Verdeel de afstand van 0 tot 1 in 4 gelijke stukken. De noemer is 4.',
+   'Tel vanaf 0 drie stukken naar rechts. De teller is 3.',
+   'Daar ligt 3/4. Het ligt tussen 1/2 en 1.'
+  ],
   valkuil: 'Tel de stukjes tussen de streepjes. Het streepje bij 0 is je startpunt.'
+ },
+ 'b.recognize': {
+  titel: 'Breuken herkennen',
+  voorkennis: 'Een geheel kun je in gelijke delen verdelen, zoals een reep chocola in blokjes.',
+  uitleg: 'Een breuk zegt welk deel van het geheel je hebt. Het getal onder de streep heet de noemer: zoveel gelijke delen heeft het geheel. Het getal boven de streep heet de teller: zoveel delen neem je.',
+  voorbeeld: 'Een strook is verdeeld in 5 gelijke delen. Er zijn 3 delen gekleurd. Welke breuk hoort erbij?',
+  stappen: [
+   'Tel alle gelijke delen: 5. Dat is de noemer.',
+   'Tel de gekleurde delen: 3. Dat is de teller.',
+   'De breuk is 3/5: drie van de vijf delen.'
+  ],
+  valkuil: 'Zet de gekleurde delen niet tegenover de witte delen. 3/2 is fout. De noemer telt álle delen.',
+  oefenen: 'Je leest een breuk af bij een strook of op een getallenlijn.',
+  toepassen: 'Een pizza in 8 stukken, waarvan er 3 op zijn: je hebt 3/8 deel gegeten.',
+  herhalen: 'Teken morgen een strook van 6 delen en kleur er 4. Schrijf de breuk erbij.'
  },
  'rk.g.001': {
   titel: 'Aantallen en nul begrijpen',

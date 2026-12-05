@@ -3176,5 +3176,24 @@
       "wiskunde/rekenlab/browser/opgaven5d/runtime.js",
       "wiskunde/rekenlab/browser/opgaven5d/index.js"
     ]
+  },
+  {
+    "id": "rekenen-breuken-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rekenen, Breuken met uitleg in stappen",
+    "omschrijving": "Het eerste losse rekenlab staat online: Rekenen, Breuken. De uitleg laat elke stap zien met een bewegende tekening. Je kunt de stappen zelf doorlopen of laten afspelen. Bovenaan zie je wat je al moet kunnen en wat je hierna kunt oefenen. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/breuken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/breuken.html",
+      "wiskunde/rekenlab/uitleg/speler.mjs",
+      "wiskunde/rekenlab/uitleg/beelden-breuken.mjs"
+    ]
   }
 ]

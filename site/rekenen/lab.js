@@ -1,0 +1,56 @@
+// Bouwt een rekenlab "Rekenen, …": Rekenlab-onderdeel plus voorkennis en vervolg.
+// Gebruik in rekenen/<id>.html:  import {startRekenLab} from './lab.js'; startRekenLab('<id>');
+import {labPerId, leerlijn} from './labs.js';
+
+const REKENLAB = '../wiskunde/rekenlab/';
+
+function link(href, tekst){
+ const a = document.createElement('a');
+ a.href = href; a.textContent = tekst; a.className = 'rk-lablink';
+ return a;
+}
+
+function labLink(lab){
+ if(lab.klaar) return link(`${lab.id}.html`, lab.titel);
+ const eerste = lab.vaardigheden[0];
+ return link(`${REKENLAB}index.html?vaardigheid=${encodeURIComponent(eerste)}&tab=uitleg`, lab.titel);
+}
+
+function rij(kop, items){
+ const p = document.createElement('div');
+ p.className = 'rk-rij';
+ const k = document.createElement('strong');
+ k.textContent = kop + ' ';
+ p.append(k);
+ if(!items.length){ p.append('Je kunt hier meteen beginnen.'); return p; }
+ items.forEach((item, i) => { if(i) p.append(' · '); p.append(item); });
+ return p;
+}
+
+export async function startRekenLab(labId){
+ const root = document.getElementById('rekenen');
+ const status = root.querySelector('[role="status"]');
+ try {
+  const lab = labPerId.get(labId);
+  if(!lab) throw new Error('Onbekend lab');
+  const [{mountRekenlab}, {skills}] = await Promise.all([
+   import(`${REKENLAB}browser/onderdeel.js`),
+   import(`${REKENLAB}browser/skills.js`)
+  ]);
+  const {voorkennis, vervolg} = leerlijn(labId, skills);
+  await mountRekenlab(root, {titel:`Rekenen, ${lab.titel}`, vaardigheden:lab.vaardigheden});
+
+  const blok = document.createElement('nav');
+  blok.className = 'ol-card rk-leerlijn';
+  blok.setAttribute('aria-label', 'Voorkennis en vervolg');
+  blok.append(rij('Wat moet je al kunnen?', voorkennis.map(labLink)));
+  const verder = vervolg.map(labLink);
+  for(const [titel, pad] of lab.wiskunde || []) verder.push(link(`../${pad}`, `${titel} (Wiskunde)`));
+  blok.append(rij('Hierna:', verder));
+  blok.append(rij('Alles door elkaar:', [link(`${REKENLAB}index.html`, 'Rekenen'), link('start/index.html', 'Rekenhuis')]));
+  const titel = root.querySelector('h1');
+  if(titel) titel.after(blok); else root.prepend(blok);
+ } catch {
+  if(status) status.textContent = 'Dit rekenlab kon niet laden. Vernieuw de pagina.';
+ }
+}

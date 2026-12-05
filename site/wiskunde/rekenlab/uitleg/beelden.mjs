@@ -1,0 +1,129 @@
+// Beeldbouwers voor de stappenspeler.
+// Een scène is {items:[...]} met per item een `soort` en een `id`.
+// Items met hetzelfde id in twee stappen worden vloeiend in elkaar overgezet:
+// getallen schuiven mee, nieuwe items verschijnen en verdwenen items vervagen.
+// Kleuren komen uit CSS (klassen sb-*), zodat de vakkleur van de pagina geldt.
+
+export const BREEDTE = 600;
+export const HOOGTE = 240;
+
+const esc = tekst => String(tekst ?? '')
+ .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const r = getal => Math.round(getal * 10) / 10;
+
+function strook(it){
+ const {x=50,y=60,b=500,h=44,delen=1,gekleurd=0,label='',zicht=1,nummers=false,markeer=0} = it;
+ const n = Math.max(1, Math.round(delen));
+ const stuk = b / n;
+ let s = `<g class="sb-strook" opacity="${r(zicht)}">`;
+ s += `<rect class="sb-leeg" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${h}" rx="4"/>`;
+ const deel = Math.max(1e-9, delen);
+ const vul = Math.max(0, Math.min(gekleurd / deel, 1)) * b;
+ if(vul > 0) s += `<rect class="sb-vul" x="${r(x)}" y="${r(y)}" width="${r(vul)}" height="${h}" rx="4"/>`;
+ if(markeer > 0) s += `<rect class="sb-markeer" x="${r(x)}" y="${r(y - 4)}" width="${r(Math.min(markeer / deel, 1) * b)}" height="${h + 8}" rx="6"/>`;
+ for(let i = 1; i < n; i++) s += `<line class="sb-deel" x1="${r(x + i * stuk)}" y1="${r(y)}" x2="${r(x + i * stuk)}" y2="${r(y + h)}"/>`;
+ s += `<rect class="sb-rand" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${h}" rx="4"/>`;
+ if(nummers) for(let i = 0; i < n; i++) s += `<text class="sb-klein" x="${r(x + (i + .5) * stuk)}" y="${r(y + h + 18)}" text-anchor="middle">${i + 1}</text>`;
+ if(label) s += `<text class="sb-tekst" x="${r(x + b + 12)}" y="${r(y + h / 2 + 6)}">${esc(label)}</text>`;
+ return s + '</g>';
+}
+
+function getallenlijn(it){
+ const {x=50,y=130,b=500,min=0,max=1,stappen=1,labels=[],punten=[],sprong=null,zicht=1} = it;
+ const pos = v => x + (v - min) / (max - min) * b;
+ const n = Math.max(1, Math.round(stappen));
+ let s = `<g class="sb-lijn" opacity="${r(zicht)}">`;
+ s += `<line class="sb-as" x1="${r(x - 10)}" y1="${r(y)}" x2="${r(x + b + 16)}" y2="${r(y)}"/>`;
+ s += `<path class="sb-as-punt" d="M${r(x + b + 16)} ${r(y)} l-10 -6 v12 z"/>`;
+ for(let i = 0; i <= n; i++){
+  const px = x + i * b / n;
+  s += `<line class="sb-streep" x1="${r(px)}" y1="${r(y - 10)}" x2="${r(px)}" y2="${r(y + 10)}"/>`;
+ }
+ for(const {v,t} of labels) s += `<text class="sb-klein" x="${r(pos(v))}" y="${r(y + 32)}" text-anchor="middle">${esc(t)}</text>`;
+ if(sprong){
+  const {van=min,naar=min,aantal=1} = sprong;
+  const k = Math.max(1, Math.round(aantal));
+  const w = (naar - van) / k;
+  for(let i = 0; i < k; i++){
+   const a = pos(van + i * w), z = pos(van + (i + 1) * w);
+   if(Math.abs(z - a) < 1) continue;
+   s += `<path class="sb-sprong" d="M${r(a)} ${r(y - 12)} Q${r((a + z) / 2)} ${r(y - 52)} ${r(z)} ${r(y - 12)}"/>`;
+  }
+ }
+ for(const {v,t='',zicht: pz=1} of punten){
+  s += `<g opacity="${r(pz)}"><circle class="sb-punt" cx="${r(pos(v))}" cy="${r(y)}" r="9"/>`;
+  if(t) s += `<text class="sb-tekst sb-vet" x="${r(pos(v))}" y="${r(y - 22)}" text-anchor="middle">${esc(t)}</text>`;
+  s += '</g>';
+ }
+ return s + '</g>';
+}
+
+function breuk(it){
+ const {x=300,y=120,teller='',noemer='',grootte=30,zicht=1,nadruk=''} = it;
+ const b = Math.max(String(teller).length, String(noemer).length) * grootte * .62 + 10;
+ const tk = nadruk === 'teller' ? ' sb-nadruk' : '', nk = nadruk === 'noemer' ? ' sb-nadruk' : '';
+ return `<g opacity="${r(zicht)}">` +
+  `<text class="sb-tekst sb-vet${tk}" x="${r(x)}" y="${r(y - 8)}" font-size="${grootte}" text-anchor="middle">${esc(teller)}</text>` +
+  `<line class="sb-breukstreep" x1="${r(x - b / 2)}" y1="${r(y)}" x2="${r(x + b / 2)}" y2="${r(y)}"/>` +
+  `<text class="sb-tekst sb-vet${nk}" x="${r(x)}" y="${r(y + grootte * .95)}" font-size="${grootte}" text-anchor="middle">${esc(noemer)}</text></g>`;
+}
+
+function tekst(it){
+ const {x=300,y=40,t='',grootte=20,anker='middle',zicht=1,vet=false,nadruk=false} = it;
+ return `<text class="sb-tekst${vet ? ' sb-vet' : ''}${nadruk ? ' sb-nadruk' : ''}" x="${r(x)}" y="${r(y)}" font-size="${grootte}" text-anchor="${anker}" opacity="${r(zicht)}">${esc(t)}</text>`;
+}
+
+function pijl(it){
+ const {x1=0,y1=0,x2=0,y2=0,t='',zicht=1,boog=0} = it;
+ const mx = (x1 + x2) / 2 + boog, my = (y1 + y2) / 2;
+ const hoek = Math.atan2(y2 - my, x2 - mx);
+ const kop = (a) => `${r(x2 - 11 * Math.cos(hoek + a))} ${r(y2 - 11 * Math.sin(hoek + a))}`;
+ let s = `<g opacity="${r(zicht)}"><path class="sb-pijl" d="M${r(x1)} ${r(y1)} Q${r(mx)} ${r(my)} ${r(x2)} ${r(y2)}"/>`;
+ s += `<path class="sb-pijlkop" d="M${r(x2)} ${r(y2)} L${kop(.45)} L${kop(-.45)} z"/>`;
+ if(t && boog) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx + boog * .35 + 8)}" y="${r(my + 6)}" font-size="18">${esc(t)}</text>`;
+ else if(t) s += `<text class="sb-tekst sb-vet sb-nadruk" x="${r(mx)}" y="${r(my - 12)}" font-size="18" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+function lijnstuk(it){
+ const {x1=0,y1=0,x2=0,y2=0,zicht=1,stippel=true} = it;
+ return `<line class="sb-hulplijn${stippel ? ' sb-stippel' : ''}" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}" opacity="${r(zicht)}"/>`;
+}
+
+export const bouwers = {strook, getallenlijn, breuk, tekst, pijl, lijnstuk};
+
+export function tekenScene(scene){
+ const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
+ return delen;
+}
+
+// ---- overgangen -------------------------------------------------------
+function mengWaarde(a, b, t){
+ if(typeof a === 'number' && typeof b === 'number') return a + (b - a) * t;
+ if(Array.isArray(a) && Array.isArray(b)){
+  return b.map((bi, i) => i < a.length ? mengWaarde(a[i], bi, t) : mengWaarde(fadeIn(bi), bi, t));
+ }
+ if(a && b && typeof a === 'object' && typeof b === 'object'){
+  const uit = {};
+  for(const k of new Set([...Object.keys(a), ...Object.keys(b)])){
+   const av = k in a ? a[k] : (k === 'zicht' ? 1 : undefined);
+   const bv = k in b ? b[k] : (k === 'zicht' ? 1 : undefined);
+   uit[k] = av !== undefined && bv !== undefined ? mengWaarde(av, bv, t) : (bv !== undefined ? bv : av);
+  }
+  return uit;
+ }
+ return t < .5 ? a : b;
+}
+const fadeIn = it => (it && typeof it === 'object' && !Array.isArray(it)) ? {...it, zicht: 0} : it;
+
+export function mengScenes(van, naar, t){
+ const oud = new Map((van?.items || []).map(it => [it.id, it]));
+ const items = [];
+ for(const it of naar?.items || []){
+  const vorig = oud.get(it.id);
+  items.push(vorig && vorig.soort === it.soort ? mengWaarde(vorig, it, t) : mengWaarde({...it, zicht: 0}, it, t));
+  oud.delete(it.id);
+ }
+ for(const it of oud.values()) items.push({...it, zicht: (it.zicht ?? 1) * (1 - t)});
+ return {items};
+}

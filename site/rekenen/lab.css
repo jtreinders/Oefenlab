@@ -1,0 +1,4 @@
+/* Voorkennis- en vervolgblok van de rekenlabs (rekenen/lab.js). */
+.rk-leerlijn{margin:0 0 16px;padding:12px 16px}
+.rk-leerlijn .rk-rij{margin:2px 0;line-height:1.6}
+.rk-lablink{color:var(--vak);font-weight:700}

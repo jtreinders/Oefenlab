@@ -1,0 +1,27 @@
+/* Stappenspeler in het tabblad Uitleg (zie uitleg/speler.mjs). */
+.stappenspeler{margin:16px 0;border:1px solid var(--ol-line);border-radius:12px;background:#fff;padding:12px;max-width:760px}
+.stappenspeler .sp-beeld{display:block;width:100%;height:auto;max-height:340px}
+.stappenspeler figcaption{margin-top:8px}
+.stappenspeler .sp-teller{margin:0;font-size:15px;color:var(--ol-soft)}
+.stappenspeler .sp-tekst{margin:4px 0 10px;min-height:3em;font-weight:700}
+.stappenspeler .sp-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.stappenspeler .sp-knoppen button{min-height:44px}
+.sb-leeg{fill:#fff}
+.sb-rand{fill:none;stroke:var(--ol-ink);stroke-width:2}
+.sb-vul{fill:var(--vak);opacity:.75}
+.sb-markeer{fill:none;stroke:#8a5a00;stroke-width:3;stroke-dasharray:6 4}
+.sb-deel{stroke:var(--ol-ink);stroke-width:1.5}
+.sb-as,.sb-streep{stroke:var(--ol-ink);stroke-width:2}
+.sb-as-punt{fill:var(--ol-ink)}
+.sb-sprong{fill:none;stroke:var(--vak);stroke-width:2.5}
+.sb-punt{fill:var(--vak);stroke:#fff;stroke-width:2}
+.sb-tekst{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:18px}
+.sb-klein{fill:var(--ol-ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:15px}
+.sb-vet{font-weight:700}
+.sb-nadruk{fill:#8a5a00}
+.sb-breukstreep{stroke:var(--ol-ink);stroke-width:2.5}
+.sb-pijl{fill:none;stroke:#8a5a00;stroke-width:2.5}
+.sb-pijlkop{fill:#8a5a00}
+.sb-hulplijn{stroke:var(--ol-soft);stroke-width:2}
+.sb-stippel{stroke-dasharray:5 5}
+.stap-tekstlijst{margin-top:6px}
