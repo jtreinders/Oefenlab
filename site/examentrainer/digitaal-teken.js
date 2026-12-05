@@ -97,7 +97,7 @@
     ["punt", "Punt", '<circle cx="12" cy="12" r="4" fill="currentColor"/>'],
     ["lijn", "Rechte lijn (draad)", '<path d="M4 19 20 5"/><circle cx="4" cy="19" r="1.8" fill="currentColor"/><circle cx="20" cy="5" r="1.8" fill="currentColor"/>'],
     ["pijl", "Pijl (kracht)", '<path d="M4 19 19 6M12 6h7v7"/>'],
-    ["kromme", "Vrije lijn", '<path d="M3 18c4-12 8 4 11-4s4-8 7-7"/>'],
+    ["kromme", "Kromme lijn (trek het midden opzij)", '<path d="M4 19Q6 5 20 5"/><circle cx="4" cy="19" r="1.8" fill="currentColor"/><circle cx="20" cy="5" r="1.8" fill="currentColor"/>'],
     ["tekst", "Tekst of kruisje", '<path d="M6 6h12M12 6v13"/>'],
     ["symbool", "Elektrische symbolen", '<path d="M2 12h5M17 12h5M7 8h10v8H7z"/>'],
     ["gum", "Gum (klik op iets om het weg te halen)", '<path d="M14 4l6 6-9 9H6l-3-3z M9 9l6 6"/>']
@@ -157,6 +157,10 @@
       else if (v.t === "l" || v.t === "a") {
         el("line", { x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2, stroke: kleur, "stroke-width": sw, "stroke-linecap": "round", "marker-end": v.t === "a" ? "url(#" + mk.id + ")" : "" }, g);
         el("line", { x1: v.x1, y1: v.y1, x2: v.x2, y2: v.y2, stroke: "transparent", "stroke-width": 18, class: "dg-raak" }, g);
+      } else if (v.t === "q") {
+        var dq = "M" + v.x1 + " " + v.y1 + "Q" + v.cx + " " + v.cy + " " + v.x2 + " " + v.y2;
+        el("path", { d: dq, fill: "none", stroke: kleur, "stroke-width": sw, "stroke-linecap": "round" }, g);
+        el("path", { d: dq, fill: "none", stroke: "transparent", "stroke-width": 18, class: "dg-raak" }, g);
       } else if (v.t === "k") {
         var d = v.pts.map(function (p, j) { return (j ? "L" : "M") + p[0] + " " + p[1]; }).join("");
         el("path", { d: d, fill: "none", stroke: kleur, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
@@ -189,6 +193,10 @@
       var b = g.getBBox();
       el("rect", { x: b.x - 6, y: b.y - 6, width: b.width + 12, height: b.height + 12, fill: "none", stroke: "#2b8fd6", "stroke-width": 2, "stroke-dasharray": "6 4" }, keuze);
       var v = vormen[gekozen];
+      if (v.t === "q") {   // greep in het midden: trek opzij om de lijn krom te maken (zoals bij het digitale examen)
+        var m = midden(v);
+        el("circle", { cx: m[0], cy: m[1], r: 11, fill: "#2b8fd6", stroke: "#fff", "stroke-width": 3, class: "dg-greep" }, keuze);
+      }
       knoppen = document.createElement("div");
       knoppen.className = "dg-keuzeknoppen";
       knoppen.innerHTML = (v.t === "s" ? '<button type="button" data-k="links" aria-label="Draai linksom" title="Draai linksom">↶</button><button type="button" data-k="rechts" aria-label="Draai rechtsom" title="Draai rechtsom">↷</button>' : "") +
@@ -212,8 +220,11 @@
       v.r = (((v.r || 0) + dg) % 360 + 360) % 360; draai = v.r; wijzig();
     }
     function verwijder(i) { vormen.splice(i, 1); gekozen = -1; wijzig(); doek.focus({ preventScroll: true }); }
+    function midden(v) { return [(v.x1 + 2 * v.cx + v.x2) / 4, (v.y1 + 2 * v.cy + v.y2) / 4]; }
+    function buig(v, mx, my) { v.cx = r1(2 * mx - (v.x1 + v.x2) / 2); v.cy = r1(2 * my - (v.y1 + v.y2) / 2); }
     function verschuif(v, dx, dy) {
       if (v.t === "p" || v.t === "x" || v.t === "s") { v.x = r1(v.x + dx); v.y = r1(v.y + dy); }
+      else if (v.t === "q") { v.x1 = r1(v.x1 + dx); v.y1 = r1(v.y1 + dy); v.x2 = r1(v.x2 + dx); v.y2 = r1(v.y2 + dy); v.cx = r1(v.cx + dx); v.cy = r1(v.cy + dy); }
       else if (v.t === "l" || v.t === "a") { v.x1 = r1(v.x1 + dx); v.y1 = r1(v.y1 + dy); v.x2 = r1(v.x2 + dx); v.y2 = r1(v.y2 + dy); }
       else if (v.t === "k") v.pts = v.pts.map(function (p) { return [r1(p[0] + dx), r1(p[1] + dy)]; });
     }
@@ -233,7 +244,7 @@
     function vang(p) {
       var best = null, d0 = VANG;
       vormen.forEach(function (v) {
-        var pts = v.t === "s" ? aansluitingen(v) : v.t === "l" ? [[v.x1, v.y1], [v.x2, v.y2]] : v.t === "p" ? [[v.x, v.y]] : [];
+        var pts = v.t === "s" ? aansluitingen(v) : v.t === "l" || v.t === "q" ? [[v.x1, v.y1], [v.x2, v.y2]] : v.t === "p" ? [[v.x, v.y]] : [];
         pts.forEach(function (q) { var d = Math.hypot(q[0] - p.x, q[1] - p.y); if (d < d0) { d0 = d; best = { x: q[0], y: q[1] }; } });
       });
       if (best) return best;
@@ -250,7 +261,7 @@
       punt: "Klik waar het punt moet komen.",
       lijn: "Sleep van begin naar eind, of klik op het begin en daarna op het eind. Een draad klikt vast aan een symbool.",
       pijl: "Sleep vanaf het aangrijpingspunt in de richting van de kracht. Meet de lengte met de meetlat.",
-      kromme: "Teken met ingedrukte muisknop of vinger. Met het toetsenbord: Enter zet een punt, Esc maakt de lijn af.",
+      kromme: "Trek eerst een lijn van punt naar punt. Pak dan het blauwe rondje in het midden en trek het opzij: zo maak je de lijn krom. Met het toetsenbord: Enter begin en eind, daarna buigen met de pijltjes.",
       tekst: "Klik waar de tekst moet komen, typ en druk op Enter. Een kruisje is de letter x.",
       symbool: "Kies een symbool en klik waar het moet komen. Daarna draai je het met ↶ ↷.",
       gum: "Klik op een lijn, punt, tekst of symbool om het weg te halen."
@@ -317,17 +328,14 @@
       if (tool === "punt") { var v = vang(p); vormen.push({ t: "p", x: r1(v.x), y: r1(v.y) }); wijzig(); }
       else if (tool === "tekst") vraagTekst(p.x, p.y);
       else if (tool === "symbool") zetSymbool(p);
-      else if (tool === "lijn" || tool === "pijl") {
-        var q = tool === "lijn" ? vang(p) : p;
+      else if (tool === "lijn" || tool === "pijl" || tool === "kromme") {
+        var q = tool !== "pijl" ? vang(p) : p;
         if (!bezig) { bezig = { x: q.x, y: q.y }; toonVoorbeeld(q); hint.textContent = "Kies nu het eindpunt."; }
         else { maakLijn(bezig, q); bezig = null; voorbeeld.innerHTML = ""; hint.textContent = HINT[tool]; }
-      } else if (tool === "kromme") {
-        if (!bezig) bezig = { pts: [] };
-        bezig.pts.push([r1(p.x), r1(p.y)]); toonVoorbeeld(p);
       } else if (tool === "kies") {
         var dichtst = -1, dmin = 6 * MM;
         vormen.forEach(function (v, i) {
-          var c = v.t === "l" || v.t === "a" ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : v.t === "k" ? v.pts[0] : [v.x, v.y];
+          var c = v.t === "l" || v.t === "a" ? [(v.x1 + v.x2) / 2, (v.y1 + v.y2) / 2] : v.t === "q" ? midden(v) : v.t === "k" ? v.pts[0] : [v.x, v.y];
           var d = Math.hypot(c[0] - p.x, c[1] - p.y); if (d < dmin) { dmin = d; dichtst = i; }
         });
         kiesVorm(dichtst);
@@ -335,23 +343,27 @@
     }
     function maakLijn(a, b) {
       if (Math.hypot(b.x - a.x, b.y - a.y) < 4) return;
+      if (tool === "kromme") {   // eerst recht; daarna buigen met de greep in het midden
+        vormen.push({ t: "q", x1: r1(a.x), y1: r1(a.y), x2: r1(b.x), y2: r1(b.y), cx: r1((a.x + b.x) / 2), cy: r1((a.y + b.y) / 2) });
+        gekozen = vormen.length - 1; wijzig();
+        hint.textContent = "Pak het blauwe rondje in het midden en trek het opzij, omhoog of omlaag.";
+        return;
+      }
       vormen.push({ t: tool === "pijl" ? "a" : "l", x1: r1(a.x), y1: r1(a.y), x2: r1(b.x), y2: r1(b.y) }); wijzig();
     }
     function toonVoorbeeld(p) {
       voorbeeld.innerHTML = "";
       if (!bezig) return;
-      if (bezig.pts) tekenVorm({ t: "k", pts: bezig.pts.concat([[p.x, p.y]]) }, -1, voorbeeld);
-      else tekenVorm({ t: tool === "pijl" ? "a" : "l", x1: bezig.x, y1: bezig.y, x2: p.x, y2: p.y }, -1, voorbeeld);
-    }
-    function maakKrommeAf() {
-      if (bezig && bezig.pts && bezig.pts.length > 1) { vormen.push({ t: "k", pts: bezig.pts }); wijzig(); }
-      bezig = null; voorbeeld.innerHTML = "";
+      tekenVorm({ t: tool === "pijl" ? "a" : "l", x1: bezig.x, y1: bezig.y, x2: p.x, y2: p.y }, -1, voorbeeld);   // kromme begint recht
     }
     var sleep = null;
     doek.addEventListener("pointerdown", function (e) {
       if (e.target === invoer || e.button) return;
       e.preventDefault(); doek.focus({ preventScroll: true });
       var p = punt(e); kruis.style.display = "none";
+      if (e.target.classList && e.target.classList.contains("dg-greep")) {   // midden van een kromme beetpakken
+        sleep = { buig: gekozen }; doek.setPointerCapture(e.pointerId); return;
+      }
       var g = e.target.closest && e.target.closest("g[data-i]");
       var raak = g && laag.contains(g) ? +g.getAttribute("data-i") : -1;
       if (tool === "gum") { if (raak >= 0) { vormen.splice(raak, 1); gekozen = -1; wijzig(); } return; }
@@ -360,8 +372,14 @@
         if (raak >= 0) { sleep = { verplaats: raak, van: p, oud: JSON.stringify(vormen[raak]) }; doek.setPointerCapture(e.pointerId); }
         return;
       }
-      if (tool === "kromme") { bezig = { pts: [[r1(p.x), r1(p.y)]] }; sleep = { kromme: true }; }
-      else if ((tool === "lijn" || tool === "pijl") && !bezig) { var q = tool === "lijn" ? vang(p) : p; bezig = { x: q.x, y: q.y }; sleep = { start: q }; }
+      if (tool === "kromme" && !bezig && raak >= 0 && vormen[raak].t === "q") {   // kromme aanklikken: kiezen en meteen buigen
+        var mq = midden(vormen[raak]);
+        if (Math.hypot(mq[0] - p.x, mq[1] - p.y) < 4 * MM) { kiesVorm(raak); sleep = { buig: raak }; doek.setPointerCapture(e.pointerId); return; }
+      }
+      if ((tool === "lijn" || tool === "pijl" || tool === "kromme") && !bezig) {
+        if (tool === "kromme") { gekozen = -1; tekenKeuze(); }
+        var q = tool !== "pijl" ? vang(p) : p; bezig = { x: q.x, y: q.y }; sleep = { start: q };
+      }
       else { plaats(p); return; }
       doek.setPointerCapture(e.pointerId);
     });
@@ -373,22 +391,19 @@
         if (raster && basis.t === "s") { var h = inHokje(basis); basis.x = h.x; basis.y = h.y; }
         void v; teken(); return;
       }
+      if (sleep && sleep.buig != null) { buig(vormen[sleep.buig], p.x, p.y); teken(); return; }
       if (!bezig) return;
-      if (sleep && sleep.kromme) {
-        var l = bezig.pts[bezig.pts.length - 1];
-        if (Math.hypot(p.x - l[0], p.y - l[1]) > 3) bezig.pts.push([r1(p.x), r1(p.y)]);
-      }
-      toonVoorbeeld(tool === "lijn" ? vang(p) : p);
+      toonVoorbeeld(tool !== "pijl" ? vang(p) : p);
     });
     doek.addEventListener("pointerup", function (e) {
       if (!sleep) {
-        if (bezig && !bezig.pts && (tool === "lijn" || tool === "pijl")) plaats(punt(e));   // tweede klik
+        if (bezig && !bezig.pts && (tool === "lijn" || tool === "pijl" || tool === "kromme")) plaats(punt(e));   // tweede klik
         return;
       }
       var p = punt(e), s = sleep; sleep = null;
       if (s.verplaats != null) { if (JSON.stringify(vormen[s.verplaats]) !== s.oud) wijzig(); return; }
-      if (s.kromme) { if (bezig.pts.length < 2) bezig.pts.push([r1(p.x) + 0.1, r1(p.y)]); maakKrommeAf(); return; }
-      var eind = tool === "lijn" ? vang(p) : p;
+      if (s.buig != null) { wijzig(); return; }
+      var eind = tool !== "pijl" ? vang(p) : p;
       if (Math.hypot(eind.x - s.start.x, eind.y - s.start.y) > 6) { maakLijn(bezig, eind); bezig = null; voorbeeld.innerHTML = ""; }
       else hint.textContent = "Kies nu het eindpunt.";   // klik-klik
     });
@@ -401,6 +416,9 @@
       if (e.target !== doek) return;
       var st = raster && gekozen >= 0 && vormen[gekozen].t === "s" ? HOK : e.shiftKey ? 10 * MM : MM;
       var dx = e.key === "ArrowLeft" ? -st : e.key === "ArrowRight" ? st : 0, dy = e.key === "ArrowUp" ? -st : e.key === "ArrowDown" ? st : 0;
+      if (gekozen >= 0 && (dx || dy) && vormen[gekozen].t === "q" && tool === "kromme") {   // buigen
+        e.preventDefault(); var mm = midden(vormen[gekozen]); buig(vormen[gekozen], mm[0] + dx, mm[1] + dy); wijzig(); return;
+      }
       if (gekozen >= 0 && (dx || dy)) { e.preventDefault(); verschuif(vormen[gekozen], dx, dy); wijzig(); return; }
       if (gekozen >= 0 && (e.key === "r" || e.key === "R")) { draaiSymbool(e.shiftKey ? -90 : 90); return; }
       if (gekozen >= 0 && (e.key === "Delete" || e.key === "Backspace")) { e.preventDefault(); verwijder(gekozen); return; }
@@ -411,7 +429,7 @@
         else plaats(cursor);
       } else if (e.key === "Escape") {
         if (gekozen >= 0) { kiesVorm(-1); hint.textContent = HINT[tool]; }
-        else if (tool === "kromme") maakKrommeAf(); else { bezig = null; voorbeeld.innerHTML = ""; }
+        else { bezig = null; voorbeeld.innerHTML = ""; }
       }
     });
     kruis.style.display = "none";

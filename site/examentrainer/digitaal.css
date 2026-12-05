@@ -238,3 +238,4 @@ body.dg-bezig{overflow:hidden}
 .dg-doek.met-hokjes .dg-raster-leeg{background-image:none}
 .dg-mk-letters{display:flex;flex-wrap:wrap;gap:8px}
 .dg-mk-letters .dg-optie{min-width:72px}
+.dg-greep{cursor:grab}
