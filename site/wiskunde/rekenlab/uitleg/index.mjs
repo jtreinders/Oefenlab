@@ -12,6 +12,7 @@ import beeldenGetallen from './beelden-getallen.mjs';
 import beeldenGetallen2 from './beelden-getallen2.mjs';
 import beeldenVerhoudingen from './beelden-verhoudingen.mjs';
 import beeldenMeten from './beelden-meten.mjs';
+import beeldenVerbanden from './beelden-verbanden.mjs';
 import aanvullingen from './aanvullingen.mjs';
 
 export const uitlegPerVaardigheid = new Map(
@@ -20,7 +21,11 @@ export const uitlegPerVaardigheid = new Map(
 
 for(const [id, extra] of Object.entries(aanvullingen)){
  const basis = uitlegPerVaardigheid.get(id);
- if(!basis) continue;
+ if(!basis){
+  // Nieuwe vakuitleg mag alleen als titel, uitleg en voorbeeld er alle drie zijn.
+  if(extra.titel && extra.uitleg && extra.voorbeeld) uitlegPerVaardigheid.set(id, {...extra});
+  continue;
+ }
  const samen = {...basis};
  for(const [veld, waarde] of Object.entries(extra)) if(samen[veld] === undefined || (Array.isArray(samen[veld]) && !samen[veld].length)) samen[veld] = waarde;
  uitlegPerVaardigheid.set(id, samen);
@@ -33,7 +38,7 @@ export function heeftVakuitleg(id){
 }
 
 // Stappenbeelden voor de stappenspeler: één beginbeeld plus één beeld per stap.
-export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen, beeldenGetallen2, beeldenVerhoudingen, beeldenMeten].flatMap(groep => Object.entries(groep)));
+export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen, beeldenGetallen2, beeldenVerhoudingen, beeldenMeten, beeldenVerbanden].flatMap(groep => Object.entries(groep)));
 
 export function heeftStappenbeelden(id){
  const uitleg = uitlegPerVaardigheid.get(id);

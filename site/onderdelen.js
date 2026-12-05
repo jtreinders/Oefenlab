@@ -479,6 +479,69 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Tabellen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Lees tabellen af, vergelijk gegevens en vul tabellen aan. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-tabellen.jpg", bestand: "rekenen/tabellen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Assenstelsel en grafieken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Zet punten in een assenstelsel en lees grafieken af. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-grafieken.jpg", bestand: "rekenen/grafieken.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Formules en lineaire verbanden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Werk met formules, tabellen en grafieken van lineaire verbanden. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-formules.jpg", bestand: "rekenen/formules.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Groei, machten en omgekeerd evenredig", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Herken groei met een factor, kwadratische en omgekeerd evenredige verbanden. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-groei.jpg", bestand: "rekenen/groei.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Vergelijkingen en modellen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Los vergelijkingen op, stel ze op en controleer modellen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-vergelijkingen.jpg", bestand: "rekenen/vergelijkingen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Patronen, algoritmen en netwerken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Zet patronen voort, volg stappenplannen en zoek de kortste route. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-patronen.jpg", bestand: "rekenen/patronen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Diagrammen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Lees diagrammen af, kies een passend diagram en herken misleiding. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-diagrammen.jpg", bestand: "rekenen/diagrammen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Gemiddelde, mediaan en spreiding", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken gemiddelde, mediaan en spreidingsbreedte. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-gemiddelde.jpg", bestand: "rekenen/gemiddelde.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verbanden",
+    titel: "Kans", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken kansen en verwachte uitkomsten. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-kans.jpg", bestand: "rekenen/kans.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",

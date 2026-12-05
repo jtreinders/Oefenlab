@@ -50,15 +50,15 @@ export const LABS = [
  L('plaats-symmetrie','Plaats, routes en symmetrie','meten','rk.m.033 rk.m.034 rk.m.035',{klaar:true}),
  L('pythagoras','Pythagoras en goniometrie','meten','rk.m.037 rk.m.038',
   {klaar:true, wiskunde:[['Stelling van Pythagoras','wiskunde/pythagoraslab.html'],['Sinus, cosinus, tangens','wiskunde/goniometrielab.html']]}),
- L('tabellen','Tabellen','verbanden','c.read rk.b.001 rk.b.002 rk.b.003 c.fill'),
- L('grafieken','Assenstelsel en grafieken','verbanden','rk.b.005 rk.b.006 c.point c.interpret rk.b.011 rk.b.012 rk.b.013 rk.b.019 rk.b.022'),
- L('formules','Formules en lineaire verbanden','verbanden','c.formula c.graph rk.b.008 rk.b.009 rk.b.014 rk.b.015'),
- L('groei','Groei, machten en omgekeerd evenredig','verbanden','rk.b.016 rk.b.017 rk.b.018',{wiskunde:[['Groei','wiskunde/groeilab.html']]}),
- L('vergelijkingen','Vergelijkingen en modellen','verbanden','rk.b.035 rk.b.036 rk.b.037 rk.b.038',{wiskunde:[['Vergelijkingen oplossen','wiskunde/vergelijkingen/index.html']]}),
- L('patronen','Patronen, algoritmen en netwerken','verbanden','rk.b.033 rk.b.034 rk.b.040'),
- L('diagrammen','Diagrammen','verbanden','rk.b.020 rk.b.021 rk.b.023 rk.b.024 rk.b.025',{wiskunde:[['Statistiek','wiskunde/statistieklab.html']]}),
- L('gemiddelde','Gemiddelde, mediaan en spreiding','verbanden','rk.b.026 rk.b.027 rk.b.028 rk.b.029 rk.b.039',{wiskunde:[['Statistiek','wiskunde/statistieklab.html']]}),
- L('kans','Kans','verbanden','rk.b.030 rk.b.031 rk.b.032',{wiskunde:[['Kans','wiskunde/kanslab/index.html']]})
+ L('tabellen','Tabellen','verbanden','c.read rk.b.001 rk.b.002 rk.b.003 c.fill',{klaar:true}),
+ L('grafieken','Assenstelsel en grafieken','verbanden','rk.b.005 rk.b.006 c.point c.interpret rk.b.011 rk.b.012 rk.b.013 rk.b.019 rk.b.022',{klaar:true}),
+ L('formules','Formules en lineaire verbanden','verbanden','c.formula c.graph rk.b.008 rk.b.009 rk.b.014 rk.b.015',{klaar:true}),
+ L('groei','Groei, machten en omgekeerd evenredig','verbanden','rk.b.016 rk.b.017 rk.b.018',{klaar:true, wiskunde:[['Groei','wiskunde/groeilab.html']]}),
+ L('vergelijkingen','Vergelijkingen en modellen','verbanden','rk.b.035 rk.b.036 rk.b.037 rk.b.038',{klaar:true, wiskunde:[['Vergelijkingen oplossen','wiskunde/vergelijkingen/index.html']]}),
+ L('patronen','Patronen, algoritmen en netwerken','verbanden','rk.b.033 rk.b.034 rk.b.040',{klaar:true}),
+ L('diagrammen','Diagrammen','verbanden','rk.b.020 rk.b.021 rk.b.023 rk.b.024 rk.b.025',{klaar:true, wiskunde:[['Statistiek','wiskunde/statistieklab.html']]}),
+ L('gemiddelde','Gemiddelde, mediaan en spreiding','verbanden','rk.b.026 rk.b.027 rk.b.028 rk.b.029 rk.b.039',{klaar:true, wiskunde:[['Statistiek','wiskunde/statistieklab.html']]}),
+ L('kans','Kans','verbanden','rk.b.030 rk.b.031 rk.b.032',{klaar:true, wiskunde:[['Kans','wiskunde/kanslab/index.html']]})
 ];
 
 export const labPerVaardigheid = new Map(LABS.flatMap(lab => lab.vaardigheden.map(id => [id, lab])));
