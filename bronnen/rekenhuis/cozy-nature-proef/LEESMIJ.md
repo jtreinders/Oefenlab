@@ -1,0 +1,5 @@
+# Cozy & Nature — afgeschermde kamerproef
+
+Start vanuit repo-root `python3 -m http.server 8000` en open `http://localhost:8000/bronnen/rekenhuis/cozy-nature-proef/`. Nieuwe kamerschil met zichtbaar terras en tuin achter de open deur. Alleen het binnengebied is interactief. Geïnspireerd op het oorspronkelijke goedgekeurde huisconcept en de eerdere Cozy-proeven #319/#323/#411. Bed, bank, bureau, stoel, boekenkast, vloerlamp, plant, kleed, bijzettafel en botanische wandprenten zijn opnieuw gerenderd voor deze stijl. Alle tien zijn uit de oorspronkelijke Cozy-catalogus; geen nieuwe ID’s of prijzen. 40 losse WebP-bestanden; 38 fysiek toegestane standen (voor wandprenten twee wanden).
+
+Controle: vanuit deze map `node controleer-cozy.mjs`, de bestaande spelprojectie, 38 standen, alle vier vloerhoeken en een bezette deuropening. In Chrome vier standen van bed, bureau, bank en kast, verplaatsen van stoel en het blokkeren van plaatsing bij de deuropening getest. Geen winkel/opslaan-proef; deze pagina bewaart bewust niets. Geen fysieke iPhone-test of actieve buitenruimte geclaimd. Geen publicatie, merge, logboekitem of wijzigingen aan `site/`.
