@@ -1,11 +1,11 @@
 export const themes={
   "groningen": {
     "name": "FC Groningen",
-    "description": "Groen en wit, warm eiken en zacht middaglicht.",
+    "description": "Wit–groen–witte wand met brede middenbaan, warm eiken en het clubembleem.",
     "floor": "Warm eiken clubparket",
-    "wall": "Groene clubpanelen",
+    "wall": "Witte wanden met groene middenbaan",
     "window": "Groen-wit stadionraam",
-    "decor": "Ingelijst groen-wit shirt",
+    "decor": "Ingelijst FC Groningen-embleem",
     "extra": "Groen-witte sjaal op standaard",
     "shutter": "#315f44",
     "edge": "#6d9676",
@@ -93,7 +93,7 @@ export const themes={
   },
   "heerenveen": {
     "name": "sc Heerenveen",
-    "description": "Blauw en wit met kleine rode bladvormen en licht berkenhout.",
+    "description": "Blauw en wit met duidelijke rode pompeblêden in de witte banen.",
     "floor": "Licht berkenparket",
     "wall": "Blauw-witte panelen",
     "window": "Blauw-wit stadionraam",

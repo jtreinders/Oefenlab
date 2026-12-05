@@ -107,6 +107,16 @@ def render(kind,width,depth):
    for x in (-.254,.254):rod((x,.252,.505),(x,.32,1.2),.034,steel)
    box('Ronde rugleuning',(.614,.139,.441),(0,.320,1.024),blue,.053,(.12,0,0))
    line('Wit stiksel',[(x,.243,.956) for x in (-.230,-.11,0,.11,.230)],.011,white)
+ def pompeblad(center,scale,plane):
+   # Waterlelieblad met schuine inkeping en ongelijke lobben.
+   silhouette=[(0,.22),(-.16,.52),(-.41,.63),(-.63,.43),(-.66,.14),(-.52,-.13),(-.28,-.48),(.10,-.73),(.32,-.50),(.62,-.09),(.67,.24),(.48,.52),(.25,.57)]
+   angle=-.34;coords=[]
+   for x,y in silhouette:
+    xx=(x*math.cos(angle)-y*math.sin(angle))*scale
+    yy=(x*math.sin(angle)+y*math.cos(angle))*scale
+    coords.append((center[0]+xx,center[1]+yy,center[2]) if plane=='floor' else (center[0]+xx,center[1],center[2]+yy))
+   d=bpy.data.meshes.new('Zichtbaar pompeblêd');d.from_pydata(coords,[],[list(range(len(coords)))]);d.update()
+   o=bpy.data.objects.new('Rood gestikt waterlelieblad',d);s.collection.objects.link(o);f(o,gold);o.modifiers.new('Borduurseldikte','SOLIDIFY').thickness=.004
  if kind=='rug':
    box('Dik geweven stadionkleed',(2.82,1.816,.034),(0,0,.020),field,.046)
    if key=='groningen':
@@ -116,10 +126,10 @@ def render(kind,width,depth):
     for sign in (-1,1):
      line('Ingeweven doelgebied',[(sign*1.25,-.342,.049),(sign*.874,-.342,.049),(sign*.874,.342,.049),(sign*1.25,.342,.049)],.012,white)
    elif key=='heerenveen':
-    for j in range(8):box('Friese witte weefbaan',(.129,1.483,.009),(-1.148+.319*j,0,.045),white,.008)
-    for k in range(4):
-     x=-.82+k*.53; y=(-.42 if k%2 else .33)
-     for dx in [-.041,.041]:ball('Kleurrijk abstract bladmotief',(.059,.090,.012),(x+dx,y,.055),(0,0,-.66 if dx<0 else .44),gold)
+    for j in range(5):box('Brede Friese witte weefbaan',(.228,1.589,.009),(-1.06+.529*j,0,.045),white,.008)
+    for j in range(7):
+     x=[-1.06,-.53,0,.53,1.06, -.53,.53][j]; y=[.39,-.44,.36,-.44,.39,.39,.39][j]
+     pompeblad((x,y,.054),.152,'floor')
    elif key=='ajax':
     for x in [-.895,.895]:box('Brede witte strook',(.857,1.681,.013),(x,0,.043),white,.025)
     line('Rode omzoming',[(-1.31,-.80,.052),(1.31,-.80,.052),(1.31,.80,.052),(-1.31,.80,.052)],.013,white,True)
@@ -130,20 +140,36 @@ def render(kind,width,depth):
     line('Zwart stalen lijnmotief',[(-1.30,-.778,.052),(1.30,-.778,.052),(1.30,.778,.052),(-1.30,.778,.052)],.019,steel,True)
     ring('Donkere gestikte balcirkel',(0,0,.052),.328,.017,steel)
  if kind=='wall-art':
-   box('Matzwarte lijst zonder embleem',(.963,.081,1.049),(0,.411,1.765),steel,.033)
-   box('Oude gematteerde achtergrond',( .854,.022,.948),(0,.357,1.765),deeper,.015)
-   poly=[(-.153,2.090),(-.074,2.125),(0,2.076),(.074,2.125),(.153,2.090),(.311,1.953),(.221,1.819),(.135,1.862),(.135,1.443),(-.135,1.443),(-.135,1.862),(-.221,1.819),(-.311,1.953)]
-   fmesh=bpy.data.meshes.new('Eigen lang shirt zonder merken');fmesh.from_pydata([(x,.332,z) for x,z in poly],[],[list(range(len(poly)))]);fmesh.update()
-   o=bpy.data.objects.new('Ingelijste merkloze clubkleurenshirt',fmesh);s.collection.objects.link(o);f(o,white);solid=o.modifiers.new('Stofdikte','SOLIDIFY');solid.thickness=.014
-   if key=='ajax':
-     box('Enkele brede rode middenbaan',(.123,.012,.616),(0,.316,1.758),blue,.006)
-   elif key=='feyenoord':
-     box('Rode helft van het shirt',(.131,.012,.623),(-.069,.316,1.757),blue,.005)
-     line('Rode herhalende mouw', [(-.136,.316,2.063),(-.284,.316,1.952),(-.221,.316,1.856)],.014,blue)
+   if key=='groningen':
+    box('Houten groen-wit clubembleemlijst',(.983,.091,1.042),(0,.414,1.765),oak,.033)
+    box('Ingelegde groene rand',(.886,.030,.943),(0,.361,1.765),blue,.025)
+    box('Kalkbleke achtergrond',(.796,.024,.847),(0,.336,1.766),white,.016)
+    printmat=mat('FC Groningen-clubembleem zoals getoond door Eredivisie',(.8,.8,.8),.67)
+    n=printmat.node_tree.nodes;l=printmat.node_tree.links
+    logo=n.new('ShaderNodeTexImage');logo.image=bpy.data.images.load(str(here/'fcg-eredivisie.png'));logo.image.pack()
+    ramp=n.new('ShaderNodeMixRGB');ramp.inputs[1].default_value=(.82,.81,.74,1)
+    l.new(logo.outputs['Alpha'],ramp.inputs[0]);l.new(logo.outputs['Color'],ramp.inputs[2])
+    l.new(ramp.outputs['Color'],n['Principled BSDF'].inputs['Base Color'])
+    mesh=bpy.data.meshes.new('Glansarm gedrukt embleem')
+    mesh.from_pydata([(-.361,.318,1.400),(.361,.318,1.400),(.361,.318,2.132),(-.361,.318,2.132)],[],[(0,1,2,3)])
+    mesh.update();uv=mesh.uv_layers.new(name='embleem')
+    for loop in mesh.loops:uv.data[loop.index].uv=[(0,0),(1,0),(1,1),(0,1)][loop.vertex_index]
+    o=bpy.data.objects.new('Officieel embleem, afgebeeld als wandobject',mesh);s.collection.objects.link(o);f(o,printmat)
    else:
-     for x in [-.110,0,.110]:line('Stijleigen gekleurde verticale baan',[(x,.317,1.457),(x,.317,2.052)],.027,blue)
-     if key=='heerenveen':
-      for j in range(5):ball('Rode geometrische bladvorm',(.018,.012,.024),(-.083+.052*(j%3),.302,1.533+.141*(j//3)),(0,0,-.22*j),gold)
+    box('Matzwarte lijst zonder embleem',(.963,.081,1.049),(0,.411,1.765),steel,.033)
+    box('Oude gematteerde achtergrond',( .854,.022,.948),(0,.357,1.765),deeper,.015)
+    poly=[(-.153,2.090),(-.074,2.125),(0,2.076),(.074,2.125),(.153,2.090),(.311,1.953),(.221,1.819),(.135,1.862),(.135,1.443),(-.135,1.443),(-.135,1.862),(-.221,1.819),(-.311,1.953)]
+    fmesh=bpy.data.meshes.new('Eigen lang shirt zonder merken');fmesh.from_pydata([(x,.332,z) for x,z in poly],[],[list(range(len(poly)))]);fmesh.update()
+    o=bpy.data.objects.new('Ingelijste merkloze clubkleurenshirt',fmesh);s.collection.objects.link(o);f(o,white);solid=o.modifiers.new('Stofdikte','SOLIDIFY');solid.thickness=.014
+    if key=='ajax':
+      box('Enkele brede rode middenbaan',(.123,.012,.616),(0,.316,1.758),blue,.006)
+    elif key=='feyenoord':
+      box('Rode helft van het shirt',(.131,.012,.623),(-.069,.316,1.757),blue,.005)
+      line('Rode herhalende mouw', [(-.136,.316,2.063),(-.284,.316,1.952),(-.221,.316,1.856)],.014,blue)
+    else:
+      for x in [-.123,0,.123]:line('Stijleigen gekleurde verticale baan',[(x,.317,1.457),(x,.317,2.052)],.014 if key=='heerenveen' else .027,blue)
+      if key=='heerenveen':
+       for j,(x,z) in enumerate([(-.063,1.538),(-.063,1.708),(-.063,1.878),(-.063,2.025),(.062,1.605),(.062,1.776),(.062,1.947)]):pompeblad((x,.300,z),.060,'wall')
  setup_light(s)
  tar=Vector((.45,-.54,.50))
  bpy.ops.object.camera_add(location=tar+Vector((6,-6,6*math.sqrt(2)*math.tan(math.pi/6))))
@@ -167,4 +193,4 @@ def render(kind,width,depth):
     if r==0:bpy.ops.wm.save_as_mainfile(filepath=str(out/f'{kind}.blend'),compress=True)
  (out/'meta.json').write_text(json.dumps(meta,indent=2))
 for kind,(w,d) in ids.items():
- render(kind,w,d)
+ if len(sys.argv)<=sys.argv.index('--')+2 or kind in sys.argv[sys.argv.index('--')+2:]:render(kind,w,d)

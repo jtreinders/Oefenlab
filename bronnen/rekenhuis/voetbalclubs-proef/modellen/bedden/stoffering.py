@@ -57,7 +57,39 @@ def install(s,root,mat,club,base_dark,base_light,eye):
    clearance=.411+.025*smooth((.465-z)/.112)
    x=copysign(abs(x)+max(0,clearance-abs(x))*smooth((.470-z)/.019),u)
   return (x,y,z)
- nu,nv=76,130
+ # Het pompeblêd is een vaag scheef, langgerekt waterlelieblad met een duidelijke
+ # hoekige inkeping, twee ongelijke lobben en een zachte punt, geen gestippeld hart.
+ def leaf_outline():
+  nodes=[((0,-1),(.29,-.77),(.91,-.26),(.97,.28)),
+         ((.97,.28),(1.05,.86),(.64,1.14),(.27,.94)),
+         ((.27,.94),(.13,.86),(.10,.74),(.015,.54)),
+         ((.015,.54),(-.13,.77),(-.24,.92),(-.44,.95)),
+         ((-.44,.95),(-.97,1.04),(-1.11,.57),(-.94,.13)),
+         ((-.94,.13),(-.81,-.32),(-.27,-.78),(0,-1))]
+  out=[]
+  for a,b,c,d in nodes:
+   for i in range(10):
+    t=i/10; r=1-t
+    out.append(tuple(r**3*x+3*r*r*t*y+3*r*t*t*z+t**3*w for x,y,z,w in zip(a,b,c,d)))
+  return out
+ def inside_leaf(x,y,poly):
+  if abs(x)>1.1 or abs(y)>1.1:return False
+  inside=False
+  for (x0,y0),(x1,y1) in zip(poly,poly[1:]+poly[:1]):
+   if (y0>y)!=(y1>y) and x<x0+(x1-x0)*(y-y0)/(y1-y0):inside=not inside
+  return inside
+ leaves=leaf_outline() if club=='heerenveen' else []
+ # Drie lange witte banen; de zeven rode bladeren liggen in een 2-3-2-ritme.
+ placements=[(-.57,.27),(-.57,-.39),(0,.57),(0,-.02),(0,-.60),(.57,.27),(.57,-.39)]
+ bend=.42
+ def heerenveen_leaf(u,v):
+  for du,dv in placements:
+   if abs(u-du)>.22 or abs(v-dv)>.23:continue
+   x,y=(u-du)*.438,(v-dv)*.687
+   a=x*cos(bend)+y*sin(bend); b=-x*sin(bend)+y*cos(bend)
+   if inside_leaf(a/.061,b/.102,leaves):return True
+  return False
+ nu,nv=(190,230) if club=='heerenveen' else (76,130)
  vertices=[cloth(2*i/nu-1,2*j/nv-1) for j in range(nv+1) for i in range(nu+1)]
  faces=[];colors=[]
  for j in range(nv):
@@ -69,8 +101,8 @@ def install(s,root,mat,club,base_dark,base_light,eye):
        if club=='groningen':
            c=1 if .38<abs(gu)<.48 or abs(gu)>.83 else 0
        elif club=='heerenveen':
-           c=1 if abs(gu)>.76 or abs(gu)<.22 else 0
-           if any(((u-du)/.060)**2+((v-dv)/.085)**2<1 for du,dv in [(-.03,.30),(.10,.10),(-.035,-.10),(.10,-.31),(-.035,-.52)]):c=3
+           c=1 if min(abs(gu-q) for q in (-.57,0,.57))<.198 else 0
+           if c==1 and heerenveen_leaf(gu,v):c=3
        elif club=='ajax':
            c=0 if abs(gu)<.355 else 1
        else:

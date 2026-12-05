@@ -26,7 +26,7 @@ function openClub(k){
   const b=document.createElement('button');b.type='button';b.dataset.buy=article.id;
   b.onclick=()=>{const result=furnish(state,article.id);if(!result.ok){msg.textContent=result.reason;return;}
    syncChoices();choose(result.item.kind==='decor'?article.id:'');
-   const messages={decor:'Shirt gekocht: vlak langs de rechterwand.',window:'Stadionraam gekocht: vast aan de buitenwand.','wall-finish':'De wandafwerking is geplaatst; raam en shirt blijven apart.','floor-finish':'De vloer is geplaatst; meubels blijven op hun plek.'};
+   const messages={decor:'Wanddecoratie gekocht: vlak langs de rechterwand.',window:'Stadionraam gekocht: vast aan de buitenwand.','wall-finish':'De wandafwerking is geplaatst; raam en shirt blijven apart.','floor-finish':'De vloer is geplaatst; meubels blijven op hun plek.'};
    msg.textContent=messages[result.item.kind];};
   shopButtons.set(article.id,b);$('#offers').append(b);
  }
@@ -34,7 +34,7 @@ function openClub(k){
 }
 stylePicker.onchange=()=>openClub(stylePicker.value);
 function syncChoices(){
- selector.replaceChildren(new Option('Kies een voorwerp',''),...state.inventory.map(i=>new Option(i.id==='unique'?metadata.extra:product(i.catalogId).name,i.id)));
+ selector.replaceChildren(new Option('Kies een voorwerp',''),...state.inventory.map(i=>new Option(i.id==='unique'?metadata.extra:i.id==='wall-art'&&key==='groningen'?'FC Groningen-embleem':product(i.catalogId).name,i.id)));
  const value=selected??'';selector.value=value;
  $('#wallet').textContent='Proefsaldo: '+state.shop.balance+' munten';
  for(const article of offer){
@@ -42,6 +42,25 @@ function syncChoices(){
    b.textContent=article.name+(owned?' · gekocht':' · koop voor '+article.price+' munten');
    b.disabled=owned||state.shop.balance<article.price;
  }
+}
+// FC Groningen: een nieuwe architecturale afwerkingslaag, geen wijziging aan raster/raam.
+function groningenRight(quad){
+ const [topLeft,topRight,bottomRight,bottomLeft]=quad;
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const band=(l,r)=>[mix(topLeft,topRight,l),mix(topLeft,topRight,r),mix(bottomLeft,bottomRight,r),mix(bottomLeft,bottomRight,l)].map(x=>x.join(',')).join(' ');
+ const pp=quad.map(x=>x.join(',')).join(' ');
+ const p1=mix(topLeft,bottomLeft,.968),p2=mix(topRight,bottomRight,.968);
+ return `<defs>
+ <linearGradient id="fc-wit" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#f8efdf"/><stop offset=".50" stop-color="#e6dccb"/><stop offset="1" stop-color="#bdb09d"/></linearGradient>
+ <linearGradient id="fc-groen" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#127744"/><stop offset=".51" stop-color="#076838"/><stop offset="1" stop-color="#0b4e2c"/></linearGradient>
+ <pattern id="fc-pleister" patternUnits="userSpaceOnUse" width="13" height="13"><circle cx="2" cy="3" r=".29" fill="#795d43" opacity=".23"/><circle cx="8" cy="9" r=".28" fill="#fffdf3" opacity=".25"/><circle cx="10" cy="2" r=".21" fill="#74563a" opacity=".20"/></pattern>
+ </defs><g data-style-wall="fc-groen-wit">
+ <polygon points="${pp}" fill="url(#fc-wit)" stroke="#bca987" stroke-width=".58"/>
+ <polygon points="${band(.33,.67)}" fill="url(#fc-groen)"/>
+ <polygon points="${pp}" fill="url(#fc-pleister)"/>
+ <polygon points="${[p1,p2,bottomRight,bottomLeft].map(x=>x.join(',')).join(' ')}" fill="#584c35"/>
+ <path d="M${p1.join(',')}L${p2.join(',')}" fill="none" stroke="#95866c" stroke-width=".8" />
+ </g>`;
 }
 function render(){
  const placedFloor=ownsFinish(state.shop,'floor-finish'),placedWall=ownsFinish(state.shop,'wall-finish'),placedWindow=ownsFinish(state.shop,'window');
@@ -54,6 +73,7 @@ function render(){
  <linearGradient id="bare-right" x2="10%" y2="100%"><stop stop-color="#526274"/><stop offset="1" stop-color="#344252"/></linearGradient></defs>
  <image id="terrain" href="${arch.href}" x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" pointer-events="none"/>`;
  svg+=`<g data-wall-finish="${placedWall?'placed':'bare'}" pointer-events="none">`;
+ if(placedWall&&key==='groningen')svg+=groningenRight(arch.right);
  if(!placedWall)svg+=`<polygon points="${left}" fill="url(#bare-left)" stroke="#4b5565" stroke-width=".8"/><polygon points="${right}" fill="url(#bare-right)" stroke="#4b5565" stroke-width=".8"/>`;
  svg+='</g>';
  if(placedWindow&&!placedWall)svg+=`<use href="#terrain" clip-path="url(#window-only)" pointer-events="none"/>`;
@@ -85,7 +105,7 @@ function choose(id){
  const i=state.inventory.find(i=>i.id===selected);
  $('#rotate').hidden=Boolean(i&&product(i.id).rotations.length===1);
  for(const id of ['#rotate','#place','#tile-x','#tile-y'])$(id).disabled=!i;
- if(i){$('#tile-x').value=i.placement.x;$('#tile-y').value=i.placement.y;const t=product(i.id);msg.textContent=`${i.id==='unique'?metadata.extra:t.name} · stand ${t.rotations.indexOf(i.placement.rotation)+1}/${t.rotations.length} · vak ${i.placement.x}, ${i.placement.y}.`;}
+ if(i){$('#tile-x').value=i.placement.x;$('#tile-y').value=i.placement.y;const t=product(i.id);msg.textContent=`${i.id==='unique'?metadata.extra:i.id==='wall-art'&&key==='groningen'?'FC Groningen-embleem':t.name} · stand ${t.rotations.indexOf(i.placement.rotation)+1}/${t.rotations.length} · vak ${i.placement.x}, ${i.placement.y}.`;}
  else{ $('#tile-x').value='';$('#tile-y').value='';msg.textContent='Kies een voorwerp via de lijst of klik erop.';}
  render();
 }
