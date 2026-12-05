@@ -40,7 +40,11 @@ window.VAKKEN = [
     { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
-    { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" }
+    { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" },
+    { id: "getallen", naam: "Getallen", icoon: "rekenmachine" },
+    { id: "verhoudingen", naam: "Verhoudingen", icoon: "procent" },
+    { id: "meten", naam: "Meten en meetkunde", icoon: "hoek" },
+    { id: "verbanden", naam: "Verbanden", icoon: "grafiek" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
     { id: "basis", naam: "NaSk basis", icoon: "kolf" },
@@ -262,6 +266,13 @@ window.ONDERDELEN = [
     titel: "Rekenen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Oefen getallen, breuken, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen.jpg", bestand: "wiskunde/rekenlab/index.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Herken, vergelijk en vereenvoudig breuken. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-breuken.jpg", bestand: "rekenen/breuken.html"
   },
 
   {

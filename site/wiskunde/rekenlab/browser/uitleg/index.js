@@ -8,6 +8,7 @@ import getallen from './getallen.js';
 import verhoudingen from './verhoudingen.js';
 import meten from './meten.js';
 import verbanden from './verbanden.js';
+import beeldenBreuken from './beelden-breuken.js';
 
 export const uitlegPerVaardigheid = new Map(
  [getallen, verhoudingen, meten, verbanden, meetkundeUitleg, ruimteUitleg, dataUitleg, algebraUitleg, meetUitleg].flatMap(domein => Object.entries(domein))
@@ -17,4 +18,15 @@ export function heeftVakuitleg(id){
  const uitleg = uitlegPerVaardigheid.get(id);
  return Boolean(uitleg && [uitleg.titel, uitleg.uitleg, uitleg.voorbeeld]
   .every(veld => typeof veld === 'string' && veld.trim()));
+}
+
+// Stappenbeelden voor de stappenspeler: één beginbeeld plus één beeld per stap.
+export const stappenbeelden = new Map([beeldenBreuken].flatMap(groep => Object.entries(groep)));
+
+export function heeftStappenbeelden(id){
+ const uitleg = uitlegPerVaardigheid.get(id);
+ const beelden = stappenbeelden.get(id);
+ if(!uitleg?.stappen?.length || !beelden) return false;
+ const lijsten = Array.isArray(beelden) ? [beelden] : Object.values(beelden);
+ return lijsten.length > 0 && lijsten.every(lijst => Array.isArray(lijst) && lijst.length === uitleg.stappen.length + 1);
 }

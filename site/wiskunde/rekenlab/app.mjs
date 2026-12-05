@@ -17,7 +17,8 @@ import {mountIntegerLine} from './integer-line.mjs';
 import {skills} from './skills.mjs';
 import {parse} from './rational.mjs';
 import {labRoot} from './paths.mjs';
-import {heeftVakuitleg,uitlegPerVaardigheid} from './uitleg/index.mjs';
+import {heeftVakuitleg,uitlegPerVaardigheid,heeftStappenbeelden,stappenbeelden} from './uitleg/index.mjs';
+import {maakStappenspeler} from './uitleg/speler.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
 const tabParams = new Map(Array.from(tabNames, ([param, name]) => [name, param]));
@@ -140,7 +141,15 @@ function renderExplanation(){
    item.textContent = stap;
    lijst.append(item);
   }
-  article.append(lijst);
+  if(heeftStappenbeelden(id)){
+   article.append(maakStappenspeler({titel, inleiding:voorbeeld, stappen, beelden:stappenbeelden.get(id)}));
+   const alles = document.createElement('details');
+   alles.className = 'stap-tekstlijst';
+   const kop = document.createElement('summary');
+   kop.textContent = 'Alle stappen als tekst';
+   alles.append(kop, lijst);
+   article.append(alles);
+  } else article.append(lijst);
  }
  if(valkuil){
   addText('h3','Let op');
