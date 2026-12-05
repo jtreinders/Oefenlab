@@ -35,7 +35,7 @@ button,a,select,input{touch-action:manipulation}
 /* 6A-5C: lokale winkelpresentatie, met de bestaande spelbeelden en regels. */
 #shop-categories{display:none}.shop-progress{padding:16px;border:2px solid #80501d;border-radius:12px;background:#fff0cf;color:#583715;font-weight:700}
 .spel-winkel{background:#f6f0e6}.spel-winkel .main-header{padding:20px 24px;margin:0;border:1px solid #d3b58b;border-radius:16px;background:linear-gradient(110deg,#fffaf0,#f2dfbd);box-shadow:0 4px 0 #dec8a7}.spel-winkel .main-header .eyebrow{color:#70491f;font-size:1rem;letter-spacing:.04em}.spel-winkel .main-header h1{color:#583715}.spel-winkel .wallet{background:#fffaf0;border-color:#ad834d}.spel-winkel .wallet small{font-size:1rem;color:#583715}.spel-winkel .coin-symbol{color:#80501d}.spel-winkel .studio{border-color:#c8aa80;background:#fffcf6;box-shadow:0 8px 24px #5837150b}.spel-winkel .build-toolbar{display:flex;background:#f2e5cf;border-color:#d3b58b}
-.spel-winkel .catalog-panel{display:grid;grid-template-columns:minmax(0,1fr);padding:24px;gap:24px;background:transparent}.spel-winkel .panel-heading{display:flex;grid-column:1/-1}.spel-winkel .shop-route-tools{display:block}.spel-winkel .shop-route-tools h2{font:800 clamp(1.6rem,3vw,2.35rem)/1.2 "Bricolage Grotesque",var(--ol-font);color:#583715;margin:0 0 12px}.spel-winkel .shop-route-tools p{max-width:68ch;margin:0 0 16px}.spel-winkel .shop-kicker{font-weight:700;letter-spacing:.07em;color:#80501d}.spel-winkel .shop-context-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d3b58b}.spel-winkel .shop-destinations{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.spel-winkel #shop-place{background:#80501d;border-color:#80501d;color:#fff}.spel-winkel .shop-building-links{padding:24px;border:1px solid #d3b58b;border-radius:16px;background:#f2e5cf}.spel-winkel .shop-building-links h2{font-size:1.5rem}.spel-winkel .utility-grid>section:first-child{display:flex}
+.spel-winkel .catalog-panel{display:grid;grid-template-columns:minmax(0,1fr);padding:24px;gap:24px;background:transparent}.spel-winkel .panel-heading{display:flex;grid-column:1/-1}.spel-winkel .shop-route-tools{display:block}.spel-winkel .shop-route-tools :is(h1,h2){font:800 clamp(1.6rem,3vw,2.35rem)/1.2 "Bricolage Grotesque",var(--ol-font);color:#583715;margin:0 0 12px}.spel-winkel .shop-route-tools p{max-width:68ch;margin:0 0 16px}.spel-winkel .shop-kicker{font-weight:700;letter-spacing:.07em;color:#80501d}.spel-winkel .shop-context-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #d3b58b}.spel-winkel .shop-destinations{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.spel-winkel #shop-place{background:#80501d;border-color:#80501d;color:#fff}.spel-winkel .shop-building-links{padding:24px;border:1px solid #d3b58b;border-radius:16px;background:#f2e5cf}.spel-winkel .shop-building-links h2{font-size:1.5rem}.spel-winkel .utility-grid>section:first-child{display:flex}
 .spel-winkel .filter-row{margin:0;gap:14px;padding:16px;background:#f2e5cf;border:1px solid #d3b58b;border-radius:12px;align-content:start}.spel-winkel .filter-row label,.spel-winkel .filter-row select{font-size:1rem}.spel-winkel select{border-color:#977b57}.spel-winkel #shop-panel{min-width:0}.spel-winkel #shop-count{font-weight:700;color:#583715;margin:0 0 16px}.spel-winkel .panel-note{font-size:1rem;margin:0 0 20px;max-width:68ch}.spel-winkel .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.spel-winkel .product{padding:12px;gap:10px;border-color:#d3b58b;background:#fffefa;border-radius:14px;box-shadow:0 4px 0 #e9d7b9;position:relative}.spel-winkel .product.selected{outline:3px solid #80501d;background:#fff8e8}.spel-winkel .product-visual{height:185px;border:1px solid #d3b58b;border-bottom:5px solid #bb8e59;border-radius:9px;background:radial-gradient(ellipse at 50% 45%,#fffdf3 0,#f3e7cf 68%,#e4ccaa 100%)}.spel-winkel .product strong{font-size:1.15rem;line-height:1.4;color:#583715}.spel-winkel .shop-price{font-weight:700;color:#583715;font-size:1.15rem}.spel-winkel .owned{font-size:1rem;color:#4d5747}.spel-winkel .has-owned{color:#215330;background:#edf3e7;border-radius:6px;padding:3px 7px;align-self:start}.spel-winkel .shop-availability{font-size:1rem;line-height:1.5;color:#583715}.spel-winkel .product .shop-buy{margin-top:auto;font-size:1rem;min-height:48px;padding:9px 8px;border:2px solid #80501d;background:#80501d;color:white;border-radius:8px;font-weight:700}.spel-winkel .product .shop-buy:disabled{background:#f1e9db;color:#654d31;border-color:#b59d7c;opacity:1}.spel-winkel .buy-price{display:block}.spel-winkel .item-preview{grid-column:1/-1;grid-template-columns:120px minmax(0,1fr);background:#f2e5cf;border:2px solid #80501d;margin:0;padding:16px;gap:16px}.spel-winkel .item-preview svg{width:120px;height:140px}.spel-winkel .item-preview p{font-size:1rem}.spel-winkel .item-preview button{grid-column:2}.spel-winkel #feedback{grid-column:1/-1;grid-row:3;border:1px solid #b9a17c;border-radius:10px;padding:16px;font-size:1rem;max-width:68ch}.spel-winkel :is(button,a,select):focus-visible{outline:3px solid var(--ol-ink);outline-offset:3px}.spel-winkel .catalog-panel[hidden],.spel-winkel [hidden]{display:none}
 @media(min-width:1024px){.spel-winkel .catalog-panel{grid-template-columns:200px minmax(0,1fr)}.spel-winkel .catalog-panel>.shop-route-tools{grid-column:1/-1}.spel-winkel .filter-row{grid-column:1;grid-row:4;grid-template-columns:1fr}.spel-winkel .filter-row .category-select{display:none}.spel-winkel #shop-categories{display:grid;gap:6px}.spel-winkel #shop-categories button{font-size:1rem;text-align:left;color:#583715;border:1px solid transparent;background:transparent;border-radius:6px;min-height:44px;padding:8px 10px;overflow-wrap:anywhere}.spel-winkel #shop-categories [aria-pressed=true]{border-color:#80501d;border-left:5px solid #80501d;background:#fffcf6;font-weight:700}.spel-winkel #shop-panel{grid-column:2;grid-row:4}}
 @media(min-width:1600px){.spel-winkel .builder-wrap{max-width:1700px}.spel-winkel .products{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -47,8 +47,68 @@ button,a,select,input{touch-action:manipulation}
 
 .spel-winkel .products>#feedback{grid-row:auto;max-width:none;margin:0}
 /* Beperk de kop zodat het assortiment ook op een telefoon snel in beeld komt. */
-.spel-winkel .main-header{padding-block:12px}.spel-winkel .catalog-panel{position:relative;gap:16px}.spel-winkel .panel-heading{display:contents}.spel-winkel #panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.spel-winkel #close-panel{position:absolute;right:16px;top:16px}.spel-winkel .shop-kicker{display:none}.spel-winkel .shop-route-tools h2{margin-right:48px;font-size:1.8rem}.spel-winkel .build-toolbar{padding:8px 24px}.spel-winkel #open-shop{display:none}.spel-winkel .shop-context-row{padding-top:8px}.spel-winkel .shop-route-tools p{margin-bottom:10px}.spel-winkel .shop-destinations{margin-top:10px}.spel-winkel .panel-note{display:none}.spel-winkel #feedback:not(.has-feedback){display:none}.shop-progress{position:sticky;top:var(--spel-header-hoogte,60px);z-index:35;margin:8px 12px}.spel-winkel .filter-row,.spel-winkel #shop-panel{grid-row:3}.spel-winkel #feedback.has-feedback{grid-row:2}.spel-winkel .products>#feedback.has-feedback{grid-row:auto}
-@media(max-width:759px){.spel-winkel .shop-route-tools h2{font-size:1.4rem}.spel-winkel .shop-context-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.spel-winkel #shop-context-toggle{max-width:130px;padding-inline:8px}.spel-winkel .shop-destinations{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spel-winkel .shop-destinations>*{padding-inline:8px}.spel-winkel .filter-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px}.spel-winkel .catalog-panel{gap:14px}.spel-winkel .build-toolbar{padding:8px 12px}.spel-winkel .main-header{padding-block:8px}.spel-winkel #shop-count{margin-bottom:10px}.spel-winkel .filter-row,.spel-winkel #shop-panel,.spel-winkel #feedback.has-feedback{grid-row:auto}}
+.spel-winkel .main-header{padding-block:12px}.spel-winkel .catalog-panel{position:relative;gap:16px}.spel-winkel .panel-heading{display:contents}.spel-winkel #panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.spel-winkel #close-panel{position:absolute;right:16px;top:16px}.spel-winkel .shop-kicker{display:none}.spel-winkel .shop-route-tools :is(h1,h2){margin-right:48px;font-size:1.8rem}.spel-winkel .build-toolbar{padding:8px 24px}.spel-winkel #open-shop{display:none}.spel-winkel .shop-context-row{padding-top:8px}.spel-winkel .shop-route-tools p{margin-bottom:10px}.spel-winkel .shop-destinations{margin-top:10px}.spel-winkel .panel-note{display:none}.spel-winkel #feedback:not(.has-feedback){display:none}.shop-progress{position:sticky;top:var(--spel-header-hoogte,60px);z-index:35;margin:8px 12px}.spel-winkel .filter-row,.spel-winkel #shop-panel{grid-row:3}.spel-winkel #feedback.has-feedback{grid-row:2}.spel-winkel .products>#feedback.has-feedback{grid-row:auto}
+@media(max-width:759px){.spel-winkel .shop-route-tools :is(h1,h2){font-size:1.4rem}.spel-winkel .shop-context-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.spel-winkel #shop-context-toggle{max-width:130px;padding-inline:8px}.spel-winkel .shop-destinations{display:grid;grid-template-columns:1fr 1fr;gap:8px}.spel-winkel .shop-destinations>*{padding-inline:8px}.spel-winkel .filter-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px}.spel-winkel .catalog-panel{gap:14px}.spel-winkel .build-toolbar{padding:8px 12px}.spel-winkel .main-header{padding-block:8px}.spel-winkel #shop-count{margin-bottom:10px}.spel-winkel .filter-row,.spel-winkel #shop-panel,.spel-winkel #feedback.has-feedback{grid-row:auto}}
 @media(760px <= width < 1024px){.spel-winkel .filter-row,.spel-winkel #shop-panel,.spel-winkel #feedback.has-feedback{grid-row:auto}}
 
 .spel-winkel .build-toolbar{display:none}
+
+/* #1073: de spelweergave en het bestaande bouwgereedschap delen één scène. */
+body[data-huis-start] .builder-wrap{max-width:1120px;padding:18px 24px 24px;gap:14px}
+body[data-huis-start] .huis-bovenbalk{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+ margin:0;padding:8px 14px;background:var(--ol-surface);border:1px solid var(--ol-line);
+ border-radius:14px;box-shadow:none;position:static;min-width:0;
+}
+.huis-bovenbalk>a{justify-self:start;gap:7px}.huis-bovenbalk>button{justify-self:end}
+.huis-bovenbalk .wallet{grid-template-columns:repeat(3,auto);gap:0 6px;padding:4px 10px}
+.huis-bovenbalk .wallet strong{font-size:clamp(1.05rem,3vw,1.35rem)}
+.huis-bovenbalk .wallet small:not([hidden]){display:inline;grid-column:auto;color:var(--ol-good);font-weight:700;font-size:.86rem}
+.huis-bovenbalk .wallet:has(small:not([hidden])){grid-template-columns:repeat(4,auto)}
+.huis-bovenbalk .spel-wachten:not(:empty){grid-column:1/-1}
+.huis-bovenbalk :is(button,a),.huis-acties>*{min-height:44px}
+body[data-huis-start] .studio-heading{padding:16px 21px 14px;gap:7px}
+.studio-heading h1{font:800 clamp(1.6rem,3.8vw,2.1rem)/1.1 "Bricolage Grotesque",var(--ol-font);margin:0 0 4px;color:var(--ol-ink)}
+#mode-description{font-size:.92rem}
+body[data-huis-start]:not(.spel-winkel) #world{height:clamp(320px,47svh,510px)}
+body[data-huis-start]:not(.huis-inrichten) #world{touch-action:pan-y}
+body[data-huis-start]:not(.huis-inrichten) [data-inrichten],body[data-huis-start] [hidden]{display:none!important}
+body[data-huis-start]:not(.huis-inrichten) .stage-badges #room-size{display:none}
+.huis-acties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:10px;padding:14px 18px;max-width:680px;margin-inline:auto}
+.huis-acties>*{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:7px 10px;text-decoration:none}
+body[data-huis-start] .huis-acties #open-shop{display:flex}
+.huis-welkom{text-align:center;margin:0;padding:0 12px 12px;color:var(--ol-ink)}
+.huis-rondleiding{margin:0 16px 14px;padding:10px 12px;background:var(--ol-bg);border:1px solid var(--ol-line);border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.huis-rondleiding h2{font-size:1rem;margin:0 0 2px}.huis-rondleiding p{font-size:.9rem;margin:0}
+.huis-rondleiding-knoppen{display:flex;gap:6px;flex-shrink:0}.huis-rondleiding-knoppen button{min-height:44px;padding:6px 9px}
+body[data-huis-start] .notice:empty{display:none}.huis-uitleg-onder{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+body[data-huis-start] #spel-uitleg{max-width:none;width:100%;margin:0;padding:16px 20px}
+.huis-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 14px;color:var(--ol-ink)}
+.huis-extra details{display:contents}.huis-extra summary{display:flex;align-items:center;justify-content:center;min-height:44px;grid-row:1;color:var(--ol-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.huis-extra summary::-webkit-details-marker{display:none}.huis-extra summary::after{content:"▾";text-decoration:none;margin-left:6px}
+.huis-extra details[open]>summary::after{content:"▴"}
+.huis-extra details[open]>:not(summary){grid-column:1/-1;padding-inline:12px;min-width:0}
+.huis-extra details[open]>section{padding:12px;background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:12px}
+.huis-extra input[type=file]{max-width:100%}.huis-extra [id=album-overview]{overflow-wrap:anywhere}
+body[data-huis-start] :is(button,a,summary,input,select):focus-visible{outline:3px solid var(--ol-ink);outline-offset:3px}
+body[data-huis-start].spel-winkel .huis-acties,body[data-huis-start].spel-winkel .huis-rondleiding{display:none}
+body[data-huis-start].spel-winkel .main-header>div:first-child{display:grid}
+body[data-huis-start].spel-winkel .shop-voorbeeld{margin:10px 0 0}
+body[data-huis-start].spel-winkel .catalog-panel #close-panel{right:12px;top:12px}
+body[data-huis-start].huis-inrichten #world{height:clamp(300px,49svh,550px)}
+@media(max-width:760px){
+ body[data-huis-start]{padding-bottom:8px}
+ body[data-huis-start] .builder-wrap{padding:10px 10px 16px;gap:10px}
+ body[data-huis-start] .huis-bovenbalk{padding:5px 7px;gap:5px}
+ .huis-bovenbalk :is(a,button){padding-inline:7px;font-size:.875rem}
+ .huis-bovenbalk .wallet{padding:4px 6px;font-size:.8rem;gap:4px}
+ body[data-huis-start] .huis-bovenbalk .wallet small:not([hidden]){font-size:.78rem}
+ body[data-huis-start] .studio-heading{padding:12px 12px 9px}
+ body[data-huis-start]:not(.spel-winkel) #world{height:clamp(260px,43svh,415px)}
+ .huis-acties{gap:6px;padding:10px 8px}
+ .huis-acties>*{font-size:.875rem;padding-inline:5px}
+ .huis-rondleiding{align-items:flex-start;flex-wrap:wrap;margin:0 8px 10px;gap:6px;padding:8px}
+ .huis-rondleiding-knoppen{margin-left:auto}
+ .huis-extra{padding:0 6px}
+}
+.huis-overzicht :is(#room-kicker,.stage-badges){display:none}
