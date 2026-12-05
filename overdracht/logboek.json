@@ -3347,5 +3347,27 @@
       "rekenen/optellen-aftrekken.html",
       "rekenen/delen.html"
     ]
+  },
+  {
+    "id": "rekenhuis-meubelbeelden-gaming-cozy",
+    "publicatiedatum": null,
+    "titel": "Nieuwe meubelbeelden in het Rekenhuis",
+    "omschrijving": "Achttien meubels uit Cozy & Nature en Hardcore Gaming hebben gedetailleerdere beelden. Je aankopen, indeling en munten blijven hetzelfde.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html",
+    "type": "verbeterd",
+    "prs": [
+      1067
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/visual-resolver.js",
+      "wiskunde/rekenhuis/browser/production-gaming-cozy.js",
+      "wiskunde/rekenhuis/assets/production-refresh/gaming-chair-0.webp",
+      "wiskunde/rekenhuis/assets/production-refresh/cozy-sofa-0.webp"
+    ]
   }
 ]
