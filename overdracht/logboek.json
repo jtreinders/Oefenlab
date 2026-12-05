@@ -3263,5 +3263,26 @@
       "rekenen/verhoudingen.html",
       "wiskunde/rekenlab/uitleg/beelden-verhoudingen.mjs"
     ]
+  },
+  {
+    "id": "rekenen-meten-labs",
+    "publicatiedatum": null,
+    "titel": "Tien rekenlabs voor Meten en meetkunde",
+    "omschrijving": "Bij Rekenen staan tien nieuwe labs over meten en meetkunde, van Maten omrekenen en Tijd en kalender tot Cirkel, Inhoud en Pythagoras. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een klok, een balk of een gradenboog. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/omtrek-oppervlakte.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1050
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/omtrek-oppervlakte.html",
+      "rekenen/cirkel.html",
+      "wiskunde/rekenlab/uitleg/beelden-meten.mjs"
+    ]
   }
 ]

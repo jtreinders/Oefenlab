@@ -38,3 +38,9 @@
 .sb-vlak1{fill:var(--vak-soft)}
 .sb-vlak2{fill:#fff}
 .sb-onderstreep{text-decoration:underline;text-decoration-thickness:3px}
+.stappenspeler .sb-lijnnadruk{fill:none;stroke:#8a5a00;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.stappenspeler .sb-lijn-dik{fill:none;stroke:var(--ol-ink);stroke-width:2.5;stroke-linejoin:round}
+.stappenspeler .sb-raster{stroke:var(--ol-line);stroke-width:1}
+.stappenspeler .sb-vlak2{fill:#f5e6c8}
+.stappenspeler .sb-vlak3{fill:#eef1fb}
+.stappenspeler path.sb-hulplijn{fill:none}
