@@ -1,4 +1,6 @@
-# Publiceren via een ZIP in Plesk (actuele werkwijze)
+# Publiceren via een ZIP in Plesk (reserveroute)
+
+Sinds 6 december 2026 publiceert `publiceer-automatisch.yml` de site na elke merge en elke nacht via SFTP (zie [eenvoudige SFTP-publicatie](eenvoudige-sftp-publicatie/README.md)). Deze ZIP-route blijft bruikbaar als de SFTP-route niet werkt. De ZIP zet dezelfde `versie.json` neer, dus de snelle SFTP-upload werkt daarna gewoon verder.
 
 Besluit eigenaar 20 november 2026: **de eigenaar publiceert handmatig door een ZIP in Plesk uit te pakken**. Een merge naar `main` publiceert niet automatisch. De SFTP-workflow is niet de feitelijk gebruikte route. Zie issue #535.
 

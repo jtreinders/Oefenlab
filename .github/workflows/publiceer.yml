@@ -1,5 +1,5 @@
-name: SFTP-proefrun en diagnose (buiten gebruik)
-# Buiten gebruik sinds 29-11-2026: JT publiceert met een ZIP in Plesk (zie AGENTS.md).
+name: SFTP-proefrun en diagnose
+# Alleen lezen: vergelijkt main met de server en schrijft niets (zie AGENTS.md).
 
 on:
   workflow_dispatch:
@@ -12,6 +12,13 @@ on:
         options:
           - diagnose
           - proefrun-site
+      vergelijking:
+        description: 'snel = volgens versie.json online; grondig = echte bestanden teruglezen'
+        type: choice
+        default: snel
+        options:
+          - snel
+          - grondig
 
 permissions:
   contents: read
@@ -65,6 +72,7 @@ jobs:
           SSH_PORT: ${{ vars.SSH_PORT }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           PUBLICATIE_MODUS: proefrun
+          VERGELIJKING: ${{ inputs.vergelijking }}
         run: python3 .github/scripts/sftp_publiceer_site.py
       - name: SSH-sleutel opruimen
         if: always()

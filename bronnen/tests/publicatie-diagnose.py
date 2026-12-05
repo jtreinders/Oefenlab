@@ -40,14 +40,15 @@ class Veiligheid(unittest.TestCase):
         remote.lstat.return_value = types.SimpleNamespace(st_mode=stat.S_IFREG, st_size=3)
         remote.open.return_value = io.BytesIO(b'BAD')
         lokaal = {'index.html': {'grootte': 3, 'sha256': p.sha256_bytes(b'new')}}
-        self.assertEqual(p.vergelijk(remote, '/httpdocs', lokaal), ([], ['index.html'], 0))
+        # Grondige vergelijking: gelijke grootte is geen bewijs, de bytes tellen.
+        self.assertEqual(p.status_grondig(remote, '/httpdocs', 'index.html', lokaal['index.html'])[0], 'gewijzigd')
         remote.open.assert_called_once_with('/httpdocs/index.html', 'rb')
 
     def test_leesfout_is_geen_ontbrekend_bestand(self):
         remote = Mock()
         remote.lstat.side_effect = PermissionError('geheim')
         with self.assertRaises(PermissionError):
-            p.vergelijk(remote, '/httpdocs', {'index.html': {}})
+            p.status_grondig(remote, '/httpdocs', 'index.html', {})
 
     def test_hostkey_naam_en_poort(self):
         key = d.paramiko.RSAKey.generate(1024)
