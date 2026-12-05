@@ -1,0 +1,8 @@
+# Voortplanting: afbeeldingen buiten zoekmachines houden (besluit JT, issue #1087).
+# Ook als de tekeningen op Oefentoetsen of Presentaties staan, worden ze niet als afbeelding geïndexeerd.
+# Zonder mod_headers doet dit bestand niets (geen foutmelding).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|gif|svg)$">
+    Header set X-Robots-Tag "noindex, noimageindex"
+  </FilesMatch>
+</IfModule>
