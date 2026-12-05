@@ -1,0 +1,83 @@
+{
+  "name": "Industrieel",
+  "title": "Industrieel · baksteen, staal en cognacleer",
+  "shape": "industrial",
+  "palette": {
+    "wood": "#95683E",
+    "woodDark": "#4A2F20",
+    "fabric": "#955B38",
+    "fabricDark": "#3E3433",
+    "linen": "#4F555F",
+    "metal": "#292D2D",
+    "ceramic": "#8F684E",
+    "rug": "#927A5B",
+    "leaf": "#586B42",
+    "lining": "#DB9D58"
+  },
+  "labels": {
+    "floor": "Gepolijst fabrieksbeton",
+    "wall": "Dieprode baksteen met donker staal",
+    "window": "Stalen fabrieksraam met uitzicht op een werkplaats",
+    "art": "Ingelijste technische tandwieltekening",
+    "bed": "Bed met stalen frame en doorgestikte sprei",
+    "desk": "Werkbankbureau van staal en oud hout",
+    "chair": "Metalen werkstoel met leren zitting",
+    "cabinet": "Open stalen vakkenkast",
+    "lamp": "Verstelbare fabriekslamp met warme kap",
+    "table": "Industriële klinknageltafel",
+    "plant": "Groene plant in industriële bloempot",
+    "rug": "Verweerd industrieel patroonkleed"
+  },
+  "image": {
+    "floor": [
+      [
+        626,
+        675
+      ],
+      [
+        1138,
+        893
+      ],
+      [
+        626,
+        1156
+      ],
+      [
+        115,
+        890
+      ]
+    ],
+    "tops": [
+      [
+        95,
+        341
+      ],
+      [
+        626,
+        105
+      ],
+      [
+        1153,
+        346
+      ]
+    ],
+    "window": [
+      [
+        242,
+        338
+      ],
+      [
+        497,
+        237
+      ],
+      [
+        507,
+        614
+      ],
+      [
+        240,
+        724
+      ]
+    ]
+  }
+}

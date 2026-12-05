@@ -1,0 +1,83 @@
+{
+  "name": "Scandinavisch",
+  "title": "Scandinavisch · licht eiken en winterlicht",
+  "shape": "scandi",
+  "palette": {
+    "wood": "#C69661",
+    "woodDark": "#785435",
+    "fabric": "#83939A",
+    "fabricDark": "#435D67",
+    "linen": "#F1E8D6",
+    "metal": "#595952",
+    "ceramic": "#E4D9C0",
+    "rug": "#B4AA9B",
+    "leaf": "#48684A",
+    "lining": "#D7AE73"
+  },
+  "labels": {
+    "floor": "Licht berkenparket in visgraat",
+    "wall": "Kalkwit met grijsblauwe lambrisering",
+    "window": "Licht roederaam met uitzicht op winterberken",
+    "art": "Noordse landschapsprent",
+    "bed": "Licht eiken bed met blauwgrijze gebreide deken",
+    "desk": "Berken schrijftafel",
+    "chair": "Gebogen houten stoel met vilten zitting",
+    "cabinet": "Lage eiken opbergkast",
+    "lamp": "Opalen lamp met plissékap",
+    "table": "Eiken nachttafeltje",
+    "plant": "Rubberplant in matte pot",
+    "rug": "Geweven wollen kleed"
+  },
+  "image": {
+    "floor": [
+      [
+        626,
+        672
+      ],
+      [
+        1138,
+        893
+      ],
+      [
+        626,
+        1157
+      ],
+      [
+        116,
+        892
+      ]
+    ],
+    "tops": [
+      [
+        98,
+        343
+      ],
+      [
+        626,
+        104
+      ],
+      [
+        1153,
+        352
+      ]
+    ],
+    "window": [
+      [
+        243,
+        334
+      ],
+      [
+        497,
+        222
+      ],
+      [
+        506,
+        608
+      ],
+      [
+        244,
+        721
+      ]
+    ]
+  }
+}

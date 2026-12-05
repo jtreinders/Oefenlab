@@ -1,0 +1,82 @@
+{
+  "name": "Landelijk",
+  "shape": "country",
+  "palette": {
+    "wood": "#b9a17c",
+    "woodDark": "#6c4a2d",
+    "fabric": "#a43d2c",
+    "fabricDark": "#612a21",
+    "linen": "#e6d7b8",
+    "metal": "#806247",
+    "ceramic": "#e3cfaa",
+    "rug": "#b29a68",
+    "leaf": "#45532d",
+    "lining": "#ffd8b1"
+  },
+  "labels": {
+    "floor": "Geborstelde zandstenen plavuizen",
+    "wall": "Kalkwand met witgeschilderde planken en eiken balken",
+    "window": "Boerenraam met uitzicht over de bloemenwei",
+    "art": "Gedroogde veldbloemen in houten lijst",
+    "bed": "Wit houten bed met roodgeruite sprei",
+    "desk": "Geschilderde boerenschrijftafel",
+    "chair": "Rustieke leunstoel met zitkussen",
+    "cabinet": "Open boerenkast met servies",
+    "lamp": "Staande lamp met linnen kap",
+    "table": "Melkkruk met een kopje",
+    "plant": "Veldbloemen in een aardewerken kruik",
+    "rug": "Gevlochten sisalkleed"
+  },
+  "image": {
+    "floor": [
+      [
+        627,
+        690
+      ],
+      [
+        1139,
+        882
+      ],
+      [
+        627,
+        1159
+      ],
+      [
+        111,
+        886
+      ]
+    ],
+    "tops": [
+      [
+        99,
+        348
+      ],
+      [
+        627,
+        103
+      ],
+      [
+        1153,
+        350
+      ]
+    ],
+    "window": [
+      [
+        247,
+        344
+      ],
+      [
+        494,
+        239
+      ],
+      [
+        506,
+        617
+      ],
+      [
+        245,
+        720
+      ]
+    ]
+  }
+}

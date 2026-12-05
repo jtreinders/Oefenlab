@@ -1,0 +1,84 @@
+{
+  "name": "Bohemian",
+  "title": "Kalk, linnen en avondzon",
+  "shape": "boho",
+  "palette": {
+    "wood": "#976541",
+    "woodDark": "#4d3025",
+    "fabric": "#ad513d",
+    "fabricDark": "#6c2d26",
+    "linen": "#edcc9d",
+    "metal": "#ad834a",
+    "ceramic": "#c07648",
+    "rug": "#8e422d",
+    "leaf": "#436748",
+    "lining": "#556c40"
+  },
+  "labels": {
+    "floor": "Geleefd honinghout",
+    "wall": "Warme kalkpleister",
+    "window": "Eiken raam op de avondtuin",
+    "art": "Ingelijste weefprent",
+    "bed": "Houten bed met geborduurde sprei",
+    "desk": "Houten schrijftafel",
+    "chair": "Stoel met gevlochten zitting",
+    "cabinet": "Houten kast met webbing",
+    "lamp": "Lamp met linnen kap",
+    "table": "Rond tafeltje van donker hout",
+    "plant": "Bladplant in terracottapot",
+    "rug": "Ovaal kleed met geweven kleurbanen"
+  },
+  "image": {
+    "floor": [
+      [
+        768,
+        471
+      ],
+      [
+        1399,
+        745
+      ],
+      [
+        768,
+        1015
+      ],
+      [
+        136,
+        745
+      ]
+    ],
+    "tops": [
+      [
+        136,
+        366
+      ],
+      [
+        768,
+        45
+      ],
+      [
+        1399,
+        366
+      ]
+    ],
+    "window": [
+      [
+        910,
+        164
+      ],
+      [
+        1282,
+        334
+      ],
+      [
+        1282,
+        628
+      ],
+      [
+        910,
+        464
+      ]
+    ]
+  },
+  "mirror": true
+}

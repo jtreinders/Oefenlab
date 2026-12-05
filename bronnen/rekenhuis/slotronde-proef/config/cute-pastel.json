@@ -1,0 +1,84 @@
+{
+  "name": "Cute & Pastel",
+  "title": "Sterrenlicht en zachte kleuren",
+  "shape": "cute",
+  "palette": {
+    "wood": "#edb6c7",
+    "woodDark": "#9d6899",
+    "fabric": "#d78bba",
+    "fabricDark": "#a95596",
+    "linen": "#ffddd9",
+    "metal": "#d0a063",
+    "ceramic": "#e6bdf0",
+    "rug": "#b885c6",
+    "leaf": "#7aa86f",
+    "lining": "#fff0c8"
+  },
+  "labels": {
+    "floor": "Roze houten plankenvloer",
+    "wall": "Sterrenroze wand",
+    "window": "Sterrenraam met roze gordijnen",
+    "art": "Gebloemde pastelprent",
+    "bed": "Wolkenbed met roze quilt",
+    "desk": "Roze pastelbureau",
+    "chair": "Schelproze stoel",
+    "cabinet": "Lila vitrinekast",
+    "lamp": "Paddenstoellamp met zachte kap",
+    "table": "Rond pastelbijzettafeltje",
+    "plant": "Plantje in gebloemde pot",
+    "rug": "Ovaal bloemenkleed"
+  },
+  "image": {
+    "floor": [
+      [
+        887,
+        409
+      ],
+      [
+        1546,
+        632
+      ],
+      [
+        887,
+        877
+      ],
+      [
+        226,
+        632
+      ]
+    ],
+    "tops": [
+      [
+        226,
+        308
+      ],
+      [
+        887,
+        20
+      ],
+      [
+        1546,
+        308
+      ]
+    ],
+    "window": [
+      [
+        1055,
+        121
+      ],
+      [
+        1424,
+        260
+      ],
+      [
+        1424,
+        576
+      ],
+      [
+        1055,
+        438
+      ]
+    ]
+  },
+  "mirror": true
+}
