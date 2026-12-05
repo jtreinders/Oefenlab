@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemeente</title>
+<meta name="description" content="Maak de begroting van een gemeente sluitend en krijg een meerderheid in de gemeenteraad.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto;max-height:min(46vh,380px)}
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.post:first-of-type{border-top:0}
+.post .nm{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.post .bd{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.post .bd small{display:block;color:var(--muted);font-size:.8rem}
+.post input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--vak);min-height:32px}
+.post .vast,.post .iv3{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+.pk{display:inline-block;width:.8em;height:.8em;border-radius:3px;border:1.3px solid #16233b;vertical-align:-1px}
+.meter{padding:2px 14px}
+.meter .rij{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums;margin:6px 0}
+.meter .b{position:relative;height:18px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.meter .b span{display:block;height:100%}
+.meter .b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.hh{display:grid;gap:4px;padding:4px 14px 10px}
+.hh div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.raad{padding:0 14px 6px}
+.raad svg{width:100%;height:auto;max-width:360px;display:block;margin:0 auto}
+.stemlijst{display:grid;gap:6px;margin:8px 0;padding:0;list-style:none}
+.stemlijst li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.logo-p{display:inline-grid;place-items:center;min-width:2.1em;height:1.6em;border-radius:6px;color:#fff;font-weight:700;font-size:.8rem;padding:0 4px}
+.uitd{display:grid;gap:8px}
+.uitd button{text-align:left;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font:inherit;cursor:pointer;display:flex;gap:10px;align-items:center}
+.uitd button[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
+.uitd .mk{font-weight:700;min-width:1.4em}
+@media (max-width:520px){.meter .rij{grid-template-columns:7em minmax(0,1fr) 5em}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Gemeente <small>jij bent wethouder van Financiën</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=gemeente">Zo leer je dit</a>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De begroting van Lindedam in beeld">
+      <div class="stage" id="stage"><svg id="staven" viewBox="0 0 400 300" role="img" aria-label=""></svg></div>
+      <div class="meter" id="meters" aria-live="polite"></div>
+      <div class="hh" id="hh"></div>
+      <div class="raad" id="raad"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Lindedam.</b> Een verzonnen gemeente met 48.000 inwoners en ongeveer 22.300 huishoudens. De bedragen zijn de begrotingen van alle Nederlandse gemeenten samen voor 2026, omgerekend naar 48.000 inwoners (Nederland: ongeveer 18,1 miljoen). Lindedam heeft dus dezelfde verhoudingen als een gemiddelde gemeente. Lasten 224,2 miljoen, baten 221,0 miljoen: een gat van 3,2 miljoen. Ook landelijk begroten gemeenten voor 2026 meer lasten (84,6 miljard) dan baten (83,5 miljard); in de praktijk vullen ze dat aan uit reserves.</p>
+    <p><b>Vereenvoudigingen.</b> Het lab rekent met één jaar; meerjarig sluitend begroten zit er niet in. De lokale lasten per huishouden zijn een gemiddelde: de ozb op woningen gedeeld over alle woningen, plus afval- en rioolheffing. In het lab betaalt een huurder alleen de afvalstoffenheffing; in werkelijkheid verschilt dat per gemeente en rekent een verhuurder de ozb door in de huur. De afval- en rioolheffing mogen in het echt niet meer opleveren dan de kosten; daarom kunnen ze hier maar 10% omhoog. De bijstand zelf ligt vast in de wet, de bijdrage aan de veiligheidsregio grotendeels ook; daarom zijn die schuifjes begrensd.</p>
+    <p><b>Gemeenteraad.</b> 29 zetels (Gemeentewet, artikel 8: 45.001 tot 50.000 inwoners). De zes partijen en hun voorkeuren zijn verzonnen. Coalitiepartijen stemmen voor, behalve als een breekpunt wordt geschonden of de begroting te ver van hun wensen afligt. Oppositiepartijen stemmen voor als de begroting goed past bij hun wensen en sluitend is. De provincie houdt toezicht op de financiën van gemeenten. Is een begroting niet structureel sluitend, dan kan de provincie <i>preventief toezicht</i> instellen: nieuwe uitgaven moeten dan eerst door de provincie worden goedgekeurd.</p>
+    <p><b>Neutraliteit.</b> Er is geen goede begroting. Elke post heeft voor- en nadelen; de uitdagingen vragen een doel te halen, niet een politieke keuze.</p>
+    <p><b>Bronnen.</b> CBS, <i>Gemeenten begroten 5,8 procent meer lasten voor 2026</i> (maart 2026), met lasten per beleidsterrein en baten (gemeentefonds 47,0 miljard, heffingen 15,3 miljard, overige baten 21,2 miljard); CBS, <i>Gemeenten begroten 15,3 miljard euro aan heffingsopbrengsten</i> (februari 2026), met ozb, afvalstoffenheffing, rioolheffing en parkeren; Gemeentewet artikel 8 (aantal raadsleden).</p>
+  </details>
+</div>
+<script type="module">
+import {INKOMSTEN,UITGAVEN,PARTIJEN,RAADSZETELS,MEERDERHEID,INWONERS,START,bereken,stemming} from './gemeente.js';
+import {halfrond,stoelStraal} from '../zetels-verdelen/zetels.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='gemeente';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const mln=x=>x.toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const sal=x=>(x>=0.05?'+':x<=-0.05?'−':'')+mln(Math.abs(x));
+const eur=x=>'€ '+Math.round(x).toLocaleString('nl-NL');
+const KLEUR_IN=['#64748b','#94a3b8','#86198f','#a21caf','#c026d3','#7e22ce','#6d28d9','#4338ca'];
+const KLEUR_UIT=['#0f766e','#15803d','#4d7c0f','#a16207','#c2410c','#b91c1c','#9d174d','#475569','#0e7490','#334155'];
+const logo=p=>`<span class="logo-p" style="background:${p.kleur}">${esc(p.id)}</span>`;
+
+/* ---------- niveau en tabbladen ---------- */
+let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+let W=lees('wijz',{});
+document.querySelectorAll('#niv button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.n===NIV));b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);document.querySelectorAll('#niv button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();};});
+let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
+function kiesTab(t){TAB=t;stop();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const zetW=w=>{W=w;bewaar('wijz',W);};
+
+/* ---------- het beeld ---------- */
+const STOEL=halfrond(RAADSZETELS,360),STR=stoelStraal(RAADSZETELS,360);
+function beeld(r,{nadruk=null,raad=true}={}){
+  const top=24,bot=262,max=240,y=v=>bot-(v/max)*(bot-top),x0=[70,230],bw=110;
+  let s=`<line x1="40" y1="${bot}" x2="380" y2="${bot}" stroke="#16233b"/>`;
+  [0,50,100,150,200].forEach(v=>{s+=`<line x1="40" x2="380" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="36" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#475569">${v}</text>`;});
+  const stapel=(rijen,x,kleuren,soort)=>{let acc=0;rijen.forEach((p,i)=>{const h=(p.nieuw/max)*(bot-top),yy=y(acc+p.nieuw),dim=nadruk&&nadruk!==soort;
+    s+=`<rect x="${x}" y="${yy.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="${kleuren[i%kleuren.length]}" fill-opacity="${dim?.35:1}" stroke="#fff" stroke-width="1"><title>${esc(p.naam)}: ${mln(p.nieuw)} miljoen</title></rect>`;
+    if(h>14)s+=`<text x="${x+bw/2}" y="${(yy+h/2+4).toFixed(1)}" font-size="${h>22?11:9}" fill="#fff" text-anchor="middle">${esc(p.naam.length>18?p.naam.slice(0,17)+'…':p.naam)}</text>`;acc+=p.nieuw;});return acc;};
+  const ti=stapel(r.ink,x0[0],KLEUR_IN,'in'),tu=stapel(r.uit,x0[1],KLEUR_UIT,'uit');
+  if(tu>ti+0.05)s+=`<rect x="${x0[0]}" y="${y(tu)}" width="${bw}" height="${Math.max(2,y(ti)-y(tu)).toFixed(1)}" fill="#b3261e" fill-opacity=".15" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/><text x="${x0[0]+bw/2}" y="${y(tu)-4}" font-size="11" font-weight="700" fill="#b3261e" text-anchor="middle">gat ${mln(tu-ti)}</text>`;
+  s+=`<text x="${x0[0]+bw/2}" y="${bot+16}" font-size="12" font-weight="700" text-anchor="middle" fill="#16233b">Inkomsten ${mln(ti)}</text><text x="${x0[1]+bw/2}" y="${bot+16}" font-size="12" font-weight="700" text-anchor="middle" fill="#16233b">Uitgaven ${mln(tu)}</text><text x="40" y="14" font-size="11" fill="#475569">miljoen euro</text>`;
+  $('#staven').innerHTML=s;
+  $('#staven').setAttribute('aria-label',`Inkomsten ${mln(ti)} miljoen, uitgaven ${mln(tu)} miljoen. ${r.sluitend?'De begroting is sluitend.':`Er is een gat van ${mln(-r.saldo)} miljoen.`}`);
+  $('#meters').innerHTML=`<div class="rij"><b>Saldo</b><span class="b"><span style="width:${Math.min(100,Math.abs(r.saldo)/6*50)}%;margin-left:${r.saldo<0?50-Math.min(50,Math.abs(r.saldo)/6*50):50}%;background:${r.sluitend?'#17703f':'#b3261e'}"></span><i style="left:50%"></i></span><span>${sal(r.saldo)} mln</span></div>
+    <p class="small">${r.sluitend?'✓ Sluitend: de inkomsten zijn minstens zo groot als de uitgaven.':'✗ Niet sluitend. Een gemeente moet een sluitende begroting maken.'}</p>`;
+  const d=(n,o)=>{const x=n-o;return Math.abs(x)<1?'':` <span class="small">(${x>0?'+':'−'}${eur(Math.abs(x)).slice(2)})</span>`;};
+  $('#hh').innerHTML=`<b>Lokale lasten per jaar <span class="small">(gemiddeld)</span></b><div><span>Gezin met een koophuis</span><span>${eur(r.lasten.eigenaar)}${d(r.lasten.eigenaar,START.lasten.eigenaar)}</span></div><div><span>Gezin in een huurhuis</span><span>${eur(r.lasten.huurder)}${d(r.lasten.huurder,START.lasten.huurder)}</span></div>`;
+  if(raad)raadBeeld(stemming(W));else $('#raad').innerHTML='';
+}
+function raadBeeld(st){
+  let k=0,h='';st.per.forEach(x=>{for(let j=0;j<x.p.zetels;j++,k++){const c=STOEL[k];h+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${STR.toFixed(1)}" fill="${x.p.kleur}" fill-opacity="${x.voor?1:.22}" stroke="#16233b" stroke-width="1"/>`;}});
+  $('#raad').innerHTML=`<b>Gemeenteraad: wie zou voor stemmen?</b><svg viewBox="-8 -4 376 206" role="img" aria-label="Gemeenteraad met ${RAADSZETELS} zetels. ${st.voor} zetels zouden voor stemmen, ${st.tegen} tegen.">${h}</svg>
+    <p class="small"><b>${st.voor} voor · ${st.tegen} tegen.</b> Fel = zou voor stemmen. Voor een meerderheid zijn ${MEERDERHEID} van de ${RAADSZETELS} stemmen nodig.</p>`;
+}
+
+/* ---------- schuifjes ---------- */
+function postHtml(p,r,i,kleuren){
+  const rij=[...r.ink,...r.uit].find(x=>x.id===p.id),soort=r.ink.includes(rij)?'in':'uit';
+  const info=soort==='in'?esc(p.uitleg):`<b>Meer geld:</b> ${esc(p.meer)}<br><b>Minder geld:</b> ${esc(p.minder)}`;
+  return `<div class="post"><span class="nm"><i class="pk" style="background:${kleuren[i%kleuren.length]}"></i>${esc(p.naam)}<details class="info"><summary aria-label="Uitleg bij ${esc(p.naam)}"><span aria-hidden="true">?</span></summary><div><p>${info}</p></div></details></span>
+    <span class="bd">${mln(rij.nieuw)} mln<small>${p.vast?'vast':`${rij.pct>0?'+':''}${rij.pct}%`}</small></span>
+    ${NIV==='havo'&&p.havo?`<span class="iv3">${esc(p.havo)}</span>`:''}
+    ${p.vast?'<span class="vast">Dit bepaalt de gemeente niet zelf.</span>':`<input type="range" min="${p.min}" max="${p.max}" step="1" value="${rij.pct}" data-p="${p.id}" aria-label="${esc(p.naam)}: verandering in procenten" aria-valuetext="${rij.pct} procent, ${mln(rij.nieuw)} miljoen">`}</div>`;
+}
+function schuifjes(r){
+  return `<section class="card"><div class="kop"><h2>Inkomsten</h2><details class="info"><summary aria-label="Over de inkomsten"><span aria-hidden="true">?</span></summary><div><p>Het meeste geld komt van het Rijk. Zelf kan de gemeente vooral de ozb, het parkeergeld en de leges veranderen. Schuif naar rechts: inwoners en bedrijven betalen meer.</p></div></details></div>${INKOMSTEN.map((p,i)=>postHtml(p,r,i,KLEUR_IN)).join('')}</section>
+    <section class="card"><div class="kop"><h2>Uitgaven</h2><details class="info"><summary aria-label="Over de uitgaven"><span aria-hidden="true">?</span></summary><div><p>Schuif naar rechts: meer geld voor dit onderwerp. Naar links: bezuinigen. Sommige uitgaven liggen grotendeels vast in de wet; daar kun je maar een klein beetje schuiven.</p></div></details></div>${UITGAVEN.map((p,i)=>postHtml(p,r,i,KLEUR_UIT)).join('')}</section>`;
+}
+function koppelSchuif(na){
+  document.querySelectorAll('input[data-p]').forEach(inp=>inp.oninput=()=>{const w={...W};w[inp.dataset.p]=+inp.value;if(!+inp.value)delete w[inp.dataset.p];zetW(w);
+    const r=bereken(W);beeld(r);const rij=[...r.ink,...r.uit].find(x=>x.id===inp.dataset.p);
+    inp.closest('.post').querySelector('.bd').innerHTML=`${mln(rij.nieuw)} mln<small>${rij.pct>0?'+':''}${rij.pct}%</small>`;inp.setAttribute('aria-valuetext',`${rij.pct} procent, ${mln(rij.nieuw)} miljoen`);
+    const u=$('#uitslag');if(u)u.innerHTML='';na?.(r);});
+}
+function uitslagHtml(){
+  const r=bereken(W),st=stemming(W);
+  return `<div class="fb ${st.aangenomen?'good':'bad'}"><b>${st.aangenomen?'✓ De gemeenteraad neemt de begroting aan':'✗ De gemeenteraad verwerpt de begroting'}</b> ${st.voor} voor, ${st.tegen} tegen.</div>
+    <ul class="stemlijst">${st.per.map(x=>`<li>${logo(x.p)}<span><b>${esc(x.p.naam)}</b> (${x.p.zetels} zetels, ${x.p.coalitie?'coalitie':'oppositie'}): ${esc(x.reden)}</span></li>`).join('')}</ul>
+    ${st.aangenomen&&!r.sluitend?'<div class="fb hint"><b>! Let op:</b> de begroting is niet sluitend. De provincie houdt toezicht op gemeenten. Ze kan <b>preventief toezicht</b> instellen: elke nieuwe uitgave moet de provincie dan eerst goedkeuren.</div>':''}
+    ${!st.aangenomen?'<p>Pas de begroting aan. Kijk naar de redenen van de partijen die tegen stemmen.</p>':''}`;
+}
+
+/* ---------- Vrij proberen ---------- */
+function renderVrij(){
+  const r=bereken(W);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Je begint met de begroting van Lindedam. Die is gebaseerd op de echte begrotingen van gemeenten voor 2026. Rechts zie je of de begroting sluit, wat gezinnen aan lokale lasten betalen en wie in de gemeenteraad voor zou stemmen.</p></div></details></div>
+    <p>Jij bent wethouder van Financiën in Lindedam, een gemeente met ${INWONERS.toLocaleString('nl-NL')} inwoners. Het college (burgemeester en wethouders) moet een begroting voorstellen. Er zit een gat in van ${mln(-START.saldo)} miljoen euro. Maak de begroting sluitend en leg hem voor aan de gemeenteraad.</p>
+    <div class="actions"><button type="button" class="btn" id="stem">Leg voor aan de gemeenteraad</button><button type="button" class="btn sec" id="reset">Begin opnieuw</button></div>
+    <div id="uitslag" aria-live="polite"></div></section>
+    ${schuifjes(r)}`;
+  beeld(r);caption('Begroting van Lindedam','Bedragen in miljoenen euro per jaar.');
+  koppelSchuif();
+  $('#stem').onclick=()=>{$('#uitslag').innerHTML=uitslagHtml();};
+  $('#reset').onclick=()=>{zetW({});renderVrij();};
+}
+
+/* ---------- Oefenen: uitdagingen ---------- */
+const UITD=[
+  {t:'Een sluitende begroting',d:'Dicht het gat: zorg dat de inkomsten minstens zo groot zijn als de uitgaven.',ok:r=>r.sluitend,hint:'Het gat is 3,2 miljoen. Kijk welke inkomsten je zelf kunt verhogen, en op welke uitgaven je kunt bezuinigen.'},
+  {t:'Sluitend, zonder hogere woonlasten',d:'Maak de begroting sluitend zonder dat een gezin met een koophuis meer gaat betalen.',ok:r=>r.sluitend&&r.lasten.eigenaar<=START.lasten.eigenaar+0.5,hint:'De ozb op woningen, de afvalstoffenheffing en de rioolheffing raken huiseigenaren. Andere inkomsten niet.'},
+  {t:'Meer geld voor jeugdzorg',d:'Geef 10% meer uit aan jeugdzorg en zorg thuis, en maak de begroting toch sluitend.',ok:r=>(W.zorg||0)>=10&&r.sluitend,hint:'10% meer kost bijna 6 miljoen. Samen met het gat moet je ruim 9 miljoen vinden.'},
+  {t:'Een meerderheid in de raad',d:`Maak een sluitende begroting waar minstens ${MEERDERHEID} van de ${RAADSZETELS} raadsleden voor stemmen.`,ok:(r,st)=>r.sluitend&&st.aangenomen,hint:'De coalitie heeft 16 zetels. Let op de breekpunten van de coalitiepartijen: klik daarna op Controleer om te zien wie tegen stemt.'},
+  {t:'Een nieuwe sporthal',d:'Een nieuwe sporthal kost elk jaar ongeveer 0,9 miljoen aan rente en afschrijving. Verhoog Sport, cultuur en groen met minstens 5%, maak de begroting sluitend en haal een meerderheid.',ok:(r,st)=>(W.sport||0)>=5&&r.sluitend&&st.aangenomen,hint:'Een investering betaal je niet in één keer: elk jaar komen er kapitaallasten bij (rente en afschrijving).'},
+  {t:'Niemand in de kou',d:'Maak een sluitende begroting met een meerderheid, zonder te bezuinigen op zorg of op werk en inkomen.',ok:(r,st)=>r.sluitend&&st.aangenomen&&(W.zorg||0)>=0&&(W.inkomen||0)>=0,hint:'Dan moet het geld komen uit andere uitgaven of uit hogere inkomsten. Wie betaalt dat?'},
+];
+let U=lees('uitdaging',0);let KLAAR=lees('klaar',{});
+function renderOefen(){
+  const u=UITD[U]||UITD[0],r=bereken(W);
+  $('#left').innerHTML=`<section class="card"><h2>Uitdagingen</h2><p class="hand">Kies een uitdaging. Pas de begroting aan tot je het doel haalt en klik op Controleer. Er zijn veel goede oplossingen.</p>
+    <div class="uitd" role="group" aria-label="Uitdagingen">${UITD.map((x,i)=>`<button type="button" data-u="${i}" aria-pressed="${i===U}"><span class="mk">${KLAAR[i]?'✓':i+1}</span>${esc(x.t)}</button>`).join('')}</div></section>
+    <section class="card"><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p>
+      <div class="actions"><button type="button" class="btn" id="controleer">Controleer</button><button type="button" class="btn sec" id="hint">Hint</button><button type="button" class="btn sec" id="reset">Opnieuw</button></div>
+      <div class="fb" id="ufb" aria-live="polite"></div><div id="uitslag"></div></section>
+    ${schuifjes(r)}`;
+  beeld(r);caption(u.t,u.d);koppelSchuif(()=>{$('#ufb').className='fb';$('#ufb').innerHTML='';});
+  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{U=+b.dataset.u;bewaar('uitdaging',U);zetW({});renderOefen();});
+  $('#reset').onclick=()=>{zetW({});renderOefen();};
+  $('#hint').onclick=()=>{const fb=$('#ufb');fb.className='fb hint';fb.innerHTML=`<b>! Hint.</b> ${esc(u.hint)}`;};
+  $('#controleer').onclick=()=>{const r2=bereken(W),st=stemming(W),fb=$('#ufb');
+    if(u.ok(r2,st)){KLAAR[U]=true;bewaar('klaar',KLAAR);fb.className='fb good';
+      fb.innerHTML=`<b>✓ Gelukt!</b> Saldo ${sal(r2.saldo)} miljoen, ${st.voor} raadsleden voor. Een gezin met een koophuis betaalt ${eur(r2.lasten.eigenaar)} per jaar. Een andere wethouder kan het doel op een heel andere manier halen. Welke keuze vind jij eerlijk?`;
+      document.querySelector(`[data-u="${U}"] .mk`).textContent='✓';}
+    else{fb.className='fb bad';const wat=[];if(!r2.sluitend)wat.push(`er is nog een gat van ${mln(-r2.saldo)} miljoen`);if(r2.sluitend&&U>=3&&!st.aangenomen)wat.push(`maar ${st.voor} raadsleden stemmen voor`);
+      fb.innerHTML=`<b>✗ Nog niet.</b> ${wat.length?esc(wat.join(', '))+'.':'Kijk nog eens naar het doel.'} Pas de begroting aan en controleer opnieuw.`;}
+    if(U>=3)$('#uitslag').innerHTML=uitslagHtml();};
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+  {t:'Wat doet de gemeente?',p:'De gemeente is de bestuurslaag die het dichtst bij je staat. Ze regelt onder andere jeugdzorg, hulp in huis voor ouderen, de bijstand, het ophalen van afval, het riool, sportvelden, de bibliotheek en waar nieuwe huizen komen.',n:'uit'},
+  {t:'Waar komt het geld vandaan?',p:'Het meeste geld krijgt de gemeente van het Rijk: via het <b>Gemeentefonds</b> en geld voor een bepaald doel. Ongeveer een vijfde haalt de gemeente zelf op met <b>lokale heffingen</b>: de <b>ozb</b> (belasting op huizen en panden), de afvalstoffenheffing, de rioolheffing, parkeergeld en leges.',n:'in'},
+  {t:'De begroting moet sluiten',p:'Een gemeente moet een <b>sluitende begroting</b> maken: de uitgaven mogen niet hoger zijn dan de inkomsten. Anders dan het Rijk mag een gemeente geen tekort hebben. De <b>provincie</b> houdt daar toezicht op. Is de begroting niet sluitend, dan kan de provincie <b>preventief toezicht</b> instellen.',n:null},
+  {t:'College en gemeenteraad',p:'Het <b>college van burgemeester en wethouders</b> bestuurt de gemeente elke dag en stelt de begroting op. De <b>gemeenteraad</b> stelt de begroting vast: die beslist. Dat heet het <b>budgetrecht</b>. De raad controleert ook of het college doet wat is afgesproken.',n:null},
+  {t:'Coalitie en oppositie',p:'Net als in de Tweede Kamer werken in de gemeenteraad een paar partijen samen in een <b>coalitie</b>. Zij leveren de wethouders. De andere partijen zijn de <b>oppositie</b>. Veel gemeenteraden hebben ook <b>lokale partijen</b>, die alleen in die gemeente meedoen.',n:null},
+  {t:'Keuzes: wie merkt het?',p:'Een hogere ozb op woningen raakt vooral huiseigenaren. Een hogere afvalstoffenheffing raakt alle huishoudens. Bezuinigen op jeugdzorg of de bibliotheek merken de mensen die die hulp of voorziening gebruiken. Daarom kiezen partijen verschillend.',n:null},
+  {t:'Jouw invloed',p:'Je kiest de gemeenteraad elke vier jaar. Dat mag vanaf 18 jaar. Ook inwoners uit andere EU-landen mogen meestemmen, en andere buitenlanders na vijf jaar legaal verblijf in Nederland. Daarnaast kun je <b>inspreken</b> bij een vergadering van de raad, een raadslid mailen of met een <b>burgerinitiatief</b> een onderwerp op de agenda zetten.',n:null},
+];
+let WI=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stop(){clearTimeout(speel);speel=null;}
+function renderUitleg(){
+  const w=WALK[WI],r=bereken({});
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card"><h2>Begrippen</h2><ul>
+      <li><b>Begroting:</b> het plan voor de inkomsten en uitgaven van volgend jaar.</li>
+      <li><b>Sluitend:</b> de inkomsten zijn minstens zo groot als de uitgaven.</li>
+      <li><b>Gemeentefonds:</b> het geld dat gemeenten van het Rijk krijgen.</li>
+      <li><b>Ozb:</b> onroerendezaakbelasting, een belasting op huizen en andere gebouwen.</li>
+      <li><b>College van B en W:</b> de burgemeester en de wethouders: het dagelijks bestuur.</li>
+      <li><b>Gemeenteraad:</b> de gekozen volksvertegenwoordiging van de gemeente.</li>
+      ${NIV==='havo'?'<li><b>Preventief toezicht:</b> de provincie moet nieuwe uitgaven van de gemeente eerst goedkeuren.</li><li><b>Kapitaallasten:</b> de rente en afschrijving die je elk jaar betaalt voor een investering, zoals een sporthal.</li><li><b>Dualisme:</b> raad en college hebben gescheiden rollen: de raad kaderstellend en controlerend, het college besturend.</li>':''}
+    </ul></section>`;
+  beeld(r,{nadruk:w.n,raad:WI>=3});caption(w.t,`Lindedam: inkomsten ${mln(r.inkomsten)}, uitgaven ${mln(r.uitgaven)} miljoen.`);
+  const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  $('#wvor').onclick=()=>{stop();ga(WI-1);};$('#wvol').onclick=()=>{stop();ga(WI+1);};
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:5000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&WI<WALK.length-1){stop();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stop();WI--;renderUitleg();}});
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

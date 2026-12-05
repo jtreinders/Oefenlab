@@ -436,6 +436,9 @@ window.LEREN_LABS = [
   { id: 'rijksbegroting', titel: 'Rijksbegroting', vak: 'maatschappijleer', bestand: '../maatschappijleer/rijksbegroting/index.html', oefen: 'tab',
     banken: [{ bank: 'politiek-en-democratie', ld: ['begroting', 'tekort'] }] },
 
+  { id: 'gemeente', titel: 'Gemeente', vak: 'maatschappijleer', bestand: '../maatschappijleer/gemeente/index.html', oefen: 'tab',
+    banken: [{ bank: 'politiek-en-democratie', ld: ['gemeente', 'lagen', 'organen'] }] },
+
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },

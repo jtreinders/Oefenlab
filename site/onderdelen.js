@@ -1996,6 +1996,14 @@ window.ONDERDELEN = [
     tekst: "Jij bent minister van Financiën. Verdeel het geld, kies welke belastingen omhoog gaan en blijf binnen de Europese regels.",
     plaatje: "img/rijksbegroting.jpg",
     bestand: "maatschappijleer/rijksbegroting/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Gemeente", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Jij bent wethouder van Financiën. Maak de begroting van de gemeente sluitend en krijg een meerderheid in de gemeenteraad.",
+    plaatje: "img/gemeente.jpg",
+    bestand: "maatschappijleer/gemeente/"
   }
 
 

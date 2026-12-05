@@ -9,6 +9,7 @@ const SPEL=['../maatschappijleer/verkiezingen/index.html','Speel het spel Verkie
 const WET=['../maatschappijleer/wetgeving/index.html?tab=uitleg','Oefen dit bij Wetgeving'];
 const LAGEN=['../maatschappijleer/bestuurslagen/index.html?tab=uitleg','Oefen dit bij Bestuurslagen'];
 const BEGR=['../maatschappijleer/rijksbegroting/index.html?tab=uitleg','Oefen dit bij Rijksbegroting'];
+const GEM=['../maatschappijleer/gemeente/index.html?tab=uitleg','Oefen dit bij Gemeente'];
 
 TOETSLAB.add({
  id:'politiek-en-democratie', vak:'maatschappijleer', titel:'Politiek en democratie', jaren:[3,4], niveaus:['vmbo-kgt','vmbo-gt','havo','vwo'],
@@ -30,6 +31,7 @@ TOETSLAB.add({
   {id:'lagen',t:'Je kunt de bestuurslagen noemen en zeggen welke taken bij welke laag horen.',lab:LAGEN},
   {id:'organen',t:'Je kunt per bestuurslaag zeggen wie bestuurt, wie controleert en wie gekozen wordt.',lab:LAGEN},
   {id:'begroting',t:'Je kunt uitleggen wat de Rijksbegroting is en waar het geld vandaan komt en naartoe gaat.',lab:BEGR},
+  {id:'gemeente',t:'Je kunt uitleggen waar een gemeente haar geld vandaan haalt, waarom haar begroting sluitend moet zijn en hoe college en gemeenteraad over de begroting beslissen.',lab:GEM},
   {id:'tekort',t:'Je kunt tekort, overschot en staatsschuld uitleggen en de Europese regels van 3% en 60% toepassen.',lab:BEGR},
  ],
  vragen:[
@@ -112,6 +114,10 @@ TOETSLAB.add({
  {id:'pd54',rtti:'I',ld:'tekort',type:'open',q:'Een partij wil meer geld voor de zorg, maar het tekort mag niet groter worden. Noem twee manieren waarop dat kan.',model:'1) Een andere belasting verhogen, zodat er meer inkomsten zijn. 2) Bezuinigen op een andere uitgave. (Ook goed: een combinatie van beide.)',punten:[['Een belasting of premie verhogen (meer inkomsten).',1],['Bezuinigen op een andere uitgave.',1]]},
  {id:'pd55',rtti:'T1',ld:'machten',type:'mc',q:'Een minister voert een wet uit, bijvoorbeeld door subsidie te verdelen. Bij welke macht hoort dat?',opts:['uitvoerende macht','wetgevende macht','rechterlijke macht','controlerende macht'],a:0,uitleg:'De regering (Koning en ministers) voert wetten uit. Dat is de uitvoerende macht.'},
  {id:'pd56',rtti:'T2',ld:'lagen',type:'mc',q:'Na veel regen staat het water in de sloten te hoog. Welke bestuurslaag zorgt dat het water wordt weggepompt?',opts:['waterschap','gemeente','provincie','Europese Unie'],a:0,ftag:'lagen',uitleg:'Het waterschap zorgt voor dijken, het waterpeil en schoon water.'},
+ {id:'pd57',rtti:'R',ld:'gemeente',type:'mc',q:'Waar komt het meeste geld van een gemeente vandaan?',opts:['van het Rijk, vooral via het Gemeentefonds','uit de ozb','uit parkeergeld','uit boetes'],a:0,uitleg:'Het grootste deel komt van het Rijk. Zelf haalt een gemeente ongeveer een vijfde op met lokale heffingen zoals de ozb.'},
+ {id:'pd58',rtti:'R',ld:'gemeente',type:'mc',q:'Wie stelt de gemeentebegroting vast?',opts:['de gemeenteraad','de burgemeester','de wethouder van Financiën','de provincie'],a:0,uitleg:'Het college van B en W stelt de begroting op. De gemeenteraad beslist erover: dat is het budgetrecht van de raad.'},
+ {id:'pd59',rtti:'T1',ld:'gemeente',type:'jo',q:'Juist of onjuist?',rij:[['Een gemeente moet een sluitende begroting maken.',true],['De provincie houdt toezicht op de financiën van gemeenten.',true],['Ozb betaal je over de waarde van een huis of gebouw.',true],['Een gemeente mag zelf bepalen hoe hoog de bijstand is.',false]],uitleg:'De hoogte van de bijstand staat in de wet. De gemeente voert de bijstand uit, maar bepaalt de hoogte niet.'},
+ {id:'pd60',rtti:'T2',ld:'gemeente',type:'mc',q:'Een gemeente verhoogt de ozb op woningen. Wie merkt dat direct in de portemonnee?',opts:['huiseigenaren','alleen bedrijven','alleen huurders','niemand: het Rijk betaalt'],a:0,uitleg:'Ozb op woningen betalen de eigenaren. Huurders merken het hooguit later via de huur.'},
  ],
 });
 })();
