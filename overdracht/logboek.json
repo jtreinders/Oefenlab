@@ -3436,5 +3436,27 @@
       "rekenen/cijferen.js",
       "rekenen/delen.html"
     ]
+  },
+  {
+    "id": "rekenen-munten-nieuwe-oefenroutes",
+    "publicatiedatum": null,
+    "titel": "Verdien Rekenhuis-munten met cijferen, meten en grafieken",
+    "omschrijving": "Ook met de extra oefeningen onder elkaar rekenen, grootheid en eenheid kiezen en grafiekassen aflezen kun je munten verdienen. Na tien afgeronde opgaven gaat je beloning één keer naar je Rekenhuis. De voortgang blijft bewaard als je de pagina opnieuw opent.",
+    "vak": "rekenen",
+    "lab": null,
+    "onderdeel": "Rekenen",
+    "url": "rekenen/delen.html",
+    "type": "verbeterd",
+    "prs": [
+      1071
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/lab.js",
+      "rekenen/cijferen.js",
+      "rekenen/keuzes.js",
+      "rekenen/rekenreeks.js"
+    ]
   }
 ]
