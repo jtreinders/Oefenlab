@@ -1,6 +1,47 @@
 /* De homepage gebruikt de catalogus en de bestaande classificaties uit onderdelen.js. */
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+/* UITGELICHT: de onderdelen die de voorpagina standaard toont, in deze volgorde.
+   Gebruik het bestand uit onderdelen.js. Een blok met titel en bestanden voegt
+   meerdere onderdelen samen tot één kaart met een knop per versie.
+   Een blok met titel en bestand geeft een onderdeel hier een duidelijkere titel. */
+const UITGELICHT=[
+ "natuurkunde/heelallab/index.html",
+ "scheikunde/reactielab.html",
+ {titel:"Boerenlab",tekst:"Leid 25 jaar een boerenbedrijf, op de Groninger klei of in de Sahel. Kies gewassen en dieren en vergelijk de twee werelden.",bestanden:{"Groningen":"aardrijkskunde/boerenlab-groningen.html","Sahel":"aardrijkskunde/boerenlab-sahel.html"},plaatje:"aardrijkskunde/boerenlab-sahel.html"},
+ "wiskunde/parabolenlab.html",
+ "biologie/spijsvertering/spijsverteringslab.html",
+ "maatschappijleer/verkiezingen/",
+ {titel:"Rekenen: alle onderwerpen",bestand:"wiskunde/rekenlab/index.html"},
+ {titel:"Grammatica Nederlands",bestand:"nederlands/grammaticalab/index.html"}
+];
+/* NIEUW: zoveel nieuwe onderdelen uit het logboek (wat-is-er-nieuw/berichten.json) toont de voorpagina. */
+const AANTAL_NIEUW=4;
+const ALLE_HASH="#alle-vakken";
+const KWALITEIT={beta:["Bèta","Dit onderdeel wordt nog verbeterd."],proefversie:["Proefversie","Dit onderdeel is experimenteel en wordt nog getest."],ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
+function maakKaart(item,s){
+    const card=el("article","tile app-card");card.style.setProperty("--accent",s.kleur);
+    const heading=el("h4"),link=el("a","app-link",item.titel);
+    link.href=(item.bestand||item.varianten?.[0]?.bestand||"#");
+    if(item.plaatje){
+     const img=el("img","tile-image");img.src=item.plaatje;img.alt="";img.loading="lazy";img.width=480;img.height=240;
+     img.addEventListener("error",()=>{const fallback=el("p","image-fallback","Afbeelding niet beschikbaar");img.replaceWith(fallback)},{once:true});card.append(img);
+    }
+    heading.append(link);card.append(heading);
+    const labels=el("div","kaartlabels");
+    if(item.soort)labels.append(el("span","pill",item.soort));
+    for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
+    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
+    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
+    if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
+    card.append(labels,el("p","muted",item.tekst||""));
+    if(item.varianten?.length){
+     const variants=el("div","variants");variants.setAttribute("role","group");variants.setAttribute("aria-label","Versies van "+item.titel);
+     for(const variant of item.varianten){const a=el("a","variant-link",variant.naam);a.href=variant.bestand;variants.append(a)}
+     card.append(variants);
+    }
+    return card;
+}
 function mountHome(){
  const target=$("results");
  const results=$("zoekresultaten");
@@ -25,7 +66,10 @@ function mountHome(){
   tile.dataset.filterVak=subject.id;
   return tile;
  });
+ const alleTegel=fallbackTiles.get("alle");
+ if(alleTegel){alleTegel.href=ALLE_HASH;alleTegel.dataset.filterVak="all";tiles.unshift(alleTegel);}
  subjectNav.replaceChildren(...tiles);
+ let toonAlles=location.hash===ALLE_HASH;
  const q=$("q"),vak=$("subject"),level=$("level"),bouw=$("bouw"),kind=$("kind");
  // De springlink verplaatst alleen focus; hij mag geen vakfilter of geschiedenis wijzigen.
  for(const shortcut of document.querySelectorAll(".skip-link, .search-shortcut")){
@@ -62,15 +106,71 @@ function mountHome(){
  }
  const snapshot=()=>({q:q.value,level:level.value,bouw:bouw.value,kind:kind.value});
  function remember(push=false){
-  const hash=!push&&vak.value==="wiskunde"&&location.hash==="#wiskunde"?"#wiskunde":vak.value==="all"?"":"#vak-"+encodeURIComponent(vak.value);
+  const hash=!push&&vak.value==="wiskunde"&&location.hash==="#wiskunde"?"#wiskunde":vak.value==="all"?(toonAlles?ALLE_HASH:""):"#vak-"+encodeURIComponent(vak.value);
   const url=location.pathname+location.search+hash;
   history[push?"pushState":"replaceState"]({...history.state,oefenlabHome:snapshot()},"",url);
  }
- const laatsteWijzigingen=document.querySelector(".logboek-home");
+ const vakVan=id=>original.find(s=>s.id===id)||{naam:id,kleur:"#1d4fd8"};
+ const zoekBestand=b=>catalog.find(x=>x.bestand===b||x.varianten?.some(v=>v.bestand===b));
+ const uitgelicht=UITGELICHT.map(keuze=>{
+  if(typeof keuze==="string")return zoekBestand(keuze);
+  if(keuze.bestand){const x=zoekBestand(keuze.bestand);return x&&{...x,titel:keuze.titel||x.titel};}
+  const delen=Object.entries(keuze.bestanden).map(([naam,b])=>[naam,zoekBestand(b)]).filter(([,x])=>x);
+  if(!delen.length)return null;
+  const eerste=delen[0][1],beeld=zoekBestand(keuze.plaatje)||eerste;
+  return {...eerste,titel:keuze.titel,tekst:keuze.tekst||eerste.tekst,plaatje:beeld.plaatje,varianten:delen.map(([naam,x])=>({naam,bestand:x.bestand}))};
+ }).filter(Boolean);
+ const kop=$("resultatenkop"),counter=$("result-count"),resetKnop=$("reset-filters");
+ // Het nieuwsblok wordt één keer opgebouwd en blijft bewaard tussen het wisselen van filters.
+ const nieuwBlok=el("section","stack nieuw-blok");nieuwBlok.hidden=true;nieuwBlok.setAttribute("aria-labelledby","nieuwkop");
+ const nieuwKop=el("h2","subject","Nieuw op Oefenlab");nieuwKop.id="nieuwkop";nieuwKop.style.setProperty("--accent","var(--turquoise)");
+ const nieuwGrid=el("div","grid kaart-rij"),nieuwLink=el("a","subject-info-link","Alles wat er nieuw is");nieuwLink.href="wat-is-er-nieuw/";
+ nieuwBlok.append(nieuwKop,nieuwGrid,nieuwLink);
+ const datumformaat=new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"long",timeZone:"UTC"});
+ fetch("wat-is-er-nieuw/berichten.json").then(r=>r.ok?r.json():[]).then(berichten=>{
+  if(!Array.isArray(berichten))return;
+  const gezien=new Set(uitgelicht.map(x=>x.bestand));
+  const kaarten=[];
+  for(const b of [...berichten].sort((a,c)=>String(c.publicatiedatum).localeCompare(String(a.publicatiedatum)))){
+   if(kaarten.length>=AANTAL_NIEUW)break;
+   if(b?.type!=="nieuw"||typeof b.url!=="string"||!/^[a-z0-9][a-z0-9/_.-]*$/.test(b.url))continue;
+   const item=zoekBestand(b.url)||zoekBestand(b.url.replace(/index\.html$/,""))||zoekBestand(b.url+"index.html");
+   const sleutel=item?.bestand||b.url;
+   if(gezien.has(sleutel))continue;gezien.add(sleutel);
+   // Een pagina binnen een lab (bijvoorbeeld de havo/vwo-versie) leent het kaartplaatje van dat lab.
+   const ouder=item?null:catalog.find(x=>typeof x.bestand==="string"&&x.bestand.endsWith("/")&&b.url.startsWith(x.bestand));
+   const kaart=item?maakKaart(item,vakVan(item.vak)):maakKaart({titel:b.onderdeel||b.titel,tekst:b.omschrijving,bestand:b.url,plaatje:ouder?.plaatje,soort:ouder?.soort},vakVan(b.vak));
+   if(/^\d{4}-\d{2}-\d{2}$/.test(b.publicatiedatum||"")){const t=el("time","pill nieuw-datum","Nieuw sinds "+datumformaat.format(new Date(b.publicatiedatum)));t.dateTime=b.publicatiedatum;kaart.querySelector(".kaartlabels")?.prepend(t);}
+   kaarten.push(metVak(kaart,item||b));
+  }
+  if(kaarten.length){nieuwGrid.replaceChildren(...kaarten);nieuwBlok.dataset.klaar="ja";render();}
+ }).catch(()=>{});
+ const isStart=()=>!toonAlles&&vak.value==="all"&&!q.value.trim()&&[kind,level,bouw].every(f=>f.value==="all");
+ const metVak=(kaart,item)=>{const v=vakVan(item.vak);kaart.querySelector(".kaartlabels")?.prepend(el("span","pill vak-label",v.naam));return kaart;};
+ function renderStart(){
+  kop.textContent="Uitgelicht";
+  counter.textContent="Een keuze uit "+catalog.length+" onderdelen. Kies een vak of Alle vakken om alles te zien.";
+  resetKnop.hidden=true;
+  const grid=el("div","grid kaart-rij");
+  for(const item of uitgelicht)grid.append(metVak(maakKaart(item,vakVan(item.vak)),item));
+  const alles=el("a","subject-info-link","Bekijk alle onderdelen");alles.href=ALLE_HASH;
+  alles.addEventListener("click",e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();kiesAlles();});
+  nieuwBlok.hidden=nieuwBlok.dataset.klaar!=="ja";
+  target.replaceChildren(grid,alles,nieuwBlok);
+  markeerTegels();
+ }
+ function markeerTegels(){
+  document.querySelectorAll("[data-filter-vak]").forEach(a=>{const f=a.dataset.filterVak;const active=f==="all"?vak.value==="all"&&toonAlles:vak.value===f;if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ }
+ function kiesAlles(){
+  q.value="";level.value="all";bouw.value="all";kind.value="all";vak.value="all";toonAlles=true;remember(true);render();
+  focusResult(target.querySelector("h2")||kop);
+ }
  const render=()=>{
+  if(isStart())return renderStart();
+  kop.textContent="Oefenmateriaal";resetKnop.hidden=false;
   const content=document.createDocumentFragment();let count=0;
   const needle=q.value.trim().toLocaleLowerCase("nl");
-  if(laatsteWijzigingen)laatsteWijzigingen.hidden=Boolean(needle)||[vak,kind,level,bouw].some(filter=>filter.value!=="all");
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
    const matches=catalog.filter(x=>x.vak===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,window.HOME_NIVEAUS.label(x.schooltype,"school"),window.HOME_NIVEAUS.label(x.bouw,"bouw"),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
@@ -87,28 +187,7 @@ function mountHome(){
    topicSection.append(topicHead);
    for(const item of list){
     count++;
-    const card=el("article","tile app-card");card.style.setProperty("--accent",s.kleur);
-    const heading=el("h4"),link=el("a","app-link",item.titel);
-    link.href=(item.bestand||item.varianten?.[0]?.bestand||"#");
-    if(item.plaatje){
-     const img=el("img","tile-image");img.src=item.plaatje;img.alt="";img.loading="lazy";img.width=480;img.height=240;
-     img.addEventListener("error",()=>{const fallback=el("p","image-fallback","Afbeelding niet beschikbaar");img.replaceWith(fallback)},{once:true});card.append(img);
-    }
-    heading.append(link);card.append(heading);
-    const labels=el("div","kaartlabels");
-    if(item.soort)labels.append(el("span","pill",item.soort));
-    for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
-    const KWALITEIT={beta:["Bèta","Dit onderdeel wordt nog verbeterd."],proefversie:["Proefversie","Dit onderdeel is experimenteel en wordt nog getest."],ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
-    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
-    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
-    if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
-    card.append(labels,el("p","muted",item.tekst||""));
-    if(item.varianten?.length){
-     const variants=el("div","variants");variants.setAttribute("role","group");variants.setAttribute("aria-label","Versies van "+item.titel);
-     for(const variant of item.varianten){const a=el("a","variant-link",variant.naam);a.href=variant.bestand;variants.append(a)}
-     card.append(variants);
-    }
-    grid.append(card);
+    grid.append(maakKaart(item,s));
    }
    topicSection.append(grid);topicList.append(topicSection);
    }
@@ -124,14 +203,15 @@ function mountHome(){
   }
   if(!count)content.append(el("p","card","Geen resultaten. Verander je zoekopdracht of filters."));
   target.replaceChildren(content);
-  const counter=$("result-count");if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden")+(vak.value==="all"?"":" bij "+(visibleSubjects.find(s=>s.id===vak.value)?.naam||"dit vak"));
-  document.querySelectorAll("[data-filter-vak]").forEach(a=>{const active=vak.value===a.dataset.filterVak;if(active)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+  if(counter)counter.textContent=count+" "+(count===1?"onderdeel gevonden":"onderdelen gevonden")+(vak.value==="all"?"":" bij "+(visibleSubjects.find(s=>s.id===vak.value)?.naam||"dit vak"));
+  markeerTegels();
  };
  [q,level,bouw,kind].forEach(x=>x.addEventListener(x===q?"input":"change",()=>{remember();render()}));
- vak.addEventListener("change",()=>{remember(true);render()});
+ vak.addEventListener("change",()=>{toonAlles=vak.value==="all";remember(true);render()});
  document.querySelectorAll("[data-filter-vak]").forEach(a=>a.addEventListener("click",e=>{
   if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();q.value="";level.value="all";bouw.value="all";kind.value="all";vak.value=a.dataset.filterVak;remember(true);render();
+  e.preventDefault();if(a.dataset.filterVak==="all")return kiesAlles();
+  toonAlles=false;q.value="";level.value="all";bouw.value="all";kind.value="all";vak.value=a.dataset.filterVak;remember(true);render();
   focusResult(target.querySelector("h2")||$("resultatenkop"));
  }));
  function focusResult(heading=$("resultatenkop")){
@@ -142,9 +222,9 @@ function mountHome(){
   event.preventDefault();
   focusResult();
  });
- const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{q.value="";vak.value="all";level.value="all";bouw.value="all";kind.value="all";remember(true);render();q.focus()});
- window.addEventListener("popstate",()=>{restore(history.state?.oefenlabHome);render()});
- window.addEventListener("hashchange",()=>{vak.value=fromHash();render()});
+ const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{toonAlles=true;q.value="";vak.value="all";level.value="all";bouw.value="all";kind.value="all";remember(true);render();q.focus()});
+ window.addEventListener("popstate",()=>{toonAlles=location.hash===ALLE_HASH;restore(history.state?.oefenlabHome);render()});
+ window.addEventListener("hashchange",()=>{toonAlles=location.hash===ALLE_HASH;vak.value=fromHash();render()});
  restore(history.state?.oefenlabHome);
  /* Oude #wiskunde-links omvatten ook het vroegere rekenaanbod. Nieuwe #vak-wiskunde-links kiezen uitsluitend Wiskunde.
     Filters leven alleen in de browsergeschiedenis; er is geen opslag of netwerkverzoek nodig. */
