@@ -3221,5 +3221,26 @@
       "rekenen/delen.html",
       "wiskunde/rekenlab/uitleg/beelden-getallen.mjs"
     ]
+  },
+  {
+    "id": "rekenen-getallen-labs-2",
+    "publicatiedatum": null,
+    "titel": "Alle getallenlabs bij Rekenen zijn er",
+    "omschrijving": "Er staan acht nieuwe rekenlabs bij Getallen: Rekenregels en volgorde, Delers en veelvouden, Rekenen met breuken, Kommagetallen, Rekenen met kommagetallen, Negatieve getallen, Machten en wortels, en Schatten en rekenmachine. Elke uitleg laat de stappen zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/kommagetallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1045
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/rekenregels.html",
+      "rekenen/kommagetallen.html",
+      "wiskunde/rekenlab/uitleg/beelden-getallen2.mjs"
+    ]
   }
 ]

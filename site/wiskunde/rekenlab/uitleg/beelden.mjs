@@ -204,7 +204,22 @@ function vlak(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak};
+// Rekenbord: regels onder elkaar; per regel een stuk met nadruk. Regels verschijnen één voor één.
+// Een regel is een tekst, of [voor, nadruk, na].
+function regels(it){
+ const {x=300,y=80,regels:lijst=[],getoond=99,grootte=26,afstand=42,anker='middle',zicht=1} = it;
+ const n = Math.round(getoond);
+ let s = `<g opacity="${r(zicht)}">`;
+ lijst.forEach((regel, i) => {
+  if(i >= n) return;
+  const [voor, nadruk, na] = Array.isArray(regel) ? regel : [regel, '', ''];
+  s += `<text class="sb-tekst sb-vet sb-mono" x="${r(x)}" y="${r(y + i * afstand)}" text-anchor="${anker}" style="font-size:${grootte}px">` +
+   `${esc(voor)}${nadruk ? `<tspan class="sb-nadruk sb-onderstreep">${esc(nadruk)}</tspan>` : ''}${esc(na || '')}</text>`;
+ });
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');

@@ -16,13 +16,13 @@ function labLink(lab){
  return link(`${REKENLAB}index.html?vaardigheid=${encodeURIComponent(eerste)}&tab=uitleg`, lab.titel);
 }
 
-function rij(kop, items){
+function rij(kop, items, leeg = 'Je kunt hier meteen beginnen.'){
  const p = document.createElement('div');
  p.className = 'rk-rij';
  const k = document.createElement('strong');
  k.textContent = kop + ' ';
  p.append(k);
- if(!items.length){ p.append('Je kunt hier meteen beginnen.'); return p; }
+ if(!items.length){ p.append(leeg); return p; }
  items.forEach((item, i) => { if(i) p.append(' · '); p.append(item); });
  return p;
 }
@@ -46,7 +46,7 @@ export async function startRekenLab(labId){
   blok.append(rij('Wat moet je al kunnen?', voorkennis.map(labLink)));
   const verder = vervolg.map(labLink);
   for(const [titel, pad] of lab.wiskunde || []) verder.push(link(`../${pad}`, `${titel} (Wiskunde)`));
-  blok.append(rij('Hierna:', verder));
+  blok.append(rij('Hierna:', verder, 'Oefen verder in Rekenen, of kies een ander lab.'));
   blok.append(rij('Alles door elkaar:', [link(`${REKENLAB}index.html`, 'Rekenen'), link('start/index.html', 'Rekenhuis')]));
   const titel = root.querySelector('h1');
   if(titel) titel.after(blok); else root.prepend(blok);

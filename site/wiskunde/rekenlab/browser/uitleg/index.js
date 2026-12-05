@@ -10,10 +10,20 @@ import meten from './meten.js';
 import verbanden from './verbanden.js';
 import beeldenBreuken from './beelden-breuken.js';
 import beeldenGetallen from './beelden-getallen.js';
+import beeldenGetallen2 from './beelden-getallen2.js';
+import aanvullingen from './aanvullingen.js';
 
 export const uitlegPerVaardigheid = new Map(
  [getallen, verhoudingen, meten, verbanden, meetkundeUitleg, ruimteUitleg, dataUitleg, algebraUitleg, meetUitleg].flatMap(domein => Object.entries(domein))
 );
+
+for(const [id, extra] of Object.entries(aanvullingen)){
+ const basis = uitlegPerVaardigheid.get(id);
+ if(!basis) continue;
+ const samen = {...basis};
+ for(const [veld, waarde] of Object.entries(extra)) if(samen[veld] === undefined || (Array.isArray(samen[veld]) && !samen[veld].length)) samen[veld] = waarde;
+ uitlegPerVaardigheid.set(id, samen);
+}
 
 export function heeftVakuitleg(id){
  const uitleg = uitlegPerVaardigheid.get(id);
@@ -22,7 +32,7 @@ export function heeftVakuitleg(id){
 }
 
 // Stappenbeelden voor de stappenspeler: één beginbeeld plus één beeld per stap.
-export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen].flatMap(groep => Object.entries(groep)));
+export const stappenbeelden = new Map([beeldenBreuken, beeldenGetallen, beeldenGetallen2].flatMap(groep => Object.entries(groep)));
 
 export function heeftStappenbeelden(id){
  const uitleg = uitlegPerVaardigheid.get(id);
