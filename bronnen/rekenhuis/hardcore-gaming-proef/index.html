@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Afgeschermde beeldproef voor Rekenhuis, met drie geïllustreerde meubels in een Hardcore Gaming-kamer.">
+<title>Hardcore Gaming | Rekenhuis</title>
+<link rel="stylesheet" href="retro.css">
+<script type="module" src="retro.mjs"></script>
+</head>
+<body>
+<main>
+<header class="masthead">
+ <p class="eyebrow"><span aria-hidden="true"></span> REKENHUIS / BEELDPROEF</p>
+ <h1>Hardcore Gaming</h1>
+ <p class="lead">Een donkere grafietkamer met rood licht, een gamehoek en een simracecockpit.</p>
+</header>
+<nav class="switch" aria-label="Kamer vergelijken">
+ <button type="button" class="view-button" data-view="new" aria-pressed="true" aria-controls="new-panel">Nieuwe proef</button>
+ 
+ <button type="button" class="view-button" data-view="ref" aria-pressed="false" aria-controls="ref-panel">Conceptbeeld</button>
+</nav>
+<section id="new-panel" aria-label="Nieuwe speelbare proef">
+ <div class="game">
+  <div class="frame"><div class="frame-top"><span>DE SPEELKAMER</span><span>6 × 6 tegels</span></div>
+  <svg id="room" aria-label="Inrichtbare Hardcore Gaming-kamer" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside class="controls" aria-label="Meubels en bediening">
+   <h2>Richt de kamer in</h2>
+   <p class="hint">Kies een meubel en tik op een vrije tegel. Slepen kan ook.</p>
+   <div id="objects-picker"><button class="piece" type="button" data-pick="gaming-sofa" aria-pressed="false"><img src="assets/gaming-sofa-0.webp" alt=""><span>Leren bank</span></button><button class="piece" type="button" data-pick="gaming-bed" aria-pressed="false"><img src="assets/gaming-bed-0.webp" alt=""><span>Gamingbed</span></button><button class="piece" type="button" data-pick="gaming-chair" aria-pressed="false"><img src="assets/gaming-chair-0.webp" alt=""><span>Gamingstoel</span></button><button class="piece" type="button" data-pick="gaming-desk" aria-pressed="false"><img src="assets/gaming-desk-0.webp" alt=""><span>Gamingbureau</span></button><button class="piece" type="button" data-pick="gaming-pc" aria-pressed="false"><img src="assets/gaming-pc-0.webp" alt=""><span>Pc met rode leds</span></button><button class="piece" type="button" data-pick="gaming-cabinet" aria-pressed="false"><img src="assets/gaming-cabinet-0.webp" alt=""><span>Vitrinekast</span></button><button class="piece" type="button" data-pick="gaming-led" aria-pressed="false"><img src="assets/gaming-led-0.webp" alt=""><span>Lichtzuil</span></button><button class="piece" type="button" data-pick="gaming-rig" aria-pressed="false"><img src="assets/gaming-rig-0.webp" alt=""><span>Simracecockpit</span></button><button class="piece" type="button" data-pick="gaming-rug" aria-pressed="false"><img src="assets/gaming-rug-0.webp" alt=""><span>Gamingkleed</span></button><button class="piece" type="button" data-pick="gaming-wall-art" aria-pressed="false"><img src="assets/gaming-wall-art-0.webp" alt=""><span>Wandpanelen</span></button></div>
+   <div class="actions">
+    <button id="rotate" class="action primary" type="button" disabled>Draaien</button>
+    <button id="desk-set" class="action" type="button" aria-pressed="true">Bureauapparatuur</button>
+    <button id="grid" class="action" type="button" aria-pressed="false">Raster</button>
+    <button id="reset" class="action" type="button">Opnieuw</button>
+   </div>
+   <p id="status" role="status" aria-live="polite">Kies een meubel.</p>
+   <p class="small">De proef staat los van je bestaande huis en rekensaldo. Aanpassingen worden niet opgeslagen.</p>
+  </aside>
+ </div>
+</section>
+
+<section id="ref-panel" class="comparison" aria-label="Conceptbeeld" hidden>
+ <img src="assets/concept.jpg" alt="Oorspronkelijk ontwerpkompas met Hardcore Gaming en de tuin.">
+ <p>Het oorspronkelijke conceptbeeld. Het dient als maatstaf voor sfeer en materiaal.</p>
+</section>
+<footer>Schermen en headset draaien mee met het bureau. Rekenlab en gewone huizen zijn ongewijzigd.</footer>
+</main>
+</body>
+</html>
