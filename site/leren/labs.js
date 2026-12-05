@@ -439,6 +439,9 @@ window.LEREN_LABS = [
   { id: 'gemeente', titel: 'Gemeente', vak: 'maatschappijleer', bestand: '../maatschappijleer/gemeente/index.html', oefen: 'tab',
     banken: [{ bank: 'politiek-en-democratie', ld: ['gemeente', 'lagen', 'organen'] }] },
 
+  { id: 'nieuws', titel: 'Nieuws en nepnieuws', vak: 'maatschappijleer', bestand: '../maatschappijleer/nieuws/index.html', oefen: 'tab',
+    banken: [{ bank: 'nieuws-en-media', ld: ['bron', 'signalen', 'verspreiding', 'maatregelen'] }] },
+
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },

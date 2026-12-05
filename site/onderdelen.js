@@ -107,7 +107,8 @@ window.VAKKEN = [
     { id: "examens", naam: "Centrale examens", icoon: "ster" }
   ]},
   { id: "maatschappijleer", naam: "Maatschappijleer", kleur: "#86198f", onderwerpen: [
-    { id: "politiek", naam: "Politiek en democratie", icoon: "balans" }
+    { id: "politiek", naam: "Politiek en democratie", icoon: "balans" },
+    { id: "media", naam: "Media", icoon: "wereldbol" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -2004,6 +2005,14 @@ window.ONDERDELEN = [
     tekst: "Jij bent wethouder van Financiën. Maak de begroting van de gemeente sluitend en krijg een meerderheid in de gemeenteraad.",
     plaatje: "img/gemeente.jpg",
     bestand: "maatschappijleer/gemeente/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "media",
+    titel: "Nieuws en nepnieuws", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Zie hoe een bericht viraal gaat. Controleer bronnen en ontdek wat de regels van een platform veranderen.",
+    plaatje: "img/nieuws.jpg",
+    bestand: "maatschappijleer/nieuws/"
   }
 
 
