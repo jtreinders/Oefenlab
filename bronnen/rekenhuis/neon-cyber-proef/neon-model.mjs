@@ -10,9 +10,16 @@ const items=[
  ['plant','Plant in lichtpot',1,1,68,0,4,0],['rug','Ingeweven circuitkleed',3,2,5,1,2,1,'floor'],
  ['wall-art','Neon zeshoeken',1,1,102,2,0,0,'wall']
 ];
-export const catalog=Object.fromEntries(items.map(([id,name,width,depth,height,x,y,r,layer='furniture'])=>[id,{id,name,width,depth,height,x,y,r,layer,rotations:layer==='wall'?[0,3]:[0,1,2,3]}]));
+export const catalog=Object.fromEntries(items.map(([id,name,width,depth,height,x,y,r,layer='furniture'])=>[id,{id,name,width,depth,height,x,y,r,layer,rotations:layer==='wall'?[0]:[0,1,2,3]}]));
 export const product=id=>catalog[id];
-export const createRoom=()=>({inventory:items.map(([id,,,,,x,y,rotation])=>({id,catalogId:id,placement:{x,y,rotation}}))});
+import {newFinishShop, buyFinish, ownsFinish} from './afwerkingswinkel.mjs';
+export const offer=[{id:'window',name:"Nachtvenster met neonstad",kind:'window',price:32,slot:'west-raam',rotatable:false},
+ {id:'wall-art',name:"Losse neonzeshoeken",kind:'decor',price:18,slot:null,rotatable:false}];
+export {buyFinish, ownsFinish};
+export const createRoom=()=>({shop:newFinishShop(offer,70),inventory:items.filter(i=>i[0]!=='wall-art').map(([id,,,,,x,y,rotation])=>({id,catalogId:id,placement:{x,y,rotation}}))});
+export function furnish(state,id){const result=buyFinish(state.shop,id);if(!result.ok)return result;
+ if(result.item.kind==='decor'){const a=product(id);state.inventory.push({id,catalogId:id,placement:{x:a.x,y:a.y,rotation:a.r}});}
+ return result; }
 export {project,unproject,footprint,views};
 export const rect=(id,x,y,r)=>{const [width,depth]=footprint(product(id),r);return {x,y,width,depth};};
 const intersects=(a,b)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.depth&&b.y<a.y+a.depth;
