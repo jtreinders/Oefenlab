@@ -40,7 +40,7 @@ window.VAKKEN = [
     { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
-    { id: "rekenen", naam: "Rekenen", icoon: "rekenmachine" },
+    { id: "rekenen", naam: "Start", icoon: "rekenmachine" },
     { id: "getallen", naam: "Getallen", icoon: "rekenmachine" },
     { id: "verhoudingen", naam: "Verhoudingen", icoon: "procent" },
     { id: "meten", naam: "Meten en meetkunde", icoon: "hoek" },
@@ -263,8 +263,8 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "rekenen",
-    titel: "Rekenen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Oefen getallen, breuken, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    titel: "Alle onderwerpen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Alle rekenvaardigheden op één plek: getallen, verhoudingen, meten en verbanden, met hint en uitleg. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen.jpg", bestand: "wiskunde/rekenlab/index.html"
   },
 
@@ -543,9 +543,9 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "rekenen",
-    titel: "Rekenhuis", soort: "Spel", tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    plaatje: "img/rekenhuis.jpg", bestand: "rekenen/start/index.html"
+    titel: "Bouw je rekenhuis", soort: "Spel", tekst: "Koop meubels met de munten die je bij het rekenen verdient en richt je eigen huis in.",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    plaatje: "img/rekenhuis.jpg", bestand: "wiskunde/rekenhuis/index.html"
   },
 
   /* ================= Wiskunde ================= */

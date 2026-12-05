@@ -1344,7 +1344,7 @@
     "titel": "Nieuw: Rekenhuis",
     "omschrijving": "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     "vak": "rekenen",
-    "lab": "rekenen/start/index.html",
+    "lab": "wiskunde/rekenhuis/index.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
@@ -3457,6 +3457,27 @@
       "rekenen/cijferen.js",
       "rekenen/keuzes.js",
       "rekenen/rekenreeks.js"
+    ]
+  },
+  {
+    "id": "rekenen-startpagina",
+    "publicatiedatum": null,
+    "titel": "Rekenen: duidelijker startpunt",
+    "omschrijving": "De tegel Rekenen op de startpagina toont nu alle rekenonderdelen, net als bij de andere vakken. Bovenaan staan Alle onderwerpen en Bouw je rekenhuis. Daaronder vind je de labs per onderwerp: Getallen, Verhoudingen, Meten en meetkunde, en Verbanden.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1072
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "onderdelen.js",
+      "rekenen/info.html"
     ]
   }
 ]
