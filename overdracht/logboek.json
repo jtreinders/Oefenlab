@@ -3326,5 +3326,26 @@
       "toetslab/banken/rekenen-getallen.vragen.js",
       "toetslab/banken/rekenen-toepassen.vragen.js"
     ]
+  },
+  {
+    "id": "rekenen-onder-elkaar",
+    "publicatiedatum": null,
+    "titel": "Onder elkaar rekenen, stap voor stap",
+    "omschrijving": "In de rekenlabs Optellen en aftrekken, Tafels en Delen staat nu Onder elkaar oefenen. Je rekent kolom voor kolom, met onthouden en lenen, deelproducten of een staartdeling. Bij elke stap krijg je uitleg. In Zo leer je dit kun je een breuk nu ook typen, bijvoorbeeld 3/8.",
+    "vak": "rekenen",
+    "lab": "rekenen/delen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1065
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/cijferen.js",
+      "rekenen/optellen-aftrekken.html",
+      "rekenen/delen.html"
+    ]
   }
 ]

@@ -8,3 +8,21 @@
 .leren-link:hover{border-color:var(--vak)}
 .leren-link:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
 .rk-zoleer{margin-top:0}
+/* Onder elkaar oefenen (cijferen.js) */
+.cf{margin-top:20px}
+.cf h2{margin-top:0}
+.cf-som{display:inline-block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:1.5rem;margin:12px 0}
+.cf-rij{display:flex;gap:4px;justify-content:flex-end}
+.cf-streep{border-bottom:3px solid var(--ol-ink);padding-bottom:4px;margin-bottom:6px}
+.cf-cel{width:44px;height:48px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font:inherit;box-sizing:border-box}
+input.cf-cel{border:2px solid var(--ol-line);border-radius:6px;background:#fff;color:var(--ol-ink)}
+input.cf-klein{height:34px;font-size:1rem;color:var(--ol-hint);border-style:dashed}
+.cf-onthoud{margin-bottom:2px}
+.cf-teken{font-weight:700}
+input.cf-cel:focus-visible,.cf-breed:focus-visible{outline:3px solid var(--vak);outline-offset:1px}
+.cf-fout{border-color:var(--ol-bad)!important;box-shadow:0 0 0 2px var(--ol-bad-bg)}
+.cf-goed{border-color:var(--ol-good)!important}
+.cf-breed{width:6em}
+.cf-staart{padding-left:1.4em;line-height:2.4}
+.cf-knoppen{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+@media (max-width:420px){.cf-cel{width:36px;height:42px}.cf-som{font-size:1.25rem}}
