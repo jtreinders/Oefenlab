@@ -3579,5 +3579,25 @@
       "maatschappijleer/gemeente/index.html",
       "maatschappijleer/gemeente/gemeente.js"
     ]
+  },
+  {
+    "id": "maatschappijleer-nieuws",
+    "publicatiedatum": null,
+    "titel": "Hoe gaat een bericht viraal?",
+    "omschrijving": "Zie hoe een bericht zich verspreidt in een netwerk, controleer bronnen en ontwerp zelf de regels van een platform. Met een nieuwe oefentoets Nieuws en nepnieuws.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/nieuws/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1083
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/nieuws/index.html",
+      "maatschappijleer/nieuws/netwerk.js"
+    ]
   }
 ]
