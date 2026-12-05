@@ -1,0 +1,56 @@
+// Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+// Geankerde renders uit de geteste Urban & Street-proef; geen cataloguswijziging.
+export const urbanRefreshAssets=Object.freeze({
+ "urban-sofa":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-sofa-0.webp","size":{"width":113.38,"height":93.095},"anchor":{"x":36.752,"y":38.127}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-sofa-1.webp","size":{"width":113.38,"height":92.733},"anchor":{"x":76.599,"y":38.127}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-sofa-2.webp","size":{"width":113.38,"height":83.315},"anchor":{"x":36.752,"y":28.347}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-sofa-3.webp","size":{"width":113.38,"height":82.952},"anchor":{"x":76.599,"y":28.347}}),
+ }),
+ "urban-bed":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-bed-0.webp","size":{"width":115.916,"height":98.166},"anchor":{"x":78.047,"y":42.474}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-bed-1.webp","size":{"width":115.916,"height":98.528},"anchor":{"x":37.839,"y":42.474}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-bed-2.webp","size":{"width":115.916,"height":85.126},"anchor":{"x":78.047,"y":29.433}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-bed-3.webp","size":{"width":115.916,"height":85.488},"anchor":{"x":37.839,"y":29.433}}),
+ }),
+ "urban-chair":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-chair-0.webp","size":{"width":54.336,"height":73.896},"anchor":{"x":26.972,"y":41.749}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-chair-1.webp","size":{"width":54.336,"height":73.896},"anchor":{"x":26.972,"y":41.749}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-chair-2.webp","size":{"width":54.336,"height":61.943},"anchor":{"x":26.972,"y":29.796}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-chair-3.webp","size":{"width":54.336,"height":61.943},"anchor":{"x":26.972,"y":29.796}}),
+ }),
+ "urban-desk":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-desk-0.webp","size":{"width":112.656,"height":106.498},"anchor":{"x":36.39,"y":51.892}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-desk-1.webp","size":{"width":112.656,"height":106.498},"anchor":{"x":76.236,"y":51.892}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-desk-2.webp","size":{"width":112.656,"height":106.498},"anchor":{"x":36.39,"y":51.892}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-desk-3.webp","size":{"width":112.656,"height":106.498},"anchor":{"x":76.236,"y":51.892}}),
+ }),
+ "urban-shelf":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-shelf-0.webp","size":{"width":90.197,"height":132.941},"anchor":{"x":25.161,"y":81.596}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-shelf-1.webp","size":{"width":90.197,"height":132.941},"anchor":{"x":65.007,"y":81.596}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-shelf-2.webp","size":{"width":90.197,"height":132.941},"anchor":{"x":25.161,"y":81.596}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-shelf-3.webp","size":{"width":90.197,"height":132.941},"anchor":{"x":65.007,"y":81.596}}),
+ }),
+ "urban-floor-lamp":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-floor-lamp-0.webp","size":{"width":35.861,"height":85.85},"anchor":{"x":17.916,"y":58.775}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-floor-lamp-1.webp","size":{"width":35.861,"height":85.85},"anchor":{"x":17.916,"y":58.775}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-floor-lamp-2.webp","size":{"width":35.861,"height":85.85},"anchor":{"x":17.916,"y":58.775}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-floor-lamp-3.webp","size":{"width":35.861,"height":85.85},"anchor":{"x":17.916,"y":58.775}}),
+ }),
+ "urban-rug":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-rug-0.webp","size":{"width":194.02,"height":99.243},"anchor":{"x":77.055,"y":0.281}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-rug-1.webp","size":{"width":193.524,"height":99.243},"anchor":{"x":116.752,"y":0.281}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-rug-2.webp","size":{"width":194.02,"height":99.243},"anchor":{"x":77.055,"y":0.281}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-rug-3.webp","size":{"width":193.524,"height":99.243},"anchor":{"x":116.752,"y":0.281}}),
+ }),
+ "urban-sport-poster":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-sport-poster-0.webp","size":{"width":57.596,"height":69.912},"anchor":{"x":-7.441,"y":90.072}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-sport-poster-3.webp","size":{"width":57.233,"height":69.912},"anchor":{"x":65.007,"y":90.072}}),
+ }),
+ "urban-skateboard":Object.freeze({
+  0:Object.freeze({"href":"assets/production-refresh/urban-skateboard-0.webp","size":{"width":40.208,"height":26.806},"anchor":{"x":20.09,"y":-2.081}}),
+  1:Object.freeze({"href":"assets/production-refresh/urban-skateboard-1.webp","size":{"width":40.208,"height":26.443},"anchor":{"x":20.09,"y":-2.443}}),
+  2:Object.freeze({"href":"assets/production-refresh/urban-skateboard-2.webp","size":{"width":40.208,"height":26.806},"anchor":{"x":20.09,"y":-2.081}}),
+  3:Object.freeze({"href":"assets/production-refresh/urban-skateboard-3.webp","size":{"width":40.208,"height":26.443},"anchor":{"x":20.09,"y":-2.443}}),
+ }),
+});
