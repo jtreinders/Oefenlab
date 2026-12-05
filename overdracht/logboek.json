@@ -3479,5 +3479,25 @@
       "onderdelen.js",
       "rekenen/info.html"
     ]
+  },
+  {
+    "id": "maatschappijleer-rijksbegroting",
+    "publicatiedatum": null,
+    "titel": "Jij bent minister van Financiën",
+    "omschrijving": "Maak zelf de Rijksbegroting met de echte cijfers van de Miljoenennota 2027. Kies welke belastingen omhoog of omlaag gaan, verdeel de uitgaven en blijf binnen de Europese regels.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/rijksbegroting/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1075
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/rijksbegroting/index.html",
+      "maatschappijleer/rijksbegroting/begroting.js"
+    ]
   }
 ]
