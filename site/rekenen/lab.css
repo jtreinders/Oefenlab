@@ -26,3 +26,18 @@ input.cf-cel:focus-visible,.cf-breed:focus-visible{outline:3px solid var(--vak);
 .cf-staart{padding-left:1.4em;line-height:2.4}
 .cf-knoppen{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 @media (max-width:420px){.cf-cel{width:36px;height:42px}.cf-som{font-size:1.25rem}}
+/* Zelf kiezen (keuzes.js) */
+.kz{margin-top:20px}
+.kz h2{margin-top:0}
+.kz-select{font-family:inherit;font-size:1.05rem;font-weight:400;min-width:9em}
+.kz-keuze label{min-width:9.5em;display:inline-block}
+.kz-grafiek{width:100%;max-width:560px;height:auto;display:block;margin:8px 0}
+.kz-grafiek text{font-size:15px;fill:var(--ol-ink)}
+.kz-grafiek .kz-vet{font-weight:700;font-size:18px}
+.kz-as{stroke:var(--ol-ink);stroke-width:2}
+.kz-raster{stroke:var(--ol-line);stroke-width:1}
+.kz-lijn{fill:none;stroke:var(--vak);stroke-width:3}
+.kz-assen{display:flex;flex-wrap:wrap;gap:12px}
+.kz-assen fieldset{border:2px solid var(--ol-line);border-radius:8px;padding:8px 12px;margin:0;flex:1 1 260px}
+.kz-assen legend{font-weight:700;padding:0 4px}
+.kz-select:focus-visible{outline:3px solid var(--vak);outline-offset:2px}

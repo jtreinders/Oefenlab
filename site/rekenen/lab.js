@@ -53,6 +53,8 @@ export async function startRekenLab(labId){
   // Onder elkaar rekenen met feedback per stap (los van de motor, #927).
   const cijferen = {'optellen-aftrekken':['optellen','aftrekken'], tafels:['vermenigvuldigen'], delen:['staartdeling']}[labId];
   if(cijferen) import('./cijferen.js').then(m => m.startCijferen(root, cijferen)).catch(() => {});
+  const zelfKiezen = {meten:'grootheid', grafieken:'assen'}[labId];
+  if(zelfKiezen) import('./keuzes.js').then(m => m.startKeuzes(root, zelfKiezen)).catch(() => {});
   // "Zo leer je dit" staat in de html (ook zonder JavaScript); zet hem naast de tabbladen.
   const zoleer = document.querySelector('.rk-zoleer .leren-link'), tabs = root.querySelector('.ol-tabs');
   if(zoleer && tabs){ const houder = document.createElement('div'); houder.className = 'rk-tabrij'; tabs.before(houder); houder.append(tabs, zoleer); document.querySelector('.rk-zoleer')?.remove(); }

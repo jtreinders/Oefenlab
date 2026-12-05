@@ -3347,5 +3347,26 @@
       "rekenen/optellen-aftrekken.html",
       "rekenen/delen.html"
     ]
+  },
+  {
+    "id": "rekenen-zelf-kiezen",
+    "publicatiedatum": null,
+    "titel": "Zelf kiezen en eerst schatten",
+    "omschrijving": "In het lab Meten kies je nu zelf de grootheid en de eenheid bij een situatie. In het lab Assenstelsel en grafieken lees je zelf af wat er op de assen staat en hoe groot de stap is. Bij Onder elkaar oefenen schat je eerst, en daarna reken je precies uit.",
+    "vak": "rekenen",
+    "lab": "rekenen/meten.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbetering",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/keuzes.js",
+      "rekenen/cijferen.js",
+      "rekenen/meten.html"
+    ]
   }
 ]
