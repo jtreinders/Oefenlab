@@ -3539,5 +3539,25 @@
       "maatschappijleer/verkiezingen/index.html",
       "maatschappijleer/verkiezingen/model.js"
     ]
+  },
+  {
+    "id": "toetslab-politiek-en-democratie",
+    "publicatiedatum": null,
+    "titel": "Oefentoets Politiek en democratie",
+    "omschrijving": "Oefen voor maatschappijleer met een nieuwe oefentoets over verkiezingen, de formatie, hoe een wet ontstaat, de bestuurslagen en de Rijksbegroting. Bij vier labs staat nu ook Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1078
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/politiek-en-democratie.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
