@@ -7,7 +7,7 @@
   'use strict';
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde', nederlands: 'Nederlands', engels: 'Engels', frans: 'Frans', duits: 'Duits', techniek: 'techniek', 'hoger-onderwijs': 'hoger onderwijs' };
+  var VAKNAAM = { wiskunde: 'wiskunde', natuurkunde: 'natuurkunde', scheikunde: 'scheikunde', biologie: 'biologie', aardrijkskunde: 'aardrijkskunde', nederlands: 'Nederlands', engels: 'Engels', frans: 'Frans', duits: 'Duits', techniek: 'techniek', maatschappijleer: 'maatschappijleer', 'hoger-onderwijs': 'hoger onderwijs' };
 
   /* ---------- opslag (werkt ook als localStorage geblokkeerd is) ---------- */
   var geheugen = {};

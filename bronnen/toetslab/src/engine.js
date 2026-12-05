@@ -12,7 +12,7 @@ const num=s=>{ if(s==null) return NaN; let t=String(s).trim().replace(/\s+/g,'')
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()]; for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
 
-const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek','hoger-onderwijs':'Hoger onderwijs'};
+const VAKKEN={scheikunde:'Scheikunde',natuurkunde:'Natuurkunde',biologie:'Biologie',wiskunde:'Wiskunde',aardrijkskunde:'Aardrijkskunde',nederlands:'Nederlands',engels:'Engels',duits:'Duits',frans:'Frans',techniek:'Techniek',maatschappijleer:'Maatschappijleer','hoger-onderwijs':'Hoger onderwijs'};
 const NIVEAUS=[['vmbo-bk','vmbo basis'],['vmbo-kgt','vmbo kader/TL'],['vmbo-gt','TL'],['havo','havo/vwo']];
 const NIVNAAM=Object.fromEntries(NIVEAUS);
 const niveauNaam=(bank,niveau)=>bank.niveauNamen?.[niveau]||NIVNAAM[niveau]||niveau;

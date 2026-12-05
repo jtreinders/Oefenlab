@@ -124,7 +124,7 @@ textarea.open{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height
 .fy-grip{fill:#fff;fill-opacity:.85;stroke:var(--vak);stroke-width:2;vector-effect:non-scaling-stroke;touch-action:none;cursor:grab}.fy-grip:focus{outline:3px solid var(--ol-ink);outline-offset:3px}.fy-leider{stroke:var(--ol-soft);stroke-dasharray:4 3;fill:none;pointer-events:none}
 
 /* Taalbanken blijven binnen de bestaande taalvakkleuren; geen gedeelde stijlwijziging. */
-:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-hoger-onderwijs:#16233b}
+:root{--vak-nederlands:#9f1239;--vak-engels:#be185d;--vak-duits:#4d7c0f;--vak-frans:#3730a3;--vak-techniek:#475569;--vak-maatschappijleer:#86198f;--vak-hoger-onderwijs:#16233b}
 body[data-vak="duits"],body[data-vak="frans"]{--vak:#be185d;--vak-soft:#fbe7f0}
 .taal-tekens{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
 .taal-tekens button{min-width:44px}
