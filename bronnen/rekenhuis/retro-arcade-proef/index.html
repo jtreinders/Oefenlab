@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Afgeschermde beeldproef voor Rekenhuis, met drie geïllustreerde meubels in een Retro Arcade-kamer.">
+<title>Retro Arcade | Rekenhuis</title>
+<link rel="stylesheet" href="retro.css">
+<script type="module" src="retro.mjs"></script>
+</head>
+<body>
+<main>
+<header class="masthead">
+ <p class="eyebrow"><span aria-hidden="true"></span> REKENHUIS / BEELDPROEF</p>
+ <h1>Retro Arcade</h1>
+ <p class="lead">Een zonnige retro-kamer met meubels die je zelf kunt draaien en verplaatsen.</p>
+</header>
+<nav class="switch" aria-label="Kamer vergelijken">
+ <button type="button" class="view-button" data-view="new" aria-pressed="true" aria-controls="new-panel">Nieuwe proef</button>
+ <button type="button" class="view-button" data-view="old" aria-pressed="false" aria-controls="old-panel">Oude proef</button>
+ <button type="button" class="view-button" data-view="ref" aria-pressed="false" aria-controls="ref-panel">Conceptbeeld</button>
+</nav>
+<section id="new-panel" aria-label="Nieuwe speelbare proef">
+ <div class="game">
+  <div class="frame"><div class="frame-top"><span>DE SPEELKAMER</span><span>6 × 6 tegels</span></div>
+  <svg id="room" aria-label="Inrichtbare Retro Arcade-kamer" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside class="controls" aria-label="Meubels en bediening">
+   <h2>Richt de kamer in</h2>
+   <p class="hint">Kies een meubel en tik op een vrije tegel. Slepen kan ook.</p>
+   <div id="objects-picker">
+    <button class="piece" type="button" data-pick="sofa" aria-pressed="false"><img src="assets/sofa-0.webp" alt=""><span>Bank</span></button>
+    <button class="piece" type="button" data-pick="desk" aria-pressed="false"><img src="assets/desk-0.webp" alt=""><span>Bureau</span></button>
+    <button class="piece" type="button" data-pick="pc" aria-pressed="false"><img src="assets/pc-0.webp" alt=""><span>Pc</span></button>
+   </div>
+   <div class="actions">
+    <button id="rotate" class="action primary" type="button" disabled>Draaien</button>
+    <button id="grid" class="action" type="button" aria-pressed="false">Raster</button>
+    <button id="reset" class="action" type="button">Opnieuw</button>
+   </div>
+   <p id="status" role="status" aria-live="polite">Kies de bank, het bureau of de pc.</p>
+   <p class="small">De proef staat los van je bestaande huis en rekensaldo. Aanpassingen worden niet opgeslagen.</p>
+  </aside>
+ </div>
+</section>
+<section id="old-panel" class="comparison old" aria-label="Oude proef" hidden>
+ <img src="assets/oude-proef.png" alt="Bewaarde mobiele schermafbeelding van de oude Retro Arcade-proef met een donkere, eenvoudiger kamer.">
+ <p>De eerdere speelproef, als bewaarde schermopname. Dit is geen speelbare weergave.</p>
+</section>
+<section id="ref-panel" class="comparison" aria-label="Conceptbeeld" hidden>
+ <img src="assets/concept.jpg" alt="Oorspronkelijke Retro-referentie met zonlicht, petrolkleurige bank, notenhout en messing.">
+ <p>Het oorspronkelijke conceptbeeld. Het dient als maatstaf voor sfeer en materiaal.</p>
+</section>
+<footer>Beslis op het totaalbeeld: staan de meubels geloofwaardig op de vloer, ook na een draai?</footer>
+</main>
+</body>
+</html>
