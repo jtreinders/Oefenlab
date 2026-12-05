@@ -298,9 +298,65 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "getallen",
+    titel: "Rekenregels en volgorde", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken in de goede volgorde en reken handig met rekenregels. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-rekenregels.jpg", bestand: "rekenen/rekenregels.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Delers en veelvouden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Onderzoek of een getal deelbaar is en zoek de ggd en het kgv. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-delers-veelvouden.jpg", bestand: "rekenen/delers-veelvouden.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
     titel: "Breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Herken, vergelijk en vereenvoudig breuken. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen-breuken.jpg", bestand: "rekenen/breuken.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Tel breuken op en trek ze af, vermenigvuldig en deel ze. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-rekenen-met-breuken.jpg", bestand: "rekenen/rekenen-met-breuken.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Kommagetallen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Lees, vergelijk en rond kommagetallen af en zet breuken om. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-kommagetallen.jpg", bestand: "rekenen/kommagetallen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Rekenen met kommagetallen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Tel op, trek af, vermenigvuldig en deel met kommagetallen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-rekenen-met-kommagetallen.jpg", bestand: "rekenen/rekenen-met-kommagetallen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Negatieve getallen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Vergelijk en reken met getallen onder nul en met temperaturen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-negatieve-getallen.jpg", bestand: "rekenen/negatieve-getallen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Machten, wortels en grote getallen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met machten en wortels en schrijf grote en kleine getallen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-machten-wortels.jpg", bestand: "rekenen/machten-wortels.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Schatten en rekenmachine", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Schat een uitkomst, kies een handige aanpak en gebruik de rekenmachine goed. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-schatten-rekenmachine.jpg", bestand: "rekenen/schatten-rekenmachine.html"
   },
 
   {

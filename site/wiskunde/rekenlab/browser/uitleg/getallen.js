@@ -164,6 +164,21 @@ export default {
   ],
   valkuil: 'Tel de stukjes tussen de streepjes. Het streepje bij 0 is je startpunt.'
  },
+ 'a.order': {
+  titel: 'Bewerkingsvolgorde',
+  voorkennis: 'Je kent de tafels en kunt optellen en aftrekken.',
+  uitleg: 'In een som met meer bewerkingen reken je in een vaste volgorde. Eerst wat tussen haakjes staat. Dan keer en delen. Daarna plus en min, van links naar rechts.',
+  voorbeeld: 'Bereken 15 + 6 × 2 − 2.',
+  stappen: [
+   'Zoek keer en delen: 6 × 2. Reken dat eerst uit: 12.',
+   'De som wordt 15 + 12 − 2.',
+   'Reken van links naar rechts: 15 + 12 = 27 en 27 − 2 = 25.'
+  ],
+  valkuil: 'Reken niet zomaar van links naar rechts. 15 + 6 = 21 en 21 × 2 = 42 is fout. Keer gaat voor plus.',
+  oefenen: 'Je rekent sommen met plus, min en keer uit. Soms staan er haakjes. Die reken je dan als eerste uit.',
+  toepassen: 'Een kaartje van 5 euro plus 3 drankjes van 2 euro: 5 + 3 × 2 = 11 euro.',
+  herhalen: 'Bereken morgen 4 + 3 × 5 en (4 + 3) × 5. Leg uit waarom ze verschillen.'
+ },
  'b.recognize': {
   titel: 'Breuken herkennen',
   voorkennis: 'Een geheel kun je in gelijke delen verdelen, zoals een reep chocola in blokjes.',
