@@ -28,3 +28,12 @@
 .stappenspeler .sp-model{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .stappenspeler .sp-model button{min-height:44px}
 .stappenspeler .sp-model button[aria-pressed="true"]{background:var(--vak);border-color:var(--vak);color:#fff}
+.sb-kaartkop{fill:var(--vak-soft);stroke:var(--ol-ink);stroke-width:1.5}
+.sb-kaartcel{stroke:var(--ol-ink);stroke-width:1.5}
+.sb-kaartnadruk{stroke:#8a5a00;stroke-width:3}
+.sb-mono{font-variant-numeric:tabular-nums}
+.sb-kolomnadruk{fill:var(--vak-soft)}
+.sb-celrand{stroke:var(--ol-ink);stroke-width:1.5}
+.sb-groep{fill:none;stroke:#8a5a00;stroke-width:2;stroke-dasharray:6 4}
+.sb-vlak1{fill:var(--vak-soft)}
+.sb-vlak2{fill:#fff}

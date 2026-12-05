@@ -270,6 +270,34 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "getallen",
+    titel: "Hele getallen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Lees en schrijf grote getallen, vergelijk ze en rond af. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-hele-getallen.jpg", bestand: "rekenen/hele-getallen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Optellen en aftrekken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken handig via 10 en tel op of trek af onder elkaar. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-optellen-aftrekken.jpg", bestand: "rekenen/optellen-aftrekken.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Tafels en vermenigvuldigen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Oefen de tafels, rijen en groepjes en grotere keersommen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-tafels.jpg", bestand: "rekenen/tafels.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Delen en rest", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Verdeel eerlijk, deel buiten de tafels en reken met een rest. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-delen.jpg", bestand: "rekenen/delen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "getallen",
     titel: "Breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Herken, vergelijk en vereenvoudig breuken. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen-breuken.jpg", bestand: "rekenen/breuken.html"

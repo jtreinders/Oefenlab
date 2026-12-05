@@ -29,7 +29,7 @@ function strook(it){
 }
 
 function getallenlijn(it){
- const {x=50,y=130,b=500,min=0,max=1,stappen=1,labels=[],punten=[],sprong=null,zicht=1} = it;
+ const {x=50,y=130,b=500,min=0,max=1,stappen=1,labels=[],punten=[],sprong=null,sprongen=null,zicht=1} = it;
  const pos = v => x + (v - min) / (max - min) * b;
  const n = Math.max(1, Math.round(stappen));
  let s = `<g class="sb-lijn" opacity="${r(zicht)}">`;
@@ -40,8 +40,9 @@ function getallenlijn(it){
   s += `<line class="sb-streep" x1="${r(px)}" y1="${r(y - 10)}" x2="${r(px)}" y2="${r(y + 10)}"/>`;
  }
  for(const {v,t} of labels) s += `<text class="sb-klein" x="${r(pos(v))}" y="${r(y + 32)}" text-anchor="middle">${esc(t)}</text>`;
- if(sprong){
-  const {van=min,naar=min,aantal=1} = sprong;
+ for(const sp of sprongen || (sprong ? [sprong] : [])){
+  const {van=min,naar=min,aantal=1,t=''} = sp;
+  if(t) s += `<text class="sb-klein sb-vet sb-nadruk" x="${r((pos(van) + pos(naar)) / 2)}" y="${r(y - 58)}" text-anchor="middle">${esc(t)}</text>`;
   const k = Math.max(1, Math.round(aantal));
   const w = (naar - van) / k;
   for(let i = 0; i < k; i++){
@@ -123,7 +124,87 @@ function taart(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk};
+// Plaatswaardekaart: kolommen met koppen (D H T E) en één of meer rijen cijfers.
+function kaart(it){
+ const {x=120,y=70,kolommen=['D','H','T','E'],rijen=[],cel=72,h=44,nadruk=-1,zicht=1} = it;
+ let s = `<g opacity="${r(zicht)}">`;
+ kolommen.forEach((k, i) => {
+  const kx = x + i * cel;
+  s += `<rect class="${i === nadruk ? 'sb-kaartkop sb-kaartnadruk' : 'sb-kaartkop'}" x="${r(kx)}" y="${r(y)}" width="${cel}" height="${h}"/>`;
+  s += `<text class="sb-tekst sb-vet" x="${r(kx + cel / 2)}" y="${r(y + h / 2 + 8)}" text-anchor="middle">${esc(k)}</text>`;
+ });
+ rijen.forEach((rij, j) => {
+  const ry = y + h * (j + 1);
+  kolommen.forEach((_, i) => {
+   const kx = x + i * cel;
+   s += `<rect class="sb-leeg sb-kaartcel${i === nadruk ? ' sb-kaartnadruk' : ''}" x="${r(kx)}" y="${r(ry)}" width="${cel}" height="${h}"/>`;
+   const c = rij[i] ?? '';
+   if(c !== '') s += `<text class="sb-tekst sb-vet" x="${r(kx + cel / 2)}" y="${r(ry + h / 2 + 8)}" text-anchor="middle">${esc(c)}</text>`;
+  });
+ });
+ return s + '</g>';
+}
+
+// Kolomsom: regels rechts uitgelijnd, streep, uitkomst van rechts naar links zichtbaar.
+function kolomsom(it){
+ const {x=330,y=70,regels=[],uitkomst='',getoond=99,onthoud=[],cel=34,zicht=1,nadruk=-1} = it;
+ const kolom = i => x - (i + .5) * cel; // i = 0 is de eenhedenkolom
+ let s = `<g opacity="${r(zicht)}">`;
+ if(nadruk >= 0) s += `<rect class="sb-kolomnadruk" x="${r(kolom(nadruk) - cel / 2)}" y="${r(y - 50)}" width="${cel}" height="${r(46 * (regels.length + 1) + 30)}" rx="6"/>`;
+ onthoud.forEach((c, i) => { if(c) s += `<text class="sb-klein sb-nadruk sb-vet" x="${r(kolom(i))}" y="${r(y - 30)}" text-anchor="middle">${esc(c)}</text>`; });
+ regels.forEach((regel, j) => {
+  const ry = y + j * 40;
+  const tekens = [...String(regel)].reverse();
+  tekens.forEach((c, i) => { if(c.trim()) s += `<text class="sb-tekst sb-vet sb-mono" x="${r(kolom(i))}" y="${r(ry)}" text-anchor="middle">${esc(c)}</text>`; });
+ });
+ const sy = y + regels.length * 40 - 26;
+ s += `<line class="sb-breukstreep" x1="${r(x - cel * 5)}" y1="${r(sy)}" x2="${r(x)}" y2="${r(sy)}"/>`;
+ const cijfers = [...String(uitkomst)].reverse();
+ const n = Math.round(getoond);
+ cijfers.forEach((c, i) => { if(i < n && c.trim()) s += `<text class="sb-tekst sb-vet sb-mono" x="${r(kolom(i))}" y="${r(sy + 32)}" text-anchor="middle">${esc(c)}</text>`; });
+ return s + '</g>';
+}
+
+// Rooster van rondjes of vakjes: rijen × kolommen, eerste `gekleurd` cellen gekleurd.
+function rooster(it){
+ const {x=60,y=60,rijen=1,kolommen=1,cel=30,gekleurd=0,vorm='vak',vormen='',groepRijen=false,groepKolommen=0,zicht=1,rijlabels=false} = it;
+ const R = Math.max(0, Math.round(rijen)), K = Math.max(0, Math.round(kolommen));
+ const kleur = Math.round(gekleurd);
+ let s = `<g opacity="${r(zicht)}">`;
+ let n = 0;
+ for(let j = 0; j < R; j++) for(let i = 0; i < K; i++){
+  const cx = x + i * cel + cel / 2, cy = y + j * cel + cel / 2;
+  const v = vormen ? (vormen[n] || '') : vorm;
+  const klasse = n < kleur ? 'sb-vul' : 'sb-leeg';
+  if(v === 'rond' || v === 'r') s += `<circle class="${klasse} sb-celrand" cx="${r(cx)}" cy="${r(cy)}" r="${r(cel * .38)}"/>`;
+  else if(v && v !== '-') s += `<rect class="${klasse} sb-celrand" x="${r(cx - cel * .4)}" y="${r(cy - cel * .4)}" width="${r(cel * .8)}" height="${r(cel * .8)}" rx="3"/>`;
+  n++;
+ }
+ if(groepRijen) for(let j = 0; j < R; j++) s += `<rect class="sb-groep" x="${r(x - 3)}" y="${r(y + j * cel + 1)}" width="${r(K * cel + 6)}" height="${r(cel - 2)}" rx="8"/>`;
+ if(groepKolommen > 0) for(let i = 0; i < K; i += groepKolommen) s += `<rect class="sb-groep" x="${r(x + i * cel + 1)}" y="${r(y - 3)}" width="${r(Math.min(groepKolommen, K - i) * cel - 2)}" height="${r(R * cel + 6)}" rx="8"/>`;
+ if(rijlabels) for(let j = 0; j < R; j++) s += `<text class="sb-klein" x="${r(x - 10)}" y="${r(y + j * cel + cel / 2 + 6)}" text-anchor="end">${j + 1}</text>`;
+ return s + '</g>';
+}
+
+// Oppervlaktemodel voor vermenigvuldigen: rechthoek gesplitst in delen met labels.
+function vlak(it){
+ const {x=80,y=60,b=380,h=120,delen=[],hoogteLabel='',zicht=1,toonWaarden=1} = it;
+ const totaal = delen.reduce((a, d) => a + (d.w || 0), 0) || 1;
+ let s = `<g opacity="${r(zicht)}">`;
+ let dx = x;
+ delen.forEach((d, i) => {
+  const w = b * (d.w || 0) / totaal;
+  s += `<rect class="${i % 2 ? 'sb-vlak2' : 'sb-vlak1'}" x="${r(dx)}" y="${r(y)}" width="${r(w)}" height="${h}"/>`;
+  s += `<text class="sb-tekst sb-vet" x="${r(dx + w / 2)}" y="${r(y - 10)}" text-anchor="middle">${esc(d.label ?? '')}</text>`;
+  if(d.waarde) s += `<text class="sb-tekst sb-vet" x="${r(dx + w / 2)}" y="${r(y + h / 2 + 8)}" text-anchor="middle" opacity="${r(toonWaarden)}">${esc(d.waarde)}</text>`;
+  dx += w;
+ });
+ s += `<rect class="sb-rand" x="${r(x)}" y="${r(y)}" width="${r(b)}" height="${h}"/>`;
+ if(hoogteLabel) s += `<text class="sb-tekst sb-vet" x="${r(x - 12)}" y="${r(y + h / 2 + 8)}" text-anchor="end">${esc(hoogteLabel)}</text>`;
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');
