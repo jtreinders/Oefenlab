@@ -118,3 +118,17 @@
   const observer = new ResizeObserver(measure); if (compact) observer.observe(document.getElementById('huis-bovenbalk')); else { observer.observe(nav); observer.observe(header); } measure();
   window.RekenBouwNavigatie = { configure(value) { adapter = value; }, refresh };
 })();
+
+// Op het beginscherm staat de terug-link in de bovenbalk. terug.js (laadt daarna) zet zijn link
+// boven de pagina; die verhuist hier naar de plek van de knop "← Rekenen", zodat er één terug-link is.
+document.addEventListener('DOMContentLoaded', () => {
+  const eigen = document.querySelector('[data-huis-start] #huis-bovenbalk .return-maths');
+  const main = document.querySelector('main');
+  const terug = main && main.firstElementChild && main.firstElementChild.matches('a[href*="index.html#vak-rekenen"]') ? main.firstElementChild : null;
+  if (!eigen || !terug || terug === eigen) return;
+  terug.removeAttribute('style');
+  terug.className = eigen.className;
+  terug.innerHTML = eigen.innerHTML;
+  terug.setAttribute('aria-label', 'Terug naar Rekenen');
+  eigen.replaceWith(terug);
+});
