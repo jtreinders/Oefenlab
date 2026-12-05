@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rekenhuis · Tropical &amp; Beach</title><link rel="stylesheet" href="tropical.css"></head>
+<body><main><header><p>REKENHUIS / LOSSE SPEELPROEF</p><h1>Tropical &amp; Beach</h1><p>Kies een voorwerp. Draai het of selecteer een vrije plek op de kamervloer.</p></header>
+<div id="layout"><section id="scene"><svg id="room" viewBox="42 -144 516 514" aria-label="Isometrische strandkamer met negen verplaatsbare voorwerpen" xmlns="http://www.w3.org/2000/svg"></svg></section>
+<aside aria-label="Bewerk de kamer"><section id="shop" aria-label="Afwerkingswinkel"><h2>Afwerkingswinkel</h2>
+<p id="wallet" aria-live="polite"></p>
+<div id="offers"></div>
+<p class="shop-note">Het raam met uitzicht past alleen links in de buitenwand. Wandkunst blijft vlak tegen de rechterwand.</p>
+</section><h2>Voorwerp kiezen</h2><label for="item">Strandmeubel</label><select id="item"></select><div id="actions"><button type="button" id="rotate">Draai 90°</button><button type="button" id="reset">Beginopstelling</button></div><div class="coords"><label>Vak x <input id="tile-x" type="number" min="0" max="5"></label><label>Vak y <input id="tile-y" type="number" min="0" max="5"></label><button id="place" type="button">Verplaats</button></div><label class="check"><input id="grid" type="checkbox"> Toon plaatsingsraster</label><p id="status" role="status" aria-live="polite"></p></aside></div>
+</main><script type="module" src="tropical.mjs"></script></body></html>
