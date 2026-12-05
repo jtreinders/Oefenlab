@@ -3393,5 +3393,28 @@
       "wiskunde/rekenhuis/browser/production-urban-refresh.js",
       "wiskunde/rekenhuis/assets/production-refresh/urban-chair-0.webp"
     ]
+  },
+  {
+    "id": "rekenhuis-groningen-afwerking",
+    "publicatiedatum": null,
+    "titel": "Richt je startkamer in met groen-witte afwerking",
+    "omschrijving": "Voor je eigen Startkamer kun je los clubparket, een groen-witte wand, een stadionraam en een eigen Groningen-schild kiezen. Je betaalt één keer met rekenmunten en kunt de gekochte afwerking gratis weer weghalen of terugzetten.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html",
+    "type": "nieuw",
+    "prs": [
+      1070
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/groningen-finishes.js",
+      "wiskunde/rekenhuis/browser/house-ui.js",
+      "wiskunde/rekenhuis/browser/groningen-render.js",
+      "wiskunde/rekenhuis/assets/groningen-stadion.webp",
+      "wiskunde/rekenhuis/assets/groningen-parket.webp"
+    ]
   }
 ]
