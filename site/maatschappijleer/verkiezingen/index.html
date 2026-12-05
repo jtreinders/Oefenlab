@@ -125,6 +125,7 @@ select.groot{font:inherit;font-size:1.05rem;padding:.4em .6em;border:2px solid v
     <p><b>Neutraliteit.</b> Alle partijen, kandidaten en gebeurtenissen zijn verzonnen. De partijen volgen herkenbare stromingen (socialistisch, progressief, groen, liberaal, conservatief, confessioneel, populistisch en een doelgroeppartij). Bij elk thema staan argumenten van beide kanten. Er is geen score voor de mening van een partij: je scoort op zetels, een akkoord en het nakomen van beloftes.</p>
     <p><b>Model.</b> Partijen en kiezers hebben een plek op drie dimensies: economie (links–rechts), cultuur (progressief–conservatief) en vertrouwen in de politiek. Er zijn 14 verzonnen kiezersgroepen. Elke groep is een wolk van kiezers, geen punt: binnen een groep verschillen mensen. Een kiezer kiest met een kansmodel (logit) op grond van afstand per thema (gewogen naar wat die groep belangrijk vindt), binding met een partij, vertrouwen en bekendheid. Een kiezer twijfelt dus vaak tussen partijen.</p>
     <p><b>Balans.</b> Bij de start plaatst een groot deel van de kiezers zich in het midden, met een lichte voorsprong voor rechts/conservatief. Dat sluit aan bij zelfplaatsingsonderzoek (Ipsos; Nationaal Kiezersonderzoek). In een modeltest met 400 spellen zonder speler haalt het rechts/conservatieve blok vaker een meerderheid dan het linkse blok, maar lang niet altijd. Gebeurtenissen en campagnekeuzes kunnen de uitslag flink verschuiven. De blokindeling (economie + cultuur) is een vereenvoudiging.</p>
+    <p><b>Regeren (fase 6).</b> Na een akkoord maakt de speler de begroting (vier keuzes, gerekend met de rekenkern van het lab Rijksbegroting). Daarna gaan twee wetten uit het akkoord door de Tweede en de Eerste Kamer. Coalitiepartijen stemmen voor; een oppositiepartij stemt voor als de wet dichter bij haar standpunt ligt dan de situatie van nu. De eerste Eerste Kamer volgt de verhoudingen van vóór de campagne. Halverwege is er een Provinciale Statenverkiezing: regeringspartijen verliezen wat, begrotingskeuzes en een tekort boven 3% tellen mee. Vereenvoudiging: de stemmen bij die verkiezing bepalen direct de 75 zetels van de Eerste Kamer (in het echt kiezen de Statenleden en kiescolleges de Eerste Kamer). Wordt een wet in de Eerste Kamer verworpen, dan kiest de speler voor een novelle (een zachtere versie) of intrekken. Is een partner ontevreden, dan volgt een crisis: toegeven of weigeren. Weigeren bij een zeer ontevreden partner kan het kabinet laten vallen.</p>
     <p><b>Wat het model niet doet.</b> Geen echte peilingen of verkiezingsuitslagen, geen opkomst per groep, geen lijsttrekkers met eigen eigenschappen. Effecten van acties zijn verzonnen en klein gehouden; ze zijn bedoeld om het mechanisme te laten zien, niet om echte campagnes te voorspellen.</p>
     <p><b>Beelden.</b> De illustraties zijn met ChatGPT gemaakt volgens een vaste stijl- en neutraliteitsopdracht: verzonnen personen en gebouwen, geen tekst, geen logo's en geen echte politici. Bij het nieuwsbeeld over oorlog is de kaart op de televisie onscherp gemaakt, zodat het niet naar een echt conflict verwijst. De berichten in de social-mediafeed zijn verzonnen en volgen uit het model.</p>
     <p><b>Spelcode.</b> Met dezelfde spelcode krijgt iedereen dezelfde kiezers en dezelfde gebeurtenissen (zolang ze dezelfde keuzes maken). Handig om in de klas uitslagen te vergelijken.</p>
@@ -133,6 +134,7 @@ select.groot{font:inherit;font-size:1.05rem;padding:.4em .6em;border:2px solid v
 </div>
 <script type="module">
 import * as M from './model.js';
+import * as R from './regeren.js';
 import {halfrond,stoelStraal,MEERDERHEID} from '../zetels-verdelen/zetels.js';
 
 /* ---------- hulpjes ---------- */
@@ -185,7 +187,7 @@ function posterHtml(p){const v=posterVan(p);
     <img class="achter" src="beeld/${v.beeld}.webp" alt="" onerror="this.remove()">
     <div class="band" style="background:${v.kleur}"><span class="pn">${esc(v.naam)}</span><span class="sl">${esc(v.slogan||'')}</span>${v.lt?`<span class="lt">Lijsttrekker: ${esc(v.lt)}</span>`:''}</div>
     <img class="portret" src="beeld/${v.portret}.webp" alt="" onerror="this.remove()"></div>`;}
-const FASES=[['start','Partij kiezen'],['programma','Programma'],['campagne','Campagne'],['uitslag','Uitslag'],['formatie','Formatie'],['terugblik','Terugblik']];
+const FASES=[['start','Partij kiezen'],['programma','Programma'],['campagne','Campagne'],['uitslag','Uitslag'],['formatie','Formatie'],['regeren','Regeren'],['terugblik','Terugblik']];
 
 /* ---------- spelstand ---------- */
 let G=lees('spel',null);
@@ -243,6 +245,7 @@ function peilingBeeld(svg){
 }
 const STOEL=halfrond(150,400),STR=stoelStraal(150,400);
 function kamerBeeld(svg){
+  if(G.fase==='regeren'&&G.reg?.kamer)return regKamer(svg);
   const s=G.s,z=G.avond==='exitpoll'&&G.exit?G.exit:G.uitslag?G.uitslag.zetels:(s.peilingen.at(-1)||G.startPeiling);const lim=G.avond==='tellen'?(G.tel??150):150;
   const volg=s.partijen.map((p,i)=>({i,x:M.positie(p)[0]+M.positie(p)[1]})).sort((a,b)=>a.x-b.x).map(o=>o.i);
   const coal=G.formatie?.partners?new Set([ik(),...G.formatie.partners]):null;
@@ -259,7 +262,7 @@ function kamerBeeld(svg){
 function render(){
   const fi=FASES.findIndex(f=>f[0]===G.fase);
   $('#fases').innerHTML=FASES.map(([id,n],i)=>`<li class="${i===fi?'nu':i<fi?'klaar':''}" ${i===fi?'aria-current="step"':''}>${i+1}. ${n}</li>`).join('');
-  ({start:fStart,programma:fProgramma,campagne:fCampagne,uitslag:fUitslag,formatie:fFormatie,terugblik:fTerugblik})[G.fase]();
+  ({start:fStart,programma:fProgramma,campagne:fCampagne,uitslag:fUitslag,formatie:fFormatie,regeren:fRegeren,terugblik:fTerugblik})[G.fase]();
   tekenBeeld();opslaan();
 }
 $('#nieuw').onclick=()=>{if(G.s&&G.fase!=='terugblik'&&!confirmNieuw())return;G={fase:'start',code:nieuweCode()};zetView('kaart');render();};
@@ -514,7 +517,7 @@ function fFormatie(){
       F.partners=F.partners.filter(i=>i!==weg[0]);F.weg=[...(F.weg||[]),weg[0]];F.stap='partners';
       F.melding=`${q.naam} stapt op: ${ti!==undefined?`het breekpunt over ${M.THEMAS[ti].naam.toLowerCase()} is geschonden`:'dit akkoord lijkt te weinig op hun programma'}.${tegen!==undefined?` ${s.partijen[tegen].naam} heeft daar het tegenovergestelde breekpunt: die twee passen niet samen.`:''} Zoek een andere partner.`;
       render();return;}
-    G.akkoord={partners:F.partners.slice(),tekst:F.akkoord.slice(),zetels:leden.reduce((a,i)=>a+u.zetels[i],0)};G.fase='terugblik';render();};
+    G.akkoord={partners:F.partners.slice(),tekst:F.akkoord.slice(),zetels:leden.reduce((a,i)=>a+u.zetels[i],0)};G.reg=null;G.fase='regeren';render();window.scrollTo(0,0);};
 }
 function startTellen(){
   if(telTimer||G.tel>=150)return;
@@ -524,19 +527,152 @@ function startTellen(){
 }
 function maxMogelijk(){const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],weg=G.formatie.weg||[];return u.zetels[mij]+s.partijen.reduce((a,q,i)=>a+(i!==mij&&!weg.includes(i)&&M.wilPraten(p,q)?u.zetels[i]:0),0);}
 
-/* 6. Terugblik */
+/* 6. Regeren */
+function regStart(){
+  const s=S(),u=G.uitslag,mij=ik(),A=G.akkoord,coal=[mij,...A.partners];
+  const steun={};A.partners.forEach(i=>steun[i]=M.tevredenheid(s.partijen[i],A.tekst));
+  // de Eerste Kamer is nog gekozen vóór deze verkiezingen: verhoudingen van de startpeiling
+  G.reg={stap:'begroting',keuzes:R.BEGROTINGSKEUZES.map(()=>0),coal,steun,ek:R.eersteKamer(G.startPeiling),ekOud:null,
+    wetten:R.kiesWetten(A.tekst,s.partijen[mij].prog),wi:0,wstap:'tk',uitslagen:[],ps:null,crisis:null,gevallen:false,brief:false,kamer:null};
+}
+function regKamer(svg){
+  const s=G.s,K=G.reg.kamer,z=K.zetels,n=z.reduce((a,b)=>a+b,0),st=halfrond(n,400),r=stoelStraal(n,400);
+  const volg=s.partijen.map((p,i)=>({i,x:M.positie(p)[0]+M.positie(p)[1]})).sort((a,b)=>a.x-b.x).map(o=>o.i);
+  let k=0,h='';
+  volg.forEach(i=>{const dim=K.per?!K.per[i]:!G.reg.coal.includes(i);for(let j=0;j<z[i];j++,k++)h+=`<circle cx="${st[k].x.toFixed(1)}" cy="${st[k].y.toFixed(1)}" r="${r.toFixed(1)}" fill="${s.partijen[i].kleur}" fill-opacity="${dim?.22:1}" stroke="#16233b" stroke-width="1"/>`;});
+  h+=`<text x="200" y="208" font-size="13" font-weight="700" fill="#16233b" text-anchor="middle">${esc(K.naam)}</text>`;
+  svg.setAttribute('viewBox','0 0 400 214');svg.innerHTML=h;
+  svg.setAttribute('aria-label',`${K.naam}: `+s.partijen.map((p,i)=>z[i]?`${p.naam} ${z[i]}${K.per?(K.per[i]?' voor':' tegen'):''}`:'').filter(Boolean).join(', '));
+  $('#legenda').innerHTML=volg.filter(i=>z[i]).map(i=>`<span><i class="pk" style="display:inline-block;width:.8em;height:.8em;border-radius:50%;border:1.3px solid #16233b;background:${s.partijen[i].kleur};vertical-align:-1px;margin-right:3px"></i>${esc(s.partijen[i].id)} ${z[i]}${K.per?(K.per[i]?' voor':' tegen'):''}</span>`).join('')+`<span>${K.per?'Fel = stemt voor':'Fel = coalitie'}</span>`;
+}
+const zetKamer=(naam,zetels,per=null)=>{G.reg.kamer={naam,zetels,per};zetView('kamer');};
+const coalZetels=z=>G.reg.coal.reduce((a,i)=>a+z[i],0);
+function steunHtml(){const s=S(),Rg=G.reg;return `<div class="tevreden">${Object.keys(Rg.steun).map(Number).map(i=>{const q=s.partijen[i],t=Rg.steun[i];
+  return `<div class="bar"><span>${esc(q.naam)}</span><span class="b"><span style="width:${t}%;background:${q.kleur}"></span><i style="left:55%"></i></span><span>${t}%${t<55?' ⚠':''}</span></div>`;}).join('')}</div>
+  <p class="small">Steun van je coalitiepartners. Onder het streepje (55%) worden ze onrustig.</p>`;}
+function fRegeren(){
+  const s=S(),mij=ik(),A=G.akkoord;if(!G.reg)regStart();const Rg=G.reg;
+  const wf=t=>`<div class="fb ${t[0]}">${t[1]}</div>`;
+  if(Rg.stap==='begroting'){
+    const b=R.begroting(Rg.keuzes),voorst=Rg.coal.filter(i=>i!==mij);
+    $('#left').innerHTML=`<section class="card"><h2>Prinsjesdag: de begroting</h2>
+      <p>Jouw kabinet is beëdigd. Op Prinsjesdag stuurt het kabinet de <b>begroting</b> naar de Tweede Kamer. Maak vier keuzes. Elke keuze is ${R.STAP}% meer of minder geld.</p>
+      ${R.BEGROTINGSKEUZES.map((k,ki)=>{const wie=x=>Rg.coal.filter(i=>R.wensBegroting(s.partijen[i],ki)===x).map(i=>`<span style="background:${s.partijen[i].kleur}">${esc(s.partijen[i].id)}</span>`).join('');
+        return `<div class="thema"><h3>${esc(k.naam)}</h3><div class="schaal" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-label="${esc(k.naam)}">
+        ${[-1,0,1].map(x=>`<button type="button" data-b="${ki}" data-x="${x}" aria-pressed="${Rg.keuzes[ki]===x}">${x<0?'Minder: ':x>0?'Meer: ':''}${esc(x<0?k.minder:x>0?k.meer:'Gelijk houden.')}<span class="wie">${wie(x)}</span></button>`).join('')}</div></div>`;}).join('')}
+      <p class="small">De gekleurde labels laten zien wat elke coalitiepartij zou kiezen.</p>
+      ${wf(b.brief?['bad',`<b>Brief uit Brussel.</b> Het tekort wordt ${nl(b.tekortPct,1)}% van het bbp. Dat is meer dan de Europese grens van 3%. Kiezers vinden dat slecht beleid.`]:['info',`Tekort: <b>${nl(b.tekortPct,1)}%</b> van het bbp (grens 3%). Rekenkern van de <a href="../rijksbegroting/index.html">Rijksbegroting</a>.`])}
+      ${voorst.length?`<h3>Zo denken je partners erover</h3><div class="tevreden">${voorst.map(i=>{const q=s.partijen[i],t=R.steunNaBegroting(Rg.steun[i],q,Rg.keuzes);return `<div class="bar"><span>${esc(q.naam)}</span><span class="b"><span style="width:${t}%;background:${q.kleur}"></span><i style="left:55%"></i></span><span>${t}%</span></div>`;}).join('')}</div>`:''}
+      <div class="actions"><button type="button" class="btn" id="dien">Dien de begroting in</button></div></section>`;
+    caption('Prinsjesdag','Je kabinet maakt de begroting voor het eerste jaar.');
+    zetKamer('Tweede Kamer',G.uitslag.zetels);
+    document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{Rg.keuzes[+x.dataset.b]=+x.dataset.x;const y=scrollY;render();scrollTo(0,y);document.querySelector(`[data-b="${x.dataset.b}"][data-x="${x.dataset.x}"]`)?.focus();});
+    $('#dien').onclick=()=>{voorst.forEach(i=>Rg.steun[i]=R.steunNaBegroting(Rg.steun[i],s.partijen[i],Rg.keuzes));Rg.brief=b.brief;Rg.tekort=b.tekortPct;
+      Rg.uitslagen.push({soort:'begroting',tekst:`Begroting aangenomen in de Tweede Kamer (${coalZetels(G.uitslag.zetels)} zetels coalitie). Tekort ${nl(b.tekortPct,1)}%.`});Rg.stap='wet';Rg.wstap='tk';render();window.scrollTo(0,0);};
+    return;
+  }
+  if(Rg.stap==='wet'){
+    const w=Rg.wetten[Rg.wi],th=M.THEMAS[w.thema],ekNaam=Rg.ps?'Eerste Kamer (nieuw)':'Eerste Kamer (oud)';
+    let body='',knoppen='';
+    if(Rg.wstap==='tk'){
+      body=`<p>Het kabinet dient een <b>wetsvoorstel</b> in uit het regeerakkoord. Eerst stemt de <b>Tweede Kamer</b>. Die mag de wet ook veranderen (amenderen).</p>`;
+      knoppen=`<button type="button" class="btn" id="stemTK">Stemming in de Tweede Kamer</button>`;zetKamer('Tweede Kamer',G.uitslag.zetels);
+    }else{
+      const tk=Rg.tk,ek=Rg.ekStem;
+      body=`<div class="fb ${tk.aangenomen?'good':'bad'}"><b>${tk.aangenomen?'✓ Tweede Kamer: aangenomen':'✗ Tweede Kamer: verworpen'}</b> ${tk.voor} voor, ${tk.tegen} tegen.</div>`;
+      if(!ek){body+=`<p>Nu de <b>Eerste Kamer</b>. Die mag een wet alleen aannemen of verwerpen, niet veranderen. ${Rg.ps?'Na de Provinciale Statenverkiezing':'De Eerste Kamer is gekozen vóór deze verkiezingen. Daarom'} heeft je coalitie daar <b>${coalZetels(Rg.ek)} van de 75</b> zetels.</p>`;
+        knoppen=`<button type="button" class="btn" id="stemEK">Stemming in de Eerste Kamer</button>`;zetKamer('Tweede Kamer: stemming',G.uitslag.zetels,tk.per);}
+      else{zetKamer(ekNaam+': stemming',Rg.ek,ek.per);body+=`<div class="fb ${ek.aangenomen?'good':'bad'}"><b>${ek.aangenomen?'✓ Eerste Kamer: aangenomen':'✗ Eerste Kamer: verworpen'}</b> ${ek.voor} voor, ${ek.tegen} tegen.</div>`;
+        if(ek.aangenomen){body+=`<p>De wet is aangenomen. De koning en de minister tekenen hem; daarna geldt hij.</p>`;knoppen=`<button type="button" class="btn" id="wetKlaar">Verder →</button>`;}
+        else{const nv=R.novelle(w);body+=`<p>Wat doet het kabinet?</p><ul><li><b>Novelle:</b> het kabinet past de wet aan en stuurt de aanpassing opnieuw naar beide Kamers. ${nv?`Nieuwe versie: <i>${esc(R.wetTitel(nv))}</i>.`:'Dat kan hier niet meer: de wet is al zo zacht mogelijk.'}</li><li><b>Intrekken:</b> de wet gaat niet door.</li></ul>`;
+          knoppen=`${nv?'<button type="button" class="btn" id="novelle">Novelle</button>':''}<button type="button" class="btn sec" id="intrek">Intrekken</button>`;}}
+    }
+    $('#left').innerHTML=`<section class="card"><h2>Wetsvoorstel ${Rg.wi+1} van 2${w.novelle?' (novelle)':''}</h2>
+      <div class="fb info"><b>${esc(th.naam)}:</b> ${esc(R.wetTitel(w))}</div>${body}
+      <div class="actions">${knoppen}</div></section><section class="card">${steunHtml()}</section>`;
+    caption(Rg.wstap==='tk'?'Tweede Kamer':G.reg.kamer.naam,`Wet: ${R.wetTitel(w)}`);
+    $('#stemTK')&&($('#stemTK').onclick=()=>{Rg.tk=R.stemming(s.partijen,G.uitslag.zetels,w,Rg.coal);Rg.wstap='ek';Rg.ekStem=null;render();});
+    $('#stemEK')&&($('#stemEK').onclick=()=>{Rg.ekStem=R.stemming(s.partijen,Rg.ek,w,Rg.coal);render();});
+    const klaar=(tekst)=>{Rg.uitslagen.push({soort:'wet',tekst});Rg.wi++;Rg.wstap='tk';Rg.tk=Rg.ekStem=null;Rg.stap=Rg.wi===1?'ps':'crisis';render();window.scrollTo(0,0);};
+    $('#wetKlaar')&&($('#wetKlaar').onclick=()=>klaar(`✓ Wet aangenomen: ${R.wetTitel(w)}${w.novelle?' (na een novelle)':''}.`));
+    $('#intrek')&&($('#intrek').onclick=()=>{Rg.coal.filter(i=>i!==mij).forEach(i=>Rg.steun[i]=Math.max(0,Rg.steun[i]-4));klaar(`✗ Wet ingetrokken na verwerping in de Eerste Kamer: ${R.wetTitel(w)}.`);});
+    $('#novelle')&&($('#novelle').onclick=()=>{Rg.wetten[Rg.wi]=R.novelle(w);Rg.coal.filter(i=>i!==mij).forEach(i=>{const q=s.partijen[i];if(Math.abs(q.prog[w.thema]-w.waarde)<Math.abs(q.prog[w.thema]-Rg.wetten[Rg.wi].waarde))Rg.steun[i]=Math.max(0,Rg.steun[i]-6);});Rg.wstap='tk';Rg.tk=Rg.ekStem=null;render();});
+    return;
+  }
+  if(Rg.stap==='ps'){
+    if(!Rg.ps){
+      $('#left').innerHTML=`<section class="card"><h2>Twee jaar later: Provinciale Statenverkiezing</h2>
+        <p>Halverwege de kabinetsperiode kiezen de kiezers de <b>Provinciale Staten</b>. De Statenleden kiezen daarna de <b>Eerste Kamer</b>. Zo bepalen deze verkiezingen ook of het kabinet een meerderheid houdt in de Eerste Kamer.</p>
+        <p>Kiezers gebruiken deze verkiezing vaak om het kabinet te beoordelen. Regeringspartijen verliezen dan meestal zetels.</p>
+        <div class="actions"><button type="button" class="btn" id="psUit">Bekijk de uitslag</button></div></section><section class="card">${steunHtml()}</section>`;
+      caption('Provinciale Statenverkiezing','De oude Eerste Kamer');zetKamer('Eerste Kamer (oud)',Rg.ek);
+      $('#psUit').onclick=()=>{const ps=R.statenverkiezing(s,Rg.coal,Rg.keuzes,Rg.brief);Rg.ekOud=Rg.ek.slice();Rg.ek=ps.ek;Rg.ps=ps;
+        Rg.uitslagen.push({soort:'ps',tekst:`Provinciale Statenverkiezing: coalitie in de Eerste Kamer van ${coalZetels(Rg.ekOud)} naar ${coalZetels(Rg.ek)} zetels.`});render();};
+      return;
+    }
+    const oud=Rg.ekOud,nw=Rg.ek,c=coalZetels(nw);
+    $('#left').innerHTML=`<section class="card"><h2>Nieuwe Eerste Kamer</h2>
+      <div class="tablewrap"><table class="uitslag"><thead><tr><th>Partij</th><th>Oud</th><th>Nieuw</th></tr></thead><tbody>
+      ${s.partijen.map((q,i)=>oud[i]||nw[i]?`<tr><td>${logo(q)} ${esc(q.naam)}${Rg.coal.includes(i)?' (coalitie)':''}</td><td>${oud[i]}</td><td>${nw[i]} (${nw[i]-oud[i]>=0?'+':''}${nw[i]-oud[i]})</td></tr>`:'').join('')}
+      </tbody></table></div>
+      <div class="fb ${c>=R.EK_MEERDERHEID?'good':'hint'}">${c>=R.EK_MEERDERHEID?`<b>De coalitie heeft ${c} van de 75 zetels.</b> Dat is een meerderheid in de Eerste Kamer.`:`<b>De coalitie heeft maar ${c} van de 75 zetels.</b> Voor een meerderheid zijn er ${R.EK_MEERDERHEID} nodig. Voor de volgende wet heb je steun van de oppositie nodig.`}</div>
+      ${Rg.brief?'<p class="small">De brief uit Brussel over het tekort kostte de coalitie extra vertrouwen.</p>':''}
+      <div class="actions"><button type="button" class="btn" id="psVerder">Naar wetsvoorstel 2 →</button></div></section>`;
+    caption('Nieuwe Eerste Kamer',`Coalitie: ${c} van 75 zetels`);zetKamer('Eerste Kamer (nieuw)',nw);
+    $('#psVerder').onclick=()=>{Rg.stap='wet';render();window.scrollTo(0,0);};
+    return;
+  }
+  if(Rg.stap==='crisis'){
+    if(Rg.crisis===null)Rg.crisis=R.crisis(s,Rg.coal.filter(i=>i!==mij),Rg.steun,A.tekst)||false;
+    const C=Rg.crisis;
+    if(!C){Rg.stap='klaar';return render();}
+    const q=s.partijen[C.partner],th=M.THEMAS[C.thema],rest=coalZetels(G.uitslag.zetels)-G.uitslag.zetels[C.partner];
+    if(!C.besluit){
+      $('#left').innerHTML=`<section class="card"><h2>Ruzie in de coalitie</h2>${IMG('nieuws-schandaal',ALT['nieuws-schandaal']||'')}
+        <p>${esc(q.naam)} is ontevreden. De partij eist een verandering in het regeerakkoord over <b>${esc(th.naam.toLowerCase())}</b>:</p>
+        <div class="fb hint"><b>Eis:</b> ${esc(th.standpunten[C.eis+2])}<br><b>Nu in het akkoord:</b> ${esc(th.standpunten[A.tekst[C.thema]+2])}</div>
+        <p>${C.ernstig?`Weiger je, dan stapt ${esc(q.naam)} uit het kabinet. Zonder deze partij heeft de coalitie ${rest} zetels${rest<MEERDERHEID?': geen meerderheid meer. Dan valt het kabinet.':', nog steeds een meerderheid.'}`:`De steun van ${esc(q.naam)} is nog redelijk. Weigeren kan, maar maakt de partij ontevredener.`}</p>
+        <div class="actions"><button type="button" class="btn" id="toegeven">Toegeven</button><button type="button" class="btn sec" id="weigeren">Weigeren</button></div></section><section class="card">${steunHtml()}</section>`;
+      caption('Coalitiecrisis',`${q.naam} eist een verandering`);zetKamer('Tweede Kamer',G.uitslag.zetels);
+      $('#toegeven').onclick=()=>{A.tekst[C.thema]=C.eis;Rg.steun[C.partner]=Math.min(100,Rg.steun[C.partner]+15);
+        Rg.coal.filter(i=>i!==mij&&i!==C.partner).forEach(i=>{const o=s.partijen[i];if(Math.abs(o.prog[C.thema]-C.eis)>Math.abs(o.prog[C.thema]-(C.eis-Math.sign(q.prog[C.thema]-C.eis||1))))Rg.steun[i]=Math.max(0,Rg.steun[i]-6);});
+        C.besluit='toe';Rg.uitslagen.push({soort:'crisis',tekst:`Crisis opgelost: je gaf ${q.naam} zijn zin over ${th.naam.toLowerCase()}.`});render();};
+      $('#weigeren').onclick=()=>{if(C.ernstig){Rg.coal=Rg.coal.filter(i=>i!==C.partner);delete Rg.steun[C.partner];G.akkoord.partners=G.akkoord.partners.filter(i=>i!==C.partner);
+          Rg.gevallen=rest<MEERDERHEID;C.besluit='weg';Rg.uitslagen.push({soort:'crisis',tekst:`${q.naam} stapte uit het kabinet.${Rg.gevallen?' Het kabinet viel.':' Het kabinet ging door met een kleinere meerderheid.'}`});}
+        else{Rg.steun[C.partner]=Math.max(0,Rg.steun[C.partner]-10);C.besluit='nee';Rg.uitslagen.push({soort:'crisis',tekst:`Je weigerde de eis van ${q.naam}. Het kabinet ging door.`});}
+        render();};
+      return;
+    }
+    const tekst=C.besluit==='toe'?`Je gaf toe. ${esc(q.naam)} is weer tevreden, maar het akkoord lijkt nu minder op jouw programma.`:C.besluit==='nee'?`Je weigerde. ${esc(q.naam)} blijft in het kabinet, maar is ontevredener.`:Rg.gevallen?`${esc(q.naam)} stapt uit het kabinet. De coalitie heeft geen meerderheid meer: <b>het kabinet valt</b>. De ministers bieden hun ontslag aan; het kabinet wordt <b>demissionair</b> en doet alleen nog het hoognodige. Er komen nieuwe verkiezingen.`:`${esc(q.naam)} stapt uit het kabinet. De andere partijen hebben samen nog een meerderheid en gaan door (een <b>rompkabinet</b>).`;
+    $('#left').innerHTML=`<section class="card"><h2>${Rg.gevallen?'Het kabinet is gevallen':'De crisis is voorbij'}</h2><p>${tekst}</p>
+      <div class="actions"><button type="button" class="btn" id="crVerder">Naar de terugblik →</button></div></section>`;
+    caption(Rg.gevallen?'Kabinet gevallen':'Crisis voorbij','');zetKamer('Tweede Kamer',G.uitslag.zetels);
+    $('#crVerder').onclick=()=>{G.fase='terugblik';zetView('kamer');render();window.scrollTo(0,0);};
+    return;
+  }
+  // klaar zonder crisis
+  $('#left').innerHTML=`<section class="card"><h2>Vier jaar geregeerd</h2><p>Je kabinet heeft de periode volgemaakt. Er komen gewone verkiezingen.</p>
+    <ul>${Rg.uitslagen.map(x=>`<li>${esc(x.tekst)}</li>`).join('')}</ul>
+    <div class="actions"><button type="button" class="btn" id="crVerder">Naar de terugblik →</button></div></section>`;
+  caption('Einde kabinetsperiode','');
+  $('#crVerder').onclick=()=>{G.fase='terugblik';render();window.scrollTo(0,0);};
+}
+
+/* 7. Terugblik */
 function fTerugblik(){
   const s=S(),u=G.uitslag,mij=ik(),p=s.partijen[mij],A=G.akkoord;
   const tev=A?M.tevredenheid(p,A.tekst):0,d=u.zetels[mij]-G.startPeiling[mij];
   $('#left').innerHTML=`<section class="card"><h2>Terugblik</h2>${IMG(A?'formatie-akkoord':'formatie-mislukt',ALT[A?'formatie-akkoord':'formatie-mislukt'])}
     <div class="score3"><div><b>${u.zetels[mij]}</b>zetels (${d>=0?'+':''}${d} t.o.v. de start)</div><div><b>${A?'✓':'✗'}</b>${A?`akkoord met ${A.zetels} zetels`:'geen akkoord'}</div><div><b>${A?tev+'%':'–'}</b>van je programma in het akkoord</div></div>
     ${A?`<p>Jouw coalitie: ${[mij,...A.partners].map(i=>`${logo(s.partijen[i])} ${esc(s.partijen[i].naam)}`).join(', ')}.</p>`:`<p>Er kwam geen coalitie met jouw partij. ${esc(p.naam)} gaat in de oppositie. Dat is ook een belangrijke rol: de oppositie controleert het kabinet.</p>`}
+    ${G.reg?`<h3>Jouw kabinet</h3><ul>${G.reg.uitslagen.map(x=>`<li>${esc(x.tekst)}</li>`).join('')}</ul>${G.reg.gevallen?'<p>Het kabinet viel voor het einde van de periode.</p>':''}`:''}
     <h3>Wat heb je gezien?</h3>
     <ul><li><b>Programma:</b> partijen verschillen op meer dan één as. Kiezers ook.</li>
       <li><b>Campagne en nieuws:</b> waar het over gaat, bepaalt mee wat kiezers belangrijk vinden (agendasetting).</li>
       <li><b>Peiling:</b> een schatting met een foutmarge, geen uitslag.</li>
       <li><b>Zetelverdeling:</b> kiesdeler, volle zetels en restzetels. Oefen het bij <a href="../zetels-verdelen/index.html">Zetels verdelen</a>.</li>
-      <li><b>Coalitie:</b> geen partij heeft alleen een meerderheid. Je moet samenwerken en compromissen sluiten.</li></ul>
+      <li><b>Coalitie:</b> geen partij heeft alleen een meerderheid. Je moet samenwerken en compromissen sluiten.</li>
+      ${G.reg?'<li><b>Regeren:</b> een wet moet door de Tweede én de Eerste Kamer. De Provinciale Staten kiezen de Eerste Kamer, dus ook die verkiezing telt. Oefen de route bij <a href="../wetgeving/index.html">Wetgeving</a>.</li>':''}</ul>
     <p class="small">Spelcode: <b>${esc(G.code)}</b>. Vergelijk je uitslag met klasgenoten die dezelfde code gebruikten.</p>
     <div class="actions"><button type="button" class="btn" id="opnieuw">Speel opnieuw met deze code</button><button type="button" class="btn sec" id="anders">Nieuw spel</button></div></section>`;
   caption('Terugblik',A?`Coalitie met ${A.zetels} zetels`:'Geen coalitie');
@@ -544,7 +680,7 @@ function fTerugblik(){
   $('#anders').onclick=()=>{G={fase:'start',code:nieuweCode()};zetView('kaart');render();};
 }
 
-zetView(G.fase==='uitslag'||G.fase==='formatie'||G.fase==='terugblik'?'kamer':G.fase==='campagne'?'peiling':'kaart');
+zetView(G.fase==='uitslag'||G.fase==='formatie'||G.fase==='regeren'||G.fase==='terugblik'?'kamer':G.fase==='campagne'?'peiling':'kaart');
 render();
 </script>
 <script src="../../terug.js" defer></script>
