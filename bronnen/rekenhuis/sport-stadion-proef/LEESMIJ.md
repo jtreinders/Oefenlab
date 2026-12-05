@@ -17,3 +17,10 @@ catalogus-ID's vallen buiten deze proef. Er verandert niets in site/.
 - In Chrome: de drie historische meubels plus bureau vier standen; bureau
   verplaatst en botsing geweigerd; teamshirt naar andere wand, raamplek geblokkeerd.
 - `modellen/render-sport.py` maakt de Blender-modellen en gerenderde PNG’s; `maak-sprites.py` snijdt de transparante renders af en bewaart de spelankers.
+
+## Stoffering bijgesteld na visuele beoordeling
+Het dekbed volgt één gedrapeerd stofvlak met asymmetrische omboording,
+geweven kleurbanen, kleine vezelstructuur, plooien en gestikte naden.
+De vier voetenankers en voetafdruk zijn exact overgenomen. Alleen het bed
+wijzigt visueel; vloer en andere meubels bleven gelijk. In Chrome opnieuw
+alle vier de bedstanden en verplaatsing naar een vrij vak gecontroleerd.

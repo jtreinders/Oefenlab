@@ -79,7 +79,7 @@ export const newViews={
       "href": "assets/nieuwe-sport/bed-0.webp",
       "size": {
         "width": 112.24393345898498,
-        "height": 97.85368557962794
+        "height": 97.27807566445365
       },
       "anchor": {
         "x": 76.12690074461818,
@@ -108,7 +108,7 @@ export const newViews={
       "rotation": 1,
       "href": "assets/nieuwe-sport/bed-1.webp",
       "size": {
-        "width": 112.24393345898498,
+        "width": 112.81954337415927,
         "height": 97.85368557962794
       },
       "anchor": {
@@ -139,11 +139,11 @@ export const newViews={
       "href": "assets/nieuwe-sport/bed-2.webp",
       "size": {
         "width": 112.24393345898498,
-        "height": 75.98050880300522
+        "height": 73.1024592271338
       },
       "anchor": {
         "x": 76.12690074461818,
-        "y": 20.23640897527169
+        "y": 17.933969314574565
       },
       "contacts": [
         [
@@ -168,12 +168,12 @@ export const newViews={
       "rotation": 3,
       "href": "assets/nieuwe-sport/bed-3.webp",
       "size": {
-        "width": 112.24393345898498,
-        "height": 75.98050880300522
+        "width": 112.81954337415927,
+        "height": 74.25367905748237
       },
       "anchor": {
         "x": 36.40981659759273,
-        "y": 20.23640897527169
+        "y": 18.509579229748844
       },
       "contacts": [
         [

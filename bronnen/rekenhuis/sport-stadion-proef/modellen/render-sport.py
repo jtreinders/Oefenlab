@@ -9,7 +9,7 @@ sample=42
 RES=570
 ids={'bed':(1,2),'locker':(1,1),'beanbag':(1,1),'desk':(2,1),'chair':(1,1),'trophy':(1,1),'lamp':(1,1),'rug':(3,2),'wall-art':(1,1)}
 def render(kind,width,depth):
- s=setup();s.cycles.samples=sample;s.cycles.adaptive_threshold=.055;s.render.resolution_x=s.render.resolution_y=RES
+ s=setup();s.cycles.samples=70 if kind=='bed' else sample;s.cycles.adaptive_threshold=.035 if kind=='bed' else .055;s.render.resolution_x=s.render.resolution_y=RES
  root=bpy.data.objects.new(kind,None);s.collection.objects.link(root)
  oak=mat('Warm massief hout',(.48,.22,.07),.45,0,.13);texture(oak,'walnoot.png')
  blue=mat('Teamblauw katoen',(.019,.084,.257),.77)
@@ -64,8 +64,18 @@ def render(kind,width,depth):
    for theta,phi in [(0,0),(.93,.5),(.93,2.1),(1.2,3.8),(1.12,5.02),(1.91,.1),(1.93,2.8),(2.05,4.7)]:
      normal=Vector((math.sin(theta)*math.cos(phi),math.sin(theta)*math.sin(phi),math.cos(theta)))
      a=Vector((0,1,0)).cross(normal).normalized();b=normal.cross(a)
-     points=[Vector(p)+r*(normal+.29*(math.cos(k*2*math.pi/5)*a+math.sin(k*2*math.pi/5)*b)).normalized()*1.012 for k in range(5)]
-     mesh=bpy.data.meshes.new('Vijfhoek');mesh.from_pydata(points,[],[(0,1,2,3,4)]);mesh.update()
+     corners=[.335*(math.cos(k*2*math.pi/5)*a+math.sin(k*2*math.pi/5)*b) for k in range(5)]
+     points=[Vector(p)+r*normal*1.012]
+     faces=[]; n=25
+     for size in (.33,.66,1):
+       for k in range(n):
+        i=k//5;t=(k%5)/5
+        drift=corners[i].lerp(corners[(i+1)%5],t)
+        points.append(Vector(p)+r*(normal+drift*size).normalized()*1.012)
+     for k in range(n):
+       j=(k+1)%n;faces.append((0,1+k,1+j))
+       for q in (1,1+n):faces.append((q+k,q+n+k,q+n+j,q+j))
+     mesh=bpy.data.meshes.new('Gebogen vijfhoek');mesh.from_pydata(points,[],faces);mesh.update()
      o=bpy.data.objects.new('Vijfhoekig voetbalpaneel',mesh);s.collection.objects.link(o);f(o,m)
  if kind=='bed':
    legs(.34,.80,.13,oak,.064)
@@ -73,12 +83,8 @@ def render(kind,width,depth):
    box('Opstaand hoofddeel van eiken',(.94,.125,.81),(0,.88,.519),oak,.065)
    box('Blauw gestoffeerd hoofddeel',(.76,.11,.63),(0,.822,.55),blue,.060)
    box('Tijk',(.817,1.73,.178),(0,-.013,.355),white,.071)
-   box('Gewatteerde blauwe sprei',(.88,1.30,.123),(0,-.278,.440),blue,.059)
-   for j in range(2):
-      y=-.390+j*.112
-      box('Witte spelersbaan',(.835,.066,.023),(0,y,.500),white,.010)
-      for x in (-.43,.43):box('Omslag witte baan',(.028,.065,.09),(x,y,.447),white,.008)
-   for x in (-.197,.197):box('Kussen',(.344,.352,.121),(x,.559,.469),white,.053,(.18,0,0))
+   from stoffering import install
+   install(s,root,mat,blue,white,deeper)
    pitchball((.06,.407,.592),.134,deeper)
    for j in [-1,1]:
       box('Lade',(.025,.69,.15),(.466,j*.46,.21),oak,.009)
