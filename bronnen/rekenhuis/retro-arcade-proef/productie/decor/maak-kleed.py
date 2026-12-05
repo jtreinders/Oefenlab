@@ -1,0 +1,16 @@
+from PIL import Image,ImageDraw
+import numpy as np
+rng=np.random.default_rng(42)
+im=Image.new('RGB',(960,640),'#dfbf8c');d=ImageDraw.Draw(im)
+d.rounded_rectangle((24,23,935,616),radius=72,fill='#ebd8a8',outline='#90674d',width=9)
+d.rounded_rectangle((51,49,909,590),radius=52,outline='#b28255',width=8)
+d.rounded_rectangle((80,78,878,562),radius=50,fill='#e8ca98')
+d.rounded_rectangle((116,119,853,520),radius=188,fill='#8f4434')
+d.rounded_rectangle((150,149,816,490),radius=162,fill='#b5533b')
+d.rounded_rectangle((194,186,777,453),radius=123,fill='#dca36a')
+d.rounded_rectangle((229,221,743,418),radius=99,fill='#d2b178')
+d.rounded_rectangle((266,245,702,392),radius=72,fill='#346363')
+d.rounded_rectangle((304,271,662,366),radius=47,fill='#245559')
+a=np.asarray(im).astype(float);y,x=np.indices((640,960))
+pile=(1.0+.026*np.cos(x*2.5+.65*np.sin(y*.9))+.034*rng.normal(size=x.shape))
+Image.fromarray(np.uint8(np.clip(a*pile[...,None],0,255))).save('kleed.png')

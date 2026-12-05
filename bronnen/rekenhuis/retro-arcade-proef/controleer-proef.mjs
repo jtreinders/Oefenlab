@@ -4,7 +4,7 @@ import {product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 import fs from 'node:fs';
 const r=JSON.parse(fs.readFileSync('exact-views.json','utf8')), roomId='test';
 for (const [f,views] of Object.entries(r)) {
- let item=product(f==='pc'?'gaming-pc':f);
+ let item=product(({pc:'gaming-pc',kleed:'rug',tafel:'side-table'})[f]??f);
  assert.equal(views.length,4);
  const state={world:{rooms:[{id:roomId,width:6,depth:6}]},inventory:[{id:f,catalogId:item.id,placement:null}]};
  for (const [rot,v] of views.entries()) {
@@ -18,7 +18,7 @@ for (const [f,views] of Object.entries(r)) {
   assert(fs.existsSync(v.href));
  }
 }
-console.log('drie meubels: 12 rotaties op echt Rekenhuis-raster gecontroleerd');
+console.log('zes meubels en decoraties: 24 rotaties op echt Rekenhuis-raster gecontroleerd');
 const camera=JSON.parse(fs.readFileSync('kamervloer.json','utf8')), corners=[[0,0],[6,0],[6,6],[0,6]];
 for (const [i,[tx,ty]] of corners.entries()){
  const {x,y}=project(tx,ty), [cx,cy]=camera.worldCorners[i];
