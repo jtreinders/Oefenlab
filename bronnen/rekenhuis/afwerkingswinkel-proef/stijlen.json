@@ -1,21 +1,134 @@
 [
-  ["retro-arcade","Retro Arcade","Jaren-80-raam met avondstraat","Arcade-wandplaat"],
-  ["cozy-nature","Cozy & Nature","Roederaam met uitzicht op groen","Botanische wandprenten"],
-  ["hardcore-gaming","Hardcore Gaming","Verduisterd raam met avondzicht","E-sportlichtpaneel"],
-  ["urban-street","Urban & Street","Stalen loftvenster met stadszicht","Street-sportposter"],
-  ["garden","Tuin & buiten","Houten tuinafscheiding","Buitenornament"],
-  ["sport-stadion","Sport & Stadion","Stadionraam","Ingelijst teamshirt"],
-  ["neon-cyber","Neon & Cyber","Nachtvenster met neonstad","Losse neonzeshoeken"],
-  ["japandi","Japandi","Washi-shoji met diffuus uitzicht","Inktlandschap op linnen"],
-  ["tropical-beach","Tropical & Beach","Teakraam met zeezicht","Kustaquarel"],
-  ["luxury-modern","Luxury & Modern","Stadsraam in brons","Geaderde wandkunst"],
-  ["cute-pastel","Cute & Pastel","Afgerond pastelraam met wolkenzicht","Pastelwandfiguren"],
-  ["fantasy-magic","Fantasy & Magic","Boograam met betoverd bergzicht","Los wandsterrenbeeld"],
-  ["space-future","Space & Future","Panoramaraam met planetenzicht","Sterrenkaart"],
-  ["groen-wit-voetbal","Groen-witte voetbalstijl","Stadionvenster met groen-witte tribune","Ingelijst groen-wit tenue"],
-  ["scandinavisch","Scandinavisch","Wit raam met uitzicht op berken","Grafische wandprint"],
-  ["industrieel","Industrieel","Fabrieksraam met uitzicht op oude werkplaats","Metalen wandplaat"],
-  ["klassiek","Klassiek","Klassiek schuifraam met laanzicht","Ingelijst landschap"],
-  ["bohemian","Bohemian","Geschilderd houten raam met uitzicht op binnenplaats","Macramé wandkleed"],
-  ["landelijk","Landelijk","Landelijk luikraam met weidezicht","Aardewerken wandbord"]
+  [
+    "retro-arcade",
+    "Retro Arcade",
+    "Jaren-80-raam met avondstraat",
+    "Arcade-wandplaat"
+  ],
+  [
+    "cozy-nature",
+    "Cozy & Nature",
+    "Roederaam met uitzicht op groen",
+    "Botanische wandprenten"
+  ],
+  [
+    "hardcore-gaming",
+    "Hardcore Gaming",
+    "Verduisterd raam met avondzicht",
+    "E-sportlichtpaneel"
+  ],
+  [
+    "urban-street",
+    "Urban & Street",
+    "Stalen loftvenster met stadszicht",
+    "Street-sportposter"
+  ],
+  [
+    "garden",
+    "Tuin & buiten",
+    "Houten tuinafscheiding",
+    "Buitenornament"
+  ],
+  [
+    "sport-stadion",
+    "Sport & Stadion",
+    "Stadionraam",
+    "Ingelijst teamshirt"
+  ],
+  [
+    "neon-cyber",
+    "Neon & Cyber",
+    "Nachtvenster met neonstad",
+    "Losse neonzeshoeken"
+  ],
+  [
+    "japandi",
+    "Japandi",
+    "Washi-shoji met diffuus uitzicht",
+    "Inktlandschap op linnen"
+  ],
+  [
+    "tropical-beach",
+    "Tropical & Beach",
+    "Teakraam met zeezicht",
+    "Kustaquarel"
+  ],
+  [
+    "luxury-modern",
+    "Luxury & Modern",
+    "Stadsraam in brons",
+    "Geaderde wandkunst"
+  ],
+  [
+    "cute-pastel",
+    "Cute & Pastel",
+    "Afgerond pastelraam met wolkenzicht",
+    "Pastelwandfiguren"
+  ],
+  [
+    "fantasy-magic",
+    "Fantasy & Magic",
+    "Boograam met betoverd bergzicht",
+    "Los wandsterrenbeeld"
+  ],
+  [
+    "space-future",
+    "Space & Future",
+    "Panoramaraam met planetenzicht",
+    "Sterrenkaart"
+  ],
+  [
+    "groen-wit-voetbal",
+    "FC Groningen",
+    "Groen-wit stadionraam",
+    "Ingelijst groen-wit shirt"
+  ],
+  [
+    "scandinavisch",
+    "Scandinavisch",
+    "Wit raam met uitzicht op berken",
+    "Grafische wandprint"
+  ],
+  [
+    "industrieel",
+    "Industrieel",
+    "Fabrieksraam met uitzicht op oude werkplaats",
+    "Metalen wandplaat"
+  ],
+  [
+    "klassiek",
+    "Klassiek",
+    "Klassiek schuifraam met laanzicht",
+    "Ingelijst landschap"
+  ],
+  [
+    "bohemian",
+    "Bohemian",
+    "Geschilderd houten raam met uitzicht op binnenplaats",
+    "Macramé wandkleed"
+  ],
+  [
+    "landelijk",
+    "Landelijk",
+    "Landelijk luikraam met weidezicht",
+    "Aardewerken wandbord"
+  ],
+  [
+    "sc-heerenveen",
+    "sc Heerenveen",
+    "Blauw-wit stadionraam",
+    "Ingelijst blauw-wit shirt"
+  ],
+  [
+    "ajax",
+    "Ajax",
+    "Licht stadionraam",
+    "Ingelijst wit-rood-wit shirt"
+  ],
+  [
+    "feyenoord",
+    "Feyenoord",
+    "Stadionraam bij avond",
+    "Ingelijst rood-wit shirt"
+  ]
 ]

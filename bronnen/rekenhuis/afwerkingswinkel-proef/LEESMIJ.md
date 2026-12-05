@@ -1,4 +1,4 @@
-# Afwerkingswinkel voor de 19 Rekenhuis-stijlen
+# Afwerkingswinkel voor de 22 Rekenhuis-stijlen
 Uitwerking van de bevestigde wens: voor elk interieur een vast gemonteerd
 stijlraam met eigen uitzicht en minstens één afzonderlijk te kopen decoratie.
 Tuin & buiten krijgt daarvoor een tuinafscheiding, geen kunstmatig interieur.
@@ -16,3 +16,5 @@ Tuin & buiten krijgt daarvoor een tuinafscheiding, geen kunstmatig interieur.
   waar nodig de bestaande meubelstandaard.
 - Een stijl is pas 'winkel getest' na een werkende eigen browserproef, niet
   als het label in deze lijst staat. Geen publicatie of wijziging aan live saves.
+
+Update 5 december: de eerdere groen-witte voetbalstijl heet in de proef FC Groningen; sc Heerenveen, Ajax en Feyenoord zijn nieuwe stijlen. Sport & Stadion blijft apart. Het register bevat nu 22 stijlen.

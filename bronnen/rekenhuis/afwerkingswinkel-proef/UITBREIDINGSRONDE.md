@@ -1,6 +1,6 @@
 # Tweede ronde: per stijl meer objecten
 
-**Besluit 5 december:** na de eerste speelbare ronde alle 19 stijlen uitbreiden.
+**Besluit 5 december:** na de eerste speelbare ronde alle 22 stijlen uitbreiden.
 De bestaande scènes zijn een kernselectie, niet het eindassortiment. Maak de
 uitbreiding niet afhankelijk van het afmaken van deze eerste ronde. Er is nog
 geen doelgetal per stijl vastgesteld.

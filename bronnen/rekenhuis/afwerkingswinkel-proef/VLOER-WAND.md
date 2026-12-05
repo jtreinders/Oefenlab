@@ -1,6 +1,6 @@
 # Vloer- en wandafwerking als afzonderlijke stijlartikelen
 
-Voor alle negentien stijlen zijn de vloer en de wand aparte voorstellen in
+Voor alle tweeëntwintig stijlen zijn de vloer en de wand aparte voorstellen in
 vloer-en-wand.json. De registratie zelf levert geen koopknoppen in een live site.
 Bij Tuin & buiten gaat het om terrein en een afgewerkte rand (niet dezelfde
 aankoop als de losse vaste tuinafscheiding).
