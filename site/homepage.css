@@ -223,3 +223,11 @@ footer p + p { margin-top: 8px; }
 .kwaliteitslabel-proefversie { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
 .kwaliteitslabel-ontwikkeling { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
 .mobiellabel { font-weight:700; }
+
+/* Startweergave: Uitgelicht en Nieuw op Oefenlab. */
+.kaart-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.nieuw-blok { margin-top: 10px; }
+.vak-label { font-weight: 700; }
+.nieuw-datum { font-weight: 700; background: var(--tool-card); }
+@media (max-width: 940px) { .kaart-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .kaart-rij { grid-template-columns: minmax(0, 1fr); } }

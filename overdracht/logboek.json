@@ -3599,5 +3599,27 @@
       "maatschappijleer/nieuws/index.html",
       "maatschappijleer/nieuws/netwerk.js"
     ]
+  },
+  {
+    "id": "voorpagina-uitgelicht",
+    "publicatiedatum": null,
+    "titel": "Een overzichtelijke voorpagina",
+    "omschrijving": "De voorpagina toont nu acht uitgelichte labs en de nieuwste onderdelen. Wil je alles zien? Kies een vak of de tegel Alle vakken.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Voorpagina",
+    "url": "index.html",
+    "type": "verbeterd",
+    "prs": [
+      1079
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "img/homepage/alle-vakken.svg"
+    ]
   }
 ]
