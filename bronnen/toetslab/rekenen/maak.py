@@ -251,10 +251,10 @@ def toepassen():
         [getal(f'Kaas kost € {nl(p, 2)} per kilo. Je koopt {g} gram. Wat betaal je?', round(p * g / 1000, 2), f'{g} gram = {nl(g / 1000)} kg. {nl(g / 1000)} × {nl(p, 2)} = € {nl(p * g / 1000, 2)}.',
                tol=0.004, eenheid='euro', fouten=[(round(p * g, 2), 'Reken eerst de grammen om naar kilo.')])
          for p, g in [(12.0, 250), (14.4, 500), (9.6, 750)]],
-        [mc('Welke aanbieding is per stuk het goedkoopst?', opts, u, rtti='T2')
-         for opts, u in [(['6 stuks voor € 4,20', '4 stuks voor € 3,00', '1 stuk voor € 0,80', '10 stuks voor € 7,50'], 'Per stuk: € 0,70; € 0,75; € 0,80 en € 0,75.'),
-                         (['3 halen, 2 betalen bij € 1,50', '2 voor € 2,40', '€ 1,30 per stuk', '5 voor € 6,00'], 'Per stuk: € 1,00; € 1,20; € 1,30 en € 1,20.'),
-                         (['500 g voor € 2,00', '250 g voor € 1,20', '1 kg voor € 4,40', '750 g voor € 3,15'], 'Per kilo: € 4,00; € 4,80; € 4,40 en € 4,20.')]],
+        [mc(f'Welke aanbieding is per {eenheid} het goedkoopst?', opts, u, rtti='T2')
+         for eenheid, opts, u in [('stuk', ['6 stuks voor € 4,20', '4 stuks voor € 3,00', '1 stuk voor € 0,80', '10 stuks voor € 7,50'], 'Per stuk: € 0,70; € 0,75; € 0,80 en € 0,75.'),
+                         ('stuk', ['3 halen, 2 betalen bij € 1,50', '2 voor € 2,40', '€ 1,30 per stuk', '5 voor € 6,00'], 'Per stuk: € 1,00; € 1,20; € 1,30 en € 1,20.'),
+                         ('kilo', ['500 g voor € 2,00', '250 g voor € 1,20', '1 kg voor € 4,40', '750 g voor € 3,15'], 'Per kilo: € 4,00; € 4,80; € 4,40 en € 4,20.')]],
         [getal(f'Je fietst met {v} km per uur. Hoeveel km fiets je in {m} minuten?', v * m / 60, f'{m} minuten is {br} uur. {v} × {br} = {nl(v * m // 60)} km.',
                tol=1e-6, eenheid='km', fouten=[(v * m, 'Reken de minuten eerst om naar uren.')], rtti='T1')
          for v, m, br in [(18, 20, '1/3'), (15, 40, '2/3'), (12, 45, '3/4')]],
