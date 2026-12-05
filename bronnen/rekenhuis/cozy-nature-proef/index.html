@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Afgeschermde beeldproef voor Rekenhuis, met drie geïllustreerde meubels in een Cozy &amp; Nature-kamer.">
+<title>Cozy &amp; Nature | Rekenhuis</title>
+<link rel="stylesheet" href="retro.css">
+<script type="module" src="retro.mjs"></script>
+</head>
+<body>
+<main>
+<header class="masthead">
+ <p class="eyebrow"><span aria-hidden="true"></span> REKENHUIS / BEELDPROEF</p>
+ <h1>Cozy &amp; Nature</h1>
+ <p class="lead">Een lichte kamer met eikenhout, saliegroen en zicht op de tuin.</p>
+</header>
+<nav class="switch" aria-label="Kamer vergelijken">
+ <button type="button" class="view-button" data-view="new" aria-pressed="true" aria-controls="new-panel">Nieuwe proef</button>
+ <button type="button" class="view-button" data-view="old" aria-pressed="false" aria-controls="old-panel">Oude proef</button>
+ <button type="button" class="view-button" data-view="ref" aria-pressed="false" aria-controls="ref-panel">Conceptbeeld</button>
+</nav>
+<section id="new-panel" aria-label="Nieuwe speelbare proef">
+ <div class="game">
+  <div class="frame"><div class="frame-top"><span>DE SPEELKAMER</span><span>6 × 6 tegels</span></div>
+  <svg id="room" aria-label="Inrichtbare Cozy &amp; Nature-kamer" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside class="controls" aria-label="Meubels en bediening">
+   <h2>Richt de kamer in</h2>
+   <p class="hint">Kies een meubel en tik op een vrije tegel. Slepen kan ook.</p>
+   <div id="objects-picker"><button class="piece" type="button" data-pick="sofa" aria-pressed="false"><img src="assets/cozy-sofa-0.webp" alt=""><span>Bank</span></button><button class="piece" type="button" data-pick="bed" aria-pressed="false"><img src="assets/cozy-bed-0.webp" alt=""><span>Bed</span></button><button class="piece" type="button" data-pick="chair" aria-pressed="false"><img src="assets/cozy-chair-0.webp" alt=""><span>Stoel</span></button><button class="piece" type="button" data-pick="desk" aria-pressed="false"><img src="assets/cozy-desk-0.webp" alt=""><span>Bureau</span></button><button class="piece" type="button" data-pick="cabinet" aria-pressed="false"><img src="assets/cozy-cabinet-0.webp" alt=""><span>Boekenkast</span></button><button class="piece" type="button" data-pick="side-table" aria-pressed="false"><img src="assets/cozy-side-table-0.webp" alt=""><span>Bijzettafel</span></button><button class="piece" type="button" data-pick="plant" aria-pressed="false"><img src="assets/cozy-plant-0.webp" alt=""><span>Plant</span></button><button class="piece" type="button" data-pick="lamp" aria-pressed="false"><img src="assets/cozy-lamp-0.webp" alt=""><span>Vloerlamp</span></button><button class="piece" type="button" data-pick="rug" aria-pressed="false"><img src="assets/cozy-rug-0.webp" alt=""><span>Vloerkleed</span></button><button class="piece" type="button" data-pick="wall-art" aria-pressed="false"><img src="assets/cozy-wall-art-0.webp" alt=""><span>Wandprenten</span></button></div>
+   <div class="actions">
+    <button id="rotate" class="action primary" type="button" disabled>Draaien</button>
+    <button id="grid" class="action" type="button" aria-pressed="false">Raster</button>
+    <button id="reset" class="action" type="button">Opnieuw</button>
+   </div>
+   <p id="status" role="status" aria-live="polite">Kies een Cozy-meubel.</p>
+   <p class="small">De proef staat los van je bestaande huis en rekensaldo. Aanpassingen worden niet opgeslagen.</p>
+  </aside>
+ </div>
+</section>
+<section id="old-panel" class="comparison old" aria-label="Oude proef" hidden>
+ <img src="assets/oude-proef.png" alt="Bewaarde mobiele schermafbeelding van de oude Retro Arcade-proef met de oudere kamer.">
+ <p>De eerdere speelproef, als bewaarde schermopname. Dit is geen speelbare weergave.</p>
+</section>
+<section id="ref-panel" class="comparison" aria-label="Conceptbeeld" hidden>
+ <img src="assets/concept.jpg" alt="Oorspronkelijk ontwerpkompas met Cozy &amp; Nature en de tuin.">
+ <p>Het oorspronkelijke conceptbeeld. Het dient als maatstaf voor sfeer en materiaal.</p>
+</section>
+<footer>De tuin is zichtbaar achter de deur; dit is alleen een proef van de binnenkamer.</footer>
+</main>
+</body>
+</html>
