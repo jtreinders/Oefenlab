@@ -16,3 +16,5 @@ h2{font:700 1.48rem/1.12 Georgia,serif;margin:0 0 .3em}.hint,.small,.comparison 
 .comparison[hidden],section[hidden]{display:none!important}.comparison img{display:block;max-width:100%;height:auto;border-radius:10px;margin:auto}.comparison.old img{max-height:70vh}.comparison p{margin:11px 0 0;text-align:center}footer{margin-top:16px;font-size:.89rem}
 @media(max-width:700px){.game{grid-template-columns:1fr;gap:10px}.masthead{margin-bottom:14px}.lead{font-size:.95rem}.frame-top{padding:9px 12px 0}.controls{padding:12px}.piece{grid-template-rows:36px auto}.hint{margin-bottom:8px}#status{min-height:0}.actions{margin-top:9px}}
 @media(max-width:350px){.switch{gap:4px}.view-button{padding:7px 8px;font-size:.91rem}}
+
+#desk-set[aria-pressed=true]{border-color:#1d6e65;background:#e0ede2}

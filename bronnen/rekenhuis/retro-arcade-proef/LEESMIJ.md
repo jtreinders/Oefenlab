@@ -1,12 +1,12 @@
-# Rekenhuis — ingerichte Retro Arcade-proef
+# Rekenhuis — uitgebreide Retro Arcade-proef
 
 Start vanuit de repository-root: `python3 -m http.server 8000`. Open `http://localhost:8000/bronnen/rekenhuis/retro-arcade-proef/`. De proef staat buiten de publicatie en slaat niets op.
 
-- Het tafeltje gebruikt de originele aangeleverde Blender-renders, niet een vervangend model. Alleen achtergrond, formaat en projectieregistratie zijn aangepast.
-- De bank, asymmetrische pc, plant, salontafel en het kleed hebben elk vier renderstanden. Het kleed, de plant en de salontafel gebruiken bestaande algemene catalogus-ID’s; de proef maakt geen nieuwe catalogusartikelen.
-- De geïllustreerde kamervloer is op vier gemarkeerde hoekpunten geregistreerd op het 6×6-spelraster. Die controle valideert de hoekpunten, niet elke afgebeelde houtnaad.
-- De gewone renderer, plaatsingsregels, catalogus, prijzen, opslag en rekenroutes zijn niet aangepast. In de proef worden transparante WebP’s geladen; er draait geen 3D-engine in de browser.
-- De Blender-bron voor de drie decorstukken staat onder `productie/decor/`. Bouw daar het patroon met `python maak-kleed.py`, daarna renderen met `blender -b --python render-decor.py`.
+## Bronnen en inrichting
+De oude proef #407 gebruikte drie artikelen. De oorspronkelijke warme kamer en arcade-herziening uit #402 en #529 tonen daarnaast een staande arcadekast met kruk, een open stelling, wandplanken met boeken en kleine apparaten, een schermset en de tulpenvoet links naast de bank. De oorspronkelijke beelden zijn bewaard in het stijlregister; er is geen nieuwe beeldgeneratie als stijlreferentie gebruikt.
+- Vijf nieuwe zelf plaatsbare objecten: arcade, kruk, stelling, dubbele wandplank en tulpenvoet met plant. De plank werkt aan de twee zichtbare wanden.
+- Het scherm, toetsenbord, de muis en messing lamp vormen samen één uitschakelbare set op het bestaande tafeltje. De set draait en verhuist met het tafeltje. De beelden van het oorspronkelijke tafeltje zijn bit voor bit onveranderd.
+- De kamer telt elf plaatsbare proefobjecten in totaal. De vijf nieuwe ID’s bestaan alleen in dit proefdocument. Geen wijzigingen aan de bestaande renderer, plaatsingsregels, winkel, prijzen, opslag of rekenroutes.
 
-## Controle
-Draai vanuit deze map `node controleer-proef.mjs`: 24 rotaties en vier kamervloerpunten. De vier draaistanden per item zijn ook in Chrome nagekeken en het tafeltje is daar verplaatst. De afbeelding voor Jan Tiemen is een PNG uit de daadwerkelijk ingerichte speelkamer, geen los conceptbeeld. Geen publicatie of merge.
+## Controle en productie
+Draai vanuit deze map `node controleer-proef.mjs`: 11 plaatsbare objecten, 42 toegestane standen, vier standen van de tafelset en vier vloerhoeken. De vier vrijstaande nieuwkomers zijn in Chrome gedraaid, de plank is naar de andere muur verplaatst en de tafelset is uitgezet en teruggezet. De Blender-bronnen voor de uitbreiding staan onder `productie/uitbreiding` (start daar `blender -b --python render-uitbreiding.py`). Niets gemergd of gepubliceerd.
