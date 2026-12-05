@@ -3559,5 +3559,25 @@
       "toetslab/banken/politiek-en-democratie.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "maatschappijleer-gemeente",
+    "publicatiedatum": null,
+    "titel": "Jij bent wethouder van Financiën",
+    "omschrijving": "Maak de begroting van een gemeente sluitend: kies wat er met de ozb, het afval en het parkeergeld gebeurt, waar je meer of minder aan uitgeeft, en krijg een meerderheid in de gemeenteraad.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/gemeente/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1082
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/gemeente/index.html",
+      "maatschappijleer/gemeente/gemeente.js"
+    ]
   }
 ]
