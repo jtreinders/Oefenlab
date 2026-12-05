@@ -3242,5 +3242,26 @@
       "rekenen/kommagetallen.html",
       "wiskunde/rekenlab/uitleg/beelden-getallen2.mjs"
     ]
+  },
+  {
+    "id": "rekenen-verhoudingen-labs",
+    "publicatiedatum": null,
+    "titel": "Zeven rekenlabs voor Verhoudingen",
+    "omschrijving": "Bij Rekenen staan zeven nieuwe labs over verhoudingen: Verhoudingen, Breuk van een hoeveelheid, Procenten, Procentuele verandering, Snelheid en prijs per maat, Geld en budget, en Schaal en gelijkvormigheid. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een verhoudingstabel of een procentenstrook. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/procenten.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1048
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/procenten.html",
+      "rekenen/verhoudingen.html",
+      "wiskunde/rekenlab/uitleg/beelden-verhoudingen.mjs"
+    ]
   }
 ]

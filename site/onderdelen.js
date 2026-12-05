@@ -360,6 +360,55 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Verhoudingen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Vergelijk hoeveelheden met verhoudingen en vul verhoudingstabellen in. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-verhoudingen.jpg", bestand: "rekenen/verhoudingen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Breuk van een hoeveelheid", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken een breuk van een hoeveelheid en reken terug naar het geheel. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-breuk-van-hoeveelheid.jpg", bestand: "rekenen/breuk-van-hoeveelheid.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Procenten", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met percentage, deel en geheel. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-procenten.jpg", bestand: "rekenen/procenten.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Procentuele verandering", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met stijgen, dalen, groeifactoren en procentpunten. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-procentuele-verandering.jpg", bestand: "rekenen/procentuele-verandering.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Snelheid en prijs per maat", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met snelheid, prijs per kilo, aanbiedingen en wisselkoersen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-snelheid-prijs.jpg", bestand: "rekenen/snelheid-prijs.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Geld en budget", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken wisselgeld en houd een budget bij. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-geld-budget.jpg", bestand: "rekenen/geld-budget.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "verhoudingen",
+    titel: "Schaal en gelijkvormigheid", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met schaal, gelijkvormige figuren en vergroten. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-schaal.jpg", bestand: "rekenen/schaal.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",

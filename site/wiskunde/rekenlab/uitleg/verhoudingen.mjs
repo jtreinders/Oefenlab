@@ -76,6 +76,21 @@ export default {
   toepassen: 'Een taxi met een vast instaptarief is niet evenredig. Bij een kassa waar je alleen per kilo betaalt, is het verband wel evenredig.',
   herhalen: 'Bedenk morgen zelf één evenredige en één niet-evenredige prijs. Maak bij beide een tabel met drie paren.'
  },
+ 'b.quantity': {
+  titel: 'Breuk van een hoeveelheid',
+  voorkennis: 'Bij 1/4 verdeel je het geheel in 4 gelijke delen.',
+  uitleg: 'Deel de hoeveelheid door de noemer. Dan weet je hoe groot één deel is. Bij een teller groter dan 1 vermenigvuldig je daarna met de teller.',
+  voorbeeld: 'Bereken 1/4 van 12 gram.',
+  stappen: [
+   'Verdeel 12 gram in 4 gelijke delen.',
+   'Eén deel is 12 : 4 = 3 gram.',
+   'De teller is 1, dus 1/4 van 12 gram is 3 gram.'
+  ],
+  valkuil: 'Reken niet 12 − 4 of 12 × 4. Een breuk van een hoeveelheid is altijd delen door de noemer.',
+  oefenen: 'Je rekent een breuk van een hoeveelheid uit, kaal of in een verhaal.',
+  toepassen: 'Van 24 leerlingen komt 1/3 lopend. 24 : 3 = 8 leerlingen.',
+  herhalen: 'Reken morgen 1/2, 1/3 en 1/4 van 36 uit.'
+ },
  'rk.v.006': {
   titel: 'Een breuk van een hoeveelheid bepalen',
   voorkennis: 'In 3/8 is 8 de noemer: het geheel is in 8 gelijke delen verdeeld. De teller 3 zegt hoeveel van die delen je neemt.',
