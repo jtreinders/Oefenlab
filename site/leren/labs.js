@@ -212,6 +212,124 @@ window.LEREN_LABS = [
   { id: 'additie', titel: 'Additie aan alkenen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/additie/', oefen: 'hash',
     banken: [{ bank: 'additie', ld: ['kation', 'product', 'regel', 'stereo', 'reagens'] }] },
 
+  /* ---------- rekenen (de labs "Rekenen, …"; data-vak wiskunde) ---------- */
+  { id: 'rekenen-hele-getallen', titel: 'Rekenen, Hele getallen', vak: 'wiskunde', bestand: '../rekenen/hele-getallen.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['hele'] }, { bank: 'eenheden', ld: ['groot'] }] },
+
+  { id: 'rekenen-optellen-aftrekken', titel: 'Rekenen, Optellen en aftrekken', vak: 'wiskunde', bestand: '../rekenen/optellen-aftrekken.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['optaf'] }] },
+
+  { id: 'rekenen-tafels', titel: 'Rekenen, Tafels en vermenigvuldigen', vak: 'wiskunde', bestand: '../rekenen/tafels.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['tafels'] }] },
+
+  { id: 'rekenen-delen', titel: 'Rekenen, Delen en rest', vak: 'wiskunde', bestand: '../rekenen/delen.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['delen'] }] },
+
+  { id: 'rekenen-rekenregels', titel: 'Rekenen, Rekenregels en volgorde', vak: 'wiskunde', bestand: '../rekenen/rekenregels.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['volgorde'] }] },
+
+  { id: 'rekenen-delers-veelvouden', titel: 'Rekenen, Delers en veelvouden', vak: 'wiskunde', bestand: '../rekenen/delers-veelvouden.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['delers'] }] },
+
+  { id: 'rekenen-breuken', titel: 'Rekenen, Breuken', vak: 'wiskunde', bestand: '../rekenen/breuken.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['breuk'] }] },
+
+  { id: 'rekenen-rekenen-met-breuken', titel: 'Rekenen, Rekenen met breuken', vak: 'wiskunde', bestand: '../rekenen/rekenen-met-breuken.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['breukreken'] }] },
+
+  { id: 'rekenen-kommagetallen', titel: 'Rekenen, Kommagetallen', vak: 'wiskunde', bestand: '../rekenen/kommagetallen.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['komma'] }, { bank: 'eenheden', ld: ['afronden'] }] },
+
+  { id: 'rekenen-rekenen-met-kommagetallen', titel: 'Rekenen, Rekenen met kommagetallen', vak: 'wiskunde', bestand: '../rekenen/rekenen-met-kommagetallen.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['kommareken'] }] },
+
+  { id: 'rekenen-negatieve-getallen', titel: 'Rekenen, Negatieve getallen', vak: 'wiskunde', bestand: '../rekenen/negatieve-getallen.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['negatief'] }] },
+
+  { id: 'rekenen-machten-wortels', titel: 'Rekenen, Machten, wortels en grote getallen', vak: 'wiskunde', bestand: '../rekenen/machten-wortels.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['machten'] }, { bank: 'eenheden', ld: ['notatie'] }] },
+
+  { id: 'rekenen-schatten-rekenmachine', titel: 'Rekenen, Schatten en rekenmachine', vak: 'wiskunde', bestand: '../rekenen/schatten-rekenmachine.html',
+    banken: [{ bank: 'rekenen-getallen', ld: ['schatten'] }, { bank: 'eenheden', ld: ['vuistregel'] }] },
+
+  { id: 'rekenen-verhoudingen', titel: 'Rekenen, Verhoudingen', vak: 'wiskunde', bestand: '../rekenen/verhoudingen.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['verhouding'] }] },
+
+  { id: 'rekenen-breuk-van-hoeveelheid', titel: 'Rekenen, Breuk van een hoeveelheid', vak: 'wiskunde', bestand: '../rekenen/breuk-van-hoeveelheid.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['breukvan'] }] },
+
+  { id: 'rekenen-procenten', titel: 'Rekenen, Procenten', vak: 'wiskunde', bestand: '../rekenen/procenten.html',
+    banken: [{ bank: 'procenten', ld: ['deel', 'totaal'] }] },
+
+  { id: 'rekenen-procentuele-verandering', titel: 'Rekenen, Procentuele verandering', vak: 'wiskunde', bestand: '../rekenen/procentuele-verandering.html',
+    banken: [{ bank: 'procenten', ld: ['verandering', 'factor', 'oud', 'punt'] }] },
+
+  { id: 'rekenen-snelheid-prijs', titel: 'Rekenen, Snelheid en prijs per maat', vak: 'wiskunde', bestand: '../rekenen/snelheid-prijs.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['prijs'] }, { bank: 'eenheden', ld: ['snelheid'] }] },
+
+  { id: 'rekenen-geld-budget', titel: 'Rekenen, Geld en budget', vak: 'wiskunde', bestand: '../rekenen/geld-budget.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['geld'] }] },
+
+  { id: 'rekenen-schaal', titel: 'Rekenen, Schaal en gelijkvormigheid', vak: 'wiskunde', bestand: '../rekenen/schaal.html',
+    banken: [{ bank: 'vlakke-figuren', ld: ['schaal'] }, { bank: 'gelijkvormigheid', ld: ['factor'] }] },
+
+  { id: 'rekenen-meten', titel: 'Rekenen, Meten en eenheden', vak: 'wiskunde', bestand: '../rekenen/meten.html',
+    banken: [{ bank: 'eenheden', ld: ['lengte', 'vuistregel'] }] },
+
+  { id: 'rekenen-maten-omrekenen', titel: 'Rekenen, Maten omrekenen', vak: 'wiskunde', bestand: '../rekenen/maten-omrekenen.html',
+    banken: [{ bank: 'eenheden', ld: ['lengte', 'oppinh'] }] },
+
+  { id: 'rekenen-tijd', titel: 'Rekenen, Tijd en kalender', vak: 'wiskunde', bestand: '../rekenen/tijd.html',
+    banken: [{ bank: 'eenheden', ld: ['tijd'] }] },
+
+  { id: 'rekenen-omtrek-oppervlakte', titel: 'Rekenen, Omtrek en oppervlakte', vak: 'wiskunde', bestand: '../rekenen/omtrek-oppervlakte.html',
+    banken: [{ bank: 'oppervlakte', ld: ['rechthoek', 'driehoek', 'parallel', 'vierhoek'] }] },
+
+  { id: 'rekenen-cirkel', titel: 'Rekenen, Cirkel', vak: 'wiskunde', bestand: '../rekenen/cirkel.html',
+    banken: [{ bank: 'oppervlakte', ld: ['cirkel'] }] },
+
+  { id: 'rekenen-inhoud', titel: 'Rekenen, Inhoud en oppervlak van lichamen', vak: 'wiskunde', bestand: '../rekenen/inhoud.html',
+    banken: [{ bank: 'oppervlakte', ld: ['hoekig', 'rond'] }] },
+
+  { id: 'rekenen-ruimtefiguren', titel: 'Rekenen, Ruimtefiguren en aanzichten', vak: 'wiskunde', bestand: '../rekenen/ruimtefiguren.html',
+    banken: [{ bank: 'ruimtemeetkunde', ld: ['figuren', 'uitslag', 'aanzicht'] }] },
+
+  { id: 'rekenen-hoeken-figuren', titel: 'Rekenen, Lijnen, hoeken en figuren', vak: 'wiskunde', bestand: '../rekenen/hoeken-figuren.html',
+    banken: [{ bank: 'hoeken-meten', ld: ['hoeksoort', 'neerleggen'] }, { bank: 'vlakke-figuren', ld: ['namen', 'hoeken'] }] },
+
+  { id: 'rekenen-plaats-symmetrie', titel: 'Rekenen, Plaats, routes en symmetrie', vak: 'wiskunde', bestand: '../rekenen/plaats-symmetrie.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['plaats'] }] },
+
+  { id: 'rekenen-pythagoras', titel: 'Rekenen, Pythagoras en goniometrie', vak: 'wiskunde', bestand: '../rekenen/pythagoras.html',
+    banken: [{ bank: 'pythagoras', ld: ['c', 'a'] }, { bank: 'goniometrie', ld: ['zijden', 'tan'] }] },
+
+  { id: 'rekenen-tabellen', titel: 'Rekenen, Tabellen', vak: 'wiskunde', bestand: '../rekenen/tabellen.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['tabel'] }] },
+
+  { id: 'rekenen-grafieken', titel: 'Rekenen, Assenstelsel en grafieken', vak: 'wiskunde', bestand: '../rekenen/grafieken.html',
+    banken: [{ bank: 'vergelijkingen', ld: ['grafieken'] }, { bank: 'verbanden', ld: ['per'] }] },
+
+  { id: 'rekenen-formules', titel: 'Rekenen, Formules en lineaire verbanden', vak: 'wiskunde', bestand: '../rekenen/formules.html',
+    banken: [{ bank: 'vergelijkingen', ld: ['tabellen', 'snijpunt'] }, { bank: 'lijnen', ld: ['fw', 'form'] }] },
+
+  { id: 'rekenen-groei', titel: 'Rekenen, Groei, machten en omgekeerd evenredig', vak: 'wiskunde', bestand: '../rekenen/groei.html',
+    banken: [{ bank: 'groei', ld: ['factor', 'tabel'] }] },
+
+  { id: 'rekenen-vergelijkingen', titel: 'Rekenen, Vergelijkingen en modellen', vak: 'wiskunde', bestand: '../rekenen/vergelijkingen.html',
+    banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'balans', 'context'] }] },
+
+  { id: 'rekenen-patronen', titel: 'Rekenen, Patronen, algoritmen en netwerken', vak: 'wiskunde', bestand: '../rekenen/patronen.html',
+    banken: [{ bank: 'rekenen-toepassen', ld: ['patroon'] }] },
+
+  { id: 'rekenen-diagrammen', titel: 'Rekenen, Diagrammen', vak: 'wiskunde', bestand: '../rekenen/diagrammen.html',
+    banken: [{ bank: 'statistiek', ld: ['aflezen'] }, { bank: 'procenten', ld: ['misleid'] }] },
+
+  { id: 'rekenen-gemiddelde', titel: 'Rekenen, Gemiddelde, mediaan en spreiding', vak: 'wiskunde', bestand: '../rekenen/gemiddelde.html',
+    banken: [{ bank: 'statistiek', ld: ['gemiddelde', 'gewogen', 'medmod', 'kwartiel'] }] },
+
+  { id: 'rekenen-kans', titel: 'Rekenen, Kans', vak: 'wiskunde', bestand: '../rekenen/kans.html',
+    banken: [{ bank: 'kans', ld: ['kans', 'twee'] }] },
+
   /* ---------- wiskunde ---------- */
   { id: 'vergelijkingen', titel: 'Vergelijkingen oplossen', vak: 'wiskunde', bestand: '../wiskunde/vergelijkingen/index.html',
     banken: [{ bank: 'vergelijkingen', ld: ['eenvoudig', 'beide', 'haakjes', 'balans', 'tabellen', 'grafieken', 'snijpunt', 'inklemmen', 'context'] }],
