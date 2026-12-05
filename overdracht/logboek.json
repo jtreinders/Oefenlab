@@ -3622,5 +3622,26 @@
       "homepage.css",
       "img/homepage/alle-vakken.svg"
     ]
+  },
+  {
+    "id": "voortplanting-presentatie-oefentoets",
+    "publicatiedatum": null,
+    "titel": "Voortplanting: presentatie en oefentoets met tekeningen",
+    "omschrijving": "Er is nu een presentatie over voortplanting, met alle leerdoelen dia voor dia. In de oefentoets staan tekeningen. Je benoemt de geslachtsorganen van opzij aan de hand van nummers.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1086
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/voortplanting.dias.js",
+      "presentatielab/index.html",
+      "toetslab/banken/voortplanting.vragen.js"
+    ]
   }
 ]
