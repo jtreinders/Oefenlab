@@ -76,36 +76,76 @@ export const THEMAS = [
                  'Voorstanders van meer zeggenschap: politici luisteren te weinig; met referenda beslissen burgers zelf over grote vragen.'] },
 ];
 
+/* ---------- havo/vwo: twee extra dimensies en drie extra thema's ---------- */
+export const DIMENSIES_HAVO = [...DIMENSIES,
+  { id: 'klimaat', naam: 'Klimaat en natuur', links: 'snel en streng ingrijpen', rechts: 'rustig aan, economie eerst' },
+  { id: 'europa', naam: 'Europa', links: 'meer samenwerken in Europa', rechts: 'meer zelf beslissen als land' },
+];
+export const THEMAS_HAVO = [...THEMAS,
+  { id: 'klimaat', naam: 'Klimaat', dim: 3, standpunten: [
+    'Zo snel mogelijk klimaatneutraal, ook als het veel kost',
+    'Meer doen tegen klimaatverandering, met hulp voor mensen met weinig geld',
+    'Doorgaan met de afspraken die er al zijn',
+    'Rustiger aan: klimaatregels mogen niet te veel kosten',
+    'Geen extra klimaatregels; eerst de economie'],
+    argumenten: ['Voorstanders van snel ingrijpen: hoe langer we wachten, hoe groter en duurder de schade voor volgende generaties.',
+                 'Voorstanders van rustiger aan: klimaatregels maken energie en producten duur; Nederland alleen lost het probleem niet op.'] },
+  { id: 'natuur', naam: 'Landbouw en natuur', dim: 3, standpunten: [
+    'Veel minder vee, zodat de natuur kan herstellen',
+    'Boeren helpen natuurvriendelijk te werken, met strengere regels',
+    'Zoals nu: regels én steun voor boeren',
+    'Minder regels voor boeren',
+    'Boeren beslissen zelf; natuurregels terugdraaien'],
+    argumenten: ['Voorstanders van natuurherstel: stikstof en mest schaden planten, dieren en water; zonder gezonde natuur is er ook geen landbouw.',
+                 'Voorstanders van ruimte voor boeren: boeren zorgen voor ons voedsel en hun bedrijven gaan generaties terug; strenge regels maken dat kapot.'] },
+  { id: 'europa', naam: 'Europa', dim: 4, standpunten: [
+    'Meer macht naar Europa: samen staan we sterker',
+    'Meer samenwerken in Europa waar dat helpt',
+    'Zoals nu',
+    'Minder bemoeienis van Europa',
+    'Nederland beslist zoveel mogelijk zelf, desnoods buiten de EU'],
+    argumenten: ['Voorstanders van meer Europa: grote problemen zoals klimaat, migratie en veiligheid los je samen op; de EU is goed voor handel en banen.',
+                 'Voorstanders van minder Europa: Nederlanders moeten zelf over hun land beslissen; Brussel staat ver van de burger af.'] },
+];
+/** Thema's en dimensies van een spel (vmbo: 6 en 3, havo/vwo: 9 en 5). */
+export const themas = s => (s && s.niv === 'havo' ? THEMAS_HAVO : THEMAS);
+export const dimensies = s => (s && s.niv === 'havo' ? DIMENSIES_HAVO : DIMENSIES);
+const themasVan = p => (p.prog.length > THEMAS.length ? THEMAS_HAVO : THEMAS);
+
 /* ---------- partijen (fictief) ---------- */
 export const PARTIJEN = [
-  { id: 'SF', naam: 'Sociaal Front',      lijsttrekker: 'Wilma Doornbos', slogan: 'Eerlijk delen, samen sterk', stroming: 'socialistisch',                   kleur: '#b91c1c', prog: [-2, -2, -2,  0,  0,  1] },
-  { id: 'OL', naam: 'Open Land',          lijsttrekker: 'Glenn Wijngaarde', slogan: 'Een open land voor iedereen', stroming: 'progressief (sociaal-liberaal)',  kleur: '#0e7490', prog: [ 0, -1,  0, -2, -2, -1] },
-  { id: 'GT', naam: 'Groene Toekomst',    lijsttrekker: 'Bram Veenstra', slogan: 'Kies voor morgen', stroming: 'groen',                           kleur: '#4d7c0f', prog: [-1, -2, -1, -2, -1, -1] },
-  { id: 'VK', naam: 'Vrije Keuze',        lijsttrekker: 'Anjali Ramdat', slogan: 'Jij bepaalt', stroming: 'liberaal (rechts-liberaal)',      kleur: '#1d4ed8', prog: [ 2,  1,  2, -1,  0, -1] },
-  { id: 'TO', naam: 'Traditie en Orde',   lijsttrekker: 'Monique Brugman', slogan: 'Veilig en vertrouwd', stroming: 'conservatief',                    kleur: '#334155', prog: [ 1,  1,  1,  2,  1,  0] },
-  { id: 'GP', naam: 'Gemeenschapspartij', lijsttrekker: 'Emmanuel Owusu', slogan: 'Samen zorgen voor elkaar', stroming: 'confessioneel',                   kleur: '#7c3aed', prog: [ 0,  0, -1,  1,  2, -1] },
-  { id: 'SV', naam: 'Stem van het Volk',  lijsttrekker: 'Erwin Hulshof', slogan: 'Eindelijk weer luisteren', stroming: 'populistisch (links-conservatief)', kleur: '#b45309', prog: [-1, -1, -1,  2,  1,  2] },
-  { id: 'ZP', naam: 'Zilveren Partij',    lijsttrekker: 'Gülay Arslan', slogan: 'Zekerheid voor later', stroming: 'doelgroep: ouderen',              kleur: '#64748b', prog: [-1, -2,  0,  1,  0,  1], doelgroep: true },
-  { id: 'LD', naam: 'Land en Dorp',       lijsttrekker: 'Sjoerd Kingma', slogan: 'Een sterk platteland', stroming: 'doelgroep: platteland en boeren', kleur: '#65a30d', prog: [ 1,  0,  1,  1,  1,  1], doelgroep: true },
+  { id: 'SF', naam: 'Sociaal Front',      lijsttrekker: 'Wilma Doornbos', slogan: 'Eerlijk delen, samen sterk', stroming: 'socialistisch',                   kleur: '#b91c1c', prog: [-2, -2, -2,  0,  0,  1], progH: [-1, -1,  1] },
+  { id: 'OL', naam: 'Open Land',          lijsttrekker: 'Glenn Wijngaarde', slogan: 'Een open land voor iedereen', stroming: 'progressief (sociaal-liberaal)',  kleur: '#0e7490', prog: [ 0, -1,  0, -2, -2, -1], progH: [-2, -1, -2] },
+  { id: 'GT', naam: 'Groene Toekomst',    lijsttrekker: 'Bram Veenstra', slogan: 'Kies voor morgen', stroming: 'groen',                           kleur: '#4d7c0f', prog: [-1, -2, -1, -2, -1, -1], progH: [-2, -2, -1] },
+  { id: 'VK', naam: 'Vrije Keuze',        lijsttrekker: 'Anjali Ramdat', slogan: 'Jij bepaalt', stroming: 'liberaal (rechts-liberaal)',      kleur: '#1d4ed8', prog: [ 2,  1,  2, -1,  0, -1], progH: [ 0,  1,  0] },
+  { id: 'TO', naam: 'Traditie en Orde',   lijsttrekker: 'Monique Brugman', slogan: 'Veilig en vertrouwd', stroming: 'conservatief',                    kleur: '#334155', prog: [ 1,  1,  1,  2,  1,  0], progH: [ 1,  1,  1] },
+  { id: 'GP', naam: 'Gemeenschapspartij', lijsttrekker: 'Emmanuel Owusu', slogan: 'Samen zorgen voor elkaar', stroming: 'confessioneel',                   kleur: '#7c3aed', prog: [ 0,  0, -1,  1,  2, -1], progH: [-1,  0,  0] },
+  { id: 'SV', naam: 'Stem van het Volk',  lijsttrekker: 'Erwin Hulshof', slogan: 'Eindelijk weer luisteren', stroming: 'populistisch (links-conservatief)', kleur: '#b45309', prog: [-1, -1, -1,  2,  1,  2], progH: [ 1,  2,  2] },
+  { id: 'ZP', naam: 'Zilveren Partij',    lijsttrekker: 'Gülay Arslan', slogan: 'Zekerheid voor later', stroming: 'doelgroep: ouderen',              kleur: '#64748b', prog: [-1, -2,  0,  1,  0,  1], progH: [ 0,  0,  1], doelgroep: true },
+  { id: 'LD', naam: 'Land en Dorp',       lijsttrekker: 'Sjoerd Kingma', slogan: 'Een sterk platteland', stroming: 'doelgroep: platteland en boeren', kleur: '#65a30d', prog: [ 1,  0,  1,  1,  1,  1], progH: [ 1,  2,  1], doelgroep: true },
 ];
 
 /* ---------- kiezersgroepen (aandeel in %, plek op econ/cult/vertr, belang per thema) ---------- */
 export const GROEPEN = [
-  { id: 'stud',  naam: 'Studenten',                        aandeel: 6,  pos: [-0.95, -1.75, -0.2], belang: [0.8, 0.6, 2.0, 0.8, 0.5, 0.8], media: 'online' },
-  { id: 'jong',  naam: 'Jonge werkenden in de stad',       aandeel: 8,  pos: [ 0.55, -1.25, -0.2], belang: [1.4, 0.6, 1.8, 0.8, 0.7, 0.6], media: 'online' },
-  { id: 'zzp',   naam: "Zzp'ers en ondernemers",           aandeel: 8,  pos: [ 1.35, -0.05, -0.1], belang: [1.8, 0.7, 0.9, 0.9, 0.9, 0.7], media: 'krant' },
-  { id: 'hoog',  naam: 'Hogere inkomens',                  aandeel: 6,  pos: [ 1.25, -0.55, -0.8], belang: [1.7, 0.8, 0.7, 0.8, 0.8, 0.6], media: 'krant' },
-  { id: 'zorgw', naam: 'Werkenden in zorg en onderwijs',   aandeel: 9,  pos: [-1.05, -0.75, -0.4], belang: [1.0, 1.9, 1.1, 0.8, 0.7, 0.6], media: 'tv' },
-  { id: 'logi',  naam: 'Werkenden in logistiek en bouw',   aandeel: 9,  pos: [-0.55,  0.75,  1], belang: [1.4, 0.9, 1.1, 1.5, 1.2, 1.0], media: 'online' },
-  { id: 'krimp', naam: "Huurders in krimpregio's",         aandeel: 5,  pos: [-1.15,  0.65,  1.4], belang: [1.3, 1.3, 1.3, 1.3, 1.0, 1.3], media: 'tv' },
-  { id: 'gezin', naam: 'Gezinnen in nieuwbouwwijken',      aandeel: 10, pos: [ 0.25,  0.05,  0.1], belang: [1.4, 1.0, 1.2, 1.0, 1.0, 0.6], media: 'tv' },
-  { id: 'pens',  naam: 'Gepensioneerden',                  aandeel: 12, pos: [-0.35,  0.55,  0.2], belang: [1.2, 1.8, 0.6, 1.1, 1.2, 0.7], media: 'tv', binding: { ZP: 1.2 } },
-  { id: 'kerk',  naam: 'Kerkelijke kiezers',               aandeel: 6,  pos: [-0.05,  0.95, -0.6], belang: [0.9, 1.0, 0.9, 1.0, 1.3, 0.8], media: 'krant', binding: { GP: 1.0 } },
-  { id: 'boer',  naam: 'Boeren en platteland',             aandeel: 5,  pos: [ 0.45,  0.65,  0.9], belang: [1.2, 0.9, 0.7, 1.0, 1.0, 1.2], media: 'krant', binding: { LD: 1.6 } },
-  { id: 'milieu',naam: 'Milieubewuste stedelingen',        aandeel: 5,  pos: [-1.15, -1.65, -0.6], belang: [0.9, 0.8, 1.0, 1.0, 0.6, 0.8], media: 'online', binding: { GT: 1.6 } },
-  { id: 'uitk',  naam: 'Mensen met een uitkering',         aandeel: 5,  pos: [-1.75, -0.05,  1.2], belang: [2.0, 1.4, 1.3, 0.8, 0.8, 1.1], media: 'tv' },
-  { id: 'kennis',naam: 'Ambtenaren en kenniswerkers',      aandeel: 6,  pos: [-0.35, -1.15, -1], belang: [1.0, 0.9, 1.0, 0.9, 0.8, 1.2], media: 'krant' },
+  { id: 'stud',  naam: 'Studenten',                        aandeel: 6,  pos: [-0.95, -1.75, -0.2], belang: [0.8, 0.6, 2.0, 0.8, 0.5, 0.8], posH: [-1.2, -0.8], belangH: [1.6, 0.8, 0.8], media: 'online' },
+  { id: 'jong',  naam: 'Jonge werkenden in de stad',       aandeel: 8,  pos: [ 0.55, -1.25, -0.2], belang: [1.4, 0.6, 1.8, 0.8, 0.7, 0.6], posH: [-0.6, -0.6], belangH: [1.0, 0.6, 0.7], media: 'online' },
+  { id: 'zzp',   naam: "Zzp'ers en ondernemers",           aandeel: 8,  pos: [ 1.35, -0.05, -0.1], belang: [1.8, 0.7, 0.9, 0.9, 0.9, 0.7], posH: [0.4, -0.1], belangH: [0.7, 0.7, 0.8], media: 'krant' },
+  { id: 'hoog',  naam: 'Hogere inkomens',                  aandeel: 6,  pos: [ 1.25, -0.55, -0.8], belang: [1.7, 0.8, 0.7, 0.8, 0.8, 0.6], posH: [0.2, -0.6], belangH: [0.8, 0.6, 1.0], media: 'krant' },
+  { id: 'zorgw', naam: 'Werkenden in zorg en onderwijs',   aandeel: 9,  pos: [-1.05, -0.75, -0.4], belang: [1.0, 1.9, 1.1, 0.8, 0.7, 0.6], posH: [-0.6, -0.4], belangH: [0.9, 0.7, 0.6], media: 'tv' },
+  { id: 'logi',  naam: 'Werkenden in logistiek en bouw',   aandeel: 9,  pos: [-0.55,  0.75,  1], belang: [1.4, 0.9, 1.1, 1.5, 1.2, 1.0], posH: [0.6, 0.7], belangH: [0.7, 0.8, 1.0], media: 'online' },
+  { id: 'krimp', naam: "Huurders in krimpregio's",         aandeel: 5,  pos: [-1.15,  0.65,  1.4], belang: [1.3, 1.3, 1.3, 1.3, 1.0, 1.3], posH: [0.7, 0.9], belangH: [0.6, 0.8, 1.1], media: 'tv' },
+  { id: 'gezin', naam: 'Gezinnen in nieuwbouwwijken',      aandeel: 10, pos: [ 0.25,  0.05,  0.1], belang: [1.4, 1.0, 1.2, 1.0, 1.0, 0.6], posH: [0.2, 0.1], belangH: [0.8, 0.7, 0.7], media: 'tv' },
+  { id: 'pens',  naam: 'Gepensioneerden',                  aandeel: 12, pos: [-0.35,  0.55,  0.2], belang: [1.2, 1.8, 0.6, 1.1, 1.2, 0.7], posH: [0.4, 0.5], belangH: [0.6, 0.7, 0.9], media: 'tv', binding: { ZP: 1.2 } },
+  { id: 'kerk',  naam: 'Kerkelijke kiezers',               aandeel: 6,  pos: [-0.05,  0.95, -0.6], belang: [0.9, 1.0, 0.9, 1.0, 1.3, 0.8], posH: [0.0, 0.3], belangH: [0.9, 0.9, 0.7], media: 'krant', binding: { GP: 1.0 } },
+  { id: 'boer',  naam: 'Boeren en platteland',             aandeel: 5,  pos: [ 0.45,  0.65,  0.9], belang: [1.2, 0.9, 0.7, 1.0, 1.0, 1.2], posH: [1.0, 0.7], belangH: [0.9, 2.0, 0.9], media: 'krant', binding: { LD: 1.6 } },
+  { id: 'milieu',naam: 'Milieubewuste stedelingen',        aandeel: 5,  pos: [-1.15, -1.65, -0.6], belang: [0.9, 0.8, 1.0, 1.0, 0.6, 0.8], posH: [-1.7, -1.0], belangH: [2.0, 1.4, 0.8], media: 'online', binding: { GT: 1.6 } },
+  { id: 'uitk',  naam: 'Mensen met een uitkering',         aandeel: 5,  pos: [-1.75, -0.05,  1.2], belang: [2.0, 1.4, 1.3, 0.8, 0.8, 1.1], posH: [0.4, 0.6], belangH: [0.5, 0.5, 0.8], media: 'tv' },
+  { id: 'kennis',naam: 'Ambtenaren en kenniswerkers',      aandeel: 6,  pos: [-0.35, -1.15, -1], belang: [1.0, 0.9, 1.0, 0.9, 0.8, 1.2], posH: [-0.7, -1.0], belangH: [1.0, 0.8, 1.1], media: 'krant' },
 ];
+
+/** Plek en belang van een groep, ook voor de extra havo/vwo-dimensies en -thema's. */
+export const gPos = (g, d) => (d < 3 ? g.pos[d] : g.posH[d - 3]);
+export const gBelang = (g, i) => (i < 6 ? g.belang[i] : g.belangH[i - 6]);
 
 export const MEDIA = { online: 'social media', tv: 'tv', krant: 'krant en radio' };
 export const KIEZERS = 10_400_000;   // geldige stemmen (orde van grootte van een Tweede Kamerverkiezing)
@@ -133,37 +173,45 @@ export const GEBEURTENISSEN = [
   { id: 'debatwinst', titel: 'Sterk optreden', tekst: 'De lijsttrekker van {partij} krijgt veel lof na een interview.', winst: true },
   { id: 'rustig', titel: 'Een rustige week', tekst: 'Er gebeurt weinig. Iedereen voert gewoon campagne.' },
 ];
+/* Extra nieuws in havo/vwo (de beelden zijn hergebruikt). */
+export const GEBEURTENISSEN_HAVO = [...GEBEURTENISSEN,
+  { id: 'hitte', beeld: 'energie', titel: 'Hittegolf en droogte', tekst: 'Rivieren staan laag, boeren mogen niet sproeien. Het klimaat is weer volop in het nieuws.', belang: { klimaat: 0.6, natuur: 0.3 }, schuif: [0, 0, 0, -0.15, 0] },
+  { id: 'boerenprotest', beeld: 'krimp', titel: 'Boerenprotest', tekst: 'Boeren rijden met trekkers naar Den Haag. Ze zijn boos over nieuwe natuurregels.', belang: { natuur: 0.7 }, schuif: [0, 0.05, 0.1, 0.1, 0] },
+  { id: 'eutop', beeld: 'meevaller', titel: 'Europese top', tekst: 'Regeringsleiders van de EU maken afspraken over geld, grenzen en defensie.', belang: { europa: 0.6, migratie: 0.2 } },
+];
 
 /* ---------- een nieuw spel ---------- */
-export function nieuwSpel({ seed = String(Date.now() % 1e9), partijSpeler = null, eigenProgramma = null, doelgroep = null, rondes = 4 } = {}) {
+export function nieuwSpel({ seed = String(Date.now() % 1e9), partijSpeler = null, eigenProgramma = null, doelgroep = null, rondes = 4, niv = 'vmbo' } = {}) {
+  const havo = niv === 'havo';
   const r = rng(seed);
   const dg = doelgroep || (r() < 0.5 ? 'ZP' : 'LD');
   const partijen = PARTIJEN.filter(p => !p.doelgroep || p.id === dg).map(p => ({
-    id: p.id, naam: p.naam, stroming: p.stroming, kleur: p.kleur, prog: p.prog.slice(), lijsttrekker: p.lijsttrekker, slogan: p.slogan, bekend: p.doelgroep ? 0.55 : 0.8, vertrouwen: 0, bonus: {},
+    id: p.id, naam: p.naam, stroming: p.stroming, kleur: p.kleur, prog: havo ? [...p.prog, ...p.progH] : p.prog.slice(), lijsttrekker: p.lijsttrekker, slogan: p.slogan, bekend: p.doelgroep ? 0.55 : 0.8, vertrouwen: 0, bonus: {},
   }));
   if (partijSpeler === 'EIGEN') {
-    partijen.push({ id: 'JIJ', naam: 'Jouw partij', stroming: 'eigen partij', kleur: '#86198f', lijsttrekker: 'Jij', slogan: '', prog: (eigenProgramma || [0, 0, 0, 0, 0, 0]).slice(), bekend: 0.45, vertrouwen: 0.1, bonus: {} });
+    partijen.push({ id: 'JIJ', naam: 'Jouw partij', stroming: 'eigen partij', kleur: '#86198f', lijsttrekker: 'Jij', slogan: '', prog: (eigenProgramma || new Array(havo ? 9 : 6).fill(0)).slice(0, havo ? 9 : 6), bekend: 0.45, vertrouwen: 0.1, bonus: {} });
   }
   // kiezers: per groep een wolk van PER_GROEP kiezers (vaste trekking uit de seed)
   const kiezers = [];
-  GROEPEN.forEach((g, gi) => { for (let i = 0; i < PER_GROEP; i++) kiezers.push({ g: gi, x: g.pos.map(v => v + SPREIDING * normaal(r)) }); });
+  GROEPEN.forEach((g, gi) => { for (let i = 0; i < PER_GROEP; i++) kiezers.push({ g: gi, x: (havo ? [...g.pos, ...g.posH] : g.pos).map(v => v + SPREIDING * normaal(r)) }); });
   return {
-    seed, ronde: 0, rondes, speler: partijSpeler === 'EIGEN' ? 'JIJ' : partijSpeler, partijen, kiezers,
-    belang: THEMAS.map(() => 1), schuif: [0, 0, 0], log: [], peilingen: [], fase: 'campagne', rTeller: 0,
+    seed, niv: havo ? 'havo' : 'vmbo', ronde: 0, rondes, speler: partijSpeler === 'EIGEN' ? 'JIJ' : partijSpeler, partijen, kiezers,
+    belang: (havo ? THEMAS_HAVO : THEMAS).map(() => 1), schuif: new Array(havo ? 5 : 3).fill(0), log: [], peilingen: [], fase: 'campagne', rTeller: 0,
   };
 }
 const rand = s => { const r = rng(s.seed + ':' + (s.rTeller++)); return r(); };
 
 /** Positie van een partij op de dimensies: gemiddelde van haar standpunten per dimensie. */
 export function positie(p) {
-  return DIMENSIES.map((_, d) => { const t = THEMAS.map((th, i) => th.dim === d ? p.prog[i] : null).filter(v => v !== null); return t.reduce((a, b) => a + b, 0) / t.length; });
+  const T = themasVan(p), Dm = T === THEMAS ? DIMENSIES : DIMENSIES_HAVO;
+  return Dm.map((_, d) => { const t = T.map((th, i) => th.dim === d ? p.prog[i] : null).filter(v => v !== null); return t.reduce((a, b) => a + b, 0) / t.length; });
 }
 
 /* ---------- stemmen ---------- */
 function nut(s, k, p, gi) {
   const g = GROEPEN[gi];
   let u = 0;
-  THEMAS.forEach((t, i) => { const x = k.x[t.dim] + s.schuif[t.dim]; const d = x - p.prog[i]; u -= K * g.belang[i] * s.belang[i] * d * d; });
+  themas(s).forEach((t, i) => { const x = k.x[t.dim] + s.schuif[t.dim]; const d = x - p.prog[i]; u -= K * gBelang(g, i) * s.belang[i] * d * d; });
   u += (g.binding?.[p.id] || 0);
   u += 1.1 * p.vertrouwen + 0.9 * Math.log(Math.max(0.05, p.bekend));
   u += (p.bonus[g.id] || 0);
@@ -224,18 +272,21 @@ export const DEBATVRAGEN = [
   'Moet Nederland meer of minder mensen toelaten die hier willen wonen?',
   'Wat werkt beter tegen criminaliteit: zwaarder straffen of meer voorkomen?',
   'Moeten burgers vaker zelf beslissen via een referendum?',
+  'Moet Nederland sneller en strenger optreden tegen klimaatverandering, ook als dat geld kost?',
+  'Moeten er minder koeien en varkens komen om de natuur te beschermen?',
+  'Moet Europa meer of minder te zeggen hebben over Nederland?',
 ];
 /** Antwoord in het debat: 'eigen' (je eigen standpunt), 'midden' (een middenweg) of 'ontwijken'.
  *  Eigen: kiezers dicht bij je standpunt waarderen dat, kiezers ver weg haken iets af; je wint wat vertrouwen.
  *  Midden: kiezers in het midden van dat thema waarderen dat; je eigen achterban twijfelt als je standpunt uitgesproken is.
  *  Ontwijken: kost vertrouwen. */
 export function debatEffect(s, pi, ti, keuze) {
-  const p = s.partijen[pi], t = THEMAS[ti], st = p.prog[ti];
+  const p = s.partijen[pi], t = themas(s)[ti], st = p.prog[ti];
   const bij = (g, v) => { p.bonus[g.id] = (p.bonus[g.id] || 0) + v; };
   if (keuze === 'ontwijken') { p.vertrouwen -= 0.12; return { tekst: `${p.naam} ontweek de vraag over ${t.naam.toLowerCase()} in het tv-debat. Kijkers vonden dat zwak.`, toon: 'bad' }; }
   let plus = 0, min = 0;
   GROEPEN.forEach(g => {
-    const x = g.pos[t.dim] + s.schuif[t.dim], w = g.belang[ti];
+    const x = gPos(g, t.dim) + s.schuif[t.dim], w = gBelang(g, ti);
     if (keuze === 'eigen') { const d = Math.abs(x - st); if (d < 1) { bij(g, 0.3 * w); plus++; } else if (d >= 2) { bij(g, -0.15 * w); min++; } }
     else { if (Math.abs(x) < 0.8) { bij(g, 0.22 * w); plus++; } if (Math.abs(st) === 2 && Math.abs(x - st) < 1) { bij(g, -0.15 * w); min++; } }
   });
@@ -260,7 +311,7 @@ export function framing(s, pi, themaIndex) { s.belang[themaIndex] = Math.min(2.5
 /** Computerpartij kiest een thema waar haar standpunt veel kiezers aanspreekt, en twee acties. */
 export function computerZet(s, pi) {
   const p = s.partijen[pi];
-  const t = THEMAS.map((_, i) => i).sort((a, b) => Math.abs(p.prog[b]) - Math.abs(p.prog[a]) || rand(s) - 0.5)[0];
+  const t = themas(s).map((_, i) => i).sort((a, b) => Math.abs(p.prog[b]) - Math.abs(p.prog[a]) || rand(s) - 0.5)[0];
   framing(s, pi, t);
   const kies = () => ACTIES[Math.floor(rand(s) * ACTIES.length)].id;
   const a1 = kies(); let a2 = kies(); if (a2 === a1) a2 = 'krant';
@@ -270,10 +321,11 @@ export function computerZet(s, pi) {
 
 /** Gebeurtenis voor deze ronde. */
 export function trekGebeurtenis(s) {
-  const e = GEBEURTENISSEN[Math.floor(rand(s) * GEBEURTENISSEN.length)];
+  const L = s.niv === 'havo' ? GEBEURTENISSEN_HAVO : GEBEURTENISSEN;
+  const e = L[Math.floor(rand(s) * L.length)];
   let tekst = e.tekst;
-  if (e.belang) Object.entries(e.belang).forEach(([id, v]) => { const i = THEMAS.findIndex(t => t.id === id); s.belang[i] = Math.min(2.5, s.belang[i] + v); });
-  if (e.schuif) e.schuif.forEach((v, d) => { s.schuif[d] += v; });
+  if (e.belang) Object.entries(e.belang).forEach(([id, v]) => { const i = themas(s).findIndex(t => t.id === id); if (i >= 0) s.belang[i] = Math.min(2.5, s.belang[i] + v); });
+  if (e.schuif) e.schuif.forEach((v, d) => { if (d < s.schuif.length) s.schuif[d] += v; });
   if (e.schandaal || e.winst) {
     const pi = Math.floor(rand(s) * s.partijen.length), p = s.partijen[pi];
     tekst = tekst.replace('{partij}', p.naam);
@@ -287,9 +339,9 @@ export function nieuwsVeroudert(s) { s.belang = s.belang.map(b => 1 + (b - 1) * 
 
 /** Een hele ronde: gebeurtenis, zetten van alle computerpartijen, peiling. De speler heeft zijn zet al gedaan. */
 export function speelRonde(s, spelerIndex = -1) {
-  const verslag = [];
+  const verslag = [], mens = [].concat(spelerIndex);
   const ev = trekGebeurtenis(s);
-  s.partijen.forEach((_, pi) => { if (pi !== spelerIndex) verslag.push(...computerZet(s, pi)); });
+  s.partijen.forEach((_, pi) => { if (!mens.includes(pi)) verslag.push(...computerZet(s, pi)); });
   const pl = peiling(s);
   s.peilingen.push(pl.zetels);
   s.ronde++;
@@ -301,13 +353,13 @@ export function speelRonde(s, spelerIndex = -1) {
 /** Afstand tussen twee partijen per dimensie (absoluut verschil) en in totaal. */
 export function afstand(a, b) { const pa = positie(a), pb = positie(b); const per = pa.map((v, d) => Math.abs(v - pb[d])); return { per, totaal: Math.hypot(...per) }; }
 /** Wil partij b met partij a praten? Te ver weg = nee. */
-export function wilPraten(a, b) { const { per, totaal } = afstand(a, b); return totaal <= 3.2 && Math.max(...per) < 3; }
+export function wilPraten(a, b) { const { per, totaal } = afstand(a, b); return totaal <= 3.2 * Math.sqrt(per.length / 3) && Math.max(...per) < 3; }
 /** Breekpunten: thema's waar een partij sterk in gelooft (|standpunt| = 2). */
-export const breekpunten = p => THEMAS.map((_, i) => i).filter(i => Math.abs(p.prog[i]) === 2);
+export const breekpunten = p => p.prog.map((_, i) => i).filter(i => Math.abs(p.prog[i]) === 2);
 /** Tevredenheid van een partij met een akkoord: 100% = alles zoals in het eigen programma. */
 export function tevredenheid(p, akkoord) {
-  const max = THEMAS.length * 4;
-  const d = THEMAS.reduce((a, _, i) => a + Math.abs(p.prog[i] - akkoord[i]) * (Math.abs(p.prog[i]) === 2 ? 1.5 : 1), 0);
+  const max = p.prog.length * 4;
+  const d = p.prog.reduce((a, _, i) => a + Math.abs(p.prog[i] - akkoord[i]) * (Math.abs(p.prog[i]) === 2 ? 1.5 : 1), 0);
   return Math.max(0, Math.round(100 * (1 - d / (max * 1.25))));
 }
 /** Breekt de partij met dit akkoord? Ja, als een breekpunt 2 of meer stappen wordt weggeschoven, of tevredenheid < 50%. */
@@ -319,7 +371,7 @@ export function stapTOp(p, akkoord) {
  *  Waar een partij een breekpunt heeft, blijft het voorstel binnen één stap van dat breekpunt (als dat kan). */
 export function compromis(partijen, zetels) {
   const tot = zetels.reduce((a, b) => a + b, 0);
-  return THEMAS.map((_, i) => {
+  return partijen[0].prog.map((_, i) => {
     let v = Math.round(partijen.reduce((a, p, k) => a + p.prog[i] * zetels[k], 0) / tot);
     let lo = -2, hi = 2;
     partijen.forEach(p => { if (Math.abs(p.prog[i]) === 2) { lo = Math.max(lo, p.prog[i] - 1); hi = Math.min(hi, p.prog[i] + 1); } });
