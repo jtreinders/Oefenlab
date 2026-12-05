@@ -123,6 +123,77 @@ class Tests(unittest.TestCase):
         nogmaals = set()
         p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, nogmaals)
         self.assertEqual(nogmaals, set())  # Ongewijzigd: niets te melden.
+    def test_snel_uploadt_alleen_afwijkingen_volgens_online_manifest(self):
+        self.publish()
+        (self.local / 'index.html').write_bytes(b'nieuwer')
+        (self.local / 'lab/b.js').write_bytes(b'extra')
+        verzameld = set()
+        with patch.object(p, 'remote_hash', wraps=p.remote_hash) as gelezen:
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'snel')
+        self.assertEqual(verzameld, {'index.html', 'lab/b.js'})
+        # Alleen de controles direct na het schrijven: geen terugleesronde van de site.
+        self.assertEqual(gelezen.call_count, 3)
+        self.assertEqual((self.root / 'httpdocs/lab/b.js').read_bytes(), b'extra')
+        manifest = json.loads((self.root / 'httpdocs/versie.json').read_text())
+        self.assertEqual(set(manifest['sha256']), {'index.html', 'lab/a.js', 'lab/b.js'})
+    def test_snel_ziet_handmatige_wijziging_niet_maar_grondig_wel(self):
+        self.publish()
+        (self.root / 'httpdocs/lab/a.js').write_bytes(b'kapot')
+        snel = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, snel, 'snel')
+        self.assertEqual(snel, set())
+        grondig = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, grondig, 'grondig')
+        self.assertEqual(grondig, {'lab/a.js'})
+        self.assertEqual((self.root / 'httpdocs/lab/a.js').read_bytes(), b'asset')
+    def test_snel_valt_terug_op_grondig_zonder_bruikbaar_manifest(self):
+        (self.root / 'httpdocs/index.html').write_bytes(b'new')
+        for inhoud in (None, b'{kapot', b'{"sha256": {"index.html": "geen-hash"}}', b'[]'):
+            with self.subTest(inhoud=inhoud):
+                manifest = self.root / 'httpdocs/versie.json'
+                if inhoud is None:
+                    manifest.unlink(missing_ok=True)
+                else:
+                    manifest.write_bytes(inhoud)
+                verzameld = set()
+                with patch('builtins.print') as uit:
+                    p.publiceer(self.disk, '/httpdocs', 'proefrun', SHA, verzameld, 'snel')
+                tekst = ' '.join(str(c.args[0]) for c in uit.call_args_list)
+                self.assertIn('grondige vergelijking', tekst)
+                self.assertIn('Ongewijzigd: 1; nieuw: 1', tekst)
+    def test_snel_werkt_met_manifest_uit_de_plesk_zip(self):
+        # De ZIP zet extra sleutels in versie.json; de vingerafdrukken tellen.
+        import hashlib
+        live = self.root / 'httpdocs'
+        (live / 'lab').mkdir()
+        (live / 'index.html').write_bytes(b'new')
+        (live / 'lab/a.js').write_bytes(b'oud')
+        (live / 'versie.json').write_text(json.dumps({
+            'commit': 'c' * 40, 'werkmap_gewijzigd': False, 'instructie': 'uitpakken',
+            'sha256': {'index.html': hashlib.sha256(b'new').hexdigest(),
+                       'lab/a.js': hashlib.sha256(b'oud').hexdigest()}}))
+        verzameld = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'snel')
+        self.assertEqual(verzameld, {'lab/a.js'})
+    def test_snel_proefrun_schrijft_niets(self):
+        self.publish()
+        (self.local / 'nieuw').mkdir()
+        (self.local / 'nieuw/x.html').write_bytes(b'x')
+        voor = sorted(q.relative_to(self.root) for q in (self.root / 'httpdocs').rglob('*'))
+        nieuw, gewijzigd = p.publiceer(self.disk, '/httpdocs', 'proefrun', SHA, None, 'snel')
+        self.assertEqual((nieuw, gewijzigd), (['nieuw/x.html'], []))
+        self.assertEqual(sorted(q.relative_to(self.root) for q in (self.root / 'httpdocs').rglob('*')), voor)
+    def test_grondig_verdeelt_werk_over_hulpkanalen(self):
+        self.publish()
+        (self.root / 'httpdocs/index.html').write_bytes(b'xyz')
+        hulp = [Disk(self.root), Disk(self.root)]
+        verzameld = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'grondig', hulp)
+        self.assertEqual(verzameld, {'index.html'})
+        self.assertEqual((self.root / 'httpdocs/index.html').read_bytes(), b'new')
+    def test_onbekende_vergelijking_geweigerd(self):
+        with self.assertRaises(SystemExit):
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'half')
     def test_stale_site_files_are_retained(self):
         self.publish()
         (self.local / 'lab/a.js').unlink()
@@ -204,9 +275,16 @@ class Tests(unittest.TestCase):
             server.start_server(event=threading.Event(), server=Auth())
             client.start_client(timeout=5)
             client.auth_none('local-test')
-            with paramiko.SFTPClient.from_transport(client) as sftp:
+            with paramiko.SFTPClient.from_transport(client) as sftp, \
+                    paramiko.SFTPClient.from_transport(client) as hulp:
                 p.publiceer(sftp, '/httpdocs', 'publiceren', SHA)
-                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA)
+                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'grondig', [hulp])
+                (self.local / 'index.html').write_bytes(b'newer')
+                verzameld = set()
+                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, verzameld, 'snel')
+                self.assertEqual(verzameld, {'index.html'})
+                (self.local / 'index.html').write_bytes(b'new')
+                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'snel')
             self.assertEqual((self.root / 'httpdocs/index.html').read_bytes(), b'new')
         finally:
             client.close()

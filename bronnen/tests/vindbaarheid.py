@@ -171,7 +171,8 @@ class Vindbaarheid(unittest.TestCase):
                     self.in_nav = 'nav'
                 if tag == 'div' and 'tool-grid' in (attrs.get('class') or '').split():
                     self.in_nav = 'div'
-                if self.in_nav and tag == 'a':
+                # Ankers op dezelfde pagina (zoals de tegel Alle vakken, #1079) zijn geen bronlinks.
+                if self.in_nav and tag == 'a' and not (attrs.get('href') or '').startswith('#'):
                     self.links.append(attrs.get('href'))
             def handle_endtag(self, tag):
                 if tag == self.in_nav:

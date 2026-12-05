@@ -64,8 +64,12 @@ class Configuratie(unittest.TestCase):
                         writers.append((naam, jobnaam))
         self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren')])
         w = WORKFLOWS['publiceer-automatisch.yml']
-        self.assertNotIn('push', w['on'])  # automatisch publiceren staat uit
+        # Besluit JT 06-12-2026: na elke merge en elke nacht om 23:00,
+        # alleen als de repositoryvariabele het toestaat.
+        self.assertEqual(w['on']['push']['branches'], ['main'])
+        self.assertEqual({c['cron'] for c in w['on']['schedule']}, {'0 21 * * *', '0 22 * * *'})
         self.assertIn('workflow_dispatch', w['on'])
+        self.assertIn("vars.SFTP_PUBLICATIE_ACTIEF == 'true'", w['jobs']['wijzigingen']['if'])
         self.assertNotIn('pull_request', w['on'])
         self.assertEqual(w['concurrency']['cancel-in-progress'], 'false')
         self.assertEqual(w['concurrency']['group'], WORKFLOWS['publiceer.yml']['concurrency']['group'])
@@ -78,7 +82,8 @@ class Configuratie(unittest.TestCase):
         self.assertIn('always()', w['jobs']['resultaat']['if'])
 
     def test_selectiestap_na_geslaagde_mislukte_en_onbekende_vorige_publicatie(self):
-        script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['wijzigingen']['steps'][1]['run']
+        script = next(s['run'] for s in WORKFLOWS['publiceer-automatisch.yml']['jobs']['wijzigingen']['steps']
+                      if s.get('id') == 'selectie')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             helper = root / '.github/scripts/selecteer_publicatiecontroles.py'
@@ -152,6 +157,33 @@ class Configuratie(unittest.TestCase):
                     self.assertEqual(output.read_text(), 'publicatie=true\n' if verwacht else '')
                     self.assertEqual(set((root / 'gewijzigd.txt').read_text().splitlines()),
                                      {eerder, 'laatste-documentatie.md'})
+
+    def test_nachtrun_alleen_om_23_uur_nederlandse_tijd(self):
+        w = WORKFLOWS['publiceer-automatisch.yml']
+        script = w['jobs']['wijzigingen']['steps'][0]['run']
+        # (event, schema, tijdzone-offset die 'date +%z' teruggeeft, verwacht)
+        gevallen = [('push', '', '+0200', 'true'),
+                    ('schedule', '0 22 * * *', '+0100', 'true'),
+                    ('schedule', '0 21 * * *', '+0100', 'false'),
+                    ('schedule', '0 21 * * *', '+0200', 'true'),
+                    ('schedule', '0 22 * * *', '+0200', 'false')]
+        for event, schema, offset, verwacht in gevallen:
+            with self.subTest(event=event, schema=schema, offset=offset), tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                nep = tmp / 'bin'
+                nep.mkdir()
+                (nep / 'date').write_text(f'#!/bin/sh\necho "{offset}"\n')
+                (nep / 'date').chmod(0o755)
+                uit = tmp / 'out'
+                env = dict(os.environ, GITHUB_EVENT_NAME=event, SCHEMA=schema, GITHUB_OUTPUT=str(uit),
+                           GITHUB_STEP_SUMMARY=str(tmp / 'sum'), PATH=f'{nep}:{os.environ["PATH"]}')
+                r = subprocess.run(['bash', '-e', '-c', script], env=env, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(uit.read_text(), f'doorgaan={verwacht}\n')
+        stap = next(s for s in w['jobs']['publiceren']['steps'] if 'VERGELIJKING' in s.get('env', {}))
+        self.assertIn("github.event_name == 'schedule' && 'grondig'", stap['env']['VERGELIJKING'])
+        for job in ('basiscontrole', 'rekenlab', 'rekenhuis', 'nask', 'leerinhoud', 'publiceren', 'resultaat'):
+            self.assertIn('doorgaan', w['jobs'][job]['if'])
 
     def test_resultaatmelding_bij_succes_en_mislukking(self):
         script = WORKFLOWS['publiceer-automatisch.yml']['jobs']['resultaat']['steps'][0]['run']

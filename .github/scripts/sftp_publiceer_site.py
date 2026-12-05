@@ -3,12 +3,20 @@
 
 Proefrun leest uitsluitend. Publiceren controleert bytes, gebruikt tijdelijke
 bestanden en stelt publieke modes expliciet in. Onbekende bestanden blijven staan.
+
+Twee manieren van vergelijken (besluit JT 06-12-2026):
+- snel: vergelijk met het manifest (versie.json) dat online staat. Alleen
+  bestanden waarvan de vingerafdruk afwijkt, gaan opnieuw. Gebruikt na elke merge.
+- grondig: lees de echte bytes op de server terug, met meerdere SFTP-kanalen
+  tegelijk. Vangt ook handmatige wijzigingen in Plesk. Gebruikt elke nacht.
+Ontbreekt of klopt het online manifest niet, dan valt snel terug op grondig.
 """
 import errno
 import json
 import socket
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 import posixpath
@@ -19,6 +27,8 @@ from pathlib import Path
 LOCAL = Path("site")
 MANIFEST = "versie.json"
 TOEGESTANE_DOELMAP = "/httpdocs"
+VERGELIJKINGEN = ("snel", "grondig")
+SHA_TEKENS = set("0123456789abcdef")
 
 
 def sha256_bytes(data):
@@ -44,35 +54,6 @@ def lokale_bestanden():
     return bestanden
 
 
-def lees_remote(sftp, pad):
-    with sftp.open(pad, "rb") as f:
-        return f.read()
-
-
-def vergelijk(sftp, dest, lokaal):
-    """Geeft (nieuw, gewijzigd, gelijk) terug."""
-    print("Alleen-lezen inhoudsvergelijking; manifestclaims zijn geen bewijs van serverinhoud.")
-    nieuw, gewijzigd, gelijk = [], [], 0
-    for rel, info in lokaal.items():
-        remote = posixpath.join(dest, rel)
-        try:
-            attrs = sftp.lstat(remote)
-        except FileNotFoundError:
-            nieuw.append(rel)
-            continue
-        if not stat.S_ISREG(attrs.st_mode):
-            raise SystemExit(f"Geen gewoon bestand op de server: {rel}")
-        if attrs.st_size != info["grootte"]:
-            gewijzigd.append(rel)
-            continue
-        zelfde = sha256_bytes(lees_remote(sftp, remote)) == info["sha256"]
-        if zelfde:
-            gelijk += 1
-        else:
-            gewijzigd.append(rel)
-    return nieuw, gewijzigd, gelijk
-
-
 def controleer_map(sftp, pad, schrijven=False):
     attrs = sftp.lstat(pad)  # Geen symlinks volgen, ook niet in bovenliggende mappen.
     if not stat.S_ISDIR(attrs.st_mode):
@@ -81,24 +62,11 @@ def controleer_map(sftp, pad, schrijven=False):
         sftp.chmod(pad, 0o755)
 
 
-def ouders(sftp, dest, rel, schrijven=False):
-    pad = dest
-    controleer_map(sftp, pad, schrijven)
-    for deel in rel.split('/')[:-1]:
-        pad = posixpath.join(pad, deel)
-        try:
-            controleer_map(sftp, pad, schrijven)
-        except FileNotFoundError:
-            if not schrijven:
-                return False
-            sftp.mkdir(pad, 0o755)
-            controleer_map(sftp, pad, True)
-    return True
-
-
-def remote_hash(sftp, pad):
+def remote_hash(sftp, pad, grootte=None):
     h = hashlib.sha256()
     with sftp.open(pad, 'rb') as f:
+        if grootte and hasattr(f, 'prefetch'):
+            f.prefetch(grootte)  # Verzoeken tegelijk versturen: scheelt wachttijd per blok.
         while chunk := f.read(1024 * 1024):
             h.update(chunk)
     return h.hexdigest()
@@ -109,49 +77,158 @@ def schrijf_veilig(sftp, pad, data):
     tijdelijk = posixpath.join(posixpath.dirname(pad), '.oefenlab-' + uuid.uuid4().hex + '.upload')
     with sftp.open(tijdelijk, 'wx') as f:
         f.write(data)
-    if remote_hash(sftp, tijdelijk) != sha256_bytes(data):
+    if remote_hash(sftp, tijdelijk, len(data)) != sha256_bytes(data):
         raise ValueError("Uploadhash wijkt af; definitief bestand niet vervangen")
     sftp.chmod(tijdelijk, 0o644)  # Vóór rename, onafhankelijk van server-umask.
     sftp.posix_rename(tijdelijk, pad)  # Geen remove+rename-fallback.
     sftp.chmod(pad, 0o644)
 
 
-def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None):
+def lees_online_manifest(sftp, dest):
+    """Vingerafdrukken uit het online versie.json, of None als dat niet bruikbaar is."""
+    pad = posixpath.join(dest, MANIFEST)
+    try:
+        attrs = sftp.lstat(pad)
+        if not stat.S_ISREG(attrs.st_mode) or attrs.st_size > 5 * 1024 * 1024:
+            return None
+        with sftp.open(pad, 'rb') as f:
+            if hasattr(f, 'prefetch'):
+                f.prefetch(attrs.st_size)
+            gegevens = json.loads(f.read().decode('utf-8'))
+    except (FileNotFoundError, ValueError, UnicodeDecodeError):
+        return None
+    hashes = gegevens.get('sha256') if isinstance(gegevens, dict) else None
+    if not isinstance(hashes, dict) or not hashes:
+        return None
+    if not all(isinstance(k, str) and isinstance(v, str) and len(v) == 64 and set(v) <= SHA_TEKENS
+               for k, v in hashes.items()):
+        return None
+    return hashes
+
+
+def bovenliggende_mappen(paden):
+    mappen = set()
+    for rel in paden:
+        delen = rel.split('/')[:-1]
+        for i in range(1, len(delen) + 1):
+            mappen.add('/'.join(delen[:i]))
+    return sorted(mappen, key=lambda m: (m.count('/'), m))
+
+
+def controleer_mappen(sftp, dest, mappen, schrijven):
+    """Elke map één keer (ouders vóór kinderen); geeft de bestaande mappen terug."""
+    controleer_map(sftp, dest, schrijven)
+    bestaand = {''}
+    for rel in mappen:
+        if posixpath.dirname(rel) not in bestaand:
+            continue  # Ouder ontbreekt in een proefrun: kind ontbreekt ook.
+        pad = posixpath.join(dest, rel)
+        try:
+            controleer_map(sftp, pad, schrijven)
+        except FileNotFoundError:
+            if not schrijven:
+                continue
+            sftp.mkdir(pad, 0o755)
+            controleer_map(sftp, pad, True)
+        bestaand.add(rel)
+    return bestaand
+
+
+def status_grondig(sftp, dest, rel, info):
+    """(status, mode) met status 'nieuw', 'gewijzigd' of 'gelijk'; alleen lezen."""
+    try:
+        attrs = sftp.lstat(posixpath.join(dest, rel))
+    except FileNotFoundError:
+        return 'nieuw', None
+    if not stat.S_ISREG(attrs.st_mode):
+        raise ValueError("Doelbestand is geen gewoon bestand")
+    if attrs.st_size != info['grootte']:
+        return 'gewijzigd', attrs.st_mode
+    zelfde = remote_hash(sftp, posixpath.join(dest, rel), info['grootte']) == info['sha256']
+    return ('gelijk' if zelfde else 'gewijzigd'), attrs.st_mode
+
+
+def vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients=()):
+    """Leest echte serverbytes; verdeelt het werk over de extra SFTP-kanalen."""
+    taken = [rel for rel in lokaal if posixpath.dirname(rel) in bestaande_mappen]
+    uitkomst = {rel: ('nieuw', None) for rel in lokaal if rel not in taken}
+    clients = [sftp, *hulpclients]
+    groepen = [taken[i::len(clients)] for i in range(len(clients))]
+
+    def werk(client, groep):
+        return {rel: status_grondig(client, dest, rel, lokaal[rel]) for rel in groep}
+
+    if len(clients) == 1:
+        uitkomst.update(werk(sftp, taken))
+    else:
+        with ThreadPoolExecutor(max_workers=len(clients)) as pool:
+            for deel in pool.map(werk, clients, groepen):
+                uitkomst.update(deel)
+    return uitkomst
+
+
+def vergelijk_snel(sftp, dest, lokaal, online):
+    """Alleen bestanden waarvan de online vingerafdruk afwijkt, worden bekeken."""
+    uitkomst = {}
+    for rel, info in lokaal.items():
+        if online.get(rel) == info['sha256']:
+            uitkomst[rel] = ('gelijk', None)  # Mode onbekend: niet aanraken.
+            continue
+        try:
+            attrs = sftp.lstat(posixpath.join(dest, rel))
+        except FileNotFoundError:
+            uitkomst[rel] = ('nieuw', None)
+            continue
+        if not stat.S_ISREG(attrs.st_mode):
+            raise ValueError("Doelbestand is geen gewoon bestand")
+        uitkomst[rel] = ('gewijzigd', attrs.st_mode)
+    return uitkomst
+
+
+def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking="grondig", hulpclients=()):
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
+    if vergelijking not in VERGELIJKINGEN:
+        raise SystemExit("Onbekende vergelijking.")
     if dest != TOEGESTANE_DOELMAP:
         raise SystemExit("Onverwachte doelmap; publicatie geblokkeerd.")
     schrijven = modus == 'publiceren'
-    if schrijven and (len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit)):
+    if schrijven and (len(commit) != 40 or any(c not in SHA_TEKENS for c in commit)):
         raise ValueError("Volledige commit-SHA vereist")
-    controleer_map(sftp, dest, schrijven)
     lokaal = lokale_bestanden()
+    start = time.monotonic()
+
+    online = lees_online_manifest(sftp, dest) if vergelijking == 'snel' else None
+    if vergelijking == 'snel' and online is None:
+        print("Online manifest ontbreekt of klopt niet: grondige vergelijking.")
+        vergelijking = 'grondig'
+    print(f"Vergelijking: {vergelijking}.")
+
+    if vergelijking == 'snel':
+        controleer_map(sftp, dest, schrijven)
+        uitkomst = vergelijk_snel(sftp, dest, lokaal, online)
+        te_doen = [rel for rel, (st, _) in uitkomst.items() if st != 'gelijk']
+        bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(te_doen), schrijven)
+    else:
+        bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(lokaal), schrijven)
+        uitkomst = vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients)
+
     nieuw, gewijzigd, gelijk = [], [], 0
     for rel, info in lokaal.items():
+        status, mode = uitkomst[rel]
         pad = posixpath.join(dest, rel)
-        bestaat = ouders(sftp, dest, rel, schrijven)
-        attrs = None
-        if bestaat:
-            try:
-                attrs = sftp.lstat(pad)
-            except FileNotFoundError:
-                pass
-        if attrs and not stat.S_ISREG(attrs.st_mode):
-            raise ValueError("Doelbestand is geen gewoon bestand")
-        zelfde = (attrs is not None and attrs.st_size == info['grootte'] and
-                  remote_hash(sftp, pad) == info['sha256'])
-        if zelfde:
+        if status == 'gelijk':
             gelijk += 1
-            if schrijven:
-                sftp.chmod(pad, 0o644)  # Herstel ook rechten van ongewijzigde inhoud.
-        else:
-            (gewijzigd if attrs else nieuw).append(rel)
-            if schrijven:
-                if verzamel is not None:
-                    # Vóór het schrijven: na een verloren renameantwoord ziet een
-                    # volgende poging het bestand als gelijk, maar het is wél vervangen.
-                    verzamel.add(rel)
-                schrijf_veilig(sftp, pad, info['pad'].read_bytes())
+            if schrijven and mode is not None and stat.S_IMODE(mode) != 0o644:
+                sftp.chmod(pad, 0o644)  # Herstel afwijkende rechten van ongewijzigde inhoud.
+            continue
+        (nieuw if status == 'nieuw' else gewijzigd).append(rel)
+        if schrijven:
+            if verzamel is not None:
+                # Vóór het schrijven: na een verloren renameantwoord ziet een
+                # volgende poging het bestand als gelijk, maar het is wél vervangen.
+                verzamel.add(rel)
+            schrijf_veilig(sftp, pad, info['pad'].read_bytes())
     if schrijven:
         manifest = posixpath.join(dest, MANIFEST)
         try:
@@ -163,7 +240,8 @@ def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None):
         data = (json.dumps({'commit': commit, 'sha256': {
             rel: info['sha256'] for rel, info in lokaal.items()}}, sort_keys=True) + '\n').encode()
         schrijf_veilig(sftp, manifest, data)  # Alleen na een volledige geslaagde pass.
-    print(f"Ongewijzigd: {gelijk}; nieuw: {len(nieuw)}; gewijzigd: {len(gewijzigd)}")
+    print(f"Ongewijzigd: {gelijk}; nieuw: {len(nieuw)}; gewijzigd: {len(gewijzigd)}; "
+          f"duur: {time.monotonic() - start:.0f} s")
     if not schrijven:
         print("PROEFRUN: niets gewijzigd of verwijderd.")
     return nieuw, gewijzigd
@@ -191,6 +269,9 @@ def main():
         raise SystemExit("Publicatie niet bevestigd: vul PUBLICEREN in.")
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
+    vergelijking = os.environ.get("VERGELIJKING", "grondig")
+    if vergelijking not in VERGELIJKINGEN:
+        raise SystemExit("Onbekende vergelijking: kies snel of grondig.")
     dest = os.environ["DEPLOY_PATH"].rstrip("/")
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -201,7 +282,7 @@ def main():
     uitvoer = os.environ.get("GEWIJZIGD_UITVOER")
     for poging in range(4):
         try:
-            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven)
+            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking)
             if uitvoer:
                 # Voor IndexNow: alleen bestanden die deze run echt heeft vervangen.
                 Path(uitvoer).write_text(''.join(rel + '\n' for rel in sorted(geschreven)))
@@ -213,7 +294,10 @@ def main():
             time.sleep((5, 15, 30)[poging])
 
 
-def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None):
+HULPKANALEN = 5  # Extra SFTP-kanalen voor de grondige vergelijking (alleen lezen).
+
+
+def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijking="grondig"):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / ".ssh" / "known_hosts"))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -226,9 +310,21 @@ def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None):
         client.get_transport().channel_timeout = 30
         sftp = client.open_sftp()
         sftp.get_channel().settimeout(30)
+        hulp = []
         try:
-            publiceer(sftp, dest, modus, commit, verzamel)
+            if vergelijking == "grondig":
+                for _ in range(HULPKANALEN):
+                    try:
+                        kanaal = client.open_sftp()
+                    except paramiko.SSHException:
+                        break  # Server staat minder kanalen toe: verder met wat er is.
+                    kanaal.get_channel().settimeout(30)
+                    hulp.append(kanaal)
+                print(f"SFTP-kanalen voor vergelijken: {1 + len(hulp)}")
+            publiceer(sftp, dest, modus, commit, verzamel, vergelijking, hulp)
         finally:
+            for kanaal in hulp:
+                kanaal.close()
             sftp.close()
     finally:
         client.close()

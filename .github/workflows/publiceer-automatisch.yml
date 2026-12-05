@@ -1,16 +1,31 @@
-name: Site publiceren via SFTP (buiten gebruik)
-# Buiten gebruik sinds 29-11-2026: JT publiceert met een ZIP in Plesk (zie AGENTS.md).
+name: Site publiceren via SFTP
 
-# Automatisch publiceren na een merge staat uit (besluit JT 11-11-2026).
-# Publiceren gebeurt alleen nog als iemand deze workflow handmatig start
-# (Actions → Site publiceren via SFTP → Run workflow).
+# Besluit JT 06-12-2026:
+# - na elke merge naar main: snelle publicatie (vergelijkt met versie.json online);
+# - elke nacht om 23:00 Nederlandse tijd: grotere check (alle controles met
+#   browsers) en grondige vergelijking van de echte bestanden op de server.
+# Alles alleen als de repositoryvariabele SFTP_PUBLICATIE_ACTIEF exact 'true' is.
 on:
+  push:
+    branches: [main]
+  schedule:
+    # 23:00 in Nederland is 22:00 UTC in de winter en 21:00 UTC in de zomer.
+    # Beide staan erin; de job 'wijzigingen' laat alleen de juiste doorgaan.
+    - cron: '0 21 * * *'
+    - cron: '0 22 * * *'
   workflow_dispatch:
     inputs:
       browsertests:
         description: 'Ook browsers uitvoeren bij handmatig herpubliceren'
         type: boolean
         default: false
+      vergelijking:
+        description: 'snel = volgens versie.json online; grondig = echte bestanden teruglezen'
+        type: choice
+        default: snel
+        options:
+          - snel
+          - grondig
 
 permissions:
   contents: read
@@ -33,9 +48,35 @@ jobs:
       rekenhuis: ${{ steps.selectie.outputs.rekenhuis }}
       nask: ${{ steps.selectie.outputs.nask }}
       leerinhoud: ${{ steps.selectie.outputs.leerinhoud }}
+      doorgaan: ${{ steps.tijd.outputs.doorgaan }}
     steps:
+      - name: Nachtrun alleen om 23:00 Nederlandse tijd
+        id: tijd
+        env:
+          SCHEMA: ${{ github.event.schedule }}
+        run: |
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo 'doorgaan=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Kijk naar de zomer- of wintertijd, niet naar de klok: een vertraagde
+          # start van GitHub telt dan nog steeds als de juiste nachtrun.
+          case "$(TZ=Europe/Amsterdam date +%z)" in
+            +0100) VERWACHT='0 22 * * *' ;;
+            +0200) VERWACHT='0 21 * * *' ;;
+            *) echo '::error::Onverwachte tijdzone'; exit 1 ;;
+          esac
+          if [ "$SCHEMA" = "$VERWACHT" ]; then
+            echo 'doorgaan=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'doorgaan=false' >> "$GITHUB_OUTPUT"
+            echo "Overgeslagen: dit schema ($SCHEMA) hoort bij de andere tijd van het jaar." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/checkout@v4
+        if: steps.tijd.outputs.doorgaan == 'true'
       - name: Relevante controles selecteren
+        if: steps.tijd.outputs.doorgaan == 'true'
         id: selectie
         env:
           VORIGE: ${{ github.event.before }}
@@ -57,42 +98,44 @@ jobs:
 
   basiscontrole:
     needs: wijzigingen
+    if: needs.wijzigingen.outputs.doorgaan == 'true'
     uses: ./.github/workflows/controle-en-zip.yml
     with:
-      browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name == 'push' || inputs.browsertests == true) }}
+      browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name != 'workflow_dispatch' || inputs.browsertests == true) }}
 
   rekenlab:
     needs: wijzigingen
-    if: needs.wijzigingen.outputs.rekenlab == 'true'
+    if: needs.wijzigingen.outputs.doorgaan == 'true' && needs.wijzigingen.outputs.rekenlab == 'true'
     uses: ./.github/workflows/rekenlab.yml
     with:
-      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+      browsertests: ${{ github.event_name != 'workflow_dispatch' || inputs.browsertests == true }}
 
   rekenhuis:
     needs: wijzigingen
-    if: needs.wijzigingen.outputs.rekenhuis == 'true'
+    if: needs.wijzigingen.outputs.doorgaan == 'true' && needs.wijzigingen.outputs.rekenhuis == 'true'
     uses: ./.github/workflows/rekenhuis.yml
     with:
-      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+      browsertests: ${{ github.event_name != 'workflow_dispatch' || inputs.browsertests == true }}
 
   nask:
     needs: wijzigingen
-    if: needs.wijzigingen.outputs.nask == 'true'
+    if: needs.wijzigingen.outputs.doorgaan == 'true' && needs.wijzigingen.outputs.nask == 'true'
     uses: ./.github/workflows/nask-startlab.yml
     with:
-      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+      browsertests: ${{ github.event_name != 'workflow_dispatch' || inputs.browsertests == true }}
 
   leerinhoud:
     needs: wijzigingen
-    if: needs.wijzigingen.outputs.leerinhoud == 'true'
+    if: needs.wijzigingen.outputs.doorgaan == 'true' && needs.wijzigingen.outputs.leerinhoud == 'true'
     uses: ./.github/workflows/kwaliteitscontrole.yml
     with:
-      browsertests: ${{ github.event_name == 'push' || inputs.browsertests == true }}
+      browsertests: ${{ github.event_name != 'workflow_dispatch' || inputs.browsertests == true }}
 
   publiceren:
     needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud]
     if: >-
       always() && needs.wijzigingen.result == 'success' &&
+      needs.wijzigingen.outputs.doorgaan == 'true' &&
       needs.basiscontrole.result == 'success' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
@@ -138,6 +181,8 @@ jobs:
           DEPLOY_CONFIRM: PUBLICEREN
           PUBLICATIE_MODUS: publiceren
           GEWIJZIGD_UITVOER: gewijzigd.txt
+          # Na een merge snel; 's nachts grondig; handmatig naar keuze.
+          VERGELIJKING: ${{ github.event_name == 'schedule' && 'grondig' || inputs.vergelijking || 'snel' }}
         run: python3 .github/scripts/sftp_publiceer_site.py
       - name: Beperkte HTTP-rooktest
         run: python3 .github/scripts/rooktest_publicatie.py
@@ -154,7 +199,7 @@ jobs:
 
   resultaat:
     needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud, publiceren]
-    if: always() && needs.wijzigingen.result != 'skipped'
+    if: always() && needs.wijzigingen.result != 'skipped' && needs.wijzigingen.outputs.doorgaan != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
