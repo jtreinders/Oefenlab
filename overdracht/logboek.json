@@ -3373,14 +3373,15 @@
     "id": "rekenhuis-meubelbeelden-gaming-cozy",
     "publicatiedatum": null,
     "titel": "Nieuwe meubelbeelden in het Rekenhuis",
-    "omschrijving": "Achttien meubels uit Cozy & Nature en Hardcore Gaming hebben gedetailleerdere beelden. Je aankopen, indeling en munten blijven hetzelfde.",
+    "omschrijving": "Achttien meubels uit Cozy & Nature en Hardcore Gaming hebben gedetailleerdere beelden. In de Urban & Street-proef zijn ook negen meubels vernieuwd. Je aankopen, indeling en munten blijven hetzelfde.",
     "vak": "wiskunde",
     "lab": null,
     "onderdeel": "Rekenhuis",
     "url": "wiskunde/rekenhuis/index.html",
     "type": "verbeterd",
     "prs": [
-      1067
+      1067,
+      1069
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -3388,7 +3389,9 @@
       "wiskunde/rekenhuis/browser/visual-resolver.js",
       "wiskunde/rekenhuis/browser/production-gaming-cozy.js",
       "wiskunde/rekenhuis/assets/production-refresh/gaming-chair-0.webp",
-      "wiskunde/rekenhuis/assets/production-refresh/cozy-sofa-0.webp"
+      "wiskunde/rekenhuis/assets/production-refresh/cozy-sofa-0.webp",
+      "wiskunde/rekenhuis/browser/production-urban-refresh.js",
+      "wiskunde/rekenhuis/assets/production-refresh/urban-chair-0.webp"
     ]
   }
 ]
