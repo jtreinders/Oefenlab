@@ -2,7 +2,7 @@
 // Los van de Rekenlab-motor: geen munten, geen opslag van antwoorden.
 // Gebruik: startCijferen(element, ['optellen','aftrekken','vermenigvuldigen','staartdeling'])
 
-const NAMEN = {optellen:'Optellen', aftrekken:'Aftrekken', vermenigvuldigen:'Vermenigvuldigen', staartdeling:'Staartdeling'};
+const NAMEN = {optellen:'Optellen', aftrekken:'Aftrekken', vermenigvuldigen:'Vermenigvuldigen', staartdeling:'Staartdeling', 'door elkaar':'Door elkaar'};
 const PLEK = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen', 'tienduizendtallen', 'honderdduizendtallen'];
 let magFocus = false;
 const focus = v => { if(magFocus) v?.focus({preventScroll:true}); };
@@ -104,12 +104,14 @@ function tekenKolom(el, o, klaar){
     if((v.value || '') !== moet){
      if(moet === '' && v.value === '0') continue;
      v.classList.add('cf-fout');
-     return {goed:false, tekst:`Kijk bij de ${kol(i)}.`, uitleg:k.uitleg[i] || `Hier hoort ${moet || 'niets'}.`, veld:v};
+     const x = Number(v.value), ai = Number(String(o.a).split('').reverse()[i] || 0), bi = Number(String(o.b).split('').reverse()[i] || 0);
+     const cat = o.soort === 'aftrekken' ? (x === Math.abs(ai - bi) ? 'lenen' : 'aftrekken') : (k.onthoud[i] && x === (Number(moet) - k.onthoud[i] + 10) % 10 ? 'onthouden' : o.soort === 'vermenigvuldigen' ? 'tafels' : 'optellen');
+     return {goed:false, cat, tekst:`Kijk bij de ${kol(i)}.`, uitleg:k.uitleg[i] || `Hier hoort ${moet || 'niets'}.`, veld:v};
     }
     v.classList.add('cf-goed');
     if(t && i + 1 < n && String(moetT || '') !== (t.value || '') && !(moetT === 0 && t.value === '0')){
      t.classList.add('cf-fout');
-     return {goed:false, tekst:`Het onthouden cijfer naar de ${kol(i + 1)} klopt niet.`, uitleg:k.uitleg[i], veld:t};
+     return {goed:false, cat:'onthouden', tekst:`Het onthouden cijfer naar de ${kol(i + 1)} klopt niet.`, uitleg:k.uitleg[i], veld:t};
     }
    }
    return {goed:true, tekst:`${o.a} ${teken} ${o.b} = ${o.uitkomst}.`, uitleg:'Elke kolom klopt.'};
@@ -136,8 +138,8 @@ function tekenDeelproducten(el, o){
     if(v.value.trim() === ''){ v.classList.add('cf-fout'); return {goed:false, tekst:'Vul deze stap eerst in.', uitleg:'', veld:v}; }
     if(x !== r.juist){
      v.classList.add('cf-fout');
-     if(r.fout && x === r.fout[0]) return {goed:false, tekst:'Let op de plaats.', uitleg:`Je vergat de nul: ${o.a} × ${t} = ${r.juist}, niet ${x}.`, veld:v};
-     return {goed:false, tekst:'Deze stap klopt nog niet.', uitleg:r.uitleg, veld:v};
+     if(r.fout && x === r.fout[0]) return {goed:false, cat:'plaats', tekst:'Let op de plaats.', uitleg:`Je vergat de nul: ${o.a} × ${t} = ${r.juist}, niet ${x}.`, veld:v};
+     return {goed:false, cat:'tafels', tekst:'Deze stap klopt nog niet.', uitleg:r.uitleg, veld:v};
     }
     v.classList.add('cf-goed');
    }
@@ -194,7 +196,7 @@ function tekenStaart(el, o){
     v?.classList.add('cf-fout');
     const uitleg = id === 'q' ? (x * o.b > s.deel ? `${x} × ${o.b} = ${x * o.b}. Dat is meer dan ${s.deel}. Kies een kleiner getal.` : `${o.b} past ${moet} keer in ${s.deel}, want ${moet} × ${o.b} = ${moet * o.b} en ${moet + 1} × ${o.b} = ${(moet + 1) * o.b} is te veel.${moet === 0 ? ' Schrijf dan een 0 in de uitkomst.' : ''}`)
      : id === 'p' ? `Reken ${o.b} × ${s.q} uit.` : `Trek af: ${s.deel} − ${s.product}.`;
-    return {goed:false, tekst:'Deze stap klopt nog niet.', uitleg, veld:v};
+    return {goed:false, cat:id === 'q' ? 'past' : id === 'p' ? 'tafels' : 'aftrekken', tekst:'Deze stap klopt nog niet.', uitleg, veld:v};
    }
    deelstap++;
    if(deelstap > 2){ deelstap = 0; stap++; }
@@ -213,6 +215,7 @@ export function startCijferen(root, soorten){
  kaart.innerHTML = `<h2 id="cf-kop">Onder elkaar oefenen</h2>
   <p class="ol-muted">Reken stap voor stap. Je krijgt bij elke stap uitleg. Deze sommen tellen niet mee voor munten.</p>
   ${soorten.length > 1 ? `<div class="ol-seg" role="group" aria-label="Soort som">${soorten.map((s, i) => `<button type="button" data-soort="${s}" aria-pressed="${i === 0}">${NAMEN[s]}</button>`).join('')}</div>` : ''}
+  <p class="ol-muted cf-diagnose" aria-live="polite"></p>
   ${soorten.some(x => x !== 'staartdeling') ? '<p><button type="button" class="ol-btn-ghost" data-actie="schatten" aria-pressed="true">Eerst schatten: aan</button></p>' : ''}
   <div class="cf-schat"></div>
   <div class="cf-werk"></div>
@@ -221,8 +224,22 @@ export function startCijferen(root, soorten){
  root.append(kaart);
  const werk = kaart.querySelector('.cf-werk'), fb = kaart.querySelector('.cf-fb'), schatVak = kaart.querySelector('.cf-schat');
  let soort = soorten[0], som, schat = null, schatten = soorten.some(x => x !== 'staartdeling');
+ const fouten = {};
+ const CAT = {onthouden:['optellen', 'het onthouden'], lenen:['aftrekken', 'het lenen'], aftrekken:['aftrekken', 'aftrekken'], optellen:['optellen', 'optellen per kolom'], tafels:['vermenigvuldigen', 'de tafels'], plaats:['vermenigvuldigen', 'de nul bij de tientallen'], past:['staartdeling', 'hoe vaak het past']};
+ function kiesSoort(){
+  if(soort !== 'door elkaar') return soort;
+  const echte = soorten.filter(x => x !== 'door elkaar');
+  // Herhaal vaker wat fout ging: de soort met de meeste fouten krijgt de helft van de beurten.
+  const top = Object.entries(fouten).sort((a, b) => b[1] - a[1])[0];
+  if(top && Math.random() < .5 && echte.includes(CAT[top[0]][0])) return CAT[top[0]][0];
+  return echte[Math.floor(Math.random() * echte.length)];
+ }
+ function toonDiagnose(){
+  const d = kaart.querySelector('.cf-diagnose'), lijst = Object.entries(fouten).filter(e => e[1]).sort((a, b) => b[1] - a[1]);
+  d.textContent = lijst.length ? `Let op: ${lijst.slice(0, 2).map(([c, n]) => `${CAT[c][1]} (${n} keer fout)`).join(' en ')}.${soort === 'door elkaar' ? ' Daar krijg je extra sommen van.' : ''}` : '';
+ }
  function nieuw(){
-  const o = maakOpgave(soort); fb.innerHTML = '';
+  const o = maakOpgave(kiesSoort()); fb.innerHTML = '';
   som = o.soort === 'staartdeling' ? tekenStaart(werk, o) : o.soort === 'vermenigvuldigen' && o.b >= 10 ? tekenDeelproducten(werk, o) : tekenKolom(werk, o);
   schat = null; schatVak.innerHTML = '';
   if(schatten && o.soort !== 'staartdeling'){
@@ -248,6 +265,7 @@ export function startCijferen(root, soorten){
   return r;
  }
  function melding(r){
+  if(r.cat){ fouten[r.cat] = (fouten[r.cat] || 0) + 1; toonDiagnose(); }
   if(r.goed === null){ fb.innerHTML = r.info ? `<div class="ol-feedback is-info"><span class="ol-fb-icon" aria-hidden="true">!</span><p>${esc(r.info)}</p></div>` : ''; return; }
   fb.innerHTML = `<div class="ol-feedback ${r.goed ? 'is-goed' : 'is-fout'}"><span class="ol-fb-icon" aria-hidden="true">${r.goed ? '✓' : '✗'}</span><p><strong>${r.goed ? 'Goed.' : 'Nog niet.'}</strong> ${esc(r.tekst)} ${esc(r.uitleg)}${r.goed ? ' Kies Nieuwe som om verder te oefenen.' : ' Verbeter en controleer opnieuw.'}</p></div>`;
   r.veld?.focus();
@@ -255,7 +273,7 @@ export function startCijferen(root, soorten){
  kaart.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   magFocus = true;
-  if(b.dataset.soort){ soort = b.dataset.soort; kaart.querySelectorAll('[data-soort]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); nieuw(); }
+  if(b.dataset.soort){ soort = b.dataset.soort; kaart.querySelectorAll('[data-soort]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); toonDiagnose(); nieuw(); }
   else if(b.dataset.actie === 'nieuw') nieuw();
   else if(b.dataset.actie === 'schatten'){ schatten = !schatten; b.setAttribute('aria-pressed', String(schatten)); b.textContent = `Eerst schatten: ${schatten ? 'aan' : 'uit'}`; nieuw(); }
   else if(b.dataset.actie === 'controleer') melding(controleerAlles());
