@@ -1229,6 +1229,15 @@ window.ONDERDELEN = [
     plaatje: "img/examentrainer.jpg",
     bestand: "examentrainer/index.html"
   },
+  {
+    vak: "examentrainer", onderwerp: "examens",
+    titel: "Examentrainer in Facet-stijl",
+    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Oefentoets",
+    tekst: "Oefen voor de online examens. Maak een heel examen op de computer, met dezelfde knoppen als in Facet: rekenmachine, formulekaart, meetlat en tekenen.",
+    plaatje: "img/examentrainer-digitaal.jpg",
+    bestand: "examentrainer/digitaal.html"
+  },
 
   /* ================= Proefjes (alle vakken) ================= */
   {

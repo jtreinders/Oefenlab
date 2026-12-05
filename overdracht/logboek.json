@@ -2672,8 +2672,8 @@
   {
     "id": "examentrainer-digitaal",
     "publicatiedatum": null,
-    "titel": "Oefen een examen zoals op de computer",
-    "omschrijving": "Maak een oud examen met dezelfde knoppen als bij een digitaal examen: rekenmachine, formulekaart, meetlat en markeren. Teken en vul in op de uitwerkbijlage. Meerkeuzevragen worden meteen nagekeken.",
+    "titel": "Examentrainer in Facet-stijl: oefen voor de online examens",
+    "omschrijving": "Maak een oud examen met dezelfde knoppen als bij de online examens: rekenmachine, formulekaart, meetlat en markeren. Teken en vul in op de uitwerkbijlage. Meerkeuzevragen worden meteen nagekeken. Je vindt het op de startpagina onder Handige tools.",
     "vak": "examentrainer",
     "lab": "examentrainer/index.html",
     "onderdeel": null,
@@ -2684,7 +2684,8 @@
       984,
       988,
       990,
-      994
+      994,
+      1054
     ],
     "status": "concept",
     "publicatiebewijs": null,
