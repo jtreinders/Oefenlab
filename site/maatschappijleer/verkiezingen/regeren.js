@@ -10,7 +10,7 @@
  * De Eerste Kamer wordt in werkelijkheid gekozen door Provinciale Statenleden (en kiescolleges); het spel rekent
  * die stap in één keer: de stemmen bij de Statenverkiezing bepalen de 75 zetels.
  */
-import { THEMAS, GROEPEN, uitslag } from './model.js';
+import { THEMAS_HAVO as THEMAS, GROEPEN, uitslag } from './model.js';
 import { verdeel } from '../zetels-verdelen/zetels.js';
 import { bereken, EU_TEKORT } from '../rijksbegroting/begroting.js';
 
@@ -59,7 +59,7 @@ export function eersteKamer(stemmen) { return verdeel(stemmen, EK_ZETELS).zetels
 
 /** Wetsvoorstellen uit het akkoord: de twee thema's met het grootste verschil met 'zoals nu'. */
 export function kiesWetten(akkoord, programmaSpeler) {
-  const orde = THEMAS.map((_, i) => i).sort((a, b) => Math.abs(akkoord[b]) - Math.abs(akkoord[a]) || Math.abs(programmaSpeler[b]) - Math.abs(programmaSpeler[a]));
+  const orde = programmaSpeler.map((_, i) => i).sort((a, b) => Math.abs(akkoord[b]) - Math.abs(akkoord[a]) || Math.abs(programmaSpeler[b]) - Math.abs(programmaSpeler[a]));
   return orde.slice(0, 2).map(ti => ({ thema: ti, waarde: akkoord[ti] || Math.sign(programmaSpeler[ti]) || 1, novelle: 0 }));
 }
 /** Stemt partij p voor? Coalitiepartijen stemmen voor (coalitiediscipline).
@@ -109,7 +109,7 @@ export function crisis(s, partners, steun, akkoord) {
   const q = partners.reduce((a, b) => (steun[b] < steun[a] ? b : a));
   if (steun[q] >= CRISIS_GRENS) return null;
   const p = s.partijen[q];
-  const ti = THEMAS.map((_, i) => i).sort((a, b) => Math.abs(p.prog[b] - akkoord[b]) - Math.abs(p.prog[a] - akkoord[a]))[0];
+  const ti = p.prog.map((_, i) => i).sort((a, b) => Math.abs(p.prog[b] - akkoord[b]) - Math.abs(p.prog[a] - akkoord[a]))[0];
   if (p.prog[ti] === akkoord[ti]) return null;
   const eis = akkoord[ti] + Math.sign(p.prog[ti] - akkoord[ti]);
   return { partner: q, thema: ti, eis, ernstig: steun[q] < ERNSTIG };

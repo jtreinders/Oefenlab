@@ -72,3 +72,21 @@ test('debat: een duidelijk antwoord helpt groepen dichtbij, ontwijken kost vertr
   const ex = M.exitpoll(s, M.uitslag(s).zetels);
   assert.equal(ex.reduce((a, b) => a + b, 0), 150);
 });
+
+test('havo/vwo: 9 thema\'s, 5 dimensies, en een uitslag van 150 zetels', () => {
+  const s = M.nieuwSpel({ seed: 'h', niv: 'havo' });
+  assert.equal(M.themas(s).length, 9);
+  assert.equal(M.dimensies(s).length, 5);
+  s.partijen.forEach(p => { assert.equal(p.prog.length, 9); assert.equal(M.positie(p).length, 5); });
+  for (let r = 0; r < 4; r++) M.speelRonde(s);
+  assert.equal(M.uitslag(s).zetels.reduce((a, b) => a + b, 0), 150);
+  assert.equal(M.compromis(s.partijen.slice(0, 3), [30, 30, 20]).length, 9);
+});
+
+test('meer spelers: speelRonde laat de computer niet spelen voor menselijke partijen', () => {
+  const s = M.nieuwSpel({ seed: 'm', partijSpeler: 'SF' });
+  const r = M.speelRonde(s, [0, 3]);
+  const namen = r.verslag.map(v => v.tekst).join(' ');
+  assert.ok(!namen.includes(s.partijen[0].naam + ':') && !namen.includes(s.partijen[3].naam + ':'));
+  assert.ok(namen.includes(s.partijen[1].naam));
+});
