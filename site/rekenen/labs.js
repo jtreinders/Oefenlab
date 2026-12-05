@@ -14,10 +14,10 @@ export const DOMEINEN = [
 const L = (id, titel, domein, vaardigheden, extra = {}) => ({id, titel, domein, vaardigheden:vaardigheden.split(' '), ...extra});
 
 export const LABS = [
- L('hele-getallen','Hele getallen','getallen','rk.g.001 rk.g.002 rk.g.003 rk.g.004 rk.g.005 rk.g.006'),
- L('optellen-aftrekken','Optellen en aftrekken','getallen','rk.g.007 rk.g.008 rk.g.009'),
- L('tafels','Tafels en vermenigvuldigen','getallen','a.mul rk.g.010 rk.g.012 a.missing'),
- L('delen','Delen en rest','getallen','a.divide rk.g.013 rk.g.014 a.remainder rk.g.017'),
+ L('hele-getallen','Hele getallen','getallen','rk.g.001 rk.g.002 rk.g.003 rk.g.004 rk.g.005 rk.g.006',{klaar:true}),
+ L('optellen-aftrekken','Optellen en aftrekken','getallen','rk.g.007 rk.g.008 rk.g.009',{klaar:true}),
+ L('tafels','Tafels en vermenigvuldigen','getallen','a.mul rk.g.010 rk.g.012 a.missing',{klaar:true}),
+ L('delen','Delen en rest','getallen','a.divide rk.g.013 rk.g.014 a.remainder rk.g.017',{klaar:true}),
  L('rekenregels','Rekenregels en volgorde','getallen','a.order rk.g.018 rk.g.019 a.context rk.g.020'),
  L('delers-veelvouden','Delers en veelvouden','getallen','rk.g.022 rk.g.023'),
  L('breuken','Breuken','getallen','b.recognize rk.g.024 rk.g.025 rk.g.054 b.equivalent b.simplify b.compare b.order rk.g.026',

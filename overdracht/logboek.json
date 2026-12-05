@@ -3198,5 +3198,28 @@
       "wiskunde/rekenlab/uitleg/speler.mjs",
       "wiskunde/rekenlab/uitleg/beelden-breuken.mjs"
     ]
+  },
+  {
+    "id": "rekenen-getallen-labs-1",
+    "publicatiedatum": null,
+    "titel": "Vier nieuwe rekenlabs: hele getallen, optellen, tafels en delen",
+    "omschrijving": "Bij Rekenen staan vier nieuwe labs: Hele getallen, Optellen en aftrekken, Tafels en vermenigvuldigen, en Delen en rest. De uitleg laat elke stap zien met een bewegende tekening: een plaatswaardekaart, een kolomsom, sprongen op de getallenlijn of groepjes in een rooster. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/hele-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1043
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/hele-getallen.html",
+      "rekenen/optellen-aftrekken.html",
+      "rekenen/tafels.html",
+      "rekenen/delen.html",
+      "wiskunde/rekenlab/uitleg/beelden-getallen.mjs"
+    ]
   }
 ]
