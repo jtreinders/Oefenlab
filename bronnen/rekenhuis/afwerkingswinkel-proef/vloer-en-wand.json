@@ -1,0 +1,116 @@
+{
+  "status": "Vastgelegd ontwerpregister; beschikbaarheid en prijzen per speelproef afzonderlijk bevestigen.",
+  "artikelen": [
+    {
+      "stijl": "retro-arcade",
+      "vloer": "Warm geolied notenparket",
+      "wand": "Crèmekleurig stucwerk met warme retrobanen"
+    },
+    {
+      "stijl": "cozy-nature",
+      "vloer": "Mat eiken planken",
+      "wand": "Warmwit pleisterwerk met saliegroene lambrisering"
+    },
+    {
+      "stijl": "hardcore-gaming",
+      "vloer": "Donker grafieten tegels",
+      "wand": "Antraciet panelen met rode lichtnaden"
+    },
+    {
+      "stijl": "urban-street",
+      "vloer": "Geleefd stadsparket",
+      "wand": "Baksteen en mat loftbeton"
+    },
+    {
+      "stijl": "garden",
+      "vloer": "Gras met een natuurstenen terras",
+      "wand": "Lage natuurlijke border langs de kavel",
+      "buiten": true
+    },
+    {
+      "stijl": "sport-stadion",
+      "vloer": "Donker geolied sportparket",
+      "wand": "Marineblauwe panelen met warme messing lijn"
+    },
+    {
+      "stijl": "neon-cyber",
+      "vloer": "Indigokleurige glanstegels",
+      "wand": "Donkere panelen met magenta lichtnaden"
+    },
+    {
+      "stijl": "japandi",
+      "vloer": "Mat bleke essenhouten vloer",
+      "wand": "Kalkpleister met een smalle houten lattenstrook"
+    },
+    {
+      "stijl": "tropical-beach",
+      "vloer": "Zandkleurig travertijn",
+      "wand": "Bamboe en gevlochten rotan met kalkpleister"
+    },
+    {
+      "stijl": "luxury-modern",
+      "vloer": "Licht geaderd marmer",
+      "wand": "Donker marmer met warme messing naden"
+    },
+    {
+      "stijl": "fantasy-magic",
+      "vloer": "Verweerde kasteelplavuizen",
+      "wand": "Gelaagde zandstenen kasteelmuur"
+    },
+    {
+      "stijl": "space-future",
+      "vloer": "Blauwgrijze zeshoekvloer",
+      "wand": "Lichtblauwe titaniumwanden"
+    },
+    {
+      "stijl": "cute-pastel",
+      "vloer": "Zachte crèmekleurige ronde mozaïektegels",
+      "wand": "Lavendel- en perzikpastel"
+    },
+    {
+      "stijl": "groen-wit-voetbal",
+      "vloer": "Warm eiken clubparket",
+      "wand": "Groene clubpanelen"
+    },
+    {
+      "stijl": "scandinavisch",
+      "vloer": "Bleek mat berkenparket",
+      "wand": "Licht kalkwit met grijsblauwe lambrisering"
+    },
+    {
+      "stijl": "industrieel",
+      "vloer": "Gepolijst fabrieksbeton",
+      "wand": "Dieprode baksteen met donker stalen afwerking"
+    },
+    {
+      "stijl": "klassiek",
+      "vloer": "Donker visgraatparket",
+      "wand": "Ivoorkleurige panelen met klassieke lijsten"
+    },
+    {
+      "stijl": "bohemian",
+      "vloer": "Warme handgemaakte terracottategels",
+      "wand": "Zandkleurig leem met een geschilderde accentband"
+    },
+    {
+      "stijl": "landelijk",
+      "vloer": "Geleefde brede eiken planken",
+      "wand": "Kalkwit met eenvoudige houten lambrisering"
+    },
+    {
+      "stijl": "sc-heerenveen",
+      "vloer": "Licht berkenparket",
+      "wand": "Blauw-witte panelen"
+    },
+    {
+      "stijl": "ajax",
+      "vloer": "Licht terrazzo",
+      "wand": "Witte wanden met rode middenbaan"
+    },
+    {
+      "stijl": "feyenoord",
+      "vloer": "Donker gerookte plankenvloer",
+      "wand": "Rood-witte wandpanelen met staal"
+    }
+  ]
+}
