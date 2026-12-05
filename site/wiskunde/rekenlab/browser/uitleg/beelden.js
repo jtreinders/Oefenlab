@@ -176,8 +176,8 @@ function rooster(it){
  for(let j = 0; j < R; j++) for(let i = 0; i < K; i++){
   const cx = x + i * cel + cel / 2, cy = y + j * cel + cel / 2;
   const v = vormen ? (vormen[n] || '') : vorm;
-  const klasse = n < kleur ? 'sb-vul' : 'sb-leeg';
-  if(v === 'rond' || v === 'r') s += `<circle class="${klasse} sb-celrand" cx="${r(cx)}" cy="${r(cy)}" r="${r(cel * .38)}"/>`;
+  const klasse = n < kleur || v === 'R' || v === 'V' ? 'sb-vul' : 'sb-leeg';
+  if(v === 'rond' || v === 'r' || v === 'R') s += `<circle class="${klasse} sb-celrand" cx="${r(cx)}" cy="${r(cy)}" r="${r(cel * .38)}"/>`;
   else if(v && v !== '-') s += `<rect class="${klasse} sb-celrand" x="${r(cx - cel * .4)}" y="${r(cy - cel * .4)}" width="${r(cel * .8)}" height="${r(cel * .8)}" rx="3"/>`;
   n++;
  }
@@ -380,7 +380,55 @@ function cilinder(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder};
+// Grafiek met assen, streepjes, reeksen (lijnen), staven en afleeslijnen.
+function grafiek(it){
+ const {x=90,y=40,b=420,h=160,minx=0,maxx=10,miny=0,maxy=10,stapx=1,stapy=1,xnaam='',ynaam='',reeksen=[],staven=[],lezen=[],punten=[],labelsy=true,labelsx=true,xlabels=null,zicht=1} = it;
+ const X = v => x + (v - minx) / (maxx - minx) * b, Y = v => y + h - (v - miny) / (maxy - miny) * h;
+ const getal = v => String(Math.round(v * 100) / 100).replace('.', ',');
+ const ax = Y(Math.min(Math.max(0, miny), maxy)), ay = X(Math.min(Math.max(0, minx), maxx));
+ let s = `<g opacity="${r(zicht)}">`;
+ for(let v = miny; v <= maxy + 1e-9; v += stapy) s += `<line class="sb-raster" x1="${r(x)}" y1="${r(Y(v))}" x2="${r(x + b)}" y2="${r(Y(v))}"/>`;
+ for(const {x: sx, v, t, nadruk, breedte = .6, basis = Math.max(miny, 0)} of staven){
+  const w = breedte * b / (maxx - minx);
+  s += `<rect class="${nadruk ? 'sb-vlak2' : 'sb-vul'} sb-celrand" x="${r(X(sx) - w / 2)}" y="${r(Y(Math.max(v, basis)))}" width="${r(w)}" height="${r(Math.abs(Y(basis) - Y(v)))}"/>`;
+  if(t) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r(X(sx))}" y="${r(Y(Math.max(v, basis)) - 6)}" text-anchor="middle">${esc(t)}</text>`;
+ }
+ s += `<line class="sb-as" x1="${r(x)}" y1="${r(ax)}" x2="${r(x + b + 10)}" y2="${r(ax)}"/><line class="sb-as" x1="${r(ay)}" y1="${r(y + h)}" x2="${r(ay)}" y2="${r(y - 8)}"/>`;
+ if(labelsx) for(const [v, t] of (xlabels || (() => { const l = []; for(let v = minx; v <= maxx + 1e-9; v += stapx) l.push([v, getal(v)]); return l; })())){
+  s += `<line class="sb-as" x1="${r(X(v))}" y1="${r(ax)}" x2="${r(X(v))}" y2="${r(ax + 5)}"/><text class="sb-klein" x="${r(X(v))}" y="${r(ax + 20)}" text-anchor="middle" style="font-size:14px">${esc(t)}</text>`;
+ }
+ if(labelsy) for(let v = miny; v <= maxy + 1e-9; v += stapy) s += `<text class="sb-klein" x="${r(ay - 8)}" y="${r(Y(v) + 5)}" text-anchor="end" style="font-size:14px">${getal(v)}</text>`;
+ if(xnaam) s += `<text class="sb-klein" x="${r(x + b + 14)}" y="${r(ax + 5)}" style="font-size:14px">${esc(xnaam)}</text>`;
+ if(ynaam) s += `<text class="sb-klein" x="${r(ay + 8)}" y="${r(y - 10)}" style="font-size:14px">${esc(ynaam)}</text>`;
+ for(const {punten: pp = [], nadruk, stippen, stippel} of reeksen){
+  if(pp.length > 1) s += `<path class="${nadruk ? 'sb-lijnnadruk' : stippel ? 'sb-hulplijn sb-stippel' : 'sb-grafieklijn'}" d="${pp.map(([a, c], i) => `${i ? 'L' : 'M'}${r(X(a))} ${r(Y(c))}`).join(' ')}"/>`;
+  if(stippen) for(const [a, c] of pp) s += `<circle class="sb-punt" cx="${r(X(a))}" cy="${r(Y(c))}" r="5"/>`;
+ }
+ for(const {x: lx, y: ly, t} of lezen){
+  s += `<path class="sb-hulplijn sb-stippel" d="M${r(X(lx))} ${r(ax)} L${r(X(lx))} ${r(Y(ly))} L${r(ay)} ${r(Y(ly))}"/>`;
+  s += `<circle class="sb-punt" cx="${r(X(lx))}" cy="${r(Y(ly))}" r="6"/>`;
+  if(t) s += `<text class="sb-klein sb-vet sb-nadruk" x="${r(X(lx) + 10)}" y="${r(Y(ly) - 8)}">${esc(t)}</text>`;
+ }
+ for(const {x: px, y: py, t, onder} of punten){
+  s += `<circle class="sb-punt" cx="${r(X(px))}" cy="${r(Y(py))}" r="6"/>`;
+  if(t) s += `<text class="sb-klein sb-vet sb-nadruk" x="${r(X(px))}" y="${r(Y(py) + (onder ? 24 : -10))}" text-anchor="middle">${esc(t)}</text>`;
+ }
+ return s + '</g>';
+}
+
+// Netwerk: knopen {n,x,y} en kanten {a,b,t,nadruk}.
+function graaf(it){
+ const {knopen=[],kanten=[],zicht=1} = it;
+ const k = new Map(knopen.map(n => [n.n, n]));
+ let s = `<g opacity="${r(zicht)}">`;
+ for(const {a, b, t, nadruk} of kanten){ const p = k.get(a), q = k.get(b); if(!p || !q) continue;
+  s += `<line class="${nadruk ? 'sb-lijnnadruk' : 'sb-lijn-dik'}" x1="${r(p.x)}" y1="${r(p.y)}" x2="${r(q.x)}" y2="${r(q.y)}"/>`;
+  if(t) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r((p.x + q.x) / 2)}" y="${r((p.y + q.y) / 2 - 8)}" text-anchor="middle">${esc(t)}</text>`; }
+ for(const {n, x: nx, y: ny, nadruk} of knopen) s += `<circle class="${nadruk ? 'sb-vlak2' : 'sb-leeg'} sb-celrand" cx="${r(nx)}" cy="${r(ny)}" r="18"/><text class="sb-klein sb-vet" x="${r(nx)}" y="${r(ny + 6)}" text-anchor="middle">${esc(n)}</text>`;
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder, grafiek, graaf};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');

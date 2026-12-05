@@ -141,5 +141,168 @@ export default {
    'Overstaand gedeeld door aanliggend: dat is de tangens.',
    'tan A = overstaand : aanliggend. Sinus = overstaand : schuin. Cosinus = aanliggend : schuin.'
   ]
+ },
+ 'c.read': {
+  titel: "Een tabel aflezen",
+  uitleg: "Een tabel heeft een rij voor x en een rij voor y. Zoek eerst de x die je nodig hebt. De y staat in dezelfde kolom.",
+  voorbeeld: "Bij x = 5 staat in de rij van y het getal 10. Dus bij x = 5 hoort y = 10.",
+  stappen: [
+   "Zoek in de bovenste rij x = 5.",
+   "Kijk recht eronder, in de rij van y.",
+   "Daar staat 10. Bij x = 5 hoort y = 10."
+  ]
+ },
+ 'c.interpret': {
+  titel: "Een grafiek aflezen",
+  uitleg: "Zoek de x op de x-as. Ga recht omhoog of omlaag tot je de grafiek raakt. Ga dan naar de y-as en lees de y af.",
+  voorbeeld: "Bij x = 4 raak je de grafiek op hoogte 4. Dus bij x = 4 hoort y = 4.",
+  stappen: [
+   "Zoek x = 4 op de x-as.",
+   "Ga recht omhoog tot je de grafiek raakt.",
+   "Ga vandaar naar links naar de y-as. Daar lees je y = 4."
+  ]
+ },
+ 'rk.b.019': {
+  stappen: [
+   "Zoek twee toppen na elkaar: bij 4 s en bij 16 s.",
+   "De periode is 16 − 4 = 12 seconden.",
+   "Hoogste punt 12 dm, laagste punt 4 dm. De amplitude is (12 − 4) : 2 = 4 dm."
+  ]
+ },
+ 'rk.b.022': {
+  stappen: [
+   "Om 10.00 uur is het 12 °C. Om 11.00 uur is het 16 °C.",
+   "De toename is 16 − 12 = 4 °C.",
+   "Om 10.30 uur ligt de lijn bij 14 °C. Dat is een schatting: op dat moment is niet gemeten."
+  ]
+ },
+ 'c.formula': {
+  titel: "Van formule naar tabel",
+  uitleg: "Een formule zegt wat je met x doet om y te krijgen. Vul elke x uit de tabel in de formule in. Reken eerst keer, dan plus.",
+  voorbeeld: "Bij y = 3 × x + 4 en x = 2 reken je 3 × 2 + 4 = 10. Zet 10 in de tabel onder x = 2.",
+  stappen: [
+   "Vul x = 2 in: 3 × 2 + 4 = 10.",
+   "Vul x = 3 en x = 5 in: 13 en 19.",
+   "Vul x = 8 in: 3 × 8 + 4 = 28."
+  ]
+ },
+ 'rk.b.014': {
+  stappen: [
+   "Lees uit de tekst: € 2 bij binnenkomst en € 3 per uur. Dus K = 2 + 3 × t.",
+   "Bij t = 0 is K = 2. Bij t = 2 is K = 2 + 6 = 8.",
+   "De punten (0; 2) en (2; 8) staan in de tabel én in de grafiek. Negatieve tijd past hier niet."
+  ]
+ },
+ 'rk.b.015': {
+  stappen: [
+   "Tarief A kost € 2 per uur. Tarief B kost € 3 start plus € 1 per uur.",
+   "Na 3 uur: A = 2 × 3 = 6 en B = 3 + 3 = 6. Even duur: het snijpunt.",
+   "Na 5 uur: A = 10 en B = 8. Na het snijpunt is B goedkoper."
+  ]
+ },
+ 'rk.b.016': {
+  stappen: [
+   "De hoeveelheid halveert elke dag. De factor is 0,5.",
+   "200 → 100 → 50 → 25.",
+   "In één keer: 200 × 0,5³ = 25 mg na drie dagen."
+  ]
+ },
+ 'rk.b.017': {
+  stappen: [
+   "Bij y = 4 × x² reken je eerst het kwadraat uit: 3² = 9.",
+   "Daarna keer 4: 4 × 9 = 36.",
+   "Bij x = 3 hoort y = 36. Bij een kwadratisch verband stijgt y steeds sneller."
+  ]
+ },
+ 'rk.b.018': {
+  stappen: [
+   "36 meter werk, 3 mensen: ieder 12 meter. 3 × 12 = 36.",
+   "6 mensen: ieder 36 : 6 = 6 meter. 6 × 6 = 36.",
+   "Het product x × y blijft 36. Dat heet omgekeerd evenredig."
+  ]
+ },
+ 'rk.b.035': {
+  stappen: [
+   "Haal aan beide kanten 4 weg: 3x + 4 = 19 wordt 3x = 15.",
+   "Deel beide kanten door 3: x = 5.",
+   "Controle: 3 × 5 + 4 = 19. Klopt."
+  ]
+ },
+ 'rk.b.036': {
+  stappen: [
+   "Kies wat x is: het aantal uren.",
+   "Vooraf € 7, en € 4 per uur: samen 7 + 4x.",
+   "De klant betaalt € 27: 7 + 4x = 27. Dan is 4x = 20 en x = 5 uur."
+  ]
+ },
+ 'rk.b.037': {
+  stappen: [
+   "Het model zegt: 5 × t liter. Na 10 minuten geeft dat 50 liter.",
+   "Het vat kan maar 40 liter bevatten. Na 8 minuten is het vol.",
+   "Na 8 minuten beschrijft het model de inhoud niet meer."
+  ]
+ },
+ 'rk.b.038': {
+  stappen: [
+   "Werk de haakjes weg: 3(x + 2) = 3x + 6.",
+   "Vergelijk met 3x + 2. Dat is niet hetzelfde.",
+   "Vul x = 0 in: 3(0 + 2) = 6, maar 3 × 0 + 2 = 2. Niet gelijkwaardig."
+  ]
+ },
+ 'rk.b.033': {
+  stappen: [
+   "Bereken de stappen: 11 − 8 = 3, 14 − 11 = 3, 17 − 14 = 3.",
+   "De regel is: tel steeds 3 op.",
+   "Het volgende getal is 17 + 3 = 20."
+  ]
+ },
+ 'rk.b.034': {
+  stappen: [
+   "Start met 4. Is 4 kleiner dan 11? Ja. Tel 3 op: 7.",
+   "7 is kleiner dan 11: 10. 10 is kleiner dan 11: 13.",
+   "13 is niet kleiner dan 11. Stop. De uitkomst is 13."
+  ]
+ },
+ 'rk.b.040': {
+  stappen: [
+   "Route A–B–D: 4 + 7 = 11 km.",
+   "Route A–C–D: 6 + 3 = 9 km.",
+   "9 km is minder dan 11 km. A–C–D is de kortste route."
+  ]
+ },
+ 'rk.b.023': {
+  stappen: [
+   "De sector is 72° van de hele cirkel van 360°.",
+   "72 : 360 = 0,20 = 20%.",
+   "Bij 150 keuzes hoort bij deze sector 0,20 × 150 = 30."
+  ]
+ },
+ 'rk.b.024': {
+  stappen: [
+   "Wat is je doel? Het aantal boeken per genre vergelijken.",
+   "Aantallen vergelijken: kies een staafdiagram.",
+   "Wil je het deel van het geheel laten zien? Kies dan een cirkeldiagram."
+  ]
+ },
+ 'rk.b.025': {
+  stappen: [
+   "Lees de echte getallen af: 98 en 102 bezoekers.",
+   "De as begint bij 96. Daardoor lijkt de ene staaf drie keer zo hoog.",
+   "Het echte verschil is 102 − 98 = 4 bezoekers."
+  ]
+ },
+ 'rk.b.027': {
+  stappen: [
+   "Groep 1: 4 lopers × 12 minuten = 48 minuten.",
+   "Groep 2: 6 lopers × 15 minuten = 90 minuten.",
+   "Samen 48 + 90 = 138 minuten voor 10 lopers. 138 : 10 = 13,8 minuten."
+  ]
+ },
+ 'rk.b.029': {
+  stappen: [
+   "Reeks A: 5, 6, 8, 9, 22. Grootste min kleinste: 22 − 5 = 17.",
+   "Reeks B: 6, 7, 8, 9, 10. Spreidingsbreedte: 10 − 6 = 4.",
+   "Allebei mediaan 8. Maar reeks A ligt veel verder uit elkaar."
+  ]
  }
 };

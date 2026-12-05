@@ -3284,5 +3284,26 @@
       "rekenen/cirkel.html",
       "wiskunde/rekenlab/uitleg/beelden-meten.mjs"
     ]
+  },
+  {
+    "id": "rekenen-verbanden-labs",
+    "publicatiedatum": null,
+    "titel": "Negen rekenlabs voor Verbanden",
+    "omschrijving": "Bij Rekenen staan negen nieuwe labs over verbanden: Tabellen, Assenstelsel en grafieken, Formules, Groei, Vergelijkingen, Patronen, Diagrammen, Gemiddelde en Kans. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een grafiek, een diagram of een netwerk. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "vak": "rekenen",
+    "lab": "rekenen/grafieken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1052
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/grafieken.html",
+      "rekenen/kans.html",
+      "wiskunde/rekenlab/uitleg/beelden-verbanden.mjs"
+    ]
   }
 ]
