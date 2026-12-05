@@ -280,7 +280,107 @@ function veelhoek(it){
  return s + '</g>';
 }
 
-export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek};
+// Cirkel met middelpunt en (optioneel) straal, diameter of boog in nadruk.
+function cirkel(it){
+ const {cx=300,cy=130,straal=70,vul=true,toon=[],boogVan=20,boogTot=80,labels=[],zicht=1} = it;
+ const p = g => [cx + straal * Math.cos(g * Math.PI / 180), cy - straal * Math.sin(g * Math.PI / 180)];
+ let s = `<g opacity="${r(zicht)}"><circle class="${vul ? 'sb-vlak1' : 'sb-leeg'} sb-rand" cx="${r(cx)}" cy="${r(cy)}" r="${r(straal)}"/>`;
+ if(toon.includes('straal')) s += `<line class="sb-lijnnadruk" x1="${r(cx)}" y1="${r(cy)}" x2="${r(cx + straal)}" y2="${r(cy)}"/>`;
+ if(toon.includes('diameter')) s += `<line class="sb-lijnnadruk" x1="${r(cx - straal)}" y1="${r(cy)}" x2="${r(cx + straal)}" y2="${r(cy)}"/>`;
+ if(toon.includes('boog')){ const [x1, y1] = p(boogVan), [x2, y2] = p(boogTot); s += `<path class="sb-lijnnadruk" d="M${r(x1)} ${r(y1)} A${r(straal)} ${r(straal)} 0 ${boogTot - boogVan > 180 ? 1 : 0} 0 ${r(x2)} ${r(y2)}"/>`; }
+ if(toon.includes('middelpunt') || toon.includes('straal')) s += `<circle class="sb-as-punt" cx="${r(cx)}" cy="${r(cy)}" r="4"/>`;
+ for(const {x: lx, y: ly, t, nadruk} of labels) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+// Hoek: twee benen vanuit een hoekpunt, hoeken in graden (0 = rechts, tegen de klok in).
+function hoek(it){
+ const {x=300,y=180,lengte=150,van=0,tot=60,boog=40,t='',recht=false,zicht=1,nadruk=true} = it;
+ const p = (g, l) => [x + l * Math.cos(g * Math.PI / 180), y - l * Math.sin(g * Math.PI / 180)];
+ const [ax, ay] = p(van, lengte), [bx, by] = p(tot, lengte);
+ let s = `<g opacity="${r(zicht)}"><path class="sb-lijn-dik" d="M${r(ax)} ${r(ay)} L${r(x)} ${r(y)} L${r(bx)} ${r(by)}"/>`;
+ if(recht){ const [c1x, c1y] = p(van, 18), [c2x, c2y] = p(tot, 18), [c3x, c3y] = [c1x + c2x - x, c1y + c2y - y];
+  s += `<path class="sb-lijnnadruk" d="M${r(c1x)} ${r(c1y)} L${r(c3x)} ${r(c3y)} L${r(c2x)} ${r(c2y)}"/>`; }
+ else if(Math.abs(tot - van) > .5){ const [x1, y1] = p(van, boog), [x2, y2] = p(tot, boog); const groot = Math.abs(tot - van) > 180 ? 1 : 0;
+  s += `<path class="${nadruk ? 'sb-lijnnadruk' : 'sb-hulplijn'}" d="M${r(x1)} ${r(y1)} A${r(boog)} ${r(boog)} 0 ${groot} ${tot > van ? 0 : 1} ${r(x2)} ${r(y2)}"/>`; }
+ if(t){ const m = (van + tot) / 2, [tx, ty] = p(m, boog + 26); s += `<text class="sb-klein sb-vet sb-nadruk" x="${r(tx)}" y="${r(ty + 6)}" text-anchor="middle">${esc(t)}</text>`; }
+ return s + '</g>';
+}
+
+// Assenstelsel met roosterlijnen en punten {px,py,t}; lijnen [{van:[px,py],naar:[px,py],stippel}].
+function assen(it){
+ const {x=180,y=20,cel=20,minx=-5,maxx=5,miny=-4,maxy=4,punten=[],lijnen=[],veelhoeken=[],zicht=1} = it;
+ const X = v => x + (v - minx) * cel, Y = v => y + (maxy - v) * cel;
+ let s = `<g opacity="${r(zicht)}">`;
+ for(let v = minx; v <= maxx; v++) s += `<line class="sb-raster" x1="${r(X(v))}" y1="${r(Y(miny))}" x2="${r(X(v))}" y2="${r(Y(maxy))}"/>`;
+ for(let v = miny; v <= maxy; v++) s += `<line class="sb-raster" x1="${r(X(minx))}" y1="${r(Y(v))}" x2="${r(X(maxx))}" y2="${r(Y(v))}"/>`;
+ if(minx <= 0 && maxx >= 0) s += `<line class="sb-as" x1="${r(X(0))}" y1="${r(Y(miny))}" x2="${r(X(0))}" y2="${r(Y(maxy))}"/>`;
+ if(miny <= 0 && maxy >= 0) s += `<line class="sb-as" x1="${r(X(minx))}" y1="${r(Y(0))}" x2="${r(X(maxx))}" y2="${r(Y(0))}"/>`;
+ for(const {punten: pp, nadruk} of veelhoeken) s += `<path class="${nadruk ? 'sb-vlak2' : 'sb-vlak1'} sb-celrand" d="${pp.map(([a, b], i) => `${i ? 'L' : 'M'}${r(X(a))} ${r(Y(b))}`).join(' ')} Z"/>`;
+ for(const {van: [a, b], naar: [c, d], stippel, pijl} of lijnen){
+  s += `<line class="${stippel ? 'sb-hulplijn sb-stippel' : 'sb-lijnnadruk'}" x1="${r(X(a))}" y1="${r(Y(b))}" x2="${r(X(c))}" y2="${r(Y(d))}"/>`;
+  if(pijl){ const h = Math.atan2(Y(d) - Y(b), X(c) - X(a)); const k = g => `${r(X(c) - 11 * Math.cos(h + g))} ${r(Y(d) - 11 * Math.sin(h + g))}`; s += `<path class="sb-pijlkop" d="M${r(X(c))} ${r(Y(d))} L${k(.45)} L${k(-.45)} z"/>`; }
+ }
+ for(const {px, py, t, onder} of punten){
+  s += `<circle class="sb-punt" cx="${r(X(px))}" cy="${r(Y(py))}" r="6"/>`;
+  if(t) s += `<text class="sb-klein sb-vet" x="${r(X(px) + 10)}" y="${r(Y(py) + (onder ? 20 : -8))}">${esc(t)}</text>`;
+ }
+ return s + '</g>';
+}
+
+// Balk in scheve projectie: l (breed), h (hoog), d (diep, getekend onder 45°).
+function blok(it){
+ const {x=200,y=200,l=120,h=80,d=50,labels=[],zicht=1,nadruk=''} = it;
+ const dx = d * .6, dy = d * .6;
+ const voor = `M${r(x)} ${r(y)} L${r(x + l)} ${r(y)} L${r(x + l)} ${r(y - h)} L${r(x)} ${r(y - h)} Z`;
+ const boven = `M${r(x)} ${r(y - h)} L${r(x + dx)} ${r(y - h - dy)} L${r(x + l + dx)} ${r(y - h - dy)} L${r(x + l)} ${r(y - h)} Z`;
+ const zij = `M${r(x + l)} ${r(y)} L${r(x + l + dx)} ${r(y - dy)} L${r(x + l + dx)} ${r(y - h - dy)} L${r(x + l)} ${r(y - h)} Z`;
+ let s = `<g opacity="${r(zicht)}">`;
+ s += `<path class="${String(nadruk).includes('voor') ? 'sb-vlak2' : 'sb-vlak1'} sb-celrand" d="${voor}"/>`;
+ s += `<path class="${String(nadruk).includes('boven') ? 'sb-vlak2' : 'sb-vlak3'} sb-celrand" d="${boven}"/>`;
+ s += `<path class="${String(nadruk).includes('zij') ? 'sb-vlak2' : 'sb-vlak3'} sb-celrand" d="${zij}"/>`;
+ for(const {x: lx, y: ly, t, nadruk: n} of labels) s += `<text class="sb-klein sb-vet${n ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+// Lijnen tekenen (los of als pad): [{x1,y1,x2,y2,nadruk}] plus labels.
+function lijnen(it){
+ const {lijnen: ll=[],labels=[],zicht=1} = it;
+ let s = `<g opacity="${r(zicht)}">`;
+ for(const {x1, y1, x2, y2, nadruk, stippel} of ll) s += `<line class="${nadruk ? 'sb-lijnnadruk' : stippel ? 'sb-hulplijn sb-stippel' : 'sb-lijn-dik'}" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}"/>`;
+ for(const {x: lx, y: ly, t, nadruk} of labels) s += `<text class="sb-klein sb-vet${nadruk ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+// Gradenboog: halve cirkel met streepjes per 10° en getallen per 30°.
+function gradenboog(it){
+ const {x=300,y=190,straal=150,zicht=1} = it;
+ const p = (g, l) => [x + l * Math.cos(g * Math.PI / 180), y - l * Math.sin(g * Math.PI / 180)];
+ let s = `<g opacity="${r(zicht)}"><path class="sb-vlak3 sb-celrand" d="M${r(x - straal)} ${r(y)} A${r(straal)} ${r(straal)} 0 0 1 ${r(x + straal)} ${r(y)} Z"/>`;
+ for(let g = 0; g <= 180; g += 10){ const [a, b] = p(g, straal), [c, d] = p(g, straal - (g % 30 ? 8 : 14)); s += `<line class="sb-celrand" x1="${r(a)}" y1="${r(b)}" x2="${r(c)}" y2="${r(d)}"/>`;
+  if(g % 30 === 0){ const [tx, ty] = p(g, straal - 30); s += `<text class="sb-klein" x="${r(tx)}" y="${r(ty + 6)}" text-anchor="middle" style="font-size:14px">${g}</text>`; } }
+ return s + `<circle class="sb-as-punt" cx="${r(x)}" cy="${r(y)}" r="4"/></g>`;
+}
+
+// Cilinder of kegel (rechtop): x,y = midden van het grondvlak.
+function cilinder(it){
+ const {x=200,y=190,straal=60,h=120,kegel=false,nadruk='',labels=[],zicht=1} = it;
+ const ry = straal * .3, top = y - h, nd = String(nadruk);
+ const ell = (cy, k) => `<ellipse class="${k} sb-celrand" cx="${r(x)}" cy="${r(cy)}" rx="${r(straal)}" ry="${r(ry)}"/>`;
+ let s = `<g opacity="${r(zicht)}">`;
+ if(kegel){
+  s += `<path class="${nd.includes('mantel') ? 'sb-vlak2' : 'sb-vlak1'} sb-celrand" d="M${r(x - straal)} ${r(y)} L${r(x)} ${r(top)} L${r(x + straal)} ${r(y)} A${r(straal)} ${r(ry)} 0 0 1 ${r(x - straal)} ${r(y)} Z"/>`;
+  s += `<path class="sb-hulplijn sb-stippel" d="M${r(x - straal)} ${r(y)} A${r(straal)} ${r(ry)} 0 0 1 ${r(x + straal)} ${r(y)}"/>`;
+ } else {
+  s += `<path class="${nd.includes('mantel') ? 'sb-vlak2' : 'sb-vlak1'} sb-celrand" d="M${r(x - straal)} ${r(top)} L${r(x - straal)} ${r(y)} A${r(straal)} ${r(ry)} 0 0 0 ${r(x + straal)} ${r(y)} L${r(x + straal)} ${r(top)}"/>`;
+  if(nd.includes('grondvlak')) s += ell(y, 'sb-vlak2') ; else s += `<path class="sb-hulplijn sb-stippel" d="M${r(x - straal)} ${r(y)} A${r(straal)} ${r(ry)} 0 0 1 ${r(x + straal)} ${r(y)}"/>`;
+  s += ell(top, nd.includes('grondvlak') ? 'sb-vlak2' : 'sb-vlak3');
+ }
+ for(const {x: lx, y: ly, t, nadruk: n} of labels) s += `<text class="sb-klein sb-vet${n ? ' sb-nadruk' : ''}" x="${r(lx)}" y="${r(ly)}" text-anchor="middle">${esc(t)}</text>`;
+ return s + '</g>';
+}
+
+export const bouwers = {strook, taart, getallenlijn, breuk, tekst, pijl, lijnstuk, kaart, kolomsom, rooster, vlak, regels, vtabel, dubbelstrook, veelhoek, cirkel, hoek, assen, blok, lijnen, gradenboog, cilinder};
 
 export function tekenScene(scene){
  const delen = (scene?.items || []).map(it => (bouwers[it.soort] || (() => ''))(it)).join('');

@@ -409,6 +409,76 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Meten en eenheden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Kies de juiste grootheid en eenheid, schat en lees meetschalen af. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-meten.jpg", bestand: "rekenen/meten.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Maten omrekenen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken lengte, gewicht, inhoud en oppervlakte om. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-maten-omrekenen.jpg", bestand: "rekenen/maten-omrekenen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Tijd en kalender", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Reken met de klok, tijdsduur en de kalender. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-tijd.jpg", bestand: "rekenen/tijd.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Omtrek en oppervlakte", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken omtrek en oppervlakte van rechthoeken, driehoeken en samengestelde figuren. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-omtrek-oppervlakte.jpg", bestand: "rekenen/omtrek-oppervlakte.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Cirkel", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Werk met straal, diameter, omtrek en oppervlakte van een cirkel. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-cirkel.jpg", bestand: "rekenen/cirkel.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Inhoud en oppervlak van lichamen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Bereken inhoud en buitenoppervlak van balken, prisma's, cilinders en kegels. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-inhoud.jpg", bestand: "rekenen/inhoud.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Ruimtefiguren en aanzichten", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Herken ruimtefiguren, teken aanzichten en controleer uitslagen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-ruimtefiguren.jpg", bestand: "rekenen/ruimtefiguren.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Lijnen, hoeken en figuren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Benoem figuren, meet hoeken en reken met hoeken. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-hoeken-figuren.jpg", bestand: "rekenen/hoeken-figuren.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Plaats, routes en symmetrie", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Beschrijf routes en spiegel en verschuif figuren in een rooster. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-plaats-symmetrie.jpg", bestand: "rekenen/plaats-symmetrie.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "meten",
+    titel: "Pythagoras en goniometrie", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Gebruik de stelling van Pythagoras en sinus, cosinus en tangens. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    plaatje: "img/rekenen-pythagoras.jpg", bestand: "rekenen/pythagoras.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Rekenhuis", soort: "Spel", tekst: "Test een rekenreeks, verdien munten en richt je eigen kamer in. Dit is de eerste proefversie.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
