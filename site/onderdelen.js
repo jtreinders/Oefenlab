@@ -1988,6 +1988,14 @@ window.ONDERDELEN = [
     tekst: "Gemeente, waterschap, provincie, Rijk en Europese Unie: wie is gekozen, wie bestuurt en wie gaat waarover?",
     plaatje: "img/bestuurslagen.jpg",
     bestand: "maatschappijleer/bestuurslagen/"
+  },
+
+  {
+    vak: "maatschappijleer", onderwerp: "politiek",
+    titel: "Rijksbegroting", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Jij bent minister van Financiën. Verdeel het geld, kies welke belastingen omhoog gaan en blijf binnen de Europese regels.",
+    plaatje: "img/rijksbegroting.jpg",
+    bestand: "maatschappijleer/rijksbegroting/"
   }
 
 

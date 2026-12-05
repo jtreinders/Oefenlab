@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rijksbegroting</title>
+<meta name="description" content="Maak zelf de Rijksbegroting: verdeel de uitgaven, kies welke belastingen omhoog of omlaag gaan en blijf binnen de Europese regels.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.stage{height:auto;min-height:0;padding:10px}
+.stage>svg{height:auto;max-height:min(52vh,420px)}
+.post{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+.post:first-of-type{border-top:0}
+.post .nm{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.post .bd{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.post .bd small{display:block;color:var(--muted);font-size:.8rem}
+.post input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--vak);min-height:32px}
+.post .vast{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+.pk{display:inline-block;width:.8em;height:.8em;border-radius:3px;border:1.3px solid #16233b;vertical-align:-1px}
+.meter{padding:2px 14px}
+.meter .rij{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums;margin:6px 0}
+.meter .b{position:relative;height:18px;border:1.3px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.meter .b span{display:block;height:100%}
+.meter .b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.hh{display:grid;gap:4px;padding:4px 14px 10px}
+.hh div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;font-size:.92rem}
+.hh b.pijl{text-align:center}
+.brief{border:2px solid #1e3a8a;border-radius:12px;padding:12px 14px;background:#eef2ff}
+.brief b{display:block;margin-bottom:4px}
+.uitd{display:grid;gap:8px}
+.uitd button{text-align:left;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font:inherit;cursor:pointer;display:flex;gap:10px;align-items:center}
+.uitd button[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
+.uitd .mk{font-weight:700;min-width:1.4em}
+@media (max-width:520px){.meter .rij{grid-template-columns:7.5em minmax(0,1fr) 4em}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="maatschappijleer">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Rijksbegroting <small>jij bent minister van Financiën</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo" aria-pressed="true">vmbo</button><button type="button" data-n="havo" aria-pressed="false">havo/vwo</button></div></div>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="De begroting in beeld">
+      <div class="stage" id="stage"><svg id="staven" viewBox="0 0 400 330" role="img" aria-label=""></svg></div>
+      <div class="meter" id="meters" aria-live="polite"></div>
+      <div class="hh" id="hh"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Cijfers.</b> Miljoenennota 2027 (Prinsjesdag 15 september 2026), afgerond op honderd miljoen: inkomsten 481,2 miljard, uitgaven 516,8 miljard, tekort van het Rijk 35,6 miljard. Bbp 2027 1.278 miljard, EMU-schuld 46,9% van het bbp. De indeling volgt de visuele samenvatting van de Miljoenennota: "Gemeenten en provincies" is het Gemeentefonds, Provinciefonds en Btw-compensatiefonds. Op vmbo-niveau zijn posten samengevoegd.</p>
+    <p><b>Vereenvoudigingen.</b> Het tekort in het lab is dat van het Rijk. Het officiële EMU-saldo (−2,9% bbp) telt ook gemeenten, provincies en waterschappen mee. Een verandering in procenten is een verandering in de opbrengst of de uitgaven, niet in een belastingtarief. Gedragseffecten (minder werken bij hogere belasting, meer groei door investeringen) zitten er niet in. De schuld na vier jaar is een rekenvoorbeeld: elk jaar hetzelfde saldo en 3% groei van het bbp per jaar. Het koopkrachtplaatje geeft alleen een richting (vooruit of achteruit) voor vier voorbeeldhuishoudens; het is geen CPB-berekening.</p>
+    <p><b>Europese regels.</b> Volgens de Europese begrotingsregels mag het tekort niet hoger zijn dan 3% van het bbp en de schuld niet hoger dan 60% van het bbp. Bij een te hoog tekort kan de Europese Commissie een procedure starten. Dan moet het land een plan maken om het tekort te verlagen.</p>
+    <p><b>Neutraliteit.</b> Er is geen "goede" begroting. Bij elke post staat wat meer en wat minder geld betekent. De uitdagingen in Oefenen vragen om een doel te halen, niet om een politieke keuze.</p>
+    <p><b>Bronnen.</b> Rijksfinanciën, <i>Bijlagen bij de Miljoenennota 2027</i> (tabel 1.1 en 1.2); Rijksoverheid, <i>Inkomsten en uitgaven Rijksbegroting 2027</i>; Rijksoverheid, visuele samenvatting Miljoenennota (Europese grenzen 3% en 60%).</p>
+  </details>
+</div>
+<script type="module">
+import {posten,bereken,koopkrachtWoord,HUISHOUDENS,EU_TEKORT,EU_SCHULD,BBP,BRON} from './begroting.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='rijksbegroting';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const mld=x=>x.toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=x=>x.toLocaleString('nl-NL',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const pct2=x=>x.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const KLEUR_IN=['#86198f','#a21caf','#c026d3','#7e22ce','#6d28d9','#4338ca','#1d4ed8','#0369a1'];
+const KLEUR_UIT=['#0f766e','#15803d','#4d7c0f','#a16207','#c2410c','#b91c1c','#9d174d','#475569','#64748b','#334155','#0e7490','#78716c','#1e293b'];
+
+/* ---------- niveau en tabbladen ---------- */
+let NIV=lees('niveau','vmbo')==='havo'?'havo':'vmbo';
+let W=lees('wijz-'+NIV,{});
+const zetNiv=n=>{NIV=n;bewaar('niveau',n);W=lees('wijz-'+n,{});document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===n)));};
+zetNiv(NIV);
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{zetNiv(b.dataset.n);render();});
+let TAB='vrij';const qp=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(qp))TAB=qp;
+function kiesTab(t){TAB=t;stop();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);
+  b.onkeydown=e=>{const t=['oefen','vrij','uitleg'],i=t.indexOf(b.dataset.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=t[(i+(e.key==='ArrowRight'?1:2))%3];kiesTab(n);document.querySelector(`nav.tabs [data-tab="${n}"]`).focus();}};});
+function render(){({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- het beeld ---------- */
+function beeld(r,{toonHH=true,nadruk=null}={}){
+  const H=330,top=26,bot=290,max=560,y=v=>bot-(v/max)*(bot-top),x0=[70,230],bw=110;
+  let s=`<line x1="40" y1="${bot}" x2="380" y2="${bot}" stroke="#16233b"/>`;
+  [0,100,200,300,400,500].forEach(v=>{s+=`<line x1="40" x2="380" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="36" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#475569">${v}</text>`;});
+  const stapel=(rijen,x,kleuren,soort)=>{let acc=0;rijen.forEach((p,i)=>{const h=(p.nieuw/max)*(bot-top),yy=y(acc+p.nieuw),dim=nadruk&&nadruk!==soort;
+    s+=`<rect x="${x}" y="${yy.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="${kleuren[i%kleuren.length]}" fill-opacity="${dim?.35:1}" stroke="#fff" stroke-width="1"><title>${esc(p.naam)}: ${mld(p.nieuw)} miljard</title></rect>`;
+    if(h>15)s+=`<text x="${x+bw/2}" y="${(yy+h/2+4).toFixed(1)}" font-size="${h>22?11:9}" fill="#fff" text-anchor="middle">${esc(p.naam.length>17?p.naam.slice(0,16)+'…':p.naam)}</text>`;acc+=p.nieuw;});return acc;};
+  const ti=stapel(r.ink,x0[0],KLEUR_IN,'in'),tu=stapel(r.uit,x0[1],KLEUR_UIT,'uit');
+  if(tu>ti){s+=`<rect x="${x0[0]}" y="${y(tu)}" width="${bw}" height="${(y(ti)-y(tu)).toFixed(1)}" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 3"/><text x="${x0[0]+bw/2}" y="${(y(tu)+y(ti))/2+4}" font-size="11" font-weight="700" fill="#b3261e" text-anchor="middle">tekort</text>`;}
+  else if(ti>tu){s+=`<rect x="${x0[1]}" y="${y(ti)}" width="${bw}" height="${(y(tu)-y(ti)).toFixed(1)}" fill="none" stroke="#17703f" stroke-width="2" stroke-dasharray="5 3"/><text x="${x0[1]+bw/2}" y="${(y(ti)+y(tu))/2+4}" font-size="11" font-weight="700" fill="#17703f" text-anchor="middle">overschot</text>`;}
+  s+=`<text x="${x0[0]+bw/2}" y="${bot+16}" font-size="12" font-weight="700" text-anchor="middle" fill="#16233b">Inkomsten ${mld(ti)}</text><text x="${x0[1]+bw/2}" y="${bot+16}" font-size="12" font-weight="700" text-anchor="middle" fill="#16233b">Uitgaven ${mld(tu)}</text>
+    <text x="40" y="14" font-size="11" fill="#475569">miljard euro</text>`;
+  $('#staven').innerHTML=s;
+  $('#staven').setAttribute('aria-label',`Inkomsten ${mld(ti)} miljard, uitgaven ${mld(tu)} miljard, ${r.saldo<0?'tekort':'overschot'} ${mld(Math.abs(r.saldo))} miljard.`);
+  const tek=Math.max(0,-r.saldoPct);
+  $('#meters').innerHTML=`<div class="rij"><b>${r.saldo<0?'Tekort':'Overschot'} (% bbp)</b><span class="b"><span style="width:${Math.min(100,tek/6*100)}%;background:${tek>EU_TEKORT?'#b3261e':'#86198f'}"></span><i style="left:${EU_TEKORT/6*100}%"></i></span><span>${pct(Math.abs(r.saldoPct))}</span></div>
+    <div class="rij"><b>Schuld na 4 jaar*</b><span class="b"><span style="width:${Math.min(100,r.schuld4Pct)}%;background:${r.schuld4Pct>EU_SCHULD?'#b3261e':'#475569'}"></span><i style="left:${EU_SCHULD}%"></i></span><span>${pct(r.schuld4Pct)}</span></div>
+    <p class="small">Streepje = Europese grens: tekort hoogstens 3%, schuld hoogstens 60% van het bbp. Schuld nu: ${pct(r.schuldPct)}. *Rekenvoorbeeld.</p>`;
+  $('#hh').innerHTML=toonHH?`<b>Wat merken huishoudens? <span class="small">(richting, geen precieze berekening)</span></b>${r.hh.map(h=>{const k=koopkrachtWoord(h.score);return `<div><b class="pijl">${k.p}</b><span>${esc(h.naam)}: ${k.t}</span></div>`;}).join('')}`:'';
+}
+
+/* ---------- schuifjes ---------- */
+function postHtml(p,r,i,kleuren){
+  const rij=(p.soort==='in'?r.ink:r.uit).find(x=>x.id===p.id);
+  const info=p.soort==='in'?esc(p.uitleg):`<b>Meer geld:</b> ${esc(p.meer)}<br><b>Minder geld:</b> ${esc(p.minder)}`;
+  return `<div class="post"><span class="nm"><i class="pk" style="background:${kleuren[i%kleuren.length]}"></i>${esc(p.naam)}${p.vast?'':`<details class="info"><summary aria-label="Uitleg bij ${esc(p.naam)}"><span aria-hidden="true">?</span></summary><div><p>${info}</p></div></details>`}</span>
+    <span class="bd">${mld(rij.nieuw)} mld<small>${rij.pct>0?'+':''}${rij.pct}%</small></span>
+    ${p.vast?'<span class="vast">Rente moet je betalen; die kun je niet zomaar verlagen.</span>':`<input type="range" min="-25" max="25" step="1" value="${rij.pct}" data-p="${p.id}" aria-label="${esc(p.naam)}: verandering in procenten" aria-valuetext="${rij.pct>0?'plus ':rij.pct<0?'min ':''}${Math.abs(rij.pct)} procent, ${mld(rij.nieuw)} miljard">`}</div>`;
+}
+function schuifjes(r,doel){
+  const P=posten(NIV);
+  return `<section class="card"><div class="kop"><h2>Inkomsten</h2><details class="info"><summary aria-label="Over de inkomsten"><span aria-hidden="true">?</span></summary><div><p>Schuif naar rechts: de overheid haalt meer op, dus mensen of bedrijven betalen meer belasting. Schuif naar links: minder belasting.</p></div></details></div>${P.inkomsten.map((p,i)=>postHtml(p,r,i,KLEUR_IN)).join('')}</section>
+    <section class="card"><div class="kop"><h2>Uitgaven</h2><details class="info"><summary aria-label="Over de uitgaven"><span aria-hidden="true">?</span></summary><div><p>Schuif naar rechts: meer geld voor dit onderwerp. Naar links: bezuinigen.</p></div></details></div>${P.uitgaven.map((p,i)=>postHtml(p,r,i,KLEUR_UIT)).join('')}</section>`;
+}
+function koppelSchuif(na){
+  document.querySelectorAll('input[data-p]').forEach(inp=>inp.oninput=()=>{W[inp.dataset.p]=+inp.value;if(!+inp.value)delete W[inp.dataset.p];bewaar('wijz-'+NIV,W);
+    const r=bereken(NIV,W);beeld(r);const post=inp.closest('.post');const rij=[...r.ink,...r.uit].find(x=>x.id===inp.dataset.p);
+    post.querySelector('.bd').innerHTML=`${mld(rij.nieuw)} mld<small>${rij.pct>0?'+':''}${rij.pct}%</small>`;inp.setAttribute('aria-valuetext',`${rij.pct} procent, ${mld(rij.nieuw)} miljard`);na?.(r);});
+}
+function briefHtml(r){
+  if(!r.teHoogTekort&&!r.teHogeSchuld)return '';
+  return `<div class="brief" role="status"><b>Brief uit Brussel</b>${r.teHoogTekort?`Het tekort is ${pct(-r.saldoPct)} van het bbp. Dat is meer dan de Europese grens van 3%. De Europese Commissie kan een procedure starten. Nederland moet dan een plan maken om het tekort te verlagen.`:''}${r.teHogeSchuld?` Als dit vier jaar zo doorgaat, komt de schuld boven de grens van 60% van het bbp.`:''}</div>`;
+}
+
+/* ---------- Vrij proberen ---------- */
+function renderVrij(){
+  const r=bereken(NIV,W);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Je begint met de echte begroting voor 2027 (${BRON}). Schuif met de inkomsten en uitgaven. Rechts zie je of de begroting klopt, of je binnen de Europese regels blijft en wat huishoudens ervan merken.</p></div></details></div>
+    <p>Jij bent minister van Financiën. Hier zijn geen opgaven en geen score. Ontdek wat er gebeurt als je keuzes maakt.</p>
+    <div id="brief">${briefHtml(r)}</div>
+    <div class="actions"><button type="button" class="btn sec" id="reset">Terug naar de echte begroting</button></div></section>
+    ${schuifjes(r)}`;
+  beeld(r);caption('Rijksbegroting 2027',`Inkomsten en uitgaven in miljarden euro. Bbp: ${BBP.toLocaleString('nl-NL')} miljard.`);
+  koppelSchuif(r2=>{$('#brief').innerHTML=briefHtml(r2);});
+  $('#reset').onclick=()=>{W={};bewaar('wijz-'+NIV,W);renderVrij();};
+}
+
+/* ---------- Oefenen: uitdagingen ---------- */
+const id=(havo,vmbo)=>NIV==='havo'?havo:vmbo;
+const UITD=[
+  {t:'Tekort onder de 2%',d:'Het tekort is bijna 3% van het bbp. Breng het onder de 2%.',ok:r=>-r.saldoPct<2,hint:'Je kunt meer belasting ophalen, minder uitgeven of allebei. Kijk welke posten groot zijn: daar maakt een klein percentage veel verschil.'},
+  {t:'Een sluitende begroting',d:'Zorg dat de inkomsten minstens zo groot zijn als de uitgaven.',ok:r=>r.saldo>=0,hint:'Het tekort is ruim 35 miljard. Zoek een combinatie van belastingverhogingen en bezuinigingen die daarbij optelt.'},
+  {t:'Meer geld voor de zorg',d:'Geef minstens 10% meer uit aan zorg, en blijf onder de Europese grens van 3%.',ok:r=>(W.zorg||0)>=10&&-r.saldoPct<=3,hint:'10% meer zorg kost ruim 12 miljard. Dat geld moet ergens anders vandaan komen.'},
+  {t:'Defensie omhoog',d:()=>`Verhoog ${NIV==='havo'?'Defensie':'Defensie en veiligheid'} met minstens 20%, zonder dat het tekort groter wordt dan nu.`,ok:r=>(W[id('defensie','defensie')]||0)>=20&&r.saldo>=-35.65,hint:'Zoek even veel geld als de verhoging kost. Kies zelf of je dat met belasting of bezuinigingen doet.'},
+  {t:'Minder btw',d:'Verlaag de btw met minstens 10% en blijf onder de 3% tekort.',ok:r=>(W.btw||0)<=-10&&-r.saldoPct<=3,hint:'Minder btw scheelt ruim 9 miljard aan inkomsten. Wie betaalt het verschil?'},
+  {t:'Kleiner tekort, niemand achteruit',d:'Maak het tekort kleiner dan 2%, zonder dat de alleenstaande met bijstand erop achteruitgaat.',ok:r=>-r.saldoPct<2&&r.hh[0].score>-0.4,hint:'Kijk naar posten die de alleenstaande met bijstand weinig merkt, zoals de winstbelasting van bedrijven of de belasting op hoge inkomens.'},
+];
+let U=lees('uitdaging',0);let KLAAR=lees('klaar',{});
+function renderOefen(){
+  const u=UITD[U]||UITD[0],r=bereken(NIV,W),dTekst=typeof u.d==='function'?u.d():u.d;
+  $('#left').innerHTML=`<section class="card"><h2>Uitdagingen</h2><p class="hand">Kies een uitdaging. Pas de begroting aan tot je het doel haalt en klik op Controleer. Er is niet één goed antwoord: er zijn veel manieren.</p>
+    <div class="uitd" role="group" aria-label="Uitdagingen">${UITD.map((x,i)=>`<button type="button" data-u="${i}" aria-pressed="${i===U}"><span class="mk">${KLAAR[NIV+'-'+i]?'✓':i+1}</span>${esc(x.t)}</button>`).join('')}</div></section>
+    <section class="card"><h2>${esc(u.t)}</h2><p>${esc(dTekst)}</p><p class="hand">${esc(u.hint)}</p>
+      <div class="actions"><button type="button" class="btn" id="controleer">Controleer</button><button type="button" class="btn sec" id="reset">Opnieuw</button></div><div class="fb" id="ufb" aria-live="polite"></div></section>
+    ${schuifjes(r)}`;
+  beeld(r);caption(u.t,dTekst);koppelSchuif();
+  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{U=+b.dataset.u;bewaar('uitdaging',U);W={};bewaar('wijz-'+NIV,W);renderOefen();});
+  $('#reset').onclick=()=>{W={};bewaar('wijz-'+NIV,W);renderOefen();};
+  $('#controleer').onclick=()=>{const r2=bereken(NIV,W),fb=$('#ufb');
+    if(u.ok(r2)){KLAAR[NIV+'-'+U]=true;bewaar('klaar',KLAAR);fb.className='fb good';
+      const vk=r2.hh.map(h=>`${h.naam.toLowerCase()}: ${koopkrachtWoord(h.score).t}`).join('; ');
+      fb.innerHTML=`<b>✓ Gelukt!</b> ${r2.saldo<0?'Tekort':'Overschot'}: ${pct2(Math.abs(r2.saldoPct))} van het bbp. Gevolgen: ${esc(vk)}. Iemand anders kan het doel op een heel andere manier halen. Welke keuze vind jij eerlijk?`;
+      document.querySelector(`[data-u="${U}"] .mk`).textContent='✓';}
+    else{fb.className='fb bad';fb.innerHTML=`<b>✗ Nog niet.</b> ${r2.saldo<0?'Het tekort is':'Het overschot is'} nu ${pct2(Math.abs(r2.saldoPct))} van het bbp. Kijk nog eens naar het doel.`;}};
+}
+
+/* ---------- Uitleg ---------- */
+const WALK=[
+  {t:'Wat is de Rijksbegroting?',p:'Elk jaar maakt de regering een plan voor het geld van het Rijk: de <b>Rijksbegroting</b>. De minister van Financiën biedt die aan op <b>Prinsjesdag</b>, de derde dinsdag van september, samen met de <b>Miljoenennota</b> (de uitleg).',n:null},
+  {t:'Waar komt het geld vandaan?',p:'Bijna al het geld komt uit <b>belastingen en premies</b>. De grootste zijn de inkomstenbelasting, de btw (belasting op wat je koopt) en de zorgpremies. In 2027 haalt het Rijk ongeveer 481 miljard euro op.',n:'in'},
+  {t:'Waar gaat het geld naartoe?',p:'Het meeste geld gaat naar <b>sociale zekerheid</b> (uitkeringen, AOW, toeslagen) en <b>zorg</b>. Samen is dat ongeveer de helft. Verder onder andere onderwijs, gemeenten en provincies, defensie en veiligheid. In 2027 geeft het Rijk ongeveer 517 miljard euro uit.',n:'uit'},
+  {t:'Tekort en schuld',p:'Geeft de overheid meer uit dan ze ophaalt, dan is er een <b>tekort</b>. Dat geld leent de overheid. Alle leningen samen zijn de <b>staatsschuld</b>. Over die schuld betaalt de overheid <b>rente</b>. In 2027 is het tekort van het Rijk ongeveer 36 miljard.',n:null},
+  {t:'Europese regels',p:'Landen van de Europese Unie hebben afgesproken: het tekort mag niet hoger zijn dan <b>3%</b> van het <b>bbp</b> (alles wat een land in een jaar verdient), en de schuld niet hoger dan <b>60%</b>. Gaat een land daaroverheen, dan kan de Europese Commissie een procedure starten.',n:null},
+  {t:'Keuzes: wie betaalt en wie merkt het?',p:'Elke keuze heeft gevolgen. Meer btw raakt mensen met weinig geld relatief hard, want zij geven bijna alles uit. Meer inkomstenbelasting raakt vooral hoge inkomens. Meer uitgaven aan uitkeringen helpen mensen met een uitkering, maar kosten belastinggeld. Partijen maken hier verschillende keuzes.',n:null},
+  {t:'De Tweede Kamer beslist',p:'De begroting is een wet. De <b>Tweede Kamer</b> mag hem veranderen en stemt erover; daarna de <b>Eerste Kamer</b>. Dat heet het <b>budgetrecht</b>: het parlement beslist over het geld van de overheid.',n:null},
+];
+let WI=0,speel=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stop(){clearTimeout(speel);speel=null;}
+function renderUitleg(){
+  const w=WALK[WI],r=bereken(NIV,{});
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WI+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WI?'done':''} ${i===WI?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WI+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WI===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WI===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card"><h2>Begrippen</h2><ul>
+      <li><b>Prinsjesdag:</b> de dag waarop de regering de begroting voor volgend jaar presenteert.</li>
+      <li><b>Miljoenennota:</b> de uitleg bij de Rijksbegroting.</li>
+      <li><b>Tekort:</b> de overheid geeft meer uit dan ze ophaalt. Het omgekeerde is een <b>overschot</b>.</li>
+      <li><b>Staatsschuld:</b> al het geld dat de overheid heeft geleend.</li>
+      <li><b>Bbp:</b> bruto binnenlands product, de waarde van alles wat in een jaar in Nederland wordt gemaakt en verdiend.</li>
+      <li><b>Koopkracht:</b> wat je met je geld kunt kopen.</li>
+      ${NIV==='havo'?'<li><b>Budgetrecht:</b> het recht van het parlement om over de begroting te beslissen.</li><li><b>EMU-saldo:</b> het saldo van de hele overheid (Rijk, gemeenten, provincies, waterschappen) volgens de Europese afspraken.</li>':''}
+    </ul></section>`;
+  beeld(r,{toonHH:WI===5,nadruk:w.n});caption(w.t,`${BRON}: inkomsten ${mld(r.inkomsten)}, uitgaven ${mld(r.uitgaven)} miljard.`);
+  const ga=i=>{WI=Math.max(0,Math.min(WALK.length-1,i));renderUitleg();};
+  $('#wvor').onclick=()=>{stop();ga(WI-1);};$('#wvol').onclick=()=>{stop();ga(WI+1);};
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stop();renderUitleg();return;}WI=0;const door=()=>{if(TAB!=='uitleg'){stop();return;}if(WI<WALK.length-1)speel=setTimeout(()=>{WI++;renderUitleg();door();},reduce?1500:5000);else{stop();renderUitleg();}};speel=1;renderUitleg();door();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&WI<WALK.length-1){stop();WI++;renderUitleg();}if(e.key==='ArrowLeft'&&WI>0){stop();WI--;renderUitleg();}});
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
