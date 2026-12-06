@@ -28,10 +28,11 @@ const urbanTrial=new URLSearchParams(location.search).get('urbanproef')==='1';
 const urbanExampleChoice=new URLSearchParams(location.search).get('urbanvoorbeeld');
 const urbanExample=urbanTrial&&!gardenTrial&&['1','atelier'].includes(urbanExampleChoice);
 const urbanAtelier=urbanExample&&urbanExampleChoice==='atelier';
-const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':'standard';
 const treeCandidate=!gardenTrial&&new URLSearchParams(location.search).get('boomkandidaat')==='1';
 const treeTrial=!gardenTrial&&new URLSearchParams(location.search).get('boomproef')==='1';
 const visualTrial=!gardenTrial&&(treeTrial||new URLSearchParams(location.search).get('ontwerpproef')==='1');
+// Historische proeven wisselen de vectorbronnen om; actuele WebP's hebben andere ankers.
+const profile=urbanTrial?'urban-trial':cozyTrial?'cozy-trial':gardenTrial?'garden-4d':visualTrial||treeCandidate?'illustratieproef':'standard';
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const docent=params.get('docent')==='1';

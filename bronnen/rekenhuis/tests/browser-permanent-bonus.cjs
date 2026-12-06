@@ -37,10 +37,16 @@ module.exports=async function(){
     return (await receiveResult(localStorage,input)).result.receipt;
    });
    assert.equal(first.bonus.bps,11500);assert.equal(first.bonus.remainderAfter,4500);assert.equal(first.extra,6);
-   await p.reload();await ready();assert.match(await p.locator('#pupil-reward').innerText(),/Permanente bonus ×1,15/);assert.match(await p.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
+   await p.reload();await ready();
+   const bonus=p.locator('#pupil-reward');
+   assert.equal(await bonus.isVisible(),false,'Boosters blijft op het beginscherm dicht');
+   await p.getByText('Boosters',{exact:true}).click();
+   await bonus.filter({hasText:/Permanente bonus ×1,15/}).waitFor({state:'visible'});
+   assert.match(await p.locator('#pupil-reward').innerText(),/Permanente bonus ×1,15/);assert.match(await p.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
    await p.locator('.album-overview>summary').focus();await p.keyboard.press('Enter');assert.match(await p.locator('#album-overview').innerText(),/Permanente muntbonus · ×1,15/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(process.env.REKENHUIS_SCREENSHOT_DIR){fs.mkdirSync(process.env.REKENHUIS_SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.REKENHUIS_SCREENSHOT_DIR,'bonus-'+width+'.png'),fullPage:true});}
    const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
+   await p.getByText('Opslaan',{exact:true}).click();
    const download=p.waitForEvent('download');await p.locator('#export').click();const backup=await (await download).path();
    const other=await ctx.newPage();await other.goto(base+'/wiskunde/rekenhuis/');await other.locator('#world .tile').first().waitFor();
    // Two browser tabs race on the same real Web Lock, with a non-zero carried fraction.

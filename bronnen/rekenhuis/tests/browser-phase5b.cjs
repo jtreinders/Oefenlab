@@ -54,7 +54,7 @@ const out=process.env.REKENHUIS_SCREENSHOT_DIR;if(out)fs.mkdirSync(out,{recursiv
   s=await state(p);assert.equal(s.inventory[0].placement.x,2);assert.equal(s.inventory[0].placement.y,2);await shot(p,'geplaatst-'+width);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'geen horizontale overloop');
   await p.reload();await p.locator('#world .tile').first().waitFor();assert.deepEqual(await state(p),s);assert.equal(await p.locator('#coins').innerText(),'51');
-  await p.getByRole('link',{name:/Terug naar rekenen/}).tap();await confirmed(p);assert.deepEqual(await labstate(p),progress);assert.deepEqual(await state(p),s);
+  await p.locator('.huis-acties').getByRole('link',{name:'Rekenen',exact:true}).tap();await confirmed(p);assert.deepEqual(await labstate(p),progress);assert.deepEqual(await state(p),s);
   await p.locator('#again').tap();await series(p);await confirmed(p);s=await state(p);assert.equal(s.earnedCoins,60);assert.equal(s.coins,81);assert.equal(s.receipts.length,2);await shot(p,'tweede-reeks-'+width);
   await ctx.close();console.log(width+'px + touch: 20 zichtbare sommen, hervatten, resultaat 30, saldo 55, plant -4, plaatsing, beide herladen, tweede beloning +30 = saldo 81');
  }
