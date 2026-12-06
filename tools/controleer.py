@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 
 
 class CanonicalTag(HTMLParser):
-    """Een canonical is metadata en laadt geen externe bron."""
+    """Een canonical of hreflang-link is metadata en laadt geen externe bron."""
     def __init__(self, tag, url):
         super().__init__()
         self.geldig = False
@@ -20,8 +20,14 @@ class CanonicalTag(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        self.geldig = (tag == 'link' and attrs.get('rel', '').lower().split() == ['canonical']
-                       and attrs.get('href') == self.url)
+        rel = attrs.get('rel', '').lower().split()
+        href = attrs.get('href') or ''
+        eigen_canonical = rel == ['canonical'] and href == self.url
+        # hreflang: alleen naar een html-pagina van deze site, nooit stylesheet/preload
+        taalvariant = (rel == ['alternate'] and attrs.get('hreflang') in ('nl', 'en')
+                       and href.startswith('https://jtreinders.nl/') and href.endswith('.html')
+                       and set(attrs) <= {'rel', 'hreflang', 'href'})
+        self.geldig = tag == 'link' and (eigen_canonical or taalvariant)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 ROOT = os.path.normpath(ROOT)
@@ -93,6 +99,15 @@ def controleer_straling():
 
 controleer_straling()
 
+# Sitemap en canonicals: elke tegel in de sitemap, elke sitemappagina een eigen canonical.
+_vb = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vindbaarheid_site.py'), '--check'],
+                     capture_output=True, text=True)
+for _regel in _vb.stdout.splitlines():
+    if _regel.startswith('FOUT '):
+        fout('vindbaarheid', _regel[5:] + ' (los op met: python3 tools/vindbaarheid_site.py)')
+if _vb.returncode not in (0, 1):
+    fout('vindbaarheid', 'tools/vindbaarheid_site.py faalde: ' + (_vb.stderr.strip()[-200:] or 'onbekende fout'))
+
 alle_html = []
 for d, _, files in os.walk(ROOT):
     for f in files:
@@ -125,8 +140,8 @@ for rel in alle_html:
             continue                                    # gewone link naar een andere site
         tag_einde = s.find('>', m.end())
         canonical = 'https://jtreinders.nl/' + ('' if rel == 'index.html' else rel)
-        if url == canonical and CanonicalTag(s[tag_begin:tag_einde + 1], canonical).geldig:
-            continue                                    # uitsluitend eigen canonical, geen stylesheet/preload
+        if CanonicalTag(s[tag_begin:tag_einde + 1], canonical).geldig:
+            continue                                    # eigen canonical of hreflang, geen stylesheet/preload
         if not EXTERN_TOEGESTAAN.match(url):
             fout(rel, f'laadt iets van buiten: {url[:90]}')
     for verboden in ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com']:

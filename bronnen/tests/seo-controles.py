@@ -85,6 +85,7 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     (repo/'tools').mkdir()
     shutil.copyfile(ROOT/'tools/controleer.py', repo/'tools/controleer.py')
     shutil.copyfile(ROOT/'tools/logboek.py', repo/'tools/logboek.py')
+    shutil.copyfile(ROOT/'tools/vindbaarheid_site.py', repo/'tools/vindbaarheid_site.py')
     (repo/'overdracht').mkdir()
     shutil.copyfile(ROOT/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     home = repo/'site/index.html'
@@ -92,12 +93,35 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     cases = [('', True), ('<link rel="stylesheet" href="https://jtreinders.nl/">', False),
              ('<link rel="canonical stylesheet" href="https://jtreinders.nl/">', False),
              ('<script src="https://jtreinders.nl/"></script>', False),
-             ('<link rel="canonical" href="https://example.org/">', False)]
+             ('<link rel="canonical" href="https://example.org/">', False),
+             ('<link rel="alternate" hreflang="en" href="https://jtreinders.nl/natuurkunde/reflections-en.html">', True),
+             ('<link rel="alternate" hreflang="en" href="https://example.org/a.html">', False),
+             ('<link rel="alternate stylesheet" hreflang="en" href="https://jtreinders.nl/a.html">', False),
+             ('<link rel="alternate" hreflang="en" href="https://jtreinders.nl/x.css">', False)]
     for snippet, valid in cases:
         home.write_text(original.replace('</head>', snippet+'</head>'))
         r = subprocess.run([sys.executable, str(repo/'tools/controleer.py')], capture_output=True, text=True)
         assert (r.returncode == 0) == valid, r.stdout+r.stderr
-print('PASS canonical-metadata toegestaan; externe scripts/stylesheets en fout domein afgekeurd')
+print('PASS canonical- en hreflang-metadata toegestaan; externe scripts/stylesheets en fout domein afgekeurd')
+
+# Een nieuwe tegel zonder sitemapregel en een sitemappagina zonder canonical worden gemeld.
+with tempfile.TemporaryDirectory(prefix='oefenlab-vindbaar-') as temp:
+    repo = Path(temp)
+    shutil.copytree(SITE, repo/'site')
+    (repo/'tools').mkdir()
+    shutil.copyfile(ROOT/'tools/vindbaarheid_site.py', repo/'tools/vindbaarheid_site.py')
+    tool = [sys.executable, str(repo/'tools/vindbaarheid_site.py')]
+    assert subprocess.run(tool + ['--check'], capture_output=True).returncode == 0
+    sm = repo/'site/sitemap.xml'
+    sm.write_text(re.sub(r'\s*<url>\s*<loc>https://jtreinders.nl/wiskunde/oppervlaktelab.html</loc>\s*</url>', '', sm.read_text()))
+    lab = repo/'site/wiskunde/geodriehoek.html'
+    lab.write_text(re.sub(r'<link rel="canonical"[^>]*>\n?', '', lab.read_text()))
+    r = subprocess.run(tool + ['--check'], capture_output=True, text=True)
+    assert r.returncode == 1 and 'oppervlaktelab.html' in r.stdout and 'geodriehoek.html mist' in r.stdout, r.stdout
+    assert subprocess.run(tool, capture_output=True).returncode == 0
+    assert subprocess.run(tool + ['--check'], capture_output=True).returncode == 0
+    assert lab.read_text().count('rel="canonical"') == 1
+print('PASS ontbrekende sitemapregel en canonical worden gemeld en hersteld')
 
 if '--live' in sys.argv:
     targets = sorted(set(urls + [ORIGIN+r for r, p in pages.items() if p.redirect]

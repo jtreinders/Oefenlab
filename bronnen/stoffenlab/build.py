@@ -45,6 +45,7 @@ if sys.argv[1:] and not CHECK: sys.exit('Gebruik: python3 build.py [--check]   (
 out=pathlib.Path(tempfile.mkdtemp(prefix='stoffenlab-check-')) if CHECK else root/'out'
 for aid,(vak,t,sub,desc,nxt) in APPS.items():
   h=shell.replace('<title>Stoffen</title>',f'<title>{t}</title>')
+  h=h.replace(f'<title>{t}</title>\n',f'<title>{t}</title>\n<link rel="canonical" href="https://jtreinders.nl/{vak}/{aid}.html">\n',1)  # eigen adres voor zoekmachines
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
   h=h.replace('Stoffen <small>stoffen, mengsels &amp; fasen</small>',f'{t} <small>{sub}</small>')
   h=h.replace('<body>',f'<body data-vak="{vak}">')
