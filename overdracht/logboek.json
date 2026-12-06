@@ -3671,5 +3671,26 @@
       "natuurkunde/schakelingenlab/schakelingenlab.html",
       "natuurkunde/straling/animatie.html"
     ]
+  },
+  {
+    "id": "chemisch-rekenen-vwo",
+    "publicatiedatum": null,
+    "titel": "Chemisch rekenen nu ook voor havo/vwo",
+    "omschrijving": "Reken met de mol: molaire massa, dichtheid, aantal deeltjes, molariteit, significante cijfers en rekenen aan reacties met overmaat. Het rekenschema laat bij elke stap zien welke weg je neemt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Chemisch rekenen (havo/vwo)",
+    "url": "scheikunde/chemisch-rekenlab/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      1124
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/chemisch-rekenlab/vwo.html",
+      "scheikunde/chemisch-rekenlab/vwo-app.js",
+      "toetslab/banken/chemisch-rekenen-vwo.vragen.js"
+    ]
   }
 ]
