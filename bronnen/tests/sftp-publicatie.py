@@ -10,6 +10,7 @@ import stat
 import tempfile
 import threading
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import functools
@@ -34,6 +35,12 @@ class Disk:
         return self.root / path.lstrip('/')
     def lstat(self, path):
         return self.path(path).lstat()
+    def listdir_attr(self, path):
+        uit = []
+        for kind in sorted(self.path(path).iterdir()):
+            st = kind.lstat()
+            uit.append(SimpleNamespace(filename=kind.name, st_mode=st.st_mode, st_size=st.st_size))
+        return uit
     def open(self, path, mode):
         if self.fail == 'write' and 'w' in mode:
             # Laat een werkelijk gedeeltelijk tijdelijk bestand achter.
@@ -191,6 +198,29 @@ class Tests(unittest.TestCase):
         p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'grondig', hulp)
         self.assertEqual(verzameld, {'index.html'})
         self.assertEqual((self.root / 'httpdocs/index.html').read_bytes(), b'new')
+    def test_grondig_vergelijkt_grootte_van_alles_en_bytes_binnen_budget(self):
+        self.publish()
+        (self.root / 'httpdocs/lab/a.js').write_bytes(b'groter!')   # andere grootte
+        (self.root / 'httpdocs/index.html').write_bytes(b'NEW')       # zelfde grootte
+        # Budget 0: geen bytes lezen, wel alle groottes; afwijkende grootte wordt hersteld.
+        verzameld = set()
+        with patch('builtins.print') as uit:
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'grondig', (), 0)
+        self.assertEqual(verzameld, {'lab/a.js'})
+        self.assertIn('Bytes gecontroleerd: 0 van', ' '.join(str(c.args[0]) for c in uit.call_args_list))
+        # Zonder budgetgrens wordt ook de gelijke grootte op bytes gevonden.
+        verzameld = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'grondig')
+        self.assertEqual(verzameld, {'index.html'})
+    def test_grondig_gebruikt_ook_afwijking_in_online_manifest(self):
+        self.publish()
+        manifest = self.root / 'httpdocs/versie.json'
+        data = json.loads(manifest.read_text())
+        data['sha256']['lab/a.js'] = '0' * 64
+        manifest.write_text(json.dumps(data))
+        verzameld = set()
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, verzameld, 'grondig', (), 0)
+        self.assertEqual(verzameld, {'lab/a.js'})
     def test_onbekende_vergelijking_geweigerd(self):
         with self.assertRaises(SystemExit):
             p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'half')
@@ -237,6 +267,16 @@ class Tests(unittest.TestCase):
     def test_real_sftp_protocol(self):
         disk = self.disk
         class Interface(paramiko.SFTPServerInterface):
+            def list_folder(self, path):
+                try:
+                    uit = []
+                    for kind in sorted(disk.path(path).iterdir()):
+                        a = paramiko.SFTPAttributes.from_stat(kind.lstat())
+                        a.filename = kind.name
+                        uit.append(a)
+                    return uit
+                except OSError as e:
+                    return paramiko.SFTPServer.convert_errno(e.errno)
             def lstat(self, path):
                 try:
                     return paramiko.SFTPAttributes.from_stat(disk.lstat(path))

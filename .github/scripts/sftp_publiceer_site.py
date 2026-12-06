@@ -15,12 +15,15 @@ import errno
 import json
 import socket
 import time
+import random
+import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 import posixpath
 import stat
+import sys
 import subprocess
 from pathlib import Path
 
@@ -148,22 +151,68 @@ def status_grondig(sftp, dest, rel, info):
     return ('gelijk' if zelfde else 'gewijzigd'), attrs.st_mode
 
 
-def vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients=()):
-    """Leest echte serverbytes; verdeelt het werk over de extra SFTP-kanalen."""
-    taken = [rel for rel in lokaal if posixpath.dirname(rel) in bestaande_mappen]
-    uitkomst = {rel: ('nieuw', None) for rel in lokaal if rel not in taken}
+def lees_mappen(sftp, dest, mappen, hulpclients=()):
+    """Eén listdir per map (verdeeld over de kanalen): {rel: attrs} van alles op de server."""
     clients = [sftp, *hulpclients]
-    groepen = [taken[i::len(clients)] for i in range(len(clients))]
+    groepen = [mappen[i::len(clients)] for i in range(len(clients))]
 
     def werk(client, groep):
-        return {rel: status_grondig(client, dest, rel, lokaal[rel]) for rel in groep}
+        gevonden = {}
+        for rel in groep:
+            for attrs in client.listdir_attr(posixpath.join(dest, rel) if rel else dest):
+                gevonden[posixpath.join(rel, attrs.filename) if rel else attrs.filename] = attrs
+        return gevonden
 
-    if len(clients) == 1:
-        uitkomst.update(werk(sftp, taken))
-    else:
-        with ThreadPoolExecutor(max_workers=len(clients)) as pool:
-            for deel in pool.map(werk, clients, groepen):
-                uitkomst.update(deel)
+    server = {}
+    with ThreadPoolExecutor(max_workers=len(clients)) as pool:
+        for deel in pool.map(werk, clients, groepen):
+            server.update(deel)
+    return server
+
+
+def vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients=(), online=None, bytebudget=None):
+    """Bestaan, soort en grootte van álle bestanden; bytes van zoveel mogelijk bestanden.
+
+    De site is te groot (ca. 500 MB) om elke nacht helemaal terug te lezen. Daarom:
+    elke map één listdir; elk bestand op grootte vergelijken; daarna echte bytes van
+    willekeurig gekozen bestanden zolang het tijdsbudget het toelaat.
+    """
+    server = lees_mappen(sftp, dest, sorted(bestaande_mappen), hulpclients)
+    uitkomst, kandidaten = {}, []
+    for rel, info in lokaal.items():
+        attrs = server.get(rel)
+        if attrs is None:
+            uitkomst[rel] = ('nieuw', None)
+        elif not stat.S_ISREG(attrs.st_mode):
+            raise ValueError("Doelbestand is geen gewoon bestand")
+        elif attrs.st_size != info['grootte'] or (online and online.get(rel) not in (None, info['sha256'])):
+            uitkomst[rel] = ('gewijzigd', attrs.st_mode)
+        else:
+            uitkomst[rel] = ('gelijk', attrs.st_mode)
+            kandidaten.append(rel)
+
+    random.shuffle(kandidaten)
+    einde = None if bytebudget is None else time.monotonic() + bytebudget
+    clients = [sftp, *hulpclients]
+    rij = iter(kandidaten)
+    slot = threading.Lock()
+    gecontroleerd = [0]
+
+    def werk(client):
+        while einde is None or time.monotonic() < einde:
+            with slot:
+                rel = next(rij, None)
+            if rel is None:
+                return
+            info = lokaal[rel]
+            if remote_hash(client, posixpath.join(dest, rel), info['grootte']) != info['sha256']:
+                uitkomst[rel] = ('gewijzigd', uitkomst[rel][1])
+            with slot:
+                gecontroleerd[0] += 1
+
+    with ThreadPoolExecutor(max_workers=len(clients)) as pool:
+        list(pool.map(werk, clients))
+    print(f"Bytes gecontroleerd: {gecontroleerd[0]} van {len(kandidaten)} bestanden met gelijke grootte.")
     return uitkomst
 
 
@@ -185,7 +234,8 @@ def vergelijk_snel(sftp, dest, lokaal, online):
     return uitkomst
 
 
-def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking="grondig", hulpclients=()):
+def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking="grondig", hulpclients=(),
+               bytebudget=None):
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
     if vergelijking not in VERGELIJKINGEN:
@@ -198,7 +248,7 @@ def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking=
     lokaal = lokale_bestanden()
     start = time.monotonic()
 
-    online = lees_online_manifest(sftp, dest) if vergelijking == 'snel' else None
+    online = lees_online_manifest(sftp, dest)
     if vergelijking == 'snel' and online is None:
         print("Online manifest ontbreekt of klopt niet: grondige vergelijking.")
         vergelijking = 'grondig'
@@ -211,7 +261,7 @@ def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking=
         bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(te_doen), schrijven)
     else:
         bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(lokaal), schrijven)
-        uitkomst = vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients)
+        uitkomst = vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients, online, bytebudget)
 
     nieuw, gewijzigd, gelijk = [], [], 0
     for rel, info in lokaal.items():
@@ -264,6 +314,8 @@ def tijdelijk_netwerkprobleem(fout, paramiko):
 def main():
     import paramiko
 
+    sys.stdout.reconfigure(line_buffering=True)  # Voortgang direct zichtbaar in de Actions-log.
+
     modus = os.environ.get("PUBLICATIE_MODUS", "proefrun")
     if modus == "publiceren" and os.environ.get("DEPLOY_CONFIRM") != "PUBLICEREN":
         raise SystemExit("Publicatie niet bevestigd: vul PUBLICEREN in.")
@@ -282,7 +334,7 @@ def main():
     uitvoer = os.environ.get("GEWIJZIGD_UITVOER")
     for poging in range(4):
         try:
-            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking)
+            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking, BYTEBUDGET)
             if uitvoer:
                 # Voor IndexNow: alleen bestanden die deze run echt heeft vervangen.
                 Path(uitvoer).write_text(''.join(rel + '\n' for rel in sorted(geschreven)))
@@ -297,7 +349,11 @@ def main():
 HULPKANALEN = 5  # Extra SFTP-kanalen voor de grondige vergelijking (alleen lezen).
 
 
-def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijking="grondig"):
+# Grondig: maximaal zoveel seconden echte bytes teruglezen (de job mag 30 minuten duren).
+BYTEBUDGET = 15 * 60
+
+
+def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijking="grondig", bytebudget=None):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / ".ssh" / "known_hosts"))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -321,7 +377,7 @@ def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijk
                     kanaal.get_channel().settimeout(30)
                     hulp.append(kanaal)
                 print(f"SFTP-kanalen voor vergelijken: {1 + len(hulp)}")
-            publiceer(sftp, dest, modus, commit, verzamel, vergelijking, hulp)
+            publiceer(sftp, dest, modus, commit, verzamel, vergelijking, hulp, bytebudget)
         finally:
             for kanaal in hulp:
                 kanaal.close()
