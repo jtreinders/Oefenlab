@@ -231,3 +231,17 @@ footer p + p { margin-top: 8px; }
 .nieuw-datum { font-weight: 700; background: var(--tool-card); }
 @media (max-width: 940px) { .kaart-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .kaart-rij { grid-template-columns: minmax(0, 1fr); } }
+
+/* Smalle schermen en 200% zoom (#1098): lange woorden mogen afbreken en niets heeft een vaste minimumbreedte,
+   zodat de pagina ook bij 320 px en 200% zoom (160 px breed) niet zijwaarts scrolt. */
+.tool-card, .vak-tegel, .filter-grid label, .tile, #zoekresultaten h2, .topic-heading { overflow-wrap: anywhere; }
+.pill { white-space: normal; }
+.subject-info-link { width: fit-content; }
+@media (min-width: 641px) { .home-header-inner { flex-wrap: wrap; } }
+@media (max-width: 260px) {
+  .wrap, .search-card { padding-inline: 8px; }
+  .field { min-width: 0; }
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .tool-card img { display: none; }
+}
