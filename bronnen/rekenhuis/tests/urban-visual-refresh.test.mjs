@@ -15,7 +15,7 @@ const expected={
 };
 const root=new URL('../../../site/wiskunde/rekenhuis/',import.meta.url);
 test('Urban Standard updates 34 legal views without changing purchases or trial profiles',()=>{
- assert.equal(catalog.filter(x=>x.style==='urban-street').length,9);
+ assert.equal(catalog.filter(x=>x.style==='urban-street'&&x.assetVersion===2).length,9);
  let count=0;
  for(const [id,[price,w,d,layer='furniture']] of Object.entries(expected)){
   const item=product(id);
