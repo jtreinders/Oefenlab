@@ -306,6 +306,7 @@ function buildToolbox() {
     for (const type of list) {
       const Cls = TYPEMAP[type];
       const div = document.createElement('div'); div.className = 'tool'; div.title = 'Sleep naar het werkblad';
+      div.tabIndex = 0; div.setAttribute('role', 'button'); div.setAttribute('aria-label', Cls.prototype.naam + ' op het werkblad zetten');
       const c = document.createElement('canvas'); c.width = 240; c.height = 120;
       const sp = document.createElement('span'); sp.textContent = Cls.prototype.naam;
       div.append(c, sp); tb.appendChild(div);
@@ -322,6 +323,14 @@ function buildToolbox() {
         if (window.PRESETS && PRESETS[type]) Object.assign(e, PRESETS[type]);   // standaardwaarden per opdracht
         Circuit.elements.push(e); select(e);
         drag = { kind: 'el', el: e, att: [], last: p, sx: ev.clientX, sy: ev.clientY, moved: true };
+      });
+      div.addEventListener('keydown', ev => {   // toetsenbord: Enter of spatie zet het onderdeel midden op het werkblad
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        ev.preventDefault();
+        const r = cv.getBoundingClientRect(), p = toWorld(r.left + r.width / 2, r.top + r.height / 2), e = new Cls(p.x, p.y);
+        if (window.PRESETS && PRESETS[type]) Object.assign(e, PRESETS[type]);
+        Circuit.elements.push(e); select(e);
+        srTekst(Cls.prototype.naam + ' staat midden op het werkblad.');
       });
     }
   }
@@ -355,7 +364,7 @@ function measRender() {
   const tb = $('#mTable tbody'); tb.innerHTML = '';
   MEAS.forEach((r, i) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${i + 1}</td><td><input data-k="u" value="${r.u ?? ''}"></td><td><input data-k="i" value="${r.i ?? ''}"></td><td><button title="Rij verwijderen">✕</button></td>`;
+    tr.innerHTML = `<td>${i + 1}</td><td><input data-k="u" aria-label="Spanning in volt, rij ${i + 1}" value="${r.u ?? ''}"></td><td><input data-k="i" aria-label="Stroomsterkte in ampère, rij ${i + 1}" value="${r.i ?? ''}"></td><td><button title="Rij verwijderen" aria-label="Rij ${i + 1} verwijderen">✕</button></td>`;
     tr.querySelectorAll('input').forEach(inp => inp.oninput = () => { const v = parseFloat(inp.value.replace(',', '.')); r[inp.dataset.k] = inp.value; r[inp.dataset.k + 'n'] = isFinite(v) ? v : null; measGraph(); });
     tr.querySelector('button').onclick = () => { MEAS.splice(i, 1); measRender(); };
     tb.appendChild(tr);
@@ -395,7 +404,7 @@ $('#mClose').onclick = () => $('#meas').hidden = true;
 $('#mAdd').onclick = () => addMeas(null, null);
 $('#mRead').onclick = () => {
   const u = meterReading('volt'), i = meterReading('amp');
-  if (u == null && i == null) { alert('Er staat geen stroommeter of spanningsmeter op het werkblad.'); return; }
+  if (u == null && i == null) { melding('Er staat geen stroommeter of spanningsmeter op het werkblad.'); return; }
   addMeas(u, i);
 };
 $('#mClear').onclick = () => { MEAS.length = 0; measRender(); };
@@ -424,7 +433,7 @@ $('#btnSave').onclick = () => {
 $('#btnLoad').onclick = () => $('#fileIn').click();
 $('#fileIn').onchange = ev => {
   const f = ev.target.files[0]; if (!f) return;
-  f.text().then(t => { try { load(JSON.parse(t)); } catch (e) { alert('Dit bestand kan niet worden geopend.'); } });
+  f.text().then(t => { try { load(JSON.parse(t)); } catch (e) { melding('Dit bestand kan niet worden geopend.'); } });
   ev.target.value = '';
 };
 $('#btnClear').onclick = () => { if (confirm('Alle onderdelen verwijderen?')) { Circuit.elements.forEach(e => e.dispose()); Circuit.elements = []; select(null); } };
@@ -453,6 +462,23 @@ function fitView() {
 }
 
 // --- hoofdlus ---
+// ===== VOORLEZEN =====
+// Een korte tekst over het werkblad voor schermlezers; alleen bijwerken als er iets verandert.
+let meldingTot = 0;
+function melding(t) { const wb = $('#warnbox'); wb.textContent = t; wb.hidden = false; meldingTot = OefenlabAnimatie.now() + 4000; }
+function srTekst(t) { const p = $('#sr-schakeling'); if (p.textContent !== t) p.textContent = t; }
+let srVolgende = 0, srLaatste = '';
+function beschrijfSchakeling() {
+  const nu = OefenlabAnimatie.now(); if (nu < srVolgende) return; srVolgende = nu + 1500;
+  const tel = new Map();
+  for (const e of Circuit.elements) { const n = (e.naam || e.type || 'onderdeel').toLowerCase(); tel.set(n, (tel.get(n) || 0) + 1); }
+  let t = tel.size ? 'Op het werkblad: ' + [...tel].map(([n, k]) => k + ' × ' + n).join(', ') + '.' : 'Het werkblad is leeg.';
+  const u = meterReading('volt'), i = meterReading('amp');
+  if (u != null) t += ' Spanningsmeter: ' + nlNum(u) + ' V.';
+  if (i != null) t += ' Stroommeter: ' + nlNum(i) + ' A.';
+  const w = Circuit.elements.map(e => e.warn()).find(s => s); if (w) t += ' Let op: ' + w;
+  if (t !== srLaatste) { srLaatste = t; srTekst(t); }
+}
 let lastT = OefenlabAnimatie.now();
 function frame(t) {
   const dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000)); lastT = t;
@@ -462,7 +488,8 @@ function frame(t) {
   draw();
   refreshEdit();
   const wmsg = Circuit.elements.map(e => e.warn()).find(s => s);
-  const wb = $('#warnbox'); wb.hidden = !wmsg; if (wmsg) wb.textContent = wmsg;
+  const wb = $('#warnbox'); if (OefenlabAnimatie.now() > meldingTot) { wb.hidden = !wmsg; if (wmsg) wb.textContent = wmsg; }
+  beschrijfSchakeling();
   OefenlabAnimatie.frame(frame);
 }
 window.addEventListener('resize', resize);

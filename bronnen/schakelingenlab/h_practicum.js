@@ -300,11 +300,11 @@ function openLevel(id) {
   if (lv.meten) {
     const v = lv.meten.velden, eenh = { I: 'I (A)', U: 'U (V)', P: 'P (W)', R: 'R (Ω)' };
     let h = `<table class="mt"><tr><th>Lampje</th>${v.map(k => `<th>${eenh[k]}</th>`).join('')}</tr>`;
-    for (const r of lv.meten.lampen) h += `<tr><td>${isNaN(+r) ? r : r}</td>${v.map(k => `<td><input id="m_${k}_${r}" inputmode="decimal"></td>`).join('')}</tr>`;
+    for (const r of lv.meten.lampen) h += `<tr><td>${isNaN(+r) ? r : r}</td>${v.map(k => `<td><input id="m_${k}_${r}" inputmode="decimal" aria-label="${eenh[k]}, lampje ${r}"></td>`).join('')}</tr>`;
     b.insertAdjacentHTML('beforeend', h + '</table>');
   }
-  if (lv.geheim) b.insertAdjacentHTML('beforeend', '<table class="mt"><tr><th>Weerstand R (Ω)</th></tr><tr><td><input id="m_R_x" inputmode="decimal"></td></tr></table>');
-  b.insertAdjacentHTML('beforeend', '<div class="hints" id="tHints"></div><div class="fb" id="tFb" hidden></div>');
+  if (lv.geheim) b.insertAdjacentHTML('beforeend', '<table class="mt"><tr><th>Weerstand R (Ω)</th></tr><tr><td><input id="m_R_x" inputmode="decimal" aria-label="Weerstand R in ohm"></td></tr></table>');
+  b.insertAdjacentHTML('beforeend', '<div class="hints" id="tHints"></div><div class="fb" id="tFb" role="status" hidden></div>');
   if (lv.soort === 'echt') b.insertAdjacentHTML('beforeend', `<p style="color:var(--muted);font-size:13px">Klik op de knop hieronder als je deze opdracht met echte onderdelen hebt gemaakt en aan je docent hebt laten zien.</p>`);
   $('#btnCheck').textContent = lv.soort === 'echt' ? (PROG.done[lv.id] ? '✓ Afgevinkt' : '☐ Gedaan met echte onderdelen') : '✓ Controleer';
   if (PROG.done[lv.id] && lv.soort !== 'echt') { const fb = $('#tFb'); fb.hidden = false; fb.className = 'fb ok'; fb.innerHTML = '<b>✓ Deze opdracht heb je al goed gemaakt.</b> Je mag hem opnieuw proberen.'; }

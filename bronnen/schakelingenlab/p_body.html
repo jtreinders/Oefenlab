@@ -61,8 +61,10 @@
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#cv"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body>
-<canvas id="cv"></canvas>
-<div id="toolbox"></div>
+<main>
+<canvas id="cv" role="img" aria-label="Werkblad met je schakeling" aria-describedby="sr-schakeling"></canvas>
+<p id="sr-schakeling" class="sr-only" aria-live="polite"></p>
+<div id="toolbox" role="region" aria-label="Onderdelen: kies een onderdeel om het op het werkblad te zetten"></div>
 <div id="task">
   <div class="thead"><div class="niveau" id="tNiveau"></div><h2 id="tTitel"></h2><span class="soort" id="tSoort"></span></div>
   <div class="tbody" id="tBody"></div>
@@ -87,21 +89,21 @@
     <label><input type="checkbox" id="chkPower"> Vermogen</label>
     <label><input type="checkbox" id="chkSound" checked> Geluid</label></div></div>
   <div class="card" id="envCard"><h3>Omgeving</h3>
-    <div class="envrow"><span>🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
-    <input type="range" id="tEnv" min="-10" max="150" step="1" value="20">
-    <div class="envrow"><span>☀ Licht</span><b id="lVal">300 lux</b></div>
-    <input type="range" id="lEnv" min="-1" max="5" step="0.02" value="2.48">
+    <div class="envrow"><span id="tLab">🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
+    <input type="range" id="tEnv" aria-labelledby="tLab" aria-describedby="tVal" min="-10" max="150" step="1" value="20">
+    <div class="envrow"><span id="lLab">☀ Licht</span><b id="lVal">300 lux</b></div>
+    <input type="range" id="lEnv" aria-labelledby="lLab" aria-describedby="lVal lDesc" min="-1" max="5" step="0.02" value="2.48">
     <div class="hint" id="lDesc">kamerlicht</div></div>
 </div>
 <div id="meas" hidden>
-  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten">✕</button></div>
+  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten" aria-label="Meettabel sluiten">✕</button></div>
   <div class="mhint">Lees de meters af of typ zelf waarden in.</div>
   <div class="mtablewrap"><table id="mTable"><thead><tr><th>#</th><th>U (V)</th><th>I (A)</th><th></th></tr></thead><tbody></tbody></table></div>
   <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
   <canvas id="mGraph" width="600" height="400"></canvas>
 </div>
 <div id="edit" hidden></div>
-<div id="warnbox" hidden></div>
+<div id="warnbox" role="status" hidden></div>
 <div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>
 <div id="zoom">
   <button id="zin" title="Inzoomen">+</button>
@@ -109,9 +111,10 @@
   <button id="zreset" title="Beeld herstellen" style="font-size:16px">⟲</button>
 </div>
 <div id="overview" hidden><div class="wrap" id="ovWrap"></div></div>
+</main>
 <div id="bar">
   <button id="btnOverview" title="Alle opdrachten">☰ Alle opdrachten</button>
-  <div class="name" id="barName">Practicum elektriciteit</div>
+  <h1 class="name" id="barName">Practicum elektriciteit</h1>
   <a class="leren-link" href="../../leren/index.html?lab=practicum-elektriciteit">Zo leer je dit</a>
   <button id="btnTidy" title="Onderdelen uitlijnen en draden netjes recht leggen">✨ Netjes ordenen</button>
   <button id="btnMeas" title="Meettabel en (I,U)-diagram">Meettabel</button>
