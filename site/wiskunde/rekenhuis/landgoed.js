@@ -2,8 +2,11 @@ import {load} from './browser/storage.js';
 import {renderEstate} from './browser/estate-renderer.js';
 import {renderHouse} from './browser/house-renderer.js';
 import {applyTreeQuality} from './browser/tree-quality.js';
-let storage;try{storage=localStorage;}catch{}
-const s=structuredClone(load(storage).state),get=id=>document.getElementById(id);
+import {voorbeeldlandgoed} from './browser/voorbeeldlandgoed.js';
+const isVoorbeeld=new URLSearchParams(location.search).has('voorbeeld');
+let storage;try{if(!isVoorbeeld)storage=localStorage;}catch{}
+const s=isVoorbeeld?voorbeeldlandgoed():structuredClone(load(storage).state),get=id=>document.getElementById(id);
+let gevel=true,zonderDak=false;
 const svg=get('kaart'),buttons=[...document.querySelectorAll('[data-area]')],camera={x:0,y:0,zoom:1};
 const labels={
  all:['Jouw huis, tuin en sport','Kies een gebied om dichterbij te kijken.'],
@@ -13,12 +16,27 @@ const labels={
 };
 const byKind=k=>s.estate.parcels.filter(p=>p.kind===k);
 let current='all';
+const stadium=s.estate.projects.some(p=>p.type==='sport-stand'&&p.phase===3);
+if(isVoorbeeld){
+ get('landgoed-titel').textContent='Voorbeeldlandgoed';
+ get('landgoed-demo').textContent='Dit is een ontwerpvoorbeeld. Je eigen huis, aankopen en munten blijven ongewijzigd.';
+ get('landgoed-voorbeeld').href='landgoed.html';
+ get('landgoed-voorbeeld').textContent='← Naar mijn landgoed';
+ document.title='Voorbeeldlandgoed · Rekenhuis';
+}
 function choices(el,rows,selected){
  el.replaceChildren(...rows.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;return o;}));
  if(rows.some(r=>r.id===selected))el.value=selected;
 }
 function show(k){
  current=k;
+ const toontGevel=k==='all'||k==='garden';
+ const toontTribune=stadium&&(k==='all'||k==='sports');
+ get('landgoed-opties').hidden=!toontGevel&&!toontTribune;
+ get('gevel-toggle').hidden=!toontGevel;
+ get('dak-toggle').hidden=!toontTribune;
+ get('gevel-toggle').setAttribute('aria-pressed',String(gevel));
+ get('dak-toggle').setAttribute('aria-pressed',String(zonderDak));
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.area===k));
  const floors=s.world.floors,parcels=byKind(k==='sports'?'projects':'garden');
  const previousFloor=get('landgoed-verdieping').value,priorParcel=get('landgoed-kavel').value;
@@ -32,16 +50,21 @@ function show(k){
  if(k==='house'){const floorId=get('landgoed-verdieping').value;
   s.design.house={view:'house',floorId,roomId:s.world.rooms.find(r=>r.floorId===floorId).id};renderHouse(svg,s,camera);
  }else{
-  renderEstate(svg,s,{camera,profile:'standard'});applyTreeQuality(svg,s,{allGardens:true});
+  renderEstate(svg,s,{camera,profile:'standard',gevel:toontGevel&&gevel,zonderTribunedak:toontTribune&&zonderDak});
+  applyTreeQuality(svg,s,{allGardens:true});
+  // De vaste voorbeeldopstelling gebruikt dezelfde uitsnede als de goedgekeurde kleurproef.
+  if(isVoorbeeld&&k==='all')svg.setAttribute('viewBox','-195 -235 2050 1125');
  }
  for(const e of svg.querySelectorAll('[role=button]')){e.removeAttribute('tabindex');e.removeAttribute('role');}
  const outdoor=k==='garden'||k==='sports';
- get('area-title').textContent=labels[k][0];
- get('area-description').textContent=k==='sports'&&!parcels.length?'Je hebt nog geen sportkavel. Je kunt er een toevoegen bij Tuin inrichten.':labels[k][1];
+ get('area-title').textContent=isVoorbeeld&&k==='all'?'Huis, zwembad en sport':labels[k][0];
+ get('area-description').textContent=isVoorbeeld&&k==='all'?'Het natuurstenen pad splitst bij de voordeur. Eén tak leidt naar het zwembad, de andere naar het veld en de tribune.':k==='sports'&&!parcels.length?'Je hebt nog geen sportkavel. Je kunt er een toevoegen bij Tuin inrichten.':labels[k][1];
  get('area-link').href=outdoor?'index.html?inrichten=tuin':'index.html?inrichten=huis';
  get('area-link').textContent=outdoor?'Tuin inrichten of uitbreiden':'Huis inrichten of uitbreiden';
 }
-get('saldo').textContent=s.coins+' munten';
+if(isVoorbeeld)get('saldo').hidden=true;else get('saldo').textContent=s.coins+' munten';
+get('gevel-toggle').onclick=()=>{gevel=!gevel;show(current);};
+get('dak-toggle').onclick=()=>{zonderDak=!zonderDak;show(current);};
 for(const b of buttons)b.onclick=()=>show(b.dataset.area);
 get('landgoed-verdieping').onchange=()=>show(current);get('landgoed-kavel').onchange=()=>show(current);
 show('all');

@@ -1,3 +1,4 @@
+import './landgoed-kwaliteit.test.mjs';
 import './collecties.test.mjs';
 import './urban-assets.test.mjs';
 import './urban-integration.test.mjs';

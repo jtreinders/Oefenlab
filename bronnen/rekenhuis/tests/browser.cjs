@@ -9,6 +9,7 @@ let server,browser,base,lastPg,serverLog='';
 const failures=[];
 async function main(){
  await require('./browser-permanent-bonus.cjs')();
+ await require('./browser-landgoed-kwaliteit.cjs')();
  // De algemene browsertests volgen het actuele opslagcontract; migratietests pinnen de historische schema’s.
  const {newGame}=await import(path.join(root,'site/wiskunde/rekenhuis/storage.mjs'));
  const schemaVersion=newGame().schemaVersion;
