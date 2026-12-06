@@ -370,7 +370,7 @@ button.see{min-height:44px;display:inline-flex;align-items:center;text-align:lef
         <button class="chipbtn" id="vSpin" aria-pressed="true" hidden>Draaien</button>
       </div>
       <div class="shelf" id="shelf" hidden></div>
-      <div class="caption" id="caption"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
 </div>
@@ -634,7 +634,9 @@ class View2D{
     this.sc=sc; this.stopPlay();
     const pad=0.8, x0=-sc.w/2-pad, y0=-sc.h/2-pad, W=sc.w+2*pad, Hh=sc.h+2*pad;
     const keys=new Set(sc.mols.map(m=>m.slot+':'+m.k));
-    let s=`<svg viewBox="${x0} ${y0} ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Moleculen van de reactie">`;
+    // Voorlezen (LABSTIJL §10): de naam zegt hoeveel moleculen van elke stof er links en rechts staan.
+    const telAf=side=>{const n={};sc.mols.filter(m=>m.side===side).forEach(m=>{n[m.f]=(n[m.f]||0)+1;});return Object.entries(n).map(([f,k])=>k+' × '+f).join(' en ')||'nog niets';};
+    let s=`<svg viewBox="${x0} ${y0} ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc('Moleculen van de reactie. Links: '+telAf('L')+'. Rechts: '+telAf('R')+'.')}">`;
     const [a1,a2]=sc.arrow;
     s+=`<g class="arrowg"><line x1="${a1}" y1="0" x2="${a2-.35}" y2="0" stroke-width=".16" stroke-linecap="round"/><path d="M${a2} 0 L${a2-.55} -.32 L${a2-.55} .32 Z"/></g>`;
     sc.plus.forEach(p=>s+=`<text class="plus" x="${p}" y=".32" font-size="1" text-anchor="middle" font-weight="700">+</text>`);
