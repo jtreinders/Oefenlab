@@ -21,6 +21,7 @@
   --ol-surface:#ffffff;  /* vlak */
   --ol-bg:#f3f6fb;       /* achtergrond */
   --ol-line:#c9d4e5;     /* lijn */
+  --ol-veldrand:#7d8ca6; /* rand van invoervelden: minstens 3:1 (WCAG 1.4.11) */
   --ol-good:#17703f;     /* goed */
   --ol-bad:#b3261e;      /* fout */
   --ol-hint:#8a5a00;     /* hint */
@@ -34,14 +35,14 @@
   color-scheme:light;
 }
 body[data-vak="wiskunde"]{--vak:#1d4fd8;--vak-soft:#e3eafc}
-body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fbe9df}
+body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fdf0e8}
 body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
-body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#e3f3e8}
+body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#eef8f1}
 body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
 body[data-vak="engels"]{--vak:#be185d;--vak-soft:#fbe7f0}
 body[data-vak="nederlands"]{--vak:#9f1239;--vak-soft:#fce7ec}
 body[data-vak="frans"]{--vak:#3730a3;--vak-soft:#e8e7f8}
-body[data-vak="duits"]{--vak:#4d7c0f;--vak-soft:#edf4e0}
+body[data-vak="duits"]{--vak:#4d7c0f;--vak-soft:#f2f8e8}
 body[data-vak="maatschappijleer"]{--vak:#86198f;--vak-soft:#f7e6f6}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -82,7 +83,7 @@ img,svg{max-width:100%}
 .ol-seg>button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);font-weight:700}
 
 /* invoer */
-.ol-input{min-height:44px;font:700 1.25rem var(--ol-mono);padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink)}
+.ol-input{min-height:44px;font:700 1.25rem var(--ol-mono);padding:6px 10px;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink)}
 .ol-hoofdkeuze{display:block;padding:12px;border-left:4px solid var(--vak);background:var(--vak-soft);font-weight:700;border-radius:8px}
 .ol-hoofdkeuze select{display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid var(--vak);border-radius:8px;padding:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit}
 .ol-keuzekaarten{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 16px}
