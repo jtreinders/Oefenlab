@@ -40,7 +40,8 @@ with sync_playwright() as pw:
   finally:
    page.evaluate('()=>{if(window.olTestId!=null)OefenlabAnimatie.clear(window.olTestId);window.olTestId=null;}')
   return voor,m,na
- go('')
+ # De startpagina toont sinds 5-12-2026 alleen een top; de volledige catalogus staat onder Alle vakken.
+ go('index.html#alle-vakken')
  for width in [1280,390]:
   page.set_viewport_size({'width':width,'height':900})
   for card in page.locator('.kaart').all():
@@ -55,9 +56,11 @@ with sync_playwright() as pw:
   assert sorted(actual)==sorted(verwacht),(actual,verwacht)
   assert page.locator('.app-card').count()==len(catalogus)
   for o in catalogus:
-   card=page.locator('.app-card').filter(has=page.get_by_role('link',name=o['titel'],exact=True))
-   assert card.count()==1,o['titel']
-   assert card.locator('.niveau-label').all_text_contents()==[label for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label],o['titel']
+   # Titels zijn niet meer uniek over vakken (bijv. Meervoud bij Engels, Frans en Duits): zoek op bestand én titel.
+   card=page.locator('.app-card').filter(has=page.get_by_role('link',name=o['titel'],exact=True).and_(page.locator(f'a[href="{o["bestand"]}"]')))
+   # Eén app kan bewust bij twee vakken staan (bijv. Elektromotoren): verwacht één kaart per vermelding.
+   assert card.count()==sum(1 for x in catalogus if x['bestand']==o['bestand'] and x['titel']==o['titel']),o['titel']
+   assert card.first.locator('.niveau-label').all_text_contents()==[label for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label],o['titel']
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2
   shot('start-'+str(width))
