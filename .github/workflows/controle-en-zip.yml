@@ -91,7 +91,7 @@ jobs:
     needs: controle
     if: github.event_name != 'pull_request' && inputs.browsertests
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30  # besluit JT 06-12-2026: job duurde 19m43 (277 pagina's + beeldbank)
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/browser
