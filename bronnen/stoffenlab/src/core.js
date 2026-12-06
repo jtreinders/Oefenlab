@@ -291,7 +291,7 @@ function homeView(){ const h=APPCFG.home;
   if(h==='meet') return {html:`<div class="svgwrap">${ladderSVG('massa','kg','g')}</div>`,cap:`<div class="hand">Meten en rekenen: van kilogram naar gram is × 1000.</div>`};
   if(h==='gas') return {html:'<canvas class="gcan"></canvas>',cap:`<div class="hand">Gasdeeltjes botsen tegen de wand: dat is druk.</div>`,after:el=>new GasBox(el.querySelector('canvas'),{})};
   if(h==='cap') return {html:`<div class="svgwrap">${capSVG(1,'water')}</div>`,cap:`<div class="hand">Water kruipt omhoog in een dun buisje: capillaire werking.</div>`};
-  return {html:`<canvas class="pcan"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
+  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
   after:el=>new PBox(el.querySelector('canvas'),{fill:.85,s:10,dense:.2,groups:[{sp:'water',n:34,mode:'liquid'},{sp:'suiker',n:7,mode:'liquid'}]})}; }
 
 /* ============================================================

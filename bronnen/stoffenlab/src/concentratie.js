@@ -88,7 +88,7 @@ Object.assign(SAMV,{cn:()=>`<p>De <b>concentratie</b> is de massa opgeloste stof
 /* ---------- vrij proberen: los stof op en verander het volume ---------- */
 let cnSt={k:0,m:6,V:.5};
 function labConcentratie(ui){
-  ui.innerHTML=`<div><div class="small">Oplossing</div><select id="cnk">${CN_CTX.map((C,i)=>`<option value="${i}" ${i===cnSt.k?'selected':''}>${esc(C.s)} in ${esc(C.o)}</option>`).join('')}</select></div>
+  ui.innerHTML=`<div><div class="small" id="lbl-cnk">Oplossing</div><select id="cnk" aria-labelledby="lbl-cnk">${CN_CTX.map((C,i)=>`<option value="${i}" ${i===cnSt.k?'selected':''}>${esc(C.s)} in ${esc(C.o)}</option>`).join('')}</select></div>
    <div class="sliders"><label>opgeloste stof: <b id="cnm"></b><input type="range" id="cnmi" min="0" max="30" step="0.5" value="${cnSt.m}"></label>
    <label>volume oplossing: <b id="cnv"></b><input type="range" id="cnvi" min="0.1" max="1" step="0.05" value="${cnSt.V}"></label></div>
    <div class="actions"><button class="btn sec" id="cnw" type="button">Verdun: vul aan tot 1 L</button></div><div class="fb good" id="cnfb" aria-live="polite"></div>`;

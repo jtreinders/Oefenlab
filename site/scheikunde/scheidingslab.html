@@ -2293,7 +2293,7 @@ function homeView(){ const h=APPCFG.home;
   if(h==='meet') return {html:`<div class="svgwrap">${ladderSVG('massa','kg','g')}</div>`,cap:`<div class="hand">Meten en rekenen: van kilogram naar gram is × 1000.</div>`};
   if(h==='gas') return {html:'<canvas class="gcan"></canvas>',cap:`<div class="hand">Gasdeeltjes botsen tegen de wand: dat is druk.</div>`,after:el=>new GasBox(el.querySelector('canvas'),{})};
   if(h==='cap') return {html:`<div class="svgwrap">${capSVG(1,'water')}</div>`,cap:`<div class="hand">Water kruipt omhoog in een dun buisje: capillaire werking.</div>`};
-  return {html:`<canvas class="pcan"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
+  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
   after:el=>new PBox(el.querySelector('canvas'),{fill:.85,s:10,dense:.2,groups:[{sp:'water',n:34,mode:'liquid'},{sp:'suiker',n:7,mode:'liquid'}]})}; }
 
 /* ============================================================
@@ -2531,7 +2531,7 @@ function labFasen(ui){
    <div class="fb good" id="fafb"></div><p class="small" style="margin:0">${F.sub?'Droogijs smelt niet: bij −78 °C gaat het van vast meteen naar gas.':`Smeltpunt ${F.mp} °C, kookpunt ${F.bp} °C.`}</p>`;
   const phase=T=>F.sub?(T<F.mp?'vast':'gas'):T<F.mp?'vast':T<F.bp?'vloeibaar':'gas';
   let box=null; faSt.prev=phase(faSt.T);
-  showView({html:'<div class="duo2"><canvas class="pcan"></canvas><div class="svgwrap" id="fatri"></div></div>',cap:cap('Links de moleculen, rechts de faseovergang.'),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:F.sp,n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'}); upd(); }});
+  showView({html:'<div class="duo2"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap" id="fatri"></div></div>',cap:cap('Links de moleculen, rechts de faseovergang.'),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:F.sp,n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'}); upd(); }});
   function upd(){ const ph=phase(faSt.T); if(ph!==faSt.prev){ faSt.last=Object.keys(TRANS).find(k=>TRANS[k][0]===faSt.prev&&TRANS[k][1]===ph)||null; faSt.prev=ph; }
     if(box){ box.setPhase(ph); box.set({temp:clamp01((faSt.T-F.lo)/(F.hi-F.lo))*.9+.1}); }
     const tri=$('#fatri'); if(tri) tri.innerHTML=triangleSVG({hi:faSt.last});
@@ -2715,7 +2715,7 @@ function crossSVG(dmm){ return `<svg viewBox="0 0 260 220" role="img" aria-label
 /* deeltjes + opwarmkromme samen, model-tijd van a naar b */
 function phaseView(mp,bp,a,b,{pure=true,capt='',dur=3500,sp='water'}={}){
   const M=heatModel({mp,bp,t0:mp-20,tEnd:bp+30,pure}); const tm=M[M.length-1][0], A=a*tm, B=b*tm;
-  return {html:'<div class="pv"><canvas class="pcan"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
+  return {html:'<div class="pv"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp,n:24,mode:'solid'}],tint:'rgba(0,0,0,0)',border:false});
     const ph=t=>{ for(let i=1;i<M.length;i++){ const [x0,y0]=M[i-1],[x1,y1]=M[i]; if(t<=x1){ const f=(t-x0)/((x1-x0)||1), T=y0+(y1-y0)*f;
         if(pure&&y0===y1) return [y0===mp?'smelt':'kook',T,f]; if(!pure&&i===2) return ['smelt',T,f]; if(!pure&&i===4) return ['kook',T,f]; return [T<mp?'vast':T<bp?'vloeibaar':'gas',T,0]; } } return ['gas',M[M.length-1][1],0]; };
@@ -2744,7 +2744,7 @@ const vPair=(a,b,capt)=>({html:`<div class="duo2"><div class="svgwrap">${a}</div
 /* faseovergang: driehoek + deeltjes die van fase wisselen */
 function vTrans(name,capt){
   const from={smelten:['vast',0],stollen:['smelt',1],verdampen:['vloeibaar',0],condenseren:['kook',1],sublimeren:['vast',0],rijpen:['sublim',1]}[name];
-  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan"></canvas></div>`,cap:capt,after:el=>{
+  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas></div>`,cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:'water',n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'});
     const go=f=>{ if(name==='smelten') box.setPhase('smelt',f); else if(name==='stollen') box.setPhase('smelt',1-f); else if(name==='verdampen') box.setPhase('kook',f); else if(name==='condenseren') box.setPhase('kook',1-f); else if(name==='sublimeren') box.setPhase('sublim',f); else box.setPhase('sublim',1-f);
       box.set({temp:name==='smelten'||name==='verdampen'||name==='sublimeren'?.2+.6*f:.8-.6*f}); };
