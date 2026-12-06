@@ -1,0 +1,393 @@
+{
+  "basis": {
+    "main": "1d2461534acbd73e3a4f57c75a3c4ba8f7f1e90c",
+    "live": "c2a5ac221e9c91846bb9efccaae78c835a3d6e21",
+    "muntenPerReeks": 19
+  },
+  "voorgesteldeNieuwePrijzen": [
+    {
+      "id": "voorstel:multicourt",
+      "naam": "Rood combiveld · totaal",
+      "groep": "Sportprojecten",
+      "voorstel": 1180,
+      "omschrijving": "Nieuw, onderscheidend gemengd veld. Alleen project, exclusief kavel.",
+      "klasse": "Projecttotaal"
+    },
+    {
+      "id": "voorstel:multicourt:1",
+      "naam": "Rood combiveld · Fundering",
+      "groep": "Sportprojecten",
+      "voorstel": 180,
+      "omschrijving": "Fase 1 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:multicourt:2",
+      "naam": "Rood combiveld · Rode baan en net",
+      "groep": "Sportprojecten",
+      "voorstel": 550,
+      "omschrijving": "Fase 2 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:multicourt:3",
+      "naam": "Rood combiveld · Baskets en verlichting",
+      "groep": "Sportprojecten",
+      "voorstel": 450,
+      "omschrijving": "Fase 3 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:sport-arena",
+      "naam": "Groot stadion · totaal",
+      "groep": "Sportprojecten",
+      "voorstel": 1900,
+      "omschrijving": "Pronkslot na de bestaande buurtvelden. Eerdere proefbedragen waren geen winkelprijzen. Alleen project, exclusief kavel.",
+      "klasse": "Projecttotaal"
+    },
+    {
+      "id": "voorstel:sport-arena:1",
+      "naam": "Groot stadion · Veld en tribunes",
+      "groep": "Sportprojecten",
+      "voorstel": 920,
+      "omschrijving": "Fase 1 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:sport-arena:2",
+      "naam": "Groot stadion · Licht en scorebord",
+      "groep": "Sportprojecten",
+      "voorstel": 620,
+      "omschrijving": "Fase 2 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:sport-arena:3",
+      "naam": "Groot stadion · Entreeplein",
+      "groep": "Sportprojecten",
+      "voorstel": 360,
+      "omschrijving": "Fase 3 van 3; dit bedrag is geen cumulatief totaal.",
+      "klasse": "Bouwfase"
+    },
+    {
+      "id": "voorstel:tv-meubel",
+      "naam": "Tv-meubel met scherm",
+      "groep": "Wonen",
+      "voorstel": 40,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:hoekbank",
+      "naam": "Linnen hoekbank",
+      "groep": "Wonen",
+      "voorstel": 42,
+      "omschrijving": "Linnen uitvoering; geen vervanging van de bestaande zachte bank of het albumconcept.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:ladekast",
+      "naam": "Eiken ladekast",
+      "groep": "Wonen",
+      "voorstel": 24,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:salontafel",
+      "naam": "Ronde salontafel",
+      "groep": "Wonen",
+      "voorstel": 16,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:balkonreling",
+      "naam": "Gesmede balkonreling",
+      "groep": "Wonen",
+      "voorstel": 24,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:bloembak-reling",
+      "naam": "Lange balkonbloembak",
+      "groep": "Wonen",
+      "voorstel": 32,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:garage",
+      "naam": "Garage",
+      "groep": "Huis & garage",
+      "voorstel": 400,
+      "omschrijving": "Optioneel. Elke auto mag buiten staan; parkeren zelf blijft gratis.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:auto-blauw",
+      "naam": "Blauwe auto",
+      "groep": "Huis & garage",
+      "voorstel": 120,
+      "omschrijving": "De basisauto uit de eerste proef, niet gekocht op de live site.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:wastafel",
+      "naam": "Wastafelmeubel",
+      "groep": "Huis & garage",
+      "voorstel": 30,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:inloopdouche",
+      "naam": "Glazen inloopdouche",
+      "groep": "Huis & garage",
+      "voorstel": 48,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:toilet",
+      "naam": "Toilet",
+      "groep": "Huis & garage",
+      "voorstel": 22,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:tuinbrug",
+      "naam": "Houten boogbrug",
+      "groep": "Tuin & erf",
+      "voorstel": 120,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:rotswaterval",
+      "naam": "Rotswaterval",
+      "groep": "Tuin & erf",
+      "voorstel": 190,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:bloembak",
+      "naam": "Verhoogde bloembak",
+      "groep": "Tuin & erf",
+      "voorstel": 36,
+      "omschrijving": "Verhoogd en uitgebreider dan het gewone bloemenperk van 20.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:groentebak",
+      "naam": "Verhoogde groentebak",
+      "groep": "Tuin & erf",
+      "voorstel": 65,
+      "omschrijving": "Verhoogde bak: bewust dezelfde prijs als de bestaande moestuin.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:druivenpergola",
+      "naam": "Druivenpergola",
+      "groep": "Tuin & erf",
+      "voorstel": 145,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:bloesemboom",
+      "naam": "Roze bloesemboom",
+      "groep": "Tuin & erf",
+      "voorstel": 95,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:cipres",
+      "naam": "Slanke cipres",
+      "groep": "Tuin & erf",
+      "voorstel": 75,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:haag",
+      "naam": "Gesnoeide haag",
+      "groep": "Tuin & erf",
+      "voorstel": 36,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:kas",
+      "naam": "Glazen kas",
+      "groep": "Tuin & erf",
+      "voorstel": 210,
+      "omschrijving": "Dezelfde kas in winterproef en atlas; telt maar één keer.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:oprithek",
+      "naam": "Gesmeed oprithek",
+      "groep": "Tuin & erf",
+      "voorstel": 110,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:barbecue",
+      "naam": "Barbecue",
+      "groep": "Tuin & erf",
+      "voorstel": 95,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:tuinstoel",
+      "naam": "Houten terrasstoel",
+      "groep": "Tuin & erf",
+      "voorstel": 35,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:buitentafel",
+      "naam": "Houten eettafel",
+      "groep": "Tuin & erf",
+      "voorstel": 105,
+      "omschrijving": "Eettafelvariant naast de bestaande tuintafel van 90.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:fiets",
+      "naam": "Fiets",
+      "groep": "Tuin & erf",
+      "voorstel": 65,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:sportlamp",
+      "naam": "Schijnwerper",
+      "groep": "Sportobjecten",
+      "voorstel": 75,
+      "omschrijving": "Hogere sportmast; de bestaande gewone buitenlamp blijft 50.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:sportkooi",
+      "naam": "Hoog sporthek",
+      "groep": "Sportobjecten",
+      "voorstel": 45,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:vierkante-salontafel",
+      "naam": "Vierkante salontafel",
+      "groep": "Wonen",
+      "voorstel": 18,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:dressoir",
+      "naam": "Laag houten dressoir",
+      "groep": "Wonen",
+      "voorstel": 35,
+      "omschrijving": "Woonkamervariant. Naast het al geplande albumitem Dressoir, voorlopig geen dubbele winkelsleuf.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:tafellamp",
+      "naam": "Linnen tafellamp",
+      "groep": "Wonen",
+      "voorstel": 12,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:gevelklimplant",
+      "naam": "Klimplant in stenen pot",
+      "groep": "Tuin & erf",
+      "voorstel": 32,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:tuinmuurtje",
+      "naam": "Laag kalkstenen tuinmuurtje",
+      "groep": "Tuin & erf",
+      "voorstel": 35,
+      "omschrijving": "",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:winterkrans",
+      "naam": "Verlichte kerstkrans",
+      "groep": "Seizoenen",
+      "voorstel": 28,
+      "omschrijving": "Vaste wanddecoratie; jaarrond beschikbaar na aankoop.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:winterlantaarn",
+      "naam": "Winterlantaarn",
+      "groep": "Seizoenen",
+      "voorstel": 35,
+      "omschrijving": "Buitenobject; jaarrond beschikbaar na aankoop.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:mini",
+      "naam": "Klassieke Mini Cooper",
+      "groep": "Huis & garage",
+      "voorstel": 175,
+      "omschrijving": "Compacte klassieker.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:golf",
+      "naam": "Volkswagen Golf GTI Mk1",
+      "groep": "Huis & garage",
+      "voorstel": 210,
+      "omschrijving": "Sportieve hatchback.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:porsche",
+      "naam": "Porsche 911 Turbo",
+      "groep": "Huis & garage",
+      "voorstel": 320,
+      "omschrijving": "Sportwagen.",
+      "klasse": "Object"
+    },
+    {
+      "id": "voorstel:f40",
+      "naam": "Ferrari F40",
+      "groep": "Huis & garage",
+      "voorstel": 380,
+      "omschrijving": "Supercar.",
+      "klasse": "Object"
+    },
+    {
+      "id": "actie:driveway",
+      "naam": "Buiten parkeren",
+      "groep": "Huis & garage",
+      "voorstel": 0,
+      "omschrijving": "Bestaande vrije tegel gebruiken, geen extra parkeerrecht kopen.",
+      "klasse": "Actie"
+    },
+    {
+      "id": "actie:park",
+      "naam": "In/uit de garage parkeren",
+      "groep": "Huis & garage",
+      "voorstel": 0,
+      "omschrijving": "Aparte handeling; alleen een gekochte auto en optionele garage nodig.",
+      "klasse": "Actie"
+    }
+  ]
+}

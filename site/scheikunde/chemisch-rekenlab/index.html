@@ -96,6 +96,7 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
 .twee label{display:grid;gap:4px;font-weight:700}
 .speelbalk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .soort{display:flex;flex-wrap:wrap;gap:8px}
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -104,6 +105,7 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Chemisch rekenen <small>massa, verhouding en procenten</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" aria-pressed="true">vmbo</button><a class="nivlink" href="vwo.html?niveau=havo">havo/vwo</a><a class="nivlink" href="vwo.html?niveau=hbo">hbo/wo</a></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" aria-controls="werkvorm" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" aria-controls="werkvorm" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
@@ -140,8 +142,8 @@ table.vt th.stof{white-space:normal;overflow-wrap:anywhere}
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.</p>
-<p>Scheikunde · Rekenen · vmbo</p>
+<p>Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat.</p>
+<p>Scheikunde · Rekenen · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt een molecuulmassa of formulemassa berekenen met de atoommassa’s uit Binas.</li><li>Je kunt rekenen met het massapercentage van een stof in een mengsel.</li><li>Je kunt rekenen met het volumepercentage van een stof in een mengsel.</li><li>Je kunt uit een kloppende reactievergelijking de massaverhouding bepalen.</li><li>Je kunt met een verhoudingstabel via 1 de massa van een stof bij een reactie uitrekenen.</li><li>Je kunt bepalen welke stof opraakt en daarmee het product of het overschot uitrekenen.</li><li>Je kunt bij een rekenopgave kiezen welke aanpak past en welke gegevens je nodig hebt.</li></ul>
 <p>Verwante onderdelen:</p>
