@@ -13,7 +13,7 @@ concurrency:
 jobs:
   publiceren:
     if: github.repository == 'jtreinders/Oefenlab' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       GH_REPO: ${{ github.repository }}
