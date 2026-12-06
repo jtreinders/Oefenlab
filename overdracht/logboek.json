@@ -3736,6 +3736,26 @@
     ]
   },
   {
+    "id": "zuren-basen-vwo",
+    "publicatiedatum": null,
+    "titel": "Zuren en basen nu ook voor havo en vwo",
+    "omschrijving": "Reken met pH, pOH, Kz en Kb, en stel zuur-basereacties op met de zuur-basetabel. Je kunt zelf oplossingen mengen en zien wat er reageert.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zuren en basen (havo/vwo)",
+    "url": "scheikunde/zuren-basen/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      1136
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zuren-basen/vwo.html",
+      "scheikunde/zuren-basen/vwo-app.js"
+    ]
+  },
+  {
     "id": "broeikaseffect-straling",
     "publicatiedatum": null,
     "titel": "Broeikaseffect: zie hoe broeikasgassen warmte terugsturen",

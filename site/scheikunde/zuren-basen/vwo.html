@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuren en basen (havo/vwo)</title>
+<meta name="description" content="Zuren en basen volgens Brønsted: pH en pOH, sterk en zwak, Kz en Kb, zure en basische zouten, zuur-basereacties opstellen en rekenen aan titraties.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.zb-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px}
+.zb-beeld[hidden]{display:none}
+.zb-svg{width:100%;height:100%;color:#5b6558}
+.zb-svg text{font-family:"Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink,#1b1b1b)}
+.zb-as{stroke:#1b1b1b;stroke-width:1.5}.zb-tick{font-size:16px}.zb-zone{font-size:17px;font-weight:700}
+.zb-wijzer{fill:#1b1b1b}.zb-wijzertekst{font-size:20px;font-weight:700}
+.zb-vak rect{fill:#fff;stroke:var(--ol-line,#cfd5df);stroke-width:2}
+.zb-vak.actief rect{fill:var(--vak-soft,#ede9fe);stroke:var(--vak,#6d28d9);stroke-width:3}.zb-vak.doel rect{stroke-dasharray:7 5}
+.zb-sym{font-size:24px;font-weight:700}.zb-w{font-size:19px;font-weight:700;fill:var(--vak,#6d28d9)!important}
+.zb-pijl line,.zb-pijl path{stroke:currentColor;stroke-width:2}.zb-pijl text{font-size:16px;fill:#4b5563!important}
+.zb-pijl.actief{color:var(--vak,#6d28d9)}.zb-pijl.actief line,.zb-pijl.actief path{stroke-width:3.5}.zb-pijl.actief text{fill:var(--vak,#6d28d9)!important;font-weight:700}
+.zb-titel{font-size:21px;font-weight:700}.zb-noot{font-size:15px;fill:#4b5563!important}
+.zb-kolkop{font-size:17px;font-weight:700}
+.zb-f{font-size:15px;fill:#6b7280!important}.zb-f.aanwezig{fill:var(--ol-ink,#1b1b1b)!important;font-weight:700}.zb-f.sterkste{fill:var(--vak,#6d28d9)!important}
+.zb-k{font-size:13px;fill:#4b5563!important;font-variant-numeric:tabular-nums}
+.zb-zone-sterk{fill:#f3f4f6}.zb-grens{stroke:#1b1b1b;stroke-width:1.5;stroke-dasharray:6 4}
+.zb-kader{fill:none;stroke:var(--vak,#6d28d9);stroke-width:2.5}
+.zb-hplus{font-size:16px;font-weight:700;fill:var(--vak,#6d28d9)!important;paint-order:stroke;stroke:#fbfaf6;stroke-width:4px}
+.reslist li{flex-wrap:nowrap}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.prompt .gegeven{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-variant-numeric:tabular-nums}
+.prompt .gegeven span{white-space:nowrap}
+.uitwerking{font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
+.uitwerking li{margin:.2em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform input:not([type=checkbox]),.vrijform select{width:100%;min-height:44px}
+.vgl{font-size:1.15rem;font-weight:700;text-align:center;padding:8px;background:var(--wash);border-radius:8px;overflow-wrap:anywhere}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Zuren en basen <small>pH, Kz en zuur-basereacties</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><a class="nivlink" href="index.html">vmbo</a><button type="button" data-n="havo" aria-pressed="true">havo/vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=zuren-basen-vwo">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="pH-schaal en zuur-basetabel">
+      <div class="stage" id="stage"><div class="zb-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Zuren en basen voor havo/vwo (bovenbouw): zuur als protondonor en base als protonacceptor, reacties met water, het waterevenwicht en Kw, pH en pOH met de afrondregel voor logaritmen, sterke en zwakke zuren en basen en hun notatie, zuur- en baseconstante, zure en basische zouten, gehydrateerde metaalionen, meerwaardige en instabiele zuren, amfolyten, het opstellen van zuur-basereacties, rekenen aan aflopende reacties en titraties, en de pH van een zwak zuur of een zwakke base. Hbo/wo voegt de exacte oplossing met de abc-formule en het halve-equivalentiepunt toe. Buffers en amfolyten staan uitgebreid in de labs <a href="../buffers/">Buffers</a> en <a href="../amfolyten/">Amfolyten</a>. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Waarden.</b> Kz bij 298 K, afgerond op twee cijfers (bijvoorbeeld CH₃COOH 1,8·10⁻⁵, NH₄⁺ 5,6·10⁻¹⁰, HCO₃⁻ 4,7·10⁻¹¹). Tabellenboeken wijken soms in het tweede cijfer af; opgaven geven K altijd zelf. Kb = Kw : Kz met Kw = 1,0·10⁻¹⁴. Sterke zuren en basen staan alleen in volgorde (Kz ≫ 1).</p>
+    <p><b>Redeneren.</b> Het lab zoekt in het mengsel het sterkste zuur en de sterkste base (water is er altijd bij) en laat één proton overgaan. Aflopend als het zuur sterk is (H₃O⁺ of sterker) of de base sterk (OH⁻ of sterker); anders een evenwicht, met de ligging uit Kz(zuur) : Kz(geconjugeerd zuur van de base). Een zuur onder H₂O of een base boven H₂O reageert niet merkbaar met water. Bij een carbonaat in overmaat zuur reageert het HCO₃⁻ daarna verder tot CO₂ + H₂O; dat staat als opmerking bij het mengsel.</p>
+    <p><b>Nakijken.</b> pH-waarden: binnen 0,02. Concentraties: binnen 1 %, of goed afgerond op het aantal gegeven cijfers. De afrondregel (aantal significante cijfers van [H₃O⁺] = aantal decimalen van de pH) levert een opmerking op als hij niet klopt. Bij een zwak zuur gebruikt het lab [H₃O⁺] = √(Kz · c); de opgaven zijn zo gekozen dat die benadering minder dan 3 % afwijkt.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo. Voortgang staat alleen in deze browser (<code>zurenbasenvwo-…</code>).</p>
+  </details>
+</div>
+<script type="module" src="vwo-app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
