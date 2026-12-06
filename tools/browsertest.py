@@ -4,7 +4,8 @@
 - niets geladen van een ander domein
 - geen ontbrekende bestanden (404) of ongeldige afbeeldingsbronnen
 - alt-attributen op afbeeldingen en toegankelijke namen op links en knoppen met beeld
-- op 390 px breed geen horizontaal scrollen (alleen als waarschuwing)
+- op 390 px en 320 px breed geen horizontaal scrollen (alleen als waarschuwing; 320 px = 400 % zoom, WCAG 1.4.10)
+- toegankelijkheid met axe-core (WCAG 2.2 AA, ernstige meldingen, alleen als waarschuwing; uit met OEFENLAB_AXE=0)
 
 Installeren (eenmalig):  pip install playwright && playwright install chromium
 Gebruik:                 python3 tools/browsertest.py
@@ -16,6 +17,15 @@ PORT = 8765
 BASE = f'http://127.0.0.1:{PORT}/'
 # De Straling-animatie opent alleen met de code van het goede antwoord (zie natuurkunde/straling/vraag.js).
 EXTRA = ['natuurkunde/straling/animatie.html#1ob4nke1m9xqye']
+# axe-core 4 (MPL-2.0, zie tools/vendor/axe-LICENSE.txt); draait alleen in de test, komt niet op de site.
+AXE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendor', 'axe.min.js')
+AXE_AAN = os.environ.get('OEFENLAB_AXE', '1') != '0' and os.path.exists(AXE)
+AXE_JS = """async () => {
+    const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']},
+                                       resultTypes: ['violations']});
+    return r.violations.filter(v => v.impact === 'critical' || v.impact === 'serious')
+        .map(v => v.id + ' (' + v.nodes.length + '×): ' + v.nodes[0].target.join(' ').slice(0, 80));
+}"""
 
 def server():
     class Stil(http.server.SimpleHTTPRequestHandler):
@@ -97,6 +107,19 @@ async def main():
                     await pg.goto(BASE + rel, wait_until='load', timeout=30000)
                     await pg.wait_for_timeout(1500)
                     breed = await pg.evaluate('document.documentElement.scrollWidth')
+                    if breedte == 1280 and AXE_AAN:
+                        try:
+                            await pg.add_script_tag(path=AXE)
+                            for t in await asyncio.wait_for(pg.evaluate(AXE_JS), 30):
+                                waarschuwingen.append(f'{rel}: toegankelijkheid: {t}')
+                        except Exception as e:
+                            waarschuwingen.append(f'{rel}: toegankelijkheidscontrole liep niet: {str(e).splitlines()[0][:80]}')
+                    if breedte == 390:
+                        await pg.set_viewport_size({'width': 320, 'height': 800})
+                        await pg.wait_for_timeout(300)
+                        smal = await pg.evaluate('document.documentElement.scrollWidth')
+                        if smal > 322 and breed <= 392:
+                            waarschuwingen.append(f'{rel}: op 320 px breed is de pagina {smal} px (horizontaal scrollen bij 400 % zoom)')
                     fouten.extend(f'{rel} ({breedte}px): {f}' for f in await asyncio.wait_for(afbeeldingsfouten(pg), 30))
                 except Exception as e:
                     melding = (str(e).splitlines() or [type(e).__name__])[0]

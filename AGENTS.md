@@ -139,7 +139,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
   - Afbeeldingen en andere bestanden: in de map van de app, of als data-URI/inline SVG.
 - **Privacy**: geen leerlingdata naar een server, geen accounts, geen login, geen analytics, geen trackers, geen cookies.
   Voortgang alleen in `localStorage`, met een prefix per app (bijvoorbeeld `meetlab_`) en altijd in `try { } catch`.
-- Werkt op digibord (1280–1920 breed), laptop, tablet en telefoon (390 px breed, geen horizontaal scrollen).
+- Werkt op digibord (1280–1920 breed), laptop, tablet en telefoon (390 px breed, geen horizontaal scrollen). Streef ook naar 320 px zonder horizontaal scrollen (400 % zoom, WCAG 1.4.10); `tools/browsertest.py` waarschuwt daarvoor.
 
 ## 6. Vormgeving (leidend: gedeeld/oefenlab.css en, voor labs, LABSTIJL.md)
 
@@ -165,6 +165,8 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Toegankelijkheid (WCAG 2.2 AA): tekstcontrast minstens 4,5:1, zichtbare focus (3 px), alles met het toetsenbord te bedienen,
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.
   Animaties respecteren `prefers-reduced-motion` en hebben een pauzeknop.
+  **Voorlezen** (besluit JT 06-12-2026): de hele site moet met een schermlezer te gebruiken zijn. Zie LABSTIJL.md §10 *Voorlezen*;
+  `gedeeld/voorlezen.js` (via `terug.js`) is een vangnet, geen vervanging. `tools/browsertest.py` meldt ernstige axe-core-meldingen als waarschuwing.
 - Geen decoratieve animaties, geen emoji als enige uitleg, geen pop-ups bij openen.
 - Kijk voor een voorbeeld naar `wiskunde/geodriehoek.html` (gebruikt de `ol-`-klassen) en, voor labs, naar `bronnen/lab-sjabloon/` en `LABSTIJL.md`.
 
