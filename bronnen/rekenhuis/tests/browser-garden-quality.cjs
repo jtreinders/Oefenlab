@@ -19,15 +19,15 @@ module.exports=async function({browser,base,failures=[],out}){
  assert.equal(await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1')),null);
  assert.doesNotMatch(await opening.locator('#storage-status').textContent(),/bewaard/);
  await opening.evaluate(()=>window.releaseInitialSave());
- await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();
+ await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor({state:'attached'});
  const firstSave=await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(firstSave,null);
- await opening.reload();await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();
+ await opening.reload();await opening.locator('#storage-status').filter({hasText:'bewaard'}).waitFor({state:'attached'});
  assert.equal(await opening.evaluate(()=>localStorage.getItem('rekenhuis_v1')),firstSave);
  await startup.close();console.log('Opstart: munten vóór eerste opslag, bevestigde save en bytegelijk herstel zonder vaste wachttijd');
  for(const width of [375,390,430,768,1280]){
   const context=await browser.newContext({viewport:{width,height:1024},deviceScaleFactor:width===1280?1:2,hasTouch:width!==1280,acceptDownloads:true});const pg=await context.newPage();
   pg.on('pageerror',e=>failures.push(e.message));pg.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});pg.on('request',r=>{if(!r.url().startsWith(base+'/')&&!/^(data:|blob:)/.test(r.url()))failures.push('extern '+r.url());});
-  await pg.goto(url);await pg.locator('#storage-status').filter({hasText:'bewaard'}).waitFor();const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(normal,null,'Eerste opslag moet klaar zijn vóór de isolatievergelijking');
+  await pg.goto(url);await pg.locator('#storage-status').filter({hasText:'bewaard'}).waitFor({state:'attached'});const normal=await pg.evaluate(()=>localStorage.getItem('rekenhuis_v1'));assert.notEqual(normal,null,'Eerste opslag moet klaar zijn vóór de isolatievergelijking');
   await pg.goto(url+'?tuinproef=1');await pg.waitForLoadState('networkidle');assert.equal(await pg.locator('#garden-trial').isVisible(),true);assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);
   const state=async()=>{await pg.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')!=='true');return pg.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);};const initial=await state();assert.equal(initial.inventory.length,8);assert.equal(initial.spentCoins,995);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(out){await fs.mkdir(out,{recursive:true});await pg.locator('#world').screenshot({path:path.join(out,`tuin-${width}.png`)});await pg.screenshot({path:path.join(out,`spelen-${width}.png`),fullPage:true});}
@@ -47,7 +47,7 @@ module.exports=async function({browser,base,failures=[],out}){
    await pg.locator('#open-shop').click();
   }
   const done=await state();assert.equal(done.inventory.length,16);await pg.reload();await pg.waitForLoadState('networkidle');assert.deepEqual(await state(),done);
-  const download=pg.waitForEvent('download');await pg.locator('#export').click();const file=await download;const downloaded=await fs.readFile(await file.path(),'utf8');assert.deepEqual(JSON.parse(downloaded),done);
+  await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();const file=await download;const downloaded=await fs.readFile(await file.path(),'utf8');assert.deepEqual(JSON.parse(downloaded),done);
   // Een oudere backup herstelt de indeling; latere aankopen blijven betaald en opgeborgen.
   const restored=structuredClone(initial);restored.inventory.push(...done.inventory.filter(i=>!initial.inventory.some(old=>old.id===i.id)).map(i=>({...i,placement:null})));restored.spentCoins=done.spentCoins;restored.coins=done.coins;
   await pg.locator('#import').setInputFiles({name:'proef.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(initial))});await pg.locator('#feedback').filter({hasText:'hersteld'}).waitFor();assert.deepEqual(await state(),restored);
@@ -64,6 +64,6 @@ module.exports=async function({browser,base,failures=[],out}){
  // uitblijven terwijl alle requests klaar en de UI bruikbaar zijn.
  // Wacht op de echte proef, gereedheid en geladen beelden; behoud alle controles.
  await require('./wait-garden-ready.cjs')(pg,/geblokkeerd/);
- assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
+ assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
  assert.deepEqual(failures,[]);console.log('4D: geblokkeerde opslag blijft speelbaar en exporteerbaar');
 };

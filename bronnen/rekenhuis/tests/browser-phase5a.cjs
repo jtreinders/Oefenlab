@@ -62,7 +62,7 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   assert.match(await pg.locator('#reward-status').innerText(),/Permanente muntbonus ×1,15: \+0 munten/);assert.match(await pg.locator('#reward-status').innerText(),/Delen van een bonusmunt blijven bewaard/);
   const state=await house(pg),receipt=state.receipts.at(-1);assert.equal(receipt.total,11);assert.equal(receipt.extra,4);assert.equal(receipt.bonus.remainderAfter,3000);assert.equal(state.coins,fixture.coins+11);
   await pg.reload();await pg.locator('#reward-status').filter({hasText:/Deze reeks was al verwerkt/}).waitFor();assert.deepEqual(await house(pg),state);
-  await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();assert.match(await pg.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
+  await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();await pg.getByText('Boosters',{exact:true}).click();await pg.locator('#pupil-reward').filter({hasText:/Delen van een bonusmunt blijven bewaard/}).waitFor();assert.match(await pg.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
   await pg.locator('.album-overview>summary').click();assert.match(await pg.locator('#album-overview h3').first().innerText(),/muntbonus ×1,15/);
   await shot(pg,'permanente-bonus-390');await ctx.close();console.log('Echte bonusroute: oude set ×1,15, tijdelijke ×3 apart, 0,30 munt bewaard, herladen betaalt niet dubbel');
  }
@@ -75,9 +75,11 @@ http.server.test(HandlerClass=functools.partial(Host,directory=sys.argv[1]),Serv
   await shot(pg,`resultaat-${correct}-${width}`);
   const saved=await snapshot(pg);await pg.reload();await confirmed(pg);assert.deepEqual(await house(pg),state);
   await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();assert.equal(await pg.locator('#coins').textContent(),String(state.coins));
-  await pg.getByRole('link',{name:/Terug naar rekenen/}).click();await confirmed(pg);assert.deepEqual(await house(pg),state);
+  await pg.locator('.huis-acties').getByRole('link',{name:'Rekenen',exact:true}).click();await confirmed(pg);assert.deepEqual(await house(pg),state);
   const resultDownload=pg.waitForEvent('download');await pg.locator('#export').click();const json=fs.readFileSync(await (await resultDownload).path(),'utf8');assert.equal(JSON.parse(json).sessionId,saved.session.sessionId);
   await pg.getByRole('link',{name:'Naar mijn Rekenhuis',exact:true}).click();await pg.locator('#world .tile').first().waitFor();
+  await pg.getByText('Opslaan',{exact:true}).click();
+  await pg.getByText('Rekenlab-resultaat ontvangen',{exact:true}).click();
   await pg.locator('#result-import').setInputFiles({name:'result.json',mimeType:'application/json',buffer:Buffer.from(json)});await pg.locator('#feedback').filter({hasText:/al beloond/}).waitFor();assert.deepEqual(await house(pg),state);
   const download=pg.waitForEvent('download');await pg.locator('#export').click();const exported=fs.readFileSync(await (await download).path(),'utf8');await pg.locator('#import').setInputFiles({name:'save.json',mimeType:'application/json',buffer:Buffer.from(exported)});await pg.locator('#feedback').filter({hasText:/hersteld/}).waitFor();assert.deepEqual(await house(pg),state);
   await ctx.close();console.log(`${engine.name()} ${width}px ${correct}/10: echte antwoorden, verbeteren, hint, hervatten, ontvangst, huis, terug, herladen en JSON-import één keer beloond`);
