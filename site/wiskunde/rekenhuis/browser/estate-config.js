@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {newOutdoorProjects} from './landgoed-projectaanwinsten.js';
 // Voorlopige buitenprijzen. De rekenbeloningen worden hier niet gewijzigd.
 export const estateRules=Object.freeze({parcelPrice:1500,parcelSize:24,maxParcels:16,maxProjects:40,maxCoordinate:96,minZoom:.5,maxZoom:4});
 export const areaTypes={garden:{name:'Tuin',enabled:true},projects:{name:'Sport & grote projecten',enabled:true},zoo:{name:'Dierentuin',enabled:false},stadium:{name:'Stadion',enabled:false},villa:{name:'Luxe villa',enabled:false},helipad:{name:'Helikopterplatform',enabled:false},castle:{name:'Fantasiekasteel',enabled:false},space:{name:'Ruimtevaart',enabled:false}};
@@ -19,7 +20,8 @@ export const outdoorProjects=[
  project('sport-tennis','Tennisbaan',8,5,70,[['Grond voorbereiden',500],['Baan en net',1500],['Lijnen en hekwerk',500]]),
  project('sport-pool','Zwembad',8,6,75,[['Grond voorbereiden',400],['Zwembad aanleggen',2600],['Terras bouwen',1400],['Ligstoelen en decoratie',600]]),
  project('sport-skate','Skatepark',6,5,95,[['Grond voorbereiden',300],['Rampen en rails',1100],['Afwerking en zitplek',400]]),
- project('sport-stand','Kleine tribune',4,2,115,[['Fundering voorbereiden',150],['Zitrijen bouwen',450],['Dak en afwerking',150]])
+ project('sport-stand','Kleine tribune',4,2,115,[['Fundering voorbereiden',150],['Zitrijen bouwen',450],['Dak en afwerking',150]]),
+ ...newOutdoorProjects
 ];
 for(const p of outdoorProjects)p.visual.views=p.stages.at(-1).views;
 export const projectType=id=>outdoorProjects.find(p=>p.id===id);

@@ -34,6 +34,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-b
   background:linear-gradient(transparent 62%,var(--wash) 62%)}
 .logo small{font-weight:400;font-size:.5em;color:var(--vak);margin-left:.4em;display:inline-block;white-space:nowrap}
 @media (max-width:480px){.logo{font-size:1.85rem}}
+@media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}} /* 320 px = 400 % zoom: lange titels en ondertitels passen (#1118) */
 .score{font-weight:700;color:var(--vak);font-variant-numeric:tabular-nums}
 
 /* tabbladen: losse knoppen, gekozen = vol vakkleur */

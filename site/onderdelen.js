@@ -1118,9 +1118,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Chemisch rekenen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",
-    tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
+    tekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
