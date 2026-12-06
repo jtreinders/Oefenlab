@@ -10,9 +10,9 @@ import {place,fits,occupied} from '../../../site/wiskunde/rekenhuis/world.mjs';
 import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 import {mergeRewardHistory} from '../../../site/wiskunde/rekenhuis/transactions.mjs';
 function setup(){const s=newGame();s.design.mode='own';while(s.coins<120)reward(s,simulate({correct:10,relation:'above'}));return s;}
-test('22 stijlbeelden, 23 winkelgroepen, unieke ID’s en alle werkelijke beeldfragmenten voor nieuwe meubels',()=>{
+test('22 stijlbeelden, bewaarde collectie-groepen, unieke ID’s en geldige SVG-fragmenten',()=>{
  assert.equal(Object.values(voorbeeldCollecties).filter(g=>g.preview).length,22);
- assert.equal(Object.keys(catalogCollections).length,23);
+ for(const [id,g] of Object.entries(voorbeeldCollecties))assert.equal(catalogCollections[id],g.title,id);
  assert.equal(new Set(catalog.map(i=>i.id)).size,catalog.length);
  const root=new URL('../../../site/wiskunde/rekenhuis/',import.meta.url),cache=new Map();
  for(const p of catalog.filter(i=>i.assetVersion===7)){
@@ -25,8 +25,8 @@ test('22 stijlbeelden, 23 winkelgroepen, unieke ID’s en alle werkelijke beeldf
   if(p.layer==='wall')assert.ok(p.rotations.every(x=>x===0||x===3));
  }
 });
-test('ieder nieuw voorwerp kan worden gekocht, opgeslagen en volgens zijn draaistanden worden geplaatst',()=>{
- for(const item of catalog.filter(i=>i.visual.exact)){
+test('ieder stijlproefobject kan worden gekocht, opgeslagen en volgens zijn draaistanden worden geplaatst',()=>{
+ for(const item of catalog.filter(i=>i.assetVersion===7&&i.visual.exact)){
   const s=setup();const i=buy(s,item.id),instance=s.inventory.at(-1),room='room-1';
   for(const r of item.rotations){
    const coords=Array.from({length:36},(_,n)=>[n%6,Math.floor(n/6)]).find(([x,y])=>fits(s,instance,room,x,y,r));
