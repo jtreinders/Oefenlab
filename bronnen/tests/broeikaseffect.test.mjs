@@ -48,3 +48,18 @@ test('energiebalans: in evenwicht is erin ongeveer gelijk aan eruit',()=>{
   const M=S.maakModel({rng:vast(5)});M.zet({stap:5,co2:1});M.loop(150);const e=M.erin,u=M.eruit;M.loop(400);
   const r=(M.eruit-u)/(M.erin-e);assert.ok(r>.9&&r<1.1,`eruit/erin ${r}`);
 });
+test('moleculen en straling: wat neemt wat op',()=>{
+  const r=S.reactie;
+  for(const m of S.MOL_VOLGORDE)assert.equal(r('zichtbaar',m),'door',m);
+  for(const m of ['n2','o2'])for(const st of Object.keys(S.STRALING))assert.equal(r(st,m),'door',`${m} ${st}`);
+  for(const m of ['co2','h2o','ch4','n2o','o3'])assert.equal(r('ir',m),'trilt',m);
+  assert.equal(r('microgolf','h2o'),'draait');assert.equal(r('microgolf','co2'),'door');
+  assert.equal(r('uv','o3'),'breekt');assert.equal(r('uv','co2'),'door');
+  const e=Object.values(S.STRALING).map(x=>x.energie);assert.deepEqual(e,[...e].sort((a,b)=>a-b),'straling op volgorde van energie');
+});
+test('niveau 6 vraagt naar straling en moleculen; niveau 7 mengt alles',()=>{
+  const tags=new Set();for(let i=0;i<300;i++)tags.add(K.maakVraag(6).tag);
+  for(const t of ['infrarood','zonlicht','uitzenden','uv en ozon','geen broeikasgas','microgolven'])assert.ok(tags.has(t),t);
+  const lv=new Set();for(let i=0;i<300;i++)lv.add(K.maakVraag(7).level);assert.deepEqual([...lv].sort(),[1,2,3,4,5,6]);
+  for(let i=0;i<200;i++){const q=K.maakVraag(6);if(q.beeld.modus==='mol'){assert.ok(S.STRALING[q.beeld.straling]);assert.ok(S.MOLECULEN[q.beeld.mol]);}}
+});

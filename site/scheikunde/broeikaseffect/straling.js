@@ -15,6 +15,7 @@ export const MOLECULEN={
   h2o:{f:'H₂O',naam:'waterdamp',atomen:[['H',-5.2,3.2],['O',0,-1.2],['H',5.2,3.2]],bindingen:[[0,1],[1,2]],trilling:[[-1.1,.8],[0,-.3],[1.1,.8]],broeikas:true},
   ch4:{f:'CH₄',naam:'methaan',atomen:[['C',0,0],['H',-5,-5],['H',5,-5],['H',-5,5],['H',5,5]],bindingen:[[0,1],[0,2],[0,3],[0,4]],trilling:[[0,0],[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]],broeikas:true},
   n2o:{f:'N₂O',naam:'lachgas',atomen:[['N',-6.6,0],['N',0,0],['O',6.6,0]],bindingen:[[0,1],[1,2]],trilling:[[0,1.1],[0,-1.5],[0,1.1]],broeikas:true},
+  o3:{f:'O₃',naam:'ozon',atomen:[['O',-5.6,2.6],['O',0,-1.6],['O',5.6,2.6]],bindingen:[[0,1],[1,2]],trilling:[[-.9,.8],[0,-.6],[.9,.8]],broeikas:true},
   n2:{f:'N₂',naam:'stikstof',atomen:[['N',-3.3,0],['N',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],broeikas:false},
   o2:{f:'O₂',naam:'zuurstof',atomen:[['O',-3.3,0],['O',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],broeikas:false},
 };
@@ -162,4 +163,80 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     stop(){draait=false;cancelAnimationFrame(raf);},
   };
   return D;
+}
+
+/* ---------- moleculen en straling (naar het idee van PhET Molecules and Light) ---------- */
+export const STRALING={
+  microgolf:{naam:'microgolven',kort:'Microgolven',kleur:'#d4d4d8',golf:'M-14 0 q3.5 -4 7 0 t7 0 t7 0 t7 0',energie:1},
+  ir:{naam:'infrarood (warmte)',kort:'Infrarood',kleur:GOLFKLEUR.ir,golf:GOLF.ir,energie:2},
+  zichtbaar:{naam:'zichtbaar licht',kort:'Zichtbaar licht',kleur:GOLFKLEUR.zon,golf:GOLF.zon,energie:3},
+  uv:{naam:'uv-straling',kort:'Uv',kleur:'#c084fc',golf:'M-9 0 q1 -3 2 0 t2 0 t2 0 t2 0 t2 0 t2 0 t2 0 t2 0 t2 0',energie:4},
+};
+export const MOL_VOLGORDE=['n2','o2','co2','h2o','ch4','n2o','o3'];
+/* wat gebeurt er? 'door' | 'draait' (sneller draaien) | 'trilt' (trillen) | 'breekt' (valt uit elkaar) */
+const POLAIR=new Set(['h2o','n2o','o3']);
+export function reactie(straling,mol){
+  if(straling==='microgolf')return POLAIR.has(mol)?'draait':'door';
+  if(straling==='ir')return MOLECULEN[mol].broeikas?'trilt':'door';
+  if(straling==='uv')return mol==='o3'?'breekt':'door';
+  return 'door';
+}
+export const REACTIETEKST={door:'gaat erdoorheen: het molecuul neemt niets op',draait:'wordt opgenomen: het molecuul gaat sneller draaien en zendt daarna een nieuw golfje uit, in een willekeurige richting',trilt:'wordt opgenomen: het molecuul gaat trillen en zendt daarna een nieuw golfje uit, in een willekeurige richting',breekt:'wordt opgenomen: het molecuul valt uit elkaar'};
+
+export function maakMolecuulLab(el,{opTelling=()=>{}}={}){
+  const W=360,H=200,MX=210,MY=100,SCH=3.4;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" aria-hidden="true" focusable="false">
+    <defs><radialGradient id="gloedm"><stop offset="0" stop-color="#fb923c" stop-opacity=".9"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" rx="10" fill="#0b1530"/>
+    <g class="lamp" transform="translate(22 ${MY})"><rect x="0" y="-20" width="46" height="40" rx="8" fill="#e5e7eb" stroke="#94a3b8"/><path d="M46 -20 L60 -28 L60 28 L46 20 Z" fill="#cbd5e1" stroke="#94a3b8"/><circle class="lampkleur" cx="23" cy="0" r="9"/></g>
+    <g class="mol"></g><g class="golven"></g>
+    <text class="status" x="${W/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="#e2e8f0"></text>
+  </svg>`;
+  const gMol=el.querySelector('.mol'),gGolf=el.querySelector('.golven'),status=el.querySelector('.status'),lamp=el.querySelector('.lampkleur');
+  const S={straling:'ir',mol:'co2',golven:[],t:0,wacht:.3,bezet:0,soortBezet:null,fase:0,breuk:0,opgenomen:0,door:0,draait:false,raf:0,laatst:0};
+  const rnd=(a,b)=>a+(b-a)*Math.random();
+  function golfje(x,y,h){S.golven.push({x,y,vx:120*Math.cos(h),vy:120*Math.sin(h),soort:S.straling,nieuw:x>MX-30});}
+  function stap(dt){
+    S.t+=dt;S.wacht-=dt;
+    if(S.wacht<=0&&!S.bezet&&!S.breuk&&!S.golven.some(g=>!g.nieuw)){golfje(82,MY,0);S.wacht=rnd(1.2,1.8);}
+    if(S.bezet>0){S.bezet-=dt;S.fase+=dt;if(S.bezet<=0){S.bezet=0;golfje(MX,MY,rnd(0,2*Math.PI));S.wacht=Math.max(S.wacht,.6);}}
+    if(S.breuk>0){S.breuk+=dt;if(S.breuk>3){S.breuk=0;S.wacht=.5;}}
+    const blijf=[];
+    for(const g of S.golven){g.x+=g.vx*dt;g.y+=g.vy*dt;
+      if(!g.nieuw&&!g.gepasseerd&&g.x>=MX-6){const r=reactie(g.soort,S.mol);
+        if(r==='door'){g.gepasseerd=true;S.door++;opTelling(S);}
+        else{S.opgenomen++;opTelling(S);if(r==='breekt'){S.breuk=.001;}else{S.bezet=rnd(1,1.8);S.soortBezet=r;S.fase=0;}continue;}}
+      if(g.x<-20||g.x>W+20||g.y<-20||g.y>H+20)continue;blijf.push(g);}
+    S.golven=blijf;
+  }
+  function teken(){
+    const st=STRALING[S.straling];lamp.setAttribute('fill',st.kleur);
+    let mol='';
+    if(S.breuk){/* O₃ → O₂ + O: de stukken bewegen uit elkaar en vervagen */
+      const d=Math.min(1,S.breuk/1.2)*26,o=Math.max(0,1-Math.max(0,S.breuk-1.6)/1.2);
+      mol=`<g opacity="${o.toFixed(2)}"><g transform="translate(${MX-d} ${MY+d*.5}) scale(${SCH}) rotate(-20)">${molSVG('o2',1)}</g><g transform="translate(${MX+d*1.2} ${MY-d*.6}) scale(${SCH})"><circle r="${STRAAL.O}" fill="${KLEUR.O}" stroke="#0b1530" stroke-width=".7"/></g></g>`;
+      if(S.breuk>2.4)mol+=`<g opacity="${Math.min(1,(S.breuk-2.4)/.6).toFixed(2)}" transform="translate(${MX} ${MY}) scale(${SCH})">${molSVG(S.mol,1)}</g>`;
+    }else{
+      const tr=S.bezet&&S.soortBezet==='trilt'?Math.sin(S.fase*14):0,hoek=S.bezet&&S.soortBezet==='draait'?S.fase*360:0;
+      mol=`<g transform="translate(${MX} ${MY}) rotate(${hoek.toFixed(0)}) scale(${SCH})">${molSVG(S.mol,1,{trilling:tr,gloed:!!S.bezet,id:'m'})}</g>`;
+    }
+    gMol.innerHTML=mol;
+    gGolf.innerHTML=S.golven.map(g=>`<path d="${STRALING[g.soort].golf}" transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) rotate(${(Math.atan2(g.vy,g.vx)*180/Math.PI).toFixed(0)}) scale(1.4)" fill="none" stroke="${STRALING[g.soort].kleur}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+    status.textContent=S.breuk?'Het ozonmolecuul valt uit elkaar: O₂ + O':S.bezet?(S.soortBezet==='trilt'?'Opgenomen: het molecuul trilt':'Opgenomen: het molecuul draait sneller'):'';
+  }
+  function tik(t){if(!S.draait)return;const dt=Math.min(.05,(t-S.laatst)/1000||0);S.laatst=t;stap(dt);teken();S.raf=requestAnimationFrame(tik);}
+  const L={
+    zet({straling=S.straling,mol=S.mol}={}){const anders=straling!==S.straling||mol!==S.mol;S.straling=straling;S.mol=mol;
+      if(anders){S.golven=[];S.bezet=0;S.breuk=0;S.wacht=.3;S.opgenomen=0;S.door=0;opTelling(S);}teken();},
+    /* stilstaand beeld (minder beweging): toon het golfje vlak vóór het molecuul en wat er daarna gebeurt */
+    stil(){S.golven=[];const r=reactie(S.straling,S.mol);S.bezet=0;S.breuk=0;
+      if(r==='door'){S.golven=[{x:MX+50,y:MY,vx:120,vy:0,soort:S.straling,gepasseerd:true}];}
+      else if(r==='breekt'){S.breuk=1.2;}
+      else{S.bezet=1;S.soortBezet=r;S.fase=.05;const h=-.9;S.golven=[{x:MX+40*Math.cos(h),y:MY+40*Math.sin(h),vx:120*Math.cos(h),vy:120*Math.sin(h),soort:S.straling,nieuw:true}];}
+      S.golven.push({x:60+40,y:MY,vx:120,vy:0,soort:S.straling});teken();},
+    speel(aan){if(aan===S.draait)return;S.draait=aan;cancelAnimationFrame(S.raf);if(aan){S.laatst=performance.now();S.raf=requestAnimationFrame(tik);}},
+    stop(){S.draait=false;cancelAnimationFrame(S.raf);},
+    get toestand(){return S;},
+  };
+  return L;
 }
