@@ -3734,5 +3734,25 @@
     "bewijsbestanden": [
       "proefjes/proefjes.js"
     ]
+  },
+  {
+    "id": "broeikaseffect-straling",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: zie hoe broeikasgassen warmte terugsturen",
+    "omschrijving": "Het beeld van de dampkring is vernieuwd, met de echte zon en aarde. Zonlicht en warmte zijn golfjes: een broeikasgas neemt warmte op en zendt die in een willekeurige richting weer uit. Een teller en een energiebalans laten zien waarom de aarde opwarmt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/straling.js",
+      "scheikunde/broeikaseffect/zon.webp",
+      "scheikunde/broeikaseffect/aarde-dampkring.webp"
+    ]
   }
 ]
