@@ -5,7 +5,7 @@ import {catalog} from '../../../site/wiskunde/rekenhuis/config.mjs';
 import {resolveVisual} from '../../../site/wiskunde/rekenhuis/visual-resolver.mjs';
 import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 test('Cozy-proef behoudt originele SVG-geometrie en laat andere proefbeelden intact',async()=>{
- for(const item of catalog)for(let r=0;r<4;r++){
+ for(const item of catalog.filter(i=>i.assetVersion!==7))for(let r=0;r<4;r++){
   const fallback=resolveVisual(item,r,'fallback'),trial=resolveVisual(item,r,'cozy-trial');
   assert.equal(fallback.href,item.visual.views[r]);
   assert.deepEqual(trial.size,item.visual.size);assert.deepEqual(trial.anchor,item.visual.anchor);

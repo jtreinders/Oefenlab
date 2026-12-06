@@ -112,3 +112,11 @@ body[data-huis-start].huis-inrichten #world{height:clamp(300px,49svh,550px)}
  .huis-extra{padding:0 6px}
 }
 .huis-overzicht :is(#room-kicker,.stage-badges){display:none}
+
+.huis-overzicht .studio-heading>div{width:100%;position:relative}
+#landgoed-link{display:none}
+.huis-overzicht #landgoed-link{position:absolute;right:0;top:3px;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#1b5131;text-decoration:none;padding-inline:12px;font-size:.95rem}
+@media(max-width:600px){.huis-overzicht #landgoed-link{position:static;margin:4px 0 0;padding-inline:0;border-color:transparent;text-decoration:underline;display:flex;width:max-content}}
+
+/* De algemene vaklink bestaat al in onze compacte bovenbalk. */
+body[data-huis-start] .builder-wrap > a[href$="#vak-rekenen"]:first-child{display:none!important}

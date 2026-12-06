@@ -1,8 +1,9 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
 import {START,groningenOffer,groningenIssue,groningenOwned,groningenActive,buyGroningen,setGroningenActive,groningenInstallIssue} from './groningen-finishes.js';
-import {building,floorFinishes,wallFinishes} from './config.js';
+import {building,floorFinishes,wallFinishes,collectieAfwerking,hasAfwerking} from './config.js';
 import {selectedRoom,planBuild,buildLevel} from './house.js';
 import {buy} from './shop.js';
+import {hasWestWindow} from './world.js';
 import {roomShell} from './room-shell.js';
 const $=id=>document.getElementById(id);
 export function bindHouseUI({getState,transact,tell,navigate,clear}){
@@ -39,9 +40,19 @@ export function bindHouseUI({getState,transact,tell,navigate,clear}){
   const value=$(id).value;
   transact(s=>{
    const r=selectedRoom(s);
+   if(collectieAfwerking[value]&&!hasAfwerking(s,value))throw Error('Koop eerst deze afwerking.');
    if(value==='groningen'&&!groningenOwned(r,kind))throw Error('Koop eerst deze afwerking.');
    if(value!=='groningen')r[field]=value;
    if(groningenOwned(r,kind))setGroningenActive(s,r.id,kind,value==='groningen');
+  });
+ };
+ $('window-finish').onchange=()=>{
+  const value=$('window-finish').value;transact(s=>{
+   const r=selectedRoom(s);
+   if(value&&(!hasAfwerking(s,value)||collectieAfwerking[value]?.slot!=='window'))throw Error('Koop eerst dit uitzicht.');
+   if(value&&!hasWestWindow(r,s.world))throw Error('Dit raam heeft een vrije buitenwand nodig.');
+   if(value&&groningenActive(r,'window'))setGroningenActive(s,r.id,'window',false);
+   if(value)r.windowFinish=value;else delete r.windowFinish;
   });
  };
  function render(){const s=getState(),own=s.design.mode==='own',h=s.design.house,r=selectedRoom(s);$('house-navigation').hidden=!own;$('room-finishes').hidden=!own||h.view==='house';if(!own)$('building-panel').hidden=true;
@@ -72,10 +83,13 @@ export function bindHouseUI({getState,transact,tell,navigate,clear}){
   $('house-view').textContent=h.view==='house'?'Kamer inrichten':'Huisoverzicht';$('house-view').setAttribute('aria-pressed',String(h.view==='house'));
   $('room-size').textContent=own&&h.view==='house'?`${s.world.rooms.filter(r=>r.floorId===h.floorId).length} kamers op deze verdieping`:`${own?r.width:6} × ${own?r.depth:6} tegels`;
   for(const [id,source,key]of [['floor-finish',floorFinishes,'floor'],['wall-finish',wallFinishes,'wall']]){
-   const choices=Object.entries(source);
+   const choices=Object.entries(source).filter(([id])=>!collectieAfwerking[id]||hasAfwerking(s,id));
    if(groningenOwned(r,key))choices.push(['groningen',groningenOffer[key].name]);
    options($(id),choices,groningenActive(r,key)?'groningen':r[key+'Finish']);
   }
+  const views=Object.entries(collectieAfwerking).filter(([id,f])=>f.slot==='window'&&hasAfwerking(s,id)).map(([id,f])=>[id,f.name]);
+  options($('window-finish'),[['','Standaarduitzicht'],...views],r.windowFinish??'');
+  $('window-finish').disabled=!hasWestWindow(r,s.world);$('window-keuze').hidden=!views.length;
   $('tile-x').max=own?r.width:6;$('tile-y').max=own?r.depth:6;
   const type=$('build-type').value,spec=building[type],request={projectId:planId,anchorId:r.id,direction:$('build-direction').value,connection:$('build-connection').value};
   $('build-direction').disabled=type==='floor';$('build-connection').disabled=type==='floor';

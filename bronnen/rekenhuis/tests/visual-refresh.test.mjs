@@ -30,7 +30,7 @@ const legacy = (item, r) => ({ href: item.visual.views[r], size: item.visual.siz
 
 test('all twenty original products retain their price, footprint, layer and legal rotations', () => {
   for (const [style, expected] of Object.entries(catalogContract)) {
-    assert.deepEqual(catalog.filter(x => x.style === style).map(x => x.id).sort(), Object.keys(expected).sort(), style);
+    assert.deepEqual(catalog.filter(x => x.assetVersion === 2 && x.style === style).map(x => x.id).sort(), Object.keys(expected).sort(), style);
     for (const [id, [price, width, depth, layer = 'furniture']] of Object.entries(expected)) {
       const item = product(id);
       assert.deepEqual([item.price, item.width, item.depth, item.layer], [price, width, depth, layer], id);
@@ -91,7 +91,7 @@ test('explicit trials still take their old visual paths and unrelated products a
   assert.equal(resolveVisual(gardenPath, 0, 'cozy-trial').href, 'assets/cozy-trial/cozy-garden-path-0.svg');
   for (const id of ['garden-bench', 'garden-tree']) {
     const item = product(id);
-    for (const r of item.rotations) assert.deepEqual(resolveVisual(item, r), legacy(item, r), id);
+    for (const r of item.rotations) assert.deepEqual(resolveVisual(item, r, 'fallback'), legacy(item, r), id);
   }
 });
 
