@@ -8,7 +8,7 @@ const LAB=['../scheikunde/broeikaseffect/index.html?tab=uitleg','Oefen dit bij B
 
 TOETSLAB.add({
  id:'broeikaseffect', vak:'scheikunde', titel:'Broeikaseffect', jaren:[3], niveaus:['vmbo-gt'],
- omschrijving:'Broeikasgassen, het versterkte broeikaseffect, gevolgen, maatregelen en de CO₂-uitstoot van een brandstof berekenen.',
+ omschrijving:'Broeikasgassen, welke moleculen warmte opnemen, het versterkte broeikaseffect, gevolgen, maatregelen en de CO₂-uitstoot van een brandstof berekenen.',
  foutsoorten:{
   ozon:{t:'Je haalt het broeikaseffect en andere milieuproblemen door elkaar',tip:'Het gat in de ozonlaag en zure regen zijn andere problemen. Het broeikaseffect gaat over warmte die broeikasgassen vasthouden.'},
   verhouding:{t:'Je vergeet de coëfficiënten in de massaverhouding',tip:'Massaverhouding = coëfficiënt × molecuulmassa, voor elke stof.'},
@@ -19,6 +19,7 @@ TOETSLAB.add({
   {id:'gevolgen',t:'Je kunt een aantal gevolgen van het versterkte broeikaseffect noemen.',lab:LAB},
   {id:'maatregelen',t:'Je kunt maatregelen noemen om het versterkte broeikaseffect te verkleinen.',lab:LAB},
   {id:'uitstoot',t:'Je kunt met een massaverhouding berekenen hoeveel CO₂ er ontstaat bij het verbranden van een brandstof.',lab:LAB},
+  {id:'straling',t:'Je kunt uitleggen welke moleculen infrarood opnemen en wat ze daarna met die energie doen.',lab:LAB},
  ],
  vragen:[
  /* ---------- gassen ---------- */
@@ -50,6 +51,14 @@ TOETSLAB.add({
  {id:'br18',rtti:'T2',ld:'uitstoot',type:'getal',q:'CH₄ + 2 O₂ → CO₂ + 2 H₂O. De massaverhouding methaan : CO₂ is 16,0 : 44,0. Bereken hoeveel kg CO₂ ontstaat bij het verbranden van 10 kg methaan.',a:27.5,tol:0.1,eenheid:'kg',ftag:'verhouding',uitleg:'10 × 44,0 : 16,0 = 27,5 kg.'},
  {id:'br19',rtti:'T1',ld:'uitstoot',type:'getal',q:'Benzine heeft een dichtheid van 0,70 kg/L. Hoeveel kg is 40 L benzine?',a:28,tol:0.05,eenheid:'kg',uitleg:'40 × 0,70 = 28 kg.'},
  {id:'br20',rtti:'I',ld:'uitstoot',type:'mc',q:'Uit 28 kg benzine ontstaat meer dan 80 kg CO₂. Hoe kan dat?',opts:['Er reageert ook zuurstof uit de lucht mee; die zit in het CO₂.','De benzine wordt zwaarder in de tank.','Er wordt koolstof uit de lucht gehaald.','Dat kan niet, de massa blijft gelijk.'],a:0,uitleg:'Massabehoud: benzine + zuurstof = CO₂ + water. De zuurstof telt mee.'},
+
+ /* ---------- straling en moleculen ---------- */
+ {id:'br21',rtti:'R',ld:'straling',type:'mm',q:'Welke moleculen nemen infrarood (warmte) op? Kies alle goede antwoorden.',opts:['koolstofdioxide (CO₂)','waterdamp (H₂O)','methaan (CH₄)','stikstof (N₂)','zuurstof (O₂)'],a:[0,1,2],uitleg:'Moleculen van drie of meer atomen nemen infrarood op. Stikstof en zuurstof laten het door.'},
+ {id:'br22',rtti:'T1',ld:'straling',type:'mc',q:'Een CO₂-molecuul neemt een golfje infrarood op. Wat gebeurt er daarna?',opts:['Het molecuul trilt even en zendt dan een nieuw golfje uit, in een willekeurige richting.','Het molecuul stuurt het golfje altijd terug naar de aarde.','Het molecuul houdt de warmte voor altijd vast.','Het molecuul valt uit elkaar.'],a:0,uitleg:'De richting is willekeurig: ongeveer de helft gaat omhoog, de helft terug naar de aarde.'},
+ {id:'br23',rtti:'T1',ld:'straling',type:'mc',q:'Zonlicht komt wel door de dampkring bij de aarde, maar een deel van de warmte die de aarde uitstraalt niet. Hoe komt dat?',opts:['Broeikasgassen nemen infrarood op, maar laten zichtbaar licht door.','Broeikasgassen nemen zichtbaar licht op, maar laten infrarood door.','Het zonlicht is warmer dan de aarde.','De ozonlaag houdt de warmte tegen.'],a:0,ftag:'ozon',uitleg:'Zonlicht is vooral zichtbaar licht; de aarde straalt infrarood uit.'},
+ {id:'br24',rtti:'R',ld:'straling',type:'mc',q:'Waarom zijn stikstof en zuurstof geen broeikasgassen?',opts:['Ze nemen geen infrarood op.','Er zit te weinig van in de lucht.','Ze nemen al het zonlicht op.','Ze komen alleen uit de natuur.'],a:0,uitleg:'Samen zijn ze 99 % van de lucht, maar infrarood gaat erdoorheen.'},
+ {id:'br25',rtti:'T2',ld:'straling',type:'mc',q:'Er komt meer CO₂ in de lucht. Wat gebeurt er eerst met de energiebalans van de aarde?',opts:['Er gaat minder warmte de ruimte in dan er zonlicht binnenkomt, dus de aarde warmt op.','Er komt meer zonlicht binnen.','Er gaat meer warmte de ruimte in, dus de aarde koelt af.','Er verandert niets.'],a:0,uitleg:'Daarna straalt de warmere aarde meer uit, tot erin en eruit weer gelijk zijn.'},
+ {id:'br26',rtti:'I',ld:'straling',type:'mc',q:'Uv-straling raakt een ozonmolecuul (O₃). Wat gebeurt er?',opts:['Het molecuul neemt de uv op en valt uit elkaar in O₂ en O.','Het molecuul gaat trillen en zendt infrarood uit.','De uv gaat erdoorheen.','Het molecuul wordt een CO₂-molecuul.'],a:0,uitleg:'Uv heeft genoeg energie om een binding te breken. Zo houdt de ozonlaag uv tegen.'},
  ]
 });
 })();

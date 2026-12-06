@@ -74,7 +74,7 @@ window.LEREN_LABS = [
   { id: 'ontledenlab', titel: 'Ontleden en aantonen', vak: 'scheikunde', bestand: '../scheikunde/ontleden/index.html', oefen: 'tab',
     banken: [{ bank: 'ontleden', ld: ['reactie', 'verschijnsel', 'ontlverbr', 'organisch', 'lyse', 'ontleedbaar', 'dynamiet', 'waterstof', 'aluminium', 'producten', 'aantonengas', 'reagens'] }] },
   { id: 'broeikaslab', titel: 'Broeikaseffect', vak: 'scheikunde', bestand: '../scheikunde/broeikaseffect/index.html', oefen: 'tab',
-    banken: [{ bank: 'broeikaseffect', ld: ['gassen', 'werking', 'gevolgen', 'maatregelen', 'uitstoot'] }] },
+    banken: [{ bank: 'broeikaseffect', ld: ['gassen', 'werking', 'gevolgen', 'maatregelen', 'uitstoot', 'straling'] }] },
   { id: 'koolstoflab', titel: 'Aardolie en kunststoffen', vak: 'scheikunde', bestand: '../scheikunde/koolstof/index.html', oefen: 'tab',
     banken: [{ bank: 'koolstofchemie', ld: ['fossiel', 'aardolie', 'aardgas', 'producten', 'alkaanalkeen', 'algformule', 'structuur', 'kraken', 'kelvin', 'polymerisatie', 'polyverg', 'kunststoffen', 'voordelen', 'thermo', 'milieufossiel', 'milieuplastic', 'afbreekbaar'] }] },
   { id: 'schoonmaaklab', titel: 'Zeep en schoonmaken', vak: 'scheikunde', bestand: '../scheikunde/schoonmaak/index.html', oefen: 'tab',
