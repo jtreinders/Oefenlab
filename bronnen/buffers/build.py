@@ -2,6 +2,9 @@
 from pathlib import Path
 import sys
 import re
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 
 source = Path(__file__).resolve().parent
 target = source.parents[1] / 'site/scheikunde/buffers'
@@ -12,7 +15,7 @@ expected = {}
 SITEPAD = lambda t: t.replace('../../site/gedeeld/', '../../gedeeld/')
 for p in files:
     tekst = SITEPAD(p.read_text())
-    expected[p.name] = tekst.encode()
+    expected[p.name] = (over_onderdeel(f'scheikunde/buffers/{p.name}', tekst) if p.suffix == '.html' else tekst).encode()
     if p.suffix == '.mjs':
         expected[p.with_suffix('.js').name] = re.sub(r"(['\"])([^'\"\n]+)\.mjs\1", lambda m: m[1]+m[2]+'.js'+m[1], tekst).encode()
 if '--check' in sys.argv:

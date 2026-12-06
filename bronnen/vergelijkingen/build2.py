@@ -1,4 +1,7 @@
 import json,shutil,re,os,sys
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 from pathlib import Path
 from site_integratie import maak_site
 
@@ -114,7 +117,7 @@ open(OUT+'index.html','w').write(index)
 shutil.copy(root/'balansmethode.html',OUT+'balansmethode.html')
 for bestand in [p['f'] for p in SITE] + ['index.html', 'balansmethode.html']:
     pad = uit / bestand
-    pad.write_text(maak_site(pad.read_text()))
+    pad.write_text(over_onderdeel('wiskunde/vergelijkingen/' + bestand, maak_site(pad.read_text())))
 if CHECK:
     site = root.parents[1] / 'site/wiskunde/vergelijkingen'
     fout = [b for b in sorted(os.listdir(uit)) if not (site / b).exists() or not filecmp.cmp(uit / b, site / b, shallow=False)]

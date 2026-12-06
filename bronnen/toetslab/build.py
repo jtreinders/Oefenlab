@@ -1,4 +1,7 @@
 import argparse, base64, pathlib, re, sys, tempfile
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 root=pathlib.Path(__file__).resolve().parent; d=root/'src'
 SITE=root.parent.parent/'site'/'toetslab'   # gepubliceerde map
 # Handmatig beheerd, niet door deze builder gemaakt; --check slaat het over.
@@ -29,7 +32,7 @@ def bouw(out,stil=False):
     site=shell.replace('/*CSS*/',lees(d/'style.css')).replace('/*JS*/',eng).replace('<!--CSSLINK-->','<link rel="stylesheet" href="../gedeeld/oefenlab.css">')
     site=site.replace('</head>','  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # onafhankelijk van overige head-componenten
     site=site.replace('<!--BANKS-->','\n'.join(f'<script src="banken/{b}"></script>' for b in banks)).replace('<!--TERUG-->','<script src="../terug.js" defer></script>')
-    schrijf(out/'site/toetslab/toetslab.html',site)
+    schrijf(out/'site/toetslab/toetslab.html',over_onderdeel('toetslab/toetslab.html',site))
     for b in banks: schrijf(out/'site/toetslab/banken'/b,lees(d/'banken'/b))
     schrijf(out/'site/toetslab/banken/LEESMIJ.txt',lees(d/'banken/LEESMIJ.txt'))
     if stil: return banks

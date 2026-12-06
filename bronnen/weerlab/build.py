@@ -5,6 +5,9 @@ Tests en documentatie gaan niet mee. Geen npm, geen bundel: wat hier staat, komt
 Gebruik: python3 build.py [--check]
 --check bouwt in een tijdelijke map, vergelijkt bytegewijs met site/ en schrijft niets."""
 from pathlib import Path
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 import shutil
 import sys
 import tempfile
@@ -21,7 +24,10 @@ def bouw(doel_map):
                 continue
             doel = doel_map / map_ / (p.stem + '.js' if p.suffix == '.mjs' else p.name)
             doel.parent.mkdir(parents=True, exist_ok=True)
-            doel.write_text(p.read_text(encoding='utf-8').replace('.mjs', '.js'), encoding='utf-8')
+            tekst = p.read_text(encoding='utf-8').replace('.mjs', '.js')
+            if p.suffix == '.html':
+                tekst = over_onderdeel(f'aardrijkskunde/weerlab/{(Path(map_) / p.name).as_posix()}', tekst)
+            doel.write_text(tekst, encoding='utf-8')
     shutil.copytree(SRC / 'beeld/assets', doel_map / 'beeld/assets')
 
 

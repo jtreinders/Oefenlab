@@ -87,6 +87,16 @@
     <p><b>Niet in dit lab.</b> De voorkennis (bewegingsdiagrammen, tweede wet, energiebehoud) komt in een apart lab. Voortgang blijft alleen in deze browser (localStorage).</p>
   </details>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Gravitatiekracht, cirkelbewegingen, satellieten, ontsnappingssnelheid en ellipsbanen op vwo-niveau. Met een baansimulator, examencontexten en het rekenmodel in Coach of Excel.</p>
+<p>Natuurkunde · Gravitatie en banen · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de gravitatiekracht berekenen met F = G·m·M/r² en redeneren wat er gebeurt als r of m verandert.</li><li>Je kunt de valversnelling aan het oppervlak en op hoogte berekenen met g = G·M/r².</li><li>Je kunt krachtenparen (actie en reactie) herkennen en onderscheiden van krachten in evenwicht.</li><li>Je kunt rekenen met gravitatie-energie, energiebehoud en de ontsnappingssnelheid.</li><li>Je kunt bij een eenparige cirkelbeweging de baansnelheid en de middelpuntzoekende kracht berekenen, en aangeven welke kracht die levert.</li><li>Je kunt met F_g = F_mpz rekenen aan satellieten en manen: baansnelheid, omlooptijd, geostationaire baan en de massa van een planeet.</li><li>Je kunt snelheid en energie in een ellipsbaan beschrijven en uitleggen hoe een computermodel een baan berekent.</li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
 <script src="../../terug.js" defer></script>
 <script type="module">

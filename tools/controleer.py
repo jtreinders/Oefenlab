@@ -107,6 +107,14 @@ for _regel in _vb.stdout.splitlines():
         fout('vindbaarheid', _regel[5:] + ' (los op met: python3 tools/vindbaarheid_site.py)')
 if _vb.returncode not in (0, 1):
     fout('vindbaarheid', 'tools/vindbaarheid_site.py faalde: ' + (_vb.stderr.strip()[-200:] or 'onbekende fout'))
+# Blok "Over dit onderdeel": moet actueel zijn met onderdelen.js, leren/labs.js en de leerdoelen.
+_ov = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'over_onderdeel.py'), '--check'],
+                     capture_output=True, text=True)
+for _regel in _ov.stdout.splitlines():
+    if _regel.startswith('FOUT '):
+        fout('over-dit-onderdeel', _regel[5:] + ' (los op met: python3 tools/over_onderdeel.py, of bouw de app opnieuw)')
+if _ov.returncode not in (0, 1):
+    fout('over-dit-onderdeel', 'tools/over_onderdeel.py faalde: ' + (_ov.stderr.strip()[-200:] or 'onbekende fout'))
 
 alle_html = []
 for d, _, files in os.walk(ROOT):

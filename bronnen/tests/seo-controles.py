@@ -86,6 +86,7 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     shutil.copyfile(ROOT/'tools/controleer.py', repo/'tools/controleer.py')
     shutil.copyfile(ROOT/'tools/logboek.py', repo/'tools/logboek.py')
     shutil.copyfile(ROOT/'tools/vindbaarheid_site.py', repo/'tools/vindbaarheid_site.py')
+    shutil.copyfile(ROOT/'tools/over_onderdeel.py', repo/'tools/over_onderdeel.py')
     (repo/'overdracht').mkdir()
     shutil.copyfile(ROOT/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     home = repo/'site/index.html'
@@ -150,3 +151,28 @@ if '--live' in sys.argv:
             assert r.get('status') == 200 and not r.get('meta_refresh'), r
             assert not any('noindex' in x for x in r['robots']+[r.get('x_robots_tag') or '']), r
     print('PASS alle sitemapbestemmingen live HTTP 200, zonder redirect/noindex')
+
+# Blok "Over dit onderdeel": omkeerbaar, meldt verouderde tekst en blijft weg van uitgesloten pagina's.
+sys.path.insert(0, str(ROOT / 'tools'))
+import over_onderdeel as over
+for rel in ['scheikunde/metalen/index.html', 'wiskunde/geodriehoek.html']:
+    tekst = (SITE / rel).read_text()
+    assert tekst.count(over.BEGIN) == 1, rel
+    assert over.voeg_toe(rel, tekst) == tekst, rel
+    assert over.BEGIN not in over.BLOK_RE.sub('', tekst), rel
+for rel in ['natuurkunde/straling/index.html', 'biologie/voortplanting/voortplantingslab.html', 'natuurkunde/reflections.html']:
+    assert over.BEGIN not in (SITE / rel).read_text(), rel
+with tempfile.TemporaryDirectory(prefix='oefenlab-over-') as temp:
+    repo = Path(temp)
+    shutil.copytree(SITE, repo/'site')
+    (repo/'tools').mkdir()
+    shutil.copyfile(ROOT/'tools/over_onderdeel.py', repo/'tools/over_onderdeel.py')
+    tool = [sys.executable, str(repo/'tools/over_onderdeel.py')]
+    assert subprocess.run(tool + ['--check'], capture_output=True).returncode == 0
+    od = repo/'site/onderdelen.js'
+    od.write_text(od.read_text().replace('Edel of onedel?', 'Edel of niet edel?', 1))
+    r = subprocess.run(tool + ['--check'], capture_output=True, text=True)
+    assert r.returncode == 1 and 'scheikunde/metalen/index.html' in r.stdout, r.stdout
+    assert subprocess.run(tool, capture_output=True).returncode == 0
+    assert 'Edel of niet edel?' in (repo/'site/scheikunde/metalen/index.html').read_text()
+print('PASS Over dit onderdeel: omkeerbaar, actueel, niet op uitgesloten pagina\'s')
