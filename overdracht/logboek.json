@@ -3643,5 +3643,33 @@
       "presentatielab/index.html",
       "toetslab/banken/voortplanting.vragen.js"
     ]
+  },
+  {
+    "id": "toegankelijkheid-voorlezen",
+    "publicatiedatum": null,
+    "titel": "Beter voor te lezen en te bedienen zonder muis",
+    "omschrijving": "De site werkt beter met een schermlezer: beelden hebben een naam, klikbare delen in tekeningen worden voorgelezen en tabbladen melden welke open staat. Tekstvakken hebben een duidelijke rand en focusrand, en het Schakelingenlab en de Straling-animatie kun je nu ook met het toetsenbord bedienen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Hele site",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1109,
+      1110,
+      1111,
+      1112,
+      1113
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/voorlezen.js",
+      "terug.js",
+      "gedeeld/lab.css",
+      "gedeeld/oefenlab.css",
+      "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "natuurkunde/straling/animatie.html"
+    ]
   }
 ]
