@@ -37,7 +37,7 @@
           <summary><span class="motto">Uitleg wijst je de weg. Leren doe je zelf.</span><span class="question" aria-hidden="true"></span><span class="sr"> Waarom zelf oefenen? Lees de onderwijsvisie.</span></summary>
           <div class="explanation">
             <p>Of de uitleg nu komt van je docent, een video of AI: begrijpen is pas het begin.</p>
-            <p>Leren lijkt op het maken van een geitenpaadje in je hersenen. De eerste keer is de weg nog moeilijk te vinden. Maar door zelf na te denken, te oefenen, fouten te maken en het opnieuw te proberen, wordt het pad steeds duidelijker.</p>
+            <p>Leren lijkt op het maken van een olifantenpaadje in je hersenen. De eerste keer is de weg nog moeilijk te vinden. Maar door zelf na te denken, te oefenen, fouten te maken en het opnieuw te proberen, wordt het pad steeds duidelijker.</p>
             <p>Hoe vaker je zelf de weg vindt, hoe beter je hem leert kennen.</p>
           </div>
         </details>`;
