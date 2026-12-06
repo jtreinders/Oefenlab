@@ -315,6 +315,8 @@ function contrast(foreground, background) {
   await test('Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar', async () => {
     await page.route('**/img/rekenhuis.jpg',route=>route.abort());
     await page.goto(url+'#vak-rekenen');await page.reload();
+    // Kaartplaatjes laden lui: scroll eerst naar de kaart, anders wordt het plaatje nooit opgevraagd.
+    await page.getByRole('link',{name:'Bouw je rekenhuis',exact:true}).scrollIntoViewIfNeeded();
     await page.locator('.image-fallback').waitFor();
     assert.match(await page.locator('.image-fallback').innerText(),/Afbeelding niet beschikbaar/);
     assert.ok(await page.getByRole('link',{name:'Bouw je rekenhuis',exact:true}).isVisible());
