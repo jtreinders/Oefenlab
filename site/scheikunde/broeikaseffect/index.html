@@ -25,6 +25,19 @@
 .vinkjes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}
 .vinkjes label{display:flex;align-items:center;gap:6px;min-height:44px}
 .vinkjes input{width:22px;height:22px}
+/* Dampkring: zon, aarde, golfjes en moleculen (straling.js) */
+.dk>svg{border-radius:10px}
+.dkpanel{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:8px;font-size:15px;line-height:1.35}
+.dklegenda{display:flex;flex-wrap:wrap;gap:6px 16px;width:100%}
+.dklegenda span{display:inline-flex;align-items:center;gap:6px}
+.stage .dklegenda svg{display:inline-block;width:34px;height:17px;background:#0b1530;border-radius:4px;padding:1px 2px}
+.dkbalans{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;flex:1 1 220px}
+.dkbalans>b,.dkteller>b{grid-column:1/-1}
+.dkbalans .balk{display:block;height:14px;border:1px solid var(--ol-line);border-radius:7px;overflow:hidden;background:#fff}
+.dkbalans .balk i{display:block;height:100%;width:0;transition:width .6s}
+.dkbalans i.erin{background:#ca8a04}.dkbalans i.eruit{background:#dc2626}
+@media (prefers-reduced-motion:reduce){.dkbalans .balk i{transition:none}}
+.dkteller{display:flex;flex-direction:column;gap:2px;flex:1 1 200px}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -59,7 +72,9 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 3 vmbo-TL, hoofdstuk Chemische reacties, paragraaf over het versterkte broeikaseffect: drie broeikasgassen, hoe het versterkte broeikaseffect ontstaat, gevolgen en maatregelen, plus het rekenvoorbeeld met benzine. De 5 leerdoelen staan bij Oefentoetsen (bank <i>Broeikaseffect</i>) en in <i>Zo leer je dit</i>. Zure regen, cfk’s en stikstofverbindingen (4 vmbo-TL) staan bij <a href="../verbranding/">Verbranden en blussen</a>.</p>
-    <p><b>Model.</b> Het beeld laat alleen zien of er <i>meer of minder</i> warmte wordt vastgehouden. Het geeft geen temperatuur en is geen klimaatvoorspelling. CO₂-gehaltes: 0,028 vol.% (vóór de industriële revolutie) en ruim 0,04 vol.% (methode: 0,041 vol.%).</p>
+    <p><b>Model.</b> Het beeld laat alleen zien of er <i>meer of minder</i> warmte wordt vastgehouden. Het geeft geen temperatuur en is geen klimaatvoorspelling. CO₂-gehaltes: ongeveer 0,019 vol.% (ijstijd, 20 000 jaar geleden), 0,028 vol.% (rond 1750, vóór de industriële revolutie) en ruim 0,04 vol.% (methode: 0,041 vol.%).</p>
+    <p><b>Straling.</b> Korte gele golfjes zijn zonlicht, lange rode golfjes infrarood (warmte). De dampkring is veel dikker getekend dan hij is, en het aantal moleculen is geen verhouding in de lucht: alleen <i>meer</i> CO₂ betekent meer moleculen in beeld. Een broeikasmolecuul neemt een golfje infrarood op, trilt even en zendt dan een nieuw golfje uit in een willekeurige richting; de teller laat zien dat ongeveer de helft terug naar de aarde gaat. In werkelijkheid botst zo’n molecuul in de onderste dampkring meestal eerst met stikstof of zuurstof: de energie wordt warmte van de lucht, en die warme lucht straalt weer infrarood uit, ook in alle richtingen. Het netto-effect is hetzelfde. Het aardoppervlak straalt meer uit naarmate het meer energie heeft; daardoor stelt zich vanzelf een nieuw evenwicht in (energiebalans: erin = eruit). Weerkaatsing van zonlicht door wolken en ijs zit hier niet in; zie het beeld Zee-ijs.</p>
+    <p><b>Bronnen.</b> Texturen van zon en aarde: Solar System Scope (CC BY 4.0), dezelfde als in het <a href="../../natuurkunde/heelallab/index.html">Heelallab</a>. Idee voor straling als golfjes die worden opgenomen en weer uitgezonden: PhET Interactive Simulations, University of Colorado Boulder (<i>Greenhouse Effect</i> en <i>Molecules and Light</i>). Code en tekeningen zijn eigen werk.</p>
     <p><b>Rekenen.</b> Molecuulmassa’s met atoommassa’s op één decimaal (C 12,0; H 1,0; O 16,0), zoals in <a href="../chemisch-rekenlab/">Chemisch rekenen</a>. Daarmee geeft 28 kg benzine 86,5 kg CO₂. De methode rondt tussendoor af en komt op 88 kg. Dichtheid benzine 0,70 kg/L (40 L = 28 kg).</p>
     <p><b>Deeltjes.</b> Elke verbranding kan als deeltjesanimatie (gedeeld/reactie-animatie.js). Bij benzine (2 C₈H₁₈ + 25 O₂) zijn het 162 atomen; die zijn klein in beeld.</p>
   </details>
@@ -79,6 +94,7 @@
 <script type="module">
 import * as K from './kern.js';
 import {maakScene,tekenScene,speelReactie} from '../../gedeeld/reactie-animatie.js';
+import {maakDampkring,samenstelling,MOLECULEN} from './straling.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -97,24 +113,20 @@ const SVG0='<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg"><rect 
 const T=(x,y,t,{s=13,w=400,a='start',c='#1d211c'}={})=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}">${esc(t)}</text>`;
 const pijl=(x1,y1,x2,y2,kl,cl='')=>`<path class="${cl}" d="M${x1} ${y1} L${x2} ${y2}" stroke="${kl}" stroke-width="3.5" fill="none" marker-end="url(#pk${kl.slice(1)})"/>`;
 const marker=kl=>`<marker id="pk${kl.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${kl}"/></marker>`;
-function tekenModel(){
-  const st=B.stap,v=K.vasthouden({co2:B.co2,ch4:B.ch4,n2o:B.n2o});let s=SVG0+`<defs>${marker('#e0a800')}${marker('#c2410c')}</defs>`;
-  s+=`<path d="M0 200 Q180 150 360 200 V260 H0 Z" fill="#7fae6a"/><path d="M0 200 Q180 150 360 200" fill="none" stroke="#1d211c" stroke-width="2"/>`;
-  s+=`<path d="M0 120 Q180 60 360 120 V150 Q180 92 0 150 Z" fill="#dbeafe" fill-opacity=".8"/>`+T(352,112,'dampkring',{a:'end',s:11,c:'#334155'});
-  s+=`<circle cx="36" cy="34" r="22" fill="#fde047" stroke="#1d211c" stroke-width="1.5"/>`+T(36,72,'zon',{a:'middle',s:12});
-  if(st>=1)s+=pijl(60,44,130,172,'#e0a800','straal')+pijl(70,30,200,166,'#e0a800','straal');
-  const n=Math.round((v-1)*10)+3;
-  if(st>=3){for(let i=0;i<n;i++){const x=20+((i*67)%320),t=x/360,y=120*(1-t+t*t)+8+((i*29)%18);s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${i%5===3&&B.ch4?'#a3a3a3':i%7===5&&B.n2o?'#60a5fa':'#4a4a4a'}" stroke="#1d211c" stroke-width=".8"/>`;}}
-  if(st>=2){s+=pijl(240,168,300,20,'#c2410c','straal');const terug=Math.max(1,Math.round((v-.6)*3));for(let i=0;i<terug;i++){const x=150+i*36;s+=pijl(x,172,x+16,118,'#c2410c','straal')+pijl(x+18,116,x+26,164,'#c2410c','straal');}}
-  const h=Math.min(100,30+(v-1)*70);s+=`<rect x="320" y="150" width="16" height="100" rx="8" fill="#fff" stroke="#1d211c"/><rect x="322" y="${250-h}" width="12" height="${h-2}" rx="6" fill="#dc2626"/>`;
-  s+=T(180,250,st>=3?K.oordeel(v):K.WERKING[Math.max(0,Math.min(st,5)-1)].t,{a:'middle',s:12,w:700});
-  return [s+'</svg>',`Aarde en dampkring. Gele pijlen: straling van de zon. Rode pijlen: warmte die de aarde uitstraalt; een deel wordt vastgehouden. ${st>=3?K.oordeel(v):''}`];
-}
+/* ---------- dampkring: zon, aarde, golfjes en moleculen (straling.js) ---------- */
+let DK=null;
+function modelTekst(){const st=B.stap,v=K.vasthouden({co2:B.co2,ch4:B.ch4,n2o:B.n2o});
+  const gassen=Object.keys(samenstelling(B)).filter(m=>MOLECULEN[m].broeikas).map(m=>MOLECULEN[m].naam);
+  return `Aarde en dampkring. Korte gele golfjes: zonlicht gaat door de dampkring naar de aarde en warmt het aardoppervlak op.${st>=2?' Lange rode golfjes: warmte (infrarood) die de aarde uitstraalt. Stikstof en zuurstof laten die warmte door.':''}${st>=3?` Broeikasgassen (${gassen.join(', ')}) nemen infrarood op, gloeien en trillen even, en zenden het daarna in een willekeurige richting weer uit. Een deel gaat terug naar de aarde. ${groot(K.oordeel(v))}.`:''}`;}
+function tekenModel(){const inst={stap:B.stap,co2:B.co2,ch4:B.ch4,n2o:B.n2o},bg=$('#beeld');
+  if(!DK||!bg.contains(DK.el)){bg.innerHTML='<div class="dk"></div>';DK=maakDampkring(bg.firstChild);DK.el=bg.firstChild;DK.zet(inst,{stil:true});}
+  else DK.zet(inst,{stil:B.gepauzeerd});
+  DK.speel(!B.gepauzeerd);bg.setAttribute('aria-label',modelTekst());}
 function tekenIjs(){
-  const st=B.stap;let s=SVG0+`<defs>${marker('#e0a800')}${marker('#c2410c')}</defs>`;
+  const st=B.stap;let s=SVG0+`<defs>${marker('#e0a800')}${marker('#c2410c')}<radialGradient id="zgl"><stop offset=".5" stop-color="#fbbf24" stop-opacity=".5"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>`;
   const ijs=Math.max(0,200-st*60);
   s+=`<rect x="0" y="150" width="360" height="110" fill="#1e3a5f"/><rect x="${180-ijs/2}" y="142" width="${ijs}" height="16" rx="6" fill="#f8fafc" stroke="#1d211c"/>`;
-  s+=`<circle cx="36" cy="34" r="22" fill="#fde047" stroke="#1d211c" stroke-width="1.5"/>`;
+  s+=`<circle cx="36" cy="34" r="34" fill="url(#zgl)"/><image href="./zon.webp" x="12" y="10" width="48" height="48"/>`;
   s+=pijl(60,50,150,140,'#e0a800','straal');
   if(ijs>100)s+=pijl(150,140,230,60,'#e0a800','straal')+T(236,58,'weerkaatst',{s:12});
   if(st>=1)s+=pijl(70,56,300,170,'#e0a800','straal')+T(250,200,'opgenomen door water',{a:'middle',s:12,c:'#fff'});
@@ -151,13 +163,18 @@ function toonDeeltjes(id,speel=true){if(!K.reactie(id))return;B.modus='deeltjes'
   if(matchMedia('(max-width:880px)').matches)$('.viewer-card').scrollIntoView({block:'start',behavior:'smooth'});if(speel)speelDeeltjes();}
 const deeltjesKnop=id=>id&&K.reactie(id)?`<button type="button" class="btn sec deeltjesknop" data-deeltjes="${id}">▶ Bekijk de deeltjes</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-deeltjes]');if(b)toonDeeltjes(b.dataset.deeltjes);});
-function tekenBeeld(){stopDeeltjes();if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
-  const f={model:tekenModel,ijs:tekenIjs,reken:tekenReken}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
+function tekenBeeld(){stopDeeltjes();if(B.modus!=='model'&&DK){DK.stop();DK=null;}
+  if(B.modus==='model'){tekenModel();document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='model')));return;}
+  if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
+  const f={ijs:tekenIjs,reken:tekenReken}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
   document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
 function zetBeeld(b={}){Object.assign(B,{co2:1,ch4:true,n2o:true,stap:b.modus==='ijs'?0:5,toon:2,t:0},b);tekenBeeld();}
 function naStap(na){if(!na)return;Object.assign(B,na);tekenBeeld();}
 document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{B.modus=b.dataset.m;B.t=0;if(B.modus==='ijs')B.stap=Math.min(B.stap,3);tekenBeeld();if(TAB==='vrij'){V.onderdeel=B.modus;if(B.modus==='deeltjes')V.reactie=B.reactie;bewaar('vrij',V);startVrij();renderVrij();}});
-$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;window.OefenlabAnimatie?.pause(B.gepauzeerd);$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';};
+function toonPauze(){$('#stage').classList.toggle('stil',B.gepauzeerd);$('#pauze').setAttribute('aria-pressed',String(B.gepauzeerd));$('#pauze').textContent=B.gepauzeerd?'Verder':'Pauzeren';}
+$('#pauze').onclick=()=>{B.gepauzeerd=!B.gepauzeerd;window.OefenlabAnimatie?.pause(B.gepauzeerd);toonPauze();DK?.speel(!B.gepauzeerd);};
+/* minder beweging: de golfjes staan stil tot je zelf op Verder drukt */
+if(minder()){B.gepauzeerd=true;toonPauze();}
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 /* =====================================================================
@@ -241,7 +258,7 @@ function startVrij(){const o=V.onderdeel;
   caption(esc(ONDERDELEN.find(x=>x[0]===o)[1]),'Hier zijn geen opgaven en geen score.');}
 function renderVrij(){
   const o=V.onderdeel;let extra='';
-  if(o==='model')extra=`<label class="small" for="vco2">Hoeveel CO₂ in de lucht?</label><select id="vco2">${K.CO2_NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===V.co2?'selected':''}>${esc(n.naam)} (${esc(n.vol)})</option>`).join('')}</select>
+  if(o==='model')extra=`<label class="small" for="vco2">Wanneer? (hoeveel CO₂ in de lucht)</label><select id="vco2">${K.CO2_NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===V.co2?'selected':''}>${esc(n.naam)} (${esc(n.vol)})</option>`).join('')}</select>
     <div class="vinkjes"><label><input type="checkbox" id="vch4" ${V.ch4?'checked':''}> methaan (CH₄)</label><label><input type="checkbox" id="vn2o" ${V.n2o?'checked':''}> lachgas (N₂O)</label></div>
     <p class="hand" id="voordeel"></p>`;
   if(o==='ijs')extra=`<div class="proefknoppen"><button type="button" class="btn sec" id="vvor" ${(V.stap||0)<=0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="vvol" ${(V.stap||0)>=3?'disabled':''}>Volgende →</button></div>`;
@@ -251,12 +268,12 @@ function renderVrij(){
   if(o==='deeltjes')extra=`<label class="small" for="vr">Brandstof</label><select id="vr">${K.REACTIES.map(r=>`<option value="${r.id}" ${r.id===V.reactie?'selected':''}>${esc(r.naam)}</option>`).join('')}</select><p class="hand" id="vrvgl"></p>
     <p class="small">Druk op <b>▶ Speel af</b> onder het beeld. Kijk waar de koolstofatomen blijven: elk C-atoom uit de brandstof komt in een CO₂-molecuul terecht.</p>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Zet broeikasgassen aan of uit en kijk hoeveel warmte de dampkring vasthoudt. Het beeld laat alleen meer of minder zien, geen echte temperatuur.</p></div></details></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een tijd en zet broeikasgassen aan of uit. Kijk wat er met de warmte (rode golfjes) gebeurt. Een broeikasgas neemt de warmte op en zendt hem in een willekeurige richting weer uit. Het beeld laat alleen meer of minder zien, geen echte temperatuur.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een onderdeel (4 keuzes).</p>
     <div class="pick"><label class="small" for="vond">Onderdeel</label><select id="vond">${ONDERDELEN.map(([v,t])=>`<option value="${v}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></div>
     ${extra}<div class="fb" id="vfb" aria-live="polite"></div></section>`;
   $('#vond').onchange=e=>{V.onderdeel=e.target.value;V.stap=0;bewaar('vrij',V);startVrij();renderVrij();};
-  if(o==='model'){const zet=()=>{V.co2=+$('#vco2').value;V.ch4=$('#vch4').checked;V.n2o=$('#vn2o').checked;bewaar('vrij',V);startVrij();const v=K.vasthouden(V);$('#voordeel').textContent=`De dampkring houdt ${V.co2===0&&!V.ch4&&!V.n2o?'minder':'meer'} warmte vast: ${K.oordeel(v)}.`;caption(esc(K.oordeel(v)),'Hoe meer broeikasgassen, hoe meer warmte er wordt vastgehouden.');};
+  if(o==='model'){const zet=()=>{V.co2=+$('#vco2').value;V.ch4=$('#vch4').checked;V.n2o=$('#vn2o').checked;bewaar('vrij',V);startVrij();const v=K.vasthouden(V);$('#voordeel').textContent=`${groot(K.oordeel(v))}. Kijk naar de teller: hoeveel warmte stralen de broeikasgassen terug naar de aarde?`;caption(esc(groot(K.oordeel(v))),'Hoe meer broeikasgassen, hoe vaker warmte terug naar de aarde gaat.');};
     ['#vco2','#vch4','#vn2o'].forEach(s=>$(s).onchange=zet);zet();}
   if(o==='ijs'){const ga=d=>{V.stap=(V.stap||0)+d;bewaar('vrij',V);startVrij();renderVrij();$(d>0?'#vvol':'#vvor')?.focus();};$('#vvor').onclick=()=>ga(-1);$('#vvol').onclick=()=>ga(1);}
   if(o==='deeltjes'){const tk=()=>{$('#vrvgl').textContent=K.reactie(V.reactie).vgl;};tk();$('#vr').onchange=()=>{V.reactie=$('#vr').value;bewaar('vrij',V);tk();toonDeeltjes(V.reactie,false);};}
@@ -270,11 +287,11 @@ function renderVrij(){
    UITLEG
    ===================================================================== */
 const WALK=[
-  {t:'1. Straling van de zon',p:'De zon straalt energie naar de aarde. Die <b>warmt het aardoppervlak op</b>.',b:{modus:'model',stap:1},f:'zon → aarde'},
-  {t:'2. De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt <b>warmte</b> (infrarode straling) weer uit.',b:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},f:'aarde → ruimte'},
-  {t:'3. Broeikasgassen',p:'<b>Koolstofdioxide, methaan en lachgas</b> in de dampkring absorberen een deel van die warmte. Daardoor is het op aarde gemiddeld 15 °C: het broeikaseffect.',b:{modus:'model',stap:3,co2:0},f:'CO₂ · CH₄ · N₂O'},
+  {t:'1. Straling van de zon',p:'De zon straalt energie naar de aarde: de korte gele golfjes. Dat zonlicht gaat dwars door de dampkring en <b>warmt het aardoppervlak op</b>.',b:{modus:'model',stap:1},f:'zon → aarde'},
+  {t:'2. De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt <b>warmte</b> uit: infrarode straling, de lange rode golfjes. Stikstof en zuurstof, het grootste deel van de lucht, laten die warmte gewoon door.',b:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},f:'aarde → ruimte'},
+  {t:'3. Broeikasgassen',p:'<b>Broeikasgassen</b> nemen een deel van die warmte op (absorberen). Even later zenden ze de warmte weer uit, in een willekeurige richting. Een deel gaat dus <b>terug naar de aarde</b>. Daardoor is het op aarde gemiddeld 15 °C: het broeikaseffect. Broeikasgassen zijn <b>koolstofdioxide, methaan en lachgas</b>, en in de natuur ook waterdamp.',b:{modus:'model',stap:3,co2:0},f:'H₂O · CO₂ · CH₄ · N₂O'},
   {t:'4. Meer broeikasgassen',reactie:'brand-methaan',p:'Door het verbranden van <b>fossiele brandstoffen</b> stijgt het CO₂-gehalte: van 0,028 vol.% naar ruim 0,04 vol.%. Methaan komt vooral uit de landbouw (koeien).',b:{modus:'model',stap:3,co2:1},na:{co2:2},f:'0,028 → 0,041 vol.% CO₂'},
-  {t:'5. Het versterkte broeikaseffect',p:'Er wordt meer warmte vastgehouden en de temperatuur stijgt. Het deel dat door de mens komt, heet het <b>versterkte broeikaseffect</b>.',b:{modus:'model',stap:5,co2:2},f:'versterkt broeikaseffect'},
+  {t:'5. Het versterkte broeikaseffect',p:'Er gaat meer warmte terug naar de aarde. Even gaat er minder warmte de ruimte in dan er zonlicht binnenkomt: de aarde warmt op. Het deel dat door de mens komt, heet het <b>versterkte broeikaseffect</b>.',b:{modus:'model',stap:5,co2:2},f:'versterkt broeikaseffect'},
   {t:'6. Gevolg: ijs smelt',p:'Wit ijs weerkaatst zonlicht. Smelt het, dan neemt het donkere water meer zonlicht op en wordt het nog warmer. Zo <b>versterkt het proces zichzelf</b>.',b:{modus:'ijs',stap:0},na:{stap:3},f:'temperatuur stijgt ↔ ijs smelt'},
   {t:'7. Andere gevolgen',p:'De <b>zeespiegel stijgt</b>: warm water zet uit en landijs smelt. Er is vaker langdurige <b>droogte</b>.',b:{modus:'model',stap:5,co2:2},f:'zeespiegel · droogte'},
   {t:'8. Maatregelen',p:'Minder fossiele brandstoffen verbranden: isoleren, de thermostaat lager, minder elektriciteit, fietsen. Minder <b>rundvlees en kaas</b> geeft minder methaan.',b:{modus:'model',stap:5,co2:1},na:{co2:0},f:'minder uitstoot'},
@@ -288,7 +305,7 @@ function renderUitleg(){const w=WALK[W];
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-  <section class="card uitleg"><h2>Broeikasgassen</h2><table><thead><tr><th>gas</th><th>formule</th><th>belangrijkste bron</th></tr></thead><tbody>${K.BROEIKASGASSEN.map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.f)}</td><td>${esc(g.bron)}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card uitleg"><h2>Broeikasgassen</h2><table><thead><tr><th>gas</th><th>formule</th><th>belangrijkste bron</th></tr></thead><tbody>${[...K.BROEIKASGASSEN,K.WATERDAMP].map(g=>`<tr><td>${esc(g.naam)}</td><td>${esc(g.f)}</td><td>${esc(g.bron)}</td></tr>`).join('')}</tbody></table><p class="small">Waterdamp is een natuurlijk broeikasgas. De mens stoot vooral koolstofdioxide, methaan en lachgas uit. Stikstof en zuurstof zijn geen broeikasgassen.</p></section>
   <section class="card uitleg"><h2>Gevolgen</h2><ul>${K.GEVOLGEN.map(g=>`<li><b>${esc(g.t)}</b> ${esc(g.uitleg)}</li>`).join('')}</ul></section>
   <section class="card uitleg"><h2>Maatregelen</h2><table><thead><tr><th>maatregel</th><th>minder uitstoot door</th></tr></thead><tbody>${K.MAATREGELEN.map(m=>`<tr><td>${esc(m.t)}</td><td>${esc(m.bron)}</td></tr>`).join('')}</tbody></table></section>
   <section class="card uitleg"><h2>Stappenplan: CO₂-uitstoot berekenen</h2><ol><li>Schrijf de kloppende reactievergelijking op.</li><li>Bereken de massaverhouding: coëfficiënt × molecuulmassa (Binas).</li><li>Zet de verhouding in een verhoudingstabel.</li><li>Reken via 1 uit hoeveel kg CO₂ er ontstaat.</li></ol><p class="small">Meer oefenen: <a href="../chemisch-rekenlab/">Chemisch rekenen</a>.</p></section>`;

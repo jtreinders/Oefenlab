@@ -8,11 +8,13 @@ export const BROEIKASGASSEN=[
   {id:'ch4',naam:'methaan',f:'CH₄',bron:'de landbouw: verteringsprocessen, vooral bij koeien'},
   {id:'n2o',naam:'lachgas',f:'N₂O',bron:'de landbouw, onder andere door kunstmest'},
 ];
+/* waterdamp is ook een broeikasgas, maar komt vooral uit de natuur (verdamping); de methode noemt de drie gassen hierboven */
+export const WATERDAMP={id:'h2o',naam:'waterdamp',f:'H₂O',bron:'verdamping van water uit zee, meren en planten (natuurlijk)'};
 export const GEEN_BROEIKASGAS=['zuurstof','stikstof','argon','waterstof'];
 export const WERKING=[
   {t:'Straling van de zon',p:'De zon straalt energie naar de aarde. Die warmt het aardoppervlak op.'},
   {t:'De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt warmte (infrarode straling) uit naar de ruimte.'},
-  {t:'Broeikasgassen houden warmte vast',p:'Broeikasgassen in de dampkring absorberen een deel van die warmte. Daardoor is het op aarde gemiddeld 15 °C. Dat is het (natuurlijke) broeikaseffect.'},
+  {t:'Broeikasgassen houden warmte vast',p:'Broeikasgassen in de dampkring absorberen een deel van die warmte en zenden die in alle richtingen weer uit, ook terug naar de aarde. Daardoor is het op aarde gemiddeld 15 °C. Dat is het (natuurlijke) broeikaseffect.'},
   {t:'Meer broeikasgassen',p:'Door het verbranden van fossiele brandstoffen en de landbouw komen er meer broeikasgassen in de lucht. Het CO₂-gehalte steeg van 0,028 vol.% naar ruim 0,04 vol.%.'},
   {t:'Het versterkte broeikaseffect',p:'Er wordt meer warmte vastgehouden: de temperatuur op aarde stijgt. Het deel dat door de mens komt, heet het versterkte broeikaseffect.'},
 ];
@@ -37,7 +39,8 @@ export const GEEN_MAATREGEL=['vaker met de auto naar school gaan','meer aardgas 
 
 /* ---------- model voor het beeld (geen voorspelling, alleen ‘meer of minder’) ---------- */
 export const CO2_NIVEAUS=[
-  {id:0,naam:'vóór de industriële revolutie',vol:'0,028 vol.%'},
+  {id:-1,naam:'ijstijd, 20 000 jaar geleden',vol:'0,019 vol.%'},
+  {id:0,naam:'rond 1750, vóór de industriële revolutie',vol:'0,028 vol.%'},
   {id:1,naam:'nu',vol:'ruim 0,04 vol.%'},
   {id:2,naam:'nog veel meer uitstoot',vol:'meer dan nu'},
 ];
