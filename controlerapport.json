@@ -1,0 +1,1787 @@
+{
+  "reikwijdte": "Bestandsstructuur, lokale bronnen en navigatie; geen inhoudelijke acceptatietest.",
+  "paginas": [
+    {
+      "bestand": "aardrijkskunde/bevolkingslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/boerenlab-groningen.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/boerenlab-sahel.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/weerlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/weerlab/wereld.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "aardrijkskunde/wereldcijferslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "afbeeldingenbibliotheek.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/ademhaling/ademhalingslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/bloedsomloop/bloedsomlooplab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/ecosysteemlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/spijsvertering/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/spijsvertering/spijsverteringslab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "biologie/voortplanting/voortplantingslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "disclaimer.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/bezittelijk.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/dativ.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/keuzevoorzetsels.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/lidwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/meervoud.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/modale-werkwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/nicht-kein.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/nominativ-akkusativ.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/perfekt.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/persoonlijke-voornaamwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/praesens.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/praeteritum-sein-haben.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/scheidbare-werkwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/sein-haben.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/sterke-werkwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/voorzetsels-vaste-naamval.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/grammatica/woordvolgorde.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "duits/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/engelse-literatuur.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/a-an.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/can-must-should.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/have-got.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/meervoud.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/much-many.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/past-simple-onregelmatig.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/past-simple-regelmatig.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/present-continuous.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/present-perfect.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/present-simple-s.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/present-simple-vragen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/simple-of-continuous.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/some-any.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/to-be.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/toekomst.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/trappen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/voornaamwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/grammatica/woordvolgorde.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "engels/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "examentrainer/digitaal.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "examentrainer/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/a-de-lidwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/aller-faire.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/avoir.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/bezittelijk.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/bijvoeglijk-naamwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/delend-lidwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/etre.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/futur-proche.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/lidwoorden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/meervoud.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/ontkenning.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/passe-compose-avoir.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/passe-compose-etre.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/vragen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/wederkerend.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/grammatica/werkwoorden-er.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "frans/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/additie/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/aromatische-substitutie/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/conformaties/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/orbitallab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/reactiemechanismen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/spectroscopie/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "hoger-onderwijs/stereolab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": [
+        "hoger-onderwijs/stereolab/index.html: labstijl: animatie zonder pauzeknop"
+      ]
+    },
+    {
+      "bestand": "index.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "leren/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/bestuurslagen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/gemeente/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/nieuws/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/rijksbegroting/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/verkiezingen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/wetgeving/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "maatschappijleer/zetels-verdelen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/bewegingslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/constructielab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/druk.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/elektriciteit/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/gaslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/geluidlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/gravitatielab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/heelallab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/hefbomen-katrollen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/kracht-en-beweging/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten-samenstellen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten-tekenen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten/index.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten/krachten-samenstellen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten/krachten-tekenen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/krachten/veren-krachtmeters.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/magnetismelab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/materialenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/nask-startlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/quantummechanicalab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/reflections-en.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/reflections-kleur-en.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/reflections-kleur.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/reflections.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/schaal-universum/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/schakelingenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/schakelingenlab/practicum.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/schakelingenlab/schakelingenlab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/spectrumlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/stoffenonderzoekslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/straling/animatie.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/straling/index.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/verkeerslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "natuurkunde/waterlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/bijvoeglijk-naamwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/lidwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/lijdend-voorwerp.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/meewerkend-voorwerp.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/onderwerp.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/persoonsvorm.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/voornaamwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/werkwoordelijk-gezegde.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "nederlands/grammaticalab/zelfstandig-naamwoord.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "ontwerp/homepage-a.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "ontwerp/homepage-b.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "ontwerp/lab-navigatie.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "over-oefenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "presentatielab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "proefjes/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "reflections-kleur.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "reflections.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/breuk-van-hoeveelheid.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/breuken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/cirkel.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/delen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/delers-veelvouden.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/diagrammen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/formules.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/geld-budget.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/gemiddelde.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/grafieken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/groei.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/hele-getallen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/hoeken-figuren.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/inhoud.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/kans.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/kommagetallen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/machten-wortels.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/maten-omrekenen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/meten.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/negatieve-getallen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/omtrek-oppervlakte.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/optellen-aftrekken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/patronen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/plaats-symmetrie.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/procenten.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/procentuele-verandering.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/pythagoras.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/rekenen-met-breuken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/rekenen-met-kommagetallen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/rekenregels.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/ruimtefiguren.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/schaal.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/schatten-rekenmachine.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/snelheid-prijs.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/start/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/tabellen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/tafels.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/tijd.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/vergelijkingen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "rekenen/verhoudingen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "schakelingenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/amfolyten/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/bindingen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/broeikaseffect/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/buffers/bloed.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/buffers/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/buffers/titreren.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/chemisch-rekenlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/deeltjeslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/elektrochemielab/energiebronnen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/elektrochemielab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/energie/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/enzymen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/evenwicht/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/formulelab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/koolstof/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/massalab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/meetlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/metalen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/ontleden/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/reactielab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/reacties/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/reactiesnelheid/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/reactiesnelheid/vwo.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/scheidingslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/schoonmaak/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/stoffen-scheiden/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/stoffenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/titreerlab.html",
+      "bekende_eigen_opmaak": true,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/verbranding/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/zouten/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "scheikunde/zuren-basen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/elektromotorlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/hydraulieklab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/laslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/logische-schakelingen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/motorenlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/plclab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/stoomlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/transmissielab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "techniek/warmtepomplab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "toetslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "toetslab/toetslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "voor-docenten.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wat-is-er-nieuw/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/balansmethode.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/construeren/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/eenhedenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/gelijkvormigheidslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/geodriehoek.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/goniometrielab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/groeilab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/herleidlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/kanslab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/koershoekmeter.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/kwadratische-vergelijkingen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/letterslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/lijnenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/ongelijkhedenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/oppervlaktelab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/parabolenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/procentenlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/pythagoraslab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/album.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/boomvergelijking.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/docenttest.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/landgoed.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/ontvangst.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/tuinvergelijking.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/urban-room.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenhuis/voorbeeldkamers.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenlab/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenlab/voorbeelden/breuken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/rekenmachine.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/ruimtelab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/statistieklab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/verbandenlab.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/1-oplossing.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/2-balans.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/3-minnen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/4-beide-kanten.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/5-overbrengen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/6-haakjes.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/7-door-elkaar.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/balansmethode.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/grafieken.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/inklemmen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vergelijkingen/lijnen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/door-elkaar.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/driehoeken-tekenen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/hoeken-driehoek.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/hoeken-vierhoek.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/index.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/info.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/namen.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/parallellogram-ruit.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    },
+    {
+      "bestand": "wiskunde/vlakke-figuren/vlieger-trapezium.html",
+      "bekende_eigen_opmaak": false,
+      "fouten": [],
+      "waarschuwingen": []
+    }
+  ],
+  "fouten": [],
+  "waarschuwingen": [
+    "hoger-onderwijs/stereolab/index.html: labstijl: animatie zonder pauzeknop"
+  ]
+}

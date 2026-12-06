@@ -1,4 +1,7 @@
 import pathlib, re, json, sys, tempfile, shutil
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 root=pathlib.Path(__file__).parent; d=root/'src'
 OL=(root/'oefenlab.css').read_text()
 base=(root/'ref/massa.css').read_text()
@@ -75,7 +78,7 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   LANDEN = '<script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>'
   AFB_EXTRA=('<script type="module" src="../afbeeldingen/koppelingen.js"></script>\n' if aid in AFB_JS else '')+(ATOOMVOORBEELDEN if aid=='deeltjeslab' else '')
   site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+LANDEN+'\n<script src="../terug.js" defer></script>\n</body>')
-  (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(site)
+  (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(over_onderdeel(f'{vak}/{aid}.html',site))
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
 if CHECK:
   m=[]

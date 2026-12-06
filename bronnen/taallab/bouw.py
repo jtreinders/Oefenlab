@@ -12,6 +12,9 @@ Per taal bouwt dit ook <vak>/grammatica/index.html: Grammatica: alles, met alle 
 Een nieuw lab komt daar vanzelf bij.
 """
 import sys
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2] / 'site'
@@ -238,6 +241,7 @@ def main():
     pagina_lijst = [(SITE / vak / 'grammatica' / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
                     for vak, lab, _, kop, onder, beschrijving in LABS]
     pagina_lijst += [(SITE / vak / 'grammatica' / 'index.html', pagina_alles(vak), None) for vak in TALEN]
+    pagina_lijst = [(pad, over_onderdeel(pad.relative_to(SITE).as_posix(), nieuw), lab) for pad, nieuw, lab in pagina_lijst]
     for pad, nieuw, lab in pagina_lijst:
         if lab and not (pad.parent / f'{lab}.js').exists():
             print(f'databestand ontbreekt: {pad.parent.relative_to(SITE)}/{lab}.js'); fout += 1

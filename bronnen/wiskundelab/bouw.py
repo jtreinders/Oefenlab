@@ -14,6 +14,9 @@ Gebruik:
   python3 bronnen/wiskundelab/bouw.py --check    controleren of site/ gelijk is aan de bron
 """
 import html
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 import json
 import sys
 from pathlib import Path
@@ -53,7 +56,7 @@ def main(argv):
     fout = 0
     for lab_id in ids:
         doel = SITE / f'{lab_id}.html'
-        nieuw = bouw(lab_id)
+        nieuw = over_onderdeel(f'wiskunde/{lab_id}.html', bouw(lab_id))
         if check:
             if not doel.exists() or doel.read_text(encoding='utf-8') != nieuw:
                 print(f'AFWIJKING  {doel.relative_to(ROOT)} is niet gelijk aan de bron. Draai bouw.py {lab_id}.')

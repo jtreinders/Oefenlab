@@ -2,6 +2,9 @@
 #          build_vf.py --check [sitemap]  schrijft niets; vergelijkt de bouw bytegewijs met
 #                                         site/ (of de opgegeven sitemap) en geeft 1 bij afwijking
 import json,os,re,shutil,sys
+import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
+_sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
+from over_onderdeel import voeg_toe as over_onderdeel
 SRC=os.path.dirname(os.path.abspath(__file__))+'/'
 args=[a for a in sys.argv[1:] if a!='--check']
 CHECK='--check' in sys.argv[1:]
@@ -126,6 +129,8 @@ idx=rd('index_vf.tpl').replace('/*CSS*/',hubcss).replace('/*LIB*/',hublib).repla
 BOUW['wiskunde/vlakke-figuren/index.html']=idx.encode('utf-8')
 BOUW['wiskunde/koershoekmeter-instrument.js']=open(SRC+'koershoekmeter-instrument.js','rb').read()
 # Niet gegenereerd en dus niet gecontroleerd: wiskunde/vlakke-figuren/info.html (handmatig beheerd).
+for _rel in [r for r in BOUW if r.endswith('.html')]:
+    BOUW[_rel]=over_onderdeel(_rel,BOUW[_rel].decode('utf-8')).encode('utf-8')
 if CHECK:
     fout=[]
     for rel,data in sorted(BOUW.items()):
