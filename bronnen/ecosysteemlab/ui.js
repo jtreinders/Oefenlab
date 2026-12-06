@@ -552,8 +552,8 @@
       clearTimeout(newArmed); newArmed = null; b.textContent = 'Nieuw spel';
       G.oldLog = []; $('game').hidden = true; $('start').hidden = false; document.body.dataset.hab = G.hab; window.scrollTo(0,0);
     });
-    document.querySelectorAll('[data-chart]').forEach(function(b){ b.addEventListener('click', function(){
-      G.chart = b.dataset.chart; setPressed('[data-chart]','data-chart',G.chart); renderChart();
+    document.querySelectorAll('button[data-chart]').forEach(function(b){ b.addEventListener('click', function(){
+      G.chart = b.dataset.chart; setPressed('button[data-chart]','data-chart',G.chart); renderChart();
     }); });
     document.querySelectorAll('[data-open-uitleg]').forEach(function(b){ b.addEventListener('click', function(){ var d=$('uitleg'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); }); });
     $('closeUitleg').addEventListener('click', function(){ $('uitleg').close(); });

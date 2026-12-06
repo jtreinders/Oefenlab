@@ -589,7 +589,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
     <aside class="viewer-card" aria-label="Afbeelding">
       <button class="vplay" id="vplay" type="button" hidden></button>
       <div class="ol-uitleg-frame"><div id="view"></div>
-      <div class="caption" id="caption"></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div></div>
     </aside>
   </div>
 </div>
@@ -1307,8 +1307,8 @@ function moreLinks(id){ const M=(MORE[id]||[]).filter(([a])=>a!==APPID&&APPS[a])
 const ch=(title,opts,right,o={})=>Object.assign({t:'choice',title,opts:opts.map(x=>typeof x==='string'?{v:x}:x),right},o);
 const nf=(title,fields,o={})=>Object.assign({t:'num',title,fields},o);
 const rw=(title,rows,opts,o={})=>Object.assign({t:'rows',title,rows,opts},o);
-const vBox=(groups,o={},cap='')=>({html:'<canvas class="pcan"></canvas>',cap,after:el=>new PBox(el.querySelector('canvas'),Object.assign({groups},o))});
-const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${beakerSVG(look)}</div>${zoom?`<div class="zoomwrap"><canvas class="zoom"></canvas><span>ingezoomd</span></div>`:''}</div>`,cap,
+const vBox=(groups,o={},cap='')=>({html:'<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>',cap,after:el=>new PBox(el.querySelector('canvas'),Object.assign({groups},o))});
+const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${beakerSVG(look)}</div>${zoom?`<div class="zoomwrap"><canvas class="zoom" role="img" aria-label="Ingezoomd: de deeltjes" aria-describedby="caption"></canvas><span>ingezoomd</span></div>`:''}</div>`,cap,
   after:el=>{ if(zoom) new PBox(el.querySelector('.zoom'),Object.assign({fill:.96,s:6.5,border:false,dense:.17},zo,{groups:zoom})); }});
 const vSVG=(svg,cap,cls='')=>({html:`<div class="svgwrap ${cls}">${svg}</div>`,cap});
 /* animeer: fn(t) geeft html voor t van 0 naar 1 */
@@ -1508,7 +1508,7 @@ GEN.mg=(sup,niv)=>{
       steps:[ch('Wat voorspel jij?',opts,sc.r,{predict:1,wide:1,why:sc.why}),
         ch('Hoe heet dit mengsel?',mgOpts,sc.look==='emulsie'?'emulsie':sc.look==='zoutwater'?'oplossing':'suspensie',{hint:'Troebel met vaste deeltjes, troebel met druppels, of helder?',why:''})],
       view:Q=>{ const tested=Q.st.tested; if(!tested) return vBeaker(LOOK[sc.look],sc.z,cap('Net geroerd of geschud.'));
-        const z=sc.z.map(g=>Object.assign({},g)); return {html:`<div class="duo"><div class="bk" id="bkA"></div><div class="zoomwrap"><canvas class="zoom"></canvas><span>ingezoomd</span></div></div>`,cap:cap('Een uur later …'),
+        const z=sc.z.map(g=>Object.assign({},g)); return {html:`<div class="duo"><div class="bk" id="bkA"></div><div class="zoomwrap"><canvas class="zoom" role="img" aria-label="Ingezoomd: de deeltjes" aria-describedby="caption"></canvas><span>ingezoomd</span></div></div>`,cap:cap('Een uur later …'),
           after:el=>{ const b=new PBox(el.querySelector('.zoom'),{fill:.96,s:6.5,border:false,groups:z,settle:sc.after==='zoutwater'?0:.6}); const bk=el.querySelector('#bkA'); const L0=LOOK[sc.look], L1=LOOK[sc.after];
             animate(bk,1800,t=>beakerSVG(t<.5?L0:Object.assign({},L1,sc.after==='bezonken'?{sediment:sc.n==='modderwater'?'#7a5a32':'#d8d2c2'}:{}))); }}; }}; }
   if(v==='opl'){ const [n,om,os]=pick(OPL); const askOm=Math.random()<.5; const pool=shuffle(['water','alcohol','suiker','zout','kleurstof','smaakstof','jood','geurstof','koolzuur','olie']);
@@ -2280,7 +2280,7 @@ function homeView(){ const h=APPCFG.home;
   if(h==='meet') return {html:`<div class="svgwrap">${ladderSVG('massa','kg','g')}</div>`,cap:`<div class="hand">Meten en rekenen: van kilogram naar gram is × 1000.</div>`};
   if(h==='gas') return {html:'<canvas class="gcan"></canvas>',cap:`<div class="hand">Gasdeeltjes botsen tegen de wand: dat is druk.</div>`,after:el=>new GasBox(el.querySelector('canvas'),{})};
   if(h==='cap') return {html:`<div class="svgwrap">${capSVG(1,'water')}</div>`,cap:`<div class="hand">Water kruipt omhoog in een dun buisje: capillaire werking.</div>`};
-  return {html:`<canvas class="pcan"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
+  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
   after:el=>new PBox(el.querySelector('canvas'),{fill:.85,s:10,dense:.2,groups:[{sp:'water',n:34,mode:'liquid'},{sp:'suiker',n:7,mode:'liquid'}]})}; }
 
 /* ============================================================
@@ -2356,7 +2356,7 @@ const SRES={ // [werkt?, uitleg]
 };
 let schSt={m:'zand + water',meth:null};
 function labScheid(ui){
-  ui.innerHTML=`<div><div class="small">Mengsel</div><select id="smix">${Object.keys(SMIX).map(k=>`<option ${k===schSt.m?'selected':''}>${k}</option>`).join('')}</select></div>
+  ui.innerHTML=`<div><div class="small" id="lbl-smix">Mengsel</div><select id="smix" aria-labelledby="lbl-smix">${Object.keys(SMIX).map(k=>`<option ${k===schSt.m?'selected':''}>${k}</option>`).join('')}</select></div>
    <div><div class="small">Scheidingsmethode</div><div class="opts" id="smeth">${Object.keys(METH).map(k=>`<button class="opt" data-k="${k}">${k}</button>`).join('')}</div></div>
    <div class="fb" id="sfb"></div>`;
   const run=()=>{ const M=SMIX[schSt.m], k=schSt.meth, kind=ZKIND[schSt.m]; if(!k){ const look=M.t==='blad'?null:{liquid:M.liq,clear:!(M.t==='susp'||M.t==='emu')};
@@ -2403,7 +2403,7 @@ function labFase(ui){
   const t0=fSt.s==='alcohol'?-130:mp-25, tEnd=bp+40, M=heatModel({mp,bp,t0,tEnd,pure:fSt.pure,rate:(bp-t0)>200?25:12}); const tmax=M[M.length-1][0];
   let t=0, playing=false, box=null, last=null;
   const groups=fSt.pure?[{sp,n:26,mode:'liquid'}]:[{sp,n:22,mode:'liquid'},{sp:sp==='grijs'?'kleur':'grijs',n:4,mode:'liquid'}];
-  showView({html:'<canvas class="pcan"></canvas>',cap:cap(`${fSt.s}: smeltpunt ${mp} °C, kookpunt ${bp} °C${fSt.pure?'':' (waarden van de zuivere stof; modelmengsel met twee deeltjessoorten)'}`),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:.55,s:fSt.s==='water'?10:11,groups,temp:.2,tint:'rgba(0,0,0,0)'}); upd(); }});
+  showView({html:'<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>',cap:cap(`${fSt.s}: smeltpunt ${mp} °C, kookpunt ${bp} °C${fSt.pure?'':' (waarden van de zuivere stof; modelmengsel met twee deeltjessoorten)'}`),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:.55,s:fSt.s==='water'?10:11,groups,temp:.2,tint:'rgba(0,0,0,0)'}); upd(); }});
   const label={vast:'vast',smelt:'smelten (vast + vloeibaar)',vloeibaar:'vloeibaar',kook:'koken (vloeibaar + gas)',gas:'gas'};
   function phase(){ for(let i=1;i<M.length;i++){ const [a,A]=M[i-1],[b,B]=M[i]; if(t<=b){ const T=A+(B-A)*(t-a)/(b-a||1), f=(t-a)/(b-a||1);
       if(fSt.pure&&A===B) return [A===mp?'smelt':'kook',T,f]; if(!fSt.pure&&i===2&&B-A<=8) return ['smelt',T,f]; if(!fSt.pure&&i===4&&B-A<=16) return ['kook',T,f];
@@ -2484,7 +2484,7 @@ let eSt={s:'koper',done:{},geheim:false};
 function labEig(ui){
   const S=STOF.find(x=>x.n===eSt.s);
   ui.innerHTML=`<div>${segHTML('emode',[['kies','Kies een stof'],['geheim','Geheime stof']],eSt.geheim?'geheim':'kies')}</div>
-   ${eSt.geheim?`<p class="small" style="margin:0">Doe proefjes en raad welke stof het is.</p>`:`<div><div class="small">Stof</div><select id="estof">${STOF.map(x=>`<option ${x.n===eSt.s?'selected':''}>${x.n}</option>`).join('')}</select></div>`}
+   ${eSt.geheim?`<p class="small" style="margin:0">Doe proefjes en raad welke stof het is.</p>`:`<div><div class="small" id="lbl-estof">Stof</div><select id="estof" aria-labelledby="lbl-estof">${STOF.map(x=>`<option ${x.n===eSt.s?'selected':''}>${x.n}</option>`).join('')}</select></div>`}
    <div><div class="small">Proefje</div><div class="opts" id="etest">${TESTS.map(([k,t])=>`<button class="opt" data-k="${k}">${t}</button>`).join('')}</div></div>
    <div class="tbl"><table class="ctab"><thead><tr><th>proefje</th><th>waarneming</th></tr></thead><tbody id="eobs"></tbody></table></div>
    ${eSt.geheim?`<div class="inrow2"><select id="eguess"><option value="">— welke stof is het? —</option>${STOF.map(x=>`<option>${x.n}</option>`).join('')}</select><button class="btn" id="echeck" type="button">Controleer</button></div><div class="fb" id="efb"></div>`:''}`;
@@ -2518,7 +2518,7 @@ function labFasen(ui){
    <div class="fb good" id="fafb"></div><p class="small" style="margin:0">${F.sub?'Droogijs smelt niet: bij −78 °C gaat het van vast meteen naar gas.':`Smeltpunt ${F.mp} °C, kookpunt ${F.bp} °C.`}</p>`;
   const phase=T=>F.sub?(T<F.mp?'vast':'gas'):T<F.mp?'vast':T<F.bp?'vloeibaar':'gas';
   let box=null; faSt.prev=phase(faSt.T);
-  showView({html:'<div class="duo2"><canvas class="pcan"></canvas><div class="svgwrap" id="fatri"></div></div>',cap:cap('Links de moleculen, rechts de faseovergang.'),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:F.sp,n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'}); upd(); }});
+  showView({html:'<div class="duo2"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap" id="fatri"></div></div>',cap:cap('Links de moleculen, rechts de faseovergang.'),after:el=>{ box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:F.sp,n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'}); upd(); }});
   function upd(){ const ph=phase(faSt.T); if(ph!==faSt.prev){ faSt.last=Object.keys(TRANS).find(k=>TRANS[k][0]===faSt.prev&&TRANS[k][1]===ph)||null; faSt.prev=ph; }
     if(box){ box.setPhase(ph); box.set({temp:clamp01((faSt.T-F.lo)/(F.hi-F.lo))*.9+.1}); }
     const tri=$('#fatri'); if(tri) tri.innerHTML=triangleSVG({hi:faSt.last});
@@ -2534,7 +2534,7 @@ let zSt={on:['water']};
 function labDeeltjes(ui){
   ui.innerHTML=`<div><div class="small">Welke stoffen doe je in het bakje?</div><div class="opts" id="zst">${Object.entries(DST).map(([k,d])=>`<button class="opt" data-k="${k}" aria-pressed="${zSt.on.includes(k)}">${d.n}</button>`).join('')}</div></div><div class="fb" id="zfb"></div>`;
   const show=()=>{ const on=zSt.on, liq=on.filter(k=>DST[k].vl&&k!=='olie'), hasW=on.includes('water');
-    if(!on.length){ showView({html:'<canvas class="pcan"></canvas>',cap:cap('Het bakje is leeg.')}); fbSet($('#zfb'),'','Kies minstens één stof.'); return; }
+    if(!on.length){ showView({html:'<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>',cap:cap('Het bakje is leeg.')}); fbSet($('#zfb'),'','Kies minstens één stof.'); return; }
     const anyLiq=on.some(k=>DST[k].vl), G=[];
     on.forEach(k=>{ const d=DST[k];
       if(k==='olie'&&(hasW||on.includes('alcohol'))) G.push({sp:'druppel',n:3,mode:'drop'});
@@ -2604,7 +2604,7 @@ function labVeilig(ui){
   wireSeg('vwm',v=>{ vwSt.mode=v; labVeilig(ui); });
   const sub=$('#vwsub');
   if(vwSt.mode==='kaart'){
-    sub.innerHTML=`<div><div class="small">Stof</div><select id="vwk">${KAART.map((K,i)=>`<option value="${i}" ${i===vwSt.k?'selected':''}>${esc(K.n)}</option>`).join('')}</select></div><div class="fb good" id="vwfb"></div>`;
+    sub.innerHTML=`<div><div class="small" id="lbl-vwk">Stof</div><select id="vwk" aria-labelledby="lbl-vwk">${KAART.map((K,i)=>`<option value="${i}" ${i===vwSt.k?'selected':''}>${esc(K.n)}</option>`).join('')}</select></div><div class="fb good" id="vwfb"></div>`;
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
@@ -2702,7 +2702,7 @@ function crossSVG(dmm){ return `<svg viewBox="0 0 260 220" role="img" aria-label
 /* deeltjes + opwarmkromme samen, model-tijd van a naar b */
 function phaseView(mp,bp,a,b,{pure=true,capt='',dur=3500,sp='water'}={}){
   const M=heatModel({mp,bp,t0:mp-20,tEnd:bp+30,pure}); const tm=M[M.length-1][0], A=a*tm, B=b*tm;
-  return {html:'<div class="pv"><canvas class="pcan"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
+  return {html:'<div class="pv"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp,n:24,mode:'solid'}],tint:'rgba(0,0,0,0)',border:false});
     const ph=t=>{ for(let i=1;i<M.length;i++){ const [x0,y0]=M[i-1],[x1,y1]=M[i]; if(t<=x1){ const f=(t-x0)/((x1-x0)||1), T=y0+(y1-y0)*f;
         if(pure&&y0===y1) return [y0===mp?'smelt':'kook',T,f]; if(!pure&&i===2) return ['smelt',T,f]; if(!pure&&i===4) return ['kook',T,f]; return [T<mp?'vast':T<bp?'vloeibaar':'gas',T,0]; } } return ['gas',M[M.length-1][1],0]; };
@@ -2731,7 +2731,7 @@ const vPair=(a,b,capt)=>({html:`<div class="duo2"><div class="svgwrap">${a}</div
 /* faseovergang: driehoek + deeltjes die van fase wisselen */
 function vTrans(name,capt){
   const from={smelten:['vast',0],stollen:['smelt',1],verdampen:['vloeibaar',0],condenseren:['kook',1],sublimeren:['vast',0],rijpen:['sublim',1]}[name];
-  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan"></canvas></div>`,cap:capt,after:el=>{
+  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas></div>`,cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:'water',n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'});
     const go=f=>{ if(name==='smelten') box.setPhase('smelt',f); else if(name==='stollen') box.setPhase('smelt',1-f); else if(name==='verdampen') box.setPhase('kook',f); else if(name==='condenseren') box.setPhase('kook',1-f); else if(name==='sublimeren') box.setPhase('sublim',f); else box.setPhase('sublim',1-f);
       box.set({temp:name==='smelten'||name==='verdampen'||name==='sublimeren'?.2+.6*f:.8-.6*f}); };
@@ -3717,7 +3717,7 @@ Object.assign(SAMV,{cn:()=>`<p>De <b>concentratie</b> is de massa opgeloste stof
 /* ---------- vrij proberen: los stof op en verander het volume ---------- */
 let cnSt={k:0,m:6,V:.5};
 function labConcentratie(ui){
-  ui.innerHTML=`<div><div class="small">Oplossing</div><select id="cnk">${CN_CTX.map((C,i)=>`<option value="${i}" ${i===cnSt.k?'selected':''}>${esc(C.s)} in ${esc(C.o)}</option>`).join('')}</select></div>
+  ui.innerHTML=`<div><div class="small" id="lbl-cnk">Oplossing</div><select id="cnk" aria-labelledby="lbl-cnk">${CN_CTX.map((C,i)=>`<option value="${i}" ${i===cnSt.k?'selected':''}>${esc(C.s)} in ${esc(C.o)}</option>`).join('')}</select></div>
    <div class="sliders"><label>opgeloste stof: <b id="cnm"></b><input type="range" id="cnmi" min="0" max="30" step="0.5" value="${cnSt.m}"></label>
    <label>volume oplossing: <b id="cnv"></b><input type="range" id="cnvi" min="0.1" max="1" step="0.05" value="${cnSt.V}"></label></div>
    <div class="actions"><button class="btn sec" id="cnw" type="button">Verdun: vul aan tot 1 L</button></div><div class="fb good" id="cnfb" aria-live="polite"></div>`;

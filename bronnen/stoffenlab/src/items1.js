@@ -4,8 +4,8 @@
 const ch=(title,opts,right,o={})=>Object.assign({t:'choice',title,opts:opts.map(x=>typeof x==='string'?{v:x}:x),right},o);
 const nf=(title,fields,o={})=>Object.assign({t:'num',title,fields},o);
 const rw=(title,rows,opts,o={})=>Object.assign({t:'rows',title,rows,opts},o);
-const vBox=(groups,o={},cap='')=>({html:'<canvas class="pcan"></canvas>',cap,after:el=>new PBox(el.querySelector('canvas'),Object.assign({groups},o))});
-const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${beakerSVG(look)}</div>${zoom?`<div class="zoomwrap"><canvas class="zoom"></canvas><span>ingezoomd</span></div>`:''}</div>`,cap,
+const vBox=(groups,o={},cap='')=>({html:'<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>',cap,after:el=>new PBox(el.querySelector('canvas'),Object.assign({groups},o))});
+const vBeaker=(look,zoom,cap,zo={})=>({html:`<div class="duo"><div class="bk">${beakerSVG(look)}</div>${zoom?`<div class="zoomwrap"><canvas class="zoom" role="img" aria-label="Ingezoomd: de deeltjes" aria-describedby="caption"></canvas><span>ingezoomd</span></div>`:''}</div>`,cap,
   after:el=>{ if(zoom) new PBox(el.querySelector('.zoom'),Object.assign({fill:.96,s:6.5,border:false,dense:.17},zo,{groups:zoom})); }});
 const vSVG=(svg,cap,cls='')=>({html:`<div class="svgwrap ${cls}">${svg}</div>`,cap});
 /* animeer: fn(t) geeft html voor t van 0 naar 1 */
@@ -205,7 +205,7 @@ GEN.mg=(sup,niv)=>{
       steps:[ch('Wat voorspel jij?',opts,sc.r,{predict:1,wide:1,why:sc.why}),
         ch('Hoe heet dit mengsel?',mgOpts,sc.look==='emulsie'?'emulsie':sc.look==='zoutwater'?'oplossing':'suspensie',{hint:'Troebel met vaste deeltjes, troebel met druppels, of helder?',why:''})],
       view:Q=>{ const tested=Q.st.tested; if(!tested) return vBeaker(LOOK[sc.look],sc.z,cap('Net geroerd of geschud.'));
-        const z=sc.z.map(g=>Object.assign({},g)); return {html:`<div class="duo"><div class="bk" id="bkA"></div><div class="zoomwrap"><canvas class="zoom"></canvas><span>ingezoomd</span></div></div>`,cap:cap('Een uur later …'),
+        const z=sc.z.map(g=>Object.assign({},g)); return {html:`<div class="duo"><div class="bk" id="bkA"></div><div class="zoomwrap"><canvas class="zoom" role="img" aria-label="Ingezoomd: de deeltjes" aria-describedby="caption"></canvas><span>ingezoomd</span></div></div>`,cap:cap('Een uur later …'),
           after:el=>{ const b=new PBox(el.querySelector('.zoom'),{fill:.96,s:6.5,border:false,groups:z,settle:sc.after==='zoutwater'?0:.6}); const bk=el.querySelector('#bkA'); const L0=LOOK[sc.look], L1=LOOK[sc.after];
             animate(bk,1800,t=>beakerSVG(t<.5?L0:Object.assign({},L1,sc.after==='bezonken'?{sediment:sc.n==='modderwater'?'#7a5a32':'#d8d2c2'}:{}))); }}; }}; }
   if(v==='opl'){ const [n,om,os]=pick(OPL); const askOm=Math.random()<.5; const pool=shuffle(['water','alcohol','suiker','zout','kleurstof','smaakstof','jood','geurstof','koolzuur','olie']);

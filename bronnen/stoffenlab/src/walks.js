@@ -11,7 +11,7 @@ const vPair=(a,b,capt)=>({html:`<div class="duo2"><div class="svgwrap">${a}</div
 /* faseovergang: driehoek + deeltjes die van fase wisselen */
 function vTrans(name,capt){
   const from={smelten:['vast',0],stollen:['smelt',1],verdampen:['vloeibaar',0],condenseren:['kook',1],sublimeren:['vast',0],rijpen:['sublim',1]}[name];
-  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan"></canvas></div>`,cap:capt,after:el=>{
+  return {html:`<div class="duo2"><div class="svgwrap">${triangleSVG({hi:name})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas></div>`,cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp:'water',n:18,mode:'solid'}],tint:'rgba(0,0,0,0)'});
     const go=f=>{ if(name==='smelten') box.setPhase('smelt',f); else if(name==='stollen') box.setPhase('smelt',1-f); else if(name==='verdampen') box.setPhase('kook',f); else if(name==='condenseren') box.setPhase('kook',1-f); else if(name==='sublimeren') box.setPhase('sublim',f); else box.setPhase('sublim',1-f);
       box.set({temp:name==='smelten'||name==='verdampen'||name==='sublimeren'?.2+.6*f:.8-.6*f}); };

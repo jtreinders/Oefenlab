@@ -21,7 +21,7 @@ function crossSVG(dmm){ return `<svg viewBox="0 0 260 220" role="img" aria-label
 /* deeltjes + opwarmkromme samen, model-tijd van a naar b */
 function phaseView(mp,bp,a,b,{pure=true,capt='',dur=3500,sp='water'}={}){
   const M=heatModel({mp,bp,t0:mp-20,tEnd:bp+30,pure}); const tm=M[M.length-1][0], A=a*tm, B=b*tm;
-  return {html:'<div class="pv"><canvas class="pcan"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
+  return {html:'<div class="pv"><canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas><div class="svgwrap pvc"></div></div>',cap:capt,after:el=>{
     const box=new PBox(el.querySelector('canvas'),{fill:0,s:9,groups:[{sp,n:24,mode:'solid'}],tint:'rgba(0,0,0,0)',border:false});
     const ph=t=>{ for(let i=1;i<M.length;i++){ const [x0,y0]=M[i-1],[x1,y1]=M[i]; if(t<=x1){ const f=(t-x0)/((x1-x0)||1), T=y0+(y1-y0)*f;
         if(pure&&y0===y1) return [y0===mp?'smelt':'kook',T,f]; if(!pure&&i===2) return ['smelt',T,f]; if(!pure&&i===4) return ['kook',T,f]; return [T<mp?'vast':T<bp?'vloeibaar':'gas',T,0]; } } return ['gas',M[M.length-1][1],0]; };

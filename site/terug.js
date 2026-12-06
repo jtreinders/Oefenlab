@@ -10,10 +10,14 @@
 
    Wil je nergens een link? Maak dit bestand leeg; de onderdelen blijven werken. */
 (function () {
-  if (window.top !== window.self) return;            // niet als de pagina in een andere pagina is ingebed
   var script = document.currentScript;
   if (!script) return;
   var start = new URL('.', script.src).href;         // de hoofdmap van de site
+  // Vangnet voor schermlezers (namen bij beelden, enz.); zie gedeeld/voorlezen.js
+  var vl = document.createElement('script');
+  vl.src = start + 'gedeeld/voorlezen.js'; vl.defer = true;
+  document.head.appendChild(vl);
+  if (window.top !== window.self) return;            // niet als de pagina in een andere pagina is ingebed
   var rest = location.href.indexOf(start) === 0 ? location.href.slice(start.length) : '';
   var map = rest.indexOf('/') > 0 ? rest.split('/')[0] : '';
   // Rekenen staat als zelfstandig vak in de catalogus; bestaande app-URL’s blijven onder wiskunde/.
