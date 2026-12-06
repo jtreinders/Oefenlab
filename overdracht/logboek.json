@@ -3741,9 +3741,9 @@
     "titel": "Zuren en basen nu ook voor havo en vwo",
     "omschrijving": "Reken met pH, pOH, Kz en Kb, en stel zuur-basereacties op met de zuur-basetabel. Je kunt zelf oplossingen mengen en zien wat er reageert.",
     "vak": "scheikunde",
-    "lab": "scheikunde/zuren-basen/vwo.html",
-    "onderdeel": null,
-    "url": null,
+    "lab": null,
+    "onderdeel": "Zuren en basen (havo/vwo)",
+    "url": "scheikunde/zuren-basen/vwo.html",
     "type": "nieuw",
     "prs": [
       1136
