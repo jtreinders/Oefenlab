@@ -63,7 +63,8 @@ module.exports=async function({browser,base,failures=[],out}){
  // Zonder opslag is er geen schrijftaak om op te wachten. Networkidle kan
  // uitblijven terwijl alle requests klaar en de UI bruikbaar zijn.
  // Wacht op de echte proef, gereedheid en geladen beelden; behoud alle controles.
+ await pg.getByText('Opslaan',{exact:true}).click();
  await require('./wait-garden-ready.cjs')(pg,/geblokkeerd/);
- assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
+ assert.equal(await pg.locator('#world image[href$=".webp"]').count(),8);assert.match(await pg.locator('#storage-status').textContent(),/geblokkeerd/);const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await blocked.close();
  assert.deepEqual(failures,[]);console.log('4D: geblokkeerde opslag blijft speelbaar en exporteerbaar');
 };

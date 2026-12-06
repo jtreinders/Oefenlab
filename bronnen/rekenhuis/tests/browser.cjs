@@ -27,6 +27,7 @@ async function main(){
   const params=new URLSearchParams();
   if(treeTrial)params.set('boomproef','1');else if(trial)params.set('ontwerpproef','1');else if(!own)params.set('voorbeeld','cozy-nature');
   if(docent)params.set('docent','1');
+  if(own&&fixture?.design?.estate?.view==='estate'&&!trial&&!treeTrial)params.set('inrichten','tuin');
   await pg.goto(base+'/wiskunde/rekenhuis/?'+params);
   await pg.waitForFunction(()=>document.querySelector('#world .tile,#world [data-house-room]'));
   if(!blocked)await state(pg);
