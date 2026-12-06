@@ -210,7 +210,7 @@ function renderVrij() {
     $('#lvul').onclick = () => { LS.lp = L.vulAan(x, LS.ord); tekenLewis(); fb('info', 'Elk atoom is aangevuld met vrije paren tot een oktet. Kijk of het aantal elektronen klopt.'); };
     $('#lnul').onclick = () => { Object.assign(LS, L.leeg(x)); tekenLewis(); fb('', ''); };
     $('#llad').onclick = () => { LS.lading = V.lewisLading = !LS.lading; $('#llad').setAttribute('aria-pressed', String(LS.lading)); tekenLewis(); };
-    $('#lcheck').onclick = () => { const o = lewisOordeel(x, LS.ord, LS.lp); fb(o.ok ? 'good' : o.geldig ? 'hint' : 'bad', `<b>${o.ok ? '✓ Goed.' : o.geldig ? '! Bijna.' : '✗ Nog niet goed.'}</b> ${o.html}`); };
+    $('#lcheck').onclick = () => { const o = lewisOordeel(x, LS.ord, LS.lp); fb(o.ok ? 'good' : o.geldig ? 'hint' : 'bad', `<b>${o.ok ? 'Goed.' : o.geldig ? 'Bijna.' : 'Nog niet goed.'}</b> ${o.html}`); };
     let k = 0;
     $('#lbest').onclick = () => {
       const b = M.stabielste(x), s = b[k % b.length]; k++;
@@ -610,7 +610,7 @@ function renderVraag() {
     $('#lchk').onclick = () => {
       const o = lewisOordeel(d, LS.ord, LS.lp);
       if (o.ok) { s.goedTekst = o.html; LS.interactief = false; LS.lading = true; stapGoed(i); return; }
-      Q.fout = true; fb.className = 'fb ' + (o.geldig ? 'hint' : 'bad'); fb.innerHTML = `<b>${o.geldig ? '! Bijna.' : '✗ Nog niet goed.'}</b> ${o.html}`;
+      Q.fout = true; fb.className = 'fb ' + (o.geldig ? 'hint' : 'bad'); fb.innerHTML = `<b>${o.geldig ? 'Bijna.' : 'Nog niet goed.'}</b> ${o.html}`;
     };
     if ($('#lvul')) $('#lvul').onclick = () => { LS.lp = L.vulAan(d, LS.ord); tekenLewis(); };
     $('#lnul').onclick = () => { Object.assign(LS, L.leeg(d)); tekenLewis(); fb.className = 'fb'; fb.textContent = ''; };

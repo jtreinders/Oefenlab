@@ -61,6 +61,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'stoffen-en-deeltjes', ld: ['massa'] }, { bank: 'verbrandingen', ld: ['massav', 'overmaat'] }] },
   { id: 'reactiesnelheidslab', titel: 'Reactiesnelheid', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/index.html',
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
+  { id: 'chemisch-rekenen-vwo', titel: 'Chemisch rekenen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/vwo.html', oefen: 'hash',
+    banken: [{ bank: 'chemisch-rekenen-vwo', ld: ['mol', 'dichtheid', 'significant', 'gehalte', 'reactie', 'overmaat'] }] },
   { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',
     banken: [{ bank: 'reactiesnelheid-vwo', ld: ['snelheid', 'botsing', 'factoren', 'verdeling'] }] },
   { id: 'verbrandingslab', titel: 'Verbranden en blussen', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',
