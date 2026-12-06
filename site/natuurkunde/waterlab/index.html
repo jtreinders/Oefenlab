@@ -20,9 +20,10 @@
 .meter{display:flex;gap:8px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin:8px 0 2px}
 .meter span{background:var(--wash);border-radius:8px;padding:3px 10px}
 .meter b{font-size:1.1rem}
-.walkdots{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
-.walkdots button{width:16px;height:16px;min-height:0;border-radius:50%;border:2px solid var(--green);background:#fff;padding:0;cursor:pointer}
-.walkdots button[aria-current="step"]{background:var(--green)}
+.walkdots{display:flex;gap:2px;margin:8px 0;flex-wrap:wrap}
+.walkdots button{width:28px;height:28px;min-height:0;border:0;border-radius:50%;background:transparent;padding:6px;cursor:pointer;display:grid;place-items:center}
+.walkdots button::before{content:"";width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--green);background:#fff}
+.walkdots button[aria-current="step"]::before{background:var(--green)}
 .schuif{display:grid;gap:4px;margin:10px 0}
 .schuif input{width:100%;min-height:44px}
 .kaartjes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}

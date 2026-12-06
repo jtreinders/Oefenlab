@@ -101,6 +101,7 @@
     herstel();
     if (window.MutationObserver) new MutationObserver(plan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     window.addEventListener('resize', plan);
+    window.addEventListener('load', function () { herstel(); setTimeout(herstel, 300); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
