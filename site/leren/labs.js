@@ -63,6 +63,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'verbrandingen', ld: ['snelheid', 'voedsel'] }] },
   { id: 'chemisch-rekenen-vwo', titel: 'Chemisch rekenen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/vwo.html', oefen: 'hash',
     banken: [{ bank: 'chemisch-rekenen-vwo', ld: ['mol', 'dichtheid', 'significant', 'gehalte', 'reactie', 'overmaat'] }] },
+  { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
+    banken: [{ bank: 'zuren-basen-vwo', ld: ['bronsted', 'ph', 'sterkzwak', 'zouten', 'reactie', 'rekenen', 'zwak'] }] },
   { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',
     banken: [{ bank: 'reactiesnelheid-vwo', ld: ['snelheid', 'botsing', 'factoren', 'verdeling'] }] },
   { id: 'verbrandingslab', titel: 'Verbranden en blussen', vak: 'scheikunde', bestand: '../scheikunde/verbranding/index.html',

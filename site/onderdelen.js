@@ -1154,9 +1154,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren en basen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
+    tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Op havo/vwo: pH en pOH, Kz en Kb, en zuur-basereacties met de tabel.",
     plaatje: "img/zuren-basenlab.jpg",
     bestand: "scheikunde/zuren-basen/"
   },
