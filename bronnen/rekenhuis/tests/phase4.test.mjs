@@ -13,9 +13,12 @@ import {placeOutdoor,fitsOutdoor,buyParcel,startProject,advanceProject,estateBou
 import {orderedDrawables} from '../../../site/wiskunde/rekenhuis/estate-renderer.mjs';
 export function funded(){const s=newGame();for(let n=0;n<1000;n++)reward(s,simulate({relation:'above'}));s.design.mode='own';return s;}
 const sports=s=>buyParcel(s,{id:'sport-zone',anchorId:'garden-1',direction:'east',kind:'projects'});
-test('zestien tuinartikelen en zes sportprojecten hebben 140 lokale, afzonderlijke aanzichten',()=>{
- assert.equal(outdoorCatalog.length,16);assert.equal(outdoorProjects.length,6);assert.deepEqual(catalog.filter(i=>i.locations.includes('outdoor')).map(i=>i.id),outdoorCatalog.map(i=>i.id));let count=0;
- for(const item of [...outdoorCatalog,...outdoorProjects])for(const views of item.stages?item.stages.map(s=>s.views):[item.visual.views])for(const view of views){const path=new URL('../../../site/wiskunde/rekenhuis/'+view,import.meta.url);assert.ok(existsSync(path));const svg=readFileSync(path,'utf8');assert.match(svg,/viewBox="-512 -240 1024 768"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);count++;}assert.equal(count,140);
+test('de oorspronkelijke tuinartikelen en sportprojecten behouden hun 140 lokale SVG-aanzichten',()=>{
+ assert.equal(outdoorCatalog.length,16);
+ const baseProjects=['sport-basketball','sport-football','sport-tennis','sport-pool','sport-skate','sport-stand'].map(id=>outdoorProjects.find(p=>p.id===id));
+ assert.ok(baseProjects.every(Boolean));
+ assert.ok(outdoorCatalog.every(p=>catalog.some(x=>x===p&&x.locations.includes('outdoor'))));let count=0;
+ for(const item of [...outdoorCatalog,...baseProjects])for(const views of item.stages?item.stages.map(s=>s.views):[item.visual.views])for(const view of views){const path=new URL('../../../site/wiskunde/rekenhuis/'+view,import.meta.url);assert.ok(existsSync(path));const svg=readFileSync(path,'utf8');assert.match(svg,/viewBox="-512 -240 1024 768"/);assert.doesNotMatch(svg,/<script|(?:href|src)="https?:|@import/);count++;}assert.equal(count,140);
 });
 test('buiten en binnen zijn strikt gescheiden; plaatsen, draaien, verplaatsen en opbergen',()=>{
  const s=funded();buy(s,'garden-bench','bench');buy(s,'chair','chair');assert.throws(()=>place(s,'bench','room-1',1,1));assert.equal(fitsOutdoor(s,s.inventory[1],10,10,0),false);placeOutdoor(s,'bench',10,10);placeOutdoor(s,'bench',12,10,1);assert.deepEqual(s.inventory[0].placement,{roomId:'outdoors',x:12,y:10,rotation:1});store(s,'bench');assert.equal(s.inventory[0].placement,null);validateGame(s);
