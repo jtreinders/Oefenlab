@@ -26,6 +26,8 @@ with sync_playwright() as p:
         assert name in page.locator('#stage .meter text').all_text_contents()
     assert page.locator('#stage .meter text').count()==45
     before=page.locator('#stage .meter').get_attribute('transform')
+    # De meter kan onder de vouw staan: eerst in beeld scrollen, anders mist de muis hem (#1095).
+    page.locator('#stage .m-hub').scroll_into_view_if_needed()
     hub=page.locator('#stage .m-hub').bounding_box();assert hub
     page.mouse.move(hub['x']+hub['width']/2,hub['y']+hub['height']/2)
     page.mouse.down();page.mouse.move(hub['x']+hub['width']/2+30,hub['y']+hub['height']/2+15,steps=6);page.mouse.up()
@@ -85,13 +87,16 @@ with sync_playwright() as p:
         assert page.locator('#settings').evaluate('(el)=>el.disabled') is True
         page.wait_for_timeout(350);speed=float(page.locator('#liveSpeed').inner_text().replace(',','.'))
         assert speed==300,speed
-        before=page.locator('#road').get_attribute('patternTransform');page.wait_for_timeout(150)
-        assert page.locator('#road').get_attribute('patternTransform')!=before
+        # Het vernieuwde lab (Remweg en veiligheid) tekent de rit opnieuw in #scene; er is geen #road-patroon meer.
+        before=page.locator('#scene').inner_html();page.wait_for_timeout(150)
+        assert page.locator('#scene').inner_html()!=before
         page.click('#reset')
     page.select_option('#vehicle','bike');assert page.locator('#speed').get_attribute('max')=='60'
     print('PASS 300 km/u bij auto en trein; bewegend beeld; fietslimiet behouden')
     for path,note in [('natuurkunde/druk.html','#stepText'),('natuurkunde/gaslab.html','.ol-uitleg-notitie'),('scheikunde/massalab.html','#walkSceneNote')]:
         page.goto(args.url+'/'+path)
+        if path.endswith('druk.html'):
+            page.locator('#tab-explain').click()  # De uitlegnotitie staat alleen in Uitleg (geen standaardtab meer).
         if path.endswith('gaslab.html'):
             page.locator('#tab-uitleg').click()
         if path.endswith('massalab.html'):
