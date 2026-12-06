@@ -70,7 +70,7 @@ test('periodiek systeem: plaats, groep, periode, blok',()=>{
   const p=Z=>[K.periode(Z),K.groep(Z),K.blok(Z)];
   assert.deepEqual(p(1),[1,1,'s']);assert.deepEqual(p(2),[1,18,'s']);assert.deepEqual(p(13),[3,13,'p']);
   assert.deepEqual(p(26),[4,8,'d']);assert.deepEqual(p(53),[5,17,'p']);assert.deepEqual(p(56),[6,2,'s']);
-  assert.deepEqual(p(64),[6,null,'f']);assert.deepEqual(p(71),[6,3,'d']);assert.deepEqual(p(86),[6,18,'p']);
+  assert.deepEqual(p(64),[6,null,'f']);assert.deepEqual(p(57),[6,3,'d']);assert.deepEqual(p(71),[6,null,'f']);assert.deepEqual(p(72),[6,4,'d']);assert.deepEqual(p(86),[6,18,'p']);
   // geen twee elementen op dezelfde plek
   const s=new Set();for(let Z=1;Z<=86;Z++){const q=K.plaats(Z);const k=q.rij+','+q.kol;assert.ok(!s.has(k),k);s.add(k);}
   // periode = hoogste n (neutraal, behalve Pd)
@@ -157,7 +157,8 @@ test('periodiek systeem: plaats en blok zijn consistent',()=>{
     const verwacht=p.rij===8?'f':p.kol<=2?'s':p.kol<=12?'d':'p';
     if(Z===2)assert.equal(b,'s','He: s-blok, geplaatst boven de edelgassen');else assert.equal(b,verwacht,'Z='+Z);
     if(p.rij!==8){assert.equal(K.groep(Z),p.kol);}else assert.equal(K.groep(Z),null);}
-  assert.deepEqual([57,70].map(z=>K.plaats(z).rij),[8,8]);assert.deepEqual(K.plaats(71),{rij:6,kol:3});
+  // indeling van het boek (OpenStax figuur 3.29, #603): La in groep 3, Ce–Lu in de f-rij
+  assert.deepEqual([58,71].map(z=>K.plaats(z).rij),[8,8]);assert.deepEqual(K.plaats(57),{rij:6,kol:3});assert.deepEqual(K.plaats(72),{rij:6,kol:4});
 });
 
 test('doorsnede: het vlak bevat de lobben, nooit een knoopvlak',()=>{

@@ -112,3 +112,5 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .isotab{border-collapse:collapse;margin:6px auto}
 .isotab th,.isotab td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right}
 .isotab th:first-child,.isotab td:first-child{text-align:left}
+/* 320 px = 400 % zoom: lange titels en ondertitels passen (#1118) */
+@media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}}

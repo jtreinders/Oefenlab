@@ -16,9 +16,10 @@ import {bindGestures,bindTouchActions,boundedCamera} from './gestures.js';
 import {selectedRoom,defaultFinish,houseCameraBounds} from './house.js';
 import {renderHouse} from './house-renderer.js';
 import {bindHouseUI} from './house-ui.js';
-import {OUTSIDE,outdoorItems,fitsOutdoor,placeOutdoor,startProject,estateCameraLimits} from './estate.js';
+import {OUTSIDE,outdoorItems,fitsOutdoor,placeOutdoor,storeOutdoor,startProject,estateCameraLimits} from './estate.js';
 import {estateRules,projectType} from './estate-config.js';
 import {renderEstate} from './estate-renderer.js';
+import {parkingGarage,placementLocked} from './parkeren.js';
 import {bindEstateUI} from './estate-ui.js';
 import {applyVisualQuality,qualityThumbnails,qualityApplies} from './visual-quality.js';
 import {applyTreeQuality,treeThumbnails} from './tree-quality.js';
@@ -162,8 +163,8 @@ function renderSceneOnly(){
  }
  if(outside())renderEstate($('world'),state,{camera,selected,rotation,preview,cell,draft,panMode,profile});else if(overview())renderHouse($('world'),state,camera,profile);else renderScene($('world'),board(),{style:roomStyle(state),roomId:roomId(),selected,rotation,preview,camera,showGrid:!!selected&&!panMode,cell,paused:state.design.paused||document.hidden,profile});if(visualTrial)applyVisualQuality($('world'),state,{outside:outside(),roomId:roomId(),overview:overview()});if((treeTrial||treeCandidate)&&outside())applyTreeQuality($('world'),state,{allGardens:treeCandidate});$('zoom-value').textContent=Math.round(camera.zoom*100)+'%';}
 function sceneSoon(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;renderSceneOnly();});}
-function setPreview(p){if(!editing||!p||!chosen()||overview()){preview=null;}else preview={...p,valid:outside()?fitsOutdoor(state,chosen(),p.x,p.y,rotation):fits(board(),chosen(),roomId(),p.x,p.y,rotation)};sceneSoon();}
-function select(id){if(!editing)return;const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+(product(i.catalogId).avoidWindows?' gekozen. Kies een achterwand zonder raam. Naar de andere wand? Berg de poster op, draai hem en kies een nieuwe plek.':' gekozen. Versleep het of kies een vrije tegel.'));}
+function setPreview(p){if(!editing||!p||!chosen()||overview()){preview=null;}else preview={...p,valid:outside()?(!placementLocked(state,chosen().id)&&fitsOutdoor(state,chosen(),p.x,p.y,rotation)):fits(board(),chosen(),roomId(),p.x,p.y,rotation)};sceneSoon();}
+function select(id){if(!editing)return;const i=activeItems().find(i=>i.id===id);if(!i)return;if(!outside()&&state.design.mode==='own'&&(overview()||i.placement&&i.placement.roomId!==roomId()))openRoom(i.placement?.roomId??roomId());draft=null;selected=id;rotation=i.placement?.rotation??0;preview=null;panMode=false;render();tell(product(i.catalogId).name+(outside()&&placementLocked(state,i.id)?' gekozen. Open Garage & parkeren om eerst uit te rijden.':product(i.catalogId).avoidWindows?' gekozen. Kies een achterwand zonder raam. Naar de andere wand? Berg de poster op, draai hem en kies een nieuwe plek.':' gekozen. Versleep het of kies een vrije tegel.'));}
 async function choose(x,y){if(!editing)return; if(!selected||overview()){tell('Kies eerst een object in de kamer, winkel of inventaris.',true);return;}const pending=draft;const tx=await transact(s=>outside()?(pending?startProject(s,pending.catalogId,pending.projectId,x,y,rotation):placeOutdoor(s,selected,x,y,rotation)):place(workspace(s),selected,roomId(),x,y,rotation));if(tx.ok){if(pending){draft=null;selected=tx.result;render();}preview=null;tell(pending?'Eerste bouwfase betaald en gebouwd. Selecteer het project om verder te bouwen.':'Object geplaatst. Je kunt het opnieuw verplaatsen.');}return tx.ok;}
 function setMode(mode){draft=null;selected=null;preview=null;panMode=false;cell=mode==='own'&&state.design.estate.view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};camera={...savedCamera({...state,design:{...state.design,mode}})};transact(s=>{s.design.mode=mode;});}
 function openPanel(kind){
@@ -219,7 +220,7 @@ function renderLists(){
  if(!inventory.length)$('inventory').textContent=board().inventory.length?'Geen meubels met dit filter.':'Je eigen inventaris is leeg. Open de winkel om een meubel te kopen.';
  for(const i of inventory.slice(0,inventoryLimit)){const p=product(i.catalogId),card=document.createElement('div');card.className='product'+(i.id===selected?' selected':'');card.dataset.inventoryId=i.id;card.innerHTML=thumbnail(p,0,profile);
   const location=i.placement?.roomId===OUTSIDE?'het landgoed':i.placement&&state.design.mode==='own'?state.world.rooms.find(r=>r.id===i.placement.roomId).name:'kamer';
-  const chooseButton=button(p.name+(i.placement?' · in '+location:' · opgeborgen'),()=>{if(innerWidth<760)panel=null;select(i.id);if(innerWidth<760)$('world').scrollIntoView({block:'center'});},'inventory:'+i.id);chooseButton.setAttribute('aria-pressed',String(i.id===selected));card.append(chooseButton);$('inventory').append(card);
+  const chooseButton=button(p.name+(outside()&&parkingGarage(state,i.id)?' · in garage':i.placement?' · in '+location:' · opgeborgen'),()=>{if(innerWidth<760)panel=null;select(i.id);if(innerWidth<760)$('world').scrollIntoView({block:'center'});},'inventory:'+i.id);chooseButton.setAttribute('aria-pressed',String(i.id===selected));card.append(chooseButton);$('inventory').append(card);
  }
  if(inventory.length>inventoryLimit)$('inventory').append(button('Meer meubels',()=>{inventoryLimit+=24;render();}));
 }
@@ -249,6 +250,7 @@ function render(){
  const i=chosen();$('selection').textContent=i?`${product(i.catalogId).name} gekozen · ${rotation*90}°`:(outside()?'Kies een tuinartikel of bouwproject.':'Kies een meubel om te beginnen.');
  for(const key of ['rotate','store','cancel'])$(key).disabled=!i;
  if(i?.projectId)$('store').disabled=true;
+ if(i&&outside()&&placementLocked(state,i.id)){$('rotate').disabled=true;$('store').disabled=true;}
  $('power').hidden=!i||!product(i.catalogId).visual.animation;$('power').textContent=i?.powered===false?'Licht aan':'Licht uit';
  $('camera-mode').setAttribute('aria-pressed',String(panMode));$('camera-mode').textContent=panMode?'Objecten kiezen':outside()?'Landgoed schuiven':'Kamer schuiven';
  $('pause-motion').setAttribute('aria-pressed',String(state.design.paused));$('pause-motion').textContent=state.design.paused?'Animaties hervatten':'Animaties pauzeren';
@@ -314,7 +316,7 @@ $('room-style').onchange=()=>{const style=$('room-style').value;if(state.design.
 for(const key of ['filter-style','filter-category'])$(key).onchange=()=>{shopLimit=24;inventoryLimit=24;detailOpen=false;render();};
 for(const [id,label]of Object.entries(categories)){const o=document.createElement('option');o.value=id;o.textContent=label;$('filter-category').append(o);}
 $('rotate').onclick=async()=>{const i=chosen(),p=i?.placement;if(!i)return;const allowed=product(i.catalogId).rotations,next=allowed[(allowed.indexOf(rotation)+1)%allowed.length];if(p&&!(await transact(s=>outside()?placeOutdoor(s,selected,p.x,p.y,next):place(workspace(s),selected,p.roomId,p.x,p.y,next))).ok)return;rotation=next;preview=null;render();tell(outside()?'Buitenobject gedraaid.':'Meubel gedraaid. Wanddecoratie moet bij een passende achterwand blijven.');};
-$('store').onclick=async()=>{if((await transact(s=>store(workspace(s),selected))).ok){preview=null;tell('Meubel opgeborgen. Je vindt het terug in de inventaris.');}};
+$('store').onclick=async()=>{if((await transact(s=>outside()?storeOutdoor(s,selected):store(workspace(s),selected))).ok){preview=null;tell('Meubel opgeborgen. Je vindt het terug in de inventaris.');}};
 $('cancel').onclick=()=>{selected=null;draft=null;preview=null;render();tell('Keuze gewist.');};
 $('power').onclick=async()=>{if((await transact(s=>{const item=workspace(s).inventory.find(i=>i.id===selected);item.powered=item.powered===false;})).ok)tell('Verlichting aangepast.');};
 $('pause-motion').onclick=()=>transact(s=>{s.design.paused=!s.design.paused;});
