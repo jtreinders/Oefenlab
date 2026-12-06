@@ -277,6 +277,14 @@ Regels:
 - Getest op 390 px en 1280 px. Onder 880 px gestapeld; onder 520 px vallen knoppen in een leerpadkaart onder de tekst.
 - Alles met het toetsenbord: tabs (← → wisselen van tab), chips, stipjes, keuzes; Enter controleert; ← → bladeren in de uitleg (Stoffenlab).
 - `aria-live` op feedback, score en telling. `role="img"` + `aria-label` op canvas en SVG.
+- **Voorlezen (besluit JT 06-12-2026: de hele site moet voor te lezen zijn).**
+  - Elk beeldvlak heeft een naam die zegt wát je ziet ("Deeltjesmodel van water bij 80 °C"), niet alleen "Grafiek".
+  - Verandert het beeld, dan verandert er ook tekst mee: een onderschrift `.caption` met `aria-live="polite"` dat de toestand in woorden geeft, of een `aria-label` dat wordt bijgewerkt. Werk die tekst alleen bij als er echt iets verandert (niet elk beeldje).
+  - Zitten er knoppen in het beeld (klikbare organen, punten), gebruik dan `role="group"` in plaats van `role="img"`; anders slaat een schermlezer de knoppen over.
+  - `gedeeld/voorlezen.js` (geladen via `terug.js`) is een vangnet: het geeft naamloze beelden "Beeld bij <titel>", maakt een `role="img"` met knoppen tot groep en maakt scrollende tabellen bereikbaar. Het vervangt een goede eigen beschrijving niet.
+  - Invoervelden en keuzelijsten hebben een `label` of `aria-labelledby`; randen van invoervelden `--ol-veldrand` (minstens 3:1).
+  - Geen `alert()` of `confirm()`; meldingen komen in de pagina met `role="status"`.
+- Ook op 320 px breed geen horizontaal scrollen (zoom 400 % op een laptop), behalve de bekende uitzonderingen in AGENTS.md §10.
 - Gekozen toestand via `aria-pressed` / `aria-selected`, niet alleen via kleur.
 
 ## 11. Techniek
