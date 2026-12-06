@@ -32,7 +32,7 @@ concurrency:
 jobs:
   controle:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       publicatie: ${{ steps.wijzigingen.outputs.publicatie }}
@@ -72,7 +72,7 @@ jobs:
   publicatietests:
     needs: controle
     if: github.event_name == 'pull_request' && needs.controle.outputs.publicatie == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -90,7 +90,7 @@ jobs:
   browser:
     needs: controle
     if: github.event_name != 'pull_request' && inputs.browsertests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -115,7 +115,7 @@ jobs:
   zip:
     needs: controle
     if: github.event_name == 'workflow_dispatch' && inputs.pakket
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
