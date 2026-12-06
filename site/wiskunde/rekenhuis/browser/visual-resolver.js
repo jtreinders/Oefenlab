@@ -8,6 +8,10 @@ import {product} from './config.js';
 const landgoedProjecten=Object.freeze({'sport-pool':'zwembad','sport-football':'voetbalveld','sport-stand':'tribune'});
 export const visualProfiles=Object.freeze({'garden-4d':gardenAssets});
 export function resolveVisual(item,rotation=0,profile='standard',{phase,frame=0,legacy=false}={}){
+ if(item.visual.phaseExact){
+  const fase=Math.max(0,Math.min(item.stages.length-1,(phase??item.stages.length)-1));
+  return item.visual.phaseExact[fase][rotation]??item.visual.phaseExact[fase][0];
+ }
  if(item.visual.exact)return item.visual.exact[rotation]??item.visual.exact[0];
  if(profile==='standard'&&!legacy){
   const naam=Object.hasOwn(landgoedProjecten,item.id)&&landgoedProjecten[item.id];

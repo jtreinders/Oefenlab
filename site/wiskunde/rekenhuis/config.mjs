@@ -1,13 +1,14 @@
 import {data as nieuweInrichting} from './inrichting-data.mjs';
 import {outdoorCatalog,outdoorProjects} from './estate-config.mjs';
+import {landgoedAanwinsten,landgoedCollecties,landgoedCategorieen} from './landgoed-aanwinsten.mjs';
 // Voorlopige spelbalans; evalueren tijdens de klassentest.
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
   completed:5,perfect:5,mastery:20,boostedRelations:['appropriate','above'],
   boosters:{double:{name:'×2-booster',multiplier:2,series:1,price:12},triple:{name:'×3-booster',multiplier:3,series:1,price:24}}});
 export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber','urban-street'];
 export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming'};
-export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin',afwerking:'Vloeren, wanden & ramen'};
-export const catalogCollections={...collections,'urban-street':'Urban & Street',garden:'Tuin & buiten',...Object.fromEntries(Object.values(nieuweInrichting.collecties).map(g=>[g.id,g.title]))};
+export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin',afwerking:'Vloeren, wanden & ramen',...landgoedCategorieen};
+export const catalogCollections={...collections,'urban-street':'Urban & Street',garden:'Tuin & buiten',...landgoedCollecties,...Object.fromEntries(Object.values(nieuweInrichting.collecties).map(g=>[g.id,g.title]))};
 const item=(id,name,price,width,depth,category,asset,height,layer='furniture')=>({id,name,price,width,depth,category,asset,height,layer});
 // De zes fase-1-ID's, prijzen en voetafdrukken blijven identiek.
 const cozy=[
@@ -68,6 +69,8 @@ catalog.push(...Object.entries(collectieAfwerking).map(([id,f])=>Object.freeze({
  kind:'furniture',locations:['indoor'],rotations:[0],variants:['standaard'],assetVersion:7,
  visual:{views:Array(4).fill(f.slot==='window'?f.group.view:f.group.preview),size:{width:160,height:90},anchor:{x:80,y:45}}
 })));
+
+catalog.push(...landgoedAanwinsten);
 
 export const product = id => catalog.find(item=>item.id===id)??outdoorProjects.find(item=>item.id===id);
 // Bouwprijzen en technische grenzen staan los van de beloningsberekening.
