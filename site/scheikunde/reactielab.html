@@ -31,6 +31,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-b
   background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
 .logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
 nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
+@media (max-width:360px){nav.tabs{flex-wrap:wrap;border-radius:22px}} /* 320 px, #1118 */
 nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
 nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
 .score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
