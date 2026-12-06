@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schakelingen bouwen</title>
 <!--
   Schakelingenlab – gelijkstroom (stap 1)
@@ -19,13 +19,13 @@
 <style>
   /*FONTS*/
   :root{
-    --work:#F2F6FA; --panel:#FFFFFF; --ink:#213B5B; --muted:#6A7F96; --accent:#3478C0; --accent-soft:#EAF2FB;
+    --work:#F2F6FA; --panel:#FFFFFF; --ink:#213B5B; --muted:#536579; --accent:#2E6DB0; --accent-soft:#EAF2FB;
     --line:#DCE5EE; --bar:#213B5B; --danger:#C0392B; --r:10px;
     --shadow:0 1px 2px rgba(33,59,91,.06),0 4px 14px rgba(33,59,91,.08);
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;background:var(--work);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);
-    -webkit-user-select:none;user-select:none;touch-action:none;accent-color:var(--accent);font-feature-settings:"tnum" 1}
+    -webkit-user-select:none;user-select:none;accent-color:var(--accent);font-feature-settings:"tnum" 1}
   #cv{position:absolute;left:0;top:0;width:100%;height:calc(100% - 48px);display:block;cursor:default}
 
   /* gereedschapskist links */
@@ -79,7 +79,7 @@
 
   /* balk onder */
   #bar{position:absolute;left:0;right:0;bottom:0;height:48px;background:var(--bar);color:#fff;display:flex;align-items:center;padding:0 16px;gap:8px;z-index:5}
-  #bar .name{font-size:16px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #bar .name{margin:0;font-size:16px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #bar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
   #bar button:hover{background:rgba(255,255,255,.12);border-color:#fff}
   #bar button.danger{color:#FFC2BB}
@@ -112,11 +112,17 @@
   #warnbox::before{content:"⚠ "}
   #warnbox[hidden]{display:none}
   @media (max-width:860px){ #panel{width:180px;font-size:13px} #toolbox{width:128px} .tool canvas{width:100px;height:50px} #zoom{left:150px} #edit{max-width:calc(100% - 340px)} #meas{right:200px} }
+  /* toegankelijkheid */
+  #cv,#toolbox{touch-action:none}
+  .tool:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#cv"></script></head>
 <body>
-<canvas id="cv"></canvas>
-<div id="toolbox"></div>
+<main>
+<canvas id="cv" role="img" aria-label="Werkblad met je schakeling" aria-describedby="sr-schakeling"></canvas>
+<p id="sr-schakeling" class="sr-only" aria-live="polite"></p>
+<div id="toolbox" role="region" aria-label="Onderdelen: kies een onderdeel om het op het werkblad te zetten"></div>
 <div id="panel">
   <div class="card">
     <h3>Stroom tonen als</h3>
@@ -144,30 +150,31 @@
   </div>
   <div class="card">
     <h3>Omgeving</h3>
-    <div class="envrow"><span>🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
-    <input type="range" id="tEnv" min="-10" max="150" step="1" value="20">
-    <div class="envrow"><span>☀ Licht</span><b id="lVal">300 lux</b></div>
-    <input type="range" id="lEnv" min="-1" max="5" step="0.02" value="2.48">
+    <div class="envrow"><span id="tLab">🌡 Temperatuur</span><b id="tVal">20 °C</b></div>
+    <input type="range" id="tEnv" aria-labelledby="tLab" aria-describedby="tVal" min="-10" max="150" step="1" value="20">
+    <div class="envrow"><span id="lLab">☀ Licht</span><b id="lVal">300 lux</b></div>
+    <input type="range" id="lEnv" aria-labelledby="lLab" aria-describedby="lVal lDesc" min="-1" max="5" step="0.02" value="2.48">
     <div class="hint" id="lDesc">kamerlicht</div>
   </div>
 </div>
 <div id="meas" hidden>
-  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten">✕</button></div>
+  <div class="mhead"><b>Meettabel</b><button id="mClose" title="Sluiten" aria-label="Meettabel sluiten">✕</button></div>
   <div class="mhint">Lees de meters af of typ zelf waarden in.</div>
   <div class="mtablewrap"><table id="mTable"><thead><tr><th>#</th><th>U (V)</th><th>I (A)</th><th></th></tr></thead><tbody></tbody></table></div>
   <div class="mbtns"><button id="mRead">Meters aflezen</button><button id="mAdd">+ Rij</button><button id="mCopy" title="Kopiëren om in Excel te plakken">Kopieer</button><button id="mClear" class="danger">Wis</button></div>
   <canvas id="mGraph" width="600" height="400"></canvas>
 </div>
 <div id="edit" hidden></div>
-<div id="warnbox" hidden></div>
+<div id="warnbox" role="status" hidden></div>
 <div id="toast" hidden><span></span><button id="toastUndo">Ongedaan maken</button></div>
 <div id="zoom">
   <button id="zin" title="Inzoomen">+</button>
   <button id="zout" title="Uitzoomen">−</button>
   <button id="zreset" title="Beeld herstellen" style="font-size:16px">⟲</button>
 </div>
+</main>
 <div id="bar">
-  <div class="name">Schakelingen bouwen · gelijkstroom</div>
+  <h1 class="name">Schakelingen bouwen · gelijkstroom</h1>
   <a class="leren-link" href="../../leren/index.html?lab=schakelingenlab">Zo leer je dit</a>
   <button id="btnTidy" title="Onderdelen uitlijnen en draden netjes recht leggen">✨ Netjes ordenen</button>
   <button id="btnMeas" title="Meettabel en (I,U)-diagram">Meettabel</button>
