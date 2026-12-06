@@ -48,10 +48,20 @@ async def afbeeldingsfouten(pg):
             if (!img.hasAttribute('alt')) fouten.push('img zonder alt: ' + bron);
             if (bron) img.loading = 'eager';
         }
+        // Wacht op laden in plaats van img.decode(): decode() faalt op de Actions-runner bij pagina's met
+        // honderden foto's (beeldbank) terwijl de bestanden gewoon laden. Een kapot plaatje heeft na laden
+        // naturalWidth 0; een plaatje dat na 20 s nog niet geladen is, telt ook als fout.
+        const geladen = img => new Promise(klaar => {
+            if (img.complete) return klaar();
+            const t = setTimeout(klaar, 20000);
+            img.addEventListener('load', () => { clearTimeout(t); klaar(); }, { once: true });
+            img.addEventListener('error', () => { clearTimeout(t); klaar(); }, { once: true });
+        });
         await Promise.all(imgs.map(async img => {
             if (!img.hasAttribute('src') && !img.hasAttribute('srcset')) return; // lege dialoogplaceholder
-            try { await img.decode(); }
-            catch { fouten.push('img kan niet laden: ' + (img.currentSrc || img.getAttribute('src') || '').slice(0, 100)); }
+            await geladen(img);
+            if (!img.complete || !img.naturalWidth)
+                fouten.push('img kan niet laden: ' + (img.currentSrc || img.getAttribute('src') || '').slice(0, 100));
         }));
         return fouten;
     }""")
