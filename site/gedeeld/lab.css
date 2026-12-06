@@ -108,10 +108,10 @@ h3{font-size:1.35rem;display:flex;align-items:center;gap:10px}
 .btn:disabled{opacity:.5;cursor:default}
 .actions,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .inrow{display:flex;gap:8px;flex-wrap:wrap}
-.inrow input{flex:1 1 220px;min-width:0;font-size:1.25rem;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
-.inrow input:focus{border-color:var(--vak);outline:none}
+.inrow input{flex:1 1 220px;min-width:0;font-size:1.25rem;padding:.4em .6em;border:2px solid var(--ol-veldrand,#7d8ca6);border-radius:10px;background:var(--paper)}
+.inrow input:focus{border-color:var(--vak)}
 .preview{font-size:1.35rem;min-height:1.6em;color:var(--muted)}
-select{min-height:44px;width:100%;max-width:100%;padding:.4em .6em;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+select{min-height:44px;width:100%;max-width:100%;padding:.4em .6em;border-radius:10px;border:2px solid var(--ol-veldrand,#7d8ca6);background:var(--card)}
 input[type=range]{accent-color:var(--vak);width:100%}
 .seg,.vseg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:22px;overflow:hidden;justify-self:start}
 .vseg{display:flex;justify-self:stretch}
@@ -186,9 +186,12 @@ input[type=range]{accent-color:var(--vak);width:100%}
 .wex{display:flex;flex-wrap:wrap;gap:6px}
 .wprog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:700;color:var(--muted)}
 .wdots{display:flex;gap:6px;flex-wrap:wrap}
-.wdots button{width:16px;height:16px;padding:0;border-radius:50%;border:2px solid var(--vak);background:transparent;cursor:pointer}
-.wdots button.done{background:var(--vak)}
-.wdots button.on{background:var(--vak);box-shadow:0 0 0 4px var(--wash)}
+/* stapknopjes: zichtbaar rondje van 16 px, aanraakvlak 28 px (WCAG 2.5.8) */
+.wdots{gap:2px}
+.wdots button{width:28px;height:28px;padding:6px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.wdots button::before{content:"";width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--vak)}
+.wdots button.done::before{background:var(--vak)}
+.wdots button.on::before{background:var(--vak);box-shadow:0 0 0 4px var(--wash)}
 .wstep{min-height:8.5em;background:var(--wash);border-radius:12px;padding:12px 16px;display:grid;gap:6px;align-content:start}
 .wstep h3{font-size:1.25rem}
 .decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -219,4 +222,4 @@ details.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:f
   body.vraag-actief .stage{height:150px;min-height:0}
   body.vraag-actief .caption,body.vraag-actief .legend{display:none}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wdots button.on{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wdots button.on::before{box-shadow:none}}

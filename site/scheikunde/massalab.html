@@ -319,16 +319,17 @@ button.link{min-height:44px;display:inline-flex;align-items:center}
 .walkhead h2{margin:0}
 .wex{display:flex;flex-wrap:wrap;gap:6px}
 .wprog{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:700;color:var(--muted)}
-.wdots{display:flex;gap:6px;flex-wrap:wrap}
-.wdots button{width:16px;height:16px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--green);background:transparent;cursor:pointer}
-.wdots button.done{background:var(--green)}
-.wdots button.on{background:var(--green);box-shadow:0 0 0 4px var(--wash)}
+.wdots{display:flex;gap:2px;flex-wrap:wrap}
+.wdots button{width:28px;height:28px;min-height:0;padding:6px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.wdots button::before{content:"";width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--green)}
+.wdots button.done::before{background:var(--green)}
+.wdots button.on::before{background:var(--green);box-shadow:0 0 0 4px var(--wash)}
 .wstep{min-height:8.5em;background:var(--wash);border-radius:12px;padding:12px 16px;display:grid;gap:6px;align-content:start}
 .wstep h3{margin:0}
 .wstep p{margin:0}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .wstep .wtally{font-weight:700;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.wdots button.on{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.wdots button.on::before{box-shadow:none}}
 
 .ombars{display:grid;gap:6px}
 .omrow{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
