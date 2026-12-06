@@ -3,7 +3,7 @@
    ademhaling-plaat-achter.webp, -longen.webp en -middenrif.webp. Zie bronnen/ademhaling/README.md.
    Eigen werk erbovenop: ribben en tussenribspieren (een laag die je kunt uitzetten), hart, ademcentrum, halsslagader,
    luchtdeeltjes, klikvlakken en namen.
-   Dezelfde api als ADEMPLAAT (ademhaling-plaat.js): ADEMPLAAT2.maak(doos, opt) → api. */
+   De namen en uitleg van de onderdelen staan in ademhaling-plaat.js (ADEMPLAAT.D). ADEMPLAAT2.maak(doos, opt) → api. */
 (function () {
 'use strict';
 var TK = window.TK, D = window.ADEMPLAAT.D, VOLGORDE = window.ADEMPLAAT.VOLGORDE;
@@ -35,7 +35,9 @@ var HIT = {
   neusholte: [Z([[138, 166], [150, 122], [200, 112], [246, 118], [258, 150], [250, 168], [200, 168], [160, 172]]), 'vlak'],
   mondholte: [Z([[176, 190], [196, 184], [236, 186], [242, 214], [236, 246], [200, 248], [178, 232]]), 'vlak'],
   keelholte: [Z([[240, 168], [262, 168], [266, 238], [258, 262], [236, 262], [242, 214]]), 'vlak'],
-  luchtpijp: ['M240 282 L252 402', 'lijn'],
+  strotklepje: [Z([[225, 254], [232, 241], [245, 233], [251, 238], [240, 250], [230, 258]]), 'vlak'],
+  strottenhoofd: [Z([[222, 262], [242, 256], [252, 264], [254, 296], [238, 302], [222, 292]]), 'vlak'],
+  luchtpijp: ['M245 304 L252 402', 'lijn'],
   slokdarm: ['M259 252 L262 310', 'lijn'],
   longen: [Z([[108, 562], [110, 440], [140, 352], [190, 318], [228, 330], [234, 412], [222, 470], [240, 562]]) + ' ' + Z([[276, 562], [272, 420], [282, 330], [320, 318], [380, 350], [410, 450], [412, 562]]), 'vlak'],
   bronchien: [EINDEN.map(function (e) { return P(e.slice(0, 3)); }).join(' '), 'lijn'],
@@ -46,7 +48,8 @@ var HIT = {
 /* namen met een lijntje: [tekst, x, y, punt, id, anker] */
 var NAMEN = [
   ['neusholte', -44, 140, [178, 146]], ['mondholte', -44, 214, [204, 216]], ['keelholte', -44, 262, [244, 232]],
-  ['luchtpijp', -44, 318, [244, 322]], ['ribben', -44, 372, [126, 384]], ['bronchiën', -44, 430, [222, 436], 'bronchien'],
+  ['strotklepje', -44, 290, [238, 246]], ['strottenhoofd', -44, 316, [240, 282]],
+  ['luchtpijp', -44, 342, [246, 336]], ['ribben', -44, 372, [126, 384]], ['bronchiën', -44, 430, [222, 436], 'bronchien'],
   ['longen', -44, 488, [150, 488]], ['tussenribspieren', -44, 540, [116, 523]], ['middenrif', -44, 630, [150, 640]],
   ['ademcentrum', 296, 58, [272, 144]], ['halsslagader', 586, 300, [274, 278], null, 'end'], ['slokdarm', 586, 328, [261, 300], null, 'end'],
   ['longblaasjes', 586, 272, [520, 238], null, 'end'], ['hart', 586, 600, [304, 528], null, 'end']
@@ -110,8 +113,8 @@ function svg(opt) {
     nm += '<g class="ad-lbl" data-voor="' + id + '"><path d="M' + lx.toFixed(0) + ' ' + (ty - 5) + ' L' + p[0] + ' ' + p[1] + '" stroke="var(--ol-ink)" stroke-width="1" fill="none"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="var(--ol-ink)"/>' +
       T(tx, ty, n[0], anker, 'ad-vnaam halo') + '</g>';
   });
-  s += '<g class="ad-namen">' + nm + '</g>';
-  s += '<g class="ad-stof"></g><g class="ad-lucht"></g></svg>';
+  s += '<g class="ad-namen" pointer-events="none">' + nm + '</g>';  // namen en stipjes houden geen klik tegen
+  s += '<g class="ad-stof" pointer-events="none"></g><g class="ad-lucht" pointer-events="none"></g></svg>';  // deeltjes houden geen klik tegen
   return s;
 }
 
@@ -209,7 +212,7 @@ function maak(doos, opt) {
   api.zetTempo = function (x) { tempo = x; };
   api.stand = function (a) { zet(a); plaatsLucht(a, true); };
   api.punt = function (id) {
-    var P2 = {neusholte: [196, 148], mondholte: [210, 216], keelholte: [252, 205], luchtpijp: [245, 340], slokdarm: [261, 290], bronchien: inLong([232, 428]), longen: inLong([168, 470]),
+    var P2 = {neusholte: [196, 148], mondholte: [210, 216], keelholte: [252, 205], strotklepje: [238, 246], strottenhoofd: [240, 282], luchtpijp: [245, 340], slokdarm: [261, 290], bronchien: inLong([232, 428]), longen: inLong([168, 470]),
       longblaasjes: [420, 150], middenrif: [258, 610], bloed: [478, 172], ribben: [140, 372], tussenribspieren: [400, 470], ademcentrum: [272, 144], halsslagader: [276, 278], hart: [300, 520]};
     return P2[id];
   };

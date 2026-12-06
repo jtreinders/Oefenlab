@@ -2,7 +2,7 @@
    Voortgang en keuzes alleen in localStorage (voorvoegsel ademhaling_). */
 (function () {
 'use strict';
-var AP = window.ADEMPLAAT2 || window.ADEMPLAAT, TK = window.TK, F = TK.fig, U = window.UITLEG, V = window.VRAGEN;
+var AP = window.ADEMPLAAT2, TK = window.TK, F = TK.fig, U = window.UITLEG, V = window.VRAGEN;
 function $(s, r) { return (r || document).querySelector(s); }
 function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function lees(k, d) { try { var v = localStorage.getItem('ademhaling_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -39,10 +39,8 @@ TABS.forEach(function (x, i) {
   });
 });
 
-/* uitleg bij delen die alleen in de anatomietekening en de 3D-luchtwegen staan */
+/* uitleg bij delen die alleen in de anatomietekening (Uitleg) en de 3D-luchtwegen staan */
 var ANAEXTRA = {
-  strottenhoofd: {naam: 'strottenhoofd', tekst: 'Het bovenste deel van de luchtpijp, van kraakbeen. Hierin zitten je stembanden. Als er lucht langs de stembanden stroomt, kun je praten en zingen.'},
-  strotklepje: {naam: 'strotklepje', tekst: 'Een klepje boven het strottenhoofd. Als je slikt, gaat het strotklepje over de luchtpijp. Zo gaat het voedsel de slokdarm in en niet de luchtpijp. Gaat dat mis, dan verslik je je en moet je hoesten.'},
   haarvaten: {naam: 'haarvaten', tekst: 'Heel dunne bloedvaten. Ze liggen als een netje om de longblaasjes. Hun wand is maar één cel dik. Daardoor gaat zuurstof makkelijk het bloed in en koolstofdioxide eruit.'},
   longkwab: {naam: 'longen en longkwabben', tekst: 'Elke long bestaat uit delen: de longkwabben. De rechterlong heeft drie kwabben, de linkerlong twee. Links is minder ruimte, want daar ligt ook het hart. In elke kwab vertakken de bronchiën zich tot heel veel longblaasjes.'}
 };
@@ -217,38 +215,30 @@ lab.stelsel = (function () {
   $('#s-opnieuw').addEventListener('click', startVolg);
   $('#s-bopnieuw').addEventListener('click', startBenoem);
   seg('#s-soort', 'a', soort);
-  /* weergave: tekening (schema), anatomie (tekening LadyofHats), 3D-lichaam of 3D-luchtwegen */
-  var zicht = 'tekening', lw = null, anaStop = null;
+  /* weergave: tekening, 3D-lichaam of 3D-luchtwegen */
+  var zicht = 'tekening', lw = null;
   function zetZicht(z) {
     var oud = zicht; zicht = z; drie = z === 'lichaam' || z === 'luchtwegen';
     $$('#s-weergave button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.z === z ? 'true' : 'false'); });
-    $('#s-2dwrap').hidden = z !== 'tekening'; $('#s-anawrap').hidden = z !== 'anatomie';
+    $('#s-2dwrap').hidden = z !== 'tekening';
     $('#s-3dwrap').hidden = z !== 'lichaam'; $('#s-lwwrap').hidden = z !== 'luchtwegen';
     var schema = z === 'tekening';
     $('#s-modus').hidden = !schema; $('#s-via').hidden = !schema; $('#s-fase').hidden = !schema; $('#s-bekijk .vraagje').hidden = !schema;
-    $('#s-soort').hidden = z === 'anatomie' || z === 'luchtwegen';
-    $('#s-lucht').parentNode.hidden = z === 'anatomie';
+    $('#s-soort').hidden = z === 'luchtwegen';
     $('#s-ribben').parentNode.hidden = z !== 'tekening';
-    $('#s-legenda').hidden = z === 'anatomie';
     if (!schema && modus !== 'bekijk') { modus = 'bekijk'; seg('#s-modus', 'm', 'bekijk'); ['bekijk', 'volg', 'benoem'].forEach(function (x) { $('#s-' + x).hidden = x !== 'bekijk'; }); }
     if (!schema && p) { p.stop(); p = null; }
     if (oud === 'lichaam' && d3) d3.pauze();
     if (oud === 'luchtwegen' && lw) lw.pauze();
-    $('#s-speel').hidden = z === 'anatomie' || (schema && modus !== 'bekijk');
+    $('#s-speel').hidden = schema && modus !== 'bekijk';
     $('#s-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een onderdeel. Of gebruik Tab en Enter.</p>';
     if (z === 'tekening') teken();
-    else if (z === 'anatomie') tekenAna();
     else if (z === 'lichaam') { if (!d3) laad3D(); else d3.start(); }
     else { if (!lw) laadLw(); else lw.start(); }
   }
   function zet3D(aan) { zetZicht(aan ? 'lichaam' : 'tekening'); }
   var EXTRA = ANAEXTRA;
   function infoVan(id) { var d = AP.D[id] || EXTRA[id]; return d ? '<h3>' + esc(hoofd(d.naam)) + '</h3><p>' + esc(d.tekst) + '</p>' : ''; }
-  function tekenAna() {
-    if (anaStop) anaStop();
-    var fig = F.anatomie({namen: $('#s-namen').checked, klik: function (id) { $('#s-info').innerHTML = infoVan(id); }});
-    var doos = $('#s-anaplaat'); doos.innerHTML = TK.uniek(fig.svg); anaStop = fig.start(doos);
-  }
   function laad3D() {
     function mislukt(e) { $('#stage3d').innerHTML = '<div class="melding">Het 3D-lichaam kan hier niet laden. Gebruik de tekening.</div>'; if (e && window.console) console.warn(e); }
     function verder() {
@@ -264,7 +254,7 @@ lab.stelsel = (function () {
     document.head.appendChild(s);
   }
   function laadLw() {
-    function mislukt(e) { $('#stagelw').innerHTML = '<div class="melding">De 3D-luchtwegen kunnen hier niet laden. Gebruik de tekening of de anatomie.</div>'; if (e && window.console) console.warn(e); }
+    function mislukt(e) { $('#stagelw').innerHTML = '<div class="melding">De 3D-luchtwegen kunnen hier niet laden. Gebruik de tekening.</div>'; if (e && window.console) console.warn(e); }
     function verder() {
       import('./ademhaling-luchtwegen3d.js').then(function (m) {
         lw = m.maak($('#stagelw'), {knop: $('#s-speel'), namen: $('#s-namen').checked, lucht: $('#s-lucht').checked, opKies: function (id) { $('#s-info').innerHTML = infoVan(id); }});
@@ -278,7 +268,7 @@ lab.stelsel = (function () {
     document.head.appendChild(s);
   }
   $$('#s-weergave button').forEach(function (b) { b.addEventListener('click', function () { zetZicht(b.dataset.z); }); });
-  $('#s-namen').addEventListener('change', function () { var d = $('#s-anaplaat'); if (d._namen) d._namen(this.checked); if (lw) lw.namen(this.checked); });
+  $('#s-namen').addEventListener('change', function () { if (lw) lw.namen(this.checked); });
   $('#s-lucht').addEventListener('change', function () { if (lw) lw.lucht(this.checked); });
   return {
     start: function () { zetZicht(zicht); },
