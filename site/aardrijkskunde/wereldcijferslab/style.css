@@ -273,6 +273,7 @@ th { font-weight: 700; }
   #wereldcijferslab { gap: 16px; }
   .area-toolbar { padding: 12px; align-items: start; }
   .topline .ol-tab { padding-inline: 11px; }
+  .topline nav { flex-shrink: 1; min-width: 0; } /* tabbladen mogen omslaan op 320 px (#1118) */
   .area-toolbar .ol-seg button { padding-inline: 11px; }
   .area-toolbar .ol-row .ol-btn-ghost, .area-toolbar .action-link { font-size: .9rem; padding-inline: 8px; }
   .feature { grid-template-columns: minmax(0, 1fr); }
