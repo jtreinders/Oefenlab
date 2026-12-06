@@ -30,7 +30,7 @@ const legacy = (item, r) => ({ href: item.visual.views[r], size: item.visual.siz
 
 test('all twenty original products retain their price, footprint, layer and legal rotations', () => {
   for (const [style, expected] of Object.entries(catalogContract)) {
-    assert.deepEqual(catalog.filter(x => x.style === style).map(x => x.id).sort(), Object.keys(expected).sort(), style);
+    assert.deepEqual(catalog.filter(x => x.assetVersion === 2 && x.style === style).map(x => x.id).sort(), Object.keys(expected).sort(), style);
     for (const [id, [price, width, depth, layer = 'furniture']] of Object.entries(expected)) {
       const item = product(id);
       assert.deepEqual([item.price, item.width, item.depth, item.layer], [price, width, depth, layer], id);

@@ -13,7 +13,7 @@ export function thumbnail(item,rotation=0,profile='standard',visualOptions={}){
  let x=-40*d-18,y=-item.height-18,right=40*w+18,bottom=20*(w+d)+18;
  // Bijgesneden profielen kunnen een eigen schaduwmarge hebben. Oude kaarten blijven gelijk.
  if(v.anchor!==item.visual.anchor||v.size!==item.visual.size){x=Math.min(x,-v.anchor.x-4);y=Math.min(y,-v.anchor.y-4);right=Math.max(right,v.size.width-v.anchor.x+4);bottom=Math.max(bottom,v.size.height-v.anchor.y+4);}
- return `<svg viewBox="${x} ${y} ${right-x} ${bottom-y}" aria-hidden="true"><image href="${v.href}" x="${-v.anchor.x}" y="${-v.anchor.y}" width="${v.size.width}" height="${v.size.height}"/></svg>`;
+ return `<svg viewBox="${x} ${y} ${right-x} ${bottom-y}" aria-hidden="true"><image preserveAspectRatio="none" href="${v.href}" x="${-v.anchor.x}" y="${-v.anchor.y}" width="${v.size.width}" height="${v.size.height}"/></svg>`;
 }
 // Een gedeeltelijke dieptevolgorde op basis van LOGISCHE voetafdrukken, niet SVG-pixels.
 export function orderedInstances(inventory){
@@ -85,12 +85,12 @@ export function renderScene(svg,board,{style,roomId='room-1',selected=null,rotat
   make('polygon',{points:floorPolygon(p.x,p.y,w,d),class:'selection-ring'},g);
   if(item.visual.animation?.kind==='light')make('ellipse',{cx:(a.x+c.x)/2,cy:(a.y+c.y)/2,rx:42,ry:21,class:'light-glow',fill:profile==='gaming-trial'&&style==='hardcore-gaming'?'#ff3947':style==='hardcore-gaming'?'#f5fcff':'#ffe3a0'},g);
 
-  make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
+  make('image',{preserveAspectRatio:'none',href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,'pointer-events':'none',class:'object-image'},g);
   if(profile==='gaming-trial'&&item.id==='gaming-led'){const center=project(p.x+.5,p.y+.5);for(const width of [12,5,1.5])make('path',{d:`M${center.x} ${center.y-10}V${center.y-102}`,fill:'none',stroke:width===1.5?'#ffd0d5':'#ff3947','stroke-width':width,class:'light-glow'},g);}
  }
  if(instance&&preview){const item=product(instance.catalogId),v=visualResolver(item,rotation,profile,{vector}),[w,d]=footprint(item,rotation),origin=project(preview.x,preview.y),group=svg.querySelector('#placement-preview');
   make('polygon',{points:floorPolygon(preview.x,preview.y,w,d),class:'ghost-base '+(preview.valid?'is-valid':'is-invalid')},group);
-  make('image',{href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,opacity:'.52'},group);
+  make('image',{preserveAspectRatio:'none',href:v.href,x:origin.x-v.anchor.x,y:origin.y-v.anchor.y,width:v.size.width,height:v.size.height,opacity:'.52'},group);
   const center=project(preview.x+w/2,preview.y+d/2);const label=make('text',{x:center.x,y:center.y+5,'text-anchor':'middle',class:'placement-symbol'},group);label.textContent=preview.valid?'✓':'×';
  }
  if(active) [...svg.querySelectorAll('[data-instance]')].find(el=>el.dataset.instance===active)?.focus({preventScroll:true});

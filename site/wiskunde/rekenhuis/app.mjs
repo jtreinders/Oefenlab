@@ -36,11 +36,19 @@ const params=new URLSearchParams(location.search);
 const docent=params.get('docent')==='1';
 const exampleMode=['cozy-nature','hardcore-gaming'].includes(params.get('voorbeeld'))?params.get('voorbeeld'):null;
 const existingTrial=gardenTrial||cozyTrial||urbanTrial||treeTrial||treeCandidate||visualTrial;
-let editing=existingTrial||!!exampleMode;
+const editIntent=['huis','tuin'].includes(params.get('inrichten'))?params.get('inrichten'):null;
+let editing=existingTrial||!!exampleMode||!!editIntent;
 const shopActive=()=>location.hash==='#winkel';
 const home=()=>!editing&&!shopActive();
 
-if(urbanTrial){const option=document.createElement('option');option.value='urban-street';option.textContent='Urban & Street';$('filter-style').append(option);$('room-style').querySelector('option[value="cozy-nature"]').textContent='Urban & Street';}
+for(const [id,title] of Object.entries(catalogCollections)){
+ if($('filter-style').querySelector(`option[value="${id}"]`))continue;
+ const opt=document.createElement('option');opt.value=id;opt.textContent=title;$('filter-style').append(opt);
+}
+if(urbanTrial)$('room-style').querySelector('option[value="cozy-nature"]').textContent='Urban & Street';
+const collectionFromLink=params.get('collectie');
+let shopArea=collectionFromLink&&Object.hasOwn(catalogCollections,collectionFromLink)?(collectionFromLink==='garden'?'estate':'house'):null;
+if(collectionFromLink&&Object.hasOwn(catalogCollections,collectionFromLink))$('filter-style').value=collectionFromLink;
 
 let storage;try{storage=window.localStorage;}catch{}
 const loaded=urbanAtelier?loadUrbanAtelier(storage):urbanExample?loadUrbanExample(storage):gardenTrial?loadGardenTrial(storage):load(storage);
@@ -105,7 +113,8 @@ function setTransactionBusy(value){
 }
 let panel=null,previewItem='bed',preview=null,draft=null,cell=state.design.mode==='own'&&state.design.estate.view==='estate'?{x:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).x,y:state.estate.parcels.find(p=>p.id===state.design.estate.zoneId).y}:{x:0,y:0},panMode=false,camera={...savedCamera(state)},shopLimit=24,inventoryLimit=24,scheduled=false;
 function savedCamera(s){return s.design.mode==='own'&&s.design.estate.view==='estate'?s.design.estate.camera:s.design.cameras[s.design.mode];}
-const outside=()=>state.design.mode==='own'&&state.design.estate.view==='estate';
+const savedOutside=()=>state.design.mode==='own'&&state.design.estate.view==='estate';
+const outside=()=>shopActive()&&shopArea?shopArea==='estate':savedOutside();
 const zone=()=>state.estate.parcels.find(p=>p.id===state.design.estate.zoneId);
 const board=()=>workspace(state),activeItems=()=>outside()?outdoorItems(state):board().inventory,chosen=()=>activeItems().find(i=>i.id===selected)??(draft?.id===selected?draft:null);
 const roomId=()=>state.design.mode==='own'?state.design.house.roomId:'room-1';
@@ -160,7 +169,7 @@ function openPanel(kind){
  if(location.hash==='#winkel')location.hash='';
  panel=panel===kind?null:kind;render();if(panel&&innerWidth<760)$('collection-panel').scrollIntoView({block:'nearest'});
 }
-function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (urbanTrial||p.style!=='urban-street'||!!i.catalogId)&&(!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
+function filtered(items){return items.filter(i=>{const p=i.catalogId?product(i.catalogId):i;return (!p.finish||!i.catalogId)&&(!gardenTrial||!outside()||gardenIds.includes(p.id))&&p.locations.includes(outside()?'outdoor':'indoor')&&($('filter-style').value==='all'||p.style===$('filter-style').value)&&($('filter-category').value==='all'||p.category===$('filter-category').value);});}
 function renderLists(){
  $('collection-panel').hidden=!panel;$('builder-layout').classList.toggle('has-panel',!!panel);$('shop-panel').hidden=panel!=='shop';$('inventory-panel').hidden=panel!=='inventory';$('panel-title').textContent=panel==='inventory'?'Jouw inventaris':'Winkel';
  for(const [id,kind]of [['open-inventory','inventory']])$(id).setAttribute('aria-expanded',String(panel===kind));
@@ -171,7 +180,7 @@ function renderLists(){
  $('shop-panel').prepend($('shop-count'));
  $('shop-count').textContent=filtered(catalog).length+' voorwerpen · '+(outside()?'Tuin & buiten':'Binnen');
  $('shop-categories').replaceChildren();
- for(const [id,label]of [['all','Alle voorwerpen'],...Object.entries(categories).filter(([id])=>catalog.some(p=>p.category===id&&p.locations.includes(outside()?'outdoor':'indoor')&&(urbanTrial||p.style!=='urban-street'))) ]){
+ for(const [id,label]of [['all','Alle voorwerpen'],...Object.entries(categories).filter(([id])=>catalog.some(p=>p.category===id&&p.locations.includes(outside()?'outdoor':'indoor'))) ]){
   const category=button(label,()=>{$('filter-category').value=id;shopLimit=24;detailOpen=false;render();},'category:'+id);
   category.setAttribute('aria-pressed',String($('filter-category').value===id));$('shop-categories').append(category);
  }
@@ -189,9 +198,9 @@ function renderLists(){
   const card=document.createElement('div');card.className='product'+(detailOpen&&item.id===previewItem?' selected':'');card.dataset.product=item.id;
   const image=button('',()=>{previewItem=item.id;detailOpen=true;render();},'preview:'+item.id);image.className='product-visual';image.setAttribute('aria-label',item.name+' bekijken');image.setAttribute('aria-expanded',String(detailOpen&&previewItem===item.id));image.setAttribute('aria-controls','item-preview');image.innerHTML=thumbnail(item,0,profile);
   const name=document.createElement('strong');name.textContent=item.name;const owned=document.createElement('span');owned.className='owned';const count=state.inventory.filter(i=>i.catalogId===item.id).length;owned.textContent=(count?'✓ ':'')+'In bezit: '+count;owned.classList.toggle('has-owned',count>0);
-  const purchase=button('Koop '+item.name,async()=>{const tx=await transact(s=>buy(s,item.id));if(tx.ok)tell(item.name+' gekocht voor '+item.price+' munten. Open je eigen inventaris om het te plaatsen.');},'buy:'+item.id);purchase.disabled=state.coins<item.price;
+  const purchase=button('Koop '+item.name,async()=>{const tx=await transact(s=>buy(s,item.id),{requiresVerifiedStorage:!!item.finish});if(tx.ok)tell(item.name+' gekocht voor '+item.price+' munten. '+(item.finish?'Kies deze afwerking bij Kamer inrichten.':'Open je eigen inventaris om het te plaatsen.'));},'buy:'+item.id);purchase.disabled=state.coins<item.price||!!item.finish&&count>0;
   const price=document.createElement('span');price.className='shop-price';price.id='price-'+item.id;price.textContent=item.price+' munten';
-  const availability=document.createElement('span');availability.className='shop-availability';availability.id='availability-'+item.id;availability.textContent=state.coins<item.price?'! Je mist nog '+(item.price-state.coins)+' munten.':'Beschikbaar';
+  const availability=document.createElement('span');availability.className='shop-availability';availability.id='availability-'+item.id;availability.textContent=item.finish&&count?'In bezit · kies bij Kamer inrichten':state.coins<item.price?'! Je mist nog '+(item.price-state.coins)+' munten.':'Beschikbaar';
   const buyPrice=document.createElement('span');buyPrice.setAttribute('aria-hidden','true');buyPrice.className='buy-price';buyPrice.textContent=' · '+item.price+' munten';purchase.append(buyPrice);purchase.setAttribute('aria-describedby',price.id+' '+availability.id);purchase.classList.add('shop-buy');
   card.append(image,name,price,owned,availability,purchase);$('shop').append(card);
   if(detailOpen&&item.id===previewItem){
@@ -359,6 +368,9 @@ if(writable){
  try{const tx=await updateGame(storage,()=>({}),{expected:expectedRaw,initial:state,key:gameKey});state=tx.state;expectedRaw=tx.raw;}
  catch(e){writable=false;loaded.message='! '+e.message;}
 }
+if(editIntent&&!exampleMode){
+ changeLocation(editIntent==='tuin'?'estate':'house');while(transactionBusy)await new Promise(resolve=>setTimeout(resolve,30));
+}
 if(exampleMode&&state.design.mode!==exampleMode){
  setMode(exampleMode);while(transactionBusy)await new Promise(resolve=>setTimeout(resolve,30));
 }
@@ -379,12 +391,13 @@ window.addEventListener('hashchange',async()=>{
  if(changed&&!next&&!editing)$('open-shop').focus({preventScroll:true});
 });
 $('shop-place').onclick=async()=>{
+ const target=outside()?'estate':'house';
  editing=true;location.hash='';
- if(state.design.mode!=='own')changeLocation('house');
+ if(state.design.mode!=='own'||state.design.estate.view!==target)changeLocation(target);
  while(transactionBusy)await new Promise(resolve=>setTimeout(resolve,30));
  panel='inventory';render();$('panel-title').focus();$('collection-panel').scrollIntoView({block:'start'});
 };
-$('shop-context-toggle').onclick=()=>{detailOpen=false;changeLocation(outside()?'house':'estate');render();};
+$('shop-context-toggle').onclick=()=>{detailOpen=false;shopArea=outside()?'house':'estate';$('filter-style').value='all';$('filter-category').value='all';render();};
 
 window.addEventListener('pageshow',e=>{
  if(e.persisted&&!unsavedChanges&&!draft&&!transactionBusy){

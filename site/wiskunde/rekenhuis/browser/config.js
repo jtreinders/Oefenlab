@@ -1,4 +1,5 @@
 // Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+import {data as nieuweInrichting} from './inrichting-data.js';
 import {outdoorCatalog,outdoorProjects} from './estate-config.js';
 // Voorlopige spelbalans; evalueren tijdens de klassentest.
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
@@ -6,8 +7,8 @@ export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:
   boosters:{double:{name:'×2-booster',multiplier:2,series:1,price:12},triple:{name:'×3-booster',multiplier:3,series:1,price:24}}});
 export const styles = ['cozy-nature','scandinavisch','industrieel','modern','klassiek','bohemian','landelijk','retro','japandi','hardcore-gaming','neon-cyber','urban-street'];
 export const collections = {'cozy-nature':'Cozy & Nature','hardcore-gaming':'Hardcore Gaming'};
-export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin'};
-export const catalogCollections={...collections,'urban-street':'Urban & Street',garden:'Tuin & buiten'};
+export const categories = {seating:'Zitten',tables:'Bureaus & tafels',storage:'Opbergen',sleep:'Slapen',plants:'Planten',lighting:'Verlichting',decor:'Aankleding',equipment:'Gamingapparatuur',garden:'Tuin & buiten',play:'Buitenspelen','outdoor-water':'Water in de tuin',afwerking:'Vloeren, wanden & ramen'};
+export const catalogCollections={...collections,'urban-street':'Urban & Street',garden:'Tuin & buiten',...Object.fromEntries(Object.values(nieuweInrichting.collecties).map(g=>[g.id,g.title]))};
 const item=(id,name,price,width,depth,category,asset,height,layer='furniture')=>({id,name,price,width,depth,category,asset,height,layer});
 // De zes fase-1-ID's, prijzen en voetafdrukken blijven identiek.
 const cozy=[
@@ -51,9 +52,27 @@ export const catalog = [...cozy.map(i=>({...i,style:'cozy-nature'})),...gaming.m
  animation:i.category==='lighting'?{kind:'light',duration:1200}:null}
 }));
 catalog.push(...outdoorCatalog);
+
+export const collectieAfwerking=Object.fromEntries(Object.values(nieuweInrichting.collecties).filter(g=>g.material).flatMap(g=>[
+ ['vloer--'+g.id,{slot:'floor',name:g.vloer||'Vloer · '+g.title,color:g.material[0],accent:g.material[2],price:22,group:g}],
+ ['wand--'+g.id,{slot:'wall',name:g.wand||'Wand · '+g.title,color:g.material[1],accent:g.material[2],price:26,group:g}],
+ ...(g.view?[['raam--'+g.id,{slot:'window',name:g.window,color:g.material[1],accent:g.material[2],price:32,group:g}]]:[])
+]));
+export const hasAfwerking=(s,id)=>s.inventory.some(i=>i.catalogId===id);
+export const voorbeeldCollecties=nieuweInrichting.collecties;
+catalog.push(...nieuweInrichting.catalog.map(i=>Object.freeze({
+ ...i,style:i.group,kind:'furniture',locations:['indoor'],variants:['standaard'],assetVersion:7,
+ visual:{views:[0,1,2,3].map(r=>(i.views[r]??i.views[0]).href),size:i.views[0].size,anchor:i.views[0].anchor,exact:i.views},avoidWindows:i.layer==='wall'
+})));
+catalog.push(...Object.entries(collectieAfwerking).map(([id,f])=>Object.freeze({
+ id,name:f.name,price:f.price,finish:f.slot,style:f.group.id,category:'afwerking',layer:'finish',height:80,width:1,depth:1,
+ kind:'furniture',locations:['indoor'],rotations:[0],variants:['standaard'],assetVersion:7,
+ visual:{views:Array(4).fill(f.slot==='window'?f.group.view:f.group.preview),size:{width:160,height:90},anchor:{x:80,y:45}}
+})));
+
 export const product = id => catalog.find(item=>item.id===id)??outdoorProjects.find(item=>item.id===id);
 // Bouwprijzen en technische grenzen staan los van de beloningsberekening.
 export const building = Object.freeze({small:{name:'Kleine kamer',price:800,width:4,depth:4},large:{name:'Grote kamer',price:1500,width:6,depth:8},floor:{name:'Extra verdieping',price:2000,width:6,depth:6}});
 export const houseRules = Object.freeze({maxFloors:8,maxRoomsPerFloor:12,maxCoordinate:64,levelEvery:800});
-export const floorFinishes={oak:'Warm eiken',ash:'Licht hout',dark:'Donker hout'};
-export const wallFinishes={cream:'Warm wit',sage:'Saliegroen',charcoal:'Antraciet'};
+export const floorFinishes={oak:'Warm eiken',ash:'Licht hout',dark:'Donker hout',...Object.fromEntries(Object.entries(collectieAfwerking).filter(([,f])=>f.slot==='floor').map(([id,f])=>[id,f.name]))};
+export const wallFinishes={cream:'Warm wit',sage:'Saliegroen',charcoal:'Antraciet',...Object.fromEntries(Object.entries(collectieAfwerking).filter(([,f])=>f.slot==='wall').map(([id,f])=>[id,f.name]))};

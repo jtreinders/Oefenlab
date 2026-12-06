@@ -1,3 +1,4 @@
+import './collecties.test.mjs';
 import './urban-assets.test.mjs';
 import './urban-integration.test.mjs';
 import './cozy.test.mjs';
@@ -32,7 +33,7 @@ test('99 combinaties: 0–10 goed × 3 niveaus × zonder/×2/×3',()=>{
  }
 });
 test('alle catalogusobjecten passen in beschikbare draaiingen en respecteren de kamerrand',()=>{
- for(const item of catalog.filter(i=>i.locations.includes('indoor')))for(const rotation of item.rotations){
+ for(const item of catalog.filter(i=>i.assetVersion===2&&i.locations.includes('indoor')))for(const rotation of item.rotations){
   const s=newGame(),id=buy(s,item.id),instance=s.inventory.find(i=>i.id===id);
   const start=Array.from({length:36},(_,n)=>({x:n%6,y:Math.floor(n/6)})).find(p=>fits(s,instance,'room-1',p.x,p.y,rotation));
   assert.ok(start,item.id+' heeft een geldige wand-/vloerplaats');place(s,id,'room-1',start.x,start.y,rotation);validateGame(s);

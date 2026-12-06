@@ -4,7 +4,7 @@ import {catalog,product} from '../../../site/wiskunde/rekenhuis/config.mjs';
 import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 
 test('Urban heeft negen afzonderlijke artikelen met vier aanzichten',()=>{
- const items=catalog.filter(item=>item.style==='urban-street');
+ const items=catalog.filter(item=>item.style==='urban-street'&&!item.finish);
  assert.equal(items.length,9);
  for(const item of items){assert.equal(item.visual.views.length,4);assert.deepEqual(item.rotations,item.layer==='wall'?[0,3]:[0,1,2,3]);}
  assert.equal(product('desk').style,'cozy-nature');
@@ -28,7 +28,7 @@ import {buy} from '../../../site/wiskunde/rekenhuis/shop.mjs';
 import {place,store} from '../../../site/wiskunde/rekenhuis/world.mjs';
 import {readFileSync} from 'node:fs';
 
-test('Urban blijft buiten actieve collecties en verandert bestaande saves of voorbeelden niet',()=>{
+test('Urban krijgt een winkelcollectie zonder opgeslagen voorbeelden te veranderen',()=>{
  assert.deepEqual(Object.keys(collections),['cozy-nature','hardcore-gaming']);
  const old=JSON.parse(readFileSync(new URL('./fixtures/phase5.json',import.meta.url)));
  const restored=importGame(JSON.stringify(old));

@@ -11,19 +11,27 @@ export function hasWestWindow(room,world){
  return !doorway&&!neighbour;
 }
 export function footprint(item,rotation) {return rotation%2?[item.depth,item.width]:[item.width,item.depth];}
+export function occupied(item,rotation,x=0,y=0){
+ const [w,d]=footprint(item,rotation);
+ const offsets=item.occupied?.[rotation]??Array.from({length:w*d},(_,i)=>[i%w,Math.floor(i/w)]);
+ return offsets.map(([dx,dy])=>({x:x+dx,y:y+dy}));
+}
 export function fits(state,instance,roomId,x,y,rotation) {
  const room=state.world.rooms.find(r=>r.id===roomId),item=product(instance.catalogId);
- if(!room||!item||!item.locations.includes('indoor')||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
+ if(!room||!item||item.finish||!item.locations.includes('indoor')||![x,y,rotation].every(Number.isInteger)||!(item.rotations??[0,1,2,3]).includes(rotation))return false;
  const [w,d]=footprint(item,rotation);
  if(x<0||y<0||x+w>room.width||y+d>room.depth)return false;
  if(item.layer==='wall' && ((rotation%2===0?y!==0:x!==0)||groningenConflicts(room,x,y,w,d,rotation)))return false;
  // Alleen nieuwe opt-in wandartikelen: bestaande wanddecoratie/saves blijven geldig.
  if(item.avoidWindows&&rotation===3&&hasWestWindow(room,state.world)&&y+.18<3.3&&y+d-.18>.75)return false;
- if(item.layer!=='floor'&&doorCells(state.world,roomId).some(p=>p.x>=x&&p.x<x+w&&p.y>=y&&p.y<y+d))return false;
+ const offsets=item.occupied?.[rotation], intersects=(target,dx,dy)=>offsets?offsets.some(([a,b])=>target.x===dx+a&&target.y===dy+b):target.x>=dx&&target.x<dx+w&&target.y>=dy&&target.y<dy+d;
+ if(item.layer!=='floor'&&doorCells(state.world,roomId).some(p=>intersects(p,x,y)))return false;
  return !state.inventory.some(other=>{if(other.id===instance.id||other.placement?.roomId!==roomId)return false;
  if((product(other.catalogId).layer??'furniture')!==(item.layer??'furniture'))return false;
- const p=other.placement,[ow,od]=footprint(product(other.catalogId),p.rotation);
- return x<p.x+ow && x+w>p.x && y<p.y+od && y+d>p.y;});
+ const p=other.placement,o=product(other.catalogId),[ow,od]=footprint(o,p.rotation);
+ if(!(x<p.x+ow&&x+w>p.x&&y<p.y+od&&y+d>p.y))return false;
+ if(!offsets&&!o.occupied)return true;
+ return occupied(o,p.rotation,p.x,p.y).some(q=>intersects(q,x,y));});
 }
 export function place(state,id,roomId,x,y,rotation=0) {
  const instance=state.inventory.find(i=>i.id===id);

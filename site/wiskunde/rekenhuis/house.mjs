@@ -1,5 +1,5 @@
 import {validateGroningen} from './groningen-finishes.mjs';
-import {building,houseRules,collections,floorFinishes,wallFinishes} from './config.mjs';
+import {building,houseRules,collections,floorFinishes,wallFinishes,collectieAfwerking,hasAfwerking} from './config.mjs';
 import {fits,doorCells} from './world.mjs';
 import {houseBlocked,OUTSIDE} from './estate.mjs';
 export {doorCells} from './world.mjs';
@@ -64,7 +64,12 @@ export function validateHouse(s){
  for(const list of [w.rooms,w.floors,w.doors,w.stairs])if(new Set(list.map(r=>r.id)).size!==list.length||list.some(r=>!validId(r.id)))throw Error('Dubbele of ongeldige bouw-ID.');
  for(const [index,f]of [...w.floors].sort((a,b)=>a.level-b.level).entries())if(f.level!==index||f.plotId!=='plot-1'||!validId(f.name)||!w.rooms.some(r=>r.floorId===f.id)||w.rooms.filter(r=>r.floorId===f.id).length>houseRules.maxRoomsPerFloor)throw Error('Ongeldige verdieping.');
  const first=w.rooms.find(r=>r.id==='room-1');if(!first||first.floorId!=='floor-1'||first.x!==0||first.y!==0||first.width!==6||first.depth!==6||w.floors.find(f=>f.id==='floor-1')?.level!==0)throw Error('De startkamer ontbreekt.');
- for(const r of w.rooms){if(!validId(r.name)||!w.floors.some(f=>f.id===r.floorId)||![r.x,r.y,r.width,r.depth].every(integer)||Math.abs(r.x)>houseRules.maxCoordinate||Math.abs(r.y)>houseRules.maxCoordinate||r.width<4||r.width>8||r.depth<4||r.depth>8||!Object.hasOwn(collections,r.style)||!Object.hasOwn(floorFinishes,r.floorFinish)||!Object.hasOwn(wallFinishes,r.wallFinish)||w.rooms.some(b=>r!==b&&r.floorId===b.floorId&&overlaps(r,b)))throw Error('Ongeldige kamer of overlappende kamers.');}
+ for(const r of w.rooms){
+ for(const [field,slot]of [['floorFinish','floor'],['wallFinish','wall'],['windowFinish','window']]){
+  const id=r[field],f=collectieAfwerking[id];
+  if((field==='windowFinish'&&id!==undefined&&(!f||f.slot!==slot))||(f&&(f.slot!==slot||!hasAfwerking(s,id))))throw Error('Afwerking is hier niet geldig of niet in bezit.');
+ }
+ if(!validId(r.name)||!w.floors.some(f=>f.id===r.floorId)||![r.x,r.y,r.width,r.depth].every(integer)||Math.abs(r.x)>houseRules.maxCoordinate||Math.abs(r.y)>houseRules.maxCoordinate||r.width<4||r.width>8||r.depth<4||r.depth>8||!Object.hasOwn(collections,r.style)||!Object.hasOwn(floorFinishes,r.floorFinish)||!Object.hasOwn(wallFinishes,r.wallFinish)||w.rooms.some(b=>r!==b&&r.floorId===b.floorId&&overlaps(r,b)))throw Error('Ongeldige kamer of overlappende kamers.');}
  for(const d of w.doors){const a=w.rooms.find(r=>r.id===d.from),b=w.rooms.find(r=>r.id===d.to),e=a&&b&&sharedEdge(a,b);if(!e||d.axis!==e.axis||d.line!==e.line||!integer(d.at)||!['door','passage'].includes(d.kind)||d.width!==(d.kind==='door'?1:2)||d.at<e.start||d.at+d.width>e.end)throw Error('Ongeldige deur of doorgang.');}
  for(const r of w.rooms){const cells=doorCells(w,r.id);if(new Set(cells.map(p=>p.x+','+p.y)).size!==cells.length)throw Error('Deuren overlappen.');}
  for(const f of w.floors){const rooms=w.rooms.filter(r=>r.floorId===f.id),seen=new Set([rooms[0].id]);for(let n=0;n<rooms.length;n++)for(const d of w.doors){if(seen.has(d.from))seen.add(d.to);if(seen.has(d.to))seen.add(d.from);}if(rooms.some(r=>!seen.has(r.id)))throw Error('Een kamer heeft geen doorgang naar de rest.');}
