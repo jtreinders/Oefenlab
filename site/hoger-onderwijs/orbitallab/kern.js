@@ -180,8 +180,10 @@ export function magSet(n,l,ml,ms){
   return null;
 }
 
-/** Blok (s, p, d, f) volgens het laatst gevulde subniveau in de vulvolgorde. */
-export function blok(Z){return [...opbouw(Z).keys()].at(-1)[1];}
+/** Blok (s, p, d, f) volgens de plaats in het periodiek systeem. He hoort bij het s-blok.
+    Met La in groep 3 en Ce–Lu in de f-rij (indeling van het boek, OpenStax figuur 3.29; besluit JT 29-11-2026, #603)
+    valt dit samen met het laatst gevulde subniveau in de vulvolgorde, behalve bij La (d-blok) en Lu (f-blok). */
+export function blok(Z){if(Z===2)return 's';const p=plaats(Z);return p.rij===8?'f':p.kol<=2?'s':p.kol<=12?'d':'p';}
 /** Plaats in het periodiek systeem: rij 1–7 (rij 8 = f-rij van periode 6), kolom 1–18. */
 export function plaats(Z){
   if(Z===1)return {rij:1,kol:1};
@@ -191,8 +193,9 @@ export function plaats(Z){
   if(Z<=36)return {rij:4,kol:Z-18};
   if(Z<=54)return {rij:5,kol:Z-36};
   if(Z<=56)return {rij:6,kol:Z-54};
-  if(Z<=70)return {rij:8,kol:Z-57+3};      // La–Yb in de f-rij
-  return {rij:6,kol:Z-71+3};                // Lu–Rn
+  if(Z===57)return {rij:6,kol:3};           // La in groep 3
+  if(Z<=71)return {rij:8,kol:Z-58+3};      // Ce–Lu in de f-rij
+  return {rij:6,kol:Z-72+4};                // Hf–Rn
 }
 export const periode=Z=>{const r=plaats(Z).rij;return r===8?6:r;};
 export const groep=Z=>plaats(Z).rij===8?null:plaats(Z).kol;
