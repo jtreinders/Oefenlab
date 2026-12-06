@@ -43,7 +43,9 @@ module.exports=async function(){
    await p.getByText('Boosters',{exact:true}).click();
    await bonus.filter({hasText:/Permanente bonus ×1,15/}).waitFor({state:'visible'});
    assert.match(await p.locator('#pupil-reward').innerText(),/Permanente bonus ×1,15/);assert.match(await p.locator('#pupil-reward').innerText(),/Delen van een bonusmunt blijven bewaard/);
-   await p.locator('.album-overview>summary').focus();await p.keyboard.press('Enter');assert.match(await p.locator('#album-overview').innerText(),/Permanente muntbonus · ×1,15/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await p.locator('.album-overview>summary').press('Enter');
+   await p.locator('#album-overview').filter({hasText:/Permanente muntbonus · ×1,15/}).waitFor({state:'visible'});
+   assert.match(await p.locator('#album-overview').innerText(),/Permanente muntbonus · ×1,15/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(process.env.REKENHUIS_SCREENSHOT_DIR){fs.mkdirSync(process.env.REKENHUIS_SCREENSHOT_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.REKENHUIS_SCREENSHOT_DIR,'bonus-'+width+'.png'),fullPage:true});}
    const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('rekenhuis_v1')));
    await p.getByText('Opslaan',{exact:true}).click();
