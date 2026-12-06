@@ -78,7 +78,7 @@
     <p>Dit lab hoort bij het onderwerp oppervlakte in leerjaar 2 (vmbo-kgt en vmbo-t/havo). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Op het rooster is één hokje 1 cm. Schuine zijden staan er afgerond bij (≈) en dienen als afleider: voor de oppervlakte heb je ze niet nodig. Ruimtefiguren zijn scheef getekend en niet op schaal; reken met de maten die erbij staan.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Een vraag telt als fout na een fout antwoord of na <i>Doe voor</i>. Bij <i>Zelfstandig</i> vervallen de tussenstappen en de hulplijnen in het beeld.</p>
-    <p>Het beeld laat de hulpfiguur (rechthoek eromheen, verschoven driehoek) pas zien nadat de leerling de eerste stap goed heeft. Bij de cirkel telt een antwoord goed met de π-knop én met π ≈ 3,14, afgerond op één decimaal. Grote getallen mogen met een punt (12.000). Afstanden (middelloodlijn, bissectrice) zitten niet in dit lab. Trapezium, ruit en vlieger hebben een formule; verdelen geeft hetzelfde antwoord. Bij de kegel is de formule voor de mantel gegeven.</p>
+    <p>Het beeld laat de hulpfiguur (rechthoek eromheen, verschoven driehoek) pas zien nadat de leerling de eerste stap goed heeft. Bij de cirkel telt een antwoord goed met de π-knop én met π ≈ 3,14, afgerond op één decimaal. Grote getallen mogen met een punt (12.000). Afstanden (middelloodlijn, bissectrice) zitten niet in dit lab. Trapezium, ruit en vlieger hebben een formule; verdelen geeft hetzelfde antwoord. Bij de kegel is de formule voor de mantel gegeven. De kegel is gemarkeerd als <b>havo/vwo</b> (besluit JT 29-11-2026, #561); hij hoort niet bij de methode voor leerjaar 2.</p>
   </details>
 </div>
 
@@ -661,7 +661,7 @@ function vRond(lijst){
       res:`Cilinder: 2 × π × ${r} × ${r} + π × ${d} × ${h} ≈ ${pi1(T)} ${E}`};}
   if(soort==='kegel'){const r=rnd(2,7),z=r+rnd(2,8),g=PI*r*r,m=PI*r*z,g3=3.14*r*r,m3=3.14*r*z,T=g+m,sd=Math.max(4,Math.min(8,3*z/r));
     return {tag:'kegel',ask:`Een kegel met een straal van ${r} ${eh} en een schuine zijde van ${z} ${eh}.`,big:'Bereken de oppervlakte. Rond af op één decimaal.',
-      cap:['Kegel','Een cirkel en een mantel. Mantel = π × straal × schuine zijde. De tekening is niet op schaal.'],
+      cap:['Kegel (havo/vwo)','Een cirkel en een mantel. Mantel = π × straal × schuine zijde. De tekening is niet op schaal.'],
       scene:()=>scKegel({r:3,H:Math.sqrt(sd*sd-9),lr:r+' '+eh,ls:z+' '+eh}),
       steps:[{t:'Bereken het grondvlak en de mantel',tussen:true,type:'getal',hint:'Grondvlak: π × straal × straal. Mantel van een kegel: π × straal × schuine zijde.',
           velden:[{l:'grondvlak',a:g,alt:[g3],tol:.051,e:E,toon:pi1(g)},{l:'mantel',a:m,alt:[m3],tol:.051,e:E,toon:pi1(m)}],
@@ -694,7 +694,7 @@ const LEVELS=[
   {id:9,title:'Cirkel',ex:'π × diameter · π × straal × straal',desc:'Bereken de omtrek en de oppervlakte van een cirkel.',maak:vCirkel},
   {id:6,title:'Balk en kubus',ex:'alle zijvlakken optellen',desc:'Bereken de oppervlakte van een balk of een kubus.',maak:()=>vRuimte(['balk','kubus'])},
   {id:12,title:'Prisma en piramide',ex:'grondvlakken + zijvlakken',desc:'Bereken alle zijvlakken van een prisma of een piramide en tel ze op.',maak:()=>vRuimte(['prisma','prisma2','piramide'])},
-  {id:13,title:'Cilinder, kegel en bol',ex:'grondvlak + mantel · 4 × π × r × r',desc:'Bereken de oppervlakte van ronde ruimtefiguren.',maak:()=>vRond()},
+  {id:13,title:'Cilinder, kegel (havo/vwo) en bol',ex:'grondvlak + mantel · 4 × π × r × r',desc:'Bereken de oppervlakte van ronde ruimtefiguren.',maak:()=>vRond()},
   {id:7,title:'Gemengde opgaven',ex:'welke aanpak past?',desc:'Vijfhoeken, halve cirkels, hectares en prijzen. Kies zelf de goede formule of methode.',
     maak:()=>kies([vRechthoek,vDriehoek,vStomp,vPar,vTrapezium,vRuitVlieger,vVerdeel,vLijst,vCirkel,()=>vRuimte(),()=>vRuimte(),()=>vRond(),vVijf,vVijf,vSamen,vSamen,vContext,vContext,vContext])()},
 ];
@@ -898,7 +898,7 @@ function renderVrij(){
     <select id="vpred"><option value="">Je schuift ${p} opzij, op dezelfde hoogte. Wat doet de oppervlakte?</option><option value="groter">De oppervlakte wordt groter</option><option value="kleiner">De oppervlakte wordt kleiner</option><option value="gelijk">De oppervlakte blijft gelijk</option></select>
     <div class="actions"><button type="button" class="btn sec" id="vschuif">Schuif ${p} 2 hokjes opzij</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;}
   else if(f==='balk'){const so=V.rf.soort,m=V.rf.m[so],s=([k,n])=>`<div><span>${n}</span><span class="stepper"><button type="button" class="btn sec" data-min="${k}" aria-label="${n} kleiner">−</button><b>${m[k]}</b><span>cm</span><button type="button" class="btn sec" data-plus="${k}" aria-label="${n} groter">+</button></span></div>`;
-    extra=`<label class="small" for="vsoort">Ruimtefiguur</label><select id="vsoort">${Object.entries(RF).map(([k,n])=>`<option value="${k}" ${k===so?'selected':''}>${n}</option>`).join('')}</select>
+    extra=`<label class="small" for="vsoort">Ruimtefiguur</label><select id="vsoort">${Object.entries(RF).map(([k,n])=>`<option value="${k}" ${k===so?'selected':''}>${n}${k==='kegel'?' (havo/vwo)':''}</option>`).join('')}</select>
     <div class="maten">${MATEN[so].map(s).join('')}</div>${so==='bol'?'':`<div class="actions"><span class="seg" role="group" aria-label="Weergave"><button type="button" data-uit="0" aria-pressed="${!V.rf.uit}">${RF[so]}</button><button type="button" data-uit="1" aria-pressed="${V.rf.uit}">Uitslag</button></span></div>`}`;}
   else if(f==='trapezium')extra=`<div class="actions"><button type="button" class="chipbtn" id="vdub" aria-pressed="${V.tr.dub}">Leg er een tweede trapezium tegen</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
   else if(f==='vlieger')extra=`<div class="actions"><button type="button" class="chipbtn" id="vrh2" aria-pressed="${V.vl.rh}">Rechthoek eromheen</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`;
@@ -1013,8 +1013,8 @@ const WALKS=[
     {t:'Grondvlakken en mantel',p:'Een <b>cilinder</b> heeft twee cirkels als grondvlak, boven en onder. De buitenkant ertussen heet de <b>mantel</b>.',sc:()=>scCilinder({r:2,h:5,lr:'2 cm',lh:'5 cm'})},
     {t:'De mantel is een rechthoek',p:'Rol de mantel uit. Je krijgt een rechthoek. De lengte is de omtrek van de cirkel: π × 4 ≈ 12,6 cm. De breedte is de hoogte: 5 cm.<br><b>mantel cilinder = π × diameter × hoogte</b>',sc:()=>scUitslagCil({r:2,h:5})},
     {t:'Reken het uit',p:'grondvlakken: 2 × π × 2 × 2 = 25,132...<br>mantel: π × 4 × 5 = 62,831...<br>samen: 25,132... + 62,831... = 87,964... ≈ <b>88,0 cm²</b><br>Rond pas aan het eind af.',sc:()=>scUitslagCil({r:2,h:5})}]},
-  {n:'Kegel en bol',s:[
-    {t:'Kegel',p:'Een <b>kegel</b> heeft één cirkel als grondvlak en een punt bovenaan. De lijn van de rand naar de top heet de <b>schuine zijde</b>.<br><b>mantel kegel = π × straal × schuine zijde</b>',sc:()=>scKegel({r:2,H:Math.sqrt(21),lr:'2 cm',ls:'5 cm'})},
+  {n:'Kegel (havo/vwo) en bol',s:[
+    {t:'Kegel (havo/vwo)',p:'Een <b>kegel</b> heeft één cirkel als grondvlak en een punt bovenaan. De lijn van de rand naar de top heet de <b>schuine zijde</b>.<br><b>mantel kegel = π × straal × schuine zijde</b>',sc:()=>scKegel({r:2,H:Math.sqrt(21),lr:'2 cm',ls:'5 cm'})},
     {t:'Reken het uit',p:'grondvlak: π × 2 × 2 = 12,566...<br>mantel: π × 2 × 5 = 31,415...<br>samen: 12,566... + 31,415... = 43,982... ≈ <b>44,0 cm²</b>',sc:()=>scUitslagKegel({r:2,s:5})},
     {t:'Bol',p:'Een <b>bol</b> heeft geen grondvlak en geen randen. De oppervlakte is precies vier cirkels met dezelfde straal.<br><b>oppervlakte bol = 4 × π × straal × straal</b><br>4 × π × 3 × 3 = 113,097... ≈ 113,1 cm²',sc:()=>scBol({r:3,lr:'3 cm'})}]},
   {n:'Samengestelde figuur',s:[
@@ -1048,7 +1048,8 @@ function renderUitleg(){
         <li>Je kunt de oppervlakte van een cirkel berekenen.</li>
         <li>Je kunt de oppervlakte van een balk en een kubus berekenen.</li>
         <li>Je kunt de oppervlakte van een prisma en een piramide berekenen.</li>
-        <li>Je kunt de oppervlakte van een cilinder, een kegel en een bol berekenen.</li>
+        <li>Je kunt de oppervlakte van een cilinder en een bol berekenen.</li>
+        <li>Havo/vwo: je kunt de oppervlakte van een kegel berekenen.</li>
       </ul></section>
     <section class="card uitleg"><h2>Op een rij</h2>
       <table><thead><tr><th>Figuur</th><th>Oppervlakte</th></tr></thead><tbody>
@@ -1062,7 +1063,7 @@ function renderUitleg(){
         <tr><td>cirkel</td><td>π × straal × straal</td></tr>
         <tr><td>balk, kubus, prisma, piramide</td><td>alle zijvlakken optellen</td></tr>
         <tr><td>cilinder</td><td>2 × π × r × r + π × d × h</td></tr>
-        <tr><td>kegel</td><td>π × r × r + π × r × schuine zijde</td></tr>
+        <tr><td>kegel (havo/vwo)</td><td>π × r × r + π × r × schuine zijde</td></tr>
         <tr><td>bol</td><td>4 × π × r × r</td></tr></tbody></table>
       <p class="hand">De zijde en de hoogte staan altijd loodrecht op elkaar.</p>
       <p class="hand">1 ha = 100 m × 100 m = 10.000 m². Gebruik bij een cirkel de π-knop, of π ≈ 3,14.</p></section>`;
