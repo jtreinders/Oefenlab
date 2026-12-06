@@ -6,6 +6,7 @@
    2. Een groot canvas of grote svg zonder naam krijgt een naam ("Beeld bij <titel>").
       Staat er een onderschrift bij (.caption, figcaption), dan wordt dat de beschrijving van het beeld.
    3. Een scrollvak rond een tabel zonder iets om op te focussen, kan met het toetsenbord gescrold worden.
+   4. Een knop met aria-selected maar zonder rol wordt een tabblad (aria-selected werkt alleen bij een tab).
 
    Beter is het om het in het onderdeel zelf goed te doen: zie LABSTIJL.md, "Voorlezen". */
 (function () {
@@ -76,8 +77,17 @@
     }
   }
 
+  function tabbladen() {
+    var lijst = document.querySelectorAll('button[aria-selected]:not([role])');
+    for (var i = 0; i < lijst.length; i++) {
+      lijst[i].setAttribute('role', 'tab');
+      var ouder = lijst[i].parentElement;
+      if (ouder && !ouder.getAttribute('role')) ouder.setAttribute('role', 'tablist');
+    }
+  }
+
   function herstel() {
-    try { afbeeldingMetKnoppen(); beeldenZonderNaam(); scrollvakken(); } catch (e) { /* nooit het onderdeel breken */ }
+    try { afbeeldingMetKnoppen(); beeldenZonderNaam(); scrollvakken(); tabbladen(); } catch (e) { /* nooit het onderdeel breken */ }
   }
 
   var gepland = false;
