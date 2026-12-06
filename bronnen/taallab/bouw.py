@@ -105,6 +105,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{kop} – {t['naam']}</title>
+<link rel="canonical" href="https://jtreinders.nl/{vak}/grammatica/{lab}.html">
 <meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -178,6 +179,7 @@ def pagina_alles(vak):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grammatica: alles – {t['naam']}</title>
+<link rel="canonical" href="https://jtreinders.nl/{vak}/grammatica/index.html">
 <meta name="description" content="{ALLES_TEKST[vak]}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
