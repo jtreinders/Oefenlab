@@ -166,7 +166,7 @@ async function runSuite(suite){
     try{
      await pg.goto(base+'/wiskunde/rekenlab/index.html?module=A&vaardigheid=a.mul&tab=uitleg');
      await pg.locator('#explain').waitFor({state:'visible'});
-     await pg.getByRole('button',{name:'Vrij proberen',exact:true}).click();
+     await pg.getByRole('tab',{name:'Vrij proberen',exact:true}).or(pg.getByRole('button',{name:'Vrij proberen',exact:true})).click();
      await pg.waitForURL(url=>url.searchParams.get('tab')==='vrij');
      const params=new URL(pg.url()).searchParams;
      assert.equal(params.get('module'),'A');
@@ -180,7 +180,7 @@ async function runSuite(suite){
      await pg.getByRole('button',{name:'Probeer een losse opgave',exact:true}).waitFor({state:'visible'});
      await pg.locator('#prompt').waitFor({state:'hidden'});
 
-     await pg.getByRole('button',{name:'Oefenen',exact:true}).click();
+     await pg.getByRole('tab',{name:'Oefenen',exact:true}).or(pg.getByRole('button',{name:'Oefenen',exact:true})).click();
      await pg.waitForURL(url=>url.searchParams.get('tab')==='oefenen');
      await pg.locator('#start').click();
      await pg.locator('#prompt').waitFor({state:'visible'});
