@@ -1302,8 +1302,48 @@
         na: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3n" x1="290" y1="40" x2="175" y2="160"/>' + '<path class="zb" d="M140 192 A25 25 0 0 1 190 192"/>' + tekst(80, 60, 'nat rietje: bel blijft heel'))
       },
       alt: { voor: 'Een halve zeepbel op een bord met een rietje erbij.', na: 'Een nat rietje steekt door de zeepbel; de bel is heel en er zit een kleinere bel in.' }
+    },
+    /* ===================================================== 37 */
+    {
+      id: 'slingerdemper', titel: 'Wolkenkrabber met een slingerdemper',
+      kort: 'Een slinger bovenin laat een wiebelende toren sneller stilstaan. Maar alleen met de goede lengte.',
+      vak: 'natuurkunde', onderwerp: 'Krachten', label: 'thuis', tijd: '20 minuten',
+      nodig: ['een stalen liniaal van 50 cm (of een lange, dunne lat)', 'twee zware boeken of een lijmklem', 'een klontje klei (ongeveer zo groot als een walnoot)', 'een moer of een sleutelring', 'naaigaren', 'een satéprikker', 'plakband'],
+      stappen: [
+        'Klem de liniaal rechtop vast tussen twee zware boeken. Dit is je toren.',
+        'Druk de klei bovenop de toren. Duw de top opzij en laat los. De toren wiebelt een tijd heen en weer.',
+        'Plak de satéprikker dwars bovenop de toren. Hang de moer aan een draadje van ongeveer 10 cm aan het uitstekende eind.',
+        'Plak de moer vast tegen de toren, zodat hij niet kan slingeren. Duw de top opzij en laat los. Tel hoe lang de toren wiebelt.',
+        'Haal het plakband weg. Nu kan de moer vrij slingeren. Duw de top even ver opzij en tel opnieuw.',
+        'Maak het draadje steeds een beetje langer of korter. Zoek de lengte waarbij de toren het snelst stilstaat.'
+      ],
+      voorspel: {
+        vraag: 'Wanneer staat de toren het snelst stil?',
+        opties: [
+          { t: 'Als de moer vastzit. Een gewicht bovenin houdt de toren stil.', fb: 'Dat denken veel mensen. Maar met de moer vast wiebelt de toren gewoon lang door.' },
+          { t: 'Als de moer vrij slingert, aan een draadje met de goede lengte.', goed: true, fb: 'Klopt. De slinger neemt de beweging van de toren over.' },
+          { t: 'Het maakt niet uit, want de moer weegt allebei de keren even veel.', fb: 'Het gewicht is gelijk, maar wat de moer doet is anders. Kijk goed naar de moer.' }
+        ]
+      },
+      zie: 'Met de moer vast wiebelt de toren lang na. Met de vrije slinger gaat de moer flink heen en weer, en de toren komt veel sneller tot rust. Bij een verkeerde draadlengte helpt de slinger bijna niet.',
+      waarom: 'Elke toren gaat in zijn eigen tempo heen en weer. Een slinger heeft ook een eigen tempo. Dat hangt af van de lengte van het draadje. Zijn de twee tempo’s gelijk, dan neemt de slinger de beweging van de toren over. De slinger zwaait dan steeds zo dat hij de toren terugtrekt. De beweging zit nu vooral in de slinger, en de lucht remt die af. Een moer die vastzit, kan dat niet. Die maakt de toren alleen een beetje zwaarder.',
+      dieper: 'Dit heet een afgestemde massademper. Het eigen tempo heet de eigenfrequentie. Zijn de eigenfrequenties van toren en slinger gelijk, dan gaat de energie van de toren naar de slinger. Zonder rem gaat die energie ook weer terug: dan wiebelen toren en slinger om de beurt. Daarom hebben echte massadempers een rem, bijvoorbeeld met olie. De wolkenkrabber Taipei 101 in Taiwan heeft bovenin een grote stalen bal aan kabels die zo werkt.',
+      misvatting: 'Vaak hoor je: "Een zwaar gewicht bovenin maakt een toren stabieler." Een vast gewicht laat de toren niet sneller stilstaan, en tegen omvallen helpt een hangend gewicht ook niet. Een massademper werkt alleen als het gewicht kan bewegen, in hetzelfde tempo als de toren.',
+      probeer: ['Maak het draadje twee keer zo lang. Helpt de slinger dan nog?', 'Plak een stukje karton aan de moer, zodat de lucht hem meer remt. Staat de toren nu sneller stil?', 'Gebruik een zwaardere moer. Wat verandert er?'],
+      veilig: ['Een stalen liniaal kan hard terugveren. Houd je gezicht er niet vlak boven.'],
+      past: [['Kracht en beweging', '../natuurkunde/kracht-en-beweging/'], ['Geluid (trillingen)', '../natuurkunde/geluidlab.html']],
+      docent: 'Gecorrigeerde versie van de "wolkenkrabber" uit het filmpje (#721). Daar hangt een gewicht aan de dop van een fles; dat maakt de fles niet stabieler. Hier slingert de demper echt. Afstemmen vraagt wat proberen: met een stalen liniaal van 50 cm en een klontje klei past naar schatting een draadje van 5 tot 15 cm (berekend, nog niet uitgeprobeerd). Een liniaal van 30 cm is te stijf; dan wordt het draadje te kort. Goed bij trillingen, eigenfrequentie en resonantie.',
+      tek: {
+        voor: S(tafel + '<rect class="bk" x="96" y="182" width="56" height="30"/><rect class="bk" x="168" y="182" width="56" height="30"/>' +
+          '<rect class="ri2" x="153" y="40" width="14" height="172"/><ellipse class="ka" cx="160" cy="38" rx="16" ry="9"/><line class="l dun" x1="150" y1="30" x2="214" y2="30"/>' +
+          '<line class="l dun" x1="208" y1="30" x2="208" y2="88"/><rect class="ma" x="201" y="88" width="14" height="11" rx="2"/>' + pijl(128, 46, 92, 46) + tekst(70, 30, 'duw') + tekst(262, 100, 'slinger')),
+        na: S(tafel + '<rect class="bk" x="96" y="182" width="56" height="30"/><rect class="bk" x="168" y="182" width="56" height="30"/>' +
+          '<rect class="ri2" x="153" y="40" width="14" height="172"/><ellipse class="ka" cx="160" cy="38" rx="16" ry="9"/><line class="l dun" x1="150" y1="30" x2="214" y2="30"/>' +
+          '<line class="l dun" x1="208" y1="30" x2="236" y2="82"/><rect class="ma" x="229" y="82" width="14" height="11" rx="2" transform="rotate(-28 236 87)"/>' +
+          '<path class="ac dun" d="M184 100 Q210 114 240 100"/>' + tekst(270, 140, 'slinger zwaait') + tekst(78, 120, 'toren staat stil'))
+      },
+      alt: { voor: 'Een liniaal staat rechtop tussen twee boeken, met klei bovenop. Aan een prikker bovenop hangt een moer aan een draadje. Een pijl geeft een duw opzij aan.', na: 'De toren staat recht en stil. De moer zwaait aan het draadje opzij.' }
     }
-
   ];
 
   window.PROEF_LABELS = {
