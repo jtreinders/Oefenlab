@@ -3671,5 +3671,24 @@
       "natuurkunde/schakelingenlab/schakelingenlab.html",
       "natuurkunde/straling/animatie.html"
     ]
+  },
+  {
+    "id": "proefjes-slingerdemper",
+    "publicatiedatum": null,
+    "titel": "Nieuw proefje: wolkenkrabber met een slingerdemper",
+    "omschrijving": "Bouw een wiebelende toren van een liniaal en hang er een slinger in. Ontdek waarom de toren sneller stilstaat als de slinger de goede lengte heeft.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1127
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js"
+    ]
   }
 ]
