@@ -64,7 +64,7 @@ window.LEREN_LABS = [
   { id: 'chemisch-rekenen-vwo', titel: 'Chemisch rekenen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/chemisch-rekenlab/vwo.html', oefen: 'hash',
     banken: [{ bank: 'chemisch-rekenen-vwo', ld: ['mol', 'dichtheid', 'significant', 'gehalte', 'reactie', 'overmaat'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
-    banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren'] }] },
+    banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
     banken: [{ bank: 'zuren-basen-vwo', ld: ['bronsted', 'ph', 'sterkzwak', 'zouten', 'reactie', 'rekenen', 'zwak'] }] },
   { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',

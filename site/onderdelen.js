@@ -1174,7 +1174,7 @@ window.ONDERDELEN = [
     titel: "Organische naamgeving",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren.",
+    tekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld.",
     plaatje: "img/naamgeving.jpg",
     bestand: "scheikunde/naamgeving/"
   },

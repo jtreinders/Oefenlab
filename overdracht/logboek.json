@@ -3802,6 +3802,26 @@
     ]
   },
   {
+    "id": "naamgeving-stereo",
+    "publicatiedatum": null,
+    "titel": "Organische naamgeving: nu ook stereo-isomerie (vwo)",
+    "omschrijving": "Ontdek of een stof cis-trans-isomerie of een asymmetrisch C-atoom heeft. Bekijk het molecuul en zijn spiegelbeeld, en oefen met het aantal stereo-isomeren.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/naamgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1140
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/stereo.js",
+      "scheikunde/naamgeving/app.js"
+    ]
+  },
+  {
     "id": "zouten-presentatie",
     "publicatiedatum": null,
     "titel": "Nieuw: presentatie Zouten",
