@@ -4002,6 +4002,27 @@
     ]
   },
   {
+    "id": "nederlands-tekstenbank",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tekstenbank Nederlands",
+    "omschrijving": "Lees en vergelijk advertenties, recepten, toespraken, verhalen en andere echte teksten. Zoek op tekstdoel en lees twaalf oudere boekfragmenten in hedendaags Nederlands.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1149
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "onderdelen.js"
+    ]
+  },
+  {
     "id": "nederlands-spelling",
     "publicatiedatum": null,
     "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",

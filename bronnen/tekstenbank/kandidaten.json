@@ -1,0 +1,38 @@
+[
+  {
+    "titel": "Delpher open krantenarchief",
+    "bron_url": "https://www.kb.nl/onderzoeken-vinden/datasets/delpher-kranten",
+    "reden": "Publiekdomeindownload 1618–1879. Selecteer losse artikelen en advertenties. Controleer OCR steeds visueel tegen de scan.",
+    "soort": "Historische krant"
+  },
+  {
+    "titel": "DBNL bulkcollectie",
+    "bron_url": "https://www.dbnl.org/letterkunde/pd/",
+    "reden": "Open XML/TXT-bulkcollectie als groeibron; selectie per titel of hoofdstuk, afzonderlijk nakijken. Niet de volledige dump opgenomen.",
+    "soort": "Literatuur en essays"
+  },
+  {
+    "titel": "Moderne reclame (ReclameArsenaal)",
+    "bron_url": "https://www.reclamearsenaal.nl/",
+    "reden": "Expliciete toestemming of open licentie per uiting nodig. Alleen verwijzing, geen tekst, afbeelding of logo gekopieerd.",
+    "soort": "Commerciële reclame"
+  },
+  {
+    "titel": "De scheepsjongens van Bontekoe / De uitvreter",
+    "bron_url": "https://www.dbnl.org/",
+    "reden": "Geen tekst opgenomen: deze werken nog niet als publiek domein behandelen.",
+    "soort": "Literatuur"
+  },
+  {
+    "titel": "Pietje Bell / Kruimeltje",
+    "bron_url": "https://www.dbnl.org/",
+    "reden": "Leg eerst een oorspronkelijke bruikbare editie en eventuele vertalers/bewerkers vast. Geen tekst opgenomen.",
+    "soort": "Jeugdliteratuur"
+  },
+  {
+    "titel": "Citaatrecht",
+    "bron_url": "https://www.rijksoverheid.nl/themas/economie/intellectueel-eigendom/bescherming-intellectueel-eigendom",
+    "reden": "Geen structurele export: beslis per concrete oefening en doel. NC- en ND-bronnen blijven eveneens buiten deze export.",
+    "soort": "Rechten"
+  }
+]
