@@ -3960,5 +3960,25 @@
       "scheikunde/organische-reacties/index.html",
       "scheikunde/organische-reacties/model.js"
     ]
+  },
+  {
+    "id": "2026-12-industriele-chemie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Industriële chemie",
+    "omschrijving": "Lees een blokschema van een echte fabriek, met recycling en massastromen. Reken aan rendement, atoomeconomie en E-factor en ontdek welk proces het groenst is.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/industriele-chemie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1146
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/industriele-chemie/index.html",
+      "scheikunde/industriele-chemie/model.js"
+    ]
   }
 ]

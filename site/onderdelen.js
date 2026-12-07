@@ -1117,6 +1117,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "rekenen",
+    titel: "Industriële chemie",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Lees een blokschema met recycling en reken aan massastromen, rendement, atoomeconomie en E-factor. Welk proces is het groenst?",
+    plaatje: "img/industriele-chemie.jpg",
+    bestand: "scheikunde/industriele-chemie/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "rekenen",
     titel: "Chemisch rekenen",
     schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",

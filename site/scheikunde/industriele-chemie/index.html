@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industriële chemie</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/industriele-chemie/index.html">
+<meta name="description" content="Industriële chemie: blokschema's met recycling, massabalans, rendement, atoomeconomie, E-factor en groene chemie.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.ic-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.ic-beeld[hidden]{display:none}
+.ic-svg{width:100%;height:100%}
+.ic-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.ic-blok{fill:#fff;stroke:#1b1b1b;stroke-width:2.5}
+.ic-bl{font-size:30px;font-weight:700;fill:#1b1b1b}.ic-bs{font-size:15px;fill:#4b5563}
+.ic-s{stroke:#1b1b1b;stroke-width:2.5;fill:none}.ic-rec{stroke-dasharray:8 5}
+.ic-prod{stroke:var(--vak,#0f766e);stroke-width:4}.ic-vakvul{fill:var(--vak,#0f766e)}
+.ic-hl{stroke:var(--vak,#0f766e);stroke-width:5}
+.ic-meng{fill:#fff;stroke:#1b1b1b;stroke-width:2.5}
+.ic-num circle{fill:#fff;stroke:#1b1b1b;stroke-width:2}.ic-num text{font-size:15px;font-weight:700;fill:#1b1b1b}
+.ic-num.vraag circle{fill:var(--vak,#0f766e);stroke:var(--vak,#0f766e)}.ic-num.vraag text{fill:#fff}
+.ic-st{font-size:18px;font-weight:700;fill:#1b1b1b}.ic-klein{font-size:16px}
+.ic-m{font-size:17px;font-weight:400;fill:#374151}.ic-noot{font-size:15px;fill:#4b5563}
+.ic-groot{font-size:24px;font-weight:700;fill:var(--vak,#0f766e)}
+.ic-a{fill:#e0ecff;stroke:#1b1b1b}.ic-b{fill:#fde8c8;stroke:#1b1b1b}.ic-c{fill:#e3f3df;stroke:#1b1b1b}
+.ic-gew{fill:var(--vak,#0f766e);stroke:#1b1b1b}.ic-afv{fill:#d1d5db;stroke:#1b1b1b}.ic-theo{fill:#fff;stroke:#1b1b1b;stroke-dasharray:6 4;stroke-width:2}
+.ic-in{font-size:15px;font-weight:700;fill:#1b1b1b}.ic-in.wit{fill:#fff}
+.prompt .mid{font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.uitwerking{line-height:1.55;overflow-wrap:anywhere}
+.uitwerking li{margin:.25em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform select,.vrijform input:not([type=checkbox]){width:100%;min-height:44px}
+@media (max-width:880px){body.vraag-actief .stage{height:240px}}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Industriële chemie <small>blokschema, rendement en groene chemie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=industriele-chemie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><div class="ic-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en keuzes</summary>
+    <p><b>Aansluiting.</b> Chemische industrie voor havo en vwo bovenbouw: blokschema's met reactor, scheiding en recycling, continu en batch, massabalans, rendement, atoomeconomie, E-factor en de principes van groene chemie. Vwo: de recyclestroom uit de omzetting per doorgang en het rendement over meer stappen. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Het model.</b> Twaalf echte processen (o.a. Haber-Bosch, methanol, vergisting, stoomreforming, elektrolyse, kalkbranden, hoogoven, zwavelzuur, verestering en twee routes naar epoxyethaan). Molaire massa's worden berekend met atoommassa's uit BINAS (H 1,008; C 12,01; N 14,01; O 16,00 …). De omzettingspercentages per doorgang zijn ordegroottes, bedoeld om recycling zichtbaar te maken. Het blokschema gaat uit van een stabiele fabriek: verse grondstof = omzetting × stroom naar de reactor.</p>
+    <p><b>Nakijken.</b> Rekenvragen accepteren een komma of punt en een kleine afrondingsafwijking. Molaire massa's en molverhoudingen oefen je in het <a href="../massalab.html">Massalab</a>.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>industrie-…</code>).</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Lees een blokschema met recycling en reken aan massastromen, rendement, atoomeconomie en E-factor. Welk proces is het groenst?</p>
+<p>Scheikunde · Rekenen · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt een blokschema lezen en een massabalans opstellen.</li><li>Je kunt het rendement van een proces berekenen.</li><li>Je kunt de atoomeconomie en de E-factor berekenen.</li><li>Je kunt processen beoordelen met de principes van groene chemie.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/meetlab.html">Meten en eenheden</a></li><li><a href="../../scheikunde/massalab.html">Massa en massapercentage</a></li><li><a href="../../scheikunde/chemisch-rekenlab/index.html">Chemisch rekenen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
