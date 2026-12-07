@@ -4081,5 +4081,25 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/tekstenbank.js"
     ]
+  },
+  {
+    "id": "2026-12-zouten-vwo",
+    "publicatiedatum": null,
+    "titel": "Zouten nu ook voor havo en vwo",
+    "omschrijving": "Het Zoutenlab heeft een havo/vwo-deel: hydraten en kristalwater, de concentratie van ionen, een oplossing maken en (vwo) rekenen aan neerslagen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zouten (havo/vwo)",
+    "url": "scheikunde/zouten/vwo.html",
+    "type": "verbeterd",
+    "prs": [
+      1154
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zouten/vwo.html",
+      "scheikunde/zouten/vwo-model.js"
+    ]
   }
 ]

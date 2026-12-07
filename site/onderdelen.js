@@ -1154,9 +1154,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "zouten",
     titel: "Zouten",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
+    tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Op havo/vwo: hydraten, ionconcentraties en rekenen aan neerslagen.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
   },
