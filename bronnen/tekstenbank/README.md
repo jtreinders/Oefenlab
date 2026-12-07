@@ -29,3 +29,7 @@ Licenties gelden **per record**, niet voor de hele bundel. De rechtenbeoordeling
 ## Uitbreiding
 
 Begin met authentieke, open reclame, oproepen en betogen. Selecteer losse Delpher-fragmenten en controleer de OCR tegen de scan. Een volgende tranche uit de bronbibliotheken vraagt inhoudelijke selectie; aantallen zijn geen vervanging voor docentcontrole.
+
+### Tweede selectie
+
+De extra publieksoproepen komen van Kom veilig Thuis, Denk vooruit en Zet ook de knop om. Hun eigen redactionele teksten vallen onder de CC0-verklaring van elke site. Die verklaring is per record gelinkt; campagnelogo's, foto's, citaten van geïnterviewden en externe bijlagen zijn niet meegeleverd. Bij de historische Rijksmuseum-advertenties staat de afzonderlijke objectpagina als rechtenbewijs. Een uitsnede hoort bij de bijbehorende advertentie op het drukvel, niet bij de andere advertenties op dezelfde pagina.

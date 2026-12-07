@@ -4041,5 +4041,25 @@
       "scheikunde/analyse/index.html",
       "scheikunde/analyse/model.js"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: 56 nieuwe teksten",
+    "omschrijving": "Lees en vergelijk meer publieksoproepen, toespraken en historische advertenties, met bronvermelding en afbeeldingen. De tekstenbank bevat nu 273 teksten.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1153
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/beelden/b2-zwaantje.webp"
+    ]
   }
 ]
