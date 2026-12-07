@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "herkomst": "aanvulling-punt-5-taal-herkennen",
+  "recordaantallen": {
+    "betoog": 8,
+    "formeel": 8,
+    "uitdrukking": 12,
+    "spreekwoord": 8
+  },
+  "items": [
+    {
+      "id": "TH-BETOOG-004",
+      "type": "betoog",
+      "titel": "Behoud is geen kwestie van herstellen",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Schade aan erfgoed is onherstelbaar: de historische authenticiteit van een door vandalisme vernield monument of schilderij is nooit meer terug te halen.",
+      "woorden": 22,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Rijksoverheid",
+        "uitgever": "Rijksoverheid.nl",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/12/20/kabinet-erfgoed-beschermen-en-toegankelijk-maken",
+        "locatie": "Onder Beschadiging en vernieling van erfgoed, eerste zin.",
+        "datum": "2024-12-20"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid · Rijksoverheid.nl"
+      },
+      "context": "In dit beleidsbericht onderzoekt de minister of bestaande straffen genoeg afschrikken. Dit fragment motiveert waarom beschadiging van erfgoed zwaar weegt.",
+      "opdracht": {
+        "vraag": "Hoe gebruikt de tekst de zin na de dubbele punt?",
+        "modelantwoord": "Als uitleg van onherstelbaar: zelfs als je iets repareert, krijg je het oorspronkelijke historische object niet precies terug.",
+        "feedback": "De dubbele punt kondigt een toelichting aan, geen voorbeeld van een specifieke vernieling."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": true,
+      "bronperspectief": "overheid / bewindspersoon",
+      "geen_onderschrijving": true,
+      "rechten_toelichting": "CC0 voor de aangewezen overheidstekst; de vraag, het antwoord en de context zijn eigen redactie. Geen extern geciteerde bron of beeld overgenomen."
+    },
+    {
+      "id": "TH-BETOOG-005",
+      "type": "betoog",
+      "titel": "Verkoop kleren die je kunt herstellen",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Kledingwinkels zouden vaker moeten kiezen voor kleding die je kunt laten repareren. Als een rits stukgaat, hoeft de hele jas dan niet weg. Een goedkope nieuwe jas lijkt misschien een makkelijke oplossing. Maar wie vaker vervangt, koopt telkens opnieuw iets wat er eerst al was. Een reparatie helpt dus niet alleen de eigenaar langer met dezelfde jas doen; er hoeft ook minder kleding de afvalbak in.",
+      "woorden": 66,
+      "publicatievorm": "redactionele-bewerking",
+      "bron": {
+        "auteur": "Rijksoverheid",
+        "uitgever": "Rijksoverheid.nl",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2024/12/04/maatregelen-voor-een-toekomstbestendige-textielsector",
+        "locatie": "Introductie en onderdeel Steeds meer kleding, steeds slechtere kwaliteit.",
+        "datum": "2024-12-04"
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid · Rijksoverheid.nl"
+      },
+      "context": "Oefenbetoog op basis van het afval- en reparatieargument in het oorspronkelijke beleidsnieuws. De jas en de tegenwerping zijn eigen voorbeelden.",
+      "opdracht": {
+        "vraag": "Welke tegenwerping wordt genoemd en hoe reageert de schrijver?",
+        "modelantwoord": "Een goedkope vervangende jas is makkelijk. De schrijver antwoordt dat vervangen steeds opnieuw aanschaf en afval oplevert.",
+        "feedback": "Let op lijkt misschien voor de tegenwerping en maar voor de reactie."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false,
+      "bronperspectief": "overheid / bewindspersoon",
+      "geen_onderschrijving": true,
+      "rechten_toelichting": "Oorspronkelijk geschreven leerlingtekst op basis van de gelinkte openbare primaire bron. Formulering en eventuele tegenwerping zijn van de redactie, geen letterlijke toespraak. De bronpublicatie valt onder het CC0-websitebeleid."
+    },
+    {
+      "id": "TH-BETOOG-008",
+      "type": "betoog",
+      "titel": "Maak meepraten minder ingewikkeld",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "De gemeente moet jongeren eerder betrekken bij plannen voor hun eigen buurt. Wie pas mag reageren als de tekeningen al af zijn, kan haast niets meer veranderen. Nodig jongeren daarom uit vóórdat de keuzes vaststaan en leg achteraf uit wat er met hun ideeën is gedaan. Niet elk idee zal uitvoerbaar zijn. Maar uitleg over een afwijzing is eerlijker dan mensen het gevoel geven dat hun reactie nooit is gelezen.",
+      "woorden": 70,
+      "publicatievorm": "redactionele-bewerking",
+      "bron": {
+        "auteur": "Rijksoverheid",
+        "uitgever": "Rijksoverheid.nl",
+        "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/09/07/aandacht-voor-lokale-initiatieven-bezoek-minister-en-1-miljoen-subsidie-markeren-dag-van-de-democratie",
+        "locatie": "Alinea’s rond de jongerenbetrokkenheid en het lokale Loket D.",
+        "datum": "2026-09-07"
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid · Rijksoverheid.nl"
+      },
+      "context": "Eigen betoog, geïnspireerd op lokaal meedenken en meebeslissen in het beleidsnieuws. Geen letterlijke gemeentelijke procedure.",
+      "opdracht": {
+        "vraag": "Welke twee maatregelen stelt de schrijver voor en hoe passen die bij zijn standpunt?",
+        "modelantwoord": "Laat jongeren vroeg meepraten en geef later terugkoppeling. Dan kunnen zij werkelijk invloed hebben en weten zij wat met hun idee is gedaan.",
+        "feedback": "De reden staat vóór daarom. De zin met maar laat zien waarom terugkoppeling ook bij afwijzen nodig is."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false,
+      "bronperspectief": "overheid / bewindspersoon",
+      "geen_onderschrijving": true,
+      "rechten_toelichting": "Oorspronkelijk geschreven leerlingtekst op basis van de gelinkte openbare primaire bron. Formulering en eventuele tegenwerping zijn van de redactie, geen letterlijke toespraak. De bronpublicatie valt onder het CC0-websitebeleid."
+    },
+    {
+      "id": "TH-BETOOG-009",
+      "type": "betoog",
+      "titel": "Schoolboeken moeten uitleenbaar blijven",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Scholen zouden een reserveboek in de klas moeten hebben. Wie zijn boek vergeet, kan dan meteen meedoen. Natuurlijk moet je leren om je tas goed in te pakken. Maar één vergeten boek hoeft nog geen hele gemiste les te betekenen. Een reserveboek lost het probleem op zonder dat de regels veranderen.",
+      "woorden": 51,
+      "publicatievorm": "originele-oefentekst",
+      "bron": {
+        "auteur": "Oefenlab",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": "Zelfstandig geschreven voor de oefening",
+        "datum": "2026-12-07"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gecontroleerd": "2026-12-07",
+        "naamsvermelding": "Oefenlab"
+      },
+      "context": "Bedachte schoolsituatie; niet overgenomen uit een speech, krant of beleidsstuk.",
+      "opdracht": {
+        "vraag": "Wat stelt de schrijver voor en waarom?",
+        "modelantwoord": "Houd een reserveboek per klas aan, zodat een leerling die het eigen boek vergeet wel kan meedoen.",
+        "feedback": "De eerste zin is de stelling. De tweede geeft het belangrijkste argument."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false
+    },
+    {
+      "id": "TH-BETOOG-010",
+      "type": "betoog",
+      "titel": "Geef de stille pauze een eigen plek",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Op school moet er ook een rustige plek zijn voor de pauze. Op het plein kun je lekker bewegen en praten, maar niet iedereen krijgt daar nieuwe energie van. In een rustige ruimte kunnen leerlingen even lezen, tekenen of gewoon zitten. Die keuze is eerlijker dan van iedereen te verwachten dat die op dezelfde manier uitrust.",
+      "woorden": 56,
+      "publicatievorm": "originele-oefentekst",
+      "bron": {
+        "auteur": "Oefenlab",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": "Zelfstandig geschreven voor de oefening",
+        "datum": "2026-12-07"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gecontroleerd": "2026-12-07",
+        "naamsvermelding": "Oefenlab"
+      },
+      "context": "Bedachte schoolsituatie; niet overgenomen uit een speech, krant of beleidsstuk.",
+      "opdracht": {
+        "vraag": "Welke twee mogelijkheden zet de schrijver naast elkaar?",
+        "modelantwoord": "Drukte en bewegen op het plein tegenover lezen, tekenen of zitten in een rustige ruimte.",
+        "feedback": "Het woord maar brengt het belangrijke verschil in beeld."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false
+    },
+    {
+      "id": "TH-BETOOG-011",
+      "type": "betoog",
+      "titel": "Laat fietsers niet omrijden",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Bij een nieuw sportveld is een korte fietsroute belangrijker dan nog een extra rij parkeerplaatsen. Veel jonge spelers komen zelf met de fiets. Als zij ver moeten omrijden, kost het ook nog extra tijd om op de training te komen. Een route die direct op de ingang uitkomt, maakt het bezoek makkelijker voor iedereen die niet wordt gebracht.",
+      "woorden": 58,
+      "publicatievorm": "originele-oefentekst",
+      "bron": {
+        "auteur": "Oefenlab",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": "Zelfstandig geschreven voor de oefening",
+        "datum": "2026-12-07"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gecontroleerd": "2026-12-07",
+        "naamsvermelding": "Oefenlab"
+      },
+      "context": "Bedachte schoolsituatie; niet overgenomen uit een speech, krant of beleidsstuk.",
+      "opdracht": {
+        "vraag": "Waarom vindt de schrijver de fietsroute belangrijk?",
+        "modelantwoord": "Omdat jonge spelers vaak zelf fietsen en zonder omweg makkelijker bij het sportveld kunnen komen.",
+        "feedback": "De eerste zin maakt de keuze duidelijk. De zinnen erna leggen die uit."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false
+    },
+    {
+      "id": "TH-BETOOG-012",
+      "type": "betoog",
+      "titel": "Laat leerlingen schoolspullen delen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "In elke brugklas zou een kleine uitleenbak mogen staan. Daarin kunnen scharen, linialen en kleurpotloden voor gezamenlijk gebruik liggen. Niet iedereen heeft voor elke opdracht dezelfde spullen nodig. Met een uitleenbak hoeft de klas minder materiaal te kopen, terwijl iedereen met de opdracht aan de slag kan. Afspreken wanneer alles terug moet, is genoeg om de bak bruikbaar te houden.",
+      "woorden": 60,
+      "publicatievorm": "originele-oefentekst",
+      "bron": {
+        "auteur": "Oefenlab",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": "Zelfstandig geschreven voor de oefening",
+        "datum": "2026-12-07"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gecontroleerd": "2026-12-07",
+        "naamsvermelding": "Oefenlab"
+      },
+      "context": "Bedachte schoolsituatie; niet overgenomen uit een speech, krant of beleidsstuk.",
+      "opdracht": {
+        "vraag": "Noem twee redenen voor een uitleenbak.",
+        "modelantwoord": "Er hoeft minder materiaal gekocht te worden en alle leerlingen hebben toegang tot wat ze nodig hebben.",
+        "feedback": "Het woord terwijl verbindt twee voordelen voor de klas."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false
+    },
+    {
+      "id": "TH-BETOOG-013",
+      "type": "betoog",
+      "titel": "Geef een gevonden voorwerp een tweede kans",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Zet gevonden voorwerpen op school een week lang op een vaste plek. Een losse handschoen is weinig waard als je die meteen weggooit, maar voor de eigenaar kan hij belangrijk zijn. Met één duidelijk aangewezen plek hoeven leerlingen niet in elk lokaal te vragen. Eerst kijken wie iets mist, voorkomt dat bruikbare spullen in de vuilnisbak belanden.",
+      "woorden": 57,
+      "publicatievorm": "originele-oefentekst",
+      "bron": {
+        "auteur": "Oefenlab",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": "Zelfstandig geschreven voor de oefening",
+        "datum": "2026-12-07"
+      },
+      "rechten": {
+        "status": "CC0-1.0",
+        "bewijs_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "gecontroleerd": "2026-12-07",
+        "naamsvermelding": "Oefenlab"
+      },
+      "context": "Bedachte schoolsituatie; niet overgenomen uit een speech, krant of beleidsstuk.",
+      "opdracht": {
+        "vraag": "Waarom wil de schrijver één vaste plek?",
+        "modelantwoord": "De eigenaar kan iets makkelijker terugvinden en bruikbare spullen worden minder snel weggegooid.",
+        "feedback": "De uitleg begint bij het voorbeeld van een handschoen; het argument geldt ook voor andere voorwerpen."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "overtuigen",
+      "uitgeschreven_brontekst": false
+    },
+    {
+      "id": "TH-FORMEEL-001",
+      "type": "formeel",
+      "titel": "Een verkeersbesluit herkennen",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "Wij besluiten op grond van bovenvermelde overwegingen tot het verwijderen van bord B1 uit bijlage 1 van het RVV 1990 op de Korreweg",
+      "woorden": 23,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Gemeente Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/gmb-2025-471819.html",
+        "locatie": "Besluit, regel bij bord B1/Floresplein.",
+        "datum": "2025-10-31"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Gemeente Groningen · Officiële bekendmakingen"
+      },
+      "context": "De gemeente stelt maatregelen voor de Fietsstraat Korreweg vast. RVV is hier de naam van een verkeersreglement.",
+      "opdracht": {
+        "vraag": "Kondigt de schrijver een keuze aan of vraagt de schrijver lezers om een mening?",
+        "modelantwoord": "De gemeente maakt haar besluit bekend. Zij kondigt aan wat wordt verwijderd.",
+        "feedback": "Wij besluiten én de verwijzing naar overwegingen zijn herkenbaar formeel."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-002",
+      "type": "formeel",
+      "titel": "Verplicht voetpad in een besluitenlijst",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "Het instellen van een verplicht voetpad op het kruispunt Beijumerweg – Boterdiepbrug middels het plaatsen van verkeersbord G7",
+      "woorden": 17,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Gemeente Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-338025.html",
+        "locatie": "Besluit, laatste maatregel; fragment eindigt vóór nadere locatiebepaling.",
+        "datum": "2026-07-15"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Gemeente Groningen · Officiële bekendmakingen"
+      },
+      "context": "Een verkeersbesluit met meerdere maatregelen.",
+      "opdracht": {
+        "vraag": "Welk woord maakt duidelijk dat het geen vrijblijvende tip is?",
+        "modelantwoord": "Verplicht.",
+        "feedback": "Middels betekent hier door middel van. Het wijst op hoe het besluit wordt uitgevoerd, niet op het karakter ervan."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-003",
+      "type": "formeel",
+      "titel": "Vanaf wanneer geldt de verandering?",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Artikel II\nDeze verordening treedt in werking met ingang van 1 januari 2027.",
+      "woorden": 13,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Gemeenteraad Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-543133.html",
+        "locatie": "Artikel II.",
+        "datum": "2026-11-20"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Gemeenteraad Groningen · Officiële bekendmakingen"
+      },
+      "context": "Slot van de wijzigingsverordening over logiesbelasting.",
+      "opdracht": {
+        "vraag": "Welk deel van het document vertelt wanneer deze wijziging gaat gelden?",
+        "modelantwoord": "Artikel II: 1 januari 2027.",
+        "feedback": "Met ingang van is een formele manier om vanaf te zeggen."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-004",
+      "type": "formeel",
+      "titel": "Een artikel wordt aangepast",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "In artikel 8 komt het derde lid in zijn geheel te vervallen en de resterende leden worden vernummerd in 3, 4 en 5.",
+      "woorden": 23,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Gemeenteraad Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/gmb-2025-563341.html",
+        "locatie": "Artikel I, onderdeel E.",
+        "datum": "2025-12-23"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Gemeenteraad Groningen · Officiële bekendmakingen"
+      },
+      "context": "Een wijziging in een gemeentelijke subsidieregeling.",
+      "opdracht": {
+        "vraag": "Wat verandert er volgens dit fragment met het bestaande derde lid?",
+        "modelantwoord": "Het wordt helemaal geschrapt; de resterende leden krijgen aangepaste nummers.",
+        "feedback": "Formele taal kan compacter worden gelezen: te vervallen betekent hier niet meer gelden, niet wijzigen."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-005",
+      "type": "formeel",
+      "titel": "Wat telt als vervoer?",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "Vervoer: kosten van vervoersbewegingen naar structurele sportactiviteiten, zoals trainingen en wedstrijden.",
+      "woorden": 11,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Provincie Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/prb-2025-2572.pdf#page=2",
+        "locatie": "Pagina 2 van PDF, definities, onderdeel h.",
+        "datum": "2025-02-20"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Provincie Groningen · Officiële bekendmakingen"
+      },
+      "context": "Subsidieregeling vervoer en ondersteuning van sporters.",
+      "opdracht": {
+        "vraag": "Geeft de tekst een definitie of een volledige uitputtende lijst?",
+        "modelantwoord": "Een definitie met voorbeelden; trainingen en wedstrijden zijn voorbeelden.",
+        "feedback": "Zoals geeft voorbeelden. Uit deze ene definitie kun je geen volledig recht op subsidie afleiden."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-006",
+      "type": "formeel",
+      "titel": "Van voorstel naar besluit",
+      "referentieniveau_inschatting": "3F",
+      "tekst": "gelet op artikel 149 van de Gemeentewet;\n\nBESLUIT:\n\nde Algemene Plaatselijke Verordening Groningen 2021 als volgt te wijzigen:",
+      "woorden": 18,
+      "publicatievorm": "authentiek-microfragment",
+      "bron": {
+        "auteur": "Gemeenteraad Groningen",
+        "uitgever": "Officiële bekendmakingen",
+        "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-564199.html",
+        "locatie": "Aanhoudende onderdelen van de aanhef, rond BESLUIT.",
+        "datum": "2026-12-04"
+      },
+      "rechten": {
+        "status": "auteurswet-artikel-11",
+        "bewijs_url": "https://zoek.officielebekendmakingen.nl/stb-2004-410.html",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Gemeenteraad Groningen · Officiële bekendmakingen"
+      },
+      "context": "De gemeenteraad brengt wijzigingen aan in een plaatselijke verordening.",
+      "opdracht": {
+        "vraag": "Waar wijst gelet op in deze zin op?",
+        "modelantwoord": "Op de wettelijke grondslag die wordt genoemd voordat de raad het besluit formuleert.",
+        "feedback": "Gelet op kondigt de aangehaalde regel aan. Het woord BESLUIT markeert de stap van grondslag naar maatregel."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": true,
+      "rechten_toelichting": "Alleen tekst uit besluit of verordening van het bevoegd gezag. Geen namen van inwoners, woonadressen, handtekeningen, tekeningen, logo’s of overige bijlagen."
+    },
+    {
+      "id": "TH-FORMEEL-007",
+      "type": "formeel",
+      "titel": "Echte Kamerbrief: de Bibliotheek op School",
+      "referentieniveau_inschatting": "3F",
+      "tekst": null,
+      "woorden": 0,
+      "publicatievorm": "authentieke-brief-link-only",
+      "bron": {
+        "auteur": "Ministerie van OCW",
+        "uitgever": "Officiële overheidsdocumenten",
+        "url": "https://open.overheid.nl/documenten/55f03b4e-e41a-4258-9119-31a0bf18d0fd/file",
+        "locatie": "Authentieke PDF, eerste pagina",
+        "datum": "2025-06-11"
+      },
+      "rechten": {
+        "status": "alleen-bronlink",
+        "bewijs_url": "https://www.rijksoverheid.nl/documenten/2025/06/11/duurzame-verankering-van-de-bibliotheek-op-school",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Ministerie van OCW · Officiële overheidsdocumenten"
+      },
+      "context": "Open p. 1. In deze publieke overheidsbrief lichten de bewindspersonen financiering van een leesbevorderingsprogramma toe.",
+      "opdracht": {
+        "vraag": "Welk briefonderdeel laat het onderwerp zien, vóór je de tekst leest?",
+        "modelantwoord": "De regel Betreft, met het onderwerp van de brief.",
+        "feedback": "In de geadresseerde staat aan wie de brief gericht is. Betreft zegt waarover."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": false,
+      "rechten_toelichting": "Werkelijke publieke Kamerbrief op officiële website. Geen tekst, briefpapier, persoonsgegevens of PDF opgenomen. CC0 van een andere website niet verondersteld; open de bron voor deze oefening."
+    },
+    {
+      "id": "TH-FORMEEL-008",
+      "type": "formeel",
+      "titel": "Echte Kamerbrief: digitale geletterdheid",
+      "referentieniveau_inschatting": "3F",
+      "tekst": null,
+      "woorden": 0,
+      "publicatievorm": "authentieke-brief-link-only",
+      "bron": {
+        "auteur": "Ministerie van OCW",
+        "uitgever": "Officiële overheidsdocumenten",
+        "url": "https://open.overheid.nl/documenten/17dddb4d-a567-4cde-b4c6-30ce13347ec8/file",
+        "locatie": "Authentieke PDF, eerste pagina",
+        "datum": "2025-09-01"
+      },
+      "rechten": {
+        "status": "alleen-bronlink",
+        "bewijs_url": "https://www.rijksoverheid.nl/documenten/2025/09/01/kerndoelen-burgerschap-digitale-geletterdheid-en-nederlandse-gebarentaal-en-implementatiefase-geactualiseerde-kerndoelen",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Ministerie van OCW · Officiële overheidsdocumenten"
+      },
+      "context": "Open p. 1. De staatssecretaris informeert de Kamer over de actualisering van leerinhouden.",
+      "opdracht": {
+        "vraag": "Aan wie is de brief gericht, en waar zie je dat?",
+        "modelantwoord": "Aan de voorzitter van de Tweede Kamer; dat staat in het adresblok.",
+        "feedback": "Dezelfde tekst noemt scholen, maar die zijn in deze brief het onderwerp, niet de geadresseerde."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "informeren",
+      "uitgeschreven_brontekst": false,
+      "rechten_toelichting": "Werkelijke publieke Kamerbrief op officiële website. Geen tekst, briefpapier, persoonsgegevens of PDF opgenomen. CC0 van een andere website niet verondersteld; open de bron voor deze oefening."
+    },
+    {
+      "id": "TH-SPREEKWOORD-001",
+      "type": "spreekwoord",
+      "titel": "De appel valt niet ver van de boom",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "De vader van Dani bouwt overal meubels van afgedankt hout. Dani begint aan precies zo’n project. “De appel valt niet ver van de boom,” zegt oma.",
+      "woorden": 26,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_0096.php",
+        "locatie": "Leidwoorden bij hoofdingang 95; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Kinderen lijken vaak in gedrag of aanleg op hun ouders.",
+        "feedback": "De boom en zijn vrucht zijn het beeld voor ouder en kind. Het spreekwoord is geen natuurwet."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De appel valt niet ver van de boom",
+      "doelfrase_in_tekst": "De appel valt niet ver van de boom",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-002",
+      "type": "spreekwoord",
+      "titel": "Hoge bomen vangen veel wind",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Sinds Lotte het buurtinitiatief leidt, krijgt zij alle complimenten, maar ook alle kritiek. “Hoge bomen vangen veel wind,” zegt haar buur.",
+      "woorden": 21,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 301; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Wie veel opvalt of verantwoordelijkheid draagt, krijgt meer kritiek of druk.",
+        "feedback": "Dat de kritiek bij de zichtbare leider terechtkomt, is de aanwijzing."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Hoge bomen vangen veel wind",
+      "doelfrase_in_tekst": "Hoge bomen vangen veel wind",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-003",
+      "type": "spreekwoord",
+      "titel": "Een boom valt niet met de eerste slag",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Bij de eerste poging werkt de robot niet. De begeleider zegt: “Een boom valt niet met de eerste slag.”",
+      "woorden": 19,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 303; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Iets moeilijks lukt vaak pas na herhaalde inspanning.",
+        "feedback": "De gegeven situatie draait om opnieuw proberen, niet om hoe je bomen kapt."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Een boom valt niet met de eerste slag",
+      "doelfrase_in_tekst": "Een boom valt niet met de eerste slag",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-004",
+      "type": "spreekwoord",
+      "titel": "De gelegenheid maakt de dief",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Bij de uitgifte blijven spullen zonder toezicht liggen. “De gelegenheid maakt de dief,” zegt de beheerder.",
+      "woorden": 16,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 417; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Een makkelijke kans kan iemand verleiden iets weg te nemen.",
+        "feedback": "De zin beschrijft verleiding, niet dat iedereen zonder toezicht steelt."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De gelegenheid maakt de dief",
+      "doelfrase_in_tekst": "De gelegenheid maakt de dief",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-005",
+      "type": "spreekwoord",
+      "titel": "Na regen komt zonneschijn",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "Eerst liep de inzamelactie vast, daarna meldden zich plots nieuwe vrijwilligers. “Na regen komt zonneschijn,” zegt de organisator.",
+      "woorden": 18,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 1919; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Na een moeilijke periode kunnen er betere tijden komen.",
+        "feedback": "Regen en zon staan voor tegenslag en verbetering."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Na regen komt zonneschijn",
+      "doelfrase_in_tekst": "Na regen komt zonneschijn",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-006",
+      "type": "spreekwoord",
+      "titel": "Wie een kuil graaft voor een ander, valt er zelf in.",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Daan verstopt met opzet het materiaal van een ander team. Daarna blijkt zijn eigen groep juist dat materiaal nodig te hebben. “Wie een kuil graaft voor een ander, valt er zelf in.”",
+      "woorden": 32,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_1323.php",
+        "locatie": "Leidwoorden bij hoofdingang 1299; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Wie een ander probeert te benadelen, kan daar zelf last van krijgen.",
+        "feedback": "Daan wordt door zijn eigen plan getroffen; de kuil is figuurlijk."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Wie een kuil graaft voor een ander, valt er zelf in.",
+      "doelfrase_in_tekst": "Wie een kuil graaft voor een ander, valt er zelf in",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-007",
+      "type": "spreekwoord",
+      "titel": "Spreken is zilver, zwijgen is goud.",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Twee vrienden maken ruzie terwijl Lex erbij zit. Die kent het hele verhaal nog niet. “Spreken is zilver, zwijgen is goud,” denkt Lex.",
+      "woorden": 23,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_2233.php",
+        "locatie": "Leidwoorden bij hoofdingang 2141; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Soms is niets zeggen verstandiger dan meteen je mening geven.",
+        "feedback": "Het spreekwoord is een afweging, geen regel dat je altijd moet zwijgen."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Spreken is zilver, zwijgen is goud.",
+      "doelfrase_in_tekst": "Spreken is zilver, zwijgen is goud",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-SPREEKWOORD-008",
+      "type": "spreekwoord",
+      "titel": "Beter één vogel in de hand dan tien in de lucht.",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Esmee heeft al een zekere plek bij één stagebedrijf. Een ander bedrijf belooft dat het haar misschien later belt. “Beter één vogel in de hand dan tien in de lucht.”",
+      "woorden": 30,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_2582.php",
+        "locatie": "Leidwoorden bij hoofdingang 2464; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Iets kleins maar zekers kan meer waard zijn dan iets groters dat onzeker is.",
+        "feedback": "Het huidige stageaanbod is de vogel in de hand; het mogelijke aanbod is de onzekere kans."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Beter één vogel in de hand dan tien in de lucht.",
+      "doelfrase_in_tekst": "Beter één vogel in de hand dan tien in de lucht",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-001",
+      "type": "uitdrukking",
+      "titel": "Door de bomen het bos niet meer zien",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Mina heeft voor haar presentatie inmiddels 26 tabbladen open. Door de bomen ziet ze het bos niet meer.",
+      "woorden": 18,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 302; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Door alle losse informatie het overzicht kwijtraken.",
+        "feedback": "Dat zie je aan de vele tabbladen en het kwijtgeraakte totaalbeeld."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Door de bomen het bos niet meer zien",
+      "doelfrase_in_tekst": "Door de bomen ziet ze het bos niet meer",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-002",
+      "type": "uitdrukking",
+      "titel": "De kat uit de boom kijken",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Op de nieuwe sportclub zegt Yara eerst weinig. Ze kijkt de kat uit de boom voordat ze zich voor een wedstrijd aanmeldt.",
+      "woorden": 22,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 1092; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Eerst afwachten en kijken hoe iets gaat, vóór je zelf meedoet.",
+        "feedback": "De vergelijking past bij Yara’s keuze om eerst te observeren."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De kat uit de boom kijken",
+      "doelfrase_in_tekst": "kijkt de kat uit de boom",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-003",
+      "type": "uitdrukking",
+      "titel": "Met de deur in huis vallen",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "Bij binnenkomst zegt Sam: “Ik kom meteen ter zake: die afspraak moeten we verzetten.” Hij valt met de deur in huis.",
+      "woorden": 21,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 412; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Meteen over het belangrijkste beginnen, zonder inleiding.",
+        "feedback": "Vooral meteen ter zake maakt de betekenis zichtbaar."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Met de deur in huis vallen",
+      "doelfrase_in_tekst": "valt met de deur in huis",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-004",
+      "type": "uitdrukking",
+      "titel": "De koe bij de horens vatten",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "We hebben genoeg gepraat over de kapotte microfoon. Eva wil de koe bij de horens vatten en belt de reparateur.",
+      "woorden": 20,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 1208; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Het probleem rechtstreeks aanpakken.",
+        "feedback": "Bellen is hier de eerste concrete actie, niet nóg een gesprek over het probleem."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De koe bij de horens vatten",
+      "doelfrase_in_tekst": "de koe bij de horens vatten",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-005",
+      "type": "uitdrukking",
+      "titel": "Iemand om de tuin leiden",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "De nepwebshop toont een nagemaakt keurmerk om klanten om de tuin te leiden.",
+      "woorden": 13,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 2296; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Iemand met opzet misleiden.",
+        "feedback": "Het keurmerk moet betrouwbaar lijken terwijl het dat niet is."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Iemand om de tuin leiden",
+      "doelfrase_in_tekst": "om de tuin te leiden",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-006",
+      "type": "uitdrukking",
+      "titel": "Een appeltje voor de dorst",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Soraya zet elke maand wat geld opzij. Dat appeltje voor de dorst is handig als haar fiets onverwacht kapotgaat.",
+      "woorden": 19,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_0103.php",
+        "locatie": "Leidwoorden bij hoofdingang 102; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Een reserve bewaren voor later, voor het geval je die nodig hebt.",
+        "feedback": "Het latere gebruik bij een onverwachte uitgave is essentieel."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Een appeltje voor de dorst",
+      "doelfrase_in_tekst": "appeltje voor de dorst",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-007",
+      "type": "uitdrukking",
+      "titel": "Twee vliegen in één klap slaan",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "Onderweg naar de bibliotheek brengt Amir ook het pakketje naar het afhaalpunt. Zo slaat hij twee vliegen in één klap.",
+      "woorden": 20,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_2551.php",
+        "locatie": "Leidwoorden bij hoofdingang 2433; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Met één handeling twee doelen bereiken.",
+        "feedback": "De ene fietstocht levert twee afgeronde klusjes op."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Twee vliegen in één klap slaan",
+      "doelfrase_in_tekst": "slaat hij twee vliegen in één klap",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-008",
+      "type": "uitdrukking",
+      "titel": "Tussen twee vuren zitten",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "De een wil dat Noor de eerste versie zo laat, de ander eist een herschrijving. Noor zit tussen twee vuren.",
+      "woorden": 20,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_2618.php",
+        "locatie": "Leidwoorden bij hoofdingang 2498; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Van twee kanten tegenstrijdige druk voelen.",
+        "feedback": "De beeldspraak gaat over tegengestelde eisen, niet over een letterlijke brand."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Tussen twee vuren zitten",
+      "doelfrase_in_tekst": "zit tussen twee vuren",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-009",
+      "type": "uitdrukking",
+      "titel": "Door de zure appel heen bijten",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Esra ziet tegen het telefoontje op. Ze besluit door de zure appel heen te bijten en toetst het nummer in.",
+      "woorden": 20,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/stoe002nede01_01_0099.php",
+        "locatie": "Leidwoorden bij hoofdingang 98; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Iets vervelends doen omdat het toch nodig is.",
+        "feedback": "Het moeizame telefoontje verdwijnt niet vanzelf; Esra zet door."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Door de zure appel heen bijten",
+      "doelfrase_in_tekst": "door de zure appel heen te bijten",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-010",
+      "type": "uitdrukking",
+      "titel": "De spijker op zijn kop slaan",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Drie oplossingen kwamen voorbij. Wanneer Bo zegt dat niet het rooster maar de communicatie misging, slaat die de spijker op zijn kop.",
+      "woorden": 22,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 2123; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Precies zeggen wat de kern van het probleem is.",
+        "feedback": "Er wordt niet getimmerd; Bo verwoordt de essentie."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De spijker op zijn kop slaan",
+      "doelfrase_in_tekst": "slaat die de spijker op zijn kop",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-011",
+      "type": "uitdrukking",
+      "titel": "De knoop doorhakken",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "De groep twijfelt tussen een poster en een podcast. Vlak voor de deadline hakt Liam de knoop door: het wordt een podcast.",
+      "woorden": 22,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 1203; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Na twijfel een definitieve beslissing nemen.",
+        "feedback": "Het gaat om kiezen, niet om beide plannen alsnog uitvoeren."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "De knoop doorhakken",
+      "doelfrase_in_tekst": "hakt Liam de knoop door",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    },
+    {
+      "id": "TH-UITDRUKKING-012",
+      "type": "uitdrukking",
+      "titel": "Met hart en ziel",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "Mats helpt elke zaterdag in de reparatiewerkplaats. Hij doet het met hart en ziel en vertelt er graag over.",
+      "woorden": 19,
+      "publicatievorm": "traditioneel-lemma-met-nieuwe-oefencontext",
+      "bron": {
+        "auteur": "F.A. Stoett (historische vindplaats); eigen redactie (context)",
+        "uitgever": "DBNL",
+        "url": "https://www.dbnl.org/tekst/stoe002nede01_01/",
+        "locatie": "Leidwoorden bij hoofdingang 853; spelling gemoderniseerd.",
+        "datum": null
+      },
+      "rechten": {
+        "status": "traditionele-formulering-eigen-context",
+        "bewijs_url": "https://www.dbnl.org/tekst/_jaa003193801_01/_jaa003193801_01_0015.php",
+        "gecontroleerd": "2026-12-07",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "F.A. Stoett (historische vindplaats); eigen redactie (context) · DBNL"
+      },
+      "context": "De voorbeeldsituatie is fictief en nieuw geschreven.",
+      "opdracht": {
+        "vraag": "Wat betekent de gemarkeerde vaste formulering in deze situatie?",
+        "modelantwoord": "Met grote overtuiging en enthousiasme.",
+        "feedback": "Het staat tegenover iets met tegenzin of op de automatische piloot doen."
+      },
+      "docentreview_nodig": true,
+      "primair_tekstdoel": "figuurlijke betekenis herkennen",
+      "uitgeschreven_brontekst": false,
+      "lemma": "Met hart en ziel",
+      "doelfrase_in_tekst": "met hart en ziel",
+      "rechten_toelichting": "Alleen een gangbaar kort lemma in moderne schrijfwijze. Geen definities, aangehaalde voorbeeldzinnen, redactionele noten of typografie van DBNL overgenomen. Stoett is alleen de historische vindplaats; DBNL’s waarschuwing voor de digitale uitgave blijft staan. Het lesfragment en de uitleg zijn nieuw geschreven."
+    }
+  ]
+}
