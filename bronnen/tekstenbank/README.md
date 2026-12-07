@@ -50,3 +50,10 @@ De andere 97 informerende webteksten zijn ingeschaald op de gepubliceerde fragme
 ### Korte 1F-teksten en op weg naar 1F
 
 Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten op voorlopig 1F. Gebruik `?selectie=op-weg-1f` voor tien bronpassages met herkenbare onderwerpen en, waar nodig, uitklapbare woordsteun. Deze laatste selectie is een **leesroute, geen officieel referentieniveau**. Per passage horen bronlocatie, hergebruik, auteursvermelding en zo nodig de vaste WikiKids-revisie en bewerkersgeschiedenis erbij. WikiKids deelt tekst onder CC BY-SA **3.0**, apart van de 4.0-licentie die voor andere Wiki-bronnen kan gelden. Beelden zijn niet uit deze bronnen overgenomen. Deze 22 korte fragmenten staan naast, niet in de plaats van, de dertig langere informatieve 1F–2F-teksten.
+
+### Leerjaar 1: gebruik na de redactieronde
+
+- De 30 geschreven informatieve oefenteksten houden hun vaste ID en alinea’s. `tussenkopjes[i]` hoort vóór alinea `i`; `null` betekent geen kopje. Toon deze kopjes bij oriënterend lezen. De 22 `authentieke_leestekst_ids` verwijzen naar de bestaande bronfragmenten (korte 1F en Op weg naar 1F), niet naar door AI geschreven teksten.
+- De 40 woordraad- en 40 tekstdoelkaarten blijven herkenbaar als geschreven oefenmateriaal. In `taal_herkennen.items` staan acht nieuwe oefenbetogen met een standpunt, controleerbaar feit in een fictieve situatie en twee à drie argumenten. Verder acht registerparen (`paar_id` verbindt formeel en informeel) en zestig vaste formuleringen, verdeeld over dertig uitdrukkingen en dertig spreekwoorden.
+- Gebruik voor leerjaar 1 uitsluitend `taal_herkennen.items`. Eerdere echte bronvoorbeelden blijven met hun originele ID’s in `taal_herkennen.verdieping`; deze zijn niet nodig voor de instaproute.
+- `redactiestatus: inhoud_gecontroleerd` betekent dat inhoud en voorbeelden redactioneel zijn nagelopen. `docentreview_nodig: true` blijft staan tot een docent de moeilijkheid, didactiek en nakijkvorm heeft beoordeeld. Dit is geen vrijgavevoorwaarde voor de proefversie.

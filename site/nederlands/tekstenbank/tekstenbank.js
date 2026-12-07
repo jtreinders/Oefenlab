@@ -36,11 +36,12 @@ function verwijzing(url, label, klasse = '') {
   return a;
 }
 
-function inhoud(tekst) {
+function inhoud(tekst, tussenkopjes = []) {
   const div = maak('div', '', 'tb-inhoud');
-  for (const alinea of tekst.trim().split(/\n(?:\s*\n)+/u)) {
+  tekst.trim().split(/\n(?:\s*\n)+/u).forEach((alinea, i) => {
+    if (tussenkopjes[i]) div.append(maak('h3', tussenkopjes[i], 'tb-tussenkop'));
     if (alinea) div.append(maak('p', alinea));
-  }
+  });
   return div;
 }
 
@@ -59,6 +60,7 @@ function bouwKaart(r, openen) {
   const tel = Number.isFinite(r.woorden) ? r.woorden + ' woorden' : '';
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
+  if (r.herkomst === 'originele oefentekst') sub.append(maak('span', 'Oefentekst', 'tb-badge'));
   sub.append(document.createTextNode(genre + tel));
   if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
@@ -83,7 +85,7 @@ function bouwKaart(r, openen) {
       figuur.append(img, maak('figcaption', kunstenaar));
       lezer.append(figuur);
     }
-    lezer.append(inhoud(r.tekst));
+    lezer.append(inhoud(r.tekst, r.tussenkopjes));
     if (r.woordsteun) {
       const hulp = maak('details', '', 'tb-origineel');
       hulp.append(maak('summary', 'Extra leeshulp'), maak('p', r.woordsteun, 'tb-details'));

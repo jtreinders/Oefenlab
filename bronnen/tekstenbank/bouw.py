@@ -18,7 +18,7 @@ SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel'
               'versie_url', 'bewerkers_url', 'auteursvermelding', 'afbeelding', 'woorden',
               'lengteklasse', 'auteur', 'publicatiejaar', 'onderwijsstatus', 'bewerkingen',
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
-              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun')
+              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun', 'tussenkopjes')
 
 
 def eisen(ok, msg):
@@ -73,6 +73,12 @@ def bouw():
         if r.get('leesselectie') == 'op-weg-1f':
             eisen(r['referentieniveau_inschatting'] is None and r.get('woordsteun'),
                   f'{id_}: op weg naar 1F is een leesroute, geen niveau')
+        if r.get('leesselectie') == 'leerjaar-1-informatief':
+            kopjes = r.get('tussenkopjes')
+            eisen(isinstance(kopjes, list) and len(kopjes) == len(r['tekst'].split('\n\n'))
+                  and all(k is None or isinstance(k, str) and k.strip() for k in kopjes)
+                  and sum(bool(k) for k in kopjes) >= 2,
+                  f'{id_}: tussenkopjes ontbreken of sluiten niet aan op de alinea’s')
         if not r['publiceren_op_site']:
             continue
         x = {k: r[k] for k in SITEVELDEN if r.get(k) is not None}
