@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organische reacties</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/organische-reacties/index.html">
+<meta name="description" content="Reactietypen in de koolstofchemie: substitutie, additie, eliminatie, kraken, verbranding en oxidatie van alkanolen, met structuurformules van beginstoffen en producten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.ng-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.ng-beeld[hidden]{display:none}
+.ng-svg{width:100%;height:100%}
+.ng-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.ng-b{stroke:#1b1b1b;stroke-width:1.8}
+.ng-c{font-size:17px;font-weight:700;fill:#1b1b1b}.ng-h{font-size:16px;fill:#4b5563}.ng-x{font-size:17px;font-weight:700;fill:#1b1b1b}
+.ng-sub{font-size:.72em;baseline-shift:sub}
+.ng-keten{fill:none;stroke:var(--vak,#6d28d9);stroke-opacity:.2;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.ng-keten1{fill:var(--vak,#6d28d9);fill-opacity:.2}
+.ng-nr{font-size:13px;font-weight:700;fill:var(--vak,#6d28d9)}
+.ng-noot{font-size:11px;fill:#4b5563}
+.ng-ster{font-size:24px;font-weight:700;fill:var(--vak,#6d28d9)}.ng-wig{fill:#1b1b1b}.ng-spiegel{stroke:#4b5563;stroke-dasharray:6 5;stroke-width:1.5}.ng-titel{font-size:15px;font-weight:700;fill:#1b1b1b}
+.ng-twee{width:100%;height:100%;display:grid;grid-template-rows:minmax(0,3fr) minmax(0,2fr);gap:4px}.ng-twee>div{min-height:0;display:flex;align-items:center;justify-content:center}.ng-twee .lbl{font-size:.85rem;color:#4b5563;text-align:center}
+.choices.svgkeuze{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices.svgkeuze .choice{padding:6px;min-height:110px;background:#fff}
+.optsvg{display:block;width:100%}.optsvg svg{width:100%;height:auto;max-height:170px}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.uitwerking{line-height:1.55;overflow-wrap:anywhere}
+.uitwerking li{margin:.25em 0}
+.naamgroot{font-size:1.45rem;font-weight:700;color:var(--vak,#6d28d9);overflow-wrap:anywhere;margin:.2em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vrijform label,.vrijform legend{font-weight:700;font-size:.95rem}
+.vrijform select{width:100%;min-height:44px}
+.bindrij{border:1px solid var(--line,#d6d3c9);border-radius:10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:0}
+.bindrij label{display:grid;gap:2px;font-weight:400}
+.bindrij select{width:auto;min-width:7.5em}
+.glijst{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.glijst li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line,#e5e2d8)}
+.glijst .link{min-height:44px}
+input.naamin{flex:1 1 14em;min-width:0}
+@media (max-width:880px){body.vraag-actief .stage{height:240px}}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}.choices.svgkeuze{grid-template-columns:1fr}}
+.or-schema{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;width:100%}
+.or-kol{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.or-stof{margin:0;display:flex;flex-direction:column;align-items:center;width:100%}
+.or-stof .ng-svg{width:100%;height:auto;max-height:150px}
+.or-stof figcaption{font-weight:700;color:var(--vak,#6d28d9);text-align:center;overflow-wrap:anywhere}
+.or-pijl{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:9em}
+.or-arrow{font-size:2rem;line-height:1}.or-reagens{font-weight:700}.or-vw{font-size:.8rem;color:#4b5563}
+.or-of{font-weight:700;color:#4b5563}
+.or-vgl{font-weight:700;text-align:center;overflow-wrap:anywhere;margin:.3em 0}.or-vgl.onder{grid-column:1/-1}
+#beeld.ng-beeld{flex-direction:column;overflow:auto}
+.seg.zes{flex-wrap:wrap}
+.choices.lang{grid-template-columns:1fr}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Organische reacties <small>wat gebeurt er met de moleculen?</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><a class="nivlink" href="../koolstof/">vmbo</a><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=organische-reacties">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Reactieschema">
+      <div class="stage" id="stage"><div class="ng-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en keuzes</summary>
+    <p><b>Aansluiting.</b> Reactietypen in de koolstofchemie voor havo en vwo bovenbouw: substitutie (alkaan + halogeen onder licht), additie (H₂, Cl₂, Br₂, HCl, HBr en H₂O aan een C=C), eliminatie (alkanol → alkeen + water), kraken, volledige en onvolledige verbranding kloppend maken, en voor vwo de oxidatie van primaire, secundaire en tertiaire alkanolen. Condensatie en hydrolyse staan in <a href="../polymeren/">Polymeren</a>; reactiemechanismen op hbo-niveau in het lab Reactiemechanismen.</p>
+    <p><b>Het model.</b> Beginstoffen en producten zijn structuren uit de naamgevingsmotor van <a href="../naamgeving/">Organische naamgeving</a>; namen, formules en tekeningen komen daaruit. Bij substitutie, additie aan een niet-symmetrisch alkeen en eliminatie toont het lab alle mogelijke producten (geen voorspelling van de hoofdproduct-verhouding, geen regel van Markovnikov). Verbrandingsvergelijkingen worden met de kleinste gehele coëfficiënten kloppend gemaakt.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>orgreacties-…</code>).</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen.</p>
+<p>Scheikunde · Koolstofchemie · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt het type van een organische reactie herkennen.</li><li>Je kunt de producten van substitutie, additie en eliminatie geven.</li><li>Je kunt kraak- en verbrandingsreacties kloppend opschrijven.</li><li>Je kunt de oxidatie van primaire, secundaire en tertiaire alkanolen beschrijven (vwo).</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/koolstof/index.html">Aardolie en kunststoffen</a></li><li><a href="../../scheikunde/naamgeving/index.html">Organische naamgeving</a></li><li><a href="../../scheikunde/polymeren/index.html">Polymeren</a></li><li><a href="../../scheikunde/biochemie/index.html">Chemie van het leven</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

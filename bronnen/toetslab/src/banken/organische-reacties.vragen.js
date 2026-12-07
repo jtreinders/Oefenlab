@@ -1,0 +1,39 @@
+/* Vragenbank: Organische reacties (scheikunde, havo/vwo bovenbouw)
+   Eigen vragen bij het lab Organische reacties: substitutie, additie, eliminatie,
+   kraken, verbranding en oxidatie van alkanolen.
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const L=['../scheikunde/organische-reacties/','Oefen dit bij Organische reacties'];
+
+TOETSLAB.add({
+ foutsoorten:{
+  type:{t:'Je verwart additie, substitutie en eliminatie',tip:'Additie: C=C verdwijnt, één product. Substitutie: H vervangen, ook HX. Eliminatie: C=C ontstaat.'},
+  kloppend:{t:'Je maakt de verbranding niet goed kloppend',tip:'Eerst C met CO₂, dan H met H₂O, dan O met O₂.'},
+ },
+ id:'organische-reacties', vak:'scheikunde', titel:'Organische reacties', jaren:[4,5], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},
+ omschrijving:'Substitutie, additie, eliminatie, kraken, verbranding en oxidatie van alkanolen.',
+ leerdoelen:[
+  {id:'type',t:'Je kunt het type van een organische reactie herkennen.',lab:L},
+  {id:'add',t:'Je kunt de producten van substitutie, additie en eliminatie geven.',lab:L},
+  {id:'krak',t:'Je kunt kraak- en verbrandingsreacties kloppend opschrijven.',lab:L},
+  {id:'ox',t:'Je kunt de oxidatie van primaire, secundaire en tertiaire alkanolen beschrijven (vwo).',lab:L},
+ ],
+ vragen:[
+ {id:'or01',rtti:'R',ld:'type',type:'mc',q:'Wat voor reactie is C₂H₄ + Br₂ → C₂H₄Br₂?',opts:['additie','substitutie','eliminatie','kraken'],a:0,ftag:{1:'type',2:'type'},uitleg:'Br₂ koppelt aan de dubbele binding; er ontstaat één product.'},
+ {id:'or02',rtti:'R',ld:'type',type:'mc',q:'Wat voor reactie is CH₄ + Cl₂ → CH₃Cl + HCl?',opts:['substitutie','additie','eliminatie','condensatie'],a:0,ftag:{1:'type'},uitleg:'Een H wordt vervangen door Cl; er ontstaat ook HCl.'},
+ {id:'or03',rtti:'T1',ld:'type',type:'mc',q:'Wat voor reactie is C₂H₆O → C₂H₄ + H₂O?',opts:['eliminatie','additie','substitutie','verbranding'],a:0,ftag:{1:'type'},uitleg:'Water wordt afgesplitst en er ontstaat een C=C.'},
+ {id:'or04',rtti:'T1',ld:'type',type:'mc',q:'Hoe toon je aan dat een stof een C=C bevat?',opts:['Broomwater ontkleurt','Kalkwater wordt troebel','Er ontstaat een neerslag met zilvernitraat','De stof geleidt stroom'],a:0,uitleg:'Broom addeert aan de C=C; de bruine kleur verdwijnt.'},
+ {id:'or05',rtti:'T1',ld:'add',type:'mc',q:'Welke producten kunnen ontstaan als propeen met water reageert?',opts:['propaan-1-ol en propaan-2-ol','alleen propaan-1-ol','propanon','propaan'],a:0,uitleg:'De OH kan op C1 of C2 komen.'},
+ {id:'or06',rtti:'T2',ld:'add',type:'getal',q:'Hoeveel verschillende monochlooralkanen kunnen ontstaan bij de substitutie van butaan met chloor?',a:2,tol:0,uitleg:'1-chloorbutaan en 2-chloorbutaan; C3 en C4 geven dezelfde stoffen.'},
+ {id:'or07',rtti:'T1',ld:'add',type:'mc',q:'Welk alkeen ontstaat bij de eliminatie van water uit propaan-1-ol?',opts:['propeen','etheen','but-1-een','propaan'],a:0,uitleg:'De keten blijft drie C-atomen lang; er ontstaat een C=C.'},
+ {id:'or08',rtti:'T2',ld:'add',type:'mc',q:'Welk product ontstaat bij de additie van HBr aan but-2-een?',opts:['2-broombutaan','1-broombutaan','2,3-dibroombutaan','broombuteen'],a:0,uitleg:'But-2-een is symmetrisch: beide plaatsen geven 2-broombutaan.'},
+ {id:'or09',rtti:'T1',ld:'krak',type:'mc',q:'C₁₂H₂₆ wordt gekraakt tot C₈H₁₈ en nog een stof. Welke?',opts:['C₄H₈','C₄H₁₀','C₄H₆','C₅H₁₀'],a:0,uitleg:'C₁₂H₂₆ − C₈H₁₈ = C₄H₈, een alkeen.'},
+ {id:'or10',rtti:'T2',ld:'krak',type:'getal',q:'Maak kloppend: C₃H₈ + … O₂ → 3 CO₂ + 4 H₂O. Hoeveel O₂?',a:5,tol:0,ftag:'kloppend',uitleg:'Rechts 6 + 4 = 10 O-atomen: 5 O₂.'},
+ {id:'or11',rtti:'T2',ld:'krak',type:'getal',q:'Maak kloppend: 2 C₈H₁₈ + … O₂ → 16 CO₂ + 18 H₂O. Hoeveel O₂?',a:25,tol:0,ftag:'kloppend',uitleg:'Rechts 32 + 18 = 50 O-atomen: 25 O₂.'},
+ {id:'or12',rtti:'T1',ld:'krak',type:'mc',q:'Wat ontstaat er bij onvolledige verbranding van aardgas?',opts:['koolstofmonoxide en water','koolstofdioxide en waterstof','alleen water','methaan en zuurstof'],a:0,uitleg:'Bij te weinig zuurstof ontstaat CO (of roet) in plaats van CO₂.'},
+ {id:'or13',rtti:'T1',ld:'ox',type:'mc',q:'Wat ontstaat bij de oxidatie van propaan-2-ol?',opts:['propanon','propanal','propaanzuur','er gebeurt niets'],a:0,uitleg:'Een secundair alkanol wordt een keton.'},
+ {id:'or14',rtti:'T2',ld:'ox',type:'mc',q:'Welk alkanol wordt niet geoxideerd door aangezuurd kaliumdichromaat?',opts:['2-methylpropaan-2-ol','propaan-1-ol','butaan-2-ol','ethanol'],a:0,uitleg:'Een tertiair alkanol heeft geen H aan het C-atoom met de OH.'},
+ {id:'or15',rtti:'T1',ld:'ox',type:'mc',q:'Ethanol wordt volledig geoxideerd. Wat ontstaat er uiteindelijk?',opts:['ethaanzuur','ethanal','ethaan','etheen'],a:0,uitleg:'Primair alkanol → aldehyde (ethanal) → alkaanzuur (ethaanzuur, azijnzuur).'},
+ ]
+});
+})();

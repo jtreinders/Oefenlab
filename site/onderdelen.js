@@ -1180,6 +1180,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Organische reacties",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen.",
+    plaatje: "img/organische-reacties.jpg",
+    bestand: "scheikunde/organische-reacties/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "koolstof",
     titel: "Polymeren",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
