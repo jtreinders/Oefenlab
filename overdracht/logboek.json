@@ -4203,5 +4203,26 @@
       "toetslab/banken/aromatische-substitutie.vragen.js",
       "toetslab/banken/logische-schakelingen.vragen.js"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-redactieronde-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: duidelijkere leesteksten voor leerjaar 1",
+    "omschrijving": "Gebruik de tussenkopjes om je te oriënteren. Het oefenmateriaal biedt korte betogen, formele en informele voorbeeldparen en zestig vaste uitdrukkingen en spreekwoorden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1168
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
   }
 ]

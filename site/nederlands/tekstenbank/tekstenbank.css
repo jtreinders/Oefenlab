@@ -22,6 +22,7 @@
 .tb-lezen{padding:1rem;min-width:0}
 .tb-inhoud{max-width:68ch;overflow-wrap:anywhere}
 .tb-inhoud p{white-space:pre-line;margin:0 0 .85rem}
+.tb-inhoud .tb-tussenkop{font-size:1.12rem;margin:1.15rem 0 .22rem;color:var(--ol-ink);line-height:1.3}
 .tb-art{display:table;max-width:100%;margin:1rem 0}
 .tb-art img{height:auto;max-height:490px;object-fit:contain;display:block;margin:auto}
 .tb-art figcaption{font-size:.85rem;color:var(--ol-soft)}

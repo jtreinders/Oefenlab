@@ -97,3 +97,37 @@ test('korte 1F-teksten en op weg naar 1F blijven verschillende leesroutes', asyn
   assert.equal(zoek(index, {selectie:'op-weg-1f', niveau:'1F'}).length, 0);
   assert([...kort, ...opstap].every(r => r.bron_url && r.licentie_bewijs_url));
 });
+
+test('bruikbare tussenkopjes en authentieke alternatieven voor leerjaar 1', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const alle = JSON.parse(await readFile(new URL('data/tekstenbank.json', basis), 'utf8'));
+  const pack = JSON.parse(await readFile(new URL('data/leerjaar-1.json', basis), 'utf8'));
+  const teksten = new Map(alle.teksten.map(r => [r.id, r]));
+  for (const id of pack.leestekst_ids) {
+    const tekst = teksten.get(id);
+    assert.equal(tekst.herkomst, 'originele oefentekst');
+    assert.equal(tekst.tussenkopjes.length, tekst.tekst.split('\n\n').length);
+    assert.equal(tekst.tussenkopjes.filter(Boolean).length, 2);
+  }
+  assert.equal(pack.authentieke_leestekst_ids.length, 22);
+  assert(pack.authentieke_leestekst_ids.every(id => teksten.get(id).herkomst === 'authentiek'));
+  const ui = await readFile(new URL('tekstenbank.js', basis), 'utf8');
+  assert.match(ui, /maak\('h3', tussenkopjes\[i\]/);
+  assert.match(ui, /originele oefentekst.*maak\('span', 'Oefentekst'/);
+});
+
+test('Taal herkennen: korte betogen, registerparen en 60 vaste formuleringen', async () => {
+  const url = new URL('../../site/nederlands/tekstenbank/data/leerjaar-1.json', import.meta.url);
+  const {taal_herkennen: bank} = JSON.parse(await readFile(url, 'utf8'));
+  assert.equal(bank.items.length, 84);
+  assert.equal(bank.verdieping.length, 16);
+  assert(bank.items.every(r => r.docentreview_nodig && r.redactiestatus === 'inhoud_gecontroleerd'));
+  const betogen = bank.items.filter(r => r.type === 'betoog');
+  assert.equal(betogen.length, 8);
+  assert(betogen.every(r => r.argumenten.length >= 2 && r.argumenten.length <= 3 &&
+    r.tekst.includes(r.feit) && r.tekst.includes(r.standpunt)));
+  const paren = bank.items.filter(r => r.paar_id);
+  assert.equal(new Set(paren.map(r => r.paar_id)).size, 8);
+  assert(paren.every(r => paren.some(s => s.paar_id === r.paar_id && s.type !== r.type)));
+  assert.equal(new Set(bank.items.filter(r => r.lemma).map(r => r.lemma.toLowerCase())).size, 60);
+});

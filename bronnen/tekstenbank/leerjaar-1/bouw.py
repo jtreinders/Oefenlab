@@ -57,17 +57,54 @@ def build():
             and 4 <= len(r['tekst'].split('\n\n')) <= 6 for r in lees), 'Leestekst buiten het gevraagde profiel')
     taal = json.loads((HERE / 'taal-herkennen.json').read_text(encoding='utf-8'))
     items = taal['items']
-    eis(Counter(r['type'] for r in items) == {'betoog':8,'uitdrukking':12,'spreekwoord':8,'formeel':8},
+    verdeling = {'betoog':8, 'uitdrukking':30, 'spreekwoord':30, 'formeel':8, 'informeel':8}
+    eis(Counter(r['type'] for r in items) == verdeling == taal['recordaantallen'],
         'Onjuiste verdeling bij Taal herkennen')
-    eis(len({r['id'] for r in items}) == 36, 'Dubbele Taal-herkennen-ID')
+    verdieping = taal['verdieping']
+    eis(Counter(r['type'] for r in verdieping) == {'betoog':8, 'formeel':8},
+        'Bronvoorbeelden voor verdieping zijn niet behouden')
+    eis(len({r['id'] for r in items + verdieping}) == len(items + verdieping), 'Dubbele Taal-herkennen-ID')
+    paren = {}
+    lemma = set()
     for r in items:
+        eis(r['docentreview_nodig'] is True and r['redactiestatus'] == 'inhoud_gecontroleerd',
+            f"Redactie en docentreview apart vermelden: {r['id']}")
+        eis(r['referentieniveau_inschatting'] in ('1F', '1F–2F', '2F'), f"Te hoog instapniveau: {r['id']}")
+        if r['type'] == 'betoog':
+            eis(r['woorden'] >= 50 and len(r['tekst'].split('\n\n')) >= 2
+                and 2 <= len(set(r['argumenten'])) <= 3,
+                f"Betoog mist opbouw of argumenten: {r['id']}")
+            eis(all(x in r['tekst'] for x in [r['standpunt'], r['feit'], *r['argumenten']])
+                and r['feit'] not in [r['standpunt'], *r['argumenten']]
+                and r['standpunt'] not in r['argumenten'], f"Feit, standpunt of argument niet vindbaar: {r['id']}")
+        if r['type'] in ('formeel', 'informeel'):
+            paren.setdefault(r['paar_id'], []).append(r)
+        if r['type'] in ('uitdrukking','spreekwoord'):
+            sleutel = r['lemma'].casefold().rstrip('.')
+            eis(sleutel not in lemma and r['doelfrase_in_tekst'].casefold() in r['tekst'].casefold(),
+                f"Dubbele of onvindbare formulering: {r['id']}")
+            lemma.add(sleutel)
+    eis(len(paren) == 8 and all(sorted(r['type'] for r in paar) == ['formeel','informeel']
+        and len({r['situatie'] for r in paar}) == 1
+        and len({r['tekst'] for r in paar}) == 2 for paar in paren.values()),
+        'Elk registerpaar heeft twee versies van dezelfde situatie nodig')
+    for r in items + verdieping:
         url = r['bron'].get('url') or ''
         eis(not re.search(r'/toespraak-|/spreektekst-', url), f"Toespraak in de leerjaarselectie: {r['id']}")
-        eis(r['opdracht']['vraag'] and r['opdracht']['modelantwoord'] and r['opdracht']['feedback']
-            and r['rechten']['bewijs_url'].startswith('https://'), f"Onvolledig item: {r['id']}")
+        eis(all(r['opdracht'].get(k) for k in ('vraag', 'modelantwoord', 'feedback')),
+            f"Onvolledig item: {r['id']}")
+        eigen_context = r['rechten']['status'] in {'oorspronkelijke-redactionele-oefentekst',
+                                                   'traditionele-formulering-eigen-context'}
+        eis((r['rechten'].get('bewijs_url') or '').startswith('https://') or
+            eigen_context and r['uitgeschreven_brontekst'] is False, f"Ontbrekend rechtenbewijs: {r['id']}")
         if r['publicatievorm'] == 'authentieke-brief-link-only':
             eis(r['tekst'] is None and url.startswith('https://'), f"Brief alleen via bron tonen: {r['id']}")
+    authentiek = [r for r in main if r.get('leesselectie') in ('korte-1f', 'op-weg-1f')
+                  and r.get('herkomst') == 'authentiek']
+    eis(len(authentiek) == 22 and all(r.get('licentie_bewijs_url') for r in authentiek),
+        'Verwacht 22 authentieke, aantoonbaar herbruikbare alternatieven')
     return {'schema_versie': 1, 'leerjaar': 1, 'leestekst_ids': [r['id'] for r in lees],
+            'authentieke_leestekst_ids': [r['id'] for r in authentiek],
             'woordraden': w, 'tekstdoel': t, 'taal_herkennen': taal}
 
 if __name__ == '__main__':
