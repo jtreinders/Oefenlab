@@ -4000,5 +4000,26 @@
       "rekenen/cijferen.js",
       "wiskunde/rekenlab/extern.mjs"
     ]
+  },
+  {
+    "id": "nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",
+    "omschrijving": "Elf nieuwe onderdelen voor Nederlands: persoonsvorm in de tegenwoordige tijd, sterk of zwak, verleden tijd, onregelmatige werkwoorden, voltooid deelwoord, d of t, meervouden, verkleinwoorden, bijvoeglijk naamwoord en hoofdletters. Bij werkwoordspelling loop je het schema stap voor stap door.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/index.html",
+      "nederlands/spelling/pv-tegenwoordige-tijd.js",
+      "nederlands/spelling/hoofdletters-leestekens.js",
+      "nederlands/spelling/schema-werkwoordspelling.js",
+      "gedeeld/taallab.js"
+    ]
   }
 ]

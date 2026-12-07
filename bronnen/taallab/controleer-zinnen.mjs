@@ -13,8 +13,33 @@ const STERKREGEL = { fahren: 'a', schlafen: 'a', tragen: 'a', waschen: 'a', fall
 const MODAAL = { können: de('kann kannst kann können könnt können'), müssen: de('muss musst muss müssen müsst müssen'), wollen: de('will willst will wollen wollt wollen'), dürfen: de('darf darfst darf dürfen dürft dürfen'), sollen: de('soll sollst soll sollen sollt sollen') };
 const inf = zin => (zin.match(/\(([^)]+)\)/) || [])[1];
 
+// ---------- Nederlands: werkwoordspelling ----------
+// Ik-vorm van elk gebruikt werkwoord; sterke werkwoorden: verleden tijd enkelvoud, meervoud en voltooid deelwoord.
+const IK = Object.fromEntries(('assisteren assisteer bakken bak beantwoorden beantwoord beginnen begin bellen bel bestellen bestel betalen betaal bezorgen bezorg blaffen blaf blijven blijf borstelen borstel bouwen bouw breken breek dansen dans dekken dek doen doe draaien draai dragen draag drinken drink durven durf eten eet fietsen fiets gaan ga gebruiken gebruik geven geef gooien gooi helpen help hopen hoop houden houd huren huur juichen juich kennen ken kiezen kies kijken kijk kletsen klets kloppen klop koken kook komen kom landen land laten laat lenen leen leren leer letten let leven leef lezen lees liggen lig lopen loop luisteren luister maken maak missen mis nemen neem oefenen oefen ontmoeten ontmoet openen open pakken pak plannen plan poetsen poets praten praat reizen reis rennen ren repareren repareer rijden rijd roepen roep ruiken ruik ruimen ruim schieten schiet schijnen schijn schilderen schilder schrijven schrijf schrikken schrik slapen slaap sluiten sluit snappen snap sneeuwen sneeuw snijden snijd spelen speel springen spring staan sta stoppen stop storen stoor sturen stuur twinkelen twinkel vallen val verbeteren verbeter verbouwen verbouw vergeten vergeet verhuizen verhuis verlaten verlaat verliezen verlies versieren versier vertellen vertel vertrekken vertrek verven verf verwachten verwacht vinden vind vliegen vlieg vloggen vlog voelen voel voetballen voetbal waaien waai wachten wacht wandelen wandel wassen was werken werk weten weet winnen win wonen woon worden word zetten zet zien zie zingen zing zitten zit zwemmen zwem').split(' ').reduce((a, w, i, l) => (i % 2 ? a : [...a, [w, l[i + 1]]]), []));
+const STERKNL = Object.fromEntries(('beginnen begon begonnen begonnen|blijven bleef bleven gebleven|breken brak braken gebroken|doen deed deden gedaan|dragen droeg droegen gedragen|drinken dronk dronken gedronken|eten at aten gegeten|gaan ging gingen gegaan|geven gaf gaven gegeven|helpen hielp hielpen geholpen|houden hield hielden gehouden|kiezen koos kozen gekozen|kijken keek keken gekeken|komen kwam kwamen gekomen|laten liet lieten gelaten|lezen las lazen gelezen|liggen lag lagen gelegen|lopen liep liepen gelopen|nemen nam namen genomen|rijden reed reden gereden|roepen riep riepen geroepen|ruiken rook roken geroken|schieten schoot schoten geschoten|schijnen scheen schenen geschenen|schrijven schreef schreven geschreven|schrikken schrok schrokken geschrokken|slapen sliep sliepen geslapen|sluiten sloot sloten gesloten|snijden sneed sneden gesneden|springen sprong sprongen gesprongen|staan stond stonden gestaan|vallen viel vielen gevallen|vergeten vergat vergaten vergeten|verlaten verliet verlieten verlaten|verliezen verloor verloren verloren|vinden vond vonden gevonden|vliegen vloog vlogen gevlogen|winnen won wonnen gewonnen|worden werd werden geworden|zien zag zagen gezien|zingen zong zongen gezongen|zitten zat zaten gezeten|zwemmen zwom zwommen gezwommen').split('|').map(r => { const [w, ...v] = r.split(' '); return [w, v]; }));
+const VOORVOEGSEL = new Set('beantwoorden bestellen betalen bezorgen gebruiken ontmoeten verbeteren verbouwen verhuizen versieren vertellen verwachten'.split(' '));
+const ONREG = { zijn: 'ben bent ben is zijn was waren', hebben: 'heb hebt heb heeft hebben had hadden', willen: 'wil wilt wil wil willen wilde wilden', kunnen: 'kan kunt kun kan kunnen kon konden', zullen: 'zal zult zul zal zullen zou zouden' };
+const ONREGCODE = ['tt-ik', 'tt-jij', 'tt-jij-achter', 'tt-hij', 'tt-mv', 'vt-ev', 'vt-mv'];
+const wwNl = z => { const w = (inf(z) || z.split(' ')[0]).split(',')[0].trim(); if (!IK[w] && !ONREG[w]) zeg(`werkwoord onbekend in de controle: ${w} (${z})`); return w; };
+const fok = w => { const st = w.slice(0, -2); return st.endsWith('ch') || 'txfksp'.includes(st.slice(-1)); };
+const zwakVt = (w, mv) => IK[w] + (fok(w) ? 'te' : 'de') + (mv ? 'n' : '');
+const ikT = w => IK[w].endsWith('t') ? IK[w] : IK[w] + 't';
+const NL = {
+  'nederlands/pv-tegenwoordige-tijd': (z, r, s) => { if (s.id === 'klik') return undefined; const w = wwNl(z), ik = IK[w] || '';
+    if ((r === 'dt') !== ik.endsWith('d') && ['t', 'dt'].includes(r)) return '(regel t/dt past niet bij de ik-vorm)'; if (r === 'al-t' && !ik.endsWith('t')) return '(ik-vorm eindigt niet op t)';
+    return { ik, 'jij-achter': ik, t: ikT(w), dt: ikT(w), 'al-t': ik, mv: w }[r]; },
+  'nederlands/sterk-zwak': (z, r, s) => { if (s.id === 'klik') return undefined; const w = wwNl(z); if ((r === 'sterk') !== !!STERKNL[w]) return '(sterk/zwak klopt niet met de woordenlijst)'; return s.id === 'kies' ? r : r === 'sterk' ? STERKNL[w][0] : zwakVt(w, false); },
+  'nederlands/verleden-tijd-zwak': (z, r, s, a) => { if (s.id === 'klik') return undefined; const w = wwNl(z); if (STERKNL[w]) return '(sterk werkwoord in zwak lab)';
+    const mv = r === 'vz' ? a.endsWith('n') : r.endsWith('n'); if (r === 'vz' ? !/[vz]en$/.test(w) : (r.startsWith('te') !== fok(w))) return '(regel past niet bij ’t ex-fokschaap)'; return zwakVt(w, mv); },
+  'nederlands/verleden-tijd-sterk': (z, r, s) => { if (s.id === 'klik') return undefined; const w = wwNl(z), v = STERKNL[w]; if (!v) return '(geen sterk werkwoord)'; if (r === 'dt' && !/[dt]$/.test(v[0])) return '(dt-regel, maar geen d of t)'; return r === 'mv' ? v[1] : v[0]; },
+  'nederlands/onregelmatige-werkwoorden': (z, r, s) => { if (s.id === 'klik') return undefined; const w = wwNl(z); if (!ONREG[w]) return '(geen onregelmatig werkwoord)'; if (/verleden tijd/.test(z) !== r.startsWith('vt')) return '(tijd past niet bij regel)'; return ONREG[w].split(' ')[ONREGCODE.indexOf(r)]; },
+  'nederlands/voltooid-deelwoord': (z, r, s) => { if (s.id === 'klik') return undefined; const w = wwNl(z); if (STERKNL[w]) return r === 'vd-sterk' ? STERKNL[w][2] : '(sterk werkwoord)'; if (r === 'vd-sterk') return '(zwak werkwoord)';
+    if ((r === 'vd-voor') !== VOORVOEGSEL.has(w)) return '(voorvoegsel klopt niet)'; const ik = IK[w], eind = fok(w) ? 't' : 'd'; if (r !== 'vd-voor' && r !== 'vd-' + eind) return '(d/t-regel klopt niet)'; return (VOORVOEGSEL.has(w) ? '' : 'ge') + ik + (ik.endsWith(eind) ? '' : eind); }
+};
+
 // Per lab: geeft het verwachte antwoord (of undefined als er niets te controleren is).
 const VERWACHT = {
+  ...NL,
   'engels/to-be': (z, r) => ({ i: 'am', ev: 'is', mv: 'are' })[r],
   'engels/a-an': (z, r) => r.endsWith('an') ? 'an' : 'a',
   'frans/lidwoorden': (z, r, s) => s.id === 'kies' ? { m: 'le', v: 'la', kl: "l'", mv: 'les' }[r] : { m: 'un', v: 'une', mv: 'des' }[r],
@@ -50,12 +75,12 @@ const VERWACHT = {
   'duits/scheidbare-werkwoorden': (z, r, s, a) => { if (s.id === 'klik') return undefined; const v = inf(z), voor = a.split('+').pop(); return v.startsWith(voor) ? a : '(voorvoegsel past niet)'; }
 };
 
-for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new URL(`${vak}/grammatica/`, SITE)).filter(n => n.endsWith('.js') && !n.endsWith('.tatoeba.js'))) {
-  const id = `${vak}/${f.slice(0, -3)}`, L = (await import(new URL(`${vak}/grammatica/${f}`, SITE))).default;
+for (const [vak, map] of [['engels', 'grammatica'], ['frans', 'grammatica'], ['duits', 'grammatica'], ['nederlands', 'spelling']]) for (const f of readdirSync(new URL(`${vak}/${map}/`, SITE)).filter(n => n.endsWith('.js') && !n.endsWith('.tatoeba.js') && !n.startsWith('schema-'))) {
+  const id = `${vak}/${f.slice(0, -3)}`, L = (await import(new URL(`${vak}/${map}/${f}`, SITE))).default;
   for (const veld of ['wat', 'stappen', 'letop', 'voorbeelden']) if (!L.uitleg?.[veld]?.length) zeg(`${id}: uitleg.${veld} ontbreekt`);
   if (L.stappen.length !== 3 || L.stappen.some(s => !['klik', 'kies', 'vul', 'orden'].includes(s.vorm)) || new Set(L.stappen.map(s => s.id)).size !== 3) zeg(`${id}: stappen`);
   // Zinnen uit Tatoeba (<lab>.tatoeba.js) gaan door dezelfde controles; ze tellen niet mee voor het minimum van eigen zinnen.
-  const X = existsSync(new URL(`${vak}/grammatica/${f.slice(0, -3)}.tatoeba.js`, SITE)) ? (await import(new URL(`${vak}/grammatica/${f.slice(0, -3)}.tatoeba.js`, SITE))).default : {};
+  const X = existsSync(new URL(`${vak}/${map}/${f.slice(0, -3)}.tatoeba.js`, SITE)) ? (await import(new URL(`${vak}/${map}/${f.slice(0, -3)}.tatoeba.js`, SITE))).default : {};
   for (const [sid, rij] of Object.entries(X)) { if (!L.stappen.some(s => s.id === sid)) zeg(`${id}: Tatoeba-stap '${sid}' bestaat niet`); for (const t of rij) if (t.length !== 5 || !t[1] || !Number.isInteger(t[2]) || !Number.isInteger(t[4]) || /[<>|]/.test(t[1] + t[3])) zeg(`${id}: Tatoeba-zin onvolledig: ${t}`); }
   for (const s of L.stappen) {
     if (s.zinnen.length < 20 && (s.eigen ??= s.zinnen.length) < 20) zeg(`${id}/${s.id}: ${s.zinnen.length} zinnen (minstens 20)`);
@@ -74,7 +99,8 @@ for (const vak of ['engels', 'frans', 'duits']) for (const f of readdirSync(new 
       if (s.vorm === 'kies' && (!op || !op.includes(a) || new Set(op).size !== op.length)) zeg(`${id}: keuzes ${z}`);
       if (['frans/delend-lidwoord', 'frans/a-de-lidwoord', 'frans/lidwoorden'].includes(id)) { const m = (zin.match(/\((m|v|mv)\)/) || [])[1], na = zin.split('___ ')[1] || ''; if (m && ((m === 'mv') !== (r === 'mv') || (!(id === 'frans/lidwoorden' && s.id === 'vul') && (r === 'kl') !== (m !== 'mv' && klinkerFr(na))) || (r === 'm' && m !== 'm') || (r === 'v' && m !== 'v'))) zeg(`${id}: (m)/(v)/(mv) past niet bij regel of beginletter: ${z}`); }
       const verw = VERWACHT[id]?.(zin, r, s, a);
-      if (verw !== undefined && verw !== a) zeg(`${id}/${s.id}: verwacht '${verw}', staat '${a}': ${z}`);
+      const eerste = vak === 'nederlands' ? a.split('/')[0].toLowerCase() : a;   // Nederlands: eerste antwoord is de verzorgde vorm; hoofdletter vooraan telt niet
+      if (verw !== undefined && verw !== eerste) zeg(`${id}/${s.id}: verwacht '${verw}', staat '${a}': ${z}`);
     }
   }
 }

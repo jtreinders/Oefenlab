@@ -462,6 +462,9 @@ window.LEREN_LABS = [
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
 
+  { id: 'nederlands-spelling', titel: 'Spelling: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-onderbouw', ld: ['tegenwoordige-tijd', 'verleden-tijd', 'deelwoorden', 'hoofdletters'] }] },
+
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },
 

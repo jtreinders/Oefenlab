@@ -1,4 +1,4 @@
-// Taallab — gedeelde motor voor de kleine grammaticalabs van Engels, Frans en Duits (één onderdeel per lab).
+// Taallab — gedeelde motor voor de kleine grammaticalabs van Engels, Frans en Duits en de spellinglabs van Nederlands (één onderdeel per lab).
 // Een lab = een html-bestand met <body data-lab="to-be"> en een databestand <lab>.js met uitleg en zinnen.
 // Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
@@ -52,6 +52,8 @@ const maakStappen = () => LAB.stappen.map((s, i) => {
 });
 const bronRegel = b => `Zin: Tatoeba nr. ${b.nr}${b.maker ? ` (${esc(b.maker)})` : ''}, vertaling nr. ${b.nlNr}. Licentie CC BY 2.0 FR.`;
 const norm = t => t.trim().toLowerCase().replace(/[’`´]/g, "'").replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ');
+// Stap met exact: true (bijvoorbeeld hoofdletters oefenen): hoofdletters tellen wel mee.
+const normExact = t => t.trim().replace(/[’`´]/g, "'").replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ');
 const TEKENS = { fr: ['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ô', 'ë', 'ï', 'œ'], de: ['ä', 'ö', 'ü', 'ß'] }[taal] || [];
 const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -116,6 +118,24 @@ function tekenZin(item, stap, q) {
   $('#caption').innerHTML = klaar && LAB.regels[item.regel] ? `<div class="f">Regel</div><div class="hand">${LAB.regels[item.regel]}</div>` : '';
 }
 const hoofd = (t, i, x) => i === 0 && !x?.voor ? t[0].toUpperCase() + t.slice(1) : t;      // een antwoord vooraan in de zin krijgt een hoofdletter
+// Beslisboom in Uitleg (optioneel): LAB.uitleg.boom = { titel, start, knopen: { id: { vraag, uitleg?, opties: [[tekst, naar], …] } of { eind } } }.
+let boomPad = null;
+function renderBoom(b) {
+  if (!boomPad || !b.knopen[boomPad[0]?.id]) boomPad = [{ id: b.start }];
+  const stappen = boomPad.map((p, i) => {
+    const k = b.knopen[p.id], laatste = i === boomPad.length - 1;
+    if (k.eind) return `<li class="boom-eind"><span class="boom-mk" aria-hidden="true">✓</span><div tabindex="-1" class="boom-nu">${k.eind}</div></li>`;
+    if (!laatste) return `<li class="boom-klaar"><span class="boom-mk" aria-hidden="true">${i + 1}</span><div><span>${k.vraag}</span> <b>${esc(p.keuze)}</b></div></li>`;
+    return `<li class="boom-vraag"><span class="boom-mk" aria-hidden="true">${i + 1}</span><div><p class="boom-nu" tabindex="-1"><b>${k.vraag}</b></p>${k.uitleg ? `<p class="small">${k.uitleg}</p>` : ''}<div class="opts" role="group" aria-label="Kies een antwoord">${k.opties.map(([t], j) => `<button type="button" class="opt" data-boom="${j}">${esc(t)}</button>`).join('')}</div></div></li>`;
+  }).join('');
+  return `<section class="card naslag boom"><h2>${esc(b.titel || 'Loop het schema door')}</h2><p class="small">Kies bij elke vraag een antwoord. Zo kom je stap voor stap bij de goede vorm.</p><ol class="boomlijst">${stappen}</ol>${boomPad.length > 1 ? '<div class="actions"><button type="button" class="btn sec" id="boom-terug">← Stap terug</button><button type="button" class="btn sec" id="boom-opnieuw">Opnieuw</button></div>' : ''}</section>`;
+}
+function bindBoom(b) {
+  const naar = () => { render(); [...document.querySelectorAll('.boom .boom-nu')].pop()?.focus(); };
+  document.querySelectorAll('[data-boom]').forEach(k => k.onclick = () => { const nu = boomPad[boomPad.length - 1], [t, doel] = b.knopen[nu.id].opties[+k.dataset.boom]; nu.keuze = t; boomPad.push({ id: doel }); naar(); });
+  $('#boom-terug') && ($('#boom-terug').onclick = () => { boomPad.pop(); delete boomPad[boomPad.length - 1].keuze; naar(); });
+  $('#boom-opnieuw') && ($('#boom-opnieuw').onclick = () => { boomPad = null; naar(); });
+}
 const zinTekst = (item, metAntwoord) => item.stukken ? (metAntwoord ? item.antwoord[0][0] + item.eind : [...item.stukken].sort((a, b) => a.localeCompare(b)).join(' · ')) : item.woorden.map((x, i) => (x.gat ? (x.voor || '') + (metAntwoord ? hoofd(item.antwoord[0][x.gi], i, x) : '…') + (x.achter || '') : x.w) + x.na).join(' ');
 const toonAntwoord = a => a.join(' … ');
 function meld(t) { const m = $('#melding'); m.textContent = ''; setTimeout(() => { m.textContent = t.replace(/<[^>]+>/g, ''); }, 30); }
@@ -171,7 +191,8 @@ function controleer(r, stap, invoer) {
     wat = `<span lang="${taal}">${esc(invoer.replace('+', ' … '))}</span> past hier niet.`;
   } else {
     if (!norm(invoer)) { q.fb = { soort: 'info', html: 'Typ eerst je antwoord.' }; render(); $('#q-in')?.focus(); return; }
-    goed = item.antwoord.some(a => norm(a.join(' ')) === norm(invoer));
+    const nm = stap.exact ? normExact : norm;
+    goed = item.antwoord.some(a => nm(a.join(' ')) === nm(invoer));
     wat = `Jij typte: <b lang="${taal}">${esc(invoer.trim())}</b>.`;
   }
   q.poging++;
@@ -233,11 +254,12 @@ function renderUitleg() {
       <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === vb.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card naslag"><h2>Zo doe je het</h2><ol>${u.stappen.map(x => `<li>${x}</li>`).join('')}</ol><h3>Let op</h3><ul>${u.letop.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat de knop <b>Toon de vertaling</b>. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
+      <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${u.boom ? renderBoom(u.boom) : ''}${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat de knop <b>Toon de vertaling</b>. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
   const ga = i => { S.uitleg = Math.max(0, Math.min(vb.length - 1, i)); render(); };
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); }; $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#u-oefen').onclick = () => kiesTab('oefen');
+  if (u.boom) bindBoom(u.boom);
 }
 function render() {
   document.querySelectorAll('nav.tabs button').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)); b.tabIndex = b.dataset.tab === S.tab ? 0 : -1; });
@@ -264,7 +286,7 @@ const docentAantal = () => { $('#docent-aantal').textContent = STAPPEN.map(s => 
 async function kiesOnderdeel(id, focus) {
   const o = ALLES.find(x => x.id === id) || ALLES[0], tab = S.tab;
   if (!await laadLab(o.id, o.extra)) return;
-  S.tab = tab; R = { oefen: null, vrij: null };
+  S.tab = tab; R = { oefen: null, vrij: null }; boomPad = null;
   try { localStorage.setItem(KEUZE, JSON.stringify({ lab: o.id })); } catch { /* geen opslag */ }
   try { const u = new URL(location.href); u.searchParams.set('onderdeel', o.id); u.searchParams.delete('tab'); history.replaceState(null, '', u); } catch { /* bijvoorbeeld file:// */ }
   $('#onderdeel').value = o.id;

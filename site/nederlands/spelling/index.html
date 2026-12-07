@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Gebouwd door bronnen/taallab/bouw.py. Niet met de hand aanpassen. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling: alles – Nederlands</title>
+<link rel="canonical" href="https://jtreinders.nl/nederlands/spelling/index.html">
+<meta name="description" content="Oefen werkwoordspelling en spelling in één lab: persoonsvorm, verleden tijd, voltooid deelwoord, d of t, meervouden, hoofdletters en meer. Met uitleg en drie stappen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../gedeeld/taallab.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="nederlands" data-labs="pv-tegenwoordige-tijd,sterk-zwak,verleden-tijd-zwak,verleden-tijd-sterk,onregelmatige-werkwoorden,voltooid-deelwoord,d-of-t,meervouden,verkleinwoorden,bijvoeglijk-naamwoord,hoofdletters-leestekens" data-taal="nl">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Spelling: alles <small>Spelling · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=nederlands-spelling">Zo leer je dit</a>
+  </header>
+
+  <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>(11 onderdelen)</span></div>
+    <div class="pickrow"><button type="button" class="btn sec" id="onderdeel-vorig" aria-label="Vorig onderdeel">←</button>
+      <select id="onderdeel"><optgroup label="Werkwoordspelling"><option value="pv-tegenwoordige-tijd">Persoonsvorm: tegenwoordige tijd</option><option value="sterk-zwak">Sterk of zwak?</option><option value="verleden-tijd-zwak">Verleden tijd: zwakke werkwoorden</option><option value="verleden-tijd-sterk">Verleden tijd: sterke werkwoorden</option><option value="onregelmatige-werkwoorden">Onregelmatige werkwoorden</option><option value="voltooid-deelwoord">Voltooid deelwoord</option></optgroup><optgroup label="Woorden en zinnen"><option value="d-of-t">Laatste letter: d of t</option><option value="meervouden">Meervouden</option><option value="verkleinwoorden">Verkleinwoorden</option><option value="bijvoeglijk-naamwoord">Bijvoeglijk naamwoord</option><option value="hoofdletters-leestekens">Hoofdletters en leestekens</option></optgroup></select>
+      <button type="button" class="btn sec" id="onderdeel-volgend" aria-label="Volgend onderdeel">→</button></div></div>
+
+  <div class="layout">
+    <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
+    <aside class="viewer-card" aria-label="De zin">
+      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
+    <p><b>Opbouw.</b> Alle onderdelen van de spelling en werkwoordspelling voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen van het gekozen onderdeel, zonder beoordeling.</p>
+    <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel=pv-tegenwoordige-tijd</code>.</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent Nederlands nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
+    <p><b>Invullen.</b> Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.</p>
+    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
+    <p class="small" id="docent-status" role="status"></p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Alle onderdelen van spelling en werkwoordspelling in één lab: kies een onderdeel, loop het schema door en oefen in drie stappen.</p>
+<p>Nederlands · Spelling · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt werkwoorden in de tegenwoordige tijd schrijven.</li><li>Je kunt regelmatige werkwoorden in de verleden tijd schrijven.</li><li>Je kunt voltooide deelwoorden schrijven.</li><li>Je kunt hoofdletters en leestekens gebruiken.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../nederlands/spelling/d-of-t.html">Laatste letter: d of t</a></li><li><a href="../../nederlands/spelling/meervouden.html">Meervouden</a></li><li><a href="../../nederlands/spelling/verkleinwoorden.html">Verkleinwoorden</a></li><li><a href="../../nederlands/spelling/bijvoeglijk-naamwoord.html">Bijvoeglijk naamwoord</a></li><li><a href="../../nederlands/spelling/hoofdletters-leestekens.html">Hoofdletters en leestekens</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="../../gedeeld/taallab.js"></script>
+</body>
+</html>
