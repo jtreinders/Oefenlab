@@ -4164,6 +4164,26 @@
     ]
   },
   {
+    "id": "spectrumlab-gemeten-spectra",
+    "publicatiedatum": null,
+    "titel": "Spectrumlab: gemeten spectra van andere elementen",
+    "omschrijving": "Vergelijk het model van Bohr met echt gemeten spectra van waterstof, helium, natrium, kwik en neon. Nieuw onderdeel: herken een gas aan zijn lijnen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/spectrumlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1163
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/spectrumlab/model.js",
+      "natuurkunde/spectrumlab/app.js"
+    ]
+  },
+  {
     "id": "toetslab-geluid-aromaten-logica",
     "publicatiedatum": null,
     "titel": "Toetslab: Geluid, Aromatische substitutie en Logische schakelingen",
