@@ -4061,5 +4061,25 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/beelden/b2-zwaantje.webp"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-amuseren-overtuigen",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: meer verhalen en betogen",
+    "omschrijving": "Lees negentien extra verhalen en negen betogen. Vergelijk bij de gemoderniseerde boekfragmenten de hedendaagse versie met het origineel.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1156
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
   }
 ]
