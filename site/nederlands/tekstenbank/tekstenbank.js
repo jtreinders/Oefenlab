@@ -8,6 +8,7 @@ const nav = el('paginering');
 const limit = 18;
 const licentieLabel = code => ({
   'CC0-1.0': 'CC0 1.0',
+  'CC-BY-3.0': 'CC BY 3.0',
   'PDM-1.0': 'Publiek domein',
   'CC-BY-SA-4.0': 'CC BY-SA 4.0'
 })[code] ?? code;
